@@ -286,7 +286,12 @@ Respond with ONLY the lesson as a single line (no bullet, no date, no preamble),
 
   if ($lesson -match '^\s*NONE\s*$') { Note ("{0} - no new lesson (fingerprinted; will not re-ask)" -f $item.Name); continue }
   # Reject CLI/API error strings leaking in as a "lesson" (e.g. a turn-cap message).
-  if ($lesson -match '(?i)^(error|api error|reached max turns|rate limit|overloaded|execution error|request failed)') {
+  # The anchored list missed the spend-cap message: on 2026-09-04 "You've hit your monthly
+  # spend limit ... resets 2:20pm" became aston les-00012 and was read as a hard
+  # constraint for a month. Unanchored CLI phrasings now count too (curate.ps1 also
+  # refuses them, as the single-writer backstop).
+  if ($lesson -match '(?i)^(error|api error|reached max turns|rate limit|overloaded|execution error|request failed)' -or
+      $lesson -match "(?i)(hit your (monthly )?(spend|usage) limit|session limit resets|claude\.ai/settings/usage|credit balance is too low)") {
     Note ("skip {0} - reflector output looks like a CLI error, not a lesson: {1}" -f $item.Name, $lesson); continue
   }
   if ($lesson.Length -lt 25) { Note ("skip {0} - reflector output too thin to be a real lesson" -f $item.Name); continue }

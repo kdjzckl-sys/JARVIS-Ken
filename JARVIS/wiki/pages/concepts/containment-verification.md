@@ -3,10 +3,10 @@ title: Containment Verification
 type: concept
 created: 2026-07-01
 last_updated: 2026-08-24
-sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of, 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru, 2026-08-19-efficient-dynamic-shielding-for-parametric-safety-specificat, 2026-08-24-aid-guard-stateful-authorization-for-delegated-agent-effects, 2026-08-28-persona-execution-separation-an-architecture-pattern-for-evo, 2026-09-01-mnemosyne-agentic-transaction-processing-for-validating-and, 2026-09-03-isolation-as-a-first-class-principle-for-llm-agent-system-sa, 2026-09-03-seerguard-a-safety-framework-for-mobile-gui-agents-via-world, 2026-09-17-taming-the-agentic-ran-stability-guaranteed-arbitration-of-a, 2026-09-21-runtime-authorization-for-resources-acquired-by-ai-agents]
+sources: [2026-07-01-containment-verification-ai-safety-guarantees-independent-of, 2026-08-04-labguard-grounding-natural-language-laboratory-rules-into-ru, 2026-08-19-efficient-dynamic-shielding-for-parametric-safety-specificat, 2026-08-24-aid-guard-stateful-authorization-for-delegated-agent-effects, 2026-08-28-persona-execution-separation-an-architecture-pattern-for-evo, 2026-09-01-mnemosyne-agentic-transaction-processing-for-validating-and, 2026-09-03-isolation-as-a-first-class-principle-for-llm-agent-system-sa, 2026-09-03-seerguard-a-safety-framework-for-mobile-gui-agents-via-world, 2026-09-17-taming-the-agentic-ran-stability-guaranteed-arbitration-of-a, 2026-09-21-runtime-authorization-for-resources-acquired-by-ai-agents, 2026-10-08-a-case-study-in-assuring-ai-written-software]
 tags: [ai-safety, formal-verification, agentic-frameworks]
 status: stub
-last_updated: 2026-09-21
+last_updated: 2026-10-08
 ---
 
 # Containment Verification
@@ -77,6 +77,7 @@ ATP closes this gap: all LLM-generated actions are treated as **untrusted propos
 | Pre-execution prevention | [[mobile-gui-agent-safety]] / SeerGuard (paper #125) | Irreversible action risks not flagged before execution begins |
 | Multi-agent resource conflict | [[agentic-resource-arbitration]] / AURA (paper #145) | Two individually-correct agents produce joint oscillation/starvation at a shared resource |
 | Resource acquisition authorization | [[post-fulfillment-activation-gap]] (paper #147) | Agent acquires resource via legitimate transaction; returned resource carries capabilities above mandate |
+| Production governance: objective coherence | [[ai-operator-governance]] (paper #157) | Monitoring and automated repair pursue misaligned sub-objectives; human control fails even when all agents are individually functional |
 
 Auctus delivery checklist surface #45: any multi-agent Auctus deliverable that executes real-world actions should gate LLM-generated steps through an ATP-style admission layer before execution reaches the framework boundary.
 
@@ -133,6 +134,22 @@ The architecture that closes this gap: provenance-bounded runtime authorization.
 
 **JARVIS MCP relevance**: JARVIS dispatches 20+ MCP servers. Every tool call that returns a resource handle (OAuth token, browser session, calendar event ID, draft ID) is subject to the activation gap. The MCP-to-Docker composition test (16/16 unsafe paths blocked) is directly applicable to JARVIS's playwright MCP surface. Auctus delivery surface #73.
 
+## Production evidence: objective coherence (eleventh source)
+
+[[ai-operator-governance]] (arXiv:2610.08651, paper #157 in the JARVIS cluster) introduces the eleventh layer — and the first that comes from a live production case study rather than a formal proof or benchmark. All ten prior sources are either theoretical (containment verification, dynamic shielding, AID-Guard), architectural (PES, ATP, isolation taxonomy), empirical on lab platforms (SeerGuard, AURA), or formal proofs against synthetic workloads. This paper documents what happens in a deployed healthcare platform.
+
+The production failure modes observed are precisely those the safety stack exists to prevent:
+
+- **Proxy monitoring failure**: monitors measured proxies rather than intended outcomes — the monitoring layer was instrumenting a proxy metric, not the true objective
+- **Silent audit failure**: audits failed without signaling failure; missing checks disappeared from reported results, making the audit output appear clean when coverage was incomplete
+- **Automated repair disruption**: a repair agent resolved the monitored metric but not the underlying objective, causing operational disruption — the repair's objective was not coherent with the system's intended goal
+
+The paper's central design principle is **objective coherence**: human control depends on keeping the intended outcome, the evidence used to judge it, the agents' permissions, and the final human decision all tied to the same underlying objective. When any of the four is misaligned, human control degrades even when individual agents are locally correct.
+
+**Why this is an eleventh layer, not a variant of an existing layer**: the prior ten layers address specific architectural failure modes — model acting outside its boundary, spec going stale, delivery idempotency, trust-domain leakage, admission gating, pre-execution prevention, multi-agent resource conflict, and acquisition-lifecycle authorization. None address the meta-level problem: when the *monitoring and repair apparatus itself* is not aligned with the system's objective. Objective coherence is the invariant that ties all ten layers together and that the production case study identifies as the missing check in its own governance regime.
+
+**JARVIS relevance**: JARVIS is exactly the operator-governed meta-agent pattern described in this paper. Kenneth is the non-SE-trained operator; stark writes code; ultron reviews it; CLAUDE.md carries lessons forward. The objective-coherence test applies to every governance decision in this architecture. Auctus delivery surface #83.
+
 ## Connections
 
 - [[jarvis]] — direct application: JARVIS dispatch layer and action-boundary enforcement; MCP tool calls with retry logic are in scope for effect-lifecycle binding; ATP admission pattern applies to all JARVIS agent-generated actions; isolation taxonomy is the audit vocabulary for JARVIS multi-agent architecture reviews; MCP returns carrying resource handles are in scope for activation-gap protection
@@ -145,3 +162,4 @@ The architecture that closes this gap: provenance-bounded runtime authorization.
 - [[mobile-gui-agent-safety]] — the pre-execution prevention layer (SeerGuard, paper #125); upstream complement to the entire enforcement stack; highest marginal value in the mobile GUI domain
 - [[agentic-resource-arbitration]] — the ninth layer (AURA, paper #145); covers the multi-agent resource conflict failure mode (jointly-produced oscillation from individually-correct agents) that the other eight layers do not address; runtime arbitration layer with convergence proof
 - [[post-fulfillment-activation-gap]] — the tenth layer (arXiv:2609.14744, paper #147); resource-acquisition authorization; closes the gap between transaction fulfillment and capability activation; orthogonal to AID-Guard's delivery-lifecycle binding
+- [[ai-operator-governance]] — the eleventh layer (arXiv:2610.08651, paper #157); production evidence; objective-coherence requirement; documents proxy monitoring failure, silent audit failure, and automated repair disruption in a live healthcare deployment

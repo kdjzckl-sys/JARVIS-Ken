@@ -1,0 +1,22 @@
+frame 0 / 504
+frame 150 / 504
+frame 300 / 504
+frame 450 / 504
+wrote C:\Users\lionelke\Downloads\JARVIS\os\altego\reels\2026-10-08b-sage-research\out\picture.mp4 504 frames
+wrote C:\Users\lionelke\Downloads\JARVIS\os\altego\reels\2026-10-08b-sage-research\out\audio.wav (12 terms, 1421 chars) raw I=-22.55 TP=-2.82 gain +14.6dB (4 iters) -> out I=-13.98 TP=-2.79 type=linear
+stream|codec_type=video|width=1080|height=1920
+stream|codec_type=audio
+format|duration=16.800000
+[Parsed_ebur128_0 @ 000002bdeb114b80] Summary:
+
+  Integrated loudness:
+    I:         -14.0 LUFS
+    Threshold: -24.0 LUFS
+
+  Loudness range:
+    LRA:         2.1 LU
+    Threshold: -33.8 LUFS
+    LRA low:   -14.7 LUFS
+    LRA high:  -12.5 LUFS
+
+  True peak:

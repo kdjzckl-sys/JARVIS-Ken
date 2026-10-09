@@ -15,3 +15,4 @@
 - 2026-09-29 14:29 | Stage human-paced connection requests + first-touch DMs for the 6 apex-cleared l | slug: stage-human-paced-connection-requests-first-touc
 - 2026-09-29 14:44 | RE-DISPATCH #2 (orphaned 7 days): the 09-24 re-dispatch 20260924-135200-dyno-0 e | slug: re-dispatch-2-orphaned-7-days-the-09-24-re-dispa
 - 2026-10-06 06:51 | Stage LinkedIn connection-request + first-touch DM DRAFTS for the 5 apex-cleared | slug: stage-linkedin-connection-request-first-touch-dm
+- 2026-10-08 14:34 | Stage LinkedIn connection-request + first-touch DM DRAFTS for the 5 apex-cleared | slug: stage-linkedin-connection-request-first-touch-dm

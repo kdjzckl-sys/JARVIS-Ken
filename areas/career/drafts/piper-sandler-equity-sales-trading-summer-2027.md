@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 83
 closes: 2026-10-09
-days_left: 3
+days_left: 1
 apply_url: https://pipersandler.wd501.myworkdayjobs.com/Piper_Sandler_Careers/job/Greenwich-CT/XMLNAME-2027-Summer-Internship-Program---Equity-Sales---Trading_R-100702
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/piper-sandler-equity-sales-trading-summer-2027.md
-generated: 2026-10-06
+generated: 2026-10-08
 review: pending
 reviewed_on: ""
 submitted: ""

@@ -1,0 +1,6 @@
+{
+  "_note": "Bright G-major pad, a tick-tock quiz pulse (two woodblock-ish notes at 110 BPM eighths), kick on each new row.",
+  "pad": [[98.0, 0.06, 0.25], [196.0, 0.035, 0.4], [293.66, 0.02, 0.5], [392.0, 0.012, 0.6]],
+  "kick_amp": 0.85, "kick_lo": 52, "kick_hi": 160,
+  "pulse": {"bpm": 110, "div": 2, "notes": [1567.98, 1174.66], "amp": 0.04, "decay": 45, "start": 0.0}
+}

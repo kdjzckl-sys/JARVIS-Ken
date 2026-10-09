@@ -32,6 +32,7 @@ source_urls:
   - https://www.lazardassetmanagement.com/us/en_us/about/our-people/michael-porcaro
 headline: "Three seats inside Lazard, ending in convertibles"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Michael Porcaro, CFA

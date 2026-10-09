@@ -32,6 +32,7 @@ source_urls:
   - https://www.sqa-us.org/leadership
 headline: "Quant work at a firm whose assets don't trade"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Ben Steiner

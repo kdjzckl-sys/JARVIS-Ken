@@ -27,7 +27,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: 2026-10-06
+revisit: 2026-10-15
 ---
 
 # Santander US — CIB Sophomore Summer Analyst Program
@@ -346,3 +346,4 @@ against a programme page that publishes four sentences would be inventing the po
 
 - 2026-10-01 (OUTCRY poll) - **STILL NO REQUISITION.** Workday (`santander.wd3`, SantanderCareers): "Sophomore" 0; "Summer"/"Intern"/"Investment Banking"/"Analyst Program"/"Corporate & Investment" surface only the three 2027 IB Summer **Associate** (MBA) reqs + unrelated. santandercareers.com `/search-jobs/sophomore` -> 0. Web/aggregators (Handshake share previews, Runway, Workopia, Zapply): only LAST cycle's junior "2027 IB Summer Analyst" (grad 2028) and a Corporate Banking FT-analyst req (grad May/June 2027) - neither is this programme. Hub still reads "September 2026 - October 2026". Ask for the link routed to Bracco (in-thread rewrite: "can't find a live posting... is there someone on campus recruiting?"); McNeilly pulled forward to <=10-03.
 - 2026-10-05 — Re-verify (OUTCRY insight sweep). Santander Future Talent index (first-party, fetched) lists this programme's window as "September 2026 – October 2026" (month only). The programme detail page still shows LAST cycle: "Application date: September 29, 2025 - October 10, 2025". closes 2026-10-09 is ESTIMATED from that pattern, not stated. No live requisition: santandercareers.com search 'sophomore' = 0 results. Eligibility still stated: none first-party. Status watch -> unverified until a req is found. ACTION: check Handshake / SHU portal for the 2027 sophomore req TODAY; window may close within ~4 days. CRM has 8 Santander US Capital Markets contacts (e.g. chris-bracco.md) - extro owns any ask.
+- 2026-10-08 - workday.py scan 2026-10-08: santander searchText "Sophomore" = 0 reqs; "2027" = 3 Summer ASSOCIATE reqs + 1 Madrid (none his). Still unverified.

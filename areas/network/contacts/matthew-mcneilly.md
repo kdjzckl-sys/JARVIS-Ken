@@ -32,6 +32,7 @@ source_urls:
   - https://web.archive.org/web/20240511134625id_/https://blogs.shu.edu/magazine/files/2011/01/2006-winter-magazine.pdf
 headline: "Pulled sub-IG deals, from the HSBC DCM side"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Matthew McNeilly

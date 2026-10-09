@@ -31,6 +31,7 @@ source_urls:
   - https://www.johnlothiannews.com/bloomberg-intelligences-tabb-sees-ai-reshaping-research-record-volumes-rewriting-market-rules/
 headline: "Liquidity gets liquidity, and the overnight session"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Larry Tabb

@@ -1,0 +1,17 @@
+{
+  "start": null,
+  "account": "altdotego",
+  "via_source": "altdotego",
+  "slots": [
+    "morning",
+    "midday",
+    "evening"
+  ],
+  "score_age": "72h",
+  "lane_accounts": {
+    "founder": "kenneth"
+  },
+  "lane_via_source": {
+    "founder": "kenneth"
+  }
+}

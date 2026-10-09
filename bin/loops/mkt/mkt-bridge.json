@@ -1,0 +1,134 @@
+{
+  "_comment": "Config for the [MKT] market-evidence bridge (bin/loops/reflect-mkt.ps1 + bin/loops/mkt/extract.py). Class C: no model anywhere. Read by code; edited by hand. Kenneth resolves a hold by changing its status: held (default, surfaced in REPORT.md and the morning brief) | cleared (the market rule wins; it is written to the ledgers on the next run) | upheld (his preference wins; the rule stays out and stops being surfaced). Any edit here changes the bridge fingerprint, so the next nightly pass re-applies.",
+  "version": 1,
+
+  "mkt_max_per_ledger": 4,
+  "_mkt_max_why": "4 of the 12-slot cap. [MKT] lessons are borrowed priors about OTHER accounts' audiences (16-32 accounts, n=5-183), so they outrank the judge but must not crowd out the craft the judge and our own drafts teach. Over cap the higher tier survives first, so without a budget the bridge could evict every craft lesson in one pass. 4 is also about the most rules one reel can apply before they collide (hook + length + text + audio), and 4 lessons with inline evidence measured ~2,200 chars on the first run (~550 tokens by a chars/4 estimate, NOT a count_tokens measurement), inside the 1,500-token per-ledger read cap in LEARNING-SPEC Phase 2.",
+
+  "gate": {
+    "_why": "Applied ON TOP of each lab's own gate, never instead of it. A cell must pass the lab's gate AND this one.",
+    "min_n": 5,
+    "min_accounts": 3,
+    "min_rest_n": 5,
+    "min_p_direction": 0.90,
+    "sensitivity_min_p_direction": 0.80,
+    "sensitivity_min_n": 5,
+    "high_confidence_p_direction": 0.97
+  },
+
+  "lab_stale_days": 30,
+
+  "sources": [
+    {
+      "id": "sc",
+      "lab": "showcase-lab",
+      "kind": "showcase_lessons",
+      "path": "os/altego/showcase-lab/lessons.json",
+      "scope_note": "100 videos / 16 accounts, product-showcase subset unless the lesson says all posts; reach = views / the account's own median"
+    },
+    {
+      "id": "srl",
+      "lab": "startup-reels-lab",
+      "kind": "srl_hypotheses",
+      "path": "os/altego/startup-reels-lab/hypotheses.json",
+      "analyzer": "os/altego/startup-reels-lab/analyze.py",
+      "corpus": "os/altego/startup-reels-lab/corpus.jsonl",
+      "scope_note": "222 reels / 32 accounts; ratio = views / the account's own median over its last ~35 posts. The lab runs no drop->100x check, so the bridge runs the lab's OWN evaluate() with >100x posts dropped (read-only import, no bytecode written)."
+    }
+  ],
+
+  "targets": {
+    "_why": "Which agent learns which kind of rule. ferrari plans concepts (hooks, formats, length); midas ships posting-ready copy and shot lists (hooks, on-screen text, audio, length); pagani produces and edits (pacing, product reveal timing, text, audio, length, format). Nothing from the Alt. Ego labs ever goes to aston (Auctus) - reflect-mkt.ps1 also refuses any target whose name starts with aston.",
+    "bin/loops/lessons/ferrari-content.md": { "fields": ["hook", "hook_type", "format", "brand_dur", "founder_on_camera", "face_in_first_second", "person_face", "personal_on_cam", "creator_on_cam"] },
+    "bin/loops/lessons/midas-briefs.md":    { "fields": ["hook", "hook_type", "on_screen_text", "trend_audio", "brand_dur", "first_frame_words", "text_style", "founder_on_camera", "face_in_first_second", "person_face", "personal_on_cam", "creator_on_cam"] },
+    "bin/loops/lessons/pagani-briefs.md":   { "fields": ["median_shot_length", "product_first_appears", "on_screen_text", "trend_audio", "brand_dur", "format", "grade", "text_style", "first_frame_words", "founder_on_camera", "face_in_first_second", "person_face", "personal_on_cam", "creator_on_cam"] }
+  },
+
+  "phrases": {
+    "_why": "The rule sentence each [MKT] lesson opens with, keyed <mkt-key>|<direction>. Keyed by direction on purpose: if a lab ever flips a cell, the old sentence would state the opposite of its own evidence, so a flipped cell falls back to a literal 'field = level wins/loses' sentence until someone writes the new phrase.",
+    "sc:median_shot_length=2.0-3.5s|wins": "In product-showcase reels, cut to a median shot length of 2.0 to 3.5 seconds",
+    "sc:product_first_appears=2-5s|loses": "In product-showcase reels, do not first reveal the product between second 2 and second 5; show it in the first 2 seconds or hold it past 5",
+    "sc:hook=meme_text|wins": "In product-showcase reels, open on a meme-text hook (a caption-style joke over the first frame)",
+    "sc:format=screen_demo|wins": "Prefer a screen-recording demo of the product over other formats",
+    "sc:hook=visual_spectacle|wins": "In product-showcase reels, open on a visual-spectacle hook",
+    "sc:first_frame_words=15+_words|wins": "In product-showcase reels, put 15 or more words on the first frame",
+    "sc:grade=dark|loses": "In product-showcase reels, avoid a dark grade",
+    "sc:format=lifestyle_broll|loses": "Do not use lifestyle B-roll as the format",
+    "sc:text_style=tiktok_native|wins": "In product-showcase reels, use TikTok-native text styling",
+    "srl:H01|wins": "Default to an identity hook ('you are X', 'how it feels to be X')",
+    "srl:H04b|wins": "On a brand or product account (not a person-led one), cut reels to 15 seconds or less",
+    "srl:H18|loses": "Do not open on a contrarian hook ('stop being X', 'never say this') when the goal is reach",
+    "srl:H19|wins": "Use a secret or insider hook ('the secret to', 'fast it feels illegal') as an opener",
+    "srl:H07|loses": "Do not build a reel around a street interview",
+    "srl:H10|wins": "Put an on-screen text overlay on every reel",
+    "srl:H14|loses": "Use original sound, not a borrowed trending track",
+    "srl:H05|loses": "Put a face on the cover (the first second) instead of a faceless cover",
+    "srl:H05c|wins": "On a person-led account, put a face on the cover",
+    "srl:H12|wins": "Put the founder on camera",
+    "srl:H16|wins": "On the founder's personal account, put the founder on camera",
+    "srl:H17|wins": "On a founder-creator account, put the founder on camera",
+    "srl:S02|wins": "Put the founder on camera to raise the share rate"
+  },
+
+  "exclude": [
+    { "key": "srl:H01b", "reason": "subset of srl:H01 (identity hooks, brand accounts only, 16.45x n=8); one rule, one slot" },
+    { "key": "srl:H01c", "reason": "subset of srl:H01 (identity hooks, person-led accounts only, 5.22x n=6); one rule, one slot" }
+  ],
+
+  "holds": [
+    {
+      "match": { "field": "grade", "level": "dark", "direction": "loses" },
+      "preference": "dark background, premium and cinematic (Kenneth's default aesthetic)",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults",
+      "status": "held"
+    },
+    {
+      "match": { "field": "format", "level": "lifestyle_broll", "direction": "loses" },
+      "preference": "faceless content built on B-roll, text animation and charts",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults",
+      "status": "held"
+    },
+    {
+      "match": { "field": "first_frame_words", "level": "15+ words", "direction": "wins" },
+      "preference": "ultra-concise copy ('less words = more impact'); avoid too much text",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults",
+      "status": "held"
+    },
+    {
+      "match": { "field": "text_style", "level": "tiktok_native", "direction": "wins" },
+      "preference": "premium look with strong typography; avoid generic styling",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults",
+      "status": "held"
+    },
+    {
+      "match": { "field": "founder_on_camera", "level": "True", "direction": "wins" },
+      "preference": "faceless content: no selfies, no talking-head video",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults",
+      "status": "held"
+    },
+    {
+      "match": { "field": "face_in_first_second", "level": "True", "direction": "wins" },
+      "preference": "faceless content: no selfies, no talking-head video",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults",
+      "status": "held"
+    },
+    {
+      "match": { "field": "person_face", "level": "True", "direction": "wins" },
+      "preference": "faceless content: no selfies, no talking-head video",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults",
+      "status": "held"
+    },
+    {
+      "match": { "field": "personal_on_cam", "level": "True", "direction": "wins" },
+      "preference": "faceless content: no selfies, no talking-head video",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults",
+      "status": "held"
+    },
+    {
+      "match": { "field": "creator_on_cam", "level": "True", "direction": "wins" },
+      "preference": "faceless content: no selfies, no talking-head video",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults",
+      "status": "held"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "_note": "D-minor low pad, heavy timpani-ish kick on each cut, clock tick every half-second (the schedule).",
+  "pad": [[73.42, 0.07, 0.2], [110.0, 0.04, 0.3], [146.83, 0.03, 0.45], [174.61, 0.015, 0.6]],
+  "kick_amp": 0.95, "kick_lo": 40, "kick_hi": 120,
+  "pulse": {"bpm": 120, "div": 1, "notes": [3000, 2400], "amp": 0.06, "decay": 70, "start": 0.0}
+}

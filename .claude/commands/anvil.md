@@ -45,7 +45,9 @@ Then report in this order, and nothing else:
 
 Forge agents operate inside the other four OSes; that is Forge doing its job. Count throughput only where the gate ran. Also run `python os/registry.py check --strict` here: the declaration is Forge's to keep honest, and on drift routing wins.
 
-This OS's own commands: `/build` · `/audit` · `/predeploy` · `/deploy` · `/debug` · `/refactor` · `/test` · `/ci` · `/perf` · `/a11y` · `/auth` · `/rls` · `/schema` · `/endpoint` · `/form` · `/component` · `/scaffold` · `/feature` · `/migrate` · `/storage` · `/webhook` · `/realtime` · `/cache` · `/deps` · `/sweep` · `/observe` · `/document` · `/integrate` · `/cursor` · `/worktree` · `/build-loop` · `/spec` · `/seed` · `/models` · `/revolver` · `/token` · `/slop`.
+**Ventures.** `os/forge/ventures/registry.json` holds every startup project and idea (the venture wheel `anvil` spins on entry reads it). After the north star, add one line: ventures on the wheel, how many the Pitch Council has judged, and every kill check that is past its date, by name. An overdue kill check is a finding, not a footnote.
+
+This OS's own commands: `/greenlight` (the Pitch Council) · `/build` · `/audit` · `/predeploy` · `/deploy` · `/debug` · `/refactor` · `/test` · `/ci` · `/perf` · `/a11y` · `/auth` · `/rls` · `/schema` · `/endpoint` · `/form` · `/component` · `/scaffold` · `/feature` · `/migrate` · `/storage` · `/webhook` · `/realtime` · `/cache` · `/deps` · `/sweep` · `/observe` · `/document` · `/integrate` · `/cursor` · `/worktree` · `/build-loop` · `/spec` · `/seed` · `/models` · `/revolver` · `/token` · `/slop`.
 Go deeper with `/predeploy`, `/audit`, `/build-loop`, `/models`, `/token`.
 
 ## Rules

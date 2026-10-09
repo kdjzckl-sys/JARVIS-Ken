@@ -14,7 +14,12 @@
 # nightly can only sharpen a ledger - it never bloats or pollutes one. That is why
 # nightly (vs weekly) is safe even though a lesson-a-day would otherwise overfit.
 #
-# PS 5.1 / ASCII-only. Read-mostly: only writes to the lessons ledgers.
+# Lane 0 (2026-10-08) runs first: gt-adapt.py captures own outcomes from other OSes'
+# stores into derived [GT] stores, and reflect-mkt.ps1 moves gated market-lab cells into
+# ledgers as [MKT] lessons. Both Class C. See bin/loops/mkt/README.md.
+#
+# PS 5.1 / ASCII-only. Read-mostly: writes the lessons ledgers (always via curate.ps1),
+# plus the derived stores + reports under bin/loops/mkt/ (only when they change).
 $ErrorActionPreference = "Stop"
 $RepoRoot = (Resolve-Path "$PSScriptRoot\..\..").Path
 $Reflect   = Join-Path $PSScriptRoot "reflect.ps1"
@@ -33,12 +38,27 @@ $ContentLoops = @(
      artifact = "areas\content\auctus\drafts\post.md"
      rubric   = "bin\loops\rubrics\aston-content.rubric.json"
      ledger   = "bin\loops\lessons\aston-content.md"
-     store    = "areas\content\auctus\performance.jsonl" }
+     store    = "areas\content\auctus\performance.jsonl"
+     gtStore  = "bin\loops\mkt\gt\auctus-content.jsonl" }   # merged /posted + inbound.py view (gt-adapt.py)
   # @{ agent = "ferrari"; artifact = "..."; rubric = "bin\loops\rubrics\ferrari-content.rubric.json"; ledger = "bin\loops\lessons\ferrari-content.md"; store = "..." }
 )
 
 Push-Location $RepoRoot
 try {
+  # --- lane 0: capture own outcomes + the [MKT] market-evidence bridge (2026-10-08) --
+  # CAPTURE BEFORE REFLECT, same rule as lane 1b. gt-adapt.py (Class C) regenerates the
+  # derived [GT] stores from sources other OSes write outside areas/content/ (Auctus
+  # inbound.py, Alt. Ego ?via= readout) so reflect-gt below reads tonight's outcomes.
+  # Then reflect-mkt.ps1 (Class C, no model) moves gated market-lab cells into the
+  # ferrari/midas/pagani ledgers as [MKT] lessons. It runs BEFORE the [GT] reflectors on
+  # purpose: precedence is enforced in ledger-lib either way, but this order lets ground
+  # truth overrule a market lesson the same night. Both no-op on unchanged inputs.
+  $MktDir = Join-Path $PSScriptRoot "mkt"
+  Write-Output "reflect-all[gt-capture]: gt-adapt.py"
+  & python -I -B (Join-Path $MktDir "gt-adapt.py")
+  Write-Output "reflect-all[mkt]: reflect-mkt.ps1"
+  & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "reflect-mkt.ps1")
+
   foreach ($l in $ContentLoops) {
     # -Agent is cost-ledger attribution only. Without it the reflectors fall back
     # to the ledger's basename, which names the LANE (career-pipeline) rather than
@@ -46,10 +66,32 @@ try {
     Write-Output ("reflect-all[content]: {0} - judge-taste" -f $l.agent)
     & powershell -NoProfile -ExecutionPolicy Bypass -File $Reflect `
         -Artifact $l.artifact -Rubric $l.rubric -Ledger $l.ledger -Agent $l.agent -Model sonnet
-    Write-Output ("reflect-all[content]: {0} - ground-truth" -f $l.agent)
+    # The [GT] read uses the merged view when gt-adapt produced one: the /posted store
+    # PLUS inbound.py's attributed calls. Falls back to the /posted store alone.
+    $gtStore = $l.store
+    if ($l.gtStore -and (Test-Path -LiteralPath $l.gtStore)) { $gtStore = $l.gtStore }
+    Write-Output ("reflect-all[content]: {0} - ground-truth ({1})" -f $l.agent, $gtStore)
     & powershell -NoProfile -ExecutionPolicy Bypass -File $ReflectGt `
-        -Store $l.store -Rubric $l.rubric -Ledger $l.ledger -Agent $l.agent -Model sonnet
+        -Store $gtStore -Rubric $l.rubric -Ledger $l.ledger -Agent $l.agent -Model sonnet
     & powershell -NoProfile -ExecutionPolicy Bypass -File $LogPost pending -Store $l.store
+  }
+
+  # --- lane 1-altego: [GT] for the Alt. Ego content agents (2026-10-08) -------------
+  # The outcome is a signed-in beta start attributed by ?via= tag (gt-adapt.py), NOT a
+  # booked call, so the field and the prompt wording are passed explicitly. Until PRISM's
+  # via-readout persists a snapshot the store does not exist and this is a free no-op;
+  # once it does, rows flow here with nothing else to wire. reflect-gt fingerprints the
+  # outcome set, so an unchanged store costs no model call.
+  $AltegoGtStore = Join-Path $MktDir "gt\altego-content.jsonl"
+  foreach ($g in @(
+      @{ agent = "ferrari"; ledger = "bin\loops\lessons\ferrari-content.md" }
+      @{ agent = "midas";   ledger = "bin\loops\lessons\midas-briefs.md" }
+      @{ agent = "pagani";  ledger = "bin\loops\lessons\pagani-briefs.md" })) {
+    if (-not (Test-Path -LiteralPath $AltegoGtStore)) { Write-Output ("reflect-all[altego-gt]: {0} - no-op (no ?via= snapshot yet; see bin\loops\mkt\gt\STATUS.md)" -f $g.agent); continue }
+    Write-Output ("reflect-all[altego-gt]: {0} - ground-truth" -f $g.agent)
+    & powershell -NoProfile -ExecutionPolicy Bypass -File $ReflectGt `
+        -Store $AltegoGtStore -Rubric "bin\loops\rubrics\ferrari-content.rubric.json" -Ledger $g.ledger -Agent $g.agent -Model sonnet `
+        -OutcomeField outcome_value -Subject "Alt. Ego reels" -WinPhrase "STARTED THE BETA SIGNED IN" -DudPhrase "started NONE" -Tag "signed_starts"
   }
 
   # --- lane 1b: DECISION loops (agents that judge, not write) ----------------

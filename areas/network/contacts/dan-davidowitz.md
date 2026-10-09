@@ -32,6 +32,7 @@ source_urls:
   - https://www.business.rutgers.edu/whitcomb-center/student-managed-fund
 headline: "The Scarlet Fund gift, from the Hall Street Fund side"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Dan Davidowitz

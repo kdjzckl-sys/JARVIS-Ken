@@ -34,6 +34,8 @@ headline: "Single-stock research to index options trade ideas"
 source_urls:
   - https://www.bbvamarketstrategy.com/who-we-are/
   - https://www.bbvamarketstrategy.com/author/michalis-onisiforou/
+queued_at: "2026-10-07"
+gmail_draft_at: "2026-10-08"
 ---
 # Michalis Onisiforou
 

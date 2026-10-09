@@ -1,0 +1,64 @@
+{
+ "Aquatic": {
+  "crd": "307291",
+  "name": "AQUATIC CAPITAL MANAGEMENT LLC",
+  "scope": "ACTIVE",
+  "sec": "801-120230",
+  "city": "CHICAGO",
+  "state": "IL",
+  "country": "United States",
+  "employees_5A": "91",
+  "advisory_5B1": "67",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "6/30/2026 12:29:22 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/307291/PDF/307291.pdf"
+ },
+ "Qraft": {
+  "error": "no active match",
+  "candidates": []
+ },
+ "XTX": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "289846",
+    "name": "XTX MARKETS LLC",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   }
+  ]
+ },
+ "Vatic": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "316699",
+    "name": "VATIC INVESTMENTS",
+    "scope": "INACTIVE",
+    "sec": "801-123017",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   }
+  ]
+ },
+ "Galaxy": {
+  "crd": "293908",
+  "name": "GALAXY DIGITAL CAPITAL MANAGEMENT LP",
+  "scope": "ACTIVE",
+  "sec": "801-117094",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "61",
+  "advisory_5B1": "22",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "7/1/2026 5:08:15 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/293908/PDF/293908.pdf"
+ }
+}

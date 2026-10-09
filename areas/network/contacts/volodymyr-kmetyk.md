@@ -34,6 +34,8 @@ headline: "From the equity derivatives internship to Equity & ESG Strategy"
 source_urls:
   - https://www.bbvamarketstrategy.com/who-we-are/
   - https://www.bbvamarketstrategy.com/author/volodymyr-kmetyk/
+queued_at: "2026-10-07"
+gmail_draft_at: "2026-10-08"
 ---
 # Volodymyr Kmetyk
 

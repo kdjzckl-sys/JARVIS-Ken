@@ -21,7 +21,7 @@ packet: none
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-09
 applied: ""
-revisit: 2026-10-08
+revisit: 2026-10-22
 ---
 
 # Thrive Capital — Thrive Capital Summer Fellowship
@@ -104,3 +104,4 @@ No ask generated; extro is 23 drafts deep unsent.
 - 2026-08-24 - **Re-verified first-party at `fellows.thrivecap.com`. The page states "Application is closed" and is showing the PRIOR cycle** - deadline verbatim **"Application Deadline, December 1, 2025"** for a **"Summer Fellowship 2026"** running **"June to August, 2026"**. That cycle has run. **This is a first-party confirmation that the programme is between cohorts, not dead** - which is a materially better status than "unreachable", and it is the outcome the standing rule predicts (a stale prior-cycle page is bad for dates and the best available source on what the commitment actually is).
 - 2026-08-24 - **Eligibility re-quoted verbatim and it is one of the strongest lines on the board: "Current college freshman, sophomore, or junior with US work authorization."** That names his class explicitly rather than merely failing to exclude it - **a fifth instance of the standing high-value pattern** (with Quadrillion, Palantir Year, HOF and Citi). Work authorization: he clears it. **The `~2026-12-01 (est)` on this file is confirmed as a well-derived roll-forward of the prior cycle's stated date and stays `date_confidence: estimated`** - it is NOT upgraded, because no 2027-cycle date has been published. Held at **84, `watch`**, check **2026-10-01**. **No apply URL is published while the application is closed**, so none is recorded - and when one appears it must be read off the first-party page, per the DRF lesson.
 - 2026-10-01 — revisit: **still between cohorts — held at `watch` 84.** `fellows.thrivecap.com` still shows the PRIOR cycle: *"Summer Fellowship 2026"*, *"Application is closed"*, *"Application Deadline, December 1, 2025"*, no apply link. Eligibility unchanged verbatim: *"Current college freshman, sophomore, or junior with US work authorization."* No 2027-cycle date published, so `closes: 2026-12-01` stays `date_confidence: estimated`. `revisit: 2026-10-08`, then weekly — prior close was Dec 1, so the 2027 posting should appear Oct/Nov.
+- 2026-10-08 - fellows.thrivecap.com re-read: still shows the prior cycle ("Application Deadline December 1, 2025"). Summer 2027 cycle not posted. Stays watch, close date stays ESTIMATED.

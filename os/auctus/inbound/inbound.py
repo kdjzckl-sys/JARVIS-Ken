@@ -4,13 +4,22 @@
 Question it answers: which published asset (post, newsletter issue, site page,
 talk, referral) actually makes a buyer come to Kenneth, and how fast.
 
-Two stores, one learner:
+Stores, one learner:
   os/auctus/inbound/inbound.jsonl   every inbound touch (a person who came to US)
-  os/auctus/inbound/assets.jsonl    every asset Kenneth published, with its UTM id
+  os/auctus/inbound/assets.jsonl    every asset Kenneth PUBLISHED, with its UTM id
+  os/auctus/inbound/queue.jsonl     drafted-not-yet-posted assets (planned date, UTM,
+                                    draft path). NOT posts: readers of assets.jsonl
+                                    never need this file. `posted` moves a row across.
   areas/content/auctus/performance.jsonl   read-only: legacy post metrics (aston/posted)
 
 Subcommands
   asset  --id ID --channel C --kind K --topic T --posted YYYY-MM-DD [--hook TEXT] [--url URL]
+  queue  --id ID --channel C --kind K --topic T --planned D --cta call|issue|dm|other
+         [--issue SLUG] [--hook TEXT] [--draft PATH]     stage a drafted post
+  queued [--all]               list the queue, verify each draft carries its UTM,
+                               print the one command to run after posting
+  posted ID [--date D]         THE post-time step: registers a queued asset (date
+                               defaults to today). Idempotent.
   log    --date D --channel C --firm NAME [--asset ID] [--how TEXT] [--qualified yes|no|unknown] [--call yes|no]
   update --firm NAME [--qualified ..] [--call ..] [--won ACV]
   learn  [--out PATH]          writes the report; prints the path
@@ -30,13 +39,17 @@ ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 INBOUND = HERE / "inbound.jsonl"
 ASSETS = HERE / "assets.jsonl"
+QUEUE = HERE / "queue.jsonl"
+BUILD = ROOT / "bin" / "newsletter" / "build.py"
+sys.path.insert(0, str(ROOT / "bin" / "auctus"))
+import booking  # noqa: E402  -- the ONE place the booking link + UTM shape live
 LEGACY = ROOT / "areas" / "content" / "auctus" / "performance.jsonl"
 DEALS = ROOT / "areas" / "auctus" / "lambo" / "deals.json"
 REPORTS = HERE / "reports"
 MIN_N = 5
 
 CHANNELS = {"linkedin-personal", "linkedin-company", "instagram", "x", "newsletter",
-            "site", "referral", "talk", "podcast", "search", "other"}
+            "site", "referral", "talk", "podcast", "search", "event", "other"}
 INBOUND_PREFIXES = ("inbound", "referral", "site", "newsletter", "content")
 
 
@@ -96,6 +109,10 @@ def hook_features(hook: str) -> dict:
 
 # ---------------------------------------------------------------- commands
 def cmd_asset(a) -> None:
+    prior = [r for r in read_jsonl(ASSETS) if r.get("id") == a.id]
+    if prior:
+        print(f"already registered: {a.id} (posted {prior[-1].get('posted')}); nothing written")
+        return
     row = {"id": a.id, "channel": a.channel, "kind": a.kind, "topic": a.topic,
            "posted": a.posted, "hook": a.hook or "", "url": a.url or "",
            "utm": f"utm_source={a.channel}&utm_medium={a.kind}&utm_campaign={a.id}",
@@ -104,9 +121,124 @@ def cmd_asset(a) -> None:
     print(f"asset logged: {a.id}\n  link with ?{row['utm']}")
 
 
+# ---------------------------------------------------------------- queue
+def issues_in_build() -> dict:
+    """slug -> send date, parsed from bin/newsletter/build.py ISSUES (approved issues only)."""
+    if not BUILD.exists():
+        return {}
+    txt = BUILD.read_text(encoding="utf-8")
+    return {m.group(2): m.group(3) for m in
+            re.finditer(r'n=(\d+),\s*slug="([^"]+)",\s*date="(\d{4}-\d{2}-\d{2})"', txt)}
+
+
+def queue_links(row: dict) -> dict:
+    return booking.post_links(row["id"], row.get("issue") or None,
+                              source=row["channel"], medium=row["kind"])
+
+
+def verify_row(row: dict, built: dict) -> list[str]:
+    """Deterministic checks. Empty list = ready to post and measurable."""
+    probs = []
+    L = queue_links(row)
+    if row.get("issue"):
+        d = built.get(row["issue"])
+        if not d:
+            probs.append(f"issue '{row['issue']}' is not in build.py ISSUES (not approved)")
+        elif d > row["planned"]:
+            probs.append(f"issue goes live {d}, after the planned post date {row['planned']}")
+    dp = ROOT / row["draft"] if row.get("draft") else None
+    if not dp or not dp.exists():
+        probs.append(f"draft not found: {row.get('draft')}")
+        return probs
+    txt = dp.read_text(encoding="utf-8-sig")
+    if row.get("issue") and L["issue"] not in txt:
+        probs.append("draft's issue link is missing this asset's UTM")
+    if row.get("cta") == "call" and L["book"] not in txt:
+        probs.append("draft's booking link is missing, stale, or lacks this asset's UTM")
+    for u in set(re.findall(r"https://calendly\.com/[^\s)\"'<]+", txt)):
+        if not u.startswith(booking.BOOK_BASE + "?"):
+            probs.append(f"draft carries a booking link that isn't booking.BOOK_BASE: {u.split('?')[0]}")
+            break
+    return probs
+
+
+def posted_cmd(row_id: str) -> str:
+    return f"python os/auctus/inbound/inbound.py posted {row_id}"
+
+
+def cmd_queue(a) -> None:
+    if a.channel not in CHANNELS:
+        sys.exit(f"channel must be one of {sorted(CHANNELS)}")
+    rows = read_jsonl(QUEUE)
+    if any(r["id"] == a.id for r in rows):
+        sys.exit(f"{a.id} is already queued")
+    if any(r.get("id") == a.id for r in read_jsonl(ASSETS)):
+        sys.exit(f"{a.id} is already a posted asset")
+    row = {"id": a.id, "channel": a.channel, "kind": a.kind, "topic": a.topic,
+           "planned": a.planned, "cta": a.cta, "issue": a.issue or "",
+           "hook": a.hook or "", "draft": a.draft or "", "status": "queued",
+           "queued": today()}
+    row["utm"] = queue_links(row)["utm"]
+    append(QUEUE, row)
+    print(f"queued: {a.id} for {a.planned}\n  after posting: {posted_cmd(a.id)}")
+
+
+def cmd_queued(a) -> None:
+    built = issues_in_build()
+    rows = sorted(read_jsonl(QUEUE), key=lambda r: (r["planned"], r["id"]))
+    live = {r["id"] for r in read_jsonl(ASSETS)}
+    bad = 0
+    for r in rows:
+        done = r["id"] in live
+        if done and not a.all:
+            continue
+        probs = [] if done else verify_row(r, built)
+        bad += bool(probs)
+        flag = "POSTED" if done else ("OK" if not probs else "BLOCKED")
+        print(f"{r['planned']}  {flag:7}  {r['id']}  (cta: {r['cta']})")
+        for p in probs:
+            print(f"           - {p}")
+        if not done:
+            print(f"           after posting: {posted_cmd(r['id'])}")
+    if not rows:
+        print("queue is empty")
+    sys.exit(1 if bad else 0)
+
+
+def cmd_posted(a) -> None:
+    rows = read_jsonl(QUEUE)
+    hit = [r for r in rows if r["id"] == a.id]
+    if not hit:
+        sys.exit(f"{a.id} is not in the queue. `queued` lists what is.")
+    r = hit[-1]
+    prior = [x for x in read_jsonl(ASSETS) if x.get("id") == a.id]
+    if prior:
+        print(f"already registered: {a.id} (posted {prior[-1].get('posted')}); nothing written")
+        return
+    date = a.date or today()
+    probs = [p for p in verify_row(dict(r, planned=date), issues_in_build())
+             if not p.startswith("draft")]   # the draft is history once it's posted
+    if probs and not a.force:
+        sys.exit("not registered:\n  - " + "\n  - ".join(probs) +
+                 "\nIf it really went up, rerun with --force.")
+    L = queue_links(r)
+    row = {"id": r["id"], "channel": r["channel"], "kind": r["kind"], "topic": r["topic"],
+           "posted": date, "hook": r.get("hook", ""), "url": L.get("issue") or L["book"],
+           "utm": L["utm"], "logged": today(), "cta": r.get("cta", ""),
+           "planned": r["planned"], "queued_from": "queue.jsonl"}
+    append(ASSETS, row)
+    r["status"], r["posted"] = "posted", date
+    rewrite(QUEUE, rows)
+    print(f"registered: {r['id']} posted {date}. Any booking or visit tagged "
+          f"utm_campaign={r['id']} now joins to it.")
+
+
 def cmd_log(a) -> None:
     if a.channel not in CHANNELS:
         sys.exit(f"channel must be one of {sorted(CHANNELS)}")
+    known = {r.get("id") for r in read_jsonl(ASSETS)} | {r["id"] for r in read_jsonl(QUEUE)}
+    if a.asset and a.asset != "unattributed" and a.asset not in known:
+        print(f"warning: asset {a.asset!r} is not a known asset id (typo?). Logged as given.")
     row = {"date": a.date or today(), "channel": a.channel, "firm": a.firm,
            "asset": a.asset or "unattributed", "how": a.how or "",
            "qualified": a.qualified, "call": a.call, "won_acv": None, "logged": today()}
@@ -244,8 +376,23 @@ def cmd_learn(a) -> Path:
         w(f"\nUnattributed: {un}/{len(inbound)}. Above 30% means ask 'what made you reach out?' on every call.")
     w("")
 
-    # 5. Capture-layer gaps (deterministic)
-    w("## 5. Capture gaps (what keeps this layer blind)\n")
+    # 5. Queue: drafted posts, and any whose date passed with no `posted` run
+    w("## 5. Post queue (drafted, not yet registered)\n")
+    q = read_jsonl(QUEUE)
+    live_ids = {r.get("id") for r in assets}
+    pend = [r for r in q if r["id"] not in live_ids]
+    over = [r for r in pend if r["planned"] < today()]
+    w(f"- Queued: {len(q)}; registered as posted: {len(q) - len(pend)}; pending: {len(pend)}.")
+    if over:
+        w(f"- **{len(over)} past their planned date with no `posted` run.** Either they went up "
+          "and weren't registered (run `inbound.py posted <id> --date <day>`), or they didn't go up. "
+          "Not counted as posts either way:")
+        for r in over:
+            w(f"  - {r['planned']} {r['id']}")
+    w("")
+
+    # 6. Capture-layer gaps (deterministic)
+    w("## 6. Capture gaps (what keeps this layer blind)\n")
     gaps = []
     if not inbound: gaps.append("No inbound has ever been logged (`inbound.py log`).")
     if not assets: gaps.append("No asset carries a UTM id yet (`inbound.py asset`), so site visits can't be tied to a post.")
@@ -280,6 +427,14 @@ def main() -> None:
     x = s.add_parser("asset"); x.add_argument("--id", required=True); x.add_argument("--channel", required=True)
     x.add_argument("--kind", required=True); x.add_argument("--topic", required=True)
     x.add_argument("--posted", default=today()); x.add_argument("--hook"); x.add_argument("--url")
+    x = s.add_parser("queue"); x.add_argument("--id", required=True); x.add_argument("--channel", required=True)
+    x.add_argument("--kind", required=True); x.add_argument("--topic", required=True)
+    x.add_argument("--planned", required=True); x.add_argument("--cta", required=True,
+                                                               choices=["call", "issue", "dm", "other"])
+    x.add_argument("--issue"); x.add_argument("--hook"); x.add_argument("--draft")
+    x = s.add_parser("queued"); x.add_argument("--all", action="store_true")
+    x = s.add_parser("posted"); x.add_argument("id"); x.add_argument("--date")
+    x.add_argument("--force", action="store_true")
     x = s.add_parser("log"); x.add_argument("--date"); x.add_argument("--channel", required=True)
     x.add_argument("--firm", required=True); x.add_argument("--asset"); x.add_argument("--how")
     x.add_argument("--qualified", default="unknown", choices=["yes", "no", "unknown"])
@@ -290,7 +445,8 @@ def main() -> None:
     x = s.add_parser("learn"); x.add_argument("--out")
     s.add_parser("check")
     a = p.parse_args()
-    {"asset": cmd_asset, "log": cmd_log, "update": cmd_update, "learn": cmd_learn, "check": cmd_check}[a.cmd](a)
+    {"asset": cmd_asset, "queue": cmd_queue, "queued": cmd_queued, "posted": cmd_posted,
+     "log": cmd_log, "update": cmd_update, "learn": cmd_learn, "check": cmd_check}[a.cmd](a)
 
 
 if __name__ == "__main__":

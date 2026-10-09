@@ -15,7 +15,8 @@ score_note: Class-year fit is exact and rare - "first- and second-year undergrad
 apply_url: ""
 source_urls:
   - https://www.citadel.com/careers/programs-and-events/
-lead_urls: []
+lead_urls:
+  - https://prospectrockpartners.com/early-insight-programs-for-2027/
 crm_link: ""
 packet: none
 cv_variant: "BUYSIDE-SELLSIDE"
@@ -23,7 +24,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: 2026-10-06
+revisit: "2027-01-15"
 ---
 
 # Citadel — Discover Citadel
@@ -92,3 +93,4 @@ inconvenient here. No referral path.**
   packet line by construction. Note also that `citadel.com/careers/students/` **301s** to the
   programmes URL, so the source URL the old file carried had moved as well.
 - 2026-10-01 — revisit: **inconclusive fetch artifact, not death — re-dated 5 days.** `citadel.com/careers/programs-and-events/` returned HTTP 403 to both WebFetch and a plain curl; so did `citadel.com/careers/programs-and-events/discover-citadel/`, `.../discover-citadel/apply` and `citadelsecurities.com/careers/programs-and-events/discover-citadel-securities/`. **Lead only (search-index snippets of Citadel's own domain, NOT retrieved, NOT a source):** an `/apply` URL exists for Discover Citadel, and the snippet reads *"must be a first-year or second-year student (with a graduation date between December 2027 – June 2029)"*, with US/Europe/APAC regional events and Sydney *"in early September 2026"*. **If that retrieves first-party it contradicts this file's "invitation-only, no application surface" premise** and puts his class (June 2029) inside the window — confirm in Kenneth's own interactive browser, not headless. Score held at 58, `watch`. `revisit: 2026-10-06`.
+- 2026-10-07 — OUTCRY S&T insight sweep: citadel.com Discover page 403 to fetcher (one attempt). Aggregator (as of 2026-09-27) lists the US Discover with deadline 2027-03-05 and program early April 2027, NYC, first- and second-year undergraduates — estimated, not first-party. Not a 21-day item. revisit 10-06 -> 2027-01-15.

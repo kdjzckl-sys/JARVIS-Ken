@@ -1,11 +1,13 @@
-$31,200 in overtime back-pay and penalties. Six payrolls running, because nobody folded the quarterly safety bonus into the regular rate before calculating time-and-a-half.
+Miss your processor's batch-settlement window, and the batch can quietly reprice to a worse rate, automatically, often with no error message and no flag at the terminal.
 
-The bonus posts every quarter, non-discretionary, tied to a plant-wide incident count. Payroll re-ran overtime off the base hourly rate alone, because that number was the one printed on the pay stub and the one that never changed. The bonus lived in a separate system and got its own line, so the two numbers never sat next to each other on the same screen.
+That window runs 24 to 48 hours past authorization, per Intuit's "Credit Card Processing 101" guide, or a flat 24 hours, per Durango Merchant Services' pricing guide. Miss it, and the batch downgrades to a tier usually labeled "Non-Qual," "Standard," or "EIRF," priced at 3.15% plus 10 cents a transaction on Visa consumer credit, per CardFellow's rate breakdown, instead of your contracted rate.
 
-Payroll knew the FLSA rule that a non-discretionary bonus folds into the regular rate. What they anchored on, quarter after quarter, was the base-rate screen that had been sufficient for years, not the rule itself. Nothing on that screen ever flagged the bonus crossing into non-discretionary, so the anchor held for six quarters past the point it stopped being safe.
+The statement never isolates which batch missed. It reports one blended number for the month, so a late batch and an on-time batch look identical until that Non-Qual line shows up weeks later.
 
-We built an agent that watches for any non-discretionary payment landing in the same pay period as overtime hours, recalculates the regular rate with that payment folded in before time-and-a-half is applied, and holds the payroll run until the two numbers are reconciled.
+That's a status-quo trap, not a vigilance problem: the cost is folded into a number nobody has a reason to re-open, so the batch-close time never gets re-checked against the window, even after something upstream shifts it, like a new POS vendor or a shift change.
 
-Since it went live, the exposure is down to $2,100: one plant where the bonus is still under dispute between corporate and the local safety committee, so the recalculation is correctly held, not missed.
+This is exactly what we build agents for: watch the batch-settlement clock against the processor's real window, and flag a miss before the batch closes, not weeks later on a blended statement line.
 
-If your overtime gets calculated off the base rate while a bonus posts separately, reply RATE and I'll send the regular-rate check and the list of pay periods already carrying the gap.
+Illustrative: say a location moved to a processor with a later cutoff on purpose. Its later settlement would look identical to a miss on paper. The flag has to tell the two apart, or it's just noise on a number nobody was reading anyway.
+
+If your statement has a "Non-Qual" or "EIRF" line you've never traced back to a specific batch, reply CUTOFF and I'll walk through how to trace it.

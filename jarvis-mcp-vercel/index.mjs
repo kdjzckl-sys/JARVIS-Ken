@@ -69,21 +69,32 @@ import {
   runtimeLine,
   slimDeployment,
   redactEnvList,
+  envValue,
+  isPlaceholder,
 } from "./lib/shape.mjs";
 
 // ── Config ───────────────────────────────────────────────────────────────────
 
-const TOKEN = process.env.VERCEL_TOKEN ?? "";
-const TEAM_ID = process.env.VERCEL_TEAM_ID ?? "";
-const TEAM_SLUG = process.env.VERCEL_TEAM_SLUG ?? "";
-const DEFAULT_PROJECT = process.env.VERCEL_PROJECT_ID ?? "";
+// Every env read goes through envValue(): an unexpanded `${VAR}` placeholder
+// reads as unset. Before this, .mcp.json's "${VERCEL_TEAM_SLUG}" went out as
+// `slug=${VERCEL_TEAM_SLUG}` on every request and 403'd the whole server.
+const ENV_KEYS = ["VERCEL_TOKEN", "VERCEL_TEAM_ID", "VERCEL_TEAM_SLUG", "VERCEL_PROJECT_ID", "VERCEL_ALLOW_WRITE"];
+const TOKEN = envValue(process.env.VERCEL_TOKEN);
+const TEAM_ID = envValue(process.env.VERCEL_TEAM_ID);
+const TEAM_SLUG = envValue(process.env.VERCEL_TEAM_SLUG);
+const DEFAULT_PROJECT = envValue(process.env.VERCEL_PROJECT_ID);
+// Names only, never values: tells you which vars the launcher left unexpanded.
+const UNEXPANDED = ENV_KEYS.filter((k) => isPlaceholder(process.env[k]));
+if (UNEXPANDED.length) {
+  console.error(`[vercel-mcp] treating unexpanded placeholder(s) as unset: ${UNEXPANDED.join(", ")}`);
+}
 const BASE = "https://api.vercel.com";
 const TIMEOUT_MS = 20000;
 
 const redact = makeRedactor(TOKEN);
 
-/** Writes only leave dry-run when VERCEL_ALLOW_WRITE is exactly "1". */
-const writesLive = () => writeGate(process.env.VERCEL_ALLOW_WRITE);
+/** Writes leave dry-run only when VERCEL_ALLOW_WRITE is "1" (surrounding whitespace ignored; placeholders read as unset). */
+const writesLive = () => writeGate(envValue(process.env.VERCEL_ALLOW_WRITE));
 
 if (!TOKEN) {
   console.error(

@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 82
 closes: 2026-10-19
-days_left: 13
+days_left: 10
 apply_url: https://hl.wd1.myworkdayjobs.com/Campus/job/New-York-NY-USA/XMLNAME-2026-Houlihan-Lokey-Investment-Banking-Insight-Day_R3628
 cv_variant: "IB"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - IB.pdf"
 source_role_file: areas/career/roles/houlihan-lokey-ib-insight-day-2026.md
-generated: 2026-10-06
+generated: 2026-10-09
 review: pending
 reviewed_on: ""
 submitted: ""

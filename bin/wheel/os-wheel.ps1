@@ -5,7 +5,8 @@
 #   up/down, k/j, w/s   spin the wheel
 #   1-6                 jump to an OS (6 = JARVIS, the kernel)
 #   enter               open that OS's console (torque / prism / outcry / anvil / ballast),
-#                       or a Claude Code session at the repo root for JARVIS
+#                       or a Claude Code session at the repo root for JARVIS.
+#                       ANVIL spins a second wheel first (venture-wheel.ps1); esc there comes back here
 #   esc, q, space       close the wheel and drop to the prompt
 #
 # Kept ASCII-only on purpose: PS 5.1 reads a BOM-less .ps1 as ANSI, so glyphs are built from [char] codes.
@@ -147,36 +148,45 @@ if ($Static -or [Console]::IsInputRedirected -or [Console]::IsOutputRedirected) 
 
 $sel = 0
 try { $sel = [Math]::Max(0, [array]::IndexOf($ORDER, (Get-Content (Join-Path $env:LOCALAPPDATA 'jarvis-os-wheel.last') -ErrorAction Stop).Trim())) } catch {}
-$launch = $null
-$prevCursor = [Console]::CursorVisible
-[Console]::Write("$E[?1049h$E[?25l")   # alt screen, hide cursor
-try {
-    while ($true) {
-        $frame = (Render $sel) -join "$E[K`n"
-        [Console]::Write("$E[H$frame$E[K$E[J")
-        $k = [Console]::ReadKey($true)
-        switch ($k.Key) {
-            { $_ -in 'UpArrow', 'K', 'W', 'LeftArrow', 'PageUp' }    { $sel = ($sel - 1 + $N) % $N; continue }
-            { $_ -in 'DownArrow', 'J', 'S', 'RightArrow', 'PageDown', 'Tab' } { $sel = ($sel + 1) % $N; continue }
-            'Enter' { $launch = $oses[$sel].Front; break }
-            { $_ -in 'Escape', 'Q', 'Spacebar' } { break }
-            default {
-                $d = [int][char]$k.KeyChar - 48
-                if ($d -ge 1 -and $d -le $N) { $sel = $d - 1 }
+# A console exits 10 when its own wheel was backed out of (anvil's venture wheel, esc):
+# that means "take me back to the OS wheel", so the wheel spins again.
+$BACK = 10
+while ($true) {
+    $launch = $null
+    $prevCursor = [Console]::CursorVisible
+    [Console]::Write("$E[?1049h$E[?25l")   # alt screen, hide cursor
+    try {
+        while ($true) {
+            $frame = (Render $sel) -join "$E[K`n"
+            [Console]::Write("$E[H$frame$E[K$E[J")
+            $k = [Console]::ReadKey($true)
+            switch ($k.Key) {
+                { $_ -in 'UpArrow', 'K', 'W', 'LeftArrow', 'PageUp' }    { $sel = ($sel - 1 + $N) % $N; continue }
+                { $_ -in 'DownArrow', 'J', 'S', 'RightArrow', 'PageDown', 'Tab' } { $sel = ($sel + 1) % $N; continue }
+                'Enter' { $launch = $oses[$sel].Front; break }
+                { $_ -in 'Escape', 'Q', 'Spacebar' } { break }
+                default {
+                    $d = [int][char]$k.KeyChar - 48
+                    if ($d -ge 1 -and $d -le $N) { $sel = $d - 1 }
+                }
             }
+            if ($k.Key -in 'Enter', 'Escape', 'Q', 'Spacebar') { break }
         }
-        if ($k.Key -in 'Enter', 'Escape', 'Q', 'Spacebar') { break }
+    } finally {
+        [Console]::Write("$E[?25h$E[?1049l")   # restore screen + cursor
+        [Console]::CursorVisible = $prevCursor
+        try { Set-Content (Join-Path $env:LOCALAPPDATA 'jarvis-os-wheel.last') $oses[$sel].Id -ErrorAction Stop } catch {}
     }
-} finally {
-    [Console]::Write("$E[?25h$E[?1049l")   # restore screen + cursor
-    [Console]::CursorVisible = $prevCursor
-    try { Set-Content (Join-Path $env:LOCALAPPDATA 'jarvis-os-wheel.last') $oses[$sel].Id -ErrorAction Stop } catch {}
-}
 
-$o = $oses[$sel]
-$goal = if ($o.Target) { "$($o.Metric) $ARR $($o.Target)" } else { $o.Metric }
-Write-Host "$(Rgb $o.Accent)$PTR $($o.Code)$RST $GREY$MID $goal$RST"
-if ($launch -eq 'jarvis') {
-    # the kernel has no console of its own -- JARVIS is a Claude Code session at the repo root
-    Push-Location $Root; try { & claude } finally { Pop-Location }
-} elseif ($launch) { & $launch }
+    if (-not $launch) { break }
+    $o = $oses[$sel]
+    $goal = if ($o.Target) { "$($o.Metric) $ARR $($o.Target)" } else { $o.Metric }
+    Write-Host "$(Rgb $o.Accent)$PTR $($o.Code)$RST $GREY$MID $goal$RST"
+    if ($launch -eq 'jarvis') {
+        # the kernel has no console of its own -- JARVIS is a Claude Code session at the repo root
+        Push-Location $Root; try { & claude } finally { Pop-Location }
+        break
+    }
+    & $launch
+    if ($LASTEXITCODE -ne $BACK) { break }
+}

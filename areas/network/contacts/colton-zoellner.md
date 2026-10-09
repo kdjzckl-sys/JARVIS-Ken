@@ -34,6 +34,7 @@ source_urls:
   - https://www.alpineassociatesmanagement.com/contact
 headline: "Two years from research to Alpine's arb desk"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Colton Zoellner

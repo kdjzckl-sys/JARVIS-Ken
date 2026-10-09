@@ -9,7 +9,8 @@ Create a new event type:
 - **Duration:** 20 min
 - **Location:** Google Meet or phone
 - **Buffer:** 10 min after
-- **Booking window:** 2–14 days out
+- **Availability: Friday and Saturday only** (Kenneth, 2026-10-07: calls Fri/Sat, Mon–Thu is marketing). Set it on this event's own schedule, not your account default, so other meetings aren't affected.
+- **Booking window:** up to 14 days out, **minimum notice 12 hours** (not 2 days). With only two call days a week, a 2-day minimum means someone who reads a post on Friday can't book until the following Friday.
 
 Add three **required** invitee questions:
 1. What made you book? *(one answer)*: LinkedIn post · Instagram · The Bottleneck newsletter · Someone referred me · Google search · Other

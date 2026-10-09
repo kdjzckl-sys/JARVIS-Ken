@@ -15,13 +15,15 @@ score_note: JPMorgan is the compass north star and this is an explicitly open-to
 apply_url: ""
 source_urls:
   - https://www.jpmorganchase.com/careers/explore-opportunities/programs/jpmcfellowship
-lead_urls: []
+lead_urls:
+  - https://app.joinrunway.io/explore/job/cmhxz3jbv002ejp044cdc0ut2
+  - https://prospectrockpartners.com/early-insight-programs-for-2027/
 crm_link: ""
 packet: none
 cv_variant: "S&T"
 sourced: 2026-08-11
 applied: ""
-revisit: 2026-10-15
+revisit: "2026-11-01"
 ---
 
 # JPMorganChase — JPMorganChase Fellowship Program
@@ -116,3 +118,4 @@ ask, not now against an unopened application.
   Morgan Stanley and Standard Chartered.
 - 2026-08-24 - Re-verified LIVE first-party. **Eligibility re-quoted verbatim and it resolves an ambiguity this file has carried: "sophomore students, including, without limitation, Black, Hispanic and Latino students, who are interested in exploring career opportunities."** **The phrase "including, without limitation" means this is NOT affinity-restricted** - it is a sophomore programme with an inclusion emphasis, not one of the affinity-gated programmes this board has correctly killed (Jefferies J-NOBLE/J-VETS/J-WIN, JPMorgan Advancing Black Pathways, Moelis Young Leaders). **Recorded explicitly so no future pass mistakenly moves it onto the affinity-gated list on a skim.** Format re-quoted: **"a five-week paid, full-time summer fellowship held in select JPMorganChase offices."**
 - 2026-08-24 - **Still no published application dates and still no direct requisition URL.** The page states only *"only locations where this program is currently open will be displayed"*, which means **the requisition is the calendar** - there is no announcement page to watch and no notification signup was found. Held unchanged at **78, `watch`**, check **2026-10-15**. Standing note reinforced: this is one of the three programmes that **expire with his sophomore year and never return** (with Two Sigma New Seekers Summit and HRT Inside HRT), so the 10-15 check is not routine.
+- 2026-10-07 — OUTCRY S&T insight sweep re-verify: first-party page re-fetched, still no locations, tracks or dates listed ('only locations where this program is currently open will be displayed'). New lead: aggregator mirror of the 2026 cycle shows a 'CIB - Global Markets Track' (NY) with grad window Dec 2027-Summer 2028 and 3.2 GPA, i.e. a Markets track existed last cycle. Aggregator estimates 2027 apps open ~Nov 2026, deadline ~mid-Jan 2027 (estimated, not first-party). Still watch; revisit moved 10-15 -> 11-01. This is the single highest-value JPM markets door for him — packet same day it posts.

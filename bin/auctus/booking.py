@@ -30,5 +30,22 @@ def book(campaign: str, medium: str = "cta", content: str | None = None) -> str:
     return f"{BOOK_BASE}?{urlencode(q)}".replace("&", "&amp;")
 
 
+SITE = "https://auctussystemsops.com"
+
+
+def post_links(asset_id: str, issue_slug: str | None = None,
+               source: str = "linkedin-personal", medium: str = "post") -> dict:
+    """Plain-text links for a social post's first comment (NOT HTML-escaped).
+
+    utm_campaign is the asset id, so os/auctus/inbound/inbound.py can join a
+    visit or a booking back to the exact post. Same tail on both links.
+    """
+    tail = urlencode({"utm_source": source, "utm_medium": medium, "utm_campaign": asset_id})
+    out = {"utm": tail, "book": f"{BOOK_BASE}?{tail}"}
+    if issue_slug:
+        out["issue"] = f"{SITE}/newsletter/{issue_slug}?{tail}"
+    return out
+
+
 if __name__ == "__main__":
     print(book("site-home", content="hero"))

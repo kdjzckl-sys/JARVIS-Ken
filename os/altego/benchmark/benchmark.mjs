@@ -26,6 +26,9 @@ import * as BANK2 from './bank2.mjs';
 const HELD = process.env.BANK === '2';
 const ON = HELD ? BANK2.ON2 : BANK1.ON, NEUTRAL = HELD ? BANK2.NEUTRAL2 : BANK1.NEUTRAL;
 const SFX = HELD ? '-bank2' : '';
+// NOCHART=1 runs the GTM P2 friend path: no birth data, neutral trait graph (source:'none').
+// Needs an app build that supports a chart-less buildTraitGraph(). Flip is meaningless (always 0).
+const NOCHART = process.env.NOCHART === '1';
 
 // ALTEGO_ROOT points the bench at a worktree (e.g. C:/Users/lionelke/Downloads/altego-wt/dilemma).
 const ROOT = (process.env.ALTEGO_ROOT || 'C:/Users/lionelke/Downloads/Alt.-Ego-').replace(/\\/g, '/').replace(/\/$/, '');
@@ -150,8 +153,12 @@ for (let w = 0; w < WORKERS; w++) {
 }
 const one = jobs => jobs.map(j => {
   const E = ENGINE; E.reset(); E.newSession('Bench', '');
-  const v = E.intakeBirth(j.birth, j.birth.resolved); if (v && v.ok === false) return { err: 'intake' };
-  const chart = E.computeChart(); E.buildTraitGraph(); E.composePhase1Reveal();
+  let chart = { placements: [] };
+  if (j.nochart) { const tg = E.buildTraitGraph(); if (!tg || tg.source !== 'none') return { err: 'no neutral graph' }; }
+  else {
+    const v = E.intakeBirth(j.birth, j.birth.resolved); if (v && v.ok === false) return { err: 'intake' };
+    chart = E.computeChart(); E.buildTraitGraph(); E.composePhase1Reveal();
+  }
   E.PHASE2_PROMPTS.forEach((pr, i) => E.captureAnswer(pr.id, j.answers[i]));
   E.commitPhilosophy(j.phil);
   const o = E.runScoringPipeline(); if (!o.ok) return { err: o.error };
@@ -160,9 +167,9 @@ const one = jobs => jobs.map(j => {
            sun, asc: ((chart.placements.find(x => x.planet === 'ascendant') || {}).signKey) || null, el: chart.dominantElement, mo: chart.dominantModality };
 });
 const jobsFor = u => [
-  { birth: u.birth, answers: u.answers, phil: u.phil },
-  { birth: u.flipBirth, answers: u.answers, phil: u.phil },
-  { birth: u.birth, answers: u.retestAnswers, phil: u.retestPhil }
+  { birth: u.birth, answers: u.answers, phil: u.phil, nochart: NOCHART },
+  { birth: u.flipBirth, answers: u.answers, phil: u.phil, nochart: NOCHART },
+  { birth: u.birth, answers: u.retestAnswers, phil: u.retestPhil, nochart: NOCHART }
 ];
 const out = new Array(users.length);
 const CHUNK = 100;
@@ -233,7 +240,7 @@ const report = {
   cells: mapFin(G.cells)
 };
 fs.mkdirSync(RUNS, { recursive: true });
-const file = RUNS + report.meta.ran.replace(/[:.]/g, '-') + '-' + appCommit + '.json';
+const file = RUNS + report.meta.ran.replace(/[:.]/g, '-') + '-' + appCommit + (NOCHART ? '-nochart' : '') + (process.env.TAG ? '-' + process.env.TAG : '') + '.json';
 fs.writeFileSync(file, JSON.stringify(report));
 const h = report.headline;
 console.log(`HEADLINE top-1 ${h.top1.pct}% [${h.top1.lo}-${h.top1.hi}]  top-2 ${h.top2.pct}%  flip ${h.flip.pct}%  retest ${h.retest.pct}%  (n=${sigN}, errors ${errors})`);

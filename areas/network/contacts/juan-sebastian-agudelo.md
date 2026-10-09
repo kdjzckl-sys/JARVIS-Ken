@@ -31,6 +31,7 @@ source_urls:
   - https://advancement.shu.edu/about/alumni-board.html
 headline: "PGIM Private Alternatives, then capital raising"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Juan Sebastian Agudelo

@@ -127,15 +127,44 @@ async def _probe_gmail(t: Tab) -> dict:
     return {"cdp": True, "title": title, "text": text}
 
 
+# 2026-10-08: the inbox probe matched 31 limit notices from 10-05 and halted every
+# run two days later. Gmail's sending limit is a rolling 24 h, so the question is
+# whether a limit notice arrived in the last 24 h. Gmail's own `newer_than:1d`
+# answers that. If this search cannot be read, recent_limit stays None and
+# preflight falls back to the old fail-closed inbox-text check.
+RECENT_LIMIT_URL = ("https://mail.google.com/mail/u/0/#search/"
+                    + urllib.parse.quote('"reached a limit for sending mail" newer_than:1d'))
+_RECENT_JS = r"""(function(){
+  var main=document.querySelector('div[role="main"]'); if(!main) return null;
+  var rows=main.querySelectorAll('tr.zA').length;
+  var none=/No messages matched your search/i.test(main.innerText||'');
+  if(rows>0) return rows; if(none) return 0; return null;})()"""
+
+
+async def _probe_recent_limit(t: Tab):
+    for _ in range(20):
+        await asyncio.sleep(1.5)
+        v = await t.ev(_RECENT_JS)
+        if v is not None:
+            return v
+    return None
+
+
 def probe_gmail() -> dict:
-    """Read-only look at the Gmail Chrome on 9222: which account, any limit banner."""
+    """Read-only look at the Gmail Chrome on 9222: which account, any limit banner,
+    and how many limit notices arrived in the last 24 h (recent_limit)."""
     port = mbx.MAILBOXES["gmail"]["port"]
     if not cdp_up(port):
         return {"cdp": False, "title": "", "text": ""}
     try:
-        return asyncio.run(_with_tab(port, "https://mail.google.com/mail/u/0/#inbox", _probe_gmail))
+        out = asyncio.run(_with_tab(port, "https://mail.google.com/mail/u/0/#inbox", _probe_gmail))
     except Exception as exc:  # noqa: BLE001
         return {"cdp": False, "title": "", "text": "", "error": repr(exc)}
+    try:
+        out["recent_limit"] = asyncio.run(_with_tab(port, RECENT_LIMIT_URL, _probe_recent_limit))
+    except Exception:  # noqa: BLE001
+        out["recent_limit"] = None
+    return out
 
 
 # ------------------------------------------------------------------ outlook

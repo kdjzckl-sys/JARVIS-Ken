@@ -1,0 +1,15 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your crew dropped the limb. Billing never followed.",
+  "stat": {
+    "value": "Dropped ≠ Invoiced",
+    "label": "Tree jobs confirmed matched to a closed client invoice",
+    "imagePrompt": "dark cinematic arborist crew removing a tree limb at dusk, safety harness, chainsaw, moody violet tones, no faces, minimal"
+  },
+  "outro": "Comment the last drop that closed before billing caught up. I'll send the drop trigger, the invoice match, and the agent that runs it. (//limbgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a crew problem. They had a drop-to-invoice seam.\nThe job is done the moment the crew lead photographs the cleared limb, not at the office's week-end billing run. Seven drops ran past that signoff for the same regional HOA portfolio, and the photo was never missing — it was logged and sitting in the same crew lead's tablet the whole time, and the work order never got any less clear. Nothing on the crew lead's tablet ever flags a completed drop that hasn't been matched to a closed invoice, so the gap holds until someone goes looking for it. The only job still open is the one the crew lead left open on purpose — a storm-damage claim still waiting on the insurance adjuster's site visit, by design, not a miss.\n→ @auctussystemsandops (//limbgap)",
+  "hashtags": ["#treeservice", "#fieldserviceops", "#revenuecycle", "#opsautomation", "#agenticAI"]
+}

@@ -33,6 +33,7 @@ source_urls:
   - https://www.sqa-us.org/leadership
 headline: "Deutsche Bank quant to Bessemer, plus the classroom"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Edward N.W. Aw

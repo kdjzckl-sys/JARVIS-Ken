@@ -1,4 +1,4 @@
-// Full new-user journey for Alt. Ego: entry -> birth -> chart -> reconfirm -> prompts -> dilemmas
+// Full new-user journey for Alt. Ego: entry -> [birth -> chart -> reconfirm | P2: none] -> prompts -> dilemmas
 // -> reveal -> worlds picker -> each world.
 //
 // LOCAL (no DB):  node e2e-intake.mjs [base=http://localhost:3077] [chromium|webkit]
@@ -63,14 +63,21 @@ try {
   }))));
 
   // Birth step typed like a person (WebKit ignores the DOM value setter on the geo lookup).
+  // Birth-first builds show the form right after Begin Initiation; GTM P2 (birth optional)
+  // builds go straight to the prompts and offer birth after the reveal (tested below).
+  const fillBirth = async (submitText) => {
+    await p.fill('input[name=rawName]', 'Test User');
+    await p.fill('input[name=rawDate]', '2006-06-15');
+    await p.fill('input[name=rawTime]', '14:30');
+    await p.fill('#rawPlaceText', 'New York');
+    await p.waitForSelector('#birthplace-results .geo-item', { timeout: 15000 });
+    await p.click('#birthplace-results .geo-item');
+    await p.click('text=' + submitText); await p.waitForTimeout(1500);
+  };
   await p.click('text=Begin Initiation'); await p.waitForTimeout(800);
-  await p.fill('input[name=rawName]', 'Test User');
-  await p.fill('input[name=rawDate]', '2006-06-15');
-  await p.fill('input[name=rawTime]', '14:30');
-  await p.fill('#rawPlaceText', 'New York');
-  await p.waitForSelector('#birthplace-results .geo-item', { timeout: 15000 });
-  await p.click('#birthplace-results .geo-item');
-  await p.click('text=See My Chart'); await p.waitForTimeout(1500);
+  const birthFirst = await p.evaluate(() => (document.querySelector('.screen.active') || {}).id === 'intake');
+  console.log('flow', birthFirst ? 'birth-first' : 'birth-optional (P2)');
+  if (birthFirst) await fillBirth('See My Chart');
 
   // Generic driver: fill what is visible, pick a choice, press the forward button.
   const FWD = /^(begin|continue|next|submit|confirm|reveal|see|finish|done|i'?m ready|start|enter|proceed|lock|save|that'?s me|yes|compute|calculate|initiate|show|open|go|accept|keep|this is|it fits|correct|onward)/i;
@@ -121,6 +128,31 @@ try {
   const reveal = await p.evaluate(() => ({ screen: (document.querySelector('.screen.active') || {}).id, archetype: (document.querySelector('.reveal-archetype') || {}).innerText }));
   console.log('REVEAL', JSON.stringify(reveal));
   await p.screenshot({ path: OUT + 'e2e-' + tag + '-reveal.png' });
+
+  // ---- P2: opt-in birth after the reveal. Archetype must NOT change. ----
+  const unlockBtn = await p.$('#origin-unlock:not([hidden]) .origin-unlock-btn');
+  if (unlockBtn) {
+    const before = await p.evaluate(() => state && state.archetype && (state.archetype.primaryKey + '/' + state.archetype.secondaryKey));
+    await unlockBtn.scrollIntoViewIfNeeded(); await unlockBtn.click(); await p.waitForTimeout(800);
+    await fillBirth('Unlock my Origin Report');
+    const u = await p.evaluate(() => ({ screen: (document.querySelector('.screen.active') || {}).id,
+      chart: !!(ENGINE.store.get(ENGINE.KEYS.chart) || {}).placements, tg: (ENGINE.store.get(ENGINE.KEYS.traitGraph) || {}).source,
+      err: (document.getElementById('intake-errors') || {}).hidden === false ? document.getElementById('intake-errors').innerText : null }));
+    await p.screenshot({ path: OUT + 'e2e-' + tag + '-unlock.png' });
+    // Continue on the report returns to where the user came from (originUnlockReturn).
+    // The report plays a "Reading your chart" animation first; wait for the real button.
+    const cont = await p.waitForSelector('#phase1-reveal button[onclick="confirmPhase1()"]', { state: 'visible', timeout: 45000 }).catch(() => null);
+    await p.screenshot({ path: OUT + 'e2e-' + tag + '-unlock-report.png' });
+    if (cont) {
+      await cont.scrollIntoViewIfNeeded();
+      await cont.click({ timeout: 8000 }).catch(e => console.log('CLICKFAIL', e.message.split('\n')[0]));
+      await p.waitForTimeout(2500);
+    } else console.log('UNLOCK report Continue never became visible');
+    const after = await p.evaluate(() => state && state.archetype && (state.archetype.primaryKey + '/' + state.archetype.secondaryKey));
+    const back = await p.evaluate(() => ({ screen: (document.querySelector('.screen.active') || {}).id, unlockHidden: document.getElementById('origin-unlock').hidden }));
+    console.log('UNLOCK', JSON.stringify({ ...u, back, archetypeBefore: before, archetypeAfter: after, unchanged: before === after }));
+    if (back.screen !== 'reveal') { await p.evaluate(() => window.showScreen && showScreen('reveal')); await p.waitForTimeout(1500); }
+  } else console.log('UNLOCK', 'no unlock button (birth-first build or chart already present)');
 
   // ---- Worlds: Enter your worlds -> picker -> tap Enter -> each tab -------
   const enter = await p.$('text=/enter your worlds/i');

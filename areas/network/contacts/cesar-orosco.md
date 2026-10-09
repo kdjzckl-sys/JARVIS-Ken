@@ -33,6 +33,7 @@ source_urls:
   - https://www.q-group.org/Governance-and-Administration
 headline: "Machine learning in the hunt for alpha at Vanguard"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Cesar Orosco

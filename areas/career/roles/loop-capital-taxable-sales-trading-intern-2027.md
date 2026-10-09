@@ -1,0 +1,144 @@
+---
+employer: Loop Capital Markets LLC
+role: "Taxable Sales & Trading 2027 Summer Intern"
+lane: s-and-t
+status: open
+term: Summer 2027 (June 7 to August 13, 2027; 10 weeks)
+class_years: "\"Enrollment as a rising college Junior or Senior in Summer of 2027 with a record of high academic achievement\""
+eligible: yes
+location: New York, NY (posting body "Location: New York, NY"; header lists Chicago, IL and New York, NY)
+opens: ""
+closes: ""
+date_confidence: stated
+score: 87
+score_note: "Eligibility 35/35: the posting admits rising juniors in Summer 2027, which is him, and the first apply screen asks exactly that. Edge 13/25: the FOMC engine is real rates work, but the posting names Bloomberg, which is not on his resume. Vector 20/20: a Fixed Income Sales & Trading desk seat in New York, which is the compass line itself. Timing 9/10: no close date stated, and '# of Openings: 1' means it can fill without warning. Logistics 10/10: NYC. Firm is 250 employees (Form ADV Item 5.A, 2026-03-17): Tier B."
+apply_url: https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05ebffe4f015ec51feda94112&id=8a7887a19fd3ba9001a01ae5c98413e5&source=&lang=en
+source_urls:
+  - https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05ebffe4f015ec51feda94112&id=8a7887a19fd3ba9001a01ae5c98413e5&source=&lang=en
+  - https://www.loopcapital.com/careers/internships/
+  - https://reports.adviserinfo.sec.gov/reports/ADV/43098/PDF/43098.pdf
+lead_urls: []
+crm_link: ""
+packet: drafted
+cv_variant: "S&T"
+ats: "pass (2026-10-09) — hard checks pass; 30.0% keyword coverage, misses are fixed income / sales / Loop nouns — not claimed beyond what he has done"
+reviewed: "2026-10-09"
+sourced: 2026-10-09
+applied: ""
+revisit: ""
+---
+
+# Loop Capital Markets — Taxable Sales & Trading 2027 Summer Intern
+
+## Why this fits (or doesn't)
+
+**This is the one live Summer 2027 sales-and-trading desk seat in New York that names his class year as eligible.**
+Loop Capital is a minority-owned investment bank and broker-dealer of 250 people (Form ADV Item 5.A). Its Fixed Income
+Sales & Trading Division covers *"arbitrage accounts, corporations, endowments, fund managers, hedge funds, insurance
+companies, municipalities"*. The intern works on that desk:
+- monitoring "trading desk inventory and product spreads and values";
+- answering client portfolio requests;
+- building "market monitors, pricing matrices, product-specific analysis, portfolio comparative analysis".
+
+The program runs **June 7 to August 13, 2027**, pays **$22-30/hour** (stated), and has **one opening**.
+
+The honest limits:
+- One seat means long odds.
+- The posting asks for "Bloomberg skills". His resume doesn't have them, and the packet doesn't claim them.
+- "Knowledge of fixed income preferred" is partly met by the FOMC engine, which is a rates model, not bond trading.
+
+## Eligibility check
+
+| Field | Posting says | Kenneth | Verdict |
+|---|---|---|---|
+| Year | "rising college Junior or Senior in Summer of 2027" | Finishes sophomore year spring 2027, so a rising junior in Summer 2027 | **yes** |
+| First apply screen | "Will you be a rising undergraduate junior or senior during summer 2027?" | | **Yes**, truthfully |
+| Academics | "record of high academic achievement" | GPA 3.9 | **yes** |
+| Skills | "Fundamental research, math, accounting and Bloomberg skills"; Microsoft Office | research, math, accounting (CIMs/P&Ls), Excel; **no Bloomberg** | partial |
+| Location | New York, NY | Hoboken | **yes** |
+
+No close date is printed. The internships landing page still describes the 2026 program; the Paycor requisition is the
+2027 one.
+
+## Referral path
+
+None in CRM (no Loop Capital contact in `areas/network/contacts/`; the `alumni/pipeline.md` hits are list entries, not
+contacts). The posting gives hr@loopcapital.com as the internship inbox. That is a firm address, not a person, and
+extro owns any message to it.
+
+## Packet
+
+**Loop Capital - Taxable Sales & Trading 2027 Summer Intern (New York) · closes: none stated, 1 opening · ~15 minutes.**
+
+**Apply here:** the Paycor requisition (Job Id 415):
+https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05ebffe4f015ec51feda94112&id=8a7887a19fd3ba9001a01ae5c98413e5&source=&lang=en
+then "Apply for this Position".
+
+**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from `C:\Users\lionelke\Downloads\resume-2026-08\` (the `cv_route`
+pick). ATS 2026-10-09: hard checks PASS (5,692 chars; name, email, phone, LinkedIn parse; sections intact). Keyword
+coverage is 30%. The misses are "fixed income", "sales" and Loop's own nouns. The S&T page never uses the words "fixed
+income", and nothing was added that he hasn't done. The letter below carries the rates work in plain words.
+
+### The form
+
+**Screen 1 (read 2026-10-09):** "Will you be a rising undergraduate junior or senior during summer 2027?" → **Yes**. True:
+he finishes sophomore year in spring 2027.
+
+**Later screens were not read.** They sit behind that answer, and hunter does not step through a live application. Expect
+Paycor's standard contact fields plus a resume upload, and possibly a cover-letter upload. Answers from `profile.yml`: Kenneth ·
+Lionel · lionelke@shu.edu · 917-703-1115 · linkedin.com/in/kenneth-lionel73 · authorized to work in the US: **Yes** ·
+sponsorship: **No** · expected graduation **May 2029**. If a "how did you hear" field appears: the Loop Capital careers
+page. If the form doesn't ask for a cover letter, attach it anyway wherever it takes "additional documents".
+
+### Cover letter — save as PDF (~200 words)
+
+> Dear Loop Capital Recruiting Team,
+>
+> I've built a trading desk in miniature: a limit order book simulator where a market-making seat quotes inventory against an execution seat, calibrated against 1.2 million messages of real NASDAQ order-book data. I'd like to spend next summer learning the real version on your Taxable Sales & Trading desk in New York.
+>
+> My closest work to rates is a model of the Federal Reserve's reaction function: an ordered logit fitted on 36 years of FOMC decisions and scored walk-forward across 233 meetings, with 84.6% directional accuracy against a 68.7% always-hold baseline. When I benchmarked it against the fed funds futures strip, the market was better on the meetings where the Fed moved, and I published that. A desk that prices bonds every day is where I'd learn why.
+>
+> The sales half of the seat isn't abstract to me either. I've carried a quota in door-to-door field sales. And at Acquisition Network I read CIMs, P&Ls and full financial statements for more than 300 lower middle-market companies, which is the same statement work a view on an issuer starts from.
+>
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, and I'll be a rising junior next summer.
+>
+> Sincerely,
+> Kenneth Lionel
+
+### Short-answer bank (phone screen)
+
+**Why Loop?**
+> Because of how this seat is written. The posting puts the intern between the two desks: supporting "the interactions between Sales and Trading" and moving data "between each group". At a firm of 250 people, that means seeing how a client request turns into a trade, not just one side of it.
+
+**What does "taxable" mean on this desk?**
+> Taxable fixed income as opposed to tax-exempt municipal bonds: Treasuries, agencies, corporates, taxable munis, securitized products. Loop runs a separate municipal desk, which is why the two internships are posted separately.
+
+**Why fixed income, if your resume is mostly equities?**
+> The equity work taught me how to build and defend a thesis. The FOMC model taught me that rates sit underneath every one of those theses, and that the market prices them better than my model did. I'd rather learn the market that moves everything else first.
+
+**Talk me through a bond you'd buy.** ⚠ **YOURS.** Don't improvise a CUSIP. Pick one real investment-grade name and price it against its Treasury curve from public data the week of the call. Know its yield, its spread, roughly its duration, and why the spread is wide or tight.
+
+**Have you used Bloomberg?** ⚠ **Answer honestly.** No, unless you've completed Bloomberg Market Concepts by then. In that case say so, and only then.
+
+### What's missing — you must supply
+
+1. **The later Paycor screens**, answered from `profile.yml` on the day.
+2. **The cover letter as a PDF.**
+3. **Bloomberg:** the posting names it and it isn't on the resume. The posting has no close date, so **Bloomberg Market Concepts** (free in many university labs, ~8 hours) can be finished before you submit. If you do it, add one sentence to the letter. If you don't, the letter stays silent and you answer honestly on the call.
+4. **PowerPoint:** the posting names it, and the resume lists Excel only. Don't claim it unless it's true.
+5. **The field-sales line:** confirm "carried a quota in door-to-door field sales" is how you'd describe the WOW role. It comes from your profile, not the resume.
+
+## Log
+
+- 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep (broker-dealer slice). First-party: Loop's Paycor requisition
+  (Job Id 415), linked from loopcapital.com/careers. Full text read; the first apply screen read via GET (a single
+  knockout question; later screens not opened, because hunter does not step through a live application). Headcount: Form
+  ADV Item 5.A = 250 (CRD 43098, 2026-03-17). Sibling req: Municipal Sales & Trading 2027 Summer Intern (Job Id 417, same
+  window), held at watch in `loop-capital-municipal-sales-trading-intern-2027.md`.
+- 2026-10-09 — ATS on the S&T PDF: PASS, 30% coverage. **reviewer:** no unsupported claim; one stretch and five content fixes.
+  - **Stretch:** "The rates side isn't new to me" overstated one Fed-policy model as rates experience. It now reads "My closest work to rates".
+  - **Weak opening:** it restated the posting. The letter now opens with the order-book simulator's market-making seat as his inventory and spreads evidence.
+  - **Sales half of the seat:** it was missing entirely; the quota-carrying field-sales role is now in the letter (a profile fact, flagged for his confirmation).
+  - **M&A sourcing:** it is now tied to the issuer read a taxable desk makes.
+  - **Bloomberg:** the unsupported "learn it in the first week" promise is cut. BMC-before-submit is in what's missing, and PowerPoint is flagged too.
+  - **Short answers:** the generic "Why Loop?" is rewritten around the posting's between-the-desks wording, and a "what does taxable mean" prep answer is added.

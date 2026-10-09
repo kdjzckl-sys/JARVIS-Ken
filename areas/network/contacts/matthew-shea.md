@@ -32,6 +32,7 @@ source_urls:
   - https://www.needhamco.com/team/matthew-shea/
   - https://api.brokercheck.finra.org/search/individual?query=Matthew%20Shea
 headline: "Research associate to named analyst"
+queued_at: "2026-10-07"
 ---
 
 # Matthew Shea

@@ -1,0 +1,358 @@
+{
+ "platform": "youtube",
+ "handle": "Duolingo",
+ "cohort": "closest_analog",
+ "why": "Gamified habit app, best-known consumer social account; mascot-first, product sometimes.",
+ "collected": "2026-10-07",
+ "listed_n": 35,
+ "median_views_listed": 849000,
+ "listing": [
+  {
+   "id": "3OTzXpz0rOw",
+   "views": 69000,
+   "duration": null,
+   "pos": 0
+  },
+  {
+   "id": "uPi4W0Y5yrw",
+   "views": 671000,
+   "duration": null,
+   "pos": 1
+  },
+  {
+   "id": "a57Vbx_xF50",
+   "views": 155000,
+   "duration": null,
+   "pos": 2
+  },
+  {
+   "id": "qNS0LGa8yz0",
+   "views": 344000,
+   "duration": null,
+   "pos": 3
+  },
+  {
+   "id": "1oqRhY_vqpg",
+   "views": 597000,
+   "duration": null,
+   "pos": 4
+  },
+  {
+   "id": "tRaCTK0sswY",
+   "views": 552000,
+   "duration": null,
+   "pos": 5
+  },
+  {
+   "id": "RiE4QSsGayM",
+   "views": 612000,
+   "duration": null,
+   "pos": 6
+  },
+  {
+   "id": "gQhJ9O3GV3E",
+   "views": 621000,
+   "duration": null,
+   "pos": 7
+  },
+  {
+   "id": "cPmbcPBncH0",
+   "views": 1700000,
+   "duration": null,
+   "pos": 8
+  },
+  {
+   "id": "O5SimBldLJM",
+   "views": 1500000,
+   "duration": null,
+   "pos": 9
+  },
+  {
+   "id": "Xubw1ZCjJ9U",
+   "views": 1200000,
+   "duration": null,
+   "pos": 10
+  },
+  {
+   "id": "rXYoms8nhKA",
+   "views": 947000,
+   "duration": null,
+   "pos": 11
+  },
+  {
+   "id": "-Bkt-ZBwj8w",
+   "views": 820000,
+   "duration": null,
+   "pos": 12
+  },
+  {
+   "id": "vlrCJuCObSk",
+   "views": 832000,
+   "duration": null,
+   "pos": 13
+  },
+  {
+   "id": "M1GGFK_aao4",
+   "views": 745000,
+   "duration": null,
+   "pos": 14
+  },
+  {
+   "id": "8YEMFwI_i2s",
+   "views": 831000,
+   "duration": null,
+   "pos": 15
+  },
+  {
+   "id": "2dicZEVvrvE",
+   "views": 1300000,
+   "duration": null,
+   "pos": 16
+  },
+  {
+   "id": "4rgOooSWJ3U",
+   "views": 849000,
+   "duration": null,
+   "pos": 17
+  },
+  {
+   "id": "bcY8L6FUNOA",
+   "views": 636000,
+   "duration": null,
+   "pos": 18
+  },
+  {
+   "id": "KOs_Ya4XKos",
+   "views": 862000,
+   "duration": null,
+   "pos": 19
+  },
+  {
+   "id": "jVDSA75o-g0",
+   "views": 1200000,
+   "duration": null,
+   "pos": 20
+  },
+  {
+   "id": "i4X1C1p12wQ",
+   "views": 430000,
+   "duration": null,
+   "pos": 21
+  },
+  {
+   "id": "gBXzfpLE-vY",
+   "views": 1600000,
+   "duration": null,
+   "pos": 22
+  },
+  {
+   "id": "QHAgqojU7rs",
+   "views": 1800000,
+   "duration": null,
+   "pos": 23
+  },
+  {
+   "id": "whKzx-xTGK8",
+   "views": 940000,
+   "duration": null,
+   "pos": 24
+  },
+  {
+   "id": "27HcNkSKcG8",
+   "views": 872000,
+   "duration": null,
+   "pos": 25
+  },
+  {
+   "id": "HkYCza_IU3Y",
+   "views": 1900000,
+   "duration": null,
+   "pos": 26
+  },
+  {
+   "id": "-qfU-umaiCM",
+   "views": 1200000,
+   "duration": null,
+   "pos": 27
+  },
+  {
+   "id": "QhMY1vg005A",
+   "views": 783000,
+   "duration": null,
+   "pos": 28
+  },
+  {
+   "id": "Nnis_p3XP9M",
+   "views": 680000,
+   "duration": null,
+   "pos": 29
+  },
+  {
+   "id": "ftoAGv4KSlM",
+   "views": 1000000,
+   "duration": null,
+   "pos": 30
+  },
+  {
+   "id": "NOihw8N3kzE",
+   "views": 1200000,
+   "duration": null,
+   "pos": 31
+  },
+  {
+   "id": "oF30TJmcH3M",
+   "views": 842000,
+   "duration": null,
+   "pos": 32
+  },
+  {
+   "id": "pJ0gzrAq3sI",
+   "views": 1600000,
+   "duration": null,
+   "pos": 33
+  },
+  {
+   "id": "e5OCWOMvlSk",
+   "views": 1500000,
+   "duration": null,
+   "pos": 34
+  }
+ ],
+ "videos": [
+  {
+   "id": "HkYCza_IU3Y",
+   "title": "dança meu bombo",
+   "description": "",
+   "upload_date": "20260901",
+   "timestamp": 1788287361,
+   "duration": 8,
+   "view_count": 1948746,
+   "like_count": 46933,
+   "comment_count": 3500,
+   "repost_count": null,
+   "channel_follower_count": 6940000,
+   "uploader": "Duolingo",
+   "track": null,
+   "artist": null,
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.youtube.com/watch?v=HkYCza_IU3Y",
+   "language": null,
+   "url": "https://www.youtube.com/shorts/HkYCza_IU3Y",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 1
+  },
+  {
+   "id": "QHAgqojU7rs",
+   "title": "keep your streak or smell my feet",
+   "description": "",
+   "upload_date": "20260903",
+   "timestamp": 1788455239,
+   "duration": 15,
+   "view_count": 1850985,
+   "like_count": 48385,
+   "comment_count": 3300,
+   "repost_count": null,
+   "channel_follower_count": 6940000,
+   "uploader": "Duolingo",
+   "track": null,
+   "artist": null,
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.youtube.com/watch?v=QHAgqojU7rs",
+   "language": "pt",
+   "url": "https://www.youtube.com/shorts/QHAgqojU7rs",
+   "sub_tracks": {
+    "pt-orig": "https://www.youtube.com/api/timedtext?v=QHAgqojU7rs&ei=o8zGapC9LrOCkucPobvl0AI&caps=asr&opi=112496729&xoaf=5&xowf=1&xospf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=1791438611&sparams=ip%2Cipbits%2Cexpire%2Cv%2Cei%2Ccaps%2Copi%2Cxoaf&signature=645B301558E0245F0C9AED56DFD0AE1BDA6DF0F4.34294C27F2670B67EC36E7962A2D7D4876AC310F&key=yt8&kind=asr&lang=pt&fmt=vtt"
+   },
+   "sampled_on": "2026-10-07",
+   "listed_rank": 2
+  },
+  {
+   "id": "cPmbcPBncH0",
+   "title": "this lesson was ez @Kaien-Nuen @angelinazhqq",
+   "description": "",
+   "upload_date": "20260925",
+   "timestamp": 1790364812,
+   "duration": 8,
+   "view_count": 1793532,
+   "like_count": 36834,
+   "comment_count": 4200,
+   "repost_count": null,
+   "channel_follower_count": 6940000,
+   "uploader": "Duolingo",
+   "track": null,
+   "artist": null,
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.youtube.com/watch?v=cPmbcPBncH0",
+   "language": "en",
+   "url": "https://www.youtube.com/shorts/cPmbcPBncH0",
+   "sub_tracks": {
+    "en-orig": "https://www.youtube.com/api/timedtext?v=cPmbcPBncH0&ei=sMzGarPSO_3ay_sP-cqXwQw&caps=asr&opi=112496729&xoaf=5&xowf=1&xospf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=1791438625&sparams=ip%2Cipbits%2Cexpire%2Cv%2Cei%2Ccaps%2Copi%2Cxoaf&signature=D98E3AA19DD091B11905E1364FE1CFA4FD2BE86E.360B1B6B951B9D64E623F61E6A99708C30414D41&key=yt8&kind=asr&lang=en&variant=gemini&fmt=vtt"
+   },
+   "sampled_on": "2026-10-07",
+   "listed_rank": 3
+  },
+  {
+   "id": "4rgOooSWJ3U",
+   "title": "petah… the owl is here… #robertloggia 🎨: @brerbo",
+   "description": "",
+   "upload_date": "20260910",
+   "timestamp": 1789073410,
+   "duration": 33,
+   "view_count": 849118,
+   "like_count": 26058,
+   "comment_count": 1200,
+   "repost_count": null,
+   "channel_follower_count": 6940000,
+   "uploader": "Duolingo",
+   "track": null,
+   "artist": null,
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.youtube.com/watch?v=4rgOooSWJ3U",
+   "language": "en",
+   "url": "https://www.youtube.com/shorts/4rgOooSWJ3U",
+   "sub_tracks": {
+    "en-orig": "https://www.youtube.com/api/timedtext?v=4rgOooSWJ3U&ei=vszGaqX1FOOEkucPoK6QgA4&caps=asr&opi=112496729&xoaf=5&xowf=1&xospf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=1791438638&sparams=ip%2Cipbits%2Cexpire%2Cv%2Cei%2Ccaps%2Copi%2Cxoaf&signature=CB94820CDA461323F693DD4FE8BD49E84741EA0A.31BDEFFC3D2F4FDF4CB35E75D0BDCBF241874362&key=yt8&kind=asr&lang=en&variant=gemini&fmt=vtt"
+   },
+   "sampled_on": "2026-10-07",
+   "listed_rank": 18
+  },
+  {
+   "id": "gBXzfpLE-vY",
+   "title": "someone vandalized hq this morning. i’m not okay. 🥺",
+   "description": "",
+   "upload_date": "20260904",
+   "timestamp": 1788552446,
+   "duration": 9,
+   "view_count": 1635845,
+   "like_count": 32279,
+   "comment_count": 3200,
+   "repost_count": null,
+   "channel_follower_count": 6940000,
+   "uploader": "Duolingo",
+   "track": null,
+   "artist": null,
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.youtube.com/watch?v=gBXzfpLE-vY",
+   "language": "en",
+   "url": "https://www.youtube.com/shorts/gBXzfpLE-vY",
+   "sub_tracks": {
+    "en-orig": "https://www.youtube.com/api/timedtext?v=gBXzfpLE-vY&ei=38zGar-0F_S1kucPme3ssA0&caps=asr&opi=112496729&xoaf=5&xowf=1&xospf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=1791438671&sparams=ip%2Cipbits%2Cexpire%2Cv%2Cei%2Ccaps%2Copi%2Cxoaf&signature=4E9D62BE80FA3F20E71BACC99786D1F91AFADA23.7A8D4A2103A5484C520E581F1D9D4376127EF909&key=yt8&kind=asr&lang=en&variant=gemini&fmt=vtt"
+   },
+   "sampled_on": "2026-10-07",
+   "listed_rank": 4
+  }
+ ],
+ "listing_views_refreshed": {
+  "HkYCza_IU3Y": 1900000,
+  "QHAgqojU7rs": 1800000,
+  "cPmbcPBncH0": 1700000,
+  "4rgOooSWJ3U": 849000,
+  "gBXzfpLE-vY": 1600000
+ }
+}

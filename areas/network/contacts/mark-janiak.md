@@ -32,6 +32,7 @@ source_urls:
   - https://advancement.shu.edu/get-involved/business-mentorship-program.html
 headline: "A Stillman mentor at Blackstone: which business?"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Mark Janiak

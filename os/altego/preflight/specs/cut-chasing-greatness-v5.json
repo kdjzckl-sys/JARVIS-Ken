@@ -1,0 +1,47 @@
+{
+ "id": "cut-chasing-greatness-v5",
+ "kind": "cut",
+ "title": "POST-PACK #8 chasing-greatness v5 (real-athlete cut)",
+ "account": "altdotego",
+ "media": "os/altego/reels/2026-10-05-chasing-greatness/pagani/preview/REAL-athlete_cut_v5-fullbleed_pop_1080x1920_30fps.mp4",
+ "derive": {},
+ "labels": {
+  "shows_product": false,
+  "format_sc": "lifestyle_broll",
+  "format_sr": "faceless_broll",
+  "text_style": "designed_headline",
+  "font_class": "designed_sans",
+  "first_frame_text": "Chasing Greatness",
+  "grade": "natural",
+  "hook_sc": "visual_spectacle",
+  "hook_type": "other",
+  "human": "face",
+  "founder_on_camera": false,
+  "on_screen_text": true,
+  "trend_audio": false,
+  "audio_mode": "music_or_unknown",
+  "transition": "mixed",
+  "cta_sc": "link_in_bio",
+  "cta_sr": "other",
+  "shots_s": [
+   2.0,
+   2.0,
+   3.0,
+   2.5,
+   2.5
+  ],
+  "caption": "chasing greatness. your own.\nlink in bio."
+ },
+ "house": {
+  "end_card": "link_in_bio",
+  "footage": "third_party_broadcast",
+  "notes": [
+   "shots declared from pagani/README + MEMORY 2026-10-06 (whips F60/F120, Bolt F120-209, card F210, end card); not measured",
+   "face_in_first_second left UNKNOWN: the frame-1 face read needs a look at the cover",
+   "format lifestyle_broll is the closest lab vocab for a borrowed sports montage with no product: a judgment call",
+   "trend_audio False as rendered; if a trending track is added in the IG app, SR H14 flips to FLAG"
+  ]
+ },
+ "post_pack_number": 8,
+ "label_source": "labels declared by PRISM 2026-10-08 from build source + POST-PACK/LEDGER/CRITIQUE; judgment calls, same vocab as the labs"
+}

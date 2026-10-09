@@ -31,6 +31,7 @@ source_urls:
   - https://www.stjohns.edu/news-media/news/2026-06-23/40-under-40-honorees
 headline: "Storytelling and investment product at Fidelity"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Lubna Lundy

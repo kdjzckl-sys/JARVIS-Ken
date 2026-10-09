@@ -1,0 +1,65 @@
+{
+  "run": "os/forge/ventures/alt-ego/council/2026-10-08",
+  "counted_at": "2026-10-08T23:51:38",
+  "seated": 7,
+  "need": 4,
+  "quorum": 5,
+  "invest": 1,
+  "pass": 6,
+  "void": 0,
+  "rounds": 1,
+  "close": false,
+  "verdict": "KILL",
+  "tally": "1-6",
+  "seats": [
+    {
+      "seat": "graham",
+      "vote": "PASS",
+      "confidence": "MEDIUM",
+      "round": 1,
+      "note": ""
+    },
+    {
+      "seat": "thiel",
+      "vote": "PASS",
+      "confidence": "HIGH",
+      "round": 1,
+      "note": ""
+    },
+    {
+      "seat": "bezos",
+      "vote": "PASS",
+      "confidence": "MEDIUM",
+      "round": 1,
+      "note": ""
+    },
+    {
+      "seat": "jobs",
+      "vote": "PASS",
+      "confidence": "MEDIUM",
+      "round": 1,
+      "note": ""
+    },
+    {
+      "seat": "andreessen",
+      "vote": "PASS",
+      "confidence": "MEDIUM",
+      "round": 1,
+      "note": ""
+    },
+    {
+      "seat": "hoffman",
+      "vote": "INVEST",
+      "confidence": "LOW",
+      "round": 1,
+      "note": ""
+    },
+    {
+      "seat": "musk",
+      "vote": "PASS",
+      "confidence": "HIGH",
+      "round": 1,
+      "note": ""
+    }
+  ]
+}

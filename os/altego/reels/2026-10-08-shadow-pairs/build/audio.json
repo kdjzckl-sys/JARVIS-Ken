@@ -1,0 +1,7 @@
+{
+  "_note": "A minor drone, low kick on each cut, a rising swell into every shadow reveal, slow A-minor pulse.",
+  "pad": [[55, 0.08, 0.2], [110, 0.05, 0.33], [164.81, 0.025, 0.5]],
+  "kick_amp": 0.9, "kick_lo": 45, "kick_hi": 140,
+  "swell": [220, 0.10],
+  "pulse": {"bpm": 75, "div": 2, "notes": [440, 523.25, 659.25, 523.25], "amp": 0.045, "decay": 7, "start": 0.2}
+}

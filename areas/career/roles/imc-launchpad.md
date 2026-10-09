@@ -1,0 +1,45 @@
+---
+employer: "IMC Trading"
+role: "IMC Launchpad"
+lane: "s-and-t"
+status: "watch"
+term: "Two-day discovery program (cycle dates not published)"
+class_years: "\"Second-year students interested in software engineering or quantitative trading roles.\" Also: \"Those with quantitative and computer science-related backgrounds.\" (first-party)"
+eligible: "yes"
+location: "Chicago (in person)"
+opens: ""
+closes: ""
+date_confidence: "estimated"
+score: 58
+score_note: "Eligibility is clean — 'second-year students' is him today — and a Math Finance student who ships Python/TypeScript is a credible quant-trading applicant. Capped by career vector (prop market-making, not bank S&T), Chicago travel during term, and no dates published anywhere first-party."
+apply_url: ""
+source_urls:
+  - https://www.imc.com/us/careers/students-graduates/programs/launchpad
+  - https://www.imc.com/us/careers/students-graduates/programs
+lead_urls:
+  - https://www.tradermath.org/articles/imc-launchpad-guide
+crm_link: ""
+packet: none
+cv_variant: "S&T"
+ats: ""
+reviewed: ""
+sourced: 2026-10-07
+applied: ""
+revisit: "2026-11-15"
+---
+# IMC Trading — IMC Launchpad
+
+## Why this fits (or doesn't)
+A real sophomore-only on-ramp at a top market maker. The trading track is markets work; the quant/CS screen is one he can pass on substance (math major, production code). Not the compass seat, but a reps-and-credential play for markets interviews.
+
+## Eligibility check
+Stated 'second-year students' with no grad window. He is a second-year in fall 2026, so eligible for whichever cycle runs this academic year. Re-read for a grad window when an application posts.
+
+## Referral path
+none in CRM.
+
+## Packet
+None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep rules.
+
+## Log
+- 2026-10-07 — Sourced in OUTCRY S&T insight sweep. First-party program page verified (eligibility, Chicago); no dates, status or apply link published. Watch 58, revisit 2026-11-15.

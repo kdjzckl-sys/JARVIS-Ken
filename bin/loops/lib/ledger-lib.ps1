@@ -34,10 +34,26 @@
 # the reason is auditable, and the dedup check reads them - otherwise the reflector
 # happily re-derives a lesson that was retired last week, forever.
 #
+# EVIDENCE TIERS (2026-10-08). Three, and the order is enforced here, not in prose:
+#   [GT]   2  our own outcomes (performance.jsonl, booked calls, beta starts)
+#   [MKT]  1  gated market labs: other accounts' posts, reach vs each account's own
+#             median, written ONLY by reflect-mkt.ps1 via `curate.ps1 -FromMkt`
+#   (none) 0  judge-taste: what the rubric rewarded
+# A delta from a LOWER tier can never CONTRADICT, RETIRE or REVISE a lesson of a higher
+# tier. A delta from a HIGHER tier that CONTRADICTs a lower one retires it outright. Same
+# tier = counters. Before this, a judge-taste RETIRE could silently delete a [GT] lesson.
+# Over cap, the higher tier survives first; the [MKT] slot budget (curate -MktMax) is
+# what stops borrowed market evidence from evicting all of the craft.
+#
 # PS 5.1 / ASCII-only. Dot-source it:  . "$PSScriptRoot\lib\ledger-lib.ps1"
 
 $script:LedgerActiveHeading  = '## Lessons (newest first)'
 $script:LedgerRetiredHeading = '## Retired'
+# Write-Ledger emits this line under `## Retired`. Read-Ledger used to keep it as a Tail
+# line, so every write appended one more copy (aston-content.md had 10, network-outreach
+# 26 on 2026-10-08). It is regenerated on write, so dropping it on read is lossless.
+$script:LedgerRetiredBoilerplate = 'Kept for audit and to stop the reflector re-deriving what was already ruled out.'
+$script:LedgerMktNoteMarker      = '<!-- mkt-tier-note -->'
 
 function Resolve-LedgerPath {
   # POWERSHELL'S CWD IS NOT .NET'S CWD. `cd` moves $PWD; it does not move
@@ -83,6 +99,7 @@ function New-LedgerLesson {
     [int]$Helpful = 0,
     [int]$Harmful = 0,
     [switch]$Gt,
+    [switch]$Mkt,
     [string]$Created = "",
     [string]$Seen    = "",
     [string]$RetiredReason = ""
@@ -94,11 +111,41 @@ function New-LedgerLesson {
     Helpful       = [int]$Helpful
     Harmful       = [int]$Harmful
     Gt            = [bool]$Gt
+    # [GT] wins if a hand edit ever tags a line with both.
+    Mkt           = ([bool]$Mkt -and -not [bool]$Gt)
     Created       = $Created
     Seen          = $Seen
     Text          = (ConvertTo-LedgerAscii $Text)
     RetiredReason = $RetiredReason
+    # The note on the last same-tier CONTRADICT. Never serialized on an active lesson;
+    # it becomes part of the retirement reason if harmful then exceeds helpful, so the
+    # audit line says WHY and not just "harmful=1 > helpful=0".
+    PendingNote   = ""
   }
+}
+
+function Get-LessonTier {
+  # 2 = [GT] (our own outcomes), 1 = [MKT] (gated market labs), 0 = judge-taste.
+  param([Parameter(Mandatory=$true)]$Lesson)
+  if ($Lesson.Gt) { return 2 }
+  if ($Lesson.PSObject.Properties['Mkt'] -and $Lesson.Mkt) { return 1 }
+  return 0
+}
+
+function Get-LedgerTierName {
+  param([int]$Tier)
+  if ($Tier -ge 2) { return '[GT]' }
+  if ($Tier -eq 1) { return '[MKT]' }
+  return 'judge-taste'
+}
+
+function Get-LedgerMktKey {
+  # The stable key reflect-mkt.ps1 writes into every [MKT] lesson's evidence clause
+  # (`mkt-key=srl:H01`). It is what lets a lab re-run REVISE or REINFORCE the lesson it
+  # already wrote instead of adding a reworded copy of it.
+  param([string]$Text)
+  if ($Text -match 'mkt-key=([A-Za-z0-9_.:+=-]+)') { return $Matches[1] }
+  return ""
 }
 
 function ConvertFrom-LedgerLine {
@@ -109,7 +156,7 @@ function ConvertFrom-LedgerLine {
   if ($t -notmatch '^-\s+') { return $null }
   $t = $t -replace '^-\s+',''
 
-  $id = ""; $helpful = 0; $harmful = 0; $seen = ""; $gt = $false; $created = ""; $reason = ""
+  $id = ""; $helpful = 0; $harmful = 0; $seen = ""; $gt = $false; $mkt = $false; $created = ""; $reason = ""
 
   if ($t -match '^\[(les-\d+)\]\s*') { $id = $Matches[1]; $t = $t.Substring($Matches[0].Length) }
   if ($t -match '^helpful=(\d+)\s+harmful=(\d+)\s*') {
@@ -117,24 +164,36 @@ function ConvertFrom-LedgerLine {
   }
   if ($t -match '^seen=(\d{4}-\d{2}-\d{2})\s*') { $seen = $Matches[1]; $t = $t.Substring($Matches[0].Length) }
   if ($t -match '^\[GT\]\s*')                   { $gt = $true;         $t = $t.Substring($Matches[0].Length) }
+  elseif ($t -match '^\[MKT\]\s*')              { $mkt = $true;        $t = $t.Substring($Matches[0].Length) }
   if ($t -match '^\[(\d{4}-\d{2}-\d{2})\]\s*')  { $created = $Matches[1]; $t = $t.Substring($Matches[0].Length) }
   # Legacy order put the date before the [GT] tag; accept both.
   if (-not $gt -and $t -match '^\[GT\]\s*')     { $gt = $true;         $t = $t.Substring($Matches[0].Length) }
-  if ($t -match '^\(retired:\s*(.*?)\)\s*')     { $reason = $Matches[1]; $t = $t.Substring($Matches[0].Length) }
+  # BALANCED to one level. The old lazy `(.*?)\)` stopped at the FIRST ')', so a reason
+  # like "evicted at cap 12 (score 0)" lost its tail into the lesson text, which then
+  # round-tripped forever as ") Reframe the buyer's..." (aston-content.md, found
+  # 2026-10-08). This form also heals those already-mangled lines on their next write.
+  if ($t -match '^\(retired:\s*((?:[^()]|\([^()]*\))*?)\s*\)\s*') { $reason = $Matches[1]; $t = $t.Substring($Matches[0].Length) }
 
   $t = $t.Trim()
   if (-not $t) { return $null }
   if (-not $created) { $created = "0000-00-00" }
   return (New-LedgerLesson -Id $id -Text $t -Helpful $helpful -Harmful $harmful `
-            -Gt:$gt -Created $created -Seen $(if ($seen) { $seen } else { $created }) -RetiredReason $reason)
+            -Gt:$gt -Mkt:$mkt -Created $created -Seen $(if ($seen) { $seen } else { $created }) -RetiredReason $reason)
 }
 
 function ConvertTo-LedgerLine {
   param([Parameter(Mandatory=$true)]$Lesson, [switch]$Retired)
   $sb = "- [{0}] helpful={1} harmful={2} seen={3}" -f $Lesson.Id, $Lesson.Helpful, $Lesson.Harmful, $Lesson.Seen
   if ($Lesson.Gt) { $sb += " [GT]" }
+  elseif ($Lesson.PSObject.Properties['Mkt'] -and $Lesson.Mkt) { $sb += " [MKT]" }
   $sb += " [{0}]" -f $Lesson.Created
-  if ($Retired -and $Lesson.RetiredReason) { $sb += " (retired: {0})" -f $Lesson.RetiredReason }
+  if ($Retired -and $Lesson.RetiredReason) {
+    $why = $Lesson.RetiredReason
+    # The parser reads one level of balanced parens; anything else is bracketed so it
+    # can never spill into the lesson text. Well-formed reasons serialize unchanged.
+    if ($why -notmatch '^(?:[^()]|\([^()]*\))*$') { $why = $why.Replace('(','[').Replace(')',']') }
+    $sb += " (retired: {0})" -f $why
+  }
   $sb += " " + $Lesson.Text
   return $sb
 }
@@ -157,6 +216,10 @@ function Read-Ledger {
     # first curate pass with nothing to show it ever existed.
     Tail        = @()
     Fingerprint = $null
+    # Separate slot from the [GT] one: reflect-mkt.ps1 and reflect-gt*.ps1 can feed the
+    # same ledger, and sharing one fingerprint would make each think the other's
+    # evidence was its own and no-op on real change.
+    MktFingerprint = $null
     Exists      = $false
   }
   if (-not (Test-Path -LiteralPath $Path)) { return $res }
@@ -164,6 +227,8 @@ function Read-Ledger {
   $section = 'header'
   foreach ($ln in (Get-Content -LiteralPath $Path -Encoding UTF8)) {
     if ($ln -match '^\s*<!--\s*gt-fingerprint:\s*(.+?)\s*-->\s*$') { $res.Fingerprint = $Matches[1]; continue }
+    if ($ln -match '^\s*<!--\s*mkt-fingerprint:\s*(.+?)\s*-->\s*$') { $res.MktFingerprint = $Matches[1]; continue }
+    if ($section -ne 'header' -and $ln.Trim() -eq $script:LedgerRetiredBoilerplate) { continue }
     if ($ln.Trim() -eq $script:LedgerRetiredHeading) { $section = 'retired'; continue }
     if ($ln.Trim() -eq $script:LedgerActiveHeading)  { $section = 'active'; $res.Header += $ln; continue }
     # A `- ` line is only a LESSON if it is below the lessons heading, or it is
@@ -208,38 +273,73 @@ function Invoke-LedgerDelta {
   # rewriting the list and starts making itemized claims against ids, which is what
   # keeps a ledger from collapsing into whatever the last run happened to say.
   #
-  # Ops:  ADD <text> | REINFORCE <id> | CONTRADICT <id> | RETIRE <id>
-  # $FromGt marks the delta's SOURCE as ground truth, which is what gives a
-  # CONTRADICT the authority to retire a judge-taste lesson outright.
+  # Ops:  ADD <text> | REINFORCE <id> | CONTRADICT <id> | RETIRE <id> | REVISE <id> <text>
+  # $FromGt / $FromMkt mark the delta's SOURCE tier ([GT] 2, [MKT] 1, judge-taste 0).
+  # The tier is what decides whether a CONTRADICT retires, counts, or is refused.
   param(
     [Parameter(Mandatory=$true)]$Ledger,
-    [Parameter(Mandatory=$true)][ValidateSet("ADD","REINFORCE","CONTRADICT","RETIRE")][string]$Op,
+    [Parameter(Mandatory=$true)][ValidateSet("ADD","REINFORCE","CONTRADICT","RETIRE","REVISE")][string]$Op,
     [string]$TargetId = "",
     [string]$Text     = "",
     [string]$Note     = "",
     [switch]$FromGt,
+    [switch]$FromMkt,
+    [int]$MktMax      = 4,
     [string]$Today    = ""
   )
   if (-not $Today) { $Today = (Get-Date -Format 'yyyy-MM-dd') }
   $result = [pscustomobject]@{ Applied = $false; Message = ""; Id = $TargetId }
+  if ($FromGt -and $FromMkt) { $result.Message = "$Op : a delta has ONE source tier, not both -FromGt and -FromMkt"; return $result }
+  $src = if ($FromGt) { 2 } elseif ($FromMkt) { 1 } else { 0 }
+  $srcName = Get-LedgerTierName $src
 
   if ($Op -eq 'ADD') {
     $clean = ConvertTo-LedgerAscii $Text
     if (-not $clean) { $result.Message = "ADD: empty text"; return $result }
     $norm = Get-LedgerNorm $clean
-    foreach ($l in (@($Ledger.Active) + @($Ledger.Retired))) {
+    $mktActive = @($Ledger.Active | Where-Object { $_.Mkt }).Count
+    foreach ($l in @($Ledger.Active)) {
       if ((Get-LedgerNorm $l.Text) -eq $norm) {
-        # Already known. A retired duplicate is the important case: without this the
-        # reflector re-derives a lesson Kenneth retired, every single run.
         $result.Message = "ADD: duplicate of $($l.Id)"; $result.Id = $l.Id; return $result
       }
+    }
+    foreach ($l in @($Ledger.Retired)) {
+      if ((Get-LedgerNorm $l.Text) -ne $norm) { continue }
+      # Already known. A retired duplicate is the important case: without this the
+      # reflector re-derives a lesson Kenneth retired, every single run.
+      #
+      # ONE EXCEPTION: an [MKT] lesson the bridge itself parked (held for Kenneth, cell
+      # fell below the gate, outranked, stale, evicted) comes back when its cell is
+      # admitted again - that is the lab re-running, not a reworded re-derivation.
+      # A lesson retired by ground truth or by a hand RETIRE never comes back this way.
+      $parkedByBridge = ($FromMkt -and $l.Mkt -and
+                         $l.RetiredReason -match '^(mkt:|unproven and untouched|evicted at cap)')
+      if (-not $parkedByBridge) {
+        $why = if ($l.RetiredReason) { " (retired: $($l.RetiredReason))" } else { "" }
+        $result.Message = "ADD: duplicate of retired $($l.Id)$why"; $result.Id = $l.Id; return $result
+      }
+      if ($mktActive -ge $MktMax) {
+        $result.Message = ("ADD: [MKT] budget full ({0}/{1} active) - {2} stays retired" -f $mktActive, $MktMax, $l.Id); return $result
+      }
+      $l.Text = $clean; $l.Seen = $Today; $l.RetiredReason = ""
+      $Ledger.Retired = @($Ledger.Retired | Where-Object { $_.Id -ne $l.Id })
+      $Ledger.Active  = @($l) + @($Ledger.Active)
+      $result.Applied = $true; $result.Id = $l.Id; $result.Message = "ADD: $($l.Id) re-admitted (was parked by the [MKT] bridge)"
+      return $result
+    }
+    # THE [MKT] SLOT BUDGET. Market lessons are borrowed priors about other accounts'
+    # audiences; the craft lessons are what the judge and our own drafts taught. Without
+    # a cap the bridge could fill all 12 slots and, ranking above judge-taste at cap,
+    # evict every craft lesson in one pass.
+    if ($FromMkt -and $mktActive -ge $MktMax) {
+      $result.Message = ("ADD: [MKT] budget full ({0}/{1} active)" -f $mktActive, $MktMax); return $result
     }
     $max = 0
     foreach ($l in (@($Ledger.Active) + @($Ledger.Retired))) {
       if ($l.Id -match '^les-(\d+)$') { $n = [int]$Matches[1]; if ($n -gt $max) { $max = $n } }
     }
     $id = ("les-{0:D5}" -f ($max + 1))
-    $new = New-LedgerLesson -Id $id -Text $clean -Gt:$FromGt -Created $Today -Seen $Today
+    $new = New-LedgerLesson -Id $id -Text $clean -Gt:$FromGt -Mkt:$FromMkt -Created $Today -Seen $Today
     $Ledger.Active = @($new) + @($Ledger.Active)
     $result.Applied = $true; $result.Id = $id; $result.Message = "ADD: $id"
     return $result
@@ -247,6 +347,15 @@ function Invoke-LedgerDelta {
 
   $target = @($Ledger.Active | Where-Object { $_.Id -eq $TargetId })[0]
   if (-not $target) { $result.Message = "$Op : no active lesson '$TargetId'"; return $result }
+  $tt     = Get-LessonTier $target
+  $ttName = Get-LedgerTierName $tt
+
+  # PRECEDENCE, ENFORCED: [GT] > [MKT] > judge-taste. A lower tier may agree with a
+  # higher one (REINFORCE) but never overrule it.
+  if ($Op -in @('CONTRADICT','RETIRE','REVISE') -and $src -lt $tt) {
+    $result.Message = "$Op : $TargetId is $ttName; a $srcName delta cannot overrule it ([GT] > [MKT] > judge-taste)"
+    return $result
+  }
 
   switch ($Op) {
     "REINFORCE" {
@@ -257,15 +366,16 @@ function Invoke-LedgerDelta {
     "CONTRADICT" {
       $target.Harmful = $target.Harmful + 1
       $target.Seen    = $Today
-      # [GT] PRECEDENCE, ENFORCED. The header has claimed for months that a ground-truth
-      # lesson overrides a conflicting judge-taste one. That was prose. A GT source
-      # contradicting a judge-taste lesson retires it on the spot, no counter race.
-      if ($FromGt -and -not $target.Gt) {
-        $target.RetiredReason = "contradicted by ground truth" + $(if ($Note) { " - $Note" } else { "" })
+      # A HIGHER tier contradicting a lower one retires it on the spot, no counter race:
+      # [GT] over [MKT] or judge-taste, [MKT] over judge-taste.
+      if ($src -gt $tt) {
+        $by = if ($src -ge 2) { "ground truth" } else { "market evidence [MKT]" }
+        $target.RetiredReason = "contradicted by $by" + $(if ($Note) { " - $Note" } else { "" })
         $Ledger.Active  = @($Ledger.Active | Where-Object { $_.Id -ne $TargetId })
         $Ledger.Retired = @($target) + @($Ledger.Retired)
-        $result.Message = "CONTRADICT: $TargetId retired by [GT] precedence"
+        $result.Message = "CONTRADICT: $TargetId ($ttName) retired by $srcName precedence"
       } else {
+        $target.PendingNote = $Note
         $result.Message = "CONTRADICT: $TargetId -> harmful=$($target.Harmful)"
       }
       $result.Applied = $true
@@ -275,6 +385,24 @@ function Invoke-LedgerDelta {
       $Ledger.Active  = @($Ledger.Active | Where-Object { $_.Id -ne $TargetId })
       $Ledger.Retired = @($target) + @($Ledger.Retired)
       $result.Applied = $true; $result.Message = "RETIRE: $TargetId"
+    }
+    "REVISE" {
+      # Same lesson, new numbers: a lab re-run moved n/effect/P on a cell it already
+      # taught. Keeps the id and the counters. Only within a tier - a higher tier that
+      # disagrees CONTRADICTs; it never rewrites a lower tier's words into its own.
+      if ($src -ne $tt) { $result.Message = "REVISE: $TargetId is $ttName; only a $ttName source may revise it"; return $result }
+      $clean = ConvertTo-LedgerAscii $Text
+      if (-not $clean) { $result.Message = "REVISE: $TargetId - empty text"; return $result }
+      $norm = Get-LedgerNorm $clean
+      foreach ($l in (@($Ledger.Active) + @($Ledger.Retired))) {
+        if ($l.Id -ne $TargetId -and (Get-LedgerNorm $l.Text) -eq $norm) {
+          $result.Message = "REVISE: $TargetId would duplicate $($l.Id)"; return $result
+        }
+      }
+      if ($clean -ceq $target.Text) { $result.Message = "REVISE: $TargetId unchanged"; return $result }
+      $target.Text = $clean
+      $target.Seen = $Today
+      $result.Applied = $true; $result.Message = "REVISE: $TargetId"
     }
   }
   return $result
@@ -297,6 +425,7 @@ function Invoke-LedgerRetirement {
   $bad = @($Ledger.Active | Where-Object { $_.Harmful -gt $_.Helpful })
   foreach ($b in $bad) {
     $b.RetiredReason = "harmful=$($b.Harmful) > helpful=$($b.Helpful)"
+    if ($b.PSObject.Properties['PendingNote'] -and $b.PendingNote) { $b.RetiredReason += " - " + $b.PendingNote }
     $retired += $b
   }
   if ($bad.Count -gt 0) {
@@ -322,11 +451,15 @@ function Invoke-LedgerRetirement {
     $retired += $stale
   }
 
-  # 3. Cap - evict the WEAKEST, not the oldest. Score first, then oldest `seen` as the
-  #    tie-break, then creation date. A 6-month-old helpful=9 harmful=0 lesson outranks
-  #    everything unproven and survives; that is the acceptance test for this phase.
+  # 3. Cap - evict the WEAKEST, not the oldest. Evidence tier first ([GT] > [MKT] >
+  #    judge-taste, the same order the deltas obey), then score, then oldest `seen` as
+  #    the tie-break, then creation date. Within a tier a 6-month-old helpful=9 harmful=0
+  #    lesson outranks everything unproven and survives; that is the acceptance test for
+  #    this phase. The [MKT] budget (curate -MktMax) bounds how much craft tier-first
+  #    can ever push out.
   if ($Ledger.Active.Count -gt $Cap) {
     $ranked = @($Ledger.Active | Sort-Object `
+      @{ Expression = { if ($_.Gt) { 2 } elseif ($_.Mkt) { 1 } else { 0 } }; Descending = $true }, `
       @{ Expression = { $_.Helpful - $_.Harmful }; Descending = $true }, `
       @{ Expression = { $_.Seen };                 Descending = $true }, `
       @{ Expression = { $_.Created };              Descending = $true })
@@ -360,6 +493,9 @@ function Write-Ledger {
   }
   foreach ($h in $header) { [void]$sb.AppendLine($h) }
   if ($Ledger.Fingerprint) { [void]$sb.AppendLine("<!-- gt-fingerprint: $($Ledger.Fingerprint) -->") }
+  if ($Ledger.PSObject.Properties['MktFingerprint'] -and $Ledger.MktFingerprint) {
+    [void]$sb.AppendLine("<!-- mkt-fingerprint: $($Ledger.MktFingerprint) -->")
+  }
   foreach ($l in $Ledger.Active) { [void]$sb.AppendLine((ConvertTo-LedgerLine $l)) }
   if ($Ledger.PSObject.Properties['Tail'] -and @($Ledger.Tail).Count -gt 0) {
     [void]$sb.AppendLine("")
@@ -371,7 +507,7 @@ function Write-Ledger {
     [void]$sb.AppendLine("")
     [void]$sb.AppendLine($script:LedgerRetiredHeading)
     [void]$sb.AppendLine("")
-    [void]$sb.AppendLine("Kept for audit and to stop the reflector re-deriving what was already ruled out.")
+    [void]$sb.AppendLine($script:LedgerRetiredBoilerplate)
     [void]$sb.AppendLine("")
     foreach ($l in $ret) { [void]$sb.AppendLine((ConvertTo-LedgerLine $l -Retired)) }
   }
@@ -422,4 +558,35 @@ function Get-LedgerPrompt {
   # fresh one. Retired lessons are never shown - they are audit, not instruction.
   param([Parameter(Mandatory=$true)]$Ledger)
   return (@($Ledger.Active | ForEach-Object { ConvertTo-LedgerLine $_ }) -join "`n")
+}
+
+function Add-LedgerMktNote {
+  # Put the [MKT] tier explanation in the ledger header once, above the lessons heading,
+  # and add the heading itself if the ledger never had one (ferrari-content.md predates
+  # it). The agents read the header on the dispatch path; on the looped path agent-loop
+  # inlines active lessons only, which is why every [MKT] lesson ALSO carries its own
+  # scope and provenance in its text. Called by curate.ps1 -FromMkt, so curate stays the
+  # only thing that writes a ledger. Returns $true when it changed the header.
+  param([Parameter(Mandatory=$true)]$Ledger, [int]$MktMax = 4)
+  $h = @($Ledger.Header)
+  if (@($h | Where-Object { $_.Trim() -eq $script:LedgerMktNoteMarker }).Count -gt 0) { return $false }
+  $note = @(
+    $script:LedgerMktNoteMarker,
+    ("[MKT] lessons come from gated market labs (other accounts' posts, reach measured against each account's own median), " +
+     "written only by bin/loops/reflect-mkt.ps1. Precedence: [GT] (our own posts) > [MKT] > judge-taste. Apply an [MKT] lesson " +
+     "as a hard constraint within the scope it states; its evidence is inline. At most $MktMax [MKT] lessons are active here, " +
+     "so craft lessons keep the other slots. Market rules that conflict with Kenneth's standing preferences are held for him, not written here."),
+    ""
+  )
+  $idx = -1
+  for ($i = 0; $i -lt $h.Count; $i++) { if ($h[$i].Trim() -eq $script:LedgerActiveHeading) { $idx = $i; break } }
+  if ($idx -ge 0) {
+    $before = if ($idx -gt 0) { $h[0..($idx-1)] } else { @() }
+    $Ledger.Header = @($before) + $note + @($h[$idx..($h.Count-1)])
+  } else {
+    while ($h.Count -gt 0 -and -not $h[$h.Count-1].Trim()) { $h = if ($h.Count -gt 1) { $h[0..($h.Count-2)] } else { @() } }
+    if ($h.Count -eq 0) { $h = @("# Lessons") }
+    $Ledger.Header = @($h) + @("") + $note + @($script:LedgerActiveHeading)
+  }
+  return $true
 }

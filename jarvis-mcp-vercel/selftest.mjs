@@ -13,6 +13,8 @@
 
 import assert from "node:assert/strict";
 import {
+  envValue,
+  isPlaceholder,
   writeGate,
   makeRedactor,
   seg,
@@ -43,6 +45,35 @@ t("only the exact string '1' enables writes", () => {
   for (const v of ["0", "", " 1", "1 ", "true", "TRUE", "yes", "on", undefined, null, 1, true]) {
     assert.equal(writeGate(v), false, `expected ${JSON.stringify(v)} to stay dry-run`);
   }
+});
+
+// ── env normalization: an unexpanded placeholder is UNSET ───────────────────
+// Regression: .mcp.json passed "${VERCEL_TEAM_SLUG}" through literally, the
+// server sent it as `slug=`, and every call 403'd (found 2026-10-08).
+
+console.log("\nenv placeholders");
+t("unexpanded placeholders read as unset", () => {
+  for (const v of ["${VERCEL_TEAM_SLUG}", "${VERCEL_TOKEN}", "${VERCEL_ALLOW_WRITE}",
+                   " ${VERCEL_PROJECT_ID} ", "${VAR:-}", "${}", "$VERCEL_TEAM_ID", "%VERCEL_TOKEN%"]) {
+    assert.equal(envValue(v), "", `expected ${JSON.stringify(v)} to read as unset`);
+    assert.equal(isPlaceholder(v), true);
+  }
+});
+t("empty, whitespace and non-strings read as unset", () => {
+  for (const v of ["", "   ", undefined, null, 1, true]) assert.equal(envValue(v), "");
+  for (const v of ["", "   ", undefined, null]) assert.equal(isPlaceholder(v), false);
+});
+t("real values pass through trimmed", () => {
+  assert.equal(envValue("team_fOFI45DjL9IdXKbtyxu3k1cK"), "team_fOFI45DjL9IdXKbtyxu3k1cK");
+  assert.equal(envValue(" altego-pulse "), "altego-pulse");
+  assert.equal(envValue("my-${weird}-slug"), "my-${weird}-slug");
+  assert.equal(isPlaceholder("altego-pulse"), false);
+});
+t("a literal ${VERCEL_ALLOW_WRITE} never enables writes", () => {
+  assert.equal(writeGate(envValue("${VERCEL_ALLOW_WRITE}")), false);
+  assert.equal(writeGate("${VERCEL_ALLOW_WRITE}"), false);
+  assert.equal(writeGate(envValue("%VERCEL_ALLOW_WRITE%")), false);
+  assert.equal(writeGate(envValue(" 1 ")), true); // trimmed "1" is still an explicit opt-in
 });
 
 // ── redaction: the token must never leave the process ────────────────────────

@@ -32,6 +32,7 @@ source_urls:
   - https://stany.org/board
 headline: "Why a Susquehanna affiliate runs its own broker"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Joseph Sellitto

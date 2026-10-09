@@ -1,0 +1,809 @@
+{
+ "Volant Trading": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "GTS (Global Trading Systems)": {
+  "at_firm": [
+   {
+    "file": "ari-rubenstein.md",
+    "name": "Ari Rubenstein",
+    "role": "Co-Founder and Chief Executive Officer, GTS",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   },
+   {
+    "file": "patrick-murphy.md",
+    "name": "Patrick Murphy",
+    "role": "Head of NYSE Market Making and Listing Services, GTS",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "Teza Technologies": {
+  "at_firm": [
+   {
+    "file": "misha-malyshev.md",
+    "name": "Misha Malyshev",
+    "role": "Founder and Chief Executive Officer, Teza Technologies",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "Vatic Labs": {
+  "at_firm": [
+   {
+    "file": "james-chiu.md",
+    "name": "James Chiu",
+    "role": "Founder and Chief Executive Officer, Vatic Labs",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "Five Rings": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Maven Securities": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "XTX Markets": {
+  "at_firm": [
+   {
+    "file": "eric-swanson.md",
+    "name": "Eric Swanson",
+    "role": "CEO, XTX Markets (Americas)",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": [
+   "erik-swanson.md"
+  ]
+ },
+ "Old Mission": {
+  "at_firm": [
+   {
+    "file": "joe-guzowski.md",
+    "name": "Joe Guzowski",
+    "role": "Co-Founder and Chief Executive Officer, Old Mission Capital",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "Akuna Capital": {
+  "at_firm": [],
+  "mentions": [
+   "ishan-deshpande.md"
+  ]
+ },
+ "Ansatz Capital": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Wolverine Trading": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Group One Trading": {
+  "at_firm": [
+   {
+    "file": "john-kinahan.md",
+    "name": "John Kinahan",
+    "role": "Chief Executive Officer, Group One Trading",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "Eagle Seven": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Headlands Technologies": {
+  "at_firm": [
+   {
+    "file": "max-dama.md",
+    "name": "Max Dama",
+    "role": "Co-Chairman, Headlands Technologies",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "Radix Trading": {
+  "at_firm": [
+   {
+    "file": "ben-blander.md",
+    "name": "Ben Blander",
+    "role": "Co-Founder, Radix Trading",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   },
+   {
+    "file": "michael-rauchman.md",
+    "name": "Michael Rauchman",
+    "role": "Co-Founder, Radix Trading",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "XR Trading": {
+  "at_firm": [
+   {
+    "file": "matt-haraburda.md",
+    "name": "Matt Haraburda",
+    "role": "President, XR Trading",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "Hehmeyer": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Simplex Trading": {
+  "at_firm": [
+   {
+    "file": "erik-swanson.md",
+    "name": "Erik Swanson",
+    "role": "Chief Executive Officer, Simplex Trading",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "Valkyrie Trading": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Belvedere Trading": {
+  "at_firm": [
+   {
+    "file": "tom-hutchinson.md",
+    "name": "Tom Hutchinson",
+    "role": "Founder, Belvedere Trading",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "Geneva Trading": {
+  "at_firm": [
+   {
+    "file": "rob-creamer.md",
+    "name": "Rob Creamer",
+    "role": "President and Chief Executive Officer, Geneva Trading",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "Gelber Group": {
+  "at_firm": [
+   {
+    "file": "brian-gelber.md",
+    "name": "Brian Gelber",
+    "role": "CEO and Co-Founder, Gelber Group",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   },
+   {
+    "file": "justin-foley.md",
+    "name": "Justin Foley",
+    "role": "Co-President, Gelber Group (oversees all trading)",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "TransMarket Group (TMG)": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Graham Capital Management": {
+  "at_firm": [
+   {
+    "file": "barry-fox.md",
+    "name": "Barry S. Fox",
+    "role": "Managing Director of Quantitative Strategies @ Graham Capital Management",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": "A"
+   },
+   {
+    "file": "jens-foehrenbach.md",
+    "name": "Jens Foehrenbach",
+    "role": "President and Chief Investment Officer, Graham Capital Management",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": "S"
+   },
+   {
+    "file": "thomas-feng.md",
+    "name": "Thomas Feng",
+    "role": "Chief Investment Officer, Quant Strategies @ Graham Capital Management",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": "S"
+   }
+  ],
+  "mentions": []
+ },
+ "Tudor Investment Corporation": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Hudson Bay Capital": {
+  "at_firm": [
+   {
+    "file": "sander-gerber.md",
+    "name": "Sander Gerber",
+    "role": "Managing Partner, Chief Executive Officer & Chief Investment Officer, Hudson Bay Capital",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": "A"
+   }
+  ],
+  "mentions": []
+ },
+ "Caxton Associates": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Alphadyne Asset Management": {
+  "at_firm": [
+   {
+    "file": "philippe-khuong-huu.md",
+    "name": "Philippe Khuong-Huu",
+    "role": "Founder and Chief Investment Officer, Alphadyne Asset Management",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": "A"
+   }
+  ],
+  "mentions": []
+ },
+ "Silver Point Capital": {
+  "at_firm": [
+   {
+    "file": "paul-alzapiedi.md",
+    "name": "Paul Alzapiedi",
+    "role": "Head of Trading, Silver Point Capital",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": "A"
+   }
+  ],
+  "mentions": []
+ },
+ "Diameter Capital Partners": {
+  "at_firm": [
+   {
+    "file": "scott-goodwin.md",
+    "name": "Scott Goodwin",
+    "role": "Co-Founder and Managing Partner, Diameter Capital Partners",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": "S"
+   }
+  ],
+  "mentions": []
+ },
+ "Element Capital Management": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Kepos Capital": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Pharo Management": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Crabel Capital Management": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Rokos Capital Management": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Bracebridge Capital": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Sculptor Capital": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Brigade Capital Management": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Ellington Management Group": {
+  "at_firm": [],
+  "mentions": [
+   "jonathan-berg.md",
+   "mark-heron.md"
+  ]
+ },
+ "Kirkoswald": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Garda Capital Partners": {
+  "at_firm": [
+   {
+    "file": "gary-cameron.md",
+    "name": "Gary Cameron",
+    "role": "Deputy Chief Investment Officer and head of the New York office, Garda Capital Partners",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": "A"
+   },
+   {
+    "file": "tim-magnusson.md",
+    "name": "Tim Magnusson",
+    "role": "Chief Investment Officer, Garda Capital Partners",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": "S"
+   }
+  ],
+  "mentions": []
+ },
+ "Engelhart Commodities Trading Partners": {
+  "at_firm": [
+   {
+    "file": "namesh-hansjee.md",
+    "name": "Namesh Hansjee",
+    "role": "Head of Trading, Engelhart Commodities Trading Partners",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": "A"
+   }
+  ],
+  "mentions": []
+ },
+ "Paragon Global Markets": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Gerald Group (Gerald Metals)": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Traxys North America": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Concord Resources": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Twin Eagle Resource Management": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "R. Seelaus & Co.": {
+  "at_firm": [
+   {
+    "file": "annie-seelaus.md",
+    "name": "Annie Seelaus",
+    "role": "Chief Executive Officer, R. Seelaus & Co., Inc.",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   },
+   {
+    "file": "benjamin-seelaus.md",
+    "name": "Benjamin Seelaus",
+    "role": "Chief Operating Officer, R. Seelaus & Co.",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": "S"
+   }
+  ],
+  "mentions": [
+   "dean-curnutt.md",
+   "joanna-wang.md",
+   "michael-perilli.md",
+   "tom-kerr.md",
+   "will-gildea.md"
+  ]
+ },
+ "Academy Securities": {
+  "at_firm": [
+   {
+    "file": "chris-bury.md",
+    "name": "Christopher (Chris) Bury",
+    "role": "Chief Risk Officer and Chief Operating Officer of Markets, Academy Securities",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": "A"
+   },
+   {
+    "file": "peter-tchir.md",
+    "name": "Peter Tchir",
+    "role": "Head of Macro Strategy — Academy Securities",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "Odeon Capital Group": {
+  "at_firm": [
+   {
+    "file": "evan-schwartzberg.md",
+    "name": "Evan Schwartzberg",
+    "role": "CEO, Co-Founder, Head of Sales & Trading, Odeon Capital Group",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": "A"
+   },
+   {
+    "file": "michael-distenfeld.md",
+    "name": "Michael Distenfeld",
+    "role": "Senior Vice-President, RMBS Sales & Trading — Odeon Capital Group LLC",
+    "tier": "vp",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "Seaport Global": {
+  "at_firm": [
+   {
+    "file": "michael-meagher.md",
+    "name": "Michael Meagher",
+    "role": "Co-founder and Chief Executive Officer, Seaport Global",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": "A"
+   }
+  ],
+  "mentions": []
+ },
+ "Brean Capital": {
+  "at_firm": [
+   {
+    "file": "rob-fine.md",
+    "name": "Robert (Rob) Fine",
+    "role": "Chief Executive Officer and principal owner, Brean Capital",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": "A"
+   }
+  ],
+  "mentions": []
+ },
+ "CastleOak Securities": {
+  "at_firm": [
+   {
+    "file": "robert-bacon.md",
+    "name": "Robert Bacon",
+    "role": "Executive Vice President, Head of Capital Markets & Syndicate — CastleOak Securities, L.P.",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "Drexel Hamilton": {
+  "at_firm": [
+   {
+    "file": "alex-kim.md",
+    "name": "Alex Kim",
+    "role": "Managing Partner and head of the Securitized Products Sales and Trading desk, Drexel Hamilton",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": "S"
+   }
+  ],
+  "mentions": [
+   "jason-wong.md"
+  ]
+ },
+ "Brownstone Investment Group": {
+  "at_firm": [
+   {
+    "file": "tony-mcdevitt.md",
+    "name": "Anthony (Tony) McDevitt",
+    "role": "Partner, Sales, Brownstone Investment Group",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": "S"
+   }
+  ],
+  "mentions": []
+ },
+ "JonesTrading": {
+  "at_firm": [
+   {
+    "file": "paul-duffy.md",
+    "name": "Paul Duffy",
+    "role": "Trader and Senior Vice President — outsourced trading desk, JonesTrading",
+    "tier": "vp",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": [
+   "janaki-haddad.md",
+   "joseph-vehec.md"
+  ]
+ },
+ "Needham & Company": {
+  "at_firm": [
+   {
+    "file": "matthew-shea.md",
+    "name": "Matthew Shea",
+    "role": "Analyst, Equity Research (digital health, value-based care) - Needham & Company, LLC",
+    "tier": "analyst",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": [
+   "ashley-teti.md",
+   "joseph-saluzzi.md"
+  ]
+ },
+ "Penserra Securities": {
+  "at_firm": [],
+  "mentions": [
+   "raisa-ojeda.md"
+  ]
+ },
+ "Rosenblatt Securities": {
+  "at_firm": [
+   {
+    "file": "justin-schack.md",
+    "name": "Justin Schack",
+    "role": "Head of Global Market Structure",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": [
+   "cameron-berg.md",
+   "katie-kolchin.md"
+  ]
+ },
+ "Siebert Williams Shank": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Loop Capital Markets": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Mischler Financial Group": {
+  "at_firm": [
+   {
+    "file": "ryan-moran.md",
+    "name": "Ryan P Moran",
+    "role": "Director Equity Capital Markets | Equities Trading, Mischler Financial Group",
+    "tier": "vp",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   }
+  ],
+  "mentions": []
+ },
+ "Samuel A. Ramirez & Co.": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Maxim Group": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Wolfe Research": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Engineers Gate": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "PDT Partners": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Quantbot": {
+  "at_firm": [
+   {
+    "file": "ashar-mahboob.md",
+    "name": "Ashar Mahboob",
+    "role": "Co-founder and Chief Investment Officer @ Quantbot Technologies",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": "A"
+   },
+   {
+    "file": "paul-white.md",
+    "name": "Paul White",
+    "role": "Co-founder, CEO & President @ Quantbot Technologies",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": "S"
+   }
+  ],
+  "mentions": [
+   "alexander-fleiss.md"
+  ]
+ },
+ "Voleon": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Numerai": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Rebellion Research": {
+  "at_firm": [
+   {
+    "file": "alexander-fleiss.md",
+    "name": "Alexander Fleiss",
+    "role": "CEO, Chairman & Co-Founder @ Rebellion Research (ADV: CEO / CIO)",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": "A"
+   }
+  ],
+  "mentions": [
+   "amrita-tiwari.md",
+   "paul-white.md"
+  ]
+ },
+ "Graviton Research Capital": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Qraft Technologies": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "GSR": {
+  "at_firm": [],
+  "mentions": [
+   "cactus-raazi.md"
+  ]
+ },
+ "Wintermute": {
+  "at_firm": [
+   {
+    "file": "evgeny-gaevoy.md",
+    "name": "Evgeny Gaevoy",
+    "role": "Founder & CEO @ Wintermute",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": "A"
+   }
+  ],
+  "mentions": []
+ },
+ "Keyrock": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Flowdesk": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "B2C2": {
+  "at_firm": [
+   {
+    "file": "cactus-raazi.md",
+    "name": "Cactus Raazi",
+    "role": "CEO, Americas @ B2C2",
+    "tier": "md",
+    "status": "cold",
+    "run": "small-firm-2027",
+    "hook_strength": "S"
+   }
+  ],
+  "mentions": []
+ },
+ "Kalshi": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Polymarket": {
+  "at_firm": [],
+  "mentions": []
+ },
+ "Aquatic Capital Management": {
+  "at_firm": [],
+  "mentions": []
+ }
+}

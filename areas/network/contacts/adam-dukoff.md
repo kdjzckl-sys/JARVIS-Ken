@@ -31,6 +31,7 @@ source_urls:
   - https://www.thirdave.com/our-team/adam-dukoff
 headline: "Six years at DB, then deep value at Third Avenue"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Adam Dukoff

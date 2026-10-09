@@ -1,0 +1,144 @@
+{
+ "Caxton USA": {
+  "crd": "132823",
+  "name": "CAXTON ASSOCIATES (USA) LLC",
+  "scope": "ACTIVE",
+  "sec": "801-63731",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "25",
+  "advisory_5B1": "12",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "9/18/2026 12:21:34 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/132823/PDF/132823.pdf"
+ },
+ "Hehmeyer": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "35409",
+    "name": "HEHMEYER, CHRISTOPHER KEY",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   },
+   {
+    "crd": "36665",
+    "name": "GH TRADERS LLC",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   }
+  ]
+ },
+ "Allston": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "125499",
+    "name": "ALLSTON TRADING LLC",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   }
+  ]
+ },
+ "Wolverine": {
+  "crd": "138907",
+  "name": "WOLVERINE ASSET MANAGEMENT, LLC",
+  "scope": "ACTIVE",
+  "sec": "801-72458",
+  "city": "CHICAGO",
+  "state": "IL",
+  "country": "United States",
+  "employees_5A": "44",
+  "advisory_5B1": "20",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "6/12/2026 2:15:56 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/138907/PDF/138907.pdf"
+ },
+ "Gelber": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "18367",
+    "name": "GELBER SECURITIES, LLC",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   },
+   {
+    "crd": "134891",
+    "name": "GELBER CONSULTING CORP.",
+    "scope": "INACTIVE",
+    "sec": "801-68531",
+    "city": "MIRAMAR",
+    "state": "FL",
+    "country": "United States"
+   }
+  ]
+ },
+ "Belvedere": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "132605",
+    "name": "BELVEDERE TRADING LLC",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   },
+   {
+    "crd": "46437",
+    "name": "BELVEDERE FUND TRADING, L.L.C.",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   }
+  ]
+ },
+ "Akuna": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "159041",
+    "name": "AKUNA SECURITIES LLC",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   }
+  ]
+ },
+ "Garda ok": {
+  "crd": "282439",
+  "name": "GARDA CAPITAL PARTNERS",
+  "scope": "ACTIVE",
+  "sec": "801-107078",
+  "city": "WAYZATA",
+  "state": "MN",
+  "country": "United States",
+  "employees_5A": "224",
+  "advisory_5B1": "70",
+  "filing_type": "Annual Amendment - All Sections",
+  "filing_stamp": "3/27/2026 6:45:08 AM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/282439/PDF/282439.pdf"
+ }
+}

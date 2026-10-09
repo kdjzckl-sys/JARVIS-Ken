@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 88
 closes: 2026-11-15
-days_left: 40
+days_left: 37
 apply_url: https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3220-2028-Strategic-Advisory-Mergers-Acquisitions-Summer-Analyst-Program-New-York-Generalist/en-GB
 cv_variant: "IB"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - IB.pdf"
 source_role_file: areas/career/roles/evercore-summer-analyst-2028.md
-generated: 2026-10-06
+generated: 2026-10-09
 review: pending
 reviewed_on: ""
 submitted: ""

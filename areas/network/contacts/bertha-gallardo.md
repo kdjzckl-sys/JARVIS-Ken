@@ -32,6 +32,7 @@ source_urls:
   - https://www.sec.gov/Archives/edgar/data/103145/000110465925095312/tm2527554d1_ex10-1.htm
 headline: "Agent work on a facility after it closes"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Bertha Gallardo

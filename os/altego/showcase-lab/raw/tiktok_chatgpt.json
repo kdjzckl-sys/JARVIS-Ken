@@ -1,0 +1,400 @@
+{
+ "platform": "tiktok",
+ "handle": "chatgpt",
+ "cohort": "showcaser",
+ "why": "The largest consumer AI app's own account; feature-drop posts with UI on screen next to skits. Replaced raycastapp (only 1-2 public posts listable on YT/TikTok 2026-10-07).",
+ "collected": "2026-10-07",
+ "listed_n": 35,
+ "median_views_listed": 75900,
+ "listing": [
+  {
+   "id": "7693988834026982669",
+   "views": 9820,
+   "duration": 70.0,
+   "pos": 0
+  },
+  {
+   "id": "7693800671916592415",
+   "views": 49500,
+   "duration": 8.0,
+   "pos": 1
+  },
+  {
+   "id": "7693344966407425294",
+   "views": 50200,
+   "duration": 85.0,
+   "pos": 2
+  },
+  {
+   "id": "7693065222453579021",
+   "views": 35800,
+   "duration": 187.0,
+   "pos": 3
+  },
+  {
+   "id": "7692683844754951454",
+   "views": 274800,
+   "duration": 59.0,
+   "pos": 4
+  },
+  {
+   "id": "7692349501171977486",
+   "views": 43100,
+   "duration": 42.0,
+   "pos": 5
+  },
+  {
+   "id": "7692147135013227807",
+   "views": 27200,
+   "duration": 60.0,
+   "pos": 6
+  },
+  {
+   "id": "7691753029946641695",
+   "views": 46100,
+   "duration": 38.0,
+   "pos": 7
+  },
+  {
+   "id": "7691364901683531039",
+   "views": 60300,
+   "duration": 113.0,
+   "pos": 8
+  },
+  {
+   "id": "7691008059937754398",
+   "views": 28500000,
+   "duration": 147.0,
+   "pos": 9
+  },
+  {
+   "id": "7690435953000795422",
+   "views": 67700,
+   "duration": 169.0,
+   "pos": 10
+  },
+  {
+   "id": "7689522480125332767",
+   "views": 111000,
+   "duration": 60.0,
+   "pos": 11
+  },
+  {
+   "id": "7688853431007694111",
+   "views": 116000,
+   "duration": 49.0,
+   "pos": 12
+  },
+  {
+   "id": "7688779943697763615",
+   "views": 19400000,
+   "duration": 125.0,
+   "pos": 13
+  },
+  {
+   "id": "7688747001650973982",
+   "views": 38900,
+   "duration": 17.0,
+   "pos": 14
+  },
+  {
+   "id": "7688370003799706911",
+   "views": 53800,
+   "duration": 58.0,
+   "pos": 15
+  },
+  {
+   "id": "7687992062561488141",
+   "views": 60700,
+   "duration": 31.0,
+   "pos": 16
+  },
+  {
+   "id": "7687264154696060173",
+   "views": 138400,
+   "duration": 30.0,
+   "pos": 17
+  },
+  {
+   "id": "7686767072193383710",
+   "views": 161800,
+   "duration": 13.0,
+   "pos": 18
+  },
+  {
+   "id": "7686382983300812062",
+   "views": 90000,
+   "duration": 28.0,
+   "pos": 19
+  },
+  {
+   "id": "7686017009875750158",
+   "views": 75700,
+   "duration": 44.0,
+   "pos": 20
+  },
+  {
+   "id": "7685630500236578078",
+   "views": 72700,
+   "duration": 27.0,
+   "pos": 21
+  },
+  {
+   "id": "7685544116477840670",
+   "views": 104000,
+   "duration": 121.0,
+   "pos": 22
+  },
+  {
+   "id": "7685243088096300318",
+   "views": 79300,
+   "duration": 22.0,
+   "pos": 23
+  },
+  {
+   "id": "7684679933167258894",
+   "views": 143700,
+   "duration": 68.0,
+   "pos": 24
+  },
+  {
+   "id": "7684494085788372254",
+   "views": 122000,
+   "duration": 16.0,
+   "pos": 25
+  },
+  {
+   "id": "7684400202576334094",
+   "views": 168500,
+   "duration": 33.0,
+   "pos": 26
+  },
+  {
+   "id": "7684158838420835597",
+   "views": 69400,
+   "duration": 27.0,
+   "pos": 27
+  },
+  {
+   "id": "7684158671181384973",
+   "views": 43500,
+   "duration": 52.0,
+   "pos": 28
+  },
+  {
+   "id": "7684158293811432717",
+   "views": 75900,
+   "duration": 54.0,
+   "pos": 29
+  },
+  {
+   "id": "7683990971696057614",
+   "views": 49500,
+   "duration": 162.0,
+   "pos": 30
+  },
+  {
+   "id": "7683239573492747550",
+   "views": 177500,
+   "duration": 57.0,
+   "pos": 31
+  },
+  {
+   "id": "7683063479942663454",
+   "views": 509500,
+   "duration": 29.0,
+   "pos": 32
+  },
+  {
+   "id": "7682126422890138894",
+   "views": 286400,
+   "duration": 31.0,
+   "pos": 33
+  },
+  {
+   "id": "7681810134124842270",
+   "views": 225000,
+   "duration": 19.0,
+   "pos": 34
+  }
+ ],
+ "videos": [
+  {
+   "id": "7691008059937754398",
+   "title": "Introducing dots, powered by GPT-6 Astra. Remarkably capable, always-...",
+   "description": "Introducing dots, powered by GPT-6 Astra. Remarkably capable, always-on agents built to handle everything. Your dot can do simple things like book a table—or take on your most ambitious work with the initiative of a high-agency engineer or chief of staff. It has its own computer and works across 4,000+ apps through ChatGPT, using the plugins you connect. It learns what you need and gets to work before you ask, quietly in the background, 24/7. And you always stay in control. Set boundaries and specify what your dot can do on its own, when it should ask first, and what it should never do. You choose which apps to connect, and your dot runs on its own cloud computer—so connecting yours is entirely optional. Dots will be available in ChatGPT on web, mobile, and desktop across Pro, Business Premium, and Enterprise users in eligible markets. To get started, create your dot in ChatGPT on your desktop in the app or at chatgpt.com, connect the apps you want it to work with, and give it something to do.",
+   "upload_date": "20260929",
+   "timestamp": 1790702384,
+   "duration": 147,
+   "view_count": 28500000,
+   "like_count": 85400,
+   "comment_count": 1513,
+   "repost_count": 4124,
+   "channel_follower_count": null,
+   "uploader": "chatgpt",
+   "track": "original sound",
+   "artist": "ChatGPT",
+   "width": 1920,
+   "height": 1080,
+   "webpage_url": "https://www.tiktok.com/@chatgpt/video/7691008059937754398",
+   "language": null,
+   "url": "https://www.tiktok.com/@chatgpt/video/7691008059937754398",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 1
+  },
+  {
+   "id": "7688779943697763615",
+   "title": "Now you can get things done on the go. ChatGPT Voice can now use hund...",
+   "description": "Now you can get things done on the go. ChatGPT Voice can now use hundreds of plugins like email, calendar, and Slack to build the docs, decks, and sites you need just by talking to your phone or computer. Just tell it what you’re thinking, and let ChatGPT get to work. Rolling out globally today in Chat and Work to all users.",
+   "upload_date": "20260923",
+   "timestamp": 1790183595,
+   "duration": 125,
+   "view_count": 19400000,
+   "like_count": 31000,
+   "comment_count": 0,
+   "repost_count": 438,
+   "channel_follower_count": null,
+   "uploader": "chatgpt",
+   "track": "original sound",
+   "artist": "ChatGPT",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@chatgpt/video/7688779943697763615",
+   "language": null,
+   "url": "https://www.tiktok.com/@chatgpt/video/7688779943697763615",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 2
+  },
+  {
+   "id": "7683063479942663454",
+   "title": "ASTRA.",
+   "description": "ASTRA.",
+   "upload_date": "20260908",
+   "timestamp": 1788852678,
+   "duration": 29,
+   "view_count": 509500,
+   "like_count": 22300,
+   "comment_count": 719,
+   "repost_count": 2126,
+   "channel_follower_count": null,
+   "uploader": "chatgpt",
+   "track": "Walking in New York",
+   "artist": "Bradley Thomas Turner",
+   "width": 720,
+   "height": 900,
+   "webpage_url": "https://www.tiktok.com/@chatgpt/video/7683063479942663454",
+   "language": null,
+   "url": "https://www.tiktok.com/@chatgpt/video/7683063479942663454",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 3
+  },
+  {
+   "id": "7685544116477840670",
+   "title": "Meet Ryan Honary, the college freshman detecting wildfires with ChatGPT.",
+   "description": "Meet Ryan Honary, the college freshman detecting wildfires with ChatGPT.",
+   "upload_date": "20260914",
+   "timestamp": 1789430198,
+   "duration": 121,
+   "view_count": 104000,
+   "like_count": 6085,
+   "comment_count": 197,
+   "repost_count": 309,
+   "channel_follower_count": null,
+   "uploader": "chatgpt",
+   "track": "original sound",
+   "artist": "ChatGPT",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@chatgpt/video/7685544116477840670",
+   "language": null,
+   "url": "https://www.tiktok.com/@chatgpt/video/7685544116477840670",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 15
+  },
+  {
+   "id": "7684158671181384973",
+   "title": "ASTRA.",
+   "description": "ASTRA.",
+   "upload_date": "20260911",
+   "timestamp": 1789107622,
+   "duration": 52,
+   "view_count": 43500,
+   "like_count": 947,
+   "comment_count": 82,
+   "repost_count": 110,
+   "channel_follower_count": null,
+   "uploader": "chatgpt",
+   "track": "LUXURY CAR",
+   "artist": "SATX",
+   "width": 720,
+   "height": 900,
+   "webpage_url": "https://www.tiktok.com/@chatgpt/video/7684158671181384973",
+   "language": null,
+   "url": "https://www.tiktok.com/@chatgpt/video/7684158671181384973",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 30
+  },
+  {
+   "id": "7688747001650973982",
+   "title": "Views by ASTRA",
+   "description": "Views by ASTRA",
+   "upload_date": "20260923",
+   "timestamp": 1790175928,
+   "duration": 17,
+   "view_count": 38900,
+   "like_count": 754,
+   "comment_count": 58,
+   "repost_count": 37,
+   "channel_follower_count": null,
+   "uploader": "chatgpt",
+   "track": "original sound",
+   "artist": "daxhamma",
+   "width": 1080,
+   "height": 1350,
+   "webpage_url": "https://www.tiktok.com/@chatgpt/video/7688747001650973982",
+   "language": null,
+   "url": "https://www.tiktok.com/@chatgpt/video/7688747001650973982",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 32
+  },
+  {
+   "id": "7682126422890138894",
+   "title": "ASTRA.",
+   "description": "ASTRA.",
+   "upload_date": "20260905",
+   "timestamp": 1788634469,
+   "duration": 31,
+   "view_count": 286400,
+   "like_count": 1128,
+   "comment_count": 325,
+   "repost_count": 68,
+   "channel_follower_count": null,
+   "uploader": "chatgpt",
+   "track": "Cool, rap, beat, near future(1118323)",
+   "artist": "yuki",
+   "width": 720,
+   "height": 900,
+   "webpage_url": "https://www.tiktok.com/@chatgpt/video/7682126422890138894",
+   "language": null,
+   "url": "https://www.tiktok.com/@chatgpt/video/7682126422890138894",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 4
+  }
+ ],
+ "listing_views_refreshed": {
+  "7691008059937754398": 28500000,
+  "7688779943697763615": 19400000,
+  "7683063479942663454": 509500,
+  "7685544116477840670": 104000,
+  "7684158671181384973": 43500,
+  "7688747001650973982": 38900,
+  "7682126422890138894": 286400
+ }
+}

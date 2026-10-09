@@ -31,6 +31,7 @@ source_urls:
   - https://www.nwfinancial.com/about-the-firm/professionals/
 headline: "Public finance in Hoboken: what you model by hand"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Autumn Qiu

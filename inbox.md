@@ -180,6 +180,10 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **JARVIS: Unguarded startsWith(http) in Calendly+Instagram API helpers** — tokens follow any URL-bearing caller off-host. Brief: `JARVIS/wiki/raw/agents/vision/2026-10-05-mcp-authorization-audience-binding-token-passthrough.md`
 - [P1] **Career: Stier extro send 10-07 + pirate Forum pipeline gated on it** — "BZ send 10-07" is the binding constraint for the pirate Forum pipeline AND extro's first-ever send; 12th consecutive week at zero sends. Chairman (2026-10-06). Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-06-executive-brief.md`
 - [P1] **Alt. Ego: appUrlOpen session fixation confirmed (Ultron 2026-10-06)** — `#access_token` branch stores foreign token without a pending-marker check; exploitable via crafted `altego://` deep link. Fix before friends beta ships. Brief: `JARVIS/wiki/raw/agents/vision/2026-10-06-capacitor-webview-bridge-deep-link-security.md`
+- [P1] **Blackstone Future Leaders + Piper Sandler Equity S&T close 10-09 (TOMORROW) — 0 submitted** — Both close tomorrow; finished packets exist. Brief: `JARVIS/wiki/raw/agents/hunter/2026-10-07-hunter-daily.md`
+- **Alt. Ego LICENSE: push + merge beta/friends-2026-10-05 to main** — Commit c46446e replaced LICENSE with proprietary notice (The Unlicense → All rights reserved). Push + merge to main before YC W27 Nov 2. Route: PRISM.
+- **Manual ingest needed: Sharing AI progress in mathematics** — Auto-ingest SKIPPED (empty capture); run `/ingest 2026-10-06-sharing-ai-progress-in-mathematics` manually.
+- **Manual ingest needed: Utah to let AI examine patients and prescribe medication** — Auto-ingest no verdict (empty capture); run `/ingest 2026-10-06-utah-to-let-ai-examine-patients-and-prescribe-medication-wit` manually.
 
 ---
 
@@ -277,18 +281,24 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-09-30 11:09 -- "or do buy XDS depending upon the access work." (garbled voice capture; no work content)
 [?] 2026-10-02 17:30 -- "He takes this at 6.43am." (voice note inserted between agent log lines; no clear context — possibly supplement/medication timing; unroutable)
 [?] 2026-10-02 21:19 -- "I can't get jack shit done. Because I feel like I didn't socialize way too much." (personal reflection; no work action)
-[2026-10-06 06:36] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-06T06-21-43.log) (turns=6, cost=$0.9473)
-[2026-10-06 06:38] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-10-06-0637.md (turns=15, cost=$1.3508)
-[2026-10-06 07:50] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-06T07-32-05.log) (turns=15, cost=$1.0393)
-- [2026-10-06 08:06] feed-puller dropped 1 new clipping(s) into the triage queue
-[2026-10-06 08:32] aston ran — JARVIS/wiki/raw/agents/aston/2026-10-06-pc-renewal-soft-market.md (turns=12, cost=$1.26)
-[2026-10-06 08:56] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-06-markets-premarket.md (turns=12, cost=$1.8805)
-[2026-10-06 12:49] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-06-extro-daily.md (turns=5, cost=$4.4908)
-[2026-10-06 12:54] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-10-06-the-sec-door-reopens-and-the-nj-wealth-vein.md (turns=6, cost=$7.561)
-[2026-10-06 13:00] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-06-markets-midday.md (turns=18, cost=$1.3247)
-[2026-10-06 16:13] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-06-markets-preclose.md (turns=21, cost=$1.5312)
-[2026-10-06 19:41] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6447)
-- [2026-10-06 20:20] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-10-06 20:24] [CLIP-REVIEW] **Sharing AI progress in mathematics** -- auto-ingest returned no verdict (`SKIPPED — no content captured; ingesting would create an empty shell.`), run `/ingest 2026-10-06-sharing-ai-progress-in-mathematics` manually
-- [2026-10-06 20:29] [CLIP-REVIEW] **Utah to let AI examine patients and prescribe medication without human oversight** -- auto-ingest returned no verdict (`SKIPPED — empty capture (no article body, content is only "Comments")`), run `/ingest 2026-10-06-utah-to-let-ai-examine-patients-and-prescribe-medication-wit` manually
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-06)
+[?] 2026-10-08 17:18 -- "But yeah, you want to sit here you're gonna do some work somewhere else." (ambient voice; no work content)
+[2026-10-09 07:07] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-09T07-02-03.log) (turns=5, cost=$0.6954)
+[2026-10-09 07:08] vision auto-refilled queue (+9 topics, 50/50)
+[2026-10-09 07:10] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-08-markets-preclose.md (turns=13, cost=$0.7753)
+[2026-10-09 07:14] mercedes FAILED — API max_turns: max_turns
+[2026-10-09 07:17] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-09-postgres-backup-pitr-restore-drills.md (turns=11, cost=$2.6002)
+[2026-10-09 07:21] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-09-markets-preclose-2.md (turns=20, cost=$1.5596)
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-09)
+[2026-10-09 07:22] autoresearch improved kenny: 15/20 -> 16/20 (3 iters, $2.33)
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-09.md — overnight fleet rollup
+[2026-10-09 07:33] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-09.md (turns=17, cost=$0.7885)
+[2026-10-09 07:34] bmw: the Friday nightly-vertical lane (hedgefund-st, slug 2026-10-09-njny-hedgefund-st) was NOT swept. The 07:05 autoresearch retry ran the bmw nightly prompt with a hint pinned to 'same topic' (the 10-08 IB/PE brief). _autoresearch.ps1 folds the newest bmw .md into the OLD slug and deletes it, so a hedge-fund brief would have overwritten the IB/PE file. I did the IB/PE retry instead (27 leads, r1.csv). Fix candidate: skip rotating-lane agents in autoresearch, or pass the lane/slug in the hint. hedgefund-st needs its own run.
+[2026-10-09 07:35] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-10-08-njny-ib-pe-r1.md (turns=23, cost=$9.839)
+[2026-10-09 07:40] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-10-08-41-reel-overlay-line-set.md (turns=33, cost=$5.9429)
+[2026-10-09 07:40] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-10-09-njny-title-mortgage-ops.md (turns=12, cost=$8.6827)
+[2026-10-09 07:43] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-09T07-40-11.log) (turns=10, cost=$0.8956)
+- [2026-10-09 10:16] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-10-09 10:34] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-10-07-njny-title-mortgage-rooms.md (turns=39, cost=$3.2248)
+- [2026-10-09 10:21] clipping ingested (auto): **Masked Diffusion Language Models are Strong and Steerable Text-Based World Models for Agentic RL**
+[2026-10-09 10:45] extro FAILED — API max_turns: max_turns

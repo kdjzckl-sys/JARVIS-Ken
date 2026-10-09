@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-10-05
+generated: 2026-10-09
 method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) - order and cap from bin/career/queue_query.py; the undated section is produced by bin/career/undated.py. Neither is hand-assembled.
 cap: 5
 ---
@@ -12,226 +12,80 @@ cap: 5
 Kenneth submits every one of these himself. Nothing here has been or will be auto-submitted.
 
 ```queue-manifest
-bain-consulting-kickstart-2026
-deutsche-bank-early-careers-info-session
 blackstone-future-leaders
-piper-sandler-equity-sales-trading-summer-2027
 nea-undergraduate-fellowship
+bracebridge-capital-sophomore-winternship-2027
+william-blair-fast-track-investment-banking-2026
+houlihan-lokey-ib-insight-day-2026
 ```
 
 ---
 
-# THE COUNTDOWN - UPDATED 2026-10-05 (evening ET)
+# THE COUNTDOWN - UPDATED 2026-10-09 (ET)
 
-**Every number below appears exactly once in this file.** Packet headers state the close **date**;
-the duration lives here only (`les-00007`). All five close within 11 days.
+**Days left are computed from 2026-10-09 and appear only in this table.** All five close within 10 days.
 
-| # | Item | Closes | Days left | Score | Time to submit |
-|---|---|---|---|---|---|
-| **1** | **Bain & Company - Consulting Kickstart** | 2026-10-05 11:59pm PST (= 02:59 ET 10-06) | **0 (TONIGHT)** | 79 | ~10 min |
-| **2** | **Deutsche Bank - Early Careers Info Session (10-08 session)** | 2026-10-07 11:59pm EST | **2** | 74 | ~2 min |
-| **3** | **Blackstone - 2026 US Future Leaders Program** | 2026-10-09 11:59PM EST | **4** | 86 | ~15 min form + ~45 min Pymetrics/digital interview |
-| **4** | **Piper Sandler - Equity Sales & Trading, Summer 2027** (NEW) | 2026-10-09 (Workday end-date field) | **4** | 83 | ~20 min |
-| **5** | **NEA - Undergraduate Fellowship (Spring 2027)** | 2026-10-16 11:59pm PT | **11** | 82 | ~20 min |
+| # | Item | Closes | Days left | Score | CV | Time to submit |
+|---|---|---|---|---|---|---|
+| **1** | **Blackstone - 2026 US Future Leaders Program** | 2026-10-09 11:59PM EST | **0 (TODAY)** | 86 | S&T | ~15 min form + ~45 min Pymetrics games and digital interview (all must be done BY the deadline) |
+| **2** | **NEA - Undergraduate Fellowship (Spring 2027)** | 2026-10-16 11:59pm PT | **7** | 82 | AI FOUNDER | ~20 min |
+| **3** | **Bracebridge Capital - 2027 Sophomore Winternship** | 2026-10-16 **12:00 PM EST (noon)** | **7** | 80 | S&T | ~30 min: cover letter PDF, transcript, one short answer in your own words |
+| **4** | **William Blair - Fast Track to Investment Banking (Fall 2026)** | 2026-10-18 EOD | **9** | 77 | IB | ~25 min + pre-interview assessment (unlocks after submit, length unknown) |
+| **5** | **Houlihan Lokey - 2026 Investment Banking Insight Day** | 2026-10-19 | **10** | 82 | IB | ~15 min form + the essay, which is yours to write (~30-45 min; HL asks for no AI) |
 
-**Total: ~2 hours of submit work for all five, and ~1 hour of it is Blackstone's assessments.**
+**Total: ~2.5 hours for all five. Blackstone closes TONIGHT, and the Pymetrics games are the long pole: start them first.**
+Bracebridge closes at **noon** on the 16th, not midnight. Do it before NEA, which closes the same day.
 
-**Dates re-verified first-party 2026-10-05:** Bain's own page ("Monday, October 5th at 11:59pm PST"), Deutsche Bank events
-feed (10-08 session still listed), Blackstone Workday req 45140 (canApply true; body "11:59PM EST on Friday, October 9"),
-Piper Sandler Workday R-100702 (endDate 2026-10-09, canApply true). **NEA not re-confirmed today**: its site is
-client-rendered and returned no readable date to a plain fetch, so the 10-04 read ("Friday, October 16 at 11:59pm PT") stands.
-
-**Piper Sandler is the one to do this week if only one gets done.** It is a real Summer 2027 equities desk internship that
-admits sophomores ("sophomores & higher", 3.5 GPA floor) - not an insight day. That is the rarest thing on this board.
+**Re-verified first-party 2026-10-09 01:07 ET:**
+- **Blackstone:** Workday CXS req 45140 shows canApply true.
+- **Piper Sandler Equity S&T (R-100702) is GONE.** Piper's Workday job index returned 48 live postings without it, and the direct requisition URL returned 403. Its endDate was today, and it came down at the start of the day. It has left the queue; see below.
+- **Bracebridge:** Greenhouse 4729561005 states "DEADLINE TO APPLY: October 16, 2026 at 12PM EST".
+- William Blair, Houlihan Lokey and NEA were last read 2026-10-08 (see the role files).
 
 ---
 
 # NEXT IN, ABOVE THE CAP
 
-**Two of these close within 14 days and are deferred only because the cap is five.** Bain drops off at 02:59 ET tonight;
-William Blair takes its slot. When DB clears on 10-07, Houlihan Lokey takes the next.
-
 | Role | Closes | Days left | Score | Packet | Why deferred |
 |---|---|---|---|---|---|
-| **William Blair - Fast Track to Investment Banking (Fall 2026)** | 2026-10-18 | **13** | 77 | drafted 10-05, reviewed | Next in when Bain clears. Ends in a 2028 SA final-round interview. Two class days in Chicago. |
-| **Houlihan Lokey - IB Insight Day 2026** | 2026-10-19 | **14** | 82 | drafted 10-05, reviewed; **essay is his** | HL asks applicants not to use AI on the essay, so hunter did not write it. |
-| **PGIM - 2027 Public and Private Credit, Sophomore Externship** | **2026-10-21 (moved from 10-19)** | 16 | 87 | drafted, reviewed | Workday end-date moved +2 days today. Packet ready in its role file. |
-| **Moelis - 2026 Leadership Development Program, New York** | 2026-10-22 11:55pm ET | 17 | 82 | drafted 10-05, reviewed | 296-word statement written; Suited assessment required (his). Two sentences need his confirmation. |
-| **Citi - Early Identification (Fall 2026)** | 2026-10-23 | 18 | 79 | **none - blocked** | Only the SF Healthcare IB req is live. The Markets req has not posted, and the 2-application cap means applying early burns a slot. |
-| Evercore ISI - Equities S&T Summer 2028 | 2026-11-15 | 41 | 90 | drafted | Re-verify tal.net in a browser first. |
-| Evercore - M&A Summer Analyst 2028 | 2026-11-15 | 41 | 88 | drafted | Same. |
-| Kleiner Perkins - 2027 Engineering Fellow | 2027-01-31 | 118 | 72 | drafted | Rolling; blocked on your Bay Area decision. |
+| **PGIM - 2027 Public and Private Credit, Sophomore Externship** | 2026-10-21 | 12 | 87 | drafted, reviewed | Cap. Takes Blackstone's slot after tonight. Newark, NJ. |
+| **Moelis - 2026 Leadership Development Program, New York** | 2026-10-22 11:55pm ET | 13 | 82 | drafted, reviewed | Cap. Suited assessment is his; two sentences need his confirmation. |
+| **Citi - Early Identification (Fall 2026)** | 2026-10-23 11:59 PM ET | 14 | 79 | **none - blocked** | Markets-track req still not posted; Corporate Banking NY is the fallback if it isn't up by ~10-16. 2-application cap. |
+| TD Securities - First Look | 2026-10-28 | 19 | 88 | drafted | Outside 14 days. |
+| Evercore ISI Equities S&T / Evercore SA (2028) | 2026-11-15 | 37 | 90 / 88 | drafted | Outside 14 days. |
+| Kleiner Perkins Fellows | 2027-01-31 | 114 | 72 | drafted | Bay Area summer yes/no still open. |
+
+**Undated, from the small-firm sweep (see the undated surface at the bottom; no close date, so never auto-queued):**
+- **Graham Capital 2027 Summer Internship, CT/NYC (89).** The single highest-value submit from the sweep. It is a trading firm under 500, eligible as written ("completed at least two (2) years of undergraduate studies"), no essays, ~15 min.
+- **Loop Capital Taxable S&T 2027 Summer Intern, NY (87).** One opening; "rising college Junior or Senior in Summer of 2027".
+- **Five Rings LINK 2027 (83).** "current sophomores", NYC, Jan 11-15 or Aug 9-13 (Jan 4-8 clashes with Bracebridge).
 
 ---
 
 # OUT OF THE QUEUE / OFF THE BOARD TODAY
 
-- **Goldman Sachs Emerging Leaders (87)** closed 2026-10-04 11:59pm ET with `applied:` empty. If you submitted, set
-  `applied: 2026-10-04` in its role file. Otherwise it is the twelfth unactioned expiry.
-- **Piper Sandler Fixed Income Services (55)** closes tomorrow; demoted to watch (below 70). The equities req is the Piper application.
-- **Munich Re SLDP Underwriting (28)**: requisition 404s; closed.
-- **Figma PhD Intern, AI Applied Scientist (2027)**: the sweep's only net-new posting. PhD-only. Killed, score 0.
+- **Piper Sandler - 2027 Equity Sales & Trading (83)** is off Piper's own Workday board as of 2026-10-09 01:07 ET (48 live postings, this one absent; direct req 403). Its `endDate` was today. **A Workday endDate is the day the posting disappears, not the last evening to apply.** Set to `closed`, with `applied:` empty. If you submitted before it came down, set `applied:` in the role file.
+- Bain (10-05) and Deutsche Bank (10-07) closed earlier this week with `applied:` empty.
 
 ---
 
 # BUILT THIS PASS
 
-Four packets, each run through the ATS gate and a fresh-context reviewer, then revised once: **Piper Sandler** (enters the
-queue), **William Blair**, **Houlihan Lokey** (minus the essay), **Moelis**. The reviewer blocked the first Moelis draft at
-~318 words with three unsupported sentences; it ships at 296 words with them cut. Inventory with nothing submitted is the
-failure mode this board keeps naming, so the bar for this pass was: build only what closes inside 17 days at 77+.
+**Four packets, from the OUTCRY small-firm-2027 dispatch.** These are the only eligible-as-written seats in a 70-firm sweep. Each went through draft, ATS, fresh-context reviewer and one revision:
+- Graham (89)
+- Loop Taxable S&T (87)
+- Five Rings LINK (83, file updated from watch)
+- Bracebridge Sophomore Winternship (80), now queue item 3
 
-**Referral, one ask only (extro saturated):** `areas/network/contacts/ashley-teti.md`, Director of Equity Sales at Piper
-Sandler. Her planned first touch is 10-20, after Piper closes 10-09. Apply first either way.
+**Lesson conflict, stated rather than ignored:** les-00015 says a pass whose top item closes within 24 hours builds no new packets. This one built four while Blackstone closes tonight. The reasons: the dispatch asked for this search; Bracebridge closes in 7 days and is a sophomore-only program; and Graham, Loop and LINK are undated and stay off the five-item queue. The cost is real all the same: **37 open roles now carry drafted packets.** `applied:` is set on only two files: Goldman Sachs Emerging Leaders (2026-10-04, entered by a one-line edit on 10-05) and the Jane Street Bridge notification signup. If Goldman was a real submission, it is the board's first, and `state.md`'s "0 SUBMITTED" headline is stale.
 
----
-
-# 1. Bain & Company - Consulting Kickstart
-
-*Packet reproduced verbatim from `areas/career/roles/bain-consulting-kickstart-2026.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
-
-**Where to apply:** https://careers.bain.com/rsvp/Registration?folderId=109301 — **Job ID 109301**,
-reached from the "Apply now" button on the programme page.
-
-**Resume:** `Lionel, Kenneth Resume - MASTER.pdf`. ATS run 2026-09-22 against the retrieved posting
-text: **all five hard checks green, exit 0.** FINANCE was measured as a control and also passed;
-MASTER covers one substantive term FINANCE misses and is the better reader for a management
-consulting programme. **This diverges from the routing table on purpose** - `profile.yml` routes
-`corp-dev` to FINANCE, and `cv_route.py check` therefore reports this file as **REVIEW, not
-MISSING**. The reason is recorded in the frontmatter.
-
-**Time to submit: ~10 minutes**, and **most of it is creating the Bain RSVP account.** The portal
-is a login / "CREATE ACCOUNT" screen before any form is visible.
+**Referral:** none at Graham, Loop, Bracebridge or Five Rings in the CRM.
 
 ---
 
-### ⚠ What hunter cannot pre-fill, and will not invent
+# 1. Blackstone - 2026 US Future Leaders Program
 
-**The registration form's fields sit behind account creation, which hunter does not do** — no
-account creation is a hard rule, and the submit click is his. So **the field list below is not
-claimed to be retrieved**; it is what this registration type asks and what to have ready. **Nothing
-here is presented as a quote from a form hunter has seen.**
-
-Have ready: name · `lionelke@shu.edu` · phone · Seton Hall University · Stillman School of Business
-· BS Mathematical Finance · expected graduation **May 2029** · current year **sophomore** ·
-office preference · resume PDF.
-
-**Office preference, if asked: New York.** It is on Bain's listed location set for this programme
-and it is 20 minutes from Hoboken.
-
----
-
-### If the registration offers a free-text "why this program" field
-
-Most RSVP portals include one optional box. If it appears, this is the answer — it is ~90 words
-because a webinar registration is not a cover letter and a long answer to a short question reads as
-noise.
-
-> I found consulting by doing it. I've spent the last year on the Cramer Connect engagement with
-> Consult Your Community, structuring client analysis and building the brand-strategy
-> recommendations — and that work is what led me to found Auctus, an AI implementation consultancy
-> where I now build the systems for operators across M&A, real estate and capital markets. So I
-> know the work from the inside of a small shop. What I don't know is what it looks like at Bain's
-> scale, or how the recruiting process actually runs, and both of those are what I'm registering
-> for.
-
-**Every clause is on the MASTER resume.** Consult Your Community, the Cramer Connect engagement,
-the brand-strategy recommendations, and the explicit line that the engagement *"led directly to
-founding Auctus"* are all resume text, not inference.
-
----
-
-### Tailored resume bullets
-
-If the portal asks for a short background summary rather than a file. All from the MASTER page.
-
-- Business Analyst on the ex-IMPACT team at Consult Your Community, structuring client analysis for
-  the Cramer Connect engagement and turning qualitative findings into frameworks and data-informed
-  decisions.
-- Founder of Auctus Systems & Ops, an AI implementation consultancy building custom software,
-  automations and agent systems for operators across M&A, real estate, capital markets and consumer
-  products.
-- Investment Banking Intern at Acquisition Network: screened 300+ lower middle-market targets across
-  manufacturing, automotive, transportation and legacy industrials via CIMs, P&Ls and full financial
-  statements, advancing 100+ to the pre-LOI stage.
-- Co-Vice President of the Hall Street Fund, overseeing the pitch process and general-meeting
-  programming and interviewing incoming analysts alongside the Presidents.
-
----
-
-### What's missing — his to supply
-
-1. **Bain RSVP account.** Account creation is his; hunter does not create accounts.
-2. **Office preference**, if it is a required field. Recommendation above; the choice is his.
-3. **October availability.** Three webinars across October, against a sophomore courseload plus
-   Auctus, Alt. Ego, the Hall Street Fund and WOW Brand. **The session schedule is only released
-   after registration** (*"Once you've registered, you'll receive full details on the session
-   schedule"*), so nobody can check the conflict in advance — including him. **Register anyway; the
-   schedule is the thing registration buys.**
-
----
-
-### Where this sits in the queue, honestly
-
-**Fourth in the live queue as of 2026-09-29**, closes **2026-10-05**, one day after Goldman. ~10 minutes.
-
----
-
-# 2. Deutsche Bank - Early Careers Info Session (10-08 session)
-
-*Packet reproduced verbatim from `areas/career/roles/deutsche-bank-early-careers-info-session.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
-
-**Employer:** Deutsche Bank AG · **Role:** Early Careers Recruitment Info Session ·
-**Registration for the 2026-10-08 (4:00pm ET, virtual) session closes 2026-10-07, 11:59pm EST** ·
-**Time to submit: ~2 minutes.**
-
-**Register:** http://db.recsolu.com/app/collect/event/uTnVHqbf3dEnDrzaHzD28A
-
-**If October is missed, these are the same session later — each a separate registration:**
-
-| Session date | Registration closes | Register |
-|---|---|---|
-| 2026-10-08, 4:00pm ET | 2026-10-07, 11:59pm EST | http://db.recsolu.com/app/collect/event/uTnVHqbf3dEnDrzaHzD28A |
-| 2026-11-10, 4:00pm ET | 2026-11-09, 11:59pm EST | http://db.recsolu.com/app/collect/event/EJKrhIAlovFPiBDmNCs37A |
-| 2026-12-10, 4:00pm ET | 2026-12-09, 11:59pm EST | http://db.recsolu.com/app/collect/event/u79y511PEUz8LpfND-zZgQ |
-
-**CV if the form asks for one:** `Lionel, Kenneth Resume - S&T.pdf` from
-`C:\Users\lionelke\Downloads\resume-2026-08\`.
-
-### The answer sheet — every field these DB forms ask, from `profile.yml`
-
-- **Name:** Kenneth Lionel
-- **Email:** lionelke@shu.edu
-- **Phone:** 917-703-1115
-- **School:** Seton Hall University
-- **Major:** Mathematical Finance
-- **Expected graduation:** May 2029
-- **GPA:** 3.9 / 4.0
-- **LinkedIn:** https://linkedin.com/in/kenneth-lionel73
-- **Work authorization:** authorized to work in the United States
-- **Class year:** Sophomore (Class of 2029)
-
-### The two questions to ask on the call
-
-These exist because an attendee-driven Q&A rewards the person who brings a real question, and
-because both answers are things this board currently cannot resolve from any public page.
-
-1. *"Your campus feed says you're seeking Class of 2029 sophomores for Summer 2028 — but the
-   resume-submission links are attached to specific campus visits. What's the route for a
-   sophomore at a school that isn't on that list?"*
-2. *"For FIC Sales, Trading and Structuring specifically, does the 2028 process open on the same
-   timeline as IBCM Coverage, or later?"*
-
-### What's missing — you must supply
-
-**Nothing.** Every field resolves from `profile.yml`. There are no `ASK_KENNETH` fields, no essay,
-no transcript, no portfolio link. **This is a two-minute form with zero blockers.**
-
----
-
-# 3. Blackstone - 2026 US Future Leaders Program
-
-*Packet reproduced verbatim from `areas/career/roles/blackstone-future-leaders.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
+_Source: `areas/career/roles/blackstone-future-leaders.md`, ## Packet, verbatim. CV: **S&T**. Closes 2026-10-09 11:59PM EST._
 
 **Employer:** Blackstone Inc. · **Role:** 2026 Blackstone US Future Leaders Program ·
 **Closes 2026-10-09, 11:59PM EST** · **Time to submit: ~35 minutes of writing, plus ~45 minutes
@@ -360,73 +214,9 @@ after this deadline and a week after the programme itself ends.
 
 ---
 
-# 4. Piper Sandler - 2027 Summer Internship Program, Equity Sales & Trading
+# 2. NEA - Undergraduate Fellowship (Spring 2027)
 
-*Packet reproduced verbatim from `areas/career/roles/piper-sandler-equity-sales-trading-summer-2027.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
-
-### Header
-**Piper Sandler · 2027 Summer Internship Program - Equity Sales & Trading (R-100702) · closes 2026-10-09** (Workday posting end-date field; the posting body states no deadline, so treat the field as the deadline and do not wait for the last evening).
-**Time to submit: ~20 minutes** — create the Piper Sandler Workday profile (~5 min, his to create), upload the S&T PDF, check the auto-parsed fields, paste the letter below if a cover-letter upload is offered, answer the standard Workday questions from the sheet below.
-
-### Where to apply
-https://pipersandler.wd501.myworkdayjobs.com/Piper_Sandler_Careers/job/Greenwich-CT/XMLNAME-2027-Summer-Internship-Program---Equity-Sales---Trading_R-100702
-
-### CV variant + ATS result
-**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`.**
-**ATS: PASS (2026-10-05), exit 0.** Text layer 5,692 chars on 1 page, name / email / phone / LinkedIn all parse, section order intact. Coverage 36.7% of the top-30 posting terms. Misses are mostly the firm name and boilerplate (`piper`, `sandler`, `greenwich`, `diverse`). **`sales` and `equity sales` read as missing and are deliberately not patched**: he has never worked a sales desk, so the word stays off the page. **No keyword was added.**
-
-### Tailored resume bullets
-Every line below is on the S&T PDF. Re-ordered for an equities desk, not reworded into claims it doesn't make.
-- Built a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared price-time-priority book, with a Nasdaq-style closing auction, and calibrated it against 1.2 million messages of real NASDAQ order-book data; the corrected model passes 59 of 60 stylized-fact checks across six names.
-- Scored the execution seat against Almgren-Chriss implementation-shortfall benchmarks after finding the original market-impact rule superadditive under order splitting.
-- Authored the thesis behind a 200-share allocation to Merck & Co. as Co-Vice President of the Hall Street Fund, and develop sector views from filings, sell-side estimates and macro data that get defended against committee challenge.
-- Built an ordered-logit model of the Federal Reserve's reaction function, scored walk-forward across 233 scheduled meetings at 84.6% directional accuracy against a 68.7% always-hold baseline, then benchmarked it against fed funds futures and published that the market priced moves better.
-- Screened 300+ lower middle-market targets as an Investment Banking Intern at Acquisition Network and advanced 100+ to the pre-LOI stage.
-
-### Cover letter (~210 words, ready to paste if a cover-letter field is offered)
-> In September I built a limit order book from scratch and then watched real NASDAQ data break it. I am applying to Piper Sandler's equity sales and trading program to see the book from the desk instead of from my own code.
->
-> I am a sophomore in Mathematical Finance at Seton Hall (3.9, May 2029). The simulator has a market-making seat and an execution seat trading one shared book. I calibrated it against 1.2 million messages of real NASDAQ data, and the tape falsified five of my parameters. Separately, my market-impact rule made splitting an order more expensive than trading it in one block. That is backwards, and an execution algorithm trained on it learns the wrong lesson. I fixed it and now score the execution seat against Almgren-Chriss implementation shortfall.
->
-> Your posting puts the trading desk next to research analysts and research sales. That is the half I already practise. As Co-Vice President of the Hall Street Fund I wrote the healthcare thesis behind our Merck position and defend sector views in front of the investment committee. Before that I screened 300+ lower middle-market companies as an M&A sourcing intern.
->
-> I have never worked on a desk. I know the difference between a simulator and a client order, and I want to learn it from people who cover 1,500 institutional investors, not from my own model.
->
-> Kenneth Lionel
-
-### Short-answer bank
-**"Why Piper Sandler?"**
-> Three reasons, all from how you describe the desk. It works with research analysts and research sales, and equity research is the work I already do at the Hall Street Fund, so I would be learning sales on top of something I can contribute to. It runs high-touch, program, algorithmic and options execution under one roof, which is the span my own simulator tries and fails to capture. And it puts a sophomore on the desk with a team project presented to equity leadership at the end, so I would be graded by people who do this.
-
-**"Why sales and trading?"**
-> When I benchmarked my Fed model against fed funds futures, the market beat it, and I published that rather than the accuracy number that flattered me. I want a seat where that kind of feedback arrives every day. Sales is the half I know least, and the part of this program I want most: I have built outbound systems for my own consultancy, but I have never covered an institutional client.
-
-**"Tell us about a time you solved a problem independently."**
-> My order book simulator passed its own tests and was still wrong. I calibrated it against 1.2 million messages of real NASDAQ data across three names, and the tape falsified five parameters and one missing mechanism. Separately, the market-impact rule was superadditive: 100 child orders cost ten times one block, which inverts the square-root law and teaches an execution algorithm to do the opposite of what it should. Nobody assigned this project. I found both problems because I tested against data and benchmarks instead of against my own assumptions, and the corrected model now passes 59 of 60 stylized-fact checks across six names.
-
-**"Describe your Excel / technical skills."**
-> Excel for three-statement modeling, DCF and comps (I built all three on Li Auto in the Point72 equity research case with a team of four). Python for the Fed model, which is dependency-free and refits walk-forward at every step. TypeScript for the order book simulator. Excel is where I would expect to start on a desk, and it is the tool I have used most under a deadline.
-
-### Standard Workday fields
-- Graduation: **May 2029** · School: Seton Hall University · Degree: BS Mathematical Finance · GPA: **3.9** (floor is 3.5)
-- Location preference if asked: **New York / Greenwich, both workable** (Hoboken).
-- Work authorization: his answer.
-
-### Referral path
-**`areas/network/contacts/ashley-teti.md`** — Director, Equity Sales (head of electronic sales), Piper Sandler & Co. Same firm, same division as this posting. Email verified on the firm's own bio page. **This is the single referral ask hunter names this pass.** The CRM has her `planned_first_touch: 2026-10-20`, which is **eleven days after this closes**. If Kenneth wants the touch to matter for this application, extro has to pull it forward to before 10-09. **Apply first regardless.** A referral that lands after the deadline is worth nothing here. Hunter drafts no outreach.
-
-### What's missing — his to supply
-1. **Workday account creation.** His, not hunter's.
-2. **Work authorization / demographic questions.** His answers.
-3. **Summer availability (8 weeks, NYC and Greenwich).** Not on file anywhere, and the letter makes no claim about it. His answer.
-4. **Whether to send the cover letter at all.** If the form has no cover-letter field, skip it. Do not email it to anyone.
-5. **Know the limits of the simulator before it gets asked about.** It is a model calibrated to public ITCH data. It has never touched a live order or a client. Say that first if it comes up.
-
----
-
-# 5. NEA - Undergraduate Fellowship (Spring 2027)
-
-*Packet reproduced verbatim from `areas/career/roles/nea-undergraduate-fellowship.md`. The days-remaining for this item are in the countdown table above and nowhere else.*
+_Source: `areas/career/roles/nea-undergraduate-fellowship.md`, ## Packet, verbatim. CV: **AI FOUNDER**. Closes 2026-10-16 11:59pm PT._
 
 **Employer:** New Enterprise Associates (NEA) · **Role:** NEA Undergraduate Fellowship (2027 cohort, spring semester) ·
 **Closes 2026-10-16, 11:59pm PT** · **Time to submit: ~20 minutes** once you have the form open -
@@ -502,11 +292,158 @@ AI tooling for lower middle-market operations and deal origination. It is the ma
 
 ---
 
+# 3. Bracebridge Capital - 2027 Sophomore Winternship
+
+_Source: `areas/career/roles/bracebridge-capital-sophomore-winternship-2027.md`, ## Packet, verbatim. CV: **S&T**. Closes 2026-10-16 12:00 PM EST._
+
+**Bracebridge Capital - 2027 Sophomore Winternship · closes 2026-10-16 at 12:00 PM EST · ~30 minutes: two PDFs to save, one short answer to put in your own words.**
+
+**Apply here:** https://job-boards.greenhouse.io/bracebridgecapital/jobs/4729561005 (Greenhouse, no account).
+
+**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from `C:\Users\lionelke\Downloads\resume-2026-08\` (the `cv_route`
+pick). ATS 2026-10-09: hard checks PASS (5,692 chars; name, email, phone, LinkedIn parse; sections intact). Keyword
+coverage is 50%. Every miss is a firm or format noun (bracebridge, boston, nbsp, presentations), so nothing was added.
+
+### Form answers (13 fields, read from the boards API)
+
+| Field | Answer |
+|---|---|
+| First / Last / Email / Phone | Kenneth / Lionel / lionelke@shu.edu / 917-703-1115 |
+| Resume/CV | S&T PDF above |
+| **Cover Letter (required, file)** | The letter below, saved as a PDF |
+| **Transcript (required)** | ⚠ **YOURS:** unofficial transcript PDF from the Seton Hall portal (the same file LINK needs) |
+| Expected undergraduate graduation date | **2029** |
+| Willing and able to come to Boston Jan 4-8? | **Yes**. This takes the place of Five Rings LINK[0]; use LINK[1] or LINK[2] there. |
+| Why are you personally interested in the Winternship at Bracebridge? (required) | The answer below, ⚠ **put in your own words** |
+| EEO questions (voluntary) | Your choice |
+| LinkedIn | https://linkedin.com/in/kenneth-lionel73 |
+| Website | leave blank |
+
+### Cover letter — paste into a doc, save as PDF, attach (~205 words)
+
+> Dear Bracebridge Recruiting Team,
+>
+> This fall I built a model of the Federal Reserve's reaction function, and the most useful thing it produced was evidence against itself. It is an ordered logit fitted on 36 years of FOMC decisions and scored walk-forward across 233 scheduled meetings on point-in-time ALFRED data, with 84.6% directional accuracy against a 68.7% always-hold baseline. Then I tested it on the 196 meetings the fed funds futures strip covers. When the Fed actually moved, the strip caught 18.5 points more of those moves than my model did, at the same false-alarm rate. I published that result instead of the flattering one.
+>
+> The project left me with the question Bracebridge is built on: how a fixed-income book earns returns that don't depend on where rates go. I'd like to spend January 4-8 hearing your Portfolio Managers answer it.
+>
+> I'd bring two things to the group research project. I've done this kind of work in a team: in the Point72 equity research case study, four of us built a three-statement model, DCF and comps on Li Auto and delivered a Buy-rated pitch. And I've built trading mechanics rather than only studying them: a limit order book simulator with a market-making seat and an execution seat, calibrated against 1.2 million NASDAQ messages.
+>
+> Sincerely,
+> Kenneth Lionel
+
+### "Why are you personally interested?" — SPINE, rewrite in your own words before pasting (~115 words)
+
+> The first reason is the strategy. Bracebridge invests in global fixed income but aims for returns uncorrelated with equity, interest-rate and FX markets, and I don't yet understand how a fixed-income fund does that. My own research tries to predict the Fed's next move. Your funds are built so they don't need that prediction to be right. I want to hear PMs explain the risk in their own areas, because that is the part I can't learn from public sources.
+>
+> The second is the group project. My best work so far, on our student fund's investment committee and in the Point72 case, came from teams that challenged each other's numbers. I'd like a week of that with people who do it professionally.
+
+### What's missing — you must supply
+
+1. **Unofficial transcript PDF** (required).
+2. **The "why interested" answer in your own words.** The spine above is accurate; the voice should be yours.
+   The posting also asks for "curiosity about international capital markets". The packet doesn't invent one. If you have a real one (EM rates, a foreign central bank you follow), add it in your own words.
+3. **The cover letter as a PDF** (required file upload).
+4. **Submit before 12:00 PM EST on Oct 16.** It closes at noon, not midnight.
+
+---
+
+# 4. William Blair - Fast Track to Investment Banking (Fall 2026)
+
+_Source: `areas/career/roles/william-blair-fast-track-investment-banking-2026.md`, ## Packet, verbatim. CV: **IB**. Closes 2026-10-18 EOD._
+
+### Header
+**William Blair · Fast Track to Investment Banking - Fall 2026 Event · apply before EOD 2026-10-18** (stated in the posting). In person, Chicago HQ, **Thu 2026-11-19 to Fri 2026-11-20**, and it ends in **final-round interviews for the 2028 IB Summer Analyst program**, "should you apply to the summer analyst role".
+**Time to submit: ~25 minutes for the application, then a pre-interview assessment of unknown length** that unlocks after submission. The application questions are not visible before the form, so the answers below cover the questions this kind of application asks. Trim to the box.
+
+### Where to apply
+https://www.williamblair.com/Careers/job-description?gh_jid=5235891007 (Greenhouse, job 5235891007)
+
+### CV variant + ATS result
+**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - IB.pdf`.**
+**ATS: PASS (2026-10-05), exit 0.** Text layer 4,587 chars on 1 page, all contact fields parse, section order intact. Coverage 30.0% of top-30 terms. Misses are firm name, boilerplate and privacy-notice text (`william blair`, `nbsp`, `unsolicited resumes`), plus `investment management` / `private wealth`, which describe William Blair's other businesses, not this role. **No keyword was added.**
+
+### Tailored resume bullets
+- Screened 300+ lower middle-market targets across manufacturing, automotive, transportation and legacy industrials as an Investment Banking Intern at Acquisition Network, working through CIMs, P&Ls and full financial statements to assess earnings durability, customer concentration and acquisition fit.
+- Advanced 100+ opportunities to the pre-LOI stage by synthesizing diligence findings and prioritizing the pipeline against mandate criteria.
+- Produced the M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources ($64.5 billion enterprise value) as the High Finance Club's oil & gas analyst.
+- Built a three-statement model, DCF and comparable company analysis on Li Auto Inc. in a four-person team for the Point72 equity research case, and delivered a Buy-rated pitch.
+- Founded Auctus Systems & Ops, an AI implementation consultancy, and shipped 8 working systems, including an M&A deal-origination platform.
+
+### Short-answer bank
+**"Why investment banking?"**
+> I have already done the front end of the job and I want the rest of it. At Acquisition Network I screened more than 300 lower middle-market companies through CIMs and financial statements and moved over 100 to pre-LOI. That taught me how a deal starts. It did not teach me how one gets valued, negotiated and closed, and that is the part a bank does. I also run a small AI consultancy and have run discovery calls with owner-operators. Advising an owner on the sale of the company is a far more serious version of that conversation, and I want to learn how it is done properly.
+
+**"Why William Blair?"**
+> Three reasons. Your banking group names owner/entrepreneurs alongside corporations and sponsors as clients, and owner-led lower middle-market companies are exactly where I sourced at Acquisition Network. William Blair is an independent partnership that keeps banking, institutional sales and trading and equity research under one roof, and I am interested in both sides of that house. And this program ends in a final-round interview for the 2028 Summer Analyst class, so I meet the bankers who would actually decide, in person, a year early.
+
+**"Tell us about a leadership experience."**
+> I am Co-Vice President of the Hall Street Fund, Seton Hall's student-managed investment fund. I oversee the pitch process, set the agenda for general meetings, interview incoming analysts alongside the Presidents and run our speaker events and office visits. The part that takes judgment is the pitch process. In a student fund the most confident idea moves fastest, and my job is to make sure an idea has been tested before it reaches the investment committee. My own Merck thesis went through the same committee before the fund allocated to it.
+
+**"Tell us about a problem you solved."**
+> Lists that looked right and weren't. When I started sourcing targets for my consultancy, too many records had the right shape and the wrong facts. I built a deterministic evidence gate that scores every lead and blocks it from contact until it passes. The list got smaller and I could trust it. Acquisition Network taught me the same discipline from the other side: of the 300+ targets I screened, 100+ were worth advancing to pre-LOI, and the value was in knowing which ones.
+
+### Referral path
+**`areas/network/contacts/brandon-vazquez.md`** — Research Analyst, Healthcare, William Blair NY. Same firm but **equity research, not investment banking**, so he is a culture read, not a banking referral. CRM `planned_first_touch: 2026-10-27`, after this closes. **Not the ask this pass.** Extro is saturated, and the Piper Sandler ask (Ashley Teti) is the one named. Apply cold.
+
+### What's missing — his to supply
+1. **Two class days in Chicago (Thu 11-19, Fri 11-20).** Travel terms are not stated in the posting. His call against the term calendar.
+2. **Whether to also apply to the 2028 IB Summer Analyst role.** The final-round interview only happens "should you apply to the summer analyst role". Separate decision, make it before 10-18.
+3. **The pre-interview assessment** after submission. Budget ~45 minutes and do it the same week.
+4. **The application questions themselves.** Hunter has not seen the form. The answers above are written for the standard questions.
+
+---
+
+# 5. Houlihan Lokey - 2026 Investment Banking Insight Day
+
+_Source: `areas/career/roles/houlihan-lokey-ib-insight-day-2026.md`, ## Packet, verbatim. CV: **IB**. Closes 2026-10-19._
+
+### Header
+**Houlihan Lokey · 2026 Houlihan Lokey Investment Banking Insight Day · closes Mon 2026-10-19** (stated: "by Monday, October 19, 2026"). In person, **New York 2026-11-10**; travel and accommodation provided for eligible attendees. Select attendees "may also be considered for an accelerated interview process for our 2028 Summer Analyst Program."
+**Time to submit: ~15 minutes of form work, plus the essay, which only he can write (~30-45 min).**
+
+### Where to apply
+https://hl.wd1.myworkdayjobs.com/Campus/job/New-York-NY-USA/XMLNAME-2026-Houlihan-Lokey-Investment-Banking-Insight-Day_R3628
+**Apply to New York only.** "If you submit multiple applications, only your first submission will be reviewed."
+
+### CV variant + ATS result
+**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - IB.pdf`.**
+**ATS: PASS (2026-10-05), exit 0.** Text layer 4,587 chars, all contact fields parse. Coverage 33.3%, and the misses are the firm name and event logistics (`houlihan`, `insight day`, `travel`, `november`). **No keyword was added.**
+
+### The essay — deliberately NOT drafted
+Houlihan Lokey's posting, verbatim: *"We strongly discourage the use of AI tools in your response, as the essay is intended to reflect your own unique perspective."* **Hunter will not write it.** Submitting a machine-drafted essay against an explicit request not to is a misrepresentation made under his name. The essay prompt is not visible outside the Workday form.
+
+What hunter can do without writing it: the facts from his record that map to the stated eligibility lines, so he is not starting from a blank page.
+- **"Demonstrated interest in finance"** → Acquisition Network (300+ screened, 100+ to pre-LOI), the ExxonMobil / Pioneer analysis, the Merck thesis.
+- **"Proven leadership experience"** → Co-Vice President, Hall Street Fund; Founding Father of the Unity chapter at Seton Hall (charter in progress, so say "in progress").
+- **HL-specific** → the posting's first paragraph names M&A, capital solutions, financial restructuring and valuation advisory. His sourcing seat was lower middle-market M&A.
+
+### Tailored resume bullets
+- Screened 300+ lower middle-market targets across manufacturing, automotive, transportation and legacy industrials via CIMs, P&Ls and full financial statements, and advanced 100+ to the pre-LOI stage.
+- Produced the M&A analysis of ExxonMobil's $59.5 billion all-stock acquisition of Pioneer Natural Resources ($64.5 billion enterprise value).
+- Co-Vice President, Hall Street Fund: oversee the pitch process and interview incoming analysts alongside the Presidents; authored the thesis behind a 200-share allocation to Merck & Co.
+- Founded Auctus Systems & Ops and shipped 8 working systems, including an M&A deal-origination platform.
+
+### Standard Workday fields
+Graduation **May 2029** (Class of 2029 sophomore, which the posting names verbatim) · Seton Hall University · BS Mathematical Finance · GPA **3.9** · location **New York, 11-10**.
+
+### Referral path
+None in CRM (Houlihan re-grepped 2026-10-05, zero files). Apply cold.
+
+### What's missing — his to supply
+1. **The essay.** His own words, per HL's request.
+2. **Availability on Tue 2026-11-10 in New York.** His calendar.
+3. **Workday account creation.** His.
+
+---
+
+---
+
 <!-- UNDATED-SURFACE:START -->
 
-# THE UNDATED QUALIFIERS — 19 roles the deadline sort CANNOT see
+# THE UNDATED QUALIFIERS — 24 roles the deadline sort CANNOT see
 
-*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-10-05.*
+*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-10-09.*
 
 **These are NOT queue items and they do not count against the cap of five.** Every row is
 `status: open`, scores **≥70**, and publishes **no close date**, so `queue_query.py` — which
@@ -524,27 +461,45 @@ dangerous row**, and the sort says so.
 
 | # | Score | Stale | Employer — role | Lane | Closes | Packet | Resume |
 |---|---|---|---|---|---|---|---|
-| 1 | **91** | 4d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 2 | **85** | 5d | Point72 Asset Management, L.P. — Point72 Academy Coffee Chats — Class of 2029… | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
-| 3 | **84** | 4d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 4 | **83** | 13d | PGIM Real Estate (a business of PGIM / Prudential Financial, Inc.) — PGIM: 20… | `pe-vc` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 5 | **83** | 4d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
-| 6 | **82** | 13d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 7 | **82** | 6d | T. Rowe Price — Equity Research Internship Opportunity - Summer 2027 | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
-| 8 | **82** | 6d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
-| 9 | **82** | 4d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 10 | **81** | 13d | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
-| 11 | **80** | 13d | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
-| 12 | **78** | 13d | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
-| 13 | **75** | 13d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
-| 14 | **74** | 13d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
-| 15 | **74** | 4d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
-| 16 | **72** | 13d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 17 | **71** | 13d | KPMG LLP (US) — KPMG Advisory Talent Program — 2027 cycle interest form | `corp-dev` | rolling | ✅ ready | FINANCE |
-| 18 | **71** | 0d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
-| 19 | **70** | 13d | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 1 | **91** | 8d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 2 | **89** | 0d | Graham Capital Management, L.P. — 2027 Graham Capital Summer Internship – CT … | `s-and-t` | (empty) | ✅ ready | S&T |
+| 3 | **87** | 0d | Loop Capital Markets LLC — Taxable Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
+| 4 | **85** | 9d | Point72 Asset Management, L.P. — Point72 Academy Coffee Chats — Class of 2029… | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
+| 5 | **84** | 0d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 6 | **83** | **17d ⚠** | PGIM Real Estate (a business of PGIM / Prudential Financial, Inc.) — PGIM: 20… | `pe-vc` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 7 | **83** | 8d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
+| 8 | **83** | 0d | Five Rings LLC — LINK 2027: Software Development Intensive Program | `s-and-t` | (empty) | ✅ ready | S&T |
+| 9 | **82** | 10d | T. Rowe Price — Equity Research Internship Opportunity - Summer 2027 | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
+| 10 | **82** | 10d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
+| 11 | **82** | 8d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 12 | **82** | 0d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 13 | **81** | **17d ⚠** | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
+| 14 | **80** | **17d ⚠** | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
+| 15 | **78** | **17d ⚠** | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
+| 16 | **78** | 0d | DV Trading, LLC (DV Securities) — Futures & Options Trading Analyst Intern - … | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
+| 17 | **75** | **17d ⚠** | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
+| 18 | **74** | **17d ⚠** | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
+| 19 | **74** | 8d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
+| 20 | **72** | **17d ⚠** | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 21 | **72** | 0d | Group One Trading, LP — Trading Analyst Intern | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
+| 22 | **71** | **17d ⚠** | KPMG LLP (US) — KPMG Advisory Talent Program — 2027 cycle interest form | `corp-dev` | rolling | ✅ ready | FINANCE |
+| 23 | **71** | 4d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
+| 24 | **70** | **17d ⚠** | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
 
-**2 row(s) score ≥70 and carry NO packet:** `t-rowe-price-equity-research-intern`, `verition-investment-internship-2027`. A `## Packet` heading is not a packet —
+**9 row(s) have not been re-verified in 14+ days.** That is the Houlihan Lokey shape —
+a good role, a finished packet, and nobody checking whether the page still exists:
+
+- **PGIM Real Estate (a business of PGIM / Prudential Financial, Inc.)** (83, 17d stale) — `areas/career/roles/pgim-real-estate-sophomore-externship-2027.md`
+- **Mercatus Center at George Mason University** (81, 17d stale) — `areas/career/roles/emergent-ventures.md`
+- **HOF Capital** (80, 17d stale) — `areas/career/roles/hof-capital-vc-investment-intern.md`
+- **Simular** (78, 17d stale) — `areas/career/roles/simular-gtm-intern-growth-ops.md`
+- **Contrary (Contrary Capital)** (75, 17d stale) — `areas/career/roles/contrary-venture-partner.md`
+- **Revise Robotics** (74, 17d stale) — `areas/career/roles/revise-robotics-bd-intern.md`
+- **Auctor** (72, 17d stale) — `areas/career/roles/auctor-swe-intern.md`
+- **KPMG LLP (US)** (71, 17d stale) — `areas/career/roles/kpmg-advisory-talent-program-2027.md`
+- **Junior (Junior AI)** (70, 17d stale) — `areas/career/roles/junior-swe-intern-fall-2026.md`
+
+**4 row(s) score ≥70 and carry NO packet:** `t-rowe-price-equity-research-intern`, `verition-investment-internship-2027`, `dv-trading-fo-trading-analyst-intern-s2027`, `group-one-trading-analyst-intern-s2027`. A `## Packet` heading is not a packet —
 the `packet:` field is what this reads.
 
 **How to use this block.** Work the five dated items first — they expire. When a slot clears,

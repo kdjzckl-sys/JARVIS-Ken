@@ -103,7 +103,11 @@ ENDPOINTS = {
 INCLUDE = re.compile(
     r"\b(intern|internship|campus|student|university|new\s?grad|graduate\s+program|"
     r"early\s+career|early\s+talent|fellow|fellowship|insight|spring\s+week|summer\s+analyst|"
-    r"trainee|apprentice|co-?op|academy|scholar|freshman|sophomore|talent\s+community)\b",
+    r"trainee|apprentice|co-?op|academy|scholar|freshman|sophomore|talent\s+community|"
+    # 2026-10-09: Five Rings "LINK 2027: Software Development Intensive Program" (sophomores
+    # only) sat live 7 weeks unseen because no word above matches it. Workshop-style
+    # early-pipeline programs are named "intensive", "workshop", "micro-internship", "LINK".
+    r"intensive|workshop|micro-?internship|link\s?20\d\d)\b",
     re.I,
 )
 # Titles that CONTAIN an include word but are senior roles or the wrong function entirely.

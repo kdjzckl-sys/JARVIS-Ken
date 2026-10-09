@@ -1,0 +1,45 @@
+---
+employer: "Citadel Securities"
+role: "The Trading Invitational"
+lane: "s-and-t"
+status: "unverified"
+term: "In-person trading competition, New York (2026 edition: April 16-17, 2026; applications closed)"
+class_years: "UNVERIFIED by retrieval. Search snippets of the first-party page (403 to fetcher): 'first-and second-year undergraduate students with a passion for the markets and quantitative trading'; expected graduation December 2027 - June 2029."
+eligible: "unclear"
+location: "New York (travel and accommodation covered, per snippet)"
+opens: ""
+closes: ""
+date_confidence: "estimated"
+score: 0
+score_note: "UNVERIFIED — 0 by rule; citadelsecurities.com and citadel.com both 403. On fit this is strong: a markets-only, first/second-year event at the top US market maker, NYC, and the 2026 window (Dec 2027-Jun 2029) already covered his class. 2027 edition not announced; prior deadlines ran Feb-Mar."
+apply_url: ""
+source_urls: []
+lead_urls:
+  - https://www.citadelsecurities.com/careers/students/the-trading-invitational/
+  - https://www.citadel.com/careers/students/the-trading-invitational
+  - https://openquant.co/blog/quantitative-finance-events-2026
+crm_link: ""
+packet: none
+cv_variant: "S&T"
+ats: ""
+reviewed: ""
+sourced: 2026-10-07
+applied: ""
+revisit: "2027-01-15"
+---
+# Citadel Securities — The Trading Invitational
+
+## Why this fits (or doesn't)
+Pure markets content (a trading competition) for exactly his band, in New York, expenses paid. Distinct from Citadel Discover (already on file). Competitive and quant-screened, but a real reps-and-signal event for the S&T story.
+
+## Eligibility check
+2026 edition's window (Dec 2027-Jun 2029) included a May 2029 grad. A 2027 edition would likely shift to Dec 2028-Jun 2030 — still his class while he is a second-year. Confirm when posted.
+
+## Referral path
+none in CRM.
+
+## Packet
+None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep rules.
+
+## Log
+- 2026-10-07 — Sourced in OUTCRY S&T insight sweep. First-party pages 403 on both domains; details from search snippets. Unverified, revisit 2027-01-15 (prior deadlines Feb 15 / Mar 2026).

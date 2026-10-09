@@ -118,6 +118,18 @@
 # Postgres row locking as a concurrency primitive — SELECT ... FOR UPDATE / NOWAIT / SKIP LOCKED, advisory locks vs row locks, and building a correct job queue on Postgres without a lost or double-run job  [done 2026-10-04]
 # MCP authorization spec in depth — OAuth 2.1 for MCP servers, RFC 8707 resource indicators and audience binding, and why token passthrough turns an MCP server into a confused deputy (JARVIS MCP fleet)  [done 2026-10-05]
 # Capacitor/WebView bridge security — which native plugins web content can call, allowNavigation and remote-content risk, deep-link/custom-scheme hijacking, and what the shipped bundle leaks to a device owner (Alt. Ego mobile)  [done 2026-10-06]
-Securing Python/Streamlit client deliverables — unauthenticated-by-default hosting, st.secrets and session-state leakage between users, unsafe deserialization (pickle/joblib), and a minimum hardening checklist for Auctus handoffs
-Postgres backup, point-in-time recovery, and restore drills — RPO/RTO as numbers, Neon branching/PITR vs pg_dump, and why an untested restore is not a backup (ties to the repo-restore wipe)
+# Securing Python/Streamlit client deliverables — unauthenticated-by-default hosting, st.secrets and session-state leakage between users, unsafe deserialization (pickle/joblib), and a minimum hardening checklist for Auctus handoffs  [done 2026-10-08]
+# Postgres backup, point-in-time recovery, and restore drills — RPO/RTO as numbers, Neon branching/PITR vs pg_dump, and why an untested restore is not a backup (ties to the repo-restore wipe)  [done 2026-10-09]
 Property-based testing and fuzzing for validators and parsers — fast-check / Hypothesis, stating invariants instead of examples, shrinking, and where it finds the bugs example-based regression tests structurally miss
+
+## Auto-refilled 2026-10-09
+
+Webhook signature verification done right — HMAC over the exact raw body, timestamp tolerance and replay windows, constant-time compare, Stripe-Signature's multi-secret rotation, and why parsing JSON before verifying silently breaks it in a Next.js route handler (follow-up to the claim-vs-lease brief)
+Authenticated encryption and envelope key management for secrets at rest in Postgres — AES-GCM nonce-reuse catastrophe, AEAD associated data to bind a ciphertext to its row, KMS/DEK envelope design, and rotating keys without downtime (OAuth refresh tokens, client credentials)
+Zero-downtime Postgres schema migrations — the lock level each ALTER TABLE takes, lock_timeout and the lock queue pile-up, expand/contract, NOT VALID constraints, CREATE INDEX CONCURRENTLY, and backfills that don't block writes
+Prototype pollution and unsafe object merging in Node/Next.js — __proto__ and constructor.prototype in JSON bodies, deep-merge and query-string parsers, gadget chains to authz bypass or RCE, and Object.create(null)/Map as the structural fix
+File upload security — content-type sniffing vs declared type, polyglot and SVG-XSS uploads, image-decoder attack surface (sharp/libvips), presigned-URL scope and expiry, and serving user content from a separate origin
+Email sender authentication — SPF, DKIM, DMARC alignment and policy, ARC, and why a sending domain without p=reject is spoofable in Kenneth's name; what auto-send deliverability actually depends on
+OS-level sandboxing for agent tool execution — Windows job objects, AppContainer and restricted tokens, WSL/containers, filesystem and network allowlists, and why a prompt-level tool restriction is not a sandbox
+Threat modeling as a pre-build method — data-flow diagrams, trust boundaries, STRIDE per element, attack trees, and turning a past Ultron audit into a reusable threat model for the next feature
+Passkeys/WebAuthn, TOTP (RFC 6238) and account recovery — origin binding and why passkeys are phishing-resistant, TOTP replay windows, recovery codes, and why the recovery flow is usually the weakest auth path

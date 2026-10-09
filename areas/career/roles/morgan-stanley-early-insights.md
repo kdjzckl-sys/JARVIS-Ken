@@ -2,7 +2,7 @@
 employer: Morgan Stanley
 role: Early Insights Program
 lane: s-and-t
-status: closed
+status: "watch"
 term: Academic year 2026-27 (2027 cycle not yet posted)
 class_years: "2025 cycle stated: 'Open to all. First and second year students graduating between December 2026 and June 2028.'"
 eligible: yes
@@ -18,12 +18,13 @@ source_urls:
   - https://morganstanley.tal.net/vx/mobile-0/brand-2/spa-1/candidate/so/pm/1/pl/2/opp/18605-2025-Early-Insights-Program/en-GB
 lead_urls:
   - https://nuplace.northeastern.edu/pipeline-programs/morgan-stanley-revenue-early-insights-program/
+  - https://prospectrockpartners.com/early-insight-programs-for-2027/
 crm_link: areas/network/contacts/cheryl-glory.md
 packet: none
 cv_variant: "S&T"
 sourced: 2026-08-01
 applied: ""
-revisit: "2027-01-05"   # if a US/Americas equivalent exists it would open in the new year; the EMEA one is not his
+revisit: "2026-10-10"
 ---
 
 # Morgan Stanley — Early Insights Program
@@ -179,3 +180,5 @@ an application logistics question.
   **OPEN QUESTION, carried deliberately:** the Americas board shows **36 live results** and whether a
   US/Americas Early Insights equivalent exists **was not checked**. That is a cheap, concrete
   next-pass item, not a guess. `revisit: 2027-01-05`.
+- 2026-10-07 — OUTCRY S&T insight sweep: aggregator (ProspectRock, 'as of 2026-09-27') claims a US Early Insights for sophomores grad Dec 2028-Jun 2029, registration closing 2026-10-30, sessions Nov 2 + 5. NOT confirmed first-party: morganstanley.tal.net board (100 live reqs, both pages read) shows only one Insight programme (Frankfurt ISG/MSIM). The 10-30 date matches the 2025 session date (Oct 30 2025) closely enough to suspect a year-shift error. closed -> watch, revisit 2026-10-14; if the US req posts it closes inside 21 days and needs a packet same day.
+- 2026-10-07 — Pattern evidence (school career-center mirrors of the 2025 US cycle): US Early Insights ran as two virtual sessions in late Oct 2025, registration closed 2025-10-23, eligibility 'second-year students graduating between December 2027 and June 2028'. Rolled forward one year that is his class (Dec 2028-Jun 2029) and a late-Oct 2026 close. Pattern supports the aggregator's 10-30; still not first-party. revisit tightened to 2026-10-10 — this is the most time-sensitive S&T insight item on the board if it posts.

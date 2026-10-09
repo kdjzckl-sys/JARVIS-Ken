@@ -33,6 +33,7 @@ source_urls:
   - https://api.brokercheck.finra.org/search/individual/6657747?wt=json
 headline: "HSBC Securities to Santander in April 2024"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Gareth John Davies

@@ -34,6 +34,7 @@ source_urls:
   - https://www.q-group.org/Governance-and-Administration
 headline: "Tail risk frameworks, from PIMCO to LongTail Alpha"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Vineer Bhansali

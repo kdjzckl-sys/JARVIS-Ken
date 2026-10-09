@@ -1,0 +1,12 @@
+{
+  "_comment": "Live rubric for looping aston (Auctus marketing copy) behind an eval gate. This is the agent LOOPING.md said could NOT be looped - the rubric is what makes it honest. Tune weights/thresholds from real results.",
+  "context": "A LinkedIn/email marketing post for Auctus Systems & Ops (AI-infra consulting), written for ops-heavy small/mid-market execs - not for the algorithm.",
+  "threshold": 82,
+  "criteria": [
+    { "name": "hook",        "weight": 3, "guide": "First line stops the scroll for a busy ops exec. 90=cannot not read on; 60=generic opener; 30=corporate throat-clearing." },
+    { "name": "specificity", "weight": 3, "guide": "Concrete workflow/number/mechanism, grounded in a real AI gap. 90=quantified + falsifiable claim; 60=directional; 30=vague 'leverage AI'." },
+    { "name": "psychology",  "weight": 2, "guide": "Grounded in a real persuasion/behavior principle (loss aversion, status quo cost, specificity effect), not hype. 30=pure salesy hype." },
+    { "name": "voice",       "weight": 2, "guide": "Kenneth's founder tone: direct, quantitative, no filler, no apologies, no 'great question', no emoji spam, no AI tells. 30=reads AI-generated." },
+    { "name": "cta",         "weight": 1, "guide": "One clear, low-friction next step sized to a cold/warm exec; not needy, not absent." }
+  ]
+}

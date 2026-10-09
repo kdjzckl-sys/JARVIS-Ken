@@ -34,6 +34,8 @@ headline: "IMF, World Bank, Exante, then a BBVA FX seat"
 source_urls:
   - https://www.bbvamarketstrategy.com/who-we-are/
   - https://www.bbvamarketstrategy.com/author/david-fritz/
+queued_at: "2026-10-07"
+gmail_draft_at: "2026-10-08"
 ---
 # David Fritz
 

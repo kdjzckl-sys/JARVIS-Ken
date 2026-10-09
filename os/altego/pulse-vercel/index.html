@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alt. Ego Pulse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column instrument panel. North star strip, funnel ladder drawn to scale, leak callout, worlds, history. */
+:root{
+  --bg:#06070b; --panel:#0d0f17; --line:#1d2130; --fg:#ece9f5; --muted:#8a8aa3;
+  --violet:#9d7fff; --cyan:#5fd4e8; --gold:#e3c27a; --bad:#ff6b6b; --ok:#5fd49a;
+  --display:"Michroma","Eurostile","Arial Black",sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#f4f3f0; --panel:#ffffff; --line:#e1dfe8; --fg:#14131c; --muted:#66657a;
+  --violet:#6a4ee0; --cyan:#13879b; --gold:#9a7420; --bad:#c43c3c; --ok:#1f8a57; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#f4f3f0; --panel:#ffffff; --line:#e1dfe8; --fg:#14131c; --muted:#66657a;
+  --violet:#6a4ee0; --cyan:#13879b; --gold:#9a7420; --bad:#c43c3c; --ok:#1f8a57; color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body);margin:0}
+.wrap{max-width:980px;margin:0 auto;padding-inline:20px;padding-block:28px 64px;display:grid;gap:28px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.brand{font:400 13px var(--display);letter-spacing:.22em}
+h1{font:400 clamp(22px,4vw,30px)/1.15 var(--display);letter-spacing:.04em;margin:6px 0 0;text-wrap:balance}
+.meta{color:var(--muted);font:12px var(--mono)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{all:unset;cursor:pointer;font:500 12px var(--mono);padding:6px 14px;border-radius:999px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--violet);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.label{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.star{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.star>div{background:var(--panel);padding:18px 20px;display:grid;gap:6px;min-width:0}
+.big{font:500 34px/1 var(--mono);font-variant-numeric:tabular-nums}
+.sub{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font:500 11px var(--mono);padding:2px 8px;border-radius:999px;border:1px solid currentColor;width:max-content}
+.pill.bad{color:var(--bad)} .pill.ok{color:var(--ok)} .pill.na{color:var(--muted)}
+section{display:grid;gap:14px}
+h2{font:600 18px var(--body);margin:0}
+.ladder{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(120px,190px) 1fr 52px 64px;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+.row .name{font-size:14px;min-width:0}
+.bar{height:22px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:4px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:4px}
+.row .n{font:500 14px var(--mono);text-align:right}
+.row .c{font:12px var(--mono);text-align:right;color:var(--muted)}
+.row .c.drop{color:var(--bad)}
+.leak{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:14px 16px;background:var(--panel);display:grid;gap:4px}
+.leak strong{font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:4px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font:13px var(--mono);font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.empty{color:var(--muted);padding:18px;text-align:center}
+footer{color:var(--muted);font-size:12px;line-height:1.6;max-width:70ch}
+code{font:12px var(--mono)}
+@media (max-width:560px){.row{grid-template-columns:96px 1fr 40px 52px;gap:8px}.row .name{font-size:12px}.big{font-size:28px}}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .5s cubic-bezier(.2,.8,.2,1)}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">ALT. EGO</div>
+      <h1>Pulse</h1>
+      <div class="meta" id="asof">Waiting for the first snapshot</div>
+    </div>
+    <div class="seg" role="group" aria-label="Window">
+      <button id="w-d1" data-w="d1" aria-pressed="false">24h</button>
+      <button id="w-d7" data-w="d7" aria-pressed="true">7d</button>
+      <button id="w-d30" data-w="d30" aria-pressed="false">30d</button>
+    </div>
+  </header>
+
+  <div class="star" aria-label="North star and headline numbers">
+    <div><span class="label">North star · IG reach</span><span class="big" id="k-reach">–</span><span class="pill na" id="k-reach-p">unmeasured</span></div>
+    <div><span class="label">Reels posted</span><span class="big" id="k-reels">–</span><span class="sub">Registered with /posted</span></div>
+    <div><span class="label">Visitors</span><span class="big" id="k-vis">–</span><span class="sub" id="k-vis-s">Distinct, landing page</span></div>
+    <div><span class="label">Finished intake</span><span class="big" id="k-done">–</span><span class="sub" id="k-done-s">–</span></div>
+  </div>
+
+  <section>
+    <h2>Landing to reveal</h2>
+    <div class="ladder" id="ladder"><div class="empty">The funnel appears once PRISM writes the first snapshot.</div></div>
+    <div class="leak" id="leak" hidden></div>
+  </section>
+
+  <section>
+    <h2>After the reveal</h2>
+    <div class="grid3" id="after"></div>
+  </section>
+
+  <section>
+    <h2>Snapshots</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Date</th><th>Visitors 7d</th><th>CTA</th><th>Intake start</th><th>Complete</th><th>Reels</th></tr></thead>
+      <tbody id="hist"><tr><td colspan="6" class="empty">No snapshots yet.</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <footer>
+    Counts are distinct anonymous visitors per event from the live beta at www.alt-ego.org, and include the founder's own and test sessions. Instagram reach stays unmeasured until a reel is posted and its insights are read. Numbers are pulled live from the beta's aggregate funnel endpoint (cached up to 5 minutes); nothing here reads the database directly or shows any individual.
+  </footer>
+</div>
+
+<script>
+const STEPS = [
+  ["landing_view","Saw the landing page"],["landing_cta_click","Clicked Start free"],["app_view","Opened the app"],
+  ["gate_view","Saw sign-in"],["intake_start","Started intake"],["p1_view","Passed birth step"],
+  ["p8_submit","Finished 8 prompts"],["reveal_view","Saw the reveal"],["intake_complete","Completed intake"]];
+let win = "d7", snaps = [];
+const $ = id => document.getElementById(id);
+const fmt = n => (n == null ? "–" : n.toLocaleString());
+const pct = (a,b) => b ? Math.round(100*a/b) + "%" : "–";
+
+function render(){
+  const s = snaps[snaps.length-1];
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.w===win)));
+  if(!s) return;
+  const f = s[win] || {};
+  $("asof").textContent = "Snapshot " + s.date + " · " + new Date(s.taken_at).toLocaleString([], {hour:"numeric", minute:"2-digit", month:"short", day:"numeric"});
+  $("k-reach").textContent = s.ig_reach == null ? "–" : fmt(s.ig_reach);
+  const rp = $("k-reach-p"); rp.textContent = s.ig_reach == null ? "unmeasured" : "measured"; rp.className = "pill " + (s.ig_reach == null ? "na" : "ok");
+  $("k-reels").textContent = fmt(s.reels_posted);
+  $("k-vis").textContent = fmt(f.landing_view);
+  $("k-done").textContent = fmt(f.intake_complete);
+  $("k-done-s").textContent = pct(f.intake_complete, f.landing_view) + " of visitors";
+  const top = Math.max(1, f.landing_view || 0);
+  $("ladder").innerHTML = STEPS.map(([k,label], i) => {
+    const n = f[k] || 0, prev = i ? (f[STEPS[i-1][0]] || 0) : null;
+    const conv = prev == null ? "" : pct(n, prev);
+    const drop = prev != null && prev > 0 && n/prev < 0.6;
+    return `<div class="row"><span class="name">${label}</span><span class="bar"><i style="width:${(100*n/top).toFixed(1)}%"></i></span><span class="n">${n}</span><span class="c${drop?" drop":""}">${conv}</span></div>`;
+  }).join("");
+  // Biggest leak = worst step-to-step conversion with at least 3 people at the top of it.
+  let worst = null;
+  for(let i=1;i<STEPS.length;i++){ const a=f[STEPS[i-1][0]]||0, b=f[STEPS[i][0]]||0;
+    if(a>=3 && (!worst || b/a < worst.r)) worst = {r:b/a, from:STEPS[i-1][1], to:STEPS[i][1], a, b}; }
+  const lk = $("leak");
+  if(worst){ lk.hidden = false; lk.innerHTML = `<span class="label">Biggest leak</span><span><strong>${worst.from} → ${worst.to}</strong>: ${worst.b} of ${worst.a} made it (${pct(worst.b, worst.a)}). Birth-step abandons in this window: ${f.birth_abandon||0}.</span>`; }
+  $("after").innerHTML = [
+    ["Higher-Self", f.world_higher], ["Brotherhood", f.world_brotherhood], ["Astra", f.world_astra],
+    ["Fit check answered", (f.fit_check_submit||0) + " / " + (f.fit_check_view||0)], ["Feedback notes", f.feedback_notes]
+  ].map(([l,v]) => `<div class="card"><span class="label">${l}</span><span class="big" style="font-size:24px">${v==null?"–":v}</span></div>`).join("");
+  $("hist").innerHTML = snaps.slice().reverse().map(x => { const d = x.d7||{};
+    return `<tr><td>${x.date}</td><td>${fmt(d.landing_view)}</td><td>${fmt(d.landing_cta_click)}</td><td>${fmt(d.intake_start)}</td><td>${fmt(d.intake_complete)}</td><td>${fmt(x.reels_posted)}</td></tr>`; }).join("");
+}
+
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  win = b.dataset.w; try{ localStorage.setItem("pulse-win", win); }catch(e){} render(); }));
+try{ const w = localStorage.getItem("pulse-win"); if(w && ["d1","d7","d30"].includes(w)) win = w; }catch(e){}
+render();
+
+async function load(){
+  try{
+    const r = await fetch("/api/snapshot", {cache:"no-store"});
+    if(!r.ok) throw new Error(r.status);
+    const doc = await r.json(); snaps = [doc]; render();
+  }catch(e){
+    try{ const r2 = await fetch("/snapshot.json", {cache:"no-store"}); snaps = [await r2.json()]; render();
+      $("asof").textContent += " (saved snapshot, live feed not connected)"; }
+    catch(e2){ $("asof").textContent = "Numbers couldn't load. Refresh in a minute."; }
+  }
+}
+load(); setInterval(load, 5*60*1000);
+</script>
+
+</body>
+</html>

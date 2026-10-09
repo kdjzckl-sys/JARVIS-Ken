@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 82
 closes: 2026-10-22
-days_left: 16
+days_left: 13
 apply_url: https://moelis-careers.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-4/xf-10b59fe3332b/candidate/so/pm/1/pl/2/opp/445-2026-Leadership-Development-Program-New-York/en-GB
 cv_variant: "IB"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - IB.pdf"
 source_role_file: areas/career/roles/moelis-leadership-development-program-2026.md
-generated: 2026-10-06
+generated: 2026-10-09
 review: pending
 reviewed_on: ""
 submitted: ""

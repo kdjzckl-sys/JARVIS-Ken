@@ -33,6 +33,8 @@ source_urls:
   - https://roberts-ryan.com/roberts-ryan-team/
   - https://api.brokercheck.finra.org/search/individual?query=John%20Panin
 headline: "Floor clerk at Goldman to Director of NYSE S&T"
+queued_at: "2026-10-07"
+gmail_draft_at: "2026-10-08"
 ---
 
 # John Panin

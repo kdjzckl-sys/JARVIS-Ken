@@ -1,0 +1,9 @@
+# media stays off git (auto-commit hook swept ~190 MB of reel binaries on 10-07)
+*.mp4
+*.mov
+*.wav
+*.m4a
+*.png
+*.jpg
+out/
+build/_page.html

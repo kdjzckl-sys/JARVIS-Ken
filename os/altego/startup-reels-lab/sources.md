@@ -38,14 +38,61 @@ Collected 2026-10-07 by ferrari. Every number in `corpus.jsonl` comes from publi
 - **Instagram:** not attempted. IG view counts are login-walled, so collection went to TikTok and YouTube Shorts per the coordinator.
 - One YouTube thumbnail download failed on a DNS blip (`ovLAIhbk3ek`). Its metadata is intact and it was labeled from a later thumbnail fetch.
 
+## v2 additions (2026-10-07, later run): 20 accounts, 153 rows, corpus now 222 rows / 32 accounts
+
+Collected one account at a time with `collect.py` (90s cap per yt-dlp call, 20s between accounts, one retry after a 60s cooldown, then logged to `collect_log.jsonl` and skipped). Public metadata and thumbnails only; no video files, no login, no cookies. `repost_count` now kept (TikTok only; yt-dlp returns none for YouTube Shorts). The 8 v1 rate-limited accounts all returned lists this time.
+
+| account | platform | followers | 35-post median | type | note |
+|---|---|---|---|---|---|
+| jayhoovy | TikTok | 207,400 | 3,030 | founder_personal | Jay Hu, Stan |
+| isobellorna_ | TikTok | 1.5M | 85,900 | founder_creator | creator who launched the Agende planner |
+| thedankoe | TikTok | 455,600 | 80,300 | founder_creator | self-improvement |
+| sabrina_ramonov | TikTok | 847,400 | 8,601 | founder_creator | AI education, Blotato |
+| rizz.app | TikTok | 180,200 | 739,600 | faceless_brand | **dormant** (~Sep 2023), 7 posts listed |
+| replika | TikTok | 46,600 | 50,000 | creator_brand | **dormant** (~Oct 2022), 17 listed |
+| superpower | TikTok | 5,097 | 45,900 | brand_ugc | views far above likes (~0.1%): looks paid-amplified |
+| aliabdaal | TikTok | 394,500 | 3,944 | founder_creator | |
+| sahilbloom | TikTok | 57,500 | 569 | founder_creator | weak account |
+| chriswillx | TikTok | 534,600 | 4,490 | founder_creator | podcast clips; host/guest per row |
+| melrobbins | TikTok | 6.1M | 86,700 | founder_creator | podcast clips; host/guest per row |
+| garyvee | TikTok | 15.5M | 16,700 | founder_creator | |
+| AliAbdaal (as `AliAbdaal@yt`) | YouTube | n/a | 23,000 | founder_creator | |
+| AlexHormozi | YouTube | n/a | 13,000 | founder_creator | |
+| CodieSanchezCT | YouTube | n/a | 19,000 | founder_creator | |
+| NoahKagan | YouTube | n/a | 912,000 | founder_creator | guests on screen; per-row founder flag |
+| DanKoeTalks | YouTube | n/a | 71,000 | founder_creator | same person as TikTok thedankoe |
+| MattDAvella | YouTube | n/a | 169,500 | founder_creator | |
+| ThomasFrank | YouTube | n/a | 212,500 | founder_creator | only 4 shorts listed |
+| levelsio | YouTube | n/a | 2,350 | founder_personal | 6 shorts listed, mixed old posts |
+
+Labeling: cover frames viewed on contact sheets (`sheets.py`), labeled by hand. YouTube covers are 16:9 pillarboxed, so face/overlay labels there are coarser. `founder_on_camera` is derived from the cover for founder accounts, with a per-row override where a guest is on screen (Noah Kagan, Chris Williamson, Mel Robbins).
+
+### Excluded (raw kept, not in corpus; `excluded.json`)
+
+- **tiktok calai**: 959 followers, median 505. Not the Cal AI company account (handle mismatch).
+- **tiktok levelsio**: 2,635 followers, "unofficial parody" in a caption. Not verifiable as Pieter Levels.
+- **tiktok imangadzhi**: podcast-clip / skit account, not founder content.
+- **tiktok mattdavella**: 24 followers, 3 posts. Wrong account.
+- **youtube AlexFinn**: 1 video. Wrong channel.
+
+### Failed twice (logged `blocked_twice`, no list returned, moved on)
+
+tiktok: alexhormozi, codiesanchez, marclou, justinwelsh, jaymshetty, thomasfrank. youtube: MarcLou, ImanGadzhi, ZachYadegari, SahilBloom. Cause unknown: could be a rate limit or a wrong handle. Not retried a third time.
+
+### Still not covered
+
+Instagram (login-walled, skipped). The real Stoic handle. Founder-personal cell is only 3 accounts (jayhoovy, zachyadegari, YouTube levelsio, n=20).
+
 ## Reproduce
 
 ```
 python collect.py tiktok <handle> [<handle> ...]      # writes raw/tiktok_<handle>.json and thumbs/
 python collect.py youtube <handle> ...
-# label: labels/<handle>.json  {account_type, category, rows:{id:[face, hook_type, hook_text, format, on_screen_text, shows_product_ui, cta, notes]}}
+# label: labels/<platform>_<handle>.json (use mklabel.py; view sheets.py contact sheets first)  {account_type, category, rows:{id:[face, hook_type, hook_text, format, on_screen_text, shows_product_ui, cta, notes]}}
 python build_corpus.py corpus.jsonl
-python analyze.py
+python -I analyze.py          # also writes hypotheses.json / hypotheses.md (the ledger)
 ```
+
+`bin/`, `raw/`, `thumbs/`, `sheets/`, `mei/` are gitignored. `bin/yt-dlp.exe` was re-downloaded from the official yt-dlp GitHub release (2026.08.19) because the original was gone.
 
 `collect.py` expects `bin/yt-dlp.exe` next to it and redirects yt-dlp's PyInstaller extraction to `./mei`. **C: was at 140 to 300 MB free during this run.** Each yt-dlp call unpacks about 10 MB, and orphaned `_MEI*` folders in `%TEMP%` had piled up to 0.31 GB earlier.

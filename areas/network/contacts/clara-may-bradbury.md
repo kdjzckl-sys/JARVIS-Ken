@@ -34,6 +34,8 @@ headline: "Corporate Banking to Credit Desk Strategy in two years"
 source_urls:
   - https://www.bbvamarketstrategy.com/who-we-are/
   - https://www.bbvamarketstrategy.com/author/clara-may-bradbury/
+queued_at: "2026-10-07"
+gmail_draft_at: "2026-10-08"
 ---
 # Clara May Bradbury
 

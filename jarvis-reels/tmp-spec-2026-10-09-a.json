@@ -1,0 +1,15 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your tech rekeyed the suite. Billing never closed.",
+  "stat": {
+    "value": "Rekeyed ≠ Invoiced",
+    "label": "Rekey jobs confirmed matched to a closed client invoice",
+    "imagePrompt": "dark cinematic locksmith technician rekeying a commercial door lock at dusk, tool belt, moody violet tones, no faces, minimal"
+  },
+  "outro": "Comment the last rekey that closed before billing caught up. I'll send the rekey trigger, the invoice match, and the agent that runs it. (//lockgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a scheduling problem. They had a rekey-to-invoice seam.\nThe job is done the moment the tech photographs the new keyway, not at the office's week-end billing run. Six rekeys ran past that signoff for the same regional property management portfolio, and the photo was never missing — it was logged and sitting in the same tech's service app the whole time, and the work order never got any less clear. Nothing on the tech's service app ever flags a completed rekey that hasn't been matched to a closed invoice, so the gap holds until someone goes looking for it. The only suite still open is the one the tech left open on purpose — mid-tenant-turnover, bundled with move-in charges at the property manager's own request, not a miss.\n→ @auctussystemsandops (//lockgap)",
+  "hashtags": ["#locksmith", "#fieldserviceops", "#revenuecycle", "#opsautomation", "#agenticAI"]
+}

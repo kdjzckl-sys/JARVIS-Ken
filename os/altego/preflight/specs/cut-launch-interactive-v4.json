@@ -1,0 +1,48 @@
+{
+ "id": "cut-launch-interactive-v4",
+ "kind": "cut",
+ "title": "POST-PACK #1 launch-interactive v4 (anchor)",
+ "account": "altdotego",
+ "media": "os/altego/reels/2026-10-07-launch-interactive/altego-launch-interactive_1080x1920.mp4",
+ "derive": {
+  "measured_json": "os/altego/showcase-lab/ours/altego-launch-interactive-v4.json"
+ },
+ "labels": {
+  "shows_product": true,
+  "product_first_s": 0.0,
+  "format_sc": "mockup_motion",
+  "format_sr": "screen_demo",
+  "framing": "phone_mockup",
+  "ui_pace": "readable",
+  "text_style": "designed_headline",
+  "text_size": "medium",
+  "text_place": "top",
+  "font_class": "serif",
+  "first_frame_text": "ALT. EGO Know yourself.",
+  "first_frame_words": 4,
+  "grade": "dark",
+  "hook_sc": "product_cold_open",
+  "hook_type": "other",
+  "human": "none",
+  "face_first_second": false,
+  "founder_on_camera": false,
+  "on_screen_text": true,
+  "trend_audio": false,
+  "audio_mode": "music_or_unknown",
+  "cta_sc": "link_in_bio",
+  "cta_sr": "other",
+  "caption": "three worlds. one read on who you are.\nknow yourself. build yourself. prove it with others.\nthe first wave is open and free. link in bio."
+ },
+ "house": {
+  "end_card": "link_in_bio",
+  "footage": "own app capture (synthetic user)",
+  "cta_link": "bio",
+  "ui_speed_max": 1.17,
+  "notes": [
+   "labels quoted from showcase-lab/CRITIQUE-launch-interactive-v4.md; measured fields from ours/...-v4.json",
+   "the data-led recut (build-golden.cjs: light, hard cuts, 20s) has a build script but its render was deleted"
+  ]
+ },
+ "post_pack_number": 1,
+ "label_source": "labels declared by PRISM 2026-10-08 from build source + POST-PACK/LEDGER/CRITIQUE; judgment calls, same vocab as the labs"
+}

@@ -165,3 +165,9 @@ securitized research under his name, or an event where he is present.
 - **Do not pitch Auctus or Alt. Ego here.** Recruiting-lane relationship.
 
 > **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `vp` from the title ALREADY verified in this file — no new guess, no new source. Reason: "Senior Vice-President, RMBS Sales & Trading" is an SVP-band seat. The `md` tier is defined as MD / desk head / Global Head / Partner / CIO; SVP is none of those and falls in the `vp` band (VP / Director / Executive Director). See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.
+
+
+## 2026-10-09 — House collision: `evan-schwartzberg.md` entered behind this file (extro, OUTCRY small-firm-2027)
+
+- **Evan Schwartzberg** ("CEO, Co-Founder, Head of Sales & Trading", odeoncap.com/team.html) was entered as a second Odeon door. He holds both the CEO seat and the S&T head seat, so he has the most say over any Odeon seat.
+- **`evan-schwartzberg.md` is `blocked_by: michael-distenfeld.md`.** This file was planned for 2026-09-23 and is still unsent on 2026-10-09. Schwartzberg fires 21 days after THIS file's actual send if it stays silent (2026-11-12 is a floor, not a schedule). If this draft is dropped instead, Schwartzberg becomes the Odeon door and is re-dated to the next open Tue-Thu. If Distenfeld replies, Schwartzberg is re-derived from that reply.

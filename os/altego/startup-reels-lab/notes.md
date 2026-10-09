@@ -2,6 +2,8 @@
 
 69 rows from 12 accounts (9 TikTok, 3 YouTube Shorts). The tables below were computed at 65 rows. Adding Hevy (4 rows) moved the base breakout rate to 48%, identity hooks to n=8 / 16.5x / 75%, and product UI to n=7 / 0.36x / 29% against 2.4x without UI. The directions held. The results point in a direction but prove nothing: most cells have n < 15, and every label comes from the cover frame plus the caption, not from watching the full video. Data lineage is in `sources.md`.
 
+> **v2 update (2026-10-07, later):** the baseline fix below is applied (analyze.py uses `account_median_views_listed`), the print crash is fixed, the corpus is 222 rows / 32 accounts, and claims now live in `hypotheses.md`. The numbers in this file are the 65-69-row v1 read; `FINDINGS.md` and `STRATEGY.md` v2 supersede them. Several v1 directions reversed (face, founder on camera, POV, 15s): see the table in STRATEGY.md.
+
 ## Read this before FINDINGS.md: the baseline in analyze.py is biased
 
 `analyze.py` divides each video's views by the **median of that account's rows in the corpus**. Each account's rows are a stratified six-post sample: the top 3 of its last 35 posts, the median post and the bottom 2. So the in-corpus median lands between the third-best post and the median post. That deflates every ratio, and it makes the "base breakout rate" (23 to 25%) mostly a product of how the sample was drawn.

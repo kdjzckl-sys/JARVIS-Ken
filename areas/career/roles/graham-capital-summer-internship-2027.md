@@ -1,0 +1,148 @@
+---
+employer: Graham Capital Management, L.P.
+role: "2027 Graham Capital Summer Internship – CT / NYC"
+lane: s-and-t
+status: open
+term: Summer 2027 (in person, Rowayton CT or New York NY)
+class_years: "\"Prior to the start of your summer internship at Graham, you must have completed at least two (2) years of undergraduate studies\" · \"A minimum cumulative GPA of 3.5\" · \"Bachelors, Masters, or PhD candidate\""
+eligible: yes
+location: New York, NY or Rowayton, CT (in person, Mon-Fri; candidate states a preference)
+opens: 2026-09-14
+closes: ""
+date_confidence: stated
+score: 89
+score_note: "Eligibility 35/35: the gate is two completed undergraduate years before the summer, which he has by June 2027, and 'Spring 2029' is a dropdown option on the form. Edge 18/25: the FOMC engine and the order-book simulator are macro/trading work a sophomore rarely has; founder record is secondary here. Vector 18/20: global-macro and trend-following fund with discretionary and quant trading books. Timing 9/10: no close date stated (decay risk), ~10-minute form, no essays. Logistics 9/10: NYC office reachable from Hoboken; Rowayton is ~75 min. Firm is 209 employees (Form ADV Item 5.A, 2026-07-07): Tier B."
+apply_url: https://boards.greenhouse.io/grahamcapitalmanagement/jobs/4721074005?gh_jid=4721074005
+source_urls:
+  - https://boards.greenhouse.io/grahamcapitalmanagement/jobs/4721074005?gh_jid=4721074005
+  - https://boards-api.greenhouse.io/v1/boards/grahamcapitalmanagement/jobs/4721074005?questions=true
+  - https://reports.adviserinfo.sec.gov/reports/ADV/160925/PDF/160925.pdf
+lead_urls: []
+crm_link: ""
+packet: drafted
+cv_variant: "S&T"
+ats: "pass (2026-10-09) — hard checks pass; 40.0% keyword coverage; misses are Graham's nouns plus discretionary, alpha, risk management, investment management, technology, analytical"
+reviewed: "2026-10-09"
+sourced: 2026-10-09
+applied: ""
+revisit: ""
+---
+
+# Graham Capital Management — 2027 Graham Capital Summer Internship – CT / NYC
+
+## Why this fits (or doesn't)
+
+**This is the cleanest Summer 2027 seat in the small-firm sweep: a trading firm under 500 people, in New York, with an eligibility rule he meets as written.**
+Graham is a 1994 global-macro and trend-following manager running discretionary and quantitative macro books side by side,
+with 209 employees on its 2026-07-07 Form ADV. The 2027 program is firm-wide and in person, and the candidate picks
+departments. Three of them line up with work he has already done: **Discretionary Portfolio Management**, **Economic
+Research** and **Quantitative Strategies - Quant Trading & Operations**. The FOMC reaction-function engine is
+Fed-policy research scored against the futures strip, and the limit-order-book simulator is execution and market-making
+work. $40-55/hour stated.
+
+The honest limit: the posting says "most of our departments will be looking to hire interns", so this is a program with
+a firm-wide pool. The macro and quant desks will draw juniors and master's students, and there's no published
+sophomore quota.
+
+## Eligibility check
+
+| Field | Posting says | Kenneth | Verdict |
+|---|---|---|---|
+| Years completed | "you must have completed at least two (2) years of undergraduate studies" before the internship starts | Completes sophomore year spring 2027, before a June start | **yes** |
+| GPA | "A minimum cumulative GPA of 3.5" | 3.9 | **yes** |
+| Degree | "Bachelors, Masters, or PhD candidate" | BS Mathematical Finance, exp. May 2029 | **yes** |
+| Quant roles | "Working towards a degree in a quantitative field ... Programming skills" | Math Finance; Python | **yes** |
+| Grad-date field | dropdown includes "Spring 2029" | May 2029 | answer honestly: **Spring 2029** |
+| Location | Rowayton CT or New York NY, in person | Hoboken | **yes**, prefer NYC |
+| Work auth | authorized / sponsorship | Yes / No (profile.yml) | **yes** |
+
+No close date is printed. Greenhouse first published it 2026-09-14 and last updated it 2026-09-24. Treat it as rolling, and remember that a program like this fills before it closes.
+
+## Referral path
+
+None in CRM. `areas/network/contacts/` has no Graham file, and the one `alumni/pipeline.md` text hit is not a Graham
+employee. The form asks "If you were referred by a Graham employee, please enter their name", so the answer is **N/A**.
+Do not delay the application for a referral; extro's queue is already saturated.
+
+## Packet
+
+**Graham Capital - 2027 Summer Internship (CT / NYC) · closes: none stated (rolling) · ~15 minutes, 5 of them saving the cover letter as a PDF.**
+
+**Apply here:** https://boards.greenhouse.io/grahamcapitalmanagement/jobs/4721074005?gh_jid=4721074005 (Greenhouse, no account needed).
+
+**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from `C:\Users\lionelke\Downloads\resume-2026-08\`. ATS 2026-10-09:
+hard checks PASS (text layer 5,692 chars; name, email, phone and LinkedIn all parse; section order intact). Keyword
+coverage is 40%.
+- The misses are Graham's own nouns (graham, management, york, hourly rate) plus discretionary, alpha, risk management, investment management, technology and **analytical**.
+- "Analytical" is a stated requirement he can honestly claim. The CV is generated from `bin/resume/content.py` and never hand-edited, so it isn't added here. The cover letter carries the analytical evidence instead.
+
+### Form answers (14 fields, read from the boards API)
+
+| Field | Answer |
+|---|---|
+| First / Last name | Kenneth / Lionel |
+| Email / Phone | lionelke@shu.edu / 917-703-1115 |
+| Resume/CV | S&T PDF above |
+| Cover Letter (optional) | Attach the letter below, saved as a PDF |
+| Expected graduation date | **Spring 2029** |
+| Degree | **Bachelors** |
+| Able to commute to Rowayton CT and/or New York NY? | **Yes**, and state **New York** as the preferred office wherever the location questions ask. ⚠ Rowayton is roughly 1.5 hours each way from Hoboken, five days a week. Decide whether you'd accept it before you say either office works. |
+| Authorized to work in the US? | **Yes** (`areas/career/profile.yml`, confirmed 2026-08-28) |
+| Sponsorship now or in future? | **No** (profile.yml) |
+| Referred by a Graham employee? | **N/A** |
+| Privacy notice | Acknowledge/Confirm |
+| Departments (select all that apply) | **Economic Research · Discretionary Portfolio Management · Quantitative Strategies - Quant Trading & Operations** |
+| Applied to Graham before? | No ⚠ confirm |
+| Related to a current/former Graham employee? | No ⚠ confirm |
+| Immediate family at Ernst & Young doing business with Graham? | No ⚠ confirm |
+
+Why those three departments: the FOMC engine is Fed-policy research, which is what an economics team or a discretionary
+macro book uses. The order-book simulator is execution and market-making work, which is what Quant Trading & Operations
+covers. Leave out Systematic Alpha Generation (signal research is where the master's and PhD applicants concentrate)
+and the non-investment departments.
+
+### Cover letter — paste into a doc, save as PDF, attach (204 words)
+
+> In September I built a model of the Federal Reserve's reaction function, then published the test it failed.
+>
+> It is an ordered logit fitted on 36 years of FOMC decisions and scored walk-forward across 233 scheduled meetings on point-in-time ALFRED data: 84.6% directional accuracy against a 68.7% always-hold baseline. The number I care about is the other one. On the meetings where the Fed actually moved, the fed funds futures strip caught 18.5 points more of them than my model did, at the same false-alarm rate. I put that loss on the front page of the project.
+>
+> That result is why I'm applying to Graham. Your trend-following programs start from price. My model starts from the Fed's inputs, and it lost to price. I want to spend a summer where both approaches run under one roof and learn when each one earns its edge, whether in Economic Research, Discretionary Portfolio Management, or Quant Trading & Operations. My limit order book simulator, calibrated against 1.2 million NASDAQ messages, is the part of my work that seat would use.
+>
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, and by June I'll have completed the two years the program requires.
+>
+> Kenneth Lionel
+
+### Short-answer bank (phone screen / first round)
+
+**Why Graham?**
+> Because you run trend-following and discretionary macro side by side, and my own work sits on the line between them. I built a model of the Fed's reaction function from macro data, and the futures market beat it on the meetings that mattered. A trend program would say that's the point: price already knew. A discretionary PM would ask what the model missed. I'd like to learn from people who argue both sides with real capital.
+
+**Walk me through the FOMC model.**
+> It's an ordered logit on the direction of each FOMC decision, fitted on 36 years of decisions. The inputs are policy, inflation, labour, housing and market columns: core PCE and CPI, unemployment and payrolls, Treasury spreads, the Baa spread, the VIX and the Chicago Fed's financial-conditions index. I scored it walk-forward: to predict meeting *i* it sees only meetings before *i*, refit every step. It uses ALFRED vintages filtered on publication date, so it only sees data as it was actually published at the time. Result: 84.6% directional accuracy on 233 meetings against a 68.7% always-hold baseline, with 0.494 log loss. Then the honest part. On the 196 meetings the futures strip covers, the strip catches 83.1% of the Fed's moves and my model catches 64.6%, both at a 5.3% false-alarm rate. That's the 18.5 points, and I published it.
+>
+> ⚠ **Check before the call:** whether the scored model includes the futures columns as inputs (`engine/futures.py`, `cli.py --no-futures`). An interviewer will ask "you gave it the strip and it still lost?" Answer from the repo, not from memory.
+
+**Why macro, when your fund work is single stocks?** ⚠ **Confirm this is your real reason before you use it.**
+> The Merck thesis taught me how to build a view and defend it to a committee. It didn't teach me how rates move everything underneath that view. The FOMC model was me going to the source, and it gave me a scoreboard that updates every meeting, not every few years.
+
+**What's your view on the next FOMC meeting?** ⚠ **YOURS.**
+> Pull the current read from your own engine (`/fed`) the day before the interview, and state the futures-implied probability next to it. Never give a view you haven't checked that week.
+
+### What's missing — you must supply
+
+1. **Three "No" answers to confirm:** applied before, related to a Graham employee, Ernst & Young family.
+2. **The Rowayton decision.** NYC is the stated preference; know whether you'd take Rowayton before the form asks.
+3. **The cover letter as a PDF.** Greenhouse takes a file here, not pasted text.
+4. **The futures-as-input fact** from the repo, before any phone screen.
+
+## Log
+
+- 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep. First-party: Greenhouse board `grahamcapitalmanagement`,
+  job 4721074005, full text and the 14-question form read from the boards API. Headcount: Form ADV Part 1A Item 5.A =
+  209 (CRD 160925, Other-Than-Annual Amendment 2026-07-07). CRM: none. Score 89 -> open.
+- 2026-10-09 — ATS on the S&T PDF: hard checks PASS, 40% coverage. **reviewer:** no unsupported number, three fixes made.
+  - **Overstated method:** "the model only sees the data the Committee actually had" was wrong, because the Committee also had the Tealbook. It now reads "data as it was actually published at the time".
+  - **Undefined "18.5 points":** it is now explained in the walk-through (on the strip's 196 meetings, 83.1% vs 64.6% recall on moves, both at 5.3% false alarms), and the futures-as-input question is flagged for him to check in the repo.
+  - **Weak opening:** the letter no longer opens by restating Graham's own department list; it opens with the failed test. The generic lines are cut ("I've applied that habit elsewhere", the HSF/Merck sentence in the letter). Trend-following, Graham's core identity, is now addressed in the letter and in "Why Graham?". The weak "why a sophomore" answer was replaced. Work-authorization answers now cite profile.yml, and the Rowayton commute is flagged as his decision.
+  - The ATS note had misreported its own misses and is corrected.

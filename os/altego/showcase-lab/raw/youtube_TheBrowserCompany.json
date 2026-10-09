@@ -1,0 +1,294 @@
+{
+ "platform": "youtube",
+ "handle": "TheBrowserCompany",
+ "cohort": "showcaser",
+ "why": "Arc; the reference for founder-voice + polished UI product films.",
+ "collected": "2026-10-07",
+ "listed_n": 15,
+ "median_views_listed": 11000,
+ "listing": [
+  {
+   "id": "xNj7MZe9X28",
+   "views": 11000,
+   "duration": null,
+   "pos": 0
+  },
+  {
+   "id": "Xu_MzglgA_U",
+   "views": 9000,
+   "duration": null,
+   "pos": 1
+  },
+  {
+   "id": "99PLKWZP4Lw",
+   "views": 6500,
+   "duration": null,
+   "pos": 2
+  },
+  {
+   "id": "-PgJFpLu7-w",
+   "views": 12000,
+   "duration": null,
+   "pos": 3
+  },
+  {
+   "id": "tdqK2m5yVjo",
+   "views": 12000,
+   "duration": null,
+   "pos": 4
+  },
+  {
+   "id": "azjwbAvomD8",
+   "views": 7300,
+   "duration": null,
+   "pos": 5
+  },
+  {
+   "id": "7aNokpilSPE",
+   "views": 9200,
+   "duration": null,
+   "pos": 6
+  },
+  {
+   "id": "EuyMo_gkX7s",
+   "views": 7800,
+   "duration": null,
+   "pos": 7
+  },
+  {
+   "id": "aT39lzRmDX0",
+   "views": 9300,
+   "duration": null,
+   "pos": 8
+  },
+  {
+   "id": "CoGZf__6ml8",
+   "views": 18000,
+   "duration": null,
+   "pos": 9
+  },
+  {
+   "id": "4doIOracZmI",
+   "views": 6600,
+   "duration": null,
+   "pos": 10
+  },
+  {
+   "id": "4uE9UgeGEVw",
+   "views": 14000,
+   "duration": null,
+   "pos": 11
+  },
+  {
+   "id": "_KAXglHIHUs",
+   "views": 22000,
+   "duration": null,
+   "pos": 12
+  },
+  {
+   "id": "iJDFM51jzVE",
+   "views": 37000,
+   "duration": null,
+   "pos": 13
+  },
+  {
+   "id": "tnPuvM6LWxk",
+   "views": 55000,
+   "duration": null,
+   "pos": 14
+  }
+ ],
+ "videos": [
+  {
+   "id": "tnPuvM6LWxk",
+   "title": "microsoft ripped off our small startup and we're fighting back #shorts",
+   "description": "",
+   "upload_date": "20230210",
+   "timestamp": 1676057318,
+   "duration": 28,
+   "view_count": 55423,
+   "like_count": 4488,
+   "comment_count": 148,
+   "repost_count": null,
+   "channel_follower_count": 96000,
+   "uploader": "The Browser Company",
+   "track": null,
+   "artist": null,
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.youtube.com/watch?v=tnPuvM6LWxk",
+   "language": "en",
+   "url": "https://www.youtube.com/shorts/tnPuvM6LWxk",
+   "sub_tracks": {
+    "en-orig": "https://www.youtube.com/api/timedtext?v=tnPuvM6LWxk&ei=ks7GaqT7KJ-m0_wPoJbIqAI&caps=asr&opi=112496729&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=1791439106&sparams=ip%2Cipbits%2Cexpire%2Cv%2Cei%2Ccaps%2Copi%2Cxoaf&signature=CA156B52E728D1FE85188CE9FB9AB3C236E9C4FC.CA458F8AE32EE2EF42D14D9E32A2BC5160645BD7&key=yt8&kind=asr&lang=en&fmt=vtt"
+   },
+   "sampled_on": "2026-10-07",
+   "listed_rank": 1
+  },
+  {
+   "id": "iJDFM51jzVE",
+   "title": "this will be the size of the iPhone pro max in 2026 #developer #coding",
+   "description": "",
+   "upload_date": "20230212",
+   "timestamp": 1676212225,
+   "duration": 11,
+   "view_count": 37786,
+   "like_count": 1554,
+   "comment_count": 50,
+   "repost_count": null,
+   "channel_follower_count": 96000,
+   "uploader": "The Browser Company",
+   "track": null,
+   "artist": null,
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.youtube.com/watch?v=iJDFM51jzVE",
+   "language": "en",
+   "url": "https://www.youtube.com/shorts/iJDFM51jzVE",
+   "sub_tracks": {
+    "en-orig": "https://www.youtube.com/api/timedtext?v=iJDFM51jzVE&ei=oM7GapXDO5uQr9gPgp_8kAg&caps=asr&opi=112496729&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=1791439121&sparams=ip%2Cipbits%2Cexpire%2Cv%2Cei%2Ccaps%2Copi%2Cxoaf&signature=14ED98695EBE7F5095FFB125FEF38CC57C812CEF.3A3C6437D6008A19051B976F133F33FF55EA9D35&key=yt8&kind=asr&lang=en&fmt=vtt"
+   },
+   "sampled_on": "2026-10-07",
+   "listed_rank": 2
+  },
+  {
+   "id": "_KAXglHIHUs",
+   "title": "startups are full of deep life lessons.... #shorts #startup #arcbrowser #tech #reddit",
+   "description": "",
+   "upload_date": "20231204",
+   "timestamp": 1701719813,
+   "duration": 59,
+   "view_count": 22267,
+   "like_count": 1881,
+   "comment_count": 119,
+   "repost_count": null,
+   "channel_follower_count": 96000,
+   "uploader": "The Browser Company",
+   "track": null,
+   "artist": null,
+   "width": 576,
+   "height": 1024,
+   "webpage_url": "https://www.youtube.com/watch?v=_KAXglHIHUs",
+   "language": "en",
+   "url": "https://www.youtube.com/shorts/_KAXglHIHUs",
+   "sub_tracks": {
+    "en-orig": "https://www.youtube.com/api/timedtext?v=_KAXglHIHUs&ei=rc7GaqKRFuSi0_wPwdLqoAo&caps=asr&opi=112496729&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=1791439133&sparams=ip%2Cipbits%2Cexpire%2Cv%2Cei%2Ccaps%2Copi%2Cxoaf&signature=34E820D64F3DB38FA9334B6424C7608142A0170C.E79A3C9E3AD20033C50EE5AB0EE1C2FED3FAB905&key=yt8&kind=asr&lang=en&fmt=vtt"
+   },
+   "sampled_on": "2026-10-07",
+   "listed_rank": 3
+  },
+  {
+   "id": "xNj7MZe9X28",
+   "title": "Arc Search is now on the largest OS in the world 🌏",
+   "description": "The fastest way to search is now on the largest OS in the world 🌏\n\nArc Search is officially open to everyone in the Play Store today!",
+   "upload_date": "20241114",
+   "timestamp": 1731605506,
+   "duration": 45,
+   "view_count": 11424,
+   "like_count": 626,
+   "comment_count": 44,
+   "repost_count": null,
+   "channel_follower_count": 96000,
+   "uploader": "The Browser Company",
+   "track": null,
+   "artist": null,
+   "width": 876,
+   "height": 1920,
+   "webpage_url": "https://www.youtube.com/watch?v=xNj7MZe9X28",
+   "language": "en",
+   "url": "https://www.youtube.com/shorts/xNj7MZe9X28",
+   "sub_tracks": {
+    "en-orig": "https://www.youtube.com/api/timedtext?v=xNj7MZe9X28&ei=u87GauekEYC1kucPyLifmA4&caps=asr&opi=112496729&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=1791439147&sparams=ip%2Cipbits%2Cexpire%2Cv%2Cei%2Ccaps%2Copi%2Cxoaf&signature=28C281F71CE298D0774B792DC428BC9E0A771949.BF2CF5A21ACC27322C4D111BF970E90E55A06D6B&key=yt8&kind=asr&lang=en&fmt=vtt"
+   },
+   "sampled_on": "2026-10-07",
+   "listed_rank": 8
+  },
+  {
+   "id": "4doIOracZmI",
+   "title": "Get the gist, in a pinch. Pinch to Summarize, now available in Arc Search #arcbrowser #ios #tech",
+   "description": "",
+   "upload_date": "20240222",
+   "timestamp": 1708628173,
+   "duration": 33,
+   "view_count": 6674,
+   "like_count": 431,
+   "comment_count": 16,
+   "repost_count": null,
+   "channel_follower_count": 96000,
+   "uploader": "The Browser Company",
+   "track": null,
+   "artist": null,
+   "width": 886,
+   "height": 1920,
+   "webpage_url": "https://www.youtube.com/watch?v=4doIOracZmI",
+   "language": "en",
+   "url": "https://www.youtube.com/shorts/4doIOracZmI",
+   "sub_tracks": {
+    "en-orig": "https://www.youtube.com/api/timedtext?v=4doIOracZmI&ei=x87GaovnJYuCkucPvoWIgQ4&caps=asr&opi=112496729&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=1791439159&sparams=ip%2Cipbits%2Cexpire%2Cv%2Cei%2Ccaps%2Copi%2Cxoaf&signature=48C7CF589C3257C690A97BCEAFAE8436F55365E9.2DFE6815D5D5D55B1105ACD3D1626314F41F4558&key=yt8&kind=asr&lang=en&fmt=vtt"
+   },
+   "sampled_on": "2026-10-07",
+   "listed_rank": 14
+  },
+  {
+   "id": "99PLKWZP4Lw",
+   "title": "Arc Search on Android is now in open beta 🧪",
+   "description": "follow along as Matthew, Engin, Jane, Christine, Devin, Callan and the rest of your local Android crew gear up 🥼 for launch! \n\nAnyone with Android 13 or later devices can start testing by searching \"Arc Search\" in the Google Play store and opting-in for beta updates.",
+   "upload_date": "20241004",
+   "timestamp": 1728055511,
+   "duration": 56,
+   "view_count": 6596,
+   "like_count": 450,
+   "comment_count": 26,
+   "repost_count": null,
+   "channel_follower_count": 96000,
+   "uploader": "The Browser Company",
+   "track": null,
+   "artist": null,
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.youtube.com/watch?v=99PLKWZP4Lw",
+   "language": "en",
+   "url": "https://www.youtube.com/shorts/99PLKWZP4Lw",
+   "sub_tracks": {
+    "en-orig": "https://www.youtube.com/api/timedtext?v=99PLKWZP4Lw&ei=0c7GaqSVMbeAkucPyPri-Qc&caps=asr&opi=112496729&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=1791439169&sparams=ip%2Cipbits%2Cexpire%2Cv%2Cei%2Ccaps%2Copi%2Cxoaf&signature=BF07B03EB5783D45D3320C2F4AD363AF7D9490AD.1D4DCBA2F7C65B21260A10BE0B7F7E23A5468B91&key=yt8&kind=asr&lang=en&fmt=vtt"
+   },
+   "sampled_on": "2026-10-07",
+   "listed_rank": 15
+  },
+  {
+   "id": "CoGZf__6ml8",
+   "title": "a fun, smooth, fresh new update available for arc search today  #arcbrowser #ai",
+   "description": "",
+   "upload_date": "20240326",
+   "timestamp": 1711464812,
+   "duration": 58,
+   "view_count": 18115,
+   "like_count": 1189,
+   "comment_count": 39,
+   "repost_count": null,
+   "channel_follower_count": 96000,
+   "uploader": "The Browser Company",
+   "track": null,
+   "artist": null,
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.youtube.com/watch?v=CoGZf__6ml8",
+   "language": "en",
+   "url": "https://www.youtube.com/shorts/CoGZf__6ml8",
+   "sub_tracks": {
+    "en-orig": "https://www.youtube.com/api/timedtext?v=CoGZf__6ml8&ei=3M7GariHNq_ay_sP37rhyAY&caps=asr&opi=112496729&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=1791439180&sparams=ip%2Cipbits%2Cexpire%2Cv%2Cei%2Ccaps%2Copi%2Cxoaf&signature=8149BB2D9F2DF7B804B1CE3B970C9D1626A69D23.5DE3AC165703DE3EC10C3197B8715A8B7B8C3B6A&key=yt8&kind=asr&lang=en&fmt=vtt"
+   },
+   "sampled_on": "2026-10-07",
+   "listed_rank": 4
+  }
+ ],
+ "listing_views_refreshed": {
+  "tnPuvM6LWxk": 55000,
+  "iJDFM51jzVE": 37000,
+  "_KAXglHIHUs": 22000,
+  "xNj7MZe9X28": 11000,
+  "4doIOracZmI": 6600,
+  "99PLKWZP4Lw": 6500,
+  "CoGZf__6ml8": 18000
+ }
+}

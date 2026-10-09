@@ -1,0 +1,12 @@
+1080 cells x 20 = 21600 users, 64800 pipeline runs, 2 workers
+5000/21600 users  50s  eta 165s   10000/21600 users  96s  eta 111s   15000/21600 users  142s  eta 63s   20000/21600 users  190s  eta 15s   
+done in 208s
+HEADLINE top-1 51.54% [50.86-52.21]  top-2 67.75%  flip 25.83%  retest 47.54%  (n=21120, errors 0)
+by on-type answers: 0:14.88  1:26.54  2:36.21  3:47.58  4:56.33  5:62.75  6:65.17  7:72.04  8:74.04
+by dilemma consistency: 0:40.16  0.25:45.63  0.5:51.67  0.75:56.11  1:59.51
+by birth time: known:50.27  unknown:50.96
+recall: sovereign 22.9 | sage 73.58 | warrior 48.3 | creator 72.39 | magician 44.83 | lover 51.53 | explorer 25.85 | rebel 21.82 | caregiver 68.18 | hero 66.76 | innocent 61.36 | jester 60.97
+predicted share: sovereign 4.2 | sage 21.33 | warrior 4.82 | creator 17.74 | magician 5.41 | lover 4.7 | explorer 3.25 | rebel 2.44 | caregiver 11.66 | hero 5.74 | innocent 13.5 | jester 5.21
+margin deciles top-1: 25.19 27.51 31.91 36.17 43.66 46.12 56.77 68.89 82.77 96.4
+chart coverage: {"sunSigns":"12/12","sunAscCombos":"128/144","minSunAscCount":1,"sunCount":{"virgo":1722,"scorpio":1757,"leo":1861,"aqua
+wrote C:/Users/lionelke/Downloads/JARVIS/os/forge/altego-bench/runs/2026-10-08T04-29-12-127Z-5ce805d-chart-on.json

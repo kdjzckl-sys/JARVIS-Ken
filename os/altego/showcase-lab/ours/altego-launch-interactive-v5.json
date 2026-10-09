@@ -1,0 +1,104 @@
+{
+ "id": "altego-launch-interactive-v5",
+ "account": "altego",
+ "platform": "local",
+ "extracted": "2026-10-07",
+ "status": "ok",
+ "duration_s": 26.9,
+ "fps": 30.0,
+ "width": 1080,
+ "height": 1920,
+ "aspect": "9:16",
+ "n_cuts": 8,
+ "cuts": [
+  2.8,
+  5.6,
+  8.6,
+  12.0,
+  14.4,
+  17.0,
+  19.6,
+  22.2
+ ],
+ "cuts_per_10s": 2.97,
+ "shot_median_s": 2.8,
+ "shot_mean_s": 2.99,
+ "shot_max_s": 4.7,
+ "first_cut_s": 2.8,
+ "cuts_first_3s": 1,
+ "ti_mean": 4.22,
+ "ti_in_shot": 3.98,
+ "ti_first_3s": 0.94,
+ "si_mean": 106.31,
+ "yavg": 40.22,
+ "sat": 11.92,
+ "has_audio": true,
+ "scd_threshold": 10.0,
+ "cut_detector": "pixel-diff spike (floor 12.0, 3x local median, 32px mask)",
+ "scd_cuts": [],
+ "dips_to_black": 0,
+ "hard_cuts": [
+  2.8,
+  5.6,
+  8.6,
+  12.0,
+  14.4,
+  17.0,
+  19.6,
+  22.2
+ ],
+ "soft_transitions": [],
+ "soft_share": 0.0,
+ "scd_peaks": [
+  [
+   2.8,
+   5.3
+  ],
+  [
+   5.6,
+   8.2
+  ],
+  [
+   8.6,
+   7.2
+  ],
+  [
+   12.0,
+   7.0
+  ],
+  [
+   14.4,
+   6.7
+  ],
+  [
+   17.0,
+   7.8
+  ],
+  [
+   19.6,
+   6.1
+  ]
+ ],
+ "lufs": -13.8,
+ "lra": 0.8,
+ "true_peak": -2.5,
+ "lufs_first_s": -20.4,
+ "asr_track": null,
+ "speech_words": null,
+ "speech_wps": null,
+ "sheet": "keyframes/altego-launch-interactive-v5.jpg",
+ "sheet_times": [
+  0.1,
+  1.0,
+  2.0,
+  3.0,
+  5.8,
+  8.8,
+  12.2,
+  14.6,
+  15.05,
+  17.2,
+  19.8,
+  22.4
+ ]
+}

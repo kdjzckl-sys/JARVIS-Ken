@@ -29,6 +29,7 @@ Class C. No model, no network beyond the local clone.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import stat
 import datetime as dt
@@ -146,6 +147,15 @@ def rebuild_newsletter(work: Path):
     sys.modules["nl_build"] = nl
     spec.loader.exec_module(nl)
     nl.SITE, nl.OUT = work, work / "newsletter"
+    # hero photos for any issue the site doesn't have yet -> fetched into the CLONE
+    img = work / "newsletter" / "img"
+    have = set()
+    if (img / "manifest.json").exists():
+        have = {e["slug"] for e in json.loads((img / "manifest.json").read_text(encoding="utf-8"))}
+    missing = [i["slug"] for i in nl.ISSUES if i["slug"] not in have]
+    if missing:
+        subprocess.run([sys.executable, str(nl_dir / "images.py"), "--only", ",".join(missing),
+                        "--out", str(img)], check=True)
     argv, sys.argv = sys.argv, ["build.py", "--date", dt.date.today().isoformat()]
     try:
         nl.main()
@@ -161,6 +171,7 @@ def main() -> int:
         print("warning: the site repo has uncommitted changes; the patch is made against HEAD")
 
     base = Path(a.scratch or tempfile.mkdtemp(prefix="auctus-site-"))
+    base.mkdir(parents=True, exist_ok=True)
     work = base / "site"
     if work.exists():
         # git marks pack objects read-only on Windows; clear the bit and retry

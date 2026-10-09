@@ -40,3 +40,4 @@ None in CRM (no Garda contact in `areas/network/contacts/`).
 
 ## Log
 - 2026-09-30 - sourced from sweep.py net-new (Greenhouse board gardacp, updated 2026-09-29); verified via the Greenhouse API. Score 58, watch. No packet.
+- 2026-10-09 — Re-verified first-party in the OUTCRY small-firm-2027 sweep: Greenhouse board `gardacp` lists this requisition (14 jobs on the board; Rates/Credit/Mortgages updated_at 2026-09-14, Trading Assistant 2026-09-29). Still live, still no close date. Firm size from Form ADV Part 1A Item 5.A: **224 employees** (CRD 282439, annual amendment 2026-03-27) = Tier B in `os/career/small-firm-2027/firms.md`.

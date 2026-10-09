@@ -1,0 +1,43 @@
+{
+ "_note": "Road at night into dawn: D-major pad with a slow open fifth, a walking 84 BPM arpeggio, kick on each card and each pathway phase (one step per phase).",
+ "pad": [
+  [
+   73.42,
+   0.06,
+   0.12
+  ],
+  [
+   110.0,
+   0.04,
+   0.2
+  ],
+  [
+   146.83,
+   0.025,
+   0.3
+  ],
+  [
+   220.0,
+   0.014,
+   0.45
+  ]
+ ],
+ "kick_amp": 0.8,
+ "kick_lo": 48,
+ "kick_hi": 140,
+ "pulse": {
+  "bpm": 84,
+  "div": 2,
+  "notes": [
+   587.33,
+   739.99,
+   880.0,
+   739.99,
+   659.25,
+   739.99
+  ],
+  "amp": 0.04,
+  "decay": 7,
+  "start": 0.2
+ }
+}

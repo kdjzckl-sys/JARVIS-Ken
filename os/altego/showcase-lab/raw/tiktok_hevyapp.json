@@ -1,0 +1,400 @@
+{
+ "platform": "tiktok",
+ "handle": "hevyapp",
+ "cohort": "closest_analog",
+ "why": "Workout tracker; gym identity (Alt. Ego Brotherhood/gym overlap), shows logging UI.",
+ "collected": "2026-10-07",
+ "listed_n": 35,
+ "median_views_listed": 2622,
+ "listing": [
+  {
+   "id": "7693566257442065666",
+   "views": 1111,
+   "duration": 60.0,
+   "pos": 0
+  },
+  {
+   "id": "7693198723580480790",
+   "views": 1292,
+   "duration": 15.0,
+   "pos": 1
+  },
+  {
+   "id": "7691714398448258306",
+   "views": 1722,
+   "duration": 17.0,
+   "pos": 2
+  },
+  {
+   "id": "7691340481556450582",
+   "views": 903,
+   "duration": 12.0,
+   "pos": 3
+  },
+  {
+   "id": "7690953283510226198",
+   "views": 1020,
+   "duration": 7.0,
+   "pos": 4
+  },
+  {
+   "id": "7690597931698720022",
+   "views": 897,
+   "duration": 16.0,
+   "pos": 5
+  },
+  {
+   "id": "7689501808103918870",
+   "views": 1600,
+   "duration": 50.0,
+   "pos": 6
+  },
+  {
+   "id": "7685406042452266262",
+   "views": 1988,
+   "duration": 38.0,
+   "pos": 7
+  },
+  {
+   "id": "7683937190275042582",
+   "views": 2074,
+   "duration": 59.0,
+   "pos": 8
+  },
+  {
+   "id": "7683550596938386710",
+   "views": 2109,
+   "duration": 8.0,
+   "pos": 9
+  },
+  {
+   "id": "7682808357752687894",
+   "views": 1681,
+   "duration": 43.0,
+   "pos": 10
+  },
+  {
+   "id": "7681695573568802070",
+   "views": 1816,
+   "duration": 22.0,
+   "pos": 11
+  },
+  {
+   "id": "7681340701870755094",
+   "views": 1819,
+   "duration": 10.0,
+   "pos": 12
+  },
+  {
+   "id": "7680968423320587542",
+   "views": 1389,
+   "duration": 10.0,
+   "pos": 13
+  },
+  {
+   "id": "7678715110440914198",
+   "views": 5370,
+   "duration": 6.0,
+   "pos": 14
+  },
+  {
+   "id": "7678003767639313686",
+   "views": 2132,
+   "duration": 5.0,
+   "pos": 15
+  },
+  {
+   "id": "7674992743868927254",
+   "views": 4399,
+   "duration": 60.0,
+   "pos": 16
+  },
+  {
+   "id": "7673140369604857110",
+   "views": 2727,
+   "duration": 15.0,
+   "pos": 17
+  },
+  {
+   "id": "7672468171357555990",
+   "views": 2756,
+   "duration": 22.0,
+   "pos": 18
+  },
+  {
+   "id": "7670981224378371351",
+   "views": 2228,
+   "duration": 8.0,
+   "pos": 19
+  },
+  {
+   "id": "7670238805693287683",
+   "views": 2447,
+   "duration": 49.0,
+   "pos": 20
+  },
+  {
+   "id": "7669124701720939798",
+   "views": 2622,
+   "duration": 133.0,
+   "pos": 21
+  },
+  {
+   "id": "7667642173654928662",
+   "views": 2751,
+   "duration": 10.0,
+   "pos": 22
+  },
+  {
+   "id": "7657592497484467478",
+   "views": 5142,
+   "duration": 7.0,
+   "pos": 23
+  },
+  {
+   "id": "7650251273802894625",
+   "views": 4307,
+   "duration": 13.0,
+   "pos": 24
+  },
+  {
+   "id": "7647567173375806742",
+   "views": 4599,
+   "duration": 7.0,
+   "pos": 25
+  },
+  {
+   "id": "7646475092414827798",
+   "views": 3299,
+   "duration": 8.0,
+   "pos": 26
+  },
+  {
+   "id": "7644276729246158102",
+   "views": 25600,
+   "duration": 28.0,
+   "pos": 27
+  },
+  {
+   "id": "7642005216296029443",
+   "views": 3738,
+   "duration": 5.0,
+   "pos": 28
+  },
+  {
+   "id": "7641636729727798531",
+   "views": 2796,
+   "duration": 18.0,
+   "pos": 29
+  },
+  {
+   "id": "7638666852058582275",
+   "views": 4065,
+   "duration": 68.0,
+   "pos": 30
+  },
+  {
+   "id": "7637207965749087510",
+   "views": 2945,
+   "duration": 6.0,
+   "pos": 31
+  },
+  {
+   "id": "7636334426049269014",
+   "views": 3002,
+   "duration": 60.0,
+   "pos": 32
+  },
+  {
+   "id": "7634263425387875606",
+   "views": 16900,
+   "duration": 11.0,
+   "pos": 33
+  },
+  {
+   "id": "7633815537738370326",
+   "views": 2947,
+   "duration": 8.0,
+   "pos": 34
+  }
+ ],
+ "videos": [
+  {
+   "id": "7644276729246158102",
+   "title": "Do not distrub",
+   "description": "Do not distrub",
+   "upload_date": "20260526",
+   "timestamp": 1779821878,
+   "duration": 28,
+   "view_count": 25600,
+   "like_count": 1887,
+   "comment_count": 6,
+   "repost_count": 408,
+   "channel_follower_count": null,
+   "uploader": "hevyapp",
+   "track": "original sound",
+   "artist": "BP LYRICS",
+   "width": null,
+   "height": null,
+   "webpage_url": "https://www.tiktok.com/@hevyapp/video/7644276729246158102",
+   "language": null,
+   "url": "https://www.tiktok.com/@hevyapp/video/7644276729246158102",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 1
+  },
+  {
+   "id": "7634263425387875606",
+   "title": "Share your workout data with hevy.",
+   "description": "Share your workout data with hevy.",
+   "upload_date": "20260429",
+   "timestamp": 1777490471,
+   "duration": 11,
+   "view_count": 16900,
+   "like_count": 264,
+   "comment_count": 7,
+   "repost_count": 27,
+   "channel_follower_count": null,
+   "uploader": "hevyapp",
+   "track": "stereo hearts",
+   "artist": ":)",
+   "width": 576,
+   "height": 1024,
+   "webpage_url": "https://www.tiktok.com/@hevyapp/video/7634263425387875606",
+   "language": null,
+   "url": "https://www.tiktok.com/@hevyapp/video/7634263425387875606",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 2
+  },
+  {
+   "id": "7678715110440914198",
+   "title": "POV: you finally upgraded your gym notes 💀",
+   "description": "POV: you finally upgraded your gym notes 💀",
+   "upload_date": "20260827",
+   "timestamp": 1787840187,
+   "duration": 6,
+   "view_count": 5370,
+   "like_count": 238,
+   "comment_count": 15,
+   "repost_count": 22,
+   "channel_follower_count": null,
+   "uploader": "hevyapp",
+   "track": "son original",
+   "artist": "Hevy",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@hevyapp/video/7678715110440914198",
+   "language": null,
+   "url": "https://www.tiktok.com/@hevyapp/video/7678715110440914198",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 3
+  },
+  {
+   "id": "7673140369604857110",
+   "title": "Happy Elephant Day! 🐘",
+   "description": "Happy Elephant Day! 🐘",
+   "upload_date": "20260812",
+   "timestamp": 1786542221,
+   "duration": 15,
+   "view_count": 2727,
+   "like_count": 71,
+   "comment_count": 4,
+   "repost_count": 4,
+   "channel_follower_count": null,
+   "uploader": "hevyapp",
+   "track": "original sound",
+   "artist": "Dorsa ᯓ★",
+   "width": null,
+   "height": null,
+   "webpage_url": "https://www.tiktok.com/@hevyapp/video/7673140369604857110",
+   "language": null,
+   "url": "https://www.tiktok.com/@hevyapp/video/7673140369604857110",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 17
+  },
+  {
+   "id": "7691340481556450582",
+   "title": "Work hard & lift Hevy 💪",
+   "description": "Work hard & lift Hevy 💪",
+   "upload_date": "20260930",
+   "timestamp": 1790779763,
+   "duration": 12,
+   "view_count": 903,
+   "like_count": 38,
+   "comment_count": 8,
+   "repost_count": 1,
+   "channel_follower_count": null,
+   "uploader": "hevyapp",
+   "track": "original sound",
+   "artist": "Hevy",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@hevyapp/video/7691340481556450582",
+   "language": null,
+   "url": "https://www.tiktok.com/@hevyapp/video/7691340481556450582",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 34
+  },
+  {
+   "id": "7690597931698720022",
+   "title": "Let’s make it trending 💪💅",
+   "description": "Let’s make it trending 💪💅",
+   "upload_date": "20260928",
+   "timestamp": 1790606874,
+   "duration": 16,
+   "view_count": 897,
+   "like_count": 62,
+   "comment_count": 4,
+   "repost_count": 1,
+   "channel_follower_count": null,
+   "uploader": "hevyapp",
+   "track": "original sound",
+   "artist": "Hevy",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@hevyapp/video/7690597931698720022",
+   "language": null,
+   "url": "https://www.tiktok.com/@hevyapp/video/7690597931698720022",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 35
+  },
+  {
+   "id": "7657592497484467478",
+   "title": "That one person ❤️",
+   "description": "That one person ❤️",
+   "upload_date": "20260701",
+   "timestamp": 1782922201,
+   "duration": 7,
+   "view_count": 5142,
+   "like_count": 172,
+   "comment_count": 4,
+   "repost_count": 19,
+   "channel_follower_count": null,
+   "uploader": "hevyapp",
+   "track": "sonido original",
+   "artist": "😭🕊19~25😭🕊",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@hevyapp/video/7657592497484467478",
+   "language": null,
+   "url": "https://www.tiktok.com/@hevyapp/video/7657592497484467478",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 4
+  }
+ ],
+ "listing_views_refreshed": {
+  "7644276729246158102": 25600,
+  "7634263425387875606": 16900,
+  "7678715110440914198": 5370,
+  "7673140369604857110": 2727,
+  "7691340481556450582": 903,
+  "7690597931698720022": 897,
+  "7657592497484467478": 5142
+ }
+}

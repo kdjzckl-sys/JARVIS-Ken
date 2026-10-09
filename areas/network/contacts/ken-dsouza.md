@@ -32,6 +32,7 @@ source_urls:
   - https://www.sqa-us.org/leadership
 headline: "Georgia Tech engineering to quant equity at PGIM"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Ken D'Souza, CFA

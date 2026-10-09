@@ -1,0 +1,768 @@
+{
+  "meta": {
+    "title": "Unity Trendsetters x Nasdaq-themed markets half-day: corporate sponsor targets",
+    "written": "2026-10-07",
+    "author": "pirate (draft mode, for OUTCRY)",
+    "status": "DRAFT RESEARCH. Nothing sent. No CRM file touched. Kenneth/John send.",
+    "event": "Nasdaq-themed markets half-day, NYC. Same format as The Journey (09-14, Ludlow House): ~20 Seton Hall student seats, each student paired 1:1 with an executive for 45 min, no panel. Nasdaq NOT confirmed; date and venue TBA.",
+    "goal": "Land 3-4 corporate sponsors from a ranked target list.",
+    "rules_applied": [
+      "Every claim carries a URL that was actually fetched this run, unless it is marked SNIPPET (search-result text only; the page itself was 403/JS-blocked or not opened).",
+      "Contacts are named only when the name and title were read on a first-party page, a press release/press article quoting the company, or an event programme. Dated sources are flagged.",
+      "Emails appear only where printed on a page read this run. None constructed.",
+      "warm_path uses only CRM / alumni pipeline / LinkedIn Connections.csv facts. No touchpoint history.",
+      "Regents are never a cold route: a 'Regent:' warm path means the ask goes through Advancement (Bellucci) or John, per the 2026-10-07 sponsor-targets file."
+    ],
+    "cross_cutting_flags": [
+      "ELIGIBILITY: every corporate FOUNDATION vehicle below (Nasdaq, Lazard, Goldman, Morgan Stanley, Citi, Prudential, Walmart, PepsiCo, Provident) grants to 501(c)(3) organisations. Nasdaq states this explicitly (https://www.nasdaq.com/nasdaq-foundation/grant-program). A student chapter is not one, and this run did not establish whether Unity Brands Management Inc. is. Open question for John before any foundation ask: does the cheque go to Seton Hall (as the 501(c)(3) recipient) or to a Unity entity? Business-line budgets (campus recruiting, inclusion teams, charitable sponsorships) don't have this constraint, which is why they rank higher.",
+      "Several foundations fund high-school / K-12 youth, not college students (Lazard Foundation, SIFMA Foundation, Jane Street AMP). For those, the realistic vehicle is the business line, not the foundation.",
+      "JPMorganChase's /abp URL now resolves to a 'Diversity, Opportunity and Inclusion' page (title read this run). The Advancing Black Pathways brand and its 2020-named head are treated as possibly stale.",
+      "EXCLUDED: ICE / NYSE. It is the competing exchange to a Nasdaq-themed event. (Also excludes Tanya Kitaigorovski '18, ICE, from the morning file.)"
+    ]
+  },
+  "summary": {
+    "targets": 19,
+    "named_contacts_verified": 14,
+    "named_contacts_verified_list": [
+      "Nicole Miles (Lazard)",
+      "Alberto Garofalo (Bank of America)",
+      "Jailan Griffiths (Nasdaq)",
+      "Joan Steinberg (Morgan Stanley)",
+      "Jasmyne Beckford (Prudential Financial (incl. PGIM))",
+      "Asahi Pompey (Goldman Sachs)",
+      "Ed Skyler (Citi)",
+      "Mandy Haque (Withum)",
+      "Kierstyn Thayer (Blue Owl Capital)",
+      "Bernadette Mueller (Valley Bank (Valley National Bank))",
+      "Julie Gehrki (Walmart)",
+      "Madge Thomas (American Express)",
+      "Samantha Plotino (Provident Bank (The Provident Bank Foundation))",
+      "Melanie Mortimer (SIFMA Foundation)"
+    ],
+    "no_named_contact": [
+      "Citadel Securities",
+      "JPMorganChase",
+      "PepsiCo",
+      "Virtu Financial",
+      "Jane Street"
+    ],
+    "emails_published": [
+      {
+        "company": "Nasdaq",
+        "email": "foundation@nasdaq.com"
+      },
+      {
+        "company": "Withum",
+        "email": "mhaque@withum.com"
+      }
+    ],
+    "other_published_but_not_a_route": [
+      "julia.drabick@citi.com (Citi media contact, printed on the 2025 Citi Foundation release; press inbox, not a sponsorship route)"
+    ],
+    "snippet_only_claims": "Citadel Securities campus-sponsorship page, BofA Student Leaders, Citi Pathways geography, PepsiCo/Glin, Virtu Winternship, Prudential CFNJ program text.",
+    "recommended_first_wave": "Lazard (John), Citadel Securities (Kenneth via form + Luger), Bank of America (Kenneth via Brogan), Nasdaq (John, after G0). Morgan Stanley + Blue Owl + Withum regent routes go to Bellucci/John as one Advancement conversation, not three."
+  },
+  "targets": [
+    {
+      "rank": 1,
+      "company": "Lazard",
+      "sector": "Investment bank / asset manager (NYC)",
+      "why_they_sponsor": [
+        {
+          "claim": "The Lazard Foundation 'partners with nonprofits to provide teens from under-resourced communities with skill-based programs related to career preparation and financial education'; it funds the Lazard New Visions Academy for NYC public high school students. Teens, not college: the foundation is the wrong vehicle, the firm's community-engagement budget is the right one.",
+          "url": "https://www.lazard.com/media/",
+          "source_type": "first-party, read"
+        },
+        {
+          "claim": "Lazard's Nicole Miles (VP, Inclusion and Community Engagement) is printed on the Unity Trendsetters programme for The Journey (09-14) as a guest: 'Student reflection and group conversation'. The firm has already put a person in this exact room.",
+          "url": "https://unity-trendsetters.vercel.app/",
+          "source_type": "event programme, read"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "Lazard Inclusion and Community Engagement (business line); Lazard Foundation as secondary",
+        "url": "https://www.lazard.com/media/"
+      },
+      "contact": {
+        "name": "Nicole Miles",
+        "title": "Vice President, Inclusion and Community Engagement, Lazard",
+        "source_url": "https://unity-trendsetters.vercel.app/",
+        "source_type": "event programme (Unity's own site); same title in LinkedIn export",
+        "email": null,
+        "verified": true
+      },
+      "warm_path": [
+        "1st-degree: Nicole Miles, Vice President, Inclusion and Community Engagement (Lazard)",
+        "1st-degree: Caitlin Ramirez, Recruiter (Lazard)",
+        "Unity national relationship (Miles was on The Journey programme)"
+      ],
+      "who_asks": "John (Unity national)",
+      "who_asks_note": "The relationship was booked through Unity. Kenneth's 1st-degree is the fallback routing line ('who owns sponsorship?').",
+      "fit_score": 5,
+      "fit_rationale": "The only target whose community-engagement owner has already sat in this room; NYC; Lazard is a markets house."
+    },
+    {
+      "rank": 2,
+      "company": "Bank of America",
+      "sector": "Bank / S&T / IB (NYC + NJ)",
+      "why_they_sponsor": [
+        {
+          "claim": "BofA's New Jersey market page names Alberto Garofalo, 'President, Bank of America New Jersey', who owns local community investment in NJ.",
+          "url": "https://about.bankofamerica.com/en/local/new-jersey",
+          "source_type": "first-party, read"
+        },
+        {
+          "claim": "Bank of America Student Leaders program places NJ students in paid nonprofit internships each year (2024 NJ cohort; Garofalo quoted). Evidence of NJ youth/early-careers spend.",
+          "url": "https://njbiz.com/bank-of-america-selects-5-from-nj-for-paid-internship-opportunity",
+          "source_type": "SNIPPET"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "Global Corporate & Investment Banking campus recruiting (event sponsorship) or Bank of America New Jersey market (local community investment)",
+        "url": "https://about.bankofamerica.com/en/local/new-jersey"
+      },
+      "contact": {
+        "name": "Alberto Garofalo",
+        "title": "President, Bank of America New Jersey",
+        "source_url": "https://about.bankofamerica.com/en/local/new-jersey",
+        "source_type": "first-party, read",
+        "email": null,
+        "verified": true
+      },
+      "warm_path": [
+        "1st-degree: Amanda Brogan, Senior Campus Recruiter, Global Corporate & Investment Banking",
+        "1st-degree: Rosanne Reneo, Managing Director",
+        "SHU alum at firm: Alison Kruse ('15), Director, Sustainable Banking Solutions Group, GCIB",
+        "SHU alum at firm: Jake Kohler ('16), Vice President, Business Manager"
+      ],
+      "who_asks": "Kenneth (chapter)",
+      "who_asks_note": "Ask Amanda Brogan, who sits in campus recruiting, which BofA budget funds a student executive-access event. Garofalo is the NJ-market fallback, not a first touch.",
+      "fit_score": 4,
+      "fit_rationale": "1st-degree campus recruiter in GCIB is the shortest line to a sponsorship budget of any firm on the list; NJ footprint; S&T core seat."
+    },
+    {
+      "rank": 3,
+      "company": "Citadel Securities",
+      "sector": "Market maker / electronic trading (NYC, 425 Park Ave)",
+      "why_they_sponsor": [
+        {
+          "claim": "Citadel Securities runs a published 'Campus Sponsorships' program: 'Partner with Citadel Securities for student organization sponsorships. Discover how we can support your club or initiative.' The request asks for the university, organisation name and event description.",
+          "url": "https://www.citadelsecurities.com/careers/programs-and-events/campus-sponsorships/",
+          "source_type": "SNIPPET (page returned 403 to this run)"
+        },
+        {
+          "claim": "Hosted Break Through Tech students (under-resourced undergraduates) at 425 Park Avenue, NYC (July 2024).",
+          "url": "https://www.citadelsecurities.com/careers/career-perspectives/colleagues-volunteer-to-support-future-ai-technologists-from-under-resourced-backgrounds/",
+          "source_type": "SNIPPET (403)"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "Citadel Securities Campus Sponsorships (student-organisation sponsorship form)",
+        "url": "https://www.citadelsecurities.com/careers/programs-and-events/campus-sponsorships/"
+      },
+      "contact": {
+        "name": null,
+        "title": null,
+        "source_url": "https://www.citadelsecurities.com/careers/programs-and-events/campus-sponsorships/",
+        "source_type": "program form",
+        "email": null,
+        "verified": false,
+        "note": "no named contact verified; apply through the campus-sponsorship form (page content SNIPPET only, 403 to curl). Kenneth should open the page in a browser to confirm the form is live."
+      },
+      "warm_path": [
+        "1st-degree: Elan Luger, Head of High Touch Equities",
+        "1st-degree: Michael Juma, Head of Fixed Income Technology",
+        "1st-degree: Darius Grayer, Systematic Trading"
+      ],
+      "who_asks": "Kenneth (chapter)",
+      "who_asks_note": "This vehicle is built for a student-org request. Submit the form; a 1st-degree note to Luger saying it has been submitted is the warm layer.",
+      "fit_score": 4,
+      "fit_rationale": "A published student-org sponsorship channel plus a 1st-degree desk head; the most on-theme markets house after Nasdaq. Evidence is SNIPPET-grade until the page is read."
+    },
+    {
+      "rank": 4,
+      "company": "Nasdaq",
+      "sector": "Exchange / market infrastructure (NYC)",
+      "why_they_sponsor": [
+        {
+          "claim": "Nasdaq Foundation: 'Advancing wealth creation and economic resilience by partnering on scalable solutions that empower future founders and investors'; financial literacy is one of five impact areas.",
+          "url": "https://www.nasdaq.com/nasdaq-foundation",
+          "source_type": "first-party, read"
+        },
+        {
+          "claim": "Grantee example: The GO Project 'Families Financial Literacy Workshop Series promotes smart financial decision-making for families and students from underserved areas in NYC.' Eligibility: 501(c)(3)s only (or a fiscal sponsor). For-profits are ineligible.",
+          "url": "https://www.nasdaq.com/nasdaq-foundation/grant-program",
+          "source_type": "first-party, read"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "Nasdaq Purpose / Nasdaq Foundation (Economic Opportunity Grant Program, EOI-based). For a themed event, the realistic ask is Purpose-team partnership or hosting, not a grant.",
+        "url": "https://www.nasdaq.com/nasdaq-foundation/grant-program"
+      },
+      "contact": {
+        "name": "Jailan Griffiths",
+        "title": "President of the Nasdaq Foundation and Head of Purpose",
+        "source_url": "https://www.nasdaq.com/about/our-people/jailan-griffiths",
+        "source_type": "first-party, read",
+        "email": "foundation@nasdaq.com",
+        "email_source": "https://www.nasdaq.com/nasdaq-foundation/grant-program (printed: 'For questions about the Economic Opportunity Grant Program, contact us at foundation@nasdaq.com'). Program inbox, not Griffiths' personal address.",
+        "verified": true
+      },
+      "warm_path": [
+        "1st-degree: Daniel Upbin, Vice President, Head of ETD Clearing Strategy & Solutions, Capital Markets Technology",
+        "1st-degree: Hugh Flynn, Technical Program Manager"
+      ],
+      "who_asks": "John (Unity national)",
+      "who_asks_note": "Institution-level, and Draft G0 (morning file) already holds every Nasdaq-side touch until John says whether Unity has a Nasdaq thread.",
+      "fit_score": 4,
+      "fit_rationale": "The event's theme and the obvious anchor, but the foundation's grant rules (501(c)(3), EOI cycle) make it a host/partner ask, not a quick cheque."
+    },
+    {
+      "rank": 5,
+      "company": "Morgan Stanley",
+      "sector": "Bank / S&T / wealth (NYC)",
+      "why_they_sponsor": [
+        {
+          "claim": "The Morgan Stanley Institute for Inclusion's Equity in Education and Career Consortium is 'focused on supporting high school and college students in achieving stronger career and financial outcomes'. In partnership with the Morgan Stanley Foundation it put $5.5MM into College Possible and CUNY ASAP (NYC), part of a $20MM commitment (May 11, 2022).",
+          "url": "https://www.morganstanley.com/press-releases/equity-in-education-and-career-consortium",
+          "source_type": "first-party press release, read (2022)"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "Morgan Stanley Foundation / Institute for Inclusion (Equity in Education and Career Consortium)",
+        "url": "https://www.morganstanley.com/press-releases/equity-in-education-and-career-consortium"
+      },
+      "contact": {
+        "name": "Joan Steinberg",
+        "title": "Global Head of Philanthropy, President, Morgan Stanley Foundation",
+        "source_url": "https://www.morganstanley.com/about-us/giving-back/advisory-board-alliance-childrens-mental-health",
+        "source_type": "first-party, read",
+        "email": null,
+        "verified": true
+      },
+      "warm_path": [
+        "Regent: Henry F. D'Alessandro '85 (Chair, Board of Regents), also a LinkedIn 1st-degree. Advancement/John route only, never cold",
+        "Regent: Jeffrey Pagano (Managing Director, Morgan Stanley)",
+        "SHU alum at firm: Cheryl Glory ('91), Managing Director",
+        "SHU alum at firm: Sandra L. Richards ('97, '99), Managing Director, Morgan Stanley Wealth Management",
+        "SHU alum at firm: Paul E. D'Andrea ('86), Morgan Stanley & Co. LLC",
+        "1st-degree: Brian Keller, Director"
+      ],
+      "who_asks": "John (Unity national)",
+      "who_asks_note": "Two regents at the firm make this an institution-level ask through Advancement (Bellucci) / John. Kenneth does not write to Steinberg or the regents.",
+      "fit_score": 4,
+      "fit_rationale": "College-student career outcomes in NYC is literally the consortium's brief, and SHU's board chair sits at the firm; the route is slow but strong."
+    },
+    {
+      "rank": 6,
+      "company": "Prudential Financial (incl. PGIM)",
+      "sector": "Insurance / asset management (Newark, NJ)",
+      "why_they_sponsor": [
+        {
+          "claim": "Prudential honoured 100 grant recipients at its fourth annual Newark Community Grants reception; quote from 'Jasmyne Beckford, director, inclusive solutions, Prudential Financial' (May 7, 2026).",
+          "url": "https://www.roi-nj.com/2026/05/07/finance/prudential-recognizes-grant-recipients-at-annual-reception/",
+          "source_type": "press article quoting company, read"
+        },
+        {
+          "claim": "Prudential Community Grants Program is administered with the Community Foundation of New Jersey; the Prudential Foundation has committed $2.3M to it since 2022.",
+          "url": "https://cfnj.org/prudential",
+          "source_type": "SNIPPET (page fetched but the program text didn't render)"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "Prudential Inclusive Solutions / The Prudential Foundation (Newark-focused grants)",
+        "url": "https://www.roi-nj.com/2026/05/07/finance/prudential-recognizes-grant-recipients-at-annual-reception/"
+      },
+      "contact": {
+        "name": "Jasmyne Beckford",
+        "title": "Director, Inclusive Solutions, Prudential Financial",
+        "source_url": "https://www.roi-nj.com/2026/05/07/finance/prudential-recognizes-grant-recipients-at-annual-reception/",
+        "source_type": "press article quoting company (ROI-NJ, 2026-05-07), not a prudential.com page",
+        "email": null,
+        "verified": true
+      },
+      "warm_path": [
+        "SHU alum at firm: Rory Cummings, CFA ('05), Managing Director, Portfolio Manager, PGIM Quantitative Solutions",
+        "SHU alum at firm: Scott J. Motta, CFA, FRM, Vice President, Securitized Products, PGIM Fixed Income (double alumnus)",
+        "1st-degree: Jacob Hummel, Investment Analyst (Prudential Financial)"
+      ],
+      "who_asks": "Kenneth (chapter)",
+      "who_asks_note": "The Newark grants are place-based. SHU is in South Orange, not Newark, so the pitch has to be the business line (PGIM early careers), not the Newark grant. PGIM alumni are held by the pirate PGIM one-note lock: don't stack a Unity ask on BU/BW.",
+      "fit_score": 3,
+      "fit_rationale": "20 minutes from campus with deep SHU alumni bench, but its documented giving is Newark-community grants, not NYC markets events."
+    },
+    {
+      "rank": 7,
+      "company": "Goldman Sachs",
+      "sector": "Bank / S&T / asset management (NYC)",
+      "why_they_sponsor": [
+        {
+          "claim": "Goldman Sachs Gives funded a $600,000 college-scholarship and career-readiness program for NYC public high school students (May 23, 2022).",
+          "url": "https://www.goldmansachs.com/community-transformation/goldman-sachs-gives/program-highlights/food-education-fund-career-readiness-program-2022",
+          "source_type": "first-party, read"
+        },
+        {
+          "claim": "No evidence found this run of Goldman sponsoring outside college-student events in NYC/NJ.",
+          "url": null,
+          "source_type": "gap"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "Office of Corporate Engagement (Goldman Sachs Foundation / Goldman Sachs Gives)",
+        "url": "https://www.goldmansachs.com/our-firm/our-people-and-leadership/leadership/management-committee/asahi-pompey"
+      },
+      "contact": {
+        "name": "Asahi Pompey",
+        "title": "Global head of the Office of Corporate Engagement; president of the Goldman Sachs Foundation and president of Goldman Sachs Gives",
+        "source_url": "https://www.goldmansachs.com/our-firm/our-people-and-leadership/leadership/management-committee/asahi-pompey",
+        "source_type": "first-party, read",
+        "email": null,
+        "verified": true,
+        "note": "Management Committee seat. Altitude is far too high for a chapter ask; listed because she owns the vehicle."
+      },
+      "warm_path": [
+        "1st-degree: Gregory Calnon, CFA, Partner, Head of Public Investing",
+        "1st-degree: Alex Finston, Partner",
+        "SHU alum at firm: Gabriela Redhead ('16)",
+        "SHU alum at firm: Lauren Galan (Class of 2020), Global Markets Associate (title as published Oct 2023)",
+        "SHU alum at firm: Aidan Kelly (Class of 2024), Analyst, GSAM XIG (also 1st-degree)"
+      ],
+      "who_asks": "Kenneth (chapter)",
+      "who_asks_note": "The ask is 'who in your division funds student events?' put to a 1st-degree partner. Not a foundation application.",
+      "fit_score": 3,
+      "fit_rationale": "Two 1st-degree partners and three SHU alums, but no public evidence of college-event sponsorship; the foundation targets HS/community."
+    },
+    {
+      "rank": 8,
+      "company": "Citi",
+      "sector": "Bank / S&T (NYC)",
+      "why_they_sponsor": [
+        {
+          "claim": "Citi Foundation 2025 Global Innovation Challenge: $25M to 50 community organisations for low-income youth employability, including financial education; 'more than $300 million over the last decade alone in programs that supported over one million young people'.",
+          "url": "https://www.citigroup.com/global/foundation/news/press-release/2025/citi-foundation-announces-2025-global-innovation-challenge-for-nonprofits-accelerating-youth-employability",
+          "source_type": "first-party press release, read (Feb 4, 2025)"
+        },
+        {
+          "claim": "Pathways to Progress (2014 onward) originally covered youth 16-24 in ten US cities including New York City and Newark.",
+          "url": "https://imprintnews.org/news/citi-foundations-50-million-pathways-to-progress-initiative/6186",
+          "source_type": "SNIPPET"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "Citi Foundation (youth employability)",
+        "url": "https://www.citigroup.com/global/foundation"
+      },
+      "contact": {
+        "name": "Ed Skyler",
+        "title": "Citi Head of Enterprise Services & Public Affairs and Chair of the Citi Foundation",
+        "source_url": "https://www.citigroup.com/global/foundation/news/press-release/2025/citi-foundation-announces-2025-global-innovation-challenge-for-nonprofits-accelerating-youth-employability",
+        "source_type": "first-party press release, read",
+        "email": null,
+        "verified": true,
+        "note": "Chair, too senior for a direct ask. Brandee McHale (Head of Community Investing and Development, President of the Citi Foundation) is SNIPPET-only (conference-board.org bio), not verified on citigroup.com. Release prints media contact julia.drabick@citi.com: a press inbox, NOT a sponsorship route."
+      },
+      "warm_path": [
+        "1st-degree: Jimmy Tsakni, Head of Electronic Sales Trading, Americas",
+        "1st-degree: Gideon Zvulon (Citi)",
+        "1st-degree: Shawn A. Gordon, Director",
+        "SHU alum at firm: Mark Walier ('24), Citigroup Global Markets Inc."
+      ],
+      "who_asks": "Kenneth (chapter)",
+      "who_asks_note": "Business-line routing ask via the 1st-degree S&T head. The foundation runs RFP cycles, not event cheques.",
+      "fit_score": 3,
+      "fit_rationale": "Real youth-employability money and a 1st-degree S&T desk head, but the foundation funds nonprofits through RFPs, so the event money has to come from the business."
+    },
+    {
+      "rank": 9,
+      "company": "JPMorganChase",
+      "sector": "Bank / S&T / IB (NYC + NJ)",
+      "why_they_sponsor": [
+        {
+          "claim": "Dec 7, 2020: Byna Elliott named Head of Advancing Black Pathways, a strategy aimed at 'wealth creation, educational achievement and long-term career success'.",
+          "url": "https://www.jpmorganchase.com/newsroom/press-releases/2020/jpmc-announces-byna-elliott-as-new-head-of-abp",
+          "source_type": "first-party press release, read (2020, dated)"
+        },
+        {
+          "claim": "jpmorganchase.com/abp now serves a page titled 'Diversity, Opportunity and Inclusion' listing an Office of Black Affairs, Office of Hispanic and Latino Affairs, etc. The ABP brand appears to have been restructured.",
+          "url": "https://jpmorganchase.com/abp",
+          "source_type": "first-party, read"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "Diversity, Opportunity and Inclusion (Offices of Black / Hispanic and Latino Affairs) or campus recruiting",
+        "url": "https://jpmorganchase.com/abp"
+      },
+      "contact": {
+        "name": null,
+        "title": null,
+        "source_url": "https://jpmorganchase.com/abp",
+        "source_type": "program page",
+        "email": null,
+        "verified": false,
+        "note": "no named contact verified. Byna Elliott's 2020 title is not confirmed current and should not be used."
+      },
+      "warm_path": [
+        "1st-degree: John Losavio, Executive Director, Equity Trading",
+        "1st-degree: Rose Habwe, Vice President, Prime Brokerage & Securities Financing",
+        "1st-degree: Paulo Marques, Executive Director, Market Director Banking",
+        "SHU alum at firm: Sarah Hart ('26), global finance and business management analyst",
+        "SHU alum at firm: Michael Waldron ('26), corporate analyst (also 1st-degree)"
+      ],
+      "who_asks": "Kenneth (chapter)",
+      "who_asks_note": "Ask Losavio for a routing name. The program structure changed, so don't cite ABP by name.",
+      "fit_score": 3,
+      "fit_rationale": "Deepest 1st-degree bench on the list, but the named vehicle has been restructured and no current owner was verified."
+    },
+    {
+      "rank": 10,
+      "company": "Withum",
+      "sector": "Accounting / advisory (HQ Princeton, NJ)",
+      "why_they_sponsor": [
+        {
+          "claim": "Seton Hall and Withum launched the CPA Pathway Apprenticeship (Aug 21, 2023): an existing SHU-corporate partnership.",
+          "url": "https://www.shu.edu/business/news/seton-hall-university-and-withum-announce-a-pilot-program.html",
+          "source_type": "first-party (shu.edu), read"
+        },
+        {
+          "claim": "Withum 'invests heavily in early career pipeline initiatives'; sponsors AICPA scholarship and leadership-workshop places for students (Jan 12, 2024).",
+          "url": "https://www.withum.com/resources/withum-enhances-commitment-to-diversity-in-early-career-pipeline/",
+          "source_type": "first-party, read"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "Withum Campus Recruiting (NJ and PA)",
+        "url": "https://www.withum.com/careers/college-recruitment"
+      },
+      "contact": {
+        "name": "Mandy Haque",
+        "title": "Senior Campus Recruiter, NJ and PA",
+        "source_url": "https://www.withum.com/careers/college-recruitment",
+        "source_type": "first-party, read",
+        "email": "mhaque@withum.com",
+        "email_source": "printed (mailto) on https://www.withum.com/careers/college-recruitment",
+        "verified": true,
+        "note": "Senior Manager, Campus Recruiting is Debbie Lee-Ho (same page; no email for her was matched)."
+      },
+      "warm_path": [
+        "Regent: Patrick Walsh (Vice Chair, Board of Regents; Managing Partner and CEO, Withum). Advancement/John route only",
+        "1st-degree: Kyle Muir, MBA, Senior Accountant",
+        "1st-degree: Isaiah Miller, Tax Verification Intern"
+      ],
+      "who_asks": "Kenneth (chapter)",
+      "who_asks_note": "Campus-recruiter ask from Kenneth is the right altitude. The regent route only through Advancement, never in the same week.",
+      "fit_score": 3,
+      "fit_rationale": "Warmest institutional tie (existing SHU partner, regent CEO, published NJ recruiter email), but an accounting firm at a markets event is off-theme."
+    },
+    {
+      "rank": 11,
+      "company": "Blue Owl Capital",
+      "sector": "Alternative asset manager / private credit (NYC)",
+      "why_they_sponsor": [
+        {
+          "claim": "Kierstyn Thayer, MD and Head of Citizenship & Belonging, owns 'our grantmaking and charitable sponsorships', BOLT volunteering and ERGs. Her prior career includes Sponsors for Educational Opportunity and The Opportunity Network (student-access nonprofits).",
+          "url": "https://www.blueowl.com/our-team/kierstyn-thayer",
+          "source_type": "first-party, read"
+        },
+        {
+          "claim": "No evidence found this run of Blue Owl sponsoring a college-student event.",
+          "url": null,
+          "source_type": "gap"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "Blue Owl Citizenship & Belonging (grantmaking and charitable sponsorships)",
+        "url": "https://www.blueowl.com/our-team/kierstyn-thayer"
+      },
+      "contact": {
+        "name": "Kierstyn Thayer",
+        "title": "Managing Director; Head of Citizenship & Belonging",
+        "source_url": "https://www.blueowl.com/our-team/kierstyn-thayer",
+        "source_type": "first-party, read",
+        "email": null,
+        "verified": true
+      },
+      "warm_path": [
+        "Regent: Alan Kirshenbaum (Chief Financial Officer, Blue Owl Capital). Advancement/John route only",
+        "1st-degree: Christos Papamichael, Analyst"
+      ],
+      "who_asks": "John (Unity national)",
+      "who_asks_note": "With a regent as CFO, a Kenneth cold note to Thayer would cut across the Advancement route. Sequence: Bellucci/John first.",
+      "fit_score": 3,
+      "fit_rationale": "A named owner of 'charitable sponsorships' with a student-access background, plus a regent as CFO; there is no student-event track record yet."
+    },
+    {
+      "rank": 12,
+      "company": "Valley Bank (Valley National Bank)",
+      "sector": "Regional bank (NJ)",
+      "why_they_sponsor": [
+        {
+          "claim": "Jan 7, 2026: Valley donated more than $106,000 to eight educational institutions in NJ and FL, including the Foundation at NJIT (Newark) and Ramapo College Foundation, for 'student enrichment programs, scholarships'. Quote from Bernadette Mueller.",
+          "url": "https://www.roi-nj.com/2026/01/08/education/valley-bank-bolsters-communities-with-106k-investment-in-education/",
+          "source_type": "press article quoting company, read"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "Valley Bank Corporate Social Responsibility",
+        "url": "https://www.roi-nj.com/2026/01/08/education/valley-bank-bolsters-communities-with-106k-investment-in-education/"
+      },
+      "contact": {
+        "name": "Bernadette Mueller",
+        "title": "Executive vice president and head of corporate social responsibility, Valley Bank",
+        "source_url": "https://www.roi-nj.com/2026/01/08/education/valley-bank-bolsters-communities-with-106k-investment-in-education/",
+        "source_type": "press article quoting company (ROI-NJ, 2026-01-08)",
+        "email": null,
+        "verified": true
+      },
+      "warm_path": [
+        "1st-degree: Michael Davis III, Personal Banker Trainee (Valley Bank)"
+      ],
+      "who_asks": "Kenneth (chapter)",
+      "who_asks_note": "Valley gives to NJ college foundations, so this is a Seton Hall-level ask. Route it through Advancement (cheque to SHU), not a chapter cold note.",
+      "fit_score": 3,
+      "fit_rationale": "NJ bank that demonstrably writes cheques to NJ college foundations; modest size, not a markets brand."
+    },
+    {
+      "rank": 13,
+      "company": "PepsiCo",
+      "sector": "Consumer (HQ Purchase, NY)",
+      "why_they_sponsor": [
+        {
+          "claim": "Unity national has worked with PepsiCo (per Unity's 2025 Summit deck, as relayed in this brief). Not independently verified this run.",
+          "url": null,
+          "source_type": "caller-supplied"
+        },
+        {
+          "claim": "C.D. Glin appointed President of the PepsiCo Foundation (Nov 2, 2022). Page returned 403; not confirmed current.",
+          "url": "https://www.pepsico.com/newsroom/press-releases/2022/pepsico-appoints-cd-glin-as-president-of-the-pepsico-foundation",
+          "source_type": "SNIPPET (403)"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "PepsiCo Foundation / brand partnerships (whichever Unity used before)",
+        "url": "https://www.pepsico.com/our-impact/esg-topics-a-z/philanthropy"
+      },
+      "contact": {
+        "name": null,
+        "title": null,
+        "source_url": null,
+        "source_type": null,
+        "email": null,
+        "verified": false,
+        "note": "no named contact verified. John holds the existing relationship; use his contact."
+      },
+      "warm_path": [
+        "Unity national relationship"
+      ],
+      "who_asks": "John (Unity national)",
+      "fit_score": 3,
+      "fit_rationale": "A Unity precedent makes the ask cheap for John; a consumer brand is off-theme for a markets day."
+    },
+    {
+      "rank": 14,
+      "company": "Walmart",
+      "sector": "Retail (national)",
+      "why_they_sponsor": [
+        {
+          "claim": "Unity national has worked with Walmart (per Unity's 2025 Summit deck, as relayed in this brief). Not independently verified this run.",
+          "url": null,
+          "source_type": "caller-supplied"
+        },
+        {
+          "claim": "Julie Gehrki named president of the Walmart Foundation and SVP of philanthropy (Sept 13, 2024); she oversees Walmart.org. Corporate leadership page carries the same title.",
+          "url": "https://corporate.walmart.com/about/leadership/julie-gehrki",
+          "source_type": "first-party, read"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "Walmart.org / Walmart Foundation, or whichever Walmart team Unity used before",
+        "url": "https://www.walmart.org/news/2024/julie-gehrki-named-president-of-walmart-foundation"
+      },
+      "contact": {
+        "name": "Julie Gehrki",
+        "title": "President, Walmart Foundation and Senior Vice President, Philanthropy, Walmart Inc.",
+        "source_url": "https://corporate.walmart.com/about/leadership/julie-gehrki",
+        "source_type": "first-party, read",
+        "email": null,
+        "verified": true,
+        "note": "Owns the vehicle but is not the route. John's existing Walmart contact is."
+      },
+      "warm_path": [
+        "Unity national relationship"
+      ],
+      "who_asks": "John (Unity national)",
+      "fit_score": 2,
+      "fit_rationale": "Precedent only; no NYC markets or college angle, and the Arkansas foundation is far from this room."
+    },
+    {
+      "rank": 15,
+      "company": "American Express",
+      "sector": "Payments / financial services (NYC)",
+      "why_they_sponsor": [
+        {
+          "claim": "American Express Leadership Academy (NYC, Nov 2025) for nonprofit leaders; quote from 'Madge Thomas, President of the American Express Foundation'. That is nonprofit-leader development, not students.",
+          "url": "https://commonpurpose.org/resources/blog/amex-academy-new-york-2025",
+          "source_type": "programme partner page (Common Purpose), read"
+        },
+        {
+          "claim": "No evidence found this run of AmEx sponsoring college-student events.",
+          "url": null,
+          "source_type": "gap"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "American Express Foundation",
+        "url": "https://commonpurpose.org/resources/blog/amex-academy-new-york-2025"
+      },
+      "contact": {
+        "name": "Madge Thomas",
+        "title": "President of the American Express Foundation",
+        "source_url": "https://commonpurpose.org/resources/blog/amex-academy-new-york-2025",
+        "source_type": "programme partner page, not americanexpress.com (that page is JS-rendered)",
+        "email": null,
+        "verified": true
+      },
+      "warm_path": [
+        "1st-degree: Alexander Cohn, Director, Digital Product Management (Enterprise Platforms)",
+        "1st-degree: Brennen Christian-Burgess, Financial Analyst"
+      ],
+      "who_asks": "Kenneth (chapter)",
+      "fit_score": 2,
+      "fit_rationale": "Warm 1st-degree path, but the foundation's documented focus is nonprofit leaders, not students. Cohn is better as a table guest than as a sponsor route."
+    },
+    {
+      "rank": 16,
+      "company": "Provident Bank (The Provident Bank Foundation)",
+      "sector": "Regional bank (NJ; Iselin / Woodbridge)",
+      "why_they_sponsor": [
+        {
+          "claim": "2025 Empowerment Grants: 41 multi-year grants, $515,000 annually, $5,000-$20,000 each, to nonprofits in NJ/NY/PA; priority areas 'education, human services, and workforce development'.",
+          "url": "https://www.roi-nj.com/2025/08/08/lifestyle/the-provident-bank-foundation-announces-2025-empowerment-grant-recipients/",
+          "source_type": "press article quoting foundation, read"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "The Provident Bank Foundation (Empowerment Grants)",
+        "url": "https://www.provident.bank/press-releases/the-provident-bank-foundation-announces-2025-empowerment-grant-recipients"
+      },
+      "contact": {
+        "name": "Samantha Plotino",
+        "title": "Vice president and executive director of The Provident Bank Foundation",
+        "source_url": "https://www.roi-nj.com/2025/08/08/lifestyle/the-provident-bank-foundation-announces-2025-empowerment-grant-recipients/",
+        "source_type": "press article quoting foundation (ROI-NJ, 2025-08-08); provident.bank page 403",
+        "email": null,
+        "verified": true
+      },
+      "warm_path": [
+        "none"
+      ],
+      "who_asks": "Kenneth (chapter)",
+      "who_asks_note": "A grant cycle, not an event cheque. Only via Seton Hall as the 501(c)(3), in the next cycle.",
+      "fit_score": 2,
+      "fit_rationale": "NJ education money exists, but it's a grant cycle for nonprofits with small tickets, and there's no warm path."
+    },
+    {
+      "rank": 17,
+      "company": "SIFMA Foundation",
+      "sector": "Industry nonprofit (youth financial education, NYC)",
+      "why_they_sponsor": [
+        {
+          "claim": "'The nation's leader in youth financial education': Stock Market Game, InvestWrite, Capitol Hill Challenge; grades 4-12. A program operator that raises money, not a funder.",
+          "url": "https://www.sifma.org/about/sifma-foundation/",
+          "source_type": "first-party, read"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "None as a funder. Possible content/co-brand partner only.",
+        "url": "https://www.sifma.org/about/sifma-foundation/"
+      },
+      "contact": {
+        "name": "Melanie Mortimer",
+        "title": "President, SIFMA Foundation",
+        "source_url": "https://www.sifma.org/people/melanie-mortimer/",
+        "source_type": "first-party, read",
+        "email": null,
+        "verified": true
+      },
+      "warm_path": [
+        "none"
+      ],
+      "who_asks": "Kenneth (chapter)",
+      "fit_score": 1,
+      "fit_rationale": "On-theme, but it receives sponsorship rather than giving it, and it serves K-12."
+    },
+    {
+      "rank": 18,
+      "company": "Virtu Financial",
+      "sector": "Market maker (NYC)",
+      "why_they_sponsor": [
+        {
+          "claim": "Virtu runs an annual Women's Winternship, a one-week program introducing college students to financial services (sixth annual).",
+          "url": "https://www.tipranks.com/news/press-releases/virtu-financial-launches-sixth-annual-womens-winternship-program",
+          "source_type": "SNIPPET (403)"
+        },
+        {
+          "claim": "No evidence of Virtu sponsoring external student events. Founder Vincent Viola's family foundation gives to education, but it is not a Virtu corporate vehicle.",
+          "url": "https://www.insidephilanthropy.com/wall-street-donors/tag/NHL",
+          "source_type": "SNIPPET"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "Campus recruiting (Women's Winternship team). No sponsorship program found.",
+        "url": "https://www.virtu.com/careers/"
+      },
+      "contact": {
+        "name": null,
+        "title": null,
+        "source_url": "https://www.virtu.com/careers/",
+        "source_type": "careers page",
+        "email": null,
+        "verified": false,
+        "note": "no named contact verified"
+      },
+      "warm_path": [
+        "none"
+      ],
+      "who_asks": "Kenneth (chapter)",
+      "fit_score": 1,
+      "fit_rationale": "On-theme market maker with no sponsorship evidence and no warm path."
+    },
+    {
+      "rank": 19,
+      "company": "Jane Street",
+      "sector": "Proprietary trading (NYC)",
+      "why_they_sponsor": [
+        {
+          "claim": "Programs and events page lists AMP, 'a five-week summer program for same-year high school graduates who have experienced barriers to access'. Recruiting programs, no external-event sponsorship found.",
+          "url": "https://www.janestreet.com/join-jane-street/programs-and-events/",
+          "source_type": "first-party, read"
+        }
+      ],
+      "sponsor_vehicle": {
+        "name": "None found (recruiting programs only)",
+        "url": "https://www.janestreet.com/join-jane-street/programs-and-events/"
+      },
+      "contact": {
+        "name": null,
+        "title": null,
+        "source_url": "https://www.janestreet.com/join-jane-street/programs-and-events/",
+        "source_type": "program page",
+        "email": null,
+        "verified": false,
+        "note": "no named contact verified"
+      },
+      "warm_path": [
+        "1st-degree: Jacob Dion, Enterprise Products",
+        "1st-degree: Colin Keany, Staff UX Designer"
+      ],
+      "who_asks": "Kenneth (chapter)",
+      "fit_score": 1,
+      "fit_rationale": "Prestige name, but Jane Street runs its own programs and shows no sign of sponsoring other people's events."
+    }
+  ],
+  "excluded": [
+    {
+      "company": "Intercontinental Exchange / NYSE",
+      "reason": "Competing exchange to a Nasdaq-themed event. Excluded by instruction and by the morning file's house rule."
+    }
+  ]
+}

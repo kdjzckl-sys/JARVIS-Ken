@@ -1,0 +1,448 @@
+{
+ "Garda": {
+  "crd": "282439",
+  "name": "GARDA CAPITAL PARTNERS",
+  "scope": "ACTIVE",
+  "sec": "801-107078",
+  "city": "WAYZATA",
+  "state": "MN",
+  "country": "United States",
+  "employees_5A": "224",
+  "advisory_5B1": "70",
+  "filing_type": "Annual Amendment - All Sections",
+  "filing_stamp": "3/27/2026 6:45:08 AM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/282439/PDF/282439.pdf"
+ },
+ "Graham": {
+  "crd": "160925",
+  "name": "GRAHAM CAPITAL MANAGEMENT, L.P.",
+  "scope": "ACTIVE",
+  "sec": "801-73422",
+  "city": "ROWAYTON",
+  "state": "CT",
+  "country": "United States",
+  "employees_5A": "209",
+  "advisory_5B1": "98",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "7/7/2026 9:17:47 AM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/160925/PDF/160925.pdf"
+ },
+ "Tudor": {
+  "crd": "159792",
+  "name": "TUDOR INVESTMENT CORPORATION",
+  "scope": "ACTIVE",
+  "sec": "801-73474",
+  "city": "STAMFORD",
+  "state": "CT",
+  "country": "United States",
+  "employees_5A": "483",
+  "advisory_5B1": "275",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "10/2/2026 11:53:24 AM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/159792/PDF/159792.pdf"
+ },
+ "Hudson Bay": {
+  "crd": "155910",
+  "name": "HUDSON BAY CAPITAL MANAGEMENT LP",
+  "scope": "ACTIVE",
+  "sec": "801-73536",
+  "city": "STAMFORD",
+  "state": "CT",
+  "country": "United States",
+  "employees_5A": "418",
+  "advisory_5B1": "153",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "8/31/2026 5:05:38 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/155910/PDF/155910.pdf"
+ },
+ "Caxton": {
+  "crd": "333153",
+  "name": "CAXTON ASSOCIATES LLP",
+  "scope": "ACTIVE",
+  "sec": "801-136549",
+  "city": "LONDON",
+  "state": null,
+  "country": "United Kingdom",
+  "employees_5A": "130",
+  "advisory_5B1": "55",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "9/18/2026 12:26:04 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/333153/PDF/333153.pdf"
+ },
+ "Alphadyne": {
+  "crd": "154176",
+  "name": "ALPHADYNE ASSET MANAGEMENT LP",
+  "scope": "ACTIVE",
+  "sec": "801-71674",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "121",
+  "advisory_5B1": "35",
+  "filing_type": "Annual Amendment - All Sections",
+  "filing_stamp": "3/31/2026 6:21:54 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/154176/PDF/154176.pdf"
+ },
+ "Silver Point": {
+  "crd": "157738",
+  "name": "SILVER POINT CAPITAL, L.P.",
+  "scope": "ACTIVE",
+  "sec": "801-73840",
+  "city": "GREENWICH",
+  "state": "CT",
+  "country": "United States",
+  "employees_5A": "357",
+  "advisory_5B1": "117",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "9/16/2026 11:41:29 AM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/157738/PDF/157738.pdf"
+ },
+ "Diameter": {
+  "crd": "289307",
+  "name": "DIAMETER CAPITAL PARTNERS LP",
+  "scope": "ACTIVE",
+  "sec": "801-111022",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "130",
+  "advisory_5B1": "67",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "8/27/2026 4:52:01 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/289307/PDF/289307.pdf"
+ },
+ "Element": {
+  "crd": "160309",
+  "name": "ELEMENT CAPITAL MANAGEMENT LLC",
+  "scope": "ACTIVE",
+  "sec": "801-73544",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "64",
+  "advisory_5B1": "30",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "10/1/2026 5:24:30 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/160309/PDF/160309.pdf"
+ },
+ "Kepos": {
+  "crd": "156361",
+  "name": "KEPOS CAPITAL LP",
+  "scope": "ACTIVE",
+  "sec": "801-72308",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "40",
+  "advisory_5B1": "20",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "5/20/2026 12:20:11 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/156361/PDF/156361.pdf"
+ },
+ "SECOR": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "155235",
+    "name": "SECOR INVESTMENT ADVISORS, LP",
+    "scope": "INACTIVE",
+    "sec": "801-71897",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   }
+  ]
+ },
+ "Eisler": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "315314",
+    "name": "EISLER CAPITAL (US) LLC",
+    "scope": "INACTIVE",
+    "sec": "801-126268",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   },
+   {
+    "crd": "282988",
+    "name": "EISLER CAPITAL (UK) LTD.",
+    "scope": "INACTIVE",
+    "sec": "802-110716",
+    "city": "LONDON",
+    "state": null,
+    "country": "United Kingdom"
+   },
+   {
+    "crd": "327295",
+    "name": "EISLER CAPITAL (MT) LTD",
+    "scope": "INACTIVE",
+    "sec": "802-128938",
+    "city": "VALLETTA",
+    "state": null,
+    "country": "Malta"
+   },
+   {
+    "crd": "333240",
+    "name": "EISLER CAPITAL  (DIFC)  LTD",
+    "scope": "INACTIVE",
+    "sec": "802-131330",
+    "city": "DIFC",
+    "state": null,
+    "country": "United Arab Emirates"
+   },
+   {
+    "crd": "328685",
+    "name": "EISLER CAPITAL (JERSEY) LTD",
+    "scope": "INACTIVE",
+    "sec": "802-129183",
+    "city": "ST HELIER",
+    "state": null,
+    "country": "Jersey"
+   }
+  ]
+ },
+ "Pharo": {
+  "crd": "141216",
+  "name": "PHARO MANAGEMENT, INC.",
+  "scope": "ACTIVE",
+  "sec": "801-73145",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "48",
+  "advisory_5B1": "14",
+  "filing_type": "Annual Amendment - All Sections",
+  "filing_stamp": "3/31/2026 10:10:23 AM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/141216/PDF/141216.pdf"
+ },
+ "Crabel": {
+  "crd": "167332",
+  "name": "CRABEL CAPITAL MANAGEMENT, LLC",
+  "scope": "ACTIVE",
+  "sec": "801-110141",
+  "city": "LOS ANGELES",
+  "state": "CA",
+  "country": "United States",
+  "employees_5A": "60",
+  "advisory_5B1": "27",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "7/16/2026 4:06:32 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/167332/PDF/167332.pdf"
+ },
+ "Engineers Gate": {
+  "crd": "172249",
+  "name": "ENGINEERS GATE MANAGER LP",
+  "scope": "ACTIVE",
+  "sec": "801-80255",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "296",
+  "advisory_5B1": "168",
+  "filing_type": "Annual Amendment - All Sections",
+  "filing_stamp": "3/31/2026 8:47:19 AM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/172249/PDF/172249.pdf"
+ },
+ "PDT": {
+  "crd": "163776",
+  "name": "PDT PARTNERS, LLC",
+  "scope": "ACTIVE",
+  "sec": "801-76707",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "285",
+  "advisory_5B1": "96",
+  "filing_type": "Annual Amendment - All Sections",
+  "filing_stamp": "3/31/2026 1:45:31 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/163776/PDF/163776.pdf"
+ },
+ "Quantbot": {
+  "crd": "170824",
+  "name": "QUANTBOT TECHNOLOGIES, LP",
+  "scope": "ACTIVE",
+  "sec": "801-79394",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "87",
+  "advisory_5B1": "47",
+  "filing_type": "Annual Amendment - All Sections",
+  "filing_stamp": "3/20/2026 2:54:08 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/170824/PDF/170824.pdf"
+ },
+ "Voleon": {
+  "crd": "147443",
+  "name": "VOLEON CAPITAL MANAGEMENT LP",
+  "scope": "ACTIVE",
+  "sec": "801-78633",
+  "city": "BERKELEY",
+  "state": "CA",
+  "country": "United States",
+  "employees_5A": "158",
+  "advisory_5B1": "28",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "7/10/2026 2:21:27 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/147443/PDF/147443.pdf"
+ },
+ "Numerai": {
+  "crd": "282851",
+  "name": "NUMERAI",
+  "scope": "ACTIVE",
+  "sec": "801-123025",
+  "city": "SAN FRANCISCO",
+  "state": "CA",
+  "country": "United States",
+  "employees_5A": "12",
+  "advisory_5B1": "9",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "9/22/2026 4:44:53 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/282851/PDF/282851.pdf"
+ },
+ "Rebellion": {
+  "crd": "167661",
+  "name": "REBELLION RESEARCH",
+  "scope": "ACTIVE",
+  "sec": null,
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "4",
+  "advisory_5B1": "2",
+  "filing_type": "Annual Amendment - All Sections",
+  "filing_stamp": "3/26/2026 10:16:28 AM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/167661/PDF/167661.pdf"
+ },
+ "Qraft": {
+  "error": "no active match",
+  "candidates": []
+ },
+ "Seven Eight": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "170624",
+    "name": "SEVEN EIGHT CAPITAL, LP",
+    "scope": "INACTIVE",
+    "sec": "801-79480",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   },
+   {
+    "crd": "309390",
+    "name": "EIGHTY-SEVEN CAPITAL MANAGEMENT, LLC",
+    "scope": "ACTIVE",
+    "sec": "802-119063",
+    "city": "MENLO PARK",
+    "state": "CA",
+    "country": "United States"
+   },
+   {
+    "crd": "119126",
+    "name": "SPRING MOUNTAIN CAPITAL, LP",
+    "scope": "ACTIVE",
+    "sec": "801-61805",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   }
+  ]
+ },
+ "Teza": {
+  "crd": "173124",
+  "name": "TEZA CAPITAL MANAGEMENT LLC",
+  "scope": "ACTIVE",
+  "sec": "801-80584",
+  "city": "CHICAGO",
+  "state": "IL",
+  "country": "United States",
+  "employees_5A": "90",
+  "advisory_5B1": "40",
+  "filing_type": "Annual Amendment - All Sections",
+  "filing_stamp": "3/31/2026 9:56:33 AM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/173124/PDF/173124.pdf"
+ },
+ "Hartree": {
+  "error": "no active match",
+  "candidates": []
+ },
+ "Castleton": {
+  "error": "no active match",
+  "candidates": []
+ },
+ "Brean": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "281712",
+    "name": "BREAN ASSET MANAGEMENT, LLC",
+    "scope": "INACTIVE",
+    "sec": "801-117198",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   },
+   {
+    "crd": "342153",
+    "name": "BREAN ASSET MANAGEMENT, LLC",
+    "scope": "INACTIVE",
+    "sec": "801-136415",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   }
+  ]
+ },
+ "Rokos": {
+  "crd": "281215",
+  "name": "ROKOS CAPITAL MANAGEMENT LLP",
+  "scope": "ACTIVE",
+  "sec": "801-126230",
+  "city": "LONDON",
+  "state": null,
+  "country": "United Kingdom",
+  "employees_5A": "310",
+  "advisory_5B1": "68",
+  "filing_type": "Annual Amendment - All Sections",
+  "filing_stamp": "6/29/2026 11:08:57 AM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/281215/PDF/281215.pdf"
+ },
+ "LMR": {
+  "crd": "316468",
+  "name": "LMR PARTNERS AG",
+  "scope": "ACTIVE",
+  "sec": "802-122389",
+  "city": "ZURICH",
+  "state": null,
+  "country": "Switzerland",
+  "employees_5A": null,
+  "advisory_5B1": null,
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "5/28/2026 11:11:18 AM",
+  "era_no_item5": true,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/316468/PDF/316468.pdf"
+ }
+}

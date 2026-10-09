@@ -1,0 +1,406 @@
+{
+ "platform": "youtube",
+ "handle": "linear",
+ "tab": "videos",
+ "max_dur": 180,
+ "cohort": "launch_film",
+ "why": "Linear launch/update films: the benchmark for slow, readable UI motion and type-led edits (16:9).",
+ "collected": "2026-10-07",
+ "listed_n": 35,
+ "median_views_listed": 5500,
+ "listing": [
+  {
+   "id": "eQirSQ6Vpkw",
+   "views": 7500,
+   "duration": 29.0,
+   "pos": 0
+  },
+  {
+   "id": "bRCaSP9x614",
+   "views": 12000,
+   "duration": 237.0,
+   "pos": 1
+  },
+  {
+   "id": "G2GCo77h5is",
+   "views": 3300,
+   "duration": 18.0,
+   "pos": 2
+  },
+  {
+   "id": "bvwE9XpNXOI",
+   "views": 8200,
+   "duration": 361.0,
+   "pos": 3
+  },
+  {
+   "id": "QGeI2cI-S-g",
+   "views": 3000,
+   "duration": 21.0,
+   "pos": 4
+  },
+  {
+   "id": "-DWr7t7dGUQ",
+   "views": 3100,
+   "duration": 309.0,
+   "pos": 5
+  },
+  {
+   "id": "_gBF27M7NHI",
+   "views": 6900,
+   "duration": 41.0,
+   "pos": 6
+  },
+  {
+   "id": "QfRULgmspxs",
+   "views": 6400,
+   "duration": 55.0,
+   "pos": 7
+  },
+  {
+   "id": "o_FRV_H_NVE",
+   "views": 4400,
+   "duration": 67.0,
+   "pos": 8
+  },
+  {
+   "id": "rZk0QrxPpw8",
+   "views": 15000,
+   "duration": 429.0,
+   "pos": 9
+  },
+  {
+   "id": "YBxVdWNZtPA",
+   "views": 7700,
+   "duration": 158.0,
+   "pos": 10
+  },
+  {
+   "id": "7gZBxBTapDQ",
+   "views": 8400,
+   "duration": 52.0,
+   "pos": 11
+  },
+  {
+   "id": "RcltvZFEJZA",
+   "views": 5100,
+   "duration": 436.0,
+   "pos": 12
+  },
+  {
+   "id": "EJAC7AxQ3S4",
+   "views": 5200,
+   "duration": 121.0,
+   "pos": 13
+  },
+  {
+   "id": "eKDf7I0TYpg",
+   "views": 6000,
+   "duration": 34.0,
+   "pos": 14
+  },
+  {
+   "id": "DhqEDFzI-OM",
+   "views": 3300,
+   "duration": 4132.0,
+   "pos": 15
+  },
+  {
+   "id": "6dIwFoQ0eVg",
+   "views": 9000,
+   "duration": 30.0,
+   "pos": 16
+  },
+  {
+   "id": "dailmhIBBUI",
+   "views": 3000,
+   "duration": 19.0,
+   "pos": 17
+  },
+  {
+   "id": "SMW5bWS11AI",
+   "views": 2700,
+   "duration": 337.0,
+   "pos": 18
+  },
+  {
+   "id": "4DJcjsMTZmQ",
+   "views": 4500,
+   "duration": 431.0,
+   "pos": 19
+  },
+  {
+   "id": "mRql2VJ99gM",
+   "views": 24000,
+   "duration": 55.0,
+   "pos": 20
+  },
+  {
+   "id": "DF1vSmPYqzs",
+   "views": 10000,
+   "duration": 148.0,
+   "pos": 21
+  },
+  {
+   "id": "Iy1xMaIwvQE",
+   "views": 6800,
+   "duration": 98.0,
+   "pos": 22
+  },
+  {
+   "id": "Cz52m0vRggk",
+   "views": 5200,
+   "duration": 24.0,
+   "pos": 23
+  },
+  {
+   "id": "fEQzoafJM0g",
+   "views": 14000,
+   "duration": 262.0,
+   "pos": 24
+  },
+  {
+   "id": "IfjM4Gy1OLA",
+   "views": 31000,
+   "duration": 323.0,
+   "pos": 25
+  },
+  {
+   "id": "MPtdnUGfCgg",
+   "views": 1700,
+   "duration": 498.0,
+   "pos": 26
+  },
+  {
+   "id": "4r8YmQ6lfLo",
+   "views": 4800,
+   "duration": 26.0,
+   "pos": 27
+  },
+  {
+   "id": "B3uHgSV6ocA",
+   "views": 6100,
+   "duration": 124.0,
+   "pos": 28
+  },
+  {
+   "id": "JlhQD6GHT3g",
+   "views": 4500,
+   "duration": 28.0,
+   "pos": 29
+  },
+  {
+   "id": "WLlAqA0_vLs",
+   "views": 5500,
+   "duration": 366.0,
+   "pos": 30
+  },
+  {
+   "id": "JrCuxt58zQ4",
+   "views": 3600,
+   "duration": 35.0,
+   "pos": 31
+  },
+  {
+   "id": "n30quJeLoYg",
+   "views": 5200,
+   "duration": 16.0,
+   "pos": 32
+  },
+  {
+   "id": "9IsOcWesym8",
+   "views": 5000,
+   "duration": 16.0,
+   "pos": 33
+  },
+  {
+   "id": "-HQ1FYiWO9M",
+   "views": 8200,
+   "duration": 225.0,
+   "pos": 34
+  }
+ ],
+ "videos": [
+  {
+   "id": "mRql2VJ99gM",
+   "title": "Introducing Linear Agent",
+   "description": "As execution accelerates, the bottleneck in product development shifts toward judgment: deciding exactly what to build and where your team's time, attention, and tokens are best spent.\n\nYour workspace already contains much of the context needed to drive good product decisions, but getting to it means reading through threads, combing the backlog, reviewing customer requests, and piecing together what's relevant.\n\nLinear Agent brings all of that context within reach.\n\nBuilt directly into Linear, it understands your roadmap, issues, and code, and can synthesize context, make recommendations, and take action.\n\nLearn more: http://linear.app/changelog/2026-03-24-introducing-linear-agent",
+   "upload_date": "20260324",
+   "timestamp": 1774374568,
+   "duration": 55,
+   "view_count": 24612,
+   "like_count": 371,
+   "comment_count": 15,
+   "repost_count": null,
+   "channel_follower_count": 15200,
+   "uploader": "Linear",
+   "track": null,
+   "artist": null,
+   "width": 3840,
+   "height": 1920,
+   "webpage_url": "https://www.youtube.com/watch?v=mRql2VJ99gM",
+   "language": null,
+   "url": "https://www.youtube.com/watch?v=mRql2VJ99gM",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 2
+  },
+  {
+   "id": "DF1vSmPYqzs",
+   "title": "Project scoping with Linear Agent",
+   "description": "Use Linear to turn existing context from your workspace into a fully scoped project in just a few minutes.\n\n0:00 Find and prioritize relevant context\n0:52 Generate a project and draft a PRD, timeline, and milestones\n1:49 Delegate issues\n2:00 Save process as a Skill",
+   "upload_date": "20260324",
+   "timestamp": 1774374565,
+   "duration": 148,
+   "view_count": 10702,
+   "like_count": 152,
+   "comment_count": 7,
+   "repost_count": null,
+   "channel_follower_count": 15200,
+   "uploader": "Linear",
+   "track": null,
+   "artist": null,
+   "width": 3840,
+   "height": 2160,
+   "webpage_url": "https://www.youtube.com/watch?v=DF1vSmPYqzs",
+   "language": "en-US",
+   "url": "https://www.youtube.com/watch?v=DF1vSmPYqzs",
+   "sub_tracks": {
+    "en-US": "https://www.youtube.com/api/timedtext?v=DF1vSmPYqzs&ei=Cs_GatTGOui1kucPlJi40AI&caps=asr&opi=112496729&xoaf=5&xowf=1&xospf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=1791439227&sparams=ip%2Cipbits%2Cexpire%2Cv%2Cei%2Ccaps%2Copi%2Cxoaf&signature=5E117DD7C53CBB905057DDB0DCE66F67081D154F.492B3CE97D8D375531EE5126022FC3B7CF9C4FF2&key=yt8&lang=en-US&fmt=vtt"
+   },
+   "sampled_on": "2026-10-07",
+   "listed_rank": 6
+  },
+  {
+   "id": "6dIwFoQ0eVg",
+   "title": "Introducing Linear Releases",
+   "description": "Plan and track your software releases directly from Linear.\n\nLinear Releases integrates with your CI/CD tools to precisely track the deployment environment, version, and status of every issue, giving team members and agents your full deployment context.\n\nLearn more: http://linear.app/changelog/2026-04-30-releases",
+   "upload_date": "20260430",
+   "timestamp": 1777569028,
+   "duration": 30,
+   "view_count": 9065,
+   "like_count": 143,
+   "comment_count": 4,
+   "repost_count": null,
+   "channel_follower_count": 15200,
+   "uploader": "Linear",
+   "track": null,
+   "artist": null,
+   "width": 3840,
+   "height": 1920,
+   "webpage_url": "https://www.youtube.com/watch?v=6dIwFoQ0eVg",
+   "language": null,
+   "url": "https://www.youtube.com/watch?v=6dIwFoQ0eVg",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 7
+  },
+  {
+   "id": "EJAC7AxQ3S4",
+   "title": "Linear Releases",
+   "description": "Plan and track your software releases directly from Linear.\n\nLinear Releases integrates with your CI/CD tools to precisely track the deployment environment, version, and status of every issue, giving team members and agents your full deployment context.\n\n00:00 Releases Overview\n00:30 Pipelines \n00:40 Scheduled vs continuous pipelines\n01:00 Pipeline setup\n01:23 CI/CD Issue Tracking\n01:47 Deployment",
+   "upload_date": "20260520",
+   "timestamp": 1779299235,
+   "duration": 121,
+   "view_count": 5254,
+   "like_count": 50,
+   "comment_count": 1,
+   "repost_count": null,
+   "channel_follower_count": 15200,
+   "uploader": "Linear",
+   "track": null,
+   "artist": null,
+   "width": 3840,
+   "height": 2160,
+   "webpage_url": "https://www.youtube.com/watch?v=EJAC7AxQ3S4",
+   "language": "en-US",
+   "url": "https://www.youtube.com/watch?v=EJAC7AxQ3S4",
+   "sub_tracks": {
+    "en-US": "https://www.youtube.com/api/timedtext?v=EJAC7AxQ3S4&ei=Is_GauuZJfy1kucPz7Pv8QI&caps=asr&opi=112496729&xoaf=5&xowf=1&xospf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=1791439250&sparams=ip%2Cipbits%2Cexpire%2Cv%2Cei%2Ccaps%2Copi%2Cxoaf&signature=38AF22224DA305D6FCE9264821DA73875FAF699C.295217CF7C6CF2AE09CADEE5E9A095C4D8384C28&key=yt8&lang=en-US&fmt=vtt"
+   },
+   "sampled_on": "2026-10-07",
+   "listed_rank": 19
+  },
+  {
+   "id": "QGeI2cI-S-g",
+   "title": "Coding Sessions on mobile",
+   "description": "Your coding session doesn’t have to stop when you leave your desk. Use the Linear iOS or Android apps to review code changes, comment on specific lines, and iterate with Linear Agent.\n\nLearn more at https://linear.app/docs/coding-sessions",
+   "upload_date": "20260730",
+   "timestamp": 1785425860,
+   "duration": 21,
+   "view_count": 3018,
+   "like_count": 47,
+   "comment_count": 2,
+   "repost_count": null,
+   "channel_follower_count": 15200,
+   "uploader": "Linear",
+   "track": null,
+   "artist": null,
+   "width": 3840,
+   "height": 2160,
+   "webpage_url": "https://www.youtube.com/watch?v=QGeI2cI-S-g",
+   "language": null,
+   "url": "https://www.youtube.com/watch?v=QGeI2cI-S-g",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 32
+  },
+  {
+   "id": "dailmhIBBUI",
+   "title": "Linear for Microsoft Teams",
+   "description": "Linear is now available for Microsoft Teams.\n\nMention @Linear in any Microsoft Teams channel to turn your conversations into actionable work. \n\nYou can ask Linear to make changes directly in Linear, or pull information from Linear into Teams. Try it by sending a message like:\n\n@Linear file a bug for this and assign it to me\n@Linear  what's the latest progress on our billing API project?\n@Linear create issues for each feature request mentioned in this video\n\nLearn more:\nhttp://linear.app/changelog/2026-04-16-linear-for-microsoft-teams",
+   "upload_date": "20260416",
+   "timestamp": 1776357267,
+   "duration": 18,
+   "view_count": 3027,
+   "like_count": 24,
+   "comment_count": 1,
+   "repost_count": null,
+   "channel_follower_count": 15200,
+   "uploader": "Linear",
+   "track": null,
+   "artist": null,
+   "width": 1920,
+   "height": 1080,
+   "webpage_url": "https://www.youtube.com/watch?v=dailmhIBBUI",
+   "language": null,
+   "url": "https://www.youtube.com/watch?v=dailmhIBBUI",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 33
+  },
+  {
+   "id": "7gZBxBTapDQ",
+   "title": "Introducing Linear Diffs",
+   "description": "Linear Diffs make reviewing code a fast and fluid experience native to Linear.\n\nReview diffs from any issue with a PR, iterate on further changes with agents, and ship code from Linear. All reviews in Linear sync back to GitHub, so the current state of review work is always clear.\n\nLearn more: https://linear.app/now/code-review-should-be-fast",
+   "upload_date": "20260528",
+   "timestamp": 1779986582,
+   "duration": 52,
+   "view_count": 8451,
+   "like_count": 154,
+   "comment_count": 9,
+   "repost_count": null,
+   "channel_follower_count": 15200,
+   "uploader": "Linear",
+   "track": null,
+   "artist": null,
+   "width": 3840,
+   "height": 2160,
+   "webpage_url": "https://www.youtube.com/watch?v=7gZBxBTapDQ",
+   "language": null,
+   "url": "https://www.youtube.com/watch?v=7gZBxBTapDQ",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 8
+  }
+ ],
+ "listing_views_refreshed": {
+  "mRql2VJ99gM": 24000,
+  "DF1vSmPYqzs": 10000,
+  "6dIwFoQ0eVg": 9000,
+  "EJAC7AxQ3S4": 5200,
+  "QGeI2cI-S-g": 3000,
+  "dailmhIBBUI": 3000,
+  "7gZBxBTapDQ": 8400
+ }
+}

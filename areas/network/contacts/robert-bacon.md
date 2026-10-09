@@ -156,3 +156,10 @@ Math Finance" identifier, which is deliberate and constant across the lane.
 (`sarah-hart`, tier `analyst`) and **zero** other `md`-tier touches, so no
 same-day same-tier collision. Verified by a per-date sweep of `next_touch`
 across all 278 contact files on 2026-09-22 (`les-00011`).
+
+
+## 2026-10-09 — CastleOak finding, recorded here (extro, OUTCRY small-firm-2027)
+
+- **CastleOak's careers page carries this line:** "Please do not contact employees of the firm directly regarding open positions." (castleoaklp.com/careers meta description, read 2026-10-09). The draft in this file asks about bank funding and never mentions internships or positions. **Keep it that way.** Any follow-up to Bacon must not turn into a seat ask.
+- CastleOak does run an undergraduate summer program: "Our annual summer internship program has become a flagship program for us. We provide a comprehensive banking or sales & trading experience to undergraduate and graduate students" (castleoaklp.com/entry-level-programs). That is an application route (hunter), not an outreach one.
+- **Verified but NOT entered**, both because of the line above and the one-door rule: David R. Jones ("Co-Founder, President and Chief Executive Officer"; drj@castleoaklp.com in his bio page's JSON-LD; NJPAC board member per his bio) and Dan Davis ("Managing Director, Head of Fixed Income"; ddavis@castleoaklp.com in JSON-LD). Note that Jon Walker's JSON-LD carries "frice@castleoaklp.com", a template error. Never use it for Walker.

@@ -33,6 +33,7 @@ source_urls:
   - https://podcasts.apple.com/us/podcast/alpha-exchange/id1442284870
 headline: "Alpha Exchange guests who have lived a blow-up"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Dean Carl Curnutt

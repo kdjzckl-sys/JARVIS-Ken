@@ -32,6 +32,7 @@ source_urls:
   - https://www.pgim.com/us/en/institutional/about/biographies/fixed-income/jordan-rosenhouse.html
 headline: "Four seats at PGIM, EM to CLO tranches"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Jordan Rosenhouse

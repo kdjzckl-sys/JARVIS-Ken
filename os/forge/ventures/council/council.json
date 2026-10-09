@@ -1,0 +1,59 @@
+{
+  "name": "The Pitch Council",
+  "constitution": "os/forge/ventures/council/COUNCIL.md",
+  "agent": "pitch-seat",
+  "vote_rule": "GREENLIGHT needs a strict majority of the SEATED council (4 of 7). A void vote counts as a no. Fewer than `quorum` valid votes = VOID: rerun the void seats, never read it as a kill.",
+  "quorum": 5,
+  "round2_when": "the round-1 INVEST count is within one vote of the line (3 or 4 of 7), or --full",
+  "seats": [
+    {
+      "id": "graham",
+      "name": "Paul Graham",
+      "known_for": "co-founded Viaweb and Y Combinator",
+      "function": "Users and idea origin: who wants this so badly they'd use a broken v1?",
+      "lens": "os/forge/ventures/council/seats/graham.md"
+    },
+    {
+      "id": "thiel",
+      "name": "Peter Thiel",
+      "known_for": "co-founded PayPal and Palantir",
+      "function": "The secret and the monopoly: what do you know that others don't, and can you own the market?",
+      "lens": "os/forge/ventures/council/seats/thiel.md"
+    },
+    {
+      "id": "bezos",
+      "name": "Jeff Bezos",
+      "known_for": "founded Amazon",
+      "function": "Customer benefit and the long game: write the press release, then find the flywheel.",
+      "lens": "os/forge/ventures/council/seats/bezos.md"
+    },
+    {
+      "id": "jobs",
+      "name": "Steve Jobs",
+      "known_for": "co-founded Apple, ran Pixar and NeXT",
+      "function": "Product and focus: is the experience the product, and what did you say no to?",
+      "lens": "os/forge/ventures/council/seats/jobs.md"
+    },
+    {
+      "id": "andreessen",
+      "name": "Marc Andreessen",
+      "known_for": "co-founded Netscape, Loudcloud and a16z",
+      "function": "Market: is there a market big and hungry enough to pull the product out of you?",
+      "lens": "os/forge/ventures/council/seats/andreessen.md"
+    },
+    {
+      "id": "hoffman",
+      "name": "Reid Hoffman",
+      "known_for": "co-founded LinkedIn",
+      "function": "Distribution and scale: how does it reach the first 1,000 users, then the first million?",
+      "lens": "os/forge/ventures/council/seats/hoffman.md"
+    },
+    {
+      "id": "musk",
+      "name": "Elon Musk",
+      "known_for": "co-founded Zip2, X.com/PayPal, SpaceX; led Tesla",
+      "function": "First principles: what does this cost at the physics limit, and what can be deleted?",
+      "lens": "os/forge/ventures/council/seats/musk.md"
+    }
+  ]
+}

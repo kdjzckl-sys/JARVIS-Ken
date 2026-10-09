@@ -32,6 +32,8 @@ source_urls:
   - https://www.williamblair.com/bios/Brandon-Vazquez
   - https://api.brokercheck.finra.org/search/individual?query=Brandon%20Vazquez
 headline: "Investor relations to the sell-side"
+queued_at: "2026-10-07"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Brandon Vazquez

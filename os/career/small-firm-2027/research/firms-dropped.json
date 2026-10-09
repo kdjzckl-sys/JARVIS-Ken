@@ -1,0 +1,458 @@
+{
+ "dropped_over_500": [
+  {
+   "firm": "DV Trading",
+   "bucket": "a",
+   "headcount": ">600",
+   "reason": "'more than 600 people' (own Greenhouse posting 4702083005); own site 'over 500 traders and staff'",
+   "source_url": "https://dvtrading.co/who-we-are/",
+   "note": "OUT on headcount (over 500 on its own site, over 600 in posting boilerplate). Kept in the report because the F&O analyst seat is unusually open to underclassmen; hunter decides whether the size rule bends."
+  },
+  {
+   "firm": "Flow Traders",
+   "bucket": "a",
+   "headcount": "635",
+   "reason": "635 FTE (Annual Report 2025)",
+   "source_url": "https://www.flowtraders.com/media/itid3d0e/flow-traders-annual-report-2025.pdf",
+   "note": "OUT on headcount. Live interns are in Amsterdam (Summer Trading Internship) and Hong Kong only; no NY 2027 intern posting yet (NY open month UNKNOWN)."
+  },
+  {
+   "firm": "Allston Trading",
+   "bucket": "a",
+   "headcount": "absorbed into DV Group, which states more than 600 people",
+   "reason": "business sold to DV Group in Dec 2021 (first-party press release); DV is over 600",
+   "source_url": "https://www.newswire.ca/news-releases/dv-group-to-acquire-business-of-allston-trading-846901029.html",
+   "note": "The website fetch failed, and that is about the fetch. The real finding is the 2021 acquisition (first-party press release): there is no standalone Allston to apply to. OUT on size via the parent."
+  },
+  {
+   "firm": "Chicago Trading Company (CTC)",
+   "bucket": "a",
+   "headcount": "over 600 (US payroll)",
+   "reason": "'over 600' US payroll (own posting 4723117005)",
+   "source_url": "https://job-boards.greenhouse.io/chicagotrading/jobs/4723117005",
+   "note": "OUT on size: the firm's own posting states over 600 US payroll employees. The campus board slug is 'chicagotradingcampus', which is why the main 'chicagotrading' board showed no intern seat."
+  },
+  {
+   "firm": "Hartree Partners",
+   "bucket": "c",
+   "headcount": "4,500+ incl. affiliates; 600+ traders/marketers/analysts",
+   "reason": "4,500+ incl. affiliates; 600+ front office (own site)",
+   "source_url": "https://www.hartreepartners.com/",
+   "note": "OUT on the firm's own count, even on the 600+ front-office figure alone. Plain curl/WebFetch get 403 (bot wall); read via headless browser. Seen through a web search only and NOT confirmed first-party: a London Talent Acquisition internship and a UK business-development internship (2026). Both are London and non-trading."
+  },
+  {
+   "firm": "Freepoint Commodities",
+   "bucket": "c",
+   "headcount": "600+",
+   "reason": "600+ (own site, who-we-are)",
+   "source_url": "https://www.freepoint.com/who-we-are/",
+   "note": "OUT on its own count. A startup-database snippet seen in a search says 201-500; the firm's own 600+ overrides it. Search results for 'Freepoint internship' all returned CCI postings, so the two firms get conflated."
+  },
+  {
+   "firm": "Castleton Commodities International (CCI)",
+   "bucket": "c",
+   "headcount": "500+",
+   "reason": "'500+' (own careers page); a floor, file marked OUT",
+   "source_url": "https://www.cci.com/careers/life-at-cci/",
+   "note": "OUT ('500+' is a floor). The Summer 2027 Commodities Trading Summer Analyst (Stamford/Houston) is no longer on Workday as of 2026-10-09; a third-party listing showed deadline 9/3/26. If size were waived, the next trading cycle (Summer 2028) opens late July 2027, estimated from the first-party cadence. Also live: Operations & Finance Leadership Program (January 2027 Start), R1337, a full-time new-grad role."
+  },
+  {
+   "firm": "The Benchmark Company",
+   "bucket": "d",
+   "headcount": "OUT (part of StoneX Group Inc.)",
+   "reason": "no longer independent: inside StoneX Group (BrokerCheck + domain redirect); parent size not sourced in this run",
+   "source_url": "https://www.benchmarkcompany.com/",
+   "note": "Dropped: no longer independent. Ownership evidence is BrokerCheck plus the domain redirect."
+  },
+  {
+   "firm": "Amherst Pierpont Securities",
+   "bucket": "d",
+   "headcount": "OUT (BrokerCheck firmSize=Large, 500+ registered persons; part of Banco Santander)",
+   "reason": "BrokerCheck firmSize Large (500+ registered persons); part of Banco Santander",
+   "source_url": "https://api.brokercheck.finra.org/search/firm/150696",
+   "note": "Confirmed OUT. Acquired by Santander; acquisition date not re-sourced (web search budget exhausted). amherstpierpont.com no longer resolves (curl status 000, 2026-10-09)."
+  }
+ ],
+ "removed": [
+  {
+   "firm": "Hap Trading",
+   "bucket": "a",
+   "reason": "defunct on its own record: FINRA BrokerCheck BD 'Terminated 02/16/2026'; haptrading.com redirects to an unrelated food company",
+   "source_url": null
+  },
+  {
+   "firm": "TrailStone Group",
+   "bucket": "c",
+   "reason": "absorbed by Engelhart (Aug 2024, ectp.com/about); merged into the Engelhart row",
+   "source_url": "https://www.ectp.com/about/"
+  },
+  {
+   "firm": "Prism (unidentified)",
+   "bucket": "e",
+   "reason": "firm never identified (one search, no match); needs a URL or legal name from Kenneth",
+   "source_url": null
+  }
+ ],
+ "adv_log": [
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Graham",
+   "adv_name": "GRAHAM CAPITAL MANAGEMENT, L.P.",
+   "employees_5A": "209",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/160925/PDF/160925.pdf",
+   "firm": "Graham Capital Management",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Tudor",
+   "adv_name": "TUDOR INVESTMENT CORPORATION",
+   "employees_5A": "483",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/159792/PDF/159792.pdf",
+   "firm": "Tudor Investment Corporation",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Hudson Bay",
+   "adv_name": "HUDSON BAY CAPITAL MANAGEMENT LP",
+   "employees_5A": "418",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/155910/PDF/155910.pdf",
+   "firm": "Hudson Bay Capital",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Caxton",
+   "adv_name": "CAXTON ASSOCIATES LLP",
+   "employees_5A": "130",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/333153/PDF/333153.pdf",
+   "firm": "Caxton Associates",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Alphadyne",
+   "adv_name": "ALPHADYNE ASSET MANAGEMENT LP",
+   "employees_5A": "121",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/154176/PDF/154176.pdf",
+   "firm": "Alphadyne Asset Management",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Silver Point",
+   "adv_name": "SILVER POINT CAPITAL, L.P.",
+   "employees_5A": "357",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/157738/PDF/157738.pdf",
+   "firm": "Silver Point Capital",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Diameter",
+   "adv_name": "DIAMETER CAPITAL PARTNERS LP",
+   "employees_5A": "130",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/289307/PDF/289307.pdf",
+   "firm": "Diameter Capital Partners",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Element",
+   "adv_name": "ELEMENT CAPITAL MANAGEMENT LLC",
+   "employees_5A": "64",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/160309/PDF/160309.pdf",
+   "firm": "Element Capital Management",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Kepos",
+   "adv_name": "KEPOS CAPITAL LP",
+   "employees_5A": "40",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/156361/PDF/156361.pdf",
+   "firm": "Kepos Capital",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Pharo",
+   "adv_name": "PHARO MANAGEMENT, INC.",
+   "employees_5A": "48",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/141216/PDF/141216.pdf",
+   "firm": "Pharo Management",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Crabel",
+   "adv_name": "CRABEL CAPITAL MANAGEMENT, LLC",
+   "employees_5A": "60",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/167332/PDF/167332.pdf",
+   "firm": "Crabel Capital Management",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Engineers Gate",
+   "adv_name": "ENGINEERS GATE MANAGER LP",
+   "employees_5A": "296",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/172249/PDF/172249.pdf",
+   "firm": "Engineers Gate",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "PDT",
+   "adv_name": "PDT PARTNERS, LLC",
+   "employees_5A": "285",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/163776/PDF/163776.pdf",
+   "firm": "PDT Partners",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Quantbot",
+   "adv_name": "QUANTBOT TECHNOLOGIES, LP",
+   "employees_5A": "87",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/170824/PDF/170824.pdf",
+   "firm": "Quantbot",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Voleon",
+   "adv_name": "VOLEON CAPITAL MANAGEMENT LP",
+   "employees_5A": "158",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/147443/PDF/147443.pdf",
+   "firm": "Voleon",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Numerai",
+   "adv_name": "NUMERAI",
+   "employees_5A": "12",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/282851/PDF/282851.pdf",
+   "firm": "Numerai",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Rebellion",
+   "adv_name": "REBELLION RESEARCH",
+   "employees_5A": "4",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/167661/PDF/167661.pdf",
+   "firm": "Rebellion Research",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Teza",
+   "adv_name": "TEZA CAPITAL MANAGEMENT LLC",
+   "employees_5A": "90",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/173124/PDF/173124.pdf",
+   "firm": "Teza Technologies",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Rokos",
+   "adv_name": "ROKOS CAPITAL MANAGEMENT LLP",
+   "employees_5A": "310",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/281215/PDF/281215.pdf",
+   "firm": "Rokos Capital Management",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv1.json",
+   "adv_key": "Garda",
+   "adv_name": "GARDA CAPITAL PARTNERS",
+   "employees_5A": "224",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/282439/PDF/282439.pdf",
+   "firm": "Garda Capital Partners",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv3.json",
+   "adv_key": "Garda ok",
+   "adv_name": "GARDA CAPITAL PARTNERS",
+   "employees_5A": "224",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/282439/PDF/282439.pdf",
+   "firm": "Garda Capital Partners",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv3.json",
+   "adv_key": "Caxton USA",
+   "adv_name": "CAXTON ASSOCIATES (USA) LLC",
+   "employees_5A": "25",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/132823/PDF/132823.pdf",
+   "firm": "Caxton Associates",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv3.json",
+   "adv_key": "Wolverine",
+   "adv_name": "WOLVERINE ASSET MANAGEMENT, LLC",
+   "employees_5A": "44",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/138907/PDF/138907.pdf",
+   "firm": "Wolverine Trading",
+   "kind": "scope"
+  },
+  {
+   "adv_file": "adv2.json",
+   "adv_key": "Old Mission",
+   "adv_name": "OLD MISSION ASSET MANAGEMENT LLC",
+   "employees_5A": "140",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/343283/PDF/343283.pdf",
+   "firm": "Old Mission",
+   "kind": "scope"
+  },
+  {
+   "adv_file": "adv2.json",
+   "adv_key": "Headlands",
+   "adv_name": "HEADLANDS CAPITAL",
+   "employees_5A": "13",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/163598/PDF/163598.pdf",
+   "firm": "Headlands Technologies",
+   "kind": "false"
+  },
+  {
+   "adv_file": "adv2.json",
+   "adv_key": "Radix",
+   "adv_name": "RADIX WEALTH",
+   "employees_5A": "2",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/328329/PDF/328329.pdf",
+   "firm": "Radix Trading",
+   "kind": "false"
+  },
+  {
+   "adv_file": "adv2.json",
+   "adv_key": "Castleton",
+   "adv_name": "CASTLETON PARTNERS, LLC",
+   "employees_5A": "1",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/140873/PDF/140873.pdf",
+   "firm": "Castleton Commodities International (CCI)",
+   "kind": "false"
+  },
+  {
+   "adv_file": "adv2.json",
+   "adv_key": "Seven Eight",
+   "adv_name": "EIGHTY-SEVEN CAPITAL MANAGEMENT, LLC",
+   "employees_5A": null,
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/309390/PDF/309390.pdf",
+   "firm": null,
+   "kind": "false"
+  },
+  {
+   "adv_file": "adv-ai-adds.json",
+   "adv_key": "Aquatic",
+   "adv_name": "AQUATIC CAPITAL MANAGEMENT LLC",
+   "employees_5A": "91",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/307291/PDF/307291.pdf",
+   "firm": "Aquatic Capital Management",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv-ai-adds.json",
+   "adv_key": "Vatic",
+   "adv_name": null,
+   "employees_5A": null,
+   "scope_status": null,
+   "pdf": null,
+   "firm": "Vatic Labs",
+   "kind": "inactive"
+  },
+  {
+   "adv_file": "adv-hf-adds.json",
+   "adv_key": "Brigade",
+   "adv_name": "BRIGADE CAPITAL MANAGEMENT, LP",
+   "employees_5A": "108",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/144078/PDF/144078.pdf",
+   "firm": "Brigade Capital Management",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv-hf-adds.json",
+   "adv_key": "Kirkoswald",
+   "adv_name": "KIRKOSWALD ASSET MANAGEMENT LLC",
+   "employees_5A": "42",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/298735/PDF/298735.pdf",
+   "firm": "Kirkoswald",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv-hf-adds.json",
+   "adv_key": "Bracebridge",
+   "adv_name": "BRACEBRIDGE CAPITAL, LLC",
+   "employees_5A": "168",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/158343/PDF/158343.pdf",
+   "firm": "Bracebridge Capital",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv-hf-adds2.json",
+   "adv_key": "Ellington",
+   "adv_name": "ELLINGTON MANAGEMENT GROUP, L.L.C.",
+   "employees_5A": "164",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/112493/PDF/112493.pdf",
+   "firm": "Ellington Management Group",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv-hf-adds2.json",
+   "adv_key": "KirkoswaldUK",
+   "adv_name": "KIRKOSWALD CAPITAL MANAGEMENT LIMITED",
+   "employees_5A": "10",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/139217/PDF/139217.pdf",
+   "firm": "Kirkoswald",
+   "kind": "use"
+  },
+  {
+   "adv_file": "adv-hf-adds3.json",
+   "adv_key": "Sculptor",
+   "adv_name": "SCULPTOR CAPITAL LP",
+   "employees_5A": "343",
+   "scope_status": "ACTIVE",
+   "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/107913/PDF/107913.pdf",
+   "firm": "Sculptor Capital",
+   "kind": "use"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+# Videos never get committed (auto-commit Stop hook once committed 190 MB of reel media).
+media/
+mei/
+tmp/
+*.mp4
+*.webm
+*.mkv
+*.m4a
+*.part
+*.ytdl
+# keyframes: only the small contact-sheet JPEGs are kept; per-cut frames are scratch
+keyframes/*/
+bin/
+*.log

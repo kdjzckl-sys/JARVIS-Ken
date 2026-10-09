@@ -1,0 +1,6 @@
+{
+  "_note": "Night drive: 40 Hz engine hum, F-minor pad, soft kick on cuts, slow 80 BPM F-minor arpeggio.",
+  "pad": [[40.0, 0.06, 0.15], [87.31, 0.05, 0.22], [130.81, 0.03, 0.35], [207.65, 0.018, 0.5]],
+  "kick_amp": 0.75, "kick_lo": 48, "kick_hi": 130,
+  "pulse": {"bpm": 80, "div": 2, "notes": [349.23, 415.30, 523.25, 415.30], "amp": 0.045, "decay": 6, "start": 0.3}
+}

@@ -23,7 +23,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-10-06
+revisit: 2026-10-15
 ---
 
 # BCG — Launch (and the only door it opens)
@@ -109,3 +109,4 @@ a substitute for your personal insights, voice, or experiences**."*
   403 and PwC's live-but-"filled". **A status code is not evidence a page is real.**
 - 2026-09-08 — `revisit: 2026-10-06`; registration opens six weeks before unpublished session dates,
   so monthly checking is the most that is useful.
+- 2026-10-08 - revisit passed unactioned; no new first-party read this pass (budget went to the 14-day window). Re-dated, not re-scored.

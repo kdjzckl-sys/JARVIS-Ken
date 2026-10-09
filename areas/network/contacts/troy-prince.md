@@ -32,6 +32,7 @@ source_urls:
   - https://www.wallstreetbound.org/
 headline: "Which desks open sophomore pipelines first?"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Troy Prince

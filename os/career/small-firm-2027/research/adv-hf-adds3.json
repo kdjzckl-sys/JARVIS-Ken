@@ -1,0 +1,62 @@
+{
+ "Sculptor": {
+  "crd": "107913",
+  "name": "SCULPTOR CAPITAL LP",
+  "scope": "ACTIVE",
+  "sec": "801-56729",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "343",
+  "advisory_5B1": "116",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "8/10/2026 5:57:14 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/107913/PDF/107913.pdf"
+ },
+ "HBK": {
+  "crd": "115079",
+  "name": "HBK CAPITAL MANAGEMENT",
+  "scope": "ACTIVE",
+  "sec": "801-70632",
+  "city": "DALLAS",
+  "state": "TX",
+  "country": "United States",
+  "employees_5A": "198",
+  "advisory_5B1": "61",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "6/30/2026 12:28:20 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/115079/PDF/115079.pdf"
+ },
+ "Gramercy": {
+  "crd": "152209",
+  "name": "GRAMERCY FUNDS MANAGEMENT LLC",
+  "scope": "ACTIVE",
+  "sec": "801-70808",
+  "city": "WEST PALM BEACH",
+  "state": "FL",
+  "country": "United States",
+  "employees_5A": "75",
+  "advisory_5B1": "32",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "10/6/2026 10:59:19 AM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/152209/PDF/152209.pdf"
+ },
+ "Anchorage": {
+  "crd": "135657",
+  "name": "ANCHORAGE CAPITAL GROUP, L.L.C.",
+  "scope": "ACTIVE",
+  "sec": "801-65582",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "93",
+  "advisory_5B1": "43",
+  "filing_type": "Annual Amendment - All Sections",
+  "filing_stamp": "3/30/2026 2:22:16 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/135657/PDF/135657.pdf"
+ }
+}

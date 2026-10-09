@@ -285,10 +285,22 @@ $dims = ($rb.criteria | ForEach-Object {
   "{0}:{1}" -f $_.name, [int][math]::Round($scoreByName[$_.name])
 }) -join ","
 $passed = ($total -ge $thr)
+# PER-CRITERION FLOOR (opt-in, 2026-10-08). A weighted average lets a strong post on
+# every other axis buy its way past one disqualifying failure. A rubric criterion that
+# declares "floor": N fails the artifact outright when it scores below N, whatever the
+# total. Introduced for aston's `sourcing` criterion: an invented client story must not
+# pass on the strength of its hook. A rubric with no `floor` behaves exactly as before.
+$floorFails = @()
+foreach ($c in $rb.criteria) {
+  if ($c.PSObject.Properties['floor'] -and $null -ne $c.floor) {
+    if ($scoreByName[$c.name] -lt [double]$c.floor) { $floorFails += ("{0}={1}<{2}" -f $c.name, [math]::Round($scoreByName[$c.name]), $c.floor) }
+  }
+}
+if ($floorFails.Count -gt 0) { $passed = $false; $card += " FLOOR-FAIL[" + ($floorFails -join " ") + "]" }
 Flush-JudgeLedger @{
   eval_score     = ("{0}" -f $total)
   eval_threshold = ("{0}" -f $thr)
-  eval_result    = $(if ($passed) { "pass" } else { "below_bar" })
+  eval_result    = $(if ($passed) { "pass" } elseif ($floorFails.Count -gt 0) { "below_floor" } else { "below_bar" })
   eval_dims      = $dims
   eval_artifact  = $item.Name
 }

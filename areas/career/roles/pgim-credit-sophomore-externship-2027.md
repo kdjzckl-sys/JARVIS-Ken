@@ -331,3 +331,4 @@ the reason he is applying rather than as experience he already has.
 - 2026-10-01 — **⚠ CLOSE DATE NOW PUBLISHED. closes: rolling -> 2026-10-19.** Workday CXS (HTTP 200) for R-124932-2: `canApply: true`, `startDate 2026-09-21`, `endDate: 2026-10-19`, "End Date: October 19, 2026", "17 days left to apply". Eligibility unchanged: "graduating between December 2028 and May 2029". **This role (score 87, packet drafted) is now dated and queue-eligible — 18 days.**
 - 2026-10-02 - Workday CXS re-verified: canApply true, endDate 2026-10-19. Unchanged. Sixth by date, deferred above the cap.
 - 2026-10-04 - re-verified Workday CXS R-124932-2: canApply true, endDate 2026-10-19. 15 days - first item off the cap.
+- 2026-10-08 - re-verified: Workday CXS R-124932-2 endDate 2026-10-21, canApply true - 13 days left. `applied:` still empty.

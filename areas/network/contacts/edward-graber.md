@@ -32,6 +32,7 @@ source_urls:
   - https://www.linkedin.com/in/edward-graber-8a7b602b/
 headline: "Columbus McKinnon's amendment, from the lender side"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Edward Graber

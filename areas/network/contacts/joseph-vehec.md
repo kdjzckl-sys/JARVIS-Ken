@@ -32,6 +32,7 @@ source_urls:
   - https://www.linkedin.com/in/joseph-vehec-48164529/
 headline: "PNC's bookrunner seat on the Plexus revolver"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Joseph Vehec

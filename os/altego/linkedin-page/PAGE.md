@@ -9,11 +9,11 @@ LinkedIn has no API for creating a company page, and the page is outward-facing,
 | Field | Value |
 |---|---|
 | Name | Alt. Ego |
-| LinkedIn public URL | linkedin.com/company/alt-ego (fallbacks if taken: `altego-app`, `alt-ego-org`) |
+| LinkedIn public URL | linkedin.com/company/altdotego (alt-ego is taken by another page; altdotego matches the IG handle) |
 | Website | https://www.alt-ego.org |
 | Industry | Technology, Information and Internet |
 | Organization size | 0-1 employees |
-| Organization type | **Self-owned** for now (see "Entity" below) |
+| Organization type | **Sole proprietorship** (LinkedIn has no "Self-owned"; see "Entity" below) |
 | Logo | `out/altego-li-company-logo-400.png` (400x400, LinkedIn shows it as a square) |
 | Tagline (≤120) | Know yourself. Build yourself. Prove yourself. An identity platform for people chasing greatness. *(97 chars)* |
 | Cover (after creating) | `out/altego-li-company-cover-1128x191.png` (LinkedIn's company cover size; content sits right of the logo overlap) |
@@ -62,4 +62,4 @@ Note: the stated "10 minutes" matches the landing page; measured intake was ~25 
 
 ## Entity
 
-There's no incorporated entity on record (MEMORY 2026-10-03/04). "Self-owned" is accurate today. Switch to "Privately held" the day the DE C-corp is filed. Don't list a legal name in the page until then.
+There's no incorporated entity on record (MEMORY 2026-10-03/04). "Sole proprietorship" is accurate today (unincorporated, one owner). Switch to "Privately held" the day the DE C-corp is filed. Don't list a legal name in the page until then.

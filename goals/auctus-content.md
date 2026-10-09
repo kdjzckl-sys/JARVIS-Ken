@@ -829,3 +829,19 @@ Industries mix: audiology/hearing-aid retail, dental lab (manufacturer, distinct
 Gate result (verified 2026-10-05): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
 
 Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and today's 5 reels comply with every one of them.
+
+## 2026-10-08
+
+Gate at start of run: `content-drop[auctus]: 3 reels (<= 1d) / min 5 [SHORT]` — FAIL. Found 3 reels already rendered from a 10-07 batch (fence-crew signoff `//fencegap`, gutter-crew completion `//guttergap`, appliance-repair claim `//appliancegap`) plus 2 more specs from that same batch fully drafted but never run through `enqueue.mjs` (`tmp-spec-2026-10-07-d.json` junk-removal/debris `//debrisgap`, `tmp-spec-2026-10-07-e.json` commercial/hotel carpet cleaning `//carpetgap`). Verified both drafted specs against every active lesson before rendering rather than trusting the prior partial run — and caught a gap: **les-00022 (newest lesson, seen 2026-10-06, not yet applied anywhere in the corpus)** requires naming the trigger that turns a safe habit into a violation and showing that nothing in the reader's own tooling signals it. The already-rendered a/c specs (fence, fridge) happened to include that "Nothing on the [X] ever flags..." sentence; specs d and e (and b, gutter) did not. Added the missing sentence to both d and e before rendering: "Nothing on the crew lead's app ever flags a logged haul that hasn't been matched to a closed invoice..." (debris) and "Nothing on the crew lead's tablet ever flags a signed checklist that hasn't been matched to a closed invoice..." (carpet). Re-checked both against HARD CONSTRAINT #4 after the edit: debris hook 8 words / stat value+label ~12 words; carpet hook 8 words / stat value+label ~12 words — both within budget (≤9/≤13). Grepped `//debrisgap` and `//carpetgap` against the full `areas/reels/queue` history — zero collisions on either (HARD CONSTRAINT #2).
+
+Host headroom checked before rendering: 0.8GB free RAM — thin, in the same range as the 09-13/09-19/09-21/09-28 marginal cases that rendered clean and well above the 08-25 OOM-crisis floor — proceeded rather than blind-retry-avoiding, per the 08-25 precedent. Port 3002 confirmed clear; `REMOTION_CHROME_EXECUTABLE_PATH` set to the pinned Chrome path before each render (per les-00001).
+
+Rendered queue entries this run (both first-attempt success, no retries):
+- `auctus-your-crew-hauled-the-debris-billing-77e3b2` — Junk removal/debris hauling crew, haul-to-invoice reconciliation (//debrisgap)
+- `auctus-your-crew-cleaned-the-suite-billing-f9adef` — Commercial/hotel carpet & suite cleaning crew, completion-to-invoice reconciliation (//carpetgap)
+
+Full 5-reel batch for today: fence-crew signoff, gutter-crew completion, appliance-repair claim (all pre-existing from the 10-07 batch, carried into today's rolling window), junk-removal/debris and carpet/hotel cleaning (finished and les-00022-patched this run). Industries mix: all fresh verticals, no repeats against the full 08-04 through 10-05 history. Format: all 5 stat (agent-session safe, per les-00002). Deleted all 5 `tmp-spec-2026-10-07-*.json` files after confirming every spec in the batch was enqueued and rendered (a/b/c were already rendered but their tmp-spec files had been left behind uncleaned; removed them now for consistency with the standing cleanup practice).
+
+Gate result (verified 2026-10-08): `content-drop[auctus]: 5 reels (<= 1d) / min 5 [OK]`
+
+Checklist re-verified against this batch, no changes needed — all 6 boxes already checked and today's 5 reels comply with every one of them. **Open item for the next run:** les-00022 should be checked against *every* reel going forward, not just assumed from the drafting pass — it was silently missing from 3 of the 5 specs in the 10-07 batch before this run caught it.

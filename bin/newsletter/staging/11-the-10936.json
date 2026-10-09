@@ -1,0 +1,46 @@
+{
+  "n": 11,
+  "slug": "the-10936",
+  "date": "2026-11-10",
+  "read": 6,
+  "title": "The $10,936",
+  "h1": "$10,936 to make a loan.<br>$973 left <em>at the end.</em>",
+  "standfirst": "MBA's latest numbers put the cost of producing a mortgage at eleven times the profit on it. Two-thirds of that cost is people, the published data stops before it reaches the post-application desk, and the shops that control it run roughly $2,500 a loan cheaper.",
+  "blurb": "Lenders spent $10,936 to produce each loan in Q2 2026 and kept $973. Two-thirds of the cost is people, and nobody publishes where those hours go.",
+  "card": "MBA's Q2 2026 report: lenders spent $10,936 to produce each loan they closed and kept $973. The denominator is closed loans, so the files that died are in the cost. Personnel is about two-thirds of it, and nobody publishes how the post-application hours split. You can count them yourself in an afternoon.",
+  "sources": [
+    {
+      "claim": "Q2 2026 production expense $10,936/loan (Q1 $11,898); profit $973 (Q1 $727); revenue $11,909 (Q1 $12,626); long-run avg expense $7,945; 1,958 loans/company (Q1 1,729); 334 companies",
+      "url": "https://www.mba.org/news-and-research/newsroom/news/2026/08/18/imbs-production-profits-increase-in-second-quarter-of-2026",
+      "tier": "primary"
+    },
+    {
+      "claim": "2025 top-20% expense $10,074 vs bottom-20% $12,603 (gap $2,529); 2008-2019 avg gap $941; per-loan = divided by loan count; fully loaded cost = sales, fulfillment, production support, corporate; MBA quote on containing costs",
+      "url": "https://newslink.mba.org/mba-newslinks/2026/april/mba-newslink-tuesday-april-28-2026/mba-chart-of-the-week-imb-total-production-expense/",
+      "tier": "primary"
+    },
+    {
+      "claim": "Personnel = two-thirds (67%) of lenders' total production costs; 2.2-12.36 production hours removable per loan via LPA tools (Freddie's own estimate); 203 lenders, Q3 2023 MBFRF data",
+      "url": "https://sf.freddiemac.com/docs/pdf/cost-to-originate-full-study-2024.pdf",
+      "tier": "primary (2024, dated)"
+    },
+    {
+      "claim": "Retail fulfillment staff = processors, underwriters, closers",
+      "url": "https://newslink.mba.org/mba-newslinks/2019/july/mba-newslink-monday-7-1-19/mba-chart-of-the-week-monthly-productivity-in-retail-production-channel/",
+      "tier": "primary (definition, 2019)"
+    },
+    {
+      "claim": "~$7,300 personnel share = 67% x $10,936",
+      "url": "",
+      "tier": "derived arithmetic, labelled in body"
+    }
+  ],
+  "verify": [
+    "Personnel share (67%) is from Freddie Mac's May 2024 study on Q3 2023 data, a different sample from MBA Q2 2026; the ~$7,300 figure is cross-source arithmetic and labelled as such. Freddie's Nov 2025 update (https://sf.freddiemac.com/articles/insights/2025-updates-to-the-cost-to-originate-study) did not restate the personnel share.",
+    "MBA's split of cost into sales / fulfillment / production support is in the paid Performance Report; not purchased, not quoted. If Kenneth buys the 2025 Q4 historical file ($1,200 non-member) the fulfillment line could replace the 67% estimate.",
+    "MBA Q3 2026 Performance Report is due mid-November and may land around or after 11-10; if it publishes first, the headline should be refreshed to Q3.",
+    "Body claims brokers who don't fund loans are not in MBA's sample: inferred from MBA's stated composition (IMBs and subsidiaries/non-depositories reporting production data), not from an explicit MBA exclusion statement.",
+    "No NJ/NY-specific cost or conditions data was found; none is claimed.",
+    "No {{fig:}} figure included: figures.py has no entry for this slug and the brief said touch nothing else."
+  ]
+}

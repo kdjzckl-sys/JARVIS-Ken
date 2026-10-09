@@ -4,6 +4,29 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-09] ingest | Masked Diffusion Language Models are Strong and Steerable Text-Based World Models for Agentic RL (arXiv:2607.16204)
+
+- New source page: `pages/sources/2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te.md` — arXiv:2607.16204v2; MDLMs outperform AR LMs 4× parameter size on text-based RL world modeling via bidirectional anchor-aware denoising; AR left-to-right bias structurally cannot condition on globally interdependent anchors (tool schemas, prior turns, expected outcomes); GRPO + deterministic state checks; 47% absolute OOD gains; 239,403 grounded trajectories across 9 environments; load-bearing claim tagged; Auctus delivery surface #84; paper #158 in JARVIS multi-agent cluster; D77 in [[agentic-evaluation]]; 12th axis in [[agentic-rl-training]]; abstract only
+- New concept stub: `pages/concepts/masked-diffusion-language-models.md` — model class using bidirectional masked denoising; founding source this paper; connects to [[auctus-systems-and-ops]], [[text-based-world-modeling]], [[agentic-rl-training]]
+- New concept stub: `pages/concepts/text-based-world-modeling.md` — text-based world model paradigm formalized as steerable transition-dynamics; 5-component decomposition; MDLM as preferred architecture; connects to [[auctus-systems-and-ops]], [[code-based-world-models]], [[agentic-rl-training]]
+- Updated: `pages/concepts/agentic-rl-training.md` — source-id added to frontmatter; 12th axis section added (MDLM world model architecture as training environment bottleneck); [[masked-diffusion-language-models]] and [[text-based-world-modeling]] added to Sources and Related; `last_updated: 2026-10-09`
+- Updated: `pages/concepts/agentic-evaluation.md` — source-id added to frontmatter sources list; `last_updated: 2026-10-09`
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter; HTML comment prepended (delivery surface #84); `last_updated: 2026-10-09`
+- Updated: `pages/entities/jarvis.md` — source-id added to frontmatter; `last_updated: 2026-10-09`
+
+## [2026-10-08] ingest | A Case Study in Assuring AI-Written Software (arXiv:2610.08651)
+
+- New source page: `pages/sources/2026-10-08-a-case-study-in-assuring-ai-written-software.md` — arXiv:2610.08651v1; production healthcare platform built via coding agents by non-SE-trained operator; meta-agent architecture; objective-coherence requirement (load-bearing); three production failure modes documented: proxy monitoring failure, silent audit failure, automated repair disruption; Auctus delivery surface #83; paper #157 in JARVIS multi-agent cluster; abstract only
+- New concept page: `pages/concepts/ai-operator-governance.md` — governing AI-built production systems when operator lacks SE training; objective-coherence requirement; connects to [[containment-verification]], [[eval-safety-gap]], [[auctus-systems-and-ops]], [[jarvis]], [[healthcare-front-office]]
+- Updated: `pages/concepts/containment-verification.md` — source-id added to frontmatter; 11th row added to safety stack table (production governance: objective coherence); new section "Production evidence: objective coherence (eleventh source)"; [[ai-operator-governance]] added to Connections; `last_updated: 2026-10-08`
+- Updated: `pages/concepts/agentic-evaluation.md` — source-id added to frontmatter sources list; `last_updated: 2026-10-08`
+- Updated: `pages/concepts/eval-safety-gap.md` — source-id added to frontmatter sources list; `last_updated: 2026-10-08`
+- Updated: `pages/concepts/healthcare-front-office.md` — source-id added to frontmatter sources list
+- Updated: `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter; HTML comment prepended (delivery surface #83); `last_updated: 2026-10-08`
+- Updated: `pages/entities/jarvis.md` — source-id added to frontmatter; `last_updated: 2026-10-08`
+- Updated: `index.md` — new source entry prepended (Sources section); new concept entry prepended (Concepts section)
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link) + [[jarvis]] ✓ (entity, second link); ai-operator-governance stub → [[auctus-systems-and-ops]] ✓ + [[jarvis]] ✓ (via Connections); reverse links: both entity pages carry new source-id in frontmatter ✓; no orphans
+
 ## [2026-10-06] skip | Sharing AI progress in mathematics
 
 - Clipper captured title and URL only — article body absent, sole text content is the word "Comments."

@@ -1,0 +1,44 @@
+{
+  "n": 12,
+  "slug": "the-43149",
+  "date": "2026-11-17",
+  "read": 6,
+  "title": "The 43,149",
+  "h1": "43,149 New Jersey files.<br>Nobody <em>said no.</em>",
+  "standfirst": "A quarter of New Jersey's first-mortgage applications last year ended with the borrower withdrawing or the file closed for missing paperwork. Not denied. Federal data counts every one, the cost per loan hides them, and in the same state one lender in five loses a sixth of its files this way while another fifth loses a third.",
+  "blurb": "HMDA 2025: 43,149 New Jersey first-mortgage applications, 26.5%, were withdrawn or closed incomplete. None were denied. The cost per loan hides them.",
+  "card": "Federal HMDA data for 2025: of 162,839 first-lien purchase and refinance applications on New Jersey homes, 43,149 ended with the borrower withdrawing or the file closed for incompleteness. Nobody turned them down. For every 100 loans that closed, 44 files died this way. The lowest fifth of lenders lost 16.5% or less; the highest fifth, 31.7% or more.",
+  "sources": [
+    {
+      "claim": "NJ 2025 cut: 162,839 apps; 98,756 originated; 4,178 approved-not-accepted; 16,756 denied; 33,064 withdrawn; 10,085 closed incomplete; 43,149 = 26.5%. Purchase 98,064 / 22,155 = 22.6%; refi 64,775 / 20,994 = 32.4%. NY 2025: 185,890 apps; 124,460 orig; 20,444 denied; 27,430 withdrawn; 9,241 incomplete; 19.7% (purchase 16.5%, refi 28.1%). 2,672 NJ denials list reason code 7. Lender spread: 110 lenders >=250 apps, p20 16.5% / median 23.0% / p80 31.7%.",
+      "url": "https://ffiec.cfpb.gov/data-browser/  (2025 snapshot extracts: https://files.ffiec.cfpb.gov/data-browser/datasets/2025/filtered-queries/snapshot/8d15de54fee38f4d87d4097ba78e70d1.csv NJ; .../3e0cf42046309b9e4bae042484c0ef38.csv NY)",
+      "tier": "primary (federal loan-level data, computed by TORQUE with 12-the-43149-hmda_agg.py)"
+    },
+    {
+      "claim": "NJ 2024 same cut: 147,050 apps; 37,709 withdrawn or incomplete = 25.6%",
+      "url": "https://files.ffiec.cfpb.gov/data-browser/datasets/2024/filtered-queries/one-year/8d15de54fee38f4d87d4097ba78e70d1.csv",
+      "tier": "primary (computed)"
+    },
+    {
+      "claim": "Definitions: withdrawn (comment 4(a)(8)(i)-5), file closed for incompleteness (4(a)(8)(i)-6, written Reg B notice + no response within the stated period), multi-institution reporting incl. broker-received applications (4(a)-2)",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1003/interp-4/",
+      "tier": "primary (regulation commentary, quoted verbatim)"
+    },
+    {
+      "claim": "Action taken codes 1-8; denial reason 7 = Credit application incomplete; 1111 = exempt",
+      "url": "https://github.com/cfpb/hmda-frontend/blob/master/src/tools/larft/schema/schema_lar.psv",
+      "tier": "primary (CFPB's own published schema)"
+    }
+  ],
+  "verify": [
+    "Every count re-derived by TORQUE on 2026-10-08 from the loan-level files; the all-purpose NJ and NY counts per action code match the Data Browser aggregation API exactly (NJ 2025: 178,220 / 10,746 / 56,618 / 51,269 / 23,245; NJ 2024: 156,859 / 9,139 / 58,375 / 45,793 / 19,149; NY 2025: 232,239 / 10,961 / 76,984 / 47,782 / 21,791).",
+    "Rerun: python -I bin/newsletter/staging/12-the-43149-hmda_agg.py <extract.csv> 250. Extracts are ~140 MB each and are not kept in the repo; the URLs above re-download them.",
+    "The cut excludes 2,010 NJ rows from partially exempt filers (1111 on open-end/reverse/business fields). Including them: 26.37% vs 26.50%. Stated in source 1.",
+    "The FFIEC's June 2026 press release announcing the 2025 snapshot is CAPTCHA-walled (403 direct and via r.jina.ai), so the release date and filer count are NOT quoted. The dataset itself is the cited source; its path names it the 2025 snapshot.",
+    "The 2025 snapshot is final for this purpose; FFIEC can publish a later dynamic file with resubmissions. If Kenneth wants, rerun on the dynamic file before 11-17; differences should be small.",
+    "'44 per 100', '33 per 100', 'roughly 12,800' and the lender spread are TORQUE arithmetic on source 1 and are labelled as such in the body and sources.",
+    "Not claimed: any cost per dead file, any share of withdrawals that are rate-shopping, any cause of the NJ-NY gap.",
+    "No hero chosen. Pick at approval via images.py --only the-43149 (Commons, licence recorded), same as issue 11.",
+    "Topic picked before the 10-20 read of posts 01-06 (the brief asked for it now). If that read points elsewhere, swap before 10-27."
+  ]
+}

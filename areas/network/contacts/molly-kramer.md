@@ -35,6 +35,7 @@ source_urls:
   - https://www.sec.gov/Archives/edgar/data/2079173/000119312525203772/d38750dex11.htm
 headline: "Credit Suisse to Santander, three weeks apart"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Molly Deale Kramer

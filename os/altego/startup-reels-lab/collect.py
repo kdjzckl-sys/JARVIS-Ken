@@ -5,10 +5,10 @@ OUT = os.path.join(S, 'raw'); os.makedirs(OUT, exist_ok=True)
 TH = os.path.join(S, 'thumbs'); os.makedirs(TH, exist_ok=True)
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 
-def run(args, t=120):
+def run(args, t=90):
     try:
         env = dict(os.environ, TEMP=os.path.join(S,'mei'), TMP=os.path.join(S,'mei'))
-        return subprocess.run([YT, '--socket-timeout', '20'] + args, capture_output=True, text=True, timeout=t, encoding='utf-8', errors='replace', env=env).stdout
+        return subprocess.run([YT, '--socket-timeout', '20'] + args, capture_output=True, text=True, timeout=min(t,90), encoding='utf-8', errors='replace', env=env).stdout
     except subprocess.TimeoutExpired:
         return ''
 
@@ -23,7 +23,7 @@ def followers(platform, handle):
             return None
     return None
 
-def collect(platform, handle, n_list=35, pick=6):
+def collect(platform, handle, n_list=35, pick=8):
     base = f"https://www.tiktok.com/@{handle}" if platform == 'tiktok' else f"https://www.youtube.com/@{handle}/shorts"
     if '=' in handle:
         handle, base = handle.split('=', 1)
@@ -34,7 +34,7 @@ def collect(platform, handle, n_list=35, pick=6):
         if len(p) == 2 and p[1].isdigit():
             rows.append((p[0], int(p[1])))
     if not rows:
-        print(handle, 'NO LIST'); return
+        print(handle, 'NO LIST'); return False
     s = sorted(rows, key=lambda r: -r[1])
     chosen = []
     for r in s[:3] + s[-2:] + [s[len(s) // 2]]:
@@ -68,13 +68,30 @@ def collect(platform, handle, n_list=35, pick=6):
     if os.environ.get("NODISK"):
         sys.stdout.reconfigure(encoding="utf-8"); print("JSONACCT", json.dumps(acct, ensure_ascii=False)); return
     with open(os.path.join(OUT, f"{platform}_{handle}.json"), "w", encoding="utf-8") as f:
-        json.dump(acct, f, ensure_ascii=False, indent=1)
+        acct["collected"] = time.strftime("%Y-%m-%d"); json.dump(acct, f, ensure_ascii=False, indent=1)
     print(handle, 'ok', len(acct['videos']), 'listed', len(rows), 'fol', fol)
+    return True
+
+LOG = os.path.join(S, 'collect_log.jsonl')
+def log(**k):
+    k['t'] = time.strftime('%Y-%m-%d %H:%M')
+    open(LOG, 'a', encoding='utf-8').write(json.dumps(k) + chr(10))
 
 if __name__ == '__main__':
+    # usage: collect.py tiktok a b c   |  collect.py youtube Handle ...
+    # One account at a time, 20s between accounts, one retry after a 60s cooldown, then log + move on.
+    # Accounts that already have raw/<platform>_<handle>.json are skipped (idempotent).
     plat = sys.argv[1]
     for h in sys.argv[2:]:
-        try:
-            collect(plat, h)
-        except Exception as e:
-            print(h, 'ACCOUNT FAIL', repr(e)[:150], flush=True)
+        if os.path.exists(os.path.join(OUT, f"{plat}_{h.split('=')[0]}.json")):
+            print(h, 'already collected'); continue
+        ok = False
+        for attempt in (1, 2):
+            try:
+                ok = collect(plat, h)
+            except Exception as e:
+                print(h, 'ACCOUNT FAIL', repr(e)[:150], flush=True)
+            if ok: break
+            if attempt == 1: time.sleep(60)
+        log(platform=plat, handle=h, status='ok' if ok else 'blocked_twice')
+        time.sleep(20)

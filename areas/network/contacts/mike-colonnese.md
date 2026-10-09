@@ -32,6 +32,7 @@ source_urls:
   - https://www.hcwco.com/services/research/meet-our-analysts/
 headline: "Modelling miners at Wainwright: which line breaks?"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Mike Colonnese

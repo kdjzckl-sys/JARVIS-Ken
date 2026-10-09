@@ -42,3 +42,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 
 ## Log
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Watch, re-check jobs.rbc.com weekly through October. CRM: blake-gwinn.md and izaac-brook.md (RBC CM New York).
+- 2026-10-07 — OUTCRY S&T insight sweep re-verify: rbccm.com campus page has no program content; jobs.rbc.com 'sophomore' search renders no listing to the fetcher (client-side shell). Aggregator: prior US deadline 2025-10-10, 2026 cycle 'October (expected)' — if it reposts it closes inside 21 days. Unconfirmed; revisit 2026-10-19 holds, check sooner if possible. CRM: blake-gwinn.md (Head of US Rates Strategy, RBC CM).

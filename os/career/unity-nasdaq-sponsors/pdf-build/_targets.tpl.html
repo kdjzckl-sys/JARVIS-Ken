@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unity x Nasdaq Sponsor Targets</title>
+<style>
+/*FONTS*/
+@page { size: Letter; margin: 0; }
+:root{
+  --navy:#0E1526; --navy2:#162036; --gold:#FFC426; --paper:#F6F4EE; --paper2:#EDEAE1;
+  --ink:#0E1526; --muted:#5B6478; --rule:#D6D1C3; --red:#B23A2E; --green:#2E6B4A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font-family:'Source Sans 3',sans-serif;font-size:9.4pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;padding:.6in .62in .55in;position:relative;overflow:hidden;page-break-after:always;background:var(--paper)}
+.page:last-child{page-break-after:auto}
+.foot{position:absolute;left:.62in;right:.62in;bottom:.3in;display:flex;justify-content:space-between;font-size:7.4pt;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;border-top:1px solid var(--rule);padding-top:5px}
+
+/* cover */
+.cover{background:var(--navy);color:#EDEAE1;padding:.75in .7in}
+.cover::before{content:"";position:absolute;inset:.28in;border:1px solid rgba(255,196,38,.45);pointer-events:none}
+.cover .wash{position:absolute;right:-2.2in;top:-1.6in;width:6.5in;height:6.5in;border-radius:50%;background:radial-gradient(circle,rgba(255,196,38,.16),rgba(255,196,38,0) 65%)}
+.cover .logo{width:2.6in;height:1.6in;margin-top:.15in}
+.cover .kicker{margin-top:.55in;font-size:8.5pt;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.cover h1{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:44pt;line-height:1.02;margin-top:.12in;color:#fff}
+.cover .sub{font-size:12pt;color:#B9C0D0;margin-top:.18in;max-width:5.6in}
+.cover .facts{margin-top:.5in;display:grid;grid-template-columns:repeat(3,1fr);gap:.18in}
+.cover .fact{border-top:2px solid var(--gold);padding-top:8px}
+.cover .fact b{display:block;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:26pt;color:#fff;line-height:1}
+.cover .fact span{font-size:8.3pt;color:#B9C0D0;letter-spacing:.04em}
+.cover .warn{margin-top:.45in;background:rgba(255,196,38,.09);border-left:3px solid var(--gold);padding:12px 14px;font-size:9.4pt;color:#E6E2D6;max-width:6.4in}
+.cover .warn b{color:var(--gold)}
+.cover .foot{color:#8A93A8;border-top-color:rgba(255,255,255,.14)}
+
+h2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:24pt;line-height:1.05;margin-bottom:4px}
+.eyebrow{font-size:7.6pt;letter-spacing:.2em;text-transform:uppercase;color:#9A7A10;font-weight:700;margin-bottom:4px}
+.lede{font-size:10pt;color:#2A3247;margin:6px 0 12px;max-width:6.9in}
+h3{font-size:10.5pt;font-weight:700;margin:14px 0 6px;letter-spacing:.01em}
+h3 .tag{font-weight:600;font-size:7.4pt;letter-spacing:.12em;text-transform:uppercase;background:var(--navy);color:var(--gold);padding:2px 6px;border-radius:2px;margin-left:6px;vertical-align:1px}
+p{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.3}
+th{text-align:left;font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1.5px solid var(--navy);padding:4px 5px}
+td{border-bottom:1px solid var(--rule);padding:5px 5px;vertical-align:top}
+td.n{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:13pt;color:#9A7A10;width:.28in;line-height:1}
+td b{font-weight:700}
+.em{font-size:7.6pt;color:var(--muted);overflow-wrap:anywhere}
+.em .pub,.em .pv{display:block;white-space:nowrap;font-size:7pt}
+.pv{color:var(--red);font-weight:700}
+.pub{color:var(--green);font-weight:700}
+.hold{display:inline-block;font-size:6.8pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:1px 5px;border-radius:2px;background:#E9E3D2;color:#6B5A1E}
+.go{background:#DCEADF;color:var(--green)}
+.no{background:#F1DCD8;color:var(--red)}
+.callout{background:var(--navy);color:#E6E2D6;padding:12px 14px;margin:10px 0;border-left:3px solid var(--gold);font-size:9pt}
+.callout b{color:var(--gold)}
+.note{background:var(--paper2);border-left:3px solid var(--muted);padding:9px 12px;margin:10px 0;font-size:8.6pt}
+.seq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}
+.seq div{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--gold);padding:8px 9px;font-size:8.2pt}
+.seq div b{display:block;font-size:9pt;margin-bottom:2px}
+.seq div i{font-style:normal;color:var(--muted);font-size:7.4pt;letter-spacing:.08em;text-transform:uppercase}
+.draft{background:#fff;border:1px solid var(--rule);padding:11px 14px;font-size:8.7pt;line-height:1.42;margin:6px 0 10px}
+.draft p{margin-bottom:6px}
+.draft .meta{font-size:7.4pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.slot{background:#FFF1C7;padding:0 3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ul{margin:4px 0 6px 16px}
+li{margin-bottom:3px}
+.corp td{font-size:8pt}
+.fit{font-size:7pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9A7A10}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="page cover">
+  <div class="wash"></div>
+  <div class="logo"><!--LOGO--></div>
+  <div class="kicker">Internal · Draft only · Nothing sends from this file</div>
+  <h1>Three or four<br>companies fund the room.</h1>
+  <p class="sub">Corporate sponsor targets for the Unity Trendsetters × Nasdaq markets half-day, plus the Seton Hall co-sponsors and the cabinet asks Unity national makes. Each target names the budget that would pay, who owns it, the way in, and who asks.</p>
+  <div class="facts">
+    <div class="fact"><b>3–4</b><span>corporate sponsors: the goal</span></div>
+    <div class="fact"><b>19</b><span>companies prospected; 14 with a named budget owner</span></div>
+    <div class="fact"><b>4</b><span>in the first wave: Lazard, Nasdaq, Citadel Securities, Bank of America</span></div>
+  </div>
+  <div class="warn"><b>Nobody on these pages has said yes.</b> This is who is most likely to, and how to ask. <b>Nasdaq has not confirmed</b>, and the date, venue and time are all TBA. Every ask describes "a Nasdaq-themed markets event we're building." No Nasdaq logo, wordmark or colour is used anywhere.</div>
+  <div class="foot"><span>Unity Trendsetters · Seton Hall chapter</span><span>Prepared 2026-10-07 · pirate sponsor research, verified sources</span></div>
+</section>
+
+<!-- ============ PAGE 2: THE PLAN ============ -->
+<section class="page">
+  <div class="eyebrow">01 · The plan</div>
+  <h2>Ask 19 companies to land four.</h2>
+  <p class="lede">Most corporate "yeses" come from a business-line budget (campus recruiting, inclusion and community engagement) rather than from a foundation. Foundations fund 501(c)(3) organisations through grant cycles; a student chapter isn't one. So every ask goes to the team that runs events, and the foundations come second.</p>
+
+  <h3>Two lanes</h3>
+  <div class="two">
+    <div class="note" style="margin:0;border-left-color:var(--gold)"><b>John Gaiters · Unity national</b><br>Companies where Unity already has a relationship or the ask is institution-to-institution: <b>Lazard, Nasdaq, Morgan Stanley, Blue Owl, PepsiCo, Walmart</b>. He also takes the Seton Hall cabinet (page 6).</div>
+    <div class="note" style="margin:0;border-left-color:var(--navy)"><b>Kenneth · chapter president</b><br>Business-line asks through campus recruiting and desk contacts: <b>Bank of America, Citadel Securities, Citi, JPMorganChase, Goldman Sachs, Prudential/PGIM, Valley, Withum</b>. He also takes the Seton Hall offices (page 5).</div>
+  </div>
+
+  <h3>Order</h3>
+  <div class="seq">
+    <div><i>Wave 0</i><b>Nasdaq question</b>John confirms whether Unity already has a Nasdaq contact before anyone writes to Nasdaq.</div>
+    <div><i>Wave 1</i><b>Four asks</b>Lazard and Nasdaq (John), Citadel Securities and Bank of America (Kenneth).</div>
+    <div><i>Wave 2</i><b>Regent firms as one conversation</b>Morgan Stanley, Blue Owl and Withum each have a regent attached. One coordinated ask through Advancement and John, never three cold notes.</div>
+    <div><i>Wave 3</i><b>Fill to four</b>Citi, JPMorganChase, Goldman Sachs, Prudential, Valley, and so on down the list until four have said yes.</div>
+  </div>
+
+  <h3>The sponsor package <span class="tag">Kenneth sets the prices</span></h3>
+  <table>
+    <tr><th>Tier</th><th>How many</th><th>What the sponsor gets (proposed)</th><th>Price</th></tr>
+    <tr><td><b>Presenting sponsor</b></td><td>1</td><td>"Presented by" on the programme, the recap and the student application; covers the breakfast or luncheon; first pick of executive seats at the 1:1 tables; the exit-survey numbers within a week</td><td>TBD</td></tr>
+    <tr><td><b>Partner sponsor</b></td><td>2–3</td><td>Name on the programme and the recap; executives at the 1:1 tables; covers student transit or a share of the venue; the exit-survey numbers</td><td>TBD</td></tr>
+    <tr><td><b>Seton Hall co-sponsors</b></td><td>in kind</td><td>School and office names on the programme; seats for students they nominate</td><td>—</td></tr>
+  </table>
+  <div class="callout"><b>Settle before the first corporate ask:</b> who receives the money. If Unity Brands Management is a 501(c)(3), foundation money can go there. If it isn't, it routes through Seton Hall. A business-line budget can pay an invoice either way. John answers this one.</div>
+  <div class="foot"><span>Unity × Nasdaq · sponsor targets</span><span>2</span></div>
+</section>
+
+<!-- ============ PAGE 3: CORPORATE 1-6 ============ -->
+<section class="page">
+  <div class="eyebrow">02 · Corporate sponsors · the strongest six</div>
+  <h2>Where the cheque is most likely to come from.</h2>
+  <p class="lede">Fit is out of 5. "Route in" lists the way in: a 1st-degree LinkedIn connection, a Seton Hall alum at the firm, a regent, or Unity national's own relationship. Every owner and email below was read on a page pirate actually opened. <span class="pv">Snippet</span> means the evidence came from a search result only.</p>
+  <table class="corp">
+    <tr><th></th><th>Company</th><th>Why they'd fund it</th><th>Budget &amp; owner</th><th>Route in</th><th>Asks</th></tr>
+    <tr><td class="n">1</td><td><b>Lazard</b><br><span class="fit">fit 5/5</span></td><td>The only target whose community-engagement owner has already sat in this room: she was on The Journey's programme. NYC, and a markets house.</td><td>Inclusion &amp; Community Engagement<br><b>Nicole Miles</b>, VP, Inclusion and Community Engagement</td><td>Unity national relationship; 1st-degree with Miles and a Lazard recruiter</td><td><span class="hold go">John</span></td></tr>
+    <tr><td class="n">2</td><td><b>Bank of America</b><br><span class="fit">fit 4/5</span></td><td>A campus recruiting team that sponsors events, plus a New Jersey market budget. S&amp;T and IB in NYC.</td><td>GCIB campus recruiting, or BofA New Jersey<br><b>Alberto Garofalo</b>, President, Bank of America New Jersey</td><td>1st-degree: a Senior Campus Recruiter in GCIB and an MD; two SHU alums at the firm</td><td><span class="hold">Kenneth</span></td></tr>
+    <tr><td class="n">3</td><td><b>Citadel Securities</b><br><span class="fit">fit 4/5</span></td><td>Publishes a <b>Campus Sponsorships</b> form for student organisations. After Nasdaq, it's the most on-theme house on the list. <span class="pv">Snippet: page blocked</span></td><td>Campus Sponsorships form<br>No named owner; apply through the form</td><td>1st-degree: Head of High Touch Equities; Head of Fixed Income Technology</td><td><span class="hold">Kenneth</span></td></tr>
+    <tr><td class="n">4</td><td><b>Nasdaq</b><br><span class="fit">fit 4/5</span></td><td>The event's theme and the obvious anchor. Its grants only go to 501(c)(3)s on a set cycle, so this is a host or partner ask, not a quick cheque.</td><td>Nasdaq Purpose / Nasdaq Foundation<br><b>Jailan Griffiths</b>, President, Nasdaq Foundation &amp; Head of Purpose<br><span class="em">foundation@nasdaq.com <span class="pub">published</span></span></td><td>1st-degree: a VP in Capital Markets Technology; a Technical Program Manager</td><td><span class="hold go">John</span></td></tr>
+    <tr><td class="n">5</td><td><b>Morgan Stanley</b><br><span class="fit">fit 4/5</span></td><td>Its education consortium funds college-student career outcomes in NYC. The Seton Hall board chair sits at the firm. Slow route, strong one.</td><td>Morgan Stanley Foundation / Institute for Inclusion<br><b>Joan Steinberg</b>, Global Head of Philanthropy</td><td>Regents: D'Alessandro (Chair) and Pagano; three SHU alum MDs</td><td><span class="hold go">John</span> via Advancement</td></tr>
+    <tr><td class="n">6</td><td><b>Prudential / PGIM</b><br><span class="fit">fit 3/5</span></td><td>Twenty minutes from campus, with a deep SHU alumni bench at PGIM. Its documented giving is Newark community grants, not NYC markets events.</td><td>Prudential Inclusive Solutions<br><b>Jasmyne Beckford</b>, Director, Inclusive Solutions</td><td>SHU alums at PGIM: an MD/PM and a VP; 1st-degree analyst</td><td><span class="hold">Kenneth</span></td></tr>
+  </table>
+  <div class="foot"><span>Unity × Nasdaq · sponsor targets · sources: 2026-10-07-corporate-sponsors.md</span><span>3</span></div>
+</section>
+
+<!-- ============ PAGE 4: CORPORATE 7-19 ============ -->
+<section class="page">
+  <div class="eyebrow">03 · Corporate sponsors · the rest of the list</div>
+  <h2>Thirteen more, to fill to four.</h2>
+  <table class="corp">
+    <tr><th></th><th>Company</th><th>Why they'd fund it</th><th>Budget &amp; owner</th><th>Route in</th><th>Asks</th></tr>
+    <tr><td class="n">7</td><td><b>Goldman Sachs</b><br><span class="fit">fit 3/5</span></td><td>A strong bench of contacts, but no public sign that it sponsors college events; the foundation targets high-school and community programmes.</td><td>Office of Corporate Engagement<br><b>Asahi Pompey</b>, Global Head; President, GS Foundation</td><td>1st-degree: two Partners; three SHU alums</td><td><span class="hold">Kenneth</span></td></tr>
+    <tr><td class="n">8</td><td><b>Citi</b><br><span class="fit">fit 3/5</span></td><td>Real youth-employability money, but the foundation funds nonprofits by RFP. The event money has to come from the business.</td><td>Citi Foundation / the business<br><b>Ed Skyler</b>, Chair, Citi Foundation</td><td>1st-degree: Head of Electronic Sales Trading, Americas; SHU alum</td><td><span class="hold">Kenneth</span></td></tr>
+    <tr><td class="n">9</td><td><b>JPMorganChase</b><br><span class="fit">fit 3/5</span></td><td>The deepest bench of contacts on the list, but the inclusion office has been restructured and no current owner is verified.</td><td>Diversity, Opportunity &amp; Inclusion, or campus recruiting<br>No named owner verified</td><td>1st-degree: equity trading and prime brokerage seats; two SHU '26 alums</td><td><span class="hold">Kenneth</span></td></tr>
+    <tr><td class="n">10</td><td><b>Withum</b><br><span class="fit">fit 3/5</span></td><td>An existing SHU partner whose CEO sits on the board of regents, and a recruiter email is published. But an accounting firm is off-theme for a markets day.</td><td>Campus Recruiting (NJ &amp; PA)<br><b>Mandy Haque</b>, Senior Campus Recruiter<br><span class="em">mhaque@withum.com <span class="pub">published</span></span></td><td>Regent: Patrick Walsh (Vice Chair; Withum CEO)</td><td><span class="hold">Kenneth</span>, regent via Advancement</td></tr>
+    <tr><td class="n">11</td><td><b>Blue Owl Capital</b><br><span class="fit">fit 3/5</span></td><td>Has a named owner of "charitable sponsorships" with a student-access background, and its CFO is a regent. No student-event track record yet.</td><td>Citizenship &amp; Belonging<br><b>Kierstyn Thayer</b>, MD, Head of Citizenship &amp; Belonging</td><td>Regent: Alan Kirshenbaum (CFO)</td><td><span class="hold go">John</span></td></tr>
+    <tr><td class="n">12</td><td><b>Valley Bank</b><br><span class="fit">fit 3/5</span></td><td>An NJ bank with a record of writing cheques to NJ college foundations. Modest size, and not a markets brand.</td><td>Corporate Social Responsibility<br><b>Bernadette Mueller</b>, EVP, Head of CSR</td><td>1st-degree: one branch contact</td><td><span class="hold">Kenneth</span></td></tr>
+    <tr><td class="n">13</td><td><b>PepsiCo</b><br><span class="fit">fit 3/5</span></td><td>Unity has worked with PepsiCo before, which makes it a cheap ask for John. A consumer brand is off-theme for a markets day.</td><td>Whichever PepsiCo team Unity used<br>No named owner verified</td><td>Unity national relationship</td><td><span class="hold go">John</span></td></tr>
+  </table>
+  <h3>Low fit: keep on the list, don't lead with them</h3>
+  <table>
+    <tr><th>Company</th><th>Owner</th><th>Why it's low</th></tr>
+    <tr><td><b>Walmart</b> <span class="fit">2/5</span></td><td>Julie Gehrki, President, Walmart Foundation</td><td>Unity precedent only. No NYC or markets angle. John's call.</td></tr>
+    <tr><td><b>American Express</b> <span class="fit">2/5</span></td><td>Madge Thomas, President, AmEx Foundation</td><td>The foundation funds nonprofit leaders, not students. Its 1st-degree contacts are better as table guests.</td></tr>
+    <tr><td><b>Provident Bank</b> <span class="fit">2/5</span></td><td>Samantha Plotino, Exec. Director, Provident Bank Foundation</td><td>Small NJ grant cycle for nonprofits; no route in.</td></tr>
+    <tr><td><b>SIFMA Foundation</b> <span class="fit">1/5</span></td><td>Melanie Mortimer, President</td><td>Takes sponsorship rather than giving it, and serves K-12. A possible content partner only.</td></tr>
+    <tr><td><b>Virtu · Jane Street</b> <span class="fit">1/5</span></td><td>None found</td><td>On-theme, but neither shows any sign of sponsoring other people's events.</td></tr>
+  </table>
+  <div class="note"><b>Excluded:</b> Intercontinental Exchange / NYSE, a competing exchange at a Nasdaq-themed event.</div>
+  <div class="foot"><span>Unity × Nasdaq · sponsor targets · sources: 2026-10-07-corporate-sponsors.md</span><span>4</span></div>
+</section>
+
+<!-- ============ PAGE 5: SHU CO-SPONSORS ============ -->
+<section class="page">
+  <div class="eyebrow">04 · Seton Hall · co-sponsors · Kenneth's lane</div>
+  <h2>Nine offices for the Seton Hall name, seats and support.</h2>
+  <p class="lede">These give the event the University's name, student seats, promotion and small dollars. They don't replace the corporate sponsors. Every title and address was read on a first-party shu.edu page on 2026-10-07.</p>
+  <table>
+    <tr><th></th><th>Person &amp; seat</th><th>Why they'd say yes</th><th>The ask</th></tr>
+    <tr><td class="n">1</td><td><b>Elven Riley</b><br>Center for Securities Trading &amp; Business Analytics<br><span class="em">elven.riley@shu.edu <span class="pub">published</span></span></td><td>Stillman rang the <b>Nasdaq closing bell on 31 Oct 2005</b> for the Center's first anniversary.</td><td>Academic co-sponsor. Does the 2005 Nasdaq relationship still have a living contact?</td></tr>
+    <tr><td class="n">2</td><td><b>Benjamin Pincus, MBA</b><br>Assoc. Dean, Assessment &amp; Engagement, Stillman<br><span class="em">benjamin.pincus@shu.edu <span class="pub">published</span></span></td><td>External engagement is his portfolio.</td><td>Stillman co-sponsorship plus transit and breakfast, $500–$1,000. He routes it to the Dean.</td></tr>
+    <tr><td class="n">3</td><td><b>Joyce A. Strawser, PhD</b><br>Dean, Stillman School of Business<br><span class="em">joyce.strawser@shu.edu <span class="pub">published</span></span></td><td>Decides anything carrying the Stillman name.</td><td>Cc'd on #2 for approval.</td></tr>
+    <tr><td class="n">4</td><td><b>Wesley Pech, PhD</b><br>Assoc. Dean, Academics &amp; Partnerships<br><span class="em">wesley.pech@shu.edu <span class="pub">published</span></span></td><td>"Partnerships" is in his title.</td><td>Backup, only if Pincus routes it here.</td></tr>
+    <tr><td class="n">5</td><td><b>Monica Burnette, PhD</b><br>VP Student Services; Co-Chair, Campus Belonging &amp; Community<br><span class="em">monica.burnette@shu.edu <span class="pub">published</span></span></td><td>Unity's premise is access to rooms students don't otherwise get into.</td><td>Student Services / CBC co-sponsor plus transit ($500), or a CBC newsletter listing.</td></tr>
+    <tr><td class="n">6</td><td><b>Jorge E. Rivera, MA</b><br>Director, The Career Center<br><span class="em">jorge.rivera@shu.edu <span class="pub">published</span></span></td><td>Runs Pirate Partners: the employers most likely to underwrite a student event.</td><td>Co-sponsorship, a Handshake listing, and one Pirate Partners employer to approach.</td></tr>
+    <tr><td class="n">7</td><td><b>Anthony Bellucci</b><br>AVP, Alumni Engagement &amp; Philanthropy<br><span class="em">anthony.bellucci@shu.edu <span class="pub">published</span></span></td><td>The University's contact point for 100,000+ alumni.</td><td>Alumni executives for the 1:1 tables. The donor question is John's, through Paparsenos.</td></tr>
+    <tr><td class="n">8</td><td><b>Chris Droussiotis</b><br>Instructor of Finance; Kinisis Ventures<br><span class="em">christakis.droussiotis@shu.edu <span class="pub">published</span></span></td><td>Already on The Journey's programme; deep NY markets network.</td><td>Faculty sponsor, a return seat, and one name for a table.</td></tr>
+    <tr><td class="n">9</td><td><b>Andrew Simon, PhD, PsyD</b><br>Exec. Director, Buccino Leadership Institute<br><span class="em">andrew.simon@shu.edu <span class="pub">published</span></span></td><td>Buccino already places students with executives.</td><td>Co-sponsor plus reserved Buccino seats.</td></tr>
+  </table>
+  <div class="foot"><span>Unity × Nasdaq · sponsor targets</span><span>5</span></div>
+</section>
+
+<!-- ============ PAGE 4: C-SUITE + REGENTS ============ -->
+<section class="page">
+  <div class="eyebrow">05 · Seton Hall · the C-suite · John Gaiters's lane</div>
+  <h2>The cabinet: seven asks for John to make.</h2>
+  <p class="lede">These go from Unity national to the University, not from a student. That level makes a funding ask appropriate. Each row has one primary ask and a smaller yes. Kenneth hands John this page, with the Nasdaq status as of the day he sends.</p>
+  <table>
+    <tr><th>Officer</th><th>Contact</th><th>John's ask</th><th>Smaller yes</th></tr>
+    <tr><td><b>Msgr. Joseph R. Reilly, STL, PhD</b><br>President (22nd), since July 2024</td><td class="em">president@shu.edu <span class="pub">published</span> (office inbox)</td><td><b>Seton Hall as host institution</b> of the event, with the President giving welcome remarks.</td><td>A letter of support naming the University as a partner.</td></tr>
+    <tr><td><b>Paul E. Fisher Jr., MPA '98</b><br>EVP and Chief of Staff</td><td class="em">paul.fisher@shu.edu <span class="pub">published</span></td><td>Cc on the President's ask. He owns the calendar and routes the decision.</td><td>The name of who decides on University-level co-sponsorship.</td></tr>
+    <tr><td><b>Edward J. Bishof '80/MBA '88</b><br>VP Finance and CFO</td><td class="em">edward.bishof1@shu.edu <span class="pub">published</span></td><td><b>A University funding line</b> for the student side: transit, breakfast and the venue share.</td><td>A seat at a table himself; he holds two Stillman degrees.</td></tr>
+    <tr><td><b>Jon Paparsenos</b><br>VP, University Advancement</td><td class="em">jon.paparsenos@shu.edu <span class="pub">published</span></td><td><b>Donor or regent underwriting</b> for the presenting tier. This is the only correct route to the regents below.</td><td>Alumni executives for the tables (the Bellucci ask on page 5 covers this).</td></tr>
+    <tr><td><b>Erik Lillquist, JD</b><br>Interim Provost and EVP</td><td class="em">erik.lillquist@shu.edu <span class="pub">published</span></td><td>Academic endorsement: the event recognised as University co-curricular programming.</td><td>Forward to the Stillman dean, where Kenneth's ask already sits.</td></tr>
+    <tr><td><b>Matthew Borowick '89/MBA '94</b><br>VP, University Relations</td><td class="em">Matthew.Borowick@shu.edu <span class="pub">published</span></td><td><b>Coverage:</b> a photographer and a University news item; Seton Hall branding on the materials.</td><td>A news item after the event.</td></tr>
+    <tr><td><b>Amy F. Newcombe, MEd '97/JD</b><br>EVP, Board Affairs &amp; University Strategy</td><td class="em">Amy.newcombe@shu.edu <span class="pub">published</span></td><td>Only if Paparsenos says yes: whether a regent should be briefed through the board office.</td><td>None. She is not a cold route to a regent.</td></tr>
+  </table>
+
+  <h3>Board of Regents with finance seats <span class="tag">via Paparsenos only</span></h3>
+  <p style="font-size:8.6pt;color:var(--muted)">This is the group that can underwrite the presenting tier. Advancement makes the ask or declines to. Nobody writes to a regent directly, John or Kenneth.</p>
+  <table>
+    <tr><th>Regent</th><th>Seat</th><th>Firm, as printed on the board page</th></tr>
+    <tr><td><b>Henry F. D'Alessandro '85</b></td><td>Chair</td><td>MD &amp; Head, Morgan Stanley Credit Partners</td></tr>
+    <tr><td><b>Patrick Walsh</b></td><td>Vice Chair</td><td>Managing Partner &amp; CEO, Withum</td></tr>
+    <tr><td><b>Alan Kirshenbaum</b></td><td>Regent</td><td>CFO, Blue Owl Capital</td></tr>
+    <tr><td><b>Jeffrey Pagano</b></td><td>Regent</td><td>Managing Director, Morgan Stanley</td></tr>
+    <tr><td><b>Edward C. Cerny</b></td><td>Regent</td><td>Managing Partner, Backcast Partners</td></tr>
+    <tr><td><b>Stephen A. Lovelette, MBA '85</b></td><td>Regent</td><td>President, JMB Financial Advisors</td></tr>
+    <tr><td><b>Juan Sebastian Agudelo '07</b></td><td>Regent</td><td>No firm printed (pipeline: Core Spaces, MD Institutional Capital Raising)</td></tr>
+  </table>
+  <div class="note"><b>Every address on this page was read on shu.edu on 2026-10-07:</b> Bishof on the Finance Division key-contacts page (note the <b>1</b>: edward.bishof1@), Borowick on University Relations staff, Fisher on his profile, Lillquist on Provost staff, Paparsenos on Advancement, Newcombe on Board Affairs, and the President's office inbox on his profile. Every ask says Nasdaq hasn't confirmed, unless by then it has.</div>
+  <div class="foot"><span>Unity × Nasdaq · sponsor targets · source: shu.edu cabinet + regents pages, read 2026-10-07</span><span>6</span></div>
+</section>
+
+
+
+<!-- ============ PAGE 7: THE WORDS ============ -->
+<section class="page">
+  <div class="eyebrow">06 · The words</div>
+  <h2>Two templates. Each sender sends their own.</h2>
+  <p class="lede">House rules: never say Nasdaq has confirmed. No "hope this finds you well" and no "pick your brain." One ask, an easy out, and a smaller yes. Fill each bracket from the target's row; if a bracket can't be filled, cut the line.</p>
+
+  <div class="draft">
+    <div class="meta">Template C · corporate sponsor · email to the budget owner</div>
+    <p><b>Subject:</b> Sponsoring a Nasdaq-themed markets day for Seton Hall students</p>
+    <p><span class="slot">[Name]</span>, <span class="slot">[one line on why this firm: from "Why they'd fund it"]</span></p>
+    <p>Unity Trendsetters runs executive-access rooms in New York, and Seton Hall is its first university chapter. Our first event, The Journey, ran on September 14: twenty Seton Hall students, each paired one-to-one with an executive for 45 minutes, no panel, and every student left with a concrete next step. The second is a Nasdaq-themed markets half-day in NYC. To be upfront: the date and venue aren't set, and Nasdaq hasn't confirmed.</p>
+    <p>We're looking for three or four sponsors. <span class="slot">[Firm]</span> as <span class="slot">[presenting / partner]</span> sponsor would <span class="slot">[cover the breakfast / student transit]</span>, put your people at the tables, and carry your name on the programme and the recap. You'd get the exit-survey numbers within a week.</p>
+    <p>If sponsorship sits with someone else at <span class="slot">[Firm]</span>, a name is enough. And if the answer is no this time, sending one person to a table would still help.</p>
+    <p style="margin:0"><span class="slot">[Kenneth Lionel, President, Unity Trendsetters (Seton Hall chapter) / John Gaiters, Unity]</span></p>
+  </div>
+
+  <div class="draft">
+    <div class="meta">Template L · Seton Hall offices · email from Kenneth</div>
+    <p><b>Subject:</b> Unity Trendsetters: co-sponsorship for a Nasdaq-themed markets event</p>
+    <p><span class="slot">[Salutation]</span> <span class="slot">[one line from "Why they'd say yes", page 5]</span></p>
+    <p>I'm Kenneth Lionel, President of the Seton Hall chapter of Unity Trendsetters (Stillman '29, Mathematical Finance). Our first event, The Journey, ran on September 14: twenty Seton Hall student seats, each student paired one-to-one with an executive for 45 minutes. The second is a Nasdaq-themed markets half-day in New York City. The date and venue aren't set, and Nasdaq hasn't confirmed.</p>
+    <p>The ask, sized for <span class="slot">[your office]</span>: <span class="slot">[the ask from page 5]</span>. In return, <span class="slot">[your office]</span> is named on the programme and the recap, gets seats for students you nominate, and receives the exit-survey numbers.</p>
+    <p style="margin:0">If this belongs with someone else in your office, a name is enough.<br>Kenneth Lionel · President, Unity Trendsetters (Seton Hall chapter)</p>
+  </div>
+  <div class="foot"><span>Unity × Nasdaq · sponsor targets</span><span>7</span></div>
+</section>
+
+</body>
+</html>

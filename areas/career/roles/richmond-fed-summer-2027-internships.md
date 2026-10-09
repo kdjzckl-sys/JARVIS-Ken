@@ -24,7 +24,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-10-06
+revisit: 2026-10-15
 ---
 
 # Federal Reserve Bank of Richmond — Summer 2027 Internships (Business · Technical)
@@ -112,3 +112,4 @@ honestly so it is never mistaken for a priority.**
 - 2026-09-08 — **Scored 69 and explicitly distinguished from SF Fed's 69:** SF Fed's gap is purely
   geography and one decision would flip it; **Richmond's gap is geography plus a weak career
   vector**, so it is an accurate 69 rather than a near-miss. Held `open` as a no-deadline fallback.
+- 2026-10-08 - revisit passed; still rolling, score 69 (<70, no packet owed). Re-dated.

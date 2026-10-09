@@ -319,3 +319,5 @@ The 10-04 voice rewrite was due 10-05 and wasn't sent. One correction: it said "
 - Gate `--level vp`: MASS 7 / SIGNAL 69, SEND (2026-10-06). 78 words, 399 characters.
 - Follow-up: none. 21 days of silence after the real send = stop (`les-00020`). The Pena intro and the Posner intro both stay gated on his reply.
 - 2026-10-06: Re-issued with the causal clause removed (extro). Nothing sent.
+
+- 2026-10-08: Draft B's call ask was dated Thu 10-08 and the message did not go out by 10-07, so it is stale. Re-dated, nothing else changed: last line now reads "Could I call Tuesday the 13th at 4?" Gate `--level vp` MASS 7 / SIGNAL 69, SEND, 78 words. Send today 10-08 or Fri 10-09; if it slips past 10-09, move the ask to Thursday the 15th at 4. Nothing sent (extro).

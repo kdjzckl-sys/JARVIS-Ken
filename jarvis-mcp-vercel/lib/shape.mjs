@@ -7,6 +7,28 @@
  * truncation, id sanitization, timestamp coercion, redaction, the write gate.
  */
 
+/**
+ * Normalize a raw env value. A launcher that does not expand `${VAR}` (or
+ * `%VAR%`) passes the placeholder through literally; that string is truthy, so
+ * read raw it would go out as a team slug, a project id or a bearer token.
+ * Empty, whitespace-only, non-string or unexpanded-placeholder values all read
+ * as UNSET (""). Anything else is returned trimmed.
+ */
+export function envValue(raw) {
+  if (typeof raw !== "string") return "";
+  const v = raw.trim();
+  if (!v) return "";
+  if (/^\$\{[^}]*\}$/.test(v)) return "";   // ${VAR} / ${VAR:-x} unexpanded
+  if (/^\$[A-Za-z_][A-Za-z0-9_]*$/.test(v)) return ""; // $VAR unexpanded
+  if (/^%[A-Za-z_][A-Za-z0-9_]*%$/.test(v)) return "";  // %VAR% unexpanded
+  return v;
+}
+
+/** True when a raw env value was a placeholder that never got expanded. */
+export function isPlaceholder(raw) {
+  return typeof raw === "string" && raw.trim() !== "" && envValue(raw) === "";
+}
+
 /** Writes are live ONLY on the exact string "1". Everything else fails closed. */
 export function writeGate(allowWriteValue) {
   return allowWriteValue === "1";

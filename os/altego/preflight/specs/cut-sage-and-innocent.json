@@ -1,0 +1,37 @@
+{
+ "id": "cut-sage-and-innocent",
+ "kind": "cut",
+ "title": "POST-PACK #3 sage-and-innocent",
+ "account": "altdotego",
+ "media": "os/altego/reels/2026-10-08b-sage-and-innocent/sage-and-innocent_1080x1920.mp4",
+ "derive": {
+  "scene_mjs": "os/altego/reels/2026-10-08b-sage-and-innocent/build/scene.mjs",
+  "timeline_json": "os/altego/reels/2026-10-08b-sage-and-innocent/out/timeline.json"
+ },
+ "labels": {
+  "shows_product": false,
+  "format_sc": "meme",
+  "format_sr": "motion_graphic",
+  "text_style": "tiktok_native",
+  "human": "none",
+  "face_first_second": false,
+  "founder_on_camera": false,
+  "on_screen_text": true,
+  "trend_audio": false,
+  "audio_mode": "music_or_unknown",
+  "transition": "hard_cut",
+  "cta_sc": "link_in_bio",
+  "cta_sr": "other",
+  "text_place": "center",
+  "hook_sc": "meme_text",
+  "hook_type": "identity",
+  "caption": "one says it won't work. one says it can't fail. you know exactly who they are.\ntag them both.\nfind out which one you are. link in bio."
+ },
+ "house": {
+  "end_card": "link_in_bio",
+  "footage": "synthetic (CSS render + original synthesized audio)",
+  "cta_link": "bio"
+ },
+ "post_pack_number": 3,
+ "label_source": "labels declared by PRISM 2026-10-08 from build source + POST-PACK/LEDGER/CRITIQUE; judgment calls, same vocab as the labs"
+}

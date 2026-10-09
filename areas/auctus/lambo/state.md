@@ -1475,3 +1475,74 @@ Also DUE TODAY (meeting stage, next_touch = 2026-10-06):
 **Signal changes (since 2026-10-05 sweep):**
 
 No new notes, replies, objections, or decision-maker changes in the contacted/meeting pool dated 2026-10-05. Both meeting deals flagged above were dispatched today (10-06) with no outcome logged for 10-05, confirming neither was completed yesterday. New sourcing activity (25 records updated 10-06) is all BMW-sourced P&C insurance leads in sourced stage — no actionable signals in the contacted/meeting pool.
+- 2026-10-08 13:37 | [Context from JARVIS/wiki/raw/agents/chairman/2026-10-08-executive-brief.md]
+--- | slug: context-from-jarviswikirawagentschairman2026-10
+
+---
+## 2026-10-08 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1318 deals — Sourced 1071, Contacted 244, Meeting 2, Lost 1. Active (workable): 246._
+
+**Overdue follow-ups (top 10 by stage value × days overdue):**
+
+1. **EFK Group** — meeting stage, 36d since 09-02 meeting w/ Randy Morales. next_touch 2026-10-06 → **2d overdue**. Call 609-393-5838, design-partner angle (fixed-scope install + monthly run fee, reduced for ROI case study). Advance to proposal or log close-lost.
+2. **Brown Harris Stevens NJ - Hoboken** — meeting stage, 49d since 08-20 warm convo (Richard Woodhold). next_touch 2026-10-06 → **2d overdue**. Ask for Maria directly at 201-478-6700. Send lead gen proposal or log close-lost.
+3. **TKR Property Services Inc.** — contacted, next_touch 2026-10-07 → **1d overdue**. Howard Mandel (718) 788-7900. HPD lapse opener: 90 bldgs, 16 expired >1yr, MDL s.325 rent recovery risk.
+4. **Carollo Management** — contacted, next_touch 2026-10-07 → **1d overdue**. Anthony Carollo 718-366-6636. HPD lapse, multi-borough PM (Queens/Brooklyn/Bronx).
+5. **Blue Wolf Capital Partners LLC** — contacted, next_touch 2026-08-28 → **41d overdue**. [STALE CALLBACK TIER — 15+ sweeps unchanged — decide: terminal outcome or channel exhausted]
+6. **Stone-Goff Partners** — contacted, next_touch 2026-08-28 → **41d overdue**. [STALE CALLBACK TIER]
+7. **Atlantic Westchester, Inc.** — contacted, next_touch 2026-08-28 → **41d overdue**. [STALE CALLBACK TIER]
+8. **The Agency Rutherford** — contacted, next_touch 2026-08-30 → **39d overdue**. Has email path: justinassociates@theagencyre.com. Send cruise draft before closing.
+9. **O'Neill Logistics** — contacted, next_touch 2026-08-31 → **38d overdue**. [STALE CALLBACK TIER]
+10. **MidCap Advisors, LLC** — contacted, next_touch 2026-08-31 → **38d overdue**. [STALE CALLBACK TIER]
+
+Stale callback tier (15+ consecutive sweeps unchanged — decide required, not more call instructions): Blue Wolf Capital Partners, Stone-Goff Partners, Atlantic Westchester, O'Neill Logistics, MidCap Advisors, CSG Partners, Levitt-Fuirst, Thalle Industries. Log terminal outcome or confirm all channels exhausted — these will not reappear as call instructions.
+
+**Stale deals** — Thresholds applied: Meeting >7d no logged outcome = stale; Contacted warm/hot >14d no activity = stale; Contacted cold >21d no activity = stale.
+
+- **Meeting (2):** Both in stale territory — EFK 36d without outcome, BHS 49d without outcome. Committed to today.
+- **Contacted stale (top by combined score):**
+  - **All Island Property Options** — HOT (fit 44 / intent 32), **50d stale** (last touch 08-19). jason@rentaloptionsmgmt.com / 631-565-7899.
+  - **Blue Island Homes** — warm (fit 50 / intent 16), **50d stale** (last touch 08-19). (646) 678-2875.
+  - **Mission Realty** — warm (fit 40 / intent 20), **50d stale** (last touch 08-19). info@myrealestatemission.com / 201-359-5843.
+  - **June-30 wave cluster** (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG Real Estate, RHO Residential, CORE Real Estate, Hudson Digs) — **100d stale**, no next_touch set. Structural gap unchanged.
+  - Board flags 216 more stale active deals (up to 100d).
+
+**Signal changes (since 2026-10-06 sweep):**
+
+1. **TKR Property Services Inc.** — moved from "call 10-07" to 1d overdue today. First time appearing overdue (was set yellow priority 10-06). No call logged for 10-07.
+2. **Carollo Management** — same pattern: call scheduled 10-07, not logged as completed, now 1d overdue.
+3. **5 new apex routings via dyno (10-08 0630):** Prine Health, Wilkin & Guttenplan PC, ThinkEquity LLC, R.F. Lafferty & Co., Hanover Bancorp — all sourced-stage leads routed to apex. Not in active contacted pool; no impact on today's call set.
+
+No new objections, DM changes, budget cycles named, or "not now" signals in the contacted or meeting pool since 10-06.
+
+---
+## 2026-10-09 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1318 deals — Sourced 1071, Contacted 244, Meeting 2, Lost 1. Active (workable): 246._
+
+**Overdue follow-ups (top 10 by stage weight × days overdue; stale callback tier excluded):**
+
+1. **EFK Group** — meeting stage, 37d since 09-02 meeting with Randy Morales. next_touch 2026-10-08 → **1d overdue** (3d since 10-06 set). Call Randy Morales 609-393-5838 — design-partner angle: fixed-scope install + monthly run fee, reduced price for ROI case study. Advance to proposal or log close-lost.
+2. **Brown Harris Stevens NJ - Hoboken** — meeting stage, 50d since 08-20 warm convo (Richard Woodhold). next_touch 2026-10-08 → **1d overdue** (3d since 10-06 set). Call 201-478-6700, ask for Maria Oblow directly. Send lead gen proposal or log close-lost. Call after 1pm per prior context.
+3. **Ed Ryan Real Estate Group** — contacted HOT (fit 44 / intent 45, score 89). next_touch 2026-09-22 → **17d overdue**. Call 631-647-4100 — navigate past Paige Ryan to signing DM; qualify Budget + Timeline.
+4. **Librett Real Estate Group** — contacted warm (fit 50 / intent 0). next_touch 2026-09-08 → **31d overdue**. Dial Steve Librett 914-636-6100. Keel Phase-0 operator angle — note: "Day 7" signal was written on 09-08 and has decayed; verify if Keel opener still applies or work general AI-ops angle.
+5. **KeyVest LLC** — contacted warm (fit 50 / intent 0). next_touch 2026-09-08 → **31d overdue**. Dial Thomas Santoro 732-597-1840. Same Keel Phase-0 note decay as Librett.
+6. **TKR Property Services Inc.** — contacted. next_touch 2026-10-07 → **2d overdue**. Call Howard Mandel (718) 788-7900. HPD lapse opener: 90 buildings, 16 expired >1yr, MDL s.325 rent recovery risk.
+7. **Carollo Management** — contacted. next_touch 2026-10-07 → **2d overdue**. Call Anthony Carollo 718-366-6636. HPD lapse, multi-borough PM (Queens/Brooklyn/Bronx).
+
+Stale callback tier (16+ consecutive sweeps — decide required, not call instructions): **Blue Wolf Capital Partners LLC** (42d), **Stone-Goff Partners** (42d), **Atlantic Westchester, Inc.** (42d), **The Agency Rutherford** (40d, intent 39 — has email path justinassociates@theagencyre.com; queue one cruise draft then close), **O'Neill Logistics** (39d), **MidCap Advisors, LLC** (39d), **CSG Partners, LLC** (38d), **Levitt-Fuirst Associates, Ltd.** (38d), **Thalle Industries, Inc.** (38d). Decision for each: log terminal outcome or confirm all channels exhausted. These do not reappear as call instructions. Clarion Capital, Tompkins Excavating, Murphy Brothers, Thompson & Bender, Garnett Station Partners, A Neumann & Associates (all 36-37d, 4 consecutive sweeps) — will cross into stale tier next run if no activity.
+
+**Stale deals** — Thresholds applied: Meeting >7d no logged outcome = stale; Contacted warm/hot >14d no activity = stale; Contacted cold >21d no activity = stale.
+
+- **Meeting (2):** Both past threshold — EFK Group 37d without outcome, BHS 50d without outcome. Final call committed today (Friday).
+- **Contacted stale (top by combined score):**
+  - **All Island Property Options** — HOT (fit 44 / intent 32), **51d stale** (last touch 08-19). jason@rentaloptionsmgmt.com / 631-565-7899.
+  - **Blue Island Homes** — warm (fit 50 / intent 16), **51d stale** (last touch 08-19). (646) 678-2875.
+  - **Mission Realty** — warm (fit 40 / intent 20), **51d stale** (last touch 08-19). info@myrealestatemission.com / 201-359-5843.
+  - **June-30 wave cluster** (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG Real Estate, RHO Residential, CORE Real Estate, Hudson Digs) — **101d stale**, no next_touch set. Structural gap unchanged.
+  - Board flags 216 more stale active deals (up to 101d).
+
+**Signal changes (since 2026-10-08 sweep):**
+
+No new log entries dated 2026-10-09 in the contacted/meeting pool prior to sweep. No new objections, replies, DM changes, budget cycles named, or explicit "not now." Pipeline signals unchanged from 10-08.

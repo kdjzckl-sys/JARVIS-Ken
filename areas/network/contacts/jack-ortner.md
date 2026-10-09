@@ -32,6 +32,7 @@ source_urls:
   - https://www.lazardassetmanagement.com/us/en_us/about/our-people/jack-ortner
 headline: "BMO cross-asset to Lazard hedged convertibles"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Jack Ortner

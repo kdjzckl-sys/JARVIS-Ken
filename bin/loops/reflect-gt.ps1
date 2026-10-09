@@ -27,7 +27,17 @@ param(
   [int]$MinDuds    = 2,
   [int]$MaxEach    = 5,
   [int]$MaxChars   = 2000,   # per snapshot
-  [int]$MaxLessons = 12
+  [int]$MaxLessons = 12,
+  # 2026-10-08 - OUTCOME IS A PARAMETER, defaults unchanged. Alt. Ego's own outcome is a
+  # beta start, not a booked call; writing it into a field named calls_booked is the
+  # semantic-drift bug gt-status already refused. The adapters in bin/loops/mkt/gt-adapt.py
+  # write `outcome_value` for Alt. Ego, and reflect-all passes these for that lane.
+  [string]$OutcomeField = "calls_booked",
+  [string]$Subject      = "Auctus posts",
+  [string]$WinPhrase    = "BOOKED CALLS",
+  [string]$DudPhrase    = "booked NONE",
+  [string]$Tag          = "calls",
+  [switch]$Force                 # ignore the evidence fingerprint
 )
 $ErrorActionPreference = "Stop"
 function NoOp([string]$m) { Write-Output ("reflect-gt: no-op - {0}" -f $m); exit 0 }
@@ -47,12 +57,13 @@ foreach ($ln in (Get-Content -LiteralPath $Store -Encoding UTF8)) {
   if ([string]::IsNullOrWhiteSpace($t)) { continue }
   try { $rows += ($t | ConvertFrom-Json) } catch { }
 }
-$measured = $rows | Where-Object { $_.calls_booked -ne $null }
-$winners  = @($measured | Where-Object { [int]$_.calls_booked -gt 0 }  | Sort-Object { [int]$_.calls_booked } -Descending | Select-Object -First $MaxEach)
-$duds     = @($measured | Where-Object { [int]$_.calls_booked -eq 0 } | Select-Object -First $MaxEach)
+function OV($r) { $p = $r.PSObject.Properties[$OutcomeField]; if ($p) { return $p.Value } return $null }
+$measured = $rows | Where-Object { (OV $_) -ne $null }
+$winners  = @($measured | Where-Object { [int](OV $_) -gt 0 }  | Sort-Object { [int](OV $_) } -Descending | Select-Object -First $MaxEach)
+$duds     = @($measured | Where-Object { [int](OV $_) -eq 0 } | Select-Object -First $MaxEach)
 if ($winners.Count -lt $MinWinners -or $duds.Count -lt $MinDuds) {
-  NoOp ("not enough signal yet: {0} call-booking post(s), {1} zero-call post(s); need >= {2} and >= {3}" -f `
-    $winners.Count, $duds.Count, $MinWinners, $MinDuds)
+  NoOp ("not enough signal yet: {0} winning post(s), {1} zero-outcome post(s) on {2}; need >= {3} and >= {4}" -f `
+    $winners.Count, $duds.Count, $OutcomeField, $MinWinners, $MinDuds)
 }
 
 # --- 2. Pull the snapshot text ----------------------------------------------
@@ -81,8 +92,8 @@ function Snap($r) {
   }
   return $r.hook
 }
-$wBlock = ($winners | ForEach-Object { "[calls=$($_.calls_booked)] " + (Snap $_) }) -join "`n---`n"
-$dBlock = ($duds    | ForEach-Object { "[calls=0] " + (Snap $_) }) -join "`n---`n"
+$wBlock = ($winners | ForEach-Object { "[$Tag=$(OV $_)] " + (Snap $_) }) -join "`n---`n"
+$dBlock = ($duds    | ForEach-Object { "[$Tag=0] " + (Snap $_) }) -join "`n---`n"
 
 $critBlock = ""
 try { $rb = ((Get-Content -LiteralPath $Rubric -Raw) -replace "^\xEF\xBB\xBF","") | ConvertFrom-Json
@@ -99,19 +110,29 @@ if (-not $led.Exists) { $led.Header = @("# Lessons","","## Lessons (newest first
 $ledgerView = Get-LedgerPrompt $led
 if (-not $ledgerView) { $ledgerView = "(none yet)" }
 
+# EVIDENCE FINGERPRINT (2026-10-08). reflect-gt-decisions has had one since 08-15; this
+# script had none, so once a content lane crossed the floor it would have spent a Sonnet
+# call EVERY night re-deriving lessons from the same rows. Same outcome set -> no-op.
+$fpSrc = "{0}|w={1}|d={2}" -f $OutcomeField, `
+  ((@($winners | ForEach-Object { "{0}:{1}" -f $_.id, (OV $_) }) | Sort-Object) -join ','), `
+  ((@($duds    | ForEach-Object { [string]$_.id }) | Sort-Object) -join ',')
+$sha = [System.Security.Cryptography.SHA256]::Create()
+$evFp = "gt-" + (-join ($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($fpSrc))[0..7] | ForEach-Object { $_.ToString('x2') }))
+if (-not $Force -and $led.Fingerprint -eq $evFp) { NoOp ("outcome evidence unchanged since last pass ({0}) - not re-asking" -f $evFp) }
+
 # --- 4. Contrast winners vs duds -------------------------------------------
 $prompt = @"
-You find what actually drives real-world outcomes. Below are Auctus posts that BOOKED CALLS and posts that went live and booked NONE, plus the quality rubric.
+You find what actually drives real-world outcomes. Below are $Subject that $WinPhrase and $Subject that went live and $DudPhrase, plus the quality rubric.
 
 Name at most 2 concrete, FALSIFIABLE lessons that distinguish the call-bookers from the duds - a rule the next draft can apply. Ground each in the actual text (quote the tell). Ignore differences that are plausibly noise given the small sample. If there is no honest, non-obvious distinction, respond with exactly: NONE
 
 RUBRIC (for shared vocabulary):
 $critBlock
 
-POSTS THAT BOOKED CALLS:
+POSTS THAT $($WinPhrase.ToUpper()):
 $wBlock
 
-POSTS THAT BOOKED NONE:
+POSTS THAT $($DudPhrase.ToUpper()):
 $dBlock
 
 LESSONS ALREADY ON FILE (id, then how often the evidence has supported or undercut each):
@@ -159,6 +180,7 @@ if (Test-Path $ledgerLib) {
 }
 if ([string]::IsNullOrWhiteSpace($out)) { NoOp "reflector returned nothing" }
 
+$curate = Join-Path $PSScriptRoot "curate.ps1"
 $cands = $out.Trim() -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ }
 $deltas=@()
 foreach ($c in $cands) {
@@ -171,18 +193,22 @@ foreach ($c in $cands) {
   if ($l -notmatch '^(ADD|REINFORCE|CONTRADICT|RETIRE)\s*\|') { continue }
   $deltas += $l
 }
-if (-not $deltas) { NoOp "no honest ground-truth distinction found" }
+if (-not $deltas) {
+  # A NONE on this evidence is a real answer: stamp the fingerprint (curate is the only
+  # writer) so the same rows are not re-asked tomorrow.
+  & powershell -NoProfile -ExecutionPolicy Bypass -File $curate -Ledger $Ledger -RetireOnly -Cap $MaxLessons -Fingerprint $evFp | Out-Null
+  NoOp "no honest ground-truth distinction found (fingerprinted $evFp)"
+}
 
 # --- 5. Hand the deltas to the curator -------------------------------------
-# -FromGt: these are REAL outcomes (booked calls), so a CONTRADICT here retires a
-# conflicting judge-taste lesson outright. Delta goes via a FILE - `powershell -File`
-# cannot bind a [string[]] (memory/project_ps1_file_array_param_trap.md).
-$curate    = Join-Path $PSScriptRoot "curate.ps1"
+# -FromGt: these are REAL outcomes (booked calls, beta starts), so a CONTRADICT here
+# retires a conflicting judge-taste OR [MKT] lesson outright. Delta goes via a FILE -
+# `powershell -File` cannot bind a [string[]] (memory/project_ps1_file_array_param_trap.md).
 $deltaFile = Join-Path $env:TEMP ("gtcontent-delta-" + [guid]::NewGuid().ToString("N") + ".txt")
 [System.IO.File]::WriteAllText($deltaFile, (($deltas -join "`r`n") + "`r`n"), (New-Object System.Text.UTF8Encoding($false)))
 try {
   & powershell -NoProfile -ExecutionPolicy Bypass -File $curate `
-      -Ledger $Ledger -DeltaFile $deltaFile -FromGt -Cap $MaxLessons
+      -Ledger $Ledger -DeltaFile $deltaFile -FromGt -Cap $MaxLessons -Fingerprint $evFp
 } finally { Remove-Item -LiteralPath $deltaFile -Force -ErrorAction SilentlyContinue }
 Write-Output ("reflect-gt: {0} delta(s) from {1} winner / {2} dud posts" -f $deltas.Count, $winners.Count, $duds.Count)
 exit 0

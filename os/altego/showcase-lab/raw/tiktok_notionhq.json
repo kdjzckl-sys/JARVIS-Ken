@@ -1,0 +1,400 @@
+{
+ "platform": "tiktok",
+ "handle": "notionhq",
+ "cohort": "showcaser",
+ "why": "Prosumer SaaS; mixes screen recordings, campus/identity posts and AI-agent demos.",
+ "collected": "2026-10-07",
+ "listed_n": 35,
+ "median_views_listed": 11200,
+ "listing": [
+  {
+   "id": "7644332647266700557",
+   "views": 21100,
+   "duration": 61.0,
+   "pos": 0
+  },
+  {
+   "id": "7620514580271303949",
+   "views": 31100,
+   "duration": 66.0,
+   "pos": 1
+  },
+  {
+   "id": "7618699850628058382",
+   "views": 10200,
+   "duration": 25.0,
+   "pos": 2
+  },
+  {
+   "id": "7615765180567358733",
+   "views": 12600,
+   "duration": 12.0,
+   "pos": 3
+  },
+  {
+   "id": "7607969837016435981",
+   "views": 12000,
+   "duration": 13.0,
+   "pos": 4
+  },
+  {
+   "id": "7606499805724003598",
+   "views": 38400,
+   "duration": 8.0,
+   "pos": 5
+  },
+  {
+   "id": "7605307566440107277",
+   "views": 6701,
+   "duration": 61.0,
+   "pos": 6
+  },
+  {
+   "id": "7598369108651986190",
+   "views": 9895,
+   "duration": 13.0,
+   "pos": 7
+  },
+  {
+   "id": "7597675152679161101",
+   "views": 6860,
+   "duration": 92.0,
+   "pos": 8
+  },
+  {
+   "id": "7595344542514138381",
+   "views": 9073,
+   "duration": 60.0,
+   "pos": 9
+  },
+  {
+   "id": "7594958149208100110",
+   "views": 5630,
+   "duration": 31.0,
+   "pos": 10
+  },
+  {
+   "id": "7592743066344197389",
+   "views": 127200,
+   "duration": 7.0,
+   "pos": 11
+  },
+  {
+   "id": "7585691812229139726",
+   "views": 25600,
+   "duration": 41.0,
+   "pos": 12
+  },
+  {
+   "id": "7570069332600950030",
+   "views": 90300,
+   "duration": 52.0,
+   "pos": 13
+  },
+  {
+   "id": "7568661494737423630",
+   "views": 17700,
+   "duration": 13.0,
+   "pos": 14
+  },
+  {
+   "id": "7567190367091576119",
+   "views": 15500,
+   "duration": 14.0,
+   "pos": 15
+  },
+  {
+   "id": "7566820580784098573",
+   "views": 9332,
+   "duration": 53.0,
+   "pos": 16
+  },
+  {
+   "id": "7567125023463460109",
+   "views": 7106,
+   "duration": 7.0,
+   "pos": 17
+  },
+  {
+   "id": "7565966610461232439",
+   "views": 5523,
+   "duration": 43.0,
+   "pos": 18
+  },
+  {
+   "id": "7565967952437087502",
+   "views": 4575,
+   "duration": 52.0,
+   "pos": 19
+  },
+  {
+   "id": "7565964723708103950",
+   "views": 4084,
+   "duration": 22.0,
+   "pos": 20
+  },
+  {
+   "id": "7564836959353310478",
+   "views": 6397,
+   "duration": 35.0,
+   "pos": 21
+  },
+  {
+   "id": "7561969986114194701",
+   "views": 14400,
+   "duration": 40.0,
+   "pos": 22
+  },
+  {
+   "id": "7561230821969939743",
+   "views": 7670,
+   "duration": 16.0,
+   "pos": 23
+  },
+  {
+   "id": "7559341939938676023",
+   "views": 12100,
+   "duration": 9.0,
+   "pos": 24
+  },
+  {
+   "id": "7557043823063452942",
+   "views": 30600,
+   "duration": 77.0,
+   "pos": 25
+  },
+  {
+   "id": "7556744876906335501",
+   "views": 7575,
+   "duration": 40.0,
+   "pos": 26
+  },
+  {
+   "id": "7554245760376720653",
+   "views": 31900,
+   "duration": 23.0,
+   "pos": 27
+  },
+  {
+   "id": "7553447921400777997",
+   "views": 8310,
+   "duration": 33.0,
+   "pos": 28
+  },
+  {
+   "id": "7553448288444288269",
+   "views": 5820,
+   "duration": 41.0,
+   "pos": 29
+  },
+  {
+   "id": "7553444334834699575",
+   "views": 11200,
+   "duration": 13.0,
+   "pos": 30
+  },
+  {
+   "id": "7553047948750359863",
+   "views": 6261,
+   "duration": 41.0,
+   "pos": 31
+  },
+  {
+   "id": "7551093157111401742",
+   "views": 15200,
+   "duration": 15.0,
+   "pos": 32
+  },
+  {
+   "id": "7546024163610266935",
+   "views": 65000,
+   "duration": 11.0,
+   "pos": 33
+  },
+  {
+   "id": "7543006978700872973",
+   "views": 29300,
+   "duration": 32.0,
+   "pos": 34
+  }
+ ],
+ "videos": [
+  {
+   "id": "7592743066344197389",
+   "title": "Not what I signed up for…",
+   "description": "Not what I signed up for…",
+   "upload_date": "20260107",
+   "timestamp": 1767823291,
+   "duration": 7,
+   "view_count": 127200,
+   "like_count": 8216,
+   "comment_count": 57,
+   "repost_count": 119,
+   "channel_follower_count": null,
+   "uploader": "notionhq",
+   "track": "While drinking strong green tea",
+   "artist": "KCNX",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@notionhq/video/7592743066344197389",
+   "language": null,
+   "url": "https://www.tiktok.com/@notionhq/video/7592743066344197389",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 1
+  },
+  {
+   "id": "7570069332600950030",
+   "title": "We got you, @brettsbites! From one social media girly to another.",
+   "description": "We got you, @brettsbites! From one social media girly to another.",
+   "upload_date": "20251108",
+   "timestamp": 1762562100,
+   "duration": 52,
+   "view_count": 90300,
+   "like_count": 354,
+   "comment_count": 15,
+   "repost_count": 43,
+   "channel_follower_count": null,
+   "uploader": "notionhq",
+   "track": "original sound - Notion",
+   "artist": "Notion",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@notionhq/video/7570069332600950030",
+   "language": null,
+   "url": "https://www.tiktok.com/@notionhq/video/7570069332600950030",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 2
+  },
+  {
+   "id": "7546024163610266935",
+   "title": "A simple life.",
+   "description": "A simple life.",
+   "upload_date": "20250904",
+   "timestamp": 1756945699,
+   "duration": 11,
+   "view_count": 65000,
+   "like_count": 339,
+   "comment_count": 8,
+   "repost_count": 17,
+   "channel_follower_count": null,
+   "uploader": "notionhq",
+   "track": "original sound - Notion",
+   "artist": "Notion",
+   "width": 1080,
+   "height": 1080,
+   "webpage_url": "https://www.tiktok.com/@notionhq/video/7546024163610266935",
+   "language": null,
+   "url": "https://www.tiktok.com/@notionhq/video/7546024163610266935",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 3
+  },
+  {
+   "id": "7553444334834699575",
+   "title": "Who is he? 👀",
+   "description": "Who is he? 👀",
+   "upload_date": "20250924",
+   "timestamp": 1758673338,
+   "duration": 13,
+   "view_count": 11200,
+   "like_count": 164,
+   "comment_count": 14,
+   "repost_count": 16,
+   "channel_follower_count": null,
+   "uploader": "notionhq",
+   "track": "original sound - Notion",
+   "artist": "Notion",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@notionhq/video/7553444334834699575",
+   "language": null,
+   "url": "https://www.tiktok.com/@notionhq/video/7553444334834699575",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 18
+  },
+  {
+   "id": "7565967952437087502",
+   "title": "Día 7 productivo en NYC ft @soylusette",
+   "description": "Día 7 productivo en NYC ft @soylusette",
+   "upload_date": "20251028",
+   "timestamp": 1761695100,
+   "duration": 52,
+   "view_count": 4575,
+   "like_count": 25,
+   "comment_count": 1,
+   "repost_count": 1,
+   "channel_follower_count": null,
+   "uploader": "notionhq",
+   "track": "original sound - Notion",
+   "artist": "Notion",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@notionhq/video/7565967952437087502",
+   "language": null,
+   "url": "https://www.tiktok.com/@notionhq/video/7565967952437087502",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 34
+  },
+  {
+   "id": "7565964723708103950",
+   "title": "A trip is coming up, but I am slammed with work, unfinished projects,...",
+   "description": "A trip is coming up, but I am slammed with work, unfinished projects, and deadlines— let’s get it done! | Credit: @alyona_usa",
+   "upload_date": "20251027",
+   "timestamp": 1761608700,
+   "duration": 22,
+   "view_count": 4084,
+   "like_count": 17,
+   "comment_count": 2,
+   "repost_count": 3,
+   "channel_follower_count": null,
+   "uploader": "notionhq",
+   "track": "original sound - Notion",
+   "artist": "Notion",
+   "width": 720,
+   "height": 1280,
+   "webpage_url": "https://www.tiktok.com/@notionhq/video/7565964723708103950",
+   "language": null,
+   "url": "https://www.tiktok.com/@notionhq/video/7565964723708103950",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 35
+  },
+  {
+   "id": "7606499805724003598",
+   "title": "We just want to talk. ",
+   "description": "We just want to talk. ",
+   "upload_date": "20260213",
+   "timestamp": 1771026260,
+   "duration": 8,
+   "view_count": 38400,
+   "like_count": 974,
+   "comment_count": 44,
+   "repost_count": 45,
+   "channel_follower_count": null,
+   "uploader": "notionhq",
+   "track": "snowfall",
+   "artist": "Øneheart, reidenshi",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@notionhq/video/7606499805724003598",
+   "language": null,
+   "url": "https://www.tiktok.com/@notionhq/video/7606499805724003598",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 4
+  }
+ ],
+ "listing_views_refreshed": {
+  "7592743066344197389": 127200,
+  "7570069332600950030": 90300,
+  "7546024163610266935": 65000,
+  "7553444334834699575": 11200,
+  "7565967952437087502": 4575,
+  "7565964723708103950": 4084,
+  "7606499805724003598": 38400
+ }
+}

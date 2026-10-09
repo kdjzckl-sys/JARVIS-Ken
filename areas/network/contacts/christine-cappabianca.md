@@ -33,6 +33,7 @@ source_urls:
   - https://www.linkedin.com/in/christine-cappabianca-b55b2913
 headline: "Merging Voya's Machine Intelligence and Quant suites"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Christine Cappabianca

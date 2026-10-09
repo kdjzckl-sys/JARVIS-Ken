@@ -87,3 +87,4 @@ application lands on the same candidate record as the first — that is normal, 
 - 2026-09-22 - **RE-VERIFIED, HELD.** Greenhouse
   `.../gardacp/jobs/6163540004` **HTTP 200**, *"Trading Analyst Intern, Credit"*, `updated_at 2026-09-14`.
   Rolling. 19 days stale before this check.
+- 2026-10-09 — Re-verified first-party in the OUTCRY small-firm-2027 sweep: Greenhouse board `gardacp` lists this requisition (14 jobs on the board; Rates/Credit/Mortgages updated_at 2026-09-14, Trading Assistant 2026-09-29). Still live, still no close date. Firm size from Form ADV Part 1A Item 5.A: **224 employees** (CRD 282439, annual amendment 2026-03-27) = Tier B in `os/career/small-firm-2027/firms.md`.

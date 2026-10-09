@@ -2,7 +2,7 @@
 employer: Bain & Company
 role: Consulting Kickstart
 lane: corp-dev
-status: open
+status: closed
 term: "Three-part virtual webinar series held in October 2026"
 class_years: "Verbatim: \"We welcome second-year (sophomore) undergraduate students attending a four-year university in the United States or Canada.\" Restated in the FAQ: \"Consulting Kickstart is intended for second-year (sophomore) undergraduate students attending a four year university in the United States or Canada.\" GPA, major, demographic criteria: stated: none. NO graduation year or window is stated anywhere - eligibility is expressed purely as academic STANDING."
 eligible: yes
@@ -214,3 +214,4 @@ If the portal asks for a short background summary rather than a file. All from t
 - 2026-10-01 — re-verified bain.com (HTTP 200): "Submit your application by Monday, October 5th at 11:59pm PST." Unchanged. 4 days.
 - 2026-10-02 - re-verified first-party: "Submit your application by Monday, October 5th at 11:59pm PST." Unchanged. cv REVIEW (MASTER vs table FINANCE) HELD on purpose: this is a consulting-programme registration, not a corp-dev seat, and the free-text answer cites the Consult Your Community engagement that MASTER carries. Reason is in the ats: field. REVIEW, not MISSING.
 - 2026-10-04 - re-verified bain.com (WebFetch): "Submit your application by Monday, October 5th at 11:59pm PST." Unchanged. 1 day.
+- 2026-10-08 - CLOSED. Deadline 2026-10-05 11:59pm PST passed with `applied:` empty; registration URL now 302s away / sweep reads 404. Not submitted.

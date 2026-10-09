@@ -182,6 +182,15 @@ gate was right"). The non-circular alternative needs volume that does not exist 
 circular or empty. It gets wired when the funnel has stage-change volume at the far
 end, and the rule will be distributional (advance rate by rank band), not per-deal.
 
+### the [MKT] market-evidence lanes (2026-10-08)
+
+Not loops, so they get no row in the table; `coverage.ps1` prints them in their own section
+and adds an `MKT` column per loop. Each lab output is checked for age only (no parse): older than
+`lab_stale_days` (30) reads **STALE**, absent reads **MISSING**, so a lab that stops feeding is
+visible instead of fossilising in the ledgers. The held-for-Kenneth count and the `[GT]` adapter
+state go into the morning brief via `-Markdown`. Neither fails `-Strict`: a stale lab is a
+prompt to re-run it, not a broken loop.
+
 ### hermes-mail
 
 **Deliberately NOT wired**, carried over from Phase 1. Its triage store holds one file

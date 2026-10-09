@@ -33,6 +33,7 @@ source_urls:
   - https://www.rseelaus.com/about/
 headline: "The analyst development program at R. Seelaus"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Annie Seelaus
@@ -147,3 +148,12 @@ I study Math Finance at Seton Hall, about half an hour from your office, and cov
 
 Kenneth
 ```
+
+
+## 2026-10-09 — House collision: `benjamin-seelaus.md` now opens R. Seelaus FIRST (extro, OUTCRY small-firm-2027)
+
+- **Ben Seelaus (COO) was entered as R. Seelaus door #1, planned 2026-10-15.** His hook is S-grade: his own rates note dated 2022-02-11 called a 25bp March hike while the market priced "75+% chance of a 50bps hike", and the FOMC hiked 25 on 2022-03-16. He is also the executive quoted on the firm's trading-floor hires (Rich Singh, Rohit Thapliyal). He has more documented say over a floor seat than this file.
+- **This file's 11-09 touch must not fire until Ben's resolves:** 21 days of silence after Ben's actual send. If Ben replies, re-derive this draft from his answer, or drop it. That gate is IN ADDITION to `blocked_by: matthew-sosland.md`, which stays.
+- **CORRECTION: Quentin Murray IS current.** The firm's CMS people record (published 2026-08-20) reads "Head of Sales and Trading, R. Seelaus & Co."; FINRA Form BD lists him as HEAD OF SALES AND TRADING; BrokerCheck CRD 1032639 shows him at R. Seelaus since 2017-06-21 (researcher). The "do not resurrect him" note above is superseded. He was not entered this pass (one new door per house). He is the next door after Ben.
+- **CORRECTION: the firm is now in Chatham, NJ** (26 Main Street, Suite 300; FINRA main office), not Summit. The 2026-09-28 draft above says "a fixed income floor in Summit". Fix that, or cut the location, before it goes. That draft is also in the pre-kenneth-t1 format ("Ms. Seelaus -").
+- First-party facts for a rewrite (CMS people record, 2026-08-20): she "spent nine years with HSBC, beginning in the Graduate Training program", "joined R. Seelaus in 2009 to lead the firm's expanding sales and trading department and took over as CEO in 2015", grew up in Summit, attended Oak Knoll School, and played Division I varsity ice hockey at Princeton. Lead only (researcher, CMS episodes API): her SEE Change podcast episode of 2026-09-23 featured lacrosse athletes (a Chatham HS and Stanford player who coaches Summit girls' lacrosse). It may be a lacrosse hook; re-read it before using.

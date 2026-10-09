@@ -3,10 +3,10 @@ title: Agentic RL Training
 type: concept
 created: 2026-07-01
 last_updated: 2026-09-04
-sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug]
+sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug, 2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te]
 tags: [reinforcement-learning, llm-agents, deep-research, training-paradigm]
 status: stub
-last_updated: 2026-10-01
+last_updated: 2026-10-09
 ---
 
 # Agentic RL Training
@@ -138,6 +138,7 @@ Ninth axis: RLVR where the reward signal is constructed from symbolic domain ver
 - [[2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold]] — verifier-guided RLVR; symbolic verifiers as reward signal; P1/P2/P3 evaluation decomposition; RLVR +21.52pp on reasoning depth, symbolic verification provides answer-reliability gain; gold-anchored QLoRA initialization; abstract only
 - [[2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents]] — SkillMaster; DualAdv-GRPO for autonomous skill mastery; trajectory-informed review + counterfactual utility on probe tasks; +8.8% ALFWorld / +9.3% WebShop vs. SOTA; agents become self-improving skill managers; abstract only
 - [[2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug]] — "Survival is the Only Reward"; environment-mediated selection replaces reward function entirely; NSL (negative-space learning) = improvement through persistence + pruning under consolidation pressure; no proxy → reward hacking evolutionarily unstable; meta-learning strategies emerge without explicit instruction; abstract only
+- [[2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te]] — MDLMs as steerable text-based world models for agentic RL; bidirectional anchor-aware denoising outperforms AR LMs 4× parameter size on coherence, groundedness, rollout diversity; GRPO + deterministic state checks; 47% absolute OOD gains (ScienceWorld/ALFWorld/AppWorld); 239,403 grounded trajectories; abstract only
 
 ## Eighth axis: CORAL — Autonomous Multi-Agent Evolution (2026-09-04)
 
@@ -198,6 +199,27 @@ This axis diverges from all ten prior axes in one fundamental way: it removes th
 
 One source only, abstract only — treat all claims as preliminary. See [[negative-space-learning]] for the agent-side process and [[environment-mediated-selection]] for the selection mechanism.
 
+## Twelfth axis: MDLMs as Steerable Text-Based World Models (2026-10-09)
+
+This axis diverges from all eleven prior axes in what it targets: not the reward signal, training distribution, sampling strategy, memory policy, retrieval approach, or reward-free selection mechanism — but the **architecture of the world model** used as the training environment.
+
+**The core argument**: autoregressive LMs, when used as world models, suffer from left-to-right generation bias that prevents conditioning on globally interdependent state anchors. Text-based RL environments require conditioning on: tool schemas, prior turns, domain rules, and expected outcomes — all of which are globally interdependent. An AR model generating state tokens from left to right commits to early tokens before processing later anchors, introducing structural incoherence in the simulated trajectory. MDLMs use bidirectional anchor-aware denoising, resolving all five components simultaneously.
+
+**Formalization**: the paper formalizes text-based world modeling as a steerable transition-dynamics problem with five decomposed components — initial state, task context, tool schemas, domain rules, and steering directives. "Steerable" means the steering directives can be varied at test time to generate diverse rollouts on demand.
+
+**Key results** (abstract only; treat as preliminary):
+- MDLMs outperform AR LMs over 4× their parameter size on coherence, groundedness, and rollout diversity at comparable inference latency
+- GRPO training with deterministic state checks enables zero-shot transfer: up to 47% absolute gains on three OOD environments (ScienceWorld, ALFWorld, AppWorld) across 1.2B–7B backbones (LFM2.5, Qwen3, Mistral) — no environment-specific fine-tuning
+- Dataset: 239,403 grounded state-action trajectories, 9 environments, 12 frontier model families
+
+**Positioning against prior eleven axes**:
+- Axes 1–11 all take the world-model architecture as fixed (typically AR) and optimize the policy, reward signal, curriculum, sampling, retrieval, or selection mechanism.
+- This axis asks: what if the architecture of the world model itself is the bottleneck? And shows: for text-based environments with globally interdependent state anchors, yes — AR architecture is structurally limited, MDLMs close the gap.
+
+**Implication for this cluster**: the "world model quality" variable was previously unexamined. If AR world models systematically underestimate rollout diversity, every prior axis that uses AR world models as training environments may be working in a regime of artificially constrained diversity. This axis adds an architectural upstream gate to all prior training-regime work.
+
+Abstract only — one source. See [[masked-diffusion-language-models]] for the model class and [[text-based-world-modeling]] for the paradigm.
+
 ## Related
 
 - [[jarvis]] — runs Claude-based research agents; Claude-4.5 Sonnet is a comparison baseline in the LiteResearcher paper
@@ -219,3 +241,5 @@ One source only, abstract only — treat all claims as preliminary. See [[negati
 - [[frozen-llm-skill-routing]] — skill selection at inference time; pairs with SkillMaster (create/refine) as complementary lifecycle layers
 - [[negative-space-learning]] — concept hub for the 11th axis; improvement through pruning under consolidation pressure, not reward maximization; founding source arXiv:2601.12310
 - [[environment-mediated-selection]] — concept hub for the 11th axis; world-side selection mechanism; no proxy → reward hacking evolutionarily unstable; founding source arXiv:2601.12310
+- [[masked-diffusion-language-models]] — the model class for the 12th axis; bidirectional anchor-aware denoising as world model architecture; founding source arXiv:2607.16204
+- [[text-based-world-modeling]] — the paradigm formalized by the 12th axis; steerable transition-dynamics decomposition (initial state / task context / tool schemas / domain rules / steering directives); founding source arXiv:2607.16204

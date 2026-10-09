@@ -31,6 +31,7 @@ source_urls:
   - https://resources.wisdomtree.com/2025economicmarketoutlook/authors
 headline: "Power Your Advice: rates as 'historical normalcy'"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Kevin Flanagan

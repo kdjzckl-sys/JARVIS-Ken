@@ -1,0 +1,91 @@
+{
+ "id": "altego-launch-interactive-golden",
+ "account": "altego",
+ "platform": "local",
+ "extracted": "2026-10-07",
+ "status": "ok",
+ "duration_s": 20.0,
+ "fps": 30.0,
+ "width": 1080,
+ "height": 1920,
+ "aspect": "9:16",
+ "n_cuts": 6,
+ "cuts": [
+  3.2,
+  5.4,
+  8.4,
+  11.4,
+  14.4,
+  17.4
+ ],
+ "cuts_per_10s": 3.0,
+ "shot_median_s": 3.0,
+ "shot_mean_s": 2.86,
+ "shot_max_s": 3.2,
+ "first_cut_s": 3.2,
+ "cuts_first_3s": 0,
+ "ti_mean": 6.2,
+ "ti_in_shot": 5.72,
+ "ti_first_3s": 0.71,
+ "si_mean": 135.12,
+ "yavg": 147.81,
+ "sat": 9.2,
+ "has_audio": true,
+ "scd_threshold": 10.0,
+ "cut_detector": "pixel-diff spike (floor 12.0, 3x local median, 32px mask)",
+ "scd_cuts": [
+  5.4,
+  17.4
+ ],
+ "dips_to_black": 0,
+ "hard_cuts": [
+  3.2,
+  5.4,
+  8.4,
+  11.4,
+  14.4,
+  17.4
+ ],
+ "soft_transitions": [],
+ "soft_share": 0.0,
+ "scd_peaks": [
+  [
+   3.2,
+   5.5
+  ],
+  [
+   5.4,
+   10.9
+  ],
+  [
+   8.4,
+   8.6
+  ],
+  [
+   17.4,
+   33.8
+  ]
+ ],
+ "lufs": -13.9,
+ "lra": 0.6,
+ "true_peak": -2.6,
+ "lufs_first_s": -14.8,
+ "asr_track": null,
+ "speech_words": null,
+ "speech_wps": null,
+ "sheet": "keyframes/altego-launch-interactive-golden.jpg",
+ "sheet_times": [
+  0.1,
+  1.0,
+  2.0,
+  3.0,
+  3.4,
+  5.6,
+  8.6,
+  8.8,
+  11.6,
+  14.4,
+  14.6,
+  17.6
+ ]
+}

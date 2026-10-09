@@ -1,0 +1,39 @@
+{
+  "n": 13,
+  "slug": "the-59-percent",
+  "date": "2026-11-24",
+  "read": 6,
+  "title": "The 59%",
+  "h1": "59% of title firms saw a fake seller.<br>Two years earlier, <em>28%.</em>",
+  "standfirst": "ALTA's new survey says more than half of title firms had a seller impersonation attempt in 2025. New Jersey has the second-most FBI-reported cases in the State's own count, and requires no license of a settlement agent. The red flags need no search to spot. Twice as many firms say they catch it later.",
+  "blurb": "ALTA 2026: 59% of title firms saw a seller impersonation attempt in 2025, up from 28%. NJ has about 135 FBI-reported cases since 2020.",
+  "card": "ALTA's September study: 59% of title firms reported at least one seller impersonation attempt in 2025, against 28% two years earlier. New Jersey's State Commission of Investigation counts about 135 FBI-reported cases here since 2020; only Florida has more. The two most common red flags need no title search to spot, yet twice as many firms say they catch it at curative as at intake.",
+  "sources": [
+    {
+      "claim": "59% vs 28% (prior calendar year); 45% vs 19% (prior month); 23% vs 4% (3+ in prior month); 25% of attempted firms paid a claim, 50% of those disclosing average cost >$100k; red flags 89% / 88%; targets vacant land 82%, absentee 72%, free and clear 68%; spoofed contact 87%, deepfake 58%; detection stage 42 / 87 / 68 / 27; helpful tools ID verification 92%, contacting seller 90%; n=245 of 289 records; 46% multistate, 42% >75 txns/month; fewer small firms than 2024",
+      "url": "https://alta.org/file/Seller-Impersonation-Fraud-Study-Report.pdf",
+      "tier": "primary (ALTA, 14 Sept 2026)"
+    },
+    {
+      "claim": "NJ ~135 FBI incidents 2020-early March 2026, Sussex/Bergen/Cape May/Ocean; FL 203, CA 121; FBI caution on undercount; settlement agents unlicensed; A2072, A1846/S1611, S848 no action since Jan 2026; FBI best practices; ALTA 2024 survey covered 2023 at 28%",
+      "url": "https://www.nj.gov/sci/documents/Final%20Deed%20Fraud%20Report%209-9-2026.pdf",
+      "tier": "primary (NJ SCI, Sept 2026)"
+    },
+    {
+      "claim": "'Only Florida had more' (Appendix A row counts by state: FL 203, NJ 135, CA 121, TX 61, AZ 57, NY 46); 'twice as many firms' (87% vs 42%)",
+      "url": "",
+      "tier": "derived, labelled in sources"
+    }
+  ],
+  "verify": [
+    "TORQUE fetched both PDFs directly on 2026-10-08 (pdftotext) and saw every figure above on the page. Appendix A rows counted by TORQUE: NJ 135, FL 203, CA 121 exactly match the report's text.",
+    "Topic sourced by mercedes (2026-10-08, ranked #1 of 3: seller impersonation; #2 payoff-to-discharge timing under Reg Z 1026.36(c)(3) and N.J.S.A. 46:18-11.2/11.7; #3 FTC Safeguards Rule 500/30-day notice). Mercedes's '75 days' arithmetic and the FindLaw statute mirror were NOT used.",
+    "Overlap with issue 07 (wire fraud / BEC, IC3 2025) is deliberate and named in the opening line; no IC3 figure is reused.",
+    "The 59%/28% comparison spans different respondent pools; ALTA says weighting didn't materially change conclusions. Stated in the body.",
+    "Most ALTA figures are 'share of firms rating X at least somewhat common', not incident counts. Stated in the body and the table caption.",
+    "The SCI report says 'among the top three states'; 'only Florida had more' is TORQUE's appendix count, labelled in sources.",
+    "Ships Tue 11-24, Thanksgiving week: expect low reach. Calendar slot 21 CTA = read the issue; the companion post ends on the issue, not a call.",
+    "No hero chosen. Pick at approval via images.py --only the-59-percent.",
+    "Topic picked before the 10-20 read of posts 01-06 (the brief asked for it now). Swap before 10-27 if the read points elsewhere."
+  ]
+}

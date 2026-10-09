@@ -23,7 +23,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-10-08
+revisit: 2026-10-22
 ---
 
 # Federal Reserve Bank of San Francisco — 2027 Summer Internship
@@ -126,3 +126,4 @@ deadline is 2026-10-15. If no, it stays `watch` and is closed out on 10-15 with 
   **the New York Fed's sophomore programme is live in slot 5 of the queue at score 86, same
   institution family, same work, 13 days out.** Re-check on 2026-10-08 only if NY Fed comes back
   negative first; seven days would still be enough to file.
+- 2026-10-08 - revisit due today; no new first-party read this pass. Score 69, no packet owed. Re-dated.

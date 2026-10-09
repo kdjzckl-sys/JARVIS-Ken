@@ -1,26 +1,25 @@
 {
-  "generated": "2026-09-28T16:23:59",
+  "generated": "2026-10-07T23:22:20",
   "why": "Held back by os/career/outreach. Rewrite the draft in the contact file, re-run `st_line.py queue`, then `gmail`.",
   "blocked": [
     {
-      "id": "pavel-vaynshtok",
-      "level": "unknown",
-      "mass": 38.4,
-      "boilerplate_share": 25.7,
-      "signal": 84.4,
-      "fixes": [
-        "BOILERPLATE: 26% of this message is shared verbatim with the rest of the batch. Rewrite the shared credential sentence per person, or cut it.",
-        "CLICHE (4 publishers teach it): \"\" -- the DOMINANT subject pattern in the corpus -- school + class year + intent. It tells the recipient which pile you are in before they open it. Put the substance of the question in the subject instead and leave the school to the signature."
-      ]
-    },
-    {
-      "id": "sameer-samana",
-      "level": "md",
-      "mass": 12.2,
-      "boilerplate_share": 25.3,
+      "id": "matthew-shea",
+      "level": "analyst",
+      "mass": 11.2,
+      "boilerplate_share": 25.0,
       "signal": 84.4,
       "fixes": [
         "BOILERPLATE: 25% of this message is shared verbatim with the rest of the batch. Rewrite the shared credential sentence per person, or cut it."
+      ]
+    },
+    {
+      "id": "owen-engbretson",
+      "level": "analyst",
+      "mass": 1.4,
+      "boilerplate_share": 3.9,
+      "signal": 68.8,
+      "fixes": [
+        "ANCHOR (hard fail): nothing here is true only of this person. Add one retrieved, checkable fact about their desk, product or published work -- or do not send it."
       ]
     }
   ]

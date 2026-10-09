@@ -181,3 +181,12 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
   Sweep read first: Figma PhD killed; Munich Re 404 -> closed; Future Founders 403 = bot wall, held; Bain + Centerview cv REVIEW justified in-file. PGIM endDate moved 10-19 -> 10-21. Packets (ATS + reviewer + one revision): Piper Sandler Eq S&T (queue slot 4), William Blair, Houlihan Lokey (essay is his), Moelis (reviewer blocked first draft at 318 words; ships 296). Piper FI + Scotiabank open -> watch. Citi Early ID: no packet, Markets req not posted. Queue: Bain 0d, DB 2d, Blackstone 4d, Piper 4d, NEA 11d. Brief: JARVIS/wiki/raw/agents/hunter/2026-10-05-evening-pass.md
 - 2026-10-05 22:47 | sourced 0 / packets 4 / submitted 0 | slug: hunter-daily
 <!-- packet-count: 4 -->
+- 2026-10-07 | sourced 12 new (S&T insight sweep; 5 watch, 5 unverified, 2 killed) + 9 updated / packets 1 (TD Invest in Success, closes 10-28, ATS pass, reviewed) / submitted 0 | slug: outcry-st-insight-sweep
+<!-- packet-count: 1 -->
+  TD 2027 Invest in Success posted TODAY (Class of 2029 verbatim, guaranteed 2028 SA on-site interview) -> open 88. Queue NOT regenerated (nothing new <=14d); TD is #10 on queue_query. MS US Early Insights watch, revisit 10-10 (aggregator says 10-30 close; no tal.net req). Citi Early ID Markets req still absent. Brief: os/career/2026-10-07-st-insight-sweep.md
+- 2026-10-08 | sourced 0 / packets 0 / submitted 0 | slug: deadline-emergency
+<!-- packet-count: 0 -->
+  DEADLINE EMERGENCY: Blackstone Future Leaders + Piper Sandler Eq S&T both close tomorrow 10-09. Both verified live on 2026-10-07 (last pass). Cannot re-verify today — Workday JS-renders, Playwright permission-denied. Honest status: open as of yesterday, open now presumed. Both packets complete and in queue. No new sourcing — 0-submitted bottleneck is the only issue. Step-by-step submission checklists written. Brief: JARVIS/wiki/raw/agents/hunter/2026-10-08-deadline-emergency.md
+- 2026-10-08 14:46 | sourced 0 / packets 0 / submitted 0 | slug: hunter-daily
+<!-- packet-count: 0 -->
+  Daily pass after deadline-emergency. Blackstone + Piper RE-VERIFIED first-party today via Workday CXS JSON (no browser needed): both open, close 10-09. Bain/DB -> closed. Sweep 65 -> 0 entered. Citi Corporate Banking Early ID posted today (10-23); Markets req still absent. Queue rebuilt: Blackstone, Piper, NEA, William Blair, HL. Brief: JARVIS/wiki/raw/agents/hunter/2026-10-08-hunter-daily.md

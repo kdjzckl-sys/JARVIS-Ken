@@ -31,6 +31,7 @@ source_urls:
   - https://www.twosigma.com/articles/how-new-seekers-summit-kick-started-one-quantitative-researchers-career-at-two-sigma/
 headline: "Phenomenon or paper, year one at Two Sigma"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Abe Ejilemele

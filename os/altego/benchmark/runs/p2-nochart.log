@@ -1,0 +1,12 @@
+1080 cells x 10 = 10800 users, 32400 pipeline runs, 2 workers
+5000/10800 users  49s  eta 57s   10000/10800 users  100s  eta 8s   
+done in 110s
+HEADLINE top-1 54.2% [53.25-55.15]  top-2 72.67%  flip 0%  retest 47.3%  (n=10560, errors 0)
+by on-type answers: 0:15.92  1:28  2:40.08  3:50  4:58.17  5:66.58  6:69.33  7:75.17  8:75.75
+by dilemma consistency: 0:42.31  0.25:48.15  0.5:54.68  0.75:57.78  1:63.19
+by birth time: known:53.06  unknown:53.39
+recall: sovereign 24.2 | sage 78.64 | warrior 49.32 | creator 74.77 | magician 47.27 | lover 54.43 | explorer 26.93 | rebel 26.48 | caregiver 72.61 | hero 68.52 | innocent 66.14 | jester 61.14
+predicted share: sovereign 2.64 | sage 23.44 | warrior 4.29 | creator 18.26 | magician 4.96 | lover 4.55 | explorer 2.41 | rebel 2.23 | caregiver 11.98 | hero 5.71 | innocent 14.44 | jester 5.09
+margin deciles top-1: 34.38 28.69 37.69 37.59 41.48 48.11 58.81 71.31 87.41 96.59
+chart coverage: {"sunSigns":"0/12","sunAscCombos":"0/144","minSunAscCount":null,"sunCount":{}}
+wrote C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/runs/2026-10-08T16-55-46-967Z-6ee83c3-nochart-p2wip.json

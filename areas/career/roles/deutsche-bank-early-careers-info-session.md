@@ -2,7 +2,7 @@
 employer: Deutsche Bank AG (Deutsche Bank Americas)
 role: Deutsche Bank Early Careers Recruitment Info Session
 lane: s-and-t
-status: open
+status: closed
 term: "Recurring one-hour virtual session, 16:00-17:00 ET. Instances 2026-09-08 (registration CLOSED 2026-09-07), 2026-10-08, 2026-11-10, 2026-12-10 — each with its OWN registration deadline and its OWN URL."
 class_years: "stated: none on class year. The only stated audience gate is: \"Early Careers recruiters focus on the recruitment and development of undergraduate talent for our summer internship programs. If you are a graduate student or young professional, please check out our professional recruitment opportunities here to learn more.\" He is an undergraduate."
 eligible: yes
@@ -25,7 +25,7 @@ ats: "pass (2026-09-02, standing) — FINANCE hard checks green. No keyword chec
 reviewed: "2026-09-07 — n/a: form answer sheet only, no persuasive claim for a reviewer to falsify"
 sourced: 2026-09-07
 applied: ""
-revisit: 2026-10-06
+revisit: ""
 ---
 
 # Deutsche Bank — Early Careers Recruitment Info Session
@@ -196,3 +196,5 @@ to the October instance.
 - 2026-10-02 - events feed re-verified: "11:59pm EST, October 7th, 2026" for the 10-08 session; Nov 9 and Dec 9 deadlines unchanged.
 - 2026-10-04 - re-verified DB events feed: register URL uTnVHqbf3dEnDrzaHzD28A still listed, session 2026-10-08 16:00 ET; next instance 2026-11-10. Registration closes 2026-10-07 (3 days).
 - 2026-10-05 — Re-verified via the DB events feed: Oct 8 session (register by 11:59pm EST 2026-10-07) still open. Two more sessions exist: 2026-11-10 (register by 11-09) http://db.recsolu.com/app/collect/event/EJKrhIAlovFPiBDmNCs37A and 2026-12-10 (register by 12-09) http://db.recsolu.com/app/collect/event/u79y511PEUz8LpfND-zZgQ, so missing the 7th is not fatal. The feed also shows DB recruiting 'current sophomores (Class of 2029) for Summer 2028' at Penn, Wisconsin and Villanova, plus an NYU-only FIC sophomore insight on 10-26. All of these are school-locked, and Seton Hall is not on the list. Worth asking at the session whether there is a non-target route into the FIC sophomore events.
+- 2026-10-08 - CLOSED. Registration deadline 2026-10-07 11:59pm EST passed with `applied:` empty. Not registered.
+- 2026-10-08 - closed; revisit cleared.

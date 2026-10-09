@@ -161,3 +161,9 @@ Two lines is a complete answer, and I would read it gladly after the close.
 
 Kenneth
 ```
+
+
+## 2026-10-09 — House collision: `chris-bury.md` entered behind this file (extro, OUTCRY small-firm-2027)
+
+- **Chris Bury** ("Chief Risk Officer and Chief Operating Officer of Markets"; brought in in 2021 "to lead the growth of Academy's rates platform") was entered as a second Academy door. He has more say over an S&T seat than this file.
+- **`chris-bury.md` is `blocked_by: peter-tchir.md`.** This file's 2026-10-26 touch goes first and is unchanged. Bury fires only after 21 days of silence after Tchir's actual send (planned 2026-11-17). If Tchir replies, Bury is re-derived from that reply (Tchir can route), never sent cold on top of it.

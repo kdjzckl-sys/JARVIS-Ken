@@ -34,6 +34,16 @@ python os/auctus/inbound/inbound.py learn      # writes reports/YYYY-MM-DD.md
 python os/auctus/inbound/inbound.py check      # exit 1 = capture layer dark for 14d
 ```
 
+**Drafted posts are pre-queued** (added 2026-10-08). `queue.jsonl` holds every drafted-not-yet-posted asset with its planned date, UTM and draft path. It is NOT a list of posts; `assets.jsonl` is still the only record of what went live. The post-time step is one command:
+
+```
+python os/auctus/inbound/inbound.py queued                  # what's pending; checks each draft carries its UTM
+python os/auctus/inbound/inbound.py posted li-bottleneck-02-the-179          # right after posting
+python os/auctus/inbound/inbound.py posted li-bottleneck-02-the-179 --date 2026-10-10   # logging late
+```
+
+`posted` refuses if the post links an issue that isn't approved into `build.py` ISSUES or isn't live yet. `asset` and `posted` are both idempotent. UTM links come from `bin/auctus/booking.py` (`post_links`). `learn` lists queued posts whose date passed without a `posted` run and doesn't count them as posts.
+
 Rule for `log`: anyone who reached out first counts, qualified or not. Ask every one of them "what made you reach out?" and put the answer in `--asset` / `--how`. Don't guess. If nobody says, it's `unattributed`.
 
 ## The marketing bet (a hypothesis, to test against this layer)

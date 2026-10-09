@@ -33,6 +33,7 @@ source_urls:
   - https://podcasts.apple.com/us/podcast/flirting-with-models/id1402620531
 headline: "Rebalance timing luck: noise or a disclosed cost?"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Corey Hoffstein

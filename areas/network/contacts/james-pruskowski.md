@@ -31,6 +31,7 @@ source_urls:
   - https://www.hennionandwalsh.com/press-releases/hennion-walsh-hires-industry-veteran-james-pruskowski/
 headline: "BlackRock munis to a Parsippany boutique"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # James Pruskowski

@@ -10,6 +10,12 @@
     python bin/agents/fleet.py stark --local    # no Remote Control
     python bin/agents/fleet.py --install-consoles   # then type `torque` etc. anywhere
     torque | prism | outcry | anvil | ballast   # one session scoped to that OS
+    anvil                                # spins the venture wheel first, then opens the pick
+    anvil --venture warrant              # skip the wheel: ANVIL on one venture
+    anvil --venture alt-ego              # a venture another OS owns opens THAT console (prism)
+    anvil --venture holdfast --greenlight   # pitch it to the Pitch Council (/greenlight)
+    anvil --venture new                  # new idea: intake, prototype, council
+    anvil --plain                        # ANVIL with no venture, no wheel
 
 Each agent opens as a tab in one Windows Terminal window named "jarvis":
 
@@ -37,9 +43,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -197,6 +205,8 @@ def console_prompt(r: dict) -> str:
         "Hard rules for this OS (binding, on top of CLAUDE.md):",
     ]
     lines += ["- %s" % h for h in d.get("hard_rules", [])]
+    if d.get("console_notes"):
+        lines += ["", "Specific to this console:"] + ["- %s" % n for n in d["console_notes"]]
     lines += [
         "",
         "Scope rules:",
@@ -384,22 +394,100 @@ def sync_os_ai(ros: list[dict], dry: bool) -> int:
     return 0
 
 
-def run_console(key: str, ros: list[dict], remote: bool, dry: bool) -> int:
+# ------------------------------------------------------------------ the venture wheel
+#
+# `anvil` with no arguments spins a second wheel (bin/wheel/venture-wheel.ps1) over
+# every startup project and idea in os/forge/ventures/registry.json, then opens the
+# pick. Ownership holds: a venture another OS owns opens THAT OS's console. The
+# Pitch Council (/greenlight) is forge's, so a pitch always opens in ANVIL.
+
+VENTURES = REPO / "os" / "forge" / "ventures" / "registry.json"
+VENTURE_WHEEL = REPO / "bin" / "wheel" / "venture-wheel.ps1"
+BACK = 10   # esc on the venture wheel; the OS wheel (os-wheel.ps1) respins on this exit code
+
+
+def venture_pick() -> dict | None:
+    """Spin the venture wheel on this console. None when it can't run (no TTY, no script)."""
+    if not VENTURE_WHEEL.exists() or not (sys.stdin.isatty() and sys.stdout.isatty()):
+        return None
+    fd, tmp = tempfile.mkstemp(prefix="venture-pick-", suffix=".json")
+    os.close(fd)
+    try:
+        rc = subprocess.call(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                              "-File", str(VENTURE_WHEEL), "-Out", tmp])
+        txt = Path(tmp).read_text(encoding="utf-8-sig").strip()
+        if rc == 0 and txt:
+            return json.loads(txt)
+        print("  venture wheel failed (exit %d) -- opening ANVIL without it" % rc)
+        return None
+    except KeyboardInterrupt:
+        return {"action": "abort"}   # ctrl+c means stop, not "open ANVIL anyway"
+    except (OSError, ValueError):
+        return None
+    finally:
+        Path(tmp).unlink(missing_ok=True)
+
+
+def venture_session(vid: str, greenlight: bool, ros: list[dict], r: dict):
+    """(console to open, its first prompt) for a venture, or (None, None) if unknown."""
+    forge = resolve_os("forge", ros) or r
+    if vid == "new":
+        return forge, "/greenlight new"
+    reg = load_json(VENTURES) if VENTURES.exists() else {}
+    v = next((x for x in reg.get("ventures", []) if x.get("id") == vid), None)
+    if not v:
+        print("Unknown venture %r. On the wheel: %s" % (vid, ", ".join(
+            x.get("id", "?") for x in reg.get("ventures", [])) or "none"))
+        return None, None
+    if greenlight:
+        return forge, "/greenlight %s" % vid
+    owner = resolve_os(v.get("owner") or "forge", ros) or forge
+    if owner["os"] != r["os"]:
+        print("  %s is owned by %s -- opening %s" % (v.get("name", vid), owner["os"], owner["codename"]))
+    brief = ("Venture session: %s (id `%s` in os/forge/ventures/registry.json). Kenneth picked it on"
+             " the venture wheel. Read its registry entry and its home paths, then give a five-line"
+             " readout: stage; the latest status fact with its date; the kill check with days left"
+             " (OVERDUE if past); the last Pitch Council verdict, or 'not judged'; the one next move."
+             " Then ask what we're working on. Stay on this venture until Kenneth switches."
+             % (v.get("name", vid), vid))
+    if owner["os"] != "forge":
+        brief += " It is owned by %s, so the work stays inside your walls." % owner["os"]
+    return owner, brief
+
+
+def run_console(key: str, ros: list[dict], remote: bool, dry: bool, venture: str | None = None,
+                greenlight: bool = False, plain: bool = False) -> int:
     """Open the OS AI: its own agent + its own walls, in this terminal."""
     r = resolve_os(key, ros)
     if not r or r["os"] == "kernel":
         print("Unknown OS %r. Consoles: %s" % (key, ", ".join(
             x["codename"].lower() for x in ros if x["os"] != "kernel")))
         return 2
+    if r["os"] == "forge" and venture is None and not plain and not dry:
+        pick = venture_pick()
+        if pick and pick.get("action") == "back":
+            return BACK
+        if pick and pick.get("action") == "abort":
+            return 130
+        if pick and pick.get("action") in ("open", "greenlight", "new"):
+            venture, greenlight = pick.get("id") or None, pick["action"] == "greenlight"
+    prompt = None
+    if venture:
+        r, prompt = venture_session(venture, greenlight, ros, r)
+        if not r:
+            return 2
     name = r["codename"]
     agent = name.lower()
     wall = REPO / "os" / r["os"] / "walls.settings.json"
     if not (AGENTS_DIR / f"{agent}.md").exists() or not wall.exists():
         print("  %s has no agent/walls yet -- run: python bin/agents/fleet.py --sync-os-ai" % name)
         return 2
-    cmd = ["claude", "--agent", agent, "--settings", str(wall), "--name", name]
+    label = "%s-%s" % (name, venture) if venture else name
+    cmd = ["claude", "--agent", agent, "--settings", str(wall), "--name", label]
     if remote:
-        cmd += ["--remote-control", name]
+        cmd += ["--remote-control", label]
+    if prompt:
+        cmd.append(prompt)
     if dry:
         print("  would run: " + " ".join(cmd))
         return 0
@@ -437,6 +525,12 @@ def main() -> int:
     ap.add_argument("--force", action="store_true", help="ignore the RAM guard")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--console", metavar="OS", help="open one session scoped to an OS")
+    ap.add_argument("--venture", metavar="ID",
+                    help="with --console: open on one venture from os/forge/ventures/registry.json"
+                         " (`new` = new idea); skips the venture wheel")
+    ap.add_argument("--greenlight", action="store_true",
+                    help="with --venture: pitch it to the Pitch Council (/greenlight)")
+    ap.add_argument("--plain", action="store_true", help="with --console anvil: no venture wheel")
     ap.add_argument("--sync-os-ai", action="store_true",
                     help="(re)generate the five OS AIs: agent, walls, memory")
     ap.add_argument("--install-consoles", action="store_true",
@@ -449,7 +543,8 @@ def main() -> int:
     if a.install_consoles:
         return install_consoles(ros)
     if a.console:
-        return run_console(a.console, ros, remote=not a.local, dry=a.dry_run)
+        return run_console(a.console, ros, remote=not a.local, dry=a.dry_run,
+                           venture=a.venture, greenlight=a.greenlight, plain=a.plain)
     known = {x for r in ros for x in r["agents"]}
     want: list[str] = list(a.agents)
     if a.os_key:

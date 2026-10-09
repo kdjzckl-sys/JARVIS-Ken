@@ -74,3 +74,4 @@ CRM grep 2026-09-03: none.
   > of derived from the body:** a `revisit:` that encodes a *sequencing* decision must key off the
   > predecessor's `applied:` field, not off a calendar date. A date is a proxy for the thing you
   > actually care about, and on a board with zero submissions every such proxy reads green.
+- 2026-10-09 — Re-verified first-party in the OUTCRY small-firm-2027 sweep: Greenhouse board `gardacp` lists this requisition (14 jobs on the board; Rates/Credit/Mortgages updated_at 2026-09-14, Trading Assistant 2026-09-29). Still live, still no close date. Firm size from Form ADV Part 1A Item 5.A: **224 employees** (CRD 282439, annual amendment 2026-03-27) = Tier B in `os/career/small-firm-2027/firms.md`.

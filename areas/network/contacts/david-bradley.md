@@ -32,6 +32,7 @@ source_urls:
   - https://www.linkedin.com/in/david-bradley-23b84a11
 headline: "Twelve years at Jefferies, then Santander"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # David William Bradley

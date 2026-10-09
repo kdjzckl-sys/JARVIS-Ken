@@ -32,6 +32,7 @@ source_urls:
   - https://www.sec.gov/Archives/edgar/data/929008/000119312525048516/d861758dex102.htm
 headline: "WESCO receivables program, from the purchaser's seat"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Jennifer Jordan

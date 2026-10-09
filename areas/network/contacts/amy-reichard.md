@@ -33,6 +33,7 @@ source_urls:
   - https://stany.org/board
 headline: "Buy-side post-trade: what still runs on people?"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Amy Elizabeth Reichard

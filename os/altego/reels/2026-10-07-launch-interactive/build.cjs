@@ -11,17 +11,20 @@ const FPS = 30, PW = 560;                      // phone screen width on the 1080
 
 // Scene: [out duration, source start, source end] in capture-retimed.mp4 seconds; null = no footage (end card).
 const SCENES = [
-  // v2 (Kenneth: "slow down the actual recordings"): every scene ~1.0-1.15x of person speed (v1 ran 1.5-2.7x).
-  { d: 2.5, src: [0.0, 2.6] },     // 0 hook: Know yourself. Entry + Begin Initiation tap        1.04x
-  { d: 5.0, src: [3.5, 8.5] },     // 1 Answer the questions. Birth step typed                 1.00x
-  { d: 3.5, src: [17.5, 21.5] },   // 2 Read from how you behave. Prompt typed                 1.14x
-  { d: 6.0, src: [26.5, 33.0] },   // 3 Your archetype. Your shadow. Reveal                    1.08x
-  { d: 3.0, src: [48.5, 52.0] },   // 4 Three worlds. One you. Picker                          1.17x
-  { d: 3.5, src: [55.0, 59.0] },   // 5 Astra, Origin Report                                    1.14x
-  { d: 3.5, src: [68.5, 72.5] },   // 6 Higher-Self, Hexagon                                    1.14x
-  { d: 3.0, src: [74.0, 77.0] },   // 7 Brotherhood                                             1.00x
-  { d: 4.0, src: null },           // 8 end card
+  // v5 (showcase-lab PLAYBOOK): app still ~1.0-1.1x person speed (Kenneth's v2 call), but each window is cut to
+  // 2.4-3.4s (rule #2, 2.0-3.5s median) and joined with HARD cuts; only Brotherhood -> end card is a soft move.
+  // v4 was 2.5/5.0/3.5/6.0/3.5/4.5/4.5/4.5/5.5 = 39.5s, every transition a 0.35-1.0s fade.
+  { d: 2.8, src: [0.0, 2.8] },     // 0 15+ word hook (native text) over Entry + Begin tap     1.00x
+  { d: 2.8, src: [3.5, 6.4] },     // 1 hook text holds; Birth step typed                      1.04x
+  { d: 3.0, src: [17.5, 20.7] },   // 2 Answer the questions. Prompt typed                     1.07x
+  { d: 3.4, src: [26.5, 30.0] },   // 3 Your archetype. Your shadow. Reveal                    1.03x
+  { d: 2.4, src: [48.5, 51.0] },   // 4 Three worlds. One you. Picker                          1.04x
+  { d: 2.6, src: [55.0, 57.8] },   // 5 Astra, Origin Report                                    1.08x
+  { d: 2.6, src: [68.0, 70.8] },   // 6 Higher-Self, Hexagon                                    1.08x
+  { d: 2.6, src: [74.0, 76.8] },   // 7 Brotherhood (0.45s soft move out into the card)         1.08x
+  { d: 4.6, src: null },           // 8 end card: line-by-line build in 1.6s, LINK IN BIO opaque 3.0s, no fade-out
 ];
+const HOOK = ['Most personality tests run on', 'self-reported data. Alt. Ego reads', 'how you actually behave, then builds', 'your life around it.'];
 const starts = [0]; SCENES.forEach(s => starts.push(+(starts[starts.length - 1] + s.d).toFixed(3)));
 const T = starts[starts.length - 1], NF = Math.round(T * FPS);
 
@@ -63,26 +66,41 @@ function text(s,y,size=80,color=P,font='Fraunces'){c.fillStyle=color;c.font=size
 function line(y,color=V,w=150){c.fillStyle=color;c.fillRect(540-w/2,y,w,2)}
 function phone(im,t,x=260,y=545,w=${PW}){if(!im)return;let h=w*844/390;c.save();c.translate(x+w/2,y+h/2);c.rotate(Math.sin(t*.35)*.009);c.scale(1+Math.sin(t*.45)*.006,1+Math.sin(t*.45)*.006);c.translate(-w/2,-h/2);
  c.shadowColor='#000';c.shadowBlur=60;c.fillStyle='#12141d';c.beginPath();c.roundRect(-12,-12,w+24,h+24,53);c.fill();c.shadowBlur=0;c.strokeStyle='#454650';c.lineWidth=2;c.stroke();
- c.beginPath();c.roundRect(0,0,w,h,42);c.clip();c.fillStyle='#06070b';c.fillRect(0,0,w,h);c.drawImage(im,0,0,w,h);c.restore()}
+ c.beginPath();c.roundRect(0,0,w,h,42);c.clip();c.fillStyle='#06070b';c.fillRect(0,0,w,h);c.filter='brightness(1.22) contrast(1.04)';c.drawImage(im,0,0,w,h);c.filter='none';c.restore()}
 const load=src=>new Promise(r=>{if(!src)return r(null);const i=new Image;i.onload=()=>r(i);i.src=src});
+// v5 grade: lifted off near-black (v4 measured Y 30.9, ~4th darkest of 76). Deep indigo field + brighter glow,
+// footage brightened a touch so the dark app UI reads. Still the brand palette, not a wash.
+const BG='#1d1b2e',BG2='#2a2744';
+const HOOK=${JSON.stringify(HOOK)};
+// Platform-native caption block (rule #6): sans, white on a translucent pill, centered.
+function caption(lines,y0,size=44,lh=60){c.font='600 '+size+'px Inter';c.textAlign='center';
+ const w=Math.max(...lines.map(s=>c.measureText(s).width))+64,h=lines.length*lh+34;
+ c.fillStyle='rgba(8,8,14,.62)';c.beginPath();c.roundRect(540-w/2,y0-size-14,w,h,22);c.fill();
+ c.fillStyle='#ffffff';lines.forEach((s,i)=>c.fillText(s,540,y0+i*lh))}
 window.draw=async function(t,src){const im=await load(src);
- c.globalAlpha=1;c.fillStyle='#06070b';c.fillRect(0,0,1080,1920);
+ c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,1080,1920);
  let si=starts.findIndex((v,i)=>t>=v&&t<starts[i+1]);if(si<0)si=starts.length-2;
  let u=t-starts[si],dur=starts[si+1]-starts[si],col=si===6?B:si===7||si===8?G:V;
- let grad=c.createRadialGradient(540+90*Math.sin(t*.3),1030,10,540,1030,890);grad.addColorStop(0,col+'20');grad.addColorStop(1,'#06070b');c.fillStyle=grad;c.fillRect(0,0,1080,1920);
- c.strokeStyle=col+'18';c.lineWidth=1;for(let j=0;j<14;j++){let a=j*2.399+t*.014,x=540+Math.cos(a)*(320+j*22),y=980+Math.sin(a)*(570+j*24);c.beginPath();c.moveTo(x,y);c.lineTo(540+Math.cos(a+2.399)*(342+j*22),980+Math.sin(a+2.399)*(594+j*24));c.stroke();c.fillStyle=col+'60';c.beginPath();c.arc(x,y,2.3,0,7);c.fill()}
- let last=si===starts.length-2;c.globalAlpha=(si===0?1:ease(u/.24))*(last?1:ease((dur-u)/.17));
- if(!last){text('ALT. EGO',165,32,P,'Michroma');line(213,col,100)}
- const py=545-12*ease(u/dur);
- if(si===0){text('Know',350,130,V);text('yourself.',480,130);phone(im,t,260,py+40)}
- if(si===1){text('Answer the questions.',345,80);text('Get your read in about 10 minutes.',430,35,P,'Inter');phone(im,t,260,py)}
- if(si===2){text('Read from how',333,84);text('you behave.',441,84,V);phone(im,t,260,py)}
- if(si===3){text('Your archetype.',333,88);text('Your shadow.',441,88,V);phone(im,t,260,py)}
- if(si===4){text('Three worlds.',333,96);text('One you.',441,96,V);phone(im,t,260,py)}
- if(si===5){text('Astra',333,106,V);text('Know yourself.',441,82);phone(im,t,260,py)}
- if(si===6){text('Higher-Self',333,99,B);text('Build yourself.',441,82);phone(im,t,260,py)}
- if(si===7){text('Brotherhood',333,96,G);text('Prove yourself.',441,82);phone(im,t,260,py)}
- if(last){c.globalAlpha=ease(u/.3)*ease((dur-u)/.25);c.drawImage(LOGO,330,340,420,408);text('CHASING GREATNESS',830,30,G,'Inter');line(931,G,160);text('The first wave is open.',1090,73);text('Find out who you are.',1180,69);text('www.alt-ego.org',1410,65,P,'Inter');text('PRIVATE BETA  /  FREE',1500,27,G,'Inter');}
+ const gy=si>=8?1030:si%2?800:1220;   // v5: glow alternates high/low per shot so each hard cut is a visible re-frame
+ let grad=c.createRadialGradient(540+90*Math.sin(t*.3),gy,10,540,gy,1050);grad.addColorStop(0,col+'5a');grad.addColorStop(.55,BG2);grad.addColorStop(1,BG);c.fillStyle=grad;c.fillRect(0,0,1080,1920);
+ c.strokeStyle=col+'26';c.lineWidth=1;for(let j=0;j<14;j++){let a=j*2.399+t*.014,x=540+Math.cos(a)*(320+j*22),y=980+Math.sin(a)*(570+j*24);c.beginPath();c.moveTo(x,y);c.lineTo(540+Math.cos(a+2.399)*(342+j*22),980+Math.sin(a+2.399)*(594+j*24));c.stroke();c.fillStyle=col+'80';c.beginPath();c.arc(x,y,2.3,0,7);c.fill()}
+ // v5: hard cuts. No fade in on any scene; only Brotherhood eases out (0.45s) into the end card.
+ let last=si===starts.length-2;c.globalAlpha=si===7?ease((dur-u)/.45):1;
+ if(!last&&si>1){text('ALT. EGO',165,32,P,'Michroma');line(213,col,100)}
+ const py=545-12*ease(u/dur),pz=si%2?1.10:1;   // alternate a slight punch-in so each hard cut reads as a cut
+ const ph=(x,y)=>{c.save();c.translate(540,y+600);c.scale(pz,pz);c.translate(-540,-(y+600));phone(im,t,x,y);c.restore()};
+ if(si<=1){text('ALT. EGO',150,30,P,'Michroma');caption(HOOK,268);ph(260,py+60)}
+ if(si===2){text('Answer the questions.',333,80);text('Get your read in about 10 minutes.',418,35,P,'Inter');ph(260,py)}
+ if(si===3){text('Your archetype.',333,88);text('Your shadow.',441,88,V);ph(260,py)}
+ if(si===4){text('Three worlds.',333,96);text('One you.',441,96,V);ph(260,py)}
+ if(si===5){text('Astra',333,106,V);text('Know yourself.',441,82);ph(260,py)}
+ if(si===6){text('Higher-Self',333,99,B);text('Build yourself.',441,82);ph(260,py)}
+ if(si===7){text('Brotherhood',333,96,G);text('Prove yourself.',441,82);ph(260,py)}
+ if(last){const st=(a,b)=>{const k=ease((u-a)/(b-a));c.globalAlpha=k;return (1-k)*24};   // v5: line-by-line, done by 1.6s, never fades
+ let dy=st(.05,.6);c.drawImage(LOGO,330,340+dy,420,408);
+ dy=st(.35,.9);text('CHASING GREATNESS',830+dy,30,G,'Inter');line(931+dy,G,160);
+ dy=st(.65,1.25);text('The first wave is open.',1090+dy,73);text('Find out who you are.',1180+dy,69);
+ dy=st(1.0,1.6);text('LINK IN BIO',1420+dy,48,P,'Michroma');text('PRIVATE BETA  /  FREE',1500+dy,30,G,'Inter');}
  c.globalAlpha=1;};
 </script>`;
 
@@ -129,7 +147,7 @@ function audio(out) {
     console.log('review.jpg', times.length, 'shots,', T, 's');
   } else {
     const wav = path.join(HERE, 'score.wav'); audio(wav);
-    await drawAt(starts[3] + 3.5); await page.screenshot({ path: path.join(HERE, 'cover.jpg'), type: 'jpeg', quality: 94 });
+    await drawAt(starts[3] + 2.0); await page.screenshot({ path: path.join(HERE, 'cover.jpg'), type: 'jpeg', quality: 94 });
     const out = path.join(HERE, 'altego-launch-interactive_1080x1920.mp4');
     const p = spawn(FF, ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', 'pipe:0', '-i', wav,
       '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', String(T), out],

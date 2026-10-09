@@ -364,7 +364,7 @@ def stage_outlook(dry: bool, limit: int, gate: bool = True, only: list[str] | No
 
 
 def stage_gmail(dry: bool, limit: int, gate: bool = True, mailbox: str = "gmail",
-                failover: bool = True) -> int:
+                failover: bool = True, cap: int | None = None) -> int:
     """Hand the queue to the CDP drafter. Creates DRAFTS only.
 
     `--mailbox outlook` sends the whole batch to SHU Outlook instead. Otherwise a
@@ -388,8 +388,12 @@ def stage_gmail(dry: bool, limit: int, gate: bool = True, mailbox: str = "gmail"
     o_landed = mbx.landed_ids(mailbox_cdp.read_receipt(mailbox_cdp.outlook_receipt(src)))
     pending = [e["id"] for e in queue
                if e["id"] not in mbx.landed_ids(g_rows) and e["id"] not in o_landed]
-    limit = min(limit, mbx.cap_remaining(g_rows, TODAY))
-    print(f"  [cap] gmail drafts today {mbx.drafted_today(g_rows, TODAY)}/{mbx.DAILY_CAP}; "
+    day_cap = mbx.DAILY_CAP if cap is None else cap
+    if cap is not None and cap != mbx.DAILY_CAP:
+        print(f"  [cap] OVERRIDE: --cap {cap} replaces the {mbx.DAILY_CAP}/day default for "
+              "THIS RUN ONLY (Kenneth's explicit call). Drafts only; nothing sends.")
+    limit = min(limit, mbx.cap_remaining(g_rows, TODAY, day_cap))
+    print(f"  [cap] gmail drafts today {mbx.drafted_today(g_rows, TODAY)}/{day_cap}; "
           f"this run limit {limit}")
     skip = mbx.skip_rows_for_gmail(o_landed & {e["id"] for e in queue}, g_rows,
                                    dt.datetime.now().strftime("%Y-%m-%dT%H:%M:%S"))
@@ -561,6 +565,9 @@ def main() -> int:
                          "(S&T only, verified addresses only)")
     ap.add_argument("--no-failover", action="store_true",
                     help="never move a Gmail transport failure to SHU Outlook")
+    ap.add_argument("--cap", type=int, default=None,
+                    help="one-run override of the per-mailbox daily draft cap "
+                         "(Kenneth's call only; default mailroute.DAILY_CAP)")
     a = ap.parse_args()
 
     if a.stage == "status":
@@ -602,7 +609,7 @@ def main() -> int:
                   "Confirm the address (set `email:`) or pass --include-pattern.")
     elif a.stage == "gmail":
         return stage_gmail(a.dry_run, a.limit, gate=not a.no_gate, mailbox=a.mailbox,
-                           failover=not a.no_failover)
+                           failover=not a.no_failover, cap=a.cap)
     elif a.stage == "outlook":
         return stage_outlook(a.dry_run, a.limit, gate=not a.no_gate, reasons={})
     elif a.stage == "sync":

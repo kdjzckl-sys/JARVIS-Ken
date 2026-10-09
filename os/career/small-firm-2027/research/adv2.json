@@ -1,0 +1,362 @@
+{
+ "SECOR": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "159603",
+    "name": "SECOR CAPITAL ADVISORS, LP",
+    "scope": "INACTIVE",
+    "sec": "801-73038",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   },
+   {
+    "crd": "155235",
+    "name": "SECOR INVESTMENT ADVISORS, LP",
+    "scope": "INACTIVE",
+    "sec": "801-71897",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   },
+   {
+    "crd": "155919",
+    "name": "MERCER INVESTMENT SOLUTIONS LLC",
+    "scope": "ACTIVE",
+    "sec": "801-72076",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   }
+  ]
+ },
+ "Eisler": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "315314",
+    "name": "EISLER CAPITAL (US) LLC",
+    "scope": "INACTIVE",
+    "sec": "801-126268",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   },
+   {
+    "crd": "327295",
+    "name": "EISLER CAPITAL (MT) LTD",
+    "scope": "INACTIVE",
+    "sec": "802-128938",
+    "city": "VALLETTA",
+    "state": null,
+    "country": "Malta"
+   },
+   {
+    "crd": "282988",
+    "name": "EISLER CAPITAL (UK) LTD.",
+    "scope": "INACTIVE",
+    "sec": "802-110716",
+    "city": "LONDON",
+    "state": null,
+    "country": "United Kingdom"
+   },
+   {
+    "crd": "333240",
+    "name": "EISLER CAPITAL  (DIFC)  LTD",
+    "scope": "INACTIVE",
+    "sec": "802-131330",
+    "city": "DIFC",
+    "state": null,
+    "country": "United Arab Emirates"
+   },
+   {
+    "crd": "328685",
+    "name": "EISLER CAPITAL (JERSEY) LTD",
+    "scope": "INACTIVE",
+    "sec": "802-129183",
+    "city": "ST HELIER",
+    "state": null,
+    "country": "Jersey"
+   }
+  ]
+ },
+ "Qraft": {
+  "error": "no active match",
+  "candidates": []
+ },
+ "Seven Eight": {
+  "crd": "309390",
+  "name": "EIGHTY-SEVEN CAPITAL MANAGEMENT, LLC",
+  "scope": "ACTIVE",
+  "sec": "802-119063",
+  "city": "MENLO PARK",
+  "state": "CA",
+  "country": "United States",
+  "employees_5A": null,
+  "advisory_5B1": null,
+  "filing_type": "Annual Amendment - All Sections",
+  "filing_stamp": "3/30/2026 8:56:26 PM",
+  "era_no_item5": true,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/309390/PDF/309390.pdf"
+ },
+ "Caxton US": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "313868",
+    "name": "CAXTON (MONACO) S.A.M.",
+    "scope": "ACTIVE",
+    "sec": "802-131981",
+    "city": "MONACO",
+    "state": null,
+    "country": "Monaco"
+   },
+   {
+    "crd": "333153",
+    "name": "CAXTON ASSOCIATES LLP",
+    "scope": "ACTIVE",
+    "sec": "801-136549",
+    "city": "LONDON",
+    "state": null,
+    "country": "United Kingdom"
+   },
+   {
+    "crd": "333151",
+    "name": "CAXTON (SINGAPORE) PTE LTD.",
+    "scope": "ACTIVE",
+    "sec": "802-131980",
+    "city": "SINGAPORE",
+    "state": null,
+    "country": "Singapore"
+   },
+   {
+    "crd": "132823",
+    "name": "CAXTON ASSOCIATES (USA) LLC",
+    "scope": "ACTIVE",
+    "sec": "801-63731",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   },
+   {
+    "crd": "333152",
+    "name": "CAXTON ASSET MANAGEMENT (DIFC) LIMITED",
+    "scope": "ACTIVE",
+    "sec": "802-131982",
+    "city": "DUBAI, DIFC",
+    "state": null,
+    "country": "United Arab Emirates"
+   }
+  ]
+ },
+ "Hartree": {
+  "error": "no active match",
+  "candidates": []
+ },
+ "Castleton": {
+  "crd": "140873",
+  "name": "CASTLETON PARTNERS, LLC",
+  "scope": "ACTIVE",
+  "sec": "801-66975",
+  "city": "CLERMONT",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "1",
+  "advisory_5B1": "1",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "4/17/2026 2:01:26 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/140873/PDF/140873.pdf"
+ },
+ "Brean": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "23723",
+    "name": "BREAN CAPITAL, LLC",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   },
+   {
+    "crd": "7541",
+    "name": "BREAN MURRAY & CO., INC.",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   },
+   {
+    "crd": "281712",
+    "name": "BREAN ASSET MANAGEMENT, LLC",
+    "scope": "INACTIVE",
+    "sec": "801-117198",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   },
+   {
+    "crd": "342153",
+    "name": "BREAN ASSET MANAGEMENT, LLC",
+    "scope": "INACTIVE",
+    "sec": "801-136415",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   }
+  ]
+ },
+ "Vatic": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "316699",
+    "name": "VATIC INVESTMENTS",
+    "scope": "INACTIVE",
+    "sec": "801-123017",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   }
+  ]
+ },
+ "Radix": {
+  "crd": "328329",
+  "name": "RADIX WEALTH",
+  "scope": "ACTIVE",
+  "sec": null,
+  "city": "SCOTTSDALE",
+  "state": "AZ",
+  "country": "United States",
+  "employees_5A": "2",
+  "advisory_5B1": "2",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "7/27/2026 6:02:36 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/328329/PDF/328329.pdf"
+ },
+ "Headlands": {
+  "crd": "163598",
+  "name": "HEADLANDS CAPITAL",
+  "scope": "ACTIVE",
+  "sec": "801-79525",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "13",
+  "advisory_5B1": "11",
+  "filing_type": "Annual Amendment - All Sections",
+  "filing_stamp": "3/31/2026 1:32:33 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/163598/PDF/163598.pdf"
+ },
+ "Hap": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "44257",
+    "name": "HAP TRADING, LLC",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   }
+  ]
+ },
+ "Graviton": {
+  "error": "no active match",
+  "candidates": []
+ },
+ "Maven": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "22250",
+    "name": "MAVEN SECURITIES, INC.",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   },
+   {
+    "crd": "141917",
+    "name": "MAVEN SECURITIES, INC.",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   }
+  ]
+ },
+ "XTX": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "289846",
+    "name": "XTX MARKETS LLC",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   },
+   {
+    "crd": "309266",
+    "name": "XTX EXECUTION SERVICES LLC",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   }
+  ]
+ },
+ "Old Mission": {
+  "crd": "343283",
+  "name": "OLD MISSION ASSET MANAGEMENT LLC",
+  "scope": "ACTIVE",
+  "sec": "801-137209",
+  "city": "CHICAGO",
+  "state": "IL",
+  "country": "United States",
+  "employees_5A": "140",
+  "advisory_5B1": "91",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "10/1/2026 3:01:45 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/343283/PDF/343283.pdf"
+ },
+ "Freepoint": {
+  "error": "no active match",
+  "candidates": []
+ },
+ "Amherst Pierpont": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "150696",
+    "name": "SANTANDER US CAPITAL MARKETS LLC",
+    "scope": null,
+    "sec": null,
+    "city": null,
+    "state": null,
+    "country": null
+   }
+  ]
+ },
+ "Five Rings": {
+  "error": "no active match",
+  "candidates": []
+ },
+ "DV": {
+  "error": "no active match",
+  "candidates": []
+ }
+}

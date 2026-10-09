@@ -2,7 +2,7 @@
 description: Register a piece you just posted by hand into the ground-truth store. One step, at the keyboard, before you forget.
 ---
 
-# /posted [brand] [--id <id>] [--draft <path>]
+# /posted [brand] [--id <id>] [--draft <path>] [--platform <p>] [--via <source>-ep<N>]
 
 Closes the register half of the `[GT]` seam for content Kenneth posts **manually**.
 
@@ -39,6 +39,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File bin\loops\log-post.ps1 regis
 
 Add `-Id <id>` only when given. `register` snapshots the draft, coins the id from the
 CTA keyword, and writes the row BOM-less.
+
+Pass `--platform` through as `-Platform <p>` and `--via` as `-Via <tag>`, only when given.
+A blank platform is inferred from the store (altego -> instagram); never pass a guess.
+`-Via` is the Alt. Ego `?via=` tag the post links to (e.g. `altdotego-ep3`). Without it
+the post's beta sign-ups cannot be joined back to the row. The script refuses a malformed tag.
 
 ## Then report, in three lines
 

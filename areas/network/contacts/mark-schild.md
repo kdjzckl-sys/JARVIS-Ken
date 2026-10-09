@@ -118,6 +118,8 @@ Book a slot in Compass for the week of 2026-10-12 first, then send:
 
 ## Notes
 
+- 2026-10-07 - Hult retention venture: at the Compass meeting he asked for, add ONE in-person question: "Who owns first-year retention here?" (He is Associate Dean for Student Success at Stillman.) The emailed draft is unchanged. See os/forge/hult-campus/outreach/2026-10-07-recruit-drafts.md.
+
 - 2026-10-02 — The 07-31 sourcing pass and every pass since treated Schild as a stranger and blocked him behind a cold door. Kenneth's own LinkedIn export held a two-way thread from 2025-08-29. Corrected from the export only; nothing about him was looked up on the web for this change.
 
 - **QUARANTINED — do not use in any message.** Search results assert that Schild

@@ -1,0 +1,468 @@
+{
+  "_about": "Every startup project and idea Kenneth has, one entry each. The venture wheel (bin/wheel/venture-wheel.ps1) reads this live; /greenlight writes `council` back via tally.py --apply. Facts only: every status line cites its source. Stages: idea, research, prototype, validating, building, beta, live, parked, killed. `owner` is the OS whose console opens when Kenneth enters it from the wheel; a venture another OS owns opens THERE, not in ANVIL. Add one: new entry here + a folder os/forge/ventures/<id>/ (or pick '+ new idea' on the wheel).",
+  "updated": "2026-10-09",
+  "ventures": [
+    {
+      "id": "warrant",
+      "name": "WARRANT",
+      "one_liner": "EU CRA vulnerability handling with proof of closure, for manufacturers selling into the EU",
+      "owner": "forge",
+      "stage": "research",
+      "home": [
+        "os/forge/research/cyber-2026-10/",
+        "os/forge/warrant-site/"
+      ],
+      "status": {
+        "date": "2026-10-04",
+        "fact": "0 conversations. CRA sizing reads LEANING NO, conviction: watch. Until 11-15, only the two co-founder talks are allowed",
+        "source": "os/forge/MEMORY.md"
+      },
+      "kill_check": {
+        "date": "2026-12-15",
+        "condition": "needs a signed full-time PSIRT/AppSec co-founder AND >=2 of 5 priced LOIs. Tripwire 2026-11-15: no co-founder talk = PARK",
+        "source": "decisions/2026-10-04-warrant-kill-condition.md"
+      },
+      "council": null
+    },
+    {
+      "id": "holdfast",
+      "name": "Holdfast",
+      "one_liner": "Peer pods that keep first-year college students enrolled, sold to universities. Hult Prize 2027 entry",
+      "owner": "forge",
+      "stage": "idea",
+      "home": [
+        "os/forge/hult-campus/"
+      ],
+      "status": {
+        "date": "2026-10-07",
+        "fact": "Concept, nothing built, nothing contacted. Board ratified: Kenneth below 50%, clean-room build, no Alt. Ego code",
+        "source": "decisions/2026-10-07-hult-venture-equity-and-brotherhood-ip.md"
+      },
+      "kill_check": {
+        "date": "2026-12-15",
+        "condition": "no enrolled co-founder has signed the founder memo, OR no IRB protocol submitted with a named SHU faculty PI",
+        "source": "decisions/2026-10-07-hult-venture-equity-and-brotherhood-ip.md"
+      },
+      "council": null
+    },
+    {
+      "id": "propsignal",
+      "name": "PropSignal",
+      "one_liner": "Distressed-property signal engine. Next.js + FastAPI on Supabase, with a RentCast exclusion gate",
+      "owner": "forge",
+      "stage": "building",
+      "home": [
+        "C:/Users/lionelke/Downloads/Prop-Signal-AI (web :3000, api :8000)"
+      ],
+      "status": {
+        "date": "2026-08-27",
+        "fact": "2 demo orgs in the DB. There has never been a real client org",
+        "source": "auto-memory project_propsignal.md"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "wall-street-os",
+      "name": "Wall Street OS",
+      "one_liner": "AI-native M&A deal-origination SaaS for boutiques, IB and PE-search buyers. v1 = origination only",
+      "owner": "forge",
+      "stage": "building",
+      "home": [
+        "C:/Users/lionelke/Downloads/wall-street-os (dev :3002)"
+      ],
+      "status": {
+        "date": "2026-10-02",
+        "fact": "Never deployed. Scope narrowed to M&A origination; goal = one good lead to a banker Kenneth knows",
+        "source": "os/auctus/MEMORY.md"
+      },
+      "kill_check": {
+        "date": "2026-09-30",
+        "condition": "still undeployed with no vertical picked and no live sourcing run",
+        "source": "decisions/2026-07-13-wall-street-os.md"
+      },
+      "council": null
+    },
+    {
+      "id": "alt-ego",
+      "name": "Alt. Ego",
+      "one_liner": "Identity-intelligence platform. Astra, Higher-Self, Brotherhood: know, build, prove yourself",
+      "owner": "altego",
+      "stage": "beta",
+      "home": [
+        "os/altego/",
+        "C:/Users/lionelke/Downloads/Alt.-Ego-"
+      ],
+      "status": {
+        "date": "2026-10-07",
+        "fact": "Friends beta on Render. 7-day funnel: 42 views, 15 starts, 6 completes",
+        "source": "os/altego/MEMORY.md"
+      },
+      "kill_check": null,
+      "council": {
+        "date": "2026-10-08",
+        "verdict": "KILL",
+        "tally": "1-6",
+        "rounds": 1,
+        "run": "os/forge/ventures/alt-ego/council/2026-10-08"
+      }
+    },
+    {
+      "id": "auctus",
+      "name": "Auctus Systems & Ops",
+      "one_liner": "AI-ops consultancy for SMB and mid-market firms. $2,500 Diagnostic, then Build, then Managed",
+      "owner": "auctus",
+      "stage": "live",
+      "home": [
+        "os/auctus/",
+        "areas/auctus/"
+      ],
+      "status": {
+        "date": "2026-10-07",
+        "fact": "Zero paying clients. Stanton lost",
+        "source": "os/auctus/MEMORY.md"
+      },
+      "kill_check": {
+        "date": "2026-12-01",
+        "condition": "free-call front door: after 10 held free calls, fewer than 2 buy the Diagnostic",
+        "source": "decisions/2026-10-07-auctus-free-call-and-reminders.md"
+      },
+      "council": null
+    },
+    {
+      "id": "keel",
+      "name": "Keel",
+      "one_liner": "AI exec-assistant 'attention layer' Auctus installs. Push, never prompt; every action approval-gated",
+      "owner": "auctus",
+      "stage": "research",
+      "home": [
+        "projects/keel.md"
+      ],
+      "status": {
+        "date": "2026-09-14",
+        "fact": "Phase-0 gate failed, 0 of 12. Title-agency vertical killed; the next beachhead is unconfirmed",
+        "source": "projects/keel.md"
+      },
+      "kill_check": {
+        "date": "2026-11-28",
+        "condition": "fewer than 4 of 12 operators accept observation, OR fewer than 5 of 7 morning opens, OR cost above $150/user/mo",
+        "source": "projects/keel.md"
+      },
+      "council": null
+    },
+    {
+      "id": "tempo",
+      "name": "Tempo",
+      "one_liner": "Growth-as-a-Service for real-estate firms. Measure the sales cycle, remove the removable days",
+      "owner": "auctus",
+      "stage": "prototype",
+      "home": [
+        "os/auctus/gaas/"
+      ],
+      "status": {
+        "date": "2026-09-17",
+        "fact": "Built, validated on synthetic data, zero clients. Validation supports 41% compression, not the pitched half",
+        "source": "os/auctus/gaas/README.md"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "rate-exposure",
+      "name": "Rate Exposure Diagnostic",
+      "one_liner": "Client debt schedule in, a priced FOMC scenario ladder out",
+      "owner": "auctus",
+      "stage": "prototype",
+      "home": [
+        "os/auctus/rates/"
+      ],
+      "status": {
+        "date": "2026-09-17",
+        "fact": "Synthetic rehearsal only, zero clients. Differential gate closed: a free curve proxy beats the engine 91.7% to 65.3% on move direction",
+        "source": "os/auctus/os.json; os/auctus/rates/README.md"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "trading-floor",
+      "name": "Trading Floor",
+      "one_liner": "Paper-trading sim for both sides of a desk: market making and execution on one shared limit order book, calibrated to real tape",
+      "owner": "forge",
+      "stage": "prototype",
+      "home": [
+        "C:/Users/lionelke/Downloads/trading-floor (dev :3043)",
+        "projects/trading-floor.md"
+      ],
+      "status": {
+        "date": "2026-09-05",
+        "fact": "v1 shipped locally: 2 player seats, 1 shared book, drill mode, realism harness 59/60 vs real tape. No deploy and no outside users on record. Built as S&T practice; no manifest claims it, so forge incubates it",
+        "source": "projects/trading-floor.md; trading-floor git log (last commit 2026-09-05); os/registry.py who trading-floor"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "fomc-engine",
+      "name": "FOMC Engine",
+      "one_liner": "Fed reaction-function model: 36 years of decisions, ordered-logit odds per meeting, scored walk-forward against stated baselines",
+      "owner": "career",
+      "stage": "building",
+      "home": [
+        "C:/Users/lionelke/Downloads/fomc-engine (web :3050)",
+        "decisions/2026-09-18-fomc-extracted-standalone.md"
+      ],
+      "status": {
+        "date": "2026-10-02",
+        "fact": "Standalone repo, deployed on Vercel (project fomc-dashboard); a GitHub Action refreshes the snapshot on weekdays. Feeds Kenny's Fed odds. Outside users: not measured",
+        "source": "fomc-engine git log; os/career/os.json external.fomc; os/forge/MEMORY.md 2026-10-02"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "interview-desk",
+      "name": "Interview Desk",
+      "one_liner": "IB and S&T interview drills (technicals, fit, brainteasers, markets) graded on correctness and delivery, with full mock superdays",
+      "owner": "career",
+      "stage": "prototype",
+      "home": [
+        "jarvis-ui/apps/web/app/interview/ (/interview)",
+        "os/career/interview-lab/",
+        ".claude/agents/belfort.md"
+      ],
+      "status": {
+        "date": "2026-10-05",
+        "fact": "/interview dashboard live in the local cockpit since 2026-07-05. Question bank: 390 clusters from 615 sourced records across 26 domains. Built for Kenneth's own prep; no outside users",
+        "source": "os/career/interview-lab/bank.json meta; git log jarvis-ui/apps/web/app/interview/page.tsx"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "sales-trainer",
+      "name": "Sales Trainer",
+      "one_liner": "Live cold-call reps against personas mined from real call tape, scored on gatekeeper pass and a booked next step",
+      "owner": "auctus",
+      "stage": "prototype",
+      "home": [
+        "bin/trainer/",
+        "areas/sales-trainer/",
+        "jarvis-ui/apps/web/app/trainer/ (/trainer)",
+        ".claude/agents/maverick.md"
+      ],
+      "status": {
+        "date": "2026-09-17",
+        "fact": "Persona deck built from 99 recovered call outcomes (53 connects, 0 booked). 0 reps logged: areas/sales-trainer/ has no reps/ folder. Built for Kenneth's own calls; no outside users",
+        "source": ".claude/agents/maverick.md; areas/sales-trainer/ listing 2026-10-08; git log bin/trainer (last commit 2026-09-17)"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "students-as-stocks",
+      "name": "The Student as a Stock",
+      "one_liner": "Students modeled as stocks: underwrite a student like a security, from a human-capital DCF to an investable-potential marketplace",
+      "owner": "career",
+      "stage": "prototype",
+      "home": [
+        "os/career/student-stock/index.html",
+        "JARVIS/wiki/pages/entities/students-as-stocks-app.md"
+      ],
+      "status": {
+        "date": "2026-09-21",
+        "fact": "Two builds. Jan 2026: a marketplace (alumni and professionals 'invest' in students, private-to-IPO progression) built on Emergent Labs, which reached a private preview link. 2026-09-21: rebuilt on your ask as a one-file equity-research terminal that values a student as a security, published as a private claude.ai artifact. The built code is career's",
+        "source": "JARVIS/wiki/pages/entities/students-as-stocks-app.md; os/career/os.json systems.student-stock"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "autism-dating-app",
+      "name": "Autism Dating App",
+      "one_liner": "Dating app for autistic adults: AI matchmaking on profile and location, messaging and calls, tokens to match outside your city or state",
+      "owner": "forge",
+      "stage": "idea",
+      "home": [
+        "JARVIS/wiki/pages/entities/autism-dating-app.md"
+      ],
+      "status": {
+        "date": "2026-06-16",
+        "fact": "Jan 2026 concept; a requirements doc and flowchart were asked for. No build found in the repo or Downloads. Dormant since Q1 2026",
+        "source": "JARVIS/wiki/pages/entities/autism-dating-app.md (ChatGPT memory export, confirmed by Kenneth 2026-06-16)"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "friday",
+      "name": "FRIDAY",
+      "one_liner": "Live meeting copilot: a heads-up overlay hidden from screen capture that hears both sides of a call and answers in under a second",
+      "owner": "forge",
+      "stage": "prototype",
+      "home": [
+        "jarvis-friday/ (run-friday.ps1)"
+      ],
+      "status": {
+        "date": "2026-08-04",
+        "fact": "Built locally: a fast lane (about 0.3s on free endpoints) plus a deep lane (claude -p with connectors), and 84 credential-free selftest checks. No outside users. No manifest claims it, so forge incubates it",
+        "source": "jarvis-friday/README.md; git log jarvis-friday (added 2026-08-04); os/registry.py who jarvis-friday"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "leadgen-enterprise",
+      "name": "Rev Engine SaaS",
+      "one_liner": "Multi-tenant lead-gen SaaS: verified decision-maker, phone and email per lead, provider-agnostic data layer",
+      "owner": "auctus",
+      "stage": "prototype",
+      "home": [
+        "C:/Users/lionelke/Downloads/saas-lead-gen-enterprise"
+      ],
+      "status": {
+        "date": "2026-07-29",
+        "fact": "Pitch demo built for a partner (2026-07-03); dedicated DB provisioned with 2 seeded tenants; 52k seeded demo leads. The paid data and verification layer is stubbed. No paying tenant",
+        "source": "auto-memory project_leadgen_enterprise.md; saas-lead-gen-enterprise git log (last commit 2026-07-29)"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "listing-ai",
+      "name": "ListingAI",
+      "one_liner": "White-label content engine for brokerages: property inputs in, MLS copy, captions, buyer emails and lead replies out",
+      "owner": "auctus",
+      "stage": "prototype",
+      "home": [
+        "C:/Users/lionelke/Downloads/listing-ai"
+      ],
+      "status": {
+        "date": "2026-10-09",
+        "fact": "Built by the build loop (after 2026-07-08 per its JOURNAL; exact date not recorded): typecheck, lint and build green, security invariants pass. Works once .env.local is set. No client deploy on record",
+        "source": "listing-ai/PLAN.md; listing-ai/JOURNAL.md"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "re-lead-ai",
+      "name": "re-lead-ai",
+      "one_liner": "Instant AI response and qualification for brokerage web leads, deployed white-label by Auctus",
+      "owner": "auctus",
+      "stage": "prototype",
+      "home": [
+        "C:/Users/lionelke/Downloads/re-lead-ai"
+      ],
+      "status": {
+        "date": "2026-10-09",
+        "fact": "Full build: 5-table RLS schema, intake and qualify webhooks, dashboard, 39/39 unit tests, security pass. Planned price $300-1,500/mo per brokerage. No client deploy on record. Build date not recorded",
+        "source": "re-lead-ai/PLAN.md; re-lead-ai/JOURNAL.md"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "revive-iq",
+      "name": "ReviveIQ",
+      "one_liner": "Dead-lead reactivation for agents: upload a CRM export, get AI-personalized reactivation sequences to approve and send",
+      "owner": "auctus",
+      "stage": "prototype",
+      "home": [
+        "C:/Users/lionelke/Downloads/revive-iq"
+      ],
+      "status": {
+        "date": "2026-07-20",
+        "fact": "Initial build 2026-07-20; open items include an audit_events table and log PII masking before multi-user deploy. Planned offer $2,500 setup + $500/mo. No client on record",
+        "source": "revive-iq/PLAN.md; revive-iq/JOURNAL.md"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "list-iq",
+      "name": "ListIQ",
+      "one_liner": "AI CMA and listing intelligence: a 5-minute comps analysis and listing presentation in place of 2-3 hours by hand",
+      "owner": "auctus",
+      "stage": "prototype",
+      "home": [
+        "C:/Users/lionelke/Downloads/list-iq"
+      ],
+      "status": {
+        "date": "2026-07-21",
+        "fact": "Next.js + Supabase RLS + RentCast build; phase 1 complete. Planned $500-2k/mo per brokerage. No client on record",
+        "source": "list-iq/PLAN.md; list-iq/JOURNAL.md; list-iq git log"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "lease-reader",
+      "name": "Lease Reader",
+      "one_liner": "AI commercial lease abstraction for the SMB tier: lease document in, structured terms out, priced under Kira and Leverton",
+      "owner": "auctus",
+      "stage": "prototype",
+      "home": [
+        "C:/Users/lionelke/Downloads/LeaseReader"
+      ],
+      "status": {
+        "date": "2026-10-09",
+        "fact": "Built in build-loop mode from Mercedes RE gap #4 (research dated 2026-06-20); deploy-gate phase unchecked, never pushed to prod",
+        "source": "LeaseReader/PLAN.md"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "lease-concession-optimizer",
+      "name": "Lease Concession Optimizer",
+      "one_liner": "Office-landlord leasing strategist: property, tenant and market data in, three priced concession scenarios plus negotiation guidance out",
+      "owner": "auctus",
+      "stage": "prototype",
+      "home": [
+        "projects/lease-concession-optimizer/"
+      ],
+      "status": {
+        "date": "2026-06-20",
+        "fact": "Streamlit app with tests; key from the secret store only. No client deploy on record",
+        "source": "projects/lease-concession-optimizer/app.py; git log (added 2026-06-20)"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "psie-corcoran",
+      "name": "Predictive Seller Intelligence Engine",
+      "one_liner": "Seller Intent Score over public-style datasets: ranked listing leads with explanations and outreach angles, first built for one brokerage",
+      "owner": "auctus",
+      "stage": "prototype",
+      "home": [
+        "C:/Users/lionelke/Downloads/LeadGenAI-Corcoran"
+      ],
+      "status": {
+        "date": "2026-02-01",
+        "fact": "MVP built for a Hoboken brokerage prospect (Express + Prisma/SQLite, Jest scoring tests). Same idea line as PropSignal",
+        "source": "LeadGenAI-Corcoran/README.md; git log (last commit 2026-02-01)"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "solar-lead-agent",
+      "name": "AI Commercial Solar Lead Agent",
+      "one_liner": "Finds commercial roofs that fit solar, sizes the system from satellite data, and runs outreach with weekly follow-ups",
+      "owner": "auctus",
+      "stage": "prototype",
+      "home": [
+        "C:/Users/lionelke/Downloads/OpalEnergy-Solar"
+      ],
+      "status": {
+        "date": "2026-02-20",
+        "fact": "README claims 'production ready' v2.0.0; no git history, no deploy and no client on record",
+        "source": "OpalEnergy-Solar/README.md; file dates in the folder (2026-02-12 to 02-20)"
+      },
+      "kill_check": null,
+      "council": null
+    }
+  ]
+}

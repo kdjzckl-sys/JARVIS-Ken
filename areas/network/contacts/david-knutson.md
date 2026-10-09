@@ -31,6 +31,7 @@ source_urls:
   - https://fiasi.org/2025-2026-board-of-directors-biographies/
 headline: "BofA credit analyst to S&P Global Industry Outreach"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # David Knutson

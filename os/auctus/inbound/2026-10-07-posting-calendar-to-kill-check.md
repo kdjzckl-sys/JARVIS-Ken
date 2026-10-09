@@ -8,25 +8,27 @@
 
 `bin/newsletter/build.py` has issues 01-10. Issue 10 ("The 5%") ships 11-03, and **nothing is written for 11-10, 11-17 or 11-24**. ship-tuesday will just publish nothing. Those 3 issues are the source for about a third of the posts below. Each one needs a body in `bin/newsletter/bodies/` and a row in `ISSUES`. **Write by 10-27** so each has a week of buffer. The likely topics are the strongest-reading issue angles from posts 01-06, picked after the 10-20 read.
 
+**Measurement (10-08):** every drafted post is pre-queued in `queue.jsonl`. After posting, the only step is `python os/auctus/inbound/inbound.py posted <id>`. `inbound.py queued` lists what's pending and checks each draft still carries its own UTM.
+
 ## Slots (Tue / Thu / Sat; Thanksgiving Thu 11-26 skipped)
 
 | # | Date | Source | CTA | Condition |
 |---|---|---|---|---|
-| 07 | Thu 10-22 | Issue 07, The $275 Million (wire fraud, BEC) | free call | issue live 10-13 |
+| 07 | Thu 10-22 | "I'll be at NYAMB on 10-27", one mortgage-desk number plus the invite | in person / DM | only if Kenneth registers (os/auctus/inbound/rooms/); otherwise issue 07 |
 | 08 | Sat 10-24 | The closing-leak calculator | calculator | site patch applied |
 | 09 | Tue 10-27 | Issue 08, The 12% (late settlements) | read issue | issue live 10-20 |
 | 10 | Thu 10-29 | WEEKS results: the range from post 04's DMs | DM / call | **only if ≥3 answers**; else issue 07 alt angle |
 | 11 | Sat 10-31 | Free-call field note: what owners actually said, no names | free call | **only if ≥1 held call**; else issue 08 alt |
 | 12 | Tue 11-03 | Issue 09, The 71% (agents' own AI tools) | read issue | issue live 10-27 |
-| 13 | Thu 11-05 | Rooms: "I'll be at <event>", from mercedes's list | in person | only if Kenneth registers |
+| 13 | Thu 11-05 | Issue 07, The $275 Million (wire fraud, BEC), moved from slot 07 | free call | issue live 10-13 |
 | 14 | Sat 11-07 | FinCEN/Fifth Circuit status (post 06 follow-up) | free call | only if there's news; else issue 09 alt |
 | 15 | Tue 11-10 | Issue 10, The 5% | read issue | issue live 11-03 |
-| 16 | Thu 11-12 | Issue 11 (not written) | read issue | written by 10-27 |
+| 16 | Thu 11-12 | Issue 11, The $10,936 (mortgage cost to originate). READY: os/auctus/inbound/posts/2026-11-12-li-bottleneck-11-the-10936.md. Send it to NYAMB contacts too | free call | issue ships 11-10 (in ISSUES, approved 10-07) |
 | 17 | Sat 11-14 | Calculator results: anonymized ranges, if people share them | calculator | only if there's data; else issue 10 alt |
-| 18 | Tue 11-17 | Issue 12 (not written) | free call | written |
+| 18 | Tue 11-17 | Issue 12, The 43,149 (NJ mortgage files withdrawn or closed incomplete, HMDA 2025). STAGED 10-08: bin/newsletter/staging/12-the-43149*; post queued as li-bottleneck-12-the-43149 | free call | Kenneth approves into ISSUES by 10-27 |
 | 19 | Thu 11-19 | Field note 2 / room recap | free call | conditional |
 | 20 | Sat 11-21 | Issue 11 alt angle | read issue | |
-| 21 | Tue 11-24 | Issue 13 (not written) | read issue | written |
+| 21 | Tue 11-24 | Issue 13, The 59% (title: seller impersonation, ALTA 2026 + NJ SCI). STAGED 10-08: bin/newsletter/staging/13-the-59-percent*; post queued as li-bottleneck-13-the-59-percent | read issue | Kenneth approves into ISSUES by 10-27 |
 | 22 | Sat 11-28 | Light: one number, one question | DM | holiday week, low reach expected |
 | 23 | Tue 12-01 | Kill-check day. Post as normal, then run `inbound.py learn` | | |
 

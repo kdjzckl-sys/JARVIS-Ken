@@ -2,7 +2,7 @@
 employer: "Piper Sandler"
 role: "2027 Summer Internship Program - Equity Sales & Trading"
 lane: "s-and-t"
-status: "open"
+status: "closed"
 term: "Summer 2027 (8-week rotational)"
 class_years: "\"This internship opportunity is open to undergraduate students (sophomores & higher) who have a minimum 3.5 GPA\""
 eligible: "yes"
@@ -100,3 +100,10 @@ Every line below is on the S&T PDF. Re-ordered for an equities desk, not reworde
 ## Log
 - 2026-10-05 — reviewer: no unsupported numbers; fixed a restating opener, three inconsistent versions of how the impact-rule bug was found, an unsupported "in Greenwich or New York all summer" (moved to what's-missing), a generic "Why Piper" (now tied to the posting's research-analyst / research-sales line), and a filler Excel answer. Packet built, ATS pass. Enters the live queue at slot 4 (closes 10-09, 4 days).
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Verified first-party (Workday CXS JSON: startDate 2026-09-28, endDate 2026-10-09). closes is the Workday end-date FIELD; the body text states no deadline. Packet-eligible and outranks most queue items on the compass. Flagged to OUTCRY as urgent.
+- 2026-10-08 - re-verified: Workday CXS R-100702 endDate 2026-10-09, canApply true - 1 day left. `applied:` still empty.
+- 2026-10-09 01:07 ET — **CLOSED: the requisition is off Piper's own board, with a control.**
+  - Piper's Workday CXS job index (`pipersandler/Piper_Sandler_Careers/jobs`) returned **HTTP 200 with 48 live postings**: two Equity Research Associates, five 2027 Summer Internship Program postings (Public Finance x3, Technology, Project Management), Restructuring IB.
+  - **R-100702 "2027 Summer Internship Program - Equity Sales & Trading" is not among them.**
+  - A direct CXS GET on the requisition returned HTTP 403.
+  - Yesterday's read was canApply true with endDate 2026-10-09. The posting therefore came down at the start of its end date, not at 11:59 PM. **Lesson for this board: a Workday `endDate` is the day the posting disappears, not the last day to apply.**
+  - `applied:` is empty. If Kenneth submitted before it came down, he sets `applied:`.

@@ -9,9 +9,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-13
 first_touch: ""
-planned_first_touch: 2026-11-17
+planned_first_touch: 2026-10-08
 last_touch: ""
-next_touch: 2026-11-17
+next_touch: 2026-10-08  # Hult recruit ask (B1 in os/forge/hult-campus/outreach/2026-10-07-recruit-drafts.md). Supersedes the 11-17 LaunchPad draft. If the E-Club Oct 20 email went this week, ask in person instead.
 priority: high
 pirate_overlap: false
 email: susan.scherreik-hynes@shu.edu
@@ -88,7 +88,7 @@ per `README.md`'s standing faculty-lane rule; no LinkedIn URL was sought or reco
 `faculty` — semester-shaped, no chase (per `README.md`). One clean shot; escalate to
 office hours if no reply, never a second cold email.
 
-## Draft — first touch (email, send 2026-11-17)
+## RETIRED 2026-10-07, do not send. Draft (email, was 2026-11-17)
 
 **Channel:** Email via the one-click link on her SHU profile. 107 words, no character
 ceiling (`len()`-derived against the literal string below).
@@ -152,6 +152,8 @@ profile), not a second message.
 
 ## Touchpoints
 
+- 2026-10-07 - Hult recruit push: she runs the SHU Hult Prize Foundation Startup Challenge inside the Social Impact Hackathon (E-Club + CIE, Feb), per https://www.shu.edu/business/news/students-tackle-global-challenges-at-social-impact-hackathon.html, and is the E-Club faculty advisor (https://www.shu.edu/innovation-and-entrepreneurship/student-entrepreneurship-clubs.html). Kenneth is the club's Head of Sponsorship. New first touch = B1 in os/forge/hult-campus/outreach/2026-10-07-recruit-drafts.md (send 10-08). The LaunchPad draft below is RETIRED, but its rendered copy in areas/network/outbox/emails.json persists until re-render. Three asks to her are now queued (HSF AE, E-Club Oct 20, Hult). Max one email per 7 days. No contact made.
+
 - 2026-09-13 — Sourced by extro from the Department of Management faculty roster
   (`shu.edu/management/faculty.html`, 9 names, all with linked individual profile
   pages, retrieved via WebSearch + WebFetch). Cross-checked her SHU profile (title,
@@ -164,6 +166,8 @@ profile), not a second message.
   after a faculty-lane `next_touch` collision sweep. No contact made.
 
 ## Notes
+
+- OPEN QUESTION for Kenneth (2026-10-07): has he met her through the E-Club? If yes, flip entry/status to warm and record how_kenneth_knows from his words only.
 
 - **One door per department, for now** — do not add a second Management-department
   contact until this file's first touch has gone out and resolved (same rule

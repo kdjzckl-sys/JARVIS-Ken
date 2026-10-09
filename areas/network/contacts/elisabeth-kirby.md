@@ -33,6 +33,7 @@ source_urls:
   - https://www.cftc.gov/About/CFTCCommittees/MarketRiskAdvisoryCommittee/mrac_members.html
 headline: "Canton Treasuries versus the clearing mandate"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Elisabeth Kirby

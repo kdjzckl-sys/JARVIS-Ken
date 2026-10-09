@@ -1,0 +1,599 @@
+{
+ "date": "2026-10-07",
+ "agent": "bugatti",
+ "cycle": "2026-27 (EF Hult Prize)",
+ "winners": [
+  {
+   "year": "2011",
+   "venture": "m.Paani",
+   "school": "Cambridge (UK)",
+   "product": "mobile loyalty/rewards for rural consumers",
+   "sector": "retail/fintech",
+   "sdg": "SDG 6 origin (water challenge)",
+   "business_model": "B2B2C platform",
+   "impact_geography": "India",
+   "income_class": "LMIC",
+   "prize": "$1M",
+   "after": "Raised $2.4M then $5.5M Series A Dec 2019 (AC Ventures, Henkel); status after 2019 unknown",
+   "primary_type": "digital",
+   "result": "winner"
+  },
+  {
+   "year": "2012",
+   "venture": "NYUAD team (name unverified)",
+   "school": "NYU Abu Dhabi (UAE)",
+   "product": "solar lighting replacing kerosene",
+   "sector": "energy",
+   "sdg": "SDG 7",
+   "business_model": "hardware",
+   "impact_geography": "Africa",
+   "income_class": "LMIC",
+   "prize": "$1M",
+   "after": "unknown",
+   "primary_type": "physical",
+   "result": "winner"
+  },
+  {
+   "year": "2013",
+   "venture": "Aspire Food",
+   "school": "McGill (Canada)",
+   "product": "insect protein",
+   "sector": "food",
+   "sdg": "SDG 2",
+   "business_model": "physical production",
+   "impact_geography": "unverified",
+   "income_class": "unknown",
+   "prize": "$1M",
+   "after": "Raised incl. C$8.5M repayable federal contribution; receivership 2025-05-06",
+   "primary_type": "physical",
+   "result": "winner"
+  },
+  {
+   "year": "2014",
+   "venture": "NanoHealth",
+   "school": "ISB (India)",
+   "product": "community health workers + Doc-in-a-Bag diagnostics for NCDs in slums",
+   "sector": "health",
+   "sdg": "SDG 3",
+   "business_model": "services+hardware",
+   "impact_geography": "India",
+   "income_class": "LMIC",
+   "prize": "$1M",
+   "after": "Pivoted; 2018 ICO per Wikipedia (unverified); status unknown",
+   "primary_type": "physical",
+   "result": "winner"
+  },
+  {
+   "year": "2015",
+   "venture": "IMPCT / PlayCares",
+   "school": "National Chengchi (Taiwan)",
+   "product": "franchised daycare + micro-equity",
+   "sector": "education",
+   "sdg": "SDG 4",
+   "business_model": "physical services",
+   "impact_geography": "El Salvador",
+   "income_class": "LMIC",
+   "prize": "$1M",
+   "after": "No reporting after 2016",
+   "primary_type": "physical",
+   "result": "winner"
+  },
+  {
+   "year": "2016",
+   "venture": "Magic Bus Ticketing / BuuPass",
+   "school": "Earlham (US)",
+   "product": "bus ticketing",
+   "sector": "transport",
+   "sdg": "SDG 8/11",
+   "business_model": "B2C marketplace -> B2B2C",
+   "impact_geography": "Kenya",
+   "income_class": "LMIC",
+   "prize": "$1M",
+   "after": "Operating: $1.3M pre-seed 2023 (Founders Factory Africa), acquired QuickBus 2024, Yango Ventures 2025; 16M+ tickets",
+   "primary_type": "digital",
+   "result": "winner"
+  },
+  {
+   "year": "2017",
+   "venture": "Roshni Rides",
+   "school": "Rutgers (US, NJ)",
+   "product": "rickshaw shuttle for refugees",
+   "sector": "transport",
+   "sdg": "SDG 10/11",
+   "business_model": "physical services",
+   "impact_geography": "Pakistan",
+   "income_class": "LMIC",
+   "prize": "$1M",
+   "after": "Pilot of 3 rickshaws Feb 2018; no later reporting",
+   "primary_type": "physical",
+   "result": "winner"
+  },
+  {
+   "year": "2018",
+   "venture": "SunRice / Rice Inc",
+   "school": "UCL (UK)",
+   "product": "rice drying and storage",
+   "sector": "agriculture/energy",
+   "sdg": "SDG 2/7",
+   "business_model": "hardware+services",
+   "impact_geography": "Malaysia/Myanmar",
+   "income_class": "LMIC",
+   "prize": "$1M",
+   "after": "40-farmer network Myanmar 2019; launched rice brand Paddi 2021",
+   "primary_type": "physical",
+   "result": "winner"
+  },
+  {
+   "year": "2019",
+   "venture": "Rutopia",
+   "school": "Tec de Monterrey (Mexico)",
+   "product": "indigenous ecotourism booking",
+   "sector": "tourism",
+   "sdg": "SDG 8",
+   "business_model": "B2C marketplace",
+   "impact_geography": "Mexico",
+   "income_class": "LMIC (UMIC)",
+   "prize": "$1M",
+   "after": "Seed led by elea (undisclosed), Oct 2024 / Feb 2025",
+   "primary_type": "digital",
+   "result": "winner"
+  },
+  {
+   "year": "2022",
+   "venture": "Eco-Bana",
+   "school": "St Pauls University (Kenya)",
+   "product": "banana-fibre sanitary pads",
+   "sector": "consumer goods",
+   "sdg": "SDG 3/5/12",
+   "business_model": "physical consumer product",
+   "impact_geography": "Kenya",
+   "income_class": "LMIC",
+   "prize": "$1M",
+   "after": "Factory late 2024, 80k pads/day (single source, EF Impact)",
+   "primary_type": "physical",
+   "result": "winner"
+  },
+  {
+   "year": "2023",
+   "venture": "Banofi Leather",
+   "school": "Yale (US)",
+   "product": "banana-waste vegan leather",
+   "sector": "materials",
+   "sdg": "SDG 12",
+   "business_model": "B2B materials",
+   "impact_geography": "India",
+   "income_class": "LMIC",
+   "prize": "$1M",
+   "after": "No post-prize funding found (aggregators: $1.0-1.24M total)",
+   "primary_type": "physical",
+   "result": "winner"
+  },
+  {
+   "year": "2024",
+   "venture": "Korion Health",
+   "school": "Pitt / UMD (US)",
+   "product": "home electronic stethoscope",
+   "sector": "medtech",
+   "sdg": "SDG 3/4/10",
+   "business_model": "hardware",
+   "impact_geography": "US",
+   "income_class": "HIC",
+   "prize": "$1M",
+   "after": "Pre-prize Reg CF ~$151K at $15M cap; no 2025-26 update found",
+   "primary_type": "physical",
+   "result": "winner"
+  },
+  {
+   "year": "2025",
+   "venture": "Stick Em",
+   "school": "NUS / SUTD (Singapore)",
+   "product": "STEAM kits + teacher platform",
+   "sector": "edtech",
+   "sdg": "SDG 4",
+   "business_model": "hardware+platform, B2B schools",
+   "impact_geography": "Singapore",
+   "income_class": "HIC",
+   "prize": "$1M",
+   "after": "Founded 2021; no post-prize data",
+   "primary_type": "physical",
+   "result": "winner"
+  },
+  {
+   "year": "2026",
+   "venture": "Flow Guard Solutions",
+   "school": "KAUST (Saudi Arabia)",
+   "product": "AI ultrasonic smart water meters",
+   "sector": "water/IoT",
+   "sdg": "SDG 6",
+   "business_model": "hardware B2B/B2G",
+   "impact_geography": "Saudi Arabia",
+   "income_class": "HIC",
+   "prize": "$1M",
+   "after": "Early contracts; won 2026-09-02",
+   "primary_type": "physical",
+   "result": "winner"
+  }
+ ],
+ "split_years": [
+  {
+   "year": "2021",
+   "winners": [
+    "Chilk (UCLA)",
+    "Ecospire (An-Najah)",
+    "MotherBud (Parsons)",
+    "Propel Foods (ITAM)",
+    "ReMango (UC Asuncion)",
+    "SiembraCo (Rosario)",
+    "UpRoot (NCCU)"
+   ],
+   "prize_each_usd": 150000
+  },
+  {
+   "year": "2020",
+   "winners_partial": [
+    "Amtea",
+    "BFreeze",
+    "Farmhut"
+   ],
+   "count": 11,
+   "note": "official list not retrievable (JS-rendered page)"
+  }
+ ],
+ "finalists": [
+  {
+   "year": "2026",
+   "venture": "BounceBack Pickle",
+   "school": "Florida Gulf Coast (US)",
+   "product": "pickleball recycling",
+   "primary_type": "physical",
+   "result": "finalist"
+  },
+  {
+   "year": "2026",
+   "venture": "Capynova",
+   "school": "TH Amberg-Weiden (Germany)",
+   "product": "AI money + AI literacy, ages 8-16",
+   "primary_type": "software",
+   "result": "finalist"
+  },
+  {
+   "year": "2026",
+   "venture": "CleanUp MDC",
+   "school": "AFIT Kaduna (Nigeria)",
+   "product": "voice platform paying plastic collectors",
+   "primary_type": "software+physical",
+   "result": "finalist"
+  },
+  {
+   "year": "2026",
+   "venture": "Dihadi",
+   "school": "BITS Pilani (India)",
+   "product": "AI voice job matching for daily-wage workers",
+   "primary_type": "software",
+   "result": "finalist"
+  },
+  {
+   "year": "2026",
+   "venture": "Dymera Biosciences",
+   "school": "Cologne (Germany)",
+   "product": "fat-metabolism cell imaging",
+   "primary_type": "biotech",
+   "result": "finalist"
+  },
+  {
+   "year": "2026",
+   "venture": "PolarDoc",
+   "school": "FIU (US)",
+   "product": "preterm birth detection device",
+   "primary_type": "medtech",
+   "result": "finalist"
+  },
+  {
+   "year": "2026",
+   "venture": "Qalam Health Solutions",
+   "school": "McGill (Canada)",
+   "product": "intraoperative bone-cancer margin device",
+   "primary_type": "medtech",
+   "result": "finalist"
+  },
+  {
+   "year": "2025",
+   "venture": "CeluNova",
+   "school": "n/a",
+   "product": "pineapple-waste cellulose",
+   "primary_type": "materials",
+   "result": "finalist"
+  },
+  {
+   "year": "2025",
+   "venture": "EcoPack",
+   "school": "n/a",
+   "product": "sugarcane-waste packaging",
+   "primary_type": "materials",
+   "result": "finalist"
+  },
+  {
+   "year": "2025",
+   "venture": "Lir Labs",
+   "school": "n/a",
+   "product": "AI on-site water monitors",
+   "primary_type": "hardware",
+   "result": "finalist"
+  },
+  {
+   "year": "2025",
+   "venture": "LOCOL",
+   "school": "n/a",
+   "product": "cocoa-waste low-methane cattle feed",
+   "primary_type": "physical",
+   "result": "finalist"
+  },
+  {
+   "year": "2025",
+   "venture": "Sara Technology",
+   "school": "n/a",
+   "product": "AI speech practice for children",
+   "primary_type": "software",
+   "result": "finalist"
+  },
+  {
+   "year": "2025",
+   "venture": "S3CURA",
+   "school": "n/a",
+   "product": "CCTV incident alerts",
+   "primary_type": "software",
+   "result": "finalist"
+  },
+  {
+   "year": "2025",
+   "venture": "Urobo Biotech",
+   "school": "n/a",
+   "product": "bioplastic waste upcycling",
+   "primary_type": "biotech",
+   "result": "finalist"
+  },
+  {
+   "year": "2024",
+   "venture": "Xatoms",
+   "school": "Canada",
+   "product": "quantum chemistry",
+   "primary_type": "deeptech",
+   "result": "finalist"
+  },
+  {
+   "year": "2024",
+   "venture": "Lothgha",
+   "school": "Egypt",
+   "product": "remote speech therapy",
+   "primary_type": "software",
+   "result": "finalist"
+  },
+  {
+   "year": "2024",
+   "venture": "ProtonCraft",
+   "school": "India",
+   "product": "energytech",
+   "primary_type": "hardware",
+   "result": "finalist"
+  },
+  {
+   "year": "2024",
+   "venture": "HerLens",
+   "school": "Indonesia",
+   "product": "cervical cancer screening",
+   "primary_type": "medtech",
+   "result": "finalist"
+  },
+  {
+   "year": "2024",
+   "venture": "Bean Around",
+   "school": "Ireland",
+   "product": "coffee waste recycling",
+   "primary_type": "physical",
+   "result": "finalist"
+  },
+  {
+   "year": "2023",
+   "venture": "Innovious",
+   "school": "Cranfield (UK)",
+   "product": "areca-leaf packaging",
+   "primary_type": "materials",
+   "result": "finalist"
+  },
+  {
+   "year": "2023",
+   "venture": "GRAFF Inc.",
+   "school": "Hult Boston (US)",
+   "product": "textile-waste material",
+   "primary_type": "materials",
+   "result": "finalist"
+  },
+  {
+   "year": "2023",
+   "venture": "EFFCT",
+   "school": "Alexandria (Egypt)",
+   "product": "textile-waste panels",
+   "primary_type": "materials",
+   "result": "finalist"
+  },
+  {
+   "year": "2023",
+   "venture": "Labwear Studios",
+   "school": "ETH Zurich",
+   "product": "on-demand circular apparel",
+   "primary_type": "physical",
+   "result": "finalist"
+  },
+  {
+   "year": "2022",
+   "venture": "Savvy Engineers",
+   "school": "Pakistan",
+   "product": "n/a",
+   "primary_type": "unknown",
+   "result": "finalist"
+  },
+  {
+   "year": "2022",
+   "venture": "Breer",
+   "school": "Hong Kong",
+   "product": "n/a",
+   "primary_type": "unknown",
+   "result": "finalist"
+  },
+  {
+   "year": "2022",
+   "venture": "Openversum",
+   "school": "Switzerland",
+   "product": "n/a",
+   "primary_type": "unknown",
+   "result": "finalist"
+  },
+  {
+   "year": "2022",
+   "venture": "Flexie",
+   "school": "Australia",
+   "product": "n/a",
+   "primary_type": "unknown",
+   "result": "finalist"
+  },
+  {
+   "year": "2022",
+   "venture": "Cooseii",
+   "school": "Taiwan",
+   "product": "n/a",
+   "primary_type": "unknown",
+   "result": "finalist"
+  },
+  {
+   "year": "2019",
+   "venture": "Phonic",
+   "school": "Waterloo (Canada)",
+   "product": "market research platform employing youth",
+   "primary_type": "software",
+   "result": "finalist"
+  },
+  {
+   "year": "2019",
+   "venture": "ProTeen",
+   "school": "HEC Paris",
+   "product": "waste-to-protein for African farmers",
+   "primary_type": "physical",
+   "result": "finalist"
+  },
+  {
+   "year": "2018",
+   "venture": "U-Light",
+   "school": "AUS (UAE)",
+   "product": "kinetic lighting off-grid",
+   "primary_type": "hardware",
+   "result": "finalist"
+  },
+  {
+   "year": "2018",
+   "venture": "ImpactRays",
+   "school": "IIUM (Malaysia)",
+   "product": "solar irrigation for Nigerian smallholders",
+   "primary_type": "hardware",
+   "result": "finalist"
+  },
+  {
+   "year": "2018",
+   "venture": "Noor Medical",
+   "school": "Freiburg (Germany)",
+   "product": "solar-thermal sterilization",
+   "primary_type": "hardware",
+   "result": "finalist"
+  },
+  {
+   "year": "2018",
+   "venture": "Phyta",
+   "school": "UNC (US)",
+   "product": "food supply systems (social-post source only)",
+   "primary_type": "physical",
+   "result": "finalist"
+  }
+ ],
+ "base_rates": {
+  "single_winners_2011_2026_ex_2020_2021": 14,
+  "physical_or_infrastructure": 11,
+  "digital_primary": 3,
+  "consumer_selfdev_or_wellness_app_winners": 0,
+  "non_HIC_impact_geography_known": "10/13",
+  "HIC_2024_2026_winners": "3/3",
+  "finalists_2024_2026_incl_winners": 22,
+  "software_primary_2024_2026": "6/22",
+  "health_SDG3_2024_2026": "7/22 (all clinical/medtech)",
+  "selfdev_apps_2024_2026": 0,
+  "winners_with_confirmed_followon_institutional_round": "4/14 (m.Paani, BuuPass, Rutopia, Aspire; Aspire later receivership)"
+ },
+ "rubric": {
+  "eligibility": [
+   {
+    "rule": "2-4 member team",
+    "source": "hultprize.org/register",
+    "altego": "FAIL (solo founder)",
+    "fixable": true
+   },
+   {
+    "rule": "all members enrolled in degree-seeking program",
+    "altego": "PASS (SHU BS Math Finance)"
+   },
+   {
+    "rule": "program >= 2 academic years",
+    "altego": "PASS"
+   },
+   {
+    "rule": "18+ by 2027-02-28",
+    "altego": "PASS (inferred from class of 2029)"
+   },
+   {
+    "rule": "for-profit, not non-profit",
+    "altego": "PASS (entity not formed; required before payout)"
+   },
+   {
+    "rule": "existing venture / prior funding allowed",
+    "altego": "PASS"
+   },
+   {
+    "rule": "supports >=1 SDG, choose one at registration",
+    "altego": "CONDITIONAL"
+   },
+   {
+    "rule": "non-founder listed members need formal legal relationship with company",
+    "altego": "COST: teammates need equity or contract"
+   }
+  ],
+  "verdict_eligibility": "INELIGIBLE today on team size; eligible once 1-3 enrolled students join as cofounders or contracted members",
+  "scores_0_5": {
+   "theme_fit": 4,
+   "base_rate_fit": 1,
+   "sdg_impact_case": 2,
+   "execution_traction": 1.5
+  },
+  "weights": {
+   "theme_fit": 15,
+   "base_rate_fit": 30,
+   "sdg_impact_case": 30,
+   "execution_traction": 25
+  },
+  "fit_score_100": 37.5,
+  "recommendation": "NO-GO for Alt. Ego core; go-as-spinout only with a teammate-led SDG 3 product and a measured outcome; redirect to Pirates Pitch + accelerator windows"
+ },
+ "terms": {
+  "prize_usd": 1000000,
+  "instrument": "warrant to Hult Prize, nominal exercise price, 10% fully diluted as of final funding payment",
+  "milestones": "payment contingent on predetermined milestones, may include cash-flow positivity; may be withheld for any reason",
+  "implied_post_usd": 10000000,
+  "source": "hultprize.org/terms-conditions (age cutoff still Feb 28 2025 on that page)"
+ },
+ "dates": {
+  "qualifiers": "2026-09 to 2027-02",
+  "nationals": "2027-04 to 2027-05",
+  "digital_incubator": "2027-06 to 2027-07",
+  "global_accelerator": "2027-08",
+  "global_finals": "2027-09",
+  "age_cutoff": "2027-02-28",
+  "global_registration_deadline": "not published",
+  "example_campus_deadline": "UWindsor 2026-11-20"
+ }
+}

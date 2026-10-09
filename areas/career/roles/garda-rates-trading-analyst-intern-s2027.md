@@ -110,3 +110,4 @@ https://linkedin.com/in/kenneth-lionel73 · Website: leave blank (ASK_KENNETH) �
   *"Trading Analyst Intern, Rates"*, `updated_at 2026-09-14`. Rolling, no close date. 19 days stale
   before this check.
 - 2026-10-01 — liveness spot-check: Greenhouse API gardacp/4934006004 HTTP 200, title "Trading Analyst Intern, Rates", updated_at 2026-09-14. Live; no close date published.
+- 2026-10-09 — Re-verified first-party in the OUTCRY small-firm-2027 sweep: Greenhouse board `gardacp` lists this requisition (14 jobs on the board; Rates/Credit/Mortgages updated_at 2026-09-14, Trading Assistant 2026-09-29). Still live, still no close date. Firm size from Form ADV Part 1A Item 5.A: **224 employees** (CRD 282439, annual amendment 2026-03-27) = Tier B in `os/career/small-firm-2027/firms.md`.

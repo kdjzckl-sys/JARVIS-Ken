@@ -1,7 +1,7 @@
 {
   "_comment": [
     "Verified job-board API tokens. EVERY token here returned HTTP 200 with a jobs array",
-    "when probed on 2026-08-28 \u2014 none is guessed. Re-probe with `boards.py probe` before",
+    "when probed on 2026-08-28 — none is guessed. Re-probe with `boards.py probe` before",
     "adding one; a wrong token 404s silently and looks like 'no openings'.",
     "",
     "These are FIRST-PARTY sources. boards-api.greenhouse.io/v1/boards/janestreet IS Jane",
@@ -10,8 +10,9 @@
     "",
     "NOT reachable this way, confirmed by probe: Citadel, Citadel Securities, Two Sigma,",
     "Bridgewater, SIG, Optiver (token resolves but returns 0 jobs). Those run their own",
-    "portals and still need a manual check \u2014 Two Sigma's 10-01 date is on the fall calendar.",
-    "2026-09-03: gardacp (16 jobs) and flowtraders (43 jobs) probed OK and added. Verition, Tower Research, Two Sigma, Anthelion, Verisk, Munich Re, Citi: 404 on all three hosts - own portals."
+    "portals and still need a manual check — Two Sigma's 10-01 date is on the fall calendar.",
+    "2026-09-03: gardacp (16 jobs) and flowtraders (43 jobs) probed OK and added. Verition, Tower Research, Two Sigma, Anthelion, Verisk, Munich Re, Citi: 404 on all three hosts - own portals.",
+    "2026-10-09: +30 tokens from the OUTCRY small-firm-2027 sweep (os/career/small-firm-2027/firms.md), each probed OK with `boards.py probe` the same day."
   ],
   "greenhouse": {
     "hrttalentcommunity": "Hudson River Trading (talent community)",
@@ -30,7 +31,30 @@
     "affirm": "Affirm",
     "robinhood": "Robinhood",
     "gardacp": "Garda Capital Partners",
-    "flowtraders": "Flow Traders"
+    "flowtraders": "Flow Traders",
+    "oldmissioncapital": "Old Mission",
+    "genevatrading": "Geneva Trading",
+    "gelbergroup": "Gelber Group",
+    "vaticlabs": "Vatic Labs",
+    "fiveringsllc": "Five Rings",
+    "xtxmarketstechnologies": "XTX Markets",
+    "dvtrading": "DV Trading (DV Group, over the small-firm cap)",
+    "transmarketgroup": "TransMarket Group",
+    "grahamcapitalmanagement": "Graham Capital Management",
+    "pharomanagement": "Pharo Management",
+    "engelhart": "Engelhart Commodities Trading Partners",
+    "castleoaksecurities": "CastleOak Securities",
+    "engineersgate": "Engineers Gate",
+    "pdtpartners": "PDT Partners",
+    "simplextrading": "Simplex Trading",
+    "bracebridgecapital": "Bracebridge Capital",
+    "mavensecuritiesholdingltd": "Maven Securities",
+    "aquaticcapitalmanagement": "Aquatic Capital Management",
+    "headlandstechnologiesllc": "Headlands Technologies",
+    "radixuniversity": "Radix Trading (campus board)",
+    "tudorgroup": "Tudor Investment Corporation",
+    "b2c2": "B2C2",
+    "gsrmarkets": "GSR"
   },
   "ashby": {
     "openai": "OpenAI",
@@ -40,7 +64,15 @@
     "cursor": "Cursor / Anysphere",
     "elevenlabs": "ElevenLabs",
     "linear": "Linear",
-    "vanta": "Vanta"
+    "vanta": "Vanta",
+    "voleon": "Voleon",
+    "keyrock": "Keyrock",
+    "polymarket": "Polymarket",
+    "teza-technologies": "Teza"
   },
-  "lever": {}
+  "lever": {
+    "belvederetrading": "Belvedere Trading",
+    "seaportglobal": "Seaport Global",
+    "wintermute-trading": "Wintermute"
+  }
 }

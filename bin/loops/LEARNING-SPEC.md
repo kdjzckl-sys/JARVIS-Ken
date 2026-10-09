@@ -12,6 +12,7 @@ Status as of **2026-08-16**:
 | 3a — coverage | **SHIPPED (partial, honestly reported).** hunter wired; `coverage.ps1` + `COVERAGE.md` make every gap either wired or explained. |
 | 3b — Agent-Reach | **AUDITED + INSTALLED 2026-08-17**, SHA-pinned, zero-config lanes only. Landed as a people/entity **enrichment** lane (`bin/enrich/reach.ps1`), NOT as content-reach observation — IG/LinkedIn need a logged-in session and stay refused. **The original 3b thesis (eyes on real post performance) is UNMET.** Verdict: `docs/PHASE3B-AGENT-REACH-AUDIT-REQUEST.md`. Usage: `docs/enrichment-lane.md`. |
 | 4 — optimize | **SAFETY SCAFFOLDING LIVE, generator STAGED.** `optimize.ps1` refuses unratified commits and fail-closes on unmarked agents. GEPA gated: `docs/PHASE4-GEPA-AUDIT-REQUEST.md`. |
+| 2b — `[MKT]` tier | **SHIPPED 2026-10-08.** Gated market-lab evidence between `[GT]` and judge-taste, precedence enforced in `ledger-lib`; 12 `[MKT]` lessons in ferrari/midas/pagani, 9 held for Kenneth. Class C. See the section below and `mkt/README.md`. |
 
 **The one open item, unchanged and uncloseable by code:** the four content stores stay
 0 bytes until Kenneth posts and runs `/posted`. Everything downstream of a content lane
@@ -742,6 +743,42 @@ All 33 frontmatter blocks verified intact after the write.
 **Cost:** one optimization pass per agent per month, replayed. Estimate low tens of dollars;
 measure on the first pass before scheduling a second.
 **Gate:** Ultron (third-party install + the self-modification surface).
+
+---
+
+## PHASE 2b — the `[MKT]` market-evidence tier (shipped 2026-10-08)
+
+**The finding.** The labs PRISM built on 10-07 (`os/altego/showcase-lab`, 100 videos / 16
+accounts; `os/altego/startup-reels-lab`, 222 reels / 32 accounts; reach = views / each
+account's own median, bootstrap-gated) were read by nothing in `bin/loops`. Every lesson the
+Alt. Ego content agents read was judge-taste or absent. Same class as the 08-16 read-side bug.
+
+**What shipped.** A third evidence tier, `[MKT]`, between `[GT]` and judge-taste, and a Class C
+bridge into it: `mkt/extract.py` (reads gated lab output read-only) -> `reflect-mkt.ps1` (routes,
+ranks, keeps the top 4 per ledger, emits deltas by file) -> `curate.ps1 -FromMkt` (still the single
+writer). Precedence is code, not prose: a lower tier can never CONTRADICT, RETIRE or REVISE a
+higher one, a higher-tier CONTRADICT retires outright, and over cap the higher tier survives
+first. That closed a hole older than this phase: a judge-taste RETIRE could delete a `[GT]`
+lesson. Fingerprinted inputs, so an unchanged lab is a true no-op (no curate call, zero bytes).
+
+**First live run:** 12 `[MKT]` lessons (4 each in ferrari-content, midas-briefs, pagani-briefs),
+9 cells held for Kenneth because they contradict his standing aesthetic (dark grade, B-roll,
+faceless, ultra-concise, premium type), 1 FRAGILE cell and 3 anecdotes kept out as hypotheses.
+`bin/tests/test-mkt-precedence.ps1` proves the order on a scratch ledger (24/24).
+
+**Defects found on the way, all in the shared lib:** the `## Retired` boilerplate line was
+re-read as tail text and grew by one copy per write (aston had 10, network-outreach 26); the
+retired-reason parser stopped at the first `)`, so "(score 0)" leaked into lesson text; and a
+CLI spend-limit message had been a hard constraint in aston's ledger since 09-04 (les-00012).
+All three fixed and covered by the test.
+
+**Also shipped with it:** `aston-content.rubric.json` gained `sourcing` (weight 4, floor 50;
+`eval-gate.ps1` now honours an opt-in per-criterion `floor`), and the five aston lessons that
+could only be satisfied by inventing client figures were CONTRADICTed (CLAUDE.md Sec.3 rule 10).
+`mkt/gt-adapt.py` maps the two own-outcome sources outside `areas/content/` (Auctus `inbound.py`,
+Alt. Ego `?via=`) into stores `reflect-gt.ps1` reads; `reflect-gt.ps1` gained an outcome-field
+parameter and an evidence fingerprint. Status and the contract for the owning OSes:
+`mkt/gt/STATUS.md`.
 
 ---
 

@@ -36,15 +36,46 @@ param(
   [string]$Store      = "areas\content\auctus\performance.jsonl",
   [string]$ArchiveDir = "areas\content\auctus\archive",
   [string]$Id,
-  [string]$Platform   = "linkedin",
+  [string]$Platform   = "",        # inferred from the store when blank: auctus -> linkedin,
+                                   # altego -> instagram; any other store must say (see below)
   [string]$Posted,                 # yyyy-MM-dd; default today on register
   [int]$Calls       = -1,          # -1 = leave unset
   [int]$Replies     = -1,
   [int]$Impressions = -1,
-  [int]$StaleDays   = 3
+  [int]$StaleDays   = 3,
+  [string]$Via        = ""         # Alt. Ego ?via= tag this post links to (e.g. kenneth-ep6). Optional;
+                                   # it is the join key bin/loops/mkt/gt-adapt.py uses for [GT].
 )
 $ErrorActionPreference = "Stop"
 $utf8 = New-Object System.Text.UTF8Encoding($false)
+
+# PLATFORM IS EVIDENCE, NOT A LABEL (2026-10-08). The default used to be a hard-coded
+# "linkedin", and /posted passes no platform, so every Alt. Ego reel registered through
+# it would have landed in areas/content/altego/performance.jsonl as a LinkedIn post -
+# corrupting exactly the [GT] rows the market bridge and reflect-gt contrast by channel.
+# Now: an explicit -Platform always wins; a blank one is inferred from the store's brand
+# folder only where the brand has ONE primary channel; anything else refuses rather
+# than guesses. Only register/backfill write a platform, so only they resolve it.
+$KnownPlatforms = @('linkedin','instagram','tiktok','youtube','x','reddit','newsletter','email','other')
+function Resolve-Platform([string]$given, [string]$store) {
+  if ($given) {
+    $g = $given.Trim().ToLowerInvariant()
+    if ($KnownPlatforms -notcontains $g) { throw ("-Platform '{0}' is not one of: {1}" -f $given, ($KnownPlatforms -join ', ')) }
+    return $g
+  }
+  $s = ($store -replace '/','').ToLowerInvariant()
+  if ($s -like '*\content\altego\*') { return 'instagram' }
+  if ($s -like '*\content\auctus\*') { return 'linkedin' }
+  throw ("no -Platform given and none can be inferred for store '{0}'. Pass -Platform <{1}>." -f $store, ($KnownPlatforms -join '|'))
+}
+if ($Action -in @('register','backfill')) { $Platform = Resolve-Platform $Platform $Store }
+# Same shape PRISM's server accepts (os/altego/attribution/README.md): <source>-ep<N>,
+# source 2-16 lowercase letters/digits, N 1-999. A malformed tag would join to nothing
+# and silently leave the post unscored forever, so it is refused here instead.
+if ($Via) {
+  $Via = $Via.Trim().ToLowerInvariant()
+  if ($Via -notmatch '^[a-z0-9]{2,16}-ep([1-9][0-9]{0,2})$') { throw ("-Via '{0}' is not <source>-ep<N> (e.g. kenneth-ep6)" -f $Via) }
+}
 
 function Read-Store([string]$path) {
   if (-not (Test-Path -LiteralPath $path)) { return @() }
@@ -90,9 +121,10 @@ switch ($Action) {
       id=$Id; posted=$date; platform=$Platform; cta_keyword=$kw; hook=$hook
       impressions=$null; replies=$null; calls_booked=$null; status="posted"; snapshot="$ArchiveDir\$Id.md"
     }
+    if ($Via) { $row['via'] = $Via }
     $rows += [pscustomobject]$row
     Write-Store $Store $rows
-    Write-Output ("logged: {0}  kw='{1}'  -> {2}" -f $Id, $kw, $snap)
+    Write-Output ("logged: {0}  platform={1}  kw='{2}'  -> {3}" -f $Id, $Platform, $kw, $snap)
     Write-Output "  log its outcome later:  log-post.ps1 outcome -Id $Id -Calls <n> [-Replies <n>]"
   }
 
@@ -148,6 +180,7 @@ switch ($Action) {
       status=$(if($Calls -ge 0){"measured"}else{"posted"})
       snapshot="$ArchiveDir\$Id.md"
     }
+    if ($Via) { $row['via'] = $Via }
     $rows += [pscustomobject]$row
     Write-Store $Store $rows
     Write-Output ("backfill: {0}  posted={1}  kw='{2}'  calls={3}  status={4}" -f `

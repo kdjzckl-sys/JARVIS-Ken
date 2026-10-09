@@ -1,73 +1,125 @@
 ---
 employer: Five Rings LLC
-role: "LINK: Software Development Intensive Program"
+role: "LINK 2027: Software Development Intensive Program"
 lane: s-and-t
-status: watch
-term: Summer 2027 cohort (next cycle)
-class_years: current sophomores (students completing their second year)
+status: open
+term: "LINK 2027, one 5-day session: LINK[0] Jan 4-8 2027 · LINK[1] Jan 11-15 2027 · LINK[2] Aug 9-13 2027"
+class_years: "\"This program will focus on current sophomores (those in their second year of university).\""
 eligible: yes
-location: New York City — Brookfield Place, in person
-opens: ""
+location: New York City — Five Rings HQ, Brookfield Place, in person
+opens: 2026-08-18
 closes: ""
-date_confidence: estimated
-score: 62
-score_note: A prop-shop program that targets completing-sophomores exactly — which makes the 2027 cohort his cycle — but it is a 5-day workshop rather than a paid seat, the 2026 posting is confirmed gone from Five Rings' own board, and the 2027 open date is unknown.
-apply_url: ""
+date_confidence: stated
+score: 83
+score_note: "Eligibility 35/35: the posting names current sophomores, which is him this academic year. Edge 13/25: the workshop is C++/Linux/trading-systems engineering. His order-book simulator is directly on-topic, but he has no C++. Vector 16/20: a prop shop's own early pipeline with 'Quantitative Trading' as a selectable department. It's a week, not a summer seat. Timing 9/10: no close date printed, but the first session starts Jan 4, so offers go out before then. Logistics 10/10: NYC, in winter break, $2,000 stipend plus housing."
+apply_url: https://job-boards.greenhouse.io/fiveringsllc/jobs/5394515008
 source_urls:
-  - https://job-boards.greenhouse.io/fiveringsllc
+  - https://job-boards.greenhouse.io/fiveringsllc/jobs/5394515008
+  - https://boards-api.greenhouse.io/v1/boards/fiveringsllc/jobs/5394515008?questions=true
   - https://fiverings.com/careers/
 lead_urls:
   - https://ocs.yale.edu/jobs/five-rings-capital-link-2026-software-development-intensive-program/
 crm_link: ""
-packet: none
+packet: drafted
 cv_variant: "S&T"
+ats: "pass (2026-10-09) — hard checks pass; 26.7% keyword coverage, misses are the program's own nouns plus C++, which he does not have and does not claim"
+reviewed: "2026-10-09"
 sourced: 2026-08-08
 applied: ""
-revisit: 2027-02-01
+revisit: ""
 ---
 
-# Five Rings LLC — LINK: Software Development Intensive Program
+# Five Rings LLC — LINK 2027: Software Development Intensive Program
 
 ## Why this fits (or doesn't)
 
-This is the board's **second confirmed instance of the standing prop-shop exception** — the rule
-Optiver established that market makers, unlike bulge brackets, write real sophomore carve-outs.
-LINK is Five Rings' early pipeline: a week-long, in-person trading-systems development intensive
-in NYC that **feeds directly into their summer internship recruiting.** For a Math Finance student
-who writes production code, the combination of markets and systems is an unusually clean overlap.
+**This is Five Rings' sophomore program, and as of 2026-10-09 it is posted and taking applications.** LINK is a
+5-day, in-person workshop at Five Rings HQ on how trading-systems technology is designed and built: network protocol
+stacks, distributed systems, C++23, and *"the fundamentals of automated trading system programming"*. Their full-time
+developers mentor it. Selected students get a $2,000 stipend, travel, housing and meals. The application form lets
+him name **Quantitative Trading** as his department of interest, and it is the firm's early pipeline into its summer
+program.
 
-Two honest limits. It is a **5-day workshop, not a paid internship** — the value is the pipeline
-position and the signal, not the summer. And its software-development framing means it selects on
-engineering fundamentals more than on the founder/M&A profile that makes him top-decile at Pear
-and DRF. Strong-but-normal applicant, same as Optiver. Hence 62, not 75.
+Kenneth's one directly relevant artifact is the Trading Floor simulator: a two-sided limit order book with a
+market-making seat and an execution seat on one price-time book, calibrated against 1.2 million NASDAQ messages. The
+gap is equally plain. The workshop runs on C++ and Linux, and he has neither on his resume. He applies as a
+finance-side builder who wants to learn the systems layer, and doesn't pretend to be a C++ developer.
+
+Five Rings' summer internships are a separate decision. **Summer Intern 2027 - Quantitative Trader** (job 5139668008)
+wants *"Graduating in winter of 2027 or spring/summer of 2028"*, which is the class of 2028. Five Rings also says
+*"Applicants are able to apply to multiple positions, but we strongly encourage you to only apply to your top
+choice."* **LINK is his top choice, so apply to LINK only.** See `five-rings-quant-trader-intern-s2027.md`.
 
 ## Eligibility check
 
-**Class of 2029, entering sophomore year Fall 2026.**
+**Class of 2029, a sophomore in 2026-27.** The posting: *"This program will focus on current sophomores (those in
+their second year of university)."* The January 2027 sessions fall inside his sophomore year. **Eligible as written.**
 
-LINK targets **current sophomores** — students completing their second year. LINK 2026 ran in
-Summer 2026, which means it served the students who finished sophomore year in spring 2026:
-**class of 2028.** Kenneth completes his sophomore year in **spring 2027**, so the **LINK 2027
-cohort is precisely his cycle.** He is one year early for it today, not blocked by it.
+This corrects the 2026-08-08 entry below, which reasoned that LINK 2026 served the class of 2028 and that he was "one
+year early" for LINK 2027. LINK 2027 is for current sophomores, and that is him now.
 
-**First-party negative, verified this pass:** LINK does **not** appear on Five Rings' live
-Greenhouse board (17 postings fetched, all Campus Full Time 2027 / Summer Intern 2027 /
-Experienced-Lateral) nor on `fiverings.com/careers`. The 2026 posting is gone. There is no 2027
-posting. The `revisit` date is **estimated** — the LINK 2026 posting was pulled around mid-June
-2026, but its *open* date was never observed, so early February is a deliberately conservative
-guess rather than a known calendar entry.
+No close date is printed. The first session starts 2027-01-04 and *"session placement is determined during the offer
+process"*, so the window shuts well before January. Apply this month.
 
 ## Referral path
 
-**None in CRM.** Grepped all 66 files in `areas/network/contacts/` for "Five Rings" — zero
-matches. Note `areas/network/contacts/joseph-sellitto.md` carries a SIG/prop angle but is
-hard-gated (Unger thread resolves first, fire no earlier than 2026-10-13, and explicitly *"not a
-resume, an internship request, or a referral ask"*) — recorded so a future pass does not
-"discover" it and burn the relationship.
+None in CRM (grep for "Five Rings" across `areas/network/contacts/` and `alumni/` on 2026-10-09: zero hits). The
+Joseph Sellitto SIG/prop gate recorded below still stands, so don't route this through him.
 
 ## Packet
 
-None. Not open, no application URL.
+**Five Rings - LINK 2027 · closes: none stated (offers go out before the Jan 4 session) · ~12 minutes, mostly
+downloading the transcript.**
+
+**Apply here:** https://job-boards.greenhouse.io/fiveringsllc/jobs/5394515008 (Greenhouse, no account).
+
+**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from `C:\Users\lionelke\Downloads\resume-2026-08\` (the `cv_route`
+pick). ATS 2026-10-09: hard checks PASS (5,692 chars; name, email, phone, LinkedIn parse; sections intact).
+Keyword coverage is 26.7%. The misses are "Five Rings / LINK / sophomores / January" and **C++**. He has no C++, so it stays off.
+There is no essay here, so the resume is the whole screen, and the S&T page opens with deal sourcing, not engineering.
+The builder page is the `AI FOUNDER` variant. Switching is a `cv_route` decision for you, never a hand edit.
+
+### Form answers (17 fields, read from the boards API)
+
+| Field | Answer |
+|---|---|
+| First / Last / Email / Phone | Kenneth / Lionel / lionelke@shu.edu / 917-703-1115 |
+| Resume/CV | S&T PDF above |
+| **Transcript (required)** | ⚠ **YOURS:** unofficial transcript PDF from the Seton Hall portal |
+| Grading scale | **4.0 Scale** |
+| Overall GPA | **3.5 - 3.9** |
+| Further education right after current program? | **No** (unless you've decided otherwise) |
+| Department most interested in | **Quantitative Trading**: this is the true answer. ⚠ Picking "Software Development" to look like a better fit for a developer program would misstate your interest. Keep QT and be ready for the "why a dev program" question below. |
+| LINK sessions available | **LINK[1] Jan 11-15** and **LINK[2] Aug 9-13**. ⚠ **LINK[0] Jan 4-8 clashes with the Bracebridge Sophomore Winternship** (Boston, the same week, deadline Oct 16). Tick LINK[0] only if you're not applying to Bracebridge. Confirm Jan 11-15 against the SHU spring 2027 start date. |
+| Most recent employer / title | **Auctus Systems & Ops / Founder** (current; Acquisition Network ended Mar 2026) |
+| Holding outstanding offers? | **No** ⚠ confirm on the day |
+| How did you first hear about Five Rings? | **Other** (the Five Rings careers board) unless one of the listed channels is true for you |
+| Legally eligible to work in the US? | **Yes** (`areas/career/profile.yml`, confirmed 2026-08-28) |
+| Sponsorship now or future? | **No** (profile.yml) |
+| Privacy | I consent |
+
+### Short-answer bank (first-round call)
+
+**Why LINK?**
+> The posting says the week covers "the fundamentals of automated trading system programming". I built the toy version of that and found out how much I don't know. My limit order book simulator runs a market-making seat and an execution seat on one price-time book. The hardest bugs weren't about markets. They were things like a quoting rule that had to move out of the UI into the engine loop, because re-quoting on every tick tripped React's update guard. I want to see how people who do that for a living build it.
+
+**Walk me through the simulator, as an engineer.**
+> It's TypeScript on Next.js. The matching engine runs in its own loop, separate from rendering, and per-tick quoting logic lives in that loop. Self-trade prevention keys on the order's owner, so an auto-quote can't trade against itself, while the two player desks can still trade with each other. Market impact is computed once on decayed net flow rather than per trade. I made that change after finding that per-trade square-root impact made 100 child orders cost ten times one block, which inverts the square-root law. Only after fixing it did I score the execution seat against Almgren-Chriss implementation shortfall. For testing, a realism harness scores the simulated tape against stylized facts from 1.2 million real NASDAQ messages. It falsified five parameters and one missing mechanism; the corrected model passes 59 of 60 checks across six names.
+>
+> ⚠ **Before the call:** know how the ITCH messages were parsed and loaded, and what data structure holds each price level. A developer will ask both. Answer from the repo.
+
+**Why a developer program, if you want to trade?**
+> Because at a firm like Five Rings the trader and the system aren't separable, and the system is the half I've only built as a toy. My production work is on Node and Postgres. I've shipped eight working systems through my consultancy, so I'm comfortable building things other people run. I've never worked in C++, on Linux internals or with network protocols, and that's exactly what this week teaches.
+
+**Do you know C++?** ⚠ **Answer honestly.**
+> No. My working languages are Python and TypeScript, and that's why I'm applying to a program that teaches C++23 rather than a seat that assumes it. (If you've started learning C++ since, say exactly what you've done.)
+
+### What's missing — you must supply
+
+1. **Unofficial transcript PDF** (required upload).
+2. **Session choice**, depending on whether Bracebridge goes in, checked against the SHU spring 2027 calendar.
+3. **The two repo facts** (ITCH ingestion, price-level data structure) before any call.
+4. **The "how did you hear" and "outstanding offers" answers**, truthfully on the day.
 
 ## Log
 
@@ -76,3 +128,20 @@ None. Not open, no application URL.
   cohort confirmed closed by first-party negative** — absent from both Five Rings' own careers
   page and their live Greenhouse board. **LINK 2027 is his cycle.** Scored 62 → `watch`, revisit
   2027-02-01 (`estimated` — open date never observed).
+- 2026-10-09 — **LINK 2027 IS LIVE. PROMOTED watch 62 → open 83.** OUTCRY small-firm-2027 sweep, Greenhouse board
+  `fiveringsllc`: job **5394515008** "LINK 2027: Software Development Intensive Program", first published
+  **2026-08-18**, updated 2026-09-01. The posting had been live for 7 weeks while this file sat on a February revisit.
+  **Why it was missed:** the daily sweep's title filter (`boards.py` INCLUDE regex) matches intern/insight/sophomore and
+  never matches "LINK" or "Intensive Program". Recorded as a sweep defect. Eligibility re-read verbatim: "current
+  sophomores (those in their second year of university)". **This corrects the 2026-08-08 reasoning above:** LINK 2027
+  is for the current sophomore class, which is him, not the following year's. Three sessions (Jan 4-8, Jan 11-15,
+  Aug 9-13 2027), $2,000 stipend, transcript required. ATS: PASS on the S&T PDF. Packet drafted. The QT Summer Intern
+  2027 posting was read and filed separately as watch (class of 2028, plus Five Rings' one-application guidance).
+- 2026-10-09 — **reviewer:** no inflated number, three statements fixed.
+  - **Unsupported:** "that's the gap I'm trying to close" implied C++ work that isn't on record. It now reads "applying to a program that teaches it", with a prompt to state any real C++ start.
+  - **Order contradicted the resume:** the walk-through put the Almgren-Chriss scoring before the impact-rule finding. It now matches the resume: found the flaw, then scored.
+  - **Work authorization:** now cites profile.yml.
+  - The walk-through was all market modelling for a developer-run program; it is now rebuilt around the engineering (engine loop vs rendering, owner-keyed self-trade prevention, net-flow impact, realism harness), with the two repo facts he must check marked ⚠.
+  - Added a "why a developer program" answer, using the 8 shipped systems as his production evidence and stating the Linux/network/C++ gap plainly. The generic "Why LINK" line is rewritten around the posting's own syllabus.
+  - Department kept at Quantitative Trading. The reviewer argued for Software Development, but QT is the true answer and picking SD to look like a fit would misstate his interest. Recorded as his call.
+  - **Not raised by the reviewer:** LINK[0] Jan 4-8 clashes with the Bracebridge Sophomore Winternship (same week). The session advice now says so.

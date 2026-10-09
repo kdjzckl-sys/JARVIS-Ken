@@ -32,6 +32,8 @@ source_urls:
   - https://www.hovdegroup.com/firm/our-team/
   - https://api.brokercheck.finra.org/search/individual/6724280
 headline: "Raymond James to a bank-only research team"
+queued_at: "2026-10-07"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Liam Coohill

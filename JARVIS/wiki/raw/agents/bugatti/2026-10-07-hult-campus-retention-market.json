@@ -1,0 +1,91 @@
+{
+  "brief": "2026-10-07-hult-campus-retention-market.md",
+  "accessed": "2026-10-07",
+  "problem_size": {
+    "nsc_fall2024_cohort_second_fall_persistence_pct": {"value": 77.1, "url": "https://nscresearchcenter.org/persistence-retention/", "released": "2026-06-25", "status": "confirmed (direct fetch)"},
+    "nsc_fall2024_cohort_second_fall_retention_pct": {"value": 69.1, "url": "https://nscresearchcenter.org/persistence-retention/", "status": "confirmed (direct fetch)"},
+    "nsc_fall2024_cohort_first_spring_retention_pct": {"value": 83.2, "url": "https://nscresearchcenter.org/persistence-retention/", "status": "unverified (search snippet only)"},
+    "nsc_black_students_second_fall_retention_pct": {"value": 59.6, "gap_pts": -9.5, "url": "https://nscresearchcenter.org/persistence-retention/"},
+    "nsc_first_gen_breakdown": "not published on NSC page",
+    "first_gen_first_year_retention_gap_example": {"first_gen_pct": 74.6, "continuing_pct": 83.8, "gap_pts": 9.2, "institution": "Univ. of Nebraska-Lincoln, 2021 cohort", "url": "https://executivevc.unl.edu/accreditation/reaffirm-2026/docs/first-generation-booklet.pdf", "status": "single institution; national first-year figure not found"},
+    "first_gen_six_year_bachelor_completion": {"first_gen_pct": 44.0, "continuing_pct": 74.3, "url": "https://www.nber.org/system/files/working_papers/w34129/w34129.pdf", "status": "unverified - secondary citation of NCES inside NBER WP, not opened"},
+    "gallup_lumina_2025_enrolled_considered_stopping_out_pct": {"value": 32, "url": "https://news.gallup.com/poll/659897/one-three-college-students-consider-leaving-program.aspx", "status": "confirmed (direct fetch)"},
+    "gallup_lumina_2025_considerers_reasons_pct": {"emotional_stress": 49, "mental_health": 41, "cost": 24, "belonging_on_campus": 24, "url": "https://news.gallup.com/poll/659897/one-three-college-students-consider-leaving-program.aspx", "sample": "6,000 enrolled; fielded 2024-10-02 to 2024-10-31; Dynata nonprobability panel"},
+    "gallup_lumina_2025_stopouts_reasons_pct": {"cost": 32, "emotional_stress": 31, "mental_health": 29, "url": "https://www.gallup.com/file/analytics/660188/Gallup-Lumina%20Foundation-State%20of%20Higher%20Education%202025_Report.pdf", "status": "unverified - search snippet of report PDF, not parsed"},
+    "healthy_minds_2024_25_high_loneliness_pct": {"value": 52, "prior_2022": 58, "n": "84,000+ students, 135 schools", "url": "https://sph.umich.edu/news/2025posts/college-student-mental-health-third-consecutive-year-improvement.html", "status": "two reprints (UMich SPH, UCLA) of one survey - not independent"},
+    "healthy_minds_2024_25_flourishing_pct": {"value": 36, "url": "https://sph.umich.edu/news/2025posts/college-student-mental-health-third-consecutive-year-improvement.html"},
+    "epi_2013_avg_annual_attrition_revenue_loss_per_4yr_school_usd": {"value": 9910811, "private_avg_usd": 8331593, "total_usd": 16500000000, "n_schools": 1669, "url": "https://vtechworks.lib.vt.edu/handle/10919/83250", "status": "search summary of EPI report; accounting construct, upper bound"},
+    "acha_ncha": "not pulled this run"
+  },
+  "seton_hall": {
+    "unitid": 186584,
+    "ft_first_year_retention_rate": {"value": 0.8145, "url": "https://api.data.gov/ed/collegescorecard/v1/schools?id=186584", "status": "primary (College Scorecard API, 'latest' field; cohort year not returned)"},
+    "setonian_reported_retention_class_of_2026": {"value": 0.852, "url": "https://www.thesetonian.com/r/00a52f133a", "status": "unverified - student paper, date metadata inconsistent; conflicts with Scorecard 81.45%"},
+    "undergrad_size": {"value": 6036, "url": "https://api.data.gov/ed/collegescorecard/v1/schools?id=186584"},
+    "pell_grant_rate": {"value": 0.3249, "url": "https://api.data.gov/ed/collegescorecard/v1/schools?id=186584"},
+    "share_first_generation": {"value": 0.279, "url": "https://api.data.gov/ed/collegescorecard/v1/schools?id=186584"},
+    "avg_net_price_usd": {"value": 31446, "note": "net cost of attendance incl. housing, after grants - NOT net tuition", "url": "https://api.data.gov/ed/collegescorecard/v1/schools?id=186584"},
+    "sticker_tuition_usd": {"value": 53170, "url": "https://api.data.gov/ed/collegescorecard/v1/schools?id=186584"},
+    "entering_class_fall2025": {"value": 1625, "status": "approximate, pre-census", "url": "https://www.shu.edu/news/move-in-day-welcome-the-class-of-2029.html"},
+    "common_data_set": "not found this run",
+    "attrition_cost_model": {
+      "assumptions": {
+        "entering_class": 1625,
+        "first_year_retention": 0.8145,
+        "discount_rate": 0.545,
+        "discount_rate_source": "NACUBO 2024-25 first-time full-time private nonprofit average, revised (SHU-specific rate unknown)",
+        "discount_rate_url": "https://www.insidehighered.com/news/business/revenue-strategies/2025/06/24/tuition-discounting-hits-another-high",
+        "sticker_tuition": 53170,
+        "excludes": "room/board/fees, tuition escalation, later-year attrition, backfill by transfers"
+      },
+      "students_lost_after_year1": 301,
+      "net_tuition_per_student_usd": 24192,
+      "year2_net_tuition_lost_usd": 7290000,
+      "remaining_3yr_net_tuition_lost_usd_upper_bound": 21870000,
+      "value_per_1pp_retention_full_cohort_year2_usd": 393000,
+      "value_per_retained_student_3yr_usd": 72576
+    }
+  },
+  "evidence": [
+    {"study": "Walton et al. 2023, Science 380:499-505", "design": "RCT, 26,911 students, 22 institutions, online pre-matriculation belonging exercise", "effect": "+2 pp first-year full-time completion for historically lower-persisting groups, only at institutions with supportive belonging context; no single full-sample pp effect found", "url": "https://news.stanford.edu/stories/2023/05/improving-student-success-social-belonging", "doi": "10.1126/science.ade4420"},
+    {"study": "Walton & Cohen 2011, Science", "design": "RCT, 92 freshmen (49 Black, 43 white), ~1 hour", "effect": "raised Black students' GPA over 3 yrs, halved minority achievement gap; exact GPA points not extracted", "url": "https://sciencedaily.com/releases/2011/03/110317141414.htm"},
+    {"study": "Yeager et al. 2016, PNAS", "design": "3 experiments, >9,500 students, single online session", "effect": "31-40% reduction of raw disadvantaged-vs-advantaged institutional gaps; raised full-time enrollment (exp 1-2); pp not extracted", "url": "https://pubmed.ncbi.nlm.nih.gov/27247409/"},
+    {"study": "Bettinger & Baker 2013/2014, EEPA (NBER w16881)", "design": "RCT across 17 InsideTrack cohorts; J-PAL lists 13,555 students, 8 institutions", "effect": "coached students more likely to persist and still enrolled 1 yr after; pp magnitudes NOT extracted this run (PDF not parsed)", "url": "https://www.nber.org/papers/w16881"},
+    {"study": "Rodger & Tremblay 2003", "design": "RCT, 983 first-years, 537 assigned peer mentoring", "effect": "grades up for sustained participants; NO effect on year1-to-year2 retention", "url": "https://cjhe.journals.publicknowledgeproject.org/index.php/cjhe/article/view/183438"},
+    {"study": "Nod pilot RCT (Bruehlman-Senecal et al. 2020, JMIR)", "design": "RCT, 221 first-years, 4 weeks", "effect": "null on full sample; buffering signal for high-baseline-depression subgroup only", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7609198/"},
+    {"study": "Mainstay/AdmitHub GSU 2016 vs Nurshatayeva et al. 2021", "design": "RCT; later RCT 4,442 students", "effect": "original: -21% summer melt, +3.3% enrollment (vendor-reported); later WWC review: indeterminate full-sample effect", "url": "https://ies.ed.gov/ncee/wwc/Study/90240"},
+    {"study": "Mentor Collective vendor claims", "design": "observational / propensity-matched", "effect": "'30% more likely to persist' fall-to-spring (relative, 6 institutions, 17,000+ students); USU propensity-matched +17.21 pp yr1", "url": "https://www.mentorcollective.org/blog/persistence-retention-wp", "status": "vendor self-report"},
+    {"meta_analysis": "No pooled peer-mentoring-retention meta-analysis found this run"}
+  ],
+  "power_calc": {
+    "method": "normal approximation, two-sided alpha 0.05, power 0.80 (z=1.960+0.842=2.802); t-correction would raise MDES ~1-2%",
+    "two_arm_50_per_arm_MDES_d": 0.56,
+    "two_arm_40_per_arm_MDES_d": 0.63,
+    "single_group_pre_post_n100_MDES_dz": 0.28,
+    "single_group_pre_post_n80_MDES_dz": 0.31,
+    "single_group_d_av_if_prepost_r_0.7": 0.22,
+    "binary_retention_50_per_arm_detectable": "81.45% -> 97.3% (+15.9 pp) - i.e., retention is NOT a detectable pilot outcome",
+    "n_per_arm_to_detect_plus5pp_retention": 421,
+    "n_per_arm_to_detect_plus3pp_retention": 1232,
+    "instruments": {"loneliness": "UCLA 3-item (range 3-9)", "wellbeing": "WEMWBS 14-item (range 14-70) or SWEMWBS 7-item", "note": "instrument SDs not sourced this run - express targets in d units"},
+    "caveat": "single-group pre/post has no counterfactual; first-semester loneliness naturally moves, so a waitlist control is required for a causal claim"
+  },
+  "competitors": [
+    {"name": "Mentor Collective", "model": "peer mentoring platform (upper-class/alumni mentors matched to incoming students), institution-paid", "buyer": "student success / first-year experience / academic depts", "pricing_public": "Chicago City Colleges Daley College NTE $85,000 for 2023-02-02 to 2025-12-31 (shared vendor line with Shearwater)", "pricing_url": "https://apps.ccc.edu/brpublic/2023/feb/34717.pdf", "evidence": "vendor observational claims; no independent RCT found", "funding": "$3M raise reported 2019", "funding_url": "https://edsurge.com/news/2019-09-05-mentor-collective-raises-3-million-to-connect-college-students-and-advisers"},
+    {"name": "EAB Navigate/Navigate360", "model": "advising/early-alert CRM + analytics SaaS", "buyer": "provost / VP student success / IT", "pricing_public": "PCC 5-yr NTE $1,204,680 (Navigate $219,844 yr1 -> $247,436 yr5); Austin Peay $1,543,851 total; UGA 5-yr $1,098,614; Stony Brook order form $3,767-$5,000 annual line items + $12,500 implementation", "pricing_url": "https://www.pcc.edu/board/wp-content/uploads/sites/165/2023/06/23-166.pdf", "evidence": "not assessed"},
+    {"name": "TimelyCare", "model": "24/7 virtual mental + medical health, campus-wide license", "buyer": "student affairs / counseling / health services", "pricing_public": "Lee College $226,600 (2025-26) -> $240,400 (2027-28), total $700,398; Antelope Valley $212,300 + $217,482; UW Tacoma $124,848 yr1 -> $218,801 yr3", "pricing_url": "https://tacoma.uw.edu/sites/default/files/2025-02/safc-2025-2026_studenthealthsvcs.pdf", "evidence": "not assessed"},
+    {"name": "Mainstay (ex-AdmitHub)", "model": "AI SMS nudging chatbot", "buyer": "enrollment mgmt / student success", "pricing_public": "not found", "evidence": "GSU 2016 RCT positive; 2021 multi-site RCT indeterminate (WWC)"},
+    {"name": "Nod (Grit Digital Health + Hopelab)", "model": "self-guided loneliness app with social challenges", "buyer": "counseling / student affairs", "pricing_public": "not found", "evidence": "pilot RCT n=221 null on full sample"},
+    {"name": "InsideTrack", "model": "professional 1:1 success coaching (nonprofit)", "buyer": "enrollment/student success", "pricing_public": "not found this run", "evidence": "Bettinger & Baker RCT positive"},
+    {"name": "Uwill", "model": "teletherapy marketplace", "buyer": "counseling", "pricing_public": "not found", "evidence": "not assessed"},
+    {"name": "YOU at College (Grit)", "model": "wellbeing portal", "pricing_public": "not searched this run"},
+    {"name": "Ellucian", "model": "SIS/CRM incl. student success modules", "pricing_public": "not searched this run"}
+  ],
+  "white_space": "(inference) No vendor found that sells student-run small pods (4-6 peers) with peer-verified commitments + public standings, priced at pilot scale. Mentor Collective is 1:1 mentor-mentee; Nod is solo/automated; EAB/Mainstay are staff-facing nudges. Gap: peer-to-peer horizontal accountability measured on belonging/loneliness. Risk: Rodger & Tremblay RCT shows peer mentoring alone may not move retention.",
+  "buyer_procurement": {
+    "observed_board_approvals": "EAB/TimelyCare go to trustee boards at public/community colleges ($40K-$1.5M); private universities like SHU do not publish these",
+    "pilot_price_anchor": "(inference) Mentor Collective $85K over ~3 yrs at a single CCC department implies ~$28K/yr dept-level ceiling; Sauk Valley EAB yr1 $39,813 grant-funded",
+    "seton_hall_irb": {"undergrad_can_be_PI": false, "requirement": "faculty PI; undergrad as co-investigator; scope includes pilot studies and class projects when generalizable", "url": "https://www.shu.edu/institutional-review-board/research-guidance.cfm", "contact": "IRB@shu.edu (do not contact without Kenneth)"},
+    "ferpa": "not sourced this run - see brief, unverified"
+  }
+}

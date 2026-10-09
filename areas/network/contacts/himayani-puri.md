@@ -32,6 +32,7 @@ source_urls:
   - https://firstmanhattan.com/team/research-team
 headline: "Three hats at First Manhattan: PM, partner, research"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Himayani Puri

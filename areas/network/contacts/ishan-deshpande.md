@@ -31,6 +31,7 @@ source_urls:
   - https://math.nyu.edu/dynamic/undergrad/ba-cas/alumni/profiles/
 headline: "Courant math into a Barclays S&T seat"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Ishan Deshpande

@@ -63,3 +63,23 @@ The queue issued `report_back`. **Nothing on file says whether the 2026-04-17 ca
 
 ## Notes
 - `pirate_overlap: true`. pirate's alumni log lists him (Guggenheim Securities NYC). Any Hall Street Fund speaker ask waits until this relationship has had its own touch, and never inside the same 4-week window.
+
+
+## Draft: report_back as a reset (2026-10-08). Send Fri 2026-10-09, after 3pm (his stated Friday-afternoon window).
+
+**Channel:** LinkedIn, existing thread (last message Kenneth, 2026-04-13). Supersedes the 10-06 hold. Written so every sentence is true whether or not the 04-17 call happened: the thread proves he set the call and that Kenneth never followed up after 04-13. Hook rung 1, shared affiliation: SMIF Portfolio Manager, SHU Great Minds page (fetched 2026-10-06).
+
+> Hey Andrew,
+>
+> You made time for a pirate in April and I never followed up after we set the call. That's on me.
+>
+> Seton Hall's Great Minds page has you as a portfolio manager in the Student Managed Investment Fund. It's the Hall Street Fund now, I'm its co-VP, and this fall I built a walk-forward Fed model covering 36 years of meetings. Which habit from running that fund carried over to your seat at Guggenheim?
+>
+> Kenneth
+
+- Gate `--level associate`: MASS 5 / SIGNAL 69, SEND (2026-10-08). 77 words, 421 characters.
+- **Optional one-line swap, only if Kenneth confirms the call happened:** replace the first paragraph with "On our April call you told me <the thing that stuck>, and I never wrote back to say what I did with it." Nothing else changes. Without that confirmation, send as written.
+- Follow-up: none. If silent 21 days after send, stop. If he answers, propose a Friday after 3pm.
+- After sending: `py -3 bin/network/mark_sent.py andrew-youngberg`.
+
+- 2026-10-08: Reset draft written (extro), send Fri 10-09 after 3pm. Nothing sent.

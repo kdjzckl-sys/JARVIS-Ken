@@ -1,0 +1,121 @@
+{
+ "Ellington": {
+  "crd": "112493",
+  "name": "ELLINGTON MANAGEMENT GROUP, L.L.C.",
+  "scope": "ACTIVE",
+  "sec": "801-56399",
+  "city": "OLD GREENWICH",
+  "state": "CT",
+  "country": "United States",
+  "employees_5A": "164",
+  "advisory_5B1": "68",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "8/14/2026 11:32:14 AM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/112493/PDF/112493.pdf"
+ },
+ "DavidsonKempner": {
+  "crd": "155680",
+  "name": "DAVIDSON KEMPNER CAPITAL MANAGEMENT LP",
+  "scope": "ACTIVE",
+  "sec": "801-72222",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "523",
+  "advisory_5B1": "175",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "4/1/2026 11:43:28 AM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/155680/PDF/155680.pdf"
+ },
+ "SymmetryUS": {
+  "crd": "317755",
+  "name": "SYMMETRY INVESTMENTS US LLC",
+  "scope": "ACTIVE",
+  "sec": "801-128668",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "10",
+  "advisory_5B1": "9",
+  "filing_type": "Annual Amendment - All Sections",
+  "filing_stamp": "3/31/2026 9:48:57 AM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/317755/PDF/317755.pdf"
+ },
+ "SonaUS": {
+  "crd": "291738",
+  "name": "SONA ASSET MANAGEMENT (US) LLC",
+  "scope": "ACTIVE",
+  "sec": "801-112410",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "39",
+  "advisory_5B1": "31",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "7/9/2026 12:15:42 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/291738/PDF/291738.pdf"
+ },
+ "ArenaInv": {
+  "error": "no active match",
+  "candidates": [
+   {
+    "crd": "269854",
+    "name": "CCAVENTUS ASSET MANAGEMENT LP",
+    "scope": "ACTIVE",
+    "sec": "801-100406",
+    "city": "NEW YORK",
+    "state": "NY",
+    "country": "United States"
+   }
+  ]
+ },
+ "CapulaLLP": {
+  "crd": "163364",
+  "name": "CAPULA INVESTMENT MANAGEMENT LLP",
+  "scope": "ACTIVE",
+  "sec": "802-75433",
+  "city": "LONDON",
+  "state": null,
+  "country": "United Kingdom",
+  "employees_5A": null,
+  "advisory_5B1": null,
+  "filing_type": "Annual Amendment - All Sections",
+  "filing_stamp": "6/12/2026 11:41:22 AM",
+  "era_no_item5": true,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/163364/PDF/163364.pdf"
+ },
+ "KirkoswaldUK": {
+  "crd": "139217",
+  "name": "KIRKOSWALD CAPITAL MANAGEMENT LIMITED",
+  "scope": "ACTIVE",
+  "sec": "801-66016",
+  "city": "LONDON",
+  "state": null,
+  "country": "United Kingdom",
+  "employees_5A": "10",
+  "advisory_5B1": "7",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "4/30/2026 12:54:11 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/139217/PDF/139217.pdf"
+ },
+ "Monarch": {
+  "crd": "159465",
+  "name": "MONARCH",
+  "scope": "ACTIVE",
+  "sec": "801-72915",
+  "city": "NEW YORK",
+  "state": "NY",
+  "country": "United States",
+  "employees_5A": "107",
+  "advisory_5B1": "42",
+  "filing_type": "Other-Than-Annual Amendment - All Sections",
+  "filing_stamp": "7/31/2026 2:21:00 PM",
+  "era_no_item5": false,
+  "pdf": "https://reports.adviserinfo.sec.gov/reports/ADV/159465/PDF/159465.pdf"
+ }
+}

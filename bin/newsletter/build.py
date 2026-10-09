@@ -152,6 +152,14 @@ ISSUES = [
         blurb="MIT found 95% of enterprise AI pilots produced no measurable return. The surviving 5% shared three traits, none of them technological.",
         card="The famous MIT number travelled as proof that AI is oversold. The useful half is what the surviving 5% had in common: they bought rather than built, attacked back-office friction rather than customer-facing flash, and measured whether a workflow actually changed. None of those is a technology decision.",
     ),
+    dict(
+        n=11, slug="the-10936", date="2026-11-10", read=6,
+        title="The $10,936",
+        h1="$10,936 to make a loan.<br>$973 left <em>at the end.</em>",
+        standfirst="MBA's latest numbers put the cost of producing a mortgage at eleven times the profit on it. Two-thirds of that cost is people, the published data stops before it reaches the post-application desk, and the shops that control it run roughly $2,500 a loan cheaper.",
+        blurb="Lenders spent $10,936 to produce each loan in Q2 2026 and kept $973. Two-thirds of the cost is people, and nobody publishes where those hours go.",
+        card="MBA's Q2 2026 report: lenders spent $10,936 to produce each loan they closed and kept $973. The denominator is closed loans, so the files that died are in the cost. Personnel is about two-thirds of it, and nobody publishes how the post-application hours split. You can count them yourself in an afternoon.",
+    ),
 ]
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",

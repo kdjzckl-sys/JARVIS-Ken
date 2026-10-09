@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-10-07",
+  "updated": "2026-10-08",
   "deals": [
     {
       "id": "bond-new-york",
@@ -323,7 +323,7 @@
       },
       "channels": {
         "email": "firstname@bohemiarealtygroup.com",
-        "phone": "(212) 663-6215",
+        "phone": "917-496-5154",
         "linkedin": "linkedin.com/in/sarahsaltzberg",
         "phone_verified": true
       },
@@ -357,7 +357,7 @@
       },
       "channels": {
         "email": "firstname@levelgroup.com",
-        "phone": "212-994-9965",
+        "phone": "917-604-6034",
         "linkedin": "linkedin.com/in/linklarry",
         "phone_verified": true
       },
@@ -424,7 +424,7 @@
       },
       "channels": {
         "email": "firstname@miradorny.com",
-        "phone": "(212) 248-3333",
+        "phone": "347-657-3416",
         "phone_verified": true
       },
       "notes": "Office 212-248-3333, Saladino mobile 347-657-3416, karla@miradorny.com. Owner/developer rep + PM = ops-heavy. Multi-source confirmed. Â· Signal: FARE Act + owner/developer-rep + property-management mix = compliance and transaction-coordination across rentals, sales, and managed units Â· src: rebny.com FARE Act + miradorrealestate.com Â· BMW fit 5 / signal 3 / reach 5 Â· New York, NY",
@@ -491,7 +491,7 @@
       },
       "channels": {
         "email": "firstname@exrny.com",
-        "phone": "212-991-8983",
+        "phone": "603-787-5205",
         "linkedin": "linkedin.com/in/mario-faggiano-a2b5b11a",
         "phone_verified": true
       },
@@ -525,7 +525,7 @@
       },
       "channels": {
         "email": "firstname@colemanrealestate.com",
-        "phone": "212-677-4040",
+        "phone": "917-494-7209",
         "phone_verified": true
       },
       "notes": "Office 212-677-4040, Coleman mobile 917-494-7209. Owner-broker = DM. Luxury boutique. Â· Signal: Highest median sale price (~$7M) among top-25 NYC firms, median +400% YoY (2025 TRD) Ã¢â‚¬â€ luxury micro-shop scaling deal value Â· src: therealdeal.com/data/new-york/2026 independent-brokerages Â· BMW fit 5 / signal 3 / reach 5 Â· New York, NY",
@@ -953,7 +953,7 @@
       },
       "channels": {
         "email": "firstinitiallastname@ontrackrealty.com",
-        "phone": "(732) 549-9000",
+        "phone": "732-261-7650",
         "linkedin": "https://www.linkedin.com/in/sanjeevaneja",
         "phone_verified": true
       },
@@ -1052,7 +1052,7 @@
       },
       "channels": {
         "email": "firstinitiallastname@defelicerealtygroup.com",
-        "phone": "(732) 920-0900",
+        "phone": "732-400-4821",
         "linkedin": "https://www.linkedin.com/in/carol-defelice-1563a412/",
         "phone_verified": true
       },
@@ -1153,7 +1153,7 @@
       },
       "channels": {
         "email": "firstinitiallastname@coastaltitleagency.com",
-        "phone": "(732) 431-1099",
+        "phone": "908-216-7885",
         "linkedin": "https://www.linkedin.com/in/robert-agel-9013b64b/",
         "phone_verified": true
       },
@@ -1550,7 +1550,7 @@
       },
       "channels": {
         "email": "firstinitiallastname@bondstreetmtg.com",
-        "phone": "(201) 740-6363",
+        "phone": "201-523-0026",
         "linkedin": "https://www.linkedin.com/in/jamesmdipiazza/",
         "phone_verified": true
       },
@@ -1947,7 +1947,7 @@
       },
       "channels": {
         "email": "info@haussdwell.com",
-        "phone": "201-877-5815",
+        "phone": "551-372-0078",
         "phone_verified": true
       },
       "notes": "50 Harrison St Ste 205 Hoboken 07030. Tech-forward + active recruiting double-signal. Strongest warm-buyer profile on the list. Â· Signal: TIER-1: Live JOB TODAY posting (Mar 2026) actively hiring buy-side + list-side agents; job copy self-describes \"blends modern technology and AI-driven lead generation\" = self-qualified AI buyer + headcount growth = back-office break window (2026-03) Â· src: https://jobtoday.com/us/job/real-estate-agent-rgzKKl Â· BMW fit 5 / signal 5 / reach 5 Â· Hoboken, NJ",
@@ -1980,7 +1980,7 @@
       },
       "channels": {
         "email": "hiring@hudsondigsrealty.com",
-        "phone": "703-217-1659",
+        "phone": "201-749-2056",
         "linkedin": "https://www.linkedin.com/in/michaeldibi/",
         "phone_verified": true
       },
@@ -2174,7 +2174,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "201-991-5719",
+        "phone": "201-602-7222",
         "phone_verified": true
       },
       "notes": "572 Kearny Ave Kearny 07032. Phone 201-991-5719. 50+ agents independent = Broker Back Office sweet spot; owner=BoR=budget; actively recruiting. Â· Signal: TIER-1: Live careers page (midrealty.com/careers) + \"recently hired new employees\" + \"expanding\" + open confidential-interview invite for active agents = headcount growth at a 50+ agent independent (2026-Q1) Â· src: https://midrealty.com/careers/ Â· BMW fit 5 / signal 4 / reach 5 Â· Kearny, NJ",
@@ -6805,7 +6805,7 @@
       "stage": "meeting",
       "acv": null,
       "next_action": "CALL 551-655-4130 after 1pm: ask for Maria directly; send proposal (lead gen, built 09-02); log outcome; if not reachable -> close-lost this deal",
-      "next_touch": "2026-10-06",
+      "next_touch": "2026-10-08",
       "source": "bmw:master",
       "priority": "yellow",
       "qual": {
@@ -6826,9 +6826,9 @@
         "email": "maria.oblow@bhsusa.com",
         "phone": "201-478-6700"
       },
-      "notes": "Hoboken office; reach via main 201-478-6700. Email pattern needs Hunter verification. Â· Signal: 2020 NJ REALTORS Circle of Excellence Bronze recipient Â· BMW fit 4 / signal 4 / reach 4 Â· Hoboken, NJ \n\nNick Gk, Maria wasn't there yet; he'll pass my number to her.\n\n[merged 1 duplicate row(s) sharing phone 2014786700] 200 Washington Street Hoboken. Named producer roster needs NJ DOBI search. Â· Signal: Hoboken office of Halstead brand Â· src: https://www.nystatemls.com/agency/nj/hoboken/halstead-property/3215/ Â· B, 551-655-4130 Richard Woodhold, call Richard later today anytime preferably after 1pm. Good convo. Uses chatgpt, ditigal staging for sale rentals and property analysis etc. Wants lead gen because thats somethin they struggle with  · 09-29 CALL TODAY: 40d since warm convo 08-20; proposal built never sent; call Richard Woodhold 551-655-4130 after 1pm to reactivate and send proposal. Confirmed pain: lead gen. Uses ChatGPT. · 10-02 DISPATCH: 43d since warm convo; call TODAY after 1pm — send proposal or log close-lost. · 10-04 DISPATCH: 45d since warm convo; call scripts issued; call Richard Woodhold 551-655-4130 after 1pm — send proposal or log close-lost. · 10-04 DISPATCH: 45d since warm convo; call scripts issued; call Richard Woodhold 551-655-4130 after 1pm.\n\n2026-10-04 (Kenneth via JARVIS): pushed to Mon 2026-10-05 AM. Call back and ask for Maria directly. | 10-06 DISPATCH: 47d since warm convo, 1d overdue. Ask for Maria directly. Send proposal or log close-lost.",
+      "notes": "Hoboken office; reach via main 201-478-6700. Email pattern needs Hunter verification. Â· Signal: 2020 NJ REALTORS Circle of Excellence Bronze recipient Â· BMW fit 4 / signal 4 / reach 4 Â· Hoboken, NJ \n\nNick Gk, Maria wasn't there yet; he'll pass my number to her.\n\n[merged 1 duplicate row(s) sharing phone 2014786700] 200 Washington Street Hoboken. Named producer roster needs NJ DOBI search. Â· Signal: Hoboken office of Halstead brand Â· src: https://www.nystatemls.com/agency/nj/hoboken/halstead-property/3215/ Â· B, 551-655-4130 Richard Woodhold, call Richard later today anytime preferably after 1pm. Good convo. Uses chatgpt, ditigal staging for sale rentals and property analysis etc. Wants lead gen because thats somethin they struggle with  · 09-29 CALL TODAY: 40d since warm convo 08-20; proposal built never sent; call Richard Woodhold 551-655-4130 after 1pm to reactivate and send proposal. Confirmed pain: lead gen. Uses ChatGPT. · 10-02 DISPATCH: 43d since warm convo; call TODAY after 1pm — send proposal or log close-lost. · 10-04 DISPATCH: 45d since warm convo; call scripts issued; call Richard Woodhold 551-655-4130 after 1pm — send proposal or log close-lost. · 10-04 DISPATCH: 45d since warm convo; call scripts issued; call Richard Woodhold 551-655-4130 after 1pm.\n\n2026-10-04 (Kenneth via JARVIS): pushed to Mon 2026-10-05 AM. Call back and ask for Maria directly. | 10-06 DISPATCH: 47d since warm convo, 1d overdue. Ask for Maria directly. Send proposal or log close-lost. · 10-08 DISPATCH: 49d since warm convo 08-20, 2d overdue. Ask for Maria directly (201-478-6700). Send lead gen proposal or log close-lost.",
       "created": "2026-06-30",
-      "updated": "2026-10-06"
+      "updated": "2026-10-08"
     },
     {
       "id": "coldwell-banker-realty-hoboken",
@@ -6856,7 +6856,7 @@
       },
       "channels": {
         "email": "jill.biggs@cbrealty.com",
-        "phone": "201-798-3300",
+        "phone": "973-495-6038",
         "phone_verified": true
       },
       "notes": "331 Washington St Hoboken HQ. Direct via Jill Biggs Group public site (jillbiggs.com). OVERLAP: 2026-05-20 entity-level - this is the named DM. Â· Signal: RealTrends Top 30 Mega Team US 2025 + #1 CB team NJ; $3B+ lifetime $/6000+ closed transactions; Markets Hoboken JC Union City Weehawken Bayonne WNY North Bergen Â· src: https://www.thejillbiggsgroup.com/ Â· BMW fit 5 / signal 5 / reach 5 Â· Hoboken, NJ",
@@ -8460,7 +8460,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "201-431-7677",
+        "phone": "917-355-1329",
         "phone_verified": true
       },
       "notes": "Mark direct cell 917-355-1329 if office unanswered | phone_source: company website + Hoboken Girl Â· Signal: SERHANT transition = back-office rebuild Â· src: https://www.trompeterrealestate.com/contactus/ Â· Jersey City NJ 07302, NJ | email: mark@trompeterrealestate.com (serhant.com agent profile, verified 2026-08-02) | linkedin: linkedin.com/in/mark-trompeter-5b731b95 (personal profile, verified 2026-08-02)\n\n[merged 1 duplicate row(s) sharing phone 9173551329] SERHANT profile direct | phone_source: SERHANT profile Â· Signal: SERHANT transition Â· src: https://serhant.com/agents/mark-trompeter Â· Jersey City NJ 07302, NJ",
@@ -8587,7 +8587,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "201-332-6300",
+        "phone": "201-888-6632",
         "linkedin": "https://www.linkedin.com/in/carla-von-byrden-852b179/",
         "phone_verified": true
       },
@@ -9057,7 +9057,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "732-264-9511",
+        "phone": "800-531-2885",
         "phone_verified": true
       },
       "notes": "Yelp + NJMLS; Larry direct 800-531-2885 | phone_source: Yelp + NJMLS Â· Signal: Independent owner-broker Â· src: https://vrihomes.com/ Â· Bayonne NJ 07002, NJ\n\n[merged 1 duplicate row(s) sharing phone 8005312885] Direct W2 buyer Â· Signal: Independent owner-broker Â· src: https://vrihomes.com/ Â· Bayonne NJ, NJ",
@@ -9249,7 +9249,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "973-268-4000",
+        "phone": "973-715-4254",
         "phone_verified": true
       },
       "notes": "Al Silva cell 973-715-4254; office main listed | phone_source: Yelp + RealEst-US Â· Signal: Harrison TOD residential Â· src: https://www.eliterealtyharrison.com/ Â· Harrison NJ 07029, NJ",
@@ -14624,7 +14624,7 @@
       },
       "channels": {
         "email": "independenceabst@aol.com",
-        "phone": "732-431-1223",
+        "phone": "732-299-2787",
         "phone_verified": true
       },
       "notes": "All-21-county searcher, 24-48hr SLA = deep examiner desk for Gap 6. Careers page is generic/evergreen (no enumerable dated opening). Operating email independenceabst@aol.com (VERIFIED, real) - an aol.com address is itself the no-IT-team tell. DOBI contact 732-299-2787 (Perveev direct) fallback; main 732-431-1223. Liveness CONFIRMED. Open: 'Saw you're recruiting searchers - on a 24-48hr all-21-county SLA, examiner desk-time is the constraint; worth seeing what assist tooling does to that SLA before you add a head.' Â· Signal: FS-undated: live evergreen careers page recruiting searchers + firm operating email is an aol.com address (independenceabst@aol.com) = genuine no-modern-IT tell on a 24-48hr all-21-county SLA shop = examiner desk-time is the constraint Â· BMW fit 5 / signal 3 / reach 4 Â· Freehold, NJ",
@@ -14752,7 +14752,7 @@
         "reason": ""
       },
       "channels": {
-        "phone": "856-514-2263",
+        "phone": "856-812-3942",
         "phone_verified": true
       },
       "notes": "Founded 1997, Salem Co, residential+commercial. CORROBORATED firm liveness: uniontitlegroup.com + Instagram(active @uniontitle) + FB + LinkedIn co page. DM single-source (DOBI registrant Michael Dineen); alt Meghan Dineen (family shop). The Discover Pennsville Feature Friday is Dec-2024 = stale, demoted to context not signal. Phone 856-514-2263 (cell 856-812-3942 alt). Open: 'A residential+commercial family shop carries two workflows on one desk - the concierge keeps both sides' clients in the loop without adding a coordinator.' Â· Signal: FS-undated: family shop since 1997 (Michael + Meghan Dineen) residential+commercial = two workflows on one desk; site stale (last Wayback capture 2024-12-19) but active Instagram @uniontitle = social-active/web-stale split. NOTE: Discover Pennsville 'Feature Friday' spotlight is dated 2024-12-13 (stale - NOT a current trigger) Â· BMW fit 4 / signal 2 / reach 3 Â· Pennsville, NJ",
@@ -16738,7 +16738,7 @@
       },
       "channels": {
         "email": "aramos@qmgllc.com",
-        "phone": "(914) 368-7122",
+        "phone": "862-213-5084",
         "phone_verified": true
       },
       "notes": "NET-NEW. 777 Passaic Ave Ste 360, Clifton. Company NMLS #979266 / branch NMLS #2510227. LO bench: Claudia Gutierrez + Waldry Marte Sr LOs, Elthon Gonzalez, Nicole Nunez Baez, Walaa Youssef. 914 area code = branch main line not Ramos direct; verify NJ direct. Entry: Gap 8 Â· Signal: Fully-staffed 6-LO independent branch still running individual LO intake = the per-LO leak Gap 8 closes Â· src: https://qmgllc.com/location/clifton/ Â· BMW fit 4 / signal 2 / reach 3 Â· Clifton, NJ \n\nWent to voicemail, dialed twice",
@@ -19006,7 +19006,7 @@
       "stage": "sourced",
       "acv": null,
       "next_action": "CALL: Anthony Carollo 718-366-6636 — HPD lapse opener; multi-borough PM firm; lead with compliance risk angle",
-      "next_touch": "2026-10-07",
+      "next_touch": "2026-10-08",
       "source": "bmw:2026-07-14-njny-residential-pm-frontdesk",
       "priority": "yellow",
       "qual": {
@@ -19026,9 +19026,9 @@
       "channels": {
         "phone": "718-366-6636"
       },
-      "notes": "Ex-NYPD founder, family firm. Two offices (Glendale + Whitestone). Name-only signal. Â· Signal: Residential PM across Queens/Brooklyn/Bronx/Nassau/Suffolk since 2003; multi-borough scatter - high call volume Â· src: carollomanagement.com (2026) Â· BMW fit 4 / signal 2 / reach 4 Â· Glendale, NY | 10-06: Added to HPD PM call priority tier per Aston 10-02 brief. Call tomorrow after EFK+BHS.",
+      "notes": "Ex-NYPD founder, family firm. Two offices (Glendale + Whitestone). Name-only signal. Â· Signal: Residential PM across Queens/Brooklyn/Bronx/Nassau/Suffolk since 2003; multi-borough scatter - high call volume Â· src: carollomanagement.com (2026) Â· BMW fit 4 / signal 2 / reach 4 Â· Glendale, NY | 10-06: Added to HPD PM call priority tier per Aston 10-02 brief. Call tomorrow after EFK+BHS. · 10-08 DISPATCH: 1d overdue. Call Anthony Carollo 718-366-6636 — HPD lapse opener (multi-borough PM).",
       "created": "2026-07-14",
-      "updated": "2026-10-06"
+      "updated": "2026-10-08"
     },
     {
       "id": "rondinelli-real-estate",
@@ -26697,8 +26697,8 @@
       "subtitle": "Eleanor Kubacki Â· Founder, President & CEO",
       "stage": "meeting",
       "acv": null,
-      "next_action": "CALL: Randy Morales 609-393-5838 — 34d since 09-02 meeting; design-partner angle: fixed-scope install + monthly run fee, reduced price for ROI case study; if positive -> proposal; if no -> close-lost",
-      "next_touch": "2026-10-06",
+      "next_action": "CALL: Randy Morales 609-393-5838 — 36d since 09-02 meeting; design-partner angle: fixed-scope install + monthly run fee, reduced price for ROI case study; if positive -> proposal; if no -> close-lost",
+      "next_touch": "2026-10-08",
       "source": "bmw:2026-08-27-njny-ai-investment-signal",
       "priority": "green",
       "qual": {
@@ -26719,9 +26719,9 @@
         "email": "hello@efkgroup.com",
         "phone": "609-393-5838"
       },
-      "notes": "80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. Â· Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) Â· BMW fit 5 / signal 5 / reach 4 Â· Trenton, \n\nMeeting Wednesday 1pm with Randy ( Head of AI) · CLOSE-LOST 2026-09-29: 09-02 1pm meeting with Randy (Head of AI) held; outcome never logged 27d later; presumed cold. Close-lost per dispatch 09-29. · 10-02 REOPEN: Stage restored to meeting — 09-29 close was presumptive (no actual no received). Final call attempt today. · 10-04 DISPATCH: 32d since 09-02 meeting with Randy; call scripts issued; call Randy Morales 609-393-5838 — get meeting outcome, advance to proposal + Eleanor. · 10-04 DISPATCH: 32d since 09-02 meeting; call scripts issued; call Randy Morales 609-393-5838.\n\n2026-10-04 (Kenneth via JARVIS): pushed to Mon 2026-10-05 AM. Lead with the design-partner install offer (fixed-scope install + monthly run fee, reduced price for an ROI case study). | 10-06 DISPATCH: 34d since meeting, 1d overdue. Scripts issued. Call Randy 609-393-5838 today — design-partner angle. Advance to proposal or log close-lost.",
+      "notes": "80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. Â· Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) Â· BMW fit 5 / signal 5 / reach 4 Â· Trenton, \n\nMeeting Wednesday 1pm with Randy ( Head of AI) · CLOSE-LOST 2026-09-29: 09-02 1pm meeting with Randy (Head of AI) held; outcome never logged 27d later; presumed cold. Close-lost per dispatch 09-29. · 10-02 REOPEN: Stage restored to meeting — 09-29 close was presumptive (no actual no received). Final call attempt today. · 10-04 DISPATCH: 32d since 09-02 meeting with Randy; call scripts issued; call Randy Morales 609-393-5838 — get meeting outcome, advance to proposal + Eleanor. · 10-04 DISPATCH: 32d since 09-02 meeting; call scripts issued; call Randy Morales 609-393-5838.\n\n2026-10-04 (Kenneth via JARVIS): pushed to Mon 2026-10-05 AM. Lead with the design-partner install offer (fixed-scope install + monthly run fee, reduced price for an ROI case study). | 10-06 DISPATCH: 34d since meeting, 1d overdue. Scripts issued. Call Randy 609-393-5838 today — design-partner angle. Advance to proposal or log close-lost. · 10-08 DISPATCH: 36d since 09-02 meeting, 2d overdue. Call Randy 609-393-5838 — design-partner angle. Advance to proposal or log close-lost.",
       "created": "2026-08-28",
-      "updated": "2026-10-06"
+      "updated": "2026-10-08"
     },
     {
       "id": "oneill-logistics",
@@ -39137,7 +39137,7 @@
       "stage": "sourced",
       "acv": null,
       "next_action": "CALL: Howard Mandel (718) 788-7900 — HPD lapse opener; 90 buildings, 16 expired >1yr; under MDL s.325 rent nonpayment risk; second line (718) 788-7880",
-      "next_touch": "2026-10-07",
+      "next_touch": "2026-10-08",
       "source": "bmw:2026-09-29-nyc-residential-pm",
       "priority": "yellow",
       "qual": {
@@ -39157,9 +39157,9 @@
       "channels": {
         "phone": "(718) 788-7900"
       },
-      "notes": "9920 4th Ave, Brooklyn 11209. President per Habitat management roundtable. NY DOS corporate broker licence for TKR Property Services is in his name. Second office line (718) 788-7880. A search snippet names Marc Kurs as President (unconfirmed); HPD contact Jordan Kurs may be family. Stack: Concierge Plus portal + ClickPay. Generic info@tkrmgmt.com. (no DM email found) · Signal: NYC HPD: the firm is managing agent of record on 90 buildings; 13 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (16 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 3178 NOSTRAND AVENUE, Brooklyn NY 11229 (reg 365550, ended 2025-09-01); 53 BOERUM PLACE, Brooklyn NY 11201 (reg 378887, ended 2025-09-01). (2025-09-01) · BMW fit 5 / signal 5 / reach 3 · Brooklyn, NY | 10-06: Top HPD PM call priority. 90 buildings, 16 expired >1yr under MDL. Call tomorrow. Fit 46 warm.",
+      "notes": "9920 4th Ave, Brooklyn 11209. President per Habitat management roundtable. NY DOS corporate broker licence for TKR Property Services is in his name. Second office line (718) 788-7880. A search snippet names Marc Kurs as President (unconfirmed); HPD contact Jordan Kurs may be family. Stack: Concierge Plus portal + ClickPay. Generic info@tkrmgmt.com. (no DM email found) · Signal: NYC HPD: the firm is managing agent of record on 90 buildings; 13 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (16 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 3178 NOSTRAND AVENUE, Brooklyn NY 11229 (reg 365550, ended 2025-09-01); 53 BOERUM PLACE, Brooklyn NY 11201 (reg 378887, ended 2025-09-01). (2025-09-01) · BMW fit 5 / signal 5 / reach 3 · Brooklyn, NY | 10-06: Top HPD PM call priority. 90 buildings, 16 expired >1yr under MDL. Call tomorrow. Fit 46 warm. · 10-08 DISPATCH: 1d overdue. Call Howard Mandel (718) 788-7900 — HPD lapse opener (90 bldgs, 16 expired >1yr).",
       "created": "2026-09-29",
-      "updated": "2026-10-06"
+      "updated": "2026-10-08"
     },
     {
       "id": "harlem-property-management",
@@ -40582,6 +40582,471 @@
       "notes": "Nassau. NAME COLLISION UNRESOLVED: directories also list Walter R. Sommer and Robert Sommer as President; Laura Sommer said to be 3rd gen. John on LinkedIn company page + site testimonial. Confirm on gatekeeper line who owns renewals. Text line (516) 522-0387 published. Landlord book. Part 500 applies. · Signal: name-only (no signal) · BMW fit 4 / signal 1 / reach 2 · Garden City, NY",
       "created": "2026-10-06",
       "updated": "2026-10-06"
+    },
+    {
+      "id": "mill-point-capital",
+      "title": "Mill Point Capital",
+      "subtitle": "Chris Hearing · Partner, Operations",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-08-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 46,
+        "intent": 0,
+        "score": 46,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(212) 416-5800"
+      },
+      "notes": "single-source DM (millpoint.com/team only; no independent hit for Hearing). Phone = ADV Item 1-F main office + firm contact page (2 sources). 1177 Ave of the Americas 45th Fl. Alt: Tim Chizak (Partner, CFO & CCO); Orestes Tarajano (Partner, Head of BD). Three deal events + a senior hire inside one quarter. (no email found) · Signal: Mike Kaplan joined as Managing Partner 2026-09-08 (sourcing, execution, portfolio ops); portfolio co Voltaris Power acquired Electronic Power Design 2026-09-02; closed Total Safety Supplies & Solutions carve-out 2026-07-13 (2026-09-08) · src: https://www.millpoint.com/news ; https://www.citybiz.co/?p=900110 · BMW fit 5 / signal 5 / reach 3 · New York, NY",
+      "created": "2026-10-08",
+      "updated": "2026-10-08"
+    },
+    {
+      "id": "sagewind-capital",
+      "title": "Sagewind Capital",
+      "subtitle": "Dalia Khanafseh · Principal, Portfolio Operations",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-08-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 46,
+        "intent": 0,
+        "score": 46,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(646) 930-1540"
+      },
+      "notes": "DM corroborated: sagewindcapital.com/team + ExecutiveBiz 2026-06-16. Phone matches ADV Item 1-F and firm site. One Vanderbilt Ave 24th Fl. New seat = an owner with no tooling yet. Defense/govtech portfolio - expect security-review friction. Alt: Samantha Le (VP, Operations). (no email found) · Signal: Created a brand-new Principal of Portfolio Operations seat and hired Khanafseh into it 2026-06-16; portfolio co By Light acquired Dignitas Technologies 2026-02-10 (2026-06-16) · src: https://www.executivebiz.com/?p=473615 ; https://www.sagewindcapital.com/news · BMW fit 5 / signal 4 / reach 4 · New York, NY",
+      "created": "2026-10-08",
+      "updated": "2026-10-08"
+    },
+    {
+      "id": "centre-partners",
+      "title": "Centre Partners",
+      "subtitle": "Bruce Pollack · Managing Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-08-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 42,
+        "intent": 0,
+        "score": 42,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(212) 332-5800"
+      },
+      "notes": "DM corroborated: centrepartners.com/team + quoted as Managing Partner in 2026-09-10 release. No firm-employee ops seat (~45 outside operating partners only) - the absence is the opener. Alt ops-owner: Kelly Hurley (CFO; weak 2nd source). 780 Third Ave 41st Fl; also Santa Monica office. Not Centre Lane Partners (different firm, already in corpus). (no email found) · Signal: Completed acquisition of Navajo Expedited (freight logistics platform) with Altivare 2026-09-10; portfolio co Nearly Natural acquired Modernized Pottery 2026-10-01 (2026-09-10) · BMW fit 4 / signal 5 / reach 4 · New York, NY",
+      "created": "2026-10-08",
+      "updated": "2026-10-08"
+    },
+    {
+      "id": "madison-river-capital",
+      "title": "Madison River Capital",
+      "subtitle": "Kenneth Brown · Senior Managing Director, Operating Partner, Industrials",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-08-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 48,
+        "intent": 0,
+        "score": 48,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "978-760-2700"
+      },
+      "notes": "single-source DM (mrivercapital.com/team). Phone is Brown's own line published on the firm team page (978 = Massachusetts; he may sit remote). Firm main: site (212) 805-8101 vs ADV 212-805-8111 - discrepancy, use site. 575 Fifth Ave 19th Fl. Both July platforms are industrials = his book. Alt: Derek Irwin (Partner, CFO & CCO). (no email found) · Signal: Two new platforms in eight days: Pro-Max (construction services) 2026-07-22 and Nexus Power 2026-07-30 (2026-07-30) · BMW fit 5 / signal 5 / reach 4 · New York, NY",
+      "created": "2026-10-08",
+      "updated": "2026-10-08"
+    },
+    {
+      "id": "everside-capital-partners",
+      "title": "Everside Capital Partners",
+      "subtitle": "Ben Bresnahan · COO & CCO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-08-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "646-603-3608"
+      },
+      "notes": "DM corroborated: everside.com/team + quoted as COO & CCO in Aug 2026 relocation release + SuperReturn CFO/COO speaker page. SBIC credit+equity, often co-invests alongside sponsors - adjacent to pure control buyout. 1370 Ave of the Americas 33rd Fl. Signal month only (day not published). (no email found) · Signal: Add-on investment in Catalis Dental Lab Partners (funding Midwest Dental Arts acquisition) Aug 2026; new investment in Diamond Art Club Aug 2026; relocated NYC office Aug 2026 (2026-08) · BMW fit 4 / signal 4 / reach 4 · New York, NY",
+      "created": "2026-10-08",
+      "updated": "2026-10-08"
+    },
+    {
+      "id": "coalesce-capital",
+      "title": "Coalesce Capital",
+      "subtitle": "Henry Stannard · Operating Partner, Head of Strategy & Value Creation",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-08-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 44,
+        "intent": 0,
+        "score": 44,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(646) 222-5910"
+      },
+      "notes": "single-source DM (coalescecap.com/team; targeted search found no independent mention). Dedicated value-creation team (Joe Burgess SVP, Richard Cripps Principal) = ops function has an owner. 605 Third Ave 36th Fl. Alt: Christian Diez (CFO & CCO). (no email found) · Signal: Strategic growth investment in Workstreet 2026-07-23; Miller Environmental add-ons Haz-Mat and Canco 2026-04-01 (2026-07-23) · BMW fit 5 / signal 4 / reach 3 · New York, NY",
+      "created": "2026-10-08",
+      "updated": "2026-10-08"
+    },
+    {
+      "id": "avance-investment-management",
+      "title": "Avance Investment Management",
+      "subtitle": "Gleeson Van Riet · Operating Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-08-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(917) 693-9893"
+      },
+      "notes": "single-source DM (avanceinv.com). NY HQ 650 Fifth Ave Ste 2220 + Coral Gables office. Senior hire two days ago = freshest signal on the list. Alt: Rohan Jones (CFO & CCO). (no email found) · Signal: Appointed Carl Stanton Senior Partner 2026-10-06; strategic investment in Lexxel 2026-07-06 (2026-10-06) · BMW fit 4 / signal 4 / reach 3 · New York, NY",
+      "created": "2026-10-08",
+      "updated": "2026-10-08"
+    },
+    {
+      "id": "grant-avenue-capital",
+      "title": "Grant Avenue Capital",
+      "subtitle": "Buddy Gumina · Founder & Managing Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-08-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-294-8935"
+      },
+      "notes": "DM corroborated: grantave.com/team + quoted in 2026-09-09 release. No COO/ops partner; ops-adjacent seats Avishee Gupta (Director, Strategy & Operational Excellence) and Brian Andruskiewicz (CFO & CCO). Address conflict 437 Madison vs 65 E 55th - both NY. Healthcare-focused. (no email found) · Signal: Appointed Edie Connor Director of Executive Talent for its Grant Accelerator operating program 2026-09-09; acquired PatientCare EMS Solutions 2026-01-07 and 21st Century Healthcare 2026-01-20 (2026-09-09) · BMW fit 4 / signal 4 / reach 4 · New York, NY",
+      "created": "2026-10-08",
+      "updated": "2026-10-08"
+    },
+    {
+      "id": "greylion-partners",
+      "title": "GreyLion Partners",
+      "subtitle": "Dina Colombo · Partner, COO, CFO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-08-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "646-475-3530"
+      },
+      "notes": "DM on greylion.com/team; 2nd source is an aggregator only (weak). Holds COO+CFO in one seat = ops and reporting load sits on one person. 900 Third Ave 23rd Fl. ADC Aerospace/Hyatt Die Cast add-on (Jul 2026) seen on one aggregator only - not cited. (no email found) · Signal: Promoted two Principals, a Senior Associate and a Controller 2026-08-06; new platform partnership with Tanis Brush 2026-05-20 (2026-08-06) · BMW fit 4 / signal 4 / reach 3 · New York, NY",
+      "created": "2026-10-08",
+      "updated": "2026-10-08"
+    },
+    {
+      "id": "regal-healthcare-capital-partners",
+      "title": "Regal Healthcare Capital Partners",
+      "subtitle": "Justin Leavitt · CFO Operating Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-08-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(212) 393-4790"
+      },
+      "notes": "single-source DM (regalhcp.com/team, listed under Legal & Operational Professionals); employee vs advisor status UNCLEAR - verify before calling. Fallback DMs: General Partners David Kim / Jon Santemma. One Penn Plaza Ste 4610. Fresh fund = deployment ramp. (no email found) · Signal: Closed Fund IV above target at $610M (Lazard placement) 2026-07-07 (2026-07-07) · BMW fit 4 / signal 5 / reach 2 · New York, NY",
+      "created": "2026-10-08",
+      "updated": "2026-10-08"
+    },
+    {
+      "id": "achieve-partners",
+      "title": "Achieve Partners",
+      "subtitle": "Kevin Johnson · Chief Financial Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-08-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 40,
+        "intent": 0,
+        "score": 40,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "332-400-1140"
+      },
+      "notes": "DM corroborated: achievepartners.com/team/kevinj.html + PrivateFundData (ADV-derived) CFO & CCO. No ops head on team (only an Operations Manager) - absence is the opener. 104 W 40th St Ste 1600. Signal month only. (no email found) · Signal: Closed $450M Workforce Fund II Apr 2026; invested in PD Platform Jul 2026 (2026-07) · BMW fit 4 / signal 4 / reach 4 · New York, NY",
+      "created": "2026-10-08",
+      "updated": "2026-10-08"
+    },
+    {
+      "id": "zmc",
+      "title": "ZMC",
+      "subtitle": "Sally Knutson · Chief Financial Advisor & Operating Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-08-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-223-1383"
+      },
+      "notes": "DM corroborated: zmclp.com/team + BusinessWire 2026-04-29 + MarketScreener. Operating-partner title may be part-time. Media/entertainment focus. Legal entity ZMC Advisors, L.P. 110 E 59th St 24th Fl. Alt: Anastasia Marras (CFO). (no email found) · Signal: Added Sally Knutson (ex-Cast & Crew CFO) as Chief Financial Advisor & Operating Partner 2026-04-29 (2026-04-29) · BMW fit 4 / signal 3 / reach 4 · New York, NY",
+      "created": "2026-10-08",
+      "updated": "2026-10-08"
+    },
+    {
+      "id": "stella-point-capital",
+      "title": "Stella Point Capital",
+      "subtitle": "Howard Weiss · CFO & CCO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-08-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-235-0203"
+      },
+      "notes": "DM corroborated: stellapoint.com/team + PEI profile + PrivateFundsCFO. Phone is ADV Item 1-F; firm site lists 212-235-0200. 444 Madison Ave 25th Fl. No ops seat. (no email found) · Signal: Equity partnership with TRX Services 2026-03-31; portfolio co TotalMed named Tammy Browning CEO (posted 2026-09-28) (2026-03-31) · BMW fit 4 / signal 3 / reach 4 · New York, NY",
+      "created": "2026-10-08",
+      "updated": "2026-10-08"
+    },
+    {
+      "id": "staple-street-capital",
+      "title": "Staple Street Capital",
+      "subtitle": "Steve Burgermeister · Chief Financial Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-08-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-613-3100"
+      },
+      "notes": "DM corroborated: staplestreetcapital.com/team + Mergr. Ops bench exists (Mike Boswell, Operations - Principal; single-source) - he is the more precise buyer if confirmed. 1290 Ave of the Americas 10th Fl. Signal date from a Middle Market sidebar (page 403'd). (no email found) · Signal: Portfolio co Ivy Technology acquired ISP Tek Services from Close the Loop 2026-05-26 (Ivy's second add-on after PureWrx, Oct 2025) (2026-05-26) · BMW fit 4 / signal 3 / reach 4 · New York, NY",
+      "created": "2026-10-08",
+      "updated": "2026-10-08"
+    },
+    {
+      "id": "long-ridge-equity-partners",
+      "title": "Long Ridge Equity Partners",
+      "subtitle": "Donna Little · Partner, CFO & CCO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-08-njny-ib-pe",
+      "priority": null,
+      "qual": {
+        "fit": 34,
+        "intent": 0,
+        "score": 34,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-951-8651"
+      },
+      "notes": "DM corroborated: long-ridge.com/our-team + MarketScreener. Growth-equity minority investor - weaker post-close integration angle; pitch reporting/LP load, not integration. No ops seat. 505 Fifth Ave 22nd Fl. (no email found) · Signal: Growth investment in MarketSphere 2026-08-20, after MountainSeed 2026-07-09 and GoCharting 2026-07-07 - three deals in six weeks (2026-08-20) · BMW fit 3 / signal 4 / reach 4 · New York, NY",
+      "created": "2026-10-08",
+      "updated": "2026-10-08"
     }
   ]
 }

@@ -1,0 +1,48 @@
+// Render engine for the 2026-10-08 batch. Pipes Playwright PNG screenshots straight into ffmpeg (no frames on disk).
+// Run from the reel folder: node build/render.mjs -> out/picture.mp4 (silent)
+// Stills for review: ONLY=0,150,420 node build/render.mjs -> out/still_fNNN.png
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import * as S from './scene.mjs';
+import { timeline, N, FPS, ALTEGO, pageHtml } from './common.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.dirname(HERE);
+const { chromium } = createRequire(path.join(ALTEGO, 'server/package.json'))('playwright');
+const FFMPEG = process.env.FFMPEG || 'ffmpeg';
+const ONLY = process.env.ONLY ? process.env.ONLY.split(',').map(Number) : null;
+fs.mkdirSync(path.join(ROOT, 'out'), { recursive: true });
+
+const tmp = path.join(HERE, '_page.html');
+fs.writeFileSync(tmp, pageHtml(S.css, S.body)); // file:// page so file:// fonts load (setContent can't)
+const browser = await chromium.launch({ args: ['--disk-cache-size=1'] });
+const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+await page.goto(pathToFileURL(tmp).href);
+// fonts.ready resolves before an unused face is fetched: load each face explicitly, then check.
+await page.evaluate(() => Promise.all(["40px 'Mi'", "500 40px 'IT'", "400 40px 'IT'"].map((f) => document.fonts.load(f))));
+const ok = await page.evaluate(() => ["40px 'Mi'", "500 40px 'IT'", "400 40px 'IT'"].every((f) => document.fonts.check(f)));
+if (!ok) { console.error('FONTS NOT LOADED'); process.exit(2); }
+await page.evaluate(([fn, D]) => { window.__apply = (0, eval)(`(${fn})`); window.__D = D; }, [S.apply.toString(), S.DATA]);
+const draw = (f) => page.evaluate((st) => window.__apply(st, window.__D), timeline(f));
+
+if (ONLY) {
+  for (const f of ONLY) { await draw(f); await page.screenshot({ path: path.join(ROOT, 'out', `still_f${String(f).padStart(3, '0')}.png`) }); }
+  await browser.close(); fs.unlinkSync(tmp); console.log('stills', ONLY.join(',')); process.exit(0);
+}
+
+const out = path.join(ROOT, 'out', 'picture.mp4');
+const ff = spawn(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
+  '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-r', String(FPS), out], { stdio: ['pipe', 'inherit', 'inherit'] });
+for (let f = 0; f < N; f++) {
+  await draw(f);
+  const buf = await page.screenshot({ type: 'png' });
+  if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
+  if (f % 150 === 0) console.log('frame', f);
+}
+ff.stdin.end();
+await new Promise((r) => ff.on('close', r));
+await browser.close(); fs.unlinkSync(tmp);
+console.log('wrote', out);

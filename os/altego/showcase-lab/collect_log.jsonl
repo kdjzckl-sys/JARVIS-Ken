@@ -1,0 +1,37 @@
+{"handle": "costarastrology", "platform": "tiktok", "step": "collect", "status": "ok", "listed": 35, "sampled": 7, "added": 7, "t": "2026-10-07 18:35"}
+{"handle": "structured.app", "platform": "tiktok", "step": "collect", "status": "ok", "listed": 35, "sampled": 7, "added": 7, "t": "2026-10-07 18:37"}
+{"handle": "tiimoapp", "platform": "tiktok", "step": "collect", "status": "ok", "listed": 12, "sampled": 7, "added": 7, "t": "2026-10-07 18:38"}
+{"handle": "costarastrology", "id": "7462940588422335790", "step": "extract", "status": "fail", "err": "RuntimeError('download failed: ')", "t": "2026-10-07 18:39"}
+{"handle": "opal", "platform": "tiktok", "step": "collect", "status": "ok", "listed": 35, "sampled": 7, "added": 7, "t": "2026-10-07 18:40"}
+{"handle": "hevyapp", "platform": "tiktok", "step": "collect", "status": "ok", "listed": 35, "sampled": 7, "added": 7, "t": "2026-10-07 18:42"}
+{"handle": "calai.app", "platform": "tiktok", "step": "collect", "status": "ok", "listed": 35, "sampled": 7, "added": 7, "t": "2026-10-07 18:44"}
+{"handle": "strava", "platform": "tiktok", "step": "collect", "status": "ok", "listed": 35, "sampled": 7, "added": 7, "t": "2026-10-07 18:47"}
+{"handle": "finchcare", "id": "1VejpQ64NVQ", "step": "meta", "status": "skipped_immature", "age_d": 6, "t": "2026-10-07 18:48"}
+{"handle": "finchcare", "platform": "youtube", "step": "collect", "status": "ok", "listed": 35, "sampled": 6, "added": 7, "t": "2026-10-07 18:49"}
+{"handle": "Duolingo", "id": "a57Vbx_xF50", "step": "meta", "status": "skipped_immature", "age_d": 2, "t": "2026-10-07 18:50"}
+{"handle": "Duolingo", "id": "3OTzXpz0rOw", "step": "meta", "status": "skipped_immature", "age_d": 0, "t": "2026-10-07 18:50"}
+{"handle": "Duolingo", "platform": "youtube", "step": "collect", "status": "ok", "listed": 35, "sampled": 5, "added": 7, "t": "2026-10-07 18:51"}
+{"handle": "notionhq", "platform": "tiktok", "step": "collect", "status": "ok", "listed": 35, "sampled": 7, "added": 7, "t": "2026-10-07 18:53"}
+{"handle": "costarastrology", "id": "7462940588422335790", "step": "extract", "status": "fail", "err": "RuntimeError('download failed: ')", "t": "2026-10-07 18:54"}
+{"handle": "gamma.app", "platform": "tiktok", "step": "collect", "status": "ok", "listed": 35, "sampled": 7, "added": 7, "t": "2026-10-07 18:55"}
+{"handle": "perplexity_ai", "platform": "tiktok", "step": "collect", "status": "ok", "listed": 11, "sampled": 7, "added": 7, "t": "2026-10-07 18:57"}
+{"handle": "costarastrology", "id": "7465882967597108526", "step": "extract", "status": "fail", "err": "RuntimeError('download failed: ')", "t": "2026-10-07 18:57"}
+{"handle": "hevyapp", "id": "7644276729246158102", "step": "extract", "status": "fail", "err": "RuntimeError('download failed: ')", "t": "2026-10-07 18:57"}
+{"handle": "raycastapp", "platform": "youtube", "step": "collect", "status": "ok", "listed": 1, "sampled": 1, "added": 1, "t": "2026-10-07 18:57"}
+{"handle": "hevyapp", "id": "7673140369604857110", "step": "extract", "status": "fail", "err": "RuntimeError('download failed: ')", "t": "2026-10-07 18:59"}
+{"handle": "TheBrowserCompany", "platform": "youtube", "step": "collect", "status": "ok", "listed": 15, "sampled": 7, "added": 7, "t": "2026-10-07 18:59"}
+{"handle": "linear", "platform": "youtube", "step": "collect", "status": "ok", "listed": 35, "sampled": 7, "added": 7, "t": "2026-10-07 19:01"}
+{"handle": "opal", "id": "7564463679215914262", "step": "extract", "status": "fail", "err": "RuntimeError('download failed: ')", "t": "2026-10-07 19:01"}
+{"handle": "opal", "id": "7561473429895941398", "step": "extract", "status": "fail", "err": "RuntimeError('download failed: ')", "t": "2026-10-07 19:03"}
+{"handle": "raycastapp", "platform": "tiktok", "step": "collect", "status": "ok", "listed": 2, "sampled": 2, "added": 2, "t": "2026-10-07 19:05"}
+{"handle": "chatgpt", "platform": "tiktok", "step": "collect", "status": "ok", "listed": 35, "sampled": 7, "added": 7, "t": "2026-10-07 19:08"}
+{"handle": "canva", "platform": "tiktok", "step": "collect", "status": "ok", "listed": 35, "sampled": 7, "added": 7, "t": "2026-10-07 19:10"}
+{"handle": "canva", "id": "7683935680640158983", "step": "extract", "status": "fail", "err": "RuntimeError('photo carousel (TikTok exposes audio-only formats): not a video, excluded')", "t": "2026-10-07 19:14"}
+{"handle": "chatgpt", "id": "7684158671181384973", "step": "extract", "status": "fail", "err": "RuntimeError('download failed: ')", "t": "2026-10-07 19:20"}
+{"handle": "costarastrology", "id": "7462940588422335790", "step": "extract", "status": "fail", "err": "RuntimeError('photo carousel (TikTok exposes audio-only formats): not a video, excluded')", "t": "2026-10-07 19:21"}
+{"handle": "costarastrology", "id": "7465882967597108526", "step": "extract", "status": "fail", "err": "RuntimeError('photo carousel (TikTok exposes audio-only formats): not a video, excluded')", "t": "2026-10-07 19:21"}
+{"handle": "hevyapp", "id": "7644276729246158102", "step": "extract", "status": "fail", "err": "RuntimeError('photo carousel (TikTok exposes audio-only formats): not a video, excluded')", "t": "2026-10-07 19:44"}
+{"handle": "hevyapp", "id": "7673140369604857110", "step": "extract", "status": "fail", "err": "RuntimeError('photo carousel (TikTok exposes audio-only formats): not a video, excluded')", "t": "2026-10-07 19:44"}
+{"handle": "opal", "id": "7564463679215914262", "step": "extract", "status": "fail", "err": "RuntimeError('photo carousel (TikTok exposes audio-only formats): not a video, excluded')", "t": "2026-10-07 19:48"}
+{"handle": "opal", "id": "7561473429895941398", "step": "extract", "status": "fail", "err": "RuntimeError('photo carousel (TikTok exposes audio-only formats): not a video, excluded')", "t": "2026-10-07 19:48"}
+{"handle": "linear", "id": "EJAC7AxQ3S4", "step": "extract", "status": "fail", "err": "RuntimeError('download failed: ime has been deprecated, and some formats may be missing. See  https://github.com/yt-dlp/yt-dlp/wiki/EJS  for details on installing one\\nERROR: unable to download video data: HTTP Error 403: Forbidden\\n')", "t": "2026-10-07 20:06"}

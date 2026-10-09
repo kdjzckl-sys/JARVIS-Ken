@@ -32,6 +32,7 @@ source_urls:
   - https://www.sifma.org/people/dave-silber
 headline: "Client derivatives at a market maker, not a bank"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # David Silber

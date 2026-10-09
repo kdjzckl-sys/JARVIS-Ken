@@ -1,0 +1,121 @@
+{
+ "_note": "Corpus for the showcase lab. cohort = closest_analog (identity / self-improvement apps nearest Alt. Ego) | showcaser (best-in-class product showcase) | launch_film (16:9 product films). max_dur = longest post we sample (s); longer posts still count toward the 35-post median.",
+ "accounts": [
+  {
+   "platform": "tiktok",
+   "handle": "costarastrology",
+   "cohort": "closest_analog",
+   "why": "Identity/astrology app; closest analog to Alt. Ego's Astra world. Mostly meme posts, so it doubles as the 'product not shown' contrast."
+  },
+  {
+   "platform": "tiktok",
+   "handle": "structured.app",
+   "cohort": "closest_analog",
+   "why": "Day-planner; posts real phone UI in-hand and screen recordings for a self-improvement buyer."
+  },
+  {
+   "platform": "tiktok",
+   "handle": "tiimoapp",
+   "cohort": "closest_analog",
+   "why": "Visual planner for routines/ADHD; App Store award winner; UI-forward routines content."
+  },
+  {
+   "platform": "tiktok",
+   "handle": "opal",
+   "cohort": "closest_analog",
+   "why": "Screen-time / focus app; identity-of-discipline buyer, shows blocking UI."
+  },
+  {
+   "platform": "tiktok",
+   "handle": "hevyapp",
+   "cohort": "closest_analog",
+   "why": "Workout tracker; gym identity (Alt. Ego Brotherhood/gym overlap), shows logging UI."
+  },
+  {
+   "platform": "tiktok",
+   "handle": "calai.app",
+   "cohort": "closest_analog",
+   "why": "Consumer AI breakout (calorie photo app); UGC-plus-UI demo machine."
+  },
+  {
+   "platform": "tiktok",
+   "handle": "strava",
+   "cohort": "closest_analog",
+   "why": "Athlete identity product; tests whether athlete-identity footage needs the UI at all."
+  },
+  {
+   "platform": "youtube",
+   "handle": "finchcare",
+   "cohort": "closest_analog",
+   "why": "Self-care pet app; gamified self-improvement, shows in-app pet/UI scenes."
+  },
+  {
+   "platform": "youtube",
+   "handle": "Duolingo",
+   "cohort": "closest_analog",
+   "why": "Gamified habit app, best-known consumer social account; mascot-first, product sometimes."
+  },
+  {
+   "platform": "tiktok",
+   "handle": "notionhq",
+   "cohort": "showcaser",
+   "why": "Prosumer SaaS; mixes screen recordings, campus/identity posts and AI-agent demos."
+  },
+  {
+   "platform": "tiktok",
+   "handle": "gamma.app",
+   "cohort": "showcaser",
+   "why": "AI presentation app; skit-plus-UI product reveals for a prosumer buyer."
+  },
+  {
+   "platform": "tiktok",
+   "handle": "perplexity_ai",
+   "cohort": "showcaser",
+   "why": "Consumer AI answer engine; heavy product-on-screen posts (some look paid-boosted: flag)."
+  },
+  {
+   "platform": "youtube",
+   "handle": "TheBrowserCompany",
+   "cohort": "showcaser",
+   "why": "Arc; the reference for founder-voice + polished UI product films."
+  },
+  {
+   "platform": "youtube",
+   "handle": "linear",
+   "tab": "videos",
+   "max_dur": 180,
+   "cohort": "launch_film",
+   "why": "Linear launch/update films: the benchmark for slow, readable UI motion and type-led edits (16:9)."
+  },
+  {
+   "platform": "tiktok",
+   "handle": "chatgpt",
+   "cohort": "showcaser",
+   "why": "The largest consumer AI app's own account; feature-drop posts with UI on screen next to skits. Replaced raycastapp (only 1-2 public posts listable on YT/TikTok 2026-10-07)."
+  },
+  {
+   "platform": "tiktok",
+   "handle": "canva",
+   "cohort": "showcaser",
+   "why": "Prosumer design SaaS that posts UI-driven skits and feature reveals daily; high-volume showcase benchmark."
+  }
+ ],
+ "_dropped": [
+  {
+   "handle": "raycastapp",
+   "why": "YouTube /shorts listed 1 post, TikTok listed 2 (2024) on 2026-10-07: no usable baseline"
+  },
+  {
+   "handle": "granola / superhuman / thepatternapp / rise.science / ladder.app / rosebud.app / flo.health / fabulous.app / getgranola",
+   "why": "TikTok returned private/embedding-disabled or no videos; YouTube no shorts tab or 404 (probed 2026-10-07)"
+  },
+  {
+   "handle": "NotionHQ / perplexity_ai / costarastrology / linear (YouTube shorts)",
+   "why": "no shorts tab; TikTok used instead (linear uses its YouTube /videos tab)"
+  },
+  {
+   "handle": "speakapp (TikTok) / calai (TikTok)",
+   "why": "handles resolve to unrelated low-view accounts; the real Cal AI is calai.app"
+  }
+ ]
+}

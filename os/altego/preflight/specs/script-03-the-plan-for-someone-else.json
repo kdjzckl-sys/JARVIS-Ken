@@ -1,0 +1,35 @@
+{
+ "id": "script-03-the-plan-for-someone-else",
+ "kind": "script",
+ "title": "brand-books-lab script 03-the-plan-for-someone-else",
+ "account": "kenneth",
+ "media": null,
+ "derive": {
+  "script_md": "os/altego/brand-books-lab/scripts/03-the-plan-for-someone-else.md"
+ },
+ "labels": {
+  "grade": "natural",
+  "format_sc": "founder_talking",
+  "format_sr": "talking_head",
+  "text_style": "tiktok_native",
+  "hook_sc": "face_talking",
+  "human": "face",
+  "face_first_second": true,
+  "founder_on_camera": true,
+  "on_screen_text": true,
+  "trend_audio": false,
+  "audio_mode": "voice",
+  "transition": "hard_cut",
+  "cta_sc": "onscreen_text",
+  "cta_sr": "other",
+  "shows_product": false,
+  "hook_type": "identity"
+ },
+ "house": {
+  "footage": "founder-captured",
+  "notes": [
+   "planned, not filmed: shot lengths are the script's beat table; the edit decides"
+  ]
+ },
+ "label_source": "labels declared by PRISM 2026-10-08 from build source + POST-PACK/LEDGER/CRITIQUE; judgment calls, same vocab as the labs"
+}

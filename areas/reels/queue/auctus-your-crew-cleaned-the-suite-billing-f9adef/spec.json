@@ -1,0 +1,21 @@
+{
+  "brand": "auctus",
+  "template": "stat",
+  "hook": "Your crew cleaned the suite. Billing never closed.",
+  "stat": {
+    "value": "Cleaned ≠ Invoiced",
+    "label": "Cleaning jobs confirmed matched to a closed contract invoice",
+    "imagePrompt": "dark cinematic carpet cleaning machine in an empty hotel hallway at night, moody violet tones, no faces, minimal"
+  },
+  "outro": "Comment the last cleaning job that closed before billing caught up. I'll send the completion trigger, the invoice match, and the agent that runs it. (//carpetgap)",
+  "kicker": "Auctus Systems & Ops",
+  "secondsPerCard": 5,
+  "caption": "They thought they had a scheduling problem. They had a completion-to-invoice seam.\nThe job is confirmed done the moment the crew lead signs the room checklist, not at the office's month-end billing run. Five jobs ran past that signoff for the same regional hotel management portfolio, and the checklist was never missing — it was signed and sitting in the same crew lead's tablet the whole time, and the room checklist never got any less clear. Nothing on the crew lead's tablet ever flags a signed checklist that hasn't been matched to a closed invoice, so the gap holds until someone goes looking for it. One suite — cleaned but the stain-treatment add-on not yet priced — correctly sat open, because that add-on is still pending a quote approval from the hotel's facilities manager, which is why the agent left it alone instead of flagging it as a miss.\n→ @auctussystemsandops (//carpetgap)",
+  "hashtags": [
+    "#commercialcleaning",
+    "#fieldserviceops",
+    "#revenuecycle",
+    "#opsautomation",
+    "#agenticAI"
+  ]
+}

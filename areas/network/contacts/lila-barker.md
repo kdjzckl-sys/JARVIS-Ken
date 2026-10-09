@@ -33,6 +33,7 @@ source_urls:
   - https://www.silvercrestgroup.com/team/
 headline: "Global Equity Analyst at Silvercrest: coverage split"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Lila Barker

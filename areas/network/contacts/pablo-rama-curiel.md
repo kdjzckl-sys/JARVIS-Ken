@@ -34,6 +34,8 @@ headline: "SSA analyst to Financials credit in London"
 source_urls:
   - https://www.bbvamarketstrategy.com/who-we-are/
   - https://www.bbvamarketstrategy.com/author/pablo-rama-curiel/
+queued_at: "2026-10-07"
+gmail_draft_at: "2026-10-08"
 ---
 # Pablo Rama Curiel
 

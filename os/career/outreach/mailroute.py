@@ -137,8 +137,20 @@ def preflight(probe: dict | None) -> tuple[str, str]:
     Limit is checked FIRST: a throttled account that is also mid-login must
     halt, not fail over on the login fault.
     """
-    if probe and LIMIT_PATTERNS.search((probe.get("text") or "") + " " + (probe.get("title") or "")):
-        return HALT, "gmail-sending-limit: halt both mailboxes, do not fail over"
+    if probe:
+        recent = probe.get("recent_limit")
+        if recent is None:
+            # No dated read: fail closed on any limit text anywhere in the inbox.
+            hay = (probe.get("text") or "") + " " + (probe.get("title") or "")
+        else:
+            # Dated read worked. Inbox notices older than 24 h are history, not a
+            # live limit (2026-10-08, Kenneth). The title still counts.
+            if recent:
+                return HALT, (f"gmail-sending-limit: {recent} limit notice(s) in the last 24h; "
+                              "halt both mailboxes, do not fail over")
+            hay = probe.get("title") or ""
+        if LIMIT_PATTERNS.search(hay):
+            return HALT, "gmail-sending-limit: halt both mailboxes, do not fail over"
     if not probe or not probe.get("cdp"):
         return FAILOVER, "gmail-cdp-unreachable"
     title = (probe.get("title") or "").lower()

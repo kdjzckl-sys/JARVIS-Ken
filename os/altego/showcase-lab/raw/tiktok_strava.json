@@ -1,0 +1,400 @@
+{
+ "platform": "tiktok",
+ "handle": "strava",
+ "cohort": "closest_analog",
+ "why": "Athlete identity product; tests whether athlete-identity footage needs the UI at all.",
+ "collected": "2026-10-07",
+ "listed_n": 35,
+ "median_views_listed": 4656,
+ "listing": [
+  {
+   "id": "7693962856412302606",
+   "views": 461,
+   "duration": 9.0,
+   "pos": 0
+  },
+  {
+   "id": "7693627557928815885",
+   "views": 2413,
+   "duration": 60.0,
+   "pos": 1
+  },
+  {
+   "id": "7693215298857536781",
+   "views": 2173,
+   "duration": 8.0,
+   "pos": 2
+  },
+  {
+   "id": "7690998269194816782",
+   "views": 147100,
+   "duration": 6.0,
+   "pos": 3
+  },
+  {
+   "id": "7689610889544092941",
+   "views": 3301,
+   "duration": 11.0,
+   "pos": 4
+  },
+  {
+   "id": "7689860420244409631",
+   "views": 3248,
+   "duration": 60.0,
+   "pos": 5
+  },
+  {
+   "id": "7689581312813911309",
+   "views": 287100,
+   "duration": 12.0,
+   "pos": 6
+  },
+  {
+   "id": "7689162164929580302",
+   "views": 2048,
+   "duration": 15.0,
+   "pos": 7
+  },
+  {
+   "id": "7688777690324716814",
+   "views": 1700000,
+   "duration": 6.0,
+   "pos": 8
+  },
+  {
+   "id": "7688513418365553934",
+   "views": 680000,
+   "duration": 12.0,
+   "pos": 9
+  },
+  {
+   "id": "7688388693219953933",
+   "views": 1909,
+   "duration": 12.0,
+   "pos": 10
+  },
+  {
+   "id": "7686234054059953422",
+   "views": 1972,
+   "duration": 10.0,
+   "pos": 11
+  },
+  {
+   "id": "7686251490545044750",
+   "views": 7710,
+   "duration": 12.0,
+   "pos": 12
+  },
+  {
+   "id": "7685825390497008909",
+   "views": 3018,
+   "duration": 12.0,
+   "pos": 13
+  },
+  {
+   "id": "7684428360952433934",
+   "views": 4778,
+   "duration": 7.0,
+   "pos": 14
+  },
+  {
+   "id": "7682459961674304781",
+   "views": 5966,
+   "duration": 15.0,
+   "pos": 15
+  },
+  {
+   "id": "7681712105329888525",
+   "views": 4252,
+   "duration": 14.0,
+   "pos": 16
+  },
+  {
+   "id": "7680969641941945613",
+   "views": 4536,
+   "duration": 22.0,
+   "pos": 17
+  },
+  {
+   "id": "7680239608604527885",
+   "views": 4691,
+   "duration": 22.0,
+   "pos": 18
+  },
+  {
+   "id": "7679875287684812046",
+   "views": 3519,
+   "duration": 6.0,
+   "pos": 19
+  },
+  {
+   "id": "7679115795615468813",
+   "views": 4656,
+   "duration": 32.0,
+   "pos": 20
+  },
+  {
+   "id": "7678794414705085710",
+   "views": 10500,
+   "duration": 51.0,
+   "pos": 21
+  },
+  {
+   "id": "7678752562111106318",
+   "views": 32200,
+   "duration": 22.0,
+   "pos": 22
+  },
+  {
+   "id": "7678369799985958174",
+   "views": 4407,
+   "duration": 8.0,
+   "pos": 23
+  },
+  {
+   "id": "7678039360087919885",
+   "views": 2465,
+   "duration": 39.0,
+   "pos": 24
+  },
+  {
+   "id": "7678003653013245198",
+   "views": 3791,
+   "duration": 18.0,
+   "pos": 25
+  },
+  {
+   "id": "7677630738514152718",
+   "views": 6883,
+   "duration": 10.0,
+   "pos": 26
+  },
+  {
+   "id": "7676602431295245581",
+   "views": 3150,
+   "duration": 14.0,
+   "pos": 27
+  },
+  {
+   "id": "7676547991720955150",
+   "views": 2938,
+   "duration": 14.0,
+   "pos": 28
+  },
+  {
+   "id": "7674983110047468814",
+   "views": 203900,
+   "duration": 13.0,
+   "pos": 29
+  },
+  {
+   "id": "7674037002651651341",
+   "views": 374000,
+   "duration": 12.0,
+   "pos": 30
+  },
+  {
+   "id": "7674035073485769998",
+   "views": 190900,
+   "duration": 7.0,
+   "pos": 31
+  },
+  {
+   "id": "7673919321160142094",
+   "views": 505800,
+   "duration": 26.0,
+   "pos": 32
+  },
+  {
+   "id": "7672886311266618637",
+   "views": 362900,
+   "duration": 14.0,
+   "pos": 33
+  },
+  {
+   "id": "7672810795872390413",
+   "views": 132200,
+   "duration": 8.0,
+   "pos": 34
+  }
+ ],
+ "videos": [
+  {
+   "id": "7688777690324716814",
+   "title": "Atlanta knows how to rep. 📹: @claudebonline",
+   "description": "Atlanta knows how to rep. 📹: @claudebonline",
+   "upload_date": "20260923",
+   "timestamp": 1790190000,
+   "duration": 6,
+   "view_count": 1700000,
+   "like_count": 325,
+   "comment_count": 1,
+   "repost_count": 9,
+   "channel_follower_count": null,
+   "uploader": "strava",
+   "track": "original sound - Strava",
+   "artist": "Strava",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@strava/video/7688777690324716814",
+   "language": null,
+   "url": "https://www.tiktok.com/@strava/video/7688777690324716814",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 1
+  },
+  {
+   "id": "7688513418365553934",
+   "title": "We’ll say it, Nashville has intervals on lock. 📹: @simplynicoleeee",
+   "description": "We’ll say it, Nashville has intervals on lock. 📹: @simplynicoleeee",
+   "upload_date": "20260922",
+   "timestamp": 1790121553,
+   "duration": 12,
+   "view_count": 680100,
+   "like_count": 178,
+   "comment_count": 2,
+   "repost_count": 3,
+   "channel_follower_count": null,
+   "uploader": "strava",
+   "track": "original sound - Strava",
+   "artist": "Strava",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@strava/video/7688513418365553934",
+   "language": null,
+   "url": "https://www.tiktok.com/@strava/video/7688513418365553934",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 2
+  },
+  {
+   "id": "7673919321160142094",
+   "title": "maybe that alarm was worth it... 📹: @elegnarly",
+   "description": "maybe that alarm was worth it... 📹: @elegnarly",
+   "upload_date": "20260814",
+   "timestamp": 1786723622,
+   "duration": 26,
+   "view_count": 505800,
+   "like_count": 938,
+   "comment_count": 13,
+   "repost_count": 19,
+   "channel_follower_count": null,
+   "uploader": "strava",
+   "track": "original sound - Strava",
+   "artist": "Strava",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@strava/video/7673919321160142094",
+   "language": null,
+   "url": "https://www.tiktok.com/@strava/video/7673919321160142094",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 3
+  },
+  {
+   "id": "7680239608604527885",
+   "title": "we love a good streak 📹: @Jasmine | Content Creator ",
+   "description": "we love a good streak 📹: @Jasmine | Content Creator ",
+   "upload_date": "20260831",
+   "timestamp": 1788195176,
+   "duration": 22,
+   "view_count": 4691,
+   "like_count": 61,
+   "comment_count": 1,
+   "repost_count": 1,
+   "channel_follower_count": null,
+   "uploader": "strava",
+   "track": "Self Aware",
+   "artist": "Temper City",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@strava/video/7680239608604527885",
+   "language": null,
+   "url": "https://www.tiktok.com/@strava/video/7680239608604527885",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 17
+  },
+  {
+   "id": "7686234054059953422",
+   "title": "when did we start running on the weekends?? 📹: @jasglover_",
+   "description": "when did we start running on the weekends?? 📹: @jasglover_",
+   "upload_date": "20260920",
+   "timestamp": 1789920000,
+   "duration": 10,
+   "view_count": 1972,
+   "like_count": 54,
+   "comment_count": 1,
+   "repost_count": 1,
+   "channel_follower_count": null,
+   "uploader": "strava",
+   "track": "Saturday Nights",
+   "artist": "INOHA",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@strava/video/7686234054059953422",
+   "language": null,
+   "url": "https://www.tiktok.com/@strava/video/7686234054059953422",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 33
+  },
+  {
+   "id": "7688388693219953933",
+   "title": "lift heavy, run farther 📹: @eslicam_",
+   "description": "lift heavy, run farther 📹: @eslicam_",
+   "upload_date": "20260922",
+   "timestamp": 1790092544,
+   "duration": 12,
+   "view_count": 1909,
+   "like_count": 80,
+   "comment_count": 3,
+   "repost_count": 0,
+   "channel_follower_count": null,
+   "uploader": "strava",
+   "track": "on may way",
+   "artist": "AIBON LEM",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@strava/video/7688388693219953933",
+   "language": null,
+   "url": "https://www.tiktok.com/@strava/video/7688388693219953933",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 34
+  },
+  {
+   "id": "7674037002651651341",
+   "title": "name a better combo  📹:@jasglover_",
+   "description": "name a better combo  📹:@jasglover_",
+   "upload_date": "20260816",
+   "timestamp": 1786892400,
+   "duration": 12,
+   "view_count": 374000,
+   "like_count": 247,
+   "comment_count": 7,
+   "repost_count": 4,
+   "channel_follower_count": null,
+   "uploader": "strava",
+   "track": "Energy",
+   "artist": "Eternityy, Freddy Bam Bam",
+   "width": 1080,
+   "height": 1920,
+   "webpage_url": "https://www.tiktok.com/@strava/video/7674037002651651341",
+   "language": null,
+   "url": "https://www.tiktok.com/@strava/video/7674037002651651341",
+   "sub_tracks": {},
+   "sampled_on": "2026-10-07",
+   "listed_rank": 4
+  }
+ ],
+ "listing_views_refreshed": {
+  "7688777690324716814": 1700000,
+  "7688513418365553934": 680000,
+  "7673919321160142094": 505800,
+  "7680239608604527885": 4691,
+  "7686234054059953422": 1972,
+  "7688388693219953933": 1909,
+  "7674037002651651341": 374000
+ }
+}

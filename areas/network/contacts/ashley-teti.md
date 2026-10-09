@@ -32,6 +32,8 @@ source_urls:
   - https://www.pipersandler.com/about/people/ashley-teti
   - https://api.brokercheck.finra.org/search/individual?query=Ashley%20Teti
 headline: "Liquidnet training program to head of electronic sales"
+queued_at: "2026-10-07"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Ashley Teti

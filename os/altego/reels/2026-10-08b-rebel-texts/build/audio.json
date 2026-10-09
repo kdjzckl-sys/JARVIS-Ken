@@ -1,0 +1,6 @@
+{
+  "_note": "Low B-minor pad with a little grit, sparse 92 BPM bass pulse (leaves room for the message pops from scene SFX), kick on each cut.",
+  "pad": [[61.74, 0.07, 0.18], [123.47, 0.035, 0.3], [185.0, 0.02, 0.45]],
+  "kick_amp": 0.85, "kick_lo": 48, "kick_hi": 150,
+  "pulse": {"bpm": 92, "div": 1, "notes": [246.94, 246.94, 293.66, 220.0], "amp": 0.05, "decay": 8, "start": 0.0}
+}

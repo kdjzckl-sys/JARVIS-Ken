@@ -81,7 +81,7 @@ _maybach update 2026-07-29 (W31 rollup)_
 
 ## Open threads (added)
 - **Relay hole — P0 infrastructure.** Two Maybach questions (06-21, 07-12), two silent failures: the reply file is written correctly and nothing reads it. ~40 agent-days burned working around answers that already existed. Needs a watcher on `runtime/agent-replies/` that propagates answers into area state. Owner: Kenneth/Stark, not the Alt. Ego fleet.
-- **Copy register decision (blocks next Midas batch)** — aspirational → unflinching, keeping the cinematic production grade. Ferrari 07-28 recommendation, Maybach endorsed. Kenneth's call.
+- **Copy register decision (blocks next Midas batch)** — aspirational → unflinching, keeping the cinematic production grade. Ferrari 07-28 recommendation, Maybach endorsed. **DECIDED 2026-10-08: unflinching** (`decisions/2026-10-08-altego-unflinching-and-three-lane-daily.md`).
 - **Wedge re-anchor decision (bet-shift, question posted 2026-07-29)** — "verified" → peer-attested + forfeited stake routed to the GROUP + distribution as the real moat. Reply file: `runtime/agent-replies/20260729-132134-maybach-0.md`. If taken, suggest `/compass refresh`.
 - **pagani is the binding constraint** — 39 days dark, one brief ever (06-20), zero renders against two ready Midas batches. No dispatch record in the bus either side of the 07-16→07-28 outage. (inference) not failing, not being called.
 
@@ -191,11 +191,15 @@ Interpretation: content operations paused until Hermes is fixed (Midas/Pagani/BM
 
 2. **Wedge re-anchor — confirmed peer-attestation.** Reply to flag `20260729-132134-maybach-0`: "ok." Peer-attested status + forfeited stake routes to GROUP + distribution as real moat. The AI-verification wedge is retired. Relay to midas + maybach when Alt. Ego resumes.
 
-3. **Copy register — still open.** Aspirational → unflinching has NOT been explicitly confirmed; it has not been denied either. The three flag answers do not include this one. Leave open.
+3. **Copy register: DECIDED 2026-10-08, unflinching.** Kenneth: "yes switch to unflinching" (`decisions/2026-10-08-altego-unflinching-and-three-lane-daily.md`). The cinematic production grade stays.
+
+> **2026-10-08 (JARVIS relay):** decision 1 above, faceless, is **superseded for the founder lane.** In the same decision Kenneth set the Alt. Ego cadence to three reels a day: one D2C, one meme, one founder-led, with Kenneth on camera and face on the cover. Meme and D2C reels may stay faceless. All three post on @altdotego and are measured through `os/altego/cadence/daily.py` (kill check 2026-10-25).
+
+> **2026-10-09 (JARVIS relay):** Kenneth: "personal account for founder reels". **The founder lane now posts on Kenneth's personal Instagram** (`?via=kenneth-ep<N>`); D2C and meme stay on @altdotego (`decisions/2026-10-09-altego-founder-lane-personal-account.md`). Founder-vs-other-lane numbers are now an account comparison, not a format test; `daily.py` flags them and kill (b) only compares same-account lanes. New blocker: his personal IG must be a Professional account for insights, the same as @altdotego.
 
 **What unblocks the halt:**
 - Stark fixes Hermes profiles for Midas + Pagani + BMW (and Rolls, which is also timing out)
-- Kenneth makes the copy register call (one-liner)
+- ~~Kenneth makes the copy register call (one-liner)~~ done 2026-10-08: unflinching
 - Kenneth confirms TikTok/X/Reddit handles + converts @altdotego to Business/Creator
 
 **Compass note:** 3 consecutive ramp misses (Jul-15, Jul-22, Aug-24) with 0 posts. Compass refresh needed once the halt lifts — existing Alt. Ego milestones are fiction.

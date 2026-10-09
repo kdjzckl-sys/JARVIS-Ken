@@ -32,6 +32,7 @@ source_urls:
   - https://stany.org/Speaker_Bios_Annual_Conference_2025
 headline: "Square Edge 2019: the 1,800% markup, seven years on"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # John Ramsay

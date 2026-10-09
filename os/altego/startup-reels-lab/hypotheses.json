@@ -1,0 +1,1223 @@
+{
+ "generated_by": "analyze.py",
+ "external_rows_scored": 222,
+ "altego_rows_scored": 0,
+ "altego_outranks_external": false,
+ "claims": [
+  {
+   "id": "H01",
+   "claim": "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal",
+   "feature": "hook_type",
+   "value": "identity",
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 14,
+   "n_accounts": 8,
+   "n_rest": 208,
+   "effect": {
+    "cell_median_ratio": 7.88,
+    "rest_median_ratio": 2.12,
+    "cell_breakout": 0.86,
+    "rest_breakout": 0.52
+   },
+   "P": 0.999,
+   "confidence": "high",
+   "status": "holding",
+   "why": "P(direction)=1.00",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "holding",
+     "n": 8,
+     "source": "external",
+     "P": 0.976
+    },
+    {
+     "date": "2026-10-07",
+     "status": "holding",
+     "n": 14,
+     "source": "external",
+     "P": 0.999
+    }
+   ]
+  },
+  {
+   "id": "H02",
+   "claim": "POV hooks beat the account's normal",
+   "feature": "hook_type",
+   "value": "pov",
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 15,
+   "n_accounts": 8,
+   "n_rest": 207,
+   "effect": {
+    "cell_median_ratio": 2.77,
+    "rest_median_ratio": 2.19,
+    "cell_breakout": 0.6,
+    "rest_breakout": 0.54
+   },
+   "P": 0.623,
+   "confidence": "low",
+   "status": "open",
+   "why": "P(direction)=0.62: can't separate",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "holding",
+     "n": 11,
+     "source": "external",
+     "P": 0.94
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 15,
+     "source": "external",
+     "P": 0.623
+    }
+   ]
+  },
+  {
+   "id": "H03",
+   "claim": "Question hooks do not beat the account's normal",
+   "feature": "hook_type",
+   "value": "question",
+   "direction": "lags",
+   "metric": "ratio",
+   "source": "external",
+   "n": 26,
+   "n_accounts": 12,
+   "n_rest": 196,
+   "effect": {
+    "cell_median_ratio": 2.07,
+    "rest_median_ratio": 2.35,
+    "cell_breakout": 0.54,
+    "rest_breakout": 0.54
+   },
+   "P": 0.699,
+   "confidence": "low",
+   "status": "open",
+   "why": "P(direction)=0.70: can't separate",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 12,
+     "source": "external",
+     "P": 0.763
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 26,
+     "source": "external",
+     "P": 0.699
+    }
+   ]
+  },
+  {
+   "id": "H04",
+   "claim": "15 seconds or under beats longer cuts",
+   "feature": "duration",
+   "value": "<=15s",
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 32,
+   "n_accounts": 14,
+   "n_rest": 190,
+   "effect": {
+    "cell_median_ratio": 2.7,
+    "rest_median_ratio": 2.18,
+    "cell_breakout": 0.59,
+    "rest_breakout": 0.53
+   },
+   "P": 0.741,
+   "confidence": "low",
+   "status": "open",
+   "why": "P(direction)=0.74: can't separate",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "holding",
+     "n": 20,
+     "source": "external",
+     "P": 0.993
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 32,
+     "source": "external",
+     "P": 0.741
+    }
+   ]
+  },
+  {
+   "id": "H05",
+   "claim": "A faceless cover beats a face on the cover",
+   "feature": "face_in_first_second",
+   "value": false,
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 58,
+   "n_accounts": 18,
+   "n_rest": 161,
+   "effect": {
+    "cell_median_ratio": 1.06,
+    "rest_median_ratio": 2.66,
+    "cell_breakout": 0.41,
+    "rest_breakout": 0.59
+   },
+   "P": 0.018,
+   "confidence": "high",
+   "status": "killed",
+   "why": "P(direction)=0.02: data points the other way",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 39,
+     "source": "external",
+     "P": 0.81
+    },
+    {
+     "date": "2026-10-07",
+     "status": "killed",
+     "n": 58,
+     "source": "external",
+     "P": 0.018
+    }
+   ]
+  },
+  {
+   "id": "H05b",
+   "claim": "Within product/brand accounts, a faceless cover beats a face on the cover",
+   "feature": "brand_face",
+   "value": false,
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 36,
+   "n_accounts": 8,
+   "n_rest": 37,
+   "effect": {
+    "cell_median_ratio": 1.39,
+    "rest_median_ratio": 1.99,
+    "cell_breakout": 0.47,
+    "rest_breakout": 0.49
+   },
+   "P": 0.436,
+   "confidence": "low",
+   "status": "open",
+   "why": "P(direction)=0.44: can't separate",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 29,
+     "source": "external",
+     "P": 0.779
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 36,
+     "source": "external",
+     "P": 0.436
+    }
+   ]
+  },
+  {
+   "id": "H05c",
+   "claim": "Within person-led accounts (founders / creators), a face on the cover beats no face",
+   "feature": "person_face",
+   "value": true,
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 124,
+   "n_accounts": 20,
+   "n_rest": 22,
+   "effect": {
+    "cell_median_ratio": 3.22,
+    "rest_median_ratio": 1.06,
+    "cell_breakout": 0.62,
+    "rest_breakout": 0.32
+   },
+   "P": 0.985,
+   "confidence": "high",
+   "status": "holding",
+   "why": "P(direction)=0.98",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 8,
+     "source": "external",
+     "P": 0.336
+    },
+    {
+     "date": "2026-10-07",
+     "status": "holding",
+     "n": 124,
+     "source": "external",
+     "P": 0.985
+    }
+   ]
+  },
+  {
+   "id": "H04b",
+   "claim": "Within product/brand accounts, 15s or under beats longer cuts",
+   "feature": "brand_dur",
+   "value": "<=15s",
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 21,
+   "n_accounts": 9,
+   "n_rest": 53,
+   "effect": {
+    "cell_median_ratio": 3.34,
+    "rest_median_ratio": 1.0,
+    "cell_breakout": 0.67,
+    "rest_breakout": 0.4
+   },
+   "P": 0.99,
+   "confidence": "high",
+   "status": "holding",
+   "why": "P(direction)=0.99",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "holding",
+     "n": 18,
+     "source": "external",
+     "P": 0.988
+    },
+    {
+     "date": "2026-10-07",
+     "status": "holding",
+     "n": 21,
+     "source": "external",
+     "P": 0.99
+    }
+   ]
+  },
+  {
+   "id": "H04c",
+   "claim": "Within person-led accounts, 15s or under beats longer cuts",
+   "feature": "person_dur",
+   "value": "<=15s",
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 11,
+   "n_accounts": 5,
+   "n_rest": 137,
+   "effect": {
+    "cell_median_ratio": 1.0,
+    "rest_median_ratio": 2.77,
+    "cell_breakout": 0.45,
+    "rest_breakout": 0.58
+   },
+   "P": 0.212,
+   "confidence": "low",
+   "status": "open",
+   "why": "P(direction)=0.21: can't separate",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 2,
+     "source": "external",
+     "P": 0.909
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 11,
+     "source": "external",
+     "P": 0.212
+    }
+   ]
+  },
+  {
+   "id": "H01b",
+   "claim": "Within product/brand accounts, identity hooks beat the rest",
+   "feature": "brand_hook",
+   "value": "identity",
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 8,
+   "n_accounts": 4,
+   "n_rest": 66,
+   "effect": {
+    "cell_median_ratio": 16.45,
+    "rest_median_ratio": 1.02,
+    "cell_breakout": 0.75,
+    "rest_breakout": 0.44
+   },
+   "P": 0.973,
+   "confidence": "high",
+   "status": "holding",
+   "why": "P(direction)=0.97",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "holding",
+     "n": 8,
+     "source": "external",
+     "P": 0.975
+    }
+   ]
+  },
+  {
+   "id": "H01c",
+   "claim": "Within person-led accounts, identity hooks beat the rest",
+   "feature": "person_hook",
+   "value": "identity",
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 6,
+   "n_accounts": 4,
+   "n_rest": 142,
+   "effect": {
+    "cell_median_ratio": 5.22,
+    "rest_median_ratio": 2.49,
+    "cell_breakout": 1.0,
+    "rest_breakout": 0.56
+   },
+   "P": 0.941,
+   "confidence": "medium",
+   "status": "holding",
+   "why": "P(direction)=0.94",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 0,
+     "source": "external",
+     "P": null
+    },
+    {
+     "date": "2026-10-07",
+     "status": "holding",
+     "n": 6,
+     "source": "external",
+     "P": 0.941
+    }
+   ]
+  },
+  {
+   "id": "H18",
+   "claim": "Contrarian hooks ('stop being X', 'never say this') lag on reach",
+   "feature": "hook_type",
+   "value": "contrarian",
+   "direction": "lags",
+   "metric": "ratio",
+   "source": "external",
+   "n": 13,
+   "n_accounts": 7,
+   "n_rest": 209,
+   "effect": {
+    "cell_median_ratio": 0.29,
+    "rest_median_ratio": 2.36,
+    "cell_breakout": 0.31,
+    "rest_breakout": 0.56
+   },
+   "P": 0.946,
+   "confidence": "medium",
+   "status": "holding",
+   "why": "P(direction)=0.95",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 2,
+     "source": "external",
+     "P": 1.0
+    },
+    {
+     "date": "2026-10-07",
+     "status": "holding",
+     "n": 13,
+     "source": "external",
+     "P": 0.946
+    }
+   ]
+  },
+  {
+   "id": "H19",
+   "claim": "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal",
+   "feature": "hook_type",
+   "value": "secret",
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 5,
+   "n_accounts": 4,
+   "n_rest": 217,
+   "effect": {
+    "cell_median_ratio": 8.13,
+    "rest_median_ratio": 2.18,
+    "cell_breakout": 0.8,
+    "rest_breakout": 0.53
+   },
+   "P": 0.942,
+   "confidence": "medium",
+   "status": "holding",
+   "why": "P(direction)=0.94",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 2,
+     "source": "external",
+     "P": 0.754
+    },
+    {
+     "date": "2026-10-07",
+     "status": "holding",
+     "n": 5,
+     "source": "external",
+     "P": 0.942
+    }
+   ]
+  },
+  {
+   "id": "H20",
+   "claim": "List hooks (numbered / 'things you can do') beat the account's normal",
+   "feature": "hook_type",
+   "value": "list",
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 11,
+   "n_accounts": 8,
+   "n_rest": 211,
+   "effect": {
+    "cell_median_ratio": 4.13,
+    "rest_median_ratio": 2.19,
+    "cell_breakout": 0.55,
+    "rest_breakout": 0.54
+   },
+   "P": 0.619,
+   "confidence": "low",
+   "status": "open",
+   "why": "P(direction)=0.62: can't separate",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 5,
+     "source": "external",
+     "P": 0.434
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 11,
+     "source": "external",
+     "P": 0.619
+    }
+   ]
+  },
+  {
+   "id": "H06",
+   "claim": "Showing the product UI lags posts without it",
+   "feature": "shows_product_ui",
+   "value": true,
+   "direction": "lags",
+   "metric": "ratio",
+   "source": "external",
+   "n": 15,
+   "n_accounts": 5,
+   "n_rest": 201,
+   "effect": {
+    "cell_median_ratio": 1.07,
+    "rest_median_ratio": 2.51,
+    "cell_breakout": 0.47,
+    "rest_breakout": 0.55
+   },
+   "P": 0.817,
+   "confidence": "low",
+   "status": "open",
+   "why": "P(direction)=0.82: can't separate",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 7,
+     "source": "external",
+     "P": 0.866
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 15,
+     "source": "external",
+     "P": 0.817
+    }
+   ]
+  },
+  {
+   "id": "H07",
+   "claim": "Street interviews lag other formats",
+   "feature": "format",
+   "value": "interview_street",
+   "direction": "lags",
+   "metric": "ratio",
+   "source": "external",
+   "n": 8,
+   "n_accounts": 3,
+   "n_rest": 214,
+   "effect": {
+    "cell_median_ratio": 1.0,
+    "rest_median_ratio": 2.35,
+    "cell_breakout": 0.38,
+    "rest_breakout": 0.55
+   },
+   "P": 0.931,
+   "confidence": "medium",
+   "status": "holding",
+   "why": "P(direction)=0.93",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 7,
+     "source": "external",
+     "P": 0.904
+    },
+    {
+     "date": "2026-10-07",
+     "status": "holding",
+     "n": 8,
+     "source": "external",
+     "P": 0.931
+    }
+   ]
+  },
+  {
+   "id": "H08",
+   "claim": "Talking heads lag other formats on reach",
+   "feature": "format",
+   "value": "talking_head",
+   "direction": "lags",
+   "metric": "ratio",
+   "source": "external",
+   "n": 99,
+   "n_accounts": 23,
+   "n_rest": 123,
+   "effect": {
+    "cell_median_ratio": 2.61,
+    "rest_median_ratio": 1.76,
+    "cell_breakout": 0.62,
+    "rest_breakout": 0.48
+   },
+   "P": 0.104,
+   "confidence": "low",
+   "status": "open",
+   "why": "P(direction)=0.10: can't separate",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 12,
+     "source": "external",
+     "P": 0.666
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 99,
+     "source": "external",
+     "P": 0.104
+    }
+   ]
+  },
+  {
+   "id": "H09",
+   "claim": "Faceless atmosphere B-roll beats other formats",
+   "feature": "format",
+   "value": "faceless_broll",
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 17,
+   "n_accounts": 7,
+   "n_rest": 205,
+   "effect": {
+    "cell_median_ratio": 1.77,
+    "rest_median_ratio": 2.34,
+    "cell_breakout": 0.47,
+    "rest_breakout": 0.55
+   },
+   "P": 0.416,
+   "confidence": "low",
+   "status": "open",
+   "why": "P(direction)=0.42: can't separate",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 13,
+     "source": "external",
+     "P": 0.629
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 17,
+     "source": "external",
+     "P": 0.416
+    }
+   ]
+  },
+  {
+   "id": "H10",
+   "claim": "An on-screen text overlay beats none",
+   "feature": "on_screen_text",
+   "value": true,
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 183,
+   "n_accounts": 32,
+   "n_rest": 39,
+   "effect": {
+    "cell_median_ratio": 2.58,
+    "rest_median_ratio": 1.07,
+    "cell_breakout": 0.56,
+    "rest_breakout": 0.46
+   },
+   "P": 0.922,
+   "confidence": "medium",
+   "status": "holding",
+   "why": "P(direction)=0.92",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 56,
+     "source": "external",
+     "P": 0.711
+    },
+    {
+     "date": "2026-10-07",
+     "status": "holding",
+     "n": 183,
+     "source": "external",
+     "P": 0.922
+    }
+   ]
+  },
+  {
+   "id": "H11",
+   "claim": "No CTA beats any CTA on reach posts",
+   "feature": "cta",
+   "value": "none",
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 169,
+   "n_accounts": 31,
+   "n_rest": 53,
+   "effect": {
+    "cell_median_ratio": 2.34,
+    "rest_median_ratio": 2.19,
+    "cell_breakout": 0.54,
+    "rest_breakout": 0.55
+   },
+   "P": 0.491,
+   "confidence": "low",
+   "status": "open",
+   "why": "P(direction)=0.49: can't separate",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 59,
+     "source": "external",
+     "P": 0.496
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 169,
+     "source": "external",
+     "P": 0.491
+    }
+   ]
+  },
+  {
+   "id": "H12",
+   "claim": "Founder on camera lags on cold reach (founder content is for trust, not reach)",
+   "feature": "founder_on_camera",
+   "value": true,
+   "direction": "lags",
+   "metric": "ratio",
+   "source": "external",
+   "n": 113,
+   "n_accounts": 20,
+   "n_rest": 66,
+   "effect": {
+    "cell_median_ratio": 3.09,
+    "rest_median_ratio": 1.02,
+    "cell_breakout": 0.62,
+    "rest_breakout": 0.42
+   },
+   "P": 0.017,
+   "confidence": "high",
+   "status": "killed",
+   "why": "P(direction)=0.02: data points the other way",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 10,
+     "source": "external",
+     "P": 0.703
+    },
+    {
+     "date": "2026-10-07",
+     "status": "killed",
+     "n": 113,
+     "source": "external",
+     "P": 0.017
+    }
+   ]
+  },
+  {
+   "id": "H13",
+   "claim": "Numbered / episodic posts (Ep 3, Day 12) beat one-offs",
+   "feature": "episodic",
+   "value": true,
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 8,
+   "n_accounts": 4,
+   "n_rest": 214,
+   "effect": {
+    "cell_median_ratio": 4.22,
+    "rest_median_ratio": 2.19,
+    "cell_breakout": 0.62,
+    "rest_breakout": 0.54
+   },
+   "P": 0.809,
+   "confidence": "low",
+   "status": "open",
+   "why": "P(direction)=0.81: can't separate",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 6,
+     "source": "external",
+     "P": 0.873
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 8,
+     "source": "external",
+     "P": 0.809
+    }
+   ]
+  },
+  {
+   "id": "H14",
+   "claim": "Borrowed / trending audio lags original sound",
+   "feature": "trend_audio",
+   "value": true,
+   "direction": "lags",
+   "metric": "ratio",
+   "source": "external",
+   "n": 25,
+   "n_accounts": 12,
+   "n_rest": 121,
+   "effect": {
+    "cell_median_ratio": 1.02,
+    "rest_median_ratio": 2.99,
+    "cell_breakout": 0.4,
+    "rest_breakout": 0.58
+   },
+   "P": 0.906,
+   "confidence": "medium",
+   "status": "holding",
+   "why": "P(direction)=0.91",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 16,
+     "source": "external",
+     "P": 0.574
+    },
+    {
+     "date": "2026-10-07",
+     "status": "holding",
+     "n": 25,
+     "source": "external",
+     "P": 0.906
+    }
+   ]
+  },
+  {
+   "id": "H15",
+   "claim": "Founder-personal accounts out-run their own norm more often than the other account types",
+   "feature": "account_type",
+   "value": "founder_personal",
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 20,
+   "n_accounts": 3,
+   "n_rest": 202,
+   "effect": {
+    "cell_median_ratio": 2.29,
+    "rest_median_ratio": 2.27,
+    "cell_breakout": 0.5,
+    "rest_breakout": 0.54
+   },
+   "P": 0.482,
+   "confidence": "low",
+   "status": "open",
+   "why": "P(direction)=0.48: can't separate",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 6,
+     "source": "external",
+     "P": 0.575
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 20,
+     "source": "external",
+     "P": 0.482
+    }
+   ]
+  },
+  {
+   "id": "H16",
+   "claim": "On a founder-personal account, the founder on camera beats the same account's off-camera posts",
+   "feature": "personal_on_cam",
+   "value": true,
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 15,
+   "n_accounts": 3,
+   "n_rest": 5,
+   "effect": {
+    "cell_median_ratio": 4.13,
+    "rest_median_ratio": 0.75,
+    "cell_breakout": 0.67,
+    "rest_breakout": 0.0
+   },
+   "P": 0.961,
+   "confidence": "medium",
+   "status": "holding",
+   "why": "P(direction)=0.96",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 5,
+     "source": "external",
+     "P": 0.688
+    },
+    {
+     "date": "2026-10-07",
+     "status": "holding",
+     "n": 15,
+     "source": "external",
+     "P": 0.961
+    }
+   ]
+  },
+  {
+   "id": "H17",
+   "claim": "On a founder-creator account, the founder on camera beats posts where a guest or no face is on screen",
+   "feature": "creator_on_cam",
+   "value": true,
+   "direction": "beats",
+   "metric": "ratio",
+   "source": "external",
+   "n": 98,
+   "n_accounts": 17,
+   "n_rest": 21,
+   "effect": {
+    "cell_median_ratio": 2.72,
+    "rest_median_ratio": 1.77,
+    "cell_breakout": 0.61,
+    "rest_breakout": 0.48
+   },
+   "P": 0.769,
+   "confidence": "low",
+   "status": "open",
+   "why": "P(direction)=0.77: can't separate",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 5,
+     "source": "external",
+     "P": null
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 98,
+     "source": "external",
+     "P": 0.769
+    }
+   ]
+  },
+  {
+   "id": "S01",
+   "claim": "Identity hooks earn a higher share rate (repost_count / views)",
+   "feature": "hook_type",
+   "value": "identity",
+   "direction": "beats",
+   "metric": "share_rate",
+   "source": "external",
+   "n": 3,
+   "n_accounts": 3,
+   "n_rest": 92,
+   "effect": {
+    "cell_median_share_rate": 0.0067,
+    "rest_median_share_rate": 0.0017
+   },
+   "P": 0.851,
+   "confidence": "none",
+   "status": "open",
+   "why": "n=3 < 5: not evidence",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 0,
+     "source": "external",
+     "P": null
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 3,
+     "source": "external",
+     "P": 0.851
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "claim": "Secret hooks earn a higher share rate",
+   "feature": "hook_type",
+   "value": "secret",
+   "direction": "beats",
+   "metric": "share_rate",
+   "source": "external",
+   "n": 2,
+   "n_accounts": 2,
+   "n_rest": 93,
+   "effect": {
+    "cell_median_share_rate": 0.0168,
+    "rest_median_share_rate": 0.0016
+   },
+   "P": 1.0,
+   "confidence": "none",
+   "status": "open",
+   "why": "n=2 < 5: not evidence",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 0,
+     "source": "external",
+     "P": null
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 2,
+     "source": "external",
+     "P": 1.0
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "claim": "Contrarian hooks earn a higher share rate despite lower reach (shared to argue, not to reach)",
+   "feature": "hook_type",
+   "value": "contrarian",
+   "direction": "beats",
+   "metric": "share_rate",
+   "source": "external",
+   "n": 3,
+   "n_accounts": 2,
+   "n_rest": 92,
+   "effect": {
+    "cell_median_share_rate": 0.0128,
+    "rest_median_share_rate": 0.0015
+   },
+   "P": 0.997,
+   "confidence": "none",
+   "status": "open",
+   "why": "n=3 < 5: not evidence",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 0,
+     "source": "external",
+     "P": null
+    },
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 3,
+     "source": "external",
+     "P": 0.997
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "claim": "Founder-on-camera posts earn a lower share rate than the rest",
+   "feature": "founder_on_camera",
+   "value": true,
+   "direction": "lags",
+   "metric": "share_rate",
+   "source": "external",
+   "n": 58,
+   "n_accounts": 9,
+   "n_rest": 21,
+   "effect": {
+    "cell_median_share_rate": 0.0033,
+    "rest_median_share_rate": 0.0013
+   },
+   "P": 0.034,
+   "confidence": "medium",
+   "status": "killed",
+   "why": "P(direction)=0.03: data points the other way",
+   "prior": null,
+   "first_seen": "2026-10-07",
+   "status_since": "2026-10-07",
+   "history": [
+    {
+     "date": "2026-10-07",
+     "status": "open",
+     "n": 0,
+     "source": "external",
+     "P": null
+    },
+    {
+     "date": "2026-10-07",
+     "status": "killed",
+     "n": 58,
+     "source": "external",
+     "P": 0.034
+    }
+   ]
+  }
+ ]
+}

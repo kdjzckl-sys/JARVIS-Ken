@@ -1,0 +1,119 @@
+--- a/jarvis-mcp-vercel/index.mjs
++++ b/jarvis-mcp-vercel/index.mjs
+@@ -69,21 +69,32 @@
+   runtimeLine,
+   slimDeployment,
+   redactEnvList,
++  envValue,
++  isPlaceholder,
+ } from "./lib/shape.mjs";
+ 
+ // ── Config ───────────────────────────────────────────────────────────────────
+ 
+-const TOKEN = process.env.VERCEL_TOKEN ?? "";
+-const TEAM_ID = process.env.VERCEL_TEAM_ID ?? "";
+-const TEAM_SLUG = process.env.VERCEL_TEAM_SLUG ?? "";
+-const DEFAULT_PROJECT = process.env.VERCEL_PROJECT_ID ?? "";
++// Every env read goes through envValue(): an unexpanded `${VAR}` placeholder
++// reads as unset. Before this, .mcp.json's "${VERCEL_TEAM_SLUG}" went out as
++// `slug=${VERCEL_TEAM_SLUG}` on every request and 403'd the whole server.
++const ENV_KEYS = ["VERCEL_TOKEN", "VERCEL_TEAM_ID", "VERCEL_TEAM_SLUG", "VERCEL_PROJECT_ID", "VERCEL_ALLOW_WRITE"];
++const TOKEN = envValue(process.env.VERCEL_TOKEN);
++const TEAM_ID = envValue(process.env.VERCEL_TEAM_ID);
++const TEAM_SLUG = envValue(process.env.VERCEL_TEAM_SLUG);
++const DEFAULT_PROJECT = envValue(process.env.VERCEL_PROJECT_ID);
++// Names only, never values: tells you which vars the launcher left unexpanded.
++const UNEXPANDED = ENV_KEYS.filter((k) => isPlaceholder(process.env[k]));
++if (UNEXPANDED.length) {
++  console.error(`[vercel-mcp] treating unexpanded placeholder(s) as unset: ${UNEXPANDED.join(", ")}`);
++}
+ const BASE = "https://api.vercel.com";
+ const TIMEOUT_MS = 20000;
+ 
+ const redact = makeRedactor(TOKEN);
+ 
+-/** Writes only leave dry-run when VERCEL_ALLOW_WRITE is exactly "1". */
+-const writesLive = () => writeGate(process.env.VERCEL_ALLOW_WRITE);
++/** Writes leave dry-run only when VERCEL_ALLOW_WRITE is "1" (surrounding whitespace ignored; placeholders read as unset). */
++const writesLive = () => writeGate(envValue(process.env.VERCEL_ALLOW_WRITE));
+ 
+ if (!TOKEN) {
+   console.error(
+--- a/jarvis-mcp-vercel/selftest.mjs
++++ b/jarvis-mcp-vercel/selftest.mjs
+@@ -13,6 +13,8 @@
+ 
+ import assert from "node:assert/strict";
+ import {
++  envValue,
++  isPlaceholder,
+   writeGate,
+   makeRedactor,
+   seg,
+@@ -45,6 +47,35 @@
+   }
+ });
+ 
++// ── env normalization: an unexpanded placeholder is UNSET ───────────────────
++// Regression: .mcp.json passed "${VERCEL_TEAM_SLUG}" through literally, the
++// server sent it as `slug=`, and every call 403'd (found 2026-10-08).
++
++console.log("\nenv placeholders");
++t("unexpanded placeholders read as unset", () => {
++  for (const v of ["${VERCEL_TEAM_SLUG}", "${VERCEL_TOKEN}", "${VERCEL_ALLOW_WRITE}",
++                   " ${VERCEL_PROJECT_ID} ", "${VAR:-}", "${}", "$VERCEL_TEAM_ID", "%VERCEL_TOKEN%"]) {
++    assert.equal(envValue(v), "", `expected ${JSON.stringify(v)} to read as unset`);
++    assert.equal(isPlaceholder(v), true);
++  }
++});
++t("empty, whitespace and non-strings read as unset", () => {
++  for (const v of ["", "   ", undefined, null, 1, true]) assert.equal(envValue(v), "");
++  for (const v of ["", "   ", undefined, null]) assert.equal(isPlaceholder(v), false);
++});
++t("real values pass through trimmed", () => {
++  assert.equal(envValue("team_fOFI45DjL9IdXKbtyxu3k1cK"), "team_fOFI45DjL9IdXKbtyxu3k1cK");
++  assert.equal(envValue(" altego-pulse "), "altego-pulse");
++  assert.equal(envValue("my-${weird}-slug"), "my-${weird}-slug");
++  assert.equal(isPlaceholder("altego-pulse"), false);
++});
++t("a literal ${VERCEL_ALLOW_WRITE} never enables writes", () => {
++  assert.equal(writeGate(envValue("${VERCEL_ALLOW_WRITE}")), false);
++  assert.equal(writeGate("${VERCEL_ALLOW_WRITE}"), false);
++  assert.equal(writeGate(envValue("%VERCEL_ALLOW_WRITE%")), false);
++  assert.equal(writeGate(envValue(" 1 ")), true); // trimmed "1" is still an explicit opt-in
++});
++
+ // ── redaction: the token must never leave the process ────────────────────────
+ 
+ console.log("\ntoken redaction");
+--- a/jarvis-mcp-vercel/lib/shape.mjs
++++ b/jarvis-mcp-vercel/lib/shape.mjs
+@@ -7,6 +7,28 @@
+  * truncation, id sanitization, timestamp coercion, redaction, the write gate.
+  */
+ 
++/**
++ * Normalize a raw env value. A launcher that does not expand `${VAR}` (or
++ * `%VAR%`) passes the placeholder through literally; that string is truthy, so
++ * read raw it would go out as a team slug, a project id or a bearer token.
++ * Empty, whitespace-only, non-string or unexpanded-placeholder values all read
++ * as UNSET (""). Anything else is returned trimmed.
++ */
++export function envValue(raw) {
++  if (typeof raw !== "string") return "";
++  const v = raw.trim();
++  if (!v) return "";
++  if (/^\$\{[^}]*\}$/.test(v)) return "";   // ${VAR} / ${VAR:-x} unexpanded
++  if (/^\$[A-Za-z_][A-Za-z0-9_]*$/.test(v)) return ""; // $VAR unexpanded
++  if (/^%[A-Za-z_][A-Za-z0-9_]*%$/.test(v)) return "";  // %VAR% unexpanded
++  return v;
++}
++
++/** True when a raw env value was a placeholder that never got expanded. */
++export function isPlaceholder(raw) {
++  return typeof raw === "string" && raw.trim() !== "" && envValue(raw) === "";
++}
++
+ /** Writes are live ONLY on the exact string "1". Everything else fails closed. */
+ export function writeGate(allowWriteValue) {
+   return allowWriteValue === "1";

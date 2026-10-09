@@ -8,6 +8,9 @@ can be cited to the same standard as a number: named file, named licence, link
 that resolves.
 
     python bin/newsletter/images.py      # re-download every image + manifest
+    python bin/newsletter/images.py --only the-10936 --out <dir>   # one slug, merged
+                                         # into that dir's manifest (site-patch uses
+                                         # this so TORQUE never writes the site repo)
 
 Writes <site>/newsletter/img/*.jpg and manifest.json, which build.py reads to
 place each hero and to print the credit inside the figure. Re-running is safe and
@@ -24,7 +27,7 @@ Rules for changing the slate:
   - Real places, not stock gestures. No people at laptops. The photograph is
     evidence of a territory, not decoration.
 """
-import json, pathlib, re, urllib.parse, urllib.request
+import argparse, json, pathlib, re, urllib.parse, urllib.request
 
 API = "https://commons.wikimedia.org/w/api.php"
 OUT = pathlib.Path(r"C:\Users\lionelke\Downloads\Auctus Website New\newsletter\img")
@@ -53,6 +56,8 @@ SLATE = [
      "Storefronts in the historic town of Mullica Hill, New Jersey."),
     ("the-5-percent", "File:Newark October 2016 001.jpg",
      "The Newark skyline, New Jersey's largest business district."),
+    ("the-10936", "File:Levittown houses. LOC gsc.5a25985.jpg",
+     "Houses in Levittown, Long Island, 1958. The mortgage-built suburb."),
 ]
 
 def api(params):
@@ -63,9 +68,21 @@ def api(params):
 def clean(html):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html or "")).strip()
 
+ap = argparse.ArgumentParser()
+ap.add_argument("--out", help="image dir (default: the site repo's newsletter/img)")
+ap.add_argument("--only", help="comma-separated slugs; merged into the existing manifest")
+args = ap.parse_args()
+if args.out:
+    OUT = pathlib.Path(args.out)
+only = set(args.only.split(",")) if args.only else None
 OUT.mkdir(parents=True, exist_ok=True)
 manifest = []
+if only and (OUT / "manifest.json").exists():
+    manifest = [e for e in json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
+                if e["slug"] not in only]
 for slug, title, caption in SLATE:
+    if only and slug not in only:
+        continue
     d = api({"action": "query", "titles": title, "prop": "imageinfo",
              "iiprop": "url|extmetadata|size", "iiurlwidth": 1800})
     page = d["query"]["pages"][0]
@@ -87,4 +104,4 @@ for slug, title, caption in SLATE:
     print(f"  {dest.name:<24} {lic:<16} {dest.stat().st_size//1024:>5} KB  {artist[:44]}")
 
 (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-print(f"\n{len(manifest)}/{len(SLATE)} images -> {OUT}")
+print(f"\n{len(manifest)} images in manifest -> {OUT}")

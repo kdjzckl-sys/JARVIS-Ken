@@ -34,6 +34,8 @@ headline: "What sovereign ratings taught a currency strategist"
 source_urls:
   - https://www.bbvamarketstrategy.com/who-we-are/
   - https://www.bbvamarketstrategy.com/author/alejandro-cuadrado/
+queued_at: "2026-10-07"
+gmail_draft_at: "2026-10-08"
 ---
 # Alejandro Cuadrado
 

@@ -32,6 +32,7 @@ source_urls:
   - https://math.nyu.edu/dynamic/undergrad/ba-cas/alumni/profiles/
 headline: "NYU Courant math, class of 2026, to commodities"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Ashley Ye

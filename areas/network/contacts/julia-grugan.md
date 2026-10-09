@@ -34,6 +34,7 @@ source_urls:
   - https://theorg.com/org/santander-us/org-chart/kenneth-dinovo
 headline: "J.P. Morgan to Santander in your first year"
 queued_at: "2026-09-28"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Julia Grugan

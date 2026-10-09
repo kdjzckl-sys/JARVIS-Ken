@@ -32,6 +32,8 @@ source_urls:
   - https://craig-hallum.com/research/
   - https://api.brokercheck.finra.org/search/individual?query=Matthew%20Raab
 headline: "Associate on the CEO's own coverage"
+queued_at: "2026-10-07"
+gmail_draft_at: "2026-10-08"
 ---
 
 # Matthew Raab
