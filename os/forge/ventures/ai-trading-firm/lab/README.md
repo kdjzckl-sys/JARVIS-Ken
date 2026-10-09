@@ -1,0 +1,78 @@
+# Strategy-book lab
+
+A backtest and paper-trading lab that implements `PREREGISTRATION.md` exactly. Rules,
+parameters and the verdict rubric are fixed there. A change to any of them is a new trial
+and goes in `results/trials.jsonl`. It uses the Python 3.11 standard library only, and
+places no orders, holds no keys and talks to no broker.
+
+## Run (from this folder)
+
+```
+python run.py backtest        # results/summary.json, RESULTS.md, equity_monthly.csv, trials.jsonl
+python run.py today           # current targets -> paper/signals-<signal date>.json + paper/ledger.jsonl
+python run.py mark            # mark the paper book to the latest closes -> ledger
+python run.py verify          # check the ledger hash chain; exit 1 broken, 2 pre-registration changed
+python news/collect.py        # append new headlines to news/headlines.jsonl (always exits 0)
+python -m unittest -v         # tests; offline (cache, or a synthetic fixture if no cache)
+```
+
+`--offline` uses `.cache/` only. `--refresh` re-downloads. Downloads are cached in
+`.cache/` (gitignored) and refreshed when they are more than a day old. `FOMC_MEETINGS_PATH`
+overrides the FOMC calendar path. The calendar file is read and never written.
+
+## Data
+
+| input | source |
+|---|---|
+| SPY EFA EEM IEF TLT GLD DBC UUP | Yahoo chart API `query1.finance.yahoo.com/v8/finance/chart/{SYM}` with `indicators.adjclose` (total return) |
+| DTB3, DGS10, T10Y3M, USEPUINDXD | FRED `fred.stlouisfed.org/graph/fredgraph.csv?id={ID}` |
+| Daily News Sentiment Index | SF Fed `frbsf.org/wp-content/uploads/news_sentiment_data.xlsx`, sheet `Data`, headers `date` / `News Sentiment` |
+| FOMC announcement days | `fomc-engine/engine/data/fomc_meetings.json`, `scheduled: true`, `date >= 1994-02-04` |
+| Headlines (forward only) | `federalreserve.gov/feeds/press_all.xml`, `feeds.finance.yahoo.com/rss/2.0/headline?s=SPY,TLT,GLD` |
+
+## Clock
+
+- The master calendar is SPY sessions.
+- A weight decided at close t earns the return of session t+1. Nothing executes on the bar that made the signal.
+- An observation dated d with a publication lag of k becomes usable at the close of the k-th SPY session strictly after d: k = 1 for FRED and EPU, k = 5 for DNSI.
+- Values are forward-filled from the past only.
+- Realized prices and yields used for P&L are placed on their own session, with no lag.
+- Month-end, week-end and "the session before an FOMC day" come from the published NYSE holiday rules, never from the next row of data.
+- `test_lab.py` truncates every input at random dates and requires every strategy's weights up to that date to stay identical. It also checks that the truncation test catches a deliberately leaky strategy.
+
+Paper fills use **the first NYSE close after the ledger record is written**. A post-close
+`today` run therefore fills one session later than the backtest convention. Compare the
+forward record with the lag+1 robustness column, not the base case.
+
+## Interpretations (ambiguous rules, resolved toward no leakage and higher cost)
+
+The full text is in `run.py` (`INTERPRETATIONS`) and is reprinted in `results/RESULTS.md`.
+
+- **Trading frequency.** A strategy trades only on its rebalance rows and drifts between them. The 2.0x gross cap is enforced at every close, and the cut-back is costed.
+- **Calendar.** NYSE rules plus closures announced in advance. 9/11 and Sandy are excluded because they were not known ahead.
+- **Lags.** Counted in SPY sessions, which is never earlier than business days.
+- **Cash.** DTB3 known at t, divided by 252. It is also the Sharpe hurdle.
+- **S1.** The 12-month return runs month-end to month-end. The asset is eligible if it has a price at the earlier month-end. N counts eligible assets. EWMA vol: alpha 1/61, demeaned, x sqrt(252). From 1994 to 2002 only SPY is eligible, so S1 is a single SPY position capped at 2.0x.
+- **S2.** Enter at the close before a scheduled announcement day, exit at the announcement close. The extra lag does not apply, because the calendar is published in advance.
+- **S3.** The 252-day mean uses native DGS10 observations, compared with the same-dated print. Both carry a 1-session lag.
+- **S4.** Lagged DNSI at t versus 21 sessions earlier. Strict `>`; a tie goes to IEF.
+- **S5.** The 30-day mean uses native calendar-day EPU (full windows only). The 80th percentile is type 7, taken over the last 252 sessions including today.
+- **BOOK.** Sleeve vol is the sample stdev of 252 daily net sleeve returns. A sleeve sitting in cash gets almost all the weight. That is the rule as written, and it is reported.
+- **Post-publication.** Starts at the journal issue date: S1 2012-05, S3 2018-02 (the later source), S4 2022-06, S5 2015-01, BOOK 2022-06 (its last component), S2 2016+.
+- **Verdict "positive at 10 bps".** Full-sample and post-publication Sharpe both > 0.
+- **DSR.** N = 7, using the sample variance of the 7 daily Sharpes.
+- **Lag+1.** Every signal input moves one session later. Execution is unchanged.
+- **Long sample.** Synthetic 10y bond before IEF, with D_mod = (1-(1+y/2)^-20)/y.
+- **Intraday bar.** Yahoo's unfinished current-session bar is dropped before 16:20 ET.
+
+## Known limits
+
+See "What this does NOT model" in `results/RESULTS.md`:
+
+- Taxes, slippage beyond the flat cost, broker cash rates below T-bills, margin calls, borrow recalls.
+- ETF tracking, futures-roll and closure risk.
+- An ETF universe picked with hindsight.
+- Current-vintage data. The DNSI history is re-estimated and its source archive changed in 2021, and EPU counts can be revised. **S4, S5 and BOOK therefore run on revised sentiment data that no lag can fix.**
+
+News sentiment is not backtested at all. `news/collect.py` only starts the point-in-time
+clock. Nothing schedules it yet; it collects only when it is run.

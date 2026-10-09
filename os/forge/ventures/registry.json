@@ -499,8 +499,8 @@
       ],
       "status": {
         "date": "2026-10-09",
-        "fact": "Opened from /scout. 7-trial strategy book pre-registered before any backtest ran; backtest + hash-chained paper ledger lab built in lab/. Zero live capital, zero outside capital, zero forward record",
-        "source": "os/forge/ventures/ai-trading-firm/lab/PREREGISTRATION.md; os/forge/ventures/ai-trading-firm/research/2026-10-09-algo-research-dossier.md"
+        "fact": "Backtest scored against the pre-registration: 1 GO-PAPER (S1-LF trend long/flat, DSR 0.962, post-pub Sharpe 0.52 vs SPY 0.80 same window), 5 WATCH, 1 DEAD (pre-FOMC drift, -0.20 since 2016). No trial beat SPY's post-publication Sharpe. Forward paper ledger started 2026-10-09 (genesis = prereg sha256 853cb70c...). Zero live capital, zero outside capital",
+        "source": "os/forge/ventures/ai-trading-firm/lab/results/RESULTS.md; lab/paper/ledger.jsonl; lab/PREREGISTRATION.md"
       },
       "kill_check": null,
       "council": null

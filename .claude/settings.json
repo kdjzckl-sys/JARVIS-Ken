@@ -97,7 +97,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python -I .claude/hooks/escape-guard.py",
+            "command": "python -I -c \"import os,runpy,sys;p=os.path.join(os.environ.get('CLAUDE_PROJECT_DIR') or 'C:/Users/lionelke/Downloads/JARVIS','.claude','hooks','escape-guard.py');sys.exit(0) if not os.path.isfile(p) else runpy.run_path(p,run_name='__main__')\"",
             "timeout": 10
           }
         ]

@@ -38,8 +38,12 @@ that clock starts now.
 
 ## Next
 
-1. Run `python run.py today` + `mark` daily after the close. A Class C scheduled task is
-   proposed, not installed (installing one needs Kenneth).
+1. Run `python run.py today` + `mark` daily after the close. The Class C scheduled task is
+   proposed in `os/forge/proposals/2026-10-09-trading-lab-daily-task.md`, not installed
+   (installing one needs Kenneth).
+1a. Backtest result (2026-10-09): only S1-LF is GO-PAPER, and nothing beat SPY's Sharpe after
+   publication. See `lab/results/RESULTS.md`. The v2 candidates are the BOOK sizing fix and a
+   1.0x-gross S1-LF. Each one is a new pre-registration and a new trial.
 2. Month 1 (2026-11-09): first one-page report off the ledger.
 3. Month 6 (2027-04-09): gate review against PREREGISTRATION.md.
 4. Optional: `/greenlight ai-trading-firm` for the Pitch Council's read.

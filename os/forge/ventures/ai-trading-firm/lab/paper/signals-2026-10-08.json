@@ -1,0 +1,335 @@
+{
+ "backtest_convention": "weights earn the return of the next session after signal_date",
+ "code_sha256": "fc9d195d0c97cc286ea80b19672471bd324bfdb4d37d4ac3dd7fedbdec77485d",
+ "expected_fill_date": "2026-10-09",
+ "fill_rule": "first NYSE close after generated_at_utc",
+ "generated_at_utc": "2026-10-09T19:18:27Z",
+ "inputs": {
+  "DBC": {
+   "fetch": "cache",
+   "fetched_at_utc": "2026-10-09T19:17:18Z",
+   "lag_sessions": 0,
+   "latest_obs": "2026-10-08",
+   "usable_at_signal_close": "2026-10-08"
+  },
+  "DGS10": {
+   "fetch": "cache",
+   "fetched_at_utc": "2026-10-09T19:17:18Z",
+   "lag_sessions": 1,
+   "latest_obs": "2026-10-07",
+   "usable_at_signal_close": "2026-10-07"
+  },
+  "DNSI": {
+   "fetch": "cache",
+   "fetched_at_utc": "2026-10-09T19:17:19Z",
+   "lag_sessions": 5,
+   "latest_obs": "2026-10-04",
+   "usable_at_signal_close": "2026-10-01"
+  },
+  "DTB3": {
+   "fetch": "cache",
+   "fetched_at_utc": "2026-10-09T19:17:18Z",
+   "lag_sessions": 1,
+   "latest_obs": "2026-10-07",
+   "usable_at_signal_close": "2026-10-07"
+  },
+  "EEM": {
+   "fetch": "cache",
+   "fetched_at_utc": "2026-10-09T19:17:18Z",
+   "lag_sessions": 0,
+   "latest_obs": "2026-10-08",
+   "usable_at_signal_close": "2026-10-08"
+  },
+  "EFA": {
+   "fetch": "cache",
+   "fetched_at_utc": "2026-10-09T19:17:18Z",
+   "lag_sessions": 0,
+   "latest_obs": "2026-10-08",
+   "usable_at_signal_close": "2026-10-08"
+  },
+  "GLD": {
+   "fetch": "cache",
+   "fetched_at_utc": "2026-10-09T19:17:18Z",
+   "lag_sessions": 0,
+   "latest_obs": "2026-10-08",
+   "usable_at_signal_close": "2026-10-08"
+  },
+  "IEF": {
+   "fetch": "cache",
+   "fetched_at_utc": "2026-10-09T19:17:18Z",
+   "lag_sessions": 0,
+   "latest_obs": "2026-10-08",
+   "usable_at_signal_close": "2026-10-08"
+  },
+  "SPY": {
+   "fetch": "cache",
+   "fetched_at_utc": "2026-10-09T19:17:18Z",
+   "lag_sessions": 0,
+   "latest_obs": "2026-10-08",
+   "usable_at_signal_close": "2026-10-08"
+  },
+  "T10Y3M": {
+   "fetch": "cache",
+   "fetched_at_utc": "2026-10-09T19:17:18Z",
+   "lag_sessions": 1,
+   "latest_obs": "2026-10-08",
+   "usable_at_signal_close": "2026-10-07"
+  },
+  "TLT": {
+   "fetch": "cache",
+   "fetched_at_utc": "2026-10-09T19:17:18Z",
+   "lag_sessions": 0,
+   "latest_obs": "2026-10-08",
+   "usable_at_signal_close": "2026-10-08"
+  },
+  "USEPUINDXD": {
+   "fetch": "cache",
+   "fetched_at_utc": "2026-10-09T19:17:18Z",
+   "lag_sessions": 1,
+   "latest_obs": "2026-10-08",
+   "usable_at_signal_close": "2026-10-07"
+  },
+  "UUP": {
+   "fetch": "cache",
+   "fetched_at_utc": "2026-10-09T19:17:18Z",
+   "lag_sessions": 0,
+   "latest_obs": "2026-10-08",
+   "usable_at_signal_close": "2026-10-08"
+  }
+ },
+ "prereg_sha256": "853cb70c026e0c5b3ac40ecb5f7aedf1e3410cd1da70d9c7252be7585ac24c87",
+ "signal_date": "2026-10-08",
+ "strategies": {
+  "BOOK": {
+   "backtest_verdict": "WATCH",
+   "gross_cap": 1.0,
+   "held_backtest_after_close": {
+    "DBC": 0.022405,
+    "EEM": 0.017496,
+    "EFA": 0.031153,
+    "GLD": 0.017741,
+    "IEF": 0.078514,
+    "SPY": 0.327536,
+    "UUP": 0.090537
+   },
+   "in_paper_book": false,
+   "inputs_asof": {
+    "sleeve_vol": {
+     "S1-LF": 0.153741,
+     "S3": 0.032043,
+     "S4": 0.098699,
+     "S5": 0.085837
+    },
+    "sleeve_vol_window_end": "2026-09-30",
+    "sleeve_weight": {
+     "S1-LF": 0.109329,
+     "S3": 0.524554,
+     "S4": 0.170299,
+     "S5": 0.195818
+    }
+   },
+   "last_rebalance": "2026-10-02",
+   "rebalance_on_signal_date": false,
+   "target": {
+    "DBC": 0.022199,
+    "EEM": 0.017949,
+    "EFA": 0.031601,
+    "GLD": 0.017849,
+    "IEF": 0.078327,
+    "SPY": 0.326405,
+    "UUP": 0.090445
+   }
+  },
+  "S1-LF": {
+   "backtest_verdict": "GO-PAPER",
+   "gross_cap": 2.0,
+   "held_backtest_after_close": {
+    "DBC": 0.205176,
+    "EEM": 0.161235,
+    "EFA": 0.283552,
+    "GLD": 0.161069,
+    "SPY": 0.35569,
+    "UUP": 0.826942
+   },
+   "in_paper_book": true,
+   "inputs_asof": {
+    "12m_window_start": "2025-09-30",
+    "DTB3_through": "2026-09-29",
+    "N_eligible": 8,
+    "ewma_vol": {
+     "DBC": 0.212,
+     "EEM": 0.2622,
+     "EFA": 0.1489,
+     "GLD": 0.2637,
+     "IEF": 0.0534,
+     "SPY": 0.1219,
+     "TLT": 0.1003,
+     "UUP": 0.052
+    },
+    "excess_12m": {
+     "DBC": 0.4454,
+     "EEM": 0.2378,
+     "EFA": 0.1134,
+     "GLD": 0.034,
+     "IEF": -0.0749,
+     "SPY": 0.1197,
+     "TLT": -0.1272,
+     "UUP": 0.0441
+    },
+    "prices_through": "2026-09-30",
+    "rebalance_row_date": "2026-09-30"
+   },
+   "last_rebalance": "2026-09-30",
+   "rebalance_on_signal_date": false,
+   "target": {
+    "DBC": 0.20305,
+    "EEM": 0.164173,
+    "EFA": 0.289047,
+    "GLD": 0.163261,
+    "SPY": 0.353196,
+    "UUP": 0.827273
+   }
+  },
+  "S1-LS": {
+   "backtest_verdict": "WATCH",
+   "gross_cap": 2.0,
+   "held_backtest_after_close": {
+    "DBC": 0.127213,
+    "EEM": 0.099969,
+    "EFA": 0.175808,
+    "GLD": 0.099866,
+    "IEF": -0.49833,
+    "SPY": 0.220535,
+    "TLT": -0.265557,
+    "UUP": 0.512721
+   },
+   "in_paper_book": false,
+   "inputs_asof": {
+    "12m_window_start": "2025-09-30",
+    "DTB3_through": "2026-09-29",
+    "N_eligible": 8,
+    "ewma_vol": {
+     "DBC": 0.212,
+     "EEM": 0.2622,
+     "EFA": 0.1489,
+     "GLD": 0.2637,
+     "IEF": 0.0534,
+     "SPY": 0.1219,
+     "TLT": 0.1003,
+     "UUP": 0.052
+    },
+    "excess_12m": {
+     "DBC": 0.4454,
+     "EEM": 0.2378,
+     "EFA": 0.1134,
+     "GLD": 0.034,
+     "IEF": -0.0749,
+     "SPY": 0.1197,
+     "TLT": -0.1272,
+     "UUP": 0.0441
+    },
+    "prices_through": "2026-09-30",
+    "rebalance_row_date": "2026-09-30"
+   },
+   "last_rebalance": "2026-09-30",
+   "rebalance_on_signal_date": false,
+   "target": {
+    "DBC": 0.125523,
+    "EEM": 0.10149,
+    "EFA": 0.178686,
+    "GLD": 0.100927,
+    "IEF": -0.498184,
+    "SPY": 0.218343,
+    "TLT": -0.265435,
+    "UUP": 0.511412
+   }
+  },
+  "S2": {
+   "backtest_verdict": "DEAD",
+   "gross_cap": 1.0,
+   "held_backtest_after_close": {},
+   "in_paper_book": false,
+   "inputs_asof": {
+    "fomc_calendar": "fomc_meetings.json (scheduled: true, >= 1994-02-04)",
+    "next_scheduled_fomc": "2026-10-28",
+    "next_session": "2026-10-09"
+   },
+   "last_rebalance": "2026-10-08",
+   "rebalance_on_signal_date": true,
+   "target": {}
+  },
+  "S3": {
+   "backtest_verdict": "WATCH",
+   "gross_cap": 1.0,
+   "held_backtest_after_close": {},
+   "in_paper_book": false,
+   "inputs_asof": {
+    "DGS10": {
+     "obs_date": "2026-10-07",
+     "value": 5.28
+    },
+    "DGS10_mean252_native": {
+     "obs_date": "2026-10-07",
+     "value": 4.3936904761904545
+    },
+    "T10Y3M": {
+     "obs_date": "2026-10-07",
+     "value": 1.06
+    }
+   },
+   "last_rebalance": "2026-09-30",
+   "rebalance_on_signal_date": false,
+   "target": {}
+  },
+  "S4": {
+   "backtest_verdict": "WATCH",
+   "gross_cap": 1.0,
+   "held_backtest_after_close": {
+    "SPY": 1.0
+   },
+   "in_paper_book": false,
+   "inputs_asof": {
+    "DNSI_21_sessions_earlier": {
+     "obs_date": "2026-09-01",
+     "value": -0.00036370224552229047
+    },
+    "DNSI_now": {
+     "obs_date": "2026-10-01",
+     "value": 0.026298709213733673
+    }
+   },
+   "last_rebalance": "2026-10-02",
+   "rebalance_on_signal_date": false,
+   "target": {
+    "SPY": 1.0
+   }
+  },
+  "S5": {
+   "backtest_verdict": "WATCH",
+   "gross_cap": 1.0,
+   "held_backtest_after_close": {
+    "IEF": 0.397675,
+    "SPY": 0.602325
+   },
+   "in_paper_book": false,
+   "inputs_asof": {
+    "EPU_mean30_at_last_rebalance": {
+     "obs_date": "2026-09-29",
+     "value": 287.6083333333338
+    },
+    "EPU_mean30_now": {
+     "obs_date": "2026-10-07",
+     "value": 272.7803333333338
+    },
+    "last_rebalance": "2026-09-30",
+    "p80_trailing252_at_last_rebalance": 371.7558666666675
+   },
+   "last_rebalance": "2026-09-30",
+   "rebalance_on_signal_date": false,
+   "target": {
+    "IEF": 0.4,
+    "SPY": 0.6
+   }
+  }
+ }
+}
