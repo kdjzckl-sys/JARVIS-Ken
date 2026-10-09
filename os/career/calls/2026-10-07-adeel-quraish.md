@@ -100,9 +100,37 @@ people care about: a backtest that does not cheat. That is your one real credent
 **Rule:** you will not get through 18 questions. Mark 8 before the call. If he is talking, he is winning
 you the call.
 
+## 3a-v2. Specific set (2026-10-09, 15:05; use this one, §3a below is the first draft)
+
+**His work** (open with W0, then pick 2)
+- W0. Is your seat closer to pricing and hedging the options written on QIS indices, or to designing
+  the index rules alongside structuring and the strats?
+- W1. When you price an option on a QIS index, do you model the index level directly, or simulate the
+  components and run the index rules inside the Monte Carlo? Where does that choice actually move the price?
+- W2. On a vol-target index the exposure only gets cut at the next rebalance, so there's a lag after a
+  vol spike. When you've sold options on those indices, is that gap the risk you hedge hardest?
+- W3. Rebalances follow a published schedule, so everyone can see the flow coming. How does the desk
+  handle execution around rebalance days?
+- W4. From what I've read, structured-product flow leaves dealers holding correlation risk, and some of
+  it gets recycled to hedge funds through dispersion. Is that part of your book? How much of the job is
+  getting rid of risk versus pricing it?
+- W5. I read that hedge funds have become a big source of QIS demand. Has that changed which strategies
+  you build or what the book looks like?
+
+**Morgan Stanley**
+- M1 (culture). On a QIS trade at MS, how do traders, strats and structurers split the work? Who owns
+  the index rules, who owns the risk, and how much does a first-year actually get to touch?
+- M2 (recruiting). I'm registered for Early Insights on November 2nd and 5th. How do S&T summer
+  analysts end up on a desk like QIS: placed from day one, or rotations? What would you want to see from
+  a sophomore that puts him in that conversation for 2028?
+
+**Outside work**
+- O1. When you own a risk book, how do you actually switch off? What do you do that has nothing to do
+  with markets?
+
 ## 3a. The six questions to use (Kenneth's set, 2026-10-09)
 
-Use these on the call. §4 is the backup bank.
+First draft, superseded by 3a-v2 above. §4 is the backup bank.
 
 **His work**
 1. From what I've read, QIS exotics takes a rules-based strategy, packages it as an index, then

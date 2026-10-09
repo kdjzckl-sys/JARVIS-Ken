@@ -14,7 +14,10 @@
 //            chevron = collapse to the title bar, x = delete note (its file moves to trash\)
 //   tasks  : click the box to tick, double-click the text to edit, drag to reorder, hover x to delete
 //   input  : Enter adds, pasting several lines adds one task per line, Esc clears
-//   keys   : Ctrl+Z restores the last deleted task, Ctrl+N opens a new note
+//   keys   : Up/Down scroll one task, PgUp/PgDn a page, Home/End to the top/bottom (Ctrl+Home/End while the
+//            add box has text, since plain Home/End move its caret). While a task or the title is being edited,
+//            every arrow moves the caret and nothing scrolls.
+//            Ctrl+Z restores the last deleted task, Ctrl+N opens a new note
 //   right-click anywhere for color, hide/clear completed, start with Windows, exit
 using System;
 using System.Collections.Generic;
@@ -916,7 +919,20 @@ namespace StickyTodo
                 Changed();
                 return true;
             }
+            if (IsScrollKey(keyData) && list.ScrollKey(keyData & Keys.KeyCode)) return true;
             return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        // Keys that scroll the list. The add box is one line, so Up/Down/PgUp/PgDn have no caret job there and
+        // scroll instead. Home/End stay with its caret once something is typed; Ctrl+Home/End always scroll.
+        // The task editor and the title box keep every key: no scrolling while editing text in place.
+        bool IsScrollKey(Keys keyData)
+        {
+            if (Model.Min || titleEdit != null || list.Editing) return false;
+            Keys k = keyData & Keys.KeyCode, mods = keyData & Keys.Modifiers;
+            if (mods == Keys.None && (k == Keys.Up || k == Keys.Down || k == Keys.PageUp || k == Keys.PageDown)) return true;
+            if (k != Keys.Home && k != Keys.End) return false;
+            return mods == Keys.Control || (mods == Keys.None && input.TextLength == 0);
         }
 
         // ---- context menu ---------------------------------------------------------------------------
@@ -1031,6 +1047,43 @@ namespace StickyTodo
         void Clamp() { scroll = Math.Max(0, Math.Min(scroll, contentH - Height)); }
 
         public void ScrollToEnd() { scroll = contentH; Clamp(); Invalidate(); }
+
+        // Scroll to y (clamped). The row under a resting mouse changes, so hover and its delete x follow it.
+        void ScrollTo(int y)
+        {
+            int old = scroll;
+            scroll = y;
+            Clamp();
+            if (scroll == old) return;
+            var pt = PointToClient(MousePosition);
+            hover = ClientRectangle.Contains(pt) ? RowAt(pt.Y) : -1;
+            hoverX = hover >= 0 && OnDelete(pt.X);
+            Invalidate();
+        }
+
+        // Keyboard scrolling. Up/Down move one task, whatever its wrapped height, so a long task is one press,
+        // not three. A task taller than the view moves a page at a time instead of jumping past its middle.
+        public bool ScrollKey(Keys k)
+        {
+            if (editor != null || dragging || rows.Count == 0) return false;
+            int page = Math.Max(lineH, Height - lineH - 2 * vpad); // a page keeps one row of overlap
+            switch (k)
+            {
+                case Keys.Down:
+                    foreach (var r in rows) if (r.Top > scroll) { ScrollTo(Math.Min(r.Top, scroll + page)); return true; }
+                    ScrollTo(contentH);
+                    return true;
+                case Keys.Up:
+                    for (int i = rows.Count - 1; i >= 0; i--) if (rows[i].Top < scroll) { ScrollTo(Math.Max(rows[i].Top, scroll - page)); return true; }
+                    ScrollTo(0);
+                    return true;
+                case Keys.PageDown: ScrollTo(scroll + page); return true;
+                case Keys.PageUp: ScrollTo(scroll - page); return true;
+                case Keys.Home: ScrollTo(0); return true;
+                case Keys.End: ScrollTo(contentH); return true;
+            }
+            return false;
+        }
 
         protected override void OnSizeChanged(EventArgs e)
         {
@@ -1185,9 +1238,7 @@ namespace StickyTodo
         protected override void OnMouseWheel(MouseEventArgs e)
         {
             base.OnMouseWheel(e);
-            scroll -= (int)(e.Delta / 120f * lineH * 2);
-            Clamp();
-            Invalidate();
+            ScrollTo(scroll - (int)(e.Delta / 120f * lineH * 2));
         }
 
         void Reorder(int from, int slot)
