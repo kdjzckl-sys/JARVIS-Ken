@@ -42,8 +42,11 @@
 - [x] Watchdog autostash fix (ultron SHIP, audited sha256 `40ada8f1...`, live file verified).
 - [x] Step 3: `.gitignore` covers `JARVIS/wiki/raw/agents/bmw/_pm/*.json`.
 - [x] Step 5: backup-freshness alarm in `bin/loops/loop-health.ps1`. Patch: `os/forge/proposals/2026-10-09-backup-freshness-alarm/`. First run: "545 commit(s) exist only on this box; the oldest is 416.1h old."
-- [~] Step 2: the rewrite of the unpushed range runs in a shared bare scratch clone (in progress at the
-      time of writing; check that `filter.log` in the session scratchpad ends with "rewritten"). The live swap is
+- [ ] Step 2: NOT DONE. The first rewrite (`git filter-branch`, about 25 min for 545 commits) was
+      stopped by Claude Code under system memory pressure at roughly 140/545 on 2026-10-09. Nothing
+      was rewritten: the scratch clone's main and the live repo are both unchanged. Redo it, when
+      Kenneth asks, with a `git fast-export --no-data | (drop the _pm/*.json lines) | git fast-import`
+      pipeline (the filter-repo method): minutes, and far less memory. Free disk and RAM first. The live swap is
       `os/forge/proposals/2026-10-09-offbox-backup-repair-swap.sh`, which compares-and-swaps, keeps
       `refs/forge-backup/pre-rewrite-main`, and resets only the index. **The safety classifier blocked
       ANVIL from running it ([Git Destructive]), so Kenneth runs it.** Once main is swapped, the patched
