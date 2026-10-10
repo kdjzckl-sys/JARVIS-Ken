@@ -1,13 +1,15 @@
-Miss your processor's batch-settlement window, and the batch can quietly reprice to a worse rate, automatically, often with no error message and no flag at the terminal.
+Your 90-day window to file a construction lien in New Jersey does not run from your final invoice, and going back on site for a punch-list fix does not restart it.
 
-That window runs 24 to 48 hours past authorization, per Intuit's "Credit Card Processing 101" guide, or a flat 24 hours, per Durango Merchant Services' pricing guide. Miss it, and the batch downgrades to a tier usually labeled "Non-Qual," "Standard," or "EIRF," priced at 3.15% plus 10 cents a transaction on Visa consumer credit, per CardFellow's rate breakdown, instead of your contracted rate.
+N.J.S.A. 2A:44A-6(a)(2) gives a commercial claimant 90 days to lodge the lien claim, counted from the date the last work, services, material or equipment was provided for which payment is claimed. On a residential contract it is 120 days, with a pre-lien notice and an arbitration step in front of it.
 
-The statement never isolates which batch missed. It reports one blended number for the month, so a late batch and an on-time batch look identical until that Non-Qual line shows up weeks later.
+Subsection (d) is the part that costs people the lien. Warranty or other service calls, and any work provided after the contract is completed or terminated, cannot be used to set that last day. So the crew that went back in September to swap a damaged lockset did not buy three more months. The clock still runs from June.
 
-That's a status-quo trap, not a vigilance problem: the cost is folded into a number nobody has a reason to re-open, so the batch-close time never gets re-checked against the window, even after something upstream shifts it, like a new POS vendor or a shift change.
+Nobody on the team misread the statute, and the 90-day rule never got any less clear. The gap is that the AR aging screen tracks invoice date and days outstanding. Last-furnishing date is a different date, it is the one that governs the lien right, and it is not on that screen. The date was never missing either. It sat on the last delivery ticket in the job folder the whole time.
 
-This is exactly what we build agents for: watch the batch-settlement clock against the processor's real window, and flag a miss before the batch closes, not weeks later on a blended statement line.
+So it reads as a collections problem when it is a date-selection problem.
 
-Illustrative: say a location moved to a processor with a later cutoff on purpose. Its later settlement would look identical to a miss on paper. The flag has to tell the two apart, or it's just noise on a number nobody was reading anyway.
+This is the kind of check we build agents to run: pull the last-furnishing date off the field log and the final delivery ticket, ignore warranty and service calls the way the statute does, and flag day 60 on anything still unpaid, while there is still time to file.
 
-If your statement has a "Non-Qual" or "EIRF" line you've never traced back to a specific batch, reply CUTOFF and I'll walk through how to trace it.
+Illustrative: say four closeouts in one quarter sit unpaid, all with the same general contractor. The flag has to stay silent on one of them, the school addition, because no lien attaches to public works contracted for and awarded by a public entity under N.J.S.A. 2A:44A-5(b). That job's remedy is the municipal mechanic's lien law, N.J.S. 2A:44-125 et seq., a lien on the money the agency still owes rather than on the building. Silence there is the agent following the statute, not missing a job.
+
+If you have a job where the last invoice went out months after the last delivery ticket, reply "last furnishing" and I will walk you through which date actually starts your clock.

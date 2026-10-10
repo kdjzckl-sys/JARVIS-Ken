@@ -320,3 +320,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-09 12:59] pagani ran — os\forge\probes\pagani-lane-probe.md (turns=3, cost=$0.3336)
 [2026-10-09 17:40] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-09-markets-postclose.md (turns=23, cost=$1.4586)
 [2026-10-10 13:05] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.8304)
+[2026-10-10 13:11] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-09-markets-postclose.md (turns=17, cost=$1.2478)
