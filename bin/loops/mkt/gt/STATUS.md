@@ -5,11 +5,11 @@ reflect-gt.ps1 emits nothing below 2 winners AND 2 duds per store. A null outcom
 
 ## auctus -> aston
 
-- input `os/auctus/inbound/assets.jsonl`: 13
+- input `os/auctus/inbound/assets.jsonl`: 12
 - input `os/auctus/inbound/inbound.jsonl`: MISSING
 - input `areas/content/auctus/performance.jsonl`: 17
 - capture: DARK - inbound.jsonl does not exist; every zero is UNMEASURED, so no asset can be a dud
-- rows: 24
+- rows: 23
 - measured: 0
 - winners: 0
 - duds: 0
