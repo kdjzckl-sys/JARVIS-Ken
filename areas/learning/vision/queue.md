@@ -120,7 +120,7 @@
 # Capacitor/WebView bridge security — which native plugins web content can call, allowNavigation and remote-content risk, deep-link/custom-scheme hijacking, and what the shipped bundle leaks to a device owner (Alt. Ego mobile)  [done 2026-10-06]
 # Securing Python/Streamlit client deliverables — unauthenticated-by-default hosting, st.secrets and session-state leakage between users, unsafe deserialization (pickle/joblib), and a minimum hardening checklist for Auctus handoffs  [done 2026-10-08]
 # Postgres backup, point-in-time recovery, and restore drills — RPO/RTO as numbers, Neon branching/PITR vs pg_dump, and why an untested restore is not a backup (ties to the repo-restore wipe)  [done 2026-10-09]
-Property-based testing and fuzzing for validators and parsers — fast-check / Hypothesis, stating invariants instead of examples, shrinking, and where it finds the bugs example-based regression tests structurally miss
+# Property-based testing and fuzzing for validators and parsers — fast-check / Hypothesis, stating invariants instead of examples, shrinking, and where it finds the bugs example-based regression tests structurally miss  [done 2026-10-10]
 
 ## Auto-refilled 2026-10-09
 

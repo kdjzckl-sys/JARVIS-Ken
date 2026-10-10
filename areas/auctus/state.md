@@ -70,3 +70,9 @@ _inbox-processor update 2026-10-02_
 
 ## Open threads (added)
 - **Contract duration options** — voice note 2026-10-01: "You can do quarterly yearly contracts." Consider offering quarterly and annual retainer structures as alternatives to month-to-month. Pricing/packaging call to make at next Auctus positioning review.
+
+---
+_inbox-processor update 2026-10-10_
+
+## Open threads (added)
+- **Autoresearch overwrites rotating-lane bmw slugs** — `_autoresearch.ps1` retries fold the newest bmw brief into the OLD slug and delete it; on 2026-10-09 hedgefund-st got overwritten by IB/PE. Fix: skip rotating-lane agents in autoresearch or pass lane/slug in the improvement hint. `hedgefund-st` missed its 10-09 sweep and needs its own run. (bmw diagnostic 2026-10-09)
