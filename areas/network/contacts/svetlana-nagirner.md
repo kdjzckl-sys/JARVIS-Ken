@@ -30,7 +30,7 @@ channel_source: "https://www.bbvacib.com/insights/news/bbva-cib-expands-structur
 channel_verified: "unverified"
 channel_checked: "2026-10-06"
 blocked_by: ""
-headline: "Building a new US structured credit team at BBVA"
+headline: "Seton Hall sophomore - Structured Solutions in New York"
 source_urls:
   - https://www.bbvacib.com/insights/news/bbva-cib-expands-structured-solutions-business-with-key-hire-in-new-york/
   - https://www.bbvacib.com/insights/news/bbva-cib-expands-hedge-fund-business-with-key-hire-in-new-york/
@@ -55,7 +55,7 @@ An MD building a US markets team from zero is the person who decides what junior
 
 ## What may NOT go in a message
 
-- No call, no minutes, no days.
+- (Lifted 2026-10-10: Kenneth asked for every BBVA email to end with a call ask, MDs included.)
 - Use the 2024 title or the 2025 restatement, not a blend.
 - Her current seat is two press releases old (latest 2025-10-06); re-check before sending.
 
@@ -63,7 +63,7 @@ An MD building a US markets team from zero is the person who decides what junior
 
 **PATTERN, HELD.** See `email_pattern_basis`. Not sendable until a first-party address appears.
 
-## Draft - first touch email, 2026-10-06 (send 2026-11-03)
+## Draft (retired 2026-10-10, superseded) - first touch email, 2026-10-06 (send 2026-11-03)
 
 **Subject:** Building a new US structured credit team at BBVA
 
@@ -82,6 +82,33 @@ Best regards,
 Kenneth Lionel
 ```
 
+## Draft - first touch email, 2026-10-10 (send 2026-11-03)
+
+**Subject:** Seton Hall sophomore - Structured Solutions in New York
+
+**Format:** Kenneth's 2026-10-10 BBVA order: about them, then a BBVA fact specific to their group, then a short intro, then when to take a call. 77 words. Signature block empty.
+
+**HELD:** address is a pattern, not observed. Do not send until a first-party address is found or Kenneth accepts the guess explicitly.
+
+**Group fact sources (read 2026-10-10, first-party):**
+- https://www.bbvacib.com/insights/news/bbva-cib-expands-structured-solutions-business-with-key-hire-in-new-york/ (2024-11-08)
+- https://www.bbvacib.com/insights/news/bbva-cib-expands-hedge-fund-business-with-key-hire-in-new-york/ (2025-10-06: Vaughn Campos 'complements the hiring of Svetlana Nagirner')
+
+```
+Hi Svetlana,
+
+BBVA brought you over from Barclays, where you headed Credit and Structured Financing Solutions for North America, to lead a newly established institutional sales team in New York.
+
+In October 2025 the bank hired a US hedge fund coverage head and framed it as complementing your Structured Solutions team.
+
+I'm a sophomore in Mathematical Finance at Seton Hall and plan to recruit for markets.
+
+Would you have 15 minutes Thursday 11/12 or Monday 11/16, after 4pm ET?
+
+Best regards,
+Kenneth Lionel
+```
+
 ## Follow-up trigger
 
 No follow-up that adds an ask. If no reply 10 business days after the actual send, one two-line note offering a narrower version of the same question, then park. MDs are a Hall Street Fund institutional ask (pirate's lane), not a second extro touch.
@@ -89,6 +116,7 @@ No follow-up that adds an ask. If no reply 10 business days after the actual sen
 ## Touchpoints
 
 - 2026-10-06: Sourced from two BBVA CIB press releases. Address not found; pattern held. Nothing sent.
+- 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-11-03. Nothing sent.
 
 ## Notes
 

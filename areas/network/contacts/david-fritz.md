@@ -30,7 +30,7 @@ channel_source: "https://www.bbvamarketstrategy.com/who-we-are/"
 channel_verified: "verified"
 channel_checked: "2026-10-06"
 blocked_by: ""
-headline: "IMF, World Bank, Exante, then a BBVA FX seat"
+headline: "Seton Hall sophomore - your October 2 payrolls note"
 source_urls:
   - https://www.bbvamarketstrategy.com/who-we-are/
   - https://www.bbvamarketstrategy.com/author/david-fritz/
@@ -65,7 +65,7 @@ The most US-facing strategist on the bench outside Cuadrado, and a founder-adjac
 
 **Verified.** `david.fritz@bbva.com`, printed on BBVA's team page.
 
-## Draft - first touch email, 2026-10-06 (send 2026-10-13)
+## Draft (retired 2026-10-10, superseded) - first touch email, 2026-10-06 (send 2026-10-13)
 
 **Subject:** IMF, World Bank, Exante, then a BBVA FX seat
 
@@ -82,6 +82,31 @@ Best regards,
 Kenneth Lionel
 ```
 
+## Draft - first touch email, 2026-10-10 (send 2026-10-13)
+
+**Subject:** Seton Hall sophomore - your October 2 payrolls note
+
+**Format:** Kenneth's 2026-10-10 BBVA order: about them, then a BBVA fact specific to their group, then a short intro, then when to take a call. 82 words. Signature block empty.
+
+**Group fact sources (read 2026-10-10, first-party):**
+- https://www.bbvamarketstrategy.com/author/david-fritz/ (bio; 'NFP Reaction: Weak jobs report puts focus on December FOMC over October' 2026-10-02)
+- https://www.bbva.com/en/economy-and-finance/bbva-cib-closes-the-first-half-of-2026-with-record-revenues-of-e4-251-billion/ (2026-07-30: FX positive on client demand for hedging despite limited volatility)
+
+```
+Hey David,
+
+You read currencies at Nomura, the World Bank, the IMF and Exante Data before Macro and FX Strategy at BBVA, and your October 2 note moved the FOMC focus to December after weak payrolls.
+
+BBVA's FX business held up in the first half on client hedging demand despite low volatility.
+
+I'm a Math Finance sophomore at Seton Hall, building a model of how the Fed reacts to prints like that.
+
+Could we do 15 minutes Thursday 10/22 or Friday 10/23, 9-11am ET?
+
+Best regards,
+Kenneth Lionel
+```
+
 ## Follow-up trigger
 
 If no reply 7 business days after the actual send, one in-thread follow-up (two lines, new question, no re-ask of the call). If still nothing 10 business days after that, park; re-entry trigger is a new note under their own byline, not a calendar date.
@@ -89,6 +114,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 ## Touchpoints
 
 - 2026-10-06: Sourced from the team page and author page; email verified first-party. Nothing sent.
+- 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-13. Nothing sent. The 2026-10-08 Gmail draft holds the OLD copy: replace it before sending.
 
 ## Notes
 

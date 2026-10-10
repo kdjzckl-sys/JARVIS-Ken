@@ -30,7 +30,7 @@ channel_source: "https://www.bbvamarketstrategy.com/who-we-are/"
 channel_verified: "verified"
 channel_checked: "2026-10-06"
 blocked_by: ""
-headline: "Deloitte hedging advisory to G10 FX strategy"
+headline: "Seton Hall sophomore - G10 FX from the treasury side"
 source_urls:
   - https://www.bbvamarketstrategy.com/who-we-are/
   - https://www.bbvamarketstrategy.com/author/fernando-paez-gonzalez/
@@ -65,7 +65,7 @@ Senior analyst, so still close enough to junior to answer, and his route from a 
 
 **Verified.** `fernando.paez@bbva.com`, printed on BBVA's team page. Note that it drops the second surname (`Gonzalez`).
 
-## Draft - first touch email, 2026-10-06 (send 2026-10-20)
+## Draft (retired 2026-10-10, superseded) - first touch email, 2026-10-06 (send 2026-10-20)
 
 **Subject:** Deloitte hedging advisory to G10 FX strategy
 
@@ -80,6 +80,31 @@ Best regards,
 Kenneth Lionel
 ```
 
+## Draft - first touch email, 2026-10-10 (send 2026-10-20)
+
+**Subject:** Seton Hall sophomore - G10 FX from the treasury side
+
+**Format:** Kenneth's 2026-10-10 BBVA order: about them, then a BBVA fact specific to their group, then a short intro, then when to take a call. 79 words. Signature block empty.
+
+**Group fact sources (read 2026-10-10, first-party):**
+- https://www.bbvamarketstrategy.com/author/fernando-paez-gonzalez/ (bio; Global FX Daily)
+- https://www.bbvacib.com/insights/news/bbva-leadership-fx-2025/ (2026-01-30: Top 3 Bloomberg G10 first time; 1st EUR/GBP and USD/NOK)
+
+```
+Hey Fernando,
+
+You came to G10 FX Strategy from the client side: hedging advisory in Deloitte's Corporate Treasury team, then BBVA Research's macro scenarios group, and now co-writing the Global FX Daily.
+
+In 2025 your team broke into Bloomberg's G10 FX forecast top 3 for the first time, ranking first in EUR/GBP and USD/NOK.
+
+I'm a sophomore studying Mathematical Finance at Seton Hall and co-VP of our student-run fund.
+
+Do you have 15 minutes Thursday 10/29 or Friday 10/30, 9-11am ET?
+
+Best regards,
+Kenneth Lionel
+```
+
 ## Follow-up trigger
 
 If no reply 7 business days after the actual send, one in-thread follow-up (two lines, new question, no re-ask of the call). If still nothing 10 business days after that, park; re-entry trigger is new published work or a press item, not a calendar date.
@@ -87,6 +112,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 ## Touchpoints
 
 - 2026-10-06: Sourced from the team page and author page; email verified first-party. Nothing sent.
+- 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-20. Nothing sent. The 2026-10-08 Gmail draft holds the OLD copy: replace it before sending.
 
 ## Notes
 

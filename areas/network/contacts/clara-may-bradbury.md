@@ -11,9 +11,9 @@ how_kenneth_knows: ""
 status: "cold"
 sourced: "2026-10-06"
 first_touch: ""
-planned_first_touch: "2026-10-08"
+planned_first_touch: "2026-10-12"
 last_touch: ""
-next_touch: "2026-10-08"
+next_touch: "2026-10-12"
 priority: "high"
 pirate_overlap: false
 email: "claramay.bradbury@bbva.com"
@@ -30,7 +30,7 @@ channel_source: "https://www.bbvamarketstrategy.com/who-we-are/"
 channel_verified: "verified"
 channel_checked: "2026-10-06"
 blocked_by: ""
-headline: "Corporate Banking to Credit Desk Strategy in two years"
+headline: "Seton Hall sophomore - Corporate Banking to Credit Desk Strategy"
 source_urls:
   - https://www.bbvamarketstrategy.com/who-we-are/
   - https://www.bbvamarketstrategy.com/author/clara-may-bradbury/
@@ -65,7 +65,7 @@ She is three or four years ahead of Kenneth, writes under her own name, and made
 
 **Verified.** `claramay.bradbury@bbva.com` is printed beside her name on BBVA's own team page (mailto). Note the concatenated compound first name: a constructed `clara.bradbury@` would have been wrong.
 
-## Draft - first touch email, 2026-10-06 (send 2026-10-08)
+## Draft (retired 2026-10-10, superseded) - first touch email, 2026-10-06 (send 2026-10-08)
 
 **Subject:** Corporate Banking to Credit Desk Strategy in two years
 
@@ -82,6 +82,31 @@ Best regards,
 Kenneth Lionel
 ```
 
+## Draft - first touch email, 2026-10-10 (send 2026-10-12)
+
+**Subject:** Seton Hall sophomore - Corporate Banking to Credit Desk Strategy
+
+**Format:** Kenneth's 2026-10-10 BBVA order: about them, then a BBVA fact specific to their group, then a short intro, then when to take a call. 78 words. Signature block empty.
+
+**Group fact sources (read 2026-10-10, first-party):**
+- https://www.bbvamarketstrategy.com/author/clara-may-bradbury/ (bio, markets: CDS Strategy)
+- https://www.bbva.com/en/economy-and-finance/bbva-cib-closes-the-first-half-of-2026-with-record-revenues-of-e4-251-billion/ (2026-07-30: 'significant contribution from the credit derivatives business')
+
+```
+Hey Clara,
+
+After LSE and two years in BBVA Corporate Banking, you moved to Credit Desk Strategy in London in 2024, covering European corporates.
+
+BBVA's first-half results named the credit derivatives business as a significant contributor to Credit this year, and CDS is one of the markets you write on.
+
+I'm a sophomore in Mathematical Finance at Seton Hall and co-VP of our student-run fund.
+
+Could we do 15 minutes Tuesday 10/20 or Wednesday 10/21, anytime 9-11am ET (2-4pm London)?
+
+Best regards,
+Kenneth Lionel
+```
+
 ## Follow-up trigger
 
 If no reply 7 business days after the actual send, one in-thread follow-up (two lines, new question, no re-ask of the call). If still nothing 10 business days after that, park; re-entry trigger is a new note under their own byline, not a calendar date.
@@ -89,6 +114,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 ## Touchpoints
 
 - 2026-10-06: Sourced from BBVA's Global Market Strategy team page and her author page; email verified first-party. Nothing sent.
+- 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-12. Nothing sent. The 2026-10-08 Gmail draft holds the OLD copy: replace it before sending.
 
 ## Notes
 

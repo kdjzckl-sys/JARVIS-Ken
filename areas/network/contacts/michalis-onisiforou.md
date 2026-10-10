@@ -30,7 +30,7 @@ channel_source: "https://www.bbvamarketstrategy.com/who-we-are/"
 channel_verified: "verified"
 channel_checked: "2026-10-06"
 blocked_by: ""
-headline: "Single-stock research to index options trade ideas"
+headline: "Seton Hall sophomore - flow derivatives at BBVA"
 source_urls:
   - https://www.bbvamarketstrategy.com/who-we-are/
   - https://www.bbvamarketstrategy.com/author/michalis-onisiforou/
@@ -64,7 +64,7 @@ Equity research to derivatives is a classic sell-side pivot. His output is trade
 
 **Verified.** `michalis.onisiforou@bbva.com`, printed on BBVA's team page.
 
-## Draft - first touch email, 2026-10-06 (send 2026-10-15)
+## Draft (retired 2026-10-10, superseded) - first touch email, 2026-10-06 (send 2026-10-15)
 
 **Subject:** Single-stock research to index options trade ideas
 
@@ -81,6 +81,31 @@ Best regards,
 Kenneth Lionel
 ```
 
+## Draft - first touch email, 2026-10-10 (send 2026-10-15)
+
+**Subject:** Seton Hall sophomore - flow derivatives at BBVA
+
+**Format:** Kenneth's 2026-10-10 BBVA order: about them, then a BBVA fact specific to their group, then a short intro, then when to take a call. 78 words. Signature block empty.
+
+**Group fact sources (read 2026-10-10, first-party):**
+- https://www.bbvamarketstrategy.com/author/michalis-onisiforou/ (bio; Equity Derivatives Weekly 2026-10-05; 'FTSE 100: Long Jan27 10900 Calls' 2026-10-06)
+- https://www.bbva.com/en/economy-and-finance/bbva-cib-closes-the-first-half-of-2026-with-record-revenues-of-e4-251-billion/ (2026-07-30: 'Equity led the semester with record results')
+
+```
+Hey Michalis,
+
+You went from diversified financials at Credit Suisse and market infrastructure at Barclays to flow derivatives at BBVA, writing the Equity Derivatives Weekly and trade ideas like the FTSE 100 Jan27 10900 calls.
+
+Equity led BBVA CIB's record first half this year, driven by client demand for investment and financing solutions.
+
+I'm a Math Finance sophomore at Seton Hall and co-VP of our student fund.
+
+Would 15 minutes Monday 10/26 or Tuesday 10/27, 9-11am ET, work for you?
+
+Best regards,
+Kenneth Lionel
+```
+
 ## Follow-up trigger
 
 If no reply 7 business days after the actual send, one in-thread follow-up (two lines, new question, no re-ask of the call). If still nothing 10 business days after that, park; re-entry trigger is a new note under their own byline, not a calendar date.
@@ -88,6 +113,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 ## Touchpoints
 
 - 2026-10-06: Sourced from the team page and author page; email verified first-party. Nothing sent.
+- 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-15. Nothing sent. The 2026-10-08 Gmail draft holds the OLD copy: replace it before sending.
 
 ## Notes
 

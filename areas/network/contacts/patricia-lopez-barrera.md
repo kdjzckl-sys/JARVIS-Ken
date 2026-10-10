@@ -30,7 +30,7 @@ channel_source: "https://www.bbvacib.com/qis-team/"
 channel_verified: "unverified"
 channel_checked: "2026-10-06"
 blocked_by: ""
-headline: "BBVA Research models to QIS product design"
+headline: "Seton Hall sophomore - QIS product development"
 source_urls:
   - https://www.bbvacib.com/qis-team/
 ---
@@ -61,7 +61,7 @@ Analyst tier, quant path, internal move. Location not printed (the QIS business 
 
 **PATTERN (LOW), HELD.**
 
-## Draft - first touch email, 2026-10-06 (send 2026-11-02)
+## Draft (retired 2026-10-10, superseded) - first touch email, 2026-10-06 (send 2026-11-02)
 
 **Subject:** BBVA Research models to QIS product design
 
@@ -80,6 +80,33 @@ Best regards,
 Kenneth Lionel
 ```
 
+## Draft - first touch email, 2026-10-10 (send 2026-11-02)
+
+**Subject:** Seton Hall sophomore - QIS product development
+
+**Format:** Kenneth's 2026-10-10 BBVA order: about them, then a BBVA fact specific to their group, then a short intro, then when to take a call. 78 words. Signature block empty.
+
+**HELD:** address is a pattern, not observed. Do not send until a first-party address is found or Kenneth accepts the guess explicitly.
+
+**Group fact sources (read 2026-10-10, first-party):**
+- https://www.bbvacib.com/qis-team/ (bio)
+- https://www.bbvacib.com/insights/news/bbva-quantitative-investment-strategies-a-commitment-to-innovation-and-excellence-in-the-financial-markets/ (2024-03-12: Mexico first geography in the region, followed by Peru, Spain)
+
+```
+Hey Patricia,
+
+You went from building quantitative models at BBVA Research to designing QIS strategies with an FX and asset-allocator focus, after time at the European Investment Fund.
+
+When BBVA took QIS into the Americas, Mexico was the first market to put the strategies into local investment products, ahead of Peru and Spain.
+
+I'm a Math Finance sophomore at Seton Hall and co-VP of the Hall Street Fund.
+
+Could we do 15 minutes Tuesday 11/10 or Wednesday 11/11, 9-11am ET?
+
+Best regards,
+Kenneth Lionel
+```
+
 ## Follow-up trigger
 
 If no reply 7 business days after the actual send, one in-thread follow-up (two lines, new question, no re-ask of the call). If still nothing 10 business days after that, park; re-entry trigger is new published work or a press item, not a calendar date.
@@ -87,6 +114,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 ## Touchpoints
 
 - 2026-10-06: Sourced from BBVA CIB QIS Team page. Address not found; pattern held. Nothing sent.
+- 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-11-02. Nothing sent.
 
 ## Notes
 

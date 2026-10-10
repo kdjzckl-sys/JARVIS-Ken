@@ -30,7 +30,7 @@ channel_source: "https://www.bbvacib.com/insights/news/bbva-cib-bolsters-new-yor
 channel_verified: "unverified"
 channel_checked: "2026-10-06"
 blocked_by: ""
-headline: "KBRA analytics to BBVA securitization origination"
+headline: "Seton Hall sophomore - BBVA's New York securitization hub"
 source_urls:
   - https://www.bbvacib.com/insights/news/bbva-cib-bolsters-new-york-securitization-hub-with-new-hires-expanding-product-depth-and-client-coverage/
 ---
@@ -61,7 +61,7 @@ New York, junior, and one of the first hires in a hub that is still growing: the
 
 **PATTERN, HELD.**
 
-## Draft - first touch email, 2026-10-06 (send 2026-10-29)
+## Draft (retired 2026-10-10, superseded) - first touch email, 2026-10-06 (send 2026-10-29)
 
 **Subject:** KBRA analytics to BBVA securitization origination
 
@@ -80,6 +80,34 @@ Best regards,
 Kenneth Lionel
 ```
 
+## Draft - first touch email, 2026-10-10 (send 2026-10-29)
+
+**Subject:** Seton Hall sophomore - BBVA's New York securitization hub
+
+**Format:** Kenneth's 2026-10-10 BBVA order: about them, then a BBVA fact specific to their group, then a short intro, then when to take a call. 79 words. Signature block empty.
+
+**HELD:** address is a pattern, not observed. Do not send until a first-party address is found or Kenneth accepts the guess explicitly.
+
+**Group fact sources (read 2026-10-10, first-party):**
+- https://www.bbvacib.com/insights/news/bbva-cib-bolsters-new-york-securitization-hub-with-new-hires-expanding-product-depth-and-client-coverage/ (2025-04-23)
+- https://www.bbvacib.com/insights/news/bbva-adds-senior-expertise-to-its-securitization-and-abs-franchise-advancing-the-next-phase-of-growth-in-the-u-s/ (2025-09-08: hub launched 2024; Data Centers and Private Credit)
+- https://www.bbva.com/en/economy-and-finance/bbva-cib-closes-the-first-half-of-2026-with-record-revenues-of-e4-251-billion/ (2026-07-30: US activity mainly driven by LNG and data center sectors)
+
+```
+Hey Jaykumar,
+
+You moved from securitization analytics at KBRA to BBVA's Securitization Origination team in New York in 2025, while the hub launched in 2024 was still being built.
+
+BBVA named data centers and private credit as the hub's target sectors, and data centers helped drive its US activity in the first half.
+
+I'm a sophomore in Math Finance at Seton Hall and co-VP of our student fund.
+
+Could we do 15 minutes Monday 11/9 or Wednesday 11/11, after 4pm ET?
+
+Best regards,
+Kenneth Lionel
+```
+
 ## Follow-up trigger
 
 If no reply 7 business days after the actual send, one in-thread follow-up (two lines, new question, no re-ask of the call). If still nothing 10 business days after that, park; re-entry trigger is new published work or a press item, not a calendar date.
@@ -87,6 +115,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 ## Touchpoints
 
 - 2026-10-06: Sourced from BBVA CIB release 2025-04-23. Address not found; pattern held. Nothing sent.
+- 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-29. Nothing sent.
 
 ## Notes
 

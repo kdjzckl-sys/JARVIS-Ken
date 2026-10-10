@@ -11,9 +11,9 @@ how_kenneth_knows: ""
 status: "cold"
 sourced: "2026-10-06"
 first_touch: ""
-planned_first_touch: "2026-10-09"
+planned_first_touch: "2026-10-13"
 last_touch: ""
-next_touch: "2026-10-09"
+next_touch: "2026-10-13"
 priority: "high"
 pirate_overlap: false
 email: "volodymyr.kmetyk@bbva.com"
@@ -30,7 +30,7 @@ channel_source: "https://www.bbvamarketstrategy.com/who-we-are/"
 channel_verified: "verified"
 channel_checked: "2026-10-06"
 blocked_by: ""
-headline: "From the equity derivatives internship to Equity & ESG Strategy"
+headline: "Seton Hall sophomore - Equity Derivatives intern to Equity & ESG Strategy"
 source_urls:
   - https://www.bbvamarketstrategy.com/who-we-are/
   - https://www.bbvamarketstrategy.com/author/volodymyr-kmetyk/
@@ -64,7 +64,7 @@ Intern to analyst at BBVA in one move. He can tell Kenneth what the intern year 
 
 **Verified.** `volodymyr.kmetyk@bbva.com`, printed on BBVA's team page.
 
-## Draft - first touch email, 2026-10-06 (send 2026-10-09)
+## Draft (retired 2026-10-10, superseded) - first touch email, 2026-10-06 (send 2026-10-09)
 
 **Subject:** From the equity derivatives internship to Equity & ESG Strategy
 
@@ -81,6 +81,31 @@ Best regards,
 Kenneth Lionel
 ```
 
+## Draft - first touch email, 2026-10-10 (send 2026-10-13)
+
+**Subject:** Seton Hall sophomore - Equity Derivatives intern to Equity & ESG Strategy
+
+**Format:** Kenneth's 2026-10-10 BBVA order: about them, then a BBVA fact specific to their group, then a short intro, then when to take a call. 78 words. Signature block empty.
+
+**Group fact sources (read 2026-10-10, first-party):**
+- https://www.bbvamarketstrategy.com/author/volodymyr-kmetyk/ (bio; 'BBVA GM Weekly Equity Views' 2026-10-05)
+- https://www.bbva.com/es/economia-y-finanzas/bbva-cib-alcanza-unos-ingresos-de-2-185-millones-de-euros-en-el-primer-trimestre-de-2026/ (2026-04-30: Equity record, client activity up with particular intensity in US, Asia, UK)
+
+```
+Hey Volodymyr,
+
+You started as an intern in BBVA's Equity Derivatives department and have been on Equity & ESG Strategy since September 2023, now writing the GM Weekly Equity Views.
+
+BBVA's equity business hit record results again in Q1 2026, with client activity growing especially in the US, Asia and the UK.
+
+I'm a Seton Hall sophomore in Math Finance and cover industrials in our student investment fund.
+
+Would 15 minutes Wednesday 10/21 or Thursday 10/22 work, anytime 9-11am ET?
+
+Best regards,
+Kenneth Lionel
+```
+
 ## Follow-up trigger
 
 If no reply 7 business days after the actual send, one in-thread follow-up (two lines, new question, no re-ask of the call). If still nothing 10 business days after that, park; re-entry trigger is a new note under their own byline, not a calendar date.
@@ -88,6 +113,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 ## Touchpoints
 
 - 2026-10-06: Sourced from the team page and author page; email verified first-party. Nothing sent.
+- 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-13. Nothing sent. The 2026-10-08 Gmail draft holds the OLD copy: replace it before sending.
 
 ## Notes
 

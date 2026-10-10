@@ -11,9 +11,9 @@ how_kenneth_knows: ""
 status: "cold"
 sourced: "2026-10-06"
 first_touch: ""
-planned_first_touch: "2026-10-14"
+planned_first_touch: "2026-10-19"
 last_touch: ""
-next_touch: "2026-10-14"
+next_touch: "2026-10-19"
 priority: "medium"
 pirate_overlap: false
 email: "pablo.ramacuriel@bbva.com"
@@ -30,7 +30,7 @@ channel_source: "https://www.bbvamarketstrategy.com/who-we-are/"
 channel_verified: "verified"
 channel_checked: "2026-10-06"
 blocked_by: ""
-headline: "SSA analyst to Financials credit in London"
+headline: "Seton Hall sophomore - SSAs to Financials credit"
 source_urls:
   - https://www.bbvamarketstrategy.com/who-we-are/
   - https://www.bbvamarketstrategy.com/author/pablo-rama-curiel/
@@ -64,7 +64,7 @@ Six years into a fixed-income research career that started at BBVA. Analyst-tier
 
 **Verified.** `pablo.ramacuriel@bbva.com`, printed on BBVA's team page. The two surnames are concatenated (`ramacuriel`), so a constructed `pablo.rama@` would have failed.
 
-## Draft - first touch email, 2026-10-06 (send 2026-10-14)
+## Draft (retired 2026-10-10, superseded) - first touch email, 2026-10-06 (send 2026-10-14)
 
 **Subject:** SSA analyst to Financials credit in London
 
@@ -81,6 +81,31 @@ Best regards,
 Kenneth Lionel
 ```
 
+## Draft - first touch email, 2026-10-10 (send 2026-10-19)
+
+**Subject:** Seton Hall sophomore - SSAs to Financials credit
+
+**Format:** Kenneth's 2026-10-10 BBVA order: about them, then a BBVA fact specific to their group, then a short intro, then when to take a call. 76 words. Signature block empty.
+
+**Group fact sources (read 2026-10-10, first-party):**
+- https://www.bbvamarketstrategy.com/author/pablo-rama-curiel/ (bio; Financials Credit Review)
+- https://www.bbva.com/es/economia-y-finanzas/bbva-cib-alcanza-unos-ingresos-de-2-185-millones-de-euros-en-el-primer-trimestre-de-2026/ (2026-04-30: 'En Credito, el solido comportamiento en los mercados primarios de Europa y Estados Unidos')
+
+```
+Hey Pablo,
+
+You started in BBVA fixed income research in 2020, covered French and Italian SSAs on the London Credit Strategy team, and now also write the Financials Credit Review.
+
+BBVA put Credit's strong first quarter down to primary markets in Europe and the US.
+
+I'm a Seton Hall sophomore in Math Finance and help run the Hall Street Fund, our student investment fund.
+
+Could I get 15 minutes Wednesday 10/28 or Thursday 10/29, 9-11am ET (1-3pm London)?
+
+Best regards,
+Kenneth Lionel
+```
+
 ## Follow-up trigger
 
 If no reply 7 business days after the actual send, one in-thread follow-up (two lines, new question, no re-ask of the call). If still nothing 10 business days after that, park; re-entry trigger is a new note under their own byline, not a calendar date.
@@ -88,6 +113,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 ## Touchpoints
 
 - 2026-10-06: Sourced from the team page and author page; email verified first-party. Nothing sent.
+- 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-19. Nothing sent. The 2026-10-08 Gmail draft holds the OLD copy: replace it before sending.
 
 ## Notes
 

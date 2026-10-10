@@ -30,7 +30,7 @@ channel_source: "https://www.bbvacib.com/qis-team/"
 channel_verified: "unverified"
 channel_checked: "2026-10-06"
 blocked_by: ""
-headline: "From fund quant to equity vol structuring"
+headline: "Seton Hall sophomore - equity vol in QIS"
 source_urls:
   - https://www.bbvacib.com/qis-team/
 ---
@@ -61,7 +61,7 @@ Associate-tier structuring seat with a buy-side-to-sell-side path, which is the 
 
 **PATTERN (LOW), HELD.** Two equally plausible forms; do not send to either.
 
-## Draft - first touch email, 2026-10-06 (send 2026-11-09)
+## Draft (retired 2026-10-10, superseded) - first touch email, 2026-10-06 (send 2026-11-09)
 
 **Subject:** From fund quant to equity vol structuring
 
@@ -80,6 +80,33 @@ Best regards,
 Kenneth Lionel
 ```
 
+## Draft - first touch email, 2026-10-10 (send 2026-11-09)
+
+**Subject:** Seton Hall sophomore - equity vol in QIS
+
+**Format:** Kenneth's 2026-10-10 BBVA order: about them, then a BBVA fact specific to their group, then a short intro, then when to take a call. 72 words. Signature block empty.
+
+**HELD:** address is a pattern, not observed. Do not send until a first-party address is found or Kenneth accepts the guess explicitly.
+
+**Group fact sources (read 2026-10-10, first-party):**
+- https://www.bbvacib.com/qis-team/ (bio)
+- https://www.bbvacib.com/insights/news/bbva-cib-premialab-quantitative-investment-strategies-qis/ (2026-04-13)
+
+```
+Hey David,
+
+You crossed from the buy side, quant research at Santander AM and systematic index funds at CaixaBank AM, to lead Equity Volatility Strategies in BBVA's QIS Structuring team.
+
+In April BBVA added its full QIS suite to Premialab, so those strategies now get benchmarked independently.
+
+I'm a sophomore in Mathematical Finance at Seton Hall and co-VP of our student investment fund.
+
+Would 15 minutes Tuesday 11/17 or Wednesday 11/18, 9-11am ET, work?
+
+Best regards,
+Kenneth Lionel
+```
+
 ## Follow-up trigger
 
 If no reply 7 business days after the actual send, one in-thread follow-up (two lines, new question, no re-ask of the call). If still nothing 10 business days after that, park; re-entry trigger is new published work or a press item, not a calendar date.
@@ -87,6 +114,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 ## Touchpoints
 
 - 2026-10-06: Sourced from BBVA CIB QIS Team page. Address not found; pattern held. Nothing sent.
+- 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-11-09. Nothing sent.
 
 ## Notes
 

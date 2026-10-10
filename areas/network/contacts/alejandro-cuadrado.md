@@ -2,7 +2,7 @@
 name: "Alejandro Cuadrado"
 network: "s-and-t"
 tier: "md"
-tier_basis: "Global head seat: author bio says 'Global Head of FX and LatAm Strategy for BBVA. Based in New York.' The team-page title is 'Chief Strategist FX & Latam FI'. The MD rank itself is not printed; tier set from the global-head seat."
+tier_basis: "Global head seat: author bio says 'Global Head of FX and LatAm Strategy for BBVA. Based in New York.' The team-page title is 'Chief Strategist FX & Latam FI'. MD rank confirmed 2026-10-10: BBVA CIB's 2026-01-30 release quotes him as 'Managing Director, Global Head of FX Strategy at BBVA CIB' (https://www.bbvacib.com/insights/news/bbva-leadership-fx-2025/)."
 entry: "sourced"
 role: "Global Head of FX and LatAm Strategy (Chief Strategist FX & Latam FI), BBVA Global Markets, New York"
 firm: "BBVA (Global Market Strategy, New York)"
@@ -30,7 +30,7 @@ channel_source: "https://www.bbvamarketstrategy.com/who-we-are/"
 channel_verified: "verified"
 channel_checked: "2026-10-06"
 blocked_by: ""
-headline: "What sovereign ratings taught a currency strategist"
+headline: "Seton Hall sophomore - BBVA FX strategy"
 source_urls:
   - https://www.bbvamarketstrategy.com/who-we-are/
   - https://www.bbvamarketstrategy.com/author/alejandro-cuadrado/
@@ -57,7 +57,7 @@ He is the most senior US Global Markets person with a verified address. An MD ge
 
 ## What may NOT go in a message
 
-- No call, no minutes, no days.
+- (Lifted 2026-10-10: Kenneth asked for every BBVA email to end with a call ask, MDs included.)
 - Do not mention his teaching or Columbia ties beyond 'a Masters degree from Columbia University' as printed (a Columbia SIPA CV exists but was not read).
 - Do not cite rankings or awards as Kenneth's knowledge.
 
@@ -65,7 +65,7 @@ He is the most senior US Global Markets person with a verified address. An MD ge
 
 **Verified.** `alejandro.cuadrado@bbva.com`, printed on BBVA's team page.
 
-## Draft - first touch email, 2026-10-06 (send 2026-10-27)
+## Draft (retired 2026-10-10, superseded) - first touch email, 2026-10-06 (send 2026-10-27)
 
 **Subject:** What sovereign ratings taught a currency strategist
 
@@ -82,6 +82,31 @@ Best regards,
 Kenneth Lionel
 ```
 
+## Draft - first touch email, 2026-10-10 (send 2026-10-27)
+
+**Subject:** Seton Hall sophomore - BBVA FX strategy
+
+**Format:** Kenneth's 2026-10-10 BBVA order: about them, then a BBVA fact specific to their group, then a short intro, then when to take a call. 72 words. Signature block empty.
+
+**Group fact sources (read 2026-10-10, first-party):**
+- https://www.bbvamarketstrategy.com/author/alejandro-cuadrado/ (bio)
+- https://www.bbvacib.com/insights/news/bbva-leadership-fx-2025/ (2026-01-30: Best FX Forecaster LatAm 2025, seven times in eight years; quotes him as MD, Global Head of FX Strategy)
+
+```
+Hi Alejandro,
+
+You went from LatAm sovereign ratings at Standard & Poor's to EM strategy at Merrill Lynch and chief LatAm economist at Societe Generale before leading FX strategy at BBVA.
+
+LSEG StarMine has now named your team the best FX forecaster in Latin America seven times in eight years.
+
+I'm a Mathematical Finance sophomore at Seton Hall, aiming for markets.
+
+Would you have 15 minutes Wednesday 11/4 or Thursday 11/5, after 4pm ET?
+
+Best regards,
+Kenneth Lionel
+```
+
 ## Follow-up trigger
 
 No follow-up that adds an ask. If no reply 10 business days after the actual send, one two-line note offering a narrower version of the same question, then park. MDs are a Hall Street Fund institutional ask (pirate's lane), not a second extro touch.
@@ -89,6 +114,7 @@ No follow-up that adds an ask. If no reply 10 business days after the actual sen
 ## Touchpoints
 
 - 2026-10-06: Sourced from the team page and author page; email verified first-party. Nothing sent.
+- 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-27. Nothing sent. The 2026-10-08 Gmail draft holds the OLD copy: replace it before sending.
 
 ## Notes
 
