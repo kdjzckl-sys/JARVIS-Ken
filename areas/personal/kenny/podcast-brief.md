@@ -6,7 +6,7 @@
      spotify show search: "The Breakdown Blockworks David Canellis".
      Kenny OVERWRITES this file each run. Do not hand-edit. -->
 
-**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-10-07 · **Latest episode:** 2026-07-06
+**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-10-10 · **Latest episode:** 2026-07-06
 
 ## The through-line
 
