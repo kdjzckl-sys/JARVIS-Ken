@@ -35,7 +35,7 @@ source_urls:
   - https://www.bbvamarketstrategy.com/who-we-are/
   - https://www.bbvamarketstrategy.com/author/volodymyr-kmetyk/
 queued_at: "2026-10-07"
-gmail_draft_at: "2026-10-08"
+gmail_draft_at: "2026-10-10"
 ---
 # Volodymyr Kmetyk
 
@@ -114,6 +114,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 
 - 2026-10-06: Sourced from the team page and author page; email verified first-party. Nothing sent.
 - 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-13. Nothing sent. The 2026-10-08 Gmail draft holds the OLD copy: replace it before sending.
+- 2026-10-10: Gmail draft in kenneth.lionel73 REPLACED in place with the 10-10 copy at Kenneth's request (new subject + body, no signature footer, to volodymyr.kmetyk@bbva.com). The old draft's middle paragraph was garbled ("I'm a Mathematical..."). Re-read from Drafts afterwards: one draft, new subject. Outreach gate: 1/1 cleared on the new copy. Nothing sent; Kenneth sends 10-13.
 
 ## Notes
 
