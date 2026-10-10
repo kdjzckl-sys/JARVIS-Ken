@@ -293,3 +293,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-10 17:30] feed-puller dropped 3 new clipping(s) into the triage queue
 - [2026-10-10 17:33] [CLIP-REVIEW] **Talorys – A self-hosted personal AI agent on Cloudflare's free tier** -- auto-ingest returned no verdict (`SKIPPED — no body content (empty "Comments" clipping, same pattern as 2026-10-06 skips in log.md).`), run `/ingest 2026-10-10-talorys-a-self-hosted-personal-ai-agent-on-cloudflares-free` manually
 [2026-10-10 17:37] hunter FAILED — API max_turns: max_turns
+[2026-10-10 17:38] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.45, turns=24, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-10T17-30-09.log)
