@@ -78,6 +78,7 @@ None in CRM (Houlihan re-grepped 2026-10-05, zero files). Apply cold.
 3. **Workday account creation.** His.
 
 ## Log
+- 2026-10-10 — re-verified first-party: Workday CXS endDate 2026-10-19, canApply true. Last safe evening 2026-10-18.
 - 2026-10-05 — reviewer: clean on facts; Merck thesis added to the HSF bullet. Essay deliberately NOT drafted (HL: "We strongly discourage the use of AI tools in your response"); it is the one item Kenneth must write. Re-verified Workday CXS: endDate 2026-10-19, canApply true.
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Verified first-party (Workday CXS JSON: startDate 2026-10-01, endDate 2026-10-19; body: 'by Monday, October 19, 2026'). Packet-eligible. No packet this pass, and the essay must be his own per HL's AI note.
 - 2026-10-08 - re-verified: Workday CXS R3628 endDate 2026-10-19, body "by Monday, October 19, 2026" - 11 days left. `applied:` still empty.

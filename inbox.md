@@ -291,3 +291,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-10 17:24] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-10T17-20-53.log) (turns=11, cost=$0.8288)
 [2026-10-10 17:25] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-10-a16z-speedrun-sr008-bar.md (turns=39, cost=$2.6004)
 - [2026-10-10 17:30] feed-puller dropped 3 new clipping(s) into the triage queue
+- [2026-10-10 17:33] [CLIP-REVIEW] **Talorys – A self-hosted personal AI agent on Cloudflare's free tier** -- auto-ingest returned no verdict (`SKIPPED — no body content (empty "Comments" clipping, same pattern as 2026-10-06 skips in log.md).`), run `/ingest 2026-10-10-talorys-a-self-hosted-personal-ai-agent-on-cloudflares-free` manually
+[2026-10-10 17:37] hunter FAILED — API max_turns: max_turns

@@ -81,6 +81,7 @@ https://www.williamblair.com/Careers/job-description?gh_jid=5235891007 (Greenhou
 4. **The application questions themselves.** Hunter has not seen the form. The answers above are written for the standard questions.
 
 ## Log
+- 2026-10-10 — re-verified first-party (Greenhouse API, updated 2026-10-08): "Apply Before EOD October 18th"; grad window Dec 2028 - Jun 2029 unchanged.
 - 2026-10-05 — reviewer: flagged "sat across from owner-operators and pitched them" as overreach against discovery calls only; rewritten to "run discovery calls". "Why William Blair" made firm-specific from the posting (owner/entrepreneur clients, independent partnership, banking + institutional S&T + research). Closing quip replaced with the 300+/100+ figure. Re-verified first-party via Greenhouse API: "Apply Before EOD October 18th". Deferred above the cap; next in when Bain clears.
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Verified first-party via the Greenhouse API ('Apply Before EOD October 18th', first published 2026-09-28).
 - 2026-10-08 - re-verified: Greenhouse API gh_jid 5235891007 body "Apply Before EOD October 18th" - 10 days left. `applied:` still empty.

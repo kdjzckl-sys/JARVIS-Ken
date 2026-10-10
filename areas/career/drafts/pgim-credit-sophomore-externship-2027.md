@@ -54,7 +54,7 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet
 
 ### Header
-**PGIM · 2027 Public and Private Credit, Sophomore Externship · NO STATED DEADLINE · externship
+**PGIM · 2027 Public and Private Credit, Sophomore Externship · WORKDAY POSTING ENDS 2026-10-21 (last safe evening 2026-10-20) · externship
 January 5-7, 2027 · Newark, NJ.**
 **Time to submit: ~15 minutes for the application itself.** It is a Workday form plus a resume
 upload — **there are no essay questions.** The real cost is the **recorded video interview** that

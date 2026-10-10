@@ -2,7 +2,7 @@
 employer: Blackstone Inc.
 role: 2026 Blackstone US Future Leaders Program
 lane: s-and-t
-status: open
+status: closed
 term: Three-day programme, New York, 2026-12-01 to 2026-12-03
 class_years: "\"open to current sophomores graduating between Fall 2028 - Spring 2029\" / \"Anticipated graduation date: Fall 2028 - Spring 2029\""
 eligible: yes
@@ -206,6 +206,7 @@ after this deadline and a week after the programme itself ends.
    against finals **before** you apply, not after.
 
 ## Log
+- 2026-10-10 — CLOSED. Stated close 2026-10-09 11:59PM EST has passed; the Workday CXS endpoint now returns 403 (requisition pulled). `applied:` is empty and the connected Gmail (astanwa@) shows no application confirmation in the last 5 days. That is not proof he did not apply: the application may have used lionelke@shu.edu. If he submitted, set `applied: 2026-10-09` and `status: applied`.
 - 2026-10-05 — Re-verified Workday CXS: canApply true; body "The deadline to apply is 11:59PM EST on Friday, October 9". 4 days.
 - 2026-08-31 — **Sourced first-party from Blackstone's own Workday campus board (req 45140),
   posted TODAY.** Scored **86**. Eligibility quoted verbatim from two separate fields on the

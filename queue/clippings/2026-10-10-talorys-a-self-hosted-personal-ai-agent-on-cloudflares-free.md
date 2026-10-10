@@ -2,7 +2,7 @@
 source_id: 2026-10-10-talorys-a-self-hosted-personal-ai-agent-on-cloudflares-free
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-10-talorys-a-self-hosted-personal-ai-agent-on-cloudflares-free.md
 queued: 2026-10-10 17:33:13
-status: pending
+status: ingest-error
 ---
 
 # Brief: Talorys — self-hosted personal AI agent on Cloudflare's free tier

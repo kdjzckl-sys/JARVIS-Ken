@@ -2,7 +2,7 @@
 employer: Citi (Citigroup)
 role: Early Identification
 lane: s-and-t
-status: "open"
+status: unverified
 term: "Fall 2026 - three-week virtual programme, Banking or Markets track"
 class_years: "\"US sophomores enrolled in a four-year bachelor's degree\" — stated first-party. NO graduation window is published on this page."
 eligible: yes
@@ -22,7 +22,7 @@ packet: none
 cv_variant: "S&T"
 sourced: 2026-08-17
 applied: ""
-revisit: 2026-10-12
+revisit: "2026-10-12"
 ---
 
 # Citi — Early Identification
@@ -123,6 +123,7 @@ would be re-verified and rewritten in November against a requisition that does n
 whether Markets is one of the offered lines of business, and (c) the close date. Then packet it.
 
 ## Log
+- 2026-10-10 — DEMOTED open -> unverified. The only known Early ID req (IB SF Healthcare, _26999868) now returns 403 on Workday CXS (same signature as Blackstone after its close). Searches of site `2` for "Early ID" and "Early Identification" return no Early ID program in the top 20. The Markets req was never posted. Not queue-eligible on this evidence. Kenneth: one look at jobs.citi.com/early-career-programs in a browser settles it.
 - 2026-10-05 — Re-checked Citi Workday ("Early ID" search, CXS API): still ONLY req 26999868 (IB, SF Healthcare). The Markets-track req has NOT posted. No packet, on purpose: the 2-application cap means the wrong req burns a slot. Blocker = Markets req not live. Closes 2026-10-23 (18 days). Re-check daily.
 - 2026-08-31 - **Referral path RE-CHECKED against the live CRM (now 147 files, up from 121)
   and it HOLDS: `areas/network/contacts/dirk-willer.md`, MD and Global Head of Macro Strategy,

@@ -6,7 +6,6 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-10-09 | -1 | Blackstone Inc. - 2026 Blackstone US Future Leaders Program | yes | 86 | S&T | pending | no | [blackstone-future-leaders](blackstone-future-leaders.md) |
 | 2026-10-16 | 6 | New Enterprise Associates (NEA) - NEA Undergraduate Fellowship | yes | 82 | AI FOUNDER | pending | no | [nea-undergraduate-fellowship](nea-undergraduate-fellowship.md) |
 | 2026-10-16 | 6 | Bracebridge Capital, LLC - 2027 Sophomore Winternship | yes | 80 | S&T | pending | no | [bracebridge-capital-sophomore-winternship-2027](bracebridge-capital-sophomore-winternship-2027.md) |
 | 2026-10-18 | 8 | William Blair - Fast Track to Investment Banking - Fall 2026 Event | yes | 77 | IB | pending | no | [william-blair-fast-track-investment-banking-2026](william-blair-fast-track-investment-banking-2026.md) |
@@ -14,6 +13,7 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | 2026-10-21 | 11 | PGIM (the asset management business of Prudential Financial, Inc.) - PGIM: 2027 Public and Private Credit, Sophomore Externship P | yes | 87 | BUYSIDE-SELLSIDE | pending | no | [pgim-credit-sophomore-externship-2027](pgim-credit-sophomore-externship-2027.md) |
 | 2026-10-22 | 12 | Moelis & Company - 2026 Leadership Development Program - New York | yes | 82 | IB | pending | no | [moelis-leadership-development-program-2026](moelis-leadership-development-program-2026.md) |
 | 2026-10-28 | 18 | TD Securities - 2027 Invest in Success Program (New York) | yes | 88 | S&T | pending | no | [td-securities-first-look-invest-in-success](td-securities-first-look-invest-in-success.md) |
+| 2026-10-30 | 20 | Morgan Stanley - Morgan Stanley 2026 Early Insights Program | yes | 87 | S&T | pending | no | [morgan-stanley-early-insights](morgan-stanley-early-insights.md) |
 | 2026-11-13 | 34 | Moelis & Company - Moelis Virtual Discovery Series | yes | 58 | IB | pending | no | [moelis-discovery-and-ldp](moelis-discovery-and-ldp.md) |
 | 2026-11-15 | 36 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
 | 2026-11-15 | 36 | Evercore Group L.L.C. - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analy | yes | 88 | IB | pending | no | [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md) |
@@ -44,7 +44,6 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 ## Live roles scoring >=70 with NO packet (hunter owes these)
 
-- Morgan Stanley - Morgan Stanley 2026 Early Insights Program (score 87, eligible yes, closes 2026-10-30) - `areas/career/roles/morgan-stanley-early-insights.md`
 - T. Rowe Price - Equity Research Internship Opportunity - Summer 2027 (score 82, eligible yes, closes none) - `areas/career/roles/t-rowe-price-equity-research-intern.md`
 - Verition Fund Management LLC - 2027 Investment Internship (US) (score 82, eligible yes, closes none) - `areas/career/roles/verition-investment-internship-2027.md`
 - Citi (Citigroup) - Early Identification (score 79, eligible yes, closes 2026-10-23) - `areas/career/roles/citi-early-identification.md`
@@ -78,6 +77,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [amex-sophomore-finance-nyc-2027](amex-sophomore-finance-nyc-2027.md)
 - [anthropic-claude-builder-club](anthropic-claude-builder-club.md)
 - [bain-consulting-kickstart-2026](bain-consulting-kickstart-2026.md)
+- [blackstone-future-leaders](blackstone-future-leaders.md)
 - [bmo-capital-markets-spotlight-series-2026](bmo-capital-markets-spotlight-series-2026.md)
 - [churchill-portfolio-analytics-intern-2027](churchill-portfolio-analytics-intern-2027.md)
 - [citi-markets-sales-trading-summer-analyst-2027](citi-markets-sales-trading-summer-analyst-2027.md)

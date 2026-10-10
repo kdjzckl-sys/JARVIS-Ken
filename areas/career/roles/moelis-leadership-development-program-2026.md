@@ -84,6 +84,7 @@ None in CRM (Moelis re-grepped 2026-10-05, zero files). Apply cold.
 5. **tal.net account creation.** His.
 
 ## Log
+- 2026-10-10 — tal.net opp 445 still renders with title "2026 Leadership Development Program - New York". The close-date text did not render in plain HTML this pass, so 10-22 11:55pm stands from the 10-09 read.
 - 2026-10-05 — reviewer: BLOCKED first draft at ~318 words (over the 300 gate) with three unsupported sentences ("decided within a day", "not the product or the list", HSF "loudest" overreach) and the rally-support / career-goal / inclusion clauses dodged. Rewritten once: 296 words, opens on the setback, states a career goal, answers the rally clause honestly (solo founder), inclusion line rests on the Hall Street Fund officer facts. Two sentences flagged for Kenneth to confirm. Re-verified on tal.net: closes Thu 2026-10-22 11:55pm ET, Suited required.
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Split out from moelis-discovery-and-ldp.md. Verified first-party on tal.net: closes 2026-10-22 11:55pm ET (stated).
 - 2026-10-08 - re-verified: tal.net page returns 200; 10-05 read (2026-10-22 11:55pm ET) stands - 14 days left. `applied:` still empty.

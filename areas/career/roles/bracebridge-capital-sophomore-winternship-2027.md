@@ -117,6 +117,7 @@ coverage is 50%. Every miss is a firm or format noun (bracebridge, boston, nbsp,
 4. **Submit before 12:00 PM EST on Oct 16.** It closes at noon, not midnight.
 
 ## Log
+- 2026-10-10 — re-verified first-party (Greenhouse API): "DEADLINE TO APPLY: October 16, 2026 at 12PM EST". Noon, so the last safe evening is 10-15.
 
 - 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep (hedge-fund slice). First-party: Greenhouse board
   `bracebridgecapital`, job 4729561005, first published 2026-09-01; full text and the 13-field form read from the boards

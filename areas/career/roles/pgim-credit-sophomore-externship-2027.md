@@ -151,7 +151,7 @@ application with a published link and no gatekeeper — a referral would not cha
 ## Packet
 
 ### Header
-**PGIM · 2027 Public and Private Credit, Sophomore Externship · NO STATED DEADLINE · externship
+**PGIM · 2027 Public and Private Credit, Sophomore Externship · WORKDAY POSTING ENDS 2026-10-21 (last safe evening 2026-10-20) · externship
 January 5-7, 2027 · Newark, NJ.**
 **Time to submit: ~15 minutes for the application itself.** It is a Workday form plus a resume
 upload — **there are no essay questions.** The real cost is the **recorded video interview** that
@@ -289,6 +289,7 @@ rejected as unsupported.** The gap is addressed in the video answers, where it i
 the reason he is applying rather than as experience he already has.
 
 ## Log
+- 2026-10-10 — re-verified first-party: Workday CXS endDate 2026-10-21, canApply true, startDate 2026-09-21. Last safe evening 2026-10-20 (les-00017). Packet header corrected from "NO STATED DEADLINE". Enters the queue at slot 5 (Blackstone closed).
 - 2026-10-05 — DEADLINE MOVED: Workday CXS endDate now 2026-10-21 (was 2026-10-19 on 10-04), canApply true. The posting body states no deadline, so the field is the only date. closes updated. Still deferred above the cap (16 days).
 - 2026-09-08 — **Sourced and verified first-party via Prudential's own Workday ATS.** WebFetch
   returned an empty JS shell on the human-facing Workday URL; **the public `wday/cxs` JSON endpoint
