@@ -4,6 +4,12 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-10] skip | Talorys – A self-hosted personal AI agent on Cloudflare's free tier
+
+- Clipper captured title and GitHub URL only — article body absent, sole text content is the word "Comments."
+- No claims extractable; ingesting would create an empty shell source page.
+- Action: raw file stays in `raw/web/`; re-clip with content if needed.
+
 ## [2026-10-09] ingest | Safety Sentry: Context-Aware Human Intervention via EXECUTE-ASK-REFUSE Routing (arXiv:2607.13594)
 
 - New source page: `pages/sources/2026-10-09-safety-sentry-context-aware-human-intervention-via-execute-a.md` — arXiv:2607.13594v2; three-way routing {EXECUTE, ASK, REFUSE} for LLM agent oversight; load-bearing: binary guards conflate harmfulness and context-appropriateness, produce alert fatigue that defeats the oversight mechanism; single-decoding-call guard with deployment-time threshold; outperforms baselines on accuracy and safety-recall while controlling both error rates; Auctus delivery surface #85; paper #159 in JARVIS multi-agent cluster; D78 in [[agentic-evaluation]]; 36th instance of [[eval-safety-gap]]; twelfth source for [[containment-verification]]; abstract only
