@@ -321,3 +321,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-09 17:40] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-09-markets-postclose.md (turns=23, cost=$1.4586)
 [2026-10-10 13:05] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.8304)
 [2026-10-10 13:11] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-09-markets-postclose.md (turns=17, cost=$1.2478)
+- [P1] auto-commit held `runtime/bmw-1010/nj_stira_pr.html` (2026-10-10): control byte 0x0D at offset 43317, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-10)
+[2026-10-10 13:56] bmw FAILED — API max_turns: max_turns
