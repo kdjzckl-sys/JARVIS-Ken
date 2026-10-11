@@ -56,8 +56,8 @@ Never written to a ledger. FRAGILE = does not survive dropping >100x posts. Anec
 
 | lab | file | output date | age (d) | cells | admitted | held | fragile | anecdote | below gate | excluded | read |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| showcase-lab | `os/altego/showcase-lab/lessons.json` | 2026-10-07 | 3 | 9 | 4 | 4 | 1 | 0 | 0 | 0 | ok |
-| startup-reels-lab | `os/altego/startup-reels-lab/hypotheses.json` | 2026-10-07 | 3 | 30 | 7 | 5 | 0 | 3 | 13 | 2 | ok |
+| showcase-lab | `os/altego/showcase-lab/lessons.json` | 2026-10-07 | 4 | 9 | 4 | 4 | 1 | 0 | 0 | 0 | ok |
+| startup-reels-lab | `os/altego/startup-reels-lab/hypotheses.json` | 2026-10-07 | 4 | 30 | 7 | 5 | 0 | 3 | 13 | 2 | ok |
 
 Excluded by config: srl:H01b (subset of srl:H01 (identity hooks, brand accounts only, 16.45x n=8); one rule, one slot); srl:H01c (subset of srl:H01 (identity hooks, person-led accounts only, 5.22x n=6); one rule, one slot)
 
