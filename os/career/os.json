@@ -51,6 +51,14 @@
       "role": "quant + live markets; drills S&T technicals and runs the /markets tape",
       "shared_with": "self",
       "shared_note": "Also drawn on by Self OS for berkshire-adjacent investing work. Owned here because S&T preparation is his primary use."
+    },
+    {
+      "id": "gordon",
+      "role": "financial modeling -- builds, audits and stress-tests model files (DCF, comps, 3-statement, LBO, accretion/dilution); never backsolves; teach-only on graded coursework",
+      "interactive": true,
+      "interactive_why": "Invoked in-session or by outcry on request; builds files when asked, never on a schedule.",
+      "shared_with": "self",
+      "shared_note": "Prices what berkshire argues (Self OS). Owned here because pitches, the HSF and S&T prep are the primary use."
     }
   ],
   "areas": [
@@ -189,6 +197,17 @@
       "honest_limit": "The absolute price is fiction. Base comp figures and the hours-per-ten-points denominators are conventions, not surveys, and the factor weights encode a view. Only the ORDERING -- which gap is binding, which hour pays most -- is worth trusting. Compounding Rate and Optionality are the only factors that move the growth rate rather than the level, so they lead the tornado by construction in any long-horizon DCF; the growth band was narrowed to 6-16% to keep that from swamping the other five.",
       "pii_note": "Ships with Kenneth's profile seeded as the default (school, GPA, class year, contact count). That is Class A data sitting in a Class C artifact -- it stays compliant only because a claude.ai artifact is Anthropic-hosted and private by default. Sharing the link shares the seeded profile; switch to a preset or the blank profile before sending it to anyone.",
       "landed": "2026-09-21"
+    },
+    {
+      "id": "modeling",
+      "path": "os/career/modeling",
+      "what": "The financial-modeling lane under gordon. STANDARDS.md (layout, cell conventions, checks, DCF/comps/scenario rules), TRAPS.md (23 traps, 1-16 mined from the STRL answer key, 0 = backsolving), PROMPTS.md (ten Context/Input/Output/Exceptions request templates), and four tools: edgar.py (SEC XBRL history + LTM, periods classified by date, original filing kept, restatements listed), pdf2md.py (find the pages, convert only those), audit_xlsx.py (deterministic workbook audit; exit 1 on any ERROR) and recalc.ps1 (Excel recalc so openpyxl-built formulas carry values).",
+      "class": "C",
+      "class_reason": "The tools make no model call. edgar.py fetches public SEC data and sends only the SEC_USER_AGENT contact; pdf2md, audit_xlsx and recalc never touch the network.",
+      "front_door": "gordon (.claude/agents/gordon.md); os/career/modeling/CLAUDE.md",
+      "why_career": "Pitches, the Hall Street Fund and S&T interviews are all argued from a model. A model that ties, sources every input and survives an audit is the difference between defending a call and being taken apart on the WACC tab.",
+      "honest_limit": "audit_xlsx.py judges mechanics, not judgment: a model can pass with zero errors and still rest on a bad margin path. Forward EBITDA and consensus come from free sources until FactSet / CapIQ is pulled through school. edgar.py's live path is untested on this box until SEC_USER_AGENT is set (the parser is tested offline on planted traps).",
+      "landed": "2026-10-11"
     }
   ],
   "external": [
