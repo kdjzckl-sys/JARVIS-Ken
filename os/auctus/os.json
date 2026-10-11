@@ -180,11 +180,6 @@
       "config": "bin/loops/configs/auctus-content-quality.loop.json"
     },
     {
-      "id": "enterprise-fortune-targets",
-      "operator": "bmw",
-      "config": "bin/loops/configs/enterprise-fortune-targets.loop.json"
-    },
-    {
       "id": "rev-engine",
       "operator": "stark",
       "config": "bin/loops/configs/rev-engine.loop.json",

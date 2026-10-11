@@ -215,8 +215,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 [DECIDE] **Alt. Ego reel launch: post #1 as-is vs hold + regenerate corpus (Maybach 09-13)** — 41/41 reels claimed conformant but Maybach flags every one still uses the save-only CTA rule the spec killed 2026-07-10; Brotherhood = only 9 of 41. Options: (A) post reel #1 as-is now, treat CTA miss as data; (B) hold and regenerate corpus. Answer at `runtime/agent-replies/20260913-190123-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-09-13-altego-rollup.md`
 
-[DECIDE] **Routing: loop:enterprise-fortune-targets → council voted KILL (2026-10-11), awaiting ratification** — chairman + rolls unanimous; goal finished (0 open objectives), own kill condition fired (no warm path on any of 5), $18.46 lifetime, $0 since 08-28. The "hand-pin" was goal-runner's own generated config, so the 09-17 staged block is superseded. Staged in `routing/policy.json` → `retirements` (v2, `ratified_by_kenneth: false`); steps + rejections in `JARVIS/wiki/raw/agents/council/2026-10-11-routing.md`. Say "ratified" to execute. (2026-09-17, updated 2026-10-11)
-
 [DECIDE] **McNeilly family connection?** — Matthew McNeilly (MD, Debt Capital Markets, HSBC Securities, SHU MBA '02, first-degree connection since 2025-12-04, never messaged) and Ryan Nuno McNeilly (Santander CIB sub-IG): same surname, both Seton Hall, both credit. If yes, reorders the Santander board. `areas/network/contacts/matthew-mcneilly.md` is blocked on this answer. (2026-09-17)
 
 [DECIDE] **Live phone — Bracco or McNeilly?** — Both from the same LinkedIn export: Bracco 917-703-1115, Ryan McNeilly 917-704-4995. A wrong callback kills a warm thread silently. Which one is live? (2026-09-17)

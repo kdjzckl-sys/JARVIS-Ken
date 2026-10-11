@@ -8,7 +8,7 @@
     "maybach",
     "jarvis"
   ],
-  "ratified_by_kenneth": false,
+  "ratified_by_kenneth": true,
   "headline": [
     "All 13 production loops classify A (Claude only). OmniRoute unlocks none of them - every loop touches prospect PII, personal data, credentials, or proprietary source. The open lane is worth building only for the research/drill workloads in 'open_lane_candidates', which are not loops today.",
     "The live money is a generation behind: 10 of 13 loops pin claude-sonnet-4-6. Moving to claude-sonnet-5 is the single largest quality-per-token change available and costs nothing to try.",
@@ -618,8 +618,14 @@
     "_comment": "Workloads the council votes to KILL. Kept out of 'workloads' on purpose: resolve.ps1 serves every 'workloads' entry to goal-runner.ps1 on the next LIVE pass whether or not it is ratified, and apply.ps1 would write it into a config. Nothing here is read by either script. A retirement executes only after Kenneth ratifies.",
     "loop:enterprise-fortune-targets": {
       "verdict": "kill",
-      "status": "pending_ratification",
+      "status": "executed",
       "convened": "2026-10-11",
+      "ratified": { "date": "2026-10-11", "by": "kenneth", "how": "Explicit 'ratified' in session." },
+      "executed": {
+        "date": "2026-10-11",
+        "by": "JARVIS",
+        "did": "Removed the loops entry from os/auctus/os.json (the goals entry stays: the goal file still exists, paused). Renamed the generated config to bin/loops/configs/enterprise-fortune-targets.loop.json.retired-2026-10-11.bak (untracked by git, so kept rather than deleted; registry.py skips .bak). Regenerated OS seat files with bin/agents/fleet.py --sync-os-ai."
+      },
       "brief": "JARVIS/wiki/raw/agents/council/2026-10-11-routing.md",
       "supersedes": "routing/proposals/2026-09-17-enterprise-fortune-targets.json",
       "votes": {

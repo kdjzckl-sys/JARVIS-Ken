@@ -1,0 +1,15 @@
+{
+    "model":  "claude-sonnet-5",
+    "gate":  {
+
+             },
+    "projectDir":  "C:\\Users\\lionelke\\Downloads\\JARVIS",
+    "maxIters":  8,
+    "promptTemplate":  "Act as the {agent} subagent (see .claude/agents/{agent}.md). FIRST, if they exist, read your lessons ledgers bin/loops/lessons/enterprise-fortune-targets.md and bin/loops/lessons/bmw-content.md and APPLY them - they are hard-won rules from past runs; do not relearn what they already teach. Then read {goalFile} (the goal + its checklist). Latest gate (authoritative): {gate}. Make ONE verified increment toward the FIRST unchecked objective, confirm it yourself, check that box off in {goalFile} only if it is truly done, then stop. Never auto-send anything. If blocked by something only Kenneth can do, note it in the file and stop.",
+    "agent":  "bmw",
+    "gitCheckpoint":  false,
+    "goalFile":  "goals/enterprise-fortune-targets.md",
+    "planFile":  "goals/enterprise-fortune-targets.md",
+    "requirePlanComplete":  true,
+    "maxUsd":  8
+}
