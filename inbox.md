@@ -298,3 +298,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-11 17:08] ford ran — JARVIS/wiki/raw/agents/ford/2026-10-11-simon-bounded-rationality-satisficing.md (turns=38, cost=$2.5796)
 [2026-10-11 17:13] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-10-11-weekly-review.md (turns=16, cost=$0.6768)
 [2026-10-11 17:26] extro FAILED — API max_turns: max_turns
+[2026-10-11 17:54] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.43, turns=14, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-11T17-31-22.log)
