@@ -11,6 +11,8 @@ Tables found by PyMuPDF are emitted as markdown tables under the page text.
 Run with `py` (3.14 has pymupdf); the bare `python` on this box does not.
 """
 import argparse
+import contextlib
+import io
 import sys
 from pathlib import Path
 
@@ -48,7 +50,8 @@ def find(doc, terms):
 def page_md(page, num):
     out = [f"## Page {num}", "", page.get_text("text").strip(), ""]
     try:
-        tables = page.find_tables().tables
+        with contextlib.redirect_stdout(io.StringIO()):  # pymupdf prints a layout-package advert here
+            tables = page.find_tables().tables
     except Exception:
         tables = []
     for t, table in enumerate(tables, 1):
