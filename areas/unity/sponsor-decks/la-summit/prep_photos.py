@@ -23,6 +23,7 @@ PHOTOS = {
     "networking-portrait": ("40.jpg", None),
     "graduate-silhouette": ("152.jpg", (0.22, 0.10, 0.86, 0.80)),
     "unity-soho-networking": ("unity-soho-networking.jpg", None),
+    "unity-soho-panel": ("unity-soho-panel.jpg", None),
 }
 MAX_W = 1900
 

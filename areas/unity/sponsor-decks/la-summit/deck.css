@@ -72,11 +72,12 @@ h2.headline{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-
 
 .fields{flex:none;margin:0 var(--gutter);padding:10px 0 12px;border-top:1px solid #3A3733}
 .fields .eyebrow{display:block;color:var(--gold);letter-spacing:.24em;margin-bottom:5px}
-.fields ul{list-style:none;text-wrap:balance}
-.fields li{display:inline;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;
-  font-size:11.6pt;line-height:1.3;color:var(--cream)}
-.fields li{white-space:nowrap}
-.fields li+li::before{content:"\00B7";font-style:normal;color:var(--gold);margin:0 8px 0 7px;font-weight:600}
+/* two fixed rows of five, so a separator can never start a line */
+.fields ul{list-style:none;display:flex;flex-wrap:nowrap}
+.fields ul+ul{margin-top:1px}
+.fields li{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;
+  font-size:11.6pt;line-height:1.3;color:var(--cream);white-space:nowrap}
+.fields li+li::before{content:"\00B7";font-style:normal;color:var(--gold);margin:0 9px 0 9px;font-weight:600}
 
 /* ---------- ivory programme sheet ---------- */
 .paper{flex:none;background:var(--paper);color:var(--paper-text)}
@@ -84,6 +85,11 @@ h2.headline{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-
    what pays for it. */
 .programme{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;padding:16px var(--gutter) 17px;
   border-top:3px solid var(--gold)}
+.day{display:flex;flex-direction:column;min-height:0}
+.day .goal{margin-top:auto}
+ol.slots{margin-bottom:7px}
+.fill{position:relative;flex:1 1 auto;min-height:0;margin:3px 0 0;overflow:hidden}
+.fill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dayhead{padding-bottom:8px;margin-bottom:5px;border-bottom:1px solid var(--paper-rule)}
 .dayhead .eyebrow{color:var(--gold-deep)}
 .dayhead h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:14.6pt;line-height:1.08;
@@ -98,7 +104,7 @@ ol.slots .t{font-weight:600;font-size:6.6pt;line-height:1.5;color:var(--gold-dee
   font-variant-numeric:tabular-nums;padding-top:.5px}
 ol.slots p{font-size:7.35pt;line-height:1.4;color:var(--paper-text)}
 ol.slots p b{font-weight:600;color:var(--ink)}
-.goal{margin-top:7px;padding:7px 11px 8px;background:#ECE4D5;border-left:2px solid var(--gold-deep)}
+.goal{padding:7px 11px 8px;background:#ECE4D5;border-left:2px solid var(--gold-deep)}
 .goal .eyebrow{color:var(--gold-deep);letter-spacing:.2em}
 .goal p{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:10.8pt;
   line-height:1.22;color:var(--ink);margin-top:2px}
@@ -136,7 +142,8 @@ ol.slots p b{font-weight:600;color:var(--ink)}
 .closing{flex:none;position:relative;height:164px;overflow:hidden;background:var(--ink)}
 .closing img.ph{position:absolute;top:0;bottom:0;right:0;left:auto;width:50%;height:100%;object-fit:cover}
 .closing .shade{position:absolute;inset:0;
-  background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 50%,rgba(15,14,13,.55) 62%,rgba(15,14,13,0) 80%)}
+  background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 50%,rgba(15,14,13,.82) 57%,rgba(15,14,13,.45) 68%,
+    rgba(15,14,13,.12) 82%,rgba(15,14,13,0) 92%)}
 .closing .copy{position:absolute;left:var(--gutter);top:50%;transform:translateY(-50%);max-width:480px}
 .closing .line1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:23pt;line-height:1.05;
   color:#fff;letter-spacing:.01em}

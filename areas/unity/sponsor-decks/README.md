@@ -10,6 +10,10 @@ the PepsiCo x Unity / Bentonville 4-pager (`Downloads/Unity-Journey-Sponsorship-
 | The Journey, Unity x Seton Hall, Nov 4 2026: sponsor deck (4 pp) | `journey-sponsor.tpl.html` | `Unity-x-Seton-Hall-The-Journey-Sponsorship.pdf` |
 | The Journey, Unity x Seton Hall, Nov 4 2026: student program (2 pp, one sheet) | `journey-students.tpl.html` | `Unity-x-Seton-Hall-The-Journey-Student-Program.pdf` |
 
+The **Unity Los Angeles Summit, Nov 19–20** ("The Journey" LA: 2-page sponsor and student decks,
+priced tiers) is a separate build with its own look, fonts and checks: see `la-summit/README.md`.
+Don't confuse it with the Nov 4 Seton Hall "The Journey" above. They share a name, not an event.
+
 ## The Journey, Nov 4 (added 2026-10-11)
 
 Both pieces are built from the event and sponsorship copy Kenneth pasted on 2026-10-11, which is Unity

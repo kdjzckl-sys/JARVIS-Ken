@@ -48,8 +48,8 @@ addEventListener('load',()=>{document.fonts.ready.then(()=>{(()=>{
     const stills=[...pg.querySelectorAll('.still')].map(s=>Math.round(R(s).height));
     out.pages.push({page:n,overflow:over,stills});
     if(over>0) out.problems.push(`p${n}: content ${over}px past page bottom`);
-    pg.querySelectorAll('.still').forEach(s=>{ const h=R(s).height, min=+s.dataset.min||0;
-      if(h<min) out.problems.push(`p${n}: still ${Math.round(h)}px < min ${min}px`); });
+    pg.querySelectorAll('[data-min]').forEach(s=>{ const h=R(s).height, min=+s.dataset.min;
+      if(h<min) out.problems.push(`p${n}: ${s.className} ${Math.round(h)}px < min ${min}px`); });
     // sibling overlap, skipping full-bleed photo and shade layers
     pg.querySelectorAll('*').forEach(par=>{
       const kids=[...par.children].filter(k=>shown(k)&&!k.matches('.ph,.shade,style,script,br'));
@@ -96,8 +96,9 @@ def render_html(variant):
     for v in VARIANTS:
         keep = v == variant
         html = re.sub(rf"<!--@{v}-->(.*?)<!--/@{v}-->", (lambda m: m.group(1)) if keep else "", html, flags=re.S)
-    # Inline items with a real space between them, so the list can only break between fields.
-    html = html.replace("{{FIELDS}}", " ".join(f"<li>{f}</li>" for f in FIELDS))
+    # Two fixed rows of five: a wrapped list would start its second line on a separator.
+    html = html.replace("{{FIELDS}}", "".join(
+        "<ul>" + "".join(f"<li>{f}</li>" for f in row) + "</ul>" for row in (FIELDS[:5], FIELDS[5:])))
     html = html.replace("{{FONTS}}", font_faces()).replace(
         "{{CSS}}", open(os.path.join(HERE, "deck.css"), encoding="utf-8").read()).replace(
         "{{LOGO_REV}}", "data:image/png;base64," + b64(os.path.join(SHARED, "assets", "unity-reversed.png")))
@@ -109,9 +110,15 @@ def render_html(variant):
 
 
 def chrome(*args, timeout=180):
-    return subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
-                           *args], capture_output=True, text=True, encoding="utf-8", errors="replace",
-                          timeout=timeout)
+    # Own throwaway profile: on the default one, headless Chrome hands off to (or waits on) the
+    # desktop Chrome that is open, and the probe dumps the DOM before it has run.
+    profile = tempfile.mkdtemp(prefix="deck-chrome-")
+    try:
+        return subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
+                               "--no-first-run", f"--user-data-dir={profile}", *args], capture_output=True,
+                              text=True, encoding="utf-8", errors="replace", timeout=timeout)
+    finally:
+        shutil.rmtree(profile, ignore_errors=True)
 
 
 def file_url(path):

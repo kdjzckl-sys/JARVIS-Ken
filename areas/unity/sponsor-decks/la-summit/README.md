@@ -1,0 +1,56 @@
+# Unity LA Summit — The Journey (Nov 19–20, 2026)
+
+Built 2026-10-11 from copy supplied for Ken. One template, two 2-page US Letter decks:
+
+| Variant | For | PDF (also copied to `Downloads/`) |
+|---|---|---|
+| `sponsor` | sponsors | `Unity-LA-Summit-The-Journey-Sponsorship.pdf` |
+| `student` | students | `Unity-LA-Summit-The-Journey-Students.pdf` |
+
+Page 1 is the cover (a widescreen still with a title card) over two compact schedule columns.
+Page 2 is "Sponsor the Next Chapter" with the five tiers (sponsor deck), or "Your journey starts
+here" with the takeaways and a photo strip (student deck).
+
+## Rebuild
+
+`py build.py` (or `py build.py student`). Edit `deck.tpl.html` / `deck.css`, never the generated
+`deck-*.html`. Variant-only markup sits in `<!--@sponsor-->` / `<!--@student-->` blocks. To change
+photography, edit `PHOTOS` in `prep_photos.py` and run `py prep_photos.py <raw-dir>` first.
+Sources are listed in `photos/SOURCES.md`.
+
+The build copies to Downloads only when all of these pass:
+- zero overflow on every page,
+- every photo still and the student filler stay at or above their `data-min` heights,
+- no sibling overlap, no text wider than its box,
+- exactly 2 pages,
+- no Type 3 fonts.
+
+**Use static fonts only.** Chrome embeds a variable font (like the shared `../fonts/inter-var.woff2`)
+as unnamed Type 3 outlines. Cormorant Garamond and Inter are static TTFs in `fonts/`.
+
+The probe cannot see a title crossing a face. The cover crops were tuned by eye, so look at the
+`_preview-*.png` files after any photo or copy change.
+
+## How the copy maps
+
+The supplied copy is used verbatim. Only case and list punctuation were restyled.
+
+- **Sponsor cover** = the first "PAGE ONE" block (*Talent deserves a way forward*, *Behind every
+  breakthrough…*, *Your support can help…*).
+- **Student cover** = the second "PAGE ONE" block (*One introduction can change a young person's
+  future*, *Unity brings students…*). It has no sponsor ask.
+- **The schedule is identical in both decks.** The student deck drops only *Thursday's goal*
+  (turning the evening into financial support), which is written for sponsors.
+- **Student page 2** reuses lines from the copy and writes nothing new. The headline and eyebrow
+  are Friday's own session titles (*Your Journey Starts Here*, *Make the Journey Yours*). The lede
+  is the opening's *Behind every breakthrough…*, and the closer is *Talent deserves a way forward*.
+
+## Open before sending
+
+- [ ] The student photos are Unsplash stock, not Unity students. Real Unity student photos would
+      beat them; swap them in `prep_photos.py`.
+- [ ] Every tier description says "proposed … recognition". That's verbatim, but it reads like a
+      draft. Confirm Unity wants "proposed" in front of sponsors.
+- [ ] Thursday's venue is still "Location TBD".
+- [ ] Neither deck has a contact, RSVP or registration line, because the copy doesn't include one.
+      The student deck in particular may need a way to sign up.
