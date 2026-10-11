@@ -10,9 +10,11 @@ An audit walks this list and marks each trap **clean / hit / n/a** with cell ref
 
 Tuning inputs until the model shows the answer someone wanted.
 **Check:** for any requested conclusion, solve for the input value that gets there, holding the rest at
-base. Compare it with history, peers and guidance. **Why it matters:** on 2026-10-11, getting STRL's
-perpetuity DCF over its $513 price took 33% flat gross margin (never above ~25%), a 7.7% WACC (beta ~0.7
-against an observed 1.86), or 5.5% growth forever. Report that. Don't type it in.
+base. Compare it with history, peers and guidance. **Why it matters:** in
+`os/career/strl-valuation/STRL_PE_Comps_DCF_ANSWER_KEY_v2.xlsx` (reverse DCF, DCF rows 118-140; computed
+2026-10-11 from the 10/9/2026 close), getting STRL's perpetuity DCF to its $513 price took a 34.2% flat
+2027-30 gross margin (guide 25.25%, best peer 26.3%), a 6.9% WACC (beta 0.46 against an observed 1.86), or
+6.3% growth forever. Report that. Don't type it in.
 
 ## From the STRL build
 
