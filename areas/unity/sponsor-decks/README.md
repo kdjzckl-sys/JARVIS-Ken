@@ -24,8 +24,9 @@ national's own text. Program lines, tiers and benefits are that copy. Only the l
   10-09 "no prices" call covered the Markets and LA decks only.
 - **Nasdaq is named in text only** (Jeff Thomas, as the source gives him). There's still no Nasdaq
   logo, wordmark or colour.
-- The student sheet carries no sponsorship, tiers or prices. It does keep John's number, because the
-  event half of the source ends with it.
+- The student sheet carries no sponsorship, tiers or prices.
+- **John's cell is on neither piece** (Kenneth, 2026-10-11). The sponsor deck names him as the contact,
+  with no number.
 - The `j-` classes at the bottom of `_deck.css` are used only by these two. `build.py` now takes a
   page count per deck and runs Chrome on a throwaway profile. On the default profile the probe hung
   for 120 s while desktop Chrome was open.
