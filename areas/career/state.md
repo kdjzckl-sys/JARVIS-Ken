@@ -1,14 +1,14 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-10-09
-last_verified: 2026-10-09
-next_pass: 2026-10-10
+last_pass: 2026-10-11
+last_verified: 2026-10-11
+next_pass: 2026-10-12
 board_status: live
-roles_total: 183
+roles_total: 184
 queue_live: 5
 queue_method: bin/career/queue_query.py --check PASS 2026-10-09 (manifest = top-5 query); bin/career/undated.py --check PASS (24 roles). Overdue revisits 0.
-sweep_status: 2026-10-09 07:02 sweep read first. 49 net-new -> 1 entered (Bracebridge Investment Ops, watch 61), 2 already on board (TransMarket), 46 killed with reasons below. Drift - Graham + Akuna MOVED = host redirects, apply_url updated; Future Founders 403 = bot wall again, stays watch. cv REVIEW x2 deliberate.
+sweep_status: 2026-10-11 16:15 sweep read first. 1 net-new (Figma Early Career Inside Sales 2027) -> killed 18 (full-time, Jan-Feb 2027 start). Drift - Future Founders 403 = bot wall again, stays watch. cv_route check ok 47 / missing 0.
 ---
 
 # Career - opportunity board
@@ -49,6 +49,28 @@ and the Jane Street Bridge notification signup. `drafts/README.md` shows **35 pa
 submitted**. Closed this week with `applied:` empty: Piper (10-09), Deutsche Bank (10-07), Bain (10-05).
 
 ---
+
+
+# 0a. HUNTER DAILY, 2026-10-11 (afternoon): RE-VERIFIED, TWO PACKETS, THREE STALE CLAIMS CAUGHT
+
+- **All five queue deadlines re-read first-party today and live:** Bracebridge 10-16 12PM EST (5d, safe 10-15), NEA 10-16
+  11:59pm PT (5d), PGIM endDate 10-21 (10d, safe 10-20), TD **stated** 10-28 11:59 PM ET (17d), MS Early Insights live, no
+  date stated. Citi Early ID: Workday search still shows no Early ID req of any kind; the stored IB req URL now 403s. Stays
+  `unverified`.
+- **Packets built:** DV Trading F&O Trading Analyst Intern (78) and Group One Trading Analyst Intern (72). These were the two
+  open >=70 roles with no packet that the 10-09 pass named. The fresh-context reviewer **blocked both first drafts on
+  unsupported claims** ("real ITCH data", "rates is where I've spent my research time", "managing what that leaves you
+  holding"). All were cut before shipping. That is a drafting defect: the order-book project reads as more than the
+  page says.
+- **Stale claims:** PGIM (queue #3) carried two bullets the attached page no longer has; they were cut in place so it stays in
+  review. Garda Rates (84) and Garda Credit (82) cover letters cite the Stillman Exchange column on a BUYSIDE-SELLSIDE
+  attach, so both were set to `drafted-stale`. **`cv_route.py claims` missed both Garda letters**; it flags only Citi, T. Rowe
+  and Verition. That checker blind spot is ANVIL's to fix.
+- **Under-delivered:** open >=70 with no *valid* packet = Garda Rates 84, Garda Credit 82, T. Rowe 82, Verition 82 (all
+  `drafted-stale`, rebuild against the current page). Class-blocked opens with no packet (Belvedere, Maven, TransMarket,
+  Geneva) are still owed under the 09-03 rule.
+- **Lanes:** sales / corp-dev / ai produced nothing net-new; the one lead (Figma) was a full-time job. No web sourcing this
+  pass. The budget went to deadlines and the two packets.
 
 # 1. BOARD
 

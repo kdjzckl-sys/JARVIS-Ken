@@ -20,7 +20,7 @@
 ## Auto-refilled 2026-09-14
 # [done 2026-09-28] Bayesian reasoning as a decision discipline — priors, updating, and where practitioners misapply it
 # [done 2026-10-04] Frank Knight's risk vs. uncertainty — why the distinction still governs portfolio and venture decisions
-Herbert Simon's bounded rationality and satisficing — the ancestor of behavioral finance
+# [done 2026-10-11] Herbert Simon's bounded rationality and satisficing — the ancestor of behavioral finance
 Gigerenzer vs. Kahneman — the "heuristics are rational" counterargument to the biases program
 Philip Tetlock's superforecasting — what separates accurate forecasters from credentialed experts
 Charlie Munger's latticework — the 25 standard causes of human misjudgment, audited against the evidence

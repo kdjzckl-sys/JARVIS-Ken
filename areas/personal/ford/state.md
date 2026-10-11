@@ -8,3 +8,4 @@
 - 2026-09-21 10:28 | stoicism vs. existentialism on agency — practical synthesis for high-pressure decisions | slug: stoicism-vs-existentialism-agency
 - 2026-09-28 (backfilled 2026-10-04) | Bayesian reasoning as a decision discipline — priors, updating, misapplication | slug: bayesian-reasoning-decision-discipline
 - 2026-10-04 16:43 | Frank Knight's risk vs. uncertainty — portfolio and venture decisions | slug: knight-risk-vs-uncertainty
+- 2026-10-11 17:07 | Herbert Simon's bounded rationality and satisficing — ancestor of behavioral finance | slug: simon-bounded-rationality-satisficing

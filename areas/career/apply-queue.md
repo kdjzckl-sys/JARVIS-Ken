@@ -486,22 +486,22 @@ dangerous row**, and the sort says so.
 | 1 | **91** | 10d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
 | 2 | **89** | 2d | Graham Capital Management, L.P. — 2027 Graham Capital Summer Internship – CT … | `s-and-t` | (empty) | ✅ ready | S&T |
 | 3 | **87** | 2d | Loop Capital Markets LLC — Taxable Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
-| 4 | **84** | 2d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 4 | **84** | 0d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | **none** | BUYSIDE-SELLSIDE |
 | 5 | **83** | 0d | Five Rings LLC — LINK 2027: Software Development Intensive Program | `s-and-t` | (empty) | ✅ ready | S&T |
 | 6 | **83** | 0d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
 | 7 | **82** | 12d | T. Rowe Price — Equity Research Internship Opportunity - Summer 2027 | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
 | 8 | **82** | 12d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
 | 9 | **82** | 10d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 10 | **82** | 2d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 10 | **82** | 0d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | **none** | BUYSIDE-SELLSIDE |
 | 11 | **81** | **19d ⚠** | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
 | 12 | **80** | **19d ⚠** | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
 | 13 | **78** | **19d ⚠** | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
-| 14 | **78** | 2d | DV Trading, LLC (DV Securities) — Futures & Options Trading Analyst Intern - … | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
+| 14 | **78** | 0d | DV Trading, LLC (DV Securities) — Futures & Options Trading Analyst Intern - … | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
 | 15 | **75** | **19d ⚠** | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
 | 16 | **74** | **19d ⚠** | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
 | 17 | **74** | 10d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
 | 18 | **72** | **19d ⚠** | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 19 | **72** | 2d | Group One Trading, LP — Trading Analyst Intern | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
+| 19 | **72** | 0d | Group One Trading, LP — Trading Analyst Intern | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
 | 20 | **71** | 6d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
 | 21 | **70** | **19d ⚠** | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
 
@@ -516,7 +516,7 @@ a good role, a finished packet, and nobody checking whether the page still exist
 - **Auctor** (72, 19d stale) — `areas/career/roles/auctor-swe-intern.md`
 - **Junior (Junior AI)** (70, 19d stale) — `areas/career/roles/junior-swe-intern-fall-2026.md`
 
-**4 row(s) score ≥70 and carry NO packet:** `t-rowe-price-equity-research-intern`, `verition-investment-internship-2027`, `dv-trading-fo-trading-analyst-intern-s2027`, `group-one-trading-analyst-intern-s2027`. A `## Packet` heading is not a packet —
+**4 row(s) score ≥70 and carry NO packet:** `garda-rates-trading-analyst-intern-s2027`, `t-rowe-price-equity-research-intern`, `verition-investment-internship-2027`, `garda-credit-trading-analyst-intern-s2027`. A `## Packet` heading is not a packet —
 the `packet:` field is what this reads.
 
 **How to use this block.** Work the five dated items first — they expire. When a slot clears,
