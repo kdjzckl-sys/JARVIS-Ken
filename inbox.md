@@ -295,3 +295,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-10 17:37] hunter FAILED — API max_turns: max_turns
 [2026-10-10 17:38] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.45, turns=24, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-10T17-30-09.log)
 [2026-10-10 18:16] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-10-10-customs-brokerage-economics-closed-and-winmarks-gate-week.md (turns=27, cost=$14.3836)
+[2026-10-10 18:28] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.8119)
+[2026-10-10 18:31] extro FAILED — API max_turns: max_turns
