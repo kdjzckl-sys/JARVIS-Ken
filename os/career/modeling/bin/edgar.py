@@ -77,8 +77,14 @@ def get(url, ua, dest, refresh):
     if dest.exists() and not refresh and time.time() - dest.stat().st_mtime < 86400:
         return json.loads(dest.read_text(encoding="utf-8"))
     req = urllib.request.Request(url, headers={"User-Agent": ua})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        body = r.read().decode("utf-8")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            body = r.read().decode("utf-8")
+    except urllib.error.HTTPError as e:
+        if e.code == 403:
+            sys.exit(f"SEC refused {url} (403). SEC_USER_AGENT must carry a real name and email, "
+                     "e.g. 'First Last you@domain.com'.")
+        sys.exit(f"SEC returned HTTP {e.code} for {url}")
     time.sleep(0.15)  # stay well under SEC's 10 req/s
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(body, encoding="utf-8")
