@@ -80,6 +80,7 @@ h2.headline{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-
 .lede{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:13.8pt;
   line-height:1.28;color:var(--cream)}
 .intro.solo .lede{font-size:15pt;max-width:640px}
+.p2 .intro:not(.solo) .lede{font-size:13.2pt}
 .lede em{font-style:normal;font-weight:600;color:#fff}
 .intro .body p{font-size:8.5pt;line-height:1.56;color:#D7D0C4}
 .intro .body p+p{margin-top:8px}
@@ -125,11 +126,11 @@ ol.slots p b{font-weight:600;color:var(--ink)}
   line-height:1.22;color:var(--ink);margin-top:2px}
 
 /* ---------- page two ---------- */
-.sheet{padding:20px var(--gutter) 20px;border-top:3px solid var(--gold)}
+.sheet{padding:17px var(--gutter) 17px;border-top:3px solid var(--gold)}
 .sheet h4{font-family:'Poppins',sans-serif;font-weight:600;font-size:6.8pt;letter-spacing:.3em;
   text-transform:uppercase;color:var(--gold-deep);display:flex;align-items:center;gap:14px}
 .sheet h4::after{content:"";flex:1;height:1px;background:var(--paper-rule)}
-.takeaways{display:grid;grid-template-columns:repeat(3,1fr);column-gap:26px;row-gap:12px;margin-top:13px}
+.takeaways{display:grid;grid-template-columns:repeat(3,1fr);column-gap:26px;row-gap:9px;margin-top:11px}
 .takeaways li{list-style:none;display:grid;grid-template-columns:24px 1fr;column-gap:8px}
 .takeaways .n{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:15pt;line-height:1;
   color:var(--gold-deep)}
@@ -138,21 +139,21 @@ ol.slots p b{font-weight:600;color:var(--ink)}
 .takeaways.big p{font-size:9pt}
 .takeaways.big .n{font-size:18pt}
 
-.tiers{margin-top:16px}
+.tiers{margin-top:14px}
 .tiers ol{list-style:none;margin-top:3px}
 .tiers li{display:grid;grid-template-columns:96px 176px 1fr;column-gap:16px;align-items:baseline;
-  padding:9px 0 8px;border-bottom:1px solid var(--paper-rule)}
+  padding:6.5px 0 5.5px;border-bottom:1px solid var(--paper-rule)}
 .tiers li:last-child{border-bottom:0;padding-bottom:0}
 .tiers .amt{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:19pt;line-height:1;
   color:var(--ink);font-variant-numeric:lining-nums}
 .tiers .name{font-family:'Poppins',sans-serif;font-weight:600;font-size:6.9pt;letter-spacing:.18em;
   line-height:1.45;text-transform:uppercase;color:var(--ink)}
 .tiers li.lead .amt,.tiers li.lead .name{color:var(--gold-deep)}
-.tiers p{font-size:7.9pt;line-height:1.45;color:var(--paper-text)}
+.tiers p{font-size:7.9pt;line-height:1.4;color:var(--paper-text)}
 
 /* the Unity Advisory Board: four columns, name over role over organisation */
-.board{margin-top:15px}
-.board .grid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);column-gap:18px;row-gap:8px;margin-top:9px}
+.board{margin-top:14px}
+.board .grid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);column-gap:18px;row-gap:6px;margin-top:8px}
 .board li{display:flex;flex-direction:column;padding-left:8px;border-left:1px solid var(--paper-rule)}
 .board .n{font-weight:600;font-size:7.5pt;line-height:1.3;color:var(--ink)}
 .board .t{font-size:6.8pt;line-height:1.36;color:var(--paper-mute)}
@@ -160,7 +161,7 @@ ol.slots p b{font-weight:600;color:var(--ink)}
 .reel img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
 
 /* closing band: copy on ink at left, the frame on the right half, feathered in */
-.closing{flex:none;position:relative;height:164px;overflow:hidden;background:var(--ink)}
+.closing{flex:none;position:relative;height:134px;overflow:hidden;background:var(--ink)}
 .closing img.ph{position:absolute;top:0;bottom:0;right:0;left:auto;width:50%;height:100%;object-fit:cover}
 .closing .shade{position:absolute;inset:0;
   background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 50%,rgba(15,14,13,.82) 57%,rgba(15,14,13,.45) 68%,
