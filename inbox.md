@@ -188,6 +188,12 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **auto-commit held: `runtime/bmw-1010/nj_stira_pr.html`** — control byte 0x0D at offset 43317; likely collapsed backslash escape. Repair (memory `project_shell_patch_escape_collapse`); commits on next clean turn. (2026-10-10)
 - [P2] **security-ledger: alt-ego open-redirect entry stale** — 2026-09-30 entry FIXED by c1fcbb1 on 2026-10-03; the suggested regex fix is bypassable by `/<LF>/host` when value reaches URL parser unencoded. Update the ledger entry. Brief: `JARVIS/wiki/raw/agents/vision/2026-10-10-property-based-testing-fuzzing-validators.md`
 - [P3] **/network approve gate placeholder leak** — `isUnresolvedGateValue` lets 53/105 wrapped placeholder forms through (`(TBD)`, `[unknown]`, U+2060 prefixes, fullwidth, etc.); latent, zero on disk. Brief: `JARVIS/wiki/raw/agents/vision/2026-10-10-property-based-testing-fuzzing-validators.md`
+- [P0] **Auctus: physical_address null Day 12 (2026-10-11)** — 397 drafts frozen; HPD Lapse Oct window live NOW. PO box is the only unblock. Supersedes P1 from 09-29. Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-11-executive-brief.md`
+- [P1] **JARVIS fleet: 4 OSes live-erring + 25-27 loops failing 0x800710E0 (2026-10-11)** — systemic auth failure (auctus/altego/career/forge). Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-11-executive-brief.md`
+- [P1] **Career: Bracebridge Capital 10-16 noon + NEA 10-16 — 5 days (2026-10-11)** — 0 of 35 all-time packets submitted. Brief: `JARVIS/wiki/raw/agents/hunter/2026-10-10-hunter-daily.md`
+- **Manual ingest needed: Talorys (self-hosted AI agent on Cloudflare)** — Auto-ingest SKIPPED; run `/ingest 2026-10-10-talorys-a-self-hosted-personal-ai-agent-on-cloudflares-free` manually. File: `queue/clippings/2026-10-10-talorys-a-self-hosted-personal-ai-agent-on-cloudflares-free.md`
+- **Manual ingest needed: 500B Tokens Later (AI agents decompile FPS)** — Auto-ingest SKIPPED; run `/ingest 2026-10-10-500b-tokens-later-letting-ai-agents-decompile-a-first-person` manually. File: `queue/clippings/2026-10-10-500b-tokens-later-letting-ai-agents-decompile-a-first-person.md`
+- **Manual ingest needed: Satya Nadella — all AI models are 'compromised'** — Auto-ingest SKIPPED; run `/ingest 2026-10-10-satya-nadella-says-we-should-assume-all-ai-models-are-compro` manually. File: `queue/clippings/2026-10-10-satya-nadella-says-we-should-assume-all-ai-models-are-compro.md`
 
 ---
 
@@ -284,33 +290,3 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-02 17:30 -- "He takes this at 6.43am." (voice note inserted between agent log lines; no clear context — possibly supplement/medication timing; unroutable)
 [?] 2026-10-02 21:19 -- "I can't get jack shit done. Because I feel like I didn't socialize way too much." (personal reflection; no work action)
 [?] 2026-10-08 17:18 -- "But yeah, you want to sit here you're gonna do some work somewhere else." (ambient voice; no work content)
-[2026-10-10 17:24] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-10T17-07-00.log) (turns=12, cost=$1.4209)
-- [P1] auto-commit held `runtime/bmw-1010/nj_stira_pr.html` (2026-10-10): control byte 0x0D at offset 43317, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-[2026-10-10 17:24] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-10T17-20-53.log) (turns=11, cost=$0.8288)
-[2026-10-10 17:25] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-10-a16z-speedrun-sr008-bar.md (turns=39, cost=$2.6004)
-- [2026-10-10 17:30] feed-puller dropped 3 new clipping(s) into the triage queue
-- [2026-10-10 17:33] [CLIP-REVIEW] **Talorys – A self-hosted personal AI agent on Cloudflare's free tier** -- auto-ingest returned no verdict (`SKIPPED — no body content (empty "Comments" clipping, same pattern as 2026-10-06 skips in log.md).`), run `/ingest 2026-10-10-talorys-a-self-hosted-personal-ai-agent-on-cloudflares-free` manually
-[2026-10-10 17:37] hunter FAILED — API max_turns: max_turns
-[2026-10-10 17:38] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.45, turns=24, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-10T17-30-09.log)
-[2026-10-10 18:16] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-10-10-customs-brokerage-economics-closed-and-winmarks-gate-week.md (turns=27, cost=$14.3836)
-[2026-10-10 18:28] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.8119)
-[2026-10-10 18:31] extro FAILED — API max_turns: max_turns
-[2026-10-11 00:07] extro FAILED — API max_turns: max_turns
-- [2026-10-11 00:13] feed-puller dropped 3 new clipping(s) into the triage queue
-- [2026-10-11 00:13] [CLIP-REVIEW] **500B Tokens Later: Letting AI Agents Decompile a First-Person Shooter** -- auto-ingest returned no verdict (`SKIPPED — zero content (failed auto-clip; body was only "Comments"; underlying article never fetched)`), run `/ingest 2026-10-10-500b-tokens-later-letting-ai-agents-decompile-a-first-person` manually
-- [2026-10-11 00:18] [CLIP-REVIEW] **Satya Nadella says we should assume all AI models are 'compromised'** -- auto-ingest returned no verdict (`SKIPPED — no article body captured (body = "Comments" only; Verge article was never fetched by the auto-clipper). Same failure mode as the 500B Tokens clip from earlier today. No wiki page written.`), run `/ingest 2026-10-10-satya-nadella-says-we-should-assume-all-ai-models-are-compro` manually
-[2026-10-11 00:37] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-11-extro-daily.md (turns=28, cost=$8.4186)
-[2026-10-11 00:43] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-10-08-41-reel-overlay-line-set-r3.md (turns=35, cost=$3.0641)
-[2026-10-11 00:45] autoresearch improved ferrari: 16/20 -> 19/20 (1 iters, $3.06)
-[2026-10-11 00:49] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-09-markets-postclose.md (turns=12, cost=$1.6527)
-[2026-10-11 00:51] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-10-a16z-speedrun-sr008-bar.md (turns=32, cost=$2.6419)
-[2026-10-11 13:01] bmw FAILED — API max_turns: max_turns
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-11)
-[2026-10-11T13:50:44] [P0] chairman escalation — auctus: physical_address null Day 12 — 397 drafts frozen, HPD Lapse Oct window live NOW  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-11-executive-brief.md
-[2026-10-11T13:50:44] [P0] chairman escalation — auctus: EFK+BHS 37d/49d past cold threshold — call or log close-lost TODAY  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-11-executive-brief.md
-[2026-10-11T13:50:58] [P1] chairman escalation — jarvis: Fleet: 4 OSes live-erring simultaneously (auctus/altego/career/forge) + 25-27 loops failing 0x800710E0 — systemic auth failure  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-11-executive-brief.md
-[2026-10-11T13:50:58] [P1] chairman escalation — alt-ego: Alt.Ego raise window opens TOMORROW (Oct 12) — Ultron re-gate Day 7 in-flight, MONDAY-CHECKLIST due tonight  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-11-executive-brief.md
-[2026-10-11T13:50:58] [P1] chairman escalation — career: Bracebridge 10-16 noon + NEA 10-16 — 5 days, 0 submitted from 35 packets (all-time)  Brief: JARVIS/wiki/raw/agents/hunter/2026-10-10-hunter-daily.md
-[2026-10-11T13:50:58] [P1] chairman escalation — jarvis: Compass refresh 23d overdue — Oct 15 Auctus target = TODAY = 10th consecutive 0-call miss, ramp is fiction  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-11-executive-brief.md
-[2026-10-11 13:56] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-11-executive-brief.md (turns=36, cost=$2.3608)
