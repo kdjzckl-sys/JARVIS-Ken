@@ -2,7 +2,7 @@
 employer: KPMG LLP (US)
 role: KPMG Advisory Talent Program — 2027 cycle interest form
 lane: corp-dev
-status: open
+status: killed
 term: 2027 programme — application not yet launched; interest form live
 class_years: "stated: none. The page says only \"Please review the program qualifications to ensure you are eligible\" and the qualifications are NOT displayed. Nothing is inferred."
 eligible: unclear
@@ -25,7 +25,10 @@ ats: "n/a — a notification form is not parsed against a job description."
 reviewed: "n/a — no persuasive claim for a reviewer to falsify"
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-11-03
+revisit: ""
+program: insight
+track_class: non-markets
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): consulting/advisory talent program interest form"
 ---
 
 # KPMG — Advisory Talent Program, 2027 interest form
@@ -132,3 +135,4 @@ rather than a cycle to wonder.
   ensure you are eligible to apply"* - **and there is no link behind that sentence.** The page's only
   outbound hrefs are KPMG legal and privacy. Eligibility for the 2027 cycle is therefore **unstated**, which
   makes `eligible: unclear` correct rather than lazy.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=non-markets (consulting/advisory talent program interest form). Status open -> killed. File and packet kept as history; drafts.py retires the review draft. Revisit 2026-11-03 cleared.

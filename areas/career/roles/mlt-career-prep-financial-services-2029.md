@@ -25,6 +25,9 @@ reviewed: ""
 sourced: 2026-10-07
 applied: ""
 revisit: "2026-11-10"
+program: insight
+track_class: markets-scoped
+st_track: "Finance track, Sales & Trading specialization"
 ---
 # Management Leadership for Tomorrow (MLT) — Career Prep — Financial Services Track
 
@@ -43,3 +46,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 ## Log
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep. First-party mlt.org/career-prep retrieved: 2029 cohort, deadlines Finance priority 2026-08-01 (passed), General 2026-12-01, Final 2027-01-15. Finance Track webinar 2026-10-22 per aggregator. Watch 66; closes outside the 21-day packet window. Kenneth to answer the two eligibility criteria.
 - 2026-10-07 — Citizenship/PR criterion is SATISFIED per Kenneth's career profile (work_authorization: US citizen or permanent resident). The only open eligibility question is the 'lived experience with inequitable access to career-accelerating resources' criterion — his self-assessment, not hunter's.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (multi-bank pipeline; S&T named as a specialization). Kept at watch. Apply ONLY through: Finance track, Sales & Trading specialization.

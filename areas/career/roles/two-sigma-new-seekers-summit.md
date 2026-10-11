@@ -24,6 +24,11 @@ cv_variant: "S&T"
 sourced: 2026-08-11
 applied: ""
 revisit: "2026-11-01"
+program: insight
+track_class: buy-side
+st_track: "Quantitative research (systematic trading)"
+track_call: keep
+track_call_by: outcry
 ---
 
 # Two Sigma — New Seekers Summit
@@ -162,3 +167,4 @@ bottleneck.**
 - 2026-08-24 - Re-verified first-party - **the page rendered this time** and **eligibility is re-confirmed verbatim: the programme is for "first-and second-year undergraduates"**, which is his band and, per the standing note, his **last eligible year**. **What is still absent is the whole problem: no event dates, no application deadline, no registration link, and - re-confirmed for a third pass - NO notification mechanism of any kind.** The only published contact remains the campus mailbox `m&tcampus@twosigma.com`, which is **recorded and deliberately NOT acted on** - it is an outbound message to a human (extro's lane) and a generic departmental address, not a CRM entry. **This is why the 2026-10-01 manual check is the highest-consequence date on the fall calendar:** there is no safety net, this is the last year he qualifies, and Pear died to exactly this failure mode. Held unchanged at `watch`.
 - 2026-10-01 — revisit: **not posted — held at `watch` 80.** `twosigma.com/new-seekers-summit/` re-fetched: eligibility unchanged (*"first-and second-year undergraduates"*), still no dates, deadline or registration link; the only contact remains `m&tcampus@twosigma.com` (recorded, not acted on — extro's lane). `careers.twosigma.com/events/SearchEvents` lists three events — *"Matcha and Mentors Brunch - Grace Hopper Conference 2026"* (Sep 21) and two University of Chicago quant-research coffee chat / meet-and-greet events (Oct 5) — **no New Seekers Summit**. Last eligible year and no notification mechanism, so the manual check is the safety net: `revisit: 2026-10-08`, then weekly.
 - 2026-10-07 — OUTCRY S&T insight sweep re-verify: first-party page re-fetched — eligibility unchanged ('first-and second-year undergraduates'), still no dates and no open/closed signal. Watch 80 holds; revisit moved 10-08 -> 11-01.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=buy-side (systematic quant fund; fits the 2026-10-08 opening to systematic/AI trading). Kept at watch. Apply ONLY through: Quantitative research (systematic trading). Buy-side call is OUTCRY's (keep), pending Kenneth.

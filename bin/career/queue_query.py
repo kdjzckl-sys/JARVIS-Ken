@@ -19,6 +19,9 @@ Class C. No model, no keys, no network. Run it AFTER sourcing, never before.
 """
 import sys, re, datetime, pathlib
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import track_gate  # noqa: E402  S&T-only insight rule (Kenneth, 2026-10-11). Runs before score.
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ROLES = ROOT / "areas" / "career" / "roles"
 QUEUE = ROOT / "areas" / "career" / "apply-queue.md"
@@ -102,6 +105,12 @@ def overdue_revisits(roles):
 def why_excluded(r):
     if str(r.get("status", "")).strip() != "open":
         return f"status={r.get('status', '?')}"
+    # 2026-10-11: the track gate is a SCOPE rule, not a fit estimate, so it is tested before
+    # score and no score can buy past it. Two IB-only insight days (William Blair 77,
+    # Houlihan Lokey 82) held queue slots 3 and 4 on 10-10 because nothing here asked.
+    gate = track_gate.blocked(r)
+    if gate:
+        return gate
     if r["_closes"] is None:
         return f"closes={r.get('closes', '') or '(empty)'} (not a date)"
     if r["_score"] < 70:
@@ -175,7 +184,8 @@ def main():
     undated = [r for r in roles
                if str(r.get("status", "")).strip() == "open"
                and r["_score"] >= 70
-               and r["_closes"] is None]
+               and r["_closes"] is None
+               and not track_gate.blocked(r)]
     undated.sort(key=lambda r: -r["_score"])
     print(f"\nUNDATED QUALIFIERS (open, score>=70, no parseable close date): {len(undated)}")
     print("  Not sortable by deadline, so NOT auto-queued. The pass must place or defer each one.")
@@ -286,6 +296,22 @@ def main():
             print("  belongs in the countdown table and nowhere else (les-00007).")
             for x in decayed[:12]:
                 print(f"  - {x!r}")
+            rc = 1
+
+        # S&T-only insight rule (2026-10-11). An untagged insight program, or a dropped one
+        # still sitting at open/watch, is a FAIL: the queue can only be right if the board is.
+        tv = track_gate.violations(roles)
+        if tv:
+            print(f"\nFAIL: {len(tv)} track-gate violation(s) (S&T-only insight rule, ROLE-SPEC 'Track gate'):")
+            for slug, msg in tv:
+                print(f"  - {slug}: {msg}")
+            rc = 1
+        blocked_in_manifest = [s for s in declared if s in known
+                               and track_gate.blocked(next(r for r in roles if r["_slug"] == s))]
+        if blocked_in_manifest:
+            print("\nFAIL: the queue manifest carries insight programs the track gate blocks:")
+            for x in blocked_in_manifest:
+                print(f"  - {x}")
             rc = 1
 
         if rc == 0:

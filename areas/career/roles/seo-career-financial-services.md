@@ -25,6 +25,8 @@ reviewed: ""
 sourced: 2026-10-07
 applied: ""
 revisit: "2026-11-10"
+program: insight
+track_class: unconfirmed
 ---
 # Sponsors for Educational Opportunity (SEO) — SEO Career — Financial Services
 
@@ -42,3 +44,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 
 ## Log
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep. career.seo-usa.org homepage retrieved; eligibility and deadlines not on it. Watch 48, revisit 2026-11-10.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (page states no tracks). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.

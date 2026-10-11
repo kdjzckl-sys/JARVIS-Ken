@@ -25,6 +25,8 @@ reviewed: ""
 sourced: 2026-10-04
 applied: ""
 revisit: "2026-11-15"
+program: insight
+track_class: unconfirmed
 ---
 
 # Macquarie - 2026 Insight Days, New York
@@ -41,3 +43,4 @@ None in CRM.
 ## Log
 - 2026-10-04 - lead from WebSearch; first-party requisition 404 (WebFetch) / empty shell (curl). Unverified, score 0.
 - 2026-10-05 — Re-verify. Req 19379 (2026 NY Insight Days) and 19381 (Houston) both 404 - that edition ran Jan 21-22, 2026 (snippet). macquarie.com US graduates-and-interns page (first-party, fetched) lists only the Summer Internship ("Penultimate-year students, graduating in 2028") and Graduate Program; Insight Days not listed. Last close "December 7, 2025" is snippet-only. unverified -> watch, revisit 2026-11-15 for a '2027 Macquarie Insight Days - New York' req. 2027 EMEA Spring Insight (Oct 12-Nov 30) is UK-only, not his.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (no readable posting; CGM coverage not confirmed first-party). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.

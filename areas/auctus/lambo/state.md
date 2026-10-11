@@ -1585,3 +1585,4 @@ The Agency Rutherford (41d, intent 39) — has active email path (justinassociat
 **Signal changes (since 2026-10-09 sweep):**
 
 No new log entries in the contacted/meeting pool dated 2026-10-09 or 2026-10-10 prior to sweep. Sourced backlog grew by 39 (new BMW batch — P&C insurance and other verticals), none in contacted/meeting pool. No new objections, replies, DM changes, budget cycles named, or explicit "not now." Both meeting deals carry identical dispatch notes from 10-08 as the most recent signal; no outcome logged for either since 09-02 (EFK) or 08-20 (BHS).
+- 2026-10-11 14:09 | Daily sweep: board regen + EFK Randy (37d, design-partner install angle, call or | slug: daily-sweep-board-regen-efk-randy-37d-design-par

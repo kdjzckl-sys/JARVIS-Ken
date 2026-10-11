@@ -26,6 +26,11 @@ reviewed: ""
 sourced: 2026-09-08
 applied: ""
 revisit: 2026-10-13
+program: insight
+track_class: buy-side
+st_track: "Public and Private Credit (Portfolio Analysis Group)"
+track_call: keep
+track_call_by: outcry
 ---
 
 # PGIM — 2027 Public and Private Credit, Sophomore Externship Program
@@ -334,3 +339,4 @@ the reason he is applying rather than as experience he already has.
 - 2026-10-04 - re-verified Workday CXS R-124932-2: canApply true, endDate 2026-10-19. 15 days - first item off the cap.
 - 2026-10-08 - re-verified: Workday CXS R-124932-2 endDate 2026-10-21, canApply true - 13 days left. `applied:` still empty.
 - 2026-10-09 — Workday CXS R-124932-2 re-read: canApply true, endDate 2026-10-21, Workday counter '11 days left to apply'. On the Piper precedent the req likely drops at the start of 10-21: submit by Tue 10-20. 12 days to the stated close. Enters the queue when Blackstone exits.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=buy-side (asset-manager fixed-income desk that works with traders and PMs; the compass names S&T in asset management). Kept at open. Apply ONLY through: Public and Private Credit (Portfolio Analysis Group). Buy-side call is OUTCRY's (keep), pending Kenneth.

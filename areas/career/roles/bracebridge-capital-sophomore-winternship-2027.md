@@ -28,6 +28,9 @@ sourced: 2026-10-09
 applied: ""
 revisit: ""
 resume_as_of: 2026-09-22
+program: insight
+track_class: st
+st_track: "Trading Floor department"
 ---
 
 # Bracebridge Capital — 2027 Sophomore Winternship
@@ -130,3 +133,4 @@ coverage is 50%. Every miss is a firm or format noun (bracebridge, boston, nbsp,
   - **Textarea:** "I'm usually the one setting the bar" is cut as self-important for a learning program. The ending is tied to the investment committee and the group project.
   - "International capital markets" is flagged as his to answer, not invented.
 - 2026-10-09 — Hunter daily: Greenhouse API 4729561005 re-read: 200, 'DEADLINE TO APPLY: October 16, 2026 at 12PM EST'. 7 days, noon. resume_as_of set to 2026-09-22, the S&T PDF's generation date (the FOMC and Trading Floor claims are content.py FOMC_B / TFLOOR_B).
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=st (fixed-income absolute-return fund; the program sits in the Trading Floor department). Kept at open. Apply ONLY through: Trading Floor department.

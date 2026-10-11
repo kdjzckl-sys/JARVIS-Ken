@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 88
 closes: 2026-10-28
-days_left: 18
+days_left: 17
 apply_url: https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/New-York-New-York/XMLNAME-2027-Invest-in-Success-Program--New-York-_R_1515362
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/td-securities-first-look-invest-in-success.md
-generated: 2026-10-10
+generated: 2026-10-11
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -97,7 +97,7 @@ What I have never had is a conversation with people who do this for a living abo
 - **School / degree / graduation:** Seton Hall University, Stillman School of Business — B.S. Mathematical Finance — expected May 2029.
 - **Class year:** Sophomore, Class of 2029.
 - **GPA:** 3.9 / 4.0.
-- **Area of interest (if asked to choose):** Global Markets (Sales & Trading). If it allows a second: Investment Banking.
+- **Area of interest (if asked to choose):** Global Markets (Sales & Trading). If it asks for a second, pick the other Global Markets desk (Fixed Income or U.S. Equities), not Investment Banking (S&T-only rule, 2026-10-11).
 - **How did you hear about the program?** Answer truthfully. If his only route was the Workday link in this packet: "TD Securities careers site."
 
 #### Referral angle

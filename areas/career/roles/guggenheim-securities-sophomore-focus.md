@@ -2,7 +2,7 @@
 employer: "Guggenheim Securities"
 role: "Sophomore FOCUS Program"
 lane: "s-and-t"
-status: "watch"
+status: killed
 term: "unknown"
 class_years: "stated: none for the current cycle. First-party description: \"individuals who have demonstrated resilience and excellence under challenging circumstances\"."
 eligible: "unclear"
@@ -24,7 +24,10 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-05
 applied: ""
-revisit: "2026-11-01"
+revisit: ""
+program: insight
+track_class: ib-only
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): sophomore IB pipeline; no markets track on record"
 ---
 # Guggenheim Securities — Sophomore FOCUS Program
 
@@ -42,3 +45,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 
 ## Log
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Watch, revisit 2026-11-01. The undergraduate feed is empty. The campus feed has only 2027 SA/Associate roles and London roles.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=ib-only (sophomore IB pipeline; no markets track on record). Status watch -> killed. File and packet kept as history; drafts.py retires the review draft. Revisit 2026-11-01 cleared.

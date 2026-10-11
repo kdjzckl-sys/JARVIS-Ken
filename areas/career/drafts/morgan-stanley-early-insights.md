@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 87
 closes: 2026-10-30
-days_left: 20
+days_left: 19
 apply_url: https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/pl/2/opp/22166-Morgan-Stanley-2026-Early-Insights-Program/en-GB
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/morgan-stanley-early-insights.md
-generated: 2026-10-10
+generated: 2026-10-11
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -80,10 +80,10 @@ contact block first, name first, sections intact). The keyword report is meaning
 - Co-Vice President, Hall Street Fund (student-managed investment fund): oversee the pitch process and interview incoming analysts. Authored the healthcare thesis behind the fund's 200-share Merck & Co. allocation.
 
 ### Statement: "Why are you interested in this program?"
-I want to see how a trading desk prices what I have only been able to model from outside it. This fall I built an ordered-logit model of FOMC decisions and scored it walk-forward across 233 meetings. It reached 84.6% directional accuracy, against 68.7% for always predicting a hold. Against the fed funds futures strip it lost, by 18.5 points at equal false-alarm cost, and I published the loss. I also built a limit order book simulator calibrated to 1.2 million NASDAQ order-book messages, and the real data falsified five of my parameters. That is why Sales & Trading comes first for me. My deal-sourcing internship at Acquisition Network is why Investment Banking and Global Capital Markets come next. A firmwide program with a case study on the agenda is the fastest way to see how those businesses connect. I am a Mathematical Finance sophomore at Seton Hall and Co-Vice President of the Hall Street Fund.
+I want to see how a trading desk prices what I have only been able to model from outside it. This fall I built an ordered-logit model of FOMC decisions and scored it walk-forward across 233 meetings. It reached 84.6% directional accuracy, against 68.7% for always predicting a hold. Against the fed funds futures strip it lost, by 18.5 points at equal false-alarm cost, and I published the loss. I also built a limit order book simulator calibrated to 1.2 million NASDAQ order-book messages, and the real data falsified five of my parameters. That is why I am applying for Sales & Trading. My deal-sourcing internship at Acquisition Network taught me how slowly a deal moves, and that I want the faster feedback of markets. I am a Mathematical Finance sophomore at Seton Hall and Co-Vice President of the Hall Street Fund.
 
 ### Short-answer bank
-**Which business area interests you most?** Sales & Trading, then Investment Banking and Global Capital Markets. Both of my independent projects are markets questions: Fed decisions and order-book behavior. The banking interest comes from the Acquisition Network seat, where I screened 300+ lower middle-market targets.
+**Which business area interests you most?** Sales & Trading. Both of my independent projects are markets questions: Fed decisions and order-book behavior. *(If the form forces a second choice, pick the nearest markets-side option it offers. Investment Banking and Global Capital Markets are off the table under the 2026-10-11 S&T-only rule.)*
 
 **Describe a market topic you have been following (≤100 words).** What a rules-based model of the Fed can and cannot see. I fitted one to 36 years of FOMC decisions. Scored walk-forward, it gets 84.6% of directional calls right, against 68.7% for always predicting a hold. The fed funds futures strip still beats it by 18.5 points at equal false-alarm cost. I don't yet know what the market is pricing that the model misses. That is the first thing I would ask a rates trader.
 

@@ -17,6 +17,23 @@ Hunter owns openings. Extro owns people. `belfort` owns interview prep once some
 
 ---
 
+# STANDING RULE, 2026-10-11: INSIGHT PROGRAMS ARE S&T-ONLY. READ BEFORE SOURCING.
+
+Kenneth: *"I only want S&T related tracks for insight programs no IB unless the S&T track is through that."*
+Keep S&T / markets / prop / market-making programs. A bank-wide program counts **only through its Markets track**
+(`markets-scoped`, `st_track:` names it, every answer written for Markets). IB-only and no-markets programs are
+`killed`. Buy-side investing programs need an explicit `track_call`; Kenneth's call wins over OUTCRY's.
+Schema and classes: `ROLE-SPEC.md` "Track gate". Enforced by `bin/career/track_gate.py` **before score**, inside
+`queue_query.py --check`, `undated.py` and `drafts.py`. **A fit score never overrides it. Do not source IB-only insight days.**
+
+OUTCRY's 2026-10-11 pass classified the 43 live insight programs. 14 dropped to `killed`: William Blair, Houlihan
+Lokey IB Insight Day, Moelis LDP, Moelis Discovery, Centerview, KeyBanc, Scotiabank Houston IB, Guggenheim FOCUS, BNY
+Summit, Wells Fargo Discovery, Evercore WM panel, BCG Launch, KPMG Advisory, Bain BEL. Two more are buy-side drops:
+PGIM Real Estate and Point72 Coffee Chats. 7 are held `unconfirmed`: JPM Fellowship, Barclays Discovery, RBC,
+Raymond James, Stifel, Macquarie, SEO. Run `py bin/career/track_gate.py` for the live list.
+
+---
+
 # 0. THE ONLY NUMBER THAT MATTERS: **1 SUBMISSION ON RECORD, 0 THROUGH THE REVIEW FOLDER**
 
 **Blackstone Future Leaders closes TONIGHT, 10-09 11:59PM EST (0 days).** It was re-verified live at ~10:30 ET
@@ -37,9 +54,9 @@ submitted**. Closed this week with `applied:` empty: Piper (10-09), Deutsche Ban
 
 | Status | Count | Change today |
 |---|---|---|
-| Live queue (dated, <=5) | **5** | Blackstone, NEA, Bracebridge, William Blair, HL (Piper out, Bracebridge in at 01:07) |
+| Live queue (dated, <=5) | **5** | **10-11 rebuild (OUTCRY, S&T-only gate): NEA, Bracebridge, PGIM Credit, TD (Markets), MS Early Insights (S&T). William Blair + HL killed (IB-only).** Was: Blackstone, NEA, Bracebridge, William Blair, HL |
 | `open` | **48** | +MS Early Insights (watch -> open); the 01:05 OUTCRY small-firm pass added 10 |
-| Deferred, dated, above cap | **8** | PGIM 10-21, Moelis 10-22, Citi 10-23 (no packet), TD 10-28, **MS EI 10-30 est (no packet)**, Evercore x2 11-15, KP 2027-01-31 |
+| Deferred, dated, above cap | **3** | **10-11:** Evercore ISI S&T 11-15, Evercore SA (M&A) 11-15, KP 2027-01-31. Citi Early ID (Markets) 10-23 est is `unverified`. Moelis killed (IB-only). PGIM, TD, MS EI moved into the queue |
 | `watch` | **66** | +Bracebridge Investment Operations (61); -MS Early Insights |
 | `killed` | **31** | none new as files; 46 sweep kills recorded below |
 | `closed` | **27** | +Piper Eq S&T |

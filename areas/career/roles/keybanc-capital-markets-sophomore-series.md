@@ -2,7 +2,7 @@
 employer: "KeyBanc Capital Markets"
 role: "Investment Banking Sophomore Series"
 lane: "s-and-t"
-status: "unverified"
+status: killed
 term: "Session series Dec-Feb (prior cycle: mid-December 2025 to early February 2026)"
 class_years: "UNVERIFIED. Prior cycle per school listings: graduating December 2027 - May 2028 (class of 2028). One aggregator says the series covers IB, equity research and sales and trading."
 eligible: "unclear"
@@ -25,7 +25,10 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-07
 applied: ""
-revisit: "2026-10-20"
+revisit: ""
+program: insight
+track_class: ib-only
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): Investment Banking Sophomore Series; markets angle thin"
 ---
 # KeyBanc Capital Markets — Investment Banking Sophomore Series
 
@@ -43,3 +46,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 
 ## Log
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep. Aggregator/school-listing only; prior deadline Nov 3 2025. Unverified, revisit 2026-10-20.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=ib-only (Investment Banking Sophomore Series; markets angle thin). Status unverified -> killed. File and packet kept as history; drafts.py retires the review draft. Revisit 2026-10-20 cleared.

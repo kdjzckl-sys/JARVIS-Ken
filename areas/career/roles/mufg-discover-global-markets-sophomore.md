@@ -26,6 +26,9 @@ reviewed: ""
 sourced: 2026-10-07
 applied: ""
 revisit: "2026-12-15"
+program: insight
+track_class: st
+st_track: "Global Markets"
 ---
 # MUFG — Discover MUFG Global Markets: Summer Intern Program
 
@@ -43,3 +46,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 
 ## Log
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep from school career-center listings (Rutgers, UNC). No first-party page found in one search. Unverified, revisit 2026-12-15.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=st (Global Markets-only session). Kept at unverified. Apply ONLY through: Global Markets.

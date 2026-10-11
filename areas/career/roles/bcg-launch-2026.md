@@ -2,7 +2,7 @@
 employer: Boston Consulting Group (BCG)
 role: BCG Launch — an undergraduate and non-MBA master's virtual series
 lane: corp-dev
-status: watch
+status: killed
 term: Virtual series; registration opens six weeks before sessions
 class_years: "Verbatim: \"Undergraduate and non-MBA master's students from all fields and backgrounds attending a college or university in the U.S. or Canada are welcome to register and participate.\" Also verbatim: \"Please note: signing up for BCG Launch is not a job application.\" NO class year, GPA, major or demographic bar stated."
 eligible: yes
@@ -23,7 +23,10 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-10-15
+revisit: ""
+program: insight
+track_class: non-markets
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): consulting insight series"
 ---
 
 # BCG — Launch (and the only door it opens)
@@ -110,3 +113,4 @@ a substitute for your personal insights, voice, or experiences**."*
 - 2026-09-08 — `revisit: 2026-10-06`; registration opens six weeks before unpublished session dates,
   so monthly checking is the most that is useful.
 - 2026-10-08 - revisit passed unactioned; no new first-party read this pass (budget went to the 14-day window). Re-dated, not re-scored.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=non-markets (consulting insight series). Status watch -> killed. File and packet kept as history; drafts.py retires the review draft. Revisit 2026-10-15 cleared.

@@ -23,6 +23,9 @@ cv_variant: "S&T"
 sourced: 2026-08-11
 applied: ""
 revisit: 2026-11-15
+program: insight
+track_class: st
+st_track: "Trading"
 ---
 
 # Hudson River Trading — Inside HRT
@@ -202,3 +205,4 @@ you are not on the list you find out after it closed.
 - 2026-08-24 - Re-verified LIVE first-party. **Eligibility unchanged, re-quoted verbatim: "Inside HRT is a three-day immersive program for first and second-year students."** The four-gates-on-one-page read re-confirmed for a fourth pass - SWE and Algo Dev Summer 2027 both **"For 2028 Grads"**, Explore HRT **"2028 graduates"**, full-time **"graduating from a bachelor's, master's, or PhD program in 2027"** - and Inside HRT remains the only listing naming first- and second-year students. Location re-confirmed **New York City**, Spring.
 - 2026-08-24 - **APPLY-URL PROBLEM FOUND HERE, and it is a partial one - stated honestly rather than papered over.** The board carried a *navigation instruction* ("go to `/student-opportunities/` and find the Inside HRT button"), not a URL at all, which is precisely the blind spot lesson les-00001 exists to close. The page's own Inside HRT href is **`/hrt-job/inside-hrt`** - and that path **404s on direct retrieval, with and without a trailing slash.** Per the standing board rule a 404 on a linked subpage is a fetch artifact, **not evidence the programme is gone**, and the parent page still lists it live; **held unchanged.**
 - 2026-08-24 - **A verified working first-party alternative WAS found: HRT's Campus Talent Community at `https://job-boards.greenhouse.io/hrttalentcommunity/jobs/3432773`** (301 redirect from the older `boards.greenhouse.io` host). It renders, it is live, and it carries an explicit **"early student programs"** notification preference described for **"first or second year undergraduate students"** - so it is a real route onto the Inside HRT notification list rather than a guess. **The honest cost: that form asks for a Resume/CV attachment.** The apply queue has described this item as "~2 min, no CV" for five passes. **That is no longer accurate for the route that actually works**, and the queue has been corrected rather than left flattering. Score unchanged at **79**.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=st (HFT prop firm). Kept at watch. Apply ONLY through: Trading.

@@ -25,6 +25,9 @@ reviewed: ""
 sourced: 2026-10-05
 applied: ""
 revisit: "2026-11-15"
+program: insight
+track_class: markets-scoped
+st_track: "Global Markets"
 ---
 # UBS — Tomorrow's Talent Program - Investment Banking Insights Day - NY
 
@@ -42,3 +45,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 
 ## Log
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Watch, revisit 2026-11-15. London Tomorrow's Talent (351789) is UK, not his.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (covers Global Banking, Global Markets and Equity Research). Kept at watch. Apply ONLY through: Global Markets.

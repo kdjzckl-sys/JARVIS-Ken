@@ -25,6 +25,11 @@ reviewed: ""
 sourced: 2026-08-31
 applied: ""
 revisit: "2027-01-15"
+program: insight
+track_class: buy-side
+st_track: "Trading / Citadel Securities if a track is offered"
+track_call: keep
+track_call_by: outcry
 ---
 
 # Citadel — Discover Citadel
@@ -94,3 +99,4 @@ inconvenient here. No referral path.**
   programmes URL, so the source URL the old file carried had moved as well.
 - 2026-10-01 — revisit: **inconclusive fetch artifact, not death — re-dated 5 days.** `citadel.com/careers/programs-and-events/` returned HTTP 403 to both WebFetch and a plain curl; so did `citadel.com/careers/programs-and-events/discover-citadel/`, `.../discover-citadel/apply` and `citadelsecurities.com/careers/programs-and-events/discover-citadel-securities/`. **Lead only (search-index snippets of Citadel's own domain, NOT retrieved, NOT a source):** an `/apply` URL exists for Discover Citadel, and the snippet reads *"must be a first-year or second-year student (with a graduation date between December 2027 – June 2029)"*, with US/Europe/APAC regional events and Sydney *"in early September 2026"*. **If that retrieves first-party it contradicts this file's "invitation-only, no application surface" premise** and puts his class (June 2029) inside the window — confirm in Kenneth's own interactive browser, not headless. Score held at 58, `watch`. `revisit: 2026-10-06`.
 - 2026-10-07 — OUTCRY S&T insight sweep: citadel.com Discover page 403 to fetcher (one attempt). Aggregator (as of 2026-09-27) lists the US Discover with deadline 2027-03-05 and program early April 2027, NYC, first- and second-year undergraduates — estimated, not first-party. Not a 21-day item. revisit 10-06 -> 2027-01-15.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=buy-side (multi-strategy fund + market maker; invitation-only, nothing to submit). Kept at watch. Apply ONLY through: Trading / Citadel Securities if a track is offered. Buy-side call is OUTCRY's (keep), pending Kenneth.

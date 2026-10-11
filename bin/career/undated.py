@@ -77,6 +77,9 @@ import re
 import datetime
 import pathlib
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import track_gate  # noqa: E402  (S&T-only insight rule, 2026-10-11)
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ROLES = ROOT / "areas" / "career" / "roles"
 QUEUE = ROOT / "areas" / "career" / "apply-queue.md"
@@ -180,6 +183,8 @@ def load():
             continue
         if DATE_RE.match(str(fm.get("closes", "")).strip()):
             continue                      # dated -> queue_query.py owns it
+        if track_gate.blocked(dict(fm, _slug=p.stem)):
+            continue                      # S&T-only insight rule 2026-10-11; score never overrides it
         lv = last_verified(fm, body)
         rows.append({
             "slug": p.stem,

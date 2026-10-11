@@ -25,6 +25,9 @@ reviewed: ""
 sourced: 2026-10-05
 applied: ""
 revisit: "2027-01-05"
+program: insight
+track_class: markets-scoped
+st_track: "Global Markets Americas"
 ---
 # SMBC Americas — SMBC Launch - Sophomore Program
 
@@ -42,3 +45,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 
 ## Log
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Watch, revisit 2027-01-05. Distributed via Handshake and the SMBC Talent Network, which requires an account Kenneth creates himself.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (front-office program covering Global Markets Americas). Kept at watch. Apply ONLY through: Global Markets Americas.

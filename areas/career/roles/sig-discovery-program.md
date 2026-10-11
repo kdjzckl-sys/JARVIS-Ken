@@ -29,6 +29,9 @@ reviewed: "2026-10-01 (self-review by hunter, one pass - not a fresh-context rev
 sourced: 2026-08-31
 applied: ""
 revisit: 2026-11-09  # one week before the sibling tracks close 2026-11-16; Capital Markets states no date
+program: insight
+track_class: st
+st_track: "Capital Markets (req 11259) or Quantitative Trading"
 ---
 
 # Susquehanna International Group — Discovery Program
@@ -197,3 +200,4 @@ Still on file, all cold and not SIG employees: `joseph-sellitto.md` (Global Exec
 - 2026-09-29 — cv_route.py claims: packet cites Stillman Exchange, which the attached S&T page does not carry (Stillman came off S&T by Kenneth's instruction 2026-09-21, bin/resume/README.md; the fitter does not ship it on BUYSIDE-SELLSIDE either). packet -> `drafted-stale` (Stillman cited in bullets and/or short answers; rebuild needed, not a one-line cut). Undated and not in the live queue, so no deadline is lost.
 - 2026-10-01 — packet rebuilt without Stillman citation; ATS pass (exit 0, hard checks pass, 36.7% keyword coverage). Posting re-read in full first-party (API + public page, HTTP 200): live, `applyable true`, eligibility line unchanged, still no stated deadline; saved to `postings/sig-discovery-program.txt`. Referral: `devang-patel.md` (SIG equity options trader, 1st-degree, never messaged) now in CRM. The 11259 text does not mention Summer 2028 internships, so `score_note`'s "explicitly the on-ramp" is not supported by this page — left for the reviewer.
 - 2026-10-01 — reviewer (self, one pass): every number checked against the S&T PDF (300+, 100+, 200 shares, 233, 84.6%, 68.7%, 18.5, 1.2M, five params, 59/60, six names, 8 systems, 970+, $59.5B, 3.9, May 2029). No unsupported claim found. One revision: the statement opened on the GPA, which reads like any other sophomore's. It now opens on the NASDAQ-calibrated order book, the most relevant thing he has done for a market maker, and the duplicate order-book sentence was cut from paragraph two. Referral: devang-patel.md (SIG options trader, 1st-degree, never messaged) surfaced by the rebuild; extro already has a draft staged 10-12, so no new ask was generated.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=st (markets firm; Capital Markets and QT tracks). Kept at open. Apply ONLY through: Capital Markets (req 11259) or Quantitative Trading.

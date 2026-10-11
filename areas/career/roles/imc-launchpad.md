@@ -26,6 +26,9 @@ reviewed: ""
 sourced: 2026-10-07
 applied: ""
 revisit: "2026-11-15"
+program: insight
+track_class: st
+st_track: "Trading"
 ---
 # IMC Trading — IMC Launchpad
 
@@ -43,3 +46,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 
 ## Log
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep. First-party program page verified (eligibility, Chicago); no dates, status or apply link published. Watch 58, revisit 2026-11-15.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=st (market maker; trading track). Kept at watch. Apply ONLY through: Trading.

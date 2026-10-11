@@ -2,7 +2,7 @@
 employer: "Moelis & Company"
 role: "2026 Leadership Development Program - New York"
 lane: "s-and-t"
-status: "open"
+status: killed
 term: "Virtual, 2026-12-03 to 2026-12-04 (mandatory full attendance)"
 class_years: "\"a scheduled graduation date between December 2028 and May 2029\"; site: \"Select, high-achieving college sophomores\""
 eligible: "yes"
@@ -26,6 +26,9 @@ sourced: 2026-10-05
 applied: ""
 revisit: ""
 resume_as_of: 2026-09-22
+program: insight
+track_class: ib-only
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): Moelis is advisory-only; no S&T track (its Capital Markets group is advisory)"
 ---
 # Moelis & Company — 2026 Leadership Development Program - New York
 
@@ -89,3 +92,4 @@ None in CRM (Moelis re-grepped 2026-10-05, zero files). Apply cold.
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Split out from moelis-discovery-and-ldp.md. Verified first-party on tal.net: closes 2026-10-22 11:55pm ET (stated).
 - 2026-10-08 - re-verified: tal.net page returns 200; 10-05 read (2026-10-22 11:55pm ET) stands - 14 days left. `applied:` still empty.
 - 2026-10-09 — tal.net opp 445 re-read: 200; 'by end of day Thursday, October 22nd at 11:55pm ET'; 'graduation date between December 2028 and May 2029'. 13 days.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=ib-only (Moelis is advisory-only; no S&T track (its Capital Markets group is advisory)). Status open -> killed. File and packet kept as history; drafts.py retires the review draft.

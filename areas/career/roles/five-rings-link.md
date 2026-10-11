@@ -27,6 +27,9 @@ reviewed: "2026-10-09"
 sourced: 2026-08-08
 applied: ""
 revisit: ""
+program: insight
+track_class: markets-scoped
+st_track: "Quantitative Trading (department of interest on the form)"
 ---
 
 # Five Rings LLC — LINK 2027: Software Development Intensive Program
@@ -145,3 +148,4 @@ The builder page is the `AI FOUNDER` variant. Switching is a `cv_route` decision
   - Added a "why a developer program" answer, using the 8 shipped systems as his production evidence and stating the Linux/network/C++ gap plainly. The generic "Why LINK" line is rewritten around the posting's own syllabus.
   - Department kept at Quantitative Trading. The reviewer argued for Software Development, but QT is the true answer and picking SD to look like a fit would misstate his interest. Recorded as his call.
   - **Not raised by the reviewer:** LINK[0] Jan 4-8 clashes with the Bracebridge Sophomore Winternship (same week). The session advice now says so.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (prop firm; software intensive, applied to through the QT department). Kept at open. Apply ONLY through: Quantitative Trading (department of interest on the form).

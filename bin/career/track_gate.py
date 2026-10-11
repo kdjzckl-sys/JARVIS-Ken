@@ -127,8 +127,9 @@ def violations(roles):
             continue
         if tc in BLOCKED or (tc == "buy-side" and why):
             out.append((slug, "dropped by the S&T-only rule but status is still %s (set killed, keep the file)" % status))
-        elif tc in HOLD and status == "open":
-            out.append((slug, "markets track unconfirmed but status is open (watch until confirmed)"))
+        elif tc in HOLD:
+            if status == "open":    # watch / unverified is the intended resting state
+                out.append((slug, "markets track unconfirmed but status is open (watch until confirmed)"))
         elif why:
             out.append((slug, why))
         if tc == "buy-side" and str(r.get("track_call_by", "")).strip().lower() not in ("outcry", "kenneth"):

@@ -2,7 +2,7 @@
 employer: "Wells Fargo"
 role: "Sophomore Discovery Fellowship Program"
 lane: "s-and-t"
-status: "unverified"
+status: killed
 term: "Paid six-week summer fellowship, Charlotte NC (prior cycle)"
 class_years: "UNVERIFIED. Prior cycle per aggregators: 'current sophomores pursuing a bachelor's degree with an expected graduation date in December 2027 or May/June 2028'."
 eligible: "unclear"
@@ -25,7 +25,10 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-07
 applied: ""
-revisit: "2027-01-15"
+revisit: ""
+program: insight
+track_class: non-markets
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): company-wide job shadowing, not markets; possibly discontinued"
 ---
 # Wells Fargo — Sophomore Discovery Fellowship Program
 
@@ -43,3 +46,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 
 ## Log
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep. Aggregator-only; one aggregator says it is no longer listed on wellsfargojobs.com. Unverified, revisit 2027-01-15 alongside the Summer 2028 CIB Markets SA opening.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=non-markets (company-wide job shadowing, not markets; possibly discontinued). Status unverified -> killed. File and packet kept as history; drafts.py retires the review draft. Revisit 2027-01-15 cleared.

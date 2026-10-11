@@ -36,6 +36,7 @@ DRAFTS_DIR = os.path.join(REPO, "areas", "career", "drafts")
 PROFILE = os.path.join(REPO, "areas", "career", "profile.yml")
 sys.path.insert(0, HERE)
 import cv_route  # noqa: E402  (same directory; the variant table + frontmatter parser)
+import track_gate  # noqa: E402  (S&T-only insight rule, 2026-10-11)
 
 LIVE = ("open", "unverified")
 KEEP_FIELDS = ("review", "reviewed_on", "submitted", "submitted_on")
@@ -203,6 +204,10 @@ def main():
         if not fm or fm.get("status") not in LIVE:
             continue
         slug = os.path.splitext(os.path.basename(p))[0]
+        # S&T-only insight rule (2026-10-11): a blocked insight program never reaches the
+        # review folder, whatever its status or score says. See track_gate.py.
+        if track_gate.blocked(dict(fm, _slug=slug)):
+            continue
         packet = packet_section(txt)
         # A `## Packet` HEADING IS NOT A PACKET, and keying off the heading inflated this
         # index for weeks. On 2026-09-22 two live role files carried a `## Packet` section

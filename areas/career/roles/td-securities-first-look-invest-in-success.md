@@ -27,6 +27,9 @@ reviewed: "2026-10-07"
 sourced: 2026-10-05
 applied: ""
 revisit: ""
+program: insight
+track_class: markets-scoped
+st_track: "Global Markets (Fixed Income / U.S. Equities)"
 ---
 # TD Securities — First Look: Sales & Trading Insights Program / Invest in Success Program
 
@@ -85,7 +88,7 @@ What I have never had is a conversation with people who do this for a living abo
 - **School / degree / graduation:** Seton Hall University, Stillman School of Business — B.S. Mathematical Finance — expected May 2029.
 - **Class year:** Sophomore, Class of 2029.
 - **GPA:** 3.9 / 4.0.
-- **Area of interest (if asked to choose):** Global Markets (Sales & Trading). If it allows a second: Investment Banking.
+- **Area of interest (if asked to choose):** Global Markets (Sales & Trading). If it asks for a second, pick the other Global Markets desk (Fixed Income or U.S. Equities), not Investment Banking (S&T-only rule, 2026-10-11).
 - **How did you hear about the program?** Answer truthfully. If his only route was the Workday link in this packet: "TD Securities careers site."
 
 #### Referral angle
@@ -102,3 +105,5 @@ What I have never had is a conversation with people who do this for a living abo
 - 2026-10-07 — LIVE. OUTCRY S&T insight sweep found req R_1515362 '2027 Invest in Success Program (New York)' posted TODAY on TD Workday (CXS API: startDate 2026-10-07, endDate 2026-10-28, canApply true). Verbatim: 'Sophomores currently enrolled in a bachelor's degree program (Class of 2029)'; 'Application deadline: Wednesday, October 28, 2026 11:59 PM ET'; program January 19 & 20, 2027; notification by 2027-01-08; essay ≤300 words attached as a secondary document under Resume/CV; 'Receive guaranteed on-site interviews for TD Securities' 2028 U.S. Summer Analyst Program'. watch 50 -> open 88. First Look: Sales & Trading Insights has NOT posted (Workday search 'First Look' / 'Sales & Trading Insights' returns nothing relevant) — when it does, it gets its own role file. crm_link reid-noch.md (VP S&T, TD Securities) retained.
 - 2026-10-07 — reviewer: added the missing 'at equal false-alarm cost' unit to the 18.5-point figure; 'run' -> 'oversee' on the fund pitch process; rewrote the essay opening (cut header info, now leads on the published loss); added the D2D sales line and the investment-committee line the posting's sales/teamwork asks were missing; cut 'desk by desk' (overstated the program, that list is from the SA section); 'how did you hear' made Kenneth's answer, not a guess. Rejected as unsupported-claim findings: 'published the loss', CIMs/P&Ls, May 2029, all verbatim in the S&T resume (the reviewer saw a truncated profile). Draft defect: the first essay dropped the unit qualifier from a resume number.
 - 2026-10-09 — Workday CXS R_1515362 re-read: canApply true, endDate 2026-10-28, counter '18 days left to apply'; body 'Application deadline: Wednesday, October 28, 2026 11:59 PM ET' and 'Sophomores currently enrolled in a bachelor's degree program (Class of 2029)'. The endDate is the stated day, so the req may drop at the start of 10-28 (Piper precedent): submit by 10-27. 19 days.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (IB + Global Markets program). Kept at open. Apply ONLY through: Global Markets (Fixed Income / U.S. Equities).
+- 2026-10-11 - OUTCRY: area-of-interest second choice changed from Investment Banking to the other Global Markets desk (S&T-only rule). Essay unchanged (287 words, already markets-led).

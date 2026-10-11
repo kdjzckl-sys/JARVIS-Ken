@@ -39,6 +39,35 @@ GitHub internship lists, university career blogs, Wall Street Friends — all fi
 
 ---
 
+## Track gate - insight programs are S&T-only (standing rule, 2026-10-11)
+
+Kenneth, verbatim: *"I only want S&T related tracks for insight programs no IB unless the S&T
+track is through that."*
+
+| `track_class` | Meaning | Surfaces? |
+|---|---|---|
+| `st` | The program itself is sales & trading / markets. **Prop and market-making count.** | yes |
+| `markets-scoped` | Bank-wide or combined (IB + Markets). `st_track:` **must** name the Markets/S&T track. Packet, essays and every "why" answer go to that track, never IB. | yes, through `st_track` only |
+| `unconfirmed` | Multi-division, and no first-party page yet names a Markets track. | **no**: `watch` until confirmed |
+| `ib-only` | Advisory / M&A is the only track. | **no**: `killed` |
+| `non-markets` | No markets track at all (consulting, corporate functions, wealth). | **no**: `killed` |
+| `buy-side` | Investing rather than trading (credit, equity research, real estate, quant funds). Needs `track_call: keep\|drop` and `track_call_by: outcry\|kenneth`. **Kenneth's call wins.** | only with `track_call: keep` |
+
+**This is a scope rule, not a fit score, and no score buys past it.** `bin/career/track_gate.py` runs
+before score in `queue_query.py`, `undated.py` and `drafts.py`. On 2026-10-10 two IB-only insight days
+(William Blair 77, Houlihan Lokey 82) held queue slots 3 and 4 because nothing checked the track.
+
+- **Fail-closed.** A role whose title reads as an insight program (insight, discovery, early ID, explore,
+  externship, sophomore series/summit, coffee chat, sneak peek ...) and carries no `track_class` is
+  blocked, and `queue_query.py --check` FAILs until a pass classifies it. Exempt a false hit with
+  `program: not-insight` and say why in the `## Log`.
+- **A dropped program is `killed`, never deleted.** `drop_reason:` records why, the packet stays as
+  history, `revisit:` is cleared, and drafts.py retires its review draft.
+- **Scope:** insight / discovery / early-ID programs only. Full summer-analyst seats and VC/founder
+  fellowships are not touched by this rule.
+
+---
+
 ## Frontmatter schema
 
 ```yaml
@@ -70,6 +99,13 @@ cv_variant: MASTER | FINANCE | "S&T" | IB | "BUYSIDE-SELLSIDE" | SALES | "AI FOU
 sourced: YYYY-MM-DD
 applied: ""
 revisit: ""                        # watch items — when it becomes his cycle
+# insight programs only (Track gate, 2026-10-11):
+program: insight | not-insight     # not-insight exempts a detector false hit
+track_class: st | markets-scoped | unconfirmed | ib-only | non-markets | buy-side
+st_track: ""                       # REQUIRED for markets-scoped: the Markets/S&T track applied to
+track_call: keep | drop            # REQUIRED for buy-side
+track_call_by: outcry | kenneth    # Kenneth's call wins
+drop_reason: ""                    # set when the gate drops it (status: killed)
 ---
 ```
 
@@ -165,3 +201,5 @@ Language to watch for: *"approaching their final year"*, *"penultimate year"*,
   Packets build from `compass.md` + `memory.md` + the profile table in `.claude/agents/hunter.md`.
   The gap is flagged in every brief until resolved.
 - **Killed stays killed.** The reason is recorded so no future pass re-sources it.
+- **Insight programs are S&T-only** (Track gate above, 2026-10-11). Never source, score up, packet or
+  queue an IB-only insight program. A bank-wide one is worked only through its Markets track.

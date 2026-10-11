@@ -27,6 +27,8 @@ reviewed: ""
 sourced: 2026-10-07
 applied: ""
 revisit: "2026-11-15"
+program: insight
+track_class: unconfirmed
 ---
 # Raymond James — Sophomore Opportunities
 
@@ -44,3 +46,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 
 ## Log
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep. First-party Yello req retrieved: 'Sophomore Opportunities', 'Registration is closed for this job'. raymondjames.com sophomore page timed out (one attempt, skipped). Watch 44, revisit 2026-11-15.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (program list not published). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.

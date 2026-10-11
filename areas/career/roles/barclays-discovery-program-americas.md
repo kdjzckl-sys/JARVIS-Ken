@@ -25,6 +25,8 @@ reviewed: ""
 sourced: 2026-10-05
 applied: ""
 revisit: "2026-10-20"
+program: insight
+track_class: unconfirmed
 ---
 # Barclays — Discovery Program
 
@@ -43,3 +45,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 ## Log
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Watch, revisit 2026-10-20. The hub still shows prior-cycle copy ('2027 internship').
 - 2026-10-07 — OUTCRY S&T insight sweep re-verify: hub unchanged — still links the 2025 req 87270904032 for all regions, no dates, 'two years away from graduation', '2027 internship' copy. No new Americas req. Watch 45, revisit 2026-10-20 holds.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (prior-cycle copy only; tracks unknown). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.

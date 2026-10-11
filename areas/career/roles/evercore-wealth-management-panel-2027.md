@@ -2,7 +2,7 @@
 employer: Evercore Group L.L.C.
 role: Evercore 2027 Summer Internship Wealth Management Panel
 lane: s-and-t
-status: watch
+status: killed
 term: One virtual panel + networking event, 2026-09-17
 class_years: "stated: none. The only audience language on the posting is \"a panel and networking event for prospective 2027 Interns\" — no class year, no graduation window, no eligibility section exists on the page."
 eligible: unclear
@@ -25,6 +25,9 @@ reviewed: ""
 sourced: 2026-09-07
 applied: ""
 revisit: ""
+program: insight
+track_class: non-markets
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): Wealth Management panel; event date 2026-09-17 has passed"
 ---
 
 # Evercore — 2027 Summer Internship Wealth Management Panel
@@ -76,3 +79,4 @@ rules in either direction. The 45 reflects the likelihood, not a fabricated excl
   pass does not surface "an open Evercore event" and treat it as an opportunity without noticing
   it belongs to the class of 2028. **The Evercore item that matters is
   `evercore-summer-analyst-2028.md`, opening tomorrow.**
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=non-markets (Wealth Management panel; event date 2026-09-17 has passed). Status watch -> killed. File and packet kept as history; drafts.py retires the review draft.

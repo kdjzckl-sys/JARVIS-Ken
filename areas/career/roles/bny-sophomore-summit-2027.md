@@ -2,7 +2,7 @@
 employer: "BNY"
 role: "Sophomore Summit"
 lane: "s-and-t"
-status: "watch"
+status: killed
 term: "Summer 2027 — \"three dynamic sessions across six weeks\" (virtual); Business & Corporate track Wednesdays May 26, June 9, June 23 (year not printed beside dates)"
 class_years: "\"Undergraduate second-year students pursuing a bachelor's degree at an accredited college/university\" with an \"expected graduation date of December 2028 or May 2029.\" (first-party)"
 eligible: "yes"
@@ -23,7 +23,10 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-07
 applied: ""
-revisit: "2027-01-11"
+revisit: ""
+program: insight
+track_class: non-markets
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): Business & Corporate Functions or Engineering tracks only"
 ---
 # BNY — Sophomore Summit
 
@@ -41,3 +44,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 
 ## Log
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep. First-party BNY pre-internship page retrieved: 2027 Sophomore Summit, grads Dec 2028/May 2029, registrations open 2027-01-11, no markets track named. Watch 60, revisit on open date.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=non-markets (Business & Corporate Functions or Engineering tracks only). Status watch -> killed. File and packet kept as history; drafts.py retires the review draft. Revisit 2027-01-11 cleared.

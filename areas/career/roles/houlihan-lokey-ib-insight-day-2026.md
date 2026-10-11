@@ -2,7 +2,7 @@
 employer: "Houlihan Lokey"
 role: "2026 Houlihan Lokey Investment Banking Insight Day"
 lane: "s-and-t"
-status: "open"
+status: killed
 term: "One-day in-person event: New York 2026-11-10 / Chicago 2026-12-03"
 class_years: "\"Current undergraduate sophomores (Class of 2029)\""
 eligible: "yes"
@@ -26,6 +26,9 @@ sourced: 2026-10-05
 applied: ""
 revisit: ""
 resume_as_of: 2026-09-22
+program: insight
+track_class: ib-only
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): IB-only insight day"
 ---
 # Houlihan Lokey — 2026 Houlihan Lokey Investment Banking Insight Day
 
@@ -83,3 +86,4 @@ None in CRM (Houlihan re-grepped 2026-10-05, zero files). Apply cold.
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Verified first-party (Workday CXS JSON: startDate 2026-10-01, endDate 2026-10-19; body: 'by Monday, October 19, 2026'). Packet-eligible. No packet this pass, and the essay must be his own per HL's AI note.
 - 2026-10-08 - re-verified: Workday CXS R3628 endDate 2026-10-19, body "by Monday, October 19, 2026" - 11 days left. `applied:` still empty.
 - 2026-10-09 — Workday CXS R3628 re-read: canApply true, endDate 2026-10-19, Workday's own counter '9 days left to apply'; body still 'Current undergraduate sophomores (Class of 2029)'. Piper's R-100702 vanished at the START of its endDate (gone by 01:07 ET on 10-09), so treat Sun 10-18 as the real last evening. 10 days to the stated close.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=ib-only (IB-only insight day). Status open -> killed. File and packet kept as history; drafts.py retires the review draft.

@@ -2,7 +2,7 @@
 employer: "Scotiabank"
 role: "Scotiabank Houston Insights Day & 2028 Investment Banking Internship Program - Energy"
 lane: "s-and-t"
-status: "watch"
+status: killed
 term: "Insights Day 2026-11-19 to 11-20 (in person); internship June-August 2028"
 class_years: "\"Pursuing an undergraduate degree with graduation between December 2028 and Spring 2029, ideally within Finance, Economics, Accounting, or Business\""
 eligible: "yes"
@@ -24,6 +24,9 @@ reviewed: ""
 sourced: 2026-10-05
 applied: ""
 revisit: ""
+program: insight
+track_class: ib-only
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): energy IB insights day ending in an IB superday"
 ---
 # Scotiabank — Scotiabank Houston Insights Day & 2028 Investment Banking Internship Program - Energy
 
@@ -42,3 +45,4 @@ None — open; no packet this pass (OUTCRY insight sweep, packets not requested)
 ## Log
 - 2026-10-05 — status open -> watch: score 68 sits in the 40-69 watch band per ROLE-SPEC. No packet. Closes 2026-10-23.
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Verified first-party (jobs.scotiabank.com, 'Application Deadline: October 23rd 2026 at 11:59 PM EST'). Score 68 = watch, no packet. No NY or S&T sophomore Scotiabank posting exists.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=ib-only (energy IB insights day ending in an IB superday). Status watch -> killed. File and packet kept as history; drafts.py retires the review draft.

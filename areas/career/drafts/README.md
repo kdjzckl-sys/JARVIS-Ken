@@ -1,27 +1,22 @@
 # Application drafts - review index
 
-Generated 2026-10-10 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
+Generated 2026-10-11 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
 
 Set `review:` and `submitted:` in the draft's frontmatter; those fields and your notes section survive regeneration. Text changes go in the role file, then rerun.
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-10-16 | 6 | New Enterprise Associates (NEA) - NEA Undergraduate Fellowship | yes | 82 | AI FOUNDER | pending | no | [nea-undergraduate-fellowship](nea-undergraduate-fellowship.md) |
-| 2026-10-16 | 6 | Bracebridge Capital, LLC - 2027 Sophomore Winternship | yes | 80 | S&T | pending | no | [bracebridge-capital-sophomore-winternship-2027](bracebridge-capital-sophomore-winternship-2027.md) |
-| 2026-10-18 | 8 | William Blair - Fast Track to Investment Banking - Fall 2026 Event | yes | 77 | IB | pending | no | [william-blair-fast-track-investment-banking-2026](william-blair-fast-track-investment-banking-2026.md) |
-| 2026-10-19 | 9 | Houlihan Lokey - 2026 Houlihan Lokey Investment Banking Insight Day | yes | 82 | IB | pending | no | [houlihan-lokey-ib-insight-day-2026](houlihan-lokey-ib-insight-day-2026.md) |
-| 2026-10-21 | 11 | PGIM (the asset management business of Prudential Financial, Inc.) - PGIM: 2027 Public and Private Credit, Sophomore Externship P | yes | 87 | BUYSIDE-SELLSIDE | pending | no | [pgim-credit-sophomore-externship-2027](pgim-credit-sophomore-externship-2027.md) |
-| 2026-10-22 | 12 | Moelis & Company - 2026 Leadership Development Program - New York | yes | 82 | IB | pending | no | [moelis-leadership-development-program-2026](moelis-leadership-development-program-2026.md) |
-| 2026-10-28 | 18 | TD Securities - 2027 Invest in Success Program (New York) | yes | 88 | S&T | pending | no | [td-securities-first-look-invest-in-success](td-securities-first-look-invest-in-success.md) |
-| 2026-10-30 | 20 | Morgan Stanley - Morgan Stanley 2026 Early Insights Program | yes | 87 | S&T | pending | no | [morgan-stanley-early-insights](morgan-stanley-early-insights.md) |
-| 2026-11-13 | 34 | Moelis & Company - Moelis Virtual Discovery Series | yes | 58 | IB | pending | no | [moelis-discovery-and-ldp](moelis-discovery-and-ldp.md) |
-| 2026-11-15 | 36 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
-| 2026-11-15 | 36 | Evercore Group L.L.C. - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analy | yes | 88 | IB | pending | no | [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md) |
-| 2027-01-31 | 113 | Kleiner Perkins - Kleiner Perkins Fellows | yes | 72 | AI FOUNDER | pending | no | [kleiner-perkins-fellows](kleiner-perkins-fellows.md) |
+| 2026-10-16 | 5 | New Enterprise Associates (NEA) - NEA Undergraduate Fellowship | yes | 82 | AI FOUNDER | pending | no | [nea-undergraduate-fellowship](nea-undergraduate-fellowship.md) |
+| 2026-10-16 | 5 | Bracebridge Capital, LLC - 2027 Sophomore Winternship | yes | 80 | S&T | pending | no | [bracebridge-capital-sophomore-winternship-2027](bracebridge-capital-sophomore-winternship-2027.md) |
+| 2026-10-21 | 10 | PGIM (the asset management business of Prudential Financial, Inc.) - PGIM: 2027 Public and Private Credit, Sophomore Externship P | yes | 87 | BUYSIDE-SELLSIDE | pending | no | [pgim-credit-sophomore-externship-2027](pgim-credit-sophomore-externship-2027.md) |
+| 2026-10-28 | 17 | TD Securities - 2027 Invest in Success Program (New York) | yes | 88 | S&T | pending | no | [td-securities-first-look-invest-in-success](td-securities-first-look-invest-in-success.md) |
+| 2026-10-30 | 19 | Morgan Stanley - Morgan Stanley 2026 Early Insights Program | yes | 87 | S&T | pending | no | [morgan-stanley-early-insights](morgan-stanley-early-insights.md) |
+| 2026-11-15 | 35 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
+| 2026-11-15 | 35 | Evercore Group L.L.C. - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analy | yes | 88 | IB | pending | no | [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md) |
+| 2027-01-31 | 112 | Kleiner Perkins - Kleiner Perkins Fellows | yes | 72 | AI FOUNDER | pending | no | [kleiner-perkins-fellows](kleiner-perkins-fellows.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Graham Capital Management, L.P. - 2027 Graham Capital Summer Internship – CT / NYC | yes | 89 | S&T | pending | no | [graham-capital-summer-internship-2027](graham-capital-summer-internship-2027.md) |
 | none | none stated | Loop Capital Markets LLC - Taxable Sales & Trading 2027 Summer Intern | yes | 87 | S&T | pending | no | [loop-capital-taxable-sales-trading-intern-2027](loop-capital-taxable-sales-trading-intern-2027.md) |
-| none | none stated | Point72 Asset Management, L.P. - Point72 Academy Coffee Chats — Class of 2029 (US) | yes | 85 | BUYSIDE-SELLSIDE | pending | no | [point72-academy-coffee-chats-2029](point72-academy-coffee-chats-2029.md) |
 | none | none stated | Five Rings LLC - LINK 2027: Software Development Intensive Program | yes | 83 | S&T | pending | no | [five-rings-link](five-rings-link.md) |
 | none | none stated | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | yes | 83 | S&T | pending | no | [sig-discovery-program](sig-discovery-program.md) |
 | none | none stated | Mercatus Center at George Mason University - Emergent Ventures | yes | 81 | AI FOUNDER | pending | no | [emergent-ventures](emergent-ventures.md) |
@@ -35,12 +30,10 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | none | none stated | Anthelion Capital - Quant Developer / Quant Research Intern - 2026/2027 | no | 48 | S&T | pending | no | [anthelion-capital-quant-dev-research-intern-2026-2027](anthelion-capital-quant-dev-research-intern-2026-2027.md) |
 | none | none stated | Blackstone Inc. - 2027 Blackstone BXPE Summer Analyst | no | 30 | S&T | pending | no | [blackstone-bxpe-summer-analyst-2027](blackstone-bxpe-summer-analyst-2027.md) |
 | rolling | rolling | Garda Capital Partners - Trading Analyst Intern, Rates | yes | 84 | BUYSIDE-SELLSIDE | pending | no | [garda-rates-trading-analyst-intern-s2027](garda-rates-trading-analyst-intern-s2027.md) |
-| rolling | rolling | PGIM Real Estate (a business of PGIM / Prudential Financial, Inc.) - PGIM: 2027 Real Estate, Sophomore Externship Program | yes | 83 | BUYSIDE-SELLSIDE | pending | no | [pgim-real-estate-sophomore-externship-2027](pgim-real-estate-sophomore-externship-2027.md) |
 | rolling | rolling | Garda Capital Partners - Trading Analyst Intern, Credit | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [garda-credit-trading-analyst-intern-s2027](garda-credit-trading-analyst-intern-s2027.md) |
 | rolling | rolling | Lazard Asset Management LLC - 2027 Portfolio Manager Summer Internship | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [lazard-am-portfolio-manager-summer-internship-2027](lazard-am-portfolio-manager-summer-internship-2027.md) |
 | rolling | rolling | HOF Capital - Venture Capital Investment Intern Fall 2026 | yes | 80 | AI FOUNDER | pending | no | [hof-capital-vc-investment-intern](hof-capital-vc-investment-intern.md) |
 | rolling | rolling | Anysphere, Inc. (Cursor) - Cursor Ambassadors | yes | 71 | AI FOUNDER | pending | no | [cursor-ambassadors](cursor-ambassadors.md) |
-| rolling | rolling | KPMG LLP (US) - KPMG Advisory Talent Program — 2027 cycle interest form | unclear | 71 | FINANCE | pending | no | [kpmg-advisory-talent-program-2027](kpmg-advisory-talent-program-2027.md) |
 
 ## Live roles scoring >=70 with NO packet (hunter owes these)
 
@@ -64,13 +57,10 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - TransMarket Group - Algorithmic Trader Intern · Quantitative Trader Intern (score 33, eligible no, closes none) - `areas/career/roles/transmarket-group-trader-interns-2027.md`
 - Maven Securities - Trader Summer Internship Chicago 2027 (score 31, eligible no, closes none) - `areas/career/roles/maven-securities-trader-summer-internship-chicago-2027.md`
 - BNP Paribas - Open Sophomore Opportunity Summit (score 0, eligible unclear, closes none) - `areas/career/roles/bnp-paribas-open-sophomore-opportunity-summit.md`
-- Centerview Partners - Early Insights Meet & Greet (score 0, eligible unclear, closes none) - `areas/career/roles/centerview-early-insights-meet-greet.md`
 - Citadel Securities - The Trading Invitational (score 0, eligible unclear, closes none) - `areas/career/roles/citadel-securities-trading-invitational.md`
-- KeyBanc Capital Markets - Investment Banking Sophomore Series (score 0, eligible unclear, closes none) - `areas/career/roles/keybanc-capital-markets-sophomore-series.md`
 - MUFG - Discover MUFG Global Markets: Summer Intern Program (score 0, eligible unclear, closes none) - `areas/career/roles/mufg-discover-global-markets-sophomore.md`
 - Nomura Holdings, Inc. (Nomura Americas) - Explore Nomura Freshman & Sophomore Program (score 0, eligible unclear, closes none) - `areas/career/roles/nomura-explore-freshman-sophomore.md`
 - Structured AI (getstructured) - GTM Intern (score 0, eligible unclear, closes none) - `areas/career/roles/structured-ai-gtm-intern.md`
-- Wells Fargo - Sophomore Discovery Fellowship Program (score 0, eligible unclear, closes none) - `areas/career/roles/wells-fargo-sophomore-discovery-fellowship.md`
 
 ## Retired drafts (this run produced no draft: role closed, OR its packet was withdrawn)
 
@@ -86,13 +76,19 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md)
 - [flow-traders-quantitative-trading-intern-s2027](flow-traders-quantitative-trading-intern-s2027.md)
 - [goldman-sachs-emerging-leaders-series](goldman-sachs-emerging-leaders-series.md)
+- [houlihan-lokey-ib-insight-day-2026](houlihan-lokey-ib-insight-day-2026.md)
 - [houlihan-lokey-portfolio-valuation-intern-2027](houlihan-lokey-portfolio-valuation-intern-2027.md)
 - [jpmorganchase-career-edyou-academy](jpmorganchase-career-edyou-academy.md)
+- [kpmg-advisory-talent-program-2027](kpmg-advisory-talent-program-2027.md)
+- [moelis-discovery-and-ldp](moelis-discovery-and-ldp.md)
+- [moelis-leadership-development-program-2026](moelis-leadership-development-program-2026.md)
 - [munich-re-sldp-underwriting-intern-2027](munich-re-sldp-underwriting-intern-2027.md)
 - [newform-bd-intern](newform-bd-intern.md)
 - [ny-fed-sophomore-career-exploration](ny-fed-sophomore-career-exploration.md)
 - [optiver-quantitative-intern-s2027](optiver-quantitative-intern-s2027.md)
+- [pgim-real-estate-sophomore-externship-2027](pgim-real-estate-sophomore-externship-2027.md)
 - [piper-sandler-equity-sales-trading-summer-2027](piper-sandler-equity-sales-trading-summer-2027.md)
+- [point72-academy-coffee-chats-2029](point72-academy-coffee-chats-2029.md)
 - [point72-national-case-competition](point72-national-case-competition.md)
 - [prudential-finance-internship-program-2027](prudential-finance-internship-program-2027.md)
 - [pwc-deals-financial-due-diligence-intern-summer-2028](pwc-deals-financial-due-diligence-intern-summer-2028.md)
@@ -100,4 +96,5 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [t-rowe-price-equity-research-intern](t-rowe-price-equity-research-intern.md)
 - [verisk-ai-intern-summer-2027](verisk-ai-intern-summer-2027.md)
 - [verition-investment-internship-2027](verition-investment-internship-2027.md)
+- [william-blair-fast-track-investment-banking-2026](william-blair-fast-track-investment-banking-2026.md)
 - [z-fellows](z-fellows.md)

@@ -2,7 +2,7 @@
 employer: "Centerview Partners"
 role: "Early Insights Meet & Greet"
 lane: "s-and-t"
-status: "unverified"
+status: killed
 term: "unknown"
 class_years: "UNVERIFIED. The lead (Princeton careers page) says first-years, sophomores and juniors, with a focus on Black, Latinx and Native American students. There is no first-party text."
 eligible: "unclear"
@@ -23,7 +23,10 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-05
 applied: ""
-revisit: "2026-11-01"
+revisit: ""
+program: insight
+track_class: ib-only
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): Centerview is advisory-only"
 ---
 # Centerview Partners — Early Insights Meet & Greet
 
@@ -42,3 +45,4 @@ None — unverified; no packet this pass (OUTCRY insight sweep, packets not requ
 ## Log
 - 2026-10-05 — cv_route REVIEW resolved by justification, not by change: Centerview Partners is an independent M&A/restructuring advisory firm with no sales and trading desk, so the IB page is right and the lane label (s-and-t) is the coarse one. Still unverified, score 0.
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Unverified: the first-party page 403s and no ATS was found.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=ib-only (Centerview is advisory-only). Status unverified -> killed. File and packet kept as history; drafts.py retires the review draft. Revisit 2026-11-01 cleared.

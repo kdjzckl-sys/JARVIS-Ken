@@ -2,7 +2,7 @@
 employer: Moelis & Company
 role: Moelis Virtual Discovery Series
 lane: corp-dev
-status: open
+status: killed
 term: Seven virtual sessions, 2026-09-11 to 2026-11-13
 class_years: "Discovery Series events (first-party tal.net, 2026-10-05): \"undergraduate students graduating in 2029 (2028 Summer Analyst Internship Program)\", \"All students welcome to attend\"."
 eligible: yes
@@ -25,7 +25,10 @@ ats: "pass (2026-09-03) — FINANCE PDF hard checks pass; posting is a session l
 reviewed: 2026-09-03
 sourced: 2026-08-31
 applied: ""
-revisit: 2026-11-01  # LDP posting; US SA 2028 apps "typically open in the December of your sophomore year" = 2026-12
+revisit: ""
+program: insight
+track_class: ib-only
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): Moelis is advisory-only; webinar series feeding the IB LDP"
 ---
 
 # Moelis & Company — Virtual Discovery Series (+ Leadership Development Program)
@@ -165,3 +168,4 @@ opening** — the second date is the one that matters and it is now on this file
   ~2-minute registration** — noted in the brief, not queued, because the score is 58 and
   ROLE-SPEC bars a packet under 70.
 - 2026-10-05 — CORRECTION: Discovery Series has NO stated close. 2026-11-13 is the date of the LAST session ('Ask the Analysts'), not a deadline. date_confidence -> estimated. Sessions register individually: Spotlight Boston 10-14, Life Sciences 10-16, Capital Markets Overview 10-23 (most relevant to S&T), Recruiting Tips 10-30, Acing the Interview 11-06, Ask the Analysts 11-13. Events now explicitly name 'graduating in 2029' = him. The LDP is split into its own file: moelis-leadership-development-program-2026.md (closes 2026-10-22, stated). Also seen first-party: '2028 Summer Analyst, Investment Banking - Houston' (grad Dec 2028-Jul 2029, board shows 12-14). One-location rule, and NY not posted yet. Do NOT burn the application on Houston.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=ib-only (Moelis is advisory-only; webinar series feeding the IB LDP). Status open -> killed. File and packet kept as history; drafts.py retires the review draft. Revisit 2026-11-01  # LDP posting; US SA 2028 apps "typically open in the December of your sophomore year" = 2026-12 cleared.

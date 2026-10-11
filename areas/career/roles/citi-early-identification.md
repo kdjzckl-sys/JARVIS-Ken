@@ -23,6 +23,9 @@ cv_variant: "S&T"
 sourced: 2026-08-17
 applied: ""
 revisit: "2026-10-12"
+program: insight
+track_class: markets-scoped
+st_track: "Markets"
 ---
 
 # Citi — Early Identification
@@ -156,3 +159,4 @@ whether Markets is one of the offered lines of business, and (c) the close date.
 - 2026-10-07 — OUTCRY S&T insight sweep re-check (Citi Workday CXS API, searches 'Early ID', 'Early ID Program', 'Early-ID Program - Markets', 'Fall 2026', 'Markets, Fall 2026'): NO Early ID req surfaces in search, including the IB SF Healthcare req 26999868 — its CXS job endpoint returned an empty body today (the HTML shell still answers 200). Either the req was pulled or Workday search is not indexing it; unresolved. The MARKETS-track req has still not posted. jobs.citi.com hub unchanged ('apply to max two lines of business', no tracks named, 'applications open in November'). Close 2026-10-23 (16 days) stands on the 10-05 req text. Still no packet: the Markets req is the trigger. Re-check daily.
 - 2026-10-08 - Citi Workday (site 2, CXS search "Early ID Program") re-read first-party: NEW req posted today, "Early ID Program – Corporate Banking, Fall 2026 – New York" (26999882-1), body states "Applications close on October 23rd at 11:59 PM ET" and "students may apply to opportunities within either the Banking track or the Markets track". Markets-track req STILL not posted. Packet stays blocked: the Markets req is the one on the compass line; Corporate Banking NY is the fallback if Markets has not posted by ~10-16. Close date 10-23 now stated first-party on two reqs.
 - 2026-10-09 — Citi Workday (site 2) CXS search re-run with five queries ('Early ID', '"Early ID Program"', 'Early ID Program Markets', 'Early ID Program Corporate Banking', 'Early ID Markets Fall 2026'): no Early ID req surfaces, including yesterday's Corporate Banking NY 26999882-1 (a constructed CXS path 404'd, so that URL is UNCONFIRMED, not dead). SF Healthcare 26999868 returns 403. Markets-track req still absent. Close 10-23 stands on the 10-08 first-party read: 14 days. Packet stays blocked; ~10-16 decision point unchanged. revisit 2026-10-12.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (Banking + Markets program; the Markets req is not yet posted). Kept at unverified. Apply ONLY through: Markets.

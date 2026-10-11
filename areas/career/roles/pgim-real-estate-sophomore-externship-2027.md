@@ -2,7 +2,7 @@
 employer: PGIM Real Estate (a business of PGIM / Prudential Financial, Inc.)
 role: "PGIM: 2027 Real Estate, Sophomore Externship Program"
 lane: pe-vc
-status: open
+status: killed
 term: 3-day externship, January 5-7 2027 — feeder into a Summer 2028 10-week paid internship
 class_years: "Verbatim: \"Candidates must be enrolled in an accredited bachelor's degree program graduating between December 2028 and May 2029\" · \"This program is intended for students graduating between December 2028-May 2029\" · \"All majors welcome!\" · \"Candidates should have an interest in exploring careers across commercial real estate\" · \"Minimum GPA of 3.0 required\" · \"Prudential does not provide visa sponsorship for this program.\""
 eligible: yes
@@ -24,7 +24,12 @@ ats: "pass (2026-09-22) - RE-RUN ON THE VARIANT ACTUALLY ATTACHED (prior verdict
 reviewed: "2026-09-10"
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-10-13
+revisit: ""
+program: insight
+track_class: buy-side
+track_call: drop
+track_call_by: outcry
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): private real-estate equity/debt investing; no trading desk"
 ---
 
 # PGIM Real Estate — 2027 Sophomore Externship Program
@@ -424,3 +429,4 @@ estate?" answer names the missing discipline out loud rather than papering over 
   May 2028"**. All five killed - `roles/pgim-prudential-2027-internship-cohort.md`.
   **One word in the title separates his track from theirs.**
   `revisit: 2026-10-13`.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=buy-side (private real-estate equity/debt investing; no trading desk). Status open -> killed. File and packet kept as history; drafts.py retires the review draft. Revisit 2026-10-13 cleared. Buy-side call is OUTCRY's (drop), pending Kenneth.

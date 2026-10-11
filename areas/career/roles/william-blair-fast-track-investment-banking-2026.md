@@ -2,7 +2,7 @@
 employer: "William Blair"
 role: "Fast Track to Investment Banking - Fall 2026 Event"
 lane: "s-and-t"
-status: "open"
+status: killed
 term: "2-day in-person programme, Chicago, 2026-11-19 to 2026-11-20"
 class_years: "\"Undergraduate sophomores with ... An anticipated graduation date between December 2028 and June 2029\""
 eligible: "yes"
@@ -26,6 +26,9 @@ sourced: 2026-10-05
 applied: ""
 revisit: ""
 resume_as_of: 2026-09-22
+program: insight
+track_class: ib-only
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): IB-only; ends in 2028 IB SA final rounds"
 ---
 # William Blair — Fast Track to Investment Banking - Fall 2026 Event
 
@@ -86,3 +89,4 @@ https://www.williamblair.com/Careers/job-description?gh_jid=5235891007 (Greenhou
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Verified first-party via the Greenhouse API ('Apply Before EOD October 18th', first published 2026-09-28).
 - 2026-10-08 - re-verified: Greenhouse API gh_jid 5235891007 body "Apply Before EOD October 18th" - 10 days left. `applied:` still empty.
 - 2026-10-09 — Greenhouse API 5235891007 re-read: 200 (updated 2026-10-08), 'Apply Before EOD October 18th', 'anticipated graduation date between December 2028 and June 2029'. 9 days.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=ib-only (IB-only; ends in 2028 IB SA final rounds). Status open -> killed. File and packet kept as history; drafts.py retires the review draft.

@@ -2,7 +2,7 @@
 employer: Bain & Company
 role: Building Entrepreneurial Leaders (BEL)
 lane: founder-edge
-status: watch
+status: killed
 term: 2027 cycle — 2026 cycle closed, reopen date not published
 class_years: "Verbatim, and this is the entire stated eligibility: \"We founded the BEL program in 2009 to help undergraduate students explore a career in management consulting.\" NO class year, NO GPA, NO major, NO demographic restriction is stated anywhere on the page."
 eligible: yes
@@ -23,7 +23,10 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-11-03
+revisit: ""
+program: insight
+track_class: non-markets
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): consulting insight program"
 ---
 
 # Bain & Company — Building Entrepreneurial Leaders (BEL)
@@ -86,3 +89,4 @@ board for which that is true.
 - 2026-09-08 — **`revisit: 2026-11-03`.** Bain publishes no reopen date; the 2026 cycle closed and
   the page says only "check back later." Monthly is sufficient here — unlike Consulting Kickstart,
   BEL is not an October programme, so it is not at risk of opening and closing between checks.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=non-markets (consulting insight program). Status watch -> killed. File and packet kept as history; drafts.py retires the review draft. Revisit 2026-11-03 cleared.

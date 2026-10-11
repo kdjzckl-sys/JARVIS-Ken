@@ -2,7 +2,7 @@
 employer: Point72 Asset Management, L.P.
 role: "Point72 Academy Coffee Chats — Class of 2029 (US)"
 lane: s-and-t
-status: open
+status: killed
 term: Academic year 2026-27 (chats conclude by end of 2026)
 class_years: "Class of 2029 — 'expected graduation date between December 2028 and July 2029', stated verbatim in the posting title AND body"
 eligible: yes
@@ -26,6 +26,11 @@ reviewed: 2026-09-15
 sourced: 2026-09-15
 applied: ""
 revisit: ""
+program: insight
+track_class: buy-side
+track_call: drop
+track_call_by: outcry
+drop_reason: "S&T-only insight rule (Kenneth 2026-10-11): Point72 Academy is fundamental equity research: investing, not trading"
 ---
 
 # Point72 Asset Management, L.P. — Point72 Academy Coffee Chats, Class of 2029 (US)
@@ -204,3 +209,4 @@ the Hall Street Fund committee work than from door-to-door reps, and the page ha
   board API (`updated_at 2026-09-15T17:33:58-04:00`, title unchanged verbatim). `apply_url` moved to
   the canonical host. **Posting unchanged, eligibility unchanged, no deadline.**
 - 2026-09-30 - re-verified: Greenhouse API 8730093002 HTTP 200, live. Sweep TimeoutError was transient.
+- 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=buy-side (Point72 Academy is fundamental equity research: investing, not trading). Status open -> killed. File and packet kept as history; drafts.py retires the review draft. Buy-side call is OUTCRY's (drop), pending Kenneth.
