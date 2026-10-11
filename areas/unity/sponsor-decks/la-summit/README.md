@@ -41,6 +41,10 @@ The supplied copy is used verbatim. Only case and list punctuation were restyled
   future*, *Unity brings students…*). It has no sponsor ask.
 - **The schedule is identical in both decks.** The student deck drops only *Thursday's goal*
   (turning the evening into financial support), which is written for sponsors.
+- **The Unity Advisory Board** (12 names, page 2 of both decks) is read at build time from `BOARD` in
+  `../build.py`, the list every Unity deck shares. Change it there, never here.
+- **The career fields are in title case** ("Talent Management"), set by Kenneth on 2026-10-11 because
+  they stand alone as a list.
 - **Student page 2** reuses lines from the copy and writes nothing new. The headline and eyebrow
   are Friday's own session titles (*Your Journey Starts Here*, *Make the Journey Yours*). The lede
   is the opening's *Behind every breakthrough…*, and the closer is *Talent deserves a way forward*.
