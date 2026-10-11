@@ -295,3 +295,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-11 16:40] feed-puller dropped 1 new clipping(s) into the triage queue
 [2026-10-11 16:41] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-11T16-35-39.log) (turns=14, cost=$0.9792)
 [2026-10-11 16:59] hunter FAILED — API max_turns: max_turns
+[2026-10-11 17:08] ford ran — JARVIS/wiki/raw/agents/ford/2026-10-11-simon-bounded-rationality-satisficing.md (turns=38, cost=$2.5796)
