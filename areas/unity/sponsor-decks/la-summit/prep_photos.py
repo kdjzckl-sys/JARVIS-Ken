@@ -11,19 +11,18 @@ import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# out name -> raw file. Sources and licences: photos/SOURCES.md
+# out name -> (raw file, crop box as fractions l,t,r,b or None). Sources and licences:
+# photos/SOURCES.md. A crop is only for frames where object-fit can't reach the subject
+# (cover can trim a frame, never zoom into it).
 PHOTOS = {
-    "student-portrait": "109.jpg",
-    "students-laughing": "83.jpg",
-    "students-phone": "3.jpg",
-    "students-laptop": "0.jpg",
-    "mentor-table": "66.jpg",
-    "film-crew": "141.jpg",
-    "networking-portrait": "40.jpg",
-    "graduate-silhouette": "152.jpg",
-    "graduate-road": "156.jpg",
-    "unity-soho-networking": "unity-soho-networking.jpg",
-    "unity-soho-panel": "unity-soho-panel.jpg",
+    "student-portrait": ("109.jpg", None),
+    "students-rail": ("17.jpg", None),
+    "students-phone": ("3.jpg", None),
+    "mentor-table": ("66.jpg", (0.08, 0.20, 1.00, 0.84)),
+    "film-crew": ("141.jpg", None),
+    "networking-portrait": ("40.jpg", None),
+    "graduate-silhouette": ("152.jpg", (0.22, 0.10, 0.86, 0.80)),
+    "unity-soho-networking": ("unity-soho-networking.jpg", None),
 }
 MAX_W = 1900
 
@@ -41,8 +40,11 @@ def grade(im):
 
 if __name__ == "__main__":
     raw = sys.argv[1]
-    for name, src in PHOTOS.items():
+    for name, (src, box) in PHOTOS.items():
         im = Image.open(os.path.join(raw, src))
+        if box:
+            l, t, r, b = box
+            im = im.crop((round(l * im.width), round(t * im.height), round(r * im.width), round(b * im.height)))
         if im.width > MAX_W:
             im = im.resize((MAX_W, round(im.height * MAX_W / im.width)), Image.LANCZOS)
         out = os.path.join(HERE, "photos", name + ".jpg")

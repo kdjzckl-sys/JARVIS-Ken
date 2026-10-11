@@ -1,14 +1,14 @@
 """Build the Unity sponsor decks: <deck>.tpl.html -> <deck>.html -> PDF (+ PNG previews).
 
-    python build.py            # both decks
-    python build.py nasdaq     # one deck
+    python build.py                    # every deck
+    python build.py journey-sponsor    # one deck
 
 Splices embedded fonts (fonts/*.woff2), the shared stylesheet (_deck.css), the Unity
 wordmarks (assets/) and the advisory board into each template. Then it renders a US Letter
 PDF through headless Chrome and checks three things before calling it done:
   1. no page overflows (each .page is a fixed 11in box with overflow:hidden, so overflow is
      silently CLIPPED, not flowed: the Bentonville template's page 4 had zero slack),
-  2. the PDF has exactly 4 pages,
+  2. the PDF has the page count DECKS expects (4 for decks, 2 for the student sheet),
   3. Poppins and Inter are embedded (a fetched-font fallback once shipped a wrong flyer).
 Copies each PDF to Downloads/. Never hand-edit the generated .html files.
 """
@@ -21,9 +21,12 @@ CHROME = next(p for p in (
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
 ) if os.path.exists(p))
 
+# deck -> (PDF name, expected page count)
 DECKS = {
-    "nasdaq": "Unity-Trendsetters-Markets-Half-Day-Sponsorship.pdf",
-    "la": "Unity-Trendsetters-LA-Sponsorship.pdf",
+    "nasdaq": ("Unity-Trendsetters-Markets-Half-Day-Sponsorship.pdf", 4),
+    "la": ("Unity-Trendsetters-LA-Sponsorship.pdf", 4),
+    "journey-sponsor": ("Unity-x-Seton-Hall-The-Journey-Sponsorship.pdf", 4),
+    "journey-students": ("Unity-x-Seton-Hall-The-Journey-Student-Program.pdf", 2),
 }
 
 # Verbatim from the PepsiCo x Unity deck and the Bentonville template (Unity's own board list).
@@ -77,12 +80,19 @@ def file_url(path):
 
 
 def chrome(*args, timeout=120):
-    return subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
-                           "--hide-scrollbars", *args], capture_output=True, text=True,
-                          encoding="utf-8", errors="replace", timeout=timeout)
+    # Own throwaway profile: on the default one, headless Chrome hands off to (or waits on)
+    # the desktop Chrome Kenneth has open, and the probe hangs until the timeout.
+    profile = tempfile.mkdtemp(prefix="deck-chrome-")
+    try:
+        return subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
+                               "--hide-scrollbars", "--no-first-run", f"--user-data-dir={profile}", *args],
+                              capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+    finally:
+        shutil.rmtree(profile, ignore_errors=True)
 
 
 def build(deck):
+    pdf_name, want_pages = DECKS[deck]
     tpl = open(os.path.join(HERE, f"{deck}.tpl.html"), encoding="utf-8").read()
     html = (tpl.replace("{{FONTS}}", font_faces())
                .replace("{{CSS}}", open(os.path.join(HERE, "_deck.css"), encoding="utf-8").read())
@@ -107,7 +117,7 @@ def build(deck):
         print(f"  fonts loaded: {fonts.group(1) if fonts else '?'}")
 
         # 2. PDF
-        pdf = os.path.join(HERE, DECKS[deck])
+        pdf = os.path.join(HERE, pdf_name)
         chrome("--no-pdf-header-footer", f"--print-to-pdf={pdf}", file_url(out_html))
         raw = open(pdf, "rb").read().decode("latin1")
         pages = len(re.findall(r"/Type\s*/Page[^s]", raw))
@@ -120,15 +130,15 @@ def build(deck):
         open(shot, "w", encoding="utf-8").write(html.replace(
             "</style>", ".page{margin:0!important}body{background:#fff!important}</style>"))
         full = os.path.join(tmp, "full.png")
-        chrome("--force-device-scale-factor=1", "--window-size=816,4224",
+        chrome("--force-device-scale-factor=1", f"--window-size=816,{1056 * want_pages}",
                f"--screenshot={full}", file_url(shot))
         shutil.copy(full, os.path.join(HERE, f"_preview-{deck}.png"))
 
-        ok = over == "[]" and pages == 4 and any("Poppins" in f for f in embedded) \
+        ok = over == "[]" and pages == want_pages and any("Poppins" in f for f in embedded) \
             and any("Inter" in f for f in embedded)
         if ok:
-            shutil.copy(pdf, os.path.join(DOWNLOADS, DECKS[deck]))
-            print(f"  OK -> Downloads/{DECKS[deck]}")
+            shutil.copy(pdf, os.path.join(DOWNLOADS, pdf_name))
+            print(f"  OK -> Downloads/{pdf_name}")
         else:
             print("  FAILED checks; nothing copied to Downloads")
         return ok

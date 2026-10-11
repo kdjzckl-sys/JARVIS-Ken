@@ -267,3 +267,74 @@
   .arch th,.arch td{padding-left:7px;padding-right:7px}
   .arch td.lvl,.arch td.uw{white-space:nowrap}
   .bf th{letter-spacing:.02em}
+
+  /* ================= ADDITIONS (The Journey, Unity x Seton Hall, 2026-11-04) =================
+     Used only by journey-sponsor / journey-students. Every class is j- prefixed so the
+     Markets and LA decks render exactly as before. */
+  .j-hook{font-family:'Poppins',sans-serif;font-weight:600;font-size:15pt;line-height:1.3;color:var(--ink)}
+  .j-two{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:16px}
+  .j-two .rule{height:4px;background:var(--yellow);border-radius:2px;margin-bottom:10px}
+  .j-two p{font-size:9.2pt;line-height:1.55;margin-top:6px}
+  .j-takes .pillar p{font-size:9.3pt;line-height:1.5;color:var(--ink)}
+
+  /* the program as a timed agenda; .feat marks the Nasdaq conversation */
+  .j-agenda{margin-top:16px}
+  .j-agenda .row{display:grid;grid-template-columns:1.45in 1fr;gap:18px;padding:12px 0;border-top:1px solid var(--line)}
+  .j-agenda .row:first-child{border-top:2px solid var(--ink)}
+  .j-agenda .t{font-family:'Poppins',sans-serif;font-weight:700;font-size:9.4pt;color:var(--ink);white-space:nowrap;line-height:1.3}
+  .j-agenda .m{display:block;font-weight:700;font-size:7.4pt;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+  .j-agenda .h{font-family:'Poppins',sans-serif;font-weight:700;font-size:10pt;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--ink);line-height:1.3}
+  .j-agenda .d{font-size:9.3pt;line-height:1.5;margin-top:3px}
+  .j-agenda .row.feat{background:var(--ink);border-top:0;padding:13px 16px;margin:0 -16px}
+  .j-agenda .row.feat .t,.j-agenda .row.feat .h{color:#fff}
+  .j-agenda .row.feat .m{color:var(--yellow)}
+  .j-agenda .row.feat .d{color:#DADADA}
+  .j-agenda .row.feat + .row{border-top:0}
+
+  /* featured conversation */
+  .j-feature .who{margin-top:12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .j-feature .who b{font-family:'Poppins',sans-serif;font-weight:700;font-size:14pt;color:#fff}
+  .j-feature .who span{font-size:9.6pt;color:var(--yellow);font-weight:600}
+  .j-feature p{font-size:9.6pt;line-height:1.55;color:#DADADA;margin-top:8px;max-width:6.6in}
+
+  /* when / where / room facts */
+  .j-facts{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:26px;margin-top:12px}
+  .j-facts .k{font-family:'Poppins',sans-serif;font-weight:700;font-size:7.8pt;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .j-facts .v{font-size:9.6pt;line-height:1.5;color:var(--ink)}
+  .j-facts .v b{font-family:'Poppins',sans-serif;font-weight:700}
+  .j-facts .v i{color:var(--muted);font-size:8.6pt}
+
+  /* sponsorship levels: Presenting full width, the other three in a row */
+  .j-lead{background:var(--ink);color:#fff;padding:15px 20px 13px;margin-top:14px;position:relative}
+  .j-lead .star{position:absolute;top:-10px;left:20px;background:var(--yellow);color:var(--ink);
+    font-family:'Poppins',sans-serif;font-weight:700;font-size:7pt;letter-spacing:.12em;text-transform:uppercase;
+    padding:3px 8px;border-radius:2px}
+  .j-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:7px;
+    border-bottom:1px solid var(--line-dark)}
+  .j-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:11.5pt;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+  .j-amt{font-family:'Poppins',sans-serif;font-weight:800;font-size:20pt;color:var(--yellow);line-height:1;white-space:nowrap}
+  .j-lead ul{columns:2;column-gap:30px;margin-top:9px}
+  .j-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  .j-card{background:var(--cream);padding:12px 15px 12px;border-top:4px solid var(--yellow)}
+  .j-card .j-head{flex-direction:column;align-items:flex-start;gap:3px;border-bottom-color:#EFE0AE}
+  .j-card .j-name{color:var(--ink);font-size:9.6pt}
+  .j-card .j-amt{color:var(--ink);font-size:17pt}
+  .j-card ul{margin-top:8px}
+  .j-lead ul,.j-card ul{list-style:none;padding:0}
+  .j-lead li,.j-card li{font-size:8.5pt;line-height:1.42;padding-left:11px;position:relative;margin-bottom:5px;break-inside:avoid}
+  .j-lead li{color:#E6E6E6}
+  .j-card li{color:var(--body)}
+  .j-lead li:before,.j-card li:before{content:"";position:absolute;left:0;top:6px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+  .j-lead li:before{background:var(--yellow)}
+  .j-allnote{margin-top:11px;font-size:8.4pt;line-height:1.5;color:var(--body)}
+  .j-allnote strong{color:var(--ink)}
+
+  /* closing */
+  .j-close{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .j-close .big{font-family:'Poppins',sans-serif;font-weight:800;font-size:17pt;line-height:1.12;color:#fff;text-transform:uppercase;letter-spacing:-.005em}
+  .j-close .big span{color:var(--yellow)}
+  .j-close .ask{margin-top:10px;font-size:9.4pt;color:#DADADA}
+  .j-close .ask b{font-family:'Poppins',sans-serif;color:#fff;font-weight:700}
+  .j-close img{height:26px;flex:none}

@@ -7,6 +7,31 @@ the PepsiCo x Unity / Bentonville 4-pager (`Downloads/Unity-Journey-Sponsorship-
 |---|---|---|
 | Nasdaq-themed markets half-day (SHU chapter) | `nasdaq.tpl.html` | `Unity-Trendsetters-Markets-Half-Day-Sponsorship.pdf` |
 | Unity Trendsetters LA (general, all TBA) | `la.tpl.html` | `Unity-Trendsetters-LA-Sponsorship.pdf` |
+| The Journey, Unity x Seton Hall, Nov 4 2026: sponsor deck (4 pp) | `journey-sponsor.tpl.html` | `Unity-x-Seton-Hall-The-Journey-Sponsorship.pdf` |
+| The Journey, Unity x Seton Hall, Nov 4 2026: student program (2 pp, one sheet) | `journey-students.tpl.html` | `Unity-x-Seton-Hall-The-Journey-Student-Program.pdf` |
+
+## The Journey, Nov 4 (added 2026-10-11)
+
+Both pieces are built from the event and sponsorship copy Kenneth pasted on 2026-10-11, which is Unity
+national's own text. Program lines, tiers and benefits are that copy. Only the layout, the weekday
+(Wednesday) and the per-segment durations, which are arithmetic on the given times, are added.
+
+- **Prices are on the sponsor deck** ($25k / $15k / $10k / $5k) because the source states them. The
+  10-09 "no prices" call covered the Markets and LA decks only.
+- **Nasdaq is named in text only** (Jeff Thomas, as the source gives him). There's still no Nasdaq
+  logo, wordmark or colour.
+- The student sheet carries no sponsorship, tiers or prices. It does keep John's number, because the
+  event half of the source ends with it.
+- The `j-` classes at the bottom of `_deck.css` are used only by these two. `build.py` now takes a
+  page count per deck and runs Chrome on a throwaway profile. On the default profile the probe hung
+  for 120 s while desktop Chrome was open.
+
+Open before either goes out:
+- [ ] **No RSVP or registration route** in the source, so the student sheet doesn't tell anyone how to attend.
+- [ ] "Watch a Unity Gathering" was dropped from both because there's no link target on disk.
+- [ ] The exact room on campus is TBA. Both pieces say it will be announced.
+- [ ] Dean Mark Schild's published title is Associate Dean for Student Success (Stillman). "Dean" is the source's wording.
+- [ ] Jeff Thomas / Nasdaq: the 10-07 sponsor-targets file still says Nasdaq is unconfirmed. These pieces name him because the source does.
 
 ## Rebuild
 
