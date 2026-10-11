@@ -17,7 +17,7 @@ unless every check passes:
   4. exactly 2 pages, with Cormorant Garamond, Poppins and Inter embedded.
 Writes _preview-<variant>-p<n>.png from the PDF itself. Needs `py` (PyMuPDF).
 """
-import base64, json, os, re, shutil, subprocess, sys, tempfile
+import ast, base64, json, os, re, shutil, subprocess, sys, tempfile
 import fitz  # PyMuPDF
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,9 +28,24 @@ CHROME = next(p for p in (
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
 ) if os.path.exists(p))
 
-# Verbatim from the copy, in its order: the careers students explore.
-FIELDS = ["production", "distribution", "finance", "strategy", "marketing", "operations",
-          "entrepreneurship", "talent management", "business affairs", "technology"]
+# The careers students explore, in the copy's order. Title case (Kenneth, 2026-10-11): they
+# stand alone as a list here, not inside the copy's sentence.
+FIELDS = ["Production", "Distribution", "Finance", "Strategy", "Marketing", "Operations",
+          "Entrepreneurship", "Talent Management", "Business Affairs", "Technology"]
+
+def unity_board():
+    """The Unity Advisory Board, read from ../build.py so every Unity deck shares one list.
+    Parsed, not imported: that module is another deck's build script."""
+    tree = ast.parse(open(os.path.join(SHARED, "build.py"), encoding="utf-8").read())
+    node = next(n for n in tree.body if isinstance(n, ast.Assign)
+                and any(getattr(t, "id", None) == "BOARD" for t in n.targets))
+    return ast.literal_eval(node.value)
+
+
+def board_html():
+    cells = "".join(f'<li><span class="n">{n}</span><span class="t">{t}</span></li>' for n, t in unity_board())
+    return f'<ul class="grid">{cells}</ul>'
+
 
 VARIANTS = {
     "sponsor": "Unity-LA-Summit-The-Journey-Sponsorship.pdf",
@@ -99,6 +114,7 @@ def render_html(variant):
     # Two fixed rows of five: a wrapped list would start its second line on a separator.
     html = html.replace("{{FIELDS}}", "".join(
         "<ul>" + "".join(f"<li>{f}</li>" for f in row) + "</ul>" for row in (FIELDS[:5], FIELDS[5:])))
+    html = html.replace("{{BOARD}}", board_html())
     html = html.replace("{{FONTS}}", font_faces()).replace(
         "{{CSS}}", open(os.path.join(HERE, "deck.css"), encoding="utf-8").read()).replace(
         "{{LOGO_REV}}", "data:image/png;base64," + b64(os.path.join(SHARED, "assets", "unity-reversed.png")))

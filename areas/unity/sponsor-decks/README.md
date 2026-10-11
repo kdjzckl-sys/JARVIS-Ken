@@ -25,6 +25,9 @@ national's own text. Program lines, tiers and benefits are that copy. Only the l
 - **Nasdaq is named in text only** (Jeff Thomas, as the source gives him). There's still no Nasdaq
   logo, wordmark or colour.
 - The student sheet carries no sponsorship, tiers or prices.
+- **The advisory board is a full section on sponsor page 2** (Kenneth, 2026-10-11: "more visible"). It
+  sits on a cream band with 10.5pt names (`.j-boardwrap`), and the cover carries an "Advised by leaders
+  from" line. "Who Is In The Room" was cut to make room.
 - **John's cell is on neither piece** (Kenneth, 2026-10-11). The sponsor deck names him as the contact,
   with no number.
 - The `j-` classes at the bottom of `_deck.css` are used only by these two. `build.py` now takes a

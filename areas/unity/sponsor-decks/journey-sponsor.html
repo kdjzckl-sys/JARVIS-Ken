@@ -356,6 +356,17 @@
   .j-allnote{margin-top:11px;font-size:8.4pt;line-height:1.5;color:var(--body)}
   .j-allnote strong{color:var(--ink)}
 
+  /* advisory board as its own section on a light band (build.py emits .board/.n/.t) */
+  .j-boardwrap .board{grid-template-columns:repeat(3,1fr);gap:13px 28px;margin-top:16px}
+  .j-boardwrap .board>div{border-left:3px solid var(--yellow);padding-left:10px}
+  .j-boardwrap .board .n{font-size:10.5pt;color:var(--ink);line-height:1.2}
+  .j-boardwrap .board .t{font-size:8.2pt;color:var(--body);line-height:1.35;margin-top:2px}
+
+  /* cover: one line naming where the advisors come from */
+  .j-advised{text-align:center}
+  .j-advised .orgs{margin-top:7px;font-family:'Poppins',sans-serif;font-weight:600;font-size:10pt;color:var(--ink)}
+  .j-advised .orgs i{font-style:normal;color:var(--yellow);margin:0 6px}
+
   /* closing */
   .j-close{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
   .j-close .big{font-family:'Poppins',sans-serif;font-weight:800;font-size:17pt;line-height:1.12;color:#fff;text-transform:uppercase;letter-spacing:-.005em}
@@ -432,6 +443,11 @@
     </div>
   </div>
 
+  <div class="band j-advised" style="padding-top:0;padding-bottom:0">
+    <div class="eyebrow-mut">Advised By Leaders From</div>
+    <div class="orgs">Sam&rsquo;s Club <i>&middot;</i> Procter &amp; Gamble <i>&middot;</i> Netflix <i>&middot;</i> Reddit <i>&middot;</i> Walmart <i>&middot;</i> The White House</div>
+  </div>
+
   <div class="spacer"></div>
   <div class="storyline">
     <div class="eyebrow-dk" style="color:var(--gold)">The Unity Intention</div>
@@ -479,33 +495,11 @@
   </div>
   <div class="dash"></div>
 
-  <div class="band band-cream" style="padding-top:18px;padding-bottom:20px">
-    <h2>Who Is In The Room</h2>
-    <div class="room3">
-      <div>
-        <div class="rule"></div>
-        <h3>Students</h3>
-        <p>Seton Hall students, in a moderated dialogue with the executive panel and in informal conversation once the program closes.</p>
-      </div>
-      <div>
-        <div class="rule"></div>
-        <h3>Executive Leaders</h3>
-        <p>A leadership panel on the decisions, relationships and challenges that shaped their careers &mdash; and the qualities they
-          seek in emerging talent.</p>
-      </div>
-      <div>
-        <div class="rule"></div>
-        <h3>University Guests</h3>
-        <p>Guests of the university, with Dean Mark Schild opening the morning alongside Unity founder John Gaiters.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="spacer"></div>
-  <div class="dash"></div>
-  <div class="band band-dark" style="padding-top:14px;padding-bottom:14px">
-    <div class="lvl-badge">The Unity Advisory Board</div>
-    <p style="margin-top:8px;font-size:8.4pt;line-height:1.45;color:#DADADA">Advisors spanning business, government, social impact and culture &mdash; <strong>they lend strategy, credibility and care to the mission</strong>.</p>
+  <div class="band band-cream j-boardwrap" style="padding-top:22px;padding-bottom:24px">
+    <div class="eyebrow-dk" style="color:var(--gold)">Who Stands Behind Unity</div>
+    <h2 style="margin-top:6px">The Unity Advisory Board</h2>
+    <p class="small" style="margin-top:7px;max-width:6.7in">Advisors spanning business, government, social impact and culture &mdash;
+      <strong>they lend strategy, credibility and care to the mission</strong>.</p>
     <div class="board">
       <div><div class="n">John Gaiters</div><div class="t">Founder<br>Unity Brands Management</div></div>
       <div><div class="n">Myron Frazier</div><div class="t">Chief Merchant Officer<br>Sam&rsquo;s Club</div></div>
@@ -521,6 +515,8 @@
       <div><div class="n">Ed Wilson</div><div class="t">Founder<br>Dreamcatcher Media</div></div>
     </div>
   </div>
+
+  <div class="spacer"></div>
   <div class="dash"></div>
   <div class="foot"><span>Unity &times; Seton Hall University &mdash; The Journey &middot; Sponsorship Opportunity</span><span>2</span></div>
 </section>
