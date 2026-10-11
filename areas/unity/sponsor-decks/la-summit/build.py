@@ -42,6 +42,27 @@ def unity_board():
     return ast.literal_eval(node.value)
 
 
+def scrim_png(w=280, h=186, core_w=226, core_h=132, alpha=0.86, scale=3):
+    """Ink rectangle, opaque over the lockup's box (core_w x core_h CSS px), smoothstep-feathered
+    to nothing at w x h. Separable falloff, so the corner rounds off with no seam. Rendered at
+    3x the CSS size."""
+    import io
+    import numpy as np
+    from PIL import Image
+
+    def fall(n, core):
+        t = np.clip((np.arange(n * scale) / scale - core) / ((n - core) or 1), 0, 1)
+        return 1 - t * t * (3 - 2 * t)
+
+    a = np.outer(fall(h, core_h), fall(w, core_w)) * alpha
+    rgba = np.zeros((h * scale, w * scale, 4), dtype=np.uint8)
+    rgba[..., :3] = (15, 14, 13)
+    rgba[..., 3] = np.round(a * 255).astype(np.uint8)
+    buf = io.BytesIO()
+    Image.fromarray(rgba, "RGBA").save(buf, "PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
 def board_html():
     cells = "".join(f'<li><span class="n">{n}</span><span class="t">{t}</span></li>' for n, t in unity_board())
     return f'<ul class="grid">{cells}</ul>'
@@ -67,7 +88,7 @@ addEventListener('load',()=>{document.fonts.ready.then(()=>{(()=>{
       if(h<min) out.problems.push(`p${n}: ${s.className} ${Math.round(h)}px < min ${min}px`); });
     // sibling overlap, skipping full-bleed photo and shade layers
     pg.querySelectorAll('*').forEach(par=>{
-      const kids=[...par.children].filter(k=>shown(k)&&!k.matches('.ph,.shade,style,script,br'));
+      const kids=[...par.children].filter(k=>shown(k)&&!k.matches('.ph,.shade,.scrim,style,script,br'));
       for(let a=0;a<kids.length;a++)for(let b=a+1;b<kids.length;b++){
         const A=R(kids[a]),B=R(kids[b]);
         const ox=Math.min(A.right,B.right)-Math.max(A.left,B.left), oy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
@@ -83,6 +104,10 @@ addEventListener('load',()=>{document.fonts.ready.then(()=>{(()=>{
       if(shown(e)&&getComputedStyle(e).display!=='inline'&&e.scrollWidth>e.clientWidth+1)
         out.problems.push(`p${n}: ${e.className||e.tagName} "${e.textContent.trim().slice(0,30)}" wider than its box`); });
   });
+  out.lockups=[];
+  document.querySelectorAll('.page').forEach((pg,i)=>{ const P=R(pg);
+    pg.querySelectorAll('.lockup').forEach(e=>{ const r=R(e);
+      out.lockups.push({page:i,x:r.left-P.left,y:r.top-P.top,w:r.width,h:r.height}); }); });
   out.fonts=[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family).filter((v,i,a)=>a.indexOf(v)===i);
   document.body.setAttribute('data-probe',JSON.stringify(out));
 })();});});
@@ -116,7 +141,7 @@ def render_html(variant):
     # Two fixed rows of five: a wrapped list would start its second line on a separator.
     html = html.replace("{{FIELDS}}", "".join(
         "<ul>" + "".join(f"<li>{f}</li>" for f in row) + "</ul>" for row in (FIELDS[:5], FIELDS[5:])))
-    html = html.replace("{{BOARD}}", board_html())
+    html = html.replace("{{BOARD}}", board_html()).replace("{{SCRIM}}", scrim_png())
     html = html.replace("{{FONTS}}", font_faces()).replace(
         "{{CSS}}", open(os.path.join(HERE, "deck.css"), encoding="utf-8").read()).replace(
         "{{LOCKUP}}", "data:image/svg+xml;base64," + b64(os.path.join(HERE, "assets", "ut-lockup-reversed.svg")))
@@ -125,6 +150,42 @@ def render_html(variant):
     left = re.findall(r"\{\{[^}]+\}\}|<!--/?@\w+-->", html)
     assert not left, f"{variant}: unfilled template markers {left[:5]}"
     return html
+
+
+# The lockup's gold script (#FFD300, relative luminance 0.678) is the weaker of its two colours.
+# 4.5:1 against the ground behind it means that ground's luminance must stay at or under 0.112.
+GOLD_L = 0.678
+LOCKUP_MIN_CONTRAST = 4.5
+
+
+def lockup_contrast(html, lockups, tmp):
+    """Print the deck with every lockup hidden and return, per lockup, the contrast between the
+    gold and the ground behind it, taken at the ground's 90th-percentile luminance (its bright
+    patches, not its average: a bright window behind half the script is what fails).
+    Measured on a PRINTED PDF rasterised at 96 dpi, never a screenshot: print and screen
+    diverge (Chrome's PDF drops mask-image), and a screenshot once passed a scrim that printed
+    as a hard box."""
+    import numpy as np
+    shot = os.path.join(tmp, "ground.html")
+    open(shot, "w", encoding="utf-8").write(html.replace("</style>", ".lockup{visibility:hidden}</style>"))
+    pdf = os.path.join(tmp, "ground.pdf")
+    chrome("--no-pdf-header-footer", f"--print-to-pdf={pdf}", file_url(shot))
+    doc = fitz.open(pdf)
+    pages = []
+    for pg in doc:
+        pix = pg.get_pixmap(dpi=96)
+        pages.append(np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)[..., :3])
+    doc.close()
+    out = []
+    for k in lockups:
+        a = pages[k["page"]].astype(np.float32) / 255.0
+        lin = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
+        lum = lin @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+        y0, x0 = int(k["y"]), int(k["x"])
+        patch = lum[y0:y0 + int(k["h"]), x0:x0 + int(k["w"])]
+        l90 = float(np.percentile(patch, 90))
+        out.append((k["page"] + 1, (GOLD_L + 0.05) / (l90 + 0.05)))
+    return out
 
 
 def chrome(*args, timeout=180):
@@ -161,6 +222,10 @@ def build(variant):
             print("  PROBE DID NOT RUN"); return False
         for p in res["pages"]:
             print(f"  p{p['page']}: overflow {p['overflow']}px, stills {p['stills']}")
+        for page, ratio in lockup_contrast(html, res["lockups"], tmp):
+            print(f"  p{page}: lockup gold vs ground {ratio:.1f}:1")
+            if ratio < LOCKUP_MIN_CONTRAST:
+                res["problems"].append(f"p{page}: lockup ground too bright, {ratio:.1f}:1 < {LOCKUP_MIN_CONTRAST}:1")
         for msg in res["problems"]:
             print("  !", msg)
         print(f"  fonts loaded: {res['fonts']}")

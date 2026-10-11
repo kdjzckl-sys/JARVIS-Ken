@@ -25,6 +25,10 @@ national's own text. Program lines, tiers and benefits are that copy. Only the l
 - **Nasdaq is named in text only** (Jeff Thomas, as the source gives him). There's still no Nasdaq
   logo, wordmark or colour.
 - The student sheet carries no sponsorship, tiers or prices.
+- **The advisory board is on the student front page** (Kenneth, 2026-10-11). It runs four across under About
+  Unity Trendsetters (`.j-board4`). To make room, the When/Where band folded into the cover's date line, and
+  "About Seton Hall University" came off the student sheet, since it describes the school to its own students.
+  The sponsor deck still has it. Page 1 has about 13px of slack, so measure before adding anything.
 - **The advisory board is a full section on sponsor page 2** (Kenneth, 2026-10-11: "more visible"). It
   sits on a cream band with 10.5pt names (`.j-boardwrap`), and the cover carries an "Advised by leaders
   from" line. "Who Is In The Room" was cut to make room.
@@ -45,7 +49,8 @@ Open before either goes out:
 - [ ] **No RSVP or registration route** in the source, so the student sheet doesn't tell anyone how to attend.
 - [ ] "Watch a Unity Gathering" was dropped from both because there's no link target on disk.
 - [ ] The exact room on campus is TBA. Both pieces say it will be announced.
-- [ ] Dean Mark Schild's published title is Associate Dean for Student Success (Stillman). "Dean" is the source's wording.
+- [x] Mark Schild carries his official title on both pieces: "Associate Dean for Student Success and Instructor
+      of Finance". Checked verbatim on shu.edu/profiles/MarkSchild.html on 2026-10-11, per Kenneth's ask.
 - [ ] Jeff Thomas / Nasdaq: the 10-07 sponsor-targets file still says Nasdaq is unconfirmed. These pieces name him because the source does.
 
 ## Rebuild

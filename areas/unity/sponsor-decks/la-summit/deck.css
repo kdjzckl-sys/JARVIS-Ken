@@ -40,6 +40,12 @@ body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:#6d6a66;colo
    1.75in wide = 168px; build.py fails any .lockup narrower than that. */
 .lockup{display:block;width:168px;height:auto}
 .lockup.top{position:absolute;top:24px;left:var(--gutter)}
+/* Scrim under a cover lockup: a soft-edged ink rectangle over the mark, feathered out within 54px,
+   so the photo's bright patches can't sit behind the gold script while the faces beside it stay
+   untouched. It is a generated alpha PNG (build.py scrim_png), because both CSS routes failed in
+   print: Chrome's PDF drops mask-image (hard box), and tiled gradients print hairline seams.
+   build.py measures the printed result (gold vs ground >= 4.5:1). */
+.still .scrim{position:absolute;left:0;top:0;width:280px;height:186px;display:block}
 .corner{position:absolute;top:30px;right:var(--gutter);color:var(--cream)}
 .titlecard{position:absolute;left:var(--gutter);right:var(--gutter);bottom:20px}
 h1.title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:64pt;line-height:.86;
