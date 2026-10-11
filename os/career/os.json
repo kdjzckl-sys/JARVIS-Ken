@@ -206,7 +206,7 @@
       "class_reason": "The tools make no model call. edgar.py fetches public SEC data and sends only the SEC_USER_AGENT contact; pdf2md, audit_xlsx and recalc never touch the network.",
       "front_door": "gordon (.claude/agents/gordon.md); os/career/modeling/CLAUDE.md",
       "why_career": "Pitches, the Hall Street Fund and S&T interviews are all argued from a model. A model that ties, sources every input and survives an audit is the difference between defending a call and being taken apart on the WACC tab.",
-      "honest_limit": "audit_xlsx.py judges mechanics, not judgment: a model can pass with zero errors and still rest on a bad margin path. Forward EBITDA and consensus come from free sources until FactSet / CapIQ is pulled through school. edgar.py's live path is untested on this box until SEC_USER_AGENT is set (the parser is tested offline on planted traps).",
+      "honest_limit": "audit_xlsx.py judges mechanics, not judgment: a model can pass with zero errors and still rest on a bad margin path. Forward EBITDA and consensus come from free sources until FactSet / CapIQ is pulled through school. edgar.py's live path was verified 2026-10-11 on STRL (SEC_USER_AGENT set at User scope); an LTM cell can come from a stale quarter when a tag stopped being filed, so read the @date next to it.",
       "landed": "2026-10-11"
     }
   ],

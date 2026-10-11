@@ -309,3 +309,9 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-11 13:01] bmw FAILED — API max_turns: max_turns
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-11)
+[2026-10-11T13:50:44] [P0] chairman escalation — auctus: physical_address null Day 12 — 397 drafts frozen, HPD Lapse Oct window live NOW  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-11-executive-brief.md
+[2026-10-11T13:50:44] [P0] chairman escalation — auctus: EFK+BHS 37d/49d past cold threshold — call or log close-lost TODAY  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-11-executive-brief.md
+[2026-10-11T13:50:58] [P1] chairman escalation — jarvis: Fleet: 4 OSes live-erring simultaneously (auctus/altego/career/forge) + 25-27 loops failing 0x800710E0 — systemic auth failure  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-11-executive-brief.md
+[2026-10-11T13:50:58] [P1] chairman escalation — alt-ego: Alt.Ego raise window opens TOMORROW (Oct 12) — Ultron re-gate Day 7 in-flight, MONDAY-CHECKLIST due tonight  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-11-executive-brief.md
+[2026-10-11T13:50:58] [P1] chairman escalation — career: Bracebridge 10-16 noon + NEA 10-16 — 5 days, 0 submitted from 35 packets (all-time)  Brief: JARVIS/wiki/raw/agents/hunter/2026-10-10-hunter-daily.md
+[2026-10-11T13:50:58] [P1] chairman escalation — jarvis: Compass refresh 23d overdue — Oct 15 Auctus target = TODAY = 10th consecutive 0-call miss, ramp is fiction  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-11-executive-brief.md
