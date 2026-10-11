@@ -48,6 +48,12 @@ The supplied copy is used verbatim. Only case and list punctuation were restyled
   it's 98px tall, so it appears twice: top-left on each cover, and as the sign-off on page 2's closing
   band, which became a plain ink end card (the graduate silhouette photo was dropped to make room).
   Page 2's top photo carries only the eyebrow, since the lockup there would cover faces or the headline.
+  On the covers, a feathered ink scrim sits under the lockup: a generated alpha PNG, `scrim_png()` in
+  build.py. Without it the gold script measured 1.1:1 (student) and 2.0:1 (sponsor) against the
+  photo. The build now prints a copy with the lockup hidden, rasterises that PDF, and fails below
+  4.5:1. It reads ~10–11:1 on the covers and 13.5:1 on the end cards. **Don't swap the PNG for CSS.**
+  Chrome's PDF drops `mask-image` (it printed a hard box), and tiled gradients print hairline seams.
+  The screenshot-based check passed the hard box, which is why the check now reads the PDF.
 - **What students take with them = 01–03 only.** Kenneth cut 04–06 on 2026-10-11 (the 30-second
   introduction, the 30-day plan, Unity follow-up).
 - **The Unity Advisory Board** (12 names, page 2 of both decks) is read at build time from `BOARD` in
