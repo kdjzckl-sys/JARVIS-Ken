@@ -1326,3 +1326,5 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-10-08,ThinkEquity LLC,drafted,,apex,,apex,areas/auctus/apex/drafts/thinkequity-llc.md
 2026-10-08,R. F. Lafferty & Co. Inc.,drafted,,apex,,apex,areas/auctus/apex/drafts/r-f-lafferty.md
 2026-10-08,Hanover Bancorp Inc. (Hanover Bank),drafted,,apex,,apex,areas/auctus/apex/drafts/hanover-bancorp.md
+2026-10-11,EFK Group,stage-change,meeting,lost,,bmw:2026-08-27-njny-ai-investment-signal,"close-lost: 39d since 09-02 meeting with Randy Morales (Head of AI); design-partner angle offered; no outcome received after repeated dispatch; past cold threshold per Kenneth 10-11"
+2026-10-11,Brown Harris Stevens NJ - Hoboken,stage-change,meeting,lost,,bmw:master,"close-lost: 52d since 08-20 warm convo Richard Woodhold; proposal (lead gen) built never sent; no response to repeated dispatch; past cold threshold per Kenneth 10-11"

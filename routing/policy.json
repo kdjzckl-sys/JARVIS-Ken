@@ -1,14 +1,14 @@
 {
   "_comment": "The council's standing workload->route table. Written by /council, applied by routing/apply.ps1, read by routing/resolve.ps1. Never hand-edit a 'class' field without re-running the sensitivity gate in routing/COUNCIL.md section 2.",
-  "version": 1,
-  "convened": "2026-08-04",
+  "version": 2,
+  "convened": "2026-10-11",
   "seats": [
     "chairman",
     "rolls",
     "maybach",
     "jarvis"
   ],
-  "ratified_by_kenneth": true,
+  "ratified_by_kenneth": false,
   "headline": [
     "All 13 production loops classify A (Claude only). OmniRoute unlocks none of them - every loop touches prospect PII, personal data, credentials, or proprietary source. The open lane is worth building only for the research/drill workloads in 'open_lane_candidates', which are not loops today.",
     "The live money is a generation behind: 10 of 13 loops pin claude-sonnet-4-6. Moving to claude-sonnet-5 is the single largest quality-per-token change available and costs nothing to try.",
@@ -613,5 +613,33 @@
     "decision": "decisions/2026-08-23-class-a-third-party-egress.md",
     "outcome": "Not two entries -- 16 Hermes profiles. Kenneth ruled they stay on NVIDIA/Gemini/Mistral. CLAUDE.md section 8 is now enforced PER PAYLOAD at dispatch time (jarvis_voice/egress_guard.py) instead of per agent at config time: a payload that trips the guard reroutes to the claude engine (Anthropic) rather than failing. Residual exposure is stated in the decision, not closed.",
     "not_migrated": "The 17 profile-less agents stayed on the claude engine. With third-party retained, moving them to Hermes would have put chairman/rolls/maybach/hunter/berkshire/stark on third-party providers too."
+  },
+  "retirements": {
+    "_comment": "Workloads the council votes to KILL. Kept out of 'workloads' on purpose: resolve.ps1 serves every 'workloads' entry to goal-runner.ps1 on the next LIVE pass whether or not it is ratified, and apply.ps1 would write it into a config. Nothing here is read by either script. A retirement executes only after Kenneth ratifies.",
+    "loop:enterprise-fortune-targets": {
+      "verdict": "kill",
+      "status": "pending_ratification",
+      "convened": "2026-10-11",
+      "brief": "JARVIS/wiki/raw/agents/council/2026-10-11-routing.md",
+      "supersedes": "routing/proposals/2026-09-17-enterprise-fortune-targets.json",
+      "votes": {
+        "chairman": "kill",
+        "rolls": "kill; vetoes any downgrade inside Auctus",
+        "maybach": "not seated: no Alt. Ego workload in scope",
+        "jarvis": "operator: no hard-rule objection; concurs"
+      },
+      "class": "A",
+      "class_reason": "Fortune target list with named decision-makers and direct phone numbers. Prospect PII throughout.",
+      "rationale": "Decision procedure stops at step 1 on the workload itself: there is nothing left to route. goals/enterprise-fortune-targets.md has 0 unchecked objectives, has been paused since 2026-08-28 (one-night scope set by Kenneth), and its own kill condition fired: the warm-path search came back verified negative for all five priority accounts. Measured spend: 17 runs, $18.46, 2026-08-27 22:53 to 2026-08-28 04:52 (14 ok, 3 error), $0 since (runtime/agent-usage.log). All 67 enterprise rows in deals.json sit at stage 'sourced', untouched since 2026-08-28, and boutique-filter keeps them off the dial sheet by design, so the loop cannot move qualified calls/week. The 'claude-sonnet-5' in its config is not a hand-pin: goal-runner.ps1 rewrites the config from resolve.ps1 on every LIVE pass (since 2026-10-09), so no route choice changes any dispatch.",
+      "on_ratify": [
+        "Remove 'enterprise-fortune-targets' from os/auctus/os.json (the loops entry and the loop id list).",
+        "Delete bin/loops/configs/enterprise-fortune-targets.loop.json. goal-runner regenerates it if the goal is ever resumed.",
+        "Leave goals/enterprise-fortune-targets.md at status: paused. Its own text already parks it until SOC 2 is underway and there are two named reference customers.",
+        "Leave the 67 enterprise:* rows in areas/auctus/lambo/deals.json exactly as they are. They are the restart asset (rolls).",
+        "Run python os/registry.py check --strict: the drift finding should be gone, with no new GHOST or orphan.",
+        "Set ratified_by_kenneth back to true and this entry's status to 'executed'."
+      ],
+      "resume_path": "Re-activating the goal makes goal-runner write a fresh config. registry.py will then flag the loop as unowned and unrouted, which sends it back through /council. That alarm is intended."
+    }
   }
 }
