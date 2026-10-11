@@ -348,4 +348,8 @@
   .j-close .big span{color:var(--yellow)}
   .j-close .ask{margin-top:10px;font-size:9.4pt;color:#DADADA}
   .j-close .ask b{font-family:'Poppins',sans-serif;color:#fff;font-weight:700}
-  .j-close img{height:26px;flex:none}
+  /* Unity Trendsetters lockup. BRAND.md floor: the full lockup is never under 1.75in wide, so
+     100px tall = 172px wide = 1.79in. Smaller slots (the runheads) take the wordmark cut instead. */
+  .j-mast{padding:12px 58px 14px}
+  .j-mast img{height:100px}
+  .j-close img{height:100px;flex:none;margin:-8px 0}

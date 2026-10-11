@@ -74,7 +74,9 @@ addEventListener('load',()=>{document.fonts.ready.then(()=>{(()=>{
         if(ox>1&&oy>1) out.problems.push(`p${n}: overlap ${kids[a].className||kids[a].tagName} x ${kids[b].className||kids[b].tagName} (${Math.round(ox)}x${Math.round(oy)})`);
       }});
     // positioned overlays must sit inside their container
-    pg.querySelectorAll('.titlecard,.bar,.copy,.mark').forEach(e=>{ const E=R(e), C=R(e.parentElement);
+    pg.querySelectorAll('.lockup').forEach(e=>{ const w=R(e).width;
+      if(w<167.5) out.problems.push(`p${n}: lockup ${Math.round(w)}px wide, under the 1.75in brand floor`); });
+    pg.querySelectorAll('.titlecard,.corner,.copy,.lockup').forEach(e=>{ const E=R(e), C=R(e.parentElement);
       if(E.top<C.top-1||E.bottom>C.bottom+1||E.left<C.left-1||E.right>C.right+1)
         out.problems.push(`p${n}: ${e.className} escapes ${e.parentElement.className}`); });
     pg.querySelectorAll('p,li,h1,h2,h3,h4,span,div').forEach(e=>{
@@ -117,7 +119,7 @@ def render_html(variant):
     html = html.replace("{{BOARD}}", board_html())
     html = html.replace("{{FONTS}}", font_faces()).replace(
         "{{CSS}}", open(os.path.join(HERE, "deck.css"), encoding="utf-8").read()).replace(
-        "{{LOGO_REV}}", "data:image/png;base64," + b64(os.path.join(SHARED, "assets", "unity-reversed.png")))
+        "{{LOCKUP}}", "data:image/svg+xml;base64," + b64(os.path.join(HERE, "assets", "ut-lockup-reversed.svg")))
     html = re.sub(r"\{\{PHOTO:([a-z-]+)\}\}",
                   lambda m: "data:image/jpeg;base64," + b64(os.path.join(HERE, "photos", m.group(1) + ".jpg")), html)
     left = re.findall(r"\{\{[^}]+\}\}|<!--/?@\w+-->", html)

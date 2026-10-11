@@ -98,6 +98,10 @@ def build(deck):
                .replace("{{CSS}}", open(os.path.join(HERE, "_deck.css"), encoding="utf-8").read())
                .replace("{{LOGO_INK}}", "data:image/png;base64," + b64(os.path.join(HERE, "assets", "unity-ink.png")))
                .replace("{{LOGO_REV}}", "data:image/png;base64," + b64(os.path.join(HERE, "assets", "unity-reversed.png")))
+               # Unity Trendsetters route-04 cuts (prep_ut_logos.py), used by the journey-* pieces
+               .replace("{{UT_LOCKUP}}", "data:image/svg+xml;base64," + b64(os.path.join(HERE, "assets", "ut-lockup-ink.svg")))
+               .replace("{{UT_LOCKUP_REV}}", "data:image/svg+xml;base64," + b64(os.path.join(HERE, "assets", "ut-lockup-reversed.svg")))
+               .replace("{{UT_WORDMARK}}", "data:image/svg+xml;base64," + b64(os.path.join(HERE, "assets", "ut-wordmark.svg")))
                .replace("{{BOARD}}", board_html()))
     left = re.findall(r"\{\{[A-Z_]+\}\}", html)
     assert not left, f"{deck}: unfilled placeholders {left}"

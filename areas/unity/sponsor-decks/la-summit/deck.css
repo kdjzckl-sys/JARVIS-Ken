@@ -36,10 +36,11 @@ body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:#6d6a66;colo
   background:
     linear-gradient(180deg,rgba(15,14,13,.62) 0%,rgba(15,14,13,0) 22%),
     linear-gradient(0deg,var(--ink) 0%,rgba(15,14,13,.88) 22%,rgba(15,14,13,.35) 52%,rgba(15,14,13,0) 72%)}
-.bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
-  padding:26px var(--gutter) 0}
-.bar img{height:30px;display:block}
-.bar .eyebrow{color:var(--cream)}
+/* Unity Trendsetters lockup (route 04, reversed). BRAND.md floor for the full lockup is
+   1.75in wide = 168px; build.py fails any .lockup narrower than that. */
+.lockup{display:block;width:168px;height:auto}
+.lockup.top{position:absolute;top:24px;left:var(--gutter)}
+.corner{position:absolute;top:30px;right:var(--gutter);color:var(--cream)}
 .titlecard{position:absolute;left:var(--gutter);right:var(--gutter);bottom:20px}
 h1.title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:64pt;line-height:.86;
   letter-spacing:.07em;text-transform:uppercase;color:#fff;margin:9px 0 0 -3px}
@@ -145,16 +146,13 @@ ol.slots p b{font-weight:600;color:var(--ink)}
 .reel{display:grid;grid-template-columns:1.1fr 1.4fr .72fr;gap:6px;height:172px;margin-top:16px}
 .reel img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
 
-/* closing band: copy on ink at left, the frame on the right half, feathered in */
-.closing{flex:none;position:relative;height:134px;overflow:hidden;background:var(--ink)}
-.closing img.ph{position:absolute;top:0;bottom:0;right:0;left:auto;width:50%;height:100%;object-fit:cover}
-.closing .shade{position:absolute;inset:0;
-  background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 50%,rgba(15,14,13,.82) 57%,rgba(15,14,13,.45) 68%,
-    rgba(15,14,13,.12) 82%,rgba(15,14,13,0) 92%)}
+/* closing band: an end card. Copy on ink at left, the Trendsetters lockup signs off at right. */
+.closing{flex:none;position:relative;height:136px;overflow:hidden;background:var(--ink);
+  border-top:3px solid var(--gold)}
 .closing .copy{position:absolute;left:var(--gutter);top:50%;transform:translateY(-50%);max-width:480px}
+.closing .lockup.end{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%)}
 .closing .line1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:23pt;line-height:1.05;
   color:#fff;letter-spacing:.01em}
 .closing .line2{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:23pt;
   line-height:1.05;color:var(--gold);margin-top:2px}
 .closing .eyebrow{color:var(--cream-mute);margin-top:12px}
-.closing .mark{position:absolute;right:var(--gutter);bottom:18px;height:24px}

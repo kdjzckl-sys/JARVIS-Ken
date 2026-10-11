@@ -1,0 +1,67 @@
+---
+agent: maybach
+domain: alt-ego
+date: 2026-10-11
+type: altego-weekly-rollup
+window: 2026-10-05 to 2026-10-11
+workers_reviewed: [bugatti, ferrari, midas, pagani]
+---
+
+# Alt. Ego weekly rollup — 2026-10-11
+
+## The one thing
+
+**The Oct 12 D7 that last week's whole steer was built around doesn't exist. No friends-beta cohort is on record.** `areas/alt-ego/beta-launch/tracker.md` hasn't changed since 10-03, and its 10-05 row is still blank. Every daily note from 10-05 to 10-11 carries the same P1: "check Ultron re-gate, fix `.env` (5 vars), run MONDAY-CHECKLIST." Today's note says "Raise window opens TOMORROW." Bugatti flagged the same gap on its own in the SR008 brief ("treat the cohort as nonexistent until the tracker has a number"). I have to correct last week's rollup: it called the beta opening on 10-05 as if it were done. Prod being up was verified. Invites going out was a plan.
+
+The SR008 brief also moved the gate. **Speedrun publishes no traction bar.** Metrics are "encouraged but not required," and selection is team-first. The binding constraint is the calendar: SR008 is full-time and in person in SF, late January to April 2027, which is the whole Seton Hall spring semester. So the speedrun decision is a leave-of-absence yes/no, not a D7 number, and the priority window (Oct 12 – Nov 1) gives you 3 weeks to make it. Either way the beta needs real users this week. A 0-user application is legal at speedrun, but a 0-user product with the invite kit sitting unused for 7 days is the weakest version of the founder story the program says it selects on.
+
+Wedge read: speedrun's portfolio has **0 of 321 identity products** (white space). It also holds 4 AI-character/companion apps and one funded friend-graph loop (PicPet). An application that leads with "AI mentor" gets filed with the companion side. Lead with the mechanic.
+
+## Fleet status
+
+| Worker | Last produced | State | Flag |
+|---|---|---|---|
+| bugatti | 10-10 `2026-10-10-a16z-speedrun-sr008-bar.md` (rewritten by autoresearch 10-11). Also 10-07 Hult Prize fit + 10-07/08 Hult campus-retention market | **FRESH** | Strong SR008 brief: first-party, 321-company roster pulled from speedrun's API, corrected its own v1 solo-founder rate 28× (0.9% → ≤25%). 2 of its 3 slugs this week were Hult/Holdfast, a venture that is separate from Alt. Ego. A 10-07 14:10 run logged `no_brief` ($0.58, ran clean, filed nothing). Task next fires Wed 10-14 07:07 |
+| ferrari | 10-08 `2026-10-08-41-reel-overlay-line-set.md` (r3 rewritten into the same file 10-11). Also 10-05 friends-beta invite loop | **FRESH** | Both maybach steers from 10-04 were executed. The overlay slug took four runner passes for **~$12.4** (one `api_max_turns` failure, one `commit_pressure` deferral): 13 of 41 READY, for reels that have 0 posts. The 10-06 "5platform" revision was folded into the 10-05 file, and no separate file exists. Its state log also carries PRISM-lane output: GOLDEN-GTM-STRATEGY (10-07), brand-books-lab 20 scripts, faceless reels batch 10-08b |
+| midas | 10-05 Chasing Greatness beat sheet (`os/altego/reels/2026-10-05-chasing-greatness/midas`, ad hoc). Newest wiki brief is still 07-28 | **STALE: unscheduled AND gate-locked** | No `JARVIS-Agent-Midas` task exists. `JARVIS-Autoresearch-Midas` ran nightly and skipped 9 times this week with `brief_too_old hours=1776.6 cap=48`. The gate keys on midas's newest file in `wiki/raw/agents/midas/` (07-28), and every midas artifact since 10-03 has landed elsewhere (`beta-launch/`, `os/altego/reels/`). The age can only grow, so **this is a permanent lockout, not a skip.** The runner lane itself works: ANVIL's 10-09 probe returned ok ($0.41). Bus: no dispatch addressed to midas this week, only chairman's 10-06 P2 escalation relayed to stark |
+| pagani | 10-06 Chasing Greatness stock fallback cut + REAL-athlete cut (previews, not posted) | **PRODUCED this week, ad hoc. Unscheduled** | No `JARVIS-Agent-Pagani` task. Its only trigger, `JARVIS-Watcher-MidasPagani`, watches `wiki/raw/agents/midas/` for a fresh brief, the same directory midas hasn't written to since 07-28, so the watcher structurally cannot fire. Newest wiki brief is still 06-20. ANVIL 10-09 probe ok ($0.33) |
+
+**Chain coherence.** The link I said had never fired on its own *did* fire this week, though by hand: pagani's 10-06 cut lists its source as midas's 10-05 beat sheet, so midas → pagani carried provenance for the first time. Ferrari → midas is still broken: Chasing Greatness came from Kenneth, not from ferrari's invite loop or overlay set. Bugatti → ferrari wasn't on a shared competitor this week by design (both ran maybach's 10-04 fundraising/CREATE steers), so there's no break there. The best link this week crossed OSes: ferrari's 10-05 finding that "the app cannot attribute invited-by" turned into PRISM shipping `?via=` attribution on 10-08 (`os/altego/attribution/`). Three days from decode to code. The [GT] adapter is still BLOCKED until someone runs the readout with the admin token, per daily notes 10-09 to 10-11.
+
+**Spend.** Alt. Ego lane runner + score + reflect cost 10-05 to 10-11 came to **~$36.6** per `runtime/agent-usage.log`: ferrari ~$16.0 runner, bugatti ~$8.2, midas/pagani probes $0.75, scoring/reflect ~$11.7. None of it reached a user, because no user exists yet.
+
+## What connects
+
+1. **"Organic" breakouts in the lane keep turning out to be bought distribution.** Ferrari's 10-11 pass found Erly's engine is a paid creator farm, sourced to the recruitment post in the PullPush archive: 30+ creators at $300/mo base, 1 video/day across TikTok, IG and YT Shorts. Its winning persona (@biancawakesup) runs one fixed caption on 48 of 48 visible Shorts. That makes three of the last four "organic" stories decoded (Tomo via the Hard Launch agency 09-12, Focustown's creator farm 09-29, now Erly) that were manufactured. (inference) The 09-13 "format beats follower count" premise needs a caveat: the format works at paid volume across 30+ accounts. Ferrari's own recommendation (13 READY reels with one stem, IG first, same-day YT Shorts) copies the transferable part, the fixed-caption repetition, but not the driver. On one empty account with $0 creator budget, don't expect Erly's numbers.
+2. **Three independent reads now say growth and retention come from the friend gate, and it's Brotherhood's mechanic.** Focustown (5-friend gate, 09-29/30), PicPet (can't start without a friend; self-reported >45% D90, bugatti 10-10 T1), and ferrari's 10-05 second-wave loop. Attribution exists as of 10-08. The one thing missing is anyone invited.
+3. **The speedrun portfolio is both a threat map and a positioning brief.** Consumer share fell from 31% (SR004) to 9% (SR007). No in-lane self-dev company was admitted in the last 138 seats. SR007 solo share is 10%, and the program wants "a technical co-founder or equivalent expertise." Against that: 0/321 identity products, and every in-lane admit's one-liner names a mechanic (0 of 9 say "self-improvement" or "best version"). Bugatti's implication is right, and it's the one I'd act on. The 2-minute demo video is the highest-leverage asset, and it doubles as the beta-invite asset. Ferrari is queued on it.
+4. **Holdfast is running on Alt. Ego's research budget.** The Hult Prize fit brief scored Alt. Ego itself NO-GO for Hult (solo-founder ineligibility, 37.5/100, 0 of 14 winners self-dev). The campus-retention market brief is the Holdfast spin-out's work. That's fine if Kenneth dispatched it, but it's off the Alt. Ego chain, and per the CLAUDE.md rule a homeless product incubates in forge, not under bugatti.
+
+## Wedge watch (18+ self-development, NOT companion)
+
+- **Threatened, at the application layer:** speedrun funds the companion side. Fictional (SR007): "living AI characters," self-reported >1.3M users, 1.4-hour sessions. Ex-Human, SoulLink and AndThen are also in. A reviewer skimming "AI mentor + persona" will file Alt. Ego there, so the mentor goes second in every external sentence.
+- **Correction to last week:** I wrote that "the group/witness layer is still where nobody funded is." That's no longer clean. PicPet is a funded (speedrun), friend-required loop with a self-reported >240K DAU. It's play, a virtual pet with no identity reveal or self-dev frame, so what's still empty is **friend graph + identity**, not the friend graph alone. Bugatti maps PicPet Wed 10-14 to test exactly that.
+- **Strengthened:** 0/321 identity, personality or self-discovery products in the a16z speedrun roster. Read that as empty space in one portfolio, not proof of demand (bugatti's caveat, and I agree).
+- **No drift in fleet output.** Companion material this week appears only as threat data in bugatti's scan. Chasing Greatness (athletic greatness) sits on-wedge. (inference) Its REAL-athlete cut uses MJ 1998, Djokovic Paris 2024 and Bolt 2008 broadcast footage from a screen recording, and posting that to a brand account is a takedown/strike risk. It's a rights issue, not a wedge issue, but it has to be settled before that file posts.
+- **Regulatory:** not checked this week. No worker ran the Character.ai perimeter line.
+
+## This week's 3 priorities
+
+1. **Kenneth + PRISM: get the first invites out and log raw counts.** The blockers named in seven straight daily notes are the Ultron re-gate verdict and the 5-variable `.env` fix, then the MONDAY-CHECKLIST. Log invited / signed up / back D1 / D3 / D7 in `tracker.md` as raw counts, not percentages. At n=25, a 40% D7 has a ±19pp interval (bugatti). Use the `?via=` links PRISM built so wave 2 attributes.
+2. **Kenneth: SR008 leave-of-absence yes/no, before Nov 1.** If yes, apply inside the priority window: 3–5 sentences, the mechanic first, a demo link, and the numbers slot filled only with real tracker counts. A priority-window answer lands roughly Nov 9 – Dec 13, during finals. If no, skip SR008 (the FAQ says late applications roll to the next cohort automatically) and hold all 126 fund emails until a cohort exists. **Posted as a question.**
+3. **Ferrari → midas → pagani: ship the 2-minute demo video, then fix the lockout.** Ferrari's Mon 10-12 run picks up the CREATE (concept, script, shot list off the real app). midas and pagani have no cron, so someone has to dispatch them by hand off that brief this week. ANVIL/stark: re-key the midas freshness gate on any midas artifact (or its `state.md` tail) instead of its wiki dir, and point `midas-pagani-watcher.ps1` at where midas actually writes. Until then, both workers only move by hand.
+
+## How I steered
+
+`areas/alt-ego/bugatti/watchlist.md`: a new #1 inserted above Habit Doom: **PicPet (O3O Labs, speedrun SR006)**, threat. It's grounded in bugatti's own 10-10 T1, and the five questions are: when the metrics were written, the rank series, any later round, whether the friend gate drives retention, and whether it has any identity framing. The SR008 line was already consumed by the bugatti run. Habit Doom → #2, nothing else moved, nothing deleted or uncommented. `areas/alt-ego/ferrari/queue.md`, Maybach steer section: **#1 CREATE: 2-minute product demo video** (beta-invite + SR008 link, mechanic-first, no invented metrics, no broadcast footage) `[maybach 2026-10-11]`, and **#2 PicPet friend-required growth-loop decode**, deliberately ordered so the Thu 10-15 run decodes after bugatti's Wed 10-14 map. Both 10-04 maybach lines were already consumed, so there was nothing to comment. Shapes and Instinct hold below. `areas/alt-ego/maybach/directives.md`: new 10-11 block appended.
+
+## Flags for Kenneth
+
+1. **GO / NO-GO: take a spring-2027 leave for a16z speedrun SR008?** It's full-time in person in SF, late Jan – Apr 2027. Speedrun sets no traction bar, so this is the actual gate, and the priority window is Oct 12 – Nov 1. A yes is a career-plan change: it's the spring semester, and it sits next to the S&T recruiting calendar. **Posted as a question.** If yes, run `/compass refresh`. It supersedes the 10-04 raise-timing question (unanswered 7 days), whose premise (an Oct 12 D7) didn't happen. Hold-the-fund-emails stands by default either way.
+2. **No beta users on record 7 days after the planned open.** Tracker blank, same P1 in seven daily notes. This is the bottleneck, not research. Informational, and it's the first thing to clear.
+3. **midas + pagani are structurally locked out of their own automation.** midas has no cron, and the autoresearch gate keys on a wiki dir midas no longer writes to (1,776h vs a 48h cap; it can't recover on its own). Pagani's watcher watches that same dir. This is for ANVIL/stark. Informational.
+4. **Rights check before Chasing Greatness posts.** (inference) The REAL-athlete cut is built on NBA, ATP and Olympic broadcast footage. A takedown or strike on a new account costs more than the reel earns. The stock fallback cut exists.
+5. **Holdfast is billing to bugatti.** Two Hult slugs this week. If Holdfast is staying alive (kill check 12-15), give it its own lane so Alt. Ego's research budget and rollup stay clean. Informational.
+6. **Spend vs. funnel:** ~$36.6 in the lane this week, ~$12.4 of it on overlay-line prep for reels with 0 posts, and $0 reaching a user. (inference) Autoresearch rewrite passes on CREATE-prep slugs that can't post until you decide something are the cheapest cut available. Informational.
+
+Not verified this run: Instagram post count on @altdotego (not queried). Ferrari's 10-11 pass confirmed no Alt. Ego TikTok account and no YouTube channel.

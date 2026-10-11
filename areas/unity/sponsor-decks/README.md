@@ -28,6 +28,13 @@ national's own text. Program lines, tiers and benefits are that copy. Only the l
 - **The advisory board is a full section on sponsor page 2** (Kenneth, 2026-10-11: "more visible"). It
   sits on a cream band with 10.5pt names (`.j-boardwrap`), and the cover carries an "Advised by leaders
   from" line. "Who Is In The Room" was cut to make room.
+- **Both pieces carry the Unity Trendsetters logo, not Unity national's** (Kenneth, 2026-10-11). That's the
+  route-04 lockup from `Downloads/unity-trendsetters-brand/` (BRAND.md is the authority), copied into
+  `assets/ut-*.svg` by `python prep_ut_logos.py`, which crops the viewBox and strips the reversed cut's
+  background rect. Re-run it if the brand is re-cut. The ink-script lockup sits on the cover masthead and the
+  reversed lockup on the dark closing band, both at 100px tall = 1.79in wide, just above BRAND.md's 1.75in
+  floor. The page runheads take the **wordmark-only cut**, because BRAND.md drops the script below 1.75in.
+  That's why pages 2-4 still read `unity.` at the top.
 - **John's cell is on neither piece** (Kenneth, 2026-10-11). The sponsor deck names him as the contact,
   with no number.
 - The `j-` classes at the bottom of `_deck.css` are used only by these two. `build.py` now takes a
