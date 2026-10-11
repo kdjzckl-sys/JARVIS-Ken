@@ -97,10 +97,6 @@ is what a credit externship screens for.**
   quality, earnings durability and acquisition fit**; advanced 100+ to the pre-LOI stage.
 - **Authored the thesis behind a 200-share allocation to Merck & Co.**, producing healthcare-sector
   equity research and pitching it to the Hall Street Fund's investment committee.
-- **Develop sector views from company filings, sell-side estimates and macro data, and defend them
-  against committee challenge.**
-- **Publish equity and macro research on market-moving events — rate decisions, earnings and
-  policy — on a weekly deadline** for the Stillman Exchange.
 - **Co-Vice President, Hall Street Fund (student-managed investment fund)** — oversee the pitch
   process, set the agenda for general meetings, and interview incoming analysts alongside the
   Presidents.

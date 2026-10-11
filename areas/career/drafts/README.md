@@ -20,28 +20,28 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | none | none stated | Five Rings LLC - LINK 2027: Software Development Intensive Program | yes | 83 | S&T | pending | no | [five-rings-link](five-rings-link.md) |
 | none | none stated | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | yes | 83 | S&T | pending | no | [sig-discovery-program](sig-discovery-program.md) |
 | none | none stated | Mercatus Center at George Mason University - Emergent Ventures | yes | 81 | AI FOUNDER | pending | no | [emergent-ventures](emergent-ventures.md) |
+| none | none stated | DV Trading, LLC (DV Securities) - Futures & Options Trading Analyst Intern - Summer 2027 | yes | 78 | BUYSIDE-SELLSIDE | pending | no | [dv-trading-fo-trading-analyst-intern-s2027](dv-trading-fo-trading-analyst-intern-s2027.md) |
 | none | none stated | Simular - GTM Intern, Growth Operations | yes | 78 | SALES | pending | no | [simular-gtm-intern-growth-ops](simular-gtm-intern-growth-ops.md) |
 | none | none stated | Contrary (Contrary Capital) - Venture Partner | yes | 75 | AI FOUNDER | pending | no | [contrary-venture-partner](contrary-venture-partner.md) |
 | none | none stated | Revise Robotics - Business Development Intern – Summer/Fall 2026 | yes | 74 | SALES | pending | no | [revise-robotics-bd-intern](revise-robotics-bd-intern.md) |
 | none | none stated | Rilla - Generalist Intern, 2027 | yes | 74 | SALES | pending | no | [rilla-generalist-intern-2027](rilla-generalist-intern-2027.md) |
 | none | none stated | Tulane University — Investment Management Office - Summer Investment Analyst - Investment Management Office | unclear | 74 | BUYSIDE-SELLSIDE | pending | no | [tulane-imo-summer-investment-analyst-2027](tulane-imo-summer-investment-analyst-2027.md) |
 | none | none stated | Auctor - Software Engineering Intern | yes | 72 | AI FOUNDER | pending | no | [auctor-swe-intern](auctor-swe-intern.md) |
+| none | none stated | Group One Trading, LP - Trading Analyst Intern | yes | 72 | BUYSIDE-SELLSIDE | pending | no | [group-one-trading-analyst-intern-s2027](group-one-trading-analyst-intern-s2027.md) |
 | none | none stated | Junior (Junior AI) - Software Engineering Intern — Fall 2026 | yes | 70 | AI FOUNDER | pending | no | [junior-swe-intern-fall-2026](junior-swe-intern-fall-2026.md) |
 | none | none stated | Anthelion Capital - Quant Developer / Quant Research Intern - 2026/2027 | no | 48 | S&T | pending | no | [anthelion-capital-quant-dev-research-intern-2026-2027](anthelion-capital-quant-dev-research-intern-2026-2027.md) |
 | none | none stated | Blackstone Inc. - 2027 Blackstone BXPE Summer Analyst | no | 30 | S&T | pending | no | [blackstone-bxpe-summer-analyst-2027](blackstone-bxpe-summer-analyst-2027.md) |
-| rolling | rolling | Garda Capital Partners - Trading Analyst Intern, Rates | yes | 84 | BUYSIDE-SELLSIDE | pending | no | [garda-rates-trading-analyst-intern-s2027](garda-rates-trading-analyst-intern-s2027.md) |
-| rolling | rolling | Garda Capital Partners - Trading Analyst Intern, Credit | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [garda-credit-trading-analyst-intern-s2027](garda-credit-trading-analyst-intern-s2027.md) |
 | rolling | rolling | Lazard Asset Management LLC - 2027 Portfolio Manager Summer Internship | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [lazard-am-portfolio-manager-summer-internship-2027](lazard-am-portfolio-manager-summer-internship-2027.md) |
 | rolling | rolling | HOF Capital - Venture Capital Investment Intern Fall 2026 | yes | 80 | AI FOUNDER | pending | no | [hof-capital-vc-investment-intern](hof-capital-vc-investment-intern.md) |
 | rolling | rolling | Anysphere, Inc. (Cursor) - Cursor Ambassadors | yes | 71 | AI FOUNDER | pending | no | [cursor-ambassadors](cursor-ambassadors.md) |
 
 ## Live roles scoring >=70 with NO packet (hunter owes these)
 
+- Garda Capital Partners - Trading Analyst Intern, Rates (score 84, eligible yes, closes rolling) - `areas/career/roles/garda-rates-trading-analyst-intern-s2027.md`
+- Garda Capital Partners - Trading Analyst Intern, Credit (score 82, eligible yes, closes rolling) - `areas/career/roles/garda-credit-trading-analyst-intern-s2027.md`
 - T. Rowe Price - Equity Research Internship Opportunity - Summer 2027 (score 82, eligible yes, closes none) - `areas/career/roles/t-rowe-price-equity-research-intern.md`
 - Verition Fund Management LLC - 2027 Investment Internship (US) (score 82, eligible yes, closes none) - `areas/career/roles/verition-investment-internship-2027.md`
 - Citi (Citigroup) - Early Identification (score 79, eligible yes, closes 2026-10-23) - `areas/career/roles/citi-early-identification.md`
-- DV Trading, LLC (DV Securities) - Futures & Options Trading Analyst Intern - Summer 2027 (score 78, eligible yes, closes none) - `areas/career/roles/dv-trading-fo-trading-analyst-intern-s2027.md`
-- Group One Trading, LP - Trading Analyst Intern (score 72, eligible yes, closes none) - `areas/career/roles/group-one-trading-analyst-intern-s2027.md`
 
 ## Live roles with no packet BY DESIGN (score <70 -- ROLE-SPEC gates packets at 70)
 
@@ -75,6 +75,8 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [deutsche-bank-virtual-insight-series](deutsche-bank-virtual-insight-series.md)
 - [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md)
 - [flow-traders-quantitative-trading-intern-s2027](flow-traders-quantitative-trading-intern-s2027.md)
+- [garda-credit-trading-analyst-intern-s2027](garda-credit-trading-analyst-intern-s2027.md)
+- [garda-rates-trading-analyst-intern-s2027](garda-rates-trading-analyst-intern-s2027.md)
 - [goldman-sachs-emerging-leaders-series](goldman-sachs-emerging-leaders-series.md)
 - [houlihan-lokey-ib-insight-day-2026](houlihan-lokey-ib-insight-day-2026.md)
 - [houlihan-lokey-portfolio-valuation-intern-2027](houlihan-lokey-portfolio-valuation-intern-2027.md)

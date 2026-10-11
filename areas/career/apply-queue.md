@@ -21,17 +21,19 @@ morgan-stanley-early-insights
 
 ---
 
-# THE COUNTDOWN - REBUILT 2026-10-11 by OUTCRY (S&T-only insight rule)
+# THE COUNTDOWN - RE-VERIFIED FIRST-PARTY 2026-10-11 (hunter daily, afternoon)
 
-Dates are as hunter last read them first-party (10-09 / 10-10). **This rebuild did not re-read any portal.**
+Every date below was re-read from the employer's own surface today: Greenhouse boards API, Workday CXS JSON, neafellowship.com, MS tal.net. All five are **live**. Days are counted from 10-11.
 
-| # | Role | Stated close (first-party) | Last safe evening | Days left |
+| # | Role | Stated close (first-party, read 10-11) | Last safe evening | Days left |
 |---|---|---|---|---|
-| 1 | NEA Undergraduate Fellowship | Fri 10-16, 11:59pm PT (neafellowship.com) | 10-16 | **5** |
-| 2 | Bracebridge Sophomore Winternship | 10-16 **12PM EST** (Greenhouse API) | **10-15** (noon close) | **5** (do it first: the noon close makes it the real #1) |
-| 3 | PGIM Public & Private Credit Sophomore Externship | Workday endDate 10-21, canApply true | 10-20 | **10** (to endDate) |
-| 4 | TD Securities 2027 Invest in Success (Global Markets track) | Workday endDate 10-28 | 10-27 | **17** (to endDate) |
-| 5 | Morgan Stanley 2026 Early Insights (Sales & Trading track) | **none stated**; 10-30 is an aggregator estimate | **10-16** (MS closed its UK edition early) | **19** (to the estimate) |
+| 1 | Bracebridge Sophomore Winternship | "DEADLINE TO APPLY: October 16, 2026 at 12PM EST" (Greenhouse API) | **10-15** (noon close) | **5** to the close, **4** to the last safe evening. Do it first |
+| 2 | NEA Undergraduate Fellowship | "open until Friday, October 16 at 11:59pm PT" (neafellowship.com) | 10-16 | **5** |
+| 3 | PGIM Public & Private Credit Sophomore Externship | Workday endDate 10-21, canApply true | 10-20 | **10** to endDate, **9** to the last safe evening. **Two stale resume bullets were cut today** (Stillman Exchange column, "sector views" line); the packet below now matches the attached page |
+| 4 | TD Securities 2027 Invest in Success (Markets track) | **Now stated in the posting body:** "Application deadline: Wednesday, October 28, 2026 11:59 PM ET" (endDate 10-28). Resume **plus essay**, attached as a second document | 10-27 | **17** |
+| 5 | Morgan Stanley 2026 Early Insights (Sales & Trading track) | **none stated** (page live 10-11, "graduating between December 2028 and June 2029"); 10-30 is an aggregator estimate | **10-16** (MS closed its UK edition early) | **19** to the estimate |
+
+**New packets today, undated, outside the cap:** DV Trading F&O Trading Analyst Intern (78) and Group One Trading Analyst Intern (72, Chicago, decide relocation first). Both are in `drafts/`.
 
 Workday `endDate` is the day the requisition disappears, not the last evening (les-00017).
 

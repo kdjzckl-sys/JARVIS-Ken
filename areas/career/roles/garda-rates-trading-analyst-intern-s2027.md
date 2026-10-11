@@ -19,7 +19,7 @@ source_urls:
 lead_urls:
   - https://www.linkedin.com/jobs/view/4462721993/
 crm_link: ""
-packet: drafted
+packet: drafted-stale
 resume_as_of: 2026-09-22
 cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-09-03) — hard checks pass; 36.7% keyword coverage, misses are 'trading / rates / desk' which are the posting's nouns, not his claims"
@@ -111,3 +111,4 @@ https://linkedin.com/in/kenneth-lionel73 · Website: leave blank (ASK_KENNETH) �
   before this check.
 - 2026-10-01 — liveness spot-check: Greenhouse API gardacp/4934006004 HTTP 200, title "Trading Analyst Intern, Rates", updated_at 2026-09-14. Live; no close date published.
 - 2026-10-09 — Re-verified first-party in the OUTCRY small-firm-2027 sweep: Greenhouse board `gardacp` lists this requisition (14 jobs on the board; Rates/Credit/Mortgages updated_at 2026-09-14, Trading Assistant 2026-09-29). Still live, still no close date. Firm size from Form ADV Part 1A Item 5.A: **224 employees** (CRD 282439, annual amendment 2026-03-27) = Tier B in `os/career/small-firm-2027/firms.md`.
+- 2026-10-11 — hunter daily: packet -> drafted-stale. The cover letter cites the Stillman Exchange column, which the attached BUYSIDE-SELLSIDE page does not carry (PDF text layer read 10-11). cv_route.py claims did NOT flag it (it reported only Citi/T. Rowe/Verition), so the checker misses claims inside the blockquoted letter. Rebuild the letter from the current page before it returns to review.
