@@ -293,3 +293,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] auto-commit held `runtime/bmw-1010/nj_stira_pr.html` (2026-10-11): control byte 0x0D at offset 43317, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
 [2026-10-11 16:08] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-11T16-02-56.log) (turns=7, cost=$0.8443)
 - [2026-10-11 16:40] feed-puller dropped 1 new clipping(s) into the triage queue
+[2026-10-11 16:41] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-11T16-35-39.log) (turns=14, cost=$0.9792)
