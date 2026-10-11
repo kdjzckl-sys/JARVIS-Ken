@@ -13,7 +13,7 @@ sourced: 2026-10-05
 first_touch: 2026-08-09
 planned_first_touch: ""
 last_touch: 2026-08-10
-next_touch: 2026-10-07
+next_touch: 2026-10-12
 priority: medium
 pirate_overlap: false
 email: ""
@@ -70,3 +70,19 @@ The queue issued him as `report_back`, but he gave no advice, so there's nothing
 
 - Gate `--level analyst`: MASS 7 / SIGNAL 69, SEND (2026-10-06). 49 words, 283 characters.
 - 2026-10-06: Cut to 49 words for the linkedin_note move (extro). Nothing sent.
+
+## 2026-10-10: LIVE SEND (extro-daily 10-06 retry). Supersedes the 10-06 text. Send Mon 2026-10-12.
+
+**Channel:** LinkedIn, the August thread. The FOMC line is gone. The give is now the Acquisition Network screening work (profile fact `acqnet`, stated in past tense).
+
+> Hey Grayson,
+>
+> My August training ask was the wrong one, and I've dropped that project.
+>
+> How did you land JPMorganChase's Emerging Talent internship, and what's a normal week like? I ran 300-plus company screens at Acquisition Network and want markets next.
+>
+> Kenneth
+
+- Gate `--level analyst`, file mode against this contact's anchors: MASS 7 / SIGNAL 94, SEND (2026-10-10). 39 words, 265 characters.
+- No reply by 2026-10-26 means the thread is closed.
+- After sending: `py -3 bin/network/mark_sent.py grayson-stier`.

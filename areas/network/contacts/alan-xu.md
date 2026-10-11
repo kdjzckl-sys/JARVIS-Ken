@@ -13,7 +13,7 @@ sourced: 2026-10-06
 first_touch: ""
 planned_first_touch: 2026-10-14
 last_touch: ""
-next_touch: 2026-10-14
+next_touch: ""  # held 2026-10-10: no hook on file
 priority: low
 pirate_overlap: false
 email: ""
@@ -54,3 +54,7 @@ queued_at: "2026-10-06"
 ## Touchpoints
 - 2026-06-09: Connected on LinkedIn.
 - 2026-10-06: Entered from the connect queue (`li:alan-xu`, linkedin_note). Draft above. Nothing sent.
+
+## 2026-10-10: DRAFT WITHDRAWN. Do not send the text above (extro-daily 10-06 retry).
+
+The draft above restates the job title and nothing else. kenneth-t1 rung 5 says that if nothing provable is on file, don't send yet. Checked 2026-10-10: the LinkedIn export (Connections, Invitations, messages, Events, Endorsements) and a public web search turned up no school, shared organization, event, or news. The unlock and the next step are in the 10-06 brief (JARVIS/wiki/raw/agents/extro/2026-10-06-extro-daily.md), section "Held: no hook on file".

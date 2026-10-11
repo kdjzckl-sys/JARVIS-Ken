@@ -13,7 +13,7 @@ sourced: 2026-10-06
 first_touch: 2026-04-07
 planned_first_touch: ""
 last_touch: 2026-04-13
-next_touch: ""
+next_touch: 2026-10-16
 priority: high
 pirate_overlap: true
 email: ""
@@ -83,3 +83,20 @@ The queue issued `report_back`. **Nothing on file says whether the 2026-04-17 ca
 - After sending: `py -3 bin/network/mark_sent.py andrew-youngberg`.
 
 - 2026-10-08: Reset draft written (extro), send Fri 10-09 after 3pm. Nothing sent.
+
+## 2026-10-10: LIVE SEND (extro-daily 10-06 retry). Supersedes the 10-08 draft. Send Fri 2026-10-16, after 3pm.
+
+**Channel:** LinkedIn, the April thread. Fri 10-09 passed unsent. The Fed-model line is gone. The give is now the Merck thesis (profile fact `merck_thesis`: Kenneth wrote the thesis behind the fund's 200-share Merck position), which shows a former SMIF PM what the fund looks like today.
+
+> Hey Andrew,
+>
+> You made time for a pirate in April and I never followed up after we set the call. That's on me.
+>
+> Seton Hall's Great Minds page lists you as a portfolio manager in the Student Managed Investment Fund. It's the Hall Street Fund now, and I'm its co-VP. Which habit from running it carried over to Guggenheim? I wrote the thesis behind our 200-share Merck position and can send it over.
+>
+> Kenneth
+
+- Gate `--level associate`, file mode: MASS 5 / SIGNAL 94, SEND (2026-10-10). 71 words, 405 characters.
+- Optional swap, only if the 04-17 call happened: replace the first paragraph with "On our April call you told me <the thing that stuck>, and I never wrote back to say what I did with it."
+- No reply by 2026-11-06 means stop. If he answers, propose a Friday after 3pm. No Hall Street Fund speaker ask inside 4 weeks of this send (pirate_overlap).
+- After sending: `py -3 bin/network/mark_sent.py andrew-youngberg`.

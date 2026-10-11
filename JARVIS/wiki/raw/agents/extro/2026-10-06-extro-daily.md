@@ -2,171 +2,131 @@
 agent: extro
 mode: campaign
 date: 2026-10-06
-revised: 2026-10-08
+revised: 2026-10-11
 network: mixed
 people_count: 10
-send_ready_today: 2   # savastano (re-dated), stier
-send_ready_this_week: 4   # + thayyar, youngberg (Fri 10-09)
-top_priority: albert-savastano (report_back, send 10-08 or 10-09; call ask re-dated to Tue 10-13 at 4)
+send_ready: 5   # savastano, stier, salvato, youngberg, steck: every one goes out exactly as written
+held: 4         # xu, collazo, tscherednikov (no hook on file), posner (taker trade)
+fed_model_mentions: 1   # was 6 of 9
+top_priority: albert-savastano (Mon 10-12, LinkedIn; call ask Thu 10-15 at 4)
 ---
 
-# Extro daily, 2026-10-06 (revised 2026-10-08): the send sheet
+# Extro daily, 2026-10-06 (revised 2026-10-11): the send sheet
 
-[CRM mode] Nothing sent. No LinkedIn action of any kind. Every message below is the full, final text: copy the blockquote, send it by hand on its date, then run the `mark_sent` line. Two dates in the 10-06 sheet went stale because nothing went out on 10-07 (checked 10-08: no new touchpoint on Savastano or Stier). Both are re-dated here. Every message cleared the gate on its own (`py -3 os/career/outreach/cli.py score --stdin --level <tier>`; pass = MASS <= 40 and SIGNAL >= 60), and no two share a sentence besides the greeting and sign-off.
+[CRM mode] Nothing sent, and no LinkedIn action of any kind. Every message below is the full and final text. Copy the blockquote, send it by hand on its date, then run the `mark_sent` line. Nothing went out between 10-07 and 10-10 (touchpoints re-read on Savastano, Stier, Youngberg), so every date from the 10-08 sheet has been moved forward.
 
-**What changed vs. the 10-06 index:** (1) all nine message texts are inline, each with the one hook it uses and where that hook was verified. (2) Savastano's call ask moved from Thu 10-08, which is today and now stale, to **Tue 10-13 at 4**. (3) Youngberg is **no longer held**. His new draft is true whether or not the April call happened, so it can go out without anything from Kenneth. (4) Posner stays held, and the reason is spelled out below with what would release him.
+## What changed vs. the 10-08 sheet, and why
+
+1. **Three drafts withdrawn: Xu, Collazo, Tscherednikov.** Each one restated the job title and nothing else. kenneth-t1's ladder says that when nothing provable is on file, you don't send yet. I searched the LinkedIn export (Connections, Invitations, messages, Events, Endorsements) and the public web on 10-10. The search found no school, shared organization, event or news for any of the three. A seat-only note to a Chase branch banker is mass mail with a name on top. Each person now has a single fact that would unlock a real draft (bottom section), plus the one question Kenneth can answer in seconds to get it.
+2. **Steck can go out as-is.** The 10-06 text asked him to sit for a Stillman Exchange interview, which needed the editor's yes first. The new text leads with the rung-1 SMIF hook and asks one question about his path. It mentions the Exchange only as an offer to pitch his path to the editor, which Kenneth can do as a staff writer whatever the editor decides. The interview ask moves to the follow-up and goes only after the editor says yes.
+3. **The Fed model is in one message, not six.** It stays with Savastano because his seat is Financials Research, and a rate call moves bank earnings. Every other message carries a different give, taken from `os/career/connect/profile.json`: the 300+ Acquisition Network screens (Stier), the Hall Street Fund pitch cycle (Salvato), the Merck thesis (Youngberg), the Exchange feature pitch (Steck).
+4. **The gate now checks the hook, not just the wording.** Every message was scored in file mode, with the file named for the CRM slug: `py -3 os/career/outreach/cli.py score --level <tier> <slug>.txt`. File mode loads each contact's own anchors and fails any message that holds no fact true only of that person. That's how Savastano's first rewrite failed, and it now passes by naming his seat. Why the FOMC line spread: `--stdin` can't judge anchors at all. It gives SIGNAL points for "I built" plus any two-digit number, so "I built a 36-year FOMC model" lifted every draft from 49 to 69, and every pass reached for it.
 
 ## Send calendar
 
-| date | person (seat) | network / tier | channel | hook (rung) | send as-is? |
-|---|---|---|---|---|---|
-| **Thu 10-08 (today)** | Albert Savastano (Lazard AM; met at 30 Rock 03-19) | s-and-t / vp | LinkedIn, March thread | met in person (2) | **Yes** |
-| **Thu 10-08 (today)** | Grayson Stier (JPMorganChase, Emerging Talent Intern) | s-and-t / analyst | LinkedIn, Aug thread | his seat (4) | **Yes** |
-| Fri 10-09 | Aadi Thayyar | s-and-t / md | Email reply in Sent thread `1a0a628299d9d68f` | prior thread | Yes, after a bounce check |
-| Fri 10-09, after 3pm | Andrew Youngberg (Guggenheim Securities, IB Associate; ex-SMIF PM) | s-and-t / associate | LinkedIn, April thread | shared affiliation (1) | **Yes** (optional 1-line swap) |
-| Tue 10-13 | Christopher Salvato (Rowan, RSIG President) | college / analyst | Email from SHU address to salvat97@rowan.edu | his role (4), verified first-party | Yes |
-| Wed 10-14 | Alan Xu (JPMorganChase, Associate Banker) | s-and-t / associate | LinkedIn msg, 1st-degree, never messaged | his seat (4) | Yes, unless he got a Primerica pitch off-LinkedIn |
-| Fri 10-16 | Paul Tscherednikov (State Street, AVP Derivatives) | s-and-t / associate | LinkedIn msg, 1st-degree, never messaged | his seat (4) | Yes, after a 5-second profile check |
-| Wed 10-21 | Alyssa Collazo (JPMorgan Chase, Associate Banker) | s-and-t / associate | LinkedIn msg, 1st-degree, never messaged | her seat (4) | Yes |
-| Tue 10-27 | Henry Steck (Morgan Stanley, Transportation & Infrastructure) | s-and-t / associate | LinkedIn msg, 1st-degree, never messaged | shared affiliation (1) | Only after the Stillman Exchange editor OKs the feature |
-| not before 11-16 | Scott Posner (Lazard AM, Sr. Business Analyst, PM Ops IT) | s-and-t / analyst | intro via Savastano | n/a | **No message exists. Held on purpose** |
+| date | person (seat) | lane / tier | channel | hook (rung, source) | give | gate (file mode) |
+|---|---|---|---|---|---|---|
+| **Mon 10-12** | Albert Savastano (Director, Financials Research, Lazard AM) | s-and-t / vp | LinkedIn, March thread | met at 30 Rock 03-19 (2, thread) | Fed reaction-function model | MASS 7 / SIGNAL 94, SEND |
+| **Mon 10-12** | Grayson Stier (Emerging Talent Intern, JPMorganChase) | s-and-t / analyst | LinkedIn, Aug thread | Aug thread + his program (2/4, thread) | 300+ company screens, Acquisition Network | 7 / 94, SEND |
+| **Mon 10-12** | Aadi Thayyar (MD, JPM AM) | s-and-t / md | email, Sent thread `1a0a628299d9d68f` | prior thread | public FOMC dashboard (the news) | already filed in `connect/drafts/2026-10-10.md` (one copy, not re-issued here) |
+| Tue 10-13 | Christopher Salvato (President, Rowan RSIG) | college / analyst | email, SHU address to salvat97@rowan.edu | Rowan student-org page (4, first-party) | Hall Street Fund pitch-cycle structure | 5 / 84, SEND |
+| Fri 10-16, after 3pm | Andrew Youngberg (IB Associate, Guggenheim; ex-SMIF PM) | s-and-t / associate | LinkedIn, April thread | SMIF PM, SHU Great Minds page (1) | Merck position thesis | 5 / 94, SEND |
+| Tue 10-27 | Henry Steck (Associate, Transportation & Infrastructure, Morgan Stanley) | s-and-t / associate | LinkedIn msg, 1st-degree, never messaged | SMIF leadership, SHU class-of-2020 feature (1) | Stillman Exchange feature pitch | 5 / 94, SEND |
 
-Expected yield, from Kenneth's own base rates: LinkedIn threads Kenneth opened replied 89/213 (42%), so the 7 LinkedIn sends above should bring back about 3 replies. Cold email produced 0 calls from 66 delivered, so the two emails (Thayyar, Salvato) are low-odds by design and are not where this week's effort goes.
+Expected yield, from Kenneth's own base rates: LinkedIn threads he opened replied 89/213 (42%), so the four LinkedIn sends should bring back about 1.7 replies. Three of the four go into threads where the person already answered him once. Cold email produced 0 calls from 66 delivered, so Thayyar is a long shot. Salvato is a peer president, not a desk, so that number doesn't apply to him either way.
 
 ## The messages, in send order
 
-### 1. Albert Savastano, today. LinkedIn, in the March thread
+### 1. Albert Savastano, Mon 10-12. LinkedIn, in the March thread
 
-Why him: the only in-person relationship at Lazard (30 Rock, 2026-03-19). He gates two intro asks (Nelson Peña, then Scott Posner). Hook: in March Kenneth told him he'd adjust based on his advice, and this message closes that loop. Give: the Hall Street Fund co-VP seat. Ask: one call, in the afternoon window he said works.
+Why him: the only in-person relationship at Lazard. He replied in four minutes, gave his cell, and hosted Kenneth at 30 Rockefeller Center on 2026-03-19. Then nothing for six months. Two intro asks wait on him: Nelson Peña, then Scott Posner. This message closes the loop Kenneth opened in March and asks for one call at a named time inside the afternoon window Al gave.
 
 > Hey Al,
 >
 > In March you had me up to 30 Rock and I said I'd adjust based on your advice. Since then I've moved from banking toward markets, and the Hall Street Fund elected me co-VP.
 >
-> I built a model of the Fed's reaction function, and it left me one question for your seat: how fast does a rate call reach your bank earnings estimates? You said afternoons work. Could I call Tuesday the 13th at 4?
+> I built a model of the Fed's reaction function, and it left me one question for your seat in Financials Research: how fast does a rate call reach your bank earnings estimates? You said afternoons work. Could I call Thursday the 15th at 4?
 >
 > Kenneth
 
-Gate vp: MASS 7 / SIGNAL 69, SEND (re-scored 2026-10-08). 78 words. **If it slips past Fri 10-09, change the last line to "Thursday the 15th at 4" and nothing else.** No reply in 21 days means stop, and the Peña and Posner asks stay frozen. After sending: `py -3 bin/network/mark_sent.py albert-savastano`.
+78 words. **If it slips past Tue 10-13:** change the last line to "Could I call Tuesday the 20th at 4?" and nothing else. **Follow-up trigger:** no reply by 11-02 means stop, and the Peña and Posner asks stay frozen. `py -3 bin/network/mark_sent.py albert-savastano`
 
-### 2. Grayson Stier, today. LinkedIn, in the August thread
+### 2. Grayson Stier, Mon 10-12. LinkedIn, in the August thread
 
-Why him: an analyst-tier JPMorganChase intern. That's the junior end the lane is short on (about 48% md vs. 21% analyst/associate). The first line takes ownership of the unanswered August Primerica ask. Without it, this message would read as a second pitch.
+Why him: an analyst-tier JPMorganChase intern. That's the junior end the lane is short on: about 48% of the s-and-t lane is md, against 21% analyst/associate. He answered Kenneth's casual 08-09 opener, then went quiet after the Primerica ask. The first line owns that ask. Without it, the message reads as a second pitch.
 
 > Hey Grayson,
 >
-> My August ask about training was the wrong one, and I've dropped that project.
+> My August training ask was the wrong one, and I've dropped that project.
 >
-> Real question: how did you land JPMorganChase's Emerging Talent internship, and what does the work look like? I'm aiming at a markets seat and I built a 36-year FOMC model getting there.
->
-> Kenneth
-
-Gate analyst: MASS 7 / SIGNAL 69, SEND. 49 words, 283 characters. No reply in 14 days means the thread is closed. `py -3 bin/network/mark_sent.py grayson-stier`.
-
-### 3. Aadi Thayyar, Fri 10-09. Email, reply inside Sent thread `1a0a628299d9d68f`
-
-This is follow-up t1 on the 2026-09-21 note, 11 days past its 09-28 due date. What's new since that note: the public FOMC dashboard, live 2026-09-30. There's no call ask because the md gate forbids one. **Before sending:** search that mailbox for a bounce on the 09-21 send, because the address is pattern-derived. If it bounced, don't send. Mark `email_status: bounced` in his file instead.
-
-> Hey Aadi,
->
-> One update since my note of 21 September: I built a public dashboard for my Fed reaction-function model. Ordered logit, 36 years of FOMC decisions, walk-forward tested.
->
-> The question in that note is still the one I most want answered. Could you give it a line when the desk is quiet?
->
-> Kenneth Lionel
-
-Gate md: MASS 10 / SIGNAL 69, SEND. 55 words. Follow-up t2 (release, no ask) goes on or after 10-26. Its text is verbatim in `areas/network/connect/drafts/2026-10-05.md` § aadi-thayyar. Then stop. `py -3 bin/network/mark_sent.py aadi-thayyar`.
-
-### 4. Andrew Youngberg, Fri 10-09 after 3pm. LinkedIn, in the April thread. **New 10-08, replaces the hold**
-
-Why him: the warmest reply in the export after Savastano. He answered a formal cold template with "always have time for a pirate" and set a call for Fri 04-17 at 3pm. He was a Portfolio Manager in Seton Hall's Student Managed Investment Fund (SHU "What Great Minds Can Do" page, fetched 2026-10-06), the fund Kenneth is now co-VP of. The 10-06 sheet held him because nothing on file says whether the call happened. This draft doesn't need to know. The thread proves only two things, that he set the call and that Kenneth never wrote after 04-13, and both are true either way. Friday after 3pm is the window he named himself.
-
-> Hey Andrew,
->
-> You made time for a pirate in April and I never followed up after we set the call. That's on me.
->
-> Seton Hall's Great Minds page has you as a portfolio manager in the Student Managed Investment Fund. It's the Hall Street Fund now, I'm its co-VP, and this fall I built a walk-forward Fed model covering 36 years of meetings. Which habit from running that fund carried over to your seat at Guggenheim?
+> How did you land JPMorganChase's Emerging Talent internship, and what's a normal week like? I ran 300-plus company screens at Acquisition Network and want markets next.
 >
 > Kenneth
 
-Gate associate: MASS 5 / SIGNAL 69, SEND (2026-10-08). 77 words, 421 characters. **Optional, only if the call did happen:** replace the first paragraph with "On our April call you told me <the thing that stuck>, and I never wrote back to say what I did with it." No reply in 21 days means stop. If he answers, propose a Friday after 3pm. `py -3 bin/network/mark_sent.py andrew-youngberg`.
+39 words, 265 characters. The Acquisition Network line is in past tense, per the profile's `acqnet` note. **Follow-up trigger:** no reply by 10-26 means the thread is closed. `py -3 bin/network/mark_sent.py grayson-stier`
 
-### 5. Christopher Salvato, Tue 10-13. Email from Kenneth's SHU address to salvat97@rowan.edu
+### 3. Christopher Salvato, Tue 10-13. Email from Kenneth's SHU address
 
-Subject: **Seton Hall's student fund, one question about RSIG**. This is the peer-fund lane, not recruiting. Hook re-verified first-party on 2026-10-06: Rowan's Student Organizations page lists "President: Christopher Salvato" for RSIG, with Dr. Richard Ogden as advisor. The hook expires 2026-12-05. Re-verify it before using it after that.
+**To:** salvat97@rowan.edu. **Subject:** Seton Hall's student fund, one question about RSIG. This is the peer-fund lane, not recruiting. The hook was verified first-party: Rowan's Student Organizations page lists "President: Christopher Salvato" for RSIG, with Dr. Richard Ogden as advisor. The give is something a new president can use right away: how the Hall Street Fund runs its pitch cycle (from `os/career/hsf`). The old "10 minutes by phone" line is cut because the gate flags it as the most standardized sentence in the corpus.
 
 > Hey Christopher,
 >
 > Rowan's student organizations page lists you as RSIG's president this year, with Dr. Ogden as the new advisor. I'm co-VP of Seton Hall's student fund, the Hall Street Fund, and a Mathematical Finance sophomore.
 >
-> What was the first thing you changed when you took over? In return I'll tell you what has worked for us and what hasn't, and I can send the model of 36 years of FOMC decisions I built.
+> What was the first thing you changed when you took over? Happy to send how we run our pitch cycle in return: three checkpoints, then a stock pitch to the full fund with live Q&A.
 >
 > Best regards,
 > Kenneth Lionel
 
-Gate analyst: MASS 5 / SIGNAL 69, SEND. 78 words. One followup-t1 10 days after the send (cap 10-30), with something new in it, then stop. `py -3 bin/network/mark_sent.py christopher-salvato`.
+69 words. **Follow-up trigger:** if he's silent, send one followup-t1 on 10-23 with something new in it, then stop. **Hook expires 2026-12-05.** Re-verify the roster before any later use. `py -3 bin/network/mark_sent.py christopher-salvato`
 
-### 6. Alan Xu, Wed 10-14. LinkedIn message, 1st-degree since 2026-06-09, 0 messages
+### 4. Andrew Youngberg, Fri 10-16 after 3pm. LinkedIn, in the April thread
 
-Low S&T value because it's a Chase branch seat. He stays on the sheet because the ask is cheap and specific. **Check before sending:** he's on `areas/primerica/cohort-august.csv`. If Kenneth pitched him Primerica off-LinkedIn, add one opening line that owns it, the way the Stier draft does.
+Why him: the warmest reply in the export after Savastano. He answered a formal cold template with "always have time for a pirate" and set a call for Fri 04-17 at 3pm. Kenneth never wrote again after 04-13. He was a Portfolio Manager in Seton Hall's Student Managed Investment Fund (SHU "What Great Minds Can Do" page), the fund Kenneth is now co-VP of. Every sentence below is true whether or not the April call happened. The give is the Merck thesis, which shows a former SMIF PM where his old fund is today. Friday after 3pm is the window he named himself.
 
-> Hey Alan,
+> Hey Andrew,
 >
-> You're an associate banker at JPMorganChase. Which client question comes up most often that the branch has to hand off to a J.P. Morgan specialist?
+> You made time for a pirate in April and I never followed up after we set the call. That's on me.
 >
-> I'm a Math Finance sophomore at Seton Hall aiming at markets, and I built a public model of 36 years of FOMC decisions. Could you answer that in a line or two?
-
-Gate associate: MASS 5 / SIGNAL 69, SEND. 59 words, 315 characters. If he's still silent by 12-15, park him. `py -3 bin/network/mark_sent.py alan-xu`.
-
-### 7. Paul Tscherednikov, Fri 10-16. LinkedIn message, 1st-degree since 2025-12-11, never messaged
-
-The one net-new person sourced 10-06 (Part B), and a real markets seat: "Assistant Vice President, Derivatives" at State Street (export). **Check his profile first:** "swap book" assumes he works on rates swaps. If it shows FX forwards or listed options, swap that noun and nothing else.
-
-> Hey Paul,
->
-> You're an assistant vice president in derivatives at State Street. When a client's swap book reprices after an FOMC surprise, what breaks first on your side: collateral calls, valuations, or the client's questions?
->
-> I built a walk-forward model of 36 years of Fed decisions, so I know the rate call but not what happens downstream of it. Seton Hall Math Finance sophomore.
+> Seton Hall's Great Minds page lists you as a portfolio manager in the Student Managed Investment Fund. It's the Hall Street Fund now, and I'm its co-VP. Which habit from running it carried over to Guggenheim? I wrote the thesis behind our 200-share Merck position and can send it over.
 >
 > Kenneth
 
-Gate associate: MASS 3 / SIGNAL 69, SEND. 65 words, 386 characters. If he's silent for 14 days, send one t1 carrying the model's call for the next FOMC meeting, then stop. `py -3 bin/network/mark_sent.py paul-tscherednikov`.
+71 words, 405 characters. **Optional, only if the call did happen:** replace the first paragraph with "On our April call you told me <the thing that stuck>, and I never wrote back to say what I did with it." **Follow-up trigger:** no reply by 11-06 means stop. If he answers, propose a Friday after 3pm. No Hall Street Fund speaker ask from pirate inside four weeks of this send. `py -3 bin/network/mark_sent.py andrew-youngberg`
 
-### 8. Alyssa Collazo, Wed 10-21. LinkedIn message, 1st-degree since 2026-05-14, 0 messages
+### 5. Henry Steck, Tue 10-27. LinkedIn message, 1st-degree since 2026-04-13, never messaged
 
-Same title and same house as Xu, so she goes a week later with a different question and a different give.
-
-> Hey Alyssa,
->
-> As an associate banker at JPMorgan Chase, what share of your week goes to deposits versus moving clients toward the investing side?
->
-> Seton Hall sophomore, Mathematical Finance. I ran 300-plus M&A screens interning at Acquisition Network, so retail banking is the part of the business I've never seen up close.
-
-Gate associate: MASS 5 / SIGNAL 69, SEND. 52 words, 318 characters. If she's still silent by 12-15, park her. `py -3 bin/network/mark_sent.py alyssa-collazo`.
-
-### 9. Henry Steck, Tue 10-27. LinkedIn message, 1st-degree since 2026-04-13, never messaged
-
-Hook, rung 1: SHU's class-of-2020 feature has him in leadership roles in Stillman's SMIF, then in Morgan Stanley's Institutional Securities rotational program. **Gate before sending:** the Stillman Exchange editor has to agree to run an alumni-path feature. Ask the editor this week. Without a yes, this message promises something Kenneth can't deliver. Spacing: Morgan Stanley's other sends are Carswell (10-14) and Hoffman (11-04), and the three share no sentence.
+Why him: he sat in Kenneth's exact student seat six years earlier. SHU's class-of-2020 feature has him in leadership roles in Stillman's SMIF and then in Morgan Stanley's Institutional Securities rotational program. He's now an associate at a target house, the kind of internal name the Summer 2028 objective needs. **No prerequisite.** The editor's yes now gates only the follow-up. The date holds for Morgan Stanley spacing: Carswell goes 10-14 and Hoffman 11-04, and none of the three messages shares a sentence.
 
 > Hey Henry,
 >
-> Seton Hall's 2020 feature has you leading in Stillman's Student Managed Investment Fund, then joining Morgan Stanley's rotational program. I'm co-VP of that fund now, renamed the Hall Street Fund, and I write for the Stillman Exchange.
+> Seton Hall's class of 2020 feature has you in leadership roles in Stillman's Student Managed Investment Fund before Morgan Stanley's rotational program. I run that fund now as co-VP, under its new name, the Hall Street Fund.
 >
-> I'd like to profile your path from the fund to Transportation & Infrastructure for current Stillman students. Would you sit for an interview for the piece in the next two weeks? I can send the questions ahead.
+> How did the rotation land you in Transportation & Infrastructure? I also write for the Stillman Exchange, and if you're open to it, I can send your path to my editor as a feature pitch.
 >
 > Kenneth
 
-Gate associate: MASS 7 / SIGNAL 69, SEND. 77 words. If he's silent for 14 days, send one message with the three interview questions written out, then stop. **The older 10-05 seat-question draft in `henry-steck.md` is superseded. Do not send it.**
+72 words, 432 characters. **Follow-up trigger:** if he's silent by 11-10 and the editor has approved an alumni-path feature, send the 10-06 interview-ask text in `henry-steck.md`, once. If the editor hasn't approved, stop. The 10-05 seat-question draft and the 10-06 feature-ask draft are both superseded. `py -3 bin/network/mark_sent.py henry-steck`
 
-### Held: Scott Posner. No message, on purpose
+## Held: no hook on file. Each needs one fact, and Kenneth has it or can get it in seconds
 
-The queue's move was `ask_for_intro` via Savastano. Writing it now would be a taker trade, for three reasons on file. First, Al has been dormant for six months and hasn't had his report-back yet (message 1). Second, Al already carries a gated intro ask for Nelson Peña, an equities trader and the better S&T door. Third, Kenneth cold-messaged Posner directly on 2026-04-02 and got no reply, so a named intro now reads as a workaround. **Release condition:** Al replies to message 1 and the Peña intro has resolved, and not before 2026-11-16. The draft gets written then.
+| person | why held | the one fact that unlocks a draft | if the answer is no |
+|---|---|---|---|
+| Alan Xu (Associate Banker, JPMorganChase) | Export: blank-note invite from Kenneth 2026-06-09, accepted the same day, 0 messages. Web: no match. | **He's on Kenneth's own Primerica August warm-market list**, so Kenneth already knows where he knows Alan from. A school, team or job is a rung-1/2 hook. Also: did a Primerica pitch reach him off LinkedIn? If so, the draft opens by owning it, as Stier's does. | Park. A branch seat with no hook isn't worth a slot. |
+| Alyssa Collazo (Associate Banker, JPMorgan Chase) | Export: blank-note invite 2026-03-07, accepted 2026-05-14 (the same day as four unrelated finance accepts, so that's a cluster, not a shared event). Web: only a same-name Texas softball player, unrelated. | The Education line on her profile, read by Kenneth himself. Seton Hall or a shared school is rung 1. | Park. |
+| Paul Tscherednikov (AVP, Derivatives, State Street) | The one real markets seat of the three, but there's zero public footprint: 0 web hits, 0 FINRA BrokerCheck hits. The old draft's "swap book" guessed his product, which rung 4 forbids. | His Experience line: the product (rates swaps, FX, equity derivatives, collateral) makes a correct rung-4 seat hook, and a school match makes rung 1. With either, the next pass drafts within a day, and the old Fri 10-16 slot still works. | Leave him 1st-degree and unmessaged. Don't guess. |
+| Scott Posner (Sr. Business Analyst, Lazard AM) | A taker trade right now. Al hasn't had his report-back yet, Al already carries the better Peña intro, and Posner ignored a direct cold note on 2026-04-02. | Al replies to message 1 and the Peña intro resolves. | Not before 2026-11-16. |
 
-## Sourcing (10-06 pass)
+The contact files for Xu, Collazo and Tscherednikov now carry a "DRAFT WITHDRAWN" section, with `next_touch` cleared. The old texts in `areas/network/connect/drafts/2026-10-06.md` are superseded by the 2026-10-10 sections in each contact file. Don't send from the 10-06 drafts file.
 
-4 net-new into the CRM: Youngberg, Xu and Collazo from the queue, plus Tscherednikov sourced. Tier split: **associate 4, md 0**, which is inside the quota (at least half junior, md capped at 1). One Seton Hall alum (Youngberg, verified on shu.edu). The sourced quota of 3 was missed, and the reasons are on file. Rose Habwe's export firm (J.P. Morgan) conflicts with FINRA BrokerCheck, which shows her Active at Citigroup Global Markets. Four other export rows carry titles that map to no tier ("Credit Trading", "Equities", "Systematic Trading", "FX Product Manager"). SHU news surfaces are mined out.
+## Sourcing
 
-## Kenneth's two actions this week
+The 10-06 pass entered 4 people: Youngberg, Xu and Collazo from the queue, plus Tscherednikov sourced. Tier split: associate 4, md 0, which is inside the quota. This revision ran three more public searches: shu.edu S&T alumni in 2024-25 seats, SMIF alumni at bulge brackets, and Hall Street Fund alumni pages. The only person they surfaced is Youngberg, who is already in the CRM. **Net-new this revision: 0.** The real constraint hasn't changed: SHU's public surfaces are mined out for junior markets seats, and the next junior names will come from Kenneth's own 1st-degree export (the `linkedin_graph gap --markets` list), not the open web.
 
-1. **Today: send messages 1 and 2.** Two LinkedIn sends, about 2 minutes total. Message 1 unlocks two intro paths (Peña, Posner), each worth more than any cold touch on this sheet.
-2. **Fri 10-09 after 3pm: send message 4 (Youngberg).** Add the one-line swap first, but only if the April call did happen.
+## Kenneth's actions, in order
+
+1. **Mon 10-12, about 4 minutes:** send messages 1 and 2 on LinkedIn, then the Thayyar email from `connect/drafts/2026-10-10.md`. Check for a bounce on the 09-21 send first, because the address is pattern-built.
+2. **Tue 10-13:** the Salvato email.
+3. **Fri 10-16 after 3pm:** Youngberg. Add the one-line swap first, but only if the April call did happen.
+4. **Tue 10-27:** Steck. Any time before 11-10, ask the Stillman Exchange editor about an alumni-path feature. The answer decides Steck's follow-up, not his first touch.
+5. **Three 30-second answers that unlock three drafts:** where you know Alan Xu from, and whether he got a Primerica pitch; Alyssa Collazo's school; Paul Tscherednikov's product and school.

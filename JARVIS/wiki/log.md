@@ -4,6 +4,10 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-11] skip | Satya Nadella says we should assume all AI models are 'compromised' — failed auto-clip (body = "Comments" only; Verge article was never fetched)
+
+## [2026-10-11] skip | 500B Tokens Later: Letting AI Agents Decompile a First-Person Shooter — failed auto-clip (body = "Comments" only; article from momo5502.com was never fetched)
+
 ## [2026-10-10] skip | Talorys – A self-hosted personal AI agent on Cloudflare's free tier
 
 - Clipper captured title and GitHub URL only — article body absent, sole text content is the word "Comments."

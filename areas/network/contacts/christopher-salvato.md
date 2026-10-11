@@ -11,7 +11,7 @@ sourced: 2026-09-22
 first_touch: ""
 planned_first_touch: 2026-10-01
 last_touch: ""
-next_touch: 2026-10-01
+next_touch: 2026-10-13
 priority: high
 pirate_overlap: false
 email: salvat97@rowan.edu
@@ -195,3 +195,20 @@ Queue move `affinity_open` on student_fund. **Hook re-verified 2026-10-06** agai
 - Gate `--level analyst`: MASS 5 / SIGNAL 69, SEND (2026-10-06; first cut scored 49 and was fixed by adding the FOMC-model give). 78 words, 437 characters.
 - Follow-up: 10 days after the real send, capped 2026-10-30, one followup-t1 carrying something new from the fund. Then stop.
 - 2026-10-06: Refit to kenneth-t1, hook re-verified (extro). Nothing sent.
+
+## 2026-10-10: LIVE SEND (extro-daily 10-06 retry). Send Tue 2026-10-13.
+
+**Channel:** email from Kenneth's SHU address to salvat97@rowan.edu. **Subject:** Seton Hall's student fund, one question about RSIG. The FOMC give is gone. The give is now the Hall Street Fund pitch-cycle structure (os/career/hsf: three checkpoints, then a stock pitch to the full fund with live Q&A), which a peer president can actually use. The "10 minutes by phone" ask is cut because the gate flags it as the most standardized sentence in the corpus. The question can be answered in one line.
+
+> Hey Christopher,
+>
+> Rowan's student organizations page lists you as RSIG's president this year, with Dr. Ogden as the new advisor. I'm co-VP of Seton Hall's student fund, the Hall Street Fund, and a Mathematical Finance sophomore.
+>
+> What was the first thing you changed when you took over? Happy to send how we run our pitch cycle in return: three checkpoints, then a stock pitch to the full fund with live Q&A.
+>
+> Best regards,
+> Kenneth Lionel
+
+- Gate `--level analyst`, file mode: MASS 5 / SIGNAL 84, SEND (2026-10-10). 69 words.
+- One followup-t1 on 2026-10-23 if silent, with something new in it, then stop. The hook expires 2026-12-05.
+- After sending: `py -3 bin/network/mark_sent.py christopher-salvato`.

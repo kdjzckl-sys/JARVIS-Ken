@@ -88,3 +88,20 @@ The connect queue re-issued him as `exchange_feature` (open_draft). Same person,
 - Gate `--level associate`: MASS 7 / SIGNAL 69, SEND (2026-10-06). 77 words, 461 characters. Shares no sentence with the Waldron feature ask.
 - Follow-up trigger: if no reply 14 days after send, one message with three interview questions written out, then stop.
 - 2026-10-06: Draft fixed in place to the exchange_feature ask (extro). Nothing sent.
+
+## 2026-10-10: LIVE SEND, sendable as-is (extro-daily 10-06 retry). Supersedes BOTH the 10-05 and 10-06 drafts. Send Tue 2026-10-27.
+
+**Channel:** LinkedIn message, 1st-degree, never messaged. The 10-06 exchange_feature text couldn't go out until the Stillman Exchange editor said yes. This one has no prerequisite. The rung-1 hook (SHU class-of-2020 feature: SMIF leadership, then the MS rotational program) carries it. The ask is one question about his path. The Exchange shows up as an offer to pitch his path to the editor, which Kenneth can do as a staff writer whatever the editor decides. The interview ask moves to the follow-up and goes only after the editor says yes.
+
+> Hey Henry,
+>
+> Seton Hall's class of 2020 feature has you in leadership roles in Stillman's Student Managed Investment Fund before Morgan Stanley's rotational program. I run that fund now as co-VP, under its new name, the Hall Street Fund.
+>
+> How did the rotation land you in Transportation & Infrastructure? I also write for the Stillman Exchange, and if you're open to it, I can send your path to my editor as a feature pitch.
+>
+> Kenneth
+
+- Gate `--level associate`, file mode: MASS 5 / SIGNAL 94, SEND (2026-10-10). 72 words, 432 characters.
+- The date holds for Morgan Stanley spacing (Carswell 10-14, Hoffman 11-04). The three messages share no sentence.
+- Follow-up: if silent by 2026-11-10 AND the editor has approved the feature, send the 10-06 interview-ask text above, once. If the editor hasn't approved, stop.
+- After sending: `py -3 bin/network/mark_sent.py henry-steck`.

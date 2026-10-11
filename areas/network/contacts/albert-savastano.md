@@ -11,7 +11,7 @@ status: met-in-person
 sourced: 2026-09-17
 first_touch: 2026-03-17
 last_touch: 2026-03-19
-next_touch: 2026-10-05  # re-dated 2026-10-04 voice rewrite; 10-02 send missed
+next_touch: 2026-10-12  # re-dated 2026-10-10, extro-daily 10-06 retry
 priority: high
 pirate_overlap: true
 email: ""
@@ -321,3 +321,20 @@ The 10-04 voice rewrite was due 10-05 and wasn't sent. One correction: it said "
 - 2026-10-06: Re-issued with the causal clause removed (extro). Nothing sent.
 
 - 2026-10-08: Draft B's call ask was dated Thu 10-08 and the message did not go out by 10-07, so it is stale. Re-dated, nothing else changed: last line now reads "Could I call Tuesday the 13th at 4?" Gate `--level vp` MASS 7 / SIGNAL 69, SEND, 78 words. Send today 10-08 or Fri 10-09; if it slips past 10-09, move the ask to Thursday the 15th at 4. Nothing sent (extro).
+
+## 2026-10-10: LIVE SEND, re-dated (extro-daily 10-06 retry). Send Mon 2026-10-12.
+
+**Channel:** LinkedIn, the March thread. Nothing went out 10-07 to 10-10, so the 10-08 text's "Tuesday the 13th" is dead. The call ask is now Thu 10-15 at 4, and the message names his seat (Financials Research) so the gate can verify it against this file. This is the only message on the 10-06 sheet that mentions the Fed model, because the question is about his seat: rates drive bank earnings.
+
+> Hey Al,
+>
+> In March you had me up to 30 Rock and I said I'd adjust based on your advice. Since then I've moved from banking toward markets, and the Hall Street Fund elected me co-VP.
+>
+> I built a model of the Fed's reaction function, and it left me one question for your seat in Financials Research: how fast does a rate call reach your bank earnings estimates? You said afternoons work. Could I call Thursday the 15th at 4?
+>
+> Kenneth
+
+- Gate `--level vp`, file mode against this contact's anchors: SEND (2026-10-10; scores in the 10-06 brief). 78 words.
+- If it slips past Tue 10-13, change the last line to "Could I call Tuesday the 20th at 4?" and nothing else.
+- No reply by 2026-11-02 means stop. The Pena and Posner intro asks stay frozen until he replies.
+- After sending: `py -3 bin/network/mark_sent.py albert-savastano`.

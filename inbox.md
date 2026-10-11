@@ -297,3 +297,10 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-10 18:16] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-10-10-customs-brokerage-economics-closed-and-winmarks-gate-week.md (turns=27, cost=$14.3836)
 [2026-10-10 18:28] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.8119)
 [2026-10-10 18:31] extro FAILED — API max_turns: max_turns
+[2026-10-11 00:07] extro FAILED — API max_turns: max_turns
+- [2026-10-11 00:13] feed-puller dropped 3 new clipping(s) into the triage queue
+- [2026-10-11 00:13] [CLIP-REVIEW] **500B Tokens Later: Letting AI Agents Decompile a First-Person Shooter** -- auto-ingest returned no verdict (`SKIPPED — zero content (failed auto-clip; body was only "Comments"; underlying article never fetched)`), run `/ingest 2026-10-10-500b-tokens-later-letting-ai-agents-decompile-a-first-person` manually
+- [2026-10-11 00:18] [CLIP-REVIEW] **Satya Nadella says we should assume all AI models are 'compromised'** -- auto-ingest returned no verdict (`SKIPPED — no article body captured (body = "Comments" only; Verge article was never fetched by the auto-clipper). Same failure mode as the 500B Tokens clip from earlier today. No wiki page written.`), run `/ingest 2026-10-10-satya-nadella-says-we-should-assume-all-ai-models-are-compro` manually
+[2026-10-11 00:37] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-11-extro-daily.md (turns=28, cost=$8.4186)
+[2026-10-11 00:43] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-10-08-41-reel-overlay-line-set-r3.md (turns=35, cost=$3.0641)
+[2026-10-11 00:45] autoresearch improved ferrari: 16/20 -> 19/20 (1 iters, $3.06)
