@@ -305,3 +305,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-11 00:43] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-10-08-41-reel-overlay-line-set-r3.md (turns=35, cost=$3.0641)
 [2026-10-11 00:45] autoresearch improved ferrari: 16/20 -> 19/20 (1 iters, $3.06)
 [2026-10-11 00:49] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-09-markets-postclose.md (turns=12, cost=$1.6527)
+[2026-10-11 00:51] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-10-a16z-speedrun-sr008-bar.md (turns=32, cost=$2.6419)
