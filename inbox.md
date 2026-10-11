@@ -290,3 +290,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-02 17:30 -- "He takes this at 6.43am." (voice note inserted between agent log lines; no clear context — possibly supplement/medication timing; unroutable)
 [?] 2026-10-02 21:19 -- "I can't get jack shit done. Because I feel like I didn't socialize way too much." (personal reflection; no work action)
 [?] 2026-10-08 17:18 -- "But yeah, you want to sit here you're gonna do some work somewhere else." (ambient voice; no work content)
+- [P1] auto-commit held `runtime/bmw-1010/nj_stira_pr.html` (2026-10-11): control byte 0x0D at offset 43317, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
+[2026-10-11 16:08] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-11T16-02-56.log) (turns=7, cost=$0.8443)
