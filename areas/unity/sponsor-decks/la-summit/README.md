@@ -41,6 +41,15 @@ The supplied copy is used verbatim. Only case and list punctuation were restyled
   future*, *Unity brings students…*). It has no sponsor ask.
 - **The schedule is identical in both decks.** The student deck drops only *Thursday's goal*
   (turning the evening into financial support), which is written for sponsors.
+- **Logo = Unity Trendsetters** (Kenneth, 2026-10-11), not Unity national's `unity.` wordmark. It's
+  BRAND.md's selected route-04 lockup, reversed cut, derived by `make_lockup.py` into
+  `assets/ut-lockup-reversed.svg` (background rect dropped, viewBox cropped to the mark). It renders at
+  the brand floor of 1.75in (168px), and the build fails if any `.lockup` comes in narrower. At that size
+  it's 98px tall, so it appears twice: top-left on each cover, and as the sign-off on page 2's closing
+  band, which became a plain ink end card (the graduate silhouette photo was dropped to make room).
+  Page 2's top photo carries only the eyebrow, since the lockup there would cover faces or the headline.
+- **What students take with them = 01–03 only.** Kenneth cut 04–06 on 2026-10-11 (the 30-second
+  introduction, the 30-day plan, Unity follow-up).
 - **The Unity Advisory Board** (12 names, page 2 of both decks) is read at build time from `BOARD` in
   `../build.py`, the list every Unity deck shares. Change it there, never here.
 - **The career fields are in title case** ("Talent Management"), set by Kenneth on 2026-10-11 because

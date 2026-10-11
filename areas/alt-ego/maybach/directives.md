@@ -328,3 +328,30 @@ The logo v0 shipped into the product. Next, and only on request: a phone-framed 
 ## Standing note: updated
 
 The failure mode flipped. For four months the research ran and execution didn't. This week execution shipped (product, kit, logo) through PRISM and direct dispatch, while the cron fleet spent most of its money re-writing one research slug. Check whether an output reaches the beta funnel or the Oct 12 number before paying for it.
+
+# 2026-10-11 - Maybach directive (week of 10-12)
+
+## This week's focus
+
+Users before research. The Oct 12 D7 the 10-04 steer was built on does not exist: tracker.md has no counts, and seven daily notes carry the same P1 (Ultron re-gate, .env 5 vars, MONDAY-CHECKLIST). Bugatti's SR008 brief moved the raise gate from a D7 number to a calendar call: speedrun sets no traction bar, but SR008 is full-time in person in SF late Jan-Apr 2027. Kenneth is asked yes/no on a spring leave. Everything the fleet makes this week should either get the first invites out or become the SR008 application asset.
+
+## Competitor to watch
+
+PicPet (O3O Labs, a16z speedrun SR006). Friend-required onboarding, self-reported >240K DAU and >45% D90. It is the first funded proof of Brotherhood's friend-gate mechanic, but it is play, not identity. Bugatti maps it Wed 10-14; ferrari decodes its growth loop Thu 10-15 with those numbers in hand. The open question: is friend graph + identity still empty, or only the friend graph?
+
+## What midas produces against
+
+Ferrari's Mon 10-12 CREATE: a 2-minute product demo video (beta-invite asset + SR008 demo link). Midas turns it into the shot list and the cut list. Mechanic first (reveal -> build -> prove with friends), AI mentor second, no invented metrics, numbers slot left empty until tracker.md has counts. Founder lane posts to Kenneth's personal IG (decisions/2026-10-09). Midas has no cron and its autoresearch gate is locked, so this needs a hand dispatch.
+
+## What pagani produces against
+
+The demo video, cut from REAL screen recordings of the app (the 9 e2e webkit captures in os/altego/beta-launch/ are reference frames, not footage). No third-party broadcast footage: the Chasing Greatness REAL-athlete cut (MJ/Djokovic/Bolt) does not post until rights are settled; the stock fallback exists. Pagani's watcher watches a dir midas no longer writes to, so pagani also needs a hand dispatch until ANVIL re-keys it.
+
+## Queue changes made this run
+
+- bugatti watchlist: NEW #1 PicPet (threat), inserted above Habit Doom. SR008 line was already consumed by bugatti's 10-10 run. Habit Doom -> #2.
+- ferrari queue (Maybach section): NEW #1 CREATE 2-minute product demo video; NEW #2 PicPet friend-required growth-loop decode, ordered after bugatti's map. Shapes / Instinct hold. Nothing commented (both 10-04 lines already consumed).
+
+## Standing note
+
+The bottleneck is not information. This week the fleet spent ~$36.6, about $12.4 of it on overlay prep for reels with 0 posts, and $0 reached a user because no user has been invited. Score every output against one test: does it get a person into the app or into the SR008 application this week?

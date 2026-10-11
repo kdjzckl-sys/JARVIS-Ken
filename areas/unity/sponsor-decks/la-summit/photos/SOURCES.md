@@ -18,7 +18,6 @@ club has them.
 | `film-crew.jpg` | 1742333420195-84c5f5655b2b | student p2 strip |
 | `mentor-table.jpg` | 1512238972088-8acb84db0771 (cropped) | student p2 strip |
 | `networking-portrait.jpg` | 1751139846116-8c4bc6b64eea | student p2 strip |
-| `graduate-silhouette.jpg` | 1777186475752-fb520366b805 (cropped) | closing band, both |
 
 ## Unity's own photography
 

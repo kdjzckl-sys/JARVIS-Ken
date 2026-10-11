@@ -21,7 +21,6 @@ PHOTOS = {
     "mentor-table": ("66.jpg", (0.08, 0.20, 1.00, 0.84)),
     "film-crew": ("141.jpg", None),
     "networking-portrait": ("40.jpg", None),
-    "graduate-silhouette": ("152.jpg", (0.22, 0.10, 0.86, 0.80)),
     "unity-soho-networking": ("unity-soho-networking.jpg", None),
     "unity-soho-panel": ("unity-soho-panel.jpg", None),
 }

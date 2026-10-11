@@ -53,7 +53,7 @@ h1.title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-siz
 .still.side .shade{background:
     linear-gradient(180deg,rgba(15,14,13,.55) 0%,rgba(15,14,13,0) 20%),
     linear-gradient(270deg,rgba(15,14,13,.96) 0%,rgba(15,14,13,.86) 32%,rgba(15,14,13,.35) 50%,rgba(15,14,13,0) 64%),
-    linear-gradient(0deg,var(--ink) 0%,rgba(15,14,13,0) 26%)}
+    linear-gradient(0deg,var(--ink) 0%,rgba(15,14,13,0) 15%)}
 .still.side .titlecard{left:auto;right:var(--gutter);width:372px;bottom:16px}
 .still.side h1.title{font-size:50pt;line-height:.9;margin-top:0}
 .still.side .tagline{font-size:18pt;margin-top:10px}
