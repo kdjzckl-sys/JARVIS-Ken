@@ -304,3 +304,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-12 12:28] clipping ingested (auto): **SWE-Bench Pro Verified: A Reliable Benchmark for Software Engineering Agents**
 [2026-10-12 12:41] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-10-12-hunter-daily.md (turns=23, cost=$10.0178)
 [2026-10-12 12:52] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-12-markets-midday.md (turns=22, cost=$1.2689)
+[2026-10-12 13:00] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-11-extro-daily.md (turns=27, cost=$2.4696)
+[2026-10-12 13:14] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-10-12-two-minute-demo-video-sr008.md (turns=36, cost=$2.8967)
