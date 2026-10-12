@@ -4,8 +4,8 @@
 "started": "2026-10-12 10:52:01",
 "total": 510,
 "todo_this_run": 510,
-"done_this_run": 121,
-"updated": "2026-10-12 11:04:20"
+"done_this_run": 151,
+"updated": "2026-10-12 11:06:47"
 },
 "Township of Aberdeen": {
 "code": "AB4052",
@@ -1498,6 +1498,398 @@
 "n_rows": 3,
 "n_law_links": 3,
 "latest_adopted": "2026-09-02",
+"hits": [],
+"recent_all": []
+},
+"Township of Elk": {
+"code": "EL0633",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Elmer": {
+"code": "EL4070",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-03-11",
+"hits": [],
+"recent_all": []
+},
+"Borough of Elmwood Park": {
+"code": "EL0259",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-05-21",
+"hits": [],
+"recent_all": []
+},
+"Township of Elsinboro": {
+"code": "EL6582",
+"status": 200,
+"attempts": 1,
+"n_rows": 12,
+"n_law_links": 12,
+"latest_adopted": "2024-10-07",
+"hits": [],
+"recent_all": []
+},
+"Borough of Emerson": {
+"code": "EM0160",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"City of Englewood": {
+"code": "EN2705",
+"status": 200,
+"attempts": 1,
+"n_rows": 23,
+"n_law_links": 23,
+"latest_adopted": "2026-09-22",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 26-22",
+"adopted": "2026-09-22",
+"subject": "Fee Schedule Amendment"
+},
+{
+"ord": "Ord. No. 26-23",
+"adopted": "2026-09-22",
+"subject": "Traffic and Parking Amendment"
+}
+]
+},
+"Borough of Englewood Cliffs": {
+"code": "EN4071",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Englishtown": {
+"code": "EN0842",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-03-11",
+"hits": [],
+"recent_all": []
+},
+"Essex County": {
+"code": "ES1525",
+"status": 200,
+"attempts": 2,
+"n_rows": 6,
+"n_law_links": 6,
+"latest_adopted": "2026-09-02",
+"hits": [],
+"recent_all": []
+},
+"Borough of Essex Fells": {
+"code": "ES2826",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"City of Estell Manor": {
+"code": "ES0890",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Evesham": {
+"code": "EV0481",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Ewing": {
+"code": "EW1628",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-04-14",
+"hits": [],
+"recent_all": []
+},
+"Borough of Fair Haven": {
+"code": "FA4060",
+"status": 200,
+"attempts": 1,
+"n_rows": 13,
+"n_law_links": 13,
+"latest_adopted": "2026-09-28",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-14",
+"adopted": "2026-09-28",
+"subject": "Administration: Departments Amendment"
+}
+]
+},
+"Borough of Fair Lawn": {
+"code": "FA1754",
+"status": 200,
+"attempts": 1,
+"n_rows": 45,
+"n_law_links": 45,
+"latest_adopted": "2026-09-29",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2815-2026",
+"adopted": "2026-09-29",
+"subject": "Fire Prevention: Fire Prevention Code Amendment"
+},
+{
+"ord": "Ord. No. 2816-2026",
+"adopted": "2026-09-29",
+"subject": "Fees: Schedule of Fees Amendment"
+},
+{
+"ord": "Ord. No. 2817-2026",
+"adopted": "2026-09-29",
+"subject": "Appropriation (NCM)"
+},
+{
+"ord": "Ord. No. 2818-2026",
+"adopted": "2026-09-29",
+"subject": "Administration, Departments and Budget and Fiscal Procedures: Nondepartmental Offices and Boards, Commissions and Commit"
+},
+{
+"ord": "Ord. No. 2819-2026",
+"adopted": "2026-09-29",
+"subject": "Volunteer Emergency Services Stipend Program Amendment"
+},
+{
+"ord": "Ord. No. 2820-2026",
+"adopted": "2026-09-29",
+"subject": "Salaries (See Ch. 39)"
+}
+]
+},
+"Township of Fairfield": {
+"code": "FA0184",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Fairview": {
+"code": "FA4029",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Fanwood": {
+"code": "FA0422",
+"status": 200,
+"attempts": 1,
+"n_rows": 11,
+"n_law_links": 11,
+"latest_adopted": "2026-09-22",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 26-10-R",
+"adopted": "2026-09-22",
+"subject": "Public Works, Department of Amendment"
+}
+]
+},
+"Borough of Farmingdale": {
+"code": "FA4091",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Flemington": {
+"code": "FL4073",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Florence": {
+"code": "FL0864",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Florham Park": {
+"code": "FL0846",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Folsom": {
+"code": "FO2033",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Fort Lee Board of Health": {
+"code": "FO1867",
+"status": 200,
+"attempts": 1,
+"n_rows": 17,
+"n_law_links": 17,
+"latest_adopted": "2026-09-17",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-18",
+"adopted": "2026-09-17",
+"subject": "Prohibiting the Sale of Dogs and Cats by Retail Pet Stores"
+},
+{
+"ord": "Ord. No. 2026-19",
+"adopted": "2026-09-17",
+"subject": "Appropriation (NCM)"
+},
+{
+"ord": "Ord. No. 2026-20",
+"adopted": "2026-09-17",
+"subject": "Redevelopment Plan"
+}
+]
+},
+"Borough of Fort Lee": {
+"code": "FO1867",
+"status": 200,
+"attempts": 1,
+"n_rows": 17,
+"n_law_links": 17,
+"latest_adopted": "2026-09-17",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-18",
+"adopted": "2026-09-17",
+"subject": "Prohibiting the Sale of Dogs and Cats by Retail Pet Stores"
+},
+{
+"ord": "Ord. No. 2026-19",
+"adopted": "2026-09-17",
+"subject": "Appropriation (NCM)"
+},
+{
+"ord": "Ord. No. 2026-20",
+"adopted": "2026-09-17",
+"subject": "Redevelopment Plan"
+}
+]
+},
+"Township of Frankford": {
+"code": "FR4040",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-09-08",
+"hits": [],
+"recent_all": []
+},
+"Township of Franklin": {
+"code": "FR1054",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Franklin": {
+"code": "FR1843",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Franklin Lakes": {
+"code": "FR0465",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2042",
+"adopted": "2026-09-15",
+"subject": "Streets and Sidewalks: Street Openings and Excavations Amendment"
+}
+]
+},
+"Township of Fredon": {
+"code": "FR1914",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-08-26",
 "hits": [],
 "recent_all": []
 }
