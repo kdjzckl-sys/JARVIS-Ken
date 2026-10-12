@@ -24,6 +24,7 @@ def ddg(q, n=8):
 
 
 if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     for q in sys.argv[1:]:
         print('==', q)
         ddg(q)

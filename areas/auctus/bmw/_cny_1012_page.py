@@ -22,6 +22,7 @@ def text_of(body):
 
 
 if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     url = sys.argv[1]
     grep = sys.argv[2] if len(sys.argv) > 2 else ''
     limit = int(sys.argv[3]) if len(sys.argv) > 3 else 120

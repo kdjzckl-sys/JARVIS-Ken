@@ -4,8 +4,8 @@
 "started": "2026-10-12 10:52:01",
 "total": 510,
 "todo_this_run": 510,
-"done_this_run": 31,
-"updated": "2026-10-12 10:54:29"
+"done_this_run": 51,
+"updated": "2026-10-12 10:55:46"
 },
 "Township of Aberdeen": {
 "code": "AB4052",
@@ -420,6 +420,234 @@
 "n_rows": 15,
 "n_law_links": 15,
 "latest_adopted": "2026-09-01",
+"hits": [],
+"recent_all": []
+},
+"Township of Berkeley": {
+"code": "BE0455",
+"status": 200,
+"attempts": 1,
+"n_rows": 14,
+"n_law_links": 14,
+"latest_adopted": "2026-06-15",
+"hits": [],
+"recent_all": []
+},
+"Borough of Berlin": {
+"code": "BE0276",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Berlin": {
+"code": "BE0574",
+"status": 200,
+"attempts": 1,
+"n_rows": 6,
+"n_law_links": 6,
+"latest_adopted": "2026-07-20",
+"hits": [],
+"recent_all": []
+},
+"Township of Bernards": {
+"code": "BE1659",
+"status": 200,
+"attempts": 1,
+"n_rows": 28,
+"n_law_links": 28,
+"latest_adopted": "2026-09-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2604 w map",
+"adopted": "2026-09-15",
+"subject": "Easement (NCM)"
+},
+{
+"ord": "Ord. No. 2605 w map",
+"adopted": "2026-09-15",
+"subject": "Easement (NCM)"
+}
+]
+},
+"Borough of Bernardsville": {
+"code": "BE0284",
+"status": 200,
+"attempts": 1,
+"n_rows": 15,
+"n_law_links": 15,
+"latest_adopted": "2026-03-23",
+"hits": [],
+"recent_all": []
+},
+"Township of Bethlehem": {
+"code": "BE1218",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-05-21",
+"hits": [],
+"recent_all": []
+},
+"City of Beverly": {
+"code": "BE3153",
+"status": 200,
+"attempts": 1,
+"n_rows": 14,
+"n_law_links": 14,
+"latest_adopted": "2026-04-14",
+"hits": [],
+"recent_all": []
+},
+"Township of Blairstown": {
+"code": "BL1895",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-09-23",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-04",
+"adopted": "2026-09-23",
+"subject": "Purchase of Property (NCM)"
+}
+]
+},
+"Township of Bloomfield": {
+"code": "BL0918",
+"status": 200,
+"attempts": 1,
+"n_rows": 35,
+"n_law_links": 35,
+"latest_adopted": "2026-07-28",
+"hits": [],
+"recent_all": []
+},
+"Borough of Bloomingdale": {
+"code": "BL0149",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Bloomsbury": {
+"code": "BL2976",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Bogota": {
+"code": "BO4055",
+"status": 200,
+"attempts": 1,
+"n_rows": 16,
+"n_law_links": 16,
+"latest_adopted": "2026-07-30",
+"hits": [],
+"recent_all": []
+},
+"Town of Boonton": {
+"code": "BO1912",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-08",
+"hits": [],
+"recent_all": []
+},
+"Township of Boonton": {
+"code": "BO1072",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"City of Bordentown": {
+"code": "BO1079",
+"status": 200,
+"attempts": 1,
+"n_rows": 7,
+"n_law_links": 7,
+"latest_adopted": "2026-08-10",
+"hits": [],
+"recent_all": []
+},
+"Township of Bordentown": {
+"code": "BO3500",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Bound Brook": {
+"code": "BO3867",
+"status": 200,
+"attempts": 1,
+"n_rows": 9,
+"n_law_links": 9,
+"latest_adopted": "2026-09-22",
+"hits": [],
+"recent_all": [
+{
+"ord": "Legislation - 2026 Ordinances - 2026 - 027 - Bond Ordinance of the Borough of Bound Brook in the County of Somerset, New Jersey, Appropriating $40,275 and Reappropriating $259,725 for Various Capital Improvement",
+"adopted": "2026-09-22",
+"subject": "Bond (NCM)"
+},
+{
+"ord": "Legislation - 2026 Ordinances - 2026 - 029 - An Ordinance of the Borough of Bound Brook, Amending Chapter 4, Article I, Section 4-19, Entitled 'Flea Markets, Garage Sales and Yard Sales,' of the Revised General O",
+"adopted": "2026-09-22",
+"subject": "General Licensing: Licenses and Procedures Amendment"
+}
+]
+},
+"Borough of Bradley Beach": {
+"code": "BR2100",
+"status": 200,
+"attempts": 1,
+"n_rows": 16,
+"n_law_links": 16,
+"latest_adopted": "2026-08-18",
+"hits": [],
+"recent_all": []
+},
+"Township of Branchburg": {
+"code": "BR4037",
+"status": 200,
+"attempts": 1,
+"n_rows": 8,
+"n_law_links": 8,
+"latest_adopted": "2026-09-14",
+"hits": [],
+"recent_all": []
+},
+"Borough of Branchville": {
+"code": "BR0917",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
 "hits": [],
 "recent_all": []
 }
