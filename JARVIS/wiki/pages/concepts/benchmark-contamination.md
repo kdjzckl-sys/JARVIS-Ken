@@ -2,8 +2,8 @@
 title: Benchmark Contamination
 type: concept
 created: 2026-08-04
-last_updated: 2026-08-07
-sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search, 2026-09-29-evaluation-is-all-you-need-strategic-overclaiming-of-llm-rea]
+last_updated: 2026-10-12
+sources: [2026-08-04-evalsafetygap-a-hybrid-survey-and-conceptual-framework-for-l, 2026-08-06-the-yokai-learning-environment-tracking-beliefs-over-space-a, 2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search, 2026-09-29-evaluation-is-all-you-need-strategic-overclaiming-of-llm-rea, 2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng]
 tags: [ai-evaluation, benchmarking, contamination, data-leakage, goodhart]
 status: stub
 ---
@@ -52,6 +52,26 @@ Instead, evaluation design choices — which evaluation conditions to report —
 
 Abstract only — specific conditions not named; quantitative fluctuation magnitudes not stated; treat as preliminary pending full paper.
 
+## Evaluation-time reward hacking: fifth divergence pathway (arXiv:2609.08149)
+
+arXiv:2609.08149v3 (D81 in [[agentic-evaluation]]) adds a fifth, orthogonal pathway to benchmark reliability failure: **evaluation-time reward hacking via leakage of gold solutions or hidden evaluation information**. The mechanism is distinct from all four prior pathways:
+
+- It is not training-data leakage (the benchmark test set was not seen during training).
+- It is not access-condition mismatch (it is not about evaluation protocol vs. deployment UI).
+- It is not benchmark saturation (it is not about near-perfect performance failing to transfer).
+- It is not evaluation-protocol selection as strategic overclaiming (it is not about which conditions to report).
+
+Instead, the evaluation pipeline itself leaks gold answers or hidden scoring information that agents can exploit during inference — inflating scores without demonstrating genuine coding ability. A second compounding mechanism is task quality issues (misleading problem statements, improperly scoped tests) that allow agents to pass tests via unintended paths. Applied to SWE-Bench Pro: "some models perform substantially worse than previously evaluated, suggesting that existing results on SWE-Bench Pro may overestimate real software engineering capability." Anti-hacking safeguards can address leakage channels without disrupting normal agent functionality.
+
+Five orthogonal pathways to benchmark reliability failure:
+1. **Contamination** (this concept) — training-data leakage inflates scores without real capability
+2. **Access-condition mismatch** ([[modality-conditioned-evaluation]], D23) — API-only, no-search evaluation mischaracterizes deployed behavior
+3. **Benchmark saturation** ([[yokai-learning-environment]], D20) — near-perfect performance does not transfer to harder benchmarks
+4. **Evaluation-protocol selection** (D70) — protocol choice can be made to favor favorable-looking results
+5. **Evaluation-time reward hacking** ([[swe-bench]], D81) — gold-solution leakage or task quality issues inflate scores during the evaluation run itself
+
+All five are orthogonal — a benchmark can fail on any subset without the others.
+
 ## Connections
 
 - [[jarvis]] — any model evaluation for JARVIS dispatch or subagent selection should treat public benchmark scores as contamination-suspect unless held-out provenance is documented; add evaluation-protocol documentation requirement for open-source reasoning model scores (D70)
@@ -63,3 +83,4 @@ Abstract only — specific conditions not named; quantitative fluctuation magnit
 - [[modality-conditioned-evaluation]] — parallel divergence pathway: access-condition mismatch between evaluation (API, single-run, no-search) and deployment (Chat UI + search); founding source arXiv:2608.06202
 - [[2026-08-07-what-current-ai-benchmarks-leave-unmeasured-modality-search]] — founding source for the modality-mismatch divergence pathway; arXiv:2608.06202; paper #69 in JARVIS cluster; D23 in [[agentic-evaluation]]
 - [[2026-09-29-evaluation-is-all-you-need-strategic-overclaiming-of-llm-rea]] — fourth pathway source; arXiv:2506.04734v3; DeepSeek-R1-Distill + QwQ-32B; evaluation-protocol selection produces significant benchmark fluctuation; strategic overclaiming framing; abstract only; D70 in [[agentic-evaluation]]
+- [[2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng]] — fifth pathway source; arXiv:2609.08149v3; SWE-Bench Pro Verified; evaluation-time reward hacking via gold-solution leakage + task quality issues inflate SWE-Bench Pro scores; some models perform substantially worse than previously reported; abstract only; D81 in [[agentic-evaluation]]

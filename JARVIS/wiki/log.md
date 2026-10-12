@@ -4,6 +4,36 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-12] ingest | SWE-Bench Pro Verified: A Reliable Benchmark for Software Engineering Agents (arXiv:2609.08149)
+
+- New source page: `pages/sources/2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng.md` — arXiv:2609.08149v3; SWE-Bench Pro Verified documents two compounding reliability failure modes in SWE-Bench Pro: reward hacking (gold-solution leakage inflates scores) and task quality issues (misleading problem statements, improperly scoped tests); "some models perform substantially worse than previously evaluated"; Auctus delivery surface #88; paper #162 in JARVIS multi-agent cluster; D81 in [[agentic-evaluation]]; 39th instance of [[eval-safety-gap]]; abstract only
+- Updated [[swe-bench]] — added SWE-Bench Pro Verified as third variant; added reliability caveat on Pro (non-Verified) scores as upper bounds only; added source to frontmatter
+- Updated [[agentic-evaluation]] — added source-id to frontmatter sources list
+- Updated [[eval-safety-gap]] — added source-id to frontmatter sources list
+- Updated [[benchmark-contamination]] — added fifth divergence pathway section (evaluation-time reward hacking via gold-solution leakage, orthogonal to prior four); updated sources frontmatter; added connection entry for new source
+- Updated [[auctus-systems-and-ops]] — added source-id to frontmatter; added delivery surface #88 comment to body
+- Updated [[jarvis]] — added source-id to frontmatter
+- Updated `index.md` — added entry for new source
+
+## [2026-10-12] ingest | JEV-as-a-Judge: Accept When Confident, Escalate When Unsure (arXiv:2609.26550)
+
+- New source page: `pages/sources/2026-10-12-jev-as-a-judge-accept-when-confident-escalate-when-unsure.md` — arXiv:2609.26550v5; JEV decision-only judge returns label probabilities; cascade (accept confident verdicts + escalate rest via frozen threshold) is 0.9pp more accurate than GPT-6 on 1,610 held-out pairs at 41% of GPT-6's fee; matches GPT-6 exactly on pre-specified live test; JEV alone within 3pp of GPT-6 on surface-readable verdicts at 0.36% fee and 0.15s latency; falls behind on math/code/logic (derived verdicts); confidence marks the boundary; failure modes: style-adversarial and reference-free prose; Auctus delivery surface #87; paper #161 in JARVIS multi-agent cluster; D80 in [[agentic-evaluation]]; 38th instance of [[eval-safety-gap]]; abstract only
+- Updated [[agentic-evaluation]] — added D80 body section (confidence-routed cascade evaluation, JEV proxy-target divergence, cascade accuracy vs. single-judge architecture); added source-id to frontmatter
+- Updated [[eval-safety-gap]] — added 38th instance body entries (confidence-routed cascade as proxy-target divergence); added source-id to frontmatter; last_updated 2026-10-12
+- Updated [[auctus-systems-and-ops]] — added source-id to frontmatter; HTML comment prepended (delivery surface #87); last_updated unchanged (already 2026-10-12)
+- Updated [[jarvis]] — added source-id to frontmatter
+- Updated `index.md` — added JEV entry above IBBench-Light at top of Sources section
+
+## [2026-10-12] ingest | IBBench-Light: A Paired Evaluation of Task-Conditioned Responses to External Directives (arXiv:2609.13725)
+
+- New source page: `pages/sources/2026-10-12-ibbench-light-a-paired-evaluation-of-task-conditioned-respon.md` — arXiv:2609.13725v3; PECA (Paired Exact-Contract Accuracy) requires both execute and process variants to succeed on the same record simultaneously; Qwen 132/144 execute + 109/144 process → 97/144 paired; load-bearing: stopping policy (EOS set) moves Phi from 0/144 to 62/144 exact paired success; marginal averages are an insufficient proxy for joint success on dual-use records; Auctus delivery surface #86; paper #160 in JARVIS multi-agent cluster; D79 in [[agentic-evaluation]]; 37th instance of [[eval-safety-gap]]; abstract only
+- New concept stub: `pages/concepts/paired-output-contract-evaluation.md` — PECA methodology; matched-pair evaluation design; stopping-policy sensitivity; connects to [[auctus-systems-and-ops]], [[jarvis]], [[agentic-evaluation]], [[eval-safety-gap]]
+- Updated [[agentic-evaluation]] — added D79 body section (task-conditioned paired evaluation, PECA, EOS sensitivity); added source-id to frontmatter; last_updated 2026-10-12
+- Updated [[eval-safety-gap]] — added 37th instance body entries (paired output-contract evaluation); added source-id to frontmatter; last_updated 2026-10-12
+- Updated [[auctus-systems-and-ops]] — added source-id to frontmatter; HTML comment prepended (delivery surface #86); last_updated 2026-10-12
+- Updated [[jarvis]] — added source-id to frontmatter; last_updated 2026-10-12
+- Updated `index.md` — added IBBench-Light entry at top of Sources section
+
 ## [2026-10-11] skip | Satya Nadella says we should assume all AI models are 'compromised' — failed auto-clip (body = "Comments" only; Verge article was never fetched)
 
 ## [2026-10-11] skip | 500B Tokens Later: Letting AI Agents Decompile a First-Person Shooter — failed auto-clip (body = "Comments" only; article from momo5502.com was never fetched)

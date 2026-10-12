@@ -1,142 +1,137 @@
 {
- "date": "2026-10-11",
- "generated": "2026-10-11T17:05:45",
+ "date": "2026-10-12",
+ "generated": "2026-10-12T12:35:30",
  "moves": [
   {
-   "id": "ashok-kumar-muthusamy",
-   "name": "Ashok Kumar Muthusamy",
-   "firm": "Lazard Asset Management",
-   "role": "Senior Quant Researcher / Senior Vice President",
-   "tier": "vp",
-   "lane": "s-and-t",
+   "id": "muhammed-yonac",
+   "name": "Muhammed Yönaç",
+   "firm": "Seton Hall University — Stillman School of Business, Department of Finance",
+   "role": "Assistant Professor of Finance, Seton Hall University — Stillman School of Business, Department of Finance",
+   "tier": "",
+   "lane": "faculty",
    "rung": "intro",
    "move": "ask_for_intro",
    "do": "Ask the person you know there for a named, double-opt-in intro. Nothing cold.",
    "owner": "extro",
-   "evidence": "knows: albert-savastano",
-   "hooks": [],
+   "evidence": "knows: mark-schild",
+   "hooks": [
+    "and holds a rare dual-Ph.D. background — Finance (Baruch College, 2022) and Physics (University of Rochester), with an M.S./B.S. in P"
+   ],
    "gives": [
-    "hsf_pitch"
+    "tempo"
    ],
    "in_crm": true,
    "open_draft": false
   },
   {
-   "id": "james-calechman",
-   "name": "James Calechman",
-   "firm": "Seton Hall University, Department of Housing and Residence Life",
-   "role": "Director of Residence Life, Seton Hall University",
+   "id": "jason-oliveira",
+   "name": "Jason G. Oliveira",
+   "firm": "Seton Hall University, Educational Opportunity Fund Programs",
+   "role": "Assistant Dean for Campus Inclusion & Community and Director of EOF Programs, Seton Hall University",
    "tier": "",
    "lane": "faculty",
    "rung": "institution",
    "move": "office_hours",
    "do": "Walk in. Office hours or after class, one question about their path. No cold email.",
    "owner": "extro",
-   "evidence": "network: faculty, Seton Hall",
+   "evidence": "Educational Opportunity Fund Programs https://www.shu.edu/educational-opportunity-program/faculty.html",
    "hooks": [],
    "gives": [],
    "in_crm": true,
    "open_draft": true
   },
   {
-   "id": "samuel-kihuguru",
-   "name": "Samuel Kihuguru",
-   "firm": "J.P. Morgan Securities LLC",
-   "role": "Public Finance Products Data Analyst, J.P. Morgan Securities",
-   "tier": "analyst",
+   "id": "mark-janiak",
+   "name": "Mark Janiak",
+   "firm": "Blackstone",
+   "role": "AVP (Assistant Vice President) — Blackstone",
+   "tier": "associate",
    "lane": "s-and-t",
    "rung": "institution",
    "move": "exchange_feature",
    "do": "Ask to feature their path in the Stillman Exchange. It is a real publication, they get the profile, and the interview is the conversation.",
    "owner": "extro",
-   "evidence": "ched through the alum door instead of a cold MD. SHU news Source URL https://www.shu.edu/business/",
-   "hooks": [
-    "knows someone at J.P. Morgan Securities LLC (anthony-rizzo, daniel-rossi, li:john-losavio) - a question to them, not an intro"
-   ],
-   "gives": [
-    "fomc"
-   ],
+   "evidence": "dent) — Blackstone Blackstone https://advancement.shu.edu/get-involved/business-mentorship-program.html",
+   "hooks": [],
+   "gives": [],
    "in_crm": true,
    "open_draft": true
   },
   {
-   "id": "li:daniel-cunha",
-   "name": "Daniel Cunha",
-   "firm": "Santander Brasil",
-   "role": "Macro Strategy and Sales",
+   "id": "li:gauri-gupta",
+   "name": "Gauri Gupta",
+   "firm": "Goldman Sachs",
+   "role": "Incoming 2027 Wealth Management Summer Analyst",
    "tier": "analyst",
    "lane": "finance",
    "rung": "connected",
    "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat. Lead with the FOMC reaction-function engine (36y walk-forward, ordered logit).",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree since 06 Nov 2025; NEVER-MESSAGED",
+   "hooks": [],
+   "gives": [],
+   "in_crm": false,
+   "open_draft": false
+  },
+  {
+   "id": "li:gianni-del-sontro",
+   "name": "Gianni Del Sontro",
+   "firm": "Open Road Volkswagen of Bridgewater",
+   "role": "Sales Consultant",
+   "tier": "analyst",
+   "lane": "finance",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree since 01 Oct 2025; NEVER-MESSAGED",
+   "hooks": [],
+   "gives": [],
+   "in_crm": false,
+   "open_draft": false
+  },
+  {
+   "id": "li:henry-demetrius",
+   "name": "Henry Demetrius",
+   "firm": "Bank of America",
+   "role": "Investment Banking Analyst",
+   "tier": "analyst",
+   "lane": "finance",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
    "owner": "extro",
    "evidence": "LinkedIn 1st-degree since 09 Mar 2026; NEVER-MESSAGED",
    "hooks": [],
-   "gives": [
-    "fomc"
-   ],
-   "in_crm": false,
-   "open_draft": false
-  },
-  {
-   "id": "li:diana-rios",
-   "name": "Diana Rios",
-   "firm": "Wells Fargo",
-   "role": "Technology Analyst",
-   "tier": "analyst",
-   "lane": "finance",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 16 Mar 2026; NEVER-MESSAGED",
-   "hooks": [],
    "gives": [],
    "in_crm": false,
    "open_draft": false
   },
   {
-   "id": "li:gabe-levine",
-   "name": "Gabe Levine",
-   "firm": "Jefferies",
-   "role": "Incoming 2027 Investment Banking Summer Analyst",
-   "tier": "analyst",
-   "lane": "finance",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 07 Nov 2025; NEVER-MESSAGED",
-   "hooks": [],
-   "gives": [],
-   "in_crm": false,
-   "open_draft": false
-  },
-  {
-   "id": "michael-radin",
-   "name": "Michael Radin",
-   "firm": "Montclair State University — Feliciano School of Business",
-   "role": "Professor Michael Radin – Faculty director\" (Red Hawk Student Managed Investment Fund), Feliciano School of Business",
+   "id": "tucker-silva",
+   "name": "Tucker Silva",
+   "firm": "Fordham University / BTIG (Investment Banking Division intern, summer 2026)",
+   "role": "Analyst, Information Technology sector — Fordham Student Managed Investment Fund (Spring 2026)",
    "tier": "",
    "lane": "college",
    "rung": "affinity",
    "move": "affinity_open",
    "do": "Open on student_fund (verify it against the source first), then one question only they can answer.",
    "owner": "extro",
-   "evidence": "essor Michael Radin – Faculty director\" (Red Hawk Student Managed Investment Fund), Feliciano School of Business Montclair State Un",
+   "evidence": "Analyst, Information Technology sector — Fordham Student Managed Investment Fund (Spring 2026) Fordham University / BTIG (Investme",
    "hooks": [],
    "gives": [
-    "fomc",
     "hsf_pitch"
    ],
    "in_crm": true,
    "open_draft": true
   },
   {
-   "id": "gabe-russell",
-   "name": "Gabe Russell",
-   "firm": "Roberts & Ryan, Inc. (New York, NY; offices also in Red Bank, NJ, Los Angeles, Rockville Centre)",
-   "role": "Analyst (Research) — Roberts & Ryan, Inc.",
+   "id": "aliyah-sahqani",
+   "name": "Aliyah Sahqani",
+   "firm": "Office of the New York City Comptroller — Bureau of Budget (New York, NY)",
+   "role": "Economic Research Analyst, Office of the New York City Comptroller",
    "tier": "analyst",
    "lane": "s-and-t",
    "rung": "substance",
@@ -144,9 +139,7 @@
    "do": "Send the engine's call for the next meeting and one line on the driver it weights most; ask where the desk disagrees.",
    "owner": "extro",
    "evidence": "seat fits: fomc",
-   "hooks": [
-    "leton; deployments to Japan and Thailand), then a bachelor's in Sociology from Columbia. Source URL https://roberts-ryan"
-   ],
+   "hooks": [],
    "gives": [
     "fomc"
    ],
@@ -165,8 +158,8 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-09-28",
-   "days_overdue": 9
+   "days_overdue": 10
   }
  ],
- "note": "extro drafts every `owner: extro` move into drafts/2026-10-11.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
+ "note": "extro drafts every `owner: extro` move into drafts/2026-10-12.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
 }

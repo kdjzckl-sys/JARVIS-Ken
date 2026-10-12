@@ -43,10 +43,21 @@ td.yr { white-space: nowrap; width: 1%; font-weight: 600; }
 blockquote { margin: 4px 0 8px; padding: 7px 10px; background: var(--tint); border-left: 3px solid var(--accent); break-inside: avoid; }
 .cue { font-size: 8.6pt; color: var(--muted); margin: -4px 0 8px; }
 .box { display: inline-block; width: 9px; height: 9px; border: 1px solid #333; margin-right: 6px; vertical-align: -1px; }
-ul.check { list-style: none; padding-left: 2px; }
+ul.check { list-style: none; padding-left: 17px; }
+ul.check li { text-indent: -17px; }
+ul.check .box { margin-right: 8px; text-indent: 0; }
 .email p { margin: 0 0 5px; } .email p:last-child { margin: 0; }
 ul.src { columns: 2; column-gap: 18px; }
 .src li { font-size: 7.8pt; line-height: 1.35; color: var(--muted); margin-bottom: 2px; word-break: break-word; break-inside: avoid; }
+.plain { background: #f6f8fc; border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 3px; padding: 7px 10px; margin: 4px 0 10px; }
+.plain p { margin: 0 0 5px; } .plain ol, .plain ul { margin-bottom: 5px; }
+.qa { border: 1px solid var(--rule); border-radius: 4px; padding: 6px 10px 4px; margin: 0 0 8px; }
+.qa h3 { margin: 0 0 2px; font-size: 10.2pt; break-after: avoid; }
+.chk { color: var(--muted); font-size: 8.6pt; font-style: italic; margin: 0 0 4px; break-after: avoid; }
+.idea { margin: 0 0 5px; } .idea ul, .idea ol { margin: 3px 0 2px; }
+.say { background: var(--tint); border-left: 3px solid var(--navy); padding: 5px 8px; margin: 0 0 5px; break-inside: avoid; }
+.push { font-size: 8.9pt; margin: 0 0 3px; }
+table.gloss td:first-child { font-weight: 600; color: var(--navy); }
 .foot { margin-top: 10px; font-size: 7.8pt; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 5px; }
 </style></head><body>
 
@@ -196,7 +207,7 @@ ul.src { columns: 2; column-gap: 18px; }
   </div>
 </div>
 
-<p><b>What it's really asking for:</b> an analyst who turns raw research into memo-ready material and keeps the portfolio data clean, at a firm with no back office. "Maintain internal databases" and "track portfolio performance" are exactly the manual work you automate for a living. That's your differentiator. Offer it once, as a capability, not a sales pitch.</p>
+<p class="avoid"><b>What it's really asking for:</b> an analyst who turns raw research into memo-ready material and keeps the portfolio data clean, at a firm with no back office. "Maintain internal databases" and "track portfolio performance" are exactly the manual work you automate for a living. That's your differentiator. Offer it once, as a capability, not a sales pitch.</p>
 
 <!-- ============ YOUR EDGE ============ -->
 <h2>4. Map your work onto his world</h2>
@@ -227,32 +238,181 @@ ul.src { columns: 2; column-gap: 18px; }
 <p class="cue">If he asks about your long-term goal directly, say S&amp;T or the markets side of asset management. Don't hide it. An honest answer reads better than a convenient one.</p>
 
 <h3>"Pitch me something." (STRL in 90 seconds)</h3>
+<blockquote>Sterling Infrastructure prepares the ground for data centers and big factories. Our 12-month target is $620, about 21% above the $513 close on October 9. We get there by applying the peer average of 22 times 2027 earnings to $25.41 of consensus EPS, then rolling it forward a year. The thesis has three parts: $4.2 billion of signed backlog, margins that dipped because of an acquisition's mix rather than a weaker core, and customers who pay up front. The honest part: my DCF comes in at $317 to $468, below today's price. So the long case depends on the market continuing to pay a premium for data-center growth. I'd sell if E-Infrastructure margins drop below 23% or new awards dry up for two quarters.</blockquote>
+<p class="cue">Say the DCF gap yourself. A former fairness-opinion banker respects "here's where my methods disagree" far more than a clean story he can puncture.</p>
+
+<div class="plain">
+<div class="kicker">STRL in plain English</div>
+<p><b>The business.</b> Sterling clears, levels and builds the underground utilities for huge sites: data centers, factories, warehouses. That segment is called E-Infrastructure, and it's the growth story. Sterling also builds roads and the concrete foundations for new homes.</p>
+<p><b>How $620 is built, step by step.</b></p>
 <ol>
-  <li><b>What it is:</b> Sterling Infrastructure (STRL), a site-development and civil contractor. The growth engine is E-Infrastructure: site work for data centers and large manufacturing.</li>
-  <li><b>The call:</b> long, a 12-month target of <b>$620</b> (Overweight) from the peer-mean 2027E P/E, against about <b>$513</b> at the Oct 9 close. That's a team call.</li>
-  <li><b>Say the tension first:</b> "My DCF doesn't get there. It's $317 on perpetuity growth and $468 on an exit multiple, and the four-method blend is $445. So the long case is a bet that the market keeps paying a premium multiple for data-center exposure."</li>
-  <li><b>What breaks it:</b> a pause in data-center capex, and the multiple compresses toward the DCF.</li>
+  <li>Analysts expect STRL to earn <b>$25.41 a share in 2027</b>.</li>
+  <li>Five similar companies (EMCOR, Comfort Systems, IES, MYR Group, MasTec) trade at an average of <b>22.1 times</b> their 2027 earnings. That's the "P/E multiple": the dollars investors pay for each $1 of yearly profit.</li>
+  <li>22.1 &times; $25.41 &asymp; <b>$562</b>. That's what STRL is worth today if it trades like its peers.</li>
+  <li>A 12-month target grows that by one year of the return shareholders demand, the <b>cost of equity, 10.8%</b>: $562 &times; 1.108 &asymp; $622, rounded to <b>$620</b>.</li>
+  <li>Against $513, that's about 21% upside. For context, Wall Street's seven analysts are at $700&ndash;$1,000, averaging $850. <b>Ours is the conservative number.</b></li>
 </ol>
-<p class="cue">Use your deck's own thesis line and numbers. A former fairness-opinion banker respects "here's where my methods disagree" far more than a clean story he can puncture.</p>
+<p><b>Why the DCF disagrees.</b> A DCF values STRL only on its own future cash. If growth slows to a normal rate forever, you get $317. If you assume it's valued at 14.4&times; EBITDA at the end of the forecast in 2030, you get $468. Both are below $513, so today's price already assumes investors keep paying up for data-center growth. If that growth cools, investors pay less for each $1 of profit (the multiple "compresses"), and the stock can fall even if earnings hold.</p>
+<p><b>Why you still like it</b> (your deck's three points):</p>
+<ol>
+  <li><b>Backlog:</b> $4.2B of signed work not yet done, about 1.2 years of revenue already in hand.</li>
+  <li><b>The margin dip is fixable:</b> E-Infrastructure margin fell from 27.0% to 23.3% because CEC, a lower-margin business Sterling acquired, is now about 28% of the segment. The core still runs about 28% (team estimate), and management expects CEC's margin to rise 3&ndash;5 points over 12&ndash;18 months.</li>
+  <li><b>Customers pay up front:</b> $803M of customer prepayments fund the work, so the business throws off cash.</li>
+</ol>
+<p><b>What makes you wrong:</b> E-Infrastructure margin below about 23% in Q3 or Q4 with no CEC improvement, or new signed work under about $1.2B a quarter for two quarters. The next check is Q3 earnings, estimated around Nov 2 (date not yet announced).</p>
+</div>
 
 <h3>"Tell me about a mistake."</h3>
 <blockquote>I built a model of FOMC decisions and tested it walk-forward on 233 meetings. It called direction 84.6% of the time against 68.7% for always-hold. Then I benchmarked it against fed funds futures, and the market beat me: 90.8% on direction and 18.5 points better on recall. I published that rather than hiding it. What I learned is that a model that beats a naive baseline but loses to what's already priced has no edge yet.</blockquote>
 
+<div class="plain">
+<div class="kicker">The Fed model in plain English</div>
+<ul>
+  <li><b>What it does:</b> predicts whether the Fed will raise, cut or hold rates at each meeting, from economic data.</li>
+  <li><b>Walk-forward:</b> the honest way to test. To predict each meeting, the model only saw data from before that meeting, like predicting each game using only the games already played. No peeking at the answer.</li>
+  <li><b>The baseline:</b> the Fed holds at about 70% of meetings, so a "model" that always says "no change" is right 68.7% of the time. That's the minimum bar. 84.6% clears it.</li>
+  <li><b>Fed funds futures:</b> contracts traders use to bet on where rates are going. Their prices show what the market already expects.</li>
+  <li><b>Recall:</b> of the meetings where the Fed actually moved, what share did you call? On the 196 meetings both could be scored, the market caught 83% of moves and the model 65%, at the same false-alarm rate (5.3%). That gap is the 18.5 points.</li>
+  <li><b>The lesson:</b> beating a naive guess is easy. Beating what's already priced in is the real test, and it's exactly what a trading desk lives on.</li>
+</ul>
+</div>
+
 <!-- ============ TECHNICALS ============ -->
-<h2>6. Technicals an ex-Moelis banker might throw</h2>
-<table>
-<thead><tr><th style="width:30%">Question</th><th>15-second answer</th></tr></thead>
-<tr><td>Walk me through the three statements.</td><td>Income statement: revenue down to net income. Net income tops the cash flow statement, which adds back non-cash items, adjusts for working capital, then investing and financing, to get the change in cash. Cash and retained earnings flow to the balance sheet, which balances.</td></tr>
-<tr><td>Depreciation up $10, 40% tax?</td><td>Net income &minus;$6. Cash flow: &minus;6 + 10 add-back = cash <b>+$4</b>. Balance sheet: PP&amp;E &minus;10, cash +4, so assets &minus;6. Retained earnings &minus;6. It balances.</td></tr>
-<tr><td>Enterprise value vs. equity value?</td><td>EV = equity value + debt + preferred + minority interest &minus; cash. EV is the value of the operations to all capital providers. Pair EV with EBITDA and equity value with net income, which is why P/E depends on capital structure and EV/EBITDA doesn't.</td></tr>
-<tr><td>Walk me through a DCF.</td><td>Project unlevered FCF, EBIT(1&minus;t) + D&amp;A &minus; capex &minus; &Delta;NWC, for 5&ndash;10 years. Terminal value by perpetuity growth or exit multiple. Discount at WACC to get EV, then bridge to equity value and per share. Biggest levers: WACC and terminal value.</td></tr>
-<tr><td>Which method gives the highest value?</td><td>Usually precedent transactions, because of the control premium. A DCF swings the most on its assumptions. Comps reflect today's market mood.</td></tr>
-<tr><td>Is an all-stock deal accretive?</td><td>Before synergies, yes if the acquirer's P/E is higher than the target's. You're buying earnings with more expensive paper.</td></tr>
-<tr><td>What makes a good LBO candidate?</td><td>Stable, predictable cash flow, low capex, room to cut costs, assets that can secure debt, strong management. Returns come from EBITDA growth, paying down debt and multiple expansion.</td></tr>
-<tr><td>What's a fairness opinion? <span class="muted">(his Houlihan work)</span></td><td>An advisor's opinion to a board that the deal consideration is fair to shareholders from a financial point of view, backed by DCF, comps and precedent ranges. It's not a recommendation on how to vote.</td></tr>
-<tr><td>Basic restructuring?</td><td>The company can't service its debt. The options are out-of-court (exchange offers, amend and extend) or Chapter 11. Absolute priority: secured, then unsecured, then equity. The fulcrum security is where the value runs out, and it usually becomes the new equity.</td></tr>
-<tr><td>Private credit vs. private equity?</td><td>The lender gets a contractual coupon and fees, sits higher in the capital structure and has capped upside. The owner sits at the bottom with uncapped upside and takes the first loss.</td></tr>
-<tr><td>What's your Excel level?</td><td>Specific beats adjectives: "Built a 3-statement, DCF and comps on Li Auto for the Point72 case, and the comps and DCF for our STRL pitch. I also write Python."</td></tr>
+<h2>6. Technicals, explained simply</h2>
+<p class="muted small">How to use this: read <b>the idea</b> until you could teach it to a friend, then practise <b>say it</b> out loud until it sounds like you. If you can't explain the idea, don't use the line. He'll ask one follow-up and you'll be exposed. <b>If he pushes</b> is the follow-up most likely to come next.</p>
+
+<div class="qa">
+  <h3>1. "Walk me through the three financial statements."</h3>
+  <p class="chk">He's checking: do you know how a company's money gets recorded?</p>
+  <div class="idea"><b>The idea.</b> Picture a lemonade stand over one summer.
+    <ul>
+      <li><b>Income statement</b> is the summer's scoreboard: sales $1,000, costs $700, profit $300. It covers a <i>period</i>.</li>
+      <li><b>Balance sheet</b> is a photo on Labor Day: what you own (cash, the stand, lemons) equals what you owe (the $200 your parents lent you) plus what's yours (equity). It's one <i>moment</i>, and it always balances.</li>
+      <li><b>Cash flow statement</b> is your bank log. Profit isn't cash: a neighbor might still owe you $50, or you spent $100 on a juicer. It starts with profit and fixes those gaps to show the cash that actually moved.</li>
+      <li><b>The links:</b> profit goes to the top of the cash flow statement <i>and</i> into retained earnings (equity) on the balance sheet. The cash flow statement's ending cash becomes the balance sheet's cash.</li>
+    </ul></div>
+  <div class="say"><b>Say it:</b> "The income statement shows profit over a period. The cash flow statement starts with that net income, adds back non-cash expenses like depreciation, adjusts for working capital, then capex and financing, to get the change in cash. Ending cash lands on the balance sheet, and net income flows into retained earnings, so the balance sheet still balances."</div>
+  <p class="push"><b>If he pushes:</b> "Only one statement, which?" &rarr; "The cash flow statement. Profit can be shaped by accounting choices. Cash is harder to fake, and it shows whether the business actually funds itself."</p>
+</div>
+
+<div class="qa">
+  <h3>2. "Depreciation goes up by $10. Walk me through it." (assume a 40% tax rate)</h3>
+  <p class="chk">He's checking: can you trace one change through all three statements?</p>
+  <div class="idea"><b>The idea.</b> Depreciation spreads the cost of a machine over its life. Recording it is a <i>paper</i> expense; no cash leaves. But it lowers your taxable profit, so you pay less tax, and that saving <i>is</i> real cash.
+    <ul>
+      <li><b>Income statement:</b> expense +10 &rarr; profit before tax &minus;10 &rarr; tax &minus;4 (40% of 10) &rarr; net income <b>&minus;6</b>.</li>
+      <li><b>Cash flow:</b> start at &minus;6, add back the 10 (it wasn't cash) &rarr; cash <b>+4</b>.</li>
+      <li><b>Balance sheet:</b> cash +4, machine value &minus;10 &rarr; assets &minus;6. Retained earnings &minus;6 &rarr; other side &minus;6. Balanced.</li>
+    </ul>
+    Memory hook: <b>cash goes up by the tax you saved, 10 &times; 40% = 4.</b></div>
+  <div class="say"><b>Say it:</b> "Net income drops by 6: 10 of expense, offset by 4 of lower taxes. On the cash flow statement I start at minus 6 and add back the 10 because it's non-cash, so cash is up 4. On the balance sheet, cash is up 4 and PP&amp;E is down 10, so assets fall 6, and retained earnings fall 6. It balances."</div>
+  <p class="push"><b>If he pushes:</b> "What if they buy $10 of inventory with cash?" &rarr; "Nothing hits the income statement until it's sold. On the cash flow statement, the inventory build is minus 10 in working capital. On the balance sheet, cash is down 10 and inventory up 10, so total assets don't change."</p>
+</div>
+
+<div class="qa">
+  <h3>3. "What's the difference between enterprise value and equity value?"</h3>
+  <p class="chk">He's checking: do you know what a company actually costs to buy?</p>
+  <div class="idea"><b>The idea.</b> A $500K house with a $300K mortgage. Your equity is $200K, but a buyer pays for the <i>whole house</i>. Companies work the same way.
+    <ul>
+      <li><b>Equity value</b> = what the shares are worth = share price &times; shares (market cap).</li>
+      <li><b>Enterprise value (EV)</b> = the whole business = equity value + debt &minus; cash (plus preferred stock and minority interest, which act like debt here).</li>
+      <li>Add debt because the buyer takes it over. Subtract cash because the buyer gets it, which effectively lowers the price. Example: shares worth $100M, debt $40M, cash $10M &rarr; EV $130M.</li>
+      <li><b>Matching:</b> EBITDA is profit <i>before</i> paying lenders, so it belongs to everyone: pair it with EV. Net income is <i>after</i> interest, so it belongs to shareholders only: pair it with equity value (that's P/E). That's why EV/EBITDA compares a debt-heavy company and a debt-free one fairly.</li>
+    </ul></div>
+  <div class="say"><b>Say it:</b> "Equity value is what the shares are worth: price times shares. Enterprise value is the whole business: equity plus debt, preferred and minority interest, minus cash. If I buy the company, I take on its debt and get its cash, so EV is the real price. That's why EV pairs with EBITDA and equity value pairs with net income."</div>
+  <p class="push"><b>If he pushes:</b> "Can EV be smaller than equity value?" &rarr; "Yes, when a company has more cash than debt."</p>
+</div>
+
+<div class="qa">
+  <h3>4. "Walk me through a DCF."</h3>
+  <p class="chk">He's checking: do you understand what makes a business worth anything at all?</p>
+  <div class="idea"><b>The idea.</b> A business is worth all the cash it will ever produce, adjusted because a dollar later is worth less than a dollar today: you could invest today's dollar, and the future is uncertain. If you need 10% a year, $110 next year is worth $100 today ($110 &divide; 1.10).
+    <ol>
+      <li><b>Forecast free cash flow</b> for about 5 years: the cash left after taxes and reinvestment. Formula: EBIT &times; (1 &minus; tax) + D&amp;A &minus; capex &minus; increase in working capital. "Unlevered" means before interest, so it belongs to lenders and shareholders.</li>
+      <li><b>Terminal value</b> for everything after year 5, as one lump sum. Either assume the cash grows slowly forever (perpetuity growth, about 2&ndash;3%) or assume you sell at a multiple, say 12&times; EBITDA (exit multiple).</li>
+      <li><b>Discount it all back</b> at the WACC, the blended return lenders and shareholders demand.</li>
+      <li>The total is <b>enterprise value</b>. Subtract debt and add cash for <b>equity value</b>. Divide by shares for <b>value per share</b>.</li>
+    </ol></div>
+  <div class="say"><b>Say it:</b> "Forecast unlevered free cash flow for about five years, estimate a terminal value with either a perpetuity growth rate or an exit multiple, and discount everything back at the WACC. That's enterprise value. Subtract net debt for equity value, and divide by diluted shares for a per-share value."</div>
+  <p class="push"><b>If he pushes:</b> "What's the weakness?" &rarr; "It's very sensitive to the discount rate and the terminal value, and the terminal value is usually most of the answer. In my STRL model, one point of WACC moves the value about $39 a share."</p>
+</div>
+
+<div class="qa">
+  <h3>5. "Which valuation method usually gives the highest value?"</h3>
+  <p class="chk">He's checking: do you know the three ways to value a company, and why they differ?</p>
+  <div class="idea"><b>The idea.</b> Three ways to price a house: <b>comps</b> are the listings on your street today (what similar public companies trade at). <b>Precedent transactions</b> are what houses actually sold for (what buyers paid to acquire similar companies). A <b>DCF</b> ignores the market and asks what the cash flows are worth. Precedents usually come out highest because a buyer taking full control pays extra over the share price, the <b>control premium</b>. A share on the stock market is a tiny slice with no control.</div>
+  <div class="say"><b>Say it:</b> "Usually precedent transactions, because acquisition prices include a control premium: buyers pay extra to own the whole company. Comps reflect what minority stakes trade at today, and a DCF can come out highest or lowest depending on the assumptions."</div>
+  <p class="push"><b>If he pushes:</b> "When would precedents come in lower?" &rarr; "If the deals happened in a weak market, or if the sector's multiples have risen since."</p>
+</div>
+
+<div class="qa">
+  <h3>6. "Is an all-stock deal accretive or dilutive?"</h3>
+  <p class="chk">He's checking: do you understand what a merger does to the buyer's earnings per share?</p>
+  <div class="idea"><b>The idea.</b> <b>Accretive</b> means the buyer's earnings per share (EPS) go <i>up</i> after the deal; <b>dilutive</b> means they go down. In an all-stock deal you pay with new shares. P/E is the price of $1 of earnings, so if your stock is "expensive" (high P/E) and you buy "cheap" earnings (low P/E), EPS rises.<br>
+  Example: the buyer earns $100M on 100M shares (EPS $1.00) and trades at $20, a P/E of 20. It buys a target earning $10M for $100M, a P/E of 10, by issuing 5M new shares ($100M &divide; $20). Now it earns $110M on 105M shares, so EPS is $1.048. Up about 5%: <b>accretive</b>.</div>
+  <div class="say"><b>Say it:</b> "Ignoring synergies and fees, an all-stock deal is accretive if the buyer's P/E is higher than the P/E it pays for the target. You're using expensive stock to buy cheaper earnings."</div>
+  <p class="push"><b>If he pushes:</b> "And an all-cash deal?" &rarr; "Compare the target's earnings yield, earnings divided by price, with the after-tax cost of the cash or debt you use. If the earnings yield is higher, it's accretive."</p>
+</div>
+
+<div class="qa">
+  <h3>7. "What makes a good LBO candidate?"</h3>
+  <p class="chk">He's checking: do you understand how private equity makes money?</p>
+  <div class="idea"><b>The idea.</b> It's like buying a rental house mostly with a mortgage: you put a little down, the rent pays off the loan, and when you sell, most of the house is yours. A leveraged buyout does this with a company: buy it with mostly debt, let its cash flow pay the debt down, sell in about 5 years.<br>
+  Example: buy for $100M with $30M of your money and $70M of debt. Over 5 years the company's cash pays the debt down to $40M. Sell for $130M. You keep $130M &minus; $40M = $90M: <b>3&times; your money, about 25% a year</b>.<br>
+  So you want steady, predictable cash (to make the payments), low capex (so cash isn't eaten by reinvestment), room to cut costs or grow, assets lenders can lend against, strong management, and a business that isn't too cyclical.</div>
+  <div class="say"><b>Say it:</b> "Stable, predictable cash flow to service the debt, low capex, room to improve margins, strong management and assets lenders can lend against. Returns come from three places: EBITDA growth, paying down debt, and selling at a higher multiple than you paid."</div>
+  <p class="push"><b>If he pushes:</b> "Why use so much debt?" &rarr; "Debt is cheaper than equity and the interest is tax-deductible, so it magnifies the return on the equity you put in. The risk is that if cash flow drops, you can't make the payments."</p>
+</div>
+
+<div class="qa">
+  <h3>8. "What's a fairness opinion?"</h3>
+  <p class="chk">He's checking: do you know what <i>he</i> did at Houlihan? Houlihan is one of the biggest fairness-opinion firms. Expect this one.</p>
+  <div class="idea"><b>The idea.</b> When a board sells or buys a company, it has a legal duty to act for shareholders. To show it did its homework, it hires a bank to check the price. The bank runs a DCF, comps and precedents, builds value ranges, and says whether the price is "fair, from a financial point of view." It protects the board. It's not a recommendation to vote yes, and it doesn't claim the price was the best possible.</div>
+  <div class="say"><b>Say it:</b> "It's a bank's opinion to a company's board that the price in a deal is fair to shareholders from a financial point of view, backed by DCF, comps and precedent ranges. It helps the board show it met its duty to shareholders. It's not a recommendation on how to vote."</div>
+  <p class="push"><b>If he pushes:</b> "Where's the conflict of interest?" &rarr; "If the bank advising on the deal also writes the opinion and gets paid more when the deal closes, its independence is questionable. That's why boards sometimes hire a separate firm just for the opinion."</p>
+</div>
+
+<div class="qa">
+  <h3>9. "How does a restructuring work?"</h3>
+  <p class="chk">He's checking: do you know what happens when a company can't pay its debt? He did restructuring work at Houlihan.</p>
+  <div class="idea"><b>The idea.</b> Think of a person who can't pay both the mortgage and the credit cards. There are two paths. <b>Out of court:</b> negotiate with lenders privately, pushing the deadline out ("amend and extend") or swapping old debt for new debt or stock. <b>Chapter 11:</b> a court supervises while the company keeps operating and reorganizes. Who gets paid follows a strict order: <b>secured lenders</b> (they hold collateral), then <b>unsecured creditors</b>, then <b>shareholders</b>, who are usually last and often wiped out.<br>
+  Example: the company is worth $100M, with $60M of secured debt and $80M of unsecured. Secured gets $60M in full. Unsecured gets the remaining $40M, 50 cents on the dollar. Shareholders get nothing. The unsecured debt is the <b>fulcrum</b>, where the value runs out, so those holders usually end up owning the new company.</div>
+  <div class="say"><b>Say it:</b> "When a company can't service its debt, it either negotiates out of court, with an amend-and-extend or an exchange, or files Chapter 11. Payouts follow priority: secured, then unsecured, then equity. The fulcrum security is the layer where the value runs out, and it usually converts into the new equity."</div>
+  <p class="push"><b>If he pushes:</b> "Why would anyone buy distressed debt?" &rarr; "If you buy the fulcrum below what the recovery will be worth, you can end up owning the company cheaply."</p>
+</div>
+
+<div class="qa">
+  <h3>10. "Private credit vs. private equity?"</h3>
+  <p class="chk">He's checking: Biran Capital's page lists both. Do you know the difference?</p>
+  <div class="idea"><b>The idea.</b> Lending versus owning. A <b>private credit</b> fund is a lender that isn't a bank: it collects fixed interest and fees, gets paid <i>before</i> the owners, and gets its money back at the end. Its upside is capped at the interest, but it's protected. A <b>private equity</b> fund is the <i>owner</i>: it gets whatever is left after everyone else is paid, so its upside is unlimited, but it's first to lose.</div>
+  <div class="say"><b>Say it:</b> "Private credit is lending: a contractual coupon and fees, higher in the capital structure, capped upside, more protection. Private equity is owning: last in line, uncapped upside, first to lose. Same company, different risk and return."</div>
+  <p class="push"><b>If he pushes:</b> "Why has private credit grown so much?" &rarr; "Banks pulled back from lending to mid-sized companies after the financial crisis, and non-bank lenders filled the gap."</p>
+</div>
+
+<div class="qa">
+  <h3>11. "How good are you in Excel?"</h3>
+  <p class="chk">He's checking: can you actually do the work, or just say you can?</p>
+  <div class="say"><b>Say it:</b> "I built a three-statement model, DCF and comps on Li Auto for the Point72 case, and the comps and DCF for our STRL pitch: five peers, a WACC build and sensitivity tables. I also write Python, which I use to pull and clean data."</div>
+  <p class="push"><b>If he pushes:</b> "What's an INDEX-MATCH?" &rarr; "A lookup that finds a value by row and column position. It's more flexible than VLOOKUP because the lookup column doesn't have to be first. Today I'd use XLOOKUP."</p>
+</div>
+
+<h3>Words you'll hear, or say, on this call</h3>
+<table class="gloss">
+<thead><tr><th style="width:24%">Term</th><th>What it means</th></tr></thead>
+<tr><td>Principal investing</td><td>Investing your own (or your firm's) money, not clients'.</td></tr>
+<tr><td>Sell side / buy side</td><td>Sell side: banks like Moelis that advise and sell services. Buy side: funds and investors that put capital to work.</td></tr>
+<tr><td>Lower middle market (LMM)</td><td>Smaller private companies, worth roughly tens of millions rather than billions.</td></tr>
+<tr><td>LOI (letter of intent)</td><td>A buyer's first written offer: price and key terms, usually non-binding. Pre-LOI means serious talks before an offer.</td></tr>
+<tr><td>Placed the debt</td><td>Found and arranged the lenders who funded the buyout. Akin Bay did this for TiniFiber.</td></tr>
+<tr><td>Co-invest</td><td>Putting your own money into a deal alongside the lead buyer.</td></tr>
+<tr><td>Unitranche</td><td>One loan that combines senior and junior debt at a single blended rate.</td></tr>
+<tr><td>Backlog / RPO</td><td>Signed work not yet done. Revenue that's already "in the bag."</td></tr>
+<tr><td>Book-to-burn</td><td>New work signed &divide; work completed. Above 1.0&times; means the backlog is growing.</td></tr>
+<tr><td>Multiple (P/E, EV/EBITDA)</td><td>Price divided by a profit measure: what investors pay per $1 of profit. "Compresses" means they pay less.</td></tr>
+<tr><td>EBITDA</td><td>Earnings before interest, taxes, depreciation and amortization. A rough stand-in for operating cash profit.</td></tr>
+<tr><td>Cost of equity / WACC</td><td>Cost of equity: the yearly return shareholders demand for the risk (10.8% for STRL). WACC: the blended return lenders and shareholders demand.</td></tr>
+<tr><td>Overweight</td><td>Analyst-speak for "buy," or own more than the index does.</td></tr>
+<tr><td>Basis points (bps)</td><td>Hundredths of a percent. 100 bps = 1 percentage point.</td></tr>
 </table>
 
 <!-- ============ RUN OF SHOW ============ -->
@@ -277,13 +437,13 @@ ul.src { columns: 2; column-gap: 18px; }
   <li><span class="box"></span>Quiet room, charged phone, notepad, page 1 open. Stand up. You'll sound sharper.</li>
 </ul>
 
-<h2>9. Thank-you email (send within 2 hours)</h2>
+<h2 class="pb">9. Thank-you email (send within 2 hours)</h2>
+<p class="cue" style="margin-top:0">Everything in brackets comes from the call. If you can't fill the first one, you weren't taking notes.</p>
 <blockquote class="email"><p><b>Subject:</b> Thank you: Biran Capital internship</p>
 <p>Ben,</p>
 <p>Thanks for the time today. What you said about [the one specific thing] is exactly the kind of work I want to be doing. As we discussed, I can be in the office [days], starting [date], about [N] hours a week. [If he asked for anything: Attached is ___.]</p>
 <p>Looking forward to next steps.</p>
 <p>Kenneth Lionel<br>Seton Hall University '29 &middot; B.S. Mathematical Finance</p></blockquote>
-<p class="cue">Everything in brackets comes from the call. If you can't fill the first one, you weren't taking notes.</p>
 
 <h2>Sources <span class="muted" style="font-size:7.8pt;font-weight:400">&nbsp;Public professional information only. "Self-reported" means Ben's own LinkedIn claim, not independently verified.</span></h2>
 <ul class="src">
@@ -293,7 +453,7 @@ ul.src { columns: 2; column-gap: 18px; }
   <li>TiniFiber: Columbia River Partners investment announcement, Oct 2022 (citybiz.co; tecum.com; privsource.com).</li>
   <li>minds + assembly: Business Wire, 2023-05-04 (Audax Private Debt financing; Akin Bay exclusive advisor). hl.com transaction page (2024 BOLDSCIENCE).</li>
   <li>SEC IAPD firm search "Biran" (0 results) and EDGAR full-text search "Biran Capital", 2022&ndash;2026 (0 results), run 2026-10-12.</li>
-  <li>Your numbers: os/career strl-valuation (v3 and the P/E target), fomc-engine/README.md (generated backtest), resume content per areas/career.</li>
+  <li>Your numbers: Downloads/STRL_PE_Comps_DCF_v1_CLEAN.xlsx (Summary and Comps tabs, 10/9/26 close), fomc-engine/README.md (generated backtest), resume content per areas/career.</li>
 </ul>
 
 </body></html>

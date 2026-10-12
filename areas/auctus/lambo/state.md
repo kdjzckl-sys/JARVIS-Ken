@@ -1630,3 +1630,44 @@ Blue Wolf (44d), Stone-Goff (44d), Atlantic Westchester (44d), O'Neill Logistics
 - 2026-10-12 11:08 | [Context from JARVIS/wiki/raw/agents/rolls/2026-10-11-auctus-rollup.md]
 ---
 agen | slug: context-from-jarviswikirawagentsrolls2026-10-11
+
+---
+## 2026-10-12 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 18 deals with explicit `next_touch` overdue, unchanged from 2026-10-11 (all +1d). Ranked by days overdue. Stale callback tier called out separately.
+
+Top 10 by days overdue:
+
+1. **Blue Wolf Capital Partners LLC** — 45d overdue (next_touch 2026-08-28), fit 48, intent 0. Phone (212) 488-1340. **STALE CALLBACK TIER** (17+ sweeps, no activity, intent=0). Decide: log terminal outcome or introduce new angle.
+2. **Stone-Goff Partners** — 45d overdue (next_touch 2026-08-28), fit 48, intent 0. Phone 215-805-7634. **STALE CALLBACK TIER**. Decide: log terminal outcome.
+3. **Atlantic Westchester, Inc.** — 45d overdue (next_touch 2026-08-28), fit 48, intent 0. Note 2026-08-28: "Bud isn't there with them anymore." DM changed; redirect to Thomas J. McCarthy VP Business Operations, (914) 666-2268. **STALE CALLBACK TIER** (no follow-up on DM change either).
+4. **O'Neill Logistics** — 42d overdue (next_touch 2026-08-31), fit 48, intent 0. Phone 732-340-1200. Note 2026-08-28: "No direct number." Email: sreilly@oneilllogistics.com. **STALE CALLBACK TIER**.
+5. **MidCap Advisors, LLC** — 42d overdue (next_touch 2026-08-31), fit 48, intent 0. Phone 212-722-6547. **STALE CALLBACK TIER**.
+6. **CSG Partners, LLC** — 41d overdue (next_touch 2026-09-01), fit 48, intent 0. Phone (646) 867-2783. Note 2026-08-28: "Dialed, busy, call back later today." Last live pickup was 2026-08-28. **STALE CALLBACK TIER**.
+7. **Levitt-Fuirst Associates, Ltd.** — 41d overdue (next_touch 2026-09-01), fit 48, intent 0. Phone 914-457-4200. **STALE CALLBACK TIER**.
+8. **Thalle Industries, Inc.** — 41d overdue (next_touch 2026-09-01), fit 48, intent 0. Phone (845) 896-5156. **STALE CALLBACK TIER**.
+9. **Clarion Capital Partners, LLC** — 40d overdue (next_touch 2026-09-02), fit 48, intent 0. Phone (212) 821-0111. **STALE CALLBACK TIER**.
+10. **Ed Ryan Real Estate Group** — 20d overdue (next_touch 2026-09-22), fit 44, intent 45, score 89 HOT. Phone 631-647-4100. Navigate to signing DM (Paige Ryan is entry point only); qualify Budget + Timeline. **Only actionable overdue deal outside the stale tier.**
+
+Also overdue (actionable, not stale tier):
+- **TKR Property Services Inc.** — 5d overdue from 2026-10-07 (first touch, sourced pool). Howard Mandel (718) 788-7900. HPD lapse: 90 bldgs, 16 expired >1yr, MDL s.325 rent-recovery risk.
+- **Carollo Management** — 5d overdue from 2026-10-07 (first touch, sourced pool). Anthony Carollo 718-366-6636. HPD lapse, multi-borough PM Queens/Brooklyn/Bronx.
+
+**Stale callback tier (full, no further call instructions until Kenneth logs a terminal outcome or new angle):**
+Blue Wolf (45d), Stone-Goff (45d), Atlantic Westchester (45d), O'Neill Logistics (42d), MidCap Advisors (42d), CSG Partners (41d), Levitt-Fuirst (41d), Thalle Industries (41d), Clarion Capital Partners (40d), Tompkins Excavating Corp. (39d), Murphy Brothers Contracting (39d), Thompson & Bender (39d), Garnett Station Partners (39d), A Neumann & Associates (39d), Librett Real Estate Group (34d+), KeyVest LLC (34d+). All intent=0; repeated dispatches produced no activity. 16 deals in tier.
+
+**Stale deals** — Thresholds applied: Contacted warm/hot >14d without activity = stale; Contacted cold >21d without activity = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Meeting stage:** Empty. Both EFK Group and Brown Harris Stevens NJ - Hoboken closed-lost 2026-10-11 per Kenneth's decision. No proposals in pipeline.
+- **Contacted stale (no next_touch, top by combined score — 54d to 104d):**
+  - **All Island Property Options** — HOT (fit 44/intent 32), 54d stale (last touch 2026-08-19). DM email: jason@rentaloptionsmgmt.com / Phone: 631-565-7899. Highest-value warm deal with no next_touch.
+  - **Blue Island Homes** — warm (fit 50/intent 16), 54d stale (last touch 2026-08-19). Phone (646) 678-2875. Note 2026-08-19: "Uses Claude for listing, market news, sourcing properties."
+  - **Mission Realty** — warm (fit 40/intent 20), 54d stale (last touch 2026-08-19). info@myrealestatemission.com / 201-359-5843.
+  - June-30 wave cluster (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG RE, RHO, CORE RE, Hudson Digs) — 104d stale, no next_touch.
+  - Board flags 216 more stale active deals. Follow-up booking is the structural lever.
+
+**Signal changes (0 new since 2026-10-11 sweep):**
+
+No deals.json updates or log entries dated 2026-10-12 as of this run. The two close-losses (EFK Group and Brown Harris Stevens NJ - Hoboken) were captured in yesterday's sweep. No new objections, replies, decision-maker changes, budget cycles named, or explicit "not now" in the pipeline today. Inbox empty (README only).
+
+Pipeline net: First Auctus close was Stanton ($3,000 ACV, 2026-08-24). Both meeting-stage deals cleared yesterday. Zero active proposals. 244 contacted deals, all stale.

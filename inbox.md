@@ -1,4 +1,4 @@
-﻿# Inbox
+# Inbox
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
@@ -296,3 +296,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] auto-commit held `runtime/bmw-1010/nj_stira_pr.html` (2026-10-12): control byte 0x0D at offset 43317, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
 [2026-10-12 11:17] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-12T11-10-48.log) (turns=13, cost=$1.1633)
 [2026-10-12 11:18] pirate FAILED — API max_turns: max_turns
+[2026-10-12 11:25] spotter ran — JARVIS/wiki/raw/agents/spotter/2026-10-12-sureflow-diff-instantly-ai.md (turns=18, cost=$1.6752)
+[2026-10-12 12:00] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-12T11-31-39.log) (turns=13, cost=$0.9131)
+- [2026-10-12 12:00] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-10-12 12:03] clipping ingested (auto): **IBBench-Light: A Paired Evaluation of Task-Conditioned Responses to External Directives**
+- [2026-10-12 12:12] clipping ingested (auto): **JEV-as-a-Judge: Accept When Confident, Escalate When Unsure**

@@ -4,8 +4,13 @@
 "started": "2026-10-12 10:52:01",
 "total": 510,
 "todo_this_run": 289,
-"done_this_run": 270,
-"updated": "2026-10-12 11:25:09"
+"done_this_run": 289,
+"updated": "2026-10-12 11:26:15",
+"finished": "2026-10-12 11:26:15",
+"completed_200": 510,
+"n_429": 0,
+"n_other_err": 0,
+"n_hits": 8
 },
 "Township of Aberdeen": {
 "code": "AB4052",
@@ -5928,5 +5933,248 @@
 "subject": "Smoking Amendment"
 }
 ]
+},
+"Township of White": {
+"code": "WH0556",
+"status": 200,
+"attempts": 1,
+"n_rows": 14,
+"n_law_links": 14,
+"latest_adopted": "2026-09-09",
+"hits": [],
+"recent_all": []
+},
+"Township of West Milford": {
+"code": "WE2651",
+"status": 200,
+"attempts": 2,
+"n_rows": 24,
+"n_law_links": 24,
+"latest_adopted": "2026-09-16",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-019",
+"adopted": "2026-09-16",
+"subject": "Administration of Government: Workplace Conduct and Compliance"
+},
+{
+"ord": "Ord. No. 2026-020",
+"adopted": "2026-09-16",
+"subject": "Fees and Costs Amendment"
+}
+]
+},
+"City of Wildwood": {
+"code": "WI2993",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Wildwood Crest": {
+"code": "WI0226",
+"status": 200,
+"attempts": 1,
+"n_rows": 12,
+"n_law_links": 12,
+"latest_adopted": "2026-09-23",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 1498",
+"adopted": "2026-09-23",
+"subject": "Beach Patrol"
+}
+]
+},
+"Township of Willingboro": {
+"code": "WI3070",
+"status": 200,
+"attempts": 1,
+"n_rows": 20,
+"n_law_links": 20,
+"latest_adopted": "2026-07-07",
+"hits": [],
+"recent_all": []
+},
+"Township of Winslow": {
+"code": "WI0339",
+"status": 200,
+"attempts": 1,
+"n_rows": 9,
+"n_law_links": 9,
+"latest_adopted": "2026-09-08",
+"hits": [],
+"recent_all": []
+},
+"Borough of Wood-Ridge": {
+"code": "WO1036",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Woodbine": {
+"code": "WO4121",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Woodbridge": {
+"code": "WO0861",
+"status": 200,
+"attempts": 1,
+"n_rows": 13,
+"n_law_links": 13,
+"latest_adopted": "2026-10-06",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-60",
+"adopted": "2026-09-15",
+"subject": "Administration: The Municipal Council Amendment"
+},
+{
+"ord": "Ord. No. 2026-61",
+"adopted": "2026-09-15",
+"subject": "Traffic Amendment"
+},
+{
+"ord": "Ord. No. 2026-62",
+"adopted": "2026-09-15",
+"subject": "Land Use and Development Ordinance Amendment"
+},
+{
+"ord": "Ord. No. 2026-63",
+"adopted": "2026-09-15",
+"subject": "Abandons ROW (NCM)"
+},
+{
+"ord": "Ord. No. 2026-64",
+"adopted": "2026-10-06",
+"subject": "Traffic Amendment"
+},
+{
+"ord": "Ord. No. 2026-65",
+"adopted": "2026-10-06",
+"subject": "Police Regulations Amendment"
+},
+{
+"ord": "Ord. No. 2026-66",
+"adopted": "2026-10-06",
+"subject": "Streets and Sidewalks Amendment"
+}
+]
+},
+"Township of Weymouth": {
+"code": "WE1472",
+"status": 200,
+"attempts": 2,
+"n_rows": 7,
+"n_law_links": 7,
+"latest_adopted": "2026-07-01",
+"hits": [],
+"recent_all": []
+},
+"Borough of Wharton": {
+"code": "WH2739",
+"status": 200,
+"attempts": 2,
+"n_rows": 21,
+"n_law_links": 21,
+"latest_adopted": "2026-07-20",
+"hits": [],
+"recent_all": []
+},
+"Borough of Woodlynne": {
+"code": "WO0631",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Woodland Park": {
+"code": "WO4046",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-05-06",
+"hits": [],
+"recent_all": []
+},
+"Township of Woolwich": {
+"code": "WO1602",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Woodstown": {
+"code": "WO0363",
+"status": 200,
+"attempts": 1,
+"n_rows": 9,
+"n_law_links": 9,
+"latest_adopted": "2026-07-28",
+"hits": [],
+"recent_all": []
+},
+"Borough of Wrightstown": {
+"code": "WR1798",
+"status": 200,
+"attempts": 1,
+"n_rows": 6,
+"n_law_links": 6,
+"latest_adopted": "2025-12-10",
+"hits": [],
+"recent_all": []
+},
+"Township of Wyckoff": {
+"code": "WY0919",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Woodbury Heights": {
+"code": "WO0450",
+"status": 200,
+"attempts": 2,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Woodcliff Lake": {
+"code": "WO0158",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
 }
 }

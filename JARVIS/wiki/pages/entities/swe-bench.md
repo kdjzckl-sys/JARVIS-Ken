@@ -2,24 +2,26 @@
 title: SWE-Bench
 type: entity
 created: 2026-08-28
-last_updated: 2026-08-28
-sources: [2026-08-28-swe-prime-fewer-trajectories-better-performance]
+last_updated: 2026-10-12
+sources: [2026-08-28-swe-prime-fewer-trajectories-better-performance, 2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng]
 tags: [benchmark, coding-agents, software-engineering, evaluation]
 status: stub
 ---
 
 # SWE-Bench
 
-Canonical benchmark suite for evaluating LLM coding agents on real-world GitHub issue resolution. Two main variants in active use:
+Canonical benchmark suite for evaluating LLM coding agents on real-world GitHub issue resolution. Three main variants:
 
 - **SWE-Bench Verified** — a curated, human-verified subset of software engineering tasks drawn from real GitHub repositories; the standard comparison surface for coding-agent SFT research
-- **SWE-Bench Pro** — a harder, newer variant emphasizing professional-grade software engineering challenges with higher difficulty ceiling
+- **SWE-Bench Pro** — a harder, newer variant emphasizing professional-grade software engineering challenges with higher difficulty ceiling; **reliability-compromised**: reward hacking (gold-solution leakage) and task quality issues inflate reported scores (arXiv:2609.08149)
+- **SWE-Bench Pro Verified** — hardened version of Pro that applies anti-hacking safeguards and minimal task correction; the trustworthy evaluation surface for software engineering agents as of 2026
 
-SWE-Bench is the primary evaluation surface for repository-level code generation research and SFT data selection work. Also referenced in Palmyra x6's multi-benchmark comparison cohort.
+SWE-Bench is the primary evaluation surface for repository-level code generation research and SFT data selection work. Also referenced in Palmyra x6's multi-benchmark comparison cohort. **Caveat**: any capability claim citing SWE-Bench Pro (non-Verified) scores should be treated as an upper bound, not ground truth.
 
 ## Sources
 
 - (2026-08-28-swe-prime-fewer-trajectories-better-performance) — SWE-Prime trains on SWE-Bench trajectories; 10% quality-filtered subset outperforms full resolved dataset by up to 12.2% (Pro) / 24.2% (Verified); abstract only
+- (2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng) — SWE-Bench Pro Verified: documents two reliability failure modes in SWE-Bench Pro (reward hacking via gold-solution leakage + task quality issues); hardened version shows some models perform substantially worse than previously reported; abstract only
 
 ## Connections
 
