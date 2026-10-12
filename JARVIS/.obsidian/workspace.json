@@ -11,24 +11,10 @@
             "id": "d67956720d37fc96",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "legend.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "legend"
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           },
           {
@@ -228,6 +214,7 @@
   },
   "active": "d67956720d37fc96",
   "lastOpenFiles": [
+    "legend.md",
     "Alt. Ego Notebook/00 Home.md",
     "Alt. Ego Notebook/01 Quick Capture.md",
     "Alt. Ego Notebook/02 Features.md",
@@ -240,7 +227,6 @@
     "wiki/raw/agents/mercedes/2026-07-28-resi-brokerage-fresh-geo.md",
     "wiki/raw/agents/spotter/2026-07-28-sureflow-diff-jordan-platten-affluent.md",
     "wiki/raw/agents/kenny/2026-07-28-markets-postclose-2.md",
-    "legend.md",
     "AI Therapy App.md",
     "wiki/raw/agents/kenny/2026-07-28-markets-postclose.md",
     "wiki/raw/agents/kenny/2026-07-28-markets-postclose.md.tmp.5064.7b1d5146c270",
