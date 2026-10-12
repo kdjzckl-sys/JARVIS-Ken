@@ -23,7 +23,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-04
 applied: ""
-revisit: 2026-10-11
+revisit: ""
 ---
 
 # Bank of America - Campus Insight Forum: The Power to Lead (Fall 2026)
@@ -40,3 +40,4 @@ None in CRM (no BofA contact file in areas/network/contacts/).
 ## Log
 - 2026-10-04 - sourced from a WebSearch result (BofA's own careers domain, but page body not retrievable). Recorded unverified, score 0. Search snippet deadline 2026-08-21 is NOT a source.
 - 2026-10-05 — CLOSED. The posting 14594 now 301s to careers.bankofamerica.com/en-us/errors/404 and is gone from the careers sitemap. The ALPFA lead shows deadline 2026-08-21 and the event NY Nov 4-6 (not first-party verified). The sitemap's roughly 80 student job-detail URLs contain no other US forum, insight or sophomore posting. There is no live BofA sophomore S&T door this cycle.
+- 2026-10-12 — hunter daily: closed; revisit cleared.

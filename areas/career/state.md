@@ -1,14 +1,14 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-10-11
-last_verified: 2026-10-11
-next_pass: 2026-10-12
+last_pass: 2026-10-12
+last_verified: 2026-10-12
+next_pass: 2026-10-13
 board_status: live
-roles_total: 184
+roles_total: 187
 queue_live: 5
 queue_method: bin/career/queue_query.py --check PASS 2026-10-09 (manifest = top-5 query); bin/career/undated.py --check PASS (24 roles). Overdue revisits 0.
-sweep_status: 2026-10-11 16:15 sweep read first. 1 net-new (Figma Early Career Inside Sales 2027) -> killed 18 (full-time, Jan-Feb 2027 start). Drift - Future Founders 403 = bot wall again, stays watch. cv_route check ok 47 / missing 0.
+sweep_status: "2026-10-12 11:20 sweep read first. 0 net-new; Future Founders 403 = bot wall, held. Citi Markets Early ID found live on site Citi_Early_Careers_Events_Site (not site 2). cv_route check run after packets."
 ---
 
 # Career - opportunity board
@@ -33,6 +33,17 @@ PGIM Real Estate and Point72 Coffee Chats. 7 are held `unconfirmed`: JPM Fellows
 Raymond James, Stifel, Macquarie, SEO. Run `py bin/career/track_gate.py` for the live list.
 
 ---
+
+# 0a. HUNTER DAILY, 2026-10-12: CITI MARKETS EARLY ID WAS LIVE ON THE WRONG SITE. NOW PACKETED, QUEUE #4
+
+- **Sweep:** 0 net-new across 55 boards. 1 drift: Future Founders 403 (bot wall, held at watch).
+- **Re-verified first-party today:** NEA 10-16 11:59pm PT · Bracebridge 10-16 12PM EST · PGIM endDate 10-21 (safe 10-20) · TD stated 10-28 (endDate 10-28, safe 10-27) · KP 01-31 · Garda Rates/Credit, T. Rowe, Verition still posted, no close stated. **Morgan Stanley EI:** live, no stated deadline (10-30 stays a labelled estimate). **Evercore x2 and Nomura:** tal.net bot check, could not verify.
+- **The catch:** Citi "Early ID Program – Markets (Sales & Trading), Fall 2026 – New York City" (req 261000166) went live **10-09** on Workday site `Citi_Early_Careers_Events_Site`. Every pass since 10-07 searched site `2`. It closes **10-23 11:59 PM ET**. unverified -> open, 88, full packet, reviewed. Max two Early ID applications; the other seven reqs are Banking track and fail the S&T-only rule. **Use one slot.**
+- **Packets (4):** Citi Early ID Markets (new), Garda Rates (84) and Garda Credit (82) rebuilt off `drafted-stale`, SpaceXAI Business Ops (81, new). Every one went through ATS then a fresh-context reviewer, and **the reviewer blocked three: Citi Q3 (causal claim), Garda Credit opener (relative value on untraded private companies), and the xAI letter ("the models I build on")**. Garda Credit also shared 51-58% of its text with the Rates letter on one candidate record. All revised once. Third pass running where the reviewer finds an unsupported claim: hunter drafts past the page.
+- **Sourced 3 (sales / ai lanes):** SpaceXAI Business Ops Intern S2027 NYC (open 81, packet), Fox Ad Sales Intern S2027 NYC (open 73, closes 2027-01-10, **packet owed**), Uline Outside Sales Intern S2027 Paramus (watch 69: own-car territory + no S&T vector). Corp-dev and founder-edge: nothing passed the gate in NJ/NY/remote.
+- **Queue:** NEA (4d) · Bracebridge (3d to the last safe evening) · PGIM (8d) · **Citi Early ID Markets (11d)** · TD (15d). Morgan Stanley EI is displaced to #6 and takes the first slot that clears on 10-16.
+- **Under-delivered, by name:** open >=70 with no valid packet = **T. Rowe (82) and Verition (82)**, stale since 09-29. T. Rowe also cites two S&T-page lines that are not on its BUYSIDE-SELLSIDE attach ("sector view from filings, sell-side estimates and macro data", "defend ... against committee challenge"). **Fox (73)**: new, packet owed by 01-10. Blocker: turn budget, spent on the 11-day Citi item first. Class-blocked opens (Belvedere, Maven, TransMarket, Geneva) score <40 and are below the packet gate.
+- **Board:** 187 role files · watch 61 · killed 48 · open 42 · closed 28 · unverified 7 · applied 1.
 
 # 0. THE ONLY NUMBER THAT MATTERS: **1 SUBMISSION ON RECORD, 0 THROUGH THE REVIEW FOLDER**
 

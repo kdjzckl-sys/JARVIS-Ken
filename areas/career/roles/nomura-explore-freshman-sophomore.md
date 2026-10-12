@@ -23,7 +23,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: "2026-10-12"
+revisit: "2026-10-19"
 program: insight
 track_class: markets-scoped
 st_track: "Global Markets"
@@ -108,3 +108,4 @@ spend a fetch on it.**
   first-party page contradicted.
 - 2026-10-05 — Re-verify attempted: every nomuracampus.tal.net URL (posting 249 and the job board) serves an Oleeo/ALTCHA 'Quick Check Needed' bot gate, even to raw curl. I did not bypass it. nomura.com internship pages list only EMEA Spring Insight (UK) and say Americas SA apps open 'Jan (IB & GM)'. Stays unverified. Kenneth opens posting 249 by hand in a browser (about 1 min) to read eligibility and close date.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (IB + Global Markets program). Kept at unverified. Apply ONLY through: Global Markets.
+- 2026-10-12 — hunter daily: still unverifiable (tal.net bot check); nomura.com lists Insight Programs as EMEA only. Revisit 10-19.

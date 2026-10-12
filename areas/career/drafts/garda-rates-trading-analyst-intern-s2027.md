@@ -11,7 +11,7 @@ apply_url: https://job-boards.greenhouse.io/gardacp/jobs/4934006004
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/garda-rates-trading-analyst-intern-s2027.md
-generated: 2026-10-11
+generated: 2026-10-12
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -68,12 +68,12 @@ https://linkedin.com/in/kenneth-lionel73 · Website: leave blank (ASK_KENNETH) �
 
 ### Cover letter — paste
 
-> I write about rate decisions on a weekly deadline. I'd like to spend a summer on the desk that trades them.
+> I built a model of how the Fed decides. I'd like to spend a summer on the desk that trades it.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. At the Stillman Exchange I publish equity and macro research on market-moving events — rate decisions, earnings, policy — translated into a thesis on a weekly deadline. On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share position in Merck, then defended it against a committee whose job was to find the hole. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and moved 100+ to the pre-LOI stage.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. This fall I fitted an ordered-logit model of the Fed's reaction function in dependency-free Python on 36 years of decisions and scored it walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip instead of a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost. That gap is why I want to sit next to the people pricing it. On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share position in Merck. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and moved 100+ to the pre-LOI stage.
 >
-> The posting asks for Python and SQL. Python is my working language, not a course. I run an AI implementation consultancy and have shipped eight working systems on Node, Python and Postgres backends, including a deterministic evidence gate that scores every lead before it can be contacted and an intent layer that ranks a pipeline on observed signals rather than static attributes. Backtesting a trade idea and monitoring how it performs is the same loop with a different dataset, and I'd rather be running it on rates.
+> The posting asks for Python and SQL and for people who can implement solutions for the trading and risk systems. Python is how I built the Fed model. I also built a two-sided limit order book simulator in TypeScript and calibrated it against 1.2 million messages of real NASDAQ order-book data, and my AI implementation consultancy has shipped eight working systems on Node and Postgres backends, including an M&A deal-origination platform and a real-estate distress-scoring engine.
 >
-> What I don't have is rates experience, which the posting says isn't required. What I bring is the habit of forming a view, writing it down, and finding out whether it was right.
+> What I don't have is time on a rates desk, which the posting says isn't necessary. What I bring is the habit of forming a view, testing it against the market, and publishing the result when the market wins.
 
 **Time to submit: ~10 minutes** once the two files are attached.

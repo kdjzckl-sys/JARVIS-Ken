@@ -2,7 +2,7 @@
 source_id: 2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng.md
 queued: 2026-10-12 12:28:23
-status: pending
+status: ingested
 ---
 
 # Brief: SWE-Bench Pro Verified – Benchmark Reliability Fix

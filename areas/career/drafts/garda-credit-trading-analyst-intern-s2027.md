@@ -11,7 +11,7 @@ apply_url: https://job-boards.greenhouse.io/gardacp/jobs/6163540004
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/garda-credit-trading-analyst-intern-s2027.md
-generated: 2026-10-11
+generated: 2026-10-12
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -63,13 +63,13 @@ https://linkedin.com/in/kenneth-lionel73 · Website blank · Authorized **Yes** 
 
 ### Cover letter — paste
 
-> Relative value in credit is the question I already ask about every company: what the market is paying for earnings durability versus what the statements actually say.
+> The macro question I've spent this fall on is what the Fed does next. The question I'd like to spend a summer on is what that does to credit.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements, reading for earnings durability and customer concentration rather than for a homework answer, and moved 100+ to the pre-LOI stage. On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share position in Merck, then defended it against a committee whose job was to find the hole. At the Stillman Exchange I publish equity and macro research on rate decisions, earnings and policy on a weekly deadline.
+> I'm in my second year of a Mathematical Finance degree at Seton Hall, with a 3.9. I fitted an ordered-logit model of the Fed's reaction function on 36 years of decisions; scored walk-forward across 233 meetings, it called direction 84.6% of the time against a 68.7% always-hold baseline, and it still lost to the fed funds futures strip, which I published. Before that, at Acquisition Network, I read the financial statements of 300+ lower middle-market companies for earnings durability and customer concentration, weighing downside and upside drivers, and advanced 100+ to pre-LOI.
 >
-> The posting asks for Python and SQL. Python is my working language, not a course. I run an AI implementation consultancy and have shipped eight working systems on Node, Python and Postgres backends, including a deterministic evidence gate that scores every lead before it can be contacted and an intent layer that ranks a pipeline on observed signals rather than static attributes. Backtesting a trade idea and monitoring how it performs is the same loop with a different dataset, and I'd rather be running it on credit.
+> For the systems side of the seat: I built a limit order book simulator calibrated against 1.2 million messages of real NASDAQ data, and my AI consultancy has shipped eight working systems on Node and Postgres backends. I've applied to Garda's Rates seat as well. Credit is where a macro view has to survive contact with a balance sheet, and reading balance sheets is the half of this my deal-sourcing work trained.
 >
-> What I don't have is credit-desk experience, which the posting says isn't required. What I bring is the habit of forming a view, writing it down, and finding out whether it was right.
+> I don't have credit-desk experience, which the posting says isn't necessary.
 
 **Time to submit: ~10 minutes.** Greenhouse keys candidates on email, so the second Garda
 application lands on the same candidate record as the first — that is normal, not a duplicate.

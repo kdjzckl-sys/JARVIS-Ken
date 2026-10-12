@@ -1,8 +1,8 @@
 ---
 area: career
 owner: hunter
-generated: 2026-10-11
-method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) - order and cap from bin/career/queue_query.py; the undated section is produced by bin/career/undated.py. Neither is hand-assembled. Insight programs pass bin/career/track_gate.py (S&T-only rule, 2026-10-11) before score is read.
+generated: 2026-10-12
+method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) - order and cap from bin/career/queue_query.py; the undated section is produced by bin/career/undated.py. Insight programs pass bin/career/track_gate.py (S&T-only rule, 2026-10-11) before score is read.
 cap: 5
 ---
 
@@ -15,67 +15,37 @@ Kenneth submits every one of these himself. Nothing here has been or will be aut
 nea-undergraduate-fellowship
 bracebridge-capital-sophomore-winternship-2027
 pgim-credit-sophomore-externship-2027
+citi-early-identification
 td-securities-first-look-invest-in-success
-morgan-stanley-early-insights
 ```
 
 ---
 
-# THE COUNTDOWN - RE-VERIFIED FIRST-PARTY 2026-10-11 (hunter daily, afternoon)
+# THE COUNTDOWN — RE-VERIFIED FIRST-PARTY 2026-10-12 (hunter daily)
 
-Every date below was re-read from the employer's own surface today: Greenhouse boards API, Workday CXS JSON, neafellowship.com, MS tal.net. All five are **live**. Days are counted from 10-11.
+All five were re-read from the employer's own surface today. Days are counted from 10-12. **Do Bracebridge first: it closes at noon.**
 
-| # | Role | Stated close (first-party, read 10-11) | Last safe evening | Days left |
+| # | Role | Stated close, first-party | Last safe evening | Days |
 |---|---|---|---|---|
-| 1 | Bracebridge Sophomore Winternship | "DEADLINE TO APPLY: October 16, 2026 at 12PM EST" (Greenhouse API) | **10-15** (noon close) | **5** to the close, **4** to the last safe evening. Do it first |
-| 2 | NEA Undergraduate Fellowship | "open until Friday, October 16 at 11:59pm PT" (neafellowship.com) | 10-16 | **5** |
-| 3 | PGIM Public & Private Credit Sophomore Externship | Workday endDate 10-21, canApply true | 10-20 | **10** to endDate, **9** to the last safe evening. **Two stale resume bullets were cut today** (Stillman Exchange column, "sector views" line); the packet below now matches the attached page |
-| 4 | TD Securities 2027 Invest in Success (Markets track) | **Now stated in the posting body:** "Application deadline: Wednesday, October 28, 2026 11:59 PM ET" (endDate 10-28). Resume **plus essay**, attached as a second document | 10-27 | **17** |
-| 5 | Morgan Stanley 2026 Early Insights (Sales & Trading track) | **none stated** (page live 10-11, "graduating between December 2028 and June 2029"); 10-30 is an aggregator estimate | **10-16** (MS closed its UK edition early) | **19** to the estimate |
+| 1 | NEA Undergraduate Fellowship | 10-16 11:59pm PT | 10-16 | **4** |
+| 2 | Bracebridge Sophomore Winternship | 10-16 **12PM EST** | **10-15** | **3** |
+| 3 | PGIM Public & Private Credit Sophomore Externship | Workday endDate 10-21 | 10-20 | **8** |
+| 4 | **Citi Early ID – Markets (Sales & Trading), NYC** | 10-23 11:59 PM ET | 10-23 | **11** |
+| 5 | TD Securities 2027 Invest in Success (Markets) | 10-28 11:59 PM ET (endDate 10-28) | 10-27 | **15** |
 
-**New packets today, undated, outside the cap:** DV Trading F&O Trading Analyst Intern (78) and Group One Trading Analyst Intern (72, Chicago, decide relocation first). Both are in `drafts/`.
-
-Workday `endDate` is the day the requisition disappears, not the last evening (les-00017).
-
----
-
-# WHAT CHANGED TODAY: INSIGHT PROGRAMS ARE S&T-ONLY
-
-Kenneth, 2026-10-11: *"I only want S&T related tracks for insight programs no IB unless the S&T track is
-through that."* It is enforced in code (`bin/career/track_gate.py`), not by score: a blocked program cannot reach
-this file, the undated block or `drafts/`, whatever it scores.
-
-- **Off the queue:** William Blair Fast Track to IB (10-18) and Houlihan Lokey IB Insight Day (10-19). Both
-  IB-only, both `killed`. Moelis Leadership Development Program (10-22, above the cap) is out too: Moelis is
-  advisory-only. Packets stay in the role files as history; their review drafts retire.
-- **On the queue, scoped:** TD and Morgan Stanley are bank-wide programs. Apply through the Markets / S&T track
-  only. Both packets were edited today so no answer names IB as a choice.
-- **Buy-side, OUTCRY's call, yours to overrule:** PGIM Credit **kept** (fixed-income desk at an asset manager,
-  the "S&T in asset management" half of the compass). PGIM Real Estate and Point72 Academy Coffee Chats
-  **dropped** (real-estate investing; fundamental equity research). Neither has a close date, so an overrule
-  costs nothing. To overrule: set `track_call: keep`, `track_call_by: kenneth`, `status: open` in the role file.
-
----
+**Review folder:** 28+ packets pending, 0 approved, 0 submitted. The queue is the only part of the board that matters this week.
 
 # NEXT IN, ABOVE THE CAP
 
-- Evercore ISI Equities S&T 2028 (90, drafted): 11-15.
-- Evercore 2028 Strategic Advisory M&A Summer Analyst (88, drafted): 11-15. **This is an IB summer analyst seat,
-  not an insight program**, so today's rule does not reach it as worded. Kenneth decides whether it stays.
-- Kleiner Perkins Fellows (72, drafted): 2027-01-31.
-- **Citi Early Identification, Markets track** (79, `unverified`, est. 10-23): the Markets req has never posted.
-  One browser look at jobs.citi.com settles it.
-
----
-
-# STILL OPEN FROM 10-10
-
-- **Blackstone Future Leaders** closed 10-09 with `applied:` empty and no Gmail confirmation. **If you submitted it,
-  set `applied: 2026-10-09` in the role file.**
+- **Morgan Stanley 2026 Early Insights (S&T, 87).** No deadline is stated first-party (page live 10-12); 10-30 is a labelled estimate. Sessions are 11-02 and 11-05, and MS closed its UK edition early. Displaced by Citi today. **It takes the first slot that clears on 10-16. Submitting it the same evening as NEA costs ~10 min.**
+- Evercore ISI Equities S&T (90) and Evercore SA (88), 11-15: tal.net bot check blocked re-verification today. Dates unconfirmed since 10-09.
+- Fox Ad Sales (73, 2027-01-10): sourced today, packet owed. Kleiner Perkins Fellows (72, 2027-01-31): re-verified on Ashby.
 
 ---
 
 # 1. New Enterprise Associates (NEA) - NEA Undergraduate Fellowship
+
+**Close:** "Applications are open until Friday, October 16 at 11:59pm PT" (neafellowship.com, read 10-12). **4 days.** Score 82 · CV `AI FOUNDER`.
 
 **Employer:** New Enterprise Associates (NEA) · **Role:** NEA Undergraduate Fellowship (2027 cohort, spring semester) ·
 **Closes 2026-10-16, 11:59pm PT** · **Time to submit: ~20 minutes** once you have the form open -
@@ -153,6 +123,8 @@ AI tooling for lower middle-market operations and deal origination. It is the ma
 
 # 2. Bracebridge Capital, LLC - 2027 Sophomore Winternship
 
+**Close:** "DEADLINE TO APPLY: October 16, 2026 at 12PM EST" (Greenhouse API, read 10-12). **Noon close: last safe evening 10-15, 3 days.** Score 80 · CV `S&T`.
+
 **Bracebridge Capital - 2027 Sophomore Winternship · closes 2026-10-16 at 12:00 PM EST · ~30 minutes: two PDFs to save, one short answer to put in your own words.**
 
 **Apply here:** https://job-boards.greenhouse.io/bracebridgecapital/jobs/4729561005 (Greenhouse, no account).
@@ -207,6 +179,8 @@ coverage is 50%. Every miss is a firm or format noun (bracebridge, boston, nbsp,
 
 # 3. PGIM (the asset management business of Prudential Financial, Inc.) - PGIM: 2027 Public and Private Credit, Sophomore Externship Program
 
+**Close:** Workday endDate 2026-10-21, canApply true (read 10-12). **Last safe evening 10-20, 8 days.** Score 87 · CV `BUYSIDE-SELLSIDE`.
+
 ### Header
 **PGIM · 2027 Public and Private Credit, Sophomore Externship · WORKDAY POSTING ENDS 2026-10-21 (last safe evening 2026-10-20) · externship
 January 5-7, 2027 · Newark, NJ.**
@@ -251,10 +225,6 @@ is what a credit externship screens for.**
   quality, earnings durability and acquisition fit**; advanced 100+ to the pre-LOI stage.
 - **Authored the thesis behind a 200-share allocation to Merck & Co.**, producing healthcare-sector
   equity research and pitching it to the Hall Street Fund's investment committee.
-- **Develop sector views from company filings, sell-side estimates and macro data, and defend them
-  against committee challenge.**
-- **Publish equity and macro research on market-moving events — rate decisions, earnings and
-  policy — on a weekly deadline** for the Stillman Exchange.
 - **Co-Vice President, Hall Street Fund (student-managed investment fund)** — oversee the pitch
   process, set the agenda for general meetings, and interview incoming analysts alongside the
   Presidents.
@@ -347,7 +317,50 @@ the reason he is applying rather than as experience he already has.
 
 ---
 
-# 4. TD Securities - 2027 Invest in Success Program (New York)
+# 4. Citi (Citigroup) - Early ID Program – Markets (Sales & Trading), Fall 2026 – New York City
+
+**Close:** "Applications close on October 23rd at 11:59 PM ET" (Workday req 261000166, read 10-12). **11 days. NEW TODAY.** Score 88 · CV `S&T`.
+
+**Close:** "Applications close on October 23rd at 11:59 PM ET" (Workday req 261000166, read first-party 2026-10-12; this req carries no Workday endDate). **11 days. Time to submit: ~20 minutes**, most of it Workday account setup. The four answers below are paste-ready.
+
+**Where to apply:** https://citi.wd5.myworkdayjobs.com/Citi_Early_Careers_Events_Site/job/New-York-New-York-United-States/Early-ID-Program---Markets--Sales---Trading---Fall-2026---New-York-City_261000166
+
+**Programme, verbatim:** "This exclusive three-week virtual experience provides undergraduate sophomores..." Event dates 30/11/2026 to 18/12/2026. "Students may submit applications to a maximum of two (2) Early ID opportunities ... Only the first two completed applications submitted by a candidate will be considered."
+
+**Use one slot, not two.** The other seven live Early ID reqs are all Banking track (IB New York, IB Chicago, IB SF Healthcare, Corporate Banking New York / Energy Houston / Technology SF, Commercial Banking NYC). Under the 2026-10-11 S&T-only rule none of them qualifies. Submit Markets only.
+
+**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` (`C:/Users/lionelke/Downloads/resume-2026-08/`). ATS 2026-10-12: hard checks PASS (text layer 5,692 chars; name, email, phone, LinkedIn all parse).
+
+**Resume lines to lead with (all on the attached page):**
+- **FOMC Reaction-Function Engine** — ordered-logit model of the Fed's reaction function, 36 years of decisions, walk-forward across 233 meetings: 84.6% directional accuracy vs a 68.7% always-hold baseline; benchmarked against the fed funds futures strip and the loss published.
+- **Trading Floor** — two-sided limit order book simulator (market-making seat + execution seat on one price-time-priority book), calibrated against 1.2 million messages of real NASDAQ order-book data; passes 59 of 60 stylized-fact checks across six names.
+- **Hall Street Fund, Co-Vice President** — healthcare-sector research; thesis behind the fund's 200-share Merck allocation; sector views defended against committee challenge.
+- **Acquisition Network, Investment Banking Intern — Deal Sourcing** — 300+ lower middle-market targets screened; 100+ advanced to pre-LOI.
+- **Auctus Systems & Ops, Founder** — AI implementation consultancy; 8 working systems shipped on Node and Postgres. The posting lists "Knowledge of artificial intelligence concepts and applications" as a required skill.
+
+**Short-answer bank.** Workday does not show the questions before sign-in; these are the four an Early ID application usually asks. Paste the matching one and trim if a field caps length.
+
+**Why are you interested in the Early ID Program and the Markets track?**
+> I spent this fall building markets tools to find out whether I understand markets or can only describe them. I fitted an ordered-logit model of the Fed's reaction function on 36 years of decisions, and the result that taught me most was the one where I lost: the fed funds futures strip prices moves 18.5 points better than my model at equal false-alarm cost. Then I built a limit order book simulator where a market-making seat and an execution seat trade one shared book, and checked it against real NASDAQ data instead of its own assumptions. Both projects pointed at the same gap: the people pricing risk every day know something a model doesn't. I want three weeks of mentorship from them, and to go into Summer 2028 recruiting knowing which desk I'm aiming at.
+
+**Why Citi?**
+> Rates and AI. Citi's analyst rotations include Rates and Markets Treasury, and the Fed is the macro question I've put the most work into. Citi also lists knowledge of AI concepts and applications as a required Markets skill. I run an AI implementation consultancy that has shipped eight working systems, so the part of my background most programs treat as a side note is one Citi asks for. I've completed Citi's Markets & Securities Services program and its Markets Quantitative Analysis virtual program; Early ID is how I test what they described against the people who do the work.
+
+**Tell us about a time you solved a problem creatively.**
+> The order book simulator I built passed its own tests and was still wrong, twice. Its market-impact rule was superadditive under order splitting: 100 child orders cost ten times one block, which inverts the square-root law and taught the execution seat to do exactly the wrong thing. After finding it, I rescored the seat against Almgren-Chriss implementation-shortfall benchmarks. Separately, the model had only ever been checked against its own assumptions, so I calibrated it against 1.2 million messages of real NASDAQ order-book data across three names. The tape falsified five parameters and one missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.
+
+**Describe a time you worked on a team, or with clients.**
+> At the Hall Street Fund, our student-managed fund, I'm Co-Vice President. I set the agenda for general meetings, interview incoming analysts alongside the Presidents, and run the fund's speaker events, office visits and networking nights. I also wrote the thesis behind our 200-share Merck allocation and defended it against the investment committee. Outside the fund I sell: Auctus, my AI consultancy, runs on a 970+ target outbound pipeline I built in-house, and every client starts as an operator who didn't owe me the call. I run both alongside a full course load.
+
+**Referral path:** `areas/network/contacts/dirk-willer.md` (Dirk Willer, MD, Global Head of Macro Strategy and Asset Allocation, Citi). Cold, never touched. Extro is 20+ drafts deep and unsent, so no new ask is generated here. If one warm touch goes out this month, it should be this one, because his desk is the Fed question. Extro drafts it, not hunter.
+
+**What's missing, you supply:** (1) a Citi Workday account (hunter never creates accounts); (2) any GPA or transcript entry the form asks for (3.9 cumulative; the posting prefers 3.3+); (3) EEO answers; (4) confirm you have not already used an Early ID slot this cycle.
+
+---
+
+# 5. TD Securities - 2027 Invest in Success Program (New York)
+
+**Close:** "Application deadline: Wednesday, October 28, 2026 11:59 PM ET." endDate also 10-28. **Last safe evening 10-27, 15 days.** Score 88 · CV `S&T`.
 
 ### TD Securities — 2027 Invest in Success Program (New York) · closes 2026-10-28 11:59 PM ET · ~15 min
 
@@ -407,65 +420,11 @@ What I have never had is a conversation with people who do this for a living abo
 
 ---
 
-# 5. Morgan Stanley - Morgan Stanley 2026 Early Insights Program
-
-### Header
-**Morgan Stanley · Morgan Stanley 2026 Early Insights Program (US, virtual) · program dates November 2nd and November 5th, 5:30pm ET.**
-**Close date: none stated on the first-party page.** 2026-10-30 is an aggregator estimate (ProspectRock). Morgan Stanley closed
-its UK 2026 edition early "due to exceptionally high demand." **Register by 2026-10-16** and that risk is gone.
-**Time to submit: ~12 min.** Create the tal.net account, upload the S&T PDF, and paste from below whatever the form asks.
-
-> **Confirm before you type anything.** The opp title must read **"Morgan Stanley 2026 Early Insights Program"**, opp **22166**,
-> eligibility *"second-year undergraduate students graduating between December 2028 and June 2029"*. If it reads "Early Insights
-> **Series**" (opp 20971), you are on the UK page, which is closed. Leave it and use the link below.
-
-### Where to apply
-https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/pl/2/opp/22166-Morgan-Stanley-2026-Early-Insights-Program/en-GB
-
-### CV variant + ATS result
-`C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`. ATS 2026-10-10: **hard checks pass** (text layer,
-contact block first, name first, sections intact). The keyword report is meaningless here because the tal.net page text is mostly page chrome.
-
-> **Hunter has not read the registration form.** Hunter does not open application portals. The answers below cover what Early
-> Insights forms usually ask. Paste the ones the form actually asks and skip the rest.
-
-### Tailored resume bullets: for any free-text "experience" box (all four are on the attached page)
-- Built an ordered-logit model of Federal Reserve policy decisions, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Benchmarked it against the fed funds futures strip and published the loss.
-- Built a two-sided limit order book simulator in TypeScript, calibrated against 1.2 million messages of NASDAQ order-book data. The real tape falsified 5 parameters, and the corrected model passes 59 of 60 stylized-fact checks across six names.
-- Investment Banking Intern (Deal Sourcing), Acquisition Network: screened 300+ lower middle-market targets and advanced 100+ to the pre-LOI stage.
-- Co-Vice President, Hall Street Fund (student-managed investment fund): oversee the pitch process and interview incoming analysts. Authored the healthcare thesis behind the fund's 200-share Merck & Co. allocation.
-
-### Statement: "Why are you interested in this program?"
-I want to see how a trading desk prices what I have only been able to model from outside it. This fall I built an ordered-logit model of FOMC decisions and scored it walk-forward across 233 meetings. It reached 84.6% directional accuracy, against 68.7% for always predicting a hold. Against the fed funds futures strip it lost, by 18.5 points at equal false-alarm cost, and I published the loss. I also built a limit order book simulator calibrated to 1.2 million NASDAQ order-book messages, and the real data falsified five of my parameters. That is why I am applying for Sales & Trading. My deal-sourcing internship at Acquisition Network taught me how slowly a deal moves, and that I want the faster feedback of markets. I am a Mathematical Finance sophomore at Seton Hall and Co-Vice President of the Hall Street Fund.
-
-### Short-answer bank
-**Which business area interests you most?** Sales & Trading. Both of my independent projects are markets questions: Fed decisions and order-book behavior. *(If the form forces a second choice, pick the nearest markets-side option it offers. Investment Banking and Global Capital Markets are off the table under the 2026-10-11 S&T-only rule.)*
-
-**Describe a market topic you have been following (≤100 words).** What a rules-based model of the Fed can and cannot see. I fitted one to 36 years of FOMC decisions. Scored walk-forward, it gets 84.6% of directional calls right, against 68.7% for always predicting a hold. The fed funds futures strip still beats it by 18.5 points at equal false-alarm cost. I don't yet know what the market is pricing that the model misses. That is the first thing I would ask a rates trader.
-
-**How did you hear about the program?** Answer this one yourself, honestly. Hunter cannot know it.
-
-**Expected graduation:** May 2029. **Major:** BS Mathematical Finance, Stillman School of Business. **GPA:** 3.9 / 4.0.
-
-**Anything else you'd like us to know? (only if asked)** I founded Auctus Systems & Ops, an AI implementation consultancy, and have shipped eight working systems for it, including deal origination and distress scoring.
-
-**Prep, not paste:** the agenda includes a case study. One 20-minute `belfort` drill before 11-02 covers it.
-
-### Referral path
-None usable. `areas/network/contacts/cheryl-glory.md` (Morgan Stanley & Co. LLC, Seton Hall '91) is **claimed by pirate** for a Hall Street Fund speaker ask, and she is not a recruiter. Do not route a registration through her. Extro is not asked to draft anything.
-
-### What's missing: Kenneth must supply
-- **Human-only:** create the tal.net account, confirm the opp title and number (above), answer "how did you hear", the EEO and work-authorization fields, and click submit.
-- **Read on the form, not here:** the actual question set. Anything not covered above is new. Note it in one line in this file so the next pass can answer it.
-- **Possibly requested:** an unofficial transcript or a current GPA. The 2025 edition asked for the GPA.
-
----
-
 <!-- UNDATED-SURFACE:START -->
 
-# THE UNDATED QUALIFIERS — 21 roles the deadline sort CANNOT see
+# THE UNDATED QUALIFIERS — 22 roles the deadline sort CANNOT see
 
-*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-10-11.*
+*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-10-12.*
 
 **These are NOT queue items and they do not count against the cap of five.** Every row is
 `status: open`, scores **≥70**, and publishes **no close date**, so `queue_query.py` — which
@@ -483,40 +442,41 @@ dangerous row**, and the sort says so.
 
 | # | Score | Stale | Employer — role | Lane | Closes | Packet | Resume |
 |---|---|---|---|---|---|---|---|
-| 1 | **91** | 10d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 2 | **89** | 2d | Graham Capital Management, L.P. — 2027 Graham Capital Summer Internship – CT … | `s-and-t` | (empty) | ✅ ready | S&T |
-| 3 | **87** | 2d | Loop Capital Markets LLC — Taxable Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
-| 4 | **84** | 0d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | **none** | BUYSIDE-SELLSIDE |
-| 5 | **83** | 0d | Five Rings LLC — LINK 2027: Software Development Intensive Program | `s-and-t` | (empty) | ✅ ready | S&T |
-| 6 | **83** | 0d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
-| 7 | **82** | 12d | T. Rowe Price — Equity Research Internship Opportunity - Summer 2027 | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
-| 8 | **82** | 12d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
-| 9 | **82** | 10d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 10 | **82** | 0d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | **none** | BUYSIDE-SELLSIDE |
-| 11 | **81** | **19d ⚠** | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
-| 12 | **80** | **19d ⚠** | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
-| 13 | **78** | **19d ⚠** | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
-| 14 | **78** | 0d | DV Trading, LLC (DV Securities) — Futures & Options Trading Analyst Intern - … | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
-| 15 | **75** | **19d ⚠** | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
-| 16 | **74** | **19d ⚠** | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
-| 17 | **74** | 10d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
-| 18 | **72** | **19d ⚠** | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 19 | **72** | 0d | Group One Trading, LP — Trading Analyst Intern | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
-| 20 | **71** | 6d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
-| 21 | **70** | **19d ⚠** | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 1 | **91** | 11d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 2 | **89** | 3d | Graham Capital Management, L.P. — 2027 Graham Capital Summer Internship – CT … | `s-and-t` | (empty) | ✅ ready | S&T |
+| 3 | **87** | 3d | Loop Capital Markets LLC — Taxable Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
+| 4 | **84** | 0d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 5 | **83** | 1d | Five Rings LLC — LINK 2027: Software Development Intensive Program | `s-and-t` | (empty) | ✅ ready | S&T |
+| 6 | **83** | 1d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
+| 7 | **82** | 13d | T. Rowe Price — Equity Research Internship Opportunity - Summer 2027 | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
+| 8 | **82** | 13d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | **none** | BUYSIDE-SELLSIDE |
+| 9 | **82** | 11d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 10 | **82** | 0d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 11 | **81** | **20d ⚠** | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
+| 12 | **81** | 0d | SpaceXAI (xAI) — Summer 2027 Business Operations Internship/Co-op | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 13 | **80** | **20d ⚠** | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
+| 14 | **78** | **20d ⚠** | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
+| 15 | **78** | 1d | DV Trading, LLC (DV Securities) — Futures & Options Trading Analyst Intern - … | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
+| 16 | **75** | **20d ⚠** | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
+| 17 | **74** | **20d ⚠** | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
+| 18 | **74** | 11d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
+| 19 | **72** | **20d ⚠** | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 20 | **72** | 1d | Group One Trading, LP — Trading Analyst Intern | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
+| 21 | **71** | 7d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
+| 22 | **70** | **20d ⚠** | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
 
 **7 row(s) have not been re-verified in 14+ days.** That is the Houlihan Lokey shape —
 a good role, a finished packet, and nobody checking whether the page still exists:
 
-- **Mercatus Center at George Mason University** (81, 19d stale) — `areas/career/roles/emergent-ventures.md`
-- **HOF Capital** (80, 19d stale) — `areas/career/roles/hof-capital-vc-investment-intern.md`
-- **Simular** (78, 19d stale) — `areas/career/roles/simular-gtm-intern-growth-ops.md`
-- **Contrary (Contrary Capital)** (75, 19d stale) — `areas/career/roles/contrary-venture-partner.md`
-- **Revise Robotics** (74, 19d stale) — `areas/career/roles/revise-robotics-bd-intern.md`
-- **Auctor** (72, 19d stale) — `areas/career/roles/auctor-swe-intern.md`
-- **Junior (Junior AI)** (70, 19d stale) — `areas/career/roles/junior-swe-intern-fall-2026.md`
+- **Mercatus Center at George Mason University** (81, 20d stale) — `areas/career/roles/emergent-ventures.md`
+- **HOF Capital** (80, 20d stale) — `areas/career/roles/hof-capital-vc-investment-intern.md`
+- **Simular** (78, 20d stale) — `areas/career/roles/simular-gtm-intern-growth-ops.md`
+- **Contrary (Contrary Capital)** (75, 20d stale) — `areas/career/roles/contrary-venture-partner.md`
+- **Revise Robotics** (74, 20d stale) — `areas/career/roles/revise-robotics-bd-intern.md`
+- **Auctor** (72, 20d stale) — `areas/career/roles/auctor-swe-intern.md`
+- **Junior (Junior AI)** (70, 20d stale) — `areas/career/roles/junior-swe-intern-fall-2026.md`
 
-**4 row(s) score ≥70 and carry NO packet:** `garda-rates-trading-analyst-intern-s2027`, `t-rowe-price-equity-research-intern`, `verition-investment-internship-2027`, `garda-credit-trading-analyst-intern-s2027`. A `## Packet` heading is not a packet —
+**2 row(s) score ≥70 and carry NO packet:** `t-rowe-price-equity-research-intern`, `verition-investment-internship-2027`. A `## Packet` heading is not a packet —
 the `packet:` field is what this reads.
 
 **How to use this block.** Work the five dated items first — they expire. When a slot clears,

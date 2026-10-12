@@ -1,36 +1,42 @@
 ---
 employer: Citi (Citigroup)
-role: Early Identification
+role: "Early ID Program – Markets (Sales & Trading), Fall 2026 – New York City"
 lane: s-and-t
-status: unverified
-term: "Fall 2026 - three-week virtual programme, Banking or Markets track"
-class_years: "\"US sophomores enrolled in a four-year bachelor's degree\" — stated first-party. NO graduation window is published on this page."
+status: open
+term: "Fall 2026 – three-week virtual programme, 2026-11-30 to 2026-12-18 (Markets track)"
+class_years: "You are currently a sophomore enrolled in a four-year bachelor's degree program from an accredited institution. (verbatim, req 261000166)"
 eligible: yes
-location: US (virtual)
-opens: "2026-10-05"
+location: "New York City opportunity; programme is virtual"
+opens: "2026-10-09"
 closes: "2026-10-23"
 date_confidence: "stated"
-score: 79
-score_note: Sophomore-gated first-party in his weakest lane and virtual, but applications do not open until November — timing is what caps it, not fit.
-apply_url: "https://citi.wd5.myworkdayjobs.com/2/job/San-Francisco-California-United-States/Early-ID-Program---Investment-Banking--Fall-2026---San-Francisco-Healthcare_26999868"
+score: 88
+score_note: "Sophomore-gated, first-party, Markets track at a bulge bracket, virtual, 11 days out. Edge fit is the cap: this lane selects on general promise, and the AI-skill line in the posting is the only place his founder profile is a stated requirement."
+apply_url: "https://citi.wd5.myworkdayjobs.com/Citi_Early_Careers_Events_Site/job/New-York-New-York-United-States/Early-ID-Program---Markets--Sales---Trading---Fall-2026---New-York-City_261000166"
 source_urls:
+  - https://citi.wd5.myworkdayjobs.com/Citi_Early_Careers_Events_Site/job/New-York-New-York-United-States/Early-ID-Program---Markets--Sales---Trading---Fall-2026---New-York-City_261000166
   - https://jobs.citi.com/early-career-programs-pre-internships
 lead_urls:
   - https://jobs.citi.com/early-career-programs
 crm_link: "areas/network/contacts/dirk-willer.md"
-packet: none
+packet: drafted
 cv_variant: "S&T"
 sourced: 2026-08-17
 applied: ""
-revisit: "2026-10-12"
+revisit: ""
 program: insight
 track_class: markets-scoped
 st_track: "Markets"
+ats: "pass (2026-10-12) — S&T page, 5,692 chars, all contact fields parse"
+reviewed: "2026-10-12"
+resume_as_of: 2026-10-12
 ---
 
 # Citi — Early Identification
 
 ## Why this fits (or doesn't)
+
+**2026-10-12 update, supersedes the November timing below:** the Markets (Sales & Trading) req 261000166 has been live since 10-09 on Workday site `Citi_Early_Careers_Events_Site`. Prior passes searched site `2`, which is why they found nothing. It closes 10-23 11:59 PM ET.
 
 This is the single best net-new find for the `s-and-t` lane in weeks, and it fits the profile's
 own instruction for that lane: **the move in S&T is the early-insight programme plus the
@@ -119,11 +125,40 @@ not the ask. `david-silber.md` remains barred here for the reason above.
 
 ## Packet
 
-None — and deliberately so. `status: watch`, applications open November. A packet written today
-would be re-verified and rewritten in November against a requisition that does not yet exist.
+**Close:** "Applications close on October 23rd at 11:59 PM ET" (Workday req 261000166, read first-party 2026-10-12; this req carries no Workday endDate). **11 days. Time to submit: ~20 minutes**, most of it Workday account setup. The four answers below are paste-ready.
 
-**What to do in November instead:** read the live requisition for (a) a graduation window, (b)
-whether Markets is one of the offered lines of business, and (c) the close date. Then packet it.
+**Where to apply:** https://citi.wd5.myworkdayjobs.com/Citi_Early_Careers_Events_Site/job/New-York-New-York-United-States/Early-ID-Program---Markets--Sales---Trading---Fall-2026---New-York-City_261000166
+
+**Programme, verbatim:** "This exclusive three-week virtual experience provides undergraduate sophomores..." Event dates 30/11/2026 to 18/12/2026. "Students may submit applications to a maximum of two (2) Early ID opportunities ... Only the first two completed applications submitted by a candidate will be considered."
+
+**Use one slot, not two.** The other seven live Early ID reqs are all Banking track (IB New York, IB Chicago, IB SF Healthcare, Corporate Banking New York / Energy Houston / Technology SF, Commercial Banking NYC). Under the 2026-10-11 S&T-only rule none of them qualifies. Submit Markets only.
+
+**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` (`C:/Users/lionelke/Downloads/resume-2026-08/`). ATS 2026-10-12: hard checks PASS (text layer 5,692 chars; name, email, phone, LinkedIn all parse).
+
+**Resume lines to lead with (all on the attached page):**
+- **FOMC Reaction-Function Engine** — ordered-logit model of the Fed's reaction function, 36 years of decisions, walk-forward across 233 meetings: 84.6% directional accuracy vs a 68.7% always-hold baseline; benchmarked against the fed funds futures strip and the loss published.
+- **Trading Floor** — two-sided limit order book simulator (market-making seat + execution seat on one price-time-priority book), calibrated against 1.2 million messages of real NASDAQ order-book data; passes 59 of 60 stylized-fact checks across six names.
+- **Hall Street Fund, Co-Vice President** — healthcare-sector research; thesis behind the fund's 200-share Merck allocation; sector views defended against committee challenge.
+- **Acquisition Network, Investment Banking Intern — Deal Sourcing** — 300+ lower middle-market targets screened; 100+ advanced to pre-LOI.
+- **Auctus Systems & Ops, Founder** — AI implementation consultancy; 8 working systems shipped on Node and Postgres. The posting lists "Knowledge of artificial intelligence concepts and applications" as a required skill.
+
+**Short-answer bank.** Workday does not show the questions before sign-in; these are the four an Early ID application usually asks. Paste the matching one and trim if a field caps length.
+
+**Why are you interested in the Early ID Program and the Markets track?**
+> I spent this fall building markets tools to find out whether I understand markets or can only describe them. I fitted an ordered-logit model of the Fed's reaction function on 36 years of decisions, and the result that taught me most was the one where I lost: the fed funds futures strip prices moves 18.5 points better than my model at equal false-alarm cost. Then I built a limit order book simulator where a market-making seat and an execution seat trade one shared book, and checked it against real NASDAQ data instead of its own assumptions. Both projects pointed at the same gap: the people pricing risk every day know something a model doesn't. I want three weeks of mentorship from them, and to go into Summer 2028 recruiting knowing which desk I'm aiming at.
+
+**Why Citi?**
+> Rates and AI. Citi's analyst rotations include Rates and Markets Treasury, and the Fed is the macro question I've put the most work into. Citi also lists knowledge of AI concepts and applications as a required Markets skill. I run an AI implementation consultancy that has shipped eight working systems, so the part of my background most programs treat as a side note is one Citi asks for. I've completed Citi's Markets & Securities Services program and its Markets Quantitative Analysis virtual program; Early ID is how I test what they described against the people who do the work.
+
+**Tell us about a time you solved a problem creatively.**
+> The order book simulator I built passed its own tests and was still wrong, twice. Its market-impact rule was superadditive under order splitting: 100 child orders cost ten times one block, which inverts the square-root law and taught the execution seat to do exactly the wrong thing. After finding it, I rescored the seat against Almgren-Chriss implementation-shortfall benchmarks. Separately, the model had only ever been checked against its own assumptions, so I calibrated it against 1.2 million messages of real NASDAQ order-book data across three names. The tape falsified five parameters and one missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.
+
+**Describe a time you worked on a team, or with clients.**
+> At the Hall Street Fund, our student-managed fund, I'm Co-Vice President. I set the agenda for general meetings, interview incoming analysts alongside the Presidents, and run the fund's speaker events, office visits and networking nights. I also wrote the thesis behind our 200-share Merck allocation and defended it against the investment committee. Outside the fund I sell: Auctus, my AI consultancy, runs on a 970+ target outbound pipeline I built in-house, and every client starts as an operator who didn't owe me the call. I run both alongside a full course load.
+
+**Referral path:** `areas/network/contacts/dirk-willer.md` (Dirk Willer, MD, Global Head of Macro Strategy and Asset Allocation, Citi). Cold, never touched. Extro is 20+ drafts deep and unsent, so no new ask is generated here. If one warm touch goes out this month, it should be this one, because his desk is the Fed question. Extro drafts it, not hunter.
+
+**What's missing, you supply:** (1) a Citi Workday account (hunter never creates accounts); (2) any GPA or transcript entry the form asks for (3.9 cumulative; the posting prefers 3.3+); (3) EEO answers; (4) confirm you have not already used an Early ID slot this cycle.
 
 ## Log
 - 2026-10-10 — DEMOTED open -> unverified. The only known Early ID req (IB SF Healthcare, _26999868) now returns 403 on Workday CXS (same signature as Blackstone after its close). Searches of site `2` for "Early ID" and "Early Identification" return no Early ID program in the top 20. The Markets req was never posted. Not queue-eligible on this evidence. Kenneth: one look at jobs.citi.com/early-career-programs in a browser settles it.
@@ -160,3 +195,4 @@ whether Markets is one of the offered lines of business, and (c) the close date.
 - 2026-10-08 - Citi Workday (site 2, CXS search "Early ID Program") re-read first-party: NEW req posted today, "Early ID Program – Corporate Banking, Fall 2026 – New York" (26999882-1), body states "Applications close on October 23rd at 11:59 PM ET" and "students may apply to opportunities within either the Banking track or the Markets track". Markets-track req STILL not posted. Packet stays blocked: the Markets req is the one on the compass line; Corporate Banking NY is the fallback if Markets has not posted by ~10-16. Close date 10-23 now stated first-party on two reqs.
 - 2026-10-09 — Citi Workday (site 2) CXS search re-run with five queries ('Early ID', '"Early ID Program"', 'Early ID Program Markets', 'Early ID Program Corporate Banking', 'Early ID Markets Fall 2026'): no Early ID req surfaces, including yesterday's Corporate Banking NY 26999882-1 (a constructed CXS path 404'd, so that URL is UNCONFIRMED, not dead). SF Healthcare 26999868 returns 403. Markets-track req still absent. Close 10-23 stands on the 10-08 first-party read: 14 days. Packet stays blocked; ~10-16 decision point unchanged. revisit 2026-10-12.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (Banking + Markets program; the Markets req is not yet posted). Kept at unverified. Apply ONLY through: Markets.
+- 2026-10-12 — hunter daily: Markets (S&T) req 261000166 found live on Workday site Citi_Early_Careers_Events_Site (posted 10-09; prior passes searched site 2). unverified -> open, 79 -> 88, closes 10-23 stated. Packet built; ATS pass. reviewer: blocked Q3 on a causal claim (the NASDAQ calibration did not fix the impact rule; two separate findings), flagged the Why-Citi opener as posting-derived, a thin team answer, and 1.2M duplicated across Q1/Q3. All revised once.

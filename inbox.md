@@ -301,3 +301,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-12 12:00] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-10-12 12:03] clipping ingested (auto): **IBBench-Light: A Paired Evaluation of Task-Conditioned Responses to External Directives**
 - [2026-10-12 12:12] clipping ingested (auto): **JEV-as-a-Judge: Accept When Confident, Escalate When Unsure**
+- [2026-10-12 12:28] clipping ingested (auto): **SWE-Bench Pro Verified: A Reliable Benchmark for Software Engineering Agents**
