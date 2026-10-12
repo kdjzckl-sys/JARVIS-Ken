@@ -29,7 +29,7 @@ The raw clip was a content-empty auto-feed stub (title + "Comments"); Ars Techni
 
 ## The so-what (two live Kenneth threads)
 
-1. **Cognitive offloading is measurable, and it's large.** The ~50% gap between AI-assisted and unassisted performance is the cleanest number yet on how much apparent competence is borrowed from the model. See [[cognitive-offloading]]. This is the empirical spine under Kenneth's own standing rule that **JARVIS does not do coursework** (CLAUDE.md §9) — the point of the rule is to not become one of the dropped 27.
+1. **Cognitive offloading is measurable, and it's large.** The ~50% gap between AI-assisted and unassisted performance is the cleanest number yet on how much apparent competence is borrowed from the model. See [[cognitive-offloading]].
 
 2. **It sharpens the [[alt-ego]] thesis.** Alt. Ego's whole pitch — "reveals who you really are, then builds your life around it" — is the *anti*-offloading product: build the person, don't rent the output. The Serrano result is a real-world proof point that outsourced cognition doesn't transfer when the crutch is removed, which is exactly the wedge Alt. Ego sells against the "AI does it for you" lane. Usable as a positioning data point, not a load-bearing product claim.
 

@@ -58,7 +58,7 @@ The one-line version: **there is no human nature given in advance, so you are no
 ## Kierkegaard — the individual against the crowd
 
 - Christian, anti-Hegelian, Danish. Writes against the idea that truth is a system you can sign up to. **"Subjectivity is truth"**: what matters is how you *exist* in relation to a truth, not whether you can recite it.
-- **"The crowd is untruth."** In a crowd nobody is responsible: the crowd "either renders the single individual wholly unrepentant and irresponsible, or weakens his responsibility by making it a fraction." This is Ch. IX's diffusion of responsibility, written in the 1840s.
+- **"The crowd is untruth."** In a crowd nobody is responsible: the crowd either makes the individual unrepentant and irresponsible, or weakens his responsibility by reducing it to "a fraction." This is Ch. IX's diffusion of responsibility, written in the 1840s.
 - **The Present Age (1846)** is the prophetic one for the case study. Kierkegaard attacks "the public," a phantom made by the press: everyone has an opinion on everything, nobody commits to anything, passion is replaced by chatter and envy, and everything is **leveled** to the same flat sameness. Read it next to a social feed.
 - **Anxiety is "the dizziness of freedom."** You look down into your own possibilities and get vertigo. Anxiety isn't a malfunction; it's the feeling of being free.
 - **Three stages (spheres) of existence:** **aesthetic** (live for pleasure and novelty; ends in boredom and despair), **ethical** (commit, take on duties, choose yourself), **religious** (the "leap of faith," the individual alone before God; Abraham in *Fear and Trembling*).
@@ -313,7 +313,7 @@ The variable-ratio schedule is the one that keeps behavior going longest after r
 
 - **Sean Parker** (Facebook's first president), 2017: the founding question was "how do we consume as much of your time and conscious attention as possible?" The like button is "a social-validation feedback loop … exactly the kind of thing that a hacker like myself would come up with, because you're **exploiting a vulnerability in human psychology**."
 - **Chamath Palihapitiya** (former Facebook VP of user growth), 2017: "The short-term, dopamine-driven feedback loops that we have created are destroying how society works."
-- **Tristan Harris** (former Google design ethicist; co-founded the Center for Humane Technology): the phone is "a slot machine in your pocket."
+- **Tristan Harris** (former Google design ethicist; co-founded the Center for Humane Technology) built his case on the same comparison: the phone works like a **slot machine**, linking each pull with a variable reward ("How Technology Hijacks People's Minds," 2016).
 - **Frances Haugen**'s leaked Facebook documents (2021): Instagram's own internal research slide read, "We make body image issues worse for one in three teen girls."
 - **2023:** the U.S. Surgeon General issued an advisory on social media and youth mental health, and **dozens of state attorneys general sued Meta**, alleging it knowingly designed addictive features that harm young users.
 
