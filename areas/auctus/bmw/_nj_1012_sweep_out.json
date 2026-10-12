@@ -4,8 +4,8 @@
 "started": "2026-10-12 10:52:01",
 "total": 510,
 "todo_this_run": 510,
-"done_this_run": 151,
-"updated": "2026-10-12 11:06:47"
+"done_this_run": 161,
+"updated": "2026-10-12 11:07:56"
 },
 "Township of Aberdeen": {
 "code": "AB4052",
@@ -1892,5 +1892,116 @@
 "latest_adopted": "2026-08-26",
 "hits": [],
 "recent_all": []
+},
+"Township of Freehold": {
+"code": "FR2121",
+"status": 200,
+"attempts": 2,
+"n_rows": 6,
+"n_law_links": 6,
+"latest_adopted": "2026-07-14",
+"hits": [],
+"recent_all": []
+},
+"Township of Frelinghuysen": {
+"code": "FR4078",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Frenchtown": {
+"code": "FR0843",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Galloway": {
+"code": "GA0362",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"City of Garfield": {
+"code": "GA0711",
+"status": 200,
+"attempts": 1,
+"n_rows": 28,
+"n_law_links": 28,
+"latest_adopted": "2026-09-08",
+"hits": [],
+"recent_all": []
+},
+"Borough of Garwood": {
+"code": "GA1932",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Gibbsboro": {
+"code": "GI0721",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Glassboro": {
+"code": "GL0316",
+"status": 200,
+"attempts": 1,
+"n_rows": 8,
+"n_law_links": 8,
+"latest_adopted": "2026-09-08",
+"hits": [],
+"recent_all": []
+},
+"Borough of Glen Gardner": {
+"code": "GL1524",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-08-19",
+"hits": [],
+"recent_all": []
+},
+"Borough of Glen Rock": {
+"code": "GL0868",
+"status": 200,
+"attempts": 1,
+"n_rows": 29,
+"n_law_links": 29,
+"latest_adopted": "2026-09-23",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 1970",
+"adopted": "2026-09-23",
+"subject": "Zoning Amendment"
+},
+{
+"ord": "Ord. No. 1971",
+"adopted": "2026-09-23",
+"subject": "Police Department Amendment"
+}
+]
 }
 }
