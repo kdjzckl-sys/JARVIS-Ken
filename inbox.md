@@ -308,3 +308,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-11 23:15] pirate FAILED — API max_turns: max_turns
 - [2026-10-12] **MODEL PIN DEAD.** DEAD SEATS: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
 [2026-10-12 10:48] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-11-markets-preclose.md (turns=26, cost=$1.7045)
+[2026-10-12 10:49] vision FAILED — API max_turns: max_turns
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-12)
+[2026-10-12 10:51] extro FAILED — API max_turns: max_turns

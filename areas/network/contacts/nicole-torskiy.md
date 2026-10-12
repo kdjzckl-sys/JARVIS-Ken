@@ -10,10 +10,10 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-10-11
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: 2026-10-26
 last_touch: ""
-next_touch: 2026-11-10  # REVIEW DATE, NOT A SEND DATE
-blocked_by: phil-mackintosh.md
+next_touch: 2026-10-26
+blocked_by: kenneth-door-call  # sending the 10-26 note IS the call; see Door
 priority: medium
 pirate_overlap: false
 email: ""
@@ -42,19 +42,22 @@ source_urls:
 **Hook source:** https://www.nasdaq.com/articles/new-fast-tracks-account-older-company-ipos
 **Personal hook:** Lake Forest College and Drexel. Not used: Kenneth has no tie to either.
 
-## Block
+## Door
 
-`phil-mackintosh.md` says "One door per house." His first touch has never gone out (next_touch 2026-09-08, now 33 days overdue and unsent). She is filed now so the desk has a junior name ready. **She does not get a note until Mackintosh's touch has resolved, one way or the other.** If Kenneth would rather lead with the Director than the Chief Economist (the README's junior-first rule points that way), that is his call to make in Mackintosh's file. It is not made here. Also on the desk: Michael Normyle, U.S. Economist and Senior Director, is already named in `phil-mackintosh.md` as a co-author. He was not filed separately, to keep the house to one junior name.
+`phil-mackintosh.md` says "One door per house." His 09-08 note is 34 days overdue and **cannot go as written**. It opens "Phil — cold note, no mutual. Stillman '29", a format kenneth-t1 retired on 10-01, and its email twin depends on an unverified address pattern. Sending Mackintosh first therefore means a rewrite. Torskiy's note clears the gate today. **Sending this note makes Torskiy the door.** Mackintosh parks to 2026-12-01. Michael Normyle (Senior Director, named in Mackintosh's file) is not touched.
 
-## Draft: LinkedIn connection note. BLOCKED: send only after Mackintosh resolves.
+## Draft: LinkedIn connection note. Send Mon 2026-10-26. Sending it is the door call.
 
-> Hey Nicole, you and Phil Mackintosh wrote in June about new index fast tracks for older-company IPOs. I'm a Math Finance sophomore at Seton Hall and built a public FOMC-decision model. What pulled you into economic research at an exchange instead of a bank?
+> Hey Nicole, you and Phil Mackintosh wrote in June about new index fast tracks for older-company IPOs. I study Math Finance at Seton Hall and built a public model that calls FOMC decisions. What pulled you into economic research at an exchange instead of a bank?
 
-- 254 characters, 45 words (`len()` on the literal string). Under the 300 limit.
-- Hook expiry: SOFT. "In June" reads stale past about January 2027. Re-hook on a newer byline if the block lasts that long.
-- Give: the public FOMC dashboard (live since 2026-09-30) is a real artifact an economic-research team can look at in 30 seconds.
-- Follow-up trigger: if she accepts and doesn't reply within 10 business days, one followup-t1. Then stop.
-- **Gate (file mode, `--level vp`, 2026-10-11): MASS 3 / SIGNAL 74, SEND.** Cleared, but still BLOCKED by the house rule above.
+- 261 characters, 46 words (`len()` on the literal string). Under the 300 limit.
+- **Edited 2026-10-12:** the second sentence was reworded so it no longer shares Costabile's "I'm a Math Finance sophomore at Seton Hall" stem.
+- Hook expiry: SOFT. "In June" reads stale past about January 2027.
+- Give: the public FOMC dashboard, live since 2026-09-30.
+- Find her: LinkedIn search "Nicole Torskiy Nasdaq". No profile URL is on file.
+- Follow-up trigger: if she accepts and doesn't reply in 10 business days, send one followup-t1. Then stop.
+- **Gate (file mode, `--level vp`, 2026-10-12): MASS 3 / SIGNAL 74, SEND.** Batch with Costabile, Sagal and Noei: boilerplate share 0%.
 
 ## Touchpoints
 - 2026-10-11: Sourced by extro (daily pass, down-the-desk from Mackintosh). Draft above, blocked. Nothing sent.
+- 2026-10-12: Second sentence reworded to remove overlap with Costabile. Door framed as send-to-decide. Send Mon 10-26. Nothing sent.

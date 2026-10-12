@@ -1,0 +1,268 @@
+{
+"_meta": {
+"since": "2026-09-15",
+"started": "2026-10-12 10:52:01",
+"total": 510,
+"todo_this_run": 510,
+"done_this_run": 21,
+"updated": "2026-10-12 10:53:19"
+},
+"Township of Aberdeen": {
+"code": "AB4052",
+"status": 200,
+"attempts": 1,
+"n_rows": 20,
+"n_law_links": 20,
+"latest_adopted": "2026-09-03",
+"hits": [],
+"recent_all": []
+},
+"City of Absecon": {
+"code": "AB0281",
+"status": 200,
+"attempts": 1,
+"n_rows": 215,
+"n_law_links": 215,
+"latest_adopted": "2025-11-20",
+"hits": [],
+"recent_all": []
+},
+"Township of Alexandria": {
+"code": "AL1642",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-05-28",
+"hits": [],
+"recent_all": []
+},
+"Township of Allamuchy": {
+"code": "AL0810",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Allendale": {
+"code": "AL0255",
+"status": 200,
+"attempts": 1,
+"n_rows": 6,
+"n_law_links": 6,
+"latest_adopted": "2026-09-24",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 26-20",
+"adopted": "2026-09-24",
+"subject": "Zoning Amendment"
+},
+{
+"ord": "Ord. No. 26-21",
+"adopted": "2026-09-24",
+"subject": "Streets and Sidewalks: Sidewalk and Curb Improvements Amendment"
+},
+{
+"ord": "Ord. No. 26-22",
+"adopted": "2026-09-24",
+"subject": "Acquisition of Land (NCM)"
+}
+]
+},
+"Borough of Allenhurst": {
+"code": "AL4036",
+"status": 200,
+"attempts": 1,
+"n_rows": 10,
+"n_law_links": 10,
+"latest_adopted": "2026-05-19",
+"hits": [],
+"recent_all": []
+},
+"Borough of Allentown": {
+"code": "AL0466",
+"status": 200,
+"attempts": 1,
+"n_rows": 6,
+"n_law_links": 6,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Alloway": {
+"code": "AL0617",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Alpha": {
+"code": "AL0476",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-09-08",
+"hits": [],
+"recent_all": []
+},
+"Borough of Alpine": {
+"code": "AL1893",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Andover": {
+"code": "AN0940",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-06-08",
+"hits": [],
+"recent_all": []
+},
+"Township of Andover": {
+"code": "AN2011",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"City of Asbury Park": {
+"code": "AS4053",
+"status": 200,
+"attempts": 1,
+"n_rows": 10,
+"n_law_links": 10,
+"latest_adopted": "2026-06-24",
+"hits": [],
+"recent_all": []
+},
+"Atlantic County": {
+"code": "AT0854",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-06-02",
+"hits": [],
+"recent_all": []
+},
+"Atlantic City": {
+"code": "AT0848",
+"status": 200,
+"attempts": 2,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-16",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 47-2026",
+"adopted": "2026-09-16",
+"subject": "Vehicles and Traffic Amendment"
+},
+{
+"ord": "Ord. No. 48-2026",
+"adopted": "2026-09-16",
+"subject": "Vehicles and Traffic Amendment"
+},
+{
+"ord": "Ord. No. 50-2026",
+"adopted": "2026-09-16",
+"subject": "Amending Ducktown Arts District Redevelopment Plan (NCM)"
+},
+{
+"ord": "Ord. No. 51-2026",
+"adopted": "2026-09-16",
+"subject": "Designating the Portion of Texas Avenue Between Arctic Avenue and Texas Avenue as \"Bangladesh Way\" (Amending Ord. No. 27"
+},
+{
+"ord": "Ord. No. 52-2026",
+"adopted": "2026-09-16",
+"subject": "Vehicles and Traffic Amendment"
+}
+]
+},
+"Borough of Atlantic Highlands": {
+"code": "AT0153",
+"status": 200,
+"attempts": 1,
+"n_rows": 15,
+"n_law_links": 15,
+"latest_adopted": "2026-10-05",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 18-2026",
+"adopted": "2026-10-05",
+"subject": "Appropriation (NCM)"
+}
+]
+},
+"Borough of Avalon": {
+"code": "AV0783",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-07-22",
+"hits": [],
+"recent_all": []
+},
+"Borough of Avon-by-the-Sea": {
+"code": "AV0655",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Barnegat": {
+"code": "BA0366",
+"status": 200,
+"attempts": 1,
+"n_rows": 12,
+"n_law_links": 12,
+"latest_adopted": "2026-07-07",
+"hits": [],
+"recent_all": []
+},
+"Borough of Barnegat Light": {
+"code": "BA1585",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-02-11",
+"hits": [],
+"recent_all": []
+},
+"Borough of Barrington": {
+"code": "BA0713",
+"status": 200,
+"attempts": 1,
+"n_rows": 24,
+"n_law_links": 24,
+"latest_adopted": "2025-12-09",
+"hits": [],
+"recent_all": []
+}
+}

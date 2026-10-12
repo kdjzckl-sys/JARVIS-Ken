@@ -58,3 +58,4 @@ source_urls:
 
 ## Touchpoints
 - 2026-10-11: Sourced by extro (daily pass, down-the-desk from McPartland). Draft above. Nothing sent.
+- 2026-10-12: Re-gated in a batch with Sagal, Noei and Torskiy: SEND 74, no shared sentences. Send Fri 10-16 unchanged. Nothing sent.
