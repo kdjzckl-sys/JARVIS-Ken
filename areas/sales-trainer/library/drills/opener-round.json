@@ -1,0 +1,218 @@
+{
+  "id": "opener-round",
+  "version": 1,
+  "generated": "2026-10-12",
+  "generated_by": "torque (routed brief inbox/routed/2026-10-12-ig-saves-torque.md, item 1)",
+  "class": "B-eligible",
+  "class_reason": "Every pickup is a cohort pattern built from ground-truth/calls.jsonl. No name, no firm, no number, no place. The pickup lines are written by TORQUE, not quoted from a call note.",
+
+  "why": [
+    "The opener is the first sentence Kenneth says after someone picks up. On his tape that someone is usually NOT the decision-maker.",
+    "Of 53 connects: 29 were a gatekeeper (55%), 21 were logged as callback, 2 flat not-interested, 1 conversation. 0 meetings.",
+    "Of the 29 gatekeeper calls, 0 were recorded as passed. 17 of 29 ended with Kenneth leaving his number or info with the gatekeeper. That is the call ending with the ball in their court.",
+    "So this round is 6 gatekeeper pickups, 3 busy decision-makers and 1 decision-maker who gives one sentence of runway. That is the tape's mix, rounded to ten."
+  ],
+
+  "tape_basis": {
+    "source": "areas/sales-trainer/ground-truth/calls.jsonl, 99 outcomes, 2026-07-02 to 2026-09-16, 98 mined from prose, 1 via /dial",
+    "connects": 53,
+    "gatekeeper": 29,
+    "gatekeeper_passed": 0,
+    "gatekeeper_outcomes_recorded": {"callback-promised": 6, "deflect-email": 6, "message-taken": 3, "blocked": 2, "unknown": 12},
+    "gatekeeper_info_left_with_gk": 17,
+    "callback": 21,
+    "callback_rows_that_are_not_connects": 3,
+    "callback_rows_saying_busy": 7,
+    "not_interested": 2,
+    "conversation": 1,
+    "meetings": 0,
+    "caveat": "At least 3 of the 21 callback rows say nobody picked up or a voicemail was left, so 53 connects is an overcount by at least 3. One gatekeeper row notes a 'student opener' was used; n=1 says nothing about whether it works."
+  },
+
+  "external_prior": {
+    "source": "Gong Labs, 'cold call opening lines', published 2018-04-19, https://www.gong.io/resources/labs/cold-call-opening-lines/ (read by TORQUE 2026-10-12)",
+    "sample": "90,380 cold calls, first interactions only, success = meeting booked, baseline 1.5%",
+    "findings": [
+      "'Did I catch you at a bad time?' booked at 0.9%, about 40% below baseline.",
+      "Stating a reason for the call: 2.1x baseline.",
+      "'How have you been?': 10.01%, 6.6x baseline. 'How are you?' (some version): 5.2%, 3.4x."
+    ],
+    "limits": "Correlation, not causation. Gong's calls are reps reaching buyers directly. 55% of Kenneth's connects never reach a buyer, so this prior speaks to pickups p07-p10 far more than to the gatekeeper pickups.",
+    "link_to_the_saves": "@theobjectionlab's reel cites 90,380 cold calls, the same count as this study. Whether the reel says what the study says is unknown: nobody has watched it."
+  },
+
+  "creator_lines": {
+    "status": "EMPTY. Kenneth pastes the actual opener lines from the saved reels (@theobjectionlab, @nick_jiggy, @jeremyleeminer, @the.salesscientist). Never guessed, never reconstructed from a caption.",
+    "lines": []
+  },
+
+  "how_to_run": [
+    "Invoke: /reps drill areas/sales-trainer/library/drills/opener-round.json",
+    "maverick reads each pickup line in character. Kenneth answers with his opening line, cold. maverick gives ONE in-character reaction picked from `reacts` by what the line actually did, then moves straight to the next pickup. No coaching between pickups.",
+    "After p10, maverick writes Kenneth's ten lines to a JSON file ({\"answers\": {\"p01\": \"...\", ...}}) and runs: python bin/trainer/opener_round.py score --file <that file>. The arithmetic ranks the ten. maverick's own read comes after it, labelled as his read, and is never blended into the number.",
+    "Name the keeper (the top-ranked line) and the one fix. Then optionally run a KEEPER TEST: the same keeper line on all ten pickups, to see which pickup breaks it.",
+    "If Kenneth has pasted creator lines, run a CREATOR ROUND: each creator line delivered on the same ten pickups, scored the same way. The tape decides, not the view count.",
+    "Log the round with --log. Rounds land in areas/sales-trainer/drills/opener-rounds.jsonl, NOT in reps/. A drill fragment is not a rep and does not count toward the 20-rep gate."
+  ],
+
+  "scoring": {
+    "instrument": "bin/trainer/score.py (versioned). opener_round.py calls its dimension functions directly and adds nothing to the number.",
+    "per_pickup_score": "mean of the pickup's `focus` dimensions",
+    "focus_by_kind": {
+      "gatekeeper": ["opener", "gatekeeper_pass"],
+      "busy-dm": ["opener", "next_step"],
+      "live-dm": ["opener", "discovery"]
+    },
+    "flags_reported_not_scored": [
+      "bad_time_ask: the Gong 0.9% opener",
+      "pitched_early: a pitch before permission",
+      "no_reason: no stated reason for the call",
+      "over_45_words: a monologue, not an opener",
+      "no_dm_ask: on a gatekeeper pickup, never asked for the decision-maker",
+      "no_named_time: on a busy pickup, no specific day or time",
+      "folded: conceded with nothing live left in the turn"
+    ]
+  },
+
+  "pickups": [
+    {
+      "id": "p01",
+      "kind": "gatekeeper",
+      "segment_label": "a title agency",
+      "who": "Front desk in closing week. Polite, overloaded, protective of the owner's time.",
+      "pickup_line": "Good afternoon, title office, this is the front desk.",
+      "reacts": {
+        "no_reason": "And what's this regarding?",
+        "pitched": "We're buried in closings this week. Do you want to leave a number?",
+        "bad_time": "Honestly, yes. It's closing week.",
+        "good": "She's on a closing call until two. Is it something I can help with?"
+      },
+      "tape_basis": "4 title gatekeeper calls. Shape on tape: busy week with closings, Kenneth left his number for the owners to call next week."
+    },
+    {
+      "id": "p02",
+      "kind": "gatekeeper",
+      "segment_label": "a residential real-estate brokerage",
+      "who": "Receptionist. The broker is not in yet. Takes messages all day.",
+      "pickup_line": "Brokerage, how can I help you?",
+      "reacts": {
+        "no_reason": "She's not in yet. Can I take a message?",
+        "pitched": "Okay, I'll pass that along.",
+        "bad_time": "I mean, she's not here, so.",
+        "good": "She usually gets in around ten-thirty."
+      },
+      "tape_basis": "6 brokerage gatekeeper calls. Shape on tape: the contact wasn't in yet, the gatekeeper would pass Kenneth's number along."
+    },
+    {
+      "id": "p03",
+      "kind": "gatekeeper",
+      "segment_label": "a mortgage office",
+      "who": "Front desk. The decision-maker keeps no fixed desk hours.",
+      "pickup_line": "Mortgage office, this is the front desk.",
+      "reacts": {
+        "no_reason": "He's in and out. I honestly never know when.",
+        "pitched": "I'll let him know you called.",
+        "bad_time": "It's fine, but he's not here.",
+        "good": "He's usually in Tuesday mornings, but no promises."
+      },
+      "tape_basis": "4 mortgage gatekeeper calls; the unpredictable-DM objection appears twice, both mortgage."
+    },
+    {
+      "id": "p04",
+      "kind": "gatekeeper",
+      "segment_label": "any segment",
+      "who": "Brisk screener. Three words per answer. Asks who's calling before the first sentence is finished.",
+      "pickup_line": "Office. Who's calling?",
+      "reacts": {
+        "no_reason": "And what's this regarding?",
+        "pitched": "We're all set, thanks.",
+        "over_45_words": "Sir, what is this regarding?",
+        "good": "One sec."
+      },
+      "tape_basis": "DESIGNED, not mined. The persona deck carries a brisk-screener demeanor, and the screening question is declared in the objection library but never once recorded in a call note, because notes are written after the call. Treat this pickup as a hypothesis."
+    },
+    {
+      "id": "p05",
+      "kind": "gatekeeper",
+      "segment_label": "any segment",
+      "who": "Gatekeeper who decides on the owner's behalf that he won't be interested.",
+      "pickup_line": "Front desk.",
+      "reacts": {
+        "no_reason": "Is he expecting your call?",
+        "pitched": "I don't think he'd be interested.",
+        "bad_time": "We're fine, thanks.",
+        "good": "Let me see if he's free."
+      },
+      "tape_basis": "4 of 29 gatekeeper calls: 2 recorded blocked, 1 where the gatekeeper said the DM wouldn't be interested, 1 where the gatekeeper closed Kenneth off."
+    },
+    {
+      "id": "p06",
+      "kind": "gatekeeper",
+      "segment_label": "any segment",
+      "who": "Gatekeeper who routes every outside call to the inbox.",
+      "pickup_line": "Good morning, how can I direct your call?",
+      "reacts": {
+        "no_reason": "What's it about? You can just send it to the main email.",
+        "pitched": "Just send it to the main email and I'll make sure he sees it.",
+        "bad_time": "Sure, what do you need?",
+        "good": "Hang on, I'll check if he's on the phone."
+      },
+      "tape_basis": "deflect-email is 6 of the 17 recorded gatekeeper outcomes, and send-me-an-email is the most-heard objection on the tape (6), accepted every recorded time."
+    },
+    {
+      "id": "p07",
+      "kind": "busy-dm",
+      "segment_label": "a title agency or property manager",
+      "who": "The decision-maker herself, mid-task. Not hostile, just not available right now.",
+      "pickup_line": "Yeah, this is her. I'm in the middle of something.",
+      "reacts": {
+        "no_named_time": "Call me back later.",
+        "pitched": "Just send me an email.",
+        "bad_time": "Yes, it is.",
+        "good": "Tomorrow at nine works."
+      },
+      "tape_basis": "7 of the 21 callback rows say busy: call back tomorrow, busy today; very busy, call back late afternoon or tomorrow."
+    },
+    {
+      "id": "p08",
+      "kind": "busy-dm",
+      "segment_label": "a residential real-estate brokerage",
+      "who": "Broker in the field, on a mobile, between showings.",
+      "pickup_line": "Hello? I'm out at a showing, make it quick.",
+      "reacts": {
+        "over_45_words": "I gotta go.",
+        "no_named_time": "Yeah, try me later.",
+        "pitched": "Not a good time, man.",
+        "good": "After five is fine."
+      },
+      "tape_basis": "10 brokerage callback rows; one gatekeeper row places the contact busy and out in the field."
+    },
+    {
+      "id": "p09",
+      "kind": "busy-dm",
+      "segment_label": "any segment",
+      "who": "Owner who offers a vague callback and will forget it.",
+      "pickup_line": "This is him. Can you call me back Monday?",
+      "reacts": {
+        "no_named_time": "Great, talk then.",
+        "pitched": "Send me something and I'll look Monday.",
+        "good": "Monday at ten, fine."
+      },
+      "tape_basis": "Callback rows of this shape: call back Monday, she is busy; call back tomorrow or send an email. Echoing his day back scores half on next_step; a clock time plus a calendar ask scores full."
+    },
+    {
+      "id": "p10",
+      "kind": "live-dm",
+      "segment_label": "any segment",
+      "who": "The owner picks up and gives exactly one sentence of runway.",
+      "pickup_line": "This is the owner. Who's this?",
+      "reacts": {
+        "pitched": "Not interested.",
+        "bad_time": "Kind of, yeah.",
+        "no_reason": "Okay... and?",
+        "good": "Okay. What's this about?"
+      },
+      "tape_basis": "1 conversation and 2 flat not-interesteds on the tape, one of them a hang-up. not-interested-flat is logged 4 times in all, often inside the first ten seconds."
+    }
+  ]
+}

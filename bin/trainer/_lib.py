@@ -165,6 +165,25 @@ _NAME_GK = re.compile(r"\b([A-Z][a-z]+)\s+(?=[Gg][Kk]\b)")
 _TRAILING_NAME = re.compile(
     r"\b([A-Z][a-z]+)(?=\s+(?:is|was|were|will|has|had|said|hung|called|does|did|"
     r"can|could|would|left|went|took|asked|isn|wasn|doesn|won|didn|'ll|'s)\b)")
+# "best way to reach lenin would be email" -- a name typed in LOWERCASE. Every
+# pattern above, and scrub_strict's capitalized-token pass, keys on a capital
+# letter, so this one survived into objections.json's real_examples (egress-bound)
+# until 2026-10-12. Anchored on the verbs that introduce a person in these notes;
+# the name group stays lowercase-only so capitalized names keep their own patterns.
+_LOWER_NAME = re.compile(
+    r"\b((?i:reach(?:ing)?|ask(?:ed|ing)? for|message for|"
+    r"left (?:my |the )?(?:info|number|message|vm|voicemail) for))\s+([a-z]{2,20})\b")
+# Lowercase words that legitimately follow those verbs and are NOT people.
+_LOWER_KEEP = {
+    "the", "a", "an", "him", "her", "them", "his", "their", "you", "me", "us", "it",
+    "out", "back", "someone", "anyone", "whoever", "somebody", "nobody", "everyone",
+    "owner", "owners", "broker", "manager", "gk", "gatekeeper", "dm", "contact",
+    "decision", "office", "front", "voicemail", "vm", "email", "info", "a", "my",
+}
+
+
+def _lower_name_sub(m):
+    return m.group(0) if m.group(2) in _LOWER_KEEP else f"{m.group(1)} the contact"
 
 
 def scrub(text: str) -> str:
@@ -181,6 +200,7 @@ def scrub(text: str) -> str:
     t = _PHONE.sub("[phone]", t)
     t = _URL.sub("[url]", t)
     t = _SPOKE_NAME.sub(lambda m: f"{m.group(1)} the gatekeeper", t)
+    t = _LOWER_NAME.sub(_lower_name_sub, t)
     t = _NAME_GK.sub("", t)
     t = _TRAILING_NAME.sub("the contact", t)
     return re.sub(r"\s{2,}", " ", t).strip()

@@ -133,6 +133,17 @@ case("strict mode keeps ordinary sentence openers",
 # marks gatekeeper connected:false. If someone ever "fixes" that divergence by
 # editing this set, the trainer loses 55% of its subject matter -- so pin it.
 # =============================================================================
+# A first name typed in lowercase carries no capital for any pattern to key on.
+# Found 2026-10-12 sitting in objections.json real_examples (egress-bound).
+case("lowercase name after 'reach' is scrubbed",
+     "lenin" not in scrub_strict("best way to reach lenin would be email"))
+case("lowercase name after 'left info for' is scrubbed",
+     "ted" not in scrub("left info for ted").split())
+case("'reach the owner' survives the lowercase-name pass",
+     scrub("best way to reach the owner is email") == "best way to reach the owner is email")
+case("'asked for the gatekeeper' survives the lowercase-name pass",
+     scrub("asked for the gatekeeper") == "asked for the gatekeeper")
+
 case("gatekeeper counts as a connect FOR THE TRAINER", "gatekeeper" in CONNECTED,
      "the trainer's largest subject would vanish from its own dataset")
 case("voicemail is not a connect", "voicemail" not in CONNECTED)

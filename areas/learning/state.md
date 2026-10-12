@@ -5,6 +5,10 @@ TBD — Kenneth fills this in.
 
 ## Open threads
 
+- **Reading queue** (opened 2026-10-12): `os/self/reading-queue.md` is the ONE
+  ordered list (5 slots: Frankl, Veblen, Greene from 11-10, Nietzsche's Genealogy,
+  Crime and Punishment). Adding a book means replacing one. The metric is 15
+  min/day held (`os/self/nonneg.py`), not books finished.
 - **`mobile-shipping/`** (opened 2026-08-30) — getting the web apps onto iOS and
   Android as submittable apps. Ground truth read from the repo, not recalled.
   Standing rule: **support is an engine question, cost is a hardware question** —

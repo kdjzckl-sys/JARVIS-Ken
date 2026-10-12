@@ -179,6 +179,8 @@ including Maverick.
 | `learn.py` | C | Posteriors, drill queue, the join, the staged weight proposal |
 | `apply.py` | C | Promotes a ratified plan. Refuses otherwise |
 | `seam_check.py` | C | Asserts every declared input actually arrives. `--strict` exits non-zero |
+| `opener_round.py` | C | Ranks ten opening lines against the tape-weighted pickup card (`library/drills/opener-round.json`). Numbers come from `score.py`; flags (Gong bad-time ask, no DM ask, no named time, fold) are reported, never blended. Logs to `drills/`, never `reps/` |
+| `test_opener_round.py` | C | Pins the card mix (6 gatekeeper / 3 busy / 1 live DM), the flags, and skipped-is-not-zero |
 
 **Every one is Class C** — no model, no key, no cost. The only thing that spends
 a token in this system is the roleplay itself.

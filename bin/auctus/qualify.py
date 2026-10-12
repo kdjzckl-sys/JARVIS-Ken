@@ -143,7 +143,8 @@ def main() -> int:
         f"## Draft reply (lambo owns it; Kenneth sends)\n\n{draft(verdict, a.first, a.workflow)}\n\n"
         f"## On the call\n\nThe Diagnostic ($2,500, credited to the Build) is the one thing to offer, and only if "
         f"the workflow is real. Log the outcome: `python os/auctus/inbound/inbound.py update --firm \"{a.firm}\" "
-        f"--qualified yes|no` and `--won <ACV>` if it closes.\n",
+        f"--qualified yes|no --held yes|no` after the call date (no = no-show), and `--won <ACV>` "
+        f"if it closes.\n",
         encoding="utf-8")
     print(f"draft: {path}")
 

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-21",
+  "generated": "2026-10-12",
   "source": "mined from areas/auctus/lambo/log.csv",
   "note": "Objections observed on Kenneth's own tape. `observed: 0` means this objection is declared but has never once appeared -- do not drill it ahead of one that has.",
   "objections": [
@@ -34,7 +34,7 @@
         "Spoke to the gatekeeper gk; the contact was in a meeting left voicemail",
         "Spoke to the gatekeeper gk, gave info to her, the contact is in a meeting will call me back",
         "Got an email, send email or call back; in a meeting",
-        "Spoke to the gatekeeper gk; the contact was in a meeting left voicemail. best way to reach lenin would be email but he will be back in the office August 24/25"
+        "Spoke to the gatekeeper gk; the contact was in a meeting left voicemail. best way to reach the contact would be email but he will be back in the office August 24/25"
       ],
       "source": "mined",
       "what_worked": null

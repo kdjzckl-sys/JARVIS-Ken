@@ -21,7 +21,11 @@ Subcommands
   posted ID [--date D]         THE post-time step: registers a queued asset (date
                                defaults to today). Idempotent.
   log    --date D --channel C --firm NAME [--asset ID] [--how TEXT] [--qualified yes|no|unknown] [--call yes|no]
-  update --firm NAME [--qualified ..] [--call ..] [--won ACV]
+         [--held yes|no|unknown]
+  update --firm NAME [--qualified ..] [--call ..] [--held yes|no] [--won ACV]
+         --call = a call was BOOKED. --held = it actually happened (no = no-show).
+         The 2026-10-07 free-call kill check reads both: no-show >30% after 10,
+         or <2 of 10 held calls buying the Diagnostic (--won).
   learn  [--out PATH]          writes the report; prints the path
   check                        exit 1 if the capture layer is dark (nothing logged in 14d)
 
@@ -241,7 +245,8 @@ def cmd_log(a) -> None:
         print(f"warning: asset {a.asset!r} is not a known asset id (typo?). Logged as given.")
     row = {"date": a.date or today(), "channel": a.channel, "firm": a.firm,
            "asset": a.asset or "unattributed", "how": a.how or "",
-           "qualified": a.qualified, "call": a.call, "won_acv": None, "logged": today()}
+           "qualified": a.qualified, "call": a.call, "held": a.held, "won_acv": None,
+           "logged": today()}
     append(INBOUND, row)
     print(f"inbound logged: {a.firm} via {a.channel} / {row['asset']}")
 
@@ -254,6 +259,7 @@ def cmd_update(a) -> None:
     r = hit[-1]
     if a.qualified: r["qualified"] = a.qualified
     if a.call: r["call"] = a.call
+    if a.held: r["held"] = a.held
     if a.won is not None: r["won_acv"] = a.won
     r["updated"] = today()
     rewrite(INBOUND, rows)
@@ -299,6 +305,21 @@ def cmd_learn(a) -> Path:
     if not inbound:
         w("- **The capture layer is dark.** Nothing inbound has ever been logged, so every "
           "downstream number in this report is UNMEASURED, not zero.")
+    # Show rate: the 2026-10-07 free-call kill check. A booked call with no
+    # held/no-show logged is UNMEASURED, never counted as either.
+    if calls:
+        held = [r for r in calls if r.get("held") == "yes"]
+        noshow = [r for r in calls if r.get("held") == "no"]
+        resolved = len(held) + len(noshow)
+        w(f"- Free calls booked: {len(calls)}; held {len(held)}, no-show {len(noshow)}, "
+          f"not yet logged {len(calls) - resolved}.")
+        if resolved >= 10:
+            w(f"- No-show rate: **{len(noshow) / resolved:.0%}** of {resolved} resolved "
+              f"(kill line: >30% after 10).")
+        else:
+            w(f"- No-show rate: insufficient ({resolved} resolved; the kill check reads it at 10).")
+        w(f"- Held -> bought the Diagnostic: {sum(1 for r in held if r.get('won_acv'))} of "
+          f"{len(held)} (kill line: <2 of 10 held).")
     w("")
 
     # 2. Publishing cadence
@@ -398,6 +419,10 @@ def cmd_learn(a) -> Path:
     if not assets: gaps.append("No asset carries a UTM id yet (`inbound.py asset`), so site visits can't be tied to a post.")
     if allp and gap > 14: gaps.append(f"Nothing published in {gap} days; the input is zero.")
     if feats and all(f["calls"] is None for f in feats): gaps.append("calls_booked was never filled on any post.")
+    past = [r for r in inbound if r.get("call") == "yes" and r["date"] < today()]
+    if past and all(r.get("held", "unknown") == "unknown" for r in past):
+        gaps.append("No booked call has a held/no-show logged (`inbound.py update --firm X --held yes|no`), "
+                    "so the free-call kill check cannot be read.")
     for g in gaps:
         w(f"- {g}")
     if not gaps:
@@ -439,8 +464,10 @@ def main() -> None:
     x.add_argument("--firm", required=True); x.add_argument("--asset"); x.add_argument("--how")
     x.add_argument("--qualified", default="unknown", choices=["yes", "no", "unknown"])
     x.add_argument("--call", default="no", choices=["yes", "no"])
+    x.add_argument("--held", default="unknown", choices=["yes", "no", "unknown"])
     x = s.add_parser("update"); x.add_argument("--firm", required=True)
     x.add_argument("--qualified", choices=["yes", "no", "unknown"]); x.add_argument("--call", choices=["yes", "no"])
+    x.add_argument("--held", choices=["yes", "no"])
     x.add_argument("--won", type=float)
     x = s.add_parser("learn"); x.add_argument("--out")
     s.add_parser("check")

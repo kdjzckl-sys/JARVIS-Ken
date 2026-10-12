@@ -108,6 +108,29 @@ never re-scored.
    the library and stay at the bottom of the queue. Do not promote them on
    instinct.
 
+## Opener round (added 2026-10-12)
+
+Ten pickups weighted by the tape: 6 gatekeepers, 3 busy decision-makers, 1 live
+DM. Card: `library/drills/opener-round.json`. Scorer: `bin/trainer/opener_round.py`
+(score.py's own dimensions; flags reported, never blended). Rounds log to
+`drills/opener-rounds.jsonl` and never count toward the 20-rep gate.
+
+Why: of 29 gatekeeper calls on the tape, **0 were recorded as passed** and 17
+ended with Kenneth leaving his number with the gatekeeper. The opener is mostly
+said to a gatekeeper, a population the Gong 90,380-call study (the external prior
+on the card) doesn't directly describe.
+
+`creator_lines` on the card is empty until Kenneth pastes the actual lines from
+the saved reels. Never reconstructed from captions.
+
+## Scrub fix (2026-10-12)
+
+`scrub()` missed a first name typed in lowercase ("best way to reach <name>"),
+and it was sitting in `objections.json` real_examples, which are egress-bound.
+`_LOWER_NAME` in `_lib.py` now catches it, `test_seam.py` pins it, and the library
+was re-mined. Nothing had left Anthropic: the roleplay runs on Claude and the
+revolver is blocked for this OS.
+
 ## Boundaries
 
 - Not a task manager. It records reps and surfaces what to drill; it does not

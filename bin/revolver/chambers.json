@@ -362,7 +362,7 @@
     "local-ollama": {
       "status": "not_installed",
       "blocked_on": [
-        "Ollama not installed on this box.",
+        "Ollama runtime IS installed (found 2026-10-12, app dir dated 2026-10-11, listening on 127.0.0.1:11434) but NO model is pulled; status stays not_installed until a model is pulled and benched. 2026-10-12: C: full and ~0.6 GB RAM free, so no model fits today (ANVIL closed the local-model question for this box).",
         "No GPU on this box - CPU inference caps the usable model near 8B and makes anything larger slower than the round trip it replaces."
       ],
       "base_url": "http://localhost:11434/v1",
