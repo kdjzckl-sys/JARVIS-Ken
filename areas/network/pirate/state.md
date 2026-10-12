@@ -162,3 +162,7 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 <!-- draft-count: 2 -->
 - 2026-10-11 03:15 | sourced 0 / drafted 2 | slug: pirate-alumni
 <!-- draft-count: 2 -->
+- 2026-10-12 11:18 | sourced 0 verified + 2 unverified (Solfaro, Rockefeller, SHU Law 1998, legal/compliance seat; Finkel, SHU MBA cited in an unreadable Lehigh PDF) from ~4,800 bio pages across 22 NJ/NY firms (Beacon, Peapack, Valley, Lazard, SWS, Investcorp, Ziegler, Rockefeller PARTIAL 546/1510, Hamilton Lane, Janney, +12) + 3 phrase-first queries; drafted CH (Weidner, Zoom 11-18/19, LinkedIn 295/300, send Tue 10-20) + BO2-R (Cannone follow-up, moved off Thanksgiving to Wed 12-02) | slug: pirate-alumni
+<!-- draft-count: 2 -->
+- 2026-10-12 11:18 | sourced 0 / drafted 2 | slug: pirate-alumni
+<!-- draft-count: 2 -->

@@ -7,6 +7,13 @@ source — they never enter `pipeline.md` and are never drafted to.
 **Gate:** full name + current firm + current title/seat + Seton Hall tie (degree +
 approx. class year) + public source URL. All five, or it stays here.
 
+## 2026-10-12: two leads that failed the gate
+
+| Name | What we have | What's missing | Source | Disposition |
+|---|---|---|---|---|
+| **Patricia "Trish" Solfaro** | **Rockefeller Capital Management** (bio live 2026-10-12). Bio: law clerk to Hon. William M. D'Annunzio, N.J. Appellate Division, **"in 1998 upon graduation from Seton Hall University School of Law"** (PRINTED). Earlier: General Counsel at the parent of an independent broker-dealer network, Head of Wealth & Investment Management Compliance at Barclays and Credit Suisse, Head of Private Banking Litigation at Credit Suisse | Current Rockefeller title not captured (sweep context cut it). **Seat band: legal/compliance, not markets.** Same exclusion rule as Keates (Pathstone) and Damico (SIFMA) | https://www.rockco.com/bios/patricia-trish-solfaro/ | **Excluded from the speaker lane.** Only use: a spring "how compliance shapes a wealth desk" Zoom, if that panel ever exists |
+| **Seth Finkel** | Wealth manager. A Lehigh-hosted 2024 bio PDF (Lehigh CFS speaker file) is indexed as citing an **MBA from Seton Hall University** | Firm, title, location, class year: **none read.** The PDF has no extractable text layer (WebFetch and urllib both returned image/binary streams). The search snippet's "MBA" is unconfirmed by our own read | https://business.lehigh.edu/sites/default/files/2024-09/Seth_Finkel_CFS_092024.pdf | **Hold.** Next step: OCR the PDF, or find a firm bio by name. Tier 3 (wealth) at best |
+
 ## 2026-10-06 — ONE ROW PROMOTED (RUCKER), FIVE ROWS ADDED, NINE NAMES EXCLUDED, ONE STANDING NOTE CORRECTED
 
 **Net-new verified into `pipeline.md` this run: THREE.** One is a **promotion from this page: Michael Rucker (Apollo)**. The 486BPOS of Apollo S3 Private

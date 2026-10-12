@@ -17,6 +17,35 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-10-12 — THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: `grep -c 'status:[ ]se[n]t'` = 0, fifteenth week.** Today, Mon 10-12, is the day BZ + CA + CB + CC were queued for. The Forum's last send date is
+**Wed 10-14**, and after that an unsent Forum ask is dead as a Forum ask. **No eighth Forum ask was written.** The 10-11 cap holds.
+
+### What changed on the roster this run
+
+```
+### Finance Networking Forum (Career Center / Stillman) — 2026-10-27   [UNCHANGED 2026-10-12]
+need (fund's own): 2 · confirmed: none · invited (unsent): BZ, CA, CB, CC, CD, CF, CG
+send window closes: Wed 2026-10-14
+
+### Zoom evenings (fallback slots for the Forum asks; now also a direct-ask slot) — 2026-11-18 (Wed) / 2026-11-19 (Thu), 6pm ET   [UPDATED 2026-10-12]
+format: 30-min Zoom, two Hall Street Fund analysts per alum
+need: no fixed number; 2 evenings x up to 2 back-to-back sessions = 4 seats max before a third evening is needed
+confirmed: none
+invited (drafts, unsent): NEW - Weidner (CH, LinkedIn 295/300, TUE 10-20; CH2 Tue 11-03) + the fallback line on all seven Forum asks
+at risk: (1) the send verb; (2) if more than 4 Forum fallbacks AND CH all say yes, the two evenings overflow. Add Mon 11-23 6pm before double-booking anyone
+
+### Standalone Zoom lane — BO (Cannone)   [FIXED 2026-10-12]
+BO send Thu 2026-11-05 (the table said "Wed"; 11-05 is a Thursday, label corrected, date kept)
+BO2 moved off Thanksgiving: Thu 2026-11-26 -> Wed 2026-12-02 (text rewritten as BO2-R); quiet Wed 2026-12-16
+```
+
+**Calendar check, run with a script:** Oct 20 Tue, Nov 3 Tue, Nov 18 Wed, Nov 19 Thu, Nov 24 Tue, Dec 2 Wed, Dec 16 Wed. Nov 26 is Thursday (Thanksgiving), and Nov 5 is a Thursday.
+**The Thanksgiving defect flagged since 09-19 is closed.**
+
+---
+
 ## 2026-10-11 — THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb: `grep -c 'status:[ ]se[n]t'` = 0, fourteenth week.** The Forum (Tue Oct 27) is **16 days out with 0 confirmed, and its last

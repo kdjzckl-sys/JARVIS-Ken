@@ -41,6 +41,89 @@ Never guess an email. Never invent a class year.
 
 ---
 
+## 2026-10-12: ZERO VERIFIED FROM ~4,800 BIO PAGES ACROSS 22 NJ/NY FIRMS. DRAFT CH (WEIDNER, ZOOM), AND BO2 REWRITTEN OFF THANKSGIVING
+
+**Binding constraint, unchanged: `grep -c 'status:[ ]se[n]t'` = 0, fifteenth week.** Tally **67 drafted / 25 sourced / 0 sent → 68 / 24 / 0**
+(Weidner moves `sourced` → `drafted`; row edited in the 09-30 block). Today, Mon 10-12, is the day the 10-11 block queued BZ + CA + CB + CC. The Forum's
+last send date is **Wed 10-14**. **No Forum draft was written this run.** The 10-11 block capped the Forum at seven asks, and that cap stands.
+
+### NET-NEW VERIFIED: ZERO. Reported, not padded.
+
+1. **Sitemap-first bio sweep** (`runtime/pirate/s1006/sweep.py`, output `runtime/pirate/s1012/hits.json`) on the band the 10-11 run named and didn't reach, plus
+   NJ/NY shops no run had touched. **~4,800 bio pages across 22 domains. One Seton Hall hit in total:**
+   - **Rockefeller Capital Management** (1,510 bio URLs, **546 fetched, PARTIAL**): Patricia "Trish" Solfaro, Seton Hall Law 1998, legal/compliance seat →
+     `unverified.md`, out of seat band under the same rule as Keates and Damico.
+   - **Closed, zero Seton Hall:** Beacon Trust 64 (41 print education), Lazard 533, Siebert Williams Shank 31, Investcorp 388, Ziegler 217, First Manhattan 94,
+     Hamilton Lane 306. **Weak zeros (education rarely printed, or few bio URLs):** Peapack Private (pgbank.com) 23, Valley 150 (0 print education), Fiduciary Trust
+     International 122 (0), Janney 1,023 (59), Hennion & Walsh 17 (0), Guggenheim 7, Glenmede 6, Hightower 4, Ramirez 1.
+   - **No sitemap or no bio URLs:** Fiducient, CastleOak, Clarfeld, Harris Williams (7 sitemap URLs, 0 bios), Provident Bank.
+2. **Phrase-first web search, three queries:** no new names. It surfaced Jim O'Brien (already in this file), Hugo Barth (already in `unverified.md`) and
+   **Seth Finkel**, a wealth manager whose Seton Hall MBA is cited from a Lehigh-hosted 2024 bio PDF. The PDF has no extractable text layer, so firm, title and
+   year were **not read** → `unverified.md`. **That's the ELEVENTH documented failure of phrase-first.**
+3. **Stillman Center for Entrepreneurial Studies advisory board page:** dated 2020-03-24, an entrepreneurship roster, not markets seats. Not mined.
+
+**The read:** the NJ bank-trust band the 10-11 run pointed at is done, and it was dry. Beacon, Peapack, Valley and Provident returned zero, and two of them
+don't print education at all. Markets-seat yield from firm bios is now **below 1 hit per 4,800 pages.** **Recommendation, stated once: stop sweeping firm bios.**
+The only two doors with any yield left are (a) Rockefeller's ~960 unfetched bios (`sweep.py <out> rockco.com@546`) and (b) the SEC officer-table year-of-birth
+door against `unverified.md` names who are fund officers. Past those, sourcing isn't the constraint. The send verb is.
+
+### DRAFTS WRITTEN: CH (Weidner, Zoom) and BO2-R (Cannone follow-up, rewritten and moved off Thanksgiving)
+
+**Warm before cold was checked:** zero sent means zero warm names. **Calendar:** the Forum (Tue 10-27) is fully drafted at seven asks. The only other dated
+slots are the Zoom evenings, **Wed 11-18 / Thu 11-19, 6pm ET**, and CH uses them. **Undrafted `sourced` rows were checked one by one.** Apart from Weidner, every
+one is gated: Advancement-route (O'Brien, D'Alessandro, Christie, Cullen), recruiting lane (Steck, Walier, Kihuguru, Istambouli, Zanzalari, Carswell),
+"not a speaker ask" (Martinez, Christian-Burgess, DeVito), or held behind Barakat (McKenna, Roselle, Torcivia). **Weidner was the only clean undrafted name in the file.**
+
+### DRAFT CH: Jerry Weidner, CFA · Wilmington Trust, N.A. (M&T), VP, Wealth Investment Advisor (Portland, ME) · COLD FIRST TOUCH · LinkedIn · send **Tue 2026-10-20**
+
+No firm-published email was found, so it goes LinkedIn. Kenneth finds the profile by name + Wilmington Trust; nothing is automated.
+Source to re-read before sending: https://www.wilmingtontrust.com/content/dam/wtb-web/sec-filings/wtia-form-adv-part-2b-supplement.pdf (dated 18 Aug 2026)
+
+> Jerry, I'm a PM on the Hall Street Fund, Seton Hall's student-managed fund. You went from 9 years at JPMorgan AM to a client-PM seat to Wilmington Trust. Could two of our analysts get 30 min on Zoom on that path, Wed Nov 18 or Thu Nov 19, 6pm ET? 15 min by phone works too. A no is fine. Kenneth
+
+**295/300, counted with len().**
+
+**CH2, follow-up (send Tue 2026-11-03 if no reply), 188/300:**
+> Jerry, one follow-up on the Hall Street Fund ask: 30 min on Zoom with two analysts, Wed Nov 18 or Thu Nov 19 at 6pm ET, or 15 min by phone. If it's a no this fall, no reply needed. Kenneth
+
+- **Ask:** a 30-minute Zoom with two Hall Street Fund analysts, Wed 11-18 or Thu 11-19, 6pm ET. **Fallback:** 15 minutes by phone. **Out:** "A no is fine."
+- **Who's in the room:** two analysts, on camera. No headcount is claimed beyond that.
+- **Why him:** nine years at JPMorgan Asset Management (2010–2019), then Client Portfolio Manager at People's United (2019–2022), now VP, Wealth Investment
+  Advisor at Wilmington Trust, plus the CFA. All of it is printed in the firm's own ADV Part 2B. The institutional-to-wealth path is the one our analysts can't read off a bio.
+- **Why the row's "spring 2027" note is overridden:** the fall Zoom evenings exist now and cost the fund nothing more. He's in Maine, so the Forum was never his
+  lane, and a Zoom is the right cost for a cold, out-of-state alum.
+- **No class year asserted.** His is DERIVED (~2009–10, from YOB 1987 + JPMAM 2010), never printed.
+- **Follow-up trigger:** no reply by Tue 11-03 → CH2. Nothing by **Tue 2026-11-24** → `quiet`, next touch spring 2027.
+- **Before send:** confirm a newer ADV 2B supplement still lists him (the file is re-dated quarterly).
+
+### DRAFT BO2-R: Frank T. Cannone, J.D. '91 · FBT Gibbons LLP · follow-up · email · moved from **Thu 2026-11-26 (Thanksgiving)** to **Wed 2026-12-02**
+
+The 09-19 block found this defect and it has been carried, unfixed, for nine runs. **It's fixed here.** This is not a lapse re-date. BO hasn't been sent, and
+BO2's date was in the future: it was a wrong date, not a missed one. **One more calendar fact:** BO's own send date, 2026-11-05, is a **Thursday**, not the
+Wednesday the queue table says. The label is corrected in that table and the date is not moved.
+
+To: fcannone@fbtgibbons.com (published on his firm bio, per Draft BO, not guessed)
+Subject: Re: Hall Street Fund: 30 minutes on the other side of the signature page
+
+> Mr. Cannone,
+>
+> One follow-up on my note of November 5. The ask is unchanged: 30 minutes on Zoom with two Hall Street Fund analysts, at a time you pick, on the one question our models can't answer: what gets renegotiated between the price being agreed and the deal closing.
+>
+> If 30 minutes is too much, 15 by phone, or a written answer I'd read to the group and attribute to you, would do the same job.
+>
+> If it's a no this semester, one line saying so is a complete answer. I'll come back in the spring rather than guess.
+>
+> Kenneth Lionel
+> Equity Research Analyst and Portfolio Manager, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+- **Trigger:** no reply to BO by Wed 12-02 → send BO2-R. **It replaces the original BO2 text.** Nothing by **Wed 2026-12-16** → `quiet`, next touch spring 2027.
+- **Fallback in the draft:** 15 minutes by phone, or a written answer. **Out:** "one line saying so is a complete answer."
+
+### Long-horizon observation (not a draft, not an ask)
+
+None this run. Neither draft touches Auctus or Alt. Ego.
+
 ## 2026-10-11: ZERO VERIFIED FROM ~7,200 BIO PAGES AND TWO SEC WINDOWS. TWO FORUM ASKS (CF PECORARO, CG TRAINOR), BECAUSE THE CALENDAR SAYS SO
 
 **Binding constraint, unchanged: `grep -c 'status:[ ]se[n]t'` = 0, fourteenth week.** Tally **65 drafted / 27 sourced / 0 sent → 67 / 25 / 0**
@@ -696,7 +779,7 @@ Tenth consecutive week with nothing sent.** Since 09-21, three more send dates w
 
 | Name | Firm | Seat | SHU tie | Status | Last touch | Next touch | Source |
 |---|---|---|---|---|---|---|---|
-| **Jerry Weidner, CFA** — net-new verified 2026-09-30 | **Wilmington Trust, N.A.** (M&T Bank) — supplement lists him at **350 Fore Street, Portland, ME**; supervised under both Wilmington Trust Investment Management, LLC and Wilmington Trust Investment Advisors, Inc. | **Vice President — Wealth Investment Advisor**, 2022–present. Prior: **Client Portfolio Manager, People's United Bank, 2019–2022**; **JPMorgan Asset Management, 2010–2019** (nine years; the role title is not printed). **Seat honesty: tier 3 (wealth), remote-capable only, not NJ/NY.** His nine years at JPMAM make him more useful than the title suggests | **B.A., Finance, Seton Hall University. PRINTED by the firm** in its own Form ADV Part 2B. **Year of birth 1987, PRINTED.** **Approximate class year ~2009–2010, DERIVED, NOT PRINTED:** born 1987, first employer JPMAM from 2010. Two firm-printed anchors that agree, which is stronger than the single joined-in anchor behind Harnischfeger or Mak. **NO DRAFT ASSERTS A YEAR** | sourced | — | Not drafted this run (see below). Cheapest fit: a **30-min Zoom on the buy-side-to-wealth path**, spring 2027 | https://www.wilmingtontrust.com/content/dam/wtb-web/sec-filings/wtia-form-adv-part-2b-supplement.pdf (dated **18 Aug 2026**) · also https://www.wilmingtontrust.com/content/dam/wtb-web/sec-filings/wtim-sma-program-adv-part2b-biological-supplement.pdf (dated **6 Aug 2026**) |
+| **Jerry Weidner, CFA** — net-new verified 2026-09-30 | **Wilmington Trust, N.A.** (M&T Bank) — supplement lists him at **350 Fore Street, Portland, ME**; supervised under both Wilmington Trust Investment Management, LLC and Wilmington Trust Investment Advisors, Inc. | **Vice President — Wealth Investment Advisor**, 2022–present. Prior: **Client Portfolio Manager, People's United Bank, 2019–2022**; **JPMorgan Asset Management, 2010–2019** (nine years; the role title is not printed). **Seat honesty: tier 3 (wealth), remote-capable only, not NJ/NY.** His nine years at JPMAM make him more useful than the title suggests | **B.A., Finance, Seton Hall University. PRINTED by the firm** in its own Form ADV Part 2B. **Year of birth 1987, PRINTED.** **Approximate class year ~2009–2010, DERIVED, NOT PRINTED:** born 1987, first employer JPMAM from 2010. Two firm-printed anchors that agree, which is stronger than the single joined-in anchor behind Harnischfeger or Mak. **NO DRAFT ASSERTS A YEAR** | drafted | — | **Draft CH (2026-10-12):** 30-min Zoom, Wed 11-18 / Thu 11-19, 6pm ET, two analysts; LinkedIn, send **Tue 2026-10-20**; CH2 Tue 11-03; quiet Tue 11-24 → spring 2027 | https://www.wilmingtontrust.com/content/dam/wtb-web/sec-filings/wtia-form-adv-part-2b-supplement.pdf (dated **18 Aug 2026**) · also https://www.wilmingtontrust.com/content/dam/wtb-web/sec-filings/wtim-sma-program-adv-part2b-biological-supplement.pdf (dated **6 Aug 2026**) |
 | **Joseph R. Pecoraro, CFP** — net-new verified 2026-09-30 | **Beacon Pointe Advisors, LLC** — **47 Maple Street, Suite 306, Summit, NJ 07901** (the Summit office; corporate HQ Newport Beach, CA). **About 15 minutes from campus, the second-closest verified seat in the CRM after PGIM Newark** | **Wealth Advisor, 2020–present**; also Agent, Beacon Pointe Insurance Services, 2023–present. CFP. **Seat honesty: tier 3 (wealth/planning). Not a markets seat.** He is here for geography: he is close enough to walk into the trading room | **BS, Business Administration, Finance, Seton Hall University. PRINTED by the firm** in its Part 2B (revised **June 2026**). **Year of birth 1991, PRINTED.** **Approximate class year ~2013, band ~2012–2014, DERIVED FROM THE BIRTH YEAR ALONE, NOT PRINTED.** The 2B lists only 2020 onward, so there is no career-start anchor. **This is the weakest derivation of the two and is flagged as such. NO DRAFT ASSERTS A YEAR** | drafted (CF, 2026-10-11) | — | **CF Tue 2026-10-13** (Forum, LinkedIn 298/300) → CF2 Wed 2026-10-21. Earlier note: Best future use: **one in-person seat on a spring 2027 careers-night or networking night**, once a room exists. He is the cheapest "yes, I'll come to campus" in the file | https://beaconpointe.com/wp-content/uploads/2026/06/B011_NYNJ_ADV2B_06292026.pdf |
 
 **How the year was handled.** This is the 2026-09-21 working standard, not a new one. A class year is accepted when it is **derived from an anchor the
@@ -1536,7 +1619,7 @@ Source: https://en.wikipedia.org/wiki/Scott_Rothbort
 | Send | Draft | Who | Ask | Channel | Follow-up | Then |
 |---|---|---|---|---|---|---|
 | Wed 2026-10-29 | **BN** | Steven Catudal '20, Oliver Wyman | 30-min Zoom, two analysts | LinkedIn, **297/300** | BN2 Wed 2026-11-19 | quiet Wed 2026-12-10 |
-| Wed 2026-11-05 | **BO** | Frank T. Cannone J.D. '91, FBT Gibbons | 30-min Zoom, two analysts | **Email — published address** | BO2 Wed 2026-11-26 | quiet Wed 2026-12-17 |
+| **Thu** 2026-11-05 (weekday label corrected 10-12) | **BO** | Frank T. Cannone J.D. '91, FBT Gibbons | 30-min Zoom, two analysts | **Email — published address** | **BO2-R Wed 2026-12-02** (moved off Thanksgiving 10-12) | quiet Wed 2026-12-16 |
 
 **The queue is now eight consecutive Wednesdays deep, one send per week, 09-17 through 11-05.** BN shares Wed 10-29 with
 BL2, and BO shares Wed 11-05 with BK2 — **both collisions are a follow-up next to a first touch, which opens no second
@@ -1630,7 +1713,7 @@ that Center's Hall of Fame**, which he lists in his own professional record.
 - **It states no AUM figure, no terminal count and no analyst headcount.** The governance line carries the paragraph.
 - **It does not use "as a fellow Pirate."**
 
-**Follow-up trigger:** no reply by **Wed 2026-11-26** → send BO2.
+**Follow-up trigger:** ~~no reply by Wed 2026-11-26 → send BO2.~~ **SUPERSEDED 2026-10-12: 11-26 is Thanksgiving. No reply by Wed 2026-12-02 → send BO2-R (2026-10-12 block), which replaces the BO2 text below.**
 
 ### Draft BO2 — Cannone follow-up (send Wed 2026-11-26 if no reply)
 

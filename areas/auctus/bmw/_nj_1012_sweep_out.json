@@ -4,8 +4,8 @@
 "started": "2026-10-12 10:52:01",
 "total": 510,
 "todo_this_run": 289,
-"done_this_run": 70,
-"updated": "2026-10-12 11:17:24"
+"done_this_run": 140,
+"updated": "2026-10-12 11:19:40"
 },
 "Township of Aberdeen": {
 "code": "AB4052",
@@ -3575,6 +3575,828 @@
 "n_rows": 0,
 "n_law_links": 0,
 "latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"City of Millville": {
+"code": "MI1908",
+"status": 200,
+"attempts": 2,
+"n_rows": 21,
+"n_law_links": 21,
+"latest_adopted": "2026-09-01",
+"hits": [],
+"recent_all": []
+},
+"Borough of Moonachie": {
+"code": "MO4066",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2024-04-25",
+"hits": [],
+"recent_all": []
+},
+"Township of Montville": {
+"code": "MO0752",
+"status": 200,
+"attempts": 1,
+"n_rows": 25,
+"n_law_links": 25,
+"latest_adopted": "2026-09-22",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-28",
+"adopted": "2026-09-22",
+"subject": "Appropriation (NCM)"
+},
+{
+"ord": "Ord. No. 2026-29",
+"adopted": "2026-09-22",
+"subject": "Fee Schedule Amendment"
+},
+{
+"ord": "Ord. No. 2026-30",
+"adopted": "2026-09-22",
+"subject": "Salaries (NCM)"
+},
+{
+"ord": "Ord. No. 2026-31",
+"adopted": "2026-09-22",
+"subject": "Appropriation (NCM)"
+}
+]
+},
+"Township of Montclair": {
+"code": "MO0769",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Moorestown": {
+"code": "MO1116",
+"status": 200,
+"attempts": 1,
+"n_rows": 7,
+"n_law_links": 7,
+"latest_adopted": "2026-09-28",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 22-2026",
+"adopted": "2026-09-28",
+"subject": "Abandons ROW (NCM)"
+},
+{
+"ord": "Ord. No. 23-2026",
+"adopted": "2026-09-28",
+"subject": "Administration of Government: Committees, Commissions and Other Agencies Amendment"
+},
+{
+"ord": "Ord. No. 24-2026",
+"adopted": "2026-09-28",
+"subject": "Amusement Games"
+},
+{
+"ord": "Ord. No. 25-2026",
+"adopted": "2026-09-28",
+"subject": "Municipal Complex"
+}
+]
+},
+"Township of Morris": {
+"code": "MO0306",
+"status": 200,
+"attempts": 1,
+"n_rows": 10,
+"n_law_links": 10,
+"latest_adopted": "2026-05-20",
+"hits": [],
+"recent_all": []
+},
+"Borough of Morris Plains": {
+"code": "MO0731",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Mount Arlington": {
+"code": "MO1481",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Town of Morristown": {
+"code": "MO0747",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-09-08",
+"hits": [],
+"recent_all": []
+},
+"Borough of Montvale": {
+"code": "MO0150",
+"status": 200,
+"attempts": 2,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-14",
+"hits": [],
+"recent_all": []
+},
+"Township of Mount Olive": {
+"code": "MO0360",
+"status": 200,
+"attempts": 1,
+"n_rows": 16,
+"n_law_links": 16,
+"latest_adopted": "2026-09-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 29-2026",
+"adopted": "2026-09-15",
+"subject": "Documents, Fees for Copies of Amendment"
+}
+]
+},
+"Borough of Mountain Lakes": {
+"code": "MO1514",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-05-11",
+"hits": [],
+"recent_all": []
+},
+"Township of Mullica": {
+"code": "MU0269",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-08-25",
+"hits": [],
+"recent_all": []
+},
+"Township of Neptune": {
+"code": "NE0517",
+"status": 200,
+"attempts": 1,
+"n_rows": 27,
+"n_law_links": 27,
+"latest_adopted": "2026-07-13",
+"hits": [],
+"recent_all": []
+},
+"Borough of Neptune City": {
+"code": "NE0577",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-02-09",
+"hits": [],
+"recent_all": []
+},
+"Borough of Netcong": {
+"code": "NE0413",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-07-09",
+"hits": [],
+"recent_all": []
+},
+"Township of New Hanover": {
+"code": "NE1374",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Municipal Clerks of New Jersey Desk Reference": {
+"code": "MU4129",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"NJLM Ordinance and Shared Services Library": {
+"code": "NE3548",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of New Milford": {
+"code": "NE0287",
+"status": 200,
+"attempts": 1,
+"n_rows": 20,
+"n_law_links": 20,
+"latest_adopted": "2026-06-08",
+"hits": [],
+"recent_all": []
+},
+"Township of Mount Holly": {
+"code": "MO1235",
+"status": 200,
+"attempts": 2,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2021-11-08",
+"hits": [],
+"recent_all": []
+},
+"Borough of Mount Ephraim": {
+"code": "MO0405",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Mount Laurel": {
+"code": "MO0794",
+"status": 200,
+"attempts": 2,
+"n_rows": 6,
+"n_law_links": 6,
+"latest_adopted": "2026-06-15",
+"hits": [],
+"recent_all": []
+},
+"City of Newark": {
+"code": "NE4043",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-23",
+"hits": [
+{
+"lf": "LF2820635",
+"ord": "Ord. No. 6PSF-F, 09-23-2026",
+"adopted": "2026-09-23",
+"subject": "Title XIX, Rent Control; Adds Chapter 4: Prohibiting the Imposition of Certain Brokerage Costs Upon Residential Tenants",
+"filename": "Ord. No. 6PSF-F, 09-23-2026 Prohibited Brokerage Costs on Residential Tenants",
+"scan_date": "2026-09-29",
+"type": "Ordinance",
+"pdf": "https://ecode360.com/NE4043/laws/LF2820635.pdf"
+}
+],
+"recent_all": [
+{
+"ord": "Ord. No. 6PSF-F, 09-23-2026",
+"adopted": "2026-09-23",
+"subject": "Title XIX, Rent Control; Adds Chapter 4: Prohibiting the Imposition of Certain Brokerage Costs Upon Residential Tenants"
+}
+]
+},
+"Borough of Newfield": {
+"code": "NE0351",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-08-13",
+"hits": [],
+"recent_all": []
+},
+"Town of Newton": {
+"code": "NE2921",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2026-09-16",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-16",
+"adopted": "2026-09-16",
+"subject": "Vehicles and Traffic Amendment"
+}
+]
+},
+"Borough of North Arlington": {
+"code": "NO0519",
+"status": 200,
+"attempts": 1,
+"n_rows": 7,
+"n_law_links": 7,
+"latest_adopted": "2026-03-12",
+"hits": [],
+"recent_all": []
+},
+"Township of North Brunswick": {
+"code": "NO0467",
+"status": 200,
+"attempts": 1,
+"n_rows": 13,
+"n_law_links": 13,
+"latest_adopted": "2026-08-24",
+"hits": [],
+"recent_all": []
+},
+"Borough of North Caldwell": {
+"code": "NO0390",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of North Haledon": {
+"code": "NO1017",
+"status": 200,
+"attempts": 1,
+"n_rows": 12,
+"n_law_links": 12,
+"latest_adopted": "2026-07-15",
+"hits": [],
+"recent_all": []
+},
+"Borough of North Plainfield": {
+"code": "NO4107",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"City of North Wildwood": {
+"code": "NO0238",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-08-18",
+"hits": [],
+"recent_all": []
+},
+"City of Northfield": {
+"code": "NO0505",
+"status": 200,
+"attempts": 1,
+"n_rows": 6,
+"n_law_links": 6,
+"latest_adopted": "2026-09-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 15-2026",
+"adopted": "2026-09-15",
+"subject": "Towing Amendment"
+}
+]
+},
+"Borough of Northvale": {
+"code": "NO0335",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Norwood": {
+"code": "NO1735",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Nutley": {
+"code": "NU0665",
+"status": 200,
+"attempts": 1,
+"n_rows": 16,
+"n_law_links": 16,
+"latest_adopted": "2026-09-01",
+"hits": [],
+"recent_all": []
+},
+"Borough of Oakland": {
+"code": "OA0088",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Oaklyn": {
+"code": "OA0494",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Ocean": {
+"code": "OC2941",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-06-16",
+"hits": [],
+"recent_all": []
+},
+"Ocean City": {
+"code": "OC4044",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Ocean Gate": {
+"code": "OC1114",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Oceanport": {
+"code": "OC0304",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-10",
+"hits": [],
+"recent_all": []
+},
+"Borough of Ogdensburg": {
+"code": "OG4109",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-09-14",
+"hits": [],
+"recent_all": []
+},
+"Township of Old Bridge": {
+"code": "OL0845",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Old Tappan": {
+"code": "OL1906",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2026-09-08",
+"hits": [],
+"recent_all": []
+},
+"Township of Oldmans": {
+"code": "OL1609",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Oradell": {
+"code": "OR1088",
+"status": 200,
+"attempts": 1,
+"n_rows": 22,
+"n_law_links": 22,
+"latest_adopted": "2026-06-23",
+"hits": [],
+"recent_all": []
+},
+"Orange Township": {
+"code": "OR0804",
+"status": 200,
+"attempts": 1,
+"n_rows": 22,
+"n_law_links": 22,
+"latest_adopted": "2026-07-01",
+"hits": [],
+"recent_all": []
+},
+"Township of Oxford": {
+"code": "OX0459",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-06-17",
+"hits": [],
+"recent_all": []
+},
+"Borough of Palisades Park": {
+"code": "PA1089",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2021-03-23",
+"hits": [],
+"recent_all": []
+},
+"Borough of Palmyra": {
+"code": "PA0254",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2026-06-15",
+"hits": [],
+"recent_all": []
+},
+"Borough of Paramus": {
+"code": "PA1376",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Park Ridge": {
+"code": "PA0433",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-22",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-030",
+"adopted": "2026-09-22",
+"subject": "Parking Lots, Municipal Amendment"
+},
+{
+"ord": "Ord. No. 2026-031",
+"adopted": "2026-09-22",
+"subject": "Zoning Amendment"
+}
+]
+},
+"Borough of New Providence": {
+"code": "NE1158",
+"status": 200,
+"attempts": 2,
+"n_rows": 8,
+"n_law_links": 8,
+"latest_adopted": "2026-09-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-11",
+"adopted": "2026-09-15",
+"subject": "Fire Department Amendment"
+},
+{
+"ord": "Ord. No. 2026-12",
+"adopted": "2026-09-15",
+"subject": "Fire Prevention Amendment"
+}
+]
+},
+"Township of Parsippany-Troy Hills": {
+"code": "PA0882",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"City of Passaic": {
+"code": "PA1001",
+"status": 200,
+"attempts": 2,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-09-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2536-26",
+"adopted": "2026-09-15",
+"subject": "Vehicles and Traffic Amendment"
+}
+]
+},
+"City of Paterson": {
+"code": "PA1437",
+"status": 200,
+"attempts": 2,
+"n_rows": 9,
+"n_law_links": 9,
+"latest_adopted": "2026-09-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 26-009",
+"adopted": "2026-09-15",
+"subject": "Construction Codes, Uniform Amendment"
+},
+{
+"ord": "Ord. No. 26-011",
+"adopted": "2026-09-15",
+"subject": "Police Division: Establishment and Organization Amendment; Special Police Officers Amendment; Class Two Special Law Enfo"
+}
+]
+},
+"Borough of Peapack & Gladstone": {
+"code": "PE4110",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Paulsboro": {
+"code": "PA0266",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Pemberton": {
+"code": "PE0435",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Pemberton": {
+"code": "PE0869",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2025-09-03",
+"hits": [],
+"recent_all": []
+},
+"Borough of Pennington": {
+"code": "PE1744",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Penns Grove": {
+"code": "PE0949",
+"status": 200,
+"attempts": 1,
+"n_rows": 88,
+"n_law_links": 88,
+"latest_adopted": "2023-12-19",
+"hits": [],
+"recent_all": []
+},
+"Township of Pennsauken": {
+"code": "PE0635",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Pequannock": {
+"code": "PE0939",
+"status": 200,
+"attempts": 1,
+"n_rows": 14,
+"n_law_links": 14,
+"latest_adopted": "2026-09-08",
+"hits": [],
+"recent_all": []
+},
+"City of Perth Amboy": {
+"code": "PE0514",
+"status": 200,
+"attempts": 1,
+"n_rows": 7,
+"n_law_links": 7,
+"latest_adopted": "2026-09-09",
+"hits": [],
+"recent_all": []
+},
+"Town of Phillipsburg": {
+"code": "PH0098",
+"status": 200,
+"attempts": 1,
+"n_rows": 9,
+"n_law_links": 9,
+"latest_adopted": "2026-08-11",
+"hits": [],
+"recent_all": []
+},
+"Township of Pilesgrove": {
+"code": "PI0253",
+"status": 200,
+"attempts": 1,
+"n_rows": 19,
+"n_law_links": 19,
+"latest_adopted": "2026-09-22",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-13",
+"adopted": "2026-09-22",
+"subject": "Alcoholic Beverages: Licensing Amendment"
+}
+]
+},
+"Borough of Pine Beach": {
+"code": "PI1165",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-03-13",
+"hits": [],
+"recent_all": []
+},
+"Township of Piscataway": {
+"code": "PI0646",
+"status": 200,
+"attempts": 1,
+"n_rows": 8,
+"n_law_links": 8,
+"latest_adopted": "2026-08-11",
 "hits": [],
 "recent_all": []
 }
