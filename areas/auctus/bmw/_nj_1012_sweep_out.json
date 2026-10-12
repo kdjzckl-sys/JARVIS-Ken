@@ -4,8 +4,8 @@
 "started": "2026-10-12 10:52:01",
 "total": 510,
 "todo_this_run": 510,
-"done_this_run": 21,
-"updated": "2026-10-12 10:53:19"
+"done_this_run": 31,
+"updated": "2026-10-12 10:54:29"
 },
 "Township of Aberdeen": {
 "code": "AB4052",
@@ -262,6 +262,164 @@
 "n_rows": 24,
 "n_law_links": 24,
 "latest_adopted": "2025-12-09",
+"hits": [],
+"recent_all": []
+},
+"Borough of Bay Head": {
+"code": "BA1546",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"City of Bayonne": {
+"code": "BA2788",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Beach Haven": {
+"code": "BE0382",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Beachwood": {
+"code": "BE0372",
+"status": 200,
+"attempts": 1,
+"n_rows": 24,
+"n_law_links": 24,
+"latest_adopted": "2026-09-16",
+"hits": [
+{
+"lf": "LF2815115",
+"ord": "Ord. No. 2026-20",
+"adopted": "2026-09-16",
+"subject": "Building and Housing Amendment",
+"filename": "Ord 2026-20 ADOPT Chap 10 Ord Payment Required Revised",
+"scan_date": "2026-09-23",
+"type": "Ordinance",
+"pdf": "https://ecode360.com/BE0372/laws/LF2815115.pdf"
+},
+{
+"lf": "LF2815114",
+"ord": "Ord. No. 2026-21",
+"adopted": "2026-09-16",
+"subject": "Development Regulations Amendment",
+"filename": "ORD 2026-21 ADOPT Chp17-12 Issuance of Permit; Fee. - CCO resale of home",
+"scan_date": "2026-09-23",
+"type": "Ordinance",
+"pdf": "https://ecode360.com/BE0372/laws/LF2815114.pdf"
+}
+],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-20",
+"adopted": "2026-09-16",
+"subject": "Building and Housing Amendment"
+},
+{
+"ord": "Ord. No. 2026-21",
+"adopted": "2026-09-16",
+"subject": "Development Regulations Amendment"
+},
+{
+"ord": "Ord. No. 2026-23",
+"adopted": "2026-09-16",
+"subject": "General Licensing Amendment"
+},
+{
+"ord": "Ord. No. 2026-24",
+"adopted": "2026-09-16",
+"subject": "General Licensing Amendment"
+},
+{
+"ord": "Ord. No. 2026-25",
+"adopted": "2026-09-16",
+"subject": "General Licensing Amendment"
+},
+{
+"ord": "Ord. No. 2026-26",
+"adopted": "2026-09-16",
+"subject": "General Licensing Amendment"
+}
+]
+},
+"Township of Bedminster": {
+"code": "BE4090",
+"status": 200,
+"attempts": 1,
+"n_rows": 16,
+"n_law_links": 16,
+"latest_adopted": "2026-09-08",
+"hits": [],
+"recent_all": []
+},
+"Township of Belleville": {
+"code": "BE4059",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-09-22",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 35-26 (2026-09-22)",
+"adopted": "2026-09-22",
+"subject": "Easement (NCM)"
+}
+]
+},
+"Borough of Bellmawr": {
+"code": "BE0365",
+"status": 200,
+"attempts": 1,
+"n_rows": 9,
+"n_law_links": 9,
+"latest_adopted": "2026-06-25",
+"hits": [],
+"recent_all": []
+},
+"Borough of Belmar": {
+"code": "BE4028",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Town of Belvidere": {
+"code": "BE0829",
+"status": 200,
+"attempts": 2,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-04-13",
+"hits": [],
+"recent_all": []
+},
+"Borough of Bergenfield": {
+"code": "BE1383",
+"status": 200,
+"attempts": 1,
+"n_rows": 15,
+"n_law_links": 15,
+"latest_adopted": "2026-09-01",
 "hits": [],
 "recent_all": []
 }
