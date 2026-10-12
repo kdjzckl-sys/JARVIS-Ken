@@ -1,5 +1,8 @@
 {
   "editor:download-attachments": [
     { "modifiers": ["Ctrl", "Shift"], "key": "D" }
+  ],
+  "templates:insert-template": [
+    { "modifiers": ["Alt"], "key": "T" }
   ]
 }

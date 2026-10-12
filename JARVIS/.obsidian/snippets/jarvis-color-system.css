@@ -114,6 +114,19 @@
 .nav-folder-title[data-path="wiki/raw/agents/pagani"],
 .nav-folder-title[data-path="wiki/raw/agents/maybach"] { border-left-color: var(--jc-altego); }
 
+/* Alt. Ego Notebook - Kenneth's own working notebook at the vault root */
+.nav-folder-title[data-path="Alt. Ego Notebook"] .tree-item-inner,
+.nav-file-title[data-path^="Alt. Ego Notebook/"]:not([data-path^="Alt. Ego Notebook/_templates/"]) .tree-item-inner {
+  color: var(--jc-altego);
+  font-style: normal;
+}
+.nav-folder-title[data-path="Alt. Ego Notebook"] { border-left-color: var(--jc-altego); }
+.nav-folder-title[data-path="Alt. Ego Notebook/_templates"] .tree-item-inner,
+.nav-file-title[data-path^="Alt. Ego Notebook/_templates/"] .tree-item-inner {
+  color: var(--jc-none);
+  font-style: italic;
+}
+
 /* ============================================================
    GREEN - Personal (self, money, network, learning)
    ============================================================ */

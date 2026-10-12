@@ -17,7 +17,7 @@ One color per lane. Four colors and a grey — nothing else is colored.
 **In the file explorer** — on the agent folders under `wiki/raw/agents/`, because the path is the only place the lane is written down:
 
 - Blue: mercedes, bmw, aston, rolls, cruise, dyno, spotter
-- Red: bugatti, ferrari, midas, pagani, maybach
+- Red: bugatti, ferrari, midas, pagani, maybach, and the `Alt. Ego Notebook/` folder at the vault root (its `_templates/` stay grey)
 - Green: kenny, berkshire, bolt, ford, structuro, ultron, vision, extro
 - Yellow: chairman
 - Grey: hermes-mail, and all of `raw/web`, `raw/manual`, `raw/chats`

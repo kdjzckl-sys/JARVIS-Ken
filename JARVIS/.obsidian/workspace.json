@@ -35,14 +35,27 @@
             "id": "e3c776ca9d2620b5",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "Alt. Ego Notebook/00 Home.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "00 Home"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -213,8 +226,16 @@
       "bases:Create new base": false
     }
   },
-  "active": "4ca32c78318b6119",
+  "active": "d67956720d37fc96",
   "lastOpenFiles": [
+    "Alt. Ego Notebook/00 Home.md",
+    "Alt. Ego Notebook/01 Quick Capture.md",
+    "Alt. Ego Notebook/02 Features.md",
+    "Alt. Ego Notebook/03 Marketing.md",
+    "Alt. Ego Notebook/04 Investor Outreach.md",
+    "Alt. Ego Notebook/05 Partners & Advisors.md",
+    "Alt. Ego Notebook/06 User Research.md",
+    "Alt. Ego Notebook/07 Brand & Story.md",
     "wiki/raw/agents/bugatti/2026-07-28-verification-layer-cohort-sweep.md",
     "wiki/raw/agents/mercedes/2026-07-28-resi-brokerage-fresh-geo.md",
     "wiki/raw/agents/spotter/2026-07-28-sureflow-diff-jordan-platten-affluent.md",
@@ -234,17 +255,9 @@
     "wiki/raw/web/2026-07-12-automation-without-understanding.md",
     "wiki/raw/web/2026-07-12-migrating-a-production-ai-agent-to-gpt-5-6-2-2x-faster-27-ch.md",
     "wiki/raw/web/2026-07-12-claude-code-sends-33k-tokens-before-reading-the-prompt-openc.md",
-    "wiki/raw/web/2026-07-12-the-one-step-trap-in-ai-research.md",
-    "wiki/raw/agents/maybach/2026-07-12-altego-rollup.md",
     "wiki/raw/agents/maybach/2026-07-12-altego-rollup.md.tmp.48328.c78b96387ce3",
-    "wiki/raw/agents/rolls/2026-07-12-auctus-rollup.md",
-    "wiki/raw/agents/kenny/2026-07-12-markets-postclose.md",
-    "wiki/raw/agents/kenny/2026-07-12-markets-close.md",
     "wiki/raw/agents/kenny/2026-07-12-markets-close.md.tmp.40152.11cb28e6c5c5",
-    "wiki/raw/agents/kenny/2026-07-12-markets-preclose.md",
     "wiki/raw/agents/ultron/2026-07-11-rev-engine-funnel.md.tmp.3516.1d2acbfa4fd2",
-    "wiki/raw/agents/aston/2026-07-12-auctus-feedback-loop-re-hooks.md",
-    "wiki/raw/agents/ultron/2026-07-11-rev-engine-neon-backend.md",
     "Untitled.canvas",
     "Untitled 1.base",
     "Untitled.base",
