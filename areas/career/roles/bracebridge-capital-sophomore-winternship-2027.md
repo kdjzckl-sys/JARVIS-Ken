@@ -2,7 +2,8 @@
 employer: Bracebridge Capital, LLC
 role: "2027 Sophomore Winternship"
 lane: s-and-t
-status: open
+status: killed
+drop_reason: "Kenneth 2026-10-12: 'no bracebridge'. Not applying; firm-level call."
 term: "One week, January 4-8, 2027 (Boston)"
 class_years: "\"Sophomores with top academic credentials\" · \"No previous experience in finance is necessary\" · form grad-year options 2027-2030"
 eligible: yes

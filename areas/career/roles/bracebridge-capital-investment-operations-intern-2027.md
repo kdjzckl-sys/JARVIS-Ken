@@ -2,7 +2,8 @@
 employer: Bracebridge Capital, LLC
 role: "Summer 2027 Investment Operations Intern"
 lane: s-and-t
-status: watch
+status: killed
+drop_reason: "Kenneth 2026-10-12: 'no bracebridge'. Not applying; firm-level call."
 term: "Summer 2027"
 class_years: "stated: none. 'a talented undergraduate student'; 'Academic achievement in pursuit of a BS/BA in Accounting, Finance or related fields'"
 eligible: yes
