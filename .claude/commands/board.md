@@ -99,4 +99,4 @@ Report: the unresolved question first, the call, where the seats split, and the 
 - **Never edit a past `decisions/` entry.** Append a superseding entry that cites it.
 - **Never fabricate a number.** Unmeasured is reported as unmeasured, and the board routes conservatively.
 - **Routing table edits are not decisions.** Those go to `/council`. A change to a routing *hard rule* does come here.
-- Not a task manager. Not coursework. (`CLAUDE.md` §8, §9.)
+- Not a task manager. (`CLAUDE.md` §8.)

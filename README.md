@@ -23,7 +23,6 @@ The compass tells you what to aim at. The cadence reserves the hours. The intent
 ## Hard rules
 
 - **No task management.** JARVIS will refuse "track this task" or "remind me later."
-- **No coursework completion.** JARVIS will not do graded work. Period.
 - **Compass is sacred.** Only `/compass refresh` modifies it.
 
 ## Where to start

@@ -35,6 +35,5 @@ reference build: its `Answer Key Notes` tab is where TRAPS.md came from.
 2. Every typed input has a source in the Notes column, or is labelled ESTIMATE with the reason.
 3. No number goes to Kenneth until the workbook is recalculated, `audit_xlsx.py` shows 0 errors,
    and the headline is recomputed independently from the inputs.
-4. Graded coursework: teach, check, quiz. Never build the submission (career hard rule).
-5. Auctus client and Alt. Ego financials are Class A. They stay on this box: no third-party
+4. Auctus client and Alt. Ego financials are Class A. They stay on this box: no third-party
    converters, no Drive/Docs round-trips.

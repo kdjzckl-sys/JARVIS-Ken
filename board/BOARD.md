@@ -192,7 +192,6 @@ An `OVERDUE` line means a bet was placed, the date to check it came, and nobody 
 - **Never fabricate a number.** An unmeasured cost is reported as unmeasured and the board decides conservatively. A fabricated figure in a decision record poisons every retro that reads it later.
 - **Protected dissent is never dropped for length.** If the brief must be cut, cut the agreement.
 - **Not a task manager.** The Board produces decisions, not tracked work (`CLAUDE.md` §8).
-- **No coursework.** Unchanged (`CLAUDE.md` §9).
 
 ---
 

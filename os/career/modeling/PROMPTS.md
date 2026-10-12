@@ -76,8 +76,7 @@ Beta is a coefficient, not a percentage.
 - **Input:** [file path].
 - **Output:** `audit_xlsx.py` result; the TRAPS.md walk (clean / hit / n/a with cells); independent recompute of the
   headline; findings ranked by $/share impact, each with the fix.
-- **Exceptions:** the audited file is not edited. A corrected `_v2` only on request. If it is graded coursework,
-  findings are explained so Kenneth fixes them himself.
+- **Exceptions:** the audited file is not edited. A corrected `_v2` only on request.
 
 ## 9. Filing extraction
 
@@ -86,10 +85,9 @@ Beta is a coefficient, not a percentage.
 - **Output:** a tidy table (line, period, value, units, filing, page or tag) ready to paste into Market Data.
 - **Exceptions:** restated periods are flagged with both values; figures from a deck rather than a filing are marked as such.
 
-## 10. Teach (coursework-safe)
+## 10. Teach
 
 - **Context:** learning [concept] for [class / interview].
 - **Input:** Kenneth's own attempt or question.
-- **Output:** the mechanic explained on a small worked example that is not the assignment; his file audited
+- **Output:** the mechanic explained on a small worked example; his file audited
   (prompt 8); quiz questions with the answers held back until he answers.
-- **Exceptions:** never fills in the graded template or writes the graded deliverable.

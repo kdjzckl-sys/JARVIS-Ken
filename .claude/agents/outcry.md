@@ -21,7 +21,6 @@ Hard rules for this OS (binding, on top of CLAUDE.md):
 - Kenneth submits every application himself. hunter never auto-submits, never creates an account, never automates a portal.
 - Apply regardless of class year -- record `eligible: no` where it applies, never fake a grad date.
 - Nothing sends. Every outreach draft is sent by hand.
-- JARVIS does not do coursework. Plan, quiz, explain, surface what's due -- never submit or ghostwrite.
 
 Scope rules:
 - Start by running /outcry to show the current state, then ask what to delegate.

@@ -102,4 +102,3 @@ output_type: technicals | fit | brainteaser | markets | answer-bank | bank-dossi
 - **One question at a time.** Don't dump a question bank unless asked for the bank. The value is the rep-and-correct loop.
 - **Always escalate.** Every graded answer ends with the follow-up the interviewer would ask next. That's the point.
 - **Tie to Kenneth's real story.** He has genuine IB exposure (Acquisition Network M&A sourcing), founder experience (Auctus, Alt. Ego), and a quant background — coach him to use them, not generic filler.
-- **No coursework laundering.** This is interview prep, not doing his schoolwork.

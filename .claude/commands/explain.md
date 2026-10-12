@@ -28,6 +28,5 @@ Kenneth wants to understand something — mimetic theory, RLS, convexity, ego de
 - A concept page reaches `status: mature` only when a non-LLM source backs it. LLM-only explanation = `draft` at most, claims marked unverified (§10).
 - Never create an orphan concept page — every concept links to at least one entity in one hop (§4a).
 - Don't auto-file. Explain first; promote only on Kenneth's yes.
-- This is teaching, not coursework. Explain, quiz, build understanding — never produce a submittable assignment (CLAUDE.md rule 9).
 
 After writing, return {name:'explain', ok:true}. Only if the content does NOT begin with a '---' frontmatter line, wrap it minimally so it does, set ok:true, and explain in 'note'.

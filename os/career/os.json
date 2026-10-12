@@ -54,7 +54,7 @@
     },
     {
       "id": "gordon",
-      "role": "financial modeling -- builds, audits and stress-tests model files (DCF, comps, 3-statement, LBO, accretion/dilution); never backsolves; teach-only on graded coursework",
+      "role": "financial modeling -- builds, audits and stress-tests model files (DCF, comps, 3-statement, LBO, accretion/dilution); never backsolves",
       "interactive": true,
       "interactive_why": "Invoked in-session or by outcry on request; builds files when asked, never on a schedule.",
       "shared_with": "self",
@@ -159,8 +159,7 @@
   "hard_rules": [
     "Kenneth submits every application himself. hunter never auto-submits, never creates an account, never automates a portal.",
     "Apply regardless of class year -- record `eligible: no` where it applies, never fake a grad date.",
-    "Nothing sends. Every outreach draft is sent by hand.",
-    "JARVIS does not do coursework. Plan, quiz, explain, surface what's due -- never submit or ghostwrite."
+    "Nothing sends. Every outreach draft is sent by hand."
   ],
   "systems": [
     {

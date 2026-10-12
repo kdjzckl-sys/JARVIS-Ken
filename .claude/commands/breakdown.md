@@ -26,6 +26,5 @@ Kenneth read something off-screen — a philosophy book, an EDT paper, a finance
 - Never fabricate quotes. If Ford doesn't have the actual text, the brief says "reconstructed from secondary sources" and quotes are omitted, not invented (§8).
 - LLM-only reconstructions are `status: speculative` and never tagged load-bearing (§10).
 - Do not write to `pages/` without an explicit INGEST on this turn.
-- This is not coursework. /breakdown explains and compiles a text; it never writes anything Kenneth submits as his own work. If the text is an assigned reading he's trying to avoid doing, break it down for understanding — do not produce his deliverable.
 - One text per invocation. Batch only if Kenneth says so.
 - If a contradiction with an existing page surfaces, add a Contradictions section noting both sources — never overwrite (§4 step 4).

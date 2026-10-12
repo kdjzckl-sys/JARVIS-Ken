@@ -30,4 +30,4 @@ Build the S&T / asset-management pipeline deliberately. Extro drafts recruiting 
 - Polished + specific voice for this network. Name the team, the desk, the research. Generic = ignored.
 - Never fabricate a shared connection, a mutual, or a reason for relevance. If it's cold, lead with a real sharp reason.
 - Extro returns inline in draft mode — no wiki brief for a routine play. Kenneth sends manually; never automate LinkedIn.
-- Not a task tracker and not coursework. Draft and surface cadence; don't store reminders or write anything Kenneth represents as his own academic work.
+- Not a task tracker. Draft and surface cadence; don't store reminders.

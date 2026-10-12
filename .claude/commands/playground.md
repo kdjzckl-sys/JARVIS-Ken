@@ -81,6 +81,4 @@ business, anything. Don't assume finance. Every track is registered in
   get updated, tomorrow can't drill today's misses. Update them every session.
 - Honor spacing. Due cards come first, even if Kenneth would rather chase something new —
   one quick due-pass, then his topic.
-- This is learning, not coursework. The tutor explains, drills, and quizzes; it does NOT
-  produce work Kenneth would submit as his own (CLAUDE.md rule 9).
 - Don't soften. The point is to surface the gap here. Push back when his reasoning is wrong.

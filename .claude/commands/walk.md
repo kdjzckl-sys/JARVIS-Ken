@@ -25,4 +25,3 @@ You named an instrument, company, or deal and the analysis you want. Kenny walks
 - Sensitivity is non-optional: name at least one driver and a directional magnitude.
 - Scenario over single-point where scenarios make sense (LBO IRRs, multi-year DCFs, recovery analysis).
 - Default inline. Save to the wiki only when the model is durable and likely to be revisited — ask if unsure. Don't orphan a wiki save: it links to the subject entity.
-- This is analysis for Kenneth, not coursework output. If the subject is a school assignment Kenneth is representing as his own work, walk the method and quiz him on it — do not produce the deliverable to submit.

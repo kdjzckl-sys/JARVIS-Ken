@@ -25,5 +25,4 @@ Turn rough notes into something Kenneth would actually send. Nissan writes it in
 - Never fabricate numbers, claims, or commitments. If a figure is needed and missing, flag it for Kenneth to fill.
 - First-person career or brand content ships with a **Fact-check** table (claim → source file) and a **Not claimed (deliberately)** list of the adjacent claims the evidence doesn't support.
 - Do not store the output as a wiki source or area note unless Kenneth explicitly asks — it's a send-it artifact.
-- This is not coursework. If the ask is an assignment Kenneth would represent as his own academic work, refuse.
 - High-stakes variants are strategic (posture/risk), never cosmetic. Don't pad a one-good-draft situation into a fake A/B.
