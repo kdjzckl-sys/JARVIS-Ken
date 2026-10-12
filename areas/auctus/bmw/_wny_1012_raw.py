@@ -1,4 +1,5 @@
 import sys, re, urllib.request, ssl
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 # usage: python _wny_1012_raw.py URL REGEX [maxhits]
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
 ctx = ssl.create_default_context()

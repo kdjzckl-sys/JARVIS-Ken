@@ -312,3 +312,10 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-12)
 [2026-10-12 10:51] extro FAILED — API max_turns: max_turns
+[2026-10-12T11:01:36] [P1] chairman escalation — jarvis: Fleet: 4 OSes live-erring simultaneously (career 14%, forge 9%, auctus 6%, altego 5%) + extro 11/44 in 7d crosses P2 threshold — systemic auth/runner issue  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-12-executive-brief.md
+[2026-10-12T11:01:48] [P0] chairman escalation — auctus: physical_address null Day 14 — 397 drafts frozen, HPD Lapse October window live NOW, first auto-send ever blocked on a 5-min config field  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-12-executive-brief.md
+[2026-10-12T11:02:07] [P1] chairman escalation — alt-ego: a16z speedrun SR008: leave-of-absence yes/no due by Nov 1 — priority window opens TODAY (Oct 12), full-time SF late Jan–Apr 2027 (entire spring semester)  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-12-executive-brief.md
+[2026-10-12T11:02:19] [P1] chairman escalation — career: Bracebridge Sophomore Winternship 10-16 noon + NEA Undergrad Fellowship 10-16 11:59pm PT — 5 days, 0 submitted all-time from 35+ packets  Brief: JARVIS/wiki/raw/agents/hunter/2026-10-11-hunter-daily.md
+[2026-10-12 11:02] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-11-markets-preclose-2.md (turns=12, cost=$1.9728)
+[2026-10-12T11:02:46] [P1] chairman escalation — career: Finance Networking Forum 10-27: pirate sends due Mon 10-12 (BZ/CA/CB/CC) + Tue 10-13 (CF Pecoraro) + Wed 10-14 (CD/CG) — Forum send window CLOSES Wed 10-14  Brief: JARVIS/wiki/raw/agents/pirate/2026-10-11-pirate-alumni.md
+[2026-10-12T11:03:04] [P1] chairman escalation — jarvis: Compass refresh 24d overdue — Auctus 15-call ramp = 10th consecutive 0-call miss, Oct 15 target expired, milestones are fiction; /compass refresh needed  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-12-executive-brief.md

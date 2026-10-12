@@ -44,7 +44,9 @@ blockquote { margin: 4px 0 8px; padding: 7px 10px; background: var(--tint); bord
 .cue { font-size: 8.6pt; color: var(--muted); margin: -4px 0 8px; }
 .box { display: inline-block; width: 9px; height: 9px; border: 1px solid #333; margin-right: 6px; vertical-align: -1px; }
 ul.check { list-style: none; padding-left: 2px; }
-.src li { font-size: 8.2pt; color: var(--muted); margin-bottom: 2px; word-break: break-word; }
+.email p { margin: 0 0 5px; } .email p:last-child { margin: 0; }
+ul.src { columns: 2; column-gap: 18px; }
+.src li { font-size: 7.8pt; line-height: 1.35; color: var(--muted); margin-bottom: 2px; word-break: break-word; break-inside: avoid; }
 .foot { margin-top: 10px; font-size: 7.8pt; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 5px; }
 </style></head><body>
 
@@ -119,7 +121,7 @@ ul.check { list-style: none; padding-left: 2px; }
 <h2 class="pb">1. Ben Biran: the full record</h2>
 <p class="muted small">Ben Matan Biran. LinkedIn <b>/in/benmbiran</b>, about 22.9K followers, 500+ connections, no public posts. Second-degree to you, with about 30 mutual connections including Paul Tscherednikov and Gregory Calnon, CFA. Employer dates are cross-checked against FINRA BrokerCheck, and the Akin Bay deals against press releases.</p>
 <table>
-<tr><th>Dates</th><th>Firm and role</th><th>What he says he did</th><th>Check</th></tr>
+<thead><tr><th>Dates</th><th>Firm and role</th><th>What he says he did</th><th>Check</th></tr></thead>
 <tr><td class="yr">Jul 2015 &ndash; Oct 2017</td><td><b>Moelis &amp; Company</b><br>Analyst</td><td>"Top-performing analyst offered promotion." 100+ transaction ideas; 5 closed deals totaling about $3B in value and about $20M in firm revenue.</td><td class="ok">FINRA: 7/27/15&ndash;10/17/17. Series 79.</td></tr>
 <tr><td class="yr">Oct 2017 &ndash; Jun 2019</td><td colspan="2" class="muted">Not on his profile. Don't ask about it.</td><td></td></tr>
 <tr><td class="yr">Jun &ndash; Dec 2019</td><td><b>Houlihan Lokey</b><br>Financial Analyst</td><td>Transaction opinions, board advisory, restructuring, M&amp;A. Cites the ~$1B Exela take-private, the ~$1B Willis Lease Finance take-private and the $43B Apollo&ndash;Athene fairness opinion. Clients included New Mountain.</td><td class="ok">FINRA: 7/10/19&ndash;1/7/20.</td></tr>
@@ -135,13 +137,15 @@ ul.check { list-style: none; padding-left: 2px; }
   <li><b>minds + assembly, 2023.</b> A healthcare marketing agency. Amulet Capital Partners made the investment, with Audax Private Debt providing a unitranche facility. Akin Bay was the company's exclusive financial advisor. Houlihan Lokey later advised m+a on its 2024 BOLDSCIENCE combination. That's a different deal; don't mix them up.</li>
 </ul>
 
+<div class="callout"><b>Hypothesis to test, not assert:</b> Biran Capital's book is a mix of public-market positions and direct or co-investments in lower-middle-market companies, the kind of deals Akin Bay ran. Question 1 on page 1 tests this without making you look like you're guessing.</div>
+
 <h3>How he'll think</h3>
-<p>He has spent ten years on lower-middle-market M&amp;A, restructuring and fairness opinions, then biotech capital-raising. Expect him to care about three things: Excel that ties, a one-page memo that leads with the answer, and the difference between price and value. A fairness-opinion banker's reflex is to triangulate: DCF, comps and precedents, and why they disagree. If you pitch something, he will find the method that doesn't support you within two questions. Raise it yourself first.</p>
+<p>His path: M&amp;A at Moelis, fairness opinions and restructuring at Houlihan, lower-middle-market sell-side at Akin Bay, then biotech capital-raising. Expect him to care about three things: Excel that ties, a one-page memo that leads with the answer, and the difference between price and value. A fairness-opinion banker's reflex is to triangulate: DCF, comps and precedents, and why they disagree. If you pitch something, he will find the method that doesn't support you within two questions. Raise it yourself first.</p>
 
 <!-- ============ BIRAN CAPITAL ============ -->
 <h2>2. Biran Capital: what's knowable</h2>
 <table>
-<tr><th style="width:24%">Item</th><th>What the record shows</th></tr>
+<thead><tr><th style="width:24%">Item</th><th>What the record shows</th></tr></thead>
 <tr><td>What it is</td><td>"Principal investing firm" (Ben's words). A principal firm invests its own capital rather than outside LP money.</td></tr>
 <tr><td>LinkedIn page</td><td>Investment Management &middot; New York, NY 10025 (Upper West Side) &middot; privately held &middot; 0&ndash;1 employees, 3 associated members (New York, Montreal, India) &middot; about 1&ndash;1.5K followers &middot; no website, no About text.</td></tr>
 <tr><td>Listed specialties</td><td>Hedge funds, private equity, private credit, public equity and credit, loans, bonds. That's broad. Find out what's actually in the book.</td></tr>
@@ -149,8 +153,6 @@ ul.check { list-style: none; padding-left: 2px; }
 <tr><td>Regulatory footprint</td><td>No SEC-registered adviser by that name (IAPD search). No EDGAR filing mentions "Biran Capital" (full text, 2022&ndash;2026). Both are consistent with investing his own or family capital, which doesn't require registration. It also means AUM, strategy and track record are all unknown until you ask.</td></tr>
 <tr><td>Past hiring</td><td>An earlier LinkedIn post sought a CFO with 7&ndash;10 years' experience (financial planning, audits, compliance, bank relationships). Date not captured.</td></tr>
 </table>
-
-<div class="callout"><b>Hypothesis to test, not assert:</b> the book is a mix of public-market positions and direct or co-investments in lower-middle-market companies, the deals Akin Bay ran. Question 1 on page 1 tests this without making you look like you're guessing.</div>
 
 <h3>Diligence: you're evaluating them too</h3>
 <ul>
@@ -160,13 +162,11 @@ ul.check { list-style: none; padding-left: 2px; }
 </ul>
 
 <!-- ============ THE ROLE ============ -->
-<h2 class="pb">3. The job post</h2>
+<h2>3. The job post</h2>
 <table>
-<tr><th style="width:24%">Field</th><th>Detail</th></tr>
-<tr><td>Title / type</td><td>Intern &middot; Internship &middot; Investment Management</td></tr>
-<tr><td>Location</td><td>New York, NY &middot; <b>hybrid</b>, in the office on set days</td></tr>
-<tr><td>Posted / status</td><td>About Oct 9, 2026 &middot; 26 applicants &middot; "Actively reviewing applicants" &middot; now <b>not accepting applications</b></td></tr>
-<tr><td>Your application</td><td>Submitted Oct 9 &rarr; viewed &rarr; <b>resume downloaded by the job poster</b></td></tr>
+<thead><tr><th style="width:24%">Field</th><th>Detail</th></tr></thead>
+<tr><td>Role and location</td><td>Intern (internship, investment management) &middot; New York, NY &middot; <b>hybrid</b>, in the office on set days</td></tr>
+<tr><td>Posted and status</td><td>About Oct 9, 2026 &middot; 26 applicants &middot; now <b>not accepting applications</b> &middot; yours: viewed, <b>resume downloaded</b></td></tr>
 <tr><td>Not stated</td><td>Pay, hours, start date, length. Ask at the end.</td></tr>
 </table>
 
@@ -201,7 +201,7 @@ ul.check { list-style: none; padding-left: 2px; }
 <!-- ============ YOUR EDGE ============ -->
 <h2>4. Map your work onto his world</h2>
 <table>
-<tr><th style="width:27%">His world</th><th style="width:36%">Your evidence</th><th>How to say it</th></tr>
+<thead><tr><th style="width:27%">His world</th><th style="width:36%">Your evidence</th><th>How to say it</th></tr></thead>
 <tr><td>LMM sell-side M&amp;A (Akin Bay, TiniFiber $70M)</td><td>Acquisition Network: 300+ lower-middle-market targets screened, 100+ moved to pre-LOI</td><td>"I've been on the sourcing end of the deals you used to run."</td></tr>
 <tr><td>Valuation and fairness opinions (Houlihan Lokey)</td><td>STRL valuation slides 9&ndash;12: comps against EMCOR, 2027 estimates against Bloomberg consensus, P/E target with a DCF cross-check</td><td>"I know what it's like when the methods disagree. Ours did."</td></tr>
 <tr><td>Biotech capital raise (Oncolys, $50M)</td><td>HSF healthcare research; the Merck thesis you defended to the committee</td><td>"Healthcare is where I've done my deepest single-name work."</td></tr>
@@ -211,7 +211,7 @@ ul.check { list-style: none; padding-left: 2px; }
 </table>
 
 <!-- ============ ANSWER BANK ============ -->
-<h2 class="pb">5. What he'll ask, and how to answer</h2>
+<h2>5. What he'll ask, and how to answer</h2>
 
 <h3>"Walk me through your background."</h3>
 <blockquote>I'm a sophomore at Seton Hall studying Mathematical Finance, with a 3.9. My last year has run on two tracks. On the investing side, I'm Co-Vice President of our student-managed fund, the Hall Street Fund. I wrote the healthcare thesis behind our Merck position and defended it to the committee, and on October 16 my team pitches Sterling Infrastructure at the BAM competition, where I own the valuation. On the deal side, I'm an investment banking intern at Acquisition Network. I've screened over 300 lower-middle-market companies and moved more than 100 to pre-LOI. I also build. I founded an AI operations firm, Auctus, and shipped eight working systems, including a model of Fed decisions tested on 233 meetings. I applied because a small principal firm is where an analyst's work actually gets used, and your path, from Moelis and Houlihan to your own capital, is the one I want to learn from.</blockquote>
@@ -238,13 +238,10 @@ ul.check { list-style: none; padding-left: 2px; }
 <h3>"Tell me about a mistake."</h3>
 <blockquote>I built a model of FOMC decisions and tested it walk-forward on 233 meetings. It called direction 84.6% of the time against 68.7% for always-hold. Then I benchmarked it against fed funds futures, and the market beat me: 90.8% on direction and 18.5 points better on recall. I published that rather than hiding it. What I learned is that a model that beats a naive baseline but loses to what's already priced has no edge yet.</blockquote>
 
-<h3>Market check, the morning of the call</h3>
-<p>Pull these from your <b>/fed</b> engine and the Kenny markets terminal. Don't trust memory: S&amp;P 500 level and YTD, the 10-year yield, the fed funds range, the last FOMC decision and the next meeting date, and one headline you have a view on, ideally in credit or private markets.</p>
-
 <!-- ============ TECHNICALS ============ -->
-<h2 class="pb">6. Technicals an ex-Moelis banker might throw</h2>
+<h2>6. Technicals an ex-Moelis banker might throw</h2>
 <table>
-<tr><th style="width:30%">Question</th><th>15-second answer</th></tr>
+<thead><tr><th style="width:30%">Question</th><th>15-second answer</th></tr></thead>
 <tr><td>Walk me through the three statements.</td><td>Income statement: revenue down to net income. Net income tops the cash flow statement, which adds back non-cash items, adjusts for working capital, then investing and financing, to get the change in cash. Cash and retained earnings flow to the balance sheet, which balances.</td></tr>
 <tr><td>Depreciation up $10, 40% tax?</td><td>Net income &minus;$6. Cash flow: &minus;6 + 10 add-back = cash <b>+$4</b>. Balance sheet: PP&amp;E &minus;10, cash +4, so assets &minus;6. Retained earnings &minus;6. It balances.</td></tr>
 <tr><td>Enterprise value vs. equity value?</td><td>EV = equity value + debt + preferred + minority interest &minus; cash. EV is the value of the operations to all capital providers. Pair EV with EBITDA and equity value with net income, which is why P/E depends on capital structure and EV/EBITDA doesn't.</td></tr>
@@ -261,49 +258,42 @@ ul.check { list-style: none; padding-left: 2px; }
 <!-- ============ RUN OF SHOW ============ -->
 <h2>7. Run of show (phone, plan for 20&ndash;30 minutes)</h2>
 <table>
-<tr><th style="width:14%">Time</th><th>What you do</th></tr>
-<tr><td class="yr">0&ndash;2 min</td><td>Answer "This is Kenneth." Thank him and ask how much time he has.</td></tr>
-<tr><td class="yr">2&ndash;4 min</td><td>Your 60 seconds. Stop talking.</td></tr>
+<thead><tr><th style="width:14%">Time</th><th>What you do</th></tr></thead>
+<tr><td class="yr">0&ndash;4 min</td><td>Answer "This is Kenneth." Thank him, ask how much time he has, then give your 60 seconds and stop talking.</td></tr>
 <tr><td class="yr">4&ndash;20 min</td><td>His questions. Answer in 30&ndash;60 seconds, with the number first. If you don't know, say so, then say how you'd find out. Never bluff to a banker.</td></tr>
 <tr><td class="yr">20&ndash;27 min</td><td>Three of your questions. Let him talk. Write down one specific thing he says for the thank-you email.</td></tr>
 <tr><td class="yr">Last 3 min</td><td>The closing question, then logistics: days, hours, start, pay, next step and timeline.</td></tr>
 </table>
 
 <!-- ============ CHECKLIST + EMAIL ============ -->
-<h2 class="pb">8. Before you dial</h2>
+<h2>8. Before you dial</h2>
 <ul class="check">
   <li><span class="box"></span>Open <b>the exact resume you sent</b> (the LinkedIn job page has "View resume" under Application status). Every line on it is fair game.</li>
-  <li><span class="box"></span>Decide your <b>days in Manhattan, hours per week and start date</b>. Know what you'd drop.</li>
-  <li><span class="box"></span>Decide whether <b>unpaid</b> works for you, and what you'd say if pay comes up.</li>
-  <li><span class="box"></span>STRL slides 9&ndash;12 open, and the numbers on page 4 said out loud once.</li>
+  <li><span class="box"></span>Decide your <b>days in Manhattan, hours per week, start date</b>, what you'd drop, and whether <b>unpaid</b> works for you.</li>
+  <li><span class="box"></span>STRL slides 9&ndash;12 open, and the section 5 numbers said out loud once.</li>
   <li><span class="box"></span>Merck: know the committee's real objection in one sentence. It's still blank in your PGIM prep. Don't make one up.</li>
-  <li><span class="box"></span>Market numbers pulled the same morning (page 4).</li>
-  <li><span class="box"></span>If you know Paul Tscherednikov or Gregory Calnon well, ask whether either knows Ben. A warm word beats any answer.</li>
-  <li><span class="box"></span>Quiet room, charged phone, notepad, water. Stand up. You'll sound sharper.</li>
-  <li><span class="box"></span>Page 1 open in front of you. Nothing else.</li>
+  <li><span class="box"></span><b>Market check that morning</b> from /fed and the Kenny terminal: S&amp;P 500, the 10-year, the fed funds range, the last and next FOMC, and one headline you have a view on.</li>
+  <li><span class="box"></span>If you know Paul Tscherednikov or Gregory Calnon well, ask whether either knows Ben.</li>
+  <li><span class="box"></span>Quiet room, charged phone, notepad, page 1 open. Stand up. You'll sound sharper.</li>
 </ul>
 
 <h2>9. Thank-you email (send within 2 hours)</h2>
-<blockquote><b>Subject:</b> Thank you: Biran Capital internship<br><br>
-Ben,<br><br>
-Thanks for the time today. What you said about [the one specific thing] is exactly the kind of work I want to be doing.<br><br>
-As we discussed, I can be in the office [days], starting [date], about [N] hours a week. [If he asked for anything: Attached is ___.]<br><br>
-Looking forward to next steps.<br><br>
-Kenneth Lionel<br>
-Seton Hall University '29 &middot; B.S. Mathematical Finance</blockquote>
-<p class="cue">Four sentences. Everything in brackets comes from the call. If you can't fill the first bracket, you didn't listen closely enough, so take notes.</p>
+<blockquote class="email"><p><b>Subject:</b> Thank you: Biran Capital internship</p>
+<p>Ben,</p>
+<p>Thanks for the time today. What you said about [the one specific thing] is exactly the kind of work I want to be doing. As we discussed, I can be in the office [days], starting [date], about [N] hours a week. [If he asked for anything: Attached is ___.]</p>
+<p>Looking forward to next steps.</p>
+<p>Kenneth Lionel<br>Seton Hall University '29 &middot; B.S. Mathematical Finance</p></blockquote>
+<p class="cue">Everything in brackets comes from the call. If you can't fill the first one, you weren't taking notes.</p>
 
-<h2>Sources</h2>
+<h2>Sources <span class="muted" style="font-size:7.8pt;font-weight:400">&nbsp;Public professional information only. "Self-reported" means Ben's own LinkedIn claim, not independently verified.</span></h2>
 <ul class="src">
   <li>LinkedIn job 4477614617 (Intern, Biran Capital), with application status from your logged-in view, read 2026-10-12. LinkedIn confirmation and "viewed" emails, Oct 9, 2026, at kenneth.lionel@student.shu.edu.</li>
   <li>LinkedIn profile linkedin.com/in/benmbiran (experience section) and linkedin.com/company/birancapital (page and people), read 2026-10-12.</li>
   <li>FINRA BrokerCheck, Ben Matan Biran, CRD 6529728: employment, exams (Series 79, SIE, Series 63), no disclosures. api.brokercheck.finra.org. Akin Bay Company LLC, firm 29493.</li>
   <li>TiniFiber: Columbia River Partners investment announcement, Oct 2022 (citybiz.co; tecum.com; privsource.com).</li>
   <li>minds + assembly: Business Wire, 2023-05-04 (Audax Private Debt financing; Akin Bay exclusive advisor). hl.com transaction page (2024 BOLDSCIENCE).</li>
-  <li>Oncolys BioPharma OBP-301 (telomelysin): BioWorld; ClinicalTrials.gov NCT03921021.</li>
   <li>SEC IAPD firm search "Biran" (0 results) and EDGAR full-text search "Biran Capital", 2022&ndash;2026 (0 results), run 2026-10-12.</li>
   <li>Your numbers: os/career strl-valuation (v3 and the P/E target), fomc-engine/README.md (generated backtest), resume content per areas/career.</li>
 </ul>
-<div class="foot">Prepared by JARVIS for Kenneth Lionel, 2026-10-12. Public professional information only. Anything marked self-reported is Ben's own claim on LinkedIn and hasn't been independently verified.</div>
 
 </body></html>

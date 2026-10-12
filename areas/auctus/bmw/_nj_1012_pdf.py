@@ -35,6 +35,23 @@ def main():
         fn = os.path.join(d, url.rstrip('/').split('/')[-1].replace('.pdf', '') + '_' + code + '.pdf')
         open(fn, 'wb').write(r.content)
         print('SAVED_FOR_VIEW', fn)
+        # scanned: dump the DCT (JPEG) page images so they can be viewed
+        b = r.content
+        k = 0
+        for m in re.finditer(b'/Filter */DCTDecode', b):
+            st = b.find(b'stream', m.end())
+            if st < 0:
+                continue
+            st += 6
+            while b[st:st + 1] in (b'' + bytes([13]), bytes([10])):
+                st += 1
+            en = b.find(b'endstream', st)
+            k += 1
+            jf = fn.replace('.pdf', '_p%02d.jpg' % k)
+            open(jf, 'wb').write(b[st:en])
+            print('PAGE_IMG', jf)
+            if k >= 12:
+                break
 
 
 if __name__ == '__main__':

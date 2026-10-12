@@ -1,4 +1,5 @@
 import sys, re, html, urllib.request, ssl
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 # usage: python _wny_1012_fetch.py URL [needle] [window] [maxchars]
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
 url = sys.argv[1]
