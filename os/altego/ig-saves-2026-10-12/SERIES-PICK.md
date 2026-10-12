@@ -4,7 +4,7 @@ PRISM, 2026-10-12. Source: `inbox/routed/2026-10-12-ig-saves-prism.md` item 2. T
 
 ## The pick
 
-**"Which one are you?", a numbered series on @altdotego.** Each episode puts the viewer inside one archetype, or a contrast between two, in the first frame. It ends on the only honest CTA we have: the free read tells you which one you actually are. Link in bio.
+**The identity format ("which one are you, based on how you're wired"), as a numbered series on @altdotego.** Each episode opens on a declarative identity line over footage ("you're a [type] if [scene]"; see the amendments below), putting the viewer inside one archetype, or a contrast between two, in the first frame. ≤15s. It ends on the only honest CTA we have: the free read tells you which one you actually are. Link in bio.
 
 ## Why this one and not the other three
 
@@ -21,7 +21,7 @@ The deciding reasons, in order:
 3. **The product is the punchline, not the subject.** "Find out which one you are" is true: the free read does exactly that. It's the one CTA in our queue that isn't a pitch.
 4. **It costs nothing to start.** It's mostly text: a consistent cover stamp ("WHICH ONE ARE YOU? #N") and caption stem on cuts that already exist. No new render, no new research, nothing for Kenneth to film for the brand account.
 
-**Runner-up: Day N until X**, as the wrapper for the founder lane on Kenneth's personal account ("Day N until 1,000 people know their archetype"). It's a different account and a different job (trust, not reach), so it doesn't compete with the pick. It's worth a separate yes/no once there's a number Kenneth is willing to show daily.
+**Runner-up (revised after ferrari's pressure test, below): the founder cinematic on Kenneth's personal account**, with the viewer first in every hook. PRISM first ranked Day N second. Ferrari's evidence moved it.
 
 ## If Kenneth says yes
 
@@ -33,6 +33,12 @@ The deciding reasons, in order:
 
 Nothing in this file moves reach until Day 1 posts. `os/altego/cadence/config.json` still has `start: null`, and `areas/content/altego/performance.jsonl` has 0 cadence rows. The plan of record (`marketing/2026-10-09-to-15-slate.md`) was ready on 10-09. **The series question is secondary to posting Day 1.**
 
-## Ferrari's pressure test
+## Ferrari's pressure test (2026-10-12, verbatim)
 
-_Pending: ferrari is pressure-testing this pick against the lab data (`marketing/2026-10-12-content-brief-matching.md`). Its verdict lands here verbatim._
+> "Series: (d) holds, since no data favors another format on @altdotego. Three amendments: build it on the declarative "you're a [type] if [scene]" (H01), not the "which one are you?" question/list form (H03 flat, H20 open); keep it ≤15s (which-one is 18s); and run the text over footage, not flat cards. Runner-up is (b) on Kenneth's personal account (H12/H16/H05c), with the viewer first in every hook. (a) third: our own Building cards fail 5/6. (c) last: rights, Instagram's originality rules, and borrowed audio (H14)."
+
+**PRISM accepts all three amendments.** The pick is the identity format. Each episode's hook is the declarative claim ("you're a Creator if your camera roll is 4,000 unfinished ideas"), not a question: question hooks are flat (H03, 2.07x) next to identity (7.88x). The series label on the cover stamp and bio is Kenneth's choice. The hook itself stays declarative. The finished which-one cut (18s, list form) moves from series opener to an ordinary meme slot.
+
+**Where PRISM and ferrari differ: the runner-up.** Ferrari ranks the founder cinematic (b) second, on founder-on-camera evidence (3.09x, n=113). PRISM ranked Day N (a) second. Ferrari has the better evidence: our own Building-series founder cards fail the matching test 5 of 6. **Runner-up is now (b), with the viewer first in every hook, and with Kenneth's real age confirmed before any on-screen "18".**
+
+**A new Instagram-specific risk ferrari surfaced:** Instagram's 2023 ranking explainer says reels that are "majority text" are shown less. Our meme template is text on flat cards. Any series episode should run its line over footage. A cut that's mostly a text card is a re-cut, not a caption fix. This hasn't been checked cut by cut; that's next if Kenneth says yes.
