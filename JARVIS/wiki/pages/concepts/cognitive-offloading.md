@@ -24,7 +24,6 @@ Three distinct downstream failure modes from the same upstream cause (zero-cost 
 
 ## Why it matters to Kenneth
 
-- **Grounds CLAUDE.md §9** — the rule that *JARVIS does not do coursework*. The Brown result is the empirical case for why: outsourcing the work forfeits the capability. The rule protects Kenneth from being one of the dropped 27.
 - **The [[alt-ego]] wedge** — Alt. Ego is explicitly the anti-offloading product ("build the person, don't rent the output"). Cognitive offloading is the failure mode Alt. Ego positions against; this concept is the durable articulation of that fork versus the "AI does it for you" lane.
 
 ## Related

@@ -95,8 +95,8 @@ them, because every one of them was written after something went wrong.
    Two task systems means you trust neither. I wrote this rule after building the
    second one.
 
-9. **Name what it will not do, and write the reason next to it.** Mine will not do
-   coursework. Yours will have its own. Write the reason down, because the rule
+9. **Name what it will not do, and write the reason next to it.** Mine will not invent
+   a number to fill a blank. Yours will have its own. Write the reason down, because the rule
    gets tested on the worst day, and future-you under deadline pressure is not a
    reliable judge.
 

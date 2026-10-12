@@ -59,7 +59,6 @@ Calendar built and importable: `areas/school/fall-2026/` (`courses.json` → `bu
 - Two premises got corrected mid-build this session: BITM was reported as Tue 5:00–7:30 (that's
   PHIL1125), and the Calculus swap arrived after a full pass had been built on the 2511 row. Both
   times a whole derivation had to be thrown out. Confirm the roster before deriving from it.
-- ECON1403 bans AI in any form on any graded work; penalty is an F in the course. JARVIS stays on
-  the planning side of that course.
+- ECON1403 bans AI in any form on any graded work; penalty is an F in the course.
 - Load shape: 625 of ECON's 1,000 points land between Nov 8 and Dec 13, 300 of them in finals week.
   Three Tuesdays stack graded Econ work on a three-class day — Oct 27, Nov 17, Dec 8.
