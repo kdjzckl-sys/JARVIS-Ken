@@ -4,8 +4,8 @@
 "started": "2026-10-12 10:52:01",
 "total": 510,
 "todo_this_run": 289,
-"done_this_run": 140,
-"updated": "2026-10-12 11:19:40"
+"done_this_run": 270,
+"updated": "2026-10-12 11:25:09"
 },
 "Township of Aberdeen": {
 "code": "AB4052",
@@ -4399,5 +4399,1534 @@
 "latest_adopted": "2026-08-11",
 "hits": [],
 "recent_all": []
+},
+"City of Plainfield": {
+"code": "PL4085",
+"status": 200,
+"attempts": 1,
+"n_rows": 8,
+"n_law_links": 8,
+"latest_adopted": "2026-07-13",
+"hits": [],
+"recent_all": []
+},
+"Township of Plainsboro": {
+"code": "PL1612",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"City of Pleasantville": {
+"code": "PL0754",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Plumsted": {
+"code": "PL4047",
+"status": 200,
+"attempts": 1,
+"n_rows": 17,
+"n_law_links": 17,
+"latest_adopted": "2026-09-02",
+"hits": [],
+"recent_all": []
+},
+"Township of Pohatcong": {
+"code": "PO0416",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Point Pleasant": {
+"code": "PO0252",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Point Pleasant Beach": {
+"code": "PO4112",
+"status": 200,
+"attempts": 1,
+"n_rows": 17,
+"n_law_links": 17,
+"latest_adopted": "2026-09-01",
+"hits": [],
+"recent_all": []
+},
+"Borough of Pine Hill": {
+"code": "PI4111",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Pitman": {
+"code": "PI1553",
+"status": 200,
+"attempts": 2,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-07-13",
+"hits": [],
+"recent_all": []
+},
+"Township of Pittsgrove": {
+"code": "PI0863",
+"status": 200,
+"attempts": 2,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-08-26",
+"hits": [],
+"recent_all": []
+},
+"City of Port Republic": {
+"code": "PO0875",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2025-03-11",
+"hits": [],
+"recent_all": []
+},
+"Municipality of Princeton": {
+"code": "PR4086",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Prospect Park": {
+"code": "PR0441",
+"status": 200,
+"attempts": 1,
+"n_rows": 71,
+"n_law_links": 71,
+"latest_adopted": "2026-08-17",
+"hits": [],
+"recent_all": []
+},
+"Township of Quinton": {
+"code": "QU1271",
+"status": 200,
+"attempts": 1,
+"n_rows": 9,
+"n_law_links": 9,
+"latest_adopted": "2026-09-01",
+"hits": [],
+"recent_all": []
+},
+"City of Rahway": {
+"code": "RA0816",
+"status": 200,
+"attempts": 1,
+"n_rows": 10,
+"n_law_links": 10,
+"latest_adopted": "2026-09-08",
+"hits": [],
+"recent_all": []
+},
+"Borough of Ramsey": {
+"code": "RA2820",
+"status": 200,
+"attempts": 1,
+"n_rows": 59,
+"n_law_links": 59,
+"latest_adopted": "2026-09-09",
+"hits": [],
+"recent_all": []
+},
+"Township of Raritan": {
+"code": "RA0805",
+"status": 200,
+"attempts": 1,
+"n_rows": 7,
+"n_law_links": 7,
+"latest_adopted": "2026-09-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 26-30",
+"adopted": "2026-09-15",
+"subject": "Open Space and Recreation Areas Amendment"
+},
+{
+"ord": "Ord. No. 26-31",
+"adopted": "2026-09-15",
+"subject": "Appropriation (NCM)"
+},
+{
+"ord": "Ord. No. 26-32",
+"adopted": "2026-09-15",
+"subject": "Land Development Amendment"
+}
+]
+},
+"Borough of Raritan": {
+"code": "RA0205",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Readington": {
+"code": "RE0849",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2026-09-08",
+"hits": [],
+"recent_all": []
+},
+"Borough of Red Bank": {
+"code": "RE2655",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-06-11",
+"hits": [],
+"recent_all": []
+},
+"Borough of Ridgefield": {
+"code": "RI0243",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Village of Ridgefield Park": {
+"code": "RI0926",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Village of Ridgewood": {
+"code": "RI1200",
+"status": 200,
+"attempts": 1,
+"n_rows": 25,
+"n_law_links": 25,
+"latest_adopted": "2026-09-09",
+"hits": [],
+"recent_all": []
+},
+"Borough of Ringwood": {
+"code": "RI4114",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of River Edge": {
+"code": "RI1557",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of River Vale": {
+"code": "RI0164",
+"status": 200,
+"attempts": 1,
+"n_rows": 20,
+"n_law_links": 20,
+"latest_adopted": "2026-09-28",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 482-2026",
+"adopted": "2026-09-28",
+"subject": "Streets and Sidewalks: Mailbox Damage Reimbursement"
+}
+]
+},
+"Borough of Riverdale": {
+"code": "RI0995",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-06-24",
+"hits": [],
+"recent_all": []
+},
+"Township of Riverside": {
+"code": "RI1446",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Riverside Sewerage Authority": {
+"code": "RI1638",
+"status": 200,
+"attempts": 1,
+"n_rows": 87,
+"n_law_links": 87,
+"latest_adopted": "2026-02-10",
+"hits": [],
+"recent_all": []
+},
+"Borough of Riverton": {
+"code": "RI0487",
+"status": 200,
+"attempts": 1,
+"n_rows": 32,
+"n_law_links": 32,
+"latest_adopted": "2026-08-19",
+"hits": [],
+"recent_all": []
+},
+"Township of Robbinsville": {
+"code": "WA0755",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2022-09-28",
+"hits": [],
+"recent_all": []
+},
+"Township of Rochelle Park": {
+"code": "RO0961",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Pompton Lakes": {
+"code": "PO0300",
+"status": 200,
+"attempts": 2,
+"n_rows": 23,
+"n_law_links": 23,
+"latest_adopted": "2026-07-22",
+"hits": [],
+"recent_all": []
+},
+"Borough of Rockaway": {
+"code": "RO1087",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-09-24",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 26-18",
+"adopted": "2026-09-24",
+"subject": "Peace and Good Order: Nuisance Noise Amendment"
+},
+{
+"ord": "Ord. No. 26-19",
+"adopted": "2026-09-24",
+"subject": "Bond (NCM)"
+},
+{
+"ord": "Ord. No. 26-20",
+"adopted": "2026-09-24",
+"subject": "Bond (NCM)"
+}
+]
+},
+"Township of Rockaway": {
+"code": "RO0312",
+"status": 200,
+"attempts": 1,
+"n_rows": 21,
+"n_law_links": 21,
+"latest_adopted": "2026-09-22",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. O-26-27",
+"adopted": "2026-09-22",
+"subject": "Police Regulations Amendment"
+},
+{
+"ord": "Ord. No. O-26-28",
+"adopted": "2026-09-22",
+"subject": "Traffic Amendment"
+}
+]
+},
+"Borough of Roosevelt": {
+"code": "RO4034",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Roseland": {
+"code": "RO4067",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Rockleigh": {
+"code": "RO0434",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Rocky Hill": {
+"code": "RO1951",
+"status": 200,
+"attempts": 2,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2024-05-13",
+"hits": [],
+"recent_all": []
+},
+"Township of Roxbury": {
+"code": "RO4096",
+"status": 200,
+"attempts": 1,
+"n_rows": 7,
+"n_law_links": 7,
+"latest_adopted": "2026-04-28",
+"hits": [],
+"recent_all": []
+},
+"Borough of Rumson": {
+"code": "RU4115",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Roselle": {
+"code": "RO0497",
+"status": 200,
+"attempts": 2,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2026-06-24",
+"hits": [],
+"recent_all": []
+},
+"Borough of Runnemede": {
+"code": "RU0329",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Rutherford": {
+"code": "RU0183",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Roselle Park": {
+"code": "RO0437",
+"status": 200,
+"attempts": 2,
+"n_rows": 31,
+"n_law_links": 31,
+"latest_adopted": "2026-10-01",
+"hits": [
+{
+"lf": "LF2845189",
+"ord": "Ord. No. 2871",
+"adopted": "2026-10-01",
+"subject": "Rental Housing Amendment",
+"filename": "Ordinance No. 2871",
+"scan_date": "2026-10-07",
+"type": "Ordinance",
+"pdf": "https://ecode360.com/RO0437/laws/LF2845189.pdf"
+}
+],
+"recent_all": [
+{
+"ord": "Ord. No. 2870",
+"adopted": "2026-09-16",
+"subject": "Building and Construction Amendment"
+},
+{
+"ord": "Ord. No. 2871",
+"adopted": "2026-10-01",
+"subject": "Rental Housing Amendment"
+}
+]
+},
+"Township of Saddle Brook": {
+"code": "SA0582",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Saddle River": {
+"code": "SA0707",
+"status": 200,
+"attempts": 1,
+"n_rows": 17,
+"n_law_links": 17,
+"latest_adopted": "2026-09-14",
+"hits": [],
+"recent_all": []
+},
+"City of Salem": {
+"code": "SA1410",
+"status": 200,
+"attempts": 1,
+"n_rows": 12,
+"n_law_links": 12,
+"latest_adopted": "2026-09-28",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 26-20",
+"adopted": "2026-09-28",
+"subject": "Land Use Amendment"
+},
+{
+"ord": "Ord. No. 26-21",
+"adopted": "2026-09-28",
+"subject": "Sale of Property (NCM)"
+}
+]
+},
+"Township of Sandyston": {
+"code": "SA1004",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Scotch Plains": {
+"code": "SC0174",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Sea Bright": {
+"code": "SE1643",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 20-2026",
+"adopted": "2026-09-15",
+"subject": "Special Events Amendment"
+}
+]
+},
+"Borough of Sea Girt": {
+"code": "SE0257",
+"status": 200,
+"attempts": 1,
+"n_rows": 18,
+"n_law_links": 18,
+"latest_adopted": "2026-08-12",
+"hits": [],
+"recent_all": []
+},
+"City of Sea Isle": {
+"code": "SE4116",
+"status": 200,
+"attempts": 1,
+"n_rows": 15,
+"n_law_links": 15,
+"latest_adopted": "2026-06-09",
+"hits": [],
+"recent_all": []
+},
+"Borough of Seaside Heights": {
+"code": "SE1678",
+"status": 200,
+"attempts": 1,
+"n_rows": 11,
+"n_law_links": 11,
+"latest_adopted": "2026-05-20",
+"hits": [],
+"recent_all": []
+},
+"Borough of Seaside Park": {
+"code": "SE0265",
+"status": 200,
+"attempts": 1,
+"n_rows": 33,
+"n_law_links": 33,
+"latest_adopted": "2026-10-01",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-33",
+"adopted": "2026-10-01",
+"subject": "Appropriation (NCM)"
+}
+]
+},
+"Town of Secaucus": {
+"code": "SE0474",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-09",
+"hits": [],
+"recent_all": []
+},
+"Township of Shamong": {
+"code": "SH2016",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Somerdale": {
+"code": "SO0443",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"City of Somers Point": {
+"code": "SO0221",
+"status": 200,
+"attempts": 1,
+"n_rows": 8,
+"n_law_links": 8,
+"latest_adopted": "2026-09-10",
+"hits": [],
+"recent_all": []
+},
+"Borough of Ship Bottom": {
+"code": "SH4188",
+"status": 200,
+"attempts": 2,
+"n_rows": 18,
+"n_law_links": 18,
+"latest_adopted": "2026-08-25",
+"hits": [],
+"recent_all": []
+},
+"Borough of Shrewsbury": {
+"code": "SH0387",
+"status": 200,
+"attempts": 2,
+"n_rows": 15,
+"n_law_links": 15,
+"latest_adopted": "2026-06-09",
+"hits": [],
+"recent_all": []
+},
+"Borough of South Bound Brook": {
+"code": "SO4087",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"City of South Amboy": {
+"code": "SO0670",
+"status": 200,
+"attempts": 2,
+"n_rows": 90,
+"n_law_links": 90,
+"latest_adopted": "2026-06-17",
+"hits": [],
+"recent_all": []
+},
+"Borough of Somerville": {
+"code": "SO0564",
+"status": 200,
+"attempts": 2,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2020-05-18",
+"hits": [],
+"recent_all": []
+},
+"Township of South Hackensack": {
+"code": "SO0510",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of South Harrison": {
+"code": "SO1812",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of South Plainfield": {
+"code": "SO0812",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of South River": {
+"code": "SO0444",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2026-06-29",
+"hits": [],
+"recent_all": []
+},
+"Borough of South Toms River": {
+"code": "SO4049",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-06-08",
+"hits": [],
+"recent_all": []
+},
+"Township of Southampton": {
+"code": "SO3594",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Sparta": {
+"code": "SP2716",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-06-23",
+"hits": [],
+"recent_all": []
+},
+"Borough of Spring Lake": {
+"code": "SP0178",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-009 (2026-09-15)",
+"adopted": "2026-09-15",
+"subject": "Vehicles and Traffic Amendment"
+},
+{
+"ord": "Ord. No. 2026-009 (2026-09-15) (1)",
+"adopted": "2026-09-15",
+"subject": "Vehicles and Traffic Amendment"
+}
+]
+},
+"Borough of Spotswood": {
+"code": "SP1936",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2026-09-21",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-14",
+"adopted": "2026-09-21",
+"subject": "Fire Department: Organization Amendment"
+}
+]
+},
+"Borough of Spring Lake Heights": {
+"code": "SP0147",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2025-12-15",
+"hits": [],
+"recent_all": []
+},
+"Township of Springfield": {
+"code": "SP1128",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Stanhope": {
+"code": "ST0538",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Stafford": {
+"code": "ST0825",
+"status": 200,
+"attempts": 1,
+"n_rows": 28,
+"n_law_links": 28,
+"latest_adopted": "2026-06-23",
+"hits": [],
+"recent_all": []
+},
+"Township of Stillwater": {
+"code": "ST0862",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Stone Harbor": {
+"code": "ST2163",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"City of Summit": {
+"code": "SU4097",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Surf City": {
+"code": "SU4035",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-07-08",
+"hits": [],
+"recent_all": []
+},
+"Borough of Sussex": {
+"code": "SU4068",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2026-06-16",
+"hits": [],
+"recent_all": []
+},
+"Township of Tabernacle": {
+"code": "TA4117",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Tenafly": {
+"code": "TE0169",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Teterboro": {
+"code": "TE1761",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Tinton Falls": {
+"code": "TI0772",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-09-01",
+"hits": [],
+"recent_all": []
+},
+"Borough of Totowa": {
+"code": "TO0453",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Toms River": {
+"code": "DO0275",
+"status": 200,
+"attempts": 1,
+"n_rows": 9,
+"n_law_links": 9,
+"latest_adopted": "2026-09-09",
+"hits": [],
+"recent_all": []
+},
+"City of Trenton": {
+"code": "TR0722",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2019-12-19",
+"hits": [],
+"recent_all": []
+},
+"Borough of Tuckerton": {
+"code": "TU0477",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Union": {
+"code": "UN1023",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Union Beach": {
+"code": "UN4050",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Union City": {
+"code": "UN2203",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2016-10-04",
+"hits": [],
+"recent_all": []
+},
+"Township of Upper": {
+"code": "UP4118",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-09-28",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 016-2026",
+"adopted": "2026-09-28",
+"subject": "Appropriation (NCM)"
+}
+]
+},
+"Township of Upper Deerfield": {
+"code": "UP0623",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Upper Freehold": {
+"code": "UP0585",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Ventnor City": {
+"code": "VE0654",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2026-09-24",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-015",
+"adopted": "2026-09-24",
+"subject": "Commercial Filming"
+}
+]
+},
+"Township of Vernon": {
+"code": "VE0479",
+"status": 200,
+"attempts": 1,
+"n_rows": 13,
+"n_law_links": 13,
+"latest_adopted": "2026-09-28",
+"hits": [
+{
+"lf": "LF2825751",
+"ord": "Ord. No. 26-19",
+"adopted": "2026-09-28",
+"subject": "Regulating and Prohibiting the Rental of Private Residential Swimming Pools",
+"filename": "26-19 Regulating Rentals of Private Swimming Pools",
+"scan_date": "2026-09-30",
+"type": "Ordinance",
+"pdf": "https://ecode360.com/VE0479/laws/LF2825751.pdf"
+}
+],
+"recent_all": [
+{
+"ord": "Ord. No. 26-19",
+"adopted": "2026-09-28",
+"subject": "Regulating and Prohibiting the Rental of Private Residential Swimming Pools"
+}
+]
+},
+"Borough of Swedesboro": {
+"code": "SW0669",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Teaneck": {
+"code": "TE0774",
+"status": 200,
+"attempts": 2,
+"n_rows": 7,
+"n_law_links": 7,
+"latest_adopted": "2026-09-22",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 43-2026",
+"adopted": "2026-09-22",
+"subject": "Traffic Amendment"
+},
+{
+"ord": "Ord. No. 44-2026",
+"adopted": "2026-09-22",
+"subject": "Traffic Amendment"
+}
+]
+},
+"Borough of Victory Gardens": {
+"code": "VI4119",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"City of Vineland": {
+"code": "VI0225",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Waldwick": {
+"code": "WA0296",
+"status": 200,
+"attempts": 1,
+"n_rows": 8,
+"n_law_links": 8,
+"latest_adopted": "2026-09-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-13",
+"adopted": "2026-09-15",
+"subject": "Fees Amendment"
+}
+]
+},
+"Township of Wall": {
+"code": "WA1959",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Wallington": {
+"code": "WA1327",
+"status": 200,
+"attempts": 1,
+"n_rows": 16,
+"n_law_links": 16,
+"latest_adopted": "2026-07-09",
+"hits": [],
+"recent_all": []
+},
+"Borough of Wanaque": {
+"code": "WA0388",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2025-12-08",
+"hits": [],
+"recent_all": []
+},
+"Township of Wantage": {
+"code": "WA4089",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Warren": {
+"code": "WA4051",
+"status": 200,
+"attempts": 1,
+"n_rows": 10,
+"n_law_links": 10,
+"latest_adopted": "2026-06-18",
+"hits": [],
+"recent_all": []
+},
+"Borough of Upper Saddle River": {
+"code": "UP0941",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Watchung": {
+"code": "WA0392",
+"status": 200,
+"attempts": 1,
+"n_rows": 14,
+"n_law_links": 14,
+"latest_adopted": "2026-08-20",
+"hits": [],
+"recent_all": []
+},
+"Township of Waterford": {
+"code": "WA0490",
+"status": 200,
+"attempts": 1,
+"n_rows": 13,
+"n_law_links": 13,
+"latest_adopted": "2026-09-22",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-20",
+"adopted": "2026-09-22",
+"subject": "Land Use, Development and Zoning Amendment"
+},
+{
+"ord": "Ord. No. 2026-21",
+"adopted": "2026-09-22",
+"subject": "Cannabis Amendment"
+}
+]
+},
+"Township of Verona": {
+"code": "VE0815",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Wayne": {
+"code": "WA0473",
+"status": 200,
+"attempts": 1,
+"n_rows": 18,
+"n_law_links": 18,
+"latest_adopted": "2026-09-16",
+"hits": [
+{
+"lf": "LF2814998",
+"ord": "Ord. No. 59-2026",
+"adopted": "2026-09-16",
+"subject": "Acknowledging the Expiration of the Affordable Housing Contols of the Forty-Two Deed Restricted Units Located at 650 NJ-23",
+"filename": "O26059 Acknowledging the Expiration of the Affordable Housing Controls for the Forty-Two Deed Restricted Units at 650 Rt 23",
+"scan_date": "2026-09-23",
+"type": "Ordinance",
+"pdf": "https://ecode360.com/WA0473/laws/LF2814998.pdf"
+}
+],
+"recent_all": [
+{
+"ord": "Ord. No. 54-2026",
+"adopted": "2026-09-16",
+"subject": "Land Development Amendment"
+},
+{
+"ord": "Ord. No. 59-2026",
+"adopted": "2026-09-16",
+"subject": "Acknowledging the Expiration of the Affordable Housing Contols of the Forty-Two Deed Restricted Units Located at 650 NJ-"
+}
+]
+},
+"Township of Weehawken": {
+"code": "WE4065",
+"status": 200,
+"attempts": 1,
+"n_rows": 9,
+"n_law_links": 9,
+"latest_adopted": "2026-06-24",
+"hits": [],
+"recent_all": []
+},
+"Borough of Wenonah": {
+"code": "WE0212",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of West Amwell": {
+"code": "WE0827",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of West Caldwell": {
+"code": "WE0897",
+"status": 200,
+"attempts": 1,
+"n_rows": 12,
+"n_law_links": 12,
+"latest_adopted": "2026-08-04",
+"hits": [],
+"recent_all": []
+},
+"Borough of West Cape May": {
+"code": "WE4103",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-09-09",
+"hits": [],
+"recent_all": []
+},
+"Borough of West Long Branch": {
+"code": "WE4027",
+"status": 200,
+"attempts": 1,
+"n_rows": 15,
+"n_law_links": 15,
+"latest_adopted": "2026-09-02",
+"hits": [],
+"recent_all": []
+},
+"Township of Washington": {
+"code": "WA0680",
+"status": 200,
+"attempts": 2,
+"n_rows": 15,
+"n_law_links": 15,
+"latest_adopted": "2026-06-17",
+"hits": [],
+"recent_all": []
+},
+"Borough of Washington": {
+"code": "WA0483",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Town of West New York": {
+"code": "WE0486",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of West Orange": {
+"code": "WE2734",
+"status": 200,
+"attempts": 1,
+"n_rows": 9,
+"n_law_links": 9,
+"latest_adopted": "2026-08-18",
+"hits": [],
+"recent_all": []
+},
+"Township of West Windsor": {
+"code": "WE1666",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-09-28",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-17",
+"adopted": "2026-09-28",
+"subject": "Land Use Amendment"
+}
+]
+},
+"Borough of West Wildwood": {
+"code": "WE4275",
+"status": 200,
+"attempts": 1,
+"n_rows": 15,
+"n_law_links": 15,
+"latest_adopted": "2026-09-04",
+"hits": [],
+"recent_all": []
+},
+"Township of Westampton": {
+"code": "WE0355",
+"status": 200,
+"attempts": 1,
+"n_rows": 6,
+"n_law_links": 6,
+"latest_adopted": "2026-09-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 12-2026",
+"adopted": "2026-09-15",
+"subject": "Vehicles and Traffic Amendment"
+},
+{
+"ord": "Ord. No. 13-2026",
+"adopted": "2026-09-15",
+"subject": "Vehicles and Traffic Amendment"
+},
+{
+"ord": "Ord. No. 14-2026",
+"adopted": "2026-09-15",
+"subject": "Camping on Public Property"
+}
+]
+},
+"Town of Westfield": {
+"code": "WE3973",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-22",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-16",
+"adopted": "2026-09-22",
+"subject": "Land Use Regulations Amendment"
+},
+{
+"ord": "Ord. No. 2026-17",
+"adopted": "2026-09-22",
+"subject": "Motor Vehicles and Traffic Amendment"
+}
+]
+},
+"Borough of Westville": {
+"code": "WE0471",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Westwood": {
+"code": "WE0157",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-07-28",
+"hits": [],
+"recent_all": []
+},
+"Township of West Deptford": {
+"code": "WE0745",
+"status": 200,
+"attempts": 2,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2026-09-16",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-09 (2026-09-16)",
+"adopted": "2026-09-16",
+"subject": "Smoking Amendment"
+}
+]
 }
 }

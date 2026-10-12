@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 80
 closes: 2026-10-16
-days_left: 5
+days_left: 4
 apply_url: https://job-boards.greenhouse.io/bracebridgecapital/jobs/4729561005
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/bracebridge-capital-sophomore-winternship-2027.md
-generated: 2026-10-11
+generated: 2026-10-12
 review: pending
 reviewed_on: ""
 submitted: ""
