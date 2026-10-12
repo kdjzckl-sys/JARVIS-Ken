@@ -319,3 +319,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-12 11:02] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-11-markets-preclose-2.md (turns=12, cost=$1.9728)
 [2026-10-12T11:02:46] [P1] chairman escalation — career: Finance Networking Forum 10-27: pirate sends due Mon 10-12 (BZ/CA/CB/CC) + Tue 10-13 (CF Pecoraro) + Wed 10-14 (CD/CG) — Forum send window CLOSES Wed 10-14  Brief: JARVIS/wiki/raw/agents/pirate/2026-10-11-pirate-alumni.md
 [2026-10-12T11:03:04] [P1] chairman escalation — jarvis: Compass refresh 24d overdue — Auctus 15-call ramp = 10th consecutive 0-call miss, Oct 15 target expired, milestones are fiction; /compass refresh needed  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-12-executive-brief.md
+[2026-10-12T11:03:30] [P1] chairman escalation — alt-ego: Ultron re-gate Day 8 in-flight — friends beta MONDAY-CHECKLIST gated on verdict; raise window Oct 12–Nov 1 opened TODAY  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-12-executive-brief.md
+[2026-10-12 11:03] autoresearch improved kenny: 14/20 -> 18/20 (2 iters, $3.68)

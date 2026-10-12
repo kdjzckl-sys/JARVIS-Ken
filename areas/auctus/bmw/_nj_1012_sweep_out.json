@@ -4,8 +4,8 @@
 "started": "2026-10-12 10:52:01",
 "total": 510,
 "todo_this_run": 510,
-"done_this_run": 111,
-"updated": "2026-10-12 11:03:09"
+"done_this_run": 121,
+"updated": "2026-10-12 11:04:20"
 },
 "Township of Aberdeen": {
 "code": "AB4052",
@@ -1376,6 +1376,128 @@
 "n_rows": 2,
 "n_law_links": 2,
 "latest_adopted": "2021-11-10",
+"hits": [],
+"recent_all": []
+},
+"City of East Orange": {
+"code": "EA0647",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of East Rutherford": {
+"code": "EA1769",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of East Windsor": {
+"code": "EA4077",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Eastampton": {
+"code": "EA0462",
+"status": 200,
+"attempts": 1,
+"n_rows": 9,
+"n_law_links": 9,
+"latest_adopted": "2026-09-28",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-9",
+"adopted": "2026-09-28",
+"subject": "Salaries (See Ch. 107)"
+}
+]
+},
+"Borough of Eatontown": {
+"code": "EA0040",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Edgewater": {
+"code": "ED0532",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Edgewater Park": {
+"code": "ED3219",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2025-08-19",
+"hits": [],
+"recent_all": []
+},
+"Township of Edison": {
+"code": "ED0440",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2026-09-09",
+"hits": [],
+"recent_all": []
+},
+"Egg Harbor City": {
+"code": "EG0268",
+"status": 200,
+"attempts": 2,
+"n_rows": 10,
+"n_law_links": 10,
+"latest_adopted": "2026-10-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 13-2026",
+"adopted": "2026-09-24",
+"subject": "Amended Redevelopment Plan"
+},
+{
+"ord": "Ord. No. 14-2026",
+"adopted": "2026-10-15",
+"subject": "Mandating Criminal History Background Checks for Municipal Officials and Inspectors Authorized to Enter Private Premises"
+},
+{
+"ord": "Ord. No. 15-2026",
+"adopted": "2026-10-15",
+"subject": "Filming"
+}
+]
+},
+"Township of Egg Harbor": {
+"code": "EG0915",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-09-02",
 "hits": [],
 "recent_all": []
 }
