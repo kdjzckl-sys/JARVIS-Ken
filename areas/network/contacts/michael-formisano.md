@@ -13,7 +13,7 @@ sourced: 2026-10-05
 first_touch: 2026-10-05
 planned_first_touch: ""
 last_touch: 2026-10-05
-next_touch: 2026-10-12  # 7-day rest after the 10-05 recovery message
+next_touch: 2026-11-09  # re-dated 2026-10-12: recovery sent 10-05, seen, no reply; rests per its own rule
 priority: high
 pirate_overlap: false
 email: ""
@@ -51,3 +51,5 @@ Cut "2008" if his profile shows he started after it. No second apology. If no re
 
 ## Lesson
 Tenure in the opener ("almost 2 decades") is what he ribbed. Lead with the desk or a specific deal instead.
+
+- 2026-10-12: Gone-quiet ledger. The recovery got no reply by 10-12, so it rests per the rule above. Next touch 2026-11-09, only with new information (an Early Insights result or a real market read), never a nudge. Nothing sent.

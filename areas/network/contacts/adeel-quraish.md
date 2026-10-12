@@ -74,3 +74,5 @@ the browser-use harness crashed on launch twice.
   report (e.g. the Oct 28 FOMC call scored against Kenneth's model, an Early Insights result).
 - Any intro he offers gets asked for in a separate message 2 to 3 days after the thank-you, never
   inside it.
+
+- 2026-10-12: Gone-quiet ledger. No record anywhere (contact file, call doc, daily notes 10-09 to 10-12) that the 10-09 call happened, and the section 6 thank-you in the call doc still has its slot unfilled. It was due 10-10. If the call happened, fill the slot and send today: this is the Youngberg failure (call held, after-message never sent) caught on day 2. Nothing sent.

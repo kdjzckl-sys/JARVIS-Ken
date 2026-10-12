@@ -13,7 +13,7 @@ sourced: 2026-10-06
 first_touch: 2026-04-07
 planned_first_touch: ""
 last_touch: 2026-04-13
-next_touch: 2026-10-16
+next_touch: 2026-10-16  # re-dated 2026-10-12 gone-quiet ledger: close-the-loop draft, see bottom of file
 priority: high
 pirate_overlap: true
 email: ""
@@ -100,3 +100,17 @@ The queue issued `report_back`. **Nothing on file says whether the 2026-04-17 ca
 - Optional swap, only if the 04-17 call happened: replace the first paragraph with "On our April call you told me <the thing that stuck>, and I never wrote back to say what I did with it."
 - No reply by 2026-11-06 means stop. If he answers, propose a Friday after 3pm. No Hall Street Fund speaker ask inside 4 weeks of this send (pirate_overlap).
 - After sending: `py -3 bin/network/mark_sent.py andrew-youngberg`.
+
+## Gone-quiet ledger (2026-10-12): what actually failed
+
+The 10-06 hold said "nothing to report back on file". The thread says more. Andrew answered the cold template in 2h37m ("always have time for a pirate"), **he** picked the slot (Fri 2026-04-17, 3pm) and gave his cell, and Kenneth confirmed at 19:03 on 04-13. Those are the last messages. No thank-you, no reschedule, nothing about the call. Whether the call happened is not on file. Either way the failed touch is the same one: **the message after the call was never sent.** 181 days silent on 2026-10-11. Kenneth's move.
+
+## Draft: LinkedIn, existing thread, send 2026-10-16
+
+> Hey Andrew, in April you set a Friday at 3 for me and I never followed up afterward. That's on me. Since then I was elected co-VP of the Hall Street Fund, the SMIF you were a Portfolio Manager in. What do you know now at Guggenheim Securities that you wish you'd known as a PM there? Happy to take a Friday afternoon whenever one works.
+
+Works whether or not the 04-17 call happened. **Before sending, Kenneth answers one question: did the call happen?** If yes and he remembers one thing Andrew said, add it as the second sentence; that turns this into a real report_back. No speaker or HSF-event ask: that is pirate's lane (`pirate_overlap: true`).
+
+**If he replies:** book the Friday within 48 hours and send a thank-you the same day as the call. **If no reply in 10 business days:** one followup-t1 with new information, then stop.
+
+- 2026-10-12: Gone-quiet ledger. Close-the-loop drafted for 2026-10-16 (was held 10-06). Nothing sent.
