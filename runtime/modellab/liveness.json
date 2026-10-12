@@ -1,11 +1,11 @@
 {
-  "probed_at": "2026-10-05T21:00:44.473Z",
-  "previous_probed_at": "2026-09-29T15:01:35.500Z",
+  "probed_at": "2026-10-12T14:32:57.240Z",
+  "previous_probed_at": "2026-10-05T21:00:44.473Z",
   "providers": {
     "cerebras": {
       "ok": true,
       "count": 2,
-      "ms": 340,
+      "ms": 5556,
       "ids": [
         "gpt-oss-120b",
         "qwen-3.8-27b"
@@ -14,26 +14,20 @@
     "mistral": {
       "ok": true,
       "count": 46,
-      "ms": 548,
+      "ms": 1492,
       "ids": [
         "codestral-2508",
         "codestral-latest",
         "mistral-code-latest",
         "mistral-code-fim-latest",
-        "mistral-small-2603",
-        "mistral-small-latest",
-        "mistral-vibe-cli-fast",
-        "magistral-small-latest",
-        "voxtral-small-2507",
-        "voxtral-small-latest",
         "labs-leanstral-1-5-1",
         "labs-leanstral-1-5",
+        "ministral-14b-2512",
+        "ministral-14b-latest",
         "ministral-3b-2512",
         "ministral-3b-latest",
         "ministral-8b-2512",
         "ministral-8b-latest",
-        "ministral-14b-2512",
-        "ministral-14b-latest",
         "mistral-medium-latest",
         "mistral-medium",
         "mistral-medium-3-5",
@@ -43,10 +37,16 @@
         "mistral-vibe-cli-latest",
         "mistral-vibe-cli-with-tools",
         "magistral-medium-latest",
-        "mistral-embed-2312",
-        "mistral-embed",
+        "mistral-small-2603",
+        "mistral-small-latest",
+        "mistral-vibe-cli-fast",
+        "magistral-small-latest",
+        "voxtral-small-2507",
+        "voxtral-small-latest",
         "codestral-embed",
         "codestral-embed-2505",
+        "mistral-embed-2312",
+        "mistral-embed",
         "mistral-moderation-2603",
         "mistral-ocr-2512",
         "mistral-ocr-3-0",
@@ -67,7 +67,7 @@
     "nvidia": {
       "ok": true,
       "count": 80,
-      "ms": 140,
+      "ms": 491,
       "ids": [
         "01-ai/yi-large",
         "adept/fuyu-8b",
@@ -154,25 +154,25 @@
     "groq": {
       "ok": true,
       "count": 11,
-      "ms": 410,
+      "ms": 444,
       "ids": [
-        "meta-llama/llama-prompt-guard-2-86m",
-        "canopylabs/orpheus-arabic-saudi",
-        "canopylabs/orpheus-v1-english",
-        "qwen/qwen3.8-27b",
-        "meta-llama/llama-prompt-guard-2-22m",
-        "allam-2-7b",
-        "openai/gpt-oss-120b",
         "openai/gpt-oss-20b",
-        "openai/gpt-oss-safeguard-20b",
+        "canopylabs/orpheus-arabic-saudi",
         "whisper-large-v3-turbo",
-        "whisper-large-v3"
+        "qwen/qwen3.8-27b",
+        "whisper-large-v3",
+        "meta-llama/llama-prompt-guard-2-86m",
+        "meta-llama/llama-prompt-guard-2-22m",
+        "openai/gpt-oss-120b",
+        "allam-2-7b",
+        "openai/gpt-oss-safeguard-20b",
+        "canopylabs/orpheus-v1-english"
       ]
     },
     "gemini": {
       "ok": true,
-      "count": 61,
-      "ms": 170,
+      "count": 62,
+      "ms": 1211,
       "ids": [
         "gemini-2.5-flash",
         "gemini-2.5-pro",
@@ -196,6 +196,7 @@
         "gemini-3.1-flash-image-preview",
         "gemini-3.1-flash-image",
         "gemini-3.1-flash-lite-image",
+        "gemini-nano-banana-2.1",
         "gemini-3.5-flash",
         "gemini-3.5-flash-lite",
         "gemini-omni-flash-preview",
@@ -246,7 +247,7 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 171,
+      "ms": 499,
       "sample": null,
       "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}",
       "seats": [
@@ -263,7 +264,7 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 177,
+      "ms": 616,
       "sample": null,
       "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}",
       "seats": [
@@ -278,7 +279,7 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 153,
+      "ms": 312,
       "sample": null,
       "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}",
       "seats": [
@@ -296,7 +297,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 1160,
+      "ms": 14730,
       "sample": "Blue",
       "error": null,
       "seats": [
@@ -313,7 +314,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 20867,
+      "ms": 676,
       "sample": "Blue",
       "error": null,
       "seats": [
@@ -337,7 +338,7 @@
       "ms": 86,
       "sample": null,
       "error": "{\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "mistral",
@@ -349,7 +350,7 @@
       "ms": 401,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "mistral",
@@ -361,7 +362,7 @@
       "ms": 441,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "mistral",
@@ -373,7 +374,7 @@
       "ms": 612,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "mistral",
@@ -385,7 +386,7 @@
       "ms": 372,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "mistral",
@@ -397,7 +398,7 @@
       "ms": 388,
       "sample": "Blue.",
       "error": null,
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "mistral",
@@ -409,7 +410,7 @@
       "ms": 477,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "nvidia",
@@ -421,7 +422,7 @@
       "ms": 53,
       "sample": null,
       "error": "{\"status\":429,\"title\":\"Too Many Requests\"}",
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "nvidia",
@@ -433,7 +434,7 @@
       "ms": 3199,
       "sample": "blue",
       "error": null,
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "nvidia",
@@ -445,7 +446,7 @@
       "ms": 3503,
       "sample": "blue",
       "error": null,
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "nvidia",
@@ -457,7 +458,7 @@
       "ms": 213,
       "sample": null,
       "error": "{\"error\":{\"message\":\"Model not found\",\"type\":\"Not Found\",\"code\":404}}",
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "nvidia",
@@ -469,7 +470,7 @@
       "ms": 45007,
       "sample": null,
       "error": "no answer in 45000ms",
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "nvidia",
@@ -481,7 +482,7 @@
       "ms": 1506,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "nvidia",
@@ -493,7 +494,7 @@
       "ms": 524,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "nvidia",
@@ -505,7 +506,7 @@
       "ms": 45007,
       "sample": null,
       "error": "no answer in 45000ms",
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "nvidia",
@@ -517,7 +518,7 @@
       "ms": 115,
       "sample": null,
       "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '00bdd0a7-e38f-4423-9007-c4d8730a3f78': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "nvidia",
@@ -529,7 +530,7 @@
       "ms": 113,
       "sample": null,
       "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '316490c6-f1ed-41f9-9da8-3fa9e885653b': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "nvidia",
@@ -541,7 +542,7 @@
       "ms": 45007,
       "sample": null,
       "error": "no answer in 45000ms",
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "nvidia",
@@ -553,7 +554,7 @@
       "ms": 45015,
       "sample": null,
       "error": "no answer in 45000ms",
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "gemini",
@@ -565,7 +566,7 @@
       "ms": 45008,
       "sample": null,
       "error": "no answer in 45000ms",
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "gemini",
@@ -577,7 +578,7 @@
       "ms": 2254,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "gemini",
@@ -589,7 +590,7 @@
       "ms": 150,
       "sample": null,
       "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a",
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "gemini",
@@ -601,7 +602,7 @@
       "ms": 460,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "gemini",
@@ -613,7 +614,7 @@
       "ms": 3455,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "gemini",
@@ -625,7 +626,7 @@
       "ms": 84,
       "sample": null,
       "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a",
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "gemini",
@@ -637,7 +638,7 @@
       "ms": 45006,
       "sample": null,
       "error": "no answer in 45000ms",
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     },
     {
       "provider": "gemini",
@@ -649,7 +650,7 @@
       "ms": 550,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-09-29T15:01:35.500Z"
+      "stale_as_of": "2026-10-05T21:00:44.473Z"
     }
   ]
 }
