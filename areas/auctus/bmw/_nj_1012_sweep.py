@@ -19,6 +19,7 @@ CODES = BMW + '/_gc_nj_codes.json'
 OUT = BMW + '/_nj_1012_sweep_out.json'
 SINCE = '2026-09-15'
 PAUSE = 0.7
+WORKERS = int(sys.argv[1]) if len(sys.argv) > 1 else 1
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                     "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"}
 
@@ -89,6 +90,44 @@ def main():
     res['_meta'] = meta
     todo = [n for n in codes if res.get(n, {}).get('status') != 200]
     meta['todo_this_run'] = len(todo)
+    # resume pass uses WORKERS threads (one session each); each worker keeps the 0.7s pause
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    lock = threading.Lock()
+    local = threading.local()
+    counter = [0]
+
+    def one(n):
+        if not hasattr(local, 's'):
+            local.s = requests.Session()
+            local.s.headers.update(UA)
+        c = codes[n]
+        st, text, attempts = fetch(local.s, 'https://ecode360.com/%s/laws' % c)
+        entry = {'code': c, 'status': st, 'attempts': attempts}
+        if st == 200:
+            rows = parse(c, text)
+            entry['n_rows'] = len(rows)
+            entry['n_law_links'] = text.count('class="law"')
+            entry['latest_adopted'] = max([r['adopted'] for r in rows] or [''])
+            entry['hits'] = [r for r in rows if r['adopted'] >= SINCE
+                             and KEY.search(r['subject'] + ' ' + r['filename'])]
+            entry['recent_all'] = [{'ord': r['ord'], 'adopted': r['adopted'], 'subject': r['subject'][:120]}
+                                   for r in rows if r['adopted'] >= SINCE]
+        else:
+            entry['err'] = str(text)[:200] if st == 'EXC' else 'HTTP %s' % st
+        with lock:
+            res[n] = entry
+            counter[0] += 1
+            meta['done_this_run'] = counter[0]
+            meta['updated'] = time.strftime('%Y-%m-%d %H:%M:%S')
+            if counter[0] % 10 == 0:
+                save(res)
+        time.sleep(PAUSE)
+
+    if WORKERS > 1:
+        with ThreadPoolExecutor(WORKERS) as ex:
+            list(ex.map(one, todo))
+        todo = []
     s = requests.Session()
     s.headers.update(UA)
     for i, n in enumerate(todo):

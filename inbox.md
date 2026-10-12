@@ -1,4 +1,4 @@
-# Inbox
+﻿# Inbox
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
@@ -191,6 +191,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P0] **Auctus: physical_address null Day 12 (2026-10-11)** — 397 drafts frozen; HPD Lapse Oct window live NOW. PO box is the only unblock. Supersedes P1 from 09-29. Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-11-executive-brief.md`
 - [P1] **JARVIS fleet: 4 OSes live-erring + 25-27 loops failing 0x800710E0 (2026-10-11)** — systemic auth failure (auctus/altego/career/forge). Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-11-executive-brief.md`
 - [P1] **Career: Bracebridge Capital 10-16 noon + NEA 10-16 — 5 days (2026-10-11)** — 0 of 35 all-time packets submitted. Brief: `JARVIS/wiki/raw/agents/hunter/2026-10-10-hunter-daily.md`
+- [P1] **Career: Finance Networking Forum 10-27 — pirate send window closes Wed 10-14** — Sends due Mon 10-12 (BZ/CA/CB/CC) + Tue 10-13 (CF Pecoraro) + Wed 10-14 (CD/CG); window closes 10-14. Chairman (2026-10-12). Brief: `JARVIS/wiki/raw/agents/pirate/2026-10-11-pirate-alumni.md`
 - **Manual ingest needed: Talorys (self-hosted AI agent on Cloudflare)** — Auto-ingest SKIPPED; run `/ingest 2026-10-10-talorys-a-self-hosted-personal-ai-agent-on-cloudflares-free` manually. File: `queue/clippings/2026-10-10-talorys-a-self-hosted-personal-ai-agent-on-cloudflares-free.md`
 - **Manual ingest needed: 500B Tokens Later (AI agents decompile FPS)** — Auto-ingest SKIPPED; run `/ingest 2026-10-10-500b-tokens-later-letting-ai-agents-decompile-a-first-person` manually. File: `queue/clippings/2026-10-10-500b-tokens-later-letting-ai-agents-decompile-a-first-person.md`
 - **Manual ingest needed: Satya Nadella — all AI models are 'compromised'** — Auto-ingest SKIPPED; run `/ingest 2026-10-10-satya-nadella-says-we-should-assume-all-ai-models-are-compro` manually. File: `queue/clippings/2026-10-10-satya-nadella-says-we-should-assume-all-ai-models-are-compro.md`
@@ -241,6 +242,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 [DECIDE] **Alt. Ego raise: hold 126 fund emails until Oct 12 D7 (Maybach 2026-10-04)** — Hold all 126 fund emails until the Oct 5 cohort's D7 lands Oct 12, lead the raise with programs only (speedrun SR008 Oct 12–Nov 1, YC W27 Nov 2, Techstars NYC Nov 18) — yes or no? Answer at `runtime/agent-replies/20261004-185433-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-10-04-altego-rollup.md`
 
+[DECIDE] **a16z speedrun SR008: leave of absence yes/no (priority window Oct 12–Nov 1)** — SR008 is full-time in-person SF late Jan–Apr 2027 (entire spring semester); no traction bar. yes = Ferrari demo-video becomes the application asset, apply within Oct 12–Nov 1 priority window; no = skip SR008 and hold all 126 fund emails until beta has a cohort. Answer at `runtime/agent-replies/20261011-190009-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-10-11-altego-rollup.md`. (Maybach/Chairman 2026-10-12)
+
 ---
 
 [?] 2026-05-15 -- "I need to reach 1 Million USD revenue in 2 weeks for Auctus Systems and Ops" (timeframe long past; likely aspirational voice note)
@@ -290,35 +293,3 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-02 17:30 -- "He takes this at 6.43am." (voice note inserted between agent log lines; no clear context — possibly supplement/medication timing; unroutable)
 [?] 2026-10-02 21:19 -- "I can't get jack shit done. Because I feel like I didn't socialize way too much." (personal reflection; no work action)
 [?] 2026-10-08 17:18 -- "But yeah, you want to sit here you're gonna do some work somewhere else." (ambient voice; no work content)
-- [P1] auto-commit held `runtime/bmw-1010/nj_stira_pr.html` (2026-10-11): control byte 0x0D at offset 43317, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-[2026-10-11 16:08] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-11T16-02-56.log) (turns=7, cost=$0.8443)
-- [2026-10-11 16:40] feed-puller dropped 1 new clipping(s) into the triage queue
-[2026-10-11 16:41] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-11T16-35-39.log) (turns=14, cost=$0.9792)
-[2026-10-11 16:59] hunter FAILED — API max_turns: max_turns
-[2026-10-11 17:08] ford ran — JARVIS/wiki/raw/agents/ford/2026-10-11-simon-bounded-rationality-satisficing.md (turns=38, cost=$2.5796)
-[2026-10-11 17:13] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-10-11-weekly-review.md (turns=16, cost=$0.6768)
-[2026-10-11 17:26] extro FAILED — API max_turns: max_turns
-[2026-10-11 17:54] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.43, turns=14, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-11T17-31-22.log)
-[2026-10-11 18:34] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-10-11-auctus-rollup.md (turns=20, cost=$2.2076)
-[2026-10-11T19:00:09] [QUESTION from maybach] a16z speedrun SR008 is full-time in person in SF late Jan-Apr 2027 (your whole spring semester) and sets no traction bar, so this is the real gate: will you take a leave of absence to apply inside the Oct 12-Nov 1 priority window (yes = Ferrari's demo-video CREATE becomes the application asset; no = skip SR008 and hold all 126 fund emails until the beta has a cohort)?  (id: 20261011-190009-maybach-0 — answer via dashboard or: write reply to runtime/agent-replies/20261011-190009-maybach-0.md)  Brief: JARVIS/wiki/raw/agents/maybach/2026-10-11-altego-rollup.md
-[2026-10-11 19:03] maybach ran — JARVIS/wiki/raw/agents/maybach/2026-10-11-altego-rollup.md (turns=31, cost=$2.4426)
-- [learned] journal/learned/ledger.md — weekly knowledge review logged (2026-09-21→2026-10-11)
-[2026-10-11 22:34] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-10-11T19-09-53.log) (turns=13, cost=$1.0245)
-- [2026-10-11 22:35] feed-puller dropped 1 new clipping(s) into the triage queue
-[2026-10-11 23:15] pirate FAILED — API max_turns: max_turns
-- [2026-10-12] **MODEL PIN DEAD.** DEAD SEATS: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
-[2026-10-12 10:48] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-11-markets-preclose.md (turns=26, cost=$1.7045)
-[2026-10-12 10:49] vision FAILED — API max_turns: max_turns
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-12)
-[2026-10-12 10:51] extro FAILED — API max_turns: max_turns
-[2026-10-12T11:01:36] [P1] chairman escalation — jarvis: Fleet: 4 OSes live-erring simultaneously (career 14%, forge 9%, auctus 6%, altego 5%) + extro 11/44 in 7d crosses P2 threshold — systemic auth/runner issue  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-12-executive-brief.md
-[2026-10-12T11:01:48] [P0] chairman escalation — auctus: physical_address null Day 14 — 397 drafts frozen, HPD Lapse October window live NOW, first auto-send ever blocked on a 5-min config field  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-12-executive-brief.md
-[2026-10-12T11:02:07] [P1] chairman escalation — alt-ego: a16z speedrun SR008: leave-of-absence yes/no due by Nov 1 — priority window opens TODAY (Oct 12), full-time SF late Jan–Apr 2027 (entire spring semester)  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-12-executive-brief.md
-[2026-10-12T11:02:19] [P1] chairman escalation — career: Bracebridge Sophomore Winternship 10-16 noon + NEA Undergrad Fellowship 10-16 11:59pm PT — 5 days, 0 submitted all-time from 35+ packets  Brief: JARVIS/wiki/raw/agents/hunter/2026-10-11-hunter-daily.md
-[2026-10-12 11:02] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-11-markets-preclose-2.md (turns=12, cost=$1.9728)
-[2026-10-12T11:02:46] [P1] chairman escalation — career: Finance Networking Forum 10-27: pirate sends due Mon 10-12 (BZ/CA/CB/CC) + Tue 10-13 (CF Pecoraro) + Wed 10-14 (CD/CG) — Forum send window CLOSES Wed 10-14  Brief: JARVIS/wiki/raw/agents/pirate/2026-10-11-pirate-alumni.md
-[2026-10-12T11:03:04] [P1] chairman escalation — jarvis: Compass refresh 24d overdue — Auctus 15-call ramp = 10th consecutive 0-call miss, Oct 15 target expired, milestones are fiction; /compass refresh needed  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-12-executive-brief.md
-[2026-10-12T11:03:30] [P1] chairman escalation — alt-ego: Ultron re-gate Day 8 in-flight — friends beta MONDAY-CHECKLIST gated on verdict; raise window Oct 12–Nov 1 opened TODAY  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-12-executive-brief.md
-[2026-10-12 11:03] autoresearch improved kenny: 14/20 -> 18/20 (2 iters, $3.68)
-[2026-10-12 11:07] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-12-executive-brief.md (turns=32, cost=$1.851)

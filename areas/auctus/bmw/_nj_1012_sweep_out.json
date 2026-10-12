@@ -3,9 +3,9 @@
 "since": "2026-09-15",
 "started": "2026-10-12 10:52:01",
 "total": 510,
-"todo_this_run": 510,
-"done_this_run": 161,
-"updated": "2026-10-12 11:07:56"
+"todo_this_run": 289,
+"done_this_run": 70,
+"updated": "2026-10-12 11:17:24"
 },
 "Township of Aberdeen": {
 "code": "AB4052",
@@ -2003,5 +2003,1579 @@
 "subject": "Police Department Amendment"
 }
 ]
+},
+"Township of Gloucester": {
+"code": "GL0340",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Gloucester City": {
+"code": "GL0338",
+"status": 200,
+"attempts": 2,
+"n_rows": 10,
+"n_law_links": 10,
+"latest_adopted": "2026-06-22",
+"hits": [],
+"recent_all": []
+},
+"Township of Green": {
+"code": "GR0626",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-07-20",
+"hits": [],
+"recent_all": []
+},
+"Township of Green Brook": {
+"code": "GR1909",
+"status": 200,
+"attempts": 1,
+"n_rows": 65,
+"n_law_links": 65,
+"latest_adopted": "2025-12-29",
+"hits": [],
+"recent_all": []
+},
+"Township of Greenwich": {
+"code": "GR1667",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2024-11-13",
+"hits": [],
+"recent_all": []
+},
+"Town of Guttenberg": {
+"code": "GU4099",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"City of Hackensack": {
+"code": "HA0454",
+"status": 200,
+"attempts": 1,
+"n_rows": 16,
+"n_law_links": 16,
+"latest_adopted": "2026-09-01",
+"hits": [],
+"recent_all": []
+},
+"Hackensack Boards and Committees": {
+"code": "HA0454",
+"status": 200,
+"attempts": 1,
+"n_rows": 16,
+"n_law_links": 16,
+"latest_adopted": "2026-09-01",
+"hits": [],
+"recent_all": []
+},
+"Township of Haddon": {
+"code": "HA0576",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Haddon Heights": {
+"code": "HA0470",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-01",
+"hits": [],
+"recent_all": []
+},
+"Borough of Haddonfield": {
+"code": "HA2005",
+"status": 200,
+"attempts": 1,
+"n_rows": 10,
+"n_law_links": 10,
+"latest_adopted": "2026-08-17",
+"hits": [],
+"recent_all": []
+},
+"Township of Hainesport": {
+"code": "HA0621",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-08",
+"hits": [],
+"recent_all": []
+},
+"Borough of Haledon": {
+"code": "HA0911",
+"status": 200,
+"attempts": 1,
+"n_rows": 13,
+"n_law_links": 13,
+"latest_adopted": "2026-09-24",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 09-10-2026B",
+"adopted": "2026-09-24",
+"subject": "Vehicles and Traffic Amendment"
+},
+{
+"ord": "Ord. No. 09-10-2026C",
+"adopted": "2026-09-24",
+"subject": "Zoning Amendment"
+}
+]
+},
+"Borough of Hamburg": {
+"code": "HA1889",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Hamilton": {
+"code": "HA0682",
+"status": 200,
+"attempts": 1,
+"n_rows": 9,
+"n_law_links": 9,
+"latest_adopted": "2026-08-18",
+"hits": [],
+"recent_all": []
+},
+"Borough of Hampton": {
+"code": "HA1350",
+"status": 200,
+"attempts": 1,
+"n_rows": 11,
+"n_law_links": 11,
+"latest_adopted": "2025-07-21",
+"hits": [],
+"recent_all": []
+},
+"Township of Hampton": {
+"code": "HA0425",
+"status": 200,
+"attempts": 1,
+"n_rows": 21,
+"n_law_links": 21,
+"latest_adopted": "2026-09-29",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-17",
+"adopted": "2026-09-29",
+"subject": "Parks and Recreation Areas Amendment"
+},
+{
+"ord": "Ord. No. 2026-18",
+"adopted": "2026-09-29",
+"subject": "Appropriation (NCM)"
+}
+]
+},
+"Township of Hanover": {
+"code": "HA1010",
+"status": 200,
+"attempts": 1,
+"n_rows": 16,
+"n_law_links": 16,
+"latest_adopted": "2026-09-10",
+"hits": [],
+"recent_all": []
+},
+"Township of Harding": {
+"code": "HA0992",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Hardwick": {
+"code": "HA4041",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-08-20",
+"hits": [],
+"recent_all": []
+},
+"Township of Hardyston": {
+"code": "HA1815",
+"status": 200,
+"attempts": 1,
+"n_rows": 16,
+"n_law_links": 16,
+"latest_adopted": "2026-09-23",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-15",
+"adopted": "2026-09-23",
+"subject": "The Hardyston Township Charter 1985 Amendment"
+}
+]
+},
+"Township of Harmony": {
+"code": "HA1060",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Harrington Park": {
+"code": "HA0263",
+"status": 200,
+"attempts": 2,
+"n_rows": 10,
+"n_law_links": 10,
+"latest_adopted": "2026-08-10",
+"hits": [],
+"recent_all": []
+},
+"Township of Harrison": {
+"code": "HA1928",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Harvey Cedars": {
+"code": "HA6631",
+"status": 200,
+"attempts": 1,
+"n_rows": 20,
+"n_law_links": 20,
+"latest_adopted": "2026-07-20",
+"hits": [],
+"recent_all": []
+},
+"Borough of Hasbrouck Heights": {
+"code": "HA1233",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Haworth": {
+"code": "HA4079",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Hawthorne": {
+"code": "HA0182",
+"status": 200,
+"attempts": 1,
+"n_rows": 10,
+"n_law_links": 10,
+"latest_adopted": "2026-08-12",
+"hits": [],
+"recent_all": []
+},
+"Township of Hazlet": {
+"code": "HA0969",
+"status": 200,
+"attempts": 1,
+"n_rows": 12,
+"n_law_links": 12,
+"latest_adopted": "2026-04-28",
+"hits": [],
+"recent_all": []
+},
+"Borough of High Bridge": {
+"code": "HI1180",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-09-24",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-015",
+"adopted": "2026-09-24",
+"subject": "Police Department: Contracted Off-Duty Employment Amendment"
+}
+]
+},
+"Borough of Highland Park": {
+"code": "HI2786",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-10-06",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 26-2135",
+"adopted": "2026-09-15",
+"subject": "Police Department: Outside Employment of Off-Duty Police Officers Amendment"
+},
+{
+"ord": "Ord. No. 26-2137",
+"adopted": "2026-10-06",
+"subject": "Taxation: Local Cannabis Transfer and User Tax Amendment"
+},
+{
+"ord": "Ord. No. 26-2138",
+"adopted": "2026-10-06",
+"subject": "Cannabis Amendment; Taxation: Local Cannabis Transfer and User Tax Amendment"
+}
+]
+},
+"Borough of Highlands": {
+"code": "HI4100",
+"status": 200,
+"attempts": 1,
+"n_rows": 22,
+"n_law_links": 22,
+"latest_adopted": "2026-09-16",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. O-26-21",
+"adopted": "2026-09-16",
+"subject": "Purchase of Property (NCM)"
+},
+{
+"ord": "Ord. No. O-26-22",
+"adopted": "2026-09-16",
+"subject": "Salaries (NCM)"
+}
+]
+},
+"Borough of Hightstown": {
+"code": "HI1169",
+"status": 200,
+"attempts": 1,
+"n_rows": 6,
+"n_law_links": 6,
+"latest_adopted": "2026-09-22",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-19",
+"adopted": "2026-09-22",
+"subject": "Bond (NCM)"
+}
+]
+},
+"Township of Hillsborough": {
+"code": "HI0602",
+"status": 200,
+"attempts": 1,
+"n_rows": 8,
+"n_law_links": 8,
+"latest_adopted": "2026-09-22",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-09",
+"adopted": "2026-09-22",
+"subject": "Wrecker Service and Vehicle Storage Amendment"
+}
+]
+},
+"Borough of Hillsdale": {
+"code": "HI1394",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-08-11",
+"hits": [],
+"recent_all": []
+},
+"Township of Hillside": {
+"code": "HI1422",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Ho-Ho-Kus": {
+"code": "HO0180",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-07-28",
+"hits": [],
+"recent_all": []
+},
+"City of Hoboken": {
+"code": "HO0741",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Holland": {
+"code": "HO1127",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Holmdel": {
+"code": "HO0333",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Hopatcong": {
+"code": "HO0258",
+"status": 200,
+"attempts": 1,
+"n_rows": 13,
+"n_law_links": 13,
+"latest_adopted": "2026-09-16",
+"hits": [
+{
+"lf": "LF2816742",
+"ord": "Ord. No. 25-2026",
+"adopted": "2026-09-16",
+"subject": "Short-Term Rentals Amendment",
+"filename": "25-2026 NEW STR",
+"scan_date": "2026-09-23",
+"type": "Ordinance",
+"pdf": "https://ecode360.com/HO0258/laws/LF2816742.pdf"
+}
+],
+"recent_all": [
+{
+"ord": "Ord. No. 23-2026",
+"adopted": "2026-09-16",
+"subject": "Acceptance of Property (NCM)"
+},
+{
+"ord": "Ord. No. 24-2026",
+"adopted": "2026-09-16",
+"subject": "Authorizing the Submission of a Non-Binding Public Referendum to the Voters Concerning the Permitting of Cannabis Retail"
+},
+{
+"ord": "Ord. No. 25-2026",
+"adopted": "2026-09-16",
+"subject": "Short-Term Rentals Amendment"
+}
+]
+},
+"Township of Hope": {
+"code": "HO4092",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Hopewell": {
+"code": "HO4061",
+"status": 200,
+"attempts": 1,
+"n_rows": 23,
+"n_law_links": 23,
+"latest_adopted": "2026-07-13",
+"hits": [],
+"recent_all": []
+},
+"Borough of Hopewell": {
+"code": "HO4030",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Howell": {
+"code": "HO2064",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Hudson County": {
+"code": "HU2724",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Independence": {
+"code": "IN0858",
+"status": 200,
+"attempts": 2,
+"n_rows": 6,
+"n_law_links": 6,
+"latest_adopted": "2025-05-13",
+"hits": [],
+"recent_all": []
+},
+"Borough of Interlaken": {
+"code": "IN4101",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-02-18",
+"hits": [],
+"recent_all": []
+},
+"Township of Irvington": {
+"code": "IR0792",
+"status": 200,
+"attempts": 1,
+"n_rows": 12,
+"n_law_links": 12,
+"latest_adopted": "2026-09-28",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. MC 3959",
+"adopted": "2026-09-28",
+"subject": "Vehicles and Traffic Amendment"
+},
+{
+"ord": "Ord. No. MC 3960",
+"adopted": "2026-09-28",
+"subject": "Vehicles and Traffic Amendment"
+},
+{
+"ord": "Res. No. DP 260928-29",
+"adopted": "2026-09-28",
+"subject": "Vehicles and Traffic Amendment"
+},
+{
+"ord": "Res. No. DP 26-0928-30",
+"adopted": "2026-09-28",
+"subject": "Vehicles and Traffic Amendment"
+}
+]
+},
+"Borough of Island Heights": {
+"code": "IS0521",
+"status": 200,
+"attempts": 1,
+"n_rows": 16,
+"n_law_links": 16,
+"latest_adopted": "2025-12-09",
+"hits": [],
+"recent_all": []
+},
+"Township of Jackson": {
+"code": "JA0364",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Jamesburg": {
+"code": "JA4104",
+"status": 200,
+"attempts": 1,
+"n_rows": 72,
+"n_law_links": 72,
+"latest_adopted": "2026-03-18",
+"hits": [],
+"recent_all": []
+},
+"Township of Jefferson": {
+"code": "JE0145",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2026-08-05",
+"hits": [],
+"recent_all": []
+},
+"Borough of Keansburg": {
+"code": "KE4105",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Town of Kearny": {
+"code": "KE0411",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Kenilworth": {
+"code": "KE0695",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-07-01",
+"hits": [],
+"recent_all": []
+},
+"Borough of Keyport": {
+"code": "KE3913",
+"status": 200,
+"attempts": 1,
+"n_rows": 19,
+"n_law_links": 19,
+"latest_adopted": "2026-07-21",
+"hits": [],
+"recent_all": []
+},
+"Township of Kingwood": {
+"code": "KI0708",
+"status": 200,
+"attempts": 2,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-03",
+"hits": [],
+"recent_all": []
+},
+"Borough of Kinnelon": {
+"code": "KI0423",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Knowlton": {
+"code": "KN1730",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Lafayette": {
+"code": "LA4083",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Lake Como": {
+"code": "LA4102",
+"status": 200,
+"attempts": 1,
+"n_rows": 12,
+"n_law_links": 12,
+"latest_adopted": "2025-02-04",
+"hits": [],
+"recent_all": []
+},
+"Township of Lacey": {
+"code": "LA0472",
+"status": 200,
+"attempts": 1,
+"n_rows": 13,
+"n_law_links": 13,
+"latest_adopted": "2026-09-24",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-16",
+"adopted": "2026-09-24",
+"subject": "Fees: General Provisions Amendment; Community Hall Amendment; No title found for reference 178"
+},
+{
+"ord": "Ord. No. 2026-17",
+"adopted": "2026-09-24",
+"subject": "Parks Amendment"
+},
+{
+"ord": "Ord. No. 2026-18",
+"adopted": "2026-09-24",
+"subject": "Trees: Protection, Removal and Replacement Amendment"
+}
+]
+},
+"Borough of Lakehurst": {
+"code": "LA4045",
+"status": 200,
+"attempts": 1,
+"n_rows": 44,
+"n_law_links": 44,
+"latest_adopted": "2025-09-04",
+"hits": [],
+"recent_all": []
+},
+"Township of Lakewood": {
+"code": "LA4064",
+"status": 200,
+"attempts": 1,
+"n_rows": 9,
+"n_law_links": 9,
+"latest_adopted": "2026-07-16",
+"hits": [],
+"recent_all": []
+},
+"City of Lambertville": {
+"code": "LA4026",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Laurel Springs": {
+"code": "LA0432",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Lavallette": {
+"code": "LA0248",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Lawnside": {
+"code": "LA0603",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Lawrence": {
+"code": "LA1498",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Lebanon": {
+"code": "LE2241",
+"status": 200,
+"attempts": 1,
+"n_rows": 9,
+"n_law_links": 9,
+"latest_adopted": "2026-08-12",
+"hits": [],
+"recent_all": []
+},
+"Borough of Leonia": {
+"code": "LE0835",
+"status": 200,
+"attempts": 1,
+"n_rows": 28,
+"n_law_links": 28,
+"latest_adopted": "2026-09-21",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-22",
+"adopted": "2026-09-21",
+"subject": "Tools and Equipment Amendment"
+}
+]
+},
+"Township of Liberty": {
+"code": "LI0991",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-05-07",
+"hits": [],
+"recent_all": []
+},
+"Borough of Lincoln Park": {
+"code": "LI0914",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-08-17",
+"hits": [],
+"recent_all": []
+},
+"City of Linden": {
+"code": "LI4062",
+"status": 200,
+"attempts": 1,
+"n_rows": 51,
+"n_law_links": 51,
+"latest_adopted": "2026-09-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 70-51",
+"adopted": "2026-09-15",
+"subject": "Salaries (NCM)"
+}
+]
+},
+"Borough of Lindenwold": {
+"code": "LI0801",
+"status": 200,
+"attempts": 1,
+"n_rows": 19,
+"n_law_links": 19,
+"latest_adopted": "2026-07-08",
+"hits": [],
+"recent_all": []
+},
+"City of Linwood": {
+"code": "LI0186",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-09-23",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 11-2026",
+"adopted": "2026-09-23",
+"subject": "Bicycles Amendment"
+},
+{
+"ord": "Ord. No. 12-2026",
+"adopted": "2026-09-23",
+"subject": "Vehicles, Motor-Driven Amendment"
+}
+]
+},
+"Township of Little Egg Harbor": {
+"code": "LI2070",
+"status": 200,
+"attempts": 1,
+"n_rows": 14,
+"n_law_links": 14,
+"latest_adopted": "2026-08-13",
+"hits": [],
+"recent_all": []
+},
+"Township of Little Falls": {
+"code": "LI2066",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Little Ferry": {
+"code": "LI0718",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Little Silver": {
+"code": "LI4031",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Livingston": {
+"code": "LI1238",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Long Beach": {
+"code": "LO1479",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-08-03",
+"hits": [],
+"recent_all": []
+},
+"City of Long Branch": {
+"code": "LO1625",
+"status": 200,
+"attempts": 1,
+"n_rows": 7,
+"n_law_links": 7,
+"latest_adopted": "2026-09-23",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. O-20-26",
+"adopted": "2026-09-23",
+"subject": "Bond (NCM)"
+},
+{
+"ord": "Ord. No. O-21-26",
+"adopted": "2026-09-23",
+"subject": "Appropriation (NCM)"
+}
+]
+},
+"Township of Long Hill": {
+"code": "PA0262",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Longport": {
+"code": "LO0700",
+"status": 200,
+"attempts": 1,
+"n_rows": 16,
+"n_law_links": 16,
+"latest_adopted": "2026-09-16",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-16",
+"adopted": "2026-09-16",
+"subject": "Noise, Fumes, Odors and Glare Amendment"
+},
+{
+"ord": "Ord. No. 2026-17",
+"adopted": "2026-09-16",
+"subject": "Construction Containers and Dumpsters: Construction Trailers, Dumpsters, Portable Storage Units and Temporary Storage Fa"
+},
+{
+"ord": "Ord. No. 2026-18",
+"adopted": "2026-09-16",
+"subject": "Vehicles and Traffic Amendment"
+},
+{
+"ord": "Ord. No. 2026-19",
+"adopted": "2026-09-16",
+"subject": "Vehicles and Traffic Amendment"
+},
+{
+"ord": "Ord. No. 2026-21",
+"adopted": "2026-09-16",
+"subject": "Bond (NCM)"
+},
+{
+"ord": "Ord. No. 2026-22",
+"adopted": "2026-09-16",
+"subject": "Bond (NCM)"
+}
+]
+},
+"Township of Lopatcong": {
+"code": "LO0488",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Lower": {
+"code": "LO2036",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Lumberton": {
+"code": "LU1362",
+"status": 200,
+"attempts": 1,
+"n_rows": 11,
+"n_law_links": 11,
+"latest_adopted": "2026-10-01",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-10",
+"adopted": "2026-10-01",
+"subject": "Fees: Service, License and Permit Fees Amendment"
+}
+]
+},
+"Township of Lyndhurst": {
+"code": "LY4106",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-08",
+"hits": [],
+"recent_all": []
+},
+"Borough of Lodi": {
+"code": "LO0288",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Logan": {
+"code": "LO0702",
+"status": 200,
+"attempts": 2,
+"n_rows": 14,
+"n_law_links": 14,
+"latest_adopted": "2026-08-18",
+"hits": [],
+"recent_all": []
+},
+"Township of Manalapan": {
+"code": "MA0726",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Manasquan": {
+"code": "MA0368",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Manchester": {
+"code": "MA0531",
+"status": 200,
+"attempts": 1,
+"n_rows": 11,
+"n_law_links": 11,
+"latest_adopted": "2026-08-10",
+"hits": [],
+"recent_all": []
+},
+"Township of Mannington": {
+"code": "MA1835",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Mansfield": {
+"code": "MA2843",
+"status": 200,
+"attempts": 1,
+"n_rows": 9,
+"n_law_links": 9,
+"latest_adopted": "2026-06-24",
+"hits": [],
+"recent_all": []
+},
+"Borough of Mantoloking": {
+"code": "MA4063",
+"status": 200,
+"attempts": 1,
+"n_rows": 3,
+"n_law_links": 3,
+"latest_adopted": "2026-08-18",
+"hits": [],
+"recent_all": []
+},
+"Township of Mantua": {
+"code": "MA0594",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Manville": {
+"code": "MA4094",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Madison": {
+"code": "MA0608",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Maple Shade": {
+"code": "MA0445",
+"status": 200,
+"attempts": 1,
+"n_rows": 10,
+"n_law_links": 10,
+"latest_adopted": "2026-09-10",
+"hits": [],
+"recent_all": []
+},
+"Township of Mahwah": {
+"code": "MA0529",
+"status": 200,
+"attempts": 2,
+"n_rows": 24,
+"n_law_links": 24,
+"latest_adopted": "2026-07-20",
+"hits": [],
+"recent_all": []
+},
+"Township of Maplewood": {
+"code": "MA1203",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-09-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 4016-26",
+"adopted": "2026-09-15",
+"subject": "Easement (NCM)"
+}
+]
+},
+"Margate City": {
+"code": "MA0562",
+"status": 200,
+"attempts": 1,
+"n_rows": 13,
+"n_law_links": 13,
+"latest_adopted": "2026-08-06",
+"hits": [],
+"recent_all": []
+},
+"Township of Marlboro": {
+"code": "MA0373",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-03-12",
+"hits": [],
+"recent_all": []
+},
+"Borough of Matawan": {
+"code": "MA1543",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Maurice River": {
+"code": "MA4032",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2026-07-16",
+"hits": [],
+"recent_all": []
+},
+"Borough of Maywood": {
+"code": "MA0956",
+"status": 200,
+"attempts": 1,
+"n_rows": 11,
+"n_law_links": 11,
+"latest_adopted": "2026-08-25",
+"hits": [],
+"recent_all": []
+},
+"Township of Medford": {
+"code": "ME0295",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2023-03-21",
+"hits": [],
+"recent_all": []
+},
+"Borough of Medford Lakes": {
+"code": "ME1961",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Mendham": {
+"code": "ME0530",
+"status": 200,
+"attempts": 1,
+"n_rows": 19,
+"n_law_links": 19,
+"latest_adopted": "2026-04-15",
+"hits": [],
+"recent_all": []
+},
+"Township of Mendham": {
+"code": "ME2252",
+"status": 200,
+"attempts": 1,
+"n_rows": 10,
+"n_law_links": 10,
+"latest_adopted": "2026-08-18",
+"hits": [],
+"recent_all": []
+},
+"County of Mercer": {
+"code": "ME2189",
+"status": 200,
+"attempts": 1,
+"n_rows": 2,
+"n_law_links": 2,
+"latest_adopted": "2026-04-16",
+"hits": [],
+"recent_all": []
+},
+"Borough of Merchantville": {
+"code": "ME0068",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Metuchen": {
+"code": "ME1460",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-28",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2026-15",
+"adopted": "2026-09-28",
+"subject": "Cannabis Amendment"
+},
+{
+"ord": "Ord. No. 2026-16",
+"adopted": "2026-09-28",
+"subject": "Vehicles and Traffic Amendment"
+}
+]
+},
+"Township of Middle": {
+"code": "MI1250",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-08-17",
+"hits": [],
+"recent_all": []
+},
+"Borough of Middlesex": {
+"code": "MI0188",
+"status": 200,
+"attempts": 1,
+"n_rows": 16,
+"n_law_links": 16,
+"latest_adopted": "2026-08-25",
+"hits": [],
+"recent_all": []
+},
+"Borough of Midland Park": {
+"code": "MI0485",
+"status": 200,
+"attempts": 1,
+"n_rows": 11,
+"n_law_links": 11,
+"latest_adopted": "2026-06-11",
+"hits": [],
+"recent_all": []
+},
+"Borough of Milford": {
+"code": "MI0903",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Millburn": {
+"code": "MI4080",
+"status": 200,
+"attempts": 1,
+"n_rows": 39,
+"n_law_links": 39,
+"latest_adopted": "2026-09-15",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 2767-26",
+"adopted": "2026-09-15",
+"subject": "Administration: Departments Established Amendment"
+}
+]
+},
+"Township of Millstone": {
+"code": "MI0357",
+"status": 200,
+"attempts": 1,
+"n_rows": 5,
+"n_law_links": 5,
+"latest_adopted": "2026-09-16",
+"hits": [
+{
+"lf": "LF2814553",
+"ord": "Ord. No. 26-19",
+"adopted": "2026-09-16",
+"subject": "Fees Amendment",
+"filename": "26-19 Ordinance Revised Chapter 5 Building & Housing Fees",
+"scan_date": "2026-09-23",
+"type": "Ordinance",
+"pdf": "https://ecode360.com/MI0357/laws/LF2814553.pdf"
+}
+],
+"recent_all": [
+{
+"ord": "Ord. No. 26-15",
+"adopted": "2026-09-16",
+"subject": "Land Use and Development Regulations Amendment"
+},
+{
+"ord": "Ord. No. 26-16",
+"adopted": "2026-09-16",
+"subject": "Land Use and Development Regulations Amendment"
+},
+{
+"ord": "Ord. No. 26-18",
+"adopted": "2026-09-16",
+"subject": "Easement (NCM)"
+},
+{
+"ord": "Ord. No. 26-19",
+"adopted": "2026-09-16",
+"subject": "Fees Amendment"
+}
+]
+},
+"Borough of Milltown": {
+"code": "MI0642",
+"status": 200,
+"attempts": 1,
+"n_rows": 11,
+"n_law_links": 11,
+"latest_adopted": "2026-07-20",
+"hits": [],
+"recent_all": []
+},
+"Township of Mine Hill": {
+"code": "MI3185",
+"status": 200,
+"attempts": 1,
+"n_rows": 4,
+"n_law_links": 4,
+"latest_adopted": "2026-09-17",
+"hits": [],
+"recent_all": [
+{
+"ord": "Ord. No. 08-2026",
+"adopted": "2026-09-17",
+"subject": "Appropriation (NCM)"
+},
+{
+"ord": "Ord. No. 09-2026",
+"adopted": "2026-09-17",
+"subject": "Fire Prevention: Emergency Services Cost Recovery"
+}
+]
+},
+"County of Monmouth": {
+"code": "MO4033",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Borough of Monmouth Beach": {
+"code": "MO3812",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Monroe": {
+"code": "MO0544",
+"status": 200,
+"attempts": 1,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
+},
+"Township of Montague": {
+"code": "MO0624",
+"status": 200,
+"attempts": 1,
+"n_rows": 11,
+"n_law_links": 11,
+"latest_adopted": "2026-05-26",
+"hits": [],
+"recent_all": []
+},
+"Township of Montgomery": {
+"code": "MO4095",
+"status": 200,
+"attempts": 1,
+"n_rows": 1,
+"n_law_links": 1,
+"latest_adopted": "2026-08-20",
+"hits": [],
+"recent_all": []
+},
+"Borough of Millstone": {
+"code": "MI4042",
+"status": 200,
+"attempts": 2,
+"n_rows": 0,
+"n_law_links": 0,
+"latest_adopted": "",
+"hits": [],
+"recent_all": []
 }
 }

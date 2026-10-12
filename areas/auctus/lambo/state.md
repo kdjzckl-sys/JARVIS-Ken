@@ -1627,3 +1627,6 @@ Blue Wolf (44d), Stone-Goff (44d), Atlantic Westchester (44d), O'Neill Logistics
 1. **EFK Group** — stage contact to lost. Fragment: "close-lost: 39d since 09-02 meeting with Randy Morales (Head of AI); design-partner angle offered; no outcome received after repeated dispatch; past cold threshold per Kenneth 10-11." Kenneth decision, logged today.
 2. **Brown Harris Stevens NJ - Hoboken** — stage contact to lost. Fragment: "close-lost: 52d since 08-20 warm convo Richard Woodhold; proposal (lead gen) built never sent; no response to repeated dispatch; past cold threshold per Kenneth 10-11." Kenneth decision, logged today.
 - 2026-10-11 14:09 | Daily sweep: board regen + EFK Randy (37d, design-partner install angle, call or | slug: daily-sweep-board-regen-efk-randy-37d-design-par
+- 2026-10-12 11:08 | [Context from JARVIS/wiki/raw/agents/rolls/2026-10-11-auctus-rollup.md]
+---
+agen | slug: context-from-jarviswikirawagentsrolls2026-10-11
