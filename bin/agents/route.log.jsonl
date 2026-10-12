@@ -25,3 +25,6 @@
 {"ts": "2026-10-12T14:54:44", "os": "altego", "seat": "PRISM", "brief": "inbox/routed/2026-10-12-ig-saves-prism.md", "note": "", "from": "JARVIS", "result": "opened"}
 {"ts": "2026-10-12T14:55:14", "os": "auctus", "seat": "TORQUE", "brief": "inbox/routed/2026-10-12-ig-saves-torque.md", "note": "", "from": "JARVIS", "result": "ram-guard"}
 {"ts": "2026-10-12T15:06:23", "os": "forge", "seat": "ANVIL", "brief": "os/altego/routed/2026-10-12-appstore-readiness-campus-nat.md", "note": "", "from": "PRISM", "result": "opened"}
+{"ts": "2026-10-12T15:42:42", "os": "auctus", "seat": "TORQUE", "brief": "inbox/routed/2026-10-12-ig-saves-torque.md", "note": "", "from": "JARVIS", "result": "opened"}
+{"ts": "2026-10-12T15:42:54", "os": "forge", "seat": "ANVIL", "brief": "inbox/routed/2026-10-12-ig-saves-anvil.md", "note": "", "from": "JARVIS", "result": "open-use-sendmessage"}
+{"ts": "2026-10-12T15:43:30", "os": "self", "seat": "BALLAST", "brief": "inbox/routed/2026-10-12-ig-saves-ballast.md", "note": "", "from": "JARVIS", "result": "opened"}
