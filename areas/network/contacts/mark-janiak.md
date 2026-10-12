@@ -127,3 +127,15 @@ Glad to go through the program if that's the better door.
 
 Kenneth
 ```
+
+
+## 2026-10-12 — DRAFT FIXED IN PLACE (exchange_feature). Supersedes the 09-28 text above.
+
+The connect queue routes him to the Stillman Exchange feature ask; the 09-28 draft (old format) never made it. Kenneth is a Stillman Exchange staff writer (profile.json `stillman_exchange`). Still names no Blackstone group.
+
+**Channel:** LinkedIn connection note, 249 / 300 characters (confirm his profile reads Blackstone AVP first), or through the mentorship program office if it prefers to match. **Send:** Thu 2026-12-10, unchanged (behind `marcelo-espana.md` 12-01).
+
+> Hey Mark, the Stillman Executive Mentorship Program lists you as an AVP at Blackstone. I'm a Math Finance sophomore and a staff writer for the Stillman Exchange. Could I feature your path to Blackstone in a short piece? I'd send the questions first.
+
+- Gate (file mode): MASS 5 / SIGNAL 74, SEND.
+- **Follow-up trigger:** connected and silent 14 days → one line offering the question list, then stop.

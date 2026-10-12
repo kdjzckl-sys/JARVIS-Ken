@@ -92,6 +92,8 @@ re-derived here to avoid duplicating `chris-droussiotis.md`'s dated verification
   **Entered gated on send-queue throughput, same as the rest of the `faculty`
   lane; no draft written, no contact made.**
 
+- 2026-10-12 — Connect queue routed an `ask_for_intro` via `mark-schild.md`. Drafted to Schild in `connect/drafts/2026-10-12.md`, **gated on the Schild Compass meeting having happened**. Nothing sent.
+
 ## Notes
 
 - Ph.D. is stated here (Baruch College, Finance, 2022) — from his own personal

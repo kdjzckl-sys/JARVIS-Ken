@@ -9,9 +9,9 @@ how_met: cold
 status: cold
 sourced: 2026-10-12
 first_touch: ""
-planned_first_touch: 2026-10-28
+planned_first_touch: 2026-10-30
 last_touch: ""
-next_touch: 2026-10-28
+next_touch: 2026-10-30
 priority: medium
 pirate_overlap: false
 linkedin: "https://www.linkedin.com/in/henry-demetrius"

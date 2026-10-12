@@ -2,8 +2,8 @@
 name: Tucker Silva
 network: college
 entry: sourced
-role: Analyst, Information Technology sector — Fordham Student Managed Investment Fund (Spring 2026)
-firm: Fordham University / BTIG (Investment Banking Division intern, summer 2026)
+role: Managing Director and Portfolio Manager, Technology Hardware sector — Fordham Student Managed Investment Fund (Fall 2026)
+firm: Fordham University — Fordham Student Managed Investment Fund
 how_kenneth_knows: ""
 how_met: cold
 status: cold
@@ -194,3 +194,22 @@ doesn't answer twice is not a lead to work; he's a person who is busy.
   **2026-10-05**) surfaced on the same sweep as a genuinely future dated event. **Stern
   publishes no student organiser or participant contacts**, so it anchors nobody. Kept
   here as message material only, not as a sourcing path.
+
+
+## 2026-10-12 — SEAT CORRECTED + DRAFT REPLACED. This is the live send; it supersedes the 08-08 draft above.
+
+`fordhamsmif.com/current-members`, retrieved 2026-10-12, now covers **Fall 2026**: senior, one of the SMIF's Managing Directors, Portfolio Manager of the Technology Hardware sector. Internships now printed as "Tiger Global Management, BTIG within their Investment Banking arm, and BayCrest Partners" (past tense, so BTIG is done). Role/firm in the frontmatter are updated to match; the Spring 2026 "IT sector analyst" seat is retired.
+
+**Channel:** email to tsilva12@fordham.edu. **Subject:** `Seton Hall sophomore - Hall Street Fund to Fordham SMIF`. **Send:** Thu 2026-10-22. kenneth-t1 format, rung 1 (fund officer to fund officer), give = the HSF Merck thesis.
+
+> Hey Tucker,
+>
+> The Fordham SMIF page lists you as a Managing Director and the Technology Hardware PM this fall. I'm co-VP of Seton Hall's Hall Street Fund and a sophomore in Mathematical Finance.
+>
+> I'd love to hear how your Tiger Global internship came together. When would be a good time to chat for 10 minutes by phone next week? Tuesdays, Wednesdays and Thursdays are open, and I'm glad to send the Merck thesis I wrote for our fund in return.
+>
+> Best regards,
+> Kenneth Lionel
+
+- **Follow-up trigger:** no reply 5 business days after send → followup-t1 with one new thing, then stop. The 08-08 follow-up text above is retired.
+- 2026-10-12 touchpoint: seat re-verified first-party, draft rewritten. Nothing sent.
