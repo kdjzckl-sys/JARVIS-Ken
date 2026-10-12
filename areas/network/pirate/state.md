@@ -160,3 +160,5 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 <!-- draft-count: 2 -->
 - 2026-10-06 12:54 | sourced 3 / drafted 2 | slug: pirate-alumni
 <!-- draft-count: 2 -->
+- 2026-10-11 03:15 | sourced 0 / drafted 2 | slug: pirate-alumni
+<!-- draft-count: 2 -->

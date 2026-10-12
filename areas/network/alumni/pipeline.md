@@ -41,6 +41,99 @@ Never guess an email. Never invent a class year.
 
 ---
 
+## 2026-10-11: ZERO VERIFIED FROM ~7,200 BIO PAGES AND TWO SEC WINDOWS. TWO FORUM ASKS (CF PECORARO, CG TRAINOR), BECAUSE THE CALENDAR SAYS SO
+
+**Binding constraint, unchanged: `grep -c 'status:[ ]se[n]t'` = 0, fourteenth week.** Tally **65 drafted / 27 sourced / 0 sent → 67 / 25 / 0**
+(Pecoraro and Trainor move `sourced` → `drafted`; see the row edits in the 09-30 and 10-06 blocks). Today is Sun 10-11. The Forum (Tue 10-27) is
+16 days out. It needs 2, has 0 confirmed and 5 unsent asks, and its last send date is Wed 10-14.
+
+### NET-NEW VERIFIED: ZERO. Reported, not padded.
+
+1. **SEC full-text (efts.sec.gov, declared UA), two windows the 10-06 run didn't cover:** 2024-09-01 → 2025-06-30 (58 hits) and 2025-07-01 → 2026-02-28
+   (38 hits), across 485BPOS / 485APOS / 497 / N-2 / N-CSR / 486BPOS / 424B3. One document per filer family was fetched, and every "Seton Hall" context was extracted.
+   The markets names it surfaced: Donelan and Salzillo (SLC Management, via ETF Series Solutions / Catholic Responsible Investments / AAM), the PGIM Quantitative
+   Solutions pair (Rory, Ed), Disbrow (AMG Comvest fund treasurer), James M. Murphy (T. Rowe), Lencki (NorthQuest), Gatto (CION), D'Alessandro (North Haven PIF),
+   Nicholson (SBH / Columbia VST II), Cullen (Morningstar Funds Trust). **Every one is already in this file or `unverified.md`.** The rest is noise. Most hits are
+   **Seton Hall as a muni-bond ISSUER** (NJEFA revenue bonds held by Nuveen / Franklin / Lord Abbett / Invesco / Putnam / Goldman funds), not an alumnus. The others are
+   operating-company directors (Aspira, ScanTech, PowerUp, URSB), out of scope. **The SEC fund-filing door is now exhausted from 2024-09 through 2026-10.
+   Don't re-run any window inside that range. Its remaining use is the year-of-birth column for an unverified name who's a fund officer.**
+2. **Sitemap-first bio sweep: ~43 firms, ~7,200 bio pages fetched.** Hits: **Pathstone** (322 bios, 1: Charles Keates, JD, legal seat → `unverified.md`),
+   **TPG** (Prachi Makkar, already Draft BL), **General Atlantic** (Naik already in `unverified.md`, Carpenter already excluded), **Corient** (1 hit on a
+   find-an-advisor index page, no name attached). **Closed, zero Seton Hall:** Cresset (262 of 330), Kovitz (697 of 750), Sanctuary 35, Golub 135, Nuveen Churchill 235,
+   Warburg Pincus 458, **Oak Hill Advisors 144 (Naik's old firm, checked on purpose)**, Fortress 64, Benefit Street 507, Crescent 98, Monroe 295,
+   Stone Point 184 of 239, New Mountain 349, TowerBrook 192, H.I.G. 279, Comvest 97, PWP 137. **Weak (sitemap carries few bio URLs):** GCM Grosvenor 5, Sixth
+   Street 6, Audax 7, WCAS 1, William Blair 166 of 600 (434 errors). **No sitemap:** Savant, Steward Partners, PineBridge, Carlyle, Kayne Anderson, Oaktree, Cerberus.
+   **Not reached (sweep deadline):** Harris Williams, Lazard, Siebert Williams Shank, Ramirez, Beacon Trust, Peapack Private, Fiducient, CastleOak,
+   Guggenheim, Valley, Clarfeld.
+3. **Phrase-first search, two queries.** It surfaced Misshula (Invesco), Khatri (Nuveen), Feinberg (Eagle Capital), Hult (Wealthspire), Fanney (Clearstead) and
+   Shetty (SEI). **All five fetched pages show zero "Seton Hall". That's the TENTH documented failure of phrase-first.** Hugo Barth (PGIM FI) surfaced again,
+   and he's already in `unverified.md`.
+
+**The read:** the PE / credit / alts bio estate is now at about **1 hit per 2,400 pages, and all three of this run's hits were already banked.** What's left is the
+NJ bank-trust and wealth band (Beacon Trust, Peapack Private, Valley, Fiducient), which this run didn't reach. It's dense, but it's tier 3. **Next run: take
+that band on purpose, or stop sourcing for a pass and spend the run on the send queue.**
+
+### DRAFTS WRITTEN: CF (Pecoraro) and CG (Trainor). Both are Forum asks, and the calendar overrides both rows' own "hold" notes
+
+The Forum is the only dated event this fall, and it's short. It needs 2 seats. Five asks at a ~20% cold reply rate buys about one yes, so two seats need roughly ten.
+These are the **two closest undrafted verified alumni in the file**. **Both rows said to hold:** Pecoraro's said *"best future use: one in-person seat on a
+spring 2027 careers-night or networking night, once a room exists"*, and Trainor's said *"hold. Spring 2027 Zoom lane"*. **The Forum is that room. It exists now,
+16 days out, and the Career Center booked it at no cost to the fund.** Parking a 15-minute-away alum for a room the fund hasn't booked, while one exists, is the
+wrong order. **Warm before cold was checked:** zero sent means zero warm names. **Neither draft asserts a class year.**
+
+### DRAFT CF: Joseph R. Pecoraro, CFP · Beacon Pointe Advisors, Wealth Advisor (Summit, NJ) · COLD FIRST TOUCH · LinkedIn · send **Tue 2026-10-13**
+
+No firm-published email turned up, so it goes LinkedIn. Bio to re-read before sending: https://beaconpointe.com/team/joseph-pecoraro/
+
+> Joseph, I'm a PM on the Hall Street Fund, Seton Hall's student-managed fund. You took a SHU finance degree to a CFP and an advisor seat in Summit. Would you give two of our analysts 20 min at the Finance Networking Forum, Tue Oct 27, 6:30pm, Jubilee Hall? Or a Zoom Nov 18/19. A no is fine. Kenneth
+
+**298/300, counted with len().** That's tight. If LinkedIn rejects it, cut "student-managed" to "student".
+
+**CF2, follow-up (send Wed 2026-10-21 if no reply), 196/300:**
+> Joseph, one follow-up on the Forum next Tue (Oct 27, 6:30pm, Jubilee Hall). If the evening's tight, a 30-min Zoom Nov 18 or 19 at 6pm still stands. If it's a no this fall, no reply needed. Kenneth
+
+- **Ask:** 20 minutes of the Forum evening (Tue 10-27, 6:30-8:30pm, Jubilee Hall Atrium) with two Hall Street Fund analysts. **Fallback:** a 30-min Zoom, Wed 11-18 or
+  Thu 11-19, 6pm ET. **Out:** "A no is fine."
+- **Who's in the room:** two analysts. Around them is the Forum itself: students, alumni, faculty, employers. No headcount is claimed.
+- **Why him:** a Seton Hall BS Finance, then the CFP, then a wealth-advisor seat at an independent RIA's Summit office, about 15 minutes from Jubilee Hall.
+  After PGIM Newark he's the closest verified alum in the file.
+- **Follow-up trigger:** no reply by Wed 10-21 → CF2. Nothing by **Tue 2026-11-24** → `quiet`, next touch spring 2027.
+- **Before send:** confirm the bio still shows Summit, and run the same Forum registration check as CB/CC/CD (Career Center desk or Handshake).
+
+### DRAFT CG: Christopher M. Trainor, CFP · Wealth Enhancement Group, VP, Financial Advisor (Metro Park / Iselin, NJ) · COLD FIRST TOUCH · email · send **Wed 2026-10-14**
+
+To: ctrainor@wealthenhancement.com (published on his Wealth Enhancement bio as a mailto link, read 2026-10-11, not guessed)
+Subject: Hall Street Fund: 20 minutes at the Finance Networking Forum, Tue Oct 27
+
+> Christopher,
+>
+> I'm a portfolio manager and equity research analyst on the Hall Street Fund, Seton Hall's student-managed investment fund in Stillman. I'm writing on the fund's behalf with one specific ask.
+>
+> Seton Hall's Finance Networking Forum is Tuesday, October 27, 6:30 to 8:30pm, in the Jubilee Hall Atrium. We'd like 20 minutes of that evening for you to sit with two of our analysts. Most of the alumni our analysts meet are two or three years out. You've spent more than 25 years in financial planning and retirement plans, at a global wealth firm, a life insurer and now Wealth Enhancement. How a client book gets built over that long, and what a market cycle does to it, is the conversation our analysts almost never get to have.
+>
+> If the evening doesn't work, a 30-minute Zoom with the same two analysts on Wednesday, November 18 or Thursday, November 19 at 6pm ET does the same job.
+>
+> If neither fits this semester, a one-line "not this fall" is a complete answer, and we won't follow up until spring.
+>
+> Kenneth Lionel
+> Portfolio Manager & Equity Research Analyst, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+**CG2, follow-up (send Wed 2026-10-21 if no reply):**
+> Christopher, one follow-up on the Forum next Tuesday (Oct 27, 6:30pm, Jubilee Hall). If the evening's tight, the 30-minute Zoom on Nov 18 or 19 at 6pm still stands. If it's a no for this fall, no reply needed. Kenneth
+
+- **Why him:** he's the senior counterweight to Albuquerque (CD). Same firm, opposite end of the career, and every claim comes from his own bio ("over 25 years",
+  Director of Financial Planning at a life insurer, AVP Retirement Plans at a global wealth firm). **Two Wealth Enhancement asks are fine:** they're in different
+  offices (Warren vs Metro Park), on different teams, and one is a near-peer while the other is 25 years in. **Send CD and CG independently of each other.** If both say yes,
+  the Forum's two seats come from one firm, and that's acceptable.
+- **Follow-up trigger:** no reply by Wed 10-21 → CG2. Nothing by Tue 2026-11-24 → `quiet`, next touch spring 2027.
+- **Before send:** confirm the bio still lists him as VP, Financial Advisor, Metro Park, and run the Forum registration check.
+
+### Long-horizon observation (not a draft, not an ask)
+
+None this run. Neither draft touches Auctus or Alt. Ego.
+
+
 ## 2026-10-06: THREE VERIFIED (ONE PROMOTION THROUGH THE SEC USER-AGENT DOOR, TWO NJ WEALTH SEATS). DRAFTS CD (FORUM) AND CE (ZOOM)
 
 **Binding constraint, unchanged: `grep -c 'status:[ ]se[n]t'` = 0, thirteenth week.** Tally **63 drafted / 26 sourced / 0 sent → 65 / 27 / 0**
@@ -53,7 +146,7 @@ the first Forum ask.
 |---|---|---|---|---|---|---|---|
 | **Michael Rucker**: **PROMOTED from `unverified.md`** 2026-10-06 | **Apollo Global Management** (New York) | **Managing Director, Finance, responsible for the Hybrid Value and S3 funds.** Also **CFO & Treasurer, Apollo S3 Private Markets Fund** (registered fund, CIK 0001978024). Joined Apollo in 2011 from Citi Hedge Fund Services. **Seat honesty: tier 4-5 (fund finance at a PE/secondaries platform), not an investing seat** | **BS Business Administration (Finance & Management), magna cum laude, Seton Hall** (printed on the Apollo bio, re-read live 2026-10-06). **Class c. 2005, DERIVED, NOT PRINTED:** the fund's 486BPOS (filed 2026-07-28) officers table prints **"Michael Rucker, Chief Financial Officer and Treasurer (1983)"**, i.e. year of birth 1983, so a bachelor's at about 22 lands around 2005. That's the door the 10-05 run handed forward (SEC fetch with a declared User-Agent), and it opened. **NO DRAFT ASSERTS A YEAR** | `status: drafted` (CE) | none | **CE Fri 2026-10-16** → CE2 Fri 2026-11-06 | https://www.apollo.com/aboutus/leadership-and-people/michael-rucker · YOB: https://www.sec.gov/Archives/edgar/data/1978024/000119312526321058/d87189d486bpos.htm |
 | **Nick (Nicholas Paul) Albuquerque, CFP**: net-new verified 2026-10-06 | **Wealth Enhancement Group**, Warren, NJ (Warren Team). IAPD **CRD 7487987**, Wealth Enhancement Advisory Services, LLC, registered **2/14/2025** to present | **Associate Financial Advisor.** Bio: *"began his career in the financial services industry in 2022 as an intern with Wealth Enhancement, transitioning to a full-time position as a financial planning assistant after graduation from college"*. Covers client onboarding through **operations and trading**. **Seat honesty: tier 3 (wealth), junior. He's on the list because he's a near-peer 25 minutes from campus who turned an internship into a seat, and that's exactly the question the fund's freshmen ask** | **BS Finance & Financial Planning, Seton Hall** (printed in the bio's Education field). **Class c. 2023-24, DERIVED, NOT PRINTED.** Two anchors bracket it: the 2022 internship came before graduation (bio), and his IAPD registration starts Feb 2025, after the full-time hire. **NO DRAFT ASSERTS A YEAR** | `status: drafted` (CD) | none | **CD Wed 2026-10-14** → CD2 Wed 2026-10-21 | https://www.wealthenhancement.com/advisor/nick-albuquerque (email is firm-published on the page) · IAPD: https://adviserinfo.sec.gov/individual/summary/7487987 |
-| **Christopher M. Trainor, CFP**: net-new verified 2026-10-06 | **Wealth Enhancement Group**, Metro Park / Iselin, NJ (Trainor Team; joined 2022 through the Burke Financial Strategies merger). FINRA **CRD 2715563**, Wealth Enhancement Advisory Services / Brokerage Services, Iselin, from 2023 | **Vice President, Financial Advisor.** Earlier: Director of Financial Planning at a life insurer, and AVP Retirement Plans at a global wealth firm. FINRA history: UBS Financial Services 1999-2005, New England Securities 2005-08, NYLIFE / Eagle Strategies 2008-11, Raymond James 2014-22. **Seat honesty: tier 3 (wealth / retirement plans), the weakest fit of the three. No draft this run** | **BA Social and Behavioral Sciences, Seton Hall** (printed). **Class c. late 1990s, DERIVED, NOT PRINTED.** His first FINRA registration (**UBS, 11/5/1999**) and the bio's *"for over 25 years"* agree on a ~1999 career start. That dates his career, and the BA comes before it. **Treat it as "1999 or earlier". NO DRAFT ASSERTS A YEAR** | `status: sourced` | none | hold. Spring 2027 Zoom lane | https://www.wealthenhancement.com/advisor/christopher-trainor · FINRA: https://brokercheck.finra.org/individual/summary/2715563 |
+| **Christopher M. Trainor, CFP**: net-new verified 2026-10-06 | **Wealth Enhancement Group**, Metro Park / Iselin, NJ (Trainor Team; joined 2022 through the Burke Financial Strategies merger). FINRA **CRD 2715563**, Wealth Enhancement Advisory Services / Brokerage Services, Iselin, from 2023 | **Vice President, Financial Advisor.** Earlier: Director of Financial Planning at a life insurer, and AVP Retirement Plans at a global wealth firm. FINRA history: UBS Financial Services 1999-2005, New England Securities 2005-08, NYLIFE / Eagle Strategies 2008-11, Raymond James 2014-22. **Seat honesty: tier 3 (wealth / retirement plans), the weakest fit of the three. No draft this run** | **BA Social and Behavioral Sciences, Seton Hall** (printed). **Class c. late 1990s, DERIVED, NOT PRINTED.** His first FINRA registration (**UBS, 11/5/1999**) and the bio's *"for over 25 years"* agree on a ~1999 career start. That dates his career, and the BA comes before it. **Treat it as "1999 or earlier". NO DRAFT ASSERTS A YEAR** | `status: drafted` (CG, 2026-10-11) | none | **CG Wed 2026-10-14** (Forum) → CG2 Wed 2026-10-21. Was: hold, spring 2027 Zoom lane | https://www.wealthenhancement.com/advisor/christopher-trainor · FINRA: https://brokercheck.finra.org/individual/summary/2715563 |
 
 **Identity checks.** Rucker: the Apollo bio, the fund's officers table and the 486BPOS signature block agree on name, role and fund. FINRA still has no
 unique match, and none is needed. Albuquerque: the IAPD record lists "Nicholas Paul Albuquerque / Nick Albuquerque" at Wealth Enhancement, Warren,
@@ -604,7 +697,7 @@ Tenth consecutive week with nothing sent.** Since 09-21, three more send dates w
 | Name | Firm | Seat | SHU tie | Status | Last touch | Next touch | Source |
 |---|---|---|---|---|---|---|---|
 | **Jerry Weidner, CFA** — net-new verified 2026-09-30 | **Wilmington Trust, N.A.** (M&T Bank) — supplement lists him at **350 Fore Street, Portland, ME**; supervised under both Wilmington Trust Investment Management, LLC and Wilmington Trust Investment Advisors, Inc. | **Vice President — Wealth Investment Advisor**, 2022–present. Prior: **Client Portfolio Manager, People's United Bank, 2019–2022**; **JPMorgan Asset Management, 2010–2019** (nine years; the role title is not printed). **Seat honesty: tier 3 (wealth), remote-capable only, not NJ/NY.** His nine years at JPMAM make him more useful than the title suggests | **B.A., Finance, Seton Hall University. PRINTED by the firm** in its own Form ADV Part 2B. **Year of birth 1987, PRINTED.** **Approximate class year ~2009–2010, DERIVED, NOT PRINTED:** born 1987, first employer JPMAM from 2010. Two firm-printed anchors that agree, which is stronger than the single joined-in anchor behind Harnischfeger or Mak. **NO DRAFT ASSERTS A YEAR** | sourced | — | Not drafted this run (see below). Cheapest fit: a **30-min Zoom on the buy-side-to-wealth path**, spring 2027 | https://www.wilmingtontrust.com/content/dam/wtb-web/sec-filings/wtia-form-adv-part-2b-supplement.pdf (dated **18 Aug 2026**) · also https://www.wilmingtontrust.com/content/dam/wtb-web/sec-filings/wtim-sma-program-adv-part2b-biological-supplement.pdf (dated **6 Aug 2026**) |
-| **Joseph R. Pecoraro, CFP** — net-new verified 2026-09-30 | **Beacon Pointe Advisors, LLC** — **47 Maple Street, Suite 306, Summit, NJ 07901** (the Summit office; corporate HQ Newport Beach, CA). **About 15 minutes from campus, the second-closest verified seat in the CRM after PGIM Newark** | **Wealth Advisor, 2020–present**; also Agent, Beacon Pointe Insurance Services, 2023–present. CFP. **Seat honesty: tier 3 (wealth/planning). Not a markets seat.** He is here for geography: he is close enough to walk into the trading room | **BS, Business Administration, Finance, Seton Hall University. PRINTED by the firm** in its Part 2B (revised **June 2026**). **Year of birth 1991, PRINTED.** **Approximate class year ~2013, band ~2012–2014, DERIVED FROM THE BIRTH YEAR ALONE, NOT PRINTED.** The 2B lists only 2020 onward, so there is no career-start anchor. **This is the weakest derivation of the two and is flagged as such. NO DRAFT ASSERTS A YEAR** | sourced | — | Not drafted this run. Best future use: **one in-person seat on a spring 2027 careers-night or networking night**, once a room exists. He is the cheapest "yes, I'll come to campus" in the file | https://beaconpointe.com/wp-content/uploads/2026/06/B011_NYNJ_ADV2B_06292026.pdf |
+| **Joseph R. Pecoraro, CFP** — net-new verified 2026-09-30 | **Beacon Pointe Advisors, LLC** — **47 Maple Street, Suite 306, Summit, NJ 07901** (the Summit office; corporate HQ Newport Beach, CA). **About 15 minutes from campus, the second-closest verified seat in the CRM after PGIM Newark** | **Wealth Advisor, 2020–present**; also Agent, Beacon Pointe Insurance Services, 2023–present. CFP. **Seat honesty: tier 3 (wealth/planning). Not a markets seat.** He is here for geography: he is close enough to walk into the trading room | **BS, Business Administration, Finance, Seton Hall University. PRINTED by the firm** in its Part 2B (revised **June 2026**). **Year of birth 1991, PRINTED.** **Approximate class year ~2013, band ~2012–2014, DERIVED FROM THE BIRTH YEAR ALONE, NOT PRINTED.** The 2B lists only 2020 onward, so there is no career-start anchor. **This is the weakest derivation of the two and is flagged as such. NO DRAFT ASSERTS A YEAR** | drafted (CF, 2026-10-11) | — | **CF Tue 2026-10-13** (Forum, LinkedIn 298/300) → CF2 Wed 2026-10-21. Earlier note: Best future use: **one in-person seat on a spring 2027 careers-night or networking night**, once a room exists. He is the cheapest "yes, I'll come to campus" in the file | https://beaconpointe.com/wp-content/uploads/2026/06/B011_NYNJ_ADV2B_06292026.pdf |
 
 **How the year was handled.** This is the 2026-09-21 working standard, not a new one. A class year is accepted when it is **derived from an anchor the
 firm itself printed**, the band is written into the row, and **no draft asserts it**. Weidner has two printed anchors that agree (birth year and first employer).

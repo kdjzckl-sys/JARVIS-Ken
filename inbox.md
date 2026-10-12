@@ -305,3 +305,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [learned] journal/learned/ledger.md — weekly knowledge review logged (2026-09-21→2026-10-11)
 [2026-10-11 22:34] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-10-11T19-09-53.log) (turns=13, cost=$1.0245)
 - [2026-10-11 22:35] feed-puller dropped 1 new clipping(s) into the triage queue
+[2026-10-11 23:15] pirate FAILED — API max_turns: max_turns

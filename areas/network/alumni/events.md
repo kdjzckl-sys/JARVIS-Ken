@@ -17,6 +17,47 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-10-11 — THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: `grep -c 'status:[ ]se[n]t'` = 0, fourteenth week.** The Forum (Tue Oct 27) is **16 days out with 0 confirmed, and its last
+send date is Wed 10-14.** BZ (10-07), CA (10-08) and CB (10-09) have already passed unsent. This run adds asks six and seven, both verified NJ alumni
+within 30 minutes of campus.
+
+### What changed on the roster this run
+
+```
+### Finance Networking Forum (Career Center / Stillman) — 2026-10-27   [UPDATED 2026-10-11]
+need (fund's own): 2 alumni who'll each give two Hall Street Fund analysts 20 minutes of the evening
+confirmed: none
+invited (drafts, unsent): Ogrodnick (BZ, 10-07, PAST) - Mack (CA, 10-08, PAST) - Moriak (CB, 10-09, PAST) - Bowen (CC, MON 10-12) - Albuquerque (CD, WED 10-14)
+                          NEW - Pecoraro (CF, LinkedIn 298/300, TUE 10-13) - Trainor (CG, email to firm-published address, WED 10-14)
+follow-ups: BZ2 / CA2 Wed 10-14 - CB2 / CC2 / CD2 / CF2 / CG2 Wed 10-21
+fallback for all seven: 30-min Zoom, Wed 11-18 or Thu 11-19, 6pm ET
+at risk: (1) the send verb; (2) outside-alumni registration, still unconfirmed. Check at the Career Center desk or on Handshake before Monday's send
+```
+
+**BZ, CA and CB are past their dates but still inside the Forum window the 10-02 block set ("no later than Wed 10-14").** Their copy doesn't depend on the
+send date, so Kenneth can send them as written through Wednesday. That isn't a re-dating. It's the Forum's own deadline. **After Wed 10-14, a Forum
+ask that still hasn't gone out can't be sent as a Forum ask.** Only its Zoom fallback survives, and that needs a rewrite, not a re-date.
+
+**The whole Forum queue in three days, if Kenneth wants it:** Mon 10-12 BZ + CA + CB + CC · Tue 10-13 CF · Wed 10-14 CD + CG + BZ2 / CA2. That's seven first touches
+and two follow-ups, all short, and every one is already written.
+
+| Send | Draft | Who | Ask | Channel | Follow-up | Then |
+|---|---|---|---|---|---|---|
+| **TUE 2026-10-13** | **CF** | **Joseph R. Pecoraro, CFP, Beacon Pointe Advisors, Wealth Advisor (Summit NJ, ~15 min); BS BA Finance, SHU (year NOT asserted)** | 20 min at the Forum Tue 10-27; fallback Zoom Wed 11-18 / Thu 11-19 6pm | LinkedIn 298/300 | **CF2 Wed 2026-10-21** (196/300) | quiet Tue 2026-11-24 |
+| **WED 2026-10-14** | **CG** | **Christopher M. Trainor, CFP, Wealth Enhancement Group, VP Financial Advisor (Metro Park NJ); BA Social & Behavioral Sciences, SHU (year NOT asserted)** | 20 min at the Forum Tue 10-27; fallback Zoom Wed 11-18 / Thu 11-19 6pm | email (firm-published) | **CG2 Wed 2026-10-21** | quiet Tue 2026-11-24 |
+
+**Collision check, run with a calendar script:** Oct 13 is a Tuesday, Oct 14 a Wednesday, Oct 21 a Wednesday, Oct 27 a Tuesday, Nov 18 a Wednesday,
+Nov 19 a Thursday, Nov 24 a Tuesday. CG shares Wed 10-14 with CD and the BZ2/CA2 follow-ups. That's allowed while the one-per-week rule stays suspended
+(no `sent` exists), and 10-14 is the last Forum send date. **BO2 still lands on Thanksgiving (Thu 11-26), flagged for the ninth run.**
+
+**Forum math, stated plainly:** seven asks for two seats. At a 20% cold reply rate that's about 1.4 yeses, so the Forum is still short on paper. **Another
+draft is worth less than one send. This is the last Forum draft this file writes. The next pass doesn't add an eighth.**
+
+---
+
+
 ## 2026-10-06 — THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb: `grep -c 'status:[ ]se[n]t'` = 0, thirteenth week.** The Forum (Tue Oct 27) is **21 days out with zero confirmed.** Its first
