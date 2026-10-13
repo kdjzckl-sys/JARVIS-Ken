@@ -38,3 +38,7 @@ Nothing. Kenneth's call.
 - The home page's #proof figures (537/510/509/108) are stale: the queue is now 960/933/107, and 297 rows have no city, so "all NJ/NY" can't be re-verified. I didn't edit the home page.
 - Ultron P3s, your call: a CSP for /book (header in the brief), and stripping utm junk before widget.js reads it. I skipped both: the CSP can't be verified on prod tonight, and stripping utm from the URL would blind future analytics.
 - Cleanup when merged: git -C "C:\Users\lionelke\Downloads\Auctus Website New" worktree remove "C:\Users\lionelke\Downloads\Auctus Website New-book"
+
+## 2026-10-13 13:05: zero-friction revision (JARVIS main session, on Kenneth's ask)
+- feat/book-landing 17298ab (not pushed). The proof section is now 3 cards: newsletter expertise, the portal described as what the client experiences, and one person start to finish. Below them: the operator line plus a Book CTA. Removed: the 960/933/107 queue figures, the "no client results yet" lead-in, the portal and newsletter links in proof, and the Newsletter pill in the nav. The calendar section moved directly under the hero, and the FAQ is now the alt background. Copy slop 0.0. Playwright at 390px: no horizontal overflow; section order is hero > book > what > how > proof > faq > close.
+- New preview: https://auctus-website-nj8e5xrz5-alt-ego.vercel.app/book (SSO). Go-live steps are unchanged: Calendly to Fri+Sat with 12h notice, then merge feat/book-landing and push main.
