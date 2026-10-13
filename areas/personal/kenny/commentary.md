@@ -1,56 +1,48 @@
 ---
 agent: kenny
-query: Markets close read — 2026-10-12
-date: 2026-10-12
-subject: US equity markets — Columbus Day close
-output_type: other
-data_freshness: 2026-10-12
+query: Markets pre-market read — 2026-10-13
+date: 2026-10-13
+subject: US equity markets — pre-market, bank earnings + KOSPI chip contagion
 ---
 
-# Markets read — 2026-10-12 close
+# Markets read — 2026-10-13 pre-market
 
-_As of 16:15 ET. Bond market closed (Columbus Day); equity close confirmed._
-
----
-
-**Fed-meeting odds (ZQ futures engine, quote_date 2026-10-12; fallback page fomc-dashboard-sigma.vercel.app/fed, generated_at 2026-10-13T04:42):**
-- **Oct 28 2026**: hike 20.0% / hold 80.0% / cut 0% this meeting; cumulative vs 375–400: higher 20.0% (ZQX26 96.07, engine, 2026-10-12). Fallback: hold 82% / hike 18% — overnight repricing −2pp, within 10pp threshold. Oct 28 hold 80% is the market-clearing price.
-- **Dec 9 2026**: hike 87.4% / hold 12.6% / cut 0% this meeting; cumulative higher 89.9% (ZQZ26 95.915, engine, 2026-10-12). SOFR options (Atlanta Fed, report_date 2026-10-08): 91.4% higher — gap −1.5pp, instruments aligned. Fallback: 81.7% this-meeting — 5.7pp below session engine; overnight retracing is the signal to watch at the Oct 14 CPI open.
-- **Jan 27 2027**: hike 40.6% / hold 59.4% / cut 0% this meeting; cumulative higher 94.0% (ZQG27, engine, 2026-10-12). SOFR options gap +6.2pp — within 10pp threshold.
-- **Mar 17 2027**: hike 70.9% / hold 29.1% / cut 0% this meeting; cumulative higher 98.3%.
-
-_Engine: ZQX26/ZQZ26 (CME ZQ strip), accessed 2026-10-12. Dec 9 at 87.4% session / 81.7% fallback — the live bet. The 5.7pp gap narrows on a soft CPI, widens on a hot one._
-
----
+_As of 08:46 ET._
 
 ## Tape
 
-Columbus Day took rate discovery offline — 10Y froze at 5.24% (H.15 Oct 9 close, no intraday print) — and the tape split exactly along the energy-scarcity fault line: Dow +0.49% as industrials absorbed Brent $106 as oil-scarcity upside, Nasdaq −0.37% as silicon absorbed it as cost-compression headwind with no yield relief available to offset. The S&P closed near flat. The session's job was positioning into two binary events: bank earnings (JPM, GS, C, WFC) pre-market Tuesday, and Sep CPI Wednesday 8:30 ET. Neither the Riyadh strike nor the Columbus Day freeze changed the forward variable — they just removed the intraday mechanism that could have bounced the names under pressure.
+Split pre-market with a clear fault line: bank earnings (JPM, WFC, GS all reporting Q3 this morning) are bid into financials and holding Dow futures in the green (+0.18%), while KOSPI -6% on a Chinese memory-chip design advance is hammering Nasdaq futures (-0.59%, ~-182 pts) and the broader semi complex. No 08:30 data today — zero scheduled releases. The session is a positioning exercise ahead of Wednesday's September CPI, the week's single pivotal event. Dollar softening from a 17-month high (DXY ~102.40) on Russia-Ukraine energy ceasefire optimism is pulling WTI to ~$91.50 (-1.5%) and Brent to ~$105.60 (-1%), with Scott Bessent adding that Iran's economy is collapsing — crude supply pressure from two directions simultaneously. Gold ($4,187) is holding its bid. The FOMC engine has Oct 28 at 80% hold / 20% hike and Dec 9 at 87% hike — the rate-hike cycle isn't over, and Wednesday's CPI is the next data point that either confirms or pressures that pricing.
 
 ## Moves that matter
 
-- **Brent ~$106** (+$2.77 / +2.7% from $103.23 ICE close Oct 9; CNBC Oct 12, intraday log 15:33 ET): Riyadh airport infrastructure strikes added Saudi supply disruption risk on top of the structural Hormuz base premium. CPI read-through is direct: Brent $106 loads approximately +0.6% MoM into Sep headline (BLS energy index weight ~6.9% headline). The soft-core soft-Brent scenario requires both Saudi de-escalation *and* Hormuz reopening — two simultaneous conditions. That gate is narrower than the headline consensus implies.
-
-- **NVDA ~−1.3%** (intraday log 15:33 ET): SOX −3.4% from Oct 8 still unrecovered. Columbus Day removed the only intraday mechanism that could have bounced the name — a 5–10bp dip in 10Y on holiday light trading. With 10Y pinned at 5.24% (static H.15), sellers had no reason to cover. Each day this doesn't recover, the rout hardens into a structural position rather than fading.
-
-- **Dow +0.49% / Nasdaq −0.37% / S&P near flat** (CNBC Oct 12 close; intraday log 15:33 ET): the energy-scarcity/duration-compression split that has defined the tape since Sep 16 FOMC ran cleanly for another session. Industrials absorbed $106 oil as tailwind; silicon absorbed it as headwind. That's the regime.
-
-- **10Y 5.24% (static) / 2Y 4.80% (static)** — both Fed H.15 Oct 9 closing yields; bond market dark Columbus Day, zero intraday discovery. **2s10s = 5.24% − 4.80% = +44bps** (arithmetic: H.15 Oct 9 10Y minus H.15 Oct 9 2Y; same-date yields, same source). Bear-steepener structural regime intact since Sep 16 FOMC (10Y led 2Y higher post-dots; confirmed in every state.md entry Oct 9–11). The static print cost silicon its only intraday lifeline.
-
-- **CEG / TLN / VST — third-session extension** (intraday log 15:33 ET): nuclear-AI names carried the Dow alongside industrials. Two independent bid drivers: AI energy-scarcity thesis (nuclear baseload is the only uninterruptible source with real scaling headroom for data-center demand) plus the Brent $106 premium widening nuclear spread revenue vs marginal fuel. GEV (GE Vernova, watchlist) consolidated after Oct 8 close at $1,029.21 (confirmed close Oct 8 state.md entry).
+- **NQ futures** ~19,680 (−0.59%): KOSPI −6% is the direct driver — a Chinese memory-chip design advance (competitive disruption for Samsung/SK Hynix) hit Korean semis and the contagion is spreading to US silicon pre-open. Watch whether it bleeds into NVDA, AMD, and the memory/DRAM complex at the bell. [Saxo/Business Standard, Oct 13]
+- **10Y UST** ~5.24% (range conflict: 5.19%−5.30% across sources; Oct 9 Treasury par curve 5.24%): 2Y at ~4.80% → 2s10s = +44bps (5.24% − 4.80%; bear steepener). Long end rising faster than short end, consistent with Dec 9 hike at 87%. The curve hasn't inverted back; the steepener is the dominant regime. [Treasury par curve Oct 9; Seeking Alpha Oct 12]
+- **WTI** ~$91.50−$92.39 (−1.0 to −1.78%): dual supply relief from Russian diesel inflows (ceasefire optimism) and Bessent's Iran collapse commentary. Brent ~$105.60 (−0.74%). Energy is a tailwind for CPI — less fuel pressure going into Wednesday's print. [FXStreet ~08:27 ET; HDFCSKY Oct 13]
+- **DXY** ~102.40 (softening from 17-month high): EUR/USD recovering ~1.1154−1.1175; USD/JPY ~158.20 (JPY under pressure; Japan PPI +6.8% YoY). Dollar reversal is oil-linked — ceasefire lowers energy inflation risk, reduces the "buy USD for safety" bid. [FXStreet Oct 13, ~06:59 ET]
+- **GEV** $982.03 (−1.50% pre-market vs $996.80 close): pulling back with the broader semi/tech risk-off. No specific negative catalyst on GEV itself; ex-div $0.50 on Oct 27. The power/grid thesis is intact. [Yahoo Finance]
+- **LLY** ~$1,182.62 (+0.28% pre-market): Eli Lilly raised its 2026 revenue guide to ~$87B, outperforming in a risk-off morning. GLP-1 durability holding. [Motley Fool, Oct 13]
+- **BLK**: No pre-market quote sourced — Q3 earnings reporting today; this is the morning's wildcard for financials. Track the print for AUM flows and private-credit commentary. [consensus unsourced — earnings release pending]
 
 ## AI-infra basket
 
-Power/grid leads for a third session; silicon is offered. The split is rate-regime structural, not event-driven. Silicon and compute names (NVDA, AMD, AVGO, CRDO) carry long effective duration — growth cash flows discounted at 5.24% compress harder than contracted-revenue names per unit of yield move. **Beta (constant-growth DCF derivation, established Oct 9 session): −5.7% per +20bp on 10Y.** At 5.24% static today, no incremental compression — but no relief either, and the SOX Oct 8 rout is still in the price. Data-center REITs (DLR, EQIX): −9–10% per +50bp cap-rate spread widening. Networking (ANET, VRT, CRDO) has the most ratable revenue coverage in the basket; VRT's order-book carry partially insulates it from duration compression. Hyperscaler capex (MSFT, GOOGL, AMZN, META) held — committed capex cycles don't reprice on a single CPI print. Wednesday Oct 14 is the basket's on/off switch.
+Silicon is the session's weakest link: NVDA −0.83% ($224.45), AVGO was −1.88% in yesterday's regular session (no fresh pre-market quote), and the KOSPI chip contagion is the specific catalyst. Hyperscalers are bifurcated — hardware-adjacent names (AMZN −0.4%, META −0.47%) are soft while software-heavy names (MSFT +0.3%, GOOGL +0.1%) are catching a bid. Power/grid (GEV −1.5%) and networking are trading with the broader semi pullback, not on fundamental news. The Amazon-in-talks-to-acquire Decart ($7B AI startup) headline, if confirmed, would be the basket's most consequential catalyst: it signals hyperscaler AI spending continuing to accelerate even as silicon prices are under competitive pressure. Wednesday CPI is the macro ceiling — a hot print puts the Dec 9 hike at ~90%+ and compresses multiples across the basket.
 
 ## Deals & IPOs
 
-Bank earnings open Tuesday pre-market: JPMorgan ($5.90–5.93 EPS / ~$51.3B revenue, +8.8% YoY, Bloomberg survey), Goldman Sachs, Citigroup, Wells Fargo. A beat-and-raise on net interest income — the dominant line in a 5.24% rate regime — confirms the higher-for-longer thesis and is constructive for BLK (watchlist, reports alongside). A NII guide miss lands in the 24-hour window before CPI and is the single biggest precursor for a risk-off open Wednesday. Nothing material on M&A or IPOs today.
+- **Schneider Electric → PTC** ~$23.7B — largest deal of the week; industrial software consolidation. [Dealroom]
+- **Amazon in talks → Decart (AI startup)** ~$7.0B — not confirmed, WSJ-sourced; AI infrastructure/inference layer. [WSJ via Rallies AI]
+- **C.H. Robinson → RXO** $5.8B stock+cash, ~$300M synergy target; logistics consolidation. [Intellizence]
+- **IonQ → Elisity (cybersecurity)** $1.3B all-stock. [Intellizence]
+- **Boots sale** $8.9B — announced. [Dealroom]
+- IPO pipeline: Altera (Silver Lake, ~$2B) in prep as of Oct 6; no fresh filings confirmed this morning.
 
 ## The sensitivity
 
-**Sep CPI — Wednesday Oct 14, 8:30 ET.** Consensus (Bloomberg survey Oct 10): headline +0.6% MoM / +3.6% YoY; core +0.2% MoM / +2.5% YoY.
+**Core CPI MoM Wednesday Oct 14** (consensus +0.2% m/m, +3.6% y/y headline): a print ≥0.3% pushes the 10Y above 5.30%, prices Dec 9 hike to 90%+, and hits the AI-infra basket −5 to −8%. A print ≤0.1% triggers a relief rally — rate-hike path softens, silicon/growth multiples re-expand. With KOSPI chip contagion already pressuring NQ pre-open and bank earnings as the morning variable, the CPI print lands into a fragile tape. The bank earnings today (JPM/WFC/GS) are a second sensitivity — strong Q3 credit quality and NIM expansion would confirm the rate-hike environment is still bank-positive, which would support Dow vs Nasdaq divergence holding through Wednesday.
 
-**Soft case (core +0.2% in-line, headline ≤+0.6%):** 10Y stays 5.18–5.24%; Dec 9 hike pulls toward 78–82%; Brent relief to $98–102 possible *if* both conditions materialize (Saudi de-escalation + Hormuz partial reopening); silicon basket bounces +2–4% on duration relief. Oct 28 hold (80%) doesn't reprice materially — needs PCE confirmation Oct 31.
-
-**Hot case (core +0.3%+ or headline +0.7%+):** 10Y retests **5.33–5.36%** — Oct 5 H.15 cycle close was 5.33%; Oct 8 intraday was 5.36% (24-year high; those are the resistance levels a hot print runs through). **Silicon basket, stated math:** at +9bp (5.24%→5.33%), −5.7% × (9/20) = **−2.6%** DCF compression; at +12bp (5.24%→5.36%), −5.7% × (12/20) = **−3.4%** DCF compression. NVDA's AI-premium valuation layer compresses above pure DCF at ≥5.36% — total basket: **−3–6%** from 5.33%, **−5–8%** from 5.36%. Data-center REITs (DLR, EQIX): −5–6% at +50bp cap-rate spread widening (lagged 1–2 sessions). Brent holds **$104–108** in the hot case: both conditions for Brent $98–102 require diplomatic progress that stalls when Warsh signals a second hike; the Riyadh structural premium has no unilateral release. Dec 9 bet slope (87.4% session / 81.7% fallback overnight): hot print drives toward 90–92%; soft print tests 75–78%.
+---
+_Fed-meeting odds (FOMC engine, ZQ futures, quote date 2026-10-12; not stale):_
+- **Oct 28 FOMC**: hike 20% / hold 80% / cut 0% this meeting; cumulative vs 375-400: higher 20%
+- **Dec 9 FOMC**: hike 87% / hold 13% / cut 0% this meeting; cumulative vs 375-400: higher 90%; SOFR options (Atlanta Fed, report 2026-10-08): higher 91.4% — gap −1.5pp (instruments agree)
+- **Jan 27, 2027 FOMC**: hike 41% / hold 59% / cut 0% this meeting; cumulative vs 375-400: higher 94%; SOFR options: higher 87.8% — gap +6.2pp (within threshold)
+- **Mar 17, 2027 FOMC**: hike 71% / hold 29% / cut 0% this meeting; cumulative vs 375-400: higher 98%
