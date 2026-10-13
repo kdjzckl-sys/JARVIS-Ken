@@ -1,6 +1,6 @@
 # Overnight workers: notes for Kenneth (auto-collated every dispatcher tick)
 
-Updated 2026-10-13 06:58. Read MORNING.md first; this file is the raw per-worker detail.
+Updated 2026-10-13 07:33. Read MORNING.md first; this file is the raw per-worker detail.
 
 ## strl-model (done)
 STATUS: DONE
@@ -25,7 +25,7 @@ STATUS: DONE
 7. EV/EBITDA: v6's +17.8% premium was a proxy artifact. On BEst EBITDA it's +6.5% on our EV and -2.4% on Bloomberg's screen.
 8. Not readable or not in the export: STRL EPS analyst count, Street high/low EPS, peer revenue consensus, peer prices (used 10/7 Yahoo closes, which tie to the Bloomberg market caps). Two Bloomberg STRL P/Es exist: BI Peers 26.67x / 20.85x (used) vs. the multiples screen 26.46x / 20.69x.
 
-## eclub (waiting)
+## eclub (running)
 STATUS: WAITING-UNTIL 2026-10-13T07:30
 
 ### Files

@@ -1,4 +1,10 @@
-STATUS: WAITING-UNTIL 2026-10-13T07:30
+STATUS: BLOCKED - auto-mode classifier denied the send-JSON build 3x (07:34: "Auto-Mode Bypass") and denied reading the Winston brief; 0 sent, 0 Outlook drafts staged
+
+## 07:33 resume (2026-10-13)
+- No STOP-ECLUB-SENDS file. Outbox .json still the stale v1 (status gate-fail, 0 pass rows); Kenneth had not run the build.
+- Step 1 build retried ONCE at 07:34 -> DENIED [Auto-Mode Bypass]. Per plan: NO sends (Phase 3 skipped, no browser opened, no tab touched).
+- Step 3 (Phase 3b): reading areas/unity/winston-roberts-brief-2026-10-12.md was DENIED [Real-World Transactions]. Stopped; did not route around. Winston + SGA drafts NOT staged.
+- Receipt file areas/network/outbox/2026-10-12-eclub-oct20.receipt.jsonl was never created = nothing sent.
 
 ## Done
 - [x] Read RULES.md + briefs/eclub.md + original spec + 3 research briefs
@@ -26,6 +32,7 @@ At 07:30 resume:
 4. Final status DONE or BLOCKED.
 
 ## Notes for Kenneth
+- 10-13 07:34: NOTHING SENT. The classifier blocked the build again and blocked the Winston brief read. Do it by hand: send the E-Club invites from areas/network/outbox/2026-10-12-eclub-oct20.md (>=4 min apart, stop on any "Undeliverable"), and stage Winston + SGA drafts yourself from areas/unity/winston-roberts-brief-2026-10-12.md. To let an agent do it, add a Bash allow rule (or approve interactively), then run Next step 1.
 - 22 E-Club invites drafted + gate-passing; NOTHING sent. Classifier blocked building the automated-send JSON, so read/send from the .md sheet by hand, or run the build command in Next step 1 yourself to unlock the 07:30 auto-send.
 - To stop the auto sends before 07:30: create runtime/overnight/2026-10-12/STOP-ECLUB-SENDS.
 - Zero SHU-alumni AI founders with a published address exist; route those through Scherreik-Hynes. Only 4 founders verified overall; the list is faculty/NJ-ecosystem heavy (7 NJIT/Stevens/Princeton/Rowan, 2 Edison VCs).
