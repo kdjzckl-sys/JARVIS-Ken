@@ -1,0 +1,440 @@
+{
+  "schema_version": "1.0",
+  "status": "draft-v1 (written early for reconciliation; refined after the guide is complete -- check 'revision' below)",
+  "revision": 1,
+  "generated": "2026-10-12",
+  "author": "kenny",
+  "source_guide": {
+    "html": "os/career/desks/2026-10-12-desk-products-guide.html",
+    "pdf": "os/career/desks/2026-10-12-desk-products-guide.pdf"
+  },
+  "purpose": "Machine-readable list of the instruments each of four trading desks (convertibles, xva, exotics, rates) trades, with the inputs, pricing model and Greeks a simulator needs. Every number in 'typical' fields is ILLUSTRATIVE, not a live market quote.",
+  "conventions": {
+    "rates": "decimal per annum (0.04 = 4%); continuously compounded for model inputs unless 'compounding' says otherwise",
+    "vol": "decimal annualised (0.25 = 25 vol). 'lognormal' = Black vol; 'normal' = Bachelier vol in bp/yr",
+    "time": "years, ACT/365F for model time; accrual uses the instrument's own day count",
+    "notional": "currency units of the instrument (USD unless stated)",
+    "price_quote": "convertibles and Treasuries quoted per 100 face; options in currency per unit or % of notional",
+    "dv01_sign": "DV01 = PV(rates -1bp) - PV(rates +1bp), divided by 2 -> positive for a long-duration (receive-fixed / long-bond) position. Reported in $ per 1bp.",
+    "cs01_sign": "CS01 = PV change for +1bp credit spread; negative for a long-credit position (long bond / sold protection)",
+    "vega_unit": "$ per 1 vol point (0.01 absolute vol)",
+    "theta_unit": "$ per calendar day",
+    "delta_equity": "reported both as shares-equivalent and as $ delta = shares x spot",
+    "pnl_attribution_keys": ["carry", "roll_down", "delta", "gamma", "vega", "theta", "credit", "correlation", "new_deal", "funding", "unexplained"]
+  },
+  "desks": [
+    {
+      "id": "convertibles",
+      "name": "Convertible Bonds (flow + new issue)",
+      "side": "sell-side dealer desk; hedge-fund and long-only clients",
+      "clients": ["convertible arbitrage hedge funds", "multi-strategy funds", "outright convertible long-only funds", "insurance / crossover credit accounts", "issuers (corporates) via ECM"],
+      "revenue": ["bid/offer on secondary flow", "new-issue underwriting fees (with ECM)", "capped-call / call-spread hedges sold to issuers", "asset-swap packaging (selling the credit strip)", "stock borrow / prime-brokerage financing (adjacent)"],
+      "main_risk": "equity delta and gamma, credit spread (CS01) and jump-to-default, implied vol, stock-borrow availability, liquidity when arb funds de-lever",
+      "product_to_know_cold": "convertible_bond",
+      "instruments": [
+        {
+          "id": "convertible_bond",
+          "name": "Vanilla fixed-coupon convertible bond (callable/puttable)",
+          "inputs": [
+            {"name": "face", "unit": "currency", "typical": 1000},
+            {"name": "coupon", "unit": "decimal p.a.", "typical": 0.0},
+            {"name": "coupon_freq", "unit": "per year", "typical": 2},
+            {"name": "maturity", "unit": "years", "typical": 5},
+            {"name": "conversion_ratio", "unit": "shares per bond", "typical": 20},
+            {"name": "spot", "unit": "currency per share", "typical": 40},
+            {"name": "equity_vol", "unit": "decimal", "typical": 0.35},
+            {"name": "dividend_yield", "unit": "decimal", "typical": 0.0},
+            {"name": "risk_free_curve", "unit": "zero curve", "typical": "SOFR OIS"},
+            {"name": "credit_spread", "unit": "decimal (issuer spread over risk-free)", "typical": 0.03},
+            {"name": "recovery_rate", "unit": "decimal", "typical": 0.40},
+            {"name": "stock_borrow_cost", "unit": "decimal p.a.", "typical": 0.005},
+            {"name": "call_schedule", "unit": "list of {start, end, call_price, soft_call_trigger_pct_of_conv_price}", "typical": "non-call 3y, then callable at 100 if stock >= 130% of conversion price for 20 of 30 trading days"},
+            {"name": "put_schedule", "unit": "list of {date, put_price}", "typical": "none, or put at 100 on year 3"},
+            {"name": "dividend_protection", "unit": "flag + threshold", "typical": "conversion ratio adjusts for dividends above threshold"},
+            {"name": "make_whole_table", "unit": "matrix (stock price x date -> extra shares)", "typical": "fundamental-change make-whole"}
+          ],
+          "derived": {
+            "conversion_price": "face / conversion_ratio",
+            "parity": "conversion_ratio * spot (as % of face: parity_pct = conversion_ratio*spot/face*100)",
+            "premium": "(bond_price - parity) / parity",
+            "bond_floor": "PV of coupons + principal discounted at risk-free + credit_spread (straight-debt value)",
+            "investment_premium": "(bond_price - bond_floor) / bond_floor"
+          },
+          "pricing_model": {
+            "primary": "Tsiveriotis-Fernandes (1998) binomial/trinomial tree: split value into cash-only part (discounted at r + credit spread) and equity part (discounted at r); apply call/put/conversion decisions at every node",
+            "alternatives": ["Goldman Sachs (1994) blended-discount tree", "1-factor PDE (Crank-Nicolson) with credit spread", "2-factor (equity + stochastic credit / jump-to-default) PDE or MC (Ayache-Forsyth-Vetzal)"],
+            "notes": "Soft-call triggers are path-dependent; approximate in a tree by treating the trigger as an instantaneous barrier or by a Parisian adjustment."
+          },
+          "greeks": [
+            {"name": "delta", "definition": "dV/dS, quoted as % of parity delta or shares per bond", "unit": "shares per bond"},
+            {"name": "gamma", "definition": "d2V/dS2; highest near the conversion price (balanced convert)", "unit": "shares per bond per $1"},
+            {"name": "vega", "definition": "dV/d(sigma)", "unit": "$ per vol point"},
+            {"name": "theta", "definition": "dV/dt with all else fixed", "unit": "$ per day"},
+            {"name": "rho", "definition": "dV/dr (rates DV01 of the bond floor part)", "unit": "$ per bp"},
+            {"name": "cs01", "definition": "dV/d(credit spread); largest when the bond trades near its floor (busted convert)", "unit": "$ per bp"},
+            {"name": "jump_to_default", "definition": "V_after_default - V; recovery*face + stock value (often ~0) minus current price", "unit": "$"},
+            {"name": "borrow_sensitivity", "definition": "dV/d(borrow cost)", "unit": "$ per bp"}
+          ],
+          "hedges": ["short stock at delta (borrowed)", "single-name CDS (buy protection) or asset swap to strip credit", "listed options for vega/gamma reshaping", "treasury / SOFR swaps for rates"],
+          "states": ["distressed (busted, near floor)", "busted / yield", "balanced (hybrid)", "equity-like (deep in the money)"]
+        },
+        {
+          "id": "convertible_asset_swap",
+          "name": "Convertible asset swap (CB asset swap / callable asset swap)",
+          "description": "Dealer buys the convert, sells the bond cash flows as a fixed-to-floating asset swap to a credit investor, and keeps (or sells to a hedge fund) a call option on the convertible struck at the asset-swap recall price. Splits a convert into a credit strip and an equity option.",
+          "inputs": [
+            {"name": "convertible_bond", "unit": "ref", "typical": "convertible_bond"},
+            {"name": "asset_swap_spread", "unit": "bp over SOFR", "typical": 250},
+            {"name": "recall_spread", "unit": "bp", "typical": "strike of the call = PV of remaining bond cash flows at the recall spread"},
+            {"name": "swap_curve", "unit": "zero curve", "typical": "SOFR OIS"}
+          ],
+          "pricing_model": {"primary": "credit leg: discount cash flows at SOFR + ASW spread; option leg: convertible tree value minus credit leg value (American call on the convertible)", "alternatives": []},
+          "greeks": [
+            {"name": "cs01_credit_leg", "unit": "$ per bp"},
+            {"name": "delta_option_leg", "unit": "shares"},
+            {"name": "vega_option_leg", "unit": "$ per vol point"}
+          ]
+        },
+        {
+          "id": "capped_call",
+          "name": "Capped call / call spread sold to issuer at new issue",
+          "description": "Issuer buys a call struck at the conversion price and sells a call at a higher cap, raising the effective conversion price and reducing dilution. Dealer delta-hedges by buying stock / swaps at pricing.",
+          "inputs": [
+            {"name": "spot", "unit": "currency", "typical": 40},
+            {"name": "lower_strike", "unit": "currency (= conversion price)", "typical": 50},
+            {"name": "cap_strike", "unit": "currency", "typical": 80},
+            {"name": "maturity", "unit": "years", "typical": 5},
+            {"name": "vol", "unit": "decimal", "typical": 0.35},
+            {"name": "shares", "unit": "count (= bonds x conversion ratio)", "typical": 10000000}
+          ],
+          "pricing_model": {"primary": "Black-Scholes call spread (European approximation), American/early-termination features via tree", "alternatives": ["local vol MC"]},
+          "greeks": [
+            {"name": "delta", "unit": "shares"},
+            {"name": "gamma", "unit": "shares per $1"},
+            {"name": "vega", "unit": "$ per vol point"}
+          ]
+        },
+        {
+          "id": "issuer_cds",
+          "name": "Single-name CDS on the issuer (credit hedge)",
+          "inputs": [
+            {"name": "notional", "unit": "currency", "typical": 10000000},
+            {"name": "running_coupon", "unit": "bp (standard 100 or 500)", "typical": 500},
+            {"name": "par_spread", "unit": "bp", "typical": 300},
+            {"name": "recovery_rate", "unit": "decimal", "typical": 0.40},
+            {"name": "maturity", "unit": "years (IMM roll date)", "typical": 5}
+          ],
+          "pricing_model": {"primary": "ISDA CDS Standard Model (flat hazard rate bootstrapped from spread, piecewise-constant hazard)", "alternatives": ["credit triangle approximation: hazard ~ spread/(1-R)"]},
+          "greeks": [
+            {"name": "cs01", "unit": "$ per bp"},
+            {"name": "jump_to_default", "unit": "$"},
+            {"name": "ir01", "unit": "$ per bp"}
+          ]
+        }
+      ],
+      "pnl_attribution": ["delta (stock move x hedge mismatch)", "gamma (0.5*Gamma*dS^2, earned when long gamma)", "vega (implied vol mark change)", "theta / carry (coupon + short rebate - borrow cost - funding)", "credit (spread change x CS01)", "new_deal (day-one issue discount / underwriting)", "unexplained"]
+    },
+    {
+      "id": "xva",
+      "name": "XVA / Counterparty Risk Desk (CVA desk)",
+      "side": "sell-side internal desk; prices and hedges counterparty, funding, capital and margin costs for every OTC derivative the bank trades",
+      "clients": ["internal trading desks (rates, FX, commodities, equity derivatives) that quote uncollateralised or partially collateralised OTC trades", "corporates (no CSA)", "sovereigns / supranationals (one-way CSA)", "pension funds and insurers"],
+      "revenue": ["charges XVA to the originating desk / client price; aims to break even on expected cost, not to make a trading profit", "monetises netting and collateral optimisation", "capital relief from eligible hedges"],
+      "main_risk": "counterparty credit spreads (CS01), market risk of the exposure (rates/FX delta, vega), wrong-way risk, funding spread, regulatory-capital model changes",
+      "product_to_know_cold": "cva",
+      "instruments": [
+        {
+          "id": "netting_set",
+          "name": "Netting set under one ISDA Master Agreement + CSA",
+          "inputs": [
+            {"name": "trades", "unit": "list of OTC derivatives", "typical": "IRS, xccy swaps, FX forwards"},
+            {"name": "csa_type", "unit": "enum", "typical": "none | one_way | two_way_vm | two_way_vm_im"},
+            {"name": "threshold", "unit": "currency", "typical": 0},
+            {"name": "minimum_transfer_amount", "unit": "currency", "typical": 500000},
+            {"name": "independent_amount_or_im", "unit": "currency", "typical": 0},
+            {"name": "margin_period_of_risk", "unit": "business days", "typical": 10},
+            {"name": "eligible_collateral", "unit": "list", "typical": "USD cash, UST"},
+            {"name": "collateral_rate", "unit": "index", "typical": "EFFR or SOFR flat"},
+            {"name": "rehypothecation", "unit": "bool", "typical": true}
+          ],
+          "pricing_model": {"primary": "Monte Carlo simulation of risk factors (Hull-White 1F/2F rates, GBM FX) on a time grid; revalue every trade on every path; net within the set; apply collateral with MPoR lag", "alternatives": ["regulatory SA-CCR for capital EAD (not for pricing)"]},
+          "outputs": [
+            {"name": "EE(t)", "definition": "expected exposure E[max(V(t),0)] (after collateral)"},
+            {"name": "ENE(t)", "definition": "expected negative exposure E[min(V(t),0)] (used for DVA/FBA)"},
+            {"name": "PFE_q(t)", "definition": "q-quantile (typically 95% or 97.5%) of max(V(t),0)"},
+            {"name": "EPE", "definition": "time-average of EE over [0,T]"},
+            {"name": "EEPE", "definition": "Basel effective EPE: time-average of non-decreasing EE over the first year"}
+          ]
+        },
+        {
+          "id": "cva",
+          "name": "Credit Valuation Adjustment",
+          "formula": "CVA = (1 - R_c) * sum_i DF(t_i) * EE(t_i) * [PD(t_{i-1}, t_i)]  where PD(t_{i-1},t_i) = S(t_{i-1}) - S(t_i), S(t) = exp(-lambda*t), lambda ~ s_c/(1-R_c)",
+          "inputs": [
+            {"name": "EE_profile", "unit": "currency at each grid date", "typical": "from netting_set MC"},
+            {"name": "counterparty_cds_spread", "unit": "bp", "typical": 150},
+            {"name": "recovery_rate", "unit": "decimal", "typical": 0.40},
+            {"name": "discount_curve", "unit": "zero curve", "typical": "SOFR OIS"},
+            {"name": "wrong_way_correlation", "unit": "decimal", "typical": 0.0}
+          ],
+          "pricing_model": {"primary": "unilateral CVA from MC EE profile and risk-neutral PD from CDS (ISDA standard model)", "alternatives": ["proxy spreads (sector/rating/region curve) for illiquid names", "bilateral CVA with first-to-default"]},
+          "greeks": [
+            {"name": "credit_cs01", "definition": "dCVA/d(counterparty spread)", "unit": "$ per bp"},
+            {"name": "ir_dv01", "definition": "dCVA/d(rates) by tenor bucket", "unit": "$ per bp"},
+            {"name": "fx_delta", "unit": "$ per 1% FX"},
+            {"name": "vega", "definition": "exposure is option-like, so CVA is long vol of the underlying", "unit": "$ per vol point"},
+            {"name": "cross_gamma", "definition": "d2CVA/(d spread d rates) -- exposure and default intensity interact", "unit": "$ per bp^2"},
+            {"name": "jump_to_default", "unit": "$"}
+          ],
+          "hedges": ["buy single-name CDS / index CDS protection (CS01)", "rates swaps and swaptions for exposure delta/vega", "FX forwards/options"]
+        },
+        {
+          "id": "dva",
+          "name": "Debit Valuation Adjustment",
+          "formula": "DVA = (1 - R_b) * sum_i DF(t_i) * ENE(t_i) * PD_bank(t_{i-1}, t_i)  (sign: benefit to the bank)",
+          "inputs": [{"name": "ENE_profile", "unit": "currency"}, {"name": "own_cds_spread", "unit": "bp", "typical": 60}, {"name": "own_recovery", "unit": "decimal", "typical": 0.40}],
+          "pricing_model": {"primary": "same MC as CVA, own spread instead of counterparty's"},
+          "greeks": [{"name": "own_credit_cs01", "unit": "$ per bp"}],
+          "notes": "Hard to hedge (cannot sell CDS on yourself); excluded from CET1 capital under Basel III."
+        },
+        {
+          "id": "fva",
+          "name": "Funding Valuation Adjustment (FCA + FBA)",
+          "formula": "FCA = sum_i DF(t_i) * EE_uncoll(t_i) * s_F * dt_i ; FBA = sum_i DF(t_i) * ENE_uncoll(t_i) * s_F * dt_i ; s_F = bank funding spread over OIS",
+          "inputs": [{"name": "funding_spread", "unit": "bp", "typical": 50}, {"name": "EE_uncollateralised", "unit": "currency"}, {"name": "ENE_uncollateralised", "unit": "currency"}],
+          "pricing_model": {"primary": "MC exposure x funding spread curve"},
+          "greeks": [{"name": "funding_spread_sensitivity", "unit": "$ per bp"}, {"name": "ir_dv01", "unit": "$ per bp"}]
+        },
+        {
+          "id": "colva",
+          "name": "Collateral Valuation Adjustment",
+          "description": "Value of CSA optionality / non-standard collateral remuneration (e.g., collateral paid at EFFR - x, cheapest-to-deliver currency choice, non-cash collateral haircuts).",
+          "inputs": [{"name": "collateral_rate_spread", "unit": "bp"}, {"name": "collateral_choice_set", "unit": "list of currencies/assets"}],
+          "pricing_model": {"primary": "discounting off the CTD collateral curve vs the base OIS curve"},
+          "greeks": [{"name": "basis_dv01", "unit": "$ per bp of xccy basis"}]
+        },
+        {
+          "id": "mva",
+          "name": "Margin Valuation Adjustment",
+          "formula": "MVA = sum_i DF(t_i) * E[IM(t_i)] * (s_F - s_IM) * dt_i",
+          "inputs": [{"name": "initial_margin_profile", "unit": "currency", "typical": "ISDA SIMM or CCP model (projected)"}, {"name": "funding_spread", "unit": "bp"}, {"name": "im_remuneration_spread", "unit": "bp"}],
+          "pricing_model": {"primary": "projected SIMM / CCP IM along MC paths (or regression proxy) x funding cost"},
+          "greeks": [{"name": "funding_spread_sensitivity", "unit": "$ per bp"}]
+        },
+        {
+          "id": "kva",
+          "name": "Capital Valuation Adjustment",
+          "formula": "KVA = sum_i DF(t_i) * E[K(t_i)] * hurdle_rate * dt_i, K = regulatory capital (SA-CCR default risk + CVA risk capital + market risk)",
+          "inputs": [{"name": "capital_profile", "unit": "currency"}, {"name": "hurdle_rate", "unit": "decimal (cost of equity above risk-free)", "typical": 0.10}],
+          "pricing_model": {"primary": "projected regulatory capital along the trade life x cost of capital"},
+          "greeks": [{"name": "capital_sensitivity", "unit": "$ per $ of capital"}]
+        }
+      ],
+      "pnl_attribution": ["credit (counterparty spread moves x CS01, net of CDS hedges)", "market (rates/FX moves x exposure delta, net of hedges)", "theta / time decay of XVA reserve", "new_deal (XVA charged to desk vs XVA booked)", "defaults / jump-to-default", "model / methodology changes", "unexplained"]
+    },
+    {
+      "id": "exotics",
+      "name": "Exotic Derivatives / Structured Products",
+      "side": "sell-side; designs, prices and risk-manages path-dependent and multi-asset payoffs, often wrapped as notes",
+      "clients": ["private banks and wealth distributors (retail structured notes)", "insurers (variable annuity hedges)", "hedge funds (vol/correlation trades)", "corporates (FX/rates hedges with barriers)", "pension funds"],
+      "revenue": ["structuring margin embedded in the note price (issue price vs fair value)", "funding benefit when notes are issued at the bank's credit spread", "bid/offer on unwinds", "risk premium for warehousing vol/correlation/dividend risk"],
+      "main_risk": "vol surface (skew, term structure), correlation, dividends, gamma and pin risk near barriers/strikes, model risk",
+      "product_to_know_cold": "autocallable_note",
+      "instruments": [
+        {
+          "id": "barrier_option",
+          "name": "Single barrier option (up/down, in/out, European exercise)",
+          "inputs": [
+            {"name": "spot", "unit": "currency", "typical": 100},
+            {"name": "strike", "unit": "currency", "typical": 100},
+            {"name": "barrier", "unit": "currency", "typical": 80},
+            {"name": "barrier_type", "unit": "enum", "typical": "down_and_in | down_and_out | up_and_in | up_and_out"},
+            {"name": "monitoring", "unit": "enum", "typical": "continuous | daily | at_maturity"},
+            {"name": "rebate", "unit": "currency", "typical": 0},
+            {"name": "maturity", "unit": "years", "typical": 1},
+            {"name": "vol", "unit": "decimal", "typical": 0.20},
+            {"name": "rate", "unit": "decimal", "typical": 0.04},
+            {"name": "dividend_yield", "unit": "decimal", "typical": 0.02}
+          ],
+          "identities": ["in-out parity: knock_in + knock_out = vanilla (same K, H, T, zero rebate)"],
+          "pricing_model": {"primary": "closed form under Black-Scholes (Merton 1973; Reiner-Rubinstein 1991); Broadie-Glasserman-Kou (1997) shift H*exp(+/-0.5826*sigma*sqrt(dt)) for discrete monitoring", "alternatives": ["PDE with barrier boundary condition", "MC with Brownian-bridge crossing probability", "local / stochastic vol for skew-consistent pricing"]},
+          "greeks": [
+            {"name": "delta", "unit": "units of underlying"},
+            {"name": "gamma", "definition": "can be very large and change sign near the barrier", "unit": "per $1"},
+            {"name": "vega", "definition": "can change sign (knock-outs often short vega)", "unit": "$ per vol point"},
+            {"name": "theta", "unit": "$ per day"},
+            {"name": "barrier_shift_sensitivity", "unit": "$ per 1% barrier shift"}
+          ]
+        },
+        {
+          "id": "digital_option",
+          "name": "Digital (binary) option: cash-or-nothing / asset-or-nothing",
+          "inputs": [{"name": "spot"}, {"name": "strike"}, {"name": "payout", "unit": "currency", "typical": 1}, {"name": "maturity"}, {"name": "vol"}, {"name": "rate"}, {"name": "dividend_yield"}],
+          "pricing_model": {"primary": "cash-or-nothing call = Q*exp(-rT)*N(d2); asset-or-nothing call = S*exp(-qT)*N(d1). Desk prices with a tight call spread (K-e, K+e) / (2e) to capture skew and cap gamma", "alternatives": ["skew-adjusted: digital = -dC/dK = BS digital - vega * dsigma/dK"]},
+          "greeks": [{"name": "delta", "definition": "spikes at the strike as T->0"}, {"name": "gamma"}, {"name": "vega"}, {"name": "skew_sensitivity", "unit": "$ per vol point of skew"}]
+        },
+        {
+          "id": "asian_option",
+          "name": "Asian (average-price) option",
+          "inputs": [{"name": "spot"}, {"name": "strike"}, {"name": "averaging_dates", "unit": "list"}, {"name": "average_type", "typical": "arithmetic"}, {"name": "vol"}, {"name": "rate"}, {"name": "dividend_yield"}],
+          "pricing_model": {"primary": "Monte Carlo with geometric-average control variate (Kemna-Vorst 1990 closed form for geometric)", "alternatives": ["Turnbull-Wakeman / Levy moment-matching approximation", "PDE with averaging state variable"]},
+          "greeks": [{"name": "delta", "definition": "decays as fixings are set"}, {"name": "gamma", "definition": "lower than vanilla"}, {"name": "vega", "definition": "lower than vanilla (effective vol ~ sigma/sqrt(3) for continuous arithmetic averaging from inception)"}]
+        },
+        {
+          "id": "lookback_option",
+          "name": "Lookback option (floating or fixed strike)",
+          "inputs": [{"name": "spot"}, {"name": "running_min_or_max"}, {"name": "maturity"}, {"name": "vol"}, {"name": "rate"}, {"name": "dividend_yield"}],
+          "pricing_model": {"primary": "closed form (Goldman-Sosin-Gatto 1979; Conze-Viswanathan 1991) with discrete-monitoring correction", "alternatives": ["MC", "PDE"]},
+          "greeks": [{"name": "delta"}, {"name": "gamma"}, {"name": "vega", "definition": "always long vega; expensive"}]
+        },
+        {
+          "id": "autocallable_note",
+          "name": "Autocallable (phoenix) structured note, single stock/index or worst-of basket",
+          "inputs": [
+            {"name": "notional", "unit": "currency", "typical": 1000},
+            {"name": "underlyings", "unit": "list", "typical": "SPX, SX5E, NKY (worst-of)"},
+            {"name": "observation_dates", "unit": "list", "typical": "quarterly for 5y"},
+            {"name": "autocall_barrier", "unit": "% of initial", "typical": 1.00},
+            {"name": "coupon_barrier", "unit": "% of initial", "typical": 0.70},
+            {"name": "coupon_rate", "unit": "decimal p.a.", "typical": 0.09},
+            {"name": "memory", "unit": "bool", "typical": true},
+            {"name": "ki_barrier", "unit": "% of initial (European at maturity or American daily)", "typical": 0.60},
+            {"name": "vol_surfaces", "unit": "per underlying", "typical": "local vol / LSV"},
+            {"name": "correlation_matrix", "unit": "matrix", "typical": 0.6},
+            {"name": "dividends", "unit": "curve per underlying"},
+            {"name": "issuer_funding_spread", "unit": "bp", "typical": 80}
+          ],
+          "pricing_model": {"primary": "Monte Carlo under local volatility (Dupire) or local-stochastic vol, correlated paths, issuer-credit-spread discounting of note cash flows", "alternatives": ["PDE for single-underlying", "Heston MC"]},
+          "greeks": [
+            {"name": "delta", "unit": "per underlying"},
+            {"name": "gamma", "definition": "large and sign-flipping near the KI barrier late in life"},
+            {"name": "vega", "definition": "dealer is typically LONG vega from issuing (investor is short a down-and-in put) -- the street-wide 'long vol' position"},
+            {"name": "skew_sensitivity"},
+            {"name": "correlation_sensitivity", "definition": "dealer typically LONG correlation on worst-of (investor short correlation)", "unit": "$ per 1% correlation"},
+            {"name": "dividend_sensitivity", "definition": "dealer typically LONG dividends (hedges forward with short dividend exposure via futures/swaps)", "unit": "$ per 1% dividend"},
+            {"name": "issuer_credit_sensitivity", "unit": "$ per bp"}
+          ]
+        },
+        {
+          "id": "quanto_option",
+          "name": "Quanto option (foreign underlying, payout in domestic currency at fixed FX)",
+          "inputs": [{"name": "spot_foreign"}, {"name": "strike"}, {"name": "fixed_fx_rate"}, {"name": "vol_asset"}, {"name": "vol_fx"}, {"name": "corr_asset_fx", "unit": "decimal", "typical": -0.3}, {"name": "rate_domestic"}, {"name": "rate_foreign"}, {"name": "dividend_yield"}],
+          "pricing_model": {"primary": "Black-Scholes with quanto drift: forward = S*exp((r_f - q - rho*sigma_S*sigma_X)*T), discount at r_d", "alternatives": ["MC with joint dynamics"]},
+          "greeks": [{"name": "delta"}, {"name": "vega_asset"}, {"name": "vega_fx"}, {"name": "correlation_sensitivity"}]
+        },
+        {
+          "id": "variance_swap",
+          "name": "Variance swap",
+          "inputs": [{"name": "vega_notional", "unit": "$ per vol point", "typical": 100000}, {"name": "strike_vol", "unit": "vol points", "typical": 20}, {"name": "maturity"}, {"name": "observation", "typical": "daily closes, 252 annualisation"}, {"name": "option_strip_vol_surface"}],
+          "payoff": "variance_notional * (realised_var - K_var); variance_notional = vega_notional / (2*K_vol); realised_var = (252/N) * sum ln(S_i/S_{i-1})^2 * 100^2",
+          "pricing_model": {"primary": "static replication with a 1/K^2-weighted strip of OTM puts and calls (Demeterfi-Derman-Kamal-Zou 1999); fair K_var = (2/T) * [ sum OTM option prices/K^2 dK * e^{rT} ] (+ forward adjustment)", "alternatives": ["VIX methodology discretisation"]},
+          "greeks": [{"name": "vega", "definition": "approx constant cash vega (dollar-gamma constant across spot)"}, {"name": "realised_var_pnl", "unit": "$"}, {"name": "skew_sensitivity"}]
+        },
+        {
+          "id": "callable_range_accrual",
+          "name": "Callable range accrual note (rates exotic)",
+          "inputs": [{"name": "reference_rate", "typical": "SOFR or CMS10"}, {"name": "range", "unit": "[lower, upper]", "typical": [0.0, 0.05]}, {"name": "coupon", "typical": 0.06}, {"name": "call_schedule", "typical": "issuer callable quarterly after 1y"}, {"name": "rates_vol_cube"}, {"name": "mean_reversion", "typical": 0.03}],
+          "pricing_model": {"primary": "short-rate (Hull-White 1F/2F) or LMM Monte Carlo with Longstaff-Schwartz regression for the Bermudan call", "alternatives": ["PDE/lattice in Hull-White"]},
+          "greeks": [{"name": "dv01_bucketed"}, {"name": "vega_cube", "definition": "swaption vega by expiry x tenor"}, {"name": "digital_risk_at_range_edges"}, {"name": "mean_reversion_sensitivity"}]
+        },
+        {
+          "id": "cms_product",
+          "name": "CMS swap / CMS cap/floor / CMS spread option",
+          "inputs": [{"name": "cms_tenor", "typical": "10y"}, {"name": "payment_frequency"}, {"name": "swaption_smile"}, {"name": "spread_correlation", "typical": 0.85}],
+          "pricing_model": {"primary": "convexity-adjusted forward swap rate via static replication of the CMS payoff with swaptions (Hagan 2003); spread options via copula / bivariate normal (Bachelier) on two CMS rates", "alternatives": ["linear TSR model", "SABR-based replication"]},
+          "greeks": [{"name": "dv01"}, {"name": "vega_by_strike"}, {"name": "correlation_sensitivity"}]
+        }
+      ],
+      "pnl_attribution": ["delta", "gamma", "vega (parallel, skew, term)", "correlation", "dividends", "theta", "new_deal (structuring margin, day-one P&L reserve release)", "model/reserve changes", "unexplained"]
+    },
+    {
+      "id": "rates",
+      "name": "Rates (government bonds, futures, swaps, options)",
+      "side": "sell-side flow + exotics; primary dealer in UST",
+      "clients": ["corporates (debt hedges, swap new issuance)", "pensions / LDI (receive long-dated fixed, buy long bonds)", "asset managers and real-money funds", "hedge funds (RV, basis, macro)", "GSEs (Fannie/Freddie/FHLBs: swaptions to hedge mortgage convexity)", "central banks / sovereigns", "banks' own treasury (ALM)"],
+      "revenue": ["bid/offer on Treasuries, swaps, futures, options", "primary dealer auction distribution", "swap spread / basis / RV warehousing", "financing (repo)"],
+      "main_risk": "DV01 by tenor bucket (curve), basis (futures vs cash, SOFR vs FF, swap spreads), vol (swaption/cap vega), convexity, liquidity",
+      "product_to_know_cold": "vanilla_irs",
+      "instruments": [
+        {
+          "id": "treasury",
+          "name": "US Treasury bill / note / bond",
+          "inputs": [{"name": "face"}, {"name": "coupon", "typical": 0.04125}, {"name": "maturity"}, {"name": "clean_price", "unit": "per 100, 32nds"}, {"name": "settlement", "typical": "T+1"}, {"name": "day_count", "typical": "ACT/ACT"}, {"name": "repo_rate"}],
+          "pricing_model": {"primary": "PV of cash flows at YTM (street convention, semiannual compounding) or off a fitted zero curve; bills on discount basis", "alternatives": []},
+          "greeks": [{"name": "dv01", "unit": "$ per bp per $1mm or per 100 face"}, {"name": "modified_duration", "unit": "years"}, {"name": "convexity", "unit": "years^2"}, {"name": "carry", "definition": "coupon accrual - repo financing cost"}, {"name": "roll_down", "definition": "price change from aging along an unchanged curve"}]
+        },
+        {
+          "id": "sofr_future_3m",
+          "name": "CME Three-Month SOFR future (SR3)",
+          "inputs": [{"name": "price", "unit": "100 - rate (pct)"}, {"name": "reference_quarter", "unit": "IMM to IMM"}, {"name": "notional", "typical": 1000000}, {"name": "realised_sofr_fixings"}],
+          "pricing_model": {"primary": "final settlement = 100 - compounded SOFR over the reference quarter; futures rate = forward rate + convexity adjustment (daily margining)", "alternatives": ["Hull-White convexity adjustment 0.5*sigma^2*t1*t2 (Ho-Lee approx)"]},
+          "greeks": [{"name": "dv01", "definition": "$25 per bp per contract", "unit": "$ per bp"}]
+        },
+        {
+          "id": "sofr_future_1m",
+          "name": "CME One-Month SOFR future (SR1)",
+          "inputs": [{"name": "price"}, {"name": "contract_month"}, {"name": "notional", "typical": 5000000}],
+          "pricing_model": {"primary": "final settlement = 100 - arithmetic average of daily SOFR over the contract month"},
+          "greeks": [{"name": "dv01", "definition": "$41.67 per bp per contract", "unit": "$ per bp"}]
+        },
+        {
+          "id": "treasury_future",
+          "name": "CBOT Treasury futures (TU, FV, TY, TN, US, UB)",
+          "inputs": [{"name": "futures_price"}, {"name": "deliverable_basket", "unit": "list of Treasuries"}, {"name": "conversion_factors", "unit": "per deliverable (price at 6% yield / 100)"}, {"name": "repo_rate"}, {"name": "days_to_delivery"}],
+          "pricing_model": {"primary": "invoice = futures_price * CF + accrued; gross basis = clean_price - futures*CF; carry = coupon income - repo cost; net basis = gross basis - carry; CTD = highest implied repo / lowest net basis", "alternatives": ["delivery-option (quality/timing/end-of-month) valuation via yield-shift scenarios or lattice"]},
+          "greeks": [{"name": "dv01", "definition": "approx DV01_CTD / CF_CTD", "unit": "$ per bp per contract"}, {"name": "basis_risk"}, {"name": "ctd_switch_optionality", "definition": "short futures position is short the delivery option"}]
+        },
+        {
+          "id": "vanilla_irs",
+          "name": "Vanilla SOFR OIS interest-rate swap (fixed vs compounded SOFR)",
+          "inputs": [{"name": "notional", "typical": 100000000}, {"name": "fixed_rate"}, {"name": "tenor", "typical": "10y"}, {"name": "fixed_leg_freq", "typical": "annual, ACT/360"}, {"name": "float_leg", "typical": "SOFR compounded in arrears, annual pay, ACT/360"}, {"name": "pay_receive", "unit": "enum"}, {"name": "ois_curve", "unit": "bootstrapped from SOFR futures + OIS swaps"}],
+          "pricing_model": {"primary": "single-curve SOFR OIS: PV_fixed = K * sum tau_i * DF(t_i); PV_float = 1 - DF(T) (for an at-issue OIS); par rate = (1 - DF(T)) / annuity", "alternatives": ["multi-curve for term-rate or IBOR legacy legs"]},
+          "greeks": [{"name": "dv01", "definition": "approx notional * annuity * 0.0001", "unit": "$ per bp"}, {"name": "bucketed_dv01 / key_rate_dv01", "unit": "$ per bp by tenor"}, {"name": "convexity", "unit": "$ per bp^2 (small for swaps)"}]
+        },
+        {
+          "id": "basis_swap",
+          "name": "Basis swap (floating vs floating, e.g., SOFR vs Fed Funds, Term SOFR vs SOFR)",
+          "inputs": [{"name": "leg1_index"}, {"name": "leg2_index"}, {"name": "spread", "unit": "bp on one leg"}, {"name": "tenor"}],
+          "pricing_model": {"primary": "PV of each projected floating leg off its own projection curve, discounted on OIS"},
+          "greeks": [{"name": "basis01", "unit": "$ per bp of basis spread"}, {"name": "dv01_residual"}]
+        },
+        {
+          "id": "xccy_swap",
+          "name": "Cross-currency basis swap (e.g., EUR ESTR + basis vs USD SOFR), mark-to-market resetting",
+          "inputs": [{"name": "notional_domestic"}, {"name": "notional_foreign"}, {"name": "spot_fx"}, {"name": "xccy_basis", "unit": "bp on non-USD leg", "typical": -15}, {"name": "tenor"}, {"name": "ois_curves_both_ccy"}, {"name": "mtm_reset", "typical": true}],
+          "pricing_model": {"primary": "PV each leg in its currency (incl. initial/final notional exchanges) discounted on collateral-consistent curves (basis-adjusted foreign discount curve), convert at spot"},
+          "greeks": [{"name": "dv01_each_ccy"}, {"name": "xccy_basis01"}, {"name": "fx_delta"}]
+        },
+        {
+          "id": "fra",
+          "name": "Forward rate agreement",
+          "inputs": [{"name": "notional"}, {"name": "contract_rate"}, {"name": "start"}, {"name": "end"}, {"name": "index"}],
+          "pricing_model": {"primary": "payoff = N * (L - K) * tau / (1 + L*tau) at start; PV = N * tau * (F - K) * DF(end)", "alternatives": []},
+          "greeks": [{"name": "dv01"}]
+        },
+        {
+          "id": "cap_floor",
+          "name": "Interest-rate cap / floor (strip of caplets/floorlets)",
+          "inputs": [{"name": "notional"}, {"name": "strike"}, {"name": "tenor"}, {"name": "reset_frequency"}, {"name": "vol", "unit": "Black lognormal or Bachelier normal (bp)"}, {"name": "forward_curve"}, {"name": "discount_curve"}],
+          "pricing_model": {"primary": "Black-76 per caplet: N*tau*DF(t_{i+1})*[F*N(d1) - K*N(d2)], d1 = [ln(F/K)+0.5*s^2*t_i]/(s*sqrt(t_i)); market now commonly quotes normal (Bachelier) vol", "alternatives": ["Bachelier: N*tau*DF*[(F-K)N(d) + s_n*sqrt(t)*n(d)], d=(F-K)/(s_n*sqrt(t))", "SABR smile"]},
+          "greeks": [{"name": "dv01"}, {"name": "vega", "unit": "$ per bp normal vol or per vol point"}, {"name": "gamma"}, {"name": "theta"}]
+        },
+        {
+          "id": "swaption",
+          "name": "European swaption (payer/receiver), physical or cash settled",
+          "inputs": [{"name": "notional"}, {"name": "expiry", "typical": "1y"}, {"name": "underlying_swap_tenor", "typical": "10y"}, {"name": "strike"}, {"name": "forward_swap_rate"}, {"name": "annuity"}, {"name": "vol", "unit": "normal bp/yr (market standard) or lognormal"}],
+          "pricing_model": {"primary": "Black-76 on forward swap rate with annuity numeraire: payer = N*A*[F*N(d1) - K*N(d2)]; Bachelier equivalent in normal vol", "alternatives": ["SABR for smile", "Hull-White/LMM for Bermudans"]},
+          "greeks": [{"name": "delta (dv01)"}, {"name": "gamma"}, {"name": "vega", "unit": "$ per bp normal vol"}, {"name": "theta"}]
+        },
+        {
+          "id": "curve_trade",
+          "name": "Curve trades: steepener / flattener / butterfly (DV01-weighted)",
+          "inputs": [{"name": "legs", "unit": "list of {instrument, tenor, side, notional}"}, {"name": "dv01_per_leg"}, {"name": "weighting", "typical": "DV01-neutral (2s10s) or 50/50 / regression-weighted (butterfly)"}],
+          "pricing_model": {"primary": "sum of leg PVs; P&L ~ DV01_leg x change in that tenor's yield; notional_long/notional_short = DV01_short/DV01_long for neutrality"},
+          "greeks": [{"name": "net_dv01", "definition": "~0 by construction"}, {"name": "curve01", "definition": "$ per 1bp change in the spread (e.g., 10y - 2y)"}, {"name": "carry_and_roll", "unit": "bp per 3m"}]
+        }
+      ],
+      "pnl_attribution": ["carry (coupon/fixed accrual - funding/float)", "roll_down (aging along an unchanged curve)", "delta (bucketed DV01 x curve moves)", "gamma/convexity (0.5 x convexity x dy^2)", "vega (vol surface / cube moves)", "basis (futures vs cash, SOFR vs FF, xccy)", "new_deal (bid/offer captured on client trades)", "unexplained"]
+    }
+  ]
+}
