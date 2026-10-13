@@ -74,7 +74,7 @@ start on the same day as every on-time club. That's a defensible yes for him.
    Treasurer**. Your six-seat board merged Secretary + Treasurer and has no VP. The 09-17 runbook already
    flagged this ("may not survive contact with the charter"). Map titles onto the four named seats for the
    filing. Internal seat names can stay as they are.
-2. **15 active members** on the roster. Nothing on disk says you have 15. Count before you walk in.
+2. ~~**15 active members**~~ **Done.** Kenneth confirmed a 15-member roster on 2026-10-12.
 3. **Advisor letter.** Needs a full-time faculty, staff or admin member, a grad assistant, or an adjunct. Do you have one?
 4. **National letter.** You're affiliated, so you need a letter from Unity national.
 5. **Distinctness.** Check the 135 RSOs for overlap: career, diversity, entertainment or networking clubs. The
@@ -123,7 +123,7 @@ Note: you're a **sophomore** (class of 2029). An earlier version of this brief s
 The M365 connector can't create Outlook drafts on the SHU account (the tenant never granted `Mail.ReadWrite`),
 so copy this into Outlook yourself.
 
-> **To:** Winston.Roberts@shu.edu
+> **To:** Winston.Roberts@shu.edu  **Cc:** Jasmine.Drew@shu.edu
 > **Subject:** Unity Trendsetters and the SOAC deadline
 >
 > Dean Roberts,
@@ -134,7 +134,7 @@ so copy this into Outlook yourself.
 >
 > Unity Trendsetters is the first student chapter of Unity, a national organization that pairs students one-on-one with executives in entertainment, business and culture. Unity is bringing Jeff Thomas of Nasdaq to campus on November 4 for our students.
 >
-> **[KEEP ONLY IF ALL THREE ARE TRUE, OTHERWISE DELETE]** Our application is ready to submit today, with a 15-member roster, an advisor letter, and a letter from Unity national.
+> We have our 15-member roster. **[PICK ONE BEFORE SENDING]** (a) if both letters are in hand: "Our advisor letter and a letter from Unity national are ready, so the application can be submitted today." (b) if not: "I can have our advisor letter and Unity national's letter to you by [date]."
 >
 > My question is simple: is there any administrative path for us to be reviewed this cycle, even in one of the later December SOAC slots, with the same Spring 2027 start as every other club? If the answer is no, I'd value your advice on how to be fully ready for the next cycle.
 >
@@ -146,8 +146,8 @@ so copy this into Outlook yourself.
 
 Before sending, check two things:
 - Is the Nov 4 Nasdaq event confirmed? It comes from Unity national's copy.
-- Should Jasmine Drew be CC'd? Her role isn't on record. If she's the Assistant Director of Clubs &
-  Organizations, she's a co-approver and should be on it.
+- CC Jasmine Drew. She's the **Assistant Director of Clubs and Organizations** (shu.edu advisers page), the
+  co-approver for new clubs. Advisor letter template: `areas/unity/advisor-letter-2026-10-12.md`.
 
 ## Draft 2: thank-you to the SGA Secretary (reply to her, not reply-all)
 
