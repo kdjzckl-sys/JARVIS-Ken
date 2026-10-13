@@ -1,14 +1,14 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-10-12
-last_verified: 2026-10-12
-next_pass: 2026-10-13
+last_pass: 2026-10-13
+last_verified: 2026-10-13
+next_pass: 2026-10-14
 board_status: live
-roles_total: 187
+roles_total: 190
 queue_live: 5
-queue_method: bin/career/queue_query.py --check PASS 2026-10-09 (manifest = top-5 query); bin/career/undated.py --check PASS (24 roles). Overdue revisits 0.
-sweep_status: "2026-10-12 11:20 sweep read first. 0 net-new; Future Founders 403 = bot wall, held. Citi Markets Early ID found live on site Citi_Early_Careers_Events_Site (not site 2). cv_route check run after packets."
+queue_method: "bin/career/queue_query.py --check PASS 2026-10-13 (manifest = top-5 query: NEA, PGIM, Citi EI, TD, MS EI); undated.py --render then --check."
+sweep_status: "2026-10-13 06:33 sweep read first. 3 net-new, all killed at the gate (Point72 DRF needs a conferred degree; DV Data Center Eng + Databricks SWE are CS-degree eng seats, class of 2028). Drift: Future Founders 403 held; Valiant 401 not re-checked."
 ---
 
 # Career - opportunity board
@@ -33,6 +33,36 @@ PGIM Real Estate and Point72 Coffee Chats. 7 are held `unconfirmed`: JPM Fellows
 Raymond James, Stifel, Macquarie, SEO. Run `py bin/career/track_gate.py` for the live list.
 
 ---
+
+# 0a. HUNTER DAILY, 2026-10-13: BRACEBRIDGE OUT, MS EARLY INSIGHTS IN; THREE STALE PACKETS REBUILT
+
+- **Re-verified first-party today:** NEA 10-16 11:59pm PT (3d) · PGIM CXS endDate 10-21, canApply true (safe 10-20, 7d) ·
+  Citi Early ID Markets "close on October 23rd at 11:59 PM ET", canApply true (10d) · TD "Wednesday, October 28, 2026
+  11:59 PM ET" (endDate 10-28, safe 10-27) · Verition Greenhouse live (updated 09-24, no close) · T. Rowe gr8people live
+  (no close; grad window Dec 2027 - May/Jun 2029) · Fox "General Application Deadline: Sunday, January 10, 2027".
+  **Morgan Stanley EI: tal.net bot check, not re-read; 10-30 stays a labelled estimate.**
+- **Bracebridge:** you killed it 10-12 ("no bracebridge"). The queue still listed it. Removed; MS Early Insights (87)
+  takes slot 5 by the query.
+- **Sweep, 3 net-new, 3 killed (no role files):** Point72 "Data Research Fellowship" (requires "Undergraduate degree
+  conferred in 2025 or 2026", a post-grad seat); DV Trading "Data Center Engineer Intern - Summer 2027" (CS/IT degree,
+  "graduate by Summer 2028", Chicago on-site 5 days); Databricks "Software Engineering Intern (2027)" ("graduate in fall
+  2027 or spring 2028", CS degree, West Coast).
+- **Packets (3), each through ATS then a fresh-context reviewer:** Fox Ad Sales (73, new, SALES) · T. Rowe Equity Research
+  (82) and Verition 2027 Investment Internship (82), both rebuilt off `drafted-stale` against the current BUYSIDE-SELLSIDE
+  page. **The reviewers found no unsupported claim this time.** Every packet was blocked on fit instead: none of the
+  three letters named the firm. Revised once. Hunter cut two phrases of its own that went further than the page ("roll-up",
+  "normal week") before shipping.
+- **New referral path:** `mehmet-kinak.md` (T. Rowe, Global Head of Equity Trading) is in the CRM. The T. Rowe file said
+  "none in CRM". Handed to extro as the single ask. Extro sits at 0 sends from its drafts after 55 passes, so nothing new
+  was drafted.
+- **Queue:** NEA (3d) · PGIM (7d) · Citi Early ID Markets (10d) · TD (14d to the safe evening) · MS EI (<=17d, estimated).
+  Above the cap: SIG Predictions Cup 11-04, Evercore x2 11-15, Fox 01-10, KP 01-31.
+- **Under-delivered:** no `open` score >=70 role is left without a valid packet. Still weak: Rilla and SIG Discovery carry
+  hunter self-reviews, not fresh-context ones. Citi Markets SA (46, class-blocked) still cites Stillman and stays
+  `drafted-stale`. **No web sourcing this pass.** The sales, corp-dev and founder-edge lanes got nothing new. The turn
+  budget went to deadlines and the three packets.
+- **Board:** 190 role files · open 42 · watch 61 · killed 50 · closed 29 · unverified 7 · applied 1. Drafts: 35 pending,
+  0 approved, 0 submitted.
 
 # 0a. HUNTER DAILY, 2026-10-12: CITI MARKETS EARLY ID WAS LIVE ON THE WRONG SITE. NOW PACKETED, QUEUE #4
 

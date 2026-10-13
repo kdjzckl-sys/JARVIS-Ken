@@ -11,7 +11,7 @@ apply_url: https://troweprice.gr8people.com/jobs/21665/equity-research-internshi
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/t-rowe-price-equity-research-intern.md
-generated: 2026-09-29
+generated: 2026-10-13
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -54,98 +54,99 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet
 
 **Employer:** T. Rowe Price · **Role:** Equity Research Internship Opportunity – Summer 2027 ·
-**No deadline stated** · **Time to submit: ~15 minutes.**
+**No deadline stated** (posted 2026-03-11; page re-read live 2026-10-13) · **Time to submit: ~15 minutes**
+(gr8people account, one upload, short form).
 
 **Apply at:**
 https://troweprice.gr8people.com/jobs/21665/equity-research-internship-opportunity-summer-2027
 
-**CV to attach: `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`.** **ATS: PASS (2026-08-31).**
-**This is the role the FINANCE variant was built for** — it leads with the Hall Street Fund
-research bullets and the Point72 case study rather than the founder material.
+**Eligibility, verbatim:** "Full time student pursing a bachelor's degree with an expected graduation date of
+December 2027 – May/June 2029. Minimum GPA: 3.5 Overall." May 2029 is inside the window and 3.9 clears the floor.
+"Rising juniors will be eligible for return internship offers for the following summer pending strong
+performance." In Summer 2027 you are a rising junior, so this seat can carry into the Summer 2028 cycle. The posting
+also requires work authorization that will never need visa sponsorship.
 
-### The one-liner to lead with
+**CV to attach: `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`** from `C:\Users\lionelke\Downloads\resume-2026-08\`.
+**ATS: PASS 2026-10-13** (5,490 chars, all four contact fields parse, section order intact). Keyword coverage is
+33%. The misses include posting verbs ("recommendations", "analyze", "assigned") as well as boilerplate (visa,
+FINRA, Baltimore). The page already carries the work behind them, so nothing gets added.
 
-> Mathematical Finance sophomore who already covers a sector on a student-managed fund and wrote
-> the thesis behind a live position — applying to do the same work where the decisions are real.
+### Resume bullets — all on the attached page, in the order a research PM reads them
 
-### Resume bullets — use as-is
-
-- **Co-Vice President, Hall Street Fund** (student-managed investment
-  fund) — produce **healthcare-sector equity research** and pitch investment ideas to the
-  investment committee; **authored the thesis behind a 200-share allocation to Merck & Co.**
-  Develop sector views from company filings, sell-side estimates and macro data, and defend them
-  against committee challenge.
-- **Point72 Case Study (Oct 2025)** — built a **three-statement model, DCF and comparable
-  company analysis** on Li Auto Inc. in a four-person team; delivered a Buy-rated pitch grounded
-  in valuation, sensitivity and risk/reward analysis.
-- **Staff Writer, Stillman Exchange** — publish **equity and macro research on market-moving
-  events** — rate decisions, earnings, policy — translating them into concise, thesis-driven
-  analysis on a weekly deadline.
-- **Investment Banking Intern — Deal Sourcing, Acquisition Network** — **screened 300+ lower
-  middle-market targets** via **CIMs, P&Ls and full financial statements**, assessing business
-  quality, earnings durability and customer concentration; **advanced 100+ to pre-LOI.**
-- **Founder, Auctus Systems & Ops** — AI implementation consultancy; architected and shipped its
-  outbound system end to end (970+ verified targets, 210+ into active outreach).
-- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA
-  3.9/4.0**, expected **May 2029.**
+- **Co-Vice President, Hall Street Fund** (student-managed investment fund) — produce healthcare-sector equity
+  research and pitch investment ideas to the investment committee; **authored the thesis behind a 200-share
+  allocation to Merck & Co.** in the fund's portfolio.
+- **Point72 Equity Research Case Study (Oct 2025)** — built a **three-statement model, DCF and comparable company
+  analysis** on Li Auto Inc. in a four-person team; delivered a **Buy-rated pitch** grounded in valuation,
+  sensitivity and an explicit risk/reward case.
+- **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** lower middle-market targets
+  through CIMs, P&Ls and full financial statements for business quality, earnings durability and customer
+  concentration; advanced **100+** to pre-LOI.
+- **Same seat, the industry view** — held the sector-level view behind sourcing decisions (where fragmentation,
+  succession risk and multiple spreads made a vertical worth working) and turned it into the week's target list.
+- **FOMC Reaction-Function Engine (independent research)** — ordered-logit model of Fed policy fitted on 36 years of
+  decisions; **84.6%** walk-forward directional accuracy across 233 meetings against a 68.7% always-hold baseline.
+  Benchmarked against the fed funds futures strip and published the loss.
 
 ### Cover letter — paste
 
-> I'm applying because equity research is the work I already choose to do, and I'd like to do it
-> where the decision is real.
+> I cover healthcare on Seton Hall's student-managed fund and wrote the thesis behind its 200-share Merck position.
+> T. Rowe's equity research internship is the same work with one difference that matters: the recommendation goes
+> to people who manage the capital.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. On the Hall Street Fund, our
-> student-managed fund, I cover healthcare — I build the sector view from filings, sell-side
-> estimates and macro data, pitch it to the investment committee, and defend it against people
-> whose job is to find the hole. I wrote the thesis behind our 200-share position in Merck.
-> Separately I write equity and macro research for the Stillman Exchange on a weekly deadline,
-> which has taught me more about compression than any class has.
+> I'm a Mathematical Finance sophomore with a 3.9. Your program has interns build three-statement models that inform
+> an investment rating. In a four-person Point72 case study, my team built one on Li Auto, with a DCF and comps, and
+> delivered it as a Buy with the risk/reward case stated.
 >
-> On the mechanics: I built a three-statement model, DCF and comps set on Li Auto in a
-> four-person Point72 case study, and at Acquisition Network I screened over 300 lower
-> middle-market companies through CIMs, P&Ls and full financial statements — reading real
-> statements for earnings durability and customer concentration rather than for a homework
-> answer.
+> The industry work your interns do is the part I've practised most on real companies. At Acquisition Network I
+> screened 300+ lower middle-market businesses through CIMs, P&Ls and full financial statements, and held the sector
+> view behind the sourcing: which verticals were fragmented, where owners faced succession, and where multiple
+> spreads made a vertical worth working. I moved 100+ of those companies to pre-LOI.
 >
-> What I want from a summer here is calibration. My theses currently get graded by other
-> students and by time. I'd like to find out how they hold up against people who do this
-> professionally and own the outcome.
+> I also built a model of the Fed's reaction function and tested it against the futures market. The market priced
+> moves better than my model did, and I published that.
+>
+> I'd like ten weeks on an assigned industry at T. Rowe, and a shot at the Associate Analyst track that follows.
 
-### Short answers — paste
+### Short answers — paste or say
 
-**Pitch me a stock.** ⚠ **THIS IS YOURS AND IT IS THE WHOLE INTERVIEW.**
-> **Use Merck.** You already wrote the thesis, the fund holds 200 shares, and it is the only
-> pitch you can defend under follow-up because you built it rather than read it. Structure:
-> what the market is getting wrong, why it is wrong, what has to happen for you to be right,
-> **and what would make you wrong.** Hunter is not writing your investment view — you would have
-> to defend it in a room, and a borrowed thesis dies on the second question.
-> **Have a second name ready in a different sector**, because "what else do you like" is the
-> standard follow-up and answering it with silence undoes the first pitch.
+**Pitch me a stock.** ⚠ **YOURS, and it is most of the interview.**
+> Use Merck. You wrote the thesis and the fund holds 200 shares, so it is the one pitch you can defend under
+> follow-up. Structure: what the market is getting wrong, why, what has to happen for you to be right, and what
+> would make you wrong. Hunter does not write your investment view; a borrowed thesis dies on the second question.
+> Have a second name in a different sector ready, because "what else do you like" is the standard follow-up.
+
+**Your resume reads like markets. Why research and not trading?**
+> They ask the same question at different horizons: what's already in the price. The Fed model taught me that the
+> hard way, because the futures market already knew most of what my model knew. Fundamental research is where I can
+> earn an edge a market hasn't priced, by knowing an industry and a few companies better than the consensus does.
+> That's a skill that compounds, and it's the one I want to build first.
 
 **Why equity research rather than banking?**
-> Because I've done a version of both this year and the difference was clear. Deal sourcing at
-> Acquisition Network taught me to form a fast view on a private company and hand it off —
-> the work ends at the recommendation. Research doesn't end; you hold the view, you're wrong in
-> public, and you have to keep updating. I found I preferred the one where I stay accountable
-> to the call. Banking also optimises for transaction volume and I'm more interested in being
-> right than in being busy.
+> Deal sourcing at Acquisition Network taught me to form a fast view on a private company and hand it off; the work
+> ends at the recommendation. Research doesn't end. You hold the view, you're wrong in public, and you keep
+> updating. I prefer the job where I stay accountable to the call.
 
-**Why T. Rowe Price?**
-> Because the house style is fundamental, sector-specialised and long-horizon, and that's the
-> apprenticeship I want rather than a rotation that shows me six things shallowly. I cover one
-> sector on my school's fund and the useful part has been depth — knowing a company well enough
-> that a surprise is informative instead of just alarming. I'd rather learn that properly from
-> people who do it with real capital than broaden early.
+**Why T. Rowe Price?** ⚠ **Add one specific thing you know about T. Rowe's research platform before you say it.**
+> Because the internship is built as the front door to the Associate Analyst program, not as a summer project.
+> You're on one industry and one or two companies for ten weeks, you present a rating to the people who make the
+> decision, and rising juniors are eligible to return. I'd rather be judged on depth in one industry than on a
+> rotation, and that is how this program is designed.
 
 **What's a company you've changed your mind about?** ⚠ **YOURS.**
-> Research shops ask this constantly and it is the highest-signal question in the set, because
-> it tests whether you actually hold views or just produce them. **Pick something real from your
-> Hall Street Fund or Stillman Exchange work.** The answer's structure: what you originally
-> thought, what specific piece of evidence moved you, and what you'd have needed to see earlier.
+> The highest-signal question research shops ask, because it tests whether you hold views or just produce them.
+> Pick something real from your Hall Street Fund coverage: what you first thought, the specific evidence that moved
+> you, and what you'd have needed to see earlier.
+
+**Walk me through a model you built.** ⚠ **YOURS — structure only.**
+> Use the Li Auto case. Order: the three statements, the DCF built off them, comps as the cross-check, then the
+> sensitivity and the risk/reward case behind the Buy. Say which pieces you personally built in the four-person
+> team. Hunter does not know which were yours, so the letter says "my team built".
 
 ### What's missing — you must supply
 
-1. **The stock pitch and the changed-mind answer.** Both are yours. The Merck thesis is the
-   right starting point for the first.
-2. **The Baltimore decision.** Summer 2027 relocation. Cheap to apply, not cheap to accept.
-3. **Your transcript**, if the portal asks — a 3.5 GPA floor usually means they verify.
+1. **The stock pitch and the changed-mind answer.** Both yours; Merck is the starting point.
+2. **Work authorization.** The form will ask. Answer it yourself; the posting requires no sponsorship now or ever.
+3. **The Baltimore decision.** On-site, hybrid up to one day a week from home. Cheap to apply, not cheap to accept.
+4. **Transcript**, if the portal asks. A 3.5 floor usually means they verify.
+5. **The gr8people account.** Yours to create.

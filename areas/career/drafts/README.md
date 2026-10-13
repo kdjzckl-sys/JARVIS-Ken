@@ -14,12 +14,15 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | 2026-11-04 | 22 | Susquehanna International Group, LLP (SIG) - "Susquehanna Predictions - Predictions Cup | yes | 79 | S&T | pending | no | [sig-predictions-cup-2026](sig-predictions-cup-2026.md) |
 | 2026-11-15 | 33 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
 | 2026-11-15 | 33 | Evercore Group L.L.C. - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analy | yes | 88 | IB | pending | no | [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md) |
+| 2027-01-10 | 89 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
 | 2027-01-31 | 110 | Kleiner Perkins - Kleiner Perkins Fellows | yes | 72 | AI FOUNDER | pending | no | [kleiner-perkins-fellows](kleiner-perkins-fellows.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Graham Capital Management, L.P. - 2027 Graham Capital Summer Internship – CT / NYC | yes | 89 | S&T | pending | no | [graham-capital-summer-internship-2027](graham-capital-summer-internship-2027.md) |
 | none | none stated | Loop Capital Markets LLC - Taxable Sales & Trading 2027 Summer Intern | yes | 87 | S&T | pending | no | [loop-capital-taxable-sales-trading-intern-2027](loop-capital-taxable-sales-trading-intern-2027.md) |
 | none | none stated | Five Rings LLC - LINK 2027: Software Development Intensive Program | yes | 83 | S&T | pending | no | [five-rings-link](five-rings-link.md) |
 | none | none stated | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | yes | 83 | S&T | pending | no | [sig-discovery-program](sig-discovery-program.md) |
+| none | none stated | T. Rowe Price - Equity Research Internship Opportunity - Summer 2027 | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [t-rowe-price-equity-research-intern](t-rowe-price-equity-research-intern.md) |
+| none | none stated | Verition Fund Management LLC - 2027 Investment Internship (US) | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [verition-investment-internship-2027](verition-investment-internship-2027.md) |
 | none | none stated | Mercatus Center at George Mason University - Emergent Ventures | yes | 81 | AI FOUNDER | pending | no | [emergent-ventures](emergent-ventures.md) |
 | none | none stated | SpaceXAI (xAI) - Summer 2027 Business Operations Internship/Co-op | yes | 81 | AI FOUNDER | pending | no | [xai-business-operations-intern-s2027](xai-business-operations-intern-s2027.md) |
 | none | none stated | DV Trading, LLC (DV Securities) - Futures & Options Trading Analyst Intern - Summer 2027 | yes | 78 | BUYSIDE-SELLSIDE | pending | no | [dv-trading-fo-trading-analyst-intern-s2027](dv-trading-fo-trading-analyst-intern-s2027.md) |
@@ -38,12 +41,6 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | rolling | rolling | Lazard Asset Management LLC - 2027 Portfolio Manager Summer Internship | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [lazard-am-portfolio-manager-summer-internship-2027](lazard-am-portfolio-manager-summer-internship-2027.md) |
 | rolling | rolling | HOF Capital - Venture Capital Investment Intern Fall 2026 | yes | 80 | AI FOUNDER | pending | no | [hof-capital-vc-investment-intern](hof-capital-vc-investment-intern.md) |
 | rolling | rolling | Anysphere, Inc. (Cursor) - Cursor Ambassadors | yes | 71 | AI FOUNDER | pending | no | [cursor-ambassadors](cursor-ambassadors.md) |
-
-## Live roles scoring >=70 with NO packet (hunter owes these)
-
-- T. Rowe Price - Equity Research Internship Opportunity - Summer 2027 (score 82, eligible yes, closes none) - `areas/career/roles/t-rowe-price-equity-research-intern.md`
-- Verition Fund Management LLC - 2027 Investment Internship (US) (score 82, eligible yes, closes none) - `areas/career/roles/verition-investment-internship-2027.md`
-- Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales (score 73, eligible yes, closes 2027-01-10) - `areas/career/roles/fox-ad-sales-intern-s2027.md`
 
 ## Live roles with no packet BY DESIGN (score <70 -- ROLE-SPEC gates packets at 70)
 
@@ -96,8 +93,6 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [prudential-finance-internship-program-2027](prudential-finance-internship-program-2027.md)
 - [pwc-deals-financial-due-diligence-intern-summer-2028](pwc-deals-financial-due-diligence-intern-summer-2028.md)
 - [richmond-fed-summer-2027-internships](richmond-fed-summer-2027-internships.md)
-- [t-rowe-price-equity-research-intern](t-rowe-price-equity-research-intern.md)
 - [verisk-ai-intern-summer-2027](verisk-ai-intern-summer-2027.md)
-- [verition-investment-internship-2027](verition-investment-internship-2027.md)
 - [william-blair-fast-track-investment-banking-2026](william-blair-fast-track-investment-banking-2026.md)
 - [z-fellows](z-fellows.md)

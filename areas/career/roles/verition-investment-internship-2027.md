@@ -20,11 +20,11 @@ source_urls:
 lead_urls:
   - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "2027 Investment Internship", read 2026-09-01)
 crm_link: ""
-packet: drafted-stale
-resume_as_of: 2026-09-22
+packet: drafted
+resume_as_of: 2026-10-13
 cv_variant: "BUYSIDE-SELLSIDE"
-ats: "pass (2026-09-03) — hard checks pass; 40.0% keyword coverage, misses are 'hedge fund / multi-strategy / portfolio' — the fund's nouns, not his claims"
-reviewed: "2026-09-03"
+ats: "pass (2026-10-13)"
+reviewed: "2026-10-13"
 sourced: 2026-09-03
 applied: ""
 revisit: ""
@@ -73,77 +73,110 @@ CRM grep for "verition" in `areas/network/contacts/` and `areas/network/alumni/`
 
 ## Packet
 
-**Form (Greenhouse via verition.com, read from the boards API 2026-09-03 — 17 fields, no essay):**
-First Name · Last Name · Preferred First Name (opt) · Email · Phone · **Resume/CV (required)** ·
-Website (opt) · LinkedIn (opt) · How did you hear about this opportunity? · Legally authorized to
-work in the US? · Require sponsorship now or in future? · Which listed cities can you work in? ·
-Cumulative GPA (4.0 scale) · Expected graduation year from your final university program · High
-school graduation date · Applied to this or another Verition internship this cycle? · In process
-with any other companies (names + stage)? · **AI-tools attestation** — "I agree that I will
-complete all interview assessments, technical questions, and written exercises without the aid of
-AI tools…"
+**Employer:** Verition Fund Management LLC · **Role:** 2027 Investment Internship (US) · **No close date stated**
+(Greenhouse requisition updated 2026-09-24; re-read live 2026-10-13) · **Time to submit: ~12 minutes** (18 short
+fields, one upload, no essay).
 
-**Answers (profile.yml, verified):** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 ·
-https://linkedin.com/in/kenneth-lionel73 · Website: leave blank (ASK_KENNETH) · Heard about it:
-LinkedIn · Authorized: **Yes** · Sponsorship: **No** · Cities: **New York, NY** (add Greenwich and
-Norwalk, CT only if you would actually commute there) · GPA: **3.9** · Expected graduation:
-**2029** · High-school graduation date: **YOURS — not in the repo** · Applied this cycle before:
-**No** · Other processes: answer truthfully (DRF, Point72 case comp are not "companies in process"
-in the sense they mean; Garda Rates/Credit are, once submitted) · Attestation: **read it and
-agree — it binds the interview stages, not the application text.**
+**Apply at:** https://www.verition.com/open-positions?gh_jid=5214825007
 
-**CV to attach:** `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` from
-`C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-09-03 (text layer 5,059
-chars; all four contact fields parse; section order intact). 40% coverage; misses are the fund's
-own vocabulary.
+**Eligibility, verbatim:** "Pursuing a Bachelor's degree, Master's degree, or PhD in finance, economics, applied
+mathematics, statistics, business, computer science, or a related field." No class year stated. The form asks for
+expected graduation year and high-school graduation date, so juniors will dominate the pool.
 
-### Resume bullets — the BUYSIDE-SELLSIDE PDF carries these; read order for a PM
+**Form (Greenhouse boards API, re-read 2026-10-13, 18 fields):** First Name · Last Name · Preferred First Name ·
+Email · Phone · **Resume/CV** · Website · LinkedIn · How did you hear about this opportunity? · Legally authorized
+to work in the US? · Require sponsorship now or in future? · Which listed cities can you work in? · Cumulative GPA
+(4.0 scale) · Expected graduation year · High school graduation date · Applied to this or another Verition
+internship this cycle? · In process with any other companies (names + stage)? · AI-tools attestation for
+interview assessments.
 
-- **Co-Vice President, Hall Street Fund** (student-managed investment fund) — oversee the pitch
-  process; produce healthcare-sector equity research; authored the thesis behind a **200-share
-  allocation to Merck & Co.**; develop sector views from filings, sell-side estimates and macro data
-  and defend them against committee challenge.
-- **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** lower
-  middle-market targets via CIMs, P&Ls and full financial statements for earnings durability and
-  customer concentration; advanced **100+** to pre-LOI.
-- **Point72 Equity Research Case Study** — three-statement model, DCF and comps on Li Auto in a
-  four-person team; Buy-rated pitch with an explicit risk/reward case.
-- **Founder, Auctus Systems & Ops** — AI implementation consultancy; built the outbound engine end
-  to end (**970+ verified targets, 210+ into active outreach**); shipped **8 working systems** on
-  Node, Python and Postgres.
-- **Staff Writer, Stillman Exchange** — weekly equity and macro research on rate decisions,
-  earnings and policy.
-- **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected May 2029.
+**Answers:** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 · linkedin.com/in/kenneth-lionel73 · Website: blank ·
+Heard about it: LinkedIn (the role file records it in your saved jobs, 2026-09-01) · Authorized / sponsorship:
+**yours to answer; these are legal attestations** · Cities: **New York, NY** (add Greenwich / Norwalk, CT only if
+you would commute) · GPA: **3.9** · Expected graduation: **2029** · High-school graduation date: **yours, not in the
+repo** · Applied this cycle: **No** · Other processes: list only what you have actually submitted and are live
+with; as of 10-13 the board records none · Attestation: read it, then agree. It binds the interview stages, not
+this form.
 
-### Cover letter — no field on the form; this is the spine for the recruiter call and the "how did you hear / why us" moment
+**CV to attach: `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`** from `C:\Users\lionelke\Downloads\resume-2026-08\`.
+**ATS: PASS 2026-10-13** (5,490 chars; all four contact fields parse). Keyword coverage is 37%. The misses include
+"hedge fund", "multi-strategy", "alpha" and "analytical", along with the fund's name. The page carries no
+hedge-fund job, so those terms stay off it.
 
-> I'd like to spend a summer on a Verition investment team, because a multi-manager platform is the one place where the data work and the investment work are the same job.
+### Resume bullets — all on the attached page, in the order a PM on a data-driven team reads them
+
+- **FOMC Reaction-Function Engine (independent research)** — ordered-logit model of the Fed's reaction function in
+  dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings:
+  **84.6%** directional accuracy against a **68.7%** always-hold baseline, on point-in-time ALFRED vintages.
+  Benchmarked against the fed funds futures strip and published the loss: the market prices moves 18.5 points
+  better at equal false-alarm cost.
+- **Trading Floor (independent research)** — two-sided limit order book simulator in TypeScript with Hawkes-process
+  arrivals, calibrated against **1.2 million messages** of real NASDAQ order-book data across three names; the tape
+  falsified 5 parameters and 1 missing mechanism, and the corrected model passes **59 of 60** stylized-fact checks
+  across six names.
+- **Point72 Equity Research Case Study (Oct 2025)** — three-statement model, DCF and comparable company analysis on
+  Li Auto in a four-person team; delivered a Buy-rated pitch with an explicit risk/reward case.
+- **Co-Vice President, Hall Street Fund** — healthcare-sector equity research pitched to the investment committee;
+  authored the thesis behind a **200-share allocation to Merck & Co.**; interview incoming analysts alongside the
+  Presidents.
+- **Founder, Auctus Systems & Ops** — AI implementation consultancy building software, automations and agent
+  systems; shipped **8 working systems** on Node and Postgres backends, including an M&A deal-origination platform
+  and a real-estate distress-scoring engine.
+
+### Cover letter — the form has no field for it; use it as the spine for the recruiter screen
+
+> Verition puts each intern on an investment team to find data-driven insights that improve decisions. I've spent
+> this year building exactly that kind of signal and then testing whether it survives, which is why the two
+> strategies I'd most want to sit with are Fixed Income & Macro and Quantitative Trading.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. Your posting pairs each intern with a Portfolio Manager to find data-driven insights and asks for familiarity with machine learning and AI applications, so here is where mine comes from: I run an AI implementation consultancy, and the outbound engine behind it is a multi-agent sourcing, verification and routing pipeline I architected on Node, Python and Postgres. The two pieces I'd want to talk about are a deterministic evidence gate that scores every lead before anything can act on it, and an intent layer that ranks the pipeline on observed signals rather than static attributes. I built those because model output is plausible whether or not it is correct, and the instinct to distrust a clean-looking result is most of what I have to offer a PM.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. For macro, I built an ordered-logit model of the
+> Fed's reaction function, fitted on 36 years of decisions and scored walk-forward across 233 meetings: 84.6%
+> directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures
+> strip. The market beat it, and I published that. For market structure, I built a limit order book simulator and
+> calibrated it against 1.2 million messages of real NASDAQ order-book data. The tape falsified five parameters and
+> exposed one missing mechanism; the corrected model passes 59 of 60 stylized-fact checks. That is also why the
+> intern trading simulation is the part of your program I'd look forward to most.
 >
-> On the investing side: I'm Co-Vice President of the Hall Street Fund, our student-managed fund, where I cover healthcare and wrote the thesis behind our 200-share Merck position. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financials and moved 100+ to pre-LOI. I built a three-statement model, DCF and comps on Li Auto for a Point72 case study.
+> My hedge-fund interest isn't new. I worked a four-person Point72 equity research case on Li Auto, and on the Hall
+> Street Fund I wrote the thesis behind our 200-share Merck position.
 >
-> The trading simulation with the intern class is the part I'd look forward to most — my views on the fund get graded in years, and I want one graded in weeks against people my own age. Your form asks for my expected graduation year. It is 2029. I'm applying as a sophomore because the posting doesn't say I can't, and I'd rather be evaluated on the work.
+> Your form asks for my graduation year: 2029. The posting sets no class year, so I'm applying on the work.
 
 ### Short answers — recruiter screen
 
-**Why a multi-manager hedge fund rather than a bank programme?**
-> Because the seat is next to a PM who owns a P&L, not next to a training class. At the Hall Street Fund the loop is pitch → committee → allocation, and I want the version where the person across the table is accountable for the outcome that quarter. A multi-manager platform also means I'd see one strategy deeply instead of six shallowly, and depth is where I've learned the most this year — covering one sector well enough that a surprise is informative instead of just alarming.
+**Why Verition, and why a multi-strategy fund?**
+> Because the program gives me two things at once: a seat on one investment team next to a PM, and a firm-wide view
+> of how four strategies share one platform. My Fed model is a macro question and my order-book work is a market-
+> structure question, and at most places those would be different internships. The trading simulation matters too.
+> My fund views get graded over years, and I want one graded in weeks against the rest of the intern class.
 
-**Where does your "familiarity with ML and AI" actually come from?**
-> Not from coursework. I ship LLM-driven systems for a consultancy I founded: a multi-agent sourcing and verification pipeline, a deterministic evidence gate in front of it, and a hybrid keyword-and-embedding retrieval layer. I'm not a trained ML researcher and I won't claim to be — what I have is production experience with what these models get wrong and how to build the checks that catch it.
+**Where does your familiarity with ML and AI actually come from?**
+> Two places. The research: the Fed model is scored walk-forward and out of sample, on point-in-time data so the
+> backtest never sees revised numbers, and the order-book simulator was calibrated against 1.2 million real NASDAQ
+> messages instead of its own assumptions. The applications: I founded an AI implementation consultancy and have
+> shipped eight working systems for it, including an M&A deal-origination platform and a real-estate
+> distress-scoring engine. I'm not a trained ML researcher and won't claim to be. What I bring is the habit of
+> testing a model against something it might lose to.
+
+**Walk me through the Fed model.**
+> The outcome at each scheduled meeting is ordered (cut, hold, hike), which is what an ordered logit is for. The
+> data discipline is the part that matters: every input is the vintage actually published before that meeting,
+> from ALFRED, filtered by publication date, so the backtest never sees revised data. It's scored walk-forward
+> across 233 meetings against an always-hold baseline of 68.7%, because the Fed usually holds and a model that
+> can't beat that is noise. It reached 84.6%. Then I compared it with fed funds futures, and the market was 18.5
+> points better at equal false-alarm cost, which says most of what my model knows is already in the price.
 
 **Tell us about a view you hold.** ⚠ **YOURS — use Merck.**
-> You wrote the thesis and the fund holds 200 shares. Structure: what the market is missing, what has to happen for you to be right, and what would make you wrong. Have a second name in a different sector ready; "what else do you like" is the standard follow-up.
+> You wrote the thesis and the fund holds 200 shares. Structure: what the market is missing, what has to happen
+> for you to be right, and what would make you wrong. Have a second name in a different sector ready.
 
 ### What's missing — you must supply
 
-1. **Your high-school graduation date** — required field, not in the repo.
-2. **The "other processes" answer** — truthful list of anything live once Garda is submitted.
-3. **The cities answer** — New York only, unless you would actually take Greenwich/Norwalk.
-4. **The Merck pitch**, verbal, for the screen.
-
-**Time to submit: ~12 minutes** (no essay; 17 short fields and one upload).
+1. **Work authorization and sponsorship answers.** Legal attestations; answer them yourself.
+2. **Your high-school graduation date.** Required field, not in the repo.
+3. **The "other processes" answer.** A truthful list of anything live at the moment you submit.
+4. **The cities answer.** New York only, unless you would actually take Greenwich or Norwalk.
+5. **The Merck pitch**, verbal, for the screen.
 
 ## Log
 
@@ -172,3 +205,5 @@ own vocabulary.
   > **The control must return 200 before the failure means anything** - the discipline that cleared Amex and
   > condemned Houlihan Lokey, applied one level up, to the board rather than the requisition.
 - 2026-09-29 — cv_route.py claims: packet cites Stillman Exchange, which the attached BUYSIDE-SELLSIDE page does not carry (Stillman came off S&T by Kenneth's instruction 2026-09-21, bin/resume/README.md; the fitter does not ship it on BUYSIDE-SELLSIDE either). packet -> `drafted-stale` (Stillman cited in bullets and/or short answers; rebuild needed, not a one-line cut). Undated and not in the live queue, so no deadline is lost.
+- 2026-10-13 - packet rebuilt against the current BUYSIDE-SELLSIDE page (Stillman bullet, sector-view/committee line, "Node, Python and Postgres", and the evidence-gate/intent-layer/retrieval claims that are not on the page all removed; FOMC engine and Trading Floor now lead). Greenhouse re-read: live, updated 2026-09-24, 18 fields. ATS pass. drafted-stale -> drafted.
+- 2026-10-13 - reviewer: no unsupported claims. Fixed: opener misstated the PM pairing and never named Verition; multi-strategy answer argued against the program; ML answer skipped the walk-forward/point-in-time evidence; added Point72 case (hedge-fund interest) and the strategy mapping (Fixed Income & Macro, Quantitative Trading); authorization answers handed back to Kenneth as legal attestations.

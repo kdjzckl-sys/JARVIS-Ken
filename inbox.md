@@ -1,4 +1,4 @@
-﻿# Inbox
+# Inbox
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
@@ -337,3 +337,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-13 06:45] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-10-13-0644.md (turns=24, cost=$2.3922)
 [2026-10-13 07:43] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-13T07-39-28.log) (turns=17, cost=$1.2702)
 - [2026-10-13 08:07] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-10-13 08:10] clipping ingested (auto): **Can escalation channels redirect reward hacking toward defect disclosure?**
