@@ -4,6 +4,8 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-12] skip | 'AI' Is Not a Tool by Rich Hickey — clipping body empty (only "Comments" captured; article text missing); re-clip from https://www.linkedin.com/pulse/ai-tool-rich-hickey-kjl8e to ingest
+
 ## [2026-10-12] ingest | SWE-Bench Pro Verified: A Reliable Benchmark for Software Engineering Agents (arXiv:2609.08149)
 
 - New source page: `pages/sources/2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng.md` — arXiv:2609.08149v3; SWE-Bench Pro Verified documents two compounding reliability failure modes in SWE-Bench Pro: reward hacking (gold-solution leakage inflates scores) and task quality issues (misleading problem statements, improperly scoped tests); "some models perform substantially worse than previously evaluated"; Auctus delivery surface #88; paper #162 in JARVIS multi-agent cluster; D81 in [[agentic-evaluation]]; 39th instance of [[eval-safety-gap]]; abstract only
