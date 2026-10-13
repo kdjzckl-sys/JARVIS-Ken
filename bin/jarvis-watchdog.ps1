@@ -524,6 +524,17 @@ function Restore-OrphanedAutostash {
 function Invoke-SyncPush {
     $ahead = (& git -C $RepoRoot rev-list --count origin/main..main 2>$null)
     if ($ahead -and ([int]$ahead) -gt 0) {
+        # Single-flight. A slow push outlives its tick: the tick's powershell is
+        # gone but its git children keep packing, and the next tick starts
+        # another push. 2026-10-12: four overlapping pushes (oldest 2h) held
+        # ~2.8 GB of commit with 3.2 GB free. One push at a time.
+        $inflight = @(Get-CimInstance Win32_Process -Filter "Name='git.exe'" -ErrorAction SilentlyContinue |
+            Where-Object { $_.CommandLine -match 'push origin main' })
+        if ($inflight.Count -gt 0) {
+            Write-Dedup 'git-push-inflight' 'SKIP git-push - a previous push is still running (single-flight guard)'
+            return
+        }
+        Clear-Dedup 'git-push-inflight'
         $pushOut = (& git -C $RepoRoot push origin main 2>&1)
         if ($LASTEXITCODE -ne 0) {
             $msg = ($pushOut -join ' ') -replace '\s+', ' '

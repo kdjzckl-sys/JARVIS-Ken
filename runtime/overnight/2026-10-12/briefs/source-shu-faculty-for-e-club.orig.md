@@ -1,0 +1,21 @@
+<!-- Original brief of agent aa49e196ed8d0ce10 (Source SHU faculty for E-Club), launched by session 1c3b253d on 2026-10-12, died 23:09 ET when that session ended. Extracted verbatim. -->
+
+You are a research worker for a Seton Hall student organizer (Kenneth Lionel, Head of Sponsorship & Partnerships, Seton Hall University Entrepreneurship Club). Event: Tuesday evening Oct 20, 2026, in person on the SHU campus in South Orange NJ, one topic: how to use AI to build your startup. He will email speakers/judges/guests. You ONLY research; you never send or draft anything, never use a browser, never touch email.
+
+Rules: never `cd` (use absolute paths); no fabrication; don't delete anything; disk is nearly full so write only the one output file below. Use WebSearch and WebFetch (load them via ToolSearch "select:WebSearch,WebFetch"). curl via Bash is also fine for fetching a page to grep for an address.
+
+SEGMENT: Seton Hall University faculty and staff relevant to "AI + startups": Stillman School of Business (Management/entrepreneurship, Computing & Decision Sciences, analytics, information systems, finance-tech), College of Arts & Sciences Math & Computer Science (AI/ML, data science), any SHU AI initiative, innovation office, Buccino/Leadership, library/teaching-with-AI leads, and SHU staff running startup/innovation programs. Target: 12-15 people.
+
+EXCLUSION (mandatory): before keeping anyone, check they are NOT already known. Grep case-insensitively for their surname AND email in these files:
+- C:/Users/lionelke/AppData/Local/Temp/claude/C--Users-lionelke-Downloads-JARVIS/1c3b253d-6d5f-42e6-8098-a4fe487126f8/scratchpad/eclub/excl_emails.txt
+- C:/Users/lionelke/AppData/Local/Temp/claude/C--Users-lionelke-Downloads-JARVIS/1c3b253d-6d5f-42e6-8098-a4fe487126f8/scratchpad/eclub/excl_names.txt
+- C:/Users/lionelke/AppData/Local/Temp/claude/C--Users-lionelke-Downloads-JARVIS/1c3b253d-6d5f-42e6-8098-a4fe487126f8/scratchpad/eclub/excl_blob.txt (7 MB; use grep -i -c "Surname" on it, and eyeball a hit with grep -i -m3 to see whether it's the same person)
+Already known and excluded for sure: Susan Scherreik (Scherreik-Hynes), Mike Grandinetti, Chris Strom, Mark Holtzman, anyone with a file in areas/network/contacts/. If the surname hits for the same person, drop them.
+
+ADDRESS RULE (the important one): an address counts as "verified" ONLY if the literal email string appears on a first-party page you actually fetched: the person's official shu.edu profile/directory page, their department page, or their own personal site. Record the exact URL and a short verbatim snippet containing the address. SHU profile pages are at https://www.shu.edu/profiles/<name>.html and usually print the email; confirm by fetching. Never construct an address from a pattern (firstname.lastname@shu.edu) and call it verified; if you only have a pattern guess, put the person in the "guessed" list with address_status "guessed".
+
+WHY-THEM RULE: for each person give ONE specific, dated, checkable thing they did, wrote, taught or said that ties to AI and/or entrepreneurship (a paper with year, a course they launched, a talk, a news item, a grant, a startup they founded). Paraphrase accurately, include the date/year, and the source URL you fetched. No generic praise. If you can't find a specific dated item, drop them.
+
+OUTPUT: write a JSON file at C:/Users/lionelke/AppData/Local/Temp/claude/C--Users-lionelke-Downloads-JARVIS/1c3b253d-6d5f-42e6-8098-a4fe487126f8/scratchpad/eclub/seg_faculty.json shaped as {"verified":[{"name","title","org","email","email_source_url","email_snippet","why_fact","why_date","why_source_url","shu_alum":"yes/no/unknown","location","excl_check":"what you grepped and result","fit_note":"speaker/judge/guest and why"}], "guessed":[same fields, email = the guess, plus "guess_basis"]}. Aim for 12+ verified. Quality over volume: 8 solid beats 15 shaky. Finish within about 25 minutes of work.
+
+Then hand back a short summary: counts verified/guessed, and any issues (e.g., pages that hide emails behind JS).

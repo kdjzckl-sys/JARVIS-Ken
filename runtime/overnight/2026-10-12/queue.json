@@ -1,0 +1,21 @@
+{
+  "max_running": 5,
+  "max_launch_per_tick": 2,
+  "min_commit_free_mb": 1500,
+  "min_disk_free_mb": 1500,
+  "stall_minutes": 25,
+  "window_end": "2026-10-13T12:00:00",
+  "workers": [
+    {"slug": "strl-model",    "priority": 1,  "agent": "gordon", "model": "",       "effort": "high", "after": "",           "status": "queued", "attempts": 0, "max_attempts": 5, "session_id": "", "pid": 0, "pid_start": "", "started_at": "", "not_before": "", "log": "", "note": ""},
+    {"slug": "eclub",         "priority": 2,  "agent": "",       "model": "",       "effort": "high", "after": "",           "status": "queued", "attempts": 0, "max_attempts": 5, "session_id": "", "pid": 0, "pid_start": "", "started_at": "", "not_before": "", "log": "", "note": ""},
+    {"slug": "network",       "priority": 3,  "agent": "extro",  "model": "",       "effort": "high", "after": "",           "status": "queued", "attempts": 0, "max_attempts": 5, "session_id": "", "pid": 0, "pid_start": "", "started_at": "", "not_before": "", "log": "", "note": ""},
+    {"slug": "desks-pdf",     "priority": 4,  "agent": "kenny",  "model": "",       "effort": "high", "after": "",           "status": "queued", "attempts": 0, "max_attempts": 5, "session_id": "", "pid": 0, "pid_start": "", "started_at": "", "not_before": "", "log": "", "note": ""},
+    {"slug": "auctus-page",   "priority": 5,  "agent": "stark",  "model": "",       "effort": "high", "after": "",           "status": "queued", "attempts": 0, "max_attempts": 5, "session_id": "", "pid": 0, "pid_start": "", "started_at": "", "not_before": "", "log": "", "note": ""},
+    {"slug": "strl-deck",     "priority": 6,  "agent": "",       "model": "",       "effort": "high", "after": "strl-model", "status": "queued", "attempts": 0, "max_attempts": 5, "session_id": "", "pid": 0, "pid_start": "", "started_at": "", "not_before": "", "log": "", "note": ""},
+    {"slug": "trading-floor", "priority": 7,  "agent": "stark",  "model": "",       "effort": "high", "after": "",           "status": "queued", "attempts": 0, "max_attempts": 5, "session_id": "", "pid": 0, "pid_start": "", "started_at": "", "not_before": "", "log": "", "note": ""},
+    {"slug": "altego-yellow", "priority": 8,  "agent": "prism",  "model": "",       "effort": "high", "after": "",           "status": "queued", "attempts": 0, "max_attempts": 5, "session_id": "", "pid": 0, "pid_start": "", "started_at": "", "not_before": "", "log": "", "note": ""},
+    {"slug": "reels-scripts", "priority": 9,  "agent": "",       "model": "sonnet", "effort": "high", "after": "",           "status": "queued", "attempts": 0, "max_attempts": 5, "session_id": "", "pid": 0, "pid_start": "", "started_at": "", "not_before": "", "log": "", "note": ""},
+    {"slug": "creator-brain", "priority": 10, "agent": "",       "model": "sonnet", "effort": "high", "after": "",           "status": "queued", "attempts": 0, "max_attempts": 5, "session_id": "", "pid": 0, "pid_start": "", "started_at": "", "not_before": "", "log": "", "note": ""},
+    {"slug": "uber-nba",      "priority": 11, "agent": "kenny",  "model": "",       "effort": "high", "after": "",           "status": "queued", "attempts": 0, "max_attempts": 5, "session_id": "", "pid": 0, "pid_start": "", "started_at": "", "not_before": "", "log": "", "note": ""}
+  ]
+}
