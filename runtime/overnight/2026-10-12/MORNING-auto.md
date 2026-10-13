@@ -1,6 +1,6 @@
 # Overnight workers: notes for Kenneth (auto-collated every dispatcher tick)
 
-Updated 2026-10-13 12:33. Read MORNING.md first; this file is the raw per-worker detail.
+Updated 2026-10-13 12:39. Read MORNING.md first; this file is the raw per-worker detail.
 
 ## strl-model (done)
 STATUS: DONE
@@ -46,6 +46,7 @@ STATUS: BLOCKED - auto-mode classifier denied the send-JSON build 3x (07:34: "Au
 - Held 6 on judgment (Fisher/Soupios = senior staff outside your authorization; Dwivedi = org inbox; Dahan, Minimair, Subramanian = weak). Listed in the sheet.
 - Ruchin Kansal: excluded, and there's a contacts file for him (ruchin-kansal.md, status warm, in person).
 - Follow-ups: I picked Hart, Quraish, Johnson; each needs one [bracket] filled. Couldn't confirm that the 10-07/10-09 thank-yous went out or that Adeel's call happened.
+
 
 ## network (done)
 STATUS: DONE
