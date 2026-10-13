@@ -27,5 +27,5 @@ Rules sent to both sessions at 17:50: run nothing heavy unless C: has 2 GB free 
 
 ## Needs Kenneth (cannot be done autonomously)
 
-- Fix the disk for good: set pagefile.sys (22.3 GB, system-managed, peak use 4.7 GB) to a fixed 8 GB. That frees about 14 GB. It needs admin rights and a reboot.
+- Fix the disk for good. CORRECTED 19:50: do NOT fix pagefile.sys at 8 GB. About 33 GB is committed on 16 GB RAM (see STATUS.md "Box"), and an 8 GB cap limits commit to about 24 GB, so apps would crash. The pagefile regrows because too many apps are open: 49 msedgewebview2 (3.2 GB), Highlight 1.8, Comet 1.6, Cluely 0.7. Close those, or uninstall the unused apps on the 10-12 space map.
 - Overnight items blocked on classifier denials: the eclub sends (external send) and the altego-yellow deploy. These need his explicit go-ahead; don't route around them.
