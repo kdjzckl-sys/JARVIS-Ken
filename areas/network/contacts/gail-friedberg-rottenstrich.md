@@ -136,3 +136,11 @@ campaign signature.
   `les-00001`** — it lists dozens of names (including two already in this CRM:
   `anthony-russo.md`, `aiysha-johnson.md`) but links **no individual bio pages**,
   so channel is unrecoverable for anyone new on that roster. Not re-opened.
+
+## 2026-10-13: fixed in place to kenneth-t1. THIS IS THE LIVE SEND (supersedes the 09-15 note above)
+
+Connect queue `affinity_open`. Founder fact re-verified first-party on zago.com today ("Co-Founder and CEO"; "spent over three decades transforming"). Give first (`auctus_build`), founder hook, one question only she can answer. No claim about ZAGO's systems. LinkedIn connection note, send 2026-11-10 unchanged; the 12-01 follow-up above still stands.
+
+> Hey Gail, I built Auctus, a small NJ firm putting AI into back-office operations. You co-founded ZAGO and spent 30+ years taking it global. Which back-office job did you stop doing by hand first, and which is still manual? I can send what I find asking founders like you.
+
+- 2026-10-13: Draft fixed in place by extro (connect queue). Nothing sent.

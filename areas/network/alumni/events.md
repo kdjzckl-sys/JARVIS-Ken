@@ -17,6 +17,26 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-10-13 — THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: `grep -c 'status:[ ]se[n]t'` = 0.** The Forum's last send date is **tomorrow, Wed 10-14**. No Forum ask was added; the 10-11 cap
+holds. Both of today's new names went to the Zoom evenings, the only open lane that's cheap enough for a cold alum.
+
+### What changed on the roster this run
+
+```
+### Zoom evenings — 2026-11-18 (Wed) / 2026-11-19 (Thu), 6pm ET   [UPDATED 2026-10-13]
+format: 30-min Zoom, two Hall Street Fund analysts per alum
+need: no fixed number; 4 seats across the two evenings before a third is needed
+confirmed: none
+invited (drafts, unsent): Weidner (CH, Tue 10-20) · NEW Caron (CI, LinkedIn 297/300, Thu 10-22; CI2 Thu 11-05)
+                          · NEW Kruk (CJ, LinkedIn 297/300, Fri 10-23; CJ2 Fri 11-06) · plus the fallback line in all seven Forum asks
+at risk: (1) the send verb; (2) more than 4 yeses -> open Mon 2026-11-23 6pm ET before double-booking
+```
+
+Calendar check, run with a script: Oct 22 Thu, Oct 23 Fri, Nov 5 Thu, Nov 6 Fri, Nov 18 Wed, Nov 19 Thu, Nov 23 Mon.
+---
+
 ## 2026-10-12 — THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb: `grep -c 'status:[ ]se[n]t'` = 0, fifteenth week.** Today, Mon 10-12, is the day BZ + CA + CB + CC were queued for. The Forum's last send date is

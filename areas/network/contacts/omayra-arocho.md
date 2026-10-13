@@ -66,3 +66,5 @@ file). Offices (Arocho, Oliveira, Calechman) get one follow-up email, dated in t
 ## Notes
 
 - Private to Kenneth. Do not surface in shared briefs.
+
+- 2026-10-13: Connect queue `office_hours` reviewed by extro. No second draft: forge's O1 copy is the only one, still unsent past its 10-09 date. No office hours are published, so the move can't be filled honestly. Nothing sent.

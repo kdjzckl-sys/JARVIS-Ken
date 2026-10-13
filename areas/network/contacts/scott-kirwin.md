@@ -57,3 +57,13 @@ Follow-up: none. If silent, leave it. One repair, not a campaign.
 ## Notes
 - He gave `Scottkirwin8@gmail.com` in-thread for a calendar invite. It is **not** a channel for this repair and goes into no tool or list.
 - **Never** route him into any Primerica / referral list again (`memory/project_primerica_warm_lane.md`).
+
+## 2026-10-13: second message (connect queue `exchange_feature`), GATED
+
+Goes only after he answers the repair above warmly, and only once the Stillman Exchange editor OKs the piece. No earlier than 7 days after his reply. It doesn't claim Kenneth writes for the Exchange.
+
+> Thanks for the reply, Scott. Separate idea: I'd like to pitch the Stillman Exchange a short piece on how you've run the PE Club this year and what you'd tell a first-year joining it. If the editor takes it, would you sit for a 15-minute interview? I can send all 10 questions ahead of time.
+>
+> Ken
+
+- 2026-10-13: Repair reviewed (unchanged, still dated today); feature ask drafted and gated by extro. Nothing sent.

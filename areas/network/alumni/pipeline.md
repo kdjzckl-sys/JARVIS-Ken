@@ -227,6 +227,8 @@ the first Forum ask.
 
 | Name | Firm | Seat | SHU tie | Status | Last touch | Next touch | Source |
 |---|---|---|---|---|---|---|---|
+| **Kevin R. Caron, CFA**: net-new verified 2026-10-13 | **Washington Crossing Advisors, LLC**, 305 Madison Ave, Morristown, NJ. IAPD **CRD 2263747**: registered with WCA since 4/18/2017 and with Stifel, Nicolaus since 8/21/2007, both current (read live 2026-10-13) | **Co-Chief Investment Officer, Senior Portfolio Manager** (live firm page). Bio: *"over 30 years of experience as an analyst, strategist, and portfolio manager"*; *"began his career at Gruntal & Company in 1992"*. Registration history: Gruntal 1993-2002, Ryan Beck 2002-07, Stifel 2007-present. **Seat honesty: tier 1-2 (buy-side PM / co-CIO), NJ, about 25 minutes from campus** | **B.S. Economics, Seton Hall University**, printed on the live firm page: *"Kevin holds a B.S. in Economics from Seton Hall University and is a CFA charterholder."* **Class 1991**: printed as *"Seton Hall University; Bachelor of Science, 09/1987 – 06/1991"* in the firm's 2019 ADV brochure supplement (Stifel-hosted PDF). The research worker extracted that line this run; JARVIS could not re-render the PDF (no PDF library on the box), so treat the exact year as read by the worker. It is consistent with the live bio's 1992 career start. **NO DRAFT ASSERTS A YEAR** | `status: drafted` (CI) | none | **CI Thu 2026-10-22** → CI2 Thu 2026-11-05 → no reply by Thu 11-19 = quiet, re-ask spring 2027 | https://washingtoncrossingadvisors.com/wca-2.html/ · IAPD: https://adviserinfo.sec.gov/individual/summary/2263747 · 2019 supplement: https://www.stifel.com/docs/pdf/disclosures/advisory/washington-crossing-advisors.pdf |
+| **Lou Kruk**: net-new verified 2026-10-13 | **Inland Institutional, LLC**, the institutional asset-management platform of The Inland Real Estate Group (Oak Brook, IL) | **Chief Executive Officer and President**, per the release dated **Dec 1, 2025**. Before that: **Senior Vice President / Managing Director, MetLife Investment Management**, where he *"rose through the ranks over the last two decades"*. **Seat honesty: tier 3-4 (institutional real-estate asset management, CEO seat). Remote only (Illinois), and the furthest of today's adds from the fund's equity book** | **B.S. and MBA in Finance, Seton Hall University**, printed: *"Mr. Kruk holds a Bachelor of Science and MBA in Finance from Seton Hall University."* **Class c. 2002 or earlier, DERIVED, NOT PRINTED**: the release cites a *"23-year career in institutional commercial real estate investments"* as of Dec 2025, which puts his start around 2002, and the B.S. came before that. MBA year unknown. **NO DRAFT ASSERTS A YEAR** | `status: drafted` (CJ) | none | **CJ Fri 2026-10-23** → CJ2 Fri 2026-11-06 → no reply by Fri 11-20 = quiet, re-ask spring 2027 | https://inlandgroup.com/node/2916 · Business Wire: https://www.businesswire.com/news/home/20251130010385/en |
 | **Michael Rucker**: **PROMOTED from `unverified.md`** 2026-10-06 | **Apollo Global Management** (New York) | **Managing Director, Finance, responsible for the Hybrid Value and S3 funds.** Also **CFO & Treasurer, Apollo S3 Private Markets Fund** (registered fund, CIK 0001978024). Joined Apollo in 2011 from Citi Hedge Fund Services. **Seat honesty: tier 4-5 (fund finance at a PE/secondaries platform), not an investing seat** | **BS Business Administration (Finance & Management), magna cum laude, Seton Hall** (printed on the Apollo bio, re-read live 2026-10-06). **Class c. 2005, DERIVED, NOT PRINTED:** the fund's 486BPOS (filed 2026-07-28) officers table prints **"Michael Rucker, Chief Financial Officer and Treasurer (1983)"**, i.e. year of birth 1983, so a bachelor's at about 22 lands around 2005. That's the door the 10-05 run handed forward (SEC fetch with a declared User-Agent), and it opened. **NO DRAFT ASSERTS A YEAR** | `status: drafted` (CE) | none | **CE Fri 2026-10-16** → CE2 Fri 2026-11-06 | https://www.apollo.com/aboutus/leadership-and-people/michael-rucker · YOB: https://www.sec.gov/Archives/edgar/data/1978024/000119312526321058/d87189d486bpos.htm |
 | **Nick (Nicholas Paul) Albuquerque, CFP**: net-new verified 2026-10-06 | **Wealth Enhancement Group**, Warren, NJ (Warren Team). IAPD **CRD 7487987**, Wealth Enhancement Advisory Services, LLC, registered **2/14/2025** to present | **Associate Financial Advisor.** Bio: *"began his career in the financial services industry in 2022 as an intern with Wealth Enhancement, transitioning to a full-time position as a financial planning assistant after graduation from college"*. Covers client onboarding through **operations and trading**. **Seat honesty: tier 3 (wealth), junior. He's on the list because he's a near-peer 25 minutes from campus who turned an internship into a seat, and that's exactly the question the fund's freshmen ask** | **BS Finance & Financial Planning, Seton Hall** (printed in the bio's Education field). **Class c. 2023-24, DERIVED, NOT PRINTED.** Two anchors bracket it: the 2022 internship came before graduation (bio), and his IAPD registration starts Feb 2025, after the full-time hire. **NO DRAFT ASSERTS A YEAR** | `status: drafted` (CD) | none | **CD Wed 2026-10-14** → CD2 Wed 2026-10-21 | https://www.wealthenhancement.com/advisor/nick-albuquerque (email is firm-published on the page) · IAPD: https://adviserinfo.sec.gov/individual/summary/7487987 |
 | **Christopher M. Trainor, CFP**: net-new verified 2026-10-06 | **Wealth Enhancement Group**, Metro Park / Iselin, NJ (Trainor Team; joined 2022 through the Burke Financial Strategies merger). FINRA **CRD 2715563**, Wealth Enhancement Advisory Services / Brokerage Services, Iselin, from 2023 | **Vice President, Financial Advisor.** Earlier: Director of Financial Planning at a life insurer, and AVP Retirement Plans at a global wealth firm. FINRA history: UBS Financial Services 1999-2005, New England Securities 2005-08, NYLIFE / Eagle Strategies 2008-11, Raymond James 2014-22. **Seat honesty: tier 3 (wealth / retirement plans), the weakest fit of the three. No draft this run** | **BA Social and Behavioral Sciences, Seton Hall** (printed). **Class c. late 1990s, DERIVED, NOT PRINTED.** His first FINRA registration (**UBS, 11/5/1999**) and the bio's *"for over 25 years"* agree on a ~1999 career start. That dates his career, and the BA comes before it. **Treat it as "1999 or earlier". NO DRAFT ASSERTS A YEAR** | `status: drafted` (CG, 2026-10-11) | none | **CG Wed 2026-10-14** (Forum) → CG2 Wed 2026-10-21. Was: hold, spring 2027 Zoom lane | https://www.wealthenhancement.com/advisor/christopher-trainor · FINRA: https://brokercheck.finra.org/individual/summary/2715563 |
@@ -6450,3 +6452,54 @@ student has ever asked him.
 > Aidan - one follow-up, then I'll stop. 30 minutes, Zoom, two analysts, any evening that works. If it's a no, one line is enough.
 
 **NOTHING IN THIS BLOCK HAS BEEN SENT. Kenneth sends every one of them.**
+
+## Drafts written 2026-10-13: CI, CI2, CJ, CJ2. NOTHING HAS BEEN SENT. Kenneth sends every one.
+
+**Why this lane.** The Forum send window closes Wed 10-14, and the 10-11 cap still holds: no eighth Forum ask. The judge lane is also still closed
+until a `sent` status exists in this file. Both of today's adds are cold, so both go to the cheapest open slot: the **Wed 11-18 / Thu 11-19, 6pm ET
+Zoom evenings**, 30 minutes with two Hall Street Fund analysts. Neither draft asks for a campus visit, a panel or a trek. If Caron offers to come in person,
+that's an upgrade he chooses, not part of the ask.
+
+**Send discipline.** Kenneth finds each profile himself and sends by hand. Nothing here is automated.
+
+### Draft CI: Kevin R. Caron, CFA, Washington Crossing Advisors (Morristown, NJ). 30-min Zoom with two analysts.
+
+- **Channel:** LinkedIn connection note, **297/300**. No email is published, so none is guessed.
+- **Send:** **Thu 2026-10-22.** No reply by Thu 11-05 → CI2. No reply by Thu 11-19 → `quiet`, next touch spring 2027.
+- **Why him:** analyst, then strategist, then co-CIO of a buy-side equity shop 25 minutes from South Orange. Fund analysts ask about that exact path more
+  than any other.
+- **Fallback (cheaper):** a 15-minute call. **The out:** "a no is fine."
+
+```
+Mr. Caron, I'm an analyst at Seton Hall's Hall Street Fund ($155k student-managed fund). You went from analyst and strategist to co-CIO; that's the path our analysts ask about most. 30-min Zoom with two of them, Wed 11/18 or Thu 11/19, 6pm ET? A 15-min call works too; a no is fine. Kenneth Lionel
+```
+
+**CI2** (follow-up, Thu 2026-11-05, 208/300):
+
+```
+Mr. Caron, one follow-up on a 30-min Zoom with two Hall Street Fund analysts, Wed 11/18 or Thu 11/19, 6pm ET. If November is full, a 15-min call in the spring works, or a no. Thanks either way. Kenneth Lionel
+```
+
+### Draft CJ: Lou Kruk, Inland Institutional (Oak Brook, IL). 30-min Zoom with two analysts.
+
+- **Channel:** LinkedIn connection note, **297/300**. No email is published, so none is guessed.
+- **Send:** **Fri 2026-10-23.** No reply by Fri 11-06 → CJ2. No reply by Fri 11-20 → `quiet`, next touch spring 2027.
+- **Why him:** two decades at MetLife Investment Management, then CEO of an institutional real-estate platform in Dec 2025. That's the allocator seat,
+  which a long-only equity fund never sees from the inside. It's an honest stretch from the fund's book, so the ask stays at 30 minutes.
+- **Time zone:** 6pm ET is 5pm CT for him. CJ names ET only to stay under 300; CJ2 gives both.
+- **Fallback (cheaper):** a 15-minute call. **The out:** "a no is fine."
+
+```
+Mr. Kruk, I'm an analyst at Seton Hall's Hall Street Fund ($155k student-managed). Two decades at MetLife Investment Management, now CEO of Inland Institutional: a seat our analysts never see. 30-min Zoom with two of them, Wed 11/18 or Thu 11/19, 6pm ET? 15 min works; a no is fine. Kenneth Lionel
+```
+
+**CJ2** (follow-up, Fri 2026-11-06, 216/300):
+
+```
+Mr. Kruk, one follow-up on a 30-min Zoom with two Hall Street Fund analysts, Wed 11/18 or Thu 11/19, 6pm ET (5pm CT). If the fall is full, a 15-min call in the spring works, or a no. Thanks either way. Kenneth Lionel
+```
+
+### Capacity check (Zoom evenings)
+
+The two evenings hold 4 seats. Invited but unsent: CH (Weidner), CI (Caron), CJ (Kruk), plus the fallback line in all seven Forum asks. If more than 4
+say yes, open **Mon 2026-11-23, 6pm ET** before double-booking anyone. With zero sends, that overflow is still hypothetical.

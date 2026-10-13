@@ -2439,3 +2439,28 @@ They're logged here so no future run spends a fetch re-deriving them.
 
 **Re-confirmed, not new:** Viral Naik (General Atlantic) is still blocked on MBA year. A check of Oak Hill Advisors (his 2005-19 employer, 144 bios) found no
 other Seton Hall name, and no year anchor for him.
+
+## 2026-10-13: pirate daily pass. Eight to unverified, three ruled out, three surfaces closed
+
+| Name | What we have | Missing | Source |
+|---|---|---|---|
+| **Carole Mortensen** | Hired Sept 2020 as **Managing Director, Head of Credit, Toorak Capital Partners** (Summit, NJ). Before that: M1 Strategic Advisors (Managing Principal), Waterfall Asset Management (rose to COO), started as an RMBS analyst at Moody's. *"Mortensen holds a Bachelor of Arts in Political Science from Seton Hall University."* **Best credit seat in this batch, and NJ** | **Current seat:** no 2024+ source shows her still at Toorak (the 2023 and 2025 Toorak releases don't name her). **Class year:** not printed; the "20-year career" in a 2020 release suggests about 2000, but that's arithmetic, not a print. Business Wire returned 403 to fetch, so the quote came through search extraction | https://www.businesswire.com/news/home/20200925005070/en/Toorak-Capital-Partners-Hires-Two-Managing-Directors-Carole-Mortensen-and-Ketan-Parekh |
+| **Roger Papeo** | Fund CCO, Buttonwood First Access Fund (N-2/A, 2026-07-31); Senior Principal Consultant at ACA Group; earlier PGIM Investments compliance. *"Mr. Papeo received his Bachelor of Science (BS) in Finance from Seton Hall University."* | Class year. Also the seat: outsourced compliance, tier 5 at best | https://www.sec.gov/Archives/edgar/data/2104046/000121390026084080/ea0299990-01_n2a.htm |
+| **"Bill"** (surname not captured) | Americas Regional Compliance Lead, MAM Wealth Solutions (Macquarie), per a Form 10-12G of 2026-07-31; previously CCO at EACM Advisors, and worked at Lebenthal and Oppenheimer. *"Bill earned a Bachelor's Degree in Political Science from Seton Hall University"* (plus a JD from George Mason) | Surname, class year, markets seat (compliance) | https://www.sec.gov/Archives/edgar/data/2050809/000110465926089138/tm2621272d1_1012g.htm |
+| **Michelle McLaughlin** | Chubb, EVP and Chief Underwriting Officer, North America Middle Market & Small Business (release of 2020-05-19). *"MBA in Finance and Bachelor of Science degree in Accounting from Seton Hall University."* | Class years, a 2024+ source, and a markets seat (underwriting, not the investment office) | https://news.chubb.com/2020-05-19-Chubb-Appoints-Michelle-McLaughlin-Chief-Underwriting-Officer-of-its-North-America-Middle-Market-and-Small-Business-Insurance-Divisions |
+| **Debra Probst** | Macquarie Asset Management, Global Head of Wealth Channel Marketing (release of Nov 2025). *"Debra earned a BA degree from Seton Hall University."* | Class year; marketing seat, low fit | https://www.businesswire.com/news/home/20251110270593/en/Macquarie-Asset-Management-Expands-Wealth-Team-with-Strategic-New-Hires |
+| **David Bell** | Cosette Pharmaceuticals, Chief Commercial Officer, Brands (May 2026). MBA and BS Finance, Stillman | Class year; pharma commercial seat, off-target. Logged so no run re-fetches it | https://www.businesswire.com/news/home/20260519485713/en/Cosette-Pharmaceuticals-Appoints-David-Bell-as-Chief-Commercial-Officer-Brands |
+| **Garry De Boer '05** | Alumni Board; Senior Audit Professional at CohnReznick (alternatives). BSBA Sports Management & Marketing, 2005 | Markets seat (audit) | https://advancement.shu.edu/about/alumni-board |
+| **Christopher LoSapio '07** | Alumni Board; Partner & COO at a real-estate firm ("oversees the firm's portfolio management, capital markets"). SHU MBA Finance | Firm name not captured; real-estate operator, adjacent only | https://advancement.shu.edu/about/alumni-board |
+
+**Pointers only (no first names, nothing verified):** Lehigh Center for Financial Services speaker-bio PDFs name **Melvin**, **Todd** and **Rutledge**
+as Seton Hall MBAs (Todd and Rutledge with Lehigh BS degrees). The bios weren't fully read. A "Jeff Rutledge, Principal, Portfolio Manager, Bessemer
+Trust" shows up in an 18th CFS brochure with no education printed. **Bessemer's `/people/` was already swept**, so check that sweep before refetching.
+
+**Ruled out, do not re-source:** Donald Miller (Madison Investments) has Creighton and Bradley degrees, not Seton Hall. Scott Rothbort (LakeView) was Seton Hall faculty;
+his degrees are Wharton and NYU Stern. **Alan Kirshenbaum**'s Seton Hall tie is a parent-council seat; his degrees are Rutgers and NYU, so he isn't an alum.
+
+**Surfaces closed this run:**
+- **EDGAR full-text, non-485BPOS forms (2023+).** Hits for "Seton Hall": N-2 25, 10-K 156, 497 25, N-CSR 75, 424B4 11, S-1 111, 8-K 63; "Stillman School of Business" and "portfolio manager" variants were also run. About 45 documents were grepped. **Every markets-seat alum found was already in this CRM** (Gatto, D'Alessandro, Salzillo, Nicholson, Cummings, Lithgow, Gonnella x2, Gerges, Lencki). EDGAR is saturated for this name.
+- **Market structure, NJ insurers, muni/public finance and NJ bank treasury**, via search only. Nothing found, but it's a WEAK zero: the search engine ignores `site:`. The next attempt has to fetch each firm's leadership URL directly.
+- **Newswires.** Business Wire and GlobeNewswire return 403 to fetch and curl. Taets (Academy Securities), Lindsey (Eagle Point Credit) and Parra/Carraturo (Peapack) surfaced as hits with no Seton Hall evidence, and none of them was checked.

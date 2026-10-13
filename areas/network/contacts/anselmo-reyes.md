@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-15
 first_touch: ""
-planned_first_touch: 2027-03-03
+planned_first_touch: 2026-10-23
 last_touch: ""
-next_touch: 2027-03-03
+next_touch: 2026-10-23
 priority: high
 pirate_overlap: false
 email: areyes@amerivetsecurities.com
@@ -29,7 +29,7 @@ email_source: "https://amerivetsecurities.com/team-members/anselmo-reyes/"
 email_verified: 2026-09-17
 source_urls:
   - https://amerivetsecurities.com/team-members/anselmo-reyes/
-headline: "Free diving next to a Treasury algo desk"
+headline_retired: "Free diving next to a Treasury algo desk"  # 2026-10-13 extro: retired so st_line cannot sweep the superseded 09-22 text into the auto-send outbox
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
 ---
@@ -107,3 +107,20 @@ by design), and the three *Senior Vice President, Fixed Income Sales* seats
 (Timothy Wilson, Valerie Ballina, Peter Simpson). Faranello is the most senior
 **reachable** rates person found anywhere this pass and is worth a future entry
 once the lane's MD share has come down.
+
+## 2026-10-13: fomc draft. THIS IS THE LIVE SEND (supersedes the 09-22 free-diving draft above)
+
+Connect queue `fomc`. Hobby hooks are 0/27 in the S&T personal-hook ledger, and this file's own rule says to lead with the seat. The give is the FOMC engine's call (`cli.py predict`, 2026-10-13: P(hike25) 76.2% for 10-28, top tightening input mkt_3m, trained on 293 meetings). **Re-run `/fed` the morning it goes out and replace the number if it moved.** Email to areyes@amerivetsecurities.com, subject "A Fed model's call for the 28th", send Fri 2026-10-23 (perishable: the meeting is 10-28). **Delete the 09-28 Gmail draft first**, because it carries the old text. Follow-up: if there's no reply by 10-29, one line with the actual decision vs the model's call, then stop.
+
+> Hey Anselmo,
+>
+> I built a Fed reaction-function model this fall, trained on 293 FOMC meetings. For the 28th it puts 76% on a 25bp hike, driven most by where 3-month rates already trade.
+>
+> You trade Treasuries at AmeriVet as a 2024 UCF grad. Where does your desk disagree?
+>
+> I'm a Seton Hall sophomore in Mathematical Finance. Could I call for 10 minutes next week, Tuesday through Thursday?
+>
+> Best regards,
+> Kenneth Lionel
+
+- 2026-10-13: Draft replaced by extro (connect queue fomc move); next_touch 2027-03-03 -> 2026-10-23. Nothing sent.

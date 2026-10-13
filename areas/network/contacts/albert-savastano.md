@@ -338,3 +338,5 @@ The 10-04 voice rewrite was due 10-05 and wasn't sent. One correction: it said "
 - If it slips past Tue 10-13, change the last line to "Could I call Tuesday the 20th at 4?" and nothing else.
 - No reply by 2026-11-02 means stop. The Pena and Posner intro asks stay frozen until he replies.
 - After sending: `py -3 bin/network/mark_sent.py albert-savastano`.
+
+- 2026-10-13: Connect queue routed `li:sandeep-sadineni` (Lazard AM, Director FX Advisory) as an intro ask through Al. Drafted as the ALTERNATE to the Peña ask, never stacked on it; both still wait on the unsent report-back above. Live text `connect/drafts/2026-10-13.md`. Nothing sent (extro).
