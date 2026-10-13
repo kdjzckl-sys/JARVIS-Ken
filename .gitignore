@@ -227,3 +227,9 @@ areas/network/outbox/st-emails.receipt.jsonl
 # contacts.json (149.6 MB) went in mid-download via the Stop hook's `git add -A` and
 # GitHub rejected every push from 2026-09-22 to 2026-10-09 (ANVIL backup repair).
 JARVIS/wiki/raw/agents/bmw/_pm/*.json
+
+# Remotion's downloaded headless Chrome (chrome-headless-shell.exe is 194 MB) and its webpack
+# build cache: regenerable. The Stop hook's `git add -A` swept 3,948 of these files into
+# dac730eb (2026-10-13 05:51), over GitHub's 100 MB limit. Stripped from unpushed history same day.
+/.remotion/
+/.cache/

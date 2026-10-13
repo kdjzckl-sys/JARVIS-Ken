@@ -7,6 +7,9 @@ term: "Virtual, two live sessions: November 2nd and November 5th (2026), 5:30pm 
 class_years: "'This program is open to second-year undergraduate students graduating between December 2028 and June 2029' (US req opp 22166, read 2026-10-09)"
 eligible: yes
 location: Virtual (Americas / United States of America)
+work_mode: remote
+pay: unverified
+pay_note: "stated: none in the retrieved posting text. Virtual sessions"
 opens: ""
 closes: 2026-10-30
 date_confidence: estimated
@@ -265,3 +268,4 @@ None usable. `areas/network/contacts/cheryl-glory.md` (Morgan Stanley & Co. LLC,
 - 2026-10-09 — Hunter daily (revisit was due 10-10): scanned Morgan Stanley's tal.net job board pages 1-3 by plain HTTP. Page 2 lists opp 22166 'Morgan Stanley 2026 Early Insights Program' (US, sophomores graduating Dec 2028 - Jun 2029, virtual 11-02 + 11-05, 5:30pm ET). PROMOTED watch -> open, score 74 -> 87. Registration deadline NOT stated first-party; closes 10-30 recorded as estimated. Opp 20971 is the UK edition (Feb 2026, 'no longer active'). No packet this pass: les-00015 hold (Blackstone closes tonight unsubmitted), and the form's fields are unread. CRM: cheryl-glory.md is a cold, sourced registered representative at Morgan Stanley & Co. (blocked_by pirate-speaker-ask), not a referral path; none is needed for a registration. Also on the board, page 1: 'Parametric 2027 Investment Strategy Insights Internship - New York' (opp 22212); its candidate page returned 404 by plain HTTP. Lead only, not entered.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (firmwide program; S&T is a named track). Kept at open. Apply ONLY through: Sales & Trading.
 - 2026-10-11 - OUTCRY: packet scoped to Sales & Trading only (S&T-only rule). Statement: 'Sales & Trading comes first ... IB and GCM come next ... how those businesses connect' replaced with 'That is why I am applying for Sales & Trading' + the Acquisition Network line reused verbatim from the reviewed TD essay. Short answer 'which business area' now S&T only, with a note that IB/GCM are off the table as a second choice. No new facts added.
+- 2026-10-13 - Paid + 50/25/25 rule (Kenneth, 2026-10-13): work_mode remote, pay unverified; does NOT count toward the split until pay is confirmed first-party. Not re-fetched this pass; read from this file's recorded posting text.

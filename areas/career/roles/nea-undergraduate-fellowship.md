@@ -7,6 +7,9 @@ term: Spring 2027 cohort
 class_years: "Current undergraduate students (graduating Spring 2027 or after)."
 eligible: yes
 location: Remote
+work_mode: remote
+pay: paid
+pay_note: "NEA will provide each Fellow with a stipend (first-party FAQ; no amount stated)"
 opens: ""
 closes: 2026-10-16
 date_confidence: stated
@@ -191,3 +194,4 @@ AI tooling for lower middle-market operations and deal origination. It is the ma
 - 2026-10-02 - re-verified first-party: "Applications are open until Friday, October 16 at 11:59pm PT". Unchanged. Enters the live queue today (Point72 case comp closed).
 - 2026-10-04 - re-verified neafellowship.com/faq (WebFetch): "The deadline for submission is Friday, October 16 at 11:59pm PT." Unchanged. 12 days.
 - 2026-10-09 — Re-verified first-party (the page rendered statically today): neafellowship.com reads 'Applications are open until Friday, October 16 at 11:59pm PT'; the FAQ reads 'The deadline for submission is Friday, October 16 at 11:59pm PT', eligibility = current undergraduates at U.S. universities graduating Spring 2027 or after, 'remote for the 2027 cohort', stipend, part-time. 7 days. The Airtable form itself is still unread (JS-rendered).
+- 2026-10-13 - Paid + 50/25/25 rule (Kenneth, 2026-10-13): work_mode remote, pay paid; counts toward the split. Not re-fetched this pass; read from this file's recorded posting text.

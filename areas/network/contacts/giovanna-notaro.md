@@ -44,6 +44,7 @@ Closest-possible peer to Kenneth's target: a 2026 graduate who converted an S&T 
 
 ## Touchpoints
 - 2026-10-04 — Sourced by extro from the Stevens School of Business 25 Under 25 page, currency checked on FINRA BrokerCheck. First touch drafted (send 2026-11-02). Nothing sent.
+- 2026-10-13 — Hoboken pass (geo check). **Not tagged, UNVERIFIED.** Her Hoboken link is the Stevens degree, which is a school, not a location. BrokerCheck registers her at Cantor Fitzgerald & Co., New York. Her LinkedIn location was not fetched. Upgrade path: if her profile reads Hoboken when Kenneth opens it to send, add `geo: hoboken` with that as the basis. Nothing sent.
 
 ## Draft — first touch (LinkedIn connection note, send 2026-11-02)
 

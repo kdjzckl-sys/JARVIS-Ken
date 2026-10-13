@@ -2,7 +2,7 @@
 employer: Blackstone Inc.
 role: 2027 Blackstone BXPE Summer Analyst
 lane: pe-vc
-status: open
+status: applied
 term: Summer 2027 (10 weeks, New York)
 class_years: "\"Anticipated graduation date: Fall 2027 – Spring 2028\""
 eligible: no                      # KENNETH OVERRIDE 2026-09-03 - applying regardless of the stated graduation window
@@ -24,8 +24,8 @@ cv_variant: "S&T"
 ats: "pass (2026-09-16) — FINANCE.pdf, all five hard checks green: 4,815-char text layer, name/email/phone/LinkedIn all parse, section order intact. Keyword coverage 20.0%; every miss is Blackstone's own name, BXPE, or requisition boilerplate. private equity is a real miss and is NOT being added — he has M&A sourcing experience, not PE."
 reviewed: "2026-09-16"
 sourced: 2026-09-03
-applied: ""
-revisit: 2027-08-01
+applied: 2026-09-21
+revisit: ""
 ---
 
 # Blackstone — 2027 BXPE Summer Analyst
@@ -310,3 +310,4 @@ resume to satisfy a screener is fabrication.
   that five of six are covered and names the one that is not; **(d)** *"Why Blackstone?"* opened by
   reciting Blackstone's own AUM paragraph back at them and *"something you built"* listed three
   ventures instead of describing one — both rewritten to a single specific.
+- 2026-10-13 - **ALREADY APPLIED, 2026-09-21.** SHU Outlook: Workday "Thank you from Blackstone" 2026-09-21 23:57Z ("We are currently reviewing your application for 2027 Blackstone BXPE Summer Analyst"); channel direct Workday, not LinkedIn. pymetrics invite 2026-09-21 and reminder 09-23 ("within 3 days" of submitting), both unread, so the games window lapsed ~09-24 with no completion evidence. No decision email since. status open -> applied.

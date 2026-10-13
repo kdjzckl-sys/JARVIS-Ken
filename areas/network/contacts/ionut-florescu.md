@@ -2,6 +2,8 @@
 name: Ionut Florescu
 network: s-and-t
 tier: "faculty"
+geo: hoboken
+geo_basis: "employer-published work location: stevens.edu/profile/ifloresc prints office 'Babbio Center 603' and the campus address '1 Castle Point Terrace, Hoboken, NJ 07030' (retrieved 2026-10-13). Work location, not residence."
 entry: sourced
 role: Research Professor; Director, Financial Technology and Analytics program; Director, Hanlon Financial Systems Lab; Editor-in-Chief, High Frequency
 firm: Stevens Institute of Technology, School of Business (Hoboken, NJ)
@@ -131,6 +133,7 @@ on what he says. No second ask in the same reply.
 
 - 2026-08-05 — Sourced by extro from his own Stevens profile (both directorships and the research-professor appointment stated verbatim; editorial and conference roles listed). **Gated on channel retrieval. No contact.**
 - 2026-08-08 — Channel resolved: personal site `personal.stevens.edu/~ifloresc/` publishes `ifloresc@stevens.edu` in plain text (retrieved). Saturation gate still applies — staged 2026-11-17 behind Freeman/Pell/Zychowicz. Draft written. No contact yet.
+- 2026-10-13 — Hoboken pass. **Tagged `geo: hoboken` (CONFIRMED, work location):** his own Stevens profile prints office Babbio Center 603 at "1 Castle Point Terrace, Hoboken, NJ 07030" (retrieved 2026-10-13). Lane note: his seat is academic, not a desk, so he is a Hoboken door but not one of the markets seats the Hoboken pass sources. Not drafted again; the existing draft stays blocked on category saturation. Draft wording note for whoever releases it: it says Kenneth is "30 minutes down the road from Hoboken", which is true of campus, but memory.md records Kenneth as a Hoboken resident, so "I live in Hoboken" would be the stronger and still true line. Not edited this pass. Nothing sent.
 
 ## Notes
 

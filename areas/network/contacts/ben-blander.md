@@ -58,7 +58,7 @@ source_urls:
 ## Firm, size and program
 
 - **Size:** ~150 (eFinancialCareers 2024-11-20), ~170 (eFinancialCareers 2025-02-12); Built In 125. Tier **A**.
-- **Location:** Chicago HQ, 353 N Clark St Ste 1600. **NYC office: One World Trade Center, Suite 45D** (radixtrading.co) — one PATH stop from Hoboken.
+- **Location:** Chicago HQ, 353 N Clark St Ste 1600. **NYC office: One World Trade Center, Suite 45D** (radixtrading.co) — end of the Hoboken-WTC PATH line, three stops from Hoboken (corrected 2026-10-13; was "one PATH stop"). Not used in the note.
 - **Program:** No trading internship. University board lists only "Quantitative Technologist (C++ Intern)" in Chicago (https://job-boards.greenhouse.io/radixuniversity).
 - **Eligible:** no trading program
 - **Org inbox:** info@radix-trading.com (general) (https://radixtrading.co/). An org inbox reaches the firm, not him. Not a channel for this note.
@@ -121,6 +121,7 @@ Send-relative, not dated (les-00020):
 ## Touchpoints
 
 - 2026-10-09 — Sourced by extro, small-firm-2027 derivs-prop pass. Seat, hook and hiring-say evidence re-fetched first-party. Connection note drafted, planned 2026-10-22. Nothing sent.
+- 2026-10-13 — Hoboken pass (geo check). **Not tagged, UNVERIFIED.** The file mentioned Hoboken only as a commute distance; Radix prints Chicago HQ and a One WTC office, and no self-published Hoboken location for him exists on any retrieved page. Distance line corrected (WTC is three PATH stops from Hoboken, not one). Nothing sent.
 
 ## Notes
 

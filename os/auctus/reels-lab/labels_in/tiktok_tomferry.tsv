@@ -1,0 +1,35 @@
+other	Somebody counted you out? Good. Let it light a fire.	face=false	fmt=stage_clip	founder=true	note=event crowd, Tom from behind
+question	Wanna be a hero? (cover: AS A MORTGAGE BANKER FOR 30)	fmt=podcast_clip	note=guest + Tom inset
+news	Rates are up. Here's what to do! (cover: 30 Yr Fixed 7.60%)	fmt=green_screen	ui=true	note=Mortgage News Daily rates screen behind
+contrarian	Let's get real about personal branding. It's not about colors, fonts, and logos.	fmt=podcast_clip	founder=false	note=guest on cover
+how_to	Don't overcomplicate the close.	fmt=podcast_clip
+contrarian	Stop Putting Your Life on Hold	fmt=stage_clip
+contrarian	You don't feel like it today? Doesn't matter. Energy is a choice.	note=cover word THE WORK
+question	You know you're going to die one day. So why aren't you living like it?	fmt=stage_clip
+story	Six years ago, Faith Barrett was still a nurse while gaining her footing in real estate.	fmt=podcast_clip	proof=true	note=named agent result: 120+ homes
+question	Is doing your gratitudes overrated?	note=selfie in office
+other	You've had the great idea. You got excited about it. Then it disappeared into your to-do list.	face=false	fmt=stage_clip	founder=true	note=crowd
+other	Growth Requires Full Immersion	fmt=stage_clip
+how_to	How to Make Success Stick	fmt=stage_clip
+stat	In an industry where 82% of agents start with no formal sales training...	fmt=podcast_clip	niche=true	founder=false	note=guest on cover
+story	I got to spend this week with 5K+ of my best friends, coaches, and the top performing agents in the world.	face=false	fmt=stage_clip	founder=false	note=crowd, exit sign
+how_to	Mastering Your Craft in business	fmt=stage_clip
+question	How much longer will you live?	fmt=stage_clip
+question	Why do high performers beat top producers no matter what the market does?	note=cover 'In my research,'
+other	My guest on today's podcast literally wrote the book on how to succeed on YouTube for real estate agents.	fmt=podcast_clip	niche=true
+contrarian	Your goals do not need more attention.	face=false	fmt=motion_graphic	founder=false	note=white text on black, 14s
+story	In less than five years in the industry, 23-year-old Anthony Anselmo has...	fmt=podcast_clip	proof=true	note=two-shot; named agent result
+other	Marketing has changed, but the goal hasn't.	fmt=podcast_clip	note=split screen with guest
+story	Peter Raider has been coming back for 14 years and built a six-figure referral pillar.	proof=true	founder=false	note=attendee testimonial selfie
+story	Nancy Cuddihy didn't just leave Summit inspired. She created a real breakthrough.	proof=true	founder=false	ost=false	note=attendee testimonial selfie
+contrarian	Summit isn't an expense. It's an investment in your business.	proof=true	founder=false	ost=false	note=attendee testimonial
+other	The right room can completely change how you think, execute, and grow.	proof=true	founder=false	note=attendee testimonial, 'MARYLAND'
+story	She was ready to quit real estate, until Success Summit helped her find her spark again.	proof=true	founder=false	ost=false	note=testimonial; 8 to 51 transactions in caption
+contrarian	Sometimes the answer isn't to try harder. It's to try differently.	ost=false
+story	From Honda Odyssey to Top Producing Team	fmt=podcast_clip	founder=false	note=guest on cover
+contrarian	Most people don't fail because they took the wrong shot. They fail because they never took one.	ost=false	note=pool table
+contrarian	AI is changing the way real estate agents work, but it's not replacing the agents who build trust.	fmt=podcast_clip	niche=true	note=remote split with guest
+contrarian	AI is changing the way real estate agents work, but it's not replacing the agents who build trust.	fmt=podcast_clip	niche=true	note=same episode posted twice
+other	This is exactly why I have Shannon Gillette teaching in this week's PIVOT Coaching Hours.	founder=false	ost=false	note=guest selfie
+contrarian	Not every opinion deserves your attention.	fmt=podcast_clip	ost=false
+question	Want better results? Stop trying to change everything at once.	ost=false	note=dark studio

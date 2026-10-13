@@ -2,11 +2,15 @@
 employer: Susquehanna International Group, LLP (SIG) - "Susquehanna Predictions"
 role: "Predictions Cup"
 lane: s-and-t
-status: open
+status: killed
+drop_reason: "Paid + 50/25/25 rule (Kenneth 2026-10-13): 'do remote and that are paid as a primary ...'. Unpaid roles are excluded from packets. This is a free competition whose only money is three prizes to the top three ('$30,000USD, $5,000USD & $2,500USD'), which is not pay. Killed on 2026-10-13 when PGIM's exit would have promoted it into queue slot 5. Kenneth can reverse this if he rules that competitions sit outside 'applications'."
 term: "2026 Midterm Elections Competition: \"Starts 12:00pm ET on October 1, 2026 and ends 12:00pm ET on November 4, 2026.\" Remote, individual, simulated trading."
 class_years: "\"Open to undergraduate, graduate, and PhD students who are the age of majority and reside in\" 36 listed countries incl. the United States. Rules: \"actively enrolled as an undergraduate, graduate, or PhD student ... at an accredited institution in their country of residence\"; must hold an SSN/ITIN or national equivalent. No class-year bar."
 eligible: yes
 location: Remote (online platform)
+work_mode: remote
+pay: unpaid
+pay_note: "No pay. Free competition; three cash prizes to the top three only: $30,000USD, $5,000USD & $2,500USD (Official Rules)"
 opens: 2026-10-01
 closes: 2026-11-04
 date_confidence: stated
@@ -132,3 +136,8 @@ trade.
   queue items (latest TD 10-28), so `queue_query` ranks it above the cap. It's also a 10-minute
   registration with no prose, not an application. **It doesn't need a queue slot. It needs ten
   minutes.**
+- 2026-10-13 - **open -> killed under the paid + 50/25/25 rule (Kenneth, 2026-10-13).** PGIM left the
+  queue as already applied (09-21), which would have promoted this into slot 5. A free competition with
+  prize money for the top three is not a paid role. Evercore ISI 2028 Equities S&T (90, $115,000 base
+  stated) takes the slot instead. Reversible by Kenneth if competitions are outside the rule; the
+  ten-minute registration still works without a queue slot.

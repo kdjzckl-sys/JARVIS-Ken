@@ -7,6 +7,9 @@ term: "Two-day in-office program, January 19 & 20, 2027 (NYC); guaranteed on-sit
 class_years: "\"Sophomores currently enrolled in a bachelor's degree program (Class of 2029). Must be authorized to work in the U.S.\" (first-party req R_1515362)"
 eligible: "yes"
 location: "New York, NY (TD Securities office)"
+work_mode: in-person
+pay: unverified
+pay_note: "stated: none in the retrieved posting text. Two-day in-office program, NYC"
 opens: "2026-10-07"
 closes: "2026-10-28"
 date_confidence: "stated"
@@ -107,3 +110,4 @@ What I have never had is a conversation with people who do this for a living abo
 - 2026-10-09 — Workday CXS R_1515362 re-read: canApply true, endDate 2026-10-28, counter '18 days left to apply'; body 'Application deadline: Wednesday, October 28, 2026 11:59 PM ET' and 'Sophomores currently enrolled in a bachelor's degree program (Class of 2029)'. The endDate is the stated day, so the req may drop at the start of 10-28 (Piper precedent): submit by 10-27. 19 days.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (IB + Global Markets program). Kept at open. Apply ONLY through: Global Markets (Fixed Income / U.S. Equities).
 - 2026-10-11 - OUTCRY: area-of-interest second choice changed from Investment Banking to the other Global Markets desk (S&T-only rule). Essay unchanged (287 words, already markets-led).
+- 2026-10-13 - Paid + 50/25/25 rule (Kenneth, 2026-10-13): work_mode in-person, pay unverified; does NOT count toward the split until pay is confirmed first-party. Not re-fetched this pass; read from this file's recorded posting text.

@@ -34,6 +34,22 @@ Raymond James, Stifel, Macquarie, SEO. Run `py bin/career/track_gate.py` for the
 
 ---
 
+# STANDING RULE, 2026-10-13: PAID ROLES ONLY, SPLIT 50% REMOTE / 25% HYBRID / 25% IN-PERSON. VOLUME FIRST.
+
+Kenneth: *"do remote and that are paid as a primary, then hybrid paid as second option and in person paid as a
+third option. 50%, 25%, 25% applications split for focus on volume sent."*
+Unpaid = excluded from sourcing and packets. Unstated pay = `pay: unverified`: keep the row, don't count it toward the
+split. Rank inside each bucket as before. More submittable packets over polish; the five-field gate, ATS gate and
+reviewer pass all still apply. Never fabricate, never submit. Schema (`work_mode:`, `pay:`, `pay_note:`) and the open
+conflicts: `ROLE-SPEC.md` "Pay + work-mode split". **Every pass reports the queue's split against 50/25/25.**
+
+**Queue split, 2026-10-13 (first reading):** by work mode, 3 remote (NEA, Citi EI, MS EI) / 0 hybrid / 2 in-person
+(PGIM, TD). **Paid and counted: 1 remote (NEA, "NEA will provide each Fellow with a stipend") / 0 hybrid / 0
+in-person.** The four insight programs state no pay, so they are `unverified` and sit outside the split. Whether
+insight programs are exempt from the paid rule is Kenneth's call (ROLE-SPEC open conflict 1). Hybrid is empty.
+
+---
+
 # 0a. HUNTER DAILY, 2026-10-13: BRACEBRIDGE OUT, MS EARLY INSIGHTS IN; THREE STALE PACKETS REBUILT
 
 - **Re-verified first-party today:** NEA 10-16 11:59pm PT (3d) · PGIM CXS endDate 10-21, canApply true (safe 10-20, 7d) ·

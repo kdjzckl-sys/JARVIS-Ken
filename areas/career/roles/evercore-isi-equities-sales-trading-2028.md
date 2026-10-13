@@ -7,6 +7,9 @@ term: Summer 2028
 class_years: "Verbatim from the live 2028 requisition: \"Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029\" and \"All majors encouraged to apply\". CONFIRMED STATED 2026-09-10 - this was an INFERRED one-year step until today and is now quoted."
 eligible: yes
 location: New York, NY
+work_mode: in-person
+pay: paid
+pay_note: "Expected Base Salary Range: $115,000 – $115,000 (live 2028 requisition, annualised). work_mode in-person: the requisition names New York and no remote days are recorded in the retrieved text"
 opens: 2026-09-09
 closes: 2026-11-15
 date_confidence: stated
@@ -395,3 +398,4 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 - 2026-10-01 — re-verify attempted: tal.net opp 3260 returned an ALTCHA "Quick Check Needed" bot wall (HTTP 200, 4.7KB, no posting body); evercore.com students page HTTP 403. **Could not render, date unconfirmed this pass.** closes left at 2026-11-15 (last confirmed by a prior pass).
 - 2026-10-05 — Re-verified first-party in OUTCRY insight sweep: opens 2026-09-09, closes 2026-11-15 (stated), grad Dec 2028-Jun 2029. Unchanged. Two-application cap across all Evercore postings still applies. Separately, the 2028 SA Virtual Open Houses (Restructuring 10-09, PCM 10-20, Menlo Tech / PCA 10-28) are invite-only for selected candidates, so no file. The Sophomore Diversity Leadership Summit is not posted this cycle.
 - 2026-10-09 — tal.net opp 3260 re-read: 200; 'Applications open September 9, 2026, and close November 15, 2026'; 'graduation date between December 2028 and June 2029'. 37 days.
+- 2026-10-13 - Paid + 50/25/25 rule (Kenneth, 2026-10-13): work_mode in-person, pay paid ($115,000 base stated on the requisition). Enters apply-queue slot 5: PGIM left as already applied (09-21) and SIG Predictions Cup was killed as unpaid. Close 11-15 last confirmed 10-09; not re-read this pass. No Evercore application found in his SHU Outlook (tal.net), so the two-application Evercore cap is untouched.

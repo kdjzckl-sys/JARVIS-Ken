@@ -68,6 +68,44 @@ before score in `queue_query.py`, `undated.py` and `drafts.py`. On 2026-10-10 tw
 
 ---
 
+## Pay + work-mode split (standing rule, 2026-10-13)
+
+Kenneth, verbatim (2026-10-13): *"do remote and that are paid as a primary, then hybrid paid as second
+option and in person paid as a third option. 50%, 25%, 25% applications split for focus on volume sent."*
+
+1. **Paid roles only.** An unpaid role is excluded from sourcing and from packets: `pay: unpaid` routes
+   to `killed` with `drop_reason:` quoting the posting. **Unknown pay is `pay: unverified`**: the row stays
+   on the board, but it does not count toward the split until pay is confirmed first-party. Pay is read
+   from the posting or the employer's own page, never inferred from the firm, the season or last cycle.
+   A stipend, an hourly rate or a salary stated first-party is `paid`. Travel, lodging or meals alone are
+   expenses, not pay.
+2. **Allocate packet volume 50% remote, 25% hybrid, 25% in-person** (`work_mode:`), counted over
+   `pay: paid` roles only. Within each bucket, rank exactly as before: track gate, then score, then close
+   date. When a bucket is short of paid candidates, say so in the brief; do not fill it with an
+   unverified-pay row and call it balanced.
+3. **Volume of sends is the focus.** Favor more submittable packets over polish on a few. Every packet
+   still clears the five-field gate, the ATS gate and the reviewer pass. Never fabricate, never submit.
+4. **Every pass reports the split**: the live queue's remote / hybrid / in-person counts (paid only, with
+   unverified-pay rows listed separately) against 50 / 25 / 25.
+
+`work_mode` is read from the posting's own words. "Virtual" is `remote`. A posting that names an office
+and says nothing about remote days is `in-person`. A posting that states some remote days is `hybrid`.
+Silent or contradictory is `unverified`.
+
+**Open conflicts, stated rather than resolved silently (2026-10-13):**
+- **Insight programs.** Four of the five queue items on 2026-10-13 (PGIM, Citi Early ID, TD, MS Early
+  Insights) are S&T insight programs that state no pay. Under rule 1 they stay as `unverified` rows and
+  never count toward the split. They are also the only S&T door the 2026-10-11 Track gate leaves open
+  this cycle. Whether insight programs are exempt from the paid rule (they are recruiting events, not
+  jobs) is Kenneth's call. Until he makes it, they keep their queue slots on deadline and count as
+  unverified.
+- **The 5-item queue cap** (Apply-queue rules below) is unchanged. Volume is served by more packets in
+  `drafts/` for Kenneth to send; the action file still shows five. Raising the cap is Kenneth's call.
+- **Enforcement is manual for now.** `queue_query.py` does not yet read `pay` or `work_mode`. Until it
+  does, hunter applies the split by hand and reports it every pass.
+
+---
+
 ## Frontmatter schema
 
 ```yaml
@@ -80,6 +118,9 @@ term: <Summer 2027 | Fall 2026 | Academic year 2026-27 | rolling>
 class_years: <as stated, or "stated: none">
 eligible: yes | no | unclear      # for KENNETH, THIS cycle
 location: <city / remote / hybrid>
+work_mode: remote | hybrid | in-person | unverified   # Pay + work-mode split, 2026-10-13
+pay: paid | unpaid | unverified    # unverified = keep the row, exclude it from the 50/25/25 count
+pay_note: ""                       # the posting's own pay words, or "stated: none"
 opens: YYYY-MM-DD | rolling | ""
 closes: YYYY-MM-DD | rolling | ""
 date_confidence: stated | estimated
@@ -187,6 +228,8 @@ Language to watch for: *"approaching their final year"*, *"penultimate year"*,
 - Every item states an honest **time-to-submit** estimate.
 - Anything closing **≤14 days** pins to the top with days-remaining as a number.
 - A sixth candidate means something gets deferred or killed, and the pass says which.
+- **Split (2026-10-13):** packet volume targets 50% remote / 25% hybrid / 25% in-person, paid roles
+  only. Every pass states the queue's counts against that target (Pay + work-mode split, above).
 
 ---
 
@@ -203,3 +246,5 @@ Language to watch for: *"approaching their final year"*, *"penultimate year"*,
 - **Killed stays killed.** The reason is recorded so no future pass re-sources it.
 - **Insight programs are S&T-only** (Track gate above, 2026-10-11). Never source, score up, packet or
   queue an IB-only insight program. A bank-wide one is worked only through its Markets track.
+- **Paid roles only, split 50/25/25 remote/hybrid/in-person** (Pay + work-mode split above,
+  2026-10-13). Never source or packet an unpaid role. Never infer pay; unstated pay is `unverified`.

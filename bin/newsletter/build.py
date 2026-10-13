@@ -391,7 +391,7 @@ def render_issue(iss, published, prev_iss, next_pub):
 <section class="art-cta">
   <div class="wrap">
     <h2>Or have it <em>measured.</em></h2>
-    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,500, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
+    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,499, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
     <div class="actions">
       <a href="{booking.book('nl-' + iss['slug'], content="end")}" target="_blank" rel="noopener noreferrer" class="cta">{booking.CTA_BODY}</a>
       {issue_nav}
@@ -534,7 +534,7 @@ def render_hub(pub, sched, preview_links=False):
 <section class="art-cta">
   <div class="wrap">
     <h2>Or skip the reading and have it <em>measured.</em></h2>
-    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,500, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
+    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,499, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
     <div class="actions">
       <a href="{booking.book('nl-hub', content="end")}" target="_blank" rel="noopener noreferrer" class="cta">{booking.CTA_BODY}</a>
       <a href="/insights/" class="cta ghost">Longer writing</a>

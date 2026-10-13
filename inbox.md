@@ -348,3 +348,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-13 12:58] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-13-markets-midday.md (turns=29, cost=$1.6479)
 - [2026-10-13 13:30] I don't see them for an option.
 - [2026-10-13 13:36] Pull it up on my applique. It doesn't for some reason allow me to. I'll try again one more time.
+[2026-10-13T15:35:34] [P1] ultron escalation — jarvis: Base44 MCP gate: GO-with-conditions, but default local scope loads it into every headless bypass dispatch; Neon MCP is ALREADY live there in write mode, unfenced (fleet-deny holds only Higgsfield)  Brief: JARVIS/wiki/raw/agents/ultron/2026-10-13-base44-mcp-gate.md

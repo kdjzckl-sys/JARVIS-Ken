@@ -101,6 +101,7 @@ The only Tier-A ML fund headquartered in New Jersey that this pass found. A summ
 ## Touchpoints
 
 - 2026-10-09 — Sourced by extro (OUTCRY small-firm-2027 dispatch, ai-trading cluster). Nothing sent.
+- 2026-10-13 — Hoboken pass (geo check). **Not tagged, UNVERIFIED.** Hoboken appears here only as a distance reference. His Form ADV seat is at Edgestream, Princeton NJ (NYC office at 650 5th Ave), and no self-published Hoboken location exists. Nothing sent.
 
 ## Notes
 

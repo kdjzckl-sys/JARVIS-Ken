@@ -4,7 +4,7 @@ network: s-and-t
 tier: analyst
 entry: sourced
 role: Analyst, Public Finance, NW Financial Group LLC
-firm: NW Financial Group LLC (Hoboken, NJ)
+firm: NW Financial Group LLC (HQ Bloomfield, NJ; Hoboken is one of six listed offices)
 how_kenneth_knows: ""
 how_met: cold
 status: cold
@@ -29,7 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://www.nwfinancial.com/about-the-firm/professionals/
-headline: "Public finance in Hoboken: what you model by hand"
+headline: "NJ public finance: what you model by hand"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-10-08"
 ---
@@ -41,7 +41,7 @@ gmail_draft_at: "2026-10-08"
 | Field | Value |
 |---|---|
 | Full name | Autumn Qiu |
-| Current firm | NW Financial Group LLC, 2 Hudson Place, Hoboken NJ |
+| Current firm | NW Financial Group LLC. **Corrected 2026-10-13:** the firm's own contact page prints its headquarters as "522 Broad Street Bloomfield, NJ 07003" and lists Hoboken ("95 River Street, Ste 206 P.O. Box 499, Hoboken, NJ 07030") as one of six offices (https://www.nwfinancial.com/contact-us/, retrieved 2026-10-13). This row previously read "2 Hudson Place, Hoboken NJ", an address no first-party page prints today (a CB Insights listing still carries it). Which office she works from is not published. |
 | Current seat | **"Analyst"**, listed under the **Public Finance** group - verbatim from NW Financial's own Professionals roster, retrieved 2026-09-19. Tier `analyst` derived directly from the printed word, no inference in either direction. |
 | Why-them | NW Financial is a **New Jersey municipal underwriter and advisor twenty-five minutes from campus**, and she is one of four people the firm prints at Analyst rank. The whole `s-and-t` lane is built out of people Kenneth can never watch work. She is the opposite: a junior in the one bond market that is physically local to him, at a shop small enough that an analyst touches a real deal instead of a slide. That is a specific, checkable reason, not "works in finance." |
 | Source URL | `https://www.nwfinancial.com/about-the-firm/professionals/` - first-party, retrieved 2026-09-19, prints name + rank + group together. |
@@ -82,13 +82,20 @@ than glossed.
 ## Draft
 
 **Person:** Autumn Qiu - **Network:** `s-and-t` (tier `analyst`) - **Channel:**
-LinkedIn connection note - **Character count: 262** (`len()`-derived against the
-literal string below on 2026-09-19, under the 300 ceiling).
+LinkedIn connection note - **Character count: 277** (`len()`-derived against the
+literal string below on 2026-10-13 after the location fix, under the 300 ceiling;
+was 262). `bin/slop/score.py`: SLOP 0.0, clean.
 **Send date: 2026-10-05.** **Hook expiry: NONE** - her rank and her firm's
-location are standing facts; no dated event is referenced.
+state are standing facts; no dated event is referenced.
+
+*Rewritten 2026-10-13.* The old note told her she was "at NW Financial in
+Hoboken". The firm's HQ is Bloomfield and her office is not published, so the
+sentence asserted a location nobody has confirmed. The new note claims only
+what the roster prints (Public Finance analyst) and that the firm is in New
+Jersey.
 
 ```
-Autumn - Kenneth, Seton Hall '29, Math Finance. You're an analyst at NW Financial in Hoboken, which is the one NJ market close enough for me to actually watch. One question: what do you model on a deal that a textbook would never tell me to? Two lines is plenty.
+Autumn - Kenneth, Seton Hall '29, Math Finance. NW Financial's roster lists you as a Public Finance analyst at a New Jersey muni shop, which is the bond market closest to me. One question: what do you model on a deal that a textbook would never tell me to? Two lines is plenty.
 ```
 
 **Prerequisites to send:** NONE. Open the profile URL above, confirm the seat
@@ -106,6 +113,7 @@ Then stop. No third touch on a cold first contact.
 
 ## Touchpoints
 - 2026-09-19 - Sourced from NW Financial's first-party Professionals roster; public LinkedIn URL retrieved by search, no login. Nothing sent.
+- 2026-10-13 - Hoboken pass (geo check). **Not tagged `geo: hoboken`, status UNVERIFIED.** The firm's contact page lists six offices with HQ in Bloomfield; Hoboken (95 River Street) is one of them, and neither the roster nor anything else retrieved says which office she sits in. Her LinkedIn location was not fetched (never is). Both drafts asserted Hoboken and were rewritten to say "New Jersey" (LinkedIn note now 277 chars; email subject and body changed; both SLOP 0.0). **The Gmail draft saved 2026-09-29 to the pattern address aqiu@nwfinancial.com still carries the old "Public finance in Hoboken" text. Kenneth: delete it rather than send it.** Upgrade path: if her profile shows Hoboken as her location, add `geo: hoboken` with that as the basis. Nothing sent.
 
 ## Notes
 
@@ -127,7 +135,7 @@ apart** (10-05 vs 12-14) so they never read as one campaign (`les-00007`).
 
 ## Draft - first touch (volume batch, 2026-09-28)
 
-**Subject:** Public finance in Hoboken: what you model by hand
+**Subject:** NJ public finance: what you model by hand
 
 **Personal hook:** NW Financial's own Professionals roster lists her as Analyst, Public Finance group; NJ municipal shop about 25 minutes from Seton Hall.
 
@@ -138,7 +146,7 @@ apart** (10-05 vs 12-14) so they never read as one campaign (`les-00007`).
 ```
 Autumn -
 
-NW Financial's roster lists you as an analyst in Public Finance, and a municipal shop in Hoboken is about the closest real bond business to my campus. I'm a Math Finance sophomore at Seton Hall and cover a sector on our student fund, but muni deals are a genuine blind spot for me.
+NW Financial's roster lists you as an analyst in Public Finance, and a New Jersey municipal shop is about the closest real bond business to my campus. I'm a Math Finance sophomore at Seton Hall and cover a sector on our student fund, but muni deals are a blind spot for me.
 
 On a live deal, what ends up being modeled by hand that no textbook mentions? A couple of lines would be more than enough.
 

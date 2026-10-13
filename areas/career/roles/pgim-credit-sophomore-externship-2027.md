@@ -2,11 +2,14 @@
 employer: PGIM (the asset management business of Prudential Financial, Inc.)
 role: "PGIM: 2027 Public and Private Credit, Sophomore Externship Program"
 lane: s-and-t
-status: open
+status: applied
 term: 3-day externship, January 5-7 2027 — feeder into the Summer 2028 Internship Program
 class_years: "Verbatim: \"Candidates must be enrolled in an accredited bachelor's degree program graduating between December 2028 and May 2029.\" Also verbatim: \"All majors welcome!\" · \"Minimum GPA of 3.0 required\" · \"Prudential does not provide visa sponsorship for this program. Successful candidates must possess the requisite US employment authorization to be eligible for consideration.\""
 eligible: yes
 location: Newark, NJ — "Prudential Headquarters, Newark, NJ". Travel and lodging provided.
+work_mode: in-person
+pay: unverified
+pay_note: "stated: none for the 3-day externship in the retrieved posting text. Travel and lodging provided, which is expenses, not pay"
 opens: 2026-08-31
 closes: 2026-10-21
 date_confidence: stated
@@ -24,8 +27,8 @@ cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-09-22) - RE-RUN ON THE VARIANT ACTUALLY ATTACHED. The prior verdict was measured on FINANCE.pdf on 2026-09-08, before cv_route re-pointed this role to BUYSIDE-SELLSIDE; an ats: pass that names a different PDF is a claim about nothing. BUYSIDE-SELLSIDE hard checks all green, exit 0: text layer 5,490 chars over 1 page, name/email/phone/LinkedIn all parse, section order EDUCATION -> INVESTMENT EXPERIENCE -> PROFESSIONAL EXPERIENCE -> SKILLS intact. Coverage 30.0% of top-30, up from 26.7% on FINANCE - the re-route measurably improved it. credit and private credit remain genuine misses and are STILL deliberately not patched: he has M&A sourcing and equity research, not credit. Posting text retrieved this pass: areas/career/postings/pgim-credit-externship.txt"
 reviewed: ""
 sourced: 2026-09-08
-applied: ""
-revisit: 2026-10-13
+applied: 2026-09-21
+revisit: ""
 program: insight
 track_class: buy-side
 st_track: "Public and Private Credit (Portfolio Analysis Group)"
@@ -337,3 +340,6 @@ the reason he is applying rather than as experience he already has.
 - 2026-10-09 — Workday CXS R-124932-2 re-read: canApply true, endDate 2026-10-21, Workday counter '11 days left to apply'. On the Piper precedent the req likely drops at the start of 10-21: submit by Tue 10-20. 12 days to the stated close. Enters the queue when Blackstone exits.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=buy-side (asset-manager fixed-income desk that works with traders and PMs; the compass names S&T in asset management). Kept at open. Apply ONLY through: Public and Private Credit (Portfolio Analysis Group). Buy-side call is OUTCRY's (keep), pending Kenneth.
 - 2026-10-11 — hunter daily: re-verified first-party (Workday CXS HTTP 200: endDate 2026-10-21, canApply true, 'graduating between December 2028 and May 2029'). Cut two packet bullets the attached BUYSIDE-SELLSIDE page no longer carries (the Stillman Exchange weekly column; 'develop sector views from filings, sell-side estimates and macro data'). Every remaining bullet is on the page.
+
+- 2026-10-13 - Paid + 50/25/25 rule (Kenneth, 2026-10-13): work_mode in-person, pay unverified; does NOT count toward the split until pay is confirmed first-party. Not re-fetched this pass; read from this file's recorded posting text.
+- 2026-10-13 - **ALREADY APPLIED, 2026-09-21. The board had this wrong for 22 days.** Evidence in his SHU Outlook: Workday "Application for Prudential Received: Now What? ( PGIM: 2027 Public and Private Credit, Sophomore Externship Program )" 2026-09-21 19:53Z (candidate account verified 19:44Z the same evening; channel: direct Workday, req R-124932, not LinkedIn). HireVue "Prudential Schedule Your Video Interview!" 2026-09-30 12:21Z, reminders 10-02 and 10-05; the reminder says "you have seven (7) days from when the original invitation was sent", so the window closed ~2026-10-07 12:21Z. **No completion email found.** status open -> applied; removed from the apply queue so the packet cannot be sent twice. Next: Kenneth checks his HireVue status; if it lapsed incomplete, the only door is campus.recruiting@prudential.com (named in the reminder) asking whether the link can be reopened. That message is extro's to draft. Also: Prudential Early Talent's own 10-07 email says the externship window "closes on 10/19/26", two days before the Workday endDate this file carries.

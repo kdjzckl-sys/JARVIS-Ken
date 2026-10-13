@@ -11,10 +11,24 @@
             "id": "d67956720d37fc96",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "Alt. Ego Notebook/02 Features.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "02 Features"
             }
           },
           {
@@ -40,8 +54,19 @@
               "icon": "lucide-file",
               "title": "00 Home"
             }
+          },
+          {
+            "id": "29cec9bc47a1f0e7",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -61,7 +86,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "Files"
@@ -212,13 +239,14 @@
       "bases:Create new base": false
     }
   },
-  "active": "d67956720d37fc96",
+  "active": "29cec9bc47a1f0e7",
   "lastOpenFiles": [
+    "wiki/raw/agents/ultron/2026-10-13-base44-mcp-gate.md",
+    "Alt. Ego Notebook/00 Home.md",
+    "Alt. Ego Notebook/02 Features.md",
     "wiki/raw/manual/2026-10-12-instagram-saved-sweep.md",
     "legend.md",
-    "Alt. Ego Notebook/00 Home.md",
     "Alt. Ego Notebook/01 Quick Capture.md",
-    "Alt. Ego Notebook/02 Features.md",
     "Alt. Ego Notebook/03 Marketing.md",
     "Alt. Ego Notebook/04 Investor Outreach.md",
     "Alt. Ego Notebook/05 Partners & Advisors.md",
@@ -240,7 +268,6 @@
     "Chaos Tracker.md",
     "wiki/raw/web/2026-07-06-show-hn-agent-draw-an-agent-draws-while-you-talk-built-on-tl.md",
     "wiki/raw/web/2026-07-12-automation-without-understanding.md",
-    "wiki/raw/web/2026-07-12-migrating-a-production-ai-agent-to-gpt-5-6-2-2x-faster-27-ch.md",
     "wiki/raw/agents/maybach/2026-07-12-altego-rollup.md.tmp.48328.c78b96387ce3",
     "wiki/raw/agents/kenny/2026-07-12-markets-close.md.tmp.40152.11cb28e6c5c5",
     "wiki/raw/agents/ultron/2026-07-11-rev-engine-funnel.md.tmp.3516.1d2acbfa4fd2",

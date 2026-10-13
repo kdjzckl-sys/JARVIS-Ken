@@ -49,7 +49,7 @@ source_urls:
 | Full name | Cactus Raazi | b2c2.com/about/meet-the-team |
 | Current firm | B2C2, crypto market maker; US office "101 Hudson street / Jersey City / NJ 07302" | B2C2 team page (retrieved 2026-10-09) |
 | Current seat | "CEO, Americas" (B2C2 team page). B2C2's 2024-09-02 release: appointed US CEO, "Based at the company's New Jersey office", reporting to Group CEO Thomas Restout. Consistent. | team page; release |
-| Why-them | Runs B2C2's whole Americas business from an office one PATH stop from Kenneth's Hoboken apartment, and wrote a book on pricing | see below |
+| Why-them | Runs B2C2's whole Americas business from an office two PATH stops from Hoboken, where Kenneth lives, and wrote a book on pricing | see below |
 | Source URL | https://www.b2c2.com/about/meet-the-team | retrieved 2026-10-09 |
 
 ## Hiring say — the evidence
@@ -60,7 +60,7 @@ source_urls:
 
 ## Why them — hook (S)
 
-Two facts, one hook. His Consensus 2025 bio says he wrote *Price*, a data-analytics best-seller about personalized pricing that builds customer loyalty. And he runs a market maker's Americas desk from 101 Hudson Street in Jersey City, one PATH stop (Exchange Place) from Hoboken, where Kenneth lives. The NJ geography is the anchor; the book is the question.
+Two facts, one hook. His Consensus 2025 bio says he wrote *Price*, a data-analytics best-seller about personalized pricing that builds customer loyalty. And he runs a market maker's Americas desk from 101 Hudson Street in Jersey City, two PATH stops from Hoboken (Hoboken, Newport, Exchange Place on the HOB-WTC line), where Kenneth lives. The NJ geography is the anchor; the book is the question.
 
 Path, for the call: Goldman Sachs, Nomura, Tradeweb, a FinTech he founded and exited, US CEO at Amber Group, then B2C2. B.A. Economics and Environmental Studies, UC Santa Barbara; M.S. Business Analytics and AI, NYU.
 
@@ -76,11 +76,11 @@ The only senior crypto-markets executive in the batch who works in New Jersey. A
 
 - role — CEO, Americas at B2C2, based at the New Jersey office, reporting to Group CEO Thomas Restout — https://www.b2c2.com/newspost/b2c2-appoints-cactus-raazi-as-us-ceo (retrieved 2026-10-09)
 - work — Author of Price, a data-analytics best-seller on creating personalized pricing to build customer loyalty — https://consensus2025.coindesk.com/agenda/speaker/-cactus-raazi (retrieved 2026-10-09)
-- tie — B2C2's US office is at 101 Hudson Street, Jersey City NJ, one PATH stop from Hoboken — https://www.b2c2.com/about/meet-the-team (retrieved 2026-10-09)
+- tie — B2C2's US office is printed as "101 Hudson street / Jersey City / NJ 07302" (the PATH distance is not on this page; see the 2026-10-13 correction in Touchpoints) — https://www.b2c2.com/about/meet-the-team (retrieved 2026-10-09)
 
-> Hey Cactus, B2C2's US office at 101 Hudson is one PATH stop from me in Hoboken. I'm a sophomore at Seton Hall majoring in Mathematical Finance. How does the author of Price think about pricing a counterparty in crypto?
+> Hey Cactus, B2C2's US office at 101 Hudson is two PATH stops from me in Hoboken. I'm a sophomore at Seton Hall majoring in Mathematical Finance. How does the author of Price think about pricing a counterparty in crypto?
 
-218 characters by `len()`. Gate (`score.py --level md`, scored as a batch of 9 notes): MASS 18 / SIGNAL 84, SEND.
+219 characters by `len()` (recounted 2026-10-13 after the "one PATH stop" fix; was 218). Gate (`score.py --level md`, scored as a batch of 9 notes): MASS 18 / SIGNAL 84, SEND.
 
 ## Follow-up trigger
 
@@ -102,6 +102,7 @@ The only senior crypto-markets executive in the batch who works in New Jersey. A
 ## Touchpoints
 
 - 2026-10-09 — Sourced by extro (OUTCRY small-firm-2027 dispatch, ai-trading cluster). Nothing sent.
+- 2026-10-13 — Hoboken pass (geo check). **Not tagged `geo: hoboken`:** B2C2's own team page prints Jersey City (101 Hudson Street, 07302), and Jersey City is outside the approved Hoboken scope. Logged as a Jersey City / Exchange Place candidate only. **Correction:** the note said B2C2 was "one PATH stop" from Hoboken. On the HOB-WTC line Newport sits between Hoboken and Exchange Place (Wikipedia, Exchange Place station infobox, retrieved 2026-10-13), so it is two stops. Note, Why-them and hook rewritten to "two PATH stops"; note recounted at 219 chars; the evidence line no longer attributes the distance to B2C2's page. "Kenneth's Hoboken apartment" changed to "where Kenneth lives" (memory.md records Hoboken residence, not housing type). Nothing sent.
 
 ## Notes
 

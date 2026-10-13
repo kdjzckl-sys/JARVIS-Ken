@@ -7,6 +7,9 @@ term: "Fall 2026 – three-week virtual programme, 2026-11-30 to 2026-12-18 (Mar
 class_years: "You are currently a sophomore enrolled in a four-year bachelor's degree program from an accredited institution. (verbatim, req 261000166)"
 eligible: yes
 location: "New York City opportunity; programme is virtual"
+work_mode: remote
+pay: unverified
+pay_note: "stated: none in the retrieved posting text. Programme is virtual"
 opens: "2026-10-09"
 closes: "2026-10-23"
 date_confidence: "stated"
@@ -196,3 +199,4 @@ not the ask. `david-silber.md` remains barred here for the reason above.
 - 2026-10-09 — Citi Workday (site 2) CXS search re-run with five queries ('Early ID', '"Early ID Program"', 'Early ID Program Markets', 'Early ID Program Corporate Banking', 'Early ID Markets Fall 2026'): no Early ID req surfaces, including yesterday's Corporate Banking NY 26999882-1 (a constructed CXS path 404'd, so that URL is UNCONFIRMED, not dead). SF Healthcare 26999868 returns 403. Markets-track req still absent. Close 10-23 stands on the 10-08 first-party read: 14 days. Packet stays blocked; ~10-16 decision point unchanged. revisit 2026-10-12.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (Banking + Markets program; the Markets req is not yet posted). Kept at unverified. Apply ONLY through: Markets.
 - 2026-10-12 — hunter daily: Markets (S&T) req 261000166 found live on Workday site Citi_Early_Careers_Events_Site (posted 10-09; prior passes searched site 2). unverified -> open, 79 -> 88, closes 10-23 stated. Packet built; ATS pass. reviewer: blocked Q3 on a causal claim (the NASDAQ calibration did not fix the impact rule; two separate findings), flagged the Why-Citi opener as posting-derived, a thin team answer, and 1.2M duplicated across Q1/Q3. All revised once.
+- 2026-10-13 - Paid + 50/25/25 rule (Kenneth, 2026-10-13): work_mode remote, pay unverified; does NOT count toward the split until pay is confirmed first-party. Not re-fetched this pass; read from this file's recorded posting text.
