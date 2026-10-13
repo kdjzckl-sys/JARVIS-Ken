@@ -100,6 +100,8 @@ CLAIMS = [
  ("A03", "founder_on_camera", True, +1, "Founder on camera beats posts without the founder on camera"),
  ("A03v", "vertical_oncam", True, +1, "Within the vertical educators, the founder on camera beats posts without"),
  ("A04", "face_in_first_second", False, +1, "A faceless cover beats a face on the cover"),
+ ("A04v", "vertical_face", False, +1, "Within the vertical educators (Auctus's buyers' feed), a faceless cover beats a face"),
+ ("A04a", "aiops_face", False, +1, "Within the AI-ops sellers, a faceless cover beats a face"),
  ("A05", "screen_recording", True, +1, "Screen-recording posts beat the rest (AU4)"),
  ("A06", "client_proof", True, +1, "A named-client or specific client-result claim beats posts without one"),
  ("A07", "niche_callout", True, +1, "Naming the buyer's niche in the hook ('realtors', 'loan officers') beats a generic hook"),

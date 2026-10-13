@@ -50,8 +50,31 @@
   },
   {
    "id": "A02",
-   "claim": "Faceless text/graphic posts (motion or list graphic) match or beat the account's other posts (AU1, AU3, AU5)",
+   "claim": "Faceless designed text/graphic posts (motion graphic, list graphic or photo carousel) beat the account's other posts (AU1, AU3, AU5)",
    "feature": "text_graphic",
+   "value": true,
+   "direction": "beats",
+   "metric": "ratio",
+   "n": 26,
+   "n_accounts": 3,
+   "n_rest": 248,
+   "acct_agree": "1/3",
+   "effect": {
+    "cell_median_ratio": 1.23,
+    "rest_median_ratio": 1.0,
+    "cell_breakout": 0.38,
+    "rest_breakout": 0.16,
+    "P_breakout": 0.992
+   },
+   "P": 0.871,
+   "confidence": "low",
+   "status": "open",
+   "why": "P(direction)=0.87: can't separate"
+  },
+  {
+   "id": "A02b",
+   "claim": "Faceless text/graphic VIDEOS, carousels excluded, beat the account's other posts (the exact AU1/AU3/AU5 build)",
+   "feature": "text_graphic_video",
    "value": true,
    "direction": "beats",
    "metric": "ratio",
@@ -70,6 +93,29 @@
    "confidence": "none",
    "status": "open",
    "why": "n=1 < 5: not evidence"
+  },
+  {
+   "id": "A02c",
+   "claim": "Photo carousels beat the account's other posts",
+   "feature": "format",
+   "value": "carousel",
+   "direction": "beats",
+   "metric": "ratio",
+   "n": 25,
+   "n_accounts": 2,
+   "n_rest": 249,
+   "acct_agree": "1/2",
+   "effect": {
+    "cell_median_ratio": 1.37,
+    "rest_median_ratio": 1.0,
+    "cell_breakout": 0.4,
+    "rest_breakout": 0.16,
+    "P_breakout": 0.991
+   },
+   "P": 0.886,
+   "confidence": "low",
+   "status": "open",
+   "why": "only 2 accounts: one account is an anecdote"
   },
   {
    "id": "A03",
@@ -690,18 +736,18 @@
    "value": true,
    "direction": "beats",
    "metric": "save_rate",
-   "n": 1,
-   "n_accounts": 1,
-   "n_rest": 203,
-   "acct_agree": "1/1",
+   "n": 26,
+   "n_accounts": 3,
+   "n_rest": 178,
+   "acct_agree": "3/3",
    "effect": {
-    "cell_median": 0.0092,
-    "rest_median": 0.0087
+    "cell_median": 0.0177,
+    "rest_median": 0.0082
    },
-   "P": 0.689,
-   "confidence": "none",
-   "status": "open",
-   "why": "n=1 < 5: not evidence"
+   "P": 0.997,
+   "confidence": "high",
+   "status": "holding",
+   "why": "P(direction)=1.00"
   }
  ]
 }

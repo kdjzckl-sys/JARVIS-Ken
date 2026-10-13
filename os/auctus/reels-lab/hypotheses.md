@@ -7,7 +7,9 @@ Rows scored: 274. Status: **holding** = n>=5, >=3 accounts, bootstrap P(directio
 |---|---|---|---|---|---|---|---|
 | A01 | A number or statistic in the hook beats hooks without one (AU1, AU2, AU4, AU5) | 65 (8) | 0.98x vs 1.0x · breakout 18% vs 18% (P 0.498) | 0.16 | 3/8 | low | **open** |
 | A01v | Within the vertical (RE / mortgage) educators, a number in the hook beats none | 15 (3) | 0.89x vs 1.0x · breakout 20% vs 11% (P 0.763) | 0.303 | 1/3 | low | **open** |
-| A02 | Faceless text/graphic posts (motion or list graphic) match or beat the account's other posts (AU1, AU3, AU5) | 1 (1) | 0.76x vs 1.0x · breakout 0% vs 18% (P 0.0) | 0.0 | 0/1 | none | **open** (not evidence) |
+| A02 | Faceless designed text/graphic posts (motion graphic, list graphic or photo carousel) beat the account's other posts (AU1, AU3, AU5) | 26 (3) | 1.23x vs 1.0x · breakout 38% vs 16% (P 0.992) | 0.871 | 1/3 | low | **open** |
+| A02b | Faceless text/graphic VIDEOS, carousels excluded, beat the account's other posts (the exact AU1/AU3/AU5 build) | 1 (1) | 0.76x vs 1.0x · breakout 0% vs 18% (P 0.0) | 0.0 | 0/1 | none | **open** (not evidence) |
+| A02c | Photo carousels beat the account's other posts | 25 (2) | 1.37x vs 1.0x · breakout 40% vs 16% (P 0.991) | 0.886 | 1/2 | low | **open** |
 | A03 | Founder on camera beats posts without the founder on camera | 235 (8) | 1.0x vs 0.99x · breakout 17% vs 26% (P 0.105) | 0.592 | 2/4 | low | **open** |
 | A03v | Within the vertical educators, the founder on camera beats posts without | 89 (3) | 1.04x vs 0.64x · breakout 15% vs 0% (P 1.0) | 1.0 | 2/3 | high | **holding** |
 | A04 | A faceless cover beats a face on the cover | 32 (4) | 1.1x vs 1.0x · breakout 38% vs 16% (P 0.994) | 0.917 | 3/4 | medium | **holding** |
@@ -35,4 +37,4 @@ Rows scored: 274. Status: **holding** = n>=5, >=3 accounts, bootstrap P(directio
 | S01 | A number in the hook earns a higher save rate (save_count / views, TikTok) | 57 (6) | 0.93% vs 0.85% save rate | 0.762 | 3/6 | low | **open** |
 | S02 | List hooks earn a higher save rate | 25 (5) | 1.86% vs 0.85% save rate | 0.964 | 4/5 | medium | **holding** |
 | S03 | Comment-keyword CTAs earn a higher save rate | 74 (4) | 1.78% vs 0.57% save rate | 1.0 | 3/3 | high | **holding** |
-| S04 | Faceless text/graphic posts earn a higher save rate | 1 (1) | 0.92% vs 0.87% save rate | 0.689 | 1/1 | none | **open** (not evidence) |
+| S04 | Faceless text/graphic posts earn a higher save rate | 26 (3) | 1.77% vs 0.82% save rate | 0.997 | 3/3 | high | **holding** |
