@@ -1,0 +1,36 @@
+---
+agent: kenny
+output_type: other
+data_freshness: 2026-10-13
+query: Markets open read — 2026-10-13
+subject: US equity markets — open session, bank earnings split + KOSPI chip contagion
+---
+
+# Markets read — 2026-10-13 open
+
+_As of 09:53 ET._
+
+**Fed-meeting odds (engine, ZQ strip, quote_date 2026-10-12, non-zero exit but JSON parsed clean):**
+- Oct 28 FOMC: hike 20% / hold 80% / cut 0%; cumulative vs 375-400 current range: higher 20% (ZQX26 96.07)
+- Dec 9 FOMC: hike 87.4% / hold 12.6% / cut 0%; cumulative vs 375-400: higher 89.9% (ZQZ26 95.915)
+- SOFR options cross-check: not available in this run's engine output (truncated)
+
+## Tape
+Bank earnings fractured the open into two distinct trades. GS's record advisory quarter — $17.01 EPS vs $13.65 est, advisory fees $1.65B +18% YoY — is pulling financials bid and lifting the Dow +0.7%. JPM's fixed-income miss ($5.57 GAAP EPS vs $5.90 est, FI revenue -4%, costs +12% YoY) and the KOSPI -6% chip contagion from overnight are holding the Nasdaq -0.4% and the S&P near flat (-0.1%). This is a compressed replay of yesterday's Columbus Day value/tech divergence, except now the catalyst has a name: GS says M&A is alive, JPM says credit costs are rising. Neither reads as a clean risk-on signal, and both point toward "wait for CPI tomorrow." Bonds are reopening after yesterday's holiday; yield discovery today is the first real signal since Thursday's close at 5.24%.
+
+## Moves that matter
+- **JPM** (~-1.2%): EPS $5.57 GAAP ($5.75 adj) vs $5.90 est — miss driven by fixed income -4% to $5.4B and costs +12% YoY. The cost story is the read-through: higher-for-longer is compressing the rate-benefit. (CNBC bank earnings live, 09:53 ET)
+- **GS** (~+3.5%): EPS $17.01 vs $13.65 est blowout; record advisory fees $1.65B +18% YoY; revenue $18.68B vs $16.71B est. M&A deal-flow is unambiguously accelerating. (247wallst / CNBC, 09:53 ET)
+- **WFC** (~flat): EPS $1.87 vs $1.85 est slim beat; revenue $21.9B below consensus, net income +13% YoY. (Qz, 09:53 ET)
+- **10Y** (~5.24–5.26%): Bonds reopened today. Structural bear-steepener intact. WTI -1.5% to ~$90–91 on Russia-Ukraine ceasefire language + Bessent Iran mediation providing marginal relief but not breaking the rate regime. (H.15 Oct 9 carry-forward + intraday, 09:53 ET)
+- **NVDA** (~$232, -0.8%): KOSPI -6% chip contagion extending Oct 8 rout trajectory. Korean memory-supply read-through, not a hyperscaler capex signal. (Pre-market data, 09:53 ET)
+- **WTI** (~$90–91, -1.5%): Russia-Ukraine ceasefire + Bessent Iran mediation taking Hormuz premium off Brent's $106 Columbus Day close. Structural floor ~$88 (Iran zero-loading, Oct 8 EIA) remains. (State.md pre-market + intraday, 09:53 ET)
+
+## AI-infra basket
+GEV -1.5% pre-market extends Oct 8 de-risk; no contracted-revenue catalyst this session. Power/grid (CEG, TLN, VST) holds its two-week outperformance on nuclear-loan floor; bank-earnings split doesn't change their duration insulation. Silicon (NVDA, AMD, AVGO) dragged by KOSPI chip wave — borrowable if contagion is DRAM-supply-specific, but not before CPI tomorrow.
+
+## Deals & IPOs
+GS $1.65B advisory record is the deal-environment signal — M&A open for business. No new transaction this morning. Nscale (NSCL) S-1 remains the pending AI-infra IPO. Nothing material beyond GS advisory print.
+
+## The sensitivity
+Sep CPI (Oct 14 8:30 ET) core MoM ≥0.4% → 10Y to 5.40–5.50% → basket -8–10%. JPM's fixed-income miss today is a forward tell on the hot-CPI scenario: duration-owning banks re-rate while fee-model banks (GS) are insulated. Base case in-line (≤0.3% core MoM) given PCE Oct 1 core +0.2% softening — but WTI at $90–91 loads the energy component and makes 0.3% the central estimate, not a tail.
