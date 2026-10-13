@@ -2,7 +2,7 @@
 source_id: 2026-10-12-ai-is-not-a-tool-by-rich-hickey
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-12-ai-is-not-a-tool-by-rich-hickey.md
 queued: 2026-10-12 21:16:42
-status: pending
+status: ingest-error
 ---
 
 # Brief: 'AI' Is Not a Tool by Rich Hickey
