@@ -1,0 +1,12 @@
+{
+  "batch_id": "2026-10-13-abstracts-incorporated",
+  "messages": [
+    {
+      "lead_slug": "abstracts-incorporated",
+      "to": "sturano@abstractsinc.com",
+      "subject": "FinCEN updates and the closing desk",
+      "body": "Sal,\n\nAbstracts Inc. put three FinCEN guidance posts on its own site in 2026, which tells me the GTO filing cycle is landing on someone in operations, not outside counsel. On a 19-person shop with application, closing, recording, and accounting each running its own queue, the compliance layer tends to add to whoever is already closest to the transaction.\n\nI build the operations layer for title and abstract offices. The part that tracks what the closing desk needs to capture before the file closes, not just what gets filed after. Are you around Tuesday the 20th at 10 or Thursday the 22nd at 2?\n\nKenneth",
+      "template": "fincen-compliance-ops-small-team"
+    }
+  ]
+}
