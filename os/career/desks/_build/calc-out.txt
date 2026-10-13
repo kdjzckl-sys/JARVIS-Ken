@@ -1,0 +1,130 @@
+=== PRIMER: BS call S=100 K=100 T=1 r=4% q=0 vol=20% ===
+call 9.9251 put 6.004 parity check C-P 3.9211 S-Ke^-rT 3.9211
+greeks delta gamma vega(per volpt) theta(per day) d1 d2 [0.61791, 0.01907, 0.38139, -0.01613, 0.3, 0.1]
+
+=== RATES: bootstrap from par OIS rates (annual fixed, ACT/360 approx tau=1) ===
+1 par 0.04 DF 0.961538 zero(cc) 0.039221 annuity 0.961538
+2 par 0.038 DF 0.92819 zero(cc) 0.037259 annuity 1.889729
+3 par 0.037 DF 0.896895 zero(cc) 0.036272 annuity 2.786624
+4 par 0.0368 DF 0.865598 zero(cc) 0.036084 annuity 3.652222
+5 par 0.037 DF 0.834009 zero(cc) 0.036302 annuity 4.486231
+1y fwd rates {1: 0.04, 2: 0.035928, 3: 0.034893, 4: 0.036156, 5: 0.037876}
+5y annuity 4.486231 par check 0.037
+DV01 5y swap $100mm approx N*A*1bp 44862.0
+PV receive-fixed 4.00% 5y vs par 3.70%: 1345869.0 approx (K-par)*A*N 1345869.0
+
+=== RATES: 10y swap DV01 at flat 4% annual ===
+annuity10 8.1109 DV01 $100mm 81109
+annuity2 1.88609 DV01 $100mm 18861
+2s10s DV01-neutral: for $100mm 10y need 2y notional 430.04 mm
+
+=== RATES: Treasury price / duration / DV01 ===
+10y 4.125% at 4.20%: price 99.3927 DV01 per 100 0.08068 per $1mm 806.8 modDur 8.1175 convexity 78.08
+price at 4.20%-100bp: 107.8628 dur approx 107.8489
+
+=== RATES: Treasury futures basis (ILLUSTRATIVE) ===
+futures 111.05 repo 0.042 days 60
+4.000% 2033 yield 0.0415 clean 99.0968 CF 0.887 gross basis (pts) 0.5911 32nds 18.92 carry -0.0361 net basis 0.6272 IRR 0.00402
+4.375% 2034 yield 0.0418 clean 101.2444 CF 0.903 gross basis (pts) 0.9658 32nds 30.91 carry 0.0105 net basis 0.9553 IRR -0.01461
+3.875% 2033 yield 0.0414 clean 98.5033 CF 0.887 gross basis (pts) 0.0015 32nds 0.05 carry -0.0525 net basis 0.054 IRR 0.03871
+
+=== RATES: Black-76 caplet and Bachelier swaption ===
+caplet $100mm F=3.80 K=4.00 expiry 1y tau .25 vol 25% DF 0.95242 price $ 70491.0
+1y10y ATM payer $100mm normal vol 100bp/yr, fwd annuity 7.7989 price $ 3111326.0 = bp running 39.89 upfront % notional 3.111
+ATM rule of thumb 0.4*sigma*sqrt(T)*A*N: 3110996
+
+=== RATES: FRA ===
+FRA 3x6 $50mm K=4.00 settle L=4.30: payment at start 37101.16 undiscounted 37500.0
+
+=== SOFR futures ===
+SR3 price 96.15 -> rate 3.85%; +1bp move = $25/contract; hedge $100mm 3m exposure: 100e6*0.25*1e-4=$2500/bp -> 100 contracts
+
+=== CONVERTIBLES ===
+conv price 50.0 parity 800 premium % 25.0
+bond floor at 7% s.a. 750.5 investment premium % 33.24
+TF 500-step, no call/put: value 1019.4 cash-only part 514.7
+delta shares/bond 13.77 delta % of parity 68.8 gamma shares per $1 1.15239
+vega per vol pt 5.884
+CS01 per bond per bp -0.2474
+with soft call (NC3, 130% trigger at par): 1009.86
+with put at par in yr 3: 1046.4
+S 10 parity 200 CB 752.1 premium % 276.0
+S 20 parity 400 CB 797.6 premium % 99.4
+S 30 parity 600 CB 893.0 premium % 48.8
+S 40 parity 800 CB 1020.5 premium % 27.6
+S 50 parity 1000 CB 1168.7 premium % 16.9
+S 60 parity 1200 CB 1334.4 premium % 11.2
+S 80 parity 1600 CB 1696.9 premium % 6.1
+S 100 parity 2000 CB 2072.5 premium % 3.6
+--- 3-step tree (dt=T/3) node values ---
+u 1.5712 d 0.6365 p 0.4627
+0 [40.0]
+1 [25.46, 62.85]
+2 [16.2, 40.0, 98.75]
+3 [10.31, 25.46, 62.85, 155.15]
+t=3 V [1000, 1000, 1256.97, 3103.1] C [1000, 1000, 0.0, 0.0]
+t= 2 V [889.88, 1022.22, 1974.97] C [889.88, 478.16, 0.0]
+t= 1 V [857.86, 1356.95] C [622.37, 228.64]
+t= 0 V [998.47] C [391.73]
+
+=== XVA: CVA worked example ===
+hazard lambda 0.025
+(1, 2000000.0, 0.97531, 0.02469, 0.96175, 28495.0)
+(2, 2800000.0, 0.951229, 0.02408, 0.92496, 37420.0)
+(3, 3000000.0, 0.927743, 0.023486, 0.88959, 37607.0)
+(4, 2500000.0, 0.904837, 0.022906, 0.85556, 29396.0)
+(5, 1400000.0, 0.882497, 0.022341, 0.82283, 15441.0)
+CVA $ 148359.0
+risky-ish annuity 4.4547 CVA running bp on $100mm 3.33
+EPE (simple avg) 2340000.0 credit-triangle approx CVA ~ EPE*spread*annuity 156360.0
+CVA CS01 $ per bp 933.0
+FCA at 50bp funding spread $ 48837.0 running bp 1.1
+KVA at 10% hurdle $ 232902.0 running bp 5.23
+--- MC EE profile 5y receive-fixed par swap $100mm normal vol 100bp (ILLUSTRATIVE) ---
+t 0.5 EE 1119201 PFE95 4652624
+t 1 EE 1475624 PFE95 6017843
+t 1.5 EE 1538060 PFE95 6354683
+t 2 EE 1561477 PFE95 6424459
+t 2.5 EE 1436024 PFE95 5942528
+t 3 EE 1293233 PFE95 5346965
+t 3.5 EE 1035025 PFE95 4284020
+t 4 EE 775856 PFE95 3165354
+t 4.5 EE 405053 PFE95 1667413
+
+=== EXOTICS ===
+vanilla call 8.7395 down-and-in call (H<=K) 0.0917 down-and-out 8.6478
+vanilla put 6.7986 down-and-in put H=80 4.9956 down-and-out put 1.803
+MC daily-monitored DI put 4.7381 BGK shifted barrier 79.4149
+cash-or-nothing digital call pays 1:  0.4804
+call-spread replication 99/101 /2: 0.4804
+skew-adjusted digital with dsigma/dK=-0.002: 0.5571 (vega raw 38.33 )
+digital delta T 1 S 95 0.0195 | digital delta T 1 S 99 0.0193 | digital delta T 1 S 100 0.0192 | digital delta T 1 S 101 0.019 | 
+digital delta T 0.25 S 95 0.0365 | digital delta T 0.25 S 99 0.0397 | digital delta T 0.25 S 100 0.0395 | digital delta T 0.25 S 101 0.0389 | 
+digital delta T 0.0192 S 95 0.0274 | digital delta T 0.0192 S 99 0.136 | digital delta T 0.0192 S 100 0.1437 | digital delta T 0.0192 S 101 0.1334 | 
+digital delta T 0.004 S 95 0.0001 | digital delta T 0.004 S 99 0.2326 | digital delta T 0.004 S 100 0.3166 | digital delta T 0.004 S 101 0.2295 | 
+--- Asian ---
+Asian arith MC 5.2999 geo MC 5.1155 geo closed 5.0881 control-variate arith 5.2724 vanilla 8.7395 eff vol geo 0.1227
+--- Lookback floating-strike call, S=min=100 ---
+floating lookback call 15.5381 vs ATM vanilla 8.7395
+--- Quanto: foreign index, sigma_S 18%, sigma_X 9%, rho -0.3, rf 2.5%, q 2.5%, rd 4%, T=1 ---
+quanto drift adjustment -rho*sS*sX = 0.00486 forward multiplier 1.00487
+--- Var swap: vega notional 100k, K_vol 20, realised 25 ---
+realised 15 P&L long var -437500 vol-swap approx -500000
+realised 18 P&L long var -190000 vol-swap approx -200000
+realised 20 P&L long var 0 vol-swap approx 0
+realised 22 P&L long var 210000 vol-swap approx 200000
+realised 25 P&L long var 562500 vol-swap approx 500000
+realised 35 P&L long var 2062500 vol-swap approx 1500000
+--- Autocallable MC: 3y, annual obs, autocall 100%, coupon 8% p.a. memory-less paid on call, KI 60% at maturity (European), r 4%, q 2%, vol 20% ---
+vol 0.15 fair value % notional 99.62 call probs y1,y2,y3 [0.522, 0.131, 0.066] KI loss prob 0.018
+vol 0.2 fair value % notional 97.14 call probs y1,y2,y3 [0.496, 0.125, 0.066] KI loss prob 0.063
+vol 0.25 fair value % notional 94.05 call probs y1,y2,y3 [0.477, 0.121, 0.063] KI loss prob 0.118
+vol 20 with 80bp issuer spread discounting: 95.76
+coupon 0.06 value 95.38
+coupon 0.07 value 96.26
+coupon 0.08 value 97.14
+coupon 0.09 value 98.03
+coupon 0.1 value 98.91
+
+=== CONVERT GREEKS (smoothed: avg of 800/801-step TF trees, central diff h=$1) ===
+v0 1019.9 delta 14.252 shares/bond (71.3% of CR) gamma 0.2634 shares per $1 vega 6.08 $/volpt/bond cs01 -0.2457 $/bp/bond

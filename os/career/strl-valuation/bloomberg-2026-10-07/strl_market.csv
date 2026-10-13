@@ -1,0 +1,19 @@
+field,value,source
+last_price_usd,534.13,"Bloomberg ANR / EEO, 10/7/26 (screenshots image2, image3, image4)"
+consensus_12m_target_usd,822.0,"Bloomberg ANR, as of 10/07/26 (xlsx sheet Random Stats, screenshot image3); = mean of the 9 broker targets below excl. Zacks and Baptista (greyed)"
+buy_hold_sell,9/0/0,"Bloomberg ANR, as of 10/07/26 (xlsx sheet Random Stats, screenshot image3)"
+consensus_rating,5.0,"Bloomberg ANR, as of 10/07/26 (xlsx sheet Random Stats, screenshot image3)"
+return_potential_pct,53.9,"Bloomberg ANR, as of 10/07/26 (xlsx sheet Random Stats, screenshot image3)"
+ytd_high_close_usd_0604,993.74,Bloomberg GP chart YTD 12/31/25-10/7/26 (screenshot image4)
+ytd_low_close_usd_0108,297.62,Bloomberg GP chart YTD (screenshot image4)
+trailing_12m_pe,37.8,"Bloomberg EEO (screenshot image2), GAAP-reported trailing EPS basis"
+forward_12m_pe,23.69,Bloomberg EEO (screenshot image2)
+next_announcement,11/03/26 (E),Bloomberg EEO (screenshot image2)
+pe_fy26_multiples_screen,26.46,Bloomberg multiples screen (screenshot image1): differs from BI Peers 26.67x
+pe_fy27_multiples_screen,20.69,Bloomberg multiples screen (screenshot image1): differs from BI Peers 20.85x
+ev_ebitda_fy26_multiples_screen,17.69,screenshot image1
+ev_ebitda_fy27_multiples_screen,13.82,screenshot image1
+bf_pe_strl_vs_comps_avg,22.0x vs 19.6x,Bloomberg EQRV chart (screenshot image10)
+bf_ev_ebitda_strl_vs_comps_avg,14.7x vs 12.2x,Bloomberg EQRV chart (screenshot image11)
+shares_out_mm,30.6,Bloomberg ownership screen (screenshot image5)
+short_interest_pct_out,3.93,screenshot image5

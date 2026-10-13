@@ -1,0 +1,139 @@
+
+<section class="chapter" id="primer">
+  <div class="kicker">Chapter 1</div>
+  <h1>Primer: the vocabulary every desk assumes</h1>
+
+  <h2>1.1 Sell side vs buy side</h2>
+  <p>The line is drawn by <b>who provides liquidity and products, and who consumes them</b>.</p>
+  <table>
+    <tr><th></th><th>Sell side</th><th>Buy side</th></tr>
+    <tr><td><b>Who</b></td><td>Broker-dealers / investment banks: JPMorgan, Goldman Sachs, Morgan Stanley, Citi, Bank of America, Barclays, BNP Paribas, Deutsche Bank, UBS.</td><td>Asset managers (BlackRock, Vanguard, PIMCO, Fidelity), alternatives (Blackstone, KKR), hedge funds (Citadel, Millennium, Bridgewater), pensions, insurers, endowments, sovereign wealth funds.</td></tr>
+    <tr><td><b>Business model</b></td><td>Market-making and selling: quote two-way prices, underwrite securities, structure products, earn bid/offer, fees and structuring margin. Holds risk <i>temporarily</i> to serve clients.</td><td>Investing: takes positions to earn a return on capital it manages for its own investors. Holds risk <i>deliberately</i>.</td></tr>
+    <tr><td><b>Paid for</b></td><td>Turnover and risk management — revenue scales with client volume and the spread captured.</td><td>Performance — management and performance fees, scaled to AUM and returns.</td></tr>
+    <tr><td><b>S&amp;T roles</b></td><td>Sales (owns client relationships), trading (makes prices, manages the book), structuring, strats/quants.</td><td>Portfolio managers, buy-side traders (execute with dealers), analysts.</td></tr>
+  </table>
+  <div class="box intuition"><span class="label">Intuition</span>
+  The sell side "sells" liquidity: when PIMCO wants to receive fixed on $500mm of 10y swaps at 3pm, JPMorgan's rates desk quotes a price, takes the other side, and then hedges or works the risk down. The buy side "buys" that liquidity. Note the trap: a bank's own <i>asset management arm</i> (J.P. Morgan Asset Management, Goldman Sachs Asset Management) is buy side, even though the parent is a sell-side firm. And a hedge fund's "trader" is a buy-side trader who executes against sell-side dealers.</div>
+
+  <h2>1.2 Flow vs structured</h2>
+  <p><b>Flow</b> trading is high-volume, standardised, low-margin business: Treasuries, vanilla swaps, futures, listed options, FX spot and forwards. The trader's edge is pricing fast, managing inventory, and turning risk over quickly. P&amp;L ≈ (volume × bid/offer captured) minus hedging slippage.</p>
+  <p><b>Structured</b> (or "exotics") business is low-volume, bespoke, higher-margin: a note that pays 9% a year unless an index falls 40%, a callable range accrual, a cross-currency swap with an embedded FX option. The edge is designing something a client wants, pricing it with a model, and then risk-managing the residual exposures — often for years. P&amp;L ≈ day-one margin plus or minus how well the book is hedged over its life.</p>
+  <table>
+    <tr><th>Dimension</th><th>Flow</th><th>Structured / exotic</th></tr>
+    <tr><td>Margin per trade</td><td>Fractions of a bp (Treasuries) to a few bp (swaps)</td><td>Often 1–5% of notional on retail notes (ILLUSTRATIVE range)</td></tr>
+    <tr><td>Holding period of risk</td><td>Minutes to days</td><td>Months to the life of the trade (years)</td></tr>
+    <tr><td>Main skill</td><td>Market feel, inventory and hedging speed</td><td>Modeling, structuring, managing second-order risks</td></tr>
+    <tr><td>Pricing</td><td>Observable in the market</td><td>Model-derived; inputs (correlation, forward skew) partly unobservable</td></tr>
+  </table>
+
+  <h2>1.3 The four building blocks</h2>
+  <p>Almost every product in this guide is a combination of four contracts. Learn them as payoffs first.</p>
+  <figure>
+  <svg viewBox="0 0 640 170" width="640" height="170" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="10" fill="#222">
+      <!-- panel 1 forward -->
+      <rect x="5" y="5" width="150" height="150" fill="none" stroke="#c3ccd8"/>
+      <line x1="15" y1="90" x2="145" y2="90" stroke="#999"/><line x1="80" y1="20" x2="80" y2="145" stroke="#ddd"/>
+      <line x1="20" y1="140" x2="140" y2="25" stroke="#2b6cb0" stroke-width="2.2"/>
+      <text x="80" y="18" text-anchor="middle" font-weight="700">Long forward / future</text>
+      <text x="140" y="104" text-anchor="end">S_T</text><text x="84" y="100">K</text>
+      <!-- panel 2 long call -->
+      <rect x="165" y="5" width="150" height="150" fill="none" stroke="#c3ccd8"/>
+      <line x1="175" y1="110" x2="305" y2="110" stroke="#999"/>
+      <polyline points="180,118 240,118 300,48" fill="none" stroke="#2f855a" stroke-width="2.2"/>
+      <line x1="180" y1="110" x2="300" y2="110" stroke="#999"/>
+      <text x="240" y="18" text-anchor="middle" font-weight="700">Long call (net of premium)</text>
+      <text x="240" y="130" text-anchor="middle">K</text><text x="300" y="124" text-anchor="end">S_T</text>
+      <!-- panel 3 long put -->
+      <rect x="325" y="5" width="150" height="150" fill="none" stroke="#c3ccd8"/>
+      <line x1="335" y1="110" x2="465" y2="110" stroke="#999"/>
+      <polyline points="340,48 400,118 460,118" fill="none" stroke="#6b46c1" stroke-width="2.2"/>
+      <text x="400" y="18" text-anchor="middle" font-weight="700">Long put (net of premium)</text>
+      <text x="400" y="130" text-anchor="middle">K</text><text x="460" y="124" text-anchor="end">S_T</text>
+      <!-- panel 4 swap cash flows -->
+      <rect x="485" y="5" width="150" height="150" fill="none" stroke="#c3ccd8"/>
+      <text x="560" y="18" text-anchor="middle" font-weight="700">Receive-fixed swap</text>
+      <line x1="495" y1="85" x2="625" y2="85" stroke="#999"/>
+      <g stroke="#2b6cb0" stroke-width="2"><line x1="510" y1="85" x2="510" y2="55"/><line x1="540" y1="85" x2="540" y2="55"/><line x1="570" y1="85" x2="570" y2="55"/><line x1="600" y1="85" x2="600" y2="55"/></g>
+      <g stroke="#c05621" stroke-width="2"><line x1="510" y1="85" x2="510" y2="112"/><line x1="540" y1="85" x2="540" y2="122"/><line x1="570" y1="85" x2="570" y2="104"/><line x1="600" y1="85" x2="600" y2="118"/></g>
+      <text x="560" y="45" text-anchor="middle" fill="#2b6cb0">fixed K in (known)</text>
+      <text x="560" y="140" text-anchor="middle" fill="#c05621">floating SOFR out (unknown)</text>
+    </g>
+  </svg>
+  <figcaption>Figure 1.1 — Payoffs at expiry. Forwards and swaps are linear (symmetric); options are convex (one-sided).</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>Contract</th><th>What it is</th><th>Where it trades</th><th>Key pricing idea</th></tr>
+    <tr><td><b>Forward</b></td><td>Agreement today to buy/sell at price K on date T. No money changes hands at inception; settles once at T.</td><td>OTC (FX forwards are the biggest example)</td><td>No-arbitrage: F = S·e^{(r−q)T}. Borrow S, buy the asset, hold it, deliver — that cost <i>is</i> the forward.</td></tr>
+    <tr><td><b>Future</b></td><td>Exchange-traded, standardised forward that is <b>marked to market daily</b>: gains/losses settle every day as variation margin.</td><td>Exchanges (CME, ICE, Eurex), centrally cleared</td><td>≈ forward; differs when daily settlement correlates with rates (the <i>futures convexity adjustment</i>, Chapter 5).</td></tr>
+    <tr><td><b>Swap</b></td><td>Exchange a series of cash flows — e.g., fixed rate vs SOFR on a notional for 10 years. A strip of forwards.</td><td>OTC; standard swaps mostly cleared (LCH, CME)</td><td>Fixed rate set so PV(fixed) = PV(float) at inception.</td></tr>
+    <tr><td><b>Option</b></td><td>The <i>right</i> but not obligation to buy (call) or sell (put) at K. Buyer pays a premium.</td><td>Both: listed (CBOE, CME) and OTC</td><td>Price = discounted expected payoff under the risk-neutral measure; Black–Scholes/Black-76/Bachelier for vanillas.</td></tr>
+  </table>
+
+  <h4>Two identities you must be able to derive on a whiteboard</h4>
+  <div class="formula"><b>Forward price:</b> F₀ = S₀ · e^{(r − q)T}  ·  (r = funding rate, q = dividend/convenience yield)<br>
+  <b>Put–call parity (European):</b> C − P = S₀e^{−qT} − K e^{−rT}  ⇔  long call + short put = long forward struck at K</div>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  S = 100, K = 100, T = 1y, r = 4%, q = 0, σ = 20%. Black–Scholes gives C = 9.925, P = 6.004. Check parity: C − P = 3.921 and S − K·e^{−0.04} = 100 − 96.079 = 3.921. ✔ If a broker showed you C − P = 4.50, you would sell the call, buy the put, buy the stock and borrow K·e^{−rT}: a locked-in 0.58 per unit.</div>
+
+  <h2>1.4 OTC vs exchange-traded, clearing, margin and the ISDA</h2>
+  <p><b>Exchange-traded</b> contracts (futures, listed options) are standardised (size, expiry, strike), trade on a central order book, and are cleared by the exchange's clearing house. <b>OTC</b> ("over the counter") contracts are negotiated bilaterally between two parties, so they can be tailored — any notional, any date, any payoff — but each side faces the other's credit.</p>
+  <h4>Central clearing (CCPs)</h4>
+  <p>A <b>central counterparty</b> (CCP: LCH SwapClear, CME Clearing, ICE Clear, and FICC for Treasuries/repo) steps in between buyer and seller through <i>novation</i>: after clearing, each side faces the CCP, not each other. The CCP protects itself with a waterfall: the defaulter's initial margin → the defaulter's default-fund contribution → the CCP's own capital ("skin in the game") → the surviving members' default-fund contributions → further assessments. After 2008, G20 leaders committed (Pittsburgh, 2009) to clear standardised OTC derivatives through CCPs; in the US this became Title VII of Dodd-Frank, and the CFTC mandated clearing for standard interest-rate swaps and index CDS starting 2013. US Treasuries are next: the SEC's rule requires central clearing of eligible cash Treasury trades by <b>31 Dec 2026</b> and repo by <b>30 Jun 2027</b> (dates after the SEC's February 2025 one-year extension).</p>
+  <h4>Margin</h4>
+  <table>
+    <tr><th>Type</th><th>What it covers</th><th>How it's sized</th></tr>
+    <tr><td><b>Variation margin (VM)</b></td><td>Today's mark-to-market. The loser pays the winner the change in value, daily (or more often).</td><td>Exact MtM change. Settles the <i>current</i> exposure to ~zero.</td></tr>
+    <tr><td><b>Initial margin (IM)</b></td><td>The <i>potential</i> loss if the counterparty defaults and you need days to close out (the "margin period of risk", typically 5 days at a CCP, 10 days bilaterally).</td><td>CCP models (e.g., historical VaR / expected shortfall); bilateral trades use ISDA SIMM (sensitivity-based) under the uncleared margin rules (UMR), phased in 2016–2022.</td></tr>
+  </table>
+  <h4>ISDA Master Agreement and the CSA</h4>
+  <p>Every bilateral OTC relationship sits on an <b>ISDA Master Agreement</b> (the 1992 or 2002 form): standard legal terms for events of default, termination, and — crucially — <b>close-out netting</b>. Netting means that if a counterparty defaults, all trades under the Master collapse into one net amount rather than each being claimed separately. Without netting, a bank owed $100mm on trade A and owing $90mm on trade B would pay the $90mm in full and claim the $100mm in bankruptcy; with netting, it is owed $10mm. The <b>Schedule</b> customises the Master. The <b>Credit Support Annex (CSA)</b> is the collateral agreement: who posts, what collateral (cash, Treasuries), thresholds, minimum transfer amounts, the interest rate paid on cash collateral, and haircuts. CSA terms are the single biggest input to the XVA desk (Chapter 3).</p>
+
+  <h2>1.5 The SOFR transition (why every curve in this guide says "SOFR")</h2>
+  <p><b>LIBOR</b> was a daily survey of what panel banks <i>said</i> they would pay to borrow unsecured from other banks for 1 week to 12 months. Two problems: (1) it could be — and was — manipulated (the 2012 rate-rigging cases, with multi-billion-dollar fines), and (2) after 2008 the interbank unsecured term lending it claimed to measure barely existed, so it rested on judgment rather than transactions.</p>
+  <table>
+    <tr><th>Date</th><th>Event</th></tr>
+    <tr><td>June 2017</td><td>The Fed-convened Alternative Reference Rates Committee (ARRC) selects SOFR as its recommended USD alternative.</td></tr>
+    <tr><td>3 Apr 2018</td><td>The New York Fed begins publishing SOFR. CME lists SOFR futures the following month.</td></tr>
+    <tr><td>Oct 2020 / Jan 2021</td><td>CCPs switch USD discounting/price-alignment interest from Fed funds to SOFR; ISDA's IBOR Fallbacks Protocol takes effect 25 Jan 2021.</td></tr>
+    <tr><td>5 Mar 2021</td><td>FCA announces cessation dates; this fixes ISDA's fallback spread adjustments (e.g., 26.161bp for 3m USD LIBOR).</td></tr>
+    <tr><td>30 Jun 2023</td><td>Panel-bank USD LIBOR settings end. 1m/3m/6m continue as non-representative "synthetic" LIBOR for legacy contracts.</td></tr>
+    <tr><td>30 Sep 2024</td><td>Last publication of synthetic USD LIBOR; all 35 LIBOR settings have now permanently ceased.</td></tr>
+  </table>
+  <p><b>What changed economically.</b> SOFR (Secured Overnight Financing Rate) is the volume-weighted median rate on overnight Treasury repo — roughly $2 trillion-plus of daily transactions. It is <i>secured</i> (no bank credit risk), <i>overnight</i> (no term structure), and <i>transaction-based</i>. Consequences you'll meet in every chapter:</p>
+  <ul>
+    <li><b>Compounded in arrears.</b> A SOFR swap's floating coupon is the daily SOFR compounded over the period, known only at the end: Π(1 + SOFRᵢ·dᵢ/360) − 1. LIBOR was set at the start of the period.</li>
+    <li><b>OIS = the curve.</b> A SOFR swap <i>is</i> an overnight-indexed swap, so the projection curve and the (collateralised) discount curve are the same: back to "single-curve" pricing for vanilla USD swaps.</li>
+    <li><b>No credit component.</b> SOFR can fall in a crisis when bank credit spreads rise (flight to quality). Banks lending at SOFR + spread lost the natural hedge LIBOR gave them — the reason credit-sensitive alternatives (BSBY, Ameribor) were proposed, with limited uptake.</li>
+    <li><b>Term SOFR</b> (CME's forward-looking 1/3/6/12m rates, derived from SOFR futures) exists for loans, but ARRC best practice restricts its use in derivatives to hedging term-SOFR loans.</li>
+  </ul>
+
+  <h2>1.6 The Greeks, DV01 and CS01</h2>
+  <p>A desk doesn't manage "positions"; it manages <b>sensitivities</b>. Every desk report is a table of these.</p>
+  <table>
+    <tr><th>Greek</th><th>Definition</th><th>Intuition</th><th>Units on a risk report</th></tr>
+    <tr><td><b>Delta Δ</b></td><td>∂V/∂S</td><td>How many shares (or how much DV01) the position is "like". Hedge by trading −Δ of the underlying.</td><td>shares, or $ delta = Δ·S</td></tr>
+    <tr><td><b>Gamma Γ</b></td><td>∂²V/∂S²</td><td>How fast delta changes. Long gamma: you buy low and sell high when you re-hedge. Short gamma: the opposite.</td><td>Δ change per $1 (or per 1% move)</td></tr>
+    <tr><td><b>Vega ν</b></td><td>∂V/∂σ</td><td>Exposure to implied volatility. Long options = long vega.</td><td>$ per 1 vol point</td></tr>
+    <tr><td><b>Theta Θ</b></td><td>∂V/∂t</td><td>Time decay. Long gamma pays for itself through negative theta.</td><td>$ per day</td></tr>
+    <tr><td><b>Rho ρ</b></td><td>∂V/∂r</td><td>Rate sensitivity of an option.</td><td>$ per 1bp or 1%</td></tr>
+    <tr><td><b>DV01</b> (PV01, BPV)</td><td>Change in value for a 1bp parallel move in rates</td><td>"Dollar value of an 01" — the rates desk's delta.</td><td>$ per bp</td></tr>
+    <tr><td><b>CS01</b></td><td>Change in value for a 1bp move in credit spread</td><td>Credit delta. Long bonds / sold CDS protection lose when spreads widen.</td><td>$ per bp</td></tr>
+  </table>
+  <div class="box ex"><span class="label">Worked example — Greeks of an ATM call <span class="tag">ILLUSTRATIVE</span></span>
+  Same option (S = K = 100, T = 1, r = 4%, σ = 20%): d₁ = 0.30, d₂ = 0.10. Δ = N(d₁) = 0.618; Γ = n(d₁)/(Sσ√T) = 0.0191 per $1; ν = S·n(d₁)·√T = 0.381 per vol point; Θ = −0.0161 per day. On 10,000 calls: $ delta = 0.618 × 10,000 × $100 = $618k; a $1 rally changes delta by 191 shares; one vol point is worth $3,814; one day of decay costs $161.</div>
+
+  <h4>The one equation that explains option trading</h4>
+  <p>For a delta-hedged option, the Black–Scholes PDE gives Θ + ½σ²S²Γ + rSΔ − rV = 0. Rearranged into P&amp;L over a small step dt, the hedged position earns:</p>
+  <div class="formula">Daily P&amp;L of a delta-hedged option ≈ ½ · Γ · S² · (σ²<sub>realised</sub> − σ²<sub>implied</sub>) · dt  =  ½·Γ·(ΔS)² + Θ·dt  (ignoring financing)</div>
+  <p>Read it twice. If you are <b>long gamma</b> you lose theta every day and win back ½Γ(ΔS)² when the underlying moves. You profit if the stock realises more volatility than the vol you paid. Every desk in this guide is, at heart, running this trade on something: the convert desk is long gamma on stocks, the exotics desk is short or long gamma near barriers, the rates options book is long or short gamma on swap rates.</p>
+
+  <h4>DV01 and CS01 sign conventions (state them every time)</h4>
+  <p>DV01 is usually quoted as a <i>positive</i> number for a long bond: "$806 per bp per $1mm" means you <i>lose</i> $806 per $1mm face if yields rise 1bp. A receive-fixed swap behaves like a long bond; pay-fixed like a short bond. CS01 is the same idea for spreads. In interviews, say the sign out loud: "I'm long $80k DV01, so I make $80k if 10y yields fall a basis point."</p>
+
+  <h2>1.7 P&amp;L attribution — the common skeleton</h2>
+  <p>Every desk explains yesterday's P&amp;L by a Taylor expansion of its book value V(S, σ, r, s, t) over the day:</p>
+  <div class="formula">ΔV ≈ Δ·ΔS + ½Γ·(ΔS)² + ν·Δσ + Θ·Δt + DV01·Δr + CS01·Δs + (cross terms) + new-deal P&amp;L + unexplained</div>
+  <p>Plus two items that aren't Greeks: <b>carry</b> (coupon or fixed-leg accrual minus funding cost — what you earn if nothing moves) and <b>roll-down</b> (the price change from a bond or swap aging along an unchanged curve). A large "unexplained" line is a red flag: either a risk isn't being captured or a mark is wrong. Product control (the finance function) signs off on this every day; traders who can't explain their P&amp;L lose their limits.</p>
+</section>

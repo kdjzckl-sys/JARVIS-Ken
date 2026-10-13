@@ -1,0 +1,13 @@
+ticker,field,value,source
+STRL,close_10_07_26,534.13,"Yahoo chart API, pulled 10/12/26; ties to Bloomberg 534.13"
+EME,close_10_07_26,784.66,"Yahoo chart API, pulled 10/12/26 (no peer price in the Bloomberg export)"
+FIX,close_10_07_26,1741.36,"Yahoo chart API, pulled 10/12/26"
+IESC,close_10_07_26,308.83,"Yahoo chart API, pulled 10/12/26"
+MYRG,close_10_07_26,313.08,"Yahoo chart API, pulled 10/12/26"
+MTZ,close_10_07_26,223.37,"Yahoo chart API, pulled 10/12/26"
+PWR,close_10_07_26,701.07,"Yahoo chart API, pulled 10/12/26 (excluded peer, memo)"
+DY,close_10_07_26,282.46,"Yahoo chart API, pulled 10/12/26 (excluded peer, memo)"
+GVA,close_10_07_26,114.67,"Yahoo chart API, pulled 10/12/26 (excluded peer, memo)"
+STRL,52w_high_intraday_0604_26,1005.68,Yahoo chart API daily highs 10/6/25-10/8/26; unchanged on a 10/7 window
+STRL,52w_low_intraday_1217_25,281.58,Yahoo chart API daily lows; unchanged on a 10/7 window
+UST10Y,cmt_10_07_26_pct,5.28,"U.S. Treasury daily par yield curve CSV, 10/7/26 (10/9: 5.24, 10/8: 5.22)"

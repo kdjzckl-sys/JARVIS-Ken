@@ -1,0 +1,1813 @@
+{
+"names": [
+"AI Raghavan",
+"AK Belfatto",
+"AL Sanbower",
+"Aadi Thayyar",
+"Aaron Price",
+"Abe Ejilemele",
+"Abe Kasbo",
+"Adam Dukoff",
+"Adam Howard",
+"Adam Warner, M.B.A.",
+"Adeel Quraish",
+"Aidan Kelly",
+"Aidan Kelly's",
+"Aisling Ryan",
+"Aiysha (AJ) Johnson",
+"Al Soricelli",
+"Alan Kirshenbaum",
+"Alan Xu",
+"Albert Savastano, CFA, CPA",
+"Alejandro Cuadrado",
+"Alessio Muscara",
+"Alex Kemmsies",
+"Alex Kim",
+"Alex Sagal",
+"Alexa Brennan",
+"Alexander Fleiss",
+"Alexis Bancroft",
+"Alexis Pani",
+"Alice Milligan",
+"Alina Golant",
+"Alisa Coren Norris",
+"Alison Kruse",
+"Aliyah Sahqani",
+"Allan Garcia",
+"Alonso B. Tangarife",
+"Alyssa Collazo",
+"Aman Nimse",
+"Amanda McLaughlin",
+"Ambrose Nardulli",
+"Amit Chandra",
+"Amrita G. Tiwari, CFA",
+"Amy Elizabeth Reichard",
+"Amy Jo Kim",
+"Amy Silvestri Hunter",
+"Ana Claire Piacentini",
+"Anders Opitz",
+"Andre Moriak",
+"Andrea Hebel",
+"Andrea T.",
+"Andres Falcon Gimenez",
+"Andrew Aguilera",
+"Andrew B. Dinnhaupt",
+"Andrew Felbinger",
+"Andrew Harnischfeger",
+"Andrew Mancini",
+"Andrew Youngberg",
+"Andy Matuschak",
+"Angelika Sekulic",
+"Anika Kirs",
+"Aniyah Moses",
+"Ankit Srivastava",
+"Annabelle Bexiga",
+"Anne-Laure Le Cunff",
+"Annie Seelaus",
+"Anselmo Reyes",
+"Ansh Vakharia",
+"Anthony (Tony) McDevitt",
+"Anthony Gonzalez, MBA",
+"Anthony Megaro",
+"Anthony Rizzo",
+"Anthony Russo",
+"Antonio Casale",
+"Ari Rubenstein",
+"Ashar Mahboob",
+"Ashley Jefferson",
+"Ashley Stamboulian",
+"Ashley Teti",
+"Ashley Ye",
+"Ashok Kumar Muthusamy",
+"Aubrey Amatelli",
+"Audrey Costabile",
+"Austin Joseph",
+"Autumn Qiu",
+"Avi Schiffmann",
+"Ayisha Miles",
+"BJ Fogg",
+"BNY Investments",
+"Barbara Mucha",
+"Barry S. Fox",
+"Beacon Pointe Advisors",
+"Beacon Trust",
+"Beck Pierce",
+"Behnood Noei",
+"Ben Blander",
+"Ben Steiner",
+"Benjamin Lowe",
+"Benjamin Seelaus",
+"Benjamin Segal",
+"Bertha Gallardo",
+"Bessemer Trust",
+"Bianca Sanchez",
+"Bill Catalano",
+"Bill Cody",
+"Blake Gwinn",
+"Blue Owl",
+"Bob F. Muscillo",
+"Bob Muscillo",
+"Bonnie Evans",
+"Brad Carpenter",
+"Brandon Vazquez",
+"Bret Kaye",
+"Brett Christian-Burgess",
+"Brian C. Joho",
+"Brian D. Arsenault",
+"Brian Driber",
+"Brian Gelber",
+"Brian J. Pyhel",
+"Brian Sumereau",
+"Brown Advisory",
+"Bruce Kirshenbaum",
+"Bryan J. Jakovcic",
+"Bryan Liu",
+"C. Penn Redpath",
+"CFA Society New York",
+"Cactus Raazi",
+"Cameron Balatbat",
+"Cameron Berg",
+"Carlos Merino",
+"Carol Doyle",
+"Caroline Weeks",
+"Carter McIntosh",
+"Casey L. Gocel",
+"Cate Clancy",
+"Cathleen C. Mack",
+"Cathleen Mack",
+"Cecily Mak",
+"Celeste Wright Harris",
+"Cerity Partners",
+"Cesar Orosco",
+"Charles H. Mayer",
+"Charles Keates",
+"Charlie E. Harkin",
+"Chase Hutson",
+"Cherie Leanza",
+"Cheryl Glory",
+"Cheryl Lynn Glory",
+"Cheryl Stallings",
+"Chris Edwards",
+"Chris Reinberg",
+"Christakis \"Chris\" Droussiotis",
+"Christiana Foglio",
+"Christina Beaumont",
+"Christine Cappabianca",
+"Christine Milano",
+"Christopher (Chris) Bury",
+"Christopher A. Rotio",
+"Christopher Gerne",
+"Christopher Hannon",
+"Christopher John Oelz",
+"Christopher L. Stout",
+"Christopher M. Trainor",
+"Christopher Oelz",
+"Christopher Salvato",
+"Christopher T. Bracco",
+"Chrys Bader",
+"Clara May Bradbury",
+"Clare Donnelly",
+"Claudia Ko",
+"Colin McKenna",
+"Colton Zoellner",
+"Constantin Iulian Radoi (publishes as J. Constantine)",
+"Corey Hoffstein",
+"Cristina Hill",
+"Dan Connell",
+"Dan Davidowitz",
+"Dana M. Peterson",
+"Daniel A. Suckerman",
+"Daniel Cunha",
+"Daniel Hibshman",
+"Daniel Hoffman",
+"Daniel M. Kennedy",
+"Daniel Prezioso",
+"Daniel Reid Cahn",
+"Daniel Ribeiro",
+"Daniel Rossi",
+"Daniel W. Chen",
+"Danielle Grayson",
+"Danielle Zanzalari",
+"Danielle Zanzalari, Ph.D.",
+"Dara Ladjevardian",
+"Darlene Flagg",
+"Dave Radparvar",
+"Dave Rible",
+"David Arrabito",
+"David Celestino Colas Romanos",
+"David Fritz",
+"David Hudak",
+"David Knutson",
+"David L. Dineen",
+"David Silber",
+"David Vogel",
+"David William Bradley",
+"Dean Carl Curnutt",
+"Debra Lee Surface",
+"Dennis De Almeida",
+"Dennis Santangelo",
+"Dennison T. Veru",
+"Denzel Boateng",
+"Derek Godwin",
+"Destiny Hance",
+"Desyre Chinyere Blackburn",
+"Dev Kewlani",
+"Devang Patel",
+"Devin Fitzgerald",
+"Diana Rios",
+"Dickson Pau",
+"Dirk Willer",
+"Donna Reino",
+"Dorothy Lee",
+"Douglas Friedman",
+"Douglas Tomson",
+"ETP Forum",
+"Ed Martinez",
+"Edward Cerny",
+"Edward Graber",
+"Edward J. Bishof",
+"Edward J. Lithgow",
+"Edward J. Zychowicz",
+"Edward N.W. Aw",
+"Elaine A. Rocha",
+"Eleanor Kubacki",
+"Elena Khoziaeva, CFA",
+"Elisabeth Kirby",
+"Elizabeth Lyndon",
+"Emily L. Wood",
+"Emir Erkenkalkan",
+"Eric Guevara",
+"Eric H. Waser",
+"Eric Swanson",
+"Erik Swanson",
+"Erika Ota Liedtke",
+"Erin Lyons",
+"Evan Schwartzberg",
+"Evgeny Gaevoy",
+"F. Robert Candella",
+"Fai Nur",
+"Fanli Jia",
+"Feddie Strickland",
+"Ferlanda Fox Nixon, Esq.",
+"Fernando Paez Gonzalez",
+"Focus Partners Wealth",
+"Form ADV Part",
+"Frank DeVito",
+"Frank E. McKenna",
+"Frank McKenna",
+"Frank T. Cannone",
+"Frederick Herrmann",
+"Frederick Herrmann CFA CPA",
+"Gabe Levine",
+"Gabe Russell",
+"Gabino Roche Jr.",
+"Gabriel Palmieri Barakat",
+"Gabriela Redhead",
+"Gail Friedberg Rottenstrich",
+"Gareth John Davies",
+"Gary Cameron",
+"Gary Horbacz",
+"Gauri Gupta",
+"General Atlantic",
+"Gianna Carchia",
+"Gianni Del Sontro",
+"Gideon Pell",
+"Giovanna Notaro",
+"Golub Capital",
+"Grant Lucking",
+"Grayson Stier",
+"Gregg Novek",
+"Gregory Rosta",
+"Gregory Smallwood",
+"HPS Investment Partners",
+"Hamilton Lane",
+"Han Wang",
+"Hannah Figueroa",
+"Helene Sing",
+"Henry Demetrius",
+"Henry Dyer",
+"Henry F. D'Alessandro",
+"Henry Steck",
+"Himayani Puri",
+"Hitesh Mittal",
+"Hongfei Frank Tang",
+"Hugo Barth",
+"Ian Mehok",
+"Ian Rhodes",
+"Ibrahima Diagne",
+"Ingrid Tierens, PhD, CFA",
+"Ionut Florescu",
+"Is Seton Hall's",
+"Ishan Deshpande",
+"Ivan Sirotkin",
+"Izaac Brook",
+"J. Michael Fischer Jr.",
+"J.P. Morgan Private Bank",
+"Jack Ortner",
+"Jackson Gutenplan",
+"Jake Kohler",
+"James Calechman",
+"James Chiu",
+"James Cochran",
+"James Hamilton Furey",
+"James L. Herbst",
+"James M. Murphy",
+"James P. Cullen",
+"James P. Furey",
+"James Pruskowski",
+"Jamie Fiore Higgins",
+"Janaki Haddad",
+"Janney Montgomery Scott",
+"Jason Bram",
+"Jason Doneger",
+"Jason G. Oliveira",
+"Jason Philosophos",
+"Jason Wong",
+"Jay Azhang",
+"Jaykumar Shiyani",
+"Jean M. Stoloff",
+"Jeff Garofano",
+"Jena Angeliadis",
+"Jenna Sledjeski",
+"Jennifer Itzkowitz",
+"Jennifer Jordan",
+"Jennifer Taboada",
+"Jennison Associates",
+"Jens Foehrenbach",
+"Jerry Lu",
+"Jerry Weidner",
+"Jessica Moran",
+"Jessica Rabe",
+"Jill Bier",
+"Jim Kirkos",
+"Jim O'Brien",
+"Joanna Wang",
+"Jocelin Singer",
+"Jodie Gunzberg",
+"Jody Parker",
+"Joe Gomes",
+"Joe Guzowski",
+"Joe Testa",
+"John A. Papa",
+"John Alexander Ogrodnick",
+"John Gonnella",
+"John J. Lehner",
+"John Kinahan",
+"John Klimowich",
+"John Lehner",
+"John Maxwell",
+"John N. Colantoni",
+"John Novak",
+"John Ogrodnick",
+"John Panin",
+"John Ramsay",
+"John Rohe",
+"John Ryan",
+"John Saccoman",
+"John Stein",
+"Johnny Mak",
+"Jonathan Berg",
+"Jonathan Berger",
+"Jonathan Bersch",
+"Jonathan Siegel",
+"Jordan Rosenhouse",
+"Jorge Suarez",
+"Joseph A. Belfatto",
+"Joseph Belfatto",
+"Joseph Bracco",
+"Joseph Brecher",
+"Joseph Khalil",
+"Joseph R. Cassanelli",
+"Joseph R. Pecoraro",
+"Joseph Saluzzi",
+"Joseph Sellitto",
+"Joseph Vehec",
+"Joseph W. Ferraro III",
+"Joshua Becker",
+"Joti Balani",
+"Juan Sebastian Agudelo",
+"Julia Grugan",
+"Julian Gonzalez-Murphy",
+"Julian Leone",
+"Julian Togelius",
+"Julius Rees",
+"Justin Foley",
+"Justin Ihnken",
+"Justin Quan",
+"Justin Schack",
+"Kangzhen (Ken) Xie",
+"Katherine Lombardi",
+"Kathleen S. Ellis",
+"Katie Kolchin, CFA",
+"Katie Mullen",
+"Kaylyn Sanbower",
+"Ken D'Souza, CFA",
+"Ken Freeman",
+"Ken Nguyen",
+"Kenneth D. McPherson III",
+"Kenneth Moore",
+"Kenneth Windheim",
+"Kevin Beneventine",
+"Kevin Corcoran",
+"Kevin Flanagan",
+"Kevin L. Haney",
+"Kevin McPartland",
+"Kevin Thomas Grier",
+"Kimberly Russell",
+"Kimberly Unger",
+"Kirloes Gerges",
+"Kris Laskarzewski",
+"Krista Olson",
+"Kristina Ruggeri",
+"Kristopher Vasquez",
+"Lacie Smith",
+"Larry Tabb",
+"Lauren Galan",
+"Lauren Marissa Steiner",
+"Lauren Wainer",
+"Laurence Saul",
+"Laurie McMullen",
+"Leah G. Traub",
+"Leiya Istambouli",
+"Leo J. Zatta",
+"Liam Coohill",
+"Liat Krawczyk",
+"Lila Barker",
+"Lincoln International",
+"Loop Capital",
+"Louis A. Sarno",
+"Lubna Lundy",
+"MFA Ops",
+"Madison Ryder",
+"Mahi Patel",
+"Malik Olayiwola",
+"Marcelo Espa\u00f1a",
+"Maria Scaminaci",
+"Mario Damasceno",
+"Mark DeVincentis",
+"Mark Gatto",
+"Mark Heron",
+"Mark Holtzman, Ph.D., CPA",
+"Mark Janiak",
+"Mark Kuehn",
+"Mark Morrison",
+"Mark Reichman",
+"Mark Schild",
+"Mark Stodden",
+"Mark Walier",
+"Marlene Timberlake D'Adamo",
+"Martin Tuchman",
+"Mary Beth Powers",
+"Mary Pat Christie",
+"Mary Pat Moriarty",
+"Matt Haraburda",
+"Matt Kirnan",
+"Matt Schlindwein",
+"Matthew A. Johnson",
+"Matthew Bennett",
+"Matthew Burns, CFA",
+"Matthew McNeilly",
+"Matthew Raab",
+"Matthew Raskin",
+"Matthew Salotti",
+"Matthew Salzillo",
+"Matthew Scott",
+"Matthew Shea",
+"Matthew Sosland",
+"Matthew Tirabasso",
+"Matthew W. Wright",
+"Max Dama",
+"Mayank Saxena",
+"Megan Elizabeth Pemati",
+"Megan Gordon",
+"Mehmet S. Kinak",
+"Melissa Rosario",
+"Meryl A.G. Gonchar",
+"MetLife Investment Management",
+"Michael Burgio",
+"Michael Carswell",
+"Michael Chizmar",
+"Michael Distenfeld",
+"Michael Finck",
+"Michael Formisano",
+"Michael Giordano",
+"Michael Gonnella",
+"Michael Gormally",
+"Michael Hamilton",
+"Michael J. Carswell",
+"Michael Meagher",
+"Michael Ojo",
+"Michael P. Donelan",
+"Michael Perilli",
+"Michael Porcaro, CFA",
+"Michael Radin",
+"Michael Rauchman",
+"Michael Rispoli",
+"Michael Rucker",
+"Michael Van Ter Sluis",
+"Michael Waldron",
+"Michalis Onisiforou",
+"Micheal Brown",
+"Michele Henson",
+"Michele Siekerka",
+"Michelle A. Schaap",
+"Mike Colonnese",
+"Mike Longo",
+"Misha Malyshev",
+"Mitchell Barnes",
+"Molly Deale Kramer",
+"Monica Lojano",
+"Monte Tarbox",
+"Morgan Stanley",
+"Muhammed Y\u00f6na\u00e7",
+"Namesh Hansjee",
+"Nathan Kahl",
+"Nayeem Azan",
+"Neil Ascione",
+"Nelson Pe\u00f1a",
+"New Canaan Society",
+"Nicholas Nelson",
+"Nick Malefyt",
+"Nicole Abenante",
+"Nicole Olaya",
+"Nicole Torskiy",
+"Nicolle Brescia",
+"Nikolai Marquis",
+"Oc\u00e9ane Payne",
+"Olden Lane",
+"Omayra Arocho",
+"Oscar Gaspar Alvaro Simon",
+"Owen Engbretson",
+"PGIM Real Estate",
+"PGIM US",
+"PJT Partners",
+"Pablo Rama Curiel",
+"Paige Fisher",
+"Patricia Lopez Barrera",
+"Patricia M. Haverland",
+"Patrick D. Roche",
+"Patrick Migliaccio",
+"Patrick Murphy",
+"Paul Alzapiedi",
+"Paul DiMauro Jr.",
+"Paul Duffy",
+"Paul E. D'Andrea",
+"Paul J. Griswold",
+"Paul Johnson",
+"Paul Tscherednikov",
+"Paul V. Scura",
+"Paul White",
+"Pavel Vaynshtok",
+"Peapack Private",
+"Perry Sutton",
+"Peter Chang",
+"Peter J. Lencki",
+"Peter Roselle",
+"Peter Sigismondi",
+"Peter T. Wakiyama",
+"Peter Tchir",
+"Peter Yianilos",
+"Petter N. Kolm",
+"Phil Mackintosh",
+"Philip Saunders",
+"Philippe Khuong-Huu",
+"Phyllis Hansell",
+"Piper Sandler",
+"Prachi Makkar",
+"Pravina Raghavan",
+"Quinten Farmer",
+"Rachel Andreassian",
+"Raisa Ojeda",
+"Ramez Nashed",
+"Ramirez Asset Management",
+"Ravi Doshi",
+"Raymond D. Potter",
+"Raymond Potter",
+"Reha Tutuncu",
+"Reid Malley",
+"Reid Noch",
+"Rich Callaghan",
+"Richard \"Rich\" Gerdy Jr.",
+"Richard Gill",
+"Richard Nicholas Zobkiw, Jr.",
+"Rob Creamer",
+"Robert (Rob) Fine",
+"Robert Bacon",
+"Robert E.",
+"Robert Frank Torres",
+"Robert P. Fetch",
+"Robert R. Teeter",
+"Robert Starosciak",
+"Robert Torcivia",
+"Roger Foltynowicz",
+"Ronald Matthew Mushock",
+"Rory Cummings",
+"Rose Liao",
+"Rutesha Patel",
+"Ryan K. Duffy",
+"Ryan Nuno McNeilly",
+"Ryan P Moran",
+"Ryuta Makino",
+"SEC EDGAR",
+"Saeid Fard",
+"Sal Benigno",
+"Sameer Samana, CFA",
+"Samir Popatlal Patel",
+"Samuel Kihuguru",
+"Sander Gerber",
+"Sandhya Espitia",
+"Sandra L. Richards",
+"Sang H. Han",
+"Sarah Hart",
+"Sari Azout",
+"Scott Goodwin",
+"Scott J. Motta",
+"Scott Kirwin",
+"Scott Posner",
+"Scott Schermerhorn",
+"Sean Dadashi",
+"Sean Maguire",
+"Sean McLain",
+"Sergio Ferreira",
+"Seth Finkel",
+"Seton Hall",
+"Seton Hall Athletics",
+"Seton Hall Magazine",
+"Shamara Gatling-Davila",
+"Shannon Fitzgerald",
+"Shaun Nicholson",
+"Shaun P. Nicholson",
+"Shawn Matthews",
+"Shelly Brown",
+"Shen Zhang",
+"Shirley Pezantes",
+"Shoaib Khan",
+"Shreya Panisetty",
+"Siguler Guff",
+"Sivan Albagli-Kim",
+"Sneha Parthasarathy",
+"Solomon Partners",
+"Stephanie Casano",
+"Stephanie Hauge",
+"Stephen A. Lovelette",
+"Stephen Corson",
+"Stephen E. Donati",
+"Stephen M. Liberatore, CFA",
+"Stephen R. Gebhardt",
+"Stephen Roche",
+"Steve Karl",
+"Steven G. Mlenak",
+"Steven Nicholas Catudal",
+"Steven Pomponio",
+"Steven V. Tan",
+"Stone Point",
+"StoneX Prime Services",
+"Student-Athlete Networking Night",
+"Susan Scherreik",
+"Svetlana Nagirner",
+"Taig Singh",
+"Tanya Kitaigorovski",
+"Ted J. Kanarek",
+"Tendai Ndoro, PhD",
+"Tessa Benson-Greenwald",
+"The Buccino Leadership Institute",
+"The Jim",
+"The Murray Leadership Forum",
+"The Stillman Exchange",
+"The Student Managed Investment",
+"Theodore Vogel",
+"Thomas Disbrow",
+"Thomas Feng",
+"Thomas J.",
+"Thomas L. Tran",
+"Tim Aumueller",
+"Tim Connolly",
+"Tim Magnusson",
+"Timothy Kolesaire",
+"Timothy M. Maher",
+"Timothy Maher",
+"Toby Shea",
+"Tom Damico",
+"Tom Hutchinson",
+"Tom Kerr, CFA",
+"Tom Kosinski",
+"Troy Prince",
+"Tucker Silva",
+"Tyler Gellasch",
+"Vail Hartman",
+"Valerie Bogard",
+"Vina (Tailor) Reddy",
+"Vina Reddy",
+"Vincent Della Volpe",
+"Vincent Sinisi",
+"Vineer Bhansali",
+"Viral Naik",
+"Viswa Viswanathan, Ph.D.",
+"Volodymyr Kmetyk",
+"Warburg Pincus",
+"Wealthspire Advisors",
+"Will Aarons",
+"William B. Aimetti",
+"William Blair",
+"William Fink",
+"William Joseph Gildea IV",
+"William M. Collopy",
+"William M. Staats",
+"William P. Nicoletti",
+"Wilmington Trust's",
+"Xiaoqing Eleanor Xu",
+"Yelena Shulyatyeva",
+"Yesim Tokat-Acikel, Ph.D.",
+"Yevhenii Kovalenko",
+"Yu-kai Chou",
+"Zach Yadegari",
+"Zane Keller"
+],
+"firms": {
+"ATM Capital": [
+"andrew-mancini.md"
+],
+"Academy Securities, Inc.": [
+"peter-tchir.md"
+],
+"Academy Securities, Inc. (FINRA CRD 17433), 622 Third Ave, New York, NY": [
+"chris-bury.md"
+],
+"Allied Title LLC (Chester, NJ)": [
+"brian-driber.md"
+],
+"Alphadyne Asset Management LP (SEC CRD 154176), New York, NY": [
+"philippe-khuong-huu.md"
+],
+"Alpine Associates Management Inc. \u2014 249 Royal Palm Way, Suite 400, Palm Beach, FL 33480": [
+"colton-zoellner.md"
+],
+"AmeriVet Securities (New York, NY)": [
+"anselmo-reyes.md",
+"jason-wong.md"
+],
+"Argus Research": [
+"kristina-ruggeri.md"
+],
+"Associated Construction Contractors of New Jersey (ACCNJ), Edison NJ": [
+"shamara-gatling-davila.md"
+],
+"B2C2 (US office, 101 Hudson Street, Jersey City NJ)": [
+"cactus-raazi.md"
+],
+"BBVA": [
+"allan-garcia.md",
+"denzel-boateng.md"
+],
+"BBVA (Global Market Strategy)": [
+"david-fritz.md",
+"fernando-paez-gonzalez.md",
+"michalis-onisiforou.md",
+"volodymyr-kmetyk.md"
+],
+"BBVA (Global Market Strategy, London)": [
+"clara-may-bradbury.md",
+"pablo-rama-curiel.md"
+],
+"BBVA (Global Market Strategy, New York)": [
+"alejandro-cuadrado.md"
+],
+"BBVA (Global Markets QIS)": [
+"david-colas-romanos.md",
+"oscar-gaspar-alvaro-simon.md",
+"patricia-lopez-barrera.md"
+],
+"BBVA CIB (New York)": [
+"jaykumar-shiyani.md",
+"sang-han.md",
+"svetlana-nagirner.md"
+],
+"BMO Capital Markets": [
+"vail-hartman.md"
+],
+"BNP Paribas Securities Corp.": [
+"alexa-brennan.md"
+],
+"Bank of America": [
+"alison-kruse.md",
+"christina-beaumont.md",
+"henry-demetrius.md"
+],
+"Barclays": [
+"ishan-deshpande.md"
+],
+"Baruch College, Zicklin School of Business (CUNY)": [
+"gideon-pell.md"
+],
+"Baruch College, Zicklin School of Business (CUNY) \u2014 Baruch Investment Management Group": [
+"nayeem-azan.md"
+],
+"Belle Haven Investments, L.P. (Rye Brook, NY)": [
+"andres-falcon-gimenez.md",
+"kevin-beneventine.md"
+],
+"Belvedere Trading": [
+"tom-hutchinson.md"
+],
+"Bessemer Trust": [
+"edward-aw.md"
+],
+"BestEx Research": [
+"hitesh-mittal.md"
+],
+"BlackRock": [
+"aniyah-moses.md",
+"vina-reddy.md"
+],
+"Blackstone": [
+"ben-steiner.md",
+"mark-janiak.md"
+],
+"Blaylock Van, LLC (New York, NY)": [
+"oceane-payne.md"
+],
+"Bloomberg Intelligence": [
+"jackson-gutenplan.md",
+"larry-tabb.md"
+],
+"Bolivar HR Consulting LLC (West Orange, NJ)": [
+"matt-kirnan.md"
+],
+"Brean Capital, LLC, New York, NY": [
+"rob-fine.md"
+],
+"Bridgeway Capital Management (20 Greenway Plaza, Suite 930, Houston, TX 77046)": [
+"elena-khoziaeva.md"
+],
+"Broadridge Financial Solutions": [
+"amy-reichard.md"
+],
+"Brownstone Investment Group, LLC (FINRA firm 43884), New York, NY": [
+"tony-mcdevitt.md"
+],
+"C.L. King & Associates, Inc. (Albany, NY)": [
+"laurie-mcmullen.md"
+],
+"CJS Securities, Inc. \u2014 50 Main Street, Suite 325, White Plains, NY 10606": [
+"will-gildea.md"
+],
+"CP Engineers, Architecture & Environmental Services": [
+"stephen-donati.md"
+],
+"CREDA NJ (Commercial Real Estate Development Association, New Jersey chapter \u2014 formerly NAIOP New Jersey)": [
+"ayisha-miles.md"
+],
+"CTM Asset Management (the CLO management business of Chatham Asset Management), Chatham, New Jersey": [
+"matthew-sosland.md"
+],
+"Cal AI": [
+"zach-yadegari.md"
+],
+"Cantor Fitzgerald & Co.": [
+"giovanna-notaro.md"
+],
+"CastleOak Securities, L.P. (3 World Financial Center, New York, NY)": [
+"robert-bacon.md"
+],
+"Cboe Global Markets": [
+"bill-cody.md"
+],
+"Chiesa Shahinian & Giantomasi PC (CSG Law), Roseland, NJ": [
+"michelle-schaap.md"
+],
+"Citadel Securities, LLC": [
+"david-silber.md"
+],
+"Citi": [
+"peter-chang.md"
+],
+"Citi (Institutional Clients Group)": [
+"shreya-panisetty.md"
+],
+"Citigroup Global Markets Inc.": [
+"joshua-becker.md"
+],
+"Citigroup Global Markets Inc. \u2014 FINRA CRD 5030637, status Active, no disclosures; New York, NY 10013": [
+"dirk-willer.md"
+],
+"Coalition Greenwich": [
+"audrey-costabile.md",
+"kevin-mcpartland.md"
+],
+"Colliers Engineering & Design (Holmdel, NJ)": [
+"kevin-haney.md"
+],
+"Commerce and Industry Association of New Jersey (CIANJ)": [
+"anthony-russo.md"
+],
+"Community Investment Strategies, Inc. (CIS) \u2014 1970 Brunswick Avenue, Suite 100, Lawrenceville, NJ 08648": [
+"christiana-foglio.md"
+],
+"Core Spaces": [
+"juan-sebastian-agudelo.md"
+],
+"Craig-Hallum Capital Group LLC": [
+"daniel-hibshman.md"
+],
+"Craig-Hallum Capital Group LLC (Minneapolis, MN)": [
+"matthew-raab.md"
+],
+"CreditSights": [
+"erin-lyons.md"
+],
+"CrossingBridge Advisors, LLC (Pleasantville, NY)": [
+"jonathan-berg.md"
+],
+"DBD Investment Bank": [
+"j-michael-fischer-jr.md"
+],
+"DataTrek Research": [
+"jessica-rabe.md"
+],
+"Delphi (delphi.ai)": [
+"dara-ladjevardian.md"
+],
+"Deutsche Bank": [
+"matthew-raskin.md"
+],
+"Diameter Capital Partners LP (SEC CRD 289307), New York, NY": [
+"scott-goodwin.md"
+],
+"Dimensional (1050 King Street West, Toronto, ON)": [
+"saeid-fard.md"
+],
+"Drexel Hamilton, LLC, New York, NY": [
+"alex-kim.md"
+],
+"EFK Group (Trenton, NJ)": [
+"eleanor-kubacki.md"
+],
+"Edgestream Partners, L.P. (Princeton NJ HQ; New York office)": [
+"peter-yianilos.md"
+],
+"Engelhart Commodities Trading Partners (ECTP), HQ London; North America: Stamford, CT and Houston, TX": [
+"namesh-hansjee.md"
+],
+"Evercore": [
+"janaki-haddad.md"
+],
+"Fairfield University": [
+"madison-ryder.md"
+],
+"FalconX (crypto prime broker with a principal market-making desk; New York office)": [
+"ravi-doshi.md"
+],
+"Federal Reserve Bank of New York": [
+"beck-pierce.md",
+"ibrahima-diagne.md",
+"jeff-garofano.md",
+"julian-gonzalez-murphy.md",
+"owen-engbretson.md"
+],
+"Fidelity Investments": [
+"lubna-lundy.md"
+],
+"First Manhattan (New York, NY)": [
+"dickson-pau.md",
+"himayani-puri.md"
+],
+"Flaster Greenberg PC": [
+"peter-wakiyama.md"
+],
+"Fordham University (graduated) \u2014 incoming analyst, BNP Paribas Global Markets": [
+"maria-scaminaci.md"
+],
+"Fordham University / BNP Paribas (Equity Research intern, summer 2026)": [
+"matthew-tirabasso.md"
+],
+"Fordham University \u2014 Fordham Student Managed Investment Fund": [
+"tucker-silva.md"
+],
+"Fordham University \u2014 Gabelli Center for Global Security Analysis": [
+"paul-johnson.md"
+],
+"Freshriver.ai": [
+"joti-balani.md"
+],
+"Friend (friend.com) \u2014 San Francisco, CA": [
+"avi-schiffmann.md"
+],
+"GEICO": [
+"ansh-vakharia.md"
+],
+"GTS": [
+"ari-rubenstein.md",
+"patrick-murphy.md"
+],
+"Gabelli Funds / GAMCO Investors, Inc. (Rye, NY office)": [
+"michael-burgio.md",
+"ryuta-makino.md"
+],
+"Game Thinking": [
+"amy-jo-kim.md"
+],
+"Garda Capital Partners LP (SEC CRD 282439), New York office (HQ Wayzata, MN)": [
+"gary-cameron.md"
+],
+"Garda Capital Partners LP (SEC CRD 282439), Wayzata, MN": [
+"tim-magnusson.md"
+],
+"Gelber Group": [
+"brian-gelber.md",
+"justin-foley.md"
+],
+"Geneva Trading": [
+"rob-creamer.md"
+],
+"Global Execution Brokers / Susquehanna International Group (SIG)": [
+"joseph-sellitto.md"
+],
+"GoldenTree Asset Management": [
+"marcelo-espana.md"
+],
+"Goldman Sachs": [
+"ashley-ye.md",
+"gauri-gupta.md",
+"ingrid-tierens.md"
+],
+"Goldman Sachs Asset Management": [
+"aidan-kelly.md"
+],
+"Graham Capital Management, L.P.": [
+"barry-fox.md",
+"thomas-feng.md"
+],
+"Graham Capital Management, L.P. (SEC CRD 160925), Rowayton, CT; NYC office 712 Fifth Ave": [
+"jens-foehrenbach.md"
+],
+"Greek Real Estate Partners": [
+"matt-schlindwein.md"
+],
+"Greenbaum, Rowe, Smith & Davis LLP (Roseland, NJ)": [
+"steven-mlenak.md"
+],
+"Group One Trading": [
+"john-kinahan.md"
+],
+"Guggenheim Securities": [
+"andrew-youngberg.md"
+],
+"H.C. Wainwright & Co., LLC (New York, NY)": [
+"mike-colonnese.md"
+],
+"HSBC Bank USA, National Association": [
+"bertha-gallardo.md",
+"james-cochran.md",
+"jennifer-jordan.md"
+],
+"HSBC Securities (LinkedIn-stated; NOT in FINRA BrokerCheck \u2014 see verification)": [
+"matthew-mcneilly.md"
+],
+"HSBC Securities (USA) Inc. (New York, NY) \u2014 also signs for HSBC Bank USA, N.A.": [
+"lauren-steiner.md"
+],
+"Hamlin Capital Management, LLC (New York, NY)": [
+"matthew-burns.md"
+],
+"Headlands Technologies": [
+"max-dama.md"
+],
+"Healthy Markets Association": [
+"tyler-gellasch.md"
+],
+"Hennion & Walsh, Inc.": [
+"james-pruskowski.md"
+],
+"Hofstra University, Frank G. Zarb School of Business": [
+"edward-zychowicz.md"
+],
+"Houlihan Lokey": [
+"chase-hutson.md"
+],
+"Hovde Group, LLC": [
+"feddie-strickland.md",
+"rich-gerdy.md"
+],
+"Hovde Group, LLC (HQ 1629 Colonial Parkway, Inverness, IL; BrokerCheck also lists a St. Petersburg, FL branch)": [
+"liam-coohill.md"
+],
+"Hudson Bay Capital Management LP (SEC CRD 155910), principal office Stamford, CT; NYC office 55 Hudson Yards": [
+"sander-gerber.md"
+],
+"Hudson Edge Investment Partners (Jersey City, NJ)": [
+"christopher-gerne.md"
+],
+"IEX Group, Inc.": [
+"john-ramsay.md"
+],
+"InFi Strategies": [
+"jodie-gunzberg.md"
+],
+"Independent \u2014 helping make Pico (\"a conservatory for human attention\"). NO TITLE AT PICO IS PUBLISHED. Do not call him founder, CEO, or employee of Pico.": [
+"andy-matuschak.md"
+],
+"Integris": [
+"kris-laskarzewski.md"
+],
+"J.P. Morgan (LinkedIn-stated; NOT found in FINRA BrokerCheck \u2014 see the verification note)": [
+"anthony-rizzo.md"
+],
+"J.P. Morgan Asset Management (New York, NY)": [
+"katie-mullen.md"
+],
+"J.P. Morgan Securities LLC": [
+"samuel-kihuguru.md"
+],
+"JPM Asset Management": [
+"aadi-thayyar.md"
+],
+"JPM Chase": [
+"jody-parker.md",
+"micheal-brown.md"
+],
+"JPM Priv. Bank": [
+"c-penn-redpath.md",
+"devin-fitzgerald.md"
+],
+"JPMC": [
+"andrea-t.md",
+"cate-clancy.md",
+"helene-sing.md",
+"jason-doneger.md",
+"joseph-bracco.md"
+],
+"JPMorgan Chase": [
+"sarah-hart.md"
+],
+"JPMorgan Chase & Co.": [
+"alyssa-collazo.md",
+"anthony-gonzalez.md",
+"nicholas-nelson.md",
+"paul-dimauro-jr.md"
+],
+"JPMorganChase": [
+"alan-xu.md",
+"alexis-pani.md",
+"bianca-sanchez.md",
+"bryan-liu.md",
+"daniel-rossi.md"
+],
+"Jacobs Levy Equity Management (100 Campus Drive, Florham Park, NJ 07932)": [
+"pavel-vaynshtok.md"
+],
+"Jane Street": [
+"taig-singh.md"
+],
+"Jefferies": [
+"gabe-levine.md"
+],
+"JonesTrading (New York, NY)": [
+"paul-duffy.md"
+],
+"Ladenburg Thalmann & Co. Inc. (an Osaic Advantage Company) \u2014 640 5th Ave., 4th Floor, New York, NY 10019": [
+"destiny-hance.md"
+],
+"Lazard Asset Management": [
+"ashok-kumar-muthusamy.md",
+"nelson-pena.md",
+"scott-posner.md"
+],
+"Lazard Asset Management (LinkedIn-stated; NOT in FINRA BrokerCheck \u2014 normal for a buy-side research seat)": [
+"albert-savastano.md"
+],
+"Lazard Asset Management LLC (New York, NY)": [
+"jack-ortner.md",
+"michael-porcaro.md",
+"sean-maguire.md"
+],
+"Life Note": [
+"daniel-w-chen.md"
+],
+"LoanCore Capital": [
+"ankit-srivastava.md"
+],
+"LongTail Alpha LLC": [
+"vineer-bhansali.md"
+],
+"Lord Abbett": [
+"leah-traub.md",
+"leiya-istambouli.md"
+],
+"Lowenstein Sandler LLP (New York / Roseland, NJ)": [
+"daniel-suckerman.md"
+],
+"M&T Bank, National Association": [
+"edward-graber.md"
+],
+"MIT Sloan School of Management (formerly Federal Reserve Bank of New York)": [
+"henry-dyer.md"
+],
+"MacKay Shields LLC (New York, NY) \u2014 a New York Life Investments boutique": [
+"michael-perilli.md"
+],
+"Macro Risk Advisors LLC (FINRA firm CRD 148143)": [
+"dean-curnutt.md"
+],
+"MainQuest (a product of EndSpec) \u2014 Bucharest, Romania": [
+"constantin-radoi.md"
+],
+"Man Group": [
+"jonathan-berger.md"
+],
+"Mandelbaum Barrett PC (Roseland, NJ)": [
+"casey-gocel.md"
+],
+"Matrix Executions": [
+"john-novak.md"
+],
+"Maveron (consumer-only venture firm; he is based in New York)": [
+"jerry-lu.md"
+],
+"McCarter & English, LLP (Newark, NJ)": [
+"kenneth-mcpherson-iii.md"
+],
+"Meadowlands Chamber": [
+"jim-kirkos.md"
+],
+"Miami International Holdings, Inc. (MIAX) \u2014 7 Roszel Road, Suite 1A, Princeton, NJ 08540": [
+"shelly-brown.md"
+],
+"MidCap Advisors": [
+"hannah-figueroa.md"
+],
+"Mindsera (Tallinn, Estonia)": [
+"chris-reinberg.md"
+],
+"Mischler Financial Group, Inc.": [
+"ryan-moran.md"
+],
+"Montclair State University \u2014 Feliciano School of Business": [
+"michael-radin.md"
+],
+"Moody's Ratings": [
+"toby-shea.md"
+],
+"Morgan Stanley": [
+"adeel-quraish.md",
+"daniel-hoffman.md",
+"michael-carswell.md"
+],
+"Morgan Stanley & Co. LLC": [
+"cheryl-glory.md"
+],
+"Morgan Stanley (Morgan Stanley & Co. LLC, New York; FINRA CRD 7123481, Active, registered since 2020-09-16)": [
+"henry-steck.md"
+],
+"Morris County Chamber of Commerce (Florham Park, NJ)": [
+"danielle-grayson.md"
+],
+"Municipal Bond Club of New York / Trumid Financial": [
+"nicolle-brescia.md"
+],
+"NAIOP New Jersey / New Jersey CREDA \u2014 Commercial Real Estate Development Association": [
+"daniel-kennedy.md"
+],
+"NJ AI Hub (Princeton University / NJEDA / Microsoft / CoreWeave partnership)": [
+"liat-krawczyk.md"
+],
+"NJSBDC at Rutgers University\u2013Newark": [
+"tendai-ndoro.md"
+],
+"NJSBDC at William Paterson University": [
+"melissa-rosario.md"
+],
+"NW Financial Group LLC (Hoboken, NJ)": [
+"autumn-qiu.md"
+],
+"Nasdaq, Inc.": [
+"nicole-torskiy.md",
+"phil-mackintosh.md"
+],
+"Navesink Wealth Management": [
+"michael-giordano.md"
+],
+"Needham & Company, LLC (phone printed 612, Minneapolis)": [
+"matthew-shea.md"
+],
+"Ness Labs": [
+"anne-laure-le-cunff.md"
+],
+"New Jersey Builders Association (NJBA)": [
+"grant-lucking.md"
+],
+"New Jersey Business & Industry Association (NJBIA)": [
+"michele-siekerka.md"
+],
+"New Jersey Innovation Institute (NJII)": [
+"michael-van-ter-sluis.md"
+],
+"New Jersey Innovation and Technology Alliance (NJITA)": [
+"carlos-merino.md"
+],
+"New Jersey Manufacturing Extension Program (NJMEP)": [
+"stephanie-casano.md"
+],
+"New Jersey Natural Gas": [
+"patrick-migliaccio.md"
+],
+"New Jersey Realtors (New Jersey Association of Realtors)": [
+"douglas-tomson.md"
+],
+"New Jersey Society of CPAs (NJCPA)": [
+"aiysha-johnson.md"
+],
+"New York Life Investments (New York, NY)": [
+"amrita-tiwari.md"
+],
+"Newark Regional Business Partnership (NRBP)": [
+"ferlanda-fox-nixon.md"
+],
+"Newfound Research": [
+"corey-hoffstein.md"
+],
+"Noble Capital Markets": [
+"joe-gomes.md",
+"mark-reichman.md"
+],
+"Nof1 (Nof1 Holdings, Inc.)": [
+"jay-azhang.md"
+],
+"Nof1 (research lead); New York University (faculty)": [
+"julian-togelius.md"
+],
+"Nomura Asset Management International": [
+"yevhenii-kovalenko.md"
+],
+"Nomura Securities International, Inc.": [
+"samir-patel.md"
+],
+"Nuveen": [
+"stephen-liberatore.md"
+],
+"ORIX Corporation USA": [
+"alexis-bancroft.md"
+],
+"Odeon Capital Group LLC": [
+"michael-distenfeld.md"
+],
+"Odeon Capital Group LLC (FINRA CRD 148493), 750 Lexington Ave, 27th Floor, New York, NY": [
+"evan-schwartzberg.md"
+],
+"Office of the New York City Comptroller \u2014 Bureau of Asset Management (New York, NY)": [
+"monte-tarbox.md"
+],
+"Office of the New York City Comptroller \u2014 Bureau of Budget (New York, NY)": [
+"aliyah-sahqani.md",
+"jason-bram.md",
+"jonathan-siegel.md",
+"krista-olson.md",
+"stephen-corson.md"
+],
+"Old Mission Capital": [
+"joe-guzowski.md"
+],
+"Open Road Volkswagen of Bridgewater": [
+"gianni-del-sontro.md"
+],
+"Oppenheimer & Co. Inc. (FINRA CRD 7559105, Active, New York branch)": [
+"julius-rees.md"
+],
+"PGIM (Prudential)": [
+"jordan-rosenhouse.md",
+"michael-gormally.md"
+],
+"PGIM Quantitative Solutions (PGIM / Prudential)": [
+"rory-cummings.md"
+],
+"PGIM Quantitative Solutions (PGIM, Newark, NJ)": [
+"ken-dsouza.md"
+],
+"PNC Bank, National Association": [
+"joseph-vehec.md"
+],
+"Palisade Capital Management": [
+"michael-chizmar.md"
+],
+"Palisade Capital Management, LP (Fort Lee, NJ)": [
+"dan-veru.md"
+],
+"PayRio, Inc.": [
+"aubrey-amatelli.md"
+],
+"Peak6": [
+"raisa-ojeda.md"
+],
+"Peapack Private Bank & Trust (Bedminster, NJ)": [
+"eric-waser.md"
+],
+"Piper Sandler & Co.": [
+"ashley-teti.md"
+],
+"Point72": [
+"reha-tutuncu.md"
+],
+"Princeton Mercer Regional Chamber of Commerce": [
+"laurence-saul.md"
+],
+"Principal Asset Management": [
+"yesim-tokat-acikel.md"
+],
+"Provable Markets": [
+"rachel-andreassian.md"
+],
+"Pzena Investment Management": [
+"mark-heron.md"
+],
+"Quantbot Technologies, LP": [
+"ashar-mahboob.md",
+"paul-white.md"
+],
+"R. Seelaus & Co., Inc. \u2014 Summit, New Jersey": [
+"annie-seelaus.md"
+],
+"R. Seelaus & Co., LLC (FINRA CRD 14974), 26 Main Street, Suite 300, Chatham, NJ 07928": [
+"benjamin-seelaus.md"
+],
+"RBC Capital Markets (New York)": [
+"blake-gwinn.md",
+"izaac-brook.md"
+],
+"RC Andersen (industrial construction; New Jersey)": [
+"neil-ascione.md"
+],
+"Radix Trading": [
+"ben-blander.md",
+"michael-rauchman.md"
+],
+"Real Estate Board of New York (REBNY)": [
+"sandhya-espitia.md"
+],
+"Rebellion Research (350 East 54th Street, New York)": [
+"alexander-fleiss.md"
+],
+"Reciprocal Research": [
+"cameron-berg.md"
+],
+"Reflection.app": [
+"dave-radparvar.md"
+],
+"Regions Bank (a Regions Financial Corporation subsidiary)": [
+"reid-malley.md"
+],
+"Robert W. Baird & Co. (Baird)": [
+"joanna-wang.md"
+],
+"Roberts & Ryan, Inc. (39 Broadway, Suite 610, New York, NY 10006) \u2014 service-disabled-veteran-owned broker-dealer": [
+"john-panin.md"
+],
+"Roberts & Ryan, Inc. (New York, NY; offices also in Red Bank, NJ, Los Angeles, Rockville Centre)": [
+"christopher-hannon.md",
+"gabe-russell.md"
+],
+"Rosebud": [
+"sean-dadashi.md"
+],
+"Rosebud (legal entity on the App Store listing: Just Imagine, inc.)": [
+"chrys-bader.md"
+],
+"Rosenberg Rich Baker Berman, P.A. (RRBB) \u2014 Somerset, NJ": [
+"christopher-stout.md"
+],
+"Rosenblatt Securities": [
+"alex-kemmsies.md",
+"valerie-bogard.md"
+],
+"Rosenblatt Securities Inc. (40 Wall Street, New York, NY 10005)": [
+"justin-schack.md"
+],
+"Rowan University \u2014 William G. Rohrer College of Business (Glassboro, NJ)": [
+"christopher-salvato.md"
+],
+"Royce Investment Partners (745 Fifth Avenue, New York, NY)": [
+"emir-erkenkalkan.md",
+"william-collopy.md"
+],
+"Rutgers Business School / The Road to Wall Street LLC": [
+"ken-freeman.md"
+],
+"Rutgers Business School \u2014 New Brunswick": [
+"katherine-lombardi.md"
+],
+"Rutgers Business School \u2014 Whitcomb Center": [
+"dan-davidowitz.md",
+"rose-liao.md"
+],
+"S&P Global": [
+"david-knutson.md"
+],
+"S&P Global Market Intelligence": [
+"gregg-novek.md"
+],
+"SIFMA (Securities Industry and Financial Markets Association)": [
+"katie-kolchin.md"
+],
+"SMBC (Sumitomo Mitsui Banking Corporation)": [
+"alina-golant.md"
+],
+"SMBC Group": [
+"mahi-patel.md"
+],
+"Santander Brasil": [
+"daniel-cunha.md"
+],
+"Santander US Capital Markets LLC (firm CRD 150696) \u2014 437 Madison Avenue, 6th Floor, New York, NY 10022": [
+"chris-bracco.md",
+"gareth-davies.md",
+"julia-grugan.md",
+"robert-torres.md"
+],
+"Santander US Capital Markets LLC (firm CRD 150696) \u2014 437 Madison Avenue, New York, NY 10022": [
+"david-bradley.md",
+"molly-kramer.md",
+"richard-zobkiw.md",
+"ryan-mcneilly.md"
+],
+"Saphyre": [
+"gabino-roche.md"
+],
+"Seaport Global Securities LLC / Seaport Global Holdings (FINRA CRD 116270), 360 Madison Ave, New York, NY": [
+"michael-meagher.md"
+],
+"Security Traders Association of New York (STANY)": [
+"kimberly-unger.md"
+],
+"Seton Hall Private Equity Club": [
+"scott-kirwin.md"
+],
+"Seton Hall University (University Advancement)": [
+"dorothy-lee.md"
+],
+"Seton Hall University / Kinisis Ventures Ltd.": [
+"chris-droussiotis.md"
+],
+"Seton Hall University \u2014 Department of Mathematics and Computer Science": [
+"john-saccoman.md",
+"nathan-kahl.md",
+"sivan-albagli-kim.md"
+],
+"Seton Hall University \u2014 Stillman School of Business": [
+"mark-schild.md"
+],
+"Seton Hall University \u2014 Stillman School of Business, Department of Accounting and Taxation": [
+"mark-holtzman.md"
+],
+"Seton Hall University \u2014 Stillman School of Business, Department of Computing and Decision Sciences": [
+"viswa-viswanathan.md"
+],
+"Seton Hall University \u2014 Stillman School of Business, Department of Economics and Legal Studies": [
+"danielle-zanzalari.md"
+],
+"Seton Hall University \u2014 Stillman School of Business, Department of Finance": [
+"benjamin-lowe.md",
+"hongfei-frank-tang.md",
+"jennifer-itzkowitz.md",
+"kangzhen-ken-xie.md",
+"muhammed-yonac.md"
+],
+"Seton Hall University \u2014 Stillman School of Business, Department of Management": [
+"susan-scherreik.md"
+],
+"Seton Hall University \u2014 Stillman School of Business, Department of Marketing": [
+"adam-warner.md"
+],
+"Seton Hall University \u2014 The Career Center": [
+"christine-milano.md"
+],
+"Seton Hall University, College of Nursing": [
+"phyllis-hansell.md"
+],
+"Seton Hall University, Department of Housing and Residence Life": [
+"james-calechman.md"
+],
+"Seton Hall University, Department of Psychology": [
+"amy-hunter.md",
+"fanli-jia.md",
+"paige-fisher.md",
+"tessa-benson-greenwald.md"
+],
+"Seton Hall University, Division of Student Success / Center for Academic Success": [
+"omayra-arocho.md"
+],
+"Seton Hall University, Educational Opportunity Fund Programs": [
+"jason-oliveira.md"
+],
+"Seton Hall University, Stillman School of Business, Department of Marketing": [
+"debra-lee-surface.md"
+],
+"Sidoti & Company, LLC": [
+"jason-philosophos.md"
+],
+"Sills Cummis & Gross P.C. (Newark, NJ)": [
+"meryl-gonchar.md"
+],
+"Silver Point Capital, L.P. (SEC CRD 157738), Greenwich, CT": [
+"paul-alzapiedi.md"
+],
+"Silvercrest Asset Management Group (New York, NY)": [
+"lila-barker.md",
+"robert-teeter.md"
+],
+"Simon Quick Advisors, LLC (Morristown, NJ)": [
+"joseph-belfatto.md"
+],
+"Simplex Trading": [
+"erik-swanson.md"
+],
+"Slingshot AI": [
+"daniel-reid-cahn.md"
+],
+"Societe Generale \u2014 Wholesale Banking / Global Markets (New York, NY)": [
+"mayank-saxena.md"
+],
+"Somerset County Business Partnership (SCBP)": [
+"chris-edwards.md"
+],
+"Stanford University": [
+"bj-fogg.md"
+],
+"State Street": [
+"paul-tscherednikov.md"
+],
+"State Street Investment Management": [
+"kimberly-russell.md"
+],
+"State of New Jersey \u2014 Department of the Treasury, Division of Investment": [
+"shoaib-khan.md"
+],
+"Status AI": [
+"fai-nur.md"
+],
+"Stembrook Asset Management, LLC": [
+"tom-kosinski.md"
+],
+"Stern Investment Analysis Group, NYU Stern School of Business (44 W 4th Street, New York, NY 10012)": [
+"aman-nimse.md"
+],
+"Stevens Institute of Technology, School of Business (Hoboken, NJ)": [
+"ionut-florescu.md"
+],
+"Stifel Financial Corp.": [
+"cameron-balatbat.md"
+],
+"StoneX Group Inc": [
+"aisling-ryan.md"
+],
+"Sublime (sublime.app)": [
+"sari-azout.md"
+],
+"Susquehanna International Group": [
+"devang-patel.md"
+],
+"T. Rowe Price": [
+"mehmet-kinak.md"
+],
+"TD Securities": [
+"reid-noch.md"
+],
+"TD Securities (USA) LLC (FINRA)": [
+"sergio-ferreira.md"
+],
+"TRB Capital Markets (member page on trb.bank, titled \"Texas Regional Bank\"; his bio says he joined \"Estrada Hinojosa\" in April 2024. Read as the same firm under trb.bank/estrada-hinojosa, but the corporate relationship isn't printed)": [
+"kristopher-vasquez.md"
+],
+"TechUnited:NJ (Jersey City, NJ)": [
+"aaron-price.md"
+],
+"Teza Technologies": [
+"misha-malyshev.md"
+],
+"The College of New Jersey (TCNJ), School of Business": [
+"gianna-carchia.md"
+],
+"The Conference Board": [
+"dana-peterson.md",
+"mitchell-barnes.md"
+],
+"The Conference Board (New York, NY)": [
+"yelena-shulyatyeva.md"
+],
+"The DAK Group": [
+"mark-kuehn.md"
+],
+"The GMS Group, L.L.C.": [
+"christopher-oelz.md"
+],
+"The Octalysis Group": [
+"yu-kai-chou.md"
+],
+"Themis Trading LLC (Chatham, NJ)": [
+"joseph-saluzzi.md"
+],
+"Third Avenue Management (666 Third Avenue, New York, NY)": [
+"adam-dukoff.md"
+],
+"Titan Partners Securities LLC (4 World Trade Center, 150 Greenwich Street, 49th Floor, New York, NY 10007)": [
+"dennis-santangelo.md"
+],
+"Tolan / Portola": [
+"quinten-farmer.md"
+],
+"Tomo": [
+"justin-quan.md"
+],
+"Town Title Agency, LLC (Paramus, NJ \u2014 with offices in Hoboken NJ, Valley Stream NY, Boca Raton FL, Naples FL)": [
+"christopher-rotio.md"
+],
+"Tradeweb Markets (Tradeweb LLC \u2014 FINRA CRD 42759, Active; 245 Park Avenue, New York, NY 10167)": [
+"elisabeth-kirby.md"
+],
+"Trivium Real Estate Advisors": [
+"emily-wood.md",
+"joseph-brecher.md"
+],
+"Truist Bank, National Association (signing capacity) / Truist Securities, Inc. (FINRA-registered employer, CRD 5818100, Active)": [
+"anika-kirs.md"
+],
+"Two Sigma": [
+"abe-ejilemele.md"
+],
+"UBS": [
+"adam-howard.md",
+"matthew-a-johnson.md"
+],
+"University of Miami, Patti and Allan Herbert Business School": [
+"petter-kolm.md"
+],
+"Utility and Transportation Contractors Association of New Jersey (UTCA NJ)": [
+"dave-rible.md"
+],
+"Vanguard": [
+"austin-joseph.md"
+],
+"Vanguard (Quantitative Equity Group) \u2014 Malvern, PA": [
+"cesar-orosco.md"
+],
+"Vatic Labs": [
+"james-chiu.md"
+],
+"Verasoni (Verasoni Worldwide)": [
+"abe-kasbo.md"
+],
+"Villanova Finance Group (Villanova School of Business, Villanova, PA)": [
+"jenna-sledjeski.md"
+],
+"Voloridge Investment Management, LLC": [
+"david-vogel.md",
+"john-stein.md"
+],
+"Voya Investment Management (splits time between New York and Boston)": [
+"christine-cappabianca.md"
+],
+"Wall Street Bound, Inc.": [
+"troy-prince.md"
+],
+"Water Island Capital": [
+"roger-foltynowicz.md"
+],
+"Wells Fargo": [
+"diana-rios.md"
+],
+"Wells Fargo Investment Institute": [
+"alex-sagal.md"
+],
+"Wells Fargo Investment Institute (Wells Fargo & Company) \u2014 Charlotte, North Carolina": [
+"sameer-samana.md"
+],
+"Wells Fargo Securities, LLC (500 W 33rd St / 30 Hudson Yards, New York)": [
+"ivan-sirotkin.md"
+],
+"Westchester Capital Management, LLC (an investment management affiliate of Virtus Investment Partners)": [
+"steven-tan.md"
+],
+"William Blair & Company (New York office, +1 212 line)": [
+"brandon-vazquez.md"
+],
+"Wintermute (crypto market maker; London HQ, New York office since 2025)": [
+"evgeny-gaevoy.md"
+],
+"Wisdom Ventures": [
+"cecily-mak.md"
+],
+"WisdomTree Asset Management": [
+"behnood-noei.md",
+"kevin-flanagan.md"
+],
+"XR Trading": [
+"matt-haraburda.md"
+],
+"XTX Markets": [
+"eric-swanson.md"
+],
+"ZAGO Manufacturing Co., Inc. \u2014 26 Eastmans Road, Parsippany, NJ": [
+"gail-friedberg-rottenstrich.md"
+],
+"Zacks Small-Cap Research (Zacks Investment Research) \u2014 101 N. Wacker Drive, Chicago, IL 60606": [
+"tom-kerr.md"
+]
+}
+}

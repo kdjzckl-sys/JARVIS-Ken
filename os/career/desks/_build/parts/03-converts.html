@@ -1,0 +1,191 @@
+
+<section class="chapter" id="converts">
+  <div class="kicker">Chapter 2</div>
+  <h1>Convertible Bonds</h1>
+
+  <h2>2.1 Intuition: a bond with a lottery ticket attached</h2>
+  <p>A convertible bond (CB) is a corporate bond that the <i>holder</i> may exchange for a fixed number of the issuer's shares. The holder gets the downside of a bond (coupons and principal back, if the company survives) and the upside of the stock (if it rallies, convert into shares worth more than par). In exchange the coupon is lower than on straight debt — often near zero for growth companies — and the conversion price is set well above today's share price.</p>
+  <p>Why issuers like it: cheap coupon now, equity issued later at a premium (less dilution than selling stock today), and access to a hedge-fund buyer base that cares about volatility more than credit rating. Why the dealer cares: the instrument is a bundle of <b>rates + credit + equity delta + volatility + embedded calls/puts</b>, and each of those can be priced, hedged, split and resold.</p>
+
+  <h2>2.2 Anatomy, with one running example</h2>
+  <table>
+    <tr><th>Term</th><th>Definition</th><th class="num">Example <span class="tag">ILLUSTRATIVE</span></th></tr>
+    <tr><td>Face / par</td><td>Principal repaid at maturity if not converted</td><td class="num">$1,000</td></tr>
+    <tr><td>Coupon</td><td>Annual coupon, paid semiannually</td><td class="num">1.00%</td></tr>
+    <tr><td>Maturity</td><td></td><td class="num">5 years</td></tr>
+    <tr><td><b>Conversion ratio (CR)</b></td><td>Shares received per bond on conversion</td><td class="num">20 shares</td></tr>
+    <tr><td><b>Conversion price</b></td><td>Face / CR: the effective price paid per share if you convert</td><td class="num">$50.00</td></tr>
+    <tr><td>Stock price S</td><td>Today</td><td class="num">$40.00</td></tr>
+    <tr><td><b>Parity</b> (conversion value)</td><td>CR × S: what the bond is worth if converted right now</td><td class="num">$800 (80 pts)</td></tr>
+    <tr><td>CB price</td><td>Issued at par</td><td class="num">$1,000 (100 pts)</td></tr>
+    <tr><td><b>Conversion premium</b></td><td>(CB price − parity) / parity: how much more you pay vs owning the shares</td><td class="num">25.0%</td></tr>
+    <tr><td><b>Bond floor</b> (investment value)</td><td>PV of coupons + principal at the issuer's risky yield (here 4% risk-free + 300bp credit spread = 7%)</td><td class="num">$750.5</td></tr>
+    <tr><td>Investment premium</td><td>(CB price − floor) / floor: the price of the equity option, as a % of the floor</td><td class="num">33.2%</td></tr>
+  </table>
+  <div class="formula">Floor = Σ<sub>k=1..10</sub> (5 / 1.035<sup>k</sup>) + 1000 / 1.035<sup>10</sup> = 41.6 + 708.9 = <b>$750.5</b>  ·  Parity = 20 × 40 = <b>$800</b>  ·  CB ≥ max(floor, parity)</div>
+  <p>Market convention quotes everything in "points" (% of par): this bond is "100 with parity 80, premium 25, floor 75". A CB can never trade below parity for long (you'd buy it, convert and sell the shares) and, absent default fears, not below the floor (it's a bond at least). The difference above max(floor, parity) is the option's time value.</p>
+
+  <h4>Embedded features (where the real pricing work is)</h4>
+  <ul>
+    <li><b>Issuer call (hard call / soft call).</b> Typically non-callable for 3 years ("hard no-call"), then callable at par only if the stock trades above, e.g., 130% of the conversion price for 20 of 30 trading days ("soft call", "provisional call"). A call when the bond is in the money <i>forces conversion</i> — the holder converts to avoid receiving par for something worth more. The call caps the holder's upside and kills the remaining time value: it lowers the CB's value.</li>
+    <li><b>Holder put.</b> Right to sell back at par on set dates (e.g., year 3). Shortens effective maturity; raises the value, especially for weak credits.</li>
+    <li><b>Make-whole / fundamental change.</b> If the company is taken over, holders get extra shares from a make-whole table (stock price × date) to compensate for the time value they lose. Matters hugely in M&amp;A situations.</li>
+    <li><b>Dividend protection.</b> The conversion ratio adjusts upward if dividends exceed a threshold, so holders aren't hurt by cash leaving the company.</li>
+    <li><b>Contingent conversion (CoCo) and net-share settlement.</b> Common in US converts: conversion only allowed above a stock-price trigger; on conversion the issuer pays par in cash and only the excess in shares (better accounting, less dilution). Not to be confused with bank "CoCos" (contingent capital).</li>
+    <li><b>Mandatory convertibles.</b> Convert automatically at maturity, with a ratio that varies with the share price; trade far more like equity. Out of scope for most of this chapter.</li>
+  </ul>
+
+  <h2>2.3 The four regimes — read a CB by where parity sits</h2>
+  <figure>
+  <svg viewBox="0 0 520 290" width="520" height="290" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="10">
+      <line x1="50" y1="230" x2="490" y2="230" stroke="#333"/><line x1="50" y1="230" x2="50" y2="20" stroke="#333"/>
+      <text x="270" y="262" text-anchor="middle">Stock price S ($)</text>
+      <text x="16" y="125" transform="rotate(-90 16 125)" text-anchor="middle">Value per $1,000 bond</text>
+      <g fill="#555"><text x="92" y="244" text-anchor="middle">10</text><text x="176" y="244" text-anchor="middle">30</text><text x="260" y="244" text-anchor="middle">50</text><text x="344" y="244" text-anchor="middle">70</text><text x="428" y="244" text-anchor="middle">90</text>
+      <text x="45" y="233" text-anchor="end">0</text><text x="45" y="138" text-anchor="end">1000</text><text x="45" y="43" text-anchor="end">2000</text></g>
+      <line x1="50" y1="135" x2="490" y2="135" stroke="#eee"/><line x1="50" y1="40" x2="490" y2="40" stroke="#eee"/>
+      <line x1="50" y1="158.7" x2="490" y2="158.7" stroke="#c05621" stroke-dasharray="5,3"/>
+      <text x="486" y="153" text-anchor="end" fill="#c05621">bond floor ≈ 750</text>
+      <line x1="50" y1="230" x2="470" y2="40" stroke="#2f855a" stroke-dasharray="5,3"/>
+      <text x="440" y="70" fill="#2f855a">parity = 20·S</text>
+      <polyline points="92,158.6 134,154.2 176,145.2 218,133.1 260,119 302,103.3 386,68.8 470,33.1" fill="none" stroke="#0d2340" stroke-width="2.6"/>
+      <text x="300" y="92" fill="#0d2340" font-weight="700">CB value (TF model)</text>
+      <circle cx="218" cy="133.1" r="3.5" fill="#6b46c1"/><text x="224" y="146" fill="#6b46c1">today: S=40, CB≈1,020</text>
+      <g font-size="9" fill="#4a5568">
+        <text x="70" y="190">distressed /</text><text x="70" y="201">busted</text>
+        <text x="160" y="190">yield / busted</text>
+        <text x="235" y="175">balanced</text><text x="235" y="186">(hybrid)</text>
+        <text x="380" y="190">equity-like</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption>Figure 2.1 — CB value vs stock price from the Tsiveriotis–Fernandes tree (example terms, σ = 35%, r = 4%, spread 300bp, no call/put). Value hugs the floor on the left and parity on the right; the curvature in between is gamma.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Regime</th><th>Parity vs floor</th><th>Premium</th><th>Delta</th><th>Behaves like</th><th>Who owns it</th></tr>
+    <tr><td><b>Distressed</b></td><td>Parity tiny; credit in question</td><td>Huge</td><td>~0 (can even be positive via credit link)</td><td>Distressed debt; recovery matters</td><td>Distressed funds</td></tr>
+    <tr><td><b>Busted / yield</b></td><td>Parity well below floor</td><td>&gt; 60–100%</td><td>Low (0–30%)</td><td>Straight corporate bond; CS01 dominates</td><td>Credit accounts, asset swappers</td></tr>
+    <tr><td><b>Balanced</b></td><td>Parity near conversion price</td><td>15–40%</td><td>40–80%</td><td>Bond + option: max gamma and vega</td><td>Convert arb funds (the "sweet spot")</td></tr>
+    <tr><td><b>Equity-like</b></td><td>Parity far above floor</td><td>&lt; 5–10%</td><td>&gt; 90%</td><td>The stock (call risk dominates)</td><td>Outright longs</td></tr>
+  </table>
+  <p class="small">The model output behind Figure 2.1 (premium over parity): S = 10 → 276%; 20 → 99%; 30 → 49%; 40 → 28%; 50 → 17%; 60 → 11%; 80 → 6%; 100 → 4%. Premium falls monotonically as the bond moves into the money.</p>
+
+  <h2>2.4 Greeks of a convertible</h2>
+  <p>From the TF tree on the running example (smoothed by averaging 800- and 801-step trees, central differences, per bond):</p>
+  <table>
+    <tr><th>Greek</th><th class="num">Per $1,000 bond</th><th class="num">Per $10mm face (10,000 bonds)</th><th>What it means for the desk</th></tr>
+    <tr><td>Value</td><td class="num">$1,019.9</td><td class="num">$10.20mm</td><td>Model says the par issue is ~2% cheap (typical new-issue discount)</td></tr>
+    <tr><td>Delta</td><td class="num">14.25 shares (71% of CR)</td><td class="num">142,500 shares ≈ $5.7mm</td><td>Short 142,500 shares to be delta-neutral ("hedge ratio 71%")</td></tr>
+    <tr><td>Gamma</td><td class="num">0.263 shares per $1</td><td class="num">2,634 shares per $1</td><td>A $1 rally adds 2,634 shares of delta — sell them to rebalance (sell high)</td></tr>
+    <tr><td>Vega</td><td class="num">$6.08 per vol pt</td><td class="num">$60,800 per vol pt</td><td>Long vol: CB arb is a way to buy long-dated vol</td></tr>
+    <tr><td>CS01</td><td class="num">−$0.246 per bp</td><td class="num">−$2,457 per bp</td><td>Spread +100bp ≈ −$246k. Larger when busted.</td></tr>
+    <tr><td>Rho</td><td class="num">negative</td><td class="num"></td><td>Bond-floor duration; partly offset by higher forward on the stock</td></tr>
+    <tr><td>Jump-to-default</td><td class="num">≈ R·face − price</td><td class="num">≈ (400 − 1,020)×10,000 = −$6.2mm</td><td>Partly offset by the short stock (stock → ~0 earns +$5.7mm): delta hedge is a natural credit hedge</td></tr>
+  </table>
+  <div class="box intuition"><span class="label">Why the short stock hedges default</span>
+  On default the stock usually goes to near zero. The arb is short 142,500 shares at $40, so the short makes ≈ $5.7mm while the bond drops from ~$1,020 to recovery (~$400 at R = 40%): −$6.2mm. Net ≈ −$0.5mm. That's why a balanced CB with a decent delta is partly "self-hedged" against default, and why the busted, low-delta bonds are where credit risk bites.</div>
+
+  <h2>2.5 Pricing: why Black–Scholes isn't enough, and the Tsiveriotis–Fernandes tree</h2>
+  <p>Three things break a closed-form approach: (1) the option is <b>American</b> (convert any time) and interacts with issuer <b>calls</b> and holder <b>puts</b>, so the optimal decision must be checked at every point in time; (2) the <b>bond floor is risky</b> (issuer credit spread), but the shares you receive on conversion are not a claim on the issuer's debt — so cash flows from the bond should be discounted at r + s, while equity value should be discounted at r; (3) the decision of what to discount at what rate depends on the path.</p>
+  <p>Goldman Sachs' 1994 approach blended the discount rate at each node by the probability of conversion. <b>Tsiveriotis &amp; Fernandes (1998)</b> made it cleaner: split the CB value V into a <b>cash-only part C</b> (the value of the payments the holder will receive <i>in cash</i> — coupons, redemption, put proceeds — given optimal behaviour) and an equity part V − C. Then:</p>
+  <div class="formula">C discounted at r + s (risky)  ·  (V − C) discounted at r (risk-free)<br>
+  Backward step on a CRR tree: C<sub>cont</sub> = e<sup>−(r+s)Δt</sup>[p·C<sub>u</sub> + (1−p)·C<sub>d</sub>],  E<sub>cont</sub> = e<sup>−rΔt</sup>[p·(V<sub>u</sub> − C<sub>u</sub>) + (1−p)·(V<sub>d</sub> − C<sub>d</sub>)],  V = C<sub>cont</sub> + E<sub>cont</sub> (+ coupon)<br>
+  Then apply decisions: if called: V = max(call price, CR·S); if puttable: V = max(V, put price) and C = put price; if CR·S &gt; V: convert, V = CR·S and C = 0.<br>
+  Tree: u = e<sup>σ√Δt</sup>, d = 1/u, p = (e<sup>(r−q)Δt</sup> − d)/(u − d).</div>
+
+  <div class="box ex"><span class="label">Worked example — 3-step TF tree <span class="tag">ILLUSTRATIVE</span></span>
+  Simplify to a <b>zero-coupon</b> version of the bond (face 1,000, CR 20, S₀ = 40, σ = 35%, r = 4%, s = 300bp, T = 5, 3 steps so Δt = 1.667y). Then u = 1.5712, d = 0.6365, p = 0.4627. Discount factors per step: e<sup>−0.07·1.667</sup> = 0.8899 (cash), e<sup>−0.04·1.667</sup> = 0.9355 (equity).
+  <table style="margin-top:4pt">
+    <tr><th>Node (t, S)</th><th class="num">V (CB value)</th><th class="num">C (cash part)</th><th>Decision</th></tr>
+    <tr><td>t=3, S=155.15</td><td class="num">3,103.1</td><td class="num">0</td><td>Convert (parity 3,103 &gt; 1,000)</td></tr>
+    <tr><td>t=3, S=62.85</td><td class="num">1,257.0</td><td class="num">0</td><td>Convert</td></tr>
+    <tr><td>t=3, S=25.46 / 10.31</td><td class="num">1,000 / 1,000</td><td class="num">1,000 / 1,000</td><td>Redeem at par</td></tr>
+    <tr><td>t=2, S=98.75</td><td class="num">1,975.0</td><td class="num">0</td><td>Convert (parity 1,975 ≥ hold value)</td></tr>
+    <tr><td>t=2, S=40.00</td><td class="num">1,022.2</td><td class="num">478.2</td><td>Hold</td></tr>
+    <tr><td>t=2, S=16.20</td><td class="num">889.9</td><td class="num">889.9</td><td>Hold (pure bond)</td></tr>
+    <tr><td>t=1, S=62.85</td><td class="num">1,357.0</td><td class="num">228.6</td><td>Hold (parity 1,257 &lt; 1,357)</td></tr>
+    <tr><td>t=1, S=25.46</td><td class="num">857.9</td><td class="num">622.4</td><td>Hold</td></tr>
+    <tr><td><b>t=0, S=40</b></td><td class="num"><b>998.5</b></td><td class="num"><b>391.7</b></td><td></td></tr>
+  </table>
+  <b>One node by hand</b> (t=2, S=40): up-child converts (V = 1,257.0, C = 0), down-child redeems (V = C = 1,000).<br>
+  C<sub>cont</sub> = 0.8899 × [0.4627×0 + 0.5373×1,000] = 478.2.  E<sub>cont</sub> = 0.9355 × [0.4627×(1,257.0 − 0) + 0.5373×(1,000 − 1,000)] = 544.1.  V = 478.2 + 544.1 = <b>1,022.2</b>; parity is 800, so hold.<br>
+  With 500 steps and the real 1% semiannual coupon the same model gives <b>V = $1,019.4</b> (cash part $514.7). Adding a soft call (non-call 3y, then callable at par if S ≥ $65 = 130% of conversion price) lowers it to <b>$1,009.9</b>; adding instead a holder put at par in year 3 raises it to <b>$1,046.4</b>.</div>
+  <p><b>Implied volatility.</b> Desks quote CBs by the vol that makes the model price equal the market price, given a credit spread. Our CB is worth 1,019.9 at 35% vol; at a price of 100 the implied vol is ~32% (vega $6.08 per point → 19.9/6.08 ≈ 3.3 points lower). Arbs "buy cheap vol": if long-dated listed options trade at 38% and the CB implies 32%, the CB is cheap — provided you trust your credit spread input, because <b>implied vol and credit spread are traded off against each other</b> in the same price. The spread is the input you can be most wrong about.</p>
+  <p><b>Model refinements</b> a desk actually uses: soft-call triggers (path-dependent: approximated as a barrier, or a Parisian-style adjustment for the 20-of-30-days rule); a credit spread linked to the stock price (default intensity rises as the stock falls: jump-to-default / "equity-credit" models, e.g., Ayache–Forsyth–Vetzal); a PDE solver (Crank–Nicolson) instead of a tree for stable Greeks; and vol skew (local vol).</p>
+
+  <h2>2.6 Convertible arbitrage</h2>
+  <p><b>The trade:</b> buy the CB, short Δ shares, (optionally) buy CDS protection or asset-swap away the credit, and rebalance the hedge as the stock moves. You are left long <b>gamma and vega</b> — long volatility bought cheaply — and paid <b>carry</b> while you wait.</p>
+  <table>
+    <tr><th>Return source</th><th>Sign</th><th>Example on $10mm face <span class="tag">ILLUSTRATIVE</span></th></tr>
+    <tr><td>Coupon on the CB</td><td>+</td><td>1% × $10mm = $100k/yr ≈ $274/day</td></tr>
+    <tr><td>Short rebate (interest on cash proceeds of the short sale), net of borrow fee</td><td>+</td><td>$5.7mm × (3.75% rebate) ≈ $585/day</td></tr>
+    <tr><td>Financing the long CB (prime broker, leveraged)</td><td>−</td><td>$10.2mm × 4.50% ≈ −$1,258/day</td></tr>
+    <tr><td><b>Gamma P&amp;L</b> from re-hedging (½·Γ·ΔS²)</td><td>+</td><td>A $2 move: ½ × 2,634 × 4 = <b>+$5,268</b></td></tr>
+    <tr><td>Theta of the option component</td><td>−</td><td>Pays for the gamma; in a quiet market the hedged book bleeds</td></tr>
+    <tr><td>Vol mark (vega × Δσ)</td><td>±</td><td>+1 vol point on the marks ≈ +$60,800</td></tr>
+    <tr><td>Credit (CS01 × Δspread)</td><td>±</td><td>+50bp ≈ −$123k unless hedged with CDS</td></tr>
+  </table>
+  <p>The economic case: issuers sell CBs cheap (new-issue discount of 1–3% vs theory, plus an implied vol below the listed vol), so arbs buying new issues and hedging have historically earned a premium for providing capital. The catch: the trade is <b>levered</b> (often 3–6× via prime brokers), <b>crowded</b> (the same funds hold the same bonds), and <b>short liquidity</b> — when all arbs sell at once, there is no natural buyer and CBs fall below theoretical value. That is exactly what happened in 2005 and, far worse, 2008.</p>
+
+  <h2>2.7 New-issue flow: how a CB comes to market</h2>
+  <ol>
+    <li><b>Wall-crossing and launch.</b> ECM and the convert desk sound out a handful of large accounts under confidentiality, then launch after the close, typically as a Rule 144A offering (to qualified institutional buyers) with an overnight bookbuild.</li>
+    <li><b>Talk and pricing.</b> Terms are marketed as ranges — e.g., "coupon 0.75–1.25%, premium 27.5–32.5%" — and priced the next morning toward the tight end if the book is oversubscribed. The dealer's model tells it how cheap the deal is at each point in the range.</li>
+    <li><b>The delta placement.</b> Hedge funds buying the deal need to short stock. The bank often runs a simultaneous "delta placement" — the issuer buys back stock from the arbs at the pricing, so the shorting doesn't crush the stock.</li>
+    <li><b>Capped call (call spread).</b> The issuer buys from the dealer a call struck at the conversion price and sells a call at a higher cap, lifting the effective conversion price and reducing dilution. The dealer hedges by <i>buying</i> stock at pricing.</li>
+    <li><b>Greenshoe and allocations.</b> Underwriters typically have an option to upsize; allocations favour accounts that will hold rather than flip.</li>
+  </ol>
+  <div class="box ex"><span class="label">Worked example — capped call on a $500mm deal <span class="tag">ILLUSTRATIVE</span></span>
+  $500mm of our CB = 500,000 bonds × 20 = 10mm underlying shares. Capped call: long 5y call K = $50, short 5y call K = $80 (cap at a 100% premium to the $40 spot). Black–Scholes with σ = 35%, r = 4%: C(50) = 11.857, C(80) = 6.169 → <b>5.687 per share = 14.2% of spot</b>; total cost <b>≈ $56.9mm</b> (~11% of deal proceeds). Delta of the spread = 0.641 − 0.406 = 0.236, so the dealer buys ≈ <b>2.36mm shares</b> at pricing to hedge — supportive for the stock on the day. The dealer is now short the call spread to the issuer and long 2.36mm shares against it: short gamma and short vega for five years, re-hedged daily.</div>
+
+  <h2>2.8 Convertible asset swaps: splitting credit from equity</h2>
+  <p>A CB holder who wants only the equity option (an arb who doesn't want credit) or only the credit (an insurer who wants a high-yielding floater) can be served by an <b>asset swap</b>:</p>
+  <ol>
+    <li>The dealer buys the CB and sells it to a <b>credit investor</b> together with an interest-rate swap that turns the bond's fixed coupons into SOFR + a spread (the <i>asset-swap spread</i>, e.g., +250bp). The credit investor now owns a floating-rate credit exposure to the issuer.</li>
+    <li>The dealer keeps (or sells to a hedge fund) a <b>call option on the CB</b> — the right to buy the bond back from the credit investor at a strike equal to the PV of the remaining bond cash flows discounted at SOFR + a <i>recall spread</i>. This is an American option on the convertible: it is exercised when conversion value makes recalling worthwhile, or if credit tightens enough.</li>
+  </ol>
+  <p>Value check: CB ≈ credit leg (bond cash flows at the asset-swap spread) + recall option. The arb holding the option is long equity optionality with no issuer default exposure beyond the premium; the credit investor bears the default risk. In 2005-style credit shocks, asset-swapped books protected the arbs that used them.</p>
+
+  <h2>2.9 A typical day on the convert desk</h2>
+  <table>
+    <tr><th>Time (ET)</th><th>What happens</th></tr>
+    <tr><td>06:30–07:30</td><td>Overnight news: earnings, downgrades, M&amp;A (make-whole tables matter), Asia/Europe moves in dual-listed names. Check new issues launched after yesterday's close; review the book's delta, gamma, vega and CS01 by name and the overnight P&amp;L estimate.</td></tr>
+    <tr><td>07:30–08:30</td><td>Morning meeting; sales hear axes ("we're long Company X 2029s, showing them 101-102"). Pricing the overnight new issue: models run across the talk range; feedback from hedge-fund books.</td></tr>
+    <tr><td>09:30–10:30</td><td>Equity open: CBs trade "on a delta" — a client buys bonds and simultaneously sells shares to the desk at an agreed delta (the "delta-neutral" or "hedged" trade). Desk re-hedges the book's net delta in the stock.</td></tr>
+    <tr><td>10:30–15:00</td><td>Secondary flow, repricing on stock moves, inventory management, borrow checks with the securities-lending desk, discussions with ECM on pipeline issuers.</td></tr>
+    <tr><td>15:30–16:00</td><td>Close: end-of-day marks (stock closes + desk vols + credit spreads); final hedges. After the close: new deal launches.</td></tr>
+    <tr><td>Evening</td><td>P&amp;L explain with product control; overnight book of orders for the new issue.</td></tr>
+  </table>
+
+  <h2>2.10 P&amp;L attribution, one day <span class="tag">ILLUSTRATIVE</span></h2>
+  <p>Book: our $10mm face position, delta-hedged with 142,500 shares short. Overnight the stock rallies $40 → $42, the desk's implied vol mark rises 0.5 point, the issuer's credit spread tightens 10bp, and a new issue allocation is booked 1 point cheap to model on $5mm.</p>
+  <table>
+    <tr><th>Line</th><th>Calculation</th><th class="num">P&amp;L</th></tr>
+    <tr><td>Delta</td><td>Hedged at start: (142,500 − 142,500) × $2 = 0</td><td class="num">$0</td></tr>
+    <tr><td>Gamma</td><td>½ × 2,634 × 2²</td><td class="num">+$5,268</td></tr>
+    <tr><td>Vega</td><td>0.5 × $60,800</td><td class="num">+$30,400</td></tr>
+    <tr><td>Credit</td><td>−10bp × −$2,457</td><td class="num">+$24,570</td></tr>
+    <tr><td>Theta / carry</td><td>Carry from 2.6 (−$399) plus option time decay (assumed −$1,500)</td><td class="num">−$1,900</td></tr>
+    <tr><td>New deal</td><td>1 point on $5mm</td><td class="num">+$50,000</td></tr>
+    <tr><td>Unexplained</td><td>Cross terms, model vs market</td><td class="num">small</td></tr>
+  </table>
+
+  <h2>2.11 Famous losses: 2005 and 2008</h2>
+  <div class="box loss"><span class="label">May 2005 — General Motors, Kerkorian and the credit-equity squeeze</span>
+  In early May 2005 Kirk Kerkorian's Tracinda bid for GM shares (stock up) almost simultaneously with S&amp;P cutting GM's debt to junk (credit down). Convertible-arbitrage and capital-structure funds were commonly <b>long GM credit (bonds/converts) and short GM stock</b> — they lost on both legs at once. The episode hit during an already-weak year for the strategy: Hedge Fund Research data showed convert arb down 6.73% in the first five months of 2005, its worst start since records began in 1990; the Dow Jones convertible-arbitrage index was −2.50% for May and −9.18% YTD. Marin Capital, a ~$1.4bn convert-arb fund, announced it would liquidate. <b>Lesson:</b> equity and credit are not always negatively correlated — a hedge that relies on "stock up ⇒ credit tighter" fails in leveraged-buyout and activist scenarios.</div>
+  <div class="box loss"><span class="label">September–October 2008 — Lehman, the short-sale ban and forced deleveraging</span>
+  Three things hit at once. (1) <b>Funding:</b> Lehman's collapse froze assets held at its prime brokerage (rehypothecated collateral), and other prime brokers cut leverage. (2) <b>Hedging:</b> the SEC banned short sales of financial stocks from 18 September to 8 October 2008, so arbs in financial-sector converts could not maintain delta-neutral hedges. (3) <b>Crowding:</b> everyone sold the same bonds to the same few buyers. CBs traded far below theoretical value — many below their bond floors, implying a <i>negative</i> option value. The Hennessee Convertible Arbitrage Index fell 11.25% in September 2008 alone, its worst month on record; Barclay's index showed the strategy down 20.45% over September–October. <b>Lesson:</b> convert arb is long volatility but <b>short liquidity and short funding</b>. A model price is not a price you can sell at. In 2009, with leverage gone, the same bonds rebounded sharply.</div>
+
+  <h2>2.12 Ten interview questions — convertibles</h2>
+  <div class="qa"><div class="q">1. Walk me through the value of a convertible bond.</div><div class="a">It's a straight bond plus an American call on the issuer's stock, with strike effectively the bond itself. Lower bound: max(bond floor, parity). Above that, option time value. Embedded issuer calls reduce value (they cap upside and force conversion); holder puts increase it. Credit spread drives the floor; vol drives the option.</div></div>
+  <div class="qa"><div class="q">2. Define parity, conversion premium and bond floor for a $1,000 bond, CR 20, stock $40, price 100.</div><div class="a">Parity = 20 × 40 = $800. Conversion price = $50. Premium = (1,000 − 800)/800 = 25%. The floor is the PV of the coupons and principal at the issuer's risky yield — e.g., $750 at 7% for a 1% 5y bond.</div></div>
+  <div class="qa"><div class="q">3. What is the delta of a convertible and how does it change?</div><div class="a">∂V/∂S in shares per bond, often quoted as % of the conversion ratio. Near zero when busted, highest gamma around the conversion price, approaching 100% deep in the money. Our example: 14.25 shares of 20 (71%). An issuer call or a stock-linked credit spread modifies it.</div></div>
+  <div class="qa"><div class="q">4. Why would a hedge fund buy a convert and short the stock?</div><div class="a">To isolate the option: delta-neutral, long gamma and long vega, often bought at an implied vol below listed vol, earning coupon + short rebate. Re-hedging captures ½Γ(ΔS)². Risks: credit, borrow recall, leverage/liquidity, vol marks.</div></div>
+  <div class="qa"><div class="q">5. How does credit spread affect a CB, and does it matter more when it's in or out of the money?</div><div class="a">Wider spread lowers the floor and the bond-like value. CS01 is largest when busted (it's mostly a bond) and smallest deep in the money (it's mostly stock). Also, wider spreads often come with falling stocks — a joint move the model should capture.</div></div>
+  <div class="qa"><div class="q">6. Explain Tsiveriotis–Fernandes in one minute.</div><div class="a">Split value into a cash-only part (coupons, redemption, puts — paid by the issuer, so discounted at r + credit spread) and an equity part (shares you'd receive — discounted at r). Roll both back on a stock tree, applying convert/call/put decisions at each node. It fixes the problem of using one discount rate for a hybrid.</div></div>
+  <div class="qa"><div class="q">7. What does an issuer soft call do to the bond's value and Greeks?</div><div class="a">It caps the upside: once the stock is above the trigger, the issuer calls and forces conversion, wiping out time value. Value falls, delta rises toward 100% sooner, gamma and vega fall above the trigger. It's path-dependent (20 of 30 days), so trees approximate it as a barrier.</div></div>
+  <div class="qa"><div class="q">8. Why do issuers buy capped calls, and what does the dealer do?</div><div class="a">To raise the effective conversion price (less dilution) cheaply by selling the upside above the cap. The dealer sells the call spread and buys delta in stock at pricing (here ~0.24 per share → 2.4mm shares on a $500mm deal), then manages the long-dated short-vega position.</div></div>
+  <div class="qa"><div class="q">9. What happened to convert arb in 2008, in mechanism terms?</div><div class="a">Funding withdrawal (Lehman PB, leverage cuts) forced selling; the financials short-sale ban broke hedges; crowded positions had no buyer. Bonds fell below theory and even below floors. The strategy was long vol but short liquidity — the losses came from the liquidity leg.</div></div>
+  <div class="qa"><div class="q">10. A CB trades at 102 with parity 100 and three days to maturity. What's wrong?</div><div class="a">Little time value should remain; the holder can convert into 100 of stock or redeem at par plus coupon. Two points of premium for three days is too rich unless there's a coupon/dividend effect, settlement friction or borrow problem. Sell the CB, buy the shares, convert — check borrow and settlement first.</div></div>
+</section>

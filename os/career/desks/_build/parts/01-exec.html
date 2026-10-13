@@ -1,0 +1,53 @@
+
+<section class="chapter" id="exec">
+  <div class="kicker">Chapter 0</div>
+  <h1>Executive breakdown</h1>
+  <p>Four sell-side desks. Two are classic <i>client-facing trading</i> businesses (Convertibles, Rates), one is a <i>manufacturing</i> business that designs payoffs and warehouses the risk (Exotics), and one is an <i>internal utility</i> that prices and hedges the cost of facing a counterparty at all (XVA). The one-line test of whether you understand a desk: can you say <b>what risk it is paid to hold</b>.</p>
+
+  <div class="deskcard">
+    <h3>1 · Convertible Bonds</h3>
+    <table>
+      <tr><td>What it does</td><td>Underwrites (with ECM) and makes markets in bonds that the holder can convert into the issuer's shares — a corporate bond plus a long-dated call option on the stock.</td></tr>
+      <tr><td>Clients</td><td>Convertible-arbitrage and multi-strategy hedge funds (historically most of secondary volume), outright long-only convert funds, crossover credit accounts; issuers on the primary side.</td></tr>
+      <tr><td>How it makes money</td><td>Bid/offer on secondary flow; underwriting fees and the new-issue discount; selling capped calls to issuers; splitting converts into credit (asset swaps) and options; stock-borrow and financing.</td></tr>
+      <tr><td>Main risk</td><td>Equity delta/gamma, implied vol, issuer credit spread and jump-to-default, stock-borrow availability — and liquidity when the arb community de-levers all at once.</td></tr>
+      <tr><td>Know cold</td><td><b>A convertible's price as max(bond floor, parity) + option time value</b>, and how delta moves from ~0 (busted) to ~100% (deep in the money).</td></tr>
+    </table>
+  </div>
+
+  <div class="deskcard">
+    <h3>2 · XVA (counterparty, funding, capital)</h3>
+    <table>
+      <tr><td>What it does</td><td>Prices the cost of a counterparty defaulting (CVA), of funding uncollateralised positions (FVA), of posting margin (MVA) and of holding regulatory capital (KVA) on every OTC derivative the bank trades — then hedges those costs centrally.</td></tr>
+      <tr><td>Clients</td><td>Mostly internal: the rates, FX, commodities and equity derivatives desks that quote trades to corporates, sovereigns and pensions without full collateral agreements.</td></tr>
+      <tr><td>How it makes money</td><td>It isn't meant to: it charges the originating desk the expected cost, hedges it, and aims to break even. Value comes from accurate pricing (not giving trades away) and capital relief from hedges.</td></tr>
+      <tr><td>Main risk</td><td>Counterparty credit spreads, the market moves that drive exposure (rates/FX delta and vol), wrong-way risk, the bank's own funding spread, and regulatory or methodology changes.</td></tr>
+      <tr><td>Know cold</td><td><b>CVA = (1 − R) · Σ DF(tᵢ) · EE(tᵢ) · PD(tᵢ₋₁, tᵢ)</b> — and why an uncollateralised 10y swap with a BBB corporate costs more than the bid/offer.</td></tr>
+    </table>
+  </div>
+
+  <div class="deskcard">
+    <h3>3 · Exotics &amp; Structured Products</h3>
+    <table>
+      <tr><td>What it does</td><td>Designs and risk-manages payoffs that are path-dependent (barriers, Asians, lookbacks, autocallables), multi-asset (worst-of, quantos) or volatility-linked (variance swaps), usually wrapped in a note sold to investors.</td></tr>
+      <tr><td>Clients</td><td>Private banks and wealth distributors (retail notes), insurers (variable-annuity hedges), hedge funds (vol and correlation trades), corporates (barrier FX/rates hedges).</td></tr>
+      <tr><td>How it makes money</td><td>Structuring margin (issue price minus fair value, typically a few points), the bank's funding benefit on notes, bid/offer on unwinds, and the premium for warehousing risks nobody else wants (skew, correlation, dividends).</td></tr>
+      <tr><td>Main risk</td><td>The vol surface (skew and term structure), correlation, dividends, gamma and pin risk near barriers, and model risk — the risk that the model is fine on day one and wrong in a crash.</td></tr>
+      <tr><td>Know cold</td><td><b>The autocallable</b>: investor sells a down-and-in put and a stream of digitals for an above-market coupon, which leaves the dealer long vol, long correlation, long dividends — and short gamma near the knock-in.</td></tr>
+    </table>
+  </div>
+
+  <div class="deskcard">
+    <h3>4 · Rates</h3>
+    <table>
+      <tr><td>What it does</td><td>Makes markets in government bonds, interest-rate futures, swaps (SOFR OIS, basis, cross-currency), FRAs, caps/floors and swaptions; primary dealers also bid at Treasury auctions and distribute supply.</td></tr>
+      <tr><td>Clients</td><td>Corporates (hedging debt), pensions and insurers (LDI — receiving long-dated fixed), asset managers, hedge funds (relative value, basis, macro), GSEs (hedging mortgage convexity), central banks and sovereigns.</td></tr>
+      <tr><td>How it makes money</td><td>Bid/offer on huge volume, auction distribution, warehousing curve and basis risk, financing (repo), and options vol.</td></tr>
+      <tr><td>Main risk</td><td>DV01 by tenor bucket (curve risk), basis (cash vs futures, swap spreads, SOFR vs Fed funds, cross-currency), vol, convexity, and liquidity in a stress event.</td></tr>
+      <tr><td>Know cold</td><td><b>The vanilla SOFR swap</b>: par rate = (1 − DF(T)) / annuity; DV01 ≈ notional × annuity × 0.0001 (≈ $81k per $100mm for a 10y at 4%).</td></tr>
+    </table>
+  </div>
+
+  <div class="box"><span class="label">The 30-second version for an interview</span>
+  Rates is the deepest flow market in the world and the template for everything else (curves, DV01, carry). Convertibles are a hybrid — credit plus equity optionality — traded mostly against hedge funds. Exotics is where the bank manufactures payoffs and keeps the risks clients don't want, so its P&amp;L is about the vol surface and correlation. XVA is the cost of the counterparty, funding and capital that every other desk's trade carries — it exists because in 2008 roughly two-thirds of counterparty-credit losses were mark-to-market CVA losses rather than actual defaults (BCBS, 2011).</div>
+</section>

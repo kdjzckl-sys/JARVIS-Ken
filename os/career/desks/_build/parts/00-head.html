@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Four Desks: Convertibles, XVA, Exotics, Rates — a learning guide</title>
+<style>
+  @page { size: Letter; margin: 0.7in 0.7in 0.75in 0.7in; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Georgia, "Times New Roman", serif; font-size: 10.6pt; line-height: 1.45; color: #161616; margin: 0; }
+  h1, h2, h3, h4 { font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: #0d2340; line-height: 1.2; }
+  h1 { font-size: 22pt; margin: 0 0 6pt 0; border-bottom: 3px solid #0d2340; padding-bottom: 4pt; }
+  h2 { font-size: 14.5pt; margin: 16pt 0 5pt 0; border-bottom: 1px solid #b9c4d3; padding-bottom: 2pt; break-after: avoid; }
+  h3 { font-size: 11.8pt; margin: 12pt 0 4pt 0; break-after: avoid; }
+  h4 { font-size: 10.6pt; margin: 9pt 0 3pt 0; break-after: avoid; color: #2b4a73; }
+  p { margin: 0 0 6pt 0; orphans: 3; widows: 3; }
+  ul, ol { margin: 0 0 6pt 0; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+  section.chapter { break-before: page; }
+  section.chapter:first-of-type { break-before: auto; }
+  .kicker { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: #6a7a90; margin-bottom: 2pt; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt 0; font-size: 9.2pt; break-inside: avoid; }
+  th, td { border: 1px solid #c3ccd8; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #e8eef6; font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; color: #0d2340; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr { break-inside: avoid; }
+  .box { border: 1px solid #c3ccd8; border-left: 4px solid #2b6cb0; background: #f5f8fc; padding: 6pt 9pt; margin: 6pt 0 9pt 0; break-inside: avoid; }
+  .box.intuition { border-left-color: #2f855a; background: #f3faf5; }
+  .box.warn { border-left-color: #c05621; background: #fff8f1; }
+  .box.ex { border-left-color: #6b46c1; background: #f8f5fe; }
+  .box.loss { border-left-color: #9b2c2c; background: #fdf4f4; }
+  .box .label { font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; font-size: 8.6pt; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 2pt; }
+  .box.intuition .label { color: #2f855a; } .box.warn .label { color: #c05621; } .box.ex .label { color: #6b46c1; } .box.loss .label { color: #9b2c2c; } .box .label { color: #2b6cb0; }
+  .formula { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 10.8pt; background: #fbfbf7; border: 1px dashed #c9c5a8; padding: 4pt 8pt; margin: 4pt 0 7pt 0; break-inside: avoid; white-space: normal; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 9pt; }
+  .small { font-size: 8.8pt; color: #3d4652; }
+  .tag { display: inline-block; font-family: "Segoe UI", Arial, sans-serif; font-size: 7.6pt; font-weight: 700; color: #fff; background: #6b46c1; padding: 0 4pt; border-radius: 2pt; vertical-align: 1pt; letter-spacing: 0.05em; }
+  figure { margin: 6pt 0 10pt 0; text-align: center; break-inside: avoid; }
+  figure svg { max-width: 100%; height: auto; }
+  figcaption { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.4pt; color: #4a5568; margin-top: 2pt; }
+  .qa { margin: 0 0 7pt 0; break-inside: avoid; }
+  .qa .q { font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; color: #0d2340; font-size: 10pt; }
+  .qa .a { margin-left: 12pt; }
+  .two { display: flex; gap: 10pt; } .two > div { flex: 1; }
+  .cover { height: 9.3in; display: flex; flex-direction: column; justify-content: center; break-after: page; }
+  .cover h1 { font-size: 30pt; border: none; }
+  .cover .sub { font-family: "Segoe UI", Arial, sans-serif; font-size: 13pt; color: #2b4a73; margin-bottom: 18pt; }
+  .cover .meta { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; color: #4a5568; line-height: 1.6; }
+  .cover .bar { height: 6pt; background: linear-gradient(90deg, #0d2340 0%, #2b6cb0 50%, #6b46c1 100%); margin: 12pt 0; }
+  .toc { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; }
+  .toc ol { padding-left: 16pt; } .toc li { margin-bottom: 3pt; } .toc ul { font-size: 9pt; color: #4a5568; }
+  .deskcard { border: 1px solid #c3ccd8; padding: 5pt 8pt; margin-bottom: 7pt; break-inside: avoid; }
+  .deskcard h3 { margin: 0 0 3pt 0; }
+  .deskcard table { margin: 0; font-size: 9pt; } .deskcard td:first-child { width: 22%; font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; color: #2b4a73; }
+  .src { font-size: 8.6pt; color: #4a5568; }
+  .fs { font-size: 8.6pt; } .fs td, .fs th { padding: 2pt 4pt; }
+  .gl dt { font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; color: #0d2340; font-size: 9.4pt; margin-top: 4pt; break-after: avoid; }
+  .gl dd { margin: 0 0 2pt 12pt; font-size: 9.3pt; }
+  .cols2 { column-count: 2; column-gap: 16pt; }
+  .cols2 dt, .cols2 dd { break-inside: avoid; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">OUTCRY · Career OS · S&amp;T prep</div>
+  <h1>Four Desks</h1>
+  <div class="sub">Convertibles · XVA · Exotics · Rates<br>What each desk trades, how it prices it, how it makes and loses money — intuition first, then mechanics, then math.</div>
+  <div class="bar"></div>
+  <div class="meta">
+    Prepared for Kenneth by Kenny (quant agent) · 2026-10-12 build, delivered 2026-10-13<br>
+    Audience: a strong Math Finance sophomore who wants to walk into an S&amp;T interview and not get caught on a single desk question.<br>
+    <b>Every worked example and every number in a "typical" column is ILLUSTRATIVE</b> — computed from made-up but realistic inputs (the script is at <span class="mono">os/career/desks/_build/calc.py</span>), not a live market quote. Market facts, history and regulation are cited to primary or trade sources in the Sources section.<br>
+    Companion file: <span class="mono">os/career/desks/product-spec.json</span> (machine-readable instrument list used by the trading-floor game).
+  </div>
+</div>
+
+<section class="chapter toc">
+  <h1>Contents</h1>
+  <ol start="0">
+    <li><b>Executive breakdown</b> — each desk in five lines</li>
+    <li><b>Primer</b>
+      <ul><li>Sell side vs buy side · flow vs structured · forwards, futures, swaps, options · OTC vs exchange, CCPs, margin, ISDA/CSA · the SOFR transition · Greeks, DV01, CS01 · how to read the rest of this guide</li></ul></li>
+    <li><b>Convertible Bonds</b>
+      <ul><li>Anatomy (floor, conversion ratio, parity, premium, calls/puts) · the four regimes · Greeks incl. credit · Tsiveriotis–Fernandes tree with a worked 3-step example · convertible arbitrage · new-issue flow, capped calls · asset swaps · 2005 and 2008 · typical day · P&amp;L attribution · 10 interview Q&amp;As</li></ul></li>
+    <li><b>XVA</b>
+      <ul><li>Why the desk exists · exposure (EE, PFE, EPE) · CVA with a worked example · DVA, FVA, ColVA, MVA, KVA · how XVA enters a client price · hedging · CSA terms · Basel III CVA, SA-CCR, FRTB-CVA · typical day · P&amp;L · JPMorgan's FVA charge · 10 Q&amp;As</li></ul></li>
+    <li><b>Exotics &amp; Structured Products</b>
+      <ul><li>Barriers and in–out parity · digitals · Asians · lookbacks · autocallables · quantos · variance swaps · rates exotics (callable range accruals, CMS) · closed form vs Monte Carlo vs PDE · vol surface &amp; correlation risk · pin risk · typical day · P&amp;L · Natixis 2018 · 10 Q&amp;As</li></ul></li>
+    <li><b>Rates</b>
+      <ul><li>Treasuries (price, yield, DV01, convexity, carry, roll) · SOFR futures · Treasury futures (CF, CTD, basis) · swaps (valuation, bootstrapping) · basis and cross-currency swaps · FRAs · caps/floors (Black-76) · swaptions · curve trades · DV01 hedging · clients · typical day · P&amp;L · UK LDI 2022 · 10 Q&amp;As</li></ul></li>
+    <li><b>Glossary</b></li>
+    <li><b>One-page formula sheet</b></li>
+    <li><b>Sources</b></li>
+  </ol>
+  <div class="box intuition"><span class="label">How to use this</span>
+  Read the primer once end-to-end — every desk chapter leans on it. Then read one desk per sitting. Each desk chapter is built the same way: <i>intuition → mechanics → math → worked example → risk → a day on the desk → P&amp;L → a famous loss → interview Q&amp;As</i>. If you can answer the ten questions at the end of a chapter out loud, without notes, in under a minute each, you know that desk well enough for a first-round S&amp;T interview.</div>
+  <div class="box warn"><span class="label">Correction worth making first</span>
+  You had sell side and buy side flipped. <b>JPMorgan, Goldman Sachs, Morgan Stanley, Citi, BofA, Barclays, BNP are the SELL side</b> — they are dealers who make markets and sell products. <b>BlackRock, PIMCO, Vanguard, Blackstone, Citadel, Millennium, pension funds and insurers are the BUY side</b> — they buy (invest) and are the dealers' clients. Every desk in this guide is a sell-side desk. Section 1.1 explains why the line is drawn there.</div>
+</section>
