@@ -40,3 +40,9 @@ At 07:30 resume:
 - Held 6 on judgment (Fisher/Soupios = senior staff outside your authorization; Dwivedi = org inbox; Dahan, Minimair, Subramanian = weak). Listed in the sheet.
 - Ruchin Kansal: excluded, and there's a contacts file for him (ruchin-kansal.md, status warm, in person).
 - Follow-ups: I picked Hart, Quraish, Johnson; each needs one [bracket] filled. Couldn't confirm that the 10-07/10-09 thank-yous went out or that Adeel's call happened.
+
+## 2026-10-13 12:36 (JARVIS main session, Kenneth: "continue on the other things we were working overnight")
+- All 22 invites staged as UNSENT Outlook drafts (SHU account) through classic Outlook COM, Save() only. 0 sends. Sent/Drafts dedupe: 0 hits.
+- The M365 connector is read-only for the SHU tenant (no Mail.ReadWrite), so outlook_create_draft returns 403. Classic Outlook COM is the working draft path.
+- Still Kenneth's: review and send from Drafts (at least 4 min apart; stop on any bounce). Also the 10 unsent Oct 20 drafts from 10/12 evening. Ron Bekkerman's NJIT role is listed as "contingent": confirm it before sending. Winston + SGA drafts were not staged.
+- 12:40: Phase 3b done as UNSENT Outlook drafts. Draft 1 is to Winston.Roberts@shu.edu, cc Jasmine.Drew@shu.edu, from the brief with "today" changed to "yesterday"; the [PICK ONE] line is highlighted yellow. Draft 2 replies to SGAsecretary only, on her 10/12 5:33 pm message. Kenneth: pick (a) or (b), confirm the Nov 4 Nasdaq event, and send Draft 2 first.
