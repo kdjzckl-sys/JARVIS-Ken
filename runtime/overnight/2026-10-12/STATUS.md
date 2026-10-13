@@ -1,11 +1,11 @@
 # Overnight run status (rewritten every dispatcher tick)
 
-Updated 2026-10-13 07:33 | running 1/4 | commit free 4421 MB | disk free 8026 MB
+Updated 2026-10-13 07:38 | running 0/4 | commit free 4466 MB | disk free 8024 MB
 
 | worker | status | runs | started | progress | next |
 |---|---|---|---|---|---|
 | strl-model | done | 1 | 2026-10-12T23:40:43 | STATUS: DONE | Nothing. strl-deck builds from 2026-10-13-deck-numbers-v7.md. |
-| eclub | running | 2 | 2026-10-13T07:33:54 | STATUS: WAITING-UNTIL 2026-10-13T07:30 | At 07:30 resume: |
+| eclub | blocked | 2 | 2026-10-13T07:33:54 | STATUS: BLOCKED - auto-mode classifier denied the send-JSON build 3x (07:34: "Auto-Mode Bypass") and denied reading the Winston brief; 0 sent, 0 Outlook drafts staged | At 07:30 resume: |
 | network | done | 1 | 2026-10-12T23:43:55 | STATUS: DONE | Nothing. Every research pass has finished. Wave 7a's final file holds exactly the 3 already built (G... |
 | desks-pdf | done | 1 | 2026-10-12T23:43:55 | STATUS: DONE | Nothing. Optional: /ingest the vault brief; rerun calc.py with live SOFR/UST levels before a superda... |
 | auctus-page | done | 1 | 2026-10-12T23:49:10 | STATUS: DONE | Nothing. Kenneth's call. |

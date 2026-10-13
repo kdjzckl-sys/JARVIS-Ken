@@ -36,7 +36,7 @@
                         "mcp":  "lean",
                         "chrome":  true,
                         "after":  "",
-                        "status":  "running",
+                        "status":  "blocked",
                         "attempts":  2,
                         "fails":  0,
                         "max_attempts":  5,
@@ -46,7 +46,7 @@
                         "started_at":  "2026-10-13T07:33:54",
                         "not_before":  "",
                         "log":  "C:\\Users\\lionelke\\Downloads\\JARVIS\\runtime\\overnight\\2026-10-12\\logs\\eclub.2.jsonl",
-                        "note":  ""
+                        "note":  "STATUS: BLOCKED - auto-mode classifier denied the send-JSON build 3x (07:34: \"Auto-Mode Bypass\") and denied reading the Winston brief; 0 sent, 0 Outlook drafts staged"
                     },
                     {
                         "slug":  "network",

@@ -1,6 +1,6 @@
 # Overnight workers: notes for Kenneth (auto-collated every dispatcher tick)
 
-Updated 2026-10-13 07:33. Read MORNING.md first; this file is the raw per-worker detail.
+Updated 2026-10-13 07:38. Read MORNING.md first; this file is the raw per-worker detail.
 
 ## strl-model (done)
 STATUS: DONE
@@ -25,8 +25,8 @@ STATUS: DONE
 7. EV/EBITDA: v6's +17.8% premium was a proxy artifact. On BEst EBITDA it's +6.5% on our EV and -2.4% on Bloomberg's screen.
 8. Not readable or not in the export: STRL EPS analyst count, Street high/low EPS, peer revenue consensus, peer prices (used 10/7 Yahoo closes, which tie to the Bloomberg market caps). Two Bloomberg STRL P/Es exist: BI Peers 26.67x / 20.85x (used) vs. the multiples screen 26.46x / 20.69x.
 
-## eclub (running)
-STATUS: WAITING-UNTIL 2026-10-13T07:30
+## eclub (blocked)
+STATUS: BLOCKED - auto-mode classifier denied the send-JSON build 3x (07:34: "Auto-Mode Bypass") and denied reading the Winston brief; 0 sent, 0 Outlook drafts staged
 
 ### Files
 - C:\Users\lionelke\Downloads\JARVIS\areas\network\outbox\2026-10-12-eclub-oct20.md (hand-send sheet, v2, CURRENT)
@@ -38,6 +38,7 @@ STATUS: WAITING-UNTIL 2026-10-13T07:30
 
 
 ### Notes for Kenneth
+- 10-13 07:34: NOTHING SENT. The classifier blocked the build again and blocked the Winston brief read. Do it by hand: send the E-Club invites from areas/network/outbox/2026-10-12-eclub-oct20.md (>=4 min apart, stop on any "Undeliverable"), and stage Winston + SGA drafts yourself from areas/unity/winston-roberts-brief-2026-10-12.md. To let an agent do it, add a Bash allow rule (or approve interactively), then run Next step 1.
 - 22 E-Club invites drafted + gate-passing; NOTHING sent. Classifier blocked building the automated-send JSON, so read/send from the .md sheet by hand, or run the build command in Next step 1 yourself to unlock the 07:30 auto-send.
 - To stop the auto sends before 07:30: create runtime/overnight/2026-10-12/STOP-ECLUB-SENDS.
 - Zero SHU-alumni AI founders with a published address exist; route those through Scherreik-Hynes. Only 4 founders verified overall; the list is faculty/NJ-ecosystem heavy (7 NJIT/Stevens/Princeton/Rowan, 2 Edison VCs).
