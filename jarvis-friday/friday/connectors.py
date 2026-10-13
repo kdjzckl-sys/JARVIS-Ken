@@ -53,19 +53,59 @@ class MeetingNow:
         e = (self.current[0] if self.current else None) or self.next
         return unfence(e.get("title")) if e else None
 
+    def current_keys(self) -> list[str]:
+        """Stable identity for each in-progress event, so auto-arm fires once
+        per event instead of on every poll while the event is still running."""
+        return [event_key(e) for e in self.current]
+
     def note(self) -> str | None:
         """One line of calendar context for the brain. Keeps the fence, and
         carries the server's legend so the model knows what the fence means."""
         if self.current:
             e = self.current[0]
-            who = f", {e.get('attendees_count') or e.get('attendees') or 0} attendees" \
-                if (e.get("attendees_count") or e.get("attendees")) else ""
+            n = _attendee_count(e)
+            who = f", {n} attendees" if n else ""
             line = f"In progress: {e.get('title')} ({e.get('account')}{who})."
         elif self.next:
             line = f"Next up: {self.next.get('title')} at {self.next.get('start')}."
         else:
             return None
         return f"{line}\n{self.legend}" if self.legend else line
+
+
+def _attendee_count(e: dict) -> int:
+    """The calendar server now returns `attendees` as a LIST of addresses (it
+    used to be a count). Count it. Pasting the list put every attendee's email
+    address into the prompt, and the fast lane ships that prompt to third-party
+    providers."""
+    n = e.get("attendees_count")
+    if isinstance(n, int):
+        return n
+    a = e.get("attendees")
+    if isinstance(a, (list, tuple)):
+        return len(a)
+    return a if isinstance(a, int) else 0
+
+
+def event_key(e: dict) -> str:
+    if e.get("id"):
+        return f"{e.get('account') or ''}|{e.get('id')}"
+    return f"{e.get('account') or ''}|{unfence(e.get('title'))}|{e.get('start') or ''}"
+
+
+def from_current_meeting(data: dict) -> MeetingNow:
+    """calendar_current_meeting payload -> MeetingNow. An empty answer from a
+    server that read no account at all is "unknown", never "free"."""
+    current = list(data.get("current") or [])
+    nxt = data.get("next")
+    warning = data.get("warning")
+    if not current and not nxt and not data.get("accounts_read"):
+        if data.get("errors"):
+            return MeetingNow([], None, warning=warning,
+                              reason="calendar accounts failed to read — an unreadable calendar is not an empty one")
+        if data.get("not_configured"):
+            return MeetingNow([], None, reason="no calendar account is authorized yet")
+    return MeetingNow(current=current, next=nxt, warning=warning, legend=data.get("_untrusted_note"))
 
 
 def _parse_iso(s: Any) -> datetime | None:
@@ -109,12 +149,7 @@ def calendar_snapshot(mcp_config: Path, grace_minutes: int = 5,
             if "calendar_current_meeting" in tools:
                 data = c.call("calendar_current_meeting", {"grace_minutes": grace_minutes})
                 if isinstance(data, dict):
-                    return MeetingNow(
-                        current=list(data.get("current") or []),
-                        next=data.get("next"),
-                        warning=data.get("warning"),
-                        legend=data.get("_untrusted_note"),
-                    )
+                    return from_current_meeting(data)
 
             if "calendar_list_events" not in tools:
                 return MeetingNow([], None, reason="calendar server exposes no readable event tool")

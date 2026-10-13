@@ -80,7 +80,8 @@ IAPD exams on file: Series 7, Series 55 (Equity Trader), Series 3, Series 63, Se
 
 - **Length:** 280 characters, 50 words, by `len()` (2026-10-13).
 - **Slop:** `bin/slop/score.py` SLOP 0.0, clean.
-- **Outreach gate:** see the 2026-10-13 Touchpoints line. The `md` level scores any time ask down. The in-person coffee is Kenneth's explicit instruction for this pass (2026-10-13), the same call the small-firm-2027 run made for founder phone asks.
+- **Outreach gate** (`os/career/outreach/cli.py score --level md`, file mode, batch of 4, 2026-10-13): MASS 2 / SIGNAL 84, boilerplate 0%, **SEND**. The in-person coffee is Kenneth's explicit instruction for this pass.
+- **Follow-up gate** (`--level followup`): MASS 0 / SIGNAL 74, SEND. Slop 0.0.
 
 **Pre-send checks:**
 

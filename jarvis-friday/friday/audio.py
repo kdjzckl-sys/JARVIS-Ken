@@ -150,23 +150,25 @@ class _Source(threading.Thread):
     Callback-mode, not blocking reads: several Windows host APIs (WDM-KS above
     all) reject PortAudio's blocking API outright. Callback mode works on all of
     them. Candidates are tried in order until one actually starts.
-    """
 
-    daemon = True
+    The stop flag is `_halt`, never `_stop`: threading.Thread has its own
+    `_stop()` method, which join() calls. Shadowing it with an Event made every
+    real shutdown raise "TypeError: 'Event' object is not callable".
+    """
 
     def __init__(self, speaker: str, candidates: list[tuple[int, str]], cfg: AudioConfig,
                  out: "queue.Queue[Chunk]", status: SourceStatus):
-        super().__init__(name=f"friday-audio-{speaker}")
+        super().__init__(name=f"friday-audio-{speaker}", daemon=True)
         self.speaker = speaker
         self.candidates = candidates
         self.cfg = cfg
         self.out = out
         self.status = status
-        self._stop = threading.Event()
+        self._halt = threading.Event()
         self._blocks: "queue.Queue[np.ndarray]" = queue.Queue(maxsize=400)
 
     def stop(self) -> None:
-        self._stop.set()
+        self._halt.set()
 
     def _open(self, device: int, sr: int) -> tuple[sd.InputStream, int]:
         """Open at `sr`, falling back to the device's native rate."""
@@ -228,7 +230,7 @@ class _Source(threading.Thread):
         started = 0.0
 
         try:
-            while not self._stop.is_set():
+            while not self._halt.is_set():
                 try:
                     raw = self._blocks.get(timeout=0.5)
                 except queue.Empty:

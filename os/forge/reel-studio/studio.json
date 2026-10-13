@@ -1,0 +1,104 @@
+{
+  "_comment": "Reel Studio config (os/forge/reel-studio, ANVIL, 2026-10-13; brief inbox/routed/2026-10-13-reel-marketing-setup.md). Read by every stage. Class C except stage 2 (one agent run per reel) and the stage-4 sourcing judge (one eval-gate call per reel). Edit by hand; every number here carries its source.",
+  "version": 1,
+
+  "guards": {
+    "min_free_disk_gb": 1.5,
+    "_min_free_disk_why": "Kenneth's floor for any render on this box (brief 2026-10-13). bin/reels/rerender-nightly.ps1 uses 3.0 for its batch; one reel needs less. Below this the render stage refuses and nothing else frees disk on its own.",
+    "min_free_commit_gb": 0.8,
+    "_min_free_commit_why": "rerender-nightly.ps1's calibrated floor (one render completed at 0.98 GB free commit, 2026-09-05).",
+    "render_mutex": "Global\\JARVIS-Reels-Rerender",
+    "_render_mutex_why": "The SAME named mutex bin/reels/rerender-nightly.ps1 takes, so a studio render and the nightly re-render can never run at once. One renderer, one Remotion process tree at a time.",
+    "render_timeout_s": 1200,
+    "duration_tolerance_s": 0.6
+  },
+
+  "brands": {
+    "altego": {
+      "concept_agent": "ferrari",
+      "spec_agent": "midas",
+      "production_agent": "pagani",
+      "evidence_agents": ["ferrari", "bugatti"],
+      "runner_agent": "midas",
+      "runner_template": "reel-studio-midas.md",
+      "runner_max_usd": 1.00,
+      "ledgers": ["bin/loops/lessons/ferrari-content.md", "bin/loops/lessons/midas-briefs.md", "bin/loops/lessons/pagani-briefs.md"],
+      "templates": [
+        "os/altego/content/2026-10-13-reel-templates-v2.md",
+        "os/altego/content/2026-10-12-reel-templates.md"
+      ],
+      "concept_reading": [
+        "JARVIS/wiki/raw/agents/ferrari/2026-10-13-saved-reels-breakdown.md",
+        "os/altego/startup-reels-lab/FINDINGS.md",
+        "areas/alt-ego/ig-format-spec.md"
+      ],
+      "lanes": {
+        "meme": {"studio_renders": true, "outro_rule": "send_first", "why": "decisions/2026-10-08-altego-unflinching-and-three-lane-daily.md: meme = identity humour built to be sent; ig-format-spec.md: send-first two-verb outro naming a relationship"},
+        "d2c": {"studio_renders": true, "outro_rule": "free_read", "why": "same decision: d2c ends on a direct CTA to take the free read"},
+        "founder": {"studio_renders": false, "outro_rule": "none", "why": "Kenneth on camera, face on the cover, personal IG (decisions/2026-10-09-altego-founder-lane-personal-account.md). The studio never renders a founder reel; Kenneth films it."}
+      },
+      "per_day": 2,
+      "max_unposted": 2,
+      "_cap_why": "Alt. Ego default is 3 reels/day, one per lane (feedback_content_visual_defaults; os/altego/cadence). The studio can only make the two faceless lanes, and it never makes more than Kenneth has posted: a new packet only when fewer than max_unposted sit unposted in the outbox. 209+ reels produced, 0 posted: the constraint is posting, not production.",
+      "platforms": ["instagram"],
+      "register": "py -I os/altego/cadence/daily.py post --lane {lane} --hook \"{hook}\" --duration {duration} --file \"{mp4}\"",
+      "tags_exactly": 4,
+      "branded_exactly": 1
+    },
+    "auctus": {
+      "concept_agent": "aston",
+      "spec_agent": "aston",
+      "production_agent": "aston",
+      "evidence_agents": ["aston", "spotter"],
+      "runner_agent": "aston",
+      "runner_template": "reel-studio-aston.md",
+      "runner_model": "claude-sonnet-5",
+      "_runner_model_why": "routing/resolve.ps1 -Workload agent:aston -> claude-sonnet-5 (status default, Class A). Pinned in full; never an alias.",
+      "runner_max_usd": 1.00,
+      "ledgers": ["bin/loops/lessons/aston-content.md"],
+      "templates": [
+        "os/auctus/content/2026-10-13-reel-templates-v2.md",
+        "os/auctus/content/2026-10-12-marketing-scripts.md",
+        "os/altego/content/2026-10-12-reel-templates.md"
+      ],
+      "concept_reading": [
+        "os/auctus/reels-lab/FINDINGS.md",
+        "bin/newsletter/bodies",
+        "JARVIS/wiki/raw/agents/spotter"
+      ],
+      "lanes": {
+        "reel": {"studio_renders": true, "outro_rule": "free_call", "why": "Free 20-minute call, Fridays and Saturdays only (os/auctus/content/2026-10-12-marketing-scripts.md; Calendly 12h notice)"}
+      },
+      "per_day": 1,
+      "max_unposted": 2,
+      "_cap_why": "TORQUE's live test is personal LinkedIn 3x/week (os/auctus/inbound/2026-10-07-posting-calendar-to-kill-check.md); reels sit beside it, not on top of it. 287 Auctus reels are rendered and 0 posted, so the studio holds at 2 unposted.",
+      "platforms": ["linkedin", "instagram"],
+      "register": "/posted auctus --id {post_id} --draft \"{caption_md}\" --keyword {keyword} --platform {platform}",
+      "tags_min": 3,
+      "tags_max": 6
+    }
+  },
+
+  "keywords": {
+    "banned": ["workflow", "ai", "automation", "link", "call", "free", "info", "dm", "yes", "me"],
+    "_banned_why": "workflow: 125 of 305 Auctus queue captions share it (2026-10-13 scan), so a booked call traces to the batch, never the reel (goals/auctus-content.md HARD CONSTRAINT 2). The rest are words a viewer types for reasons unrelated to one reel.",
+    "min_len": 4,
+    "max_len": 20
+  },
+
+  "sourcing": {
+    "number_words": ["two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","fifteen","twenty","thirty","forty","fifty","sixty","hundred","thousand","million","billion","dozen","half"],
+    "illustrative_markers": ["illustrative", "example", "say a", "picture a", "imagine a"],
+    "judge_rubric": "bin/loops/rubrics/reel-sourcing.rubric.json",
+    "judge_workload": "loop:auctus-content-quality",
+    "_judge_workload_why": "The only ratified judge route for brand copy (opus-5 -> claude-opus-5, effort high). The studio resolves it through routing/resolve.ps1 at run time and never hardcodes a model. A studio-specific workload is proposed in os/forge/proposals/2026-10-13-reel-studio-workloads.md for /council."
+  },
+
+  "outbox": {
+    "dir": "os/forge/reel-studio/outbox",
+    "phone_surfaces": [
+      "cockpit /reels pane over Tailscale (http://pf5j1vpp.tailbd7b13.ts.net:8080/) - reads areas/reels/queue only; studio packets reach it once the staged cockpit patch lands (os/forge/routed/2026-10-13-reel-studio-cockpit-outbox.md)",
+      "a private claude.ai artifact of outbox/index.html (opens in the Claude app on the phone; published in-session only)"
+    ]
+  }
+}

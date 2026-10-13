@@ -38,6 +38,7 @@ class Hud:
         self._on_close = on_close
         self._visible = True
         self._drag = (0, 0)
+        self.capture_excluded = False
 
         self.root = tk.Tk()
         self.root.title("FRIDAY")
@@ -98,10 +99,14 @@ class Hud:
 
         self.root.protocol("WM_DELETE_WINDOW", self._close)
         self.root.after(60, self._drain)
-        self.root.after(120, self._apply_capture_exclusion)
         if not cfg.show_when_idle:
             self.root.withdraw()
             self._visible = False
+        # Synchronously, not on an `after` tick: the boot line reads
+        # capture_excluded right after construction, and on a deferred tick it
+        # always read the default False even when the call had succeeded.
+        self.root.update_idletasks()
+        self._apply_capture_exclusion()
 
     # ── window plumbing ───────────────────────────────────────────────────
 

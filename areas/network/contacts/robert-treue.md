@@ -79,6 +79,8 @@ Head trader at a fixed-income relative-value shop, then his own relative-value f
 
 - **Length:** 284 characters, 48 words, by `len()` (2026-10-13).
 - **Slop:** `bin/slop/score.py` SLOP 0.0, clean.
+- **Outreach gate** (`os/career/outreach/cli.py score --level md`, file mode, batch of 4, 2026-10-13): MASS 2 / SIGNAL 74, boilerplate 0%, **SEND**.
+- **Follow-up gate** (`--level followup`): MASS 0 / SIGNAL 74, SEND. Slop 0.0.
 - **Wording discipline (`les-00050`):** the note says he *offered* the session, which the host page proves, and does not claim the session ran. It names no date, so it does not expire.
 
 **Pre-send checks:**

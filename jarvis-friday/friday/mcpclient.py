@@ -77,20 +77,31 @@ class StdioMcpClient:
             if expanded:                      # never inject an empty "${VAR}" as a real value
                 env[k] = expanded
 
-        self._proc = subprocess.Popen(
-            argv, cwd=str(self.cwd) if self.cwd else None, env=env,
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-            text=True, encoding="utf-8", errors="replace", bufsize=1,
-            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-        )
-        threading.Thread(target=self._pump_stderr, daemon=True).start()
+        try:
+            self._proc = subprocess.Popen(
+                argv, cwd=str(self.cwd) if self.cwd else None, env=env,
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                text=True, encoding="utf-8", errors="replace", bufsize=1,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+        except OSError as e:
+            raise McpError(f"{self.name}: could not start {argv[0]!r}: {e}") from e
+        self._stderr_pump = threading.Thread(target=self._pump_stderr, daemon=True)
+        self._stderr_pump.start()
 
-        self._request("initialize", {
-            "protocolVersion": PROTOCOL_VERSION,
-            "capabilities": {},
-            "clientInfo": {"name": "friday", "version": "1.0.0"},
-        })
-        self._notify("notifications/initialized")
+        # If the handshake fails, __exit__ never runs (the `with` never got its
+        # object), so the server must be torn down here. Before this, a server
+        # that hung on initialize leaked one process per calendar poll.
+        try:
+            self._request("initialize", {
+                "protocolVersion": PROTOCOL_VERSION,
+                "capabilities": {},
+                "clientInfo": {"name": "friday", "version": "1.0.0"},
+            })
+            self._notify("notifications/initialized")
+        except BaseException:
+            self.close()
+            raise
         return self
 
     def __exit__(self, *_exc) -> None:
@@ -139,10 +150,13 @@ class StdioMcpClient:
 
         result: dict = {}
         done = threading.Event()
+        eof = threading.Event()
 
         def read():
             p = self._proc
             if not p or not p.stdout:
+                eof.set()
+                done.set()
                 return
             for line in p.stdout:
                 line = line.strip()
@@ -156,12 +170,29 @@ class StdioMcpClient:
                     result.update(msg)
                     done.set()
                     return
+            # stdout closed: the server exited. Say so now instead of waiting
+            # out the full timeout for an answer that can no longer come.
+            eof.set()
+            done.set()
 
         t = threading.Thread(target=read, daemon=True)
         t.start()
         if not done.wait(self.timeout):
             tail = "; ".join(self._stderr[-3:])
             raise McpError(f"{self.name}: timed out on {method}{(' — ' + tail) if tail else ''}")
+        if eof.is_set() and not result:
+            p = self._proc
+            code = None
+            try:
+                code = p.wait(timeout=2) if p else None
+            except Exception:
+                pass
+            pump = getattr(self, "_stderr_pump", None)
+            if pump:
+                pump.join(timeout=1.0)          # let the last stderr lines land
+            tail = "; ".join(self._stderr[-3:])
+            raise McpError(f"{self.name}: server exited (code {code}) during {method}"
+                           f"{(' — ' + tail) if tail else ''}")
 
         if "error" in result:
             err = result["error"]

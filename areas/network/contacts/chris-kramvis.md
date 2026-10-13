@@ -73,10 +73,12 @@ A small Hoboken fund that bets the whole process on machine learning, running si
 - interest — In his own words: "DropShot was an unproven concept when we opened our doors in 2018" — https://www.einpresswire.com/article/623477385/dropshot-ranks-6th-in-q4-bmfr-awards (retrieved 2026-10-13)
 - role — "Christopher Kramvis", Executive Officer, signed as Member of General Partner, DropShot Capital AI Alpha Fund LP, Hoboken NJ, 2025-03-24 — https://www.sec.gov/Archives/edgar/data/1738992/000173899225000001/primary_doc.xml (retrieved 2026-10-13)
 
-> Chris - Math Finance, Seton Hall '29, living in Hoboken. DropShot calls itself a Hoboken-based algorithmic fund built for a process free of human bias, and you opened it in 2018 as an unproven concept. Open to a coffee nearby one morning? I'd ask where a person still has to overrule the model.
+> Chris - Math Finance, Seton Hall '29, living in Hoboken. DropShot calls itself a Hoboken-based algorithmic fund built for a process free of human bias, and you opened it in 2018 as an unproven concept. Can I buy you a coffee nearby? I'd ask where a person still has to overrule the model.
 
-- **Length:** 294 characters, 53 words, by `len()` (2026-10-13). Under 300 with 6 to spare, so re-count after any edit.
+- **Length:** 288 characters, 53 words, by `len()` (2026-10-13).
 - **Slop:** `bin/slop/score.py` SLOP 0.0, clean.
+- **Outreach gate** (`os/career/outreach/cli.py score --level md`, file mode, batch of 4, 2026-10-13): MASS 3 / SIGNAL 84, boilerplate 0%, **SEND**. An earlier wording ("Open to a coffee nearby one morning?") was scored "no ask detected" and was rewritten.
+- **Follow-up gate** (`--level followup`): MASS 0 / SIGNAL 74, SEND. Slop 0.0.
 
 **Pre-send checks:**
 

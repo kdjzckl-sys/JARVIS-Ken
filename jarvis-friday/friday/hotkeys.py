@@ -64,10 +64,10 @@ class HotkeyManager(threading.Thread):
     not touch Tk from here.
     """
 
-    daemon = True
-
     def __init__(self) -> None:
-        super().__init__(name="friday-hotkeys")
+        # daemon via the constructor: a class attribute named `daemon` shadows
+        # Thread's property and only works by accident of CPython internals.
+        super().__init__(name="friday-hotkeys", daemon=True)
         self._bindings: dict[str, Callable[[], None]] = {}
         self._ids: dict[int, str] = {}
         self._thread_id: int | None = None

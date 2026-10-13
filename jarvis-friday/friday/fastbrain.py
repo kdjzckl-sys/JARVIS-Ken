@@ -40,23 +40,44 @@ BASE_URLS = {
     "openai": "https://api.openai.com/v1",
 }
 
-# Order is measured, not assumed. Benchmarked on this box 2026-08-04, same
-# prompt, cold, first token to last:
-#   cerebras gpt-oss-120b            0.30s   <- primary
-#   groq     llama-3.3-70b-versatile 0.30s   <- fallback 1 (rate-limits under load)
-#   mistral  mistral-large-latest    0.71s   <- fallback 2
-#   nvidia   llama-3.3-70b-instruct  >25s    <- last; its 70B is unusably slow here
-#                                               even though its 8B is the fastest
-#                                               thing on the box for classification
+# Order is measured, not assumed. A model pin is a perishable fact: by
+# 2026-10-13 EVERY id in the 2026-08-04 chain was dead on this box, so the fast
+# lane returned an error on every keypress:
+#   cerebras gpt-oss-120b         402 payment_required (narrowed free tier, since 08-30)
+#   mistral  mistral-large-latest 403 not in this key's subscription tier
+#   nvidia   llama-3.1-8b-instruct 410 Gone (NIM EOL, 2026-08-26)
+#   nvidia   minimax-m3            410 Gone (EOL 2026-09) - modellab's next pick
+# Re-probed 2026-10-13 through this module's own streaming path, synthetic prompt:
+#   mistral  ministral-14b-latest  0.67s            <- primary
+#   mistral  mistral-small-latest  alive 10-05; 429 under fleet load 10-13 <- 2
+#   nvidia   openai/gpt-oss-20b    2.4s             <- 3
+#   cerebras gpt-oss-120b          402 until a card is attached; kept LAST so it
+#                                  costs nothing while the others answer
+# Check liveness with `selftest.py --live`. If the whole chain is down anyway,
+# Session falls back to the deep lane instead of showing an error.
 DEFAULT_CHAIN = [
-    ("cerebras", "gpt-oss-120b", "CEREBRAS_API_KEY"),
+    ("mistral", "ministral-14b-latest", "MISTRAL_API_KEY"),
+    ("mistral", "mistral-small-latest", "MISTRAL_API_KEY"),
     # ("groq", "llama-3.3-70b-versatile", "GROQ_API_KEY"),  <- REMOVED 2026-08-23,
     # Ultron P1-4. This chain carries LIVE MEETING TRANSCRIPTS on every fast-lane
     # turn, and it carried them to Groq on a known-compromised, unrotated key.
     # Restore only after rotation, and only if the latency case still holds.
-    ("mistral", "mistral-large-latest", "MISTRAL_API_KEY"),
-    ("nvidia", "meta/llama-3.1-8b-instruct", "NVIDIA_API_KEY"),
+    ("nvidia", "openai/gpt-oss-20b", "NVIDIA_API_KEY"),
+    ("cerebras", "gpt-oss-120b", "CEREBRAS_API_KEY"),
 ]
+
+# Ids that have been verified dead on this box. selftest refuses a chain that
+# pins any of them, so a revert cannot silently bring the dead lane back.
+RETIRED = {
+    ("mistral", "mistral-large-latest"),
+    ("nvidia", "meta/llama-3.1-8b-instruct"),
+    ("nvidia", "meta/llama-3.3-70b-instruct"),
+    ("nvidia", "minimaxai/minimax-m3"),
+}
+
+
+class Cancelled(Exception):
+    """A newer question superseded this one mid-stream."""
 
 FAST_SYSTEM = """You are FRIDAY, Kenneth's live meeting copilot, reading an imperfect \
 speech-to-text transcript of a conversation happening right now. "YOU" is Kenneth, \
@@ -126,11 +147,17 @@ class FastBrain:
         return [f"{p}/{m}" for p, m, env in self.chain if os.environ.get(env)]
 
     def ask(self, user_prompt: str,
-            on_delta: Callable[[str], None] | None = None) -> FastAnswer:
+            on_delta: Callable[[str], None] | None = None,
+            stop: Callable[[], bool] | None = None) -> FastAnswer:
+        """`stop` returning True abandons the answer (a newer question arrived)."""
         ans = FastAnswer()
         tried: list[str] = []
 
         for provider, model, key_env in self.chain:
+            if stop and stop():
+                ans.error = "cancelled"
+                ans.finished_at = time.time()
+                return ans
             key = os.environ.get(key_env)
             if not key:
                 tried.append(f"{provider}: no {key_env}")
@@ -140,9 +167,13 @@ class FastBrain:
                 tried.append(f"{provider}: unknown base url")
                 continue
             try:
-                text = self._stream(base, key, model, user_prompt, on_delta)
+                text = self._stream(base, key, model, user_prompt, on_delta, stop)
+            except Cancelled:
+                ans.error = "cancelled"
+                ans.finished_at = time.time()
+                return ans
             except Exception as e:
-                tried.append(f"{provider}: {type(e).__name__}: {str(e)[:120]}")
+                tried.append(f"{provider}/{model}: {type(e).__name__}: {str(e)[:120]}")
                 continue
             if text.strip():
                 ans.text = text.strip()
@@ -151,12 +182,13 @@ class FastBrain:
                 return ans
             tried.append(f"{provider}: empty response")
 
-        ans.error = "every fast provider failed — " + "; ".join(tried[:4])
+        ans.error = "every fast provider failed — " + "; ".join(tried[:5])
         ans.finished_at = time.time()
         return ans
 
     def _stream(self, base: str, key: str, model: str, user_prompt: str,
-                on_delta: Callable[[str], None] | None) -> str:
+                on_delta: Callable[[str], None] | None,
+                stop: Callable[[], bool] | None = None) -> str:
         payload = {
             "model": model,
             "messages": [
@@ -175,6 +207,8 @@ class FastBrain:
                     body = b"".join(r.iter_bytes()).decode("utf-8", "replace")[:200]
                     raise RuntimeError(f"HTTP {r.status_code} {body}")
                 for line in r.iter_lines():
+                    if stop and stop():
+                        raise Cancelled()
                     if not line or not line.startswith("data:"):
                         continue
                     data = line[5:].strip()

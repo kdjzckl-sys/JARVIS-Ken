@@ -75,14 +75,15 @@ HSBC already has five files: `matthew-mcneilly.md` (MD, DCM, 1st-degree connecti
 **Evidence:**
 
 - firm — Registered with HSBC Securities (USA) Inc. since 8/30/2024 and holds the Securities Trader Exam (Series 57) — https://api.brokercheck.finra.org/search/individual/7887374 (retrieved 2026-10-13)
-- role — Public listing title reads "Riley Sikorski - Delta One Trader at HSBC" — https://www.linkedin.com/in/riley-sikorski/ (search listing, not fetched, retrieved 2026-10-13)
-- tie — Listing shows "Education: Stevens Institute of Technology" and location Hoboken, New Jersey, where Kenneth lives — https://www.linkedin.com/in/riley-sikorski/ (search listing, not fetched, retrieved 2026-10-13)
+- role — Public LinkedIn search listing title (profile not fetched) reads "Riley Sikorski - Delta One Trader at HSBC" — https://www.linkedin.com/in/riley-sikorski/ (retrieved 2026-10-13)
+- tie — The same listing shows "Education: Stevens Institute of Technology" and location Hoboken, New Jersey, where Kenneth lives — https://www.linkedin.com/in/riley-sikorski/ (retrieved 2026-10-13)
 
 > Riley - Kenneth, Seton Hall '29, Math Finance. You went from Stevens to HSBC's Delta One desk, which is the exact path I'm trying to understand, and I live in Hoboken too. Any chance I could buy you a coffee in town one morning next week? I'd ask which Stevens course the desk actually uses.
 
 - **Length:** 291 characters, 55 words, by `len()` on the literal string above (2026-10-13). Under the 300 cap with 9 to spare, so re-count after any edit.
-- **Slop:** `bin/slop/score.py` SLOP 0.0, clean.
-- **Outreach gate:** see the 2026-10-13 Touchpoints line.
+- **Slop:** `bin/slop/score.py` SLOP 0.0, clean. The first two wordings scored 97.7, heavy, on uniform sentence length and were restructured.
+- **Outreach gate** (`os/career/outreach/cli.py score --level analyst`, file mode, 2026-10-13): MASS 6 / SIGNAL 84, boilerplate 0% across the batch of 4, **SEND**.
+- **Follow-up gate** (`--level followup`): MASS 0 / SIGNAL 74, SEND. Slop 0.0.
 - **"Next week"** is relative to the send date, so the note doesn't go stale if the send slips.
 
 **Pre-send checks (each names the clause to cut if it fails):**
