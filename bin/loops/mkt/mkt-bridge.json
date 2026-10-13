@@ -23,6 +23,7 @@
       "id": "sc",
       "lab": "showcase-lab",
       "kind": "showcase_lessons",
+      "brand": "altego",
       "path": "os/altego/showcase-lab/lessons.json",
       "scope_note": "100 videos / 16 accounts, product-showcase subset unless the lesson says all posts; reach = views / the account's own median"
     },
@@ -30,18 +31,32 @@
       "id": "srl",
       "lab": "startup-reels-lab",
       "kind": "srl_hypotheses",
+      "brand": "altego",
       "path": "os/altego/startup-reels-lab/hypotheses.json",
       "analyzer": "os/altego/startup-reels-lab/analyze.py",
       "corpus": "os/altego/startup-reels-lab/corpus.jsonl",
       "scope_note": "222 reels / 32 accounts; ratio = views / the account's own median over its last ~35 posts. The lab runs no drop->100x check, so the bridge runs the lab's OWN evaluate() with >100x posts dropped (read-only import, no bytecode written)."
+    },
+    {
+      "id": "arl",
+      "lab": "auctus-reels-lab",
+      "kind": "arl_hypotheses",
+      "brand": "auctus",
+      "path": "os/auctus/reels-lab/hypotheses.json",
+      "analyzer": "os/auctus/reels-lab/analyze.py",
+      "corpus": "os/auctus/reels-lab/corpus.jsonl",
+      "pending_ok": true,
+      "own_accounts": ["auctussystemsandops", "auctus", "auctussystems", "kennethlionel", "kenneth"],
+      "scope_note": "aston's lab (TORQUE, built 2026-10-13): 379 posts / 11 accounts that sell or teach what Auctus sells; same metric and thresholds as the startup-reels lab. The bridge re-runs the lab's OWN evaluate() with >100x posts and any Auctus-owned account dropped. Added by ANVIL 2026-10-13 for the reel studio (os/forge/reel-studio)."
     }
   ],
 
   "targets": {
-    "_why": "Which agent learns which kind of rule. ferrari plans concepts (hooks, formats, length); midas ships posting-ready copy and shot lists (hooks, on-screen text, audio, length); pagani produces and edits (pacing, product reveal timing, text, audio, length, format). Nothing from the Alt. Ego labs ever goes to aston (Auctus) - reflect-mkt.ps1 also refuses any target whose name starts with aston.",
-    "bin/loops/lessons/ferrari-content.md": { "fields": ["hook", "hook_type", "format", "brand_dur", "founder_on_camera", "face_in_first_second", "person_face", "personal_on_cam", "creator_on_cam"] },
-    "bin/loops/lessons/midas-briefs.md":    { "fields": ["hook", "hook_type", "on_screen_text", "trend_audio", "brand_dur", "first_frame_words", "text_style", "founder_on_camera", "face_in_first_second", "person_face", "personal_on_cam", "creator_on_cam"] },
-    "bin/loops/lessons/pagani-briefs.md":   { "fields": ["median_shot_length", "product_first_appears", "on_screen_text", "trend_audio", "brand_dur", "format", "grade", "text_style", "first_frame_words", "founder_on_camera", "face_in_first_second", "person_face", "personal_on_cam", "creator_on_cam"] }
+    "_why": "Which agent learns which kind of rule. ferrari plans concepts (hooks, formats, length); midas ships posting-ready copy and shot lists (hooks, on-screen text, audio, length); pagani produces and edits (pacing, product reveal timing, text, audio, length, format). aston (Auctus) learns only from the Auctus lab. BRAND WALL: a lab feeds only targets of its own brand (extract.py), and reflect-mkt.ps1 independently refuses any non-Auctus candidate for an aston* ledger and any Auctus candidate for a non-aston ledger.",
+    "bin/loops/lessons/ferrari-content.md": { "brand": "altego", "fields": ["hook", "hook_type", "format", "brand_dur", "founder_on_camera", "face_in_first_second", "person_face", "personal_on_cam", "creator_on_cam"] },
+    "bin/loops/lessons/midas-briefs.md":    { "brand": "altego", "fields": ["hook", "hook_type", "on_screen_text", "trend_audio", "brand_dur", "first_frame_words", "text_style", "founder_on_camera", "face_in_first_second", "person_face", "personal_on_cam", "creator_on_cam"] },
+    "bin/loops/lessons/pagani-briefs.md":   { "brand": "altego", "fields": ["median_shot_length", "product_first_appears", "on_screen_text", "trend_audio", "brand_dur", "format", "grade", "text_style", "first_frame_words", "founder_on_camera", "face_in_first_second", "person_face", "personal_on_cam", "creator_on_cam"] },
+    "bin/loops/lessons/aston-content.md":   { "brand": "auctus", "fields": ["number_in_hook", "vertical_num", "text_graphic", "text_graphic_video", "format", "founder_on_camera", "vertical_oncam", "face_in_first_second", "vertical_face", "aiops_face", "screen_recording", "niche_callout", "duration", "cta", "on_screen_text", "hook_type", "shows_product_ui", "trend_audio"] }
   },
 
   "phrases": {
@@ -67,12 +82,41 @@
     "srl:H12|wins": "Put the founder on camera",
     "srl:H16|wins": "On the founder's personal account, put the founder on camera",
     "srl:H17|wins": "On a founder-creator account, put the founder on camera",
-    "srl:S02|wins": "Put the founder on camera to raise the share rate"
+    "srl:S02|wins": "Put the founder on camera to raise the share rate",
+    "arl:A01|wins": "Put a sourced number in the hook (the source shown on screen)",
+    "arl:A01v|wins": "For real-estate and mortgage buyers, put a sourced number in the hook",
+    "arl:A02|wins": "Prefer a faceless designed text or graphic post",
+    "arl:A02b|wins": "Prefer a faceless text or graphic video",
+    "arl:A04|wins": "Keep the cover faceless",
+    "arl:A04v|wins": "For real-estate and mortgage buyers, keep the cover faceless",
+    "arl:A04a|wins": "Keep the cover faceless",
+    "arl:A05|wins": "Prefer a screen recording of the system actually running",
+    "arl:A07|wins": "Name the buyer's niche in the hook ('title agents', 'loan officers')",
+    "arl:A08|wins": "Cut Auctus reels to 16-30 seconds",
+    "arl:A08b|loses": "Do not cut Auctus reels to 15 seconds or under",
+    "arl:A08c|loses": "Do not run an Auctus reel past 60 seconds",
+    "arl:A10|wins": "End on a comment-keyword CTA whose keyword is unique to the reel",
+    "arl:A11|wins": "Put an on-screen text overlay on the cover of every reel",
+    "arl:A12|wins": "A question hook is allowed and tends to win in this niche: open on one honest question when the reel has one",
+    "arl:A13|wins": "Open on a list hook",
+    "arl:A14|wins": "Open on a contrarian hook",
+    "arl:A15|wins": "Open on a how-to hook",
+    "arl:A16|wins": "Open on a bare sourced statistic, its source on screen",
+    "arl:A17|wins": "Open on a demo hook ('I built X', 'watch this')",
+    "arl:A18|loses": "Do not open on a first-person story hook",
+    "arl:A19|loses": "Do not show software UI on the cover",
+    "arl:A20|loses": "Use original sound, not a borrowed trending track",
+    "arl:A21|loses": "Do not use a talking-head format",
+    "arl:S01|wins": "Put a sourced number in the hook to earn saves",
+    "arl:S02|wins": "Use a list hook to earn saves",
+    "arl:S03|wins": "End on a comment-keyword CTA ('comment X and I'll send it') to earn saves; the keyword must be unique to the reel",
+    "arl:S04|wins": "Prefer a faceless designed text or graphic post to earn saves"
   },
 
   "exclude": [
     { "key": "srl:H01b", "reason": "subset of srl:H01 (identity hooks, brand accounts only, 16.45x n=8); one rule, one slot" },
-    { "key": "srl:H01c", "reason": "subset of srl:H01 (identity hooks, person-led accounts only, 5.22x n=6); one rule, one slot" }
+    { "key": "srl:H01c", "reason": "subset of srl:H01 (identity hooks, person-led accounts only, 5.22x n=6); one rule, one slot" },
+    { "key": "arl:A06", "reason": "client_proof: Auctus has zero clients, so a named-client or client-result claim can only be invented (CLAUDE.md sec.3 rule 10, no fabrication). Never a rule, whatever the lab says; not a preference Kenneth can clear." }
   ],
 
   "holds": [
@@ -127,6 +171,49 @@
     {
       "match": { "field": "creator_on_cam", "level": "True", "direction": "wins" },
       "preference": "faceless content: no selfies, no talking-head video",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults",
+      "status": "held"
+    },
+    {
+      "_added": "2026-10-13 ANVIL, with the arl source. Auctus is still faceless ('Auctus is unchanged: still faceless until he says otherwise', 2026-10-08).",
+      "match": { "field": "vertical_oncam", "level": "True", "direction": "wins", "source": "arl" },
+      "preference": "Auctus stays faceless: no talking head, Kenneth not on camera",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults (Auctus unchanged 2026-10-08); os/auctus/content/2026-10-12-marketing-scripts.md",
+      "status": "held"
+    },
+    {
+      "match": { "field": "vertical_face", "level": "True", "direction": "wins", "source": "arl" },
+      "preference": "Auctus stays faceless: no talking head, Kenneth not on camera",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults (Auctus unchanged 2026-10-08)",
+      "status": "held"
+    },
+    {
+      "match": { "field": "aiops_face", "level": "True", "direction": "wins", "source": "arl" },
+      "preference": "Auctus stays faceless: no talking head, Kenneth not on camera",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults (Auctus unchanged 2026-10-08)",
+      "status": "held"
+    },
+    {
+      "match": { "field": "format", "level": "podcast_clip", "direction": "wins", "source": "arl" },
+      "preference": "Auctus stays faceless: no talking head, Kenneth not on camera",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults (Auctus unchanged 2026-10-08)",
+      "status": "held"
+    },
+    {
+      "match": { "field": "format", "level": "talking_head", "direction": "wins", "source": "arl" },
+      "preference": "Auctus stays faceless: no talking head, Kenneth not on camera",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults (Auctus unchanged 2026-10-08)",
+      "status": "held"
+    },
+    {
+      "match": { "field": "format", "level": "green_screen", "direction": "wins", "source": "arl" },
+      "preference": "Auctus stays faceless: no talking head, Kenneth not on camera",
+      "preference_source": "JARVIS memory feedback_content_visual_defaults (Auctus unchanged 2026-10-08)",
+      "status": "held"
+    },
+    {
+      "match": { "field": "cta", "level": "none", "direction": "wins", "source": "arl" },
+      "preference": "a branded CTA written into the post itself (Start with clarity. Start with Auctus Sys. & Ops.)",
       "preference_source": "JARVIS memory feedback_content_visual_defaults",
       "status": "held"
     }

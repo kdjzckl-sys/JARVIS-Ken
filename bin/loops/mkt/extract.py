@@ -245,13 +245,71 @@ class Bridge:
         return out, {"rows_scored": len(ext), "dropped_over_100x": dropped,
                      "altego_rows": H.get("altego_rows_scored"), "altego_outranks": H.get("altego_outranks_external")}
 
+    # ---------------------------------------------------------------- auctus reels lab
+    def read_arl(self, src):
+        """os/auctus/reels-lab (aston's lab, 2026-10-13): 379 posts / 11 accounts selling or
+        teaching what Auctus sells. Same metric and thresholds as the startup-reels lab, adapted
+        by its owner. Like that lab it runs no drop->100x check, so the bridge runs the lab's
+        OWN evaluate() with >100x posts dropped - and with any of OUR accounts dropped too, so
+        an Auctus post can never make a cell look like market evidence ([GT] is ours)."""
+        path = absp(src["path"])
+        for k in ("path", "analyzer", "corpus"):
+            self.fp_add(src[k])
+        H = json.load(open(path, encoding="utf-8"))
+        spec = importlib.util.spec_from_file_location("arl_analyze_readonly", absp(src["analyzer"]))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        rows = mod.score(mod.load())
+        own = set(a.lower() for a in src.get("own_accounts", []))
+        own_rows = sum(1 for r in rows if str(r.get("account", "")).lower() in own)
+        rows2 = [r for r in rows if r.get("ratio") is not None and r["ratio"] <= 100
+                 and str(r.get("account", "")).lower() not in own]
+        dropped = len(rows) - len(rows2)
+        date = datetime.date.fromtimestamp(os.path.getmtime(path)).isoformat()
+        out = []
+        for c in H.get("claims", []):
+            status = c.get("status")
+            claim_dir = "wins" if c.get("direction") == "beats" else "loses"
+            killed = status == "killed"
+            d = ({"wins": "loses", "loses": "wins"}[claim_dir]) if killed else claim_dir
+            P = c.get("P")
+            pdir = 0.0 if P is None else (1 - P if killed else P)
+            sign = 1 if c.get("direction") == "beats" else -1
+            metric_key = c.get("metric", "ratio")
+            e2 = mod.evaluate(rows2, c["feature"], c["value"], sign, metric_key)
+            P2 = e2.get("P")
+            p2dir = None if P2 is None else (1 - P2 if killed else P2)
+            sens = self.sensitivity_check(d, p2dir, e2.get("n"))
+            eff = c.get("effect") or {}
+            if metric_key == "save_rate":
+                cellv, restv, metric = eff.get("cell_median"), eff.get("rest_median"), "save rate"
+            else:
+                cellv, restv, metric = eff.get("cell_median_ratio"), eff.get("rest_median_ratio"), "reach"
+            effect = round(cellv / restv, 2) if cellv is not None and restv else None
+            out.append({
+                "key": "arl:" + slug(c["id"]), "source": "arl", "lab": src["lab"], "file": rel(path),
+                "field": c["feature"], "level": lvl(c["value"]), "direction": d, "metric": metric,
+                "claim": c.get("claim", ""), "claim_status": status,
+                "cell": cellv, "rest": restv, "effect": effect,
+                "n": int(c.get("n") or 0), "accounts": int(c.get("n_accounts") or 0), "rest_n": c.get("n_rest"),
+                "p_direction": round(pdir, 3),
+                "within": ("%s accounts agree" % c["acct_agree"]) if c.get("acct_agree") else "",
+                "sensitivity": sens,
+                "lab_gate": status in ("holding", "killed"),
+                "lab_why": "" if status in ("holding", "killed") else ("lab status %s: %s" % (status, c.get("why", ""))),
+                "date": date,
+                "scope": "",
+                "own_posts": False,
+            })
+        return out, {"rows_scored": len(rows), "dropped_over_100x_or_own": dropped, "own_rows": own_rows}
+
     # ---------------------------------------------------------------- the lesson text
     def lesson_text(self, c):
         phrase = self.cfg.get("phrases", {}).get(c["key"] + "|" + c["direction"]) or \
             "%s = %s %s on %s against each account's own median" % (c["field"], c["level"], c["direction"], c["metric"])
-        if c["metric"] == "share rate":
-            ev = "%s=%s %s on share rate: %.2f%% vs %.2f%% for the rest" % (
-                c["field"], c["level"], c["direction"], 100 * (c["cell"] or 0), 100 * (c["rest"] or 0))
+        if c["metric"] in ("share rate", "save rate"):
+            ev = "%s=%s %s on %s: %.2f%% vs %.2f%% for the rest" % (
+                c["field"], c["level"], c["direction"], c["metric"], 100 * (c["cell"] or 0), 100 * (c["rest"] or 0))
         else:
             ev = "%s=%s %s: median reach %sx vs %sx for the rest, in units of each account's own median (%sx effect)" % (
                 c["field"], c["level"], c["direction"], fmt_x(c["cell"]), fmt_x(c["rest"]), fmt_x(c["effect"]))
@@ -272,16 +330,26 @@ class Bridge:
         targets = {k: v for k, v in self.cfg.get("targets", {}).items() if not k.startswith("_")}
         for src in self.cfg.get("sources", []):
             path = absp(src["path"])
-            st = {"id": src["id"], "lab": src["lab"], "path": src["path"], "exists": os.path.exists(path)}
+            brand = src.get("brand", "altego")
+            st = {"id": src["id"], "lab": src["lab"], "path": src["path"], "brand": brand, "exists": os.path.exists(path)}
             if st["exists"]:
                 mt = datetime.date.fromtimestamp(os.path.getmtime(path))
                 st["mtime"] = mt.isoformat()
                 st["age_days"] = (TODAY - mt).days
                 st["stale"] = st["age_days"] > int(self.cfg.get("lab_stale_days", 30))
+            elif src.get("pending_ok"):
+                # A lab that is declared but not built yet. Its missing path is still
+                # fingerprinted, so the night it lands every ledger re-derives; until then it
+                # is "pending", not an error, so it cannot block the other labs' fingerprint.
+                self.fp_add(src["path"])
+                st.update({"ok": True, "pending": True, "cells": 0, "states": {}})
+                self.sources.append(st)
+                continue
             try:
                 if not st["exists"]:
                     raise FileNotFoundError(src["path"])
-                reader = {"showcase_lessons": self.read_showcase, "srl_hypotheses": self.read_srl}[src["kind"]]
+                reader = {"showcase_lessons": self.read_showcase, "srl_hypotheses": self.read_srl,
+                          "arl_hypotheses": self.read_arl}[src["kind"]]
                 cands, extra = reader(src)
                 st.update(extra)
                 st["ok"] = True
@@ -290,10 +358,16 @@ class Bridge:
                 st["error"] = "%s: %s" % (type(ex).__name__, ex)
                 cands = []
             for c in cands:
+                c["brand"] = brand
                 c["state"], c["state_reason"] = self.verdict(c)
                 c.setdefault("hold", None)
+                # BRAND WALL, independent of field routing: a lab feeds only the ledgers of its
+                # own brand. aston (Auctus) is fed by Auctus labs only; ferrari/midas/pagani by
+                # Alt. Ego labs only. The aston name check is a second, hard-coded wall.
                 c["targets"] = [t for t, spec in targets.items()
-                                if c["field"] in spec.get("fields", []) and not os.path.basename(t).lower().startswith("aston")]
+                                if c["field"] in spec.get("fields", [])
+                                and spec.get("brand", "altego") == brand
+                                and (brand == "auctus") == os.path.basename(t).lower().startswith("aston")]
                 hi = c["p_direction"] >= self.g["high_confidence_p_direction"]
                 c["rank"] = [1 if hi else 0, c["accounts"], c["n"]]
                 c["confidence"] = "high" if hi else "medium"

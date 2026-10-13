@@ -99,6 +99,7 @@ class Session:
         self._stop = threading.Event()
         self._last_auto = 0.0
         self._busy = threading.Lock()          # one answer computed at a time
+        self._recap_lock = threading.Lock()    # one recap written at a time
         self._ask_gen = 0                      # bumps on every ask; older asks go quiet
         self._cal_seen: set[str] = set()       # calendar events already handled
         self._threads: list[threading.Thread] = []
@@ -430,7 +431,10 @@ class Session:
             None,
             snap["note"],
         )
-        ans = self.recap_brain.ask("recap", prompt, on_delta=lambda t: self.hud.set_answer(t))
+        # Serialized: end -> arm -> end in quick succession must queue the second
+        # recap, not let it kill the first one's CLI process.
+        with self._recap_lock:
+            ans = self.recap_brain.ask("recap", prompt, on_delta=lambda t: self.hud.set_answer(t))
 
         if ans.error:
             self.hud.set_answer(f"Transcript saved, recap failed.\n\n{ans.error}", "bad")

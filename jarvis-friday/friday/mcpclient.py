@@ -133,12 +133,30 @@ class StdioMcpClient:
 
     # ── json-rpc ─────────────────────────────────────────────────────────────
 
+    def _exit_error(self, during: str) -> McpError:
+        """The server process is gone: report its exit code and last stderr."""
+        p = self._proc
+        code = None
+        try:
+            code = p.wait(timeout=2) if p else None
+        except Exception:
+            pass
+        pump = getattr(self, "_stderr_pump", None)
+        if pump:
+            pump.join(timeout=1.0)              # let the last stderr lines land
+        tail = "; ".join(self._stderr[-3:])
+        return McpError(f"{self.name}: server exited (code {code}) during {during}"
+                        f"{(' — ' + tail) if tail else ''}")
+
     def _send(self, payload: dict) -> None:
         p = self._proc
         if not p or not p.stdin:
             raise McpError(f"{self.name}: server not running")
-        p.stdin.write(json.dumps(payload) + "\n")
-        p.stdin.flush()
+        try:
+            p.stdin.write(json.dumps(payload) + "\n")
+            p.stdin.flush()
+        except OSError as e:                    # broken pipe: it already died
+            raise self._exit_error(str(payload.get("method") or "send")) from e
 
     def _notify(self, method: str, params: dict | None = None) -> None:
         self._send({"jsonrpc": "2.0", "method": method, "params": params or {}})
@@ -181,18 +199,7 @@ class StdioMcpClient:
             tail = "; ".join(self._stderr[-3:])
             raise McpError(f"{self.name}: timed out on {method}{(' — ' + tail) if tail else ''}")
         if eof.is_set() and not result:
-            p = self._proc
-            code = None
-            try:
-                code = p.wait(timeout=2) if p else None
-            except Exception:
-                pass
-            pump = getattr(self, "_stderr_pump", None)
-            if pump:
-                pump.join(timeout=1.0)          # let the last stderr lines land
-            tail = "; ".join(self._stderr[-3:])
-            raise McpError(f"{self.name}: server exited (code {code}) during {method}"
-                           f"{(' — ' + tail) if tail else ''}")
+            raise self._exit_error(method)
 
         if "error" in result:
             err = result["error"]

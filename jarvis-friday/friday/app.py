@@ -6,10 +6,18 @@ import sys
 
 from .config import load
 from .connectors import available
-from .control import make_server
+from .control import friday_running, make_server
 from .hotkeys import HotkeyManager
 from .overlay import Hud
 from .session import Session
+
+ALREADY_RUNNING = 3
+
+
+def _already_running_msg(cfg) -> str:
+    return (f"[friday] already running on http://{cfg.control.host}:{cfg.control.port} — "
+            f"not starting a second copy (it would be a hidden HUD with no hotkeys, "
+            f"still listening for the arm phrase).")
 
 
 def run(config_path: str | None = None) -> int:
@@ -22,6 +30,13 @@ def run(config_path: str | None = None) -> int:
             pass
 
     cfg = load(config_path)
+
+    # One FRIDAY per box. A second copy can't get the hotkeys or the port, and
+    # its HUD starts hidden with no taskbar entry, so it would be invisible and
+    # unreachable while still arming itself on the phrase or the calendar.
+    if cfg.control.enabled and friday_running(cfg.control):
+        print(_already_running_msg(cfg))
+        return ALREADY_RUNNING
 
     hud = Hud(cfg.hud)
     session = Session(cfg, hud)
@@ -38,11 +53,20 @@ def run(config_path: str | None = None) -> int:
     keys.start()
 
     srv = make_server(cfg.control, session, hud)
+    if srv is None and cfg.control.enabled and friday_running(cfg.control):
+        # Lost a start-up race to another copy: it owns the port, so step aside.
+        print(_already_running_msg(cfg))
+        _shutdown(session=None, keys=keys, srv=None)
+        try:
+            hud.root.destroy()
+        except Exception:
+            pass
+        return ALREADY_RUNNING
     session.start()
 
     mcp = cfg.brain.mcp_config_path()
     conns = available(mcp) if mcp else {}
-    print(f"[friday] HUD up · capture-excluded={getattr(hud, 'capture_excluded', False)}")
+    print(f"[friday] HUD up · capture-excluded={hud.capture_excluded}")
     print(f"[friday] connectors declared: {', '.join(sorted(conns)) or 'none'}")
     print(f"[friday] control: {'http://%s:%d' % (cfg.control.host, cfg.control.port) if srv else 'off'}")
     for name, why in keys.failures.items():
@@ -56,11 +80,25 @@ def run(config_path: str | None = None) -> int:
     except KeyboardInterrupt:
         pass
     finally:
-        session.shutdown()
-        keys.stop()
-        if srv:
-            srv.shutdown()
+        _shutdown(session, keys, srv)
     return 0
+
+
+def _shutdown(session, keys, srv) -> None:
+    """Every step runs even if an earlier one throws: a failed audio teardown
+    must not leave the global hotkeys registered or the control port bound."""
+    steps = []
+    if session is not None:
+        steps.append(("session", session.shutdown))
+    if keys is not None:
+        steps.append(("hotkeys", keys.stop))
+    if srv is not None:
+        steps += [("control", srv.shutdown), ("control-socket", srv.server_close)]
+    for name, fn in steps:
+        try:
+            fn()
+        except Exception as e:
+            print(f"[friday] shutdown: {name} failed — {type(e).__name__}: {e}")
 
 
 def main(argv: list[str] | None = None) -> int:

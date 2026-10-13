@@ -188,11 +188,14 @@ class FastBrain:
 
     def _stream(self, base: str, key: str, model: str, user_prompt: str,
                 on_delta: Callable[[str], None] | None,
-                stop: Callable[[], bool] | None = None) -> str:
+                stop: Callable[[], bool] | None = None,
+                system: str | None = None) -> str:
         payload = {
             "model": model,
             "messages": [
-                {"role": "system", "content": FAST_SYSTEM},
+                # `system` override is for liveness probes only, so a probe sends
+                # no personal context to a third-party provider.
+                {"role": "system", "content": system or FAST_SYSTEM},
                 {"role": "user", "content": user_prompt},
             ],
             "max_tokens": 300,

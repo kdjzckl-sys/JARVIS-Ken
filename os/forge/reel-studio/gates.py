@@ -34,6 +34,11 @@ import studio_lib as L  # noqa: E402
 import keywords as K    # noqa: E402
 
 MARKERS_DEFAULT = ["illustrative", "example"]
+HARD_FIG = re.compile(
+    r"[\$€£]\s?\d"
+    r"|\d\s?%|\bpercent\b"
+    r"|\b(?:\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|forty|fifty|sixty)"
+    r"\s*(?:-\s*)?(?:hours?|hrs?|days?|weeks?|months?|minutes?|mins?)\b", re.I)
 
 
 def chk(name, ok, value, rule, source):
@@ -360,9 +365,17 @@ def survey(brands):
         g4 = g_sourcing(rid, spec, {}, {}, d, cfg, skip_judge=True)
         unsourced = [c for c in g4["checks"] if c["name"].startswith("figure") and not c["pass"]]
         kwc = {c["name"]: c for c in g3["checks"]}
+        # The HARD class (the 2026-08-25 audit's definition): a dollar, percent or time figure
+        # with no stat.source and no illustrative label. Number-word details ("seven
+        # deliveries running") are counted apart: invented specifics, but a softer class.
+        vis = visible_text(spec)
+        st = spec.get("stat") if isinstance(spec.get("stat"), dict) else {}
+        labelled = any(m in vis.lower() for m in cfg["sourcing"]["illustrative_markers"])
+        hard = bool(HARD_FIG.search(vis)) and not (st or {}).get("source") and not labelled
         rows.append({"id": rid, "brand": spec["brand"], "status": status,
-                     "readability": g1["pass"], "motion_spec": g2["pass"], "brand": g3["pass"],
+                     "readability": g1["pass"], "motion_spec": g2["pass"], "brand_gate": g3["pass"],
                      "sourcing_prepass": not unsourced, "unsourced_figures": [c["name"] for c in unsourced][:6],
+                     "hard_fabrication": hard,
                      "keyword_ok": kwc.get("cta_keyword_unique", {"pass": False})["pass"],
                      "keyword": g3.get("keyword")})
     os.makedirs(L.STATE, exist_ok=True)
@@ -372,20 +385,23 @@ def survey(brands):
         if not bs:
             continue
         n = len(bs)
-        allc = sum(1 for r in bs if r["readability"] and r["motion_spec"] and r["brand"] and r["sourcing_prepass"])
+        allc = sum(1 for r in bs if r["readability"] and r["motion_spec"] and r["brand_gate"] and r["sourcing_prepass"])
         fab = [r for r in bs if not r["sourcing_prepass"]]
+        hardf = [r for r in bs if r["hard_fabrication"]]
         kwbad = [r for r in bs if not r["keyword_ok"]]
         live = [r for r in bs if r["status"] in ("rendered", "approved")]
+        pr = lambda rs: sum(1 for r in rs if r["status"] in ("rendered", "approved"))  # noqa: E731
         print("%s: %d reels | readability %d | motion(spec) %d | brand %d | sourcing pre-pass %d | ALL Class C gates %d"
               % (b.upper(), n, sum(r["readability"] for r in bs), sum(r["motion_spec"] for r in bs),
-                 sum(r["brand"] for r in bs), sum(r["sourcing_prepass"] for r in bs), allc))
-        print("  unsourced figure: %d (%d of them posting-ready) | shared or missing keyword: %d (%d posting-ready)"
-              % (len(fab), sum(1 for r in fab if r["status"] in ("rendered", "approved")),
-                 len(kwbad), sum(1 for r in kwbad if r["status"] in ("rendered", "approved"))))
-        q = sorted({r["id"] for r in live if (not r["sourcing_prepass"]) or (not r["keyword_ok"])})
+                 sum(r["brand_gate"] for r in bs), sum(r["sourcing_prepass"] for r in bs), allc))
+        print("  unsourced $/%%/time figure (no stat.source, no illustrative label): %d (%d posting-ready)"
+              % (len(hardf), pr(hardf)))
+        print("  any figure without provenance (incl. number words, list counts): %d (%d posting-ready)" % (len(fab), pr(fab)))
+        print("  shared or missing CTA keyword: %d (%d posting-ready)" % (len(kwbad), pr(kwbad)))
+        q = sorted({r["id"] for r in live if r["hard_fabrication"] or (not r["keyword_ok"])})
         qp = os.path.join(L.STATE, "quarantine-%s.txt" % b)
         L.write_text(qp, "".join(x + "\n" for x in q))
-        print("  quarantine list (posting-ready AND unsourced figure or non-unique keyword): %d -> %s" % (len(q), L.rel(qp)))
+        print("  quarantine list (posting-ready AND an unsourced $/%%/time figure or a non-unique keyword): %d -> %s" % (len(q), L.rel(qp)))
     return 0
 
 

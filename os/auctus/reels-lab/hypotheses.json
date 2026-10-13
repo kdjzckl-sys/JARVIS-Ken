@@ -1,6 +1,6 @@
 {
  "generated_by": "analyze.py",
- "rows_scored": 309,
+ "rows_scored": 379,
  "claims": [
   {
    "id": "A01",
@@ -9,21 +9,21 @@
    "value": true,
    "direction": "beats",
    "metric": "ratio",
-   "n": 68,
-   "n_accounts": 9,
-   "n_rest": 241,
-   "acct_agree": "4/9",
+   "n": 84,
+   "n_accounts": 11,
+   "n_rest": 295,
+   "acct_agree": "5/11",
    "effect": {
     "cell_median_ratio": 0.98,
     "rest_median_ratio": 1.0,
-    "cell_breakout": 0.21,
-    "rest_breakout": 0.2,
-    "P_breakout": 0.567
+    "cell_breakout": 0.19,
+    "rest_breakout": 0.19,
+    "P_breakout": 0.484
    },
-   "P": 0.221,
+   "P": 0.243,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.22: can't separate"
+   "why": "P(direction)=0.24: can't separate"
   },
   {
    "id": "A01v",
@@ -32,21 +32,21 @@
    "value": true,
    "direction": "beats",
    "metric": "ratio",
-   "n": 18,
-   "n_accounts": 4,
-   "n_rest": 122,
-   "acct_agree": "2/4",
+   "n": 28,
+   "n_accounts": 5,
+   "n_rest": 147,
+   "acct_agree": "2/5",
    "effect": {
     "cell_median_ratio": 0.95,
     "rest_median_ratio": 1.0,
-    "cell_breakout": 0.28,
-    "rest_breakout": 0.16,
-    "P_breakout": 0.874
+    "cell_breakout": 0.18,
+    "rest_breakout": 0.15,
+    "P_breakout": 0.625
    },
-   "P": 0.466,
+   "P": 0.428,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.47: can't separate"
+   "why": "P(direction)=0.43: can't separate"
   },
   {
    "id": "A02",
@@ -57,7 +57,7 @@
    "metric": "ratio",
    "n": 27,
    "n_accounts": 4,
-   "n_rest": 282,
+   "n_rest": 352,
    "acct_agree": "1/4",
    "effect": {
     "cell_median_ratio": 1.09,
@@ -66,10 +66,10 @@
     "rest_breakout": 0.18,
     "P_breakout": 0.98
    },
-   "P": 0.787,
+   "P": 0.799,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.79: can't separate"
+   "why": "P(direction)=0.80: can't separate"
   },
   {
    "id": "A02b",
@@ -80,13 +80,13 @@
    "metric": "ratio",
    "n": 2,
    "n_accounts": 2,
-   "n_rest": 307,
+   "n_rest": 377,
    "acct_agree": "0/2",
    "effect": {
     "cell_median_ratio": 0.64,
     "rest_median_ratio": 1.0,
     "cell_breakout": 0.0,
-    "rest_breakout": 0.2,
+    "rest_breakout": 0.19,
     "P_breakout": 0.0
    },
    "P": 0.0,
@@ -103,16 +103,16 @@
    "metric": "ratio",
    "n": 25,
    "n_accounts": 2,
-   "n_rest": 284,
+   "n_rest": 354,
    "acct_agree": "1/2",
    "effect": {
     "cell_median_ratio": 1.37,
     "rest_median_ratio": 1.0,
     "cell_breakout": 0.4,
     "rest_breakout": 0.18,
-    "P_breakout": 0.991
+    "P_breakout": 0.986
    },
-   "P": 0.885,
+   "P": 0.882,
    "confidence": "low",
    "status": "open",
    "why": "only 2 accounts: one account is an anecdote"
@@ -124,21 +124,21 @@
    "value": true,
    "direction": "beats",
    "metric": "ratio",
-   "n": 269,
-   "n_accounts": 9,
-   "n_rest": 40,
-   "acct_agree": "3/5",
+   "n": 337,
+   "n_accounts": 11,
+   "n_rest": 42,
+   "acct_agree": "4/6",
    "effect": {
     "cell_median_ratio": 1.0,
     "rest_median_ratio": 0.99,
     "cell_breakout": 0.19,
-    "rest_breakout": 0.25,
-    "P_breakout": 0.207
+    "rest_breakout": 0.24,
+    "P_breakout": 0.227
    },
-   "P": 0.678,
+   "P": 0.652,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.68: can't separate"
+   "why": "P(direction)=0.65: can't separate"
   },
   {
    "id": "A03v",
@@ -147,18 +147,18 @@
    "value": true,
    "direction": "beats",
    "metric": "ratio",
-   "n": 123,
-   "n_accounts": 4,
+   "n": 158,
+   "n_accounts": 5,
    "n_rest": 17,
    "acct_agree": "3/4",
    "effect": {
     "cell_median_ratio": 1.04,
     "rest_median_ratio": 0.64,
-    "cell_breakout": 0.2,
+    "cell_breakout": 0.17,
     "rest_breakout": 0.0,
     "P_breakout": 1.0
    },
-   "P": 0.998,
+   "P": 0.999,
    "confidence": "high",
    "status": "holding",
    "why": "P(direction)=1.00"
@@ -170,21 +170,21 @@
    "value": false,
    "direction": "beats",
    "metric": "ratio",
-   "n": 33,
-   "n_accounts": 5,
-   "n_rest": 276,
-   "acct_agree": "3/5",
+   "n": 34,
+   "n_accounts": 6,
+   "n_rest": 345,
+   "acct_agree": "3/6",
    "effect": {
-    "cell_median_ratio": 1.09,
+    "cell_median_ratio": 1.08,
     "rest_median_ratio": 1.0,
-    "cell_breakout": 0.36,
+    "cell_breakout": 0.35,
     "rest_breakout": 0.18,
-    "P_breakout": 0.99
+    "P_breakout": 0.988
    },
-   "P": 0.869,
+   "P": 0.835,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.87: can't separate"
+   "why": "P(direction)=0.83: can't separate"
   },
   {
    "id": "A04v",
@@ -195,16 +195,16 @@
    "metric": "ratio",
    "n": 10,
    "n_accounts": 4,
-   "n_rest": 130,
+   "n_rest": 165,
    "acct_agree": "2/4",
    "effect": {
     "cell_median_ratio": 0.79,
     "rest_median_ratio": 1.0,
     "cell_breakout": 0.2,
-    "rest_breakout": 0.17,
-    "P_breakout": 0.575
+    "rest_breakout": 0.15,
+    "P_breakout": 0.62
    },
-   "P": 0.194,
+   "P": 0.188,
    "confidence": "low",
    "status": "open",
    "why": "P(direction)=0.19: can't separate"
@@ -216,21 +216,21 @@
    "value": false,
    "direction": "beats",
    "metric": "ratio",
-   "n": 23,
-   "n_accounts": 1,
-   "n_rest": 146,
-   "acct_agree": "1/1",
+   "n": 24,
+   "n_accounts": 2,
+   "n_rest": 180,
+   "acct_agree": "1/2",
    "effect": {
-    "cell_median_ratio": 1.63,
-    "rest_median_ratio": 0.98,
-    "cell_breakout": 0.43,
-    "rest_breakout": 0.18,
-    "P_breakout": 0.993
+    "cell_median_ratio": 1.5,
+    "rest_median_ratio": 0.99,
+    "cell_breakout": 0.42,
+    "rest_breakout": 0.2,
+    "P_breakout": 0.982
    },
-   "P": 0.964,
+   "P": 0.95,
    "confidence": "medium",
    "status": "open",
-   "why": "only 1 accounts: one account is an anecdote"
+   "why": "only 2 accounts: one account is an anecdote"
   },
   {
    "id": "A05",
@@ -239,21 +239,21 @@
    "value": true,
    "direction": "beats",
    "metric": "ratio",
-   "n": 40,
-   "n_accounts": 4,
-   "n_rest": 269,
-   "acct_agree": "2/3",
+   "n": 41,
+   "n_accounts": 5,
+   "n_rest": 338,
+   "acct_agree": "2/4",
    "effect": {
     "cell_median_ratio": 0.99,
     "rest_median_ratio": 1.0,
-    "cell_breakout": 0.23,
+    "cell_breakout": 0.22,
     "rest_breakout": 0.19,
-    "P_breakout": 0.681
+    "P_breakout": 0.646
    },
-   "P": 0.452,
+   "P": 0.345,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.45: can't separate"
+   "why": "P(direction)=0.35: can't separate"
   },
   {
    "id": "A06",
@@ -264,19 +264,19 @@
    "metric": "ratio",
    "n": 10,
    "n_accounts": 3,
-   "n_rest": 299,
+   "n_rest": 369,
    "acct_agree": "1/3",
    "effect": {
     "cell_median_ratio": 0.59,
     "rest_median_ratio": 1.0,
     "cell_breakout": 0.2,
-    "rest_breakout": 0.2,
-    "P_breakout": 0.479
+    "rest_breakout": 0.19,
+    "P_breakout": 0.486
    },
-   "P": 0.169,
+   "P": 0.163,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.17: can't separate"
+   "why": "P(direction)=0.16: can't separate"
   },
   {
    "id": "A07",
@@ -285,21 +285,21 @@
    "value": true,
    "direction": "beats",
    "metric": "ratio",
-   "n": 22,
-   "n_accounts": 7,
-   "n_rest": 287,
-   "acct_agree": "5/7",
+   "n": 36,
+   "n_accounts": 9,
+   "n_rest": 343,
+   "acct_agree": "5/9",
    "effect": {
-    "cell_median_ratio": 1.08,
+    "cell_median_ratio": 0.95,
     "rest_median_ratio": 1.0,
-    "cell_breakout": 0.18,
+    "cell_breakout": 0.14,
     "rest_breakout": 0.2,
-    "P_breakout": 0.415
+    "P_breakout": 0.179
    },
-   "P": 0.702,
+   "P": 0.404,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.70: can't separate"
+   "why": "P(direction)=0.40: can't separate"
   },
   {
    "id": "A08",
@@ -308,21 +308,21 @@
    "value": "16-30s",
    "direction": "beats",
    "metric": "ratio",
-   "n": 58,
-   "n_accounts": 7,
-   "n_rest": 251,
-   "acct_agree": "6/7",
+   "n": 59,
+   "n_accounts": 8,
+   "n_rest": 320,
+   "acct_agree": "7/8",
    "effect": {
-    "cell_median_ratio": 1.12,
+    "cell_median_ratio": 1.15,
     "rest_median_ratio": 0.99,
-    "cell_breakout": 0.28,
+    "cell_breakout": 0.27,
     "rest_breakout": 0.18,
-    "P_breakout": 0.938
+    "P_breakout": 0.939
    },
-   "P": 0.974,
+   "P": 0.98,
    "confidence": "high",
    "status": "holding",
-   "why": "P(direction)=0.97"
+   "why": "P(direction)=0.98"
   },
   {
    "id": "A08b",
@@ -333,16 +333,16 @@
    "metric": "ratio",
    "n": 14,
    "n_accounts": 4,
-   "n_rest": 295,
+   "n_rest": 365,
    "acct_agree": "1/4",
    "effect": {
     "cell_median_ratio": 0.7,
     "rest_median_ratio": 1.0,
     "cell_breakout": 0.0,
-    "rest_breakout": 0.21,
+    "rest_breakout": 0.2,
     "P_breakout": 0.0
    },
-   "P": 0.06,
+   "P": 0.064,
    "confidence": "medium",
    "status": "killed",
    "why": "P(direction)=0.06: data points the other way"
@@ -354,21 +354,21 @@
    "value": ">60s",
    "direction": "lags",
    "metric": "ratio",
-   "n": 99,
-   "n_accounts": 7,
-   "n_rest": 210,
-   "acct_agree": "4/7",
+   "n": 159,
+   "n_accounts": 9,
+   "n_rest": 220,
+   "acct_agree": "6/9",
    "effect": {
     "cell_median_ratio": 0.96,
-    "rest_median_ratio": 1.0,
-    "cell_breakout": 0.23,
+    "rest_median_ratio": 1.01,
+    "cell_breakout": 0.21,
     "rest_breakout": 0.18,
-    "P_breakout": 0.157
+    "P_breakout": 0.263
    },
-   "P": 0.679,
+   "P": 0.788,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.68: can't separate"
+   "why": "P(direction)=0.79: can't separate"
   },
   {
    "id": "A09",
@@ -377,21 +377,21 @@
    "value": "none",
    "direction": "beats",
    "metric": "ratio",
-   "n": 174,
-   "n_accounts": 8,
-   "n_rest": 135,
-   "acct_agree": "3/5",
+   "n": 229,
+   "n_accounts": 10,
+   "n_rest": 150,
+   "acct_agree": "4/6",
    "effect": {
-    "cell_median_ratio": 1.02,
+    "cell_median_ratio": 1.03,
     "rest_median_ratio": 0.99,
-    "cell_breakout": 0.2,
+    "cell_breakout": 0.19,
     "rest_breakout": 0.19,
-    "P_breakout": 0.57
+    "P_breakout": 0.496
    },
-   "P": 0.685,
+   "P": 0.796,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.69: can't separate"
+   "why": "P(direction)=0.80: can't separate"
   },
   {
    "id": "A10",
@@ -400,21 +400,21 @@
    "value": "comment_keyword",
    "direction": "beats",
    "metric": "ratio",
-   "n": 74,
-   "n_accounts": 4,
-   "n_rest": 235,
-   "acct_agree": "1/3",
+   "n": 89,
+   "n_accounts": 5,
+   "n_rest": 290,
+   "acct_agree": "1/4",
    "effect": {
     "cell_median_ratio": 0.99,
     "rest_median_ratio": 1.0,
     "cell_breakout": 0.24,
     "rest_breakout": 0.18,
-    "P_breakout": 0.855
+    "P_breakout": 0.861
    },
-   "P": 0.408,
+   "P": 0.249,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.41: can't separate"
+   "why": "P(direction)=0.25: can't separate"
   },
   {
    "id": "A11",
@@ -423,21 +423,21 @@
    "value": true,
    "direction": "beats",
    "metric": "ratio",
-   "n": 296,
-   "n_accounts": 9,
-   "n_rest": 13,
-   "acct_agree": "4/5",
+   "n": 365,
+   "n_accounts": 11,
+   "n_rest": 14,
+   "acct_agree": "5/6",
    "effect": {
     "cell_median_ratio": 1.0,
-    "rest_median_ratio": 0.81,
+    "rest_median_ratio": 0.75,
     "cell_breakout": 0.2,
-    "rest_breakout": 0.08,
-    "P_breakout": 0.933
+    "rest_breakout": 0.07,
+    "P_breakout": 0.935
    },
-   "P": 0.995,
+   "P": 0.997,
    "confidence": "high",
    "status": "holding",
-   "why": "P(direction)=0.99"
+   "why": "P(direction)=1.00"
   },
   {
    "id": "A12",
@@ -446,21 +446,21 @@
    "value": "question",
    "direction": "lags",
    "metric": "ratio",
-   "n": 22,
-   "n_accounts": 8,
-   "n_rest": 287,
-   "acct_agree": "0/8",
+   "n": 28,
+   "n_accounts": 10,
+   "n_rest": 351,
+   "acct_agree": "2/10",
    "effect": {
-    "cell_median_ratio": 1.2,
-    "rest_median_ratio": 0.99,
-    "cell_breakout": 0.32,
+    "cell_median_ratio": 1.15,
+    "rest_median_ratio": 1.0,
+    "cell_breakout": 0.29,
     "rest_breakout": 0.19,
-    "P_breakout": 0.106
+    "P_breakout": 0.136
    },
-   "P": 0.001,
-   "confidence": "high",
+   "P": 0.038,
+   "confidence": "medium",
    "status": "killed",
-   "why": "P(direction)=0.00: data points the other way"
+   "why": "P(direction)=0.04: data points the other way"
   },
   {
    "id": "A13",
@@ -469,21 +469,21 @@
    "value": "list",
    "direction": "beats",
    "metric": "ratio",
-   "n": 28,
-   "n_accounts": 7,
-   "n_rest": 281,
-   "acct_agree": "4/7",
+   "n": 30,
+   "n_accounts": 8,
+   "n_rest": 349,
+   "acct_agree": "5/8",
    "effect": {
     "cell_median_ratio": 1.01,
     "rest_median_ratio": 1.0,
-    "cell_breakout": 0.18,
-    "rest_breakout": 0.2,
-    "P_breakout": 0.377
+    "cell_breakout": 0.17,
+    "rest_breakout": 0.19,
+    "P_breakout": 0.327
    },
-   "P": 0.615,
+   "P": 0.619,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.61: can't separate"
+   "why": "P(direction)=0.62: can't separate"
   },
   {
    "id": "A14",
@@ -492,21 +492,21 @@
    "value": "contrarian",
    "direction": "beats",
    "metric": "ratio",
-   "n": 66,
-   "n_accounts": 9,
-   "n_rest": 243,
-   "acct_agree": "6/9",
+   "n": 81,
+   "n_accounts": 11,
+   "n_rest": 298,
+   "acct_agree": "7/11",
    "effect": {
-    "cell_median_ratio": 0.95,
+    "cell_median_ratio": 1.0,
     "rest_median_ratio": 1.0,
-    "cell_breakout": 0.12,
-    "rest_breakout": 0.22,
-    "P_breakout": 0.021
+    "cell_breakout": 0.11,
+    "rest_breakout": 0.21,
+    "P_breakout": 0.007
    },
-   "P": 0.254,
+   "P": 0.256,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.25: can't separate"
+   "why": "P(direction)=0.26: can't separate"
   },
   {
    "id": "A15",
@@ -515,21 +515,21 @@
    "value": "how_to",
    "direction": "beats",
    "metric": "ratio",
-   "n": 42,
-   "n_accounts": 8,
-   "n_rest": 267,
-   "acct_agree": "4/8",
+   "n": 52,
+   "n_accounts": 10,
+   "n_rest": 327,
+   "acct_agree": "5/10",
    "effect": {
     "cell_median_ratio": 0.99,
     "rest_median_ratio": 1.0,
-    "cell_breakout": 0.17,
+    "cell_breakout": 0.15,
     "rest_breakout": 0.2,
-    "P_breakout": 0.292
+    "P_breakout": 0.199
    },
-   "P": 0.293,
+   "P": 0.394,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.29: can't separate"
+   "why": "P(direction)=0.39: can't separate"
   },
   {
    "id": "A16",
@@ -538,21 +538,21 @@
    "value": "stat",
    "direction": "beats",
    "metric": "ratio",
-   "n": 3,
-   "n_accounts": 3,
-   "n_rest": 306,
-   "acct_agree": "0/3",
+   "n": 5,
+   "n_accounts": 4,
+   "n_rest": 374,
+   "acct_agree": "1/4",
    "effect": {
-    "cell_median_ratio": 0.89,
+    "cell_median_ratio": 0.9,
     "rest_median_ratio": 1.0,
     "cell_breakout": 0.0,
     "rest_breakout": 0.2,
     "P_breakout": 0.0
    },
-   "P": 0.0,
-   "confidence": "none",
+   "P": 0.323,
+   "confidence": "low",
    "status": "open",
-   "why": "n=3 < 5: not evidence"
+   "why": "P(direction)=0.32: can't separate"
   },
   {
    "id": "A17",
@@ -561,21 +561,21 @@
    "value": "demo",
    "direction": "beats",
    "metric": "ratio",
-   "n": 31,
-   "n_accounts": 5,
-   "n_rest": 278,
-   "acct_agree": "2/5",
+   "n": 34,
+   "n_accounts": 6,
+   "n_rest": 345,
+   "acct_agree": "3/6",
    "effect": {
-    "cell_median_ratio": 0.96,
+    "cell_median_ratio": 1.03,
     "rest_median_ratio": 1.0,
-    "cell_breakout": 0.32,
+    "cell_breakout": 0.29,
     "rest_breakout": 0.18,
-    "P_breakout": 0.951
+    "P_breakout": 0.929
    },
-   "P": 0.447,
+   "P": 0.567,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.45: can't separate"
+   "why": "P(direction)=0.57: can't separate"
   },
   {
    "id": "A18",
@@ -584,21 +584,21 @@
    "value": "story",
    "direction": "beats",
    "metric": "ratio",
-   "n": 18,
-   "n_accounts": 6,
-   "n_rest": 291,
-   "acct_agree": "2/6",
+   "n": 20,
+   "n_accounts": 7,
+   "n_rest": 359,
+   "acct_agree": "2/7",
    "effect": {
-    "cell_median_ratio": 0.83,
+    "cell_median_ratio": 0.81,
     "rest_median_ratio": 1.0,
-    "cell_breakout": 0.17,
-    "rest_breakout": 0.2,
-    "P_breakout": 0.339
+    "cell_breakout": 0.15,
+    "rest_breakout": 0.19,
+    "P_breakout": 0.291
    },
-   "P": 0.165,
-   "confidence": "low",
-   "status": "open",
-   "why": "P(direction)=0.17: can't separate"
+   "P": 0.086,
+   "confidence": "medium",
+   "status": "killed",
+   "why": "P(direction)=0.09: data points the other way"
   },
   {
    "id": "A19",
@@ -607,21 +607,21 @@
    "value": true,
    "direction": "lags",
    "metric": "ratio",
-   "n": 67,
-   "n_accounts": 7,
-   "n_rest": 242,
-   "acct_agree": "4/6",
+   "n": 68,
+   "n_accounts": 8,
+   "n_rest": 311,
+   "acct_agree": "5/7",
    "effect": {
     "cell_median_ratio": 0.99,
     "rest_median_ratio": 1.0,
     "cell_breakout": 0.19,
-    "rest_breakout": 0.2,
-    "P_breakout": 0.553
+    "rest_breakout": 0.19,
+    "P_breakout": 0.525
    },
-   "P": 0.734,
+   "P": 0.794,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.73: can't separate"
+   "why": "P(direction)=0.79: can't separate"
   },
   {
    "id": "A20",
@@ -632,17 +632,17 @@
    "metric": "ratio",
    "n": 20,
    "n_accounts": 2,
-   "n_rest": 184,
+   "n_rest": 219,
    "acct_agree": "1/2",
    "effect": {
     "cell_median_ratio": 1.5,
     "rest_median_ratio": 1.0,
     "cell_breakout": 0.4,
-    "rest_breakout": 0.2,
-    "P_breakout": 0.035
+    "rest_breakout": 0.21,
+    "P_breakout": 0.038
    },
-   "P": 0.108,
-   "confidence": "low",
+   "P": 0.099,
+   "confidence": "medium",
    "status": "open",
    "why": "only 2 accounts: one account is an anecdote"
   },
@@ -653,18 +653,18 @@
    "value": "talking_head",
    "direction": "beats",
    "metric": "ratio",
-   "n": 134,
-   "n_accounts": 8,
-   "n_rest": 175,
-   "acct_agree": "4/8",
+   "n": 187,
+   "n_accounts": 10,
+   "n_rest": 192,
+   "acct_agree": "5/10",
    "effect": {
-    "cell_median_ratio": 0.93,
+    "cell_median_ratio": 0.95,
     "rest_median_ratio": 1.06,
-    "cell_breakout": 0.08,
-    "rest_breakout": 0.29,
+    "cell_breakout": 0.12,
+    "rest_breakout": 0.27,
     "P_breakout": 0.0
    },
-   "P": 0.023,
+   "P": 0.021,
    "confidence": "high",
    "status": "killed",
    "why": "P(direction)=0.02: data points the other way"
@@ -676,21 +676,21 @@
    "value": "podcast_clip",
    "direction": "beats",
    "metric": "ratio",
-   "n": 48,
-   "n_accounts": 5,
-   "n_rest": 261,
-   "acct_agree": "2/5",
+   "n": 58,
+   "n_accounts": 6,
+   "n_rest": 321,
+   "acct_agree": "3/6",
    "effect": {
-    "cell_median_ratio": 1.06,
+    "cell_median_ratio": 1.07,
     "rest_median_ratio": 1.0,
-    "cell_breakout": 0.33,
+    "cell_breakout": 0.29,
     "rest_breakout": 0.17,
-    "P_breakout": 0.989
+    "P_breakout": 0.968
    },
-   "P": 0.784,
-   "confidence": "low",
-   "status": "open",
-   "why": "P(direction)=0.78: can't separate"
+   "P": 0.905,
+   "confidence": "medium",
+   "status": "holding",
+   "why": "P(direction)=0.91"
   },
   {
    "id": "A23",
@@ -699,21 +699,21 @@
    "value": "green_screen",
    "direction": "beats",
    "metric": "ratio",
-   "n": 78,
-   "n_accounts": 7,
-   "n_rest": 231,
-   "acct_agree": "4/6",
+   "n": 83,
+   "n_accounts": 9,
+   "n_rest": 296,
+   "acct_agree": "5/8",
    "effect": {
-    "cell_median_ratio": 1.01,
+    "cell_median_ratio": 1.0,
     "rest_median_ratio": 1.0,
-    "cell_breakout": 0.22,
+    "cell_breakout": 0.2,
     "rest_breakout": 0.19,
-    "P_breakout": 0.704
+    "P_breakout": 0.622
    },
-   "P": 0.598,
+   "P": 0.544,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.60: can't separate"
+   "why": "P(direction)=0.54: can't separate"
   },
   {
    "id": "S01",
@@ -722,18 +722,18 @@
    "value": true,
    "direction": "beats",
    "metric": "save_rate",
-   "n": 57,
-   "n_accounts": 6,
-   "n_rest": 147,
-   "acct_agree": "3/6",
+   "n": 63,
+   "n_accounts": 7,
+   "n_rest": 176,
+   "acct_agree": "3/7",
    "effect": {
-    "cell_median": 0.0093,
-    "rest_median": 0.0085
+    "cell_median": 0.0101,
+    "rest_median": 0.0094
    },
-   "P": 0.762,
+   "P": 0.598,
    "confidence": "low",
    "status": "open",
-   "why": "P(direction)=0.76: can't separate"
+   "why": "P(direction)=0.60: can't separate"
   },
   {
    "id": "S02",
@@ -742,18 +742,18 @@
    "value": "list",
    "direction": "beats",
    "metric": "save_rate",
-   "n": 25,
-   "n_accounts": 5,
-   "n_rest": 179,
-   "acct_agree": "4/5",
+   "n": 27,
+   "n_accounts": 6,
+   "n_rest": 212,
+   "acct_agree": "5/6",
    "effect": {
-    "cell_median": 0.0186,
-    "rest_median": 0.0085
+    "cell_median": 0.0192,
+    "rest_median": 0.0091
    },
-   "P": 0.964,
+   "P": 0.969,
    "confidence": "medium",
    "status": "holding",
-   "why": "P(direction)=0.96"
+   "why": "P(direction)=0.97"
   },
   {
    "id": "S03",
@@ -762,13 +762,13 @@
    "value": "comment_keyword",
    "direction": "beats",
    "metric": "save_rate",
-   "n": 74,
-   "n_accounts": 4,
-   "n_rest": 130,
-   "acct_agree": "3/3",
+   "n": 89,
+   "n_accounts": 5,
+   "n_rest": 150,
+   "acct_agree": "4/4",
    "effect": {
-    "cell_median": 0.0178,
-    "rest_median": 0.0057
+    "cell_median": 0.0176,
+    "rest_median": 0.0066
    },
    "P": 1.0,
    "confidence": "high",
@@ -784,16 +784,16 @@
    "metric": "save_rate",
    "n": 26,
    "n_accounts": 3,
-   "n_rest": 178,
+   "n_rest": 213,
    "acct_agree": "3/3",
    "effect": {
     "cell_median": 0.0177,
-    "rest_median": 0.0082
+    "rest_median": 0.0089
    },
-   "P": 0.997,
+   "P": 0.989,
    "confidence": "high",
    "status": "holding",
-   "why": "P(direction)=1.00"
+   "why": "P(direction)=0.99"
   }
  ]
 }

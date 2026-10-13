@@ -1,0 +1,5555 @@
+{
+  "at": "2026-10-13T15:58:17",
+  "rows": [
+    {
+      "id": "altego-4-requirements-for-real-personal-growth-d3533e",
+      "brand": "altego",
+      "status": "draft",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 4 in hook",
+        "figure 2 in hook",
+        "figure 1 in card1",
+        "figure 2 in card2",
+        "figure 3 in card3",
+        "figure 4 in card4"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-40-hours-that-s-what-the-a5d2dc",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 40 in hook",
+        "figure 40 in stat.value",
+        "figure 20 in stat.label",
+        "figure 40 in caption",
+        "figure 5 in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-80-of-adults-stop-developing-the-46474a",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 80 in hook",
+        "figure 50 in card1",
+        "figure 80 in card2.sub",
+        "figure 10 in card4",
+        "figure 10 in card5",
+        "figure 80 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-a-quiz-doesn-t-build-you-265a17",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 2 in card3.sub",
+        "figure 4 in card3.sub",
+        "figure 4 in card4",
+        "figure 4 in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-accountability-from-people-who-won-t-37c8b3",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-ai-builds-your-curriculum-from-your-7bef8b",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-ai-does-the-work-you-get-c2dc1f",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 86 in card1",
+        "figure 96 in card1",
+        "figure 48 in card1",
+        "figure 96 in caption",
+        "figure 48 in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-ai-made-effort-cheap-development-isn-4bb9d5",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 2,000 in card1"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-books-don-t-build-you-a-ebe7d8",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 47 in card1",
+        "figure 3 in card1.sub"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-brotherhood-builds-your-inner-circle-by-5adff7",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-chatgpt-can-t-develop-you-here-002182",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 4 in card1",
+        "figure 1 in card2",
+        "figure 2 in card3",
+        "figure 3 in card4",
+        "figure 4 in card5",
+        "figure 1 in card6"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-every-identity-app-made-the-same-83887b",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-every-self-help-app-is-lying-1f1a73",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 20 in card4.sub",
+        "figure eleven in outro"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-most-people-never-find-their-matched-6b5c59",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-most-self-development-has-no-destination-98b937",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 99 in card3",
+        "figure two in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-most-self-help-is-horizontal-growth-220fe6",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 40 in card3"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-self-knowledge-isn-t-journaling-it-bd8b1e",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 1 in card2.sub",
+        "figure 2 in card2.sub"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-society-built-you-to-stop-at-ebb5dd",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 4 in hook",
+        "figure 4 in card1",
+        "figure 80 in card2",
+        "figure 5 in card3",
+        "figure 4 in caption",
+        "figure 80 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-the-first-thing-alt-ego-does-9558eb",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 1 in card2",
+        "figure 2 in card3",
+        "figure 3 in card4",
+        "figure three in card4.sub",
+        "figure 30 in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-the-life-you-re-building-is-f80b67",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-the-reveal-no-personality-test-can-c3a31c",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 1 in card2",
+        "figure 2 in card2"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-there-are-people-built-exactly-like-187ef0",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure Three in card3.sub"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-this-is-what-your-identity-reveal-414169",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 12 in card1",
+        "figure 2 in card2"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-this-isn-t-onboarding-it-s-e40fe6",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in card1",
+        "figure 1 in card2",
+        "figure 2 in card2",
+        "figure five in outro",
+        "figure 1 in caption",
+        "figure 2 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-three-worlds-one-brain-four-graphs-a01a45",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure Three in hook",
+        "figure Four in hook",
+        "figure three in card1",
+        "figure Three in card3",
+        "figure Three in caption",
+        "figure Four in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-three-worlds-one-brain-no-app-53f27a",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure Three in hook",
+        "figure Three in card1",
+        "figure three in card2",
+        "figure Four in card2",
+        "figure three in outro",
+        "figure Three in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-type-is-stable-your-stage-isn-bdfcc4",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 5 in card1",
+        "figure 25 in card1",
+        "figure two in card3"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-what-would-your-full-potential-look-d5e1c6",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in card1",
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-what-you-think-you-are-what-8bd2c7",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 82 in card1.sub"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-you-can-fake-being-dumb-you-a5442c",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 14,000 in card1.sub"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-you-can-t-fake-a-higher-51d6db",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-you-don-t-know-yourself-your-31207b",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-you-optimized-for-someone-else-s-cd0387",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-your-brotherhood-isn-t-a-group-c99619",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-your-calendar-doesn-t-know-who-37ce27",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-your-calendar-doesn-t-know-who-5d561a",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-your-identity-is-computed-not-guessed-2cd2a6",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 1 in card2",
+        "figure 2 in card3"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-your-identity-isn-t-guessed-it-01e7d3",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure Four in card2",
+        "figure 4 in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-your-old-self-doesn-t-leave-e3ba04",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-your-personality-type-is-fixed-your-438e31",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure Five in card1.sub",
+        "figure 25 in outro"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "altego-your-reading-list-has-no-architecture-4aa157",
+      "brand": "altego",
+      "status": "draft",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure three in card2",
+        "figure forty in outro"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-11-hours-a-month-that-is-26fbee",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 11 in hook",
+        "figure 6 in hook",
+        "figure three in hook",
+        "figure six in card1",
+        "figure 11 in card4",
+        "figure 3 in card4"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-11-hours-a-month-that-is-951444",
+      "brand": "auctus",
+      "status": "render_failed",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 11 in hook",
+        "figure 12 in hook",
+        "figure 9 in hook",
+        "figure three in hook",
+        "figure 9 in card1",
+        "figure 3 in card2"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-11-hours-a-week-that-is-35bc7f",
+      "brand": "auctus",
+      "status": "render_failed",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 11 in hook",
+        "figure 4 in hook",
+        "figure Three in card3",
+        "figure 2.1 in card4",
+        "figure three in outro",
+        "figure 11 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-11-hours-a-week-that-is-ad6898",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "timesheet"
+    },
+    {
+      "id": "auctus-11-hours-a-week-that-s-9d8b6e",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 11 in hook",
+        "figure 11 in stat.value",
+        "figure 11 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-11-hours-a-week-your-ops-a843d9",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 11 in hook",
+        "figure two in card4",
+        "figure 6 in caption",
+        "figure $3 in caption",
+        "figure 11 in caption",
+        "figure $28 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-11-hours-a-week-your-revenue-61d037",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": "crm"
+    },
+    {
+      "id": "auctus-11-hours-a-week-your-revenue-84a464",
+      "brand": "auctus",
+      "status": "render_failed",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 11 in hook",
+        "figure 11 in caption",
+        "figure two in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-12-hours-a-month-that-s-c99779",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 12 in hook",
+        "figure 6 in hook",
+        "figure 12 in stat.value",
+        "figure $3,600 in stat.label",
+        "figure three in stat.label",
+        "figure 12 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-13-hours-a-week-what-a-a84741",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 13 in hook",
+        "figure 4 in hook",
+        "figure 13 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-14-hours-a-month-that-is-0da3df",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 14 in hook",
+        "figure 6 in hook",
+        "figure 14 in stat.value",
+        "figure 6 in stat.label",
+        "figure 14 in caption",
+        "figure 6 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-14-hours-a-month-that-is-36c576",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 14 in hook",
+        "figure 6 in hook",
+        "figure 14 in stat.value",
+        "figure 6 in stat.label",
+        "figure 14 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-14-hours-a-month-the-time-3e24e5",
+      "brand": "auctus",
+      "status": null,
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 14 in hook",
+        "figure 7 in hook",
+        "figure two in hook",
+        "figure 45 in card2",
+        "figure 40 in card2",
+        "figure 14 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-14-hours-a-week-that-is-17b724",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 14 in hook",
+        "figure 14 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-14-hours-a-week-what-an-b3a821",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 14 in hook",
+        "figure 8 in hook",
+        "figure three in hook",
+        "figure 14 in stat.value",
+        "figure 8 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-15-000-per-missed-inquiry-that-c9ec7c",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $15,000 in hook",
+        "figure $15 in stat.value",
+        "figure 4 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": "workflow"
+    },
+    {
+      "id": "auctus-15-hours-a-week-in-admin-1f0818",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 15 in hook",
+        "figure Three in quote"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-16-hours-a-week-what-a-bfa43d",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 16 in hook",
+        "figure 3 in hook",
+        "figure 16 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-17-hours-a-month-that-is-64e2ec",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 17 in hook",
+        "figure two in hook",
+        "figure 17 in stat.value",
+        "figure two in stat.label",
+        "figure 17 in caption",
+        "figure two in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-18-000-that-was-the-9pm-44bb31",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $18,000 in hook",
+        "figure 9 in hook"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": "workflow"
+    },
+    {
+      "id": "auctus-18-hours-a-month-your-coordinator-b3db89",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 18 in hook",
+        "figure 6 in hook",
+        "figure 11 in card1",
+        "figure Two in card1",
+        "figure Three in card3",
+        "figure 45 in card4"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-2-100-a-month-your-team-5dfcf5",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $2,100 in hook",
+        "figure 3 in hook",
+        "figure $2,100 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-2-400-a-month-that-is-0c5b59",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $2,400 in hook",
+        "figure three in hook",
+        "figure $2.4 in stat.value",
+        "figure three in stat.label",
+        "figure $2,400 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-2-800-a-month-what-a-b6b2f8",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $2,800 in hook",
+        "figure $2 in hook",
+        "figure 3 in hook",
+        "figure $2,800 in stat.value",
+        "figure $2 in stat.label",
+        "figure 3 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-22-hours-a-month-that-is-32ef16",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 22 in hook",
+        "figure 22 in stat.value",
+        "figure 22 in caption",
+        "figure three in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-22-hours-a-month-what-a-e462be",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 22 in hook",
+        "figure 3 in hook",
+        "figure 22 in stat.value",
+        "figure 3 in stat.label",
+        "figure 22 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-26-hours-a-month-that-is-5434bf",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 26 in hook",
+        "figure 26 in stat.value",
+        "figure three in outro",
+        "figure 26 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-200-a-month-the-salary-70a705",
+      "brand": "auctus",
+      "status": "render_failed",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,200 in hook",
+        "figure $3,200 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-200-a-month-what-a-5d7e54",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,200 in hook",
+        "figure $3,200 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-400-a-month-what-a-96a7ea",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,400 in hook",
+        "figure 6 in hook",
+        "figure $3,400 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-500-a-month-what-a-6e0eaf",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,500 in hook",
+        "figure $3,500 in stat.value",
+        "figure two in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-500-a-month-what-a-f7ff99",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,500 in hook",
+        "figure 6 in hook",
+        "figure $3,500 in stat.value",
+        "figure 6 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-600-a-month-what-a-d68331",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,600 in hook",
+        "figure 10 in hook",
+        "figure $3,600 in stat.value",
+        "figure 10 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-600-a-month-what-an-b8686b",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,600 in hook",
+        "figure $3,600 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-700-a-month-what-a-be1b75",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,700 in hook",
+        "figure $3,700 in stat.value",
+        "figure two in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-700-a-month-what-a-e0de6e",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,700 in hook",
+        "figure 4 in hook",
+        "figure $3,700 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-700-a-month-what-an-0000d8",
+      "brand": "auctus",
+      "status": null,
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,700 in hook",
+        "figure $3,700 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-800-a-month-that-is-815943",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,800 in hook",
+        "figure 4 in hook",
+        "figure $3,800 in stat.value",
+        "figure 4 in stat.label",
+        "figure three in stat.label",
+        "figure $3,800 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-800-a-month-that-is-96e2a5",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,800 in hook",
+        "figure 7 in hook",
+        "figure two in hook",
+        "figure $3,800 in stat.value",
+        "figure 7 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-800-a-month-what-a-1a71ba",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,800 in hook",
+        "figure $3,800 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-800-a-month-what-a-462ef7",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,800 in hook",
+        "figure 4 in hook",
+        "figure $3,800 in stat.value",
+        "figure 3 in stat.label",
+        "figure 4 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-800-a-month-what-a-c5ac7b",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,800 in hook",
+        "figure $3,800 in stat.value",
+        "figure 12 in caption",
+        "figure 3 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-800-a-month-what-an-47480f",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,800 in hook",
+        "figure $3,800 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-900-a-month-what-a-448b07",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,900 in hook",
+        "figure $3,900 in stat.value",
+        "figure three in outro"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-900-a-month-what-a-6eccb0",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,900 in hook",
+        "figure 8 in hook",
+        "figure $3,900 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-900-a-month-what-a-7c79c8",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,900 in hook",
+        "figure 3 in hook",
+        "figure $3,900 in stat.value",
+        "figure 3 in stat.label",
+        "figure 3 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-900-a-month-what-a-87ef9e",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,900 in hook",
+        "figure 12 in hook",
+        "figure 60 in hook",
+        "figure $3,900 in stat.value",
+        "figure 12 in stat.label",
+        "figure $3,900 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-900-a-month-what-an-37883e",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $3,900 in hook",
+        "figure $3,900 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-days-your-field-crew-waits-711b98",
+      "brand": "auctus",
+      "status": null,
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 3 in hook",
+        "figure 7 in hook",
+        "figure Two in card2",
+        "figure 48 in card3",
+        "figure Three in card4",
+        "figure Four in card4"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-hours-to-pull-a-pipeline-420723",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 3 in hook",
+        "figure 12 in hook",
+        "figure 3 in stat.value",
+        "figure 12 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-3-weeks-that-s-how-long-5b4776",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 3 in hook",
+        "figure 1 in card1",
+        "figure four in card1",
+        "figure 2 in card2",
+        "figure 3 in card3",
+        "figure 10 in card3"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-30-hours-a-week-vanishing-we-2ad11e",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 30 in hook",
+        "figure 30 in quote"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-100-a-month-what-a-29133b",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,100 in hook",
+        "figure $4,100 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-100-a-month-what-a-5e2e9c",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,100 in hook",
+        "figure 60 in hook",
+        "figure $4,100 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-100-a-month-what-a-9b5bb1",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,100 in hook",
+        "figure 6 in hook",
+        "figure $4,100 in stat.value",
+        "figure 3 in stat.label",
+        "figure 6 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-200-a-month-in-ops-6daa38",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,200 in hook",
+        "figure $200 in hook",
+        "figure 12 in card1",
+        "figure $1,400 in card1.sub",
+        "figure $25 in card1.sub",
+        "figure 8 in card2"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-200-a-month-what-a-0e2303",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,200 in hook",
+        "figure 12 in hook",
+        "figure 9 in hook",
+        "figure three in hook",
+        "figure $4,200 in stat.value",
+        "figure 12 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-200-a-month-what-a-4de621",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,200 in hook",
+        "figure $4,200 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-200-a-month-what-a-56dcf9",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,200 in hook",
+        "figure 8 in hook",
+        "figure $4,200 in stat.value",
+        "figure three in outro",
+        "figure 8 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-200-a-month-what-a-e58212",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,200 in hook",
+        "figure $4,200 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-300-a-month-what-a-30bf0b",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,300 in hook",
+        "figure $4,300 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-300-a-month-what-a-59b91b",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,300 in hook",
+        "figure 25 in hook",
+        "figure 2 in hook",
+        "figure $4,300 in stat.value",
+        "figure 2 in stat.label",
+        "figure 25 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-300-a-month-what-a-b601e1",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,300 in hook",
+        "figure $4,300 in stat.value",
+        "figure two in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-400-a-month-that-s-0d9b09",
+      "brand": "auctus",
+      "status": "render_failed",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,400 in hook",
+        "figure 10 in hook",
+        "figure $4,400 in stat.value",
+        "figure $4,400 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-400-a-month-what-a-014236",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure two in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "freight"
+    },
+    {
+      "id": "auctus-4-400-a-month-what-a-27f262",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,400 in hook",
+        "figure $4,400 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-400-a-month-what-a-995340",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,400 in hook",
+        "figure $4,400 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-400-a-month-what-a-ddd3bc",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,400 in hook",
+        "figure $4,400 in stat.value",
+        "figure Three in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-600-a-month-that-is-12c987",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,600 in hook",
+        "figure 8 in hook",
+        "figure 30 in hook",
+        "figure $4,600 in stat.value",
+        "figure 8 in stat.label",
+        "figure three in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-600-a-month-that-is-b7fd78",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,600 in hook",
+        "figure 3 in hook",
+        "figure $4,600 in stat.value",
+        "figure 3 in stat.label",
+        "figure $4,600 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-600-a-month-what-a-d275f3",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,600 in hook",
+        "figure 14 in hook",
+        "figure $4,600 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-600-a-month-what-an-d728f5",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,600 in hook",
+        "figure 3 in hook",
+        "figure $4,600 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-700-a-month-what-a-50fab9",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,700 in hook",
+        "figure 6 in hook",
+        "figure $4,700 in stat.value",
+        "figure 6 in stat.label",
+        "figure 10 in outro"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-700-a-month-what-a-e5cf5f",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,700 in hook",
+        "figure 4 in hook",
+        "figure $4,700 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-800-a-month-what-a-00f965",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,800 in hook",
+        "figure $4,800 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-800-a-month-what-a-1afb36",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,800 in hook",
+        "figure 5 in hook",
+        "figure $4,800 in stat.value",
+        "figure two in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-800-a-month-what-a-9bcddc",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,800 in hook",
+        "figure $4,800 in stat.value",
+        "figure two in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-900-a-month-what-a-7e7635",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,900 in hook",
+        "figure $4,900 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-900-a-month-what-a-cedb76",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,900 in hook",
+        "figure 3 in hook",
+        "figure $4,900 in stat.value",
+        "figure 3 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-deals-your-ops-dropped-in-8e9c42",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 4 in hook",
+        "figure 2 in hook",
+        "figure 6 in card1",
+        "figure 11 in card3",
+        "figure 4 in card4",
+        "figure 2 in card4.sub"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": "workflow"
+    },
+    {
+      "id": "auctus-4-gaps-between-a-dispatched-job-499062",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 4 in hook",
+        "figure $6,800 in hook",
+        "figure two in card3",
+        "figure 4 in card4",
+        "figure 3 in card4",
+        "figure 4 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-handoffs-that-cost-a-gc-6d3072",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 4 in hook",
+        "figure three in hook",
+        "figure two in card3",
+        "figure 4 in caption",
+        "figure 3 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-hours-every-week-your-tc-d97466",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 4 in hook",
+        "figure 4 in stat.value",
+        "figure three in stat.label",
+        "figure eight in stat.label",
+        "figure 8 in outro",
+        "figure four in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-line-items-in-your-ops-c2c380",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 4 in hook",
+        "figure 12 in card1",
+        "figure $1,800 in card1.sub",
+        "figure $2,400 in card1.sub",
+        "figure 8 in card2",
+        "figure $1,200 in card2.sub"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-things-your-team-rebuilds-from-8c5d23",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 4 in hook",
+        "figure 12 in card1",
+        "figure 7 in card2",
+        "figure eight in card3",
+        "figure 4 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-4-things-your-transaction-coordinator-rebuilds-2b9fa8",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 4 in hook",
+        "figure three in card2.sub",
+        "figure Six in card2.sub",
+        "figure 30 in card4.sub"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-000-a-month-what-a-9e95ec",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,000 in hook",
+        "figure $5,000 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-100-a-month-that-is-5c550f",
+      "brand": "auctus",
+      "status": null,
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,100 in hook",
+        "figure 12 in hook",
+        "figure $5,100 in stat.value",
+        "figure 12 in stat.label",
+        "figure 4 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-100-a-month-what-a-0ed036",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,100 in hook",
+        "figure 7 in hook",
+        "figure $5,100 in stat.value",
+        "figure 7 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-100-a-month-what-a-5e0b77",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,100 in hook",
+        "figure 9 in hook",
+        "figure 4 in hook",
+        "figure $5,100 in stat.value",
+        "figure 4 in stat.label",
+        "figure 9 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-100-a-month-what-a-af5c52",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,100 in hook",
+        "figure 6 in hook",
+        "figure $5,100 in stat.value",
+        "figure 6 in stat.label",
+        "figure $5,100 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-100-a-month-what-an-9934a1",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "jobcost"
+    },
+    {
+      "id": "auctus-5-200-a-month-that-is-aeb7f6",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,200 in hook",
+        "figure 12 in hook",
+        "figure $5,200 in stat.value",
+        "figure 12 in stat.label",
+        "figure $5,200 in caption",
+        "figure 4 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-200-a-month-what-an-20f68a",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,200 in hook",
+        "figure 6 in hook",
+        "figure $5,200 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-300-a-month-what-a-d36d31",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,300 in hook",
+        "figure $5,300 in stat.value",
+        "figure three in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-300-a-month-what-an-d2c84a",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,300 in hook",
+        "figure $5,300 in stat.value",
+        "figure three in outro"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-400-a-month-that-is-c5bad9",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "renewals"
+    },
+    {
+      "id": "auctus-5-400-a-month-what-a-3108d0",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,400 in hook",
+        "figure 200 in hook",
+        "figure $5,400 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-400-a-month-what-a-727052",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,400 in hook",
+        "figure $5,400 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-400-a-month-what-a-76d388",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,400 in hook",
+        "figure 8 in hook",
+        "figure $5,400 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-500-a-month-what-a-034a22",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,500 in hook",
+        "figure $5,500 in stat.value",
+        "figure 702 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-600-a-month-that-is-7f79fe",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,600 in hook",
+        "figure $5,600 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-600-a-month-what-a-8e2abb",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,600 in hook",
+        "figure $5,600 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-700-a-month-what-a-8c5998",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,700 in hook",
+        "figure 3 in hook",
+        "figure $5,700 in stat.value",
+        "figure 3 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-800-a-month-what-a-4a811d",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,800 in hook",
+        "figure $5,800 in stat.value",
+        "figure three in outro"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-800-a-month-what-a-8e01d8",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "purchaseorder"
+    },
+    {
+      "id": "auctus-5-800-a-month-what-a-e9a524",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,800 in hook",
+        "figure $5,800 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-900-a-month-what-a-c957d5",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,900 in hook",
+        "figure 400 in hook",
+        "figure $5,900 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-900-a-month-what-a-f8fbd1",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $5,900 in hook",
+        "figure $5,900 in stat.value",
+        "figure two in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-revenue-events-that-happened-before-363282",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 5 in hook",
+        "figure 9 in hook",
+        "figure 9 in card1",
+        "figure 12 in card4",
+        "figure 8 in card5.sub"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-5-things-your-team-rebuilds-from-59b0a9",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 5 in hook",
+        "figure 90 in card3.sub"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-100-a-month-what-a-29d08d",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $6,100 in hook",
+        "figure 30 in hook",
+        "figure $6,100 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-100-a-month-what-a-3a37d7",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $6,100 in hook",
+        "figure 12 in hook",
+        "figure four in hook",
+        "figure $6,100 in stat.value",
+        "figure 4 in stat.label",
+        "figure 12 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-200-a-month-what-a-11632d",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $6,200 in hook",
+        "figure $6,200 in stat.value",
+        "figure three in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-200-a-month-what-a-52659c",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure three in hook",
+        "figure three in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "supplement"
+    },
+    {
+      "id": "auctus-6-200-a-month-your-ops-05225d",
+      "brand": "auctus",
+      "status": null,
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $6,200 in hook",
+        "figure three in hook",
+        "figure two in card1",
+        "figure 12 in card2",
+        "figure Three in card3",
+        "figure $6,200 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-300-a-month-what-a-27bcd3",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $6,300 in hook",
+        "figure $6,300 in stat.value",
+        "figure 9 in outro"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-400-a-month-what-a-29d48a",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $6,400 in hook",
+        "figure $6,400 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-400-a-month-what-a-ef39af",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $6,400 in hook",
+        "figure 34 in hook",
+        "figure $6,400 in stat.value",
+        "figure 34 in stat.label",
+        "figure three in outro",
+        "figure 34 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-600-a-month-what-an-a75396",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $6,600 in hook",
+        "figure $6,600 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-700-a-month-what-a-2e45e7",
+      "brand": "auctus",
+      "status": "render_failed",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $6,700 in hook",
+        "figure $6,700 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-700-a-month-what-a-b68f59",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $6,700 in hook",
+        "figure $6,700 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-800-a-month-what-a-bcde66",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $6,800 in hook",
+        "figure $6,800 in stat.value",
+        "figure three in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-hours-a-week-that-is-1416c2",
+      "brand": "auctus",
+      "status": "render_failed",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 6 in hook",
+        "figure 4 in hook",
+        "figure 6 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-hours-a-week-that-is-da2201",
+      "brand": "auctus",
+      "status": "render_failed",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 6 in hook",
+        "figure 14 in hook",
+        "figure 4 in card2",
+        "figure 7 in card2",
+        "figure 9 in card2",
+        "figure two in card2"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-hours-a-week-that-is-ffee0c",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 6 in hook",
+        "figure 4 in hook",
+        "figure 3 in card1",
+        "figure 2 in card2",
+        "figure 5 in card2",
+        "figure 6 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-hours-a-week-the-time-b5a2b1",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 6 in hook",
+        "figure 10 in hook",
+        "figure 6 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-6-hours-a-week-your-cre-1ba5b3",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 6 in hook",
+        "figure 4 in card2",
+        "figure 6 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-60-8-of-leasing-calls-go-3bbbcd",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 60.8 in hook",
+        "figure 62 in card1",
+        "figure 9 in card1.sub",
+        "figure 5 in card2",
+        "figure 21 in card2",
+        "figure 60.8 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": true,
+      "keyword": "leasing"
+    },
+    {
+      "id": "auctus-7-100-a-month-what-a-fdc1f9",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $7,100 in hook",
+        "figure 12 in hook",
+        "figure $7,100 in stat.value",
+        "figure 12 in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-7-200-a-month-that-is-069cd8",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $7,200 in hook",
+        "figure 40 in hook",
+        "figure $7,200 in stat.value",
+        "figure 40 in stat.label",
+        "figure $7,200 in caption",
+        "figure six in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-7-200-a-month-what-a-4910aa",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $7,200 in hook",
+        "figure $7,200 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-7-400-a-month-that-is-39c41a",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $7,400 in hook",
+        "figure 12 in hook",
+        "figure $7,400 in stat.value",
+        "figure 12 in stat.label",
+        "figure $7,400 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-7-hours-a-week-that-is-873bdc",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 7 in hook",
+        "figure 7 in stat.value",
+        "figure 7 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-8-400-a-year-that-s-6f80de",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $8,400 in hook",
+        "figure 10 in hook",
+        "figure $8,400 in stat.value",
+        "figure 14 in stat.label",
+        "figure three in stat.label"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-8-hours-a-week-that-s-0f3355",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 8 in hook",
+        "figure 3 in card4",
+        "figure $1.5 in caption",
+        "figure 8 in caption",
+        "figure $18 in caption",
+        "figure three in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-9-hours-a-month-that-is-df0468",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 9 in hook",
+        "figure 3 in hook",
+        "figure 9 in stat.value",
+        "figure 3 in stat.label",
+        "figure 9 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-9-hours-a-week-that-is-315e56",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 9 in hook",
+        "figure 9 in stat.value",
+        "figure 3 in stat.label",
+        "figure 200 in stat.label",
+        "figure three in outro",
+        "figure 9 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-9-hours-that-s-what-monday-550b8d",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 9 in hook",
+        "figure 2 in card1",
+        "figure 90 in card2",
+        "figure 2 in card3",
+        "figure 45 in card4",
+        "figure Three in card4.sub"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": "workflow"
+    },
+    {
+      "id": "auctus-a-deal-slipped-last-quarter-not-d62594",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 4 in card2"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-every-lead-your-team-can-t-1863e1",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 2 in hook",
+        "figure 3 in card1.sub",
+        "figure 24 in card2",
+        "figure 48 in card2",
+        "figure 90 in card3"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-every-morning-you-spend-45-minutes-d8e46b",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 45 in hook",
+        "figure 2 in card3"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-if-you-re-the-only-person-f0634e",
+      "brand": "auctus",
+      "status": "changes_requested",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure two in card3.sub"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-most-businesses-have-added-ai-tools-d02d56",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-off-market-real-estate-moves-faster-287bde",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-the-event-wrapped-the-invoice-didn-a56c58",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure two in stat.label"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "eventclose"
+    },
+    {
+      "id": "auctus-the-job-passed-clearance-billing-didn-4b30f2",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure two in stat.label"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "clearance"
+    },
+    {
+      "id": "auctus-the-lift-scanned-revenue-posted-somewhere-82d156",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "liftscan"
+    },
+    {
+      "id": "auctus-the-pool-route-finished-the-invoice-d03583",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "poolroute"
+    },
+    {
+      "id": "auctus-the-scrap-load-weighed-in-the-064fbb",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "scale"
+    },
+    {
+      "id": "auctus-the-warranty-claim-shipped-the-dealer-32efeb",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "claim"
+    },
+    {
+      "id": "auctus-they-thought-they-had-a-follow-83f90a",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 30 in quote"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-they-thought-they-had-a-lead-268b8f",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $4,200 in quote",
+        "figure 2 in quote",
+        "figure 9 in quote",
+        "figure 14 in quote",
+        "figure 5 in quote",
+        "figure 4 in quote"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-they-thought-they-had-a-staffing-9ceaaa",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in quote"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-two-bids-lost-last-quarter-both-95f905",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure Two in hook",
+        "figure five in quote"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-what-auctus-wires-into-a-10-a509ca",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 10 in hook",
+        "figure 30 in hook",
+        "figure 90 in card1.sub",
+        "figure 24 in card1.sub",
+        "figure 7 in card1.sub",
+        "figure 5 in card2.sub"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-what-gets-you-to-2m-breaks-d6a125",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $2 in hook",
+        "figure $5 in hook",
+        "figure $2 in caption",
+        "figure $5 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": true,
+      "keyword": "ceiling"
+    },
+    {
+      "id": "auctus-what-if-every-new-inquiry-got-2a5dba",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 90 in hook"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-you-close-the-call-then-you-f663f6",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 2 in hook",
+        "figure 4 in card2",
+        "figure 90 in card3",
+        "figure 2 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-you-don-t-need-another-hire-a1cfd2",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure $55 in card1",
+        "figure 60 in card2"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-you-hired-someone-to-fix-your-057e65",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 6 in quote"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-you-lost-the-bid-on-turnaround-71cc0a",
+      "brand": "auctus",
+      "status": "changes_requested",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 2 in hook",
+        "figure two in quote",
+        "figure six in quote"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-you-re-the-only-person-who-238785",
+      "brand": "auctus",
+      "status": "changes_requested",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 2 in stat.value",
+        "figure 3 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-your-alarm-renewed-the-invoice-didn-6537ec",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "monitorgap"
+    },
+    {
+      "id": "auctus-your-batch-packaged-out-billing-never-abd68f",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "packrun"
+    },
+    {
+      "id": "auctus-your-bay-closed-the-ticket-royalty-15affe",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "lubegap"
+    },
+    {
+      "id": "auctus-your-bed-was-full-the-claim-9624d2",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "censusgap"
+    },
+    {
+      "id": "auctus-your-best-ops-person-left-everything-fa2066",
+      "brand": "auctus",
+      "status": "changes_requested",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure Three in quote"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-your-billboard-flight-ran-the-invoice-aa33be",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "adflight"
+    },
+    {
+      "id": "auctus-your-board-approved-the-repair-billing-8aac16",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "hoagap"
+    },
+    {
+      "id": "auctus-your-boarder-trained-today-the-invoice-51526d",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "stablegap"
+    },
+    {
+      "id": "auctus-your-booth-struck-billing-didn-t-0fd5cc",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "boothgap"
+    },
+    {
+      "id": "auctus-your-bounce-house-came-back-the-dfce85",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure four in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "bouncegap"
+    },
+    {
+      "id": "auctus-your-catch-weighed-in-billing-didn-0936cc",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure four in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "dockweigh"
+    },
+    {
+      "id": "auctus-your-cattle-load-delivered-billing-didn-5c5718",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "haulgap"
+    },
+    {
+      "id": "auctus-your-charger-logged-the-session-revenue-0ec112",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "chargegap"
+    },
+    {
+      "id": "auctus-your-charter-flew-the-invoice-sat-d14c55",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "charterlog"
+    },
+    {
+      "id": "auctus-your-charter-trip-logged-the-invoice-0f0695",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "fishlog"
+    },
+    {
+      "id": "auctus-your-claim-got-approved-payout-didn-50fbcb",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure two in caption",
+        "figure four in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": true,
+      "keyword": "warrantygap"
+    },
+    {
+      "id": "auctus-your-client-posted-bail-the-premium-9f31e4",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "bondgap"
+    },
+    {
+      "id": "auctus-your-clients-aren-t-paying-for-912c48",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "certainty"
+    },
+    {
+      "id": "auctus-your-container-cleared-customs-billing-didn-87fb38",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "entrygap"
+    },
+    {
+      "id": "auctus-your-contract-renewals-don-t-fail-121bbf",
+      "brand": "auctus",
+      "status": "changes_requested",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 60 in hook",
+        "figure 60 in stat.value",
+        "figure 90 in outro",
+        "figure 60 in outro"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-your-courier-delivered-the-package-billing-4b3022",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "courierlog"
+    },
+    {
+      "id": "auctus-your-courier-delivered-the-specimen-the-62b52c",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "custodygap"
+    },
+    {
+      "id": "auctus-your-crane-logged-hours-invoice-missed-039248",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "liftlog"
+    },
+    {
+      "id": "auctus-your-crate-closed-the-invoice-didn-10dd58",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "cratelog"
+    },
+    {
+      "id": "auctus-your-crew-cleaned-the-suite-billing-f9adef",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure Five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "carpetgap"
+    },
+    {
+      "id": "auctus-your-crew-cleared-the-buffet-billing-5bb1ad",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure Six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "trayclose"
+    },
+    {
+      "id": "auctus-your-crew-cleared-the-gutters-billing-7e1949",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure Five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "guttergap"
+    },
+    {
+      "id": "auctus-your-crew-dropped-the-limb-billing-1a22c3",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure Seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "limbgap"
+    },
+    {
+      "id": "auctus-your-crew-finished-the-job-billing-e097c0",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "jobclose"
+    },
+    {
+      "id": "auctus-your-crew-finished-the-lot-billing-8c5847",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "pavegap"
+    },
+    {
+      "id": "auctus-your-crew-flagged-the-job-billing-b482fb",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "flagclose"
+    },
+    {
+      "id": "auctus-your-crew-hauled-the-debris-billing-77e3b2",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure Six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "debrisgap"
+    },
+    {
+      "id": "auctus-your-crew-struck-the-stage-billing-085a12",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "stagegap"
+    },
+    {
+      "id": "auctus-your-crew-swept-the-flue-billing-3f4a89",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "sweepgap"
+    },
+    {
+      "id": "auctus-your-crew-washed-the-lot-billing-df4d97",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "washgap"
+    },
+    {
+      "id": "auctus-your-debtor-paid-the-commission-split-6adb27",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "recoverygap"
+    },
+    {
+      "id": "auctus-your-delivery-confirmed-the-claim-didn-719bdf",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure two in stat.label"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "dmegap"
+    },
+    {
+      "id": "auctus-your-dictation-cleared-qa-billing-didn-515c03",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure four in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "dictationgap"
+    },
+    {
+      "id": "auctus-your-diver-logged-the-inspection-invoicing-6d6650",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "divelog"
+    },
+    {
+      "id": "auctus-your-driver-closed-the-trip-billing-40da4e",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "tripclose"
+    },
+    {
+      "id": "auctus-your-driver-completed-the-trip-medicaid-749868",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "nemtgap"
+    },
+    {
+      "id": "auctus-your-drone-flew-the-inspection-billing-414487",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "dronegap"
+    },
+    {
+      "id": "auctus-your-dumpster-got-picked-up-billing-08fdac",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure three in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "dropticket"
+    },
+    {
+      "id": "auctus-your-equipment-came-back-the-waiver-de9d09",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "waiver"
+    },
+    {
+      "id": "auctus-your-equipment-passed-calibration-the-invoice-cad661",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure two in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "certgap"
+    },
+    {
+      "id": "auctus-your-exchange-closed-the-fee-release-9d12fb",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 1031 in stat.label",
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "exchangegap"
+    },
+    {
+      "id": "auctus-your-fence-crew-signed-off-billing-4bb21a",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure Six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "fencegap"
+    },
+    {
+      "id": "auctus-your-fleet-wash-logged-billing-never-f28be2",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "washlog"
+    },
+    {
+      "id": "auctus-your-florist-struck-the-install-billing-bf510b",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "floralgap"
+    },
+    {
+      "id": "auctus-your-fuel-ticket-logged-billing-never-96b088",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "fuelticket"
+    },
+    {
+      "id": "auctus-your-generator-got-picked-up-billing-7e9d03",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "offrent"
+    },
+    {
+      "id": "auctus-your-grain-weighed-in-the-settlement-e1773b",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "grainscale"
+    },
+    {
+      "id": "auctus-your-grapes-got-crushed-the-invoice-7f1f63",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "crushgap"
+    },
+    {
+      "id": "auctus-your-greens-crew-finished-the-invoice-848aac",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "greensgap"
+    },
+    {
+      "id": "auctus-your-groomer-finished-the-appointment-billing-256226",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "groomgap"
+    },
+    {
+      "id": "auctus-your-guest-charged-dinner-dues-didn-9bce3e",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "duesgap"
+    },
+    {
+      "id": "auctus-your-hives-moved-to-the-orchard-f02e08",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "hivegap"
+    },
+    {
+      "id": "auctus-your-hood-passed-inspection-the-invoice-7f8e35",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "hoodgap"
+    },
+    {
+      "id": "auctus-your-inspection-closed-the-report-didn-883c28",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure two in stat.label"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "reportgap"
+    },
+    {
+      "id": "auctus-your-inspection-passed-the-invoice-waited-5c8694",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "sootgap"
+    },
+    {
+      "id": "auctus-your-inspector-signed-off-the-report-9903a9",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "stampgap"
+    },
+    {
+      "id": "auctus-your-interpreter-logged-the-session-billing-1c6610",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure two in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": true,
+      "keyword": "sessionlog"
+    },
+    {
+      "id": "auctus-your-item-hammered-the-seller-payout-5cb938",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure eight in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "hammergap"
+    },
+    {
+      "id": "auctus-your-lab-shipped-the-case-billing-cb11d4",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "labgap"
+    },
+    {
+      "id": "auctus-your-leasing-agent-left-at-5pm-6e0380",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 5 in hook",
+        "figure 9 in card1",
+        "figure 3 in card3"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-your-lifeguard-closed-the-shift-payroll-eec89c",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "lifeguardgap"
+    },
+    {
+      "id": "auctus-your-linens-shipped-the-invoice-didn-562c64",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure two in stat.label"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "route"
+    },
+    {
+      "id": "auctus-your-load-delivered-the-ticket-didn-03ca71",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "loadgap"
+    },
+    {
+      "id": "auctus-your-loan-closed-the-ledger-didn-6b526a",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "loanclose"
+    },
+    {
+      "id": "auctus-your-locate-ticket-cleared-billing-never-8115c6",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "locategap"
+    },
+    {
+      "id": "auctus-your-lot-sold-the-commission-didn-380a78",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "lotgap"
+    },
+    {
+      "id": "auctus-your-machine-paid-out-the-split-2b172c",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "routesplit"
+    },
+    {
+      "id": "auctus-your-machines-ran-the-deposit-didn-0bb220",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "coingap"
+    },
+    {
+      "id": "auctus-your-mechanic-closed-the-ticket-billing-d13173",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "fleetfix"
+    },
+    {
+      "id": "auctus-your-new-client-signed-they-re-88f44c",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 6 in hook",
+        "figure 4 in card1.sub",
+        "figure 1 in card1.sub",
+        "figure 1 in card3",
+        "figure 1 in caption",
+        "figure 6 in caption"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-your-new-lead-reached-out-4-db63be",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 4 in hook",
+        "figure 4 in stat.value",
+        "figure 90 in outro"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-your-nurse-ran-the-infusion-billing-11d2ca",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "ivgap"
+    },
+    {
+      "id": "auctus-your-ops-manager-rebuilds-the-same-a3a0fc",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure three in card1",
+        "figure 200 in card3"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-your-ops-manager-s-monday-morning-679384",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 3 in hook",
+        "figure 3 in stat.value"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-your-pallet-moved-the-storage-fee-60bcb4",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "palletgap"
+    },
+    {
+      "id": "auctus-your-patient-s-hearing-aid-fitted-1b73a2",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "hearinggap"
+    },
+    {
+      "id": "auctus-your-pickup-manifest-closed-the-invoice-f484be",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure four in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "cashcount"
+    },
+    {
+      "id": "auctus-your-pipeline-isn-t-losing-deals-be0eea",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-your-plane-sprayed-the-field-the-b2d580",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 600 in caption",
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "cropgap"
+    },
+    {
+      "id": "auctus-your-plow-route-finished-billing-never-b38ce7",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "plowgap"
+    },
+    {
+      "id": "auctus-your-prior-auth-expired-nobody-saw-bb2346",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "authgap"
+    },
+    {
+      "id": "auctus-your-project-manager-sends-the-same-7d2409",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": false,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure 4 in hook",
+        "figure 15 in card1.sub",
+        "figure 52 in card1.sub",
+        "figure 40 in card1.sub"
+      ],
+      "hard_fabrication": true,
+      "keyword_ok": false,
+      "keyword": ""
+    },
+    {
+      "id": "auctus-your-propane-truck-delivered-billing-didn-cc9f85",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "tankrun"
+    },
+    {
+      "id": "auctus-your-pump-ran-billing-didn-t-d414ba",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "pumplog"
+    },
+    {
+      "id": "auctus-your-radon-test-cleared-the-invoice-acd899",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "radongap"
+    },
+    {
+      "id": "auctus-your-ready-mix-tickets-close-billing-25b00f",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure two in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "batch"
+    },
+    {
+      "id": "auctus-your-repo-confirmed-the-lender-invoice-a189aa",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "repogap"
+    },
+    {
+      "id": "auctus-your-rig-finished-the-well-the-89d09a",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "wellgap"
+    },
+    {
+      "id": "auctus-your-route-delivered-billing-never-matched-5eeab8",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "linengap"
+    },
+    {
+      "id": "auctus-your-route-ran-billing-never-closed-863f9a",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "biowaste"
+    },
+    {
+      "id": "auctus-your-route-ran-the-invoice-sat-69db06",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "trashroute"
+    },
+    {
+      "id": "auctus-your-route-ran-the-pump-out-6074ac",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "johnroute"
+    },
+    {
+      "id": "auctus-your-route-read-the-meter-billing-a4e145",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "meterread"
+    },
+    {
+      "id": "auctus-your-rv-passed-the-walk-warranty-867794",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "rvgap"
+    },
+    {
+      "id": "auctus-your-scaffold-came-down-billing-didn-903193",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "scaffoldgap"
+    },
+    {
+      "id": "auctus-your-scan-wrapped-the-claim-never-25496f",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "scangap"
+    },
+    {
+      "id": "auctus-your-screen-cleared-billing-never-went-027e8e",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "screengap"
+    },
+    {
+      "id": "auctus-your-server-confirmed-the-serve-billing-4eba36",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "servelog"
+    },
+    {
+      "id": "auctus-your-setup-passed-billing-waited-on-ec36c8",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "setupgap"
+    },
+    {
+      "id": "auctus-your-shoot-wrapped-the-invoice-never-f76ea8",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "shootgap"
+    },
+    {
+      "id": "auctus-your-shred-ran-the-certificate-didn-349305",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "shredgap"
+    },
+    {
+      "id": "auctus-your-shuttle-ran-the-route-billing-899fa9",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "shuttlegap"
+    },
+    {
+      "id": "auctus-your-signing-closed-billing-didn-t-0193ef",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "signlog"
+    },
+    {
+      "id": "auctus-your-survey-wrapped-billing-is-still-d83857",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "surveylog"
+    },
+    {
+      "id": "auctus-your-tanker-filled-the-fleet-yard-46bf40",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": false,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "fueldrop"
+    },
+    {
+      "id": "auctus-your-tanker-washed-out-the-certificate-318e8c",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "washoutgap"
+    },
+    {
+      "id": "auctus-your-team-loses-9-hours-a-017514",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": false,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure three in card1.sub",
+        "figure three in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "copypaste"
+    },
+    {
+      "id": "auctus-your-tech-closed-the-call-billing-0c04f1",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "liftcall"
+    },
+    {
+      "id": "auctus-your-tech-closed-the-repair-ticket-78c249",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "biomedgap"
+    },
+    {
+      "id": "auctus-your-tech-closed-the-ticket-billing-cf51c2",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure two in stat.label"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "ticketclose"
+    },
+    {
+      "id": "auctus-your-tech-completed-the-cremation-billing-7a20b6",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "ashgap"
+    },
+    {
+      "id": "auctus-your-tech-drew-the-blood-billing-495b5d",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "drawgap"
+    },
+    {
+      "id": "auctus-your-tech-fixed-the-cooler-billing-01ecd2",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "coolergap"
+    },
+    {
+      "id": "auctus-your-tech-fixed-the-fridge-billing-753a2a",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure Seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "appliancegap"
+    },
+    {
+      "id": "auctus-your-tech-fixed-the-machine-billing-f90ccb",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "gymgap"
+    },
+    {
+      "id": "auctus-your-tech-rappelled-down-the-report-cce8f4",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "ropegap"
+    },
+    {
+      "id": "auctus-your-tech-rekeyed-the-suite-billing-e30199",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure Six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "lockgap"
+    },
+    {
+      "id": "auctus-your-tech-replaced-the-glass-billing-1736ae",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "glassgap"
+    },
+    {
+      "id": "auctus-your-tech-serviced-the-tank-billing-d59874",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "tankgap"
+    },
+    {
+      "id": "auctus-your-tech-winterized-the-system-billing-865246",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "sprinklergap"
+    },
+    {
+      "id": "auctus-your-tenant-moved-out-the-damage-5e59df",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure four in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "moveoutgap"
+    },
+    {
+      "id": "auctus-your-tire-tech-finished-the-call-c8fe6b",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": false,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "tiregap"
+    },
+    {
+      "id": "auctus-your-title-transferred-the-fee-didn-5e1afc",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "tagturn"
+    },
+    {
+      "id": "auctus-your-tow-closed-the-claim-didn-38390e",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "towgap"
+    },
+    {
+      "id": "auctus-your-transcript-shipped-the-invoice-didn-8c7c36",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "transcript"
+    },
+    {
+      "id": "auctus-your-trays-sterilized-billing-didn-t-64615f",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "sterigap"
+    },
+    {
+      "id": "auctus-your-truck-passed-inspection-the-invoice-c1e7cf",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure six in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "dotgap"
+    },
+    {
+      "id": "auctus-your-truck-pumped-the-tank-invoice-b30d8c",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "routesheet"
+    },
+    {
+      "id": "auctus-your-unit-delivered-billing-didn-t-fee49e",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "modgap"
+    },
+    {
+      "id": "auctus-your-unit-got-serviced-the-invoice-adbedb",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "stoplog"
+    },
+    {
+      "id": "auctus-your-uptime-slipped-the-credit-didn-70838f",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "slagap"
+    },
+    {
+      "id": "auctus-your-valet-parked-the-car-revenue-692a75",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "ticketgap"
+    },
+    {
+      "id": "auctus-your-vehicle-released-the-storage-fee-10de3c",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure four in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "impoundgap"
+    },
+    {
+      "id": "auctus-your-vending-restock-happened-the-payout-1111f9",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure two in stat.label"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "restock"
+    },
+    {
+      "id": "auctus-your-window-round-finished-billing-didn-06fea3",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": true,
+      "unsourced_figures": [],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "windowclose"
+    },
+    {
+      "id": "auctus-your-wrap-installed-billing-never-closed-dadf47",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure five in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "wrapgap"
+    },
+    {
+      "id": "auctus-your-yacht-sold-the-commission-didn-52f51e",
+      "brand": "auctus",
+      "status": "rendered",
+      "readability": true,
+      "motion_spec": true,
+      "brand_gate": true,
+      "sourcing_prepass": false,
+      "unsourced_figures": [
+        "figure seven in caption"
+      ],
+      "hard_fabrication": false,
+      "keyword_ok": true,
+      "keyword": "brokergap"
+    }
+  ]
+}

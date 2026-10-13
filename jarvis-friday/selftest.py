@@ -4,15 +4,30 @@ Covers the logic that would otherwise only be exercised mid-meeting, when
 finding a bug is expensive. Deliberately does NOT test: whisper accuracy (model
 weights), live capture (hardware), or the Claude CLI (that costs tokens).
 
-    python selftest.py
+    python selftest.py           offline checks
+    python selftest.py --live    + one synthetic prompt per fast-lane pin (network;
+                                   no personal context is sent) — model pins rot
 """
 from __future__ import annotations
 
+import ctypes
+import dataclasses
+import http.client
 import json
+import os
+import queue
+import socket
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
+
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -101,10 +116,16 @@ check("cue: chatter does not fire", not looks_like_cue("yeah totally", cfg.assis
 check("cue: empty does not fire", not looks_like_cue("", cfg.assist.cues))
 
 print("\nfast lane")
-from friday.fastbrain import DEFAULT_CHAIN, FastBrain, needs_lookup   # noqa: E402
+from friday.fastbrain import DEFAULT_CHAIN, RETIRED, FastBrain, needs_lookup   # noqa: E402
 fb = FastBrain()
 check("a fast provider has a key", len(fb.available()) > 0, "no LLM keys found")
-check("cerebras is primary (measured fastest)", DEFAULT_CHAIN[0][0] == "cerebras")
+# Replaces "cerebras is primary": by 2026-10-13 cerebras answered 402 and every
+# pinned id was dead, so the fast lane failed on every keypress.
+check("fast chain pins no id verified dead on this box",
+      not [(p, m) for p, m, _e in DEFAULT_CHAIN if (p, m) in RETIRED],
+      str([(p, m) for p, m, _e in DEFAULT_CHAIN if (p, m) in RETIRED]))
+check("fast chain spans more than one provider", len({p for p, _m, _e in DEFAULT_CHAIN}) >= 2)
+check("groq stays out of the chain (Ultron P1-4, unrotated key)", not any(p == "groq" for p, _m, _e in DEFAULT_CHAIN))
 check("nvidia 70B is not in the chain (>25s here)",
       not any(m == "meta/llama-3.3-70b-instruct" for _p, m, _e in DEFAULT_CHAIN))
 check("failover timeout is short enough to fail over", fb.timeout <= 15)
@@ -209,6 +230,361 @@ try:
     print(f"       system -> [{sys_i}] {str(sys_n)[:90]}")
 except Exception as e:
     check("audio module imports", False, str(e))
+
+
+# ── regressions found by the 2026-10-13 end-to-end pass ─────────────────────
+# Each check below failed against the code that was running before that pass.
+
+from friday.audio import ME, THEM, Capture, SourceStatus, _Source        # noqa: E402
+from friday.brain import Answer                                          # noqa: E402
+from friday.config import ControlConfig, SessionConfig                   # noqa: E402
+from friday import control as fctl                                       # noqa: E402
+from friday.fastbrain import FastAnswer                                  # noqa: E402
+from friday.mcpclient import McpError, StdioMcpClient                    # noqa: E402
+from friday.session import ARMED, ENDED, IDLE, Session, is_arm_phrase, is_end_phrase  # noqa: E402
+
+
+def wait_for(pred, timeout: float = 5.0) -> bool:
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        if pred():
+            return True
+        time.sleep(0.02)
+    return pred()
+
+
+class FakeHud:
+    def __init__(self):
+        self.paints: list[str] = []
+
+    def set_answer(self, text, tag=None):
+        self.paints.append(str(text))
+
+    def set_state(self, *a, **k): pass
+    def set_heard(self, *a, **k): pass
+    def set_banner(self, *a, **k): pass
+    def set_footer(self, *a, **k): pass
+    def show(self): pass
+    def hide(self): pass
+    def toggle(self): pass
+    def quit(self): pass
+
+
+class StubDeep(Brain):
+    """Deep lane without the CLI. block=True holds until cancelled or released."""
+    def __init__(self, bcfg, text="deep answer", block=False):
+        super().__init__(bcfg)
+        self.text, self.block, self.calls = text, block, []
+        self._cancelled, self.release = threading.Event(), threading.Event()
+
+    def cancel(self):
+        self._cancelled.set()
+
+    def ask(self, kind, prompt, on_delta=None):
+        self.calls.append(kind)
+        self._cancelled.clear()
+        a = Answer(prompt_kind=kind)
+        if self.block:
+            while not (self._cancelled.is_set() or self.release.is_set()):
+                time.sleep(0.01)
+            if self._cancelled.is_set():
+                a.error, a.finished_at = "no answer returned (timed out or cancelled)", time.time()
+                return a
+        a.text, a.finished_at = self.text, time.time()
+        return a
+
+
+class StubFast(FastBrain):
+    def __init__(self, down=False):
+        super().__init__(chain=[("stub", "m", "FRIDAY_NO_SUCH_KEY")])
+        self.down = down
+
+    def ask(self, prompt, on_delta=None, stop=None):
+        a = FastAnswer()
+        if self.down:
+            a.error = "every fast provider failed — synthetic outage"
+        else:
+            a.text = "fast:" + prompt.split("KENNETH ASKS: ")[-1].splitlines()[0]
+            a.provider, a.model = "stub", "m"
+        a.finished_at = time.time()
+        return a
+
+
+TMP = Path(tempfile.mkdtemp(prefix="friday-selftest-"))
+SCFG = dataclasses.replace(cfg, session=SessionConfig(transcript_dir=str(TMP), write_recap=True, recap_to_inbox=False))
+
+
+def new_session(deep=None, fast=None, recap=None) -> Session:
+    s = Session(SCFG, FakeHud())
+    s.brain = deep or StubDeep(cfg.brain)
+    s.recap_brain = recap or StubDeep(cfg.brain, text="## What happened\n- synthetic")
+    s.fast = fast or StubFast()
+    return s
+
+
+def _pid_alive(pid: int) -> bool:
+    k = ctypes.windll.kernel32
+    h = k.OpenProcess(0x00100000 | 0x1000, False, pid)      # SYNCHRONIZE | QUERY_LIMITED_INFORMATION
+    if not h:
+        return False
+    try:
+        return k.WaitForSingleObject(h, 0) == 0x102            # WAIT_TIMEOUT -> still running
+    finally:
+        k.CloseHandle(h)
+
+
+print("\nregressions — audio teardown")
+src = _Source(ME, [], cfg.audio, queue.Queue(), SourceStatus(ME, None, "-", False))
+src.start()
+try:
+    src.stop()
+    src.join(2.0)
+    joined = not src.is_alive()
+except TypeError as e:                                        # 'Event' object is not callable
+    joined = False
+check("capture source stops and joins (no Thread._stop shadowing)", joined)
+cap = Capture(cfg.audio)
+cap.sources = [_Source(THEM, [], cfg.audio, cap.chunks, SourceStatus(THEM, None, "-", False))]
+cap.sources[0].start()
+try:
+    cap.stop()
+    stopped = True
+except Exception as e:
+    stopped = False
+check("Capture.stop() completes (every real shutdown used to raise here)", stopped)
+
+print("\nregressions — HUD")
+try:
+    from friday.overlay import Hud                                            # noqa: E402
+    h = Hud(cfg.hud)
+    aff = ctypes.c_uint32(0)
+    ctypes.windll.user32.GetWindowDisplayAffinity(ctypes.c_void_p(h._hwnd()), ctypes.byref(aff))
+    check("boot-time capture_excluded matches the window's real affinity",
+          h.capture_excluded == (aff.value == 0x11), f"attr={h.capture_excluded} window={hex(aff.value)}")
+    h.root.destroy()
+except Exception as e:
+    check("boot-time capture_excluded matches the window's real affinity", False, f"{type(e).__name__}: {e}")
+
+print("\nregressions — session lifecycle")
+s = new_session()
+s.arm("control", title="Synthetic")
+s.on_text(THEM, "what would the rollout cost?", time.time())
+s.disarm()
+check("disarm pauses (session stays open)", s.state == IDLE and s.paused)
+s.arm("control")
+check("re-arm resumes the SAME transcript", s.transcript.stats()["turns"] == 1 and s.meta.title == "Synthetic")
+s.disarm()
+s.end()
+check("end while paused closes out (no 'Nothing armed')", wait_for(lambda: s.state == IDLE and not s.paused)
+      and s.recap_brain.calls == ["recap"] and any(TMP.glob("*synthetic.recap.md")))
+
+s = new_session(recap=StubDeep(cfg.brain, text="## What happened\n- first", block=True))
+s.arm("control", title="First")
+s.on_text(ME, "synthetic opening line", time.time())
+s.end()
+check("end -> ENDED while the recap is written", s.state == ENDED)
+s.arm("control", title="Second")
+s.recap_brain.release.set()
+done = wait_for(lambda: any(TMP.glob("*-first.recap.md")))
+time.sleep(0.1)
+rc = sorted(TMP.glob("*-first.recap.md"))
+check("arming during a recap survives the recap finishing", done and s.state == ARMED and s.meta.title == "Second",
+      f"{s.state}/{s.meta.title}")
+check("the recap belongs to the session that ended", bool(rc) and rc[-1].read_text(encoding="utf-8").startswith("# First"))
+s.disarm()
+s.end()
+wait_for(lambda: s.state == IDLE)
+
+s = new_session()
+s.arm("control", title=12345)
+s.end()
+check("non-string title closes out instead of stranding 'ended'", wait_for(lambda: s.state == IDLE)
+      and any(TMP.glob("*-12345.transcript.md")))
+s = new_session()
+s._write_closeout = lambda *a: (_ for _ in ()).throw(OSError("synthetic disk error"))
+s.arm("control")
+s.end()
+check("a close-out failure still returns to idle and says why",
+      wait_for(lambda: s.state == IDLE) and any("Close-out failed" in p for p in s.hud.paints))
+
+print("\nregressions — answering")
+deep = StubDeep(cfg.brain, block=True)
+s = new_session(deep=deep)
+s.arm("control")
+s.ask("question", "A: slow deep question", deep=True)
+wait_for(lambda: deep.calls == ["question"])
+s.ask("question", "B: second", deep=False)
+s.ask("question", "C: newest", deep=False)
+wait_for(lambda: (s.last_answer or {}).get("question", "").startswith("C"))
+time.sleep(0.3)
+check("overlapping asks: the newest question is the final answer",
+      (s.last_answer or {}).get("question", "").startswith("C") and s.hud.paints[-1].startswith("fast:C"),
+      f"{(s.last_answer or {}).get('question')} / {s.hud.paints[-1][:30]!r}")
+check("overlapping asks: a superseded question paints no error",
+      not any(p.startswith("FRIDAY could not answer") for p in s.hud.paints))
+
+s = new_session(deep=StubDeep(cfg.brain, text="deep covers it"), fast=StubFast(down=True))
+s.arm("control")
+s.ask("question", "what is 2 plus 2?", deep=False)
+wait_for(lambda: s.last_answer is not None)
+la = s.last_answer or {}
+check("every fast provider down -> the deep lane answers instead of an error",
+      la.get("lane") == "deep" and la.get("text") == "deep covers it" and not la.get("error")
+      and "fast lane down" in (la.get("source") or ""), str(la)[:160])
+
+print("\nregressions — phrases")
+check("end phrase: Whisper's 'Friday, and meeting.' closes", is_end_phrase("Friday, and meeting."))
+check("end phrase: 'Friday. End meeting!' closes", is_end_phrase("Friday. End meeting!"))
+check("end phrase: 'and' inside a sentence does NOT close",
+      not is_end_phrase("I'm free Friday and meeting Tuesday works too"))
+check("arm phrase survives punctuation ('Start. Meeting.')", is_arm_phrase("Start. Meeting.", cfg.trigger.phrases))
+check("arm phrase: unrelated speech does not arm", not is_arm_phrase("let's start the demo now", cfg.trigger.phrases))
+
+print("\nregressions — calendar")
+mn = connectors.MeetingNow([{"title": "T", "account": "a",
+                             "attendees": ["a@x.invalid", "b@x.invalid", "c@x.invalid"]}], None)
+check("attendee list renders as a count, never as addresses",
+      "3 attendees" in (mn.note() or "") and "@" not in (mn.note() or ""), mn.note() or "")
+check("no authorized calendar account is 'unknown', not 'free'",
+      connectors.from_current_meeting({"current": [], "next": None, "accounts_read": [],
+                                       "not_configured": ["x"]}).ok is False)
+check("an authorized but empty calendar is still ok",
+      connectors.from_current_meeting({"current": [], "next": None, "accounts_read": ["a"]}).ok is True)
+s = new_session()
+ev = connectors.MeetingNow([{"id": "e1", "account": "a", "title": "Synthetic sync", "start": "x"}], None)
+s.on_calendar(ev)
+check("calendar auto-arms on a current event", s.state == ARMED and s.meta.source == "calendar")
+s.end()
+wait_for(lambda: s.state == IDLE)
+s.on_calendar(ev)
+check("an ended meeting is NOT re-armed by the next poll", s.state == IDLE)
+s.on_calendar(connectors.MeetingNow([{"id": "e2", "account": "a", "title": "Next one"}], None))
+check("a NEW event still auto-arms", s.state == ARMED and s.meta.title == "Next one")
+s.end()
+wait_for(lambda: s.state == IDLE)
+s.arm("hotkey")
+ev3 = connectors.MeetingNow([{"id": "e3", "account": "a", "title": "Manual"}], None)
+s.on_calendar(ev3)
+s.end()
+wait_for(lambda: s.state == IDLE)
+s.on_calendar(ev3)
+check("a meeting Kenneth armed himself is not re-armed after he ends it", s.state == IDLE)
+
+print("\nregressions — MCP client")
+t0 = time.time()
+msg = ""
+try:
+    StdioMcpClient("crash", {"command": sys.executable, "args": [
+        "-c", "import sys; sys.stderr.write('synthetic boom\\n'); sys.exit(3)"]}, timeout=10).__enter__()
+except McpError as e:
+    msg = str(e)
+check("crashed MCP server fails fast, not after the full timeout", msg and time.time() - t0 < 5, f"{time.time()-t0:.1f}s")
+check("crashed MCP server error carries its stderr", "synthetic boom" in msg, msg)
+pidfile = TMP / "hang.pid"
+try:
+    StdioMcpClient("hang", {"command": sys.executable, "args": [
+        "-c", "import os,sys; open(sys.argv[1],'w').write(str(os.getpid())); [None for _ in sys.stdin]",
+        str(pidfile)]}, timeout=1.5).__enter__()
+except McpError:
+    pass
+pid = int(pidfile.read_text()) if pidfile.exists() else 0
+check("hung MCP server is torn down after the timeout (no leaked process)",
+      pid and wait_for(lambda: not _pid_alive(pid), 3), f"pid {pid}")
+
+print("\nregressions — control surface")
+
+
+class StubSession:
+    state = "idle"
+
+    def __init__(self):
+        self.armed, self.asked = [], []
+
+    def arm(self, source, title=None): self.armed.append(title)
+    def disarm(self): pass
+    def end(self): pass
+    def ask(self, kind, q, deep=None): self.asked.append((kind, q, deep))
+    def status_dict(self): return {"state": self.state, "hearing_other_side": False}
+
+
+def _free_port() -> int:
+    s_ = socket.socket()
+    s_.bind(("127.0.0.1", 0))
+    p = s_.getsockname()[1]
+    s_.close()
+    return p
+
+
+def req(port, method, path, body=None, headers=None, raw=None):
+    c = http.client.HTTPConnection("127.0.0.1", port, timeout=3)
+    try:
+        data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
+        c.request(method, path, body=data, headers=headers or {})
+        r = c.getresponse()
+        r.read()
+        return r.status
+    except Exception:
+        return None
+    finally:
+        c.close()
+
+
+port = _free_port()
+ccfg = ControlConfig(True, "127.0.0.1", port)
+stub = StubSession()
+srv = fctl.make_server(ccfg, stub, FakeHud())
+srv2 = fctl.make_server(ccfg, stub, FakeHud())
+check("control port is exclusive (a second FRIDAY cannot co-bind it)", srv is not None and srv2 is None)
+if srv2:
+    srv2.shutdown()
+    srv2.server_close()
+check("friday_running() sees a live FRIDAY", fctl.friday_running(ccfg))
+check("cross-origin browser POST is refused",
+      req(port, "POST", "/arm", {"title": "x"}, {"Origin": "https://evil.example"}) == 403 and not stub.armed)
+check("Origin: null (sandboxed frame / file://) is refused",
+      req(port, "POST", "/arm", {}, {"Origin": "null"}) == 403 and not stub.armed)
+check("DNS-rebinding Host is refused", req(port, "GET", "/status", headers={"Host": f"evil.example:{port}"}) == 403)
+check("loopback-origin caller is allowed", req(port, "POST", "/arm", {"title": "ok"}, {"Origin": "http://localhost:3000"}) == 200)
+check("plain local caller (no Origin) is allowed", req(port, "GET", "/status") == 200)
+check("non-object JSON body is answered, not a dropped connection", req(port, "POST", "/arm", raw=b"[1, 2]") == 200)
+req(port, "POST", "/arm", {"title": 12345})
+check("title arrives as text", stub.armed[-1] == "12345", repr(stub.armed[-1:]))
+req(port, "POST", "/ask", {"question": "q", "deep": "false"})
+check("deep:'false' means False, not truthy-string True", stub.asked and stub.asked[-1][2] is False, str(stub.asked[-1:]))
+c = http.client.HTTPConnection("127.0.0.1", port, timeout=3)
+c.putrequest("POST", "/arm")
+c.putheader("Content-Length", "999999999")
+c.endheaders(b"{}")
+try:
+    big = c.getresponse().status
+except Exception:
+    big = None
+c.close()
+check("absurd Content-Length is refused (413), not trusted", big == 413, str(big))
+srv.shutdown()
+srv.server_close()
+check("friday_running() is false once the port closes", not fctl.friday_running(ccfg))
+
+if "--live" in sys.argv:
+    print("\nlive fast-lane pins (network: one synthetic prompt per pin, no personal context)")
+    from friday import fastbrain as fbm                                       # noqa: E402
+    probe = fbm.FastBrain(timeout=10)
+    alive = 0
+    for prov, model, env in fbm.DEFAULT_CHAIN:
+        key = os.environ.get(env)
+        if not key:
+            print(f"       {prov}/{model}: no {env}")
+            continue
+        t0 = time.time()
+        try:
+            out = probe._stream(fbm.BASE_URLS[prov], key, model, "Reply with the single word: blue",
+                                None, system="Answer in one word.")
+            ok = bool(out.strip())
+            alive += ok
+            print(f"       {prov}/{model}: {'ALIVE' if ok else 'empty'} {time.time()-t0:.2f}s")
+        except Exception as e:
+            print(f"       {prov}/{model}: DEAD {str(e)[:90]}")
+    check("at least one fast-lane pin answers live", alive >= 1, f"{alive} alive")
 
 print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
 if FAIL:
