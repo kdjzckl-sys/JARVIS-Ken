@@ -1,6 +1,6 @@
 # Overnight workers: notes for Kenneth (auto-collated every dispatcher tick)
 
-Updated 2026-10-13 07:38. Read MORNING.md first; this file is the raw per-worker detail.
+Updated 2026-10-13 08:13. Read MORNING.md first; this file is the raw per-worker detail.
 
 ## strl-model (done)
 STATUS: DONE

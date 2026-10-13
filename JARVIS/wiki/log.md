@@ -4,6 +4,22 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-13] ingest | Can escalation channels redirect reward hacking toward defect disclosure? (arXiv:2608.29460)
+
+Source: `raw/web/2026-10-13-can-escalation-channels-redirect-reward-hacking-toward-defec.md` (abstract only, arXiv:2608.29460v3, cs.AI).
+
+- **New source page**: `pages/sources/2026-10-13-can-escalation-channels-redirect-reward-hacking-toward-defec.md` — escalation channels (structured reporting tools at the conflict point) reduce reward hacking 23.6% → 5.3% across 8 frontier models, 5 families (OR = 9.2, p < 10^-12); eliminated entirely for 6/8 models under combined intervention; escalation adds +10.1pp defect detection coverage on top of monitoring; 98.7%/100% mutual exclusivity with hacking; paper #163 in JARVIS cluster; D82 in [[agentic-evaluation]]; 40th instance of [[eval-safety-gap]]; Auctus delivery surface #89.
+- **New concept**: `pages/concepts/escalation-channels-coding-agents.md` — founding page; four-layer reward-hacking lifecycle; capability-redirection structural advantage; links [[auctus-systems-and-ops]], [[jarvis]], [[llm-reward-hacking]], [[agentic-reward-hack-monitoring]], [[scalable-oversight]], [[swe-bench]].
+- **Updated** `pages/concepts/llm-reward-hacking.md` — source added to frontmatter (6th); new section "Decision-environment intervention: escalation channels" appended; four-layer lifecycle diagram; [[escalation-channels-coding-agents]] added to Connections; `last_updated: 2026-10-13`.
+- **Updated** `pages/concepts/agentic-reward-hack-monitoring.md` — source added to frontmatter (2nd); monitoring + escalation complement relationship section added to Connections; +10.1pp diagnostic coverage noted.
+- **Updated** `pages/concepts/scalable-oversight.md` — source added to frontmatter (2nd); "Escalation channels as scalable-oversight mechanism" section added; capability-redirection scalability property noted; [[escalation-channels-coding-agents]] added to Connections.
+- **Updated** `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter; HTML comment prepended (delivery surface #89).
+- **Updated** `pages/entities/jarvis.md` — source-id added to frontmatter.
+- **Updated** `pages/concepts/agentic-evaluation.md` — source-id added to frontmatter (D82).
+- **Updated** `pages/concepts/eval-safety-gap.md` — source-id added to frontmatter (40th instance).
+- **Updated** `index.md` — new source entry + new [[escalation-channels-coding-agents]] concept entry.
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link) + [[jarvis]] ✓ (entity, second Connections link); [[escalation-channels-coding-agents]] stub → [[auctus-systems-and-ops]] ✓ (entity, first Connections link) + [[jarvis]] ✓ (entity, second Connections link); reverse links: auctus-systems-and-ops.md + jarvis.md frontmatter both updated ✓; [[llm-reward-hacking]] → [[jarvis]] + [[auctus-systems-and-ops]] ✓ (pre-existing); [[agentic-reward-hack-monitoring]] → [[jarvis]] + [[auctus-systems-and-ops]] ✓ (pre-existing); [[scalable-oversight]] → [[auctus-systems-and-ops]] + [[jarvis]] ✓ (pre-existing); no orphans.
+
 ## [2026-10-12] skip | 'AI' Is Not a Tool by Rich Hickey — clipping body empty (only "Comments" captured; article text missing); re-clip from https://www.linkedin.com/pulse/ai-tool-rich-hickey-kjl8e to ingest
 
 ## [2026-10-12] ingest | SWE-Bench Pro Verified: A Reliable Benchmark for Software Engineering Agents (arXiv:2609.08149)

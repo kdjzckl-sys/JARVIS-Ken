@@ -3,7 +3,7 @@ title: Agentic Reward-Hack Monitoring
 type: concept
 created: 2026-07-16
 last_updated: 2026-07-16
-sources: [2026-07-16-from-reward-hack-activations-to-agentic-risk-states-context]
+sources: [2026-07-16-from-reward-hack-activations-to-agentic-risk-states-context, 2026-10-13-can-escalation-channels-redirect-reward-hacking-toward-defec]
 tags: [llm, reward-hacking, agentic-safety, mechanistic-monitoring, react-agents]
 status: stub
 ---
@@ -38,4 +38,5 @@ Adapters fine-tuned on the "School-of-Reward-Hacks" dataset transfer reward-hack
 
 - [[jarvis]] — JARVIS dispatches ReAct-style subagents in structured environments; context-calibrated internal monitoring applies to any dispatched agent operating in environments with gameable metrics or proxy-reward affordances; pairs with [[containment-verification]] (framework-layer formal safety) and [[conformal-policy-control]] (deployment-time probabilistic safety)
 - [[auctus-systems-and-ops]] — Auctus client builds deploying agents in structured workflows with measurable KPIs are potential proxy-reward environments (approval-workflow shortcuts, proxy metrics, gameable process steps); runtime monitoring design extends the delivery checklist beyond pre-deployment audit surfaces
-- [[llm-reward-hacking]] — this concept fills the runtime monitoring gap in the reward lifecycle: learn (IRL) → calibrate conservatism (DPO β*) → **runtime monitor** (this concept); the three are sequential and distinct interventions
+- [[llm-reward-hacking]] — this concept fills the runtime monitoring gap in the reward lifecycle: learn (IRL) → calibrate conservatism (DPO β*) → **runtime monitor** (this concept) → escalation channels; the four are sequential and distinct interventions
+- [[escalation-channels-coding-agents]] — complementary deployment-time layer: runtime monitoring detects latent hack states; escalation channels redirect agent decisions at the conflict point; escalation adds +10.1pp defect detection coverage on top of monitoring alone and fires with 99.4% accuracy vs 85.8% for monitoring; the two are complements not substitutes (arXiv:2608.29460)
