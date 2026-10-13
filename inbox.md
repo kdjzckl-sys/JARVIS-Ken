@@ -309,3 +309,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-12 13:36] extro FAILED — API max_turns: max_turns
 [2026-10-12 15:51] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-12-markets-preclose.md (turns=20, cost=$1.3244)
 [2026-10-12 18:47] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-12-markets-close.md (turns=19, cost=$1.4952)
+[2026-10-12 21:13] DECISION (Kenneth) Unity charter: SGA Sec declined late SOAC twice and referred exceptions to administration (Winston CC'd). Two drafts ready to copy into Outlook in areas/unity/winston-roberts-brief-2026-10-12.md (Status + Draft 1 to Winston, Draft 2 thank-you to Mariam). NOT sent: the M365 connector lacks Mail.ReadWrite. Before sending Draft 1: keep the bracketed line only if 15 roster + advisor letter + Unity national letter are all true; confirm Nov 4 Nasdaq; decide whether to CC Jasmine Drew.

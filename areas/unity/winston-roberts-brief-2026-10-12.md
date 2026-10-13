@@ -102,23 +102,63 @@ spot one. What works is making the yes cheap, safe and on-mission:
 - **Connection that's real:** if you're actually curious, ask him one question about his work, like how
   Engage and the DEI pathways turned out. Don't recite his CV back at him.
 
-## Draft email (send from your SHU account today or tomorrow)
+## Status as of 2026-10-12 evening (from your SHU inbox)
 
-> **Subject:** Unity Trendsetters: missed the Oct 6 SOAC deadline, asking for the right path
+- 2:31 pm: you emailed the SGA Secretary (Mariam) asking to submit late.
+- 4:51 pm: she declined. Late applications won't be considered; apply next cycle.
+- 5:06 pm: you replied, CC'ing Jasmine Drew, **Winston Roberts** and Khalil Crumes. You said you hadn't been
+  trained on Campus Groups, earlier groups had tried to charter this club, you also run Hall Street and the
+  Entrepreneurship club, and "All we need is a chance."
+- 5:33 pm: she declined again. Exceptions "are determined by administration, and I am not authorized to grant
+  accommodations for late submissions."
+
+So Winston has already seen the whole exchange, including the reasons you gave. The secretary has formally
+pointed to administration, and that's your opening. Don't add to that thread, and don't repeat the reasons. The
+next message is one short, direct note to him that owns the miss and asks one question.
+
+Note: you're a **sophomore** (class of 2029). An earlier version of this brief said freshman. That was wrong.
+
+## Draft 1: to Winston Roberts (new email, not a reply-all)
+
+The M365 connector can't create Outlook drafts on the SHU account (the tenant never granted `Mail.ReadWrite`),
+so copy this into Outlook yourself.
+
+> **To:** Winston.Roberts@shu.edu
+> **Subject:** Unity Trendsetters and the SOAC deadline
 >
 > Dean Roberts,
 >
-> I'm Kenneth Lionel, a Math Finance freshman and president of Unity Trendsetters, Seton Hall's first student chapter of Unity, a national organization that pairs students one-to-one with executives in entertainment, culture and business.
+> You were copied on my exchange with the SGA Secretary today, so I'll keep this short. She was right to hold the October 6 deadline, and she told me exceptions sit with administration, which is why I'm writing to you directly.
 >
-> We missed the October 6 SOAC deadline. That's on me. Our application is complete: roster, advisor letter, and a letter from Unity national. We're hosting Jeff Thomas of Nasdaq on campus November 4.
+> I missed the deadline, and that's on me.
 >
-> I'm not asking to skip review. I'm asking whether there's a path to present to SOAC in one of the later slots this cycle, and if not, what you'd recommend. Could I have 15 minutes this week? I can come to UC 230 whenever suits you.
+> Unity Trendsetters is the first student chapter of Unity, a national organization that pairs students one-on-one with executives in entertainment, business and culture. Unity is bringing Jeff Thomas of Nasdaq to campus on November 4 for our students.
+>
+> **[KEEP ONLY IF ALL THREE ARE TRUE, OTHERWISE DELETE]** Our application is ready to submit today, with a 15-member roster, an advisor letter, and a letter from Unity national.
+>
+> My question is simple: is there any administrative path for us to be reviewed this cycle, even in one of the later December SOAC slots, with the same Spring 2027 start as every other club? If the answer is no, I'd value your advice on how to be fully ready for the next cycle.
+>
+> Could I have 15 minutes this week? I can come to UC 230 whenever works for you.
 >
 > Thank you,
 > Kenneth Lionel
-> Unity Trendsetters, President
+> President, Unity Trendsetters
 
-Only send it once items 1–4 above are true. Every claim in it has to be.
+Before sending, check two things:
+- Is the Nov 4 Nasdaq event confirmed? It comes from Unity national's copy.
+- Should Jasmine Drew be CC'd? Her role isn't on record. If she's the Assistant Director of Clubs &
+  Organizations, she's a co-approver and should be on it.
+
+## Draft 2: thank-you to the SGA Secretary (reply to her, not reply-all)
+
+> Hi Mariam,
+>
+> Understood, and thank you for the quick answers and for pointing me to the right place. I appreciate it.
+>
+> Best,
+> Kenneth
+
+She sits on SOAC next cycle too, so close the loop gracefully. Send this one first, or at the same time as Draft 1.
 
 ## In the room (15 minutes)
 
@@ -129,8 +169,8 @@ Only send it once items 1–4 above are true. Every claim in it has to be.
 5. Then stop talking. If he says no for this cycle, ask what would make you first in line in February. That
    gets you an advisor-level relationship, which is worth more than one slot.
 
-Parallel track: SOAC intake runs through SGA's Executive Secretary. Email them the same day. Don't hang
-everything on one person.
+Don't push SGA again. The Secretary has said no twice and referred it up to administration. Thank her
+(Draft 2) and keep her on side for the next cycle.
 
 ## Sources
 
