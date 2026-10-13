@@ -49,6 +49,11 @@ $Curate   = Join-Path $PSScriptRoot "curate.ps1"
 function NoOp([string]$m) { Write-Output ("reflect-mkt: no-op - {0}" -f $m); exit 0 }
 $enc = New-Object System.Text.UTF8Encoding($false)
 
+# BRAND WALL (2026-10-13). Each lab carries a brand in mkt-bridge.json. Alt. Ego labs feed
+# ferrari/midas/pagani; the Auctus lab (os/auctus/reels-lab, aston's) feeds aston only.
+# extract.py routes by brand and section 2 below re-checks it in code, so a config edit
+# alone can never cross the wall.
+
 # --- 1. Extract (read-only, Class C) ------------------------------------------
 $prevEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
 Push-Location $MktDir
@@ -74,14 +79,20 @@ function Get-EvidenceDir([string]$text) { if ($text -match 'Evidence: mkt-key=[^
 $results = @()
 foreach ($t in @($doc.targets)) {
   $name = Split-Path $t -Leaf
-  # HARD GUARD, independent of config: the Alt. Ego labs never feed Auctus's agent.
-  if ($name -like 'aston*') { Write-Output "reflect-mkt: REFUSED target $t - Alt. Ego market labs never feed aston"; continue }
   $path = Join-Path $RepoRoot ($t -replace '/','\')
   $led  = Read-Ledger $path
   [void](Set-LedgerIds $led)
   $res = [pscustomobject]@{ Ledger = $t; Name = $name; Status = ""; Ops = @(); Curate = ""; Desired = @(); Queued = @(); Overruled = @() }
 
   $mine = @($cands | Where-Object { @($_.targets) -contains $t })
+  # HARD BRAND WALL, independent of config and of extract.py's own routing (2026-10-13,
+  # replacing the blanket aston refusal now that an Auctus lab exists): an aston* ledger
+  # takes ONLY Auctus-lab candidates, and every other ledger takes NONE. An Alt. Ego lab
+  # still never feeds aston, and the Auctus lab never feeds ferrari/midas/pagani.
+  $isAston = ($name -like 'aston*')
+  $wrong = @($mine | Where-Object { (([string]$_.brand) -eq 'auctus') -ne $isAston })
+  foreach ($w in $wrong) { Write-Output ("reflect-mkt: REFUSED {0} -> {1} - a {2} lab never feeds this ledger" -f $w.key, $t, $(if ([string]$w.brand) { $w.brand } else { 'unbranded' })) }
+  $mine = @($mine | Where-Object { (([string]$_.brand) -eq 'auctus') -eq $isAston })
   # Keys ground truth already overruled in THIS ledger: never re-offered, never take a slot.
   $gtRetired = @{}
   foreach ($l in $led.Retired) {
@@ -177,7 +188,7 @@ if ($changed.Count -eq 0) { Write-Output "reflect-mkt: every target ledger alrea
 # --- 3. REPORT.md (only if its content changes) ---------------------------------
 function Fmt-Cand($c) {
   $s = $c.sensitivity
-  $eff = if ($c.metric -eq 'share rate') { "{0:N2}% vs {1:N2}% share rate" -f (100*[double]$c.cell), (100*[double]$c.rest) } else { "{0}x vs {1}x own-median reach ({2}x)" -f $c.cell, $c.rest, $c.effect }
+  $eff = if ($c.metric -in @('share rate','save rate')) { "{0:N2}% vs {1:N2}% {2}" -f (100*[double]$c.cell), (100*[double]$c.rest), $c.metric } else { "{0}x vs {1}x own-median reach ({2}x)" -f $c.cell, $c.rest, $c.effect }
   return ("{0}={1} {2}: {3}; n={4}, {5} accounts, P(direction)={6}; drop>100x P={7} n={8}; {9} run {10}" -f `
     $c.field, $c.level, $c.direction, $eff, $c.n, $c.accounts, $c.p_direction, $s.p_direction, $s.n, $c.lab, $c.date)
 }
@@ -225,7 +236,7 @@ foreach ($s in $doc.sources) {
   $st = $s.states
   function V($n) { $v = $st.$n; if ($v) { return $v } return 0 }
   $Rpt.Add(("| {0} | ``{1}`` | {2} | {3} | {4} | {5} | {6} | {7} | {8} | {9} | {10} | {11} |" -f `
-    $s.lab, $s.path, $s.mtime, $s.age_days, $s.cells, (V 'admitted'), (V 'held'), (V 'fragile'), (V 'anecdote'), (V 'below_gate'), (V 'excluded'), $(if ($s.ok) { "ok" } else { "ERROR: " + $s.error })))
+    $s.lab, $s.path, $s.mtime, $s.age_days, $s.cells, (V 'admitted'), (V 'held'), (V 'fragile'), (V 'anecdote'), (V 'below_gate'), (V 'excluded'), $(if ($s.pending) { "pending (not built yet)" } elseif ($s.ok) { "ok" } else { "ERROR: " + $s.error })))
 }
 $Rpt.Add("")
 $Rpt.Add("Excluded by config: " + ((@($cands | Where-Object { $_.state -eq 'excluded' }) | ForEach-Object { "{0} ({1})" -f $_.key, $_.state_reason }) -join '; '))

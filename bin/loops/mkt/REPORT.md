@@ -1,12 +1,14 @@
 # [MKT] market-evidence bridge - report
 
 Written by `bin/loops/reflect-mkt.ps1` (Class C, no model) whenever the evidence fingerprint changes. Config and holds: `bin/loops/mkt/mkt-bridge.json`. Design: `bin/loops/mkt/README.md`.
-Precedence [GT] > [MKT] > judge-taste. Budget: 4 [MKT] lessons per ledger. Fingerprint `54cfb6ec909225c0`.
+Precedence [GT] > [MKT] > judge-taste. Budget: 4 [MKT] lessons per ledger. Fingerprint `99d56395f020cc5c`.
 
-## Held for Kenneth (9)
+## Held for Kenneth (11)
 
 Gated market rules that conflict with a standing preference. They are NOT in any ledger. To rule on one, set that hold's `status` in mkt-bridge.json: `cleared` = the market rule is written on the next nightly pass; `upheld` = your preference wins and it stops being surfaced.
 
+- **arl:A03v** - market says: vertical_oncam = True wins. (vertical_oncam=True wins: 1.04x vs 0.64x own-median reach (1.62x); n=158, 5 accounts, P(direction)=0.999; drop>100x P=0.999 n=158; auctus-reels-lab run 2026-10-13) Conflicts with: Auctus stays faceless: no talking head, Kenneth not on camera [JARVIS memory feedback_content_visual_defaults (Auctus unchanged 2026-10-08); os/auctus/content/2026-10-12-marketing-scripts.md].
+- **arl:A22** - market says: format = podcast_clip wins. (format=podcast_clip wins: 1.07x vs 1.0x own-median reach (1.07x); n=58, 6 accounts, P(direction)=0.905; drop>100x P=0.923 n=58; auctus-reels-lab run 2026-10-13) Conflicts with: Auctus stays faceless: no talking head, Kenneth not on camera [JARVIS memory feedback_content_visual_defaults (Auctus unchanged 2026-10-08)].
 - **sc:first_frame_words=15+_words** - market says: In product-showcase reels, put 15 or more words on the first frame. (first_frame_words=15+ words wins: 11.36x vs 1.84x own-median reach (6.17x); n=9, 6 accounts, P(direction)=0.992; drop>100x P=0.989 n=7; showcase-lab run 2026-10-07) Conflicts with: ultra-concise copy ('less words = more impact'); avoid too much text [JARVIS memory feedback_content_visual_defaults].
 - **sc:format=lifestyle_broll** - market says: Do not use lifestyle B-roll as the format. (format=lifestyle_broll loses: 0.94x vs 2.12x own-median reach (0.44x); n=13, 6 accounts, P(direction)=0.987; drop>100x P=0.999 n=11; showcase-lab run 2026-10-07) Conflicts with: faceless content built on B-roll, text animation and charts [JARVIS memory feedback_content_visual_defaults].
 - **sc:grade=dark** - market says: In product-showcase reels, avoid a dark grade. (grade=dark loses: 1.04x vs 2.82x own-median reach (0.37x); n=12, 6 accounts, P(direction)=0.962; drop>100x P=0.918 n=11; showcase-lab run 2026-10-07) Conflicts with: dark background, premium and cinematic (Kenneth's default aesthetic) [JARVIS memory feedback_content_visual_defaults].
@@ -18,6 +20,14 @@ Gated market rules that conflict with a standing preference. They are NOT in any
 - **srl:S02** - market says: Put the founder on camera to raise the share rate. (founder_on_camera=True wins: 0.33% vs 0.13% share rate; n=58, 9 accounts, P(direction)=0.966; drop>100x P=0.966 n=58; startup-reels-lab run 2026-10-07) Conflicts with: faceless content: no selfies, no talking-head video [JARVIS memory feedback_content_visual_defaults].
 
 ## In the ledgers
+
+### aston-content.md (4/4 [MKT] active)
+
+- les-00030 `arl:S03` End on a comment-keyword CTA ('comment X and I'll send it') to earn saves; the keyword must be unique to the reel.
+- les-00029 `arl:A08` Cut Auctus reels to 16-30 seconds.
+- les-00028 `arl:A21` Do not use a talking-head format.
+- les-00027 `arl:A11` Put an on-screen text overlay on the cover of every reel.
+- queued (admitted, over budget, strongest first): arl:S04, arl:A12, arl:A18, arl:S02, arl:A08b
 
 ### ferrari-content.md (4/4 [MKT] active)
 
@@ -47,6 +57,7 @@ Gated market rules that conflict with a standing preference. They are NOT in any
 
 Never written to a ledger. FRAGILE = does not survive dropping >100x posts. Anecdote = n<5.
 
+- ANECDOTE **arl:A02b** - text_graphic_video=True wins: 0.64x vs 1.0x own-median reach (0.64x); n=2, 2 accounts, P(direction)=0.0; drop>100x P=0.0 n=2; auctus-reels-lab run 2026-10-13. Why not evidence: n=2 < 5.
 - FRAGILE **sc:hook=visual_spectacle** - hook=visual_spectacle wins: 5.8x vs 1.93x own-median reach (3.01x); n=11, 7 accounts, P(direction)=0.903; drop>100x P=0.527 n=6; showcase-lab run 2026-10-07. Why not evidence: without >100x posts P(direction)=0.527, n=6.
 - ANECDOTE **srl:S01** - hook_type=identity wins: 0.67% vs 0.17% share rate; n=3, 3 accounts, P(direction)=0.851; drop>100x P=0.834 n=3; startup-reels-lab run 2026-10-07. Why not evidence: n=3 < 5.
 - ANECDOTE **srl:S03** - hook_type=secret wins: 1.68% vs 0.16% share rate; n=2, 2 accounts, P(direction)=1.0; drop>100x P=1.0 n=2; startup-reels-lab run 2026-10-07. Why not evidence: n=2 < 5.
@@ -58,6 +69,7 @@ Never written to a ledger. FRAGILE = does not survive dropping >100x posts. Anec
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | showcase-lab | `os/altego/showcase-lab/lessons.json` | 2026-10-07 | 6 | 9 | 4 | 4 | 1 | 0 | 0 | 0 | ok |
 | startup-reels-lab | `os/altego/startup-reels-lab/hypotheses.json` | 2026-10-07 | 6 | 30 | 7 | 5 | 0 | 3 | 13 | 2 | ok |
+| auctus-reels-lab | `os/auctus/reels-lab/hypotheses.json` | 2026-10-13 | 0 | 35 | 9 | 2 | 0 | 1 | 23 | 0 | ok |
 
 Excluded by config: srl:H01b (subset of srl:H01 (identity hooks, brand accounts only, 16.45x n=8); one rule, one slot); srl:H01c (subset of srl:H01 (identity hooks, person-led accounts only, 5.22x n=6); one rule, one slot)
 
