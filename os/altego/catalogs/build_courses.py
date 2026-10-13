@@ -49,8 +49,43 @@ def check(url):
     except Exception as e:
         return 'ERR ' + type(e).__name__
 
+# Link audit of the existing 54 (2026-10-13: bugatti fetched every page; check_existing.py /
+# check_titles.py / probe_fixes.py re-checked status AND page title). A row is either fixed to a
+# confirmed page or dropped. Never guessed.
+FIX_URL = {
+    'saylor_bus101': 'https://learn.saylor.org/course/bus101',          # was the Saylor home page
+    'saylor_bus103': 'https://learn.saylor.org/course/bus103',
+    'saylor_psych101': 'https://learn.saylor.org/course/psych101',
+    'saylor_phil102': 'https://learn.saylor.org/course/phil102',
+    'hp_leadership': 'https://www.life-global.org/course/13-effective-leadership',  # old id 500s
+    'mit_1401': 'https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/',
+    'forage_bcg': 'https://www.theforage.com/simulations/bcg/intro-strategy-consulting-ubsq',
+    'cisco_net': 'https://www.netacad.com/courses/networking-basics',
+    'cisco_intro_cyber': 'https://www.netacad.com/courses/introduction-to-cybersecurity',
+    'cisco_python1': 'https://www.netacad.com/courses/python-essentials-1',
+    'mitx_supply': 'https://learn.mit.edu/courses/course-v1:MITxT+CTL.SC0x',
+}
+DROP = {  # id -> why (dead, or the URL now serves a different course)
+    'saylor_comm003': '404', 'hp_communication': 'id 19 now serves Growth Engine',
+    'hp_cashflow': 'id 22 now serves Finding Funding', 'hp_marketing': 'id 26 now serves Unique Value Proposition',
+    'ol_assertive': 'dead', 'ol_resilience': 'dead', 'ol_managing_pressure': 'dead',
+    'ibm_ai': 'redirects to high-school educators page', 'ibm_cyber': 'same', 'ibm_data': 'same',
+    'hub_seo': 'redirects to a different (AEO) certification', 'gs_ads_search': 'Not Found',
+    'gs_analytics': 'Not Found', 'oracle_cloud_explorer': '404', 'mit_oll_minds': '404', 'mit_oll_data': '404',
+    'forage_jpmc_swe': 'simulation gone', 'forage_deloitte_cyber': 'simulation gone', 'forage_gs_excel': 'simulation gone',
+    'alison_diploma_psych': 'redirects to catalog', 'simp_pm': 'catalog page, not a course',
+    'edx_python_for_ds': 'catalog page, not a course',
+}
+dropped_existing = []
+
 rows, ids, urls = [], set(), set()
 for c in json.load(open(EXISTING, encoding='utf-8'))['courses']:
+    if c['id'] in DROP:
+        dropped_existing.append((c['id'], DROP[c['id']])); continue
+    if c['id'] in FIX_URL:
+        c = dict(c, url=FIX_URL[c['id']], last_verified_at='2026-10-13')
+    if c['platform'] == 'saylor':      # every Saylor page says "Free Certificate"
+        c = dict(c, cost='free')
     r = {k: '' for k in COLS}
     for k in COLS:
         if k in c:
@@ -90,7 +125,8 @@ if new and '--no-check' not in sys.argv:
 rows += new
 with open(OUT, 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=COLS); w.writeheader(); w.writerows(rows)
-print('existing', existing_n, '+ new', len(new), '=', len(rows), '->', OUT)
+print('existing kept', existing_n, '(dropped', len(dropped_existing), ', fixed', len(FIX_URL), ') + new', len(new), '=', len(rows), '->', OUT)
+for d in dropped_existing: print('   dropped existing', d)
 if skipped: print('skipped', len(skipped), [s for s in skipped][:10])
 if dead:
     print('DROPPED (dead link)', len(dead))
