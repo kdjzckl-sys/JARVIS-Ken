@@ -1,0 +1,191 @@
+===== Market Data B2:H71
+B2	'Market Data & LTM Build'
+B3	'$ in millions, except per-share data  |  Shares in millions'
+H4	'Notes / Source'
+B5	'Share Price'
+B6	'Current Share Price ($)'
+C6	513
+H6	'Yahoo · chart API · 10/9/26 close (Friday).'
+B7	'Pricing Date'
+C7	datetime.datetime(2026, 10, 9, 0, 0)
+B8	'52-Week High ($)'
+C8	1005.68
+H8	'Yahoo · chart API · 52-week intraday high (6/4/26) and low.'
+B9	'52-Week Low ($)'
+C9	281.58
+B11	'Diluted Shares - Treasury Stock Method'
+B12	'Basic Shares Outstanding (mm)'
+C12	30.588518
+H12	'Q2-26 10-Q · cover page · 30,588,518 shares at 7/31/26.'
+B13	'Security'
+C13	'Number (mm)'
+D13	'Strike / Conv. ($)'
+E13	'In the Money?'
+F13	'Net New Shares (mm)'
+B14	'Options - Tranche 1'
+C14	0
+E14	=IF(C14=0,"n/a",IF($C$6>D14,"Yes","No"))	=> 'n/a'
+F14	=IF(E14="Yes",C14-C14*D14/$C$6,0)	=> 0
+H14	'FY25 10-K · Stock Incentive Plan note: RSAs, RSUs and PSUs only; no options. Zero, not blank.'
+B15	'Options - Tranche 2'
+C15	0
+E15	=IF(C15=0,"n/a",IF($C$6>D15,"Yes","No"))	=> 'n/a'
+F15	=IF(E15="Yes",C15-C15*D15/$C$6,0)	=> 0
+B16	'Options - Tranche 3'
+C16	0
+E16	=IF(C16=0,"n/a",IF($C$6>D16,"Yes","No"))	=> 'n/a'
+F16	=IF(E16="Yes",C16-C16*D16/$C$6,0)	=> 0
+B17	'RSUs / PSUs (unvested)'
+C17	0.454
+F17	=C17	=> 0.454
+H17	'Q2-26 10-Q · EPS note: 31.143mm diluted - 30.689mm basic = 0.454mm (company TSM increment).'
+B18	'Convertible Securities'
+C18	0
+E18	=IF(C18=0,"n/a",IF($C$6>D18,"Yes","No"))	=> 'n/a'
+F18	=IF(E18="Yes",C18-C18*D18/$C$6,0)	=> 0
+H18	'FY25 10-K: no convertible securities. The CEC earn-out is a liability, not dilution.'
+B19	'Total Dilutive Securities (mm)'
+F19	=SUM(F14:F18)	=> 0.454
+B20	'Diluted Shares Outstanding (mm)'
+F20	=C12+F19	=> 31.042518
+B22	'Balance Sheet - Latest 10-Q'
+B23	'Revolver / Short-Term Debt'
+C23	90
+H23	'PRO FORMA: $90mm revolver drawn 7/2/26 · Q2-26 10-Q · subsequent events.'
+B24	'Long-Term Debt (incl. current portion)'
+C24	0
+H24	'Term loan repaid 7/2/26 (row 51). As reported 6/30: $283.9mm carrying ($15.1mm current + $268.7mm LT).'
+B25	'Finance Lease Obligations'
+C25	0.305
+H25	'Q2-26 10-Q · Note 9 · finance leases $0.305mm. Operating leases excluded (cost inside EBITDA).'
+B26	'Total Debt'
+C26	=SUM(C23:C25)	=> 90.305
+B27	'Cash & Cash Equivalents'
+C27	=C50-C51+C23	=> 269.451
+H27	'PRO FORMA: 6/30 cash (row 50) - 7/2 payoff (row 51) + revolver draw (C23). $157.6mm of 6/30 cash sits in consolidated JVs (VIE).'
+B28	'Noncontrolling Interest'
+C28	=C60	=> 1167.7222169752522
+H28	'NCI at value (row 60), not $33mm book (row 54): JV partners take ~6.8% of consolidated earnings.'
+B29	'Equity-Method Investments / Other Non-Operating Assets'
+C29	101.572
+H29	'Q2-26 10-Q · balance sheet · 6/30/26: $101.6mm, mainly the retained 50% of RHB.'
+B30	'Net Debt / (Net Cash)'
+C30	=C26-C27	=> -179.14600000000002
+H30	'Negative = net cash.'
+B31	'Balance Sheet Date'
+C31	datetime.datetime(2026, 6, 30, 0, 0)
+H31	'6/30/26 10-Q, pro forma for the 7/2/26 refinancing (net-debt neutral: row 70).'
+B33	'Capitalization'
+B34	'Equity Value (Market Cap)'
+C34	=C6*F20	=> 15924.811734
+B35	'Enterprise Value'
+C35	=C34+C30+C28-C29	=> 16811.81595097525
+H35	'Equity value + net debt + NCI at value - equity-method investments. Same bridge as Comps and DCF (rows 69-71).'
+B37	'STRL LTM Build'
+B38	'$ in millions, except per share'
+C38	'FY2025A'
+D38	'6M 2025'
+E38	'6M 2026'
+F38	'LTM'
+H38	'Update to 9M on the Q3-26 10-Q (early Nov).'
+B39	'Revenue'
+C39	2490.049
+D39	1045.417
+E39	1993.854
+F39	=C39-D39+E39	=> 3438.486
+H39	'FY25 10-K · Q2-26 and Q2-25 10-Qs. LTM = FY2025 - 6M 2025 + 6M 2026.'
+B40	'Gross Profit'
+C40	572.314
+D40	237.98
+E40	484.253
+F40	=C40-D40+E40	=> 818.587
+B41	'Operating Income (EBIT)'
+C41	405.916
+D41	160.64
+E41	357.075
+F41	=C41-D41+E41	=> 602.351
+B42	'Depreciation & Amortization'
+C42	77.114
+D42	34.613
+E42	48.011
+F42	=C42-D42+E42	=> 90.512
+H42	'Cash-flow D&A ($77.1mm FY25). Company EBITDA uses $85.7mm (adds equity-method basis amortization); not mixed.'
+B43	'EBITDA'
+C43	=C41+C42	=> 483.03
+D43	=D41+D42	=> 195.253
+E43	=E41+E42	=> 405.086
+F43	=F41+F42	=> 692.863
+H43	'GAAP EBITDA = EBIT + D&A, same build for every peer.'
+B44	'Adjusted EBITDA (company-reported)'
+C44	503.821
+D44	205.953
+E44	423.313
+F44	=C44-D44+E44	=> 721.181
+H44	'8-K Ex.99.1 reconciliations · FY25 $503.8mm (2/25/26) · 6M25 and 6M26 (8/3/26).'
+B45	'Net Income Attributable to Sterling'
+C45	290.153
+D45	110.468
+E45	251.795
+F45	=C45-D45+E45	=> 431.48
+H45	"Attributable to Sterling, after the JV partners' share · FY25 10-K, Q2-26 / Q2-25 10-Qs."
+B46	'Diluted EPS - GAAP ($)'
+C46	9.38
+D46	3.59
+E46	8.09
+F46	=C46-D46+E46	=> 13.88
+H46	'GAAP diluted EPS · FY25 10-K, Q2-26 / Q2-25 10-Qs. Peers use adjusted EPS (row 47).'
+B47	'Diluted EPS - Adjusted ($)'
+C47	10.88
+D47	4.32
+E47	9.39
+F47	=C47-D47+E47	=> 15.950000000000001
+H47	'Adjusted · 8/3/26 release (6M). FY25 $10.88 = 6M25 $4.32 + Q3 $3.48 + Q4 $3.08 (Yahoo). Check row 68.'
+B49	'Bridge Detail: Pro Forma Cash and NCI at Value'
+B50	'Cash & Cash Equivalents, 6/30/26 As Reported'
+C50	464.451
+H50	'Q2-26 10-Q · balance sheet · 6/30/26: $464.5mm incl. $157.6mm VIE cash.'
+B51	'Term Loan Payoff, 7/2/26'
+C51	285
+H51	"Q2-26 10-Q · subsequent events: 'a final payment of $285 million', 7/2/26."
+B54	'Noncontrolling Interest, Book (6/30/26)'
+C54	33.234
+H54	"Q2-26 10-Q · balance sheet · 6/30/26: $33.2mm. Memo: understates the partners' claim."
+B55	'NCI Share of Earnings, FY26E ($mm)'
+C55	40
+H55	"Q2-26 deck · p.15 '2026 Modeling Considerations' · 8/3/26: JV NCI expense ~$40mm (FY25 $19.6mm)."
+B56	'NCI Earnings, 6M 2026 Actual ($mm, Memo)'
+C56	20.616
+H56	'Q2-26 10-Q · income statement · 6M26: $20.6mm; x2 = $41mm vs. the ~$40mm guide.'
+B57	'Net Income to Sterling, FY26 Guide Low ($mm)'
+C57	536
+H57	'8-K Ex.99.1 · FY26 guidance · 8/3/26: net income $536-555mm.'
+B58	'Net Income to Sterling, FY26 Guide High ($mm)'
+C58	555
+B59	'NCI Share of Consolidated Earnings (s, %)'
+C59	=C55/(C55+AVERAGE(C57:C58))	=> 0.06831767719897523
+H59	'ESTIMATE (method): NCI = s x consolidated equity value in every STRL bridge; market value here, intrinsic in the DCF and comps.'
+B60	'NCI at Value, Market ($mm)'
+C60	=C59/(1-C59)*C34	=> 1167.7222169752522
+H60	"s / (1 - s) x equity value: partners' earnings at Sterling's market multiple. v1 used $33mm book."
+B62	'Checks (Each Should Read 0)'
+B63	'Check: FY2025 Revenue, LTM Build vs. DCF Segments'
+C63	=C39-DCF!H23	=> 0
+H63	'Two independent typings of the same 10-K figure.'
+B64	'Check: FY2025 Gross Profit vs. DCF'
+C64	=C40-DCF!H27	=> 0
+B65	'Check: FY2025 EBIT vs. DCF'
+C65	=C41-DCF!H32	=> 0
+B66	'Check: FY2025 D&A vs. DCF'
+C66	=C42-DCF!H34	=> 0
+B67	'Check: LTM Revenue vs. Peer Build STRL Row'
+C67	=F39-'Peer Build'!G15	=> 0
+B68	'Check: LTM Adjusted EPS, 8-K Halves vs. Yahoo Quarters'
+C68	=F47-'Peer Build'!Q37	=> 0
+H68	'8-K six-month adjusted EPS vs. the sum of four reported quarters (Yahoo).'
+B69	'Check: EV, Market Data vs. Comps STRL Row'
+C69	=C35-Comps!J23	=> 0
+H69	'One bridge: equity + debt - cash + NCI at value - equity-method investments.'
+B70	'Check: Pro Forma Net Debt = 6/30 Reported Net Debt'
+C70	=(C26-C27)-(C51+C25-C50)	=> 0
+B71	'Check: EV, Market Data vs. Peer Build STRL (6/30 As Reported)'
+C71	=C35-'Peer Build'!K26	=> 0

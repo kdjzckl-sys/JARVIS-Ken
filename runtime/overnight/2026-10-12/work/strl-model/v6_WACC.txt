@@ -1,0 +1,118 @@
+===== WACC B2:K47
+B2	'WACC - Cost of Capital'
+B3	"Peer betas unlevered, relevered at STRL's capital structure; CAPM"
+K4	'Notes / Source'
+B5	'Peer Betas - Unlever / Relever'
+B6	'Company'
+C6	'Ticker'
+D6	'Levered Beta'
+E6	'Equity Value ($mm)'
+F6	'Total Debt ($mm)'
+G6	'Debt / Equity (x)'
+H6	'Marginal Tax Rate (%)'
+I6	'Unlevered Beta'
+B7	=Comps!B8	=> 'EMCOR Group'
+C7	=Comps!C8	=> 'EME'
+D7	='Peer Build'!L18	=> 1.119
+E7	=Comps!F8	=> 35172.2821683
+F7	=Comps!G8	=> 6.1
+G7	=F7/E7	=> 0.00017343202157913413
+H7	0.25
+I7	=D7/(1+(1-H7)*G7)	=> 1.118854466106068
+K7	'Yahoo · 5Y monthly beta vs. S&P 500 · 10/9/26 (Peer Build col L). Tax 25% (21% federal + ~4% state): ESTIMATE.'
+B8	=Comps!B9	=> 'Comfort Systems USA'
+C8	=Comps!C9	=> 'FIX'
+D8	='Peer Build'!L19	=> 1.659
+E8	=Comps!F9	=> 60484.93526
+F8	=Comps!G9	=> 54.064
+G8	=F8/E8	=> 0.0008938424050154137
+H8	0.25
+I8	=D8/(1+(1-H8)*G8)	=> 1.6578885816621896
+B9	=Comps!B10	=> 'IES Holdings'
+C9	=Comps!C10	=> 'IESC'
+D9	='Peer Build'!L20	=> 1.767
+E9	=Comps!F10	=> 12018.44357328
+F9	=Comps!G10	=> 0
+G9	=F9/E9	=> 0
+H9	0.25
+I9	=D9/(1+(1-H9)*G9)	=> 1.767
+B10	=Comps!B11	=> 'MYR Group'
+C10	=Comps!C11	=> 'MYRG'
+D10	='Peer Build'!L22	=> 1.317
+E10	=Comps!F11	=> 4902.25153
+F10	=Comps!G11	=> 10.939
+G10	=F10/E10	=> 0.002231423649532728
+H10	0.25
+I10	=D10/(1+(1-H10)*G10)	=> 1.3147995938189672
+B11	=Comps!B12	=> 'MasTec'
+C11	=Comps!C12	=> 'MTZ'
+D11	='Peer Build'!L23	=> 1.843
+E11	=Comps!F12	=> 16771.7055
+F11	=Comps!G12	=> 2740.235
+G11	=F11/E11	=> 0.16338439760941426
+H11	0.25
+I11	=D11/(1+(1-H11)*G11)	=> 1.6418148075158543
+B15	'Mean'
+G15	=AVERAGE(G7:G13)	=> 0.03333661913710831
+I15	=AVERAGE(I7:I13)	=> 1.5000714898206158
+B16	'Median (Memo)'
+G16	=MEDIAN(G7:G13)	=> 0.0008938424050154137
+I16	=MEDIAN(I7:I13)	=> 1.6418148075158543
+B18	'STRL Target Debt / Equity (x)'
+D18	=D37/D36	=> 0.005670710681445347
+K18	'Current market D/E on pro forma debt (~0.6%). A 0-10% target D/E moves WACC <0.3pt; beta drives the result.'
+B19	'STRL Marginal Tax Rate (%)'
+D19	0.245
+K19	'Q2-26 deck · p.15 · 8/3/26: FY26 ETR ~24.5%; FY25 actual 24.2%.'
+B20	'Relevered Beta'
+D20	=I15*(1+(1-D19)*D18)	=> 1.5064938757429103
+B21	'STRL Observed Beta (Memo)'
+D21	='Peer Build'!L26	=> 1.857
+K21	'Yahoo · 5Y monthly · 10/9/26. Inflated by the 2025-26 AI-trade run-up and crash. WACC at this beta: row 45.'
+B23	'Cost of Equity - CAPM'
+B24	'Risk-Free Rate, 10Y UST (%)'
+D24	0.0524
+K24	'U.S. Treasury · daily par yield curve, 10Y CMT · 10/9/26: 5.24%. FRED DGS10 (same series) posted through 10/8 (5.22%).'
+B25	'Equity Risk Premium (%)'
+D25	0.037
+K25	'Damodaran · ERPbymonth.xlsx, implied ERP (T12m) · 10/1/26: 3.70%. Same file: 4.20% sustainable payout, 5.67% smoothed.'
+B26	'Beta Applied'
+D26	=D20	=> 1.5064938757429103
+K26	"Relevered peer mean of the five comps (team review 10/11/26: mean, not median). The median (1.64 unlevered) would add ~0.5pt to WACC. Less noisy than STRL's own beta through a 50% drawdown."
+B27	'Size / Company-Specific Premium (%)'
+D27	0
+K27	'ESTIMATE: zero; no size premium is defensible for a $16B company.'
+B28	'Cost of Equity (%)'
+D28	=D24+D26*D25+D27	=> 0.10814027340248768
+B30	'Cost of Debt'
+B31	'Pre-Tax Cost of Debt (%)'
+D31	0.0499
+K31	'Q2-26 10-Q · Note 9 · 6/30/26: SOFR 3.74% + 1.25% margin. The new $1.5B revolver is also SOFR-based.'
+B32	'Tax Rate (%)'
+D32	=D19	=> 0.245
+B33	'After-Tax Cost of Debt (%)'
+D33	=D31*(1-D32)	=> 0.0376745
+B35	'Capital Structure - Market Values'
+B36	'Equity Value ($mm)'
+D36	='Market Data'!C34	=> 15924.811734
+K36	'Current market weights, consistent with the D/E used to relever.'
+B37	'Total Debt ($mm)'
+D37	='Market Data'!C26	=> 90.305
+B38	'Total Capitalization ($mm)'
+D38	=D36+D37	=> 16015.116734000001
+B39	'Equity / Total Capitalization (%)'
+D39	=D36/D38	=> 0.994361264953612
+B40	'Debt / Total Capitalization (%)'
+D40	=D37/D38	=> 0.005638735046387955
+B42	'Weighted Average Cost of Capital'
+B43	'WACC (%)'
+D43	=D39*D28+D40*D33	=> 0.10774293557643223
+K43	'Team note (review, 10/11/26), for the verbal defense: basically no debt, so all the value comes from equity; the current risk-free rate is high enough that it is hard to justify stocks in general. NOT company specific.'
+B44	'Memo and Checks'
+B45	'WACC at Observed Beta (Memo, %)'
+D45	=D39*(D24+D21*D25+D27)+D40*D33	=> 0.12063853496077213
+K45	'Same weights and rates; beta 1.857 instead of the relevered peer mean.'
+B46	'Check: Capital Weights Sum to 100%'
+D46	=D39+D40-1	=> 0
+B47	'Check: Relevered Beta = Unlevered Mean x (1 + (1 - t) x D/E)'
+D47	=D20-AVERAGE(I7:I11)*(1+(1-D19)*D37/D36)	=> 0

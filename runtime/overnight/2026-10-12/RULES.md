@@ -43,7 +43,8 @@ looser in your brief; your brief outranks these on WHAT to build.
 - C: has about 4 GB free; RAM is the binding limit (about 4.8 GB commit headroom, shared by 5 workers
   and Kenneth's apps). Before any `npm install`, `next build`, video work, big download, or PDF
   render: check free disk (`Get-PSDrive C`). Under 1.5 GB free, skip it and record that.
-- Build lock: before `npm install`, `next build`, `npx vercel`, or a headless-Chrome PDF render, create
+- Build lock: before `npm install`, `next build`, a `next dev`/`next start` server, a playwright browser session,
+  `npx vercel`, or a headless-Chrome PDF render (anything that eats RAM in bulk), create
   `C:\Users\lionelke\Downloads\JARVIS\runtime\overnight\2026-10-12\locks\build.lock` atomically
   (PowerShell `New-Item -ItemType File` fails if it exists), and write your slug and the time in it. If it
   exists and is under 30 minutes old, wait 2 minutes and retry, up to 40 minutes. Delete it when you

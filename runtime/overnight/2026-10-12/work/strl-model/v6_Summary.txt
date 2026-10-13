@@ -1,0 +1,191 @@
+===== Summary B2:I61
+B2	'Valuation Summary - Football Field'
+B3	'$ per share  |  Football field vs. the current price'
+B4	'VERIFY: (1) NCI share of earnings 6.8% (JV NCI ~$40mm FY26 guide; H1-26 actual $20.6mm); (2) 2027-30 GM driven by the E-Infra mix (25.8% to 26.2%, above the 25.0-25.5% FY26 guide; DCF rows 142-147) and NWC at -8.5% of revenue (team review 10/11/26), the two largest DCF operating drivers; (3) forward EBITDA proxy (consensus revenue x LTM margin); (4) the five-peer mean leans on FIX (21.3x 2027E EV/EBITDA vs. 11.0-13.4x for the other four). (5) The target is P/E-led on a 12-month roll (team call); the DCF does not support it on its own. (6) No consensus in the valuation (team call 10/12/26): the target and the comps rows in the field run on our estimates (Comps rows 60-62). Revenue sits above guidance and consensus (2026E $4,280mm vs. the $4.00-4.15B guide; 2027E $5,252mm vs. $4,935mm); G&A steps to 6.0% from 2027E (comment I30) and GM rises with the E-Infra mix (stretch); net interest income is an ESTIMATE (Comps rows 68-70).'
+B5	'Methodology'
+C5	'Range Basis'
+D5	'Low ($)'
+E5	'High ($)'
+F5	'Midpoint ($)'
+G5	'Midpoint vs. Current (%)'
+I5	'Notes / Source'
+B6	'52-Week Trading Range'
+C6	'52-Week Low / High'
+D6	='Market Data'!C9	=> 281.58
+E6	='Market Data'!C8	=> 1005.68
+F6	=AVERAGE(D6:E6)	=> 643.63
+G6	=F6/$D$15-1	=> 0.25463937621832367
+I6	'Yahoo · chart API · 52-week intraday range to 10/9/26.'
+B7	'Trading Comps - P/E LTM'
+C7	'25th-75th Pct; point = mean'
+D7	=Comps!G49	=> 421.62985339848956
+E7	=Comps!I49	=> 471.58429791271357
+F7	=Comps!H49	=> 481.2868076622135
+G7	=F7/$D$15-1	=> -0.06181908837775141
+I7	'Comps rows 49-54: peer 25th / 75th percentile x STRL metric; point = implied value at the peer mean (team review 10/11/26).'
+B8	'Trading Comps - P/E 2026E (Our Est.)'
+C8	'25th-75th Pct; point = mean'
+D8	=Comps!G60	=> 497.6807189436141
+E8	=Comps!I60	=> 529.7453578362436
+F8	=Comps!H60	=> 547.5153147496227
+G8	=F8/$D$15-1	=> 0.06728131530140868
+I8	'Rows 8-10 (team call 10/12/26): peer 25th / 75th pct and mean multiples x OUR estimates (Comps rows 60-62), not consensus. Our adj. EPS = DCF GAAP EPS + FY26 GAAP-to-adjusted gap + net interest income. Street equivalents: Comps rows 50-51 and 53.'
+B9	'Trading Comps - P/E 2027E (Our Est.)'
+C9	'25th-75th Pct; point = mean'
+D9	=Comps!G61	=> 552.39734232405
+E9	=Comps!I61	=> 569.2851306420731
+F9	=Comps!H61	=> 571.4517356686979
+G9	=F9/$D$15-1	=> 0.11394100520214012
+B10	'Trading Comps - EV/EBITDA 2026E (Our Est.)'
+C10	'25th-75th Pct; point = mean'
+D10	=Comps!G62	=> 410.1297545279599
+E10	=Comps!I62	=> 491.16226033198956
+F10	=Comps!H62	=> 475.8129064321507
+G10	=F10/$D$15-1	=> -0.07248946114590504
+I10	'NCI at value deducted (Market Data row 59).'
+B11	'DCF - Perpetuity Growth'
+C11	'Inner 3x3 Sensitivity Grid'
+D11	=MIN(DCF!F87:H89)	=> 324.94703409107217
+E11	=MAX(DCF!F87:H89)	=> 407.6592759954855
+F11	=AVERAGE(D11:E11)	=> 366.3031550432788
+G11	=F11/$D$15-1	=> -0.2859587620988717
+I11	'WACC +/-0.5pt, g +/-0.5pt (DCF rows 87-89).'
+B12	'DCF - Exit Multiple'
+C12	'Inner 3x3 Sensitivity Grid'
+D12	=MIN(DCF!F96:H98)	=> 495.36422814677076
+E12	=MAX(DCF!F96:H98)	=> 573.2493109180041
+F12	=AVERAGE(D12:E12)	=> 534.3067695323874
+G12	=F12/$D$15-1	=> 0.04153366380582346
+I12	'WACC +/-0.5pt, exit multiple +/-1.0x (DCF rows 96-98).'
+B13	'Street Price Targets'
+C13	'Analyst Low / High'
+D13	700
+E13	1000
+F13	=AVERAGE(D13:E13)	=> 850
+G13	=F13/$D$15-1	=> 0.6569200779727096
+I13	'Yahoo · financialData · 10/9/26: 7 analysts, low $700, high $1,000, mean $837.'
+B15	'Current Share Price ($)'
+D15	='Market Data'!C6	=> 513
+B17	'Price Target and Call'
+B18	'12-Month Price Target ($)'
+D18	=ROUND(F9*(1+WACC!D28)/$D$40,0)*$D$40	=> 635
+I18	'Team calls (10/11 and 10/12/26): P/E 2027E at the peer mean x our 2027E adjusted EPS (F9, Comps row 61), rolled forward one year at the cost of equity (WACC D28; no dividend). No consensus input. EV/EBITDA and both DCFs are cross-checks.'
+B19	'Implied Upside / (Downside)'
+D19	=D18/D15-1	=> 0.2378167641325537
+B20	'Recommendation'
+D20	=IF(D19<-0.1,"Underweight / Sell",IF(D19>0.1,"Overweight / Buy","Neutral / Hold"))	=> 'Overweight / Buy'
+B21	'Weighting Basis'
+C21	="12-month target, P/E-led on our own estimates (team calls 10/11 and 10/12/26; no consensus in the valuation): peer-mean P/E 2027E x our 2027E adjusted EPS of $"&TEXT(Comps!C61,"0.00")&" (Comps row 61; consensus $"&TEXT(Comps!M23,"0.00")&"), rolled forward one year at the cost of equity. "&"EV/EBITDA 2026E (our estimates) and both DCFs stay in the football field as cross-checks, not in the target; the DCF-PGM sits well below the price (reverse DCF, rows 45-53). "&"On the peer median P/E the same method gives $"&TEXT(ROUND(Comps!P19*Comps!C61*(1+WACC!D28)/$D$40,0)*$D$40,"0")&". 52-week range and Street targets: context only."	=> '12-month target, P/E-led on our own estimates (team calls 10/11 and 10/12/26; no consensus in the valuation): peer-mean P/E 2027E x our 2027E adjusted EPS of $25.85 (Comps row 61; consensus $25.62), rolled forward one year at the cost of equity. EV/EBITDA 2026E (our estimates) and both DCFs stay in the football field as cross-checks, not in the target; the DCF-PGM sits well below the price (reverse DCF, rows 45-53). On the peer median P/E the same method gives $615. 52-week range and Street targets: context only.'
+B23	'Thesis'
+B24	'1.'
+C24	="Backlog carries the forecast: $"&TEXT(Comps!L44,"#,##0")&"mm of RPO at 6/30 ("&TEXT(Comps!M44,"0.0x")&" LTM revenue) and "&TEXT(Comps!K44,"0%")&" LTM ROIC. The model takes 2027E revenue of $"&TEXT(DCF!J23,"#,##0")&"mm (consensus $"&TEXT(Comps!F44,"#,##0")&"mm) and takes GM from "&TEXT(DCF!J28,"0.0%")&" (2027E) to "&TEXT(DCF!M28,"0.0%")&" (2030E) on the E-Infra mix: P/E 2027E at the peer mean gives $"&TEXT(F9,"0")&", the DCF $"&TEXT(DCF!D76,"0")&" (PGM) to $"&TEXT(DCF!E76,"0")&" (exit)."	=> 'Backlog carries the forecast: $4,234mm of RPO at 6/30 (1.2x LTM revenue) and 38% LTM ROIC. The model takes 2027E revenue of $5,252mm (consensus $4,935mm) and takes GM from 25.8% (2027E) to 26.2% (2030E) on the E-Infra mix: P/E 2027E at the peer mean gives $571, the DCF $361 (PGM) to $534 (exit).'
+I24	'Live text; updates with the model.'
+B25	'2.'
+C25	'Mix, not deterioration: E-Infra operating margin fell from 27.0% (Q2-25) to 23.3% (Q2-26) because lower-margin CEC is now ~28% of the segment; the core runs ~28% (team estimate) and management guides CEC margin +300-500bps over 12-18 months. The risk on the other side: favorable prior-period estimate revisions were ~7% of revenue in 2025 and H1-26, and backlog GM was 17.8% at YE25.'
+I25	'E-Infra margins and CEC share: Q2-26 release and call; core margin is a team estimate (pitch deck p.7). Revisions: 10-Q · Contract Estimates · H1-26 $138.9mm (7.0%); 10-K · Note 4 · FY25 $168.4mm (6.8%). Backlog GM 17.8%: 10-K · MD&A · 12/31/25.'
+B26	'3.'
+C26	="Customer float is structural to mission-critical work: NWC was "&TEXT(DCF!H49,"0.0%")&" of revenue in 2025 ($803mm of contract liabilities at 6/30). The model holds "&TEXT(DCF!J49,"0.0%")&" (giving back "&TEXT((DCF!J49-DCF!H49)*100,"0.0")&"pts of float) and UFCF margin still runs "&TEXT(MIN(DCF!J51:M51),"0.0%")&" to "&TEXT(MAX(DCF!J51:M51),"0.0%")&" in 2027-30E vs. "&TEXT(DCF!I51,"0.0%")&" in 2026E."	=> 'Customer float is structural to mission-critical work: NWC was -13.8% of revenue in 2025 ($803mm of contract liabilities at 6/30). The model holds -8.5% (giving back 5.3pts of float) and UFCF margin still runs 14.8% to 15.3% in 2027-30E vs. 13.9% in 2026E.'
+I26	'Contract liabilities $802.6mm: Q2-26 10-Q · balance sheet · 6/30/26.'
+B28	'Kill Conditions'
+B29	'1.'
+C29	="Mix thesis breaks: Q3 or Q4-26 E-Infra margin below ~23% with no CEC margin improvement, or prior-period revisions fall away and GM drops toward the 17.8% YE25 backlog margin. Each 1pt of 2027-30 GM is $"&TEXT(D39,"0")&"/share (PGM)."	=> 'Mix thesis breaks: Q3 or Q4-26 E-Infra margin below ~23% with no CEC margin improvement, or prior-period revisions fall away and GM drops toward the 17.8% YE25 backlog margin. Each 1pt of 2027-30 GM is $18/share (PGM).'
+B30	'2.'
+C30	="Backlog stops refilling: signed awards below ~$1.2B a quarter (the low end of recent quarters) for two quarters, or book-to-burn under 1.0x. Then the $"&TEXT(DCF!J23,"#,##0")&"mm of 2027E revenue has no backlog behind it."	=> 'Backlog stops refilling: signed awards below ~$1.2B a quarter (the low end of recent quarters) for two quarters, or book-to-burn under 1.0x. Then the $5,252mm of 2027E revenue has no backlog behind it.'
+B32	'Next Catalyst'
+B33	'Event'
+C33	'Q3-26 earnings. Watch prior-period revisions (% of revenue), GM vs. the 25.0-25.5% guide, book-to-burn and the contract-liability trend.'
+B34	'Date'
+D34	datetime.datetime(2026, 11, 2, 0, 0)
+I34	'ESTIMATE: Q3-25 reported 11/3/25; Q3-26 date unannounced as of 10/11/26 (strlco.com).'
+B36	'Valuation Diagnostics'
+B37	'Terminal Value as % of EV: PGM / Exit (%)'
+D37	=DCF!D69	=> 0.7268956375629665
+E37	=DCF!E69	=> 0.8166672139045001
+I37	'Both above 75%: the DCF value is mostly terminal.'
+B38	'Per-Share Move per 1pt of WACC: PGM / Exit ($)'
+D38	=DCF!D110	=> 45.23230259055896
+E38	=DCF!D111	=> 18.109113762732363
+I38	'Grid column G: average of the -1pt and +1pt moves.'
+B39	'Per-Share Move per 1pt of 2027-30E GM, PGM ($)'
+D39	=DCF!D112	=> 17.719233474774235
+I39	'Flat move in every year 2027-30, terminal included.'
+B40	'Price-Target Rounding Increment ($)'
+D40	5
+I40	'Rounds the target to the nearest $5.'
+B41	'DCF-PGM Value / Our 2027E Adj. EPS (x)'
+D41	=DCF!D76/Comps!C61	=> 13.964630852174881
+E41	=Comps!P18	=> 22.10601864539611
+I41	'D: DCF value / our 2027E adjusted EPS (Comps C61). E: peer mean 2027E P/E. Adjusted basis.'
+B42	'Model 2026E GAAP EPS vs. FY26 NI Guide / Diluted Shares ($)'
+D42	=DCF!I116	=> 18.134347136947245
+E42	=AVERAGE('Market Data'!C57:C58)/'Market Data'!F20	=> 17.5726724230296
+I42	'GAAP vs. GAAP: the base year now sits ~3% above the guide midpoint (2026E revenue above guidance, DCF row 18; team view 10/12/26); the DCF / P/E gap is the 2027-30 path and the terminal.'
+B43	'Key Driver'
+C43	="Biggest driver: WACC, $"&TEXT(D38,"0")&"/share per 1pt (PGM). Then 2027-30 GM at $"&TEXT(D39,"0")&"/share per 1pt. The relevered-vs-observed beta choice alone is "&TEXT(WACC!D45-WACC!D43,"0.0%")&" of WACC."	=> 'Biggest driver: WACC, $45/share per 1pt (PGM). Then 2027-30 GM at $18/share per 1pt. The relevered-vs-observed beta choice alone is 1.3% of WACC.'
+B45	'Reverse DCF: What $513 Implies (One Input at a Time, Rest at Base)'
+B46	'Input'
+C46	'Method'
+D46	'Base'
+E46	'Breakeven for $513'
+F46	'Move Needed'
+G46	'Label'
+B47	'Terminal Growth (%)'
+C47	'DCF-PGM'
+D47	=DCF!D8	=> 0.03
+E47	=DCF!D124	=> 0.05694192982761632
+F47	=E47-D47	=> 0.02694192982761632
+G47	=IF(E47<=$D$56,"defensible",IF(E47<=WACC!D24,"stretch","indefensible"))	=> 'indefensible'
+I47	'Defensible <= long-run nominal GDP (D56); stretch <= 10Y yield; above the risk-free rate = indefensible.'
+B48	'WACC (%)'
+C48	'DCF-PGM'
+D48	=DCF!D7	=> 0.10774293557643223
+E48	=DCF!D128	=> 0.0840379767
+F48	=E48-D48	=> -0.02370495887643223
+G48	=IF(E49>=QUARTILE(WACC!I7:I11,1)*(1+(1-WACC!D19)*WACC!D18),"defensible",IF(E49>=MIN(WACC!I7:I11)*(1+(1-WACC!D19)*WACC!D18),"stretch","indefensible"))	=> 'indefensible'
+I48	'Judged by the beta it requires (row 49).'
+B49	'Beta (Relevered, x)'
+C49	'DCF-PGM'
+D49	=WACC!D26	=> 1.5064938757429103
+E49	=DCF!D130	=> 0.8621862314203148
+F49	=E49-D49	=> -0.6443076443225955
+G49	=G48	=> 'indefensible'
+I49	'Defensible >= peer 25th pct unlevered beta, relevered; stretch >= peer minimum (EME); below every peer = indefensible. Observed STRL beta 1.86.'
+B50	'Exit Multiple (x 2030E EBITDA)'
+C50	'DCF-exit'
+D50	=DCF!D9	=> 14.352753175827143
+E50	=DCF!D126	=> 13.662333503219369
+F50	=E50-D50	=> -0.6904196726077743
+G50	=IF(E50<=Comps!X17,"defensible",IF(E50<=Comps!V17,"stretch","indefensible"))	=> 'stretch'
+I50	'Defensible <= peer 75th pct 2027E (Comps X17); stretch <= peer 75th pct LTM (V17), a cycle-peak multiple.'
+B51	'Flat GM, 2027-30E (%)'
+C51	'DCF-PGM'
+D51	=DCF!M28	=> 0.2619013210868365
+E51	=DCF!D133	=> 0.34730060420924036
+F51	=E51-D51	=> 0.08539928312240386
+G51	=IF(E51<=DCF!I28,"defensible",IF(E51<=Comps!H37,"stretch","indefensible"))	=> 'indefensible'
+I51	'Base = 2030E GM from the mix build (DCF rows 142-147; 25.8% in 2027E to 26.2% in 2030E), applied flat for the breakeven. Defensible <= FY26 guide (25.25%); stretch <= best peer LTM GM (Comps H37).'
+B52	'2027E Revenue, 2027-30 Scaled ($mm)'
+C52	'DCF-PGM'
+D52	=DCF!J23	=> 5252.2292598
+E52	=DCF!D138	=> 7466.383886439982
+F52	=E52-D52	=> 2214.154626639982
+G52	=IF(E52<=$D$57,"defensible",IF(DCF!D139<=Comps!G37,"stretch","indefensible"))	=> 'indefensible'
+I52	"Defensible <= highest analyst 2027E (D57); stretch if implied 2027 growth <= the fastest peer's 2026-27E growth (Comps G37)."
+B53	'P/E 2027E on Our Adj. EPS (x)'
+C53	'Comps'
+D53	=Comps!P18	=> 22.10601864539611
+E53	=Comps!D23/Comps!C61	=> 19.844873778916742
+F53	=E53-D53	=> -2.2611448664793663
+G53	=IF(AND(E53>=Comps!P20,E53<=Comps!P17),"defensible",IF(AND(E53>=Comps!P21,E53<=Comps!P16),"stretch","indefensible"))	=> 'stretch'
+I53	'$513 / our 2027E adjusted EPS vs. peer 25th-75th pct (Comps P20:P17).'
+B55	'Label Thresholds'
+B56	'Long-Run Nominal GDP Growth (%)'
+D56	0.04
+I56	'ESTIMATE ~4% (judgment, no filing source). CBO 2/2026 baseline ~1.8% real + ~2.3% inflation per secondary summaries (unverified; cbo.gov 403).'
+B57	'Highest Analyst 2027E Revenue ($mm)'
+D57	5390
+I57	'Yahoo · earningsTrend +1y · 10/9/26: high $5.390B (7 analysts; low $4.589B, mean $4.935B).'
+B59	'Where the Methods Disagree'
+C60	="P/E 2027E (point $"&TEXT(F9,"0")&") capitalizes $"&TEXT(Comps!C61,"0.00")&" of our 2027E adjusted EPS at the peer mean ("&TEXT(Comps!P18,"0.0x")&"). The DCF pays "&TEXT(D41,"0.0x")&" for the same EPS with 2030E GM at "&TEXT(DCF!M28,"0.0%")&" and NWC at "&TEXT(DCF!M49,"0.0%")&": the gap is the "&TEXT(DCF!D7,"0.0%")&" WACC and the terminal (PGM implies "&TEXT(DCF!D79,"0.0x")&" 2030E EBITDA vs. a "&TEXT(DCF!D9,"0.0x")&" peer forward mean)."	=> 'P/E 2027E (point $571) capitalizes $25.85 of our 2027E adjusted EPS at the peer mean (22.1x). The DCF pays 14.0x for the same EPS with 2030E GM at 26.2% and NWC at -8.5%: the gap is the 10.8% WACC and the terminal (PGM implies 8.6x 2030E EBITDA vs. a 14.4x peer forward mean).'
+I60	'Live text. Unanimous methods would be a reason to suspect the inputs.'
+C61	="Both stay in the field. P/E reaches $513 on our EPS ("&G53&"); the DCF needs terminal growth of "&TEXT(E47,"0.0%")&" ("&G47&"), a "&TEXT(E48,"0.0%")&" WACC ("&G48&"), "&TEXT(E50,"0.0x")&" exit ("&G50&") or a flat "&TEXT(E51,"0.0%")&" GM ("&G51&")."	=> 'Both stay in the field. P/E reaches $513 on our EPS (stretch); the DCF needs terminal growth of 5.7% (indefensible), a 8.4% WACC (indefensible), 13.7x exit (stretch) or a flat 34.7% GM (indefensible).'
