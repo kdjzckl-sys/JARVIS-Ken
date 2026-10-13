@@ -3,9 +3,12 @@
 Capture → transcribe → transcript → (trigger | auto-assist | on-demand ask) → HUD.
 
 States:
-    idle    — listening only for the arm phrase, nothing recorded, no tokens spent
+    idle    — listening only for the arm phrase, nothing recorded, no tokens spent.
+              If a session is still OPEN (it was disarmed, not ended) it is
+              "paused": arming resumes it with its transcript, ending closes it out.
     armed   — transcribing, HUD up, answers on demand
-    ended   — recap written, transcript saved
+    ended   — the recap is being written from a snapshot; a new session may
+              already be armed while it finishes
 
 Cost posture: idle costs nothing but CPU. Armed costs nothing until an answer is
 requested. Auto-assist is the only path that spends tokens without a keypress,
@@ -15,6 +18,7 @@ before it spends anything.
 from __future__ import annotations
 
 import json
+import re
 import threading
 import time
 from dataclasses import dataclass
@@ -41,6 +45,34 @@ class SessionMeta:
     started_at: float = 0.0
 
 
+def _norm(text: str) -> str:
+    """Lowercase, punctuation to spaces, whitespace collapsed. Whisper renders
+    the same spoken words as "Friday, end meeting.", "Friday. End meeting!" or
+    "friday end-meeting"; phrase matching has to see them as one thing."""
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).split())
+
+
+# Whisper base.en hears "end" as "and" — measured: "Friday, end meeting." came
+# back "Friday, and meeting." So the "and" form is accepted, but ONLY as the
+# whole utterance: matched anywhere it would close a meeting on "...free Friday
+# and meeting Tuesday works".
+_END_ANYWHERE = ("friday end meeting", "friday end the meeting")
+_END_WHOLE = {"friday and meeting", "friday and the meeting",
+              "ok friday and meeting", "okay friday and meeting", "hey friday and meeting"}
+
+
+def is_end_phrase(text: str) -> bool:
+    t = _norm(text)
+    return any(p in t for p in _END_ANYWHERE) or t in _END_WHOLE
+
+
+def is_arm_phrase(text: str, phrases: list[str], bare_meeting_word: bool = False) -> bool:
+    t = _norm(text)
+    if any(_norm(p) and _norm(p) in t for p in phrases):
+        return True
+    return bare_meeting_word and "meeting" in t.split()
+
+
 class Session:
     def __init__(self, cfg: Config, hud: Hud):
         self.cfg = cfg
@@ -50,18 +82,30 @@ class Session:
         self.transcript = Transcript()
         self.capture = Capture(cfg.audio)
         self.stt = Transcriber(cfg.whisper)
-        self.brain = Brain(cfg.brain)          # deep lane: connectors, ~30s
-        self.fast = FastBrain()                # fast lane: no tools, sub-second
+        self.brain = Brain(cfg.brain)          # deep lane: connectors, ~10-30s
+        # The recap gets its own CLI handle. A Brain kills its previous process
+        # when asked again ("newest question wins"); sharing one meant a question
+        # asked while the recap was being written silently killed the recap.
+        self.recap_brain = Brain(cfg.brain)
+        self.fast = FastBrain()                # fast lane: no tools, ~1s
         self.auto = cfg.assist.auto
         self.calendar: MeetingNow | None = None
         # Last answer, mirrored for /status so the cockpit (or a phone on
         # Tailscale) can read what the HUD is showing without a screen share.
         self.last_answer: dict | None = None
 
+        self._open = False                     # a session exists and has not been ended
+        self._lock = threading.RLock()         # every state transition
         self._stop = threading.Event()
         self._last_auto = 0.0
-        self._busy = threading.Lock()
+        self._busy = threading.Lock()          # one answer computed at a time
+        self._ask_gen = 0                      # bumps on every ask; older asks go quiet
+        self._cal_seen: set[str] = set()       # calendar events already handled
         self._threads: list[threading.Thread] = []
+
+    @property
+    def paused(self) -> bool:
+        return self.state == IDLE and self._open
 
     # ── lifecycle ────────────────────────────────────────────────────────────
 
@@ -95,30 +139,62 @@ class Session:
     def shutdown(self) -> None:
         self._stop.set()
         self.brain.cancel()
+        self.recap_brain.cancel()
         self.capture.stop()
+
+    def status_dict(self) -> dict:
+        cap = self.capture
+        cal = self.calendar
+        return {
+            "state": self.state,
+            "paused": self.paused,
+            "auto_assist": self.auto,
+            "title": self.meta.title,
+            "armed_by": self.meta.source,
+            "transcript": self.transcript.stats(),
+            "audio": {k: {"device": v.device_name, "live": v.live, "detail": v.detail}
+                      for k, v in cap.status.items()},
+            "hearing_other_side": cap.hearing_them(),
+            "last_answer": self.last_answer,
+            "calendar": (None if cal is None else {
+                "ok": cal.ok, "reason": cal.reason, "note": cal.note(),
+            }),
+        }
 
     # ── arm / disarm ─────────────────────────────────────────────────────────
 
     def arm(self, source: str = "manual", title: str | None = None) -> None:
-        if self.state == ARMED:
-            return
-        self.state = ARMED
-        self.transcript = Transcript()
-        self.meta = SessionMeta(title=title or "Meeting", source=source,
-                                started_at=time.time())
+        title = str(title).strip()[:120] if title not in (None, "") else None
+        with self._lock:
+            if self.state == ARMED:
+                return
+            resumed = self._open and self.state == IDLE
+            if resumed:
+                if title:
+                    self.meta.title = title
+            else:
+                # Fresh session. If a recap is still being written (ENDED), it
+                # works from its own snapshot, so replacing these is safe.
+                self.transcript = Transcript()
+                self.meta = SessionMeta(title=title or "Meeting", source=source,
+                                        started_at=time.time())
+            self._open = True
+            self.state = ARMED
         self.hud.show()
         self.hud.set_answer(
-            f"Armed — {source}.\n\nListening. "
-            f"{self._key('ask')} for an answer, {self._key('end')} to close out.", "dim")
+            (f"Resumed — {source}. Transcript kept.\n\n" if resumed else f"Armed — {source}.\n\nListening. ")
+            + f"{self._key('ask')} for an answer, {self._key('end')} to close out.", "dim")
         self._paint()
 
     def disarm(self) -> None:
-        if self.state != ARMED:
-            return
-        self.state = IDLE
+        with self._lock:
+            if self.state != ARMED:
+                return
+            self.state = IDLE                  # paused: _open stays True
         self.brain.cancel()
         self._paint()
-        self.hud.set_answer("Disarmed. Transcript kept in memory until you end the session.", "dim")
+        self.hud.set_answer(
+            f"Paused. Transcript kept — {self._key('arm')} resumes, {self._key('end')} closes out.", "dim")
 
     def toggle_arm(self) -> None:
         self.arm("hotkey") if self.state != ARMED else self.disarm()
@@ -147,35 +223,35 @@ class Session:
                 continue
             if not text:
                 continue
+            self.on_text(chunk.speaker, text, chunk.started_at, chunk.seconds)
 
-            if self.state != ARMED:
-                # Idle: the only thing we look for is the arm phrase, spoken by you.
-                if chunk.speaker == ME and self._is_arm_phrase(text):
-                    self.arm("phrase")
-                continue
+    def on_text(self, speaker: str, text: str, at: float | None = None, seconds: float = 0.0) -> None:
+        """One transcribed utterance. Split out of the worker so it is testable
+        without audio."""
+        if self.state != ARMED:
+            # Idle: the only thing we look for is the arm phrase, spoken by you.
+            if speaker == ME and self._is_arm_phrase(text):
+                self.arm("phrase")
+            return
 
-            turn = self.transcript.add(chunk.speaker, text, chunk.started_at, chunk.seconds)
-            if not turn:
-                continue
-            self.hud.set_heard(f"{turn.label()}: {turn.text[-160:]}")
-            self._paint()
+        turn = self.transcript.add(speaker, text, at, seconds)
+        if not turn:
+            return
+        self.hud.set_heard(f"{turn.label()}: {turn.text[-160:]}")
+        self._paint()
 
-            if chunk.speaker == ME and self._is_end_phrase(text):
-                self.end()
-                continue
-            if self.auto and chunk.speaker == THEM:
-                self._maybe_auto(turn.text)
+        if speaker == ME and is_end_phrase(text):
+            self.end()
+            return
+        if self.auto and speaker == THEM:
+            self._maybe_auto(turn.text)
 
     def _is_arm_phrase(self, text: str) -> bool:
-        t = text.lower()
-        if any(p in t for p in self.cfg.trigger.phrases):
-            return True
-        return self.cfg.trigger.bare_meeting_word and "meeting" in t
+        return is_arm_phrase(text, self.cfg.trigger.phrases, self.cfg.trigger.bare_meeting_word)
 
     @staticmethod
     def _is_end_phrase(text: str) -> bool:
-        t = text.lower()
-        return "friday end meeting" in t or "friday, end meeting" in t
+        return is_end_phrase(text)
 
     # ── answering ────────────────────────────────────────────────────────────
 
@@ -191,20 +267,29 @@ class Session:
             deep: bool | None = None) -> None:
         """deep=None routes automatically: anything that turns on a real record
         (calendar, a note, what was agreed) goes to the connector lane; anything
-        that is reasoning goes to the fast lane, which answers in under a second."""
-        if self.state != ARMED and kind != "recap":
+        that is reasoning goes to the fast lane, which answers in about a second.
+
+        Newest question wins: an ask supersedes every earlier one. A superseded
+        ask stops streaming, paints nothing, and records nothing."""
+        if self.state != ARMED:
             self.arm("hotkey")
         if deep is None:
             tail = " ".join(t.text for t in self.transcript.last(2))
-            deep = kind == "recap" or needs_lookup(question, tail)
-        threading.Thread(target=self._ask_blocking, args=(kind, question, deep),
+            deep = needs_lookup(question, tail)
+        with self._lock:
+            self._ask_gen += 1
+            gen = self._ask_gen
+        self.brain.cancel()                    # a deep answer in flight is now stale
+        threading.Thread(target=self._ask_blocking, args=(kind, question, bool(deep), gen),
                          name="friday-ask", daemon=True).start()
 
-    def _ask_blocking(self, kind: str, question: str | None, deep: bool) -> None:
-        if not self._busy.acquire(blocking=False):
-            self.brain.cancel()                      # newest question wins
-            self._busy.acquire()
-        try:
+    def _ask_blocking(self, kind: str, question: str | None, deep: bool, gen: int) -> None:
+        def stale() -> bool:
+            return gen != self._ask_gen
+
+        with self._busy:
+            if stale():
+                return
             self.hud.show()
             lane = "deep" if deep else "fast"
             self.hud.set_state(f"thinking · {lane}", ov.ACCENT, self._meta_line())
@@ -217,26 +302,43 @@ class Session:
                 kind, transcript_text, question,
                 self.calendar.note() if self.calendar else None,
             )
+
             # Auto-assist does not stream: it may conclude "(nothing needed)", and a
             # half-written answer flashing on the HUD mid-sentence is worse than silence.
-            stream = None if kind == "auto" else (lambda t: self.hud.set_answer(t))
+            def stream(t: str) -> None:
+                if kind != "auto" and not stale():
+                    self.hud.set_answer(t)
 
             tools_used: list[str] = []
+            fallback = None
             if deep:
                 ans = self.brain.ask(kind, prompt, on_delta=stream)
                 tools_used = ans.tools_used
                 source = f"claude/{self.cfg.brain.model}"
             else:
-                ans = self.fast.ask(prompt, on_delta=stream)
+                ans = self.fast.ask(prompt, on_delta=stream, stop=stale)
                 source = f"{ans.provider}/{ans.model}" if ans.provider else "fast"
-                # The fast lane knows when it is out of its depth. Escalate rather
-                # than leave "unverified" sitting on the HUD as if it were an answer.
-                if not ans.error and "unverified" in ans.text.lower()[:60] and kind != "auto":
+                if stale():
+                    return
+                # The fast lane knows when it is out of its depth — escalate rather
+                # than leave "unverified" on the HUD as if it were an answer. And if
+                # every free provider is down, the deep lane answers instead of an
+                # error: the whole chain died once already (2026-10).
+                if kind != "auto":
+                    if ans.error:
+                        fallback = f"fast lane down: {ans.error[:160]}"
+                    elif "unverified" in ans.text.lower()[:60]:
+                        fallback = "escalated"
+                if fallback:
                     self.hud.set_state("thinking · deep", ov.ACCENT, self._meta_line())
                     ans = self.brain.ask(kind, prompt, on_delta=stream)
                     tools_used = ans.tools_used
-                    source = f"claude/{self.cfg.brain.model} (escalated)"
+                    source = (f"claude/{self.cfg.brain.model} "
+                              f"({'escalated' if fallback == 'escalated' else 'fast lane down'})")
                     deep = True
+
+            if stale():
+                return                         # superseded mid-flight: say nothing
 
             text = (ans.text or "").strip()
             if ans.error:
@@ -253,38 +355,65 @@ class Session:
                 "kind": kind, "question": question, "lane": "deep" if deep else "fast",
                 "source": source, "text": text, "error": ans.error,
                 "tools_used": tools_used, "seconds": round(ans.elapsed, 1),
-                "at": time.time(),
+                "fallback": fallback, "at": time.time(),
             }
-            self._paint(extra=f"{lane} {ans.elapsed:.1f}s")
-        finally:
-            self._busy.release()
+            self._paint(extra=f"{'deep' if deep else 'fast'} {ans.elapsed:.1f}s")
 
     # ── end + recap ──────────────────────────────────────────────────────────
 
     def end(self) -> None:
-        if self.state != ARMED:
-            self.hud.set_answer("Nothing armed — nothing to close out.", "dim")
-            return
-        self.state = ENDED
+        """Close out the open session — armed OR paused. The recap is written
+        from a snapshot, so arming a new meeting while it is still being written
+        cannot clobber it, and it cannot clobber the new meeting."""
+        with self._lock:
+            if not self._open or self.state == ENDED:
+                self.hud.set_answer("Nothing armed — nothing to close out.", "dim")
+                return
+            snap = {
+                "transcript": self.transcript,
+                "meta": self.meta,
+                "heard_them": self.capture.hearing_them(),
+                "note": self.calendar.note() if self.calendar else None,
+            }
+            self._open = False
+            self.state = ENDED
+            self._ask_gen += 1                 # any answer still in flight is moot
+        self.brain.cancel()
         self._paint()
-        threading.Thread(target=self._end_blocking, name="friday-recap", daemon=True).start()
+        threading.Thread(target=self._end_blocking, args=(snap,),
+                         name="friday-recap", daemon=True).start()
 
-    def _end_blocking(self) -> None:
-        stats = self.transcript.stats()
+    def _end_blocking(self, snap: dict) -> None:
+        transcript: Transcript = snap["transcript"]
+        meta: SessionMeta = snap["meta"]
+        try:
+            self._write_closeout(transcript, meta, snap)
+        except Exception as e:
+            # Never strand the session in "ended": that state blocks nothing
+            # else, but it lies on the HUD and in /status forever.
+            self.hud.set_answer(f"Close-out failed: {type(e).__name__}: {e}", "bad")
+        finally:
+            with self._lock:
+                if self.state == ENDED:        # a new session may already be armed
+                    self.state = IDLE
+            self._paint()
+
+    def _write_closeout(self, transcript: Transcript, meta: SessionMeta, snap: dict) -> None:
+        stats = transcript.stats()
         stamp = datetime.now().strftime("%Y-%m-%d-%H%M")
         out_dir = self.cfg.session.dir_path()
-        base = f"{stamp}-{_slug(self.meta.title)}"
+        base = f"{stamp}-{_slug(meta.title)}"
 
         (out_dir / f"{base}.transcript.md").write_text(
-            f"# {self.meta.title} — transcript\n\n"
-            f"Started {datetime.fromtimestamp(self.meta.started_at):%Y-%m-%d %H:%M} "
-            f"· {stats['minutes']} min · {stats['turns']} turns · armed by {self.meta.source}\n\n"
-            f"{self.transcript.full()}\n",
+            f"# {meta.title} — transcript\n\n"
+            f"Started {datetime.fromtimestamp(meta.started_at):%Y-%m-%d %H:%M} "
+            f"· {stats['minutes']} min · {stats['turns']} turns · armed by {meta.source}\n\n"
+            f"{transcript.full()}\n",
             encoding="utf-8")
         (out_dir / f"{base}.meta.json").write_text(
-            json.dumps({**stats, "title": self.meta.title, "source": self.meta.source,
-                        "started_at": self.meta.started_at,
-                        "heard_them": self.capture.hearing_them()}, indent=2),
+            json.dumps({**stats, "title": meta.title, "source": meta.source,
+                        "started_at": meta.started_at,
+                        "heard_them": snap["heard_them"]}, indent=2),
             encoding="utf-8")
 
         if not self.cfg.session.write_recap or stats["turns"] == 0:
@@ -292,37 +421,32 @@ class Session:
                 f"Session closed. Transcript saved.\n{out_dir / (base + '.transcript.md')}"
                 + ("\n\nNo speech was captured, so there is no recap to write." if not stats["turns"] else ""),
                 "dim")
-            self.state = IDLE
-            self._paint()
             return
 
         self.hud.set_state("writing recap", ov.ACCENT, self._meta_line())
-        prompt = self.brain.build_prompt(
+        prompt = self.recap_brain.build_prompt(
             "recap",
-            self.transcript.render(24 * 3600, self.cfg.brain.context_max_chars * 3),
+            transcript.render(24 * 3600, self.cfg.brain.context_max_chars * 3),
             None,
-            self.calendar.note() if self.calendar else None,
+            snap["note"],
         )
-        ans = self.brain.ask("recap", prompt, on_delta=lambda t: self.hud.set_answer(t))
+        ans = self.recap_brain.ask("recap", prompt, on_delta=lambda t: self.hud.set_answer(t))
 
         if ans.error:
             self.hud.set_answer(f"Transcript saved, recap failed.\n\n{ans.error}", "bad")
-        else:
-            recap_path = out_dir / f"{base}.recap.md"
-            recap_path.write_text(
-                f"# {self.meta.title} — recap\n\n"
-                f"{datetime.fromtimestamp(self.meta.started_at):%Y-%m-%d %H:%M} · "
-                f"{stats['minutes']} min · {stats['you']} turns you / {stats['them']} them"
-                + ("" if self.capture.hearing_them()
-                   else "\n\n> System audio was not captured — this recap reflects only Kenneth's side of the call.")
-                + f"\n\n{ans.text.strip()}\n\n---\nTranscript: `{base}.transcript.md`\n",
-                encoding="utf-8")
-            if self.cfg.session.recap_to_inbox:
-                _append_inbox(self.meta.title, recap_path, stats)
-            self.hud.set_answer(f"{ans.text.strip()}\n\n— saved to {recap_path.name}")
-
-        self.state = IDLE
-        self._paint()
+            return
+        recap_path = out_dir / f"{base}.recap.md"
+        recap_path.write_text(
+            f"# {meta.title} — recap\n\n"
+            f"{datetime.fromtimestamp(meta.started_at):%Y-%m-%d %H:%M} · "
+            f"{stats['minutes']} min · {stats['you']} turns you / {stats['them']} them"
+            + ("" if snap["heard_them"]
+               else "\n\n> System audio was not captured — this recap reflects only Kenneth's side of the call.")
+            + f"\n\n{ans.text.strip()}\n\n---\nTranscript: `{base}.transcript.md`\n",
+            encoding="utf-8")
+        if self.cfg.session.recap_to_inbox:
+            _append_inbox(meta.title, recap_path, stats)
+        self.hud.set_answer(f"{ans.text.strip()}\n\n— saved to {recap_path.name}")
 
     # ── HUD painting ─────────────────────────────────────────────────────────
 
@@ -344,8 +468,11 @@ class Session:
         return " · ".join(bits)
 
     def _paint(self, extra: str = "") -> None:
-        color = {IDLE: ov.DIM, ARMED: ov.GOOD, ENDED: ov.ACCENT}.get(self.state, ov.DIM)
-        label = {IDLE: "idle — say the arm phrase", ARMED: "live", ENDED: "closing"}.get(self.state, self.state)
+        if self.paused:
+            color, label = ov.WARN, f"paused — {self._key('arm')} resumes"
+        else:
+            color = {IDLE: ov.DIM, ARMED: ov.GOOD, ENDED: ov.ACCENT}.get(self.state, ov.DIM)
+            label = {IDLE: "idle — say the arm phrase", ARMED: "live", ENDED: "closing"}.get(self.state, self.state)
         meta = self._meta_line() + (f" · {extra}" if extra else "")
         self.hud.set_state(label, color, meta)
         self.hud.set_footer(
@@ -366,15 +493,31 @@ class Session:
             except Exception:
                 snap = None
             if snap:
-                self.calendar = snap
-                if snap.ok and self.state == IDLE and snap.current:
-                    # unfenced: this becomes a window title and a filename
-                    self.arm("calendar", title=snap.title() or "Meeting")
+                self.on_calendar(snap)
             self._stop.wait(max(30, self.cfg.trigger.calendar_poll_seconds))
+
+    def on_calendar(self, snap: MeetingNow) -> None:
+        """Auto-arm once per calendar event. An event that is already being
+        handled — auto-armed, or covered by a session Kenneth opened himself —
+        is remembered, so ending or pausing that session is not undone two
+        minutes later by the next poll while the event is still on the clock."""
+        self.calendar = snap
+        if not snap.ok or not snap.current:
+            return
+        keys = snap.current_keys()
+        with self._lock:
+            fresh = [k for k in keys if k not in self._cal_seen]
+            self._cal_seen.update(keys)
+            if len(self._cal_seen) > 512:
+                self._cal_seen = set(keys)
+            should_arm = bool(fresh) and self.state == IDLE and not self._open
+        if should_arm:
+            # unfenced: this becomes a window title and a filename
+            self.arm("calendar", title=snap.title() or "Meeting")
 
 
 def _slug(text: str) -> str:
-    keep = [c.lower() if c.isalnum() else "-" for c in (text or "meeting")]
+    keep = [c.lower() if c.isalnum() else "-" for c in str(text or "meeting")]
     out = "".join(keep).strip("-")
     while "--" in out:
         out = out.replace("--", "-")

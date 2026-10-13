@@ -818,3 +818,5 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 <!-- draft-count: 21 -->
 - 2026-10-13 03:34 | sourced 3 / drafted 8 | slug: extro-daily
 <!-- draft-count: 8 -->
+- 2026-10-13 15:55 | sourced 5 / drafted 4 / blocked_by 1 | slug: hoboken-st-pass (Kenneth's 2026-10-13 Hoboken directive. Existing: florescu CONFIRMED geo:hoboken (Stevens profile); qiu UNVERIFIED (NW Financial HQ is Bloomfield, Hoboken 1 of 6 offices) and both her drafts' Hoboken claim rewritten, stale Gmail draft flagged; raazi/blander "one PATH stop" corrected; roche pirate_overlap false->true. Net-new: sikorski (HSBC Delta One, analyst) 10-30, thumpasery (Fourth Wall) 11-06, treue (Barnegat) 11-13, kramvis (DropShot) 11-20, puckett (BNP) blocked_by alexa-brennan. All 4 notes + 4 follow-ups SLOP 0.0 and outreach gate SEND, boilerplate 0%; no headline field, so st_line cannot queue them. 0 SHU ties found. les-00042 deliberately not followed for dates (reason in brief). Contacts at write: `ls areas/network/contacts | grep -v README | wc -l` = 464. Brief: JARVIS/wiki/raw/agents/extro/2026-10-13-hoboken-st-pass.md. Nothing sent.)
+<!-- draft-count: 4 -->
