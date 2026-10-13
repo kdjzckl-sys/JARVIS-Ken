@@ -108,4 +108,4 @@ Relative to the real send (`les-00020`):
 ## Notes
 
 - Do not assert his degree major or the summer-analyst year in any message until the profile confirms them.
-- Hobby hooks are not used (0/27 in this lane). The hook is the acad
+- Hobby hooks are not used (0/27 in this lane). The hook is the academic path.
