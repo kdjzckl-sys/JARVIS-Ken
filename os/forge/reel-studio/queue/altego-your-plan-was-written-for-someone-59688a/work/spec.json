@@ -1,0 +1,18 @@
+{
+  "brand": "altego",
+  "template": "quote",
+  "hook": "your plan was written for someone else.",
+  "quote": {
+    "text": "built week by week from who you actually are, not a template for everyone else.",
+    "attribution": "the Higher-Self plan",
+    "imagePrompt": "dark desk, a pen striking through a printed generic plan, violet rim light, cinematic macro, minimal, no text, no people",
+    "scrim": 1,
+    "hardCut": true
+  },
+  "outro": "take the free read. link in bio.",
+  "kicker": "Higher-Self",
+  "music": "brand",
+  "caption": "your plan was written for someone else.\n\nthe Higher-Self plan builds week by week from who you actually are — not a downloaded template made for everyone else. (//ownplan)\n\ntake the free read. link in bio.",
+  "hashtags": ["#higherself", "#selfdevelopment", "#personalgrowth", "#altego"],
+  "firstComment": "take the free read. built week by week from who you actually are, not a template made for everyone else. (//ownplan)"
+}

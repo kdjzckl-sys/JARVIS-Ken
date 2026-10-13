@@ -1,0 +1,14 @@
+STATUS: DONE
+- 16:40 brief written by JARVIS (resume after 16:17 reboot)
+- 16:45 resumed by bugatti; os/altego/job-feed/ confirmed EMPTY, starting fresh
+- 16:58 harvested ~110 public ATS boards (GH/Lever/Ashby) into scratch %TEMP%/bugatti-jobfeed/raw (outside repo); candidate pools listed for internships + jobs; programs pool thin -> probing Workday/SmartRecruiters/Amazon next
+- 17:35 programs pass done: Path Forward US directory shows only 6 'Apply now' programs; MS Return to Work US CLOSED 10-09; NYC Teaching Fellows CLOSED; TechCongress CLOSED; Amazon SDE vet apprentice dropped (grad-date window). Kept candidates: CDK returnship, Deloitte Encore, Point72 Academy exp-pro, Anthropic Fellows E&P, Amazon Mechatronic Apprentice, TFA 2027 corps
+- 17:41 JARVIS resource rules received. Check 1: C: 1.23 GB (<2 GB gate) / RAM 1957 MB. Fetches PAUSED; doing local-only selection from harvested raw (36 MB) meanwhile
+- 17:59 check 2: C: 1.21 GB / RAM 1443 MB -> still gated; drafting build script locally (no fetch)
+- 18:01 check 3: C: 1.30 GB (<2 GB) / RAM 3313 MB -> 3rd failed check. Batch verification fetch SKIPPED for now; working from harvested raw (Ashby/Lever carry full text; GH list has no text/pay). Will re-check before any batch; single WebFetch doc lookups for Task B (no on-box writes) proceeding
+- 18:08 Task B primary docs read via WebFetch (GH/Lever/Ashby/USAJobs/Adzuna/O*NET). check 4: C: 2.06 GB / RAM 2131 MB -> gate PASSES; running verify.py (42 ATS candidates, stdout + one small JSON)
+- 18:18 verify.py done: 42+3 ATS candidates checked (API detail + URL resolve). Drops so far: Substack/Datadog GTM/Datadog Content/Stripe Comms/Peloton Copywriter/Talkspace (X-Y yr caps), SeatGeek (403 both clients), Notion Brand Designer + Tower Founding Eng (senior), Brex Startup Partnerships (near-dup); curated out Coinbase Policy+Accelerations (employer concentration)
+- 18:24 age-language 2nd pass (millennial/gen z/young/early-career etc.) over 45 ATS postings: dropped Maven Care Coach ('Best Workplaces for Millennials' in posting) and Ramp SDR ('early-career talent', conservative call). Building postings-v0.json next
+- 18:25 WROTE os/altego/job-feed/postings-v0.json (37 postings: 12 student / 6 programs / 19 jobs; all 12 archetypes >=3). Raw harvest in %TEMP%/bugatti-jobfeed/raw DELETED per JARVIS rule 2. Next: SOURCES.md
+- 18:27 coverage table generated; writing SOURCES.md
+- 18:29 WROTE os/altego/job-feed/SOURCES.md (Task B table + run notes). Scratch dir %TEMP%/bugatti-jobfeed removed; no processes left running. DONE

@@ -1,0 +1,309 @@
+exercise,focus,movement_pattern,primary_muscles,equipment,level,cns_load,prescription,goal_fit,coaching_cue
+Barbell bench press,upper_push,horizontal push,"chest, triceps, front delts",barbell,intermediate,high,4x5,strength|hypertrophy,"Shoulder blades pinned, bar to lower chest"
+Close-grip bench press,upper_push,horizontal push,"triceps, chest",barbell,intermediate,high,4x6,strength|hypertrophy,"Elbows tucked, hands shoulder-width"
+Paused bench press,upper_push,horizontal push,"chest, triceps",barbell,advanced,high,5x3,strength|hypertrophy,Two-second dead stop on the chest
+Incline barbell bench press,upper_push,incline push,"upper chest, front delts",barbell,intermediate,high,4x6,strength|hypertrophy,"Bench at 30 degrees, bar to upper chest"
+Floor press,upper_push,horizontal push,"triceps, chest",barbell,intermediate,high,4x6,strength|hypertrophy,Pause when the elbows touch the floor
+Dumbbell bench press,upper_push,horizontal push,"chest, triceps",dumbbells,beginner,low,3x10,strength|hypertrophy,"Lower slow, press up and slightly in"
+Incline dumbbell press,upper_push,incline push,upper chest,dumbbells,beginner,low,3x10,strength|hypertrophy,Wrists stacked over elbows
+Decline dumbbell press,upper_push,decline push,lower chest,dumbbells,intermediate,low,3x10,strength|hypertrophy,Control the stretch at the bottom
+Single-arm dumbbell bench press,upper_push,horizontal push,"chest, core",dumbbells,intermediate,low,3x8 each,strength|hypertrophy,Keep the hips level
+Machine chest press,upper_push,horizontal push,chest,machine,beginner,low,3x12,strength|hypertrophy,"Full stretch, no bouncing"
+Smith machine bench press,upper_push,horizontal push,"chest, triceps",machine,beginner,low,3x10,strength|hypertrophy,Set the safeties first
+Cable chest fly,upper_push,fly,chest,cable,beginner,low,3x15,strength|hypertrophy,"Hug a tree, slight elbow bend"
+Dumbbell fly,upper_push,fly,chest,dumbbells,beginner,low,3x12,strength|hypertrophy,Stop at a comfortable stretch
+Pec deck,upper_push,fly,chest,machine,beginner,low,3x15,strength|hypertrophy,Squeeze for one second
+Overhead press,upper_push,vertical push,"shoulders, triceps",barbell,intermediate,high,4x5,strength|hypertrophy,"Glutes tight, head through at the top"
+Push press,upper_push,vertical push,"shoulders, legs",barbell,intermediate,high,5x3,strength|hypertrophy,"Short dip, drive with the legs"
+Seated dumbbell shoulder press,upper_push,vertical push,shoulders,dumbbells,beginner,low,3x10,strength|hypertrophy,Do not flare the ribs
+Standing dumbbell press,upper_push,vertical push,"shoulders, core",dumbbells,beginner,low,3x10,strength|hypertrophy,Brace like a plank
+Arnold press,upper_push,vertical push,shoulders,dumbbells,intermediate,low,3x10,strength|hypertrophy,Rotate as you press
+Landmine press,upper_push,angled push,"shoulders, upper chest",barbell,beginner,low,3x10 each,strength|hypertrophy,"Lean in, press up and out"
+Half-kneeling landmine press,upper_push,angled push,"shoulders, core",barbell,beginner,low,3x8 each,strength|hypertrophy,Squeeze the down-side glute
+Machine shoulder press,upper_push,vertical push,shoulders,machine,beginner,low,3x12,strength|hypertrophy,"Full range, controlled"
+Z press,upper_push,vertical push,"shoulders, core",barbell,advanced,high,4x5,strength|hypertrophy,"Seated on the floor, no back support"
+Handstand push-up,upper_push,vertical push,"shoulders, triceps",bodyweight,advanced,high,4x3-5,strength|hypertrophy,"Head to a mat, tripod position"
+Pike push-up,upper_push,vertical push,shoulders,bodyweight,beginner,low,3x8,strength|hypertrophy,"Hips high, head between the hands"
+Push-up,upper_push,horizontal push,"chest, triceps",bodyweight,beginner,low,3xAMRAP,strength|hypertrophy,Body in one straight line
+Incline push-up,upper_push,horizontal push,chest,bodyweight,beginner,low,3x12,strength|hypertrophy,"Hands on a bench, chest to the edge"
+Deficit push-up,upper_push,horizontal push,chest,bodyweight,intermediate,low,3x10,strength|hypertrophy,"Hands on plates, deeper stretch"
+Weighted push-up,upper_push,horizontal push,"chest, triceps",bodyweight,intermediate,low,4x8,strength|hypertrophy,Plate on the upper back
+Archer push-up,upper_push,horizontal push,"chest, triceps",bodyweight,advanced,low,3x5 each,strength|hypertrophy,Straight arm out to the side
+Clap push-up,upper_push,plyometric push,"chest, triceps",bodyweight,intermediate,high,4x5,strength|hypertrophy,"Explode, land soft"
+Ring push-up,upper_push,horizontal push,"chest, stabilizers",rings,intermediate,low,3x10,strength|hypertrophy,Turn the rings out at the top
+Dip,upper_push,vertical push,"chest, triceps",dip bars,intermediate,high,3x8,strength|hypertrophy,"Shoulders down, slight lean"
+Weighted dip,upper_push,vertical push,"chest, triceps",dip bars,advanced,high,4x5,strength|hypertrophy,"Belt load, full depth you own"
+Ring dip,upper_push,vertical push,"chest, triceps",rings,advanced,high,3x5,strength|hypertrophy,Rings close to the body
+Bench dip,upper_push,vertical push,triceps,bodyweight,beginner,low,3x12,strength|hypertrophy,Elbows point back
+Triceps rope pushdown,upper_push,elbow extension,triceps,cable,beginner,low,3x15,strength|hypertrophy,Spread the rope at the bottom
+Overhead cable triceps extension,upper_push,elbow extension,triceps long head,cable,beginner,low,3x12,strength|hypertrophy,Elbows stay by the ears
+Skull crusher,upper_push,elbow extension,triceps,EZ bar,intermediate,low,3x10,strength|hypertrophy,Bar to just behind the head
+Dumbbell overhead triceps extension,upper_push,elbow extension,triceps,dumbbells,beginner,low,3x12,strength|hypertrophy,"Deep stretch, no flare"
+JM press,upper_push,elbow extension,triceps,barbell,advanced,low,3x8,strength|hypertrophy,Hybrid of a press and a skull crusher
+Lateral raise,upper_push,shoulder abduction,side delts,dumbbells,beginner,low,4x15,strength|hypertrophy,Lead with the elbows
+Cable lateral raise,upper_push,shoulder abduction,side delts,cable,beginner,low,3x15 each,strength|hypertrophy,Cable behind the body
+Front raise,upper_push,shoulder flexion,front delts,dumbbells,beginner,low,3x12,strength|hypertrophy,Stop at eye level
+Plate front raise,upper_push,shoulder flexion,front delts,plate,beginner,low,3x12,strength|hypertrophy,Steady torso
+Medicine ball chest pass,upper_push,plyometric push,"chest, power",medicine ball,beginner,high,4x5,strength|hypertrophy,Throw through the wall
+Svend press,upper_push,isometric push,inner chest,plate,beginner,low,3x12,strength|hypertrophy,Squeeze the plates together
+Pull-up,upper_pull,vertical pull,"lats, biceps",pull-up bar,intermediate,high,4x5-8,strength|hypertrophy,"Chest to the bar, full hang"
+Chin-up,upper_pull,vertical pull,"lats, biceps",pull-up bar,beginner,high,4x6,strength|hypertrophy,"Palms toward you, elbows to the ribs"
+Weighted pull-up,upper_pull,vertical pull,"lats, biceps",pull-up bar,advanced,high,5x3,strength|hypertrophy,"Belt load, no kipping"
+Neutral-grip pull-up,upper_pull,vertical pull,"lats, brachialis",pull-up bar,intermediate,high,4x6,strength|hypertrophy,Palms facing each other
+Assisted pull-up,upper_pull,vertical pull,lats,band or machine,beginner,low,3x8,strength|hypertrophy,Use only the help you need
+Negative pull-up,upper_pull,vertical pull,lats,pull-up bar,beginner,low,3x5,strength|hypertrophy,Five-second lowering
+Scapular pull-up,upper_pull,scapular depression,"lower traps, lats",pull-up bar,beginner,low,3x10,strength|hypertrophy,"Arms straight, shoulders down"
+Lat pulldown,upper_pull,vertical pull,lats,cable,beginner,low,3x12,strength|hypertrophy,Pull the bar to the collarbone
+Close-grip lat pulldown,upper_pull,vertical pull,lats,cable,beginner,low,3x12,strength|hypertrophy,Elbows drive to the hips
+Single-arm lat pulldown,upper_pull,vertical pull,lats,cable,beginner,low,3x12 each,strength|hypertrophy,Stretch long at the top
+Straight-arm pulldown,upper_pull,shoulder extension,lats,cable,beginner,low,3x15,strength|hypertrophy,"Arms straight, sweep to the thighs"
+Barbell row,upper_pull,horizontal pull,"upper back, lats",barbell,intermediate,high,4x6,strength|hypertrophy,"Hinge to 45 degrees, row to the belly"
+Pendlay row,upper_pull,horizontal pull,upper back,barbell,advanced,high,5x5,strength|hypertrophy,Dead stop on every rep
+Yates row,upper_pull,horizontal pull,"lats, upper back",barbell,intermediate,high,4x8,strength|hypertrophy,"More upright, underhand grip"
+Dumbbell row,upper_pull,horizontal pull,"lats, upper back",dumbbells,beginner,low,3x10 each,strength|hypertrophy,Pull the elbow to the hip
+Chest-supported dumbbell row,upper_pull,horizontal pull,upper back,dumbbells,beginner,low,3x12,strength|hypertrophy,Chest stays on the pad
+Seal row,upper_pull,horizontal pull,upper back,barbell,intermediate,low,4x8,strength|hypertrophy,Lying flat on a high bench
+T-bar row,upper_pull,horizontal pull,"upper back, lats",barbell,intermediate,high,4x8,strength|hypertrophy,"Neutral spine, squeeze at the top"
+Seated cable row,upper_pull,horizontal pull,upper back,cable,beginner,low,3x12,strength|hypertrophy,"Sit tall, no rocking"
+Machine row,upper_pull,horizontal pull,upper back,machine,beginner,low,3x12,strength|hypertrophy,Pause and squeeze
+Inverted row,upper_pull,horizontal pull,upper back,bodyweight,beginner,low,3x10,strength|hypertrophy,"Body straight, chest to the bar"
+Ring row,upper_pull,horizontal pull,upper back,rings,beginner,low,3x10,strength|hypertrophy,Turn the palms in at the top
+Meadows row,upper_pull,horizontal pull,lats,barbell,advanced,low,3x10 each,strength|hypertrophy,"Staggered stance, landmine grip"
+Kroc row,upper_pull,horizontal pull,"lats, grip",dumbbells,advanced,low,2x15-20 each,strength|hypertrophy,"Heavy, controlled body English"
+Face pull,upper_pull,external rotation,"rear delts, rotator cuff",cable,beginner,low,3x15,strength|hypertrophy,"Pull to the eyes, thumbs back"
+Band pull-apart,upper_pull,horizontal abduction,rear delts,band,beginner,low,3x20,strength|hypertrophy,"Arms straight, squeeze the blades"
+Reverse fly,upper_pull,horizontal abduction,rear delts,dumbbells,beginner,low,3x15,strength|hypertrophy,Lead with the pinkies
+Rear delt machine fly,upper_pull,horizontal abduction,rear delts,machine,beginner,low,3x15,strength|hypertrophy,Pause at the back
+Barbell shrug,upper_pull,scapular elevation,upper traps,barbell,beginner,low,3x12,strength|hypertrophy,"Straight up, no rolling"
+Dumbbell shrug,upper_pull,scapular elevation,upper traps,dumbbells,beginner,low,3x15,strength|hypertrophy,Hold the top for a second
+Barbell curl,upper_pull,elbow flexion,biceps,barbell,beginner,low,3x10,strength|hypertrophy,"Elbows pinned, no swing"
+Dumbbell curl,upper_pull,elbow flexion,biceps,dumbbells,beginner,low,3x12,strength|hypertrophy,Supinate as you lift
+Hammer curl,upper_pull,elbow flexion,"brachialis, forearms",dumbbells,beginner,low,3x12,strength|hypertrophy,Thumbs up
+Incline dumbbell curl,upper_pull,elbow flexion,biceps long head,dumbbells,intermediate,low,3x10,strength|hypertrophy,Arms hang behind the body
+Preacher curl,upper_pull,elbow flexion,biceps,EZ bar,beginner,low,3x10,strength|hypertrophy,Full stretch at the bottom
+Cable curl,upper_pull,elbow flexion,biceps,cable,beginner,low,3x15,strength|hypertrophy,Constant tension
+Spider curl,upper_pull,elbow flexion,biceps short head,dumbbells,intermediate,low,3x12,strength|hypertrophy,Chest on an incline bench
+Reverse curl,upper_pull,elbow flexion,"forearms, brachialis",EZ bar,beginner,low,3x12,strength|hypertrophy,Overhand grip
+Wrist curl,upper_pull,wrist flexion,forearm flexors,dumbbells,beginner,low,3x20,strength|hypertrophy,Slow and full range
+Rope climb,upper_pull,vertical pull,"lats, grip",rope,advanced,high,4x1,strength|hypertrophy,Use a foot lock to start
+Towel pull-up,upper_pull,vertical pull,"lats, grip",pull-up bar,advanced,high,3x5,strength|hypertrophy,Two towels over the bar
+Muscle-up,upper_pull,vertical pull to push,"lats, chest, triceps",pull-up bar,advanced,high,5x1-3,strength|hypertrophy,"Pull high and fast, turn over the bar"
+Back squat,lower_squat,squat,"quads, glutes",barbell,intermediate,high,5x5,strength|hypertrophy,"Brace, sit between the heels"
+High-bar back squat,lower_squat,squat,"quads, glutes",barbell,intermediate,high,4x6,strength|hypertrophy,"Upright torso, full depth"
+Low-bar back squat,lower_squat,squat,"glutes, hamstrings, quads",barbell,advanced,high,5x3,strength|hypertrophy,"Bar on the rear delts, hips back"
+Front squat,lower_squat,squat,"quads, upper back",barbell,intermediate,high,4x5,strength|hypertrophy,"Elbows high, chest up"
+Paused squat,lower_squat,squat,"quads, glutes",barbell,advanced,high,5x3,strength|hypertrophy,Two seconds at the bottom
+Box squat,lower_squat,squat,"glutes, hamstrings",barbell,intermediate,high,5x3,strength|hypertrophy,"Sit back to the box, stay tight"
+Safety bar squat,lower_squat,squat,"quads, upper back",safety squat bar,intermediate,high,4x6,strength|hypertrophy,"Hands on the handles, push the chest up"
+Zercher squat,lower_squat,squat,"quads, core, upper back",barbell,advanced,high,4x5,strength|hypertrophy,Bar in the crook of the elbows
+Goblet squat,lower_squat,squat,"quads, glutes",dumbbell or kettlebell,beginner,low,3x10,strength|hypertrophy,Elbows inside the knees
+Dumbbell squat,lower_squat,squat,"quads, glutes",dumbbells,beginner,low,3x10,strength|hypertrophy,Weights at the sides
+Bodyweight squat,lower_squat,squat,"quads, glutes",bodyweight,beginner,low,3x20,strength|hypertrophy,"Full depth, heels down"
+Tempo squat,lower_squat,squat,"quads, glutes",barbell,intermediate,low,4x6,strength|hypertrophy,Three seconds down
+Hack squat,lower_squat,squat,quads,machine,beginner,low,3x10,strength|hypertrophy,Feet low for quads
+Leg press,lower_squat,squat,"quads, glutes",machine,beginner,low,3x12,strength|hypertrophy,Lower back stays on the pad
+Single-leg leg press,lower_squat,squat,"quads, glutes",machine,beginner,low,3x10 each,strength|hypertrophy,"Light weight, full range"
+Belt squat,lower_squat,squat,"quads, glutes",machine,intermediate,low,3x10,strength|hypertrophy,Load without the spine
+Pendulum squat,lower_squat,squat,quads,machine,intermediate,low,3x10,strength|hypertrophy,Deep knee bend
+Smith machine squat,lower_squat,squat,quads,machine,beginner,low,3x10,strength|hypertrophy,Feet slightly forward
+Bulgarian split squat,lower_squat,single-leg squat,"quads, glutes",dumbbells,intermediate,low,3x8 each,strength|hypertrophy,"Rear foot on a bench, drop straight down"
+Split squat,lower_squat,single-leg squat,"quads, glutes",bodyweight,beginner,low,3x10 each,strength|hypertrophy,Back knee kisses the floor
+Walking lunge,lower_squat,single-leg squat,"quads, glutes",dumbbells,beginner,low,3x10 each,strength|hypertrophy,"Long stride, tall torso"
+Reverse lunge,lower_squat,single-leg squat,"glutes, quads",dumbbells,beginner,low,3x10 each,strength|hypertrophy,"Step back, front shin vertical"
+Front-foot-elevated split squat,lower_squat,single-leg squat,"quads, glutes",dumbbells,intermediate,low,3x8 each,strength|hypertrophy,Deeper range
+Step-up,lower_squat,single-leg squat,"quads, glutes",dumbbells,beginner,low,3x10 each,strength|hypertrophy,Drive through the top foot
+Lateral lunge,lower_squat,frontal-plane squat,"adductors, glutes",dumbbell,beginner,low,3x8 each,strength|hypertrophy,Sit into one hip
+Cossack squat,lower_squat,frontal-plane squat,"adductors, quads",bodyweight,intermediate,low,3x6 each,strength|hypertrophy,Toes up on the straight leg
+Pistol squat,lower_squat,single-leg squat,"quads, glutes, balance",bodyweight,advanced,high,3x5 each,strength|hypertrophy,Reach forward to counterbalance
+Skater squat,lower_squat,single-leg squat,"quads, glutes",bodyweight,intermediate,low,3x6 each,strength|hypertrophy,Back knee to a pad
+Shrimp squat,lower_squat,single-leg squat,quads,bodyweight,advanced,low,3x5 each,strength|hypertrophy,Hold the back foot
+Sissy squat,lower_squat,knee extension,quads,bodyweight,intermediate,low,3x12,strength|hypertrophy,"Knees forward, hips straight"
+Leg extension,lower_squat,knee extension,quads,machine,beginner,low,3x15,strength|hypertrophy,Pause at the top
+Spanish squat,lower_squat,knee extension,"quads, patellar tendon",band,beginner,low,3x15,strength|hypertrophy,Shins vertical against the band
+Wall sit,lower_squat,isometric squat,quads,bodyweight,beginner,low,3x45s,strength|hypertrophy,Thighs parallel to the floor
+Jump squat,lower_squat,plyometric squat,"quads, glutes, power",bodyweight,intermediate,high,4x5,strength|hypertrophy,Land soft and quiet
+Box jump,lower_squat,plyometric squat,"legs, power",box,beginner,high,4x4,strength|hypertrophy,Step down every rep
+Tibialis raise,lower_squat,ankle dorsiflexion,tibialis anterior,bodyweight,beginner,low,3x20,strength|hypertrophy,"Back to the wall, toes up"
+Standing calf raise,lower_squat,ankle plantarflexion,calves,machine,beginner,low,4x12,strength|hypertrophy,"Full stretch, pause at the top"
+Seated calf raise,lower_squat,ankle plantarflexion,soleus,machine,beginner,low,4x15,strength|hypertrophy,Slow lowering
+Single-leg calf raise,lower_squat,ankle plantarflexion,calves,bodyweight,beginner,low,3x15 each,strength|hypertrophy,Hold a wall for balance
+Adductor machine,lower_squat,hip adduction,adductors,machine,beginner,low,3x15,strength|hypertrophy,Controlled squeeze
+Copenhagen plank,lower_squat,hip adduction,"adductors, core",bench,intermediate,low,3x20s each,strength|hypertrophy,Top leg on the bench
+Conventional deadlift,lower_hinge,hinge,posterior chain,barbell,intermediate,high,3x5,strength|hypertrophy,"Push the floor away, bar stays close"
+Sumo deadlift,lower_hinge,hinge,"glutes, adductors, back",barbell,intermediate,high,3x5,strength|hypertrophy,"Knees out, chest up"
+Trap bar deadlift,lower_hinge,hinge,"legs, back",trap bar,beginner,high,4x5,strength|hypertrophy,"Handles at the sides, stand tall"
+Romanian deadlift,lower_hinge,hinge,"hamstrings, glutes",barbell,intermediate,low,3x8,strength|hypertrophy,"Hips back, soft knees, bar skims the thighs"
+Dumbbell Romanian deadlift,lower_hinge,hinge,"hamstrings, glutes",dumbbells,beginner,low,3x10,strength|hypertrophy,Feel the hamstring stretch
+Single-leg Romanian deadlift,lower_hinge,single-leg hinge,"hamstrings, glutes, balance",dumbbell,intermediate,low,3x8 each,strength|hypertrophy,Hips square to the floor
+Stiff-leg deadlift,lower_hinge,hinge,hamstrings,barbell,intermediate,low,3x8,strength|hypertrophy,Knees nearly straight
+Deficit deadlift,lower_hinge,hinge,posterior chain,barbell,advanced,high,4x3,strength|hypertrophy,Stand on a 2-inch plate
+Paused deadlift,lower_hinge,hinge,posterior chain,barbell,advanced,high,4x3,strength|hypertrophy,Pause below the knee
+Rack pull,lower_hinge,hinge,"upper back, glutes",barbell,intermediate,high,4x4,strength|hypertrophy,Bar starts above the knee
+Snatch-grip deadlift,lower_hinge,hinge,"upper back, posterior chain",barbell,advanced,high,4x4,strength|hypertrophy,"Wide grip, hips lower"
+Good morning,lower_hinge,hinge,"hamstrings, lower back",barbell,intermediate,low,3x8,strength|hypertrophy,"Bow forward, neutral spine"
+Hip thrust,lower_hinge,hip extension,glutes,barbell,beginner,low,4x8,strength|hypertrophy,"Chin tucked, ribs down, squeeze at the top"
+Single-leg hip thrust,lower_hinge,hip extension,glutes,bodyweight,beginner,low,3x10 each,strength|hypertrophy,Drive through the heel
+Glute bridge,lower_hinge,hip extension,glutes,bodyweight,beginner,low,3x15,strength|hypertrophy,Pause at the top
+Kettlebell swing,lower_hinge,ballistic hinge,"glutes, hamstrings, power",kettlebell,beginner,high,5x15,strength|hypertrophy,"Hike, snap the hips, float the bell"
+Single-arm kettlebell swing,lower_hinge,ballistic hinge,"posterior chain, core",kettlebell,intermediate,high,4x10 each,strength|hypertrophy,Resist the rotation
+Kettlebell deadlift,lower_hinge,hinge,posterior chain,kettlebell,beginner,low,3x12,strength|hypertrophy,Bell between the feet
+Back extension,lower_hinge,hip extension,"glutes, lower back",machine,beginner,low,3x15,strength|hypertrophy,"Round slightly for glutes, flat for back"
+Reverse hyperextension,lower_hinge,hip extension,"glutes, hamstrings",machine,intermediate,low,3x15,strength|hypertrophy,"Swing up, control down"
+Glute-ham raise,lower_hinge,knee flexion,hamstrings,machine,advanced,high,3x6,strength|hypertrophy,Hips straight the whole way
+Nordic hamstring curl,lower_hinge,knee flexion,hamstrings,bodyweight,advanced,high,3x5,strength|hypertrophy,Lower as slowly as you can
+Lying leg curl,lower_hinge,knee flexion,hamstrings,machine,beginner,low,3x12,strength|hypertrophy,Hips pinned to the pad
+Seated leg curl,lower_hinge,knee flexion,hamstrings,machine,beginner,low,3x12,strength|hypertrophy,Full stretch at the top
+Stability ball leg curl,lower_hinge,knee flexion,hamstrings,stability ball,beginner,low,3x12,strength|hypertrophy,Hips stay high
+Cable pull-through,lower_hinge,hinge,glutes,cable,beginner,low,3x15,strength|hypertrophy,"Hips back, snap forward"
+45-degree hip extension,lower_hinge,hip extension,"glutes, hamstrings",machine,beginner,low,3x12,strength|hypertrophy,Hold a plate for load
+Cable glute kickback,lower_hinge,hip extension,glutes,cable,beginner,low,3x15 each,strength|hypertrophy,"Kick back, not up"
+Hip abduction machine,lower_hinge,hip abduction,glute medius,machine,beginner,low,3x20,strength|hypertrophy,Lean forward slightly
+Banded lateral walk,lower_hinge,hip abduction,glute medius,band,beginner,low,3x15 steps each,strength|hypertrophy,"Stay low, toes forward"
+Frog pump,lower_hinge,hip extension,glutes,bodyweight,beginner,low,3x25,strength|hypertrophy,"Soles together, short fast reps"
+Jefferson curl,lower_hinge,spinal flexion,"hamstrings, spine mobility",dumbbell,advanced,low,2x8,strength|hypertrophy,"Very light, roll down one vertebra at a time"
+Power clean,full_body,olympic lift,"full body, power",barbell,advanced,high,5x3,strength|power|fat_loss,"Jump and shrug, fast elbows"
+Hang power clean,full_body,olympic lift,"full body, power",barbell,intermediate,high,5x3,strength|power|fat_loss,Start above the knee
+Power snatch,full_body,olympic lift,"full body, power",barbell,advanced,high,5x2,strength|power|fat_loss,"Bar close, punch overhead"
+Hang power snatch,full_body,olympic lift,"full body, power",barbell,advanced,high,5x2,strength|power|fat_loss,Explode from mid-thigh
+Clean and jerk,full_body,olympic lift,full body,barbell,advanced,high,6x1-2,strength|power|fat_loss,"Full clean, dip and drive"
+Dumbbell snatch,full_body,ballistic pull,"full body, power",dumbbell,intermediate,high,4x5 each,strength|power|fat_loss,Drive from the legs
+Dumbbell clean and press,full_body,full body,full body,dumbbells,beginner,low,3x8,strength|power|fat_loss,"Clean to the shoulders, press"
+Thruster,full_body,squat to press,"legs, shoulders",barbell,intermediate,high,4x6,strength|power|fat_loss,Use the squat to drive the bar
+Dumbbell thruster,full_body,squat to press,"legs, shoulders",dumbbells,beginner,low,3x10,strength|power|fat_loss,One fluid motion
+Turkish get-up,full_body,full body,"shoulders, core, hips",kettlebell,intermediate,low,3x2 each,strength|power|fat_loss,Eyes on the bell
+Man maker,full_body,full body,full body,dumbbells,intermediate,low,3x6,strength|power|fat_loss,"Push-up, rows, clean, press"
+Burpee,full_body,full body,"full body, conditioning",bodyweight,beginner,low,4x10,strength|power|fat_loss,"Chest to the floor, jump at the top"
+Bear crawl,full_body,crawl,"shoulders, core",bodyweight,beginner,low,4x20m,strength|power|fat_loss,Knees an inch off the floor
+Farmer's carry,full_body,loaded carry,"grip, traps, core",dumbbells,beginner,low,4x40m,strength|power|fat_loss,"Tall, short quick steps"
+Suitcase carry,full_body,loaded carry,"obliques, grip",dumbbell,beginner,low,3x30m each,strength|power|fat_loss,Do not lean
+Overhead carry,full_body,loaded carry,"shoulders, core",dumbbells,intermediate,low,3x30m,strength|power|fat_loss,Biceps by the ears
+Sandbag clean,full_body,full body,"posterior chain, grip",sandbag,intermediate,high,5x3,strength|power|fat_loss,"Lap it, then pop it up"
+Sled push,full_body,full body,"legs, conditioning",sled,beginner,low,6x20m,strength|power|fat_loss,"Low angle, drive the legs"
+Sled pull,full_body,full body,"legs, back",sled,beginner,low,6x20m,strength|power|fat_loss,"Walk backward, sit low"
+Tire flip,full_body,full body,"posterior chain, power",tire,intermediate,high,5x3,strength|power|fat_loss,"Chest to the tire, drive forward"
+Medicine ball slam,full_body,full body,"lats, core, power",medicine ball,beginner,low,4x10,strength|power|fat_loss,"Overhead, slam with the whole body"
+Wall ball,full_body,squat to throw,"legs, shoulders",medicine ball,beginner,low,4x15,strength|power|fat_loss,"Full squat, hit the target"
+Battle ropes,full_body,full body,"shoulders, conditioning",battle ropes,beginner,low,6x30s,strength|power|fat_loss,Waves from the hips
+Devil press,full_body,full body,full body,dumbbells,advanced,high,4x6,strength|power|fat_loss,Burpee to a double dumbbell snatch
+Kettlebell clean and press,full_body,full body,"shoulders, hips",kettlebell,intermediate,low,4x5 each,strength|power|fat_loss,Soft catch in the rack
+Zone 2 cardio,conditioning,aerobic base,"heart, aerobic system",any,beginner,low,30-45 min,endurance|fat_loss,You can still talk in full sentences
+Easy run,conditioning,aerobic base,aerobic system,none,beginner,low,20-40 min,endurance|fat_loss,Conversational pace
+Tempo run,conditioning,threshold,aerobic system,none,intermediate,high,20 min,endurance|fat_loss,Comfortably hard
+Interval run,conditioning,VO2 max,aerobic system,none,intermediate,high,6x400m,endurance|fat_loss,Hard but even splits
+Hill repeats,conditioning,power endurance,"legs, aerobic system",none,intermediate,high,8x30s uphill,endurance|fat_loss,"Drive the arms, walk down"
+Rowing intervals,conditioning,VO2 max,full body,rower,intermediate,high,8x250m,endurance|fat_loss,"Legs, then back, then arms"
+Assault bike intervals,conditioning,anaerobic,full body,air bike,intermediate,high,10x20s hard/40s easy,endurance|fat_loss,All out on the work
+Steady bike ride,conditioning,aerobic base,"legs, aerobic system",bike,beginner,low,30-60 min,endurance|fat_loss,"Easy, steady cadence"
+Swimming laps,conditioning,aerobic base,full body,pool,beginner,low,20-30 min,endurance|fat_loss,Long smooth strokes
+Jump rope intervals,conditioning,conditioning,"calves, coordination",jump rope,beginner,low,10x1 min,endurance|fat_loss,Light on the balls of the feet
+Stair climber,conditioning,aerobic base,legs,machine,beginner,low,20 min,endurance|fat_loss,Do not lean on the rails
+Incline treadmill walk,conditioning,aerobic base,"legs, aerobic system",treadmill,beginner,low,30 min,endurance|fat_loss,"10-12% incline, no handrails"
+Shuttle runs,conditioning,anaerobic,"legs, agility",none,intermediate,high,6x(5-10-5),endurance|fat_loss,Low on every turn
+Basketball suicides,conditioning,anaerobic,"legs, agility",court,intermediate,high,6 reps,endurance|fat_loss,Touch every line
+Kettlebell complex,conditioning,metabolic,full body,kettlebell,intermediate,low,5 rounds,endurance|fat_loss,"Swing, clean, press, squat, no setting down"
+Barbell complex,conditioning,metabolic,full body,barbell,intermediate,low,5 rounds,endurance|fat_loss,"Light bar, no rest between moves"
+EMOM circuit,conditioning,metabolic,full body,any,beginner,low,20 min,endurance|fat_loss,Work every minute on the minute
+Tabata,conditioning,anaerobic,full body,any,intermediate,high,8x20s/10s,endurance|fat_loss,"Pick one movement, all out"
+Ruck march,conditioning,aerobic base,"legs, back",weighted pack,beginner,low,45-60 min,endurance|fat_loss,"20-30 lb, brisk walk"
+Sprint intervals on a bike,conditioning,anaerobic,legs,bike,intermediate,high,8x15s,endurance|fat_loss,"Full effort, full recovery"
+Shadowboxing rounds,conditioning,conditioning,"shoulders, footwork",none,beginner,low,6x3 min,endurance|fat_loss,"Move the feet, breathe out on punches"
+Sled drag intervals,conditioning,conditioning,legs,sled,beginner,low,8x30m,endurance|fat_loss,Short fast steps
+Flying 20m sprint,speed_power,max velocity,"hamstrings, speed",none,intermediate,high,5x20m fly,power|sport,"20m build-up, then max speed"
+Acceleration sprint,speed_power,acceleration,"glutes, quads, speed",none,beginner,high,6x10-20m,power|sport,"Push the ground back, low lean"
+Sled sprint,speed_power,acceleration,"legs, power",sled,intermediate,high,6x15m,power|sport,"Light load, sprint posture"
+A-skip,speed_power,sprint drill,"hip flexors, rhythm",none,beginner,low,3x20m,power|sport,"Knee up, toe up, strike under the hip"
+B-skip,speed_power,sprint drill,"hamstrings, rhythm",none,intermediate,low,3x20m,power|sport,Extend and paw the ground back
+High knees,speed_power,sprint drill,hip flexors,none,beginner,low,3x20m,power|sport,Fast and tall
+Butt kicks,speed_power,sprint drill,hamstrings,none,beginner,low,3x20m,power|sport,Heel to the glute
+Wall drill march,speed_power,acceleration drill,"hip flexors, posture",wall,beginner,low,3x10 each,power|sport,"45-degree lean, switch fast"
+Broad jump,speed_power,horizontal power,"glutes, hamstrings",none,beginner,high,5x3,power|sport,"Swing the arms, stick the landing"
+Triple jump bounds,speed_power,horizontal power,"legs, elasticity",none,intermediate,high,4x3,power|sport,"Hop, step, jump"
+Depth jump,speed_power,reactive power,"legs, elasticity",box,advanced,high,4x4,power|sport,"Step off, touch and explode"
+Pogo jumps,speed_power,ankle stiffness,"calves, Achilles",none,beginner,low,3x20,power|sport,"Stiff ankles, minimal ground time"
+Single-leg hop,speed_power,reactive power,"legs, balance",none,intermediate,high,3x5 each,power|sport,"Land quiet, rebound fast"
+Lateral bound,speed_power,lateral power,"glutes, adductors",none,intermediate,high,4x5 each,power|sport,Stick each landing for one second
+Tuck jump,speed_power,vertical power,"legs, core",none,intermediate,high,4x5,power|sport,Knees to the chest
+Approach vertical jump,speed_power,vertical power,legs,none,intermediate,high,6x2,power|sport,"Two-step approach, full arm swing"
+Hurdle hops,speed_power,reactive power,legs,mini hurdles,intermediate,high,4x5 hurdles,power|sport,Quick ground contact
+Medicine ball rotational throw,speed_power,rotational power,"obliques, hips",medicine ball,beginner,high,4x5 each,power|sport,Throw from the hips into the wall
+Medicine ball overhead backward throw,speed_power,vertical power,posterior chain,medicine ball,beginner,high,5x3,power|sport,Hinge and throw it over your head
+Pro agility drill,speed_power,change of direction,"legs, agility",cones,intermediate,high,6 reps,power|sport,"5-10-5, low on the turns"
+Ladder drills,speed_power,footwork,"feet, coordination",agility ladder,beginner,low,6 patterns,power|sport,Light and fast
+Cone drills,speed_power,change of direction,"legs, agility",cones,beginner,high,6 reps,power|sport,"Plant outside, push inside"
+Reaction sprint,speed_power,reactive speed,speed,partner,intermediate,high,6x10m,power|sport,Go on a partner's cue
+Jump rope double-unders,speed_power,elasticity,"calves, coordination",jump rope,intermediate,low,5x20,power|sport,"Wrists, not arms"
+Plank,core,anti-extension,"abs, core",bodyweight,beginner,low,3x45s,strength|stability,"Squeeze glutes, ribs down"
+Side plank,core,anti-lateral flexion,obliques,bodyweight,beginner,low,3x30s each,strength|stability,Hips high and stacked
+Dead bug,core,anti-extension,deep core,bodyweight,beginner,low,3x10 each,strength|stability,Low back glued to the floor
+Bird dog,core,anti-rotation,"core, glutes",bodyweight,beginner,low,3x10 each,strength|stability,"Reach long, no hip shift"
+Hollow body hold,core,anti-extension,abs,bodyweight,intermediate,low,3x30s,strength|stability,"Low back down, arms by the ears"
+Ab wheel rollout,core,anti-extension,"abs, lats",ab wheel,intermediate,low,3x8,strength|stability,"Ribs down, roll only as far as you hold"
+Hanging knee raise,core,hip flexion,lower abs,pull-up bar,beginner,low,3x12,strength|stability,No swinging
+Hanging leg raise,core,hip flexion,"abs, hip flexors",pull-up bar,intermediate,low,3x10,strength|stability,Curl the pelvis up
+Toes to bar,core,hip flexion,"abs, lats",pull-up bar,advanced,low,3x8,strength|stability,Press the bar down with straight arms
+L-sit,core,isometric,"abs, hip flexors, triceps",parallettes,intermediate,low,4x15s,strength|stability,"Shoulders depressed, legs locked"
+Dragon flag,core,anti-extension,abs,bench,advanced,low,3x5,strength|stability,Body straight from shoulders to toes
+Pallof press,core,anti-rotation,"obliques, core",cable,beginner,low,3x10 each,strength|stability,"Press out, resist the turn"
+Cable woodchop,core,rotation,obliques,cable,beginner,low,3x12 each,strength|stability,Rotate through the hips
+Russian twist,core,rotation,obliques,medicine ball,beginner,low,3x20,strength|stability,"Rotate the chest, not just the arms"
+Cable crunch,core,spinal flexion,abs,cable,beginner,low,3x15,strength|stability,Curl the ribs to the pelvis
+Decline sit-up,core,spinal flexion,abs,bench,beginner,low,3x12,strength|stability,Controlled down
+Reverse crunch,core,hip flexion,lower abs,bodyweight,beginner,low,3x15,strength|stability,Roll the hips off the floor
+Stir the pot,core,anti-extension,abs,stability ball,intermediate,low,3x10 each way,strength|stability,"Small circles, hips still"
+Landmine rotation,core,rotation,"obliques, shoulders",barbell,intermediate,low,3x8 each,strength|stability,Pivot the back foot
+Body saw,core,anti-extension,abs,sliders,intermediate,low,3x10,strength|stability,Rock forward and back from the shoulders
+Back extension hold,core,isometric,spinal erectors,machine,beginner,low,3x30s,strength|stability,Neutral spine
+Suitcase deadlift,core,anti-lateral flexion,obliques,kettlebell,beginner,low,3x8 each,strength|stability,Stay perfectly upright
+V-up,core,spinal flexion,abs,bodyweight,intermediate,low,3x12,strength|stability,Hands to the toes
+Flutter kicks,core,hip flexion,lower abs,bodyweight,beginner,low,3x30s,strength|stability,Low back pressed down
+Mountain climbers,core,anti-extension,"core, conditioning",bodyweight,beginner,low,3x30s,strength|stability,Shoulders over the hands
+External rotation with a band,accessory,external rotation,rotator cuff,band,beginner,low,3x15 each,hypertrophy|prehab,Elbow pinned to the side
+Cuban press,accessory,external rotation,"rotator cuff, rear delts",dumbbells,intermediate,low,3x12,hypertrophy|prehab,"Light weight, slow"
+Y-T-W raise,accessory,scapular control,lower traps,dumbbells,beginner,low,2x8 each letter,hypertrophy|prehab,"Thumbs up, light"
+Prone I-Y-T,accessory,scapular control,"lower traps, rear delts",bodyweight,beginner,low,2x10 each,hypertrophy|prehab,Lift from the shoulder blades
+Serratus wall slide,accessory,scapular upward rotation,serratus,wall,beginner,low,3x10,hypertrophy|prehab,"Forearms on the wall, reach up"
+Scapular push-up,accessory,scapular protraction,serratus,bodyweight,beginner,low,3x12,hypertrophy|prehab,"Arms straight, spread the blades"
+Neck curl and extension,accessory,neck strength,neck,plate or band,beginner,low,2x15 each,hypertrophy|prehab,"Slow, small load"
+Reverse Nordic,accessory,knee extension,"quads, hip flexors",bodyweight,intermediate,low,3x6,hypertrophy|prehab,Lean back with the hips straight
+Poliquin step-up,accessory,knee extension,"VMO, knee",bodyweight,beginner,low,3x12 each,hypertrophy|prehab,"Heel raised, knee over the toes"
+Hip flexor raise,accessory,hip flexion,hip flexors,band,beginner,low,3x12 each,hypertrophy|prehab,Lift the knee above the hip
+Single-leg balance reach,accessory,balance,"ankles, hips",bodyweight,beginner,low,3x8 each,hypertrophy|prehab,Reach in three directions
+Grip crusher,accessory,grip,forearms,gripper,beginner,low,3x10 each,hypertrophy|prehab,"Full close, hold one second"
+Plate pinch,accessory,grip,"thumb, forearms",plates,beginner,low,3x20s,hypertrophy|prehab,Smooth side out
+Dead hang,accessory,"grip, shoulders","grip, lats",pull-up bar,beginner,low,3x30-60s,hypertrophy|prehab,Relaxed shoulders
+Wrist roller,accessory,grip,forearms,wrist roller,beginner,low,3 ups and downs,hypertrophy|prehab,Arms straight out
+Reverse wrist curl,accessory,wrist extension,forearm extensors,dumbbells,beginner,low,3x20,hypertrophy|prehab,"Light, full range"
+Toe yoga,accessory,foot strength,foot intrinsics,bodyweight,beginner,low,2x10,hypertrophy|prehab,"Lift the big toe, then the others"
+Short foot exercise,accessory,foot strength,arch,bodyweight,beginner,low,3x10,hypertrophy|prehab,"Shorten the foot, toes relaxed"
+Ankle hops with a band,accessory,ankle stability,ankles,band,beginner,low,3x15,hypertrophy|prehab,Quiet landings
+Band face pull-apart,accessory,posture,"rear delts, mid traps",band,beginner,low,3x20,hypertrophy|prehab,Pull to the forehead
+World's greatest stretch,mobility,dynamic mobility,"hips, thoracic spine",bodyweight,beginner,low,2x5 each,mobility|recovery,"Lunge, elbow to instep, rotate up"
+Hip 90/90 switches,mobility,hip rotation,hips,bodyweight,beginner,low,2x10,mobility|recovery,"Sit tall, rotate the knees side to side"
+Couch stretch,mobility,hip extension,"hip flexors, quads",wall,beginner,low,2x60s each,mobility|recovery,Squeeze the glute of the back leg
+Pigeon stretch,mobility,hip external rotation,"glutes, hips",bodyweight,beginner,low,2x60s each,mobility|recovery,Square the hips
+Deep squat hold,mobility,ankle and hip mobility,"ankles, hips",bodyweight,beginner,low,3x45s,mobility|recovery,"Heels down, elbows push the knees"
+Cat-cow,mobility,spinal mobility,spine,bodyweight,beginner,low,2x10,mobility|recovery,Move one segment at a time
+Thoracic spine rotation,mobility,thoracic mobility,upper back,bodyweight,beginner,low,2x10 each,mobility|recovery,Open book from side-lying
+Thread the needle,mobility,thoracic mobility,"upper back, shoulders",bodyweight,beginner,low,2x8 each,mobility|recovery,Follow the hand with your eyes
+Foam roller thoracic extension,mobility,thoracic mobility,upper back,foam roller,beginner,low,2x10,mobility|recovery,Hands behind the head
+Shoulder dislocates,mobility,shoulder mobility,shoulders,PVC pipe or band,beginner,low,2x12,mobility|recovery,"Wide grip, straight arms"
+Sleeper stretch,mobility,shoulder internal rotation,rear shoulder,bodyweight,beginner,low,2x45s each,mobility|recovery,Gentle pressure only
+Doorway pec stretch,mobility,shoulder extension,chest,doorway,beginner,low,2x45s each,mobility|recovery,Elbow at shoulder height
+Lat stretch on a bench,mobility,shoulder flexion,lats,bench,beginner,low,2x45s,mobility|recovery,Sit back into the hips
+Hamstring floss,mobility,nerve glide,hamstrings,bodyweight,beginner,low,2x10 each,mobility|recovery,"Move gently, no forcing"
+Standing hamstring stretch,mobility,hip flexion,hamstrings,bodyweight,beginner,low,2x45s each,mobility|recovery,Hinge with a flat back
+Frog stretch,mobility,hip abduction,adductors,bodyweight,beginner,low,2x60s,mobility|recovery,Rock back gently
+Butterfly stretch,mobility,hip abduction,adductors,bodyweight,beginner,low,2x45s,mobility|recovery,Knees fall open
+Knee-to-wall ankle mobilization,mobility,ankle dorsiflexion,ankles,wall,beginner,low,2x10 each,mobility|recovery,Heel stays down
+Calf stretch,mobility,ankle dorsiflexion,calves,wall,beginner,low,2x45s each,mobility|recovery,Straight and bent knee
+Child's pose,mobility,spinal flexion,"lower back, lats",bodyweight,beginner,low,2x60s,mobility|recovery,Breathe into the back
+Jefferson curl light,mobility,spinal mobility,"hamstrings, spine",dumbbell,advanced,low,2x5,mobility|recovery,Bodyweight to 10 lb only
+Cossack squat mobility,mobility,hip mobility,adductors,bodyweight,beginner,low,2x6 each,mobility|recovery,Slow side to side
+Spiderman lunge,mobility,hip mobility,"hip flexors, adductors",bodyweight,beginner,low,2x5 each,mobility|recovery,Elbow to the instep
+Leg swings,mobility,dynamic mobility,hips,wall,beginner,low,2x15 each direction,mobility|recovery,"Relaxed, growing range"
+Arm circles,mobility,dynamic mobility,shoulders,bodyweight,beginner,low,2x15 each direction,mobility|recovery,Small to big
+Foam rolling quads,mobility,soft tissue,quads,foam roller,beginner,low,60s each,mobility|recovery,"Slow, pause on tight spots"
+Foam rolling glutes,mobility,soft tissue,glutes,foam roller,beginner,low,60s each,mobility|recovery,Cross the ankle over the knee
+Lacrosse ball upper back release,mobility,soft tissue,upper back,lacrosse ball,beginner,low,60s each side,mobility|recovery,Lean into it gently
+Diaphragmatic breathing,mobility,recovery,"diaphragm, nervous system",bodyweight,beginner,low,5 min,mobility|recovery,"Belly rises first, slow exhale"
+Legs up the wall,mobility,recovery,nervous system,wall,beginner,low,5 min,mobility|recovery,Slow breathing

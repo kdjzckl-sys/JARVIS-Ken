@@ -36,13 +36,13 @@ import studio_lib as L  # noqa: E402
 import keywords as K    # noqa: E402
 
 TOP_KEYS = {"brand", "template", "hook", "cards", "stat", "quote", "outro", "kicker", "secondsPerCard",
-            "music", "caption", "hashtags"}
+            "music", "caption", "hashtags", "firstComment"}
 SCENE_KEYS = {"imagePrompt", "video", "videoStartFrom", "scrim", "hardCut"}
 CARD_KEYS = {"text", "sub"} | SCENE_KEYS
 STAT_KEYS = {"value", "label", "source"} | SCENE_KEYS
 QUOTE_KEYS = {"text", "attribution"} | SCENE_KEYS
 CAPS = {"hook": 120, "outro": 240, "kicker": 60, "caption": 2200, "text": 160, "sub": 200, "imagePrompt": 400,
-        "value": 24, "label": 160, "source": 160, "attribution": 80}
+        "value": 24, "label": 160, "source": 160, "attribution": 80, "firstComment": 300}
 CLIP_RE = re.compile(r"^clips/[A-Za-z0-9_-]+\.mp4$")
 TAG_RE = re.compile(r"^#?[A-Za-z0-9_]{2,40}$")
 CTRL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
@@ -115,10 +115,12 @@ def sanitize(spec, brand):
     if tmpl not in ("points", "stat", "quote"):
         errs.append("template must be points | stat | quote")
     out["template"] = tmpl
-    for k in ("hook", "outro", "caption"):
+    for k in ("hook", "outro", "caption", "firstComment"):
         out[k] = _clean_str(spec.get(k, ""), CAPS[k], k, errs)
         if not out[k]:
             errs.append("%s is required" % k)
+    if out.get("firstComment") and re.search(r"https?://|www\.", out["firstComment"], re.I):
+        errs.append("firstComment contains a link (the packet never carries a URL the agent wrote)")
     if spec.get("kicker"):
         out["kicker"] = _clean_str(spec["kicker"], CAPS["kicker"], "kicker", errs)
     cards = spec.get("cards") or []
@@ -225,7 +227,7 @@ def build_order(brand, lane, row, cfg):
     A("")
     A("## Output: exactly two files, nothing else")
     A("")
-    A("1. `%s/spec.json` - ONE JSON object matching `jarvis-reels/src/schema.ts` (contract: `.claude/commands/reel.md` step 2). Overwrite it if it exists." % wd)
+    A("1. `%s/spec.json` - ONE JSON object matching `jarvis-reels/src/schema.ts` (contract: `.claude/commands/reel.md` step 2), plus ONE studio field, `firstComment`: the comment Kenneth pins under the post, <= 300 characters, no link, restating the CTA with the same keyword and adding no new claim or figure. Overwrite the file if it exists." % wd)
     A("2. `%s/provenance.json` - `{\"figures\": [{\"figure\": \"$10,936\", \"kind\": \"sourced\", \"source_file\": \"bin/newsletter/bodies/11-the-10936.html\", \"shown_as\": \"MBA, Q2 2026\"}]}`. One entry for EVERY number or number word the viewer reads (hook, cards, stat, outro, caption). kind = `sourced` (the repo file must contain the figure, and `shown_as` must appear on the reel or in the caption), `illustrative` (the reel or caption must say ILLUSTRATIVE or example), or `not_a_claim` (a list count or a time of day; give a `note`). No figures: write `{\"figures\": []}`." % wd)
     A("")
     A("Do NOT write anything under `JARVIS/wiki/` (a brief there wakes the pagani watcher and autoresearch, and both spend), do not edit inbox.md, state files, ledgers or the queue, and do not call enqueue.mjs or render.mjs: the studio renders through its own guarded stage.")
@@ -271,11 +273,13 @@ def build_order(brand, lane, row, cfg):
     A("")
     if tpl:
         A("Template file: `%s`%s. %s" % (tpl, "" if tpl == v2 else " (the v2 file `%s` has not landed; use it instead the moment it exists)" % v2,
-                                          ("Use row `%s`." % row) if row else "Pick the ONE row that fits the %s lane and the Remotion templates (points | stat | quote); say which row in the caption-free `kicker` only if it helps the viewer, never as a label." % lane))
+                                          ("Use row `%s`." % row) if row else "Pick the ONE row that fits the %s lane and the Remotion templates (points | stat | quote), and record it in provenance.json as `\"row\": \"<row id>\"` (never on screen)." % lane))
     else:
         A("No template file exists yet (looked for: %s). Draft from your ledger and the reading below." % ", ".join(b["templates"]))
+    A("")
+    A("Budget: this run has a hard dollar ceiling and the first attempt (2026-10-13, midas) spent all of it reading before it wrote anything. This order plus the template file are enough. Aim for about 8 tool calls: read the template, check the keyword, write both files, lint, fix once. Write the files EARLY, then improve them.")
     if reading:
-        A("Read if useful: " + ", ".join("`%s`" % p for p in reading) + ".")
+        A("Background, read ONLY if a rule above is unclear (each read costs): " + ", ".join("`%s`" % p for p in reading) + ".")
     if missing:
         A("Not on disk yet (do not wait for them): " + ", ".join("`%s`" % p for p in missing) + ".")
     A("")
@@ -376,11 +380,13 @@ def cmd_accept(brand):
             L.append_event("accept", brand=brand, ok=False, why="keyword " + why)
             return 2
     os.makedirs(d)
+    first_comment = clean.pop("firstComment", "")   # packet copy, not a render field
     L.write_json(os.path.join(d, "spec.json"), clean)
     L.write_json(os.path.join(d, "provenance.json"), prov)
     meta = {"id": rid, "brand": brand, "lane": order.get("lane"), "template_file": order.get("template_file"),
-            "row": order.get("row"), "order_sha": order.get("order_sha"), "agent": L.config()["brands"][brand]["spec_agent"],
-            "keyword": kw, "created": datetime.datetime.now().isoformat(timespec="seconds"), "status": "spec",
+            "row": order.get("row") or (prov.get("row") if isinstance(prov.get("row"), str) else None), "order_sha": order.get("order_sha"), "agent": L.config()["brands"][brand]["spec_agent"],
+            "keyword": kw, "first_comment": first_comment,
+            "created": datetime.datetime.now().isoformat(timespec="seconds"), "status": "spec",
             "dropped_keys": dropped}
     L.write_json(os.path.join(d, "meta.json"), meta)
     arch = os.path.join(d, "work")

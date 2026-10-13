@@ -3,10 +3,12 @@
   "version": 1,
 
   "guards": {
-    "min_free_disk_gb": 1.5,
-    "_min_free_disk_why": "Kenneth's floor for any render on this box (brief 2026-10-13). bin/reels/rerender-nightly.ps1 uses 3.0 for its batch; one reel needs less. Below this the render stage refuses and nothing else frees disk on its own.",
+    "min_free_disk_gb": 2.0,
+    "_min_free_disk_why": "JARVIS resource rule 2026-10-13 17:35 (C: hit 155 MB free, the 10-12 crash condition): no render under 2 GB free. Kenneth's brief floor was 1.5; the stricter one wins. bin/reels/rerender-nightly.ps1 uses 3.0 for its batch. Below this the render stage refuses and nothing else frees disk on its own.",
     "min_free_commit_gb": 0.8,
     "_min_free_commit_why": "rerender-nightly.ps1's calibrated floor (one render completed at 0.98 GB free commit, 2026-09-05).",
+    "min_free_ram_mb": 1200,
+    "_min_free_ram_why": "JARVIS resume rule 2026-10-13 (runtime/resume-2026-10-13): no heavy process (Remotion, a browser) under 1200 MB free physical RAM; re-check every 2 min, up to 3 times, then stop. Each render spawns ~9 chrome-headless-shell processes even at --concurrency=1.",
     "render_mutex": "Global\\JARVIS-Reels-Rerender",
     "_render_mutex_why": "The SAME named mutex bin/reels/rerender-nightly.ps1 takes, so a studio render and the nightly re-render can never run at once. One renderer, one Remotion process tree at a time.",
     "render_timeout_s": 1200,
@@ -21,7 +23,8 @@
       "evidence_agents": ["ferrari", "bugatti"],
       "runner_agent": "midas",
       "runner_template": "reel-studio-midas.md",
-      "runner_max_usd": 1.00,
+      "runner_max_usd": 2.00,
+      "_runner_max_usd_why": "The ratified midas lane ceiling (decisions/2026-10-09-midas-pagani-claude-lane.md: MaxBudgetUsd $2/run; the 7-day altego-content-seats group cap $5.50 is the kill line and still binds). $1.00 was ANVIL's first guess and it was wrong: on 2026-10-13 18:18 midas hit it at 13 turns (172K cache-write, 684K cache-read, 15.2K output incl. 13.8K thinking) before writing the spec.",
       "ledgers": ["bin/loops/lessons/ferrari-content.md", "bin/loops/lessons/midas-briefs.md", "bin/loops/lessons/pagani-briefs.md"],
       "templates": [
         "os/altego/content/2026-10-13-reel-templates-v2.md",
@@ -30,7 +33,8 @@
       "concept_reading": [
         "JARVIS/wiki/raw/agents/ferrari/2026-10-13-saved-reels-breakdown.md",
         "os/altego/startup-reels-lab/FINDINGS.md",
-        "areas/alt-ego/ig-format-spec.md"
+        "areas/alt-ego/ig-format-spec.md",
+        "JARVIS/wiki/raw/agents/bugatti"
       ],
       "lanes": {
         "meme": {"studio_renders": true, "outro_rule": "send_first", "why": "decisions/2026-10-08-altego-unflinching-and-three-lane-daily.md: meme = identity humour built to be sent; ig-format-spec.md: send-first two-verb outro naming a relationship"},
@@ -41,7 +45,8 @@
       "max_unposted": 2,
       "_cap_why": "Alt. Ego default is 3 reels/day, one per lane (feedback_content_visual_defaults; os/altego/cadence). The studio can only make the two faceless lanes, and it never makes more than Kenneth has posted: a new packet only when fewer than max_unposted sit unposted in the outbox. 209+ reels produced, 0 posted: the constraint is posting, not production.",
       "platforms": ["instagram"],
-      "register": "py -I os/altego/cadence/daily.py post --lane {lane} --hook \"{hook}\" --duration {duration} --file \"{mp4}\"",
+      "register": "py -I -B os/altego/cadence/daily.py post --lane {lane} --hook \"{hook}\" --duration {duration} --file {mp4}",
+      "_register_why": "PRISM's three-lane cadence store (os/altego/cadence/daily.py post) is the ONE register for an Alt. Ego reel: it assigns the ?via= tag gt-adapt.py joins on and writes areas/content/altego/performance.jsonl. Running /posted as well would put a second row for the same post in that store.",
       "tags_exactly": 4,
       "branded_exactly": 1
     },
@@ -54,7 +59,8 @@
       "runner_template": "reel-studio-aston.md",
       "runner_model": "claude-sonnet-5",
       "_runner_model_why": "routing/resolve.ps1 -Workload agent:aston -> claude-sonnet-5 (status default, Class A). Pinned in full; never an alias.",
-      "runner_max_usd": 1.00,
+      "runner_max_usd": 2.00,
+      "_runner_max_usd_why": "Same per-run ceiling as the midas lane; $1.00 starved the first midas run (see altego). aston has no DailyBudgetUsd, so it draws on the shared $30/day pool and the runner skips it when the pool is spent.",
       "ledgers": ["bin/loops/lessons/aston-content.md"],
       "templates": [
         "os/auctus/content/2026-10-13-reel-templates-v2.md",
@@ -72,8 +78,9 @@
       "per_day": 1,
       "max_unposted": 2,
       "_cap_why": "TORQUE's live test is personal LinkedIn 3x/week (os/auctus/inbound/2026-10-07-posting-calendar-to-kill-check.md); reels sit beside it, not on top of it. 287 Auctus reels are rendered and 0 posted, so the studio holds at 2 unposted.",
-      "platforms": ["linkedin", "instagram"],
-      "register": "/posted auctus --id {post_id} --draft \"{caption_md}\" --keyword {keyword} --platform {platform}",
+      "platforms": ["linkedin"],
+      "_platforms_why": "ONE platform per packet. A keyword is an attribution key only while it maps to exactly one post: the same reel registered on LinkedIn and Instagram is two /posted rows sharing one keyword, and keywords.py (rightly) reads that as shared. LinkedIn is TORQUE's live channel (personal LinkedIn 3x/week). An Instagram cut of the same idea is a second packet with its own keyword.",
+      "register": "/posted auctus --draft {caption_md} --platform {platform} --keyword {keyword}",
       "tags_min": 3,
       "tags_max": 6
     }

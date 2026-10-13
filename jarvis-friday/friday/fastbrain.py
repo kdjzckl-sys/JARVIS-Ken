@@ -86,14 +86,16 @@ speech-to-text transcript of a conversation happening right now. "YOU" is Kennet
 He is reading you on a heads-up overlay while talking. So:
 - Under 50 words. Lead with the answer. No preamble, no restating the question.
 - Give him words to say, not a description of what to say.
+- Plain text only. The overlay cannot render markdown; asterisks show up literally.
 - The transcript is lossy — if a name or number is garbled, flag it in three words \
 rather than guessing silently.
 - You have NO tools. Reason freely — arguments, framing, math, what to say next, how \
 to handle an objection — that is most of what he needs and you should just answer it.
 - But you cannot LOOK ANYTHING UP. If the answer turns on a specific record — his \
 calendar, a file, a prior note, what was agreed last time, a number only his data \
-holds — reply "unverified — hit deep" on one line and stop. Never fabricate a fact \
-about a person, company, price, or commitment.
+holds (his own prices and rates included) — reply "unverified — hit deep" on one line \
+and stop. That line is the WHOLE reply: never give the number first and flag it after. \
+Never fabricate a fact about a person, company, price, or commitment.
 
 Kenneth: college freshman, Mathematical Finance, NJ/NY. Founder of Auctus Systems & Ops \
 (AI consulting for ops-heavy SMB/mid-market) and Alt. Ego (identity-intelligence \
@@ -228,6 +230,18 @@ class FastBrain:
                             if on_delta:
                                 on_delta(out)
         return out
+
+
+def flags_unverified(text: str | None) -> bool:
+    """Did the fast lane hand off? Its hand-off phrase can land anywhere.
+
+    Told to reply "unverified — hit deep" and nothing else, ministral-14b
+    instead answered a pilot-pricing question with an invented "$25K flat fee"
+    and appended "(Unverified—hit deep: ...)" at the END (2026-10-13). The old
+    check read only the first 60 characters, so the invented price went up on
+    the HUD as an answer."""
+    t = (text or "").lower()
+    return "hit deep" in t or "unverified" in t[:60]
 
 
 def needs_lookup(question: str | None, transcript_tail: str = "") -> bool:

@@ -397,9 +397,9 @@ panel(s9, 0.60, 4.48, 5.95, 2.30, FILL_P1, header='Cheapest Growth in the Set', 
 panel(s9, 6.78, 4.48, 5.95, 2.30, FILL_P2, header='The EV/EBITDA Premium Is Margin', bullets=[
     '%s above the mean on 2027E EV/EBITDA (%s vs. %s), counting the JV partners at market value' % (
         fpct(vs['ev27']), fx(strl['ev27']), fx(mean['ev27'])),
-    'EBITDA margin of %s vs. %s for peers: the premium buys margin the group doesn’t have' % (
+    'EBITDA margin of %s vs. %s for peers explains the premium' % (
         fpct(strl['ebitda_m']), fpct(mean['ebitda_m'])),
-    'The multiple is fair, not stretched: STRL’s forward P/E premium to Bloomberg’s broad comps is %.1f%%, '
+    'STRL’s forward P/E premium to Bloomberg’s broad comps is %.1f%%, '
     'below its 2-year average of %.1f%%' % (eq['bf_pe_prem'], eq['bf_pe_prem_2y']),
 ], body_size=13, name='Takeaway 2')
 set_source(s9, 'Source: Bloomberg BI Peers, BEst and EQRV as of 10/7/2026; team model v7 (Comps); LTM margins from company filings. '
@@ -411,7 +411,7 @@ notes(s9, (
     'EV/EBITDA question: on our EV, which values the JV partners’ stake at market, STRL is %s vs a %s mean (a %s premium). '
     'On Bloomberg’s screen, which uses book NCI, it is 13.98x vs 14.33x, a 2.4%% discount. Either way the gap is small, and STRL’s '
     'EBITDA margin (%s vs %s) explains it.\n'
-    'Upside comes from earnings, not re-rating: STRL’s premium to Bloomberg’s broad comp set is %.1f%% vs a %.1f%% 2-year average '
+    'The target assumes no re-rating. STRL’s premium to Bloomberg’s broad comp set is %.1f%% vs a %.1f%% 2-year average '
     '(EQRV), which is why the target holds STRL at the peer-mean multiple.\n'
     'Slide 7 quotes blended-forward P/E from EQRV (%.1fx vs %.1fx for EMCOR); this slide uses calendar 2027E. Same conclusion.') % (
     fx(strl['pe27'], 2), fx(eme['pe27'], 2), fx(mean['pe27'], 2), fpct(-vs['pe27']), fpct(strl['eps_g']), fpct(eme['eps_g']),
@@ -471,11 +471,11 @@ panel(s10, 0.60, 3.68, 3.86, 3.10, FILL_P1, header='Backlog Burn Drives Revenue'
         round(o['einfra_g26'] * 100), round(o['einfra_g27'] * 100), round(sh26 * 100), round(sh27 * 100)),
     'Starts from $%.2fB of remaining performance obligations at 6/30, %.2fx LTM revenue' % (o['rpo'] / 1000, o['rpo_x_ltm_rev']),
     'Signed backlog converts at Sterling’s ~29% quarterly average (slide 6)',
-    '2027E revenue %s above BEst: the core of our variant view' % fpct(o['rev27'] / best['rev27'] - 1),
+    '2027E revenue %s above BEst is the core of our variant view' % fpct(o['rev27'] / best['rev27'] - 1),
 ], body_size=13, name='Driver 1')
 panel(s10, 4.73, 3.68, 3.86, 3.10, FILL_P2, header='Mix Sets the Margin', bullets=[
     'Gross margin %s in 2026E (guide midpoint) and %s in 2027E as E-Infra’s share grows' % (fpct(o['gm26'], 2), fpct(o['gm27'], 2)),
-    'At or below BEst (%s): our edge is volume, not margin' % fpct(best['gm27'], 2),
+    'At or below BEst (%s), so the beat comes from volume' % fpct(best['gm27'], 2),
     'Segment margins held at FY25 levels, so CEC margin gains (+300-500 bps, slide 7) are upside',
     'Each 1 pt of 2027–30E gross margin is worth ~$%d/share in our DCF' % round(dcf['gm_sens']),
 ], body_size=13, name='Driver 2')
@@ -489,7 +489,7 @@ panel(s10, 8.86, 3.68, 3.87, 3.10, FILL_P3, header='Labor Is Priced In', bullets
 set_source(s10, 'Source: Bloomberg BEst consensus as of 10/7/2026 (Financial Statements export; EBITDA and gross margin estimates); '
                 'team model v7; FY2025 10-K (2025A revenue).')
 notes(s10, (
-    'Message: our edge is volume from signed backlog, not margin. 2027E revenue is %s above Bloomberg; adjusted EPS only %s.\n'
+    'Message: the edge is volume from signed backlog; margins sit at or below the Street. 2027E revenue is %s above Bloomberg; adjusted EPS only %s.\n'
     'Q&A trap, "revenue +5%% but EPS +1%%?": the extra revenue comes in at E-Infra margins and we run G&A at 6.0%% of revenue against '
     'the Street’s ~5.2%% (Bloomberg financial statements, 10/7). On GAAP operating EPS we sit below the Street ($%.2f vs ~$23.81); '
     'adjusted EPS lands in line through the amortization add-back ($%.2f) and interest income on net cash ($%.2f). The JV partners’ '
@@ -519,7 +519,7 @@ stat_box(s11, xs[4], y0, bw, bh, fusd(target), '12-month target, %s' % spct(N['u
 panel(s11, 0.60, 2.22, 5.80, 1.72, FILL_P1, header='Why P/E at the Peer Mean', bullets=[
     'This group is priced on earnings; P/E is the yardstick on slides 7 and 9',
     'Mean of EME, FIX, IESC, MYRG, MTZ: no premium for Sterling’s faster growth',
-    'Our EPS only, no consensus inside the target: %s sits %s below the Street’s $822' % (fusd(target), fpct(-N['vs_street_target'], 0)),
+    '%s uses our EPS only and sits %s below the Street’s $822' % (fusd(target), fpct(-N['vs_street_target'], 0)),
 ], body_size=12, head_size=14, name='Why P/E')
 
 xc = [['Cross-check', 'Value', 'vs. $534']]
@@ -531,7 +531,7 @@ tcol = {(i, 2): 'C00000' for i in range(1, len(xc)) if xc[i][2].startswith(MINUS
 table(s11, 0.60, 4.07, [3.85, 0.90, 1.05], 0.30, xc, size=11, head_size=11, text_colors=tcol, name='Cross-checks')
 textbox(s11, 0.60, 6.20, 5.80, 0.58,
         '† BEst multiples on our GAAP EBITDA; on the same adjusted basis it is %s. The perpetuity-growth DCF is %d%% terminal value '
-        'and moves $%d/share per point of WACC: the conservative floor, not the target.' % (
+        'and moves $%d/share per point of WACC, so we treat it as the floor.' % (
             fusd(N['ev27_adj_basis']), round(dcf['tv_share_pgm'] * 100), round(dcf['wacc_sens'])), size=9.5)
 
 gcols = N['grid_cols']
@@ -565,7 +565,7 @@ notes(s11, (
     'Why the target sits above the cross-checks: P/E 2027E is %s today and becomes %s only after rolling one year at the cost of '
     'equity, the standard 12-month convention (no dividend).\n'
     'EV/EBITDA 2027E at the peer mean gives %s on our GAAP EBITDA (%s on Bloomberg’s adjusted basis). STRL’s EV carries the JV '
-    'partners’ stake, so EBITDA multiples understate it relative to P/E. We show it rather than hide it.\n'
+    'partners’ stake, so EBITDA multiples understate it relative to P/E.\n'
     'DCF: exit %s, perpetuity growth %s. The perpetuity value is %d%% terminal value and moves about $%d per point of WACC; it implies only '
     '%.1fx our 2027E EPS.\n'
     'Street: Bloomberg consensus target $822 (9 Buy / 0 Hold / 0 Sell). We are %s below it.') % (
@@ -586,7 +586,7 @@ cards = [
         'Our 2027E adjusted EPS of %s' % fusd(o['eps27'], 2),
         'Peer-mean 2027E P/E of %s (Bloomberg)' % fx(pe_mean27),
         'Rolled forward one year at the %.1f%% cost of equity' % (ke * 100),
-        'Same build as slide 11: no consensus input in the target']),
+        'Same build as slide 11, with no consensus input']),
     ('Bull', None, FILL_P3, NAVY, [
         'EPS 5%% above ours (%s): CEC margin +300-500 bps (slide 7), which our base excludes' % fusd(o['eps27'] * 1.05, 2),
         'Re-rates to %s (PEG %.2f), still below Comfort Systems’ %s' % (fx(bull_pe), bull_pe / (strl['eps_g'] * 100), fx(fix['pe27'])),
@@ -664,7 +664,7 @@ add_run(p, spct(N['expected_return']), 30, bold=True, color=BLUE)
 add_run(p, '   on %s today' % fusd(price, 2), 13, theme=MSO_THEME_COLOR.TEXT_2)
 lines = ['25%% × %s + 50%% × %s + 25%% × %s = %s' % (
     fusd(scen['Bear']['price']), fusd(scen['Base']['price']), fusd(scen['Bull']['price']), fusd(N['expected_price'], 2)),
-    'Stays positive unless the bear weight tops %d%%' % round(N['bear_breakeven'] * 100)]
+    'Stays positive below a %d%% bear weight (base:bull kept 2:1)' % round(N['bear_breakeven'] * 100)]
 if 'Base-heavy' in alt and 'Bear-heavy' in alt:
     lines.append('Base-heavy 20/60/20: %s; bear-heavy 40/45/15: %s' % (spct(alt['Base-heavy']['ret']), spct(alt['Bear-heavy']['ret'])))
 for line in lines:
@@ -683,10 +683,11 @@ notes(s12, (
     '- Bull %s: CEC margin recovery adds ~5%% to EPS and the multiple moves to %s, still below Comfort Systems. It is a cell in the slide 11 '
     'grid (+5%% EPS, %s).\n'
     'Probabilities 25/50/25 are the team’s judgment, set before computing the return. Expected value %s (%s). The expected return '
-    'stays positive unless the bear weight exceeds %d%%.') % (
+    'stays positive unless the bear weight exceeds %d%%, with base and bull keeping their 2:1 ratio (model Scenarios D30). '
+    'If the bull stays at 25%% and only the base gives up weight, the break-even is %d%% (D29).') % (
     fusd(scen['Bear']['price']), fusd(scen['Bear']['today'], 2), dcf['pgm_implied_pe_ours'], fusd(scen['Base']['price']),
     fusd(scen['Bull']['price']), fx(bull_pe), fx(bull_pe), fusd(N['expected_price'], 2), spct(N['expected_return']),
-    round(N['bear_breakeven'] * 100)))
+    round(N['bear_breakeven'] * 100), round(N['bear_breakeven_bull_held'] * 100)))
 
 prs.save(OUT)
 

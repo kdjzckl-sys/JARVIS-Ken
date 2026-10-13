@@ -1,0 +1,11 @@
+{
+  "wordmark": "MUSTER",
+  "footer": "Prototype on public data. Not investment advice.",
+  "scenes": [
+    { "kind": "text", "seconds": 3.4, "tag": "USASPENDING.GOV", "big": "Same company. $8.7B or $2.8B.", "sub": "Defense contract dollars, 90 days to 10 Jul 2026." },
+    { "kind": "stat", "seconds": 5.6, "value": "$8.7B", "label": "General Dynamics, counting the shipyards USAspending lists under it as parent.", "source": "usaspending.gov, DoD awards A-D, 12 Apr to 10 Jul 2026, queried 13 Oct 2026." },
+    { "kind": "stat", "seconds": 5.6, "value": "$2.8B", "label": "Counting only recipients whose legal name says General Dynamics.", "source": "usaspending.gov, same search, same window." },
+    { "kind": "text", "seconds": 5.0, "big": "Electric Boat. Bath Iron Works. NASSCO.", "sub": "None of their legal names says General Dynamics." },
+    { "kind": "text", "seconds": 5.4, "tag": "MUSTER", "big": "Who got paid. Every line, with its source.", "sub": "Prototype on public data. Get the weekly tape: link in bio." }
+  ]
+}

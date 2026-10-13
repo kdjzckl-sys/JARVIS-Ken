@@ -1,0 +1,11 @@
+# Reel Studio media and scratch never enter git. The auto-commit Stop hook runs a blind
+# `git add -A`, which is how a 157 MB contacts.json and a 194 MB remotion exe killed the
+# off-box backup (2026-09-22). Specs, gates, packets (json/md) stay tracked.
+*.mp4
+*.jpg
+*.png
+*.webm
+*.log
+.tmp-*
+state/dryrun/
+work/*/order.md

@@ -5,9 +5,10 @@ keypress — invisible to whatever you are screen-sharing. Same idea as Cluely,
 built into JARVIS instead of being a separate silo, so mid-call it can reach the
 calendar, the vault, and every other connector the fleet already runs.
 
-Status: **built and verified on this box.** 90 selftest checks green, capture
-live on both channels, both answer lanes measured end to end. Not yet
-Ultron-gated.
+Status: **built and verified on this box.** 155 selftest checks green, capture
+live on both channels, both answer lanes measured end to end (re-verified
+2026-10-13, when every pinned fast-lane model had died; see `fastbrain.py`).
+Not yet Ultron-gated.
 
 ```
   say "start meeting"  ─┐
@@ -15,8 +16,8 @@ Ultron-gated.
   a calendar event     ─┘                    ├─▶ whisper ──▶ transcript
   POST /arm            ─┘            system ─┘                    │
                                                                   ▼
-                                       Ctrl+Alt+Space  ──▶  fast lane   ~1–5s
-                                       Ctrl+Alt+D      ──▶  deep lane   ~30–70s
+                                       Ctrl+Alt+Space  ──▶  fast lane   ~1–3s
+                                       Ctrl+Alt+D      ──▶  deep lane   ~15–50s
                                                                   │
                                                                   ▼
                                                             HUD (hidden from
@@ -55,8 +56,20 @@ Measured on this box, 2026-08-04, same prompt:
 
 | Lane | Engine | Latency | Tools |
 |---|---|---|---|
-| fast | Cerebras `gpt-oss-120b` → Groq `llama-3.3-70b` → Mistral large → NVIDIA 8B | **0.3–5s** | none |
-| deep | `claude -p` + MCP connectors | **30–70s** | calendar, vault, Read/Grep |
+| fast | Mistral `ministral-14b` → Mistral small → NVIDIA `gpt-oss-20b` → Cerebras (402 until a card is attached) | **~1–3s** (1.2s model / 1.5s wall, end-to-end pass 2026-10-13) | none |
+| deep | `claude -p` + MCP connectors | **~14–41s** model, 22–50s wall (2026-10-13, box under load from sibling agents; 30–70s on 2026-08-04) | calendar, vault, Read/Grep |
+
+Model pins rot — on 2026-10-13 every id in the original chain was dead (402,
+403, 410). `python selftest.py --live` probes each pin with one synthetic
+prompt. If the whole fast chain is down anyway, the deep lane answers instead
+of an error, labelled `(fast lane down)`.
+
+The fast answer is painted once, when it is complete, not streamed. On
+2026-10-13 `ministral-14b` answered a pricing question with an invented
+"$25K flat fee" and put its `unverified — hit deep` hand-off at the end;
+streamed, the number was on the HUD before the flag arrived. The hand-off
+phrase is now caught anywhere in the answer: the HUD says it is checking and
+the deep lane answers. Auto-assist never paints a flagged answer.
 
 `claude -p` cold start alone is ~22s bare and ~32s with one MCP server attached.
 That is not a live assistant. So the reflex key (`Ctrl+Alt+Space`) runs the fast
@@ -97,7 +110,7 @@ or directly:
 ```powershell
 ..\jarvis-voice\.venv\Scripts\python.exe -m friday
 ..\jarvis-voice\.venv\Scripts\python.exe -m friday --devices   # audio device report
-..\jarvis-voice\.venv\Scripts\python.exe selftest.py           # 90 checks, no keys, no network
+..\jarvis-voice\.venv\Scripts\python.exe selftest.py           # 155 checks, no keys, no network
 ```
 
 ## Using it
@@ -232,7 +245,7 @@ in `jarvis-voice`, was out of scope for this build, and is deliberately not made
 
 ```
 config.yaml            every knob, every default documented
-selftest.py            90 checks — no keys, no network, no audio device needed
+selftest.py            155 checks — no keys, no network, no audio device needed
 friday/
   app.py               wire-up: HUD on the main thread, everything else behind it
   session.py           the state machine — arm, transcribe, answer, recap

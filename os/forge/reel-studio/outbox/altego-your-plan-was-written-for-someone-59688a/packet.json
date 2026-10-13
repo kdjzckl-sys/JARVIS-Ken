@@ -1,0 +1,32 @@
+{
+  "id": "altego-your-plan-was-written-for-someone-59688a",
+  "brand": "altego",
+  "lane": "d2c",
+  "platform": "instagram",
+  "hook": "your plan was written for someone else.",
+  "keyword": "ownplan",
+  "seconds": 9.856,
+  "first_comment": "take the free read. built week by week from who you actually are, not a template made for everyone else. (//ownplan)",
+  "caption": "your plan was written for someone else.\n\nthe Higher-Self plan builds week by week from who you actually are — not a downloaded template made for everyone else. (//ownplan)\n\ntake the free read. link in bio.\n\n#higherself #selfdevelopment #personalgrowth #altego\n",
+  "files": {
+    "mp4": "os/forge/reel-studio/outbox/altego-your-plan-was-written-for-someone-59688a/reel.mp4",
+    "cover": "os/forge/reel-studio/outbox/altego-your-plan-was-written-for-someone-59688a/cover.jpg",
+    "caption_md": "os/forge/reel-studio/outbox/altego-your-plan-was-written-for-someone-59688a/caption.md",
+    "first_comment": "os/forge/reel-studio/outbox/altego-your-plan-was-written-for-someone-59688a/first-comment.txt"
+  },
+  "gates": {
+    "passed": 4,
+    "total": 4,
+    "figures": 0,
+    "judge": "eval-gate: PASS - score=92/70 [sourcing=92] :: No figures, statistics or results are claimed at all - the copy only describes what the Higher-Self plan does, so nothing requires a source, though the garbled dash characters and the unattributed 'free read' offer keep it just short of flawless. | sour",
+    "judge_model": "claude-opus-5",
+    "at": "2026-10-13T18:45:26"
+  },
+  "agent": "midas",
+  "template_file": "os/altego/content/2026-10-12-reel-templates.md",
+  "created": "2026-10-13T18:45:27",
+  "posted": false,
+  "posted_row": null,
+  "never": "The studio never posts. Kenneth posts by hand; LinkedIn and Instagram stay manual by hard rule.",
+  "register": "py -I -B os/altego/cadence/daily.py post --lane d2c --hook \"your plan was written for someone else.\" --duration 9.856 --file os/forge/reel-studio/outbox/altego-your-plan-was-written-for-someone-59688a/reel.mp4"
+}

@@ -228,6 +228,40 @@ try {
     return out;
   });
   console.log('CHECKS', JSON.stringify(checks, null, 1));
+
+  // ---- Catalogs (Google Sheets -> import-catalogs.mjs -> /assets/data/catalogs) ----
+  await p.waitForFunction(() => window.aeCatalogItems && aeCatalogItems('gym').length && aeCatalogItems('hobbies').length, null, { timeout: 15000 }).catch(() => {});
+  const cat = await p.evaluate(() => {
+    const out = { hobbiesLoaded: aeCatalogItems('hobbies').length, gymLoaded: aeCatalogItems('gym').length };
+    goTo('higher', 'hobbies'); if (window.switchHigherScreen) switchHigherScreen('hobbies');
+    renderHigherHobbies();
+    out.datalist = document.querySelectorAll('#hobby-catalog option').length;
+    const before = Object.assign({}, state.hexagon);
+    document.getElementById('hobby-input').value = 'guitar';
+    addHobby();
+    const hs = ENGINE.getHigher('hobbies') || [];
+    const g = hs[hs.length - 1];
+    out.addedHobby = g && { name: g.name, practiceTarget: g.practiceTarget, milestone: g.milestone, axis: g.axis };
+    if (g) checkInHobby(g.id);
+    out.hexSkillBefore = before.skill; out.hexSkillAfter = state.hexagon.skill;
+    out.hobbyCard = ((document.querySelector('#hs-hobbies-list .hobby-meta:last-of-type') || document.querySelector('#hs-hobbies-list')) || {}).innerText;
+    const plans = {};
+    [['beginner', 'gym', 'Build muscle mass', ''], ['intermediate', 'home', 'Get leaner / lose body fat', ''], ['advanced', 'bodyweight', 'Sport-specific performance', 'basketball']].forEach(([lvl, eq, goal, sport]) => {
+      const plan = _clientRuleGymPlan({ goal, daysPerWeek: '5', sport, level: lvl, equipment: eq });
+      attachGymExercises(plan, { goal, level: lvl, equipment: eq, sport });
+      plans[lvl + '/' + eq] = plan.week.filter(d => !d.rest).map(d => d.target + ': ' + (d.exercises || []).map(x => x.name + ' ' + x.rx).join(', '));
+    });
+    out.plans = plans;
+    goTo('higher', 'gym'); if (window.switchHigherScreen) switchHigherScreen('gym');
+    document.getElementById('gym-level').value = 'intermediate';
+    document.getElementById('gym-equipment').value = 'gym';
+    generateTrainingPlan();
+    return out;
+  });
+  await p.waitForTimeout(2500);
+  cat.sessionsRendered = await p.evaluate(() => ({ days: document.querySelectorAll('#hs-gym-sessions .gym-session').length, exercises: document.querySelectorAll('#hs-gym-sessions .gym-ex-list li').length, todayOpen: !!document.querySelector('#hs-gym-sessions .gym-session.today[open]') }));
+  console.log('CATALOGS', JSON.stringify(cat, null, 1));
+  await p.screenshot({ path: OUT + 'e2e-' + tag + '-gym-sessions.png' });
   // The checks above switch worlds synchronously; wait out the world crossfade or the
   // shot catches two screens half-faded on top of each other.
   await p.waitForTimeout(1500);

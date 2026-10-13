@@ -1,0 +1,328 @@
+{
+ "fmt": "BM",
+ "account": "tksworldhq_tt",
+ "channel_url": "https://www.tiktok.com/@tksworldhq",
+ "platform": "youtube",
+ "listed_n": 35,
+ "median_views_listed": 580,
+ "format_regex": ".",
+ "collected": "2026-10-13 18:41",
+ "metrics_source": "yt-dlp public flat listing of /shorts, logged out",
+ "rows": [
+  {
+   "id": "7671057458529406216",
+   "views": 391,
+   "duration": "60",
+   "title": "",
+   "ratio": 0.674,
+   "in_format": false,
+   "url": "https://www.youtube.com/shorts/7671057458529406216"
+  },
+  {
+   "id": "7671067781353327892",
+   "views": 370,
+   "duration": "33",
+   "title": "TKS Showcase",
+   "ratio": 0.638,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7671067781353327892"
+  },
+  {
+   "id": "7671072599849454869",
+   "views": 373,
+   "duration": "24",
+   "title": "POV:",
+   "ratio": 0.643,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7671072599849454869"
+  },
+  {
+   "id": "7671064991503715604",
+   "views": 324,
+   "duration": "14",
+   "title": "Will you try?",
+   "ratio": 0.559,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7671064991503715604"
+  },
+  {
+   "id": "7671046282655386900",
+   "views": 374,
+   "duration": "29",
+   "title": "",
+   "ratio": 0.645,
+   "in_format": false,
+   "url": "https://www.youtube.com/shorts/7671046282655386900"
+  },
+  {
+   "id": "7668165663906860309",
+   "views": 420,
+   "duration": "20",
+   "title": "",
+   "ratio": 0.724,
+   "in_format": false,
+   "url": "https://www.youtube.com/shorts/7668165663906860309"
+  },
+  {
+   "id": "7667668998049271058",
+   "views": 796,
+   "duration": "7",
+   "title": "wrong answers only..",
+   "ratio": 1.372,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7667668998049271058"
+  },
+  {
+   "id": "7668157943594126613",
+   "views": 386,
+   "duration": "14",
+   "title": "",
+   "ratio": 0.666,
+   "in_format": false,
+   "url": "https://www.youtube.com/shorts/7668157943594126613"
+  },
+  {
+   "id": "7667667026374167816",
+   "views": 794,
+   "duration": "49",
+   "title": "Her Voice",
+   "ratio": 1.369,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7667667026374167816"
+  },
+  {
+   "id": "7667666183402900754",
+   "views": 580,
+   "duration": "62",
+   "title": "How would you play chess?",
+   "ratio": 1.0,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7667666183402900754"
+  },
+  {
+   "id": "7667842137978916114",
+   "views": 19800,
+   "duration": "74",
+   "title": "Check the link in our Bio! ",
+   "ratio": 34.138,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7667842137978916114"
+  },
+  {
+   "id": "7667272413943483669",
+   "views": 360,
+   "duration": "47",
+   "title": "Will this be you 10,001th Reason not to.. #tks #extracurricular @hunt...",
+   "ratio": 0.621,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7667272413943483669"
+  },
+  {
+   "id": "7667252694419131668",
+   "views": 335,
+   "duration": "15",
+   "title": "The truth is..",
+   "ratio": 0.578,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7667252694419131668"
+  },
+  {
+   "id": "7667269163789896980",
+   "views": 404,
+   "duration": "15",
+   "title": "POV: you",
+   "ratio": 0.697,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7667269163789896980"
+  },
+  {
+   "id": "7667240217840995604",
+   "views": 349,
+   "duration": "10",
+   "title": "Will you?",
+   "ratio": 0.602,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7667240217840995604"
+  },
+  {
+   "id": "7666258163179605268",
+   "views": 414,
+   "duration": "41",
+   "title": "Stay Tuned  ",
+   "ratio": 0.714,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7666258163179605268"
+  },
+  {
+   "id": "7665753633572556053",
+   "views": 923,
+   "duration": "54",
+   "title": "How many could you guess?",
+   "ratio": 1.591,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7665753633572556053"
+  },
+  {
+   "id": "7665404586991160597",
+   "views": 805,
+   "duration": "14",
+   "title": "You gotta dream. ",
+   "ratio": 1.388,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7665404586991160597"
+  },
+  {
+   "id": "7663129056606473492",
+   "views": 642,
+   "duration": "61",
+   "title": "The home for ambitious teens.",
+   "ratio": 1.107,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7663129056606473492"
+  },
+  {
+   "id": "7663131499914333461",
+   "views": 599,
+   "duration": "8",
+   "title": "Tag that chill mentor/ teacher of yours�",
+   "ratio": 1.033,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7663131499914333461"
+  },
+  {
+   "id": "7663127077129866517",
+   "views": 813,
+   "duration": "55",
+   "title": "We just released an episode where a 14 year old TKS student interview...",
+   "ratio": 1.402,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7663127077129866517"
+  },
+  {
+   "id": "7663036276928531733",
+   "views": 719,
+   "duration": "36",
+   "title": "We asked Maya, a current TKS student, how she has changed since joini...",
+   "ratio": 1.24,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7663036276928531733"
+  },
+  {
+   "id": "7663022889578384661",
+   "views": 546,
+   "duration": "47",
+   "title": "A lot can change in 10 months�",
+   "ratio": 0.941,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7663022889578384661"
+  },
+  {
+   "id": "7663011022311116052",
+   "views": 549,
+   "duration": "70",
+   "title": "Which AI tool is your favorite?",
+   "ratio": 0.947,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7663011022311116052"
+  },
+  {
+   "id": "7663008671793777941",
+   "views": 731,
+   "duration": "52",
+   "title": "Meet Verity - a TKS student from Vancouver ",
+   "ratio": 1.26,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7663008671793777941"
+  },
+  {
+   "id": "7662998497150471444",
+   "views": 1150,
+   "duration": "305",
+   "title": "TKS Dubai Showcase Recap",
+   "ratio": 1.983,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7662998497150471444"
+  },
+  {
+   "id": "7662447251960319252",
+   "views": 570,
+   "duration": "72",
+   "title": "TKS Director reads application answers.. ",
+   "ratio": 0.983,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7662447251960319252"
+  },
+  {
+   "id": "7661523061828586773",
+   "views": 571,
+   "duration": "59",
+   "title": "Have Questions? Join us!",
+   "ratio": 0.984,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7661523061828586773"
+  },
+  {
+   "id": "7660900076667194645",
+   "views": 87200,
+   "duration": "12",
+   "title": "What are you waiting for?",
+   "ratio": 150.345,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7660900076667194645"
+  },
+  {
+   "id": "7660555244484463892",
+   "views": 544,
+   "duration": "55",
+   "title": "Ambitious teens, now is the right time to apply for our program. Chec...",
+   "ratio": 0.938,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7660555244484463892"
+  },
+  {
+   "id": "7540814396226882821",
+   "views": 1274,
+   "duration": "40",
+   "title": "TKS isn�t a finish line. It�s the wind in your sails.  #YouthProgram...",
+   "ratio": 2.197,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7540814396226882821"
+  },
+  {
+   "id": "7540425698578631992",
+   "views": 1624,
+   "duration": "56",
+   "title": "Attention: TKS families have entered the chat  #YouthProgram #Fu...",
+   "ratio": 2.8,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7540425698578631992"
+  },
+  {
+   "id": "7538568445751840056",
+   "views": 1489,
+   "duration": "7",
+   "title": " DIY�ed my destiny #FutureLeaders #ChangeMakers #Teenager #YouthPr...",
+   "ratio": 2.567,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7538568445751840056"
+  },
+  {
+   "id": "7538192769571933496",
+   "views": 1618,
+   "duration": "46",
+   "title": " Moonshots: because �meh� isn�t a legacy. #Moonshot #Teenager #Chang...",
+   "ratio": 2.79,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7538192769571933496"
+  },
+  {
+   "id": "7537820733595061560",
+   "views": 674,
+   "duration": "32",
+   "title": "No competition. Just collective glow-ups.  #Teenager #ChangeMakers #...",
+   "ratio": 1.162,
+   "in_format": true,
+   "url": "https://www.youtube.com/shorts/7537820733595061560"
+  }
+ ]
+}

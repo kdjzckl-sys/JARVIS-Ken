@@ -1,0 +1,8 @@
+{
+  "note": "Founder launch reel queue. Rendered ONLY by render-queue.ps1, one at a time, under the Global\\JARVIS-Reels-Rerender mutex. Nothing here has been rendered by an agent.",
+  "items": [
+    { "id": "R1-clock", "composition": "CdClock", "props": null, "out": "out/cd-clock.mp4", "seconds": 25.0, "posts_on": "day-04 (WARRANT)" },
+    { "id": "R4-muster", "composition": "CdClock", "props": "cd-muster.props.json", "out": "out/cd-muster.mp4", "seconds": 25.0, "posts_on": "day-07 (MUSTER)" },
+    { "id": "R3-earlywarning", "composition": "CdEarlyWarning", "props": null, "out": "out/cd-earlywarning.mp4", "seconds": 24.4, "posts_on": "day-08 (WARRANT)" }
+  ]
+}

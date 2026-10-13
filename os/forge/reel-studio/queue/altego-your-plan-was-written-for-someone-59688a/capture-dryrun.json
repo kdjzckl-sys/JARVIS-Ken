@@ -1,0 +1,46 @@
+{
+  "id": "altego-your-plan-was-written-for-someone-59688a",
+  "brand": "altego",
+  "at": "2026-10-13T18:47:13",
+  "fixture": "os/forge/reel-studio/state/dryrun/altego-your-plan-was-written-for-someone-59688a",
+  "checks": [
+    {
+      "name": "register (daily.py post, fixture)",
+      "pass": true,
+      "detail": "registered 2026-10-13-d2c-ep1  lane=d2c slot=morning via=altdotego-ep1 at 2026-10-13 18:47"
+    },
+    {
+      "name": "row carries a ?via= tag",
+      "pass": true,
+      "detail": "via='altdotego-ep1' id='2026-10-13-d2c-ep1'"
+    },
+    {
+      "name": "row is unmeasured (no outcome written)",
+      "pass": true,
+      "detail": "outcome_value=None"
+    },
+    {
+      "name": "gt-adapt.py ran on the fixture",
+      "pass": true,
+      "detail": "gt-adapt[altego]: rows=0 measured=0 winners=0 duds=0 store=no rows - store not written BLOCKED: via-readout.mjs prints a terminal table only; no file to read. Contract below."
+    },
+    {
+      "name": "[GT] adapter state is the documented one",
+      "pass": true,
+      "detail": "no view row; adapter says BLOCKED (os/altego/attribution/via-snapshot.json absent: PRISM's via-readout --json contract)"
+    },
+    {
+      "name": "real stores + real [GT] view untouched",
+      "pass": true,
+      "detail": "changed: none"
+    },
+    {
+      "name": "test row removed with the fixture",
+      "pass": true,
+      "detail": "os/forge/reel-studio/state/dryrun/altego-your-plan-was-written-for-someone-59688a"
+    }
+  ],
+  "altego_blocked": true,
+  "pass": true,
+  "fixture_removed": true
+}

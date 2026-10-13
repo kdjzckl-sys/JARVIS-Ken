@@ -1,0 +1,45 @@
+{
+ "queried": "2026-10-13",
+ "window": [
+  "2026-04-12",
+  "2026-07-10"
+ ],
+ "recipients": 51,
+ "name_basis": 2754729169.69,
+ "all_basis": 8662831793.07,
+ "ratio": 3.14,
+ "top_recipients": [
+  {
+   "name": "ELECTRIC BOAT CORPORATION",
+   "amount": 2861274331.14
+  },
+  {
+   "name": "BATH IRON WORKS CORPORATION",
+   "amount": 1715578685.49
+  },
+  {
+   "name": "NATIONAL STEEL AND SHIPBUILDING COMPANY",
+   "amount": 887921386.41
+  },
+  {
+   "name": "GENERAL DYNAMICS LAND SYSTEMS INC.",
+   "amount": 725496593.17
+  },
+  {
+   "name": "GENERAL DYNAMICS OTS (WILKES BARRE), LLC",
+   "amount": 544018811.84
+  },
+  {
+   "name": "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC.",
+   "amount": 390822728.2
+  },
+  {
+   "name": "METRO MACHINE CORP.",
+   "amount": 388649752.0
+  },
+  {
+   "name": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+   "amount": 299862017.4
+  }
+ ]
+}

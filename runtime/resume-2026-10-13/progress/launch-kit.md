@@ -1,0 +1,17 @@
+STATUS: DONE
+- 16:40 brief written by JARVIS (resume after 16:17 reboot)
+- 16:45 ANVIL picked up; founder-launch/ absent, starting fresh per resume block
+- 16:55 inventory done: decision, MEMORY, distribution/2026-10-13 (SEND-PACK, VERIFY, profile-kit, reels PLAN/captions/RENDER-QUEUE), defense-intel (POSITIONING, channels, TEST-PLAN, content, site), warrant/launch (POSITIONING, channels, 10 posts, 4 carousels, site v4). Findings: WARRANT site v4 CTA = "Request a readiness review" (banned) -> not a landing page as-is; bin/reels/rerender-nightly.ps1 is PRISM-owned and spec-only (cannot render Cd compositions) -> queue via own runner sharing its Global\JARVIS-Reels-Rerender mutex; jarvis-reels is outside ANVIL walls -> MUSTER reel uses CdClock + --props (25.0s). Berkshire briefs absent at 16:55.
+- 17:06 handles checked on logged-out x.com pages (200=taken, 404=not found): ken_lionel / kennethlionel_ / klionel not found; KennethLionel, kenlionel, kenneth_lionel, lionelkenneth taken
+- ~17:15 fresh first-party re-checks done -> founder-launch/checks/recheck.py + recheck.json (9/9 USAspending rows match live, LMT $0 + $1.17B twin lines confirmed, AVAV/HII/PLTR revenue match SEC, KEV 2025 = 245 entries / 99 vendors) and checks/recheck_gd.py + recheck_gd.json (GD 90d $2.75B name vs $8.66B parent, 3.14x)
+- ~17:20 tool facts verified: Tally free = unlimited forms/submissions, hidden fields (free), redirect, self email notifications; Instagram 5 bio links (Apr 2023); Netlify Drop no-account deploy
+- ~17:35 static assets rendered -> founder-launch/assets/render.py + out/ (X banner 1500x500, X chart GD 1600x900 palette validated, 7 MUSTER IG cards, WARRANT carousels A/B/D + 2 single cards; containment + overlap asserts pass; proof sheet reviewed)
+- ~17:45 reel queue staged (not run): founder-launch/reels/queue.json + render-queue.ps1 (shares Global\JARVIS-Reels-Rerender mutex, disk>=3GB + RAM>=1200MB gates, parse OK, pure ASCII) + cd-muster.props.json (CdClock --props, 25.0s)
+- ~17:50 JARVIS resource rule applied: C: 1.23 GB free (<2 GB) -> NO further renders; PNGs already done (2.2 MB kit total); deleted assets/out/_proof.png scratch. No subagents launched in this run.
+- ~17:55 capture spec written -> founder-launch/capture/CAPTURE-SPEC.md (Tally per venture; neither existing site is the landing page; founder hub staged)
+- ~18:05 berkshire briefs FINAL read (muster 17:54, warrant 17:15). Capture spec rewired to their gates: Role = single-choice seat list, qualifier = berkshire's verbatim question; WARRANT adds Company size (one flagged deviation from 5-field cap). Hub page + set_form_ids.py written. content.py (all postable copy) written; stock-move wording removed per berkshire guardrail.
+- ~18:25 checks/gate.py passing: 126 postable pieces -> slop 0.0 on all, X <=280, bio <=160, banned-string scan clean, NIA line on every company-naming MUSTER piece. Report: checks/gate-report.md
+- ~18:35 log/score.py written (berkshire gates, Class C); --selftest PASS
+- ~18:40 registry.json status facts updated for warrant + defense-intel; build_days.py generated days/day-01..14.md, links.md, 14-DAY-PLAN.md, X-ACCOUNT-KIT.md, REELS.md, checks/CHECKS.md; MEASURE.md written with verbatim berkshire quotes; README.md
+- 18:50 set_form_ids.py tested on a temp copy (deleted); render-queue.ps1 -DryRun OK (nothing rendered; dry log deleted); os/forge/MEMORY.md appended. DONE.
+- Note: earlier lines carried estimated times that ran ahead of the clock (written as 18:45/19:15/19:35); corrected to approximate (~) times above.

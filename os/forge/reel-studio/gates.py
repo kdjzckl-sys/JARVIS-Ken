@@ -280,7 +280,7 @@ def resolve_model(workload):
 
 def run_judge(d, rid, spec, prov, meta, cfg):
     art = os.path.join(d, "sourcing-artifact.md")
-    L.write_text(art, judge_artifact(rid, spec, prov, meta))
+    L.write_text(art, judge_artifact(rid, spec, prov, meta), bom=True)   # eval-gate.ps1 is PS 5.1
     model = resolve_model(cfg["sourcing"]["judge_workload"])
     if not model or not model.startswith("claude-"):
         return {"ran": False, "exit": None, "error": "routing/resolve.ps1 gave no full model id for %s" % cfg["sourcing"]["judge_workload"]}
@@ -329,6 +329,8 @@ def run_one(rid, skip_judge=False):
         return 2
     prov = L.read_json(os.path.join(d, "provenance.json"), {}) or {}
     meta = L.read_json(os.path.join(d, "meta.json"), {}) or {}
+    if meta.get("first_comment"):
+        spec = dict(spec, firstComment=meta["first_comment"])   # gated as published copy
     uses = K.corpus()
     g1, row = g_readability(rid, spec, d)
     g2 = g_motion(rid, spec, d, row["total_seconds"], cfg)
@@ -338,14 +340,19 @@ def run_one(rid, skip_judge=False):
     res = {"id": rid, "at": datetime.datetime.now().isoformat(timespec="seconds"), "pass": all(g["pass"] for g in gates),
            "gates": gates}
     L.write_json(os.path.join(d, "gates.json"), res)
+    j = g4.get("judge") or {}
+    # exit 2 = the judge could not RUN (routing, CLI, network). That is infrastructure, not
+    # a verdict on the reel, so the reel stays `rendered` and the next run retries it.
+    rc = 2 if (not skip_judge and not res["pass"] and not j.get("ran") and j.get("error")) else (0 if res["pass"] else 1)
+    if meta and meta.get("status") in ("rendered", "gated", "gate_failed"):
+        meta["status"] = {0: "gated", 1: "gate_failed", 2: "rendered"}[rc]
+        meta["gates_at"] = res["at"]
+        L.write_json(os.path.join(d, "meta.json"), meta)
     for g in gates:
         bad = [c["name"] for c in g["checks"] if not c["pass"]]
         print("gate %-11s %s%s" % (g["gate"], "PASS" if g["pass"] else "FAIL", ("  failed: " + ", ".join(bad)) if bad else (" (pre-pass only)" if g.get("prepass_only") else "")))
-    L.append_event("gates", id=rid, passed=res["pass"], failed=[g["gate"] for g in gates if not g["pass"]])
-    j = g4.get("judge") or {}
-    if not skip_judge and not res["pass"] and g4["checks"] and not j.get("ran") and j.get("error"):
-        return 2
-    return 0 if res["pass"] else 1
+    L.append_event("gates", id=rid, passed=res["pass"], failed=[g["gate"] for g in gates if not g["pass"]], exit=rc)
+    return rc
 
 
 # ------------------------------------------------------------------ survey (Class C only)
@@ -405,7 +412,45 @@ def survey(brands):
     return 0
 
 
+def hard_check(ids):
+    """goals/auctus-content.md HARD CONSTRAINTS 1 and 2, per cockpit-queue reel, for
+    bin/loops/gates/content-drop.ps1. Prints one JSON object {id: {clean, why}}; exit 0
+    when it ran (the verdicts are in the JSON), 2 when it could not read the queue.
+      1 = no $/%/time figure in the visible copy without stat.source or an illustrative label
+      2 = a //keyword in the CAPTION that no other reel, packet or posted row uses
+    Same definitions as the survey and the studio's own gates; one implementation."""
+    if not os.path.isdir(L.REELS_QUEUE):
+        print(json.dumps({"error": "no queue at %s" % L.rel(L.REELS_QUEUE)}))
+        return 2
+    cfg = L.config()
+    uses = K.corpus()
+    out = {}
+    for rid in ids:
+        spec = L.read_json(os.path.join(L.REELS_QUEUE, rid, "spec.json")) if L.safe_id(rid) else None
+        if not spec:
+            out[rid] = {"clean": False, "why": ["no readable spec.json"]}
+            continue
+        why = []
+        vis = visible_text(spec)
+        st = spec.get("stat") if isinstance(spec.get("stat"), dict) else {}
+        labelled = any(m in vis.lower() for m in cfg["sourcing"]["illustrative_markers"])
+        if HARD_FIG.search(vis) and not (st or {}).get("source") and not labelled:
+            why.append("C1 unsourced $/%%/time figure: %s" % HARD_FIG.search(vis).group(0))
+        kw = L.extract_keyword(spec.get("caption") or "", "")
+        if not kw:
+            why.append("C2 no //keyword in the caption")
+        else:
+            ok, msg = K.check(kw, self_id=rid, uses=uses)
+            if not ok:
+                why.append("C2 keyword %s %s" % (kw, msg[:80]))
+        out[rid] = {"clean": not why, "why": why}
+    print(json.dumps(out, ensure_ascii=True))
+    return 0
+
+
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "--hard":
+        return hard_check(sys.argv[2:])
     ap = argparse.ArgumentParser()
     ap.add_argument("id", nargs="?")
     ap.add_argument("--skip-judge", action="store_true")

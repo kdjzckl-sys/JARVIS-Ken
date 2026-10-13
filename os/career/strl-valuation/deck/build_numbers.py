@@ -120,7 +120,10 @@ for r, name in ((6, 'Bear'), (7, 'Base'), (8, 'Bull')):
     scen.append({'name': name, 'method': v('Scenarios', 'C%d' % r), 'today': v('Scenarios', 'D%d' % r),
                  'price': v('Scenarios', 'F%d' % r), 'prob': v('Scenarios', 'G%d' % r), 'ret': v('Scenarios', 'H%d' % r)})
 exp_price, exp_ret = v('Scenarios', 'F9'), v('Scenarios', 'H9')
-bear_breakeven = v('Scenarios', 'D29')
+# D30: base and bull keep their 2:1 ratio as the bear weight rises (the slide 12 headline, per the 10/13 v2 review).
+# D29: the bull held at 25% instead (Q&A backup).
+bear_breakeven = v('Scenarios', 'D30')
+bear_breakeven_bull_held = v('Scenarios', 'D29')
 alt = []
 for r in range(12, 29):
     lab = m['Scenarios']['B%d' % r].value
@@ -150,7 +153,8 @@ out = {'price': price, 'ke': ke, 'target': target, 'upside': v('Summary', 'D19')
        'comps': comps, 'mean': mean, 'vs_mean': vs_mean, 'pe_stats': pe_stats, 'ours': ours, 'best': best,
        'adj_ratio': adj_ratio, 'eqrv': eq, 'cross': cross, 'ev27_adj_basis': ev27_adj_basis, 'grid_cols': grid_cols,
        'grid_rows': grid_rows, 'grid_count_ok': grid_count_ok, 'scenarios': scen, 'expected_price': exp_price,
-       'expected_return': exp_ret, 'bear_breakeven': bear_breakeven, 'alt_probs': alt, 'dcf': dcf, 'wage': wage}
+       'expected_return': exp_ret, 'bear_breakeven': bear_breakeven,
+       'bear_breakeven_bull_held': bear_breakeven_bull_held, 'alt_probs': alt, 'dcf': dcf, 'wage': wage}
 json.dump(out, open(os.path.join(HERE, 'numbers.json'), 'w', encoding='utf-8'), indent=1, default=float)
 
 L = ['# STRL slides 9-12: numbers from the model of record (v7, recalculated)', '',
@@ -169,7 +173,8 @@ for g in grid_rows:
 L.append('')
 for s in scen:
     L.append('- %s: $%d (%+.1f%%), p=%.0f%% :: %s' % (s['name'], s['price'], s['ret'] * 100, s['prob'] * 100, s['method']))
-L.append('- Expected $%.2f (%+.1f%%); return turns negative above a %.1f%% bear weight' % (exp_price, exp_ret * 100, bear_breakeven * 100))
+L.append('- Expected $%.2f (%+.1f%%); return turns negative above a %.1f%% bear weight with base and bull at 2:1 '
+         '(%.1f%% if the bull holds at 25%%)' % (exp_price, exp_ret * 100, bear_breakeven * 100, bear_breakeven_bull_held * 100))
 for a in alt:
     L.append('  - %s (%.0f/%.0f/%.0f): $%.2f (%+.1f%%)' % (a['label'], a['bear'] * 100, a['base'] * 100, a['bull'] * 100, a['price'], a['ret'] * 100))
 L.append('')

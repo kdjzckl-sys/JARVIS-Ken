@@ -298,7 +298,8 @@
  ],
  "expected_price": 602.5,
  "expected_return": 0.12800254619661877,
- "bear_breakeven": 0.529061224489796,
+ "bear_breakeven": 0.5032222222222222,
+ "bear_breakeven_bull_held": 0.529061224489796,
  "alt_probs": [
   {
    "label": "Proposed (team assumption, rows 6-8)",

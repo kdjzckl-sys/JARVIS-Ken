@@ -517,7 +517,12 @@ elseif ($entry.Model) { $claudeArgs += @("--model", $entry.Model) }
 # back to a general-purpose subagent that never sees the agent definition. Under
 # --agent that deny is still right; it stops recursion. Entries without the flag
 # run exactly as before.
-if ($entry.RunAsAgent) { $claudeArgs += @("--agent", $Agent) }
+# A lane can opt in per PROMPT TEMPLATE ($JarvisTemplateRunAsAgent, registry.ps1),
+# because first-match resolution gives every lane of an agent its first entry's flags.
+# Reel Studio (2026-10-13): aston's weekly entry has no RunAsAgent, but its studio lane
+# must run AS aston so .claude/agents/aston.md (voice, no-fabrication) loads.
+$templateRunsAsAgent = $global:JarvisTemplateRunAsAgent -and ($global:JarvisTemplateRunAsAgent -contains $templateName)
+if ($entry.RunAsAgent -or $templateRunsAsAgent) { $claudeArgs += @("--agent", $Agent) }
 
 # ─── Foreground-only subagents ─────────────────────────────────────────────
 # In print mode the model can launch subagents/shells with run_in_background,

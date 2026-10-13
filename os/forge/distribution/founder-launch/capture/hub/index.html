@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kenneth Lionel</title>
+<meta name="description" content="Two ventures, tested in public before any product code: MUSTER and WARRANT.">
+<style>
+:root{--g:#0a0c10;--p:#111418;--l:#23272c;--ink:#ece8df;--dim:#9a9e9b;--fl:#ff5a36;--am:#f2a33a;
+--disp:'Arial Narrow','Helvetica Neue',Arial,sans-serif;--body:system-ui,-apple-system,'Segoe UI',sans-serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--g);color:var(--ink)}
+body{font:17px/1.55 var(--body);padding:0 16px}
+main{max-width:640px;margin:0 auto;padding:56px 0 40px}
+.eyebrow{font:13px var(--mono);letter-spacing:.2em;color:var(--dim);margin:0 0 10px}
+h1{font:700 44px/1.02 var(--disp);margin:0 0 12px}
+.lede{color:var(--dim);margin:0 0 32px}
+.card{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:22px;margin:0 0 16px}
+.card h2{font:700 26px var(--disp);letter-spacing:.14em;margin:0 0 6px}
+.m h2{color:var(--fl)}.w h2{color:var(--am)}
+.card p{margin:0 0 16px}
+.stage{font:13px var(--mono);color:var(--dim);margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;color:#0a0c10}
+.m .btn{background:var(--fl)}.w .btn{background:var(--am)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+footer{color:var(--dim);font-size:14px;border-top:1px solid var(--l);padding-top:18px;margin-top:28px}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">KENNETH LIONEL</p>
+  <h1>Demand first. Then build.</h1>
+  <p class="lede">I study math finance at Seton Hall. I'm testing two ideas in public before writing any product code. If the right people don't sign up, I stop and say so.</p>
+
+  <section class="card m">
+    <h2>MUSTER</h2>
+    <p class="stage">Prototype on public data</p>
+    <p>US defense contract dollars, traced to the public company that receives them, with a source on every line. The public record runs about 90 days behind, and every tape says so.</p>
+    <a class="btn" id="muster" href="https://tally.so/r/MUSTER_FORM_ID?src=web&amp;p=bio">Get the weekly tape</a>
+  </section>
+
+  <section class="card w">
+    <h2>WARRANT</h2>
+    <p class="stage">Concept stage. No customers yet.</p>
+    <p>For device and software makers on the EU Cyber Resilience Act clock: is an exploited vulnerability in your build, the fix, and proof it's closed. Your own representatives file every report. WARRANT never does.</p>
+    <a class="btn" id="warrant" href="https://tally.so/r/WARRANT_FORM_ID?src=web&amp;p=bio">Get notified</a>
+  </section>
+
+  <footer>
+    MUSTER is commentary on public records, not investment advice. WARRANT references to the Cyber Resilience Act are for orientation, not legal advice.<br>
+    Contact: <a href="mailto:kenneth.lionel73@gmail.com">kenneth.lionel73@gmail.com</a>
+  </footer>
+</main>
+<script>
+/* Copies the platform tag from this page's own URL (?src=x|li|ig) onto both buttons. Nothing is sent anywhere. */
+(function(){
+  try{
+    var s=new URLSearchParams(location.search).get('src');
+    if(!/^(x|li|ig)$/.test(s||'')) return;
+    ['muster','warrant'].forEach(function(id){
+      var a=document.getElementById(id), u=new URL(a.href);
+      u.searchParams.set('src',s); u.searchParams.set('p','bio'); a.href=u.toString();
+    });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

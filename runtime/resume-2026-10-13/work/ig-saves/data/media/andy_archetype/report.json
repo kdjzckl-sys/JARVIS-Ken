@@ -1,0 +1,24 @@
+{
+ "url": "https://www.instagram.com/reel/DctPioqKuNI/",
+ "duration_s": 13.3,
+ "fps": 30.0,
+ "size": "360x640",
+ "has_audio_stream": true,
+ "scene_threshold": 0.3,
+ "cuts_s": [
+  13.27
+ ],
+ "n_shots": 2,
+ "cuts_per_10s": 0.75,
+ "shot_lengths_s": [
+  13.27,
+  0.03
+ ],
+ "shot_frame_times_s": [
+  0.2
+ ],
+ "mean_volume_db": -16.8,
+ "max_volume_db": -1.0,
+ "silence_starts_s": [],
+ "silence_ends_s": []
+}

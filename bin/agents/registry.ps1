@@ -896,7 +896,22 @@ $global:JarvisTemplateDeliverable = @{
     #   _runner.ps1 -Agent midas -PromptTemplate midas-lane-probe.md -MaxBudgetUsd 0.50 -SkipScoring
     'midas-lane-probe.md'  = 'os\forge\probes\midas-lane-probe.md'
     'pagani-lane-probe.md' = 'os\forge\probes\pagani-lane-probe.md'
+    # Reel Studio concept lanes (2026-10-13, os/forge/reel-studio). The deliverable is
+    # the work-order spec, never a wiki brief: a midas brief in JARVIS/wiki/raw/agents/
+    # would wake the pagani watcher and autoresearch, and both spend. Run only by
+    # os/forge/reel-studio/studio.py, which passes -NoCache -SkipScoring -MaxBudgetUsd.
+    'reel-studio-aston.md' = 'os\forge\reel-studio\work\auctus\spec.json'
+    'reel-studio-midas.md' = 'os\forge\reel-studio\work\altego\spec.json'
 }
+
+# --- Per-template RunAsAgent (2026-10-13) ---------------------------------
+# _runner.ps1 passes `--agent <name>` when the entry has RunAsAgent OR the prompt
+# template is listed here. Per template, because an agent's other lanes (aston's
+# Tue/Fri weekly) must keep running exactly as before.
+$global:JarvisTemplateRunAsAgent = @(
+    'reel-studio-aston.md',
+    'reel-studio-midas.md'
+)
 
 
 # ─── Autoresearch improvement loop config ────────────────────────────────

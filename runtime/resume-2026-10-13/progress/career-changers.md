@@ -1,0 +1,23 @@
+STATUS: DONE
+- 16:40 brief written by JARVIS (resume after 16:17 reboot)
+- ~16:45 ferrari resumed; nothing survived per brief; output file os/altego/marketing/2026-10-13-career-changers-25-40.md not present -> starting fresh
+- 16:55 channel-evidence research agent launched in background -> work/career-changers/channel-evidence.md
+- 17:00 handle probe batch 1 done (work/career-changers/probe_yt.log, probe_tt.log); collector = work/career-changers/collect_niche.py (writes only to work dir, lab untouched)
+- 17:05 IG profile counts via facebookexternalhit UA og:description (works; post-level still walled). @altdotego = 9 followers / 0 posts today
+- 17:20 RAM gate passed (1876 MB); full collection running: 8 TikTok + 4 YT Shorts accounts -> work/career-changers/raw/ (collect_tt.log, collect_yt.log); scorer = work/career-changers/analyze_niche.py (imports lab analyze.py functions, writes only to work dir)
+- 17:30 collection PAUSED at 126 MB free (sibling peak); jerryjhlee collected (raw/tiktok_jerryjhlee.json), rest pending; my processes killed, sibling yt-dlp untouched
+- 17:45 RAM recovered (3213 MB); switched to work/career-changers/collect_flat.py (1 yt-dlp call/account, all ~35 posts, covers via oEmbed/ytimg); running flat_tt.log + flat_yt.log. labels.json started (jerryjhlee 8 rows)
+- 18:00 labels done: jerryjhlee, selfmademillennial (labels/<handle>.json). Rule: identity = names who viewer IS; first-person viewer quotes tagged voice=1 (sensitivity check)
+- 18:05 JARVIS resource rules applied: C: 1.23 GB < 2 GB -> flat collection STOPPED (my tree only). Collected: 8 TikTok (jerryjhlee, selfmademillennial, salarytransparentstreet, kencoleman, erinmcgoff, loewhaley, personalityhacker, wonsulting) + youtube_JeffSu. YT LindaRaynier/WorkItDaily/TiffanyUman PENDING (probe medians only).
+- 18:06 deleted thumbs (92 MB), mei, scraped html; sheets moved OUT of repo to %LOCALAPPDATA%/Temp/ferrari-cc-sheets and deleted after labeling. Repo work dir = 335 KB text only.
+- 18:08 labels done: jerryjhlee, selfmademillennial, salarytransparentstreet, kencoleman. Next: erinmcgoff, loewhaley, personalityhacker, wonsulting, JeffSu
+- 18:20 channel-evidence agent DONE (work/career-changers/channel-evidence.md). labels done: erinmcgoff
+- 18:28 labels done: loewhaley
+- 18:36 labels done: personalityhacker
+- 18:44 labels done: wonsulting (all 8 TikTok accounts labeled). Next: JeffSu (YT), then score
+- 18:52 labels done: JeffSu. All sheets deleted (no media left anywhere). Scoring next.
+- 18:58 scored: work/career-changers/niche_results.json (301 rows / 9 accts, 14 aged out). Headline: H01 identity 1.41x vs 1.0x P=0.69 OPEN; H19 secret 1.88x P=0.94 HOLDING; H18 contrarian 0.88x P=0.70 OPEN; H12 on-cam 1.00 vs 1.01 OPEN; H14 audio 1.0 vs 1.0 OPEN; N01 money 1.46x P=0.93. Robustness (robust.py) running.
+- 19:10 robustness done (robust.py output in task log; key: identity tilt = personalityhacker only; secret holds 7/9 LOO; on-cam share-rate reversal holds 9/9). cadence.py done (TikTok followers via HTTP). Writing deliverable os/altego/marketing/2026-10-13-career-changers-25-40.md
+- 19:25 deliverable written: os/altego/marketing/2026-10-13-career-changers-25-40.md (channel map, 12-account teardown, lab check w/ leave-one-out, 10 hooks, 3 plays). State log appended: areas/alt-ego/ferrari/state.md
+- 19:26 cleanup: no media anywhere (thumbs/sheets/mei deleted), no processes of mine running. Lineage kept (text only, ~820 KB): work/career-changers/{raw,labels,niche_results.json,channel-evidence.md,*.py,*.log}
+- PENDING (disk gate, not blocking): post-level decode for YT LindaRaynier / WorkItDaily / TiffanyUman (probe medians only)

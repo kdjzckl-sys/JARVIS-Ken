@@ -36,6 +36,17 @@
 #   -MaxBacklog N   cap on posting-ready-but-unposted reels for the brand.
 #                   -1 (default) = auto: Min x 7, one week of supply at the
 #                   daily bar. 0 = backlog check off (pure volume gate).
+#
+# HARD CONSTRAINTS 1 + 2 (2026-10-13, ANVIL, Reel Studio). goals/auctus-content.md says
+# a reel that breaks a hard constraint does not count toward the daily gate. Until now
+# this gate counted every rendered entry, so invented $/hour figures (157 live Auctus
+# reels) and the shared //workflow keyword (125 of 305 captions) met the bar daily. An
+# Auctus reel in the window now counts only when os/forge/reel-studio/gates.py --hard
+# says it is clean: (1) no $/%/time figure without stat.source or an illustrative label,
+# (2) a //keyword in the caption that no other reel, packet or posted row uses. One
+# implementation, shared with the studio's own gates. Fails CLOSED: if the check cannot
+# run, the window's Auctus reels count 0. The BACKLOG count is deliberately unchanged
+# (every posting-ready reel), so the hold stays engaged and volume cannot rise.
 # ASCII-only (PS 5.1 / ANSI).
 [CmdletBinding()]
 param(
@@ -58,6 +69,7 @@ $queue    = Join-Path $RepoRoot 'areas\reels\queue'
 
 $wanted  = if ($Brand -eq 'both') { @('auctus','altego') } else { @($Brand) }
 $count   = 0
+$auctusCands = New-Object System.Collections.ArrayList   # in-window Auctus reels, counted after the hard check
 $backlog = 0   # posting-ready (rendered|approved), never posted, any age
 if (Test-Path $queue) {
   Get-ChildItem -Path $queue -Directory | ForEach-Object {
@@ -76,17 +88,33 @@ if (Test-Path $queue) {
     # cockpit's mark_posted writes status "posted", so posted reels drop out.
     if ($st -eq 'rendered' -or $st -eq 'approved') { $backlog++ }
     if ($st -ne 'rendered') { return }   # only successfully rendered reels count
-    if ($created -ge $cutoff) { $count++ }
+    if ($created -ge $cutoff) { if ($b -eq 'auctus') { [void]$auctusCands.Add($_.Name) } else { $count++ } }
   }
 }
 
 $cap = if ($MaxBacklog -lt 0) { $Min * 7 } else { $MaxBacklog }
 if ($cap -gt 0 -and $backlog -gt $cap) {
   Write-Output ("content-drop[{0}]: HOLD - backlog {1} posting-ready reels unposted > cap {2}; production paused until posting brings it under the cap (today {3} / min {4}) [HOLD]" -f `
-    $Brand, $backlog, $cap, $count, $Min)
+    $Brand, $backlog, $cap, ($count + $auctusCands.Count), $Min)
   exit 0
 }
 
+$hardNote = ""
+if ($auctusCands.Count -gt 0) {
+  $hc = Join-Path $RepoRoot 'os\forge\reel-studio\gates.py'
+  $hcOut = $null; $hcExit = 99
+  $prevEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'   # PS 5.1: redirected stderr under Stop throws
+  try { $hcOut = & py -I -B $hc --hard @($auctusCands) 2>$null; $hcExit = $LASTEXITCODE } catch { $hcExit = 99 } finally { $ErrorActionPreference = $prevEap }
+  $v = $null
+  if ($hcExit -eq 0 -and $hcOut) { try { $v = ($hcOut | Out-String) | ConvertFrom-Json } catch { $v = $null } }
+  if ($v) {
+    $dirty = 0
+    foreach ($rid in $auctusCands) { $r = $v.$rid; if ($r -and $r.clean) { $count++ } else { $dirty++ } }
+    if ($dirty -gt 0) { $hardNote = " ($dirty in-window auctus reel(s) break HARD CONSTRAINT 1 or 2 and do not count)" }
+  } else {
+    $hardNote = " (hard-constraint check could not run, exit $hcExit; in-window auctus reels count 0, fail closed)"
+  }
+}
 $verdict = if ($count -ge $Min) { "OK" } else { "SHORT" }
-Write-Output ("content-drop[{0}]: {1} reels (<= {2}d) / min {3} [{4}]" -f $Brand, $count, $WindowDays, $Min, $verdict)
+Write-Output (("content-drop[{0}]: {1} reels (<= {2}d) / min {3} [{4}]" -f $Brand, $count, $WindowDays, $Min, $verdict) + $hardNote)
 if ($count -ge $Min) { exit 0 } else { exit 1 }

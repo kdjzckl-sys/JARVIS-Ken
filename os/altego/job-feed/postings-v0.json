@@ -1,0 +1,808 @@
+[
+  {
+    "id": "gh-coinbase-8187551",
+    "employer": "Coinbase",
+    "title": "Sales Intern",
+    "url": "https://www.coinbase.com/careers/positions/8187551?gh_jid=8187551",
+    "source": "greenhouse",
+    "stage": "student",
+    "areas": [
+      "sales",
+      "relationships"
+    ],
+    "archetypes": [
+      "warrior",
+      "lover",
+      "hero"
+    ],
+    "location": "New York, NY (hybrid)",
+    "remote": false,
+    "pay": "$40/hr",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-coinbase-8175514",
+    "employer": "Coinbase",
+    "title": "Learning & Development Intern",
+    "url": "https://www.coinbase.com/careers/positions/8175514?gh_jid=8175514",
+    "source": "greenhouse",
+    "stage": "student",
+    "areas": [
+      "education",
+      "mentorship"
+    ],
+    "archetypes": [
+      "caregiver"
+    ],
+    "location": "New York, NY (hybrid)",
+    "remote": false,
+    "pay": "$40/hr",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-coinbase-8175429",
+    "employer": "Coinbase",
+    "title": "Employee and Workplace Experience Intern",
+    "url": "https://www.coinbase.com/careers/positions/8175429?gh_jid=8175429",
+    "source": "greenhouse",
+    "stage": "student",
+    "areas": [
+      "culture",
+      "community",
+      "service"
+    ],
+    "archetypes": [
+      "lover",
+      "innocent",
+      "jester"
+    ],
+    "location": "New York, NY (hybrid)",
+    "remote": false,
+    "pay": "$40/hr",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-coinbase-8175360",
+    "employer": "Coinbase",
+    "title": "User Research Intern",
+    "url": "https://www.coinbase.com/careers/positions/8175360?gh_jid=8175360",
+    "source": "greenhouse",
+    "stage": "student",
+    "areas": [
+      "field-research",
+      "research"
+    ],
+    "archetypes": [
+      "sage",
+      "explorer"
+    ],
+    "location": "San Francisco, CA (hybrid)",
+    "remote": false,
+    "pay": "$60/hr",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-figma-6180005004",
+    "employer": "Figma",
+    "title": "Product Design Intern (2027)",
+    "url": "https://job-boards.greenhouse.io/figma/jobs/6180005004",
+    "source": "greenhouse",
+    "stage": "student",
+    "areas": [
+      "design",
+      "product",
+      "craft"
+    ],
+    "archetypes": [
+      "creator"
+    ],
+    "location": "New York, NY or San Francisco, CA",
+    "remote": false,
+    "pay": "$46/hr base, plus housing stipend and travel reimbursement",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-datadog-8108241",
+    "employer": "Datadog",
+    "title": "Product Management Intern",
+    "url": "https://careers.datadoghq.com/detail/8108241/?gh_jid=8108241",
+    "source": "greenhouse",
+    "stage": "student",
+    "areas": [
+      "product",
+      "strategy",
+      "technology"
+    ],
+    "archetypes": [
+      "sovereign",
+      "creator",
+      "magician"
+    ],
+    "location": "New York, NY",
+    "remote": false,
+    "pay": "$100,000-$110,000/yr (annualized, as posted)",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-hrt-7964062",
+    "employer": "Hudson River Trading",
+    "title": "Algorithm Development (Quant Research & Trading) Internship - Summer 2027",
+    "url": "https://www.hudsonrivertrading.com/careers/job/?gh_jid=7964062",
+    "source": "greenhouse",
+    "stage": "student",
+    "areas": [
+      "research",
+      "analysis",
+      "competitive"
+    ],
+    "archetypes": [
+      "sage",
+      "hero"
+    ],
+    "location": "New York, NY (also London, Singapore)",
+    "remote": false,
+    "pay": "$5,800/week base (New York)",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-tower-7368106",
+    "employer": "Tower Research Capital",
+    "title": "Venture Capital Intern (Part-time, Fall/Winter)",
+    "url": "https://job-boards.greenhouse.io/towerresearchcapital/jobs/7368106",
+    "source": "greenhouse",
+    "stage": "student",
+    "areas": [
+      "ventures",
+      "startups",
+      "research"
+    ],
+    "archetypes": [
+      "sage",
+      "explorer"
+    ],
+    "location": "New York, NY",
+    "remote": false,
+    "pay": "$500-$1,000/week (20 hrs/week)",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "lever-palantir-09846827",
+    "employer": "Palantir",
+    "title": "Privacy and Civil Liberties Software Engineer, Internship",
+    "url": "https://jobs.lever.co/palantir/09846827-b931-4a9f-bd64-c3bb8860187b",
+    "source": "lever",
+    "stage": "student",
+    "areas": [
+      "ethics",
+      "technology"
+    ],
+    "archetypes": [
+      "magician",
+      "innocent"
+    ],
+    "location": "New York, NY (onsite)",
+    "remote": false,
+    "pay": "$6,250/month (estimated)",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-robinhood-8193710",
+    "employer": "Robinhood",
+    "title": "Crypto Partnership Intern (Summer 2027)",
+    "url": "https://job-boards.greenhouse.io/robinhood/jobs/8193710",
+    "source": "greenhouse",
+    "stage": "student",
+    "areas": [
+      "relationships",
+      "client-work"
+    ],
+    "archetypes": [
+      "lover"
+    ],
+    "location": "New York, NY",
+    "remote": false,
+    "pay": "$33/hr (Zone 1)",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-pinterest-8140217",
+    "employer": "Pinterest",
+    "title": "UX Quantitative Research Intern (USA)",
+    "url": "https://www.pinterestcareers.com/jobs/8140217/ux-quantitative-research-intern-usa/",
+    "source": "greenhouse",
+    "stage": "student",
+    "areas": [
+      "research",
+      "analysis"
+    ],
+    "archetypes": [
+      "sage"
+    ],
+    "location": "Remote, US",
+    "remote": true,
+    "pay": "$11,000/month",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-flowtraders-8047166",
+    "employer": "Flow Traders",
+    "title": "Quantitative Trading Intern Summer 2027",
+    "url": "https://job-boards.greenhouse.io/flowtraders/jobs/8047166",
+    "source": "greenhouse",
+    "stage": "student",
+    "areas": [
+      "competitive",
+      "analysis"
+    ],
+    "archetypes": [
+      "sage",
+      "hero"
+    ],
+    "location": "New York, NY",
+    "remote": false,
+    "pay": "$150,000/yr base, prorated",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "wd-cdk-JR8930",
+    "employer": "CDK Global",
+    "title": "CDK Global Returnship Talent Community (16-week paid returnship)",
+    "url": "https://cdk.wd1.myworkdayjobs.com/en-US/CDK/job/Austin-TX-USA/CDK-Global-Returnship-Talent-Community_JR8930",
+    "source": "workday",
+    "stage": "coming-back",
+    "areas": [
+      "operations",
+      "technology",
+      "service"
+    ],
+    "archetypes": [
+      "sovereign",
+      "warrior",
+      "magician",
+      "innocent"
+    ],
+    "location": "Remote, US (or hybrid Austin TX / Hoffman Estates IL / Portland OR)",
+    "remote": true,
+    "pay": "$65,000-$85,500 base",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "cp-deloitte-370373",
+    "employer": "Deloitte",
+    "title": "Encore EPM/ERP Finance Functional-Technical Specialist (Encore return-to-work program)",
+    "url": "https://apply.deloitte.com/en_US/careers/JobDetail/Encore-EPM-ERP-Finance-Functional-Technical-Specialist/370373",
+    "source": "careers-page",
+    "stage": "coming-back",
+    "areas": [
+      "consulting",
+      "systems",
+      "technology"
+    ],
+    "archetypes": [
+      "sage",
+      "magician"
+    ],
+    "location": "Rosslyn, VA",
+    "remote": false,
+    "pay": "$88,600-$147,600 (Virginia range)",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-point72-8499113002",
+    "employer": "Point72",
+    "title": "Point72 Academy 2026-2027 Investment Analyst Program for Experienced Professionals - US",
+    "url": "https://job-boards.greenhouse.io/point72/jobs/8499113002",
+    "source": "greenhouse",
+    "stage": "changing-careers",
+    "areas": [
+      "research",
+      "analysis",
+      "competitive"
+    ],
+    "archetypes": [
+      "sage",
+      "hero"
+    ],
+    "location": "New York, NY (also Chicago, Florida, San Francisco)",
+    "remote": false,
+    "pay": "$125,000/yr base, plus discretionary bonus",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-anthropic-5183053008",
+    "employer": "Anthropic",
+    "title": "Anthropic Fellows Program, The Anthropic Institute (Economics & Policy)",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5183053008",
+    "source": "greenhouse",
+    "stage": "changing-careers",
+    "areas": [
+      "research",
+      "analysis",
+      "technology"
+    ],
+    "archetypes": [
+      "sage",
+      "magician"
+    ],
+    "location": "Remote-friendly, US (shared workspace in San Francisco)",
+    "remote": true,
+    "pay": "$3,850/week stipend, 4 months full-time",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "cp-amazon-10576486",
+    "employer": "Amazon",
+    "title": "Mechatronic Apprentice I",
+    "url": "https://www.amazon.jobs/en/jobs/10576486/mechatronic-apprentice-i",
+    "source": "careers-page",
+    "stage": "changing-careers",
+    "areas": [
+      "craft",
+      "systems",
+      "technology"
+    ],
+    "archetypes": [
+      "creator",
+      "magician"
+    ],
+    "location": "Fredericksburg, VA",
+    "remote": false,
+    "pay": "$27.50-$28.50/hr (incl. highest shift differential)",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "cp-tfa-2027corps",
+    "employer": "Teach For America",
+    "title": "Teacher Corps, 2027 corps (2-year paid teaching placement)",
+    "url": "https://www.teachforamerica.org/apply/deadlines",
+    "source": "careers-page",
+    "stage": "changing-careers",
+    "areas": [
+      "education",
+      "mentorship",
+      "community"
+    ],
+    "archetypes": [
+      "lover",
+      "caregiver",
+      "innocent"
+    ],
+    "location": "Multiple US regions",
+    "remote": false,
+    "pay": null,
+    "deadline": "2026-10-26",
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "ashby-ramp-d64609dd",
+    "employer": "Ramp",
+    "title": "Customer Experience Associate",
+    "url": "https://jobs.ashbyhq.com/ramp/d64609dd-c391-45a2-bfdb-c1bb34e8f93c",
+    "source": "ashby",
+    "stage": "first-job",
+    "areas": [
+      "service",
+      "client-work"
+    ],
+    "archetypes": [
+      "lover",
+      "innocent"
+    ],
+    "location": "New York, NY or Remote (US)",
+    "remote": true,
+    "pay": "$60,000-$70,000 (NYC/SF); $60,000-$65,000 (other locations)",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "ashby-ramp-081dbe29",
+    "employer": "Ramp",
+    "title": "Product Operations Specialist | Generalist",
+    "url": "https://jobs.ashbyhq.com/ramp/081dbe29-8a06-4cb2-bda5-4b0bfb35c2e8",
+    "source": "ashby",
+    "stage": "changing-careers",
+    "areas": [
+      "operations",
+      "product",
+      "strategy"
+    ],
+    "archetypes": [
+      "sovereign",
+      "warrior",
+      "creator",
+      "magician"
+    ],
+    "location": "New York, NY (in office 2+ days/week)",
+    "remote": false,
+    "pay": "$128,000-$180,000 salary, plus equity",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-khanacademy-8224828",
+    "employer": "Khan Academy",
+    "title": "ELA Assessment Content Creator, Elementary 3-5 (24 months fixed-term)",
+    "url": "https://job-boards.greenhouse.io/khanacademy/jobs/8224828",
+    "source": "greenhouse",
+    "stage": "changing-careers",
+    "areas": [
+      "education",
+      "creative"
+    ],
+    "archetypes": [
+      "caregiver",
+      "jester"
+    ],
+    "location": "Remote (continental US, Hawaii, Canada)",
+    "remote": true,
+    "pay": "$77,600-$87,300/yr (US)",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-hrw-8860291002",
+    "employer": "Human Rights Watch",
+    "title": "Associate, Children's Rights Division",
+    "url": "https://job-boards.greenhouse.io/humanrightswatch/jobs/8860291002",
+    "source": "greenhouse",
+    "stage": "first-job",
+    "areas": [
+      "activism",
+      "research"
+    ],
+    "archetypes": [
+      "sage",
+      "rebel"
+    ],
+    "location": "New York, NY",
+    "remote": false,
+    "pay": "$60,601-$64,928/yr",
+    "deadline": "2026-10-16",
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-hrw-8876639002",
+    "employer": "Human Rights Watch",
+    "title": "Development Writer",
+    "url": "https://job-boards.greenhouse.io/humanrightswatch/jobs/8876639002",
+    "source": "greenhouse",
+    "stage": "established",
+    "areas": [
+      "communication",
+      "activism"
+    ],
+    "archetypes": [
+      "rebel",
+      "jester"
+    ],
+    "location": "New York, NY",
+    "remote": false,
+    "pay": "$80,000-$88,000/yr (US)",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-aclu-8782750002",
+    "employer": "ACLU",
+    "title": "Associate, Nationwide Portfolio Strategy & Prospect Development",
+    "url": "https://job-boards.greenhouse.io/aclu/jobs/8782750002",
+    "source": "greenhouse",
+    "stage": "first-job",
+    "areas": [
+      "research",
+      "strategy",
+      "activism"
+    ],
+    "archetypes": [
+      "sovereign",
+      "sage",
+      "magician",
+      "rebel"
+    ],
+    "location": "New York, NY",
+    "remote": false,
+    "pay": "$89,020/yr",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-aclu-8637285002",
+    "employer": "ACLU",
+    "title": "Paralegal, Program on Freedom of Religion and Belief",
+    "url": "https://job-boards.greenhouse.io/aclu/jobs/8637285002",
+    "source": "greenhouse",
+    "stage": "first-job",
+    "areas": [
+      "activism",
+      "research"
+    ],
+    "archetypes": [
+      "sage",
+      "rebel"
+    ],
+    "location": "Washington, DC",
+    "remote": false,
+    "pay": "$81,166/yr (posted as the New York figure; regional adjustment applies outside NY)",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-fanduel-8175607",
+    "employer": "FanDuel",
+    "title": "League & Team Marketing Coordinator",
+    "url": "https://www.fanduel.careers/jobs/fanduel/league-team-marketing-coordinator/?gh_jid=8175607",
+    "source": "greenhouse",
+    "stage": "first-job",
+    "areas": [
+      "sports",
+      "communication",
+      "relationships"
+    ],
+    "archetypes": [
+      "lover",
+      "hero",
+      "jester"
+    ],
+    "location": "New York, NY",
+    "remote": false,
+    "pay": "$29.33-$36.54/hr",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-fanduel-8230935",
+    "employer": "FanDuel",
+    "title": "CRM Operations Coordinator",
+    "url": "https://www.fanduel.careers/jobs/fanduel/crm-operations-coordinator-3/?gh_jid=8230935",
+    "source": "greenhouse",
+    "stage": "first-job",
+    "areas": [
+      "operations",
+      "technology"
+    ],
+    "archetypes": [
+      "sovereign",
+      "warrior",
+      "magician"
+    ],
+    "location": "Jersey City, NJ",
+    "remote": false,
+    "pay": "$25.48-$33.65/hr",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-peloton-8233189",
+    "employer": "Peloton",
+    "title": "Peloton Expert (Part-Time) - The Mall at Short Hills",
+    "url": "https://careers.onepeloton.com/en/all-jobs/8233189/peloton-expert-part-time-the-mall-at-short-hills/?gh_jid=8233189",
+    "source": "greenhouse",
+    "stage": "changing-careers",
+    "areas": [
+      "sales",
+      "sports",
+      "service"
+    ],
+    "archetypes": [
+      "warrior",
+      "hero",
+      "innocent"
+    ],
+    "location": "Short Hills, NJ",
+    "remote": false,
+    "pay": "$20/hr",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "ashby-notion-05e14247",
+    "employer": "Notion",
+    "title": "Business Development Representative, New York",
+    "url": "https://jobs.ashbyhq.com/notion/05e14247-17c4-4e98-9a13-53828a4e2f13",
+    "source": "ashby",
+    "stage": "established",
+    "areas": [
+      "sales"
+    ],
+    "archetypes": [
+      "warrior",
+      "hero"
+    ],
+    "location": "New York, NY (hybrid)",
+    "remote": false,
+    "pay": null,
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "ashby-notion-6f7c5ae6",
+    "employer": "Notion",
+    "title": "Technical Education Specialist",
+    "url": "https://jobs.ashbyhq.com/notion/6f7c5ae6-9632-4436-8b1c-a1e4c1050633",
+    "source": "ashby",
+    "stage": "changing-careers",
+    "areas": [
+      "education",
+      "technology",
+      "communication"
+    ],
+    "archetypes": [
+      "magician",
+      "caregiver",
+      "jester"
+    ],
+    "location": "New York, NY (hybrid)",
+    "remote": false,
+    "pay": null,
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-brex-8536983002",
+    "employer": "Brex",
+    "title": "Implementation Consultant I, Commercial",
+    "url": "https://www.brex.com/careers/8536983002?gh_jid=8536983002",
+    "source": "greenhouse",
+    "stage": "changing-careers",
+    "areas": [
+      "client-work",
+      "systems",
+      "technology"
+    ],
+    "archetypes": [
+      "magician",
+      "lover"
+    ],
+    "location": "New York, NY",
+    "remote": false,
+    "pay": "$91,304-$114,130",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-stripe-8148497",
+    "employer": "Stripe",
+    "title": "Product Support Specialist",
+    "url": "https://stripe.com/careers/listing/product-support-specialist/8148497?gh_jid=8148497",
+    "source": "greenhouse",
+    "stage": "established",
+    "areas": [
+      "service",
+      "technology"
+    ],
+    "archetypes": [
+      "magician",
+      "innocent"
+    ],
+    "location": "New York, NY or Chicago, IL",
+    "remote": false,
+    "pay": null,
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-oscar-8146191",
+    "employer": "Oscar Health",
+    "title": "Associate, Provider Success",
+    "url": "https://job-boards.greenhouse.io/oscar/jobs/8146191",
+    "source": "greenhouse",
+    "stage": "established",
+    "areas": [
+      "health",
+      "relationships"
+    ],
+    "archetypes": [
+      "lover",
+      "caregiver"
+    ],
+    "location": "New York, NY (hybrid, 3 days in office)",
+    "remote": false,
+    "pay": "$96,876-$127,149/yr",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-voxmedia-8167158",
+    "employer": "Vox Media",
+    "title": "Podcast Video Editor",
+    "url": "https://job-boards.greenhouse.io/voxmedia/jobs/8167158",
+    "source": "greenhouse",
+    "stage": "established",
+    "areas": [
+      "creative",
+      "craft"
+    ],
+    "archetypes": [
+      "creator",
+      "jester"
+    ],
+    "location": "New York, NY",
+    "remote": false,
+    "pay": "$76,000-$80,000",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "gh-brex-8864648002",
+    "employer": "Brex",
+    "title": "Venture Partnerships Associate",
+    "url": "https://www.brex.com/careers/8864648002?gh_jid=8864648002",
+    "source": "greenhouse",
+    "stage": "established",
+    "areas": [
+      "ventures",
+      "startups",
+      "relationships"
+    ],
+    "archetypes": [
+      "lover",
+      "explorer"
+    ],
+    "location": "San Francisco, CA",
+    "remote": false,
+    "pay": "$135,600-$169,500 OTE",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "ashby-linear-d062065e",
+    "employer": "Linear",
+    "title": "Product Support Specialist, Pacific/Mountain Time",
+    "url": "https://jobs.ashbyhq.com/linear/d062065e-05bb-42ce-a430-ec205695cc2e",
+    "source": "ashby",
+    "stage": "changing-careers",
+    "areas": [
+      "service",
+      "technology",
+      "startups"
+    ],
+    "archetypes": [
+      "magician",
+      "explorer",
+      "innocent"
+    ],
+    "location": "Remote (US/Canada, Pacific or Mountain time)",
+    "remote": true,
+    "pay": null,
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  },
+  {
+    "id": "ashby-headway-19d3bb5e",
+    "employer": "Headway",
+    "title": "Business Development Associate, Care Partnerships",
+    "url": "https://jobs.ashbyhq.com/headway/19d3bb5e-f5fc-4bd4-9a08-c479f5b0969e",
+    "source": "ashby",
+    "stage": "changing-careers",
+    "areas": [
+      "relationships",
+      "health"
+    ],
+    "archetypes": [
+      "lover",
+      "caregiver"
+    ],
+    "location": "Remote, US",
+    "remote": true,
+    "pay": "$77,000 base (NYC/SF/LA/Seattle/Boston/Austin tier); $69,300 (Chicago/DC/Denver/Philadelphia tier); plus commission and equity",
+    "deadline": null,
+    "checked_at": "2026-10-13"
+  }
+]

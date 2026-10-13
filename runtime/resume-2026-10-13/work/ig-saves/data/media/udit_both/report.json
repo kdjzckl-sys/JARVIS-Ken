@@ -1,0 +1,49 @@
+{
+ "url": "https://www.instagram.com/reel/DareUjQIDCo/",
+ "duration_s": 8.23,
+ "fps": 25.0,
+ "size": "960x540",
+ "has_audio_stream": true,
+ "scene_threshold": 0.3,
+ "cuts_s": [
+  0.96,
+  1.64,
+  2.24,
+  3.6,
+  4.12,
+  4.16,
+  4.56,
+  5.84,
+  8.16
+ ],
+ "n_shots": 10,
+ "cuts_per_10s": 10.93,
+ "shot_lengths_s": [
+  0.96,
+  0.68,
+  0.6,
+  1.36,
+  0.52,
+  0.04,
+  0.4,
+  1.28,
+  2.32,
+  0.07
+ ],
+ "shot_frame_times_s": [
+  0.2,
+  1.16,
+  1.84,
+  2.44,
+  3.8,
+  4.32,
+  4.36,
+  4.76,
+  6.04
+ ],
+ "timeline_step_s": 1,
+ "mean_volume_db": -15.7,
+ "max_volume_db": 0.0,
+ "silence_starts_s": [],
+ "silence_ends_s": []
+}

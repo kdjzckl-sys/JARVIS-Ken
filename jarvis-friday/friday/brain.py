@@ -16,12 +16,14 @@ deltas, so the HUD fills in as Claude thinks instead of blocking for 8 seconds.
 """
 from __future__ import annotations
 
+import ctypes
 import json
 import os
 import re
 import subprocess
 import threading
 import time
+from ctypes import wintypes
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
@@ -58,6 +60,109 @@ more than a lookup. You cannot send, post, write, or run anything, and you shoul
 imply otherwise."""
 
 
+class _ProcessTree:
+    """The CLI and everything it spawns, killable as one unit.
+
+    `claude -p` starts its MCP servers as child processes, and on Windows they
+    inherit the CLI's stdout — the pipe FRIDAY reads. Killing claude.exe alone
+    left those servers holding the pipe open, so the read did not end until
+    they exited: 15s measured, and never for a server that does not exit on
+    stdin EOF — with the answer lock held, so no later question could run.
+
+    A job object holds the whole tree: terminate() kills every member, and
+    closing the handle (KILL_ON_JOB_CLOSE) kills any that are left — including
+    when FRIDAY itself dies. If the job cannot be used, terminate() falls back
+    to `taskkill /T`, which walks the tree while its root is still alive.
+    """
+
+    _k32 = None
+
+    def __init__(self, proc: subprocess.Popen):
+        self.proc = proc
+        self._h = None
+        self._lock = threading.Lock()
+        if os.name != "nt":
+            return
+        try:
+            k = self._kernel32()
+            h = k.CreateJobObjectW(None, None)
+            if not h:
+                return
+            info = _JOBOBJECT_EXTENDED_LIMIT_INFORMATION()
+            info.BasicLimitInformation.LimitFlags = 0x2000          # KILL_ON_JOB_CLOSE
+            if (k.SetInformationJobObject(h, 9, ctypes.byref(info), ctypes.sizeof(info))
+                    and k.AssignProcessToJobObject(h, wintypes.HANDLE(int(proc._handle)))):
+                self._h = h
+            else:
+                k.CloseHandle(h)
+        except Exception:
+            self._h = None
+
+    @classmethod
+    def _kernel32(cls):
+        if cls._k32 is None:
+            k = ctypes.WinDLL("kernel32", use_last_error=True)      # own prototypes, not windll's
+            k.CreateJobObjectW.restype = wintypes.HANDLE
+            k.CreateJobObjectW.argtypes = (ctypes.c_void_p, wintypes.LPCWSTR)
+            k.SetInformationJobObject.argtypes = (wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD)
+            k.AssignProcessToJobObject.argtypes = (wintypes.HANDLE, wintypes.HANDLE)
+            k.TerminateJobObject.argtypes = (wintypes.HANDLE, wintypes.UINT)
+            k.CloseHandle.argtypes = (wintypes.HANDLE,)
+            cls._k32 = k
+        return cls._k32
+
+    @property
+    def contained(self) -> bool:
+        return self._h is not None
+
+    def terminate(self) -> None:
+        with self._lock:
+            if self._h is not None:
+                self._kernel32().TerminateJobObject(self._h, 1)
+                return
+        if self.proc.poll() is None:
+            try:
+                subprocess.run(["taskkill", "/F", "/T", "/PID", str(self.proc.pid)],
+                               capture_output=True, timeout=10,
+                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            except Exception:
+                pass
+        try:
+            self.proc.kill()
+        except Exception:
+            pass
+
+    def close(self) -> None:
+        """Kills whatever the tree still holds (normal exit included: MCP
+        servers the CLI left running) and releases the job."""
+        with self._lock:
+            h, self._h = self._h, None
+        if h is not None:
+            k = self._kernel32()
+            k.TerminateJobObject(h, 1)
+            k.CloseHandle(h)
+
+
+class _IO_COUNTERS(ctypes.Structure):
+    _fields_ = [(n, ctypes.c_ulonglong) for n in (
+        "ReadOperationCount", "WriteOperationCount", "OtherOperationCount",
+        "ReadTransferCount", "WriteTransferCount", "OtherTransferCount")]
+
+
+class _JOBOBJECT_BASIC_LIMIT_INFORMATION(ctypes.Structure):
+    _fields_ = [("PerProcessUserTimeLimit", ctypes.c_int64), ("PerJobUserTimeLimit", ctypes.c_int64),
+                ("LimitFlags", wintypes.DWORD), ("MinimumWorkingSetSize", ctypes.c_size_t),
+                ("MaximumWorkingSetSize", ctypes.c_size_t), ("ActiveProcessLimit", wintypes.DWORD),
+                ("Affinity", ctypes.c_size_t), ("PriorityClass", wintypes.DWORD),
+                ("SchedulingClass", wintypes.DWORD)]
+
+
+class _JOBOBJECT_EXTENDED_LIMIT_INFORMATION(ctypes.Structure):
+    _fields_ = [("BasicLimitInformation", _JOBOBJECT_BASIC_LIMIT_INFORMATION), ("IoInfo", _IO_COUNTERS),
+                ("ProcessMemoryLimit", ctypes.c_size_t), ("JobMemoryLimit", ctypes.c_size_t),
+                ("PeakProcessMemoryUsed", ctypes.c_size_t), ("PeakJobMemoryUsed", ctypes.c_size_t)]
+
+
 @dataclass
 class Answer:
     prompt_kind: str
@@ -78,8 +183,14 @@ class Brain:
 
     def __init__(self, cfg: BrainConfig):
         self.cfg = cfg
-        self._proc: subprocess.Popen | None = None
+        self._tree: _ProcessTree | None = None
         self._lock = threading.Lock()
+        self._closed = False
+
+    @property
+    def _proc(self) -> subprocess.Popen | None:
+        tree = self._tree
+        return tree.proc if tree else None
 
     # ── prompt assembly ──────────────────────────────────────────────────────
 
@@ -183,19 +294,38 @@ class Brain:
         return argv
 
     def cancel(self) -> None:
+        """Kill the CLI in flight AND everything it spawned (see _ProcessTree)."""
         with self._lock:
-            proc, self._proc = self._proc, None
-        if proc and proc.poll() is None:
-            try:
-                proc.kill()
-            except Exception:
-                pass
+            tree, self._tree = self._tree, None
+        if tree:
+            tree.terminate()
+
+    def close(self) -> None:
+        """Shutdown: kill the CLI in flight and refuse to start another. A recap
+        thread that reached Popen after FRIDAY closed used to leave a claude
+        process running behind the app."""
+        with self._lock:
+            self._closed = True
+        self.cancel()
 
     def ask(self, kind: str, prompt: str,
-            on_delta: Callable[[str], None] | None = None) -> Answer:
-        """Blocking. Run it on a worker thread; deltas arrive on that thread."""
+            on_delta: Callable[[str], None] | None = None,
+            stop: Callable[[], bool] | None = None) -> Answer:
+        """Blocking. Run it on a worker thread; deltas arrive on that thread.
+
+        `stop` returning True abandons the answer (a newer question arrived).
+        It is checked AFTER the process is registered, because cancel() cannot
+        kill a process that is still being spawned: a question asked during
+        that window used to wait out the whole stale CLI run (up to the timeout)."""
         self.cancel()
         ans = Answer(prompt_kind=kind)
+
+        def halted() -> bool:
+            return self._closed or bool(stop and stop())
+
+        if halted():
+            ans.error, ans.finished_at = "cancelled", time.time()
+            return ans
 
         try:
             proc = subprocess.Popen(
@@ -214,8 +344,30 @@ class Brain:
             ans.finished_at = time.time()
             return ans
 
+        tree = _ProcessTree(proc)
         with self._lock:
-            self._proc = proc
+            self._tree = tree
+        if halted():
+            self.cancel()
+            tree.close()
+            ans.error, ans.finished_at = "cancelled", time.time()
+            return ans
+
+        # stderr is drained on its own thread. Left in a pipe nobody reads, a CLI
+        # that writes more than the pipe buffer (~4 KB) to stderr blocks on that
+        # write and the answer hangs until the timeout kills it.
+        err_tail: list[str] = []
+
+        def pump_stderr() -> None:
+            try:
+                for eline in proc.stderr:
+                    err_tail.append(eline.rstrip())
+                    del err_tail[:-20]
+            except Exception:
+                pass
+
+        pump = threading.Thread(target=pump_stderr, name="friday-cli-stderr", daemon=True)
+        pump.start()
 
         killer = threading.Timer(self.cfg.timeout_seconds, self.cancel)
         killer.daemon = True
@@ -229,6 +381,9 @@ class Brain:
 
             saw_result = False
             for line in proc.stdout:
+                if stop and stop():
+                    break                       # superseded mid-stream: stop reading
+
                 line = line.strip()
                 if not line or not line.startswith("{"):
                     continue
@@ -263,18 +418,30 @@ class Brain:
                         # The result field is authoritative; deltas can be partial.
                         if isinstance(final, str) and final.strip():
                             ans.text = final.strip()
+                    # The answer is complete. Reading on to EOF only waits out the
+                    # CLI and its MCP servers shutting down; the tree is closed below.
+                    break
 
-            proc.wait(timeout=5)
+            if halted():
+                self.cancel()
+                ans.error = "cancelled"
+            if not saw_result:
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    pass
             if not saw_result and not ans.text and not ans.error:
-                err = (proc.stderr.read() or "").strip()
-                ans.error = err.splitlines()[-1] if err else "no answer returned (timed out or cancelled)"
+                pump.join(timeout=1.0)
+                err = [e for e in err_tail if e.strip()]
+                ans.error = err[-1] if err else "no answer returned (timed out or cancelled)"
         except Exception as e:
             ans.error = f"{type(e).__name__}: {e}"
         finally:
             killer.cancel()
             with self._lock:
-                if self._proc is proc:
-                    self._proc = None
+                if self._tree is tree:
+                    self._tree = None
+            tree.close()
             try:
                 proc.kill()
             except Exception:

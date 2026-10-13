@@ -10,12 +10,14 @@ weights), live capture (hardware), or the Claude CLI (that costs tokens).
 """
 from __future__ import annotations
 
+import atexit
 import ctypes
 import dataclasses
 import http.client
 import json
 import os
 import queue
+import shutil
 import socket
 import sys
 import tempfile
@@ -153,7 +155,8 @@ if trimmed:
           not (kept & {"stripe", "playwright", "vercel", "supabase", "neon", "linkedin"}))
 
 print("\nmcp client")
-tmp = Path(tempfile.mkdtemp()) / ".mcp.json"
+tmp = Path(tempfile.mkdtemp(prefix="friday-selftest-")) / ".mcp.json"
+atexit.register(shutil.rmtree, tmp.parent, True)
 tmp.write_text(json.dumps({"mcpServers": {
     "stdio-one": {"command": "node", "args": ["x.mjs"], "env": {"K": "${FRIDAY_TEST_VAR}"}},
     "http-one": {"type": "http", "url": "http://127.0.0.1:1/"},
@@ -195,7 +198,8 @@ mn2 = connectors.MeetingNow([{"title": "Acme intro", "account": "google-business
 check("current meeting renders a note", "Acme intro" in (mn2.note() or ""))
 check("next-only renders a note",
       "Later" in (connectors.MeetingNow([], {"title": "Later", "start": "x"}).note() or ""))
-missing_cal = Path(tempfile.mkdtemp()) / ".mcp.json"
+missing_cal = Path(tempfile.mkdtemp(prefix="friday-selftest-")) / ".mcp.json"
+atexit.register(shutil.rmtree, missing_cal.parent, True)
 missing_cal.write_text(json.dumps({"mcpServers": {}}), encoding="utf-8")
 snap = connectors.calendar_snapshot(missing_cal)
 check("no calendar server -> reason, not silence", snap.ok is False and "calendar" in (snap.reason or ""))
@@ -280,12 +284,12 @@ class StubDeep(Brain):
     def cancel(self):
         self._cancelled.set()
 
-    def ask(self, kind, prompt, on_delta=None):
+    def ask(self, kind, prompt, on_delta=None, stop=None):
         self.calls.append(kind)
         self._cancelled.clear()
         a = Answer(prompt_kind=kind)
         if self.block:
-            while not (self._cancelled.is_set() or self.release.is_set()):
+            while not (self._cancelled.is_set() or self.release.is_set() or (stop and stop())):
                 time.sleep(0.01)
             if self._cancelled.is_set():
                 a.error, a.finished_at = "no answer returned (timed out or cancelled)", time.time()
@@ -311,6 +315,7 @@ class StubFast(FastBrain):
 
 
 TMP = Path(tempfile.mkdtemp(prefix="friday-selftest-"))
+atexit.register(shutil.rmtree, TMP, True)          # a run used to leave its temp dir behind
 SCFG = dataclasses.replace(cfg, session=SessionConfig(transcript_dir=str(TMP), write_recap=True, recap_to_inbox=False))
 
 
@@ -431,6 +436,272 @@ la = s.last_answer or {}
 check("every fast provider down -> the deep lane answers instead of an error",
       la.get("lane") == "deep" and la.get("text") == "deep covers it" and not la.get("error")
       and "fast lane down" in (la.get("source") or ""), str(la)[:160])
+
+from friday.session import hud_text                                       # noqa: E402
+check("HUD text drops markdown bold and headings", hud_text('**"$360K"** now\n## Next\n2*3') == '"$360K" now\nNext\n2*3')
+s = new_session(fast=StubFast())
+s.fast.ask = lambda prompt, on_delta=None, stop=None: FastAnswer(text="**Say:** $360K", provider="stub",
+                                                                model="m", finished_at=time.time())
+s.arm("control")
+s.ask("question", "pricing?", deep=False)
+wait_for(lambda: s.last_answer is not None)
+check("an answer reaches the HUD as plain text (no literal asterisks)",
+      s.hud.paints[-1] == "Say: $360K" and (s.last_answer or {}).get("text") == "Say: $360K", repr(s.hud.paints[-1]))
+
+print("\nregressions — resumed 2026-10-13 pass (deep-lane process control, close-out)")
+# A stub CLI (this venv's python) stands in for `claude -p`: no tokens, no network.
+FAKE_CLI = TMP / "fake_cli.py"
+FAKE_CLI.write_text(
+    "import json, os, sys, time\n"
+    "mode = sys.argv[1]\n"
+    "_ = sys.stdin.read()\n"
+    "if mode == 'slow': time.sleep(float(sys.argv[2]))\n"
+    "if mode == 'stderr': sys.stderr.write('x' * 200_000); sys.stderr.flush()\n"
+    "if mode.startswith('grandchild'):\n"
+    "    import subprocess  # like claude's MCP servers: a child holding our std handles\n"
+    "    g = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)'], close_fds=False)\n"
+    "    open(sys.argv[2], 'w').write(str(g.pid))\n"
+    "    if mode == 'grandchild': time.sleep(60)\n"
+    "print(json.dumps({'type': 'result', 'is_error': False,\n"
+    "                  'result': '## What happened\\n- **synthetic** recap'}), flush=True)\n"
+    "if mode == 'grandchild_result': time.sleep(30)\n",
+    encoding="utf-8")
+
+
+class FakeCliBrain(Brain):
+    def __init__(self, bcfg, *mode):
+        super().__init__(bcfg)
+        self.mode = [str(m) for m in mode]
+
+    def _argv(self):
+        return [sys.executable, str(FAKE_CLI), *self.mode]
+
+
+from friday import brain as _brain_mod                                    # noqa: E402
+_real_popen = _brain_mod.subprocess.Popen
+_spawning = threading.Event()
+_spawned: list = []
+
+
+def _slow_popen(*a, **k):
+    """Process creation under load: a node CLI can take a second to spawn, and
+    cancel() has nothing to kill until Popen returns."""
+    _spawning.set()
+    time.sleep(0.6)
+    p = _real_popen(*a, **k)
+    _spawned.append(p)
+    return p
+
+
+b3 = FakeCliBrain(dataclasses.replace(cfg.brain, timeout_seconds=12), "stderr")
+t0 = time.time()
+a3 = b3.ask("ask", "synthetic")
+check("a CLI that floods stderr still answers (stderr is drained, not left in the pipe)",
+      a3.text.startswith("## What happened") and time.time() - t0 < 8, f"{time.time()-t0:.1f}s {a3.error!r}")
+
+_brain_mod.subprocess.Popen = _slow_popen
+try:
+    deep = FakeCliBrain(dataclasses.replace(cfg.brain, timeout_seconds=15), "slow", "12")
+    s = new_session(deep=deep)
+    s.arm("control")
+    _spawning.clear()
+    s.ask("question", "A: deep, still spawning", deep=True)
+    _spawning.wait(5)
+    t0 = time.time()
+    s.ask("question", "B: newest", deep=False)
+    landed = wait_for(lambda: (s.last_answer or {}).get("question", "").startswith("B"), 20)
+    check("a question asked while the deep CLI is still spawning does not wait out that run",
+          landed and time.time() - t0 < 4, f"{time.time()-t0:.1f}s")
+finally:
+    _brain_mod.subprocess.Popen = _real_popen
+
+_spawned.clear()
+_brain_mod.subprocess.Popen = _slow_popen
+try:
+    s = new_session(recap=FakeCliBrain(cfg.brain, "slow", "20"))
+    s.arm("control", title="Shutdown mid recap")
+    s.on_text(ME, "synthetic line so a recap is written", time.time())
+    _spawning.clear()
+    s.end()
+    _spawning.wait(5)
+    s.shutdown()                                   # FRIDAY closes while the recap CLI spawns
+    wait_for(lambda: bool(_spawned), 5)            # Popen has returned, one way or the other
+    time.sleep(0.5)
+finally:
+    _brain_mod.subprocess.Popen = _real_popen
+leaked = [p.pid for p in _spawned if p.poll() is None]
+check("shutdown while the recap CLI is spawning leaves no CLI process behind",
+      bool(_spawned) and not leaked, f"spawned {len(_spawned)}, alive: {leaked}")
+for p in _spawned:
+    if p.poll() is None:
+        p.kill()
+try:
+    _closed_brain = FakeCliBrain(cfg.brain, "fast")
+    _closed_brain.close()
+    refused = _closed_brain.ask("ask", "x").error == "cancelled"
+except Exception as e:                                       # pre-fix Brain has no close()
+    refused = False
+check("a closed brain refuses to start another CLI", refused)
+
+deep = StubDeep(cfg.brain, block=True)
+s = new_session(deep=deep)
+s.arm("control")
+s.ask("question", "deep, then paused", deep=True)
+wait_for(lambda: deep.calls == ["question"])
+s.disarm()
+time.sleep(0.3)
+check("disarm during a deep answer leaves 'Paused' up, not an error",
+      s.hud.paints[-1].startswith("Paused") and not any(p.startswith("FRIDAY could not answer") for p in s.hud.paints),
+      repr(s.hud.paints[-1][:60]))
+s.end()
+wait_for(lambda: s.state == IDLE)
+
+s = new_session()
+s.arm("control", title="Same minute")
+s.on_text(THEM, "synthetic first-meeting line", time.time())
+s.end()
+wait_for(lambda: s.state == IDLE)
+s.arm("control", title="Same minute")
+s.end()
+wait_for(lambda: s.state == IDLE)
+same = sorted(TMP.glob("*-same-minute*.transcript.md"))
+check("two same-title sessions closed in one minute keep two transcripts (first not overwritten)",
+      len(same) == 2 and any("first-meeting line" in p.read_text(encoding="utf-8") for p in same),
+      str([p.name for p in same]))
+
+s = new_session(recap=FakeCliBrain(cfg.brain, "fast"))
+s.arm("control", title="Recap paint")
+s.on_text(ME, "synthetic line", time.time())
+s.end()
+wait_for(lambda: s.state == IDLE)
+rp = sorted(TMP.glob("*-recap-paint.recap.md"))
+check("the recap reaches the HUD as plain text", "**" not in s.hud.paints[-1] and "##" not in s.hud.paints[-1]
+      and "synthetic recap" in s.hud.paints[-1], repr(s.hud.paints[-1][:60]))
+check("the saved recap file keeps its markdown", bool(rp) and "## What happened" in rp[-1].read_text(encoding="utf-8"))
+
+print("\nregressions — e2e pass 1 (2026-10-13): CLI process tree, hand-off, empty transcript")
+for _mode, _what in (("grandchild", "cancel()"), ("grandchild_result", "a normal answer")):
+    _pidf = TMP / f"{_mode}.pid"
+    _b = FakeCliBrain(dataclasses.replace(cfg.brain, timeout_seconds=60), _mode, str(_pidf))
+    _out: dict = {}
+    _t = threading.Thread(target=lambda: _out.setdefault("a", _b.ask("ask", "synthetic")), daemon=True)
+    _t.start()
+    wait_for(lambda: _pidf.exists() and _pidf.read_text().strip(), 20)
+    _gpid = int(_pidf.read_text() or 0) if _pidf.exists() else 0
+    _t0 = time.time()
+    if _mode == "grandchild":
+        time.sleep(0.3)
+        _b.cancel()
+    _t.join(15)
+    _dt = time.time() - _t0
+    _ans = _out.get("a")
+    _gone = _gpid and wait_for(lambda: not _pid_alive(_gpid), 3)
+    if _mode == "grandchild":
+        check("cancel() returns at once even when the CLI's child holds its stdout",
+              _ans is not None and _dt < 5, f"{_dt:.1f}s after cancel")
+    else:
+        check("a finished answer returns without waiting for the CLI to exit",
+              _ans is not None and _ans.text.startswith("## What happened") and _dt < 8, f"{_dt:.1f}s")
+    check(f"after {_what}, the CLI's child processes are gone too", bool(_gone), f"pid {_gpid}")
+    if _gpid and _pid_alive(_gpid):
+        os.kill(_gpid, 9)
+
+check("HUD text drops *italic* pairs but keeps 2*3 and bullets",
+      session.hud_text("Say: *'No problem'* then *pause*") == "Say: 'No problem' then pause"
+      and session.hud_text("2*3*4 and\n* bullet") == "2*3*4 and\n* bullet")
+
+s = new_session(deep=StubDeep(cfg.brain, text="deep checked: no price on file"))
+# The shape ministral-14b actually returned in the e2e pass: answer first, flag
+# well past the old 60-character window, streamed delta by delta.
+_FLAGGED = ("\"Three-month pilot for 20 people: $25K flat fee, covers onboarding, AI workflows, "
+            "and ops integration. Scales linearly after.\"\n\n*(Unverified, hit deep: check pricing)*")
+
+
+def _flagged_fast(prompt, on_delta=None, stop=None):
+    for cut in range(20, len(_FLAGGED) + 20, 20):
+        if on_delta:
+            on_delta(_FLAGGED[:cut])
+    return FastAnswer(text=_FLAGGED, provider="stub", model="m", finished_at=time.time())
+
+
+s.fast.ask = _flagged_fast
+s.arm("control")
+s.on_text(THEM, "what would a pilot cost?", time.time())
+s.ask("ask")
+wait_for(lambda: s.last_answer is not None)
+la = s.last_answer or {}
+check("a fast answer flagged 'hit deep' at its END still escalates to deep",
+      la.get("lane") == "deep" and la.get("fallback") == "escalated" and la.get("text") == "deep checked: no price on file",
+      str(la)[:120])
+check("the flagged fast answer's invented number never reaches the HUD",
+      not any("$25K" in p for p in s.hud.paints), str([p[:40] for p in s.hud.paints]))
+
+s = new_session()
+s.fast.ask = lambda prompt, on_delta=None, stop=None: FastAnswer(
+    text="$25K flat fee. (unverified — hit deep)", provider="stub", model="m", finished_at=time.time())
+s.arm("control")
+s.on_text(THEM, "what would a pilot cost?", time.time())
+s.ask(kind="auto")
+wait_for(lambda: s.last_answer is not None)
+check("auto-assist never paints an answer the fast lane flagged",
+      not any("$25K" in p for p in s.hud.paints) and "lookup" in (s.last_answer or {}).get("text", ""),
+      repr(s.hud.paints[-1][:60]))
+
+_calls = []
+s = new_session(deep=StubDeep(cfg.brain))
+s.fast.ask = lambda prompt, on_delta=None, stop=None: (_calls.append("fast"), FastAnswer(
+    text="fast:typed", provider="stub", model="m", finished_at=time.time()))[1]
+s.arm("control")
+s.ask("ask")
+wait_for(lambda: s.last_answer is not None)
+check("answer key on an empty transcript calls no model and says so",
+      not _calls and not s.brain.calls and (s.last_answer or {}).get("lane") == "none"
+      and s.hud.paints[-1].startswith("Nothing heard yet"), repr(s.hud.paints[-1][:50]))
+s.last_answer = None
+s.ask("question", "what is 2 plus 2?", deep=False)
+wait_for(lambda: s.last_answer is not None)
+check("a typed question on an empty transcript is still answered", _calls == ["fast"])
+
+print("\nregressions — fast lane failover over real HTTP (loopback stub, no provider)")
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer           # noqa: E402
+from friday import fastbrain as _fbm                                         # noqa: E402
+
+
+class _Provider(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+
+    def do_POST(self):
+        self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        if self.path.startswith("/r429"):
+            body = b'{"error":"rate limited (synthetic)"}'
+            self.send_response(429)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.end_headers()
+        for piece in ("Quote ", "the ", "pilot."):
+            self.wfile.write(f"data: {json.dumps({'choices': [{'delta': {'content': piece}}]})}\n\n".encode())
+        self.wfile.write(b"data: [DONE]\n\n")
+
+
+_ps = ThreadingHTTPServer(("127.0.0.1", 0), _Provider)
+threading.Thread(target=_ps.serve_forever, daemon=True).start()
+_pp = _ps.server_address[1]
+_fbm.BASE_URLS.update({"st429": f"http://127.0.0.1:{_pp}/r429", "stok": f"http://127.0.0.1:{_pp}/ok"})
+os.environ["FRIDAY_SELFTEST_KEY"] = "synthetic"
+_fa = FastBrain(chain=[("nokey", "m", "FRIDAY_UNSET_KEY_XYZ"), ("st429", "m", "FRIDAY_SELFTEST_KEY"),
+                       ("stok", "m", "FRIDAY_SELFTEST_KEY")], timeout=5).ask("synthetic")
+check("missing key and a 429 both fail over to the next provider",
+      _fa.text == "Quote the pilot." and _fa.provider == "stok" and not _fa.error, f"{_fa.text!r} {_fa.error}")
+_fa = FastBrain(chain=[("nokey", "m", "FRIDAY_UNSET_KEY_XYZ"), ("st429", "m", "FRIDAY_SELFTEST_KEY")],
+                timeout=5).ask("synthetic")
+check("all providers down -> an error naming the missing key and the 429",
+      bool(_fa.error) and "FRIDAY_UNSET_KEY_XYZ" in _fa.error and "429" in _fa.error, str(_fa.error)[:120])
+_ps.shutdown()
+_ps.server_close()
 
 print("\nregressions — phrases")
 check("end phrase: Whisper's 'Friday, and meeting.' closes", is_end_phrase("Friday, and meeting."))

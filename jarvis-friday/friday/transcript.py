@@ -10,6 +10,9 @@ import time
 from dataclasses import dataclass, field
 
 
+NOTHING_YET = "(nothing transcribed yet)"
+
+
 @dataclass
 class Turn:
     speaker: str            # "me" | "them"
@@ -71,7 +74,7 @@ class Transcript:
             total += len(line) + 1
         out.reverse()
         if not out:
-            return "(nothing transcribed yet)"
+            return NOTHING_YET
         return "\n".join(out)
 
     def full(self) -> str:

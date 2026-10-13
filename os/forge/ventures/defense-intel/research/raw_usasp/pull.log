@@ -1,0 +1,50 @@
+LMT done
+RTX done
+NOC done
+LMT done
+RTX done
+NOC done
+GD done
+LHX done
+HII done
+BA done
+LDOS done
+BAH done
+CACI done
+SAIC done
+KTOS done
+AVAV done
+PLTR done
+TXT done
+CW done
+Traceback (most recent call last):
+  File "C:\Users\lionelke\Downloads\JARVIS\os\forge\ventures\defense-intel\research\pull_actions.py", line 81, in <module>
+    main(sys.argv[1])
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\lionelke\Downloads\JARVIS\os\forge\ventures\defense-intel\research\pull_actions.py", line 75, in main
+    json.dump(cache, open(out, "w"))
+                     ~~~~^^^^^^^^^^
+OSError: [Errno 22] Invalid argument: 'C:/Users/lionelke/Downloads/JARVIS/os/forge/ventures/defense-intel/research/raw_usasp/actions_ext.json'
+EXIT 1
+LMT done
+RTX done
+NOC done
+GD done
+LHX done
+HII done
+BA done
+LDOS done
+BAH done
+CACI done
+SAIC done
+KTOS done
+AVAV done
+PLTR done
+TXT done
+CW done
+MRCY done
+BWXT done
+PSN done
+AXON done
+keys 380 rows 17531
+EXIT 0

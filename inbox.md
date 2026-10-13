@@ -349,3 +349,11 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-13 13:30] I don't see them for an option.
 - [2026-10-13 13:36] Pull it up on my applique. It doesn't for some reason allow me to. I'll try again one more time.
 [2026-10-13T15:35:34] [P1] ultron escalation — jarvis: Base44 MCP gate: GO-with-conditions, but default local scope loads it into every headless bypass dispatch; Neon MCP is ALREADY live there in write mode, unfenced (fleet-deny holds only Higgsfield)  Brief: JARVIS/wiki/raw/agents/ultron/2026-10-13-base44-mcp-gate.md
+[2026-10-13 17:35] kenny SKIPPED — daily budget $7 hit (today: $8.1435359)
+[2026-10-13 18:13] aston SKIPPED — daily budget $30 hit (today: $31.4765251)
+[2026-10-13 18:20] kenny SKIPPED — daily budget $7 hit (today: $8.1435359)
+[2026-10-13 18:23] midas FAILED — API budget_exhausted: budget_exhausted
+[2026-10-13 18:32] midas ran — os\forge\reel-studio\work\altego\spec.json (turns=8, cost=$0.5478)
+- [P1] auto-commit held `runtime/resume-2026-10-13/progress/friday.md` (2026-10-13): control byte 0x0D at offset 4116, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
+
+- [reels] Reel Studio packet ready (altego, instagram): "your plan was written for someone else." keyword `ownplan`. Post by hand, then run its register line. os/forge/reel-studio/outbox/altego-your-plan-was-written-for-someone-59688a/PACKET.md (2026-10-13)

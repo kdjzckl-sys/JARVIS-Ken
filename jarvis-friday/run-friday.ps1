@@ -1,7 +1,7 @@
 # FRIDAY launcher. Reuses the jarvis-voice venv - nothing to install.
 #   .\run-friday.ps1              start the HUD
 #   .\run-friday.ps1 -Devices     print the audio device report and exit
-#   .\run-friday.ps1 -Selftest    run the 90 credential-free checks and exit
+#   .\run-friday.ps1 -Selftest    run the 155 credential-free checks and exit
 #
 # ASCII only on purpose: Write/Edit strips the UTF-8 BOM from .ps1 files, and a
 # non-ASCII character in a BOM-less file turns into mojibake that can terminate

@@ -47,6 +47,23 @@ def classify(name, toks, rej):
     return "name" if any(t in u for t in toks) else "parent"
 
 
+def save(cache, out):
+    """Atomic write with retries. Resumed run 2026-10-13: a plain open(out, 'w') hit
+    OSError 22 at MRCY, most likely a transient lock from another reader (the repo's
+    auto-commit hook tracks this file). Write a temp file, then replace."""
+    tmp = out + ".tmp"
+    for i in range(6):
+        try:
+            with open(tmp, "w") as f:
+                json.dump(cache, f)
+            os.replace(tmp, out)
+            return
+        except OSError:
+            if i == 5:
+                raise
+            time.sleep(2 * (i + 1))
+
+
 def main(out):
     cache = json.load(open(out)) if os.path.exists(out) else {}
     for t, (co, terms, toks, rej) in MAP.items():
@@ -72,7 +89,7 @@ def main(out):
                              "amount": amt, "sub_agency": r.get("Awarding Sub Agency"),
                              "gid": r.get("generated_internal_id")})
             cache[k] = rows
-            json.dump(cache, open(out, "w"))
+            save(cache, out)
         print(t, "done", flush=True)
     print("keys", len(cache), "rows", sum(len(v) for v in cache.values()))
 

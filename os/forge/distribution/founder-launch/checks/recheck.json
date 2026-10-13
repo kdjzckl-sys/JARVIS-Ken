@@ -1,0 +1,181 @@
+{
+ "rows": [
+  {
+   "label": "GD-BIW",
+   "award": "CONT_AWD_N0002423C2305_9700_-NONE-_-NONE-",
+   "date": "2026-05-06",
+   "mod": "P00022",
+   "quoted": 1514091399.0,
+   "live_lines": [
+    {
+     "amount": 1514091399.0,
+     "desc": "CONSTRUCTION OF DDG 51 SHIP"
+    }
+   ],
+   "match": true
+  },
+  {
+   "label": "HII",
+   "award": "CONT_AWD_N0002423C2307_9700_-NONE-_-NONE-",
+   "date": "2026-05-06",
+   "mod": "P00026",
+   "quoted": 1324960459.0,
+   "live_lines": [
+    {
+     "amount": 1324960459.0,
+     "desc": "CONSTRUCTION OF DDG 51 SHIP"
+    }
+   ],
+   "match": true
+  },
+  {
+   "label": "LMT",
+   "award": "CONT_AWD_W31P4Q25F0080_9700_W31P4Q23D0003_9700",
+   "date": "2026-05-29",
+   "mod": "P00006",
+   "quoted": 1169654209.0,
+   "live_lines": [
+    {
+     "amount": 0.0,
+     "desc": "GUIDED MULTIPLE LAUNCH ROCKET SYSTEM (GMLRS) AND LOW COST REDUCED RANGE PRACTICE ROCKET (LCRRPR) FY25 FULL RATE PRODUCTION LOT 21 DELIVERY."
+    },
+    {
+     "amount": 1169654209.0,
+     "desc": "GUIDED MULTIPLE LAUNCH ROCKET SYSTEM (GMLRS) AND LOW COST REDUCED RANGE PRACTICE ROCKET (LCRRPR) FY25 RATE PRODUCTION LOT 21 DELIVERY."
+    }
+   ],
+   "match": true
+  },
+  {
+   "label": "BA",
+   "award": "CONT_AWD_N0001924C0025_9700_-NONE-_-NONE-",
+   "date": "2026-05-27",
+   "mod": "PZ0001",
+   "quoted": 3025924314.0,
+   "live_lines": [
+    {
+     "amount": 3025924314.0,
+     "desc": "P-8A LOT 13 DEFINITIZATION OF CANADA AIRCRAFT, GERMANY AIRCRAFT, US NAVY AIRCRAFT, SINGAPORE AIRCRAFT, AN OPTION AIRCRAFT FOR NORWAY, PLUS COMMON NON-RECURRING "
+    }
+   ],
+   "match": true
+  },
+  {
+   "label": "NOC",
+   "award": "CONT_AWD_SPRPA119FE31N_9700_N0001915G0026_9700",
+   "date": "2026-06-16",
+   "mod": "P00022",
+   "quoted": 438315691.84,
+   "live_lines": [
+    {
+     "amount": 438315691.84,
+     "desc": "ADMIN MODIFICATION TO CHANGE DCMA NAME"
+    }
+   ],
+   "match": true
+  },
+  {
+   "label": "AVAV",
+   "award": "CONT_AWD_W58RGZ26F0334_9700_W58RGZ26G0005_9700",
+   "date": "2026-06-03",
+   "mod": "0",
+   "quoted": 117306231.51,
+   "live_lines": [
+    {
+     "amount": 117306231.51,
+     "desc": "AWARD IN SUPPORT OF TUAS BATTALION RECONNAISSANCE UAV REQUIREMENT."
+    }
+   ],
+   "match": true
+  },
+  {
+   "label": "SAIC",
+   "award": "CONT_AWD_N0002422C6419_9700_-NONE-_-NONE-",
+   "date": "2026-05-21",
+   "mod": "P00019",
+   "quoted": 110347582.8,
+   "live_lines": [
+    {
+     "amount": 110347582.8,
+     "desc": "MK 48 MOD 7 AB/TC SECTION AND WARSHOT FUEL TANK SECTION"
+    }
+   ],
+   "match": true
+  },
+  {
+   "label": "PLTR-6",
+   "award": "CONT_AWD_W9128Z26FA001_9700_W519TC25D0039_9700",
+   "date": "2026-05-07",
+   "mod": "P00006",
+   "quoted": 102695260.27,
+   "live_lines": [
+    {
+     "amount": 102695260.27,
+     "desc": "CDAO MSS TASK ORDER OFF OF CONTRACT W519TC25D0039"
+    }
+   ],
+   "match": true
+  },
+  {
+   "label": "PLTR-7",
+   "award": "CONT_AWD_W9128Z26FA001_9700_W519TC25D0039_9700",
+   "date": "2026-06-30",
+   "mod": "P00007",
+   "quoted": 91973927.85,
+   "live_lines": [
+    {
+     "amount": 91973927.85,
+     "desc": "CDAO MSS TASK ORDER OFF OF CONTRACT W519TC25D0039"
+    }
+   ],
+   "match": true
+  }
+ ],
+ "aggregates": {
+  "as_of": "2026-07-10",
+  "window_start_90": "2026-04-12",
+  "GD_90_name_basis_tickers_json": 2754729169.69,
+  "GD_90_all_basis_tickers_json": 8662831793.07,
+  "GD_90_rows_in_actions_json": 171,
+  "newest_action_per_ticker": {
+   "LMT": "2026-07-12",
+   "RTX": "2026-08-10",
+   "NOC": "2026-07-10",
+   "GD": "2026-09-21",
+   "LHX": "2026-07-12",
+   "HII": "2026-07-12",
+   "BA": "2026-07-11",
+   "LDOS": "2026-07-10",
+   "BAH": "2026-07-10",
+   "CACI": "2026-07-12",
+   "SAIC": "2026-07-10",
+   "KTOS": "2026-07-10",
+   "AVAV": "2026-07-09",
+   "PLTR": "2026-07-09",
+   "TXT": "2026-07-10",
+   "CW": "2026-07-10",
+   "MRCY": "2026-07-10",
+   "BWXT": "2026-06-12",
+   "PSN": "2026-07-10"
+  },
+  "dod_total_90": 137361914514.29,
+  "mapped_incl_parent_90": 58013835378.76
+ },
+ "sec": {
+  "AVAV_FY2026_revenue": [
+   1976845000
+  ],
+  "HII_FY2025_revenue": [
+   12484000000
+  ],
+  "PLTR_FY2025_revenue": [
+   4475446000
+  ]
+ },
+ "kev": {
+  "catalogVersion": "2026.10.13",
+  "dateReleased": "2026-10-13T19:10:43.6568Z",
+  "added_2025": 245,
+  "vendors_2025": 99
+ }
+}

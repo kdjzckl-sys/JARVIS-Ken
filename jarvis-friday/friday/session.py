@@ -30,10 +30,10 @@ from .audio import ME, THEM, Capture
 from .brain import Brain, looks_like_cue
 from .config import REPO, Config
 from .connectors import MeetingNow, calendar_snapshot
-from .fastbrain import FastBrain, needs_lookup
+from .fastbrain import FastBrain, flags_unverified, needs_lookup
 from .overlay import Hud
 from .stt import Transcriber
-from .transcript import Transcript
+from .transcript import NOTHING_YET, Transcript
 
 IDLE, ARMED, ENDED = "idle", "armed", "ended"
 
@@ -43,6 +43,21 @@ class SessionMeta:
     title: str = "Meeting"
     source: str = "manual"          # manual | phrase | calendar | control
     started_at: float = 0.0
+
+
+_MD_EMPH = re.compile(r"\*\*|__")
+# *italic*: a pair hugging non-space text, not touching a word or another star,
+# so "2*3", "a*b*c" and a "* bullet" survive.
+_MD_ITAL = re.compile(r"(?<![\w*])\*(?=[^\s*])([^*\n]+?)(?<=[^\s*])\*(?![\w*])")
+_MD_HEAD = re.compile(r"(?m)^[ \t]{0,3}#{1,6}[ \t]+")
+
+
+def hud_text(text: str) -> str:
+    """The HUD is a plain Tk text box: markdown bold, italics and headings
+    render as literal asterisks and pound signs — noise when read at a glance
+    mid-call. (Recaps stay markdown: they are saved as .md files.)"""
+    out = _MD_EMPH.sub("", text or "")
+    return _MD_HEAD.sub("", _MD_ITAL.sub(r"\1", out))
 
 
 def _norm(text: str) -> str:
@@ -138,9 +153,12 @@ class Session:
             self.hud.set_banner(f"whisper failed to load: {e}")
 
     def shutdown(self) -> None:
+        """close(), not cancel(): a recap thread that is still spawning its CLI
+        must not start one after FRIDAY is gone. A recap in flight is dropped;
+        its transcript is already on disk."""
         self._stop.set()
-        self.brain.cancel()
-        self.recap_brain.cancel()
+        self.brain.close()
+        self.recap_brain.close()
         self.capture.stop()
 
     def status_dict(self) -> dict:
@@ -192,6 +210,10 @@ class Session:
             if self.state != ARMED:
                 return
             self.state = IDLE                  # paused: _open stays True
+            # An answer still in flight goes quiet, as it does on end(). Killing
+            # the deep CLI without this painted "FRIDAY could not answer" over
+            # the "Paused" message.
+            self._ask_gen += 1
         self.brain.cancel()
         self._paint()
         self.hud.set_answer(
@@ -299,6 +321,20 @@ class Session:
 
             transcript_text = self.transcript.render(
                 self.cfg.brain.context_seconds, self.cfg.brain.context_max_chars)
+            if transcript_text == NOTHING_YET and not question:
+                # Nothing heard and nothing typed: there is no question to answer.
+                # A model handed an empty transcript answered anyway (2026-10-13,
+                # it told Kenneth to say "No transcript yet" to the other side).
+                msg = (f"Nothing heard yet, so there is nothing to answer.\n\n"
+                       f"{self._key('ask')} again once they have asked something.")
+                self.hud.set_answer(msg, "dim")
+                self.last_answer = {
+                    "kind": kind, "question": question, "lane": "none", "source": "local",
+                    "text": msg, "error": None, "tools_used": [], "seconds": 0.0,
+                    "fallback": None, "at": time.time(),
+                }
+                self._paint()
+                return
             prompt = self.brain.build_prompt(
                 kind, transcript_text, question,
                 self.calendar.note() if self.calendar else None,
@@ -308,16 +344,20 @@ class Session:
             # half-written answer flashing on the HUD mid-sentence is worse than silence.
             def stream(t: str) -> None:
                 if kind != "auto" and not stale():
-                    self.hud.set_answer(t)
+                    self.hud.set_answer(hud_text(t))
 
             tools_used: list[str] = []
             fallback = None
             if deep:
-                ans = self.brain.ask(kind, prompt, on_delta=stream)
+                ans = self.brain.ask(kind, prompt, on_delta=stream, stop=stale)
                 tools_used = ans.tools_used
                 source = f"claude/{self.cfg.brain.model}"
             else:
-                ans = self.fast.ask(prompt, on_delta=stream, stop=stale)
+                # Not streamed. The fast lane can put its "unverified" hand-off at
+                # the END of an answer, after an invented number; streamed, that
+                # number was on the HUD before the flag arrived. The whole answer
+                # takes 1-3s, so painting it once, after the check, costs little.
+                ans = self.fast.ask(prompt, on_delta=None, stop=stale)
                 source = f"{ans.provider}/{ans.model}" if ans.provider else "fast"
                 if stale():
                     return
@@ -328,11 +368,14 @@ class Session:
                 if kind != "auto":
                     if ans.error:
                         fallback = f"fast lane down: {ans.error[:160]}"
-                    elif "unverified" in ans.text.lower()[:60]:
+                    elif flags_unverified(ans.text):
                         fallback = "escalated"
                 if fallback:
+                    self.hud.set_answer(
+                        "Fast lane can't verify that. Checking with the connector lane…"
+                        if fallback == "escalated" else "Fast lane down. Asking the connector lane…", "dim")
                     self.hud.set_state("thinking · deep", ov.ACCENT, self._meta_line())
-                    ans = self.brain.ask(kind, prompt, on_delta=stream)
+                    ans = self.brain.ask(kind, prompt, on_delta=stream, stop=stale)
                     tools_used = ans.tools_used
                     source = (f"claude/{self.cfg.brain.model} "
                               f"({'escalated' if fallback == 'escalated' else 'fast lane down'})")
@@ -341,7 +384,11 @@ class Session:
             if stale():
                 return                         # superseded mid-flight: say nothing
 
-            text = (ans.text or "").strip()
+            text = hud_text((ans.text or "").strip())
+            if kind == "auto" and not deep and not ans.error and flags_unverified(text):
+                # Auto-assist does not escalate on its own (each deep call is a real
+                # spend). It must not paint an answer the fast lane itself flagged.
+                text = f"That needs a real lookup. {self._key('deep')} checks it."
             if ans.error:
                 self.hud.set_answer(f"FRIDAY could not answer.\n\n{ans.error}", "bad")
             elif kind == "auto" and text.lower().startswith("(nothing needed)"):
@@ -403,14 +450,12 @@ class Session:
         stats = transcript.stats()
         stamp = datetime.now().strftime("%Y-%m-%d-%H%M")
         out_dir = self.cfg.session.dir_path()
-        base = f"{stamp}-{_slug(meta.title)}"
-
-        (out_dir / f"{base}.transcript.md").write_text(
+        base = _claim_base(
+            out_dir, f"{stamp}-{_slug(meta.title)}",
             f"# {meta.title} — transcript\n\n"
             f"Started {datetime.fromtimestamp(meta.started_at):%Y-%m-%d %H:%M} "
             f"· {stats['minutes']} min · {stats['turns']} turns · armed by {meta.source}\n\n"
-            f"{transcript.full()}\n",
-            encoding="utf-8")
+            f"{transcript.full()}\n")
         (out_dir / f"{base}.meta.json").write_text(
             json.dumps({**stats, "title": meta.title, "source": meta.source,
                         "started_at": meta.started_at,
@@ -434,7 +479,7 @@ class Session:
         # Serialized: end -> arm -> end in quick succession must queue the second
         # recap, not let it kill the first one's CLI process.
         with self._recap_lock:
-            ans = self.recap_brain.ask("recap", prompt, on_delta=lambda t: self.hud.set_answer(t))
+            ans = self.recap_brain.ask("recap", prompt, on_delta=lambda t: self.hud.set_answer(hud_text(t)))
 
         if ans.error:
             self.hud.set_answer(f"Transcript saved, recap failed.\n\n{ans.error}", "bad")
@@ -450,7 +495,7 @@ class Session:
             encoding="utf-8")
         if self.cfg.session.recap_to_inbox:
             _append_inbox(meta.title, recap_path, stats)
-        self.hud.set_answer(f"{ans.text.strip()}\n\n— saved to {recap_path.name}")
+        self.hud.set_answer(f"{hud_text(ans.text.strip())}\n\n— saved to {recap_path.name}")
 
     # ── HUD painting ─────────────────────────────────────────────────────────
 
@@ -518,6 +563,24 @@ class Session:
         if should_arm:
             # unfenced: this becomes a window title and a filename
             self.arm("calendar", title=snap.title() or "Meeting")
+
+
+def _claim_base(out_dir: Path, stem: str, transcript_body: str) -> str:
+    """Write the transcript under the first free name and return its base.
+
+    Exclusive create, not exists-then-write: names are minute-stamped, so two
+    sessions with the same title closed in the same minute (end, an accidental
+    re-arm, end) used to share one name, and the second, near-empty transcript
+    overwrote the first. Two close-outs can also race each other on threads."""
+    for n in range(1, 1000):
+        base = stem if n == 1 else f"{stem}-{n}"
+        try:
+            with (out_dir / f"{base}.transcript.md").open("x", encoding="utf-8") as f:
+                f.write(transcript_body)
+            return base
+        except FileExistsError:
+            continue
+    raise OSError(f"no free transcript name for {stem!r} in {out_dir}")
 
 
 def _slug(text: str) -> str:

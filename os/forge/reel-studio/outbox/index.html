@@ -1,0 +1,94 @@
+<title>Reel Outbox</title>
+<meta name="description" content="Gated reels waiting for Kenneth's one-minute post: video, cover, caption, first comment, keyword.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one column of posting slips, phone first; the keyword is the loudest thing on each slip. */
+:root {
+  --bg: #f3f2f6; --panel: #ffffff; --ink: #17161d; --muted: #5f5c6e; --rule: #dddae6;
+  --auctus: #8a6a26; --altego: #5b3ee6; --ok: #1f7a4d; --hold: #9a5b00;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b0b10; --panel: #15141c; --ink: #f1f0f6; --muted: #9a96ad; --rule: #2a2834;
+  --auctus: #c8a45c; --altego: #8f78ff; --ok: #4fc58a; --hold: #e0a34a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0b0b10; --panel: #15141c; --ink: #f1f0f6; --muted: #9a96ad; --rule: #2a2834;
+  --auctus: #c8a45c; --altego: #8f78ff; --ok: #4fc58a; --hold: #e0a34a; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body); }
+.wrap { max-width: 34rem; margin: 0 auto; padding-inline: 16px; padding-block: 20px 48px; display: grid; gap: 20px; }
+header h1 { font: 800 1.9rem/1.05 var(--f-display); font-stretch: 80%; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+header p { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
+.counts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font: 500 0.78rem var(--f-mono); }
+.counts span { border: 1px solid var(--rule); border-radius: 999px; padding: 3px 10px; }
+.slip { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; display: grid; }
+.slip[data-brand="auctus"] { --brand: var(--auctus); }
+.slip[data-brand="altego"] { --brand: var(--altego); }
+.slip-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+.brand { font: 800 0.8rem var(--f-display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand); }
+.meta { color: var(--muted); font: 400 0.78rem var(--f-mono); }
+.pill { margin-left: auto; font: 600 0.72rem var(--f-mono); text-transform: uppercase; letter-spacing: 0.08em; padding: 2px 9px; border-radius: 999px; border: 1px solid currentColor; }
+.pill.ready { color: var(--hold); } .pill.posted { color: var(--ok); }
+video { display: block; width: 100%; max-width: 100%; aspect-ratio: 9 / 16; max-height: 70vh; background: #000; object-fit: contain; }
+.body { padding: 14px; display: grid; gap: 14px; min-width: 0; }
+.hook { font: 700 1.25rem/1.2 var(--f-display); font-stretch: 85%; margin: 0; text-wrap: balance; }
+.kw { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px dashed var(--brand); border-radius: 10px; padding: 10px 12px; }
+.kw b { font: 600 1.35rem var(--f-mono); color: var(--brand); overflow-wrap: anywhere; }
+.kw small { display: block; color: var(--muted); font: 400 0.72rem var(--f-mono); }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.label { font: 600 0.72rem var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 0.92rem/1.5 var(--f-body); background: var(--bg); border-radius: 8px; padding: 10px 12px; }
+pre.cmd { font: 400 0.78rem/1.45 var(--f-mono); }
+button { font: 600 0.78rem var(--f-mono); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 8px; padding: 6px 12px; cursor: pointer; min-height: 32px; }
+button:hover { border-color: var(--brand); }
+button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; }
+.gates { color: var(--muted); font: 400 0.78rem/1.45 var(--f-mono); border-top: 1px solid var(--rule); padding-top: 10px; }
+.empty { color: var(--muted); }
+footer { color: var(--muted); font-size: 0.8rem; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<div class="wrap">
+<header>
+  <h1>Reel Outbox</h1>
+  <p>Every reel here cleared readability, motion, brand and sourcing. The studio never posts: you post, paste, pin, then register.</p>
+  <div class="counts"><span>auctus 0 unposted</span> <span>altego 1 unposted</span></div>
+</header>
+<article class="slip" data-brand="altego" id="altego-your-plan-was-written-for-someone-59688a">
+  <div class="slip-head"><span class="brand">Alt. Ego</span><span class="meta">d2c / instagram / 9.856s</span><span class="pill ready">Ready to post</span></div>
+  <video controls playsinline preload="metadata" poster="altego-your-plan-was-written-for-someone-59688a/cover.jpg" src="altego-your-plan-was-written-for-someone-59688a/reel.mp4"></video>
+  <div class="body">
+    <p class="hook">your plan was written for someone else.</p>
+    <div class="kw"><div><small>CTA keyword, unique to this reel</small><b id="kw-altego-your-plan-was-written-for-someone-59688a">ownplan</b></div><button type="button" data-copy="kw-altego-your-plan-was-written-for-someone-59688a">Copy</button></div>
+    <div class="field"><div class="field-head"><span class="label">Caption</span><button type="button" data-copy="cap-altego-your-plan-was-written-for-someone-59688a">Copy caption</button></div><pre id="cap-altego-your-plan-was-written-for-someone-59688a">your plan was written for someone else.
+
+the Higher-Self plan builds week by week from who you actually are — not a downloaded template made for everyone else. (//ownplan)
+
+take the free read. link in bio.
+
+#higherself #selfdevelopment #personalgrowth #altego
+</pre></div>
+    <div class="field"><div class="field-head"><span class="label">First comment</span><button type="button" data-copy="fc-altego-your-plan-was-written-for-someone-59688a">Copy</button></div><pre id="fc-altego-your-plan-was-written-for-someone-59688a">take the free read. built week by week from who you actually are, not a template made for everyone else. (//ownplan)</pre></div>
+    <div class="field"><span class="label">Steps</span><ol><li>Open Instagram &gt; + &gt; Reel &gt; reel.mp4. Edit cover &gt; Add from camera roll &gt; cover.jpg. Paste the caption. Share.</li><li>Pin the first comment.</li><li>Register it the moment it is live (copy the line below to JARVIS or a terminal).</li></ol></div>
+    <div class="field"><div class="field-head"><span class="label">Register</span><button type="button" data-copy="reg-altego-your-plan-was-written-for-someone-59688a">Copy</button></div><pre class="cmd" id="reg-altego-your-plan-was-written-for-someone-59688a">py -I -B os/altego/cadence/daily.py post --lane d2c --hook &quot;your plan was written for someone else.&quot; --duration 9.856 --file os/forge/reel-studio/outbox/altego-your-plan-was-written-for-someone-59688a/reel.mp4</pre></div>
+    <div class="gates">Gates 4 of 4 passed 2026-10-13T18:45:26 / figures checked: 0<br>Sourcing judge (claude-opus-5): eval-gate: PASS - score=92/70 [sourcing=92] :: No figures, statistics or results are claimed at all - the copy only describes what the Higher-Self plan does, so nothing requires a source, though the garbled dash characters and the unattributed &#x27;free read&#x27; offer keep it just short of flawless. | sour</div>
+  </div>
+</article>
+<footer>Built 2026-10-13 18:45 by os/forge/reel-studio/packet.py. Cap: a brand gets a new packet only while fewer than its limit sit unposted.</footer>
+</div>
+<script>
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("button[data-copy]");
+  if (!b) return;
+  var el = document.getElementById(b.getAttribute("data-copy"));
+  if (!el) return;
+  var text = el.textContent;
+  var done = function () { var t = b.textContent; b.textContent = "Copied"; setTimeout(function () { b.textContent = t; }, 1400); };
+  var fallback = function () { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (err) { fallback(); }
+});
+</script>

@@ -74,13 +74,15 @@ def read_jsonl(path):
     return rows
 
 
-def write_text(path, text):
-    """Atomic, BOM-less, LF. temp file in the same folder, then os.replace."""
+def write_text(path, text, bom=False):
+    """Atomic, LF, BOM-less by default. temp file in the same folder, then os.replace.
+    bom=True for any file a PowerShell 5.1 script reads with Get-Content: PS 5.1 decodes a
+    BOM-less file as ANSI, and the judge saw the caption's em-dash as mojibake (2026-10-13)."""
     d = os.path.dirname(os.path.abspath(path))
     os.makedirs(d, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=".tmp-", dir=d)
     try:
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+        with os.fdopen(fd, "w", encoding="utf-8-sig" if bom else "utf-8", newline="\n") as f:
             f.write(text)
         os.replace(tmp, path)
     finally:
@@ -171,6 +173,10 @@ def spec_scenes(spec):
     out.append(("outro", spec.get("outro") or ""))
     if spec.get("kicker"):
         out.append(("kicker", spec["kicker"]))
+    if spec.get("firstComment"):
+        # Studio packets only: the pinned first comment is published copy, so it is gated
+        # exactly like a scene (figures, labels). It never reaches the renderer.
+        out.append(("first_comment", spec["firstComment"]))
     return out
 
 

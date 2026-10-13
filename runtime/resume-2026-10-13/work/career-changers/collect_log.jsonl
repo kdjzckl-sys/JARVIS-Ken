@@ -1,0 +1,48 @@
+{"mode": "probe", "platform": "youtube", "handle": "SelfMadeMillennials", "status": "no_list", "t": "2026-10-13 16:51"}
+{"mode": "probe", "platform": "youtube", "handle": "JeffSu", "status": "ok", "n": 35, "t": "2026-10-13 16:51"}
+{"mode": "probe", "platform": "youtube", "handle": "AshleyStahl", "status": "no_list", "t": "2026-10-13 16:51"}
+{"mode": "probe", "platform": "youtube", "handle": "LindaRaynier", "status": "ok", "n": 35, "t": "2026-10-13 16:52"}
+{"mode": "probe", "platform": "youtube", "handle": "AndrewLaCivita", "status": "no_list", "t": "2026-10-13 16:52"}
+{"mode": "probe", "platform": "youtube", "handle": "KenColeman", "status": "no_list", "t": "2026-10-13 16:52"}
+{"mode": "probe", "platform": "youtube", "handle": "WorkItDaily", "status": "ok", "n": 35, "t": "2026-10-13 16:53"}
+{"mode": "probe", "platform": "youtube", "handle": "TeacherCareerCoach", "status": "ok", "n": 1, "t": "2026-10-13 16:53"}
+{"mode": "probe", "platform": "youtube", "handle": "16Personalities", "status": "no_list", "t": "2026-10-13 16:53"}
+{"mode": "probe", "platform": "youtube", "handle": "TiffanyUman", "status": "ok", "n": 35, "t": "2026-10-13 16:54"}
+{"mode": "probe", "platform": "tiktok", "handle": "madelinemann", "status": "no_list", "t": "2026-10-13 16:54"}
+{"mode": "probe", "platform": "tiktok", "handle": "selfmademillennials", "status": "no_list", "t": "2026-10-13 16:54"}
+{"mode": "probe", "platform": "tiktok", "handle": "jerryjhlee", "status": "ok", "n": 35, "t": "2026-10-13 16:55"}
+{"mode": "probe", "platform": "tiktok", "handle": "wonsulting", "status": "ok", "n": 35, "t": "2026-10-13 16:55"}
+{"mode": "probe", "platform": "tiktok", "handle": "jtodonnell", "status": "no_list", "t": "2026-10-13 16:56"}
+{"mode": "probe", "platform": "tiktok", "handle": "salarytransparentstreet", "status": "ok", "n": 35, "t": "2026-10-13 16:56"}
+{"mode": "probe", "platform": "tiktok", "handle": "teachercareercoach", "status": "ok", "n": 35, "t": "2026-10-13 16:56"}
+{"mode": "probe", "platform": "tiktok", "handle": "kencoleman", "status": "ok", "n": 35, "t": "2026-10-13 16:57"}
+{"mode": "probe", "platform": "tiktok", "handle": "erinmcgoff", "status": "ok", "n": 35, "t": "2026-10-13 16:57"}
+{"mode": "probe", "platform": "tiktok", "handle": "loewhaley", "status": "ok", "n": 35, "t": "2026-10-13 16:57"}
+{"mode": "probe", "platform": "tiktok", "handle": "16personalities", "status": "no_list", "t": "2026-10-13 16:58"}
+{"mode": "probe", "platform": "tiktok", "handle": "selfmademillennial", "status": "ok", "n": 35, "t": "2026-10-13 17:00"}
+{"mode": "probe", "platform": "tiktok", "handle": "elianagoldstein", "status": "no_list", "t": "2026-10-13 17:00"}
+{"mode": "probe", "platform": "tiktok", "handle": "ashleystahl", "status": "no_list", "t": "2026-10-13 17:01"}
+{"mode": "probe", "platform": "tiktok", "handle": "samdemase", "status": "ok", "n": 26, "t": "2026-10-13 17:01"}
+{"mode": "probe", "platform": "tiktok", "handle": "personalityhacker", "status": "ok", "n": 35, "t": "2026-10-13 17:02"}
+{"mode": "probe", "platform": "tiktok", "handle": "truity", "status": "no_list", "t": "2026-10-13 17:02"}
+{"mode": "probe", "platform": "tiktok", "handle": "careercontessa", "status": "ok", "n": 35, "t": "2026-10-13 17:03"}
+{"mode": "probe", "platform": "youtube", "handle": "SelfMadeMillennials", "status": "no_list", "t": "2026-10-13 17:03"}
+{"mode": "probe", "platform": "youtube", "handle": "TheKenColemanShow", "status": "no_list", "t": "2026-10-13 17:03"}
+{"mode": "probe", "platform": "youtube", "handle": "erinmcgoff", "status": "no_list", "t": "2026-10-13 17:04"}
+{"mode": "probe", "platform": "youtube", "handle": "ElianaGoldstein", "status": "no_list", "t": "2026-10-13 17:04"}
+{"mode": "collect", "platform": "tiktok", "handle": "jerryjhlee", "status": "ok", "t": "2026-10-13 17:18"}
+{"mode": "collect", "platform": "tiktok", "handle": "selfmademillennial", "status": "ok", "t": "2026-10-13 17:23"}
+{"mode": "collect", "platform": "tiktok", "handle": "salarytransparentstreet", "status": "blocked_twice", "t": "2026-10-13 17:24"}
+{"mode": "collect", "platform": "tiktok", "handle": "kencoleman", "status": "blocked_twice", "t": "2026-10-13 17:25"}
+{"mode": "collect", "platform": "tiktok", "handle": "erinmcgoff", "status": "blocked_twice", "t": "2026-10-13 17:26"}
+{"mode": "collect", "platform": "tiktok", "handle": "loewhaley", "status": "blocked_twice", "t": "2026-10-13 17:26"}
+{"t": "2026-10-13 17:37", "mode": "flat", "platform": "tiktok", "handle": "jerryjhlee", "ok": true}
+{"t": "2026-10-13 17:39", "mode": "flat", "platform": "tiktok", "handle": "selfmademillennial", "ok": true}
+{"t": "2026-10-13 17:42", "mode": "flat", "platform": "tiktok", "handle": "salarytransparentstreet", "ok": true}
+{"t": "2026-10-13 17:44", "mode": "flat", "platform": "tiktok", "handle": "kencoleman", "ok": true}
+{"t": "2026-10-13 17:47", "mode": "flat", "platform": "tiktok", "handle": "erinmcgoff", "ok": true}
+{"t": "2026-10-13 17:49", "mode": "flat", "platform": "tiktok", "handle": "loewhaley", "ok": true}
+{"t": "2026-10-13 17:51", "mode": "flat", "platform": "tiktok", "handle": "personalityhacker", "ok": true}
+{"t": "2026-10-13 17:54", "mode": "flat", "platform": "tiktok", "handle": "wonsulting", "ok": true}
+{"t": "2026-10-13 17:56", "mode": "flat", "platform": "youtube", "handle": "JeffSu", "ok": true}
+{"t": "2026-10-13 17:56", "mode": "flat", "platform": "youtube", "handle": "LindaRaynier", "ok": false}

@@ -1,0 +1,32 @@
+{
+  "id": "altego-your-plan-was-written-for-someone-59688a",
+  "brand": "altego",
+  "lane": "d2c",
+  "template_file": "os/altego/content/2026-10-12-reel-templates.md",
+  "row": "AE5",
+  "order_sha": "cde63fd0650e",
+  "agent": "midas",
+  "keyword": "ownplan",
+  "first_comment": "take the free read. built week by week from who you actually are, not a template made for everyone else. (//ownplan)",
+  "created": "2026-10-13T18:32:20",
+  "status": "packed",
+  "dropped_keys": [],
+  "render": {
+    "id": "altego-your-plan-was-written-for-someone-59688a",
+    "started": "2026-10-13T18:38:48",
+    "render_exit": 0,
+    "render_seconds": 297,
+    "expected_seconds": 9.8,
+    "actual_seconds": 9.856,
+    "cover": true,
+    "cover_baked": true,
+    "seconds_after_bake": 9.856,
+    "stills_deleted": 1,
+    "reaped": 0,
+    "survivors": [],
+    "ok": true,
+    "finished": "2026-10-13T18:44:07"
+  },
+  "gates_at": "2026-10-13T18:45:26",
+  "packet": "os/forge/reel-studio/outbox/altego-your-plan-was-written-for-someone-59688a"
+}

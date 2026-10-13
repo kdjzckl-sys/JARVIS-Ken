@@ -15,8 +15,8 @@
       ],
       "status": {
         "date": "2026-10-13",
-        "fact": "Desk-only launch pack built overnight on Kenneth's ask (positioning, brand, site v4 unpublished, LinkedIn/IG copy, 10 posts, 4 carousels, one-pager). Still 0 conversations; sizing still LEANING NO. Nothing public until Kenneth rules on the distribution-unlock proposal. Until 11-15, only the two co-founder talks are allowed",
-        "source": "os/forge/ventures/warrant/launch/POSITIONING.md; os/forge/proposals/2026-10-13-warrant-distribution-unlock.md"
+        "fact": "Kenneth decided 2026-10-13: distribution-first, public now, from one founder account (X new, LinkedIn, Instagram); no product code until demand passes. Founder launch kit staged, nothing posted: get-notified Tally form spec, 7 WARRANT days in a 14-day plan (10-14 to 10-27), MEASURE wired to berkshire's GO/KILL/NO-READ gate (GO = 10+ maker-side QS, 0.75+ per 1k impressions, 3+ in 50-1,000 staff, 2+ 'yes', 2+ asks; KILL = under 0.20 per 1k or 2 or fewer QS); read 2026-10-28. Still 0 conversations. A GO does not count toward the 12-15 kill; the 11-15 tripwire is unchanged",
+        "source": "decisions/2026-10-13-warrant-muster-distribution-first.md; os/forge/distribution/founder-launch/MEASURE.md; JARVIS/wiki/raw/agents/berkshire/2026-10-13-warrant-demand-backtest.md"
       },
       "kill_check": {
         "date": "2026-12-15",
@@ -524,8 +524,8 @@
       ],
       "status": {
         "date": "2026-10-13",
-        "fact": "Prototype tape runs on live USAspending data: 20 tickers, 90 days to 2026-07-10 (DoD data posts ~90 days late), $58.0B of $137.4B DoD contract obligations mapped; 5/5 spot-checks and 3/3 ticker recomputes match. 0 customers, 0 conversations, 0 prices tested. Direct incumbents: ForcedAlpha (defense.gov, timely), HighGround ($6.5M seed, Jun 2026)",
-        "source": "os/forge/ventures/defense-intel/prototype/data/meta.json"
+        "fact": "Kenneth decided 2026-10-13: distribution-first from one founder account, no product code until demand passes. Founder launch kit staged, nothing posted: weekly-tape Tally form spec, 7 MUSTER days in a 14-day plan (10-14 to 10-27), MEASURE wired to berkshire's gate (GO = 10+ QS, 0.75+ per 1k impressions, 3+ payer-role QS, 3+ already paying for terminal/feed/scraper, 2+ asks; KILL = under 0.20 per 1k, 2 or fewer QS, or 0 payer-role QS); read 2026-10-28. Berkshire event study: no announcement reaction to DoD awards (423 awards of $100M+, mean 2-day abnormal return -11bp, t -1.06). Prototype facts unchanged: 20 tickers, data ~90 days late, $58.0B of $137.4B mapped. 0 customers, 0 conversations",
+        "source": "decisions/2026-10-13-warrant-muster-distribution-first.md; os/forge/distribution/founder-launch/MEASURE.md; JARVIS/wiki/raw/agents/berkshire/2026-10-13-muster-demand-backtest.md; os/forge/ventures/defense-intel/prototype/data/meta.json"
       },
       "kill_check": {
         "date": "2026-12-15",

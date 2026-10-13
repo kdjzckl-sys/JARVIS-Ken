@@ -1,0 +1,45 @@
+{
+  "id": "selftest-auctus-your-server-confirmed-the-serve-billing-4eba36",
+  "brand": "auctus",
+  "at": "2026-10-13T18:39:55",
+  "fixture": "os/forge/reel-studio/state/dryrun/selftest-auctus-your-server-confirmed-the-serve-billing-4eba36",
+  "checks": [
+    {
+      "name": "register (log-post.ps1, fixture)",
+      "pass": true,
+      "detail": "logged: test-dryrun-servelog  platform=linkedin  kw='servelog'  -> C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\reel-studio\\state\\dryrun\\selftest-auctus-your-server-confirmed-the-serve-billing-4eba36\\a"
+    },
+    {
+      "name": "row carries the packet keyword",
+      "pass": true,
+      "detail": "cta_keyword='servelog'"
+    },
+    {
+      "name": "row is unmeasured (no outcome written)",
+      "pass": true,
+      "detail": "calls_booked=None status='posted'"
+    },
+    {
+      "name": "gt-adapt.py ran on the fixture",
+      "pass": true,
+      "detail": "gt-adapt[auctus]: rows=24 measured=0 winners=0 duds=0 store=written capture: DARK - inbound.jsonl does not exist; every zero is UNMEASURED, so no asset can be a dud"
+    },
+    {
+      "name": "[GT] view resolves the row as pending",
+      "pass": true,
+      "detail": "view row: {\"id\": \"test-dryrun-servelog\", \"calls_booked\": null, \"outcome_source\": \"posted-store\", \"origin\": \"posted-store\"}"
+    },
+    {
+      "name": "real stores + real [GT] view untouched",
+      "pass": true,
+      "detail": "changed: none"
+    },
+    {
+      "name": "test row removed with the fixture",
+      "pass": true,
+      "detail": "os/forge/reel-studio/state/dryrun/selftest-auctus-your-server-confirmed-the-serve-billing-4eba36"
+    }
+  ],
+  "pass": true,
+  "fixture_removed": true
+}

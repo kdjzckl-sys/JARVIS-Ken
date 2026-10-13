@@ -31,7 +31,7 @@ Grid cols: 20.00x, 21.06x, 21.94x, 22.52x, 22.86x, 24.00x; 29 of 30 cells >= pri
 - Bear: $400 (-25.1%), p=25% :: DCF, perpetuity growth (DCF D76)
 - Base: $645 (+20.8%), p=50% :: P/E 2027E at the peer mean x our 2027E adj. EPS = the target (Summary D18)
 - Bull: $720 (+34.8%), p=25% :: Our 2027E adj. EPS +5% (B36: CEC margin recovery) x 24.0x re-rate (I32) = grid cell I36. Bloomberg BEst and model inputs only
-- Expected $602.50 (+12.8%); return turns negative above a 52.9% bear weight
+- Expected $602.50 (+12.8%); return turns negative above a 50.3% bear weight with base and bull at 2:1 (52.9% if the bull holds at 25%)
   - Proposed (team assumption, rows 6-8) (25/50/25): $602.50 (+12.8%)
   - Equal weight (33/34/33): $588.90 (+10.3%)
   - Base-heavy (20/60/20): $611.00 (+14.4%)
