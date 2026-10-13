@@ -2,7 +2,7 @@
 source_id: 2026-10-13-data-driven-persona-conditioned-agents-for-a-b-test-simulati
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-13-data-driven-persona-conditioned-agents-for-a-b-test-simulati.md
 queued: 2026-10-13 08:18:08
-status: pending
+status: ingested
 ---
 
 # Brief: Data-Driven Personas for LLM-Based A/B Test Simulation

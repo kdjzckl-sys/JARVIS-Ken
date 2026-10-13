@@ -339,3 +339,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-13 08:07] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-10-13 08:10] clipping ingested (auto): **Can escalation channels redirect reward hacking toward defect disclosure?**
 [2026-10-13 08:20] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-10-13-hunter-daily.md (turns=30, cost=$5.1071)
+- [2026-10-13 08:18] clipping ingested (auto): **Data-Driven Persona-Conditioned Agents for A/B Test Simulation**
