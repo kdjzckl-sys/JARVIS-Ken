@@ -90,6 +90,16 @@ recruiter             ~5%
 - **Alumni outrank seniority at every tier.** A Seton Hall analyst at a BB is worth
   more to this objective than a cold Global Head. Where an SHU/Stillman tie exists,
   source the junior person first.
+- **Hoboken is a priority pocket (Kenneth, 2026-10-13).** Actively source `s-and-t` people
+  whose professional profile places them in Hoboken, NJ. That covers both people who work
+  there and the many young NYC desk staff who live there and commute. Why it pays: Hoboken
+  is one NJ Transit ride from South Orange (Morris & Essex line), so a coffee is an easy
+  in-person ask instead of a cold DM. It's also a real shared-geography hook in the opener,
+  the `affinity` rung on the `/connect` ladder. Rules: use only the location the person
+  publishes (a LinkedIn location, firm bio or event roster). LinkedIn often shows "New York
+  City Metropolitan Area" instead, so treat an absent Hoboken tag as unknown, never as a no.
+  Never look up or record a home address. Hoboken ties outrank cold names at the same tier
+  but still rank below an SHU/Stillman alumni tie. Tag the file `geo: hoboken`.
 - **Source down from a desk, not just across firms.** When an MD is already in the
   CRM for a given desk, the next contact at that house should be an analyst or VP on
   *that same desk* — that's how a name starts circulating internally.
