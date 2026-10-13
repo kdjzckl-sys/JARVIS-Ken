@@ -18,5 +18,123 @@
   "drops": [],
   "footprint": "OK",
   "loc": "Tarrytown, NY"
+ },
+ {
+  "id": "abstracts-incorporated",
+  "title": "Abstracts, Incorporated",
+  "subtitle": "Sal J. Turano \u00b7 President & founder (1984)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-09-njny-title-mortgage-ops",
+  "fit": 44,
+  "band": "warm",
+  "channels": {
+   "email": "sturano@abstractsinc.com",
+   "phone": "(516) 683-1000 x223"
+  },
+  "routed_to": [
+   "cruise"
+  ],
+  "drops": [],
+  "email_provenance": "Email is published",
+  "footprint": "OK",
+  "loc": "Garden City, NY"
+ },
+ {
+  "id": "lonetree-capital",
+  "title": "LoneTree Capital",
+  "subtitle": "Matt Koven \u00b7 Managing Partner",
+  "stage": "sourced",
+  "source": "bmw:2026-10-08-njny-ib-pe-r1",
+  "fit": 42,
+  "band": "warm",
+  "channels": {
+   "phone": "(212) 844-9150",
+   "linkedin": "https://www.linkedin.com/in/matt-koven-94b01037/"
+  },
+  "routed_to": [
+   "apex"
+  ],
+  "drops": [],
+  "footprint": "OK",
+  "loc": "New York, NY"
+ },
+ {
+  "id": "topspin-consumer-partners",
+  "title": "Topspin Consumer Partners",
+  "subtitle": "Leigh Randall \u00b7 Managing Partner",
+  "stage": "sourced",
+  "source": "bmw:2026-10-08-njny-ib-pe-r1",
+  "fit": 40,
+  "band": "warm",
+  "channels": {
+   "phone": "(914) 834-7370",
+   "linkedin": "https://www.linkedin.com/in/leigh-randall-80998/"
+  },
+  "routed_to": [
+   "apex"
+  ],
+  "drops": [],
+  "footprint": "OK",
+  "loc": "Mamaroneck, NY"
+ },
+ {
+  "id": "kain-capital",
+  "title": "Kain Capital",
+  "subtitle": "Bret Cummings \u00b7 Chief Financial and Compliance Officer",
+  "stage": "sourced",
+  "source": "bmw:2026-10-08-njny-ib-pe-r1",
+  "fit": 36,
+  "band": "cold",
+  "channels": {
+   "phone": "(646) 631-2200",
+   "linkedin": "https://www.linkedin.com/in/dbretcummings/"
+  },
+  "routed_to": [
+   "apex"
+  ],
+  "drops": [],
+  "footprint": "OK",
+  "loc": "New York, NY"
+ },
+ {
+  "id": "integrated-coverage-group",
+  "title": "Integrated Coverage Group",
+  "subtitle": "Gregg Knepper \u00b7 President / Founder",
+  "stage": "sourced",
+  "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+  "fit": 34,
+  "band": "cold",
+  "channels": {
+   "email": "gknepper@icgrisk.com",
+   "phone": "(516) 209-4933 x201"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Farmingdale, NY"
+ },
+ {
+  "id": "stripes-llc",
+  "title": "Stripes, LLC",
+  "subtitle": "Sharon Rothstein \u00b7 Operating Partner (beauty, food & beverage)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-10-njny-vc-startups",
+  "fit": 28,
+  "band": "cold",
+  "channels": {
+   "phone": "(212) 823-0720",
+   "linkedin": "https://www.linkedin.com/in/sharon-rothstein-39351210/"
+  },
+  "routed_to": [
+   "apex"
+  ],
+  "drops": [],
+  "footprint": "OK",
+  "loc": "New York, NY"
  }
 ]

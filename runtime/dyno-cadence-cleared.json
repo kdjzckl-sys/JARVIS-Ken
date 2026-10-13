@@ -36,5 +36,227 @@
   "routed_to": [
    "paddock"
   ]
+ },
+ {
+  "id": "abstracts-incorporated",
+  "title": "Abstracts, Incorporated",
+  "subtitle": "Sal J. Turano \u00b7 President & founder (1984)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-09-njny-title-mortgage-ops",
+  "qual": {
+   "fit": 44,
+   "intent": 0,
+   "score": 44,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "DM corroborated: abstractsinc.com executive-staff + contact pages + NYSLTA Exec roster. Extension x223 is published on the firm's own contact page. Alternate finance/ops seat: Grace Mistretta, SVP/Controller x224. Departments named: application, closing, recording, accounting (ops-heavy). NYSLTA president 2002-03. Email is published first-party. signal_date = roster observed (2026-27 term start not published). \u00b7 Signal: NYSLTA Executive Committee seat, 2026-27 membership year (agents side). Own site published FinCEN guidance updates on 2026-03-20, 2026-05-15 and 2026-05-22: compliance-change load landing on a 19-person shop. Founder 42 years in with a family bench (Thomas J. Turano SVP, Andrew Turano). (2026-10-09) \u00b7 src: https://www.nyslta.org/page/Exec ; https://www.abstractsinc.com/contact-us/ \u00b7 BMW fit 5 / signal 3 / reach 4 \u00b7 Garden City, NY",
+  "channels": {
+   "email": "sturano@abstractsinc.com",
+   "phone": "(516) 683-1000 x223"
+  },
+  "verdicts": {
+   "email": "OK",
+   "linkedin": "absent",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "malformed"
+  },
+  "routed_to": [
+   "cruise"
+  ]
+ },
+ {
+  "id": "lonetree-capital",
+  "title": "LoneTree Capital",
+  "subtitle": "Matt Koven \u00b7 Managing Partner",
+  "stage": "sourced",
+  "source": "bmw:2026-10-08-njny-ib-pe-r1",
+  "qual": {
+   "fit": 42,
+   "intent": 0,
+   "score": 42,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "DM corroborated: lonetreecap.com team page + BusinessWire/Pulse2 name Koven as Managing Partner. Phone (212) 844-9150 = ADV Item 1-F and Koven's direct line published on the team page (site main line is 212-844-9589; differs from ADV). 320 Park Ave 34th Fl, NY 10022 (site privacy page says ZIP 10023). li: team-page. Alt: Robyn Drost (Director, Operations; outside title family). Fit: 7 platforms and fund II prep on a 3-person ops bench = integration tracking and LP reporting need. Signal date read from YYYYMMDD in the BusinessWire URL (page 403s). (no email found) \u00b7 Signal: Named Gerald Castaldo (ex-H.I.G.) Partner on 2026-01-07 while preparing a second fund after deploying ~70% of the $200M LoneTree I across 7 platforms. (2026-01-07) \u00b7 BMW fit 4 / signal 4 / reach 5 \u00b7 New York, NY",
+  "channels": {
+   "phone": "(212) 844-9150",
+   "linkedin": "https://www.linkedin.com/in/matt-koven-94b01037/"
+  },
+  "verdicts": {
+   "email": "absent",
+   "linkedin": "OK",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "OK"
+  },
+  "routed_to": [
+   "apex"
+  ]
+ },
+ {
+  "id": "topspin-consumer-partners",
+  "title": "Topspin Consumer Partners",
+  "subtitle": "Leigh Randall \u00b7 Managing Partner",
+  "stage": "sourced",
+  "source": "bmw:2026-10-08-njny-ib-pe-r1",
+  "qual": {
+   "fit": 40,
+   "intent": 0,
+   "score": 40,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "DM: team page topspincp.com/team (10 people listed; no COO/CFO, VP Finance Jason Wargon only) + Business Wire Fund III release quoting Randall as Managing Partner and ACG profile acg.org/node/55350. Operating Partner Josh Shaw skipped: also Executive Chairman of MISSION, so likely part-time. Phone: ADV (914) 834-7370 only; topspincp.com lists no phone and no street address. ADV address One Station Plaza, Mamaroneck NY. Business Wire URL 403s; dated from YYYYMMDD in URL. li: team-page. Alt DM: Josh Shaw, Operating Partner (linkedin.com/in/josh-shaw-7840b814/ on team page) or Stephen Parks, Partner. Why: just closed a fresh fund and is deploying it across consumer roll-ups with a 10-person team, so add-on tracking and LP reporting lands on very few people. Team page lists individual emails, not captured here. \u00b7 Signal: Closed oversubscribed Fund III at $328M on 2026-04-15; invested in Grid (sport flooring and lockers) on 2026-02-24. (2026-04-15) \u00b7 BMW fit 4 / signal 5 / reach 3 \u00b7 Mamaroneck, NY",
+  "channels": {
+   "phone": "(914) 834-7370",
+   "linkedin": "https://www.linkedin.com/in/leigh-randall-80998/"
+  },
+  "verdicts": {
+   "email": "absent",
+   "linkedin": "OK",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "OK"
+  },
+  "routed_to": [
+   "apex"
+  ]
+ },
+ {
+  "id": "kain-capital",
+  "title": "Kain Capital",
+  "subtitle": "Bret Cummings \u00b7 Chief Financial and Compliance Officer",
+  "stage": "sourced",
+  "source": "bmw:2026-10-08-njny-ib-pe-r1",
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "DM: team page kaincap.com/team (13 listed + 3 analytics staff) shows Bret Cummings as Chief Financial & Compliance Officer; corroborated by Business Wire release 2023-01-30 (businesswire.com/news/home/20230130005133/en). Operating Partner Dennis Nesta read as part-time/non-employee so CFO chosen in-family. Phone: ADV (646) 631-2200 only; kaincap.com lists no phone (no mismatch, site silent). One World Trade Center, 49th Fl, Suite P, New York NY 10007. Business Wire URL 403s; dated from YYYYMMDD in URL, vcaonline confirms 2026-03-18. li: search-result (title 'Bret Cummings, CFA, CIPM - Kain Capital LLC'). Alt DM: Kunal Kain, Founder and Managing Partner (also Dennis Nesta, Operating Partner). Why: healthcare-services sponsor on a 14-person firm adding partner capacity, so portfolio reporting runs on a thin finance bench. (no email found) \u00b7 Signal: Hired Sameer Mathur as Partner and Bridie Gahan as VP of Strategy on 2026-03-18 (healthcare services/tech, Kain Analytics portfolio support). (2026-03-18) \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 New York, NY",
+  "channels": {
+   "phone": "(646) 631-2200",
+   "linkedin": "https://www.linkedin.com/in/dbretcummings/"
+  },
+  "verdicts": {
+   "email": "absent",
+   "linkedin": "OK",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "OK"
+  },
+  "routed_to": [
+   "apex"
+  ]
+ },
+ {
+  "id": "integrated-coverage-group",
+  "title": "Integrated Coverage Group",
+  "subtitle": "Gregg Knepper \u00b7 President / Founder",
+  "stage": "sourced",
+  "source": "bmw:2026-10-06-njny-pc-insurance-runway",
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "Nassau/Suffolk line. DM, ext, email from https://www.linxnetworking.org/knepper. Founder-led, est. 2012, complex WC + cyber - heavy E&O documentation -> lead with Advice Ledger. Below 3-producer floor; founder IS the renewal calendar. \u00b7 Signal: Gregg Knepper named in Insurance Journal 2025 Agents of the Year (issue date to confirm) (2025) \u00b7 src: https://www.insurancejournal.com/agents-of-the-year/ \u00b7 BMW fit 3 / signal 3 / reach 5 \u00b7 Farmingdale, NY",
+  "channels": {
+   "email": "gknepper@icgrisk.com",
+   "phone": "(516) 209-4933 x201"
+  },
+  "verdicts": {
+   "email": "OK",
+   "linkedin": "absent",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "malformed"
+  },
+  "routed_to": [
+   "cruise"
+  ]
+ },
+ {
+  "id": "stripes-llc",
+  "title": "Stripes, LLC",
+  "subtitle": "Sharon Rothstein \u00b7 Operating Partner (beauty, food & beverage)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-10-njny-vc-startups",
+  "qual": {
+   "fit": 28,
+   "intent": 0,
+   "score": 28,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "lead_type = vc-platform-seat (the lane's one real seat at a VC firm; she buys on behalf of the portfolio, not the firm). Phone is Form ADV Item 1.F business phone (SEC adviser 157553), also the issuer phone on the Stripes VII Form D/A - both at the firm's own 40 10th Ave office, not a law firm. LinkedIn /in/ is linked from her stripes.co bio (first-party). Title corroborated by stripes.co, Caplight, MarketScreener. Secondary contact: Kenneth A. Fox, Managing Partner (Form D + ADV Schedule A). SIGNAL IS 6 MONTHS OLD and is a Form D/A running total, not an announced close. Pitch is AI-ops for the food & beverage portfolio (Levain, PopUp Bagels), not for the firm. Firm is roughly half software. Dedupe NEAR-hit on 'Blue Stripes' (a cacao brand) judged a different company. \u00b7 Signal: Stripes VII, LP Form D/A filed 2026-04-08 reports $1,048,698,454 sold (first sale 2025-05-30) - a ~$1B fund being deployed into consumer and software; Rothstein sits on the boards of multi-site food portfolio companies Levain Bakery, Califia Farms and PopUp Bagels. (2026-04-08) \u00b7 BMW fit 3 / signal 2 / reach 3 \u00b7 New York, NY",
+  "channels": {
+   "phone": "(212) 823-0720",
+   "linkedin": "https://www.linkedin.com/in/sharon-rothstein-39351210/"
+  },
+  "verdicts": {
+   "email": "absent",
+   "linkedin": "OK",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "OK"
+  },
+  "routed_to": [
+   "apex"
+  ]
  }
 ]

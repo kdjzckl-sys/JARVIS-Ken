@@ -1,6 +1,6 @@
 # Overnight run status (rewritten every dispatcher tick)
 
-Updated 2026-10-13 06:33 | running 0/4 | commit free 3558 MB | disk free 8044 MB
+Updated 2026-10-13 06:43 | running 0/4 | commit free 3600 MB | disk free 8037 MB
 
 | worker | status | runs | started | progress | next |
 |---|---|---|---|---|---|
