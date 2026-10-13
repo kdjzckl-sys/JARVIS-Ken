@@ -1,35 +1,43 @@
 ---
 agent: kenny
-query: Markets open read — 2026-10-13
+query: Markets midday read — 2026-10-13
 date: 2026-10-13
-subject: US equity markets — open session, bank earnings split + KOSPI chip contagion
+subject: US equity markets — midday, CPI-eve flat tape with oil reversal and AI sentiment hit
 ---
 
-# Markets read — 2026-10-13 open
+# Markets read — 2026-10-13 midday
 
-_As of 09:53 ET._
+_As of 12:47 ET._
 
-**Fed-meeting odds (engine, ZQ strip, quote_date 2026-10-12, non-zero exit but JSON parsed clean):**
-- Oct 28 FOMC: hike 20% / hold 80% / cut 0%; cumulative vs 375-400 current range: higher 20% (ZQX26 96.07)
-- Dec 9 FOMC: hike 87.4% / hold 12.6% / cut 0%; cumulative vs 375-400: higher 89.9% (ZQZ26 95.915)
-- SOFR options cross-check: not available in this run's engine output (truncated)
+**Fed-meeting odds (CME ZQ strip, fallback snapshot, fomc-dashboard-sigma.vercel.app/fed, generated 04:49 AM ET 2026-10-13; engine CLI timed out this run):**
+- Oct 28 FOMC: hike 18.0% / hold 82.0% / cut 0.0%; vs 375–400 current range: cumulative P(higher) 18.0%
+- Dec 9 FOMC: hike 81.7% / hold 18.3% / cut 0.0%; cumulative P(higher) 85.0%; SOFR options (Atlanta Fed, report date 2026-10-08) Dec 16 window: 91.4% P(higher) — gap +6.4pp, normal range
+- Jan 27 FOMC: hike 38.3% / hold 61.7% / cut 0.0%; cumulative P(higher) 90.8%
+- Mar 17 FOMC: hike 70.9% / hold 29.1% / cut 0.0%; cumulative P(higher) 97.3%; SOFR options Jun 16 window: 84.1% P(higher) — gap **−14.9pp** vs futures 99.0% (**flagged**: SOFR options pricing materially less extended tightening beyond mid-2027 vs ZQ strip)
+
+_Note: Session-open engine run (09:53 ET) had Oct 28 hike 20% / hold 80% — minor intraday shift; fallback snapshot used as source of record._
 
 ## Tape
-Bank earnings fractured the open into two distinct trades. GS's record advisory quarter — $17.01 EPS vs $13.65 est, advisory fees $1.65B +18% YoY — is pulling financials bid and lifting the Dow +0.7%. JPM's fixed-income miss ($5.57 GAAP EPS vs $5.90 est, FI revenue -4%, costs +12% YoY) and the KOSPI -6% chip contagion from overnight are holding the Nasdaq -0.4% and the S&P near flat (-0.1%). This is a compressed replay of yesterday's Columbus Day value/tech divergence, except now the catalyst has a name: GS says M&A is alive, JPM says credit costs are rising. Neither reads as a clean risk-on signal, and both point toward "wait for CPI tomorrow." Bonds are reopening after yesterday's holiday; yield discovery today is the first real signal since Thursday's close at 5.24%.
+
+The bank-earnings catalyst from the open has been overtaken by a two-part AI-sentiment shock: CXMT announced a more efficient DRAM design, sending KOSPI down -5%+ (Samsung, SK Hynix leading); Broadcom's CEO called AI investment speculation "a casino," directly contradicting the hyperscaler-confirms-capex narrative from the past three months. The market's verdict is a standoff — S&P 500 essentially flat (-0.04%), Dow lagging (-0.27%) on JPM's cost-structure signal, Russell -0.50% trailing. The key intraday development is oil: WTI opened -1.5% (~$90–91) on Russia-Ukraine ceasefire language, then reversed hard to $94.38 (+0.68%) by noon. Ceasefire optimism faded. Oil at $94 WTI heading into tomorrow's September CPI (8:30 AM ET, consensus +0.5% headline / +0.2% core MoM) is not a benign energy-component setup.
 
 ## Moves that matter
-- **JPM** (~-1.2%): EPS $5.57 GAAP ($5.75 adj) vs $5.90 est — miss driven by fixed income -4% to $5.4B and costs +12% YoY. The cost story is the read-through: higher-for-longer is compressing the rate-benefit. (CNBC bank earnings live, 09:53 ET)
-- **GS** (~+3.5%): EPS $17.01 vs $13.65 est blowout; record advisory fees $1.65B +18% YoY; revenue $18.68B vs $16.71B est. M&A deal-flow is unambiguously accelerating. (247wallst / CNBC, 09:53 ET)
-- **WFC** (~flat): EPS $1.87 vs $1.85 est slim beat; revenue $21.9B below consensus, net income +13% YoY. Not a standout in either direction. (Qz, 09:53 ET)
-- **10Y** (~5.24–5.26%): Bonds reopened today. Structural bear-steepener intact. WTI -1.5% to ~$90–91 on Russia-Ukraine ceasefire language + Bessent Iran mediation framing is providing marginal relief but not breaking the rate regime. (H.15 Oct 9 carry-forward + intraday estimate, 09:53 ET)
-- **NVDA** (~$232, -0.8%): KOSPI -6% chip contagion (Samsung/SK Hynix dragged overnight) extending NVDA's Oct 8 rout trajectory. No US-domestic catalyst — this is the Korean memory-supply read-through, not a hyperscaler capex signal. (Pre-market data, 09:53 ET)
-- **WTI** (~$90–91, -1.5%): Russia-Ukraine ceasefire language + Bessent Iran mediation taking the Hormuz premium off Brent's $106 Columbus Day close. Structural floor ~$88 (Iran zero-loading per Oct 8 EIA data) remains. (State.md pre-market line; Oct 12 Brent $106 vs today's intraday, 09:53 ET)
+
+- **10Y UST** 5.23% (−1 bp): Bonds reopening post-Columbus Day. 2s10s = 10Y 5.23% − 2Y 4.75% (H.15 Oct 8 close) = **+48 bps** — bear steepener intact, in-range from last week. 30Y at 5.60% (Oct 8 H.15 close), unchanged. No fresh repricing before the CPI print. (Fed H.15 Oct 8 2026 + Yahoo Finance 12:24 ET)
+- **Goldman Sachs (GS)** ~+4%: EPS $17.01 vs $13.65 est blowout; advisory fees $1.65B +18% YoY. The M&A-reopening thesis confirmed in one number. (Yahoo Finance 12:24 ET)
+- **JPMorgan (JPM)** rose modestly despite EPS miss ($5.57 vs $5.90 est, −5.6%): net income +6% YoY, revenue $50.2B (+8%). The cost story (+12% YoY) is the read-through — higher-for-longer is compressing the rate-benefit floor for banks with duration exposure. Deal pipeline "delayed not canceled." (Yahoo Finance 12:24 ET)
+- **WTI crude** $94.38 (+0.68%): Reversed from open -1.5% (~$90–91). Ceasefire optimism from the pre-market faded. Brent touched $105 earlier in the session before pulling back. Oil rebound is the single biggest intraday development — it reloads the CPI energy-component risk for tomorrow. (Yahoo Finance 12:24 ET)
+- **Chip complex / KOSPI −5%+**: CXMT's more-efficient DRAM design announcement driving South Korean memory names (Samsung, SK Hynix) and bleeding into US silicon (NVDA, AMD, AVGO). CXMT now at 8% global DRAM share (up from 3% a year ago). AVGO CEO "casino" comment on AI spending adds to the negative AI-sentiment picture. (Yahoo Finance / search, 12:47 ET)
+- **VIX** 15.40 (+1.25%): Rising VIX on a flat tape is the tell — CPI-eve hedging, not risk-off distribution.
 
 ## AI-infra basket
-GEV -1.5% pre-market extends the Oct 8 de-risk ahead of further rate repricing — no contracted-revenue catalyst this session. Power/grid (CEG, TLN, VST) has been the consistent outperformer class for two weeks on nuclear-loan floor support; the bank-earnings split doesn't change their contracted-revenue insulation from duration pressure. Silicon (NVDA, AMD, AVGO) is being dragged lower by the KOSPI chip wave — if the contagion is DRAM-supply-specific (SK Hynix/Samsung pattern), the US silicon selloff is borrowable, but not before CPI tomorrow resolves the rate direction.
+
+Directionally offered on the CXMT-competition story and AVGO "casino" comment, but no names in free-fall — this is a cautious drift into CPI, not a structural break. Power/grid names (GEV, CEG, VST) likely holding relative to silicon/compute (NVDA, AMD, AVGO, ANET): contracted revenue is immune to memory-market competition. GEV was -1.5% in pre-market; power/grid has been the consistent outperformer class for three weeks on nuclear/contracted-capex insulation. The Broadcom $42B–$60B AI chip debt financing (for Anthropic/hyperscaler compute) adds a circular-financing overhang on top of the CEO's comment — the same concern that hit NVDA in late July. Hyperscaler capex intentions are confirmed; whether the capital structure around them holds is the basket's emerging structural question.
 
 ## Deals & IPOs
-GS's $1.65B advisory record is the clearest deal-environment signal this quarter — M&A is open for business. No new transaction announced this morning. Nscale (NSCL) S-1 remains the pending AI-infrastructure IPO signal. Nothing material beyond the GS advisory print.
+
+JPM Q3 call: M&A pipeline "delayed rather than canceled." GS's record advisory quarter confirms the reopening is real. Broadcom $60B+ AI chip debt deal (senior + junior tranches) circulating. Anthropic IPO reportedly in preparation, targeting SpaceX-scale offering; no pricing date confirmed. Nscale (NSCL) S-1 still pending. Nothing new closed or priced today.
 
 ## The sensitivity
-Sep CPI (Oct 14 8:30 ET) core MoM ≥0.4% → 10Y to 5.40–5.50% → basket -8–10%, and JPM's already-stressed cost structure gets a second leg down. JPM's fixed-income miss today is a forward tell: a hot CPI re-prices the banks that own duration risk (JPM) while potentially shielding the fee-model banks (GS). Base case is CPI in-line (≤0.3% core MoM) given PCE Oct 1 core +0.2% softening — but WTI at $90–91 (off $106 but still elevated) loads the energy component and raises the odds of a 0.3% print. The spread between "in-line" and "hot" is a one-handle move in the 10Y.
+
+**Sep CPI (Oct 14, 8:30 AM ET)** — consensus +0.5% headline / +0.2% core MoM. This is the last CPI print before the Oct 28 FOMC (hold 82% / hike 18% per CME ZQ futures). WTI's midday reversal to $94 means the headline energy component is not a headwind-free story. A hot print — core ≥0.3% or headline ≥0.6% — reopens the Oct 28 hike from 18% to 30%+, pushes 10Y toward 5.35–5.40%, and triggers a second chip/AI basket leg down on duration repricing. A miss — core ≤0.1% — unwinds today's VIX hedge, drives 10Y back toward 5.10–5.15%, and puts the basket on offense. The oil reversal from −1.5% to +0.68% today is the warning sign that the benign outcome is not priced in.
