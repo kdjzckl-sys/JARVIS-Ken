@@ -42,7 +42,10 @@ def derive(r):
                       ("num", "number_in_hook"), ("oncam", "founder_on_camera"), ("cta", "cta")):
         r[f"{seg}_{name}"] = r.get(key)
         r[f"{'aiops' if seg == 'vertical' else 'vertical'}_{name}"] = None
-    r["text_graphic"] = r.get("format") in ("motion_graphic", "list_graphic") if r.get("format") else None
+    # The AU templates are faceless text-on-dark videos. Their nearest cells: any faceless designed text/graphic post
+    # (video or photo carousel), and the video-only subset.
+    r["text_graphic"] = r.get("format") in ("motion_graphic", "list_graphic", "carousel") if r.get("format") else None
+    r["text_graphic_video"] = r.get("format") in ("motion_graphic", "list_graphic") if r.get("format") else None
     return r
 
 def score(rows):
@@ -91,7 +94,9 @@ def boot_break(a, b, sign, B=2000, seed=20261013):
 CLAIMS = [
  ("A01", "number_in_hook", True, +1, "A number or statistic in the hook beats hooks without one (AU1, AU2, AU4, AU5)"),
  ("A01v", "vertical_num", True, +1, "Within the vertical (RE / mortgage) educators, a number in the hook beats none"),
- ("A02", "text_graphic", True, +1, "Faceless text/graphic posts (motion or list graphic) match or beat the account's other posts (AU1, AU3, AU5)"),
+ ("A02", "text_graphic", True, +1, "Faceless designed text/graphic posts (motion graphic, list graphic or photo carousel) beat the account's other posts (AU1, AU3, AU5)"),
+ ("A02b", "text_graphic_video", True, +1, "Faceless text/graphic VIDEOS, carousels excluded, beat the account's other posts (the exact AU1/AU3/AU5 build)"),
+ ("A02c", "format", "carousel", +1, "Photo carousels beat the account's other posts"),
  ("A03", "founder_on_camera", True, +1, "Founder on camera beats posts without the founder on camera"),
  ("A03v", "vertical_oncam", True, +1, "Within the vertical educators, the founder on camera beats posts without"),
  ("A04", "face_in_first_second", False, +1, "A faceless cover beats a face on the cover"),
@@ -205,7 +210,7 @@ def main():
             s = sh(rs)
             out.append(f"| {k}{'*' if len(rs) < MIN_N else ''} | {len(rs)} | {len({x['account'] for x in rs})} | {med([x['ratio'] for x in rs]):.2f}x | {s:.0%} | {s/base if base else 0:.2f} | "
                        f"{pct(med([x['like_rate'] for x in rs]))} | {pct(med([x['share_rate'] for x in rs]))} | {pct(med([x['save_rate'] for x in rs]))} |")
-    for f in ["audience", "account_type", "platform", "founder_on_camera", "face_in_first_second", "hook_type", "format", "text_graphic",
+    for f in ["audience", "account_type", "platform", "founder_on_camera", "face_in_first_second", "hook_type", "format", "text_graphic", "text_graphic_video",
               "on_screen_text", "number_in_hook", "screen_recording", "shows_product_ui", "client_proof", "niche_callout", "cta",
               "trend_audio", "episodic", "duration"]:
         table(f, lambda r, f=f: r.get(f), rows)

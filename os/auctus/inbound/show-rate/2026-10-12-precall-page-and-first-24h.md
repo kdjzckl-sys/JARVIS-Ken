@@ -30,7 +30,7 @@
 > **What we'll do**
 > You walk me through the one workflow you named when you booked. I'll ask how many hours it takes each week, who does it, and where it breaks.
 > Then I'll tell you whether AI actually fits it. Sometimes it doesn't, and I'll say so.
-> If it fits, I'll explain the Diagnostic: one week, $2,500, credited in full to the build. If it doesn't, we're done in 20 minutes and you owe nothing.
+> If it fits, I'll explain the Diagnostic: one week, $2,499, credited in full to the build. If it doesn't, we're done in 20 minutes and you owe nothing.
 >
 > **What helps**
 > Have the workflow open as it actually runs today: the spreadsheet, the inbox, the checklist. Messy is fine. The messy version is the useful one.
@@ -62,7 +62,7 @@ Book the kickoff **on the call**, with a named slot. A kickoff left for "I'll se
 1. Create the client: `npm run sync:jarvis` once the deal is `stage: won` in deals.json, or by hand in `/admin`.
 2. Load the MSA and the Diagnostic SOW (fill sheet below). You sign first; those bytes are what they sign.
 3. **Data classification: scope the Diagnostic to non-personal business records.** Observe the workflow by screen-share and don't take consumer records. If that holds, Section 9 needs no DPA or GLBA addendum, and the first-24-hour signing stack stays at two documents instead of four. This is a recommendation for you to check against MSA §10.5, not legal advice.
-4. Create the $2,500 invoice (Stripe is live).
+4. Create the $2,499 invoice (Stripe is live).
 5. Fill the welcome doc. **Stale line in the template:** it says the sign-in link is "good for twenty minutes"; you raised it to 24 hours on 2026-08-24. Fix it in `auctus-portal/templates/06-welcome-document.txt`.
 6. Put the kickoff and the day-7 readout on the Timeline.
 7. Mint the magic link (24-hour lifetime).
@@ -118,7 +118,7 @@ Draft values. The site's own description is the scope: *"One week, fixed fee, cr
 | DEPENDENCY_1 | The last 30 days of [workflow] in whatever form it exists, by kickoff |
 | DEPENDENCY_2 | 90 minutes with [the person who does the work], by day 2 |
 | DEPENDENCY_3 | Answers to follow-up questions within 1 business day |
-| IMPLEMENTATION_FEE | $2,500 fixed, due on signature, credited in full against the first Build SOW |
+| IMPLEMENTATION_FEE | $2,499 fixed, due on signature, credited in full against the first Build SOW |
 | Data classification | Client business records (non-personal): Y. Everything else: N. |
 
 **Open, and yours to decide:** the site says "credited to the build" with no time limit. A credit that never expires is a standing liability on the books. A window (60 or 90 days) is normal. TORQUE isn't picking the number.

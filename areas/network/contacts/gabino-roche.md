@@ -13,7 +13,7 @@ planned_first_touch: 2026-09-02
 last_touch: ""
 next_touch: 2026-09-02
 priority: high
-pirate_overlap: false
+pirate_overlap: true
 # Channel block
 email: ""
 email_source: ""
@@ -94,6 +94,7 @@ not what the person does.
 
 ## Touchpoints
 
+- 2026-10-13 — Hoboken pass, overlap check. **`pirate_overlap` corrected false -> true.** pirate's `alumni/pipeline.md` holds Draft AF to him (a Hall Street Fund judging ask, LinkedIn, dated 2026-09-02), and this file holds a 1:1 LinkedIn note dated the same 2026-09-02. Both are unsent. README rule: never fire both asks inside the same 4-week window, so Kenneth picks one and the other waits at least 4 weeks behind it. Not tagged `geo: hoboken`: Saphyre's own site prints no address (homepage and /contact checked 2026-10-13; the Hoboken references live in pirate's files, not on a first-party page), and his seat is fintech, not a markets desk. Nothing sent.
 - 2026-09-02 — **Due today (`next_touch: 2026-09-02`), sendable, and the recorded character count was wrong.** Re-counted the literal note with `len()`: **286, not 280** — the stored figure predates the 08-10 rewrite that led on the 2023 Hall of Fame induction instead of the expired board seat. Still under 300; body unchanged; count corrected in the Draft section. Hook remains NONE. Reminder from the file itself: confirm the first name on the profile — his twin and co-founder Stephen Roche shares surname and firm. No contact made.
 - 2026-07-30 — Sourced by extro from Seton Hall's advisory-board announcement (class year, board seat, firm) cross-confirmed against Saphyre's own newsroom (title verbatim, product description, 2023 SHU Entrepreneur Hall of Fame induction). No contact yet.
 

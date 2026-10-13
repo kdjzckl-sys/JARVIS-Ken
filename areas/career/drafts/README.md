@@ -7,11 +7,9 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
 | 2026-10-16 | 3 | New Enterprise Associates (NEA) - NEA Undergraduate Fellowship | yes | 82 | AI FOUNDER | pending | no | [nea-undergraduate-fellowship](nea-undergraduate-fellowship.md) |
-| 2026-10-21 | 8 | PGIM (the asset management business of Prudential Financial, Inc.) - PGIM: 2027 Public and Private Credit, Sophomore Externship P | yes | 87 | BUYSIDE-SELLSIDE | pending | no | [pgim-credit-sophomore-externship-2027](pgim-credit-sophomore-externship-2027.md) |
 | 2026-10-23 | 10 | Citi (Citigroup) - Early ID Program – Markets (Sales & Trading), Fall 2026 – Ne | yes | 88 | S&T | pending | no | [citi-early-identification](citi-early-identification.md) |
 | 2026-10-28 | 15 | TD Securities - 2027 Invest in Success Program (New York) | yes | 88 | S&T | pending | no | [td-securities-first-look-invest-in-success](td-securities-first-look-invest-in-success.md) |
 | 2026-10-30 | 17 | Morgan Stanley - Morgan Stanley 2026 Early Insights Program | yes | 87 | S&T | pending | no | [morgan-stanley-early-insights](morgan-stanley-early-insights.md) |
-| 2026-11-04 | 22 | Susquehanna International Group, LLP (SIG) - "Susquehanna Predictions - Predictions Cup | yes | 79 | S&T | pending | no | [sig-predictions-cup-2026](sig-predictions-cup-2026.md) |
 | 2026-11-15 | 33 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
 | 2026-11-15 | 33 | Evercore Group L.L.C. - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analy | yes | 88 | IB | pending | no | [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md) |
 | 2027-01-10 | 89 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
@@ -35,7 +33,6 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | none | none stated | Group One Trading, LP - Trading Analyst Intern | yes | 72 | BUYSIDE-SELLSIDE | pending | no | [group-one-trading-analyst-intern-s2027](group-one-trading-analyst-intern-s2027.md) |
 | none | none stated | Junior (Junior AI) - Software Engineering Intern — Fall 2026 | yes | 70 | AI FOUNDER | pending | no | [junior-swe-intern-fall-2026](junior-swe-intern-fall-2026.md) |
 | none | none stated | Anthelion Capital - Quant Developer / Quant Research Intern - 2026/2027 | no | 48 | S&T | pending | no | [anthelion-capital-quant-dev-research-intern-2026-2027](anthelion-capital-quant-dev-research-intern-2026-2027.md) |
-| none | none stated | Blackstone Inc. - 2027 Blackstone BXPE Summer Analyst | no | 30 | S&T | pending | no | [blackstone-bxpe-summer-analyst-2027](blackstone-bxpe-summer-analyst-2027.md) |
 | rolling | rolling | Garda Capital Partners - Trading Analyst Intern, Rates | yes | 84 | BUYSIDE-SELLSIDE | pending | no | [garda-rates-trading-analyst-intern-s2027](garda-rates-trading-analyst-intern-s2027.md) |
 | rolling | rolling | Garda Capital Partners - Trading Analyst Intern, Credit | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [garda-credit-trading-analyst-intern-s2027](garda-credit-trading-analyst-intern-s2027.md) |
 | rolling | rolling | Lazard Asset Management LLC - 2027 Portfolio Manager Summer Internship | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [lazard-am-portfolio-manager-summer-internship-2027](lazard-am-portfolio-manager-summer-internship-2027.md) |
@@ -66,6 +63,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [amex-sophomore-finance-nyc-2027](amex-sophomore-finance-nyc-2027.md)
 - [anthropic-claude-builder-club](anthropic-claude-builder-club.md)
 - [bain-consulting-kickstart-2026](bain-consulting-kickstart-2026.md)
+- [blackstone-bxpe-summer-analyst-2027](blackstone-bxpe-summer-analyst-2027.md)
 - [blackstone-future-leaders](blackstone-future-leaders.md)
 - [bmo-capital-markets-spotlight-series-2026](bmo-capital-markets-spotlight-series-2026.md)
 - [bracebridge-capital-sophomore-winternship-2027](bracebridge-capital-sophomore-winternship-2027.md)
@@ -86,6 +84,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [newform-bd-intern](newform-bd-intern.md)
 - [ny-fed-sophomore-career-exploration](ny-fed-sophomore-career-exploration.md)
 - [optiver-quantitative-intern-s2027](optiver-quantitative-intern-s2027.md)
+- [pgim-credit-sophomore-externship-2027](pgim-credit-sophomore-externship-2027.md)
 - [pgim-real-estate-sophomore-externship-2027](pgim-real-estate-sophomore-externship-2027.md)
 - [piper-sandler-equity-sales-trading-summer-2027](piper-sandler-equity-sales-trading-summer-2027.md)
 - [point72-academy-coffee-chats-2029](point72-academy-coffee-chats-2029.md)
@@ -93,6 +92,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [prudential-finance-internship-program-2027](prudential-finance-internship-program-2027.md)
 - [pwc-deals-financial-due-diligence-intern-summer-2028](pwc-deals-financial-due-diligence-intern-summer-2028.md)
 - [richmond-fed-summer-2027-internships](richmond-fed-summer-2027-internships.md)
+- [sig-predictions-cup-2026](sig-predictions-cup-2026.md)
 - [verisk-ai-intern-summer-2027](verisk-ai-intern-summer-2027.md)
 - [william-blair-fast-track-investment-banking-2026](william-blair-fast-track-investment-banking-2026.md)
 - [z-fellows](z-fellows.md)

@@ -11,11 +11,15 @@ BS = chr(92)  # backslash, built at runtime so shell patching can't collapse it
 NUMW = ("two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|"
         "ninety|hundred|thousand|million|billion|dozen|half|double|triple|twice")
 YEAR = re.compile(BS + "b(19|20)" + BS + "d" + BS + "d" + BS + "b")
+# Version and episode numbers are names, not figures: "GPT-6", "Fable 5.1", "Kimi K3", "Opus 4.8", "Part 3", "Day 1"
+NAMENUM = re.compile(BS + "b(gpt|opus|fable|sonnet|haiku|claude|kimi|k|gemini|aleph|llama|qwen|grok|image|model|v|ep|episode|part|day|week|version|mythos)"
+                     "[ -]?" + BS + "d+(" + BS + "." + BS + "d+)?" + BS + "b", re.I)
 NUM = re.compile("[0-9$%]|" + BS + "b(" + NUMW + ")" + BS + "b", re.I)
 def number_in(text):
-    """True if the hook carries a figure: a digit, $, %, or a spelled-out quantity. A bare year does not count."""
+    """True if the hook carries a figure: a digit, $, %, or a spelled-out quantity.
+    A bare year, a model version or an episode number does not count."""
     if not text: return None
-    return bool(NUM.search(YEAR.sub(" ", text)))
+    return bool(NUM.search(NAMENUM.sub(" ", YEAR.sub(" ", text))))
 QUOTES = "\"'“”‘’"
 KEYWORD = "([" + QUOTES + "][^" + QUOTES + "]{2,24}[" + QUOTES + "]|" + BS + "b[A-Z0-9]{3,}" + BS + "b)"
 COMMENT = re.compile(BS + "b[Cc]omment(ing)?" + BS + "b[^.\n]{0,25}?" + KEYWORD)

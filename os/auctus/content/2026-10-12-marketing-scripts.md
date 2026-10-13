@@ -9,7 +9,7 @@ Written overnight 2026-10-12 to 10-13 by the reels-scripts worker. Drafts only. 
 - **Who it is for.** The pipeline on disk is 61% real estate brokerage, 13% title and settlement, 16% property management, 11% mortgage (census of 860 deals, 2026-08-23). Title and mortgage are the better agent-users (all 4 brokerage DM conversations were "ChatGPT by hand, no automations"), so the scripts lean title, mortgage and the brokerage back office. Footprint is NJ and NY.
 - **Auctus stays faceless.** The three video scripts are voiceover over text, B-roll and charts. No talking head. Nothing in this file puts Kenneth on camera.
 - **Booking link.** Use `bin/auctus/booking.py` (`post_links(asset_id)`) for the link with its UTM tag. LinkedIn: link in the first comment, never in the post body. Instagram: link in bio. Register each post with `python os/auctus/inbound/inbound.py asset ...` right after posting.
-- **Offer, stated once.** Free 20-minute call. If it is worth fixing, the next step is the Diagnostic: one week, $2,500, credited in full to the build. If it is not worth fixing, Kenneth says so.
+- **Offer, stated once.** Free 20-minute call. If it is worth fixing, the next step is the Diagnostic: one week, $2,499, credited in full to the build. If it is not worth fixing, Kenneth says so.
 
 | # | Format | For | Hook (first line) | Post / use on |
 |---|---|---|---|---|
@@ -125,7 +125,7 @@ It is 20 minutes, on Friday or Saturday. You tell me how one workflow runs today
 
 Then I tell you honestly whether it is worth fixing. If it is not, I say so, and I tell you what I would do by hand instead. That counts as a good call.
 
-If it is worth fixing, the next step is a Diagnostic: one week, $2,500, credited in full to the build if you go ahead. It produces the measured version of what we just estimated, whether or not we work together after.
+If it is worth fixing, the next step is a Diagnostic: one week, $2,499, credited in full to the build if you go ahead. It produces the measured version of what we just estimated, whether or not we work together after.
 
 You will do about 70% of the talking. I will not pitch a platform.
 

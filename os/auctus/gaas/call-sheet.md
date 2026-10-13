@@ -95,11 +95,11 @@ dataset it is the single largest removable block in the acquisition window.
 
 ## Closing the Diagnostic
 
-> "Send me a 24-month export out of your CRM. One week, $2,500 fixed, credited
+> "Send me a 24-month export out of your CRM. One week, $2,499 fixed, credited
 > against anything we build. You get your actual cycle time measured off your
 > own deals, a stage-by-stage breakdown of where the days sit, and the number of
 > those days your own best quarter proves are removable. If the answer is that
-> there isn't much there, I'll tell you that and you'll have paid $2,500 to stop
+> there isn't much there, I'll tell you that and you'll have paid $2,499 to stop
 > wondering."
 
 **The last clause is the sale.** Everyone else in this category promises a

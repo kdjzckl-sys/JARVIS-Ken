@@ -7,7 +7,7 @@ next_pass: 2026-10-14
 board_status: live
 roles_total: 190
 queue_live: 5
-queue_method: "bin/career/queue_query.py --check PASS 2026-10-13 (manifest = top-5 query: NEA, PGIM, Citi EI, TD, MS EI); undated.py --render then --check."
+queue_method: "bin/career/queue_query.py --check PASS 2026-10-13 status pass (manifest = top-5 query: NEA, Citi EI, TD, MS EI, Evercore ISI; PGIM out as applied 09-21, SIG killed unpaid); undated.py --check PASS."
 sweep_status: "2026-10-13 06:33 sweep read first. 3 net-new, all killed at the gate (Point72 DRF needs a conferred degree; DV Data Center Eng + Databricks SWE are CS-degree eng seats, class of 2028). Drift: Future Founders 403 held; Valiant 401 not re-checked."
 ---
 
@@ -43,10 +43,36 @@ split. Rank inside each bucket as before. More submittable packets over polish; 
 reviewer pass all still apply. Never fabricate, never submit. Schema (`work_mode:`, `pay:`, `pay_note:`) and the open
 conflicts: `ROLE-SPEC.md` "Pay + work-mode split". **Every pass reports the queue's split against 50/25/25.**
 
-**Queue split, 2026-10-13 (first reading):** by work mode, 3 remote (NEA, Citi EI, MS EI) / 0 hybrid / 2 in-person
-(PGIM, TD). **Paid and counted: 1 remote (NEA, "NEA will provide each Fellow with a stipend") / 0 hybrid / 0
-in-person.** The four insight programs state no pay, so they are `unverified` and sit outside the split. Whether
-insight programs are exempt from the paid rule is Kenneth's call (ROLE-SPEC open conflict 1). Hybrid is empty.
+**Queue split, 2026-10-13 (after the status-pass rebuild):** by work mode, 3 remote (NEA, Citi EI, MS EI) / 0 hybrid /
+2 in-person (TD, Evercore ISI). **Paid and counted: 1 remote (NEA, "NEA will provide each Fellow with a stipend") /
+0 hybrid / 1 in-person (Evercore ISI, "$115,000" base).** Citi, TD and MS state no pay, so they are `unverified` and
+sit outside the split. Whether insight programs are exempt from the paid rule is Kenneth's call (ROLE-SPEC open
+conflict 1). Hybrid is empty. His own fall LinkedIn sends split 3 remote / 11 hybrid / 12 in-person / 19 unstated.
+
+---
+
+# 0a. STATUS PASS, 2026-10-13: WHAT HE ACTUALLY SENT. THE BOARD MISSED TWO OF ITS OWN ROLES
+
+Kenneth asked what happened to his LinkedIn applications. Full answer and the 220-row table:
+`JARVIS/wiki/raw/agents/hunter/2026-10-13-linkedin-applications-status.md`. Source: his SHU Outlook (the Gmail
+connector is bound to stan34657@, not his inbox). LinkedIn's Applied list itself was not read.
+
+- **LinkedIn: 220 applications in email, 2025-09-28 to 2026-10-09.** 1 converted (Acquisition Network, the seat he
+  holds), 1 live interview (**Innovent Capital**: COO's intro call 09-26, Kenneth replied, "We'll be in touch shortly"
+  10-02, no booking evidence), 38 rejected, 61 viewed, 117 no response. Fall 2026: 45 sent, 1 interview, 5 rejected,
+  5 viewed, 34 silent. These stay off the role board (no gate, no files). The brief is their record.
+- **Board corrections.** He applied **directly through Workday on 09-21** to **PGIM Credit Sophomore Externship** (queue
+  #2 this morning) and **Blackstone BXPE**. Both are now `applied: 2026-09-21`. PGIM's HireVue (invite 09-30, 7-day window)
+  lapsed ~10-07 with no completion email, and BXPE's pymetrics lapsed ~09-24. Also found off-board: Ares 2027 Summer
+  Intern (09-21, rejected 09-24), Vcheck (09-03, rejected 09-08), Moment Agent Engineer (10-03, acknowledged).
+- **Queue rebuilt by query:** NEA (3d) · Citi EI (10d) · TD (14d) · MS EI (<=17d) · **Evercore ISI 2028 Equities S&T (33d,
+  in at #5)**. SIG Predictions Cup, next in line, was **killed as unpaid** (prizes only) under the 10-13 rule.
+  `queue_query --check` PASS, `undated --check` PASS, drafts regenerated (PGIM and SIG drafts retired).
+- **The "0 submitted" line is a drafts-folder count, not what he has sent.** Hunter never reads his inbox, which is how
+  two board roles sat as unsent packets for 22 days after he applied. Until the inbox is part of re-verification, every
+  `applied: ""` on the board is a claim nobody checked.
+- **Prudential's own 10-07 email says the externship window "closes on 10/19/26"**, two days before the Workday endDate
+  the board carried. PGIM is applied, so it no longer moves the queue; it's recorded for the Real Estate twin.
 
 ---
 

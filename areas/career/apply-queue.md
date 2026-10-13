@@ -13,38 +13,48 @@ Kenneth submits every one of these himself. Nothing here has been or will be aut
 
 ```queue-manifest
 nea-undergraduate-fellowship
-pgim-credit-sophomore-externship-2027
 citi-early-identification
 td-securities-first-look-invest-in-success
 morgan-stanley-early-insights
+evercore-isi-equities-sales-trading-2028
 ```
 
 ---
 
-# THE COUNTDOWN - RE-VERIFIED FIRST-PARTY 2026-10-13 (hunter daily)
+# THE COUNTDOWN - RE-VERIFIED FIRST-PARTY 2026-10-13 (hunter daily), REBUILT 2026-10-13 (status pass)
 
-Four of five were re-read from the employer's own surface today. Days are counted from 10-13. **Bracebridge is gone:
-you killed it 10-12 ("no bracebridge"), so Morgan Stanley Early Insights moves up into slot 5.**
+Days are counted from 10-13. **PGIM is out of the queue because you already applied, on 09-21.** Workday sent
+"Application for Prudential Received" that evening. Prudential's HireVue invite came 09-30 with a 7-day window, which
+closed around 10-07, and there is no completion email. Check your HireVue status. Do not apply again. **SIG Predictions
+Cup was killed under your 10-13 paid-only rule** (prize money for the top three, no pay), so **Evercore ISI 2028
+Equities S&T** ($115,000 base stated) moves up into slot 5.
 
-| # | Role | Stated close, first-party | Last safe evening | Days |
-|---|---|---|---|---|
-| 1 | NEA Undergraduate Fellowship | 10-16 11:59pm PT | 10-16 | **3** |
-| 2 | PGIM Public & Private Credit Sophomore Externship | Workday endDate 10-21 | 10-20 | **7** |
-| 3 | Citi Early ID - Markets (Sales & Trading), NYC | 10-23 11:59 PM ET | 10-23 | **10** |
-| 4 | TD Securities 2027 Invest in Success (Markets) | 10-28 11:59 PM ET | 10-27 | **14** |
-| 5 | Morgan Stanley 2026 Early Insights (S&T) | **none stated**; 10-30 estimated | before 10-30 | **<=17** |
+| # | Role | Stated close, first-party | Last safe evening | Days | Mode | Pay |
+|---|---|---|---|---|---|---|
+| 1 | NEA Undergraduate Fellowship | 10-16 11:59pm PT | 10-16 | **3** | remote | paid (stipend, no amount) |
+| 2 | Citi Early ID - Markets (Sales & Trading), NYC | 10-23 11:59 PM ET | 10-23 | **10** | remote (virtual) | unverified |
+| 3 | TD Securities 2027 Invest in Success (Markets) | 10-28 11:59 PM ET | 10-27 | **14** | in-person | unverified |
+| 4 | Morgan Stanley 2026 Early Insights (S&T) | **none stated**; 10-30 estimated | before 10-30 | **<=17** | remote (virtual) | unverified |
+| 5 | Evercore ISI 2028 Equities: Sales & Trading Summer Intern | 11-15 stated (last re-read 10-09) | 11-14 | **33** | in-person | paid ($115,000 base) |
 
-All five sit inside 17 days. NEA, PGIM and Citi are inside 14. Total time to clear the queue is roughly 90 minutes;
-the per-item estimates are in each packet. **Review folder: 32 packets pending, 0 approved, 0 submitted.**
+**Split against your 10-13 rule (50% remote / 25% hybrid / 25% in-person, paid only):** paid and counted = **1 remote
+(NEA) / 0 hybrid / 1 in-person (Evercore)**. Citi, TD and Morgan Stanley state no pay, so they sit outside the split
+until confirmed; whether insight programs are exempt from the paid rule is your call (ROLE-SPEC open conflict 1).
+**Hybrid is empty.**
+
+**What you've actually sent:** PGIM and Blackstone BXPE (both 09-21, direct Workday) plus 45 LinkedIn applications since
+09-06. The live one is Innovent Capital (intro call offered 09-26). Full table:
+`JARVIS/wiki/raw/agents/hunter/2026-10-13-linkedin-applications-status.md`. Review folder: packets pending, 0 marked
+submitted there.
 
 # NEXT IN, ABOVE THE CAP
 
-- **SIG Predictions Cup (79), 11-04.** Takes the first slot that clears.
-- **Evercore ISI Equities S&T (90) and Evercore SA (88), 11-15.** tal.net bot check again; dates unconfirmed since 10-09.
-- **Fox Ad Sales (73), 2027-01-10.** Packet built and reviewed today. 89 days out, so it waits.
+- **Evercore SA (M&A) (88), 11-15.** IB; the two-application Evercore cap means ISI S&T goes first.
+- **Fox Ad Sales (73), 2027-01-10.** Packet built and reviewed 10-13.
 - **Kleiner Perkins Fellows (72), 2027-01-31.**
-- **Undated, rebuilt today off `drafted-stale`:** T. Rowe Equity Research (82) and Verition 2027 Investment Internship
-  (82). Both are live with no close stated. They are below, in the undated block.
+- **Undated:** T. Rowe Equity Research (82) and Verition 2027 Investment Internship (82), rebuilt 10-13. Below, in the
+  undated block.
+- **SIG Predictions Cup: killed 10-13 as unpaid.** Reversible if you rule competitions are outside the paid rule.
 
 ---
 
@@ -126,147 +136,7 @@ AI tooling for lower middle-market operations and deal origination. It is the ma
 
 ---
 
-# 2. PGIM (the asset management business of Prudential Financial, Inc.) - PGIM: 2027 Public and Private Credit, Sophomore Externship Program
-
-**Close:** Workday endDate **2026-10-21** (CXS re-read 10-13, canApply true). The endDate is when the posting disappears, so **10-20 is the last safe evening: 7 days.** Score 87 · CV `BUYSIDE-SELLSIDE`.
-
-### Header
-**PGIM · 2027 Public and Private Credit, Sophomore Externship · WORKDAY POSTING ENDS 2026-10-21 (last safe evening 2026-10-20) · externship
-January 5-7, 2027 · Newark, NJ.**
-**Time to submit: ~15 minutes for the application itself.** It is a Workday form plus a resume
-upload — **there are no essay questions.** The real cost is the **recorded video interview** that
-follows, and that is pre-answered below so it does not become the reason this stalls.
-
-### Where to apply
-`https://pru.wd5.myworkdayjobs.com/Careers/job/Newark-NJ-USA/PGIM--2027-Public-and-Private-Credit--Sophomore-Externship-Program_R-124932-2`
-
-### 🔑 Which three roles to spend the cap on
-
-The requisition's only guidance is verbatim: *"Apply to up to three roles that best match your
-interests and skills."* **See the correction box above — the season-wide framing this file used to
-carry was not sourced.** Recommended priority, in order:
-
-1. **PGIM: 2027 Public and Private Credit, Sophomore Externship Program** *(this file)* — his exact
-   cohort, ends in Summer 2028 first-round interviews, closest to the compass.
-2. **PGIM: 2027 Real Estate, Sophomore Externship Program** — same cohort window, same January 5-7
-   dates, same Newark HQ, same conversion mechanic. See
-   `roles/pgim-real-estate-sophomore-externship-2027.md`. **A second shot at the same building.**
-3. **Prudential: 2027 Corporate, Finance Internship Program (FIP)** — a **paid Summer 2027
-   internship** (7 June – 13 August 2027), deadline **2026-09-28**, feeding the Finance Leadership
-   Development Program. See `roles/prudential-finance-internship-program-2027.md`.
-
-**Lower priority:** the Actuarial and Risk Management internships. Both are eligible and neither is
-on the compass; applying to them to feel busy is exactly the behaviour this board exists to prevent.
-
-### CV variant + ATS result
-**Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`.**
-
-**ATS: PASS (2026-09-08), exit 0.** All five hard checks green — text layer, name, email, phone,
-LinkedIn all parser-readable; section structure intact.
-
-### Tailored resume bullets
-
-Drawn only from `bin/resume/content.py`. **Ordered to put fundamental analysis first, because that
-is what a credit externship screens for.**
-
-- **Screened 300+ lower middle-market targets** across manufacturing, automotive, transportation and
-  legacy industrials, working through **CIMs, P&Ls and full financial statements to assess business
-  quality, earnings durability and acquisition fit**; advanced 100+ to the pre-LOI stage.
-- **Authored the thesis behind a 200-share allocation to Merck & Co.**, producing healthcare-sector
-  equity research and pitching it to the Hall Street Fund's investment committee.
-- **Co-Vice President, Hall Street Fund (student-managed investment fund)** — oversee the pitch
-  process, set the agenda for general meetings, and interview incoming analysts alongside the
-  Presidents.
-
-### 🎥 The recorded video-interview bank — this is the actual work
-
-PGIM states: *"Complete a first round video interview | If selected, you'll be invited to record
-responses to a few interview questions."* **A recorded round is the highest-friction step in this
-whole application and it is why people drop out.** These are the questions that format asks.
-**Answers are written to be spoken, not read** — short sentences, no subordinate clauses.
-
-**"Tell me about yourself."**
-> I'm a sophomore at Seton Hall studying Mathematical Finance, graduating May 2029. I've spent the
-> last year doing two things: fundamental analysis, and building. On the analysis side, I'm
-> Co-Vice President of our student-managed investment fund — I wrote the healthcare thesis behind
-> our Merck position and defended it to the investment committee. I also write equity and macro
-> research every week for the campus business paper. On the building side, I founded an AI
-> consultancy and shipped eight working systems. And as an investment banking intern at Acquisition
-> Network I screened over 300 lower middle-market companies through their financials. That last one
-> is why I'm applying here — I spent six months asking whether a business's earnings would hold up,
-> and that's a credit question.
-
-**"Why credit? Why PGIM?"**
-> Honestly, because I came at it from the wrong side and it pointed me here. My analysis background
-> is equity and M&A — Merck, ExxonMobil–Pioneer, lower middle-market screening. But the question I
-> kept actually working on at Acquisition Network was earnings durability. Whether the cash flow
-> survives a bad year. That's the credit question, and I'd rather learn it properly than keep
-> approaching it sideways. PGIM specifically because it's a nine-hundred-billion-dollar public
-> fixed income book and a hundred-billion private credit book in the same firm — I'd get to see
-> both sides of the same borrower, which almost nowhere else offers. It's also in Newark, twenty
-> minutes from my campus, which is not a reason but it is a fact.
-
-**"Walk me through something you analyzed."**
-> The Merck pitch. Healthcare sector, and I wrote the thesis behind a 200-share allocation for our
-> fund. I built the view off company filings, sell-side estimates and macro data, then pitched it
-> to our investment committee and defended it against their challenge — that's a room whose job is
-> to find the hole in it. That part is the reason I'd want this. It's the first time I'd had a view
-> of mine taken apart by people who knew more than I did, and I'd rather have that happen early and
-> often than find out on a desk.
->
-> ⚠ **KENNETH — ADD THE REAL OBJECTION THE COMMITTEE RAISED, IN ONE SENTENCE.** **The prior version
-> of this answer invented one** — *"I under-weighted the patent cliff timing in the first draft, and
-> got pushed on it."* **`patent cliff` appears in no source file on this box.** It was cut
-> 2026-09-10, but **it had already been exported into `areas/career/drafts/`**, which is the folder
-> you read and approve from. A recorded video answer cannot be retracted. **A real objection is
-> worth more than the rest of this paragraph; an invented one is worth less than silence.**
-
-**"Tell me about something you built."**
-> The outbound engine for my consultancy, Auctus Systems and Ops. Sourcing, decision-maker
-> verification, multi-channel routing — Next.js, Node and Postgres. It's produced over 970 verified
-> New Jersey and New York targets and moved more than 210 into active outreach. The piece I'm
-> proudest of is a deterministic evidence gate that scores and filters every lead before anyone can
-> touch it. I built it because my early lists were full of records that looked right and weren't. I
-> would rather have a small list I trust than a big one I don't — which I think is the same instinct
-> credit work runs on.
-
-**"What's a weakness?"**
-> Almost everything I know about markets is self-taught. Nobody has ever checked my work against
-> the standard it would actually be held to on a desk. So I can't yet tell the difference between a
-> view that's good and a view that just sounds good to me. That's the specific reason I want an
-> externship now rather than waiting a year.
-
-**"Where do you see yourself?"**
-> On a markets floor. I'd rather be somewhere the decision gets marked every day than somewhere I
-> find out in three years whether I was right. Long term I want to be an investor. Short term I
-> want to be the analyst who does the unglamorous half correctly.
-
-### What's missing — Kenneth must supply
-1. **Which of the three credit tracks to express interest in** if the form asks: **Private Credit**,
-   **Public Credit — Research**, or **Public Credit — Portfolio Analysis**. Hunter's read is
-   **Public Credit Research** (closest to the fundamental equity work he already does) with
-   **Portfolio Analysis** second. **The Summer 2028 location differs by track** — Private Credit can
-   land in Atlanta, Chicago, Dallas, San Francisco, LA, Minneapolis, Newark or New York; **Public
-   Credit is Newark only.** That is a genuine life decision and it is his.
-2. **Transcript**, if requested. 3.9, well clear of the stated 3.0.
-3. **January 5-7, 2027 must be free.** That is inside winter break for most calendars but he should
-   confirm against Seton Hall's academic calendar before applying, not after being selected.
-4. **Confirmation that he is happy to spend one of three season keys here.** The cap is real.
-
-### 🔍 Two ATS misses that are real, and are not being patched
-Coverage is 26.7%. Most misses are proper nouns (`pgim`, `prudential`, `newark`, `externship`) and
-are noise. **Two are not: `credit` and `portfolio`.**
-
-**Neither is being added.** He has **no credit experience** — his research record is equity and M&A
-— and `content.py` records that a *"support portfolio management"* bullet was **deliberately
-removed** from the Hall Street Fund block because it overstated his role. **Writing either word back
-onto the page to satisfy a parser would re-introduce a claim the resume's own author already
-rejected as unsupported.** The gap is addressed in the video answers, where it is framed honestly as
-the reason he is applying rather than as experience he already has.
-
----
-
-# 3. Citi (Citigroup) - Early ID Program – Markets (Sales & Trading), Fall 2026 – New York City
+# 2. Citi (Citigroup) - Early ID Program – Markets (Sales & Trading), Fall 2026 – New York City
 
 **Close:** "Applications close on October 23rd at 11:59 PM ET" (Workday site Citi_Early_Careers_Events_Site, req 261000166, re-read 10-13, canApply true). **10 days.** Only your first two completed Early ID applications count. Use one on Markets. Score 88 · CV `S&T`.
 
@@ -307,7 +177,7 @@ the reason he is applying rather than as experience he already has.
 
 ---
 
-# 4. TD Securities - 2027 Invest in Success Program (New York)
+# 3. TD Securities - 2027 Invest in Success Program (New York)
 
 **Close:** "Application deadline: Wednesday, October 28, 2026 11:59 PM ET" (Workday CXS re-read 10-13, endDate 10-28). **15 days; last safe evening 10-27.** Score 88 · CV `S&T`.
 
@@ -369,7 +239,7 @@ What I have never had is a conversation with people who do this for a living abo
 
 ---
 
-# 5. Morgan Stanley - Morgan Stanley 2026 Early Insights Program
+# 4. Morgan Stanley - Morgan Stanley 2026 Early Insights Program
 
 **Close: NOT STATED first-party.** 10-30 is a labelled estimate (ProspectRock aggregator, consistent with the 2025 pattern). The tal.net page returned a bot check on 10-13, so it could not be re-read today; last confirmed live 10-12. Sessions are 11-02 and 11-05, and MS closed its UK edition early "due to exceptionally high demand". **Treat it as 17 days at most and register this week.** Score 87 · CV `S&T`.
 
@@ -423,6 +293,185 @@ None usable. `areas/network/contacts/cheryl-glory.md` (Morgan Stanley & Co. LLC,
 - **Human-only:** create the tal.net account, confirm the opp title and number (above), answer "how did you hear", the EEO and work-authorization fields, and click submit.
 - **Read on the form, not here:** the actual question set. Anything not covered above is new. Note it in one line in this file so the next pass can answer it.
 - **Possibly requested:** an unofficial transcript or a current GPA. The 2025 edition asked for the GPA.
+
+
+# 5. Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York
+
+**Close: 2026-11-15, stated first-party** (tal.net opp 3260; last re-read 10-09, not re-read today). Paid: "Expected Base Salary Range: $115,000 - $115,000". Class of 2029 is in the stated window (Dec 2028 - Jun 2029). Promoted 10-13 when PGIM left as already applied. Score 90 · CV `S&T`.
+
+
+**Score 90 - closes 2026-11-15 - time to submit ~35 min** (Oleeo account creation the
+first time, then a short form; every long answer is written below).
+**Reviewed 2026-09-12 - one cold-reviewer pass, revised once. This is the revised text; do not read
+any earlier version.**
+
+**Apply at:**
+https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB
+
+**CV to attach: `Lionel, Kenneth Resume - S&T.pdf`** from `C:\Users\lionelke\Downloads\resume-2026-08\`.
+**ATS: PASS (2026-09-12)** - hard checks all green, text layer 4,815 chars, name/email/phone/LinkedIn
+all parse, section order intact. Keyword coverage reads 26.7%, and **the misses are the employer's
+own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york`, `applications`,
+`submit`, `premier`. Nothing was added to the resume to chase them.
+
+> **/!\ THE ONE GENUINE KEYWORD GAP, AND ITS FALLBACK.** The words **"sales" and "trading" appear
+> nowhere on the FINANCE variant.** On a posting titled *Equities: Sales & Trading* that is a real
+> parsing risk, not page furniture. **The mitigation is the cover letter - which only works if the
+> form has a free-text field, and that is not visible without an account.**
+>
+> **If the form has no cover-letter field, do not submit blind and do not stuff the resume.** The
+> plan B is the "Additional Information" or notes box most Oleeo forms carry: paste the letter's
+> first paragraph there. If there is no box at all, that is a finding worth bringing back - the
+> resume would then be carrying the whole application against a title it does not lexically match.
+
+> **Base salary, verbatim from the LIVE 2028 requisition** (re-retrieved 2026-09-12, and note the
+> provenance: the identical figure also appears on the closed 2027 requisition, so the two must not
+> be confused): *"Expected Base Salary Range: $115,000 - $115,000."*
+
+> **/!\ Evercore's Oleeo/tal.net portal requires an account. Hunter never creates one.** You register,
+> you upload the PDF, you click submit.
+
+#### The one-liner to lead with
+
+> Class of 2029, BS Mathematical Finance, 3.9. I write the research and I run the room it gets
+> presented in - Co-VP of Seton Hall's student-managed fund, covering healthcare, and a weekly
+> macro and policy column. What I have never done is say a view to someone who can trade against it.
+
+#### Tailored resume bullets - every line traces to `Lionel, Kenneth Resume - S&T.pdf`
+
+- **Co-Vice President, Hall Street Fund** (Seton Hall's student-managed investment fund) - **oversee
+  the fund's pitch process and set the agenda for general meetings; interview incoming analysts
+  alongside the Presidents; run its external programming - speaker events, office visits and
+  networking nights.** Produce healthcare-sector equity research and **pitch investment ideas to the
+  investment committee**; authored the thesis behind a **200-share allocation to Merck & Co.**;
+  develop sector views from company filings, sell-side estimates and macro data and **defend them
+  against committee challenge.** *(The leadership half leads deliberately. The posting's stated
+  qualification is "strong interpersonal skills and ability to articulate ideas" - this is the only
+  evidence on the page for it, and the first draft of this packet cut it.)*
+- **Staff Writer, Stillman Exchange** - publish equity and macro research on market-moving events -
+  **rate decisions, earnings and policy** - translating them into concise, thesis-driven analysis
+  **on a weekly deadline.** *(Evercore ISI's own page says coverage spans macro and policy as well
+  as sector. This is the closest line on the page to what ISI actually sells.)*
+- **Point72 Equity Research Case Study (Oct 2025) - Li Auto Inc. (NASDAQ: LI)** - built a
+  three-statement model, DCF and comparable company analysis; **owned the valuation build and the
+  sensitivity case, stress-testing the price target against delivery volume and gross-margin
+  assumptions** before the team committed to the rating.
+- **Investment Banking Intern - Deal Sourcing, Acquisition Network** (Oct 2025-Mar 2026) - screened
+  **300+** lower middle-market targets through CIMs, P&Ls and full financial statements, assessing
+  business quality, earnings durability, customer concentration and acquisition fit; **advanced 100+
+  to the pre-LOI stage.** *(The posting prefers "relevant internship experience." This is it.)*
+- **Python and Excel**, on the technical skills line - used to build and run production systems on
+  Postgres backends. *(Named deliberately and narrowly. The trading rotation covers **Cash,
+  Electronic, Options and Program** - two of those four are systematic, and this is the only line on
+  the page that reads on them. **He has never traded. Do not let this bullet imply he has.**)*
+- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA 3.9/4.0**,
+  expected **May 2029.**
+
+> **CUT from the first draft and staying cut: the High Finance Club Exxon/Pioneer bullet.** It is the
+> strongest line he owns and it belongs on the **M&A** application, not this one - an M&A
+> retrospective on a closed 2023 deal, pointed at a desk that trades cash, electronic, options and
+> program, spends a slot it does not earn. It is still on the attached PDF, so nothing is hidden.
+
+#### Cover letter / statement of interest - paste
+
+> I have written the pitch and defended it to a committee that could vote it down. What I have never
+> done is say a view out loud to someone who can trade against it in the next minute. That gap is why
+> I want a Sales and Trading seat, and why I want it at a research firm rather than a bank.
+>
+> I am a Mathematical Finance sophomore at Seton Hall, 3.9, graduating May 2029. As Co-Vice President
+> of the Hall Street Fund I cover healthcare, authored the thesis behind our 200-share Merck
+> position, and build sector views out of filings, sell-side estimates and macro data that I then
+> have to hold under challenge. I also run the fund's pitch process and its external programming -
+> speaker events, office visits, networking nights - so the half of this desk that is talking to
+> people is the half I already do every week. On a Point72 case I owned the valuation build and the
+> sensitivity work on Li Auto. And I write on rate decisions, earnings and policy weekly for the
+> Stillman Exchange, which is ISI's macro and policy beat at a student's scale.
+>
+> Straight about the gap: two real pitches, not dozens, and no trading experience at all. What I am
+> offering is the research half done properly and a year of having to say it in a room. Evercore ISI's
+> product is the view itself - Institutional Investor ranked it #1 in US equity research last year -
+> and I would rather learn that standard where the research is the business than where it is an input
+> to something else being sold.
+
+*(~245 words. Every figure traces to the attached FINANCE PDF; the II ranking is quoted from
+Evercore's own posting.)*
+
+#### Short-answer bank
+
+**Why sales and trading rather than banking?**
+> Because I have already seen what a slow feedback loop does to judgement. In the deal-sourcing seat
+> I held I would screen a company and find out months later, or never, whether the read was any good.
+> I want the version where the market marks you. And the specific thing I am short of is not analysis
+> - it is having a view priced.
+
+**Why Evercore ISI specifically?**
+> Because independence is not a slogan here, it is the business model, and it changes what the
+> research is for. At a bank, research sits next to things the bank is trying to sell. At ISI the
+> view is the product - which is why Institutional Investor ranks it #1 on a weighted basis in US
+> equity research and why I would rather learn the standard here. The narrower reason: healthcare is
+> the sector I actually cover for our fund, and macro and policy is what I write on every week, and
+> both of those are named coverage areas rather than things I am hoping map across.
+
+**Sales or trading - which one, and commit.**
+> Sales. The thing I can already evidence is holding a view and defending it to someone who is
+> allowed to disagree - that is a fund committee twice a semester and a column every week, and it is
+> the sales job in miniature. Trading I would be starting from zero, and I would rather say that than
+> claim a preference I cannot support. If the rotation shows me I am wrong about myself, that is a
+> good outcome and cheap to find out.
+
+**Walk me through your Merck thesis.** **YOURS - prepare it, do not improvise.**
+> You wrote it; this board will not reconstruct it from a resume line. Before you submit, write the
+> two-minute version: the thesis, the number that mattered, the main risk, and what would make you
+> wrong. **Expect the follow-up "how big is the fund?"** - the 200-share figure is on your resume and
+> invites it. Have the answer ready rather than discovering the question live.
+
+**Pitch me a stock.** **YOURS, and it is the highest-value hour in this application.**
+> This is the literal deliverable the internship ends with, so it is the question most likely to
+> decide the interview. One name, one number you would want to see, one thing that would make you
+> wrong. **Hunter will not invent an investment view you would have to defend.** Route it to
+> `belfort` the moment this converts.
+
+**What is a market view you hold right now?** **YOURS - and it has a shelf life.**
+> Anything written here would be stale by the interview. Build it off the beat you already write on
+> for the Stillman Exchange, because it is defensible that you actually follow it. Refresh it the
+> week of any conversation.
+
+**Why should we take a sophomore?**
+> Because the objection to a sophomore is markets knowledge, and I would rather answer that than talk
+> about work ethic. I do not have markets knowledge yet - I have a weekly macro and policy column, a
+> healthcare sector I cover properly, the BofA Global Markets S&T and Citi Markets Quantitative
+> Analysis Forage programmes, which are exercises and not experience, and no tape time. What I do
+> have is two full years of runway to fix that before a full-time seat, which is more than a junior
+> applying to the same desk has.
+
+**What do you read?** **YOURS - answer truthfully, do not perform it.**
+
+#### Referral path
+
+**None in CRM at Evercore or Evercore ISI** - 212 contact files re-grepped 2026-09-12. The three
+files that mention the name do so incidentally and none is a path: `matthew-raskin.md` is Deutsche
+Bank, `paul-duffy.md` lists Evercore only as a *prior* firm in a news article whose ordering the file
+itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different person.**
+
+> **ONE GENUINE ADJACENT LEAD, HANDED TO EXTRO, NOT ACTIONED HERE.** `nayeem-azan.md` records
+> **James Demchuk**, a Co-Chief Development Officer at Baruch's Investment Management Group, named on
+> `baruchimg.com/about` with an **upcoming Evercore Restructuring internship.** One degree from a
+> contact already in the CRM, a student rather than a gatekeeper, and a peer about to work there is a
+> better read on the process than a cold MD note.
+>
+> **No outreach is drafted here - extro owns messages to humans, and its queue is saturated** (212
+> contacts, 0 sends on record). **If extro works exactly one new name this month, this is the one.**
+
+#### What's missing - you must supply
+
+1. **The stock pitch and the Merck two-minute version.** Not submission blockers; they are the
+   interview, and the internship's own final deliverable.
+2. **An Evercore/Oleeo candidate account.** Hunter never creates accounts.
+3. **Whether the form takes a cover letter** - and if not, where the letter goes. See the fallback
+   box above; this is the one open risk in the packet.
+4. **Your transcript**, if the portal asks.
+5. **THE TWO-APPLICATION DECISION - see the decision block at the top of the apply queue.** Once you
+   submit, the slot is spent. Withdrawal does not give it back.
 
 
 <!-- UNDATED-SURFACE:START -->

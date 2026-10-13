@@ -147,7 +147,7 @@ odds better.
 
 ## Packet
 
-**Score 90 - closes 2026-11-15 - 64 days - time to submit ~35 min** (Oleeo account creation the
+**Score 90 - closes 2026-11-15 - time to submit ~35 min** (Oleeo account creation the
 first time, then a short form; every long answer is written below).
 **Reviewed 2026-09-12 - one cold-reviewer pass, revised once. This is the revised text; do not read
 any earlier version.**

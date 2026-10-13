@@ -24,11 +24,11 @@ Write down **files/month × hours/file**. That's the closing-leak number. Say it
 ## 10:00 to 15:00. Is it worth fixing (be honest)
 
 - **Worth it:** name the one piece you'd automate first and what it would take off their desk. Don't promise a percentage; the Diagnostic measures that.
-- **Not worth it:** "Honestly, at that volume I wouldn't spend $2,500 on this. Here's what I'd do by hand instead…" Then offer the newsletter. Ending this way counts as a good call.
+- **Not worth it:** "Honestly, at that volume I wouldn't spend $2,499 on this. Here's what I'd do by hand instead…" Then offer the newsletter. Ending this way counts as a good call.
 
 ## 15:00 to 20:00. The ask
 
-"The next step is the Diagnostic. One week, $2,500, credited in full to the build if you go ahead. You get the measured version of what we just estimated, plus the instrumentation, whether or not we work together after. I've got [day] at [time] or [day] at [time] to kick it off. Which works?"
+"The next step is the Diagnostic. One week, $2,499, credited in full to the build if you go ahead. You get the measured version of what we just estimated, plus the instrumentation, whether or not we work together after. I've got [day] at [time] or [day] at [time] to kick it off. Which works?"
 
 Always offer two dated slots. Never "let me know". **Slots are Friday or Saturday only** (Mon–Thu is marketing time, Kenneth 2026-10-07). Default pair: this coming Friday and Saturday; if the call itself is on a Saturday, offer next Friday and Saturday.
 
@@ -37,7 +37,7 @@ Always offer two dated slots. Never "let me know". **Slots are Friday or Saturda
 | They say | Don't | Do |
 |---|---|---|
 | "Send me a proposal." | "Sure, I'll send it over." (fold) | "Happy to, but so I send the right one: is it [workflow A] or [B] you'd want fixed first?" Then put a 15-min review on the calendar to walk them through it. |
-| "Why pay for a diagnostic?" | Drop the price or give it away. | "Because the week produces the measured number and the instrumentation, and it's credited to the build. If the number comes back small, you've spent $2,500 instead of paying for a build you didn't need." |
+| "Why pay for a diagnostic?" | Drop the price or give it away. | "Because the week produces the measured number and the instrumentation, and it's credited to the build. If the number comes back small, you've spent $2,499 instead of paying for a build you didn't need." |
 | "We tried ChatGPT." | Defend AI. | "What did you try it on?" The answer is usually a chat window with no hook into their systems, which is exactly the gap. |
 | "Let me think about it / run it by my partner." | "No worries, get back to me." | "Makes sense. What would your partner need to see? Can we put 15 minutes on Friday or Saturday with both of you?" |
 
