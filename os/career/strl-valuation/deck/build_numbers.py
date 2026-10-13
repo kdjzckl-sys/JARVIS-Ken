@@ -132,12 +132,25 @@ for r in range(12, 29):
 dcf = {'tv_share_pgm': v('DCF', 'D69'), 'wacc_sens': v('DCF', 'D110'), 'gm_sens': v('DCF', 'D112'), 'wacc': v('DCF', 'D7'),
        'g': v('DCF', 'D8'), 'exit_mult': v('DCF', 'D9'), 'pgm_implied_pe_ours': v('DCF', 'D76') / ours['eps27']}
 
+# ---- slide 8 wage shock, rebased to our 2027E (Kenneth 10/13: the deck flows from the model). Payroll inputs are slide 8's
+# team estimates (ABC/BLS); revenue, tax, JV share and shares are model cells; EPS hit uses the model's own bridge (DCF J116).
+PAYROLL_PCT, WAGE_K, BENEFITS, HEADCOUNT = 0.096, 63.2, 1.44, 3200
+tax27, nci, dil = v('DCF', 'J42'), v('DCF', 'I9'), v('DCF', 'D75')
+per_mm = (1 - tax27) * (1 - nci) / dil   # 2027E EPS per $1mm of pre-tax cost
+wage = {'inputs': {'payroll_pct': PAYROLL_PCT, 'wage_k': WAGE_K, 'benefits': BENEFITS, 'headcount': HEADCOUNT,
+                   'tax27': tax27, 'nci': nci, 'shares': dil, 'rev27': ours['rev27'], 'cells': 'DCF J23, J42, I9, D75; Comps C61'},
+        'added_workers': PAYROLL_PCT * ours['rev27'] / (WAGE_K * BENEFITS / 1000) - HEADCOUNT, 'shocks': []}
+for r in (0.05, 0.10, 0.15):
+    cost = r * PAYROLL_PCT * ours['rev27']
+    wage['shocks'].append({'rate': r, 'cost': cost, 'margin_pts': r * PAYROLL_PCT * 100, 'eps_hit': cost * per_mm,
+                           'pct_eps': cost * per_mm / ours['eps27'], 'eps_after': ours['eps27'] - cost * per_mm})
+
 out = {'price': price, 'ke': ke, 'target': target, 'upside': v('Summary', 'D19'), 'rec': v('Summary', 'D20'),
        'today27': today27, 'pe_on_our_eps_at_price': price / ours['eps27'], 'vs_street_target': target / 822.0 - 1,
        'comps': comps, 'mean': mean, 'vs_mean': vs_mean, 'pe_stats': pe_stats, 'ours': ours, 'best': best,
        'adj_ratio': adj_ratio, 'eqrv': eq, 'cross': cross, 'ev27_adj_basis': ev27_adj_basis, 'grid_cols': grid_cols,
        'grid_rows': grid_rows, 'grid_count_ok': grid_count_ok, 'scenarios': scen, 'expected_price': exp_price,
-       'expected_return': exp_ret, 'bear_breakeven': bear_breakeven, 'alt_probs': alt, 'dcf': dcf}
+       'expected_return': exp_ret, 'bear_breakeven': bear_breakeven, 'alt_probs': alt, 'dcf': dcf, 'wage': wage}
 json.dump(out, open(os.path.join(HERE, 'numbers.json'), 'w', encoding='utf-8'), indent=1, default=float)
 
 L = ['# STRL slides 9-12: numbers from the model of record (v7, recalculated)', '',
@@ -166,6 +179,10 @@ L.append('Estimates: rev %.1f/%.1f vs BEst %.1f/%.1f; EPS %.2f/%.2f vs %.2f/%.2f
     ours['ebitda26'] * adj_ratio, ours['ebitda27'] * adj_ratio, best['ebitda26'], best['ebitda27']))
 L.append('DCF: PGM $%.2f (TV %.0f%%, $%.0f per pt WACC, %.1fx our 2027E EPS); exit $%.2f at %.2fx' % (
     v('DCF', 'D76'), dcf['tv_share_pgm'] * 100, dcf['wacc_sens'], dcf['pgm_implied_pe_ours'], v('DCF', 'E76'), dcf['exit_mult']))
+L.append('Wage shock (slide 8; our 2027E rev $%.1fmm, %.1f%% tax, %.2f%% JV share, %.2fmm shares; ~%d added workers): %s' % (
+    ours['rev27'], tax27 * 100, nci * 100, dil, round(wage['added_workers'], -2), '; '.join(
+        '%.0f%% = $%.0fM, -$%.2f, -%.1f%% of EPS, %.2f pts' % (s['rate'] * 100, s['cost'], s['eps_hit'], s['pct_eps'] * 100, s['margin_pts'])
+        for s in wage['shocks'])))
 L.append('EQRV: STRL BF P/E %.2fx (EME %.2fx); premium %.1f%% vs 2-yr avg %.1f%%' % (eq['strl_bf_pe'], eq['eme_bf_pe'], eq['bf_pe_prem'], eq['bf_pe_prem_2y']))
 open(os.path.join(HERE, 'numbers.md'), 'w', encoding='utf-8').write(chr(10).join(L) + chr(10))
 print(chr(10).join(L))

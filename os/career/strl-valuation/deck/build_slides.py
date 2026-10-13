@@ -346,6 +346,7 @@ cross = {c['key']: c for c in N['cross']}
 scen = {s['name']: s for s in N['scenarios']}
 alt = {a['label'].split(' (')[0]: a for a in N['alt_probs']}
 roll = 1 + ke
+wage10 = [w for w in N['wage']['shocks'] if abs(w['rate'] - 0.10) < 1e-9][0]
 pe_mean27 = mean['pe27']
 growth_rank = sorted([c['eps_g'] for c in N['comps']], reverse=True).index(strl['eps_g']) + 1
 growth_word = {1: 'Fastest', 2: 'Second-fastest', 3: 'Third-fastest'}.get(growth_rank, 'Top-half')
@@ -481,7 +482,8 @@ panel(s10, 4.73, 3.68, 3.86, 3.10, FILL_P2, header='Mix Sets the Margin', bullet
 panel(s10, 8.86, 3.68, 3.87, 3.10, FILL_P3, header='Labor Is Priced In', bullets=[
     'G&A steps up from %s to %s of revenue in 2027E, above the Street’s ~5.2%%' % (fpct(o['ga26']), fpct(o['ga27'])),
     'EBIT margin still widens, %s → %s' % (fpct(o['ebit_m26']), fpct(o['ebit_m27'])),
-    'Even after slide 8’s 10%% wage shock (−$1.16), 2027E EPS is %s' % fusd(o['eps27'] - 1.16, 2),
+    'Even after slide 8’s 10%% wage shock (−%s), 2027E EPS is %s' % (
+        fusd(wage10['eps_hit'], 2), fusd(wage10['eps_after'], 2)),
     'A bigger shock sits in our bear case (slide 12)',
 ], body_size=13, name='Driver 3')
 set_source(s10, 'Source: Bloomberg BEst consensus as of 10/7/2026 (Financial Statements export; EBITDA and gross margin estimates); '

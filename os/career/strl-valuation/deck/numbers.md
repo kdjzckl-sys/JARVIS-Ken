@@ -41,4 +41,5 @@ Grid cols: 20.00x, 21.06x, 21.94x, 22.52x, 22.86x, 24.00x; 29 of 30 cells >= pri
 
 Estimates: rev 4279.9/5252.2 vs BEst 4104.7/4987.2; EPS 20.71/25.85 vs 20.03/25.62; GM 25.25%/25.80% vs 25.07%/25.89%; EBITDA GAAP 911.6/1136.7 (adj-basis 950.8/1185.6) vs BEst 908.2/1162.2
 DCF: PGM $358.73 (TV 73%, $45 per pt WACC, 13.9x our 2027E EPS); exit $526.45 at 14.15x
+Wage shock (slide 8; our 2027E rev $5252.2mm, 24.5% tax, 6.83% JV share, 31.04mm shares; ~2300 added workers): 5% = $25M, -$0.57, -2.2% of EPS, 0.48 pts; 10% = $50M, -$1.14, -4.4% of EPS, 0.96 pts; 15% = $76M, -$1.71, -6.6% of EPS, 1.44 pts
 EQRV: STRL BF P/E 21.97x (EME 21.64x); premium 12.3% vs 2-yr avg 14.4%
