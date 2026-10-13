@@ -1,0 +1,7 @@
+bin/
+mei/
+raw/
+thumbs/
+sheets/
+run_*.log
+__pycache__/

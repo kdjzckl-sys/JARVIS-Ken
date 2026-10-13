@@ -346,3 +346,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-13 11:08] extro FAILED — API max_turns: max_turns
 [2026-10-13 11:25] pirate FAILED — API max_turns: max_turns
 [2026-10-13 12:58] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-13-markets-midday.md (turns=29, cost=$1.6479)
+- [2026-10-13 13:30] I don't see them for an option.
+- [2026-10-13 13:36] Pull it up on my applique. It doesn't for some reason allow me to. I'll try again one more time.
