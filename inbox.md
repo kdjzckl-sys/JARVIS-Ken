@@ -368,3 +368,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-13 05:13] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-13-executive-brief.md (turns=36, cost=$1.9487)
 [2026-10-13 09:47] Vision→Ultron (Wire 2): webhook-signature-verification-hmac-raw-body-replay applies to auctus, jarvis — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-13-webhook-signature-verification-hmac-raw-body-replay.md
 [2026-10-13 05:48] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-13-webhook-signature-verification-hmac-raw-body-replay.md (turns=27, cost=$2.4545)
+[2026-10-13 06:10] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-13.md (turns=27, cost=$1.1265)
+[2026-10-13 06:23] bmw FAILED — API max_turns: max_turns
