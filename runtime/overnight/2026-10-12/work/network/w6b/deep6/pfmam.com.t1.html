@@ -1,0 +1,1250 @@
+ <!DOCTYPE html> <html lang="en"> <head> <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script> <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <link rel="icon" type="image/png" href="favicon.ico"> <title>
+	PFM Asset Management
+</title> <!-- Global site tag (gtag.js) - Google Analytics --> <script async src="https://www.googletagmanager.com/gtag/js?id=UA-31646436-13"></script> <script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'UA-31646436-13');
+</script> <!-- This should now be in the package builder --> <link href="/ResourcePackages/Bootstrap5/assets/dist/css/main.min.css" rel="stylesheet" type="text/css" /> <script>
+        function getCookie(key) {
+            var keyValue = document.cookie.match('(^|;) ?' + key + '=([^;]*)(;|$)');
+            return keyValue ? keyValue[2] : null;
+        }
+        var cookieValue = getCookie('SF-TokenId');
+        var proto = document.location.protocol;
+        console.log('Logged in - ' + cookieValue);
+        console.log('proto - ' + proto);
+
+        // load un-minfied css when logged in to include sitemap
+        //if ((proto === 'https:') && (cookieValue !== 'null')) {
+        if (cookieValue !== null) {
+            addCSS('main.css');
+        } else {
+            //addCSS('main.min.css');
+            addCSS('main.css');
+        }
+
+        function addCSS(filename) {
+            var head = document.getElementsByTagName('head')[0];
+            var style = document.createElement('link');
+
+            style.href = '/App_Themes/PFM/css/' + filename;
+            style.type = 'text/css';
+            style.rel = 'stylesheet';
+            head.append(style);
+        }
+
+
+    </script> <style type="text/css" media="all">.popupModal-header {
+    background: #4f67a5 !important;
+    color: white;
+}
+.popupClose {
+  color: white !important;
+}
+.popUpTitle {
+  color:white !important;
+}</style><style type="text/css" media="all">.newsSignup {
+  display:none;
+}</style><style type="text/css" media="all">.carousel-indicators [data-bs-target]  {
+  height:1.7rem;
+}
+.carousel-indicators {
+  margin-left:0%;
+}</style><style type="text/css" media="all">@media only screen and (min-width: 768px) {
+    .logoLabel{ 
+   font-size: 1.7rem;
+    color: white;
+    white-space: nowrap;
+    font-weight: bold;
+    margin-left: 0rem;
+  }
+   .footer .containerSmall .footerNav  {
+       margin: 110px 0 0 102px;
+  }
+  .footerItemsLink {
+    padding-left:3rem;
+  }
+}
+
+@media only screen and (max-width: 820px) {
+  .logoLabel{ 
+    display:none;
+  }
+}
+
+@media only screen and (max-width: 950px) {
+   .logoLabel{ 
+    display:none;
+  }
+}</style><style type="text/css" media="all">.homeCallOutsWrapper .homeCallOuts .callOutRight {
+  background: #4f67a5 !important;
+}</style><meta name="Generator" content="Sitefinity 15.1.8300.0 DX" /><link rel="canonical" href="https://www.pfmam.com" /><meta name="description" content="At PFM Asset Management our professionals are strategic partners who work with institutional investors to create tailored investment solutions" /><meta name="keywords" content="Asset Management, Investment Advisory, OCIO, Operating Funds, Bond Proceeds, Public, Fixed Income" /></head> <body class="pfm-base-template Home public" style="display: none;">  
+
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T6LCH2X1YT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-T6LCH2X1YT');
+</script>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','G-T6LCH2X1YT');</script>
+
+  </head>
+    
+
+<style>
+    .popupModal {
+        display: none;
+        position: fixed;
+        z-index: 1001;
+        padding-top: 100px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgb(0,0,0);
+        background-color: rgba(0,0,0,0.4);
+    }
+
+/* Modal Content */
+.popupModal-content {
+  position: relative;
+  background-color: #fefefe;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #888;
+  width: 70%;
+  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+  -webkit-animation-name: animatetop;
+  -webkit-animation-duration: 0.4s;
+  animation-name: animatetop;
+  animation-duration: 0.4s
+}
+
+/* Add Animation */
+@-webkit-keyframes animatetop {
+  from {top:-300px; opacity:0}
+  to {top:0; opacity:1}
+}
+
+@keyframes animatetop {
+  from {top:-300px; opacity:0}
+  to {top:0; opacity:1}
+}
+
+/* The Close Button */
+.popupClose {
+  color: black;
+  float: right;
+  font-size: 4.5rem;
+  font-weight: bold;
+  padding: 1rem;
+}
+
+.popupClose:hover,
+.popupClose:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.popupModal-header {
+  padding: 2px 16px;
+
+  background:linear-gradient(30deg, #ffd052 53%, #ffd76c 53%, #ffd76c 53%);
+  color: black;
+}
+
+.popupModal-body {padding: 2px 16px;}
+
+    #dataBorder {
+        border-bottom: solid;
+        border-color: rgb(0,0,0,.2);
+        margin:2rem;
+    }
+    .popUpTitle {
+        padding:1rem;
+        font-size:3rem;
+        font-weight:bold;
+    }
+</style>
+
+<body onload="checkCookie()">
+<div style="height:0px;">
+    <!-- Trigger/Open The Modal -->
+    <button id="myBtn">Open Modal</button>
+    <!-- The Modal -->
+    <div id="popupModal" class="popupModal">
+        <!-- Modal content -->
+        <div class="popupModal-content">
+            <div class="popupModal-header">
+                <div class="popupClose" id="closeBtn" onclick="closePopUp()">&times;</div>
+                <div class="popUpTitle">PFM News</div>
+            </div>
+            <div class="popupModal-body">
+                    <div id="dataBorder"><p>&lt;strong&gt;The content provided within is meant for institutional investor or investment professional use only &amp;ndash; by entering this site, you agree that you are an institutional investor.&lt;/strong&gt;</p> </div>
+            </div>
+        </div>
+    </div>  
+         
+</div>
+</body>
+<script>
+    function setCookie(cname, cvalue, exdays) {
+        var d = new Date();
+        d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
+        var expires = "expires=" + d.toGMTString();
+        document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+    }
+
+    function getCookie(cname) {
+        var name = cname + "=";
+        var decodedCookie = decodeURIComponent(document.cookie);
+        var ca = decodedCookie.split(';');
+        for (var i = 0; i < ca.length; i++) {
+            var c = ca[i];
+            while (c.charAt(0) == ' ') {
+                c = c.substring(1);
+            }
+            if (c.indexOf(name) == 0) {
+                return c.substring(name.length, c.length);
+            }
+        }
+        return "";
+    }
+
+    function checkCookie() {
+        var popUp = getCookie("popUp");
+        if (popUp != "") {
+            modal.style.display = "none";
+        } else {
+            popUp = "show"
+                setCookie("popUp", popUp, 1);
+                modal.style.display = "block";
+        }
+    }
+
+    var modal = document.getElementById("popupModal");
+    var btn = document.getElementById("myBtn");
+    var span = document.getElementsByClassName("popupClose")[0];
+    var closeBtn = document.getElementById("closeBtn");
+
+    function closePopUp() {
+        if (event.target == closeBtn) {
+            modal.style.display = "none";
+        }
+    }
+
+    window.onclick = function (event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+
+</script>
+
+
+
+
+    <style>
+        html {
+            background-color: #1e1e1e;
+        }
+
+        .cookiePolicyBar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 40px;
+            background: #000;
+            color: #fff;
+            min-height: 20px;
+            z-index: 1000;
+            font-size: 1.6rem;
+        }
+
+            #cookieModal .baseButtonYellow, .cookiePolicyBar .baseButtonYellow {
+                padding-right: 3rem;
+            }
+
+        #cookieModal .baseButtonYellow {
+            margin-top: 10px;
+        }
+
+        .cookiePolicyBar .content, .cookiePolicyBar .baseButtonYellow {
+        }
+
+        @media(max-width:975px) {
+            .cookiePolicyBar .baseButtonYellow {
+                margin-top: 15px;
+            }
+        }
+
+        #cookieModal .baseButtonYellow::after, .cookiePolicyBar .baseButtonYellow::after {
+            content: "" !important;
+            margin-left: 0;
+        }
+
+        .cookiePolicyBar .accept {
+            float: right
+        }
+
+        .cookiePolicyBar .learnMore {
+            color: currentColor;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+            .cookiePolicyBar .learnMore:hover {
+                color: currentColor;
+                text-decoration: none;
+            }
+
+        #cookieModal .modal-dialog {
+            margin-top: 10%;
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        @media(min-width:573px) {
+            #cookieModal .cookiePolicyWrap {
+                padding: 0 30px 25px;
+            }
+        }
+
+        #cookieModal .modal-body {
+            padding-top: 0;
+            margin-top: -10px;
+        }
+
+        #cookieModal.modal .close {
+            color: #000;
+            font-weight: 200;
+            margin: 0 0 0 auto;
+        }
+
+        #cookieModal .modal-header {
+            border: none;
+            padding: 0 20px 0 0;
+        }
+
+        #cookieModal .modal-body p a {
+            color: currentColor;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+            #cookieModal .modal-body p a:hover {
+                color: currentColor;
+                text-decoration: none;
+            }
+
+        #cookieModal [type="checkbox"]:checked + label, #cookieModal [type="checkbox"]:not(:checked) + label {
+            position: relative;
+            padding-left: 0px;
+            cursor: pointer;
+            margin-bottom: 0;
+        }
+
+            #cookieModal [type="checkbox"]:checked + label::before, #cookieModal [type="checkbox"]:not(:checked) + label::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 3px;
+                width: 20px;
+                height: 20px;
+                background: #fff;
+                -moz-border-radius: 2px;
+                -webkit-border-radius: 2px;
+                border-radius: 2px;
+            }
+
+        .toggleLabel {
+            display: inline-block;
+            vertical-align: top;
+            font-weight: bold;
+        }
+
+        .toggleContainer {
+            padding: 0 0 0 15px;
+        }
+
+        .onoffswitch {
+            position: relative;
+            width: 68px;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        .onoffswitch-checkbox {
+            display: none;
+        }
+
+        .onoffswitch-label {
+            display: block;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid #999999;
+            border-radius: 20px;
+        }
+
+        .onoffswitch-inner {
+            width: 200%;
+            margin-left: -100%;
+            -moz-transition: margin 0.3s ease-in 0s;
+            -webkit-transition: margin 0.3s ease-in 0s;
+            -o-transition: margin 0.3s ease-in 0s;
+            transition: margin 0.3s ease-in 0s;
+            display: block;
+        }
+
+            .onoffswitch-inner:before,
+            .onoffswitch-inner:after {
+                float: left;
+                width: 50%;
+                height: 30px;
+                padding: 0;
+                line-height: 30px;
+                font-size: 15px;
+                color: white;
+                font-family: Trebuchet, Arial, sans-serif;
+                font-weight: bold;
+                -moz-box-sizing: border-box;
+                -webkit-box-sizing: border-box;
+                box-sizing: border-box;
+            }
+
+            .onoffswitch-inner:before {
+                content: "On";
+                padding-left: 11px;
+                background-color: #ffd051;
+                color: #000;
+            }
+
+            .onoffswitch-inner:after {
+                content: "Off";
+                padding-right: 11px;
+                background-color: #EEEEEE;
+                color: #999999;
+                text-align: right;
+            }
+
+        .onoffswitch-switch {
+            width: 26px;
+            margin: 2px;
+            background: #FFFFFF;
+            border: 1px solid #999999;
+            border-radius: 20px;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 37px;
+            -moz-transition: all 0.3s ease-in 0s;
+            -webkit-transition: all 0.3s ease-in 0s;
+            -o-transition: all 0.3s ease-in 0s;
+            transition: all 0.3s ease-in 0s;
+            display: block;
+        }
+
+        .onoffswitch-checkbox:checked + span + .onoffswitch-label .onoffswitch-inner {
+            margin-left: 0;
+        }
+
+        .onoffswitch-checkbox:checked + span + .onoffswitch-label .onoffswitch-switch {
+            right: 0px;
+        }
+    </style>
+<div class="cookiePolicyBar cookie" style="display:block; visibility:hidden">
+    <div class="contentWrap container">
+        <div class="row">
+            <div class="content col-md-8">
+Our site uses cookies to understand how you use our site, to improve your experience and our services.&nbsp;&nbsp; <a href="#Learn-More-About-Cookies" class="learnMore">Learn&nbsp;More</a>
+</div>
+<div class="col-md-4">
+<a class="baseButtonYellow accept" href="#Accept">Accept and Close</a>
+</div>
+        </div>
+    </div>
+</div>
+<!-- Cookie Modal -->
+<div aria-hidden="true" aria-labelledby="cookieModal" class="modal modal-fullscreen fade" id="cookieModal" role="dialog" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content hexBGyellow">
+            <div class="modal-header"><button class="close" data-bs-dismiss="modal" type="button"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button></div>
+            <div class="modal-body">
+                <div class="modalHtml">
+                    <div class="cookiePolicyWrap">
+                        <h2>Welcome to PFM Asset Management</h2>
+<div class="content">
+<p>Our sites uses cookies to understand how you use our site, to improve your experience and our services.  By continuing to use the website, including by remaining on the landing page, we understand that you accept their use.  However, you can change your cookie settings at any time.  Please note that parts of the site may not have full functionality if you disable all cookies. <a href="https://www.usbank.com/about-us-bank/privacy/security.html">Click here</a> for more information on our Cookies Policy.</p>
+<p>For more information or to have your data removed, email us at:&nbsp;<a href="mailto:marketing@pfm.com"></a><a aria-label="Link pfmammarketing@pfmam.com" href="mailto:pamammarketing@pfmam.com" rel="noreferrer noopener" target="_blank" title="mailto:pamammarketing@pfmam.com">pfmammarketing@pfmam.com</a></p>
+</div>
+                        <div>
+                            <label class="toggleLabel" for="cookieOptOut">Opt-out</label>
+                            <div class="toggleContainer" style="display:inline-block">
+                                <div class="onoffswitch">
+                                    <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox" id="cookieOptOut" checked>
+                                    <span></span>
+                                    <label class="onoffswitch-label" for="cookieOptOut">
+                                        <span class="onoffswitch-inner"></span>
+                                        <span class="onoffswitch-switch"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div><a class="baseButtonYellow submit">Submit</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Cookie Modal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        // string initFnct = (!CheckAcceptCookie(context)) ? "InitCookieBar" : "InitCookieModal";
+        $(function () {
+            var cookieSet = Cookies.get('cookieAccept') == 'true';
+            if (!cookieSet || window.location.href.indexOf('/privacy') > -1) {
+                if (!cookieSet) {
+                    PFM.CookiePolicy.InitCookieBar();
+                }
+                else {
+                    PFM.CookiePolicy.InitCookieModal();
+                }
+            }
+        });
+        /*!
+* JavaScript Cookie v2.2.0
+* https://github.com/js-cookie/js-cookie
+*
+* Copyright 2006, 2015 Klaus Hartl & Fagner Brack
+* Released under the MIT license
+*/
+        ; (function (factory) {
+            var registeredInModuleLoader;
+            //define conflicts with sitefinity
+            if (false && typeof define === 'function' && define.amd) {
+                define(factory);
+                registeredInModuleLoader = true;
+            }
+            if (typeof exports === 'object') {
+                module.exports = factory();
+                registeredInModuleLoader = true;
+            }
+            if (!registeredInModuleLoader) {
+                var OldCookies = window.Cookies;
+                var api = window.Cookies = factory();
+                api.noConflict = function () {
+                    window.Cookies = OldCookies;
+                    return api;
+                };
+            }
+        }(function () {
+            function extend() {
+                var i = 0;
+                var result = {};
+                for (; i < arguments.length; i++) {
+                    var attributes = arguments[i];
+                    for (var key in attributes) {
+                        result[key] = attributes[key];
+                    }
+                }
+                return result;
+            }
+
+            function init(converter) {
+                function api(key, value, attributes) {
+                    if (typeof document === 'undefined') {
+                        return;
+                    }
+
+                    // Write
+
+                    if (arguments.length > 1) {
+                        attributes = extend({
+                            path: '/'
+                        }, api.defaults, attributes);
+
+                        if (typeof attributes.expires === 'number') {
+                            attributes.expires = new Date(new Date() * 1 + attributes.expires * 864e+5);
+                        }
+
+                        // We're using "expires" because "max-age" is not supported by IE
+                        attributes.expires = attributes.expires ? attributes.expires.toUTCString() : '';
+
+                        try {
+                            var result = JSON.stringify(value);
+                            if (/^[\{\[]/.test(result)) {
+                                value = result;
+                            }
+                        } catch (e) { }
+
+                        value = converter.write ?
+                            converter.write(value, key) :
+                            encodeURIComponent(String(value))
+                                .replace(/%(23|24|26|2B|3A|3C|3E|3D|2F|3F|40|5B|5D|5E|60|7B|7D|7C)/g, decodeURIComponent);
+
+                        key = encodeURIComponent(String(key))
+                            .replace(/%(23|24|26|2B|5E|60|7C)/g, decodeURIComponent)
+                            .replace(/[\(\)]/g, escape);
+
+                        var stringifiedAttributes = '';
+                        for (var attributeName in attributes) {
+                            if (!attributes[attributeName]) {
+                                continue;
+                            }
+                            stringifiedAttributes += '; ' + attributeName;
+                            if (attributes[attributeName] === true) {
+                                continue;
+                            }
+
+                            // Considers RFC 6265 section 5.2:
+                            // ...
+                            // 3.  If the remaining unparsed-attributes contains a %x3B (";")
+                            //     character:
+                            // Consume the characters of the unparsed-attributes up to,
+                            // not including, the first %x3B (";") character.
+                            // ...
+                            stringifiedAttributes += '=' + attributes[attributeName].split(';')[0];
+                        }
+
+                        return (document.cookie = key + '=' + value + stringifiedAttributes);
+                    }
+
+                    // Read
+
+                    var jar = {};
+                    var decode = function (s) {
+                        return s.replace(/(%[0-9A-Z]{2})+/g, decodeURIComponent);
+                    };
+                    // To prevent the for loop in the first place assign an empty array
+                    // in case there are no cookies at all.
+                    var cookies = document.cookie ? document.cookie.split('; ') : [];
+                    var i = 0;
+
+                    for (; i < cookies.length; i++) {
+                        var parts = cookies[i].split('=');
+                        var cookie = parts.slice(1).join('=');
+
+                        if (!this.json && cookie.charAt(0) === '"') {
+                            cookie = cookie.slice(1, -1);
+                        }
+
+                        try {
+                            var name = decode(parts[0]);
+                            cookie = (converter.read || converter)(cookie, name) ||
+                                decode(cookie);
+
+                            if (this.json) {
+                                try {
+                                    cookie = JSON.parse(cookie);
+                                } catch (e) { }
+                            }
+
+                            jar[name] = cookie;
+
+                            if (key === name) {
+                                break;
+                            }
+                        } catch (e) { }
+                    }
+
+                    return key ? jar[key] : jar;
+                }
+
+                api.set = api;
+                api.get = function (key) {
+                    return api.call(api, key);
+                };
+                api.getJSON = function (key) {
+                    return api.call({
+                        json: true
+                    }, key);
+                };
+                api.remove = function (key, attributes) {
+                    api(key, '', extend(attributes, {
+                        expires: -1
+                    }));
+                };
+
+                api.defaults = {};
+
+                api.withConverter = init;
+
+                return api;
+            }
+
+            return init(function () { });
+        }));
+
+        var PFM = PFM || {};
+
+        PFM.CookiePolicy = (function ($, undefined) {
+            "use strict";
+            //
+            // CookiePolicy: manage cookie bar and modal + opt out preferences
+            //
+            window.console = window.console || { log: function () { } };
+            var _isDebug = true;
+
+            var debug = {
+                isDebug: true,
+                log: function (itm) {
+                    if (this.isDebug) console.log(itm);
+                },
+                init: function (parms) {
+                    this.isDebug = !!parms;
+                }
+            };
+            debug.init(_isDebug);
+
+            var cookieDays = 365;
+            var $cookieModal = $('#cookieModal');
+            var $cookieOptOut = $('#cookieOptOut');
+            var $cookieBar = $('.cookiePolicyBar');
+
+            //Cookie Modal
+            var $cookieOptOut = $('#cookieOptOut');
+            var $cookiePrefSubmit = $('#cookieModal').find('a.submit');
+
+            var $footer = $('.footer');
+
+            //console.log($cookieModal);
+            //console.log($cookieBar);
+            //console.log($learnMore);
+            //console.log($accept);
+
+            function attachCookieBarHandlers() {
+                var $accept = $cookieBar.find('.accept').on('click', function () {
+                    setCookieAccept();
+                    hideCookieBar();
+                    return false;
+                });
+            }
+
+            function attachCookieModalHandlers() {
+                var $learnMore = $cookieBar.find('.learnMore').add('.cookie.learnMore').on('click', function () {
+                    $cookieOptOut.prop('checked', getCookiePreference());
+                    $cookieModal.modal('show');
+                    return false;
+                });
+                $cookiePrefSubmit.on('click', function () {
+                    setCookiePreference();
+                    setCookieAccept();
+                    hideCookieBar();
+                    $cookieModal.modal('hide');
+                });
+            }
+
+            function initPageHeight() {
+                var tHeight = measureCookieBarOnload();
+                addFooterPadding(tHeight);
+            }
+
+            function addFooterPadding(height) {
+                $('body').css('margin-bottom', height + 'px');
+            }
+
+            function removeFooterPadding() {
+                $('body').animate({ 'margin-bottom': 0 });
+            }
+
+            function measureCookieBarOnload() {
+                var ckbHeight = measureCookieBar();
+                //console.log(ckbHeight);
+                $cookieBar
+                    .css({ 'display': 'none' })
+                    .css({ 'visibility': 'visible' })
+                    ;
+                return ckbHeight;
+            }
+            function measureCookieBar() {
+                var ckbHeight = $cookieBar.outerHeight();
+                //console.log(ckbHeight);
+                return ckbHeight;
+            }
+
+            function setCookiePreference() {
+                var cStatus = $cookieOptOut.prop('checked');
+                Cookies.set('cookieOptOut', cStatus + '', { 'expires': cookieDays });
+                //set global cookieOptOut Flag
+                window._isCookieOptOut = cStatus;
+            }
+            function getCookiePreference() {
+                var cStatus = Cookies.get('cookieOptOut') == 'true';
+                window._isCookieOptOut = cStatus;
+                return cStatus;
+            }
+
+            function setCookieAccept() {
+                Cookies.set('cookieAccept', 'true', { expires: cookieDays });
+            }
+
+            function hideCookieBar() {
+                $cookieBar.slideUp(function () {
+                    removeFooterPadding();
+                });
+            }
+
+            function getCookieOptOutStatus() {
+                return (typeof window._isCookieOptOut === 'boolean' && window.window._isCookieOptOut);
+            }
+
+            function initCookieBar() {
+                debug.log('initCookieBar');
+                initPageHeight();
+                attachCookieBarHandlers();
+                attachCookieModalHandlers();
+                $(function () {
+                    //doc ready show bar;
+                    //page load fade in takes time
+                    setTimeout(function () {
+                        $cookieBar.slideDown(function () {
+                            var cbTimer;
+                            // on resize, adjust page margin for cookie bar
+                            $(window).on('resize load orientationchange', function () {
+                                clearTimeout(cbTimer);
+                                cbTimer = setTimeout(function () {
+                                    var tHeight = measureCookieBar();
+                                    addFooterPadding(tHeight);
+                                }, 100);
+                            });
+                        });
+                    }, 2000);
+                    //$cookieModal.modal('show');
+                });
+                return;
+            }
+
+            function initCookieModal() {
+                debug.log('initCookieModal');
+                attachCookieModalHandlers();
+                return;
+            }
+
+            function init() {
+                debug.log('init');
+                //Always set the global variable
+                getCookiePreference();
+                return;
+            }
+
+            return {
+                Init: function () {
+                    return init();
+                }
+                , InitCookieBar: function () {
+                    return initCookieBar();
+                }
+                , InitCookieModal: function () {
+                    return initCookieModal();
+                }
+                , GetCookieOptOutStatus: function () {
+                    return getCookieOptOutStatus();
+                }
+            };
+
+        })(jQuery);
+
+        PFM.CookiePolicy.Init();
+
+        //expose to global global function
+        function _getCookieOptOutStatus() {
+            return PFM.CookiePolicy.GetCookieOptOutStatus();
+        };
+    </script>
+
+
+ <div id="PublicWrapper" class="sfPublicWrapper"> <div class='sfContentBlock'> <div id="preloader"> <div id="status">&nbsp;</div> </div> <div id="nest"><img alt="" src="/images/default-source/default-album/nestspinner.gif" /></div> </div> <!-- Main Content --> <div class="main-content-wrapper"> 
+<div class="header">
+    <div id="MainContent_T7FABD2D7012_HeaderContent" class="sf_colsIn containerLg" data-sf-element="Header Content" data-placeholder-label="Header Content">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=G-T6LCH2X1YT"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="logo" >
+    <div ><a href="/Home"><img src="/images/default-source/default-album/pfmam_fullcolor_website_1062x478.png?sfvrsn=ddabff7e_0" style="float:left;width:100%;" title="PFMAM_FullColor_WEBSITE_1062x478" data-displaymode="Original" alt="PFMAM_FullColor_WEBSITE_1062x478" /></a></div>    
+</div>
+<div class="utilityNav" >
+    <div ><ul><!-- <li><a href="/about-us" sfref="[f669d9a7-009d-4d83-ddaa-000000000002]4577e3da-b53c-642a-8b8e-ff0000be9547">About Us</a></li> -->
+ <li><a href="/NewsRoom">Newsroom</a></li><li><a href="/JoinOurTeam">Careers</a></li><li><a href="/ContactUs">Contact Us</a></li><li><a href="https://connect.pfmam.com/" target="_blank">Client Log-In</a></li></ul><!--<ul>
+            <li><a href="https://eon.pfm.com/login/login.aspx?progid=999" target="_blank">EON - Managed Accounts</a></li>
+            <li style="display:none;"><a href="https://swapviewer.pfm.com/pfm/" target="_blank">Swap Viewer</a></li>
+            <li style="display:none;"><a href="/future-perfect/manage-account" target="_blank" sfref="[f669d9a7-009d-4d83-ddaa-000000000002]9d55e4da-b53c-642a-8b8e-ff0000be9547">Future Perfect</a></li>
+        </ul>--></div>    
+</div>
+
+
+<div class="mainNav">
+    
+
+    <ul class="sfNavHorizontalDropDown sfNavList">
+    <li>
+        <a class="nav-link " href="/OurSolution" target="_self">Our Solutions</a>
+
+    </li>
+    <li>
+        <a class="nav-link " href="/OurClients" target="_self">Our Clients</a>
+
+    </li>
+    <li>
+        <a class="nav-link " href="/AboutUs" target="_self">About Us</a>
+
+            <ul class="nav flex-column ml-2">
+    <li>
+        <a class="nav-link " href="/AboutUs/MeetOurTeam" target="_self">Meet Our Team</a>
+
+    </li>
+    <li>
+        <a class="nav-link " href="/AboutUs/SelectRegion" target="_self">Our Locations</a>
+
+    </li>
+    <li>
+        <a class="nav-link " href="/AboutUs/DiversityEquityInclusion" target="_self">Diversity Equity &amp; Inclusion</a>
+
+    </li>
+            </ul>
+    </li>
+    </ul>
+</div>
+
+
+
+
+
+<div class="searchWrapper d-none d-md-block">
+<div class="form-group sf-search-input-wrapper" role="search">
+
+    <input style="font-family:usbankcircularregular;" type="search" title="Search input" placeholder="Search" id="a3e48c9f-fb39-4720-84e8-db0706f11fbc" class="form-control" value="" aria-autocomplete="both" aria-describedby='SearchInfo-1' />
+
+    <button type="button" class="btn btn-primary" id="2bcab7e5-5f3e-4160-9991-c860ec682b80" >Search</button>
+    <span id='SearchInfo-1' aria-hidden="true" hidden>When autocomplete results are available use up and down arrows to review and enter to select.</span>
+
+
+    <input type="hidden" data-sf-role="resultsUrl" value="/SearchResults" />
+    <input type="hidden" data-sf-role="indexCatalogue" value="usb-site-search" />
+    <input type="hidden" data-sf-role="disableSuggestions" value='false' />
+    <input type="hidden" data-sf-role="minSuggestionLength" value="3" />
+    <input type="hidden" data-sf-role="suggestionFields" value="Title,Content" />
+    <input type="hidden" data-sf-role="language" value="en" />
+    <input type="hidden" data-sf-role="siteId" value="cef1e37a-967f-4461-ae90-47f3f95381f2" />
+    <input type="hidden" data-sf-role="suggestionsRoute" value="/restapi/search/suggestions" />
+    <input type="hidden" data-sf-role="searchTextBoxId" value='#a3e48c9f-fb39-4720-84e8-db0706f11fbc' />
+    <input type="hidden" data-sf-role="searchButtonId" value='#2bcab7e5-5f3e-4160-9991-c860ec682b80' />
+    <input type="hidden" data-sf-role="scoringSettings" value='' />
+    <input type="hidden" data-sf-role="searchInAllSitesInTheIndex" value='' />
+</div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.5.0.min.js" type="text/javascript"></script><script src="//code.jquery.com/jquery-migrate-1.2.1.min.js" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=Uf8BQcxRshYGUr_fjsqPCLhr4NFs8GaIfaop4QaHcL9aE3EhPtuHivRPFMbGTqdzcPCw7Z9-U5LrUnW0Ekbvq6IfZDu6SoZPTX4lWa9ZwFWCRgm0kvb9Ecb8ucJYp6tYDqhj6e6b5enbz9hKo-1aYvRRFot1yx74EvcyQEl8Otii8m1gsfeS1XHG2VrFAVO60&amp;t=ffffffffa29343c5" type="text/javascript"></script>
+
+<div class="mobileIcon d-xl-none" >
+    <div ><div id="nav-icon2"><span></span><span></span><span></span><span></span></div></div>    
+</div>
+    </div>
+</div>
+<div class="firstReadWrapper">
+    <div id="MainContent_T7FABD2D7012_firstreadContentWrapper" class="sf_colsIn firstReadOuter" data-sf-element="First Read Container" data-placeholder-label="First Read Container"><div id="MainContent_C002_Col00" class="sf_colsIn container-fluid bgWhite homeCallOutsWrapper" data-sf-element="Container" data-placeholder-label="Callouts Wrapper"><div class="row" data-sf-element="Row">
+    <div id="MainContent_C099_Col00" class="sf_colsIn col-lg-12" data-sf-element="Column 1" data-placeholder-label="Column 1">
+<div >
+    <div ><img class="mtopp" src="/images/default-source/default-album/home_hero_1440f79374059e304d6cb1ee424928fc5d27.png?sfvrsn=2ba3394e_0" alt="Home_Hero_1440" title="Home_Hero_1440" data-displaymode="Original" style="display:block;margin-left:auto;margin-right:auto;" /></div>    
+</div>
+    </div>
+</div>
+<div id="MainContent_C097_Col00" class="sf_colsIn container" data-sf-element="Container" data-placeholder-label="Container">
+</div>
+<div id="MainContent_C013_Col00" class="sf_colsIn container" data-sf-element="Container" data-placeholder-label="Callouts Content"><div class="row homeCallOuts" data-sf-element="Row">
+    <div id="MainContent_C014_Col00" class="sf_colsIn col-lg-6" data-sf-element="Column 1" data-placeholder-label="Callout Left"><div id="MainContent_C034_Col00" class="sf_colsIn bgImage" data-sf-element="Container" data-placeholder-label="Container"><div id="MainContent_C017_Col00" class="sf_colsIn callOutLeft" data-sf-element="Container" data-placeholder-label="Call Out Left"><div class='sfContentBlock'><h3>Beyond investing</h3>
+<div class="callOutbody" style="padding-top:3rem;">
+<p class="psize22 mtop80px">We partner with public sector institutions to build tailored, flexible investment solutions.<br />
+<br />
+<a href="/AboutUs"><button class="new_whitebtn wdth80">Learn More About Our Story <span class="rhtarrow">&gt;</span></button></a><br />
+<a href="/AboutUs/DiversityEquityInclusion"><button class="new_whitebtn wdth80">Our Commitment to DEI <span class="rhtarrow">&gt;</span></button></a>&nbsp; &nbsp; &nbsp;<img src="/images/default-source/default-album/home_beyondinvestingd14eba120d894d2d87e3c72f0f5ebbbf.png?sfvrsn=1bc7f780_0" data-displaymode="Original" alt="Home_BeyondInvesting" title="Home_BeyondInvesting" /></p>
+</div>
+
+</div>
+</div>
+
+</div>
+
+    </div>
+    <div id="MainContent_C014_Col01" class="sf_colsIn col-lg-6" data-sf-element="Column 2" data-placeholder-label="Callout Right"><div id="MainContent_C035_Col00" class="sf_colsIn bgImage" data-sf-element="Container" data-placeholder-label="Container"><div id="MainContent_C018_Col00" class="sf_colsIn callOutRight" data-sf-element="Container" data-placeholder-label="Call Out Right"><div class='sfContentBlock'><h3>Our team is your team.</h3>
+<div class="callOutbody">
+<br />
+<br />
+<p class="psize22 ptexttop">Meeting your unique investment
+needs starts with a conversation.<br />
+<br />
+<br />
+<a href="/AboutUs/MeetOurTeam"><button class="new_whitebtn wdth52">Meet Our People <span class="rhtarrow">&gt;</span></button></a>&nbsp;<br />
+<a href="/AboutUs/SelectRegion"><button class="new_whitebtn wdth52">Our Locations <span class="rhtarrow">&gt;</span></button></a><img src="/images/default-source/default-album/home_ourteam.png?sfvrsn=3b18fbe8_0" data-displaymode="Original" alt="Home_OurTeam" title="Home_OurTeam" /></p>
+</div>
+
+</div>
+</div>
+
+</div>
+
+    </div>
+</div>
+
+<div id="carouselExampleIndicators" class="carousel slide" data-bs-touch="false" data-bs-interval="false">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="5" aria-label="Slide 6"></button>
+
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+ <div class="row align-items-center ">
+                            <div class="col-md expblack">
+                                <div class="">
+                                    <h3 class="mtop25px">Explore our solutions</h3>
+                                    <hr>
+                                    <br>
+                                    <h2>
+                                        Local Government<br>
+                                        Investment Pools
+                                    </h2>
+                                    <div class="calloutbody">
+                                        <p>Our mission is to provide solutions that cater to the unique needs of public sector entities. We offer comprehensive investment solutions for operating funds and bond proceeds with options ranging from fully liquid cash management to a fixed-rate, fixed-term investments.</p>
+                                    </div>
+                                    <a class="new_whitebtn " href="/OurSolution/LocalGovernmentInvestmentPools" target="_blank">Learn more <img class="car_rightarw" src="/images/default-source/default-album/right-chevron.png?sfvrsn=e0fc6b72_0"></a>&nbsp;
+                                </div>
+                            </div>
+                            <div class="col-md rightt_img">
+                                
+                                <img src="/images/default-source/default-album/home_explore_lgip4c2b1006474b47b78b00d9c3c8182221.png" alt="cityhall">
+                            </div>
+                        </div>
+    </div>
+    <div class="carousel-item">
+      <div class="row align-items-center">
+                            <div class="col-md expblack">
+                                <div class="">
+                                    <h3 class="mtop25px">Explore our solutions</h3>
+                                    <hr>
+                                    <br>
+                                    <h2>Cash &amp; Enhanced Cash Portfolios</h2>
+                                    <div class="callOutbody">
+                                        <p>Public sector entities have a variety of specific investment requirements for their operating funds and bond proceeds. We design portfolios tailored to match cash flow requirements within each entity’s specific universe of permitted investments. For bond proceeds, we have the ability to implement both active and passive strategies.</p>
+                                    </div>
+                                    <a class="new_whitebtn " href="/OurSolution/CashEnhancedCashPortfolios" target="_blank">Learn More <img class="car_rightarw" src="/images/default-source/default-album/right-chevron.png?sfvrsn=e0fc6b72_0"></a>&nbsp;
+                                </div>
+                            </div>
+                            <div class="col-md rightt_img">
+                                
+                                <img src="/images/default-source/dcarousel-img/home_explore_cash.png?sfvrsn=bfa99c8_2" alt="traffic">
+                            </div>
+                        </div>
+    </div>
+    <div class="carousel-item">
+       <div class="row align-items-center">
+                            <div class="col-md expblack">
+                                <div class="">
+                                    <h3 class="mtop25px">Explore our solutions</h3>
+                                    <hr>
+                                    <br>
+                                    <h2>
+                                        Short &amp; Intermediate<br>
+                                        Term Fixed Income
+                                    </h2>
+                                    <div class="callOutbody">
+                                        <p>We offer customized, separately-managed account solutions. Our process starts with an understanding of each institution’s specific investment requirements, objectives, policy and time horizon. Our investment alternatives include: government-only, government/credit, credit-only core fixed income portfolios.</p>
+                                    </div>
+                                    <a class="new_whitebtn " href="/OurSolution/ShortIntermediateTermFixedIncome" target="_blank">Learn More <img class="car_rightarw" src="/images/default-source/default-album/right-chevron.png?sfvrsn=e0fc6b72_0"></a>&nbsp;
+                                </div>
+                            </div>
+                            <div class="col-md rightt_img">
+                                
+                                <img src="/images/default-source/dcarousel-img/carousell8.png?sfvrsn=265254c2_2" alt="Fixed Income">
+                            </div>
+                        </div>
+    </div>
+                                          
+  <div class="carousel-item">
+      <div class="row align-items-center">
+                            <div class="col-md expblack">
+                                <div class="">
+                                    <h3 class="mtop25px">Explore our solutions</h3>
+                                    <hr>
+                                    <br>
+                                    <h2>
+                                        Outsourced Chief<br>
+                                        Investment Officer (OCIO)
+                                    </h2>
+                                    <div class="callOutbody">
+                                        <p>We customize multi asset portfolios to meet client risk and return expectations. We offer a variety of implementation options including our Multi-Manager Series Trust, third-party mutual funds and ETFs, and separate accounts. Our proactive investment approach, transparent performance track record and fees permit our clients to focus on their organization’s objectives for the long term.</p>
+                                    </div>
+                                    <a class="new_whitebtn " href="/OurSolution/OutsourcedChiefInvestmentOfficer" target="_blank">Learn More <img class="car_rightarw" src="/images/default-source/default-album/right-chevron.png?sfvrsn=e0fc6b72_0"></a>&nbsp;
+                                </div>
+                            </div>
+                            <div class="col-md rightt_img">
+                                
+
+                                <img src="/images/default-source/dcarousel-img/home_explore_ocio.png?sfvrsn=ef588d42_2" alt="cityhall">
+
+                            </div>
+                        </div>
+    </div>
+    <div class="carousel-item">
+      <div class="row align-items-center">
+                            <div class="col-md expblack">
+                                <div class="">
+                                    <h3 class="mtop25px"> Explore our solutions</h3>
+                                    <hr>
+                                    <br>
+                                    <h2 class="new">
+                                        Structured Products
+                                    </h2>
+                                    <div class="callOutbody">
+                                        <p>Our Structured Products Team is dedicated to the development and implementation of investment strategies associated with municipal debt issuance, including project, reserve, capitalized interest, and refunding escrow accounts. Our solutions include analysis of a variety of different reinvestment alternatives including structured portfolios, actively-managed portfolios, structured investment agreements, and investment pools or other money market instruments.</p>
+                                    </div>
+                                    <a class="new_whitebtn " href="/OurSolution/StructuredProducts" target="_blank">Learn More <img class="car_rightarw" src="/images/default-source/default-album/right-chevron.png?sfvrsn=e0fc6b72_0"></a>&nbsp;
+                                </div>
+                            </div>
+                            <div class="col-md rightt_img">
+                                
+                                <img src="/images/default-source/dcarousel-img/home_explore_structure.png?sfvrsn=56e213e5_2" alt="cityhall">
+
+                            </div>
+                        </div>
+    </div>
+ 
+     <div class="carousel-item">
+<div class="row align-items-center">
+                            <div class="col-md expblack">
+                                <div class="">
+                                    <h3 class="mtop25px">Explore our solutions</h3>
+                                    <hr>
+                                    <br>
+                                    <h2>Payment Solutions </h2>
+                                    <div class="callOutbody">
+                                        <p>Our Payment Solutions (P-Card) Program provides clients with a tool that enables them to receive rebates for their purchases. In addition, the P-Card payment process may reduce the typical requisition process and related costs associated with purchasing materials and services.</p>
+                                    </div>
+                                    <a class="new_whitebtn " href="/OurSolution/PaymentSolutionsProgram" target="_blank">Learn More <img class="car_rightarw" src="/images/default-source/default-album/right-chevron.png?sfvrsn=e0fc6b72_0"></a>&nbsp;
+                                </div>
+                            </div>
+                            <div class="col-md rightt_img">
+                                
+
+                                <img src="/images/default-source/dcarousel-img/home_explore_payment.png?sfvrsn=b7cbc285_2" alt="cityhall">
+
+                            </div>
+                        </div>
+    </div>
+      <div class="carousel-item">
+      <div class="row align-items-center">
+                            <div class="col-md expblack">
+                                <div class="">
+                                    <h3 class="mtop25px"> Explore our solutions</h3>
+                                    <hr>
+                                    <br>
+                                    <h2>
+                                        Arbitrage Rebate<br>
+                                        Consulting
+                                    </h2>
+                                    <div class="callOutbody">
+                                        <p>An effective compliance approach can minimize costs by reducing liabilities and reduce both the financial and resource-driven burdens associated with managing audits or information requests initiated by the IRS. By proactively addressing arbitrage and tax compliance with our team as its partner, our clients can focus precious time and resources on their day-to-day operations.</p>
+                                    </div>
+                                    <a class="new_whitebtn " href="/OurSolution/ArbitrageRebateConsulting" target="_blank">Learn More <img class="car_rightarw" src="/images/default-source/default-album/right-chevron.png?sfvrsn=e0fc6b72_0"></a>&nbsp;
+                                </div>
+                            </div>
+                            <div class="col-md rightt_img">
+                                
+                                <img src="/images/default-source/dcarousel-img/carousel5.png?sfvrsn=9ec69d9e_2" alt="cityhall">
+
+                            </div>
+                        </div>
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+<div id="MainContent_C062_Col00" class="sf_colsIn container" data-sf-element="Container" data-placeholder-label="Container">
+</div>
+<div id="MainContent_C067_Col00" class="sf_colsIn container" data-sf-element="Container" data-placeholder-label="Container"><div id="MainContent_C100_Col00" class="sf_colsIn container" data-sf-element="Container" data-placeholder-label="Container"><div class="row" data-sf-element="Row">
+    <div id="MainContent_C101_Col00" class="sf_colsIn col-lg-12" data-sf-element="Column 1" data-placeholder-label="Column 1">
+    </div>
+</div>
+
+</div>
+<div id="MainContent_C068_Col00" class="sf_colsIn container" data-sf-element="Container" data-placeholder-label="Container"><div class="row mtoop100" data-sf-element="Row">
+    <div id="MainContent_C069_Col00" class="sf_colsIn col-lg-12" data-sf-element="Column 1" data-placeholder-label="Column 1"><div class="row paddbtmm" data-sf-element="Row">
+    <div id="MainContent_C081_Col00" class="sf_colsIn col-lg-4" data-sf-element="Column 1" data-placeholder-label="Column 1"><div id="MainContent_C086_Col00" class="sf_colsIn learnwus" data-sf-element="Container" data-placeholder-label="Container"><div class='sfContentBlock'><h3>Learn with us</h3>
+<hr />
+<br />
+<h2>Insights from leaders<br />
+in our industry</h2>
+<p>We capture our collective experience and knowledge to create a library of webinars, thought pieces, timely commentaries, and other resources for you.</p>
+<a href="/NewsRoom" class="baseBtnbluenew wdthsixty" target="_blank">Visit Our Newsroom <img src="/images/default-source/default-album/right-chevron-(2).png?sfvrsn=29d335f4_0" alt="right-chevron (2)" title="right-chevron (2)" data-displaymode="Original" style="float: right; margin-top: 5px;" /></a>&nbsp;
+
+</div>
+</div>
+
+    </div>
+    <div id="MainContent_C081_Col01" class="sf_colsIn col-lg-8" data-sf-element="Column 2" data-placeholder-label="Column 2">
+<div >
+    <div ><img src="/images/default-source/new-chevron/home_newsroom2-(1).png?sfvrsn=5003a900_2" alt="home_newsroom2-(1)" title="home_newsroom2-(1)" data-displaymode="Original" /></div>    
+</div>
+    </div>
+</div>
+
+    </div>
+</div>
+
+</div>
+
+</div>
+
+    </div>
+</div>
+<div id="MainContent_T7FABD2D7012_mainContentWrapper" class="sf_colsIn mainContentWrapper" data-sf-element="Main Wrapper" data-placeholder-label="Main Wrapper">
+</div>
+<div class="footer">
+    <div id="MainContent_T7FABD2D7012_footerContent" class="sf_colsIn  containerSmall" data-sf-element="Footer Content" data-placeholder-label="Footer Content">
+<div class="logo" >
+    <div ><img src="/images/default-source/default-album/pfmam_ko_website_1062x478.png?sfvrsn=74911ce6_0" style="float:left;width:100%;" title="PFMAM_KO_WEBSITE_1062x478" data-displaymode="Original" alt="PFMAM_KO_WEBSITE_1062x478" /><br /><span class="logoLabel">A division of U.S. Bancorp Asset Management, Inc.</span></div>    
+</div>
+<div class="footerNav" >
+    <div ><!--<li><a href="/newsletter-signup" sfref="[f669d9a7-009d-4d83-ddaa-000000000002]5177e3da-b53c-642a-8b8e-ff0000be9547" data-sf-ec-immutable="">Newsletter Sign-up</a></li>-->
+<ul><li class="width230px"><a href="/Disclosures">Disclosures</a></li><li class="width140px"><a href="https://www.usbank.com/about-us-bank/privacy/security.html" data-sf-ec-immutable="">Privacy</a></li><li><a href="https://www.linkedin.com/company/pfm-asset-management-llc" data-sf-ec-immutable="">LinkedIn</a></li><li class="width230px"><a href="/Disclosures">CPE Program Policies</a></li></ul><ul><li class="width230px"><a href="/TermsConditions">Terms &amp; Conditions</a></li><li class="width140px"><a href="/sitemap">Sitemap</a></li><li><a href="/ContactUs">Contact Us</a></li><!--<li><a href="/sitemap" sfref="[f669d9a7-009d-4d83-ddaa-000000000002]db45e4da-b53c-642a-8b8e-ff0000be9547" data-sf-ec-immutable="">Calendar</a></li>-->
+ <!-- <li><a href="/sitemap" sfref="[f669d9a7-009d-4d83-ddaa-000000000002]db45e4da-b53c-642a-8b8e-ff0000be9547" data-sf-ec-immutable="">Contact Us</a></li>-->
+ <!--<li style="display:none;"><a target="_blank" href="http://emma.msrb.org/ToolsandResources/NewIssueCalendar" data-sf-ec-immutable="">Bond Calendar</a></li>-->
+</ul></div>    
+</div>
+<div class="social" >
+    <div ><!--<a target="_blank" href="https://www.linkedin.com/company/public-financial-management/">Join Us On <span></span></a>--></div>    
+</div>
+    </div>
+</div>
+<script type="text/javascript">
+/*It is not good practice to remove a node from an element by specifying the node number. A better practice is to search for the text you want for removal. But then again, this whole carousel slideshow is tightly-coupled to a node....the whole thing just needs to be re-designed*/
+
+var carouselItem = document.getElementsByClassName("carousel-item");
+var stableValueSlide = carouselItem[5];
+stableValueSlide.remove();
+</script>
+ </div> <!-- /Main Content --> <!--HTMLModal --> <div aria-hidden="true" aria-labelledby="htmlModal" class="modal modal-fullscreen fade" id="htmlModal" role="dialog" tabindex="-1"> <div class="modal-dialog"> <div class="modal-content"> <div class="modal-header"><button class="close" data-dismiss="modal" type="button"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button></div> <div class="modal-body"> <div class="modalImage"> <span class="title">Test</span> <div data-dismiss="modal" class="icon"><span></span></div> </div> <div class="modalHtml">&nbsp;</div> </div> </div> </div> </div> <!-- /HTML Modal --> <!-- Video Modal --> <div aria-hidden="true" aria-labelledby="videoModal" class="modal modal-fullscreen fade" id="videoModal" role="dialog" tabindex="-1"> <div class="modal-dialog"> <div class="modal-content"> <div class="modal-header"><button class="close" data-dismiss="modal" type="button"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button></div> <div class="modal-body"> <div class="aspect-ratio"><iframe width="100%"></iframe></div> </div> </div> </div> </div> <!-- /Video Modal --> <!-- ReadMore Modal --> <div aria-hidden="true" aria-labelledby="rmModal" class="modal modal-fullscreen fade" id="rmModal" role="dialog" tabindex="-1"> <div class="modal-dialog"> <div class="modal-content"> <div class="modal-header"><button class="close" data-dismiss="modal" type="button"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button></div> <div class="modal-body"> <div class="modalHtml">&nbsp;</div> </div> </div> </div> </div> <!-- /ReadMore Modal --> </div> <script src="/ResourcePackages/Bootstrap5/assets/dist/js/popper.min.js?package=Bootstrap5" type="text/javascript"></script><script src="/ResourcePackages/Bootstrap5/assets/dist/js/bootstrap.min.js?package=Bootstrap5" type="text/javascript"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/js/bootstrap-multiselect.min.js?package=Bootstrap5" type="text/javascript"></script><script src="/js/custom.js?package=Bootstrap5" type="text/javascript"></script><script src="/js/cookie.js?package=Bootstrap5" type="text/javascript"></script><script src="/Frontend-Assembly/Telerik.Sitefinity.Frontend.Search/Mvc/Scripts/SearchBox/Search-box.js?package=Bootstrap5&amp;v=MTUuMS44MzAwLjA%3d" type="text/javascript"></script><script type="text/javascript">
+document.getElementsByClassName("popUpTitle")[0].innerText = "PFM Asset Management News";
+</script> <!--  --> </body> </html>

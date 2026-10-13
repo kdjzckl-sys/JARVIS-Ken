@@ -1,0 +1,54 @@
+{
+ "generated": "2026-10-13T00:16:10",
+ "as_of": "2026-07-10",
+ "windows_days": [
+  7,
+  30,
+  90
+ ],
+ "window_start": {
+  "7": "2026-07-04",
+  "30": "2026-06-11",
+  "90": "2026-04-12"
+ },
+ "api_calls": 124,
+ "award_types": "A,B,C,D (definitive contracts, purchase orders, delivery orders, BPA calls); IDV parents, grants, OTAs not in this pull",
+ "dod_total_obligated": {
+  "7": 6136445493.19,
+  "30": 38183046794.49,
+  "90": 137361914514.29
+ },
+ "mapped_name_basis": {
+  "7": 1358291652.69,
+  "30": 13978865356.08,
+  "90": 50844962482.35
+ },
+ "mapped_incl_parent": {
+  "7": 1744814745.54,
+  "30": 14345700877.6,
+  "90": 58013835378.76
+ },
+ "unmapped_top_recipients_90d": 52,
+ "newest_action_per_ticker": {
+  "LMT": "2026-07-12",
+  "RTX": "2026-08-10",
+  "NOC": "2026-07-10",
+  "GD": "2026-09-21",
+  "LHX": "2026-07-12",
+  "HII": "2026-07-12",
+  "BA": "2026-07-11",
+  "LDOS": "2026-07-10",
+  "BAH": "2026-07-10",
+  "CACI": "2026-07-12",
+  "SAIC": "2026-07-10",
+  "KTOS": "2026-07-10",
+  "AVAV": "2026-07-09",
+  "PLTR": "2026-07-09",
+  "TXT": "2026-07-10",
+  "CW": "2026-07-10",
+  "MRCY": "2026-07-10",
+  "BWXT": "2026-06-12",
+  "PSN": "2026-07-10"
+ },
+ "lag_note": "USAspending posts DoD contract data about 90 days late; as_of is the median newest action date."
+}

@@ -148,7 +148,8 @@ NJ/NY residential PM: AI workflow architecture diagram — research pass for the
 # Mortgage lending / loan origination
 # Property management firms  (promoted into Rolls-steer block 2026-06-20)
 # Short-term rental (Airbnb/VRBO) management companies  (promoted into Rolls-steer block 2026-06-20)
-Commercial real estate brokerages
+# [chairman 2026-10-13] HOLD on CRE brokerages — Rolls W41 freeze: no new vertical scan until ≥14 sends or 7 dials logged from one active chain (HPD Lapse PM / P&C / title+mortgage). Rolls to reassess at W42 rollup (~10-19) on send data. Uncomment when freeze lifts.
+# Commercial real estate brokerages
 Real estate appraisal firms
 Real estate insurance agencies
 Home inspection services

@@ -1,0 +1,27 @@
+# st-w4 blocked surfaces (2026-10-13, ~52 web/curl calls, 0 accepted)
+
+- Stephens Inc (stephens.com FI + equities /people bios): bios exist, contact is an ajax "Send a message" form (/ajax/person-contact-form/<slug>); no printed email.
+- Dougherty & Company: doughertymarkets.com is a splash page "has joined Colliers"; colliers.com capital-markets is behind a Cloudflare "Just a moment" challenge.
+- Coastal Securities: domain times out; firm absorbed into FTN Financial (2017) per search results.
+- Hutchinson Shockey Erley: hsemuni.com unreachable; acquired by Huntington (2018).
+- Huntington Capital Markets: search returns only job posts and old press releases; no named-email page found.
+- Multi-Bank Securities (mbssecurities.com): capital-markets pages carry no named staff; /about-us/management/ is a 404.
+- Imperial Capital: contact page prints named emails, but only IB, compliance, ops, HR and finance; no S&T seat (firm is IB-only now).
+- Spartan Capital (institutional-trading page): Cloudflare-decoded emails are all desk aliases (sales&trading@, fixedincome@, syndicate@); no named person.
+- Joseph Gunnar: only a syndicate alias (globalequitysyndicate@jgunnar.com); /institutional is a 404; no institutional bios.
+- Freedom Capital Markets (freedomcapmkts.com/institutionalsales): names and titles printed (Dusansky, Fruhling, Krill, Paris), no emails anywhere in the HTML.
+- BayCrest Partners: only info@ and careers@; /team is a 404.
+- Rosenblatt Securities (rblt.com): only inquiries@; about and contact pages have no named emails.
+- Oak Ridge Financial: /our-team (Wix) only info@.
+- Arbor Research & Trading: only info@; no team bios.
+- Alamo Capital (/people): no emails in the HTML (only information@).
+- Kingswood US (/team), Taglich Brothers, Dominari, Aegis: no mailto or cfemail in the HTML.
+- UMB Capital Markets: blog.umb.com member-directory URLs from search now 404.
+- Zions Capital Markets: search surfaces only job postings; no bio pages.
+- FMSbonds: retail muni shop, no team page (/about-fmsbonds/ and /our-team/ are 404s).
+- SumRidge Partners (Jersey City): homepage only, /team is a 404, no emails.
+- Unreachable or dead domains (DNS fail, timeout, parked or redirect): first-empire.com, rsassoc.com, johnsonrice.com, hapoalimsecurities.com, mfrsecurities.com, raffertycapitalmarkets.com, fbbsinc.com, gardnerrich.com, westparkcapital.com, stoeverglass.com, bleyinvestment.com, sentinelbrokers.com, cortviewcapital.com, valdesmoreno.com, ricefinancial.com, gilfordsecurities.com, castleoak(securities).com (JS redirect to /lander), tribalcapitalmarkets.com (expired), kirlin.com (for sale), northsouthcapital.com (parked), melvinsecurities.com, ifssecurities.com (hijacked), mutualsecurities.com and northerncapital.com (403).
+- Skipped because the firm is already in dedupe-firms.txt: Baird, Drexel Hamilton, Mischler, Odeon, Oppenheimer, Seaport Global, Tradeweb, Cantor, R. Seelaus, Regions, Craig-Hallum, H.C. Wainwright, JonesTrading, Needham, Noble, Sidoti, Hovde, Hennion & Walsh, Ladenburg.
+- Skipped as the w3 worker's surface (its w3/ folder shows it fetched them): NSI, CAVU, Baker, Wiley, ACBB, Country Club Bank/FNBO. Bank desks (KeyBanc, Fifth Third, UMB, Zions, Huntington) were only searched lightly to avoid overlap.
+- Not attempted: MarketAxess, First Trust, Global X, ProShares, Direxion, Invesco ETF desks. One search showed only team or alias contacts at issuers, so the remaining budget went to dealers.
+- Pattern: the WebSearch summarizer refuses or reframes queries aimed at finding emails, so discovery has to come from known domains. About 40% of guessed boutique domains are dead or unreachable from this box.

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="WARRANT avatar">
+  <title>WARRANT avatar</title>
+  <rect width="1080" height="1080" fill="#0b141d"/>
+  <g transform="translate(240 200) scale(25)">
+    <rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="#f2a33a" stroke-width="2.4"/>
+    <path d="M6 8l2.6 9L12 10l3.4 7L18 8" fill="none" stroke="#eef2f5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text x="540" y="900" text-anchor="middle" font-family="'Big Shoulders Display','Arial Narrow',Impact,sans-serif" font-weight="800" font-size="150" letter-spacing="12" fill="#eef2f5">WARRANT</text>
+</svg>

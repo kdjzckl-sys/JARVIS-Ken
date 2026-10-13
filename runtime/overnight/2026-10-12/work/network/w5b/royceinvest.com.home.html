@@ -1,0 +1,2253 @@
+   
+
+<head>
+ 
+<meta charset="utf-8"/><script type="text/javascript">window.NREUM||(NREUM={});NREUM.info = {"beacon":"bam.nr-data.net","errorBeacon":"bam.nr-data.net","licenseKey":"acea470351","applicationID":"205580381","transactionName":"NQMGZUJSC0JYB00MXwxJJWJgHAFUXwVMCURMBxdBSA==","queueTime":0,"applicationTime":221,"agent":"","atts":""}</script><script type="text/javascript">(window.NREUM||(NREUM={})).init={ajax:{deny_list:["bam.nr-data.net"]}};(window.NREUM||(NREUM={})).loader_config={licenseKey:"acea470351",applicationID:"205580381",browserID:"205584981"};window.NREUM||(NREUM={}),__nr_require=function(t,e,n){function r(n){if(!e[n]){var i=e[n]={exports:{}};t[n][0].call(i.exports,function(e){var i=t[n][1][e];return r(i||e)},i,i.exports)}return e[n].exports}if("function"==typeof __nr_require)return __nr_require;for(var i=0;i<n.length;i++)r(n[i]);return r}({1:[function(t,e,n){function r(){}function i(t,e,n,r){return function(){return s.recordSupportability("API/"+e+"/called"),o(t+e,[u.now()].concat(c(arguments)),n?null:this,r),n?void 0:this}}var o=t("handle"),a=t(9),c=t(10),f=t("ee").get("tracer"),u=t("loader"),s=t(4),d=NREUM;"undefined"==typeof window.newrelic&&(newrelic=d);var p=["setPageViewName","setCustomAttribute","setErrorHandler","finished","addToTrace","inlineHit","addRelease"],l="api-",v=l+"ixn-";a(p,function(t,e){d[e]=i(l,e,!0,"api")}),d.addPageAction=i(l,"addPageAction",!0),d.setCurrentRouteName=i(l,"routeName",!0),e.exports=newrelic,d.interaction=function(){return(new r).get()};var m=r.prototype={createTracer:function(t,e){var n={},r=this,i="function"==typeof e;return o(v+"tracer",[u.now(),t,n],r),function(){if(f.emit((i?"":"no-")+"fn-start",[u.now(),r,i],n),i)try{return e.apply(this,arguments)}catch(t){throw f.emit("fn-err",[arguments,this,t],n),t}finally{f.emit("fn-end",[u.now()],n)}}}};a("actionText,setName,setAttribute,save,ignore,onEnd,getContext,end,get".split(","),function(t,e){m[e]=i(v,e)}),newrelic.noticeError=function(t,e){"string"==typeof t&&(t=new Error(t)),s.recordSupportability("API/noticeError/called"),o("err",[t,u.now(),!1,e])}},{}],2:[function(t,e,n){function r(t){if(NREUM.init){for(var e=NREUM.init,n=t.split("."),r=0;r<n.length-1;r++)if(e=e[n[r]],"object"!=typeof e)return;return e=e[n[n.length-1]]}}e.exports={getConfiguration:r}},{}],3:[function(t,e,n){var r=!1;try{var i=Object.defineProperty({},"passive",{get:function(){r=!0}});window.addEventListener("testPassive",null,i),window.removeEventListener("testPassive",null,i)}catch(o){}e.exports=function(t){return r?{passive:!0,capture:!!t}:!!t}},{}],4:[function(t,e,n){function r(t,e){var n=[a,t,{name:t},e];return o("storeMetric",n,null,"api"),n}function i(t,e){var n=[c,t,{name:t},e];return o("storeEventMetrics",n,null,"api"),n}var o=t("handle"),a="sm",c="cm";e.exports={constants:{SUPPORTABILITY_METRIC:a,CUSTOM_METRIC:c},recordSupportability:r,recordCustom:i}},{}],5:[function(t,e,n){function r(){return c.exists&&performance.now?Math.round(performance.now()):(o=Math.max((new Date).getTime(),o))-a}function i(){return o}var o=(new Date).getTime(),a=o,c=t(11);e.exports=r,e.exports.offset=a,e.exports.getLastTimestamp=i},{}],6:[function(t,e,n){function r(t,e){var n=t.getEntries();n.forEach(function(t){"first-paint"===t.name?l("timing",["fp",Math.floor(t.startTime)]):"first-contentful-paint"===t.name&&l("timing",["fcp",Math.floor(t.startTime)])})}function i(t,e){var n=t.getEntries();if(n.length>0){var r=n[n.length-1];if(u&&u<r.startTime)return;var i=[r],o=a({});o&&i.push(o),l("lcp",i)}}function o(t){t.getEntries().forEach(function(t){t.hadRecentInput||l("cls",[t])})}function a(t){var e=navigator.connection||navigator.mozConnection||navigator.webkitConnection;if(e)return e.type&&(t["net-type"]=e.type),e.effectiveType&&(t["net-etype"]=e.effectiveType),e.rtt&&(t["net-rtt"]=e.rtt),e.downlink&&(t["net-dlink"]=e.downlink),t}function c(t){if(t instanceof y&&!w){var e=Math.round(t.timeStamp),n={type:t.type};a(n),e<=v.now()?n.fid=v.now()-e:e>v.offset&&e<=Date.now()?(e-=v.offset,n.fid=v.now()-e):e=v.now(),w=!0,l("timing",["fi",e,n])}}function f(t){"hidden"===t&&(u=v.now(),l("pageHide",[u]))}if(!("init"in NREUM&&"page_view_timing"in NREUM.init&&"enabled"in NREUM.init.page_view_timing&&NREUM.init.page_view_timing.enabled===!1)){var u,s,d,p,l=t("handle"),v=t("loader"),m=t(8),g=t(3),y=NREUM.o.EV;if("PerformanceObserver"in window&&"function"==typeof window.PerformanceObserver){s=new PerformanceObserver(r);try{s.observe({entryTypes:["paint"]})}catch(h){}d=new PerformanceObserver(i);try{d.observe({entryTypes:["largest-contentful-paint"]})}catch(h){}p=new PerformanceObserver(o);try{p.observe({type:"layout-shift",buffered:!0})}catch(h){}}if("addEventListener"in document){var w=!1,b=["click","keydown","mousedown","pointerdown","touchstart"];b.forEach(function(t){document.addEventListener(t,c,g(!1))})}m(f)}},{}],7:[function(t,e,n){function r(t,e){if(!i)return!1;if(t!==i)return!1;if(!e)return!0;if(!o)return!1;for(var n=o.split("."),r=e.split("."),a=0;a<r.length;a++)if(r[a]!==n[a])return!1;return!0}var i=null,o=null,a=/Version\/(\S+)\s+Safari/;if(navigator.userAgent){var c=navigator.userAgent,f=c.match(a);f&&c.indexOf("Chrome")===-1&&c.indexOf("Chromium")===-1&&(i="Safari",o=f[1])}e.exports={agent:i,version:o,match:r}},{}],8:[function(t,e,n){function r(t){function e(){t(c&&document[c]?document[c]:document[o]?"hidden":"visible")}"addEventListener"in document&&a&&document.addEventListener(a,e,i(!1))}var i=t(3);e.exports=r;var o,a,c;"undefined"!=typeof document.hidden?(o="hidden",a="visibilitychange",c="visibilityState"):"undefined"!=typeof document.msHidden?(o="msHidden",a="msvisibilitychange"):"undefined"!=typeof document.webkitHidden&&(o="webkitHidden",a="webkitvisibilitychange",c="webkitVisibilityState")},{}],9:[function(t,e,n){function r(t,e){var n=[],r="",o=0;for(r in t)i.call(t,r)&&(n[o]=e(r,t[r]),o+=1);return n}var i=Object.prototype.hasOwnProperty;e.exports=r},{}],10:[function(t,e,n){function r(t,e,n){e||(e=0),"undefined"==typeof n&&(n=t?t.length:0);for(var r=-1,i=n-e||0,o=Array(i<0?0:i);++r<i;)o[r]=t[e+r];return o}e.exports=r},{}],11:[function(t,e,n){e.exports={exists:"undefined"!=typeof window.performance&&window.performance.timing&&"undefined"!=typeof window.performance.timing.navigationStart}},{}],ee:[function(t,e,n){function r(){}function i(t){function e(t){return t&&t instanceof r?t:t?u(t,f,a):a()}function n(n,r,i,o,a){if(a!==!1&&(a=!0),!l.aborted||o){t&&a&&t(n,r,i);for(var c=e(i),f=m(n),u=f.length,s=0;s<u;s++)f[s].apply(c,r);var p=d[w[n]];return p&&p.push([b,n,r,c]),c}}function o(t,e){h[t]=m(t).concat(e)}function v(t,e){var n=h[t];if(n)for(var r=0;r<n.length;r++)n[r]===e&&n.splice(r,1)}function m(t){return h[t]||[]}function g(t){return p[t]=p[t]||i(n)}function y(t,e){l.aborted||s(t,function(t,n){e=e||"feature",w[n]=e,e in d||(d[e]=[])})}var h={},w={},b={on:o,addEventListener:o,removeEventListener:v,emit:n,get:g,listeners:m,context:e,buffer:y,abort:c,aborted:!1};return b}function o(t){return u(t,f,a)}function a(){return new r}function c(){(d.api||d.feature)&&(l.aborted=!0,d=l.backlog={})}var f="nr@context",u=t("gos"),s=t(9),d={},p={},l=e.exports=i();e.exports.getOrSetContext=o,l.backlog=d},{}],gos:[function(t,e,n){function r(t,e,n){if(i.call(t,e))return t[e];var r=n();if(Object.defineProperty&&Object.keys)try{return Object.defineProperty(t,e,{value:r,writable:!0,enumerable:!1}),r}catch(o){}return t[e]=r,r}var i=Object.prototype.hasOwnProperty;e.exports=r},{}],handle:[function(t,e,n){function r(t,e,n,r){i.buffer([t],r),i.emit(t,e,n)}var i=t("ee").get("handle");e.exports=r,r.ee=i},{}],id:[function(t,e,n){function r(t){var e=typeof t;return!t||"object"!==e&&"function"!==e?-1:t===window?0:a(t,o,function(){return i++})}var i=1,o="nr@id",a=t("gos");e.exports=r},{}],loader:[function(t,e,n){function r(){if(!M++){var t=T.info=NREUM.info,e=m.getElementsByTagName("script")[0];if(setTimeout(u.abort,3e4),!(t&&t.licenseKey&&t.applicationID&&e))return u.abort();f(x,function(e,n){t[e]||(t[e]=n)});var n=a();c("mark",["onload",n+T.offset],null,"api"),c("timing",["load",n]);var r=m.createElement("script");0===t.agent.indexOf("http://")||0===t.agent.indexOf("https://")?r.src=t.agent:r.src=l+"://"+t.agent,e.parentNode.insertBefore(r,e)}}function i(){"complete"===m.readyState&&o()}function o(){c("mark",["domContent",a()+T.offset],null,"api")}var a=t(5),c=t("handle"),f=t(9),u=t("ee"),s=t(7),d=t(2),p=t(3),l=d.getConfiguration("ssl")===!1?"http":"https",v=window,m=v.document,g="addEventListener",y="attachEvent",h=v.XMLHttpRequest,w=h&&h.prototype,b=!1;NREUM.o={ST:setTimeout,SI:v.setImmediate,CT:clearTimeout,XHR:h,REQ:v.Request,EV:v.Event,PR:v.Promise,MO:v.MutationObserver};var E=""+location,x={beacon:"bam.nr-data.net",errorBeacon:"bam.nr-data.net",agent:"js-agent.newrelic.com/nr-1216.min.js"},O=h&&w&&w[g]&&!/CriOS/.test(navigator.userAgent),T=e.exports={offset:a.getLastTimestamp(),now:a,origin:E,features:{},xhrWrappable:O,userAgent:s,disabled:b};if(!b){t(1),t(6),m[g]?(m[g]("DOMContentLoaded",o,p(!1)),v[g]("load",r,p(!1))):(m[y]("onreadystatechange",i),v[y]("onload",r)),c("mark",["firstbyte",a.getLastTimestamp()],null,"api");var M=0}},{}],"wrap-function":[function(t,e,n){function r(t,e){function n(e,n,r,f,u){function nrWrapper(){var o,a,s,p;try{a=this,o=d(arguments),s="function"==typeof r?r(o,a):r||{}}catch(l){i([l,"",[o,a,f],s],t)}c(n+"start",[o,a,f],s,u);try{return p=e.apply(a,o)}catch(v){throw c(n+"err",[o,a,v],s,u),v}finally{c(n+"end",[o,a,p],s,u)}}return a(e)?e:(n||(n=""),nrWrapper[p]=e,o(e,nrWrapper,t),nrWrapper)}function r(t,e,r,i,o){r||(r="");var c,f,u,s="-"===r.charAt(0);for(u=0;u<e.length;u++)f=e[u],c=t[f],a(c)||(t[f]=n(c,s?f+r:r,i,f,o))}function c(n,r,o,a){if(!v||e){var c=v;v=!0;try{t.emit(n,r,o,e,a)}catch(f){i([f,n,r,o],t)}v=c}}return t||(t=s),n.inPlace=r,n.flag=p,n}function i(t,e){e||(e=s);try{e.emit("internal-error",t)}catch(n){}}function o(t,e,n){if(Object.defineProperty&&Object.keys)try{var r=Object.keys(t);return r.forEach(function(n){Object.defineProperty(e,n,{get:function(){return t[n]},set:function(e){return t[n]=e,e}})}),e}catch(o){i([o],n)}for(var a in t)l.call(t,a)&&(e[a]=t[a]);return e}function a(t){return!(t&&t instanceof Function&&t.apply&&!t[p])}function c(t,e){var n=e(t);return n[p]=t,o(t,n,s),n}function f(t,e,n){var r=t[e];t[e]=c(r,n)}function u(){for(var t=arguments.length,e=new Array(t),n=0;n<t;++n)e[n]=arguments[n];return e}var s=t("ee"),d=t(10),p="nr@original",l=Object.prototype.hasOwnProperty,v=!1;e.exports=r,e.exports.wrapFunction=c,e.exports.wrapInPlace=f,e.exports.argsToArray=u},{}]},{},["loader"]);</script>
+<meta content="initial-scale=1,maximum-scale=1.0,minimum-scale=1.0,user-scalable=no,width=device-width" name="viewport"/>
+<meta content="6jaYrLG_seHNQnPnq7RQ-s7C_ynNsy8w0yP1k-c7LDw" name="google-site-verification"/>
+<title>Royce Investment Partners | Small-Cap Specialists</title>
+<meta content="Small-cap specialist with unparalleled knowledge and experience, offering distinct investment approaches to meet a variety of investors' goals. " name="description"/>
+<meta content="chuck royce, royce funds, royce, small-cap, value, value investing, mid-cap, funds, mutual funds " name="keywords"/>
+<meta content="Fri, 09 Oct 2026 15:20:18 -0560" name="date"/>
+
+</head>
+<body class="homepage" id="theme-homepage">
+<link href="/apple-icon-57x57.png" rel="apple-touch-icon" sizes="57x57"/> <link href="/apple-icon-72x72.png" rel="apple-touch-icon" sizes="72x72"/> <link href="/apple-icon-114x114.png" rel="apple-touch-icon" sizes="114x114"/> <link href="/apple-icon-144x144.png" rel="apple-touch-icon" sizes="144x144"/> <link href="https://plus.google.com/+RoycefundsNY" rel="publisher"/> <meta content="Royce Investment Partners | Small-Cap Specialists" name="twitter:title"/><meta content="Royce Investment Partners | Small-Cap Specialists" property="og:title"/><meta content="article" property="og:type"/><meta content="//www.royceinvest.com/default.aspx" property="og:url"/><meta content="//www.royceinvest.com/assets/images/logo.png" property="og:image"/><meta content="https://www.royceinvest.com/assets/images/logo.png" name="twitter:image"/><meta content="//www.royceinvest.com/assets/images/logo.png" name="thumbnail"/><meta content="The Royce Funds" property="og:site_name"/><link href="https://www.royceinvest.com/" rel="canonical"/>
+
+
+ 
+
+    
+
+<link href="https://www.royceinvest.com/assets/css/homepage.css" rel="stylesheet"/>
+        
+  
+        
+
+        
+
+
+
+
+ 
+
+
+
+        <link href="https://www.royceinvest.com/assets/foundation/stylesheets/foundation.css" rel="stylesheet"/>
+        <link href="https://www.royceinvest.com/assets/foundation/stylesheets/app.css" rel="stylesheet"/>
+        <link href="https://www.royceinvest.com/assets/css/all.css" rel="stylesheet"/>
+        <link href="https://www.royceinvest.com/assets/css/print.css" media="print" rel="stylesheet"/>
+        <link href="/assets/css/fonts.css" rel="stylesheet"/>
+        <script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.min.js"></script>
+        <script type="text/javascript">_linkedin_data_partner_id = "14886"; </script>
+        <script type="text/javascript">(function () { var s = document.getElementsByTagName("script")[0]; var b = document.createElement("script"); b.type = "text/javascript"; b.async = true; b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js"; s.parentNode.insertBefore(b, s); })(); </script>
+        
+        <script src="https://www.royceinvest.com/assets/foundation/javascripts/modernizr.foundation.js"></script>
+        <script src="https://www.royceinvest.com/assets/js/html5shiv-printshiv.js"></script>
+  
+
+
+
+
+  <script>
+// Old Analytics Code  
+  var _gaq = _gaq || [];
+  var _gtrackcode = '';
+  if((window.location.hostname).indexOf("royceinvest.com") > 0){
+	_gtrackcode = 'UA-347543-1';
+  }
+  else {
+		_gtrackcode = 'UA-347543-9';
+  }
+// PageView Push - Old Code
+_gaq.push(['_setAccount', _gtrackcode]);
+_gaq.push(['_trackPageview']);
+(function() {
+	var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+	ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+	var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+})();  
+</script><script>var dataLayer = dataLayer || []; dataLayer.push({ 'userID':'n/a', 'customDimension1':'n/a', 'customDimension2':'n/a', 'customDimension3':'n/a', 'customDimension4':'n/a', 'customDimension9':'n/a', 'customDimension10':'n/a','customDimension11':'n/a','customDimension12':'n/a','customDimension13':'','customDimension14':''})</script>
+
+
+
+
+  <!-- Google Tag Manager -->
+<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-PT2D"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PT2D');</script>
+<!-- End Google Tag Manager --><form method="post" action="./" onsubmit="javascript:return WebForm_OnSubmit();" id="ctl00">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwULLTEwODY4MTA3OTgPZBYCAgEPZBYWAgEPZBYEAgkPFgIeB1Zpc2libGVoFgICAw8WAh8AaGQCCg8PFgIfAGdkZAIED2QWAmYPZBYCAgMPDxYCHwBnZGQCBQ8WAh8AaGQCBg8WAh8AaGQCBw9kFgJmDxYGHgVjbGFzcwUFY2xlYXIeDmRhdGEtZ2EtYWN0aW9uBQpvdXItcGVvcGxlHglpbm5lcmh0bWwFwAo8cD48YSBjbGFzcz0nbmFtZScgZGF0YS1nYS1sYWJlbD0nb3VyLXBlb3BsZS1pbWFnZScgb25tb3VzZWRvd249Il9nYXEucHVzaChbJ190cmFja0V2ZW50JywgbG9jYXRpb24ucGF0aG5hbWUsICdvdXItcGVvcGxlLWltYWdlJywgJ2NsaWNrLXRyYWNraW5nJ10pOyIgaHJlZj0ncGVvcGxlL21pbGVzLWxld2lzLmFzcHgnPjxpbWcgYm9yZGVyPScwJyBzcmM9J3Blb3BsZS9pbWFnZXMvbWlsZXMtbGV3aXNfMi5qcGcnPjwvYT48L3A+PGRpdiBjbGFzcz0nY2xlYXInPjxkaXYgY2xhc3M9J3JpZ2h0Jz48dWwgY2xhc3M9J2NsZWFyJz48bGk+PHN0cm9uZz42PC9zdHJvbmc+WWVhcnMgYXQgUm95Y2U8L2xpPjxsaT48c3Ryb25nPjIzPC9zdHJvbmc+WWVhcnMgb2YgRXhwZXJpZW5jZTwvbGk+PC91bD48L2Rpdj48ZGl2IGNsYXNzPSdsZWZ0Jz48cD48YSBkYXRhLWdhLWxhYmVsPSdvdXItcGVvcGxlLW5hbWUnIGNsYXNzPSduYW1lJyBvbm1vdXNlZG93bj0iX2dhcS5wdXNoKFsnX3RyYWNrRXZlbnQnLCBsb2NhdGlvbi5wYXRobmFtZSwgJ291ci1wZW9wbGUtbmFtZScsICdjbGljay10cmFja2luZyddKTsiIGhyZWY9J3Blb3BsZS9taWxlcy1sZXdpcy5hc3B4Jz5NaWxlcyBMZXdpcywgQ0ZBwq48L2E+PGJyPlBvcnRmb2xpbyBNYW5hZ2VyLCBQcmluY2lwYWw8L3A+PHA+PHN0cm9uZz5NaWxlcyBNYW5hZ2VzPC9zdHJvbmc+PC9wPjx1bD48bGk+PGEgZGF0YS1nYS1sYWJlbD0nb3VyLXBlb3BsZS1mdW5kLTEnIG9ubW91c2Vkb3duPSJfZ2FxLnB1c2goWydfdHJhY2tFdmVudCcsIGxvY2F0aW9uLnBhdGhuYW1lLCAnb3VyLXBlb3BsZS1mdW5kLTEnLCAnY2xpY2stdHJhY2tpbmcnXSk7IiBocmVmPScvZnVuZHMvcm95Y2Utc21pZC1jYXAtdG90YWwtcmV0dXJuLWZ1bmQvcmR2aXguYXNweCc+U01pZC1DYXAgVG90YWwgUmV0dXJuPC9hPjwvbGk+PGxpPjxhIGRhdGEtZ2EtbGFiZWw9J291ci1wZW9wbGUtZnVuZC0yJyBvbm1vdXNlZG93bj0iX2dhcS5wdXNoKFsnX3RyYWNrRXZlbnQnLCBsb2NhdGlvbi5wYXRobmFtZSwgJ291ci1wZW9wbGUtZnVuZC0yJywgJ2NsaWNrLXRyYWNraW5nJ10pOyIgaHJlZj0nL2Z1bmRzL3JveWNlLXNtYWxsLWNhcC10b3RhbC1yZXR1cm4tZnVuZC9yeXRyeC5hc3B4Jz5TbWFsbC1DYXAgVG90YWwgUmV0dXJuPC9hPjwvbGk+PC91bD48YSBkYXRhLWdhLWxhYmVsPSdtb3JlLWZ1bmRzJyBvbm1vdXNlZG93bj0iX2dhcS5wdXNoKFsnX3RyYWNrRXZlbnQnLCBsb2NhdGlvbi5wYXRobmFtZSwgJ2l0ZW0tNC1tb3JlJywgJ2NsaWNrLXRyYWNraW5nJ10pOyIgaHJlZj0ncGVvcGxlL21pbGVzLWxld2lzLmFzcHgnPisxIG1vcmUgRnVuZDwvYT48L2Rpdj48L2Rpdj5kAggPZBYEZg8WAh8AaGQCAg9kFgYCAQ8PFgIeBFRleHQFCkpvaG4gRGF2aXNkZAIDDw8WAh8EBQRKb2huZGQCBQ8PFgIfBAUOKDIxMikgNTA4IDQ1OTRkZAILD2QWAgIDDw8WAh8AZ2RkAgwPFgIfAGhkAg0PFgIfAGhkAg4PZBYEAgEPFgIfAGhkAgMPZBYEAgEPZBYEAgEPFgIfAwUbPGgzPlRoaXJkIFF1YXJ0ZXIgMjAyNjwvaDM+ZAIDDxYCHwMFjAE8bGk+PGEgaHJlZj0nL2luc2lnaHRzL3NtYWxsLWNhcC1yZWNhcCc+M1EyNiBTbWFsbC1DYXAgUmVjYXA8L2E+PC9saT48bGk+PGEgaHJlZj0nL2luc2lnaHRzL3JveWNlLXJvdW5kdGFibGUnPjNRMjYgUm95Y2UgUm91bmR0YWJsZTwvYT48L2xpPmQCAw8WAh8AaGQCDw9kFgICAQ8PFgIfBAUHU2lnbiBVcGRkGAEFHl9fQ29udHJvbHNSZXF1aXJlUG9zdEJhY2tLZXlfXxYDBRhjdGwwMSRzdWJic2NyaWJlQ2hlY2tCb3gFFkxpZ2h0Ym94bW9kYWwkY2hrRXdvcmQFE0xpZ2h0Ym94bW9kYWwkY2hrRlBdWG1o1ipf++1aF3d/sBR9lMWjvMupcddJXfAYZfzeGw==" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['ctl00'];
+if (!theForm) {
+    theForm = document.ctl00;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=VHsmdB1uN0Ev2gGfF6AsC4UlY6vzK5nfaVj1Kt3Uobmmh4VnC8ZDS3hhFBLDuhYw-xf3kMX7woTh9rAAy2CFKF8czzAIXiJ7yAztmDJ9r9Q1&amp;t=639190743605538696" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=1jIBrSX_2U-75kwMXb2i2jU6CQnQiJOTvOGbIV2DmWEjFvF4YQlAIVCpFFjlL8DW1I5xTNu1G_L_MKge7TbYyqN9XSl8YyupUrq1yxfzrIizeiiFIo-5KU-1GgXZekIRq2CGJ1Dn5KKxq9AKB5FFbt2CfEP57kChZBPP77ITmpc1&amp;t=208c238a" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=xLzyCI-cO5MI8jYs46NFihnpdpx8HzEIqvFWJwmmnYecBwX7XSJoYTaODkuEzyZIp1zV_XRUJHG-d1Rd8TxsK_SZ_K7lFVf1PXeHu4SguIwrX2cLwIVrgjnxf87-A4Hx5ezNddT360L0SCMGVu6by6aQ4HE2tU6-QiRqZI0yn91WJYhwKhEvbU_TvTe2m7U30&amp;t=3e3fe94" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
+//]]>
+</script>
+
+<script src="/ScriptResource.axd?d=0iJJC3IjRmJLoCqfCur5egBGqdMwIlPXuUFExcgI3hMnUAPJ3WiqOyH2xJKIQXivC2mt3XzByiGWD8phxTHxWFPxetJ3x9uf-Ktp97XXgV32_mMIw2l4BBgk4jwknWxAMzp_EM-NB039lGnray8_ZYj3ekiFjgFWTKqQgmpEnr9VNOMhvNfcF7rXTcP-KA6F0&amp;t=3e3fe94" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+function WebForm_OnSubmit() {
+if (typeof(ValidatorOnSubmit) == "function" && ValidatorOnSubmit() == false) return false;
+return true;
+}
+//]]>
+</script>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="CA0B0334" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdANQBLHMNgR6a0F/ED/caSOa4lC3ft1axpjZc/3XMjaVCAfQAKXv17ppbGJilDnhn5eY6Fc7W5Sp06U3oOE8+mE00cVchvd2/p+5bjiwYUQtMM11rm/+tafl141NopNHg1vRNGDvS6fDj67jftS2Guwq9lRlWD+9Yq7UP9IGjLTgyiKVTpQEEVFHkgRMdlPNJn+4terafbDZZCmnd26HyX7ha5UnM0PiM5izjUpL1zMyWXBxgS6Q3KgzEHjMPbd6+ZAfjt5o/rkfJkq7YX3pbH78PVjBgp/68lWeW4v1JCR3O71C4/prLfRN4QkMpHehkajYnYa8nXoYzoYkVvnbwKJUsr/vpJmuQx7zDMFKdFpR+xGmf1klnkt/nf/oXtlKjnv5fcVA8U0azQC2d2o3J7gwZQBvu3vggmUY//VgpQLT286WDbh2F1om6061ws66f0RezJcfPDlnRe1Eq6iO2DbNPI4Is+LqDhVDo3d9DQsPr3NI+XhbIr2gkTJT6LxN0T9KkfPmDJ2bNIhaXYb0BI2SCULKp9H6kJuzJmpHfJdFyAuhDj3qVxlsRlQrFtWR9SNbHDzyOipdjs0SoSncpGP2QVMC0S9vC1VZpjsP51zBgu6ViE43ThOUYk26jmiPzDDOkM9SCsADKBKzgdCX5wu2Ygh7/7bJSn/rdw0W2BFg+wsdLChYGNunQGLNKyKOfUUV18dygzN/ziuisQLSDQdJaZSzrA2caGRHZaWdem2nkUxzsC1k/cB3c/uTqh1MDGc8nAHKysOPol+3Xz1KoVevw4x/Me66IkPfxRBKdlsc0b4D94ANodUmIZwRgv5ttwMP3H1Pnt4HCl738wu+bkK93TPBmRRrmpyrmhpI/Lw4EpQpEk8+Uvut95ZN1dVekT3PN0Ty3TqPPueg/YiCN/eMC0A975X5dwt98JpewvJ4bVs3WLchax+6gYvf3jyCFFeKjb2wKVfhL6a8bTNl5NTRd0dP8Z5o/qzutohc5VRdt7zOtzWacGWbOhZQMKN7LC2ParC4Z0J6i3eAH18alw5v35tDYRnEv8w2uda8W30UO+gUbpeKVyOizdXOYivKNmcAukiEPObkTDIwzPKV4FA7unnhE90l4Ut21Ny2BOgt/1Awvg95sJyoLt6IPA4+Djk4TsODryDBwnVaFCFcHQYWg1lVrre3w9gPuCqfRXNKEoRcR7cJlGn9z/ZdVO4YEr4jpRD4lyqZ102F9FM/mRdUFqgBEkxkP5wahPNKBTkGkG5mzUJ92q9WB8g8C+qmmyCgx/nAOV+r9FTbsnAz78gR3o8rzCGj6NQhOoWcpoASCSTAdVKJDFovtVl8leq/gwrK6dAh+0hYKg7gl2BDcHXWlNe+FTBGk2+pjkg7pW4XBJK0GEhe5xsjUQ6SGjNHjiIVTvkVkfp7RaCyIPe+Vy8G3phRObmYyRo9cmDO6Qps/jBwphqKtu1eNPHsae3/KngeQTxezdmGIlVIR4X7ml+dOUD0kAUKSVVewDd2PIn2euuoy5HzVu2GSsuUJygGuXJ/MUDS5J08nIocTsm2p9j7hYpFa2hjXaioC9ynUXX4TLBj5m5/eY3+S9EFk5Mr/aCJ/HYJRGw1Utl5Rky3U+jRSKkeNRBlh666uUNaSsywEPV5X8ogX6G+d4gVEsjbz6NzUZiMNzb58/kh5VMuOz9ONinEx76PL0FD7pSvy8NxLGTJ9QsmQpVDgYInrOYUTPt7h3vOTelau3dXU+tTSeXVm295AnaEFVbMpwmXkarRA/r9IWOaF67zdurM97nhgbHASJ9idxV8qlxkeXMhA078uQSv4nllAkQYFQarXDSeTPtXKBQVlANm/6vL4K/dMnWKn5epuWTafwIsRNciFSPRKDy0Afx1pnQ1xokXLifJ/aLmkmHDKCF4znVDirO5RmlwysROzWUVmLcXljzQyIsedLrACcWqh8EL7LloWhOuJ72AFRmigTMhNODqWXgXdIh6A3WTDnND8Y3nR1HzuCDXZLZREifJzAA4lKTvpeYLepXzazpq/+ZQM1mTExxizdJS3+JuQ2hBD2fpbn6lsNoqIaQyiBIxzqwrw5wwRifbQyBmk4xxY1nAFbljOe5x7F+8WeK9ZdqLdGP9YQN1lPvHahAjfVpLqjq/qqMXq/vq62yMEFxaCukmVfdvJjluwsg3Km6HOGKFjD0V+DCsSIV4WMofojMqj57xLXLL2dwM6yAGIamrJAmvFv9+JXzuhrdJnfTe5scJ6r4blDM2gJz/rcDzryOF31oO4zZlWUS1HUuZxuSvMhHu8Tya0UJU6tVWuKFmOVuOo9oBeUcK7Ebjv5mxFvn7ZX4P+iThX6RDb44KuRB6im5zMT80RUeW54zxvDvUPCaPQuAO1h3ZNWLfV0AHcoRU/pC+f4ghjvqKt1rGnQemhcwBnszS2aUEHk/IMIFFUMhtunIuLxxpYkaw2fs9v3sjhQ1Dwh8iymfhSaxvSYQNvy6MI6RpBdmlGdqSrJsZYhGGLZyF9/v2TwCL2jt7OJUCr7WXpl+TFcGHE9RsxMgF3yyjEvapactZNqSTz3yR0E3lGxfI6Q9aiRqhC9TDbmu2Vm+FRWaD32obADhB8vXK9f/e82Txn2IR9L34VW910tQ5aMqy8pjRXme7s//phpFC1by58AURqUPodttH23x8F+rkR5B8nacExkFG3OzCJ1I8ocS8sCTrfeCHlSXqwHrgE/0Dgj/SjWhWSYjDnEjwU6gGSIJqLz9wwpqjjLrMFa3GTcVXf3O9iISqvHT6fWpPVKjjfNWlmXjtTv15WMKbj3c40RRZ7386yRoclSeaUSRCSe0ORS1pdumVs93n2PIIG7hCKGU/eywI/4csy/j8LaHGoh92OzMfLQ/U1fk4z9lm2v/wwh9qm10X3XbxC5fwCXWG4h0AWvDicCVkrNgkRRpU5rzuUzLtgB1fscn9Y4+tIYGqM5oJHmjfl+ov63AblVlIPpJXKPZSe4+jlmgg68MJQJsrYx2EEsLxcENU+zruORSDsO1kaGj+I9pJ8wuDf6ogRBri/XuF42rCclgkpEmcdCuC2zZqqEiqU6DUxaefYAIZBff8DmEbeXSsVDieK+AYwF3pneM53Czlb+QtDIt780hD/dwj3kKdb2Qnbxu2ogRxmMhuv73R/TUSJpuXcLOQ4Mp3PSS/d9sEB5iDnXG1Swbp97RaMtpHcvnr1HP0IZ/Ik1Go3yrP/rv7usW2ruMyphRcNK9i2YLGW9Othw2jer9Mq9+S9Ied4a3gWGzFC1H8IAf8STNBGPWNckw2WGqPb1WtsMSudyJI1vu6HKhrVoFlEyHW1BKEAWckgQF0nQm5pl6XSkYWBmg5pYA8SB85xjs4Vlpb3m/Pf35fomG7KEIkG7nUWVdiRFIz8syopcCs+BySrWRu1kvySj917O8u41W0T5OOy2+M3JjfabRcCNEU6CrqOU7lPmtlIh/zWlW1j8lxoMTYgKHkk4xa7T1RwZQiq3hZbSgFKjvbrHcoNCl8CekkIGxb5bcYUPLEAORuxozOXElE2BKXCFTPE+YdqZ0YPc5y6hPVgSQChlrGvJMR90tj7OSvZHzF5WzrgCiJs7QFzQ44QqNsbEOrGipt9VC39zqDM8ohYYyHDSZYwnFrRXRUG0yehr9yNcfQKlAN39muXaltAl9gNDxvP61JGqfBzO8hVKMRmK5h10YGnSivlTobw38eWxvjG9QUZnGWpidGvL5uBonTi1jByQyS96qBZPk23El5Kj2Z8VtNS04ar/+rbeOOHAR3HwkTv3DM9irkNg5M6Z0nLZg259XFSbF4jFHyVeb4W2NYZ+MkliDjqfMKBFfTwVvhDG12Vwad5UxWeEoJN3bm2L4ReQd9tCPbW5DL0vblY6SEW4SLUFsoeCSuCRo6+IKWqso0afDilI/emLfgHjYFBgQtUoIe/6GWYKiBU8zBA+WLWycWl+eBAqe8XPnP05KVV/FCsOtupWwGNY5K4Di5Fz+zN+bhYros1PAkloTu+YFnv3+oTwq4cWGt/R0F3CF8Bhh6Fw/1lZRRpXHSK80ENnvbQFGISyoHZEMWiFdvzHq63lxFULZK8GQA1pQ2J3dMxzfJC3lpQacIkONQhTTDL0MC4Am6ztdfcWBlzEuUl7t/3sh10HQzmMCTuBvpM/s2PLj7226MDHUi7w0QQEfQU9zl4GwdZkladjN8t4DZnGZ+bYDSi0ZMNYPdCi6MaPzfc/HC9OWoHWAhNlJS+ZkaJ8sbeec/bSN2AsTXG2vJx3l52/m1YtDKYvlVMlgYhJl+NWe1Vp6dnLlEkrmRXlPoBtQlNGCQd0+mGmSuq84ZblMS2O7UnB9xd4SJq6BMw/91hPsHUacCC+EhkFKoMpUSqj1t6TNZc8decSTFapLlvvH7sLhbIAAPoQ9a2t6CX3lnepAKy1Vo3EtuXaxi1lDXs/j48IDFjOkO7NWQaA2jWQegs0qM3+U9KEOHTR2pJjuezs1Ivcy2HWVO8CjCWwEjluIWypF+1sQWSoFRf7f67khwcaQ+CrADz1BNFsvm6w9aCWT4eWiC8hi8xQMb3BA==" />
+</div>
+<div id="hiddenValClass" style="display:none;">homepage</div>
+<div id="hiddenValID" style="display:none;">homepage</div><div id="hiddenContactContent" data-user="CONTACTID" data-user-type="A, B, C, D, E," style="display:none;"></div>
+ 
+
+
+  
+ 
+<div id="loading"></div>
+<div id="header">
+
+
+
+
+  
+<script src="https://www.royceinvest.com/assets/js/scripts.min.js"></script>
+ 
+<script type="text/javascript">
+    piAId = '312381';
+    piCId = '1133';
+    $(window).on('load', function () {
+       
+        // Check if we have already polled the webservice for masterFP's value within this session/tab
+        var bMFPChecked = false;
+        if (typeof (Storage) !== "undefined") {
+            //console.log("storage works on this browser in header...");
+
+            if (sessionStorage.CheckedMasterFPValue) {
+                //console.log("CheckedMasterFPValue exists in header..");
+                if (sessionStorage.CheckedMasterFPValue == 1) {
+                    bMFPChecked = true;
+                    //console.log('checked for MasterFP in header, not polling webservice for this session');
+                }
+                //else
+                //{
+                //    console.log("CheckedMasterFPValue in header set to false");
+                //}
+            }
+            //else
+            //{
+            //    console.log("CheckedMasterFPValue in header does not exist..");
+            //}
+
+        }
+
+
+        //alert('in the function for header after page load');
+        var iValOut = '0';
+        var ls;
+        try {
+            
+            ls = localStorage.getItem("masterFP");
+            ls = ls.toLowerCase();
+            //alert('ls is now: ' + ls);
+            if (ls != '1' || ls != 'true') {
+                ls = '0';
+            }
+        }
+        catch (e) {
+            //alert('ls is now (e): ' + ls);
+            ls = '0';
+        }
+        
+        if (bMFPChecked == false || ls === '0') {
+            if (typeof (Storage) !== "undefined") {
+                sessionStorage.CheckedMasterFPValue = 1;
+                //console.log('checkedMasterFPValue set to 1 in header');
+            }
+
+
+            //console.log('in header: masterFP going into header is:' + ls);
+            if (ls != '1') {
+                iValOut = '0';
+                //alert('fp in header is 0 ' + getQueryVariable('FP'));
+                //alert(window.location.href);
+                try {
+                    console.log('checking for FP in URL');
+                    ls = decodeURIComponent((new RegExp('[?|&]FP=' + '([^&;]+?)(&|#|;|$)').exec(location.search) || [null, ''])[1].replace(/\+/g, '%20')) || null;
+                    ls = ls.toLowerCase();
+                    //ls = getURLParameter('FP');
+                    console.log('in header: FP in URL is :' + ls);
+                    if (ls == 'true' || ls == '1') {
+                        ls = '1';
+                    }
+                    else {
+                        console.log('Have not checked for MasterFP in header, polling webservice for masterFP value...');
+                        var bTurn = GetMasterFPValue(mycallback);
+                        bTurn = bTurn.toLowerCase();
+                        //alert('value comes back as :' + bTurn);
+                        if (bTurn != 'true') {
+                            localStorage.setItem("masterFP", '0');
+                            ls = '0';
+                        }
+                        else {
+                            localStorage.setItem("masterFP", '1');
+                            ls = '1';
+
+                        }
+                    }
+                    localStorage.setItem("masterFP", ls);
+                }
+                catch (e) {
+                    console.log('in header: could not get a value from FP in URL, retrieving it from the webservice');
+                    console.log('Have not checked for MasterFP in header, polling webservice for masterFP value...');
+                    var bTurn = GetMasterFPValue(mycallback);
+                    bTurn = bTurn.toLowerCase();
+                    //alert('value comes back as :' + bTurn);
+                    if (bTurn != 'true') {
+                        localStorage.setItem("masterFP", '0');
+                        ls = '0';
+                    }
+                    else {
+                        localStorage.setItem("masterFP", '1');
+                        ls = '1';
+
+                    }
+                    console.log('Value returned from webservice for masterFP resolved to:' + ls);
+                }
+                //if (getURLParameter('FP')) {
+                //    // alert('setting masterFP to val coming in with Header with: ' + getURLParameter('FP'))
+                //    //localStorage.setItem("masterFP", getURLParameter('FP'));
+
+                //}
+
+                console.log('in header: masterFP going into header is now set to: ' + ls);
+
+            }
+            else {
+                ls = '1';
+                //alert('master switch2');
+
+                try {
+                    localStorage.setItem("masterFP", '1');
+                    console.log('in header: masterFP going into header is now set to 1');
+                }
+                catch (e) {
+                    console.log('in header: error setting masterFP to 1');
+                }
+
+            }
+            //alert('isValOut=' + iValOut);
+            //if (location.pathname.indexOf('funds/royce-') > -1) {
+            //    UpdateValueSrvSide('isValOut', ls);
+            //}
+            //else {
+            //    //alert('not in page for ajax call');
+            //}
+
+            //SetIsFP('IsFP',iValOut);
+
+
+            //localStorage.setItem("masterFP", getURLParameter('FP'));
+            //alert('url coming in for FP is:' + getURLParameter('FP'));
+            //alert('coming from Header');
+        }
+    });
+    function getParameterByName(name, url) {
+        if (!url) url = window.location.href;
+        name = name.replace(/[\[\]]/g, "\\$&");
+        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+            results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, " "));
+    }
+    function getQueryVariable(variable) {
+        var query = window.location.search.substring(1);
+        var vars = query.split("&");
+        for (var i = 0; i < vars.length; i++) {
+            var pair = vars[i].split("=");
+            if (pair[0] == variable) { return pair[1]; }
+        }
+        return (false);
+    }
+    (function () {
+        function async_load() {
+            var s = document.createElement('script'); s.type = 'text/javascript';
+            s.src = ('https:' == document.location.protocol ? 'https://pi' : 'http://cdn') + '.pardot.com/pd.js';
+            var c = document.getElementsByTagName('script')[0]; c.parentNode.insertBefore(s, c);
+        }
+        function getURLParameter(name) {
+            console.log('coming in from the getURLParameter is:' + name);
+            try {
+                return decodeURIComponent((new RegExp('[?|&]' + name + '=' + '([^&;]+?)(&|#|;|$)').exec(location.search) || [null, ''])[1].replace(/\+/g, '%20')) || null;
+            }
+            catch (e) {
+                console.log('err:' + e.message);
+            }
+
+        }
+        var url = window.location.pathname;
+        var getQuery = url.split('?')[1];
+        var param = /[&?]path=([^&]+)/.exec(location.search);
+
+        param = param ? param[1].replace(/"/g, '&quot;') : '';
+
+
+
+
+        if (window.attachEvent) { window.attachEvent('onload', async_load); }
+        else {
+            window.addEventListener('load', async_load, false);
+        }
+    })();
+
+    function mycallback(result) {
+        if (result.toLowerCase() != 'true') {
+            localStorage.setItem("masterFP", '0');
+            ls = '0';
+        }
+        else {
+            localStorage.setItem("masterFP", '1');
+            ls = '1';
+        }
+        localStorage.setItem("masterFP", ls);
+    }
+
+    function GetMasterFPValue(mycallback) {
+        console.log('in mastervalue function');
+        var sRet = '';
+        $.ajax({
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: '{}',
+            dataType: "json",
+            async: true,
+            url: window.location.href.substring(0, window.location.href.indexOf('/', window.location.href.indexOf('//') + 2)) + "/webservices/RoyceWebServices.asmx/GetMasterFPValue",
+            success: function (msg) {
+                //alert('about to update:[' + msg.d + ']');
+                mycallback(msg.d);
+            },
+            error: function (msg) {
+                console.log('Error: [' + msg.d + '], response text is:[' + msg.responseText + '], response status is:[' + msg.responseStatus + ']');
+            }
+        });
+        //alert('end');
+        return sRet;
+    }
+
+
+    function UpdateValueSrvSide(sSentNameIn, sSentValIn) {
+
+        //alert('being update value server side with this value for fundid: ' + $("#ctl02_Hidden1").val());
+        //called when user clicks a check box
+        //alert('href ' + window.location.href.substring(0, window.location.href.indexOf('/',window.location.href.indexOf('//')+2)));
+        $.ajax({
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: '{ "pName":"' + sSentNameIn + '","pVal":"' + sSentValIn + '","fundId":' + $("input[id*=Hidden1]").val() + ' }',
+            dataType: "json",
+            url: window.location.href.substring(0, window.location.href.indexOf('/', window.location.href.indexOf('//') + 2)) + "/webservices/RoyceWebServices.asmx/UpdateValueSrvSide",
+            success: function (msg) {
+                // alert('about to update');
+                $("#ctl02_Literature").html(msg.d);
+            },
+            error: function (msg) {
+                console.log('Error: [' + msg.d + '], response text is:[' + msg.responseText + '], response status is:[' + msg.responseStatus + ']');
+            }
+        });
+
+    }
+    function OpenBanner(delay) {
+        setTimeout(function () {
+            royce.globalFunctions.FormModal.LoadModalCampaign('CampaignModal', 'message', 0, 0);
+
+        }, delay);
+
+    }
+    function OpenRIAFP(delay) {
+        setTimeout(function () {
+            royce.globalFunctions.FormModal.LoadModalRIAFP('RiaModal', 'message', 0, 0);
+
+        }, delay);
+
+    }
+
+</script>
+<link rel="stylesheet" type="text/css" href="https://www.royceinvest.com/assets/css/main.css">
+<header id="HeaderHeader" class="headerMenu">
+    <div class="container flex">
+        <a data-ga-label="Redirect-home" href="/" class="headerMenu__logo" >
+            <img src="/assets/img/logo.svg" alt="Royce Investment Partners">
+        </a>
+        
+        
+        
+
+
+        <div class="hamburger">
+            <span></span>
+        </div>
+        <input type="hidden" name="ctl01$KnownUser" id="ctl01_KnownUser" />
+        <input type="hidden" name="ctl01$HiddenFieldUserEmail" id="ctl01_HiddenFieldUserEmail" />
+        <input type="hidden" name="ctl01$HiddenFieldLoggedIn" id="ctl01_HiddenFieldLoggedIn" value="False" />
+        <input type="hidden" name="ctl01$HiddenFieldPageVisits" id="ctl01_HiddenFieldPageVisits" value="1" />
+        <input type="hidden" name="ctl01$HiddenFieldSessionVisits" id="ctl01_HiddenFieldSessionVisits" />
+        <input type="hidden" name="ctl01$HiddenFieldQuery" id="ctl01_HiddenFieldQuery" />
+        <input type="hidden" name="ctl01$HiddenFieldFromEmail" id="ctl01_HiddenFieldFromEmail" />
+
+        <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+        <link rel="manifest" href="/assets/favicon/site.webmanifest">
+    </div>
+    <nav class="headerMenu__nav">
+        <ul class="headerMenu__nav-list headerMenu__nav-container">
+            <li class="headerMenu__nav-pinned-home">
+                <ul>
+                    <li class="headerMenu__nav-utility">
+                        <a class="headerMenu__utility-link headerMenu__utility-link-home" href="/" data-ga-label="Redirect-home"><span>Contact Us</span></a>
+                    </li>
+                </ul>
+            </li>
+            <li class="first-item">
+                <a class="headerMenu__nav-link" >Strategies</a>
+                <div class="headerMenu__nav-dropdown headerMenu__nav-sub">
+                    <div>
+                            <ul>
+<li><a data-ga-label="rolling-returns" href="/Strategies/" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'Strategies-Overview']);">Strategy Overview </a></li>
+<li><a data-ga-label="rolling-returns" href="/Strategies/vehicles/" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'Vehicle-Overview']);">Vehicle Overview </a></li>
+</ul>
+                        <a class="headerMenu__nav-box" data-ga-label="rolling-returns" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'ENGAGE-WITH-US']);" href="/strategies/engage/">
+                            <span>ENGAGE WITH US</span>
+                            <p>Connect with our Institutional Client Service Team.</p>
+                        </a>
+                    </div>
+                </div>
+            </li>
+            <li>
+                <a class="headerMenu__nav-link" >Funds</a>
+                
+<div class="headerMenu__nav-dropdown flex headerMenu__nav-sub">
+						<div>
+							<ul>
+								<li><a href="/funds/default.aspx" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'funds_prices-performance']);">Prices & Performance</a></li>
+								<li class="headerMenu__nav-sublink"><a href="#">Open-End Funds</a></li>
+								<li class="headerMenu__nav-sublink"><a href="#">Closed-End Funds</a></li>
+								<li class="headerMenu__nav-sublink"><a href="#">Annuity Portfolios</a></li>
+								<li class="headerMenu__nav-sublink"><a href="#">SMAs, CITs, & ETFs</a></li>
+								<li class="headerMenu__nav-sublink"><a href="#">Resources</a></li>
+							</ul>
+							<a onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'howto-invest']);" href="/funds/invest/" class="headerMenu__nav-box">
+								<span>INVEST WITH US</span>
+								<p>Learn how to invest directly or with your Financial Advisor.</p>
+							</a>
+						</div>
+						<ul class="headerMenu__nav-submenu">
+							<li>
+								 <ul id="ctl01_funds_OpenEndControl"><li><a data-ga-label="Royce International Premier Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce International Premier Fund&#39;]);" href="/funds/royce-international-premier-fund/ripnx.aspx">International Premier</a></li><li><a data-ga-label="Royce Micro-Cap Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Micro-Cap Fund&#39;]);" href="/funds/royce-micro-cap-fund/ryotx.aspx">Micro-Cap</a></li><li><a data-ga-label="Royce Premier Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Premier Fund&#39;]);" href="/funds/royce-premier-fund/ryprx.aspx">Premier</a></li><li><a data-ga-label="Royce Small-Cap Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Small-Cap Fund&#39;]);" href="/funds/royce-small-cap-fund/pennx.aspx">Small-Cap</a></li><li><a data-ga-label="Royce Small-Cap Growth Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Small-Cap Growth Fund&#39;]);" href="/funds/royce-small-cap-growth-fund/rvphx.aspx">Small-Cap Growth</a></li><li><a data-ga-label="Royce Small-Cap Opportunity Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Small-Cap Opportunity Fund&#39;]);" href="/funds/royce-small-cap-opportunity-fund/rypnx.aspx">Small-Cap Opportunity</a></li><li><a data-ga-label="Royce Small-Cap Special Equity Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Small-Cap Special Equity Fund&#39;]);" href="/funds/royce-small-cap-special-equity-fund/rysex.aspx">Small-Cap Special Equity</a></li><li><a data-ga-label="Royce Small-Cap Total Return Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Small-Cap Total Return Fund&#39;]);" href="/funds/royce-small-cap-total-return-fund/rytrx.aspx">Small-Cap Total Return</a></li><li><a data-ga-label="Royce Small-Cap Value Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Small-Cap Value Fund&#39;]);" href="/funds/royce-small-cap-value-fund/rvvhx.aspx">Small-Cap Value</a></li><li><a data-ga-label="Royce SMid-Cap Total Return Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce SMid-Cap Total Return Fund&#39;]);" href="/funds/royce-smid-cap-total-return-fund/rdvix.aspx">SMid-Cap Total Return</a></li></ul>
+							</li>
+							<li>
+								 <ul id="ctl01_funds_CloseEndControl"><li><a data-ga-label="Royce Global Trust" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Global Trust&#39;]);" href="/funds/royce-global-trust/xrgtx.aspx">Global Trust</a></li><li><a data-ga-label="Royce Micro-Cap Trust" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Micro-Cap Trust&#39;]);" href="/funds/royce-micro-cap-trust/xotcx.aspx">Micro-Cap Trust</a></li><li><a data-ga-label="Royce Small-Cap Trust" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Small-Cap Trust&#39;]);" href="/funds/royce-small-cap-trust/xrvtx.aspx">Small-Cap Trust</a></li></ul>
+								<a  data-ga-label="closed-end-funds" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'funds_closed-end-funds']);" href="/funds/closed-end-funds.aspx" class="headerMenu__nav-box">
+									<span>CLOSED-END RESOURCES</span>
+									<p>Portfolios, Purchasing, Drip Plan, Section 16 Fillings, Section 19a Notices, Proxy Statements</p>
+								</a>
+							</li>
+							<li>
+								<ul id="ctl01_funds_AnnuityControl"><li><a data-ga-label="Royce Capital Fund - Micro-Cap Portfolio" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Capital Fund - Micro-Cap Portfolio&#39;]);" href="/funds/royce-capital-fund-micro-cap-portfolio/rcmcx.aspx">Capital Micro-Cap</a></li><li><a data-ga-label="Royce Capital Fund - Small-Cap Portfolio" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Capital Fund - Small-Cap Portfolio&#39;]);" href="/funds/royce-capital-fund-small-cap-portfolio/rcpfx.aspx">Capital Small-Cap</a></li></ul>
+							</li>
+							<li class="submenu-external">
+								<h4>SEPARATELY MANAGED ACCOUNTS</h4>
+								<a data-ga-label="separately-managed-accounts-scpq" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'separately-managed-accounts']);" href="https://www.franklintempleton.com/investments/options/separately-managed-accounts/products/COLMPREMIERSMA/NA/royce-premier-portfolios" class="external-bullet" target="_blank">Small-Cap Premier Quality SMA<sup>*</sup></a>
+								<a data-ga-label="separately-managed-account-scqv" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'separately-managed-accounts']);" href="https://www.franklintempleton.com/investments/options/separately-managed-accounts/products/COLMSCTOTAL/NA/royce-small-cap-total-return-portfolios" class="external-bullet" target="_blank">Small-Cap Quality Value SMA<sup>*</sup></a>
+							    <h4>COLLECTIVE INVESTMENT TRUSTS</h4>
+								<a data-ga-label="collective-investment-trusts" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'collective-investment-trusts']);" href="https://doc.morningstar.com/LatestDoc.aspx?clientid=greatgray&key=1cd9aa63b2372cae&documenttype=124&sourceid=260&secid=F00001Q79N" class="external-bullet" target="_blank">Royce Small-Cap CIT</a>
+								<a data-ga-label="collective-investment-trusts" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'collective-investment-trusts']);" href="https://doc.morningstar.com/LatestDoc.aspx?clientid=greatgray&key=1cd9aa63b2372cae&documenttype=124&sourceid=260&secid=F00001D4L7" class="external-bullet" target="_blank">Royce Small-Cap Opportunity CIT</a>
+								<a data-ga-label="collective-investment-trusts" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'collective-investment-trusts']);" href="https://doc.morningstar.com/LatestDoc.aspx?clientid=greatgray&key=1cd9aa63b2372cae&documenttype=124&sourceid=260&secid=F00001DIPR" class="external-bullet" target="_blank">Royce Small-Cap Total Return CIT</a>
+								<h4>EXCHANGE TRADED FUNDS</h4>
+								<a data-ga-label="exchange-traded-funds" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'exchange-traded-funds']);" href="https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/91662/SINGLCLASS/legg-mason-small-cap-quality-value-etf/SQLV" class="external-bullet" target="_blank">Royce Quant Small-Cap Quality Value ETF<sup>*</sup></a>
+								<br />
+								<span class="external-bullet-footnote"><sup>*</sup>Royce Sub-advised Portfolio</span>
+							</li>
+							<li>
+								<ul id="ctl01_funds_FundToolControl">      
+                                    <li><a data-ga-label="fund-literature" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'funds_fund-literature']);" href="/funds/literature.aspx">Literature</a></li>
+                                    <li><a data-ga-label="distributions" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'funds_distributions']);" href="/funds/distributions.aspx">Distributions</a></li>
+                                    <li><a data-ga-label="tax-info" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'funds_tax-info']);" href="/funds/tax/">Tax Information</a></li>
+                                    <li><a data-ga-label="application-form" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'funds_applition-form']);" href="/funds/invest/#special-forms">Applications/ Forms</a></li>
+                                    <li><a data-ga-label="Shareholder-Reports" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'Shareholder-Reports']);" href="/funds/shareholder-reports.aspx">Shareholder Reports</a></li>
+                                    <li><a data-ga-label="Relative-Spectrum" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'Relative-Spectrum']);" href="/funds/spectrum/default.aspx" >Relative Risk Spectrum Tool</a></li>
+                                    <li><a data-ga-label="Growth-Investment" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'Growth-Investment']);" href="/funds/growth-tool/default.aspx" >Growth of Investment Tool</a></li>            
+                                    <li><a data-ga-label="Compare-Funds" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'Compare-Funds']);" href="/funds/compare/default.aspx" >Compare Funds Tool</a></li>            
+                                </ul>
+							</li>
+						</ul>
+					</div>
+              
+            </li>
+            <li>
+                <a class="headerMenu__nav-link" >Insights & News</a>
+                <div class="headerMenu__nav-dropdown flex headerMenu__nav-2cols">
+                    <div>
+                        <h4><a href="/insights/" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'insights']);" >
+								INSIGHTS
+								<span>View All</span>
+							</a>
+                        </h4>
+                            <ul>
+<li><a class="link-tag" data-ga-label="market-perspective" href="/insights/?filter=market-perspective" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'insights_market-perspective']);"> <span class="tag">Market Perspective</span> </a></li>
+<li><a class="link-tag" data-ga-label="investment-focus" href="/insights/?filter=investment-focus" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'insights_investment-focus']);"> <span class="tag">Investment Focus</span> </a></li>
+<li><a class="link-tag" data-ga-label="small-cap-research" href="/insights/?filter=small-cap-research" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'insights_small-cap-research']);"> <span class="tag">Small-Cap Research</span> </a></li>
+</ul>
+                        <a href="/account/subscriptions" class="headerMenu__nav-box">
+                            <span>SUBSCRIBE</span>
+                            <p>Our latest insights, news, and media appearances.</p>
+                        </a>
+                    </div>
+                    <div>
+                        <h4>
+						<a href="/News/" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'news']);">News
+									<span>View All</span></a>
+							</h4>
+                            <ul class="headerMenu__nav-news"><li><a href="/news/2026/4Q26/francis-gannon-is-quoted-in-barrons.aspx" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'insights-news', 'news-1']);"><span class="TextRun SCXW61881959 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"> <span class="NormalTextRun SCXW61881959 BCX8" data-ccp-charstyle="normaltextrun">Francis Gannon</span>&#160;i<span class="NormalTextRun SCXW61881959 BCX8" data-ccp-charstyle="normaltextrun">s Quoted in </span></span><em><span class="TextRun SCXW61881959 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXW61881959 BCX8" data-ccp-charstyle="normaltextrun">Barron</span><span class="NormalTextRun SCXW61881959 BCX8" data-ccp-charstyle="normaltextrun">&#8217;</span><span class="NormalTextRun SCXW61881959 BCX8" data-ccp-charstyle="normaltextrun">s</span></span><span class="EOP SCXW61881959 BCX8" data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335559685&quot;:-630,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:240}">&#160;</span></em></a></li><li><a href="/news/2026/4Q26/francis-gannon-talks-to-kiplinger.aspx" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'insights-news', 'news-2']);"><span class="TextRun SCXW223716260 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXW223716260 BCX8" data-ccp-charstyle="normaltextrun">Francis Gannon</span> <span class="NormalTextRun SCXW223716260 BCX8" data-ccp-charstyle="normaltextrun">Talks to </span></span><em><span class="TextRun SCXW223716260 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXW223716260 BCX8" data-ccp-charstyle="normaltextrun">Kiplinger</span></span><span class="EOP SCXW223716260 BCX8" data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335559685&quot;:-630,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:240}">&#160;</span></em></a></li><li><a href="/news/2026/3Q26/august-diagnostics-royce-closed-end-funds.aspx" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'insights-news', 'news-3']);">August Diagnostics for Royce Closed-End Funds</a></li></ul>
+                    </div>
+                </div>
+            </li>
+            <li>
+                <a class="headerMenu__nav-link" >About Us</a>
+                <div class="headerMenu__nav-dropdown flex headerMenu__nav-2cols">
+                    <div>
+                        <h4>
+                        <a href="/people/" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'people']);">Our people
+                        <span>View All</span>
+                        </a>
+                        </h4>
+                            <ul>
+<li><a data-ga-label="founder" href="/people/#founder" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'people_founder']);">Founder</a></li>
+<li><a data-ga-label="senior-management" href="/people/#senior-management" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'people_senior-management']);">Leadership</a></li>
+<li><a data-ga-label="portfolio-managers" href="/people/#portfolio-managers" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'people_portfolio-managers']);">Portfolio Management</a></li>
+<!--<li><a data-ga-label="senior-advisory" href="/people/#senior-advisors" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'people_advisors']);">Advisors</a></li> -->
+<li><a data-ga-label="research" href="/people/#research" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'people_research']);">Research</a></li>
+<li><a data-ga-label="traders" href="/people/#traders" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'people_trader']);">Trading</a></li>
+<li><a data-ga-label="client-service" href="/people/#client-service" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'people_client-service']);">Client Service</a></li>
+</ul>
+                    </div>
+                    <div>
+                        <h4>
+                        <a href="/about/" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'about']);">ROYCE INVESTMENT PARTNERS
+                        <span></span>
+                        </a>
+                        </h4>
+                            <ul>
+<li><a data-ga-label="culture" href="/about/" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'about_culture']);">Our Firm</a></li>
+<li><a data-ga-label="investment-approach" href="/about/offerings/" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'about_investment-approach']);">Our Offerings</a></li>
+<li><a data-ga-label="history" href="/about/history/" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'about_history']);">Our History</a></li>
+<!--<li><a data-ga-label="esg" href="/about/culture/royces-commitment-to-esg.aspx" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'about_esg']);">ESG</a></li>--></ul>
+                        <a class="headerMenu__nav-box" data-ga-label="contact-us" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'about_contact-us']);" href="/contact/">
+                            <span>CONTACT US</span>
+                            <p>Connect with us via email, phone or mail.</p>
+                        </a>
+                    </div>
+                    
+                </div>
+            </li>
+            <li class="headerMenu__nav-utility-group">
+                <ul>
+                    <li class="headerMenu__nav-utility">
+                        <a class="headerMenu__utility-link headerMenu__utility-link-contact" href="/contact/" data-ga-action="contact-us" data-ga-label="button" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'utility-nav', 'contact-us']);"><span>Contact Us</span></a>
+                    </li>
+                    <li class="headerMenu__nav-utility">
+                        <a class="headerMenu__utility-link headerMenu__utility-link-account"><span>Shareholder Account Access</span></a>
+                        <ul class="headerMenu__utility-dropdown shareholder-dropdown">
+                            <li><a class="external" data-ga-label="aa_open" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'utility-nav', 'shareholder_aa-access']);" target="_blank" href="https://www.secureaccountview.com/BFWeb/clients/royce/index" >Shareholder Account Access</a></li>
+                            <li><a class="external" data-ga-label="aa_open" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'utility-nav', 'Closed_end-login']);" target="_blank" href="https://www-us.computershare.com/Investor/?cc=US" >Closed-End Fund Account Access</a></li>
+                        </ul>
+                    </li>
+                    <li class="headerMenu__nav-utility">
+                        <a class="headerMenu__utility-link headerMenu__utility-link-personalize"><span>Personalize</span></a>    
+                        <div id="ctl01_PlaceHolderLoggedOut" class="headerMenu__utility-dropdown profile-dropdown"> 
+                            <div class="close"><span></span></div>
+                            <label for="email">Let’s get started</label>
+                                
+                                    <div class="flex">
+                                        <input name="ctl01$TextBoxUserName" type="email" id="ctl01_TextBoxUserName" placeholeder="Email" />
+                                            <button onclick="if (typeof(Page_ClientValidate) == 'function') Page_ClientValidate('Login'); __doPostBack('ctl01$LinkButtonLogin','')" id="ctl01_LinkButtonLogin" data-ga-label="login" ValidationGroup="Login" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;utility-nav&#39;, &#39;login_login&#39;]);">GO</button>
+                                    </div>
+                                <span id="ctl01_RequiredLoginEmail" style="color:Red;display:none;">Please enter an email</span>
+                                            <span id="ctl01_RegularExpressionValidator6" style="color:Red;display:none;">Email must be in <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="781619151d381c1715191116561b1715">[email&#160;protected]</a> format</span>
+                                    <label for="check">
+                                        <input name="ctl01$subbscribeCheckBox" type="checkbox" id="ctl01_subbscribeCheckBox" class="checkbox" checked="checked" /> Subscribe to Our Newsletter
+                                        <span class="checkmark"></span>
+
+                                    </label>
+                                
+                            <ul>
+                                <li>Customize your fund preferences</li>
+                                <li>Manage your subscriptions</li>
+                                <li>Access financial professional content</li>
+                            </ul>
+                        </div>
+                        
+                    
+                    </li>
+                 
+                </ul>
+            <li>
+            <li class="headerMenu__nav-utility headerMenu__search-group">
+                <label class="headerMenu__search-toggle" for="headerMenu__search-state"><span>Search<span></label>
+                <input type="checkbox" id="headerMenu__search-state">
+                <div class="headerMenu__search-container">
+                    <p class="headerMenu__search-container-title">SEARCH</p>
+                    <div class="headerMenu__search"> 
+                        <input name="ctl01$roycesearchfield" type="text" id="ctl01_roycesearchfield" placeholder="Search by keyword, fund, or person" />
+                            <span id="ctl01_roycesearchsubmit" class="headerMenu__search-button" onclick="roycesearchsubmit_Click">
+                        </span>
+                    </div>
+                </div>
+            </li>
+        </ul>
+       
+    </nav>
+    
+    <div class="headerMenu-mob">
+        <div class="headerMenu-mob__container">
+            <div class="headerMenu-mob__main">
+                <nav>
+                    <ul class="headerMenu-mob__nav mob-list">
+                        <li><a>Strategies</a></li>
+                        <li><a>Funds</a></li>
+                        <li><a>Insights & News</a></li>
+                        <li><a>About us</a></li>
+                    </ul>
+                </nav>
+                <ul class="headerMenu-mob__utility mob-list">
+                    <li><a data-ga-label="contact-us" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'about_contact-us']);" href="/contact/" >Contact us</a></li>
+                    <li><a class="external" data-ga-label="aa_open" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'utility-nav', 'shareholder_aa-access']);" target="_blank" href="https://www3.financialtrans.com/tf/FANWeb?tx=Disclaim&cz=51714240204" >Shareholder Account Access</a></li>
+                    <li><a class="external" data-ga-label="aa_open" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'utility-nav', 'Closed_end-login']);" target="_blank" href="https://www-us.computershare.com/Investor/?cc=US" >Closed-End Fund Account Access</a></li>
+                    <li style="display:none"><a href="" class="headerMenu-mob__utility-personalize">Personalize</a></li>
+                </ul>
+                <div class="headerMenu-mob__social flex">
+                    <ul>
+                        <li><a target="_blank" data-ga-label="linkedin"  href="https://www.linkedin.com/company/royceinvest">
+                            <img src="/assets/img/social1.svg" alt=""></a></li>
+                        <li><a  href="https://twitter.com/royceinvestment" target="_blank" data-ga-label="twitter">
+                            <img src="/assets/img/social2.svg" alt=""></a></li>
+                        <li><a target="_blank" data-ga-label="youtube" href="https://www.youtube.com/royceinvestmentpartners">
+                            <img src="/assets/img/social3.svg" alt=""></a></li>
+                    </ul>
+                    <a href="/account/subscriptions" class="button">Subscribe</a>
+                </div>
+            </div>
+
+            <ul class="headerMenu-mob__submenus">
+                <li>
+                    <h3 class="headerMenu-mob__back">Strategies</h3>
+                        <ul class="mob-list">
+<li><a data-ga-label="rolling-returns" href="/Strategies/" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'Strategies-Overview']);">Strategy Overview </a></li>
+<li><a data-ga-label="rolling-returns" href="/Strategies/vehicles/" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'Vehicle-Overview']);">Vehicle Overview </a></li>
+</ul>
+                    <a class="headerMenu__nav-box" data-ga-label="rolling-returns" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'ENGAGE-WITH-US']);" href="/strategies/engage/">
+                        <span>ENGAGE WITH US</span>
+                        <p>Connect with our Institutional Client Service Team.</p>
+                    </a>
+                </li>
+                <li>
+                    <h3 class="headerMenu-mob__back">Funds</h3>
+                    <ul class="mob-list">
+                        <li><a href="/funds/default.aspx" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'funds_prices-performance']);">Prices & Performance</a></li>
+                        <li class="headerMenu-mob__sublink"><a href="">Open-End Funds</a></li>
+                        <li class="headerMenu-mob__sublink"><a href="">Closed-End Funds</a></li>
+                        <li class="headerMenu-mob__sublink"><a href="">Annuity Portfolios</a></li>
+                        <li class="headerMenu-mob__sublink"><a href="">SMAs, CITs, & ETFs
+                                                            </a></li>
+                        <li class="headerMenu-mob__sublink"><a href="">Resources</a></li>
+                    </ul>
+                    <a onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'howto-invest']);" href="/funds/invest/" class="headerMenu__nav-box">
+                        <span>INVEST WITH US</span>
+                        <p>Learn how to invest directly or with your Financial Advisor.</p>
+                    </a>
+                </li>
+                <li>
+                    <h3 class="headerMenu-mob__back">Insights & News</h3>
+                   
+                    <a class="headerMenu-mob__title"  href="/insights/" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'insights']);">INSIGHTS
+							<span href="">View All</span>
+						</a>
+                        <ul class="mob-list">
+<li><a class="link-tag" data-ga-label="market-perspective" href="/insights/topics-market-perspective.aspx" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'insights_market-perspective']);"> <span class="tag">Market Perspective</span> </a></li>
+<li><a class="link-tag" data-ga-label="investment-focus" href="/insights/topics-investment-focus.aspx" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'insights_investment-focus']);"> <span class="tag">Investment Focus</span> </a></li>
+<li><a class="link-tag" data-ga-label="small-cap-research" href="/insights/topics-small-cap-research.aspx" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'insights_small-cap-research']);"> <span class="tag">Small-Cap Research</span> </a></li>
+</ul>
+                    <div>
+                       
+                        <a class="headerMenu-mob__title" href="/News/" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'news']);">News
+								<span href="">View All</span>
+							</a>
+                            <ul class="headerMenu__nav-news"><li><a href="/news/2026/4Q26/francis-gannon-is-quoted-in-barrons.aspx" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'insights-news', 'news-1']);"><span class="TextRun SCXW61881959 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"> <span class="NormalTextRun SCXW61881959 BCX8" data-ccp-charstyle="normaltextrun">Francis Gannon</span>&#160;i<span class="NormalTextRun SCXW61881959 BCX8" data-ccp-charstyle="normaltextrun">s Quoted in </span></span><em><span class="TextRun SCXW61881959 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXW61881959 BCX8" data-ccp-charstyle="normaltextrun">Barron</span><span class="NormalTextRun SCXW61881959 BCX8" data-ccp-charstyle="normaltextrun">&#8217;</span><span class="NormalTextRun SCXW61881959 BCX8" data-ccp-charstyle="normaltextrun">s</span></span><span class="EOP SCXW61881959 BCX8" data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335559685&quot;:-630,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:240}">&#160;</span></em></a></li><li><a href="/news/2026/4Q26/francis-gannon-talks-to-kiplinger.aspx" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'insights-news', 'news-2']);"><span class="TextRun SCXW223716260 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXW223716260 BCX8" data-ccp-charstyle="normaltextrun">Francis Gannon</span> <span class="NormalTextRun SCXW223716260 BCX8" data-ccp-charstyle="normaltextrun">Talks to </span></span><em><span class="TextRun SCXW223716260 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXW223716260 BCX8" data-ccp-charstyle="normaltextrun">Kiplinger</span></span><span class="EOP SCXW223716260 BCX8" data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335559685&quot;:-630,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:240}">&#160;</span></em></a></li><li><a href="/news/2026/3Q26/august-diagnostics-royce-closed-end-funds.aspx" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'insights-news', 'news-3']);">August Diagnostics for Royce Closed-End Funds</a></li></ul>
+                        <a href="/account/subscriptions" class="headerMenu__nav-box">
+                            <span>SUBSCRIBE</span>
+                            <p>Our latest insights, news, and media appearances.</p>
+                        </a>
+                    </div>
+                </li>
+                <li>
+                    <h3 class="headerMenu-mob__back">About us</h3>
+                    <ul class="mob-list">
+<li><a data-ga-label="culture" href="/people/" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'people']);">Our People</a></li>
+<li><a data-ga-label="culture" href="/about/" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'about_culture']);">Our Firm</a></li>
+<li><a data-ga-label="investment-approach" href="/about/offerings/" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'about_investment-approach']);">Our Offerings</a></li>
+<li><a data-ga-label="history" href="/about/history/" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'about_history']);">Our History</a></li>
+<!-- <li><a data-ga-label="esg" href="/about/culture/royces-commitment-to-esg.aspx" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'about_esg']);">ESG</a></li> --></ul>
+                    <a data-ga-label="contact-us" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'about_contact-us']);" href="/contact/" class="headerMenu__nav-box">
+                        <span>CONTACT US</span>
+                        <p>Connect with us via email, phone or mail.</p>
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="headerMenu-mob__subfunds">
+                <li>
+                    <h3 class="headerMenu-mob__back">
+                        <span>Funds</span>
+                        / Open-End Funds
+						</h3>
+                    <ul id="ctl01_OpenEndControl" class="mob-list">
+                    <li><a data-ga-label="Royce International Premier Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce International Premier Fund&#39;]);" href="/funds/royce-international-premier-fund/ripnx.aspx">International Premier</a></li><li><a data-ga-label="Royce Micro-Cap Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Micro-Cap Fund&#39;]);" href="/funds/royce-micro-cap-fund/ryotx.aspx">Micro-Cap</a></li><li><a data-ga-label="Royce Premier Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Premier Fund&#39;]);" href="/funds/royce-premier-fund/ryprx.aspx">Premier</a></li><li><a data-ga-label="Royce Small-Cap Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Small-Cap Fund&#39;]);" href="/funds/royce-small-cap-fund/pennx.aspx">Small-Cap</a></li><li><a data-ga-label="Royce Small-Cap Growth Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Small-Cap Growth Fund&#39;]);" href="/funds/royce-small-cap-growth-fund/rvphx.aspx">Small-Cap Growth</a></li><li><a data-ga-label="Royce Small-Cap Opportunity Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Small-Cap Opportunity Fund&#39;]);" href="/funds/royce-small-cap-opportunity-fund/rypnx.aspx">Small-Cap Opportunity</a></li><li><a data-ga-label="Royce Small-Cap Special Equity Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Small-Cap Special Equity Fund&#39;]);" href="/funds/royce-small-cap-special-equity-fund/rysex.aspx">Small-Cap Special Equity</a></li><li><a data-ga-label="Royce Small-Cap Total Return Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Small-Cap Total Return Fund&#39;]);" href="/funds/royce-small-cap-total-return-fund/rytrx.aspx">Small-Cap Total Return</a></li><li><a data-ga-label="Royce Small-Cap Value Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Small-Cap Value Fund&#39;]);" href="/funds/royce-small-cap-value-fund/rvvhx.aspx">Small-Cap Value</a></li><li><a data-ga-label="Royce SMid-Cap Total Return Fund" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce SMid-Cap Total Return Fund&#39;]);" href="/funds/royce-smid-cap-total-return-fund/rdvix.aspx">SMid-Cap Total Return</a></li></ul>
+                </li>
+                <li>
+                    <h3 class="headerMenu-mob__back">
+                        <span>Funds</span>
+                        / Closed-End Funds
+						</h3>
+                    <ul id="ctl01_CloseEndControl" class="mob-list">
+                    <li><a data-ga-label="Royce Global Trust" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Global Trust&#39;]);" href="/funds/royce-global-trust/xrgtx.aspx">Global Trust</a></li><li><a data-ga-label="Royce Micro-Cap Trust" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Micro-Cap Trust&#39;]);" href="/funds/royce-micro-cap-trust/xotcx.aspx">Micro-Cap Trust</a></li><li><a data-ga-label="Royce Small-Cap Trust" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Small-Cap Trust&#39;]);" href="/funds/royce-small-cap-trust/xrvtx.aspx">Small-Cap Trust</a></li></ul>
+                    <a data-ga-label="closed-end-funds" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'funds_closed-end-funds']);" href="/funds/closed-end-funds.aspx" class="headerMenu__nav-box">
+                        <span>CLOSED-END RESOURCES</span>
+                        <p>Portfolios, Purchasing, Drip Plan, Section 16 Fillings, Section 19a Notices, Proxy Statements</p>
+                    </a>
+                </li>
+                <li>
+                    <h3 class="headerMenu-mob__back">
+                        <span>Funds</span>
+                        / Annuity Portfolios
+						</h3>
+                    <ul id="ctl01_AnnuityControl" class="mob-list">
+                    <li><a data-ga-label="Royce Capital Fund - Micro-Cap Portfolio" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Capital Fund - Micro-Cap Portfolio&#39;]);" href="/funds/royce-capital-fund-micro-cap-portfolio/rcmcx.aspx">Capital Micro-Cap</a></li><li><a data-ga-label="Royce Capital Fund - Small-Cap Portfolio" onMouseDown="_gaq.push([&#39;_trackEvent&#39;, location.pathname, &#39;global-nav&#39;, &#39;funds_Royce Capital Fund - Small-Cap Portfolio&#39;]);" href="/funds/royce-capital-fund-small-cap-portfolio/rcpfx.aspx">Capital Small-Cap</a></li></ul>
+                </li>
+                <li>
+                    <h3 class="headerMenu-mob__back">
+                        <span>Funds</span>
+                        / SMAs, CITs, & ETFs
+						</h3>
+                    <div class="mob-list">
+                        <h4>SEPARATELY MANAGED ACCOUNTS</h4>
+							<a data-ga-label="separately-managed-accounts-scpq" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'separately-managed-accounts']);" href="https://www.franklintempleton.com/investments/options/separately-managed-accounts/products/COLMPREMIERSMA/NA/royce-premier-portfolios" class="external-bullet" target="_blank">Small-Cap Premier Quality SMA<sup>*</sup></a>
+						    <a data-ga-label="separately-managed-account-scqv" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'separately-managed-accounts']);" href="https://www.franklintempleton.com/investments/options/separately-managed-accounts/products/COLMSCTOTAL/NA/royce-small-cap-total-return-portfolios" class="external-bullet" target="_blank">Small-Cap Quality Value SMA<sup>*</sup></a>
+					    <h4>COLLECTIVE INVESTMENT TRUSTS</h4>
+							<a data-ga-label="collective-investment-trusts" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'collective-investment-trusts']);" href="https://doc.morningstar.com/LatestDoc.aspx?clientid=greatgray&key=1cd9aa63b2372cae&documenttype=124&sourceid=260&secid=F00001Q79N" class="external-bullet" target="_blank">Royce Small-Cap CIT</a>
+							<a data-ga-label="collective-investment-trusts" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'collective-investment-trusts']);" href="https://doc.morningstar.com/LatestDoc.aspx?clientid=greatgray&key=1cd9aa63b2372cae&documenttype=124&sourceid=260&secid=F00001D4L7" class="external-bullet" target="_blank">Royce Small-Cap Opportunity CIT</a>
+							<a data-ga-label="collective-investment-trusts" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'collective-investment-trusts']);" href="https://doc.morningstar.com/LatestDoc.aspx?clientid=greatgray&key=1cd9aa63b2372cae&documenttype=124&sourceid=260&secid=F00001DIPR" class="external-bullet" target="_blank">Royce Small-Cap Total Return CIT</a>
+						<h4>EXCHANGE TRADED FUNDS</h4>
+							<a data-ga-label="exchange-traded-funds" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'exchange-traded-funds']);" href="https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/91662/SINGLCLASS/legg-mason-small-cap-quality-value-etf/SQLV" class="external-bullet" target="_blank">Royce Quant Small-Cap Quality Value ETF<sup>*</sup></a>
+							<br />
+						<span class="external-bullet-footnote"><sup>*</sup>Royce Sub-advised Portfolio</span>
+                    </div>
+                </li>
+                <li>
+                    <h3 class="headerMenu-mob__back">
+                        <span>Funds</span>
+                        / Resources
+						</h3>
+                    <ul id="ctl01_FundToolControl" class="mob-list">
+                        <li><a data-ga-label="fund-literature" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'funds_fund-literature']);" href="/funds/literature.aspx">Literature</a></li>
+                        <li><a data-ga-label="distributions" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'funds_distributions']);" href="/funds/distributions.aspx">Distributions</a></li>
+                        <li><a data-ga-label="tax-info" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'funds_tax-info']);" href="/funds/tax/">Tax Information</a></li>
+                        <li><a data-ga-label="application-form" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'funds_applition-form']);" href="/funds/invest/#special-forms">Applications/ Forms</a></li>
+                        <li><a data-ga-label="shareholder-reports" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'global-nav', 'shareholder-reports']);" href="/funds/shareholder-reports.aspx">Shareholder Reports</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<nav id="ctl01_HeaderNav" class="row navigation nocontent" data-ga-category="global-nav" style="display: none">
+</nav>
+
+
+ 
+</div>
+<div id="content">
+<div class="row">
+<div class="nine columns">
+<section class="section do-not-collapse" data-alias="overview">
+<div class="row">
+<div class="overflow-touch">
+<div class="items clear"><div class="item n1 active" data-forFP="No" data-ga-action="insights" data-ga-label="story-1" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'story-1']);"><div class="media"><a href="insights/royce-roundtable.aspx"><img src="insights/images/2q25-royce-roundtable/royce-roundtable_1a.jpg"/></a></div><div class="details"><div class="background"><a data-ga-label="story-1-title" href="insights/royce-roundtable.aspx" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'story-1-title']);"><h3>The Royce Roundtable: <span class="TextRun SCXW123282637 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXW123282637 BCX8" data-ccp-charstyle="normaltextrun" data-ccp-charstyle-defn="{&quot;ObjectId&quot;:&quot;ac0262f4-8a9e-5820-b908-2d943c5f7113|1&quot;,&quot;ClassId&quot;:1073872969,&quot;Properties&quot;:[201342446,&quot;1&quot;,201342447,&quot;5&quot;,201342448,&quot;1&quot;,201342449,&quot;1&quot;,469777841,&quot;Calibri&quot;,469777842,&quot;Arial&quot;,469777843,&quot;Calibri&quot;,469777844,&quot;Calibri&quot;,201341986,&quot;1&quot;,469769226,&quot;Calibri,Arial&quot;,268442635,&quot;22&quot;,469775450,&quot;normaltextrun&quot;,201340122,&quot;1&quot;,134233614,&quot;true&quot;,469778129,&quot;normaltextrun&quot;,335572020,&quot;1&quot;,469778324,&quot;Default Paragraph Font&quot;]}">Short-Term Corrections = Potential Opportunities</span></span></h3></a><p>Portfolio Manager Chip Skinner and Analyst William Collopy join CEO and Co-CIO Chris Clark and Co-CIO Francis Gannon to talk about rates, the success of Royce Small-Cap Growth Fund, and current opportunities.<br/><a data-ga-label="story-1-continue" href="insights/royce-roundtable.aspx" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'story-1-continue']);">Continue reading</a></p></div><div class="topic">Market Perspective</div></div></div><div class="item n2" data-forFP="No" data-ga-action="insights" data-ga-label="story-2" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'story-2']);"><div class="media"><a href="insights/small-cap-recap.aspx"><img src="insights/images/recap/recap-illustration_2.jpg"/></a></div><div class="details"><div class="background" data-href="/insights/small-cap-recap.aspx"><h3>3Q26 Small-Cap Recap</h3><p><small>by 
+                                
+                                Francis Gannon</small></p><div class="additional"><p><span class="TextRun SCXW23446744 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXW23446744 BCX8">Small-Caps Take &#8220;The Pause That Refreshes&#8221; But Stay in the Lead</span></span><span class="EOP SCXW23446744 BCX8" data-ccp-props="{}">&#160;</span></p></div></div><div class="topic">Market Perspective</div></div></div><div class="item n3" data-forFP="No" data-ga-action="insights" data-ga-label="story-3" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'story-3']);"><div class="media"><a href="insights/2026/3Q26/in-the-spotlight-our-small-cap-premier-quality-strategy.aspx"><img src="insights/2026/3Q26/images/in-the-spotlight-our-small-cap-premier-quality-strategy/rpr_2.jpg"/></a></div><div class="details"><div class="background" data-href="/insights/2026/3Q26/in-the-spotlight-our-small-cap-premier-quality-strategy.aspx"><h3><span class="NormalTextRun SCXW14448916 BCX8" data-ccp-charstyle="normaltextrun">In the Spotlight: Our </span><span class="NormalTextRun SCXW14448916 BCX8" data-ccp-charstyle="normaltextrun">Small-Cap Premier Quality Strategy</span></h3><div class="additional"><p>Portfolio Managers Lauren Romeo and Steven McBoyle discuss the distinctive quality characteristics that drive the Small-Cap Premier Quality Strategy that we use in Royce Premier Fund.</p></div></div><div class="topic">Investment Focus</div></div></div><div class="item n4 no-media" data-forFP="No" data-ga-action="insights" data-ga-label="story-4" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'story-4']);"><div class="media"><a href="insights/2026/3Q26/three-selective-opportunities-in-unloved-consumer-areas.aspx"><img src="insights/2026/3Q26/images/three-selective-opportunities-in-unloved-consumer-areas/rtr_2.jpg"/></a></div><div class="details"><div class="background" data-href="/insights/2026/3Q26/three-selective-opportunities-in-unloved-consumer-areas.aspx"><h3>Three Selective Opportunities in Unloved Consumer Areas</h3><div class="additional"><p>Lead Portfolio Manager Miles Lewis, Portfolio Manager Joe Hintz, and Assistant Portfolio Manager Jag Sriram offer the investment thesis on 3 consumer stocks in Royce Small-Cap Total Return Fund.</p></div></div><div class="topic">Investment Focus</div></div></div><div class="item n5 no-media" data-forFP="No" data-ga-action="insights" data-ga-label="story-5" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'story-5']);"><div class="media"><a href="insights/2026/3Q26/four-high-conviction-holdings-in-our-small-cap-opportunistic-value-strategy.aspx"><img src="insights/2026/3Q26/images/four-high-conviction-holdings-in-our-small-cap-opportunistic-value-strategy/scov_2.jpg"/></a></div><div class="details"><div class="background" data-href="/insights/2026/3Q26/four-high-conviction-holdings-in-our-small-cap-opportunistic-value-strategy.aspx"><h3><span class="NormalTextRun SCXW239063982 BCX8" data-ccp-charstyle="normaltextrun">Four </span><span class="NormalTextRun SCXW239063982 BCX8" data-ccp-charstyle="normaltextrun">High-Conviction</span><span class="NormalTextRun SCXW239063982 BCX8" data-ccp-charstyle="normaltextrun"> Holdings in our Small-Cap Opportunistic Value Strategy</span></h3><div class="additional"><p>Lead Portfolio Manager Brendan Hartman, Portfolio Managers Jim Stoeffel and Jim Harvey, and Assistant Portfolio Manager Kavitha Venkatraman provide the investment thesis for 4 key portfolio positions in our Small-Cap Opportunistic Value Strategy.</p></div></div><div class="topic">Investment Focus</div></div></div><div class="item n6 no-media" data-forFP="No" data-ga-action="insights" data-ga-label="story-6" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'story-6']);"><div class="media"><a href="insights/2026/3Q26/pm-chip-skinner-and-analyst-william-collopy-discuss-3-small-cap-growth-favorites.aspx"><img src="insights/2026/3Q26/images/pm-chip-skinner-and-analyst-william-collopy-discuss-3-small-cap-growth-favorites/rvp-favs_2.jpg"/></a></div><div class="details"><div class="background" data-href="/insights/2026/3Q26/pm-chip-skinner-and-analyst-william-collopy-discuss-3-small-cap-growth-favorites.aspx"><h3><span class="NormalTextRun SCXW206840390 BCX8" data-ccp-charstyle="normaltextrun">PM </span><span class="NormalTextRun SCXW206840390 BCX8">Chip Skinner </span><span class="NormalTextRun SCXW206840390 BCX8">and Analyst </span><span class="NormalTextRun SCXW206840390 BCX8">William Collopy</span><span class="NormalTextRun SCXW206840390 BCX8"> Discuss</span><span class="NormalTextRun SCXW206840390 BCX8"> 3</span><span class="NormalTextRun SCXW206840390 BCX8"> Small-Cap Growth </span><span class="NormalTextRun SCXW206840390 BCX8">Favorites</span></h3><p><small>by 
+                                
+                                Chip Skinner and William Collopy</small></p><div class="additional"><p>PM Chip Skinner and Analyst William Collopy detail the investment thesis for three key holdings in Royce Smaller-Companies Growth Fund&#8212;which recently celebrated its 25-year anniversary.</p></div></div><div class="topic">Investment Focus</div></div></div></div>
+</div>
+<div class="overflow-help show-on-mobile">Please swipe to view more</div>
+<div class="special-module-container"><div id="smTopAbout" class="special-module twelve columns n6 funds"><h3>Small-Cap Specialist</h3>
+<ul class="blue bullet-list">
+<li><a data-ga-action="homepage" data-ga-category="click-event" data-ga-label="sc-specialist-firm" href="/about/">Learn about our firm</a></li>
+<li><a data-ga-action="homepage" data-ga-category="click-event" data-ga-label="sc-specialist-strategies" href="/about/offerings/">Explore our offerings</a></li>
+<li><a data-ga-action="homepage" data-ga-category="click-event" data-ga-label="sc-specialist-culture" href="/people/">Meet our people</a></li>
+</ul></div> <div id="smMobileTopChuckOnRoyce" class="twelve columns n6 funds" data-ga-action="homepage" data-ga-category="click-event" data-ga-label="promo-ft-talking-markets-sc-closer-look"><div><h3><a href="https://www.franklintempleton.com/articles/2026/institute/small-caps-deserve-a-closer-look"><img alt="podcast-growth-market-dynamics" height="243" src="https://www.royceinvest.com/assets/images/promo/QMR-Cropped.png" style="display:block;" width="300"/></a></h3></div><div class="last-child" style="padding-top:10px; flex:1;"><h4 style="font-weight:normal; margin-top:0; margin-bottom:8px; font-weight:normal !important;">
+                    Podcast: Small-Caps Deserve a Closer Look
+                </h4><p>
+                    In the latest episode of Talking Markets, Co-CIO Francis Gannon joined Franklin Templeton Institute's Chris Galipeau to discuss the current opportunity in small-cap stocks.
+                </p><p class="clear"><a class="button" href="https://www.franklintempleton.com/articles/2026/institute/small-caps-deserve-a-closer-look">Listen Now</a></p></div></div>   
+
+<div id="MobileFunds_fundsWrapper" class="funds columns">
+    <div>
+        <div>
+            <div class="switch show-on-mobile select-container" style="width: 304px;">
+                <h3>My Funds</h3>
+            </div>
+            <div class="panels">
+                <div class="panel n1">
+                    
+                    <div id="MobileFunds_PanelNoFollowedFundsMobile">
+	
+                        <p>
+                            <strong>Personalize Your Site</strong><br />
+                            Which funds do you want to follow?</p>
+                        <p class="clear">
+                            <a class="button" href="/funds/" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'add-funds']);">
+                                Add Funds</a></p>
+                    
+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+   </div>
+</div>
+</section>
+<section class="section do-not-collapse" data-alias="2x2">
+<div class="row">
+<div class="eight columns">
+<div class="row">
+<div class="twelve columns n2"><h2>News</h2><table data-ga-action="news"><tbody><tr><td class="left nowrap">October 09</td><td class="left"><a data-ga-label="news-1" href="news/2026/4Q26/francis-gannon-is-quoted-in-barrons.aspx" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'news-1']);"><span class="TextRun SCXW61881959 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"> <span class="NormalTextRun SCXW61881959 BCX8" data-ccp-charstyle="normaltextrun">Francis Gannon</span>&#160;i<span class="NormalTextRun SCXW61881959 BCX8" data-ccp-charstyle="normaltextrun">s Quoted in </span></span><em><span class="TextRun SCXW61881959 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXW61881959 BCX8" data-ccp-charstyle="normaltextrun">Barron</span><span class="NormalTextRun SCXW61881959 BCX8" data-ccp-charstyle="normaltextrun">&#8217;</span><span class="NormalTextRun SCXW61881959 BCX8" data-ccp-charstyle="normaltextrun">s</span></span><span class="EOP SCXW61881959 BCX8" data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335559685&quot;:-630,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:240}">&#160;</span></em></a></td></tr><tr><td class="left nowrap">October 06</td><td class="left"><a data-ga-label="news-2" href="news/2026/4Q26/francis-gannon-talks-to-kiplinger.aspx" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'news-2']);"><span class="TextRun SCXW223716260 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXW223716260 BCX8" data-ccp-charstyle="normaltextrun">Francis Gannon</span> <span class="NormalTextRun SCXW223716260 BCX8" data-ccp-charstyle="normaltextrun">Talks to </span></span><em><span class="TextRun SCXW223716260 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXW223716260 BCX8" data-ccp-charstyle="normaltextrun">Kiplinger</span></span><span class="EOP SCXW223716260 BCX8" data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335559685&quot;:-630,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:240}">&#160;</span></em></a></td></tr><tr><td class="left nowrap">September 30</td><td class="left"><a data-ga-label="news-3" href="news/2026/3Q26/august-diagnostics-royce-closed-end-funds.aspx" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'news-3']);">August Diagnostics for Royce Closed-End Funds</a></td></tr><tr><td class="left nowrap">September 22</td><td class="left"><a data-ga-label="news-4" href="news/2026/3Q26/francis-gannon-talked-to-bloomberg-about-interest-rates-valuations-and-small-cap-earnings.aspx" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'news-4']);"><span class="TextRun SCXW215936655 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXW215936655 BCX8" data-ccp-charstyle="normaltextrun">Francis Gannon</span><span class="NormalTextRun SCXW215936655 BCX8" data-ccp-charstyle="normaltextrun"> Talked</span> <span class="NormalTextRun SCXW215936655 BCX8" data-ccp-charstyle="normaltextrun">to </span></span><em><span class="TextRun SCXW215936655 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXW215936655 BCX8" data-ccp-charstyle="normaltextrun">B</span><span class="NormalTextRun SCXW215936655 BCX8" data-ccp-charstyle="normaltextrun">loomberg</span></span></em><span class="TextRun SCXW215936655 BCX8" data-contrast="auto" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXW215936655 BCX8" data-ccp-charstyle="normaltextrun"> About </span><span class="NormalTextRun SCXW215936655 BCX8" data-ccp-charstyle="normaltextrun">Interest Rates</span><span class="NormalTextRun SCXW215936655 BCX8" data-ccp-charstyle="normaltextrun">, Valuations,</span><span class="NormalTextRun SCXW215936655 BCX8" data-ccp-charstyle="normaltextrun"> and </span><span class="NormalTextRun SCXW215936655 BCX8" data-ccp-charstyle="normaltextrun">Small-Cap </span><span class="NormalTextRun SCXW215936655 BCX8" data-ccp-charstyle="normaltextrun">Earnings</span></span></a></td></tr></tbody></table></div>
+<div class="twelve columns n3"><h2>About Royce Investment Partners</h2>
+<blockquote>Small-cap specialists since 1972.</blockquote>
+<div class="row">
+<div class="six columns"><img src="assets/images/about/about-header-1.png"/></div>
+<div class="six columns">
+<ul data-ga-action="about">
+<li><a data-ga-label="about-royce-1" href="/people/default.aspx" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'about-royce-1']);">Our People</a></li>
+<li><a data-ga-label="about-royce-2" href="/about/default.aspx" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'about-royce-2']);">Our Firm</a></li>
+<li><a data-ga-label="about-royce-3" href="/about/offerings/default.aspx" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'about-royce-3']);">Our Offerings</a></li>
+<li><a data-ga-label="about-royce-4" href="/about/history/default.aspx" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'about-royce-4']);">Our History</a></li>
+</ul>
+</div>
+</div></div>
+</div>
+</div>
+<div class="four columns">
+<div class="row">
+<div class="twelve columns n4">
+        
+
+  <h2>Our People</h2>
+          
+    
+        <div id="PeopleBio_divPeople" class="clear" data-ga-action="our-people"><p><a class='name' data-ga-label='our-people-image' onmousedown="_gaq.push(['_trackEvent', location.pathname, 'our-people-image', 'click-tracking']);" href='people/miles-lewis.aspx'><img border='0' src='people/images/miles-lewis_2.jpg'></a></p><div class='clear'><div class='right'><ul class='clear'><li><strong>6</strong>Years at Royce</li><li><strong>23</strong>Years of Experience</li></ul></div><div class='left'><p><a data-ga-label='our-people-name' class='name' onmousedown="_gaq.push(['_trackEvent', location.pathname, 'our-people-name', 'click-tracking']);" href='people/miles-lewis.aspx'>Miles Lewis, CFA®</a><br>Portfolio Manager, Principal</p><p><strong>Miles Manages</strong></p><ul><li><a data-ga-label='our-people-fund-1' onmousedown="_gaq.push(['_trackEvent', location.pathname, 'our-people-fund-1', 'click-tracking']);" href='/funds/royce-smid-cap-total-return-fund/rdvix.aspx'>SMid-Cap Total Return</a></li><li><a data-ga-label='our-people-fund-2' onmousedown="_gaq.push(['_trackEvent', location.pathname, 'our-people-fund-2', 'click-tracking']);" href='/funds/royce-small-cap-total-return-fund/rytrx.aspx'>Small-Cap Total Return</a></li></ul><a data-ga-label='more-funds' onmousedown="_gaq.push(['_trackEvent', location.pathname, 'item-4-more', 'click-tracking']);" href='people/miles-lewis.aspx'>+1 more Fund</a></div></div></div>
+    
+    
+  
+  
+                                                                                                                            </div>
+<div class="twelve columns n5">  
+
+
+<div id="RoyceContact_divContactLoggedOut">
+    <h2>Contact Information</h2>
+    <p>General Information (800) 221-4268</p>
+    <p>
+        <strong>Media Contact</strong><br />
+        <span id="RoyceContact_LogedOutContact">John Davis</span><br />
+        <a href="/cdn-cgi/l/email-protection#68050d0c0109281a07110b0d01061e0d1b1c460b0705">E-mail <span id="RoyceContact_LogedOutContactFName">John</span></a><br />
+        <span id="RoyceContact_LogedOutContactPhone">(212) 508 4594</span>
+    </p>
+</div>
+
+ </div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="three columns">
+<section class="section do-not-collapse" data-alias="">
+<div class="row">
+<div id="smMobileTopAbout" class="special-module twelve columns n6 funds"><h3>Small-Cap Specialist</h3>
+<ul class="blue bullet-list">
+<li><a data-ga-action="homepage" data-ga-category="click-event" data-ga-label="sc-specialist-firm" href="/about/">Learn about our firm</a></li>
+<li><a data-ga-action="homepage" data-ga-category="click-event" data-ga-label="sc-specialist-strategies" href="/about/offerings/">Explore our offerings</a></li>
+<li><a data-ga-action="homepage" data-ga-category="click-event" data-ga-label="sc-specialist-culture" href="/people/">Meet our people</a></li>
+</ul></div> <div id="smTopChuckOnRoyce" class="twelve columns n6 funds" data-ga-action="homepage" data-ga-category="click-event" data-ga-label="promo-ft-talking-markets-sc-closer-look"><div><h3><a href="https://www.franklintempleton.com/articles/2026/institute/small-caps-deserve-a-closer-look"><img alt="illustration-bouncing-basketball" height="243" src="https://www.royceinvest.com/assets/images/promo/QMR-Cropped.png" style="display:block;" width="300"/></a></h3></div><div class="last-child" style="padding-top:10px; flex:1;"><h4 style="font-weight:normal; margin-top:0; margin-bottom:8px; font-weight:normal !important;">
+                    Podcast: Small-Caps Deserve a Closer Look
+                </h4><p>
+                    In the latest episode of Talking Markets, Co-CIO Francis Gannon joined Franklin Templeton Institute's Chris Galipeau to discuss the current opportunity in small-cap stocks. 
+                </p><p class="clear"><a class="button" href="https://www.franklintempleton.com/articles/2026/institute/small-caps-deserve-a-closer-look">Listen Now</a></p></div></div> 
+<div class="twelve columns n6">  
+
+
+
+<div>
+    <div class="toggle">
+        <div>
+            <h3>My Funds</h3>
+        </div>
+        <div class="panels">
+            <div class="panel n1">
+                
+                <div id="Funds_PanelNoFollowedFunds">
+	
+                    <p>
+                        <strong>Personalize Your Site</strong><br />
+                        Which funds do you want to follow?</p>
+                    <p class="clear">
+                        <a class="button" href="/funds/" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'add-funds']);">
+                            Add Funds</a></p>
+                
+</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+ </div>
+  
+<div class="twelve columns n7"><h3>Tax and Distribution Information</h3>
+<ul class="with-links" data-ga-action="tax">
+<li><a href="news/2025/4Q25/open-end-funds-2025-year-end-distributions.aspx">2025 Year-End Distributions</a></li>
+<li><a data-ga-label="tax-2" href="funds/tax/default.aspx">Tax Information</a></li>
+<li><a data-ga-label="tax-3" href="funds/distributions.aspx" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'click-tracking', 'tax-1']);">All Fund Distributions</a></li>
+</ul></div>
+<div class="twelve columns n8">
+
+
+<!--Section For Megamenu-->
+
+
+<!--Section for all other pages-->
+<div id="Materials_divMenu" class="twelve Columns" data-ga-action="quarter">
+    <div id="Materials_CurrentQuarter">
+        <div id="Materials_CurrentQuarterHeader"><h3>Third Quarter 2026</h3></div>
+        <ul id="Materials_listQuarter" class="with-links bullet-list blue"><li><a href='/insights/small-cap-recap'>3Q26 Small-Cap Recap</a></li><li><a href='/insights/royce-roundtable'>3Q26 Royce Roundtable</a></li></ul>
+    </div>
+    
+</div>
+</div>
+<div class="twelve columns n9"></div>
+</div>
+</section>
+</div>
+<div class="twelve columns n10 left"><p class="brokercheck">Research our firm with <a href="https://brokercheck.finra.org/" rel="noopener" target="_blank">FINRA's BrokerCheck</a></p></div>
+</div>
+<div class="section do-not-collapse" data-alias="share">
+
+
+
+
+
+
+<div class="row" data-ga-category="footer" data-ga-action="footer">
+        <div class="twelve columns clear">
+
+            <div class="module left">
+                <h3>Share:</h3>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.royceinvest.com%2F&title=Royce%20Invest&source=LinkedIn" class="social-icon linkedin" title="LinkedIn" target="_blank"></a>
+                <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.royceinvest.com%2F" class="social-icon twitter" title="Twitter" target="_blank"></a>
+                <a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.royceinvest.com%2F" class="social-icon facebook" title="Facebook" target="_blank"></a>            </div>
+            <div class="module right">
+                <h3>Subscribe:</h3>
+                <a class="button" data-ga-label="sign-up" href="/account/subscriptions.aspx"><span id="share_lblSubscriptions">Sign Up</span></a>
+            </div>
+            <div class="module center">
+                <h3>Follow:</h3>
+                <a target="_blank" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'follow', 'linkedin']);" data-ga-label="linkedin" class="linkedin social-icon" href="https://www.linkedin.com/company/royceinvest"></a>
+                <a target="_blank" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'follow', 'twitter']);" data-ga-label="twitter" class="twitter social-icon" href="https://twitter.com/royceinvestment"></a>
+                <a target="_blank" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'follow', 'youtube']);" data-ga-label="youtube" class="youtube social-icon" href="https://youtube.com/royceinvestmentpartners"></a>
+                <a target="_blank" onmousedown="_gaq.push(['_trackEvent', location.pathname, 'follow', 'rss-xml']);" data-ga-label="rss" class="share social-icon" href="/royce_news_rss.xml"></a>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+</div>
+
+
+
+
+
+  <footer class="nocontent">
+<div class="row">
+    <div class="legal">
+      <p>&#169; <span class="copyright-year">2024</span> Royce &amp; Associates, LP, One Madison Avenue, New York, NY 10010, (800) 348-1414. Royce &amp; Associates, LP, the investment advisor of The Royce Fund and Royce Capital Fund, is a limited partnership organized under the laws of Delaware. Royce &amp; Associates, LP, primarily conducts its business under the name Royce Investment Partners. All rights reserved. Distributor of The Royce Fund and Royce Capital Fund: Royce Fund Services, LLC, a wholly owned subsidiary of Royce &amp; Associates and a member of <a href="https://www.finra.org" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'footer', 'finra']);" target="_blank">FINRA</a> and <a href="https://www.sipc.org" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'footer', 'sipc']);" target="_blank">SIPC</a>. All series of The Royce Funds are offered and sold only to persons residing in the United States and are offered by <a href="/prospectus" onMouseDown="_gaq.push(['_trackEvent',location.pathname, 'footer', 'prospectus']);">prospectus</a> only. The <a href="/prospectus" onMouseDown="_gaq.push(['_trackEvent',location.pathname, 'footer', 'prospectus']);">prospectuses</a> include investment objectives, risks, fees, charges, expenses, and other information that you should read and consider carefully before investing. Royce Small-Cap Trust, Royce Micro-Cap Trust, and Royce Global Trust are closed-end funds whose shares of common stock trade on the NYSE. Royce Fund Services, LLC does not serve as a distributor or as an underwriter to or of these Royce closed-end funds. View our <a href="/policies/" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'footer', 'policies']);">Policies &amp; Procedures</a>, including, among others, our <a href="/policies/#sarbanes-oxley-code-of-ethics" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'footer', 'sox']);">Sarbanes-Oxley Code of Ethics</a>, <a href="/policies/#privacy-policy" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'footer', 'privacy']);">Privacy Policy</a>, and <a href="/policies/#proxy-voting-guidelines" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'footer', 'proxy-voting']);">Proxy Voting Guidelines and Procedures</a>. View our <a href="/pdf/general/royce-form-crs.pdf" onMouseDown="_gaq.push(['_trackEvent', location.pathname, 'footer', 'crs']);">Customer Relationship Summary</a>.</p>
+<p>Any information, statements, and opinions set forth herein are general in nature, are not directed to or based on the financial situation or needs of any particular investor, and do not constitute, and should not be construed as, investment advice, a forecast of future events, a guarantee of future results, or a recommendation with respect to any particular security or investment strategy. Investors seeking financial advice regarding the appropriateness of investing in any securities or investment strategies should consult their financial professional.</p>
+    </div>
+  </div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>  
+
+(function insightsEvents(){
+    var author = "No Author Given", category = "No Category Given", date = "No Date Given", articleType = "No Article Type Defined";
+    if ($('.author-name').text() != ""){
+        author = $('.author-name').text();
+    }
+    if ($.map($(".title .tag"), function (el, i) {return $(el).text();}) != ""){
+        var category_mapped = $.map($(".title .tag"), function (el, i) {return $(el).text();});
+        category = category_mapped.join(", ");
+    }
+    if ($('.created-date').text() != ""){
+        date = $('.created-date').text();
+    }
+    if ($('.article-type').text() != "") {
+        articleType = $('.article-type').text();
+    }
+    if ((window.location.pathname.split('/')[1] == "insights") && (window.location.pathname.split('/')[2] != "") && !$('body').hasClass('insights-landing')) {
+        _gaq.push(['_trackEvent','Insights Tracking','Author',author]);
+        _gaq.push(['_trackEvent','Insights Tracking','Category',category]); 
+        _gaq.push(['_trackEvent','Insights Tracking','Create Date',date]);
+        _gaq.push(['_trackEvent','Insights Tracking','Article Type',articleType]);
+    };
+})();
+// GA Timer
+(function (tos) {
+    var timer = window.setInterval(function () {
+    tos = (function (t) {
+      return t[0] == 40 ? (parseInt(t[1]) + 1) + ':00' : (t[1] || '0') + ':' + (parseInt(t[0]) + 20);
+    })(tos.split(':').reverse());
+    window.pageTracker ? pageTracker._trackEvent(window.location.pathname, 'Time', tos) : _gaq.push(['_trackEvent', window.location.pathname, 'Time', tos]);
+    }, 20000);
+    return setTimeout(function(){
+    clearInterval(timer);
+    }, 361000);
+})('00'); 
+</script>  
+
+</footer><div>
+<div id="tooltip-fponly" style="display: none;"></div>
+<div id="tooltip-attrlogin" style="display: none;"></div>
+<div id="tooltip-beta" style="display: none;"></div>
+<div id="tooltip-cap-ratio" style="display: none;"></div>
+<div id="tooltip-std" style="display: none;"></div>
+<div id="tooltip-sharpe" style="display: none;"></div>
+<div id="tooltip-active" style="display: none;"></div>
+<div id="tooltip-exdate" style="display: none;"></div>
+<div id="tooltip-longs" style="display: none;"></div>
+<div id="tooltip-attrb" style="display: none;"></div>
+<div id="tooltip-verify" style="display: none;"></div>
+</div><script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('Lightboxmodal$ScriptManager1', 'ctl00', ['tLightboxmodal$ProactiveRegisterModalUpdatePanel','Lightboxmodal_ProactiveRegisterModalUpdatePanel','tLightboxmodal$ProactiveValidationModalUpdatePanel','Lightboxmodal_ProactiveValidationModalUpdatePanel','tLightboxmodal$RegisterModalUpdatePanel','Lightboxmodal_RegisterModalUpdatePanel','tLightboxmodal$RegisterVerifyModalUpdatePanel','Lightboxmodal_RegisterVerifyModalUpdatePanel','tLightboxmodal$AccountUpdateModalUpdatePanel','Lightboxmodal_AccountUpdateModalUpdatePanel','tLightboxmodal$CampaignUpdatePanel','Lightboxmodal_CampaignUpdatePanel','tLightboxmodal$UpdatePanel1','Lightboxmodal_UpdatePanel1','tLightboxmodal$InsightsUpdatePanel','Lightboxmodal_InsightsUpdatePanel','tLightboxmodal$UserDifferentPanel','Lightboxmodal_UserDifferentPanel'], [], [], 90, '');
+//]]>
+</script>
+
+
+<input name="Lightboxmodal$FundIdAdd" type="hidden" id="Lightboxmodal_FundIdAdd" class="hide FundIdAdd" />
+<input name="Lightboxmodal$FundCodeAdd" type="hidden" id="Lightboxmodal_FundCodeAdd" class="hide FundCodeAdd" />
+<input name="Lightboxmodal$FundTitleAdd" type="hidden" id="Lightboxmodal_FundTitleAdd" class="hide FundTitleAdd" />
+<input name="Lightboxmodal$hdnFPAcknowledged" type="hidden" id="Lightboxmodal_hdnFPAcknowledged" class="hide" value="no" />
+<input name="Lightboxmodal$hdnUserStatus" type="hidden" id="Lightboxmodal_hdnUserStatus" class="hide" value="Unverified" />
+<input name="Lightboxmodal$hdnFromWebCast" type="hidden" id="Lightboxmodal_hdnFromWebCast" value="0" class="hide FromWebCast" />
+<input name="Lightboxmodal$hdnEIValue" type="hidden" id="Lightboxmodal_hdnEIValue" class="hide EIValue" />
+<input name="Lightboxmodal$hdnTPKey" type="hidden" id="Lightboxmodal_hdnTPKey" class="hide TPKey" />
+<input name="Lightboxmodal$hdnRedirectPageUrl" type="hidden" id="Lightboxmodal_hdnRedirectPageUrl" class="hide RedirectPageUrl" />
+<input name="Lightboxmodal$hdnIsReplyWebCast" type="hidden" id="Lightboxmodal_hdnIsReplyWebCast" class="hide IsReplyWebCast" />
+<input name="Lightboxmodal$hdnEmailTemplateId" type="hidden" id="Lightboxmodal_hdnEmailTemplateId" class="hide EmailTemplateId" />
+<!-- MODALS -->
+<div id="modal-holder" class="nocontent">
+    <!-- Thank You for Registering Modal -->
+    <div class="modal" id="RegisterThankYouModal" style="display: none;">
+        <div>
+            <p class="thank-you-modal">Thanks. To activate, please <strong>click the link in the email</strong> we just sent.</p>
+        </div>
+        <a class="close closetop">Close</a>
+    </div>
+
+    <!-- Upgrade Browser Modal -->
+    <div class="modal" id="UpgradeModal" style="display: none;">
+        <1><a class="close" href="#close">Close</a></1>
+        <div>
+            <h3>Please Upgrade Your Browser</h3>
+            <p>
+                You are using an older browser. Some features may not work correctly. Newer browsers are more secure, faster, and more compatible with newer websites. Ultimately we think you will have a better experience.
+            </p>
+            <ul style="padding-left:15px;" class="bullet-list">
+                <li>
+                    <a target="_blank" href="http://www.whatbrowser.org">Upgrade to a modern browser</a>
+                </li>
+                <li>
+                    <a target="_blank" href="http://www.google.com/chrome/">Download Google Chrome</a>
+                </li>
+                <li>
+                    <a target="_blank" href="http://support.apple.com/downloads/#internet">Download Safari</a> 
+                </li>
+                <li>
+                    <a target="_blank" href="http://www.mozilla.org/en-US/firefox/new/">Download Mozilla Firefox</a> 
+                </li>
+                <li>
+                    <a target="_blank" href="http://windows.microsoft.com/en-us/internet-explorer/download-ie">Download Internet Explorer</a> 
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Redirect to another site -->
+     <div class="modal" id="RedirectModal" style="display: none;">
+        <a class="close" href="#close" style="top: 8px; right: 8px">Close</a></1>
+        <div>
+            <h3 style="border-bottom: solid 1px black; padding-bottom: 12px;">
+                You are about to leave Royce Investment Partners’ website 
+            </h3>
+            <p>
+                Please read the following Important Information and confirm that you agree to the terms and conditions of this website.
+            </p>
+            <div style="background: #f1f3f7; padding: 24px;">
+                <h4>Disclaimer</h4>
+                <p>
+                    By continuing, you are leaving the current website and being redirected to another website and are subject to the terms and conditions of the website.
+                </p>
+            </div>
+        </div>
+        <div style="display: flex; justify-content: end; margin-top: 12px;">
+            <button id='redirect_yes'>Continue</button>
+            <button id='redirect_no'>Cancel</button>
+        </div>
+    </div>
+
+    <!-- Redirect to Franklin Templeton site -->
+    <div class="modal" id="RedirectModalFT" style="display: none;">
+        <a class="close" href="#close" style="top: 8px; right: 8px">Close</a></1>
+        <div>
+            <h3 style="border-bottom: solid 1px black; padding-bottom: 12px;">
+                You are about to leave Royce Investment Partners’ website 
+            </h3>
+            <p>    
+                Please read the following Important Information and confirm that you agree to the terms and conditions of this website.
+            </p>
+            <div style="background: #f1f3f7; padding: 24px;">
+                <h4>Disclaimer</h4>
+                <p>
+                    By continuing, you are leaving the current website and being redirected to Franklin Distributors, LLC (“FD, LLC”) website. FD, LLC is a FINRA registered broker-dealer and principal distributor for Franklin Templeton mutual funds and ETFs.  Royce Investment Partners is a subsidiary of Franklin Resources, Inc. Royce & Associates, LP, primarily conducts its business under the name Royce Investment Partners.
+                </p>
+            </div>
+        </div>
+        <div style="display: flex; justify-content: end; margin-top: 12px;">
+            <button id='redirect_yes'>Continue</button>
+            <button id='redirect_no'>Cancel</button>
+        </div>
+    </div>
+
+    <!-- Redirect to another edelivery shareholder sites -->
+     <div class="modal" id="RedirectModalSH" style="display: none;">
+        <a class="close" href="#close" style="top: 8px; right: 8px">Close</a></1>
+        <div>
+            <h3 style="border-bottom: solid 1px black; padding-bottom: 12px;">
+                You are about to leave Royce Investment Partners’ website 
+            </h3>
+            <p>
+                By continuing, you are leaving the current website and being redirected to a Digital Investor (DI) website. Please note: You will initially be required to register for Multi-Factor Authentication to access your shareholder account. 
+            </p>
+            <div style="background: #f1f3f7; padding: 24px;">
+                <h4>Disclaimer</h4>
+                <p>
+                    By continuing, you are leaving the current website and being redirected to another website and are subject to the terms and conditions of the website.
+                </p>
+            </div>
+        </div>
+        <div style="display: flex; justify-content: end; margin-top: 12px;">
+            <button id='redirect_yes'>Continue</button>
+            <button id='redirect_no'>Cancel</button>
+        </div>
+    </div>
+   
+    
+    <!-- Change User Modal -->
+    
+
+    <!-- Proactive Sign Up Modal -->
+    <div class="modal" id="ProactiveRegisterModal" style="display: none;">
+        <div id="Lightboxmodal_ProactiveRegisterModalUpdatePanel">
+	
+                <div id="Lightboxmodal_divProactiveRegisterModal">
+                    <h4>We've noticed that you have visited our website a few times.<br /><br />Would you like to sign up?</h4>
+                    <p>
+                        <label>Email</label>
+                        <input name="Lightboxmodal$txtProactiveEmail" type="text" id="Lightboxmodal_txtProactiveEmail" style="width:100%;" />
+                        <span id="Lightboxmodal_RequiredFieldValidator12" style="color:Red;display:none;">Email cannot be blank</span>
+                        <span id="Lightboxmodal_RegularExpressionValidator8" style="color:Red;display:none;">Email must be in <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="650b04080025010a08040c0b4b060a08">[email&#160;protected]</a> format</span>
+                    </p>
+                    <p>
+                        <a id="Lightboxmodal_btnProactiveRegister" class="button btn_hide_proactive_register ajax" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;Lightboxmodal$btnProactiveRegister&quot;, &quot;&quot;, true, &quot;ProactiveRegisterValidation&quot;, &quot;&quot;, false, true))">Submit</a>
+                    </p>
+                </div>
+                <div id="Lightboxmodal_divProactiveRegisterModalThank" style="display:none;">
+                    <div>
+                        <p class="thank-you-modal">Thanks. To activate, please <strong>click the link in the email</strong> we just sent.</p>
+                    </div>
+                    <a class="close closetop">Close</a>
+                </div>
+            
+</div>
+        <a class="close closetop" href="#close">Close</a>
+    </div>
+
+    <!-- Proactive Sign Up Modal -->
+    <div class="modal" id="ProactiveValidationModal" style="display: none;">
+        <div id="Lightboxmodal_ProactiveValidationModalUpdatePanel">
+	
+                <div id="Lightboxmodal_divProactiveValidationModal">
+                    <h4 style="width:190px;">We've noticed that you have signed up for our website, but have not validated yourself.<br /><br />Please click below to send a validation email.</h4>
+                    <p>
+                        <a id="Lightboxmodal_btnProactiveValidation" class="button btn_hide_proactive_validation btn_hide ajax" href="javascript:__doPostBack(&#39;Lightboxmodal$btnProactiveValidation&#39;,&#39;&#39;)">Send Email</a>
+                    </p>
+                </div>
+                <div id="Lightboxmodal_divProactiveValidationModalThank" style="display:none;">
+                    <div>
+                        <p class="thank-you-modal">Thanks. To activate, please <strong>click the link in the email</strong> we just sent.</p>
+                    </div>
+                    <a class="close closetop">Close</a>
+                </div>
+            
+</div>
+        <a class="close closetop" href="#close">Close</a>
+    </div>
+
+    <!-- Add Funds and Register Modal -->
+    <div class="modal" id="RegisterAddMyFundsModal" style="display: none;">
+        <div id="Lightboxmodal_RegisterModalUpdatePanel">
+	
+                <div id="Lightboxmodal_divRegisterModal">
+                    <h4 style="width:190px;">To add a Fund please enter your email</h4>
+                    <p>
+                        <input name="Lightboxmodal$txtUserEmail" type="text" id="Lightboxmodal_txtUserEmail" style="width:100%;" />
+                        <span id="Lightboxmodal_RequiredFieldValidatorEmailRegister" style="color:Red;display:none;">Email cannot be blank</span>
+                        <span id="Lightboxmodal_RegularExpressionValidator3" style="color:Red;display:none;">Email must be in <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="234d424e4663474c4e424a4d0d404c4e">[email&#160;protected]</a> format</span>
+                    </p>
+                    <p>
+                        <a onclick="TrackClickLink(&#39;addFund&#39;);" id="Lightboxmodal_btnRegisterEmail" class="button btn_hide_register ajax" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;Lightboxmodal$btnRegisterEmail&quot;, &quot;&quot;, true, &quot;RegisterValidation&quot;, &quot;&quot;, false, true))">Submit</a>
+                    </p>
+                </div>
+                <div id="Lightboxmodal_divRegisterModalThank" style="display:none;">
+                    <div>
+                        <p class="thank-you-modal">Thanks. To activate, please <strong>click the link in the email</strong> we just sent.</p>
+                    </div>
+                    <a class="close closetop">Close</a>
+                </div>
+            
+</div>
+        <a class="close closetop" href="#close">Close</a>
+    </div>
+
+    <!-- Register & Verify Financial Professional Modal -->
+    <div class="modal" id="RegisterAndVerifyFPModal" style="display: none;">        
+        <div id="Lightboxmodal_RegisterVerifyModalUpdatePanel">
+	
+                <div id="Lightboxmodal_divRegisterVerifyModal">
+                <div id="Lightboxmodal_defaultModalHeader">
+	                <h3 class="thumb-caption-link" style="color:#4b91ba">
+						Interested in learning more? 
+					</h3>
+					<div id="acknowledgementMessageDefault" style="">
+						<h3 class="last-child">This content is for Financial Professionals only.</h3>
+					</div>
+                    <div id="idcloseheader" style="margin-top: -30px;">
+                        <p1><a class="close" href="#close">Close</a></p1>
+                    </div>
+                </div>
+                <div id="Lightboxmodal_specialCampaignHeader" style="display:none">
+	                <h3 class="thumb-caption-link" style="color:#4b91ba">
+						Interested in learning more? 
+					</h3>
+					<div id="acknowledgementMessage" style="">
+						<h3 class="last-child">This content is for Financial Professionals only.</h3>
+					</div>
+                    <p1 class="last-child thumb-caption-link" style="ali: left;margin-top: -30px;">
+						<a class="close-and-redirect last-child" href="#close" style="margin-top: 10px;">Close</a>
+					</p1>
+                </div>   
+                <div id="Lightboxmodal_specialCampaignHeaderCheckEmail" style="display:none">
+                    <h3 class="thumb-caption-link" style="color:#4b91ba">
+                        Seeing this again?
+                    </h3>
+                    <div id="acknowledgementMessageCheckEmail" style="display:block">
+                        <h3 class="last-child theme-funds" style="float: left;">
+					        Check your email and click the link we sent. 
+                            <div class="" style="float: right;margin-top: 4px;padding-left: 5px;">
+                                    (Or fill out the form again.)
+                            </div>
+                        </h3>
+					</div>
+                    <p1 class="last-child">
+						<a class="close-and-redirect last-child" href="#close">Close</a>
+					</p1>
+                </div>   
+                <b>Fill out this form to verify that you are a Financial Professional</b>
+                    <div class="modalgroup">
+                        <div class="modalleft" style="vertical-align:top; padding-right:15px;">
+                            <ul style="list-style: none;">
+                                <li>I hereby certify that I am either:</li>
+                                <li>(i) an associated person of an investment adviser that is either registered with
+                                    the U.S. Securities and Exchange Commission under the Investment Advisers Act of
+                                    1940 or with a state securities commission (or any agency or office performing like
+                                    functions);</li>
+                                <li>(ii) an entity with total assets of at least $50 million;</li>
+                                <li>(iii) a <a href="http://www.finra.org" target="_blank">FINRA</a> member or registered associated person of such member;</li>
+                                <li>(iv) a bank, savings and loan association, insurance company, or registered investment company;</li>
+                                <li>(v) a governmental entity or subdivision thereof;</li>
+                                <li>(vi) an employee benefit plan or qualified plan that and has at least 100 participants;or</li>
+                                <li>(vii) a person acting solely on behalf of a person or entity referenced in (i) through (vi) above.</li>
+								<li>(viii) by providing your email and certifying that you are a financial professional, you are opting in to receive information about small-cap investing from Royce & Associates, LP</li>
+                            </ul>
+                        </div>
+                        <div class="modalright" style="vertical-align:top;padding-left:15px;">
+                            <ul style="list-style: none;">
+                                <li id="Lightboxmodal_liEmail1">
+                                    <label id="Lightboxmodal_LabelVerifyEmail">Email</label>
+                                    <input name="Lightboxmodal$txtVerifyEmail" type="text" id="Lightboxmodal_txtVerifyEmail" style="width:85%;" />
+                                    <span id="Lightboxmodal_RequiredFieldValidator3" style="color:Red;display:none;">Email Required</span>
+                                    <span id="Lightboxmodal_RegularExpressionValidator4" style="color:Red;display:none;">Email must be in <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9cf2fdf1f9dcf8f3f1fdf5f2b2fff3f1">[email&#160;protected]</a> format</span></li>
+                                <li>
+                                    <label id="Lightboxmodal_LabelVerifyFirstName">First Name</label>
+                                    <input name="Lightboxmodal$txtVerifyFirstName" type="text" id="Lightboxmodal_txtVerifyFirstName" style="width:85%;" />
+                                    <span id="Lightboxmodal_RequiredFieldValidator4" style="color:Red;display:none;">First Name Required</span></li>
+                                <li>
+                                    <label id="Lightboxmodal_LabelVerifyLastName">Last Name</label>
+                                    <input name="Lightboxmodal$txtVerifyLastName" type="text" id="Lightboxmodal_txtVerifyLastName" style="width:85%;" />
+                                    <span id="Lightboxmodal_RequiredFieldValidator5" style="color:Red;display:none;">Last Name Required</span></li>
+                                <li>
+                                    <label id="Lightboxmodal_LabelCompanyName">Company</label>
+                                    <input name="Lightboxmodal$TextBoxCompany" type="text" id="Lightboxmodal_TextBoxCompany" style="width:85%;" />
+                                    <span id="Lightboxmodal_RequiredFieldValidator2" style="color:Red;display:none;">Company Required</span></li>
+                                
+                                
+                                <li id="Lightboxmodal_fpState">
+                                    <label id="Lightboxmodal_LabelState">State</label>
+                                    <div class="select-container" style="width:85%;">
+                                        <select name="Lightboxmodal$DropDownListState" id="Lightboxmodal_DropDownListState" class="DDLState select">
+		<option value="Choose State">Choose State</option>
+		<option value="Alabama">Alabama</option>
+		<option value="Alaska">Alaska</option>
+		<option value="Arizona">Arizona</option>
+		<option value="Arkansas">Arkansas</option>
+		<option value="California">California</option>
+		<option value="Colorado">Colorado</option>
+		<option value="Connecticut">Connecticut</option>
+		<option value="District of Columbia">District of Columbia</option>
+		<option value="Delaware">Delaware</option>
+		<option value="Florida">Florida</option>
+		<option value="Georgia">Georgia</option>
+		<option value="Hawaii">Hawaii</option>
+		<option value="Idaho">Idaho</option>
+		<option value="Illinois">Illinois</option>
+		<option value="Indiana">Indiana</option>
+		<option value="Iowa">Iowa</option>
+		<option value="Kansas">Kansas</option>
+		<option value="Kentucky">Kentucky</option>
+		<option value="Louisiana">Louisiana</option>
+		<option value="Maine">Maine</option>
+		<option value="Maryland">Maryland</option>
+		<option value="Massachusetts">Massachusetts</option>
+		<option value="Michigan">Michigan</option>
+		<option value="Minnesota">Minnesota</option>
+		<option value="Mississippi">Mississippi</option>
+		<option value="Missouri">Missouri</option>
+		<option value="Montana">Montana</option>
+		<option value="Nebraska">Nebraska</option>
+		<option value="Nevada">Nevada</option>
+		<option value="New Hampshire">New Hampshire</option>
+		<option value="New Jersey">New Jersey</option>
+		<option value="New Mexico">New Mexico</option>
+		<option value="New York">New York</option>
+		<option value="North Carolina">North Carolina</option>
+		<option value="North Dakota">North Dakota</option>
+		<option value="Ohio">Ohio</option>
+		<option value="Oklahoma">Oklahoma</option>
+		<option value="Oregon">Oregon</option>
+		<option value="Pennsylvania">Pennsylvania</option>
+		<option value="Rhode Island">Rhode Island</option>
+		<option value="South Carolina">South Carolina</option>
+		<option value="South Dakota">South Dakota</option>
+		<option value="Tennessee">Tennessee</option>
+		<option value="Texas">Texas</option>
+		<option value="Utah">Utah</option>
+		<option value="Vermont">Vermont</option>
+		<option value="Virginia">Virginia</option>
+		<option value="Washington">Washington</option>
+		<option value="West Virginia">West Virginia</option>
+		<option value="Wisconsin">Wisconsin</option>
+		<option value="Wyoming">Wyoming</option>
+
+	</select>
+                                    </div>
+                                    <span id="Lightboxmodal_StateCompareValidator" style="color:Red;display:none;">State Required</span></li>
+                                <li>
+                                    <label id="Lightboxmodal_LabelPhone">Phone Number (Optional)</label>
+                                    <input name="Lightboxmodal$TextBoxPhone" type="text" id="Lightboxmodal_TextBoxPhone" onkeydown="javascript:backspacerDOWN(this,event);" onkeyup="javascript:backspacerUP(this,event);" style="width:85%;" />
+                                    <span id="Lightboxmodal_RegularExpressionValidatorPhone" style="color:Red;display:none;">Invalid Phone Number</span></li>
+                                <li>
+                                    <a id="Lightboxmodal_btnVerify" class="button btn_hide_verify ajax" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;Lightboxmodal$btnVerify&quot;, &quot;&quot;, true, &quot;VerifynRegisterValGroup&quot;, &quot;&quot;, false, true))">Submit</a>
+                                </li>
+                            </ul>
+                        </div>
+                    
+                    </div>
+                </div>
+                <div id="Lightboxmodal_divRegisterVerifyModalThank" style="display:none;">
+                    <div>
+                        <p>Thanks. To activate, please <strong>click the link in the email</strong> we just sent.</p>
+                    </div>
+                    <a class="close close-and-refersh closetop">Close</a>
+                </div>
+                <div id="Lightboxmodal_divVerifyThankNoEmail" style="display:none;">
+                    <p>Thank you for Registering.</p>
+                </div>
+            
+</div>
+    </div>
+
+    <!-- Update Account Modal -->
+    <div class="modal" id="AccountUpdateModal" style="display: none;">
+        <div id="Lightboxmodal_AccountUpdateModalUpdatePanel">
+	
+                <div id="Lightboxmodal_divAccountUpdate">
+                <h3>Please update your information</h3>
+                <div>
+                            <ul style="list-style: none;">
+                                <li>
+                                    <label id="Lightboxmodal_Label1">Email</label>
+                                    <input name="Lightboxmodal$txtUpdateEmail" type="text" id="Lightboxmodal_txtUpdateEmail" style="width:100%;" />
+                                    <span id="Lightboxmodal_RequiredFieldValidator8" style="color:Red;display:none;">Email Required</span>
+                                    <span id="Lightboxmodal_RegularExpressionValidator6" style="color:Red;display:none;">Email must be in <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="94faf5f9f1d4f0fbf9f5fdfabaf7fbf9">[email&#160;protected]</a> format</span></li>
+                                <li>
+                                    <label id="Lightboxmodal_Label2">First Name</label>
+                                    <input name="Lightboxmodal$txtUpdateFirstName" type="text" id="Lightboxmodal_txtUpdateFirstName" style="width:100%;" />
+                                    <span id="Lightboxmodal_RequiredFieldValidator9" style="color:Red;display:none;">First Name Required</span></li>
+                                <li>
+                                    <label id="Lightboxmodal_Label3">Last Name</label>
+                                    <input name="Lightboxmodal$txtUpdateLastName" type="text" id="Lightboxmodal_txtUpdateLastName" style="width:100%;" />
+                                    <span id="Lightboxmodal_RequiredFieldValidator10" style="color:Red;display:none;">Last Name Required</span></li>
+                                <li>
+                                    <label id="Lightboxmodal_Label4">Company</label>
+                                    <input name="Lightboxmodal$txtUpdateCompany" type="text" id="Lightboxmodal_txtUpdateCompany" style="width:100%;" />
+                                    <span id="Lightboxmodal_RequiredFieldValidator11" style="color:Red;display:none;">Company Required</span></li>
+                                <li>
+                                    <label id="Lightboxmodal_Label5">State</label>
+                                    <div class="select-container" style="width:100%;">
+                                        <select name="Lightboxmodal$listUpdateState" id="Lightboxmodal_listUpdateState" class="DDLState select">
+		<option value="Choose State">Choose State</option>
+		<option value="Alabama">Alabama</option>
+		<option value="Alaska">Alaska</option>
+		<option value="Arizona">Arizona</option>
+		<option value="Arkansas">Arkansas</option>
+		<option value="California">California</option>
+		<option value="Colorado">Colorado</option>
+		<option value="Connecticut">Connecticut</option>
+		<option value="District of Columbia">District of Columbia</option>
+		<option value="Delaware">Delaware</option>
+		<option value="Florida">Florida</option>
+		<option value="Georgia">Georgia</option>
+		<option value="Hawaii">Hawaii</option>
+		<option value="Idaho">Idaho</option>
+		<option value="Illinois">Illinois</option>
+		<option value="Indiana">Indiana</option>
+		<option value="Iowa">Iowa</option>
+		<option value="Kansas">Kansas</option>
+		<option value="Kentucky">Kentucky</option>
+		<option value="Louisiana">Louisiana</option>
+		<option value="Maine">Maine</option>
+		<option value="Maryland">Maryland</option>
+		<option value="Massachusetts">Massachusetts</option>
+		<option value="Michigan">Michigan</option>
+		<option value="Minnesota">Minnesota</option>
+		<option value="Mississippi">Mississippi</option>
+		<option value="Missouri">Missouri</option>
+		<option value="Montana">Montana</option>
+		<option value="Nebraska">Nebraska</option>
+		<option value="Nevada">Nevada</option>
+		<option value="New Hampshire">New Hampshire</option>
+		<option value="New Jersey">New Jersey</option>
+		<option value="New Mexico">New Mexico</option>
+		<option value="New York">New York</option>
+		<option value="North Carolina">North Carolina</option>
+		<option value="North Dakota">North Dakota</option>
+		<option value="Ohio">Ohio</option>
+		<option value="Oklahoma">Oklahoma</option>
+		<option value="Oregon">Oregon</option>
+		<option value="Pennsylvania">Pennsylvania</option>
+		<option value="Rhode Island">Rhode Island</option>
+		<option value="South Carolina">South Carolina</option>
+		<option value="South Dakota">South Dakota</option>
+		<option value="Tennessee">Tennessee</option>
+		<option value="Texas">Texas</option>
+		<option value="Utah">Utah</option>
+		<option value="Vermont">Vermont</option>
+		<option value="Virginia">Virginia</option>
+		<option value="Washington">Washington</option>
+		<option value="West Virginia">West Virginia</option>
+		<option value="Wisconsin">Wisconsin</option>
+		<option value="Wyoming">Wyoming</option>
+
+	</select>
+                                    </div>
+                                    <span id="Lightboxmodal_CompareValidator1" style="color:Red;display:none;">State Required</span></li>
+                                <li>
+                                    <label id="Lightboxmodal_Label6">Phone Number (Optional)</label>
+                                    <input name="Lightboxmodal$txtUpdatePhone" type="text" id="Lightboxmodal_txtUpdatePhone" onkeydown="javascript:backspacerDOWN(this,event);" onkeyup="javascript:backspacerUP(this,event);" style="width:100%;" />
+                                    <span id="Lightboxmodal_RegularExpressionValidator7" style="color:Red;display:none;">Invalid Phone Number</span></li>
+                                <li>
+                                    <a id="Lightboxmodal_btnUpdate" class="button btn_hide_update ajax" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;Lightboxmodal$btnUpdate&quot;, &quot;&quot;, true, &quot;UpdateValGroup&quot;, &quot;&quot;, false, true))">Submit</a>
+                                </li>
+                            </ul>
+                    </div>
+                </div>
+                
+            
+</div>
+        <a class="close closetop" href="#close">Close</a>
+    </div>
+
+     <!-- Register Campaign Modal -->
+    <div class="modal" id="CampaignModal" style="display: none;">   
+         
+        <div id="Lightboxmodal_CampaignUpdatePanel">
+	
+               <div id="Lightboxmodal_divCampaign">
+               <h1>Welcome to Royce Investment Partners</h1>
+                   <p>We’d like to keep you up-to-date on small-cap opportunities and partner with you to support your investment goals.</p>
+              
+                                    <input name="Lightboxmodal$txtEmailCampaign" type="text" id="Lightboxmodal_txtEmailCampaign" placeholder="Enter your email address" />
+                                    <span id="Lightboxmodal_RequiredFieldValidator13" style="color:Red;display:none;">Email Required</span>
+                                    <span id="Lightboxmodal_RegularExpressionValidator9" style="color:Red;display:none;">Email must be in <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6608070b032602090b070f084805090b">[email&#160;protected]</a> format</span>
+                             
+                  
+                  
+                     <a id="Lightboxmodal_LinkButtonCampaign1" class="button btn_hide" class="LinkButtonCampaign" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;Lightboxmodal$LinkButtonCampaign1&quot;, &quot;&quot;, true, &quot;CampaignValGroup&quot;, &quot;&quot;, false, true))"><strong>SUBMIT</strong></a>
+                   <table>
+                    <tr>
+                                    <td  class="subscription" colspan="2">
+                                        <input name="Lightboxmodal$chkEword" type="checkbox" id="Lightboxmodal_chkEword" value="eword" checked="checked" /> <strong>Subscribe to Small-Cap Insights</strong>
+                                    </td>
+                                   
+                                </tr></table>
+                            
+                   
+                </div>
+                <div id="Lightboxmodal_divCampaignThankYou" style="display:none;">
+                    <div>
+                        <p>Thank you. Your information has been updated.</p>
+                    </div>
+                    <a class="close close-and-refersh closetop" onMouseDown="_gaq.push(['_trackEvent','cta', 'campaign', 'close-x']);">Close</a>
+                </div>
+                
+            
+</div>
+        <a class="close closetop" href="#close">Close</a>
+    </div>
+    <!-- Register Campaign Modal -->
+    <div class="modal" id="RiaModal" style="display: none;">   
+        <div id="Lightboxmodal_UpdatePanel1">
+	
+            <div id="divRIA">   
+                <div id="DivRIAFPModalContent">        
+                    <a data-ga-label="Redirect-home" href="/" class="fpModal__logo">
+                       <img src="/assets/img/Royce-Investment-Partners-white.svg" alt="Royce Investment Partners">
+                    </a>
+                    <h4>Learn more about opportunities from the small cap specialists</h4>
+                    <p>Small cap is our primary business. As pioneers in the asset class since 1972, we have the experience and expertise to provide timely data-driven insights on the latest in the small cap market.</br></br>We highlight the trends that drive performance within this large and heterogeneous asset class, uncovering nuances and identifying opportunities before they are widely recognized.</br></br>Register to access our financial professional-only whitepapers, market insights, plus in-depth information and advanced analytics on our strategies.</p>
+                </div>
+                <div id="modalRight" style="display: block;">        
+                            <div id="Lightboxmodal_DivRIAFPModal1">
+                                <ul style="list-style: none;">
+                                            <li>
+                                                <input name="Lightboxmodal$txtRIAFirstName" type="text" id="Lightboxmodal_txtRIAFirstName" placeholder="First Name" />
+                                                <span id="Lightboxmodal_RequiredFieldValidator14" class="error" style="color:Red;display:none;">First Name Required</span></li>
+                                            <li>
+                                                <input name="Lightboxmodal$txtRIALastName" type="text" id="Lightboxmodal_txtRIALastName" placeholder="Last Name" />
+                                                <span id="Lightboxmodal_RequiredFieldValidator15" class="error" style="color:Red;display:none;">Last Name Required</span></li>
+                                           <li id="Lightboxmodal_li1">
+                                                <input name="Lightboxmodal$txtRIAEmail" type="text" id="Lightboxmodal_txtRIAEmail" placeholder="Email address" />
+                                                <span id="Lightboxmodal_RequiredFieldValidator16" class="error" style="color:Red;display:none;">Email Required</span>
+                                                <span id="Lightboxmodal_RegularExpressionValidator1" class="error" style="color:Red;display:none;">Email must be in <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="630d020e0623070c0e020a0d4d000c0e">[email&#160;protected]</a> format</span></li>
+                                            <li>
+                                                <input name="Lightboxmodal$txtRIACompany" type="text" id="Lightboxmodal_txtRIACompany" placeholder="Company" />
+                                                <span id="Lightboxmodal_RequiredFieldValidator17" class="error" style="color:Red;display:none;">Company Required</span></li>
+                               
+                                            <li id="Lightboxmodal_Li2">
+                                                <div class="select-container">
+                                                    <select name="Lightboxmodal$DDLRiaState" id="Lightboxmodal_DDLRiaState" class="DDLState select">
+		<option value="Choose State">Choose State</option>
+		<option value="Alabama">Alabama</option>
+		<option value="Alaska">Alaska</option>
+		<option value="Arizona">Arizona</option>
+		<option value="Arkansas">Arkansas</option>
+		<option value="California">California</option>
+		<option value="Colorado">Colorado</option>
+		<option value="Connecticut">Connecticut</option>
+		<option value="District of Columbia">District of Columbia</option>
+		<option value="Delaware">Delaware</option>
+		<option value="Florida">Florida</option>
+		<option value="Georgia">Georgia</option>
+		<option value="Hawaii">Hawaii</option>
+		<option value="Idaho">Idaho</option>
+		<option value="Illinois">Illinois</option>
+		<option value="Indiana">Indiana</option>
+		<option value="Iowa">Iowa</option>
+		<option value="Kansas">Kansas</option>
+		<option value="Kentucky">Kentucky</option>
+		<option value="Louisiana">Louisiana</option>
+		<option value="Maine">Maine</option>
+		<option value="Maryland">Maryland</option>
+		<option value="Massachusetts">Massachusetts</option>
+		<option value="Michigan">Michigan</option>
+		<option value="Minnesota">Minnesota</option>
+		<option value="Mississippi">Mississippi</option>
+		<option value="Missouri">Missouri</option>
+		<option value="Montana">Montana</option>
+		<option value="Nebraska">Nebraska</option>
+		<option value="Nevada">Nevada</option>
+		<option value="New Hampshire">New Hampshire</option>
+		<option value="New Jersey">New Jersey</option>
+		<option value="New Mexico">New Mexico</option>
+		<option value="New York">New York</option>
+		<option value="North Carolina">North Carolina</option>
+		<option value="North Dakota">North Dakota</option>
+		<option value="Ohio">Ohio</option>
+		<option value="Oklahoma">Oklahoma</option>
+		<option value="Oregon">Oregon</option>
+		<option value="Pennsylvania">Pennsylvania</option>
+		<option value="Rhode Island">Rhode Island</option>
+		<option value="South Carolina">South Carolina</option>
+		<option value="South Dakota">South Dakota</option>
+		<option value="Tennessee">Tennessee</option>
+		<option value="Texas">Texas</option>
+		<option value="Utah">Utah</option>
+		<option value="Vermont">Vermont</option>
+		<option value="Virginia">Virginia</option>
+		<option value="Washington">Washington</option>
+		<option value="West Virginia">West Virginia</option>
+		<option value="Wisconsin">Wisconsin</option>
+		<option value="Wyoming">Wyoming</option>
+
+	</select>
+                                                </div>
+                                                <span id="Lightboxmodal_CompareValidator2" class="error" style="color:Red;display:none;">State Required</span></li>
+                                        <li>
+                                            <input name="Lightboxmodal$chkFP" type="checkbox" id="Lightboxmodal_chkFP" value="fp" checked="checked" /> <span>I am a Financial Professional</span>
+                                            </li>
+                                         <li> <p>
+                                             I hereby certify that I am either: (i) an associated person of an investment adviser that is either registered with the U.S. Securities and Exchange Commission under the Investment Advisers Act of 1940 or with a state securities commission (or any agency or office performing like functions); (ii) an entity with total assets of at least $50 million; (iii) a FINRA member or registered associated person of such member; (iv) a bank, savings and loan association, insurance company, or registered investment company; (v) a governmental entity or subdivision thereof; (vi) an employee benefit plan or qualified plan that and has at least 100 participants; or (vii) a person acting solely on behalf of a person or entity referenced in (i) through (vi) above. (viii) by providing your email and certifying that you are a financial professional, you are opting in to receive information about small-cap investing from Royce & Associates, LP.
+                                              </p></li>
+                                          <li>
+                                              <a id="Lightboxmodal_LinkButtonSubmit" class="button btn_hide_RIA" class="LinkButtonSubmit " href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;Lightboxmodal$LinkButtonSubmit&quot;, &quot;&quot;, true, &quot;ValGroup&quot;, &quot;&quot;, false, true))"><strong>VERIFY</strong></a>
+                                          </li>
+                                        </ul>
+                             </div>
+                </div>
+            </div>
+            <div id="Lightboxmodal_divRiaThankYou" style="display:none;" class="ThankYou">
+                <h4>Thank You.</h4>   
+                <p>Please click the link in the email we just sent to verify you are a financial professional.</p>
+                    <a class="close close-and-refersh closetop" onMouseDown="_gaq.push(['_trackEvent','cta', 'campaign', 'close-x']);">Close</a>
+                </div>
+        
+</div>
+	<a class="close closetop" href="#close">Close</a>
+    </div>
+    <!-- Add My Fund Modal -->
+    <button id="AddedAFund" type="button" class="trigger subscribe" rel="AddedRemovedMyFundModal" style="display: none;">
+    </button>
+
+    <div class="modal" id="AddedRemovedMyFundModal" style="display: none;" >
+        <div id="lblFundAddName" class="small-model-header"></div>
+    </div>
+
+    <!-- Market Cycle Chart Modal -->
+    <div class="modal message market-cycle" id="MarketCycleChartModal" style="display: none;">
+        <p1><a class="close" href="#close">Close</a></p1>
+        <h3 id="IndexLabel"><strong>Russell 2000 Market Cycles</strong>&nbsp;(%)&nbsp;</h3>
+        <h4><span class="large-start-date"></span> to <span class="large-end-date"></span></h4>
+        <span class="large-chart"></span>
+        <div class="market-cycle-definition"></div>
+        <p class="disclosure-title"><strong>Important Disclsoure Information</strong></p>
+        <div class="drawer">
+            <div class="content">
+            </div>
+        </div>
+    </div>
+
+    <!-- Article Feedback Modal -->
+    <div id="s12" class="modal comment" style="display: none;">
+        <div id="Lightboxmodal_InsightsUpdatePanel">
+	
+                <div id="Lightboxmodal_divFeedbackThankYou" class="divFeedbackThankYou" style="display:none;">
+                    <p style="padding-left:40px;">Thanks for your feedback!</p>
+                    <a class="close closetop" href="#close">Close</a>
+                </div>
+                <div id="Lightboxmodal_divFeedback" class="divFeedback">
+                    <p1><a class="close" href="#close">Close</a></p1>
+                    <h3>
+                    <span class="comments-small last-child empty" href="#">
+                        <strong class="last-child"> </strong>
+                    </span>
+                    Tell us what you think</h3>
+                    <div class="flow1">
+                        <div class="seven columns">
+                            <ul class="badge-list with-states">
+                                <li id="Lightboxmodal_liVH">
+                                    <a class="double-line" href="#">Very Helpful</a>
+                                </li>
+                                <li id="Lightboxmodal_liH" class="active">
+                                    <a class="single-line" href="#">Helpful</a>
+                                </li>
+                                <li id="Lightboxmodal_liNH">
+                                    <a class="double-line" href="#">Not Helpful</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="five columns">
+                            <div id="Lightboxmodal_divcontactinfo">
+                                <p>
+                                    <label>
+                                        Name
+                                        <input name="Lightboxmodal$txtName" type="text" id="Lightboxmodal_txtName" class="full-width" />
+                                    </label>
+                                </p>
+                                <p>
+                                    <label>
+                                        Email
+                                        <input name="Lightboxmodal$txtCommentEmail" type="text" id="Lightboxmodal_txtCommentEmail" class="full-width" />
+                                    </label>
+                                    <span id="Lightboxmodal_RegularExpressionValidator2" style="color:Red;display:none;">Email must be in <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="016f606c6441656e6c60686f2f626e6c">[email&#160;protected]</a> format</span>
+                                </p>
+                            </div>
+                            <p>
+                                <label class="last-child">Comments
+                                    <textarea name="Lightboxmodal$txtComment" id="Lightboxmodal_txtComment" class="full-width"></textarea>
+                                </label>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flow2">
+                        <div class="seven columns"><p class="subtitle"><strong>Rate this article and share your feedback.</strong></p></div>
+                        <div class="five columns">
+                            <p class="right">
+                                <a onclick="TrackClickLink(&#39;feedback&#39;);" id="Lightboxmodal_btnFeedbackSubmit" class="button btn_hide ajax" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;Lightboxmodal$btnFeedbackSubmit&quot;, &quot;&quot;, true, &quot;val1&quot;, &quot;&quot;, false, true))">Submit</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            
+</div>
+    </div>
+
+    <!-- Email Difference Modal -->
+    <div class="modal" id="UserDifferent" style="display: none;">
+        <p1><a class="close" href="#close">Close</a></p1>
+        <div id="Lightboxmodal_UserDifferentPanel">
+	
+                <div id="divUserAlert"  >
+                    <br />
+                    <h6>You are currently logged in with the email <span id="Lightboxmodal_spnCurruser"></span>, would you like to sign out and login with the Royce Funds associated with the <span id="Lightboxmodal_spnCampUser"></span> email?</h6>
+                    <br />
+                    <p>Note: By remaining logged in as current user, you may not have access to the same fund information associated with your email.</p>
+                    <input name="Lightboxmodal$hdnCurrentUser" type="hidden" id="Lightboxmodal_hdnCurrentUser" />
+                    <input name="Lightboxmodal$hdnCampUser" type="hidden" id="Lightboxmodal_hdnCampUser" />                    
+                    <div>
+                        <a id="Lightboxmodal_btnRelogin" class="button btn_hide_relogin ajax" href="javascript:__doPostBack(&#39;Lightboxmodal$btnRelogin&#39;,&#39;&#39;)">Re-Login</a>
+                    </div>
+                    <div>
+                        <a id="Lightboxmodal_btnKeeplogin" class="button btn_hide_keeplogin ajax" href="javascript:__doPostBack(&#39;Lightboxmodal$btnKeeplogin&#39;,&#39;&#39;)">Keep Current</a>
+                    </div>
+                </div>
+                
+            
+</div>
+        
+    </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/javascript">
+    function TrackClickLink(useCase) {
+        
+        var url = window.location.host;
+        
+        switch (useCase) {
+            case "addFund":
+                url += "/fund_preference_added?FundId=" + $(".hide.FundCodeAdd").val();
+                break;
+            case "feedback":
+                url = url + "/feedback_submitted";
+                var comment = $('#Lightboxmodal_txtComment').val();
+                var feedback = "";
+
+                if ($("#Lightboxmodal_liVH").hasClass('active')) {
+                    feedback = "Very Helpful";
+                } else if ($("#Lightboxmodal_liH").hasClass('active')) {
+                    feedback = "Helpful";
+                } else if ($("#Lightboxmodal_liNH").hasClass('active')) {
+                    feedback = "Not Helpful";
+                }
+
+                url += "?Rating=" + feedback + "&Comment=" + comment;
+                break;
+            case "signout":
+                url += "/signout";
+                break;
+        }
+        console.log('piTracker:', url);
+        piTracker(url);
+    }
+</script>
+ 
+ 
+<button id="TriggerAreYouSure" class="trigger subscribe" rel="s1" style="display:none;"></button>
+ 
+<div id="modal">
+<div id="modal-container"></div>
+</div>
+<div class="alert" id="modalRIA">
+    <div id="modalRIA-container"></div>
+</div>
+<div id="scroll-buffer"></div>
+
+
+
+ 
+
+    <script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.8.23/jquery-ui.min.js"></script>
+        <script src="https://www.royceinvest.com/assets/foundation/javascripts/app.js"></script>
+        <script src="https://www.royceinvest.com/assets/js/plugins.min.js" type="text/javascript"></script>
+        <script src="https://www.royceinvest.com/assets/js/all.js"></script>
+        <script>
+    var today = new Date();
+    today = ((today.getMonth() + 1) + "-" + today.getDate() + "-" + today.getFullYear() + "-" + today.getHours() + "-" + today.getMinutes());
+    today = today.replace(/-/g, "");
+    
+    $('a.link-active').each(function () {
+       var url = $(this).attr('href');
+       if (url.indexOf(".pdf") >= 0) {
+           if (url.indexOf("?") >= 0) {
+               $(this).attr("href", url + "&cache_date=" + today);
+           } else {
+               $(this).attr("href", url + "?cache_date=" + today);
+           }
+       }
+    });       
+</script>
+  
+
+         
+
+
+ 
+
+        <script src="https://www.royceinvest.com/assets/js/homepage.js"></script>
+  
+
+        
+ 
+<script type="text/javascript">
+//<![CDATA[
+var Page_Validators =  new Array(document.getElementById("ctl01_RequiredLoginEmail"), document.getElementById("ctl01_RegularExpressionValidator6"), document.getElementById("Lightboxmodal_RequiredFieldValidator12"), document.getElementById("Lightboxmodal_RegularExpressionValidator8"), document.getElementById("Lightboxmodal_RequiredFieldValidatorEmailRegister"), document.getElementById("Lightboxmodal_RegularExpressionValidator3"), document.getElementById("Lightboxmodal_RequiredFieldValidator3"), document.getElementById("Lightboxmodal_RegularExpressionValidator4"), document.getElementById("Lightboxmodal_RequiredFieldValidator4"), document.getElementById("Lightboxmodal_RequiredFieldValidator5"), document.getElementById("Lightboxmodal_RequiredFieldValidator2"), document.getElementById("Lightboxmodal_StateCompareValidator"), document.getElementById("Lightboxmodal_RegularExpressionValidatorPhone"), document.getElementById("Lightboxmodal_RequiredFieldValidator8"), document.getElementById("Lightboxmodal_RegularExpressionValidator6"), document.getElementById("Lightboxmodal_RequiredFieldValidator9"), document.getElementById("Lightboxmodal_RequiredFieldValidator10"), document.getElementById("Lightboxmodal_RequiredFieldValidator11"), document.getElementById("Lightboxmodal_CompareValidator1"), document.getElementById("Lightboxmodal_RegularExpressionValidator7"), document.getElementById("Lightboxmodal_RequiredFieldValidator13"), document.getElementById("Lightboxmodal_RegularExpressionValidator9"), document.getElementById("Lightboxmodal_RequiredFieldValidator14"), document.getElementById("Lightboxmodal_RequiredFieldValidator15"), document.getElementById("Lightboxmodal_RequiredFieldValidator16"), document.getElementById("Lightboxmodal_RegularExpressionValidator1"), document.getElementById("Lightboxmodal_RequiredFieldValidator17"), document.getElementById("Lightboxmodal_CompareValidator2"), document.getElementById("Lightboxmodal_RegularExpressionValidator2"));
+//]]>
+</script>
+
+<script type="text/javascript">
+//<![CDATA[
+var ctl01_RequiredLoginEmail = document.all ? document.all["ctl01_RequiredLoginEmail"] : document.getElementById("ctl01_RequiredLoginEmail");
+ctl01_RequiredLoginEmail.controltovalidate = "ctl01_TextBoxUserName";
+ctl01_RequiredLoginEmail.errormessage = "Please enter an email";
+ctl01_RequiredLoginEmail.display = "Dynamic";
+ctl01_RequiredLoginEmail.validationGroup = "Login";
+ctl01_RequiredLoginEmail.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ctl01_RequiredLoginEmail.initialvalue = "";
+var ctl01_RegularExpressionValidator6 = document.all ? document.all["ctl01_RegularExpressionValidator6"] : document.getElementById("ctl01_RegularExpressionValidator6");
+ctl01_RegularExpressionValidator6.controltovalidate = "ctl01_TextBoxUserName";
+ctl01_RegularExpressionValidator6.errormessage = "Email must be in name@domain.com format";
+ctl01_RegularExpressionValidator6.display = "Dynamic";
+ctl01_RegularExpressionValidator6.validationGroup = "Login";
+ctl01_RegularExpressionValidator6.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+ctl01_RegularExpressionValidator6.validationexpression = "\\w+([-+.\']\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*";
+var Lightboxmodal_RequiredFieldValidator12 = document.all ? document.all["Lightboxmodal_RequiredFieldValidator12"] : document.getElementById("Lightboxmodal_RequiredFieldValidator12");
+Lightboxmodal_RequiredFieldValidator12.controltovalidate = "Lightboxmodal_txtProactiveEmail";
+Lightboxmodal_RequiredFieldValidator12.errormessage = "Email cannot be blank";
+Lightboxmodal_RequiredFieldValidator12.display = "Dynamic";
+Lightboxmodal_RequiredFieldValidator12.validationGroup = "ProactiveRegisterValidation";
+Lightboxmodal_RequiredFieldValidator12.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+Lightboxmodal_RequiredFieldValidator12.initialvalue = "";
+var Lightboxmodal_RegularExpressionValidator8 = document.all ? document.all["Lightboxmodal_RegularExpressionValidator8"] : document.getElementById("Lightboxmodal_RegularExpressionValidator8");
+Lightboxmodal_RegularExpressionValidator8.controltovalidate = "Lightboxmodal_txtProactiveEmail";
+Lightboxmodal_RegularExpressionValidator8.errormessage = "Email must be in name@domain.com format";
+Lightboxmodal_RegularExpressionValidator8.display = "Dynamic";
+Lightboxmodal_RegularExpressionValidator8.validationGroup = "ProactiveRegisterValidation";
+Lightboxmodal_RegularExpressionValidator8.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+Lightboxmodal_RegularExpressionValidator8.validationexpression = "\\w+([-+.\']\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*";
+var Lightboxmodal_RequiredFieldValidatorEmailRegister = document.all ? document.all["Lightboxmodal_RequiredFieldValidatorEmailRegister"] : document.getElementById("Lightboxmodal_RequiredFieldValidatorEmailRegister");
+Lightboxmodal_RequiredFieldValidatorEmailRegister.controltovalidate = "Lightboxmodal_txtUserEmail";
+Lightboxmodal_RequiredFieldValidatorEmailRegister.errormessage = "Email cannot be blank";
+Lightboxmodal_RequiredFieldValidatorEmailRegister.display = "Dynamic";
+Lightboxmodal_RequiredFieldValidatorEmailRegister.validationGroup = "RegisterValidation";
+Lightboxmodal_RequiredFieldValidatorEmailRegister.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+Lightboxmodal_RequiredFieldValidatorEmailRegister.initialvalue = "";
+var Lightboxmodal_RegularExpressionValidator3 = document.all ? document.all["Lightboxmodal_RegularExpressionValidator3"] : document.getElementById("Lightboxmodal_RegularExpressionValidator3");
+Lightboxmodal_RegularExpressionValidator3.controltovalidate = "Lightboxmodal_txtUserEmail";
+Lightboxmodal_RegularExpressionValidator3.errormessage = "Email must be in name@domain.com format";
+Lightboxmodal_RegularExpressionValidator3.display = "Dynamic";
+Lightboxmodal_RegularExpressionValidator3.validationGroup = "RegisterValidation";
+Lightboxmodal_RegularExpressionValidator3.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+Lightboxmodal_RegularExpressionValidator3.validationexpression = "\\w+([-+.\']\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*";
+var Lightboxmodal_RequiredFieldValidator3 = document.all ? document.all["Lightboxmodal_RequiredFieldValidator3"] : document.getElementById("Lightboxmodal_RequiredFieldValidator3");
+Lightboxmodal_RequiredFieldValidator3.controltovalidate = "Lightboxmodal_txtVerifyEmail";
+Lightboxmodal_RequiredFieldValidator3.errormessage = "Email Required";
+Lightboxmodal_RequiredFieldValidator3.display = "Dynamic";
+Lightboxmodal_RequiredFieldValidator3.validationGroup = "VerifynRegisterValGroup";
+Lightboxmodal_RequiredFieldValidator3.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+Lightboxmodal_RequiredFieldValidator3.initialvalue = "";
+var Lightboxmodal_RegularExpressionValidator4 = document.all ? document.all["Lightboxmodal_RegularExpressionValidator4"] : document.getElementById("Lightboxmodal_RegularExpressionValidator4");
+Lightboxmodal_RegularExpressionValidator4.controltovalidate = "Lightboxmodal_txtVerifyEmail";
+Lightboxmodal_RegularExpressionValidator4.errormessage = "Email must be in name@domain.com format";
+Lightboxmodal_RegularExpressionValidator4.display = "Dynamic";
+Lightboxmodal_RegularExpressionValidator4.validationGroup = "VerifynRegisterValGroup";
+Lightboxmodal_RegularExpressionValidator4.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+Lightboxmodal_RegularExpressionValidator4.validationexpression = "\\w+([-+.\']\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*";
+var Lightboxmodal_RequiredFieldValidator4 = document.all ? document.all["Lightboxmodal_RequiredFieldValidator4"] : document.getElementById("Lightboxmodal_RequiredFieldValidator4");
+Lightboxmodal_RequiredFieldValidator4.controltovalidate = "Lightboxmodal_txtVerifyFirstName";
+Lightboxmodal_RequiredFieldValidator4.errormessage = "First Name Required";
+Lightboxmodal_RequiredFieldValidator4.display = "Dynamic";
+Lightboxmodal_RequiredFieldValidator4.validationGroup = "VerifynRegisterValGroup";
+Lightboxmodal_RequiredFieldValidator4.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+Lightboxmodal_RequiredFieldValidator4.initialvalue = "";
+var Lightboxmodal_RequiredFieldValidator5 = document.all ? document.all["Lightboxmodal_RequiredFieldValidator5"] : document.getElementById("Lightboxmodal_RequiredFieldValidator5");
+Lightboxmodal_RequiredFieldValidator5.controltovalidate = "Lightboxmodal_txtVerifyLastName";
+Lightboxmodal_RequiredFieldValidator5.errormessage = "Last Name Required";
+Lightboxmodal_RequiredFieldValidator5.display = "Dynamic";
+Lightboxmodal_RequiredFieldValidator5.validationGroup = "VerifynRegisterValGroup";
+Lightboxmodal_RequiredFieldValidator5.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+Lightboxmodal_RequiredFieldValidator5.initialvalue = "";
+var Lightboxmodal_RequiredFieldValidator2 = document.all ? document.all["Lightboxmodal_RequiredFieldValidator2"] : document.getElementById("Lightboxmodal_RequiredFieldValidator2");
+Lightboxmodal_RequiredFieldValidator2.controltovalidate = "Lightboxmodal_TextBoxCompany";
+Lightboxmodal_RequiredFieldValidator2.errormessage = "Company Required";
+Lightboxmodal_RequiredFieldValidator2.display = "Dynamic";
+Lightboxmodal_RequiredFieldValidator2.validationGroup = "VerifynRegisterValGroup";
+Lightboxmodal_RequiredFieldValidator2.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+Lightboxmodal_RequiredFieldValidator2.initialvalue = "";
+var Lightboxmodal_StateCompareValidator = document.all ? document.all["Lightboxmodal_StateCompareValidator"] : document.getElementById("Lightboxmodal_StateCompareValidator");
+Lightboxmodal_StateCompareValidator.controltovalidate = "Lightboxmodal_DropDownListState";
+Lightboxmodal_StateCompareValidator.errormessage = "State Required";
+Lightboxmodal_StateCompareValidator.display = "Dynamic";
+Lightboxmodal_StateCompareValidator.validationGroup = "VerifynRegisterValGroup";
+Lightboxmodal_StateCompareValidator.evaluationfunction = "CompareValidatorEvaluateIsValid";
+Lightboxmodal_StateCompareValidator.valuetocompare = "Choose State";
+Lightboxmodal_StateCompareValidator.operator = "NotEqual";
+var Lightboxmodal_RegularExpressionValidatorPhone = document.all ? document.all["Lightboxmodal_RegularExpressionValidatorPhone"] : document.getElementById("Lightboxmodal_RegularExpressionValidatorPhone");
+Lightboxmodal_RegularExpressionValidatorPhone.controltovalidate = "Lightboxmodal_TextBoxPhone";
+Lightboxmodal_RegularExpressionValidatorPhone.errormessage = "Invalid Phone Number";
+Lightboxmodal_RegularExpressionValidatorPhone.display = "Dynamic";
+Lightboxmodal_RegularExpressionValidatorPhone.validationGroup = "VerifynRegisterValGroup";
+Lightboxmodal_RegularExpressionValidatorPhone.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+Lightboxmodal_RegularExpressionValidatorPhone.validationexpression = "((\\(\\d{3}\\) ?)|(\\d{3}-))?\\d{3}-\\d{4}";
+var Lightboxmodal_RequiredFieldValidator8 = document.all ? document.all["Lightboxmodal_RequiredFieldValidator8"] : document.getElementById("Lightboxmodal_RequiredFieldValidator8");
+Lightboxmodal_RequiredFieldValidator8.controltovalidate = "Lightboxmodal_txtUpdateEmail";
+Lightboxmodal_RequiredFieldValidator8.errormessage = "Email Required";
+Lightboxmodal_RequiredFieldValidator8.display = "Dynamic";
+Lightboxmodal_RequiredFieldValidator8.validationGroup = "UpdateValGroup";
+Lightboxmodal_RequiredFieldValidator8.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+Lightboxmodal_RequiredFieldValidator8.initialvalue = "";
+var Lightboxmodal_RegularExpressionValidator6 = document.all ? document.all["Lightboxmodal_RegularExpressionValidator6"] : document.getElementById("Lightboxmodal_RegularExpressionValidator6");
+Lightboxmodal_RegularExpressionValidator6.controltovalidate = "Lightboxmodal_txtUpdateEmail";
+Lightboxmodal_RegularExpressionValidator6.errormessage = "Email must be in name@domain.com format";
+Lightboxmodal_RegularExpressionValidator6.display = "Dynamic";
+Lightboxmodal_RegularExpressionValidator6.validationGroup = "UpdateValGroup";
+Lightboxmodal_RegularExpressionValidator6.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+Lightboxmodal_RegularExpressionValidator6.validationexpression = "\\w+([-+.\']\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*";
+var Lightboxmodal_RequiredFieldValidator9 = document.all ? document.all["Lightboxmodal_RequiredFieldValidator9"] : document.getElementById("Lightboxmodal_RequiredFieldValidator9");
+Lightboxmodal_RequiredFieldValidator9.controltovalidate = "Lightboxmodal_txtUpdateFirstName";
+Lightboxmodal_RequiredFieldValidator9.errormessage = "First Name Required";
+Lightboxmodal_RequiredFieldValidator9.display = "Dynamic";
+Lightboxmodal_RequiredFieldValidator9.validationGroup = "UpdateValGroup";
+Lightboxmodal_RequiredFieldValidator9.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+Lightboxmodal_RequiredFieldValidator9.initialvalue = "";
+var Lightboxmodal_RequiredFieldValidator10 = document.all ? document.all["Lightboxmodal_RequiredFieldValidator10"] : document.getElementById("Lightboxmodal_RequiredFieldValidator10");
+Lightboxmodal_RequiredFieldValidator10.controltovalidate = "Lightboxmodal_txtUpdateLastName";
+Lightboxmodal_RequiredFieldValidator10.errormessage = "Last Name Required";
+Lightboxmodal_RequiredFieldValidator10.display = "Dynamic";
+Lightboxmodal_RequiredFieldValidator10.validationGroup = "UpdateValGroup";
+Lightboxmodal_RequiredFieldValidator10.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+Lightboxmodal_RequiredFieldValidator10.initialvalue = "";
+var Lightboxmodal_RequiredFieldValidator11 = document.all ? document.all["Lightboxmodal_RequiredFieldValidator11"] : document.getElementById("Lightboxmodal_RequiredFieldValidator11");
+Lightboxmodal_RequiredFieldValidator11.controltovalidate = "Lightboxmodal_txtUpdateCompany";
+Lightboxmodal_RequiredFieldValidator11.errormessage = "Company Required";
+Lightboxmodal_RequiredFieldValidator11.display = "Dynamic";
+Lightboxmodal_RequiredFieldValidator11.validationGroup = "UpdateValGroup";
+Lightboxmodal_RequiredFieldValidator11.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+Lightboxmodal_RequiredFieldValidator11.initialvalue = "";
+var Lightboxmodal_CompareValidator1 = document.all ? document.all["Lightboxmodal_CompareValidator1"] : document.getElementById("Lightboxmodal_CompareValidator1");
+Lightboxmodal_CompareValidator1.controltovalidate = "Lightboxmodal_listUpdateState";
+Lightboxmodal_CompareValidator1.errormessage = "State Required";
+Lightboxmodal_CompareValidator1.display = "Dynamic";
+Lightboxmodal_CompareValidator1.validationGroup = "UpdateValGroup";
+Lightboxmodal_CompareValidator1.evaluationfunction = "CompareValidatorEvaluateIsValid";
+Lightboxmodal_CompareValidator1.valuetocompare = "Choose State";
+Lightboxmodal_CompareValidator1.operator = "NotEqual";
+var Lightboxmodal_RegularExpressionValidator7 = document.all ? document.all["Lightboxmodal_RegularExpressionValidator7"] : document.getElementById("Lightboxmodal_RegularExpressionValidator7");
+Lightboxmodal_RegularExpressionValidator7.controltovalidate = "Lightboxmodal_txtUpdatePhone";
+Lightboxmodal_RegularExpressionValidator7.errormessage = "Invalid Phone Number";
+Lightboxmodal_RegularExpressionValidator7.display = "Dynamic";
+Lightboxmodal_RegularExpressionValidator7.validationGroup = "UpdateValGroup";
+Lightboxmodal_RegularExpressionValidator7.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+Lightboxmodal_RegularExpressionValidator7.validationexpression = "((\\(\\d{3}\\) ?)|(\\d{3}-))?\\d{3}-\\d{4}";
+var Lightboxmodal_RequiredFieldValidator13 = document.all ? document.all["Lightboxmodal_RequiredFieldValidator13"] : document.getElementById("Lightboxmodal_RequiredFieldValidator13");
+Lightboxmodal_RequiredFieldValidator13.controltovalidate = "Lightboxmodal_txtEmailCampaign";
+Lightboxmodal_RequiredFieldValidator13.errormessage = "Email Required";
+Lightboxmodal_RequiredFieldValidator13.display = "Dynamic";
+Lightboxmodal_RequiredFieldValidator13.validationGroup = "CampaignValGroup";
+Lightboxmodal_RequiredFieldValidator13.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+Lightboxmodal_RequiredFieldValidator13.initialvalue = "";
+var Lightboxmodal_RegularExpressionValidator9 = document.all ? document.all["Lightboxmodal_RegularExpressionValidator9"] : document.getElementById("Lightboxmodal_RegularExpressionValidator9");
+Lightboxmodal_RegularExpressionValidator9.controltovalidate = "Lightboxmodal_txtEmailCampaign";
+Lightboxmodal_RegularExpressionValidator9.errormessage = "Email must be in name@domain.com format";
+Lightboxmodal_RegularExpressionValidator9.display = "Dynamic";
+Lightboxmodal_RegularExpressionValidator9.validationGroup = "CampaignValGroup";
+Lightboxmodal_RegularExpressionValidator9.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+Lightboxmodal_RegularExpressionValidator9.validationexpression = "\\w+([-+.\']\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*";
+var Lightboxmodal_RequiredFieldValidator14 = document.all ? document.all["Lightboxmodal_RequiredFieldValidator14"] : document.getElementById("Lightboxmodal_RequiredFieldValidator14");
+Lightboxmodal_RequiredFieldValidator14.controltovalidate = "Lightboxmodal_txtRIAFirstName";
+Lightboxmodal_RequiredFieldValidator14.errormessage = "First Name Required";
+Lightboxmodal_RequiredFieldValidator14.display = "Dynamic";
+Lightboxmodal_RequiredFieldValidator14.validationGroup = "ValGroup";
+Lightboxmodal_RequiredFieldValidator14.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+Lightboxmodal_RequiredFieldValidator14.initialvalue = "";
+var Lightboxmodal_RequiredFieldValidator15 = document.all ? document.all["Lightboxmodal_RequiredFieldValidator15"] : document.getElementById("Lightboxmodal_RequiredFieldValidator15");
+Lightboxmodal_RequiredFieldValidator15.controltovalidate = "Lightboxmodal_txtRIALastName";
+Lightboxmodal_RequiredFieldValidator15.errormessage = "Last Name Required";
+Lightboxmodal_RequiredFieldValidator15.display = "Dynamic";
+Lightboxmodal_RequiredFieldValidator15.validationGroup = "ValGroup";
+Lightboxmodal_RequiredFieldValidator15.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+Lightboxmodal_RequiredFieldValidator15.initialvalue = "";
+var Lightboxmodal_RequiredFieldValidator16 = document.all ? document.all["Lightboxmodal_RequiredFieldValidator16"] : document.getElementById("Lightboxmodal_RequiredFieldValidator16");
+Lightboxmodal_RequiredFieldValidator16.controltovalidate = "Lightboxmodal_txtRIAEmail";
+Lightboxmodal_RequiredFieldValidator16.errormessage = "Email Required";
+Lightboxmodal_RequiredFieldValidator16.display = "Dynamic";
+Lightboxmodal_RequiredFieldValidator16.validationGroup = "ValGroup";
+Lightboxmodal_RequiredFieldValidator16.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+Lightboxmodal_RequiredFieldValidator16.initialvalue = "";
+var Lightboxmodal_RegularExpressionValidator1 = document.all ? document.all["Lightboxmodal_RegularExpressionValidator1"] : document.getElementById("Lightboxmodal_RegularExpressionValidator1");
+Lightboxmodal_RegularExpressionValidator1.controltovalidate = "Lightboxmodal_txtRIAEmail";
+Lightboxmodal_RegularExpressionValidator1.errormessage = "Email must be in name@domain.com format";
+Lightboxmodal_RegularExpressionValidator1.display = "Dynamic";
+Lightboxmodal_RegularExpressionValidator1.validationGroup = "ValGroup";
+Lightboxmodal_RegularExpressionValidator1.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+Lightboxmodal_RegularExpressionValidator1.validationexpression = "\\w+([-+.\']\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*";
+var Lightboxmodal_RequiredFieldValidator17 = document.all ? document.all["Lightboxmodal_RequiredFieldValidator17"] : document.getElementById("Lightboxmodal_RequiredFieldValidator17");
+Lightboxmodal_RequiredFieldValidator17.controltovalidate = "Lightboxmodal_txtRIACompany";
+Lightboxmodal_RequiredFieldValidator17.errormessage = "Company Required";
+Lightboxmodal_RequiredFieldValidator17.display = "Dynamic";
+Lightboxmodal_RequiredFieldValidator17.validationGroup = "ValGroup";
+Lightboxmodal_RequiredFieldValidator17.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+Lightboxmodal_RequiredFieldValidator17.initialvalue = "";
+var Lightboxmodal_CompareValidator2 = document.all ? document.all["Lightboxmodal_CompareValidator2"] : document.getElementById("Lightboxmodal_CompareValidator2");
+Lightboxmodal_CompareValidator2.controltovalidate = "Lightboxmodal_DDLRiaState";
+Lightboxmodal_CompareValidator2.errormessage = "State Required";
+Lightboxmodal_CompareValidator2.display = "Dynamic";
+Lightboxmodal_CompareValidator2.validationGroup = "ValGroup";
+Lightboxmodal_CompareValidator2.evaluationfunction = "CompareValidatorEvaluateIsValid";
+Lightboxmodal_CompareValidator2.valuetocompare = "Choose State";
+Lightboxmodal_CompareValidator2.operator = "NotEqual";
+var Lightboxmodal_RegularExpressionValidator2 = document.all ? document.all["Lightboxmodal_RegularExpressionValidator2"] : document.getElementById("Lightboxmodal_RegularExpressionValidator2");
+Lightboxmodal_RegularExpressionValidator2.controltovalidate = "Lightboxmodal_txtCommentEmail";
+Lightboxmodal_RegularExpressionValidator2.errormessage = "Email must be in name@domain.com format";
+Lightboxmodal_RegularExpressionValidator2.display = "Dynamic";
+Lightboxmodal_RegularExpressionValidator2.validationGroup = "val1";
+Lightboxmodal_RegularExpressionValidator2.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+Lightboxmodal_RegularExpressionValidator2.validationexpression = "\\w+([-+.\']\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*";
+//]]>
+</script>
+
+
+<script type="text/javascript">
+//<![CDATA[
+
+var Page_ValidationActive = false;
+if (typeof(ValidatorOnLoad) == "function") {
+    ValidatorOnLoad();
+}
+
+function ValidatorOnSubmit() {
+    if (Page_ValidationActive) {
+        return ValidatorCommonOnSubmit();
+    }
+    else {
+        return true;
+    }
+}
+        
+document.getElementById('ctl01_RequiredLoginEmail').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ctl01_RequiredLoginEmail'));
+}
+
+document.getElementById('ctl01_RegularExpressionValidator6').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ctl01_RegularExpressionValidator6'));
+}
+
+document.getElementById('Lightboxmodal_RequiredFieldValidator12').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RequiredFieldValidator12'));
+}
+
+document.getElementById('Lightboxmodal_RegularExpressionValidator8').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RegularExpressionValidator8'));
+}
+
+document.getElementById('Lightboxmodal_RequiredFieldValidatorEmailRegister').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RequiredFieldValidatorEmailRegister'));
+}
+
+document.getElementById('Lightboxmodal_RegularExpressionValidator3').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RegularExpressionValidator3'));
+}
+
+document.getElementById('Lightboxmodal_RequiredFieldValidator3').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RequiredFieldValidator3'));
+}
+
+document.getElementById('Lightboxmodal_RegularExpressionValidator4').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RegularExpressionValidator4'));
+}
+
+document.getElementById('Lightboxmodal_RequiredFieldValidator4').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RequiredFieldValidator4'));
+}
+
+document.getElementById('Lightboxmodal_RequiredFieldValidator5').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RequiredFieldValidator5'));
+}
+
+document.getElementById('Lightboxmodal_RequiredFieldValidator2').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RequiredFieldValidator2'));
+}
+
+document.getElementById('Lightboxmodal_StateCompareValidator').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_StateCompareValidator'));
+}
+
+document.getElementById('Lightboxmodal_RegularExpressionValidatorPhone').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RegularExpressionValidatorPhone'));
+}
+
+document.getElementById('Lightboxmodal_RequiredFieldValidator8').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RequiredFieldValidator8'));
+}
+
+document.getElementById('Lightboxmodal_RegularExpressionValidator6').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RegularExpressionValidator6'));
+}
+
+document.getElementById('Lightboxmodal_RequiredFieldValidator9').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RequiredFieldValidator9'));
+}
+
+document.getElementById('Lightboxmodal_RequiredFieldValidator10').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RequiredFieldValidator10'));
+}
+
+document.getElementById('Lightboxmodal_RequiredFieldValidator11').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RequiredFieldValidator11'));
+}
+
+document.getElementById('Lightboxmodal_CompareValidator1').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_CompareValidator1'));
+}
+
+document.getElementById('Lightboxmodal_RegularExpressionValidator7').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RegularExpressionValidator7'));
+}
+
+document.getElementById('Lightboxmodal_RequiredFieldValidator13').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RequiredFieldValidator13'));
+}
+
+document.getElementById('Lightboxmodal_RegularExpressionValidator9').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RegularExpressionValidator9'));
+}
+
+document.getElementById('Lightboxmodal_RequiredFieldValidator14').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RequiredFieldValidator14'));
+}
+
+document.getElementById('Lightboxmodal_RequiredFieldValidator15').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RequiredFieldValidator15'));
+}
+
+document.getElementById('Lightboxmodal_RequiredFieldValidator16').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RequiredFieldValidator16'));
+}
+
+document.getElementById('Lightboxmodal_RegularExpressionValidator1').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RegularExpressionValidator1'));
+}
+
+document.getElementById('Lightboxmodal_RequiredFieldValidator17').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RequiredFieldValidator17'));
+}
+
+document.getElementById('Lightboxmodal_CompareValidator2').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_CompareValidator2'));
+}
+
+document.getElementById('Lightboxmodal_RegularExpressionValidator2').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('Lightboxmodal_RegularExpressionValidator2'));
+}
+//]]>
+</script>
+</form>
+ 
+
+
+        
+ 
+</body>
+</html>

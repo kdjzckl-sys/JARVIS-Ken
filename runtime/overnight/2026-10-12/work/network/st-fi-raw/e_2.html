@@ -1,0 +1,693 @@
+
+<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-ie">
+<head><title>
+	InspereX - Fixed Income
+</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    
+    <meta name="description" content="InspereX is&nbsp;a market leader in developing and marketing fixed-income securities products designed for the individual investor. InspereX&rsquo;s proprietary online issuer interface and broad, tech-enabled distribution platforms power the capital markets.&nbsp;" />
+    <meta name="keywords" content="Corporate Notes, Corporates, InterNotes, Incapital, incapital europe, Investment bank, bonds, bond, eurobond, euro-bonds, euro-bond, financial products, fixed income, individual investor, syndicate, structured products, eLinx, iLinx, e-LINX, i-LINX, reconvs, pros, inflation-protected, inflation protected, reverse convertible, reverse exchangeable, reverse exchangable, structured notes, Market-Linked Products, CDs, CD's, IPIs, incapnet, ladderbuilder, bond laddering, chicago, ft. lauderdale, florida, London, municipal bonds, muni-bonds, munibonds, munis, incapital us, incapital u.s., tom ricketts, john Radtke, zero coupon, zero coupon bonds, CMO, mortgage backed securities, principal protected notes, principal protected, exchange traded notes, ETN, ETNs, financial industry, financial companies, financial markets, bond market, asset backed securities, corporate bonds, corporate bond" />
+    <meta name="CODE_LANGUAGE" content="C#" /><meta name="vs_defaultClientScript" content="JavaScript" /><meta name="vs_targetSchema" content="http://schemas.microsoft.com/intellisense/ie5" /><meta property="og:title" /><meta property="og:description" /><meta property="og:image" /><meta property="og:type" /><meta name="twitter:card" content="summary_large_image" />
+    <!--[if Opera ]> <body class="opera"> <![endif]-->
+    <!--[if lt IE 7 ]> <body class="ie6"> <![endif]-->
+    <!--[if IE 7 ]> <body class="ie7"> <![endif]-->
+    <!--[if IE 8 ]> <body class="ie8"> <![endif]-->
+    <!--[if IE 9 ]> <body class="ie9"> <![endif]-->
+    <!--[if IE 10 ]> <body class="ie9"> <![endif]-->
+    <!--[if IE 11 ]> <body class="ie9"> <![endif]-->
+    <!--[if (gt IE 9)|!(IE)]><!-->
+    <html class="ie9">
+    <!--<![endif]-->
+    <!--[if lt IE 9]><script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+    <link rel="stylesheet" type="text/css" media="screen, projection" href="/css/styles.css?r=2601E557FBD123AB3C60F22418656470" /><link rel="stylesheet" type="text/css" href="../css/Global/calendar-blue.css" media="screen,projection" /><link rel="stylesheet" type="text/css" href="../css/Incapital/incapital.helper.css" media="screen,projection" /><link rel="stylesheet" type="text/css" media="print" href="/css/print.css?r=B6D288354E6D23CBD380F8866036A49D" />
+    <script type="text/javascript" src="/js/global/jquery-1.7.1.min.js"></script>
+    <script type="text/javascript" src="/js/global/jquery.dynDateTime.min.js"></script>
+    <script src="//platform.linkedin.com/in.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/global/calendar-en.min.js"></script>
+    <script type="text/javascript">
+        (function () { var b, a, u; a = document.createElement("script"); a.type = "text/javascript"; a.async = true; u = (window.location.protocol === "https:" ? "https://sadmin." : "http://admin.") + "brightcove.com/js/BrightcoveExperiences.js"; a.src = u; b = document.getElementsByTagName("script")[0]; return b.parentNode.insertBefore(a, b) })();
+        $("a").each(function () {
+            if (window.location.href == this.href)
+                this.onclick = function () { return false };
+        });
+        function SearchResults(GoalId) {
+            var postUrl = "/services/SitecoreAnalyticsService.svc/TriggerGoal";
+            var data = JSON.stringify({
+                GoalId: GoalId
+            });
+            jQuery.ajax({
+                type: "POST",
+                url: postUrl,
+                data: data,
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (msg) {
+                    if (msg != null && msg.d != null) {
+                        if (msg.d == "Success") {
+                        }
+                    }
+                }
+            });
+        }
+
+    </script>
+    <script type="text/javascript" src="/js/Global/jquery.noconflict.js"></script>
+    <script type="text/javascript" src="/js/Global/incapital.jquery.dialog.helper.js"></script>
+    <link rel="stylesheet" href="https://use.typekit.net/lfu3rep.css" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" /><script type="text/javascript" src="/js/main_scripts.js?r=7B7393987FEA0B0F5F8A6B90CB30D162"></script><script type="text/javascript" src="/js/legacyscripts.js?r=FFEB133661E5DC906C99D2B0D58B5888"></script>
+<meta name="VIcurrentDateTime" content="639274637253612901" />
+<script type="text/javascript" src="/layouts/system/VisitorIdentification.js"></script>
+<script language="javascript" type="text/javascript" src="/sitecore/shell/Controls/Lib/jQuery/jquery.js" ></script>
+<script language="javascript" type="text/javascript" src="/sitecore modules/Web/MediaFramework/js/fancybox/jquery.fancybox-1.3.4.pack.js" ></script>
+<script language="javascript" type="text/javascript" src="/sitecore modules/Web/MediaFramework/js/mediaframework.js" ></script>
+<link rel="Stylesheet" href="/sitecore modules/Web/MediaFramework/js/fancybox/jquery.fancybox-1.3.4.css" />
+<link rel="shortcut icon" href="/Favicon/website/favicon.ico" /></head>
+<body id='internalpages'>
+    <a name="top"></a>
+    <form method="post" action="/Our_Team/Fixed_Income.aspx" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZAk0VePOFBWz4qHFiUzr5oFOTeCw4n0vdbNN-Ixyuyz66e7eBB0xhEi_t9Wln9ZTNg2&amp;t=639202416265548063" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LQGIvFQp9oCpFLScgDAakwggYA3MK8MKkRLqvmWloEW53pIVVJ1vKn8YMzkcpubYj-mM6UnxO_42y31-VQidjGJqtQnrbxmM2TJ25P0T5GBg0&amp;t=7f16157c" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScLiM8tdFhr8Va4aJ1Nq4mDARdUTlr3kZW7wFfcuF_I9sq1g_gQ0v0Pxj_l7Gf5OcUZ3Wgp9cG0yDK2zngqGtu0ZIvYxCW3zr3wvIXk79hOmm0&amp;t=7f16157c" type="text/javascript"></script>
+<script src="../services/SitecoreContentService.asmx/js" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="94CF770F" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="3JQpPLpWPZ24NvNC8DJvrbJJZjf5JWc6Xf1KtdEFxZMPa0LO9liiMN5NrPVLktMdh1+qPE6jx16OZQh30H0n8vzq9Vqkn3vIQ+Qho9LCoPXt2pbaxA2CY5Qisxq8It2blX78Rwta9axMGJD/7urkNowRLER9PES5mXpeQxfMTPjBukvCCZNda7TvWzzdw0BXXza4+1WxElKU2j0jz7xSAjc0aSvUZJYxzOP/CvGtcHyuoqU02V/0To6xCtyqJDbqQnxjtLjYsAuCr1P2j05WhhyV4WJughVk982scqwgyuJfakLg72+eOGYExOanqnWPVbkO7oWVopXJXTrDmmbzTg==" />
+</div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sm', 'form1', [], [], [], 90, '');
+//]]>
+</script>
+
+        
+        <input type="hidden" name="HiddenTargetShow" id="HiddenTargetShow" />
+        
+        
+        <div id="overlay" class="hidden" style="height: 100%; width: 100%; position: fixed; left: 0px; color: #000000; top: 0px; z-index: 5002;"></div>
+        <div id="emailmodaloverlay" class="hidden" style="height: 100%; width: 100%; position: fixed; left: 0px; color: #000000; top: 0px; z-index: 5002;"></div>
+        <div class="wrapper">
+            <script type="text/javascript">jQuery = $j.noConflict();</script>
+            <div class="page">
+                
+                <div class="header">
+                    <div class="title">
+                        <a href="/">
+                            <img src="/-/media/Images/InspereX/Logos/Insperex-Logo-Top-Main.ashx?h=63&amp;la=en&amp;w=300&amp;hash=4FC52299EFE8AC43F6F02C8A339A6827B1E6F35B" alt="InspereX Logo" width="300" height="63" />
+                        </a>
+                        <div class="print-logo">
+                            <img src="/-/media/Images/InspereX/Logos/InspereX-Print-Logo.ashx?h=95&amp;la=en&amp;w=960&amp;hash=439BDFAE6B2F4DC4D13C1616A282912A518C9339" alt="InspereX " width="960" height="95" />
+                        </div>
+                    </div>
+                    <div class="topmenus">
+                        <div class="globalnav">
+                            
+<style type="text/css">
+    a.aspNetDisabled {
+    text-decoration: none;
+    background: transparent;
+    color: #9c9a9a !important;
+}
+    </style>
+
+        <ul>
+            
+        <li><a href="/About/Contact_Us.aspx">Contact Us</a></li>
+    
+        <li><a href="/Products_and_Offerings/Current_New_Issues.aspx">Current New Issues</a></li>
+    
+        <li><a href="/Tools_and_Resources/Search_Offerings.aspx">Search Offerings</a></li>
+    
+            <li class="login2">
+                
+
+<script src="/js/global/jquery-1.7.1.min.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+    // Helper functions for PKCE (same as your current ones)
+    function generateCodeVerifier() {
+        const array = new Uint8Array(64);
+        window.crypto.getRandomValues(array);
+        return btoa(String.fromCharCode(...array))
+            .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    async function generateCodeChallenge(codeVerifier) {
+        const data = new TextEncoder().encode(codeVerifier);
+        const digest = await window.crypto.subtle.digest('SHA-256', data);
+        const base64String = btoa(String.fromCharCode(...new Uint8Array(digest)))
+            .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        return base64String;
+    }
+
+    function getRandomState() {
+        return Math.random().toString(36).substring(2);
+    }
+
+    async function LoginUser() {
+        var authority = 'https://sso.incapital.com/identity';
+        var ClientId = 'incapital.com';
+        var redirectUrl = window.location.protocol + "//" + window.location.hostname + "/callback.aspx";
+
+        // Generate PKCE values
+        const codeVerifier = generateCodeVerifier();
+        const codeChallenge = await generateCodeChallenge(codeVerifier);
+        const state = getRandomState();
+
+        // Save PKCE verifier and state
+        sessionStorage.setItem('pkce_code_verifier', codeVerifier);
+        sessionStorage.setItem('pkce_state', state);
+
+        // Save original route for redirect after login
+        sessionStorage.authState_originalRoute = window.location.href;
+        if (window.localStorage) {
+            localStorage.setItem('authState_originalRoute', window.location.href);
+        }
+
+        // Redirect user to authorize endpoint with PKCE
+        const params = new URLSearchParams({
+            client_id: ClientId,
+            response_type: 'code',
+            scope: 'openid profile email',
+            redirect_uri: redirectUrl,
+            code_challenge: codeChallenge,
+            code_challenge_method: 'S256',
+            state: state
+        });
+
+        window.location = authority + '/connect/authorize?' + params.toString();
+    }
+
+    function LogOff() {
+        var postUrl = "/services/WhiteLabelUserAuthentication.asmx/LogOut";
+
+        jQuery.ajax({
+            type: "POST",
+            url: postUrl,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (msg) {
+                if (msg && msg.d === "Success") {
+                    var idToken = sessionStorage.getItem('id_token');
+
+                    // Clear all storage
+                    sessionStorage.clear();
+                    localStorage.removeItem('authState_originalRoute');
+
+                    // Clear cookies (optional, adjust as needed)
+                    document.cookie.split(";").forEach(function (c) {
+                        document.cookie = c
+                            .replace(/^ +/, "")
+                            .replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");
+                    });
+
+                    if (idToken) {
+                        var authority = 'https://sso.incapital.com/identity';
+                        var postLogoutRedirectUri = window.location.protocol + "//" + window.location.hostname;
+
+                        // Build logout URL (GET)
+                        var logoutUrl = authority + '/connect/endsession'
+                            + '?id_token_hint=' + encodeURIComponent(idToken)
+                            + '&post_logout_redirect_uri=' + encodeURIComponent(postLogoutRedirectUri);
+
+                        // Redirect to identity provider logout endpoint
+                        window.location = logoutUrl;
+                    } else {
+                        window.location = '/';
+                    }
+                }
+            },
+            error: function (xhr, status, err) {
+                console.error("LogOut call failed", err);
+                window.location = "/";
+            }
+        });
+    }
+
+</script>
+
+<dl class="dropdown01">
+    <dt>
+        <span id="ctl17_lvHeaderMenu_login_lblLoginHeaderText">Login</span>
+        &nbsp;<img src="/images/incapital/btn-select-01.png" width="14" height="9" alt="" />
+    </dt>
+    <dd>
+        <div class="dpointer" style="display: none;"></div>
+        <div id="ctl17_lvHeaderMenu_login_divLoginInfo" class="logininfo">
+            <h6>
+                <span id="ctl17_lvHeaderMenu_login_lblLoginDropdownTitle">Incapital.com Login</span>
+            </h6>
+            <div id="ctl17_lvHeaderMenu_login_loginPanel" onkeypress="javascript:return WebForm_FireDefaultButton(event, &#39;ctl17_lvHeaderMenu_login_btnLogin&#39;)">
+	
+                
+                <p>
+                    <input type="submit" name="ctl17$lvHeaderMenu$login$btnLogin" value="LOGIN" onclick="LoginUser();return false;WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl17$lvHeaderMenu$login$btnLogin&quot;, &quot;&quot;, true, &quot;v&quot;, &quot;&quot;, false, false))" id="ctl17_lvHeaderMenu_login_btnLogin" class="submitbutton" />&nbsp;
+                    <br />
+                </p>
+                <p>
+                    <a id="ctl17_lvHeaderMenu_login_hlForgotPassword" href="/My_Account/Password_Recovery.aspx">Forgot Password</a>
+                </p>
+                <h6>
+                    <a id="ctl17_lvHeaderMenu_login_hlRegisterNow" href="/My_Account/Registration.aspx">Register Now</a>
+                </h6>
+                <h6>
+                    
+                </h6>
+                <p>
+                    <p>To receive full access to our site, including new issue updates, offering documents, and continuing education.</p>
+<p>Visit<span style="text-decoration: underline;"> <a href="https://research.incapital.com/login" target="_blank">research.incapital.com/login</a> </span>to access your&nbsp;<strong>Incapital Research &amp; Analytics </strong>Product Dashboard links. </p>
+                </p>
+                <div id="ctl17_lvHeaderMenu_login_valSummary" class="Validation" style="display:none;">
+
+	</div>
+                <span id="ctl17_lvHeaderMenu_login_lblMessage" style="color: red; text-transform: none !important"></span>
+                <input type="hidden" name="ctl17$lvHeaderMenu$login$hfEmailTemplateToIncapital" id="ctl17_lvHeaderMenu_login_hfEmailTemplateToIncapital" value="{0C97EA5C-5BFE-41FA-97D0-E346EFDD0C90}" />
+            
+</div>
+            
+        </div>
+    </dd>
+</dl>
+
+            </li>
+            <li class="search">
+                <div id="ctl17_lvHeaderMenu_search1_pnlSearch" onkeypress="javascript:return WebForm_FireDefaultButton(event, &#39;ctl17_lvHeaderMenu_search1_btnSearch&#39;)">
+	
+    <input name="ctl17$lvHeaderMenu$search1$txtCriteria" type="text" value="Search" maxlength="100" id="ctl17_lvHeaderMenu_search1_txtCriteria" class="searchfieldtop" onblur="if(this.value==&#39;&#39;) this.value = &#39;Search&#39;" onfocus="if(this.value==&#39;Search&#39;){this.value=&#39;&#39;}" />
+    <input type="image" name="ctl17$lvHeaderMenu$search1$btnSearch" id="ctl17_lvHeaderMenu_search1_btnSearch" src="/images/incapital/btn-search-top.png" />
+
+</div>
+
+            </li>
+        </ul>
+    
+                        </div>
+                        <div class="cleared"></div>
+                         
+                    </div>
+                </div>
+                
+                <div class="cleared"></div>
+                <div class="main">
+                    <div id="sitebody_0_ctl00_divPageheader" class="pageheader" style="background-image:url(&quot;/-/media/Images/Global/Logos/Incapital__Page_Header_Image.ashx&quot;);background-size: cover; background-repeat: no-repeat;">
+    <div class="pheadcol1" style="display: table; height: 100%;padding-top:0px !important">
+        <div style="display:table-cell;vertical-align:middle">
+            <h1>
+                Fixed Income
+            </h1>
+            <h2>[Capital Markets, Corporate Finance, Institutional & Dealer Sales]</h2>
+            <br /><br />
+            
+        </div>
+    </div>
+    <div class="pheadcol2">
+        
+    </div>
+    <div class="cleared">
+    </div>
+</div>
+<div class="riskconsiderations" id="divriskConsiderations">
+    
+    &nbsp;&nbsp;
+    
+    &nbsp;&nbsp;
+    
+    &nbsp;&nbsp;
+    
+    &nbsp;&nbsp;
+</div>
+
+
+<script type="text/javascript">
+//<![CDATA[
+    onload = function () {
+        if (document.getElementById('divGlobalContent') != null)
+            document.getElementById('divGlobalContent').className = 'there';
+        if (document.getElementById('mostvisited') != null)
+            document.getElementById('mostvisited').className = 'there';
+
+    }
+//]]>
+</script>
+<div id="divGlobalContent">
+<div class="content">
+    
+    <div id="sitebody_0_content_0_pnlContent">
+	
+<p style="text-align: right; font-size: 12px;">
+Click section titles or [+] to expand/collapse menus</p>
+
+</div>
+<div id="accordion-container">
+    
+            <div id="sitebody_0_content_1_rptBioFolders_divHead_0" class="accordion-header active-header">
+                <h4>
+                    Fixed Income Management
+                </h4>
+            </div>
+            <div id="sitebody_0_content_1_rptBioFolders_divContent_0" class="accordion-content open-content" style="display:block;">
+                    
+                              <img src="/-/media/Images/Incapital/photos/02_Executive_Team/Laura_Elliott.ashx?h=162&amp;la=en&amp;w=136&amp;hash=6490A8A13B97BC1CD615BCD466A6873FC01F2A40" class="biophoto" alt="Laura Elliott" width="136" height="162" />
+                                <div class="biocontent">
+                                    <a id="sitebody_0_content_1_rptBioFolders_rptBios_0_htmlAnchorText_0" name="dd0378d5d6b14deea9ed11bda908a43b"></a>
+                                    <h4>
+                                        Laura Elliott
+                                    </h4>
+                                    <h6>
+                                        President
+                                    </h6>
+                                    <p>Laura Elliott helped co-found InspereX&rsquo;s predecessor firm Incapital in 1999. As President of the firm, she specializes in strategic initiatives, business development, partner relationships, and seamless customer experiences, while ensuring that the firm maintains readiness for changing market conditions and regulatory environments. Her focus is on creating connections and collaboration throughout the firm as well as with clients, trading platforms, regulators, and the industry as a whole.</p>
+<p>Laura currently serves on the executive board of directors of the Bond Dealers of America (BDA) and on the BDA&rsquo;s Council on Bond Market Structure. She is a long-time member of the SIFMA Retail Fixed Income Forum. She belongs to the Women&rsquo;s Syndicate Association and the Security Traders Association of Chicago. As an inductee of Kappa Beta Phi, she is recognized as a prominent financial executive.</p>
+<p>Previously, Laura worked at ABN AMRO as Syndicate Manager for the GMAC SmartNotes program, responsible for all dealer relationships. Prior to ABN AMRO, she was at Mesirow Financial for nine years, working consecutively in compliance, retail and institutional sales, and high-yield trading.</p>
+<p>Laura earned her BS in education from the University of Alabama and currently serves on the executive committee of the President&rsquo;s Cabinet at the university.&nbsp;</p>
+                                    
+                                    <br/>
+                                </div>
+                                <div class="cleared"></div>
+                      
+                              <img src="/-/media/Images/Incapital/photos/02_Executive_Team/John_Tolar.ashx?h=162&amp;la=en&amp;w=136&amp;hash=95B0EF26A56731FEA7301A8A5A7C2F885A332886" class="biophoto" alt="John Tolar" width="136" height="162" />
+                                <div class="biocontent">
+                                    <a id="sitebody_0_content_1_rptBioFolders_rptBios_0_htmlAnchorText_1" name="2b4f585c8c024bcd9b0db26195a82df8"></a>
+                                    <h4>
+                                        John Tolar
+                                    </h4>
+                                    <h6>
+                                        Head of Fixed Income & Institutional Sales
+                                    </h6>
+                                    <p>Adept at driving growth in his 20+ years of leadership at the firm, John Tolar oversees InspereX&rsquo;s Institutional Sales and Secondary Trading teams and serves as Co-Head of its Capital Markets &amp; Solutions team that brings together all new issue and product origination activities across InterNotes, Syndicate, Structured Products, CDs, and Agencies. </p>
+<p>Previously, Mr. Tolar held sales roles at Countrywide Securities and FTN Financial and worked as a Portfolio Manager for SunTrust Bank. He earned a BS in business from Florida State University and holds Series 7, 24, 53 and 63 licenses.</p>
+                                    
+                                    <br/>
+                                </div>
+                                <div class="cleared"></div>
+                      
+            </div>
+        
+            <div id="sitebody_0_content_1_rptBioFolders_divHead_1" class="accordion-header active-header">
+                <h4>
+                    Capital Markets
+                </h4>
+            </div>
+            <div id="sitebody_0_content_1_rptBioFolders_divContent_1" class="accordion-content open-content" style="display:block;">
+                    
+                              <img src="/-/media/Images/Incapital/photos/03_Fixed_Income/Jodi_Waber_Web.ashx?h=162&amp;la=en&amp;w=136&amp;hash=695351D17659904157ACF91B14B16F85CD9410D4" class="biophoto" alt="Jodi Waber" width="136" height="162" />
+                                <div class="biocontent">
+                                    <a id="sitebody_0_content_1_rptBioFolders_rptBios_1_htmlAnchorText_0" name="40db6abe35074d988a89e420cf996893"></a>
+                                    <h4>
+                                        Jodi Waber
+                                    </h4>
+                                    <h6>
+                                        Managing Director and Head of Sustainable Finance
+                                    </h6>
+                                    <p style="margin: 0in 0in 0pt;">Jodi is a Managing Director and the Head of Sustainable Finance and Syndicate in the firm&rsquo;s Capital Markets department. She has over 20 years of experience in the financial services industry with a background in the capital markets, syndicate, and fixed income trading. Her current focus is fixed income placement across sectors, and she covers many of InspereX&rsquo;s programmatic debt issuers. She co-led the creation of the firm&rsquo;s Impact Investment Platform. Key issuers she has brought to the firm&rsquo;s programmatic debt issuance platform include Capital Impact Partners, Century Housing, International Finance Corporation, and Local Initiatives Support Corporation. She is the Secretary of the Capital Markets New Business Committee, a committee that reviews and approves all underwriting, sales agency, and investment banking engagements.<br />
+Prior to joining InspereX, Ms. Waber was the Head of Private Equity Business Development for a family office and a U.S. Agency bond trader for LaSalle/ABN AMRO. She earned a BA from Duke University and an MBA from the University of Miami. She holds Series 7, 24, 63, and 79 licenses.</p>
+<div>&nbsp;</div>
+                                    
+                                    <br/>
+                                </div>
+                                <div class="cleared"></div>
+                      
+                              <img src="/-/media/Images/Incapital/photos/03_Fixed_Income/Michael_Reichart.ashx?h=162&amp;la=en&amp;w=136&amp;hash=21A7871AE01DB579060BA0341E27C2103BB58A50" class="biophoto" alt="Michael Reichart" width="136" height="162" />
+                                <div class="biocontent">
+                                    <a id="sitebody_0_content_1_rptBioFolders_rptBios_1_htmlAnchorText_1" name="44e6f7b325b14d4daa8cf2f1e378f891"></a>
+                                    <h4>
+                                        Michael Reichart, CFA
+                                    </h4>
+                                    <h6>
+                                        Managing Director, Capital Markets
+                                    </h6>
+                                    <p>Michael Reichart has been involved in every aspect of the capital markets underwriting process, from formulating issuance strategies to assisting in the marketing and sales to individual investors. He has participated in the underwriting and sale of over $175 billion in InterNotes&reg; retail notes since 2001 and has played a key role in increasing the firm&rsquo;s distribution network by adding over 450 dealer partners. He is a CFA&reg; charterholder and holds Series 7 and 63 licenses.&nbsp;</p>
+                                    
+                                    <br/>
+                                </div>
+                                <div class="cleared"></div>
+                      
+            </div>
+        
+            <div id="sitebody_0_content_1_rptBioFolders_divHead_2" class="accordion-header active-header">
+                <h4>
+                    Dealer Sales
+                </h4>
+            </div>
+            <div id="sitebody_0_content_1_rptBioFolders_divContent_2" class="accordion-content open-content" style="display:block;">
+                    
+                              <img src="/-/media/Images/Incapital/photos/03_Fixed_Income/Alain_Troadec_136x162.ashx?h=162&amp;la=en&amp;w=136&amp;hash=17D5BCE7FA175BBE84462FC588CB09566F7E58BD" class="biophoto" alt="Alain Troadec" width="136" height="162" />
+                                <div class="biocontent">
+                                    <a id="sitebody_0_content_1_rptBioFolders_rptBios_2_htmlAnchorText_0" name="be5b254878504b649f8af89b9454abff"></a>
+                                    <h4>
+                                        Alain Troadec
+                                    </h4>
+                                    <h6>
+                                        Managing Director, Head of Dealer Sales
+                                    </h6>
+                                    <p style="margin: 0in 0in 0pt;">Managing Director and Head of Dealer Sales Alain Troadec is a seasoned professional in fixed income investments. With more than three decades of experience, he began his career in 1992 when he joined the LaSalle broker/dealer working in technology, operations, trading, and sales. Currently, he oversees efforts to bring InterNotes&reg;, U.S. Agencies, certificates of deposit, and corporate bonds to InspereX&rsquo;s partners, including broker-dealers, wirehouses, and Registered Investment Advisors. Alain holds FINRA series 7, 24, and 63 licenses.The son of French and Haitian parents, he is fluent in English, French, Haitian Creole, and is currently learning Spanish.Alain is an avid golfer and enjoys giving back to local charities.</p>
+                                    
+                                    <br/>
+                                </div>
+                                <div class="cleared"></div>
+                      
+            </div>
+        
+            <div id="sitebody_0_content_1_rptBioFolders_divHead_3" class="accordion-header active-header">
+                <h4>
+                    Operations
+                </h4>
+            </div>
+            <div id="sitebody_0_content_1_rptBioFolders_divContent_3" class="accordion-content open-content" style="display:block;">
+                    
+                              <img src="/-/media/Images/Incapital/photos/02_Executive_Team/Steve_Giles.ashx?h=162&amp;la=en&amp;w=136&amp;hash=9A6991741DF4F13A056F00376B62EF20957F1E9D" class="biophoto" alt="Steve Giles" width="136" height="162" />
+                                <div class="biocontent">
+                                    <a id="sitebody_0_content_1_rptBioFolders_rptBios_3_htmlAnchorText_0" name="169119b5928a47cd9ac4af31f13aec56"></a>
+                                    <h4>
+                                        Steve Giles
+                                    </h4>
+                                    <h6>
+                                        Chief Business Officer, Fixed Income
+                                    </h6>
+                                    <p>Steve is an executive manager of cross-functional teams and strategic initiatives with large and small organization experience.  He provides support to the Fixed Income Sales and Trading team&rsquo;s vendor, expense management and compliance functions as well as various business initiatives. Additionally, he oversees the Application Development team for InspereX&rsquo;s broker dealer business. Previously, Steve held executive management roles in Manulife&rsquo;s Wealth Management and Investment Divisions.<br />
+<br />
+Steve earned a BS in Finance from Northeastern University, University College and an MS in Finance from Boston College.  He holds Series 7, 24 and 27 Licenses.
+</p>
+<div>&nbsp;</div>
+                                    
+                                    <br/>
+                                </div>
+                                <div class="cleared"></div>
+                      
+                              <img src="/-/media/Images/Incapital/photos/03_Fixed_Income/Denton_Jacobs.ashx?h=162&amp;la=en&amp;w=136&amp;hash=E4A4BFFE43C9938B94CF3860F4CC073F8C4FA6A2" class="biophoto" alt="Denton Jacobs" width="136" height="162" />
+                                <div class="biocontent">
+                                    <a id="sitebody_0_content_1_rptBioFolders_rptBios_3_htmlAnchorText_1" name="c8a3544931d94d928bf3258f0a6684a2"></a>
+                                    <h4>
+                                        Denton Jacobs
+                                    </h4>
+                                    <h6>
+                                        Manager & Lead Architect, Fixed Income Engineering
+                                    </h6>
+                                    <p style="margin: 0in 0in 0pt;">Denton Jacobs serves as Software Engineering Manager for InspereX&rsquo;s Fixed Income division, leading all engineering efforts related to the firm's proprietary online issuer interface, as well as other fixed income applications. Mr. Jacobs joined the firm in 2011 and after a short stint with Guggenheim Partners, rejoined in 2016 and has been instrumental in powering the firm&rsquo;s broad distribution. Prior to InspereX, he was a Senior Consultant at West Monroe Partners.&nbsp;<br />
+Mr. Jacobs graduated from DePauw University with a Bachelor of Arts in Computer Science and Religious Studies. He later earned a Master of Science in Financial Mathematics at the University of Chicago. He holds Series 7 and 63 licenses.</p>
+                                    
+                                    <br/>
+                                </div>
+                                <div class="cleared"></div>
+                      
+            </div>
+        
+</div><div>
+	<!-- <hr />
+<div class="contentblock">
+<div class="relatedinfo">
+<h6>Related Information</h6>
+<ul>
+    <li></li>
+</ul>
+</div>
+</div>
+-->
+</div>
+
+</div>
+</div>
+
+<div class="rightcol">
+    
+
+<ul class="rmenu1">
+    <li class="rmenuopen">
+        <h3>
+            <a class="rmenuopen"></a>
+            <a id="sitebody_0_rightsidecontent_0_lnkPrimaryNav">Our Team</a>
+        </h3>
+        <ul class="rmenu1content">
+            <li>
+                <ul><li><a href="https://www.insperex.com/about/executive-team/" target="_blank">InspereX Leadership</a></li><li class="selected">Fixed Income</li><li><a href="/Our_Team/Wealth_Management_Solutions.aspx">Wealth Management Solutions</a></li><li><a href="https://www.insperex.com/Login.aspx?url=/WholesalerMaps" target="_blank">WMS Wholesaler Map <br/> <span style="font-size: 0.8em;">(login required)</span></a></li></ul>
+            </li>
+        </ul>
+    </li>
+</ul>
+
+
+</div>
+    
+<div class="cleared">
+</div>
+                </div>
+                <div class="cleared"></div>
+                <div class="footer">
+                    <div class="footernav">
+                        
+<script type="text/javascript">
+function renderFbLike() {
+		var parent = document.getElementById('fblikediv');
+		var child = document.getElementById('fblikeimg');
+		parent.removeChild(child);
+		
+		var html2 = "<iframe src=\"http://www.facebook.com/plugins/like.php?href=http%3A%2F%2Fwww.facebook.com%2FVoicent&send=false&layout=standard&width=450&show_faces=false&action=like&colorscheme=light&font&height=60&appId=258346014244946\" scrolling=\"no\" frameborder=\"0\" style=\"border:none; overflow:hidden; width:450px; height:40px;\" allowTransparency=\"true\"></iframe>";
+    		document.getElementById('fblikediv').innerHTML = html2;
+	}
+</script>
+
+<a id="ctl17_hlFooterLink" href="http://www.incapital.com"><img src="/-/media/Images/InspereX/Logos/Insperex-Logo-Bottom.ashx?h=20&amp;la=en&amp;w=115&amp;hash=5F22B96AE448FD756D26DBD9FF91272C8141F079" class="footerlogo" alt="InspereX Logo" width="115" height="20" /></a>
+
+<ul id="ctl17_ulFooter">
+    
+            
+            <li><a href="/About/Contact_Us.aspx">Contact Us</a></li>
+        
+            <li>/</li>
+        
+            <li><a href="/Legal.aspx">Legal</a></li>
+        
+            <li>/</li>
+        
+            <li><a href="/Risk_Considerations.aspx">Risk Considerations</a></li>
+        
+            <li>/</li>
+        
+            <li><a href="/-/media/Files/Asset_Classes/Corporate/Legal/InspereX_Form_CRS.ashx?la=en&amp;hash=506A0258D506BF2AC756644C0E43BF13CC32DD5F" target="_blank">Form CRS</a></li>
+        
+            <li>/</li>
+        
+            <li><a href="/Legal/Terms_of_Use.aspx">Terms of Use</a></li>
+        
+        
+    
+            
+            <li class="footericon">
+                <a href="https://www.linkedin.com/company/InspereX" target="_blank">
+                    <img src="/-/media/Images/Incapital/Social_Media_Icons/icon-linkedin.ashx?h=18&amp;la=en&amp;w=18&amp;hash=27A63A84ADAD1F9A16BB41A62CF6A08333E3066C" alt="Linked In" width="18" height="18" />
+                </a>
+            </li>
+           
+        
+        
+
+     
+</ul>
+
+                        <div class="cleared">
+                        </div>
+                    </div>
+                    
+
+<p class="copyright">
+    &copy2026 InspereX<sup>®</sup>. All rights reserved. Securities offered through InspereX LLC, Member <a href="https://www.finra.org/" target="_blank">FINRA</a>/<a href="https://www.sipc.org/" target="_blank">SIPC</a>. Technology services provided by InspereX Technologies LLC. InspereX LLC and InspereX Technologies LLC are affiliates. InspereX and <a href="https://www.insperex.com" target="_blank">insperex.com</a> are trademarks of Incapital Holdings LLC.
+</p>
+
+                </div>
+                <div class="pageurl"></div>
+            </div>
+        </div>
+        <input type="hidden" name="hdnOGImage" id="hdnOGImage" />
+        <input type="hidden" name="hdnOGTitle" id="hdnOGTitle" />
+        <input type="hidden" name="hdnOGDescription" id="hdnOGDescription" />
+        <input type="hidden" name="hdnOGType" id="hdnOGType" />
+        <input type="hidden" name="hdnUrl" id="hdnUrl" />
+    <input type="hidden" name="MediaFramework_ItemId" id="MediaFramework_ItemId" value="8507F4410D26463B8CEB0B5FEB1B8F50" />
+<script type="text/javascript">
+//<![CDATA[
+var Page_ValidationSummaries =  new Array(document.getElementById("ctl17_lvHeaderMenu_login_valSummary"));
+//]]>
+</script>
+
+<script type="text/javascript">
+//<![CDATA[
+var ctl17_lvHeaderMenu_login_valSummary = document.all ? document.all["ctl17_lvHeaderMenu_login_valSummary"] : document.getElementById("ctl17_lvHeaderMenu_login_valSummary");
+ctl17_lvHeaderMenu_login_valSummary.validationGroup = "v";
+//]]>
+</script>
+
+
+<script type="text/javascript">
+//<![CDATA[
+
+(function(id) {
+    var e = document.getElementById(id);
+    if (e) {
+        e.dispose = function() {
+            Array.remove(Page_ValidationSummaries, document.getElementById(id));
+        }
+        e = null;
+    }
+})('ctl17_lvHeaderMenu_login_valSummary');
+//]]>
+</script>
+</form>
+    <script type="text/javascript" src="/js/Global/incapital.validation.helper.js"></script>
+    
+
+    <!-- Begin Google Analytics - Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M7RHJ7062E"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-M7RHJ7062E');
+    </script>
+    <!-- End Google Analytics -->  
+
+    <script type="text/javascript">
+        
+        piAId = '598821';
+        piCId = '16235';
+        piHostname = 'pi.pardot.com';
+
+        (function () {
+            function async_load() {
+                var s = document.createElement('script'); s.type = 'text/javascript';
+                s.src = ('https:' == document.location.protocol ? 'https://pi' : 'http://cdn') + '.pardot.com/pd.js';
+                var c = document.getElementsByTagName('script')[0]; c.parentNode.insertBefore(s, c);
+            }
+            if (window.attachEvent) { window.attachEvent('onload', async_load); }
+            else { window.addEventListener('load', async_load, false); }
+        })();
+    </script>
+<!--Begin Marketo Tracking Code-->
+<!--End Marketo Tracking Code-->
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a49bb6bab980c9ac',t:'MTc5MTg2NjkyNQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

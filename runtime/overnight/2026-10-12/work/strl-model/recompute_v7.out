@@ -1,0 +1,52 @@
+OK  Peer mean P/E 2027E (Comps P18)                      recompute      22.522000  workbook      22.522000  diff +0.00e+00
+OK  Peer median P/E 2027E (Comps P19)                    recompute      21.940000  workbook      21.940000  diff +0.00e+00
+OK  Peer 25th pct P/E 2027E (Comps P20)                  recompute      21.060000  workbook      21.060000  diff +0.00e+00
+OK  Peer 75th pct P/E 2027E (Comps P17)                  recompute      22.860000  workbook      22.860000  diff +0.00e+00
+OK  Peer mean P/E 2026E (Comps O18)                      recompute      27.043404  workbook      27.043404  diff +0.00e+00
+OK  Peer mean EV/EBITDA 2026E (Comps W18)                recompute      17.090421  workbook      17.090421  diff -3.55e-15
+OK  Peer mean EV/EBITDA 2027E (Comps X18, DCF exit)      recompute      14.150199  workbook      14.150199  diff +1.78e-15
+OK  Diluted shares (Market Data F20)                     recompute      31.042518  workbook      31.042518  diff +0.00e+00
+OK  NCI share s (Market Data C59)                        recompute       0.068318  workbook       0.068318  diff +0.00e+00
+OK  Relevered beta (WACC D20)                            recompute       1.507981  workbook       1.507981  diff +0.00e+00
+OK  Cost of equity (WACC D28)                            recompute       0.108595  workbook       0.108595  diff +0.00e+00
+OK  WACC (WACC D43)                                      recompute       0.108211  workbook       0.108211  diff +0.00e+00
+OK  2027E revenue (DCF J23)                              recompute   5,252.229260  workbook   5,252.229260  diff +0.00e+00
+OK  2027E GM (DCF J28)                                   recompute       0.258040  workbook       0.258040  diff -5.55e-17
+OK  2027E EBIT (DCF J32)                                 recompute   1,000.153517  workbook   1,000.153517  diff -2.27e-13
+OK  2026E UFCF (DCF I50)                                 recompute     593.295943  workbook     593.295943  diff +0.00e+00
+OK  Our 2026E adj. EPS (Comps C60)                       recompute      20.713497  workbook      20.713497  diff +0.00e+00
+OK  Our 2027E adj. EPS (Comps C61)                       recompute      25.850505  workbook      25.850505  diff -3.55e-15
+OK  P/E 2027E point today (Comps H61)                    recompute     582.205064  workbook     582.205064  diff -1.14e-13
+OK  12-month target (Summary D18)                        recompute     645.000000  workbook     645.000000  diff +0.00e+00
+OK  Upside vs. price (Summary D19)                       recompute       0.207571  workbook       0.207571  diff +0.00e+00
+    unrounded target 645.4298; median-P/E target 630
+OK  DCF PGM price (DCF D76)                              recompute     358.728176  workbook     358.728176  diff +0.00e+00
+OK  DCF exit price (DCF E76)                             recompute     526.454550  workbook     526.454550  diff +2.27e-13
+OK  Scenario bear 12m price (Scenarios F6)               recompute     400.000000  workbook     400.000000  diff +0.00e+00
+OK  Scenario bull 12m price (Scenarios F8)               recompute     700.000000  workbook     700.000000  diff +0.00e+00
+OK  Expected 12m price (Scenarios F9)                    recompute     597.500000  workbook     597.500000  diff +0.00e+00
+OK  Expected return (Scenarios H9)                       recompute       0.118642  workbook       0.118642  diff +0.00e+00
+    expected return with bear at today's value: 9.9919%
+OK  Grid corner (EPS -10%, 20.0x) (Scenarios D33)        recompute     515.000000  workbook     515.000000  diff +0.00e+00
+
+BRIDGE v6 -> v7 (12-month target)
+  v6: P/E mean 22.1060 x EPS 25.8505 x (1 + Ke 10.8140%) = 633.25 -> $635
+  1. peer prices 10/9 -> 10/7 (Yahoo EPS held): P/E mean 22.5255  target 645.26  (+12.02)
+  2. peer EPS Yahoo 10/9 -> Bloomberg BEst 10/7: P/E mean 22.5220  target 645.16  (-0.10)
+  3. our 2027E EPS 25.8505 -> 25.8505: target 645.16  (-0.00)
+  4. Ke 10.8140% -> 10.8595% (rf 5.24% -> 5.28%, relever at 10/7 caps): target 645.43  (+0.26)
+  total unrounded +12.18; rounded $635 -> $645
+    EME: v6 P/E27 21.48 -> 10/7 px on Yahoo EPS 21.35 -> BEst 21.06
+    FIX: v6 P/E27 28.51 -> 10/7 px on Yahoo EPS 28.94 -> BEst 28.94
+    IESC: v6 P/E27 22.02 -> 10/7 px on Yahoo EPS 22.86 -> BEst 22.86
+    MYRG: v6 P/E27 21.37 -> 10/7 px on Yahoo EPS 21.47 -> BEst 21.94
+    MTZ: v6 P/E27 17.15 -> 10/7 px on Yahoo EPS 18.01 -> BEst 17.81
+  $/share per 0.1x of peer-mean P/E: 2.87; per $1.00 of 2027E EPS: 24.97; per 1pt of Ke: 5.82
+
+WHAT-IF segment GM mix build (not in v7):
+  GM 2027E 25.8040% -> 25.9159%; 2030E 26.1901% -> 26.3770%
+  2027E adj EPS 25.8505 -> 25.9856; target 645.43 -> 648.80 (rounded $650)
+OK  Memo GM 2027E on segment GM (DCF J155)               recompute       0.259159  workbook       0.259159  diff +5.55e-17
+  DCF PGM 358.73 -> 361.89
+
+RESULT: ALL TIE

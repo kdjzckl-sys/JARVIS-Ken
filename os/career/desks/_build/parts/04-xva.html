@@ -1,0 +1,174 @@
+
+<section class="chapter" id="xva">
+  <div class="kicker">Chapter 3</div>
+  <h1>XVA: the price of the counterparty, funding and capital</h1>
+
+  <h2>3.1 Intuition: why a swap with a corporate costs more than a swap with a CCP</h2>
+  <p>Two clients ask for the same 5-year swap. One is a hedge fund trading through a CCP with daily margin. The other is a BBB-rated manufacturer with no collateral agreement. The swap has the same market value for both on day one — zero — but it is not the same trade for the bank:</p>
+  <ul>
+    <li>If the manufacturer defaults when the swap is worth money to the bank, the bank loses that value (less recovery). That expected loss is <b>CVA</b>.</li>
+    <li>The bank hedges the swap with the street under a CSA, so it must post cash collateral when the hedge loses, while the manufacturer posts nothing. That cash must be borrowed at the bank's unsecured funding rate: <b>FVA</b>.</li>
+    <li>Regulators require the bank to hold capital against both the default risk and the volatility of CVA. Shareholders want a return on that capital: <b>KVA</b>.</li>
+    <li>If the trade required initial margin, funding it would cost <b>MVA</b>.</li>
+  </ul>
+  <p>The <b>XVA desk</b> computes these "valuation adjustments" for every OTC trade, charges them into the client price through the originating desk, books them as reserves, and hedges them. Its goal is to break even: a well-run XVA desk is an insurance and treasury function, not a profit center.</p>
+
+  <h2>3.2 Why the desk exists (post-2008)</h2>
+  <p>Before 2008, banks managed counterparty risk mainly with credit limits, and many did not actively hedge CVA. During the crisis, counterparty credit spreads exploded and CVA reserves had to be marked up. The Basel Committee's 2011 statement is the line to quote: <b>roughly two-thirds of counterparty-credit-risk losses during the crisis were due to CVA mark-to-market losses, and only about one-third to actual defaults.</b> Basel II capitalised default risk but not CVA volatility. Basel III added a CVA capital charge; banks responded by centralising CVA on one desk that could net exposures across all trades with a counterparty and hedge the credit. Funding (FVA, 2012–2014), margin (MVA, with uncleared margin rules from 2016) and capital (KVA) joined later — hence "XVA".</p>
+
+  <h2>3.3 Exposure: EE, ENE, PFE, EPE</h2>
+  <p>Let V(t) be the <b>netted</b> value of all trades with a counterparty at future time t, after collateral. If the counterparty defaults at t, the bank loses max(V(t), 0) × (1 − R). Exposure is therefore an <b>option-like</b> quantity: the bank is effectively short a call on its own portfolio's value, written by the counterparty's default.</p>
+  <table>
+    <tr><th>Measure</th><th>Definition</th><th>Used for</th></tr>
+    <tr><td><b>EE(t)</b> expected exposure</td><td>E[max(V(t), 0)]</td><td>CVA, FCA</td></tr>
+    <tr><td><b>ENE(t)</b> expected negative exposure</td><td>E[min(V(t), 0)]</td><td>DVA, FBA</td></tr>
+    <tr><td><b>PFE<sub>q</sub>(t)</b> potential future exposure</td><td>q-quantile (95% or 97.5%) of max(V(t), 0)</td><td>Credit limits ("how bad could it get")</td></tr>
+    <tr><td><b>EPE</b></td><td>Time-average of EE over [0, T]</td><td>Summary; Basel IMM</td></tr>
+    <tr><td><b>EEPE</b> effective EPE</td><td>Time-average over the first year of the non-decreasing EE</td><td>Basel IMM EAD = α × EEPE (α = 1.4)</td></tr>
+  </table>
+  <p><b>How it's computed:</b> Monte Carlo. Simulate risk factors (rates with Hull–White, FX with GBM, credit, etc.) on a time grid out to the longest trade; revalue every trade on every path at every date (often with fast proxies or regression for exotics); net within the netting set; apply the CSA (threshold, MTA, margin period of risk); average. A big bank runs this on millions of trades nightly.</p>
+  <figure>
+  <svg viewBox="0 0 520 280" width="520" height="280" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="10">
+      <line x1="50" y1="230" x2="490" y2="230" stroke="#333"/><line x1="50" y1="230" x2="50" y2="25" stroke="#333"/>
+      <g fill="#555"><text x="50" y="244" text-anchor="middle">0</text><text x="134" y="244" text-anchor="middle">1y</text><text x="218" y="244" text-anchor="middle">2y</text><text x="302" y="244" text-anchor="middle">3y</text><text x="386" y="244" text-anchor="middle">4y</text><text x="470" y="244" text-anchor="middle">5y</text>
+      <text x="45" y="233" text-anchor="end">0</text><text x="45" y="173" text-anchor="end">$2mm</text><text x="45" y="113" text-anchor="end">$4mm</text><text x="45" y="53" text-anchor="end">$6mm</text></g>
+      <line x1="50" y1="170" x2="490" y2="170" stroke="#eee"/><line x1="50" y1="110" x2="490" y2="110" stroke="#eee"/><line x1="50" y1="50" x2="490" y2="50" stroke="#eee"/>
+      <polyline points="50,230 92,90.5 134,49.4 176,39.5 218,37.4 260,51.8 302,69.5 344,101.6 386,134.9 428,179.9 470,230" fill="none" stroke="#c05621" stroke-width="2.2"/>
+      <polyline points="50,230 92,196.4 134,185.6 176,183.8 218,183.2 260,186.8 302,191.3 344,198.8 386,206.6 428,217.7 470,230" fill="none" stroke="#2b6cb0" stroke-width="2.6"/>
+      <text x="230" y="32" fill="#c05621" font-weight="700">PFE 95%</text>
+      <text x="230" y="176" fill="#2b6cb0" font-weight="700">EE</text>
+      <text x="270" y="265" text-anchor="middle">Time</text>
+    </g>
+  </svg>
+  <figcaption>Figure 3.1 — Simulated exposure of a $100mm 5y receive-fixed par swap, uncollateralised (20,000 paths, normal rate vol 100bp/yr; ILLUSTRATIVE). The "hump": uncertainty grows with √t while the remaining cash flows shrink, so EE peaks around one-third to one-half of maturity (~$1.56mm at 2y).</figcaption>
+  </figure>
+  <p><b>Shapes to know.</b> Interest-rate swaps: humped (diffusion × amortisation). FX forwards and cross-currency swaps with a final notional exchange: exposure <i>grows</i> to maturity, because the large final exchange carries all the accumulated FX move — xccy swaps are among the costliest trades in CVA terms. Options bought by the bank: exposure ≈ the option value (the counterparty owes the bank); options sold: no exposure (the bank owes).</p>
+  <div class="box ex"><span class="label">Netting in one line <span class="tag">ILLUSTRATIVE</span></span>
+  Three trades with one counterparty worth +$10mm, −$7mm, +$3mm to the bank. Without netting, exposure = 10 + 3 = $13mm. With an ISDA Master and enforceable close-out netting, exposure = max(10 − 7 + 3, 0) = <b>$6mm</b>. Netting is the single largest reducer of CVA; collateral is the second.</div>
+
+  <h2>3.4 CVA: the formula and a worked example</h2>
+  <p>Let τ be the counterparty's default time and R its recovery rate. The loss is (1 − R)·max(V(τ), 0) if τ ≤ T. Taking the risk-neutral expectation and assuming exposure is independent of default (no wrong-way risk):</p>
+  <div class="formula">CVA = (1 − R) · ∫₀ᵀ DF(t) · EE(t) · dPD(t)  ≈  <b>(1 − R) · Σᵢ DF(tᵢ) · EE(tᵢ) · [S(tᵢ₋₁) − S(tᵢ)]</b><br>
+  Survival S(t) = e<sup>−λt</sup>; hazard from the CDS spread via the credit triangle λ ≈ s / (1 − R)  (exact: bootstrap with the ISDA CDS Standard Model)</div>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  Bank receives fixed on a $100mm 5y swap with a BBB corporate, no CSA. Counterparty 5y CDS = 150bp, R = 40% ⇒ λ = 0.015 / 0.60 = 2.5%/yr. Discount at a flat 3.9%. Annual buckets with an EE profile from the simulation (rounded up a little):
+  <table style="margin-top:4pt">
+    <tr><th class="num">t (y)</th><th class="num">EE(t)</th><th class="num">S(t)</th><th class="num">PD(tᵢ₋₁, tᵢ)</th><th class="num">DF(t)</th><th class="num">(1−R)·EE·DF·PD</th></tr>
+    <tr><td class="num">1</td><td class="num">$2.0mm</td><td class="num">0.97531</td><td class="num">2.469%</td><td class="num">0.96175</td><td class="num">$28,495</td></tr>
+    <tr><td class="num">2</td><td class="num">$2.8mm</td><td class="num">0.95123</td><td class="num">2.408%</td><td class="num">0.92496</td><td class="num">$37,420</td></tr>
+    <tr><td class="num">3</td><td class="num">$3.0mm</td><td class="num">0.92774</td><td class="num">2.349%</td><td class="num">0.88959</td><td class="num">$37,607</td></tr>
+    <tr><td class="num">4</td><td class="num">$2.5mm</td><td class="num">0.90484</td><td class="num">2.291%</td><td class="num">0.85556</td><td class="num">$29,396</td></tr>
+    <tr><td class="num">5</td><td class="num">$1.4mm</td><td class="num">0.88250</td><td class="num">2.234%</td><td class="num">0.82283</td><td class="num">$15,441</td></tr>
+    <tr><th colspan="5">CVA</th><th class="num">$148,359</th></tr>
+  </table>
+  <b>As a running spread:</b> divide by the risky annuity (Σ DF ≈ 4.455) × notional: 148,359 / (100mm × 4.455) = <b>3.33bp per year</b> on the fixed rate.<br>
+  <b>Sanity check (credit triangle):</b> CVA ≈ EPE × spread × annuity = 2.34mm × 1.50% × 4.455 ≈ $156k. ✔ Close.<br>
+  <b>CS01 of the CVA:</b> bumping the CDS spread 1bp raises CVA by ≈ <b>$933</b>. To hedge, the desk buys ≈ 933 / (CS01 of $1mm 5y CDS ≈ $445) ≈ <b>$2.1mm notional of 5y CDS protection</b> on the counterparty (or a proxy index if no single-name CDS trades).</div>
+
+  <h4>Wrong-way and right-way risk</h4>
+  <p>The formula assumed exposure and default are independent. <b>Wrong-way risk</b> (WWR) is when exposure rises exactly as the counterparty gets weaker: buying CDS protection on a bank from a correlated bank; a cross-currency swap where an emerging-market sovereign pays USD and receives local currency (local currency crashes ↔ sovereign stress); total-return swaps with a concentrated hedge fund — when the referenced stocks fall, the fund owes the bank more <i>and</i> is weaker at the same moment (Archegos, 2021, is the modern case). The mirror image is <b>right-way risk</b>: an oil producer that sold oil forwards to the bank owes the bank when oil <i>rises</i>, which is when the producer is richest. The 2007–2008 example: banks bought protection on mortgage CDOs from monoline insurers whose solvency depended on those same mortgages, so the hedge failed exactly when it paid off. <b>Specific</b> WWR (legal/structural link) is excluded from netting under Basel; <b>general</b> WWR is modeled with correlation between the default intensity and market factors.</p>
+
+  <h2>3.5 The rest of the alphabet</h2>
+  <table>
+    <tr><th>Adjustment</th><th>What it prices</th><th>Formula (discrete)</th><th>Notes</th></tr>
+    <tr><td><b>DVA</b></td><td>The bank's <i>own</i> default: it won't pay what it owes if it defaults. A benefit to the bank.</td><td>(1 − R<sub>B</sub>) Σ DF · ENE · PD<sub>bank</sub></td><td>Creates the "DVA paradox": the bank books gains when its own credit worsens. Hard to hedge (can't sell CDS on yourself; desks proxy with peer CDS). Basel III <b>excludes DVA gains from CET1 capital</b>. Bilateral CVA = CVA − DVA.</td></tr>
+    <tr><td><b>FVA</b> = FCA + FBA</td><td>Cost (benefit) of funding an uncollateralised asset (liability) whose street hedge is collateralised.</td><td>FCA = Σ DF · EE · s<sub>F</sub> · Δt (survival-weighted); FBA uses ENE</td><td>s<sub>F</sub> = bank's unsecured funding spread over OIS. FBA overlaps with DVA — don't double count. Debated academically (Hull &amp; White argued in 2012 FVA shouldn't affect price); practice adopted it.</td></tr>
+    <tr><td><b>ColVA</b></td><td>Value of CSA optionality and non-standard collateral: choice of collateral currency (cheapest-to-deliver), collateral paid at a rate ≠ OIS, non-cash collateral.</td><td>Discount on the CTD-collateral curve minus base OIS discounting</td><td>Large for multi-currency CSAs; drives the xccy-basis sensitivity of the XVA book.</td></tr>
+    <tr><td><b>MVA</b></td><td>Cost of funding initial margin posted (to CCPs or under UMR).</td><td>Σ DF · E[IM(t)] · (s<sub>F</sub> − s<sub>IM</sub>) · Δt</td><td>Requires projecting SIMM/CCP IM along simulated paths — computationally the hardest XVA.</td></tr>
+    <tr><td><b>KVA</b></td><td>Cost of the regulatory capital the trade consumes over its life.</td><td>Σ DF · E[K(t)] · h · Δt (h = hurdle rate)</td><td>K = SA-CCR default-risk capital + CVA-risk capital + market risk. Often the largest XVA for long-dated uncollateralised trades.</td></tr>
+  </table>
+  <div class="box ex"><span class="label">Same trade, the other charges <span class="tag">ILLUSTRATIVE</span></span>
+  <b>FCA</b> at a 50bp funding spread on the same EE profile: ≈ <b>$48.8k = 1.1bp running</b>. <b>KVA</b> with an assumed capital profile of $0.80mm, 0.70, 0.55, 0.35, 0.15mm in years 1–5 and a 10% hurdle: ≈ <b>$233k = 5.2bp running</b>. <b>MVA</b> = 0: a non-financial corporate below UMR thresholds posts no IM. <b>DVA/FBA</b>: with a near-par receive-fixed swap the ENE is roughly symmetric, but many desks don't pass DVA to clients.</div>
+
+  <h2>3.6 How XVA enters a client price</h2>
+  <p>The corporate pays fixed (hedging floating-rate debt) and receives SOFR on $100mm for 5y. The bank receives fixed. Mid-market par rate from the curve in Chapter 5: 3.700%. 1bp running on this trade ≈ $44.5k of PV.</p>
+  <table>
+    <tr><th>Component</th><th class="num">bp running</th><th class="num">PV ≈</th><th>Who books it</th></tr>
+    <tr><td>Mid-market par rate</td><td class="num">370.00</td><td class="num">—</td><td>Rates desk (from the curve)</td></tr>
+    <tr><td>Rates desk bid/offer (half)</td><td class="num">+0.25</td><td class="num">$11k</td><td>Rates desk (new-deal P&amp;L)</td></tr>
+    <tr><td>CVA</td><td class="num">+3.33</td><td class="num">$148k</td><td>Transferred to XVA desk</td></tr>
+    <tr><td>FVA (FCA)</td><td class="num">+1.10</td><td class="num">$49k</td><td>XVA desk / Treasury</td></tr>
+    <tr><td>KVA</td><td class="num">+5.23</td><td class="num">$233k</td><td>XVA desk / capital charge</td></tr>
+    <tr><th>Client pays fixed</th><th class="num">≈ 379.9bp = 3.80%</th><th class="num">≈ $441k</th><th></th></tr>
+  </table>
+  <p>Mechanics inside the bank: the rates desk quotes 3.80%, books the swap at mid, and pays the XVA desk the ~$430k charge; the XVA desk books it as a reserve against the expected cost and hedges. Two consequences to say in an interview: (1) the <b>same</b> trade with a client under a two-way zero-threshold daily CSA would cost a fraction of a basis point of XVA; (2) a new trade can <i>reduce</i> XVA if it offsets existing exposure in the netting set — the XVA desk prices <b>incrementally</b> (portfolio XVA with the trade minus without), so the bank's best price goes to the client whose new trade nets down its book.</p>
+
+  <h2>3.7 Hedging the XVA book</h2>
+  <table>
+    <tr><th>Risk</th><th>Hedge</th><th>Complication</th></tr>
+    <tr><td>Counterparty credit (CS01)</td><td>Single-name CDS protection; index CDS (CDX/iTraxx) for proxy names</td><td>Most corporates have no liquid CDS → proxy curves by rating/sector/region leave basis risk; jump-to-default not hedged by index.</td></tr>
+    <tr><td>Exposure delta (rates, FX)</td><td>Swaps, FX forwards (opposite to the exposure's sensitivity)</td><td>CVA's rates delta changes with credit spreads (cross-gamma).</td></tr>
+    <tr><td>Exposure vega</td><td>Swaptions, FX options — CVA is long vol of the underlying (exposure is an option)</td><td>Vol of long-dated, OTM strikes is illiquid.</td></tr>
+    <tr><td>Cross-gamma (credit × market)</td><td>Hard: contingent CDS (CCDS) — default protection on a notional equal to the trade's future MtM</td><td>Thin market.</td></tr>
+    <tr><td>Own funding / DVA</td><td>Largely unhedgeable; proxy with peer-bank CDS</td><td>Proxy hedges add risk.</td></tr>
+    <tr><td>Capital (KVA)</td><td>Capital-eligible hedges (CDS; under SA-CVA also market hedges); risk-transfer trades (CLNs, securitisations of counterparty exposure)</td><td>A hedge that reduces accounting CVA can increase regulatory capital if it isn't eligible.</td></tr>
+  </table>
+
+  <h2>3.8 CSA terms that move XVA</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th><th>Effect on XVA</th></tr>
+    <tr><td>Threshold</td><td>Exposure allowed before collateral is called</td><td>Higher threshold ⇒ more uncollateralised exposure ⇒ higher CVA/FVA</td></tr>
+    <tr><td>Minimum transfer amount (MTA)</td><td>Smallest collateral call (operational convenience)</td><td>Small residual exposure</td></tr>
+    <tr><td>Independent amount / IM</td><td>Collateral posted upfront regardless of MtM</td><td>Reduces CVA; creates MVA for the poster</td></tr>
+    <tr><td>Margin frequency and MPoR</td><td>Daily vs weekly calls; time to close out after a default (10 business days bilateral convention)</td><td>Even with zero threshold, CVA = gap risk over the MPoR</td></tr>
+    <tr><td>One-way vs two-way</td><td>Sovereigns/supranationals often post nothing but receive collateral</td><td>One-way CSAs are worse than no CSA for FVA: the bank posts when it owes, receives nothing when owed</td></tr>
+    <tr><td>Eligible collateral &amp; haircuts</td><td>Cash in which currencies, government bonds, haircuts</td><td>Choice ⇒ ColVA (CTD option)</td></tr>
+    <tr><td>Collateral rate</td><td>Interest paid on cash collateral (e.g., SOFR or EFFR flat)</td><td>Defines the discount curve (OIS discounting); off-market rates ⇒ ColVA</td></tr>
+    <tr><td>Rating triggers / ATEs</td><td>Collateral or termination triggered by a downgrade</td><td>Can reduce CVA but create liquidity cliffs (AIG, 2008)</td></tr>
+  </table>
+
+  <h2>3.9 Regulation at a high level</h2>
+  <h4>Default-risk capital: SA-CCR</h4>
+  <p>The Standardised Approach for Counterparty Credit Risk (BCBS, March 2014) replaced the old Current Exposure Method. Exposure at default:</p>
+  <div class="formula">EAD = α × (RC + PFE),  α = 1.4  ·  RC = replacement cost = max(V − C, 0) (margined: max(V − C, TH + MTA − NICA, 0))  ·  PFE = multiplier × Σ asset-class add-ons (supervisory factor × adjusted notional × maturity factor × supervisory delta)</div>
+  <p>It recognises netting and margin far better than the old method and is the input to the bank's default-risk RWA (and into KVA). US banks were required to adopt it from 1 January 2022.</p>
+  <h4>CVA-risk capital: from Basel III to the revised CVA framework ("FRTB-CVA")</h4>
+  <p>Basel III (2010–2011) introduced a capital charge for CVA <i>volatility</i> — the exact risk that caused two-thirds of the crisis losses. The Committee then rewrote it (final standard December 2017, recalibrated in <b>July 2020</b>) into two approaches with a Basel implementation date of 1 January 2023 (national timing varies):</p>
+  <ul>
+    <li><b>BA-CVA</b> (basic approach): exposure-based formula using SA-CCR EADs and supervisory risk weights by counterparty sector/rating; a "full" version recognises eligible credit hedges. July 2020 added a 0.65 scalar.</li>
+    <li><b>SA-CVA</b> (standardised approach): sensitivity-based, mirroring FRTB's standardised method — delta and vega sensitivities of <i>regulatory</i> CVA to interest rates, FX, counterparty credit, reference credit, equity and commodity, with prescribed risk weights and correlations. Requires supervisory approval and a capable CVA desk; recognises market-risk hedges (not just credit hedges). July 2020 cut the multiplier m<sub>CVA</sub> to 1.</li>
+    <li>The internal-model approach for CVA was removed. That's why it's colloquially "FRTB-CVA": the CVA charge now speaks the same sensitivity language as the market-risk framework (FRTB, BCBS January 2019).</li>
+  </ul>
+  <p class="small">Jurisdictions: the EU applies the revised framework via CRR3 from 2025; US implementation sits inside the "Basel III endgame" rulemaking, whose final form and dates I could not confirm as of this writing — check the Fed/OCC/FDIC site before quoting it (unverified).</p>
+  <div class="box warn"><span class="label">Accounting CVA vs regulatory CVA</span>
+  The accounting CVA (IFRS 13 / ASC 820 fair value) uses market-implied spreads and the bank's own exposure models; it hits P&amp;L. Regulatory CVA (for capital) uses prescribed formulas and inputs. The desk hedges the first and is capitalised on the second, and a hedge can help one and hurt the other. Explaining that tension is a strong interview answer.</div>
+
+  <h2>3.10 A typical day on the XVA desk</h2>
+  <table>
+    <tr><th>Time</th><th>What happens</th></tr>
+    <tr><td>Overnight</td><td>The exposure engine runs: millions of trades × thousands of paths × time grid. Outputs: XVA by counterparty, sensitivities (CS01 by name, rates DV01 by bucket, FX delta, vega), CVA capital.</td></tr>
+    <tr><td>07:00–08:30</td><td>Check P&amp;L explain and limit breaches; credit news (downgrades, CDS moves) on large counterparties; hedge ratios.</td></tr>
+    <tr><td>Day</td><td>Pre-deal pricing requests from rates/FX/commodities desks ("incremental XVA on a $250mm 10y xccy swap with a Latin American utility, no CSA?"): run incremental CVA/FVA/KVA in minutes. Execute hedges: CDS, index, swaps. Work with legal/collateral teams on CSA renegotiations (moving a client to a CSA can release millions of XVA).</td></tr>
+    <tr><td>Afternoon</td><td>Novations, restructures and unwinds — e.g., a client wants to "blend and extend" an out-of-the-money swap; the XVA desk prices the change in exposure.</td></tr>
+    <tr><td>Month-end/quarter</td><td>Methodology, proxy-curve and funding-curve reviews with finance and model validation; capital reporting.</td></tr>
+  </table>
+
+  <h2>3.11 P&amp;L attribution <span class="tag">ILLUSTRATIVE</span></h2>
+  <table>
+    <tr><th>Line</th><th>Driver</th><th class="num">Example</th></tr>
+    <tr><td>Credit</td><td>Counterparty spreads move × CVA CS01, net of CDS hedges</td><td class="num">Spreads +10bp on our name: CVA +$9.3k (loss) vs hedge +$9.3k</td></tr>
+    <tr><td>Market</td><td>Rates/FX moves change exposure (CVA delta), net of hedges</td><td class="num">Rates −20bp: EE ↑ on receive-fixed ⇒ CVA ↑</td></tr>
+    <tr><td>Time decay</td><td>Reserve released as the trade ages without default</td><td class="num">≈ CVA/remaining life per year</td></tr>
+    <tr><td>New deal</td><td>XVA charged to the desk minus XVA booked</td><td class="num">≈ 0 by design</td></tr>
+    <tr><td>Defaults</td><td>Actual losses vs reserves</td><td class="num"></td></tr>
+    <tr><td>Methodology</td><td>Model, proxy or funding-curve changes</td><td class="num">Can be huge (see below)</td></tr>
+  </table>
+
+  <h2>3.12 Famous loss: JPMorgan's FVA charge</h2>
+  <div class="box loss"><span class="label">Q4 2013 — a $1.5 billion accounting change</span>
+  In its fourth-quarter 2013 results, JPMorgan reported a <b>$(1.5) billion loss from implementing a funding valuation adjustment (FVA) framework for OTC derivatives and structured notes</b> (SEC Form 8-K earnings supplement, January 2014). Risk.net reported the charge related mainly to uncollateralised derivative receivables and was understood to use a funding spread around LIBOR + 50bp (that detail is market understanding, not company disclosure). JPMorgan described the move as reflecting an industry migration toward valuing unsecured funding cost. Other large dealers had taken or followed with similar charges. <b>Lessons:</b> (1) a "methodology change" can be a billion-dollar P&amp;L event; (2) funding is a real cost on uncollateralised trades and was being given away in client prices; (3) after FVA came into prices, uncollateralised long-dated trades became much more expensive — one of the forces pushing clients onto CSAs and into clearing.</div>
+  <p>The broader lesson of the desk's origin story belongs here too: in 2007–2008 banks had hedged mortgage exposure by buying protection from monoline insurers, and the CVA on those hedges (pure wrong-way risk) became one of the large crisis write-down categories. Basel's two-thirds statistic is the regulatory summary of that experience.</p>
+
+  <h2>3.13 Ten interview questions — XVA</h2>
+  <div class="qa"><div class="q">1. What is CVA, and write the formula.</div><div class="a">The market value of counterparty default risk: the expected discounted loss if the counterparty defaults while owing you. CVA = (1 − R) Σ DF(tᵢ) EE(tᵢ) PD(tᵢ₋₁, tᵢ), assuming independence of exposure and default. Inputs: exposure profile from Monte Carlo, CDS-implied default probabilities, recovery.</div></div>
+  <div class="qa"><div class="q">2. Why does an interest-rate swap's exposure profile hump?</div><div class="a">Two opposing effects: uncertainty in future rates grows with √t, raising potential MtM; but remaining cash flows shrink as payments are made. The product peaks around a third to half of the way through. Cross-currency swaps with final notional exchange don't hump — exposure grows to maturity.</div></div>
+  <div class="qa"><div class="q">3. Quick estimate: CVA on $100mm 5y swap, EPE $2.3mm, counterparty spread 150bp.</div><div class="a">Credit triangle: CVA ≈ EPE × spread × annuity ≈ 2.3mm × 1.5% × 4.45 ≈ $155k ≈ 3.3–3.5bp running. Full calculation in this chapter: $148k.</div></div>
+  <div class="qa"><div class="q">4. What is wrong-way risk? Give two examples.</div><div class="a">Exposure increasing as the counterparty's credit deteriorates. Buying CDS on a bank from a correlated bank; receiving USD from an EM sovereign in a xccy swap; monoline-wrapped mortgage hedges in 2008. It breaks the independence assumption and makes standard CVA too low.</div></div>
+  <div class="qa"><div class="q">5. Explain FVA to a non-quant.</div><div class="a">The client posts no collateral, but the bank's offsetting hedge with another dealer does require collateral. When the client owes the bank, the bank is posting cash on the hedge it has to borrow. FVA is the cost of that borrowing over the trade's life, at the bank's funding spread.</div></div>
+  <div class="qa"><div class="q">6. What's DVA and why is it controversial?</div><div class="a">The benefit from the bank's own possible default on what it owes. It means a bank books gains when its own credit worsens. It's hard to hedge (can't sell protection on yourself) and Basel III excludes it from CET1.</div></div>
+  <div class="qa"><div class="q">7. How does a CSA change XVA?</div><div class="a">Daily two-way VM with zero threshold collapses exposure to the margin-period-of-risk gap, so CVA falls dramatically and FVA nearly disappears. Thresholds, one-way CSAs and MTAs leave residual exposure. IM reduces CVA further but creates MVA.</div></div>
+  <div class="qa"><div class="q">8. How would you hedge CVA on a counterparty with no CDS?</div><div class="a">Use a proxy curve (rating/sector/region) and hedge with index CDS or CDS on correlated names; hedge exposure delta with swaps/FX. Accept basis and jump-to-default risk. Or reduce exposure: CSA negotiation, restructuring, risk-transfer trades.</div></div>
+  <div class="qa"><div class="q">9. What's SA-CCR in one sentence, and what is α?</div><div class="a">The Basel standardised method for counterparty default-risk exposure: EAD = 1.4 × (replacement cost + potential future exposure), with PFE from supervisory add-ons that recognise netting and margin. α = 1.4 is a conservatism multiplier.</div></div>
+  <div class="qa"><div class="q">10. Why might the XVA desk give a better price to one client than another on an identical trade?</div><div class="a">XVA is priced incrementally against the existing netting set: a trade that offsets existing exposure reduces CVA/FVA/KVA (negative incremental XVA), so the bank can quote tighter. CSA terms and the counterparty's credit also differ.</div></div>
+</section>

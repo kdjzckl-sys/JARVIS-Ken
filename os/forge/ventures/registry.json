@@ -1,6 +1,6 @@
 {
   "_about": "Every startup project and idea Kenneth has, one entry each. The venture wheel (bin/wheel/venture-wheel.ps1) reads this live; /greenlight writes `council` back via tally.py --apply. Facts only: every status line cites its source. Stages: idea, research, prototype, validating, building, beta, live, parked, killed. `owner` is the OS whose console opens when Kenneth enters it from the wheel; a venture another OS owns opens THERE, not in ANVIL. Add one: new entry here + a folder os/forge/ventures/<id>/ (or pick '+ new idea' on the wheel).",
-  "updated": "2026-10-09",
+  "updated": "2026-10-13",
   "ventures": [
     {
       "id": "warrant",
@@ -10,12 +10,13 @@
       "stage": "research",
       "home": [
         "os/forge/research/cyber-2026-10/",
-        "os/forge/warrant-site/"
+        "os/forge/warrant-site/",
+        "os/forge/ventures/warrant/"
       ],
       "status": {
-        "date": "2026-10-04",
-        "fact": "0 conversations. CRA sizing reads LEANING NO, conviction: watch. Until 11-15, only the two co-founder talks are allowed",
-        "source": "os/forge/MEMORY.md"
+        "date": "2026-10-13",
+        "fact": "Desk-only launch pack built overnight on Kenneth's ask (positioning, brand, site v4 unpublished, LinkedIn/IG copy, 10 posts, 4 carousels, one-pager). Still 0 conversations; sizing still LEANING NO. Nothing public until Kenneth rules on the distribution-unlock proposal. Until 11-15, only the two co-founder talks are allowed",
+        "source": "os/forge/ventures/warrant/launch/POSITIONING.md; os/forge/proposals/2026-10-13-warrant-distribution-unlock.md"
       },
       "kill_check": {
         "date": "2026-12-15",
@@ -511,6 +512,28 @@
         "run": "os/forge/ventures/ai-trading-firm/council/2026-10-09"
       },
       "parked_reason": "Pitch Council KILL 0-7 on 2026-10-09"
+    },
+    {
+      "id": "defense-intel",
+      "name": "MUSTER",
+      "one_liner": "Defense contract tape: every DoD obligation mapped to the public company it moves, for A&D analysts, S&T desks and defense-tech investors",
+      "owner": "forge",
+      "stage": "prototype",
+      "home": [
+        "os/forge/ventures/defense-intel/"
+      ],
+      "status": {
+        "date": "2026-10-13",
+        "fact": "Prototype tape runs on live USAspending data: 20 tickers, 90 days to 2026-07-10 (DoD data posts ~90 days late), $58.0B of $137.4B DoD contract obligations mapped; 5/5 spot-checks and 3/3 ticker recomputes match. 0 customers, 0 conversations, 0 prices tested. Direct incumbents: ForcedAlpha (defense.gov, timely), HighGround ($6.5M seed, Jun 2026)",
+        "source": "os/forge/ventures/defense-intel/prototype/data/meta.json"
+      },
+      "kill_check": {
+        "date": "2026-12-15",
+        "condition": "full lead-lag test (needs consensus data) fails H1 and H2 AND 3 of 5 buy-side conversations say they already have this, OR 0 of 5 conversations would pay at any ladder price. Pre-registered before any result",
+        "source": "os/forge/ventures/defense-intel/TEST-PLAN.md"
+      },
+      "council": null,
+      "note": "needs /greenlight. Chosen by JARVIS overnight 2026-10-13 after drone-compliance died 0-7 (council/2026-10-09/VERDICT.md); wedge 2 of wiki/raw/agents/berkshire/2026-10-09-ai-native-defense.md. Name MUSTER is UNVERIFIED for trademark, domain and handles."
     }
   ]
 }

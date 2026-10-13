@@ -1,0 +1,179 @@
+
+		<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+		<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+		<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+		<meta name="web_author" content="Ovis Technologies, http://www.ovistechnologies.com">
+		<title>Tigress Financial Partners</title>
+		<link href="/i/favicon.ico" rel="Shortcut Icon" />
+	<link href="https://d20j9xtxuc1as2.cloudfront.net/css/ce.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="https://d20j9xtxuc1as2.cloudfront.net/js/jmodule.js"></script>
+<script type="text/javascript" src="https://d20j9xtxuc1as2.cloudfront.net/js/jquery.1.8.3.js"></script>
+<script type="text/javascript" src="https://d20j9xtxuc1as2.cloudfront.net/js/jquery.ui.core.min.js"></script>
+<script type="text/javascript" src="https://d20j9xtxuc1as2.cloudfront.net/js/jquery.ui.widget.min.js"></script>
+
+<script type="text/javascript" src="https://d20j9xtxuc1as2.cloudfront.net/js/jquery.ui.mouse.min.js"></script>
+<script type="text/javascript" src="https://d20j9xtxuc1as2.cloudfront.net/js/jquery.ui.draggable.min.js"></script>
+<script type="text/javascript" src="https://d20j9xtxuc1as2.cloudfront.net/js/ce.js"></script>
+
+<script type="text/javascript" src="https://d20j9xtxuc1as2.cloudfront.net/js/log_browser.min.js"></script>
+
+<script type="text/javascript" src="/j/common.js"></script>
+		<link href="/c/style.css" rel="stylesheet" type="text/css" />
+		<script type="text/javascript">
+		
+			$(document).ready(function() {
+				check_size();
+				$(window).resize(function() {
+					check_size();
+				});
+			});
+			function check_size()
+			{
+				$("#content").height($(window).height()-$("#header").height()-$("#footer").height()-20);
+				//alert($("#content").height());
+			}
+			
+			function login_box() {
+
+				$("#login").slideToggle(500, function() {
+						$("#login div:first").show();
+						$("#login div:last").hide();
+					});
+			}
+			$(document).ready(function() {
+				toggle_box(0);
+				toggle_box(1);
+
+				$("#open_login").click(function() {
+					$("#login div:last").css("left","282px").show().animate({left:"8px"},1000);
+					$("#login div:first").animate({left:"-282px"},1000,function() {$("#login div:first").hide().css("left","0px");});
+				});
+
+			});
+			</script>
+
+			<script> 
+				(function(){ var s = document.createElement('script'), e = ! document.body ? document.querySelector('head') : document.body; s.src = 'https://acsbapp.com/apps/app/dist/js/app.js'; s.async = true; s.onload = function(){ acsbJS.init({ statementLink : '', footerHtml : '', hideMobile : false, hideTrigger : false, language : 'en', position : 'right', leadColor : '#146FF8', triggerColor : '#146FF8', triggerRadius : '50%', triggerPositionX : 'right', triggerPositionY : 'bottom', triggerIcon : 'people', triggerSize : 'medium', triggerOffsetX : 20, triggerOffsetY : 20, mobile : { triggerSize : 'small', triggerPositionX : 'right', triggerPositionY : 'bottom', triggerOffsetX : 10, triggerOffsetY : 10, triggerRadius : '50%' } }); }; e.appendChild(s); }());
+			</script>
+
+			</head>
+		<body id="career" class="inner">
+		
+		<div id='homeStreach'></div>
+		<center>
+		<div id="header">
+			<div id="topbar">
+				<a href="/cgi-bin/news/company.pl">News</a><a href="/cgi-bin/careers/team.pl">Careers</a><a href="/cgi-bin/contact.pl">Contact Us</a><a href="javascript:login_box()">Login</a>
+			</div>
+			<div id="login">
+								<div style="position:absolute;padding-top:20px;text-align:center;width:282px;top:2px;"><a href="https://www.netxinvestor.com/web/netxinvestor/login" target="_blank" style="text-decoration:none;font-weight:bold">Account Login +</a> &nbsp; &nbsp; <a id="open_login" style="text-decoration:none;font-weight:bold">Product Login +</a></div>
+								<div style="display:none;width:282;position:absolute;top:2px;">
+								<form method=post>
+								<table cellpadding=0 cellspacing=0>
+								<tr><td width="150"><input type="text" id="USERNAME" name="USERNAME" value="" onfocus="clear_box(0);" onblur="toggle_box(0);" tabindex="1"/></td><td align=right><input type="password" id="PASSWORD" name="PASSWORD" value="" onfocus="clear_box(1);" onblur="toggle_box(1);" tabindex="2"/></td></tr>
+								<tr><td align=left colspan="2"><input type="checkbox" name=TERMS id=TERMS> I agree with <a href="/cgi-bin/legal/terms.pl">Terms of Use</a> &nbsp; &nbsp; &nbsp; <input type="button" value="LOGIN" onClick="login(1);" tabindex="4"></td></tr>
+								<tr><td><a href="#" onClick="forgot_pw('Login ID');">Forgot Password?</a></td><td align=right><a href="/cgi-bin/contact.pl">Request Access</a></td></tr>
+								</table>
+								</form>
+								</div>
+			</div>
+			<a href="/cgi-bin/index.pl"><img src="/i/tigress_logo.png" border="0" alt="blue/orange tigress logo"></a>
+			<div id="topnav">
+				<a href="/cgi-bin/firm/firm.pl" class="first">Our<br>Firm</a>
+				<a href="/cgi-bin/banking/overview.pl">Investment Banking<br>& Capital Markets</a>
+				<a href="/cgi-bin/research/insight.pl">Research &<br>Corporate Access</a>
+				<a href="/cgi-bin/sales/overview.pl">Sales &<br>Trading</a>
+				<a href="/cgi-bin/services/overview.pl">Corporate &<br>Executive Services</a>
+				<a href="/cgi-bin/services/consulting.pl">Corporate<br>Consulting</a>
+				<!--<a href="/cgi-bin/placement/overview.pl">DEI Strategy & <br>ESG Consulting</a>-->
+				<a href="/cgi-bin/asset/overview.pl">Asset<br>Management</a>
+				<a href="/cgi-bin/wealth/management.pl">Global Wealth<br>Management</a>
+				<a href="/cgi-bin/international-presence.pl">International <br/>Presence</a>
+			</div>
+		</div>
+		<div id="content">
+			<div id="container">
+
+		
+			<table cellpadding=0 cellspacing=0 width="100%">
+			<td valign="top" width="210px" class="cside">
+			<div>
+			
+					<h3>Careers</h3>
+				
+				<a href="/cgi-bin/careers/team.pl"  class='sel'>Join our Team</a><br>
+				<a href="/cgi-bin/careers/careers.pl" >Career Opportunities</a><br>
+				
+				</div>
+				<div id="sideline"></div>
+				We foster an entrepreneurial, meritocratic and creative environment and encourage both collaboration and individuality. We believe the quality of our workforce is the basis of our competitive advantage and essential to our success as an organization
+				
+			</td>
+			<td width="40px">&nbsp;</td>
+			<td valign="top" class="content"><h5>Join Our Team</h5>
+			
+	
+		<table cellpadding="0" cellspacing="0" class="twoside">
+		<td valign="top">
+		<ce oet="d14">
+		<p>Tigress Financial Partners is growing rapidly in all practice areas. We are seeking exceptional, experienced, self-motivated and dedicated professionals to join our team.</p>
+		<p>We offer competitive payouts together with a comprehensive and competitive benefits package including:</p>
+		<ul>
+		<li>Medical, Dental and Vision Coverage</li>
+		<li>Life & Disability Insurance Plans</li>
+		<li>401(k) & Retirement Benefits</li>
+		<li>Pre-Tax Commuter Benefits</li>
+		</ul>
+		<p>If you are interested in career opportunities with us, please submit your resume and cover letter to: <a href="mailto:careers@tigressfp.com">careers@tigressfp.com</a></p>
+		<p>Tigress Financial Partners is an Equal Opportunities Employer. We are a Women-Owned Business Enterprise (WBE) dedicated to the principles of diversity and inclusion. We are committed to building a culture that provides opportunities for employees of all nationalities, races, genders and educational backgrounds.</p>
+		</ce>
+		</td>		
+		</table>
+	
+	<br><br>
+		</div>
+		</td>
+		</table>
+		</div>
+		</div>
+		<div id="footerline"></div>
+		
+		<div id="footer">
+			<div class="leftside">
+				<p class="footerLocations">&nbsp;</p>
+
+				<p>
+					&copy; 2026 Tigress Financial Partners LLC. All rights reserved<br>Member of 
+					<a href="https://www.nyse.com/index" target="_blank" style="margin:0">NYSE</a> / 
+					<a href="http://www.finra.org" target="_blank" style="margin:0">FINRA</a> / 
+					<a href="http://www.msrb.org" target=_BLANK style="margin:0">MSRB</a> / 
+					<a href="http://sipc.org" target="_blank" style="margin:0">SIPC</a> <br> 
+					Certified Woman-Owned & Operated by WBENC<br>
+					Certified Disabled-Owned & Operated by DOBE<br>
+					<br>
+				</p>
+			</div>
+			<div class="rightside">
+				<p class="footerRightFirst"><span>Follow Us:</span><a id="LinkedIn" href="https://www.linkedin.com/company/tigress-financial-partners" target="_blank"></a><a id="Twitter" href="https://twitter.com/TigressFP" target="_blank"></a><!--<a id='gplus' href=""></a>--></p>
+				<p>
+					<a href="/cgi-bin/index.pl">Home</a>
+					<a href="/cgi-bin/legal/terms.pl">Terms of Use</a>
+					<a href="/cgi-bin/legal/privacy.pl">Privacy Statement</a>
+					<a href="/cgi-bin/legal/disclosure.pl">SEC Disclosure</a>
+					<a href="/cgi-bin/legal/patriot_act.pl">Patriot Act</a>
+					<a href="/cgi-bin/legal/continuity_plan.pl">Business Continuity Plan</a>
+				</p>
+				<p><a href="http://brokercheck.finra.org/" target="_blank">Check the background of this investment professional on FINRA&#39;s BrokerCheck.</a>
+				<a target=_BLANK href="/documents/Form_CRS.pdf">Form CRS</a>
+				<a target=_BLANK href="/documents/Reg_BI_Disclosure.pdf">Rule Reg Best Interest</a>
+				<a target="_blank" rel="noopener" href="https://reports.adviserinfo.sec.gov/reports/ADV/154717/PDF/154717.pdf">Form ADV</a>
+				</p>
+			</div>
+	
+			</div>
+	</center>
+</body>
+<!--OVISTECHNOLOGIES.COM-->
+</html>
+	

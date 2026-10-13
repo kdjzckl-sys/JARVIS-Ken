@@ -1,0 +1,533 @@
+===== Comps B2:Z70
+B2	'Trading Comparables - P/E & EV/EBITDA'
+B3	'$ in millions, except per-share data  '
+D5	'Market Data'
+K5	'Earnings per Share ($)'
+N5	'P/E (x)'
+S5	'EBITDA ($mm)'
+V5	'EV / EBITDA (x)'
+B6	'Company'
+C6	'Ticker'
+D6	'Share Price ($)'
+E6	'Diluted Shares (mm)'
+F6	'Equity Value ($mm)'
+G6	'Total Debt ($mm)'
+H6	'Cash ($mm)'
+I6	'NCI / Other Adj. ($mm)'
+J6	'Enterprise Value ($mm)'
+K6	'LTM'
+L6	'2026E'
+M6	'2027E'
+N6	'LTM'
+O6	'2026E'
+P6	'2027E'
+Q6	"EPS Growth '26-'27E (%)"
+R6	"PEG '27E (x)"
+S6	'LTM'
+T6	'2026E'
+U6	'2027E'
+V6	'LTM'
+W6	'2026E'
+X6	'2027E'
+Y6	'Rationale'
+Z6	'Notes / Source'
+B8	'EMCOR Group'
+C8	'EME'
+D8	='Peer Build'!$C18	=> 784.66
+E8	='Peer Build'!$D18	=> 44.552894
+F8	=D8*E8	=> 34958.87380604
+G8	='Peer Build'!$F18	=> 6.1
+H8	='Peer Build'!$G18	=> 924.411
+I8	='Peer Build'!$J18	=> 1.037
+J8	=F8+G8-H8+I8	=> 34041.599806039994
+K8	='Peer Build'!$Q29	=> 29.660000000000004
+L8	='Peer Build'!$I29	=> 32.968907563025205
+M8	='Peer Build'!$J29	=> 37.25830959164293
+N8	=IF(K8>0,D8/K8,"NM")	=> 26.455158462575856
+O8	=IF(L8>0,D8/L8,"NM")	=> 23.800000000000004
+P8	=IF(M8>0,D8/M8,"NM")	=> 21.06
+Q8	=M8/L8-1	=> 0.13010446343779702
+R8	=IF(AND(ISNUMBER(P8),Q8>0),P8/(Q8*100),"NM")	=> 1.6186992700729896
+S8	='Peer Build'!$K7	=> 2135.3
+T8	='Peer Build'!$P43	=> 2190.6589891234803
+U8	='Peer Build'!$Q43	=> 2447.4624731951394
+V8	=J8/S8	=> 15.942303098412397
+W8	=J8/T8	=> 15.539433556320244
+X8	=J8/U8	=> 13.908936369348702
+Y8	'Mission-critical electrical/mechanical contractor with data-center build exposure; net cash, the quality benchmark. Closest to CEC (electrical) inside E-Infra.'
+Z8	'EME: Peer Build rows 7 / 18 / 29 / 43 · 10/7/26 close · forward P/E and EBITDA: Bloomberg BEst (BI Peers, 10/7/26); LTM EPS: Yahoo last-4 quarters.'
+B9	'Comfort Systems USA'
+C9	'FIX'
+D9	='Peer Build'!$C19	=> 1741.36
+E9	='Peer Build'!$D19	=> 35.254
+F9	=D9*E9	=> 61389.905439999995
+G9	='Peer Build'!$F19	=> 54.064
+H9	='Peer Build'!$G19	=> 1854.794
+I9	='Peer Build'!$J19	=> 0
+J9	=F9+G9-H9+I9	=> 59589.17543999999
+K9	='Peer Build'!$Q30	=> 40.66
+L9	='Peer Build'!$I30	=> 48.654931545124334
+M9	='Peer Build'!$J30	=> 60.17138908085694
+N9	=IF(K9>0,D9/K9,"NM")	=> 42.827348745696014
+O9	=IF(L9>0,D9/L9,"NM")	=> 35.79
+P9	=IF(M9>0,D9/M9,"NM")	=> 28.94
+Q9	=M9/L9-1	=> 0.23669661368348294
+R9	=IF(AND(ISNUMBER(P9),Q9>0),P9/(Q9*100),"NM")	=> 1.2226621897810226
+S9	='Peer Build'!$K8	=> 2004.759
+T9	='Peer Build'!$P44	=> 2376.7885532591413
+U9	='Peer Build'!$Q44	=> 2895.8837772397096
+V9	=J9/S9	=> 29.723859795616328
+W9	=J9/T9	=> 25.071298563050167
+X9	=J9/U9	=> 20.577198542408023
+Y9	'Data-center MEP contractor priced as the premium mission-critical name; backlog-led growth and customer-prepayment float like STRL.'
+Z9	'FIX: Peer Build rows 8 / 19 / 30 / 44 · 10/7/26 close · forward P/E and EBITDA: Bloomberg BEst (BI Peers, 10/7/26); LTM EPS: Yahoo last-4 quarters.'
+B10	'IES Holdings'
+C10	'IESC'
+D10	='Peer Build'!$C20	=> 308.83
+E10	='Peer Build'!$D20	=> 40.395414
+F10	=D10*E10	=> 12475.31570562
+G10	='Peer Build'!$F20	=> 0
+H10	='Peer Build'!$G20	=> 387.86
+I10	='Peer Build'!$J20	=> -58.617
+J10	=F10+G10-H10+I10	=> 12028.838705619999
+K10	='Peer Build'!$Q31	=> 11.255
+L10	='Peer Build'!$I31	=> 12.055656230260464
+M10	='Peer Build'!$J31	=> 13.509623797025371
+N10	=IF(K10>0,D10/K10,"NM")	=> 27.439360284318077
+O10	=IF(L10>0,D10/L10,"NM")	=> 25.61702109793219
+P10	=IF(M10>0,D10/M10,"NM")	=> 22.86
+Q10	=M10/L10-1	=> 0.12060459745985086
+R10	=IF(AND(ISNUMBER(P10),Q10>0),P10/(Q10*100),"NM")	=> 1.8954501305483045
+S10	='Peer Build'!$K9	=> 550.8050000000002
+T10	='Peer Build'!$P45	=> 654.8495923153048
+U10	='Peer Build'!$Q45	=> 828.551912568306
+V10	=J10/S10	=> 21.838651983224544
+W10	=J10/T10	=> 18.368857286893157
+X10	=J10/U10	=> 14.517905906865359
+Y10	'Data-center electrical (Communications / Infrastructure Solutions) plus residential electrical: the nearest mix to E-Infra + Building. Sep FYE, calendarized; 1 analyst on forward numbers.'
+Z10	'IESC: Peer Build rows 9 / 20 / 31 / 45 · 10/7/26 close · forward P/E and EBITDA: Bloomberg BEst (BI Peers, 10/7/26); LTM EPS: Yahoo last-4 quarters.'
+B11	'MYR Group'
+C11	'MYRG'
+D11	='Peer Build'!$C22	=> 313.08
+E11	='Peer Build'!$D22	=> 15.731
+F11	=D11*E11	=> 4925.061479999999
+G11	='Peer Build'!$F22	=> 10.939
+H11	='Peer Build'!$G22	=> 137.872
+I11	='Peer Build'!$J22	=> -3.187
+J11	=F11+G11-H11+I11	=> 4794.9414799999995
+K11	='Peer Build'!$Q33	=> 10.54
+L11	='Peer Build'!$I33	=> 12.046171604463256
+M11	='Peer Build'!$J33	=> 14.26982680036463
+N11	=IF(K11>0,D11/K11,"NM")	=> 29.703984819734345
+O11	=IF(L11>0,D11/L11,"NM")	=> 25.99
+P11	=IF(M11>0,D11/M11,"NM")	=> 21.94
+Q11	=M11/L11-1	=> 0.1845943482224246
+R11	=IF(AND(ISNUMBER(P11),Q11>0),P11/(Q11*100),"NM")	=> 1.1885520987654334
+S11	='Peer Build'!$K11	=> 295.207
+T11	='Peer Build'!$P47	=> 341.6370106761566
+U11	='Peer Build'!$Q47	=> 404.3807919123842
+V11	=J11/S11	=> 16.242641536277933
+W11	=J11/T11	=> 14.035193290416665
+X11	=J11/U11	=> 11.85749070158333
+Y11	'Electrical T&D and C&I contractor: comp for the CEC electrical side of E-Infra, and a pure-play contractor multiple.'
+Z11	'MYRG: Peer Build rows 11 / 22 / 33 / 47 · 10/7/26 close · forward P/E and EBITDA: Bloomberg BEst (BI Peers, 10/7/26); LTM EPS: Yahoo last-4 quarters.'
+B12	'MasTec'
+C12	'MTZ'
+D12	='Peer Build'!$C23	=> 223.37
+E12	='Peer Build'!$D23	=> 78.87
+F12	=D12*E12	=> 17617.1919
+G12	='Peer Build'!$F23	=> 2740.235
+H12	='Peer Build'!$G23	=> 315.641
+I12	='Peer Build'!$J23	=> -243.985
+J12	=F12+G12-H12+I12	=> 19797.800900000002
+K12	='Peer Build'!$Q34	=> 8.16
+L12	='Peer Build'!$I34	=> 9.299333888426311
+M12	='Peer Build'!$J34	=> 12.541830432341383
+N12	=IF(K12>0,D12/K12,"NM")	=> 27.373774509803923
+O12	=IF(L12>0,D12/L12,"NM")	=> 24.020000000000003
+P12	=IF(M12>0,D12/M12,"NM")	=> 17.81
+Q12	=M12/L12-1	=> 0.34868051656372856
+R12	=IF(AND(ISNUMBER(P12),Q12>0),P12/(Q12*100),"NM")	=> 0.5107827697262475
+S12	='Peer Build'!$K12	=> 1289.4119999999998
+T12	='Peer Build'!$P48	=> 1591.8057663125949
+U12	='Peer Build'!$Q48	=> 2001.9083969465648
+V12	=J12/S12	=> 15.354131107822795
+W12	=J12/T12	=> 12.437322014394663
+X12	=J12/U12	=> 9.8894639386082
+Y12	'Diversified infrastructure (power delivery, pipeline, clean energy) with fixed-price project risk; levered. Comp for project execution and cycle risk.'
+Z12	'MTZ: Peer Build rows 12 / 23 / 34 / 48 · 10/7/26 close · forward P/E and EBITDA: Bloomberg BEst (BI Peers, 10/7/26); LTM EPS: Yahoo last-4 quarters.'
+B13	'Primoris Services (EXCLUDED)'
+C13	'PRIM'
+Y13	'Excluded: H1-26 GAAP operating income -$2.3mm on renewable-project overruns; Q2-26 adjusted EPS -$0.27; 2026E EPS $2.13 vs. $5.62 in 2025. Its P/E prices a recovery, not a comparable business.'
+Z13	'Peer Build B39 · SEC XBRL, Yahoo · 10/11/26. Text only; outside the stats.'
+B16	'Max'
+N16	=MAX(N$8:N$14)	=> 42.827348745696014
+O16	=MAX(O$8:O$14)	=> 35.79
+P16	=MAX(P$8:P$14)	=> 28.94
+Q16	=MAX(Q$8:Q$14)	=> 0.34868051656372856
+R16	=MAX(R$8:R$14)	=> 1.8954501305483045
+V16	=MAX(V$8:V$14)	=> 29.723859795616328
+W16	=MAX(W$8:W$14)	=> 25.071298563050167
+X16	=MAX(X$8:X$14)	=> 20.577198542408023
+B17	'75th Percentile'
+N17	=QUARTILE(N$8:N$14,3)	=> 29.703984819734345
+O17	=QUARTILE(O$8:O$14,3)	=> 25.99
+P17	=QUARTILE(P$8:P$14,3)	=> 22.86
+Q17	=QUARTILE(Q$8:Q$14,3)	=> 0.23669661368348294
+R17	=QUARTILE(R$8:R$14,3)	=> 1.6186992700729896
+V17	=QUARTILE(V$8:V$14,3)	=> 21.838651983224544
+W17	=QUARTILE(W$8:W$14,3)	=> 18.368857286893157
+X17	=QUARTILE(X$8:X$14,3)	=> 14.517905906865359
+B18	'Mean'
+N18	=AVERAGE(N$8:N$14)	=> 30.759925364425648
+O18	=AVERAGE(O$8:O$14)	=> 27.04340421958644
+P18	=AVERAGE(P$8:P$14)	=> 22.522
+Q18	=AVERAGE(Q$8:Q$14)	=> 0.2041361078734568
+R18	=AVERAGE(R$8:R$14)	=> 1.2872292917787995
+V18	=AVERAGE(V$8:V$14)	=> 19.820317504270797
+W18	=AVERAGE(W$8:W$14)	=> 17.090420942214983
+X18	=AVERAGE(X$8:X$14)	=> 14.15019909176272
+B19	'Median'
+N19	=MEDIAN(N$8:N$14)	=> 27.439360284318077
+O19	=MEDIAN(O$8:O$14)	=> 25.61702109793219
+P19	=MEDIAN(P$8:P$14)	=> 21.94
+Q19	=MEDIAN(Q$8:Q$14)	=> 0.1845943482224246
+R19	=MEDIAN(R$8:R$14)	=> 1.2226621897810226
+V19	=MEDIAN(V$8:V$14)	=> 16.242641536277933
+W19	=MEDIAN(W$8:W$14)	=> 15.539433556320244
+X19	=MEDIAN(X$8:X$14)	=> 13.908936369348702
+B20	'25th Percentile'
+N20	=QUARTILE(N$8:N$14,1)	=> 27.373774509803923
+O20	=QUARTILE(O$8:O$14,1)	=> 24.020000000000003
+P20	=QUARTILE(P$8:P$14,1)	=> 21.06
+Q20	=QUARTILE(Q$8:Q$14,1)	=> 0.13010446343779702
+R20	=QUARTILE(R$8:R$14,1)	=> 1.1885520987654334
+V20	=QUARTILE(V$8:V$14,1)	=> 15.942303098412397
+W20	=QUARTILE(W$8:W$14,1)	=> 14.035193290416665
+X20	=QUARTILE(X$8:X$14,1)	=> 11.85749070158333
+B21	'Min'
+N21	=MIN(N$8:N$14)	=> 26.455158462575856
+O21	=MIN(O$8:O$14)	=> 23.800000000000004
+P21	=MIN(P$8:P$14)	=> 17.81
+Q21	=MIN(Q$8:Q$14)	=> 0.12060459745985086
+R21	=MIN(R$8:R$14)	=> 0.5107827697262475
+V21	=MIN(V$8:V$14)	=> 15.354131107822795
+W21	=MIN(W$8:W$14)	=> 12.437322014394663
+X21	=MIN(X$8:X$14)	=> 9.8894639386082
+B23	'Sterling Infrastructure'
+C23	'STRL'
+D23	='Market Data'!C6	=> 534.13
+E23	='Market Data'!F20	=> 31.042518
+F23	=D23*E23	=> 16580.74013934
+G23	='Market Data'!C26	=> 90.305
+H23	='Market Data'!C27	=> 269.451
+I23	='Market Data'!C28-'Market Data'!C29	=> 1114.2476252494957
+J23	=F23+G23-H23+I23	=> 17515.841764589495
+K23	='Market Data'!F47	=> 15.950000000000001
+L23	='Peer Build'!$I37	=> 20.03
+M23	='Peer Build'!$J37	=> 25.62
+N23	=IF(K23>0,D23/K23,"NM")	=> 33.48777429467084
+O23	=IF(L23>0,D23/L23,"NM")	=> 26.66650024962556
+P23	=IF(M23>0,D23/M23,"NM")	=> 20.84816549570648
+Q23	=M23/L23-1	=> 0.2790813779331003
+R23	=IF(AND(ISNUMBER(P23),Q23>0),P23/(Q23*100),"NM")	=> 0.7470281840411465
+S23	='Market Data'!F43	=> 692.863
+T23	='Peer Build'!$P51	=> 908.22222222
+U23	='Peer Build'!$Q51	=> 1162.22222222
+V23	=J23/S23	=> 25.280382650811912
+W23	=J23/T23	=> 19.285854646646825
+X23	=J23/U23	=> 15.07099195808861
+Y23	'Target: not in peer stats'
+Z23	"STRL (memo): Market Data + Peer Build rows 37 / 51 (Bloomberg BEst · 10/7/26: EPS $20.03 / $25.62, adj. EBITDA $908.2mm / $1,162.2mm). EV includes NCI at value, so W:X sit above Bloomberg's 17.89x / 13.98x (book-NCI EV $16.24B)."
+B24	'Premium / (Discount) to Peer Mean'
+N24	=N23/N18-1	=> 0.08868190991776581
+O24	=O23/O18-1	=> -0.013937001677026384
+P24	=P23/P18-1	=> -0.07431997621408049
+V24	=V23/V18-1	=> 0.275478187741675
+W24	=W23/W18-1	=> 0.12845989644461642
+X24	=X23/X18-1	=> 0.06507278522052129
+B27	'Operating Benchmarking'
+B28	'Company'
+C28	'Ticker'
+D28	'Revenue LTM ($mm)'
+E28	'Revenue 2026E ($mm)'
+F28	'Revenue 2027E ($mm)'
+G28	"Rev. Growth '26-'27E (%)"
+H28	'Gross Margin, LTM (%)'
+I28	'EBITDA Margin, LTM (%)'
+J28	'Net Margin, LTM (%)'
+K28	'ROIC, LTM (%)'
+L28	'Backlog ($mm)'
+M28	'Backlog / LTM Revenue (x)'
+N28	'Net Debt / LTM EBITDA (x)'
+B29	=B8	=> 'EMCOR Group'
+C29	=C8	=> 'EME'
+D29	='Peer Build'!$G7	=> 18597.774999999998
+E29	='Peer Build'!$K29	=> 20319.6597
+F29	='Peer Build'!$L29	=> 22325.97648
+G29	=F29/E29-1	=> 0.09873771557306155
+H29	='Peer Build'!$M7	=> 0.19426130276336823
+I29	=S8/D29	=> 0.1148148098361229
+J29	='Peer Build'!$O7	=> 0.0773833428998899
+K29	='Peer Build'!$Q7	=> 0.4579836590774451
+L29	='Peer Build'!$R7	=> 17143.101
+M29	=L29/D29	=> 0.9217823637505025
+N29	=(G8-H8)/S8	=> -0.43006181801152055
+Z29	'EME: Peer Build row 7 (LTM) and row 29 (calendarized consensus revenue).'
+B30	=B9	=> 'Comfort Systems USA'
+C30	=C9	=> 'FIX'
+D30	='Peer Build'!$G8	=> 11228.024000000001
+E30	='Peer Build'!$K30	=> 12982.37822
+F30	='Peer Build'!$L30	=> 15446.39889
+G30	=F30/E30-1	=> 0.18979732590166365
+H30	='Peer Build'!$M8	=> 0.2566102459346364
+I30	=S9/D30	=> 0.17854958272265892
+J30	='Peer Build'!$O8	=> 0.1277518644420425
+K30	='Peer Build'!$Q8	=> 0.9791304722284387
+L30	='Peer Build'!$R8	=> 14060
+M30	=L30/D30	=> 1.2522238997707877
+N30	=(G9-H9)/S9	=> -0.8982276672657412
+Z30	'FIX: Peer Build row 8 (LTM) and row 30 (calendarized consensus revenue).'
+B31	=B10	=> 'IES Holdings'
+C31	=C10	=> 'IESC'
+D31	='Peer Build'!$G9	=> 3985.7419999999993
+E31	='Peer Build'!$K31	=> 4745.75
+F31	='Peer Build'!$L31	=> 6275
+G31	=F31/E31-1	=> 0.3222356845598693
+H31	='Peer Build'!$M9	=> 0.263054658329616
+I31	=S10/D31	=> 0.13819384194962953
+J31	='Peer Build'!$O9	=> 0.1144359067897521
+K31	='Peer Build'!$Q9	=> 0.43932007102600257
+L31	='Peer Build'!$R9	=> 2801.635
+M31	=L31/D31	=> 0.7029142879795032
+N31	=(G10-H10)/S10	=> -0.7041693521300639
+Z31	'IESC: Peer Build row 9 (LTM) and row 31 (calendarized consensus revenue).'
+B32	=B11	=> 'MYR Group'
+C32	=C11	=> 'MYRG'
+D32	='Peer Build'!$G11	=> 4006.0510000000004
+E32	='Peer Build'!$K33	=> 4388.68067
+F32	='Peer Build'!$L33	=> 5067.41283
+G32	=F32/E32-1	=> 0.15465517111774751
+H32	='Peer Build'!$M11	=> 0.1248828334936325
+I32	=S11/D32	=> 0.07369027503643862
+J32	='Peer Build'!$O11	=> 0.04126083267537033
+K32	='Peer Build'!$Q11	=> 0.2694833653129004
+L32	='Peer Build'!$R11	=> 2826.895
+M32	=L32/D32	=> 0.7056562684798571
+N32	=(G11-H11)/S11	=> -0.42997964140416733
+Z32	'MYRG: Peer Build row 11 (LTM) and row 33 (calendarized consensus revenue).'
+B33	=B12	=> 'MasTec'
+C33	=C12	=> 'MTZ'
+D33	='Peer Build'!$G12	=> 16109.103
+E33	='Peer Build'!$K34	=> 18188.63963
+F33	='Peer Build'!$L34	=> 21529.10496
+G33	=F33/E33-1	=> 0.18365668889773912
+H33	='Peer Build'!$M12	=> 0.10051298324928458
+I33	=S12/D33	=> 0.080042445566336
+J33	='Peer Build'!$O12	=> 0.030686376516432978
+K33	='Peer Build'!$Q12	=> 0.10311661715005051
+L33	='Peer Build'!$R12	=> 16300
+M33	=L33/D33	=> 1.0118502563426406
+N33	=(G12-H12)/S12	=> 1.8803873393453763
+Z33	'MTZ: Peer Build row 12 (LTM) and row 34 (calendarized consensus revenue).'
+B37	'Max'
+G37	=MAX(G$29:G$35)	=> 0.3222356845598693
+H37	=MAX(H$29:H$35)	=> 0.263054658329616
+I37	=MAX(I$29:I$35)	=> 0.17854958272265892
+J37	=MAX(J$29:J$35)	=> 0.1277518644420425
+K37	=MAX(K$29:K$35)	=> 0.9791304722284387
+M37	=MAX(M$29:M$35)	=> 1.2522238997707877
+N37	=MAX(N$29:N$35)	=> 1.8803873393453763
+B38	'75th Percentile'
+G38	=QUARTILE(G$29:G$35,3)	=> 0.18979732590166365
+H38	=QUARTILE(H$29:H$35,3)	=> 0.2566102459346364
+I38	=QUARTILE(I$29:I$35,3)	=> 0.13819384194962953
+J38	=QUARTILE(J$29:J$35,3)	=> 0.1144359067897521
+K38	=QUARTILE(K$29:K$35,3)	=> 0.4579836590774451
+M38	=QUARTILE(M$29:M$35,3)	=> 1.0118502563426406
+N38	=QUARTILE(N$29:N$35,3)	=> -0.42997964140416733
+B39	'Mean'
+G39	=AVERAGE(G$29:G$35)	=> 0.18981651721001622
+H39	=AVERAGE(H$29:H$35)	=> 0.18786440475410754
+I39	=AVERAGE(I$29:I$35)	=> 0.1170581910222372
+J39	=AVERAGE(J$29:J$35)	=> 0.07830366466469756
+K39	=AVERAGE(K$29:K$35)	=> 0.44980683695896745
+M39	=AVERAGE(M$29:M$35)	=> 0.9188854152646583
+N39	=AVERAGE(N$29:N$35)	=> -0.11641022789322339
+B40	'Median'
+G40	=MEDIAN(G$29:G$35)	=> 0.18365668889773912
+H40	=MEDIAN(H$29:H$35)	=> 0.19426130276336823
+I40	=MEDIAN(I$29:I$35)	=> 0.1148148098361229
+J40	=MEDIAN(J$29:J$35)	=> 0.0773833428998899
+K40	=MEDIAN(K$29:K$35)	=> 0.43932007102600257
+M40	=MEDIAN(M$29:M$35)	=> 0.9217823637505025
+N40	=MEDIAN(N$29:N$35)	=> -0.43006181801152055
+B41	'25th Percentile'
+G41	=QUARTILE(G$29:G$35,1)	=> 0.15465517111774751
+H41	=QUARTILE(H$29:H$35,1)	=> 0.1248828334936325
+I41	=QUARTILE(I$29:I$35,1)	=> 0.080042445566336
+J41	=QUARTILE(J$29:J$35,1)	=> 0.04126083267537033
+K41	=QUARTILE(K$29:K$35,1)	=> 0.2694833653129004
+M41	=QUARTILE(M$29:M$35,1)	=> 0.7056562684798571
+N41	=QUARTILE(N$29:N$35,1)	=> -0.7041693521300639
+B42	'Min'
+G42	=MIN(G$29:G$35)	=> 0.09873771557306155
+H42	=MIN(H$29:H$35)	=> 0.10051298324928458
+I42	=MIN(I$29:I$35)	=> 0.07369027503643862
+J42	=MIN(J$29:J$35)	=> 0.030686376516432978
+K42	=MIN(K$29:K$35)	=> 0.10311661715005051
+M42	=MIN(M$29:M$35)	=> 0.7029142879795032
+N42	=MIN(N$29:N$35)	=> -0.8982276672657412
+B44	'Sterling Infrastructure'
+C44	'STRL'
+D44	='Market Data'!F39	=> 3438.486
+E44	='Peer Build'!$K37	=> 4104.67
+F44	='Peer Build'!$L37	=> 4987.22
+G44	=F44/E44-1	=> 0.21501119456618922
+H44	='Market Data'!F40/'Market Data'!F39	=> 0.2380661139815605
+I44	=S23/D44	=> 0.20150234725399496
+J44	='Market Data'!F45/'Market Data'!F39	=> 0.12548546075220315
+K44	='Peer Build'!$Q15	=> 0.3754118200136536
+L44	='Peer Build'!$R15	=> 4233.618
+M44	=L44/D44	=> 1.2312447978558005
+N44	=(G23-H23)/S23	=> -0.25855905135647306
+Z44	'STRL: BEst revenue $4,104.7mm / $4,987.2mm (Peer Build row 37, Bloomberg 10/7/26); peers: Yahoo 10/9 revenue consensus (not in the Bloomberg export). ROIC and RPO: Peer Build row 15 (Q2-26 10-Q).'
+B45	'ROIC = LTM EBIT x (1 - 25%) / (equity incl. NCI + debt - cash), 6/30 balance sheets (STRL at 24.5%). Backlog = GAAP RPO except FIX (company backlog, untagged).'
+B47	'Implied STRL Value per Share - Trading Comps'
+B48	'Multiple'
+C48	'STRL Metric'
+D48	'25th Pct (x)'
+E48	'Mean (x)'
+F48	'75th Pct (x)'
+G48	'Implied @ 25th ($)'
+H48	'Implied @ Mean ($)'
+I48	'Implied @ 75th ($)'
+J48	'Mean vs. Current (%)'
+B49	'P/E - LTM'
+C49	=K23	=> 15.950000000000001
+D49	=N20	=> 27.373774509803923
+E49	=N18	=> 30.759925364425648
+F49	=N17	=> 29.703984819734345
+G49	=D49*$C49	=> 436.6117034313726
+H49	=E49*$C49	=> 490.6208095625891
+I49	=F49*$C49	=> 473.77855787476284
+J49	=H49/$C$56-1	=> -0.08145805410183082
+Z49	'P/E rows: multiple x STRL EPS attributable to Sterling (net of JV partners).'
+B50	'P/E - 2026E'
+C50	=L23	=> 20.03
+D50	=O20	=> 24.020000000000003
+E50	=O18	=> 27.04340421958644
+F50	=O17	=> 25.99
+G50	=D50*$C50	=> 481.1206000000001
+H50	=E50*$C50	=> 541.6793865183164
+I50	=F50*$C50	=> 520.5797
+J50	=H50/$C$56-1	=> 0.01413398707864455
+B51	'P/E - 2027E'
+C51	=M23	=> 25.62
+D51	=P20	=> 21.06
+E51	=P18	=> 22.522
+F51	=P17	=> 22.86
+G51	=D51*$C51	=> 539.5572
+H51	=E51*$C51	=> 577.01364
+I51	=F51*$C51	=> 585.6732
+J51	=H51/$C$56-1	=> 0.08028689644843023
+B52	'EV/EBITDA - LTM'
+C52	=S23	=> 692.863
+D52	=V20	=> 15.942303098412397
+E52	=V18	=> 19.820317504270797
+F52	=V17	=> 21.838651983224544
+G52	=(D52*$C52-'Market Data'!$C$30+'Market Data'!$C$29)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 339.94492226109645
+H52	=(E52*$C52-'Market Data'!$C$30+'Market Data'!$C$29)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 420.5881128281223
+I52	=(F52*$C52-'Market Data'!$C$30+'Market Data'!$C$29)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 462.5593163822869
+J52	=H52/$C$56-1	=> -0.21257350677153075
+Z52	"EV rows: (multiple x consolidated EBITDA - net debt + equity-method inv.) x (1 - s): partners' share at value."
+B53	'EV/EBITDA - 2026E'
+C53	=T23	=> 908.22222222
+D53	=W20	=> 14.035193290416665
+E53	=W18	=> 17.090420942214983
+F53	=W17	=> 18.368857286893157
+G53	=(D53*$C53-'Market Data'!$C$30+'Market Data'!$C$29)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 391.0044900678418
+H53	=(E53*$C53-'Market Data'!$C$30+'Market Data'!$C$29)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 474.28562094930874
+I53	=(F53*$C53-'Market Data'!$C$30+'Market Data'!$C$29)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 509.1339650594763
+J53	=H53/$C$56-1	=> -0.11204084970080552
+B54	'EV/EBITDA - 2027E'
+C54	=U23	=> 1162.22222222
+D54	=X20	=> 11.85749070158333
+E54	=X18	=> 14.15019909176272
+F54	=X17	=> 14.517905906865359
+G54	=(D54*$C54-'Market Data'!$C$30+'Market Data'!$C$29)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 422.0369818059015
+H54	=(E54*$C54-'Market Data'!$C$30+'Market Data'!$C$29)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 502.01099854975286
+I54	=(F54*$C54-'Market Data'!$C$30+'Market Data'!$C$29)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 514.8373096121666
+J54	=H54/$C$56-1	=> -0.06013330359696545
+B56	'Current Share Price ($)'
+C56	='Market Data'!C6	=> 534.13
+B58	'Implied STRL Value on Our Estimates (DCF Tab): Drives the Summary Field and the 12-Month Target'
+B59	'Multiple'
+C59	'STRL Metric'
+D59	'25th Pct (x)'
+E59	'Mean (x)'
+F59	'75th Pct (x)'
+G59	'Implied @ 25th ($)'
+H59	'Implied @ Mean ($)'
+I59	'Implied @ 75th ($)'
+J59	'Mean vs. Current (%)'
+K59	'Ours vs. Street Row ($)'
+B60	'P/E - 2026E, Model Adj. EPS'
+C60	=DCF!I116+$C$65+$C$68	=> 20.713497369427298
+D60	=O20	=> 24.020000000000003
+E60	=O18	=> 27.04340421958644
+F60	=O17	=> 25.99
+G60	=D60*$C60	=> 497.53820681364374
+H60	=E60*$C60	=> 560.1634821627628
+I60	=F60*$C60	=> 538.3437966314154
+J60	=H60/$C$56-1	=> 0.048739973719436724
+K60	=H60-H50	=> 18.48409564444637
+Z60	'Our-estimate rows drive the Summary football field (rows 8-10) and the 12-month target (team call 10/12/26: no consensus in the valuation). Adj. EPS = model GAAP EPS (DCF row 116) + the FY26 GAAP-to-adjusted gap held flat (C65) + net interest income on net cash (C68:C69). Street rows 49-54 stay as the market reference.'
+B61	'P/E - 2027E, Model Adj. EPS'
+C61	=DCF!J116+$C$65+$C$69	=> 25.85050455422966
+D61	=P20	=> 21.06
+E61	=P18	=> 22.522
+F61	=P17	=> 22.86
+G61	=D61*$C61	=> 544.4116259120766
+H61	=E61*$C61	=> 582.2050635703604
+I61	=F61*$C61	=> 590.94253410969
+J61	=H61/$C$56-1	=> 0.09000629728785192
+K61	=H61-H51	=> 5.191423570360371
+B62	'EV/EBITDA - 2026E, Model'
+C62	=DCF!I36	=> 911.561737815
+D62	=W20	=> 14.035193290416665
+E62	=W18	=> 17.090420942214983
+F62	=W17	=> 18.368857286893157
+G62	=(D62*$C62-'Market Data'!$C$30+'Market Data'!$C$29)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 392.4112266707584
+H62	=(E62*$C62-'Market Data'!$C$30+'Market Data'!$C$29)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 475.9985806643047
+I62	=(F62*$C62-'Market Data'!$C$30+'Market Data'!$C$29)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 510.9750614636752
+J62	=H62/$C$56-1	=> -0.10883384070487578
+K62	=H62-H53	=> 1.712959714995975
+Z62	'EV rows: DCF EBITDA (row 36), consolidated incl. JV partners; same bridge as rows 52-54 (NCI at value). Rows 53-54 now run on Bloomberg BEst adjusted EBITDA (v7; the v6 proxy is gone). Our EBITDA is GAAP (EBIT + D&A), ~$20-25mm below an adjusted figure, so rows 62-63 lean low.'
+B63	'EV/EBITDA - 2027E, Model'
+C63	=DCF!J36	=> 1136.711477849998
+D63	=X20	=> 11.85749070158333
+E63	=X18	=> 14.15019909176272
+F63	=X17	=> 14.517905906865359
+G63	=(D63*$C63-'Market Data'!$C$30+'Market Data'!$C$29)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 412.9582154914381
+H63	=(E63*$C63-'Market Data'!$C$30+'Market Data'!$C$29)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 491.17680486659094
+I63	=(F63*$C63-'Market Data'!$C$30+'Market Data'!$C$29)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 503.7215787698731
+J63	=H63/$C$56-1	=> -0.08041711780542016
+K63	=H63-H54	=> -10.834193683161914
+B65	'GAAP-to-Adjusted EPS Gap, FY26 Guide Midpoints ($/share)'
+C65	=AVERAGE(C66:C67)-AVERAGE('Market Data'!C57:C58)/'Market Data'!F20	=> 2.4273275769703986
+Z65	'Gap = adjusted EPS guide midpoint - GAAP NI guide midpoint / diluted shares (Market Data C57:C58, F20). ESTIMATE: held flat into 2027 (amortization and deal costs assumed steady).'
+B66	'FY26 Adjusted EPS Guide, Low ($)'
+C66	19.7
+Z66	'FY26 adjusted EPS guide $19.70-20.30: Q2-26 release (8-K Ex.99.1, 8/3/26), raised with Stone Ridge. Consensus 2026E $20.03 sits inside it.'
+B67	'FY26 Adjusted EPS Guide, High ($)'
+C67	20.3
+B68	'Net Interest Income on Net Cash, 2026E ($/share)'
+C68	=-'Market Data'!$C$30*$C$70*(1-DCF!$I$42)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 0.15182265550965515
+Z68	'ESTIMATE. Net interest income the DCF EPS leaves out (DCF row 116 is ex net interest; consensus EPS includes it). 2026E: 6/30 pro forma net cash (Market Data C30) x C70. 2027E: average 2027 net cash = 6/30 net cash + FY26 UFCF after the bridge date (DCF I50 x I8) + half of 2027E UFCF (J50), x C70. Ignores M&A, buybacks and JV distributions, so it leans high.'
+B69	'Net Interest Income on Net Cash, 2027E ($/share)'
+C69	=(-'Market Data'!$C$30+DCF!$I$50*DCF!$I$8+DCF!$J$50/2)*$C$70*(1-DCF!$J$42)*(1-'Market Data'!$C$59)/'Market Data'!$F$20	=> 0.7598047362098838
+Z69	'Gap = adjusted EPS guide midpoint - GAAP NI guide midpoint / diluted shares (Market Data C57:C58, F20). ESTIMATE: held flat into 2027 (amortization and deal costs assumed steady).'
+B70	'Cash Yield on Net Cash (%)'
+C70	0.0374
+Z70	'Cash-yield proxy: SOFR 3.74% at 6/30/26 (Q2-26 10-Q · Note 9, the same rate behind the WACC cost of debt).'

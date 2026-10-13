@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en-US" >
+<head>
+	<meta charset="UTF-8">
+<script>
+var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function(){gform.scriptsLoaded=!0}),document.addEventListener("gform/theme/scripts_loaded",function(){gform.themeScriptsLoaded=!0}),window.addEventListener("DOMContentLoaded",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>"function"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn("The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1."),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener("gform_main_scripts_loaded",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener("gform/theme/scripts_loaded",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener("DOMContentLoaded",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook("action",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook("filter",o,r,e,t)},doAction:function(o){gform.doHook("action",o,arguments)},applyFilters:function(o){return gform.doHook("filter",o,arguments)},removeAction:function(o,r){gform.removeHook("action",o,r)},removeFilter:function(o,r,e){gform.removeHook("filter",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+"_"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){"function"!=typeof(t=o.callable)&&(t=window[t]),"action"==r?t.apply(null,e):e[0]=t.apply(null,e)})),"filter"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});
+</script>
+
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<title>Thought Leadership - Crossmark Global Investments</title>
+
+	<link rel="profile" href="http://gmpg.org/xfn/11">
+	<link rel="pingback" href="https://www.crossmarkglobal.com/xmlrpc.php">
+
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="stylesheet" href="https://www.crossmarkglobal.com/wp-content/uploads/dsmp-assets/theme.css" media="all" type="text/css"> 
+    <!-- Start cookieyes banner -->
+    <script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/342e5e6eeb30361d96863371cb22f9f7/script.js"></script>
+    <!-- End cookieyes banner -->
+
+	<script data-cfasync="false" data-no-defer="1" data-no-minify="1" data-no-optimize="1">var ewww_webp_supported=!1;function check_webp_feature(A,e){var w;e=void 0!==e?e:function(){},ewww_webp_supported?e(ewww_webp_supported):((w=new Image).onload=function(){ewww_webp_supported=0<w.width&&0<w.height,e&&e(ewww_webp_supported)},w.onerror=function(){e&&e(!1)},w.src="data:image/webp;base64,"+{alpha:"UklGRkoAAABXRUJQVlA4WAoAAAAQAAAAAAAAAAAAQUxQSAwAAAARBxAR/Q9ERP8DAABWUDggGAAAABQBAJ0BKgEAAQAAAP4AAA3AAP7mtQAAAA=="}[A])}check_webp_feature("alpha");</script><script data-cfasync="false" data-no-defer="1" data-no-minify="1" data-no-optimize="1">var Arrive=function(c,w){"use strict";if(c.MutationObserver&&"undefined"!=typeof HTMLElement){var r,a=0,u=(r=HTMLElement.prototype.matches||HTMLElement.prototype.webkitMatchesSelector||HTMLElement.prototype.mozMatchesSelector||HTMLElement.prototype.msMatchesSelector,{matchesSelector:function(e,t){return e instanceof HTMLElement&&r.call(e,t)},addMethod:function(e,t,r){var a=e[t];e[t]=function(){return r.length==arguments.length?r.apply(this,arguments):"function"==typeof a?a.apply(this,arguments):void 0}},callCallbacks:function(e,t){t&&t.options.onceOnly&&1==t.firedElems.length&&(e=[e[0]]);for(var r,a=0;r=e[a];a++)r&&r.callback&&r.callback.call(r.elem,r.elem);t&&t.options.onceOnly&&1==t.firedElems.length&&t.me.unbindEventWithSelectorAndCallback.call(t.target,t.selector,t.callback)},checkChildNodesRecursively:function(e,t,r,a){for(var i,n=0;i=e[n];n++)r(i,t,a)&&a.push({callback:t.callback,elem:i}),0<i.childNodes.length&&u.checkChildNodesRecursively(i.childNodes,t,r,a)},mergeArrays:function(e,t){var r,a={};for(r in e)e.hasOwnProperty(r)&&(a[r]=e[r]);for(r in t)t.hasOwnProperty(r)&&(a[r]=t[r]);return a},toElementsArray:function(e){return e=void 0!==e&&("number"!=typeof e.length||e===c)?[e]:e}}),e=(l.prototype.addEvent=function(e,t,r,a){a={target:e,selector:t,options:r,callback:a,firedElems:[]};return this._beforeAdding&&this._beforeAdding(a),this._eventsBucket.push(a),a},l.prototype.removeEvent=function(e){for(var t,r=this._eventsBucket.length-1;t=this._eventsBucket[r];r--)e(t)&&(this._beforeRemoving&&this._beforeRemoving(t),(t=this._eventsBucket.splice(r,1))&&t.length&&(t[0].callback=null))},l.prototype.beforeAdding=function(e){this._beforeAdding=e},l.prototype.beforeRemoving=function(e){this._beforeRemoving=e},l),t=function(i,n){var o=new e,l=this,s={fireOnAttributesModification:!1};return o.beforeAdding(function(t){var e=t.target;e!==c.document&&e!==c||(e=document.getElementsByTagName("html")[0]);var r=new MutationObserver(function(e){n.call(this,e,t)}),a=i(t.options);r.observe(e,a),t.observer=r,t.me=l}),o.beforeRemoving(function(e){e.observer.disconnect()}),this.bindEvent=function(e,t,r){t=u.mergeArrays(s,t);for(var a=u.toElementsArray(this),i=0;i<a.length;i++)o.addEvent(a[i],e,t,r)},this.unbindEvent=function(){var r=u.toElementsArray(this);o.removeEvent(function(e){for(var t=0;t<r.length;t++)if(this===w||e.target===r[t])return!0;return!1})},this.unbindEventWithSelectorOrCallback=function(r){var a=u.toElementsArray(this),i=r,e="function"==typeof r?function(e){for(var t=0;t<a.length;t++)if((this===w||e.target===a[t])&&e.callback===i)return!0;return!1}:function(e){for(var t=0;t<a.length;t++)if((this===w||e.target===a[t])&&e.selector===r)return!0;return!1};o.removeEvent(e)},this.unbindEventWithSelectorAndCallback=function(r,a){var i=u.toElementsArray(this);o.removeEvent(function(e){for(var t=0;t<i.length;t++)if((this===w||e.target===i[t])&&e.selector===r&&e.callback===a)return!0;return!1})},this},i=new function(){var s={fireOnAttributesModification:!1,onceOnly:!1,existing:!1};function n(e,t,r){return!(!u.matchesSelector(e,t.selector)||(e._id===w&&(e._id=a++),-1!=t.firedElems.indexOf(e._id)))&&(t.firedElems.push(e._id),!0)}var c=(i=new t(function(e){var t={attributes:!1,childList:!0,subtree:!0};return e.fireOnAttributesModification&&(t.attributes=!0),t},function(e,i){e.forEach(function(e){var t=e.addedNodes,r=e.target,a=[];null!==t&&0<t.length?u.checkChildNodesRecursively(t,i,n,a):"attributes"===e.type&&n(r,i)&&a.push({callback:i.callback,elem:r}),u.callCallbacks(a,i)})})).bindEvent;return i.bindEvent=function(e,t,r){t=void 0===r?(r=t,s):u.mergeArrays(s,t);var a=u.toElementsArray(this);if(t.existing){for(var i=[],n=0;n<a.length;n++)for(var o=a[n].querySelectorAll(e),l=0;l<o.length;l++)i.push({callback:r,elem:o[l]});if(t.onceOnly&&i.length)return r.call(i[0].elem,i[0].elem);setTimeout(u.callCallbacks,1,i)}c.call(this,e,t,r)},i},o=new function(){var a={};function i(e,t){return u.matchesSelector(e,t.selector)}var n=(o=new t(function(){return{childList:!0,subtree:!0}},function(e,r){e.forEach(function(e){var t=e.removedNodes,e=[];null!==t&&0<t.length&&u.checkChildNodesRecursively(t,r,i,e),u.callCallbacks(e,r)})})).bindEvent;return o.bindEvent=function(e,t,r){t=void 0===r?(r=t,a):u.mergeArrays(a,t),n.call(this,e,t,r)},o};d(HTMLElement.prototype),d(NodeList.prototype),d(HTMLCollection.prototype),d(HTMLDocument.prototype),d(Window.prototype);var n={};return s(i,n,"unbindAllArrive"),s(o,n,"unbindAllLeave"),n}function l(){this._eventsBucket=[],this._beforeAdding=null,this._beforeRemoving=null}function s(e,t,r){u.addMethod(t,r,e.unbindEvent),u.addMethod(t,r,e.unbindEventWithSelectorOrCallback),u.addMethod(t,r,e.unbindEventWithSelectorAndCallback)}function d(e){e.arrive=i.bindEvent,s(i,e,"unbindArrive"),e.leave=o.bindEvent,s(o,e,"unbindLeave")}}(window,void 0),ewww_webp_supported=!1;function check_webp_feature(e,t){var r;ewww_webp_supported?t(ewww_webp_supported):((r=new Image).onload=function(){ewww_webp_supported=0<r.width&&0<r.height,t(ewww_webp_supported)},r.onerror=function(){t(!1)},r.src="data:image/webp;base64,"+{alpha:"UklGRkoAAABXRUJQVlA4WAoAAAAQAAAAAAAAAAAAQUxQSAwAAAARBxAR/Q9ERP8DAABWUDggGAAAABQBAJ0BKgEAAQAAAP4AAA3AAP7mtQAAAA==",animation:"UklGRlIAAABXRUJQVlA4WAoAAAASAAAAAAAAAAAAQU5JTQYAAAD/////AABBTk1GJgAAAAAAAAAAAAAAAAAAAGQAAABWUDhMDQAAAC8AAAAQBxAREYiI/gcA"}[e])}function ewwwLoadImages(e){if(e){for(var t=document.querySelectorAll(".batch-image img, .image-wrapper a, .ngg-pro-masonry-item a, .ngg-galleria-offscreen-seo-wrapper a"),r=0,a=t.length;r<a;r++)ewwwAttr(t[r],"data-src",t[r].getAttribute("data-webp")),ewwwAttr(t[r],"data-thumbnail",t[r].getAttribute("data-webp-thumbnail"));for(var i=document.querySelectorAll("div.woocommerce-product-gallery__image"),r=0,a=i.length;r<a;r++)ewwwAttr(i[r],"data-thumb",i[r].getAttribute("data-webp-thumb"))}for(var n=document.querySelectorAll("video"),r=0,a=n.length;r<a;r++)ewwwAttr(n[r],"poster",e?n[r].getAttribute("data-poster-webp"):n[r].getAttribute("data-poster-image"));for(var o,l=document.querySelectorAll("img.ewww_webp_lazy_load"),r=0,a=l.length;r<a;r++)e&&(ewwwAttr(l[r],"data-lazy-srcset",l[r].getAttribute("data-lazy-srcset-webp")),ewwwAttr(l[r],"data-srcset",l[r].getAttribute("data-srcset-webp")),ewwwAttr(l[r],"data-lazy-src",l[r].getAttribute("data-lazy-src-webp")),ewwwAttr(l[r],"data-src",l[r].getAttribute("data-src-webp")),ewwwAttr(l[r],"data-orig-file",l[r].getAttribute("data-webp-orig-file")),ewwwAttr(l[r],"data-medium-file",l[r].getAttribute("data-webp-medium-file")),ewwwAttr(l[r],"data-large-file",l[r].getAttribute("data-webp-large-file")),null!=(o=l[r].getAttribute("srcset"))&&!1!==o&&o.includes("R0lGOD")&&ewwwAttr(l[r],"src",l[r].getAttribute("data-lazy-src-webp"))),l[r].className=l[r].className.replace(/\bewww_webp_lazy_load\b/,"");for(var s=document.querySelectorAll(".ewww_webp"),r=0,a=s.length;r<a;r++)e?(ewwwAttr(s[r],"srcset",s[r].getAttribute("data-srcset-webp")),ewwwAttr(s[r],"src",s[r].getAttribute("data-src-webp")),ewwwAttr(s[r],"data-orig-file",s[r].getAttribute("data-webp-orig-file")),ewwwAttr(s[r],"data-medium-file",s[r].getAttribute("data-webp-medium-file")),ewwwAttr(s[r],"data-large-file",s[r].getAttribute("data-webp-large-file")),ewwwAttr(s[r],"data-large_image",s[r].getAttribute("data-webp-large_image")),ewwwAttr(s[r],"data-src",s[r].getAttribute("data-webp-src"))):(ewwwAttr(s[r],"srcset",s[r].getAttribute("data-srcset-img")),ewwwAttr(s[r],"src",s[r].getAttribute("data-src-img"))),s[r].className=s[r].className.replace(/\bewww_webp\b/,"ewww_webp_loaded");window.jQuery&&jQuery.fn.isotope&&jQuery.fn.imagesLoaded&&(jQuery(".fusion-posts-container-infinite").imagesLoaded(function(){jQuery(".fusion-posts-container-infinite").hasClass("isotope")&&jQuery(".fusion-posts-container-infinite").isotope()}),jQuery(".fusion-portfolio:not(.fusion-recent-works) .fusion-portfolio-wrapper").imagesLoaded(function(){jQuery(".fusion-portfolio:not(.fusion-recent-works) .fusion-portfolio-wrapper").isotope()}))}function ewwwWebPInit(e){ewwwLoadImages(e),ewwwNggLoadGalleries(e),document.arrive(".ewww_webp",function(){ewwwLoadImages(e)}),document.arrive(".ewww_webp_lazy_load",function(){ewwwLoadImages(e)}),document.arrive("videos",function(){ewwwLoadImages(e)}),"loading"==document.readyState?document.addEventListener("DOMContentLoaded",ewwwJSONParserInit):("undefined"!=typeof galleries&&ewwwNggParseGalleries(e),ewwwWooParseVariations(e))}function ewwwAttr(e,t,r){null!=r&&!1!==r&&e.setAttribute(t,r)}function ewwwJSONParserInit(){"undefined"!=typeof galleries&&check_webp_feature("alpha",ewwwNggParseGalleries),check_webp_feature("alpha",ewwwWooParseVariations)}function ewwwWooParseVariations(e){if(e)for(var t=document.querySelectorAll("form.variations_form"),r=0,a=t.length;r<a;r++){var i=t[r].getAttribute("data-product_variations"),n=!1;try{for(var o in i=JSON.parse(i))void 0!==i[o]&&void 0!==i[o].image&&(void 0!==i[o].image.src_webp&&(i[o].image.src=i[o].image.src_webp,n=!0),void 0!==i[o].image.srcset_webp&&(i[o].image.srcset=i[o].image.srcset_webp,n=!0),void 0!==i[o].image.full_src_webp&&(i[o].image.full_src=i[o].image.full_src_webp,n=!0),void 0!==i[o].image.gallery_thumbnail_src_webp&&(i[o].image.gallery_thumbnail_src=i[o].image.gallery_thumbnail_src_webp,n=!0),void 0!==i[o].image.thumb_src_webp&&(i[o].image.thumb_src=i[o].image.thumb_src_webp,n=!0));n&&ewwwAttr(t[r],"data-product_variations",JSON.stringify(i))}catch(e){}}}function ewwwNggParseGalleries(e){if(e)for(var t in galleries){var r=galleries[t];galleries[t].images_list=ewwwNggParseImageList(r.images_list)}}function ewwwNggLoadGalleries(e){e&&document.addEventListener("ngg.galleria.themeadded",function(e,t){window.ngg_galleria._create_backup=window.ngg_galleria.create,window.ngg_galleria.create=function(e,t){var r=$(e).data("id");return galleries["gallery_"+r].images_list=ewwwNggParseImageList(galleries["gallery_"+r].images_list),window.ngg_galleria._create_backup(e,t)}})}function ewwwNggParseImageList(e){for(var t in e){var r=e[t];if(void 0!==r["image-webp"]&&(e[t].image=r["image-webp"],delete e[t]["image-webp"]),void 0!==r["thumb-webp"]&&(e[t].thumb=r["thumb-webp"],delete e[t]["thumb-webp"]),void 0!==r.full_image_webp&&(e[t].full_image=r.full_image_webp,delete e[t].full_image_webp),void 0!==r.srcsets)for(var a in r.srcsets)nggSrcset=r.srcsets[a],void 0!==r.srcsets[a+"-webp"]&&(e[t].srcsets[a]=r.srcsets[a+"-webp"],delete e[t].srcsets[a+"-webp"]);if(void 0!==r.full_srcsets)for(var i in r.full_srcsets)nggFSrcset=r.full_srcsets[i],void 0!==r.full_srcsets[i+"-webp"]&&(e[t].full_srcsets[i]=r.full_srcsets[i+"-webp"],delete e[t].full_srcsets[i+"-webp"])}return e}check_webp_feature("alpha",ewwwWebPInit);</script><meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO plugin v28.6 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<meta name="description" content="Explore insights and expertise from Crossmark Global Investments on values-based investing, market trends, and financial stewardship." />
+	<link rel="canonical" href="https://www.crossmarkglobal.com/category/thought-leadership/" />
+	<link rel="next" href="https://www.crossmarkglobal.com/category/thought-leadership/page/2/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Thought Leadership - Crossmark Global Investments" />
+	<meta property="og:description" content="Explore insights and expertise from Crossmark Global Investments on values-based investing, market trends, and financial stewardship." />
+	<meta property="og:url" content="https://www.crossmarkglobal.com/category/thought-leadership/" />
+	<meta property="og:site_name" content="Crossmark Global Investments" />
+	<meta property="og:image" content="https://www.crossmarkglobal.com/wp-content/uploads/Cover-1.jpg" />
+	<meta property="og:image:width" content="1280" />
+	<meta property="og:image:height" content="640" />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"CollectionPage","@id":"https:\/\/www.crossmarkglobal.com\/category\/thought-leadership\/","url":"https:\/\/www.crossmarkglobal.com\/category\/thought-leadership\/","name":"Thought Leadership - Crossmark Global Investments","isPartOf":{"@id":"https:\/\/www.crossmarkglobal.com\/#website"},"primaryImageOfPage":{"@id":"https:\/\/www.crossmarkglobal.com\/category\/thought-leadership\/#primaryimage"},"image":{"@id":"https:\/\/www.crossmarkglobal.com\/category\/thought-leadership\/#primaryimage"},"thumbnailUrl":"https:\/\/www.crossmarkglobal.com\/wp-content\/uploads\/2024\/09\/DD_thumb.jpg","description":"Explore insights and expertise from Crossmark Global Investments on values-based investing, market trends, and financial stewardship.","breadcrumb":{"@id":"https:\/\/www.crossmarkglobal.com\/category\/thought-leadership\/#breadcrumb"},"inLanguage":"en-US"},{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/www.crossmarkglobal.com\/category\/thought-leadership\/#primaryimage","url":"https:\/\/www.crossmarkglobal.com\/wp-content\/uploads\/2024\/09\/DD_thumb.jpg","contentUrl":"https:\/\/www.crossmarkglobal.com\/wp-content\/uploads\/2024\/09\/DD_thumb.jpg","width":1200,"height":1200},{"@type":"BreadcrumbList","@id":"https:\/\/www.crossmarkglobal.com\/category\/thought-leadership\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/www.crossmarkglobal.com\/"},{"@type":"ListItem","position":2,"name":"Thought Leadership"}]},{"@type":"WebSite","@id":"https:\/\/www.crossmarkglobal.com\/#website","url":"https:\/\/www.crossmarkglobal.com\/","name":"Crossmark Global Investments","description":"Where investments and values intersect","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/www.crossmarkglobal.com\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//www.crossmarkglobal.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='ds-primary-font-css' href='https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&#038;display=swap&#038;ver=7.1.3' media='all' />
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #FFFFFF;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--primary-blue: #03507B;--wp--preset--color--green: #3FB149;--wp--preset--color--dark-blue: #03395E;--wp--preset--color--light-blue: #64B8E2;--wp--preset--color--classic-red: #FF0000;--wp--preset--color--classic-green: #008000;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){margin-left: auto !important;margin-right: auto !important;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-primary-blue-color{color: var(--wp--preset--color--primary-blue) !important;}.has-green-color{color: var(--wp--preset--color--green) !important;}.has-dark-blue-color{color: var(--wp--preset--color--dark-blue) !important;}.has-light-blue-color{color: var(--wp--preset--color--light-blue) !important;}.has-classic-red-color{color: var(--wp--preset--color--classic-red) !important;}.has-classic-green-color{color: var(--wp--preset--color--classic-green) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-primary-blue-background-color{background-color: var(--wp--preset--color--primary-blue) !important;}.has-green-background-color{background-color: var(--wp--preset--color--green) !important;}.has-dark-blue-background-color{background-color: var(--wp--preset--color--dark-blue) !important;}.has-light-blue-background-color{background-color: var(--wp--preset--color--light-blue) !important;}.has-classic-red-background-color{background-color: var(--wp--preset--color--classic-red) !important;}.has-classic-green-background-color{background-color: var(--wp--preset--color--classic-green) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-primary-blue-border-color{border-color: var(--wp--preset--color--primary-blue) !important;}.has-green-border-color{border-color: var(--wp--preset--color--green) !important;}.has-dark-blue-border-color{border-color: var(--wp--preset--color--dark-blue) !important;}.has-light-blue-border-color{border-color: var(--wp--preset--color--light-blue) !important;}.has-classic-red-border-color{border-color: var(--wp--preset--color--classic-red) !important;}.has-classic-green-border-color{border-color: var(--wp--preset--color--classic-green) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='eztoc-css' href='https://www.crossmarkglobal.com/wp-content/plugins/easy-table-of-contents/assets/css/screen.min.css?ver=2.0.88' media='all' />
+<style id="eztoc-inline-css">
+div#ez-toc-container .ez-toc-title, .ez-toc-split-section .ez-toc-title {font-size: 120%;}div#ez-toc-container .ez-toc-title, .ez-toc-split-section .ez-toc-title {font-weight: 500;}div#ez-toc-container ul li , div#ez-toc-container ul li a, .ez-toc-split-section ul li , .ez-toc-split-section ul li a {font-size: 95%;}div#ez-toc-container ul li , div#ez-toc-container ul li a, .ez-toc-split-section ul li , .ez-toc-split-section ul li a {font-weight: 500;}div#ez-toc-container nav ul ul li, .ez-toc-split-section nav ul ul li {font-size: 90%;}.ez-toc-box-title {font-weight: bold; margin-bottom: 10px; text-align: center; text-transform: uppercase; letter-spacing: 1px; color: #666; padding-bottom: 5px;position:absolute;top:-4%;left:5%;background-color: inherit;transition: top 0.3s ease;}.ez-toc-box-title.toc-closed {top:-25%;}
+.ez-toc-container-direction {direction: ltr;}.ez-toc-counter ul{counter-reset: item ;}.ez-toc-counter nav ul li a::before {content: counters(item, '.', decimal) '. ';display: inline-block;counter-increment: item;flex-grow: 0;flex-shrink: 0;margin-right: .2em; float: left; }.ez-toc-widget-direction {direction: ltr;}.ez-toc-widget-container ul{counter-reset: item ;}.ez-toc-widget-container nav ul li a::before {content: counters(item, '.', decimal) '. ';display: inline-block;counter-increment: item;flex-grow: 0;flex-shrink: 0;margin-right: .2em; float: left; }
+/*# sourceURL=eztoc-inline-css */
+</style>
+<link rel='stylesheet' id='crit-css-css' href='https://www.crossmarkglobal.com/wp-content/themes/digitalexpress/assets/_dist/css/critical.css?ver=1791534276' media='all' />
+<link rel='stylesheet' id='main-css-css' href='https://www.crossmarkglobal.com/wp-content/themes/digitalexpress/assets/_dist/css/main.css?ver=1791534276' media='all' />
+<link rel='stylesheet' id='blog-css-css' href='https://www.crossmarkglobal.com/wp-content/themes/digitalexpress/assets/_dist/css/blog.css?ver=1791534276' media='all' />
+<link rel='stylesheet' id='floatbox-css-css' href='https://www.crossmarkglobal.com/wp-content/themes/digitalexpress/assets/vendors/floatbox/floatbox.css?ver=1.8' media='all' />
+<script id="jquery-core-js-extra">
+var ds = {"ajax_url":"https://www.crossmarkglobal.com/wp-admin/admin-ajax.php","query":"{\"category_name\":\"thought-leadership\",\"error\":\"\",\"m\":\"\",\"p\":0,\"post_parent\":\"\",\"subpost\":\"\",\"subpost_id\":\"\",\"attachment\":\"\",\"attachment_id\":0,\"name\":\"\",\"pagename\":\"\",\"page_id\":0,\"second\":\"\",\"minute\":\"\",\"hour\":\"\",\"day\":0,\"monthnum\":0,\"year\":0,\"w\":0,\"tag\":\"\",\"cat\":12,\"tag_id\":\"\",\"author\":\"\",\"author_name\":\"\",\"feed\":\"\",\"tb\":\"\",\"paged\":0,\"meta_key\":\"\",\"meta_value\":\"\",\"preview\":\"\",\"s\":\"\",\"sentence\":\"\",\"title\":\"\",\"fields\":\"all\",\"menu_order\":\"\",\"embed\":\"\",\"category__in\":[],\"category__not_in\":[],\"category__and\":[],\"post__in\":[],\"post__not_in\":[],\"post_name__in\":[],\"tag__in\":[],\"tag__not_in\":[],\"tag__and\":[],\"tag_slug__in\":[],\"tag_slug__and\":[],\"post_parent__in\":[],\"post_parent__not_in\":[],\"author__in\":[],\"author__not_in\":[],\"search_columns\":[],\"ignore_sticky_posts\":false,\"suppress_filters\":false,\"cache_results\":true,\"update_post_term_cache\":true,\"update_menu_item_cache\":false,\"lazy_load_term_meta\":true,\"update_post_meta_cache\":true,\"post_type\":\"\",\"posts_per_page\":10,\"nopaging\":false,\"comments_per_page\":\"50\",\"no_found_rows\":false,\"order\":\"DESC\"}"};
+//# sourceURL=jquery-core-js-extra
+</script>
+<script id="jquery-core-js" src="https://www.crossmarkglobal.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://www.crossmarkglobal.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="modernizr-webp-js-js" defer src="https://www.crossmarkglobal.com/wp-content/themes/digitalexpress/assets/vendors/modernizr-custom.js"></script>
+<link rel="https://api.w.org/" href="https://www.crossmarkglobal.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.crossmarkglobal.com/wp-json/wp/v2/categories/12" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.crossmarkglobal.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.3" />
+			<script>
+				// PHP array of GTM IDs.
+				const gtmIds = ["GTM-M6J9RZQP"];
+
+				function loadGTM(GTMId) {
+					return new Promise((resolve, reject) => {
+						// Create the script element for GTM.
+						var script = document.createElement('script');
+						script.async = true;
+						script.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTMId;
+						script.onload = () => {
+							console.log('GTM script loaded');
+							resolve();
+						};
+						script.onerror = reject;
+						document.head.appendChild(script);
+					});
+				}
+
+				async function initGTM(GTMId) {
+					try {
+						await loadGTM(GTMId);
+						window.dataLayer = window.dataLayer || [];
+
+						function gtag() {
+							dataLayer.push(arguments);
+						}
+
+						gtag('js', new Date());
+						gtag('config', GTMId);
+					} catch (error) {
+						console.error('Failed to load GTM: ', error);
+					}
+				}
+
+				// Initialize GTM for all IDs.
+				if (gtmIds && gtmIds.length > 0) {
+					gtmIds.forEach(initGTM);
+				}
+			</script>
+			<link rel="icon" href="https://www.crossmarkglobal.com/wp-content/uploads/2023/07/cropped-favicon-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://www.crossmarkglobal.com/wp-content/uploads/2023/07/cropped-favicon-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.crossmarkglobal.com/wp-content/uploads/2023/07/cropped-favicon-180x180.png" />
+<meta name="msapplication-TileImage" content="https://www.crossmarkglobal.com/wp-content/uploads/2023/07/cropped-favicon-270x270.png" />
+<style id="wp-custom-css">
+.site-content .gform_wrapper.gravity-theme textarea {
+	padding-top: var(--input-padding-top-bottom,4px);
+}
+
+.product-overview__row > .product-overview__label {
+	max-width: 50%;
+}
+.product-overview__row > .product-overview__value {
+	max-width: 50%;
+}
+
+.product-overview__list-item:before {
+	display: none;
+}
+
+.wp-social-link {
+	padding: 0 !important;
+}
+.wp-social-link:before {
+	display: none;
+}
+
+.is-wysiwyg p {
+	min-height: 2.5rem;
+}
+
+@media (min-width: 1200px) {
+	  .addtoany_share_save_container > div {
+   
+    left: -20rem;
+  }
+}
+
+.is-wysiwyg .wp-block-columns table th,
+.is-wysiwyg .wp-block-columns table td {
+	padding: .6em 1.5rem;
+	font-size: 1.7rem
+}
+
+.l-heading__links {
+	max-width: 624px;
+	margin-inline: auto;
+}
+
+
+.two-cols .l-heading__links {
+	max-width: 844px;
+}
+
+.model-chart .l-rcbl .c-image__src {
+  height: auto;
+  width: auto;
+}
+
+/* Centering tables */
+
+.model-portfolio__table.-right thead th:not(:first-child) {
+  text-align: right;
+	padding-right: 2.5rem;
+}
+
+.model-portfolio__table.-left thead th:not(:first-child) {
+  text-align: left;
+}
+
+.model-portfolio__table.-center thead th:not(:first-child) {
+  text-align: center;
+}
+
+@media (max-width: 1112px) {
+  .navbar-mobile .sub-menu .current-menu-item a {
+    color: var(--secondary-color2);
+  }
+}
+
+.m-form.form-dark .gfield--type-html{
+	color:white;
+}
+.m-form.form-dark .gfield--type-html a{
+	color:white;
+	text-decoration: underline;
+}
+
+/* 06.01.2025 */
+@media (min-width: 1660px) {
+  .site-header__logo {
+    min-width: 120px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-header__logo {
+    min-width: 100px;
+  }
+}
+
+.site-header a[href*="olaccess2"]{
+  display: none;
+}
+.show-login .site-header__widget .c-block__btn a{
+  display: none;
+}
+.show-login .site-header__widget .c-block__btn a[href*="olaccess2"]{
+  display: flex;
+}
+
+@media (max-width: 1112px) {
+  .site-header {
+   z-index: 101;
+  }
+	
+	.banner-hero .podcast-btns__list {  
+    justify-content: flex-start;
+  }
+
+}
+
+/* 20.01.2025 */
+ .model-portfolio__table.-light-blue {
+  --th-color: #64B8E2;
+}
+ .model-portfolio__table.-light-green {
+  --th-color: #8AC340;
+}
+
+</style>
+<link rel='stylesheet' id='gform_basic-css' href='https://www.crossmarkglobal.com/wp-content/plugins/gravityforms/assets/css/dist/basic.min.css?ver=3.1.3' media='all' />
+<link rel='stylesheet' id='gform_theme_components-css' href='https://www.crossmarkglobal.com/wp-content/plugins/gravityforms/assets/css/dist/theme-components.min.css?ver=3.1.3' media='all' />
+<link rel='stylesheet' id='gform_theme-css' href='https://www.crossmarkglobal.com/wp-content/plugins/gravityforms/assets/css/dist/theme.min.css?ver=3.1.3' media='all' />
+
+</head>
+<body class="archive category category-thought-leadership category-12 wp-theme-digitalexpress fixed-header">
+
+				<!-- No Script Tag -->
+				<noscript>
+					<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M6J9RZQP"
+							height="0" width="0" style="display:none;visibility:hidden"></iframe>
+				</noscript>
+				<!-- End No Script Tag -->
+			        <div class="svg-sprite"><svg width="0" height="0" style="position:absolute"><symbol fill="none" viewBox="0 0 24 24" id="address" xmlns="http://www.w3.org/2000/svg"><path d="M12 13.43a3.12 3.12 0 100-6.24 3.12 3.12 0 000 6.24z" stroke="currentColor" stroke-width="1.5"/><path d="M3.62 8.49c1.97-8.66 14.8-8.65 16.76.01 1.15 5.08-2.01 9.38-4.78 12.04a5.193 5.193 0 01-7.21 0c-2.76-2.66-5.92-6.97-4.77-12.05z" stroke="currentColor" stroke-width="1.5"/></symbol><symbol viewBox="0 0 12.428 24.24" id="arrow" xmlns="http://www.w3.org/2000/svg"><path data-name="Path 3380" d="M0 0l12.428 11.911L0 24.24v-6.533l5.631-5.8L0 7z"/></symbol><symbol fill="none" viewBox="0 0 24 24" id="fax" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12c-4 0-4 1.79-4 4v1c0 2.76 0 5 5 5h8c4 0 5-2.24 5-5v-1c0-2.21 0-4-4-4-1 0-1.28.21-1.8.6l-1.02 1.08a2.999 2.999 0 01-4.37 0L8.8 12.6C8.28 12.21 8 12 7 12zm12 0V6c0-2.21 0-4-4-4H9C5 2 5 3.79 5 6v6" stroke-miterlimit="10"/><path d="M10.55 9.23h3.33m-4.16-3h5"/></g></symbol><symbol fill="none" viewBox="0 0 15 14" id="leaf" xmlns="http://www.w3.org/2000/svg"><path d="M.127 0c-.018 4.354 2.76 13.249 14.011 14C14.198 9.655 11.48.77.127 0z" fill="currentColor"/></symbol><symbol viewBox="0 0 104 104" id="lib-icon-2" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M41.6 75.4L72.8 52 41.6 28.6v46.8zM52 0C23.4 0 0 23.4 0 52s23.4 52 52 52 52-23.4 52-52S80.6 0 52 0zm0 93.6c-22.88 0-41.6-18.72-41.6-41.6 0-22.88 18.72-41.6 41.6-41.6 22.88 0 41.6 18.72 41.6 41.6 0 22.88-18.72 41.6-41.6 41.6z" fill="#fff"/></symbol><symbol viewBox="0 0 30 29" id="lib-icon-3" xmlns="http://www.w3.org/2000/svg"><path d="M1.542 28.414c.788.78 2.068.78 2.858 0l10.648-10.56L25.6 28.406c.788.79 2.068.79 2.856 0a2.03 2.03 0 000-2.864L17.92 15.004l10.476-10.39a1.987 1.987 0 000-2.828 2.032 2.032 0 00-2.856 0L15.078 12.162 4.46 1.542a2.017 2.017 0 00-2.856 0 2.03 2.03 0 000 2.864L12.206 15.01 1.544 25.584c-.79.782-.79 2.05-.002 2.83z" fill="#fff"/></symbol><symbol fill="none" viewBox="0 0 29 16" id="lib-icon-arrow1" xmlns="http://www.w3.org/2000/svg"><path d="M28.707 8.707a1 1 0 000-1.414L22.343.929a1 1 0 10-1.414 1.414L26.586 8l-5.657 5.657a1 1 0 001.414 1.414l6.364-6.364zM0 9h28V7H0v2z" fill="currentColor"/></symbol><symbol fill="none" viewBox="0 0 13 28" id="lib-icon-arrow2" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 .797c0 1.39.21 2.723.61 3.997a13.144 13.144 0 002.283 4.307c2.893.656 5.406 2.298 7.214 4.557.742.174 1.503.27 2.284.31.105 0 .204.004.304.009.1.005.2.01.305.01-.019-7.3-5.824-13.19-13-13.19zm2.893 8.304c1.808 2.26 4.32 3.9 7.214 4.557-1.808-2.26-4.32-3.9-7.214-4.557zM0 27.202c0-1.39.21-2.723.61-3.997a13.145 13.145 0 012.283-4.306c2.893-.657 5.406-2.298 7.214-4.558.742-.173 1.504-.27 2.284-.309.105 0 .204-.004.304-.01.1-.004.2-.009.305-.009-.019 7.3-5.824 13.19-13 13.19zM2.893 18.9c1.808-2.26 4.32-3.901 7.214-4.558-1.808 2.26-4.32 3.901-7.214 4.558z" fill="currentColor"/></symbol><symbol viewBox="0 0 30 21" id="lib-icon-arrow3" xmlns="http://www.w3.org/2000/svg"><path d="M19.402 3.012c.828 0 1.5-.674 1.5-1.506S20.23 0 19.401 0s-1.5.674-1.5 1.506.672 1.506 1.5 1.506zm0 4.473c.828 0 1.5-.674 1.5-1.506s-.672-1.506-1.5-1.506-1.5.674-1.5 1.506c0 .831.672 1.506 1.5 1.506zM1.499 11.958c.828 0 1.5-.674 1.5-1.506 0-.831-.672-1.506-1.5-1.506S0 9.621 0 10.452c0 .832.671 1.506 1.5 1.506zm4.454 0c.828 0 1.499-.674 1.499-1.506 0-.831-.671-1.506-1.5-1.506-.828 0-1.499.675-1.499 1.506 0 .832.671 1.506 1.5 1.506zm4.542 0c.829 0 1.5-.674 1.5-1.506 0-.831-.671-1.506-1.5-1.506-.828 0-1.499.675-1.499 1.506 0 .832.671 1.506 1.5 1.506zm4.452 0c.828 0 1.499-.674 1.499-1.506 0-.831-.671-1.506-1.5-1.506-.827 0-1.499.675-1.499 1.506 0 .832.672 1.506 1.5 1.506zm4.455 0c.828 0 1.5-.674 1.5-1.506 0-.831-.672-1.506-1.5-1.506s-1.5.675-1.5 1.506c0 .832.672 1.506 1.5 1.506zm0 4.563c.828 0 1.5-.674 1.5-1.506s-.672-1.506-1.5-1.506-1.5.674-1.5 1.506.672 1.506 1.5 1.506zm0 4.48c.828 0 1.5-.675 1.5-1.507 0-.831-.672-1.506-1.5-1.506s-1.5.675-1.5 1.506c0 .832.672 1.506 1.5 1.506zM24.04 7.484c.829 0 1.5-.674 1.5-1.506s-.671-1.506-1.5-1.506c-.828 0-1.499.674-1.499 1.506 0 .831.671 1.506 1.5 1.506zm0 4.473c.829 0 1.5-.674 1.5-1.506 0-.831-.671-1.506-1.5-1.506-.828 0-1.499.675-1.499 1.506 0 .832.671 1.506 1.5 1.506zm0 4.563c.829 0 1.5-.674 1.5-1.506s-.671-1.506-1.5-1.506c-.828 0-1.499.674-1.499 1.506s.671 1.506 1.5 1.506zm4.46-4.563c.828 0 1.499-.674 1.499-1.506 0-.831-.671-1.506-1.5-1.506-.828 0-1.499.675-1.499 1.506 0 .832.671 1.506 1.5 1.506z"/></symbol><symbol fill="none" viewBox="0 0 9 14" id="lib-icon-arrow4" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M6.172 6.707L.879 1.414 2.293 0 9 6.707l-6.707 6.707L.879 12l5.293-5.293z" fill="currentColor"/></symbol><symbol fill="none" viewBox="0 0 12 10" id="lib-icon-arrow5" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.293 0L5.879 1.414l3.293 3.293L5.879 8l1.414 1.414L12 4.707 7.293 0zm-5 0L.879 1.414l3.293 3.293L.879 8l1.414 1.414L7 4.707 2.293 0z" fill="currentColor"/></symbol><symbol fill="none" viewBox="0 0 16 16" id="lib-icon-arrow6" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0a8 8 0 110 16A8 8 0 018 0zm0 2a6 6 0 100 12A6 6 0 008 2zM4 9h4.586l-1.293 1.293 1.414 1.414L12.414 8 8.707 4.293 7.293 5.707 8.586 7H4v2z" fill="currentColor"/></symbol><symbol fill="none" viewBox="0 0 16 12" id="lib-icon-envelop" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M2 0h12a2 2 0 012 2v8a2 2 0 01-2 2H2a2 2 0 01-2-2V2a2 2 0 012-2zm0 5v5h12V4.894L8 8 2 5zm0-2l6 2.988L14 3V2H2v1z" fill="currentColor"/></symbol><symbol fill="none" viewBox="0 0 12 2" id="lib-icon-minus" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 2V0h12v2H0z" fill="currentColor"/></symbol><symbol fill="none" viewBox="0 0 16 16" id="lib-icon-phone" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.61 8.388c-.541-.542-.989-1.127-1.226-1.602a1.801 1.801 0 01-.148-.38l.48-.48c.105-.106.156-.157.222-.226a4.45 4.45 0 00.356-.416c.457-.617.627-1.288.086-1.893C6.354 1.956 5.664 1.07 5.22.631c-.912-.9-2.4-.78-3.191 0-.383.377-.513.507-.905.905C-1.167 3.83.2 8.571 3.812 12.186c3.612 3.616 8.353 4.984 10.652 2.684.36-.347.67-.656.913-.914.772-.816.889-2.24-.006-3.169-.425-.442-1.271-1.099-2.768-2.17-.548-.485-1.188-.38-1.757-.006-.256.168-.436.332-.776.672l-.48.48a1.799 1.799 0 01-.38-.148c-.473-.237-1.059-.685-1.6-1.227zm3.278 2.905l.596-.597c.102-.102.182-.18.249-.242 1.207.87 1.913 1.423 2.198 1.72.097.1.08.318-.006.408-.22.233-.508.521-.862.862-1.305 1.305-4.902.267-7.837-2.67-2.936-2.94-3.974-6.538-2.682-7.83.39-.396.513-.52.889-.889.06-.059.305-.078.384 0 .308.304.885 1.039 1.728 2.208a10.2 10.2 0 01-.243.25l-.596.595C3.56 6.255 4.47 8.074 6.196 9.802c1.725 1.727 3.545 2.638 4.692 1.49z" fill="currentColor"/></symbol><symbol fill="none" viewBox="0 0 12 15" id="lib-icon-pin" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.97 14.08L6 15l1.03-.92C10.323 11.149 12 8.543 12 6.104 12 2.64 9.343 0 6 0S0 2.64 0 6.103c0 2.44 1.678 5.045 4.97 7.978zM6 2c2.24 0 4 1.748 4 4.103 0 1.67-1.298 3.744-4 6.214-2.702-2.47-4-4.544-4-6.214C2 3.748 3.76 2 6 2zm0 1a3 3 0 110 6 3 3 0 010-6zM5 6a1 1 0 112 0 1 1 0 01-2 0z" fill="currentColor"/></symbol><symbol fill="none" viewBox="0 0 12 12" id="lib-icon-plus" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5h5v2H7v5H5V7H0V5h5V0h2v5z" fill="currentColor"/></symbol><symbol fill="none" viewBox="0 0 12 12" id="lib-icon-x" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.707 7.121l-4.293 4.293L0 10l4.293-4.293L0 1.414 1.414 0l4.293 4.293L10 0l1.414 1.414-4.293 4.293L11.414 10 10 11.414 5.707 7.121z" fill="currentColor"/></symbol><symbol fill="none" viewBox="0 0 24 24" id="mail" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20.5H7c-3 0-5-1.5-5-5v-7c0-3.5 2-5 5-5h10c3 0 5 1.5 5 5v7c0 3.5-2 5-5 5z"/><path d="M17 9l-3.13 2.5c-1.03.82-2.72.82-3.75 0L7 9"/></g></symbol><symbol fill="none" viewBox="0 0 24 24" id="phone" xmlns="http://www.w3.org/2000/svg"><path d="M21.97 18.33c0 .36-.08.73-.25 1.09-.17.36-.39.7-.68 1.02-.49.54-1.03.93-1.64 1.18-.6.25-1.25.38-1.95.38-1.02 0-2.11-.24-3.26-.73s-2.3-1.15-3.44-1.98a28.75 28.75 0 01-3.28-2.8 28.414 28.414 0 01-2.79-3.27c-.82-1.14-1.48-2.28-1.96-3.41C2.24 8.67 2 7.58 2 6.54c0-.68.12-1.33.36-1.93.24-.61.62-1.17 1.15-1.67C4.15 2.31 4.85 2 5.59 2c.28 0 .56.06.81.18.26.12.49.3.67.56l2.32 3.27c.18.25.31.48.4.7.09.21.14.42.14.61 0 .24-.07.48-.21.71-.13.23-.32.47-.56.71l-.76.79c-.11.11-.16.24-.16.4 0 .08.01.15.03.23.03.08.06.14.08.2.18.33.49.76.93 1.28.45.52.93 1.05 1.45 1.58.54.53 1.06 1.02 1.59 1.47.52.44.95.74 1.29.92.05.02.11.05.18.08.08.03.16.04.25.04.17 0 .3-.06.41-.17l.76-.75c.25-.25.49-.44.72-.56.23-.14.46-.21.71-.21.19 0 .39.04.61.13.22.09.45.22.7.39l3.31 2.35c.26.18.44.39.55.64.1.25.16.5.16.78z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"/><path d="M18.5 9c0-.6-.47-1.52-1.17-2.27-.64-.69-1.49-1.23-2.33-1.23M22 9c0-3.87-3.13-7-7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol fill="none" viewBox="0 0 18 18" id="search" xmlns="http://www.w3.org/2000/svg"><path d="M17 17l-4.62-4.62m0 0a6.666 6.666 0 10-9.427-9.427 6.666 6.666 0 009.428 9.428v0z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol fill="none" viewBox="0 0 30 28" id="social-facebook" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#vclip0)"><path d="M17.423 27.144V14.829h4.438l.666-4.8h-5.104V6.963c0-1.39.413-2.337 2.555-2.337l2.728-.001V.332c-.471-.057-2.09-.188-3.976-.188-3.936 0-6.63 2.237-6.63 6.344v3.54H7.647v4.801h4.451v12.315h5.324z" fill="currentColor"/></g><defs><clipPath id="vclip0"><path fill="#fff" transform="translate(.677 .144)" d="M0 0h29v27H0z"/></clipPath></defs></symbol><symbol fill="none" viewBox="0 0 15 14" id="social-linkedin" xmlns="http://www.w3.org/2000/svg"><path d="M3.328 4.62H.324v9.037h3.004V4.62zM1.847.264c-1.028 0-1.7.674-1.7 1.56 0 .868.652 1.563 1.66 1.563h.02c1.048 0 1.7-.694 1.7-1.562C3.507.938 2.875.264 1.847.264zm8.855 4.144c-1.595 0-2.309.878-2.708 1.493v.03h-.019l.02-.03v-1.28H4.99c.04.847 0 9.036 0 9.036h3.005V8.61c0-.27.02-.54.1-.732.217-.54.71-1.1 1.54-1.1 1.088 0 1.523.83 1.523 2.044v4.835h3.004V8.475c0-2.776-1.482-4.067-3.46-4.067z" fill="currentColor"/></symbol></svg></div>
+
+            
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div class="wrapper">
+
+	
+	<header class="site-header" role="banner" data-sticky="fixed">
+		
+    <div class="site-header__main">
+        <div class="site-header__row inner-frame">
+            <div class="site-header__col -left">
+                                                            
+<div class="site-header__widget">
+	        <a href="https://www.crossmarkglobal.com" class="site-header__logo">
+			
+				<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg2"
+   width="959.44"
+   height="192.58667"
+   viewBox="0 0 959.44 192.58667"
+   sodipodi:docname="CMK-Logo-Reverse-2.eps"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs6" />
+  <sodipodi:namedview
+     id="namedview4"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1" />
+  <g
+     id="g8"
+     inkscape:groupmode="layer"
+     inkscape:label="ink_ext_XXXXXX"
+     transform="matrix(1.3333333,0,0,-1.3333333,0,192.58667)">
+    <g
+       id="g10"
+       transform="scale(0.1)">
+      <path
+         d="m 1104.13,823.578 c 0,187.872 144.24,322.332 338.36,322.332 107.74,0 197.67,-39.18 256.44,-110.41 l -92.61,-85.477 c -41.85,48.071 -94.38,73.007 -156.71,73.007 -116.65,0 -199.45,-81.921 -199.45,-199.452 0,-117.543 82.8,-199.453 199.45,-199.453 62.33,0 114.86,24.926 156.71,73.898 l 92.61,-85.48 c -58.77,-72.121 -148.7,-111.309 -257.34,-111.309 -193.22,0 -337.46,134.457 -337.46,322.344"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path12" />
+      <path
+         d="M 2057.73,1017.69 H 1940.19 V 800.418 h 117.54 c 88.15,0 132.67,40.965 132.67,108.641 0,68.554 -44.52,108.631 -132.67,108.631 z m 135.34,-505.764 -120.2,173.629 H 1940.19 V 511.926 h -144.25 v 623.304 h 269.8 c 166.51,0 270.69,-86.38 270.69,-226.171 0,-93.493 -47.19,-162.059 -128.22,-196.789 l 139.8,-200.344 h -154.94"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path14" />
+      <path
+         d="m 2947.22,823.578 c 0,118.418 -83.7,199.452 -195,199.452 -111.31,0 -195.01,-81.034 -195.01,-199.452 0,-118.43 83.7,-199.453 195.01,-199.453 111.3,0 195,81.023 195,199.453 z m -536.04,0 c 0,185.212 144.25,322.332 341.04,322.332 195.88,0 341.02,-136.23 341.02,-322.332 0,-186.098 -145.14,-322.344 -341.02,-322.344 -196.79,0 -341.04,137.137 -341.04,322.344"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path16" />
+      <path
+         d="M 3152.87,573.371 3201.84,682 c 52.53,-38.297 130.89,-65 205.69,-65 85.48,0 120.21,28.496 120.21,66.777 0,116.641 -362.4,36.504 -362.4,268.024 0,105.959 85.48,194.109 262.67,194.109 78.36,0 158.49,-18.7 216.36,-55.21 l -44.51,-109.516 c -57.87,32.936 -117.54,48.976 -172.74,48.976 -85.48,0 -118.43,-32.066 -118.43,-71.238 0,-114.863 362.4,-35.617 362.4,-264.453 0,-104.184 -86.36,-193.235 -264.45,-193.235 -98.84,0 -198.56,29.399 -253.77,72.137"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path18" />
+      <path
+         d="M 3720.91,573.371 3769.88,682 c 52.54,-38.297 130.9,-65 205.69,-65 85.48,0 120.2,28.496 120.2,66.777 0,116.641 -362.4,36.504 -362.4,268.024 0,105.959 85.48,194.109 262.68,194.109 78.35,0 158.49,-18.7 216.37,-55.21 L 4167.9,981.184 c -57.88,32.936 -117.53,48.976 -172.74,48.976 -85.48,0 -118.43,-32.066 -118.43,-71.238 0,-114.863 362.4,-35.617 362.4,-264.453 0,-104.184 -86.37,-193.235 -264.45,-193.235 -98.84,0 -198.57,29.399 -253.77,72.137"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path20" />
+      <path
+         d="m 4905.14,511.926 -0.89,373.972 -183.43,-308.082 h -65 L 4473.27,877.887 V 511.926 h -135.34 v 623.304 h 119.32 l 233.29,-387.343 229.73,387.343 h 118.43 l 1.78,-623.304 h -135.34"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path22" />
+      <path
+         d="m 5553.31,755.012 -98.84,238.64 -98.84,-238.64 z m 45.41,-109.516 h -289.39 l -55.2,-133.57 h -147.81 l 277.81,623.304 h 142.47 l 278.7,-623.304 h -151.37 l -55.21,133.57"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path24" />
+      <path
+         d="M 6132.04,1017.69 H 6014.52 V 800.418 h 117.52 c 88.17,0 132.68,40.965 132.68,108.641 0,68.554 -44.51,108.631 -132.68,108.631 z M 6267.39,511.926 6147.18,685.555 H 6014.52 V 511.926 h -144.26 v 623.304 h 269.8 c 166.51,0 270.69,-86.38 270.69,-226.171 0,-93.493 -47.19,-162.059 -128.22,-196.789 l 139.8,-200.344 h -154.94"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path26" />
+      <path
+         d="m 6751.73,756.789 -83.69,-87.258 V 511.926 h -143.37 v 623.304 h 143.37 V 844.059 l 276.02,291.171 h 160.28 l -258.23,-277.824 273.37,-345.48 h -168.3 l -199.45,244.863"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path28" />
+      <path
+         d="m 3571.23,271.34 h 34.41 v -66.008 c -17.9,-13.492 -42.54,-20.703 -65.79,-20.703 -51.14,0 -88.8,35.109 -88.8,84.152 0,49.051 37.66,84.149 89.5,84.149 28.59,0 52.3,-9.758 68.11,-28.121 l -24.18,-22.321 c -11.85,12.563 -25.57,18.371 -42.08,18.371 -31.61,0 -53.23,-21.148 -53.23,-52.078 0,-30.449 21.62,-52.07 52.77,-52.07 10.23,0 19.76,1.859 29.29,6.969 v 47.66"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path30" />
+      <path
+         d="m 3691.58,350.148 h 37.66 V 218.102 h 81.6 v -30.68 h -119.26 v 162.726"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path32" />
+      <path
+         d="m 4010,268.781 c 0,30.93 -21.85,52.078 -50.91,52.078 -29.06,0 -50.91,-21.148 -50.91,-52.078 0,-30.922 21.85,-52.07 50.91,-52.07 29.06,0 50.91,21.148 50.91,52.07 z m -139.95,0 c 0,48.36 37.67,84.149 89.04,84.149 51.14,0 89.04,-35.559 89.04,-84.149 0,-48.582 -37.9,-84.152 -89.04,-84.152 -51.37,0 -89.04,35.812 -89.04,84.152"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path34" />
+      <path
+         d="m 4238.9,235.781 c 0,13.719 -10.46,20.219 -29.99,20.219 h -43.94 v -40.211 h 43.94 c 19.53,0 29.99,6.043 29.99,19.992 z m -73.93,86.008 v -38.367 h 37.44 c 18.35,0 28.35,6.519 28.35,19.297 0,12.793 -10,19.07 -28.35,19.07 z M 4276.8,231.82 c 0,-28.129 -22.33,-44.398 -65.09,-44.398 h -84.16 v 162.726 h 79.51 c 40.68,0 61.59,-16.976 61.59,-42.308 0,-16.27 -8.37,-28.828 -21.61,-35.801 18.12,-5.809 29.76,-19.758 29.76,-40.219"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path36" />
+      <path
+         d="m 4451.76,250.891 -25.8,62.289 -25.81,-62.289 z m 11.85,-28.602 h -75.54 l -14.42,-34.867 h -38.59 l 72.53,162.726 h 37.19 l 72.77,-162.726 h -39.52 l -14.42,34.867"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path38" />
+      <path
+         d="m 4585.59,350.148 h 37.66 V 218.102 h 81.59 v -30.68 h -119.25 v 162.726"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path40" />
+      <path
+         d="m 4893.97,350.148 h 37.66 V 187.422 h -37.66 v 162.726"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path42" />
+      <path
+         d="M 5170.56,350.148 V 187.422 h -30.92 l -81.13,98.797 v -98.797 h -37.2 v 162.726 h 31.15 l 80.91,-98.796 v 98.796 h 37.19"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path44" />
+      <path
+         d="m 5415.74,350.148 -70.45,-162.726 h -37.19 l -70.2,162.726 h 40.68 l 49.51,-116.238 50.22,116.238 h 37.43"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path46" />
+      <path
+         d="m 5606.29,217.641 v -30.219 h -126 v 162.726 h 122.98 V 319.93 h -85.55 v -35.328 h 75.55 v -29.293 h -75.55 v -37.668 h 88.57"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path48" />
+      <path
+         d="m 5674.56,203.461 12.8,28.359 c 13.7,-9.988 34.16,-16.961 53.68,-16.961 22.33,0 31.4,7.43 31.4,17.43 0,30.449 -94.62,9.531 -94.62,69.973 0,27.668 22.31,50.668 68.57,50.668 20.46,0 41.39,-4.879 56.5,-14.41 l -11.63,-28.59 c -15.11,8.601 -30.69,12.781 -45.1,12.781 -22.31,0 -30.92,-8.359 -30.92,-18.582 0,-30.008 94.62,-9.309 94.62,-69.047 0,-27.203 -22.55,-50.453 -69.05,-50.453 -25.8,0 -51.83,7.672 -66.25,18.832"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path50" />
+      <path
+         d="m 5918.12,319.469 h -52.07 v 30.679 h 141.81 v -30.679 h -52.08 V 187.422 h -37.66 v 132.047"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path52" />
+      <path
+         d="m 6227.24,187.422 -0.23,97.637 -47.9,-80.438 h -16.96 l -47.66,78.34 v -95.539 h -35.34 v 162.726 h 31.15 l 60.9,-101.128 59.99,101.128 h 30.92 l 0.46,-162.726 h -35.33"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path54" />
+      <path
+         d="m 6478.21,217.641 v -30.219 h -126 v 162.726 h 122.98 V 319.93 h -85.56 v -35.328 h 75.57 v -29.293 h -75.57 v -37.668 h 88.58"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path56" />
+      <path
+         d="M 6708.52,350.148 V 187.422 h -30.91 l -81.14,98.797 v -98.797 h -37.19 v 162.726 h 31.15 l 80.89,-98.796 v 98.796 h 37.2"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path58" />
+      <path
+         d="m 6831.89,319.469 h -52.08 v 30.679 h 141.81 v -30.679 h -52.08 V 187.422 h -37.65 v 132.047"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path60" />
+      <path
+         d="m 6978.97,203.461 12.79,28.359 c 13.72,-9.988 34.17,-16.961 53.7,-16.961 22.31,0 31.38,7.43 31.38,17.43 0,30.449 -94.61,9.531 -94.61,69.973 0,27.668 22.31,50.668 68.58,50.668 20.45,0 41.37,-4.879 56.48,-14.41 l -11.62,-28.59 c -15.11,8.601 -30.68,12.781 -45.09,12.781 -22.33,0 -30.92,-8.359 -30.92,-18.582 0,-30.008 94.61,-9.309 94.61,-69.047 0,-27.203 -22.55,-50.453 -69.04,-50.453 -25.81,0 -51.85,7.672 -66.26,18.832"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path62" />
+      <path
+         d="M 0,899.594 C 0,402.309 402.309,0 899.594,0 c 0,94.9688 -14.512,185.988 -42.211,273.039 -382.524,18.473 -703.055,275.688 -815.1721,626.555 -13.1914,0 -27.7031,0 -42.2109,0"
+         style="fill:#214c7e;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path64" />
+      <path
+         d="m 898.492,272.082 c 0,94.969 -14.508,187.301 -42.211,273.035 -56.601,18.879 -108.16,9.235 -158.285,21.11 0.024,-0.032 0.047,-0.063 0.07,-0.09 -198.386,46.23 -371.836,157.898 -496.878,310.218 0.253,-0.058 0.507,-0.097 0.761,-0.156 -69.91,85.739 -123.992,185.991 -158.2888,294.151 -14.5079,1.32 -27.6993,1.32 -42.20707,1.32 0,-94.17 14.30077,-185.725 41.54687,-272.135 -0.2656,0.012 -0.5273,0.047 -0.7891,0.059 C 154.328,548.727 474.859,291.512 857.383,273.039 c -0.035,0.109 -0.074,0.223 -0.11,0.32 14.11,-0.05 27.051,-1.277 41.219,-1.277"
+         style="fill:#42b63b;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path66" />
+      <path
+         d="M 0,1444.36 C 0,1349.39 14.5117,1258.38 42.2109,1171.32 76.5039,1063.16 130.586,962.906 200.496,877.168 325.805,722.84 499.922,610.723 700.418,565.875 751.859,554 804.621,547.406 858.703,544.77 c 14.508,0 27.699,-1.321 42.207,-1.321 C 899.594,1042.05 497.281,1444.36 0,1444.36"
+         style="fill:#cfe415;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path68" />
+      <path
+         d="m 7148.2,1089.79 c 4.64,0 7.91,0.86 9.79,2.55 1.88,1.71 2.82,4.13 2.82,7.32 0,1.53 -0.2,2.91 -0.6,4.07 -0.4,1.16 -1.04,2.15 -1.94,2.88 -0.89,0.77 -2.09,1.32 -3.57,1.68 -1.49,0.4 -3.31,0.59 -5.49,0.59 h -8.22 v -19.09 z m 1.01,26.62 c 7.23,0 12.58,-1.32 16.02,-3.92 3.45,-2.63 5.18,-6.49 5.18,-11.58 0,-3.95 -1.1,-7.29 -3.32,-10.05 -2.22,-2.75 -5.55,-4.62 -9.97,-5.63 0.7,-0.46 1.31,-1.01 1.85,-1.62 0.52,-0.65 1.01,-1.38 1.47,-2.21 l 14.3,-20.95 h -9.35 c -1.38,0 -2.38,0.52 -3.01,1.56 l -12.68,18.96 c -0.36,0.52 -0.82,0.95 -1.34,1.23 -0.52,0.3 -1.32,0.46 -2.41,0.46 h -4.96 v -22.21 h -9.79 v 55.96 z m 0.75,-68.27 c 3.68,0 7.22,0.49 10.63,1.41 3.42,0.95 6.59,2.29 9.54,4.04 2.94,1.71 5.62,3.8 8.03,6.21 2.4,2.43 4.46,5.15 6.17,8.15 1.72,2.98 3.05,6.19 3.98,9.62 0.95,3.43 1.43,7.02 1.43,10.72 0,5.61 -1.04,10.88 -3.11,15.78 -2.07,4.93 -4.9,9.22 -8.47,12.86 -3.58,3.65 -7.8,6.55 -12.64,8.67 -4.85,2.11 -10.04,3.15 -15.56,3.15 -3.69,0 -7.21,-0.48 -10.59,-1.44 -3.4,-0.95 -6.54,-2.29 -9.45,-4.04 -2.91,-1.75 -5.56,-3.83 -7.97,-6.31 -2.4,-2.48 -4.45,-5.21 -6.14,-8.18 -1.7,-3 -3,-6.21 -3.92,-9.71 -0.93,-3.46 -1.39,-7.04 -1.39,-10.78 0,-3.7 0.46,-7.29 1.39,-10.72 0.92,-3.43 2.22,-6.64 3.92,-9.62 1.69,-3 3.74,-5.72 6.14,-8.15 2.41,-2.41 5.06,-4.5 7.97,-6.21 2.91,-1.75 6.05,-3.09 9.45,-4.04 3.38,-0.92 6.9,-1.41 10.59,-1.41 z m 0,86.07 c 4.23,0 8.29,-0.55 12.2,-1.63 3.92,-1.1 7.56,-2.63 10.95,-4.65 3.38,-1.99 6.47,-4.38 9.28,-7.17 2.8,-2.79 5.2,-5.88 7.18,-9.28 1.99,-3.4 3.52,-7.08 4.61,-11 1.09,-3.89 1.64,-7.96 1.64,-12.19 0,-4.16 -0.55,-8.24 -1.64,-12.13 -1.09,-3.92 -2.62,-7.56 -4.61,-10.96 -1.98,-3.37 -4.38,-6.47 -7.18,-9.25 -2.81,-2.76 -5.9,-5.18 -9.28,-7.17 -3.39,-2.02 -7.03,-3.55 -10.95,-4.65 -3.91,-1.08 -7.97,-1.63 -12.2,-1.63 -4.22,0 -8.28,0.55 -12.17,1.63 -3.89,1.1 -7.52,2.63 -10.92,4.65 -3.38,1.99 -6.46,4.41 -9.25,7.17 -2.77,2.78 -5.18,5.88 -7.18,9.25 -2.01,3.4 -3.56,7.04 -4.64,10.93 -1.09,3.89 -1.63,7.94 -1.63,12.16 0,4.23 0.54,8.3 1.63,12.19 1.08,3.92 2.63,7.6 4.64,11 2,3.4 4.41,6.49 7.18,9.28 2.79,2.79 5.87,5.18 9.25,7.17 3.4,2.02 7.03,3.55 10.92,4.65 3.89,1.08 7.95,1.63 12.17,1.63"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path70" />
+    </g>
+  </g>
+</svg>
+
+			        </a>
+	
+    
+
+</div>
+                                            <div class="site-header__widget">
+	    <ul class="social-list -square -standard">
+		            <li class="social-list__item">
+				                    <a class="social-list__link" href="https://www.linkedin.com/company/crossmark-global-investments/" target="_blank">
+						<svg width="30" height="30" class="icon icon-social-linkedin social-list__icon social-icon"  aria-hidden="true" role="img"><use xlink:href="#social-linkedin"></use></svg>                    </a>
+				            </li>
+		    </ul>
+</div>
+
+                                                </div>
+
+            <div class="site-header__col -center">
+                                                                </div>
+
+            <div class="site-header__col -right">
+                                                                <div class="site-header__widget">
+                        <div class="nav-main__wrap ">
+            <nav class="nav-main" aria-label="Main Menu">
+                <ul id="menu-primary-header-menu" class="nav-main__links"><li id="menu-item-434" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-434"><a href="https://www.crossmarkglobal.com/products/">Products</a><div class="sub-menu-toggle js-sub-menu-toggle"></div>
+<ul class="sub-menu">
+	<li id="menu-item-4482" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4482"><a href="https://www.crossmarkglobal.com/products/#Separately-Managed-Accounts">SMAs</a></li>
+	<li id="menu-item-4483" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4483"><a href="https://www.crossmarkglobal.com/products/#Separately-Managed-Accounts">Mutual Funds</a></li>
+	<li id="menu-item-4359" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4359"><a href="https://www.crossmarkglobal.com/model-portfolios/">Model Portfolios</a></li>
+	<li id="menu-item-6704" class="link-popup menu-item menu-item-type-custom menu-item-object-custom menu-item-6704"><a href="https://www.crossmarkglobaletf.com/"><span class="menu-item-title">ETFs</span><span class="menu-item-caption">You’re about to leave Crossmarkglobal.com to visit our Crossmark Global ETF website.</span></a></li>
+</ul>
+</li>
+<li id="menu-item-3069" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3069"><a href="https://www.crossmarkglobal.com/institutional/">Institutional</a></li>
+<li id="menu-item-436" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-ancestor current-menu-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-436"><a href="https://www.crossmarkglobal.com/investment-hub/">Insights</a><div class="sub-menu-toggle js-sub-menu-toggle"></div>
+<ul class="sub-menu">
+	<li id="menu-item-5296" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5296"><a href="/category/dolls-deliberations/">Commentary</a></li>
+	<li id="menu-item-5295" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item menu-item-5295"><a href="/category/thought-leadership/" aria-current="page">Thought Content</a></li>
+	<li id="menu-item-5294" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5294"><a href="/category/in-the-news/">In the News</a></li>
+</ul>
+</li>
+<li id="menu-item-3438" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3438"><a href="https://www.crossmarkglobal.com/values-based-investing/">Values-Based Investing</a></li>
+<li id="menu-item-435" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-435"><a href="https://www.crossmarkglobal.com/about/">About Crossmark</a><div class="sub-menu-toggle js-sub-menu-toggle"></div>
+<ul class="sub-menu">
+	<li id="menu-item-5370" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5370"><a href="https://www.crossmarkglobal.com/a-culture-of-caring/">Philanthropy</a></li>
+</ul>
+</li>
+</ul>            </nav>
+        </div>
+            </div>
+                                            <div class="site-header__widget">
+		    <div class="c-block__btn">
+		
+			<a href="/contact/"  class="c-btn -normal -primary has-icon icon-right "><span class="c-btn__txt">Contact us</span><span class="c-btn__ico"><svg width="30" height="30" class="icon icon-lib-icon-arrow2 "  aria-hidden="true" role="img"><use xlink:href="#lib-icon-arrow2"></use></svg></span></a>
+		
+			<a href="https://stewardfunds.olaccess2.com/logon/logon.html#/logon" target="_blank" class="c-btn -normal -primary shareholder-login has-icon icon-right "><span class="c-btn__txt">Shareholder Login</span><span class="c-btn__ico"><svg width="30" height="30" class="icon icon-lib-icon-arrow2 "  aria-hidden="true" role="img"><use xlink:href="#lib-icon-arrow2"></use></svg></span></a>
+		    </div>
+	</div>
+
+                                                </div>
+
+        </div>
+    </div>
+<div class="navbar-mobile js-m-burger-wrap">
+    
+<div class="site-header__widget">
+	        <a href="https://www.crossmarkglobal.com" class="site-header__logo">
+			
+				<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg2"
+   width="959.44"
+   height="192.58667"
+   viewBox="0 0 959.44 192.58667"
+   sodipodi:docname="CMK-Logo-Reverse-2.eps"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs6" />
+  <sodipodi:namedview
+     id="namedview4"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1" />
+  <g
+     id="g8"
+     inkscape:groupmode="layer"
+     inkscape:label="ink_ext_XXXXXX"
+     transform="matrix(1.3333333,0,0,-1.3333333,0,192.58667)">
+    <g
+       id="g10"
+       transform="scale(0.1)">
+      <path
+         d="m 1104.13,823.578 c 0,187.872 144.24,322.332 338.36,322.332 107.74,0 197.67,-39.18 256.44,-110.41 l -92.61,-85.477 c -41.85,48.071 -94.38,73.007 -156.71,73.007 -116.65,0 -199.45,-81.921 -199.45,-199.452 0,-117.543 82.8,-199.453 199.45,-199.453 62.33,0 114.86,24.926 156.71,73.898 l 92.61,-85.48 c -58.77,-72.121 -148.7,-111.309 -257.34,-111.309 -193.22,0 -337.46,134.457 -337.46,322.344"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path12" />
+      <path
+         d="M 2057.73,1017.69 H 1940.19 V 800.418 h 117.54 c 88.15,0 132.67,40.965 132.67,108.641 0,68.554 -44.52,108.631 -132.67,108.631 z m 135.34,-505.764 -120.2,173.629 H 1940.19 V 511.926 h -144.25 v 623.304 h 269.8 c 166.51,0 270.69,-86.38 270.69,-226.171 0,-93.493 -47.19,-162.059 -128.22,-196.789 l 139.8,-200.344 h -154.94"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path14" />
+      <path
+         d="m 2947.22,823.578 c 0,118.418 -83.7,199.452 -195,199.452 -111.31,0 -195.01,-81.034 -195.01,-199.452 0,-118.43 83.7,-199.453 195.01,-199.453 111.3,0 195,81.023 195,199.453 z m -536.04,0 c 0,185.212 144.25,322.332 341.04,322.332 195.88,0 341.02,-136.23 341.02,-322.332 0,-186.098 -145.14,-322.344 -341.02,-322.344 -196.79,0 -341.04,137.137 -341.04,322.344"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path16" />
+      <path
+         d="M 3152.87,573.371 3201.84,682 c 52.53,-38.297 130.89,-65 205.69,-65 85.48,0 120.21,28.496 120.21,66.777 0,116.641 -362.4,36.504 -362.4,268.024 0,105.959 85.48,194.109 262.67,194.109 78.36,0 158.49,-18.7 216.36,-55.21 l -44.51,-109.516 c -57.87,32.936 -117.54,48.976 -172.74,48.976 -85.48,0 -118.43,-32.066 -118.43,-71.238 0,-114.863 362.4,-35.617 362.4,-264.453 0,-104.184 -86.36,-193.235 -264.45,-193.235 -98.84,0 -198.56,29.399 -253.77,72.137"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path18" />
+      <path
+         d="M 3720.91,573.371 3769.88,682 c 52.54,-38.297 130.9,-65 205.69,-65 85.48,0 120.2,28.496 120.2,66.777 0,116.641 -362.4,36.504 -362.4,268.024 0,105.959 85.48,194.109 262.68,194.109 78.35,0 158.49,-18.7 216.37,-55.21 L 4167.9,981.184 c -57.88,32.936 -117.53,48.976 -172.74,48.976 -85.48,0 -118.43,-32.066 -118.43,-71.238 0,-114.863 362.4,-35.617 362.4,-264.453 0,-104.184 -86.37,-193.235 -264.45,-193.235 -98.84,0 -198.57,29.399 -253.77,72.137"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path20" />
+      <path
+         d="m 4905.14,511.926 -0.89,373.972 -183.43,-308.082 h -65 L 4473.27,877.887 V 511.926 h -135.34 v 623.304 h 119.32 l 233.29,-387.343 229.73,387.343 h 118.43 l 1.78,-623.304 h -135.34"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path22" />
+      <path
+         d="m 5553.31,755.012 -98.84,238.64 -98.84,-238.64 z m 45.41,-109.516 h -289.39 l -55.2,-133.57 h -147.81 l 277.81,623.304 h 142.47 l 278.7,-623.304 h -151.37 l -55.21,133.57"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path24" />
+      <path
+         d="M 6132.04,1017.69 H 6014.52 V 800.418 h 117.52 c 88.17,0 132.68,40.965 132.68,108.641 0,68.554 -44.51,108.631 -132.68,108.631 z M 6267.39,511.926 6147.18,685.555 H 6014.52 V 511.926 h -144.26 v 623.304 h 269.8 c 166.51,0 270.69,-86.38 270.69,-226.171 0,-93.493 -47.19,-162.059 -128.22,-196.789 l 139.8,-200.344 h -154.94"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path26" />
+      <path
+         d="m 6751.73,756.789 -83.69,-87.258 V 511.926 h -143.37 v 623.304 h 143.37 V 844.059 l 276.02,291.171 h 160.28 l -258.23,-277.824 273.37,-345.48 h -168.3 l -199.45,244.863"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path28" />
+      <path
+         d="m 3571.23,271.34 h 34.41 v -66.008 c -17.9,-13.492 -42.54,-20.703 -65.79,-20.703 -51.14,0 -88.8,35.109 -88.8,84.152 0,49.051 37.66,84.149 89.5,84.149 28.59,0 52.3,-9.758 68.11,-28.121 l -24.18,-22.321 c -11.85,12.563 -25.57,18.371 -42.08,18.371 -31.61,0 -53.23,-21.148 -53.23,-52.078 0,-30.449 21.62,-52.07 52.77,-52.07 10.23,0 19.76,1.859 29.29,6.969 v 47.66"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path30" />
+      <path
+         d="m 3691.58,350.148 h 37.66 V 218.102 h 81.6 v -30.68 h -119.26 v 162.726"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path32" />
+      <path
+         d="m 4010,268.781 c 0,30.93 -21.85,52.078 -50.91,52.078 -29.06,0 -50.91,-21.148 -50.91,-52.078 0,-30.922 21.85,-52.07 50.91,-52.07 29.06,0 50.91,21.148 50.91,52.07 z m -139.95,0 c 0,48.36 37.67,84.149 89.04,84.149 51.14,0 89.04,-35.559 89.04,-84.149 0,-48.582 -37.9,-84.152 -89.04,-84.152 -51.37,0 -89.04,35.812 -89.04,84.152"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path34" />
+      <path
+         d="m 4238.9,235.781 c 0,13.719 -10.46,20.219 -29.99,20.219 h -43.94 v -40.211 h 43.94 c 19.53,0 29.99,6.043 29.99,19.992 z m -73.93,86.008 v -38.367 h 37.44 c 18.35,0 28.35,6.519 28.35,19.297 0,12.793 -10,19.07 -28.35,19.07 z M 4276.8,231.82 c 0,-28.129 -22.33,-44.398 -65.09,-44.398 h -84.16 v 162.726 h 79.51 c 40.68,0 61.59,-16.976 61.59,-42.308 0,-16.27 -8.37,-28.828 -21.61,-35.801 18.12,-5.809 29.76,-19.758 29.76,-40.219"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path36" />
+      <path
+         d="m 4451.76,250.891 -25.8,62.289 -25.81,-62.289 z m 11.85,-28.602 h -75.54 l -14.42,-34.867 h -38.59 l 72.53,162.726 h 37.19 l 72.77,-162.726 h -39.52 l -14.42,34.867"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path38" />
+      <path
+         d="m 4585.59,350.148 h 37.66 V 218.102 h 81.59 v -30.68 h -119.25 v 162.726"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path40" />
+      <path
+         d="m 4893.97,350.148 h 37.66 V 187.422 h -37.66 v 162.726"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path42" />
+      <path
+         d="M 5170.56,350.148 V 187.422 h -30.92 l -81.13,98.797 v -98.797 h -37.2 v 162.726 h 31.15 l 80.91,-98.796 v 98.796 h 37.19"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path44" />
+      <path
+         d="m 5415.74,350.148 -70.45,-162.726 h -37.19 l -70.2,162.726 h 40.68 l 49.51,-116.238 50.22,116.238 h 37.43"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path46" />
+      <path
+         d="m 5606.29,217.641 v -30.219 h -126 v 162.726 h 122.98 V 319.93 h -85.55 v -35.328 h 75.55 v -29.293 h -75.55 v -37.668 h 88.57"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path48" />
+      <path
+         d="m 5674.56,203.461 12.8,28.359 c 13.7,-9.988 34.16,-16.961 53.68,-16.961 22.33,0 31.4,7.43 31.4,17.43 0,30.449 -94.62,9.531 -94.62,69.973 0,27.668 22.31,50.668 68.57,50.668 20.46,0 41.39,-4.879 56.5,-14.41 l -11.63,-28.59 c -15.11,8.601 -30.69,12.781 -45.1,12.781 -22.31,0 -30.92,-8.359 -30.92,-18.582 0,-30.008 94.62,-9.309 94.62,-69.047 0,-27.203 -22.55,-50.453 -69.05,-50.453 -25.8,0 -51.83,7.672 -66.25,18.832"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path50" />
+      <path
+         d="m 5918.12,319.469 h -52.07 v 30.679 h 141.81 v -30.679 h -52.08 V 187.422 h -37.66 v 132.047"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path52" />
+      <path
+         d="m 6227.24,187.422 -0.23,97.637 -47.9,-80.438 h -16.96 l -47.66,78.34 v -95.539 h -35.34 v 162.726 h 31.15 l 60.9,-101.128 59.99,101.128 h 30.92 l 0.46,-162.726 h -35.33"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path54" />
+      <path
+         d="m 6478.21,217.641 v -30.219 h -126 v 162.726 h 122.98 V 319.93 h -85.56 v -35.328 h 75.57 v -29.293 h -75.57 v -37.668 h 88.58"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path56" />
+      <path
+         d="M 6708.52,350.148 V 187.422 h -30.91 l -81.14,98.797 v -98.797 h -37.19 v 162.726 h 31.15 l 80.89,-98.796 v 98.796 h 37.2"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path58" />
+      <path
+         d="m 6831.89,319.469 h -52.08 v 30.679 h 141.81 v -30.679 h -52.08 V 187.422 h -37.65 v 132.047"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path60" />
+      <path
+         d="m 6978.97,203.461 12.79,28.359 c 13.72,-9.988 34.17,-16.961 53.7,-16.961 22.31,0 31.38,7.43 31.38,17.43 0,30.449 -94.61,9.531 -94.61,69.973 0,27.668 22.31,50.668 68.58,50.668 20.45,0 41.37,-4.879 56.48,-14.41 l -11.62,-28.59 c -15.11,8.601 -30.68,12.781 -45.09,12.781 -22.33,0 -30.92,-8.359 -30.92,-18.582 0,-30.008 94.61,-9.309 94.61,-69.047 0,-27.203 -22.55,-50.453 -69.04,-50.453 -25.81,0 -51.85,7.672 -66.26,18.832"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path62" />
+      <path
+         d="M 0,899.594 C 0,402.309 402.309,0 899.594,0 c 0,94.9688 -14.512,185.988 -42.211,273.039 -382.524,18.473 -703.055,275.688 -815.1721,626.555 -13.1914,0 -27.7031,0 -42.2109,0"
+         style="fill:#214c7e;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path64" />
+      <path
+         d="m 898.492,272.082 c 0,94.969 -14.508,187.301 -42.211,273.035 -56.601,18.879 -108.16,9.235 -158.285,21.11 0.024,-0.032 0.047,-0.063 0.07,-0.09 -198.386,46.23 -371.836,157.898 -496.878,310.218 0.253,-0.058 0.507,-0.097 0.761,-0.156 -69.91,85.739 -123.992,185.991 -158.2888,294.151 -14.5079,1.32 -27.6993,1.32 -42.20707,1.32 0,-94.17 14.30077,-185.725 41.54687,-272.135 -0.2656,0.012 -0.5273,0.047 -0.7891,0.059 C 154.328,548.727 474.859,291.512 857.383,273.039 c -0.035,0.109 -0.074,0.223 -0.11,0.32 14.11,-0.05 27.051,-1.277 41.219,-1.277"
+         style="fill:#42b63b;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path66" />
+      <path
+         d="M 0,1444.36 C 0,1349.39 14.5117,1258.38 42.2109,1171.32 76.5039,1063.16 130.586,962.906 200.496,877.168 325.805,722.84 499.922,610.723 700.418,565.875 751.859,554 804.621,547.406 858.703,544.77 c 14.508,0 27.699,-1.321 42.207,-1.321 C 899.594,1042.05 497.281,1444.36 0,1444.36"
+         style="fill:#cfe415;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path68" />
+      <path
+         d="m 7148.2,1089.79 c 4.64,0 7.91,0.86 9.79,2.55 1.88,1.71 2.82,4.13 2.82,7.32 0,1.53 -0.2,2.91 -0.6,4.07 -0.4,1.16 -1.04,2.15 -1.94,2.88 -0.89,0.77 -2.09,1.32 -3.57,1.68 -1.49,0.4 -3.31,0.59 -5.49,0.59 h -8.22 v -19.09 z m 1.01,26.62 c 7.23,0 12.58,-1.32 16.02,-3.92 3.45,-2.63 5.18,-6.49 5.18,-11.58 0,-3.95 -1.1,-7.29 -3.32,-10.05 -2.22,-2.75 -5.55,-4.62 -9.97,-5.63 0.7,-0.46 1.31,-1.01 1.85,-1.62 0.52,-0.65 1.01,-1.38 1.47,-2.21 l 14.3,-20.95 h -9.35 c -1.38,0 -2.38,0.52 -3.01,1.56 l -12.68,18.96 c -0.36,0.52 -0.82,0.95 -1.34,1.23 -0.52,0.3 -1.32,0.46 -2.41,0.46 h -4.96 v -22.21 h -9.79 v 55.96 z m 0.75,-68.27 c 3.68,0 7.22,0.49 10.63,1.41 3.42,0.95 6.59,2.29 9.54,4.04 2.94,1.71 5.62,3.8 8.03,6.21 2.4,2.43 4.46,5.15 6.17,8.15 1.72,2.98 3.05,6.19 3.98,9.62 0.95,3.43 1.43,7.02 1.43,10.72 0,5.61 -1.04,10.88 -3.11,15.78 -2.07,4.93 -4.9,9.22 -8.47,12.86 -3.58,3.65 -7.8,6.55 -12.64,8.67 -4.85,2.11 -10.04,3.15 -15.56,3.15 -3.69,0 -7.21,-0.48 -10.59,-1.44 -3.4,-0.95 -6.54,-2.29 -9.45,-4.04 -2.91,-1.75 -5.56,-3.83 -7.97,-6.31 -2.4,-2.48 -4.45,-5.21 -6.14,-8.18 -1.7,-3 -3,-6.21 -3.92,-9.71 -0.93,-3.46 -1.39,-7.04 -1.39,-10.78 0,-3.7 0.46,-7.29 1.39,-10.72 0.92,-3.43 2.22,-6.64 3.92,-9.62 1.69,-3 3.74,-5.72 6.14,-8.15 2.41,-2.41 5.06,-4.5 7.97,-6.21 2.91,-1.75 6.05,-3.09 9.45,-4.04 3.38,-0.92 6.9,-1.41 10.59,-1.41 z m 0,86.07 c 4.23,0 8.29,-0.55 12.2,-1.63 3.92,-1.1 7.56,-2.63 10.95,-4.65 3.38,-1.99 6.47,-4.38 9.28,-7.17 2.8,-2.79 5.2,-5.88 7.18,-9.28 1.99,-3.4 3.52,-7.08 4.61,-11 1.09,-3.89 1.64,-7.96 1.64,-12.19 0,-4.16 -0.55,-8.24 -1.64,-12.13 -1.09,-3.92 -2.62,-7.56 -4.61,-10.96 -1.98,-3.37 -4.38,-6.47 -7.18,-9.25 -2.81,-2.76 -5.9,-5.18 -9.28,-7.17 -3.39,-2.02 -7.03,-3.55 -10.95,-4.65 -3.91,-1.08 -7.97,-1.63 -12.2,-1.63 -4.22,0 -8.28,0.55 -12.17,1.63 -3.89,1.1 -7.52,2.63 -10.92,4.65 -3.38,1.99 -6.46,4.41 -9.25,7.17 -2.77,2.78 -5.18,5.88 -7.18,9.25 -2.01,3.4 -3.56,7.04 -4.64,10.93 -1.09,3.89 -1.63,7.94 -1.63,12.16 0,4.23 0.54,8.3 1.63,12.19 1.08,3.92 2.63,7.6 4.64,11 2,3.4 4.41,6.49 7.18,9.28 2.79,2.79 5.87,5.18 9.25,7.17 3.4,2.02 7.03,3.55 10.92,4.65 3.89,1.08 7.95,1.63 12.17,1.63"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path70" />
+    </g>
+  </g>
+</svg>
+
+			        </a>
+	
+    
+
+</div>
+            <button type="button" class="nav-main__btn js-m-burger-toggle -mobile" aria-expanded="false" aria-label="Menu" aria-controls="mainnav">
+            <span class="burger-icon"><span></span></span>
+        </button>
+        <div class="navbar-mobile__inner">
+                                                    <div class="site-header__widget">
+                        <div class="nav-main__wrap ">
+            <nav class="nav-main" aria-label="Main Menu">
+                <ul id="menu-primary-header-menu-1" class="nav-main__links"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-434"><a href="https://www.crossmarkglobal.com/products/">Products</a><div class="sub-menu-toggle js-sub-menu-toggle"></div>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4482"><a href="https://www.crossmarkglobal.com/products/#Separately-Managed-Accounts">SMAs</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4483"><a href="https://www.crossmarkglobal.com/products/#Separately-Managed-Accounts">Mutual Funds</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4359"><a href="https://www.crossmarkglobal.com/model-portfolios/">Model Portfolios</a></li>
+	<li class="link-popup menu-item menu-item-type-custom menu-item-object-custom menu-item-6704"><a href="https://www.crossmarkglobaletf.com/"><span class="menu-item-title">ETFs</span><span class="menu-item-caption">You’re about to leave Crossmarkglobal.com to visit our Crossmark Global ETF website.</span></a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3069"><a href="https://www.crossmarkglobal.com/institutional/">Institutional</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-ancestor current-menu-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-436"><a href="https://www.crossmarkglobal.com/investment-hub/">Insights</a><div class="sub-menu-toggle js-sub-menu-toggle"></div>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5296"><a href="/category/dolls-deliberations/">Commentary</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item menu-item-5295"><a href="/category/thought-leadership/" aria-current="page">Thought Content</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5294"><a href="/category/in-the-news/">In the News</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3438"><a href="https://www.crossmarkglobal.com/values-based-investing/">Values-Based Investing</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-435"><a href="https://www.crossmarkglobal.com/about/">About Crossmark</a><div class="sub-menu-toggle js-sub-menu-toggle"></div>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5370"><a href="https://www.crossmarkglobal.com/a-culture-of-caring/">Philanthropy</a></li>
+</ul>
+</li>
+</ul>            </nav>
+        </div>
+            </div>
+                                                                        <div class="site-header__widget">
+		    <div class="c-block__btn">
+		
+			<a href="/contact/"  class="c-btn -normal -primary has-icon icon-right "><span class="c-btn__txt">Contact Us</span><span class="c-btn__ico"><svg width="30" height="30" class="icon icon-lib-icon-arrow2 "  aria-hidden="true" role="img"><use xlink:href="#lib-icon-arrow2"></use></svg></span></a>
+		
+			<a href="https://stewardfunds.olaccess2.com/logon/logon.html#/logo"  class="c-btn -normal -primary shareholder-login has-icon icon-right "><span class="c-btn__txt">Shareholder Login</span><span class="c-btn__ico"><svg width="30" height="30" class="icon icon-lib-icon-arrow2 "  aria-hidden="true" role="img"><use xlink:href="#lib-icon-arrow2"></use></svg></span></a>
+		    </div>
+	</div>
+
+                                    <div class="site-header__widget">
+	    <ul class="social-list -square -standard">
+		            <li class="social-list__item">
+				                    <a class="social-list__link" href="https://www.linkedin.com/company/crossmark-global-investments/" target="_blank">
+						<svg width="30" height="30" class="icon icon-social-linkedin social-list__icon social-icon"  aria-hidden="true" role="img"><use xlink:href="#social-linkedin"></use></svg>                    </a>
+				            </li>
+		    </ul>
+</div>
+
+                                    </div>
+        </div>
+
+	</header>
+
+	        <main class="site-content" role="main" id="site-content">
+				
+
+    <div class="m-banner m-banner--custom banner-hero side-offset order-default m-banner__blog">
+        <div class="m-banner__container flex-center">
+			            <div class="m-banner__inner container flex-center style-dark">
+                <div class="l-banner l-gt-custom l-gb-custom" style="--l-gt-padding: 15vmin;--l-gb-padding: 5vmin;">
+                    <div class="l-banner__text">
+                        <div class="c-block__body">
+                            <div class="c-banner__content text-center">
+																                                    <div class="c-heading -h1">
+                                        <h1 class="c-heading__title">Thought Leadership</h1>
+                                    </div>
+																								
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+					                </div>
+            </div>
+        </div>
+    </div>
+
+<div class="js-ajax-block show-image listing-style-1 filter-style-1" data-per-page='10' data-action='ds_archive_load_more' data-post-type='post' data-page-parameter='true' data-main-taxonomy='category'>
+
+    <div class="container">
+        <form class="ajax-filter-form" data-form="ajax" style="display: none;">
+                            <input type="hidden" name="category_name" value="thought-leadership">
+                    </form>
+
+        
+        
+        <div class="blog-grid l-posts" data-container="ajax-result">
+							
+<article id="post-8881" class="blog-grid__item post-8881 post type-post status-publish format-standard has-post-thumbnail hentry category-market-insights category-thought-leadership">
+    <div class="c-block">
+        <a href="https://www.crossmarkglobal.com/wp-content/uploads/Bob-Doll-4Q26-Investment-Update-Webinar-Deck.pdf" class="c-block__link-full" target="_blank"></a>
+        <div class="c-block__media">
+            <div class="c-image">
+                <figure class="c-image__media c-image__primary">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Bob Doll’s 4Q26 Investment Update (Webinar Presentation)" data-src-img="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" data-src-webp="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg.webp" data-eio="j" class="ewww_webp"><noscript><img src="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" alt="Bob Doll’s 4Q26 Investment Update (Webinar Presentation)"></noscript>
+                </figure>
+            </div>
+        </div>
+        <div class="c-block__body">
+							                    <div class="c-block__cats">
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/market-insights/">
+								Market Insights,                             </a>
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/thought-leadership/">
+								Thought Leadership                            </a>
+						                    </div>
+							
+			                <h4 class="c-block__title">
+                    <a href="https://www.crossmarkglobal.com/wp-content/uploads/Bob-Doll-4Q26-Investment-Update-Webinar-Deck.pdf" target="_blank">Bob Doll’s 4Q26 Investment Update (Webinar Presentation)</a>
+                </h4>
+			
+                            <h4 class="c-block__description">
+                    As the fourth quarter begins, Bob Doll, CFA, looks back at 2026 and considers what the end of the year may hold for investors. Access the presentation and watch the webinar replay for more.
+                </h4>
+            
+            <div class="c-block__info additional-info">
+                <span class="content-date">10/08/2026</span>
+                            </div>
+        </div>
+    </div>
+</article>
+
+<article id="post-8879" class="blog-grid__item post-8879 post type-post status-publish format-standard has-post-thumbnail hentry category-market-insights category-thought-leadership">
+    <div class="c-block">
+        <a href="https://vimeo.com/1234089942?utm_source=email&#038;utm_medium=vimeo-email&#038;utm_campaign=38006" class="c-block__link-full" target="_blank"></a>
+        <div class="c-block__media">
+            <div class="c-image">
+                <figure class="c-image__media c-image__primary">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Webinar Replay: Bob Doll’s 4Q26 Investment Update" data-src-img="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" data-src-webp="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg.webp" data-eio="j" class="ewww_webp"><noscript><img src="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" alt="Webinar Replay: Bob Doll’s 4Q26 Investment Update"></noscript>
+                </figure>
+            </div>
+        </div>
+        <div class="c-block__body">
+							                    <div class="c-block__cats">
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/market-insights/">
+								Market Insights,                             </a>
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/thought-leadership/">
+								Thought Leadership                            </a>
+						                    </div>
+							
+			                <h4 class="c-block__title">
+                    <a href="https://vimeo.com/1234089942?utm_source=email&#038;utm_medium=vimeo-email&#038;utm_campaign=38006" target="_blank">Webinar Replay: Bob Doll’s 4Q26 Investment Update</a>
+                </h4>
+			
+                            <h4 class="c-block__description">
+                    Bob Doll, CFA, presents his quarterly market and investment update in this hour-long webinar. A Q&A with Victoria Fernandez, CFA, addresses top-of-mind topics for advisors and investors. 
+                </h4>
+            
+            <div class="c-block__info additional-info">
+                <span class="content-date">10/08/2026</span>
+                            </div>
+        </div>
+    </div>
+</article>
+
+<article id="post-7072" class="blog-grid__item post-7072 post type-post status-publish format-standard has-post-thumbnail hentry category-market-insights category-thought-leadership">
+    <div class="c-block">
+        <a href="https://www.crossmarkglobal.com/wp-content/uploads/Rethinking-Risk-Stocks-Bonds-Investing.pdf" class="c-block__link-full" target="_blank"></a>
+        <div class="c-block__media">
+            <div class="c-image">
+                <figure class="c-image__media c-image__primary">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Rethinking Returns: Stocks, Bonds, &amp; Investing in the Decade Ahead" data-src-img="https://www.crossmarkglobal.com/wp-content/uploads/white-paper-graphic-1080-x-400-px.png" data-src-webp="https://www.crossmarkglobal.com/wp-content/uploads/white-paper-graphic-1080-x-400-px.png.webp" data-eio="j" class="ewww_webp"><noscript><img src="https://www.crossmarkglobal.com/wp-content/uploads/white-paper-graphic-1080-x-400-px.png" alt="Rethinking Returns: Stocks, Bonds, &amp; Investing in the Decade Ahead"></noscript>
+                </figure>
+            </div>
+        </div>
+        <div class="c-block__body">
+							                    <div class="c-block__cats">
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/market-insights/">
+								Market Insights,                             </a>
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/thought-leadership/">
+								Thought Leadership                            </a>
+						                    </div>
+							
+			                <h4 class="c-block__title">
+                    <a href="https://www.crossmarkglobal.com/wp-content/uploads/Rethinking-Risk-Stocks-Bonds-Investing.pdf" target="_blank">Rethinking Returns: Stocks, Bonds, &amp; Investing in the Decade Ahead</a>
+                </h4>
+			
+                            <h4 class="c-block__description">
+                    What’s in store for investors in the next decade? In his latest white paper, Crossmark CEO & CIO Bob Doll explores what changing market dynamics could mean for capital markets. Where might returns come from? What role will stocks and bonds play in portfolios? And what should investors be considering as they look beyond the market environment of the past decade?
+
+                </h4>
+            
+            <div class="c-block__info additional-info">
+                <span class="content-date">08/19/2026</span>
+                            </div>
+        </div>
+    </div>
+</article>
+
+<article id="post-8421" class="blog-grid__item post-8421 post type-post status-publish format-standard has-post-thumbnail hentry category-market-insights category-thought-leadership">
+    <div class="c-block">
+        <a href="https://vimeo.com/1208126138?share=copy&#038;fl=sv&#038;fe=ci" class="c-block__link-full" target="_blank"></a>
+        <div class="c-block__media">
+            <div class="c-image">
+                <figure class="c-image__media c-image__primary">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Webinar Replay: Bob Doll’s 3Q26 Investment Update" data-src-img="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" data-src-webp="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg.webp" data-eio="j" class="ewww_webp"><noscript><img src="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" alt="Webinar Replay: Bob Doll’s 3Q26 Investment Update"></noscript>
+                </figure>
+            </div>
+        </div>
+        <div class="c-block__body">
+							                    <div class="c-block__cats">
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/market-insights/">
+								Market Insights,                             </a>
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/thought-leadership/">
+								Thought Leadership                            </a>
+						                    </div>
+							
+			                <h4 class="c-block__title">
+                    <a href="https://vimeo.com/1208126138?share=copy&#038;fl=sv&#038;fe=ci" target="_blank">Webinar Replay: Bob Doll’s 3Q26 Investment Update</a>
+                </h4>
+			
+                            <h4 class="c-block__description">
+                    Bob Doll, CFA, presents his quarterly market and investment update in this hour-long webinar. A Q&A with Victoria Fernandez, CFA, addresses top-of-mind topics for advisors and investors. 
+                </h4>
+            
+            <div class="c-block__info additional-info">
+                <span class="content-date">07/09/2026</span>
+                            </div>
+        </div>
+    </div>
+</article>
+
+<article id="post-8383" class="blog-grid__item post-8383 post type-post status-publish format-standard has-post-thumbnail hentry category-market-insights category-thought-leadership">
+    <div class="c-block">
+        <a href="https://www.crossmarkglobal.com/wp-content/uploads/Bob-Doll-3Q26-Investment-Update-10-Predictions-Webinar-PPT.pdf" class="c-block__link-full" target="_blank"></a>
+        <div class="c-block__media">
+            <div class="c-image">
+                <figure class="c-image__media c-image__primary">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Bob Doll’s 3Q26 Investment Update (Webinar Presentation)" data-src-img="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" data-src-webp="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg.webp" data-eio="j" class="ewww_webp"><noscript><img src="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" alt="Bob Doll’s 3Q26 Investment Update (Webinar Presentation)"></noscript>
+                </figure>
+            </div>
+        </div>
+        <div class="c-block__body">
+							                    <div class="c-block__cats">
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/market-insights/">
+								Market Insights,                             </a>
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/thought-leadership/">
+								Thought Leadership                            </a>
+						                    </div>
+							
+			                <h4 class="c-block__title">
+                    <a href="https://www.crossmarkglobal.com/wp-content/uploads/Bob-Doll-3Q26-Investment-Update-10-Predictions-Webinar-PPT.pdf" target="_blank">Bob Doll’s 3Q26 Investment Update (Webinar Presentation)</a>
+                </h4>
+			
+                            <h4 class="c-block__description">
+                    As the third quarter begins, Bob Doll, CFA, looks back at the first half of 2026 and considers what the second half of the year may hold for investors. Access the presentation and watch the webinar replay for more.
+                </h4>
+            
+            <div class="c-block__info additional-info">
+                <span class="content-date">07/09/2026</span>
+                            </div>
+        </div>
+    </div>
+</article>
+
+<article id="post-8369" class="blog-grid__item post-8369 post type-post status-publish format-standard has-post-thumbnail hentry category-market-insights category-thought-leadership category-dolls-deliberations">
+    <div class="c-block">
+        <a href="https://www.crossmarkglobal.com/wp-content/uploads/10-Predictions-3Q26-Quarterly-Commentary_FINAL.pdf" class="c-block__link-full" target="_blank"></a>
+        <div class="c-block__media">
+            <div class="c-image">
+                <figure class="c-image__media c-image__primary">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Bob Doll’s Quarterly Investment Commentary 3Q26" data-src-img="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" data-src-webp="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg.webp" data-eio="j" class="ewww_webp"><noscript><img src="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" alt="Bob Doll’s Quarterly Investment Commentary 3Q26"></noscript>
+                </figure>
+            </div>
+        </div>
+        <div class="c-block__body">
+							                    <div class="c-block__cats">
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/market-insights/">
+								Market Insights,                             </a>
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/thought-leadership/">
+								Thought Leadership,                             </a>
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/dolls-deliberations/">
+								Doll’s Deliberations                            </a>
+						                    </div>
+							
+			                <h4 class="c-block__title">
+                    <a href="https://www.crossmarkglobal.com/wp-content/uploads/10-Predictions-3Q26-Quarterly-Commentary_FINAL.pdf" target="_blank">Bob Doll’s Quarterly Investment Commentary 3Q26</a>
+                </h4>
+			
+                            <h4 class="c-block__description">
+                    In this quarterly investment commentary, Bob Doll takes a look at headline risks and what’s behind them, including inflation, Fed policy, corporate earnings, and the continuing impact of the Middle East war. He also updates his 10 Predictions for 2026. Read the full story. 
+                </h4>
+            
+            <div class="c-block__info additional-info">
+                <span class="content-date">07/06/2026</span>
+                            </div>
+        </div>
+    </div>
+</article>
+
+<article id="post-7905" class="blog-grid__item post-7905 post type-post status-publish format-standard has-post-thumbnail hentry category-market-insights category-thought-leadership">
+    <div class="c-block">
+        <a href="https://www.crossmarkglobal.com/wp-content/uploads/Bob-Doll-2Q26-Investment-Update-10-Predictions-Webinar-PPT.pdf" class="c-block__link-full" target="_blank"></a>
+        <div class="c-block__media">
+            <div class="c-image">
+                <figure class="c-image__media c-image__primary">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Bob Doll’s 2Q26 Market Update (Webinar Presentation)" data-src-img="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" data-src-webp="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg.webp" data-eio="j" class="ewww_webp"><noscript><img src="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" alt="Bob Doll’s 2Q26 Market Update (Webinar Presentation)"></noscript>
+                </figure>
+            </div>
+        </div>
+        <div class="c-block__body">
+							                    <div class="c-block__cats">
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/market-insights/">
+								Market Insights,                             </a>
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/thought-leadership/">
+								Thought Leadership                            </a>
+						                    </div>
+							
+			                <h4 class="c-block__title">
+                    <a href="https://www.crossmarkglobal.com/wp-content/uploads/Bob-Doll-2Q26-Investment-Update-10-Predictions-Webinar-PPT.pdf" target="_blank">Bob Doll’s 2Q26 Market Update (Webinar Presentation)</a>
+                </h4>
+			
+                            <h4 class="c-block__description">
+                    At the end of the first quarter, Bob Doll, CFA, looks back at what 2026 has brought so far and what investors may have to look forward to - or fear - in the quarter ahead. Access the presentation and watch the webinar replay for more.
+                </h4>
+            
+            <div class="c-block__info additional-info">
+                <span class="content-date">04/09/2026</span>
+                            </div>
+        </div>
+    </div>
+</article>
+
+<article id="post-7897" class="blog-grid__item post-7897 post type-post status-publish format-standard has-post-thumbnail hentry category-market-insights category-thought-leadership category-dolls-deliberations">
+    <div class="c-block">
+        <a href="https://www.crossmarkglobal.com/wp-content/uploads/10-Predictions-2Q26-Quarterly-Commentary_FINAL.pdf" class="c-block__link-full" target="_blank"></a>
+        <div class="c-block__media">
+            <div class="c-image">
+                <figure class="c-image__media c-image__primary">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Bob Doll’s Quarterly Investment Commentary 2Q26" data-src-img="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" data-src-webp="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg.webp" data-eio="j" class="ewww_webp"><noscript><img src="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" alt="Bob Doll’s Quarterly Investment Commentary 2Q26"></noscript>
+                </figure>
+            </div>
+        </div>
+        <div class="c-block__body">
+							                    <div class="c-block__cats">
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/market-insights/">
+								Market Insights,                             </a>
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/thought-leadership/">
+								Thought Leadership,                             </a>
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/dolls-deliberations/">
+								Doll’s Deliberations                            </a>
+						                    </div>
+							
+			                <h4 class="c-block__title">
+                    <a href="https://www.crossmarkglobal.com/wp-content/uploads/10-Predictions-2Q26-Quarterly-Commentary_FINAL.pdf" target="_blank">Bob Doll’s Quarterly Investment Commentary 2Q26</a>
+                </h4>
+			
+                            <h4 class="c-block__description">
+                    In this quarterly investment commentary, Bob Doll analyzes the biggest risks facing investors in 2Q26, including recession, inflation, oil prices, Fed policy, corporate earnings, and the impact of the war in Iran on stocks and bonds. He also scores his 10 Predictions for 2026 - how are his views holding up? Read the full story. 
+                </h4>
+            
+            <div class="c-block__info additional-info">
+                <span class="content-date">04/06/2026</span>
+                            </div>
+        </div>
+    </div>
+</article>
+
+<article id="post-8922" class="blog-grid__item post-8922 post type-post status-publish format-standard has-post-thumbnail hentry category-thought-leadership">
+    <div class="c-block">
+        <a href="https://www.crossmarkglobal.com/wp-content/uploads/Crossmark-Values-Based-Investor-Survey.pdf" class="c-block__link-full" target="_blank"></a>
+        <div class="c-block__media">
+            <div class="c-image">
+                <figure class="c-image__media c-image__primary">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="What Investors Value" data-src-img="https://www.crossmarkglobal.com/wp-content/uploads/VBI-SURV-BRO-02-09-26-FINAL_Page_1.jpg" data-src-webp="https://www.crossmarkglobal.com/wp-content/uploads/VBI-SURV-BRO-02-09-26-FINAL_Page_1.jpg.webp" data-eio="j" class="ewww_webp"><noscript><img src="https://www.crossmarkglobal.com/wp-content/uploads/VBI-SURV-BRO-02-09-26-FINAL_Page_1.jpg" alt="What Investors Value"></noscript>
+                </figure>
+            </div>
+        </div>
+        <div class="c-block__body">
+							                    <div class="c-block__cats">
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/thought-leadership/">
+								Thought Leadership                            </a>
+						                    </div>
+							
+			                <h4 class="c-block__title">
+                    <a href="https://www.crossmarkglobal.com/wp-content/uploads/Crossmark-Values-Based-Investor-Survey.pdf" target="_blank">What Investors Value</a>
+                </h4>
+			
+                            <h4 class="c-block__description">
+                    Discover 10 investor insights from Crossmark’s values-based investing survey to better understand client priorities, strengthen relationships, retain clients, and align investment portfolios with personal values and financial goals.                </h4>
+            
+            <div class="c-block__info additional-info">
+                <span class="content-date">03/01/2026</span>
+                            </div>
+        </div>
+    </div>
+</article>
+
+<article id="post-7603" class="blog-grid__item post-7603 post type-post status-publish format-standard has-post-thumbnail hentry category-thought-leadership">
+    <div class="c-block">
+        <a href="https://www.crossmarkglobal.com/wp-content/uploads/Bob-Doll-1Q26-Investment-Update-10-Predictions-Webinar-PPT-1.pdf" class="c-block__link-full" target="_blank"></a>
+        <div class="c-block__media">
+            <div class="c-image">
+                <figure class="c-image__media c-image__primary">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Bob Doll’s 1Q26 Market Update (Webinar Presentation)" data-src-img="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" data-src-webp="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg.webp" data-eio="j" class="ewww_webp"><noscript><img src="https://www.crossmarkglobal.com/wp-content/uploads/2024/09/DD_thumb.jpg" alt="Bob Doll’s 1Q26 Market Update (Webinar Presentation)"></noscript>
+                </figure>
+            </div>
+        </div>
+        <div class="c-block__body">
+							                    <div class="c-block__cats">
+						                            <a class="c-block__tag" href="https://www.crossmarkglobal.com/category/thought-leadership/">
+								Thought Leadership                            </a>
+						                    </div>
+							
+			                <h4 class="c-block__title">
+                    <a href="https://www.crossmarkglobal.com/wp-content/uploads/Bob-Doll-1Q26-Investment-Update-10-Predictions-Webinar-PPT-1.pdf" target="_blank">Bob Doll’s 1Q26 Market Update (Webinar Presentation)</a>
+                </h4>
+			
+                            <h4 class="c-block__description">
+                    In his first webinar of the year, Bob Doll, CFA, covered his 10 Predictions for 2026 plus potential risks and opportunities in a high-risk bull market. Access the presentation and watch the webinar replay for all of Bob’s insights.
+                </h4>
+            
+            <div class="c-block__info additional-info">
+                <span class="content-date">01/08/2026</span>
+                            </div>
+        </div>
+    </div>
+</article>
+
+			        </div>
+    </div>
+
+	<div class="pagination-container">
+
+	<a href="https://www.crossmarkglobal.com/category/thought-leadership/page/2/"  class="c-btn -primary ajax-load-more has-icon icon-right "data-page="1"><span class="c-btn__txt">Load More</span><span class="c-btn__ico"><svg width="30" height="30" class="icon icon-lib-icon-arrow2 "  aria-hidden="true" role="img"><use xlink:href="#lib-icon-arrow2"></use></svg></span></a>
+</div>
+</div>
+
+
+        </main><!--main-->
+		
+<footer class="site-footer" role="contentinfo">
+
+    
+<div class="l-footer">
+
+    <div class="footer-top">
+        <div class="footer-top__inner inner-frame">
+            <div class="footer-top__col footer-top__logo" id="footer-logo">
+                <!--
+
+                <img width="210" height="45" src="" alt=""/>-->
+
+                
+                    <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg2"
+   width="959.44"
+   height="192.58667"
+   viewBox="0 0 959.44 192.58667"
+   sodipodi:docname="CMK-Logo-Reverse-2.eps"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs6" />
+  <sodipodi:namedview
+     id="namedview4"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1" />
+  <g
+     id="g8"
+     inkscape:groupmode="layer"
+     inkscape:label="ink_ext_XXXXXX"
+     transform="matrix(1.3333333,0,0,-1.3333333,0,192.58667)">
+    <g
+       id="g10"
+       transform="scale(0.1)">
+      <path
+         d="m 1104.13,823.578 c 0,187.872 144.24,322.332 338.36,322.332 107.74,0 197.67,-39.18 256.44,-110.41 l -92.61,-85.477 c -41.85,48.071 -94.38,73.007 -156.71,73.007 -116.65,0 -199.45,-81.921 -199.45,-199.452 0,-117.543 82.8,-199.453 199.45,-199.453 62.33,0 114.86,24.926 156.71,73.898 l 92.61,-85.48 c -58.77,-72.121 -148.7,-111.309 -257.34,-111.309 -193.22,0 -337.46,134.457 -337.46,322.344"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path12" />
+      <path
+         d="M 2057.73,1017.69 H 1940.19 V 800.418 h 117.54 c 88.15,0 132.67,40.965 132.67,108.641 0,68.554 -44.52,108.631 -132.67,108.631 z m 135.34,-505.764 -120.2,173.629 H 1940.19 V 511.926 h -144.25 v 623.304 h 269.8 c 166.51,0 270.69,-86.38 270.69,-226.171 0,-93.493 -47.19,-162.059 -128.22,-196.789 l 139.8,-200.344 h -154.94"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path14" />
+      <path
+         d="m 2947.22,823.578 c 0,118.418 -83.7,199.452 -195,199.452 -111.31,0 -195.01,-81.034 -195.01,-199.452 0,-118.43 83.7,-199.453 195.01,-199.453 111.3,0 195,81.023 195,199.453 z m -536.04,0 c 0,185.212 144.25,322.332 341.04,322.332 195.88,0 341.02,-136.23 341.02,-322.332 0,-186.098 -145.14,-322.344 -341.02,-322.344 -196.79,0 -341.04,137.137 -341.04,322.344"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path16" />
+      <path
+         d="M 3152.87,573.371 3201.84,682 c 52.53,-38.297 130.89,-65 205.69,-65 85.48,0 120.21,28.496 120.21,66.777 0,116.641 -362.4,36.504 -362.4,268.024 0,105.959 85.48,194.109 262.67,194.109 78.36,0 158.49,-18.7 216.36,-55.21 l -44.51,-109.516 c -57.87,32.936 -117.54,48.976 -172.74,48.976 -85.48,0 -118.43,-32.066 -118.43,-71.238 0,-114.863 362.4,-35.617 362.4,-264.453 0,-104.184 -86.36,-193.235 -264.45,-193.235 -98.84,0 -198.56,29.399 -253.77,72.137"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path18" />
+      <path
+         d="M 3720.91,573.371 3769.88,682 c 52.54,-38.297 130.9,-65 205.69,-65 85.48,0 120.2,28.496 120.2,66.777 0,116.641 -362.4,36.504 -362.4,268.024 0,105.959 85.48,194.109 262.68,194.109 78.35,0 158.49,-18.7 216.37,-55.21 L 4167.9,981.184 c -57.88,32.936 -117.53,48.976 -172.74,48.976 -85.48,0 -118.43,-32.066 -118.43,-71.238 0,-114.863 362.4,-35.617 362.4,-264.453 0,-104.184 -86.37,-193.235 -264.45,-193.235 -98.84,0 -198.57,29.399 -253.77,72.137"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path20" />
+      <path
+         d="m 4905.14,511.926 -0.89,373.972 -183.43,-308.082 h -65 L 4473.27,877.887 V 511.926 h -135.34 v 623.304 h 119.32 l 233.29,-387.343 229.73,387.343 h 118.43 l 1.78,-623.304 h -135.34"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path22" />
+      <path
+         d="m 5553.31,755.012 -98.84,238.64 -98.84,-238.64 z m 45.41,-109.516 h -289.39 l -55.2,-133.57 h -147.81 l 277.81,623.304 h 142.47 l 278.7,-623.304 h -151.37 l -55.21,133.57"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path24" />
+      <path
+         d="M 6132.04,1017.69 H 6014.52 V 800.418 h 117.52 c 88.17,0 132.68,40.965 132.68,108.641 0,68.554 -44.51,108.631 -132.68,108.631 z M 6267.39,511.926 6147.18,685.555 H 6014.52 V 511.926 h -144.26 v 623.304 h 269.8 c 166.51,0 270.69,-86.38 270.69,-226.171 0,-93.493 -47.19,-162.059 -128.22,-196.789 l 139.8,-200.344 h -154.94"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path26" />
+      <path
+         d="m 6751.73,756.789 -83.69,-87.258 V 511.926 h -143.37 v 623.304 h 143.37 V 844.059 l 276.02,291.171 h 160.28 l -258.23,-277.824 273.37,-345.48 h -168.3 l -199.45,244.863"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path28" />
+      <path
+         d="m 3571.23,271.34 h 34.41 v -66.008 c -17.9,-13.492 -42.54,-20.703 -65.79,-20.703 -51.14,0 -88.8,35.109 -88.8,84.152 0,49.051 37.66,84.149 89.5,84.149 28.59,0 52.3,-9.758 68.11,-28.121 l -24.18,-22.321 c -11.85,12.563 -25.57,18.371 -42.08,18.371 -31.61,0 -53.23,-21.148 -53.23,-52.078 0,-30.449 21.62,-52.07 52.77,-52.07 10.23,0 19.76,1.859 29.29,6.969 v 47.66"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path30" />
+      <path
+         d="m 3691.58,350.148 h 37.66 V 218.102 h 81.6 v -30.68 h -119.26 v 162.726"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path32" />
+      <path
+         d="m 4010,268.781 c 0,30.93 -21.85,52.078 -50.91,52.078 -29.06,0 -50.91,-21.148 -50.91,-52.078 0,-30.922 21.85,-52.07 50.91,-52.07 29.06,0 50.91,21.148 50.91,52.07 z m -139.95,0 c 0,48.36 37.67,84.149 89.04,84.149 51.14,0 89.04,-35.559 89.04,-84.149 0,-48.582 -37.9,-84.152 -89.04,-84.152 -51.37,0 -89.04,35.812 -89.04,84.152"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path34" />
+      <path
+         d="m 4238.9,235.781 c 0,13.719 -10.46,20.219 -29.99,20.219 h -43.94 v -40.211 h 43.94 c 19.53,0 29.99,6.043 29.99,19.992 z m -73.93,86.008 v -38.367 h 37.44 c 18.35,0 28.35,6.519 28.35,19.297 0,12.793 -10,19.07 -28.35,19.07 z M 4276.8,231.82 c 0,-28.129 -22.33,-44.398 -65.09,-44.398 h -84.16 v 162.726 h 79.51 c 40.68,0 61.59,-16.976 61.59,-42.308 0,-16.27 -8.37,-28.828 -21.61,-35.801 18.12,-5.809 29.76,-19.758 29.76,-40.219"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path36" />
+      <path
+         d="m 4451.76,250.891 -25.8,62.289 -25.81,-62.289 z m 11.85,-28.602 h -75.54 l -14.42,-34.867 h -38.59 l 72.53,162.726 h 37.19 l 72.77,-162.726 h -39.52 l -14.42,34.867"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path38" />
+      <path
+         d="m 4585.59,350.148 h 37.66 V 218.102 h 81.59 v -30.68 h -119.25 v 162.726"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path40" />
+      <path
+         d="m 4893.97,350.148 h 37.66 V 187.422 h -37.66 v 162.726"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path42" />
+      <path
+         d="M 5170.56,350.148 V 187.422 h -30.92 l -81.13,98.797 v -98.797 h -37.2 v 162.726 h 31.15 l 80.91,-98.796 v 98.796 h 37.19"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path44" />
+      <path
+         d="m 5415.74,350.148 -70.45,-162.726 h -37.19 l -70.2,162.726 h 40.68 l 49.51,-116.238 50.22,116.238 h 37.43"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path46" />
+      <path
+         d="m 5606.29,217.641 v -30.219 h -126 v 162.726 h 122.98 V 319.93 h -85.55 v -35.328 h 75.55 v -29.293 h -75.55 v -37.668 h 88.57"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path48" />
+      <path
+         d="m 5674.56,203.461 12.8,28.359 c 13.7,-9.988 34.16,-16.961 53.68,-16.961 22.33,0 31.4,7.43 31.4,17.43 0,30.449 -94.62,9.531 -94.62,69.973 0,27.668 22.31,50.668 68.57,50.668 20.46,0 41.39,-4.879 56.5,-14.41 l -11.63,-28.59 c -15.11,8.601 -30.69,12.781 -45.1,12.781 -22.31,0 -30.92,-8.359 -30.92,-18.582 0,-30.008 94.62,-9.309 94.62,-69.047 0,-27.203 -22.55,-50.453 -69.05,-50.453 -25.8,0 -51.83,7.672 -66.25,18.832"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path50" />
+      <path
+         d="m 5918.12,319.469 h -52.07 v 30.679 h 141.81 v -30.679 h -52.08 V 187.422 h -37.66 v 132.047"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path52" />
+      <path
+         d="m 6227.24,187.422 -0.23,97.637 -47.9,-80.438 h -16.96 l -47.66,78.34 v -95.539 h -35.34 v 162.726 h 31.15 l 60.9,-101.128 59.99,101.128 h 30.92 l 0.46,-162.726 h -35.33"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path54" />
+      <path
+         d="m 6478.21,217.641 v -30.219 h -126 v 162.726 h 122.98 V 319.93 h -85.56 v -35.328 h 75.57 v -29.293 h -75.57 v -37.668 h 88.58"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path56" />
+      <path
+         d="M 6708.52,350.148 V 187.422 h -30.91 l -81.14,98.797 v -98.797 h -37.19 v 162.726 h 31.15 l 80.89,-98.796 v 98.796 h 37.2"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path58" />
+      <path
+         d="m 6831.89,319.469 h -52.08 v 30.679 h 141.81 v -30.679 h -52.08 V 187.422 h -37.65 v 132.047"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path60" />
+      <path
+         d="m 6978.97,203.461 12.79,28.359 c 13.72,-9.988 34.17,-16.961 53.7,-16.961 22.31,0 31.38,7.43 31.38,17.43 0,30.449 -94.61,9.531 -94.61,69.973 0,27.668 22.31,50.668 68.58,50.668 20.45,0 41.37,-4.879 56.48,-14.41 l -11.62,-28.59 c -15.11,8.601 -30.68,12.781 -45.09,12.781 -22.33,0 -30.92,-8.359 -30.92,-18.582 0,-30.008 94.61,-9.309 94.61,-69.047 0,-27.203 -22.55,-50.453 -69.04,-50.453 -25.81,0 -51.85,7.672 -66.26,18.832"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path62" />
+      <path
+         d="M 0,899.594 C 0,402.309 402.309,0 899.594,0 c 0,94.9688 -14.512,185.988 -42.211,273.039 -382.524,18.473 -703.055,275.688 -815.1721,626.555 -13.1914,0 -27.7031,0 -42.2109,0"
+         style="fill:#214c7e;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path64" />
+      <path
+         d="m 898.492,272.082 c 0,94.969 -14.508,187.301 -42.211,273.035 -56.601,18.879 -108.16,9.235 -158.285,21.11 0.024,-0.032 0.047,-0.063 0.07,-0.09 -198.386,46.23 -371.836,157.898 -496.878,310.218 0.253,-0.058 0.507,-0.097 0.761,-0.156 -69.91,85.739 -123.992,185.991 -158.2888,294.151 -14.5079,1.32 -27.6993,1.32 -42.20707,1.32 0,-94.17 14.30077,-185.725 41.54687,-272.135 -0.2656,0.012 -0.5273,0.047 -0.7891,0.059 C 154.328,548.727 474.859,291.512 857.383,273.039 c -0.035,0.109 -0.074,0.223 -0.11,0.32 14.11,-0.05 27.051,-1.277 41.219,-1.277"
+         style="fill:#42b63b;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path66" />
+      <path
+         d="M 0,1444.36 C 0,1349.39 14.5117,1258.38 42.2109,1171.32 76.5039,1063.16 130.586,962.906 200.496,877.168 325.805,722.84 499.922,610.723 700.418,565.875 751.859,554 804.621,547.406 858.703,544.77 c 14.508,0 27.699,-1.321 42.207,-1.321 C 899.594,1042.05 497.281,1444.36 0,1444.36"
+         style="fill:#cfe415;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path68" />
+      <path
+         d="m 7148.2,1089.79 c 4.64,0 7.91,0.86 9.79,2.55 1.88,1.71 2.82,4.13 2.82,7.32 0,1.53 -0.2,2.91 -0.6,4.07 -0.4,1.16 -1.04,2.15 -1.94,2.88 -0.89,0.77 -2.09,1.32 -3.57,1.68 -1.49,0.4 -3.31,0.59 -5.49,0.59 h -8.22 v -19.09 z m 1.01,26.62 c 7.23,0 12.58,-1.32 16.02,-3.92 3.45,-2.63 5.18,-6.49 5.18,-11.58 0,-3.95 -1.1,-7.29 -3.32,-10.05 -2.22,-2.75 -5.55,-4.62 -9.97,-5.63 0.7,-0.46 1.31,-1.01 1.85,-1.62 0.52,-0.65 1.01,-1.38 1.47,-2.21 l 14.3,-20.95 h -9.35 c -1.38,0 -2.38,0.52 -3.01,1.56 l -12.68,18.96 c -0.36,0.52 -0.82,0.95 -1.34,1.23 -0.52,0.3 -1.32,0.46 -2.41,0.46 h -4.96 v -22.21 h -9.79 v 55.96 z m 0.75,-68.27 c 3.68,0 7.22,0.49 10.63,1.41 3.42,0.95 6.59,2.29 9.54,4.04 2.94,1.71 5.62,3.8 8.03,6.21 2.4,2.43 4.46,5.15 6.17,8.15 1.72,2.98 3.05,6.19 3.98,9.62 0.95,3.43 1.43,7.02 1.43,10.72 0,5.61 -1.04,10.88 -3.11,15.78 -2.07,4.93 -4.9,9.22 -8.47,12.86 -3.58,3.65 -7.8,6.55 -12.64,8.67 -4.85,2.11 -10.04,3.15 -15.56,3.15 -3.69,0 -7.21,-0.48 -10.59,-1.44 -3.4,-0.95 -6.54,-2.29 -9.45,-4.04 -2.91,-1.75 -5.56,-3.83 -7.97,-6.31 -2.4,-2.48 -4.45,-5.21 -6.14,-8.18 -1.7,-3 -3,-6.21 -3.92,-9.71 -0.93,-3.46 -1.39,-7.04 -1.39,-10.78 0,-3.7 0.46,-7.29 1.39,-10.72 0.92,-3.43 2.22,-6.64 3.92,-9.62 1.69,-3 3.74,-5.72 6.14,-8.15 2.41,-2.41 5.06,-4.5 7.97,-6.21 2.91,-1.75 6.05,-3.09 9.45,-4.04 3.38,-0.92 6.9,-1.41 10.59,-1.41 z m 0,86.07 c 4.23,0 8.29,-0.55 12.2,-1.63 3.92,-1.1 7.56,-2.63 10.95,-4.65 3.38,-1.99 6.47,-4.38 9.28,-7.17 2.8,-2.79 5.2,-5.88 7.18,-9.28 1.99,-3.4 3.52,-7.08 4.61,-11 1.09,-3.89 1.64,-7.96 1.64,-12.19 0,-4.16 -0.55,-8.24 -1.64,-12.13 -1.09,-3.92 -2.62,-7.56 -4.61,-10.96 -1.98,-3.37 -4.38,-6.47 -7.18,-9.25 -2.81,-2.76 -5.9,-5.18 -9.28,-7.17 -3.39,-2.02 -7.03,-3.55 -10.95,-4.65 -3.91,-1.08 -7.97,-1.63 -12.2,-1.63 -4.22,0 -8.28,0.55 -12.17,1.63 -3.89,1.1 -7.52,2.63 -10.92,4.65 -3.38,1.99 -6.46,4.41 -9.25,7.17 -2.77,2.78 -5.18,5.88 -7.18,9.25 -2.01,3.4 -3.56,7.04 -4.64,10.93 -1.09,3.89 -1.63,7.94 -1.63,12.16 0,4.23 0.54,8.3 1.63,12.19 1.08,3.92 2.63,7.6 4.64,11 2,3.4 4.41,6.49 7.18,9.28 2.79,2.79 5.87,5.18 9.25,7.17 3.4,2.02 7.03,3.55 10.92,4.65 3.89,1.08 7.95,1.63 12.17,1.63"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         id="path70" />
+    </g>
+  </g>
+</svg>
+
+                            </div>
+
+            <div class="footer-top__col">
+                                    <ul id="menu-footer-menu" class="footer-nav h-direction"><li id="menu-item-1032" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1032"><a target="_blank" href="https://www.crossmarkglobal.com/wp-content/uploads/Crossmark-Global-Investments-Form-ADV-Part-2A-and-2B-Rev-June-30-2026.pdf">Form ADV Parts 2A and 2B</a></li>
+<li id="menu-item-1033" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1033"><a target="_blank" href="https://www.crossmarkglobal.com/wp-content/uploads/Crossmark-Global-Form-CRS-Rev-June-30-2026.pdf">Form CRS Client Relationship Summary</a></li>
+<li id="menu-item-1034" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1034"><a target="_blank" href="https://www.crossmarkglobal.com/wp-content/uploads/Proxy-Voting-Policy-Rev.-2026.08.10.pdf">Proxy Voting Policy</a></li>
+<li id="menu-item-2726" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2726"><a target="_blank" href="https://www.crossmarkglobal.com/wp-content/uploads/US-Voting-Guidelines.pdf">2026 ISS U.S. Voting Guidelines</a></li>
+<li id="menu-item-2727" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2727"><a target="_blank" href="https://www.crossmarkglobal.com/wp-content/uploads/Catholic-US-Voting-Guidelines.pdf">2026 ISS Catholic U.S. Voting Guidelines</a></li>
+<li id="menu-item-5867" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5867"><a href="https://www.crossmarkglobal.com/wp-content/uploads/Steward-Funds-08-28-26-Statutory-Prospectus-FINAL.pdf">Steward Funds Statutory Prospectus</a></li>
+<li id="menu-item-1031" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1031"><a href="https://www.crossmarkglobal.com/no-investment-or-tax-advice/">No Investment or Tax Advice</a></li>
+<li id="menu-item-1030" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1030"><a href="https://www.crossmarkglobal.com/social-media-guidelines/">Social Media Guidelines</a></li>
+<li id="menu-item-1029" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1029"><a target="_blank" href="https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=99fd27da-267a-4738-926f-c4c008301d3d&#038;ccId=19000101_000001&#038;source=CC2&#038;lang=en_US&#038;selectedMenuKey=CareerCenter">Careers</a></li>
+</ul>                            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+                    <div class="footer-bottom__inner footer-copy">
+                <div class="container">
+                    <p><strong>Crossmark Global Investments Inc.</strong> (Crossmark) is an investment adviser registered with the Securities and Exchange Commission that provides discretionary investment management services to mutual funds, institutions, and individual clients. Investment advice can be provided only after the delivery of Crossmark’s firm Brochure and Brochure Supplement Form ADV (Parts 2A and 2B) and Form CRS, and once a properly executed investment advisory agreement has been entered into by the client. <strong>All investments are subject to risks, including the possible loss of principal.</strong></p>
+                </div>
+            </div>
+        
+        <div class="footer-bottom__inner footer-links">
+            <div class="container">
+                                    <ul id="menu-footer-privacy-menu" class="footer-nav h-direction"><li id="menu-item-439" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-439"><a rel="privacy-policy" href="https://www.crossmarkglobal.com/privacy-policy/">Privacy Policy</a></li>
+<li id="menu-item-440" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-440"><a href="https://www.crossmarkglobal.com/terms-of-use/">Terms of Use</a></li>
+</ul>                
+                                    <div class="copyright">&copy; 2026 Crossmark Global Investments. All Rights Reserved.</div>
+                
+                                    <div class="design-by">Website by: <a href="https://www.digitalsilk.com/digital-marketing/houston/">Digital Silk Houston digital marketing</a></div>
+                            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="l-footer__media ">
+    
+        <picture class="l-footer__picture">
+            <source media="(min-width: 767px)" srcset="https://www.crossmarkglobal.com/wp-content/uploads/2023/11/footer-d.jpg.webp" type="image/webp"><source media="(min-width: 767px)" srcset="https://www.crossmarkglobal.com/wp-content/uploads/2023/11/footer-d.jpg">
+                            <source media="(min-width: 300px)" srcset="https://www.crossmarkglobal.com/wp-content/uploads/2023/11/footer-m.jpg.webp" type="image/webp"><source media="(min-width: 300px)" srcset="https://www.crossmarkglobal.com/wp-content/uploads/2023/11/footer-m.jpg">
+                        <img src="https://www.crossmarkglobal.com/wp-content/uploads/2023/11/footer-d.jpg"
+                 alt="footer background"
+                 loading="lazy">
+        </picture>
+
+    </div>
+
+</footer>
+
+</div><!-- wrapper -->
+
+    <div id="popup-subscribe" class="popup-subscribe">
+        <div class="popup-subscribe__overlay"></div>
+
+        <div class="popup-subscribe__form site-content">
+	        <div class="c-heading -h3">
+		        <h3 class="c-heading__title"><span>Subscribe to</span> Doll’s Deliberations Weekly Commentary Below!</h3>
+	        </div>
+
+
+            
+                <div class='gf_browser_chrome gform_wrapper gravity-theme gform-theme--no-framework' data-form-theme='gravity-theme' data-form-index='0' id='gform_wrapper_5' ><div id='gf_5' class='gform_anchor' tabindex='-1'></div>
+                        <div class='gform_heading'>
+                            <p class='gform_description'></p>
+							<p class='gform_required_legend'>&quot;<span class="gfield_required gfield_required_asterisk">*</span>&quot; indicates required fields</p>
+                        </div><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_5' id='gform_5'  action='/category/thought-leadership/#gf_5' data-formid='5' novalidate>					<div style="display: none !important;" class="akismet-fields-container gf_invisible" data-prefix="ak_">
+						<label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label>
+						<input type="hidden" id="ak_js_1" name="ak_js" value="62" />
+						<script>
+document.getElementById( "ak_js_1" ).setAttribute( "value", ( new Date() ).getTime() );
+</script>
+
+					</div>
+                        <div class='gform-body gform_body'><div id='gform_fields_5' class='gform_fields top_label form_sublabel_below description_below validation_below'><div id="field_5_11" class="gfield gfield--type-honeypot gform_validation_container field_sublabel_below gfield--has-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_5_11'><span class='gform-field-label__text'>Company</span></label><div class='ginput_container'><input name='input_11' id='input_5_11' type='text' value='' autocomplete='new-password'/></div><div class='gfield_description' id='gfield_description_5_11'>This field is for validation purposes and should be left unchanged.</div></div><div id="field_5_1" class="gfield gfield--type-text gfield--input-type-text gfield--width-half gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_5_1'><span class='gform-field-label__text'>First Name</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_text'><input name='input_1' id='input_5_1' type='text' value='' class='large'    placeholder='Enter your first name' aria-required="true" aria-invalid="false"   /></div></div><div id="field_5_6" class="gfield gfield--type-text gfield--input-type-text gfield--width-half gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_5_6'><span class='gform-field-label__text'>Last Name</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_text'><input name='input_6' id='input_5_6' type='text' value='' class='large'    placeholder='Enter your last name' aria-required="true" aria-invalid="false"   /></div></div><div id="field_5_5" class="gfield gfield--type-email gfield--input-type-email gfield--width-full gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_5_5'><span class='gform-field-label__text'>Professional Email</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_email'>
+                            <input name='input_5' id='input_5_5' type='email' value='' class='large'   placeholder='Enter your email address' aria-required="true" aria-invalid="false"  />
+                        </div></div><div id="field_5_7" class="gfield gfield--type-select gfield--input-type-select gfield--width-full field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_5_7'><span class='gform-field-label__text'>State</span></label><div class='ginput_container ginput_container_select'><select name='input_7' id='input_5_7' class='large gfield_select'     aria-invalid="false" ><option value='' selected='selected' class='gf_placeholder'>Select</option><option value='Alabama' >Alabama</option><option value='Alaska' >Alaska</option><option value='Arizona' >Arizona</option><option value='Arkansas' >Arkansas</option><option value='California' >California</option><option value='Colorado' >Colorado</option><option value='Connecticut' >Connecticut</option><option value='Delaware' >Delaware</option><option value='Florida' >Florida</option><option value='Georgia' >Georgia</option><option value='Hawaii' >Hawaii</option><option value='Idaho' >Idaho</option><option value='Illinois' >Illinois</option><option value='Indiana' >Indiana</option><option value='Iowa' >Iowa</option><option value='Kansas' >Kansas</option><option value='Kentucky' >Kentucky</option><option value='Louisiana' >Louisiana</option><option value='Maine' >Maine</option><option value='Maryland' >Maryland</option><option value='Massachusetts' >Massachusetts</option><option value='Michigan' >Michigan</option><option value='Minnesota' >Minnesota</option><option value='Mississippi' >Mississippi</option><option value='Missouri' >Missouri</option><option value='Montana' >Montana</option><option value='Nebraska' >Nebraska</option><option value='Nevada' >Nevada</option><option value='New Hampshire' >New Hampshire</option><option value='New Jersey' >New Jersey</option><option value='New Mexico' >New Mexico</option><option value='New York' >New York</option><option value='North Carolina' >North Carolina</option><option value='North Dakota' >North Dakota</option><option value='Ohio' >Ohio</option><option value='Oklahoma' >Oklahoma</option><option value='Oregon' >Oregon</option><option value='Pennsylvania' >Pennsylvania</option><option value='Rhode Island' >Rhode Island</option><option value='South Carolina' >South Carolina</option><option value='South Dakota' >South Dakota</option><option value='Tennessee' >Tennessee</option><option value='Texas' >Texas</option><option value='Utah' >Utah</option><option value='Vermont' >Vermont</option><option value='Virginia' >Virginia</option><option value='Washington' >Washington</option><option value='West Virginia' >West Virginia</option><option value='Wisconsin' >Wisconsin</option><option value='Wyoming' >Wyoming</option></select></div></div><div id="field_5_8" class="gfield gfield--type-select gfield--input-type-select gfield--width-full gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_5_8'><span class='gform-field-label__text'>Role</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_select'><select name='input_8' id='input_5_8' class='large gfield_select'    aria-required="true" aria-invalid="false" ><option value='' selected='selected' class='gf_placeholder'>Select</option><option value='Home office / Research analyst' >Home office / Research analyst</option><option value='Financial professional' >Financial professional</option><option value='RIA' >RIA</option><option value='Individual investor' >Individual investor</option><option value='Other' >Other</option></select></div></div><div id="field_5_9" class="gfield gfield--type-html gfield--input-type-html gfield--width-full gfield_html gfield_html_formatted gfield_no_follows_desc field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  >By submitting this form you agree to our <a href="/privacy-policy/" target="_blank">Privacy Policy</a> and 
+<a href="/terms-of-use/" target="_blank">Terms & Conditions.</a></div><div id="field_5_10" class="gfield gfield--type-captcha gfield--input-type-captcha gfield--width-full field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_5_10'><span class='gform-field-label__text'>CAPTCHA</span></label><div id='input_5_10' class='ginput_container ginput_recaptcha' data-sitekey='6LfSEsUqAAAAAOy9WaKE0IuVVT_KWhVan6oEruc3'  data-theme='light' data-tabindex='0'  data-badge=''></div></div></div></div>
+        <div class='gform-footer gform_footer top_label'> <button type='submit' id='gform_submit_button_5' class='gform_button button' onclick='gform.submission.handleButtonClick(this);' data-submission-type='submit' >Submit</button> <input type='hidden' name='gform_ajax' value='form_id=5&amp;title=&amp;description=1&amp;tabindex=0&amp;theme=gravity-theme&amp;styles=[]&amp;hash=54e5538a06b74fda2752df601182f572' />
+            <input type='hidden' class='gform_hidden' name='gform_submission_method' data-js='gform_submission_method_5' value='iframe' />
+            <input type='hidden' class='gform_hidden' name='gform_theme' data-js='gform_theme_5' id='gform_theme_5' value='gravity-theme' />
+            <input type='hidden' class='gform_hidden' name='gform_style_settings' data-js='gform_style_settings_5' id='gform_style_settings_5' value='[]' />
+            <input type='hidden' class='gform_hidden' name='is_submit_5' value='1' />
+            <input type='hidden' class='gform_hidden' name='gform_submit' value='5' />
+            
+            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='DJ0/SMS8XSz1PXAhQOvb9V/z/S6HbsHkfsm5rc4rl0rYHQJ/32f68MmkI95x0mOs5AWSXFRzARR9DkDTkIqfcU3FekVDYT49gZjdjlOD7Y7m2J8=' />
+            <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
+            <input type='hidden' class='gform_hidden' name='state_5' value='WyJ7XCI3XCI6W1wiOTNkMzljZDA5MWQ5OTg4YTE1MDNhMDk0NGU2MTA2ZjRcIixcIjg2YTRiMTg3MjlkZTliYTliMWU2MTZiNWUzYTE1ZTBiXCIsXCI3MTRmYWQ5MTYyNWMwNzcxODI1NjZjZTNjMzkzNThiYlwiLFwiYWZkZDgxZWJmZDY4NzkzNWJkOWU3MzRhMTQ2ZjU1MTNcIixcIjhjMWNhY2UzOTMyNmU4MGFiMjFkNzkwNTkyZDY0MmQ2XCIsXCJiZWY4ZTI5MDcyNjhlZjE5N2U1Yjc2OTc1NWM5NzhjMlwiLFwiODUyN2Q1ZWU4ZDgyYmZjMTViYzZmNGI2OTZhN2Q1MTVcIixcIjQ1MzFiZGU2ZDc3ZGIyNGY4MTg2ZDllMjA1NzdkNTc3XCIsXCIyNmE4ZDk0M2YwN2I2ZDZjMzlkMmMyNmZiN2RmOTk2MVwiLFwiYzFhZjFiMjJhYTkwMzU3YjNmYTc1NGQxNmZkZTllZmRcIixcIjM2ODE3MTNjZGJhNTI4ZTNmMTVmZmExYjM5OTBjZDM3XCIsXCJkN2E0ZTcyMDhkZDY2MTQxZGU5ZjY2ZjI2N2JiZTlhMVwiLFwiMzY3MmVjNGU3NzlkMWRhZTIyZTI5OTA4MWQzY2VhN2JcIixcImY0NDc4MDNiMzUyNzBkNmU0YzIzODU5YmFjYzQ4MTNmXCIsXCJhNmJkZjBiMjQ4ZjQxOTY3NTg4NTdlMzdjYmRmNDc0ZFwiLFwiMWZkNTZjNDliOTdiNTg0Y2EwZDgzMjdjMzViYzk2M2VcIixcIjliY2JjYjExMjg4MTYyMGRhMWYwNzAwZjcxNzM0NzE2XCIsXCIyNDk4ZTY3OTFiNzU4ZDhlZDRhODlmNDUwOTM1ZTJjM1wiLFwiODVkYmJhZDY5MmE2ZjdkYTA2MWM1MjZhMzIzZjkzYzBcIixcImE1ZDA0NzY0NGJmODQ1YTcyY2ViNzI2MGMwYmNmNDczXCIsXCIzYTcyNThmMjAzY2I1MTNkOGRmMDcxYmJlZjBjY2UyOFwiLFwiMGEwNDgxMDg3MWY0MWUxYWVkNmMzY2IwY2YyNGVkZThcIixcImQ0ZjNlYWRlMGI0MGI4MThjNWFkYWYyNDAwMzJlNmI0XCIsXCIwODA3MDg3M2U2MzdlMDQzNTIzZWU0NmY2ODQ2ZTJiM1wiLFwiOTk5NGI4Mjg0N2Q3ZDIxNjQwZDExZjBmMjRkZTQ0MmFcIixcImUzNTRmNjhiMTc0YmJhMmQ5NWU5ZGE1NzViYmI4OGZkXCIsXCJmOWRhMzlhNTVkZDlkYWRjN2M1ZTQ5YmRlNmI5NTNhY1wiLFwiODAyZmVmYzlhN2FiMDI3NDY3NTRjMTU0N2YyMzdhMGFcIixcIjhiMmU3OGZkNGEwNzA0MjQ5NTAzYjNhMDFkZWEwN2ExXCIsXCIxNTJlMTE2YThlNDU5M2MwNWJkMmVmODRkNTZmNzY3ZFwiLFwiYzY5NzAyOTY0OTVmZmJhMDYwZDQwMzc5YjMzYjhjNzVcIixcImE1NjgxOGZhMDhhYzc2NDNkM2Y4MzYwY2JjMTVmMTFlXCIsXCIxYmM0MDIyNGM1MDBiOTkyM2Q0OTVlOGZhNDBiNjhiOFwiLFwiNTk1ZmU0ZjU1ZWM0ZDg3OGRlZDA3MmFhNTYzNWZiZDdcIixcIjQ0MTk5NjBlNGY2YTljMGMyZmQ1MjE2YWIxODE1N2YxXCIsXCI5ZmJhNmZjNjY4MTRjYWMxMDJiZTE4MThjZjI4M2M0Y1wiLFwiNzZkMzI3ZDM4NTY2ZjdkYmQxYzY2MjU0OGVlNzY2MGJcIixcIjYyOTVmZjk3Njg2MGVjMGU5MzIyOTAyYmRiMjk0YTc0XCIsXCI1ZGEwMWZhZjJlYzJiZmRiNzg0MGM5N2U4M2I1N2E0NFwiLFwiNmUwNjJiNTEyNDczOGM5ODY0NTNiNTc0ZGNmZTI4ZDBcIixcIjg1MDdlY2FiOGNkZjdiYWUwMTZlZjQyMTlhY2UzMmQxXCIsXCI1YTI1NmJmMjUwNjc0Njk1NGI3Y2JlODNjNzQ1MzhlYVwiLFwiZTI3MGJjZDM4M2UzMjdkZjZhZDEzYmMxMDY3YTlmNzdcIixcImZkY2U0YjgyODUxM2ZhMmQ3ODY0YWY1NTc3MmU0ZTk4XCIsXCI5ODM2NzY1YTM5YTBhMDI0MDg1ODNhYmUwYTJlMjgyMlwiLFwiZTJiYTQ5YmNjOTVjYzI0ODhhNDgwZWE3ODY1ZjBiYzJcIixcIjNkMWJiNjYzMGUxZTVlMjE2N2M4YzEzZWI4ZTU2NDljXCIsXCJjZGJlN2UxNmVmYTg4YmQ1YWRkN2RkNzM1M2E1OTVkY1wiLFwiNTI4ZmZmOGZjNmFlODJlOGY3YmJhNjY4M2M5MWM4MDFcIixcIjI0M2ZhM2E4YThlM2FmYTNkMTM0Yjc2ZTJiYzUwMDk0XCJdLFwiOFwiOltcIjQ2NjM3YzFlMzk2NmNiMTYzNTRjY2FlZjRhNDNhZjgzXCIsXCJkYjJmMzkzZDUwNDgwMmRlODZhMWE5ZjBkNWMyZjY5N1wiLFwiZDY2YjAzYzdiNjlmMmNiNjIyOTJiY2VlOTVkOWQ4ZGNcIixcIjAzMGMzMjIyNjRkMDFkOTQ2MzNhMzc4NzZkMDQ1MTRhXCIsXCJkZGFmODZjOGEyNzI3Nzc0ZTg1ZjVhMGM1NzA5YTI3MlwiXSxcImdmb3JtX3N1Ym1pc3Npb25fbWV0aG9kXCI6W1wiY2M4ZGE0ZTM1MjJiN2ZhMjMwNzk3YzczOWMwZTAyM2ZcIixcIjgzYzFjYzUxNDVlMWM5MjkyYjFmYjA4ZTU0MGQ2OGI3XCIsXCJlZTEzODczZjdmMmZkZjM0MmFmYzIwODMyYjJlZTFlZlwiXSxcImdmb3JtX3RoZW1lXCI6XCI5MWIwN2ZmYjc0YmE0MTRlODA2Y2JkNmM3NzdhYmU0NlwiLFwiZ2Zvcm1fc3R5bGVfc2V0dGluZ3NcIjpcImY4YTliMmVkYmRlZmI5ZWNlYTk4MzZhYjQ1Yjk3Njg1XCIsXCJmb3JtX2lkXCI6XCI3YmIwMjcwNzhjZjRkYmE5MDlmZDYwYjEyOWI0OTVjYVwiLFwidXJsXCI6XCI5YjQ0MWM0YzFjNWQxYjdjZTY1YmZiMmVjMTFhYjc3Y1wiLFwic3RhdGVfdGltZXN0YW1wXCI6XCIxOGFmNTk5MDI0ZDIxZGNlOTQ1ODYyM2UzM2M3Y2JkMlwifSIsIjMxM2VlNTU0MDhjMDBhMGNkYzU0OTI2OTc3MzFkNzIwIiwxNzkxODcwNTY5XQ==' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_5' id='gform_target_page_number_5' value='0' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_5' id='gform_source_page_number_5' value='1' />
+            <input type='hidden' name='gform_field_values' value='' />
+            
+        </div>
+                        </form>
+                        </div>
+		                <iframe style='display:none;width:0px;height:0px;' src='about:blank' name='gform_ajax_frame_5' id='gform_ajax_frame_5' title='This iframe contains the logic required to handle Ajax powered Gravity Forms.'></iframe>
+		                <script>
+gform.initializeOnLoaded( function() {jQuery('#gform_ajax_frame_5').on('load',function(){var contents = jQuery(this).contents().find('*').html();var is_postback = contents.indexOf('GF_AJAX_POSTBACK') >= 0;if(!is_postback){return;}var form_content = jQuery(this).contents().find('#gform_wrapper_5');var is_confirmation = jQuery(this).contents().find('#gform_confirmation_wrapper_5').length > 0;var is_redirect = contents.indexOf('gformRedirect(){') >= 0;var is_form = form_content.length > 0 && ! is_redirect && ! is_confirmation;var mt = parseInt(jQuery('html').css('margin-top'), 10) + parseInt(jQuery('body').css('margin-top'), 10) + 100;if(is_form){jQuery('#gform_wrapper_5').html(form_content.html());if(form_content.hasClass('gform_validation_error')){jQuery('#gform_wrapper_5').addClass('gform_validation_error');} else {jQuery('#gform_wrapper_5').removeClass('gform_validation_error');}setTimeout( function() { /* delay the scroll by 50 milliseconds to fix a bug in chrome */ jQuery(document).scrollTop(jQuery('#gform_wrapper_5').offset().top - mt); }, 50 );var current_page = jQuery('#gform_source_page_number_5').val();jQuery(document).trigger('gform_page_loaded', [5, current_page]);window['gf_submitting_5'] = false;}else if(!is_redirect){var confirmation_content = jQuery(this).contents().find('.GF_AJAX_POSTBACK').html();if(!confirmation_content){confirmation_content = contents;}jQuery('#gform_wrapper_5').replaceWith(confirmation_content);jQuery(document).scrollTop(jQuery('#gf_5').offset().top - mt);jQuery(document).trigger('gform_confirmation_loaded', [5]);window['gf_submitting_5'] = false;wp.a11y.speak(jQuery('#gform_confirmation_message_5').text());}else{jQuery('#gform_5').append(contents);if(window['gformRedirect']) {gformRedirect();}}jQuery(document).trigger("gform_pre_post_render", [{ formId: "5", currentPage: "current_page", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_5" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_5";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_5" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 5, current_page );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );} );
+</script>
+	        <div class="popup-subscribe__close"></div>
+        </div>
+    </div>
+
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/digitalexpress/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="eztoc-scroll-scriptjs-js-extra">
+var eztoc_smooth_local = {"scroll_offset":"100","add_request_uri":"","add_self_reference_link":""};
+//# sourceURL=eztoc-scroll-scriptjs-js-extra
+</script>
+<script id="eztoc-scroll-scriptjs-js" defer src="https://www.crossmarkglobal.com/wp-content/plugins/easy-table-of-contents/assets/js/smooth_scroll.min.js?ver=2.0.88"></script>
+<script id="eztoc-js-cookie-js" defer src="https://www.crossmarkglobal.com/wp-content/plugins/easy-table-of-contents/vendor/js-cookie/js.cookie.min.js?ver=2.2.1"></script>
+<script id="eztoc-jquery-sticky-kit-js" defer src="https://www.crossmarkglobal.com/wp-content/plugins/easy-table-of-contents/vendor/sticky-kit/jquery.sticky-kit.min.js?ver=1.9.2"></script>
+<script id="eztoc-js-js-extra">
+var ezTOC = {"smooth_scroll":"1","visibility_hide_by_default":"","scroll_offset":"100","fallbackIcon":"\u003Cspan class=\"\"\u003E\u003Cspan class=\"eztoc-hide\" style=\"display:none;\"\u003EToggle\u003C/span\u003E\u003Cspan class=\"ez-toc-icon-toggle-span\"\u003E\u003Csvg style=\"fill: #999;color:#999\" xmlns=\"http://www.w3.org/2000/svg\" class=\"list-377408\" width=\"20px\" height=\"20px\" viewBox=\"0 0 24 24\" fill=\"none\"\u003E\u003Cpath d=\"M6 6H4v2h2V6zm14 0H8v2h12V6zM4 11h2v2H4v-2zm16 0H8v2h12v-2zM4 16h2v2H4v-2zm16 0H8v2h12v-2z\" fill=\"currentColor\"\u003E\u003C/path\u003E\u003C/svg\u003E\u003Csvg style=\"fill: #999;color:#999\" class=\"arrow-unsorted-368013\" xmlns=\"http://www.w3.org/2000/svg\" width=\"10px\" height=\"10px\" viewBox=\"0 0 24 24\" version=\"1.2\" baseProfile=\"tiny\"\u003E\u003Cpath d=\"M18.2 9.3l-6.2-6.3-6.2 6.3c-.2.2-.3.4-.3.7s.1.5.3.7c.2.2.4.3.7.3h11c.3 0 .5-.1.7-.3.2-.2.3-.5.3-.7s-.1-.5-.3-.7zM5.8 14.7l6.2 6.3 6.2-6.3c.2-.2.3-.5.3-.7s-.1-.5-.3-.7c-.2-.2-.4-.3-.7-.3h-11c-.3 0-.5.1-.7.3-.2.2-.3.5-.3.7s.1.5.3.7z\"/\u003E\u003C/svg\u003E\u003C/span\u003E\u003C/span\u003E","chamomile_theme_is_on":""};
+//# sourceURL=eztoc-js-js-extra
+</script>
+<script id="eztoc-js-js" defer src="https://www.crossmarkglobal.com/wp-content/plugins/easy-table-of-contents/assets/js/front.min.js?ver=2.0.88-1791534290"></script>
+<script id="blog-js-js" defer src="https://www.crossmarkglobal.com/wp-content/themes/digitalexpress/assets/_dist/js/js-blog.js?ver=1791534276"></script>
+<script id="lazyload-js-js" defer src="https://www.crossmarkglobal.com/wp-content/themes/digitalexpress/assets/vendors/lazyload/lazyload.min.js?ver=1"></script>
+<script id="main-js-js" defer src="https://www.crossmarkglobal.com/wp-content/themes/digitalexpress/assets/_dist/js/index.js?ver=1791534276"></script>
+<script id="vendor-js-js" defer src="https://www.crossmarkglobal.com/wp-content/themes/digitalexpress/assets/_dist/js/vendor.js?ver=1791534276"></script>
+<script id="floatbox-js-js" defer src="https://www.crossmarkglobal.com/wp-content/themes/digitalexpress/assets/vendors/floatbox/floatbox.js?ver=1"></script>
+<script id="wp-dom-ready-js" src="https://www.crossmarkglobal.com/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23"></script>
+<script id="wp-hooks-js" src="https://www.crossmarkglobal.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://www.crossmarkglobal.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="wp-a11y-js" src="https://www.crossmarkglobal.com/wp-includes/js/dist/a11y.min.js?ver=31c6cec5a4ff7aff483d"></script>
+<script id="gform_json-js" defer='defer' src="https://www.crossmarkglobal.com/wp-content/plugins/gravityforms/js/jquery.json.min.js?ver=3.1.3"></script>
+<script id="gform_gravityforms-js-extra">
+var gform_i18n = {"datepicker":{"wdOffset":1,"helpTextShort":"Press F1 for help","helpText":"Press the arrow keys to navigate by day, PageUp and PageDown to navigate by month, Alt+PageUp and Alt+PageDown to navigate by year, or Escape to cancel.","openOnFocusHelpText":"Press Down arrow to browse the calendar, or Escape to close.","tooltipTxt":"Press Escape to cancel","disabledTxt":"Disabled","markedTxt":"Selected","prevTxt":"Previous","nextTxt":"Next","monthTxt":"Month","yearTxt":"Year","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"days":[{"s":"S","l":"Sunday"},{"s":"M","l":"Monday"},{"s":"T","l":"Tuesday"},{"s":"W","l":"Wednesday"},{"s":"T","l":"Thursday"},{"s":"F","l":"Friday"},{"s":"S","l":"Saturday"}]}};
+var gf_legacy_multi = [];
+var gform_gravityforms = {"strings":{"invalid_file_extension":"This type of file is not allowed. Must be one of the following:","file_uploaded":"File uploaded","delete_file":"Delete this file","in_progress":"in progress","file_exceeds_limit":"File exceeds size limit","illegal_extension":"This type of file is not allowed.","max_reached":"Maximum number of files reached","unknown_error":"There was a problem while saving the file on the server","currently_uploading":"Please wait for the uploading to complete","cancel":"Cancel","cancel_upload":"Cancel this upload","cancelled":"Cancelled","error":"Error","message":"Message"},"vars":{"images_url":"https://www.crossmarkglobal.com/wp-content/plugins/gravityforms/images"}};
+var gf_global = {"gf_currency_config":{"name":"U.S. Dollar","symbol_left":"$","symbol_right":"","symbol_padding":"","thousand_separator":",","decimal_separator":".","decimals":2,"code":"USD"},"base_url":"https://www.crossmarkglobal.com/wp-content/plugins/gravityforms","number_formats":[],"version_hash":"4c3489280a7112d50ec3ce427ae067b5","countries":{"AF":"Afghanistan","AX":"\u00c5land Islands","AL":"Albania","DZ":"Algeria","AS":"American Samoa","AD":"Andorra","AO":"Angola","AI":"Anguilla","AQ":"Antarctica","AG":"Antigua and Barbuda","AR":"Argentina","AM":"Armenia","AW":"Aruba","AU":"Australia","AT":"Austria","AZ":"Azerbaijan","BS":"Bahamas","BH":"Bahrain","BD":"Bangladesh","BB":"Barbados","BY":"Belarus","BE":"Belgium","BZ":"Belize","BJ":"Benin","BM":"Bermuda","BT":"Bhutan","BO":"Bolivia","BQ":"Bonaire, Sint Eustatius and Saba","BA":"Bosnia and Herzegovina","BW":"Botswana","BV":"Bouvet Island","BR":"Brazil","IO":"British Indian Ocean Territory","BN":"Brunei Darussalam","BG":"Bulgaria","BF":"Burkina Faso","BI":"Burundi","CV":"Cabo Verde","KH":"Cambodia","CM":"Cameroon","CA":"Canada","KY":"Cayman Islands","CF":"Central African Republic","TD":"Chad","CL":"Chile","CN":"China","CX":"Christmas Island","CC":"Cocos Islands","CO":"Colombia","KM":"Comoros","CD":"Congo, Democratic Republic of the","CG":"Congo","CK":"Cook Islands","CR":"Costa Rica","CI":"C\u00f4te d'Ivoire","HR":"Croatia","CU":"Cuba","CW":"Cura\u00e7ao","CY":"Cyprus","CZ":"Czechia","DK":"Denmark","DJ":"Djibouti","DM":"Dominica","DO":"Dominican Republic","EC":"Ecuador","EG":"Egypt","SV":"El Salvador","GQ":"Equatorial Guinea","ER":"Eritrea","EE":"Estonia","SZ":"Eswatini","ET":"Ethiopia","FK":"Falkland Islands","FO":"Faroe Islands","FJ":"Fiji","FI":"Finland","FR":"France","GF":"French Guiana","PF":"French Polynesia","TF":"French Southern Territories","GA":"Gabon","GM":"Gambia","GE":"Georgia","DE":"Germany","GH":"Ghana","GI":"Gibraltar","GR":"Greece","GL":"Greenland","GD":"Grenada","GP":"Guadeloupe","GU":"Guam","GT":"Guatemala","GG":"Guernsey","GN":"Guinea","GW":"Guinea-Bissau","GY":"Guyana","HT":"Haiti","HM":"Heard Island and McDonald Islands","VA":"Holy See","HN":"Honduras","HK":"Hong Kong","HU":"Hungary","IS":"Iceland","IN":"India","ID":"Indonesia","IR":"Iran","IQ":"Iraq","IE":"Ireland","IM":"Isle of Man","IL":"Israel","IT":"Italy","JM":"Jamaica","JP":"Japan","JE":"Jersey","JO":"Jordan","KZ":"Kazakhstan","KE":"Kenya","KI":"Kiribati","KP":"Korea, Democratic People's Republic of","KR":"Korea, Republic of","KW":"Kuwait","KG":"Kyrgyzstan","LA":"Lao People's Democratic Republic","LV":"Latvia","LB":"Lebanon","LS":"Lesotho","LR":"Liberia","LY":"Libya","LI":"Liechtenstein","LT":"Lithuania","LU":"Luxembourg","MO":"Macao","MG":"Madagascar","MW":"Malawi","MY":"Malaysia","MV":"Maldives","ML":"Mali","MT":"Malta","MH":"Marshall Islands","MQ":"Martinique","MR":"Mauritania","MU":"Mauritius","YT":"Mayotte","MX":"Mexico","FM":"Micronesia","MD":"Moldova","MC":"Monaco","MN":"Mongolia","ME":"Montenegro","MS":"Montserrat","MA":"Morocco","MZ":"Mozambique","MM":"Myanmar","NA":"Namibia","NR":"Nauru","NP":"Nepal","NL":"Netherlands","NC":"New Caledonia","NZ":"New Zealand","NI":"Nicaragua","NE":"Niger","NG":"Nigeria","NU":"Niue","NF":"Norfolk Island","MK":"North Macedonia","MP":"Northern Mariana Islands","NO":"Norway","OM":"Oman","PK":"Pakistan","PW":"Palau","PS":"Palestine, State of","PA":"Panama","PG":"Papua New Guinea","PY":"Paraguay","PE":"Peru","PH":"Philippines","PN":"Pitcairn","PL":"Poland","PT":"Portugal","PR":"Puerto Rico","QA":"Qatar","RE":"R\u00e9union","RO":"Romania","RU":"Russian Federation","RW":"Rwanda","BL":"Saint Barth\u00e9lemy","SH":"Saint Helena, Ascension and Tristan da Cunha","KN":"Saint Kitts and Nevis","LC":"Saint Lucia","MF":"Saint Martin","PM":"Saint Pierre and Miquelon","VC":"Saint Vincent and the Grenadines","WS":"Samoa","SM":"San Marino","ST":"Sao Tome and Principe","SA":"Saudi Arabia","SN":"Senegal","RS":"Serbia","SC":"Seychelles","SL":"Sierra Leone","SG":"Singapore","SX":"Sint Maarten","SK":"Slovakia","SI":"Slovenia","SB":"Solomon Islands","SO":"Somalia","ZA":"South Africa","GS":"South Georgia and the South Sandwich Islands","SS":"South Sudan","ES":"Spain","LK":"Sri Lanka","SD":"Sudan","SR":"Suriname","SJ":"Svalbard and Jan Mayen","SE":"Sweden","CH":"Switzerland","SY":"Syria Arab Republic","TW":"Taiwan","TJ":"Tajikistan","TZ":"Tanzania, the United Republic of","TH":"Thailand","TL":"Timor-Leste","TG":"Togo","TK":"Tokelau","TO":"Tonga","TT":"Trinidad and Tobago","TN":"Tunisia","TR":"T\u00fcrkiye","TM":"Turkmenistan","TC":"Turks and Caicos Islands","TV":"Tuvalu","UG":"Uganda","UA":"Ukraine","AE":"United Arab Emirates","GB":"United Kingdom","US":"United States","UY":"Uruguay","UM":"US Minor Outlying Islands","UZ":"Uzbekistan","VU":"Vanuatu","VE":"Venezuela","VN":"Viet Nam","VG":"Virgin Islands, British","VI":"Virgin Islands, U.S.","WF":"Wallis and Futuna","EH":"Western Sahara","YE":"Yemen","ZM":"Zambia","ZW":"Zimbabwe"},"strings":{"newRowAdded":"New row added.","rowRemoved":"Row removed","formSaved":"The form has been saved.  The content contains the link to return and complete the form."}};
+//# sourceURL=gform_gravityforms-js-extra
+</script>
+<script id="gform_gravityforms-js" defer src="https://www.crossmarkglobal.com/wp-content/plugins/gravityforms/js/gravityforms.min.js?ver=3.1.3"></script>
+<script id="gform_recaptcha-js" defer src="https://www.google.com/recaptcha/api.js?hl=en&#038;&#038;ver=7.1.3#038;render=explicit"></script>
+<script id="gform_placeholder-js" defer src="https://www.crossmarkglobal.com/wp-content/plugins/gravityforms/js/placeholders.jquery.min.js?ver=3.1.3"></script>
+<script id="gform_gravityforms_utils-js" defer src="https://www.crossmarkglobal.com/wp-content/plugins/gravityforms/assets/js/dist/utils.min.js?ver=d7e103405223e60d2719f4c330fd11cf"></script>
+<script id="gform_gravityforms_theme_vendors-js" defer src="https://www.crossmarkglobal.com/wp-content/plugins/gravityforms/assets/js/dist/vendor-theme.min.js?ver=0c901cb641ce64b99c20ea1a4d208cc9"></script>
+<script id="gform_gravityforms_theme-js-extra">
+var gform_theme_config = {"common":{"form":{"honeypot":{"version_hash":"4c3489280a7112d50ec3ce427ae067b5"},"ajax":{"ajaxurl":"https://www.crossmarkglobal.com/wp-admin/admin-ajax.php","ajax_submission_nonce":"bbec4b073f","i18n":{"step_announcement":"Step %1$s of %2$s, %3$s","unknown_error":"There was an unknown error processing your request. Please try again.","error_403":"The request was blocked (403 error) for unknown security reasons. Remove any code-like text (scripts or DB queries) and try again."}}}},"hmr_dev":"","public_path":"https://www.crossmarkglobal.com/wp-content/plugins/gravityforms/assets/js/dist/","config_nonce":"10a15d810f"};
+//# sourceURL=gform_gravityforms_theme-js-extra
+</script>
+<script id="gform_gravityforms_theme-js" defer src="https://www.crossmarkglobal.com/wp-content/plugins/gravityforms/assets/js/dist/scripts-theme.min.js?ver=373fcf115e257ba62fdd1a205717b981"></script>
+<script defer id="akismet-frontend-js" defer src="https://www.crossmarkglobal.com/wp-content/plugins/akismet/_inc/akismet-frontend.js?ver=1791534287"></script>
+<script>
+gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', function(event, formId, currentPage){if(formId == 5) {if(typeof Placeholders != 'undefined'){
+                        Placeholders.enable();
+                    }} } );jQuery(document).on('gform_post_conditional_logic', function(event, formId, fields, isInit){} ) } );
+</script>
+<script>
+gform.initializeOnLoaded( function() {jQuery(document).trigger("gform_pre_post_render", [{ formId: "5", currentPage: "1", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_5" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_5";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_5" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 5, 1 );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );
+</script>
+
+</body>
+</html>
+

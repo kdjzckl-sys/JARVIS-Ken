@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WARRANT one-pager</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#0b141d;--surface:#111d29;--line:#25374a;--text:#eef2f5;--muted:#9aabba;--signal:#f2a33a;
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--f-body:"IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@page{size:Letter;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;margin:0 auto;padding:.5in .6in;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+@media (max-width:8.6in){.page{width:100%;height:auto;padding:24px 16px}}
+header{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.mk{font-family:var(--f-display);font-weight:800;font-size:28px;letter-spacing:.06em}
+.tag{margin-left:auto;font:500 10.5px var(--f-mono);color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:800;font-size:40px;line-height:.98;margin:6px 0 0}
+h1 em{font-style:normal;color:var(--signal)}
+.status{font:400 10.5px/1.5 var(--f-mono);color:var(--muted)}
+h2{font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--signal);margin:0 0 4px}
+p{margin:0;font-size:11.2px;line-height:1.5}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:8.6in){.grid{grid-template-columns:1fr}}
+.clock{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:2px solid var(--signal);padding-top:8px}
+.clock b{display:block;font-family:var(--f-display);font-weight:800;font-size:28px;line-height:1}
+.clock span{font-size:10.5px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+ol{margin:0;padding-left:16px;font-size:11.2px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:10.8px;line-height:1.4}
+td,th{padding:5px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+th{font:500 9.5px var(--f-mono);color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+footer{margin-top:auto;border-top:1px solid var(--line);padding-top:8px;font-size:9.2px;line-height:1.45;color:var(--muted)}
+.ct{font-family:var(--f-mono);color:var(--signal)}
+</style>
+</head>
+<body>
+<div class="page">
+  <header><span class="mk">WARRANT</span><span class="tag">CONCEPT STAGE &middot; NO CUSTOMERS YET</span></header>
+  <div>
+    <h1>24 hours to warn.<br>14 days to <em>prove it's fixed.</em><br>We do the work in between.</h1>
+    <p class="status" style="margin-top:8px">Concept stage. No customers yet. Design-partner reviews open once our team is in place.</p>
+  </div>
+
+  <div class="clock" aria-label="CRA Article 14 reporting clock">
+    <div><b>24 hours</b><span>Early warning, from when you become aware of an actively exploited vulnerability.</span></div>
+    <div><b>72 hours</b><span>Fuller notification.</span></div>
+    <div><b style="color:var(--signal)">14 days</b><span>Final report, counted from when a fix or mitigation is available.</span></div>
+  </div>
+  <p class="status">EU Cyber Resilience Act, Art. 14: applies since 11 September 2026. Full application 11 December 2027. Regulation (EU) 2024/2847, Art. 71.</p>
+
+  <div class="grid">
+    <div>
+      <h2>The problem</h2>
+      <p>Tools now track the clocks and manage vulnerability statements. The hard middle is still the maker's: deciding fast whether a vulnerability is really exploited and really in the shipped build, fixing it, and proving the fix is closed.</p>
+      <p style="margin-top:6px">ENISA's reporting platform has no API. Named representatives enter every report, signed in with EU Login and multi-factor authentication. <span class="muted">(ENISA SRP FAQ)</span></p>
+      <p style="margin-top:6px">Median time to fix a known-exploited vulnerability: 43 days, up from 32. <span class="muted">(Verizon DBIR 2026, via Dark Reading)</span></p>
+    </div>
+    <div>
+      <h2>What WARRANT is being built to do</h2>
+      <ol>
+        <li><b>Triage.</b> AI checks each vulnerability against exploitation evidence and your components, and drafts the call for a person to confirm.</li>
+        <li><b>Warn.</b> Your representative gets a drafted early warning to review and file.</li>
+        <li><b>Fix.</b> Built and tested against your product, with a regression check.</li>
+        <li><b>Prove.</b> A report pack with the fix, the tests and the evidence it is closed.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="box"><p><b>You stay in control.</b> Your named representatives review and file every report. WARRANT never files on your behalf. We never take your files or vulnerability data.</p></div>
+
+  <div>
+    <h2>Offer, in order</h2>
+    <table>
+      <thead><tr><th>#</th><th>Offer</th><th>State</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>CRA Readiness Review.</b> We map your products, components and reporting chain, and run a mock 24-hour drill on a public, known-exploited vulnerability.</td><td>Free for design partners. Opens once our team is in place</td></tr>
+        <tr><td>2</td><td><b>On-call Triage.</b></td><td>In design</td></tr>
+        <tr><td>3</td><td><b>Fix and Prove.</b></td><td>In design</td></tr>
+        <tr><td>4</td><td><b>Report Pack.</b></td><td>In design</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div><h2>Who it is for</h2><p>Device and industrial equipment makers, and software makers with heavy open-source dependencies, that sell into the EU and need to meet a 24-hour clock without a dedicated product security team.</p></div>
+    <div><h2>Design partners</h2><p>Most useful to us: someone who owns product security, or who would be on the hook when the 24-hour clock starts.</p><p style="margin-top:6px">Contact: <span class="ct">[CONTACT TBD]</span></p></div>
+  </div>
+
+  <footer>WARRANT is a concept. It holds no certification and makes no claim of regulatory acceptance. Your representatives file every report. References to the Cyber Resilience Act are for orientation, not legal advice. &copy; 2026</footer>
+</div>
+</body>
+</html>

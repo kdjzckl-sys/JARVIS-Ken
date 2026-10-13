@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: apply-queue.md|44321|20261011205852 -->
+<!-- reflect-artifact: apply-queue.md|43024|20261012163858 -->
 ## Lessons (newest first)
 - [les-00018] helpful=0 harmful=0 seen=2026-10-11 [2026-10-11] Evidence: the Bracebridge letter opens with the FOMC model's 84.6% directional accuracy against a 68.7% always-hold baseline. It then states that the futures strip caught 18.5 points more of the Fed's actual moves than the model did, at the same false-alarm rate, and says "I published that result instead of the flattering one." The unflattering number carries the credibility, and it also sets up the hook into Bracebridge's uncorrelated-returns strategy.
 - [les-00017] helpful=0 harmful=0 seen=2026-10-10 [2026-10-10] When a Workday CXS posting carries an `endDate`, treat the day before it as the last submit evening and write that date in the countdown, because the requisition disappears at the start of `endDate` rather than at its stated close; where no `endDate` is set, the posting text governs. Evidence: Piper Sandler R-100702 had an `endDate` of 2026-10-09 and was gone (direct req 403, absent from the 15-posting index) by 01:07 ET on 10-09, so Houlihan Lokey became 10-18 instead of 10-19, PGIM 10-20 and TD 10-27, while Blackstone, with no `endDate`, keeps its "11:59PM EST" close.

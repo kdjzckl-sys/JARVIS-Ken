@@ -1,0 +1,669 @@
+===== Peer Build B2:V52
+B2	'Peer Build: Comps Inputs by Source ($mm, Except Per Share)'
+B3	"LTM = latest fiscal year + current YTD - prior-year YTD, each from the period's original filing. Derived columns are live formulas; blue = typed from the source in col V; Comps and WACC link here."
+B5	'A. LTM Operating Build'
+B6	'Ticker'
+C6	'LTM Through'
+D6	'Revenue FY'
+E6	'Revenue YTD'
+F6	'Revenue PYTD'
+G6	'Revenue LTM'
+H6	'Gross Profit'
+I6	'EBIT'
+J6	'D&A'
+K6	'EBITDA'
+L6	'NI Attrib.'
+M6	'GM (%)'
+N6	'EBITDA (%)'
+O6	'Net (%)'
+P6	'Equity incl. NCI'
+Q6	'ROIC (%)'
+R6	'RPO / Backlog'
+S6	'Tax for ROIC (%)'
+V6	'Notes / Source'
+B7	'EME'
+C7	'2026-06-30'
+D7	16986.422
+E7	9783.125
+F7	8171.772
+G7	=D7+E7-F7	=> 18597.774999999998
+H7	3612.828
+I7	1930.635
+J7	204.665
+K7	=I7+J7	=> 2135.3
+L7	1439.158
+M7	=H7/G7	=> 0.19426130276336823
+N7	=K7/G7	=> 0.1148148098361229
+O7	=L7/G7	=> 0.0773833428998899
+P7	4079.944
+Q7	=I7*(1-S7)/(P7+F18-G18)	=> 0.4579836590774451
+R7	17143.101
+S7	0.25
+V7	'SEC XBRL (original filings) · FY 10-K + YTD 10-Q - prior-YTD 10-Q · through 6/30/26. GP GrossProfit; EBIT OperatingIncomeLoss; D&A Depreciation + AmortizationOfIntangibleAssets; NI NetIncomeLoss; RPO RevenueRemainingPerformanceObligation.'
+B8	'FIX'
+C8	'2026-06-30'
+D8	9101.641
+E8	6130.988
+F8	4004.605
+G8	=D8+E8-F8	=> 11228.024000000001
+H8	2881.226
+I8	1849.302
+J8	155.457
+K8	=I8+J8	=> 2004.759
+L8	1434.401
+M8	=H8/G8	=> 0.2566102459346364
+N8	=K8/G8	=> 0.17854958272265892
+O8	=L8/G8	=> 0.1277518644420425
+P8	3217.269
+Q8	=I8*(1-S8)/(P8+F19-G19)	=> 0.9791304722284387
+R8	14060
+S8	0.25
+V8	'SEC XBRL (original filings) · FY 10-K + YTD 10-Q - prior-YTD 10-Q · through 6/30/26. GP GrossProfit; EBIT OperatingIncomeLoss; D&A Depreciation + AmortizationOfIntangibleAssets; NI NetIncomeLoss. Backlog $14.06B: Q2-26 release · 8-K Ex.99.1 · 7/23/26 (RPO untagged).'
+B9	'IESC'
+C9	'2026-06-30'
+D9	3371.468
+E9	3087.939
+F9	2473.665
+G9	=D9+E9-F9	=> 3985.7419999999993
+H9	1048.468
+I9	492.8480000000001
+J9	57.957
+K9	=I9+J9	=> 550.8050000000002
+L9	456.112
+M9	=H9/G9	=> 0.263054658329616
+N9	=K9/G9	=> 0.13819384194962953
+O9	=L9/G9	=> 0.1144359067897521
+P9	1229.242
+Q9	=I9*(1-S9)/(P9+F20-G20)	=> 0.43932007102600257
+R9	2801.635
+S9	0.25
+V9	'SEC XBRL (original filings) · FY 10-K + YTD 10-Q - prior-YTD 10-Q · through 6/30/26 (Sep FYE). GP GrossProfit; EBIT OperatingIncomeLoss; D&A DepreciationDepletionAndAmortization; NI FY NetIncomeLoss, YTD NetIncomeLossAvailableToCommonStockholdersBasic; RPO tagged. Equity excludes $5.3mm redeemable NCI (temporary equity).'
+B10	'PWR'
+C10	'2026-06-30'
+D10	28479.697
+E10	17431.784
+F10	13006.341
+G10	=D10+E10-F10	=> 32905.14
+H10	5085.977
+I10	2035.759
+J10	1030.524
+K10	=I10+J10	=> 3066.283
+L10	1326.876
+M10	=H10/G10	=> 0.1545648187486818
+N10	=K10/G10	=> 0.09318553271616531
+O10	=L10/G10	=> 0.04032427760526167
+P10	9741.943
+Q10	=I10*(1-S10)/(P10+F21-G21)	=> 0.09952932440596711
+R10	33550
+S10	0.25
+V10	'SEC XBRL (original filings) · FY 10-K + YTD 10-Q - prior-YTD 10-Q · through 6/30/26. GP GrossProfit; EBIT OperatingIncomeLoss; D&A Depreciation + AmortizationOfIntangibleAssets; NI NetIncomeLoss; RPO tagged.'
+B11	'MYRG'
+C11	'2026-06-30'
+D11	3657.889
+E11	2082.107
+F11	1733.945
+G11	=D11+E11-F11	=> 4006.0510000000004
+H11	500.287
+I11	225.462
+J11	69.745
+K11	=I11+J11	=> 295.207
+L11	165.293
+M11	=H11/G11	=> 0.1248828334936325
+N11	=K11/G11	=> 0.07369027503643862
+O11	=L11/G11	=> 0.04126083267537033
+P11	754.417
+Q11	=I11*(1-S11)/(P11+F22-G22)	=> 0.2694833653129004
+R11	2826.895
+S11	0.25
+V11	'SEC XBRL (original filings) · FY 10-K + YTD 10-Q - prior-YTD 10-Q · through 6/30/26. GP GrossProfit; EBIT OperatingIncomeLoss; D&A DepreciationDepletionAndAmortization (includes intangible amortization); NI NetIncomeLoss; RPO tagged.'
+B12	'MTZ'
+C12	'2026-06-30'
+D12	14299.171
+E12	8202.355
+F12	6392.423
+G12	=D12+E12-F12	=> 16109.103
+H12	1619.174
+I12	828.3119999999999
+J12	461.1
+K12	=I12+J12	=> 1289.4119999999998
+L12	494.33
+M12	=H12/G12	=> 0.10051298324928458
+N12	=K12/G12	=> 0.080042445566336
+O12	=L12/G12	=> 0.030686376516432978
+P12	3599.983
+Q12	=I12*(1-S12)/(P12+F23-G23)	=> 0.10311661715005051
+R12	16300
+S12	0.25
+V12	'SEC XBRL (original filings) · FY 10-K + YTD 10-Q - prior-YTD 10-Q · through 6/30/26. GP = revenue - cost ex-D&A - D&A (no GP line); EBIT = GP - G&A (no operating-income line in the 10-K); D&A DepreciationDepletionAndAmortization; NI NetIncomeLoss; RPO tagged.'
+B13	'DY'
+C13	'2026-08-01'
+D13	5545.912
+E13	3970.689
+F13	2636.551
+G13	=D13+E13-F13	=> 6880.050000000001
+H13	1034.813
+I13	535.5889999999999
+J13	377.594
+K13	=I13+J13	=> 913.183
+L13	329.585
+M13	=H13/G13	=> 0.15040777319932266
+N13	=K13/G13	=> 0.13272912260812056
+O13	=L13/G13	=> 0.04790444836883452
+P13	2063.906
+Q13	=I13*(1-S13)/(P13+F24-G24)	=> 0.08840905334342526
+R13	12242.4
+S13	0.25
+V13	'SEC XBRL (original filings) · FY 10-K + YTD 10-Q - prior-YTD 10-Q · through 8/1/26 (FY 1/26/25-1/31/26). GP = revenue - cost ex-D&A - all D&A; EBIT = revenue - total costs and expenses; D&A DepreciationDepletionAndAmortization; NI NetIncomeLoss. Backlog $12,242.4mm: Q2-FY27 release · 8-K Ex.99.1 · 8/26/26 (incl. multi-year MSA estimates; not comparable to RPO).'
+B14	'GVA'
+C14	'2026-06-30'
+D14	4424.379
+E14	2368.337
+F14	1825.511
+G14	=D14+E14-F14	=> 4967.205
+H14	776.9440000000001
+I14	314.307
+J14	186.113
+K14	=I14+J14	=> 500.42
+L14	-164.902
+M14	=H14/G14	=> 0.15641472417586955
+N14	=K14/G14	=> 0.10074478504511089
+O14	=L14/G14	=> -0.033198146643836926
+P14	805.336
+Q14	=I14*(1-S14)/(P14+F25-G25)	=> 0.16257090443891956
+R14	5056.462
+S14	0.25
+V14	'SEC XBRL (original filings) · FY 10-K + YTD 10-Q - prior-YTD 10-Q · through 6/30/26. GP GrossProfit; EBIT OperatingIncomeLoss; D&A DepreciationDepletionAndAmortization; NI NetIncomeLoss; RPO tagged.'
+B15	'STRL'
+C15	'2026-06-30'
+D15	='Market Data'!C39	=> 2490.049
+E15	='Market Data'!E39	=> 1993.854
+F15	='Market Data'!D39	=> 1045.417
+G15	=D15+E15-F15	=> 3438.4860000000003
+H15	='Market Data'!F40	=> 818.587
+I15	='Market Data'!F41	=> 602.351
+J15	='Market Data'!F42	=> 90.512
+K15	=I15+J15	=> 692.863
+L15	='Market Data'!F45	=> 431.48
+M15	=H15/G15	=> 0.23806611398156047
+N15	=K15/G15	=> 0.20150234725399493
+O15	=L15/G15	=> 0.12548546075220315
+P15	1390.549
+Q15	=I15*(1-S15)/(P15+F26-G26)	=> 0.3754118200136536
+R15	4233.618
+S15	=WACC!D19	=> 0.245
+V15	'STRL: LTM legs link to Market Data. Equity incl. NCI $1,390.5mm and RPO $4,233.6mm: Q2-26 10-Q · 6/30/26. ROIC on the 6/30 as-reported balance sheet (term loan at $285mm face).'
+B16	'B. Balance Sheet, Shares and EV Bridge (Latest 10-Q)'
+B17	'Ticker'
+C17	'Price 10/7 ($)'
+D17	'Diluted Shares (mm)'
+E17	'Equity Value'
+F17	'Total Debt'
+G17	'Cash'
+H17	'NCI'
+I17	'Investments'
+J17	'NCI - Inv.'
+K17	'EV'
+L17	'Beta (Yahoo 5Y)'
+V17	'Notes / Source'
+B18	'EME'
+C18	784.66
+D18	44.552894
+E18	=C18*D18	=> 34958.87380604
+F18	6.1
+G18	924.411
+H18	1.037
+I18	0
+J18	=H18-I18	=> 1.037
+K18	=E18+F18-G18+J18	=> 34041.599806039994
+L18	1.119
+V18	'Price: 10/7/26 close (Yahoo chart API; ties to the Bloomberg EQRV market cap, Peer Build col O). Beta: Yahoo 5Y monthly · 10/9/26. Shares (latest-quarter diluted wtd. avg.), debt, cash, NCI, investments: SEC XBRL · 10-Q · 6/30/26; zeros = no tagged balance. Debt: finance leases only (no borrowings).'
+B19	'FIX'
+C19	1741.36
+D19	35.254
+E19	=C19*D19	=> 61389.905439999995
+F19	54.064
+G19	1854.794
+H19	0
+I19	0
+J19	=H19-I19	=> 0
+K19	=E19+F19-G19+J19	=> 59589.17543999999
+L19	1.659
+V19	'Price: 10/7/26 close (Yahoo chart API; ties to the Bloomberg EQRV market cap, Peer Build col O). Beta: Yahoo 5Y monthly · 10/9/26. Shares (latest-quarter diluted wtd. avg.), debt, cash, NCI, investments: SEC XBRL · 10-Q · 6/30/26; zeros = no tagged balance. Debt: LongTermDebt incl. current portion.'
+B20	'IESC'
+C20	308.83
+D20	40.395414
+E20	=C20*D20	=> 12475.31570562
+F20	0
+G20	387.86
+H20	5.271
+I20	63.888
+J20	=H20-I20	=> -58.617
+K20	=E20+F20-G20+J20	=> 12028.838705619999
+L20	1.767
+V20	'Price: 10/7/26 close (Yahoo chart API; ties to the Bloomberg EQRV market cap, Peer Build col O). Beta: Yahoo 5Y monthly · 10/9/26. Shares (latest-quarter diluted wtd. avg.), debt, cash, NCI, investments: SEC XBRL · 10-Q · 6/30/26; zeros = no tagged balance. Shares: Q3-FY26 diluted 20.198mm x 2 (2-for-1 split 8/21/26, after the 10-Q). Debt: none (revolver undrawn). Cash incl. current marketable securities. NCI: redeemable.'
+B21	'PWR'
+C21	701.07
+D21	152.439
+E21	=C21*D21	=> 106870.40973
+F21	6104.884
+G21	506.431
+H21	104.001
+I21	433.887
+J21	=H21-I21	=> -329.88599999999997
+K21	=E21+F21-G21+J21	=> 112138.97673000001
+L21	1.267
+V21	'Price: 10/7/26 close (Yahoo chart API; ties to the Bloomberg EQRV market cap, Peer Build col O). Beta: Yahoo 5Y monthly · 10/9/26. Shares (latest-quarter diluted wtd. avg.), debt, cash, NCI, investments: SEC XBRL · 10-Q · 6/30/26; zeros = no tagged balance. Debt: LT debt & finance leases + current maturities + short-term borrowings.'
+B22	'MYRG'
+C22	313.08
+D22	15.731
+E22	=C22*D22	=> 4925.061479999999
+F22	10.939
+G22	137.872
+H22	0
+I22	3.187
+J22	=H22-I22	=> -3.187
+K22	=E22+F22-G22+J22	=> 4794.9414799999995
+L22	1.317
+V22	'Price: 10/7/26 close (Yahoo chart API; ties to the Bloomberg EQRV market cap, Peer Build col O). Beta: Yahoo 5Y monthly · 10/9/26. Shares (latest-quarter diluted wtd. avg.), debt, cash, NCI, investments: SEC XBRL · 10-Q · 6/30/26; zeros = no tagged balance. Debt: LongTermDebt incl. current + finance leases. Investments $3.187mm: InvestmentsInAffiliatesSubsidiariesAssociatesAndJointVentures (same tag as MTZ).'
+B23	'MTZ'
+C23	223.37
+D23	78.87
+E23	=C23*D23	=> 17617.1919
+F23	2740.235
+G23	315.641
+H23	123.015
+I23	367
+J23	=H23-I23	=> -243.985
+K23	=E23+F23-G23+J23	=> 19797.800900000002
+L23	1.843
+V23	'Price: 10/7/26 close (Yahoo chart API; ties to the Bloomberg EQRV market cap, Peer Build col O). Beta: Yahoo 5Y monthly · 10/9/26. Shares (latest-quarter diluted wtd. avg.), debt, cash, NCI, investments: SEC XBRL · 10-Q · 6/30/26; zeros = no tagged balance. Debt: LT debt & finance leases, current + noncurrent.'
+B24	'DY'
+C24	282.46
+D24	30.363819
+E24	=C24*D24	=> 8576.564314739999
+F24	2819.733
+G24	340.08
+H24	0
+I24	0
+J24	=H24-I24	=> 0
+K24	=E24+F24-G24+J24	=> 11056.217314739999
+L24	1.5
+V24	'Price: 10/7/26 close (Yahoo chart API; ties to the Bloomberg EQRV market cap, Peer Build col O). Beta: Yahoo 5Y monthly · 10/9/26. Shares (latest-quarter diluted wtd. avg.), debt, cash, NCI, investments: SEC XBRL · 10-Q · 8/01/26; zeros = no tagged balance. Debt: debt and finance lease obligations, total.'
+B25	'GVA'
+C25	114.67
+D25	43.751
+E25	=C25*D25	=> 5016.92717
+F25	1558.652
+G25	913.973
+H25	52.588
+I25	102.424
+J25	=H25-I25	=> -49.836000000000006
+K25	=E25+F25-G25+J25	=> 5611.77017
+L25	1.348
+V25	'Price: 10/7/26 close (Yahoo chart API; ties to the Bloomberg EQRV market cap, Peer Build col O). Beta: Yahoo 5Y monthly · 10/9/26. Shares (latest-quarter diluted wtd. avg.), debt, cash, NCI, investments: SEC XBRL · 10-Q · 6/30/26; zeros = no tagged balance. Shares: basic (Q2-26 loss); converts stay in debt at carrying value. Cash incl. current marketable securities.'
+B26	'STRL'
+C26	='Market Data'!C6	=> 534.13
+D26	='Market Data'!F20	=> 31.042518
+E26	=C26*D26	=> 16580.74013934
+F26	='Market Data'!C51+'Market Data'!C25	=> 285.305
+G26	='Market Data'!C50	=> 464.451
+H26	='Market Data'!C28	=> 1215.8196252494959
+I26	='Market Data'!C29	=> 101.572
+J26	=H26-I26	=> 1114.2476252494957
+K26	=E26+F26-G26+J26	=> 17515.841764589495
+L26	1.857
+V26	'STRL at 6/30 as reported (debt at face, cash before the 7/2 payoff): net debt equals Market Data pro forma net debt. NCI at value (Market Data row 60). Beta: Yahoo · 5Y monthly · 10/9/26.'
+B27	'C. EPS and Revenue Consensus: As Pulled vs. Calendarized to December'
+B28	'Ticker'
+C28	'FY0 Ends'
+D28	'EPS FY1 ($, BEst)'
+E28	'EPS FY2 ($, BEst)'
+F28	'Revenue FY0'
+G28	'Revenue FY1'
+H28	'# Est. (Yahoo, Memo)'
+I28	'EPS 2026E ($)'
+J28	'EPS 2027E ($)'
+K28	'Revenue 2026E'
+L28	'Revenue 2027E'
+M28	'Q-4 Adj. EPS ($)'
+N28	'Q-3'
+O28	'Q-2'
+P28	'Q-1'
+Q28	'LTM Adj. EPS ($)'
+R28	'FY0 Wt in CY26'
+V28	'Notes / Source'
+B29	'EME'
+C29	'2026-12-31'
+D29	=M43	=> 32.968907563025205
+E29	=N43	=> 37.25830959164293
+F29	20319.6597
+G29	22325.97648
+H29	'9/10'
+I29	=R29*D29+(1-R29)*E29	=> 32.968907563025205
+J29	=$E29	=> 37.25830959164293
+K29	=R29*F29+(1-R29)*G29	=> 20319.6597
+L29	=$G29	=> 22325.97648
+M29	6.57
+N29	7.19
+O29	6.84
+P29	9.06
+Q29	=SUM(M29:P29)	=> 29.660000000000004
+R29	1
+V29	'Dec FYE: no calendarization. EPS FY1 / FY2: Bloomberg BEst, implied from the BI Peers P/E (section D row 43) · 10/7/26. Revenue FY0 / FY1, analyst count and last-4 adjusted EPS: Yahoo · earningsTrend / earningsHistory · 10/9/26 (not in the Bloomberg export).'
+B30	'FIX'
+C30	'2026-12-31'
+D30	=M44	=> 48.654931545124334
+E30	=N44	=> 60.17138908085694
+F30	12982.37822
+G30	15446.39889
+H30	'10/10'
+I30	=R30*D30+(1-R30)*E30	=> 48.654931545124334
+J30	=$E30	=> 60.17138908085694
+K30	=R30*F30+(1-R30)*G30	=> 12982.37822
+L30	=$G30	=> 15446.39889
+M30	8.25
+N30	9.37
+O30	10.51
+P30	12.53
+Q30	=SUM(M30:P30)	=> 40.66
+R30	1
+V30	'Dec FYE: no calendarization. EPS FY1 / FY2: Bloomberg BEst, implied from the BI Peers P/E (section D row 44) · 10/7/26. Revenue FY0 / FY1, analyst count and last-4 adjusted EPS: Yahoo · earningsTrend / earningsHistory · 10/9/26 (not in the Bloomberg export).'
+B31	'IESC'
+C31	'2026-09-30'
+D31	=M45	=> 11.571000374672161
+E31	=N45	=> 13.509623797025371
+F31	4236
+G31	6275
+H31	'1/1'
+I31	=R31*D31+(1-R31)*E31	=> 12.055656230260464
+J31	=$E31	=> 13.509623797025371
+K31	=R31*F31+(1-R31)*G31	=> 4745.75
+L31	=$G31	=> 6275
+M31	2.495
+N31	2.255
+O31	2.72
+P31	3.785
+Q31	=SUM(M31:P31)	=> 11.255
+R31	0.75
+V31	'CY26 = 75% FY26 (Sep-26) + 25% FY27; CY27 = FY27 (Sep-27) proxy (no FY28 consensus). EPS FY1 / FY2: Bloomberg BEst, implied from the BI Peers P/E (section D row 45) · 10/7/26. Revenue FY0 / FY1, analyst count and last-4 adjusted EPS: Yahoo · earningsTrend / earningsHistory · 10/9/26 (not in the Bloomberg export).'
+B32	'PWR'
+C32	'2026-12-31'
+D32	=M46	=> 16.712038140643624
+E32	=N46	=> 19.726223972988183
+F32	39570.90596
+G32	45687.33984
+H32	'26/26'
+I32	=R32*D32+(1-R32)*E32	=> 16.712038140643624
+J32	=$E32	=> 19.726223972988183
+K32	=R32*F32+(1-R32)*G32	=> 39570.90596
+L32	=$G32	=> 45687.33984
+M32	3.33
+N32	3.16
+O32	2.68
+P32	4.24
+Q32	=SUM(M32:P32)	=> 13.41
+R32	1
+V32	'Dec FYE: no calendarization. EPS FY1 / FY2: Bloomberg BEst, implied from the BI Peers P/E (section D row 46) · 10/7/26. Revenue FY0 / FY1, analyst count and last-4 adjusted EPS: Yahoo · earningsTrend / earningsHistory · 10/9/26 (not in the Bloomberg export).'
+B33	'MYRG'
+C33	'2026-12-31'
+D33	=M47	=> 12.046171604463256
+E33	=N47	=> 14.26982680036463
+F33	4388.68067
+G33	5067.41283
+H33	'6/6'
+I33	=R33*D33+(1-R33)*E33	=> 12.046171604463256
+J33	=$E33	=> 14.26982680036463
+K33	=R33*F33+(1-R33)*G33	=> 4388.68067
+L33	=$G33	=> 5067.41283
+M33	2.05
+N33	2.33
+O33	2.99
+P33	3.17
+Q33	=SUM(M33:P33)	=> 10.54
+R33	1
+V33	'Dec FYE: no calendarization. EPS FY1 / FY2: Bloomberg BEst, implied from the BI Peers P/E (section D row 47) · 10/7/26. Revenue FY0 / FY1, analyst count and last-4 adjusted EPS: Yahoo · earningsTrend / earningsHistory · 10/9/26 (not in the Bloomberg export).'
+B34	'MTZ'
+C34	'2026-12-31'
+D34	=M48	=> 9.299333888426311
+E34	=N48	=> 12.541830432341383
+F34	18188.63963
+G34	21529.10496
+H34	'19/19'
+I34	=R34*D34+(1-R34)*E34	=> 9.299333888426311
+J34	=$E34	=> 12.541830432341383
+K34	=R34*F34+(1-R34)*G34	=> 18188.63963
+L34	=$G34	=> 21529.10496
+M34	2.48
+N34	2.07
+O34	1.39
+P34	2.22
+Q34	=SUM(M34:P34)	=> 8.16
+R34	1
+V34	'Dec FYE: no calendarization. EPS FY1 / FY2: Bloomberg BEst, implied from the BI Peers P/E (section D row 48) · 10/7/26. Revenue FY0 / FY1, analyst count and last-4 adjusted EPS: Yahoo · earningsTrend / earningsHistory · 10/9/26 (not in the Bloomberg export).'
+B35	'DY'
+C35	'2027-01-31'
+D35	=M49	=> 17.067069486404833
+E35	=N49	=> 20.587463556851308
+F35	7580.95999
+G35	8583.09732
+H35	'5/5'
+I35	=R35*D35+(1-R35)*E35	=> 17.067069486404833
+J35	=$E35	=> 20.587463556851308
+K35	=R35*F35+(1-R35)*G35	=> 7580.95999
+L35	=$G35	=> 8583.09732
+M35	3.63
+N35	2.03
+O35	4.42
+P35	5.29
+Q35	=SUM(M35:P35)	=> 15.370000000000001
+R35	1
+V35	'FY2027 (ends 1/31/27) as CY26; FY2028 as CY27 (11 of 12 months overlap). EPS FY1 / FY2: Bloomberg BEst, implied from the BI Peers P/E (section D row 49) · 10/7/26. Revenue FY0 / FY1, analyst count and last-4 adjusted EPS: Yahoo · earningsTrend / earningsHistory · 10/9/26 (not in the Bloomberg export).'
+B36	'GVA'
+C36	'2026-12-31'
+D36	=M50	=> 7.109113453192809
+E36	=N50	=> 8.052668539325843
+F36	5398.27185
+G36	5906.96058
+H36	'6/6'
+I36	=R36*D36+(1-R36)*E36	=> 7.109113453192809
+J36	=$E36	=> 8.052668539325843
+K36	=R36*F36+(1-R36)*G36	=> 5398.27185
+L36	=$G36	=> 5906.96058
+M36	2.7
+N36	1.4
+O36	0.26
+P36	2.16
+Q36	=SUM(M36:P36)	=> 6.52
+R36	1
+V36	'Dec FYE: no calendarization. EPS FY1 / FY2: Bloomberg BEst, implied from the BI Peers P/E (section D row 50) · 10/7/26. Revenue FY0 / FY1, analyst count and last-4 adjusted EPS: Yahoo · earningsTrend / earningsHistory · 10/9/26 (not in the Bloomberg export).'
+B37	'STRL'
+C37	'2026-12-31'
+D37	=M51	=> 20.03
+E37	=N51	=> 25.62
+F37	4104.67
+G37	4987.22
+H37	'BEst'
+I37	=R37*D37+(1-R37)*E37	=> 20.03
+J37	=$E37	=> 25.62
+K37	=R37*F37+(1-R37)*G37	=> 4104.67
+L37	=$G37	=> 4987.22
+M37	3.48
+N37	3.08
+O37	3.59
+P37	5.8
+Q37	=SUM(M37:P37)	=> 15.95
+R37	1
+V37	'Dec FYE. Bloomberg BEst · 10/7/26: adjusted EPS $20.03 / $25.62 (row 51), revenue $4,104.7mm / $4,987.2mm (Financial Statements Annuals p.1). Last-4 adjusted EPS from the Bloomberg Adjusted EPS sheet (Q3-25 $3.48, Q4-25 $3.08, Q1-26 $3.59, Q2-26 $5.80 = $15.95). Analyst count not in the export (ANR: 9 Buy / 0 Hold / 0 Sell). Street range (Yahoo 10/9, n=8): 2027E EPS $22.77-28.09, revenue $4,589-5,390mm.'
+B39	'PRIM (excluded): LTM revenue $7,284mm and EBIT $212mm, but H1-26 EBIT -$2.3mm and Q2-26 adjusted EPS -$0.27 on renewable-project overruns; 2026E EPS $2.13 vs. $5.62 in 2025, so any P/E prices a recovery. SEC XBRL, Yahoo · 10/11/26.'
+B41	'D. Bloomberg BEst Multiples, as of 10/7/26 (BI Peers Screen): Drive the Forward P/E and EV/EBITDA'
+B42	'Ticker'
+C42	'Mkt Cap ($mm)'
+D42	'EV ($mm)'
+E42	'P/E LTM (x)'
+F42	'P/E FY1 (x)'
+G42	'P/E FY2 (x)'
+H42	'EV/EBITDA LTM (x)'
+I42	'EV/EBITDA FY1 (x)'
+J42	'EV/EBITDA FY2 (x)'
+K42	'BEst EBITDA FY1 ($mm)'
+L42	'BEst EBITDA FY2 ($mm)'
+M42	'BEst EPS FY1 ($)'
+N42	'BEst EPS FY2 ($)'
+O42	'Memo: Close x Dil. Shs vs. Mkt Cap (%)'
+P42	'BEst EBITDA CY26 ($mm)'
+Q42	'BEst EBITDA CY27 ($mm)'
+V42	'Notes / Source'
+B43	'EME'
+C43	34611.27491866
+D43	34240
+E43	26.54
+F43	23.8
+G43	21.06
+H43	17.22
+I43	15.63
+J43	13.99
+K43	=D43/I43	=> 2190.6589891234803
+L43	=D43/J43	=> 2447.4624731951394
+M43	=$C18/F43	=> 32.968907563025205
+N43	=$C18/G43	=> 37.25830959164293
+O43	=$C18*$D18/C43-1	=> 0.010042937978935962
+P43	=R29*K43+(1-R29)*L43	=> 2190.6589891234803
+Q43	=L43	=> 2447.4624731951394
+V43	'EME: Mkt cap EQRV (full precision); EV, P/E and EV/EBITDA LTM / FY1 / FY2: BI Peers screen · 10/7/26. BEst EBITDA = Bloomberg EV / EV/EBITDA; BEst EPS = 10/7 close / P/E (both implied: the export has multiples, not levels). CY26 EBITDA uses the section C weight (col R).'
+B44	'FIX'
+C44	61285.99674744
+D44	59800
+E44	42
+F44	35.79
+G44	28.94
+H44	25.64
+I44	25.16
+J44	20.65
+K44	=D44/I44	=> 2376.7885532591413
+L44	=D44/J44	=> 2895.8837772397096
+M44	=$C19/F44	=> 48.654931545124334
+N44	=$C19/G44	=> 60.17138908085694
+O44	=$C19*$D19/C44-1	=> 0.0016954720176651783
+P44	=R30*K44+(1-R30)*L44	=> 2376.7885532591413
+Q44	=L44	=> 2895.8837772397096
+V44	'FIX: Mkt cap EQRV (full precision); EV, P/E and EV/EBITDA LTM / FY1 / FY2: BI Peers screen · 10/7/26. BEst EBITDA = Bloomberg EV / EV/EBITDA; BEst EPS = 10/7 close / P/E (both implied: the export has multiples, not levels). CY26 EBITDA uses the section C weight (col R).'
+B45	'IESC'
+C45	12439.57542738
+D45	12130
+E45	36.96
+F45	26.69
+G45	22.86
+H45	25.35
+I45	20.32
+J45	14.64
+K45	=D45/I45	=> 596.9488188976378
+L45	=D45/J45	=> 828.551912568306
+M45	=$C20/F45	=> 11.571000374672161
+N45	=$C20/G45	=> 13.509623797025371
+O45	=$C20*$D20/C45-1	=> 0.0028731107784703003
+P45	=R31*K45+(1-R31)*L45	=> 654.8495923153048
+Q45	=L45	=> 828.551912568306
+V45	'IESC: Mkt cap EQRV (full precision); EV, P/E and EV/EBITDA LTM / FY1 / FY2: BI Peers screen · 10/7/26. BEst EBITDA = Bloomberg EV / EV/EBITDA; BEst EPS = 10/7 close / P/E (both implied: the export has multiples, not levels). CY26 EBITDA uses the section C weight (col R). Sep FYE: FY1 = FY Sep-26 ($308.83 / 26.69x = $11.57, the v6 Yahoo FY26 mean), FY2 = FY Sep-27.'
+B46	'PWR'
+C46	105401.24253051
+D46	111600
+E46	74.91
+F46	41.95
+G46	35.54
+H46	35.13
+I46	27.09
+J46	23.2
+K46	=D46/I46	=> 4119.601328903655
+L46	=D46/J46	=> 4810.344827586207
+M46	=$C21/F46	=> 16.712038140643624
+N46	=$C21/G46	=> 19.726223972988183
+O46	=$C21*$D21/C46-1	=> 0.01393880341652265
+P46	=R32*K46+(1-R32)*L46	=> 4119.601328903655
+Q46	=L46	=> 4810.344827586207
+V46	'PWR: Mkt cap EQRV (full precision); EV, P/E and EV/EBITDA LTM / FY1 / FY2: BI Peers screen · 10/7/26. BEst EBITDA = Bloomberg EV / EV/EBITDA; BEst EPS = 10/7 close / P/E (both implied: the export has multiples, not levels). CY26 EBITDA uses the section C weight (col R). Removed from the peer set 10/11/26: memo only, outside the stats.'
+B47	'MYRG'
+C47	4874.42079
+D47	4800
+E47	30.34
+F47	25.99
+G47	21.94
+H47	15.48
+I47	14.05
+J47	11.87
+K47	=D47/I47	=> 341.6370106761566
+L47	=D47/J47	=> 404.3807919123842
+M47	=$C22/F47	=> 12.046171604463256
+N47	=$C22/G47	=> 14.26982680036463
+O47	=$C22*$D22/C47-1	=> 0.010389068195320705
+P47	=R33*K47+(1-R33)*L47	=> 341.6370106761566
+Q47	=L47	=> 404.3807919123842
+V47	'MYRG: Mkt cap EQRV (full precision); EV, P/E and EV/EBITDA LTM / FY1 / FY2: BI Peers screen · 10/7/26. BEst EBITDA = Bloomberg EV / EV/EBITDA; BEst EPS = 10/7 close / P/E (both implied: the export has multiples, not levels). CY26 EBITDA uses the section C weight (col R).'
+B48	'MTZ'
+C48	17937.71623476
+D48	20980
+E48	34.39
+F48	24.02
+G48	17.81
+H48	7.76
+I48	13.18
+J48	10.48
+K48	=D48/I48	=> 1591.8057663125949
+L48	=D48/J48	=> 2001.9083969465648
+M48	=$C23/F48	=> 9.299333888426311
+N48	=$C23/G48	=> 12.541830432341383
+O48	=$C23*$D23/C48-1	=> -0.01786873705465808
+P48	=R34*K48+(1-R34)*L48	=> 1591.8057663125949
+Q48	=L48	=> 2001.9083969465648
+V48	'MTZ: Mkt cap EQRV (full precision); EV, P/E and EV/EBITDA LTM / FY1 / FY2: BI Peers screen · 10/7/26. BEst EBITDA = Bloomberg EV / EV/EBITDA; BEst EPS = 10/7 close / P/E (both implied: the export has multiples, not levels). CY26 EBITDA uses the section C weight (col R).'
+B49	'DY'
+C49	8519.26391422
+D49	11230
+E49	24.89
+F49	16.55
+G49	13.72
+H49	11.43
+I49	10.34
+J49	9.02
+K49	=D49/I49	=> 1086.073500967118
+L49	=D49/J49	=> 1245.011086474501
+M49	=$C24/F49	=> 17.067069486404833
+N49	=$C24/G49	=> 20.587463556851308
+O49	=$C24*$D24/C49-1	=> 0.006725980213426075
+P49	=R35*K49+(1-R35)*L49	=> 1086.073500967118
+Q49	=L49	=> 1245.011086474501
+V49	'DY: Mkt cap EQRV (full precision); EV, P/E and EV/EBITDA LTM / FY1 / FY2: BI Peers screen · 10/7/26. BEst EBITDA = Bloomberg EV / EV/EBITDA; BEst EPS = 10/7 close / P/E (both implied: the export has multiples, not levels). CY26 EBITDA uses the section C weight (col R). Jan FYE: FY1 = FY ending 1/31/27 (CY26), FY2 = FY ending 1/31/28 (CY27). Removed from the peer set 10/11/26: memo only, outside the stats.'
+B50	'GVA'
+C50	5018.4763617
+D50	5850
+E50	22.35
+F50	16.13
+G50	14.24
+H50	10.34
+I50	8.77
+J50	7.85
+K50	=D50/I50	=> 667.0467502850628
+L50	=D50/J50	=> 745.2229299363057
+M50	=$C25/F50	=> 7.109113453192809
+N50	=$C25/G50	=> 8.052668539325843
+O50	=$C25*$D25/C50-1	=> -0.00030869761822993613
+P50	=R36*K50+(1-R36)*L50	=> 667.0467502850628
+Q50	=L50	=> 745.2229299363057
+V50	'GVA: Mkt cap EQRV (full precision); EV, P/E and EV/EBITDA LTM / FY1 / FY2: BI Peers screen · 10/7/26. BEst EBITDA = Bloomberg EV / EV/EBITDA; BEst EPS = 10/7 close / P/E (both implied: the export has multiples, not levels). CY26 EBITDA uses the section C weight (col R). Removed from the peer set 10/11/26: memo only, outside the stats.'
+B51	'STRL'
+C51	16338.24511934
+D51	16240
+E51	37.8
+F51	26.67
+G51	20.85
+H51	22.34
+I51	17.89
+J51	13.98
+K51	908.22222222
+L51	1162.22222222
+M51	20.03
+N51	25.62
+O51	=$C26*$D26/C51-1	=> 0.014842170516401021
+P51	=R37*K51+(1-R37)*L51	=> 908.22222222
+Q51	=L51	=> 1162.22222222
+V51	"STRL: BEst adjusted EBITDA $908.2mm / $1,162.2mm (xlsx sheet EBITDA E13:F13) and adjusted EPS $20.03 / $25.62 (sheet Adjusted EPS E13:F13), 10/7/26. P/E FY1 / FY2 tie: $534.13 / $20.03 = 26.67x, / $25.62 = 20.85x. Bloomberg's STRL EV ($16.24B) carries book NCI; the model EV carries NCI at value (Market Data row 60), so Comps W23:X23 sit above Bloomberg's 17.89x / 13.98x. The multiples screen (image1) shows 26.46x / 20.69x on a different EPS set: memo only."
+B52	'Peer forward P/E (Comps O:P) = 10/7 close / BEst EPS here = the Bloomberg P/E FY1 / FY2 exactly (IESC blended to December). Peer EV/EBITDA (Comps W:X) = model EV (one bridge, 10/7 close) / BEst EBITDA here; within ~1% of the Bloomberg screen for every peer.'

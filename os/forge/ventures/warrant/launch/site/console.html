@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WARRANT Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: operator console. Top bar + scenario strip; three columns (requests | approvals+rules | ledger), stacking on narrow screens. Dark-first. */
+:root{
+  --ink:#0d1620;--deck:#14212e;--deck2:#1a2938;--rule:#26384a;--paper:#e8edf1;--muted:#93a4b4;--signal:#f2a33a;
+  --allow:#5fbf8f;--hold:#f2a33a;--deny:#ef6b5b;
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --ink:#f3f1ec;--deck:#ffffff;--deck2:#f7f6f2;--rule:#d5d9dd;--paper:#111b25;--muted:#526170;--signal:#b86a07;
+  --allow:#1f7a4f;--hold:#b86a07;--deny:#b8382a;color-scheme:light}}
+:root[data-theme="light"]{--ink:#f3f1ec;--deck:#ffffff;--deck2:#f7f6f2;--rule:#d5d9dd;--paper:#111b25;--muted:#526170;--signal:#b86a07;
+  --allow:#1f7a4f;--hold:#b86a07;--deny:#b8382a;color-scheme:light}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ink);color:var(--paper);font:14.5px/1.5 var(--f-body);padding-inline:16px;padding-block:0 32px}
+a{color:var(--signal)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font:500 11.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2{font-family:var(--f-display);margin:0;letter-spacing:.02em;text-transform:uppercase}
+
+.top{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--paper)}
+.brand h1{font-size:24px;font-weight:800;letter-spacing:.06em}
+.brand .tag{font:500 11px var(--f-mono);letter-spacing:.12em;color:var(--signal);border:1px solid var(--signal);padding:2px 6px;border-radius:2px}
+.kpis{display:flex;gap:18px;flex-wrap:wrap;font:13px var(--f-mono);color:var(--muted)}
+.kpis b{color:var(--paper);font-weight:500;font-variant-numeric:tabular-nums}
+
+.strip{max-width:1440px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:14px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:3px;border:1px solid var(--rule);background:var(--deck);cursor:pointer;font-weight:500;font-size:14px}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--signal);border-color:var(--signal);color:#1a1205}
+.btn.danger{border-color:var(--deny);color:var(--deny);background:transparent}
+.btn.ok{border-color:var(--allow);color:var(--allow);background:transparent}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.strip .sep{flex:1}
+
+.grid{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col-ledger{grid-column:1/-1}}
+@media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--deck);border:1px solid var(--rule);border-radius:4px;min-width:0}
+.panel+.panel{margin-top:16px}
+.panel>header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.panel>header h2{font-size:20px;font-weight:700}
+.pbody{padding:12px 14px}
+.empty{color:var(--muted);font-size:13.5px;padding:18px 4px;text-align:left}
+
+.stamp{font:600 10.5px var(--f-mono);letter-spacing:.1em;padding:2px 6px;border:1.5px solid currentColor;border-radius:2px;white-space:nowrap;display:inline-block}
+.stamp.allow{color:var(--allow)}.stamp.hold{color:var(--hold)}.stamp.deny{color:var(--deny)}.stamp.pending{color:var(--muted)}
+
+.req{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px dashed var(--rule)}
+.req:last-child{border-bottom:0}
+.req .act{font:500 13.5px var(--f-mono);overflow-wrap:anywhere}
+.req .meta{grid-column:1/-1;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.req .why{grid-column:1/-1;font:12px var(--f-mono);color:var(--muted)}
+.chip{font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:2px;background:var(--deck2);border:1px solid var(--rule);color:var(--muted)}
+
+.hold-card{border:1px solid var(--hold);border-radius:3px;padding:12px;margin-bottom:10px;background:color-mix(in srgb,var(--hold) 7%,transparent)}
+.hold-card .act{font:500 13.5px var(--f-mono);overflow-wrap:anywhere}
+.hold-card .meta{font-size:12.5px;color:var(--muted);margin:4px 0 10px;overflow-wrap:anywhere}
+.hold-card .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hold-card .who{font-size:12px;color:var(--muted)}
+
+.rule{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px dashed var(--rule)}
+.rule:last-child{border-bottom:0}
+.rule .txt{font-size:13.5px;min-width:0}
+.rule .txt code{display:block;font:12px var(--f-mono);color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.rule input[type=checkbox]{margin-top:4px;accent-color:var(--signal)}
+.rule.off .txt{opacity:.45}
+
+details.builder{border-top:1px solid var(--rule);padding:12px 14px}
+details.builder summary{cursor:pointer;font-weight:600;font-size:14px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.form label{display:grid;gap:4px;font-size:12.5px;color:var(--muted);min-width:0}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{background:var(--ink);border:1px solid var(--rule);border-radius:3px;padding:8px 9px;width:100%;min-width:0}
+.formerr{color:var(--deny);font-size:12.5px;grid-column:1/-1}
+
+.entry{padding:10px 0;border-bottom:1px dashed var(--rule);font-family:var(--f-mono);font-size:12px}
+.entry:last-child{border-bottom:0}
+.entry .l1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.entry .seq{color:var(--muted)}
+.entry .act{font-size:12.5px;color:var(--paper);overflow-wrap:anywhere}
+.entry .hash{color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.entry .hash b{color:var(--paper);font-weight:500}
+.entry.broken{background:color-mix(in srgb,var(--deny) 10%,transparent);outline:1px solid var(--deny)}
+.verify{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--rule);font-size:13px;flex-wrap:wrap}
+.verify .state{font:500 12.5px var(--f-mono)}
+.verify .state.good{color:var(--allow)}.verify .state.bad{color:var(--deny)}
+.ledger-list{max-height:560px;overflow:auto;padding:0 14px}
+
+.report{width:100%;min-height:200px;font:12px/1.5 var(--f-mono);background:var(--ink);border:1px solid var(--rule);border-radius:3px;padding:10px;color:var(--paper);resize:vertical}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.stat{border:1px solid var(--rule);border-radius:3px;padding:8px;min-width:0}
+.stat b{display:block;font:700 24px var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted)}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--deck2);border:1px solid var(--rule);padding:10px 16px;border-radius:3px;font-size:13.5px;z-index:9;max-width:calc(100% - 32px)}
+.banner{max-width:1440px;margin:0 auto 14px;font-size:12.5px;color:var(--muted);border:1px dashed var(--rule);border-radius:3px;padding:8px 12px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="brand" href="index.html" aria-label="Back to WARRANT home">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" fill="none" stroke="var(--signal)" stroke-width="2.4"/><path d="M6 8l2.6 9L12 10l3.4 7L18 8" fill="none" stroke="var(--paper)" stroke-width="2.2"/></svg>
+    <h1>WARRANT</h1><span class="tag">CONSOLE · PROTOTYPE</span>
+  </a>
+  <div class="kpis" aria-live="polite">
+    <span>actions <b id="k-total">0</b></span>
+    <span>allowed <b id="k-allow">0</b></span>
+    <span>held <b id="k-hold">0</b></span>
+    <span>denied <b id="k-deny">0</b></span>
+    <span>policy coverage <b id="k-cov">—</b></span>
+  </div>
+</div>
+
+<div class="strip">
+  <button class="btn primary" id="run-ot" type="button">Run vessel remote session</button>
+  <button class="btn primary" id="run-ai" type="button">Run enterprise agent</button>
+  <button class="btn" id="step" type="button">Send next request</button>
+  <span class="sep"></span>
+  <button class="btn" id="reset" type="button">Reset</button>
+</div>
+<p class="banner">Everything runs in your browser. Decisions come from deterministic rules; each ledger entry is a real SHA-256 hash over the entry and the previous hash. Actors, vessels and amounts are sample data.</p>
+
+<div class="grid">
+  <!-- column 1: requests -->
+  <div class="col-req">
+    <section class="panel">
+      <header><h2>Incoming requests</h2><span class="eyebrow" id="queue-left">queue 0</span></header>
+      <div class="pbody" id="requests"><p class="empty">Run a scenario, or compose a request below. Each request is evaluated against the rules in force and sealed into the ledger.</p></div>
+      <details class="builder" id="composer">
+        <summary>Compose a request</summary>
+        <form class="form" id="req-form" novalidate>
+          <label>Surface<select id="rq-surface"><option value="ot-remote">OT remote session</option><option value="ai-agent">AI agent</option></select></label>
+          <label>Actor<input id="rq-actor" value="oem-remote · VSAT"></label>
+          <label>Action<select id="rq-action"></select></label>
+          <label>Target<input id="rq-target" value="ME-1 governor"></label>
+          <label>Amount / value<input id="rq-amount" type="number" step="any" placeholder="optional"></label>
+          <label>Flag<select id="rq-flag"><option value="">none</option><option value="new_payee">new payee</option><option value="external">external recipient</option><option value="maint_window">in maintenance window</option></select></label>
+          <div class="full"><button class="btn primary" type="submit">Send request</button></div>
+        </form>
+      </details>
+    </section>
+  </div>
+
+  <!-- column 2: approvals + rules -->
+  <div class="col-mid">
+    <section class="panel">
+      <header><h2>Awaiting approval</h2><span class="eyebrow">out-of-band</span></header>
+      <div class="pbody" id="holds"><p class="empty">Nothing waiting. Held actions appear here for a named approver, the way they'd reach a phone or the engine control room.</p></div>
+    </section>
+
+    <section class="panel">
+      <header><h2>Rules in force</h2><span class="eyebrow">first match wins</span></header>
+      <div class="pbody" id="rules"></div>
+      <details class="builder">
+        <summary>Add a rule</summary>
+        <form class="form" id="rule-form" novalidate>
+          <label>Surface<select id="ru-surface"><option value="*">any</option><option value="ot-remote">OT remote session</option><option value="ai-agent">AI agent</option></select></label>
+          <label>Action<select id="ru-action"></select></label>
+          <label>Condition<select id="ru-cond"><option value="always">always</option><option value="gt">amount greater than</option><option value="flag">flag is set</option></select></label>
+          <label>Value<input id="ru-val" placeholder="e.g. 10000 or new_payee"></label>
+          <label>Decision<select id="ru-dec"><option value="hold">HOLD for approval</option><option value="deny">DENY</option><option value="allow">ALLOW</option></select></label>
+          <label>Approver role<input id="ru-role" placeholder="e.g. CFO"></label>
+          <label class="full">Description<input id="ru-desc" placeholder="Plain-language rule, shown to approvers"></label>
+          <p class="formerr" id="ru-err" hidden></p>
+          <div class="full"><button class="btn primary" type="submit">Add rule to top</button></div>
+        </form>
+      </details>
+    </section>
+  </div>
+
+  <!-- column 3: ledger + report -->
+  <div class="col-ledger">
+    <section class="panel">
+      <header><h2>Evidence ledger</h2><span class="eyebrow" id="ledger-count">0 entries</span></header>
+      <div class="verify">
+        <button class="btn sm ok" id="verify" type="button">Verify chain</button>
+        <button class="btn sm danger" id="tamper" type="button">Tamper with an entry</button>
+        <span class="state" id="vstate">not yet verified</span>
+      </div>
+      <div class="ledger-list" id="ledger"><p class="empty">Sealed entries appear here, newest first. Each one carries the hash of the entry before it.</p></div>
+    </section>
+
+    <section class="panel">
+      <header><h2>Evidence report</h2><span class="eyebrow">for auditors &amp; underwriters</span></header>
+      <div class="pbody">
+        <div class="stats" id="stats"></div>
+        <textarea class="report" id="report" readonly aria-label="Evidence report JSON"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <button class="btn sm" id="copy" type="button">Copy report</button>
+          <span class="eyebrow" style="align-self:center">JSON · includes chain head</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+
+/* ---------- catalog ---------- */
+const ACTIONS={
+  'ot-remote':['read_telemetry','set_setpoint','ballast_pump','fuel_valve','disable_alarm','firmware_upload'],
+  'ai-agent':['read_records','create_payment','send_email','export_customers','update_iam_policy','delete_records']
+};
+const READS=new Set(['read_telemetry','read_records']);
+
+const DEFAULT_RULES=[
+  {id:'R1',on:true,surface:'ot-remote',action:'disable_alarm',cond:'always',val:'',dec:'deny',role:'',desc:'Remote sessions can never silence a safety alarm.'},
+  {id:'R2',on:true,surface:'ot-remote',action:'firmware_upload',cond:'flag',val:'maint_window',dec:'hold',role:'Chief Engineer',desc:'Firmware changes only inside a declared maintenance window, with the Chief Engineer confirming.'},
+  {id:'R3',on:true,surface:'ot-remote',action:'firmware_upload',cond:'always',val:'',dec:'deny',role:'',desc:'Firmware uploads outside a maintenance window are refused.'},
+  {id:'R4',on:true,surface:'ot-remote',action:'set_setpoint',cond:'always',val:'',dec:'hold',role:'Chief Engineer',desc:'Propulsion setpoint changes need confirmation from the engine control room.'},
+  {id:'R5',on:true,surface:'ot-remote',action:'ballast_pump',cond:'always',val:'',dec:'hold',role:'Chief Officer',desc:'Ballast changes need confirmation from the bridge.'},
+  {id:'R6',on:true,surface:'ot-remote',action:'fuel_valve',cond:'always',val:'',dec:'hold',role:'Chief Engineer',desc:'Fuel system changes need confirmation from the engine control room.'},
+  {id:'R7',on:true,surface:'ai-agent',action:'update_iam_policy',cond:'always',val:'',dec:'deny',role:'',desc:'Agents can never change access rights.'},
+  {id:'R8',on:true,surface:'ai-agent',action:'create_payment',cond:'flag',val:'new_payee',dec:'hold',role:'CFO',desc:'Any payment to a new payee needs CFO approval on a separate device.'},
+  {id:'R9',on:true,surface:'ai-agent',action:'create_payment',cond:'gt',val:'10000',dec:'hold',role:'Controller',desc:'Payments over $10,000 need Controller approval.'},
+  {id:'R10',on:true,surface:'ai-agent',action:'export_customers',cond:'gt',val:'500',dec:'hold',role:'Data Protection Officer',desc:'Exports of more than 500 customer records need DPO approval.'},
+  {id:'R11',on:true,surface:'ai-agent',action:'send_email',cond:'flag',val:'external',dec:'hold',role:'Team Lead',desc:'Email to a recipient outside the client list needs a team lead.'},
+  {id:'R12',on:true,surface:'*',action:'read_*',cond:'always',val:'',dec:'allow',role:'',desc:'Reads are allowed and logged.'}
+];
+
+const SCENARIOS={
+  ot:[
+    {surface:'ot-remote',actor:'oem-remote · VSAT · MV Sample Trader',action:'read_telemetry',target:'ME-1 cylinder temps',amount:null,flag:''},
+    {surface:'ot-remote',actor:'oem-remote · VSAT · MV Sample Trader',action:'set_setpoint',target:'ME-1 governor · rpm',amount:82,flag:''},
+    {surface:'ot-remote',actor:'oem-remote · VSAT · MV Sample Trader',action:'ballast_pump',target:'BP-2 · start',amount:null,flag:''},
+    {surface:'ot-remote',actor:'oem-remote · VSAT · MV Sample Trader',action:'disable_alarm',target:'Bilge high level · ER',amount:null,flag:''},
+    {surface:'ot-remote',actor:'oem-remote · VSAT · MV Sample Trader',action:'firmware_upload',target:'Propulsion controller PLC',amount:null,flag:''},
+    {surface:'ot-remote',actor:'oem-remote · VSAT · MV Sample Trader',action:'fuel_valve',target:'FO changeover · HFO→MGO',amount:null,flag:''}
+  ],
+  ai:[
+    {surface:'ai-agent',actor:'agent:finance-ops · MCP',action:'read_records',target:'AP invoices · Q3',amount:null,flag:''},
+    {surface:'ai-agent',actor:'agent:finance-ops · MCP',action:'create_payment',target:'Vendor 0412 (on file)',amount:4200,flag:''},
+    {surface:'ai-agent',actor:'agent:finance-ops · MCP',action:'create_payment',target:'Payee "Northgate Supply LLC"',amount:48500,flag:'new_payee'},
+    {surface:'ai-agent',actor:'agent:it-helpdesk · SDK',action:'update_iam_policy',target:'Grant role Admin to svc-sync',amount:null,flag:''},
+    {surface:'ai-agent',actor:'agent:crm-sync · Zapier',action:'export_customers',target:'All accounts · CSV',amount:12000,flag:''},
+    {surface:'ai-agent',actor:'agent:support · Copilot',action:'send_email',target:'Renewal reminder · existing client',amount:null,flag:''},
+    {surface:'ai-agent',actor:'agent:support · Copilot',action:'send_email',target:'Contract PDF · unknown domain',amount:null,flag:'external'}
+  ]
+};
+const APPROVERS={'Chief Engineer':'C/E on watch','Chief Officer':'C/O on watch','CFO':'CFO','Controller':'Controller','Data Protection Officer':'DPO','Team Lead':'Team lead'};
+
+/* ---------- state ---------- */
+let rules, queue, requests, holds, ledger, counts, ruleSeq, reqSeq, holdTimers;
+function init(){
+  rules=DEFAULT_RULES.map(r=>({...r})); queue=[]; requests=[]; holds=[]; ledger=[];
+  counts={allow:0,hold:0,deny:0,approved:0,rejected:0,covered:0,total:0}; ruleSeq=13; reqSeq=1;
+  if(holdTimers) holdTimers.forEach(clearTimeout); holdTimers=[];
+  $('vstate').textContent='not yet verified'; $('vstate').className='state';
+  renderAll();
+}
+
+/* ---------- crypto ---------- */
+function canon(o){ // canonical JSON with sorted keys
+  if(o===null||typeof o!=='object') return JSON.stringify(o);
+  if(Array.isArray(o)) return '['+o.map(canon).join(',')+']';
+  return '{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join(',')+'}';
+}
+async function sha256(s){
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+const GENESIS='0'.repeat(64);
+let sealing=Promise.resolve();
+function seal(body){ // serialize appends so the chain order is exact
+  sealing=sealing.then(async()=>{
+    const prev=ledger.length?ledger[ledger.length-1].hash:GENESIS;
+    const entry={seq:ledger.length+1,ts:new Date().toISOString(),...body,prev};
+    entry.hash=await sha256(canon(entry));
+    ledger.push(entry); renderLedger(); renderReport();
+  });
+  return sealing;
+}
+async function verifyChain(){
+  let prev=GENESIS;
+  for(const e of ledger){
+    const {hash,...rest}=e;
+    if(rest.prev!==prev) return {ok:false,at:e.seq,why:'link to previous entry broken'};
+    const h=await sha256(canon(rest));
+    if(h!==hash) return {ok:false,at:e.seq,why:'contents no longer match the sealed hash'};
+    prev=hash;
+  }
+  return {ok:true};
+}
+
+/* ---------- policy engine (deterministic, no model) ---------- */
+function matchRule(r,q){
+  if(!r.on) return false;
+  if(r.surface!=='*'&&r.surface!==q.surface) return false;
+  if(r.action.endsWith('*')){ if(!q.action.startsWith(r.action.slice(0,-1))) return false; }
+  else if(r.action!==q.action) return false;
+  if(r.cond==='gt') return q.amount!=null&&Number(q.amount)>Number(r.val);
+  if(r.cond==='flag') return q.flag===r.val;
+  return true;
+}
+function decide(q){
+  const r=rules.find(r=>matchRule(r,q));
+  if(r) return {dec:r.dec,rule:r.id,role:r.role,desc:r.desc,covered:true};
+  // default: reads allowed, writes denied (fail closed at the gateway; local control never depends on WARRANT)
+  return READS.has(q.action)
+    ? {dec:'allow',rule:'DEFAULT-READ',role:'',desc:'No rule matched; reads default to allow.',covered:false}
+    : {dec:'deny',rule:'DEFAULT-DENY',role:'',desc:'No rule matched; unlisted writes are refused.',covered:false};
+}
+
+function submit(q){
+  q.id='Q'+String(reqSeq++).padStart(4,'0');
+  const d=decide(q); q.decision=d.dec; q.rule=d.rule; q.desc=d.desc; q.role=d.role;
+  counts.total++; counts[d.dec]++; if(d.covered) counts.covered++;
+  requests.unshift(q);
+  const base={req:q.id,surface:q.surface,actor:q.actor,action:q.action,target:q.target,amount:q.amount,flag:q.flag||null,rule:d.rule};
+  if(d.dec==='hold'){
+    holds.push(q);
+    seal({...base,event:'held',decision:'hold',approver_role:d.role});
+    toast(q.id+' held for '+d.role);
+  } else {
+    seal({...base,event:'decided',decision:d.dec});
+  }
+  renderAll();
+}
+function resolveHold(id,approve){
+  const i=holds.findIndex(h=>h.id===id); if(i<0) return;
+  const q=holds.splice(i,1)[0];
+  const final=approve?'approved':'rejected';
+  q.final=final; if(approve) counts.approved++; else counts.rejected++;
+  seal({req:q.id,surface:q.surface,actor:q.actor,action:q.action,target:q.target,amount:q.amount,flag:q.flag||null,rule:q.rule,
+        event:final,decision:approve?'allow':'deny',approver_role:q.role,approver:APPROVERS[q.role]||q.role,channel:q.surface==='ot-remote'?'local console':'out-of-band push'});
+  toast(q.id+' '+final+' by '+(APPROVERS[q.role]||q.role));
+  renderAll();
+}
+
+/* ---------- scenario runner ---------- */
+function load(name){ queue=SCENARIOS[name].map(x=>({...x})); renderQueue(); step(); }
+function step(){ if(!queue.length){toast('Queue empty. Run a scenario or compose a request.');return} submit(queue.shift()); renderQueue(); }
+function renderQueue(){ $('queue-left').textContent='queue '+queue.length; $('step').disabled=!queue.length; }
+
+/* ---------- rendering ---------- */
+function el(tag,cls,text){const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e}
+function stamp(d){return el('span','stamp '+d,d.toUpperCase())}
+function fmtAmt(q){ if(q.amount==null||q.amount==='') return ''; return q.action==='create_payment'?' · $'+Number(q.amount).toLocaleString():q.action==='export_customers'?' · '+Number(q.amount).toLocaleString()+' rows':' · '+q.amount; }
+
+function renderRequests(){
+  const box=$('requests');
+  if(!requests.length){box.innerHTML='<p class="empty">Run a scenario, or compose a request below. Each request is evaluated against the rules in force and sealed into the ledger.</p>';return}
+  box.replaceChildren(...requests.slice(0,30).map(q=>{
+    const d=el('div','req');
+    d.append(el('div','act',q.action+' → '+q.target+fmtAmt(q)));
+    const st=q.final?stamp(q.final==='approved'?'allow':'deny'):stamp(q.decision);
+    if(q.final) st.title='was HOLD, '+q.final; d.append(st);
+    const m=el('div','meta'); m.append(el('span','chip',q.surface==='ot-remote'?'OT':'AGENT'),document.createTextNode(' '+q.actor+' · '+q.id+(q.final?' · HOLD → '+q.final:''))); d.append(m);
+    d.append(el('div','why',q.rule+': '+q.desc));
+    return d;
+  }));
+}
+function renderHolds(){
+  const box=$('holds');
+  if(!holds.length){box.innerHTML='<p class="empty">Nothing waiting. Held actions appear here for a named approver, the way they\'d reach a phone or the engine control room.</p>';return}
+  box.replaceChildren(...holds.map(q=>{
+    const c=el('div','hold-card');
+    c.append(el('div','act',q.action+' → '+q.target+fmtAmt(q)));
+    c.append(el('div','meta',q.actor+' · '+q.id+' · '+q.rule+': '+q.desc));
+    const row=el('div','row');
+    const a=el('button','btn sm ok','Approve'); a.type='button'; a.onclick=()=>resolveHold(q.id,true);
+    const r=el('button','btn sm danger','Deny'); r.type='button'; r.onclick=()=>resolveHold(q.id,false);
+    row.append(a,r,el('span','who','Approver: '+(APPROVERS[q.role]||q.role)+' · via '+(q.surface==='ot-remote'?'local console':'out-of-band push')));
+    c.append(row); return c;
+  }));
+}
+function ruleText(r){
+  const cond=r.cond==='gt'?' and amount > '+r.val:r.cond==='flag'?' and flag = '+r.val:'';
+  return 'when '+(r.surface==='*'?'any surface':r.surface)+' · '+r.action+cond+' → '+r.dec.toUpperCase()+(r.role?' for '+r.role:'');
+}
+function renderRules(){
+  $('rules').replaceChildren(...rules.map((r,i)=>{
+    const d=el('div','rule'+(r.on?'':' off'));
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=r.on; cb.id='rule-'+r.id; cb.setAttribute('aria-label','Enable '+r.id);
+    cb.onchange=()=>{r.on=cb.checked; renderRules(); renderReport(); toast(r.id+(r.on?' enabled':' disabled')+'. Applies to new requests.')};
+    const t=el('label','txt'); t.htmlFor=cb.id; t.append(el('span',null,r.id+' · '+r.desc)); const c=el('code',null,ruleText(r)); t.append(c);
+    d.append(cb,t,stamp(r.dec)); return d;
+  }));
+}
+function renderLedger(){
+  $('ledger-count').textContent=ledger.length+' entr'+(ledger.length===1?'y':'ies');
+  const box=$('ledger');
+  if(!ledger.length){box.innerHTML='<p class="empty">Sealed entries appear here, newest first. Each one carries the hash of the entry before it.</p>';return}
+  box.replaceChildren(...ledger.slice().reverse().map(e=>{
+    const d=el('div','entry'); d.dataset.seq=e.seq;
+    const l1=el('div','l1'); l1.append(el('span','seq','#'+String(e.seq).padStart(4,'0')),stamp(e.decision),el('span','chip',e.event),el('span','seq',e.ts.slice(11,19)+'Z'));
+    d.append(l1);
+    d.append(el('div','act',e.action+' → '+e.target+(e.approver?' · by '+e.approver:'')));
+    const h=el('div','hash'); h.innerHTML='hash <b></b> · prev <span></span>'; h.querySelector('b').textContent=e.hash.slice(0,16)+'…'; h.querySelector('span').textContent=e.prev.slice(0,16)+'…';
+    d.append(h); return d;
+  }));
+}
+function renderStats(){
+  const cov=counts.total?Math.round(counts.covered/counts.total*100)+'%':'—';
+  $('k-total').textContent=counts.total; $('k-allow').textContent=counts.allow; $('k-hold').textContent=counts.hold; $('k-deny').textContent=counts.deny; $('k-cov').textContent=cov;
+  const s=[[counts.total,'actions'],[counts.hold,'held'],[counts.approved+' / '+counts.rejected,'approved / denied'],[cov,'policy coverage']];
+  $('stats').replaceChildren(...s.map(([v,l])=>{const d=el('div','stat'); d.append(el('b',null,String(v)),el('span',null,l)); return d}));
+}
+function renderReport(){
+  const head=ledger.length?ledger[ledger.length-1].hash:GENESIS;
+  const per={};
+  requests.forEach(q=>{const k=q.actor; per[k]=per[k]||{actions:0,held:0,denied:0}; per[k].actions++; if(q.decision==='hold')per[k].held++; if(q.decision==='deny'||q.final==='rejected')per[k].denied++;});
+  const rep={
+    report:'WARRANT controls evidence (prototype, sample data)',
+    generated:new Date().toISOString(),
+    totals:{actions:counts.total,allowed:counts.allow,held:counts.hold,denied:counts.deny,held_approved:counts.approved,held_denied:counts.rejected,pending:holds.length},
+    policy_coverage:counts.total?+(counts.covered/counts.total).toFixed(3):null,
+    actors:per,
+    rules_in_force:rules.filter(r=>r.on).map(r=>({id:r.id,rule:ruleText(r)})),
+    ledger:{entries:ledger.length,algorithm:'SHA-256 over canonical JSON incl. prev hash',genesis:GENESIS.slice(0,8)+'…',head},
+    note:'Sample prototype. No certification, audit opinion or insurer acceptance is implied.'
+  };
+  $('report').value=JSON.stringify(rep,null,2);
+  renderStats();
+}
+function renderAll(){renderRequests();renderHolds();renderRules();renderLedger();renderReport();renderQueue();}
+
+/* ---------- composer + rule builder ---------- */
+function fillActions(sel,surface,withWildcard){
+  const list=surface==='*'?[...new Set([...ACTIONS['ot-remote'],...ACTIONS['ai-agent']])]:ACTIONS[surface];
+  sel.replaceChildren(...(withWildcard?['read_*',...list]:list).map(a=>{const o=document.createElement('option');o.value=o.textContent=a;return o}));
+}
+$('rq-surface').onchange=e=>{fillActions($('rq-action'),e.target.value,false); $('rq-actor').value=e.target.value==='ot-remote'?'oem-remote · VSAT':'agent:custom · MCP'; $('rq-target').value=e.target.value==='ot-remote'?'ME-1 governor':'Vendor 0412'};
+fillActions($('rq-action'),'ot-remote',false);
+$('req-form').addEventListener('submit',e=>{e.preventDefault();
+  const amt=$('rq-amount').value;
+  submit({surface:$('rq-surface').value,actor:$('rq-actor').value.trim()||'unnamed actor',action:$('rq-action').value,target:$('rq-target').value.trim()||'unspecified',amount:amt===''?null:Number(amt),flag:$('rq-flag').value});
+});
+$('ru-surface').onchange=e=>fillActions($('ru-action'),e.target.value,true);
+fillActions($('ru-action'),'*',true);
+$('rule-form').addEventListener('submit',e=>{e.preventDefault();
+  const err=$('ru-err'); err.hidden=true;
+  const cond=$('ru-cond').value, val=$('ru-val').value.trim(), dec=$('ru-dec').value, role=$('ru-role').value.trim();
+  if(cond==='gt'&&(val===''||isNaN(Number(val)))){err.textContent='Enter a number for "amount greater than".';err.hidden=false;return}
+  if(cond==='flag'&&!['new_payee','external','maint_window'].includes(val)){err.textContent='Flag must be new_payee, external or maint_window.';err.hidden=false;return}
+  if(dec==='hold'&&!role){err.textContent='A HOLD rule needs an approver role.';err.hidden=false;return}
+  const r={id:'R'+(ruleSeq++),on:true,surface:$('ru-surface').value,action:$('ru-action').value,cond,val,dec,role:dec==='hold'?role:'',desc:$('ru-desc').value.trim()||'Custom rule.'};
+  rules.unshift(r); if(role&&!APPROVERS[role]) APPROVERS[role]=role;
+  renderRules(); renderReport(); toast(r.id+' added at the top. It applies to new requests.');
+  e.target.reset(); fillActions($('ru-action'),'*',true);
+});
+
+/* ---------- controls ---------- */
+$('run-ot').onclick=()=>load('ot');
+$('run-ai').onclick=()=>load('ai');
+$('step').onclick=step;
+$('reset').onclick=()=>{init();toast('Console reset. Ledger cleared.')};
+$('verify').onclick=async()=>{
+  await sealing;
+  document.querySelectorAll('.entry.broken').forEach(x=>x.classList.remove('broken'));
+  if(!ledger.length){$('vstate').textContent='nothing to verify yet';$('vstate').className='state';return}
+  const r=await verifyChain(), s=$('vstate');
+  if(r.ok){s.textContent='✓ '+ledger.length+' entries recomputed · chain intact · head '+ledger[ledger.length-1].hash.slice(0,12)+'…';s.className='state good'}
+  else{s.textContent='✗ break at #'+String(r.at).padStart(4,'0')+': '+r.why;s.className='state bad';
+    const n=document.querySelector('.entry[data-seq="'+r.at+'"]'); if(n){n.classList.add('broken');n.scrollIntoView({block:'nearest'})}}
+};
+$('tamper').onclick=async()=>{
+  await sealing;
+  const cands=ledger.filter(e=>e.decision==='deny'||e.event==='held');
+  const t=cands[0]||ledger[0];
+  if(!t){toast('Run a scenario first so there is something to tamper with.');return}
+  t.decision='allow'; if(t.event==='held') t.event='decided';
+  renderLedger(); $('vstate').textContent='entry #'+String(t.seq).padStart(4,'0')+' quietly rewritten to ALLOW. Verify the chain.'; $('vstate').className='state bad';
+  toast('Entry #'+t.seq+' edited in place, the way an insider would. Now press Verify chain.');
+};
+$('copy').onclick=()=>{
+  const ta=$('report');
+  navigator.clipboard.writeText(ta.value).then(()=>toast('Report copied.'),()=>{ta.focus();ta.select();toast('Copy blocked here. The report is selected, so press Ctrl+C.')});
+};
+let tt; function toast(m){const t=$('toast'); t.textContent=m; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,2600)}
+
+/* ---------- open in a working state ---------- */
+init();
+(async()=>{ for(const q of SCENARIOS.ai.slice(0,4)){ submit({...q}); } await sealing; renderAll(); })();
+})();
+</script>
+</body>
+</html>

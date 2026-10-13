@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Nico Hasty",
+    "firm": "Crossmark Global Investments",
+    "title_verbatim": "Equity Trader",
+    "title_source_url": "https://www.crossmarkglobal.com/about/",
+    "third_party_title_mismatch": "none checked (no third-party lookup made)",
+    "seat": "Equity Trader on the trading desk of a Houston-based faith-based/values-aligned asset manager (Head Trader Scott Mui and Senior Trader Gina M. Garcia also listed)",
+    "tier": "analyst",
+    "location": "Houston, TX (713 phone; bio says 'Originally from Houston'; firm HQ Houston)",
+    "email": "nhasty@crossmarkglobal.com",
+    "email_source_url": "https://www.crossmarkglobal.com/about/",
+    "email_obfuscated": false,
+    "hook_quote": "Nico Hasty joined Crossmark in May 2025 as an Equity Trader. Before joining Crossmark, Nico worked at Citibank in New York City, serving as an E2C (Execution to Custody) Product Analyst and most recently as a Securities Lending Trader.",
+    "education": "Bachelor of Arts in Economics, Emory University",
+    "seton_hall_tie": "none found",
+    "nj_tie": "none found (worked at Citibank in New York City before Crossmark)",
+    "retrieved": "2026-10-13",
+    "notes": "Best junior fit of the run: ~1.5 years in seat, sell-side-to-buy-side move (Citi securities lending trader to buy-side equity trader). Question angle: what changed moving from sec-lending at Citi to execution at a buy-side shop. Phone 713.243.6721 printed on the same card. Hobbies on page not recorded."
+  },
+  {
+    "name": "Pete Koelewyn",
+    "firm": "Navellier & Associates, Inc.",
+    "title_verbatim": "Trading Supervisor",
+    "title_source_url": "https://navellier.com/meet-the-team/",
+    "third_party_title_mismatch": "none checked (no third-party lookup made)",
+    "seat": "Trading supervisor at a quantitative growth-equity manager; executes all trades for the Large Cap Growth strategy",
+    "tier": "director",
+    "location": "Reno, NV (firm 'located in Reno, Nevada' per the same page)",
+    "email": "petek@navellier.com",
+    "email_source_url": "https://navellier.com/meet-the-team/",
+    "email_obfuscated": false,
+    "hook_quote": "Pete Koelewyn joined Navellier in 1996 and has over 20 years of experience in the securities industry. Mr. Koelewyn is Navellier's trading supervisor. He is also responsible for executing all trades for the Large Cap Growth strategy.",
+    "education": "B.S. in finance, University of Nevada, Reno",
+    "seton_hall_tie": "none found",
+    "nj_tie": "none found",
+    "retrieved": "2026-10-13",
+    "notes": "Email is the mailto behind the 'Email Mr. Koelewyn' link on his card. Senior, long-tenured seat; hook is thin (tenure only). Question angle: how execution for a quant-ranked growth book differs from discretionary. Alternate at same firm: none with trader title."
+  }
+]

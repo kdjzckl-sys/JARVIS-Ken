@@ -1,0 +1,12 @@
+<script>
+        strd = '/policies/default';
+        if (strd != '') {
+        var patt1=new RegExp(".htm");
+        if (!patt1.test(strd)) {
+        strd = strd + '.aspx';
+        }
+        strd = strd.replace('/royce_web/','/');
+        //alert('http://' + window.location.host  + strd);
+        window.location = 'http://' + window.location.host  + strd;
+        }
+      </script>

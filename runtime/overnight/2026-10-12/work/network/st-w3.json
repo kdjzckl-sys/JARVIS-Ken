@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Keener Billups",
+    "firm": "Wiley Bros.-Aintree Capital (a division of &Partners, LLC), Nashville, TN",
+    "title_verbatim": "Managing Director, Municipal Bond Department",
+    "title_source_url": "https://www.wileybros.com/municipal-bonds/contact-municipal-bond-team/",
+    "third_party_title_mismatch": "none checked; employer page only",
+    "seat": "Municipal bond trading and underwriting (employer page: 'Areas of Practice: Municipal Bond Trading, Municipal Bond Underwriting')",
+    "tier": "md",
+    "location": "Nashville, TN (40 Burton Hills Blvd, Ste 350)",
+    "email": "kbillups@wileybros.com",
+    "email_source_url": "https://www.wileybros.com/municipal-bonds/contact-municipal-bond-team/",
+    "email_obfuscated": false,
+    "hook_quote": "Wiley Bros.-Aintree Capital is well known for its municipal underwriting as well as it's secondary market trading. ... Our Firm is among only a handful of Tennessee-based underwriting firms still in existence.",
+    "education": "not printed",
+    "seton_hall_tie": "none found",
+    "nj_tie": "none found",
+    "retrieved": "2026-10-13",
+    "notes": "Hook is DESK-level (https://www.wileybros.com/municipal-bonds/municipal-bond-trading/), not a personal bio; no personal bio page exists. Question angle: how a small family-owned Tennessee underwriter competes for secondary flow vs national dealers. Firm not in CRM. Plain mailto on page."
+  }
+]

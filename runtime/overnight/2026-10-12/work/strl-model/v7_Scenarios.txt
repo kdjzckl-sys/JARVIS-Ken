@@ -1,0 +1,189 @@
+===== Scenarios B2:K42
+B2	'Scenarios: Probability-Weighted 12-Month Return (Slide 12)'
+B3	'$ per share  |  Each scenario price comes from a named model method and cell; the probabilities are a TEAM ASSUMPTION (editable inputs, col G)'
+B5	'Scenario'
+C5	'Method (Model Cells)'
+D5	'Value Today ($)'
+E5	'12-Month Roll (x)'
+F5	'12-Month Price ($)'
+G5	'Probability (%)'
+H5	'Return vs. Current (%)'
+I5	'Weighted ($)'
+K5	'Notes / Source'
+B6	'Bear'
+C6	'DCF, perpetuity growth (DCF D76)'
+D6	=DCF!D76	=> 358.7281762219289
+E6	=(1+$D$15)^$D$16	=> 1.1085953116038396
+F6	=ROUND(D6*E6/Summary!$D$40,0)*Summary!$D$40	=> 400
+G6	0.25
+H6	=F6/$D$14-1	=> -0.2511186415292157
+I6	=F6*G6	=> 100
+K6	"Bear = intrinsic value on the perpetuity method (WACC 10.8%, g 3.0%; 73% terminal). Rolled 12 months at Ke when D16 = 1, the same convention as the target; D16 = 0 uses today's value (row 25 shows that case). Rounded to Summary D40."
+B7	'Base'
+C7	'P/E 2027E at the peer mean x our 2027E adj. EPS = the target (Summary D18)'
+D7	=Comps!H61	=> 582.2050635703604
+E7	=1+$D$15	=> 1.1085953116038396
+F7	=Summary!D18	=> 645
+G7	0.5
+H7	=F7/$D$14-1	=> 0.20757119053413975
+I7	=F7*G7	=> 322.5
+K7	'Base = the 12-month target (Summary D18): our 2027E adj. EPS (Comps C61) x peer-mean P/E 2027E (Comps P18, Bloomberg BEst 10/7/26) x (1 + Ke).'
+B8	'Bull'
+C8	'Street-high 2027E adj. EPS (D17) x peer-mean P/E 2027E (Comps P18)'
+D8	=D17*Comps!P18	=> 632.64298
+E8	=1+$D$15	=> 1.1085953116038396
+F8	=ROUND(D8*E8/Summary!$D$40,0)*Summary!$D$40	=> 700
+G8	0.25
+H8	=F8/$D$14-1	=> 0.31054237732387246
+I8	=F8*G8	=> 175
+K8	"Bull = the Street's highest 2027E EPS at the same peer-mean multiple and roll. D17 is Yahoo 10/9 (n=8): the Bloomberg export has no high estimate. VERIFY: replace with the Bloomberg EEO high before the pitch."
+B9	'Probability-Weighted (Expected) 12-Month Price'
+F9	=SUMPRODUCT(F6:F8,G6:G8)	=> 597.5
+H9	=F9/$D$14-1	=> 0.1186415292157339
+K9	'Probabilities G6:G8 are a TEAM ASSUMPTION, proposed 25 / 50 / 25 (symmetric around the base). No source; the team sets them. Never solve them backwards from a target return.'
+B10	'Check: Probabilities Sum to 100%'
+D10	=SUM(G6:G8)-1	=> 0
+B11	'Check: Expected Price = Sum of Weighted Prices'
+D11	=F9-SUM(I6:I8)	=> 0
+B13	'Inputs'
+B14	'Current Share Price ($)'
+D14	='Market Data'!C6	=> 534.13
+K14	'Market Data C6: Bloomberg 10/7/26 close.'
+B15	'Cost of Equity, Ke (%)'
+D15	=WACC!D28	=> 0.10859531160383953
+K15	'WACC D28 (CAPM; rf 5.28% at 10/7/26). The roll-forward convention of the target (Summary D18).'
+B16	'Roll the DCF Bear Forward 12 Months (1 = Yes, 0 = Today)'
+D16	1
+K16	"ESTIMATE (convention): 1 puts all three prices on the same 12-month basis. 0 is the harsher bear (today's DCF value as a 12-month price)."
+B17	'Street-High 2027E Adj. EPS ($)'
+D17	28.09
+K17	'Yahoo · earningsTrend +1y · 10/9/26: high $28.09 (8 analysts; low $22.77; mean $25.62 = BEst mean). Not in the Bloomberg export. VERIFY at the terminal (EEO).'
+B18	'Our 2027E Adj. EPS ($, Memo)'
+D18	=Comps!C61	=> 25.85050455422966
+B20	'Expected Return under Alternative Probability Sets'
+B21	'Probability Set'
+C21	'Bear (%)'
+D21	'Base (%)'
+E21	'Bull (%)'
+F21	'Expected Price ($)'
+G21	'Expected Return (%)'
+H21	"Exp. Return, Bear at Today's Value (%)"
+K21	'Notes / Source'
+B22	'Proposed (team assumption, rows 6-8)'
+C22	=G6	=> 0.25
+D22	=G7	=> 0.5
+E22	=G8	=> 0.25
+F22	=C22*$F$6+D22*$F$7+E22*$F$8	=> 597.5
+G22	=F22/$D$14-1	=> 0.1186415292157339
+H22	=(C22*ROUND($D$6/Summary!$D$40,0)*Summary!$D$40+D22*$F$7+E22*$F$8)/$D$14-1	=> 0.09991949525396437
+K22	'Links to the inputs in G6:G8.'
+B23	'Equal weight'
+C23	0.33
+D23	0.34
+E23	0.33
+F23	=C23*$F$6+D23*$F$7+E23*$F$8	=> 582.3
+G23	=F23/$D$14-1	=> 0.09018403759384408
+H23	=(C23*ROUND($D$6/Summary!$D$40,0)*Summary!$D$40+D23*$F$7+E23*$F$8)/$D$14-1	=> 0.06547095276430848
+K23	'Illustrative alternative weights for the team discussion; not a forecast.'
+B24	'Base-heavy'
+C24	0.2
+D24	0.6
+E24	0.2
+F24	=C24*$F$6+D24*$F$7+E24*$F$8	=> 607
+G24	=F24/$D$14-1	=> 0.1364274614794152
+H24	=(C24*ROUND($D$6/Summary!$D$40,0)*Summary!$D$40+D24*$F$7+E24*$F$8)/$D$14-1	=> 0.12144983430999945
+K24	'Illustrative alternative weights for the team discussion; not a forecast.'
+B25	'Bear-heavy'
+C25	0.4
+D25	0.45
+E25	0.15
+F25	=C25*$F$6+D25*$F$7+E25*$F$8	=> 555.25
+G25	=F25/$D$14-1	=> 0.039540935727257365
+H25	=(C25*ROUND($D$6/Summary!$D$40,0)*Summary!$D$40+D25*$F$7+E25*$F$8)/$D$14-1	=> 0.009585681388426082
+K25	'Illustrative alternative weights for the team discussion; not a forecast.'
+B26	'Bull-heavy'
+C26	0.15
+D26	0.45
+E26	0.4
+F26	=C26*$F$6+D26*$F$7+E26*$F$8	=> 630.25
+G26	=F26/$D$14-1	=> 0.17995619044052957
+H26	=(C26*ROUND($D$6/Summary!$D$40,0)*Summary!$D$40+D26*$F$7+E26*$F$8)/$D$14-1	=> 0.16872297006346781
+K26	'Illustrative alternative weights for the team discussion; not a forecast.'
+B27	'No bull'
+C27	0.5
+D27	0.5
+E27	0
+F27	=C27*$F$6+D27*$F$7+E27*$F$8	=> 522.5
+G27	=F27/$D$14-1	=> -0.021773725497538088
+H27	=(C27*ROUND($D$6/Summary!$D$40,0)*Summary!$D$40+D27*$F$7+E27*$F$8)/$D$14-1	=> -0.05921779342107725
+K27	'Illustrative alternative weights for the team discussion; not a forecast.'
+B28	'Check: Every Probability Set Sums to 100%'
+D28	=SUMPRODUCT(ABS(C22:C27+D22:D27+E22:E27-1))	=> 0
+B29	'Bear Probability for a 0% Expected Return (Bull Held at G8)'
+D29	=((1-G8)*F7+G8*F8-D14)/(F7-F6)	=> 0.5086530612244898
+K29	'Solves p x Bear + (1 - p - G8) x Base + G8 x Bull = current price. Above this bear weight the probability-weighted return turns negative.'
+B31	'P/E Target Sensitivity: Our 2027E Adj. EPS x P/E 2027E, Rolled 12 Months (Same Formula as Summary D18, $5 Rounding)'
+B32	'EPS vs. Ours (%)'
+C32	'Our 2027E Adj. EPS ($)'
+D32	=$D$41	=> 20
+E32	=Comps!P20	=> 21.06
+F32	=Comps!P19	=> 21.94
+G32	=Comps!P18	=> 22.522
+H32	=Comps!P17	=> 22.86
+I32	=$D$42	=> 24
+K32	'Columns: fixed 20.0x (D41), peer 25th pct, median, mean (= the target), 75th pct (Comps P20 / P19 / P18 / P17, Bloomberg BEst 10/7/26), fixed 24.0x (D42).'
+B33	-0.1
+C33	=Comps!$C$61*(1+B33)	=> 23.265454098806693
+D33	=ROUND($C33*D$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 515
+E33	=ROUND($C33*E$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 545
+F33	=ROUND($C33*F$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 565
+G33	=ROUND($C33*G$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 580
+H33	=ROUND($C33*H$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 590
+I33	=ROUND($C33*I$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 620
+K33	'Row inputs: EPS shocks around our 2027E adj. EPS (ESTIMATE ranges for the grid, not forecasts).'
+B34	-0.05
+C34	=Comps!$C$61*(1+B34)	=> 24.557979326518176
+D34	=ROUND($C34*D$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 545
+E34	=ROUND($C34*E$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 575
+F34	=ROUND($C34*F$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 595
+G34	=ROUND($C34*G$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 615
+H34	=ROUND($C34*H$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 620
+I34	=ROUND($C34*I$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 655
+K34	'EPS shock input, as row 33 (ESTIMATE grid step).'
+B35	0
+C35	=Comps!$C$61*(1+B35)	=> 25.85050455422966
+D35	=ROUND($C35*D$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 575
+E35	=ROUND($C35*E$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 605
+F35	=ROUND($C35*F$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 630
+G35	=ROUND($C35*G$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 645
+H35	=ROUND($C35*H$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 655
+I35	=ROUND($C35*I$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 690
+K35	'EPS shock input, as row 33 (ESTIMATE grid step).'
+B36	0.05
+C36	=Comps!$C$61*(1+B36)	=> 27.14302978194114
+D36	=ROUND($C36*D$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 600
+E36	=ROUND($C36*E$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 635
+F36	=ROUND($C36*F$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 660
+G36	=ROUND($C36*G$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 680
+H36	=ROUND($C36*H$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 690
+I36	=ROUND($C36*I$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 720
+K36	'EPS shock input, as row 33 (ESTIMATE grid step).'
+B37	0.1
+C37	=Comps!$C$61*(1+B37)	=> 28.435555009652628
+D37	=ROUND($C37*D$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 630
+E37	=ROUND($C37*E$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 665
+F37	=ROUND($C37*F$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 690
+G37	=ROUND($C37*G$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 710
+H37	=ROUND($C37*H$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 720
+I37	=ROUND($C37*I$32*(1+WACC!$D$28)/Summary!$D$40,0)*Summary!$D$40	=> 755
+K37	'EPS shock input, as row 33 (ESTIMATE grid step).'
+B38	'Check: Grid Centre (Base EPS, Peer Mean) = Summary Target'
+D38	=G35-Summary!D18	=> 0
+B39	'Cells at or Above the Current Price (of 30)'
+D39	=COUNTIF(D33:I37,">="&D14)	=> 29
+B41	'Fixed Low Multiple (x)'
+D41	20
+K41	"ESTIMATE: round number near STRL's own 2027E P/E on BEst EPS (20.85x at $534.13, Comps P23)."
+B42	'Fixed High Multiple (x)'
+D42	24
+K42	"ESTIMATE: round number near EMCOR's FY1 P/E (23.8x, Bloomberg BI Peers 10/7/26)."

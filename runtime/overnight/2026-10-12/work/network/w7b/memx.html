@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <script src="https://cdn.userway.org/widget.js" defer async data-account="qbScmEdodD"></script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+    <meta name="referrer" content="origin-when-cross-origin" />
+
+    <link rel="apple-touch-icon" sizes="180x180" href="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/builds/a2e9a970-573b-4eb9-891a-9de69c8db8c3/artifacts/avicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/builds/a2e9a970-573b-4eb9-891a-9de69c8db8c3/artifacts/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/builds/a2e9a970-573b-4eb9-891a-9de69c8db8c3/artifacts/favicon/favicon-16x16.png">
+    <link rel="manifest" href="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/builds/a2e9a970-573b-4eb9-891a-9de69c8db8c3/artifacts/favicon/site.webmanifest">
+    <script type="module">!function(){const e=document.createElement("link").relList;if(!(e&&e.supports&&e.supports("modulepreload"))){for(const e of document.querySelectorAll('link[rel="modulepreload"]'))r(e);new MutationObserver((e=>{for(const o of e)if("childList"===o.type)for(const e of o.addedNodes)if("LINK"===e.tagName&&"modulepreload"===e.rel)r(e);else if(e.querySelectorAll)for(const o of e.querySelectorAll("link[rel=modulepreload]"))r(o)})).observe(document,{childList:!0,subtree:!0})}function r(e){if(e.ep)return;e.ep=!0;const r=function(e){const r={};return e.integrity&&(r.integrity=e.integrity),e.referrerpolicy&&(r.referrerPolicy=e.referrerpolicy),"use-credentials"===e.crossorigin?r.credentials="include":"anonymous"===e.crossorigin?r.credentials="omit":r.credentials="same-origin",r}(e);fetch(e.href,r)}}();</script>
+<script>!function(){var e=document.createElement("script");if(!("noModule"in e)&&"onbeforeload"in e){var t=!1;document.addEventListener("beforeload",(function(n){if(n.target===e)t=!0;else if(!n.target.hasAttribute("nomodule")||!t)return;n.preventDefault()}),!0),e.type="module",e.src=".",document.head.appendChild(e),e.remove()}}();</script>
+<script src="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/builds/a2e9a970-573b-4eb9-891a-9de69c8db8c3/artifacts/dist/assets/polyfills-legacy-_3PPr7Fl.js" nomodule onload="e=new CustomEvent(&#039;vite-script-loaded&#039;, {detail:{path: &#039;vite/legacy-polyfills-legacy&#039;}});document.dispatchEvent(e);" integrity="sha384-sd9fM5xGG54G/Huh/zRNcOKz4Oh3gB9LrPT8o88P21G9/pSf8szRpNSxi+Ti0cVh"></script>
+<script type="module" src="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/builds/a2e9a970-573b-4eb9-891a-9de69c8db8c3/artifacts/dist/assets/main-CQ_X7uFL.js" crossorigin onload="e=new CustomEvent(&#039;vite-script-loaded&#039;, {detail:{path: &#039;src/main.js&#039;}});document.dispatchEvent(e);" integrity="sha384-zSFwlXzeKvuasCqSd0hAQF28zZ8Flh/Ibfq6mzdaGjODThrHcdh2qpUkhSiLLRnd"></script>
+<link href="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/builds/a2e9a970-573b-4eb9-891a-9de69c8db8c3/artifacts/dist/assets/main-B4IZcz5Y.css" rel="stylesheet">
+<link href="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/builds/a2e9a970-573b-4eb9-891a-9de69c8db8c3/artifacts/dist/assets/css-Db19gpWJ.css" rel="stylesheet">
+<script src="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/builds/a2e9a970-573b-4eb9-891a-9de69c8db8c3/artifacts/dist/assets/main-legacy-D4wPHnmI.js" nomodule onload="e=new CustomEvent(&#039;vite-script-loaded&#039;, {detail:{path: &#039;src/main-legacy.js&#039;}});document.dispatchEvent(e);" integrity="sha384-As0AyAsxLLLFUi1fuR863unhf0LXKC6YKE8Yodb7ZNz/CJiUMQTFFLWLGOYk8U9H"></script>
+    <style>
+        #loading-screen {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-color: #0A2A4B;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .spinner {
+            border: 16px solid #E7E51D;
+            border-top: 16px solid #000625;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+<title>MEMX | Contact MEMX</title>
+<script>dataLayer = [];
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NCPDWVZS');
+</script><meta name="generator" content="SEOmatic">
+<meta name="description" content="MEMX LLC382 NC 191st St PMB 92178Miami, Flordia 33179-3899US">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<meta name="robots" content="all">
+<meta content="en_US" property="og:locale">
+<meta content="MEMX" property="og:site_name">
+<meta content="website" property="og:type">
+<meta content="https://memx.com/contact" property="og:url">
+<meta content="Contact MEMX" property="og:title">
+<meta content="MEMX LLC382 NC 191st St PMB 92178Miami, Flordia 33179-3899US" property="og:description">
+<meta content="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/assets/images/MEMX-Logo.png?fit=cover&amp;height=630&amp;width=1200&amp;s=_KLNGXoBw-wQhJJ6uz_Y8LnS6B3cITDZySNHmYto5Is" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="Memx" property="og:image:alt">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@">
+<meta name="twitter:title" content="Contact MEMX">
+<meta name="twitter:description" content="MEMX LLC382 NC 191st St PMB 92178Miami, Flordia 33179-3899US">
+<meta name="twitter:image" content="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/assets/images/MEMX-Logo.png?fit=cover&amp;height=630&amp;width=1200&amp;s=_KLNGXoBw-wQhJJ6uz_Y8LnS6B3cITDZySNHmYto5Is">
+<meta name="twitter:image:width" content="1200">
+<meta name="twitter:image:height" content="630">
+<meta name="twitter:image:alt" content="Memx">
+<link href="https://memx.com/contact" rel="canonical">
+<link href="https://memx.com/" rel="home">
+<link type="text/plain" href="https://memx.com/humans.txt" rel="author">
+<link href="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/builds/a2e9a970-573b-4eb9-891a-9de69c8db8c3/cpresources/vendor-solspace-craft-freeform-packages-plugin-src-Resources/css/front-end/plugin/freeform.css?v=1790260004" rel="stylesheet">
+<link href="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/builds/a2e9a970-573b-4eb9-891a-9de69c8db8c3/cpresources/vendor-solspace-craft-freeform-packages-plugin-src-templates-_templates-formatting-tailwind-3/_main.css?v=1790260004" rel="stylesheet"></head>
+<body class="ltr"><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NCPDWVZS"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    
+    
+
+    <div id="memxMain" class="gradiant-bg relative">
+       <main class="relative w-full contact">
+           
+
+                                                                                                                                                                                                                                                                                        
+    
+            
+                                                                                                                                                                                                                                                                                                                            
+    
+                                                                                                                                                                                                    
+    
+                                                                                                                                                                                                    
+    
+
+
+<nav class="js-scroll-to relative z-20 text-white">
+    <div class="main-nav">
+        <div class="w-24 lg:w-[190px]">
+            <a href="/" title="Memx Homepage">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 104.2">
+  <defs>
+    <style>.cls-1{fill:#e6e41c;}.cls-2{fill:#fff;}</style>
+  </defs>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="Layer_1-2" data-name="Layer 1">
+      <path class="cls-1" d="M295.7,0,247.8,51.4l47.8,52.8H306L258.3,51.4,306,0Zm-39,0L233.8,24.8,211.4,0H201.2l32.6,36.2L267,0ZM199.1,104.2h10.5l23.6-25.7,23,25.7h10.3L233.3,67.1Z"/>
+      <polygon class="cls-2" points="186.2 14.7 165.7 40.3 145.2 14.7 132.2 14.7 132.2 65 144.2 65 144.2 32 164.9 57.2 166 57.2 186.6 32 186.6 65 199.1 65 199.1 14.7 186.2 14.7"/>
+      <polygon class="cls-2" points="73.6 14.6 73.6 65 125.5 65 125.5 54.4 86 54.4 86 44.8 118.4 44.8 118.4 34.2 86 34.2 86 25.3 125.5 25.3 125.5 14.6 73.6 14.6"/>
+      <polygon class="cls-2" points="54 14.7 33.6 40.3 13.1 14.7 0 14.7 0 65 12.1 65 12.1 32 32.7 57.2 33.8 57.2 54.5 32 54.5 65 66.9 65 66.9 14.7 54 14.7"/>
+    </g>
+  </g>
+</svg>
+            </a>
+        </div>
+
+                <div class="vue-mega-menu" data-menu-data="[{&quot;type&quot;:&quot;StandardMegaMenu&quot;,&quot;title&quot;:&quot;Company&quot;,&quot;items&quot;:[{&quot;entryLink&quot;:&quot;https:\/\/memx.com\/overview&quot;,&quot;title&quot;:&quot;About&quot;,&quot;description&quot;:&quot;Learn about MEMX, an exchange operator created to help a broad range of market participants meet their evolving needs.&quot;,&quot;image&quot;:{&quot;url&quot;:&quot;https:\/\/cdn.craft.cloud\/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0\/assets\/images\/menu-about-smiling-man.jpg&quot;,&quot;alt&quot;:&quot;Overview mega menu&quot;}},{&quot;entryLink&quot;:&quot;https:\/\/memx.com\/leadership&quot;,&quot;title&quot;:&quot;Leadership&quot;,&quot;description&quot;:&quot;Meet our mix of veteran exchange experts and next-generation technology leaders.&quot;,&quot;image&quot;:{&quot;url&quot;:&quot;https:\/\/cdn.craft.cloud\/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0\/assets\/images\/leadership-mega-menu-image_2024-11-21-021416_ctms.jpeg&quot;,&quot;alt&quot;:&quot;Leadership mega menu image&quot;}},{&quot;entryLink&quot;:&quot;https:\/\/memx.com\/careers&quot;,&quot;title&quot;:&quot;Careers&quot;,&quot;description&quot;:&quot;Discover opportunities to help build the exchange technology of the future, today.&quot;,&quot;image&quot;:{&quot;url&quot;:&quot;https:\/\/cdn.craft.cloud\/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0\/assets\/images\/careers-mega-menu-image_2024-11-21-021431_javc.jpeg&quot;,&quot;alt&quot;:&quot;Careers mega menu image&quot;}}]},{&quot;type&quot;:&quot;ExchangeMegaMenu&quot;,&quot;title&quot;:&quot;Exchanges&quot;,&quot;items&quot;:[{&quot;title&quot;:&quot;MEMX Equities&quot;,&quot;subtitle&quot;:&quot;MEMX Equities is a U.S. equities exchange with more than 65 members that trades over 7,500 symbols each day with broad retail participation across Tape A, B and C.&quot;,&quot;links&quot;:[{&quot;href&quot;:&quot;https:\/\/info.memxtrading.com\/equities-trading-resources\/&quot;,&quot;newTab&quot;:true,&quot;title&quot;:&quot;Trading Resources&quot;},{&quot;href&quot;:&quot;https:\/\/www.memxtrading.com\/onboarding&quot;,&quot;newTab&quot;:true,&quot;title&quot;:&quot;Become a Member&quot;}]},{&quot;title&quot;:&quot;MEMX Options&quot;,&quot;subtitle&quot;:&quot;MEMX Options is a U.S. options exchange with more than 33 members and consistently ranks among the top options exchanges for quoting and trading.&quot;,&quot;links&quot;:[{&quot;href&quot;:&quot;https:\/\/info.memxtrading.com\/us-options-trading-resources\/&quot;,&quot;newTab&quot;:true,&quot;title&quot;:&quot;Trading Resources&quot;},{&quot;href&quot;:&quot;https:\/\/www.memxtrading.com\/onboarding&quot;,&quot;newTab&quot;:true,&quot;title&quot;:&quot;Become a Member&quot;}]},{&quot;title&quot;:&quot;MX2 Options&quot;,&quot;subtitle&quot;:&quot;MX2 Options is a U.S. options customer priority, pro-rata allocation model exchange built on the same high-performance infrastructure that powers MEMX Options.&quot;,&quot;links&quot;:[{&quot;href&quot;:&quot;https:\/\/info.memxtrading.com\/us-options-trading-resources\/&quot;,&quot;newTab&quot;:true,&quot;title&quot;:&quot;Trading Resources&quot;},{&quot;href&quot;:&quot;https:\/\/www.memxtrading.com\/onboarding&quot;,&quot;newTab&quot;:false,&quot;title&quot;:&quot;Become a Member&quot;}]}]},{&quot;type&quot;:&quot;TwoColumnMegaMenu&quot;,&quot;title&quot;:&quot;Solutions&quot;,&quot;items&quot;:[{&quot;entryLink&quot;:&quot;https:\/\/memx.com\/market-technology&quot;,&quot;title&quot;:&quot;MEMX Market Technology&quot;,&quot;description&quot;:&quot;Build your exchange or ATS faster and at lower cost with today\u2019s most advanced multi-asset market technology platform.&quot;,&quot;links&quot;:[]},{&quot;entryLink&quot;:null,&quot;title&quot;:&quot;Case Studies&quot;,&quot;description&quot;:&quot;See how MEMX is powering some of today\u2019s leading alternative markets and exchanges.&quot;,&quot;links&quot;:[{&quot;href&quot;:&quot;https:\/\/memx.com\/case-studies\/long-term-stock-exchange&quot;,&quot;newTab&quot;:false,&quot;title&quot;:&quot;Long-Term Stock Exchange&quot;},{&quot;href&quot;:&quot;https:\/\/memx.com\/case-studies\/blue-ocean-technologies&quot;,&quot;newTab&quot;:false,&quot;title&quot;:&quot;Blue Ocean Technologies&quot;}]}]},{&quot;type&quot;:&quot;TwoColumnMegaMenu&quot;,&quot;title&quot;:&quot;News&quot;,&quot;items&quot;:[{&quot;entryLink&quot;:&quot;https:\/\/memx.com\/news-and-insights&quot;,&quot;title&quot;:&quot;News &amp; Insights&quot;,&quot;description&quot;:&quot;Read our latest insights, commentary, exchange highlights, press releases, and more.&quot;,&quot;links&quot;:[]},{&quot;entryLink&quot;:null,&quot;title&quot;:&quot;Member Voices&quot;,&quot;description&quot;:&quot;Hear perspectives on today\u2019s market and trading issues from our members.&quot;,&quot;links&quot;:[{&quot;href&quot;:&quot;https:\/\/memx.com\/polls-and-surveys\/weigh-in-evolving-investor-protections-for-24-hour-trading&quot;,&quot;newTab&quot;:false,&quot;title&quot;:&quot;Member Poll&quot;},{&quot;href&quot;:&quot;https:\/\/memx.com\/member-voices&quot;,&quot;newTab&quot;:false,&quot;title&quot;:&quot;X Sessions video series&quot;}]}]}]"></div>
+                <ol class="hidden lg:flex justify-end items-center gap-8 min-h-[66px]">
+                                                <li class="py-2 text-lg font-light"><a href="https://memx.com/contact"  class="animated-links ">Contact</a></li>
+                                                                <li class="py-2 text-lg font-light"><a href="https://memxtrader.okta.com/" target="_blank" class="btn btn-outline">Log in</a></li>
+                                    </ol>
+        <div class="lg:hidden">
+            <button class="js-navbar-burger flex items-center text-white p-3">
+                <svg class="block h-6 w-6 fill-current" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <title>Mobile menu</title>
+                    <path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="js-navbar-menu relative z-50 hidden">
+            <div class="js-navbar-backdrop fixed inset-0 bg-gray-800 opacity-75"></div>
+            <nav class="fixed top-0 left-0 bottom-0 right-0 flex flex-col bg-memxYellow overflow-y-auto">
+                <div class="flex items-center p-3 mb-8">
+                    <a class="mr-auto w-24 font-bold leading-none" href="/">
+                        <svg width="100" height="35" viewBox="0 0 100 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 252">
+<path id="Vector" d="M65.2266 34.5L68.6567 34.4949L76.372 26.0931L83.9035 34.4949H87.2546L76.3924 22.3592L65.2291 34.4974L65.2266 34.5ZM83.8755 0.43837L76.4077 8.53649L69.0906 0.43837H65.7447L76.3899 12.255L87.2648 0.43837H83.878H83.8755ZM96.6467 0.43837L81.0017 17.2267L96.6109 34.4949H100L84.4038 17.2497L99.9977 0.43837H96.6467Z" fill="white"/>
+<path id="Vector_2" d="M60.842 5.2567L54.1527 13.6151L47.466 5.2567H43.1885V21.6852H47.1316V10.8817L53.8771 19.1202H54.2471L60.9926 10.8817V21.6852H65.048V5.2567H60.842Z" fill="#0A2A4B"/>
+<path id="Vector_3" d="M24.0498 5.22076V21.6875H40.9989V18.2166H28.095V15.0722H38.6815V11.6038H28.095V8.6892H40.9989V5.22076H24.0498Z" fill="#0A2A4B"/>
+<path id="Vector_4" d="M17.6535 5.2567L10.9642 13.6151L4.27748 5.2567H0V21.6852H3.94314V10.8817L10.6886 19.1202H11.0587L17.8016 10.8817V21.6852H21.8596V5.2567H17.6535Z" fill="#0A2A4B"/>
+</g>
+</svg>
+
+                    </a>
+                    <button class="js-navbar-close text-memxDarkNavy">
+                        <svg width="30" height="35" viewBox="0 0 30 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g id="close">
+                                <path id="Vector 3" d="M7 24.4004L15 16.9004L7 9.40039" stroke="#000625"/>
+                                <path id="Vector 2" d="M23 24.4004L15 16.9004L23 9.40039" stroke="#000625"/>
+                            </g>
+                        </svg>
+
+                    </button>
+                </div>
+                <div class="vue-mobile-menu" data-menu-data="[{&quot;type&quot;:&quot;StandardMegaMenu&quot;,&quot;title&quot;:&quot;Company&quot;,&quot;items&quot;:[{&quot;entryLink&quot;:&quot;https:\/\/memx.com\/overview&quot;,&quot;title&quot;:&quot;About&quot;,&quot;description&quot;:&quot;Learn about MEMX, an exchange operator created to help a broad range of market participants meet their evolving needs.&quot;,&quot;image&quot;:{&quot;url&quot;:&quot;https:\/\/cdn.craft.cloud\/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0\/assets\/images\/menu-about-smiling-man.jpg&quot;,&quot;alt&quot;:&quot;Overview mega menu&quot;}},{&quot;entryLink&quot;:&quot;https:\/\/memx.com\/leadership&quot;,&quot;title&quot;:&quot;Leadership&quot;,&quot;description&quot;:&quot;Meet our mix of veteran exchange experts and next-generation technology leaders.&quot;,&quot;image&quot;:{&quot;url&quot;:&quot;https:\/\/cdn.craft.cloud\/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0\/assets\/images\/leadership-mega-menu-image_2024-11-21-021416_ctms.jpeg&quot;,&quot;alt&quot;:&quot;Leadership mega menu image&quot;}},{&quot;entryLink&quot;:&quot;https:\/\/memx.com\/careers&quot;,&quot;title&quot;:&quot;Careers&quot;,&quot;description&quot;:&quot;Discover opportunities to help build the exchange technology of the future, today.&quot;,&quot;image&quot;:{&quot;url&quot;:&quot;https:\/\/cdn.craft.cloud\/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0\/assets\/images\/careers-mega-menu-image_2024-11-21-021431_javc.jpeg&quot;,&quot;alt&quot;:&quot;Careers mega menu image&quot;}}]},{&quot;type&quot;:&quot;ExchangeMegaMenu&quot;,&quot;title&quot;:&quot;Exchanges&quot;,&quot;items&quot;:[{&quot;title&quot;:&quot;MEMX Equities&quot;,&quot;subtitle&quot;:&quot;MEMX Equities is a U.S. equities exchange with more than 65 members that trades over 7,500 symbols each day with broad retail participation across Tape A, B and C.&quot;,&quot;links&quot;:[{&quot;href&quot;:&quot;https:\/\/info.memxtrading.com\/equities-trading-resources\/&quot;,&quot;newTab&quot;:true,&quot;title&quot;:&quot;Trading Resources&quot;},{&quot;href&quot;:&quot;https:\/\/www.memxtrading.com\/onboarding&quot;,&quot;newTab&quot;:true,&quot;title&quot;:&quot;Become a Member&quot;}]},{&quot;title&quot;:&quot;MEMX Options&quot;,&quot;subtitle&quot;:&quot;MEMX Options is a U.S. options exchange with more than 33 members and consistently ranks among the top options exchanges for quoting and trading.&quot;,&quot;links&quot;:[{&quot;href&quot;:&quot;https:\/\/info.memxtrading.com\/us-options-trading-resources\/&quot;,&quot;newTab&quot;:true,&quot;title&quot;:&quot;Trading Resources&quot;},{&quot;href&quot;:&quot;https:\/\/www.memxtrading.com\/onboarding&quot;,&quot;newTab&quot;:true,&quot;title&quot;:&quot;Become a Member&quot;}]},{&quot;title&quot;:&quot;MX2 Options&quot;,&quot;subtitle&quot;:&quot;MX2 Options is a U.S. options customer priority, pro-rata allocation model exchange built on the same high-performance infrastructure that powers MEMX Options.&quot;,&quot;links&quot;:[{&quot;href&quot;:&quot;https:\/\/info.memxtrading.com\/us-options-trading-resources\/&quot;,&quot;newTab&quot;:true,&quot;title&quot;:&quot;Trading Resources&quot;},{&quot;href&quot;:&quot;https:\/\/www.memxtrading.com\/onboarding&quot;,&quot;newTab&quot;:false,&quot;title&quot;:&quot;Become a Member&quot;}]}]},{&quot;type&quot;:&quot;TwoColumnMegaMenu&quot;,&quot;title&quot;:&quot;Solutions&quot;,&quot;items&quot;:[{&quot;entryLink&quot;:&quot;https:\/\/memx.com\/market-technology&quot;,&quot;title&quot;:&quot;MEMX Market Technology&quot;,&quot;description&quot;:&quot;Build your exchange or ATS faster and at lower cost with today\u2019s most advanced multi-asset market technology platform.&quot;,&quot;links&quot;:[]},{&quot;entryLink&quot;:null,&quot;title&quot;:&quot;Case Studies&quot;,&quot;description&quot;:&quot;See how MEMX is powering some of today\u2019s leading alternative markets and exchanges.&quot;,&quot;links&quot;:[{&quot;href&quot;:&quot;https:\/\/memx.com\/case-studies\/long-term-stock-exchange&quot;,&quot;newTab&quot;:false,&quot;title&quot;:&quot;Long-Term Stock Exchange&quot;},{&quot;href&quot;:&quot;https:\/\/memx.com\/case-studies\/blue-ocean-technologies&quot;,&quot;newTab&quot;:false,&quot;title&quot;:&quot;Blue Ocean Technologies&quot;}]}]},{&quot;type&quot;:&quot;TwoColumnMegaMenu&quot;,&quot;title&quot;:&quot;News&quot;,&quot;items&quot;:[{&quot;entryLink&quot;:&quot;https:\/\/memx.com\/news-and-insights&quot;,&quot;title&quot;:&quot;News &amp; Insights&quot;,&quot;description&quot;:&quot;Read our latest insights, commentary, exchange highlights, press releases, and more.&quot;,&quot;links&quot;:[]},{&quot;entryLink&quot;:null,&quot;title&quot;:&quot;Member Voices&quot;,&quot;description&quot;:&quot;Hear perspectives on today\u2019s market and trading issues from our members.&quot;,&quot;links&quot;:[{&quot;href&quot;:&quot;https:\/\/memx.com\/polls-and-surveys\/weigh-in-evolving-investor-protections-for-24-hour-trading&quot;,&quot;newTab&quot;:false,&quot;title&quot;:&quot;Member Poll&quot;},{&quot;href&quot;:&quot;https:\/\/memx.com\/member-voices&quot;,&quot;newTab&quot;:false,&quot;title&quot;:&quot;X Sessions video series&quot;}]}]}]"></div>
+                <div class="px-3 py-5">
+                    <ul>
+                                                                                                                        <li class="pb-5">
+                                        <a class="block text-lg text-memxDarkNavy hover:bg-memxYellow hover:text-black rounded"  href="https://memx.com/contact">Contact</a>
+                                    </li>
+                                                                                                                                                                                    <li class="pb-5">
+                                        <a class="btn btn-outline-dark text-memxDarkNavy" target="_blank" href="https://memxtrader.okta.com/">Log in</a>
+                                    </li>
+                                                                                                        </ul>
+                </div>
+            </nav>
+        </div>
+    </div>
+</nav>               <section class="text-white pb-24">
+        <div class="container">
+            <div class="pb-5 lg:py-12">
+                <h1 class="text-5xl md:text-[90px] font-ranua leading-none">Contact MEMX</h1>
+            </div>
+            <div class="flex flex-col lg:flex-row gap-10">
+                <div class="lg:w-1/2">
+                    <div id="custom-content" class="hidden">
+                        <div>
+                            <h2 class="font-heptaSlab text-4xl pb-[30px]">Thanks</h2>
+                            <p class="font-light text-lg">We received your message and will be in touch soon.</p>
+                        </div>
+                    </div>
+                    <div id="form-wrapper" class="bg-memxNavy px-10 pt-10 pb-[50px]">
+                        
+        
+
+<form class="freeform-form" method="post" novalidate data-freeform data-id="8a06e8-form-r8KorqDLz-lNgrboxyV-s15UOdigFXWyc2KS1xZmDAOI5bYI7N32ZNmONRXz" data-handle="contact" data-ajax data-disable-submit data-show-processing-spinner data-auto-scroll data-show-processing-text data-processing-text="Processing..." data-success-message="Form has been submitted successfully!" data-error-message="Sorry, there was an error submitting the form. Please try again." data-csrf-name="CRAFT_CSRF_TOKEN" class="freeform-form" data-freeform-tailwind>
+<input type="hidden" name="formHash" value="r8KorqDLz-lNgrboxyV-s15UOdigFXWyc2KS1xZmDAOI5bYI7N32ZNmONRXz" />
+<input type="hidden" name="action" value="freeform/submit" />
+<div id="8a06e8-form-r8KorqDLz-lNgrboxyV-s15UOdigFXWyc2KS1xZmDAOI5bYI7N32ZNmONRXz" data-scroll-anchor></div>
+<input type="hidden" name="CRAFT_CSRF_TOKEN" value="9R-sWkVxGbXO8nNDpq00x-MywBS9IXESgwU6VMMbslzaeMfYn08vF8Fy_3caFFHEp8ZDNODyfPXSZY51hRgoUfAyTWKAStYbqQyjt9QmXG0=">
+<input type="hidden" name="freeform-action" value="submit" />
+<input type="hidden" name="formSourceUrl" value="https://memx.com/contact/" />
+
+
+
+    
+    
+        
+                <div class="flex flex-wrap -mx-2 mb-4">
+            
+                
+                <div class="md:w-full lg:w-full xl:w-full w-full px-2" data-field-container="intro" data-field-type="rich-text" data-field-error-id="form-input-intro-error"><h2>Contact Sales</h2><p>Please complete and submit this form so the correct MEMX team member can get in touch with you.</p></div>
+                    </div>
+    
+        
+                <div class="flex flex-wrap -mx-2 mb-4">
+            
+                
+                <div class="md:w-full lg:w-full xl:w-full w-full px-2 select-wrapper" data-field-container="dropdown" data-field-type="dropdown" data-field-error-id="form-input-dropdown-error">
+
+    <label class="block text-slate-800 text-base font-medium mb-1 required form-field-label" for="form-input-dropdown">Inquiry Topic</label>
+    
+    <div class="relative">
+        <select id="form-input-dropdown" class="md:mb-0 mb-4 appearance-none block w-full text-slate-800 rounded py-2 px-3 leading-tight placeholder:font-light placeholder:text-slate-400 border border-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 form-field-input" name="dropdown"  data-required><option value="" selected="1">Select</option><option value="Market Technology">Market Technology</option><option value="MEMX Exchange Membership">MEMX Exchange Membership</option><option value="Other">Other</option></select>
+        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-800">
+            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+        </div>
+    </div>
+    
+
+</div>
+
+                    </div>
+    
+        
+                <div class="flex flex-wrap -mx-2 mb-4">
+            
+                
+                <div class="md:w-full lg:w-full xl:w-full w-full px-2" data-field-container="inquiry" data-field-type="text" data-field-error-id="form-input-inquiry-error"><label class="block text-slate-800 text-base font-medium mb-1 form-field-label" for="form-input-inquiry">Tell us more about the nature of your inquiry. (Optional)</label><input type="text" id="form-input-inquiry" class="md:mb-0 mb-4 appearance-none block w-full text-slate-800 rounded py-2 px-3 leading-tight placeholder:font-light placeholder:text-slate-400 border border-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 form-field-input" name="inquiry" value="" placeholder=""></div>
+                    </div>
+    
+        
+                <div class="flex flex-wrap -mx-2 mb-4">
+            
+                
+                <div class="md:w-1/2 lg:w-1/2 xl:w-1/2 w-full px-2" data-field-container="firstName" data-field-type="text" data-field-error-id="form-input-firstName-error"><label class="block text-slate-800 text-base font-medium mb-1 required form-field-label" for="form-input-firstName">First Name</label><input type="text" id="form-input-firstName" class="md:mb-0 mb-4 appearance-none block w-full text-slate-800 rounded py-2 px-3 leading-tight placeholder:font-light placeholder:text-slate-400 border border-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 form-field-input" name="firstName" value="" placeholder=""></div>
+            
+                
+                <div class="md:w-1/2 lg:w-1/2 xl:w-1/2 w-full px-2" data-field-container="lastName" data-field-type="text" data-field-error-id="form-input-lastName-error"><label class="block text-slate-800 text-base font-medium mb-1 required form-field-label" for="form-input-lastName">Last Name</label><input type="text" id="form-input-lastName" class="md:mb-0 mb-4 appearance-none block w-full text-slate-800 rounded py-2 px-3 leading-tight placeholder:font-light placeholder:text-slate-400 border border-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 form-field-input" name="lastName" value="" placeholder=""></div>
+                    </div>
+    
+        
+                <div class="flex flex-wrap -mx-2 mb-4">
+            
+                
+                <div class="md:w-full lg:w-full xl:w-full w-full px-2" data-field-container="jobTitle" data-field-type="text" data-field-error-id="form-input-jobTitle-error"><label class="block text-slate-800 text-base font-medium mb-1 required form-field-label" for="form-input-jobTitle">Title</label><input type="text" id="form-input-jobTitle" class="md:mb-0 mb-4 appearance-none block w-full text-slate-800 rounded py-2 px-3 leading-tight placeholder:font-light placeholder:text-slate-400 border border-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 form-field-input" name="jobTitle" value="" placeholder=""></div>
+                    </div>
+    
+        
+                <div class="flex flex-wrap -mx-2 mb-4">
+            
+                
+                <div class="md:w-full lg:w-full xl:w-full w-full px-2" data-field-container="company" data-field-type="text" data-field-error-id="form-input-company-error"><label class="block text-slate-800 text-base font-medium mb-1 required form-field-label" for="form-input-company">Company</label><input type="text" id="form-input-company" class="md:mb-0 mb-4 appearance-none block w-full text-slate-800 rounded py-2 px-3 leading-tight placeholder:font-light placeholder:text-slate-400 border border-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 form-field-input" name="company" value="" placeholder=""></div>
+                    </div>
+    
+        
+                <div class="flex flex-wrap -mx-2 mb-4">
+            
+                
+                <div class="md:w-full lg:w-full xl:w-full w-full px-2" data-field-container="emailAddress" data-field-type="email" data-field-error-id="form-input-emailAddress-error"><label class="block text-slate-800 text-base font-medium mb-1 required form-field-label" for="form-input-emailAddress">Email Address</label><input type="email" id="form-input-emailAddress" class="md:mb-0 mb-4 appearance-none block w-full text-slate-800 rounded py-2 px-3 leading-tight placeholder:font-light placeholder:text-slate-400 border border-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 form-field-input" name="emailAddress" value="" placeholder=""  data-required></div>
+                    </div>
+    
+        
+                <div class="flex flex-wrap -mx-2 mb-4">
+            
+                
+                <div class="md:w-full lg:w-full xl:w-full w-full px-2" data-field-container="phoneNumber" data-field-type="phone" data-field-error-id="form-input-phoneNumber-error"><label class="block text-slate-800 text-base font-medium mb-1 required form-field-label" for="form-input-phoneNumber">Phone Number</label><input type="tel" id="form-input-phoneNumber" class="md:mb-0 mb-4 appearance-none block w-full text-slate-800 rounded py-2 px-3 leading-tight placeholder:font-light placeholder:text-slate-400 border border-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 form-field-input" name="phoneNumber" value="" placeholder=""></div>
+                    </div>
+    
+        
+                <div class="flex flex-wrap -mx-2 mb-4">
+            
+                
+                <div class="md:w-full lg:w-full xl:w-full w-full px-2 checkbox-container" data-field-container="joinMailingList" data-field-type="checkbox" data-field-error-id="form-input-joinMailingList-error">
+
+    <div class="flex items-center">
+        <input type="hidden" name="joinMailingList" value=""><input type="checkbox" id="form-input-joinMailingList" class="md:mb-0 mb-4 text-slate-800 rounded py-2 px-3 leading-tight placeholder:font-light placeholder:text-slate-400 border border-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 w-4 h-4 text-blue-600 bg-slate-100 border-slate-300 form-field-input form-field-checkbox" name="joinMailingList" value="yes" checked="1">
+        <label class="ml-2 font-medium text-slate-700 form-field-label" for="form-input-joinMailingList">Yes, I consent to joining MEMX's mailing list. My information will not be shared with anyone outside of MEMX or used for any purpose other than contacting me about my inquiry and keeping me updated on MEMX news and product innovations.</label>
+    </div>
+
+    
+    
+
+</div>
+
+                    </div>
+    
+        
+                <div class="flex flex-wrap -mx-2 mb-4">
+            
+                
+                <div class="md:w-full lg:w-full xl:w-full w-full px-2" data-field-container="theSubmitButtonWillNotBeEnabledUntilYouCompleteTheCaptcha" data-field-type="html" data-field-error-id="form-input-theSubmitButtonWillNotBeEnabledUntilYouCompleteTheCaptcha-error"><label>The submit button will not show until you complete the reCAPTCHA</label></div>
+                    </div>
+    
+
+
+<div data-freeform-recaptcha-container data-captcha="recaptcha" data-sitekey="6Lf-gZIqAAAAAMx0aFIjWT5ehgJbZ0gYRn3tSTNY" data-theme="light" data-size="normal" data-version="v2-checkbox" data-action="submit" data-locale="en"></div>
+<div data-rules-json="{&quot;values&quot;:{&quot;dropdown&quot;:&quot;&quot;,&quot;inquiry&quot;:&quot;&quot;,&quot;firstName&quot;:&quot;&quot;,&quot;lastName&quot;:&quot;&quot;,&quot;jobTitle&quot;:&quot;&quot;,&quot;company&quot;:&quot;&quot;,&quot;emailAddress&quot;:&quot;&quot;,&quot;phoneNumber&quot;:&quot;&quot;,&quot;joinMailingList&quot;:&quot;1&quot;},&quot;rules&quot;:{&quot;fields&quot;:[],&quot;buttons&quot;:[]}}"></div>
+<input type="hidden" name="freeform_payload" value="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" />
+<div class="flex flex-wrap -mx-2 mb-4" data-freeform-controls>
+<div class="ml-2">
+</div>
+<div class="ml-2">
+<div class="btn animated btn-yellow">
+<button type="submit" class="span" name="form_page_submit" data-freeform-action="submit" data-button-container="submit">Submit</button>
+</div>
+</div>
+</div></form>
+
+                    </div>
+                    </div>
+                                    <div class="lg:w-1/2 p-4">
+                                            <aside class="contact-block">
+    <div class="pb-14">
+        <h3 class="font-heptaSlab text-[26px] leading-snug pb-8">Contact Support</h3>
+        <div class="contact-card-group">
+                            <div class="contact-card-wrapper">
+                                            <div class="contact-card">
+                            <h4 class="text-lg font-bold text-memxYellow leading-snug">Market Operations / Exchange Connectivity</h4>
+                            <div class="block flex flex-col justify-start">
+                                                                    <span class="mb-2">
+                                        <a class="underlined" href="mailto:mops@memx.com">mops@memx.com</a>
+                                    </span>
+                                                                                                    <a class="underlined" href="tel:+1 (833) 415-MOPS">+1 (833) 415-MOPS</a>
+                                                            </div>
+                        </div>
+                                    </div>
+                            <div class="contact-card-wrapper">
+                                            <div class="contact-card">
+                            <h4 class="text-lg font-bold text-memxYellow leading-snug">Exchange Member Experience</h4>
+                            <div class="block flex flex-col justify-start">
+                                                                    <span class="mb-2">
+                                        <a class="underlined" href="mailto:members@memx.com">members@memx.com</a>
+                                    </span>
+                                                                                                    <a class="underlined" href="tel:+1 (833) 415-MEMX">+1 (833) 415-MEMX</a>
+                                                            </div>
+                        </div>
+                                    </div>
+                            <div class="contact-card-wrapper">
+                                            <div class="contact-card">
+                            <h4 class="text-lg font-bold text-memxYellow leading-snug">Market Technology</h4>
+                            <div class="block flex flex-col justify-start">
+                                                                    <span class="mb-2">
+                                        <a class="underlined" href="mailto:mops@memx.com">mops@memx.com</a>
+                                    </span>
+                                                                                                    <a class="underlined" href="tel:+1 (833) 415-MOPS">+1 (833) 415-MOPS</a>
+                                                            </div>
+                        </div>
+                                    </div>
+                    </div>
+    </div>
+</aside>                                            <aside class="contact-block">
+    <div class="pb-14">
+        <h3 class="font-heptaSlab text-[26px] leading-snug pb-8">Other Inquiries</h3>
+        <div class="contact-card-group">
+                            <div class="contact-card-wrapper">
+                                            <div class="contact-card">
+                            <h4 class="text-lg font-bold text-memxYellow leading-snug">General Inquiries</h4>
+                            <div class="block flex flex-col justify-start">
+                                                                    <span class="mb-2">
+                                        <a class="underlined" href="mailto:info@memx.com">info@memx.com</a>
+                                    </span>
+                                                                                                    <a class="underlined" href="tel:+1 (833) 415-6300">+1 (833) 415-6300</a>
+                                                            </div>
+                        </div>
+                                    </div>
+                            <div class="contact-card-wrapper">
+                                            <div class="contact-card">
+                            <h4 class="text-lg font-bold text-memxYellow leading-snug">Press</h4>
+                            <div class="block flex flex-col justify-start">
+                                                                    <span class="mb-2">
+                                        <a class="underlined" href="mailto:press@memx.com">press@memx.com</a>
+                                    </span>
+                                                                                            </div>
+                        </div>
+                                    </div>
+                            <div class="contact-card-wrapper">
+                                            <div class="contact-card">
+                            <h4 class="text-lg font-bold text-memxYellow leading-snug">Careers</h4>
+                            <div class="block flex flex-col justify-start">
+                                                                    <span class="mb-2">
+                                        <a class="underlined" href="mailto:careers@memx.com">careers@memx.com</a>
+                                    </span>
+                                                                                            </div>
+                        </div>
+                                    </div>
+                    </div>
+    </div>
+</aside>                                            <aside class="contact-block">
+    <div class="pb-14">
+        <h3 class="font-heptaSlab text-[26px] leading-snug pb-8">MEMX operates a virtual workplace.</h3>
+        <div class="contact-card-group">
+                            <div class="contact-card-wrapper">
+                                            <div class="address-contact-card">
+                            <h4  class="text-lg font-bold text-memxYellow leading-snug">Mailing Address</h4>
+                            <p>382 NE 191ST ST<br />PMB 92178 <br />MIAMI, FL 33179-3899  <br />UNITED STATES</p>
+                        </div>
+                                    </div>
+                    </div>
+    </div>
+</aside>                                        </div>
+                            </div>
+        </div>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script type="text/javascript">
+      document.addEventListener('freeform-render-success', function (event) {
+        // Disable the default success rendering
+        event.preventDefault();
+        $('html, body').animate({ scrollTop: 0 }, 'fast');
+        // We locate the 'form-wrapper' DIV element which contains our form
+        // and we swap its contents (the whole form) with the HTML that we
+        // fetch from any other element already present on the page
+        $('#form-wrapper').html($('#custom-content').html());
+
+      });
+    </script>
+
+       </main>
+        
+<footer>
+    <div class="container">
+        <div class="flex lg:flex-row flex-col pb-16 justify-between items-center">
+            <div class="w-[200px] pb-10 lg:pb-0">
+                <a href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 104.2">
+  <defs>
+    <style>.cls-1{fill:#e6e41c;}.cls-2{fill:#fff;}</style>
+  </defs>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="Layer_1-2" data-name="Layer 1">
+      <path class="cls-1" d="M295.7,0,247.8,51.4l47.8,52.8H306L258.3,51.4,306,0Zm-39,0L233.8,24.8,211.4,0H201.2l32.6,36.2L267,0ZM199.1,104.2h10.5l23.6-25.7,23,25.7h10.3L233.3,67.1Z"/>
+      <polygon class="cls-2" points="186.2 14.7 165.7 40.3 145.2 14.7 132.2 14.7 132.2 65 144.2 65 144.2 32 164.9 57.2 166 57.2 186.6 32 186.6 65 199.1 65 199.1 14.7 186.2 14.7"/>
+      <polygon class="cls-2" points="73.6 14.6 73.6 65 125.5 65 125.5 54.4 86 54.4 86 44.8 118.4 44.8 118.4 34.2 86 34.2 86 25.3 125.5 25.3 125.5 14.6 73.6 14.6"/>
+      <polygon class="cls-2" points="54 14.7 33.6 40.3 13.1 14.7 0 14.7 0 65 12.1 65 12.1 32 32.7 57.2 33.8 57.2 54.5 32 54.5 65 66.9 65 66.9 14.7 54 14.7"/>
+    </g>
+  </g>
+</svg></a>
+            </div>
+            <div>
+                <ul>
+                    <li><a href="https://memxtrader.okta.com/" target="_blank" class="btn btn-outline">Log in</a></li>
+                </ul>
+            </div>
+        </div>
+            <div class="menu-wrapper">
+                <div class="menu-column">
+                    <ul class="mb-4 text-center lg:text-left">
+                                                    <li><a href="tel:+1 (833) 415-6369" class="animated-links">+1 (833) 415-6369</a></li>
+                                                                            <li><a href="mailto:memberx@memx.com" class="animated-links">memberx@memx.com</a></li>
+                                                                            <li><a href="https://memx.com/contact"  class="animated-links">See all contacts</a></li>
+                                            </ul>
+                </div>
+                <div class="menu-column">
+                                            <h5 class="column-title">Company</h5>
+                        <ul class="mb-4">
+                                                        <li><a href="https://memx.com/overview"  class="animated-links">Overview</a></li>
+                                                        <li><a href="https://memx.com/leadership"  class="animated-links">Leadership</a></li>
+                                                        <li><a href="https://memx.com/careers"  class="animated-links">Careers</a></li>
+                                                    </ul>
+                                                                <h5 class="column-title">News</h5>
+                        <ul class="mb-4">
+                                                            <li><a href="https://memx.com/news-and-insights"  class="animated-links">News &amp; Insights</a></li>
+                                                            <li><a href="https://memx.com/member-voices"  class="animated-links">Member Voices</a></li>
+                                                    </ul>
+                                    </div>
+                <div class="menu-column">
+                                        <h5 class="column-title">Exchanges</h5>
+                    <ul class="mb-4">
+                                                    <li><a href="https://www.memxtrading.com/onboarding" target="_blank" class="animated-links">Become a Member</a></li>
+                                            </ul>
+                    <div class="exchange-links">
+                                                                        <div class="lg:w-1/2">
+                            <h6>MEMX Equities</h6>
+                            <ul class="mb-4">
+                                                                <li><a href="https://info.memxtrading.com/equities-trading-resources/" target="_blank" class="animated-links">Trading Resources</a></li>
+                                                            </ul>
+                        </div>
+                                                <div class="lg:w-1/2">
+                            <h6>MEMX Options</h6>
+                            <ul class="mb-4">
+                                                                <li><a href="https://info.memxtrading.com/us-options-trading-resources/" target="_blank" class="animated-links">Trading Resources</a></li>
+                                                            </ul>
+                        </div>
+                                                <div class="lg:w-1/2">
+                            <h6>MX2 Options</h6>
+                            <ul class="mb-4">
+                                                                <li><a href="https://info.memxtrading.com/us-options-trading-resources/" target="_blank" class="animated-links">Trading Resources</a></li>
+                                                            </ul>
+                        </div>
+                                            </div>
+                                    </div>
+                <div class="menu-column">
+                                        <h5 class="column-title">Solutions</h5>
+                                                                            <ul class="mb-4">
+                                    <li><a href="https://memx.com/market-technology"  class="animated-links">MEMX Market Technology</a></li>
+                                </ul>
+                                                                                                                                        <div>
+                                    <h6 class="opacity-50 uppercase text-xs">Case Studies</h6>
+                                    <ul class="mb-4 case-studies">
+                                                                                    <li><a href="https://memx.com/case-studies/long-term-stock-exchange"  class="animated-links">Long-Term Stock Exchange</a></li>
+                                                                            </ul>
+                                </div>
+                                                                                                               </div>
+            </div>
+        <div class="md:flex pt-4 justify-between border-t border-memxSky">
+            <div class="opacity-50 mb-4 md:mb-0">&copy; 2026 MEMX, LLC. All rights reserved.</div>
+                            <div class="mb-4 md:mb-0"><a class="animated-links" href="https://memx.com/privacy-policy" >Privacy Policy</a></div>
+                    </div>
+    </div>
+</footer>
+    </div>
+
+
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","author":{"@id":"https://memx.com#identity"},"copyrightHolder":{"@id":"https://memx.com#identity"},"copyrightYear":"2024","creator":{"@id":"#creator"},"dateCreated":"2024-09-24T15:44:14-07:00","dateModified":"2024-11-26T08:15:49-08:00","datePublished":"2024-09-24T15:44:00-07:00","description":"MEMX LLC382 NC 191st St PMB 92178Miami, Flordia 33179-3899US","headline":"Contact MEMX","image":{"@type":"ImageObject","url":"https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/assets/images/MEMX-Logo.png?fit=cover&height=630&width=1200&s=_KLNGXoBw-wQhJJ6uz_Y8LnS6B3cITDZySNHmYto5Is"},"inLanguage":"en-us","mainEntityOfPage":"https://memx.com/contact","name":"Contact MEMX","publisher":{"@id":"#creator"},"url":"https://memx.com/contact"},{"@id":"https://memx.com#identity","@type":"LocalBusiness","address":{"@type":"PostalAddress","addressCountry":"US","addressLocality":"Miami","addressRegion":"Flordia","postalCode":"33179-3899","streetAddress":"382 NC 191st St PMB 92178"},"description":"MEMX was created by and for its members. Using an all-new approach to exchange technology, MEMX provides a platform that revolutionizes performance in exchange operations","email":"info@memx.com","image":{"@type":"ImageObject","height":"208","url":"https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/assets/images/MEMX-Logo.png","width":"490"},"logo":{"@type":"ImageObject","height":"255","url":"https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/assets/images/MEMX-Logo.png?fit=contain&format=png&height=600&width=600&s=XiHv1w8GwfLgnqwiq0TPzqP5iLh409e8qdLPE3WDSUM","width":"600"},"name":"MEMX","priceRange":"$","telephone":"+1 (833) 415-6300","url":"https://memx.com"},{"@id":"#creator","@type":"Organization"},{"@type":"BreadcrumbList","description":"Breadcrumbs list","itemListElement":[{"@type":"ListItem","item":"https://memx.com/","name":"Homepage","position":1},{"@type":"ListItem","item":"https://memx.com/contact","name":"Contact MEMX","position":2}],"name":"Breadcrumbs"}]}</script><script src="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/builds/a2e9a970-573b-4eb9-891a-9de69c8db8c3/cpresources/vendor-solspace-craft-freeform-packages-plugin-src-Resources/js/scripts/front-end/captchas/recaptcha/v2-checkbox.js?v=1790260004"></script>
+<script src="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/builds/a2e9a970-573b-4eb9-891a-9de69c8db8c3/cpresources/vendor-solspace-craft-freeform-packages-plugin-src-Resources/js/scripts/front-end/plugin/freeform.js?v=1790260004"></script>
+<script src="https://cdn.craft.cloud/9fb2ef98-fcc6-431d-b09d-d12ff28cf0f0/builds/a2e9a970-573b-4eb9-891a-9de69c8db8c3/cpresources/vendor-solspace-craft-freeform-packages-plugin-src-templates-_templates-formatting-tailwind-3/_main.js?v=1790260004"></script></body>
+</html>

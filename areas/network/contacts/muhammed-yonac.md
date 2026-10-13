@@ -64,6 +64,10 @@ channel.
 rule as every other `faculty` file: LinkedIn to a professor pretends peer-level
 standing a freshman doesn't have.
 
+## Why them
+
+Retrieved first-party 2026-10-13 from his SHU profile (`https://www.shu.edu/profiles/yonacmuh.html`): **Ph.D. in Physics, University of Rochester**, then **Ph.D. in Finance, Baruch College (CUNY), 2022**; M.S. and B.S. in Physics, Bilkent University; two years at the **University of Bristol** before joining Stillman in August 2024. Research areas: applications of machine learning in finance, theoretical and empirical asset pricing, social/behavioral finance, climate finance, macro finance. The physics-to-quant-finance path is the fact that belongs to him alone, and it is what a Math Finance student would actually ask about. His personal site (`sites.google.com/view/myonac/home`, re-fetched 2026-10-13) lists **no paper titles**, so no message may name a paper.
+
 ## Why this person matters
 
 `faculty` was the thinnest cold-sourceable lane in the CRM at 9 people against 80
@@ -93,6 +97,8 @@ re-derived here to avoid duplicating `chris-droussiotis.md`'s dated verification
   lane; no draft written, no contact made.**
 
 - 2026-10-12 — Connect queue routed an `ask_for_intro` via `mark-schild.md`. Drafted to Schild in `connect/drafts/2026-10-12.md`, **gated on the Schild Compass meeting having happened**. Nothing sent.
+
+- 2026-10-13 — Autoresearch retry. The 10-12 intro ask scored REWRITE (anchor hard fail) because the file kept its why-them in a table, which the scorer doesn't read, and the draft's only specific was "machine learning in finance". Re-retrieved his SHU profile and site, added a `## Why them` section (Rochester physics Ph.D. to Baruch finance Ph.D.; no paper titles exist on either page), and rewrote the ask around that path. Still gated on the Schild meeting. Nothing sent.
 
 ## Notes
 

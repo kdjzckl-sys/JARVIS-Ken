@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>WARRANT</title>
+<!-- v4: public-READY, NOT published. Remove the next meta line at launch, after Kenneth ratifies the unlock. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Vulnerability handling for the EU Cyber Resilience Act. 24 hours to warn. 14 days to prove it's fixed. We do the work in between.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a three-stop regulatory timeline is the hero visual and the anchor of "The clock".
+   One idea per section. Dark is the default; light is a full second theme.
+   Every element is visible at rest; motion only enhances. */
+:root{
+  --bg:#0b141d; --surface:#111d29; --surface-2:#172636; --line:#25374a; --field-line:#5b7389;
+  --text:#eef2f5; --muted:#9aabba;
+  --signal:#f2a33a; --signal-ink:#f2a33a; --btn:#f2a33a; --on-btn:#1a1205;
+  --allow:#5fbf8f;
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --gutter:24px; --nav-h:56px;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#f4f2ed; --surface:#ffffff; --surface-2:#ebe8e1; --line:#d5d9dd; --field-line:#6b7885;
+  --text:#111b25; --muted:#526170;
+  --signal:#b86a07; --signal-ink:#8f4f00; --btn:#8f4f00; --on-btn:#ffffff;
+  --allow:#1f7a4f; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#f4f2ed; --surface:#ffffff; --surface-2:#ebe8e1; --line:#d5d9dd; --field-line:#6b7885;
+  --text:#111b25; --muted:#526170;
+  --signal:#b86a07; --signal-ink:#8f4f00; --btn:#8f4f00; --on-btn:#ffffff;
+  --allow:#1f7a4f; color-scheme:light}
+@media (max-width:520px){:root{--gutter:16px}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:var(--signal-ink)}
+h1,h2,h3,p,figure,ol,ul{margin:0}
+ol,ul{padding:0;list-style:none}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:var(--gutter)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--signal-ink);outline-offset:3px;border-radius:6px}
+
+/* nav: slim, sticky, translucent */
+.nav{position:sticky;top:0;z-index:20;height:var(--nav-h);padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid transparent;transition:border-color .3s}
+@supports (backdrop-filter:blur(1px)){
+  .nav{background:color-mix(in srgb,var(--bg) 66%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+}
+@media (prefers-reduced-transparency:reduce){.nav{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--f-display);font-weight:800;font-size:25px;letter-spacing:.06em;color:var(--text);text-decoration:none}
+.mark svg{flex:none}
+.links{display:flex;align-items:center;gap:6px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:14.5px;color:var(--muted);text-decoration:none;border-radius:8px}
+.links a:hover{color:var(--text)}
+.links a.btn{margin-left:8px;color:var(--on-btn)}
+@media (max-width:920px){.links a:not(.btn){display:none}.links a.btn{margin-left:0}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--btn);background:var(--btn);color:var(--on-btn);font:600 16px/1 var(--f-body);text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),filter .2s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--field-line)}
+.btn.ghost:hover{border-color:var(--text);filter:none}
+@media (max-width:520px){.btn.sm{padding:0 14px;font-size:13.5px}.mark{font-size:22px}}
+
+/* type */
+.eyebrow{font:500 13px/1.4 var(--f-mono);letter-spacing:.06em;color:var(--muted)}
+h2.title{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,7vw,84px);line-height:.98;letter-spacing:-.005em;text-wrap:balance}
+.lead{font-size:clamp(18px,2.1vw,22px);line-height:1.5;color:var(--muted);max-width:62ch;text-wrap:pretty}
+.head{text-align:center;display:grid;justify-items:center;gap:22px;margin-bottom:clamp(40px,6vw,72px)}
+section{padding-block:clamp(88px,13vw,168px)}
+.body-lg{font-size:clamp(18px,2vw,21px);line-height:1.6;max-width:66ch;text-wrap:pretty;margin:0 auto}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:clamp(64px,9vw,112px) clamp(72px,9vw,120px)}
+.hero .wrap{display:grid;justify-items:center;text-align:center;gap:28px}
+.hero h1{font-family:var(--f-display);font-weight:800;font-size:clamp(38px,8.6vw,108px);line-height:.96;letter-spacing:-.01em}
+.hero h1 .ln{display:block}
+.hero .sub{font-size:clamp(17px,1.9vw,21px);line-height:1.55;color:var(--muted);max-width:60ch;text-wrap:pretty}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:4px}
+.status{font:400 13.5px/1.55 var(--f-mono);color:var(--muted);max-width:60ch}
+
+/* hero timeline: a rail between three stops, fills once on load */
+.tl{width:100%;max-width:880px;margin-top:clamp(28px,5vw,56px);position:relative}
+.tl .rail{position:absolute;left:16.667%;right:16.667%;top:15px;height:2px;background:var(--line)}
+.tl .rail::before{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px;background:repeating-linear-gradient(to right,var(--field-line) 0 1px,transparent 1px 12px);opacity:.5;-webkit-mask:linear-gradient(transparent 36%,#000 36% 64%,transparent 64%);mask:linear-gradient(transparent 36%,#000 36% 64%,transparent 64%)}
+.tl .fill{position:absolute;inset:0;background:var(--signal);transform-origin:left;transform:scaleX(1)}
+.tl ol{display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.tl li{display:grid;justify-items:center;gap:16px}
+.tl .dot{width:32px;height:32px;border-radius:50%;background:var(--bg);border:2px solid var(--signal);display:grid;place-items:center}
+.tl .dot::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--signal)}
+.tl b{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,6.4vw,76px);line-height:1;letter-spacing:-.005em}
+.tl li:last-child b{color:var(--signal-ink)}
+
+/* the clock */
+.clock{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.stop{position:relative;isolation:isolate;padding-top:26px;min-width:0}
+.stop::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--signal);transform-origin:left;transform:scaleX(var(--p,1))}
+.stop::after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--line);z-index:-1}
+.stop .when{display:block;font-family:var(--f-display);font-weight:800;font-size:clamp(44px,5.4vw,72px);line-height:1}
+.stop:last-child .when{color:var(--signal-ink)}
+.stop p{margin-top:14px;color:var(--muted);font-size:16.5px;line-height:1.55;text-wrap:pretty}
+@media (max-width:760px){.clock{grid-template-columns:1fr;gap:36px}}
+.srcline{margin:clamp(28px,4vw,44px) auto 0;max-width:72ch;text-align:center;font:400 13px/1.6 var(--f-mono);color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:clamp(40px,6vw,64px)}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.6vw,44px);display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .fig{font-family:var(--f-display);font-weight:800;font-size:clamp(56px,8vw,104px);line-height:.95;color:var(--signal-ink);letter-spacing:-.01em}
+.card h3{font-size:20px;font-weight:600;line-height:1.3}
+.card p{color:var(--muted);font-size:16.5px;line-height:1.55;text-wrap:pretty}
+.card .src{margin-top:auto;padding-top:14px;font:400 12.5px/1.5 var(--f-mono);color:var(--muted);border-top:1px solid var(--line)}
+
+/* how */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px)}
+.step{counter-increment:s;position:relative;isolation:isolate;padding-top:22px;min-width:0}
+.step::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--signal);transform-origin:left;transform:scaleX(var(--p,1))}
+.step::after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--line);z-index:-1}
+.step .n{display:block;font:500 13px var(--f-mono);color:var(--muted)}
+.step .n::before{content:counter(s)}
+.step h3{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,3.4vw,44px);line-height:1;margin:10px 0 12px}
+.step p{color:var(--muted);font-size:16.5px;line-height:1.55;text-wrap:pretty}
+@media (max-width:980px){.steps{grid-template-columns:1fr 1fr;row-gap:44px}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+.safe{margin:clamp(48px,6vw,80px) auto 0;max-width:820px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--allow);border-radius:18px;padding:22px 26px;font-size:18px;line-height:1.5}
+.safe strong{font-weight:600}
+
+/* table */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:16px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.tbl th{font:500 12.5px var(--f-mono);letter-spacing:.06em;color:var(--muted);text-align:left;padding:16px 24px;background:var(--surface-2)}
+.tbl td{padding:22px 24px;vertical-align:top;border-top:1px solid var(--line);text-wrap:pretty}
+.tbl td:first-child{font-weight:600;width:24%}
+.tbl td:nth-child(2){color:var(--muted)}
+@media (max-width:760px){
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block}
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tbl tr{padding:8px 0;border-top:1px solid var(--line)}
+  .tbl tr:first-child{border-top:0}
+  .tbl td{border:0;padding:10px 20px;width:auto!important}
+  .tbl td::before{content:attr(data-l);display:block;font:400 12px var(--f-mono);letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+  .tbl td:first-child{padding-top:16px;font-size:18px}
+  .tbl td:first-child::before{display:none}
+}
+.after{margin-top:22px;text-align:center;color:var(--muted);font-size:16px;text-wrap:pretty}
+
+/* offer */
+.offers{counter-reset:o;display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.offer{counter-increment:o;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.6vw,40px);display:flex;flex-direction:column;gap:14px;grid-column:span 4;min-width:0}
+.offer .n{font:500 13px var(--f-mono);color:var(--muted)}
+.offer .n::before{content:counter(o)}
+.offer h3{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,3vw,40px);line-height:1.02}
+.offer p{color:var(--muted);font-size:16.5px;line-height:1.55;text-wrap:pretty}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--field-line);font:500 12.5px var(--f-mono);color:var(--muted)}
+.offer.open{grid-column:span 12;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,5vw,72px);row-gap:14px;border-color:var(--signal)}
+.offer.open .n,.offer.open h3,.offer.open .badge{grid-column:1}
+.offer.open p{grid-column:2;grid-row:1 / span 3;align-self:center;font-size:clamp(17px,1.8vw,20px);color:var(--text)}
+.offer.open .badge{border-color:var(--signal-ink);color:var(--signal-ink)}
+.offer.open .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal-ink)}
+.offer.open h3{font-size:clamp(38px,5vw,64px)}
+@media (max-width:860px){.offer{grid-column:span 12}.offer.open{display:flex}.offer.open p{color:var(--muted)}}
+
+/* partners + form */
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
+.cta .copy{display:grid;gap:22px}
+.cta .copy .title{text-align:left}
+.cta .copy p{font-size:18px;line-height:1.6;color:var(--muted);text-wrap:pretty}
+.cta .copy p strong{color:var(--text);font-weight:600}
+.cta .copy .dp{border-top:1px solid var(--line);padding-top:18px}
+.cta .copy .ct{font-family:var(--f-mono);color:var(--signal-ink)}
+form{display:grid;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.4vw,36px);min-width:0}
+label{display:grid;gap:8px;font-size:15px;font-weight:500;line-height:1.35}
+input,select,textarea{font:16px var(--f-body);color:var(--text);background:var(--bg);border:1px solid var(--field-line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+select{appearance:auto}
+form .btn{width:100%}
+.ok{border:1px solid var(--allow);color:var(--text);border-radius:14px;padding:16px 18px;font-size:16px;line-height:1.5}
+@media (max-width:860px){.cta{grid-template-columns:1fr}}
+
+footer.site{border-top:1px solid var(--line);padding-block:40px calc(56px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px;line-height:1.6}
+footer.site .wrap{display:grid;gap:10px}
+footer.site .brand{color:var(--text)}
+
+/* motion: enhancement only; nothing is hidden without JS or under reduced motion */
+@media (prefers-reduced-motion:no-preference){
+  .hero .eyebrow,.hero h1 .ln,.hero .sub,.hero .ctas,.hero .status{animation:rise 1s var(--ease) both}
+  .hero h1 .ln:nth-child(1){animation-delay:.08s}.hero h1 .ln:nth-child(2){animation-delay:.16s}.hero h1 .ln:nth-child(3){animation-delay:.24s}
+  .hero .sub{animation-delay:.34s}.hero .ctas{animation-delay:.42s}.hero .status{animation-delay:.5s}
+  .tl{animation:rise 1s var(--ease) .55s both}
+  .tl .fill{animation:sweep 3.6s cubic-bezier(.45,.05,.3,1) 1s both}
+  .tl .dot::after{animation:lit .5s var(--ease) both}
+  .tl li:nth-child(1) .dot::after{animation-delay:.9s}
+  .tl li:nth-child(2) .dot::after{animation-delay:2.8s}
+  .tl li:nth-child(3) .dot::after{animation-delay:4.5s}
+  .js:not(.rv-off) [data-rv]{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+  .js:not(.rv-off) [data-rv].in{opacity:1;transform:none}
+}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes lit{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="mark" href="#top" aria-label="WARRANT">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="var(--signal)" stroke-width="2.4"/><path d="M6 8l2.6 9L12 10l3.4 7L18 8" fill="none" stroke="var(--text)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      WARRANT
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#clock">The clock</a>
+      <a href="#how">How it works</a>
+      <a href="#offer">What we offer</a>
+      <a href="console.html">Console</a>
+      <a class="btn sm" href="#partners">Request a readiness review</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Vulnerability handling for the EU Cyber Resilience Act</p>
+    <h1>
+      <span class="ln">24 hours to warn.</span>
+      <span class="ln">14 days to prove it's fixed.</span>
+      <span class="ln">We do the work in between.</span>
+    </h1>
+    <p class="sub">Since 11 September 2026, makers of products with software that sell into the EU must report actively exploited vulnerabilities on a legal clock. WARRANT is being built to tell you fast whether a vulnerability is exploited and in your build, ship the fix, and hand your team a final report with proof the fix is closed.</p>
+    <div class="ctas">
+      <a class="btn" href="#partners">Request a readiness review</a>
+      <a class="btn ghost" href="#how">See how it works</a>
+    </div>
+    <p class="status">Concept stage. No customers yet. Design-partner reviews open once our team is in place.</p>
+    <div class="tl" aria-hidden="true">
+      <div class="rail"><i class="fill"></i></div>
+      <ol>
+        <li><span class="dot"></span><b>24h</b></li>
+        <li><span class="dot"></span><b>72h</b></li>
+        <li><span class="dot"></span><b>14 days</b></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="clock">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <h2 class="title">The reporting clock is already running.</h2>
+    </div>
+    <ol class="clock">
+      <li class="stop" data-prog data-rv><span class="when">24 hours</span><p>Early warning, from when you become aware of an actively exploited vulnerability or severe incident.</p></li>
+      <li class="stop" data-prog data-rv style="--d:.08s"><span class="when">72 hours</span><p>Full notification.</p></li>
+      <li class="stop" data-prog data-rv style="--d:.16s"><span class="when">14 days</span><p>Final report for a vulnerability, counted from when a fix or mitigation is available.</p></li>
+    </ol>
+    <p class="srcline" data-rv>EU Cyber Resilience Act, Article 14. Reporting obligations apply from 11 September 2026. Full application follows on 11 December 2027.</p>
+    <div class="two">
+      <article class="card" data-rv>
+        <div class="fig">0 APIs</div>
+        <h3>Filing is done by people</h3>
+        <p>ENISA's Single Reporting Platform has no API. Each report is entered by your named representatives, signed in with EU Login and multi-factor authentication.</p>
+        <p class="src">ENISA, Single Reporting Platform FAQ</p>
+      </article>
+      <article class="card" data-rv style="--d:.08s">
+        <div class="fig">43 days</div>
+        <h3>The fix is the slow part</h3>
+        <p>Median time to fix a known-exploited vulnerability, up from 32 days a year earlier.</p>
+        <p class="src">Verizon DBIR 2026, as reported by Dark Reading</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="gap">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <h2 class="title">Tools track the clock. Someone still has to beat it.</h2>
+      <p class="body-lg">Product security platforms now track the CRA deadlines and manage your vulnerability statements. Compliance platforms map the requirements. What they leave to your team is the hard middle: deciding whether a vulnerability is really exploited and really in your build, fixing it, and proving the fix is closed before the final report is due.</p>
+    </div>
+    <div data-rv>
+      <table class="tbl">
+        <thead><tr><th scope="col">Category</th><th scope="col">What it does today</th><th scope="col">What WARRANT adds</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Category">Compliance platforms</td><td data-l="What it does today">Map CRA requirements to controls</td><td data-l="What WARRANT adds">The work behind each report, not just the checklist</td></tr>
+          <tr><td data-l="Category">Product security platforms</td><td data-l="What it does today">Track the 24h / 72h / 14-day clocks and manage VEX</td><td data-l="What WARRANT adds">A fast call: exploited, and in your build or not</td></tr>
+          <tr><td data-l="Category">Reporting portals</td><td data-l="What it does today">Give you the forms and the workflow</td><td data-l="What WARRANT adds">A fix with proof it's closed, ready for your filer</td></tr>
+        </tbody>
+      </table>
+      <p class="after">We're built to work alongside these tools, not replace them.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <h2 class="title">Four steps, inside the clock</h2>
+      <p class="lead">Designed for teams without a full-time product security response team.</p>
+    </div>
+    <ol class="steps">
+      <li class="step" data-prog data-rv><span class="n" aria-hidden="true"></span>
+        <h3>Triage.</h3><p>AI checks each new vulnerability against exploitation evidence and your actual components, and drafts the call for a person to confirm.</p></li>
+      <li class="step" data-prog data-rv style="--d:.08s"><span class="n" aria-hidden="true"></span>
+        <h3>Warn.</h3><p>Within the first day, your representative gets a drafted early warning to review and file.</p></li>
+      <li class="step" data-prog data-rv style="--d:.16s"><span class="n" aria-hidden="true"></span>
+        <h3>Fix.</h3><p>The fix is built and tested against your product, with a regression check.</p></li>
+      <li class="step" data-prog data-rv style="--d:.24s"><span class="n" aria-hidden="true"></span>
+        <h3>Prove.</h3><p>The final report pack carries the fix, the tests and the evidence it's closed, ready for your representative to file.</p></li>
+    </ol>
+    <aside class="safe" data-rv><strong>You stay in control.</strong> Your named representatives review and file every report. WARRANT never files on your behalf.</aside>
+  </div>
+</section>
+
+<section id="offer">
+  <div class="wrap">
+    <div class="head" data-rv>
+      <h2 class="title">What we offer, in order</h2>
+    </div>
+    <ol class="offers">
+      <li class="offer open" data-rv><span class="n" aria-hidden="true"></span>
+        <h3>CRA Readiness Review.</h3>
+        <span class="badge">Open to design partners</span>
+        <p>We map your products, your components and your reporting chain, and run a mock 24-hour drill on a public, known-exploited vulnerability. We never take your files.</p></li>
+      <li class="offer" data-rv><span class="n" aria-hidden="true"></span>
+        <h3>On-call Triage.</h3>
+        <span class="badge">In design</span>
+        <p>Designed to give every new vulnerability a confirmed call, exploited and in your build or not, inside the first day.</p></li>
+      <li class="offer" data-rv style="--d:.08s"><span class="n" aria-hidden="true"></span>
+        <h3>Fix and Prove.</h3>
+        <span class="badge">In design</span>
+        <p>Fixes built, tested and evidenced, so the final report has proof behind it.</p></li>
+      <li class="offer" data-rv style="--d:.16s"><span class="n" aria-hidden="true"></span>
+        <h3>Report Pack.</h3>
+        <span class="badge">In design</span>
+        <p>Early warning, notification and final report drafts, ready for your representative to review and file.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:0" data-rv>
+      <h2 class="title">Built for makers without a product security team</h2>
+      <p class="body-lg">Device and industrial equipment makers, and software makers shipping heavy open-source dependencies, that sell into the EU and need to meet a 24-hour clock without a dedicated team.</p>
+    </div>
+  </div>
+</section>
+
+<section id="partners">
+  <div class="wrap cta">
+    <div class="copy" data-rv>
+      <h2 class="title">Request a readiness review</h2>
+      <p>We'll start with a small number of device and software makers. We'll map your reporting chain and run a mock 24-hour drill with you, at no cost during the design-partner phase. We never take your files or vulnerability data.</p>
+      <p><strong>Most useful to us:</strong> Someone who owns product security, or who would be on the hook when the 24-hour clock starts.</p>
+      <p class="dp"><strong>Design-partner interest:</strong> Write to <span class="ct">[CONTACT TBD]</span> and tell us what you make and who owns product security.</p>
+    </div>
+    <form id="partnerForm" data-rv style="--d:.08s">
+      <label for="pf-name">Name<input id="pf-name" name="name" autocomplete="name" required></label>
+      <label for="pf-role">Role and company<input id="pf-role" name="role" autocomplete="organization-title" required></label>
+      <label for="pf-make">What you make
+        <select id="pf-make" name="make">
+          <option>Connected devices</option>
+          <option>Industrial equipment</option>
+          <option>Software</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label for="pf-note">The last time a vulnerability report landed on your desk, what happened next?<textarea id="pf-note" name="note"></textarea></label>
+      <button class="btn" type="submit" id="pf-btn">Request a readiness review</button>
+      <p class="ok" id="pf-ok" role="status" tabindex="-1" hidden>Thanks. This concept page doesn't send yet. Nothing you typed has left your browser.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="brand">WARRANT · Concept stage · © 2026</p>
+    <p>WARRANT is a concept. It holds no certification and makes no claim of regulatory acceptance. Your representatives file every report. References to the Cyber Resilience Act are for orientation, not legal advice.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+try{
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rv=[].slice.call(document.querySelectorAll('[data-rv]'));
+  if('IntersectionObserver' in window&&!RM){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+    })},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    rv.forEach(function(el){io.observe(el)});
+  } else { rv.forEach(function(el){el.classList.add('in')}); }
+
+  /* damped scroll: nav hairline; clock and step rules fill with scroll progress */
+  var nav=document.getElementById('nav');
+  var prog=[].slice.call(document.querySelectorAll('[data-prog]'));
+  var cur=window.scrollY, tgt=cur, raf=0;
+  function clamp(n,a,b){return Math.max(a,Math.min(b,n))}
+  function paint(){
+    var vh=window.innerHeight;
+    nav.classList.toggle('scrolled',tgt>8);
+    if(!RM) prog.forEach(function(el){
+      var top=el.getBoundingClientRect().top+(tgt-cur);
+      el.style.setProperty('--p',clamp((vh*.92-top)/(vh*.38),0,1).toFixed(3));
+    });
+  }
+  function loop(){
+    tgt=window.scrollY; cur+=(tgt-cur)*.14;
+    if(Math.abs(tgt-cur)<.2) cur=tgt;
+    paint();
+    raf=(cur!==tgt)?requestAnimationFrame(loop):0;
+  }
+  function kick(){tgt=window.scrollY; if(!raf) raf=requestAnimationFrame(loop)}
+  window.addEventListener('scroll',kick,{passive:true});
+  window.addEventListener('resize',kick);
+  paint();
+
+  /* form: inert. No request is made; the page only shows the deck's post-submit text. */
+  var f=document.getElementById('partnerForm'), ok=document.getElementById('pf-ok'), btn=document.getElementById('pf-btn');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    ok.hidden=false; btn.hidden=true; ok.focus();
+  });
+}catch(err){document.documentElement.classList.add('rv-off'); if(window.console) console.error(err)}
+})();
+</script>
+</body>
+</html>

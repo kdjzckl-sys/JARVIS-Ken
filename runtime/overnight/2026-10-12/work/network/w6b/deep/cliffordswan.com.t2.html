@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8" />
+<script>
+var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function(){gform.scriptsLoaded=!0}),document.addEventListener("gform/theme/scripts_loaded",function(){gform.themeScriptsLoaded=!0}),window.addEventListener("DOMContentLoaded",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>"function"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn("The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1."),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener("gform_main_scripts_loaded",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener("gform/theme/scripts_loaded",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener("DOMContentLoaded",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook("action",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook("filter",o,r,e,t)},doAction:function(o){gform.doHook("action",o,arguments)},applyFilters:function(o){return gform.doHook("filter",o,arguments)},removeAction:function(o,r){gform.removeHook("action",o,r)},removeFilter:function(o,r,e){gform.removeHook("filter",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+"_"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){"function"!=typeof(t=o.callable)&&(t=window[t]),"action"==r?t.apply(null,e):e[0]=t.apply(null,e)})),"filter"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});
+</script>
+
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="profile" href="https://gmpg.org/xfn/11" />
+	<!--<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />-->
+	<!--<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>-->
+	<!--<link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">-->
+
+	<!--<script src="/js/gsap.min.js" type="text/javascript"></script>-->
+	<!--<script src="/js/scrollTrigger.min.js" type="text/javascript"></script>-->
+
+	<link rel="preload" as="image" href="https://cliffordswan.com/wp-content/uploads/2025/07/hero-bg.avif" fetchpriority="high">
+
+	<!-- Google Consent Mode v2 defaults -->
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('consent', 'default', {
+			'analytics_storage': 'denied',
+			'ad_storage': 'denied',
+			'ad_user_data': 'denied',
+			'ad_personalization': 'denied',
+			'functionality_storage': 'denied',
+			'personalization_storage': 'denied',
+			'security_storage': 'granted',
+			'wait_for_update': 500
+		});
+		gtag('set', 'ads_data_redaction', true);
+		gtag('set', 'url_passthrough', true);
+	</script>
+
+	<!-- Start cookieyes banner -->
+	<script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/79b0ae0273356f316111d8c71449bbc5/script.js"></script>
+	<!-- End cookieyes banner -->
+
+	<!-- Google Tag Manager -->
+	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-5LS5M49C');</script>
+	<!-- End Google Tag Manager -->
+
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO plugin v28.6 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>Home - Clifford Swan</title>
+	<link rel="canonical" href="https://cliffordswan.com/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Home - Clifford Swan" />
+	<meta property="og:url" content="https://cliffordswan.com/" />
+	<meta property="og:site_name" content="Clifford Swan" />
+	<meta property="article:modified_time" content="2026-09-02T23:04:44+00:00" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//www.google.com' />
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<link rel='preconnect' href='https://fonts.gstatic.com' />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://cliffordswan.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcliffordswan.com%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://cliffordswan.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcliffordswan.com%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<style id="dominant-color-styles-inline-css">
+img[data-dominant-color]:not(.has-transparency) { background-color: var(--dominant-color); }
+/*# sourceURL=dominant-color-styles-inline-css */
+</style>
+<link rel='stylesheet' id='megamenu-css' href='https://cliffordswan.com/wp-content/uploads/maxmegamenu/style.css?ver=1bf6c6' media='all' />
+<link rel='stylesheet' id='dashicons-css' href='https://cliffordswan.com/wp-includes/css/dashicons.min.css?ver=7.1.3' media='all' />
+<link rel='stylesheet' id='theme-css-css' href='https://cliffordswan.com/wp-content/themes/ns-clifford-swan-v1/css/theme.css?ver=1767740960' media='all' />
+<link rel='stylesheet' id='style-css' href='https://cliffordswan.com/wp-content/themes/ns-clifford-swan-v1/style.css?ver=1789354543' media='all' />
+<link rel='stylesheet' id='aos-css-css' href='https://cliffordswan.com/wp-content/themes/ns-clifford-swan-v1/css/aos/aos.css?ver=next' media='all' />
+<link rel='stylesheet' id='splide-css-css' href='https://cliffordswan.com/wp-content/themes/ns-clifford-swan-v1/css/splide/splide.min.css?ver=4.1.4' media='all' />
+<script id="jquery-core-js" src="https://cliffordswan.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" defer src="https://cliffordswan.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="admin-js-js" defer src="https://cliffordswan.com/wp-content/themes/ns-core-theme/js/admin-min.js?ver=7.1.3"></script>
+<link rel="https://api.w.org/" href="https://cliffordswan.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://cliffordswan.com/wp-json/wp/v2/pages/5" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://cliffordswan.com/xmlrpc.php?rsd" />
+<meta name="generator" content="dominant-color-images 1.3.0">
+<meta name="generator" content="Site Kit by Google 1.189.0" /><meta name="generator" content="performance-lab 4.2.0; plugins: dominant-color-images, embed-optimizer, image-prioritizer, webp-uploads">
+<meta name="generator" content="webp-uploads 2.7.1">
+<style>
+		#wpadminbar #wp-admin-bar-site-name > .ab-item .site-icon {
+			width: 20px !important;
+			height: 20px !important;
+		}
+	</style><meta data-od-replaced-content="optimization-detective 1.0.0-beta7" name="generator" content="optimization-detective 1.0.0-beta7; url_metric_groups={0:populated, 480:populated, 600:populated, 782:complete}">
+<meta name="generator" content="embed-optimizer 1.0.0-beta6">
+<meta name="generator" content="image-prioritizer 1.0.0-beta4">
+<link rel="icon" href="https://cliffordswan.com/wp-content/uploads/2025/02/flavicon_final-1.svg" sizes="32x32" />
+<link rel="icon" href="https://cliffordswan.com/wp-content/uploads/2025/02/flavicon_final-1.svg" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://cliffordswan.com/wp-content/uploads/2025/02/flavicon_final-1.svg" />
+<meta name="msapplication-TileImage" content="https://cliffordswan.com/wp-content/uploads/2025/02/flavicon_final-1.svg" />
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:1.25em 2.375em}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=https://cliffordswan.com/wp-includes/blocks/paragraph/style.min.css */
+</style>
+<link rel='stylesheet' id='gform_basic-css' href='https://cliffordswan.com/wp-content/plugins/gravityforms/assets/css/dist/basic.min.css?ver=3.1.3' media='all' />
+<link rel='stylesheet' id='gform_theme_components-css' href='https://cliffordswan.com/wp-content/plugins/gravityforms/assets/css/dist/theme-components.min.css?ver=3.1.3' media='all' />
+<link rel='stylesheet' id='gform_theme-css' href='https://cliffordswan.com/wp-content/plugins/gravityforms/assets/css/dist/theme.min.css?ver=3.1.3' media='all' />
+
+<link data-od-added-tag rel="preload" fetchpriority="high" as="image" href="https://cliffordswan.com/wp-content/uploads/2025/07/hero-bg.avif" media="screen">
+</head>
+<body id="body" class="home wp-singular page-template-default page page-id-5 wp-theme-ns-core-theme wp-child-theme-ns-clifford-swan-v1 mega-menu-primary mega-menu-secondary">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LS5M49C"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+	<header class=" nav-active transparent-menu">
+		<div class="container header">
+
+			
+
+<div class="logo" style="width:224px; height:auto;">
+	<a id='main-url' href='/'>		<img data-od-xpath="/HTML/BODY/HEADER[@class=&apos; nav-active transparent-menu&apos;]/*[1][self::DIV]/*[1][self::DIV]/*[1][self::A]/*[1][self::IMG]" 
+			id="main-logo" 
+			src="/wp-content/themes/ns-clifford-swan-v1/img/logo-clifford-swan-white.svg" 
+			itemprop="logo" 
+			alt="" />
+		<span id="main-name" class="sr-only"></span>
+	</a></div>
+           
+			<div id="mega-menu-wrap-primary" class="mega-menu-wrap"><div class="mega-menu-toggle"><div class="mega-toggle-blocks-left"></div><div class="mega-toggle-blocks-center"></div><div class="mega-toggle-blocks-right"><div class='mega-toggle-block mega-menu-toggle-animated-block mega-toggle-block-0' id='mega-toggle-block-0'><button aria-controls="mega-menu-primary" aria-expanded="false" aria-haspopup="true" aria-label="Toggle Menu" class="mega-toggle-animated mega-toggle-animated-slider" type="button">
+                  <span class="mega-toggle-animated-box">
+                    <span class="mega-toggle-animated-inner"></span>
+                  </span>
+                </button></div></div></div><ul id="mega-menu-primary" class="mega-menu max-mega-menu mega-menu-horizontal mega-no-js" data-event="hover_intent" data-effect="fade_up" data-effect-speed="200" data-effect-mobile="disabled" data-effect-speed-mobile="0" data-mobile-force-width="body" data-second-click="go" data-document-click="collapse" data-vertical-behaviour="standard" data-breakpoint="1200" data-unbind="true" data-mobile-state="collapse_all" data-mobile-direction="vertical"><li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-menu-megamenu mega-menu-grid mega-align-bottom-left mega-menu-item-609" id="mega-menu-item-609"><a class="mega-menu-link" href="#" aria-expanded="false" aria-controls="mega-sub-menu-609">Services<span class="mega-indicator" aria-hidden="true"></span></a>
+<ul class="mega-sub-menu" role='presentation' id='mega-sub-menu-609'>
+<li class="mega-menu-row" id="mega-menu-609-0">
+	<ul class="mega-sub-menu" style='--columns:12' role='presentation'>
+<li class="mega-menu-column mega-header_title mega-menu-columns-3-of-12 header_title" style="--columns:12; --span:3" id="mega-menu-609-0-0">
+		<ul class="mega-sub-menu">
+<li class="mega-menu-item mega-menu-item-type-widget widget_text mega-menu-item-text-4" id="mega-menu-item-text-4"><h4 class="mega-block-title">Individuals &#038; Families</h4>			<div class="textwidget"><p>We help grow, protect, and transfer wealth across generations.</p>
+<p><a href="https://cliffordswan.com/individuals-and-families/">Learn more</a></p>
+</div>
+		</li>		</ul>
+</li><li class="mega-menu-column mega-menu-columns-3-of-12" style="--columns:12; --span:3" id="mega-menu-609-0-1">
+		<ul class="mega-sub-menu">
+<li class="mega-ns-link-mobile mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-2340 ns-link-mobile" id="mega-menu-item-2340"><a class="mega-menu-link" href="/individuals-and-families/">Individuals & Families</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-has-description mega-menu-item-983" id="mega-menu-item-983"><a class="mega-menu-link" href="https://cliffordswan.com/individuals-and-families/wealth-planning/"><span class="mega-description-group"><span class="mega-menu-title">Wealth Planning</span><span class="mega-menu-description">Create and manage a plan that evolves with you.</span></span></a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-has-description mega-menu-item-980" id="mega-menu-item-980"><a class="mega-menu-link" href="https://cliffordswan.com/individuals-and-families/estate-planning-tax-strategy-page/"><span class="mega-description-group"><span class="mega-menu-title">Estate Planning &amp; Tax Strategy</span><span class="mega-menu-description">Preserve your assets and minimize tax burdens for a better tomorrow.</span></span></a></li>		</ul>
+</li><li class="mega-menu-column mega-menu-columns-3-of-12" style="--columns:12; --span:3" id="mega-menu-609-0-2">
+		<ul class="mega-sub-menu">
+<li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-has-description mega-menu-item-982" id="mega-menu-item-982"><a class="mega-menu-link" href="https://cliffordswan.com/individuals-and-families/portfolio-management/"><span class="mega-description-group"><span class="mega-menu-title">Portfolio Management</span><span class="mega-menu-description">Access individualized portfolios built security by security.</span></span></a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-has-description mega-menu-item-979" id="mega-menu-item-979"><a class="mega-menu-link" href="https://cliffordswan.com/individuals-and-families/legacy-planning-philanthropy/"><span class="mega-description-group"><span class="mega-menu-title">Legacy Planning &amp; Philanthropy</span><span class="mega-menu-description">Align your wealth with your values and empower future generations.</span></span></a></li>		</ul>
+</li><li class="mega-menu-column mega-menu-columns-3-of-12" style="--columns:12; --span:3" id="mega-menu-609-0-3">
+		<ul class="mega-sub-menu">
+<li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-has-description mega-menu-item-981" id="mega-menu-item-981"><a class="mega-menu-link" href="https://cliffordswan.com/individuals-and-families/retirement-planning/"><span class="mega-description-group"><span class="mega-menu-title">Retirement Planning</span><span class="mega-menu-description">Maximize income, extend your savings, and gain a lifetime of confidence.</span></span></a></li>		</ul>
+</li>	</ul>
+</li><li class="mega-menu-row" id="mega-menu-609-1">
+	<ul class="mega-sub-menu" style='--columns:12' role='presentation'>
+<li class="mega-menu-column mega-menu-columns-3-of-12" style="--columns:12; --span:3" id="mega-menu-609-1-0">
+		<ul class="mega-sub-menu">
+<li class="mega-menu-item mega-menu-item-type-widget widget_text mega-menu-item-text-5" id="mega-menu-item-text-5"><h4 class="mega-block-title">Institutions</h4>			<div class="textwidget"><p><span style="font-weight: 400;">We help institutions grow endowments and support impactful planned giving programs.</span></p>
+<p><a href="/institutions/">Learn more</a></p>
+</div>
+		</li>		</ul>
+</li><li class="mega-menu-column mega-menu-columns-3-of-12" style="--columns:12; --span:3" id="mega-menu-609-1-1">
+		<ul class="mega-sub-menu">
+<li class="mega-ns-link-mobile mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-2341 ns-link-mobile" id="mega-menu-item-2341"><a class="mega-menu-link" href="/institutions/">Institutions</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-has-description mega-menu-item-984" id="mega-menu-item-984"><a class="mega-menu-link" href="https://cliffordswan.com/institutions/endowments/"><span class="mega-description-group"><span class="mega-menu-title">Endowments</span><span class="mega-menu-description">Grow and sustain your endowment to support your organization’s mission.</span></span></a></li>		</ul>
+</li><li class="mega-menu-column mega-menu-columns-3-of-12" style="--columns:12; --span:3" id="mega-menu-609-1-2">
+		<ul class="mega-sub-menu">
+<li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-has-description mega-menu-item-985" id="mega-menu-item-985"><a class="mega-menu-link" href="https://cliffordswan.com/institutions/plan-giving/"><span class="mega-description-group"><span class="mega-menu-title">Planned Giving Programs</span><span class="mega-menu-description">Maximize donor impact with precisely administered and invested planned gifts.</span></span></a></li>		</ul>
+</li><li class="mega-menu-column mega-menu-columns-3-of-12" style="--columns:12; --span:3" id="mega-menu-609-1-3"></li>	</ul>
+</li></ul>
+</li><li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-menu-megamenu mega-menu-grid mega-align-bottom-left mega-menu-item-610" id="mega-menu-item-610"><a class="mega-menu-link" href="https://cliffordswan.com/about/" aria-expanded="false" aria-controls="mega-sub-menu-610">About<span class="mega-indicator" aria-hidden="true"></span></a>
+<ul class="mega-sub-menu" role='presentation' id='mega-sub-menu-610'>
+<li class="mega-menu-row" id="mega-menu-610-0">
+	<ul class="mega-sub-menu" style='--columns:12' role='presentation'>
+<li class="mega-menu-column mega-header_title mega-menu-columns-3-of-12 header_title" style="--columns:12; --span:3" id="mega-menu-610-0-0">
+		<ul class="mega-sub-menu">
+<li class="mega-menu-item mega-menu-item-type-widget widget_text mega-menu-item-text-2" id="mega-menu-item-text-2"><h4 class="mega-block-title">About</h4>			<div class="textwidget"><p>Explore who we are, what we stand for, and how we help clients succeed.</p>
+<p><a href="/about/">Learn more</a></p>
+</div>
+		</li>		</ul>
+</li><li class="mega-menu-column mega-menu-columns-3-of-12" style="--columns:12; --span:3" id="mega-menu-610-0-1">
+		<ul class="mega-sub-menu">
+<li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-has-description mega-menu-item-617" id="mega-menu-item-617"><a class="mega-menu-link" href="/about/our-approach/"><span class="mega-description-group"><span class="mega-menu-title">How We Invest</span><span class="mega-menu-description">Learn how fundamentals — not trends — deliver steady, long-term results.</span></span></a></li><li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-has-description mega-menu-item-618" id="mega-menu-item-618"><a class="mega-menu-link" href="/about/careers/"><span class="mega-description-group"><span class="mega-menu-title">Careers</span><span class="mega-menu-description">Join a team dedicated to supporting clients and unlocking peace of mind.</span></span></a></li>		</ul>
+</li><li class="mega-menu-column mega-menu-columns-3-of-12" style="--columns:12; --span:3" id="mega-menu-610-0-2">
+		<ul class="mega-sub-menu">
+<li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-has-description mega-menu-item-619" id="mega-menu-item-619"><a class="mega-menu-link" href="/about/team/"><span class="mega-description-group"><span class="mega-menu-title">Our Team</span><span class="mega-menu-description">Meet a team of experts committed to helping you achieve lasting success.</span></span></a></li>		</ul>
+</li><li class="mega-menu-column mega-menu-columns-3-of-12" style="--columns:12; --span:3" id="mega-menu-610-0-3">
+		<ul class="mega-sub-menu">
+<li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-has-description mega-menu-item-620" id="mega-menu-item-620"><a class="mega-menu-link" href="/about/our-history/"><span class="mega-description-group"><span class="mega-menu-title">Our History</span><span class="mega-menu-description">Discover a legacy of trust and expertise spanning over a century.</span></span></a></li>		</ul>
+</li>	</ul>
+</li></ul>
+</li><li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-menu-megamenu mega-menu-grid mega-align-bottom-left mega-menu-item-611" id="mega-menu-item-611"><a class="mega-menu-link" href="https://cliffordswan.com/learn/" aria-expanded="false" aria-controls="mega-sub-menu-611">Perspectives<span class="mega-indicator" aria-hidden="true"></span></a>
+<ul class="mega-sub-menu" role='presentation' id='mega-sub-menu-611'>
+<li class="mega-menu-row" id="mega-menu-611-0">
+	<ul class="mega-sub-menu" style='--columns:12' role='presentation'>
+<li class="mega-menu-column mega-header_title mega-menu-columns-2-of-12 header_title" style="--columns:12; --span:2" id="mega-menu-611-0-0">
+		<ul class="mega-sub-menu">
+<li class="mega-menu-item mega-menu-item-type-widget widget_text mega-menu-item-text-6" id="mega-menu-item-text-6"><h4 class="mega-block-title">Perspectives</h4>			<div class="textwidget"><p><span style="font-weight: 400;">Uncover our expert insights and strategies to guide your financial decision-making.</span></p>
+<p><a href="https://cliffordswan.com/learn/">Learn more</a></p>
+</div>
+		</li>		</ul>
+</li><li class="mega-menu-column mega-menu-columns-1-of-12" style="--columns:12; --span:1" id="mega-menu-611-0-1"></li><li class="mega-menu-column mega-menu-columns-3-of-12" style="--columns:12; --span:3" id="mega-menu-611-0-2">
+		<ul class="mega-sub-menu">
+<li class="mega-menu-item mega-menu-item-type-taxonomy mega-menu-item-object-category mega-menu-item-1497" id="mega-menu-item-1497"><a class="mega-menu-link" href="https://cliffordswan.com/category/market-commentary/">Market Commentary</a></li><li class="mega-menu-item mega-menu-item-type-taxonomy mega-menu-item-object-category mega-menu-item-1500" id="mega-menu-item-1500"><a class="mega-menu-link" href="https://cliffordswan.com/category/investment-management/">Investment Management</a></li><li class="mega-menu-item mega-menu-item-type-taxonomy mega-menu-item-object-category mega-menu-item-1499" id="mega-menu-item-1499"><a class="mega-menu-link" href="https://cliffordswan.com/category/wealth-planning/">Wealth Planning</a></li>		</ul>
+</li><li class="mega-menu-column mega-menu-columns-2-of-12" style="--columns:12; --span:2" id="mega-menu-611-0-3">
+		<ul class="mega-sub-menu">
+<li class="mega-menu-item mega-menu-item-type-taxonomy mega-menu-item-object-category mega-menu-item-1498" id="mega-menu-item-1498"><a class="mega-menu-link" href="https://cliffordswan.com/category/company-news/">Company News</a></li>		</ul>
+</li><li class="mega-menu-column mega-menu-columns-1-of-12" style="--columns:12; --span:1" id="mega-menu-611-0-4"></li><li class="mega-menu-column mega-menu-columns-3-of-12" style="--columns:12; --span:3" id="mega-menu-611-0-5">
+		<ul class="mega-sub-menu">
+<li class="mega-menu-item mega-menu-item-type-widget widget_recent_entries mega-menu-item-recent-posts-2" id="mega-menu-item-recent-posts-2">
+		
+		<h4 class="mega-block-title">Recent Posts</h4>
+		<ul>
+											<li>
+					<a href="https://cliffordswan.com/market-commentary/the-warsh-era-less-fed-more-market-volatility/">The Warsh Era: Less Fed, More Market Volatility</a>
+									</li>
+											<li>
+					<a href="https://cliffordswan.com/company-news/celebrating-our-2026-summer-interns/">Celebrating Our Summer Interns</a>
+									</li>
+					</ul>
+
+		</li>		</ul>
+</li>	</ul>
+</li></ul>
+</li><li class="mega-hide-desktop mega-login-menu mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-align-bottom-left mega-menu-flyout mega-menu-item-665 hide-desktop login-menu" id="mega-menu-item-665"><a class="mega-menu-link" href="#" aria-expanded="false" aria-controls="mega-sub-menu-665">Login<span class="mega-indicator" aria-hidden="true"></span></a>
+<ul class="mega-sub-menu" id='mega-sub-menu-665'>
+<li class="mega-sub-title mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-666 sub-title" id="mega-menu-item-666"><a class="mega-menu-link">Personal Reports and Account Information:</a></li><li class="mega-openPopup mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-667 openPopup" id="mega-menu-item-667"><a class="mega-menu-link" href="https://auth.sharefile.io/cliffordswan/login?returnUrl=%2fconnect%2fauthorize%2fcallback%3fclient_id%3dDzi4UPUAg5l8beKdioecdcnmHUTWWln6%26state%3dd3JL1lU0s0DooPH47VZBgw--%26acr_values%3dtenant%253Acliffordswan%26response_type%3dcode%26redirect_uri%3dhttps%253A%252F%252Fcliffordswan.sharefile.com%252Flogin%252Foauthlogin%26scope%3dsharefile%253Arestapi%253Av3%2520sharefile%253Arestapi%253Av3-internal%2520offline_access%2520openid">Clifford Swan Management Reports</a></li><li class="mega-sub-title mega-second mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-668 sub-title second" id="mega-menu-item-668"><a class="mega-menu-link" href="#">Other Financial Institutions:</a></li><li class="mega-openPopup mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-669 openPopup" id="mega-menu-item-669"><a class="mega-menu-link" href="#">City National Bank</a></li><li class="mega-openPopup mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-670 openPopup" id="mega-menu-item-670"><a class="mega-menu-link" href="https://client.schwab.com/Areas/Access/Login?&#038;kc=y&#038;sim=y">Charles Schwab-Signature Alliance</a></li><li class="mega-openPopup mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-671 openPopup" id="mega-menu-item-671"><a class="mega-menu-link" href="#">Fidelity Investments</a></li><li class="mega-openPopup mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-672 openPopup" id="mega-menu-item-672"><a class="mega-menu-link" href="#">Union Bank of California</a></li></ul>
+</li><li class="mega-hide-desktop mega-btn-general mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-810 hide-desktop btn-general" id="mega-menu-item-810"><a class="mega-menu-link" href="/contact/">Get in Touch</a></li><li class="mega-search mega-hide-desktop mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-674 search hide-desktop" id="mega-menu-item-674"><a class="mega-menu-link" href="#">Search</a></li></ul></div>			<div class="menu-search">
+			<div id="mega-menu-wrap-secondary" class="mega-menu-wrap"><div class="mega-menu-toggle"><div class="mega-toggle-blocks-left"></div><div class="mega-toggle-blocks-center"></div><div class="mega-toggle-blocks-right"><div class='mega-toggle-block mega-menu-toggle-animated-block mega-toggle-block-0' id='mega-toggle-block-0'><button aria-controls="mega-menu-secondary" aria-expanded="false" aria-haspopup="true" aria-label="Toggle Menu" class="mega-toggle-animated mega-toggle-animated-slider" type="button">
+                  <span class="mega-toggle-animated-box">
+                    <span class="mega-toggle-animated-inner"></span>
+                  </span>
+                </button></div></div></div><ul id="mega-menu-secondary" class="mega-menu max-mega-menu mega-menu-horizontal mega-no-js" data-event="hover_intent" data-effect="fade_up" data-effect-speed="200" data-effect-mobile="disabled" data-effect-speed-mobile="0" data-mobile-force-width="body" data-second-click="go" data-document-click="collapse" data-vertical-behaviour="standard" data-breakpoint="1200" data-unbind="true" data-mobile-state="collapse_all" data-mobile-direction="vertical"><li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-align-bottom-left mega-menu-flyout mega-menu-item-613" id="mega-menu-item-613"><a class="mega-menu-link" href="#" aria-expanded="false" aria-controls="mega-sub-menu-613">Login<span class="mega-indicator" aria-hidden="true"></span></a>
+<ul class="mega-sub-menu" id='mega-sub-menu-613'>
+<li class="mega-sub-title mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-675 sub-title" id="mega-menu-item-675"><a target="_blank" class="mega-menu-link" href="#">Clifford Swan Reports and Information:</a></li><li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-4101" id="mega-menu-item-4101"><a class="mega-menu-link" href="https://login.orionadvisor.com/">Client Account Login</a></li><li class="mega-openPopup mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-676 openPopup" id="mega-menu-item-676"><a target="_blank" class="mega-menu-link" href="https://cliffordswan.sharefile.com/Authentication/Login">Planned Giving Clients</a></li><li class="mega-sub-title mega-second mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-677 sub-title second" id="mega-menu-item-677"><a target="_blank" class="mega-menu-link" href="#">Other Financial Institutions:</a></li><li class="mega-openPopup mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-678 openPopup" id="mega-menu-item-678"><a target="_blank" class="mega-menu-link" href="https://cno.cnb.com/login/">City National Bank</a></li><li class="mega-openPopup mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-679 openPopup" id="mega-menu-item-679"><a target="_blank" class="mega-menu-link" href="http://www.schwaballiance.com/">Charles Schwab-Signature Alliance</a></li><li class="mega-openPopup mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-680 openPopup" id="mega-menu-item-680"><a target="_blank" class="mega-menu-link" href="https://digital.fidelity.com/prgw/digital/login/full-page">Fidelity Investments</a></li></ul>
+</li><li class="mega-btn-general mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-614 btn-general" id="mega-menu-item-614"><a class="mega-menu-link" href="https://cliffordswan.com/contact/">Get in Touch</a></li></ul></div>			<div class="search-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8.362 0C12.9726 0 16.724 3.75088 16.724 8.36366C16.724 10.3548 16.0222 12.2375 14.7671 13.7339L19.7848 18.7485C20.0457 19.0095 20.0694 19.4151 19.8559 19.7023L19.7848 19.7847C19.6448 19.9247 19.4597 20 19.2647 20C19.0697 20 18.8846 19.9247 18.7446 19.7847L13.7298 14.7688L13.6613 14.828C12.2598 15.9784 10.5247 16.65 8.68727 16.721L8.362 16.7273C3.75138 16.7273 0 12.9764 0 8.36366C0 3.75088 3.75138 0 8.362 0ZM8.362 1.46681C4.56151 1.46681 1.46661 4.56235 1.46661 8.36366C1.46661 12.165 4.56151 15.2605 8.362 15.2605C12.1625 15.2605 15.2574 12.165 15.2574 8.36366C15.2574 4.55975 12.1639 1.46681 8.362 1.46681Z" fill="white"/>
+</svg></div>
+			<div class="search-icon-hover"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="20" cy="20" r="20" fill="#003766"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.362 10C22.9726 10 26.724 13.7509 26.724 18.3637C26.724 20.3548 26.0222 22.2375 24.7671 23.7339L29.7848 28.7485C30.0457 29.0095 30.0694 29.4151 29.8559 29.7023L29.7848 29.7847C29.6448 29.9247 29.4597 30 29.2647 30C29.0697 30 28.8846 29.9247 28.7446 29.7847L23.7298 24.7688L23.6613 24.828C22.2598 25.9784 20.5247 26.65 18.6873 26.721L18.362 26.7273C13.7514 26.7273 10 22.9764 10 18.3637C10 13.7509 13.7514 10 18.362 10ZM18.362 11.4668C14.5615 11.4668 11.4666 14.5623 11.4666 18.3637C11.4666 22.165 14.5615 25.2605 18.362 25.2605C22.1625 25.2605 25.2574 22.165 25.2574 18.3637C25.2574 14.5598 22.1639 11.4668 18.362 11.4668Z" fill="white"/>
+</svg></div>
+			</div>
+		</div>
+	</header>
+	<div id="hero-search">
+		<div class="container container-search">
+			<form role="search" method="get" id="searchform" class="searchform" action="https://cliffordswan.com/">
+				<div class="search-row">
+					<div class="search-bar">
+					<label class="screen-reader-text" for="s"></label>
+					<input type="text" placeholder="Search..." value="" name="s" id="s" />
+					<button type="submit"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8.362 0C12.9726 0 16.724 3.75088 16.724 8.36366C16.724 10.3548 16.0222 12.2375 14.7671 13.7339L19.7848 18.7485C20.0457 19.0095 20.0694 19.4151 19.8559 19.7023L19.7848 19.7847C19.6448 19.9247 19.4597 20 19.2647 20C19.0697 20 18.8846 19.9247 18.7446 19.7847L13.7298 14.7688L13.6613 14.828C12.2598 15.9784 10.5247 16.65 8.68727 16.721L8.362 16.7273C3.75138 16.7273 0 12.9764 0 8.36366C0 3.75088 3.75138 0 8.362 0ZM8.362 1.46681C4.56151 1.46681 1.46661 4.56235 1.46661 8.36366C1.46661 12.165 4.56151 15.2605 8.362 15.2605C12.1625 15.2605 15.2574 12.165 15.2574 8.36366C15.2574 4.55975 12.1639 1.46681 8.362 1.46681Z" fill="#003766"/>
+</svg></button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+	<div id="popup" class="popup">
+        <div class="popup-content">
+            <span id="closePopup" class="close"></span>
+            <h4>Navigating away from Clifford Swan</h4>
+            <p>You are about to leave the Clifford Swan website. We are not responsible for the content or accuracy of information on any third-party websites nor do we monitor or endorse such websites. If you would like to leave the Clifford Swan website and visit the third-party website, please select “Continue” below.</p>
+			<div class="popup-buttons">
+				<a href="/" class="btn filled">Return to Clifford Swan</a>
+				<a href="" target="_blank" class="btn ghost continue">Continue</a>
+			</div>
+        </div>
+    </div>
+	<!--<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+	<script>
+		AOS.init();
+	</script>-->
+	<script>
+        jQuery(document).ready(function ($) {
+
+            $('#close-popup').on('click', function () {
+                $('#log-popup').fadeOut();
+            });
+
+			$('.search-icon').on("click",function(){
+				$('#hero-search').toggleClass( "show-search" );
+				$(this).toggleClass( "change-icon" );
+					/*var htmlString = $( '.search-icon-hover').html();
+  					$( this ).html( htmlString );*/
+			});
+
+			var clonar_search = $( "#searchform" ).clone();
+			//$( '.search' ).html( clonar_search );
+		});
+	</script>
+<main>
+		<section>
+    	        	
+        <div class="ns-hero-home">
+            <img data-od-fetchpriority-already-added data-od-xpath="/HTML/BODY/MAIN/*[1][self::SECTION]/*[1][self::DIV]/*[1][self::IMG]" decoding="async" src="https://cliffordswan.com/wp-content/uploads/2025/07/hero-bg.avif" fetchpriority="high" />            <div class="container">
+                <div class="hero-home-content">
+                    <h1>Wisdom for Generations. Peace of Mind Today.™</h1>
+<h3>Our focus is your financial success.</h3>
+<p><span style="font-weight: 400;">Preserving wealth in changing markets, navigating complex financial situations, planning for the future while addressing the needs of today — you don’t have to tackle these challenges alone. Your financial well-being is personal and primary to us. Together, we can provide peace of mind for generations.  </span></p>
+                </div>
+                <div class="buttons">
+                                <form class="hero-home-btn" action="https://cliffordswan.com/individuals-and-families/" target="_self" ><button role="link" >Explore our services<br><svg width="36" height="18" viewBox="0 0 36 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M35.9981 8.98609C35.9981 8.98609 35.9981 8.98058 35.9963 8.97782C35.9935 8.97138 35.9898 8.96494 35.9843 8.96035L35.755 8.73139L35.3692 8.34612L27.0292 0.0172407C27.0062 -0.00574691 26.9703 -0.00574691 26.9473 0.0172407L26.3294 0.63239C26.3073 0.654458 26.3073 0.691238 26.3294 0.714226L34.1344 8.50795H0.0580125C0.0257833 8.50795 0 8.5337 0 8.56496V9.43481C0 9.46699 0.0257833 9.49182 0.0580125 9.49182H34.1381L26.3321 17.2865C26.3091 17.3095 26.3091 17.3453 26.3321 17.3683L26.9482 17.9834C26.9703 18.0055 27.0071 18.0055 27.0301 17.9834L35.3674 9.65825L35.9843 9.04218C35.9991 9.02747 36.0027 9.00724 35.9981 8.98885V8.98609Z" fill="white"/>
+    </svg></button></form>                                <form class="hero-home-btn" action="https://cliffordswan.com/contact/" target="_self" ><button role="link" >Tell your story<br><svg width="36" height="18" viewBox="0 0 36 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M35.9981 8.98609C35.9981 8.98609 35.9981 8.98058 35.9963 8.97782C35.9935 8.97138 35.9898 8.96494 35.9843 8.96035L35.755 8.73139L35.3692 8.34612L27.0292 0.0172407C27.0062 -0.00574691 26.9703 -0.00574691 26.9473 0.0172407L26.3294 0.63239C26.3073 0.654458 26.3073 0.691238 26.3294 0.714226L34.1344 8.50795H0.0580125C0.0257833 8.50795 0 8.5337 0 8.56496V9.43481C0 9.46699 0.0257833 9.49182 0.0580125 9.49182H34.1381L26.3321 17.2865C26.3091 17.3095 26.3091 17.3453 26.3321 17.3683L26.9482 17.9834C26.9703 18.0055 27.0071 18.0055 27.0301 17.9834L35.3674 9.65825L35.9843 9.04218C35.9991 9.02747 36.0027 9.00724 35.9981 8.98885V8.98609Z" fill="white"/>
+    </svg></button></form>                                                </div>
+                <div class="curve"><img data-od-xpath="/HTML/BODY/MAIN/*[1][self::SECTION]/*[1][self::DIV]/*[2][self::DIV]/*[3][self::DIV]/*[1][self::IMG]" decoding="async" src="/wp-content/themes/ns-clifford-swan-v1/img/hero-curve.png"></div>
+            </div>
+        </div>
+    
+
+          <div id="" class="intro-links-section container">
+        <div class="image-container">
+          <figure class="intro-links-image">
+            <span><img data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[1][self::SECTION]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::FIGURE]/*[1][self::SPAN]/*[1][self::IMG]" decoding="async" src="https://cliffordswan.com/wp-content/uploads/2024/04/badge-established-1915.svg"  /></span>
+          </figure>
+        </div>
+        <div class="links-container">
+          <h3 class="links-container-title">
+            How can we help?          </h3>
+
+                      <div class="links">
+              <ul>
+                                  <li>
+                    <a href="https://cliffordswan.com/individuals-and-families/"
+                      target="">I am looking for help protecting and growing my family’s wealth.</a>
+                  </li>
+                                  <li>
+                    <a href="https://cliffordswan.com/institutions/"
+                      target="">I need an investment manager that understands my nonprofit’s mission. </a>
+                  </li>
+                                  <li>
+                    <a href="https://cliffordswan.com/about/our-approach/"
+                      target="">I want to understand how you construct portfolios.</a>
+                  </li>
+                                  <li>
+                    <a href="https://cliffordswan.com/learn/"
+                      target="">I’d like to explore your educational resources. </a>
+                  </li>
+                              </ul>
+            </div>
+                  </div>
+      </div>
+      
+
+      <section id="" class="intro-highlights container">
+        <div class="intro-highlights-container">
+          <figure class="intro-highlights-image" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1100">
+            <img data-od-xpath="/HTML/BODY/MAIN/*[1][self::SECTION]/*[3][self::SECTION]/*[1][self::DIV]/*[1][self::FIGURE]/*[1][self::IMG]" decoding="async" src="https://cliffordswan.com/wp-content/uploads/2025/07/Tues-Lifestyle_2641-1-e1736884454905.avif" alt="" loading="lazy">
+          </figure>
+          <div class="intro-highlights-content" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1100">
+            <h3 data-pm-slice="1 1 [&quot;list&quot;,{},&quot;list_item&quot;,{&quot;indent&quot;:1,&quot;type&quot;:&quot;bulleted&quot;}]">The Clifford Swan Difference</h3>
+<h4>Our approach is holistic and specific to you.</h4>
+<p><i></i><span style="font-weight: 400;">We are independently owned, with no outside influences or products to sell. This allows us the freedom to design and refine custom wealth strategies that support your goals through every phase of life. We combine rigorous investment research with comprehensive financial counseling and skilled portfolio management to navigate today’s complex world and evolve your wealth solutions.</span></p>
+<p><span style="font-weight: 400;">Simply put, your priorities and concerns are our own — ensuring a lasting and meaningful impact on your wealth and legacy. </span></p>
+            <div class="multiple-buttons">
+                                                                    <form class="button" action="https://cliffordswan.com/about/" target="_self">
+                      <button role="link" class="learn about us filled">
+                        Learn about us                      </button>
+                    </form>
+                                                                        <form class="button" action="https://cliffordswan.com/about/team/" target="_self">
+                      <button role="link" class="meet our team ghost">
+                        Meet our team                      </button>
+                    </form>
+                                                            </div>
+          </div>
+        </div>
+                  <div class="highlights">
+                          <div class="highlight" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1100">
+                <p class="highlight-title">
+                  110+ years                </p>
+                <span class="highlight-label">
+                  Serving affluent individuals and families                 </span>
+              </div>
+                          <div class="highlight" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1100">
+                <p class="highlight-title">
+                  60+ years                </p>
+                <span class="highlight-label">
+                  Serving nonprofit organizations                </span>
+              </div>
+                          <div class="highlight" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1100">
+                <p class="highlight-title">
+                  100%                </p>
+                <span class="highlight-label">
+                  Employee-owned                </span>
+              </div>
+                          <div class="highlight" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1100">
+                <p class="highlight-title">
+                  $4.6B                </p>
+                <span class="highlight-label">
+                  Assets under management <br> (as of June 30, 2026)                </span>
+              </div>
+                      </div>
+              </section>
+    
+
+
+    <div class="">
+        <section class="ns-text-highlight container">
+            <div class="content-row">
+                <div class="content-left">
+                    <h2>Why Clifford Swan?</h2>
+<h4 class="heading-color-two big"><em>We are fiduciaries intent on helping you sleep well at night.</em></h4>
+<p><span style="font-weight: 400;">Since our founding in 1915, we have committed to placing client interests ahead of all other considerations. We care deeply about financial education and promise to work closely with you at each step of your journey, sharing information about financial concepts and imparting investment knowledge to every generation. </span></p>
+<p><span style="font-weight: 400;">By managing your wealth with an independent vision, long-term strategy, and absolute commitment to achieving your goals, we can provide </span><b>enduring peace of mind</b><span style="font-weight: 400;">. </span></p>
+                    <div class="multiple-buttons">
+                        <form class="button" action="https://cliffordswan.com/about/" target="_self" ><button class="filled" role="link" >What sets us apart</button></form>
+                        <form class="button" action="https://cliffordswan.com/about/our-history/" target="_self" ><button class="filled" role="link" >Discover our history</button></form>                    </div>
+                </div>
+                                    <div class="content-right">
+                                            </div>
+                                
+            </div>
+        </section>
+    </div>
+    
+
+                    <div class="text-cards-section ns-padding-80">
+                <div class="container">
+                    <div class="text-cards-container">
+                        <div class="text-cards-content">
+                            <p>
+                                <h3>Who Our Clients Are</h3>
+<ul>
+<li>Affluent Individuals, Families, and Private Foundations</li>
+<li>Nonprofit Organizations — Endowments and Planned Giving Programs</li>
+<li>Professional Trustees</li>
+<li>Business Owners and Private Pension Plans</li>
+</ul>
+<p>While our firm is based in Pasadena, California, our clients live nearby and across the country in cities large and small, in communities urban and rural, and represent a diverse collection of individuals, families, and institutions. They come from varied backgrounds with their own unique stories, goals, and dreams. <a href="#">Yet, Clifford Swan clients share several commonalities.</a></p>
+                            </p>
+                        </div>
+                        <div class="cards-container">
+                                                                                                <div class="card">
+                                        <img data-od-xpath="/HTML/BODY/MAIN/*[1][self::SECTION]/*[5][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" decoding="async" class="card-icon" src="https://cliffordswan.com/wp-content/uploads/2024/03/protect-1.svg" loading="lazy" alt="icon" />
+                                        <h5 class="card-title">Financially Established</h5>
+                                        <p class="card-content">Our clients are financially established, having accumulated significant wealth.</p>
+                                    </div>
+                                                                    <div class="card">
+                                        <img data-od-xpath="/HTML/BODY/MAIN/*[1][self::SECTION]/*[5][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[2][self::DIV]/*[1][self::IMG]" decoding="async" class="card-icon" src="https://cliffordswan.com/wp-content/uploads/2024/03/plan-1.svg" loading="lazy" alt="icon" />
+                                        <h5 class="card-title">Forward Thinking</h5>
+                                        <p class="card-content">Many come to us at a time of change, whether personally or professionally, with goals that often span multiple generations.</p>
+                                    </div>
+                                                                    <div class="card">
+                                        <img data-od-xpath="/HTML/BODY/MAIN/*[1][self::SECTION]/*[5][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[3][self::DIV]/*[1][self::IMG]" decoding="async" class="card-icon" src="https://cliffordswan.com/wp-content/uploads/2024/03/invest-1.svg" loading="lazy" alt="icon" />
+                                        <h5 class="card-title">Purposeful Investors</h5>
+                                        <p class="card-content">They share a strong desire to grow and protect their wealth in a thoughtful, clear way,  and value having a personal trusted advisor.</p>
+                                    </div>
+                                                                                    </div>
+                    </div>
+                </div>
+            </div>
+            
+
+
+            <section class="services-block">
+            <div class="container">
+                            <div class="block-title">
+                    <h5 class="heading-color-two">Services</h5>                </div>
+                                    <div class="service-item">
+                                    <div class="right-container" >
+                        <div class="image-container-right ns-animate">
+                            <figure>
+                                <img data-od-xpath="/HTML/BODY/MAIN/*[2][self::SECTION]/*[1][self::DIV]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[1][self::FIGURE]/*[1][self::IMG]" decoding="async" src="https://cliffordswan.com/wp-content/uploads/2024/03/img-home-services-individuals-families-620.jpg" alt="" loading="lazy">
+                            </figure>
+                        </div>
+                        <div class="text-container-right">
+                                                    <div class="service-title">
+                                <h3 class="heading-color-two">Individuals &#038; Families</h3>
+                            </div>
+                        
+                            <div class="content ns-animate"><p><span style="font-weight: 400;">We provide investment and planning solutions centered on your unique needs and values. A coordinated approach to wealth management helps not only build wealth but also protect what matters most to you — including the future and legacy you envision. </span></p>
+</div>
+
+                                                    <div class="service-links">
+                                <ul>
+                                                            <li>
+                                    <a href="https://cliffordswan.com/individuals-and-families/wealth-planning/" target="">Wealth Planning </a>
+                                </li>
+                                                            <li>
+                                    <a href="https://cliffordswan.com/individuals-and-families/portfolio-management/" target="">Portfolio Management</a>
+                                </li>
+                                                            <li>
+                                    <a href="https://cliffordswan.com/individuals-and-families/retirement-planning/" target="">Retirement Planning</a>
+                                </li>
+                                                            <li>
+                                    <a href="https://cliffordswan.com/individuals-and-families/estate-planning-tax-strategy-page/" target="">Estate Planning &#038; Tax Strategy </a>
+                                </li>
+                                                            <li>
+                                    <a href="https://cliffordswan.com/individuals-and-families/legacy-planning-philanthropy/" target="">Legacy Planning &#038; Philanthropy </a>
+                                </li>
+                                                            </ul>
+                            </div>
+                        
+                                                    <div class="cta-btn">
+                                                            <a href="https://cliffordswan.com/individuals-and-families/" class="btn primary">How we can help</a>
+                                                        </div>
+                                                </div>
+                    </div>
+                                </div>
+                                    <div class="service-item">
+                                    <div class="left-container" >
+                        <div class="image-container-left ns-animate">
+                            <figure>
+                                <img data-od-xpath="/HTML/BODY/MAIN/*[2][self::SECTION]/*[1][self::DIV]/*[3][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[1][self::FIGURE]/*[1][self::IMG]" decoding="async" src="https://cliffordswan.com/wp-content/uploads/2025/07/img-home-services-institutions-620.avif" alt="" loading="lazy">
+                            </figure>
+                        </div>
+                        <div class="text-container-left">
+                                                    <div class="service-title">
+                                <h3 class="heading-color-two">Institutions</h3>
+                            </div>
+                        
+                            <div class="content ns-animate"><p><span style="font-weight: 400;">Our commitment to nonprofit organizations began in 1962 when we first provided endowment investment management services. </span></p>
+<p>&nbsp;</p>
+<p><span style="font-weight: 400;">Today, in addition to asset allocation and portfolio implementation, we offer a consultative approach to board governance and best practice concerns, including reviewing investment, spending, and gift acceptance policies to bolster your organization’s mission. </span></p>
+<p>&nbsp;</p>
+<p><span style="font-weight: 400;">For organizations with planned giving programs, our comprehensive turnkey services include investment management, administration, and donor support.</span></p>
+</div>
+
+                                                    <div class="service-links">
+                                <ul>
+                                                            <li>
+                                    <a href="https://cliffordswan.com/institutions/endowments/" target="">Endowments</a>
+                                </li>
+                                                            <li>
+                                    <a href="https://cliffordswan.com/institutions/plan-giving/" target="">Planned Giving Programs</a>
+                                </li>
+                                                            </ul>
+                            </div>
+                        
+                                                    <div class="cta-btn">
+                                                            <a href="https://cliffordswan.com/institutions/" class="btn primary">Explore our institutional services</a>
+                                                        </div>
+                                                </div>
+                    </div>
+                                </div>
+                                </div>
+        </section>
+    
+
+
+
+
+      <section class="ns-latest-insights">
+        <div class="container top-insights">
+          <div class="title">
+            <h3 class="heading-color-two">Our Latest Thinking</h3>
+          </div>
+          <div class="view-all-button">
+            <form class="button" action="https://cliffordswan.com/learn/" target="_self" ><button class="filled" role="link" >View all</button></form>
+          </div>
+        </div>
+        <div class="container featured-insights">
+          <div class="featured-post">
+                        <div class="featured-content">
+              <h5></h5>
+              <a href="https://cliffordswan.com/market-commentary/the-warsh-era-less-fed-more-market-volatility/">
+                <h3 class="small heading-color-two">The Warsh Era: Less Fed, More Market Volatility</h3>
+              </a>
+              <p>A lot has changed in the financial markets over the last seven months, including the transition to the Warsh Federal Reserve era. When President Trump nominated Kevin Warsh to succeed Jerome Powell as Federal Reserve chair at the beginning of the year, there was wide anticipation that Warsh would be hawkish and narrowly focused, prioritizing [&hellip;]</p>
+              <div class="author">
+                <div class="images">
+                                        <div class="author-images">
+                        <img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[4][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-1" src="https://cliffordswan.com/wp-content/uploads/2025/01/Website-Photos-Team-Members-2-150x150.png">
+                      </div>
+                                      </div>
+                <div class="names">
+                                      <div class="author-images">
+                        <img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[4][self::DIV]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-1" src="https://cliffordswan.com/wp-content/uploads/2025/01/Website-Photos-Team-Members-2-150x150.png">
+                      </div>
+                    <div class="author-names">
+                      <small class="name-1">Randall L. Zaharia, CFA, CAIA®</small>
+                    </div>
+                                    </div>
+              </div>
+            </div>
+            <div class="featured-image">
+                              <a href="https://cliffordswan.com/market-commentary/the-warsh-era-less-fed-more-market-volatility/">
+                  <img data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[2][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[1][self::A]/*[1][self::IMG]" decoding="async" src="https://cliffordswan.com/wp-content/uploads/2026/09/Federal-Reserve-Building-scaled.webp" loading="lazy">
+                </a>
+                          </div>
+          </div>
+        </div>
+
+        <div class="container latest-insights hide-tablet">
+          <div class="latest-row">
+            <div class="left-insights">
+                              <div class="featured-row row-1">
+                  <div class="featured-image">
+                     <a href="https://cliffordswan.com/investment-management/managing-a-concentrated-stock-position/"> <img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[3][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[1][self::A]/*[1][self::IMG]" fetchpriority="low" decoding="async"
+                          src="https://cliffordswan.com/wp-content/uploads/2026/09/Artboard-1.webp" ></a>                  </div>
+                  <div class="featured-content">
+                    <h5></h5>
+                    <a href="https://cliffordswan.com/investment-management/managing-a-concentrated-stock-position/">
+                      <h4 class="heading-color-two">Managing a Concentrated Stock Position</h4>
+                    </a>
+                    <p>Strong market performance from industry leaders like Nvidia and Apple, alongside the public market debut of high-profile companies like SpaceX, has brought portfolio concentration top of mind for many investors. Whether a large position came from years of patient holding, an inheritance, founding a company, or equity compensation earned over a career, single-stock growth is [&hellip;]</p>
+
+                    <div class="author">
+                      <div class="images">
+                                                  <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[3][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-1"
+                              src="https://cliffordswan.com/wp-content/uploads/2025/09/Elliott2-150x150.webp"></div>
+                                                </div>
+                      <div class="names">
+                                                  <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[3][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-1"
+                              src="https://cliffordswan.com/wp-content/uploads/2025/09/Elliott2-150x150.webp"></div>
+                          <div class="author-names"><small
+                              class="name-1">Elliott C. Hollingsworth</small></div>
+                                                </div>
+                    </div>
+                  </div>
+                </div>
+                              <div class="featured-row row-2">
+                  <div class="featured-image">
+                     <a href="https://cliffordswan.com/company-news/celebrating-our-2026-summer-interns/"> <img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[3][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::A]/*[1][self::IMG]" fetchpriority="low" decoding="async"
+                          src="https://cliffordswan.com/wp-content/uploads/2026/09/Interns-Blog-v2-scaled.webp" ></a>                  </div>
+                  <div class="featured-content">
+                    <h5></h5>
+                    <a href="https://cliffordswan.com/company-news/celebrating-our-2026-summer-interns/">
+                      <h4 class="heading-color-two">Celebrating Our Summer Interns</h4>
+                    </a>
+                    <p>This summer marked the eleventh year of our annual wealth management internship program. We were delighted to welcome rising college seniors Allison Erickson and Gyury Lee, who were selected from a competitive pool of applicants. Our rotational program provides undergraduates with hands-on experience across all aspects of our firm, from securities analysis and investment counseling [&hellip;]</p>
+
+                    <div class="author">
+                      <div class="images">
+                                                  <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[3][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-1"
+                              src="https://cliffordswan.com/wp-content/uploads/2024/12/CS_Icon_Round_Color-150x150.png"></div>
+                                                </div>
+                      <div class="names">
+                                                  <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[3][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-1"
+                              src="https://cliffordswan.com/wp-content/uploads/2024/12/CS_Icon_Round_Color-150x150.png"></div>
+                          <div class="author-names"><small
+                              class="name-1">Clifford Swan</small></div>
+                                                </div>
+                    </div>
+                  </div>
+                </div>
+                          </div>
+            <div class="right-insights">
+                            <div class="featured-image">
+                 <a href="https://cliffordswan.com/wealth-planning/charitable-gift-annuity-programs-what-it-takes-to-keep-the-promise/"> <img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[3][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::A]/*[1][self::IMG]" fetchpriority="low" decoding="async"
+                      src="https://cliffordswan.com/wp-content/uploads/2026/05/Website-Blog-Post_Final2.webp" ></a>              </div>
+              <div class="featured-content">
+                <h5></h5>
+                <a href="https://cliffordswan.com/wealth-planning/charitable-gift-annuity-programs-what-it-takes-to-keep-the-promise/">
+                  <h4 class="heading-color-two">Charitable Gift Annuity Programs: What It Takes to Keep the Promise</h4>
+                </a>
+                <p>By combining charitable intent with tax-advantaged lifetime income, a charitable gift annuity (CGA) can work very well for the right donor and for the right nonprofit. But a well-designed gift is only the beginning. Behind every CGA is a contractual payment obligation that a nonprofit must honor for the life of the annuitant, regardless of [&hellip;]</p>
+                <div class="author">
+                  <div class="images">
+                                          <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[3][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-1"
+                          src="https://cliffordswan.com/wp-content/uploads/2025/03/Website-Photos-Team-Members10-150x150.png"></div>
+                                            <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[3][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-2"
+                          src="https://cliffordswan.com/wp-content/uploads/2025/01/George-150x150.webp"></div>
+                                        </div>
+                  <div class="names">
+                                          <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[3][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-2"
+                          src="https://cliffordswan.com/wp-content/uploads/2025/03/Website-Photos-Team-Members10-150x150.png"></div>
+                      <div class="author-names"><small>David J. Nelson, CPA </small></div>
+                                            <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[3][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[2][self::DIV]/*[3][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-2"
+                          src="https://cliffordswan.com/wp-content/uploads/2025/01/George-150x150.webp"></div>
+                      <div class="author-names"><small>George E. Hasbun, CFP®</small></div>
+                                        </div>
+                </div>
+              </div>
+
+                          </div>
+          </div>
+        </div>
+        <div class="container latest-insights show-tablet">
+          <div class="two-columns">
+                          <div class="featured-row row-1">
+                <div class="featured-image">
+                   <a href="https://cliffordswan.com/investment-management/managing-a-concentrated-stock-position/"> <img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[4][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[1][self::A]/*[1][self::IMG]" fetchpriority="low" decoding="async"
+                        src="https://cliffordswan.com/wp-content/uploads/2026/09/Artboard-1.webp" ></a>                </div>
+                <div class="featured-content">
+                  <h5></h5>
+                  <a href="https://cliffordswan.com/investment-management/managing-a-concentrated-stock-position/">
+                    <h4 class="heading-color-two">Managing a Concentrated Stock Position</h4>
+                  </a>
+                  <p>Strong market performance from industry leaders like Nvidia and Apple, alongside the public market debut of high-profile companies like SpaceX, has brought portfolio concentration top of mind for many investors. Whether a large position came from years of patient holding, an inheritance, founding a company, or equity compensation earned over a career, single-stock growth is [&hellip;]</p>
+                  <div class="author">
+                                          <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[4][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-1"
+                          src="https://cliffordswan.com/wp-content/uploads/2025/09/Elliott2-150x150.webp"></div>
+                                          <div class="names">
+                                              <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[4][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-1"
+                            src="https://cliffordswan.com/wp-content/uploads/2025/09/Elliott2-150x150.webp"></div>
+                        <div class="author-names"><small>Elliott C. Hollingsworth</small></div>
+                                            </div>
+                  </div>
+                </div>
+              </div>
+                          <div class="featured-row row-2">
+                <div class="featured-image">
+                   <a href="https://cliffordswan.com/company-news/celebrating-our-2026-summer-interns/"> <img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[4][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::A]/*[1][self::IMG]" fetchpriority="low" decoding="async"
+                        src="https://cliffordswan.com/wp-content/uploads/2026/09/Interns-Blog-v2-scaled.webp" ></a>                </div>
+                <div class="featured-content">
+                  <h5></h5>
+                  <a href="https://cliffordswan.com/company-news/celebrating-our-2026-summer-interns/">
+                    <h4 class="heading-color-two">Celebrating Our Summer Interns</h4>
+                  </a>
+                  <p>This summer marked the eleventh year of our annual wealth management internship program. We were delighted to welcome rising college seniors Allison Erickson and Gyury Lee, who were selected from a competitive pool of applicants. Our rotational program provides undergraduates with hands-on experience across all aspects of our firm, from securities analysis and investment counseling [&hellip;]</p>
+                  <div class="author">
+                                          <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[4][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-1"
+                          src="https://cliffordswan.com/wp-content/uploads/2024/12/CS_Icon_Round_Color-150x150.png"></div>
+                                          <div class="names">
+                                              <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[4][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-1"
+                            src="https://cliffordswan.com/wp-content/uploads/2024/12/CS_Icon_Round_Color-150x150.png"></div>
+                        <div class="author-names"><small>Clifford Swan</small></div>
+                                            </div>
+                  </div>
+                </div>
+              </div>
+                      </div>
+          <div class="full-column">
+                        <div class="featured-image">
+               <a href="https://cliffordswan.com/wealth-planning/charitable-gift-annuity-programs-what-it-takes-to-keep-the-promise/"> <img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[4][self::DIV]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::A]/*[1][self::IMG]" fetchpriority="low" decoding="async"
+                    src="https://cliffordswan.com/wp-content/uploads/2026/05/Website-Blog-Post_Final2.webp" ></a>            </div>
+            <div class="featured-content">
+              <h5></h5>
+              <a href="https://cliffordswan.com/wealth-planning/charitable-gift-annuity-programs-what-it-takes-to-keep-the-promise/">
+                <h4 class="heading-color-two">Charitable Gift Annuity Programs: What It Takes to Keep the Promise</h4>
+              </a>
+              <p>By combining charitable intent with tax-advantaged lifetime income, a charitable gift annuity (CGA) can work very well for the right donor and for the right nonprofit. But a well-designed gift is only the beginning. Behind every CGA is a contractual payment obligation that a nonprofit must honor for the life of the annuitant, regardless of [&hellip;]</p>
+              <div class="author">
+                                  <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[4][self::DIV]/*[2][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-1"
+                      src="https://cliffordswan.com/wp-content/uploads/2025/03/Website-Photos-Team-Members10-150x150.png"></div>
+                                    <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[4][self::DIV]/*[2][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[2][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-2"
+                      src="https://cliffordswan.com/wp-content/uploads/2025/01/George-150x150.webp"></div>
+                                 <div class="names">
+                                        <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[4][self::DIV]/*[2][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[3][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-2"
+                          src="https://cliffordswan.com/wp-content/uploads/2025/03/Website-Photos-Team-Members10-150x150.png"></div>
+                      <div class="author-names"><small>David J. Nelson, CPA </small></div>
+                                            <div class="author-images"><img data-od-added-fetchpriority data-od-removed-loading="lazy" data-od-xpath="/HTML/BODY/MAIN/*[3][self::SECTION]/*[4][self::DIV]/*[2][self::DIV]/*[2][self::DIV]/*[4][self::DIV]/*[3][self::DIV]/*[3][self::DIV]/*[1][self::IMG]" fetchpriority="low" decoding="async"  class="img-2"
+                          src="https://cliffordswan.com/wp-content/uploads/2025/01/George-150x150.webp"></div>
+                      <div class="author-names"><small>George E. Hasbun, CFP®</small></div>
+                                     </div>
+              </div>
+            </div>
+
+                      </div>
+        </div>
+      </section>
+      
+
+
+
+          <div class="custom-cta-section custom_cta_section_full ">
+        <div class="container default">
+          <div class="custom-cta-container ">
+            <div class="info">
+                            <p class="label">Next Up</p>
+                            <div>
+                <h3>You Deserve Peace of Mind</h3>
+<p>The first step is to tell your story.</p>
+              </div>
+                                <div class="cta-btn">
+                                        <a href="https://cliffordswan.com/contact/" class="btn primary">Tell your story</a>
+                                    </div>
+                          </div>
+            <div class="images-container">
+                          <div class="panel-image-left">
+                                                      <figure class="img-1" data-aos="fade-up" data-aos-offset="250" data-aos-delay="150*1" data-aos-duration="400*1">
+                      <img data-od-xpath="/HTML/BODY/MAIN/*[4][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[1][self::DIV]/*[1][self::FIGURE]/*[1][self::IMG]" decoding="async" src="https://cliffordswan.com/wp-content/uploads/2025/03/Wed-Lifestyle_3403-1-e1741207806246.jpg" loading="lazy" />
+                    </figure>
+                                                                        <figure class="img-2" data-aos="fade-up" data-aos-offset="250" data-aos-delay="150*2" data-aos-duration="400*2">
+                      <img data-od-xpath="/HTML/BODY/MAIN/*[4][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[1][self::DIV]/*[2][self::FIGURE]/*[1][self::IMG]" decoding="async" src="https://cliffordswan.com/wp-content/uploads/2025/07/Wed-Lifestyle_6515.avif" loading="lazy" />
+                    </figure>
+                                                                                  </div>
+                              <div class="panel-image-right">
+                    <figure data-aos="fade-up" data-aos-delay="300" data-aos-offset="280" data-aos-duration="1100">
+                      <img data-od-added-loading data-od-xpath="/HTML/BODY/MAIN/*[4][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[2][self::DIV]/*[2][self::DIV]/*[1][self::FIGURE]/*[1][self::IMG]" loading="lazy" decoding="async" src="https://cliffordswan.com/wp-content/uploads/2025/07/Wed-Lifestyle_6253.avif" />
+                    </figure>
+                </div>
+                                        
+            </div>
+          </div>
+        </div>
+      </div>
+      
+
+    <section class="ns-join-mailing content-module">
+        <div class="container">
+            <div><h3>Join our mailing list</h3>
+</div>
+                            <div class="join-form">
+                    <a id="btn-open-form" href="" class="btn primary">Get started</a>
+                    
+                <div class='gf_browser_safari gf_browser_iphone gform_wrapper gravity-theme gform-theme--no-framework' data-form-theme='gravity-theme' data-form-index='0' id='gform_wrapper_1' ><div id='gf_1' class='gform_anchor' tabindex='-1'></div>
+                        <div class='gform_heading'>
+                            <p class='gform_description'></p>
+                        </div><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_1' id='gform_1'  action='/#gf_1' data-formid='1' novalidate><div class='gf_invisible ginput_recaptchav3' data-sitekey='6LcVa90qAAAAAE40TRe_Aj7Yw1jOwWH6UYDEPogX' data-tabindex='0'><input id="input_d6940e429b33b630150a5335bca4b629" class="gfield_recaptcha_response" type="hidden" name="input_d6940e429b33b630150a5335bca4b629" value=""/></div>
+                        <div class='gform-body gform_body'><div id='gform_fields_1' class='gform_fields top_label form_sublabel_above description_above validation_below'><fieldset id="field_1_1" class="gfield gfield--type-name gfield_contains_required field_sublabel_hidden_label gfield--no-description field_description_above hidden_label field_validation_below gfield_visibility_visible"  ><legend class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>Name</span><span class="gfield_required"><span class="gfield_required gfield_required_text">(Required)</span></span></legend><div class='ginput_complex ginput_container ginput_container--name no_prefix has_first_name no_middle_name has_last_name no_suffix gf_name_has_2 ginput_container_name gform-grid-row' id='input_1_1'>
+                            
+                            <span id='input_1_1_3_container' class='name_first gform-grid-col gform-grid-col--size-auto' >
+                                                    <input type='text' name='input_1.3' id='input_1_1_3' value=''   aria-required='true'   placeholder='First Name' autocomplete="given-name" />
+                                                    <label for='input_1_1_3' class='gform-field-label gform-field-label--type-sub hidden_sub_label screen-reader-text'>First</label>
+                                                </span>
+                            
+                            <span id='input_1_1_6_container' class='name_last gform-grid-col gform-grid-col--size-auto' >
+                                                    <input type='text' name='input_1.6' id='input_1_1_6' value=''   aria-required='true'   placeholder='Last Name' autocomplete="family-name" />
+                                                    <label for='input_1_1_6' class='gform-field-label gform-field-label--type-sub hidden_sub_label screen-reader-text'>Last</label>
+                                                </span>
+                            
+                        </div></fieldset><div id="field_1_2" class="gfield gfield--type-email gfield--width-full gfield_contains_required field_sublabel_above gfield--no-description field_description_above hidden_label field_validation_below gfield_visibility_visible"  ><label class='gfield_label gform-field-label' for='input_1_2'><span class='gform-field-label__text'>Email</span><span class="gfield_required"><span class="gfield_required gfield_required_text">(Required)</span></span></label><div class='ginput_container ginput_container_email'>
+                            <input name='input_2' id='input_1_2' type='email' value='' class='large'   placeholder='Email Address' aria-required="true" aria-invalid="false"  />
+                        </div></div></div></div>
+        <div class='gform-footer gform_footer top_label'> <button id='gform_submit_button_1'><span>Get started</span></button> <input type='hidden' name='gform_ajax' value='form_id=1&amp;title=&amp;description=1&amp;tabindex=0&amp;theme=gravity-theme&amp;styles=[]&amp;hash=2f23041e14c58dfaa79caca9608fb60f' />
+            <input type='hidden' class='gform_hidden' name='gform_submission_method' data-js='gform_submission_method_1' value='iframe' />
+            <input type='hidden' class='gform_hidden' name='gform_theme' data-js='gform_theme_1' id='gform_theme_1' value='gravity-theme' />
+            <input type='hidden' class='gform_hidden' name='gform_style_settings' data-js='gform_style_settings_1' id='gform_style_settings_1' value='[]' />
+            <input type='hidden' class='gform_hidden' name='is_submit_1' value='1' />
+            <input type='hidden' class='gform_hidden' name='gform_submit' value='1' />
+            
+            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='lDo0ueV2XNxykaw8ayiHjC7wgVpPfcVzy+52aesWmJFlgGY+sW0SXv1Rwlw8YcA3RiZY1BrBb6QOgNxxfjIsBrm7Cm1T3qGQsbqTGrsUVhHiU2o=' />
+            <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
+            <input type='hidden' class='gform_hidden' name='state_1' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcImNiM2MyMTEyMWRkYWYyNTc3NzQ0MTJkZmNkYjJmYTY4XCIsXCIzY2MyNmU4NDU3ZTIxZWE5ZDcyYjIyZWRkNzE0MDY2NFwiLFwiYmNkYjJhNTBkNTU1NTEwNGM4NDZlODg4NTI5OGJhZTNcIl0sXCJnZm9ybV90aGVtZVwiOlwiNTViYTI3N2Y3NGM4ZDY1NWQ2OGY5YjhkOTIxZDg1NjBcIixcImdmb3JtX3N0eWxlX3NldHRpbmdzXCI6XCI2ZDAxOTAzYjUyODViNDk1YmU2NDJiMjAyNDIwNGQyNFwiLFwiZm9ybV9pZFwiOlwiODhkYjk1ZjYyOGYzMTQwMDc3YTFmMjk4ODkxOGVjZGZcIixcInVybFwiOlwiZTlkNmNlMjhlNjUzYzY2ZTJkNWFjODBkZTI3Y2Y1ZDFcIixcInN0YXRlX3RpbWVzdGFtcFwiOlwiNWZlMGM1YmVmZmQ3MWMyYzgxYzFiNzNkYTM5MGE3YjBcIn0iLCIxMjgxMDBiOTE5N2IwNTNkNTQxODgwNGNmY2M2NjhmZiIsMTc5MTg2NzM5MV0=' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_1' id='gform_target_page_number_1' value='0' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_1' id='gform_source_page_number_1' value='1' />
+            <input type='hidden' name='gform_field_values' value='' />
+            
+        </div>
+                        </form>
+                        </div>
+		                <iframe style='display:none;width:0px;height:0px;' src='about:blank' name='gform_ajax_frame_1' id='gform_ajax_frame_1' title='This iframe contains the logic required to handle Ajax powered Gravity Forms.'></iframe>
+		                <script>
+gform.initializeOnLoaded( function() {jQuery('#gform_ajax_frame_1').on('load',function(){var contents = jQuery(this).contents().find('*').html();var is_postback = contents.indexOf('GF_AJAX_POSTBACK') >= 0;if(!is_postback){return;}var form_content = jQuery(this).contents().find('#gform_wrapper_1');var is_confirmation = jQuery(this).contents().find('#gform_confirmation_wrapper_1').length > 0;var is_redirect = contents.indexOf('gformRedirect(){') >= 0;var is_form = form_content.length > 0 && ! is_redirect && ! is_confirmation;var mt = parseInt(jQuery('html').css('margin-top'), 10) + parseInt(jQuery('body').css('margin-top'), 10) + 100;if(is_form){jQuery('#gform_wrapper_1').html(form_content.html());if(form_content.hasClass('gform_validation_error')){jQuery('#gform_wrapper_1').addClass('gform_validation_error');} else {jQuery('#gform_wrapper_1').removeClass('gform_validation_error');}setTimeout( function() { /* delay the scroll by 50 milliseconds to fix a bug in chrome */ jQuery(document).scrollTop(jQuery('#gform_wrapper_1').offset().top - mt); }, 50 );var current_page = jQuery('#gform_source_page_number_1').val();jQuery(document).trigger('gform_page_loaded', [1, current_page]);window['gf_submitting_1'] = false;}else if(!is_redirect){var confirmation_content = jQuery(this).contents().find('.GF_AJAX_POSTBACK').html();if(!confirmation_content){confirmation_content = contents;}jQuery('#gform_wrapper_1').replaceWith(confirmation_content);jQuery(document).scrollTop(jQuery('#gf_1').offset().top - mt);jQuery(document).trigger('gform_confirmation_loaded', [1]);window['gf_submitting_1'] = false;wp.a11y.speak(jQuery('#gform_confirmation_message_1').text());}else{jQuery('#gform_1').append(contents);if(window['gformRedirect']) {gformRedirect();}}jQuery(document).trigger("gform_pre_post_render", [{ formId: "1", currentPage: "current_page", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_1" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_1";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_1" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 1, current_page );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );} );
+</script>
+                </div> 
+                    </div>      
+    </section>
+    
+<script>
+
+    jQuery(document).ready(function($) {
+        $('#btn-open-form').on('click', function(){
+            event.preventDefault();
+            $(this).toggleClass('hide');
+            $('#gform_1').addClass('active');
+        });
+    });
+    
+</script>			  	 	  	</section>
+		      <script id="optimization-detective-detect-args" type="application/json">
+["https://cliffordswan.com/wp-content/plugins/optimization-detective/detect.min.js?ver=1.0.0-beta7",{"minViewportAspectRatio":0.4,"maxViewportAspectRatio":2.5,"isDebug":false,"extensionModuleUrls":["https://cliffordswan.com/wp-content/plugins/image-prioritizer/detect.min.js?ver=1.0.0-beta4"],"restApiEndpoint":"https://cliffordswan.com/wp-json/optimization-detective/v1/url-metrics:store","currentETag":"fedad3149ade3c1c6d821a5333fd871b","currentUrl":"https://cliffordswan.com/","urlMetricSlug":"d751713988987e9331980363e24189ce","cachePurgePostId":5,"urlMetricHMAC":"7276497d165bb886563c9672dff49f8c","urlMetricGroupStatuses":[{"minimumViewportWidth":0,"maximumViewportWidth":480,"complete":false},{"minimumViewportWidth":480,"maximumViewportWidth":600,"complete":false},{"minimumViewportWidth":600,"maximumViewportWidth":782,"complete":false},{"minimumViewportWidth":782,"maximumViewportWidth":null,"complete":true}],"storageLockTTL":60,"freshnessTTL":604800,"webVitalsLibrarySrc":"https://cliffordswan.com/wp-content/plugins/optimization-detective/build/web-vitals.js?ver=6.1.0","gzdecodeAvailable":true,"maxUrlMetricSize":1048576}]
+</script>
+<script type="module">
+async function load(){await new Promise(t=>{"complete"===document.readyState?t():window.addEventListener("load",()=>t(),{once:!0})}),"function"==typeof requestIdleCallback&&await new Promise(t=>{requestIdleCallback(t)});const t="script#optimization-detective-detect-args",e=document.querySelector(t);if(!(e instanceof HTMLScriptElement))throw new Error(`Missing: ${t}`);const o=JSON.parse(e.text);if(!Array.isArray(o)||2!==o.length||"string"!=typeof o[0]||"object"!=typeof o[1])throw new Error("SCRIPT#optimization-detective-detect-args is not [ string, object ]");const i=o[0],a=o[1],n=(await import(i)).default;await n(a)}load();
+//# sourceURL=https://cliffordswan.com/wp-content/plugins/optimization-detective/detect-loader.min.js?ver=1.0.0-beta7
+</script>
+</main>
+      
+        
+        <footer>
+            <div class="footer-back-to-top">
+                <!-- <div class="container"> -->
+                    <div class="back-to-top">
+                        <a href="#body">
+                        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="40" cy="40" r="39.5" transform="matrix(0 -1 -1 0 80 80)" stroke="#003766"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M40.0523 28.0109C40.0672 28.0175 40.082 28.0262 40.0948 28.0392L40.3347 28.2851L40.6915 28.6506L49.4602 37.6358C49.5133 37.6902 49.5133 37.7751 49.4602 37.8294L48.8634 38.4408C48.8125 38.493 48.7275 38.493 48.6744 38.4408L40.5535 30.1213V51.8629C40.5535 51.9391 40.494 52 40.4218 52H39.5766C39.5044 52 39.4449 51.9391 39.4449 51.8629V30.1191L31.324 38.4386C31.2709 38.493 31.1881 38.493 31.135 38.4386L30.5382 37.8273C30.4873 37.7751 30.4873 37.688 30.5382 37.6336L39.3069 28.6506L39.9036 28.037C39.9376 28.0022 39.9843 27.9935 40.0289 28.0044C40.0332 28.0066 40.0459 28.0066 40.0523 28.0109Z" fill="#003766"/>
+                        </svg>
+                        </a>
+                    </div>
+                <!-- </div> -->
+            </div>
+            <div class="footer-top">
+                <div class="container">
+                    <div class="content-intro"><p><strong><span class="s1">Contact us today</span></strong><span class="s2"> <i><span style="font-weight: 400;">and take the first step toward lasting peace of mind.</span></i></span></p>
+</div>
+                    <div class="content-info">
+                        <div><span>T </span>626.792.2228</div>
+                        <div><span>F </span>626.792.2670</div>
+                        <div><span>E </span>info@cliffordswan.com</div>
+                    </div>
+                    <div class="content-address"><p>177 East Colorado Blvd.<br />
+Suite 550<br />
+Pasadena, CA 91105</p>
+</div>
+                </div>
+            </div>
+            <div class="footer-middle">
+                <div class="container">
+                                <div class="column-menu">
+                    <div><h4>Services</h4></div>
+                                        <nav><ul id="menu-services" class="menu"><li id="menu-item-64" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-64"><a href="/individuals-and-families/">Individuals &#038; Families</a></li>
+<li id="menu-item-65" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-65"><a href="/institutions/">Institutions</a></li>
+</ul></nav>
+                                    </div>
+
+                                <div class="column-menu">
+                    <div><h4>About</h4></div>
+                                        <nav><ul id="menu-about" class="menu"><li id="menu-item-68" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-68"><a href="/about/">Firm Overview</a></li>
+<li id="menu-item-70" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-70"><a href="https://cliffordswan.com/about/our-approach/">How We Invest</a></li>
+<li id="menu-item-71" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-71"><a href="https://cliffordswan.com/about/team/">Our Team</a></li>
+<li id="menu-item-1628" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1628"><a href="https://cliffordswan.com/about/our-history/">Our History</a></li>
+<li id="menu-item-72" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-72"><a href="https://cliffordswan.com/about/careers/">Careers</a></li>
+</ul></nav>
+                                    </div>
+
+                                <div class="column-menu">
+                    <div><h4>Perspectives</h4></div>
+                                        <nav><ul id="menu-perspectives" class="menu"><li id="menu-item-1484" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1484"><a href="https://cliffordswan.com/category/market-commentary/">Market Commentary</a></li>
+<li id="menu-item-1487" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1487"><a href="https://cliffordswan.com/category/investment-management/">Investment Management</a></li>
+<li id="menu-item-1486" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1486"><a href="https://cliffordswan.com/category/wealth-planning/">Wealth Planning</a></li>
+<li id="menu-item-1485" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1485"><a href="https://cliffordswan.com/category/company-news/">Company News</a></li>
+</ul></nav>
+                                    </div>
+
+                                <div class="column-menu">
+                    <div><h4></h4></div>
+                                    </div>
+
+                                                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="container">
+                    <div class="logo-footer"><img data-od-added-loading data-od-xpath="/HTML/FOOTER/*[4][self::DIV]/*[1][self::DIV]/*[1][self::DIV]/*[1][self::IMG]" loading="lazy" src="https://cliffordswan.com/wp-content/uploads/2024/03/logo-clifford-swan-color-200px.svg"></div>
+                    <nav class="footer-navigation-2"><ul id="menu-footer-2-menu" class="menu"><li id="menu-item-1488" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1488"><a href="https://cliffordswan.com/award-methodology/">Award Methodology</a></li>
+<li id="menu-item-2753" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2753"><a href="https://cliffordswan.com/safeguarding/">Safeguarding Your Assets</a></li>
+</ul></nav>                    <div class="social-icons"><a href="https://www.linkedin.com/company/clifford-swan-investment-counselors/">
+<svg width="30px" height="30px" viewBox="0 0 30 30" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="elements-/-footer-/-desktop" transform="translate(-1350, -561)">
+            <g id="03-bottom" transform="translate(60, 560)">
+                <g id="page-links" transform="translate(714, 1)">
+                    <g id="styles-/-icons-/-social-media-/-icon-social-linkedin" transform="translate(576, 0)">
+                        <rect id="Rectangle" fill="#003766" x="0" y="0" width="30" height="30" rx="4"></rect>
+                        <g id="icons-/-social-media-/-regular-/-icon-social-linkedin" transform="translate(6, 6)" fill="#FFFFFF">
+                            <path d="M18,18 L14.270625,18 L14.270625,12.1540292 C14.270625,10.7587502 14.247,8.9656252 12.33225,8.9656252 C10.391625,8.9656252 10.094625,10.4848788 10.094625,12.0537224 L10.094625,18 L6.36975,18 L6.36975,5.97670778 L9.945,5.97670778 L9.945,7.62106318 L9.99675,7.62106318 C10.494,6.6754743 11.71125,5.67916849 13.525875,5.67916849 C17.3025,5.67916849 18,8.16767892 18,11.4056728 L18,18 Z M2.1645,4.33460647 C0.966375,4.33460647 0,3.36309561 0,2.16730324 C0,0.970383821 0.966375,0 2.1645,0 C3.357,0 4.32675,0.970383821 4.32675,2.16730324 C4.32675,3.36309561 3.357,4.33460647 2.1645,4.33460647 L2.1645,4.33460647 Z M0.295875,18 L4.02975,18 L4.02975,5.97670778 L0.295875,5.97670778 L0.295875,18 Z"></path>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg></a></div>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <div class="container">                
+                    <div class="copyright-info">© 2025 Clifford Swan Investment Counselors. All rights reserved.</div>
+                    <div class="social-icons-mobile"><a href="https://www.linkedin.com/company/clifford-swan-investment-counselors/">
+<svg width="30px" height="30px" viewBox="0 0 30 30" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="elements-/-footer-/-desktop" transform="translate(-1350, -561)">
+            <g id="03-bottom" transform="translate(60, 560)">
+                <g id="page-links" transform="translate(714, 1)">
+                    <g id="styles-/-icons-/-social-media-/-icon-social-linkedin" transform="translate(576, 0)">
+                        <rect id="Rectangle" fill="#003766" x="0" y="0" width="30" height="30" rx="4"></rect>
+                        <g id="icons-/-social-media-/-regular-/-icon-social-linkedin" transform="translate(6, 6)" fill="#FFFFFF">
+                            <path d="M18,18 L14.270625,18 L14.270625,12.1540292 C14.270625,10.7587502 14.247,8.9656252 12.33225,8.9656252 C10.391625,8.9656252 10.094625,10.4848788 10.094625,12.0537224 L10.094625,18 L6.36975,18 L6.36975,5.97670778 L9.945,5.97670778 L9.945,7.62106318 L9.99675,7.62106318 C10.494,6.6754743 11.71125,5.67916849 13.525875,5.67916849 C17.3025,5.67916849 18,8.16767892 18,11.4056728 L18,18 Z M2.1645,4.33460647 C0.966375,4.33460647 0,3.36309561 0,2.16730324 C0,0.970383821 0.966375,0 2.1645,0 C3.357,0 4.32675,0.970383821 4.32675,2.16730324 C4.32675,3.36309561 3.357,4.33460647 2.1645,4.33460647 L2.1645,4.33460647 Z M0.295875,18 L4.02975,18 L4.02975,5.97670778 L0.295875,5.97670778 L0.295875,18 Z"></path>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg></a></div>
+                    <nav class="footer-navigation-1"><ul id="menu-footer-1-menu" class="menu"><li id="menu-item-57" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-57"><a href="https://cliffordswan.com/wp-content/uploads/2025/03/CSIC-Form-CRS-03-2025.pdf">Form CRS</a></li>
+<li id="menu-item-58" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-58"><a href="https://cliffordswan.com/wp-content/uploads/2026/02/CSIC-ADV-Part-2A-12-31-2025.pdf">ADV Part 2A</a></li>
+<li id="menu-item-59" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-59"><a href="https://cliffordswan.com/privacy-policy/">Privacy Notice</a></li>
+<li id="menu-item-60" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-60"><a href="https://cliffordswan.com/disclaimer/">Disclaimers</a></li>
+<li id="menu-item-1879" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1879"><a href="https://cliffordswan.com/accessibility/">Accessibility</a></li>
+</ul></nav>                </div>
+            </div>
+        </footer>
+        <script>
+            jQuery( document ).ready(function() {
+                jQuery('.acf-nav-menu ul li').find('.sub-menu').hide();
+                jQuery( ".acf-nav-menu ul li" ).on( "click", function(e) {
+                        e.preventDefault();
+                    jQuery('.acf-nav-menu ul li').find('.sub-menu').hide();
+                    jQuery(this).find('.sub-menu').show();
+                } );
+            });
+        </script>
+
+        <script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ns-clifford-swan-v1/*","/wp-content/themes/ns-core-theme/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="hoverIntent-js" defer src="https://cliffordswan.com/wp-includes/js/hoverIntent.min.js?ver=1.10.2"></script>
+<script id="megamenu-js" defer src="https://cliffordswan.com/wp-content/plugins/megamenu/js/maxmegamenu.min.js?ver=3.10.8"></script>
+<script id="site-js-js" defer src="https://cliffordswan.com/wp-content/themes/ns-clifford-swan-v1/js/site-min.js?ver=1751419741"></script>
+<script id="gsap-js" defer src="https://cliffordswan.com/wp-content/themes/ns-clifford-swan-v1/js/gsap.min.js?ver=3.x"></script>
+<script id="scroll-trigger-js" defer src="https://cliffordswan.com/wp-content/themes/ns-clifford-swan-v1/js/scrollTrigger.min.js?ver=3.x"></script>
+<script id="splide-js-js" defer src="https://cliffordswan.com/wp-content/themes/ns-clifford-swan-v1/js/splide/splide.min.js?ver=4.1.4"></script>
+<script id="aos-min-js-js" defer src="https://cliffordswan.com/wp-content/themes/ns-clifford-swan-v1/js/aos/aos-min.js?ver=next"></script>
+<script id="aos-call-js-js" defer src="https://cliffordswan.com/wp-content/themes/ns-clifford-swan-v1/js/aos/aos-call.js?ver=next"></script>
+<script id="gforms_recaptcha_recaptcha-js-extra">
+var gforms_recaptcha_recaptcha_strings = {"nonce":"f7b11ed7c9","disconnect":"Disconnecting","change_connection_type":"Resetting","spinner":"https://cliffordswan.com/wp-content/plugins/gravityforms/images/spinner.svg","connection_type":"classic","disable_badge":"","change_connection_type_title":"Change Connection Type","change_connection_type_message":"Changing the connection type will delete your current settings.  Do you want to proceed?","disconnect_title":"Disconnect","disconnect_message":"Disconnecting from reCAPTCHA will delete your current settings.  Do you want to proceed?","site_key":"6LcVa90qAAAAAE40TRe_Aj7Yw1jOwWH6UYDEPogX"};
+//# sourceURL=gforms_recaptcha_recaptcha-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="gforms_recaptcha_recaptcha-js" defer src="https://www.google.com/recaptcha/api.js?render=6LcVa90qAAAAAE40TRe_Aj7Yw1jOwWH6UYDEPogX&#038;ver=2.2.2"></script>
+<script data-wp-strategy="defer" defer id="gforms_recaptcha_frontend-js" defer src="https://cliffordswan.com/wp-content/plugins/gravityformsrecaptcha/js/frontend.min.js?ver=2.2.2"></script>
+<script id="wp-dom-ready-js" defer src="https://cliffordswan.com/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23"></script>
+<script id="wp-hooks-js" defer src="https://cliffordswan.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" defer src="https://cliffordswan.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="wp-a11y-js" defer src="https://cliffordswan.com/wp-includes/js/dist/a11y.min.js?ver=31c6cec5a4ff7aff483d"></script>
+<script id="gform_json-js" defer src="https://cliffordswan.com/wp-content/plugins/gravityforms/js/jquery.json.min.js?ver=3.1.3"></script>
+<script id="gform_gravityforms-js-extra">
+var gform_i18n = {"datepicker":{"wdOffset":1,"helpTextShort":"Press F1 for help","helpText":"Press the arrow keys to navigate by day, PageUp and PageDown to navigate by month, Alt+PageUp and Alt+PageDown to navigate by year, or Escape to cancel.","openOnFocusHelpText":"Press Down arrow to browse the calendar, or Escape to close.","tooltipTxt":"Press Escape to cancel","disabledTxt":"Disabled","markedTxt":"Selected","prevTxt":"Previous","nextTxt":"Next","monthTxt":"Month","yearTxt":"Year","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"days":[{"s":"S","l":"Sunday"},{"s":"M","l":"Monday"},{"s":"T","l":"Tuesday"},{"s":"W","l":"Wednesday"},{"s":"T","l":"Thursday"},{"s":"F","l":"Friday"},{"s":"S","l":"Saturday"}]}};
+var gf_legacy_multi = [];
+var gform_gravityforms = {"strings":{"invalid_file_extension":"This type of file is not allowed. Must be one of the following:","file_uploaded":"File uploaded","delete_file":"Delete this file","in_progress":"in progress","file_exceeds_limit":"File exceeds size limit","illegal_extension":"This type of file is not allowed.","max_reached":"Maximum number of files reached","unknown_error":"There was a problem while saving the file on the server","currently_uploading":"Please wait for the uploading to complete","cancel":"Cancel","cancel_upload":"Cancel this upload","cancelled":"Cancelled","error":"Error","message":"Message"},"vars":{"images_url":"https://cliffordswan.com/wp-content/plugins/gravityforms/images"}};
+var gf_global = {"gf_currency_config":{"name":"U.S. Dollar","symbol_left":"$","symbol_right":"","symbol_padding":"","thousand_separator":",","decimal_separator":".","decimals":2,"code":"USD"},"base_url":"https://cliffordswan.com/wp-content/plugins/gravityforms","number_formats":[],"version_hash":"05e897ff6cac528abdb0895cfc4f7844","countries":{"AF":"Afghanistan","AX":"\u00c5land Islands","AL":"Albania","DZ":"Algeria","AS":"American Samoa","AD":"Andorra","AO":"Angola","AI":"Anguilla","AQ":"Antarctica","AG":"Antigua and Barbuda","AR":"Argentina","AM":"Armenia","AW":"Aruba","AU":"Australia","AT":"Austria","AZ":"Azerbaijan","BS":"Bahamas","BH":"Bahrain","BD":"Bangladesh","BB":"Barbados","BY":"Belarus","BE":"Belgium","BZ":"Belize","BJ":"Benin","BM":"Bermuda","BT":"Bhutan","BO":"Bolivia","BQ":"Bonaire, Sint Eustatius and Saba","BA":"Bosnia and Herzegovina","BW":"Botswana","BV":"Bouvet Island","BR":"Brazil","IO":"British Indian Ocean Territory","BN":"Brunei Darussalam","BG":"Bulgaria","BF":"Burkina Faso","BI":"Burundi","CV":"Cabo Verde","KH":"Cambodia","CM":"Cameroon","CA":"Canada","KY":"Cayman Islands","CF":"Central African Republic","TD":"Chad","CL":"Chile","CN":"China","CX":"Christmas Island","CC":"Cocos Islands","CO":"Colombia","KM":"Comoros","CD":"Congo, Democratic Republic of the","CG":"Congo","CK":"Cook Islands","CR":"Costa Rica","CI":"C\u00f4te d'Ivoire","HR":"Croatia","CU":"Cuba","CW":"Cura\u00e7ao","CY":"Cyprus","CZ":"Czechia","DK":"Denmark","DJ":"Djibouti","DM":"Dominica","DO":"Dominican Republic","EC":"Ecuador","EG":"Egypt","SV":"El Salvador","GQ":"Equatorial Guinea","ER":"Eritrea","EE":"Estonia","SZ":"Eswatini","ET":"Ethiopia","FK":"Falkland Islands","FO":"Faroe Islands","FJ":"Fiji","FI":"Finland","FR":"France","GF":"French Guiana","PF":"French Polynesia","TF":"French Southern Territories","GA":"Gabon","GM":"Gambia","GE":"Georgia","DE":"Germany","GH":"Ghana","GI":"Gibraltar","GR":"Greece","GL":"Greenland","GD":"Grenada","GP":"Guadeloupe","GU":"Guam","GT":"Guatemala","GG":"Guernsey","GN":"Guinea","GW":"Guinea-Bissau","GY":"Guyana","HT":"Haiti","HM":"Heard Island and McDonald Islands","VA":"Holy See","HN":"Honduras","HK":"Hong Kong","HU":"Hungary","IS":"Iceland","IN":"India","ID":"Indonesia","IR":"Iran","IQ":"Iraq","IE":"Ireland","IM":"Isle of Man","IL":"Israel","IT":"Italy","JM":"Jamaica","JP":"Japan","JE":"Jersey","JO":"Jordan","KZ":"Kazakhstan","KE":"Kenya","KI":"Kiribati","KP":"Korea, Democratic People's Republic of","KR":"Korea, Republic of","KW":"Kuwait","KG":"Kyrgyzstan","LA":"Lao People's Democratic Republic","LV":"Latvia","LB":"Lebanon","LS":"Lesotho","LR":"Liberia","LY":"Libya","LI":"Liechtenstein","LT":"Lithuania","LU":"Luxembourg","MO":"Macao","MG":"Madagascar","MW":"Malawi","MY":"Malaysia","MV":"Maldives","ML":"Mali","MT":"Malta","MH":"Marshall Islands","MQ":"Martinique","MR":"Mauritania","MU":"Mauritius","YT":"Mayotte","MX":"Mexico","FM":"Micronesia","MD":"Moldova","MC":"Monaco","MN":"Mongolia","ME":"Montenegro","MS":"Montserrat","MA":"Morocco","MZ":"Mozambique","MM":"Myanmar","NA":"Namibia","NR":"Nauru","NP":"Nepal","NL":"Netherlands","NC":"New Caledonia","NZ":"New Zealand","NI":"Nicaragua","NE":"Niger","NG":"Nigeria","NU":"Niue","NF":"Norfolk Island","MK":"North Macedonia","MP":"Northern Mariana Islands","NO":"Norway","OM":"Oman","PK":"Pakistan","PW":"Palau","PS":"Palestine, State of","PA":"Panama","PG":"Papua New Guinea","PY":"Paraguay","PE":"Peru","PH":"Philippines","PN":"Pitcairn","PL":"Poland","PT":"Portugal","PR":"Puerto Rico","QA":"Qatar","RE":"R\u00e9union","RO":"Romania","RU":"Russian Federation","RW":"Rwanda","BL":"Saint Barth\u00e9lemy","SH":"Saint Helena, Ascension and Tristan da Cunha","KN":"Saint Kitts and Nevis","LC":"Saint Lucia","MF":"Saint Martin","PM":"Saint Pierre and Miquelon","VC":"Saint Vincent and the Grenadines","WS":"Samoa","SM":"San Marino","ST":"Sao Tome and Principe","SA":"Saudi Arabia","SN":"Senegal","RS":"Serbia","SC":"Seychelles","SL":"Sierra Leone","SG":"Singapore","SX":"Sint Maarten","SK":"Slovakia","SI":"Slovenia","SB":"Solomon Islands","SO":"Somalia","ZA":"South Africa","GS":"South Georgia and the South Sandwich Islands","SS":"South Sudan","ES":"Spain","LK":"Sri Lanka","SD":"Sudan","SR":"Suriname","SJ":"Svalbard and Jan Mayen","SE":"Sweden","CH":"Switzerland","SY":"Syria Arab Republic","TW":"Taiwan","TJ":"Tajikistan","TZ":"Tanzania, the United Republic of","TH":"Thailand","TL":"Timor-Leste","TG":"Togo","TK":"Tokelau","TO":"Tonga","TT":"Trinidad and Tobago","TN":"Tunisia","TR":"T\u00fcrkiye","TM":"Turkmenistan","TC":"Turks and Caicos Islands","TV":"Tuvalu","UG":"Uganda","UA":"Ukraine","AE":"United Arab Emirates","GB":"United Kingdom","US":"United States","UY":"Uruguay","UM":"US Minor Outlying Islands","UZ":"Uzbekistan","VU":"Vanuatu","VE":"Venezuela","VN":"Viet Nam","VG":"Virgin Islands, British","VI":"Virgin Islands, U.S.","WF":"Wallis and Futuna","EH":"Western Sahara","YE":"Yemen","ZM":"Zambia","ZW":"Zimbabwe"},"strings":{"newRowAdded":"New row added.","rowRemoved":"Row removed","formSaved":"The form has been saved.  The content contains the link to return and complete the form."}};
+//# sourceURL=gform_gravityforms-js-extra
+</script>
+<script id="gform_gravityforms-js" defer src="https://cliffordswan.com/wp-content/plugins/gravityforms/js/gravityforms.min.js?ver=3.1.3"></script>
+<script id="gform_placeholder-js" defer='defer' src="https://cliffordswan.com/wp-content/plugins/gravityforms/js/placeholders.jquery.min.js?ver=3.1.3"></script>
+<script id="gform_gravityforms_utils-js" defer src="https://cliffordswan.com/wp-content/plugins/gravityforms/assets/js/dist/utils.min.js?ver=d7e103405223e60d2719f4c330fd11cf"></script>
+<script id="gform_gravityforms_theme_vendors-js" defer src="https://cliffordswan.com/wp-content/plugins/gravityforms/assets/js/dist/vendor-theme.min.js?ver=0c901cb641ce64b99c20ea1a4d208cc9"></script>
+<script id="gform_gravityforms_theme-js-extra">
+var gform_theme_config = {"common":{"form":{"honeypot":{"version_hash":"05e897ff6cac528abdb0895cfc4f7844"},"ajax":{"ajaxurl":"https://cliffordswan.com/wp-admin/admin-ajax.php","ajax_submission_nonce":"93804f34dc","i18n":{"step_announcement":"Step %1$s of %2$s, %3$s","unknown_error":"There was an unknown error processing your request. Please try again.","error_403":"The request was blocked (403 error) for unknown security reasons. Remove any code-like text (scripts or DB queries) and try again."}}}},"hmr_dev":"","public_path":"https://cliffordswan.com/wp-content/plugins/gravityforms/assets/js/dist/","config_nonce":"f707777f7a"};
+//# sourceURL=gform_gravityforms_theme-js-extra
+</script>
+<script id="gform_gravityforms_theme-js" defer src="https://cliffordswan.com/wp-content/plugins/gravityforms/assets/js/dist/scripts-theme.min.js?ver=373fcf115e257ba62fdd1a205717b981"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://cliffordswan.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.3"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://cliffordswan.com/wp-includes/js/wp-emoji-loader.min.js
+</script>
+<script>
+gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', function(event, formId, currentPage){if(formId == 1) {if(typeof Placeholders != 'undefined'){
+                        Placeholders.enable();
+                    }} } );jQuery(document).on('gform_post_conditional_logic', function(event, formId, fields, isInit){} ) } );
+</script>
+<script>
+gform.initializeOnLoaded( function() {jQuery(document).trigger("gform_pre_post_render", [{ formId: "1", currentPage: "1", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_1" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_1";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_1" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 1, 1 );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );
+</script>
+    <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a49c1c426a7bf85d',t:'MTc5MTg3MTA4Mw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

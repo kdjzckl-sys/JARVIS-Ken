@@ -1,0 +1,341 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Scripts</title><style>
+@page { size: Letter; margin: 0.7in 0.75in; }
+body { font: 10.5pt/1.45 'Segoe UI', Arial, sans-serif; color: #111; }
+h1 { font-size: 20pt; margin: 0 0 6pt; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; border-bottom: 1.5pt solid #444; padding-bottom: 2pt; }
+h2.script { break-before: page; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; }
+p { margin: 4pt 0; }
+ul { margin: 4pt 0 4pt 16pt; padding: 0; }
+li { margin: 2pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 9pt; break-inside: avoid; }
+th, td { border: 0.75pt solid #999; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #eee; }
+code { font: 9pt Consolas, monospace; background: #f1f1f1; padding: 0 2pt; }
+.part { break-before: page; }
+.cover { margin-bottom: 14pt; }
+.cover p { font-size: 11pt; }
+</style></head><body><div class="cover"><h1>Scripts: Auctus (10) and Alt. Ego (10)</h1>
+<p>Overnight 2026-10-12 to 10-13. Drafts only: Kenneth records, posts, dials and sends every one by hand. Part 1 is Auctus (calls are booked Friday and Saturday). Part 2 is Alt. Ego (take the free read, link in bio).</p></div><div><p><em>Part 1</em></p><h1>Auctus: 10 marketing scripts aimed at booked calls</h1>
+<p>Written overnight 2026-10-12 to 10-13 by the reels-scripts worker. Drafts only. Kenneth records, posts, dials and sends every one by hand. Nothing here was posted or sent.</p>
+<h2>Read this first</h2>
+<ul>
+<li><strong>The one goal is a booked call.</strong> The front door is the free 20-minute "Where AI fits" call. <strong>Calls run Friday and Saturday only.</strong> Calendly takes bookings with 12 hours of notice. Mon to Thu is marketing time, so these scripts are posted Mon to Thu and every CTA names Friday or Saturday.</li>
+<li><strong>Zero paying clients, zero case studies.</strong> Nothing below claims a client, a result or a testimonial. Every number is either a public figure with its source on the line below it, or arithmetic labelled ILLUSTRATIVE.</li>
+<li><strong>Who it is for.</strong> The pipeline on disk is 61% real estate brokerage, 13% title and settlement, 16% property management, 11% mortgage (census of 860 deals, 2026-08-23). Title and mortgage are the better agent-users (all 4 brokerage DM conversations were "ChatGPT by hand, no automations"), so the scripts lean title, mortgage and the brokerage back office. Footprint is NJ and NY.</li>
+<li><strong>Auctus stays faceless.</strong> The three video scripts are voiceover over text, B-roll and charts. No talking head. Nothing in this file puts Kenneth on camera.</li>
+<li><strong>Booking link.</strong> Use <code>bin/auctus/booking.py</code> (<code>post_links(asset_id)</code>) for the link with its UTM tag. LinkedIn: link in the first comment, never in the post body. Instagram: link in bio. Register each post with <code>python os/auctus/inbound/inbound.py asset ...</code> right after posting.</li>
+<li><strong>Offer, stated once.</strong> Free 20-minute call. If it is worth fixing, the next step is the Diagnostic: one week, $2,500, credited in full to the build. If it is not worth fixing, Kenneth says so.</li>
+</ul>
+<table><thead><tr><th>#</th><th>Format</th><th>For</th><th>Hook (first line)</th><th>Post / use on</th></tr></thead><tbody><tr><td>A1</td><td>Short video, 22s</td><td>Title and settlement</td><td>Sixty files a month. Three hours of retyping each.</td><td>IG @auctussystemsandops, Mon</td></tr><tr><td>A2</td><td>Short video, 24s</td><td>Mortgage</td><td>It cost $10,936 to make one mortgage in Q2. The profit was $973.</td><td>IG, Wed</td></tr><tr><td>A3</td><td>Short video, 20s</td><td>Any back office</td><td>Take a sheet of paper. Draw two columns.</td><td>IG, Thu</td></tr><tr><td>A4</td><td>LinkedIn post</td><td>Title and settlement</td><td>A title office closes 60 files a month.</td><td>Kenneth's LinkedIn, Tue</td></tr><tr><td>A5</td><td>LinkedIn post</td><td>Any</td><td>The free call, and what happens on it.</td><td>Kenneth's LinkedIn, Thu</td></tr><tr><td>A6</td><td>LinkedIn post</td><td>RE brokerage</td><td>I asked four brokerage owners what they use AI for.</td><td>Kenneth's LinkedIn, Sat</td></tr><tr><td>A7</td><td>Cold-call opener</td><td>Title agency owner</td><td>Gatekeeper and owner versions</td><td>Fri or Sat call block</td></tr><tr><td>A8</td><td>Cold-call opener</td><td>Brokerage or property-management principal</td><td>Gatekeeper and principal versions</td><td>Fri or Sat call block</td></tr><tr><td>A9</td><td>DM</td><td>Title or mortgage owner, after a connection</td><td>Short, one question, one ask</td><td>Manual send, any day</td></tr><tr><td>A10</td><td>DM</td><td>Anyone who reacted to a post</td><td>Reply to a warm signal</td><td>Manual send, any day</td></tr></tbody></table>
+<h2 class="script">A1. Short video: "Sixty files" (title and settlement)</h2>
+<ul>
+<li><strong>Length:</strong> 22s. Vertical 1080x1920. Dark, minimal, muted gold accent (Auctus).</li>
+<li><strong>Visual:</strong> slow push on a dark desk, a stack of file folders. Numbers type in as large text, one per beat. No stock people.</li>
+<li><strong>ILLUSTRATIVE.</strong> Every figure is the example from the closing-leak calculator (<code>os/auctus/inbound/market/leak-calculator/</code>), not a measured office. The reel says so on screen.</li>
+</ul>
+<table><thead><tr><th>Time</th><th>Voiceover</th><th>On-screen text</th></tr></thead><tbody><tr><td>0 to 2s</td><td>Sixty files a month. Three hours of retyping each.</td><td>60 files a month / 3 hours each</td></tr><tr><td>2 to 6s</td><td>At thirty-five dollars an hour, that is six thousand three hundred dollars a month.</td><td>$35 an hour = $6,300 a month</td></tr><tr><td>6 to 10s</td><td>Seventy-five thousand six hundred dollars a year.</td><td>$75,600 a year</td></tr><tr><td>10 to 14s</td><td>That is an example, not your office. Your file count and your rate will be different.</td><td>ILLUSTRATIVE. Not a measured result.</td></tr><tr><td>14 to 19s</td><td>The retyping is the same data, entered by hand into the next system. I look for that on a free twenty minute call.</td><td>(hold the folders)</td></tr><tr><td>19 to 22s</td><td>Fridays and Saturdays. Link in bio.</td><td>Free 20-minute call. Fri or Sat. / Start with clarity. Start with Auctus Sys. &amp; Ops.</td></tr></tbody></table>
+<ul>
+<li><strong>Hook:</strong> Sixty files a month. Three hours of retyping each.</li>
+<li><strong>CTA to book:</strong> free 20-minute call, Friday or Saturday, link in bio.</li>
+<li><strong>Caption (paste):</strong> "60 files a month, 3 hours each, $35 an hour: $75,600 a year. Illustrative math, not your office. Put your own numbers in. Free 20-minute call on where AI fits, Fridays and Saturdays. Link in bio."</li>
+<li><strong>Check before posting:</strong> the arithmetic is 60 x 3 x $35 = $6,300 a month, x 12 = $75,600. The word "illustrative" must stay on screen for the full beat.</li>
+</ul>
+<h2 class="script">A2. Short video: "$10,936" (mortgage)</h2>
+<ul>
+<li><strong>Length:</strong> 24s. Same look as A1.</li>
+<li><strong>Visual:</strong> one big number at a time on dark. A thin bar shows $973 as a sliver of $10,936. Source line sits at the bottom the whole reel.</li>
+<li><strong>Source (on screen, bottom third):</strong> Mortgage Bankers Association, Q2 2026, released 18 Aug 2026. Independent mortgage banks and bank subsidiaries, 334 companies. Per loan. Profit is pre-tax net production profit.</li>
+</ul>
+<table><thead><tr><th>Time</th><th>Voiceover</th><th>On-screen text</th></tr></thead><tbody><tr><td>0 to 2.5s</td><td>It cost $10,936 to make one mortgage in the second quarter. The profit was $973.</td><td>$10,936 to produce / $973 pre-tax profit</td></tr><tr><td>2.5 to 8s</td><td>That is the Mortgage Bankers Association's number, from 334 companies. Per loan.</td><td>MBA, Q2 2026. 334 companies.</td></tr><tr><td>8 to 14s</td><td>Most of that cost is people. Processors chasing a missing pay stub. Someone re-keying the same borrower into three systems.</td><td>(sliver bar grows to the full width, then the sliver of profit)</td></tr><tr><td>14 to 19s</td><td>Every hour on work like that is inside the $10,936.</td><td>(hold)</td></tr><tr><td>19 to 24s</td><td>If you run a mortgage shop, I do free twenty minute calls on where AI fits. Friday or Saturday. Link in bio.</td><td>Free 20-minute call. Fri or Sat. / Start with clarity. Start with Auctus Sys. &amp; Ops.</td></tr></tbody></table>
+<ul>
+<li><strong>Hook:</strong> It cost $10,936 to make one mortgage in the second quarter. The profit was $973.</li>
+<li><strong>CTA to book:</strong> free 20-minute call, Friday or Saturday, link in bio.</li>
+<li><strong>Caption (paste):</strong> "MBA, Q2 2026: $10,936 to produce a loan, $973 pre-tax profit. 334 companies. Where does the other hour go? Free 20-minute call, Fridays and Saturdays. Link in bio."</li>
+<li><strong>Do not add:</strong> a share of the $10,936 that is payroll. That comes from a 2024 Freddie Mac study on a different sample. It is in newsletter issue 11 flagged as arithmetic. Keep it out of a 24 second reel.</li>
+<li><strong>Timing:</strong> issue 11 of The Bottleneck ships 11-10 and its LinkedIn post is queued for 11-12. Post this reel after 11-10 so the full source is live, or accept that the reel runs ahead of the issue.</li>
+</ul>
+<h2 class="script">A3. Short video: "Two columns" (any back office, no numbers)</h2>
+<ul>
+<li><strong>Length:</strong> 20s. Same look. No statistic in it, so there is nothing to source.</li>
+<li><strong>Visual:</strong> a dark page, a white line draws a vertical divide. Text fills each column as it is spoken.</li>
+</ul>
+<table><thead><tr><th>Time</th><th>Voiceover</th><th>On-screen text</th></tr></thead><tbody><tr><td>0 to 2s</td><td>Take a sheet of paper. Draw two columns.</td><td>(line draws down the middle)</td></tr><tr><td>2 to 7s</td><td>Left: what AI actually finished for you in the last thirty days.</td><td>LEFT: finished by AI, last 30 days</td></tr><tr><td>7 to 13s</td><td>Right: work that still runs on one person's memory, and a phone call to an office that stops answering at three.</td><td>RIGHT: runs on one person's memory</td></tr><tr><td>13 to 16s</td><td>The right column is your bottleneck.</td><td>The right column is your bottleneck.</td></tr><tr><td>16 to 20s</td><td>Bring me the right column. Free twenty minute call, Fridays and Saturdays. Link in bio.</td><td>Free 20-minute call. Fri or Sat. / Start with clarity. Start with Auctus Sys. &amp; Ops.</td></tr></tbody></table>
+<ul>
+<li><strong>Hook:</strong> Take a sheet of paper. Draw two columns.</li>
+<li><strong>CTA to book:</strong> "Bring me the right column." Free call, Friday or Saturday, link in bio.</li>
+<li><strong>Caption (paste):</strong> "Two lists. The second one is where your week goes. I'll go through it with you on a free 20-minute call, Fridays and Saturdays. Link in bio."</li>
+<li><strong>Why this one:</strong> it is the test already running in LinkedIn post 01 (Bottleneck 01), moved to video with no statistic attached. It is the safest of the three to post first.</li>
+</ul>
+<h2 class="script">A4. LinkedIn post: "60 files" (title and settlement)</h2>
+<ul>
+<li><strong>Post on:</strong> Tuesday. Kenneth's personal profile. Link in the first comment only. No hashtags.</li>
+<li><strong>Asset id:</strong> <code>li-scripts-a4-sixty-files</code></li>
+<li><strong>ILLUSTRATIVE.</strong> The numbers are the calculator example, labelled in the post.</li>
+</ul>
+<p><strong>Post (paste this):</strong></p>
+<p>A title office closing 60 files a month, with three hours of re-keying on each file, at $35 an hour, spends $75,600 a year on typing the same data twice.</p>
+<p>That is an example. I picked round numbers to show the shape of the math. Your office has its own file count and its own rate, and the honest version of this exercise is to plug them in.</p>
+<p>Here is what I notice when I look at a closing desk. The work that eats hours is rarely the closing itself. It is the handoff: an order comes in by email and gets typed into the file system, a payoff comes back and gets typed into a worksheet, a wire instruction gets confirmed by phone and noted by hand. Each step is small. Together they are a part-time job that nobody was hired to do.</p>
+<p>If your desk looks like that, I run free 20-minute calls on where AI fits and where it does not. If it is not worth fixing, I will say so on the call. Fridays and Saturdays.</p>
+<p>Link in the first comment.</p>
+<p><strong>First comment (post immediately, then pin):</strong></p>
+<p>Book a free 20-minute call (Fridays and Saturdays): paste <code>post_links("li-scripts-a4-sixty-files")["book"]</code> from <code>bin/auctus/booking.py</code>.</p>
+<ul>
+<li><strong>Hook:</strong> A title office closing 60 files a month, with three hours of re-keying on each file, at $35 an hour, spends $75,600 a year on typing the same data twice.</li>
+<li><strong>CTA to book:</strong> free 20-minute call, link in first comment.</li>
+</ul>
+<h2 class="script">A5. LinkedIn post: "What happens on the free call"</h2>
+<ul>
+<li><strong>Post on:</strong> Thursday. Kenneth's personal profile. Link in the first comment only. No hashtags.</li>
+<li><strong>Asset id:</strong> <code>li-scripts-a5-the-free-call</code></li>
+<li>No statistics. Everything here is from the call script (<code>os/auctus/inbound/market/free-call-script.md</code>) and the published Diagnostic offer.</li>
+</ul>
+<p><strong>Post (paste this):</strong></p>
+<p>Most people will not book a call without knowing what it is. Here is the whole thing.</p>
+<p>It is 20 minutes, on Friday or Saturday. You tell me how one workflow runs today: the last file where it went sideways, how many files a month go through it, who owns it, how many hours a week it takes. I do the math out loud, and you tell me if I got it wrong.</p>
+<p>Then I tell you honestly whether it is worth fixing. If it is not, I say so, and I tell you what I would do by hand instead. That counts as a good call.</p>
+<p>If it is worth fixing, the next step is a Diagnostic: one week, $2,500, credited in full to the build if you go ahead. It produces the measured version of what we just estimated, whether or not we work together after.</p>
+<p>You will do about 70% of the talking. I will not pitch a platform.</p>
+<p>If you run a title, mortgage or real estate office in New Jersey or New York and one workflow eats your team's week, that is who this is for.</p>
+<p>Link in the first comment.</p>
+<p><strong>First comment (post immediately, then pin):</strong></p>
+<p>Pick a Friday or Saturday slot: paste <code>post_links("li-scripts-a5-the-free-call")["book"]</code>.</p>
+<ul>
+<li><strong>Hook:</strong> Most people will not book a call without knowing what it is. Here is the whole thing.</li>
+<li><strong>CTA to book:</strong> free 20-minute call, link in first comment.</li>
+<li><strong>Check:</strong> "credited in full to the build" matches the live site offer. If Kenneth changes the Diagnostic shape (the unratified Week One $3,500 proposal), change this line first.</li>
+</ul>
+<h2 class="script">A6. LinkedIn post: "N is four" (real estate brokerage)</h2>
+<ul>
+<li><strong>Post on:</strong> Saturday. Kenneth's personal profile. Link in the first comment only. No hashtags.</li>
+<li><strong>Asset id:</strong> <code>li-scripts-a6-n-is-four</code></li>
+<li><strong>Source:</strong> four real DM conversations with brokerage owners on 2026-08-19 and 08-20 where AI came up (<code>os/auctus/MEMORY.md</code>, 2026-10-03). The post says the sample is four. Do not name the brokerages.</li>
+</ul>
+<p><strong>Post (paste this):</strong></p>
+<p>I asked four real estate brokerage owners in direct messages what they use AI for.</p>
+<p>All four gave the same answer. They paste things into ChatGPT by hand. Nothing is wired into their files, their inbox or their transaction system.</p>
+<p>Four is a tiny sample, so do not read it as a statistic. I am telling you because it matches what I see on the outside of the industry: the tool is in the building and the work still runs the old way.</p>
+<p>If ChatGPT lives in a browser tab and your coordinator still chases signatures by phone, the tool is not the gap. The gap is the step between the tool and the file.</p>
+<p>I run free 20-minute calls on where AI fits and where it does not. Fridays and Saturdays. If you want to compare notes, link in the first comment.</p>
+<p><strong>First comment (post immediately, then pin):</strong></p>
+<p>Free 20-minute call, Fridays and Saturdays: paste <code>post_links("li-scripts-a6-n-is-four")["book"]</code>.</p>
+<ul>
+<li><strong>Hook:</strong> I asked four real estate brokerage owners in direct messages what they use AI for.</li>
+<li><strong>CTA to book:</strong> free 20-minute call, link in first comment.</li>
+<li><strong>Check before posting:</strong> confirm the four conversations still read as "ChatGPT by hand, no automations" in the DM log. If Kenneth does not want the count visible, cut the first two lines and open on "The tool is in the building and the work still runs the old way."</li>
+</ul>
+<h2 class="script">A7. Cold-call opener: title agency owner</h2>
+<ul>
+<li><strong>Use on:</strong> a Friday or Saturday call block. Prospect comes from the verified call queue (<code>areas/auctus/lambo/cold-call-queue.csv</code>), not from this file.</li>
+<li><strong>The rule from the tape:</strong> 53 connects, 0 meetings, because no call ended on a named day and time. 55% of connects died at a gatekeeper. So the opener is short, asks for a decision, and every version ends on two named slots.</li>
+<li><strong>Slots:</strong> this Saturday at 10am or next Friday at 2pm. Adjust to the real calendar, keep two named slots, keep 12 hours of Calendly notice.</li>
+</ul>
+<p><strong>To the owner (spoken, about 25 seconds):</strong></p>
+<p>"Hi, it's Kenneth Lionel. I'm a student in New Jersey and I run Auctus Systems and Ops. I work with title offices on the re-keying between order, payoff and closing file. I'm not selling anything on this call. Do you have twenty seconds so I can tell you why I called?"</p>
+<p>If yes: "I do a free twenty minute call where you tell me how one workflow runs and I tell you whether it is worth fixing. If it isn't, I say so. I have this Saturday at ten or next Friday at two. Which is easier?"</p>
+<p><strong>To the gatekeeper:</strong></p>
+<p>"Hi, it's Kenneth Lionel with Auctus Systems and Ops. I'm trying to reach the owner about the file handoffs in your closing process. Who handles that, and when is a good time to call back? I'm calling Fridays and Saturdays."</p>
+<p>If asked "what is this regarding": "How orders and payoffs get from email into the closing file. It's a short conversation, not a sales call."</p>
+<p><strong>If they say send me something:</strong> "Happy to. So I send the right thing, is it the order intake or the payoff worksheet that costs your team the most time?" Then offer two slots again.</p>
+<p><strong>If they say no:</strong> "Understood. Can I ask what you use today for the handoff, so I stop calling the wrong people?" Log the answer.</p>
+<ul>
+<li><strong>Hook:</strong> "I work with title offices on the re-keying between order, payoff and closing file."</li>
+<li><strong>CTA to book:</strong> two named slots, Friday and Saturday.</li>
+<li><strong>Honesty line:</strong> "I'm a student" is true and is the first thing he says. Keep it. Do not claim past clients.</li>
+</ul>
+<h2 class="script">A8. Cold-call opener: brokerage or property-management principal</h2>
+<ul>
+<li><strong>Use on:</strong> a Friday or Saturday call block. Same slots rule as A7.</li>
+<li><strong>Angle:</strong> the back office, not the agents. All four brokerage DM conversations were "ChatGPT by hand", so the opener starts from that.</li>
+</ul>
+<p><strong>To the principal (spoken, about 25 seconds):</strong></p>
+<p>"Hi, it's Kenneth Lionel with Auctus Systems and Ops in New Jersey. Quick context so this doesn't sound like a pitch: I talk to brokerage and property management owners about where AI helps the back office and where it doesn't. Most tell me it lives in a ChatGPT tab and nothing connects to their files. Is that close to your situation?"</p>
+<p>Let them answer. Then: "I do a free twenty minute call on exactly that. You tell me one workflow that eats your coordinator's week, I tell you honestly if it's worth fixing. I have this Saturday at ten or next Friday at two. Which works?"</p>
+<p><strong>To the gatekeeper:</strong></p>
+<p>"Hi, it's Kenneth Lionel with Auctus Systems and Ops. I'm trying to reach the broker of record about back-office workflow, the paperwork between contract and close. Who would be the right person, and when should I call back? I call Fridays and Saturdays."</p>
+<p><strong>If they say we already use ChatGPT:</strong> "What do you use it on?" Do not defend AI. The usual answer is a chat window with no link to their systems, which is the gap.</p>
+<p><strong>If they say send me a proposal:</strong> "I'd rather send the right one. Is it the contract-to-close paperwork or the commission and invoice side that costs you more?" Then two slots.</p>
+<ul>
+<li><strong>Hook:</strong> "Most tell me it lives in a ChatGPT tab and nothing connects to their files."</li>
+<li><strong>CTA to book:</strong> two named slots, Friday and Saturday.</li>
+<li><strong>Check:</strong> "most tell me" rests on four conversations. Say "the ones I've talked to" if the prospect pushes on it.</li>
+</ul>
+<h2 class="script">A9. DM: cold, after a connection is accepted (title or mortgage owner)</h2>
+<ul>
+<li><strong>Send:</strong> manually, from Kenneth's LinkedIn. Never automated. One message, no sequence, no follow-up unless they reply.</li>
+<li><strong>Words:</strong> 70.</li>
+</ul>
+<p><strong>Message (paste this):</strong></p>
+<p>Thanks for connecting, [first name]. I'm a student in New Jersey, and I work with title and mortgage offices on the handoff between intake and the file. I'm curious whether re-keying the same data into more than one system is a real cost for you or a non-issue. If it's real, I do a free 20 minute call where you tell me how it runs and I tell you honestly whether it's worth fixing. Fridays and Saturdays only.</p>
+<ul>
+<li><strong>Fill-in:</strong> the first name is the only variable. Everything else is final.</li>
+<li><strong>Hook:</strong> whether re-keying the same data into more than one system is a real cost or a non-issue.</li>
+<li><strong>CTA to book:</strong> free 20-minute call, Fridays and Saturdays. Send the Calendly link only if they say yes.</li>
+</ul>
+<h2 class="script">A10. DM: reply to a warm signal (someone liked, commented or replied to a post)</h2>
+<ul>
+<li><strong>Send:</strong> manually, within a day of the signal. Log with <code>inbound.py log</code> and ask "what made you reach out?" if they answer.</li>
+<li><strong>Words:</strong> 62.</li>
+</ul>
+<p><strong>Message (paste this):</strong></p>
+<p>Appreciate the comment, [first name]. You mentioned [one thing they said]. That's the same step I keep seeing at other offices: the information exists, and a person types it into the next place. I run a free 20 minute call where you walk me through one workflow and I tell you whether it's worth fixing. I do them Fridays and Saturdays. Want me to send the link?</p>
+<ul>
+<li><strong>Fill-in:</strong> the first name and "one thing they said" (their own words, quoted back). Both are filled from the actual comment. If there is no specific comment to quote, do not send this one.</li>
+<li><strong>Hook:</strong> their own comment, quoted back.</li>
+<li><strong>CTA to book:</strong> "Want me to send the link?" A yes from them is the booking.</li>
+</ul>
+<h2>Gate results (final)</h2>
+<p>Run 2026-10-13 on the final text. The pasted text of each script (post body, message, spoken lines, voiceover, caption) was extracted and scored.</p>
+<ul>
+<li><strong><code>bin/outbound/human_voice.py</code>: 12 of 15 text blocks pass; the 3 fails are A4, A5 and A6, and only on one rule.</strong> The rule is the 120-word cap, which is a cold-email limit (the Auctus OS memory notes it false-fails LinkedIn posts). The posts are 189, 197 and 144 words. <strong>No dash, markdown, AI-vocabulary, template-opener or "15 minutes" tell fired on any script.</strong> The cold-call openers (A7, A8) and both DMs (A9, A10) pass in full, including the 120-word cap. One first pass failed the batch-sameness check on A3 (its caption repeated its voiceover); the caption was rewritten and passes.</li>
+<li><strong><code>bin/slop/score.py --max 45</code>: whole file 31.8 [watch], exit 0.</strong> Named tells: <strong>none</strong>. The only structure hit is a tricolon rate (5.0 against 2.0), from the on-screen number lists. Individual short blocks (under 150 words) score "heavy" on the scorer's tricolon and sentence-length structure rules even with zero named tells, because the scorer floors its rate on short text. Treat those per-block numbers as noise; the tells count (zero) and the whole-file score are the meaningful ones.</li>
+<li><strong>No-fabrication check (by hand):</strong> every figure is one of: MBA Q2 2026 ($10,936, $973, 334 companies, from <code>bin/newsletter/bodies/11-the-10936.html</code>), the calculator example (60 x 3 x $35 = $6,300 a month = $75,600 a year, labelled ILLUSTRATIVE), or the four brokerage DM conversations (n=4, labelled). No client, result or testimonial is claimed.</li>
+</ul></div><div class="part"><p><em>Part 2</em></p><h1>Alt. Ego: 10 reel scripts across the three worlds</h1>
+<p>Written overnight 2026-10-12 to 10-13 by the reels-scripts worker. <strong>Scripts and specs only. Kenneth builds, films and posts every reel by hand</strong> (feedback of 2026-07-18; nothing here assembles or posts anything).</p>
+<h2>Rules every script follows (so you can check them in ten seconds)</h2>
+<ul>
+<li><strong>Hook = a declarative identity line, 15+ words, in native text on frame 1.</strong> Not a question. Question hooks run 2.07x, identity hooks 7.88x (n=14, 8 accounts, startup-reels-lab H01). Contrarian hooks run 0.29x, so there are none.</li>
+<li><strong>15 seconds or under</strong> for the meme and D2C cuts (H04b). The founder cut is longer and says so.</li>
+<li><strong>Text over footage, not flat text cards.</strong> Instagram shows "majority text" reels less (ferrari, 10-12). Each script names the footage.</li>
+<li><strong>Original audio</strong>, not a trending sound (H14). Faceless is fine on @altdotego.</li>
+<li><strong>No world names in the first 10 seconds.</strong> A stranger does not know Astra, Higher-Self or Brotherhood. The world is a small kicker after the hook, never part of it.</li>
+<li><strong>Register: unflinching.</strong> Honest and high-status, never soft, never aspirational. The lines marked "verbatim" below are copied from the live app's <code>ARCHETYPES</code> table in <code>Alt.-Ego-/alt-ego-app.html</code> (shadows, pathways, Houses and mottos, <code>reveal_line</code>). Nothing else about the product is invented.</li>
+<li><strong>CTA, one line, said or shown once:</strong> "take the free read. link in bio." The link lives in the bio, never in a comment. The reel's <code>altdotego-ep&lt;N&gt;</code> tag is assigned by <code>daily.py post</code> in posting order; do not hand-number it.</li>
+<li><strong>No fabricated numbers.</strong> No member counts (the Brotherhood "47 active members" bug is still open), no "X people took it", no intake length (the landing says "About 10 minutes", measured intake was about 25, so no script states a duration).</li>
+<li><strong>Grade:</strong> D2C (product) cuts in a natural or light grade (dark ran 0.37x on showcase posts). Meme cuts follow the dark-versus-light test already in the slate.</li>
+</ul>
+<h2>Which archetypes this uses, and why</h2>
+<p>The reels already finished cover Sovereign, Sage, Creator, Jester, Explorer, Rebel and Innocent. These ten lead with the five that have <strong>no reel yet</strong>: Warrior, Magician, Lover, Hero, Caregiver. Rebel and Sovereign return only as a pair, and Sage returns through its House.</p>
+<table><thead><tr><th>#</th><th>World</th><th>Lane</th><th>Account</th><th>Archetype</th><th>Length</th><th>Hook (frame 1)</th></tr></thead><tbody><tr><td>E1</td><td>Astra</td><td>Meme</td><td>@altdotego</td><td>Warrior</td><td>14s</td><td>you're a Warrior if you call a missed workout a character flaw and book a second session as the fine.</td></tr><tr><td>E2</td><td>Astra</td><td>Meme</td><td>@altdotego</td><td>Magician</td><td>14s</td><td>you're a Magician if you already know how this group chat ends and you're quietly steering it there anyway.</td></tr><tr><td>E3</td><td>Astra</td><td>D2C</td><td>@altdotego</td><td>Creator (the reveal)</td><td>15s</td><td>the free read gives you two names. one is you at your best. the other is the one you'd rather nobody met.</td></tr><tr><td>E4</td><td>Higher-Self</td><td>Meme</td><td>@altdotego</td><td>Hero</td><td>14s</td><td>you're a Hero if every finish line you've crossed turned out to be the next starting line.</td></tr><tr><td>E5</td><td>Higher-Self</td><td>Meme</td><td>@altdotego</td><td>Lover</td><td>14s</td><td>you're a Lover if you text "all good, no stress" to someone, after rewriting it four times first.</td></tr><tr><td>E6</td><td>Higher-Self</td><td>D2C</td><td>@altdotego</td><td>Warrior (the plan)</td><td>15s</td><td>the plan you downloaded was written for someone else. this one is built from who you actually are, week by week.</td></tr><tr><td>E7</td><td>Higher-Self</td><td>Meme</td><td>@altdotego</td><td>Caregiver</td><td>14s</td><td>you're a Caregiver if you have everyone else's problem handled and your own on a list you never open.</td></tr><tr><td>E8</td><td>Brotherhood</td><td>Meme (pair)</td><td>@altdotego</td><td>Rebel + Sovereign</td><td>15s</td><td>a Rebel and a Sovereign in the same room: one is finding the exit, the other is already rearranging the furniture.</td></tr><tr><td>E9</td><td>Brotherhood</td><td>Meme</td><td>@altdotego</td><td>Sage (its House)</td><td>14s</td><td>the House of the Open Eye says see clearly, speak truly. you're a Sage if you only ever manage the first half.</td></tr><tr><td>E10</td><td>Brotherhood</td><td>Founder</td><td>Kenneth personal</td><td>none (the premise)</td><td>30s</td><td>knowing who you are is free. proving it in front of people who will check is the part nobody builds.</td></tr></tbody></table>
+<h2 class="script">E1. Warrior: "the second session" (Astra, meme)</h2>
+<ul>
+<li><strong>Archetype data (verbatim):</strong> Warrior. Shadow: the Destroyer, "turning your edge inward, punishing yourself in the name of discipline, mistaking grinding for growth." <code>reveal_line</code>: "You move forward when others freeze. You still cannot tell carrying weight apart from punishing yourself with it."</li>
+<li><strong>Footage:</strong> empty gym at off hours, chalk dust in a single light, a loaded bar, slow push. Stock or Kenneth's own gym clips. No face.</li>
+<li><strong>Audio:</strong> original. One low synth drone under room tone; a single plate-clank on the cut to the Shadow line.</li>
+</ul>
+<table><thead><tr><th>Time</th><th>On-screen text (native, over footage)</th><th>Action</th></tr></thead><tbody><tr><td>0 to 3.5s</td><td><strong>HOOK:</strong> you're a Warrior if you call a missed workout a character flaw and book a second session as the fine.</td><td>Slow push on the rack.</td></tr><tr><td>3.5 to 7s</td><td>that's the Shadow. it has a name: the Destroyer.</td><td>Cut to the chalked bar. Plate-clank.</td></tr><tr><td>7 to 11s</td><td>turning your edge inward. mistaking grinding for growth.</td><td>Hold on the bar.</td></tr><tr><td>11 to 14s</td><td>take the free read. link in bio.</td><td>Cut to the empty gym, wide. Leap mark small, bottom.</td></tr></tbody></table>
+<ul>
+<li><strong>CTA:</strong> take the free read. link in bio.</li>
+<li><strong>Caption (paste):</strong> "the discipline is real. so is what you're using it on." One branded tag at post time. No hashtags beyond it.</li>
+<li><strong>Check before posting:</strong> shadow wording above is a verbatim excerpt of <code>shadow_watch</code>. If the app copy changes, re-copy.</li>
+</ul>
+<h2 class="script">E2. Magician: "the group chat" (Astra, meme)</h2>
+<ul>
+<li><strong>Archetype data (verbatim):</strong> Magician. Shadow: the Manipulator, "using insight to bypass consent, treating people as variables, optimizing for control instead of outcome." <code>reveal_line</code>: "You read how systems move, and bend them. The people inside them have started to look like variables."</li>
+<li><strong>Footage:</strong> a dark phone screen, the typing-indicator dots, a thumb hovering, then a message deleted. Shot macro, handheld. No readable names or real messages.</li>
+<li><strong>Audio:</strong> original. Soft keyboard ticks, one sub-bass note when the message deletes.</li>
+</ul>
+<table><thead><tr><th>Time</th><th>On-screen text</th><th>Action</th></tr></thead><tbody><tr><td>0 to 3.5s</td><td><strong>HOOK:</strong> you're a Magician if you already know how this group chat ends and you're quietly steering it there anyway.</td><td>Typing dots on a dark screen.</td></tr><tr><td>3.5 to 8s</td><td>the Shadow is the Manipulator.</td><td>Message typed, then deleted.</td></tr><tr><td>8 to 11.5s</td><td>treating people as variables. optimizing for control instead of the outcome.</td><td>Thumb hovers, does not send.</td></tr><tr><td>11.5 to 14s</td><td>take the free read. link in bio.</td><td>Screen goes dark, leap mark.</td></tr></tbody></table>
+<ul>
+<li><strong>CTA:</strong> take the free read. link in bio.</li>
+<li><strong>Caption (paste):</strong> "seeing it coming is not the same as being right."</li>
+<li><strong>Watch:</strong> the word "Manipulator" is the product's own label. Keep the tone as recognition, not accusation.</li>
+</ul>
+<h2 class="script">E3. The reveal: two halves (Astra, D2C)</h2>
+<ul>
+<li><strong>Lane rule:</strong> product-forward, so it is measured on <code>?via=</code> intake starts per 1,000 views at 7 days, not on views. Natural or light grade. The app enters at 5s or later, never at 2 to 5s (rule 3).</li>
+<li><strong>Footage:</strong> real screen capture of the reveal on the live build, <strong>recorded at 1x, one take, no speed-up</strong> (screen demos run 1.92x at real speed). Use a Creator result, so the line below is on screen exactly as the app writes it. Cover and first 4 seconds are native text over a still: a dark portrait from the cast in <code>areas/alt-ego/archetype-art/portraits-v7/</code> (Creator), not UI.</li>
+<li><strong>Archetype data (verbatim):</strong> Creator <code>reveal_line</code>: "You see what isn't there yet. You will keep it unfinished forever rather than find out it wasn't good." Shadow: the Perfectionist, "using 'not ready' as an excuse, drowning in iteration, treating critique as identity threat."</li>
+<li><strong>Audio:</strong> original. Room tone, then a clean tonal swell when the result loads.</li>
+</ul>
+<table><thead><tr><th>Time</th><th>On-screen text / footage</th><th>Action</th></tr></thead><tbody><tr><td>0 to 4s</td><td><strong>HOOK (native text over the portrait still):</strong> the free read gives you two names. one is you at your best. the other is the one you'd rather nobody met.</td><td>Slow push on the still.</td></tr><tr><td>4 to 5s</td><td>(blank beat)</td><td>Hard cut, no text.</td></tr><tr><td>5 to 11s</td><td>Screen capture, 1x: the reveal screen, then the line "You see what isn't there yet. You will keep it unfinished forever rather than find out it wasn't good."</td><td>Do not speed up. Do not crop out the app chrome.</td></tr><tr><td>11 to 13.5s</td><td>the second name has a name: the Perfectionist.</td><td>Capture of the Shadow if the build shows it; otherwise hold the still.</td></tr><tr><td>13.5 to 15s</td><td>take the free read. link in bio.</td><td>Leap mark.</td></tr></tbody></table>
+<ul>
+<li><strong>CTA:</strong> take the free read. link in bio.</li>
+<li><strong>Caption (paste):</strong> "two names. one is easier to screenshot than to admit."</li>
+<li><strong>Check before posting (claim must match the live app):</strong> the reveal screen shows an archetype name and the <code>reveal_line</code>; the Shadow appears on a later screen. Record the actual flow on the build that is live when this posts. If the live build is still <code>4bc7c12</code> and the <code>?via=</code> capture has not deployed, this reel counts 0 starts. Fix the deploy first (see <code>2026-10-12-yellow-note-status.md</code>).</li>
+</ul>
+<h2 class="script">E4. Hero: "the next starting line" (Higher-Self, meme)</h2>
+<ul>
+<li><strong>Archetype data (verbatim):</strong> Hero. Shadow: the Striver, "chasing achievement to outrun emptiness, mistaking the next milestone for arrival, fueling discipline with self-rejection." Pathway: The Ascendant, "To prove yourself by what you become, not what you say." <code>reveal_line</code>: "You rise when you are called. You are also running, and the next milestone has never once been arrival."</li>
+<li><strong>Footage:</strong> a running track at dusk, lane lines converging, a finish-line tape (stock or Kenneth's own; sprint training fits the founder). Lane lines continue past the finish. No face.</li>
+<li><strong>Audio:</strong> original. A heartbeat low in the mix that does not slow down after the finish.</li>
+</ul>
+<table><thead><tr><th>Time</th><th>On-screen text</th><th>Action</th></tr></thead><tbody><tr><td>0 to 3.5s</td><td><strong>HOOK:</strong> you're a Hero if every finish line you've crossed turned out to be the next starting line.</td><td>Wide on the track, lanes converging.</td></tr><tr><td>3.5 to 7.5s</td><td>the Shadow is the Striver. chasing achievement to outrun emptiness.</td><td>Cross the line in slow motion, keep going.</td></tr><tr><td>7.5 to 11s</td><td>the pathway for it is called The Ascendant.</td><td>Lane lines continue.</td></tr><tr><td>11 to 14s</td><td>to prove yourself by what you become, not what you say. take the free read. link in bio.</td><td>Leap mark.</td></tr></tbody></table>
+<ul>
+<li><strong>CTA:</strong> take the free read. link in bio.</li>
+<li><strong>Caption (paste):</strong> "the milestone was never the point. nobody told the Hero."</li>
+<li><strong>Check:</strong> pathway line is verbatim from <code>ARCHETYPES.hero.pathway_line</code>.</li>
+</ul>
+<h2 class="script">E5. Lover: "all good, no stress" (Higher-Self, meme)</h2>
+<ul>
+<li><strong>Archetype data (verbatim):</strong> Lover. Shadow: the Addict, "chasing the feeling instead of the relationship, mistaking intensity for depth, losing yourself in the other." Pathway: The Devoted, "To love without losing the self that does the loving." <code>reveal_line</code>: "You feel the world at a resolution most people never reach. You mistake that intensity for closeness."</li>
+<li><strong>Footage:</strong> a thumb on a phone keyboard at night, a draft of a message rewritten four times as visible overlay text strikes. Screen is the footage, so it needs a camera move (rack focus onto the screen edge) and a warm room light behind it so it is not a flat text card.</li>
+<li><strong>Audio:</strong> original. A single warm pad; each rewrite is a soft key tick.</li>
+</ul>
+<table><thead><tr><th>Time</th><th>On-screen text</th><th>Action</th></tr></thead><tbody><tr><td>0 to 3.5s</td><td><strong>HOOK:</strong> you're a Lover if you text "all good, no stress" to someone, after rewriting it four times first.</td><td>Rack focus onto the draft.</td></tr><tr><td>3.5 to 7.5s</td><td>rewrite 1. rewrite 2. rewrite 3. sent. (each struck through as it is replaced)</td><td>Thumb, four quick takes.</td></tr><tr><td>7.5 to 11s</td><td>the Shadow is the Addict. mistaking intensity for depth.</td><td>Hold on the sent bubble.</td></tr><tr><td>11 to 14s</td><td>the pathway is The Devoted: to love without losing the self that does the loving. take the free read. link in bio.</td><td>Leap mark.</td></tr></tbody></table>
+<ul>
+<li><strong>CTA:</strong> take the free read. link in bio.</li>
+<li><strong>Caption (paste):</strong> "four drafts is not caring more. it's the Shadow, rehearsing."</li>
+<li><strong>Watch:</strong> do not show a real conversation or a real contact name. Use a blank thread.</li>
+</ul>
+<h2 class="script">E6. The plan, built from you (Higher-Self, D2C)</h2>
+<ul>
+<li><strong>Lane rule:</strong> product-forward. Measured on <code>?via=</code> intake starts per 1,000 views at 7 days. Light grade. Product enters at 5s or later.</li>
+<li><strong>Archetype data (verbatim):</strong> Warrior. Pathway: The Forged, "To carry weight others will not, and stay clean while doing it." Pathway description: "The Forged pathway is about discipline that doesn't corrode you. The danger is mistaking suppression for strength."</li>
+<li><strong>Footage:</strong> real screen capture of the Higher-Self plan screen for a Warrior result, <strong>1x, one take</strong>. Cover is a still of a hand crossing out a printed generic "30-day plan" on a desk (shot on a phone, natural light, no brand).</li>
+<li><strong>Audio:</strong> original. Pen scratch on the cover, then a clean tone when the app screen appears.</li>
+</ul>
+<table><thead><tr><th>Time</th><th>On-screen text / footage</th><th>Action</th></tr></thead><tbody><tr><td>0 to 4s</td><td><strong>HOOK (native text over the desk shot):</strong> the plan you downloaded was written for someone else. this one is built from who you actually are, week by week.</td><td>Pen strikes through the generic plan.</td></tr><tr><td>4 to 5s</td><td>(blank beat)</td><td>Hard cut.</td></tr><tr><td>5 to 11s</td><td>Screen capture, 1x: the Higher-Self plan for a Warrior, pathway name "The Forged" visible.</td><td>Do not speed up.</td></tr><tr><td>11 to 13.5s</td><td>discipline that doesn't corrode you.</td><td>Highlight the pathway description line if it appears on screen.</td></tr><tr><td>13.5 to 15s</td><td>take the free read. link in bio.</td><td>Leap mark.</td></tr></tbody></table>
+<ul>
+<li><strong>CTA:</strong> take the free read. link in bio.</li>
+<li><strong>Caption (paste):</strong> "a generic plan fits nobody. this one starts from your type."</li>
+<li><strong>Check before posting (claim must match the live app):</strong> the slate calls the product "the Higher-Self week-by-week plan". Confirm on the live build that the plan screen is week-by-week for the result you record. If it is a phased pathway rather than weekly, change "week by week" to "phase by phase". Do not post until it matches.</li>
+</ul>
+<h2 class="script">E7. Caregiver: "the list you never open" (Higher-Self, meme)</h2>
+<ul>
+<li><strong>Archetype data (verbatim):</strong> Caregiver. Shadow: the Martyr, "using care as currency, keeping score, using sacrifice to avoid your own work." Pathway: The Steward, "To serve without disappearing, to give without bleeding out." <code>reveal_line</code>: "You hold other people up. You are also keeping score, and using their weight to avoid your own."</li>
+<li><strong>Footage:</strong> a hand carrying several coffees and a bag through a door, then, alone, a notes app with one item at the bottom that is never touched. Real room, warm practical light.</li>
+<li><strong>Audio:</strong> original. Footsteps and door, then silence for the last line.</li>
+</ul>
+<table><thead><tr><th>Time</th><th>On-screen text</th><th>Action</th></tr></thead><tbody><tr><td>0 to 3.5s</td><td><strong>HOOK:</strong> you're a Caregiver if you have everyone else's problem handled and your own on a list you never open.</td><td>Hands full, through the door.</td></tr><tr><td>3.5 to 7.5s</td><td>the Shadow is the Martyr. keeping score.</td><td>Set the coffees down, one by one.</td></tr><tr><td>7.5 to 11s</td><td>using sacrifice to avoid your own work.</td><td>Cut to the untouched list.</td></tr><tr><td>11 to 14s</td><td>the pathway is The Steward: to give without bleeding out. take the free read. link in bio.</td><td>Leap mark.</td></tr></tbody></table>
+<ul>
+<li><strong>CTA:</strong> take the free read. link in bio.</li>
+<li><strong>Caption (paste):</strong> "you're not generous. you're avoiding something. both can be true."</li>
+<li><strong>Watch:</strong> "avoiding something" is the unflinching reading of the Shadow. Keep it. If it feels too hard on camera, it is the right amount of hard for this register.</li>
+</ul>
+<h2 class="script">E8. Rebel and Sovereign: one doorway (Brotherhood, meme pair)</h2>
+<ul>
+<li><strong>Archetype data (verbatim):</strong> Rebel, House of the Broken Crown. Sovereign, House of the Iron Throne. Rebel <code>reveal_line</code>: "You see the cage others don't. You will also burn something you need, to prove it cannot hold you." Sovereign <code>reveal_line</code>: "You build order where there was none. You call needing people weakness, and it costs you more than disorder."</li>
+<li><strong>Footage:</strong> two silhouettes in one doorway, one leaning on the frame looking out, one straightening objects on a table behind. Backlit, shot from the hallway. No faces. Split by a physical divider (the door frame), not a graphic split-screen.</li>
+<li><strong>Audio:</strong> original. Two sounds that argue: a loose rhythmic tap (Rebel) against a steady metronome (Sovereign). They fall into sync only on the last card.</li>
+</ul>
+<table><thead><tr><th>Time</th><th>On-screen text</th><th>Action</th></tr></thead><tbody><tr><td>0 to 4s</td><td><strong>HOOK:</strong> a Rebel and a Sovereign in the same room: one is finding the exit, the other is already rearranging the furniture.</td><td>Doorway, both silhouettes.</td></tr><tr><td>4 to 8s</td><td>Rebel: you will burn something you need, to prove it cannot hold you.</td><td>Push toward the leaning silhouette.</td></tr><tr><td>8 to 12s</td><td>Sovereign: you call needing people weakness, and it costs you more than disorder.</td><td>Push toward the table.</td></tr><tr><td>12 to 15s</td><td>House of the Broken Crown. House of the Iron Throne. tag the one who's the other. take the free read. link in bio.</td><td>Leap mark.</td></tr></tbody></table>
+<ul>
+<li><strong>CTA:</strong> take the free read. link in bio. Plus the tag-a-friend line, which is the share driver (meme lane number: shares and sends per 1,000 views).</li>
+<li><strong>Caption (paste):</strong> "same room. different Houses."</li>
+<li><strong>Check:</strong> both House names are verbatim from the table. Do not state any House membership count.</li>
+</ul>
+<h2 class="script">E9. The House of the Open Eye (Brotherhood, meme)</h2>
+<ul>
+<li><strong>Archetype data (verbatim):</strong> Sage, House of the Open Eye, motto "See clearly. Speak truly." Shadow: the Cynic, "using clarity as a weapon, mistaking detachment for wisdom, hiding from feeling behind frameworks." <code>reveal_line</code>: "You see beneath the surface. You also use that clarity to stay out of reach of anything that could move you."</li>
+<li><strong>Footage:</strong> library stacks, slow push down an aisle, a single desk lamp, a notebook with every line crossed out except the last word. Macro on the page.</li>
+<li><strong>Audio:</strong> original. Low room tone and a page turn; one clean low note on "speak truly."</li>
+</ul>
+<table><thead><tr><th>Time</th><th>On-screen text</th><th>Action</th></tr></thead><tbody><tr><td>0 to 4s</td><td><strong>HOOK:</strong> the House of the Open Eye says see clearly, speak truly. you're a Sage if you only ever manage the first half.</td><td>Push down the aisle.</td></tr><tr><td>4 to 8s</td><td>see clearly.</td><td>Macro on the notebook.</td></tr><tr><td>8 to 11.5s</td><td>speak truly. (the line sits there, nothing follows it)</td><td>Hold on the empty line. Silence.</td></tr><tr><td>11.5 to 14s</td><td>the Shadow is the Cynic. hiding from feeling behind frameworks. take the free read. link in bio.</td><td>Leap mark.</td></tr></tbody></table>
+<ul>
+<li><strong>CTA:</strong> take the free read. link in bio.</li>
+<li><strong>Caption (paste):</strong> "the Sage's House has a motto with two halves."</li>
+<li><strong>Watch:</strong> this is the first reel to put the Sage House motto in the hook, a different angle from <code>2026-10-08b-sage-and-innocent</code> (Sage against Innocent). Keep them at least a week apart.</li>
+</ul>
+<h2 class="script">E10. Founder: "the part nobody builds" (Brotherhood, founder cut, personal IG)</h2>
+<ul>
+<li><strong>Account and tag:</strong> Kenneth's <strong>personal</strong> Instagram, tag <code>?via=kenneth-ep24</code> (the 23 existing founder scripts in <code>os/altego/brand-books-lab/scripts/</code> run to 23; this is the next). Face on the cover (a face on the cover beat faceless at 3.22x, H05c).</li>
+<li><strong>Length:</strong> 30s. <strong>Filmable now: yes.</strong> No app screen needed. 15-minute shoot.</li>
+<li><strong>Shoot:</strong> one take, chest-up, phone at eye height, natural window light, a plain wall. Gym bag or training clothes in frame is fine; no logos. Cover frame: Kenneth, mid-sentence, mouth closed on a beat, looking at the lens.</li>
+<li><strong>Source for the claim:</strong> the product's own tagline and structure: Astra "Know Yourself", Higher-Self "Build Yourself", Brotherhood "Prove Yourself". No numbers. <strong>Do not say his age</strong> until it is confirmed for on-screen use (SERIES-PICK note). <strong>Do not mention member counts.</strong></li>
+</ul>
+<table><thead><tr><th>Time</th><th>Spoken</th><th>On-screen text (native, top third)</th></tr></thead><tbody><tr><td>0 to 3s</td><td>"Knowing who you are is free. Proving it in front of people who will check is the part nobody builds."</td><td>knowing who you are is free. proving it is the part nobody builds.</td></tr><tr><td>3 to 11s</td><td>"Every personality test stops at the result. You get a name, you screenshot it, and nothing in your life changes."</td><td>every test stops at the result.</td></tr><tr><td>11 to 20s</td><td>"I built the other half. First it tells you who you are. Then it builds you a plan around it. Then there's a place where you put it in front of other people, and it gets checked."</td><td>know it. build it. prove it.</td></tr><tr><td>20 to 27s</td><td>"That third part is Brotherhood, and it's the part I care about most, because it's the only one that can't be faked on your own."</td><td>(hold on Kenneth, no text)</td></tr><tr><td>27 to 30s</td><td>"Take the free read. Link in my bio."</td><td>take the free read. link in bio.</td></tr></tbody></table>
+<ul>
+<li><strong>CTA:</strong> take the free read. link in bio. (Said once.)</li>
+<li><strong>Caption (paste):</strong> "I built a test that doesn't let you stop at the result."</li>
+<li><strong>Check before posting:</strong> "it gets checked" describes what Brotherhood is meant to do. Before filming, confirm against the live Brotherhood screens what is actually in the beta (Houses exist and are live; receipts and verification may not be). If verification is not in the build, change "it gets checked" to "other people can see it" and keep the hook.</li>
+<li><strong>Do not film this if the "47 active members" bug is still live on the House cards and you plan to show them.</strong> This script does not show them, so it is clear to post either way.</li>
+</ul>
+<h2>Gate results (final)</h2>
+<p>Run 2026-10-13 on the final text. Each script's on-screen and spoken text and its caption were extracted and scored (20 blocks).</p>
+<ul>
+<li><strong><code>bin/outbound/human_voice.py</code>: 19 of 20 pass.</strong> (It is built for Auctus cold email; used here as the repo's dash, markdown and AI-vocabulary check.) The one fail is E9's on-screen text, flagged on the word <strong>"truly"</strong> (hollow intensifier). It is the verbatim motto of the House of the Open Eye in the live app ("See clearly. Speak truly."), so it stays. No other tell fired.</li>
+<li><strong><code>bin/slop/score.py --max 45</code>: whole file 26.0 [watch], exit 0.</strong> Named tells: only "truly" x2, the same motto. Short blocks score "heavy" on structure alone (sentence-length variance on a 10 word hook); with zero named tells that is a short-text artifact of the scorer, not a finding.</li>
+<li><strong>Product-claim check (by hand):</strong> archetype names, shadows, pathways, Houses, mottos and <code>reveal_line</code> text are copied from <code>ARCHETYPES</code> in <code>Alt.-Ego-/alt-ego-app.html</code>. Two claims need a look at the live build before posting: E6 ("week by week") and E10 ("it gets checked"). Both are flagged in their own sections.</li>
+</ul></div></body></html>

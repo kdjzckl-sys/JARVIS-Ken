@@ -1,0 +1,1138 @@
+ <!DOCTYPE html> <html lang="en"> <head> <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script> <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <link rel="icon" type="image/png" href="favicon.ico"> <title>
+	PFM Asset Management
+</title> <!-- Global site tag (gtag.js) - Google Analytics --> <script async src="https://www.googletagmanager.com/gtag/js?id=UA-31646436-13"></script> <script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'UA-31646436-13');
+</script> <!-- This should now be in the package builder --> <link href="/ResourcePackages/Bootstrap5/assets/dist/css/main.min.css" rel="stylesheet" type="text/css" /> <script>
+        function getCookie(key) {
+            var keyValue = document.cookie.match('(^|;) ?' + key + '=([^;]*)(;|$)');
+            return keyValue ? keyValue[2] : null;
+        }
+        var cookieValue = getCookie('SF-TokenId');
+        var proto = document.location.protocol;
+        console.log('Logged in - ' + cookieValue);
+        console.log('proto - ' + proto);
+
+        // load un-minfied css when logged in to include sitemap
+        //if ((proto === 'https:') && (cookieValue !== 'null')) {
+        if (cookieValue !== null) {
+            addCSS('main.css');
+        } else {
+            //addCSS('main.min.css');
+            addCSS('main.css');
+        }
+
+        function addCSS(filename) {
+            var head = document.getElementsByTagName('head')[0];
+            var style = document.createElement('link');
+
+            style.href = '/App_Themes/PFM/css/' + filename;
+            style.type = 'text/css';
+            style.rel = 'stylesheet';
+            head.append(style);
+        }
+
+
+    </script> <style type="text/css" media="all">.newsSignup {
+  display:none;
+}</style><style type="text/css" media="all">body:not(.sfPageEditor) #typeAhead {
+  width:25em;
+}
+.sfPublicWrapper {
+  font-size:1.7rem;
+  font-family: 'usbankcircularregular';
+}</style><style type="text/css" media="all">@media only screen and (min-width: 768px) {
+    .logoLabel{ 
+   font-size: 1.7rem;
+    color: white;
+    white-space: nowrap;
+    font-weight: bold;
+    margin-left: 0rem;
+  }
+   .footer .containerSmall .footerNav  {
+       margin: 110px 0 0 102px;
+  }
+  .footerItemsLink {
+    padding-left:3rem;
+  }
+}
+
+@media only screen and (max-width: 820px) {
+  .logoLabel{ 
+    display:none;
+  }
+}
+
+@media only screen and (max-width: 950px) {
+   .logoLabel{ 
+    display:none;
+  }
+}</style><meta name="Generator" content="Sitefinity 15.1.8300.0 DX" /><link rel="canonical" href="https://www.pfmam.com/AboutUs/MeetOurTeam" /><meta name="description" content="PFM retains the leading financial advising professionals whose advice helps clients transform their world" /><meta name="keywords" content="financial advisor, investment advice, financial planning, asset management, future planning, retirement, financial consultant, money, investments , risk advisors" /></head> <body class="pfm-base-template MeetOurTeam public" style="display: none;">  
+
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T6LCH2X1YT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-T6LCH2X1YT');
+</script>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','G-T6LCH2X1YT');</script>
+
+  </head>
+    
+
+
+    <style>
+        html {
+            background-color: #1e1e1e;
+        }
+
+        .cookiePolicyBar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 40px;
+            background: #000;
+            color: #fff;
+            min-height: 20px;
+            z-index: 1000;
+            font-size: 1.6rem;
+        }
+
+            #cookieModal .baseButtonYellow, .cookiePolicyBar .baseButtonYellow {
+                padding-right: 3rem;
+            }
+
+        #cookieModal .baseButtonYellow {
+            margin-top: 10px;
+        }
+
+        .cookiePolicyBar .content, .cookiePolicyBar .baseButtonYellow {
+        }
+
+        @media(max-width:975px) {
+            .cookiePolicyBar .baseButtonYellow {
+                margin-top: 15px;
+            }
+        }
+
+        #cookieModal .baseButtonYellow::after, .cookiePolicyBar .baseButtonYellow::after {
+            content: "" !important;
+            margin-left: 0;
+        }
+
+        .cookiePolicyBar .accept {
+            float: right
+        }
+
+        .cookiePolicyBar .learnMore {
+            color: currentColor;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+            .cookiePolicyBar .learnMore:hover {
+                color: currentColor;
+                text-decoration: none;
+            }
+
+        #cookieModal .modal-dialog {
+            margin-top: 10%;
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        @media(min-width:573px) {
+            #cookieModal .cookiePolicyWrap {
+                padding: 0 30px 25px;
+            }
+        }
+
+        #cookieModal .modal-body {
+            padding-top: 0;
+            margin-top: -10px;
+        }
+
+        #cookieModal.modal .close {
+            color: #000;
+            font-weight: 200;
+            margin: 0 0 0 auto;
+        }
+
+        #cookieModal .modal-header {
+            border: none;
+            padding: 0 20px 0 0;
+        }
+
+        #cookieModal .modal-body p a {
+            color: currentColor;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+            #cookieModal .modal-body p a:hover {
+                color: currentColor;
+                text-decoration: none;
+            }
+
+        #cookieModal [type="checkbox"]:checked + label, #cookieModal [type="checkbox"]:not(:checked) + label {
+            position: relative;
+            padding-left: 0px;
+            cursor: pointer;
+            margin-bottom: 0;
+        }
+
+            #cookieModal [type="checkbox"]:checked + label::before, #cookieModal [type="checkbox"]:not(:checked) + label::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 3px;
+                width: 20px;
+                height: 20px;
+                background: #fff;
+                -moz-border-radius: 2px;
+                -webkit-border-radius: 2px;
+                border-radius: 2px;
+            }
+
+        .toggleLabel {
+            display: inline-block;
+            vertical-align: top;
+            font-weight: bold;
+        }
+
+        .toggleContainer {
+            padding: 0 0 0 15px;
+        }
+
+        .onoffswitch {
+            position: relative;
+            width: 68px;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        .onoffswitch-checkbox {
+            display: none;
+        }
+
+        .onoffswitch-label {
+            display: block;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid #999999;
+            border-radius: 20px;
+        }
+
+        .onoffswitch-inner {
+            width: 200%;
+            margin-left: -100%;
+            -moz-transition: margin 0.3s ease-in 0s;
+            -webkit-transition: margin 0.3s ease-in 0s;
+            -o-transition: margin 0.3s ease-in 0s;
+            transition: margin 0.3s ease-in 0s;
+            display: block;
+        }
+
+            .onoffswitch-inner:before,
+            .onoffswitch-inner:after {
+                float: left;
+                width: 50%;
+                height: 30px;
+                padding: 0;
+                line-height: 30px;
+                font-size: 15px;
+                color: white;
+                font-family: Trebuchet, Arial, sans-serif;
+                font-weight: bold;
+                -moz-box-sizing: border-box;
+                -webkit-box-sizing: border-box;
+                box-sizing: border-box;
+            }
+
+            .onoffswitch-inner:before {
+                content: "On";
+                padding-left: 11px;
+                background-color: #ffd051;
+                color: #000;
+            }
+
+            .onoffswitch-inner:after {
+                content: "Off";
+                padding-right: 11px;
+                background-color: #EEEEEE;
+                color: #999999;
+                text-align: right;
+            }
+
+        .onoffswitch-switch {
+            width: 26px;
+            margin: 2px;
+            background: #FFFFFF;
+            border: 1px solid #999999;
+            border-radius: 20px;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 37px;
+            -moz-transition: all 0.3s ease-in 0s;
+            -webkit-transition: all 0.3s ease-in 0s;
+            -o-transition: all 0.3s ease-in 0s;
+            transition: all 0.3s ease-in 0s;
+            display: block;
+        }
+
+        .onoffswitch-checkbox:checked + span + .onoffswitch-label .onoffswitch-inner {
+            margin-left: 0;
+        }
+
+        .onoffswitch-checkbox:checked + span + .onoffswitch-label .onoffswitch-switch {
+            right: 0px;
+        }
+    </style>
+<div class="cookiePolicyBar cookie" style="display:block; visibility:hidden">
+    <div class="contentWrap container">
+        <div class="row">
+            <div class="content col-md-8">
+Our site uses cookies to understand how you use our site, to improve your experience and our services.&nbsp;&nbsp; <a href="#Learn-More-About-Cookies" class="learnMore">Learn&nbsp;More</a>
+</div>
+<div class="col-md-4">
+<a class="baseButtonYellow accept" href="#Accept">Accept and Close</a>
+</div>
+        </div>
+    </div>
+</div>
+<!-- Cookie Modal -->
+<div aria-hidden="true" aria-labelledby="cookieModal" class="modal modal-fullscreen fade" id="cookieModal" role="dialog" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content hexBGyellow">
+            <div class="modal-header"><button class="close" data-bs-dismiss="modal" type="button"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button></div>
+            <div class="modal-body">
+                <div class="modalHtml">
+                    <div class="cookiePolicyWrap">
+                        <h2>Welcome to PFM Asset Management</h2>
+<div class="content">
+<p>Our sites uses cookies to understand how you use our site, to improve your experience and our services.  By continuing to use the website, including by remaining on the landing page, we understand that you accept their use.  However, you can change your cookie settings at any time.  Please note that parts of the site may not have full functionality if you disable all cookies. <a href="https://www.usbank.com/about-us-bank/privacy/security.html">Click here</a> for more information on our Cookies Policy.</p>
+<p>For more information or to have your data removed, email us at:&nbsp;<a href="mailto:marketing@pfm.com"></a><a aria-label="Link pfmammarketing@pfmam.com" href="mailto:pamammarketing@pfmam.com" rel="noreferrer noopener" target="_blank" title="mailto:pamammarketing@pfmam.com">pfmammarketing@pfmam.com</a></p>
+</div>
+                        <div>
+                            <label class="toggleLabel" for="cookieOptOut">Opt-out</label>
+                            <div class="toggleContainer" style="display:inline-block">
+                                <div class="onoffswitch">
+                                    <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox" id="cookieOptOut" checked>
+                                    <span></span>
+                                    <label class="onoffswitch-label" for="cookieOptOut">
+                                        <span class="onoffswitch-inner"></span>
+                                        <span class="onoffswitch-switch"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div><a class="baseButtonYellow submit">Submit</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Cookie Modal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        // string initFnct = (!CheckAcceptCookie(context)) ? "InitCookieBar" : "InitCookieModal";
+        $(function () {
+            var cookieSet = Cookies.get('cookieAccept') == 'true';
+            if (!cookieSet || window.location.href.indexOf('/privacy') > -1) {
+                if (!cookieSet) {
+                    PFM.CookiePolicy.InitCookieBar();
+                }
+                else {
+                    PFM.CookiePolicy.InitCookieModal();
+                }
+            }
+        });
+        /*!
+* JavaScript Cookie v2.2.0
+* https://github.com/js-cookie/js-cookie
+*
+* Copyright 2006, 2015 Klaus Hartl & Fagner Brack
+* Released under the MIT license
+*/
+        ; (function (factory) {
+            var registeredInModuleLoader;
+            //define conflicts with sitefinity
+            if (false && typeof define === 'function' && define.amd) {
+                define(factory);
+                registeredInModuleLoader = true;
+            }
+            if (typeof exports === 'object') {
+                module.exports = factory();
+                registeredInModuleLoader = true;
+            }
+            if (!registeredInModuleLoader) {
+                var OldCookies = window.Cookies;
+                var api = window.Cookies = factory();
+                api.noConflict = function () {
+                    window.Cookies = OldCookies;
+                    return api;
+                };
+            }
+        }(function () {
+            function extend() {
+                var i = 0;
+                var result = {};
+                for (; i < arguments.length; i++) {
+                    var attributes = arguments[i];
+                    for (var key in attributes) {
+                        result[key] = attributes[key];
+                    }
+                }
+                return result;
+            }
+
+            function init(converter) {
+                function api(key, value, attributes) {
+                    if (typeof document === 'undefined') {
+                        return;
+                    }
+
+                    // Write
+
+                    if (arguments.length > 1) {
+                        attributes = extend({
+                            path: '/'
+                        }, api.defaults, attributes);
+
+                        if (typeof attributes.expires === 'number') {
+                            attributes.expires = new Date(new Date() * 1 + attributes.expires * 864e+5);
+                        }
+
+                        // We're using "expires" because "max-age" is not supported by IE
+                        attributes.expires = attributes.expires ? attributes.expires.toUTCString() : '';
+
+                        try {
+                            var result = JSON.stringify(value);
+                            if (/^[\{\[]/.test(result)) {
+                                value = result;
+                            }
+                        } catch (e) { }
+
+                        value = converter.write ?
+                            converter.write(value, key) :
+                            encodeURIComponent(String(value))
+                                .replace(/%(23|24|26|2B|3A|3C|3E|3D|2F|3F|40|5B|5D|5E|60|7B|7D|7C)/g, decodeURIComponent);
+
+                        key = encodeURIComponent(String(key))
+                            .replace(/%(23|24|26|2B|5E|60|7C)/g, decodeURIComponent)
+                            .replace(/[\(\)]/g, escape);
+
+                        var stringifiedAttributes = '';
+                        for (var attributeName in attributes) {
+                            if (!attributes[attributeName]) {
+                                continue;
+                            }
+                            stringifiedAttributes += '; ' + attributeName;
+                            if (attributes[attributeName] === true) {
+                                continue;
+                            }
+
+                            // Considers RFC 6265 section 5.2:
+                            // ...
+                            // 3.  If the remaining unparsed-attributes contains a %x3B (";")
+                            //     character:
+                            // Consume the characters of the unparsed-attributes up to,
+                            // not including, the first %x3B (";") character.
+                            // ...
+                            stringifiedAttributes += '=' + attributes[attributeName].split(';')[0];
+                        }
+
+                        return (document.cookie = key + '=' + value + stringifiedAttributes);
+                    }
+
+                    // Read
+
+                    var jar = {};
+                    var decode = function (s) {
+                        return s.replace(/(%[0-9A-Z]{2})+/g, decodeURIComponent);
+                    };
+                    // To prevent the for loop in the first place assign an empty array
+                    // in case there are no cookies at all.
+                    var cookies = document.cookie ? document.cookie.split('; ') : [];
+                    var i = 0;
+
+                    for (; i < cookies.length; i++) {
+                        var parts = cookies[i].split('=');
+                        var cookie = parts.slice(1).join('=');
+
+                        if (!this.json && cookie.charAt(0) === '"') {
+                            cookie = cookie.slice(1, -1);
+                        }
+
+                        try {
+                            var name = decode(parts[0]);
+                            cookie = (converter.read || converter)(cookie, name) ||
+                                decode(cookie);
+
+                            if (this.json) {
+                                try {
+                                    cookie = JSON.parse(cookie);
+                                } catch (e) { }
+                            }
+
+                            jar[name] = cookie;
+
+                            if (key === name) {
+                                break;
+                            }
+                        } catch (e) { }
+                    }
+
+                    return key ? jar[key] : jar;
+                }
+
+                api.set = api;
+                api.get = function (key) {
+                    return api.call(api, key);
+                };
+                api.getJSON = function (key) {
+                    return api.call({
+                        json: true
+                    }, key);
+                };
+                api.remove = function (key, attributes) {
+                    api(key, '', extend(attributes, {
+                        expires: -1
+                    }));
+                };
+
+                api.defaults = {};
+
+                api.withConverter = init;
+
+                return api;
+            }
+
+            return init(function () { });
+        }));
+
+        var PFM = PFM || {};
+
+        PFM.CookiePolicy = (function ($, undefined) {
+            "use strict";
+            //
+            // CookiePolicy: manage cookie bar and modal + opt out preferences
+            //
+            window.console = window.console || { log: function () { } };
+            var _isDebug = true;
+
+            var debug = {
+                isDebug: true,
+                log: function (itm) {
+                    if (this.isDebug) console.log(itm);
+                },
+                init: function (parms) {
+                    this.isDebug = !!parms;
+                }
+            };
+            debug.init(_isDebug);
+
+            var cookieDays = 365;
+            var $cookieModal = $('#cookieModal');
+            var $cookieOptOut = $('#cookieOptOut');
+            var $cookieBar = $('.cookiePolicyBar');
+
+            //Cookie Modal
+            var $cookieOptOut = $('#cookieOptOut');
+            var $cookiePrefSubmit = $('#cookieModal').find('a.submit');
+
+            var $footer = $('.footer');
+
+            //console.log($cookieModal);
+            //console.log($cookieBar);
+            //console.log($learnMore);
+            //console.log($accept);
+
+            function attachCookieBarHandlers() {
+                var $accept = $cookieBar.find('.accept').on('click', function () {
+                    setCookieAccept();
+                    hideCookieBar();
+                    return false;
+                });
+            }
+
+            function attachCookieModalHandlers() {
+                var $learnMore = $cookieBar.find('.learnMore').add('.cookie.learnMore').on('click', function () {
+                    $cookieOptOut.prop('checked', getCookiePreference());
+                    $cookieModal.modal('show');
+                    return false;
+                });
+                $cookiePrefSubmit.on('click', function () {
+                    setCookiePreference();
+                    setCookieAccept();
+                    hideCookieBar();
+                    $cookieModal.modal('hide');
+                });
+            }
+
+            function initPageHeight() {
+                var tHeight = measureCookieBarOnload();
+                addFooterPadding(tHeight);
+            }
+
+            function addFooterPadding(height) {
+                $('body').css('margin-bottom', height + 'px');
+            }
+
+            function removeFooterPadding() {
+                $('body').animate({ 'margin-bottom': 0 });
+            }
+
+            function measureCookieBarOnload() {
+                var ckbHeight = measureCookieBar();
+                //console.log(ckbHeight);
+                $cookieBar
+                    .css({ 'display': 'none' })
+                    .css({ 'visibility': 'visible' })
+                    ;
+                return ckbHeight;
+            }
+            function measureCookieBar() {
+                var ckbHeight = $cookieBar.outerHeight();
+                //console.log(ckbHeight);
+                return ckbHeight;
+            }
+
+            function setCookiePreference() {
+                var cStatus = $cookieOptOut.prop('checked');
+                Cookies.set('cookieOptOut', cStatus + '', { 'expires': cookieDays });
+                //set global cookieOptOut Flag
+                window._isCookieOptOut = cStatus;
+            }
+            function getCookiePreference() {
+                var cStatus = Cookies.get('cookieOptOut') == 'true';
+                window._isCookieOptOut = cStatus;
+                return cStatus;
+            }
+
+            function setCookieAccept() {
+                Cookies.set('cookieAccept', 'true', { expires: cookieDays });
+            }
+
+            function hideCookieBar() {
+                $cookieBar.slideUp(function () {
+                    removeFooterPadding();
+                });
+            }
+
+            function getCookieOptOutStatus() {
+                return (typeof window._isCookieOptOut === 'boolean' && window.window._isCookieOptOut);
+            }
+
+            function initCookieBar() {
+                debug.log('initCookieBar');
+                initPageHeight();
+                attachCookieBarHandlers();
+                attachCookieModalHandlers();
+                $(function () {
+                    //doc ready show bar;
+                    //page load fade in takes time
+                    setTimeout(function () {
+                        $cookieBar.slideDown(function () {
+                            var cbTimer;
+                            // on resize, adjust page margin for cookie bar
+                            $(window).on('resize load orientationchange', function () {
+                                clearTimeout(cbTimer);
+                                cbTimer = setTimeout(function () {
+                                    var tHeight = measureCookieBar();
+                                    addFooterPadding(tHeight);
+                                }, 100);
+                            });
+                        });
+                    }, 2000);
+                    //$cookieModal.modal('show');
+                });
+                return;
+            }
+
+            function initCookieModal() {
+                debug.log('initCookieModal');
+                attachCookieModalHandlers();
+                return;
+            }
+
+            function init() {
+                debug.log('init');
+                //Always set the global variable
+                getCookiePreference();
+                return;
+            }
+
+            return {
+                Init: function () {
+                    return init();
+                }
+                , InitCookieBar: function () {
+                    return initCookieBar();
+                }
+                , InitCookieModal: function () {
+                    return initCookieModal();
+                }
+                , GetCookieOptOutStatus: function () {
+                    return getCookieOptOutStatus();
+                }
+            };
+
+        })(jQuery);
+
+        PFM.CookiePolicy.Init();
+
+        //expose to global global function
+        function _getCookieOptOutStatus() {
+            return PFM.CookiePolicy.GetCookieOptOutStatus();
+        };
+    </script>
+
+
+ <div id="PublicWrapper" class="sfPublicWrapper"> <div class='sfContentBlock'> <div id="preloader"> <div id="status">&nbsp;</div> </div> <div id="nest"><img alt="" src="/images/default-source/default-album/nestspinner.gif" /></div> </div> <!-- Main Content --> <div class="main-content-wrapper"> 
+<div class="header">
+    <div id="MainContent_T7FABD2D7012_HeaderContent" class="sf_colsIn containerLg" data-sf-element="Header Content" data-placeholder-label="Header Content">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=G-T6LCH2X1YT"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+
+<div class="logo" >
+    <div ><a href="/Home"><img src="/images/default-source/default-album/pfmam_fullcolor_website_1062x478.png?sfvrsn=ddabff7e_0" style="float:left;width:100%;" title="PFMAM_FullColor_WEBSITE_1062x478" data-displaymode="Original" alt="PFMAM_FullColor_WEBSITE_1062x478" /></a></div>    
+</div>
+<div class="utilityNav" >
+    <div ><ul><!-- <li><a href="/about-us" sfref="[f669d9a7-009d-4d83-ddaa-000000000002]4577e3da-b53c-642a-8b8e-ff0000be9547">About Us</a></li> -->
+ <li><a href="/NewsRoom">Newsroom</a></li><li><a href="/JoinOurTeam">Careers</a></li><li><a href="/ContactUs">Contact Us</a></li><li><a href="https://connect.pfmam.com/" target="_blank">Client Log-In</a></li></ul><!--<ul>
+            <li><a href="https://eon.pfm.com/login/login.aspx?progid=999" target="_blank">EON - Managed Accounts</a></li>
+            <li style="display:none;"><a href="https://swapviewer.pfm.com/pfm/" target="_blank">Swap Viewer</a></li>
+            <li style="display:none;"><a href="/future-perfect/manage-account" target="_blank" sfref="[f669d9a7-009d-4d83-ddaa-000000000002]9d55e4da-b53c-642a-8b8e-ff0000be9547">Future Perfect</a></li>
+        </ul>--></div>    
+</div>
+
+
+<div class="mainNav">
+    
+
+    <ul class="sfNavHorizontalDropDown sfNavList">
+    <li>
+        <a class="nav-link " href="/OurSolution" target="_self">Our Solutions</a>
+
+    </li>
+    <li>
+        <a class="nav-link " href="/OurClients" target="_self">Our Clients</a>
+
+    </li>
+    <li>
+        <a class="nav-link active" href="/AboutUs" target="_self">About Us</a>
+
+            <ul class="nav flex-column ml-2">
+    <li>
+        <a class="nav-link active" href="/AboutUs/MeetOurTeam" target="_self">Meet Our Team</a>
+
+    </li>
+    <li>
+        <a class="nav-link " href="/AboutUs/SelectRegion" target="_self">Our Locations</a>
+
+    </li>
+    <li>
+        <a class="nav-link " href="/AboutUs/DiversityEquityInclusion" target="_self">Diversity Equity &amp; Inclusion</a>
+
+    </li>
+            </ul>
+    </li>
+    </ul>
+</div>
+
+
+
+
+
+<div class="searchWrapper d-none d-md-block">
+<div class="form-group sf-search-input-wrapper" role="search">
+
+    <input style="font-family:usbankcircularregular;" type="search" title="Search input" placeholder="Search" id="8320a90a-90c2-49b6-903d-3fa52f9d2f79" class="form-control" value="" aria-autocomplete="both" aria-describedby='SearchInfo-1' />
+
+    <button type="button" class="btn btn-primary" id="4cc25ba9-eb3f-46c3-86f9-343286ae38ff" >Search</button>
+    <span id='SearchInfo-1' aria-hidden="true" hidden>When autocomplete results are available use up and down arrows to review and enter to select.</span>
+
+
+    <input type="hidden" data-sf-role="resultsUrl" value="/SearchResults" />
+    <input type="hidden" data-sf-role="indexCatalogue" value="usb-site-search" />
+    <input type="hidden" data-sf-role="disableSuggestions" value='false' />
+    <input type="hidden" data-sf-role="minSuggestionLength" value="3" />
+    <input type="hidden" data-sf-role="suggestionFields" value="Title,Content" />
+    <input type="hidden" data-sf-role="language" value="en" />
+    <input type="hidden" data-sf-role="siteId" value="cef1e37a-967f-4461-ae90-47f3f95381f2" />
+    <input type="hidden" data-sf-role="suggestionsRoute" value="/restapi/search/suggestions" />
+    <input type="hidden" data-sf-role="searchTextBoxId" value='#8320a90a-90c2-49b6-903d-3fa52f9d2f79' />
+    <input type="hidden" data-sf-role="searchButtonId" value='#4cc25ba9-eb3f-46c3-86f9-343286ae38ff' />
+    <input type="hidden" data-sf-role="scoringSettings" value='' />
+    <input type="hidden" data-sf-role="searchInAllSitesInTheIndex" value='' />
+</div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.5.0.min.js" type="text/javascript"></script><script src="//code.jquery.com/jquery-migrate-1.2.1.min.js" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=Uf8BQcxRshYGUr_fjsqPCLhr4NFs8GaIfaop4QaHcL9aE3EhPtuHivRPFMbGTqdzcPCw7Z9-U5LrUnW0Ekbvq6IfZDu6SoZPTX4lWa9ZwFWCRgm0kvb9Ecb8ucJYp6tYDqhj6e6b5enbz9hKo-1aYvRRFot1yx74EvcyQEl8Otii8m1gsfeS1XHG2VrFAVO60&amp;t=ffffffffa29343c5" type="text/javascript"></script>
+
+<div class="mobileIcon d-xl-none" >
+    <div ><div id="nav-icon2"><span></span><span></span><span></span><span></span></div></div>    
+</div>
+    </div>
+</div>
+<div class="firstReadWrapper">
+    <div id="MainContent_T7FABD2D7012_firstreadContentWrapper" class="sf_colsIn firstReadOuter" data-sf-element="First Read Container" data-placeholder-label="First Read Container">
+    </div>
+</div>
+<div id="MainContent_T7FABD2D7012_mainContentWrapper" class="sf_colsIn mainContentWrapper" data-sf-element="Main Wrapper" data-placeholder-label="Main Wrapper"><div id="MainContent_C002_Col00" class="sf_colsIn Container whitebgggnew paddtop50" data-sf-element="Container" data-placeholder-label="Container"><div class="row" data-sf-element="Row">
+    <div id="MainContent_C017_Col00" class="sf_colsIn col-lg-12" data-sf-element="Column 1" data-placeholder-label="Column 1">
+<div >
+    <div ><h1 class="mbtmmoplp Htag_blue mtop_Abtus" style="text-align:center;">Meet Our People</h1></div>    
+</div><div id="MainContent_C021_Col00" class="sf_colsIn container" data-sf-element="Container" data-placeholder-label="Container"><div id="MainContent_C022_Col00" class="sf_colsIn container" data-sf-element="Container" data-placeholder-label="Container"><div class="row Abtus_secmbtm" data-sf-element="Row">
+    <div id="MainContent_C003_Col00" class="sf_colsIn col-md-3" data-sf-element="Column 1" data-placeholder-label="Column 1"><div class='sfContentBlock'><h1 class="Htag_blue">Search Directory</h1>
+
+</div>
+    </div>
+    <div id="MainContent_C003_Col01" class="sf_colsIn col-md-9 dirSearchForm" data-sf-element="Column 2" data-placeholder-label="Column 2"><div class="row">
+    <div class="col-md-5">
+        <input id="fol" placeholder="Enter First Name and or Last Name" class="fol" type="text" />
+        <div id="typeAhead">
+
+        </div>
+    </div>
+    <div class="col-md-1 text-center">
+        <b>or</b>
+    </div>
+    <div class="col-md-6">
+        <div class="pnlExperts">
+            <select ID="ddlLocation">
+                    <option value="">Select Location</option>
+                    <option value="atlanta">Atlanta</option>
+                    <option value="charlotte">Charlotte</option>
+                    <option value="cheyenne">Cheyenne</option>
+                    <option value="chicago">Chicago</option>
+                    <option value="cincinnati">Cincinnati</option>
+                    <option value="denver">Denver</option>
+                    <option value="ann-arbor">Detroit </option>
+                    <option value="harrisburg">Harrisburg</option>
+                    <option value="irvine">Irvine</option>
+                    <option value="los-angeles">Los Angeles</option>
+                    <option value="los-angeles-(ii)">Los Angeles (II)</option>
+                    <option value="milwaukee">Milwaukee</option>
+                    <option value="minneapolis">Minneapolis</option>
+                    <option value="new-york">New York</option>
+                    <option value="orlando">Orlando</option>
+                    <option value="philadelphia">Philadelphia</option>
+                    <option value="princeton">Princeton</option>
+                    <option value="arlington">Richmond</option>
+                    <option value="san-francisco">San Francisco</option>
+                    <option value="san-francisco-(ii)">San Francisco (II)</option>
+                    <option value="Southlake">Southlake</option>
+                    <option value="st-louis">St. Charles</option>
+                    <option value="chandler">Tempe</option>
+                    <option value="portland">Tigard</option>
+            </select>
+            <select ID="ddlPosition">
+                    <option value="">Select Position</option>
+                    <option value="Accounting Clerk">Accounting Clerk</option>
+                    <option value="Analyst">Analyst</option>
+                    <option value="Asset Management Compliance Officer">Asset Management Compliance Officer</option>
+                    <option value="Assistant Chief District Accountant">Assistant Chief District Accountant</option>
+                    <option value="Assistant District Manager">Assistant District Manager</option>
+                    <option value="Business Analyst">Business Analyst</option>
+                    <option value="Campus Recruiting Specialist">Campus Recruiting Specialist</option>
+                    <option value="Chief District Accountant">Chief District Accountant</option>
+                    <option value="Chief Executive Officer">Chief Executive Officer</option>
+                    <option value="Chief Investment Officer, Stable Value">Chief Investment Officer, Stable Value</option>
+                    <option value="Chief Marketing Officer">Chief Marketing Officer</option>
+                    <option value="Chief System Architect">Chief System Architect</option>
+                    <option value="Client Consultant">Client Consultant</option>
+                    <option value="Client Manager">Client Manager</option>
+                    <option value="Client Relations Manager">Client Relations Manager</option>
+                    <option value="Client Success Manager">Client Success Manager</option>
+                    <option value="Client Services Analyst">Client Services Analyst</option>
+                    <option value="Client Service Representative">Client Service Representative</option>
+                    <option value="Client Services Senior Analyst">Client Services Senior Analyst</option>
+                    <option value="Client Service Group Manager">Client Service Group Manager</option>
+                    <option value="Compliance Director">Compliance Director</option>
+                    <option value="CSG Operations Manager">CSG Operations Manager</option>
+                    <option value="Data Coordination Administrator ">Data Coordination Administrator </option>
+                    <option value="Deputy CCO - Core Compliance">Deputy CCO - Core Compliance</option>
+                    <option value="Director">Director</option>
+                    <option value="Director of Client Relations">Director of Client Relations</option>
+                    <option value="Director of Client Services">Director of Client Services</option>
+                    <option value="Director of External Affairs">Director of External Affairs</option>
+                    <option value="Director of Government Relations">Director of Government Relations</option>
+                    <option value="Director of HR Strategy">Director of HR Strategy</option>
+                    <option value="Director of Investment Services">Director of Investment Services</option>
+                    <option value="Director of Research">Director of Research</option>
+                    <option value="Director of Research, Stable Value">Director of Research, Stable Value</option>
+                    <option value="Director of Operations">Director of Operations</option>
+                    <option value="Director/Senior Portfolio Manager">Director/Senior Portfolio Manager</option>
+                    <option value="District Accountant">District Accountant</option>
+                    <option value="District Manager">District Manager</option>
+                    <option value="Financial Analyst">Financial Analyst</option>
+                    <option value="GIS and Research Analyst">GIS and Research Analyst</option>
+                    <option value="Global Fixed Income Manager">Global Fixed Income Manager</option>
+                    <option value="Government Relations Specialist">Government Relations Specialist</option>
+                    <option value="Investment Consultant">Investment Consultant</option>
+                    <option value="Implementations Manager">Implementations Manager</option>
+                    <option value="Key Account Manager">Key Account Manager</option>
+                    <option value="Legal Counsel">Legal Counsel</option>
+                    <option value="Managing Associate">Managing Associate</option>
+                    <option value="Manager, Business Investments and Valuation">Manager, Business Investments and Valuation</option>
+                    <option value="Manager, Global Alternatives">Manager, Global Alternatives</option>
+                    <option value="Manager, Municipal Advisory Research Group">Manager, Municipal Advisory Research Group</option>
+                    <option value="Manager, Portfolio Analytics">Manager, Portfolio Analytics</option>
+                    <option value="Manager, Research &amp;amp; Portfolio Strategy">Manager, Research &amp;amp; Portfolio Strategy</option>
+                    <option value="Manager, Treasury and Capital Management">Manager, Treasury and Capital Management</option>
+                    <option value="Managing Director">Managing Director</option>
+                    <option value="Managing Director &amp;amp; CEO">Managing Director &amp;amp; CEO</option>
+                    <option value="Management and Budget Consulting Advisor">Management and Budget Consulting Advisor</option>
+                    <option value="Multi-Asset Class Specialist">Multi-Asset Class Specialist</option>
+                    <option value="Municipal Advisory Compliance Officer">Municipal Advisory Compliance Officer</option>
+                    <option value="Municipal Bond Assistant II">Municipal Bond Assistant II</option>
+                    <option value="Portfolio Account Manager">Portfolio Account Manager</option>
+                    <option value="Portfolio Manager">Portfolio Manager</option>
+                    <option value="Portfolio Strategist">Portfolio Strategist</option>
+                    <option value="Practice Manager">Practice Manager</option>
+                    <option value="Research Analyst">Research Analyst</option>
+                    <option value="Senior Account Coordinator">Senior Account Coordinator</option>
+                    <option value="Senior Advisor">Senior Advisor</option>
+                    <option value="Senior Analyst">Senior Analyst</option>
+                    <option value="Senior Client Manager">Senior Client Manager</option>
+                    <option value="Senior Client Services Analyst">Senior Client Services Analyst</option>
+                    <option value="Senior District Accountant">Senior District Accountant</option>
+                    <option value="Senior Engineer">Senior Engineer</option>
+                    <option value="Senior Government Relations Specialist">Senior Government Relations Specialist</option>
+                    <option value="Senior Managing Consultant">Senior Managing Consultant</option>
+                    <option value="Senior Managing Consultant - Advisory Compliance">Senior Managing Consultant - Advisory Compliance</option>
+                    <option value="Senior Marketing Manager">Senior Marketing Manager</option>
+                    <option value="Senior Marketing Representative">Senior Marketing Representative</option>
+                    <option value="Senior Portfolio Trader">Senior Portfolio Trader</option>
+                    <option value="Senior Portfolio Accountant">Senior Portfolio Accountant</option>
+                    <option value="Senior Portfolio Manager">Senior Portfolio Manager</option>
+                    <option value="Senior Research Analyst">Senior Research Analyst</option>
+                    <option value="Swap Accounting Coordinator">Swap Accounting Coordinator</option>
+                    <option value="Senior Writer/Editor">Senior Writer/Editor</option>
+                    <option value="Strategic Account Executive">Strategic Account Executive</option>
+                    <option value="Trader">Trader</option>
+                    <option value="Treasury and Bank Relationship Manager">Treasury and Bank Relationship Manager</option>
+                    <option value="Recruiting Leader">Recruiting Leader</option>
+                    <option value="University Relations Leader">University Relations Leader</option>
+                    <option value="Chief Administration Officer">Chief Administration Officer</option>
+                    <option value="Chief Investment Officer">Chief Investment Officer</option>
+                    <option value="Sample Job Title1">Sample Job Title1</option>
+                    <option value="Institutional Sales and Relationship Manager">Institutional Sales and Relationship Manager</option>
+                    <option value="Assistant Program Administrator">Assistant Program Administrator</option>
+                    <option value="CCO of First American Funds">CCO of First American Funds</option>
+                    <option value="Consultant Relations">Consultant Relations</option>
+                    <option value="Director of Client Portfolio Management and Practice Management">Director of Client Portfolio Management and Practice Management</option>
+                    <option value="East Regional Leader">East Regional Leader</option>
+                    <option value="Head of Client Experience">Head of Client Experience</option>
+                    <option value="Head of Investment Analytics Group">Head of Investment Analytics Group</option>
+                    <option value="Head of Liquidity Products">Head of Liquidity Products</option>
+                    <option value="Head of Marketing">Head of Marketing</option>
+                    <option value="Head of OCIO Distribution">Head of OCIO Distribution</option>
+                    <option value="Head of Sales Enablement">Head of Sales Enablement</option>
+                    <option value="OCIO Portfolio Strategist">OCIO Portfolio Strategist</option>
+                    <option value="OCIO Specialist">OCIO Specialist</option>
+                    <option value="OCIO Specialist Lead">OCIO Specialist Lead</option>
+                    <option value="Portfolio Accounting Manager">Portfolio Accounting Manager</option>
+                    <option value="Regional Marketing Manager">Regional Marketing Manager</option>
+                    <option value="Sales Director, Corporate Market">Sales Director, Corporate Market</option>
+                    <option value="Sales Director, Non-Profit Market">Sales Director, Non-Profit Market</option>
+                    <option value="Sales Director, Public and Taft-Hartley Markets">Sales Director, Public and Taft-Hartley Markets</option>
+                    <option value="Senior Institutional Client Portfolio Manager">Senior Institutional Client Portfolio Manager</option>
+                    <option value="Talent Consultant">Talent Consultant</option>
+                    <option value="Chief Compliance Officer">Chief Compliance Officer</option>
+                    <option value="Client Relations Team Lead, East Region">Client Relations Team Lead, East Region</option>
+                    <option value="Client Relations Team Lead, Midwest and West Regions">Client Relations Team Lead, Midwest and West Regions</option>
+                    <option value="GFS Accounting Section Manager">GFS Accounting Section Manager</option>
+                    <option value="Head of California">Head of California</option>
+                    <option value="Head of East Region">Head of East Region</option>
+                    <option value="Head of Manager and Investment Research">Head of Manager and Investment Research</option>
+                    <option value="Head of Midwest and West Regions">Head of Midwest and West Regions</option>
+                    <option value="Manager of OCIO Accounting">Manager of OCIO Accounting</option>
+                    <option value="Manager, Global Real Assets">Manager, Global Real Assets</option>
+                    <option value="Managing Director, Chief Compliance Officer">Managing Director, Chief Compliance Officer</option>
+                    <option value="Director, Portfolio Analytics and Strategy">Director, Portfolio Analytics and Strategy</option>
+                    <option value="Head of Alternatives Research">Head of Alternatives Research</option>
+                    <option value="Head of LGIP Portfolio Management">Head of LGIP Portfolio Management</option>
+                    <option value="Head of OCIO Investments">Head of OCIO Investments</option>
+                    <option value="Head of Public Markets Research">Head of Public Markets Research</option>
+                    <option value="CIO, Money Market Funds Management and Corporate Fixed Income Strategies">CIO, Money Market Funds Management and Corporate Fixed Income Strategies</option>
+                    <option value="CIO, Public Sector Management and OCIO Strategies">CIO, Public Sector Management and OCIO Strategies</option>
+                    <option value="Director, Alternative Investments">Director, Alternative Investments</option>
+                    <option value="Senior Director">Senior Director</option>
+                    <option value="Senior Manager, Arbitrage Rebate Services">Senior Manager, Arbitrage Rebate Services</option>
+                    <option value="Head of Liquidity Portfolio Management">Head of Liquidity Portfolio Management</option>
+                    <option value="Investment Strategist">Investment Strategist</option>
+                    <option value="Director, Public Markets Research">Director, Public Markets Research</option>
+                    <option value="Head of Institutional OCIO and Liquidity Services">Head of Institutional OCIO and Liquidity Services</option>
+                    <option value="Head of OCIO Distribution and Midwest Region">Head of OCIO Distribution and Midwest Region</option>
+                    <option value="Director, Institutional Relationship Manager">Director, Institutional Relationship Manager</option>
+                    <option value="Specialist, Fixed Investment Solutions">Specialist, Fixed Investment Solutions</option>
+                    <option value="Sales Director, Healthcare">Sales Director, Healthcare</option>
+            </select>
+            <select ID="ddlService">
+                    <option value="">Select Solution</option>
+                    <option value="arbitrage-rebate-consulting">Arbitrage Rebate Consulting</option>
+                    <option value="cash-enhanced-cash-portfolios">Cash &amp; Enhanced Cash Portfolios</option>
+                    <option value="local-government-investment-pools-(lgips)">Local Government Investment Pools (LGIPs)</option>
+                    <option value="multi-manager-mutual-funds">Multi-Manager Mutual Funds</option>
+                    <option value="outsourced-chief-investment-officer-(ocio)">Outsourced Chief Investment Officer (OCIO)</option>
+                    <option value="payment-solutions-(p-card)-program">Payment Solutions (P-Card) Program</option>
+                    <option value="short-intermediate-term-fixed-income">Short &amp; Intermediate Term Fixed Income</option>
+                    <option value="structured-products">Structured Products</option>
+                    <option value="sustainable-investing">Sustainable Investing</option>
+            </select>
+            <select ID="ddlSector">
+                    <option value="">Select Client Speciality</option>
+                    <option value="endowments-foundations">Endowments, Foundations &amp; Charitable Institutions </option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="higher-education">Higher Education</option>
+                    <option value="insurance-self-insurance">Insurance &amp; Self-Insurance</option>
+                    <option value="pensions-other-post-employment-benefits-(opeb)">Pensions &amp; Other Post-Employment Benefits (OPEB)</option>
+                    <option value="primary-secondary-education">Primary &amp; Secondary Education</option>
+                    <option value="public-power">Public Power</option>
+                    <option value="state-local-governments">State &amp; Local Governments</option>
+                    <option value="taft-hartley">Taft-Hartley</option>
+                    <option value="transportation">Transportation</option>
+            </select>
+        </div>
+        <div class="pnlCorporate" style="display: none;">
+            <select ID="ddlCorporate">
+                    <option value="">Select Corporate Position</option>
+                    <option value="N/A">N/A</option>
+                    <option value="Accounting">Accounting</option>
+                    <option value="Chairman of the Board">Chairman of the Board</option>
+                    <option value="Chief Executive Officer">Chief Executive Officer</option>
+                    <option value="Chief Financial Officer">Chief Financial Officer</option>
+                    <option value="Chief Marketing Officer">Chief Marketing Officer</option>
+                    <option value="Compliance">Compliance</option>
+                    <option value="Corporate Accounting">Corporate Accounting</option>
+                    <option value="Human Resources">Human Resources</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Legal">Legal</option>
+            </select>
+        </div>
+        <!--<div class="yellow">
+            <span class="chkCorporate" on="">
+                <input id="chkCorporate" type="checkbox" name="chkCorporate">-->
+                
+                <!--<label for="chkCorporate"> Search for Corporate Solutions</label>
+            </span>
+        </div>-->
+    </div>
+</div>
+<div class="row buttonRow">
+    <div class="col-sm-6">
+        &nbsp;
+    </div>
+    <div class="col-sm-1">
+        &nbsp;
+    </div>
+    <div class="col-sm-5">
+        
+        <a href="javascript:void(0);" onclick="clearForm();" class="text-input">Clear All</a>&nbsp;&nbsp;&nbsp;
+        
+        <a href="javascript:void(0);" class="new_bluebtn rwdth55" onclick="doSearch();">Search
+        
+            <img sfref="[images|OpenAccessDataProvider]387b8dca-2819-415a-a88d-4d192bff4c12" data-method="ResizeFitToAreaArguments" data-customsizemethodproperties="{'MaxWidth':18,'MaxHeight':18,'Width':null,'Height':null,'ScaleUp':false,'Quality':'High','Method':'ResizeFitToAreaArguments'}"
+                 src="/images/default-source/default-album/right-chevron-(1).png?sfvrsn=e1bf95b4_0&amp;MaxWidth=18&amp;MaxHeight=18&amp;ScaleUp=false&amp;Quality=High&amp;Method=ResizeFitToAreaArguments&amp;Signature=A274E22D14349EB9B84378776D1C8E9065F97F9D" alt="right-chevron (1)"
+                 class="rightbtnicon" title="right-chevron (1)" data-displaymode="Custom" style="margin-top:5px;float:right;" />
+        </a>
+    </div>
+</div>
+<script type="text/javascript">(function ($) { aExperts = [];aExperts.push('Lesley Allison');aExperts.push('Michael Barry');aExperts.push('Michelle Binns');aExperts.push('Andrew Brown, CFA');aExperts.push('Nelson L. Bush');aExperts.push('David J. Calvert, CFA');aExperts.push('Amber Cannegieter');aExperts.push('Robert Cheddar, CFA');aExperts.push('Kevin Chriske');aExperts.push('Matt Collman');aExperts.push('Matt Conlin');aExperts.push('Edward Contreras');aExperts.push('Allison Corbally');aExperts.push('Laura Creason');aExperts.push('Robert Cuadra');aExperts.push('Alex Dawkins');aExperts.push('Allie Demsko');aExperts.push('Kenneth S. Donaldson, CFP®, CTFA');aExperts.push('Stephen Estes');aExperts.push('Joan Evans');aExperts.push('Cori Farwell');aExperts.push('Jeff Fasino');aExperts.push('Scott Fleming');aExperts.push('Katia Frock');aExperts.push('Austin Gais, CFA');aExperts.push('Sean Gannon');aExperts.push('Annette Gaston');aExperts.push('Aaron Gober');aExperts.push('Alexander Goldsmith');aExperts.push('Donald W. Grant');aExperts.push('Alex Gurvich, Ph.D. ');aExperts.push('Gregory Haendel, CFA');aExperts.push('Marty Hammond, Jr.');aExperts.push('Matt Hanigan');aExperts.push('Christopher Harris, CFA, CAIA');aExperts.push('Riddhima Hinduja, CFA');aExperts.push('Karina Huang');aExperts.push('Riley Hunter');aExperts.push('Shelly Ilgenfritz');aExperts.push('Bobby Jay');aExperts.push('Kyle Jones');aExperts.push('Nancy Jones');aExperts.push('Ryan Kacher');aExperts.push('Allison Kaune');aExperts.push('Michael Kelly');aExperts.push('Tamara Kemmler');aExperts.push('Nick Kenny ');aExperts.push('Jeremy King');aExperts.push('Brian Kingan');aExperts.push('Michael Komori');aExperts.push('Michael Kronbetter');aExperts.push('Gray Lepley');aExperts.push('Philip Levy, CFA, CPA');aExperts.push('Jim Link, CEBS');aExperts.push('Karen Magness');aExperts.push('Patrick Mahoney');aExperts.push('Michael Maloney');aExperts.push('Andrew Marchesseault');aExperts.push('Walker Maschke');aExperts.push('Courtney Miles');aExperts.push('Rachael Miller');aExperts.push('Tahsha Mitchell');aExperts.push('John W. Molloy, CFA');aExperts.push('Robert Montoya');aExperts.push('Giancarlo Morales');aExperts.push('Dennis S. Mullins, CFA');aExperts.push('Lesley Murphy');aExperts.push('Michael Murray');aExperts.push('Trish Oppeau');aExperts.push('Richard Pengelly, CFA, CIMA, CTP');aExperts.push('Joan Pino');aExperts.push('Surya Pisapati, CFA');aExperts.push('Otis Powell');aExperts.push('Christopher Rekawek, CFA');aExperts.push('Justin Resuello');aExperts.push('Christopher Reynolds, CIMA, CEBS');aExperts.push('Paul Robinson');aExperts.push('Jeffrey Rowe, CFA');aExperts.push('Mallory Sampson, CFP®');aExperts.push('Brian Sanker');aExperts.push('Benjamin Sapora');aExperts.push('Wayne A. Sattler, CFA');aExperts.push('Kevin Schmidt');aExperts.push('Matt Schmidt');aExperts.push('Luke Schneider, CFA');aExperts.push('Jack Schnorbus');aExperts.push('Jeffrey Schroeder');aExperts.push('Eric Simpson');aExperts.push('Floyd Simpson III, CFA, CAIA, CFP');aExperts.push('James Sims, CFA');aExperts.push('Beth Smith');aExperts.push('Nathan Smith');aExperts.push('Monique Spyke');aExperts.push('Chad Stapleton, CIMA®, CRPS™');aExperts.push('Michael Steinbrook');aExperts.push('Kyle Tanaka');aExperts.push('Eric Thole');aExperts.push('Tiffany Tint, CFA');aExperts.push('Stefani VonHoltum-Niesent');aExperts.push('David Walters, CFA, CAIA');aExperts.push('Jack Wilhelm');aExperts.push('Lynn Wirrick'); })(jQuery);</script>
+<script type="text/javascript">
+    function clearForm() {
+        $(".fol").val("");
+        $(".select-options li:first-child").click();
+        $("#chkCorporate").prop('checked', false);
+        $(".pnlCorporate").hide();
+        $(".pnlExperts").show();
+    }
+    function doSearch() {
+        var qs = "";
+        var url = "/who-we-are/people/directory-results";
+        if ($(".fol").val() != "") {
+            window.location.href = url + "?fol=" + $(".fol").val();
+        }
+        else if ($('.chkCorporate input').is(":checked")) {
+            window.location.href = url + "?corp=" + $("select[id $='ddlCorporate']").val();
+        }
+        else {
+            window.location.href = url + "?loc=" + $("select[id $='ddlLocation']").val() + "&pos=" + $("select[id $='ddlPosition']").val() + "&ser=" + $("select[id $='ddlService']").val() + "&sec=" + $("select[id $='ddlSector']").val();
+        }
+    }
+
+    (function ($) {
+        $("#chkCorporate").prop('checked', false);
+        $("#chkCorporate").change(function () {
+            if ($(this).prop('checked')) {
+                $(".pnlCorporate").show();
+                $(".pnlExperts").hide();
+            } else {
+                $(".pnlCorporate").hide();
+                $(".pnlExperts").show();
+            }
+        });
+    })(jQuery);
+</script>
+
+    </div>
+</div>
+
+</div>
+
+</div>
+
+    </div>
+</div>
+
+</div>
+
+</div>
+<div class="footer">
+    <div id="MainContent_T7FABD2D7012_footerContent" class="sf_colsIn  containerSmall" data-sf-element="Footer Content" data-placeholder-label="Footer Content">
+<div class="logo" >
+    <div ><img src="/images/default-source/default-album/pfmam_ko_website_1062x478.png?sfvrsn=74911ce6_0" style="float:left;width:100%;" title="PFMAM_KO_WEBSITE_1062x478" data-displaymode="Original" alt="PFMAM_KO_WEBSITE_1062x478" /><br /><span class="logoLabel">A division of U.S. Bancorp Asset Management, Inc.</span></div>    
+</div>
+<div class="footerNav" >
+    <div ><!--<li><a href="/newsletter-signup" sfref="[f669d9a7-009d-4d83-ddaa-000000000002]5177e3da-b53c-642a-8b8e-ff0000be9547" data-sf-ec-immutable="">Newsletter Sign-up</a></li>-->
+<ul><li class="width230px"><a href="/Disclosures">Disclosures</a></li><li class="width140px"><a href="https://www.usbank.com/about-us-bank/privacy/security.html" data-sf-ec-immutable="">Privacy</a></li><li><a href="https://www.linkedin.com/company/pfm-asset-management-llc" data-sf-ec-immutable="">LinkedIn</a></li><li class="width230px"><a href="/Disclosures">CPE Program Policies</a></li></ul><ul><li class="width230px"><a href="/TermsConditions">Terms &amp; Conditions</a></li><li class="width140px"><a href="/sitemap">Sitemap</a></li><li><a href="/ContactUs">Contact Us</a></li><!--<li><a href="/sitemap" sfref="[f669d9a7-009d-4d83-ddaa-000000000002]db45e4da-b53c-642a-8b8e-ff0000be9547" data-sf-ec-immutable="">Calendar</a></li>-->
+ <!-- <li><a href="/sitemap" sfref="[f669d9a7-009d-4d83-ddaa-000000000002]db45e4da-b53c-642a-8b8e-ff0000be9547" data-sf-ec-immutable="">Contact Us</a></li>-->
+ <!--<li style="display:none;"><a target="_blank" href="http://emma.msrb.org/ToolsandResources/NewIssueCalendar" data-sf-ec-immutable="">Bond Calendar</a></li>-->
+</ul></div>    
+</div>
+<div class="social" >
+    <div ><!--<a target="_blank" href="https://www.linkedin.com/company/public-financial-management/">Join Us On <span></span></a>--></div>    
+</div>
+    </div>
+</div> </div> <!-- /Main Content --> <!--HTMLModal --> <div aria-hidden="true" aria-labelledby="htmlModal" class="modal modal-fullscreen fade" id="htmlModal" role="dialog" tabindex="-1"> <div class="modal-dialog"> <div class="modal-content"> <div class="modal-header"><button class="close" data-dismiss="modal" type="button"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button></div> <div class="modal-body"> <div class="modalImage"> <span class="title">Test</span> <div data-dismiss="modal" class="icon"><span></span></div> </div> <div class="modalHtml">&nbsp;</div> </div> </div> </div> </div> <!-- /HTML Modal --> <!-- Video Modal --> <div aria-hidden="true" aria-labelledby="videoModal" class="modal modal-fullscreen fade" id="videoModal" role="dialog" tabindex="-1"> <div class="modal-dialog"> <div class="modal-content"> <div class="modal-header"><button class="close" data-dismiss="modal" type="button"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button></div> <div class="modal-body"> <div class="aspect-ratio"><iframe width="100%"></iframe></div> </div> </div> </div> </div> <!-- /Video Modal --> <!-- ReadMore Modal --> <div aria-hidden="true" aria-labelledby="rmModal" class="modal modal-fullscreen fade" id="rmModal" role="dialog" tabindex="-1"> <div class="modal-dialog"> <div class="modal-content"> <div class="modal-header"><button class="close" data-dismiss="modal" type="button"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button></div> <div class="modal-body"> <div class="modalHtml">&nbsp;</div> </div> </div> </div> </div> <!-- /ReadMore Modal --> </div> <script src="/ResourcePackages/Bootstrap5/assets/dist/js/popper.min.js?package=Bootstrap5" type="text/javascript"></script><script src="/ResourcePackages/Bootstrap5/assets/dist/js/bootstrap.min.js?package=Bootstrap5" type="text/javascript"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/js/bootstrap-multiselect.min.js?package=Bootstrap5" type="text/javascript"></script><script src="/js/custom.js?package=Bootstrap5" type="text/javascript"></script><script src="/js/cookie.js?package=Bootstrap5" type="text/javascript"></script><script src="/Frontend-Assembly/Telerik.Sitefinity.Frontend.Search/Mvc/Scripts/SearchBox/Search-box.js?package=Bootstrap5&amp;v=MTUuMS44MzAwLjA%3d" type="text/javascript"></script><script type="text/javascript">
+
+window.addEventListener('load', function () {
+  var text = "Select Client Specialty";
+  document.getElementsByClassName("select-styled")[3].innerText = text;
+  document.querySelector("[data-target='ddlSector']").innerText = text;
+})
+
+</script> <!--  --> </body> </html>

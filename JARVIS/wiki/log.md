@@ -2376,3 +2376,9 @@ Source: `raw/web/2026-10-01-emergent-alignment-and-the-projectability-of-ethical
 - Updated: `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter sources list; HTML comment prepended (UILoop as GUI-automation capability ceiling); `last_updated: 2026-10-05`
 - Updated: `index.md` — new source entry added (2026-10-05 block); new concept entry [[uiloop]] added; [[gui-agent-domain-bias]] entry updated to 2 sources with UILoop cross-reference
 - §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, first Connections link) + [[jarvis]] ✓ (entity, second Connections link); uiloop stub → [[auctus-systems-and-ops]] ✓ (entity, first Connections link) + [[jarvis]] ✓ (entity, second Connections link); reverse links: auctus-systems-and-ops.md + jarvis.md both carry new source-id in frontmatter ✓; gui-agent-domain-bias.md → [[jarvis]] ✓ + [[auctus-systems-and-ops]] ✓ (pre-existing); no orphans
+
+## [2026-10-13] ingest | Creator Brain: 12 Instagram creator profiles (overnight run, batch)
+- Batch ingest by the overnight worker creator-brain; nobody was available for the discuss-first step in wiki CLAUDE.md section 4, so every page is `status: draft` or `stub` for Kenneth's review. Raw: `raw/manual/creators/*.md` (12 files).
+- New: 12 source pages (`2026-10-13-creator-*`), 12 creator entity pages, hub `creator-brain`, synthesis `creator-brain-transferable-plays`.
+- Updated: `alt-ego`, `auctus-systems-and-ops`, `finance-career`, `jarvis` (frontmatter sources plus a `## Creator brain` section); `index.md`; `Home.md`.
+- Not covered: "S A A Y Sass" (handle not found); Instagram Following list not read.

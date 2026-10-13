@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="MUSTER avatar">
+  <rect width="1080" height="1080" fill="#08090b"/>
+  <rect x="40" y="40" width="1000" height="1000" fill="none" stroke="#1f2326" stroke-width="4"/>
+  <g transform="translate(240 250)">
+    <rect x="0"   y="180" width="80" height="330" fill="#ece8df"/>
+    <rect x="140" y="70"  width="80" height="440" fill="#ece8df"/>
+    <rect x="280" y="0"   width="80" height="510" fill="#ff5a36"/>
+    <rect x="420" y="120" width="80" height="390" fill="#ece8df"/>
+    <rect x="560" y="250" width="80" height="260" fill="#ece8df"/>
+    <rect x="0" y="548" width="640" height="10" fill="#5d6a73"/>
+  </g>
+  <text x="540" y="900" text-anchor="middle" font-family="'Barlow Condensed','Arial Narrow','Helvetica Neue',sans-serif" font-weight="700" font-size="120" letter-spacing="30" fill="#ece8df">MUSTER</text>
+</svg>

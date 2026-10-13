@@ -1,0 +1,167 @@
+
+<section class="chapter" id="rates">
+  <div class="kicker">Chapter 5</div>
+  <h1>Rates</h1>
+
+  <h2>5.1 Intuition: the desk that prices money across time</h2>
+  <p>Every other desk discounts cash flows off a curve the rates desk builds. The rates business is the largest and most liquid in fixed income: US Treasuries, SOFR futures, Treasury futures, interest-rate swaps, and options on all of them. The desk's core skill is managing <b>DV01 along the curve</b> — knowing exactly how much it makes or loses for a 1bp move at every maturity — while capturing bid/offer on enormous client volume.</p>
+  <table>
+    <tr><th>Client</th><th>What they trade with the desk</th><th>Why</th></tr>
+    <tr><td><b>Corporates</b></td><td>Swaps (fixed↔floating), forward-starting swaps and rate locks ahead of bond issuance, cross-currency swaps</td><td>Hedge debt; lock funding cost before a deal prices</td></tr>
+    <tr><td><b>Pensions / insurers (LDI)</b></td><td>Receive fixed in long-dated swaps (20–50y), buy long Treasuries and STRIPS, swaptions</td><td>Their liabilities are long-dated fixed payments; when rates fall, liabilities rise — they need assets that rise too</td></tr>
+    <tr><td><b>Asset managers / real money</b></td><td>Treasuries, Treasury futures (duration management), TBAs, swaps</td><td>Match benchmark duration cheaply; express views</td></tr>
+    <tr><td><b>Hedge funds</b></td><td>Basis trades (cash vs futures), swap spreads, curve and butterfly RV, macro directional, vol</td><td>Relative value with leverage via repo</td></tr>
+    <tr><td><b>GSEs and mortgage servicers</b></td><td>Swaps and swaptions, especially receivers/payers to hedge prepayment</td><td>Mortgage <i>negative convexity</i>: when rates fall, borrowers refinance and mortgage duration shortens</td></tr>
+    <tr><td><b>Central banks, sovereigns, SSAs</b></td><td>Treasuries, bills, swaps to convert issuance</td><td>Reserve management; liability management</td></tr>
+  </table>
+
+  <h2>5.2 Treasuries: price, yield, DV01, convexity, carry and roll</h2>
+  <p>Bills (≤ 1y, zero-coupon, quoted on a discount basis), notes (2–10y) and bonds (20–30y) pay semiannual coupons and are quoted in 32nds of a point ("99-12+" = 99 + 12.5/32). Settlement is T+1. New issues come through <b>auctions</b>; <b>primary dealers</b> are expected to bid and are the Fed's counterparties. The most recent issue in each tenor is "on-the-run" (most liquid; can trade "special" in repo); older issues are "off-the-run".</p>
+  <div class="formula">Price = Σ<sub>k=1..2T</sub> (c/2) / (1 + y/2)<sup>k</sup> + 100 / (1 + y/2)<sup>2T</sup>  ·  DV01 = −∂P/∂y × 0.0001  ·  Mod. duration D = DV01 / (P × 0.0001)  ·  ΔP/P ≈ −D·Δy + ½·Convexity·Δy²</div>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  10y note, 4.125% coupon, yield 4.20%: price <b>99.393</b>. DV01 = 0.0807 per 100 face = <b>$806.8 per $1mm</b>; modified duration <b>8.12</b>; convexity <b>78.1</b>. If yields fall 100bp to 3.20%: exact price 107.863; duration-plus-convexity estimate 99.393 × (1 + 8.1175×0.01 + ½×78.08×0.0001) = 107.849. Duration alone would give 107.461 — convexity is worth ~0.39 points on a 100bp move.</div>
+  <p><b>Carry</b> = coupon income − financing cost (repo) over the horizon. <b>Roll-down</b> = the price gain from the bond aging into a lower-yielding point of an upward-sloping curve, holding the curve fixed. Together they are what you earn if "nothing happens" — the first number a rates trader quotes for any position.</p>
+  <div class="box ex"><span class="label">Carry and roll over 3 months <span class="tag">ILLUSTRATIVE</span></span>
+  Same note financed in repo at 4.20%: coupon accrual 4.125 × 90/365 = 1.017; financing 99.393 × 4.20% × 90/360 = 1.044; <b>carry = −0.027 points ≈ −0.3bp</b> (negative: repo is above the bond's yield on price). If the 9.75y point of the curve yields 4.18% (2bp below), the bond rolls to 99.554: <b>roll-down = +0.16 points ≈ +2.0bp</b>. Carry + roll ≈ +1.7bp per quarter: the breakeven cushion against a sell-off.</div>
+
+  <h2>5.3 SOFR futures</h2>
+  <table>
+    <tr><th>Contract</th><th>Final settlement</th><th>Size / DV01</th><th>Use</th></tr>
+    <tr><td><b>Three-Month SOFR (SR3)</b></td><td>100 − <i>compounded</i> daily SOFR over the IMM reference quarter</td><td>$25 per bp per contract ($2,500 × index points); tick ¼bp ($6.25) near expiry, ½bp otherwise</td><td>The front of the USD curve; Fed path ("the strip"); hedging short-dated exposure</td></tr>
+    <tr><td><b>One-Month SOFR (SR1)</b></td><td>100 − <i>arithmetic average</i> of daily SOFR over the calendar month</td><td>$5mm notional; $41.67 per bp</td><td>Pricing individual FOMC meetings</td></tr>
+  </table>
+  <p>Price 96.15 ⇒ the market-implied average SOFR for that quarter is 3.85%. To hedge a $100mm exposure to a 3-month rate: $100mm × 0.25 × 0.0001 = $2,500 per bp ⇒ <b>100 contracts</b>.</p>
+  <p><b>Futures vs forward (convexity adjustment).</b> Futures are margined daily; a forward rate agreement settles once. A short futures position (which gains when rates rise) receives margin when rates are high and can reinvest it at high rates; it pays margin when rates are low. That asymmetry makes futures more attractive to shorts, pushing the futures <i>rate</i> above the forward rate. Under Ho–Lee: forward rate ≈ futures rate − ½σ²t₁t₂ (t₁ = start, t₂ = end of the period). Negligible for the first year; several bp for contracts 5–10 years out — which matters when futures are used to build the swap curve.</p>
+
+  <h2>5.4 Treasury futures: conversion factor, CTD and the basis</h2>
+  <p>CBOT Treasury futures (TU 2y, FV 5y, TY 10y, TN Ultra 10y, US bond, UB Ultra bond) are <b>physically delivered</b>: the short chooses which bond from a deliverable basket to deliver, and when in the delivery month. To make bonds with different coupons comparable, each has a <b>conversion factor</b> (CF) ≈ its price per $1 at a 6% yield.</p>
+  <div class="formula">Invoice price = F × CF + accrued interest  ·  Gross basis = P<sub>clean</sub> − F × CF  ·  Carry = coupon income − repo financing  ·  Net basis = gross basis − carry<br>
+  Implied repo rate (IRR) = (F × CF + coupon income − P) / P × 360/days  ·  <b>Cheapest-to-deliver = the bond with the highest IRR / lowest net basis</b></div>
+  <div class="box ex"><span class="label">Worked example — finding the CTD <span class="tag">ILLUSTRATIVE</span></span>
+  Futures 111.05, repo 4.20%, 60 days to delivery (CFs computed on simplified maturities, not CME's quarter-rounding):
+  <table style="margin-top:4pt">
+    <tr><th>Bond</th><th class="num">Yield</th><th class="num">Clean price</th><th class="num">CF</th><th class="num">Gross basis (32nds)</th><th class="num">Carry</th><th class="num">Net basis</th><th class="num">IRR</th></tr>
+    <tr><td>4.000% 2033</td><td class="num">4.150%</td><td class="num">99.097</td><td class="num">0.8870</td><td class="num">18.9</td><td class="num">−0.036</td><td class="num">0.627</td><td class="num">0.40%</td></tr>
+    <tr><td>4.375% 2034</td><td class="num">4.180%</td><td class="num">101.244</td><td class="num">0.9030</td><td class="num">30.9</td><td class="num">+0.011</td><td class="num">0.955</td><td class="num">−1.46%</td></tr>
+    <tr><td><b>3.875% 2033</b></td><td class="num">4.140%</td><td class="num">98.503</td><td class="num">0.8870</td><td class="num">0.05</td><td class="num">−0.053</td><td class="num"><b>0.054</b></td><td class="num"><b>3.87%</b></td></tr>
+  </table>
+  The 3.875% is CTD: buying it, financing it at repo and delivering it into the future earns 3.87% — close to the 4.20% repo rate. The other bonds earn far less. The remaining 0.054 of net basis is the value of the <b>delivery options</b> the short owns (switching CTD if yields move, timing, end-of-month, "wild card").</div>
+  <p><b>Futures DV01</b> ≈ DV01<sub>CTD</sub> / CF<sub>CTD</sub>: here ≈ $59.7 / 0.887 ≈ <b>$67 per contract</b> per bp. Hedging $50mm of the 10y note (DV01 $40.3k) takes ≈ 40,340 / 67 ≈ <b>600 TY contracts short</b>.</p>
+  <p><b>The basis trade.</b> Asset managers like to be long duration through futures (no balance sheet). Hedge funds take the other side: <b>buy the cash Treasury, finance it in repo, sell the future</b>, earning the small net basis with high leverage. It is a liquidity provision trade that is vulnerable when repo financing or margin spikes — as in March 2020, when cash Treasuries cheapened sharply against futures during the "dash for cash" (documented in official-sector research, e.g., Barth &amp; Kahn, OFR Working Paper 21-01, on the cash-futures disconnect).</p>
+
+  <h2>5.5 Interest-rate swaps: valuation and bootstrapping</h2>
+  <p>A USD SOFR OIS swap exchanges a fixed rate K (annual, ACT/360) for SOFR compounded daily in arrears over each period. With OIS discounting, the floating leg of a spot-starting swap is worth par minus the final discount factor:</p>
+  <div class="formula">PV<sub>fixed</sub> = K · Σ τᵢ · DF(tᵢ) = K · A  ·  PV<sub>float</sub> = 1 − DF(T)  ·  <b>Par swap rate S = (1 − DF(T)) / A</b>  ·  Value to receiver = N · (K − S) · A  ·  DV01 ≈ N · A · 0.0001</div>
+  <div class="box ex"><span class="label">Worked example — bootstrapping a curve from par swap rates <span class="tag">ILLUSTRATIVE</span></span>
+  Annual-pay par rates (τ = 1 for simplicity): 1y 4.00%, 2y 3.80%, 3y 3.70%, 4y 3.68%, 5y 3.70%. Each par swap prices at par, so solve sequentially:
+  <div class="formula" style="margin-top:4pt">DF(tₙ) = (1 − Sₙ · Σ<sub>i&lt;n</sub> DF(tᵢ)) / (1 + Sₙ)</div>
+  <table>
+    <tr><th class="num">Tenor</th><th class="num">Par rate</th><th class="num">DF</th><th class="num">Annuity A</th><th class="num">Zero rate (cont.)</th><th class="num">1y forward</th></tr>
+    <tr><td class="num">1y</td><td class="num">4.00%</td><td class="num">0.961538</td><td class="num">0.9615</td><td class="num">3.92%</td><td class="num">4.00%</td></tr>
+    <tr><td class="num">2y</td><td class="num">3.80%</td><td class="num">0.928190</td><td class="num">1.8897</td><td class="num">3.73%</td><td class="num">3.59%</td></tr>
+    <tr><td class="num">3y</td><td class="num">3.70%</td><td class="num">0.896895</td><td class="num">2.7866</td><td class="num">3.63%</td><td class="num">3.49%</td></tr>
+    <tr><td class="num">4y</td><td class="num">3.68%</td><td class="num">0.865598</td><td class="num">3.6522</td><td class="num">3.61%</td><td class="num">3.62%</td></tr>
+    <tr><td class="num">5y</td><td class="num">3.70%</td><td class="num">0.834009</td><td class="num">4.4862</td><td class="num">3.63%</td><td class="num">3.79%</td></tr>
+  </table>
+  Check: (1 − 0.834009)/4.4862 = 3.700%. ✔ Note how a gently inverted-then-flat par curve hides a forward curve that dips to 3.49% and rebounds to 3.79% — forwards exaggerate the shape, which is why traders watch them.<br>
+  <b>Valuing an off-market swap:</b> receive 4.00% on $100mm for 5y vs par 3.70%: (4.00% − 3.70%) × 4.4862 × $100mm = <b>+$1,345,869</b>. <b>DV01</b> = $100mm × 4.4862 × 0.0001 = <b>$44,862</b> per bp.</div>
+  <p><b>In practice</b> the curve is built from SR1/SR3 futures at the front (with convexity adjustment), OIS swaps from ~2y to 50y, an interpolation scheme (e.g., monotone-convex or log-linear on DFs), and adjustments for turn-of-year and FOMC dates. Risk is reported as <b>bucketed (key-rate) DV01</b>: the P&amp;L for bumping each input instrument by 1bp.</p>
+  <p><b>Swap spreads</b> = swap rate − Treasury yield of the same maturity. Long-dated USD swap spreads have been negative since around the financial crisis (swap rates below Treasury yields), commonly attributed to dealer balance-sheet costs of holding Treasuries and strong receiving demand from LDI — a textbook arbitrage that is not free to execute.</p>
+
+  <h2>5.6 Basis swaps and cross-currency swaps</h2>
+  <p>A <b>basis swap</b> exchanges two floating rates plus a spread: SOFR vs Fed funds, Term SOFR vs SOFR, or (outside the US) 3m vs 6m Euribor. Its risk is the <b>basis01</b> — value per 1bp of the basis spread.</p>
+  <p>A <b>cross-currency basis swap</b> (e.g., EUR €STR + basis vs USD SOFR) exchanges notionals at the start and end at the initial FX rate and floating coupons in between. Most interbank xccy swaps are <b>mark-to-market resetting</b>: the USD notional resets each period to the current FX rate, reducing FX exposure. The <b>xccy basis</b> (quoted on the non-USD leg, e.g., −15bp) measures the premium paid to borrow dollars synthetically: a negative EUR/USD basis means swapping euros into dollars costs more than covered interest parity implies. Persistent post-2008 deviations from CIP have been widely documented (e.g., BIS research) and are attributed to dollar funding demand and limits on bank balance sheets for arbitrage. Users: corporates converting foreign-currency bond issuance; Japanese and European investors hedging USD assets; supranationals.</p>
+
+  <h2>5.7 FRAs</h2>
+  <p>A forward rate agreement fixes the rate on a future period. Settled at the <i>start</i> of the period, discounted:</p>
+  <div class="formula">Payment at start = N × (L − K) × τ / (1 + L × τ)  ·  PV today = N × τ × (F − K) × DF(t<sub>end</sub>)</div>
+  <p>Example (ILLUSTRATIVE): $50mm 3×6 FRA at 4.00%, fixing 4.30%: 50mm × 0.30% × 0.25 / (1 + 0.043 × 0.25) = <b>$37,101</b> paid to the FRA buyer (vs $37,500 undiscounted). In USD, SOFR futures largely replaced FRAs after the LIBOR transition, because SOFR is known only in arrears; FRAs remain active in currencies with term IBORs (e.g., Euribor).</p>
+
+  <h2>5.8 Caps and floors (Black-76)</h2>
+  <p>A <b>cap</b> pays max(Lᵢ − K, 0) × τ × N each period — a strip of <b>caplets</b>, each a call on a forward rate. A floor is a strip of puts. Borrowers buy caps to limit floating-rate cost. Cap − floor (same strike) = payer swap.</p>
+  <div class="formula">Caplet = N · τ · DF(t<sub>pay</sub>) · [F·N(d₁) − K·N(d₂)],  d₁ = [ln(F/K) + ½σ²t]/(σ√t),  d₂ = d₁ − σ√t  (Black-76, lognormal vol)<br>
+  Bachelier (normal vol σ<sub>N</sub> in bp): Caplet = N·τ·DF·[(F − K)·N(d) + σ<sub>N</sub>√t·n(d)],  d = (F − K)/(σ<sub>N</sub>√t)</div>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  $100mm caplet on a 3-month period starting in 1y: F = 3.80%, K = 4.00%, σ = 25% (lognormal), τ = 0.25, DF(1.25y) = 0.95242 ⇒ <b>$70,491</b>. The market now often quotes rate vol in <b>normal (bp) terms</b>, a convention that spread after rates went near or below zero, where lognormal vol breaks down.</div>
+
+  <h2>5.9 Swaptions</h2>
+  <p>A <b>payer swaption</b> is the right to enter a swap paying fixed at strike K (a call on rates); a <b>receiver</b> is the right to receive fixed (a put on rates). "1y×10y" (1y10y) = 1-year expiry into a 10-year swap. The natural numeraire is the forward annuity A:</p>
+  <div class="formula">Payer = N · A · [F·N(d₁) − K·N(d₂)] (Black)  or  N · A · [(F − K)·N(d) + σ<sub>N</sub>√T·n(d)] (Bachelier)  ·  ATM: ≈ 0.4 · σ<sub>N</sub> · √T · A · N</div>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  1y10y ATM payer, $100mm, forward swap rate 4.00%, normal vol 100bp/yr, forward annuity 7.799 ⇒ premium <b>$3.11mm (3.11% of notional, ≈ 39.9bp running)</b>. Rule of thumb: 0.3989 × 0.0100 × 1 × 7.799 × $100mm = $3.11mm. ✔ Vega ≈ $31k per bp of normal vol.</div>
+  <p>Who trades them: mortgage hedgers buy swaptions to offset negative convexity; issuers of callable bonds (agencies, corporates) are effectively long Bermudan receivers and sell that vol to dealers through callable swaps; LDI funds buy receivers to protect against falling rates; hedge funds trade the <b>vol cube</b> (expiry × tenor × strike) via straddles, skew trades and Bermudan-vs-European switches.</p>
+
+  <h2>5.10 Curve trades: steepeners, flatteners, butterflies</h2>
+  <p>A curve trade is a view on the <i>shape</i> of the curve, neutral to parallel moves. Build it <b>DV01-neutral</b>: notional<sub>2y</sub> = notional<sub>10y</sub> × DV01<sub>10y</sub>/DV01<sub>2y</sub>.</p>
+  <div class="two">
+  <div>
+  <div class="box ex"><span class="label">Worked example — 2s10s steepener <span class="tag">ILLUSTRATIVE</span></span>
+  Flat 4% curve, annual swaps. DV01 per $100mm: 10y = $81,109; 2y = $18,861. Pay fixed $100mm 10y and receive fixed on 100 × 81,109/18,861 = <b>$430mm 2y</b>. Net DV01 ≈ 0. P&amp;L ≈ $81.1k per bp of 2s10s <i>steepening</i>, whether it comes from 2y falling (bull steepener — typical when the Fed is expected to cut) or 10y rising (bear steepener — typical on term-premium or supply fears).</div>
+  </div>
+  <div>
+  <figure>
+  <svg viewBox="0 0 260 180" width="260" height="180" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="9">
+      <line x1="30" y1="150" x2="250" y2="150" stroke="#333"/><line x1="30" y1="150" x2="30" y2="15" stroke="#333"/>
+      <polyline points="40,85 70,88 110,86 160,84 240,82" fill="none" stroke="#999" stroke-width="2"/>
+      <polyline points="40,115 70,108 110,92 160,78 240,62" fill="none" stroke="#2b6cb0" stroke-width="2.4"/>
+      <text x="70" y="128" fill="#2b6cb0">after: bull steepener</text><text x="150" y="98" fill="#777">before</text>
+      <text x="70" y="163" text-anchor="middle">2y</text><text x="160" y="163" text-anchor="middle">10y</text><text x="240" y="163" text-anchor="middle">30y</text>
+      <text x="16" y="85" transform="rotate(-90 16 85)" text-anchor="middle">yield</text>
+    </g>
+  </svg>
+  <figcaption>Figure 5.1 — A bull steepener: front end rallies more than the long end.</figcaption>
+  </figure>
+  </div>
+  </div>
+  <p><b>Butterfly</b> (e.g., 2s5s10s): a view on the belly vs the wings. "Long the belly" = receive 5y, pay 2y and 10y, with wing notionals sized so the trade is DV01-neutral and also neutral to 2s10s slope (50/50 DV01 split) or to regression-estimated moves. Always quote the trade's <b>carry and roll</b> per 3 months: a curve view with negative carry needs to be right quickly.</p>
+
+  <h2>5.11 DV01 hedging, in one procedure</h2>
+  <ol>
+    <li>Compute bucketed DV01 of the position (by key tenor).</li>
+    <li>Choose hedge instruments per bucket (SR3 strip for &lt;2y, swaps or futures at 2/5/10/30y).</li>
+    <li>Hedge ratio per bucket = −DV01<sub>position,bucket</sub> / DV01<sub>hedge</sub>.</li>
+    <li>Check residuals: basis (futures vs swaps, swap spreads), convexity (options, mortgages), and that carry of the hedged book is acceptable.</li>
+  </ol>
+
+  <h2>5.12 A typical day on the rates desk</h2>
+  <table>
+    <tr><th>Time (ET)</th><th>What happens</th></tr>
+    <tr><td>06:00–07:30</td><td>Overnight: Asia and Europe rates moves, gilts/Bunds, data (UK CPI, euro-area PMIs), Fed speakers. Risk: DV01 by bucket, basis, vega; overnight P&amp;L.</td></tr>
+    <tr><td>07:30</td><td>Morning meeting: calendar (auctions, data, FOMC), axes, supply (corporate issuance pipeline → expect swap flows and rate-lock unwinds).</td></tr>
+    <tr><td>08:30</td><td>US data (CPI, payrolls, retail sales): the biggest volatility of the day. Flow desks quote through it.</td></tr>
+    <tr><td>Late morning–13:00</td><td>Client flow; Treasury auctions (coupon auctions close at 1:00pm) — primary dealers bid; desk manages concession into the auction and the "tail" after.</td></tr>
+    <tr><td>14:00 (FOMC days)</td><td>Statement, then press conference: front-end repricing via SR1/SR3.</td></tr>
+    <tr><td>15:00</td><td>Treasury futures settlement (2:00pm CT); month-end index extension buying from asset managers.</td></tr>
+    <tr><td>Close</td><td>Curve marks, P&amp;L explain, repo for tomorrow.</td></tr>
+  </table>
+
+  <h2>5.13 P&amp;L attribution, one day <span class="tag">ILLUSTRATIVE</span></h2>
+  <p>Book: receive-fixed 10y swaps with DV01 +$81k, pay 2y with DV01 −$19k (net long $62k DV01), and short one $100mm 1y10y ATM swaption (vega −$31k per bp of normal vol). Overnight: 10y −3bp, 2y −6bp, normal vol +0.5bp, plus $1bn of client swaps (average DV01 ≈ $500 per $1mm) at an average 0.15bp captured.</p>
+  <table>
+    <tr><th>Line</th><th>Calculation</th><th class="num">P&amp;L</th></tr>
+    <tr><td>Delta (10y)</td><td>$81k × 3bp</td><td class="num">+$243k</td></tr>
+    <tr><td>Delta (2y)</td><td>−$19k × 6bp</td><td class="num">−$114k</td></tr>
+    <tr><td>Vega</td><td>−$31k × 0.5</td><td class="num">−$15.5k</td></tr>
+    <tr><td>Carry + roll</td><td>Daily accrual of fixed minus SOFR, plus roll-down</td><td class="num">+$4k</td></tr>
+    <tr><td>Convexity / gamma</td><td>Small on swaps</td><td class="num">≈ 0</td></tr>
+    <tr><td>New deal</td><td>1,000 × $500 × 0.15bp</td><td class="num">+$75k</td></tr>
+    <tr><td>Unexplained</td><td></td><td class="num">small</td></tr>
+  </table>
+
+  <h2>5.14 Famous loss: the UK LDI crisis (September 2022)</h2>
+  <div class="box loss"><span class="label">Gilts, leverage and collateral calls</span>
+  UK defined-benefit pension schemes used <b>liability-driven investment</b> (LDI) funds that held gilts and received fixed in swaps <b>with leverage</b> (repo and derivatives), so a 1bp fall in rates raised asset value as much as liability value. After the 23 September 2022 "mini-budget", long-dated gilt yields rose by more than 100bp within days. Leveraged LDI funds faced huge <b>collateral calls</b> on their swaps and repo; to meet them they sold gilts, pushing yields higher and triggering more calls — a doom loop. Most schemes had stress-tested roughly a 100bp rise in long yields; the move exceeded several funds' contingency plans. On 28 September the Bank of England announced temporary purchases of long-dated gilts of up to £5bn a day for 13 business days, a maximum of £65bn, ending 14 October; it ultimately bought far less than the ceiling. Bank of England analysis later estimated DB schemes and LDI funds sold about £37bn of gilts against roughly £70bn of margin and collateral calls. <b>Lessons for a rates desk:</b> (1) your clients' <i>leverage and liquidity</i> are your risk — the trade (receive fixed) was a hedge, but the collateral it needed wasn't there; (2) liquidity in "safe" government bonds can vanish when everyone sells the same maturity; (3) stress tests calibrated to history understate a policy shock.</div>
+
+  <h2>5.15 Ten interview questions — rates</h2>
+  <div class="qa"><div class="q">1. What's the DV01 of a $100mm 10y swap, roughly?</div><div class="a">N × annuity × 1bp. Annuity of a 10y at ~4% ≈ 8.1, so ≈ $81k per bp. A 10y Treasury at par is similar: ~$800 per $1mm.</div></div>
+  <div class="qa"><div class="q">2. How do you price a vanilla SOFR swap?</div><div class="a">Bootstrap discount factors from futures and OIS swaps. Fixed leg = K × Σ τ DF; float leg = 1 − DF(T) for a spot-starting OIS. Par rate = (1 − DF(T)) / annuity. Value = N(K − S)A for a receiver.</div></div>
+  <div class="qa"><div class="q">3. Explain carry and roll-down on a 10y bond.</div><div class="a">Carry = coupon income − repo financing over the horizon. Roll-down = price change from aging along an unchanged curve (on a positively sloped curve, yields fall as maturity shortens). Together, the return if the curve doesn't move.</div></div>
+  <div class="qa"><div class="q">4. What is the cheapest-to-deliver and how do you find it?</div><div class="a">The bond in the futures' deliverable basket that's cheapest to buy and deliver: highest implied repo rate, equivalently lowest net basis. CF adjusts for coupons at 6%; with yields below 6%, low-duration (short maturity, high coupon) bonds tend to be CTD; above 6% it flips to high-duration bonds.</div></div>
+  <div class="qa"><div class="q">5. Why is there a convexity adjustment between SOFR futures and forwards?</div><div class="a">Daily margining: shorts gain when rates rise and reinvest at higher rates, pay when rates fall and finance cheaply. So the futures rate exceeds the forward rate by ≈ ½σ²t₁t₂ — material for long-dated contracts.</div></div>
+  <div class="qa"><div class="q">6. Construct a DV01-neutral 2s10s steepener.</div><div class="a">Receive 2y, pay 10y with notionals in ratio DV01₁₀/DV01₂ (≈ 4.3×). Profits if 10y − 2y widens; neutral to parallel shifts. Quote its carry and roll.</div></div>
+  <div class="qa"><div class="q">7. What are swap spreads and why have long-dated USD spreads been negative?</div><div class="a">Swap rate − Treasury yield. Negative 30y spreads persisted since around 2008: balance-sheet cost for dealers to hold Treasuries vs swaps, heavy LDI receiving, and Treasury supply. It's arbitrage that's expensive in capital.</div></div>
+  <div class="qa"><div class="q">8. Price an ATM 1y10y swaption quickly.</div><div class="a">≈ 0.4 × normal vol × √T × annuity × N. With 100bp vol and a forward annuity of ~7.8: 0.4 × 0.01 × 1 × 7.8 ≈ 3.1% of notional.</div></div>
+  <div class="qa"><div class="q">9. Why do mortgage hedgers move rates markets?</div><div class="a">Mortgages are negatively convex: when rates fall, prepayments rise and duration shortens, so hedgers must receive fixed / buy duration into a rally (and pay into a sell-off), amplifying moves. They also buy swaptions to buy convexity.</div></div>
+  <div class="qa"><div class="q">10. What changed for rates desks when LIBOR ended?</div><div class="a">USD swaps reference SOFR, compounded in arrears; the OIS curve is both projection and discounting curve; FRAs gave way to SOFR futures; legacy contracts moved via ISDA fallbacks (SOFR + fixed spread, e.g., 26.161bp for 3m). SOFR has no bank-credit component, so banks lost a natural hedge on lending.</div></div>
+</section>

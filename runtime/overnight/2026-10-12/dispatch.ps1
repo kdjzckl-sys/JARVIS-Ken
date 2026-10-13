@@ -310,6 +310,28 @@ try {
         [void]$sb.AppendLine('| ' + $w.slug + ' | ' + $st + ' | ' + $w.attempts + ' | ' + $w.started_at + ' | ' + $head + ' | ' + $next + ' |')
     }
     if (-not $DryRun) { [IO.File]::WriteAllText((Join-Path $Root 'STATUS.md'), $sb.ToString(), $Utf8) } else { Write-Host $sb.ToString() }
+
+    # 5. Morning notes, collated every tick from each worker's own progress file (status line, Notes for Kenneth, Files),
+    #    so the morning summary completes itself even if no supervising session is awake.
+    $nb = New-Object System.Text.StringBuilder
+    [void]$nb.AppendLine('# Overnight workers: notes for Kenneth (auto-collated every dispatcher tick)')
+    [void]$nb.AppendLine('')
+    [void]$nb.AppendLine('Updated ' + (Get-Date -Format 'yyyy-MM-dd HH:mm') + '. Read MORNING.md first; this file is the raw per-worker detail.')
+    foreach ($w in @($q.workers | Sort-Object { [int]$_.priority })) {
+        $pp = Get-ProgressPath $w.slug
+        [void]$nb.AppendLine('')
+        [void]$nb.AppendLine('## ' + $w.slug + ' (' + $w.status + ')')
+        if (-not (Test-Path -LiteralPath $pp)) { [void]$nb.AppendLine('(no progress file yet)'); continue }
+        $plines = @(Get-Content -LiteralPath $pp -Encoding UTF8 -ErrorAction SilentlyContinue)
+        if ($plines.Count -gt 0) { [void]$nb.AppendLine($plines[0]) }
+        $take = $false
+        foreach ($ln in $plines) {
+            if ($ln -match '^##\s*(Notes for Kenneth|Files)') { $take = $true; [void]$nb.AppendLine(''); [void]$nb.AppendLine('#' + $ln); continue }
+            if ($ln -match '^##\s') { $take = $false; continue }
+            if ($take) { [void]$nb.AppendLine($ln) }
+        }
+    }
+    if (-not $DryRun) { [IO.File]::WriteAllText((Join-Path $Root 'MORNING-auto.md'), $nb.ToString(), $Utf8) }
 } catch {
     Write-Log ('ERROR ' + $_.Exception.Message + ' (line ' + $_.InvocationInfo.ScriptLineNumber + ')')
 } finally {

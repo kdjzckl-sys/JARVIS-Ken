@@ -1,0 +1,1528 @@
+<!doctype html >
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
+      class="ios-preview-native-scroll">
+<head>
+    <meta charset="utf-8">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+    window._currentDevice = 'desktop';
+    window.Parameters = window.Parameters || {
+        HomeUrl: 'https://www.montag.com/',
+
+        SystemID: 'US_DIRECT_PRODUCTION',
+        SiteAlias: '87b99af7',
+        SiteType: atob('RFVEQU9ORQ=='),
+        PublicationDate: 'Sep 02, 2026',
+        ExternalUid: null,
+        IsSiteMultilingual: false,
+        InitialPostAlias: '',
+        InitialPostPageUuid: '',
+        InitialDynamicItem: '',
+        DynamicPageInfo: {
+            isDynamicPage: false,
+            base64JsonRowData: 'null',
+        },
+        InitialPageAlias: 'home',
+        InitialPageUuid: 'c22108bbadce408a90a1826004e4f3f7',
+        InitialPageId: '1213010087',
+        InitialEncodedPageAlias: 'aG9tZQ==',
+        InitialHeaderUuid: '0e601e1002024082a809604263d44321',
+        CurrentPageUrl: '',
+        IsCurrentHomePage: true,
+        AllowAjax: false,
+        AfterAjaxCommand: null,
+        HomeLinkText: 'Back To Home',
+        UseGalleryModule: false,
+        CurrentThemeName: 'Layout Theme',
+        ThemeVersion: '500000',
+        DefaultPageAlias: '',
+        RemoveDID: true,
+        WidgetStyleID: null,
+        IsHeaderFixed: false,
+        IsHeaderSkinny: false,
+        IsBfs: true,
+        StorePageAlias: 'null',
+        StorePagesUrls: 'e30=',
+        IsNewStore: 'false',
+        StorePath: '',
+        StoreId: 'null',
+        StoreVersion: 0,
+        StoreBaseUrl: '',
+        StoreCleanUrl: true,
+        StoreDisableScrolling: true,
+        IsStoreSuspended: false,
+        HasCustomDomain: true,
+        SimpleSite: false,
+        showCookieNotification: false,
+        cookiesNotificationMarkup: 'null',
+        translatedPageUrl: '',
+        isFastMigrationSite: false,
+        sidebarPosition: 'NA',
+        currentLanguage: 'en',
+        currentLocale: 'en',
+        NavItems: '{}',
+        errors: {
+            general: 'There was an error connecting to the page.<br/> Make sure you are not offline.',
+            password: 'Incorrect name/password combination',
+            tryAgain: 'Try again'
+        },
+        
+        mapConsent: {
+            message: 'This content is served by a third party, {0}. If enabled, {0} may collect information about your activity.',
+            enable: 'Enable'
+        },
+        NavigationAreaParams: {
+            ShowBackToHomeOnInnerPages: true,
+            NavbarSize: -1,
+            NavbarLiveHomePage: 'https://www.montag.com/',
+            BlockContainerSelector: '.dmBody',
+            NavbarSelector: '#dmNav:has(a)',
+            SubNavbarSelector: '#subnav_main'
+        },
+        hasCustomCode: true,
+        planID: '7',
+        customTemplateId: 'null',
+        siteTemplateId: 'null',
+        productId: 'DM_DIRECT',
+        disableTracking: false,
+        pageType: 'FROM_SCRATCH',
+        isRuntimeServer: true,
+        isInEditor: false,
+        isInPreview: false,
+        hasNativeStore: false,
+        defaultLang: 'en',
+        hamburgerMigration: null,
+        isFlexSite: true
+    };
+
+    window.Parameters.LayoutID = {};
+    window.Parameters.LayoutID[window._currentDevice] = 30;
+    window.Parameters.LayoutVariationID = {};
+    window.Parameters.LayoutVariationID[window._currentDevice] = 5;
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Injecting site-wide to the head -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript" id="d_track_campaign" data-entry-referrer>
+    (function() {
+        if (!window.location.search) {
+            return;
+        }
+        const cleanParams = window.location.search.substring(1); // Strip ?
+        const queryParams = cleanParams.split('&');
+
+        const expires = 'expires=' + new Date().getTime() + 24 * 60 * 60 * 1000;
+        const domain = 'domain=' + window.location.hostname;
+        const path = "path=/";
+
+        queryParams.forEach((param) => {
+            const [key, value = ''] = param.split('=');
+            if (key.startsWith('utm_')) {
+                const cookieName = "_dm_rt_" + key.substring(4);
+                const cookie = cookieName + "=" + value;
+                const joined = [cookie, expires, domain, path].join(";");
+                document.cookie = joined;
+            }
+        });
+    }());
+</script>
+
+<script type="text/javascript" >
+    var _dm_gaq = {};
+    var _gaq = _gaq || [];
+    var _dm_insite = [];
+</script>
+
+
+
+
+
+
+<!-- End Injecting site-wide to the head -->
+
+
+
+
+
+<script>
+    function toHash(str) {
+        var hash = 5381, i = str.length;
+        while (i) {
+            hash = hash * 33 ^ str.charCodeAt(--i)
+        }
+        return hash >>> 0
+    }
+</script>
+<script>
+    (function (global) {
+    //const cacheKey = global.cacheKey;
+    const isOffline = 'onLine' in navigator && navigator.onLine === false;
+    const hasServiceWorkerSupport = 'serviceWorker' in navigator;
+    if (isOffline) {
+        console.log('offline mode');
+    }
+    if (!hasServiceWorkerSupport) {
+        console.log('service worker is not supported');
+    }
+    if (hasServiceWorkerSupport && !isOffline) {
+        window.addEventListener('load', function () {
+            const serviceWorkerPath = '/runtime-service-worker.js?v=3';
+            navigator.serviceWorker
+                .register(serviceWorkerPath, { scope: './' })
+                .then(
+                    function (registration) {
+                        // Registration was successful
+                        console.log(
+                            'ServiceWorker registration successful with scope: ',
+                            registration.scope
+                        );
+                    },
+                    function (err) {
+                        // registration failed :(
+                        console.log('ServiceWorker registration failed: ', err);
+                    }
+                )
+                .catch(function (err) {
+                    console.log(err);
+                });
+        });
+
+        // helper function to refresh the page
+        var refreshPage = (function () {
+            var refreshing;
+            return function () {
+                if (refreshing) return;
+                // prevent multiple refreshes
+                var refreshkey = 'refreshed' + location.href;
+                var prevRefresh = localStorage.getItem(refreshkey);
+                if (prevRefresh) {
+                    localStorage.removeItem(refreshkey);
+                    if (Date.now() - prevRefresh < 30000) {
+                        return; // dont go into a refresh loop
+                    }
+                }
+                refreshing = true;
+                localStorage.setItem(refreshkey, Date.now());
+                console.log('refereshing page');
+                window.location.reload();
+            };
+        })();
+
+        function messageServiceWorker(data) {
+            return new Promise(function (resolve, reject) {
+                if (navigator.serviceWorker.controller) {
+                    var worker = navigator.serviceWorker.controller;
+                    var messageChannel = new MessageChannel();
+                    messageChannel.port1.onmessage = replyHandler;
+                    worker.postMessage(data, [messageChannel.port2]);
+                    function replyHandler(event) {
+                        resolve(event.data);
+                    }
+                } else {
+                    resolve();
+                }
+            });
+        }
+    }
+})(window);
+</script>
+
+
+
+<link rel="canonical" href="https://www.montag.com/">
+
+<meta id="view" name="viewport" content="initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+
+
+<link rel="icon" type="image/x-icon" href="https://irp.cdn-website.com/87b99af7/site_favicon_16_1759531177625.ico"/>
+
+
+<link rel="preconnect" href="https://irp.cdn-website.com"/>
+<link rel="preconnect" href="https://irp.cdn-website.com" crossorigin/>
+<link rel="preconnect" href="https://static.cdn-website.com"/>
+
+
+
+
+<script id='d-js-dmapi'>
+    window.SystemID = 'US_DIRECT_PRODUCTION';
+
+    if (!window.dmAPI) {
+        window.dmAPI = {
+            registerExternalRuntimeComponent: function () {
+            },
+            getCurrentDeviceType: function () {
+                return window._currentDevice;
+            },
+            runOnReady: (ns, fn) => {
+                const safeFn = dmAPI.toSafeFn(fn);
+                ns = ns || 'global_' + Math.random().toString(36).slice(2, 11);
+                const eventName = 'afterAjax.' + ns;
+
+                if (document.readyState === 'complete') {
+                    $.DM.events.off(eventName).on(eventName, safeFn);
+                    setTimeout(function () {
+                        safeFn({
+                            isAjax: false,
+                        });
+                    }, 0);
+                } else {
+                    window?.waitForDeferred?.('dmAjax', () => {
+                        $.DM.events.off(eventName).on(eventName, safeFn);
+                        safeFn({
+                            isAjax: false,
+                        });
+                    });
+                }
+            },
+            toSafeFn: (fn) => {
+                if (fn?.safe) {
+                    return fn;
+                }
+                const safeFn = function (...args) {
+                    try {
+                        return fn?.apply(null, args);
+                    } catch (e) {
+                        console.log('function failed ' + e.message);
+                    }
+                };
+                safeFn.safe = true;
+                return safeFn;
+            }
+        };
+    }
+
+    if (!window.requestIdleCallback) {
+        window.requestIdleCallback = function (fn) {
+            setTimeout(fn, 0);
+        }
+    }
+</script>
+
+
+
+
+
+
+
+
+<script id="d-js-load-css">
+/**
+ * There are a few <link> tags with CSS resource in them that are preloaded in the page
+ * in each of those there is a "onload" handler which invokes the loadCSS callback
+ * defined here.
+ * We are monitoring 3 main CSS files - the runtime, the global and the page.
+ * When each load we check to see if we can append them all in a batch. If threre
+ * is no page css (which may happen on inner pages) then we do not wait for it
+ */
+(function () {
+  let cssLinks = {};
+  function loadCssLink(link) {
+    link.onload = null;
+    link.rel = "stylesheet";
+    link.type = "text/css";
+  }
+  
+    function checkCss() {
+      const pageCssLink = document.querySelector("[id*='CssLink']");
+      const widgetCssLink = document.querySelector("[id*='widgetCSS']");
+
+        if (cssLinks && cssLinks.runtime && cssLinks.global && (!pageCssLink || cssLinks.page) && (!widgetCssLink || cssLinks.widget)) {
+            const storedRuntimeCssLink = cssLinks.runtime;
+            const storedPageCssLink = cssLinks.page;
+            const storedGlobalCssLink = cssLinks.global;
+            const storedWidgetCssLink = cssLinks.widget;
+
+            storedGlobalCssLink.disabled = true;
+            loadCssLink(storedGlobalCssLink);
+
+            if (storedPageCssLink) {
+                storedPageCssLink.disabled = true;
+                loadCssLink(storedPageCssLink);
+            }
+
+            if(storedWidgetCssLink) {
+                storedWidgetCssLink.disabled = true;
+                loadCssLink(storedWidgetCssLink);
+            }
+
+            storedRuntimeCssLink.disabled = true;
+            loadCssLink(storedRuntimeCssLink);
+
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    storedRuntimeCssLink.disabled = false;
+                    storedGlobalCssLink.disabled = false;
+                    if (storedPageCssLink) {
+                      storedPageCssLink.disabled = false;
+                    }
+                    if (storedWidgetCssLink) {
+                      storedWidgetCssLink.disabled = false;
+                    }
+                    // (SUP-4179) Clear the accumulated cssLinks only when we're
+                    // sure that the document has finished loading and the document 
+                    // has been parsed.
+                    if(document.readyState === 'interactive') {
+                      cssLinks = null;
+                    }
+                }, 0);
+            });
+        }
+    }
+  
+
+  function loadCSS(link) {
+    try {
+      var urlParams = new URLSearchParams(window.location.search);
+      var noCSS = !!urlParams.get("nocss");
+      var cssTimeout = urlParams.get("cssTimeout") || 0;
+
+      if (noCSS) {
+        return;
+      }
+      if (link.href && link.href.includes("d-css-runtime")) {
+        cssLinks.runtime = link;
+        checkCss();
+      } else if (link.id === "siteGlobalCss") {
+        cssLinks.global = link;
+        checkCss();
+      } 
+      
+      else if (link.id && link.id.includes("CssLink")) {
+        cssLinks.page = link;
+        checkCss();
+      } else if (link.id && link.id.includes("widgetCSS")) {
+        cssLinks.widget = link;
+        checkCss();
+      }
+      
+      else {
+        requestIdleCallback(function () {
+          window.setTimeout(function () {
+            loadCssLink(link);
+          }, parseInt(cssTimeout, 10));
+        });
+      }
+    } catch (e) {
+      throw e
+    }
+  }
+  window.loadCSS = window.loadCSS || loadCSS;
+})();
+</script>
+
+
+
+<script data-role="deferred-init" type="text/javascript">
+    /* usage: window.getDeferred(<deferred name>).resolve() or window.getDeferred(<deferred name>).promise.then(...)*/
+    function Def() {
+        this.promise = new Promise((function (a, b) {
+            this.resolve = a, this.reject = b
+        }).bind(this))
+    }
+
+    const defs = {};
+    window.getDeferred = function (a) {
+        return null == defs[a] && (defs[a] = new Def), defs[a]
+    }
+    window.waitForDeferred = function (b, a, c) {
+        let d = window?.getDeferred?.(b);
+        d
+            ? d.promise.then(a)
+            : c && ["complete", "interactive"].includes(document.readyState)
+                ? setTimeout(a, 1)
+                : c
+                    ? document.addEventListener("DOMContentLoaded", a)
+                    : console.error(`Deferred  does not exist`);
+    };
+</script>
+<style id="forceCssIncludes">
+    /* This file is auto-generated from a `scss` file with the same name */
+
+.videobgwrapper{overflow:hidden;position:absolute;z-index:0;width:100%;height:100%;top:0;left:0;pointer-events:none;border-radius:inherit}.videobgframe{position:absolute;width:101%;height:100%;top:50%;left:50%;transform:translateY(-50%) translateX(-50%);object-fit:fill}#dm video.videobgframe{margin:0}@media (max-width:767px){.dmRoot .dmPhotoGallery.newPhotoGallery:not(.photo-gallery-done){min-height:80vh}}@media (min-width:1025px){.dmRoot .dmPhotoGallery.newPhotoGallery:not(.photo-gallery-done){min-height:45vh}}@media (min-width:768px) and (max-width:1024px){.responsiveTablet .dmPhotoGallery.newPhotoGallery:not(.photo-gallery-done){min-height:45vh}}#dm [data-show-on-page-only]{display:none!important}#dmRoot div.stickyHeaderFix div.site_content{margin-top:0!important}#dmRoot div.stickyHeaderFix div.hamburger-header-container{position:relative}@media (min-width:768px) and (max-width:1024px){.responsiveTablet #dm .dmInner .hide-for-medium,[data-hidden-on-tablet]{display:none!important}}
+    
+
+</style>
+<style id="cssVariables" type="text/css">
+    :root {
+  --color_1: rgba(39, 49, 90, 1);
+  --color_2: rgba(187, 162, 110, 1);
+  --color_3: rgba(255, 255, 255, 1);
+  --color_4: rgba(233, 233, 233, 1);
+  --color_5: rgba(231, 222, 203, 1);
+  --color_6: rgba(91, 88, 82, 1);
+  --max-content-width_1: 1200px;
+}
+</style>
+
+
+<style id="hideAnimFix">
+  .dmDesktopBody:not(.editGrid) [data-anim-desktop]:not([data-anim-desktop='none']), .dmDesktopBody:not(.editGrid) [data-anim-extended] {
+    visibility: hidden;
+  }
+
+  .dmDesktopBody:not(.editGrid) .dmNewParagraph[data-anim-desktop]:not([data-anim-desktop='none']), .dmDesktopBody:not(.editGrid) .dmNewParagraph[data-anim-extended] {
+    visibility: hidden !important;
+  }
+
+  #dmRoot:not(.editGrid) .flex-element [data-anim-extended] {
+    visibility: hidden;
+  }
+
+</style>
+
+
+
+<style id="criticalCss">
+    @charset "UTF-8";#flex-sticky [data-layout-grid]>.flex-element.group>.flex-element.group>.flex-element.inner-grid,.flex-element.inner-grid,[data-layout-grid],[data-widget-type=ssrimageslider]{-ms-grid-columns:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}#flex-header [data-widget-type=image],.imageWidget a{text-align:center}#dm .blogImg img,:not(.runtime-module-container) .layout-drawer,:not(.runtime-module-container) .layout-drawer-overlay{visibility:hidden}@font-face{font-family:dm-font;font-display:block;src:url(https://static-cdn.dwhitelabel.com/fonts/dm-font.woff?v=12) format("woff"),url(https://static-cdn.dwhitelabel.com/fonts/dm-font.ttf?v=12) format("truetype"),url(https://static-cdn.dwhitelabel.com/fonts/dm-font.svg?v=12#dm-font) format("svg");font-weight:400;font-style:normal}:root{--color_1:rgba(39, 49, 90, 1);--color_2:rgba(187, 162, 110, 1);--color_3:rgba(255, 255, 255, 1);--color_4:rgba(233, 233, 233, 1);--color_5:rgba(231, 222, 203, 1);--color_6:rgba(91, 88, 82, 1);--max-content-width_1:1200px;--hover-transform-zoomout:scale(1.06);--hover-transform-float:translateY(-8px);--hover-transform-forward:translateX(8px);--hover-transform-shrink:scale(0.9);--hover-transform-move-top:translateY(-10px);--hover-transform-move-bottom:translateY(10px);--hover-transform-move-left:translateX(-10px);--hover-transform-move-right:translateX(10px);--hover-transform-rotate:rotate(7deg);--hover-transform-opacity:0.7;--hover-scroll-transform:translate3d(0, 0, 0);--btn-border-l-color:var(--color_5);--btn-border-r-color:var(--color_5);--btn-border-b-width:0.8px;--btn-text-direction:ltr;--btn-border-radius:50px;--btn-border-t-width:0.8px;--btn-border-tl-radius:0px;--btn-border-br-radius:0px;--btn-border-bl-radius:0px;--btn-bg-color:rgba(255, 255, 255, 1);--btn-border-r-width:0.8px;--btn-border-tr-radius:0px;--btn-border-b-color:var(--color_5);--btn-border-l-width:0.8px;--border-style:solid;--btn-border-t-color:var(--color_5);--btn-text-align:center;--btn-text-color:var(--color_6);--btn-text-decoration:none;--btn-text-font-weight:400;--btn-icon-color:rgb(0, 0, 238);--btn-icon-fill:rgb(0, 0, 238);--btn-icon-wrpr-display:none;--btn-hover-border-b-color:var(--btn-hover-border-color);--btn-hover-bg:var(--color_5);--btn-hover-border-t-color:var(--btn-hover-border-color);--btn-hover-border-r-color:var(--btn-hover-border-color);--btn-hover-border-l-color:var(--btn-hover-border-color);--btn-hover-border-color:var(--color_2);--btn-hover-text-color:var(--color_1);--btn-hover-text-font-weight:var(--btn-text-font-weight);--btn-hover-text-decoration:var(--btn-text-decoration);--btn-hover-text-font-style:var(--btn-text-font-style);--section-padding-top:4%;--section-padding-left:0%;--section-padding-right:0%;--section-padding-bottom:4%;--column-padding-top:16px;--column-padding-right:16px;--column-padding-left:16px;--column-padding-bottom:16px;--inner-column-padding-left:16px;--inner-column-padding-right:16px;--inner-column-padding-top:16px;--inner-column-padding-bottom:16px}[data-layout-grid]{display:-ms-grid;display:grid;justify-content:start;align-items:start;-ms-grid-rows:minmax(0,max-content)!important;grid-template-rows:minmax(0,max-content)!important}[data-layout-grid]>.flex-element.group{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;justify-self:center;align-self:start;order:0;max-width:1200px}[data-layout-grid]>.flex-element.group>.flex-element.group{align-items:flex-start;align-self:stretch}.flex-element.group,.flex-element.inner-grid,[data-layout-grid],[data-layout-grid]>.flex-element.group,[data-layout-grid]>.flex-element.group>.flex-element.group{background-size:cover;background-repeat:no-repeat;background-position:50% 50%;position:relative}.flex-element.group,[data-layout-grid]>.flex-element.group>.flex-element.group{max-width:100%;display:flex;flex-direction:column;justify-content:center}.flex-element.inner-grid{display:-ms-grid;display:grid;justify-content:start;align-items:start;column-gap:0;row-gap:0;width:50%}.flex-element.widget-wrapper{position:relative;min-width:10px;min-height:10px}#dm [data-flex-id] .widget-wrapper>[data-element-type]{width:100%;height:100%;margin:0;padding:0}[data-flex-id] .widget-wrapper [data-element-type=image] img,[data-flex-id] .widget-wrapper [data-element-type=image] img[width][height]{object-fit:cover;width:100%;height:100%}#dm .dmInner div.u_1117254353 img,#dm .dmInner div.u_1330850873 img{object-fit:contain!important}[data-flex-id] .flex-element.grid>.flex-element{-ms-grid-column:1;grid-column-start:1;-ms-grid-column-span:1;grid-column-end:span 1;-ms-grid-row:1;grid-row-start:1;-ms-grid-row-span:1;grid-row-end:span 1}#dm .main-navigation.unifiednav:not([data-nav-structure=VERTICAL])>.unifiednav__container .nav-item-text:before,#dm .postText *,#dm [list-layout=large_list] .postArticle,#dm [list-layout=large_list][text-align=left] .postText *{text-align:left}#flex-header[data-sticky]{position:sticky!important;top:0!important;z-index:13!important}.dmInner{position:relative;background:#fff;min-width:auto!important}a,button,input{font-family:inherit}#dmRoot{text-decoration-skip-ink:none}#site_content,[data-flex-id]{position:relative}.flex-widgets-container{display:none}body.fix-mobile-scrolling{overflow:initial}html{font-family:Source Sans Pro;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}[dmle_extension=ssrimageslider]{height:410px}[data-widget-type=ssrimageslider]{display:-ms-grid;display:grid;-ms-grid-rows:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}*,:after,:before{box-sizing:border-box}.dmInner ul:not(.defaultList){padding:1px}.clearfix,a,img,li,ul{vertical-align:top}.dmOuter{word-wrap:break-word}img{max-width:100%;-ms-interpolation-mode:bicubic;display:inline-block}a[dont-color-link]{color:inherit}[class*=" dm-icon-"]:before{font-family:dm-font!important}#dmFlexHeaderContainer{display:inline}#flex-sticky{position:fixed;inset:0;z-index:20}#flex-sticky [data-layout-grid]>.flex-element.group>.flex-element.group>.flex-element.inner-grid{width:100vw;height:100dvh;-ms-grid-rows:1fr;grid-template-rows:1fr}#flex-sticky [data-layout-grid]>.flex-element.group>.flex-element.group>.flex-element.inner-grid>.flex-element{-ms-grid-row:1;-ms-grid-row-span:1;-ms-grid-column:1;-ms-grid-column-span:1;grid-area:1/1/2/2;max-width:fill-available;max-width:-webkit-fill-available}@media (min-width:1025px){[dmle_extension^=ssr]{display:block}[data-hidden-on-desktop]{display:none!important}[data-layout-grid]>.flex-element.group{max-width:var(--max-content-full_1,var(--max-content-width_1,1200px))}[data-version] [class*=" font-size-"],[data-version] [class*=" size-"],[data-version] [class^=font-size-]{font-size:calc(var(--font-size) * var(--font-unit,1px))!important}}@media (min-width:768px) and (max-width:1024px){[data-hidden-on-tablet]{display:none!important}[data-version] [class*=" t-font-size-"],[data-version] [class*=" t-size-"]{font-size:calc(var(--font-size) * var(--t-font-unit,1px))!important}}@media (max-width:767px){[data-hidden-on-mobile]{display:none!important}[data-version] [class*=" m-size-"],[data-version] [class*=" m-font-size-"],[data-version] [class^=m-font-size-],[data-version] [class^=m-size-]{font-size:calc(var(--font-size) * var(--m-font-unit,1px))!important}}@supports (-webkit-touch-callout:none){.flex-element.grid,.flex-element.group{background-attachment:scroll!important}}@media (max-width:1024px){[data-layout-grid]>.flex-element.group{max-width:1200px}}body{container-type:inline-size;container-name:body;-webkit-overflow-scrolling:touch}:not(.runtime-module-container) .layout-drawer{position:fixed;transform:translate(-100%,-100%)}:not(.runtime-module-container) .layout-drawer-overlay{opacity:0}.runtime-module-container{width:100%}.runtime-module-container .layout-drawer,.runtime-module-container .layout-drawer-overlay{visibility:visible;height:100%;position:fixed;top:0;left:0}.runtime-module-container .layout-drawer{background-color:#fff;width:75vw;transform:translate(-100%,0);overflow:auto;-webkit-overflow-scrolling:auto;z-index:13;display:flex;flex-direction:column}.runtime-module-container .layout-drawer[data-origin=top]{min-height:20vh;min-width:40vw;max-height:100%;height:auto;width:100%;transform:translate(0,-100%)}.runtime-module-container .layout-drawer-overlay{width:100vw;background-color:rgba(0,0,0,.4);opacity:0;z-index:6}[data-flex-site] .layout-drawer [data-flex-id]{flex:1 0 auto;transform:translateZ(0)}.main-navigation.unifiednav{justify-content:space-around;align-items:stretch;display:flex;overflow:visible}.main-navigation.unifiednav ul{margin:0;padding:0;font-size:1rem;list-style:none}.main-navigation.unifiednav .unifiednav__container{flex-grow:1;list-style:none;display:flex}.main-navigation.unifiednav .unifiednav__container>.unifiednav__item-wrap{justify-content:flex-start;font-weight:400;display:flex;position:relative}.main-navigation.unifiednav .unav-top>.unifiednav__item-wrap:after,.main-navigation.unifiednav .unav-top>.unifiednav__item-wrap:before{content:"";align-self:center;font-weight:700}.main-navigation.unifiednav :where(.unav-item){color:inherit;font-weight:inherit;letter-spacing:.03em;flex-direction:row;justify-content:flex-start;align-items:center;margin:0;padding:12px 15px;text-decoration:none;display:flex;position:relative}.main-navigation.unifiednav .unav-top-item{padding:0 15px}.main-navigation.unifiednav .unav-top-item .nav-item-text:after,.main-navigation.unifiednav .unav-top-item .nav-item-text:before{content:"";opacity:0;border:0 solid transparent;border-top-color:currentColor;width:100%;height:0;display:block}.main-navigation.unifiednav .unav-item .nav-item-text{white-space:nowrap}.main-navigation.unifiednav:is(.effect-none,.effect-text-fill,.effect-roll-over,.effect-text-color,.effect-float,.effect-forward){padding:12px 15px}.main-navigation.unifiednav .icon{display:none}.main-navigation.unifiednav .unifiednav__item_has-sub-nav .icon{display:initial;margin-left:10px}.main-navigation.unifiednav .unav-sub{opacity:0;z-index:100;background-color:#faf9f9;flex-direction:column;position:absolute;top:0;left:0}.main-navigation.unifiednav .unav-sub[data-depth="0"]{top:100%;transform:translateY(-10px)}.main-navigation.unifiednav .unav-sub>.unifiednav__item-wrap .unav-item{margin:0;padding:15px 30px 15px 15px}.main-navigation.unifiednav .unav-sub>.unifiednav__item-wrap:not(:last-child):after{color:#ececec;border:0 solid;align-self:center;width:100%;height:0;content:""!important}.main-navigation.unifiednav:not(.unifiednav_vertical) .unav-sub[data-depth="0"]{left:15px}.main-navigation.unifiednav .unifiednav__container>.unifiednav__item-wrap .unifiednav__container>.unifiednav__item-wrap{flex-direction:column}.main-navigation.unifiednav[layout-sub=submenu_horizontal_2] .unav-sub{color:#999}.main-navigation.unifiednav[layout-sub=submenu_horizontal_2] .unav-sub>.unifiednav__item-wrap:not(:last-child):after{border-top-width:1px}.main-navigation.unifiednav:not(.unifiednav_vertical)>.unifiednav__container{justify-content:inherit}#dm .main-navigation.unifiednav .unav-sub{background-color:rgba(0,0,0,0)}#dm .main-navigation.unifiednav:is([layout-sub=submenu_horizontal_1],[layout-sub=submenu_horizontal_2]) .unav-sub{background-color:#faf9f9}#dm .main-navigation.unifiednav .unav-sub>.unifiednav__item-wrap:not(:last-child):after{color:#d1d1d1}#dm .main-navigation.unifiednav[data-nav-structure=VERTICAL] .unifiednav__container{flex-direction:column;flex:100%}#dm .main-navigation.unifiednav[data-nav-structure=VERTICAL] .unifiednav__container>:where(.unifiednav__item-wrap)>:where(.unav-item){margin:0;padding:8px 0}#dm .main-navigation.unifiednav[data-nav-structure=VERTICAL] .unifiednav__container>:where(.unifiednav__item-wrap)>:where(.unav-item).unifiednav__item_has-sub-nav .icon{padding-left:15px;padding-right:15px}#dm .main-navigation.unifiednav[data-nav-structure=VERTICAL] .unifiednav__container>:where(.unifiednav__item-wrap)>:where(.unav-item) .nav-item-text{white-space:initial}#dm .main-navigation.unifiednav[data-nav-structure=VERTICAL] .unav-top>.unifiednav__item-wrap{flex-direction:column}#dm .main-navigation.unifiednav[data-nav-structure=VERTICAL] .unav-top>.unifiednav__item-wrap .unav-sub{opacity:1;z-index:unset;position:static;transform:translate(0)}#dm .main-navigation.unifiednav[data-nav-structure=VERTICAL] .unav-top>.unifiednav__item-wrap .unav-sub>.unifiednav__item-wrap .unav-item{justify-content:inherit;margin:0;padding:8px 1em;font-size:.8em}#dm .main-navigation.unifiednav[data-nav-structure=VERTICAL] .unav-top>.unifiednav__item-wrap:after{color:#d1d1d1;border:0 solid;align-self:flex-start;width:100%;height:0;content:""!important}#dm .main-navigation.unifiednav[data-nav-structure=VERTICAL]:is([layout-main=vertical_nav_layout_1],[layout-main=vertical_nav_layout_2],[layout-main=vertical_nav_layout_4]) .unav-top>.unifiednav__item-wrap>.unav-sub>.unifiednav__item-wrap .unav-item{padding:8px 12px}#dm .main-navigation.unifiednav[data-nav-structure=VERTICAL][layout-main=vertical_nav_layout_2] .unav-top-item{padding:5px 0}#dm .main-navigation.unifiednav[data-nav-structure=VERTICAL]:is([data-show-vertical-sub-items=HIDE],[data-show-vertical-sub-items=HOVER]) .unav-sub{transform-origin:top;height:auto;overflow:hidden}#dm .main-navigation.unifiednav[data-nav-structure=VERTICAL]:is([data-show-vertical-sub-items=HIDE],[data-show-vertical-sub-items=HOVER])>.unav-top>.unifiednav__item-wrap .unav-sub{opacity:0;max-height:0}#dm .main-navigation.unifiednav:not([data-nav-structure=VERTICAL])>.unifiednav__container{justify-content:inherit;flex-wrap:wrap}#dm .main-navigation.unifiednav[data-nav-structure=VERTICAL] .unifiednav__container>.unifiednav__item-wrap>.unav-item.unifiednav__item_has-sub-nav .icon{margin:-12px -12px -12px 0;padding:12px;display:inline-block;position:relative}[class*=" dm-icon-"]{speak:none;font-style:normal;font-weight:400;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-family:dm-font}.dm-icon-search2:before{content:"\eabf"}[class*=" icon-"]{font-family:FontAwesome!important;font-weight:400;font-style:normal;text-decoration:inherit;-webkit-font-smoothing:antialiased;display:inline;width:auto;height:auto;line-height:normal;vertical-align:baseline;background-image:none;background-position:0 0;background-repeat:repeat;margin-top:0}[class*=" icon-"]:before{text-decoration:none;display:inline-block;speak:none}a [class*=" icon-"]{display:inline}.icon-angle-right:before{content:"\f105"}.icon-angle-down:before,.icon-angle-right:before{mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20640%201792'%3E%3Cpath%20transform='translate(0,1536)%20scale(1,-1)'%20d='M595%20576q0%20-13%20-10%20-23l-466%20-466q-10%20-10%20-23%20-10t-23%2010l-50%2050q-10%2010%20-10%2023t10%2023l393%20393l-393%20393q-10%2010%20-10%2023t10%2023l50%2050q10%2010%2023%2010t23%20-10l466%20-466q10%20-10%2010%20-23z'/%3E%3C/svg%3E") no-repeat center/contain}.icon-angle-down:before{content:"\f107";width:.643em;mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201152%201792'%3E%3Cpath%20transform='translate(0,1536)%20scale(1,-1)'%20d='M1075%20800q0%20-13%20-10%20-23l-466%20-466q-10%20-10%20-23%20-10t-23%2010l-466%20466q-10%2010%20-10%2023t10%2023l50%2050q10%2010%2023%2010t23%20-10l393%20-393l393%20393q10%2010%2023%2010t23%20-10l50%20-50q10%20-10%2010%20-23z'/%3E%3C/svg%3E") no-repeat center/contain}.hamburgerButton{display:block;background-color:transparent;border:0;padding:0;margin:0}.hamburgerButton,.hamburgerButton svg{width:100%;height:100%}#dm [list-layout=large_list][text-box-padding=true] .postArticle .postText,#dm [text-box-padding=true] .postArticle .postText{padding:15px}#dm .blogImg{background-size:cover;background-position:center}#dm .blogImg img{position:absolute}#dm .postArticle{float:left;padding-right:15px;padding-left:15px}#dm .postArticle .authorBar{font-size:80%;opacity:.8}#dm .postArticle .readMore{opacity:.8}#dm .postArticle .postDescription{overflow:hidden;line-height:1.4em;word-break:break-word}#dm #dm_content [dmle_extension=internal_blog_list] .postArticle.lastArticle{margin-bottom:0!important}#dm [dmle_extension=internal_blog_list]>.inner{display:block}#dm .postArticle .postTitle h3{padding:0;line-height:normal}#dm .postArticle .postTitle h3:after{content:""}#dm [dmle_extension=internal_blog_list][show-author=false] .authorBar{display:none}#dm [list-layout=large_list] .postArticle a{text-decoration:none}#dm [list-layout=large_list]:not([data-placeholder=true]):after,#dm [list-layout=large_list]:not([data-placeholder=true]):before{content:" ";display:table}#dm [list-layout=large_list]>.inner{margin:0 -15px}#dm [list-layout=large_list] .postArticle{position:relative;width:100%}#dm [list-layout=large_list] .postArticle .postText{padding:15px 0;display:block;width:100%}#dm [list-layout=large_list][posts-padding="15"]>.inner{margin:-15px}#dm [list-layout=large_list][posts-padding="15"] .postArticle{padding:15px}@media (min-width:768px){body.dmRoot #dm [list-layout=large_list][posts-per-row="2"] .postArticle{width:50%}}#dm [list-layout=large_list] .blogImg{height:170px}#dm [list-layout=large_list] .postArticle.lastArticle{margin-bottom:0}#dm [list-layout=large_list] .postArticle .authorBar,#dm [list-layout=large_list] .postArticle .postDescription{margin:0 0 15px;padding:0}#dm .postArticle .inner{position:relative;max-width:100%;width:100%}.dmBlogSearch{height:32px}.dmBlogSearch .dmBlogSearchWrapper{position:relative;height:100%}.dmBlogSearch .dmBlogSearchWrapper input{position:absolute;top:0;left:0}.dmBlogSearch .dmBlogSearchIcon{height:20px;border:0;color:inherit;font-size:18px;position:absolute;overflow:hidden;z-index:2;padding:0;background-color:transparent;white-space:nowrap;border-radius:5px;top:calc(50% - 10px);right:15px}#dm .dmBlogSearch .dmBlogSearchInput:-ms-input-placeholder{color:inherit}#dm .dmBlogSearch .dmBlogSearchInput:-moz-placeholder,#dm .dmBlogSearch .dmBlogSearchInput::-moz-placeholder{color:inherit}#dm .dmBlogSearch .dmBlogSearchInput::-webkit-input-placeholder{color:inherit}#dm div.dmInner .dmBlogSearch input.dmBlogSearchInput{border-width:1px;border-style:solid;border-color:inherit;color:inherit;width:100%;height:100%;margin:0;padding:0 37px 0 15px;background-color:transparent;outline:0;font-size:14px;font-weight:400}#dm .dmBlogSearch .dmBlogSearchClickOverlay{height:100%;position:absolute;top:0;bottom:1px;right:1px;width:32px;z-index:3}#dm [blog-posts-feature-flag=true] .inner{width:100%}#dm [blog-posts-feature-flag=true] .blogImg img{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}#dm [blog-posts-feature-flag=true] .postTitle h3 a{font-weight:700}#dm [blog-posts-feature-flag=true]:not([list-layout=layout4]) .postArticle .postTitle h3 a{line-height:1.5em}#dm [blog-posts-feature-flag=true] .blogImgLink{overflow:hidden;display:inline-block}#dm [blog-posts-feature-flag=true] .blogImg{height:100%;width:100%}#dm [blog-posts-feature-flag=true] .postDescription{max-height:5.5em;color:#747474}#dm [blog-posts-feature-flag=true] .postArticle{padding-right:0;padding-left:0;position:relative;overflow:visible}#dm [blog-posts-feature-flag=true] .postArticle .inner{overflow:hidden}@media (min-width:768px){body.dmRoot #dm [blog-posts-feature-flag=true]{display:flex!important;flex-direction:column;align-items:center}}#dm [blog-posts-feature-flag=true][list-layout=large_list][posts-padding="15"] .postArticle{padding:0}#dm [blog-posts-feature-flag=true][list-layout=large_list][posts-padding="15"]>.inner{margin:0;grid-gap:30px}#dm [blog-posts-feature-flag=true][list-layout=large_list] .postDescription{font-size:15px}#dm [blog-posts-feature-flag=true][list-layout=large_list] .postArticle{width:100%!important}#dm [blog-posts-feature-flag=true][list-layout=large_list] .blogImgLink{height:230px;width:100%}#dm [blog-posts-feature-flag=true][list-layout=large_list] .postTitle h3 a{font-size:23px}#dm [blog-posts-feature-flag=true][dmle_extension=internal_blog_list][show-author=false] .authorBar{display:none}#dm [blog-posts-feature-flag=true]:not([list-layout=recent_posts]) .postArticle .inner{display:flex;flex-direction:column}#dm [blog-posts-feature-flag=true]:not([list-layout=list_slider]) .postArticle .inner{min-height:100%}#dm [blog-posts-feature-flag=true] .postTextContainer{display:flex;flex-direction:column;flex:1 1 auto;height:100%}#dm [blog-posts-feature-flag=true] .postTextContainer .postText{flex:1 1 auto}#dm [blog-posts-feature-flag=true][text-box-padding=true]:not([list-layout=list_slider]) .postTextContainer .readMore{padding:0 15px 15px}#dm [blog-posts-feature-flag=true][list-layout=large_list]>.inner{display:-ms-grid;display:grid;-ms-grid-columns:(1fr) [1];grid-template-columns:repeat(1,1fr)}@media (min-width:768px){body.dmRoot #dm [blog-posts-feature-flag=true][list-layout=large_list][posts-per-row="2"]>.inner{-ms-grid-columns:(1fr) [2];grid-template-columns:repeat(2,1fr)}}#dm [blog-posts-feature-flag=true][list-layout=large_list] .postArticle .postDescription{margin:0}@media (max-width:767px){.dmRoot #dm [blog-posts-feature-flag=true][list-layout=large_list] .postTitle h3 a{font-size:20px}.dmRoot #dm [blog-posts-feature-flag=true][list-layout=large_list] .postDescription{font-size:14px;margin-bottom:15px;padding:0}}.imageWidget{position:relative}.imageWidget a{font-style:italic}#dm div.dmContent h3,#dm div.dmNewParagraph p,#dmRoot #dm div.dmNewParagraph p{direction:ltr;font-weight:400;font-style:normal}.imageWidget img[width][height]{height:auto}[data-flex-site] #flex-header .imageWidget:after{content:none}[data-flex-site] #flex-header .imageWidget:before{font-size:80px;transform:none}.dmNewParagraph[data-version] .text-align-left{text-align:left!important}.dmNewParagraph[data-version]{line-height:initial}.dmNewParagraph[data-version] [class*=size-]{width:auto!important;height:auto!important}.dmNewParagraph[data-version] p{margin-top:0;margin-bottom:0}.dmNewParagraph[data-version] a{vertical-align:initial}@media (max-width:767px){.dmRoot .dmNewParagraph[data-version] .m-text-align-center{text-align:center!important}}img[width][height]{height:auto}#dm div.dmInner{font-family:Arial,"Arial Fallback";color:var(--color_6)}#dm div.dmNewParagraph p{color:var(--color_6);font-family:Helvetica,"Helvetica Fallback";text-decoration:none;line-height:1.9}#dm div.dmContent h3{color:#27315a;font-family:ACaslonPro-Regular;text-decoration:none}#dm .dmNewParagraph a,#dm .dmNewParagraph a:visited,#dm div.dmNewParagraph a,#dm div.dmNewParagraph a:visited{color:var(--color_1)}#dmRoot #dm div.dmNewParagraph p{color:#5b5852;font-family:Arial,"Arial Fallback";text-decoration:#5b5852}@media (min-width:1025px){#dm DIV.dmOuter DIV.dmInner{background-image:none}#dm div.dmInner,#dm div.dmNewParagraph p{font-size:14px}#dm div.dmContent h3{font-size:22px}.unifiednav__container.unifiednav__container_sub-nav{border:1px solid #bba26e!important}:root{--btn-text-font-size:14px}}@media (min-width:768px) and (max-width:1024px){#dm div.dmInner,#dm div.dmNewParagraph p{font-size:16px}#dm div.dmContent h3{font-size:25px}#dmRoot #dm div.dmNewParagraph p{font-size:16px}:root{--btn-text-font-size:13px}}.unifiednav__container.unifiednav__container_sub-nav{border:1px solid #bba26e!important}#hamburger-drawer .unifiednav__container.unifiednav__container_sub-nav{border:0!important}@media (min-width:0px) and (max-width:767px){#dm div.dmInner,#dm div.dmNewParagraph p{font-size:16px}#dm div.dmContent h3{font-size:20px}:root{--btn-text-font-size:18px;--section-padding-left:4%;--section-padding-right:4%}}.dmBody [data-layout-grid]>.flex-element.group{padding-bottom:var(--section-padding-bottom);padding-left:var(--section-padding-left);padding-right:var(--section-padding-right);padding-top:var(--section-padding-top)}.dmBody [data-layout-grid]>.flex-element.group>.flex-element.group{padding-bottom:var(--column-padding-bottom);padding-left:var(--column-padding-left);padding-right:var(--column-padding-right);padding-top:var(--column-padding-top)}nav.u_1998592992{color:#fff!important}#dm .dmInner .u_1117254353{width:100%!important}#dm .dmInner nav.u_1998592992{color:#000!important}#dm .dmInner nav.u_1998592992.main-navigation.unifiednav .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item{color:var(--color_1)!important;font-family:ACaslonPro-Regular!important;justify-content:flex-start!important}#dm .dmInner nav.u_1998592992.main-navigation.unifiednav[data-nav-structure=VERTICAL] .unifiednav__container:not([data-depth])>.unifiednav__item-wrap::after{width:100%!important;border-style:solid!important;border-color:#d1d1d1 #000 #000!important;border-width:0!important;align-self:flex-start!important}#\32 61979b7,#\36 3a049ca0d35b55b4ef2a5c3{width:286px;grid-area:auto/auto/auto/auto}#dm .dmInner nav.u_1998592992.main-navigation.unifiednav .unifiednav__container[data-depth] .unifiednav__item{justify-content:flex-start!important;color:var(--color_6)!important}#dm .dmInner nav.u_1198691314.main-navigation.unifiednav .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item,#dm .dmInner nav.u_1198691314.main-navigation.unifiednav .unifiednav__container[data-depth] .unifiednav__item{font-family:ACaslonPro-Regular!important;color:#27315a!important;direction:ltr!important;text-decoration:none solid #27315a!important;font-style:normal!important;text-transform:none!important;text-align:left!important;margin:0!important;font-weight:400!important}#dm .dmInner nav.u_1998592992.main-navigation.unifiednav:not([image]) .unifiednav__container[data-depth="0"]{top:calc(100% - 5px - 0px)!important}#dm .dmInner div.u_1312519947 .dmBlogSearchInput{border-style:solid!important;border-width:0!important;border-radius:0!important;font-weight:400!important}#dm .dmInner div#hamburger-drawer.layout-drawer{background-color:rgba(255,255,255,.9)!important}#dm .dmInner .u_1198691314.main-navigation.unifiednav .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item{margin:0!important;padding:0 20px!important}#dm .dmInner .u_1198691314{justify-content:center!important}#dm .dmInner nav.u_1198691314.main-navigation.unifiednav:not([image]) .unifiednav__container[data-depth="0"]{top:calc(100% - 0px - 0px)!important}#dm .dmInner nav.u_1198691314.main-navigation.unifiednav[data-nav-structure=HORIZONTAL] .unifiednav__container:not([data-depth])>.unifiednav__item-wrap:not(:last-child) .unifiednav__container[data-depth="0"]{left:15px!important}#dm .dmInner nav.u_1198691314.main-navigation.unifiednav:not([data-nav-structure=VERTICAL]) .unifiednav__container:not([data-depth])>.unifiednav__item-wrap:not(:last-child)::after,#dm .dmInner nav.u_1198691314.main-navigation.unifiednav:not([data-nav-structure=VERTICAL]) .unifiednav__container:not([data-depth])>.unifiednav__item-wrap:not(:last-child)::before{font-size:16px!important}#dm .dmInner nav.u_1198691314{justify-content:space-around!important}#dm .dmInner nav.u_1198691314.main-navigation.unifiednav .unifiednav__container[data-depth]>.unifiednav__item-wrap:not(:last-child)::after{border-style:solid!important;border-color:#bba26e #000 #000!important;border-width:0!important}#\33 8f53d63,#\37 80d21df{border-width:0 1px 0 0;border-color:#000 var(--color_5) #000 #000}#dm .dmInner nav.u_1198691314.main-navigation.unifiednav:not([data-nav-structure=VERTICAL]) .unifiednav__container[data-depth]{box-shadow:rgba(0,0,0,.15) 0 3px 11px 0!important}#dm .dmInner nav.u_1198691314.main-navigation.unifiednav .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item{font-size:16px!important;border-radius:0!important;justify-content:flex-start!important;-webkit-border-radius:0!important;padding:0!important}#dm .dmInner nav.u_1198691314.main-navigation.unifiednav .unifiednav__container[data-depth] .unifiednav__item{font-size:15px!important;justify-content:flex-start!important;padding:11px 14px!important}#\36 3a049320d35b55b4ef2a374,#\36 406026c90e1521f6ecb0ecd,#\39 d047ce9{padding:16px;min-height:8px;row-gap:24px;column-gap:4%;min-width:4%;width:100%}@media (min-width:0) and (max-width:767px){#dm .dmInner #hamburger-drawer.layout-drawer[data-origin=top]:not([data-auto-height]){height:100%!important}}@media (min-width:768px) and (max-width:1024px){:root{--btn-text-font-size:16px;--section-padding-left:2%;--section-padding-right:2%}div[dmtemplateid=FlexHeader] .layout-drawer-overlay{background-color:rgba(0,0,0,.6)!important}#dm .dmInner #hamburger-drawer.layout-drawer[data-origin=top]:not([data-auto-height]){height:100%!important}#flex-header{background-color:rgba(255,255,255,1)}}#\31 2a003a5 a,#\36 3a049320d35b55b4ef2a374,#\36 3a049320d35b55b4ef2a376{background-color:rgba(0,0,0,0)}#\31 2a003a5,#widget_128{width:30px;height:30px}#\32 3d5f850,#\32 61979b7,#\32 b4e66da,#\36 3a049ca0d35b55b4ef2a5c3,#cf9121f3,#widget_4kj,#widget_5s7,#widget_638,#widget_78q{height:auto;max-width:100%}@media (min-width:0px) and (max-width:767px){#dm .dmInner nav.u_1998592992.main-navigation.unifiednav .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item{font-size:18px!important}#dm .dmInner nav.u_1998592992.main-navigation.unifiednav .unifiednav__container[data-depth] .unifiednav__item{font-size:14px!important}}#flex-header{background-color:rgba(255,255,255,1);padding-top:0;padding-bottom:0;margin-left:0;margin-right:0;border-style:solid;border-width:1px 0 0;border-color:var(--color_5) #000 #000}#\36 3a049320d35b55b4ef2a374{justify-content:flex-start;align-items:flex-end;margin:0}#\36 3a049320d35b55b4ef2a377,#\36 406026c90e1521f6ecb0ecc{min-height:45vh;column-gap:4%;row-gap:24px;width:100%;padding-right:4%;padding-left:4%;margin:0}#\36 3a049ca0d35b55b4ef2a5c3{order:0;align-self:flex-end;margin-left:0;margin-right:0}#widget_5s7{width:99.8%;justify-self:auto;align-self:auto;order:1;grid-area:auto/auto/auto/auto}#\32 b4e66da{width:100%;order:0}#\36 406026c90e1521f6ecb0ecd{margin:0}#cf9121f3{width:192px;justify-self:auto;align-self:flex-end;order:1;margin:0;grid-area:auto/auto/auto/auto}#\39 d047ce9{align-items:flex-end;justify-content:flex-end;margin:0}#\32 61979b7.flex-element.widget-wrapper>[data-element-type],#a1f8711f{padding-left:0;padding-right:0}#a1f8711f{min-height:10vh;column-gap:4%;row-gap:24px;width:100%;margin:0}#\31 2a003a5 svg{fill:var(--color_2)}#f6054f97{margin:0}#\39 dc5a074{min-height:127px;column-gap:0;row-gap:0;width:100%;flex-wrap:nowrap;padding:0;margin:0}#\32 61979b7{justify-self:auto;align-self:auto;order:0;margin-left:25px;margin-right:25px}#\37 80d21df{align-items:center;width:30.003333333333337%;min-width:4%;min-height:8px;column-gap:0;row-gap:2px;border-style:solid;flex-wrap:nowrap;padding:0;margin:0}#\35 1231685,#\37 64397de{min-height:8px;column-gap:4%;row-gap:24px;flex-direction:row;width:25%;justify-content:flex-end;align-items:center;min-width:4%;padding:16px;margin:0}#\30 ff79701,#group_ggj{flex-direction:row;border-color:#000 var(--color_5);border-width:0 1px;border-style:solid;margin:0;width:70%;min-height:8px}#group_ggj{justify-content:flex-start;align-items:center;padding:0}#\36 03c3bb7,#\38 66cc527{border-style:solid;border-color:#000 #000 var(--color_5);border-width:0 0 1px}#widget_128 svg{fill:var(--color_2)}#widget_128{max-width:100%}#\30 ff79701{justify-content:flex-start;align-items:center;padding:4px 15px 0}#\33 8f53d63{flex-direction:row;align-items:center;width:30%;min-width:4%;min-height:8px;column-gap:0;row-gap:24px;border-style:solid;background-color:rgba(243,240,240,1);background-image:initial;padding:0;margin:0}#f23d1578{min-height:72px;column-gap:0;row-gap:0;width:100%;flex-wrap:nowrap;padding:0;margin:0}#widget_ses{width:100%;height:72px;max-width:100%}#\32 3d5f850{width:100%;justify-self:auto;align-self:auto;order:0;margin:0;grid-area:auto/auto/auto/auto;grid-row-start:auto;grid-row-end:auto;grid-column-start:auto;grid-column-end:auto}#b796e05f{min-height:240px;column-gap:4%;row-gap:24px;max-width:none;width:100%;flex-wrap:nowrap}#\32 4cec3fd{grid-template-rows:minmax(300px,max-content);width:100%;max-width:100%}#d803af22{min-height:8px;column-gap:4%;row-gap:24px;width:100%;min-width:4%}@media (min-width:768px) and (max-width:1024px){#\33 8f53d63,#\37 80d21df{order:2;padding-right:50px;min-height:8px}#\39 dc5a074,#b796e05f,#f23d1578{padding-left:2%;padding-right:2%}#\36 3a049320d35b55b4ef2a374{justify-content:flex-start;padding-top:16px}#\36 3a049320d35b55b4ef2a377,#\36 406026c90e1521f6ecb0ecc{padding:4%}#\36 406026c90e1521f6ecb0ecd{justify-content:flex-end;padding-bottom:16px}#a1f8711f{padding-left:4%;padding-right:4%;padding-bottom:4%}#\39 d047ce9{padding-bottom:6px}#\39 dc5a074{flex-direction:row;flex-wrap:nowrap;min-height:124px}#\32 61979b7{width:298px;height:auto}#\37 80d21df{width:25.000291492537315%;justify-content:flex-end}#\35 1231685,#\37 64397de{order:3;width:30%;min-height:8px}#\30 ff79701,#group_ggj{order:2;width:70%;min-height:8px}#\33 8f53d63{width:25%;justify-content:flex-end}#f23d1578{flex-direction:row;flex-wrap:nowrap;min-height:71px}}@media (max-width:767px){#a1f8711f,#b796e05f{padding-left:4%;padding-right:4%}#flex-header{background-color:rgba(255,255,255,1)}#\36 3a049320d35b55b4ef2a374{min-height:45vh;justify-content:flex-start;padding-top:16px;width:100%;height:auto}#\36 3a049320d35b55b4ef2a377,#\36 406026c90e1521f6ecb0ecc{min-height:unset;flex-direction:column;padding:4%}#\36 3a049ca0d35b55b4ef2a5c3{align-self:flex-start;margin-left:0;margin-right:0}#\36 406026c90e1521f6ecb0ecd{min-height:45vh;justify-content:center;padding-bottom:16px;width:100%;height:auto}#cf9121f3{align-self:center;margin-left:0;margin-right:0}#\39 d047ce9{width:100%;min-height:10vh;height:auto;padding-bottom:6px}#a1f8711f{min-height:unset;flex-direction:column;padding-bottom:4%}#\39 dc5a074{min-height:73px;flex-direction:row;flex-wrap:nowrap;padding:0}#\32 61979b7{width:232px;height:auto}#\33 8f53d63,#\37 80d21df{width:25%;order:2;min-height:8px}#\37 64397de{align-items:center;width:17.360302369153445%;order:3;min-height:8px;padding-top:0;padding-bottom:0;flex-direction:row;flex-wrap:nowrap}#group_ggj{order:2;width:82.55%;min-height:8px}#\35 1231685{align-items:center;width:50%;order:3;min-height:8px}#\30 ff79701{order:2;width:50%;min-height:8px}#f23d1578{min-height:240px;flex-direction:row;flex-wrap:nowrap;padding:0 2%}#b796e05f{min-height:0;flex-direction:column;flex-wrap:nowrap}#d803af22{width:100%;min-height:80px;align-items:center}}#dm .dmInner div.u_1367466636 .postArticle .blogImgLink{height:200px!important}#dm .dmInner div.u_1367466636 .postTitle a{font-family:ACaslonPro-Semibold!important;font-weight:400!important}#dm .dmInner div.u_1367466636 .readMore a{color:var(--color_2)!important;font-weight:700!important}#dm .dmInner div.u_1367466636 .postArticle>.inner{background-color:rgba(0,0,0,0)!important;border-style:solid!important;border-width:1px!important;border-color:var(--color_5)!important;-webkit-box-shadow:none!important;box-shadow:none!important;-moz-box-shadow:none!important;border-radius:0!important}#dm .dmInner div.u_1367466636 .postDescription{max-height:5.5em!important}#dm .dmInner div.u_1769807954 img{object-fit:none!important;object-position:50% 50%!important}#dm .dmInner div.u_1931509044{-webkit-box-shadow:rgba(0,0,0,.25) 0 3px 11px 0!important;box-shadow:rgba(0,0,0,.25) 0 3px 11px 0!important;-moz-box-shadow:rgba(0,0,0,.25) 0 3px 11px 0!important}#dm .postArticle .postTitle h3{margin:0!important}#\36 3bd85219866cc3622781521{min-height:8px;column-gap:4%;row-gap:40px;width:70%;min-width:4%;background-color:rgba(0,0,0,0);justify-content:flex-start;padding:0 45px 0 0;margin:0}#\36 3bd85219866cc3622781520{min-height:320px;column-gap:0;row-gap:0;width:100%;flex-wrap:nowrap;padding:45px 0;margin:0}#\36 3bd85219866cc3622781522{min-height:8px;column-gap:4%;row-gap:10px;width:30%;justify-content:flex-start;min-width:4%;background-color:rgba(0,0,0,0);padding:0;margin:0}#\36 3bd85219866cc362278151f{border-width:0;border-color:rgba(0,0,0,1);border-style:solid;background-color:rgba(0,0,0,0)}#widget_bmf{width:100%;height:400px;min-height:100px;max-width:100%;min-width:100%}#widget_4kj,#widget_638,#widget_78q{width:100%}#widget_944{width:100%;height:240px;max-width:100%;order:0}#widget_ghk{width:100%;height:6px;max-width:100%;order:0}@media (min-width:768px) and (max-width:1024px){#\36 3bd85219866cc3622781520{padding-right:2%}#widget_944{height:142px}#widget_ghk{height:auto}[data-version] .t-font-size-16,[data-version] .t-size-16{--font-size:16}}@media (max-width:767px){#\36 3bd85219866cc3622781521{min-height:160px;align-items:center;width:100%;padding-right:0;row-gap:20px}#\36 3bd85219866cc3622781520{min-height:unset;flex-direction:column;padding:20px 4% 15px}#\36 3bd85219866cc3622781522{min-height:160px;align-items:center;width:100%;padding:0;margin:40px 0}#widget_944{height:240px}#widget_ghk{height:auto}#widget_bmf{height:154px;align-self:center;margin-left:0;margin-right:0}#widget_638.flex-element.widget-wrapper>[data-element-type]{padding:0}#\36 3bd85219866cc362278151d,#widget_638{margin:0}[data-version] .m-font-size-16,[data-version] .m-size-16{--font-size:16}[data-version] .m-font-size-24,[data-version] .m-size-24{--font-size:24}}@font-face{font-family:"Helvetica Fallback";src:local('Arial');ascent-override:77.002%;descent-override:22.998%;line-gap-override:0}@font-face{font-family:"Arial Fallback";src:local('Arial');line-gap-override:0}@media (min-width:1025px){#dm .dmInner .u_1367466636 .postText *{text-align:JUSTIFY!important}#dm .dmInner div.u_1367466636 .readMore a{font-size:14px!important}#dm .dmInner div.u_1367466636 .postDescription{font-size:13px!important}#dm .dmInner div.u_1367466636 .postTitle a{font-size:19px!important}[data-version] .font-size-16,[data-version] .size-16{--font-size:16}[data-version] .font-size-17,[data-version] .size-17{--font-size:17}#\30 ff79701,#\31 198691314,#\33 8f53d63,#\36 3bd85219866cc3622781520,#\36 406026c90e1521f6ecb0ecc,#\39 dc5a074,#b796e05f,#group_ggj{order:0;flex-direction:row}#\31 367466636,#\31 998592992,#\36 3a049320d35b55b4ef2a374,#\36 3a049320d35b55b4ef2a377,#\36 3bd85219866cc3622781521,#\36 3bd85219866cc3622781522,#\36 3da2bddeae8da42b2353673,#\36 406026c90e1521f6ecb0ecd,#\37 80d21df,#\39 d047ce9,#a1f8711f,#d803af22,#f23d1578,#hamburger-drawer{order:0}#\31 998592992,#\36 3a049320d35b55b4ef2a377,#\36 3da2bddeae8da42b2353673,#a1f8711f,#f23d1578{flex-direction:row}#cf9121f3,#widget_5s7{order:1}#\36 3da2bfbeae8da42b2353a45{order:2}#group_9qs{order:3}} #dm .dmPhotoGallery.newPhotoGallery .dmPhotoGalleryHolder:not(.photo-gallery-done) {display: none;} @media (max-width:767px){ [data-hidden-on-mobile] {display:none!important}}
+    .dmDesktopBody [data-anim-desktop]:not([data-anim-desktop='none']) {
+      visibility: hidden;
+    }
+
+    
+</style>
+
+
+
+<style id="fontFallbacks">
+    @font-face {
+  font-family: "Montserrat Fallback";
+  src: local('Arial');
+  ascent-override: 84.9466%;
+  descent-override: 22.0264%;
+  size-adjust: 113.954%;
+  line-gap-override: 0%;
+ }@font-face {
+  font-family: "Poppins Fallback";
+  src: local('Arial');
+  ascent-override: 92.326%;
+  descent-override: 30.7753%;
+  line-gap-override: 8.793%;
+  size-adjust: 113.7274%;
+}@font-face {
+  font-family: "Helvetica Fallback";
+  src: local('Arial');
+  ascent-override: 77.002%;
+  descent-override: 22.998%;
+  line-gap-override: 0%;
+ }@font-face {
+  font-family: "Arial Fallback";
+  src: local('Arial');
+  line-gap-override: 0%;
+ }@font-face {
+  font-family: "Albert Sans Fallback";
+  src: local('Arial');
+  ascent-override: 91.16%;
+  descent-override: 23.9895%;
+  size-adjust: 104.2124%;
+  line-gap-override: 0%;
+ }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+  <link type="application/rss+xml" rel="alternate" href="https://www.montag.com/feed/rss2" />
+  <link type="application/atom+xml" rel="alternate" href="https://www.montag.com/feed/atom" />
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="http://www.montag.com/"/>
+  <script type="application/ld+json">
+
+
+    {
+        "@context" : "https://schema.org",
+        "@type" : "WebSite",
+        "name" : "Montag & Caldwell",
+        "url" : "http://www.montag.com/"
+    }
+
+
+  </script>
+  <title>
+    
+    Home | Investment Services | Montag &amp; Caldwell
+  
+  </title>
+  <meta name="description" content="Montag &amp; Caldwell focuses on disciplined investment strategies for long-term growth. Contact us for expert insights on your investments."/>
+
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="Home | Investment Services | Montag &amp; Caldwell"/>
+  <meta name="twitter:description" content="Montag &amp; Caldwell focuses on disciplined investment strategies for long-term growth. Contact us for expert insights on your investments."/>
+  <meta name="twitter:image" content="https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/open-graph-1920w.png"/>
+  <meta property="og:description" content="Montag &amp; Caldwell focuses on disciplined investment strategies for long-term growth. Contact us for expert insights on your investments."/>
+  <meta property="og:title" content="Home | Investment Services | Montag &amp; Caldwell"/>
+  <meta property="og:image" content="https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/open-graph-1920w.png"/>
+
+
+
+
+<!-- SYS- VVNfRElSRUNUX1BST0RVQ1RJT04= -->
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body id="dmRoot" data-page-alias="home"  class="dmRoot fix-mobile-scrolling flex-site dmResellerSite "
+      style="padding:0;margin:0;"
+      
+     data-flex-site >
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="dm" class='dmwr'>
+    
+    <div class="dm_wrapper -var5 null ">
+         <div dmwrapped="true" id="1901957768" class="dm-home-page" themewaschanged="true"> <div dmtemplateid="FlexHeader" data-responsive-name="FlexLayout" class="runtime-module-container dm-bfs dm-layout-home hasAnimations hasStickyHeader inMiniHeaderMode rows-1200 hamburger-reverse dmPageBody d-page-1716942098 inputs-css-clean dmDHeader" id="dm-outer-wrapper" data-page-class="1716942098" data-soch="true" data-background-parallax-selector=".dmHomeSection1, .dmSectionParallex"> <div id="dmStyle_outerContainer" class="dmOuter"> <div id="dmStyle_innerContainer" class="dmInner" data-auto="page-inner"> <div class="dmLayoutWrapper standard-var dmStandardDesktop"> <div id="site_content"> <div id="dmFlexHeaderContainer" class="flex_hfcontainer"> <div id="flex-header" data-variation-id="variation0" data-sticky="true" data-only-nav-sections-visible="true" role="banner"> <div data-auto="flex-section" id="1990152846" data-flex-id="c093187e" data-layout-section="" data-page-element-type="section" data-page-element-id="1475755753"> <div class="flex-widgets-container" id="1140644136"></div> 
+ <section id="1c1481e3" class="flex-element section" data-auto="flex-element-section"> <div id="603c3bb7" class="flex-element grid" data-auto="flex-element-grid" data-layout-grid=""> <div id="9dc5a074" class="flex-element group" data-auto="flex-element-group"> <div id="group_ggj" class="flex-element group" data-auto="flex-element-group"> <div id="261979b7" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="image" data-keep-proportion="true" data-external-id="1117254353"> <div class="imageWidget align-center u_1117254353" data-element-type="image" data-widget-type="image" id="1117254353" data-binding=""> <a href="/" id="1553260265"><img src="https://irp.cdn-website.com/87b99af7/dms3rep/multi/montag-and-caldwell.svg" alt="" id="1066052972" class="" data-dm-image-path="https://irp.cdn-website.com/87b99af7/dms3rep/multi/montag-and-caldwell.svg" width="286.0" height="43.140625" onerror="handleImageLoadError(this)"/></a> 
+</div> 
+</div> 
+</div> 
+ <div id="780d21df" class="flex-element group" data-auto="flex-element-group" data-hidden-on-tablet="" data-hidden-on-mobile=""></div> 
+ <div id="764397de" class="flex-element group" data-auto="flex-element-group" data-hidden-on-desktop=""> <div id="widget_128" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="hamburgerButton" data-hidden-on-desktop="" data-external-id="1857133623"> <button class="hamburgerButton" data-element-type="hamburgerButton" id="1857133623" aria-label="Open menu" aria-controls="hamburger-drawer" aria-expanded="false"> <svg width="100pt" height="100pt" version="1.1" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" id="1021362422"> <path d="m3.6172 10.754h-0.050782c-1.9727 0-3.5703 1.5977-3.5703 3.5703 0 1.9727 1.5977 3.5703 3.5703 3.5703h0.054688 92.758 0.050782c1.9727 0 3.5703-1.5977 3.5703-3.5703 0-1.9727-1.5977-3.5703-3.5703-3.5703h-0.054688zm0 35.676h-0.050782c-1.9727 0-3.5703 1.5977-3.5703 3.5703s1.5977 3.5703 3.5703 3.5703h0.054688 92.758 0.050782c1.9727 0 3.5703-1.5977 3.5703-3.5703s-1.5977-3.5703-3.5703-3.5703h-0.054688zm0 35.68h-0.050782c-1.9727 0-3.5703 1.5977-3.5703 3.5703 0 1.9727 1.5977 3.5703 3.5703 3.5703h0.054688 92.758 0.050782c1.9727 0 3.5703-1.5977 3.5703-3.5703 0-1.9727-1.5977-3.5703-3.5703-3.5703h-0.054688z"></path> 
+</svg> 
+</button> 
+</div> 
+</div> 
+</div> 
+</div> 
+</section> 
+</div> 
+ <div data-auto="flex-section" id="1326700645" data-flex-id="21ecc1fd" data-layout-section="" data-page-element-type="section" data-page-element-id="1475755753" class="" data-hidden-on-mobile="true" data-hidden-on-tablet="true"> <div class="flex-widgets-container" id="1954727668"></div> 
+ <section id="8ba9a710" class="flex-element section" data-auto="flex-element-section"> <div id="866cc527" class="flex-element grid" data-auto="flex-element-grid" data-layout-grid=""> <div id="f23d1578" class="flex-element group" data-auto="flex-element-group" data-hidden-on-mobile="" data-hidden-on-tablet=""> <div id="0ff79701" class="flex-element group" data-auto="flex-element-group"> <div id="23d5f850" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="ONELinksMenu" data-hidden-on-mobile="" data-hidden-on-tablet="" data-external-id="1198691314"> <nav class="u_1198691314 effect-text-color main-navigation unifiednav dmLinksMenu" data-auto="links-menu" role="navigation" layout-main="horizontal_nav_layout_2" layout-sub="submenu_horizontal_2" data-show-vertical-sub-items="HOVER" id="1198691314" dmle_extension="onelinksmenu" data-element-type="onelinksmenu" data-logo-src="" alt="" data-nav-structure="HORIZONTAL" wr="true" icon="true" surround="true" adwords="" navigation-id="unifiedNav"> <ul role="menubar" class="unifiednav__container unav-top  " data-auto="navigation-pages"> <li role="menuitem" aria-haspopup="true" aria-expanded="false" data-sub-nav-menu="true" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="#" class="unifiednav__item unav-item unav-top-item  dmUDNavigationItem_0101013642  unifiednav__item_has-sub-nav" target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Strategies" data-auto="page-text-style">Strategies<span class="icon icon-angle-down"></span> 
+</span> 
+</a> 
+ <ul role="menu" class="unifiednav__container unifiednav__container_sub-nav unav-sub" data-depth="0" data-auto="sub-pages"> <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/strategies/large-cap-growth" class="unifiednav__item unav-item   dmUDNavigationItem_010101276743  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Large Cap Growth" data-auto="page-text-style">Large Cap Growth<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/strategies/mid-cap-growth" class="unifiednav__item unav-item   dmUDNavigationItem_010101891511  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Mid Cap Growth" data-auto="page-text-style">Mid Cap Growth<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/strategies/thematic-growth" class="unifiednav__item unav-item   dmUDNavigationItem_010101469074  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Thematic Growth" data-auto="page-text-style">Thematic Growth<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/strategies/balanced-growth" class="unifiednav__item unav-item   dmUDNavigationItem_010101926749  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Balanced Growth" data-auto="page-text-style">Balanced Growth<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/strategies/global-tactical-allocation-model-gtam" class="unifiednav__item unav-item   dmUDNavigationItem_010101665070  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Global Tactical Allocation Model (GTAM)" data-auto="page-text-style">Global Tactical Allocation Model (GTAM)<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+</ul> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="/commentaries" class="unifiednav__item unav-item unav-top-item  dmUDNavigationItem_010101134844  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Commentaries" data-auto="page-text-style">Commentaries<span class="icon icon-angle-down" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="/private-client-group" class="unifiednav__item unav-item unav-top-item  dmUDNavigationItem_010101607825  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Private Client Group" data-auto="page-text-style">Private Client Group<span class="icon icon-angle-down"></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="/our-people" class="unifiednav__item unav-item unav-top-item  dmUDNavigationItem_010101344959  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="People" data-auto="page-text-style">People<span class="icon icon-angle-down" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" aria-haspopup="true" aria-expanded="false" data-sub-nav-menu="true" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="#" class="unifiednav__item unav-item unav-top-item  dmUDNavigationItem_010101838198  unifiednav__item_has-sub-nav" target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="About" data-auto="page-text-style">About<span class="icon icon-angle-down"></span> 
+</span> 
+</a> 
+ <ul role="menu" class="unifiednav__container unifiednav__container_sub-nav unav-sub" data-depth="0" data-auto="sub-pages"> <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/about/firm-overview" class="unifiednav__item unav-item   dmUDNavigationItem_010101391261  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="About Montag & Caldwell" data-auto="page-text-style">About Montag &amp; Caldwell<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/about/advocacy-wealth" class="unifiednav__item unav-item   dmUDNavigationItem_010101145553  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Advocacy Wealth" data-auto="page-text-style">Advocacy Wealth<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/about/client-disclosures-and-policies" class="unifiednav__item unav-item   dmUDNavigationItem_010101539960  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Client Disclosures & Policies" data-auto="page-text-style">Client Disclosures &amp; Policies<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+</ul> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="/contact-us" class="unifiednav__item unav-item unav-top-item  dmUDNavigationItem_010101227952  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Contact Us" data-auto="page-text-style">Contact Us<span class="icon icon-angle-down"></span> 
+</span> 
+</a> 
+</li> 
+</ul> 
+</nav> 
+</div> 
+</div> 
+ <div id="38f53d63" class="flex-element group" data-auto="flex-element-group" data-hidden-on-tablet="" data-hidden-on-mobile=""> <div id="widget_ses" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="internal_blog_search" data-external-id="1312519947"> <div class="default u_1312519947 dmBlogSearch" searchpage="blog-search" id="1312519947" dmle_extension="internal_blog_search" data-element-type="internal_blog_search" wr="true" icon="true" surround="true" adwords="" placeholder="Search..."> <div class="dmBlogSearchWrapper"><!--  position relative --><input type="text" placeholder="Search..." class="dmBlogSearchInput" aria-label="Search" maxlength="100" data-placeholder-original="Search..."/> <div class="dmBlogSearchClickOverlay"></div> 
+ <div class="dmBlogSearchIcon dm-icon-search2"></div> 
+<!--  position absolute --></div> 
+</div> 
+</div> 
+</div> 
+ <div id="51231685" class="flex-element group" data-auto="flex-element-group" data-hidden-on-desktop=""></div> 
+</div> 
+</div> 
+</section> 
+</div> 
+</div> 
+ <div id="hamburger-drawer" class="hamburger-drawer layout-drawer" layout="5ff40d2f36ae4e5ea1bc96b2e2fcf67e===header" data-origin="top"> <div data-layout-section="" data-auto="flex-section" id="1558513594" data-flex-id="18f5ea00"> <div class="flex-widgets-container" id="1554675836"></div> 
+ <section id="f6054f97" class="flex-element section" data-auto="flex-element-section"> <div id="ef8b5b8a" class="flex-element grid" data-auto="flex-element-grid" data-layout-grid=""> <div id="a1f8711f" class="flex-element group" data-auto="flex-element-group"> <div id="9d047ce9" class="flex-element group" data-auto="flex-element-group"> <div id="12a003a5" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="hamburgerButton" data-external-id="1717245942"> <a role="button" class="hamburgerButton" data-element-type="hamburgerButton" id="1717245942" aria-label="Close menu" aria-controls="hamburger-drawer" aria-expanded="false"> <svg width="100pt" height="100pt" version="1.1" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" id="1463788326"> <path d="m82 87.883c1.625 1.625 4.2656 1.625 5.8906 0 1.6289-1.6289 1.6289-4.2656 0-5.8945l-32.414-32.41 32.406-32.406c1.6289-1.625 1.6289-4.2656
+ 0-5.8906-1.6289-1.6289-4.2656-1.6289-5.8906 0l-32.406 32.402-32.406-32.406c-1.625-1.625-4.2656-1.625-5.8906 0-1.6289 1.6289-1.6289 4.2656 0
+ 5.8945l32.402 32.406-32.41 32.414c-1.6289 1.625-1.6289 4.2617 0 5.8906 1.625 1.6289 4.2656 1.6289 5.8906 0l32.414-32.414z" fill-rule="evenodd"></path> 
+</svg> 
+</a> 
+</div> 
+</div> 
+</div> 
+</div> 
+</section> 
+</div> 
+ <div data-auto="flex-section" id="1099442592" data-flex-id="63a049320d35b55b4ef2a372" data-layout-section=""> <div class="flex-widgets-container" id="1247649854"></div> 
+ <section id="63a049320d35b55b4ef2a373" class="flex-element section" data-auto="flex-element-section"> <div id="63a049320d35b55b4ef2a376" class="flex-element grid" data-auto="flex-element-grid" data-layout-grid=""> <div id="63a049320d35b55b4ef2a377" class="flex-element group" data-auto="flex-element-group"> <div id="63a049320d35b55b4ef2a374" class="flex-element group" data-auto="flex-element-group"> <div id="63a049ca0d35b55b4ef2a5c3" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="ONELinksMenu" data-external-id="1998592992"> <nav class="u_1998592992 effect-none main-navigation unifiednav dmLinksMenu" data-auto="links-menu" role="navigation" layout-main="vertical_nav_layout_2" layout-sub="" data-show-vertical-sub-items="HIDE" id="1998592992" dmle_extension="onelinksmenu" data-element-type="onelinksmenu" data-logo-src="" alt="" data-nav-structure="VERTICAL" wr="true" icon="true" surround="true" adwords="" navigation-id="unifiedNav"> <ul role="menubar" class="unifiednav__container unav-top  " data-auto="navigation-pages"> <li role="menuitem" aria-haspopup="true" aria-expanded="false" data-sub-nav-menu="true" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="#" class="unifiednav__item unav-item unav-top-item  dmUDNavigationItem_0101013642  unifiednav__item_has-sub-nav" target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Strategies" data-auto="page-text-style">Strategies<span class="icon icon-angle-down"></span> 
+</span> 
+</a> 
+ <ul role="menu" class="unifiednav__container unifiednav__container_sub-nav unav-sub" data-depth="0" data-auto="sub-pages"> <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/strategies/large-cap-growth" class="unifiednav__item unav-item   dmUDNavigationItem_010101276743  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Large Cap Growth" data-auto="page-text-style">Large Cap Growth<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/strategies/mid-cap-growth" class="unifiednav__item unav-item   dmUDNavigationItem_010101891511  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Mid Cap Growth" data-auto="page-text-style">Mid Cap Growth<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/strategies/thematic-growth" class="unifiednav__item unav-item   dmUDNavigationItem_010101469074  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Thematic Growth" data-auto="page-text-style">Thematic Growth<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/strategies/balanced-growth" class="unifiednav__item unav-item   dmUDNavigationItem_010101926749  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Balanced Growth" data-auto="page-text-style">Balanced Growth<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/strategies/global-tactical-allocation-model-gtam" class="unifiednav__item unav-item   dmUDNavigationItem_010101665070  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Global Tactical Allocation Model (GTAM)" data-auto="page-text-style">Global Tactical Allocation Model (GTAM)<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+</ul> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="/commentaries" class="unifiednav__item unav-item unav-top-item  dmUDNavigationItem_010101134844  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Commentaries" data-auto="page-text-style">Commentaries<span class="icon icon-angle-down" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="/private-client-group" class="unifiednav__item unav-item unav-top-item  dmUDNavigationItem_010101607825  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Private Client Group" data-auto="page-text-style">Private Client Group<span class="icon icon-angle-down"></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="/our-people" class="unifiednav__item unav-item unav-top-item  dmUDNavigationItem_010101344959  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="People" data-auto="page-text-style">People<span class="icon icon-angle-down" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" aria-haspopup="true" aria-expanded="false" data-sub-nav-menu="true" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="#" class="unifiednav__item unav-item unav-top-item  dmUDNavigationItem_010101838198  unifiednav__item_has-sub-nav" target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="About" data-auto="page-text-style">About<span class="icon icon-angle-down"></span> 
+</span> 
+</a> 
+ <ul role="menu" class="unifiednav__container unifiednav__container_sub-nav unav-sub" data-depth="0" data-auto="sub-pages"> <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/about/firm-overview" class="unifiednav__item unav-item   dmUDNavigationItem_010101391261  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="About Montag & Caldwell" data-auto="page-text-style">About Montag &amp; Caldwell<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/about/advocacy-wealth" class="unifiednav__item unav-item   dmUDNavigationItem_010101145553  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Advocacy Wealth" data-auto="page-text-style">Advocacy Wealth<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/about/client-disclosures-and-policies" class="unifiednav__item unav-item   dmUDNavigationItem_010101539960  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Client Disclosures & Policies" data-auto="page-text-style">Client Disclosures &amp; Policies<span class="icon icon-angle-right"></span> 
+</span> 
+</a> 
+</li> 
+</ul> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="/contact-us" class="unifiednav__item unav-item unav-top-item  dmUDNavigationItem_010101227952  " target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Contact Us" data-auto="page-text-style">Contact Us<span class="icon icon-angle-down"></span> 
+</span> 
+</a> 
+</li> 
+</ul> 
+</nav> 
+</div> 
+</div> 
+</div> 
+</div> 
+</section> 
+</div> 
+ <div data-auto="flex-section" id="1029527021" data-flex-id="6406026c90e1521f6ecb0eca" data-layout-section=""> <div class="flex-widgets-container" id="1659590659"></div> 
+ <section id="6406026c90e1521f6ecb0ec9" class="flex-element section" data-auto="flex-element-section"> <div id="6406026c90e1521f6ecb0ecb" class="flex-element grid" data-auto="flex-element-grid" data-layout-grid=""> <div id="6406026c90e1521f6ecb0ecc" class="flex-element group" data-auto="flex-element-group"> <div id="6406026c90e1521f6ecb0ecd" class="flex-element group" data-auto="flex-element-group"> <div id="cf9121f3" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="image" data-keep-proportion="true" data-external-id="1513558899"> <div class="imageWidget align-center" data-element-type="image" data-widget-type="image" id="1513558899"><img src="https://irp.cdn-website.com/87b99af7/dms3rep/multi/montag-and-caldwell-vertical.svg" alt="" id="1246292476" class="" width="300" height="128" data-dm-image-path="https://irp.cdn-website.com/87b99af7/dms3rep/multi/montag-and-caldwell-vertical.svg" onerror="handleImageLoadError(this)" loading="lazy"/></div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</section> 
+</div> 
+</div> 
+ <div class="layout-drawer-overlay" id="layout-drawer-overlay"></div> 
+</div> 
+ <div dmwrapped="true" id="dmFirstContainer" class="dmBody u_dmStyle_template_home dm-home-page" themewaschanged="true"> <div id="allWrapper" class="allWrapper" data-auto="all-wrapper"><!-- navigation placeholders --> <div id="dm_content" class="dmContent" role="main"> <div dm:templateorder="170" class="dmHomeRespTmpl mainBorder dmRespRowsWrapper dmFullRowRespTmpl" id="1716942098"> <div data-auto="flex-section" id="1507551858" data-flex-id="63bd85219866cc362278151e" data-layout-section=""> <div class="flex-widgets-container" id="1865266723"></div> 
+ <section id="63bd85219866cc362278151d" class="flex-element section" data-auto="flex-element-section"> <div id="63bd85219866cc362278151f" class="flex-element grid" data-auto="flex-element-grid" data-layout-grid=""> <div id="63bd85219866cc3622781520" class="flex-element group" data-auto="flex-element-group"> <div id="63bd85219866cc3622781521" class="flex-element group" data-auto="flex-element-group"> <div id="widget_bmf" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="ssrimageslider" data-external-id="1931509044"> <div id="1931509044" dmle_extension="ssrimageslider" data-element-type="ssrimageslider" class="u_1931509044"><span id="ssrWrap-1931509044" ><style data-styled="true" data-styled-version="5.3.11">@media all{.cdOmrK{height:100%;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;background-repeat:no-repeat;background-size:100%;position:relative;width:100%;}.cdOmrK [data-grab="pagination-container"]{visibility:hidden;opacity:0;}.cdOmrK:hover [data-grab="pagination-container"]{visibility:visible;opacity:1;-webkit-transition:opacity 300ms ease;transition:opacity 300ms ease;}}/*!sc*/
+@media all{.fOgKIx{height:100%;width:100%;box-sizing:border-box;}}/*!sc*/
+@media all{.fdUPum{width:100%;height:100%;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;gap:2%;}}/*!sc*/
+@media (max-width:767px){.fdUPum{gap:1.25%;}}/*!sc*/
+@media all{.bElkjm{position:relative;-webkit-flex:1;-ms-flex:1;flex:1;}}/*!sc*/
+@media all{.dUFnyf{position:absolute;left:0;right:0;top:0;bottom:0;-webkit-animation-name:fadeIn;animation-name:fadeIn;-webkit-animation-duration:1s;animation-duration:1s;opacity:1;-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in;}}/*!sc*/
+@media all{.clxWl{width:100%;height:100%;position:relative;display:block;overflow:hidden;}}/*!sc*/
+@media all{.dFlTLH{background-color:#eee;overflow:hidden;position:absolute;left:0;bottom:0;top:0;right:0;}}/*!sc*/
+@media all{.gYpBap{position:absolute;top:0;bottom:0;left:0;right:0;background-color:rgba(0,0,0,0);}}/*!sc*/
+@media all{.fcgCjo{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;visibility:visible;position:absolute;left:0;bottom:35px;padding-block-start:35px;padding-inline:24px;top:60px;right:0;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-box-pack:center;-webkit-justify-content:center;-ms-flex-pack:center;justify-content:center;text-align:center;}}/*!sc*/
+@media (max-width:767px){.fcgCjo{top:0;}}/*!sc*/
+@media all{.qWDLq{position:absolute;}}/*!sc*/
+@media all{.cbMhos{display:none;}}/*!sc*/
+@media all{.jaQWIi{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-pack:center;-webkit-justify-content:center;-ms-flex-pack:center;justify-content:center;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px;position:absolute;bottom:24px;width:100%;}}/*!sc*/
+data-styled.g2[id="sc-gEvEer"]{content:"cdOmrK,fOgKIx,fdUPum,bElkjm,dUFnyf,clxWl,dFlTLH,gYpBap,fcgCjo,qWDLq,cbMhos,jaQWIi,"}/*!sc*/
+@media all{.fECgwp{object-fit:cover;display:block;width:100%;height:100%;}}/*!sc*/
+data-styled.g4[id="sc-fqkvVR"]{content:"fECgwp,"}/*!sc*/
+@media all{#dm#dm#dm .kgwVZE.kgwVZE{padding:unset;background-color:currentColor;border:unset;cursor:pointer;border-radius:50%;width:8px;height:8px;box-shadow:0px 0px 2px rgba(24,39,75,0.3),0px 0px 3px rgba(24,39,75,0.04);color:var(--color_5);}}/*!sc*/
+@media all{#dm#dm#dm .fCzLJV.fCzLJV{padding:unset;background-color:#CED6D9;border:unset;cursor:pointer;border-radius:50%;width:8px;height:8px;box-shadow:0px 0px 2px rgba(24,39,75,0.3),0px 0px 3px rgba(24,39,75,0.04);}}/*!sc*/
+data-styled.g14[id="sc-jlZhew"]{content:"kgwVZE,fCzLJV,"}/*!sc*/
+</style><div style="height:100%;overflow:hidden" data-auto="slider-wrapper" class="sc-gEvEer d-ext-mediaSlider-slidesContainer"><div data-auto="actual-slider" class="sc-gEvEer cdOmrK"><div data-auto="slider-slides-container" class="sc-gEvEer fOgKIx"><div data-auto="fade-wrapper" class="sc-gEvEer fdUPum"><div class="sc-gEvEer bElkjm"><div data-auto="slideSlot" class="sc-gEvEer dUFnyf d-ext-mediaSlider-slidesContainer__slide"><div data-auto="ssr-slide-29278" class="sc-gEvEer clxWl"><div data-grab="slide-media-container" class="sc-gEvEer dFlTLH"><img data-grab="slide-media" src="https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/home-slider-bowling-954w.jpg" class="sc-fqkvVR fECgwp"/><div data-grab="slide-overlay" class="sc-gEvEer gYpBap"></div></div><div class="sc-gEvEer fcgCjo  d-ext-mediaSlider-slide__contentContainer" data-grab="slideContentContainer"></div></div></div></div><div class="sc-gEvEer qWDLq"><div class="sc-gEvEer cbMhos"></div></div></div></div><div data-auto="pagination-bullets-base-container" data-grab="pagination-container" class="sc-gEvEer jaQWIi"><button data-grab="pagination-button-bullet active" data-auto="pagination-button-bullet 0 active" aria-label="go to slide 1" type="button" class="sc-jlZhew kgwVZE"></button><button data-grab="pagination-button-bullet" data-auto="pagination-button-bullet 1" aria-label="go to slide 2" type="button" class="sc-jlZhew fCzLJV"></button><button data-grab="pagination-button-bullet" data-auto="pagination-button-bullet 2" aria-label="go to slide 3" type="button" class="sc-jlZhew fCzLJV"></button><button data-grab="pagination-button-bullet" data-auto="pagination-button-bullet 3" aria-label="go to slide 4" type="button" class="sc-jlZhew fCzLJV"></button><button data-grab="pagination-button-bullet" data-auto="pagination-button-bullet 4" aria-label="go to slide 5" type="button" class="sc-jlZhew fCzLJV"></button><button data-grab="pagination-button-bullet" data-auto="pagination-button-bullet 5" aria-label="go to slide 6" type="button" class="sc-jlZhew fCzLJV"></button><button data-grab="pagination-button-bullet" data-auto="pagination-button-bullet 6" aria-label="go to slide 7" type="button" class="sc-jlZhew fCzLJV"></button><button data-grab="pagination-button-bullet" data-auto="pagination-button-bullet 7" aria-label="go to slide 8" type="button" class="sc-jlZhew fCzLJV"></button><button data-grab="pagination-button-bullet" data-auto="pagination-button-bullet 8" aria-label="go to slide 9" type="button" class="sc-jlZhew fCzLJV"></button><button data-grab="pagination-button-bullet" data-auto="pagination-button-bullet 9" aria-label="go to slide 10" type="button" class="sc-jlZhew fCzLJV"></button></div></div></div><script data-role="hydration">;window?.waitForDeferred?.('ssrLibrariesLoaded', () => {window.SSRRuntime.RuntimeReactHelpers.initiateWidget({"type":"SSR_IMAGE_SLIDER","props":{"layout":"LAYOUT_1","autoPagination":{"on":true,"intervalInSeconds":6,"pauseOnHover":false},"slidesData":[{"uuid":"29278","media":{"imgSrc":"https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/home-slider-bowling-954w.jpg","alt":null,"vidSrc":null,"lazy":false,"type":"IMAGE"},"button":{"text":"Button"},"showButton":false},{"uuid":"48632","media":{"imgSrc":"https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/home-slider-1667-1920w.jpg","alt":null,"vidSrc":null,"lazy":false,"type":"IMAGE"},"button":{"text":"Button"},"showButton":false,"imgCssObjectPositionValue":"50% 50%"},{"uuid":"33094","media":{"imgSrc":"https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/home-slider-robyn-1920w.jpg","alt":null,"vidSrc":null,"lazy":false,"type":"IMAGE"},"button":{"text":"Button"},"showButton":false},{"uuid":"61751","media":{"imgSrc":"https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/pcg-slider-1-1920w.jpg","alt":null,"vidSrc":null,"lazy":false,"type":"IMAGE"},"button":{"text":"Button"},"showButton":false},{"uuid":"61628","media":{"imgSrc":"https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/firm-philosophy-1920w.jpg","alt":null,"vidSrc":null,"lazy":false,"type":"IMAGE"},"button":{"text":"Button"},"showButton":false},{"uuid":"77547","media":{"imgSrc":"https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/home-slider-mark-1920w.jpg","alt":null,"vidSrc":null,"lazy":false,"type":"IMAGE"},"button":{"text":"Button"},"showButton":false},{"uuid":"85663","media":{"imgSrc":"https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/pcg-slider-2-1920w.jpg","alt":null,"vidSrc":null,"lazy":false,"type":"IMAGE"},"button":{"text":"Button"},"showButton":false},{"uuid":"10373","media":{"imgSrc":"https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/home-slider-sandra-1920w.jpg","alt":null,"vidSrc":null,"lazy":false,"type":"IMAGE"},"button":{"text":"Button"},"showButton":false},{"uuid":"98655","media":{"imgSrc":"https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/home-slider-esf-1920w.jpg","alt":null,"vidSrc":null,"lazy":false,"type":"IMAGE"},"button":{"text":"Button"},"showButton":false},{"uuid":"25560","media":{"imgSrc":"https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/about-56bf86ae-1920w.jpg","alt":null,"vidSrc":null,"lazy":false,"type":"IMAGE"},"button":{"text":"Button"},"showButton":false,"imgCssObjectPositionValue":"50% 50%"}],"paginationType":null,"animationType":"fade","contentAnimationTypeCssClass":"fadeInUp","bindingSource":null,"paginationShow":"onHover","arrowStyle":"arrow_thin","slotsInFrame":1,"_styles":{"slide_title":{"common":{"fontWeight":"700"}},"slide_overlay":{"common":{"background-color":"rgba(0, 0, 0, 0)"}},"pagination_buttonBulletActive":{"common":{"color":"var(--color_5)"}},"layoutSpecificStyles":{}},"widgetId":"1931509044"},"id":"1931509044"}, false)});</script></span></div> 
+</div> 
+ <div id="widget_ghk" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="image" data-external-id="1769807954"> <div class="imageWidget align-center u_1769807954" data-element-type="image" data-widget-type="image" id="1769807954"><img src="https://irp.cdn-website.com/87b99af7/dms3rep/multi/horizontal-rule.svg" alt="" id="1346546261" class="" width="300" height="1" data-dm-image-path="https://irp.cdn-website.com/87b99af7/dms3rep/multi/horizontal-rule.svg" onerror="handleImageLoadError(this)"/></div> 
+</div> 
+ <div id="widget_78q" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="internal_blog_list" data-external-id="1367466636"> <div class="u_1367466636 default mainBlog large_list" id="1367466636" dmle_extension="internal_blog_list" data-element-type="internal_blog_list" show-images="true" wr="true" trim-title="false" show-blog-title="false" show-action-text="true" text-align="left" icon="true" surround="true" adwords="" list-layout="large_list" visible-items="10" visible-post-lines="4" search-tags="" search-term="" more-posts-text="Show More" header-type="H2" posts-padding="15" posts-per-row="2" show-author="false" text-box-padding="true" action-text="Read more →" skip-post-index="-1" blog-posts-feature-flag="true" data-image-hover-effect="zoomout" show-more-posts-text="true" data-paginate-total-elements="2"> <div class="inner "> <div style="-ms-grid-column:1; -ms-grid-row:1" class="postArticle " data-auto="blog-post-article"> <div class="inner clearfix wow" style="animation-delay: 200.0ms;"> <a class="blogImgLink" data-auto="blog-img-link" dont-color-link="true" href="/2q26-global-market-summary" data-blog-post-alias="2q26-global-market-summary" aria-label="2Q26 Global Market Summary"> <div class="blogImg" data-auto="blog-img" style="background-image: url('https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/20250920-mnc-lcg-58b24b06-1920w.jpg');"><img src="https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/20250920-mnc-lcg-58b24b06-1920w.jpg" alt="" onerror="handleImageLoadError(this)" fetchpriority="high" decoding="sync"/></div> 
+</a> 
+ <div class="postTextContainer"> <div class="postText clearfix"> <div class="postTitle" data-auto="blog-post-title"> <h3> <a dont-color-link="true" href="/2q26-global-market-summary" data-blog-post-alias="2q26-global-market-summary">2Q26 Global Market Summary</a> 
+</h3> 
+</div> 
+ <div class="authorBar" data-auto="blog-author-bar"> <span>August 18, 2026</span> 
+</div> 
+ <div class="postDescription" data-auto="blog-post-description">After a challenging first quarter, both domestic and international equity markets rebounded strongly in the second quarter of 2026. The equity markets, as represented by the S&amp;P 500 and All Country World Index (ACWI), provided strong positive returns of +15.2% and +14.9% respectively for the quarter ending June 30. Interest rates remained roughly in a trading range of 4.3% to 4.7% as measured by the 10-Year Treasury. For the second quarter of 2026, the S&amp;P Developed BMI returned +14.9% and the ICE BofA US Corporate, Government, and Mortgage Index returned +.55%, while the Bloomberg US Aggregate Index returned +.67%.                                                                                                             Within the equity segment of the Montag &amp; Caldwell Global Tactical Model (GTAM), the small-mid holding and US Large Cap Growth were strong and outperformed the ACWI benchmark while Large Cap Value performed roughly in line. Our emerging market exposure, represented by India, continued to struggle and we elected to eliminate this holding within the equity portfolio. Given the continued strength in the U.S. economy, lower oil prices, potentially lower inflation and current yield curve structure we believe the outlook is strong. During the quarter, in the bond segment of the portfolio, there were no changes made as we are comfortable with the current positioning in this environment.                                                                                                  Interest rates, as measured by the 10-Year Treasury, started the quarter at 4.32% and following modest volatility in the quarter ended at 4.48% at quarter end. The Federal Reserve appears to be on hold for further rate cuts at the moment as it monitors energy prices and inflation. A new Chairman, Kevin Warsh, also adds a bit of uncertainty until he settles in.                                                                                                  The S&amp;P 500 Index is an unmanaged index commonly used as benchmark to measure U.S. stock market performance and characteristics.                                                 The S&amp;P Developed BMI (Broad Market Index) is an unmanaged index considered a comprehensive view of the global equity investment opportunity set across a number of developed countries, capturing stocks across the market cap spectrum (large, mid and small). The Index is a subset of t                                                 The Ice BofA US Corporate, Government &amp; Mortgage Index is an unmanaged index that is used as a benchmark to measure fixed income performance and characteristics.                                                 The Bloomberg US Aggregate Bond Index (often called &quot;the Agg&quot;) is a flagship, market-capitalization-weighted benchmark that measures the performance of the U.S. investment-grade, fixed-rate, taxable bond market.</div> 
+</div> 
+ <div class="readMore" data-auto="blog-read-more"> <a dont-color-link="true" href="/2q26-global-market-summary"></a> 
+</div> 
+</div> 
+</div> 
+</div> 
+ <div style="-ms-grid-column:2; -ms-grid-row:1" class="postArticle lastArticle" data-auto="blog-post-article"> <div class="inner clearfix wow" style="animation-delay: 400.0ms;"> <a class="blogImgLink" data-auto="blog-img-link" dont-color-link="true" href="/2q26-quarterly-market-commentary" data-blog-post-alias="2q26-quarterly-market-commentary" aria-label="2Q26 Quarterly Market Commentary"> <div class="blogImg" data-auto="blog-img" style="background-image: url('https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/06-Hands-Writing-3617-48-800x400-1920w.jpg');"><img src="https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/06-Hands-Writing-3617-48-800x400-1920w.jpg" alt="" onerror="handleImageLoadError(this)" fetchpriority="high" decoding="sync"/></div> 
+</a> 
+ <div class="postTextContainer"> <div class="postText clearfix"> <div class="postTitle" data-auto="blog-post-title"> <h3> <a dont-color-link="true" href="/2q26-quarterly-market-commentary" data-blog-post-alias="2q26-quarterly-market-commentary">2Q26 Quarterly Market Commentary</a> 
+</h3> 
+</div> 
+ <div class="authorBar" data-auto="blog-author-bar"> <span>August 13, 2026</span> 
+</div> 
+ <div class="postDescription" data-auto="blog-post-description">Market Summary                                                 The U.S. has proven its resiliency once again, just as it has for 250 years. Despite one of the worst oil shocks since the 1970s American consumers kept spending, and the AI investment wave continued to power the economy through. Oil prices have now returned to pre-war levels following the June 17 Memorandum of Understanding (MOU) signed by Iran and the U.S. Assuming it holds, gas prices should follow oil lower, relieving pressure on consumers and businesses.                                                             ﻿                                                                        The S&amp;P 500 Index rebounded strongly off the late March lows fueled by powerful upward earnings revisions. We have rarely seen such increases outside the early days of a post-recession recovery. The gains have been especially noteworthy within technology, in particular semiconductors and related equipment that are in short supply in relation to robust AI-driven demand.                                                                                                                         For the quarter, the S&amp;P 500 Index increased a remarkable 15.2%. The performance of our Clients&rsquo; portfolios was weighed down by weak performances from our healthcare, financial, and software and service holdings, many of which continue to face negative sentiment related to AI disintermediation fears. We have seen no deterioration in the earnings outlooks for these holdings and will continue to employ our long-held investment process. Based on our experience during the dot com era, we have confidence that our disciplined process will lead to improved returns in time.                                                                                                                                                              Economic Outlook                                                 The resilience of the U.S. economy can be attributed to the stimulus provided by last fall&rsquo;s Fed rate cuts and the tax cuts included in the One Big Beautiful Bill Act. When combined with heavy AI spending, these factors have more than offset the headwind posed by higher gas prices. First quarter real GDP grew at a +2.1% quarter-over-quarter annualized rate, a rebound from the government shutdown-impacted +0.5% fourth quarter growth. The positive momentum appears to have carried forward through the second quarter despite the oil shock. While the latest Atlanta Fed GDPNow real-time estimate of second quarter growth recently dropped to +1.2%, final sales to private domestic purchasers continue to grow steadily in the +2.5 &ndash; 3.0% range, much as it has for the past three years. Final sales remove the impact of changes in inventories, trade, and government spending and thus better reflects underlying demand.                                                                                                  The AI spending wave has been especially powerful in supporting economic growth in the U.S. &ndash; both directly via the construction, equipping and powering of data centers, and indirectly via the wealth effect caused by a rising stock market led by those companies supporting the AI build-out. The wealth effect has been a major contributing factor behind the resilience of consumer spending, particularly by upper-income households. Easing fuel and food prices, along with a growing labor market and rising wages, should begin to provide relief to lower- and middle-income households as well. We now expect the U.S. economy to grow +2.0 - 2.5% for all of 2026.                                                                                                  As expected, the spike in energy prices caused by the war pushed the Consumer Price Index (CPI)                               [1]                                           higher over the past several months. However, inflation has likely peaked so long as the fragile MOU holds. After topping out at +4.2% year-over-year in May, we expect headline inflation to begin following oil prices lower. Core CPI excluding food and energy prices should likewise begin to flatten out and eventually head lower as well. We now believe that both headline and core CPI could return to +2.4 - 2.7% y/y by year-end. All this assumes the Strait of Hormuz remains open and freedom of navigation in the Persian Gulf returns.                                                                                                             Receding inflationary pressures would certainly help new Federal Reserve Chairman Kevin Warsh. Warsh made his debut at the June Federal Reserve Open Market Committee (FOMC) meetings. Contrary to expectations that he would push for lower rates, he instead emphasized the committee&rsquo;s commitment to deliver price stability following five years of above target inflation. This emphasis, combined with an upward shift in Fed Funds rate expectations by his colleagues on the FOMC as reflected in the updated Summary of Economic Projections (&ldquo;SEP Dot Plot&rdquo;), leant a surprisingly hawkish tone to the meetings. Warsh also announced steps to potentially reshape how the Fed formulates and implements monetary policy. Such regime change at the Fed could become a source of short-term market volatility, but a likely source of longer-term health and stability for both the economy and financial markets.                                                                                                  New leadership at the Federal Reserve strongly committed to price stability along with falling oil prices should allow inflation expectations to remain firmly anchored, ultimately paving a pathway for long bond yields to ease once again. That development, combined with continued strong growth in profits, should support a further rise in stock prices. Indeed, profit forecasts continue to be revised higher. S&amp;P 500 EPS estimates have moved up strongly over the past three months from $323 to $343 for 2026, +24% year-over-year. Likewise for next year with 2027 consensus EPS moving up from $375 to $399, +16% year-over-year.                                                                                                  The market rebound has lifted the forward P/E multiple for the S&amp;P 500 Index back above 20x, up from 19x in March. While still above the long-term historical average of 16-17x, valuations are less demanding than they were last Fall thanks to the robust growth in earnings. Investor sentiment, not surprisingly, has become more bullish, though not excessively so. Neither valuations, nor sentiment, broadly speaking, are reasons for alarm presently, though pockets of overvaluation and excessive enthusiasm do exist, most notably within semiconductors.                                                                                                  Ownership of a diversified selection of attractively valued, high-quality growth stocks has not proven to be a winning one in this year&rsquo;s highly momentum-driven market. However, we believe we may be on the cusp of a meaningful market rotation, one that has already been evident in the early days of the new quarter. Rising stock volatility is typically a hallmark of a market undergoing a leadership transition. The big daily rotational swings we have recently witnessed suggest investors have grown increasingly uncomfortable about portfolio positioning. Investors have likely become fearful of being overly concentrated in a narrow group of highly valued and widely owned momentum stocks and have begun to diversify their holdings to reduce risk.                                                                                                    Layer on the end of war, falling oil prices, receding tariff pressures, and accelerating growth across more sectors of the economy, and you have the makings of broadening market participation. We believe such a development should favor how our Clients&rsquo; portfolios are positioned. We continue to see the most compelling combinations of growth and value within technology and communication services, health care, and financials. We have also begun to selectively add industrial and consumer discretionary exposure to take advantage of improving cyclical and secular forces.                                                                                                  [1] The Consumer Price Index (CPI) is an economic indicator that measures inflation in the United States.</div> 
+</div> 
+ <div class="readMore" data-auto="blog-read-more"> <a dont-color-link="true" href="/2q26-quarterly-market-commentary"></a> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+ <div id="63bd85219866cc3622781522" class="flex-element group" data-auto="flex-element-group"> <div id="widget_638" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="paragraph" data-external-id="1390756195"> <div class="dmNewParagraph" data-element-type="paragraph" data-version="5" id="1390756195" style=""><p class="text-align-left m-text-align-center size-16 t-size-16 m-size-16"><span style="color:var(--color_2);display:unset;font-family:Helvetica, 'Helvetica Fallback';" class="font-size-16 t-font-size-16 m-font-size-16">About Montag &amp; Caldwell</span></p></div> 
+</div> 
+ <div id="widget_944" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="image" data-external-id="1330850873"> <div class="imageWidget align-center u_1330850873" data-element-type="image" data-widget-type="image" id="1330850873"><img src="https://irp.cdn-website.com/87b99af7/dms3rep/multi/opt/about-montag-432w.jpg" alt="" id="1428762617" class="" width="1920" height="1278" data-dm-image-path="https://irp.cdn-website.com/87b99af7/dms3rep/multi/about-montag.jpg" onerror="handleImageLoadError(this)"/></div> 
+</div> 
+ <div id="widget_4kj" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="paragraph" data-external-id="1852673571"> <div class="dmNewParagraph" data-element-type="paragraph" data-version="5" id="1852673571" style=""><p><span style="display: initial;">Montag &amp; Caldwell, an Advocacy Wealth Company, has been a trusted name in investment management for over 75 years. The story of the &ldquo;Montag &amp; Caldwell&rdquo; brand name traces its roots back to 1945, when Louis A. Montag started one of Atlanta&rsquo;s earliest independent investment advisory firms. The current brand name of &ldquo;Montag &amp; Caldwell&rdquo; was adopted in 1956.</span></p><p><span style="display: initial;"><br/></span></p><p><span style="display: initial;">Effective August 1, 2024, Montag &amp; Caldwell operates as a distinct brand/business unit within Advocacy Wealth Management, LLC, an SEC-registered investment adviser, pursuant to the terms of an asset purchase agreement.</span></p><p><span style="display: initial;"><br/></span></p><p><a href="/about/firm-overview" runtime_url="/about/firm-overview" type="page" style="display: initial;">Read more &rarr;</a><span style="display: initial;"><br/></span></p></div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</section> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+ <div class="dmFooterContainer flex_hfcontainer"> <div id="flex-footer" role="contentinfo"> <div data-auto="flex-section" id="1755561873" data-flex-id="63da2bddeae8da42b2353671" data-layout-section=""> <div class="flex-widgets-container" id="1245219930"> <div class="dmNewParagraph" data-element-type="paragraph" data-version="5" id="1814114305"> <p class="text-align-left m-text-align-center" id="1406056473"> <span style="display: unset;" id="1686779478">This is paragraph text. Click it or hit the Manage Text button to change the font, color, size, format, and more. To set up site-wide paragraph and title styles, go to Site Theme.</span> 
+</p> 
+</div> 
+</div> 
+ <section id="63da2bddeae8da42b2353670" class="flex-element section" data-auto="flex-element-section"> <div id="63da2bddeae8da42b2353672" class="flex-element grid" data-auto="flex-element-grid" data-layout-grid=""> <div id="63da2bddeae8da42b2353673" class="flex-element group" data-auto="flex-element-group"> <div id="63da2bfbeae8da42b2353a45" class="flex-element group" data-auto="flex-element-group"> <div id="widget_3k6" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="paragraph" data-hidden-on-mobile="" data-hidden-on-tablet="" data-external-id="1165945631"> <div class="dmNewParagraph" data-element-type="paragraph" data-version="5" id="1165945631" style=""><p class="m-size-16 t-size-16 text-align-left m-text-align-center size-17"><span style="color:var(--color_1);display:unset;font-family:'Adobe Caslon Small Caps & Oldst Regular';" class="m-font-size-16 t-font-size-16 font-size-17">Montag &amp; Caldwell</span><span style="color:var(--color_1);display:unset;font-family:ACaslonPro-Regular;" class="m-font-size-16 t-font-size-16 font-size-17">&nbsp;</span><span style="color:var(--color_5);display:unset;font-family:ACaslonPro-Regular;" class="m-font-size-16 t-font-size-16 font-size-17">/</span><span style="color:var(--color_1);display:unset;font-family:ACaslonPro-Regular;" class="m-font-size-16 t-font-size-16 font-size-17">&nbsp;3455 Peachtree Rd NE&nbsp;</span><span style="color:var(--color_5);display:unset;font-family:ACaslonPro-Regular;" class="m-font-size-16 t-font-size-16 font-size-17">/</span><span class="m-font-size-16 t-font-size-16 font-size-17" style="color:var(--color_1);display:unset;font-family:ACaslonPro-Regular;"> <span style="color:var(--color_1);display:unset;font-family:ACaslonPro-Regular;" class="m-font-size-16 t-font-size-16 font-size-17">Suite 1500</span> 
+</span><span style="color:var(--color_5);display:unset;font-family:ACaslonPro-Regular;" class="m-font-size-16 t-font-size-16 font-size-17">/</span><span style="color:var(--color_1);display:unset;font-family:ACaslonPro-Regular;" class="m-font-size-16 t-font-size-16 font-size-17">&nbsp;Atlanta, GA 30326-4202&nbsp;</span><span style="color:var(--color_5);display:unset;font-family:ACaslonPro-Regular;" class="m-font-size-16 t-font-size-16 font-size-17">/</span><span style="color:var(--color_1);display:unset;font-family:ACaslonPro-Regular;" class="m-font-size-16 t-font-size-16 font-size-17">&nbsp;800-458-5868</span></p></div> 
+</div> 
+ <div id="2b4e66da" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="paragraph" data-hidden-on-desktop="" data-external-id="1524529769"> <div class="dmNewParagraph" data-element-type="paragraph" data-version="5" id="1524529769" style=""><p class="m-size-24 m-text-align-center text-align-left t-size-16 size-17"><span style="color:var(--color_1);display:initial;font-family:'Adobe Caslon Small Caps & Oldst Regular';" class="m-font-size-24 font-size-17 t-font-size-16" m-font-size-set="true">Montag &amp; Caldwell</span></p><p class="m-text-align-center text-align-left t-size-16 m-size-16 size-17"><span class="font-size-17 t-font-size-16 m-font-size-16" style="color:var(--color_1);display:initial;font-family:ACaslonPro-Regular;"><span style="color:var(--color_1);display:initial;font-family:ACaslonPro-Regular;" class="font-size-17 t-font-size-16 m-font-size-16">&nbsp;3455 Peachtree Rd NE</span> 
+</span><span style="color:var(--color_5);display:initial;font-family:ACaslonPro-Regular;" class="font-size-17 t-font-size-16 m-font-size-16">/</span><span class="font-size-17 t-font-size-16 m-font-size-16" style="color:var(--color_1);display:initial;font-family:ACaslonPro-Regular;"> <span style="color:var(--color_1);display:initial;font-family:ACaslonPro-Regular;" class="font-size-17 t-font-size-16 m-font-size-16">Suite 1500<br/>Atlanta, GA 30326-4202<br/>800-458-5868</span></span></p></div> 
+</div> 
+ <div id="widget_5s7" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="paragraph" data-external-id="1028728136"> <div class="dmNewParagraph" data-element-type="paragraph" data-version="5" id="1028728136" style=""><p style="line-height: 1.4;" class="m-size-10 t-size-10 size-10"><span style="display: initial;" class="m-font-size-10 t-font-size-10 font-size-10">This communication is not an offer, solicitation, or confirmation to buy or sell securities or investment products, or an official confirmation of any transaction or official statement of The Forge Companies LLC or its affiliates (&quot;Forge&quot;). Forge does not provide tax, accounting, or legal advice; clients should consult their own professionals. Securities and insurance products are not FDIC‑insured, not guaranteed by any bank or government agency, and may lose value. This website may contain confidential or legally protected information. Unauthorized use, copying, or distribution is prohibited.</span></p><p style="line-height: 1.4;" class="t-size-10"><span style="display: initial;"><br/></span></p><p style="line-height: 1.4;" class="t-size-10 m-size-10 size-10"><span style="display: initial;" class="m-font-size-10 t-font-size-10 font-size-10">Copyright &copy;2026 The Forge Companies. All Rights Reserved.</span><span style="display: initial;"><br/></span></p></div> 
+</div> 
+</div> 
+ <div id="group_9qs" class="flex-element group" data-auto="flex-element-group"> <div id="widget_v93" class="flex-element widget-wrapper" data-auto="flex-element-widget-wrapper" data-widget-type="image" data-keep-proportion="true" data-external-id="1839111596"> <div class="imageWidget align-center" data-element-type="image" data-widget-type="image" id="1839111596"><img src="https://irp.cdn-website.com/87b99af7/dms3rep/multi/montag-and-caldwell-vertical.svg" alt="" id="1841005114" class="" width="300" height="128" data-dm-image-path="https://irp.cdn-website.com/87b99af7/dms3rep/multi/montag-and-caldwell-vertical.svg" onerror="handleImageLoadError(this)" loading="lazy"/></div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</section> 
+</div> 
+</div> 
+</div> 
+ <div id="dmFlexStickyContainer" class="flex_hfcontainer"> <div id="flex-sticky"> <div data-layout-section="" data-auto="flex-section" id="1884058164" data-flex-id="01f38520"> <div class="flex-widgets-container" id="1528677464"></div> 
+ <section id="e8485106" class="flex-element section" data-auto="flex-element-section"> <div id="d7b52022" class="flex-element grid" data-auto="flex-element-grid" data-layout-grid=""> <div id="b796e05f" class="flex-element group" data-auto="flex-element-group"> <div id="d803af22" class="flex-element group" data-auto="flex-element-group"> <div id="24cec3fd" class="flex-element inner-grid" data-auto="flex-element-inner-grid"></div> 
+</div> 
+</div> 
+</div> 
+</section> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preload" href="https://irp.cdn-website.com/fonts/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Albert+Sans:ital,wght@0,100..900;1,100..900&amp;subset=latin-ext&amp;display=swap"  as="style" fetchpriority="low" onload="loadCSS(this)" />
+
+<style>
+@font-face {
+  font-family: "ACaslonPro-Italic";
+  src: url("https://irp.cdn-website.com/87b99af7/fonts/ACaslonPro-Italic-bd77_400.otf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "ACaslonPro-SemiboldItalic";
+  src: url("https://irp.cdn-website.com/87b99af7/fonts/ACaslonPro-SemiboldItalic-847b_400.otf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "Adobe Caslon Small Caps & Oldst Regular";
+  src: url("https://irp.cdn-website.com/87b99af7/fonts/Adobe+Caslon+Small+Caps+%26+Oldst+Regular-cffc_400.otf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "ACaslonPro-Regular";
+  src: url("https://irp.cdn-website.com/87b99af7/fonts/ACaslonPro-Regular-1070_400.otf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "ACaslonPro-BoldItalic";
+  src: url("https://irp.cdn-website.com/87b99af7/fonts/ACaslonPro-BoldItalic-8c83_400.otf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "ACaslonPro-Semibold";
+  src: url("https://irp.cdn-website.com/87b99af7/fonts/ACaslonPro-Semibold-5e0a_400.otf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "ACaslonPro-Bold";
+  src: url("https://irp.cdn-website.com/87b99af7/fonts/ACaslonPro-Bold-95d_400.otf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+
+
+
+
+
+<link rel="preload" as="style" fetchpriority="low" onload="loadCSS(this)" href="https://static.cdn-website.com/mnlt/production/6817/_dm/s/rt/dist/css/d-css-runtime-flex-new-nav.min.css" />
+
+
+
+<link rel="preload" href="https://irp.cdn-website.com/WIDGET_CSS/fd873d97f76fa5ef0ab3ac3c5056893e.css" id="widgetCSS" as="style" fetchpriority="low" onload="loadCSS(this)" />
+
+
+<style>img[width][height] {
+  height: auto;
+}</style>
+
+
+<style>
+  body[data-page-alias="home"] #dm [data-show-on-page-only="home"] {
+    display: block !important;
+  }
+</style>
+
+
+<style id="pageAdditionalWidgetsCss" type="text/css">
+</style>
+
+
+
+
+
+<link rel="preload" href="https://irp.cdn-website.com/87b99af7/files/87b99af7_withFlex_1.min.css?v=286" id="siteGlobalCss" as="style" fetchpriority="low" onload="loadCSS(this)" />
+
+
+
+<style id="customWidgetStyle" type="text/css">
+    
+</style>
+<style id="innerPagesStyle" type="text/css">
+    
+</style>
+
+
+<style
+        id="additionalGlobalCss" type="text/css"
+>
+</style>
+
+
+<link rel="preload" href="https://irp.cdn-website.com/87b99af7/files/87b99af7_home_withFlex_1.min.css?v=286" id="homeCssLink" as="style" fetchpriority="low" onload="loadCSS(this)" />
+
+<style id="pagestyle" type="text/css">
+    
+</style>
+
+<style id="pagestyleDevice" type="text/css">
+    
+</style>
+
+
+
+
+
+
+
+<style id="globalFontSizeStyle" type="text/css">
+    @media (min-width: 1025px) { [data-version] .size-16, [data-version] .font-size-16 {--font-size: 16;}[data-version] .size-17, [data-version] .font-size-17 {--font-size: 17;}[data-version] .size-10, [data-version] .font-size-10 {--font-size: 10;} }@media (min-width: 768px) and (max-width: 1024px) { [data-version] .t-size-16, [data-version] .t-font-size-16 {--font-size: 16;}[data-version] .t-size-10, [data-version] .t-font-size-10 {--font-size: 10;} }@media (max-width: 767px) { [data-version] .m-size-16, [data-version] .m-font-size-16 {--font-size: 16;}[data-version] .m-size-24, [data-version] .m-font-size-24 {--font-size: 24;}[data-version] .m-size-10, [data-version] .m-font-size-10 {--font-size: 10;} }
+</style>
+<style id="pageFontSizeStyle" type="text/css">
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+    var isWLR = true;
+
+    window.customWidgetsFunctions = {};
+    window.customWidgetsStrings = {};
+    window.collections = {};
+    window.currentLanguage = "ENGLISH"
+    window.isSitePreview = false;
+</script>
+
+
+
+
+<script type="text/javascript">
+
+    var d_version = "production_6817";
+    var build = "2026-10-01T14_02_32";
+    window['v' + 'ersion'] = d_version;
+
+    function buildEditorParent() {
+        window.isMultiScreen = true;
+        window.editorParent = {};
+        window.previewParent = {};
+        window.assetsCacheQueryParam = "?version=2026-10-01T14_02_32";
+        try {
+            var _p = window.parent;
+            if (_p && _p.document && _p.$ && _p.$.dmfw) {
+                window.editorParent = _p;
+            } else if (_p.isSitePreview) {
+                window.previewParent = _p;
+            }
+        } catch (e) {
+
+        }
+    }
+
+    buildEditorParent();
+</script>
+
+
+
+<!-- Injecting site-wide before scripts -->
+
+<!-- End Injecting site-wide to the head -->
+
+
+
+
+
+
+<script>
+    window.cookiesNotificationMarkupPreview = 'null';
+</script>
+
+
+<script id='d-js-params'>
+    window.INSITE = window.INSITE || {};
+    window.INSITE.device = "desktop";
+
+    window.rtCommonProps = {};
+    rtCommonProps["runtimecollector.url"] = 'https://rtc.multiscreensite.com';
+    rtCommonProps["performance.tabletPreview.removeScroll"] = 'false';
+    rtCommonProps["inlineEditGrid.snap"] =true;
+    rtCommonProps["popup.insite.cookie.ttl"] = '0.5';
+    rtCommonProps["common.mapbox.token"] = 'pk.eyJ1IjoiZGFubnliMTIzIiwiYSI6ImNqMGljZ256dzAwMDAycXBkdWxwbDgzeXYifQ.Ck5P-0NKPVKAZ6SH98gxxw';
+    rtCommonProps["common.mapbox.js.override"] =false;
+    rtCommonProps["common.here.appId"] = 'iYvDjIQ2quyEu0rg0hLo';
+    rtCommonProps["common.here.appCode"] = '1hcIxLJcbybmtBYTD9Z1UA';
+    rtCommonProps["ecommerce.ecwid.script"] = 'https://app.multiscreenstore.com/script.js';
+    rtCommonProps["common.build.dist.folder"] = 'production/6817';
+    rtCommonProps["common.resources.cdn.host"] = 'https://static.cdn-website.com';
+    rtCommonProps["common.resources.folder"] = 'https://static.cdn-website.com/mnlt/production/6817';
+    rtCommonProps["common.fonts.api.v2.url"] = 'https://irp.cdn-website.com/fonts/css2?family=';
+    rtCommonProps["feature.flag.runtime.backgroundSlider.preload.slowly"] =true;
+    rtCommonProps["feature.flag.runtime.newAnimation.jitAnimation.enabled"] =true;
+    rtCommonProps["feature.flag.sites.google.analytics.gtag"] =true;
+    rtCommonProps["feature.flag.runOnReadyNewTask"] =true;
+    rtCommonProps["isAutomation.test"] =false;
+    rtCommonProps["booking.cal.api.domain"] = 'api.cal.com';
+
+    
+    rtCommonProps['common.mapsProvider'] = 'mapbox';
+    
+    rtCommonProps['common.mapsProvider.version'] = '0.52.0';
+    rtCommonProps['common.geocodeProvider'] = 'mapbox';
+    rtCommonProps['server.for.resources'] = '';
+    rtCommonProps['feature.flag.lazy.widgets'] = true;
+    rtCommonProps['feature.flag.single.wow'] = false;
+    rtCommonProps['feature.flag.disallowPopupsInEditor'] = true;
+    rtCommonProps['feature.flag.mark.anchors'] = true;
+    rtCommonProps['captcha.public.key'] = '6LffcBsUAAAAAMU-MYacU-6QHY4iDtUEYv_Ppwlz';
+    rtCommonProps['captcha.invisible.public.key'] = '6LeiWB8UAAAAAHYnVJM7_-7ap6bXCUNGiv7bBPME';
+    rtCommonProps["images.sizes.small"] =160;
+    rtCommonProps["images.sizes.mobile"] =640;
+    rtCommonProps["images.sizes.tablet"] =1280;
+    rtCommonProps["images.sizes.desktop"] =1920;
+    rtCommonProps["import.images.storage.imageCDN"] = 'https://irp.cdn-website.com/';
+    rtCommonProps["feature.flag.performance.logs"] =false;
+    rtCommonProps["site.widget.form.captcha.type"] = 'g_recaptcha';
+    rtCommonProps["friendly.captcha.site.key"] = 'FCMGSQG9GVNMFS8K';
+    rtCommonProps["cookiebot.mapbox.consent.category"] = 'marketing';
+    rtCommonProps["termly.mapbox.consent.category"] = 'performance';
+    // feature flags that's used out of runtime module (in  legacy files)
+    rtCommonProps["platform.monolith.personalization.dateTimeCondition.popupMsgAction.moveToclient.enabled"] =true;
+
+    window.rtFlags = {};
+    rtFlags["unsuspendEcwidStoreOnRuntime.enabled"] =true;
+    rtFlags["scripts.widgetCount.enabled"] =true;
+    rtFlags["fnb.animations.tracking.enabled"] =true;
+    rtFlags["ecom.ecwidNewUrlStructure.enabled"] = false;
+    rtFlags["ecom.ecwid.accountPage.emptyBaseUrl.enabled"] = true;
+    rtFlags["ecom.ecwid.accountPage.repeatOrderRedirect.enabled"] = false;
+    rtFlags["ecom.ecwid.oldStore.keepScrollOnLoad.enabled"] = true;
+    rtFlags["ecom.ecwid.storefrontV3.enabled"] = false;
+    rtFlags["ecom.monolith.legacy.js.api.disabled.for.new.sites"] = false;
+    rtFlags["geocode.search.localize"] =false;
+    rtFlags["feature.flag.runtime.newAnimation.asyncInit.setTimeout.enabled"] =false;
+    rtFlags["twitter.heightLimit.enabled"] = true;
+    rtFlags["streamline.monolith.personalization.supportMultipleConditions.enabled"] =false;
+    rtFlags["flex.animation.design.panel.layout"] =true;
+    rtFlags["runtime.cwv.report.cls.enabled"] =false;
+    rtFlags["runtime.cwv.report.lcp.enabled"] =false;
+    rtFlags["runtime.lcp.preload.selfheal.enabled"] =true;
+    rtFlags["runtime.lcp.preload.bootstrap.enabled"] =true;
+    rtFlags["runtime.lcp.preload.monitor.enabled"] =false;
+    rtFlags["runtime.customwidget.heightpin.enabled"] =true;
+    rtFlags["runtime.video.widget.lazy.enabled"] =true;
+    rtFlags["contact.form.useActiveForm"] =true;
+    rtFlags["contact.form.custom.errors.enabled"] =true;
+    rtFlags["runtime.ssr.productStore.internal.observer"] =true;
+    rtFlags["editor.widget.form.a11y"] =true;
+</script>
+<script src="https://static.cdn-website.com/mnlt/production/6817/_dm/s/rt/dist/scripts/d-js-runtime-flex-package.min.js"  id="d-js-core" defer></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', () =>
+        window.runtime.initLayout()
+    );
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript" id="d_track_sp">
+    ;(function(p,l,o,w,i,n,g){if(!p[i]){p.GlobalSnowplowNamespace=p.GlobalSnowplowNamespace||[];
+        p.GlobalSnowplowNamespace.push(i);p[i]=function(){(p[i].q=p[i].q||[]).push(arguments)
+        };p[i].q=p[i].q||[];n=l.createElement(o);g=l.getElementsByTagName(o)[0];n.async=1;
+        n.src=w;g.parentNode.insertBefore(n,g)}}(window,document,"script","//d32hwlnfiv2gyn.cloudfront.net/sp-2.0.0-dm-0.1.min.js","snowplow"));
+    window.dmsnowplow  = window.snowplow;
+
+    dmsnowplow('newTracker', 'cf', 'd32hwlnfiv2gyn.cloudfront.net', { // Initialise a tracker
+        appId: '87b99af7'
+    });
+
+    // snowplow queries element styles so we wait until CSS calculations are done.
+    requestAnimationFrame(() => {
+        dmsnowplow('trackPageView');
+        _dm_insite.forEach((rule) => {
+            // Specifically in popup only the client knows if it is shown or not so we don't always want to track its impression here
+            // the tracking is in popup.js
+            if (rule.actionName !== "popup") {
+                dmsnowplow('trackStructEvent', 'insite', 'impression', rule.ruleType, rule.ruleId);
+            }
+            window?.waitForDeferred?.('dmAjax', () => {
+                $.DM.events.trigger('event-ruleTriggered', {value: rule});
+            });
+        });
+    });
+</script>
+
+
+
+<div style="display:none;" id="P6iryBW0Wu"></div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" data-auto="pswp-close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" data-auto="pswp-share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                      <div class="pswp__preloader__cut">
+                        <div class="pswp__preloader__donut"></div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div> 
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div id="fb-root"
+        data-locale="en"></div>
+<!-- Alias: 87b99af7 -->
+<script id="d_track_personalization">
+	window?.waitForDeferred?.('dmAjax', () => {
+		// Collects client data and updates cookies used by smart sites
+		window.expireDays = 365;
+		window.visitLength = 30 * 60000;
+		$.setCookie("dm_timezone_offset", (new Date()).getTimezoneOffset(), window.expireDays);
+			setSmartSiteCookiesInternal("dm_this_page_view","dm_last_page_view","dm_total_visits","dm_last_visit");
+	});
+</script>
+<script type="text/javascript">
+    
+    Parameters.NavigationAreaParams.MoreButtonText = 'MORE';
+    
+    Parameters.NavigationAreaParams.LessButtonText = 'LESS';
+    Parameters.HomeLinkText = 'Home';
+    </script>
+<div><script type="text/javascript">
+             try{
+            if (globalThis.parent){
+                 var parentFlags =  globalThis.parent._flags;
+                 var parentStrings =  globalThis.parent.dmStr;
+
+             }
+            } catch(e) {}
+            _flags = window._flags || {};_flags = {...parentFlags,..._flags,...{"runtime.ssr.accordion.scroll.height.fix":true,"runtime.ssr.add.render":true,"runtime.ssr.checkbox.customizations":true,"runtime.ssr.enabled":true,"runtime.ssr.file.customizations":true,"runtime.ssr.initial-props-in-data-attribute":true,"runtime.ssr.lazyHydrate":true,"runtime.ssr.log.showHydrationDiff":false,"runtime.ssr.log.showHydrationErrors":true,"runtime.ssr.native.booker.enabled":false,"runtime.ssr.non-view-media-server-placeholder":true,"runtime.ssr.productCustomizations":true,"runtime.ssr.productStore.internal.observer":true,"runtime.ssr.render.overrideMarkup":true,"runtime.ssr.runtime.filter-sort.newFilterSortWidgetWithOptions.enabled":true,"runtime.ssr.script-fetch-priority-low":false,"runtime.ssr.search.layout.enabled":true,"runtime.ssr.slider-dev-logging":false,"runtime.ssr.slider-reOrderSelectedToBeFirst":true,"runtime.ssr.slider.alternative.animation.to.reduce.cls.enabled":true,"runtime.ssr.slider.image.fillAvailableSpace.enabled":true,"runtime.ssr.ssrAddToCart.snipcart.new.api.addProduct.enabled":true,"runtime.ssr.ssrSlider.jumpThreshold.enabled":true,"runtime.ssr.ssrSlider.multiplePaginationPerLayout.enabled":true,"runtime.ssr.ssrSlider.slideCleanWrap.enabled":true,"runtime.ssr.widget.migration.addtocart":false,"runtime.ssr.widget.migration.cart":false,"runtime.ssr.widget.migration.options.variations":false}}
+           
+        
+          var dmStr = {...parentStrings,...dmStr,...{"key.runtime":"some value","placeholder.add-content":"Add Content","second.key":"value2","widget.addtocart.title":"Add to cart","rt.advancedFormInput.requiredMessage":"This is required","ui.ed.breadcrumbs.empty.message":"There aren't any visible pages to show in the breadcrumbs. This message won't appear on your live published site.","ui.ed.ssr.orderConfirmation.content.intro.label":"Confirmation intro","ui.ed.ssr.orderConfirmation.content.intro.with":"With","ui.ed.ssr.orderConfirmation.content.intro.without":"Without","ui.runtimessr.addtocart.subscribe.title":"Subscribe Now","ui.runtimessr.addtocart.subscribe.tooltip.text":"Test your subscription’s checkout by publishing your site and using its live version. ","ui.runtimessr.advancedFormInput.requiredMessage":"This is required","ui.runtimessr.booker.404_page_not_found":"404: This page could not be found.","ui.runtimessr.booker.add_another":"Add another","ui.runtimessr.booker.additional_guests":"Add guests","ui.runtimessr.booker.additional_notes":"Additional notes","ui.runtimessr.booker.attendee_phone_number":"Attendee phone number","ui.runtimessr.booker.availability":"Availability","ui.runtimessr.booker.back":"Back","ui.runtimessr.booker.booker_event_not_found":"We could not find the event you are trying to book.","ui.runtimessr.booker.booking":"Booking","ui.runtimessr.booker.booking_fail":"Could not book the meeting.","ui.runtimessr.booker.booking_full":"No more seats available","ui.runtimessr.booker.cancel":"Cancel","ui.runtimessr.booker.code":"Code","ui.runtimessr.booker.confirm":"Confirm","ui.runtimessr.booker.custom_attendee_location":"Custom attendee location","ui.runtimessr.booker.default_conferencing_app":"Default conferencing app","ui.runtimessr.booker.duration":"Duration","ui.runtimessr.booker.email":"Email","ui.runtimessr.booker.email_address":"Email address","ui.runtimessr.booker.email_validation_error":"That doesn't look like an email address","ui.runtimessr.booker.enter_digit_code":"Enter the 6 digit code we sent to {email}","ui.runtimessr.booker.enter_phone_number":"Enter phone number","ui.runtimessr.booker.error_booking_event":"An error occurred when booking the event, please refresh the page and try again","ui.runtimessr.booker.error_required_field":"This field is required.","ui.runtimessr.booker.event_type_seats":"{numberOfSeats} seats","ui.runtimessr.booker.example_name":"John Doe","ui.runtimessr.booker.exclude_emails_match_found_error_message":"Please enter a valid work email address","ui.runtimessr.booker.first_name":"First name","ui.runtimessr.booker.former_time":"Former time","ui.runtimessr.booker.google_meet":"Google Meet","ui.runtimessr.booker.in_person":"In Person (Organizer Address)","ui.runtimessr.booker.in_person_attendee_address":"In Person (Attendee Address)","ui.runtimessr.booker.incorrect_email_verification_code":"Verification code is incorrect.","ui.runtimessr.booker.invalid_input":"Invalid input","ui.runtimessr.booker.invalid_number":"Invalid phone number","ui.runtimessr.booker.last_name":"Last name","ui.runtimessr.booker.link_meeting":"Link meeting","ui.runtimessr.booker.loading":"Loading...","ui.runtimessr.booker.location":"Location","ui.runtimessr.booker.no_available_slots":"No available slots","ui.runtimessr.booker.no_results":"No results","ui.runtimessr.booker.number_in_international_format":"Please enter number in international format.","ui.runtimessr.booker.number_text_notifications":"Phone number (Text notifications)","ui.runtimessr.booker.office_365_video":"MS Teams Video","ui.runtimessr.booker.organizer_default_conferencing_app":"Organizer's default app","ui.runtimessr.booker.phone_call":"Phone call","ui.runtimessr.booker.phone_number":"Phone number","ui.runtimessr.booker.reason_for_reschedule":"Reason for reschedule","ui.runtimessr.booker.remove":"Remove","ui.runtimessr.booker.require_emails_no_match_found_error_message":"You are not allowed to book with this email domain. Please contact the owner of this link.","ui.runtimessr.booker.requires_confirmation":"Requires confirmation","ui.runtimessr.booker.reschedule":"Reschedule","ui.runtimessr.booker.reschedule_placeholder":"Let others know why you need to reschedule","ui.runtimessr.booker.resend":"Resend","ui.runtimessr.booker.search_timezone":"Search","ui.runtimessr.booker.seats_available_one":"Seat available","ui.runtimessr.booker.seats_available_other":"Seats available","ui.runtimessr.booker.seats_half_full":"Seats filling fast","ui.runtimessr.booker.seats_nearly_full":"Seats almost full","ui.runtimessr.booker.select":"Select...","ui.runtimessr.booker.select_date":"Select date","ui.runtimessr.booker.sending":"Sending","ui.runtimessr.booker.share_additional_notes":"Please share anything that will help prepare for our meeting.","ui.runtimessr.booker.sms_workflow_consent":"By entering your phone number you consent to receive SMS messages for this event.","ui.runtimessr.booker.somewhere_else":"Somewhere else","ui.runtimessr.booker.time_format":"Time format","ui.runtimessr.booker.timeslot_missing_description":"Please select a timeslot to book the event.","ui.runtimessr.booker.timezone":"Timezone","ui.runtimessr.booker.url_validation_error":"That doesn't look like a URL","ui.runtimessr.booker.user_away":"This user is currently away.","ui.runtimessr.booker.user_away_description":"The person you are trying to book has set themselves to away, and therefore is not accepting new bookings.","ui.runtimessr.booker.verify":"Verify","ui.runtimessr.booker.verify_email_button":"Verify email","ui.runtimessr.booker.verify_your_email":"Verify your email","ui.runtimessr.booker.view_next_month":"View next month","ui.runtimessr.booker.view_previous_month":"View previous month","ui.runtimessr.booker.what_is_this_meeting_about":"What is this meeting about?","ui.runtimessr.booker.your_name":"Your name","ui.runtimessr.booker.zoom":"Zoom","ui.runtimessr.calbooking.back.button":"Back","ui.runtimessr.calbooking.booking.title":"{eventTitle} between {staffMemberName} and {attendeeNames}","ui.runtimessr.calbooking.cancelBooking.cancelButton":"Cancel appointment","ui.runtimessr.calbooking.cancelBooking.cancelling":"Cancelling...","ui.runtimessr.calbooking.cancelBooking.cancelling.placeholder":"Why are you cancelling?","ui.runtimessr.calbooking.cancelBooking.reason":"Reason for cancellation (optional)","ui.runtimessr.calbooking.cancelBooking.title":"Cancel this appointment?","ui.runtimessr.calbooking.canceledBooking.title":"This appointment is canceled","ui.runtimessr.calbooking.confirmation.dryRun.note":"Check back later or contact us for more info","ui.runtimessr.calbooking.confirmation.dryRun.title":"This site isn’t accepting bookings yet","ui.runtimessr.calbooking.confirmation.pending.subtitle":"It’s now awaiting confirmation from our team","ui.runtimessr.calbooking.confirmation.pending.title":"Your booking request was sent","ui.runtimessr.calbooking.confirmation.preview.note":"Go to the live site at its actual domain to make a booking","ui.runtimessr.calbooking.confirmation.preview.title":"You can't create appointments in preview mode","ui.runtimessr.calbooking.confirmation.success.back":"Back","ui.runtimessr.calbooking.confirmation.success.cancel":"Cancel","ui.runtimessr.calbooking.confirmation.success.change":"Need to make a change?","ui.runtimessr.calbooking.confirmation.success.description":"We sent an email with the details to everyone.","ui.runtimessr.calbooking.confirmation.success.host":"Host","ui.runtimessr.calbooking.confirmation.success.notes":"Additional notes","ui.runtimessr.calbooking.confirmation.success.or":"or","ui.runtimessr.calbooking.confirmation.success.reschedule":"Reschedule","ui.runtimessr.calbooking.confirmation.success.title":"This meeting is scheduled","ui.runtimessr.calbooking.confirmation.success.videoCallLink":"Video Call","ui.runtimessr.calbooking.confirmation.success.what":"What","ui.runtimessr.calbooking.confirmation.success.when":"When","ui.runtimessr.calbooking.confirmation.success.where":"Where","ui.runtimessr.calbooking.confirmation.success.who":"Who","ui.runtimessr.calbooking.duration.minutes":"{duration} min","ui.runtimessr.calbooking.markup.eventType":"Free Consultation","ui.runtimessr.calbooking.markup.userName":"John Smith","ui.runtimessr.calbooking.meta.price.free":"Free","ui.runtimessr.calbooking.meta.price.includes.tax":"Includes {taxPercentage} tax","ui.runtimessr.calbooking.meta.price.might.change":"Total price might change depending on your location","ui.runtimessr.calbooking.paid.booking.next.step.button":"Next","ui.runtimessr.calbooking.reschedule.booking":"Reschedule Booking","ui.runtimessr.collectionSearch.noResults":"No results.","ui.runtimessr.fileupload.error.upload_failed":"Upload Failed","ui.runtimessr.filtersort.less-filters":"Less Filters ({count})","ui.runtimessr.filtersort.more-filters":"More Filters ({count})","ui.runtimessr.priceOptions.option.oneTimeOnly":"One-time purchase","ui.runtimessr.productCustomizations.checkbox.hint.exactly":"You can choose exactly {exact} options","ui.runtimessr.productCustomizations.checkbox.hint.max":"You can choose up to {max} options","ui.runtimessr.productCustomizations.checkbox.hint.maxReached":"You've reached the maximum number of choices","ui.runtimessr.productCustomizations.checkbox.hint.min":"You can choose at least {min} options","ui.runtimessr.productCustomizations.checkbox.hint.range":"You can choose {min}-{max} options","ui.runtimessr.productCustomizations.errors.checkbox.exactlyChoices":"Choose exactly {exact} choices","ui.runtimessr.productCustomizations.errors.checkbox.maxChoices":"Choose up to {max} choices","ui.runtimessr.productCustomizations.errors.checkbox.minChoices":"Choose at least {min} choices","ui.runtimessr.productCustomizations.errors.checkbox.required":"Choose at least one choice","ui.runtimessr.productCustomizations.errors.file.maxFiles":"Upload up to {max} files","ui.runtimessr.productCustomizations.errors.required":"This field is required","ui.runtimessr.productCustomizations.noCustomizations":"When you add product customizations they will show here.","ui.runtimessr.productCustomizations.quantity.decrementAriaLabel":"Decrease quantity of {label}","ui.runtimessr.productCustomizations.quantity.incrementAriaLabel":"Increase quantity of {label}","ui.runtimessr.productCustomizations.quantity.stepperAriaLabel":"Quantity for {label}","ui.runtimessr.productPrice.omnibus.last.price":"Lowest price in the last {period} days - {displayedPrice}","ui.runtimessr.productPrice.omnibus.total.price.might.change":"Total price might change depending on your location","ui.runtimessr.productPrice.omnibus.vat":"Includes {vatPercentage}% tax","ui.runtimessr.productPriceOptions.autoRenew":"Will auto-renew until canceled","ui.runtimessr.productPriceOptions.expiresAfter":"Expires after","ui.runtimessr.productPriceOptions.frequency.monthly":"month","ui.runtimessr.productPriceOptions.frequency.weekly":"week","ui.runtimessr.productPriceOptions.frequency.yearly":"year","ui.runtimessr.productPriceOptions.frequencyPlural.monthly":"months","ui.runtimessr.productPriceOptions.frequencyPlural.weekly":"weeks","ui.runtimessr.productPriceOptions.frequencyPlural.yearly":"years","ui.runtimessr.productPriceOptions.title":"Price options","ui.runtimessr.staffMemberSelection.anyoneAvailable":"Anyone available","widget.addtocart.disabledText.placeHolder":"OUT OF STOCK","widget.filtersort.clear-all":"clear all","widget.filtersort.filter-by.title":"Filter by","widget.filtersort.sort-by.title":"Sort by","widget.filtersort.title":"Sort & Filter"}}
+
+</script>
+        <script id="ssr-static" fetchpriority="low" type="module"  src="https://ms-cdn.multiscreensite.com/runtime-react/4275/res/js/runtime-react.js"></script></div><!--  Site Wide Html Markup -->
+<!--  Site Wide Html Markup -->
+</body>
+</html>

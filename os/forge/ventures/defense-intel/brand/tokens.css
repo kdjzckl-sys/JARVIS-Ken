@@ -1,0 +1,16 @@
+/* MUSTER brand tokens. Dark, cinematic, one hot color. Deliberately NOT WARRANT's navy #0b141d + amber #f2a33a. */
+:root {
+  --m-ground:  #08090b;  /* near-black, slight cool */
+  --m-panel:   #101214;
+  --m-line:    #1f2326;
+  --m-ink:     #ece8df;  /* bone, not pure white */
+  --m-dim:     #8b8f8c;  /* graphite gray */
+  --m-flare:   #ff5a36;  /* the one accent: flare orange-red. Headings, marks, links, never a "down" signal */
+  --m-flare-2: #b8381c;  /* pressed / on-light */
+  --m-steel:   #5d6a73;  /* secondary data */
+  /* type: all have safe fallbacks; none is required to render */
+  --m-display: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;  /* 600-700, tracking .22em, caps */
+  --m-body:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --m-mono:    'IBM Plex Mono', ui-monospace, Consolas, monospace;               /* every number and award id */
+  --m-radius:  8px;
+}

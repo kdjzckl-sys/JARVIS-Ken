@@ -1,0 +1,17 @@
+{
+ "PLTR": {
+  "tape_90d_all_basis": 339347091.08,
+  "recomputed_sum_of_transactions": 339347091.08,
+  "diff": 0.0
+ },
+ "KTOS": {
+  "tape_90d_all_basis": 66568592.43,
+  "recomputed_sum_of_transactions": 66568592.43,
+  "diff": 0.0
+ },
+ "SAIC": {
+  "tape_90d_all_basis": 669224310.01,
+  "recomputed_sum_of_transactions": 669224310.01,
+  "diff": 0.0
+ }
+}

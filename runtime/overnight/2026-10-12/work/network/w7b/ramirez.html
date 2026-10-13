@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="en" style="--font-size-mod:1;">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Ramirez &amp; Co.</title>
+    <link href="/Content/css?v=Rt5tT1EjtWijDoUqV0d2F6yKdwPyciCCWvqkUdex44Y1" rel="stylesheet"/>
+
+    <script src="/bundles/modernizr?v=w9fZKPSiHtN4N4FRqV7jn-3kGoQY5hHpkwFv5TfMrus1"></script>
+
+
+    <script src="/bundles/jquery?v=N2YlHnRI7it2_JoqUZTYWxPtx-s61zIGkk78Q0eabPM1"></script>
+
+    <link href="//kendo.cdn.telerik.com/2016.2.714/styles/kendo.mobile.all.min.css" rel="stylesheet" type="text/css">
+    <link href="//kendo.cdn.telerik.com/2016.2.714/styles/kendo.dataviz.min.css" rel="stylesheet" type="text/css">
+    <link href="/Content/font-awesome-4.6.3/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/Content/kendo.custom.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/flw4vfw.css">
+    <link rel="stylesheet" href="https://use.typekit.net/rti8bem.css">
+    <link href="/Content/Styles.css" rel="stylesheet">
+
+    <script src="//kendo.cdn.telerik.com/2016.2.714/js/jquery.min.js"></script>
+    <script src="//kendo.cdn.telerik.com/2016.2.714/js/jszip.min.js"></script>
+    <script src="//kendo.cdn.telerik.com/2016.2.714/js/kendo.all.min.js"></script>
+    <script src="//kendo.cdn.telerik.com/2016.2.714/js/kendo.aspnetmvc.min.js"></script>
+    <script src="/Scripts/kendo.modernizr.custom.js"></script>
+    <link href="/Content/font-awesome-4.6.3/css/font-awesome.min.css" rel="stylesheet">
+
+    <!-- FontAwesome CDN -->
+    <script src="https://kit.fontawesome.com/427a72b194.js" crossorigin="anonymous"></script>
+
+    <style>
+        .container {
+            position: relative;
+        }
+
+        .diversity-link {
+            color: #00305E;
+            font-weight: bold;
+            font-size: .9rem;
+            cursor: pointer;
+            margin-left: 10px;
+            /*padding: 1.875rem 0 0 0;*/
+            user-select: none;
+            width: auto;
+            margin: 0;
+        }
+
+            .diversity-link:hover {
+                text-decoration: underline;
+            }
+
+        .diversity-overlay, .diversity-overlay-letter3 {
+            position: fixed;
+            z-index: 9999;
+            background: #fff;
+            top: 10%;
+            left: 50%;
+            right: 50%;
+            width: 600px;
+            height: max-content;
+            margin-left: -300px;
+            padding: 40px;
+            border: 1px solid red;
+            border-radius: 25px;
+            display: none;
+        }
+
+        .diversity-overlay-letter2 {
+            position: fixed;
+            z-index: 9998;
+            background: #fff;
+            top: 10%;
+            left: 50%;
+            right: 50%;
+            width: 600px;
+            height: max-content;
+            margin-left: -300px;
+            padding: 40px;
+            border: 1px solid red;
+            border-radius: 25px;
+            display: none;
+        }
+
+        .diversity-overlay-letter1 {
+            position: fixed;
+            z-index: 9998;
+            background: #fff;
+            top: 10%;
+            left: 50%;
+            right: 50%;
+            width: 600px;
+            height: 600px;
+            margin-left: -300px;
+            padding: 40px;
+            border: 1px solid red;
+            border-radius: 25px;
+            display: none;
+            overflow: auto;
+        }
+
+        .diversity-letter1-link, .diversity-letter2-link, .diversity-letter3-link {
+            color: red;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .diversity-overlay-close, .diversity-letter-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: red;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        @media(max-width:1440px) {
+
+            .diversity-link {
+                top: 1px;
+                left: 10%;
+                margin: 0 auto;
+                font-size: 1rem;
+            }
+        }
+
+        @media(max-width:767px) {
+            .close-button .close .closeBTN {
+                font-size: 76px;
+            }
+
+            .popup-main {
+                flex-direction: row;
+                padding-left: 20px;
+                padding-right: 20px;
+                text-align: center;
+            }
+
+            .popup-text {
+                border-left: 4px solid #28306A;
+                padding-left: 10px;
+                font-size: 22px;
+            }
+
+            .popup-logo {
+                padding-right: 10px;
+                justify-content: center;
+            }
+
+                .popup-logo img {
+                    max-width: 400px;
+                    width: 100%;
+                    padding-bottom: 20px;
+                }
+
+            .fiftyText {
+                font-size: 50px;
+                padding-right: 10px;
+            }
+
+            .ofText {
+                font-size: 22px;
+            }
+
+            .popup-tagline {
+                font-size: 32px;
+                padding-top: 10%;
+                padding-left: 15vw;
+                padding-right: 15vw;
+                text-align: center;
+            }
+
+            .diversity-link {
+                top: 8px;
+                left: 15%;
+                text-align: center;
+                padding: 0;
+                font-size: 10px;
+                z-index: 1;
+            }
+
+            .diversity-overlay, .diversity-overlay-letter1, .diversity-overlay-letter2, .diversity-overlay-letter3 {
+                left: 5%;
+                right: 5%;
+                width: 90%;
+                height: 60%;
+                margin-left: 0;
+                max-width: 90%;
+                overflow-y: scroll;
+                z-index: 9999;
+            }
+        }
+
+        .back-to-top {
+            color: #4F6182;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            position: fixed;
+            right: 37px;
+            bottom: 70px;
+            z-index: 1;
+        }
+
+        .back-to-top-button {
+            text-align: center;
+            margin: auto;
+            position: fixed;
+            width: 60px;
+            height: 50px;
+            z-index: 100;
+            text-decoration: none;
+            color: #ffffff;
+            right: 20px;
+            bottom: 20px;
+            background: #4F6182;
+            -webkit-border-radius: 10px;
+            -moz-border-radius: 10px;
+            border-radius: 10px;
+        }
+
+            .back-to-top-button:hover {
+                background-color: white;
+                border-color: #1C3664;
+                border-width: 2px;
+                border-style: solid;
+            }
+
+            .back-to-top-button i {
+                font-size: 30px;
+                line-height: 1.6;
+            }
+
+        @media (max-width: 544px) {
+            .back-to-top {
+                font-size: .5rem;
+                text-align: center;
+                position: fixed;
+                right: 20px;
+                bottom: 20px;
+            }
+
+            .back-to-top-button {
+                position: unset;
+                background: none;
+                border: none;
+                text-shadow: 1px 1px 0 #0003;
+                color: #4F6182;
+            }
+
+                .back-to-top-button:hover {
+                    background: none;
+                    border: none;
+                    text-shadow: 1px 1px 0 #0003;
+                    color: #4F6182;
+                }
+
+                .back-to-top-button .fas {
+                    line-height: 1.1;
+                }
+
+            #aaMenuToggle {
+                transform: scale(.75);
+            }
+
+            footer {
+                padding-bottom: 3rem;
+            }
+        }
+
+        .key-facts {
+            padding: 25px 0;
+            background-color: #00305E;
+            color: #fff;
+        }
+
+            .key-facts h2 {
+                color: #fff;
+            }
+
+        .fancy {
+            color: #00305E;
+            font-weight: normal;
+            font-family: maiola;
+            font-size: 2.5rem;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        @media screen and (max-width: 1004px) {
+            .fancy {
+                flex-direction: column;
+                align-items: center;
+            }
+
+                .fancy .ms-title {
+                    padding-right: 0;
+                    padding-bottom: 10px;
+                }
+
+            .text-left {
+                text-align: center;
+            }
+
+                .text-left .ms-title {
+                    display: block;
+                    padding: 0 10px;
+                }
+
+            .banner-text {
+                top: 0;
+                background: rgba(210,216,226,0.5);
+            }
+        }
+
+        .per-spacer {
+            font-size: 1.5rem;
+            display: inline-block;
+            padding: 0 10px;
+        }
+
+        .desc-text {
+            display: inline-block;
+        }
+
+        .ms-title {
+            font-size: 1.75rem;
+            color: #444;
+            font-weight: bold;
+        }
+
+        :root {
+            --scrolling-menu-vertical-height: 350px;
+            --scrolling-menu-vertical-width: 230px;
+            --scrolling-menu-horizontal-height: 200px;
+            --scrolling-menu-horizontal-width: 250px;
+        }
+
+        .timeline-page,
+        .article-image-list-area-year,
+        #timeline {
+            font-family: 'maiola', serif !important;
+            margin-top: 10px;
+        }
+
+        .history-container {
+            display: flex;
+            flex-direction: row;
+            min-height: 60vh;
+        }
+
+
+        .timeline-nav {
+            display: flex;
+            flex-direction: row;
+            padding-right: 1vw;
+            flex: 1.3;
+        }
+
+        .timeline-content {
+            display: flex;
+            flex-direction: row;
+            flex: 2;
+            max-height: 650px;
+            margin-top: 40px;
+            --midColor: rgba(0,48,94,1);
+            background: rgb(255,255,255);
+            background: -moz-linear-gradient(top, var(--midColor) 56%, rgba(255,255,255,0.5) 56%, var(--midColor) 56%, var(--midColor) 92%, rgba(255,255,255,0.5) 92%, rgba(255,255,255,0.5) 92%);
+            background: -webkit-linear-gradient(top, rgba(255,255,255,0.5) 56%,rgba(255,255,255,0.5) 56%, var(--midColor) 56%, var(--midColor) 92%,rgba(255,255,255,0.5) 92%,rgba(255,255,255,0.5) 92%);
+            background: linear-gradient(to bottom, rgba(255,255,255,0.5) 56%,rgba(255,255,255,0.5) 56%, var(--midColor) 56%, var(--midColor) 92%,rgba(255,255,255,0.5) 92%,rgba(255,255,255,0.5) 92%);
+        }
+
+        .timeline-nav-topic {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            margin: auto 5px;
+            margin-top: 14%;
+            border-right: 3px solid #d2d8e2;
+            padding-right: 15px;
+            height: auto;
+        }
+
+        .timeline-years div {
+            font-size: 2rem;
+        }
+
+        .topic-nav {
+            font-size: 2rem;
+            margin: 25px 0;
+            border-bottom: 4px solid white;
+        }
+
+            .topic-nav:hover {
+                border-bottom: 4px solid rgba(0, 48, 94, 0.1);
+                cursor: pointer;
+            }
+
+        .topic-sub {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-top: -20px;
+            margin-bottom: 25px;
+            border-bottom: 4px solid white;
+        }
+
+            .topic-sub:hover {
+                border-bottom: 4px solid rgba(0, 48, 94, 0.1);
+                cursor: pointer;
+            }
+
+        .active-topic {
+            border-bottom: 4px solid rgba(0, 48, 94, 1) !important;
+        }
+
+        .article-wrapper {
+            font-size: 1rem;
+            color: #00305e;
+            display: flex;
+            flex-direction: column;
+            margin-right: -50px;
+            height: 100%;
+            width: 100%;
+        }
+
+        .article-image-area {
+            display: flex;
+            flex-direction: row;
+            height: 62%;
+        }
+
+        .without-image {
+            height: 56%;
+            flex-direction: row-reverse;
+        }
+
+            .without-image .article-image {
+                flex-direction: column-reverse;
+                align-items: unset;
+                justify-content: unset;
+            }
+
+            .without-image .article-image-list-area-year {
+                align-self: auto;
+                margin-bottom: 5px;
+            }
+
+        .article-blurb-area {
+            padding: 14px 30px;
+        }
+
+            .article-blurb-area p {
+                padding: 3px 0px;
+                color: #fff;
+                text-align: justify;
+                text-align-last: right;
+                font-size: 1rem;
+            }
+
+        .article-image-list-area {
+            height: 100%;
+            min-width: 330px;
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-end;
+            font-size: 1.25rem;
+            color: #000;
+            text-align: right;
+            padding-left: 15px;
+        }
+
+        .article-image-list-area-year {
+            color: #00305e;
+            font-size: 55px;
+            font-weight: 600;
+            align-self: flex-end;
+            padding-right: 10px;
+        }
+
+        .article-image-list-area-body {
+            position: absolute;
+            top: 62%;
+            max-width: 55%;
+            padding-right: 18px;
+            color: #fff;
+            font-family: 'century-gothic', sans-serif;
+        }
+
+        .article-image {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            margin-left: 30px;
+            margin-right: 75px;
+            height: 100%;
+            width: 300px;
+        }
+
+            .article-image img {
+                cursor: pointer;
+                max-height: 430px;
+                width: 300px;
+                box-shadow: 0px 0px #00305e, -0px -0px #00305e, -0px 0px #00305e, 0px -0px #00305e;
+                transition: box-shadow 0.2s ease-in-out;
+            }
+
+                .article-image img:hover {
+                    box-shadow: 3px 3px #00305e, -3px -3px #00305e, -3px 3px #00305e, 3px -3px #00305e;
+                }
+
+        .article-image-expanded {
+            display: none;
+            position: absolute;
+            right: -100px;
+            top: 18%;
+            width: 500px;
+            border: 2px solid #00305e;
+            z-index: 999;
+        }
+
+        .listHistoryTitle {
+            font-size: 28px;
+        }
+
+        .scrolling-menu-wrapper-vertical {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: calc(var(--scrolling-menu-vertical-width) - 50px);
+            overflow: hidden;
+        }
+
+        .scrolling-menu-wrapper-horizontal {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 16%;
+            height: calc(var(--scrolling-menu-horizontal-height) - 50px);
+            overflow: hidden;
+        }
+
+        .scrolling-menu-vertical {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            overflow-y: scroll;
+            overflow-x: hidden;
+            width: var(--scrolling-menu-vertical-width);
+            height: var(--scrolling-menu-vertical-height);
+        }
+
+        .scrolling-menu-horizontal {
+            position: relative;
+            white-space: nowrap;
+            overflow-y: hidden;
+            overflow-x: scroll;
+            width: var(--scrolling-menu-horizontal-width);
+            height: var(--scrolling-menu-horizontal-height);
+        }
+
+            .scrolling-menu-horizontal img {
+                cursor: pointer;
+                margin: 50px 5px;
+                height: 100px;
+                transition: box-shadow 0.2s ease-in-out;
+            }
+
+                .scrolling-menu-horizontal img:hover {
+                    box-shadow: 1px 1px #00305e, -1px -1px #00305e, -1px 1px #00305e, 1px -1px #00305e;
+                }
+
+        .scrolling-menu-vertical-inner {
+            width: calc(var(--scrolling-menu-vertical-width) - 50px);
+        }
+
+            .scrolling-menu-vertical-inner div {
+                top: 0;
+                cursor: pointer;
+                margin: 25px 20px 25px 73px;
+                padding: 5px 0 5px 25px;
+                border-bottom: 4px solid rgba(0, 48, 94, 0);
+                color: #000;
+                font-size: 1.5rem;
+                text-decoration: none;
+            }
+
+                .scrolling-menu-vertical-inner div:hover {
+                    border-bottom: 4px solid rgba(0, 48, 94, 0.1);
+                }
+
+                .scrolling-menu-vertical-inner div.active {
+                    border-bottom: 4px solid rgba(0, 48, 94, 1);
+                }
+
+        .nav-arrow-top,
+        .nav-arrow-bottom {
+            color: #00305e;
+            font-size: 1.6rem;
+            padding: 5px 0;
+            text-align: center;
+            width: var(--scrolling-menu-vertical-width);
+            cursor: pointer;
+        }
+
+        .nav-arrow-left,
+        .nav-arrow-right {
+            color: #00305e;
+            font-size: 0.8rem;
+            padding: 5px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .nav-arrow-top {
+            border-bottom: 3px solid #d2d8e2;
+        }
+
+        .nav-arrow-bottom {
+            border-top: 3px solid #d2d8e2;
+        }
+
+        .nav-arrow-left {
+            border-right: 2px solid #d2d8e2;
+        }
+
+        .nav-arrow-right {
+            border-left: 2px solid #d2d8e2;
+        }
+
+        .nav-arrow-top img,
+        .nav-arrow-bottom img {
+            width: 25px;
+        }
+
+        .nav-arrow-left img,
+        .nav-arrow-right img {
+            width: 10px;
+        }
+
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        @media screen and (max-width:991px) {
+            :root {
+                --scrolling-menu-vertical-height: 280px;
+                --scrolling-menu-vertical-width: 230px;
+                --scrolling-menu-horizontal-height: 200px;
+                --scrolling-menu-horizontal-width: 250px;
+            }
+
+            .history-container {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .topic-nav {
+                font-size: 18px !important;
+            }
+
+            .white-row {
+                padding-top: 0;
+            }
+
+            .timeline-nav {
+                flex: 1;
+            }
+
+            .timeline-nav-topic {
+                margin-top: 13%;
+            }
+
+            .timeline-content {
+                flex: 1;
+                background: none;
+            }
+
+            .article-image {
+                margin: 0;
+            }
+
+            .article-image-area {
+                display: flex;
+                flex-direction: column-reverse;
+                align-items: center;
+            }
+
+            .article-image-list-area {
+                min-width: 0px;
+                align-items: center;
+                padding: 0;
+            }
+
+            .article-image-list-area-year {
+                font-size: 40px;
+                padding: 0;
+                padding-bottom: 20px;
+                align-self: center;
+            }
+
+            .article-wrapper {
+                flex-direction: column-reverse;
+            }
+
+            .article-blurb-area {
+                background-color: #00305e;
+                margin-left: -15px;
+                margin-right: -15px;
+            }
+        }
+    </style>
+
+    <style>
+        .tombstones img {
+            width: 100%;
+        }
+    </style>
+
+    <style>
+        .grecaptcha-badge {
+            bottom: 120px !important;
+        }
+    </style>
+
+    <style>
+        [data-bs-interval="pause"],
+        [data-bs-interval="cycle"] {
+            opacity: .7;
+            color: white;
+            position: absolute;
+            cursor: pointer;
+            bottom: .2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 999;
+        }
+
+            [data-bs-interval="pause"]:hover,
+            [data-bs-interval="cycle"]:hover {
+                opacity: .9;
+            }
+
+            [data-bs-interval="pause"] .fa-play {
+                display: none;
+            }
+
+            [data-bs-interval="cycle"] .fa-pause {
+                display: none;
+            }
+    </style>
+
+    <style>
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Firefox */
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+    <style>
+        #aaMenu {
+            color: #4F6182;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            position: fixed;
+            z-index: 1000;
+        }
+
+            #aaMenu .slider-control-label-bar {
+                background-color: white;
+                border-radius: 20px;
+            }
+
+        button.slider-control {
+            border: none;
+            color: white;
+            background: #00305E;
+            font-size: 14px;
+            border-radius: 50%;
+            height: 2em;
+            width: 2em;
+        }
+
+        button.slider-control {
+            border: none;
+            color: white;
+            background: #00305E;
+            font-size: 14px;
+            border-radius: 50%;
+            height: 2em;
+            width: 2em;
+        }
+    </style>
+</head>
+<body>
+    <header class="new-header">
+        <div class="header-top-bar">
+            <div class="container top-bar-wrapper">
+                <a class="focus-only" href="#scroll-to-main" id="top-link-header">Scroll to Content</a>
+                <a href="https://www.ramirezam.com/">Ramirezam.com</a> |
+                <a href="/OurFirm#locations">Locations</a> |
+                <a href="/ContactUs">Contact</a> |
+                <a href="/Careers">Careers</a> |
+                <a href="https://www.netxinvestor.com/nxi/login">Client Login</a>
+            </div>
+        </div>
+
+        <div class="header-nav-bar py-2">
+            <!-- Desktop Nav Items -->
+            <nav class="navbar navbar-light justify-content-between justify-content-xl-center">
+                <a class="navbar-brand ml-3 ml-xl-0 mb-2 pr-xl-4" href="/">
+                    <img class="logo-img" src="/Content/images/ramirez-logo-png.png" alt="anniversary logo">
+                </a>
+                <div class="desktop-nav d-none d-xl-flex">
+                    <div class="nav-item dropdown mx-lg-2">
+                        <a href="/OurFirm" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Our Firm</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="/OurFirm">Our Firm</a>
+                            <a class="dropdown-item" href="/PresidentMessage#president">Message from the President & CEO</a>
+                            <a class="dropdown-item" href="/Leadership">Leadership</a>
+                            <a class="dropdown-item" href="/OurFirm#video">Corporate Video</a>
+                            <a class="dropdown-item" href="/OurFirm#keyFacts">Key Facts</a>
+                            <a class="dropdown-item" href="/Philanthropy">Philanthropy and Community Involvement</a>
+                            <a class="dropdown-item" href="/OurFirm#locations">Locations</a>
+                            <a class="dropdown-item" href="/CompanyNews">Company News</a>
+                            
+                            
+                        </div>
+                    </div>
+
+                    <div class="nav-item dropdown mx-lg-2">
+                        <a href="/MunicipalFinance" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Municipal Finance</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="/MunicipalFinance">Municipal Finance</a>
+                            <a class="dropdown-item" href="/MunicipalFinance#Underwriting">Underwriting</a>
+                            <a class="dropdown-item" href="/MunicipalFinance#InsititutionalSales">Sales and Trading</a>
+                            <a class="dropdown-item" href="/MunicipalFinance#CreditandmarketStrategy">Credit Strategy</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-item dropdown mx-lg-2">
+                        <a href="/InvestmentBanking" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Investment Banking</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="/InvestmentBanking">Investment Banking</a>
+                            <a class="dropdown-item" href="/InvestmentBanking#CapitalMarkets">Debt Capital Markets</a>
+                            <a class="dropdown-item" href="/InvestmentBanking#structured-mortgage-products">Structured and Mortgage Products</a>
+                            <a class="dropdown-item" href="/InvestmentBanking#EquityCapitalMarkets">Equity Capital Markets</a>
+                            <a class="dropdown-item" href="/InvestmentBanking#Advisory">Mergers & Acquisition</a>
+                            <a class="dropdown-item" href="/InvestmentBanking#FinancialStrategies">Financial Strategy Group</a>
+                            <a class="dropdown-item" href="/InvestmentBanking#CorporateShareRepurchase">Corporate Share Repurchase</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-item dropdown mx-lg-2">
+                        <a href="/FixedIncome" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Institutional Fixed Income</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="/FixedIncome">Institutional Fixed Income</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-item dropdown mx-lg-2">
+                        <a href="/Equity" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Institutional Equity</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="/Equity">Institutional Equity</a>
+                            <a class="dropdown-item" href="/Equity#ShareRepurcharse">Corporate Share Repurchase</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-item dropdown mx-lg-2">
+                        <a href="/WealthManagement/About" role="button" aria-haspopup="true" aria-expanded="false">Wealth Management <span class="caret"></span></a>
+                    </div>
+                </div>
+
+                <!-- Mobile Nav Items -->
+                <button class="navbar-toggler mr-3 d-xl-none" type="button" data-bs-toggle="collapse" data-bs-target="#navToggle" aria-controls="navToggle" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="w-100"></div>
+                <div id="navToggle" class="collapse text-right w-100 pr-2">
+                    <div class="mobile-menu">
+                        <a href="/OurFirm" role="button" aria-haspopup="true" aria-expanded="false">Our Firm</a>
+                        <div class="sub-links">
+                            <a href="/PresidentMessage#president">Message from the President & CEO</a>
+                            <a href="/Leadership">Leadership</a>
+                            <a href="/OurFirm#video">Corporate Video</a>
+                            <a href="/OurFirm#keyFacts">Key Facts</a>
+                            <a href="/Philanthropy">Philanthropy and Community Involvement</a>
+                            <a href="/OurFirm#locations">Locations</a>
+                            <a href="/CompanyNews">Company News</a>
+                            
+                            
+                        </div>
+                    </div>
+
+                    <div class="mobile-menu">
+                        <a href="/MunicipalFinance" role="button" aria-haspopup="true" aria-expanded="false">Municipal Finance</a>
+                        <div class="sub-links">
+                            <a href="/MunicipalFinance#Underwriting">Underwriting</a>
+                            <a href="/MunicipalFinance#InsititutionalSales">Sales and Trading</a>
+                            <a href="/MunicipalFinance#CreditandmarketStrategy">Credit Strategy</a>
+                        </div>
+                    </div>
+
+                    <div class="mobile-menu">
+                        <a href="/InvestmentBanking" role="button" aria-haspopup="true" aria-expanded="false">Investment Banking</a>
+                        <div class="sub-links">
+                            <a href="/InvestmentBanking#CapitalMarkets">Debt Capital Markets</a>
+                            <a href="/InvestmentBanking#structured-mortgage-products">Structured and Mortgage Products</a>
+                            <a href="/InvestmentBanking#EquityCapitalMarkets">Equity Capital Markets</a>
+                            <a href="/InvestmentBanking#Advisory">Mergers & Acquisition</a>
+                            <a href="/InvestmentBanking#FinancialStrategies">Financial Strategy Group</a>
+                            <a href="/InvestmentBanking#CorporateShareRepurchase">Corporate Share Repurchase</a>
+                        </div>
+                    </div>
+
+                    <div class="mobile-menu">
+                        <a href="/FixedIncome" role="button" aria-haspopup="true" aria-expanded="false">Institutional Fixed Income</a>
+                        <div class="sub-links">
+                            <a href="/FixedIncome">Institutional Fixed Income</a>
+                        </div>
+                    </div>
+
+                    <div class="mobile-menu">
+                        <a href="/Equity" role="button" aria-haspopup="true" aria-expanded="false">Institutional Equity</a>
+                        <div class="sub-links">
+                            <a href="/Equity#InstitutionalEquities">Institutional Equities</a>
+                            <a href="/Equity#ShareRepurcharse">Corporate Share Repurchase</a>
+                        </div>
+                    </div>
+
+                    <div class="mobile-menu">
+                        <a href="/WealthManagement/About" role="button" aria-haspopup="true" aria-expanded="false">Wealth Management <span class="caret"></span></a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    
+
+<main>
+
+
+
+    <div class="banner">
+        <div class="home-banner-background video-banner" data-state="play">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="white" class="bi bi-play-fill play" viewBox="0 0 16 16">
+    <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393" />
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="white" class="bi bi-pause-fill pause" viewBox="0 0 16 16">
+    <path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5m5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5" />
+</svg>
+<video id="main-banner-vid" class="banner-video" muted autoplay loop playsinline>
+    <source src="https://www2.ramirezco.com/video/Home_Banner_Video_122025.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+<script>
+    $(() => {
+        var $videoBannerWrapper = $('.banner');
+        var ignoredActivators = [
+            '#carousel-next-btn',
+            '#carousel-prev-btn',
+            '.carousel-inner',
+            '[data-bs-slide-to].active'
+        ];
+        $videoBannerWrapper.on('click', (e) => {
+            // Skip if click origin matches an ignored element
+            if (ignoredActivators.some(sel => e.target === $(sel).get(0))) {
+                return;
+            }
+
+            var videoElement = $('.banner-video').get(0);
+            if (videoElement.paused) {
+                $videoBannerWrapper.attr('data-state', 'play');
+                videoElement.play();
+            } else {
+                $videoBannerWrapper.attr('data-state', 'pause');
+                videoElement.pause();
+            }
+        });
+    })
+</script>
+        </div>
+        <div id="rm-carousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#rm-carousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#rm-carousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#rm-carousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#rm-carousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="carousel-caption" role="dialog" aria-labelledby="carousel-p-1">
+                        <h2 class="carousel-mobile-title" style="color:#fff;">Our Firm</h2>
+                        <p id="carousel-p-1">In 1971, Municipal Pioneer, Samuel A. Ramirez Sr., founded Ramirez & Company. 55 years later, the firm ranks 15th industry wide of managers.</p>
+                        <p><small>Source: Refinitiv</small></p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-caption carousel-right" role="dig alog" aria-labelledby="carousel-p-2">
+                        <h2 class="carousel-mobile-title" style="color:#fff;">Ramirez Hits Half-Century Milestone</h2>
+                        <p id="carousel-p-2">Founder and CEO, Sam Ramirez Sr., reflects on 55 years of growth as an organization.</p>
+                        <a href="https://www2.ramirezco.com/news/BB%2050th%20Anniversary%20Article.pdf" target="_blank">The Bond Buyer Article</a>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-caption" role="dialog" aria-labelledby="carousel-p-3">
+                        <h2 class="carousel-mobile-title" style="color:#fff;">Public Finance</h2>
+                        <p id="carousel-p-3">Since 1976, our Municipal Finance team has become a top 15 Municipal Bond Underwriter, participating in 29% of all negotiated bond transactions.</p>
+                        <p><small>Source: Refinitiv</small></p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-caption carousel-right" role="dialog" aria-labelledby="carousel-p-4">
+                        <h2 class="carousel-mobile-title" style="color:#fff;">Capital Markets</h2>
+                        <p id="carousel-p-4">
+                            Our Investment Banking team provides capital markets and advisory services to over 35% of the Fortune 500 corporations in the U.S.
+                        </p>
+                        <p>
+                            Since 1971, our team has completed over 2,000 Debt transactions and over 350 Equity deals
+                        </p>
+                        <p><small>Source: Refinitiv</small></p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#rm-carousel" data-bs-slide="prev">
+                <span id="carousel-prev-btn" class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#rm-carousel" data-bs-slide="next">
+                <span id="carousel-next-btn" class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+        <div data-bs-interval="pause" onclick="controlCarousel(this)" role="button" aria-label="pause carousel slide">
+            <i id="icon-play" class="fa fa-play" aria-label="play button" role="img"></i>
+            <i id="icon-pause" class="fa fa-pause" aria-label="pause button" role="img"></i>
+            <script>
+                function controlCarousel(el) {
+                    const action = el.getAttribute('data-bs-interval');
+                    console.log(action);
+                    $('#rm-carousel').carousel(action);
+                    el.setAttribute('data-bs-interval', action == 'pause' ? 'cycle' : 'pause');
+                }
+            </script>
+        </div>
+    </div>
+
+    <div class="homepage" id="scroll-to-main">
+        <div class="grey-row flex-center" id="diversityRow">
+            <a href="#fast-facts-container" class="focus-only">Scroll to Facts</a>
+            <p>Use the arrow icons on the sides of the image to scroll through the slides</p>
+            <p>Use the circle icons above the play/pause button to navigate to specific slides</p>
+        </div>
+        <div class="blue-row">
+            <div class="container home-fast-facts" id="fast-facts-container" aria-labelledby="fast-facts-btn">
+                <a href="#home-deals-id" class="focus-only">Scroll to Deals</a>
+                <div class="row">
+                    <div class="col-md-4 fast-facts-title" role="heading" aria-level="2">
+                        Fast Facts
+                    </div>
+                    <div class="col-md-2">
+                        <div class="ff-anim fast-fact-top">
+                            <div class="yog-first-number ff-anim-digit-wrapper">
+                                <span class="yog-fn">0</span>
+                                <span class="yog-fn">1</span>
+                                <span class="yog-fn">2</span>
+                                <span class="yog-fn">3</span>
+                                <span class="yog-fn">4</span>
+                                <span class="yog-fn last-stop">5</span>
+                            </div>
+                            <div class="yog-second-number ff-anim-digit-wrapper">
+                                <span class="yog-sn">1</span>
+                                <span class="yog-sn">2</span>
+                                <span class="yog-sn">3</span>
+                                <span class="yog-sn">4</span>
+                                <span class="yog-sn">5</span>
+                                <span class="yog-sn">6</span>
+                                <span class="yog-sn">7</span>
+                                <span class="yog-sn">8</span>
+                                <span class="yog-sn">9</span>
+                                <span class="yog-sn last-stop">5</span>
+                            </div>
+                        </div>
+                        <br class="mobile-hide">
+                        <br class="mobile-hide">
+                        Years of Growth
+                    </div>
+                    <br class="mobile-show">
+                    <br class="mobile-show">
+                    <div class="col-md-2">
+                        <div class="ff-anim fast-fact-top">
+                            <div class="emp-first-number ff-anim-digit-wrapper">
+                                <span class="emp-fn">0</span>
+                                <span class="emp-fn">1</span>
+                                <span class="emp-fn last-stop">2</span>
+                            </div>
+                            <div class="emp-second-number ff-anim-digit-wrapper">
+                                <span class="emp-sn">1</span>
+                                <span class="emp-sn">2</span>
+                                <span class="emp-sn">3</span>
+                                <span class="emp-sn">4</span>
+                                <span class="emp-sn">5</span>
+                                <span class="emp-sn">6</span>
+                                <span class="emp-sn">7</span>
+                                <span class="emp-sn">8</span>
+                                <span class="emp-sn">9</span>
+                                <span class="emp-sn last-stop">0</span>
+                            </div>
+                            <div class="emp-third-number ff-anim-digit-wrapper">
+                                <span class="emp-tn">1</span>
+                                <span class="emp-tn">2</span>
+                                <span class="emp-tn">3</span>
+                                <span class="emp-tn">4</span>
+                                <span class="emp-tn">5</span>
+                                <span class="emp-tn">6</span>
+                                <span class="emp-tn">7</span>
+                                <span class="emp-tn">8</span>
+                                <span class="emp-tn">9</span>
+                                <span class="emp-tn last-stop">0</span>
+                            </div>
+                        </div>
+                        <br class="mobile-hide">
+                        <br class="mobile-hide">
+                        Employees
+                    </div>
+                    <br class="mobile-show">
+                    <br class="mobile-show">
+                    <div class="col-md-2">
+                        <div class="ff-anim fast-fact-top">
+                            <div class="on-first-number ff-anim-digit-wrapper">
+                                <span class="on-fn">0</span>
+                                <span class="on-fn last-stop">1</span>
+                            </div>
+                            <div class="on-second-number ff-anim-digit-wrapper">
+                                <span class="on-sn">1</span>
+                                <span class="on-sn">2</span>
+                                <span class="on-sn">3</span>
+                                <span class="on-sn">4</span>
+                                <span class="on-sn">5</span>
+                                <span class="on-sn">6</span>
+                                <span class="on-sn">7</span>
+                                <span class="on-sn">8</span>
+                                <span class="on-sn">9</span>
+                                <span class="on-sn">0</span>
+                                <span class="on-sn last-stop">2</span>
+                            </div>
+                        </div>
+                        <br class="mobile-hide">
+                        <br class="mobile-hide">
+                        Offices Nationwide
+                    </div>
+                    <br class="mobile-show">
+                    <br class="mobile-show">
+                    <div class="col-md-2">
+                        <div class="ff-anim fast-fact-top">
+                            <div class="cr-first-number ff-anim-digit-wrapper">
+                                <span class="cr-fn">BB+</span>
+                                <span class="cr-fn">BBB-</span>
+                                <span class="cr-fn">BBB+</span>
+                                <span class="cr-fn">A-</span>
+                                <span class="cr-fn last-stop">A/Stable</span>
+                            </div>
+                        </div>
+                        <br class="mobile-hide">
+                        <br class="mobile-hide">
+                        Credit Rating by
+                        <br> Egan Jones
+                    </div>
+                </div>
+                <button id="fast-facts-btn mt-2" class="btn btn-primary" type="button" data-toggle="0" role="button" onclick="animateFastFacts()" >Play</button>
+
+            </div>
+        </div>
+        <div class="white-row">
+            <div class="container d-flex flex-column align-items-center" id="home-deals-id">
+                <a href="#firm-updates-row" class="d-flex align-items-center focus-only">Scroll to Firm Updates</a>
+
+                <div class="row d-flex align-items-center justify-content-center w-100">
+                    <div class="col-md-6 text-center homepage-municipal">
+                        <img class="icon" src="/Content/images/icons/icon-municipal.svg" alt="municipal icon image">
+                        <h2 class="title" role="heading" aria-level="2">Municipal</h2>
+
+                        <div id="new-issues">
+                                <div class="row margin-top-20">
+                                    <div class="col-md-4 municipal-date">
+                                        9/28/26<br>
+                                    </div>
+                                    <div class="col-md-8 municipal-text">
+                                        <span class="municipal-amount">$60,000,000</span><br>
+                                        Delta Diablo Wtr Rev COP<br>
+                                        Pxg Tue 9/29     NR AA+ NR AF     2027-2051 2056<br>
+                                    </div>
+                                </div>
+                                <div class="row margin-top-20">
+                                    <div class="col-md-4 municipal-date">
+                                        9/28/26<br>
+                                    </div>
+                                    <div class="col-md-8 municipal-text">
+                                        <span class="municipal-amount">$1,696,410,000</span><br>
+                                        NJ Transp Trust Fund Auth<br>
+                                        Pxg Thu 10/1     A1 A A A+     2027-2035, 2037-2038,  2040-2044    Srs 2026 BB<br>
+                                    </div>
+                                </div>
+                                <div class="row margin-top-20">
+                                    <div class="col-md-4 municipal-date">
+                                        10/16/25<br>
+                                    </div>
+                                    <div class="col-md-8 municipal-text">
+                                        <span class="municipal-amount">$12,900,000</span><br>
+                                        Fairview Park<br>
+                                         <br>
+                                    </div>
+                                </div>
+                        </div>
+                        <div class="more-links">
+                            <div class="more-deals" aria-labelledby="more-deals"><a id="more-deals" href="/MunicipalFinance">More Deals</a></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-center border-left-blue homepage-capital-markets">
+                        <img class="icon" src="/Content/images/icons/icon-capital-markets.svg" alt="capital markets icon">
+                        <h2 class="title" role="heading" aria-level="2">Capital Markets</h2>
+                        <div class="row">
+                                <div class="col-md-6 cm-sub-section">
+                                    <h3 class="subtitle" role="heading" aria-level="3">Debt</h3>
+                                    <div role="list">
+                                            <div role="listitem">
+                                                <div class="cm-title">9/17/2026</div>
+                                                    <div>$400 mm – Agree LP – CoMgr</div>
+                                                <br>
+                                            </div>
+                                    </div>
+                                </div>
+                                                            <div class="col-md-6 cm-sub-section">
+                                    <h3 class="subtitle" role="heading" aria-level="3">Equity</h3>
+                                    <div id="capital-markets">
+                                            <b><a href="https://www2.ramirezco.com/capital-markets-new-issues/Blackstone Digital Infrastructure Trust Inc.pdf">Blackstone Digital Infrastructure Trust Inc.</a></b><br><br>
+                                            <b><a href="https://www2.ramirezco.com/capital-markets-new-issues/Pershing Square IPO.pdf">Pershing Square USA, Ltd.</a></b><br><br>
+                                    </div>
+                                </div>
+                                                            <div class="col-md-6 cm-sub-section">
+                                    <h3 class="subtitle" role="heading" aria-level="3">Asset Backed Securities/Securitized Issues</h3>
+                                    <div>
+                                            <div>
+                                                <div class="cm-title">7/21/2026</div>
+                                                    <div>$1.95 bn – SCE Recovery Funding LLC – CoMgr</div>
+                                                <br>
+                                            </div>
+                                            <div>
+                                                <div class="cm-title">7/9/2026</div>
+                                                    <div>$1.6 bn – Capital One Multi-Asset Execution Trust 2026-A - CoMgr</div>
+                                                <br>
+                                            </div>
+                                    </div>
+                                </div>
+                                                            <div class="col-md-6 cm-sub-section">
+                                    <h3 class="subtitle" role="heading" aria-level="3">GSE Mortgage</h3>
+                                    <div>
+                                            <div>
+                                                <div class="cm-title">12/5/2023</div>
+                                                    <div>$709.8m - Freddie Mac 2023 K-754 - CoMgr</div>
+                                                <br>
+                                            </div>
+                                    </div>
+                                </div>
+
+                        </div>
+                        <div class="more-links">
+                            <div class="more-deals"><a href="/CapitalMarkets">More Deals</a></div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grey-row">
+            <div class="container d-flex flex-column align-items-center" id="firm-updates-row">
+                <a href="#company-news" class="focus-only">Scroll to news</a>
+                <div class="row">
+                    <div class="col-md-12 text-center homepage-company-news">
+                        <img class="icon" src="/Content/images/icons/icon-company-news.svg" alt="company new image">
+                        <h2 class="title text-center" role="heading" aria-level="2">Firm Updates</h2>
+                        <div class="news row" role="list">
+
+                                <div class="col-md-4 cn-text" role="listitem">
+                                    <div class="cn-title cn-img">
+                                        <img style="width:300px;" src="https://www2.ramirezco.com/FirmUpdates/SARCo/IBM Feb 2025 (5).png" alt="image location">
+                                    </div>
+                                    <div class="cn-title">
+                                        Ramirez &amp; Co. is thrilled to announce the promotions of Patricia McGrorry to Head of Underwriting and Lorraine Palacios-Germain to Co-Head of Public Finance.  &quot;[Patty and Lorry] have been critical to our success and I am looking forward to working with them in their expanded roles, said Sam Ramirez, President and CEO. They began their careers together and their continued collaboration will be instrumental to furthering the great relationship we have between banking and our underwriting desk.&quot;
+                                    </div>
+                                    <div class="cn-sub-title">
+                                        <a target="_blank" href=https://www.linkedin.com/posts/ramirez-%26-co-inc-_ramirez-promotes-two-bankers-to-management-activity-7290485632756252673-xksv?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAACVR1f0BzTsUpmUfczhoPjZe4hypSh-I7vw> Read More</a>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-4 cn-text" role="listitem">
+                                    <div class="cn-title cn-img">
+                                        <img style="width:300px;" src="https://www2.ramirezco.com/FirmUpdates/SARCo/IFR AWARD 2025 (1).png" alt="image location">
+                                    </div>
+                                    <div class="cn-title">
+                                        Ramirez &amp; Co. is honored to be named US Diversity and Inclusion House of the Year by the International Financing Review (IFR) in its 2025 Awards. Having first received this award in 2022, we are proud to be the only D&amp;I firm to earn this recognition twice.   This achievement underscores our ongoing commitment to our clients and our dedication to delivering excellence through integrity, experience, teamwork, and performance.  We thank our exceptional bankers and staff who made this award possible. 
+                                    </div>
+                                    <div class="cn-sub-title">
+                                        <a target="_blank" href=https://www.linkedin.com/feed/update/urn:li:activity:7407481264641048576> Read More</a>
+                                    </div>
+
+                                </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row flex-center" id="company-news">
+                    <a href="#strategy-group-row" class="focus-only">Scroll to Strategy Group</a>
+                    <div class="col-md-12 text-center homepage-company-news">
+                        <img class="icon" src="/Content/images/icons/icon-company-news.svg" alt="company news icons">
+                        <h2 class="title text-center" role="heading" aria-level="2">Company News</h2>
+
+                        <div class="news">
+                                <div class="row">
+                                    <div class="col-md-4 cn-date">
+                                        Nov. 01, 2021
+                                    </div>
+                                    <div class="col-md-8 cn-text">
+                                        <div class="cn-title">
+                                            <a href=https://www2.ramirezco.com/video/Billy+and+Sam+Ramirez+Full+Final.mp4 target="_blank"> Tradeweb Talks with Ramirez &amp; Co.</a>
+                                        </div>
+                                        <div class="cn-sub-title">
+                                            Ramirez &amp; Co.
+                                        </div>
+                                        <br>
+                                        Billy Hult recently sat down with Sam Ramirez Jr., senior managing director at Samuel A. Ramirez &amp; Co., Inc. to discuss the evolution and success of the company over its 50 year history.
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 cn-date">
+                                        Jul. 21, 2021
+                                    </div>
+                                    <div class="col-md-8 cn-text">
+                                        <div class="cn-title">
+                                            <a href=http://www2.ramirezam.com/news/Voya%20News%20Release_RAM%20Stable%20Value%20Fund_.pdf target="_blank"> Voya launches new Stable Value offering to help  retirement savers with their financial security </a>
+                                        </div>
+                                        <div class="cn-sub-title">
+                                            Voya Financial
+                                        </div>
+                                        <br>
+                                        Voya Investment Management and Ramirez Asset Management, a certified 
+minority-owned business enterprise, will manage new stable value fund
+                                    </div>
+                                </div>
+                        </div>
+
+                        <div class="more-links">
+                            <div class="more-deals"><a href="/CompanyNews">Read More News</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="white-row" id="strategy-group-row">
+            <div class="container flex-center">
+                <a href="#footer-id" class="focus-only">Scroll to Footer</a>
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-12 text-center strategy-headding">
+                            <a href="/ResearchAndStrategy">
+                                <img class="strategy-icon" src="/Content/images/icons/icon-strategy-group.svg" alt="image of strategy group"><br>
+                                <h2 class="strategy-subtext">Strategy Group</h2>
+                            </a>
+                        </div>
+                        <div class="col-12 col-md-6 strategy-group-column">
+                            <h2 role="heading" aria-level="3">Insights</h2>
+
+
+<h3>CREDIT AND MARKET STRATEGY<br />MUNICIPAL MARKET UPDATE &amp; OUTLOOK</h3><h3 style="font-size:12px;">July 2025</h3><h4></h4><h4><span style="text-decoration-line:underline;font-size:1em;">2025 Outlook</span></h4>&nbsp;<p>Municipals rallied and slightly outperformed Treasuries in June despite nearly $21 bil. of positive net supply; new issue set a monthly record at $66 bil. (+33% m/m) while reinvestment was a yearly high of ~$45 bil.&nbsp;</p><p>&bull;<span style="white-space:pre;"> </span>New issue in June was well-supported although buyer fatigue set in as the month progressed. Secondary market activity was slightly above average.</p><p>&bull; Fund inflows were over $1 bil. in June driven by attractive taxexempt yields and no changes to tax exemption in both House and Senate versions of OBBBA.</p><p>&bull; Markets are still searching for equilibrium on the above. Meanwhile, absolute and relative tax-exempt yields remain attractive with fairly valued credit spreads.</p><p><span style="white-space:pre;"></span><br /></p><p>&nbsp;</p><p><br /></p><p><br /></p>                                    <a class="strategy-group-link" href="http://www2.ramirezco.com/insights/Muni_Monthly_July_2025.pdf" role="listitem"><i class="fa fa-file-pdf-o" aria-hidden="true"></i>Full Weekly Report</a>
+
+                        </div>
+                        <div class="col-12 col-md-6 border-left-blue strategy-group-column">
+                            <h2 role="heading" aria-level="3">Weekly Update</h2>
+
+<h3>SAMUEL A. RAMIREZ & COMPANY, INC.<br>WEEKLY ECONOMIC UPDATE<br>March 30th, 2026</h3><p>Dear Clients,</p><p>Please find attached Ramirez & Co.’s Weekly Economic Update. In our report, we continue to monitor the US economy, global events and the Fed’s outlook on the economy and rates:</p><p>• Fiscal policy remains modestly supportive, but financing risks are rising as Treasury issuance stays heavily skewed toward bills, increasing rollover exposure and sensitivity to front-end rates.</p><p>•  The investment environment favors selectivity over broad beta exposure. Financials benefit from a steeper yield curve and improved net interest margins. Industrials are supported by onshoring and capital expenditure trends.</p><p>• The U.S. economy remains resilient but increasingly fragmented. Growth is holding, supported by productivity and income gains, but inflation persistence, geopolitical risks, and tightening financial conditions are shifting the regime toward more selective, risk-aware positioning.<br></p>                                    <a class="strategy-group-link" href="https://www2.ramirezco.com/insights/WeeklyEconomicUpdate-2026-03-30.pdf"><i class="fa fa-file-pdf-o" aria-hidden="true"></i>Full Weekly Report</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    $(function () {
+        animateFastFacts();
+        setColumnHeights();
+        setSubColumnHeights();
+
+        $(window).resize(function () {
+            setColumnHeights();
+            setSubColumnHeights();
+        })
+
+        let spanArray = [
+            $(".yog-first-number"),
+            $(".yog-second-number"),
+            $(".emp-first-number"),
+            $(".emp-second-number"),
+            $(".emp-third-number"),
+            $('.on-first-number'),
+            $('.on-second-number'),
+            $('.cr-first-number')
+        ]
+
+        $("#fontSlider").on("input", function () {
+            spanArray.forEach((e) => {
+                e.stop(true).animate;
+            });
+            resetFastFacts();
+        });
+
+        $("#aaReset").on("click", function () {
+            spanArray.forEach((e) => {
+                e.stop(true).animate;
+            });
+            resetFastFacts();
+        });
+    })
+
+    function setColumnHeights() {
+
+        if ($(window).width() <= 768) return;
+
+        var $mun = $('.homepage-municipal');
+        var $cm = $('.homepage-capital-markets');
+
+        var maxHeight = Math.max($mun.height(), $cm.height());
+        $mun.height(maxHeight);
+        $cm.height(maxHeight);
+
+        var $sg1 = $($('.strategy-group-column')[0]);
+        var $sg2 = $($('.strategy-group-column')[1]);
+
+        var maxHeightSG = Math.max($sg1.height(), $sg2.height());
+        $sg1.height(maxHeightSG);
+        $sg2.height(maxHeightSG);
+    }
+
+    function setSubColumnHeights() {
+
+        if ($(window).width() <= 768) return;
+
+        var $first = $($('.cm-sub-section')[0]);
+        var $second = $($('.cm-sub-section')[1]);
+        var maxHeight = Math.max($first.height(), $second.height());
+        $first.height(maxHeight);
+        $second.height(maxHeight);
+
+        var $third = $($('.cm-sub-section')[2]);
+        var $fourth = $($('.cm-sub-section')[3]);
+        var maxHeight2 = Math.max($third.height(), $fourth.height());
+        $third.height(maxHeight2);
+        $fourth.height(maxHeight2);
+    }
+
+    
+
+    function isScrolledIntoView($elem, $window) {
+        var docViewTop = $window.scrollTop();
+        var docViewBottom = docViewTop + $window.height();
+
+        var elemTop = $elem.offset().top;
+        var elemBottom = elemTop + $elem.height();
+
+        return ((elemBottom <= docViewBottom) && (elemTop >= docViewTop));
+    }
+
+    function animateFastFacts() {
+        resetFastFacts();
+
+        //Years of growth
+        var yogFirstNumDistance = $('.yog-fn.last-stop').offset().top - $($('.yog-fn')[0]).offset().top;
+        $('.yog-first-number').animate({
+            'marginTop': -yogFirstNumDistance + 'px'
+        }, 2000);
+
+        var yogSecondNumDistance = $('.yog-sn.last-stop').offset().top - $($('.yog-sn')[0]).offset().top;
+        $('.yog-second-number').animate({
+            'marginTop': -yogSecondNumDistance + 'px'
+        }, 2000);
+
+        //Employees
+        var empFirstNumDistance = $('.emp-fn.last-stop').offset().top - $($('.emp-fn')[0]).offset().top;
+        $('.emp-first-number').animate({
+            'marginTop': -empFirstNumDistance + 'px'
+        }, 2000);
+
+        var empSecondNumDistance = $('.emp-sn.last-stop').offset().top - $($('.emp-sn')[0]).offset().top;
+        $('.emp-second-number').animate({
+            'marginTop': -empSecondNumDistance + 'px'
+        }, 2000);
+
+        var empThirdNumDistance = $('.emp-tn.last-stop').offset().top - $($('.emp-tn')[0]).offset().top;
+        $('.emp-third-number').animate({
+            'marginTop': -empThirdNumDistance + 'px'
+        }, 2000);
+
+        //Offices Nationwide
+        var onFirstNumDistance = $('.on-fn.last-stop').offset().top - $($('.on-fn')[0]).offset().top;
+        $('.on-first-number').animate({
+            'marginTop': -onFirstNumDistance + 'px'
+        }, 2000);
+
+        var onSecondNumDistance = $('.on-sn.last-stop').offset().top - $($('.on-sn')[0]).offset().top;
+        $('.on-second-number').animate({
+            'marginTop': -onSecondNumDistance + 'px'
+        }, 2000);
+
+        //Credit Rating
+        var crFirstNumDistance = $('.cr-fn.last-stop').offset().top - $($('.cr-fn')[0]).offset().top;
+        $('.cr-first-number').animate({
+            'marginTop': -crFirstNumDistance + 'px'
+        }, 2000);
+    }
+
+    function resetFastFacts() {
+        $('.ff-anim-digit-wrapper').each((i, e) => {
+            $(e).stop(true).css("margin-top", "0");
+        });
+    }
+</script>
+
+    <div class="back-to-top">
+        <div>TOP</div><a href="#" class="back-to-top-button" aria-label="return to top of page"><i class="fas fa-chevron-up fa-3x" role="img"></i></a>
+    </div>
+
+    <div>
+        ﻿<div id="banner-box" style="display:none;">
+    <div id="cookie-text">
+        <span id="cookie-head">Cookie Disclosure:</span><br />
+        Cookies are being leveraged by this site for measuring site usage and analyzing site traffic. By continuing to use the site, you are accepting the usage of these cookies. To learn more, please read our updated <u><a id="link" href="/PrivacyPolicy">privacy policy</a></u>.
+    </div>
+
+    <button id="agree-close"><span id="button-text">Agree and Close</span></button>
+</div>
+<style>
+    #banner-box {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        width: 100%;
+        bottom: 0;
+        padding: 20px;
+        padding-right: 25px;
+        background: #FFFFFF;
+        z-index: 10000;
+        box-shadow: 0px 5px 15px #555555
+    }
+
+    #cookie-text {
+        text-align: left;
+        font-size: 16px;
+        font-weight: 400;
+        color: #000000;
+        flex-grow: 1;
+        padding-right: 50px;
+        padding-left: 25px;
+        max-width: 700px;
+    }
+
+    #cookie-head {
+        font-weight: 700;
+    }
+
+    #agree-close {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: auto;
+        width: auto;
+        background: #767676;
+        border: solid #767676;
+        font-size: 16px;
+        color: #FFFFFF;
+        padding: 10px 20px;
+        min-width: 120px;
+        max-width: 50%;
+    }
+
+    #button-text {
+        margin: 9px 15px 9px 15px;
+    }
+
+    #link {
+        color: #000000;
+    }
+</style>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        if (!getCookie(ACCEPTED_COOKIE_NAME)) {
+            $("#banner-box").slideDown();
+        }
+
+        $("#agree-close").click(function () {
+            setCookie(ACCEPTED_COOKIE_NAME)
+            $("#banner-box").slideUp();
+         });
+    });
+
+    function setCookie() {
+        $.post( {
+            url: "./Home/CookieBanner",
+        })
+    }
+
+</script>
+    </div>
+
+    <footer id="footer-id">
+        <div class="container">
+            <div class="footer-links">
+                <div class="footer-col text-center">
+                    <a href="/">
+                        <img class="footer-logo" src="/Content/images/ramirez-logo-footer-04.png" alt="footer logo">
+                    </a>
+                    <br>
+                    <a href="https://www.linkedin.com/company/ramirez-&-co-inc-" target="_blank">
+                        <img class="footer-li-icon" src="/Content/images/white-linkedin-icon.png" alt="linkedin logo">
+                    </a>
+                    <br>
+                    <a class="focus-only" href="#top-link-header">Scroll to Top</a>
+                </div>
+                <div class="footer-col">
+                    <h2 class="footer-title">Ramirez</h2>
+
+                    <div class="footer-link">
+                        <a href="/SiteMap">Site Map</a>
+                    </div>
+                    <div class="footer-link">
+                        <a href="https://www.ramirezam.com/">Ramirez Asset Management</a>
+                    </div>
+                    <div class="footer-link">
+                        <a href="https://brokercheck.finra.org/Firm/Summary/6963">Brokercheck</a>
+                    </div>
+                    <div class="footer-link">
+                        <a href="/Careers">Careers</a>
+                    </div>
+                    <div class="footer-link">
+                        <a href="/ContactUs">Contact Us</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h2 class="footer-title">Information</h2>
+
+                    <div class="footer-link">
+                        <a href="/PrivacyPolicy">Privacy Policy &amp; Disclaimers</a>
+                    </div>
+                    <div class="footer-link">
+                        <a href="https://www2.ramirezco.com/legal/Social+Media+Guidelines+and+Legal+Terms.pdf" target="_blank">Social Media Guidelines and legal Terms</a>
+                    </div>
+                    <div class="footer-link">
+                        <a href="/BusinessContinuity">Business Continuity</a>
+                    </div>
+                    <div class="footer-link">
+                        <a href="/PatriotAct">USA Patriot Act</a>
+                    </div>
+                    <div class="footer-link">
+                        <a href="https://www.orderroutingdisclosure.com/" target="_blank">Rule 606 Order Routing Disclosure</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h2 class="footer-title">Procedures</h2>
+
+                    <div class="footer-link">
+                        <a href="https://www2.ramirezco.com/ARS+Website+practice+%26+Procedures.pdf" target="_blank">ARS Practices and Procedures</a>
+                    </div>
+                    <div class="footer-link">
+                        <a href="https://www2.ramirezco.com/legal/Annual+MSRB+G-10+Ramirez+2019.pdf" target="_blank">Municipal Advisor Disclosure</a>
+                    </div>
+                    <div class="footer-link">
+                        <a href="/Disclosures">Disclosures</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copyright px-4">
+                Samuel A. Ramirez & Co., Inc. is registered with the 
+                U.S. Securities and Exchange Commission (“<a href="https://www.sec.gov/" target="_blank">SEC</a>”) and the 
+                Municipal Securities Rulemaking Board (“<a href="https://www.msrb.org/" target="_blank">MSRB</a>”) as a broker-dealer and a member of the 
+                Financial Industry Regulatory Authority (“<a href="https://www.finra.org/#/" target="_blank">FINRA</a>”), and the 
+                Securities Investor Protection Corporation (“<a href="https://www.sipc.org/" target="_blank">SIPC</a>”).<br />
+                All Rights Reserved. Powered by <a href="https://saberinsystems.com" target="_blank">Saberin</a>. <span class="versionMute">v-2.1.2026.1002</span>
+            </div>
+
+        </div>
+    </footer>
+    <div id="aaMenu">
+    <div class="menu-title collapsed">
+        <div class="aa-menu-controls">
+            <span role="button" aria-label="Reset Accessibility Settings" tabindex="0" id="aaReset">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-repeat" viewBox="0 0 16 16" style="margin-right: 4px">
+                    <path d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41zm-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9z" />
+                    <path fill-rule="evenodd" d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5.002 5.002 0 0 0 8 3zM3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9H3.1z" />
+                </svg>
+                Reset
+            </span>
+            <span id="aaClose" aria-label="close accessibility menu" tabindex="0">X</span>
+        </div>
+    </div>
+    <button id="aaMenuToggle" type="button" class="little-man" data-bs-toggle="collapse" data-bs-target="#menuTabs" aria-expanded="false" aria-controls="menuTabs" aria-label="accessibility adjustments">
+        <img height="32" width="32" src="/Images/Accessibility/little-man-light.png" alt="Accessibility Icon" />
+    </button>
+    <div class="menu-tabs collapse" id="menuTabs">
+        <div class="card tab">
+            <button class="btn aa-link btn-block text-left btn-override" type="button" data-bs-toggle="collapse" data-bs-target="#categoryOne" aria-expanded="false" aria-controls="categoryOne">
+                <div class="d-flex w-100 justify-content-between">
+                    <span>Content Adjustment</span>
+                    <img id='iArrowDown1' class="fa-solid fa-arrow-up" src="/Images/Accessibility/up-arrow.png" alt="arrow">
+                </div>
+            </button>
+            <div class="">
+                <div class="collapse collapse-category" id="categoryOne">
+                    <div class="card card-body" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px">
+                        <div style="grid-column: 1" class="control-block d-flex flex-column justify-content-evenly aa-function" role="button">
+                            <div class="slider-block">
+                                <button role="button" title="decrease font size" class="slider-control" onclick="pushSlider('#fontSlider', -1)">
+                                    <div class="slider-control-label-bar horizontal"></div>
+                                </button>
+                                <input type="range" name="fontSlider" id="fontSlider" value="50" min="10" max="90" oninput="setFontSize(this.value)" role="slider" />
+                                <button role="button" title="increase font size" class="slider-control" onclick="pushSlider('#fontSlider', 1)">
+                                    <div class="slider-control-label-bar horizontal"></div>
+                                    <div class="slider-control-label-bar vertical"></div>
+                                </button>
+                            </div>
+                            <br>
+                            <label for="fontSlider" id="lblFontSlider" class="staticFontSize staticBottomMargin">0</label>
+                            <span>Adjust Font Size</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card tab">
+            <button class="btn aa-link btn-block text-left btn-override" type="button" data-bs-toggle="collapse" data-bs-target="#categoryTwo" aria-expanded="false" aria-controls="categoryTwo">
+                <div class="d-flex w-100 justify-content-between">
+                    <span>Color Adjustment</span>
+                    <img id='iArrowDown2' class="fa-solid fa-arrow-up" src="/Images/Accessibility/up-arrow.png" alt="arrow">
+                </div>
+            </button>
+            <div class="collapse collapse-category" id="categoryTwo">
+                <div class="card card-body" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px">
+                    <button id="btnToggleGrayScale" class="control-block btn aa-function staticFontSize" role="button" onclick="toggleGrayscale()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" class="bi bi-circle-half" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z" />
+                        </svg>
+                        <br>
+                        <span>Grayscale</span>
+                    </button>
+                    <div class="control-block d-flex flex-column justify-content-evenly aa-function" role="button">
+                        <div class="slider-block">
+                            <button role="button" title="decrease brightness" class="slider-control" onclick="pushSlider('#brightnessSlider', -1)" style="line-height: 0.6;">
+                                <div class="slider-control-label-bar horizontal"></div>
+                            </button>
+                            <input type="range" name="brightness" id="brightnessSlider" value="50" min="10" max="90" step="1" oninput="setBrightness(this.value)" role="slider" />
+                            <button role="button" title="increase brightness" class="slider-control" onclick="pushSlider('#brightnessSlider', 1)">
+                                <div class="slider-control-label-bar horizontal"></div>
+                                <div class="slider-control-label-bar vertical"></div>
+                            </button>
+                        </div>
+                        <br>
+                        <label for="brightnessSlider" id="lblBrightnessSlider" class="staticFontSize staticBottomMargin">0</label>
+                        <span>Adjust Brightness</span>
+                    </div>
+                    <div class="control-block d-flex flex-column justify-content-evenly aa-function" role="button">
+                        <div class="slider-block">
+                            <button role="button" title="decrease contrast" class="slider-control" onclick="pushSlider('#contrastSlider', -1)" style="line-height: 0.6;">
+                                <div class="slider-control-label-bar horizontal"></div>
+                            </button>
+                            <input type="range" name="contrast" id="contrastSlider" value="100" min="10" max="200" step="1" oninput="setContrast(this.value)" role="slider" />
+                            <button role="button" title="increase contrast" class="slider-control" onclick="pushSlider('#contrastSlider', 1)">
+                                <div class="slider-control-label-bar horizontal"></div>
+                                <div class="slider-control-label-bar vertical"></div>
+                            </button>
+                        </div>
+                        <br>
+                        <label for="contrastSlider" id="lblContrastSlider" class="staticFontSize staticBottomMargin">0</label>
+                        <span>Adjust Contrast</span>
+                    </div>
+                    <div class="control-block d-flex flex-column justify-content-evenly aa-function" role="button">
+                        <div class="slider-block">
+                            <button role="button" title="decrease saturation" class="slider-control" onclick="pushSlider('#saturationSlider', -1)" style="line-height: 0.6;">
+                                <div class="slider-control-label-bar horizontal"></div>
+                            </button>
+                            <input type="range" name="saturation" id="saturationSlider" value="100" min="0" max="200" step="1" oninput="setSaturation(this.value)" role="slider" />
+                            <button role="button" title="increase saturation" class="slider-control" onclick="pushSlider('#saturationSlider', 1)">
+                                <div class="slider-control-label-bar horizontal"></div>
+                                <div class="slider-control-label-bar vertical"></div>
+                            </button>
+                        </div>
+                        <br>
+                        <label for="saturationSlider" id="lblSaturationSlider" class="staticFontSize staticBottomMargin">0</label>
+                        <span>Adjust Saturation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+    
+    <script src="/Scripts/bootstrap.js"></script>
+    
+    <script src="/Scripts/jquery.validate.min.js"></script>
+    <script src="/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="/Scripts/scripts.js"></script>
+    <script src="/bundles/accessibility?v=IQy-fcoEDE4YRECkoNShlD1fvBfTQzRFJXjG1_Mnh4M1"></script>
+
+
+
+    <script>
+        $(".back-to-top").css({ "display": "none" });
+        //Adds scroll to top button visibility
+
+        $(document).ready(function () {
+            var referrer = document.referrer;
+            var amountScrolled = 250;
+
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > amountScrolled) {
+                    $(".back-to-top").fadeIn('slow');
+                } else {
+                    $(".back-to-top").fadeOut('slow');
+                }
+            });
+            $(".back-to-top-button").click(function (event) {
+                event.preventDefault();
+                $("html, body").animate({ scrollTop: 0 }, 'slow');
+                return false;
+            })
+        });
+        $(".diversity-link").click(function () {
+            if ($(".diversity-overlay").css("display") == "none")
+                $(".diversity-overlay").show();
+            else
+                $(".diversity-overlay").hide();
+        })
+        $(".diversity-letter1-link").click(function () {
+            if ($(".diversity-overlay-letter1").css("display") == "none") {
+                $(".diversity-overlay-letter1").show();
+                $(".diversity-overlay").css("display", "none");
+            }
+            else {
+                $(".diversity-overlay-letter1").hide();
+            }
+        })
+        $(".diversity-letter2-link").click(function () {
+            if ($(".diversity-overlay-letter2").css("display") == "none") {
+                $(".diversity-overlay-letter2").show();
+                $(".diversity-overlay").css("display", "none");
+            }
+            else {
+                $(".diversity-overlay-letter2").hide();
+            }
+        })
+        $(".diversity-letter3-link").click(function () {
+            if ($(".diversity-overlay-letter3").css("display") == "none") {
+                $(".diversity-overlay-letter3").show();
+                $(".diversity-overlay").css("display", "none");
+            }
+            else
+                $(".diversity-overlay-letter3").hide();
+        })
+
+        $(".diversity-overlay-close").click(function () {
+            $(".diversity-overlay").hide();
+        })
+        $(".diversity-letter-close").click(function () {
+            $(".diversity-overlay-letter1").hide();
+            $(".diversity-overlay-letter2").hide();
+            $(".diversity-overlay-letter3").hide();
+            $(".diversity-overlay").css("display", "block");
+        })
+    </script>
+
+    <script>
+        $(function () {
+            $window = $(window);
+            $container = $('#nav-container');
+
+            var records = 0;
+            var startIndex = 1;
+            var lastSearch = ""
+
+            $window.resize(function () {
+                if ($window.width() >= 1005 && $window.width() <= 1200) {
+                    $container.removeClass('container').addClass('container-fluid');
+                    return;
+                }
+
+                $container.removeClass('container-fluid').addClass('container');
+                return;
+            });
+
+            var $searchBox = $("#searchBox");
+            $("#site-search").click(function (e) {
+                search($searchBox.val());
+            });
+
+            var $results = $(".search-results");
+            var $pagination = $(".pagination");
+            function search(str, start) {
+                var apiKey = "AIzaSyCMGfdDaSfjqv5zYoS0mTJnOT3e9MURWkU";
+                var cx = "003376267759955132345:5iig2gyejbk";
+                var start = (start == undefined) ? "" : "&start=" + start;
+
+                var url = "https://www.googleapis.com/customsearch/v1?key=" + apiKey + "&cx=" + cx + start + "&q=" + str.trim().replace(/ /g, "+");
+                console.log(url);
+                $.ajax({
+                    url: url,
+                    type: "GET",
+                    dataType: "json"
+                })
+
+                .done(function (json) {
+                    console.log(json);
+                    $results.append(dispalyResults(json.items));
+                    //$pagination.html(paginate(json.queries));
+                    //pageSetup();
+                    records = json.queries.request[0].totalResults;
+                    lastSearch = json.queries.request[0].searchTerms;
+                    startIndex = json.queries.request[0].startIndex;
+                })
+            }
+
+            $("#more-results").click(function () {
+                var nextTier = startIndex + 10;
+                if (nextTier < records) {
+                    search(lastSearch, nextTier, true);
+                }
+            });
+
+            /**
+                * Displays the list of search resuts
+            */
+            function dispalyResults(results) {
+                if (results === undefined) return "No results. Please revise your search and try again."
+                var html = "";
+                for (var i = 0; i < results.length; i++) {
+                    html += "<li><ul>";
+                    html += "<li class='result'><a href='" + results[i].link + "'>" + results[i].title + "</a></li>";
+                    html += "<li><a href='" + results[i].link + "'>" + results[i].link + "</a></li>";
+                    html += "<li>" + results[i].htmlSnippet.replace(/↵/g, "") + "</li>";
+                    html += "</ul></li>";
+                }
+
+                return html;
+            }
+
+            /**
+            * Builds the pagination links
+            */
+            //function paginate(results) {
+            //    var pages = Math.round(results.request[0].totalResults / 10);
+            //    var terms = results.request[0].searchTerms;
+
+            //    var html = "<ul>";
+            //    var p = 0;
+            //    for (var i = 1; i <= pages; i++) {
+            //        var start = (10 * p) + 1; p++;
+            //        html += "<li><a class='page' data-start='" + start + "' data-terms='" + terms.replace(/ /g, "+") + "'>" + i + "</a></li>";
+            //    }
+            //    html += "</ul>";
+
+            //    return html;
+            //}
+
+            /**
+            * Sets the pagination link actions
+            */
+            //function pageSetup() {
+            //    $(".page").click(function () {
+            //        search($(this).data("terms"), $(this).data("start"))
+            //    });
+            //}
+
+            // set seacrh terms from previous page.
+            var searchTerms = "";
+
+            /**
+            * Fires the initial search when the pages first loads.
+            * this is use when searching from a page other thank SearchResults
+            */
+            if (searchTerms != "") {
+                search(searchTerms.replace(/ /g, "+"));
+            }
+        });
+    </script>
+
+
+    <script>
+        let GtagId = "G-FF33KKNQP3"
+        $('head').append(`<script async src="https://www.googletagmanager.com/gtag/js?id=${GtagId}"><` + '/script>')
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', GtagId);
+    </script>
+</body>
+</html>

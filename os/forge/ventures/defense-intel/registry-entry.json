@@ -1,0 +1,22 @@
+{
+  "id": "defense-intel",
+  "name": "MUSTER",
+  "one_liner": "Defense contract tape: every DoD obligation mapped to the public company it moves, for A&D analysts, S&T desks and defense-tech investors",
+  "owner": "forge",
+  "stage": "prototype",
+  "home": [
+    "os/forge/ventures/defense-intel/"
+  ],
+  "status": {
+    "date": "2026-10-13",
+    "fact": "Prototype tape runs on live USAspending data: 20 tickers, 90 days to 2026-07-10 (DoD data posts ~90 days late), $58.0B of $137.4B DoD contract obligations mapped; 5/5 spot-checks and 3/3 ticker recomputes match. 0 customers, 0 conversations, 0 prices tested. Direct incumbents: ForcedAlpha (defense.gov, timely), HighGround ($6.5M seed, Jun 2026)",
+    "source": "os/forge/ventures/defense-intel/prototype/data/meta.json"
+  },
+  "kill_check": {
+    "date": "2026-12-15",
+    "condition": "full lead-lag test (needs consensus data) fails H1 and H2 AND 3 of 5 buy-side conversations say they already have this, OR 0 of 5 conversations would pay at any ladder price. Pre-registered before any result",
+    "source": "os/forge/ventures/defense-intel/TEST-PLAN.md"
+  },
+  "council": null,
+  "note": "needs /greenlight. Chosen by JARVIS overnight 2026-10-13 after drone-compliance died 0-7 (council/2026-10-09/VERDICT.md); wedge 2 of wiki/raw/agents/berkshire/2026-10-09-ai-native-defense.md. Name MUSTER is UNVERIFIED for trademark, domain and handles."
+}

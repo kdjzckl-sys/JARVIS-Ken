@@ -1,0 +1,64 @@
+QUEUE: would queue 52 -> C:\Users\lionelke\Downloads\JARVIS\areas\network\outbox\st-emails.json
+  + alejandro-cuadrado           [verified] Seton Hall sophomore - BBVA FX strategy
+  + anselmo-reyes                [verified] Free diving next to a Treasury algo desk
+  + ashley-teti                  [verified] Liquidnet training program to head of electronic sales
+  + brandon-vazquez              [verified] Investor relations to the sell-side
+  + christopher-gerne            [verified] Short Duration at Hudson Edge: one credit question
+  + christopher-hannon           [verified] A history degree in distressed
+  + clara-may-bradbury           [verified] Seton Hall sophomore - Corporate Banking to Credit Desk Stra
+  + dan-veru                     [verified] You already do this for Ivey students
+  + dana-peterson                [verified] Your Econ 101 professor, and mine
+  + david-fritz                  [verified] Seton Hall sophomore - your October 2 payrolls note
+  + dennis-santangelo            [verified] Morgan Stanley, Cantor, Titan: a trader's view
+  + edward-zychowicz             [verified] Hofstra SMIF to Hall Street Fund - one process question
+  + fernando-paez-gonzalez       [verified] Seton Hall sophomore - G10 FX from the treasury side
+  + gabe-russell                 [verified] Sociology into equity research
+  + gideon-pell                  [verified] Maths degree to chief risk officer
+  + hitesh-mittal                [verified] Computer science first, finance second
+  + ingrid-tierens               [verified] Not being a bystander
+  + ionut-florescu               [verified] Same toolkit, ocean to order book
+  + jessica-rabe                 [verified] Risk management at 13,000 feet
+  + jodie-gunzberg               [verified] You built the NJ room - I am in it
+  + joe-gomes                    [verified] Agricultural economics to a 16-name generalist book
+  + john-panin                   [verified] Floor clerk at Goldman to Director of NYSE S&T
+  + joseph-saluzzi               [verified] Broken Markets, thirteen years on
+  + ken-freeman                  [verified] The philosophy minor under the 4.0
+  + kevin-mcpartland             [verified] An RPI CS degree on a quant finance advisory board
+  + kimberly-unger               [verified] Human UPtions lists Seton Hall - so here I am
+  + laurie-mcmullen              [verified] Siena, First Albany, C.L. King - the whole career in one reg
+  + liam-coohill                 [verified] Raymond James to a bank-only research team
+  + lila-barker                  [verified] Global Equity Analyst at Silvercrest: coverage split
+  + mark-reichman                [verified] An international affairs degree under critical minerals
+  + matthew-burns                [verified] Municipal credit and the thing that does not show up
+  + matthew-raab                 [verified] Associate on the CEO's own coverage
+  + matthew-shea                 [verified] Research associate to named analyst
+  + michael-burgio               [verified] Aerospace and defense, from the outside
+  + michalis-onisiforou          [verified] Seton Hall sophomore - flow derivatives at BBVA
+  + mitchell-barnes              [verified] The CFA that went to Brookings instead
+  + owen-engbretson              [verified] 0.9 bp and $429 billion: a repo question
+  + pablo-rama-curiel            [verified] Seton Hall sophomore - SSAs to Financials credit
+  + petter-kolm                  [verified] Courant to Miami: the one thing to derive by hand
+  + phil-mackintosh              [verified] From KPMG chartered accountant to Nasdaq
+  + rob-fine                     [verified] Descap, 1991
+  + robert-bacon                 [verified] Leaving UBS GCM for a boutique
+  + robert-teeter                [verified] Your August 2026 Review: +9.1% beats, +2.8% moves
+  + ryuta-makino                 [verified] Semis: the capex question
+  + sander-gerber                [verified] From the AMEX options floor to the Gerber Statistic
+  + toby-shea                    [verified] Chemical engineering, Fletcher, then utilities credit
+  + tom-kerr                     [verified] DFNS: a DCF with no history to anchor it
+  + troy-prince                  [verified] Which desks open sophomore pipelines first?
+  + tyler-gellasch               [verified] Webster, and why market structure
+  + vineer-bhansali              [verified] Tail risk frameworks, from PIMCO to LongTail Alpha
+  + volodymyr-kmetyk             [verified] Seton Hall sophomore - Equity Derivatives intern to Equity &
+  + yelena-shulyatyeva           [verified] 57k, three sectors: late-cycle or not?
+
+  SKIPPED (7):
+    - aadi-thayyar: already sent 2026-09-21 -- follow up in-thread
+    - albert-savastano: already sent 2026-03-17 -- follow up in-thread
+    - anthony-rizzo: already sent 2025-11-24 -- follow up in-thread
+    - chris-bracco: already sent 2025-12-02 -- follow up in-thread
+    - david-bradley: already sent 2026-04-10 -- follow up in-thread
+    - micheal-brown: already sent 2026-09-21 -- follow up in-thread
+    - ryan-mcneilly: already sent 2025-09-23 -- follow up in-thread
+
+  HELD (119) -- guessed address, not queued. Confirm the address (set `email:`) or pass --include-pattern.

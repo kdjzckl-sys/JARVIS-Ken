@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_9sEoRbfGyBiRX5TduGdmGfJSy2n8",
+    "url": "https://auctus-website-2w1gg2jjy-alt-ego.vercel.app",
+    "inspectorUrl": "https://vercel.com/alt-ego/auctus-website/9sEoRbfGyBiRX5TduGdmGfJSy2n8",
+    "readyState": "READY",
+    "target": null,
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_9sEoRbfGyBiRX5TduGdmGfJSy2n8"
+  },
+  "message": "Deployment auctus-website-2w1gg2jjy-alt-ego.vercel.app ready.",
+  "next": [
+    {
+      "command": "vercel inspect auctus-website-2w1gg2jjy-alt-ego.vercel.app",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod",
+      "when": "Promote to production"
+    }
+  ]
+}

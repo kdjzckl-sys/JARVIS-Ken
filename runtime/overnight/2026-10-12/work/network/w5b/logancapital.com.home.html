@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<!--[if IE 6]>
+<html id="ie6" lang="en-US">
+<![endif]-->
+<!--[if IE 7]>
+<html id="ie7" lang="en-US">
+<![endif]-->
+<!--[if IE 8]>
+<html id="ie8" lang="en-US">
+<![endif]-->
+<!--[if !(IE 6) | !(IE 7) | !(IE 8)  ]><!-->
+<html lang="en-US">
+<!--<![endif]-->
+<head>
+	<meta charset="UTF-8" />
+			
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<link rel="pingback" href="https://logancapital.com/xmlrpc.php" />
+
+		<!--[if lt IE 9]>
+	<script src="https://logancapital.com/wp-content/themes/Divi/js/html5.js" type="text/javascript"></script>
+	<![endif]-->
+
+	<script type="text/javascript">
+		document.documentElement.className = 'js';
+	</script>
+
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><style id="et-divi-open-sans-inline-css">/* Original: https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800&#038;subset=latin,latin-ext&#038;display=swap *//* User Agent: Mozilla/5.0 (Unknown; Linux x86_64) AppleWebKit/538.1 (KHTML, like Gecko) Safari/538.1 Daum/4.1 */@font-face {font-family: 'Open Sans';font-style: italic;font-weight: 300;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk5hkWV4exQ.ttf) format('truetype');}@font-face {font-family: 'Open Sans';font-style: italic;font-weight: 400;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk8ZkWV4exQ.ttf) format('truetype');}@font-face {font-family: 'Open Sans';font-style: italic;font-weight: 600;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0RkxhjWV4exQ.ttf) format('truetype');}@font-face {font-family: 'Open Sans';font-style: italic;font-weight: 700;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0RkyFjWV4exQ.ttf) format('truetype');}@font-face {font-family: 'Open Sans';font-style: italic;font-weight: 800;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk0ZjWV4exQ.ttf) format('truetype');}@font-face {font-family: 'Open Sans';font-style: normal;font-weight: 300;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsiH0B4uaVc.ttf) format('truetype');}@font-face {font-family: 'Open Sans';font-style: normal;font-weight: 400;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0B4uaVc.ttf) format('truetype');}@font-face {font-family: 'Open Sans';font-style: normal;font-weight: 600;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4uaVc.ttf) format('truetype');}@font-face {font-family: 'Open Sans';font-style: normal;font-weight: 700;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsg-1x4uaVc.ttf) format('truetype');}@font-face {font-family: 'Open Sans';font-style: normal;font-weight: 800;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgshZ1x4uaVc.ttf) format('truetype');}/* User Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; rv:27.0) Gecko/20100101 Firefox/27.0 */@font-face {font-family: 'Open Sans';font-style: italic;font-weight: 300;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk5hkWV4exg.woff) format('woff');}@font-face {font-family: 'Open Sans';font-style: italic;font-weight: 400;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk8ZkWV4exg.woff) format('woff');}@font-face {font-family: 'Open Sans';font-style: italic;font-weight: 600;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0RkxhjWV4exg.woff) format('woff');}@font-face {font-family: 'Open Sans';font-style: italic;font-weight: 700;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0RkyFjWV4exg.woff) format('woff');}@font-face {font-family: 'Open Sans';font-style: italic;font-weight: 800;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk0ZjWV4exg.woff) format('woff');}@font-face {font-family: 'Open Sans';font-style: normal;font-weight: 300;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsiH0B4uaVQ.woff) format('woff');}@font-face {font-family: 'Open Sans';font-style: normal;font-weight: 400;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0B4uaVQ.woff) format('woff');}@font-face {font-family: 'Open Sans';font-style: normal;font-weight: 600;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4uaVQ.woff) format('woff');}@font-face {font-family: 'Open Sans';font-style: normal;font-weight: 700;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsg-1x4uaVQ.woff) format('woff');}@font-face {font-family: 'Open Sans';font-style: normal;font-weight: 800;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgshZ1x4uaVQ.woff) format('woff');}/* User Agent: Mozilla/5.0 (Windows NT 6.3; rv:39.0) Gecko/20100101 Firefox/39.0 */@font-face {font-family: 'Open Sans';font-style: italic;font-weight: 300;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk5hkWV4ewA.woff2) format('woff2');}@font-face {font-family: 'Open Sans';font-style: italic;font-weight: 400;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk8ZkWV4ewA.woff2) format('woff2');}@font-face {font-family: 'Open Sans';font-style: italic;font-weight: 600;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0RkxhjWV4ewA.woff2) format('woff2');}@font-face {font-family: 'Open Sans';font-style: italic;font-weight: 700;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0RkyFjWV4ewA.woff2) format('woff2');}@font-face {font-family: 'Open Sans';font-style: italic;font-weight: 800;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk0ZjWV4ewA.woff2) format('woff2');}@font-face {font-family: 'Open Sans';font-style: normal;font-weight: 300;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsiH0B4uaVI.woff2) format('woff2');}@font-face {font-family: 'Open Sans';font-style: normal;font-weight: 400;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0B4uaVI.woff2) format('woff2');}@font-face {font-family: 'Open Sans';font-style: normal;font-weight: 600;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4uaVI.woff2) format('woff2');}@font-face {font-family: 'Open Sans';font-style: normal;font-weight: 700;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsg-1x4uaVI.woff2) format('woff2');}@font-face {font-family: 'Open Sans';font-style: normal;font-weight: 800;font-stretch: normal;font-display: swap;src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgshZ1x4uaVI.woff2) format('woff2');}</style><meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<script type="text/javascript">
+			let jqueryParams=[],jQuery=function(r){return jqueryParams=[...jqueryParams,r],jQuery},$=function(r){return jqueryParams=[...jqueryParams,r],$};window.jQuery=jQuery,window.$=jQuery;let customHeadScripts=!1;jQuery.fn=jQuery.prototype={},$.fn=jQuery.prototype={},jQuery.noConflict=function(r){if(window.jQuery)return jQuery=window.jQuery,$=window.jQuery,customHeadScripts=!0,jQuery.noConflict},jQuery.ready=function(r){jqueryParams=[...jqueryParams,r]},$.ready=function(r){jqueryParams=[...jqueryParams,r]},jQuery.load=function(r){jqueryParams=[...jqueryParams,r]},$.load=function(r){jqueryParams=[...jqueryParams,r]},jQuery.fn.ready=function(r){jqueryParams=[...jqueryParams,r]},$.fn.ready=function(r){jqueryParams=[...jqueryParams,r]};</script>
+	<!-- This site is optimized with the Yoast SEO plugin v28.6 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>Logan Capital Management | Strategic Equity &amp; Fixed Income Investing</title>
+	<meta name="description" content="Logan Capital Management builds financial futures through strategic equity and fixed income investment management." />
+	<link rel="canonical" href="https://logancapital.com/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Logan Capital Management | Strategic Equity &amp; Fixed Income Investing" />
+	<meta property="og:description" content="Logan Capital Management builds financial futures through strategic equity and fixed income investment management." />
+	<meta property="og:url" content="https://logancapital.com/" />
+	<meta property="og:site_name" content="Logan Capital Management, Inc" />
+	<meta property="article:publisher" content="https://www.facebook.com/logancapitalmanagement" />
+	<meta property="article:modified_time" content="2026-07-09T00:49:28+00:00" />
+	<meta property="og:image" content="https://logancapital.com/wp-content/uploads/2024/02/banner-logo-button.jpeg" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/logancapital.com\/","url":"https:\/\/logancapital.com\/","name":"Logan Capital Management | Strategic Equity & Fixed Income Investing","isPartOf":{"@id":"https:\/\/logancapital.com\/#website"},"about":{"@id":"https:\/\/logancapital.com\/#organization"},"primaryImageOfPage":{"@id":"https:\/\/logancapital.com\/#primaryimage"},"image":{"@id":"https:\/\/logancapital.com\/#primaryimage"},"thumbnailUrl":"https:\/\/logancapital.com\/wp-content\/uploads\/2024\/02\/banner-logo-button.jpeg","datePublished":"2018-04-10T08:35:55+00:00","dateModified":"2026-07-09T00:49:28+00:00","description":"Logan Capital Management builds financial futures through strategic equity and fixed income investment management.","breadcrumb":{"@id":"https:\/\/logancapital.com\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/logancapital.com\/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/logancapital.com\/#primaryimage","url":"https:\/\/logancapital.com\/wp-content\/uploads\/2024\/02\/banner-logo-button.jpeg","contentUrl":"https:\/\/logancapital.com\/wp-content\/uploads\/2024\/02\/banner-logo-button.jpeg","width":192,"height":44},{"@type":"BreadcrumbList","@id":"https:\/\/logancapital.com\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home"}]},{"@type":"WebSite","@id":"https:\/\/logancapital.com\/#website","url":"https:\/\/logancapital.com\/","name":"Logan Capital Management, Inc","description":"","publisher":{"@id":"https:\/\/logancapital.com\/#organization"},"alternateName":"Logan Capital Management","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/logancapital.com\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/logancapital.com\/#organization","name":"Logan Capital Management, Inc.","alternateName":"Logan Capital","url":"https:\/\/logancapital.com\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/logancapital.com\/#\/schema\/logo\/image\/","url":"https:\/\/logancapital.com\/wp-content\/uploads\/2026\/07\/696-696.png","contentUrl":"https:\/\/logancapital.com\/wp-content\/uploads\/2026\/07\/696-696.png","width":696,"height":696,"caption":"Logan Capital Management, Inc."},"image":{"@id":"https:\/\/logancapital.com\/#\/schema\/logo\/image\/"},"sameAs":["https:\/\/www.facebook.com\/logancapitalmanagement","https:\/\/www.linkedin.com\/company\/logan-capital-management-inc."]}]}</script>
+	<meta name="msvalidate.01" content="D8BE4224754A80CFE923EB48F31FC047" />
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//static.addtoany.com' />
+<link rel='dns-prefetch' href='//unpkg.com' />
+<link rel='dns-prefetch' href='//kit.fontawesome.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel='dns-prefetch' href='//use.typekit.net' />
+<link rel="alternate" type="application/rss+xml" title="Logan Capital Management, Inc &raquo; Feed" href="https://logancapital.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Logan Capital Management, Inc &raquo; Comments Feed" href="https://logancapital.com/comments/feed/" />
+<style type="text/css">.brave_popup{display:none}</style><script data-no-optimize="1"> var brave_popup_data = {}; var bravepop_emailValidation=false; var brave_popup_videos = {};  var brave_popup_formData = {};var brave_popup_adminUser = false; var brave_popup_pageInfo = {"type":"front","pageID":48,"singleType":""};  var bravepop_emailSuggestions={};</script><link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://logancapital.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flogancapital.com%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://logancapital.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flogancapital.com%2F&#038;format=xml" />
+<meta content="Logan Capital Child Theme v.1.0" name="generator"/><style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 823px;--wp--style--global--wide-size: 1080px; }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='google-font-style-css' href='//fonts.googleapis.com/css?family=Lato%3A400%2C900%7CPlayfair+Display%3A400%2C700' media='all' />
+<link rel='stylesheet' id='web-fonts-css' href='https://use.typekit.net/qje6rpk.css' media='all' />
+<link rel='stylesheet' id='popup-maker-site-css' href='//logancapital.com/wp-content/uploads/pum/pum-site-styles.css?generated=1749137842?ver=24f53b51549602f68f' media='all' />
+<link rel='stylesheet' id='addtoany-css' href='https://logancapital.com/wp-content/plugins/add-to-any/addtoany.min.css?ver=24f53b51549602f68f' media='all' />
+<link rel='stylesheet' id='divi-style-parent-css' href='https://logancapital.com/wp-content/themes/Divi/style-static.min.css?ver=24f53b51549602f68f' media='all' />
+<link rel='stylesheet' id='divi-style-pum-css' href='https://logancapital.com/wp-content/themes/logan-capital/style.css?ver=24f53b51549602f68f' media='all' />
+<link rel='stylesheet' id='custom-child-style-css' href='https://logancapital.com/wp-content/themes/logan-capital/assets/css/theme.css?ver=24f53b51549602f68f' media='all' />
+<script id="addtoany-core-js-before">
+window.a2a_config=window.a2a_config||{};a2a_config.callbacks=[];a2a_config.overlays=[];a2a_config.templates={};
+
+//# sourceURL=addtoany-core-js-before
+</script>
+<script id="addtoany-core-js" defer src="https://static.addtoany.com/menu/page.js"></script>
+<script id="jquery-core-js" src="https://logancapital.com/wp-includes/js/jquery/jquery.min.js?ver=24f53b51549602f68f"></script>
+<script id="jquery-migrate-js" src="https://logancapital.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=24f53b51549602f68f"></script>
+<script id="jquery-js-after">
+jqueryParams.length&&$.each(jqueryParams,function(e,r){if("function"==typeof r){var n=String(r);n.replace("$","jQuery");var a=new Function("return "+n)();$(document).ready(a)}});
+//# sourceURL=jquery-js-after
+</script>
+<script id="addtoany-jquery-js" defer src="https://logancapital.com/wp-content/plugins/add-to-any/addtoany.min.js?ver=24f53b51549602f68f"></script>
+<script id="snazzymaps-js-js-extra">
+var SnazzyDataForSnazzyMaps = [];
+SnazzyDataForSnazzyMaps={"id":120565,"name":"Road-Map-Only","description":"Only displaying roads.","url":"https:\/\/snazzymaps.com\/style\/120565\/road-map-only","imageUrl":"https:\/\/snazzy-maps-cdn.azureedge.net\/assets\/120565-road-map-only.png?v=20170915062802","json":"[{\"featureType\":\"administrative.province\",\"elementType\":\"geometry\",\"stylers\":[{\"color\":\"#5e6069\"},{\"weight\":\"1.00\"}]},{\"featureType\":\"administrative.land_parcel\",\"elementType\":\"all\",\"stylers\":[{\"visibility\":\"on\"}]},{\"featureType\":\"landscape.man_made\",\"elementType\":\"all\",\"stylers\":[{\"visibility\":\"on\"}]},{\"featureType\":\"landscape.natural\",\"elementType\":\"all\",\"stylers\":[{\"visibility\":\"on\"}]},{\"featureType\":\"landscape.natural.terrain\",\"elementType\":\"all\",\"stylers\":[{\"visibility\":\"off\"}]},{\"featureType\":\"poi\",\"elementType\":\"all\",\"stylers\":[{\"visibility\":\"off\"}]},{\"featureType\":\"road.highway\",\"elementType\":\"geometry\",\"stylers\":[{\"color\":\"#a8a9af\"}]},{\"featureType\":\"road.highway\",\"elementType\":\"labels.icon\",\"stylers\":[{\"lightness\":\"-4\"},{\"gamma\":\"1.69\"},{\"hue\":\"#ffe200\"},{\"weight\":\"1\"},{\"visibility\":\"on\"}]},{\"featureType\":\"road.arterial\",\"elementType\":\"geometry\",\"stylers\":[{\"color\":\"#d2d2d6\"}]},{\"featureType\":\"water\",\"elementType\":\"geometry\",\"stylers\":[{\"color\":\"#69a3e7\"},{\"lightness\":\"30\"}]}]","views":362,"favorites":0,"createdBy":{"name":"Amey ","url":null},"createdOn":"2017-09-14T06:41:02.367","tags":["light","simple"],"colors":["blue","gray"]};
+//# sourceURL=snazzymaps-js-js-extra
+</script>
+<script id="snazzymaps-js-js" src="https://logancapital.com/wp-content/plugins/snazzy-maps/snazzymaps.js?ver=24f53b51549602f68f"></script>
+<script id="custom-child-script-js-extra">
+var custom_localize_script = {"admin_ajax_url":"https://logancapital.com/wp-admin/admin-ajax.php"};
+//# sourceURL=custom-child-script-js-extra
+</script>
+<script id="custom-child-script-js" src="https://logancapital.com/wp-content/themes/logan-capital/assets/js/custom.js?ver=24f53b51549602f68f"></script>
+<script id="ionicon-js" src="https://unpkg.com/ionicons@5.1.2/dist/ionicons.js"></script>
+<script id="custom-fontawesome-js" src="https://kit.fontawesome.com/06618d96c6.js"></script>
+<link rel="https://api.w.org/" href="https://logancapital.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://logancapital.com/wp-json/wp/v2/pages/48" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://logancapital.com/xmlrpc.php?rsd" />
+<link rel='shortlink' href='https://logancapital.com/' />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" /><link rel="shortcut icon" href="https://logancapital.com/wp-content/uploads/2018/04/favicon.png" /><link rel="stylesheet" id="et-core-unified-48-cached-inline-styles" href="https://logancapital.com/wp-content/et-cache/48/et-core-unified-48.min.css?ver=1791236577" /><link rel="stylesheet" id="et-core-unified-deferred-48-cached-inline-styles" href="https://logancapital.com/wp-content/et-cache/48/et-core-unified-deferred-48.min.css?ver=1791236577" /><link rel='stylesheet' id='et-shortcodes-css-css' href='https://logancapital.com/wp-content/themes/Divi/epanel/shortcodes/css/shortcodes-legacy.css?ver=24f53b51549602f68f' media='all' />
+<link rel='stylesheet' id='et-shortcodes-responsive-css-css' href='https://logancapital.com/wp-content/themes/Divi/epanel/shortcodes/css/shortcodes_responsive.css?ver=24f53b51549602f68f' media='all' />
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+/*wp_block_styles_on_demand_placeholder:6acdb33f0790c*/
+/*# sourceURL=wp-block-library-inline-css */
+</style>
+<link rel='stylesheet' id='bravepop_front_css-css' href='https://logancapital.com/wp-content/plugins/brave-popup-builder/assets/css/frontend.min.css?ver=24f53b51549602f68f' media='all' />
+
+</head>
+<body class="home wp-singular page-template-default page page-id-48 wp-theme-Divi wp-child-theme-logan-capital page-header-overlay et_pb_button_helper_class et_fixed_nav et_show_nav et_secondary_nav_enabled et_secondary_nav_only_menu et_primary_nav_dropdown_animation_fade et_secondary_nav_dropdown_animation_fade et_header_style_left et_pb_footer_columns2 et_cover_background et_pb_gutter windows et_pb_gutters3 et_pb_pagebuilder_layout et_no_sidebar et_divi_theme et-db">
+	<div id="page-container">
+
+			<div id="top-header">
+			<div class="container clearfix">
+
+			
+				<div id="et-secondary-menu">
+				<ul id="et-secondary-nav" class="menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1890"><a href="https://logancapital.com/market-commentary/">Market Commentary</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1891"><a href="https://logancapital.com/fact-sheets/">Fact Sheets</a></li>
+<li class="btn-sign-in menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1886"><a>Sign In</a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1887"><a target="_blank" href="https://wealth.emaplan.com/ema/SignIn?ema%2fria%2flogancapitalmanagement">Wealth Advisory</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2847"><a href="#brave_open_popup_2859">Schwab Alliance</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3733"><a href="https://login.orionadvisor.com/">Logan Wealth Portal</a></li>
+</ul>
+</li>
+</ul>				</div> <!-- #et-secondary-menu -->
+
+			</div> <!-- .container -->
+		</div> <!-- #top-header -->
+	
+			<div class="et_slide_in_menu_container mobile-et_slide_in_menu_container">
+			<span class="mobile-menu-close"></span>
+			
+								<div class="et_slide_menu_top">
+
+																				<div class="clear"></div>
+								<form role="search" method="get" class="et-search-form" action="https://logancapital.com/">
+					<input type="search" class="et-search-field" placeholder="Search &hellip;" value="" name="s" title="Search for:" />					<button type="submit" id="searchsubmit_header"></button>
+				</form>
+			
+										
+				</div> <!-- .et_slide_menu_top -->
+			
+			<div class="et_pb_fullscreen_nav_container">
+				
+				<ul id="mobile_menu_slide" class="et_mobile_menu">
+
+				<li id="menu-item-1889" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-48 current_page_item menu-item-1889"><a href="https://logancapital.com/" aria-current="page">Home</a></li>
+<li id="menu-item-89" class="strategies-parent menu-item menu-item-type-post_type menu-item-object-page menu-item-89"><a href="https://logancapital.com/strategies-2/">Strategies</a></li>
+<li id="menu-item-72" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-72"><a href="https://logancapital.com/team/">Team</a></li>
+<li id="menu-item-50" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-50"><a href="https://logancapital.com/news-media/">News &#038; Media</a></li>
+<li id="menu-item-656" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-656"><a href="https://logancapital.com/about/">About</a></li>
+<li id="menu-item-248" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-248"><a href="https://logancapital.com/contact-2/">Contact</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1890"><a href="https://logancapital.com/market-commentary/">Market Commentary</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1891"><a href="https://logancapital.com/fact-sheets/">Fact Sheets</a></li>
+<li class="btn-sign-in menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1886"><a>Sign In</a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1887"><a target="_blank" href="https://wealth.emaplan.com/ema/SignIn?ema%2fria%2flogancapitalmanagement">Wealth Advisory</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2847"><a href="#brave_open_popup_2859">Schwab Alliance</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3733"><a href="https://login.orionadvisor.com/">Logan Wealth Portal</a></li>
+</ul>
+</li>
+
+				</ul>
+			</div>
+		</div>
+	
+		<header id="main-header" data-height-onload="66">
+			<div class="container clearfix et_menu_container">
+							<div class="logo_container">
+					<span class="logo_helper"></span>
+					<a href="https://logancapital.com/">
+						<img src="https://logancapital.com/wp-content/uploads/2018/05/LC-Logo-Main-Website.png" alt="Logan Capital Management, Inc" id="logo" data-height-percentage="54" />
+					</a>
+				</div>
+				<div id="et-top-navigation" data-height="66" data-fixed-height="40">
+											<nav id="top-menu-nav">
+						<ul id="top-menu" class="nav"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-48 current_page_item menu-item-1889"><a href="https://logancapital.com/" aria-current="page">Home</a></li>
+<li class="strategies-parent menu-item menu-item-type-post_type menu-item-object-page menu-item-89"><a href="https://logancapital.com/strategies-2/">Strategies</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-72"><a href="https://logancapital.com/team/">Team</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-50"><a href="https://logancapital.com/news-media/">News &#038; Media</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-656"><a href="https://logancapital.com/about/">About</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-248"><a href="https://logancapital.com/contact-2/">Contact</a></li>
+</ul>						</nav>
+					
+					
+					
+										<div id="et_top_search">
+						<span id="et_search_icon"></span>
+					</div>
+					
+					<div id="et_mobile_nav_menu">
+				<div class="mobile_nav closed">
+					<span class="select_page">Select Page</span>
+					<span class="mobile_menu_bar mobile_menu_bar_toggle"></span>
+				</div>
+			</div>				</div> <!-- #et-top-navigation -->
+			</div> <!-- .container -->
+			<div class="et_search_outer">
+				<div class="container et_search_form_container">
+					<form role="search" method="get" class="et-search-form" action="https://logancapital.com/">
+					<input type="search" class="et-search-field" placeholder="Search &hellip;" value="" name="s" title="Search for:" />					</form>
+					<span class="et_close_search_field"></span>
+				</div>
+			</div>
+		</header> <!-- #main-header -->
+
+		<div id="et-main-area">
+
+<div id="main-content">
+
+
+			
+				<article id="post-48" class="post-48 page type-page status-publish hentry">
+
+				
+					<div class="entry-content">
+					<div class="et-l et-l--post">
+			<div class="et_builder_inner_content et_pb_gutters3">
+		<div class="et_pb_section et_pb_section_0 home-slide-columned-fwh-section et_pb_with_background et_pb_fullwidth_section et_section_regular" >
+				
+				
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_fullwidth_slider_0 slider-columned-fwh image-only-slider et_pb_slider et_pb_slider_no_arrows et_pb_slider_no_pagination et_slider_auto et_slider_speed_7000 et_slider_auto_ignore_hover">
+				<div class="et_pb_slides">
+					<div class="et_pb_slide et_pb_slide_0 et_pb_bg_layout_light et_pb_media_alignment_center et-pb-active-slide" data-slide-id="et_pb_slide_0">
+				
+				
+				<div class="et_pb_container clearfix">
+					<div class="et_pb_slider_container_inner">
+						
+						<div class="et_pb_slide_description">
+							<h2 class="et_pb_slide_title"><a href="/strategies/">We are invested in your long-term success.</a></h2><div class="et_pb_slide_content"><p>Logan Capital builds strong financial futures through strategic equity and fixed income investments.</p></div>
+							<div class="et_pb_button_wrapper"><a class="et_pb_button et_pb_more_button" href="/strategies/">Our Strategies</a></div>
+						</div>
+					</div>
+				</div>
+				
+				
+				
+			</div>
+			<div class="et_pb_slide et_pb_slide_1 et_pb_bg_layout_light et_pb_media_alignment_center" data-slide-id="et_pb_slide_1">
+				
+				
+				<div class="et_pb_container clearfix">
+					<div class="et_pb_slider_container_inner">
+						
+						<div class="et_pb_slide_description">
+							<h2 class="et_pb_slide_title"><a href="/strategies/">We are invested in your long-term success.</a></h2><div class="et_pb_slide_content"><p>Logan Capital builds strong financial futures through strategic equity and fixed income investments.</p></div>
+							<div class="et_pb_button_wrapper"><a class="et_pb_button et_pb_more_button" href="/strategies/">Our Strategies</a></div>
+						</div>
+					</div>
+				</div>
+				
+				
+				
+			</div>
+			<div class="et_pb_slide et_pb_slide_2 et_pb_bg_layout_light et_pb_media_alignment_center" data-slide-id="et_pb_slide_2">
+				
+				
+				<div class="et_pb_container clearfix">
+					<div class="et_pb_slider_container_inner">
+						
+						<div class="et_pb_slide_description">
+							<h2 class="et_pb_slide_title"><a href="/strategies/">We are invested in your long-term success.</a></h2><div class="et_pb_slide_content"><p>Logan Capital builds strong financial futures through strategic equity and fixed income investments.</p></div>
+							<div class="et_pb_button_wrapper"><a class="et_pb_button et_pb_more_button" href="/strategies/">Our Strategies</a></div>
+						</div>
+					</div>
+				</div>
+				
+				
+				
+			</div>
+			<div class="et_pb_slide et_pb_slide_3 et_pb_bg_layout_light et_pb_media_alignment_center" data-slide-id="et_pb_slide_3">
+				
+				
+				<div class="et_pb_container clearfix">
+					<div class="et_pb_slider_container_inner">
+						
+						<div class="et_pb_slide_description">
+							<h2 class="et_pb_slide_title"><a href="/strategies/">We are invested in your long-term success.</a></h2><div class="et_pb_slide_content"><p>Logan Capital builds strong financial futures through strategic equity and fixed income investments.</p></div>
+							<div class="et_pb_button_wrapper"><a class="et_pb_button et_pb_more_button" href="/strategies/">Our Strategies</a></div>
+						</div>
+					</div>
+				</div>
+				
+				
+				
+			</div>
+			<div class="et_pb_slide et_pb_slide_4 et_pb_bg_layout_light et_pb_media_alignment_center" data-slide-id="et_pb_slide_4">
+				
+				
+				<div class="et_pb_container clearfix">
+					<div class="et_pb_slider_container_inner">
+						
+						<div class="et_pb_slide_description">
+							<h2 class="et_pb_slide_title"><a href="/strategies/">We are invested in your long-term success.</a></h2><div class="et_pb_slide_content"><p>Logan Capital builds strong financial futures through strategic equity and fixed income investments.</p></div>
+							<div class="et_pb_button_wrapper"><a class="et_pb_button et_pb_more_button" href="/strategies/">Our Strategies</a></div>
+						</div>
+					</div>
+				</div>
+				
+				
+				
+			</div>
+			<div class="et_pb_slide et_pb_slide_5 et_pb_bg_layout_light et_pb_media_alignment_center" data-slide-id="et_pb_slide_5">
+				
+				
+				<div class="et_pb_container clearfix">
+					<div class="et_pb_slider_container_inner">
+						
+						<div class="et_pb_slide_description">
+							<h2 class="et_pb_slide_title"><a href="/strategies/">We are invested in your long-term success.</a></h2><div class="et_pb_slide_content"><p>Logan Capital builds strong financial futures through strategic equity and fixed income investments.</p></div>
+							<div class="et_pb_button_wrapper"><a class="et_pb_button et_pb_more_button" href="/strategies/">Our Strategies</a></div>
+						</div>
+					</div>
+				</div>
+				
+				
+				
+			</div>
+			
+				</div>
+				
+			</div>
+			<div class="et_pb_module et_pb_fullwidth_code et_pb_fullwidth_code_0">
+				
+				
+				
+				
+				<div class="et_pb_code_inner"><h1 class="screen-reader-text">Logan Capital Management</h1></div>
+			</div>
+				
+				
+			</div><div class="et_pb_section et_pb_section_1 et_pb_section_parallax et_pb_with_background et_section_regular" >
+				
+				<span class="et_parallax_bg_wrap"><span
+						class="et_parallax_bg et_pb_parallax_css"
+						style="background-image: url(https://logancapital.com/wp-content/uploads/2018/05/LC-Pattern-Light-Gray-3.png);"
+					></span></span>
+				
+				
+				
+				
+				<div class="et_pb_row et_pb_row_0 small-blurb-row et_pb_equal_columns">
+				<div class="et_pb_column et_pb_column_1_3 et_pb_column_0  et_pb_css_mix_blend_mode_passthrough">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_text et_pb_text_0  et_pb_text_align_left et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner">    <div class="et_pb_blurb et_pb_module et_pb_bg_layout_light et_pb_text_align_left small-blurb et_pb_blurb_position_top latest-post-home-blurb">
+      <div class="et_pb_blurb_content">
+                  <div class="et_pb_main_blurb_image et-waypoint et_pb_animation_top" style="background-image: url(https://logancapital.com/wp-content/uploads/2023/05/Prospects-in-Growth.png)">
+            <span class="et_pb_image_wrap">
+              <!-- <img decoding="async" src="https://logancapital.com/wp-content/uploads/2023/05/Prospects-in-Growth.png" alt="" class="et-waypoint et_pb_animation_top et-animated"> -->
+            </span>
+                            <div class="reference-tbl-wrap">
+                  <div class="reference-tbl">
+                      <div class="reference-tbl-cell">
+                          <img decoding="async" width="250" height="78" src="https://logancapital.com/wp-content/uploads/2018/08/latest-news-overlay.png" class="attachment-full size-full" alt="latest-news" style="display: block; margin: auto;">
+                      </div>
+                  </div>
+              </div>
+                        </div>
+                <div class="et_pb_blurb_container">
+          <h4 class="et_pb_module_header">Chris O&#8217;Keefe Reviews Q2 2026 for Dividend Performers</h4>
+          <div class="et_pb_blurb_description">
+                            <div class="blurb-content-wrap">
+                      <p>Check here for the latest articles, insights, press releases, white papers and events.</p>
+                  </div>
+              
+                            <a href="https://logancapital.com/news-media/" class="small-button smallblurb-btn et_pb_button">News & Media</a>
+                        </div>
+          </div><!-- .et_pb_blurb_description -->
+        </div>
+      </div> <!-- .et_pb_blurb_content -->
+  </div>
+			</div>
+			</div><div class="et_pb_column et_pb_column_1_3 et_pb_column_1 switch-team-img-col  et_pb_css_mix_blend_mode_passthrough">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_code et_pb_code_0 team-callout">
+				
+				
+				
+				
+				<div class="et_pb_code_inner">        <div class="callout-img-wrapper">
+          <img decoding="async" src="https://logancapital.com/wp-content/uploads/2019/02/Christopher-Keefe-Team-Callout.png"/>
+        </div>
+      
+        <div class="callout-img-wrapper">
+          <img decoding="async" src="https://logancapital.com/wp-content/uploads/2018/04/Julie-Kelly-Team-Callout.png"/>
+        </div>
+      
+        <div class="callout-img-wrapper">
+          <img decoding="async" src="https://logancapital.com/wp-content/uploads/2018/04/Karen-Beck-Team-Callout.png"/>
+        </div>
+      
+        <div class="callout-img-wrapper">
+          <img decoding="async" src="https://logancapital.com/wp-content/uploads/2018/05/Cole-Catron-Team-Callout.png"/>
+        </div>
+      
+        <div class="callout-img-wrapper">
+          <img decoding="async" src="https://logancapital.com/wp-content/uploads/2018/04/Joseph-Langella-Team-Callout.png"/>
+        </div>
+      
+</div>
+			</div><div class="et_pb_module et_pb_blurb et_pb_blurb_0 small-blurb middle-blurb random-image-blurb et_animated  et_pb_text_align_left  et_pb_blurb_position_top et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_blurb_content">
+					<div class="et_pb_main_blurb_image"><span class="et_pb_image_wrap et_pb_only_image_mode_wrap"><img fetchpriority="high" decoding="async" width="544" height="324" src="https://logancapital.com/wp-content/uploads/2018/07/team-callout-2.jpg" alt="" srcset="https://logancapital.com/wp-content/uploads/2018/07/team-callout-2.jpg 544w, https://logancapital.com/wp-content/uploads/2018/07/team-callout-2-300x179.jpg 300w" sizes="(max-width: 544px) 100vw, 544px" class="et-waypoint et_pb_animation_top et_pb_animation_top_tablet et_pb_animation_top_phone wp-image-687" /></span></div>
+					<div class="et_pb_blurb_container">
+						<h4 class="et_pb_module_header"><span>Our Talented Teammates, Your Trusted Partners</span></h4>
+						<div class="et_pb_blurb_description"><div class="do-not-remove">        <div class="blurb-content-wrap">
+
+            Our growth, value, and fixed income strategies pair established methodologies with a clear investment process.
+        </div>
+
+<a href='/team/' class='small-button smallblurb-btn et_pb_button small-btn-blurb'>Meet the Team</a></div></div>
+					</div>
+				</div>
+			</div>
+			</div><div class="et_pb_column et_pb_column_1_3 et_pb_column_2  et_pb_css_mix_blend_mode_passthrough et-last-child">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_blurb et_pb_blurb_1 small-blurb right-blurb  et_pb_text_align_left  et_pb_blurb_position_top et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_blurb_content">
+					<div class="et_pb_main_blurb_image"><span class="et_pb_image_wrap et_pb_only_image_mode_wrap"><img decoding="async" width="544" height="324" src="https://logancapital.com/wp-content/uploads/2018/05/about-callout.png" alt="" srcset="https://logancapital.com/wp-content/uploads/2018/05/about-callout.png 544w, https://logancapital.com/wp-content/uploads/2018/05/about-callout-300x179.png 300w" sizes="(max-width: 544px) 100vw, 544px" class="et-waypoint et_pb_animation_top et_pb_animation_top_tablet et_pb_animation_top_phone wp-image-324" /></span></div>
+					<div class="et_pb_blurb_container">
+						<h4 class="et_pb_module_header"><span>Consistency is Our Promise — and Our Approach</span></h4>
+						<div class="et_pb_blurb_description"><div class="do-not-remove">        <div class="blurb-content-wrap">
+
+            At Logan, we believe in consistency: in our relationships with our clients, and in the investment portfolios we manage.
+        </div>
+
+<a href='/about/' class='small-button smallblurb-btn et_pb_button'>About Us</a></div></div>
+					</div>
+				</div>
+			</div>
+			</div>
+				
+				
+				
+				
+			</div><div class="et_pb_row et_pb_row_1">
+				<div class="et_pb_column et_pb_column_1_4 et_pb_column_3  et_pb_css_mix_blend_mode_passthrough">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_image et_pb_image_0">
+				
+				
+				
+				
+				<span class="et_pb_image_wrap has-box-shadow-overlay"><div class="box-shadow-overlay"></div><img decoding="async" width="250" height="310" src="https://logancapital.com/wp-content/uploads/2024/02/Meet-Our-Strategies-v2.png" alt="" title="Meet Our Strategies v2" srcset="https://logancapital.com/wp-content/uploads/2024/02/Meet-Our-Strategies-v2.png 250w, https://logancapital.com/wp-content/uploads/2024/02/Meet-Our-Strategies-v2-242x300.png 242w" sizes="(max-width: 250px) 100vw, 250px" class="wp-image-3339" /></span>
+			</div>
+			</div><div class="et_pb_column et_pb_column_3_4 et_pb_column_4  et_pb_css_mix_blend_mode_passthrough et-last-child">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_accordion et_pb_accordion_0">
+				
+				
+				
+				
+				<div class="et_pb_toggle et_pb_module et_pb_accordion_item et_pb_accordion_item_0  et_pb_toggle_open">
+				
+				
+				
+				
+				<h5 class="et_pb_toggle_title">Introduction to Logan Capital</h5>
+				<div class="et_pb_toggle_content clearfix"><p>Stephen Lee, Principal and Portfolio Manager, and Bill Fitzpatrick, Managing Director and Portfolio Manager, share the origins of Logan Capital, the range of strategies offered and the culture that has contributed to the firm’s long-term success. <em><strong>Click below to view.</strong></em><a href="https://www.assettv.com/player/default-player/51229c92-4d5f-4ce8-abce-bf5f8c302306" target="_blank" rel="noopener noreferrer"><br /><img decoding="async" class="aligncenter" src="https://logancapital.com/wp-content/uploads/2024/02/banner-logo-button.jpeg" alt="Introduction to Logan Capital" /><br /></a></p></div>
+			</div><div class="et_pb_toggle et_pb_module et_pb_accordion_item et_pb_accordion_item_1  et_pb_toggle_close">
+				
+				
+				
+				
+				<h5 class="et_pb_toggle_title">The Catalysts Supporting the Logan International Strategy</h5>
+				<div class="et_pb_toggle_content clearfix">Bill Fitzpatrick, Managing Director &#038; Portfolio Manager at Logan Capital, discusses the current valuation gap between U.S. and international equities and the factors contributing to it. He highlights key catalysts that could shift sentiment, the role of earnings growth in revaluing international stocks, and how Logan’s international strategy is positioned for long-term opportunities. <em><strong>Click below to view.</strong></em><br />
+<br />
+<a href="https://www.assettv.com/video/catalysts-supporting-logan-international-strategy" target="_blank" rel="noopener noreferrer"><br />
+<img decoding="async" class="aligncenter" src="https://logancapital.com/wp-content/uploads/2024/02/International-AssetTV-Button.png" alt="Logan International" /><br />
+</a></div>
+			</div><div class="et_pb_toggle et_pb_module et_pb_accordion_item et_pb_accordion_item_2  et_pb_toggle_close">
+				
+				
+				
+				
+				<h5 class="et_pb_toggle_title">The Offense-Defense Mentality of Logan Core</h5>
+				<div class="et_pb_toggle_content clearfix"><p>Stephen Lee, Portfolio Manager and Principal, and William Fitzpatrick, Managing Director and Portfolio Manager, outline the roles that growth and value play in the Logan Core portfolio&#8211;a balance that generates opportunity in any market environment. <em><strong>Click below to view.</strong></em><br />
+<br />
+<a href="https://www.assettv.com/player/default-player/402507f4-f3f2-41f1-9a31-00d7290e32c5" target="_blank" rel="noopener noreferrer"><br /><img decoding="async" class="aligncenter" src="https://logancapital.com/wp-content/uploads/2024/02/Core-AssetTV-Button.png" alt="Logan Core" /><br /></a></p></div>
+			</div><div class="et_pb_toggle et_pb_module et_pb_accordion_item et_pb_accordion_item_3  et_pb_toggle_close">
+				
+				
+				
+				
+				<h5 class="et_pb_toggle_title">Diving into Dividend Performer Strategies</h5>
+				<div class="et_pb_toggle_content clearfix"><p>Chris O’Keefe, Managing Director &#038; Lead Portfolio Manager at Logan Capital, shares insights on the firm’s dividend performer strategies and how they aim to deliver consistent income and downside protection. He also discusses the role of fixed income in balanced portfolios and the flexibility offered through Logan’s ETF options. <em><strong>Click below to view.</strong></em><br />
+<br />
+<a href="https://www.assettv.com/video/diving-dividend-performer-strategies" target="_blank" rel="noopener noreferrer"><br /><img decoding="async" class="aligncenter" src="https://logancapital.com/wp-content/uploads/2024/02/DP-AssetTV-Button.png" alt="Dividend Performers" /><br /></a></p></div>
+			</div>
+			</div>
+			</div>
+				
+				
+				
+				
+			</div><div class="et_pb_row et_pb_row_2 lets-connect-section et_pb_gutters3">
+				<div class="et_pb_column et_pb_column_1_3 et_pb_column_5 connect-form-content  et_pb_css_mix_blend_mode_passthrough">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_text et_pb_text_1 lets-connect et_animated  et_pb_text_align_left et_pb_bg_layout_dark">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><h2>Let&#8217;s Connect</h2>
+<p>We would love to hear from you. Click the link to pop us a quick note; a team member will get back to you promptly.</p></div>
+			</div>
+			</div><div class="et_pb_column et_pb_column_2_3 et_pb_column_6 connect-form  et_pb_css_mix_blend_mode_passthrough et-last-child">
+				
+				
+				
+				
+				<div class="et_pb_button_module_wrapper et_pb_button_0_wrapper  et_pb_module ">
+				<a class="et_pb_button et_pb_button_0 et_pb_bg_layout_light" href="mailto:loganwebsiterequests@logancapital.com" target="_blank">Send Us a Message!</a>
+			</div>
+			</div>
+				
+				
+				
+				
+			</div>
+				
+				
+			</div><div class="et_pb_section et_pb_section_2 et_pb_section_parallax et_pb_with_background et_pb_fullwidth_section et_section_regular" >
+				
+				<span class="et_parallax_bg_wrap"><span
+						class="et_parallax_bg et_pb_parallax_css"
+						style="background-image: url(https://logancapital.com/wp-content/uploads/2019/02/Parkway_Aerial_Crop.jpg);"
+					></span></span>
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_fullwidth_image et_pb_fullwidth_image_0 et_animated et-waypoint">
+				
+				
+				
+				
+				
+			
+			</div>
+				
+				
+			</div>		</div>
+	</div>
+						</div>
+
+				
+				</article>
+
+			
+
+</div>
+
+            <footer id="main-footer">
+                
+<div class="container">
+	<div id="footer-widgets" class="clearfix">
+
+		<div class="footer-widget">
+			
+					<div id="et-footer-nav">
+
+							<ul id="menu-footer-menu" class="bottom-nav"><li id="menu-item-62" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-62"><a href="https://logancapital.com/news-media/">News &#038; Media</a></li>
+<li id="menu-item-63" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-63"><a href="/fact-sheets/">Fact Sheets</a></li>
+<li id="menu-item-1686" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1686"><a href="https://logancapital.com/market-commentary/">Market Commentary</a></li>
+<li id="menu-item-625" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-625"><a href="https://logancapital.com/disclosures/">Disclosures</a></li>
+<li id="menu-item-64" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-64"><a href="mailto:careers@logancapital.com?subject=Careers%20at%20Logan">Careers</a></li>
+<li id="menu-item-566" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-566"><a href="https://logancapital.com/contact-2/">Contact Us</a></li>
+<li id="menu-item-66" class="mutual-fund-link menu-item menu-item-type-custom menu-item-object-custom menu-item-66"><a target="_blank" href="http://logancapitalfunds.com/">Funds</a></li>
+<li id="menu-item-68" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-68"><a target="_blank" href="https://wealth.emaplan.com/ema/SignIn?ema%2fria%2flogancapitalmanagement">Wealth Advisory</a></li>
+<li id="menu-item-681" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-681"><a href="https://logancapital.com/privacy-policy/">Privacy Policy</a></li>
+<li id="menu-item-1744" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1744"><a href="https://logancapital.com/cookies-policy/">Cookies Policy</a></li>
+</ul>
+					</div> <!-- #et-footer-nav -->
+
+				<ul class="et-social-icons">
+
+	<li class="et-social-icon et-social-facebook">
+		<a href="https://www.facebook.com/Logan-Capital-Management-Inc-230187800060/" target="_blank" class="icon">
+			<span>Facebook</span>
+		</a>
+	</li>
+	<li class="et-social-icon et-social-linkedin">
+		<a href="https://www.linkedin.com/company/logan-capital-management-inc./" target="_blank" class="icon">
+			<span>Linkedin</span>
+		</a>
+	</li>
+    <li class="et-social-icon et-social-vimeo">
+        <a href="https://vimeo.com/channels/1456281" class="icon" target="_blank">
+            <span>Vimeo</span>
+        </a>
+    </li>
+</ul>
+
+		</div>
+	<div class="footer-widget sidebar-2 "><div id="custom_html-2" class="widget_text widget-odd widget-last widget-first widget-1 page-template-default fwidget et_pb_widget widget_custom_html"><div class="textwidget custom-html-widget"><a href="mailto:loganemaillist@logancapital.com" target="_blank" class="footer-mailing-list-button">
+  Join Our Mailing List
+</a></div></div></div> <!-- end .footer-widget -->	</div> <!-- #footer-widgets -->
+</div>	<!-- .container -->
+                <div id="footer-bottom">
+                    <div class="container clearfix">
+                        <div id="footer-info">This site is published for residents of the United States only. Representatives may only conduct business with residents of the states and jurisdictions in which they are properly registered. Therefore, a response to a request for information may be delayed until appropriate registration is obtained or exemption from registration is determined. Not all of services referenced on this site are available in every state and through every advisor listed. For additional information, please contact Mary Evans at mevans@logancapital.com. <br />
+<br />
+Logan Capital Management is a Pennsylvania-based investment advisor registered with the Securities and Exchange Commission under the Investment Adviser Act of 1940. <br />
+Please see disclosures tab for important information. Past performance does not guarantee future results.  
+<p>
+All rights reserved ©2018 Logan Capital Management, Inc.</div>                    </div>  <!-- .container -->
+                </div>
+            </footer> <!-- #main-footer -->
+    <!--  COOKIE BANNER BOTTOM -->
+                        <div id="cookiebanner" style="" class="cookie-layout-bottom">
+                <div class="container">
+                    <div class="cookie-banner-content">
+                        This website <a href="https://logancapital.com/cookies-policy/">uses cookies</a> to improve your experience navigating our site. By continuing to browse, you are agreeing to our use of cookies.                    </div>
+
+                    <!--span class="btn-wrap">
+                        <div class="cta-wrapper site-header-item">
+                        </div>
+                    </span-->
+                    <div class="cookie-button-wrapper">
+                        <a href="#" class="button-filled-white button header" id="cookie-button"><span><i class="fal fa-times-circle"></i></span></a>
+                    </div>
+                </div>
+            </div><!--  COOKIE BANNER BOTTOM -->
+        </div> <!-- #et-main-area -->
+    </div> <!-- #page-container -->
+            <div class="popup-holder">
+                        <style>
+                .mfp-just-a-sec-modal .mfp-content {
+                    background-image: url('https://logancapital.com/wp-content/uploads/2018/05/just-a-sec-bg.jpg');
+                }
+            </style>
+            <div id="just-a-sec-modal">
+                <div class="popup-content">
+                    <h5>Just a sec</h5>
+                    <p class="just-a-sec-content">To see the article, you will be leaving our website. You can always return by hitting the trusty back button.</p>
+                    <p class="mutual-fund-content">You are leaving the Logan Capital Management Advisor site, and entering the Logan Capital Exchange Traded Fund site</p>
+                </div>
+                <div class="popup-buttons">
+                    <a id="go-to-link" class="et_pb_button  et_pb_button_0 et_pb_module et_pb_bg_layout_light " href="#" target="_blank"><span class="just-a-sec-content">Go to the Article</span><span class="mutual-fund-content">Go to Link</span></a>
+                    <a id="close-popup" class="et_pb_button  et_pb_button_0 et_pb_module et_pb_bg_layout_light" href="#" target="_blank">Back to Logan</a>
+                </div>
+                <!-- <div class="confirmation-box">
+                    <input type="checkbox" name="just-a-sec-confirmation" id="just-a-sec-confirmation" value="1"  >got it. no need to tell me twice.                </div> -->
+            </div>
+        </div>
+                    <div class="brave_popup brave_popup--popup" id="brave_popup_2859" data-loaded="false" >
+               <!-- <p></p> -->
+               <div id="brave_popup_2859__step__0" class="brave_popup__step_wrap brave_popup__step--mobile-noContent"><div class="brave_popup__step brave_popup__step__desktop  position_center closeButton_icon brave_popup__step--boxed closeButtonPosition_inside_right has_overlay" data-nomobilecontent="true" data-scrollock="" data-width="700" data-height="450" data-popopen="false" style="z-index:99999"  data-exitanimlength="0.5" data-layout="boxed" data-position="center"><div class="brave_popup__step__inner">
+                     <div class="brave_popupSections__wrap">
+                        <div class="brave_popupMargin__wrap">
+                           <div class="brave_popup__step__close"><div class="brave_popup__close brave_popup__close--inside_right brave_popup__close--icon">
+                  <div class="brave_popup__close__button"  onclick="brave_close_popup('2859', 0, false)" onkeypress="if(event.key == 'Enter') { brave_close_popup('2859', 0, false) }"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><rect x="0" fill="none" width="20" height="20"/><g><path d="M14.95 6.46L11.41 10l3.54 3.54-1.41 1.41L10 11.42l-3.53 3.53-1.42-1.42L8.58 10 5.05 6.47l1.42-1.42L10 8.58l3.54-3.53z"/></g></svg></div>
+                  </div></div>
+                           <div class="brave_popup__step__popup"><div class="brave_popup__step__content"><div class="brave_popup__step__elements"><div class="brave_popup__elements_wrap "><div id="brave_element--NJQUl8pppJFIRnSDjQ8" class="brave_element brave_element--text ">
+                  <div class="brave_element__wrap ">
+                     <div class="brave_element__styler ">
+                        <div class="brave_element__inner" >
+                           
+                              <div class="brave_element__text_inner">Important Notice</div>
+                              
+                           
+                        </div>
+                     </div>
+                  </div>
+               </div><div id="brave_element--NJQUl8pppJFIRnSDjQ9" class="brave_element brave_element--text ">
+                  <div class="brave_element__wrap ">
+                     <div class="brave_element__styler ">
+                        <div class="brave_element__inner" >
+                           
+                              <div class="brave_element__text_inner">You are now leaving the Logan Capital's website and will be entering the Charles Schwab &amp; Co., Inc. (“Schwab”) website.
+
+Schwab is a registered broker-dealer, and is not affiliated with Logan Capital or any advisor(s) whose name(s) appear(s) on this website. Logan Capital is independently owned and operated. Schwab neither endorses nor recommends Logan Capital, unless you have been referred to us through the Schwab Advisor Network®. Regardless of any referral or recommendation, Schwab does not endorse or recommend the investment strategy of any advisor. Schwab has agreements with Logan Capital under which Schwab provides Logan Capital with services related to your account. Schwab does not review the Logan Capital website, and makes no representation regarding information contained in the Logan Capital website, which should not be considered to be either a recommendation by Schwab or a solicitation of any offer to purchase or sell any securities.</div>
+                              
+                           
+                        </div>
+                     </div>
+                  </div>
+               </div><div id="brave_element--NJQVO-3RULYOiacmSQL" class="brave_element brave_element--button  brave_element--has-click-action">
+                  <div class="brave_element__wrap">
+                     <div class="brave_element__inner">
+                        <div class="brave_element__styler">
+                           <a class="brave_element__inner_link "    onclick="brave_close_popup('2859', '0');  ">
+                              <div class="brave_element__button_text">Cancel, Go Back</div>
+                           </a>
+                        </div>
+                     </div>
+                  </div>
+               </div><div id="brave_element--NJQVU0xTiBiVfCyWRYJ" class="brave_element brave_element--button  brave_element--has-click-action">
+                  <div class="brave_element__wrap">
+                     <div class="brave_element__inner">
+                        <div class="brave_element__styler">
+                           <a class="brave_element__inner_link " onclick="" href="https://client.schwab.com/Areas/Access/Login" target="_blank"    >
+                              <div class="brave_element__button_text">Continue</div>
+                           </a>
+                        </div>
+                     </div>
+                  </div>
+               </div></div></div></div></div>
+                           
+                        </div>
+                     </div>
+                  </div><div class="brave_popup__step__overlay " ></div></div><div class="brave_popup__step brave_popup__step__mobile brave_popup__step--noContent position_center closeButton_icon brave_popup__step--boxed closeButtonPosition_inside_right has_overlay" data-width="320" data-scrollock="" data-height="480" data-popopen="false" style="z-index:99999" data-nomobilecontent="true"  data-exitanimlength="0.5" data-layout="boxed" data-position="center"><div class="brave_popup__step__inner">
+                     <div class="brave_popupSections__wrap">
+                        <div class="brave_popupMargin__wrap">
+                           <div class="brave_popup__step__close"><div class="brave_popup__close brave_popup__close--inside_right brave_popup__close--icon">
+                  <div class="brave_popup__close__button"  onclick="brave_close_popup('2859', 0, false)" onkeypress="if(event.key == 'Enter') { brave_close_popup('2859', 0, false) }"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><rect x="0" fill="none" width="20" height="20"/><g><path d="M14.95 6.46L11.41 10l3.54 3.54-1.41 1.41L10 11.42l-3.53 3.53-1.42-1.42L8.58 10 5.05 6.47l1.42-1.42L10 8.58l3.54-3.53z"/></g></svg></div>
+                  </div></div>
+                           <div class="brave_popup__step__popup"><div class="brave_popup__step__content"><div class="brave_popup__step__elements"><div class="brave_popup__elements_wrap "></div></div></div></div>
+                           
+                        </div>
+                     </div>
+                  </div><div class="brave_popup__step__overlay " ></div></div></div>            </div>
+         <script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/logan-capital/*","/wp-content/themes/Divi/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<div 
+	id="pum-2859" 
+	role="dialog" 
+	aria-modal="false"
+	class="pum pum-overlay pum-theme-2837 pum-theme-default-theme popmake-overlay click_open" 
+	data-popmake="{&quot;id&quot;:2859,&quot;slug&quot;:&quot;important-notice&quot;,&quot;theme_id&quot;:2837,&quot;cookies&quot;:[],&quot;triggers&quot;:[{&quot;type&quot;:&quot;click_open&quot;,&quot;settings&quot;:{&quot;extra_selectors&quot;:&quot;&quot;,&quot;cookie_name&quot;:null}}],&quot;mobile_disabled&quot;:null,&quot;tablet_disabled&quot;:null,&quot;meta&quot;:{&quot;display&quot;:{&quot;stackable&quot;:false,&quot;overlay_disabled&quot;:false,&quot;scrollable_content&quot;:false,&quot;disable_reposition&quot;:false,&quot;size&quot;:false,&quot;responsive_min_width&quot;:false,&quot;responsive_min_width_unit&quot;:false,&quot;responsive_max_width&quot;:false,&quot;responsive_max_width_unit&quot;:false,&quot;custom_width&quot;:false,&quot;custom_width_unit&quot;:false,&quot;custom_height&quot;:false,&quot;custom_height_unit&quot;:false,&quot;custom_height_auto&quot;:false,&quot;location&quot;:false,&quot;position_from_trigger&quot;:false,&quot;position_top&quot;:false,&quot;position_left&quot;:false,&quot;position_bottom&quot;:false,&quot;position_right&quot;:false,&quot;position_fixed&quot;:false,&quot;animation_type&quot;:false,&quot;animation_speed&quot;:false,&quot;animation_origin&quot;:false,&quot;overlay_zindex&quot;:false,&quot;zindex&quot;:false},&quot;close&quot;:{&quot;text&quot;:false,&quot;button_delay&quot;:false,&quot;overlay_click&quot;:false,&quot;esc_press&quot;:false,&quot;f4_press&quot;:false},&quot;click_open&quot;:[]}}">
+
+	<div id="popmake-2859" class="pum-container popmake theme-2837 pum-responsive pum-responsive-medium responsive size-medium">
+
+				
+				
+		
+				<div class="pum-content popmake-content" tabindex="0">
+					</div>
+
+				
+							<button type="button" class="pum-close popmake-close" aria-label="Close">
+			&#215;			</button>
+		
+	</div>
+
+</div>
+<div id="bravepop_element_tooltip"></div><div id="bravepop_element_lightbox"><div id="bravepop_element_lightbox_close" onclick="brave_lightbox_close()"></div><div id="bravepop_element_lightbox_content"></div></div>	<script type="text/javascript">
+				var et_animation_data = [{"class":"et_pb_blurb_0","style":"fade","repeat":"once","duration":"1000ms","delay":"0ms","intensity":"50%","starting_opacity":"0%","speed_curve":"ease-in-out"},{"class":"et_pb_text_1","style":"fade","repeat":"once","duration":"1000ms","delay":"0ms","intensity":"50%","starting_opacity":"0%","speed_curve":"ease-in-out"},{"class":"et_pb_fullwidth_image_0","style":"slideBottom","repeat":"once","duration":"1000ms","delay":"0ms","intensity":"50%","starting_opacity":"0%","speed_curve":"ease-in-out"}];
+				</script>
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-173483030-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-173483030-1');
+</script>            <script>
+               
+               document.addEventListener("DOMContentLoaded", function(event) {
+                  brave_popup_data[2859] = {
+                  title: 'Important Notice',
+                  type: 'popup',
+                  fonts: ["Abril Fatface"],
+                  advancedAnimation:false,
+                  hasAnimation: false,
+                  hasContAnim:  false,
+                  animationData: [{"desktop":{"elements":[],"totalDuration":0},"mobile":{"elements":[],"totalDuration":0}}],
+                  videoData: [],
+                  hasYoutube: false,
+                  hasVimeo: false,
+                  settings: {"goal":"custom","audience":{},"frequency":{},"placement":{"placementType":"sitewide"},"trigger":{"triggerType":"click"},"goalAction":{"type":"step","step":0}},
+                  close: [{"desktop":{},"mobile":{}}],
+                  forceLoad: false,
+                  forceStep: false,
+                  hasDesktopEmbed: false,
+                  hasMobileEmbed: false,
+                  hasLoginElement: false,
+                  schedule:{},
+                  parentID:false,
+                  variants: [],
+                  embedLock: false,
+                  ajaxLoad: false,
+                  ajaxLoaded: false,
+                  timers: [],
+               }
+                  brave_init_popup(2859, brave_popup_data[2859]);
+               });
+
+                        </script>
+                  <style type='text/css'>
+               #brave_popup_2859__step__0 .brave_popup__step__desktop .brave_popup__step__inner{ width: 700px;  height: 450px;margin-top:-225px;font-family:Arial;}#brave_popup_2859__step__0 .brave_popup__step__desktop .brave_element__wrap{ font-family:Arial;}#brave_popup_2859__step__0 .brave_popup__step__desktop .brave_popup__step__content{ background-color: rgba(255,255,255, 1); }#brave_popup_2859__step__0 .brave_popup__step__desktop .brave_popup__step__overlay{ background-color: rgba(0,0,0, 0.7);}#brave_popup_2859__step__0 .brave_popup__step__desktop .brave_popup__close{ font-size:24px; width:24px; color:rgba(0,0,0, 1);top:-32px}
+                        #brave_popup_2859__step__0 .brave_popup__step__desktop .brave_popup__close svg{ width:24px; height:24px;}
+                        #brave_popup_2859__step__0 .brave_popup__step__desktop .brave_popup__close svg path{ fill:rgba(0,0,0, 1);}#brave_popup_2859__step__0 #brave_element--NJQUl8pppJFIRnSDjQ8{ width: 307px;height: 65px;top: 10px;left: 202px;z-index: 0;}#brave_popup_2859__step__0 #brave_element--NJQUl8pppJFIRnSDjQ9{ width: 616px;height: 245px;top: 92px;left: 41px;z-index: 1;}#brave_popup_2859__step__0 #brave_element--NJQVO-3RULYOiacmSQL{ width: 165px;height: 40px;top: 360px;left: 72px;z-index: 2;}#brave_popup_2859__step__0 #brave_element--NJQVU0xTiBiVfCyWRYJ{ width: 165px;height: 40px;top: 362px;left: 465px;z-index: 3;}#brave_popup_2859__step__0 .brave_popup__step__mobile .brave_popup__step__inner{ width: 320px;  height: 480px;margin-top:-240px;font-family:Arial;}#brave_popup_2859__step__0 .brave_popup__step__mobile .brave_element__wrap{ font-family:Arial;}#brave_popup_2859__step__0 .brave_popup__step__mobile .brave_popup__step__content{ background-color: rgba(255,255,255, 1); }#brave_popup_2859__step__0 .brave_popup__step__mobile .brave_popup__step__overlay{ background-color: rgba(0,0,0, 0.7);}#brave_popup_2859__step__0 .brave_popup__step__mobile .brave_popup__close{ font-size:24px; width:24px; color:rgba(0,0,0, 1);top:-32px}
+                        #brave_popup_2859__step__0 .brave_popup__step__mobile .brave_popup__close svg{ width:24px; height:24px;}
+                        #brave_popup_2859__step__0 .brave_popup__step__mobile .brave_popup__close svg path{ fill:rgba(0,0,0, 1);}#brave_popup_2859__step__0 #brave_element--NJQUl8pppJFIRnSDjQ8 .brave_element__text_inner{
+            font-size: 34px;font-family: 'Abril Fatface';line-height: 1.7em;color: rgba(0,0,0, 1);}#brave_popup_2859__step__0 #brave_element--NJQUl8pppJFIRnSDjQ9 .brave_element__text_inner{
+            font-size: 12px;line-height: 1.7em;color: rgba(27,25,25, 1);}#brave_popup_2859__step__0 #brave_element--NJQVO-3RULYOiacmSQL .brave_element__styler{
+            font-size: 13px;color: rgba(255,255,255, 1);background-color: rgba(19,142,66, 1);line-height: 40px;}#brave_popup_2859__step__0 #brave_element--NJQVU0xTiBiVfCyWRYJ .brave_element__styler{
+            font-size: 13px;color: rgba(255,255,255, 1);background-color: rgba(19,80,142, 1);line-height: 40px;}            </style>
+      <script id="jquery-effects-core-js" src="https://logancapital.com/wp-includes/js/jquery/ui/effect.min.js?ver=24f53b51549602f68f"></script>
+<script id="divi-custom-script-js-extra">
+var DIVI = {"item_count":"%d Item","items_count":"%d Items"};
+var et_builder_utils_params = {"condition":{"diviTheme":true,"extraTheme":false},"scrollLocations":["app","top"],"builderScrollLocations":{"desktop":"app","tablet":"app","phone":"app"},"onloadScrollLocation":"app","builderType":"fe"};
+var et_frontend_scripts = {"builderCssContainerPrefix":"#et-boc","builderCssLayoutPrefix":"#et-boc .et-l"};
+var et_pb_custom = {"ajaxurl":"https://logancapital.com/wp-admin/admin-ajax.php","images_uri":"https://logancapital.com/wp-content/themes/Divi/images","builder_images_uri":"https://logancapital.com/wp-content/themes/Divi/includes/builder/images","et_frontend_nonce":"30391bd2da","subscription_failed":"Please, check the fields below to make sure you entered the correct information.","et_ab_log_nonce":"441acfba52","fill_message":"Please, fill in the following fields:","contact_error_message":"Please, fix the following errors:","invalid":"Invalid email","captcha":"Captcha","prev":"Prev","previous":"Previous","next":"Next","wrong_captcha":"You entered the wrong number in captcha.","wrong_checkbox":"Checkbox","ignore_waypoints":"no","is_divi_theme_used":"1","widget_search_selector":".widget_search","ab_tests":[],"is_ab_testing_active":"","page_id":"48","unique_test_id":"","ab_bounce_rate":"5","is_cache_plugin_active":"yes","is_shortcode_tracking":"","tinymce_uri":"https://logancapital.com/wp-content/themes/Divi/includes/builder/frontend-builder/assets/vendors","accent_color":"#7EBEC5","waypoints_options":{"context":[".pum-overlay"]}};
+var et_pb_box_shadow_elements = [];
+//# sourceURL=divi-custom-script-js-extra
+</script>
+<script id="divi-custom-script-js" src="https://logancapital.com/wp-content/themes/Divi/js/scripts.min.js?ver=24f53b51549602f68f"></script>
+<script id="jquery-ui-core-js-before">
+jQuery.uiBackCompat = true;
+//# sourceURL=jquery-ui-core-js-before
+</script>
+<script id="jquery-ui-core-js" src="https://logancapital.com/wp-includes/js/jquery/ui/core.min.js?ver=24f53b51549602f68f"></script>
+<script id="wp-hooks-js" src="https://logancapital.com/wp-includes/js/dist/hooks.min.js?ver=24f53b51549602f68f"></script>
+<script id="popup-maker-site-js-extra">
+var pum_vars = {"version":"1.24.0","pm_dir_url":"https://logancapital.com/wp-content/plugins/popup-maker/","ajaxurl":"https://logancapital.com/wp-admin/admin-ajax.php","restapi":"https://logancapital.com/wp-json/pum/v1","rest_nonce":null,"default_theme":"2837","debug_mode":"","disable_tracking":"","disable_url_params":"","home_url":"/","message_position":"top","core_sub_forms_enabled":"1","popups":[],"cookie_domain":"","paramNames":{"popup_id":"pid","cta":"cta","notrack":"notrack"},"analytics_enabled":"1","analytics_route":"analytics","analytics_api":"https://logancapital.com/wp-json/pum/v1"};
+var pum_sub_vars = {"ajaxurl":"https://logancapital.com/wp-admin/admin-ajax.php","message_position":"top"};
+var pum_popups = {"pum-2859":{"triggers":[],"cookies":[],"disable_on_mobile":false,"disable_on_tablet":false,"atc_promotion":null,"explain":null,"type_section":null,"theme_id":2837,"size":"medium","responsive_min_width":"0%","responsive_max_width":"100%","custom_width":"640px","custom_height_auto":false,"custom_height":"380px","scrollable_content":false,"animation_type":"fade","animation_speed":350,"animation_origin":"center top","open_sound":"none","custom_sound":"","location":"center top","position_top":100,"position_bottom":0,"position_left":0,"position_right":0,"position_from_trigger":false,"position_fixed":false,"overlay_disabled":false,"stackable":false,"disable_reposition":false,"zindex":1999999999,"close_button_delay":0,"fi_promotion":null,"close_on_form_submission":false,"close_on_form_submission_delay":0,"close_on_overlay_click":false,"close_on_esc_press":false,"close_on_f4_press":false,"disable_form_reopen":false,"disable_accessibility":false,"theme_slug":"default-theme","id":2859,"slug":"important-notice"}};
+//# sourceURL=popup-maker-site-js-extra
+</script>
+<script id="popup-maker-site-js" src="//logancapital.com/wp-content/uploads/pum/pum-site-scripts.js?defer&#038;generated=1749137842?ver=24f53b51549602f68f"></script>
+<script id="et-core-common-js" src="https://logancapital.com/wp-content/themes/Divi/core/admin/js/common.js?ver=24f53b51549602f68f"></script>
+<script id="et-shortcodes-js-js-extra">
+var et_shortcodes_strings = {"previous":"Previous","next":"Next"};
+var et_shortcodes_strings = {"previous":"Previous","next":"Next"};
+//# sourceURL=et-shortcodes-js-js-extra
+</script>
+<script id="et-shortcodes-js-js" src="https://logancapital.com/wp-content/themes/Divi/epanel/shortcodes/js/et_shortcodes_frontend.js?ver=24f53b51549602f68f"></script>
+<script id="bravepop_front_js-js-extra">
+var bravepop_global = {"loggedin":"false","isadmin":"false","referer":"","security":"498a5133b4","goalSecurity":"6df9b598b5","couponSecurity":"8493f55f99","cartURL":"","checkoutURL":"","ajaxURL":"https://logancapital.com/wp-admin/admin-ajax.php","field_required":"Required","no_html_allowed":"No Html Allowed","invalid_number":"Invalid Number","invalid_phone":"Invalid Phone Number","invalid_email":"Invalid Email","invalid_url":"Invalid URL","invalid_date":"Invalid Date","fname_required":"First Name is Required.","lname_required":"Last Name is Required.","username_required":"Username is Required.","email_required":"Email is Required.","email_invalid":"Invalid Email addresss.","pass_required":"Password is Required.","pass_short":"Password is too Short.","yes":"Yes","no":"No","login_error":"Something Went Wrong. Please contact the Site administrator.","pass_reset_success":"Please check your Email for the Password reset link.","customFonts":[],"disableGoogleFonts":"false"};
+//# sourceURL=bravepop_front_js-js-extra
+</script>
+<script id="bravepop_front_js-js" src="https://logancapital.com/wp-content/plugins/brave-popup-builder/assets/frontend/brave.js?ver=24f53b51549602f68f"></script>
+<script id="fitvids-js" src="https://logancapital.com/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/jquery.fitvids.js?ver=24f53b51549602f68f"></script>
+<script id="jquery-mobile-js" src="https://logancapital.com/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/jquery.mobile.js?ver=24f53b51549602f68f"></script>
+         <script>
+                     </script>
+      </body>
+</html>

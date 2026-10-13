@@ -16,6 +16,7 @@ How sources get in: Obsidian Web Clipper to `raw/web/`, subagent briefs to `raw/
 ### Ventures
 - [[auctus-systems-and-ops]] — AI consulting cashflow business
 - [[alt-ego]] — identity-intelligence platform (Astra / Higher-Self / Brotherhood), beta target summer/fall 2026
+- [[creator-brain]] — what we know about the Instagram creators Kenneth follows, with plays tagged per venture
 
 ### People
 - [[kenneth]] — the user. Lives in this wiki because anything I learn about him long-term ends up here.

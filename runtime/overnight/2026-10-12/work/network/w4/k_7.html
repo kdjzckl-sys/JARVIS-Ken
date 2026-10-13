@@ -1,0 +1,2158 @@
+<!doctype html >
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
+      class="">
+<head>
+    <meta charset="utf-8">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+    window._currentDevice = 'desktop';
+    window.Parameters = window.Parameters || {
+        HomeUrl: 'https://www.dominarisecurities.com/',
+
+        SystemID: 'US_DIRECT_PRODUCTION',
+        SiteAlias: '7019fc5a',
+        SiteType: atob('RFVEQU9ORQ=='),
+        PublicationDate: 'Oct 12, 2026',
+        ExternalUid: null,
+        IsSiteMultilingual: false,
+        InitialPostAlias: '',
+        InitialPostPageUuid: '',
+        InitialDynamicItem: '',
+        DynamicPageInfo: {
+            isDynamicPage: false,
+            base64JsonRowData: 'null',
+        },
+        InitialPageAlias: 'home',
+        InitialPageUuid: 'b09f174637f247e499c26806f48a5853',
+        InitialPageId: '45700640',
+        InitialEncodedPageAlias: 'aG9tZQ==',
+        InitialHeaderUuid: 'b39d03bd9f1c4d3bb493bf6c18bcb852',
+        CurrentPageUrl: '',
+        IsCurrentHomePage: true,
+        ThemeVersion: '500000',
+        DefaultPageAlias: '',
+        RemoveDID: true,
+        WidgetStyleID: null,
+        IsHeaderFixed: false,
+        IsHeaderSkinny: false,
+        StorePagesUrls: 'e30=',
+        IsNewStore: 'false',
+        StorePath: '',
+        StoreId: 'null',
+        StoreVersion: 0,
+        StoreBaseUrl: '',
+        StoreCleanUrl: true,
+        StoreDisableScrolling: true,
+        IsStoreSuspended: false,
+        showCookieNotification: false,
+        cookiesNotificationMarkup: 'null',
+        translatedPageUrl: '',
+        sidebarPosition: 'NA',
+        currentLanguage: 'en',
+        currentLocale: 'en',
+        NavItems: '{}',
+        
+        mapConsent: {
+            message: 'This content is served by a third party, {0}. If enabled, {0} may collect information about your activity.',
+            enable: 'Enable'
+        },
+        NavigationAreaParams: {
+            ShowBackToHomeOnInnerPages: true,
+            NavbarSize: -1,
+            NavbarLiveHomePage: 'https://www.dominarisecurities.com/',
+            NavbarSelector: '#dmNav:has(a)',
+            SubNavbarSelector: '#subnav_main'
+        },
+        planID: '7',
+        disableTracking: true,
+        pageType: 'FROM_SCRATCH',
+        isRuntimeServer: true,
+        isInEditor: false,
+        isInPreview: false,
+        hasNativeStore: false,
+        defaultLang: 'en',
+        hamburgerMigration: null,
+        isFlexSite: false
+    };
+
+    window.Parameters.LayoutID = {};
+    window.Parameters.LayoutID[window._currentDevice] = 6;
+    window.Parameters.LayoutVariationID = {};
+    window.Parameters.LayoutVariationID[window._currentDevice] = 5;
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Injecting site-wide to the head -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript" >
+    var _dm_gaq = {};
+    var _gaq = _gaq || [];
+    var _dm_insite = [];
+</script>
+
+
+
+
+
+
+<!-- End Injecting site-wide to the head -->
+
+
+
+
+
+<meta name="d-service-worker" content="register">
+
+
+
+<link rel="canonical" href="https://www.dominarisecurities.com/">
+
+<meta id="view" name="viewport" content="initial-scale=1, minimum-scale=1, maximum-scale=5, viewport-fit=cover">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+
+
+<link rel="apple-touch-icon"
+      href="https://irp.cdn-website.com/9ea4d189/dms3rep/multi/favicon-ds.png"/>
+
+<link rel="icon" type="image/x-icon" href="https://irp.cdn-website.com/9ea4d189/site_favicon_16_1681828676900.ico"/>
+
+
+<link rel="preconnect" href="https://irp.cdn-website.com"/>
+<link rel="preconnect" href="https://irp.cdn-website.com" crossorigin/>
+<link rel="preconnect" href="https://static.cdn-website.com"/>
+
+
+
+
+<script id='d-js-dmapi'>
+    window.SystemID = 'US_DIRECT_PRODUCTION';
+
+    if (!window.dmAPI) {
+        window.dmAPI = {
+            registerExternalRuntimeComponent: function () {
+            },
+            getCurrentDeviceType: function () {
+                return window._currentDevice;
+            },
+            runOnReady: (ns, fn) => {
+                const safeFn = dmAPI.toSafeFn(fn);
+                ns = ns || 'global_' + Math.random().toString(36).slice(2, 11);
+                const eventName = 'afterAjax.' + ns;
+
+                if (document.readyState === 'complete') {
+                    $.DM.events.off(eventName).on(eventName, safeFn);
+                    setTimeout(function () {
+                        safeFn({
+                            isAjax: false,
+                        });
+                    }, 0);
+                } else {
+                    window?.waitForDeferred?.('dmAjax', () => {
+                        $.DM.events.off(eventName).on(eventName, safeFn);
+                        safeFn({
+                            isAjax: false,
+                        });
+                    });
+                }
+            },
+            toSafeFn: (fn) => {
+                if (fn?.safe) {
+                    return fn;
+                }
+                const safeFn = function (...args) {
+                    try {
+                        return fn?.apply(null, args);
+                    } catch (e) {
+                        console.log('function failed ' + e.message);
+                    }
+                };
+                safeFn.safe = true;
+                return safeFn;
+            }
+        };
+    }
+
+    if (!window.requestIdleCallback) {
+        window.requestIdleCallback = function (fn) {
+            setTimeout(fn, 0);
+        }
+    }
+</script>
+
+
+
+
+
+
+
+
+<script id="d-js-load-css">
+/**
+ * There are a few <link> tags with CSS resource in them that are preloaded in the page
+ * in each of those there is a "onload" handler which invokes the loadCSS callback
+ * defined here.
+ * We are monitoring 3 main CSS files - the runtime, the global and the page.
+ * When each load we check to see if we can append them all in a batch. If threre
+ * is no page css (which may happen on inner pages) then we do not wait for it
+ */
+(function () {
+  let cssLinks = {};
+  function loadCssLink(link) {
+    link.onload = null;
+    link.rel = "stylesheet";
+    link.type = "text/css";
+  }
+  
+    function checkCss() {
+      const pageCssLink = document.querySelector("[id*='CssLink']");
+      const widgetCssLink = document.querySelector("[id*='widgetCSS']");
+
+        if (cssLinks && cssLinks.runtime && cssLinks.global && (!pageCssLink || cssLinks.page) && (!widgetCssLink || cssLinks.widget)) {
+            const storedRuntimeCssLink = cssLinks.runtime;
+            const storedPageCssLink = cssLinks.page;
+            const storedGlobalCssLink = cssLinks.global;
+            const storedWidgetCssLink = cssLinks.widget;
+
+            storedGlobalCssLink.disabled = true;
+            loadCssLink(storedGlobalCssLink);
+
+            if (storedPageCssLink) {
+                storedPageCssLink.disabled = true;
+                loadCssLink(storedPageCssLink);
+            }
+
+            if(storedWidgetCssLink) {
+                storedWidgetCssLink.disabled = true;
+                loadCssLink(storedWidgetCssLink);
+            }
+
+            storedRuntimeCssLink.disabled = true;
+            loadCssLink(storedRuntimeCssLink);
+
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    storedRuntimeCssLink.disabled = false;
+                    storedGlobalCssLink.disabled = false;
+                    if (storedPageCssLink) {
+                      storedPageCssLink.disabled = false;
+                    }
+                    if (storedWidgetCssLink) {
+                      storedWidgetCssLink.disabled = false;
+                    }
+                    // (SUP-4179) Clear the accumulated cssLinks only when we're
+                    // sure that the document has finished loading and the document 
+                    // has been parsed.
+                    if(document.readyState === 'interactive') {
+                      cssLinks = null;
+                    }
+                }, 0);
+            });
+        }
+    }
+  
+
+  function loadCSS(link) {
+    try {
+      var urlParams = new URLSearchParams(window.location.search);
+      var noCSS = !!urlParams.get("nocss");
+      var cssTimeout = urlParams.get("cssTimeout") || 0;
+
+      if (noCSS) {
+        return;
+      }
+      if (link.href && link.href.includes("d-css-runtime")) {
+        cssLinks.runtime = link;
+        checkCss();
+      } else if (link.id === "siteGlobalCss") {
+        cssLinks.global = link;
+        checkCss();
+      } 
+      
+      else if (link.id && link.id.includes("CssLink")) {
+        cssLinks.page = link;
+        checkCss();
+      } else if (link.id && link.id.includes("widgetCSS")) {
+        cssLinks.widget = link;
+        checkCss();
+      }
+      
+      else {
+        requestIdleCallback(function () {
+          window.setTimeout(function () {
+            loadCssLink(link);
+          }, parseInt(cssTimeout, 10));
+        });
+      }
+    } catch (e) {
+      throw e
+    }
+  }
+  window.loadCSS = window.loadCSS || loadCSS;
+})();
+</script>
+
+
+
+<script data-role="deferred-init" type="text/javascript">
+    /* usage: window.getDeferred(<deferred name>).resolve() or window.getDeferred(<deferred name>).promise.then(...)*/
+    function Def() {
+        this.promise = new Promise((function (a, b) {
+            this.resolve = a, this.reject = b
+        }).bind(this))
+    }
+
+    const defs = {};
+    window.getDeferred = function (a) {
+        return null == defs[a] && (defs[a] = new Def), defs[a]
+    }
+    window.waitForDeferred = function (b, a, c) {
+        let d = window?.getDeferred?.(b);
+        d
+            ? d.promise.then(a)
+            : c && ["complete", "interactive"].includes(document.readyState)
+                ? setTimeout(a, 1)
+                : c
+                    ? document.addEventListener("DOMContentLoaded", a)
+                    : console.error(`Deferred  does not exist`);
+    };
+</script>
+<style id="forceCssIncludes">
+    /* This file is auto-generated from a `scss` file with the same name */
+
+.videobgwrapper{overflow:hidden;position:absolute;z-index:0;width:100%;height:100%;top:0;left:0;pointer-events:none;border-radius:inherit}.videobgframe{position:absolute;width:101%;height:100%;top:50%;left:50%;transform:translateY(-50%) translateX(-50%);object-fit:fill}#dm video.videobgframe{margin:0}@media (max-width:767px){.dmRoot .dmPhotoGallery.newPhotoGallery:not(.photo-gallery-done){min-height:80vh}}@media (min-width:1025px){.dmRoot .dmPhotoGallery.newPhotoGallery:not(.photo-gallery-done){min-height:45vh}}@media (min-width:768px) and (max-width:1024px){.responsiveTablet .dmPhotoGallery.newPhotoGallery:not(.photo-gallery-done){min-height:45vh}}#dm [data-show-on-page-only]{display:none!important}#dmRoot div.stickyHeaderFix div.site_content{margin-top:0!important}#dmRoot div.stickyHeaderFix div.hamburger-header-container{position:relative}@media (min-width:768px) and (max-width:1024px){.responsiveTablet #dm .dmInner .hide-for-medium,[data-hidden-on-tablet]{display:none!important}}
+    
+
+</style>
+<style id="cssVariables" type="text/css">
+    :root {
+  --color_1: rgba(13, 37, 75, 1);
+  --color_2: rgba(0, 57, 104, 1);
+  --color_3: rgba(194, 160, 74, 1);
+  --color_4: rgba(99, 115, 129, 1);
+  --color_5: rgba(255,255,255,1);
+  --color_6: rgba(244, 246, 248, 1);
+  --color_7: rgba(34, 34, 34, 1);
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+    var isWLR = true;
+
+    window.customWidgetsFunctions = {};
+    window.customWidgetsStrings = {};
+    window.collections = {};
+    window.currentLanguage = "ENGLISH"
+    window.isSitePreview = false;
+</script>
+
+
+
+<script>
+    window.customWidgetsFunctions["85b0db3860664a28b3031e6cd70abf8c~40"] = function (element, data, api) {
+        null
+    };
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "QWx0IHRleHQ=";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.alt.text"] = atob(
+        value);
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "VGV4dCBzdHlsZQ==";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.text.style"] = atob(
+        value);
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "SW1hZ2UgcG9zaXRpb24=";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.image.position"] = atob(
+        value);
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "UmlnaHQ=";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.right"] = atob(
+        value);
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "U2VsZWN0IGltYWdl";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.select.image"] = atob(
+        value);
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "QWx0IHRleHQgaXMgaW5kZXhlZCBieSBzZWFyY2ggZW5naW5lcyBhbmQgaW1wcm92ZXMgc2l0ZSBhY2Nlc3NpYmlsaXR5LCBzbyBkZXNjcmliZSB0aGUgaW1hZ2UncyBjb250ZW50IGFzIGNvbmNpc2VseSBhbmQgY2xlYXJseSBhcyBwb3NzaWJsZS4=";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.alt.help"] = atob(
+        value);
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "UGFyYWdyYXBo";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.paragraph"] = atob(
+        value);
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "TGVmdA==";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.left"] = atob(
+        value);
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "SW1hZ2Ugc2l6ZQ==";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.image.size"] = atob(
+        value);
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "RnJhbWUgYm9yZGVy";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.border"] = atob(
+        value);
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "TGluayBJbWFnZQ==";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.link.image"] = atob(
+        value);
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "RGlzcGxheSBhbiBpbWFnZSB3aXRoIHdyYXBwZWQgdGV4dC4=";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.title"] = atob(
+        value);
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "QmFja2dyb3VuZA==";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.background"] = atob(
+        value);
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "VGV4dCAmIEltYWdl";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.widgetTitle"] = atob(
+        value);
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "WW914oCZdmUgY2hvc2VuIGEgdGVycmlmaWMgd2F5IG9mIGludGVncmF0aW5nIGltYWdlcyBhbmQgdGV4dCBpbnRvIHlvdXIgd2Vic2l0ZS4gTW92ZSB0aGUgaW1hZ2UgYW55d2hlcmUgeW91IHdhbnQgaW4gdGhpcyBjb250YWluZXIgYW5kIHRoZSB0ZXh0IHdpbGwgYXV0b21hdGljYWxseSB3cmFwIGFyb3VuZCBpdC4gWW91IGNhbiBkaXNwbGF5IGV2ZW50cyB0ZWFtIG1lbWJlcnMgbmV3IHByb2R1Y3RzIGFuZCBtb3JlIGVhc2lseSBhbmQgY3JlYXRpdmVseS4gVG8gc3RhcnQgYWRkIGFuIGltYWdlIGZyb20gdGhlIEltYWdlIFBpY2tlciBhbmQgZWRpdCBpdCBhcyB5b3Ugd291bGQgZWRpdCBhbnkgaW1hZ2UgaW4gdGhlIHN5c3RlbS4gRm9yIGV4YW1wbGUgeW91IGNhbiBsaW5rIHRoZSBpbWFnZSB0byBleGlzdGluZyBwYWdlcyBpbiB5b3VyIHNpdGUgYSB3ZWJzaXRlIFVSTCBhIHBvcHVwIG9yIGFuIGFuY2hvci4gQWZ0ZXIgeW914oCZdmUgY2hvc2VuIHRoZSBpbWFnZSBhZGQgeW91ciB0ZXh0LiBZb3UgY2FuIGFkZCB0ZXh0IHRoYXQgZGVzY3JpYmVzIHRoZSBpbWFnZSB5b3XigJl2ZSBzZWxlY3RlZCBvciBzaW1wbHkgdXNlIHRoZSBpbWFnZSBmb3IgZGVjb3JhdGl2ZSBwdXJwb3Nlcy4gXG5Zb3XigJl2ZSBjaG9zZW4gYSB0ZXJyaWZpYyB3YXkgb2YgaW50ZWdyYXRpbmcgaW1hZ2VzIGFuZCB0ZXh0IGludG8geW91ciB3ZWJzaXRlLiBNb3ZlIHRoZSBpbWFnZSBhbnl3aGVyZSB5b3Ugd2FudCBpbiB0aGlzIGNvbnRhaW5lciBhbmQgdGhlIHRleHQgd2lsbCBhdXRvbWF0aWNhbGx5IHdyYXAgYXJvdW5kIGl0LiBZb3UgY2FuIGRpc3BsYXkgZXZlbnRzIHRlYW0gbWVtYmVycyBuZXcgcHJvZHVjdHMgbW9yZSBlYXNpbHkgYW5kIGNyZWF0aXZlbHkuIFRvIHN0YXJ0IGFkZCBhbiBpbWFnZSBmcm9tIHRoZSBJbWFnZSBQaWNrZXIgYW5kIGVkaXQgaXQgYXMgeW91IHdvdWxkIGVkaXQgYW55IGltYWdlIGluIHRoZSBzeXN0ZW0uIEZvciBleGFtcGxlIHlvdSBjYW4gbGluayB0aGUgaW1hZ2UgdG8gZXhpc3RpbmcgcGFnZXMgaW4geW91ciBzaXRlIGEgd2Vic2l0ZSBVUkwgYSBwb3B1cCBvciBhbiBhbmNob3IuIEFmdGVyIHlvdeKAmXZlIGNob3NlbiB0aGUgaW1hZ2UgYWRkIHlvdXIgdGV4dC4gWW91IGNhbiBhZGQgdGV4dCB0aGF0IGRlc2NyaWJlcyB0aGUgaW1hZ2UgeW914oCZdmUgc2VsZWN0ZWQgb3Igc2ltcGx5IHVzZSB0aGUgaW1hZ2UgZm9yIGRlY29yYXRpdmUgcHVycG9zZXMu";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.default.paragraph"] = atob(
+        value);
+</script>
+
+
+<script>
+    if (!window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]) {
+        window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"] = {};
+    }
+    var value = "SW1hZ2UgYm9yZGVy";
+    window.customWidgetsStrings["85b0db3860664a28b3031e6cd70abf8c"]["tiw.image.border"] = atob(
+        value);
+</script>
+
+
+<script type="text/javascript">
+
+    var d_version = "production_6846";
+    var build = "2026-10-12T12_52_08";
+    window['v' + 'ersion'] = d_version;
+
+    function buildEditorParent() {
+        window.isMultiScreen = true;
+        window.editorParent = {};
+        window.previewParent = {};
+        try {
+            var _p = window.parent;
+            if (_p && _p.document && _p.$ && _p.$.dmfw) {
+                window.editorParent = _p;
+            } else if (_p.isSitePreview) {
+                window.previewParent = _p;
+            }
+        } catch (e) {
+
+        }
+    }
+
+    buildEditorParent();
+</script>
+
+
+
+
+<script type="text/javascript" id='d-js-jquery'
+        src="https://static.cdn-website.com/libs/jquery/jquery-3.7.0.min.js"></script>
+
+
+
+
+<!-- Injecting site-wide before scripts -->
+
+<!-- End Injecting site-wide to the head -->
+
+
+
+<script>
+    var _jquery = window.$;
+
+    var jqueryAliases = ['$', 'jquery', 'jQuery'];
+
+    jqueryAliases.forEach((alias) => {
+        Object.defineProperty(window, alias, {
+            get() {
+                return _jquery;
+            },
+            set() {
+                console.warn("Trying to over-write the global jquery object!");
+            }
+        });
+    });
+    window.jQuery.migrateMute = true;
+</script>
+
+
+
+
+<script>
+    window.cookiesNotificationMarkupPreview = 'null';
+</script>
+
+
+<script id='d-js-params'>
+    window.INSITE = window.INSITE || {};
+    window.INSITE.device = "desktop";
+
+    window.rtCommonProps = {};
+    rtCommonProps["runtimecollector.url"] = 'https://rtc.multiscreensite.com';
+    rtCommonProps["performance.tabletPreview.removeScroll"] = 'false';
+    rtCommonProps["inlineEditGrid.snap"] =true;
+    rtCommonProps["popup.insite.cookie.ttl"] = '0.5';
+    rtCommonProps["common.mapbox.token"] = 'pk.eyJ1IjoiZGFubnliMTIzIiwiYSI6ImNqMGljZ256dzAwMDAycXBkdWxwbDgzeXYifQ.Ck5P-0NKPVKAZ6SH98gxxw';
+    rtCommonProps["common.mapbox.js.override"] =false;
+    rtCommonProps["common.here.appId"] = 'iYvDjIQ2quyEu0rg0hLo';
+    rtCommonProps["common.here.appCode"] = '1hcIxLJcbybmtBYTD9Z1UA';
+    rtCommonProps["ecommerce.ecwid.script"] = 'https://app.multiscreenstore.com/script.js';
+    rtCommonProps["common.build.dist.folder"] = 'production/6846';
+    rtCommonProps["common.resources.cdn.host"] = 'https://static.cdn-website.com';
+    rtCommonProps["common.resources.folder"] = 'https://static.cdn-website.com/mnlt/production/6846';
+    rtCommonProps["common.fonts.api.v2.url"] = 'https://irp.cdn-website.com/fonts/css2?family=';
+    rtCommonProps["feature.flag.runtime.backgroundSlider.preload.slowly"] =true;
+    rtCommonProps["feature.flag.runtime.newAnimation.jitAnimation.enabled"] =true;
+    rtCommonProps["feature.flag.sites.google.analytics.gtag"] =true;
+    rtCommonProps["feature.flag.runOnReadyNewTask"] =true;
+    rtCommonProps["isAutomation.test"] =false;
+    rtCommonProps["booking.cal.api.domain"] = 'api.cal.com';
+
+    
+    rtCommonProps['common.mapsProvider'] = 'mapbox';
+    
+    rtCommonProps['common.mapsProvider.version'] = '0.52.0';
+    rtCommonProps['common.geocodeProvider'] = 'mapbox';
+    rtCommonProps['server.for.resources'] = '';
+    rtCommonProps['feature.flag.lazy.widgets'] = true;
+    rtCommonProps['feature.flag.single.wow'] = false;
+    rtCommonProps['feature.flag.disallowPopupsInEditor'] = true;
+    rtCommonProps['feature.flag.mark.anchors'] = true;
+    rtCommonProps['captcha.public.key'] = '6LffcBsUAAAAAMU-MYacU-6QHY4iDtUEYv_Ppwlz';
+    rtCommonProps['captcha.invisible.public.key'] = '6LeiWB8UAAAAAHYnVJM7_-7ap6bXCUNGiv7bBPME';
+    rtCommonProps["images.sizes.small"] =160;
+    rtCommonProps["images.sizes.mobile"] =640;
+    rtCommonProps["images.sizes.tablet"] =1280;
+    rtCommonProps["images.sizes.desktop"] =1920;
+    rtCommonProps["import.images.storage.imageCDN"] = 'https://irp.cdn-website.com/';
+    rtCommonProps["feature.flag.performance.logs"] =false;
+    rtCommonProps["site.widget.form.captcha.type"] = 'g_recaptcha';
+    rtCommonProps["friendly.captcha.site.key"] = 'FCMGSQG9GVNMFS8K';
+    rtCommonProps["cookiebot.mapbox.consent.category"] = 'marketing';
+    rtCommonProps["termly.mapbox.consent.category"] = 'performance';
+    // feature flags that's used out of runtime module (in  legacy files)
+    rtCommonProps["platform.monolith.personalization.dateTimeCondition.popupMsgAction.moveToclient.enabled"] =true;
+
+    window.rtFlags = {};
+    rtFlags["unsuspendEcwidStoreOnRuntime.enabled"] =true;
+    rtFlags["scripts.widgetCount.enabled"] =true;
+    rtFlags["fnb.animations.tracking.enabled"] =true;
+    rtFlags["ecom.ecwidNewUrlStructure.enabled"] = false;
+    rtFlags["ecom.ecwid.accountPage.repeatOrderRedirect.enabled"] = false;
+    rtFlags["ecom.ecwid.storefrontV3.enabled"] = false;
+    rtFlags["ecom.monolith.legacy.js.api.disabled.for.new.sites"] = false;
+    rtFlags["geocode.search.localize"] =false;
+    rtFlags["feature.flag.runtime.newAnimation.asyncInit.setTimeout.enabled"] =false;
+    rtFlags["twitter.heightLimit.enabled"] = true;
+    rtFlags["streamline.monolith.personalization.supportMultipleConditions.enabled"] =false;
+    rtFlags["flex.animation.design.panel.layout"] =true;
+    rtFlags["runtime.cwv.report.cls.enabled"] =false;
+    rtFlags["runtime.cwv.report.lcp.enabled"] =false;
+    rtFlags["runtime.lcp.preload.selfheal.enabled"] =true;
+    rtFlags["runtime.lcp.preload.bootstrap.enabled"] =true;
+    rtFlags["runtime.lcp.preload.monitor.enabled"] =false;
+    rtFlags["runtime.customwidget.heightpin.enabled"] =true;
+    rtFlags["runtime.customwidget.config.compare.enabled"] =true;
+    rtFlags["runtime.video.widget.lazy.enabled"] =true;
+    rtFlags["contact.form.useActiveForm"] =true;
+    rtFlags["runtime.ssr.productStore.internal.observer"] =true;
+</script>
+<script src="https://static.cdn-website.com/mnlt/production/6846/_dm/s/rt/dist/scripts/d-js-one-runtime-unified-desktop.min.js"  id="d-js-core"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="https://static.cdn-website.com/mnlt/production/6846/_dm/s/rt/dist/scripts/d-js-jquery-migrate.min.js" ></script>
+
+
+
+
+
+<script>
+    
+    $(window).bind("orientationchange", function (e) {
+        $.layoutManager.initLayout();
+        
+    });
+    $(document).resize(function () {
+        
+    });
+</script>
+
+
+
+
+
+
+<style id="hideAnimFix">
+  .dmDesktopBody:not(.editGrid) [data-anim-desktop]:not([data-anim-desktop='none']), .dmDesktopBody:not(.editGrid) [data-anim-extended] {
+    visibility: hidden;
+  }
+
+  .dmDesktopBody:not(.editGrid) .dmNewParagraph[data-anim-desktop]:not([data-anim-desktop='none']), .dmDesktopBody:not(.editGrid) .dmNewParagraph[data-anim-extended] {
+    visibility: hidden !important;
+  }
+
+  #dmRoot:not(.editGrid) .flex-element [data-anim-extended] {
+    visibility: hidden;
+  }
+
+</style>
+
+
+
+<style id="criticalCss">
+    @charset "UTF-8";*,.dmPopup,:after,:before{box-sizing:border-box}@media (min-width:768px) and (max-width:1024px){.responsiveTablet #dm .dmInner .hide-for-medium,[data-hidden-on-tablet]{display:none!important}}.display_None,.dmPopupMask{display:none}:root{--color_1:rgba(13, 37, 75, 1);--color_2:rgba(0, 57, 104, 1);--color_3:rgba(194, 160, 74, 1);--color_4:rgba(99, 115, 129, 1);--color_5:rgba(255,255,255,1);--color_6:rgba(244, 246, 248, 1);--color_7:rgba(34, 34, 34, 1)}.dmInner{min-height:100vh!important;position:relative}.dmPopup,.dmPopupMask{position:fixed;left:0}.dmDisplay_None{display:none!important}#dm .dmWidget .icon{font-size:26px}body.dmRoot #dm .dmOuter .dmInner .dmWidget .icon.hasFontIcon{height:26px;margin-top:-13px;line-height:normal;text-align:center;background-image:none}.dmRoot .hasFontIcon{background-image:none!important}.dmPopupMask{margin:0;width:10px;z-index:1000000999;top:0}#dmRoot .dmPopup,.dmPopup,.dmPopupClose:before,[data-display-type=block]{display:block}.dmPopup{text-align:left;top:10px;width:93%;z-index:1000009999!important;background:#f5f5f5;overflow-y:auto;height:100%}.dmPopup .dmPopupTitle{text-align:left;font:700 19px Helvetica,Arial;margin:20px 20px 35px;color:#999}#dmPopup{opacity:0}.dmPopupClose,.dmPopupClose:before{position:absolute;visibility:visible}.dmPopupClose{border-radius:25px;width:27px;height:27px;top:12px;right:12px;z-index:1;background-color:rgba(255,255,255,.4)}.dmPopupClose:before{font-size:20px;color:#000;top:3px;right:3px}body.dmDesktopBody:not(.mac) .data::-webkit-scrollbar{width:5px;height:5px}body.dmDesktopBody:not(.mac) .data::-webkit-scrollbar-track{background:rgba(0,0,0,.1)}body.dmDesktopBody:not(.mac) .data::-webkit-scrollbar-thumb{background:#c8c8c8;box-shadow:inset 0 1px 2px #454545;border-radius:45px}.dmRespRow.fullBleedMode>.dmRespColsWrapper{width:100%!important;max-width:100%!important}.dmRespRow.fullBleedMode{padding-left:0!important;padding-right:0!important}#dm .dmInner .dmWidget,#dm .dmRespRow.dmRespRowNoPadding,.dmContent,.dmInner ul:not(.defaultList),.dmRespRow.dmRespRowNoPadding,DIV.dmBody{padding:0}#dm .dmRespRow .dmRespColsWrapper{display:flex}#dm .dmInner .dmWidget.align-center,.align-center{margin-left:auto;margin-right:auto}body.fix-mobile-scrolling{overflow:initial}#hcontainer[has-shadow=true]{position:relative;z-index:1}#dmRoot{-webkit-text-decoration-skip-ink:none;text-decoration-skip-ink:none}@media (max-width:767px){#dmRoot.responsiveTablet #dm .dmInner .hide-for-small{display:none!important}}@media (min-width:1025px) and (max-width:1399px){[data-hidden-on-desktop]{display:none!important}}body{-webkit-overflow-scrolling:touch}@media (min-width:1025px){#dmRoot.responsiveTablet #dm .dmInner .hide-for-large{display:none!important}:root{--btn-text-font-size:15px}}@media (min-width:768px) and (max-width:1024px){#dmRoot.responsiveTablet #dm .dmInner .hide-for-medium,[data-hidden-on-tablet]{display:none!important}:root{--btn-text-font-size:15px}}nav{display:block}html{font-family:Source Sans Pro;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}strong{font-weight:700}hr{box-sizing:content-box;height:0}img{border:0;max-width:100%;-ms-interpolation-mode:bicubic;display:inline-block}svg:not(:root){overflow:hidden}button{font-family:inherit;font-size:100%;margin:0;line-height:normal;text-transform:none;-webkit-appearance:button}button::-moz-focus-inner{border:0;padding:0}.dmRespRow{padding-top:15px;padding-bottom:15px}.dmRespRow:after,.dmRespRow:before{content:" ";display:table}.dmRespRow:after{clear:both}.dmRespRow,.dmRespRow .dmRespColsWrapper{max-width:960px;position:relative;margin:0 auto;width:100%}@media screen and (min-width:1200px){.rows-1200 .dmRespRow:not(.fullBleedMode) .dmRespColsWrapper{max-width:1200px}}.dmRespRow .dmRespCol{position:relative;width:100%;display:inline-block;vertical-align:top;float:left}.dmRespRow .dmRespCol>*{max-width:100%}.dmDesktopBody .dmRespRow .large-2{position:relative;width:16.66667%}.dmDesktopBody .dmRespRow .large-6{position:relative;width:50%}.dmDesktopBody .dmRespRow .large-8{position:relative;width:66.66667%}.dmDesktopBody .dmRespRow .large-12{position:relative;width:100%}[class*=" dm-common-icons-"]{speak:none;font-style:normal;font-weight:400;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-family:dm-common-icons!important}.dm-common-icons-close:before{content:""}#dm div.dmContent [class*=" icon-"],[class*=" icon-"]{font-family:FontAwesome!important;font-weight:400;font-style:normal;text-decoration:inherit;-webkit-font-smoothing:antialiased}[class*=" icon-"]:before{text-decoration:none;display:inline-block;speak:none}a [class*=" icon-"]{display:inline}[class*=" icon-"]{display:inline;width:auto;height:auto;line-height:normal;vertical-align:baseline;background-image:none;background-position:0 0;background-repeat:repeat;margin-top:0}.icon-star:before{content:""}.icon-angle-right:before{content:""}.icon-angle-down:before,.icon-angle-right:before{mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20640%201792'%3E%3Cpath%20transform='translate(0,1536)%20scale(1,-1)'%20d='M595%20576q0%20-13%20-10%20-23l-466%20-466q-10%20-10%20-23%20-10t-23%2010l-50%2050q-10%2010%20-10%2023t10%2023l393%20393l-393%20393q-10%2010%20-10%2023t10%2023l50%2050q10%2010%2023%2010t23%20-10l466%20-466q10%20-10%2010%20-23z'/%3E%3C/svg%3E") no-repeat center/contain}.icon-angle-down:before{content:"";width:.643em;mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201152%201792'%3E%3Cpath%20transform='translate(0,1536)%20scale(1,-1)'%20d='M1075%20800q0%20-13%20-10%20-23l-466%20-466q-10%20-10%20-23%20-10t-23%2010l-466%20466q-10%2010%20-10%2023t10%2023l50%2050q10%2010%2023%2010t23%20-10l393%20-393l393%20393q10%2010%2023%2010t23%20-10l50%20-50q10%20-10%2010%20-23z'/%3E%3C/svg%3E") no-repeat center/contain}#dm .dmRespRow .dmRespCol>.dmWidget{overflow:initial}@media (min-width:768px){#dm .dmRespRow .dmRespCol>.dmWidget{width:280px;max-width:100%}}@media (max-width:767px){#dm .dmInner .dmWidget{width:100%}}#dm .dmInner .dmWidget:not(.displayNone){display:inline-block}#dm .dmInner .dmWidget:not(.flexButton):not(.displayNone)[data-display-type=block]{display:block}#dm .dmInner .dmWidget{text-decoration:none;margin:10px 0;clear:both;position:relative;text-align:center;line-height:22px;box-shadow:none;background-image:none;height:auto;border-style:solid;white-space:nowrap}#dm .dmInner .dmWidget:after{content:"";display:inline-block;height:100%;vertical-align:middle;width:0;margin-right:-.25em}#dm .dmInner .dmWidget .iconBg{position:absolute;left:0;width:50px;top:50%;margin-top:-13px}#dm .dmWidget .text{display:inline-block;vertical-align:middle;font-size:1.125em;line-height:normal;white-space:normal;padding:10px 7px;max-width:98%}p.rteBlock{margin:0}[dmle_extension=ssrimageslider]{height:410px}#dm .header-over-content .dmHeaderContainer{position:absolute;z-index:101;width:100%}[dmle_extension^=ssr]{display:block}#dm [blog-posts-feature-flag=true][dmle_extension=internal_blog_list][visible-post-lines="0"] .postDescription,#dm [dmle_extension=internal_blog_list][visible-post-lines="0"] .postDescription{display:none}.dmNewParagraph[data-version] .text-align-left{text-align:left!important}.dmNewParagraph[data-version]{line-height:initial}.dmNewParagraph[data-version] [class*=size-]{width:auto!important;height:auto!important}.dmNewParagraph[data-version] h2,.dmNewParagraph[data-version] p{margin-top:0;margin-bottom:0}.imageWidget{position:relative}.imageWidget a{font-style:italic;text-align:center}#dm .postText *,#dm [list-layout=layout4][text-align=left] .postText *{text-align:left}.imageWidget img[width][height]{height:auto}#dm .postArticle .postDescription{overflow:hidden;line-height:1.4em;word-break:break-word}#dm [blog-posts-feature-flag=true] .postDescription{max-height:5.5em;color:#747474}#dm [list-layout=layout4] .postArticle .postDescription{font-size:15px}@media (max-width:767px){.dmRoot #dm [list-layout=layout4] .postDescription{font-size:14px;margin-bottom:15px;padding:0}}img[width][height]{height:auto}*{border:0 solid #333;scrollbar-arrow-color:#fff;scrollbar-track-color:#F2F2F2;scrollbar-face-color:silver;scrollbar-highlight-color:silver;scrollbar-3dlight-color:silver;scrollbar-shadow-color:silver;scrollbar-darkshadow-color:silver;scrollbar-width:12px}body{width:100%;overflow:hidden;-webkit-text-size-adjust:100%!important;-ms-text-size-adjust:100%!important}A IMG{border:none}h2,h3,ul{margin-left:0;margin-right:0}.dmInner *{-webkit-font-smoothing:antialiased}a,img,li,ul{vertical-align:top}#iscrollBody,#site_content{position:relative}.dmOuter{word-wrap:break-word}.dmInner{min-width:768px!important;font-size:16px;background:#fff;color:#666}.dmDesktopBody .dmInner{min-width:960px}.dmInner a{color:#463939}.dmHeader{background:#68ccd1;color:#666;text-align:center;position:relative;width:100%;max-width:100%}DIV.dmBody{clear:both}.dmContent{margin:0}#site_content ul:not(.defaultList){-webkit-padding-start:0;-moz-padding-start:0;list-style-position:inside}#innerBar{position:relative;height:36px;width:100%;font-size:20px;margin:0;z-index:80}.dmRespRowsWrapper{max-width:960px;margin:0 auto}.dmRespCol>[dmle_extension]:not(:first-child){margin-top:10px}.dmLargeBody .imageWidget:not(.displayNone){display:inline-block;max-width:100%}.imageWidget:not(.displayNone) img{width:100%}h3{font-weight:400;font-size:23px}#dm .dmRespColsWrapper{display:block}.dmNewParagraph{text-align:left;margin:8px 0;padding:2px 0}.dmLargeBody .dmRespRowsWrapper>.dmRespRow .dmRespCol,.dmLargeBody .fHeader .dmRespRow .dmRespCol{padding-left:.75%;padding-right:.75%}.dmLargeBody .dmRespRowsWrapper>.dmRespRow .dmRespCol:first-child,.dmLargeBody .fHeader .dmRespRow .dmRespCol:first-child{padding-left:0;padding-right:1.5%}.dmLargeBody .dmRespRowsWrapper>.dmRespRow .dmRespCol:last-child,.dmLargeBody .fHeader .dmRespRow .dmRespCol:last-child{padding-right:0;padding-left:1.5%}.dmLargeBody .dmRespRowsWrapper>.dmRespRow .dmRespCol:only-child{padding-left:0;padding-right:0}#innerBar.lineInnerBar{display:table;width:100%;box-shadow:none;-webkit-box-shadow:none;-moz-box-shadow:none;font-size:20px;margin-top:30px;margin-bottom:30px;background-color:transparent;color:#666}#innerBar .titleLine{display:table-cell;vertical-align:middle;width:50%}.dmPageTitleRow:not(#innerBar){display:none}.titleLine hr{min-height:1px;background-color:rgba(102,102,102,.2)}.dmStandardDesktop{display:block}#dmFirstContainer .dmRespRowsWrapper:after,#dmFirstContainer .dmRespRowsWrapper:before{content:"";display:table}.dmInner a{outline:0;vertical-align:inherit}.dmLinksMenu>ul{display:block;margin:0;font-size:inherit}.dmStandardDesktop{margin:0 auto}.dmSpacer{border:0;height:15px}body{background-color:#eee}.main-navigation.unifiednav{-js-display:flex;display:flex;justify-content:flex-start;align-items:stretch;overflow:visible}.main-navigation.unifiednav ul{list-style:none;padding:0;margin:0;font-size:1rem}.main-navigation.unifiednav .unifiednav__container{-js-display:flex;display:flex;justify-content:flex-start;list-style:none}.main-navigation.unifiednav .unifiednav__container>.unifiednav__item-wrap{-js-display:flex;display:flex;justify-content:flex-start;position:relative;font-weight:400}.main-navigation.unifiednav .unifiednav__container:not([data-depth])>.unifiednav__item-wrap::after,.main-navigation.unifiednav .unifiednav__container:not([data-depth])>.unifiednav__item-wrap::before{content:'';align-self:center;font-weight:700}.main-navigation.unifiednav .unifiednav__container>.unifiednav__item-wrap>.unifiednav__item{-js-display:flex;display:flex;justify-content:flex-start;align-items:center;flex-direction:row;color:inherit;text-decoration:none;position:relative;padding:12px 15px;margin:0;font-weight:inherit;letter-spacing:.03em}.main-navigation.unifiednav .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item{padding:0 15px}.main-navigation.unifiednav .unifiednav__container>.unifiednav__item-wrap>.unifiednav__item .nav-item-text{white-space:nowrap}.main-navigation.unifiednav .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item .nav-item-text::after,.main-navigation.unifiednav .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item .nav-item-text::before{content:'';width:100%;height:0;border:0 solid transparent;border-top-color:currentColor;display:block;opacity:0}.main-navigation.unifiednav .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item.dmNavItemSelected .nav-item-text::after,.main-navigation.unifiednav .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item.dmNavItemSelected .nav-item-text::before{opacity:1}.main-navigation.unifiednav.effect-bottom{padding:calc(12px - .2em - 2px) 15px}.main-navigation.unifiednav.effect-bottom .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item .nav-item-text::after,.main-navigation.unifiednav.effect-bottom .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item .nav-item-text::before{transform:scaleX(0);border-top-width:2px}.main-navigation.unifiednav.effect-bottom .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item .nav-item-text::after{margin-top:.2em}.main-navigation.unifiednav.effect-bottom .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item .nav-item-text::before{margin-bottom:.2em;border-top-color:transparent}.main-navigation.unifiednav.effect-bottom .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item.dmNavItemSelected .nav-item-text::after,.main-navigation.unifiednav.effect-bottom .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item.dmNavItemSelected .nav-item-text::before{transform:scaleX(1)}.main-navigation.unifiednav .unifiednav__container .unifiednav__item:not(.unifiednav__item_has-sub-nav) .icon{display:none}.main-navigation.unifiednav .unifiednav__container[data-depth]{position:absolute;top:0;left:0;flex-direction:column;opacity:0;z-index:100;background-color:#faf9f9}.main-navigation.unifiednav .unifiednav__container[data-depth='0']{top:100%;transform:translateY(-10px)}.main-navigation.unifiednav:not(.unifiednav_vertical) .unifiednav__container[data-depth='0']{left:15px}.main-navigation.unifiednav .unifiednav__container>.unifiednav__item-wrap .unifiednav__container>.unifiednav__item-wrap{flex-direction:column}.main-navigation.unifiednav .unifiednav__container[data-depth]>.unifiednav__item-wrap .unifiednav__item{padding:15px 30px 15px 15px;margin:0}.main-navigation.unifiednav .unifiednav__container[data-depth]>.unifiednav__item-wrap:not(:last-child)::after{content:''!important;width:100%;height:0;color:#ececec;align-self:center;border:0 solid currentColor}.main-navigation.unifiednav[layout-sub=submenu_horizontal_1] .unifiednav__container[data-depth]{color:#999}.main-navigation.unifiednav .unifiednav__container>.unifiednav__item-wrap>.unifiednav__item.unifiednav__item_has-sub-nav .icon{display:initial;padding-left:10px;margin-left:0}.main-navigation.unifiednav:not(.unifiednav_vertical)>.unifiednav__container{justify-content:inherit}#dm .p_hfcontainer nav.main-navigation.unifiednav{min-width:9em!important;text-align:initial!important}#dm .main-navigation.unifiednav .unifiednav__container[data-depth]{background-color:transparent}#dm .main-navigation.unifiednav[layout-sub=submenu_horizontal_1] .unifiednav__container[data-depth]{background-color:#faf9f9}#dm .main-navigation.unifiednav .unifiednav__container[data-depth]>.unifiednav__item-wrap:not(:last-child)::after{color:#d1d1d1}#dm .main-navigation.unifiednav:not([data-nav-structure=VERTICAL])>.unifiednav__container{flex-wrap:wrap;justify-content:inherit}#dm .main-navigation.unifiednav:not([data-nav-structure=VERTICAL])>.unifiednav__container .nav-item-text::before{text-align:left}#dm .main-navigation.unifiednav:not([data-nav-structure=VERTICAL]) .unifiednav__container:not([data-depth])>.unifiednav__item-wrap:not(:last-child)::after,#dm .main-navigation.unifiednav:not([data-nav-structure=VERTICAL]) .unifiednav__container:not([data-depth])>.unifiednav__item-wrap:not(:last-child)::before,#dm .main-navigation.unifiednav:not([data-nav-structure=VERTICAL])[data-divider]:not([data-direction=RIGHT]) .unifiednav__container:not([data-depth])>.unifiednav__item-wrap:not(:last-child)::before{content:''}#dm .main-navigation.unifiednav:not([data-nav-structure=SPLIT]) .unifiednav__container:not([data-depth])>.unifiednav__item-wrap:last-child .unifiednav__container[data-depth='0']{left:auto;right:0}#dm .dmBody .dmRespRowsWrapper{max-width:none;background-color:transparent}.dmLargeBody .dmRespRow{width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:40px;padding-right:40px}.dm-bfs.dm-layout-home div.dmInner{background-color:#fff}.dmStandardDesktop .dmHeader{background-color:#68ccd1;max-width:100%}.standardHeaderLayout .dmHeader{float:none;display:block;height:auto}#dm div.dmRespCol>*{line-height:normal}#dm div.dmInner{line-height:initial}#dm div.dmInner h2,#dm div.dmInner h3{font-family:Montserrat,"Montserrat Fallback"}#dm DIV.dmInner{background-repeat:no-repeat;background-image:url(https://irt-cdn.multiscreensite.com/ce0bb35f932b47bb809d0e37905542ba/dms3rep/multi/site_background_education-2087x1173.jpg);background-size:cover;background-position:50% 0}#dm div.dmOuter div.dmInner{background-position:center center;background-repeat:repeat;background-size:auto}#dm .d-page-1716942098 DIV.dmInner,#dm .dmBody div.u_1728072476{background-repeat:no-repeat!important;background-size:cover!important}#dm div.dmInner,#dm div.dmInner .dmRespCol{font-weight:300;color:rgba(147,147,147,1);font-size:16px}.dmLargeBody .dmBody .dmRespRowsWrapper{background-color:transparent}#dm .dmRespCol div.dmNewParagraph,#dm div.dmInner,#dm div.dmInner .dmRespCol{color:var(--color_4);font-family:NeueHaasDisplayRoman}#dm div.dmContent h3{text-shadow:none}#dm div.dmNewParagraph p{color:#394154;direction:ltr;font-family:NeueHaasDisplayRoman;font-weight:400;font-style:normal;text-decoration:none;line-height:1.5}#dm div.dmContent h2,#dm div.dmContent h3{color:#394154;direction:ltr;font-family:NeueHaasDisplayMediu;font-weight:400;font-style:normal;text-transform:none}#dm div.dmContent h2{text-decoration:none}#dm div.dmContent .dmNewParagraph[data-version] h2{text-decoration:inherit}#dm div.dmContent .dmNewParagraph[data-version] h2 *,#dm div.dmContent h3{text-decoration:none}#dm#dm#dm .dehIpu.dehIpu,#dm#dm#dm .fHurfU.fHurfU{max-width:600px!important;line-height:1.3em!important}.eJPMgs{border:1px solid #D9DBE9!important;border-radius:8px!important}.doHncD{border-radius:0 0 8px 8px!important}#dm DIV.dmOuter DIV.dmInner{background-image:none;background-color:rgba(255,255,255,1)}#dm div.dmContent h3,#dm div.dmNewParagraph p{font-size:24px}#dm div.dmContent h2,#dm div.dmContent h3{line-height:1.5}#dm div.dmContent h2{font-size:28px}#dm div.dmContent h3{font-size:20px}@media all{:root{--btn-text-direction:ltr;--btn-border-r-color:var(--btn-border-color);--btn-border-l-color:var(--btn-border-color);--btn-border-b-width:var(--btn-border-width);--btn-border-width:1px;--btn-border-radius:50px;--btn-border-t-width:var(--btn-border-width);--btn-border-tl-radius:var(--btn-border-radius);--btn-border-br-radius:var(--btn-border-radius);--btn-border-bl-radius:var(--btn-border-radius);--btn-bg-color:rgb(147, 147, 147);--btn-border-color:rgba(0, 0, 0, 0);--btn-border-tr-radius:var(--btn-border-radius);--btn-border-r-width:var(--btn-border-width);--btn-border-b-color:var(--btn-border-color);--btn-border-l-width:var(--btn-border-width);--btn-border-t-color:var(--btn-border-color);--btn-text-align:center;--btn-text-color:rgb(255, 255, 255);--btn-text-decoration:none;--btn-text-font-weight:400;--btn-icon-color:rgb(247, 247, 247);--btn-icon-fill:rgb(247, 247, 247);--btn-icon-wrpr-display:none;--btn-hover-border-b-color:var(--btn-hover-border-color);--btn-hover-bg:rgb(65, 67, 69);--btn-hover-border-t-color:var(--btn-hover-border-color);--btn-hover-border-r-color:var(--btn-hover-border-color);--btn-hover-border-l-color:var(--btn-hover-border-color);--btn-hover-border-color:rgb(65, 67, 69);--btn-hover-text-color:var(--btn-text-color);--btn-hover-text-font-weight:var(--btn-text-font-weight);--btn-hover-text-decoration:var(--btn-text-decoration);--btn-hover-text-font-style:var(--btn-text-font-style)}}@media (min-width:0px) and (max-width:767px){:root{--btn-text-font-size:15px}}#dm .dmWidget:not([data-buttonstyle]){border-radius:50px}#dm .dmWidget:not([data-buttonstyle]) .text{padding:10px 0}#dm .dmWidget:not([data-buttonstyle]) .iconBg{display:none}#dm div.dmInner #site_content .dmWidget{background-color:var(--btn-bg-color);border-color:var(--btn-border-color);border-bottom-color:var(--btn-border-b-color);border-left-color:var(--btn-border-l-color);border-right-color:var(--btn-border-r-color);border-top-color:var(--btn-border-t-color);border-radius:var(--btn-border-radius);border-bottom-left-radius:var(--btn-border-bl-radius);border-bottom-right-radius:var(--btn-border-br-radius);border-top-left-radius:var(--btn-border-tl-radius);border-top-right-radius:var(--btn-border-tr-radius);border-width:var(--btn-border-width);border-bottom-width:var(--btn-border-b-width);border-left-width:var(--btn-border-l-width);border-right-width:var(--btn-border-r-width);border-top-width:var(--btn-border-t-width);direction:var(--btn-text-direction);text-align:var(--btn-text-align)}#dm div.dmInner #site_content .dmWidget span.text{color:var(--btn-text-color);font-size:var(--btn-text-font-size);font-weight:var(--btn-text-font-weight);text-decoration:var(--btn-text-decoration)}#dm .p_hfcontainer .main-navigation.unifiednav:not(.unifiednav_vertical) .unifiednav__container:not([data-depth])>.unifiednav__item-wrap:not(:last-child)::after,#dm .p_hfcontainer .main-navigation.unifiednav:not(.unifiednav_vertical) .unifiednav__container:not([data-depth])>.unifiednav__item-wrap:not(:last-child)::before,.font-size-14,.size-14{font-size:14px!important}#dm div.dmInner #site_content .dmWidget span.icon{color:var(--btn-icon-color);fill:var(--btn-icon-fill)}#dm .p_hfcontainer nav.u_1453312877.main-navigation.unifiednav .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item,#dm .p_hfcontainer nav.u_1453312877.main-navigation.unifiednav .unifiednav__container[data-depth] .unifiednav__item{color:var(--color_1)!important}#dm div.dmInner #site_content .dmWidget:not([data-buttonstyle]) .iconBg{display:var(--btn-icon-wrpr-display)}#dm .p_hfcontainer div.u_1011018909 img{border-radius:0!important;-moz-border-radius:0!important;-webkit-border-radius:0!important}#dm .dmInner div.dmHeader,#dm .dmInner div.dmHeader.u_hcontainer,#dm .dmInner div.u_hcontainer{background-color:rgba(255,255,255,1)!important;box-shadow:rgba(0,0,0,.1) 0 3px 11px 0!important;-moz-box-shadow:rgba(0,0,0,.1) 0 3px 11px 0!important;-webkit-box-shadow:rgba(0,0,0,.1) 0 3px 11px 0!important}#dm .p_hfcontainer .u_1011018909{width:100%!important}#dm .p_hfcontainer nav.u_1453312877.main-navigation.unifiednav .unifiednav__container:not([data-depth])>.unifiednav__item-wrap>.unifiednav__item.dmNavItemSelected{font-weight:700!important}#dm .p_hfcontainer .u_1453312877.main-navigation.unifiednav:not([image]) .unifiednav__container[data-depth="0"]{top:calc(100% - 0px - 0px)!important}#dm .p_hfcontainer .u_1453312877.main-navigation.unifiednav[data-nav-structure=HORIZONTAL] .unifiednav__container:not([data-depth])>.unifiednav__item-wrap:not(:last-child) .unifiednav__container[data-depth="0"]{left:15px!important}#dm .dmBody a.u_1788684635,#dm .dmInner div.u_hcontainer,#dm .p_hfcontainer div.u_1011018909,#dm .p_hfcontainer nav.u_1453312877{float:none!important;top:0!important;left:0!important;max-width:100%!important;min-width:0!important;text-align:center!important}#dm .p_hfcontainer nav.u_1453312877.main-navigation.unifiednav .unifiednav__container[data-depth]{background-color:var(--color_5)!important}#dm .dmInner div.u_hcontainer{width:100%!important;position:relative!important;height:auto!important;padding:25px 0 20px!important;margin:0 auto!important}#dm .dmInner div.dmHeader.u_hcontainer{padding-bottom:20px!important;padding-top:25px!important}#dm .dmInner div.fHeader .dmHeader[freeheader=true]{padding-top:12px!important;padding-bottom:12px!important}.fHeader #hcontainer.dmHeader[freeheader=true]{padding-top:initial!important;padding-bottom:initial!important}#dm .p_hfcontainer div.u_1861705244{width:auto!important;padding:25px 20px!important;margin:0!important}#dm .dmInner div.fHeader.dmHeaderContainer #hcontainer.dmHeader[freeheader=true]{margin:0!important;padding:0!important}#dm .p_hfcontainer div.u_1011018909{width:181px!important;position:relative!important;display:block!important;height:40px!important;padding:0!important;margin:5px 241.98px 0 0!important}#dm .p_hfcontainer nav.u_1453312877{width:487px!important;position:relative!important;height:auto!important;min-height:auto!important;justify-content:center!important;align-items:stretch!important;padding:7px 15px 6.8px!important;margin:0 auto!important}#dm .p_hfcontainer div.u_1434513544,#dm .p_hfcontainer div.u_1677919435{margin:0!important;padding:0!important}#dm .dmBody a.u_1788684635 span.text{font-weight:700!important;font-size:16px!important}#dm .dmBody div.u_1195011974{background-color:var(--color_6)!important}#dm .dmBody .u_1851971479{width:100%!important}#dm .dmBody div.u_1402107326 .postDescription{color:var(--color_4)!important;max-height:-.1em!important;font-size:16px!important}#dm .d-page-1716942098 DIV.dmInner{background-attachment:fixed!important;background-position:50% 50%!important}#dm .dmBody div.u_1422577027{margin:0 0 20px!important;padding:0!important}#dm .dmBody div.u_1728072476{background-image:none!important;background-position:50% 0!important;margin:0!important;padding:0!important}#dm .dmBody div.u_1195011974{width:auto!important;padding:80px 20px!important}#dm .dmBody div.u_1998134150{margin:0!important;padding:0!important}#dm .dmBody div.u_1983373646{margin:0 0 30px!important;padding:0!important}#dm .dmBody a.u_1788684635{border-style:solid!important;border-width:0!important;background-color:var(--color_1)!important;border-radius:8px!important;width:112px!important;height:58px!important;display:block!important;position:relative!important;min-height:auto!important;padding:0!important;margin:0 479.98px 0 0!important}#dm .dmBody div.u_1009616987,#dm .dmBody div.u_1195330355{float:none!important;top:0!important;left:0!important;position:relative!important;min-height:auto!important;max-width:100%!important;text-align:start!important}#dm .dmBody div.u_1621369243{margin:0!important;padding:0 30px 0 0!important}#dm .dmBody div.u_1157778533{margin:0!important;padding:0!important}#dm .dmBody div.u_1195347713{margin:0!important;padding:0 30px 0 0!important}#dm .dmBody div.u_1779139208{float:none!important;top:0!important;left:0!important;width:calc(100% - 0px)!important;position:relative!important;height:auto!important;min-height:auto!important;max-width:100%!important;min-width:25px!important;display:block!important;margin:0 auto 30px!important;padding:0!important}#dm .dmBody div.u_1772144894{margin:0!important;padding:0!important}#dm .dmBody div.u_1195330355{background-color:var(--color_6)!important;width:auto!important;height:auto!important;min-width:0!important;padding:80px 20px!important;margin:0!important}#dm .dmBody div.u_1544936187{width:auto!important;margin:0!important;padding:0!important}#dm .dmBody div.u_1009616987{important:true!important;width:calc(100% - 0px)!important;height:675px!important;min-width:25px!important;padding:0!important;margin:0 auto!important}.font-size-38,.size-38{font-size:38px!important}.font-size-16,.size-16{font-size:16px!important}.icon.icon-angle-down{display:none!important}.vert-center{display:flex!important;flex-direction:column!important;justify-content:center!important}@media (min-width:1025px){#\31 192710807,#\31 227726987,#\31 453312877,#\31 454990928,#\31 496637644,#\31 783815133,#\31 910683248,#\31 914255413{order:0;flex-direction:row}#\31 063836375,#\31 195347713,#\31 229781920,#\31 283434668,#\31 402107326,#\31 413670377,#\31 621369243,#\31 718222888,#\31 848715820{order:0}#\31 063836375,#\31 229781920,#\31 413670377,#\31 718222888{flex-direction:row}} #dm .dmPhotoGallery.newPhotoGallery .dmPhotoGalleryHolder:not(.photo-gallery-done) {display: none;} @media (max-width:767px){ [data-hidden-on-mobile] {display:none!important}}
+    .dmDesktopBody [data-anim-desktop]:not([data-anim-desktop='none']) {
+      visibility: hidden;
+    }
+
+    
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <link type="application/rss+xml" rel="alternate" href="https://www.dominarisecurities.com/feed/rss2"/>
+  <link type="application/atom+xml" rel="alternate" href="https://www.dominarisecurities.com/feed/atom"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://www.dominarisecurities.com/"/>
+  <title>
+    
+    Dominari Securities LLC
+  
+  </title>
+  <meta name="description" content="Dominari Securities is dedicated to helping clients preserve, grow and create new wealth by providing a full range investment advisory and wealth planning services."/>
+  <script src="https://kit.fontawesome.com/cae81b9bc7.js">
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+
+  
+
+  
+
+  </script>
+  <script>
+
+
+
+
+
+
+
+
+
+      let productsData = [
+        // { name: "", description: "", price: "", date: "", image: "", pdf: "", role:"", featured:"", dateAdded: "January 1, 2026"},
+        // FEATURED
+        // Lead Underwriter
+        { name: "SunScout Holding Limited", description: "Initial Public Offering", price: "$15,500,000", date: "August 2026", image: "https://irp.cdn-website.com/7019fc5a/dms3rep/multi/SunScoutLogo.png", pdf: "https://irp.cdn-website.com/7019fc5a/files/uploaded/SunScout+Holding+Limited_01.pdf", role:"Lead Underwriter", dateAdded: "September 14, 2026"},
+        { name: "Space Exploration Technologies Corp.", description: "Initial Public Offering", price: "$200,000,000", date: "June 2026", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/SpaceX_logo_black.svg-408bc02e.png", pdf: "https://irp.cdn-website.com/7019fc5a/files/uploaded/SpaceX_01.pdf", role:"SPV Sponsor", dateAdded: "June 1, 2026"},
+        { name: "Elite Express Holding Inc.", description: "Initial Public Offering", price: "$15,200,000", date: "August 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/EliteExpressLogo.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Elite+Express+Holding+Inc_01.pdf", role: "Lead Underwriter", DATEADDED: "JANUARY 1, 2026", dateAdded: "January 1, 2026"},
+        { name: "Curanex Pharmaceuticals Inc.", description: "Initial Public Offering", price: "$15,000,000", date: "August 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/CuranexPharma.jpg", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Curanex+Pharmaceuticals+Inc_01.pdf", role: "Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "BUUU Group Limited", description: "Initial Public Offering", price: "$6,000,000", date: "August 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/BUUUGroupLimited.jpg", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/BUUU+Group+Limited_01.pdf", role: "Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Kandal M Venture Limited", description: "Initial Public Offering", price: "$8,000,000", date: "June 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/kandalVenture.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Kandal+M+Venture+Limited_01-179e1c14.pdf", role: "Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Happy City Holdings Limited", description: "Initial Public Offering", price: "$5,500,000", date: "June 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/happyCity.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Happy+City+Holdings+Limited_01-3adae3a8.pdf", role: "Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Everbright Digital Holding Limited", description: "Initial Public Offering", price: "$6,000,000", date: "April 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/Screenshot+2025-04-22+151815.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Everbright_Digital_Holding_Limited_01.pdf", role: "Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "MasterBeef Group", description: "Initial Public Offering", price: "$8,000,000", date: "April 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/masterbeef-group-logo-new.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/MasterBeef_Group_01.pdf", role: "Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Top Win International Limited", description: "Initial Public Offering", price: "$10,656,000", date: "April 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/top-win-int-logo.webp", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Top_Win_International_Limited_01.pdf", role:"Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "WF Holding Limited", description: "Initial Public Offering", price: "$8,000,000", date: "March 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/WFHolding.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/WF_Holding_Limited_01.pdf", role:"Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Dominari Holdings Inc.", description: "Registered Direct<br>&amp; Private Placement", price: "$13,500,000", date: "February 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/DdominariHoldingsLogo.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Dominari_Holdings_Inc_02.pdf", role:"Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Aureus Greenway Holdings Inc.", description: "Initial Public Offering", price: "$15,000,000", date: "February 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/AureusLogo.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Aureus_Greenway_Holdings_Inc._01.pdf", role:"Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Skyline Builders Group Holding Ltd", description: "Initial Public Offering", price: "$6,000,000", date: "January 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/skbl.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Skyline_Builders_Group_Holding_Ltd_01.pdf", role:"Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Diginex Limited", description: "Initial Public Offering", price: "$9,225,000", date: "January 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/DiginexLogo.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Diginex_Limited_01.pdf", role:"Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Leishen Energy Holding Co., Ltd.", description: "Initial Public Offering", price: "$5,500,000", date: "December 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/logo.jpg", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Leishen_Energy_Holding_Co-_Ltd_01.pdf", role:"Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Jupiter Neurosciences, Inc.", description: "Initial Public Offering", price: "$11,000,000", date: "December 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/formdrs_001.jpg", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Jupiter_Neurosciences_Inc_01.pdf", role:"Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "PTL Limited", description: "Initial Public Offering", price: "$5,000,000", date: "October 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/ptle.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/PTL_Limited_01.pdf", role:"Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Wellchange Holdings Company Ltd", description: "Initial Public Offering", price: "$8,000,000", date: "October 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/Screenshot+2024-10-04+105131.png", pdf: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/Wellchange+Holdings+Company+Limited_01.png", role:"Lead Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Unusual Machines, Inc.", description: "Initial Public Offering", price: "$5,000,000", date: "February 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/logo-sm-897f26e6.svg", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Unusual%20Machines%20Inc_02.pdf", role:"Lead Underwriter", dateAdded: "January 1, 2026"},
+        // Co-Underwriter
+        { name: "Waton Financial Limited", description: "Initial Public Offering", price: "$17,500,000", date: "April 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/wtf-us-logo.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Waton_Financial_Limited_01.pdf", role:"Co-Underwriter", dateAdded: "January 1, 2026"},
+        { name: "SAG Holdings Limited", description: "Initial Public Offering", price: "$7,000,000", date: "October 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/SAGHoldingsLimited.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/SAG_Holdings_Ltd_01.pdf", role:"Co-Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Samfine Creation Holdings Group Limited", description: "Initial Public Offering", price: "$8,000,000", date: "October 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/Samfine.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Samfine_Creation_Holdings_Group_Ltd_01.pdf", role:"Co-Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Star Fashion Culture Holdings Limited", description: "Initial Public Offering", price: "$8,600,000", date: "October 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/starlogo.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Star_Fashion_Culture_Holdings_Ltd_01.pdf", role:"Co-Underwriter", dateAdded: "January 1, 2026"},
+        { name: "New America Acquisition I Corp.", description: "Initial Public Offering", price: "$345,000,000", date: "December 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/AmericaAcquisition.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/New+America+Acquisition+I+Corp_01-3b670b67.pdf", role:"Co-Underwriter", dateAdded: "January 1, 2026"},
+        { name: "ZJK Industrial Co Ltd", description: "Initial Public Offering", price: "$6,250,000", date: "September, 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/Screenshot+2024-10-04+105526.png", pdf: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/ZJK+Industrial.jpg", role:"Co-Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Pheton Holdings Ltd.", description: "Initial Public Offering", price: "$9,000,000", date: "September, 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/phetonlogo.jpg", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/PhetonHoldings.pdf", role:"Co-Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Reitar Logtech Holdings Limited", description: "Initial Public Offering", price: "$8,500,000", date: "August 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/reitar-logo.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Reitar_Logtech_Holdings-750b42cf.pdf", role:"Co-Underwriter", dateAdded: "January 1, 2026"},
+        { name: "JBDI Holdings Limited", description: "Initial Public Offering", price: "$11,250,000", date: "August 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/JBDI-Holdings.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/JBDI_Holdings.pdf", role:"Co-Underwriter", dateAdded: "January 1, 2026"},
+        { name: "GigCapital7 Corp.", description: "Initial Public Offering", price: "$200,000,000", date: "August 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/Screenshot+2024-08-30+132419.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/GigCapital7.pdf", role:"Co-Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Raytech Holding Limited", description: "Initial Public Offering", price: "$6,000,000", date: "May, 2024", image: "https://irp.cdn-website.com/9ea4d189/files/uploaded/RT.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Raytech_Holding_Limited_01.pdf", role:"Co-Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Neo-Concept International Group Holdings Limited", description: "Initial Public Offering", price: "$9,280,000", date: "April 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/NCI.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Neo-Concept_International_Group_Holdings_Limited_01.pdf", role:"Co-Underwriter", dateAdded: "January 1, 2026"},
+        { name: "Garden Stage Limited", description: "Initial Public Offering", price: "$11,500,000", date: "December 2023", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/Garden+Stage+Limited.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/GardenStageLimited_01%20(1).pdf", role:"Co-Underwriter", dateAdded: "January 1, 2026"},
+        { name: "SRM Entertainment, Inc.", description: "Initial Public Offering", price: "$6,250,000", date: "August 2023", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/cropped-SRM-WHITEWHITE-ENTERTAINMENT-01.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/SRMEntertainment_01.pdf", role:"Co-Underwriter", dateAdded: "January 1, 2026"},
+        // Exclusive Placement Agent
+        { name: "XWELL, Inc.", description: "Private Placement", price: "$31,333,000", date: "February 2026", image: "https://irp.cdn-website.com/7019fc5a/dms3rep/multi/XWell-Logo.jpg", pdf: "https://irp.cdn-website.com/7019fc5a/files/uploaded/XWELL-+Inc._01.pdf", role:"Exclusive Placement Agent", dateAdded: "May 7, 2026"},
+        { name: "Unusual Machines, Inc.", description: "Confidentially Marketed Public Offering", price: "$150,000,000", date: "March 2026", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/UnusialMachinesLogo.png", pdf: "https://irp.cdn-website.com/7019fc5a/files/uploaded/Unusual+Machines-+Inc._01-d9bcf763.pdf", role:"Co-Placement Agent", dateAdded: "May 6, 2026"},
+        { name: "Skyline Builders Group Holding Ltd", description: "Private Placement", price: "$31,590,000", date: "February 2026", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/skbl-4cff2f36.png", pdf: "https://irp.cdn-website.com/7019fc5a/files/uploaded/Skyline+Builders+Group+Holding+Limited_01-77-.pdf", role:"Co-Placement Agent", dateAdded: "May 5, 2026"},
+        { name: "Skyline Builders Group Holding Ltd", description: "Private Placement", price: "$17,175,000", date: "March 2026", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/skbl-4cff2f36.png", pdf: "https://irp.cdn-website.com/7019fc5a/files/uploaded/Skyline+Builders+Group+Holding+Limited_01-b9b19ce1.pdf", role:"Co-Placement Agent", dateAdded: "May 4, 2026"},
+        { name: "JFB Construction Holdings", description: "Private Placement", price: "$10,025,000", date: "February 2026", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/JFBLogo.png", pdf: "https://irp.cdn-website.com/7019fc5a/files/uploaded/JFB+Construction+Holdings_01-11b225e4.pdf", role:"Exclusive Placement Agent", dateAdded: "May 3, 2026"},
+        { name: "Datacentrex, Inc.", description: "Confidentially Marketed Public Offering", price: "$20,170,000", date: "March 2026", image: "https://irp.cdn-website.com/7019fc5a/dms3rep/multi/Datacentrex___Blue-White-Logo.png", pdf: "https://irp.cdn-website.com/7019fc5a/files/uploaded/Datacentrex-+Inc._01.pdf", role:"Exclusive Placement Agent", dateAdded: "May 2, 2026"},
+        { name: "Aureus Greenway Holdings Inc.", description: "Private Placement", price: "$9,029,002", date: "March 2026", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/AureusLogo.png", pdf: "https://irp.cdn-website.com/7019fc5a/files/uploaded/Aureus+Greenway+Holdings+Inc._01-6c9fae8e.pdf", role:"Financial Advisor", dateAdded: "May 1, 2026"},
+        { name: "Mixed Martial Arts Group", description: "Private Placement", price: "$3,000,000", date: "December 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/MMA.jpg", pdf: "https://irp.cdn-website.com/7019fc5a/files/uploaded/Mixed+Martial+Arts+Group_01-c2687b7a.pdf", role:"Exclusive Placement Agent", dateAdded: "April 30, 2026"},
+        { name: "JFB Construction Holdings", description: "Private Placement", price: "$44,000,000", date: "September, 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/JFBLogo.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/JFB+Construction+Holdings_01.pdf", role:"Exclusive Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "Thumzup Media Corporation", description: "Confidentially Marketed Public Offering", price: "$50,000,000", date: "August 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/Thumzup_logo.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Thumzup+Media+Corporation_01-2dbbad93.pdf", role:"Exclusive Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "Safety Shot, Inc.", description: "Registered Direct & Private Placement", price: "$16,300,000", date: "July 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/SafetyShot.jpg", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Safety+Shot-+Inc._01-9fb8d1f6.pdf", role:"Exclusive Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "Unusual Machines, Inc.", description: "Registered Direct Offering", price: "$48,500,000", date: "July 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/UnusialMachinesLogo.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Unusual+Machines-+Inc._01-7627744e.pdf", role:"Exclusive Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "Unusual Machines, Inc.", description: "Confidentially Marketed Public Offering", price: "$40,000,000", date: "May 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/umac-asset-2.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Unusual_Machines-_Inc._01.pdf", role:"Exclusive Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "Sadot Group Inc.", description: "Convertible Note", price: "$3,000,000", date: "December 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/sadot-logo.svg", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Sadot_Group_Inc_01.pdf", role:"Exclusive Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "Digital Brands Group, Inc.", description: "Secondary Offering", price: "$3,000,000", date: "October 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/dbg_logo.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Digital_Brands_Group-_Inc._01.pdf", role:"Exclusive Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "Unusual Machines, Inc.", description: "Private Placement", price: "$1,950,000", date: "October 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/umac-asset-2.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Unusual_Machines-_Inc_01.pdf", role:"Exclusive Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "Jones Soda Co.®", description: "Private Placement", price: "$4,403,960", date: "August 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/Jones_Soda.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Jones_Soda_01.pdf", role:"Exclusive Placement Agent", dateAdded: "January 1, 2026"},
+        // Sole Placement Agent
+        { name: "Prenetics Global Limited", description: "Equity Offering", price: "$44,000,000", date: "October 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/Prenetics_Logo.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Prenetics+Global+Limited_01.pdf", role:"Sole Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "Thumzup Media Corporation", description: "Registered Direct Offering", price: "$6,500,000", date: "July 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/thumbnail-logov2.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Thumzup+Media+Corporation_01.pdf", role:"Sole Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "SRM Entertainment, Inc.", description: "Private Placement", price: "$5,000,000", date: "May, 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/cropped-SRM-WHITEWHITE-ENTERTAINMENT-01.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/SRM_Entertainment-_Inc._01.pdf", role:"Sole Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "Siyata Mobile Inc.", description: "Secondary Offering", price: "$6,000,000", date: "June 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/siyata-logo.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Siyata_Mobile_Inc._01.pdf", role:"Sole Placement Agent", dateAdded: "January 1, 2026"},
+        // Co-Placement Agent
+        { name: "authID Inc.", description: "Registered Direct Offering", price: "$3,675,000", date: "November 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/authid-logo-dark-purple-stacked-web.jpg", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/authID+Inc._01-eceb2eb6.pdf", role:"Co-Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "Skyline Builders Group Holding Ltd", description: "Private Placement", price: "$23,900,000", date: "November 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/skbl-4cff2f36.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Skyline+Builders+Group+Holding+Limited_01-b5a54b56.pdf", role:"Co-Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "Skyline Builders Group Holding Ltd", description: "Private Placement", price: "$17,775,000", date: "August 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/SkylineBuildersGroupHolding.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Skyline+Builders+Group+Holding+Limited_01.pdf", role:"Co-Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "Aureus Greenway Holdings Inc.", description: "Private Placement", price: "$26,000,000", date: "July 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/Aureus_logo.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/Aureus+Greenway+Holdings+Inc._01-b70f53a3.pdf", role:"Co-Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "authID Inc.", description: "Registered Direct Offering", price: "$2,100,000", date: "May, 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/authid-logo-dark-purple-stacked-web.jpg", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/authID_Inc._01.pdf", role:"Co-Placement Agent", dateAdded: "January 1, 2026"},
+        { name: "PicoCELA Inc.", description: "Secondary Offering", price: "$1,830,000", date: "May, 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/picocela-logo-1200-630-og.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/PicoCELA_Inc._01.pdf", role:"Co-Placement Agent", dateAdded: "January 1, 2026"},
+        // DOMINARI MASTER SPV
+        { name: "American Bitcoin Corp.", description: "DOMINARI MASTER SPV", price: "$95,300,000", date: "June 2025", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/AmericanBitcoin_Logo.jpg", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/SPV+XX_ABTC_01.pdf", role:"DOMINARI MASTER SPV", dateAdded: "January 1, 2026"},
+        { name: "Groq, Inc.", description: "DOMINARI MASTER SPV", price: "$1,620,660", date: "October 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/Groq_Logo_v1.jpg", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/SPV_XII_Groq_01.pdf", role:"DOMINARI MASTER SPV", dateAdded: "January 1, 2026"},
+        { name: "xAI", description: "Dominari Master SPV", price: "$4,658,000", date: "August 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/xAI-Logo.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/SPV_VI_xAI_01.pdf", role:"DOMINARI MASTER SPV", dateAdded: "January 1, 2026"},
+        { name: "Cerebras Systems", description: "DOMINARI MASTER SPV", price: "$5,480,000", date: "June 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/cerebras.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/SPV_VII_Cerebras_01.pdf", role:"DOMINARI MASTER SPV", dateAdded: "January 1, 2026"},
+        { name: "SpaceX", description: "DOMINARI MASTER SPV", price: "$4,340,000", date: "April 2024", image: "https://irp.cdn-website.com/9ea4d189/dms3rep/multi/SpaceX_logo_black.svg-408bc02e.png", pdf: "https://irp.cdn-website.com/9ea4d189/files/uploaded/SPV_V_Space_X_02.pdf", role:"DOMINARI MASTER SPV", dateAdded: "January 1, 2026"},
+    ];
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+
+  
+
+  
+
+  </script>
+
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="Dominari Securities LLC"/>
+  <meta name="twitter:description" content="Dominari Securities is dedicated to helping clients preserve, grow and create new wealth by providing a full range investment advisory and wealth planning services."/>
+  <meta name="twitter:image" content="https://irp.cdn-website.com/9ea4d189/dms3rep/multi/opt/ds-sm-1920w.png"/>
+  <meta property="og:description" content="Dominari Securities is dedicated to helping clients preserve, grow and create new wealth by providing a full range investment advisory and wealth planning services."/>
+  <meta property="og:title" content="Dominari Securities LLC"/>
+  <meta property="og:image" content="https://irp.cdn-website.com/9ea4d189/dms3rep/multi/opt/ds-sm-1920w.png"/>
+
+
+
+
+<!-- SYS- VVNfRElSRUNUX1BST0RVQ1RJT04= -->
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body id="dmRoot" data-page-alias="home"  class="dmRoot dmDesktopBody fix-mobile-scrolling addCanvasBorder dmResellerSite dmLargeBody responsiveTablet "
+      style="padding:0;margin:0;"
+      
+    >
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="dm" class='dmwr'>
+    
+    <div class="dm_wrapper standard-var5 widgetStyle-3 standard">
+         <div dmwrapped="true" id="1901957768" class="dm-home-page" themewaschanged="true" mobile-global-classes="header-over-content" desktop-global-classes="header-over-content" tablet-global-classes="header-over-content"> <div dmtemplateid="StandardLayoutMultiD" class="standardHeaderLayout dm-bfs dm-layout-home hasAnimations rows-1200 hamburger-reverse header-over-content dmPageBody d-page-1716942098 inputs-css-clean dmFreeHeader" id="dm-outer-wrapper" data-page-class="1716942098" data-soch="true" data-background-parallax-selector=".dmHomeSection1, .dmSectionParallex"> <div id="dmStyle_outerContainer" class="dmOuter"> <div id="dmStyle_innerContainer" class="dmInner" data-auto="page-inner"> <div class="dmLayoutWrapper standard-var dmStandardDesktop"> <div> <div id="iscrollBody"> <div id="site_content"> <div class="dmHeaderContainer fHeader d-header-wrapper"> <div id="hcontainer" class="u_hcontainer dmHeader p_hfcontainer" freeheader="true" headerlayout="b58ba5b5703b4cd7b5f5f7951565dc87===horizontal-layout-5" layout="78f5c343822e4eb3aac27f4ad5d13812===header" has-shadow="true" data-auto="header"> <div dm:templateorder="85" class="dmHeaderResp dmHeaderStack noSwitch" id="1709005236"> <div class="dmRespRow dmDefaultListContentRow u_1861705244" style="text-align:center" id="1861705244" lock-element-for-editing="true"> <div class="dmRespColsWrapper" id="1914255413"> <div class="u_1677919435 small-12 dmRespCol large-2 medium-2" id="1677919435"> <div class="u_1011018909 imageWidget align-center" data-widget-type="image" id="1011018909" data-element-type="image"> <a href="/" id="1372854905"><img src="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/Dominari_Securities_11-pdf.svg" id="1456770677" class="" data-dm-image-path="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/Dominari_Securities_11-pdf.svg" width="739" height="164" alt="Dominari Securities Logo. Click to return to Home Page" onerror="handleImageLoadError(this)"/></a> 
+</div> 
+</div> 
+ <div class="u_1434513544 dmRespCol small-12 large-8 medium-8" id="1434513544"> <nav class="u_1453312877 effect-bottom main-navigation unifiednav dmLinksMenu" data-auto="links-menu" role="navigation" layout-main="horizontal_nav_layout_1" layout-sub="submenu_horizontal_1" data-show-vertical-sub-items="HOVER" id="1453312877" dmle_extension="onelinksmenu" data-element-type="onelinksmenu" data-logo-src="" alt="" data-nav-structure="HORIZONTAL" wr="true" icon="true" surround="true" adwords="" navigation-id="unifiedNav"> <ul role="menubar" class="unifiednav__container unav-top  " data-auto="navigation-pages"> <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="/" class="unifiednav__item unav-item unav-top-item  dmNavItemSelected    " target="" data-target-page-alias="home" aria-current="page" data-auto="selected-page"> <span class="nav-item-text " data-link-text="Home" data-auto="page-text-style">Home<span class="icon icon-angle-down" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" aria-haspopup="true" aria-expanded="false" data-sub-nav-menu="true" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="#" class="unifiednav__item unav-item unav-top-item    unifiednav__item_has-sub-nav" target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="About Us" data-auto="page-text-style">About Us<span class="icon icon-angle-down"></span> 
+</span> 
+</a> 
+ <ul role="menu" class="unifiednav__container unifiednav__container_sub-nav unav-sub" data-depth="0" data-auto="sub-pages"> <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/about" class="unifiednav__item unav-item     " target="" data-target-page-alias="about-us"> <span class="nav-item-text " data-link-text="About" data-auto="page-text-style">About<span class="icon icon-angle-right" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/leadership-advisory" class="unifiednav__item unav-item     " target="" data-target-page-alias="leadership-advisory"> <span class="nav-item-text " data-link-text="Leadership Advisory" data-auto="page-text-style">Leadership Advisory<span class="icon icon-angle-right" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/transactions" class="unifiednav__item unav-item     " target="" data-target-page-alias="transactions"> <span class="nav-item-text " data-link-text="Transactions" data-auto="page-text-style">Transactions<span class="icon icon-angle-right" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/newsroom" class="unifiednav__item unav-item     " target="" data-target-page-alias="newsroom"> <span class="nav-item-text " data-link-text="Newsroom" data-auto="page-text-style">Newsroom<span class="icon icon-angle-right" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+</ul> 
+</li> 
+ <li role="menuitem" aria-haspopup="true" aria-expanded="false" data-sub-nav-menu="true" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="#" class="unifiednav__item unav-item unav-top-item    unifiednav__item_has-sub-nav" target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Services" data-auto="page-text-style">Services<span class="icon icon-angle-down"></span> 
+</span> 
+</a> 
+ <ul role="menu" class="unifiednav__container unifiednav__container_sub-nav unav-sub" data-depth="0" data-auto="sub-pages"> <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/investment-banking" class="unifiednav__item unav-item     " target="" data-target-page-alias="investment-banking"> <span class="nav-item-text " data-link-text="Investment Banking" data-auto="page-text-style">Investment Banking<span class="icon icon-angle-right" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/wealth-management" class="unifiednav__item unav-item     " target="" data-target-page-alias="wealth-management"> <span class="nav-item-text " data-link-text="Wealth Management" data-auto="page-text-style">Wealth Management<span class="icon icon-angle-right" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/corporate-executive-services" class="unifiednav__item unav-item     " target="" data-target-page-alias="corporate-executive-services"> <span class="nav-item-text " data-link-text="Corporate Executive Services" data-auto="page-text-style">Corporate Executive Services<span class="icon icon-angle-right" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/insurance-solutions" class="unifiednav__item unav-item     " target="" data-target-page-alias="insurance-solutions"> <span class="nav-item-text " data-link-text="Insurance Solutions" data-auto="page-text-style">Insurance Solutions<span class="icon icon-angle-right" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="/independent-channel" class="unifiednav__item unav-item     " target="" data-target-page-alias="independent-channel"> <span class="nav-item-text " data-link-text="Independent Channel" data-auto="page-text-style">Independent Channel<span class="icon icon-angle-right" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+</ul> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="/career" class="unifiednav__item unav-item unav-top-item    " target="" data-target-page-alias="career"> <span class="nav-item-text " data-link-text="Career" data-auto="page-text-style">Career<span class="icon icon-angle-down" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" aria-haspopup="true" aria-expanded="false" data-sub-nav-menu="true" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="0"> <a href="#" class="unifiednav__item unav-item unav-top-item    unifiednav__item_has-sub-nav" target="" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Client Login" data-auto="page-text-style">Client Login<span class="icon icon-angle-down"></span> 
+</span> 
+</a> 
+ <ul role="menu" class="unifiednav__container unifiednav__container_sub-nav unav-sub" data-depth="0" data-auto="sub-pages"> <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="https://www.investor-connect.com/" class="unifiednav__item unav-item     " target="_blank" data-target-page-alias=""> <span class="nav-item-text " data-link-text="RBC Investor Connect" data-auto="page-text-style">RBC Investor Connect<span class="icon icon-angle-right" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="https://client.schwab.com/Login/SignOn/CustomerCenterLogin.aspx" class="unifiednav__item unav-item     " target="_blank" data-target-page-alias="https://client.schwab.com/Login/SignOn/CustomerCenterLogin.aspx"> <span class="nav-item-text " data-link-text="Charles Schwab" data-auto="page-text-style">Charles Schwab<span class="icon icon-angle-right" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="https://clientconnectonline.com/" class="unifiednav__item unav-item     " target="_blank" data-target-page-alias="https://clientconnectonline.com/"> <span class="nav-item-text " data-link-text="Wedbush" data-auto="page-text-style">Wedbush<span class="icon icon-angle-right" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="https://next.aeonx.app/" class="unifiednav__item unav-item     " target="_blank" data-target-page-alias=""> <span class="nav-item-text " data-link-text="Aeon" data-auto="page-text-style">Aeon<span class="icon icon-angle-right" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+ <li role="menuitem" class=" unifiednav__item-wrap " data-auto="more-pages" data-depth="1"> <a href="https://linkprotect.cudasvc.com/url?a=https%3a%2f%2fportal.entrilia.com%2fdominarisecurities&c=E,1,L2fh69E0c_THTXruYTgBi7RIo6eD2Jj0xJKyBY2ybhYYnVMXL2XUcw9w8Vrvr50JIBtGSJoyb0l3F8sQNj6Vw3MCEqCQrbCPQNjjJ421lRv0RXfOVu0u994,&typo=1" class="unifiednav__item unav-item     " target="_blank" data-target-page-alias="https://linkprotect.cudasvc.com/url?a=https%3a%2f%2fportal.entrilia.com%2fdominarisecurities&c=E,1,L2fh69E0c_THTXruYTgBi7RIo6eD2Jj0xJKyBY2ybhYYnVMXL2XUcw9w8Vrvr50JIBtGSJoyb0l3F8sQNj6Vw3MCEqCQrbCPQNjjJ421lRv0RXfOVu0u994,&typo=1"> <span class="nav-item-text " data-link-text="Reliant" data-auto="page-text-style">Reliant<span class="icon icon-angle-right" data-hidden-on-mobile="" data-hidden-on-desktop="" data-hidden-on-tablet=""></span> 
+</span> 
+</a> 
+</li> 
+</ul> 
+</li> 
+</ul> 
+</nav> 
+</div> 
+ <div class="u_1717998011 dmRespCol small-12 large-2 medium-2" id="1717998011"> <div data-element-type="spacer" class="dmSpacer" id="1422094312"></div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+ <div class="dmRespRow dmRespRowStable dmRespRowNoPadding dmPageTitleRow "> <div class="dmRespColsWrapper"> <div class="large-12 dmRespCol"> <div id="innerBar" class="innerBar lineInnerBar dmDisplay_None"> <div class="titleLine display_None"><hr/></div> 
+<!-- Page title is hidden in css for new responsive sites. It is left here only so we don't break old sites. Don't copy it to new layouts --> <div id="pageTitleText"></div> 
+ <div class="titleLine display_None"><hr/></div> 
+</div> 
+</div> 
+</div> 
+</div> 
+ <div dmwrapped="true" id="dmFirstContainer" class="dmBody u_dmStyle_template_home dm-home-page" themewaschanged="true" mobile-global-classes="header-over-content" desktop-global-classes="header-over-content" tablet-global-classes="header-over-content"> <div id="allWrapper" class="allWrapper" data-auto="all-wrapper"><!-- navigation placeholders --> <div id="dm_content" class="dmContent" role="main"> <div dm:templateorder="170" class="dmHomeRespTmpl mainBorder dmRespRowsWrapper dmFullRowRespTmpl" id="1716942098"> <div class="dmRespRow u_1544936187 fullBleedChanged fullBleedMode" id="1544936187"> <div class="dmRespColsWrapper" id="1783815133"> <div class="dmRespCol large-12 medium-12 small-12 u_1074690140" id="1074690140"> <div id="1009616987" dmle_extension="ssrimageslider" data-element-type="ssrimageslider" class="u_1009616987 hasFullWidth"><span id="ssrWrap-1009616987" ><style data-styled="true" data-styled-version="5.3.11">@media all{.jKjUdt{height:100%;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;background-repeat:no-repeat;background-size:100%;position:relative;width:100%;}}/*!sc*/
+@media all{.fOgKIx{height:100%;width:100%;box-sizing:border-box;}}/*!sc*/
+@media all{.fdUPum{width:100%;height:100%;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;gap:2%;}}/*!sc*/
+@media (max-width:767px){.fdUPum{gap:1.25%;}}/*!sc*/
+@media all{.bElkjm{position:relative;-webkit-flex:1;-ms-flex:1;flex:1;}}/*!sc*/
+@media all{.dUFnyf{position:absolute;left:0;right:0;top:0;bottom:0;-webkit-animation-name:fadeIn;animation-name:fadeIn;-webkit-animation-duration:1s;animation-duration:1s;opacity:1;-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in;}}/*!sc*/
+@media all{.clxWl{width:100%;height:100%;position:relative;display:block;overflow:hidden;}}/*!sc*/
+@media all{.kIFQIc{background-color:#eee;overflow:hidden;position:absolute;left:0;bottom:0;top:0;right:0;background:var(--color_6);}}/*!sc*/
+@media all{.kjYpVR{position:absolute;top:0;bottom:0;left:0;right:0;background-color:rgba(13,37,75,0.75);}}/*!sc*/
+@media all{.fcgCjo{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;visibility:visible;position:absolute;left:0;bottom:35px;padding-block-start:35px;padding-inline:24px;top:60px;right:0;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-box-pack:center;-webkit-justify-content:center;-ms-flex-pack:center;justify-content:center;text-align:center;}}/*!sc*/
+@media (max-width:767px){.fcgCjo{top:0;}}/*!sc*/
+@media all{.qWDLq{position:absolute;}}/*!sc*/
+@media all{.cbMhos{display:none;}}/*!sc*/
+@media all{.jaQWIi{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-pack:center;-webkit-justify-content:center;-ms-flex-pack:center;justify-content:center;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px;position:absolute;bottom:24px;width:100%;}}/*!sc*/
+data-styled.g2[id="sc-gEvEer"]{content:"jKjUdt,fOgKIx,fdUPum,bElkjm,dUFnyf,clxWl,kIFQIc,kjYpVR,fcgCjo,qWDLq,cbMhos,jaQWIi,"}/*!sc*/
+@media all{.fECgwp{object-fit:cover;display:block;width:100%;height:100%;}}/*!sc*/
+data-styled.g4[id="sc-fqkvVR"]{content:"fECgwp,"}/*!sc*/
+@media all{#dm#dm#dm .dehIpu.dehIpu{margin:0;margin-block-end:8px;color:white;font-weight:700;}}/*!sc*/
+@media (min-width:1025px){#dm#dm#dm .dehIpu.dehIpu{font-size:38px;}}/*!sc*/
+@media (max-width:1024px) and (min-width:768px){#dm#dm#dm .dehIpu.dehIpu{font-size:38px;}}/*!sc*/
+@media (max-width:767px){#dm#dm#dm .dehIpu.dehIpu{font-size:30px;}}/*!sc*/
+@media all{#dm#dm#dm .fHurfU.fHurfU{margin-block-end:24px;color:white;}#dm#dm#dm .fHurfU.fHurfU p{margin-block:0;}}/*!sc*/
+@media (min-width:1025px){#dm#dm#dm .fHurfU.fHurfU{font-size:18px;}}/*!sc*/
+@media (max-width:1024px) and (min-width:768px){#dm#dm#dm .fHurfU.fHurfU{font-size:18px;}}/*!sc*/
+@media (max-width:767px){#dm#dm#dm .fHurfU.fHurfU{font-size:14px;}}/*!sc*/
+@media all{#dm#dm#dm .elAWWd.elAWWd{max-width:revert;white-space:revert;display:inline-block;-webkit-box-flex:1;-webkit-flex-grow:1;-ms-flex-positive:1;flex-grow:1;}}/*!sc*/
+data-styled.g9[id="sc-imWYAI"]{content:"dehIpu,fHurfU,elAWWd,"}/*!sc*/
+@media all{#dm#dm#dm .PJpUJ.PJpUJ{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;-ms-flex-pack:center;justify-content:center;min-width:150px;width:auto;padding-inline-start:20px;padding-inline-end:20px;margin:0;border-bottom-left-radius:8px;border-bottom-color:rgba(255,255,255,0.5);border-top-width:1px;border-right-width:1px;border-left-color:rgba(255,255,255,0.5);border-top-right-radius:8px;border-right-color:rgba(255,255,255,0.5);border-left-width:1px;background-color:var(--color_1);border-bottom-width:1px;border-top-left-radius:8px;border-top-color:rgba(255,255,255,0.5);border-bottom-right-radius:8px;border-style:solid;}#dm#dm#dm .PJpUJ.PJpUJ:after{display:none;}}/*!sc*/
+@media (min-width:1025px){#dm#dm#dm .PJpUJ.PJpUJ{min-height:54px;min-width:160px;}}/*!sc*/
+@media (max-width:1024px) and (min-width:768px){#dm#dm#dm .PJpUJ.PJpUJ{min-height:54px;min-width:160px;}}/*!sc*/
+data-styled.g10[id="sc-jXbUNg"]{content:"PJpUJ,"}/*!sc*/
+@media all{#dm#dm#dm .gkEdAj.gkEdAj{padding:unset;background-color:currentColor;border:unset;cursor:pointer;border-radius:50%;width:8px;height:8px;box-shadow:0px 0px 2px rgba(24,39,75,0.3),0px 0px 3px rgba(24,39,75,0.04);color:white;}}/*!sc*/
+@media (min-width:1025px){#dm#dm#dm .gkEdAj.gkEdAj{width:10px;height:10px;}}/*!sc*/
+@media (max-width:1024px) and (min-width:768px){#dm#dm#dm .gkEdAj.gkEdAj{width:10px;height:10px;}}/*!sc*/
+@media all{#dm#dm#dm .inVsWK.inVsWK{padding:unset;background-color:#CED6D9;border:unset;cursor:pointer;border-radius:50%;width:8px;height:8px;box-shadow:0px 0px 2px rgba(24,39,75,0.3),0px 0px 3px rgba(24,39,75,0.04);}}/*!sc*/
+@media (min-width:1025px){#dm#dm#dm .inVsWK.inVsWK{width:10px;height:10px;}}/*!sc*/
+@media (max-width:1024px) and (min-width:768px){#dm#dm#dm .inVsWK.inVsWK{width:10px;height:10px;}}/*!sc*/
+data-styled.g14[id="sc-jlZhew"]{content:"gkEdAj,inVsWK,"}/*!sc*/
+</style><div style="height:100%;overflow:hidden" data-auto="slider-wrapper" class="sc-gEvEer d-ext-mediaSlider-slidesContainer"><div data-auto="actual-slider" class="sc-gEvEer jKjUdt"><div data-auto="slider-slides-container" class="sc-gEvEer fOgKIx"><div data-auto="fade-wrapper" class="sc-gEvEer fdUPum"><div class="sc-gEvEer bElkjm"><div data-auto="slideSlot" class="sc-gEvEer dUFnyf d-ext-mediaSlider-slidesContainer__slide"><div data-auto="ssr-slide-92920" class="sc-gEvEer clxWl"><div data-grab="slide-media-container" class="sc-gEvEer kIFQIc"><img data-grab="slide-media" src="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Building_01-2304w.png" alt="Dominari Securities Slide 1" class="sc-fqkvVR fECgwp"/><div data-grab="slide-overlay" class="sc-gEvEer kjYpVR"></div></div><div class="sc-gEvEer fcgCjo  d-ext-mediaSlider-slide__contentContainer" data-grab="slideContentContainer"><h3 data-auto="title" data-grab="title" class="sc-imWYAI dehIpu d-ext-mediaSlider-contentContainer__title">Empowering Entrepreneurs to Achieve Extraordinary Success</h3><div data-auto="desc" data-grab="description" class="sc-imWYAI fHurfU d-ext-mediaSlider-contentContainer__description"><p>Business owners, executives, and high-net-worth individuals face unique financial challenges. This is especially true if your business and personal finances are intertwined, making your situation even more complex.</p></div><a href="/contact" type="page" link_type="page" data-auto="button-root" data-grab="button-root" class="sc-jXbUNg PJpUJ dmWidget    d-ext-mediaSlider-contentContainer__button" data-disabled="false"><span data-auto="button-text" data-grab="button-text" class="sc-imWYAI elAWWd text">Talk to Our Team</span></a></div></div></div></div><div class="sc-gEvEer qWDLq"><div class="sc-gEvEer cbMhos"></div></div></div></div><div data-auto="pagination-bullets-base-container" data-grab="pagination-container" class="sc-gEvEer jaQWIi"><button data-grab="pagination-button-bullet active" data-auto="pagination-button-bullet 0 active" aria-label="go to slide 1" type="button" class="sc-jlZhew gkEdAj"></button><button data-grab="pagination-button-bullet" data-auto="pagination-button-bullet 1" aria-label="go to slide 2" type="button" class="sc-jlZhew inVsWK"></button><button data-grab="pagination-button-bullet" data-auto="pagination-button-bullet 2" aria-label="go to slide 3" type="button" class="sc-jlZhew inVsWK"></button><button data-grab="pagination-button-bullet" data-auto="pagination-button-bullet 3" aria-label="go to slide 4" type="button" class="sc-jlZhew inVsWK"></button><button data-grab="pagination-button-bullet" data-auto="pagination-button-bullet 4" aria-label="go to slide 5" type="button" class="sc-jlZhew inVsWK"></button></div></div></div><script data-role="hydration">;window?.waitForDeferred?.('ssrLibrariesLoaded', () => {window.SSRRuntime.RuntimeReactHelpers.initiateWidget({"type":"SSR_IMAGE_SLIDER","props":{"layout":"LAYOUT_1","autoPagination":{"on":true,"intervalInSeconds":15,"pauseOnHover":false},"slidesData":[{"uuid":"92920","title":"Empowering Entrepreneurs to Achieve Extraordinary Success","desc":"<p>Business owners, executives, and high-net-worth individuals face unique financial challenges. This is especially true if your business and personal finances are intertwined, making your situation even more complex.</p>","media":{"imgSrc":"https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Building_01-2304w.png","alt":"Dominari Securities Slide 1","vidSrc":null,"lazy":false,"type":"IMAGE"},"button":{"text":"Talk to Our Team"},"linkDomAttributes":{"href":"/contact","type":"page","target":null,"link_type":"page","popup_target":null,"product_id":null},"showButton":true},{"uuid":"99277","title":"A Journey We Share","desc":"<p>The journey is long, sometimes winding, but never solitary. With Dominari NYC, every step is shared, and every horizon within reach.</p>","media":{"imgSrc":"https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Yatch_02-1920w.png","alt":"Dominari Securities Slide 2","vidSrc":null,"lazy":false,"type":"IMAGE"},"button":{"text":"Talk to Our Team"},"linkDomAttributes":{"href":"/contact","type":"page","target":null,"link_type":"page","popup_target":null,"product_id":null},"showButton":true,"imgCssObjectPositionValue":"50% 50%"},{"uuid":"41139","title":"Partners, Not Just Planners","desc":"<p>We don’t stand across the table; we sit beside you. Because the best outcomes come from rolling up our sleeves together.</p>","media":{"imgSrc":"https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/57dad822b10a2d7fe921286b858ab0511c58d447-1920w.png","alt":"Dominari Securities Slide 3","vidSrc":null,"lazy":false,"type":"IMAGE"},"button":{"text":"Talk to Our Team"},"linkDomAttributes":{"href":"/contact","type":"page","target":null,"link_type":"page","popup_target":null,"product_id":null},"showButton":true},{"uuid":"26961","title":"Wealth That Works for You","desc":"<p>True wealth isn’t just measured—it’s felt. It’s the freedom to take risks, to rest easy, to pass something meaningful forward.</p>","media":{"imgSrc":"https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Dominari-retirementBG-1920w.png","alt":"Dominari Securities Slide 4","vidSrc":null,"lazy":false,"type":"IMAGE"},"button":{"text":"Talk to Our Team"},"linkDomAttributes":{"href":"/contact","type":"page","target":null,"link_type":"page","popup_target":null,"product_id":null},"showButton":true},{"uuid":"25957","title":"Built on More Than Numbers","desc":"<p>The real feature of our work isn’t spreadsheets or charts—it’s trust, vision, and the people who bring them to life.</p>","media":{"imgSrc":"https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/6dc4aab2ddaceefcf198b51a4b20ac03135b636a-1920w.jpg","alt":"Dominari Securities Slide 5","vidSrc":null,"lazy":false,"type":"IMAGE"},"button":{"text":"Talk to Our Team"},"linkDomAttributes":{"href":"/contact","type":"page","target":null,"link_type":"page","popup_target":null,"product_id":null},"showButton":true}],"paginationType":"bullets","animationType":"fade","contentAnimationTypeCssClass":"none","bindingSource":null,"paginationShow":"always","arrowStyle":"arrow_thin","slotsInFrame":null,"_styles":{"slide_title":{"common":{"fontWeight":"700"},"desktop":{"font-size":"38px"},"tablet":{"font-size":"38px"},"mobile_implicit":{"font-size":"30px"}},"slide_desc":{"desktop":{"font-size":"18px"},"tablet":{"font-size":"18px"},"mobile_implicit":{"font-size":"14px"}},"slide_button":{"root":{"common":{"border-bottom-left-radius":"8px","border-bottom-color":"rgba(255, 255, 255, 0.5)","border-top-width":"1px","border-right-width":"1px","border-left-color":"rgba(255, 255, 255, 0.5)","border-top-right-radius":"8px","border-right-color":"rgba(255, 255, 255, 0.5)","border-color":null,"border-left-width":"1px","background-color":"var(--color_1)","border-radius":null,"border-bottom-width":"1px","border-top-left-radius":"8px","border-top-color":"rgba(255, 255, 255, 0.5)","border-bottom-right-radius":"8px","border-width":null,"background-origin":null,"border-style":"solid"},"desktop":{"min-height":"54px","min-width":"160px"},"tablet":{"min-height":"54px","min-width":"160px"}},"text":{},"rootHover":{},"rootHoverText":{},"icon":{},"iconWrapper":{},"buttonTypeCSSClass":null},"slide_mediaContainer":{"common":{"background":"var(--color_6)"}},"slide_media":{"common":{"object-fit":"cover"}},"slide_overlay":{"common":{"background-color":"rgba(13, 37, 75, 0.75)"}},"pagination_buttonBullet":{"common":{},"desktop":{"width":"10px","height":"10px"},"tablet":{"width":"10px","height":"10px"}},"layoutSpecificStyles":{}},"widgetId":"1009616987"},"id":"1009616987"}, false)});</script></span></div> 
+</div> 
+</div> 
+</div> 
+ <div class="dmRespRow u_1195011974" id="1195011974"> <div class="dmRespColsWrapper" id="1192710807"> <div class="u_1621369243 dmRespCol small-12 large-6 medium-6 vert-center" id="1621369243"> <div class="dmNewParagraph u_1998134150" data-element-type="paragraph" data-version="5" id="1998134150" data-styletopreserve="{" background-image":""}"=""><p class="size-14 m-size-12" style="letter-spacing: 0.4em;"><strong class="font-size-14 m-font-size-12" style="color:var(--color_3);font-weight:bold;display:unset;font-family:NeueHaasDisplayMediu;" m-font-size-set="true">ABOUT US</strong></p></div> 
+ <div class="dmNewParagraph u_1422577027" data-element-type="paragraph" data-version="5" id="1422577027"> <h2 class="size-38 m-size-24" style="line-height: 1.3;"><span class="font-size-38 m-font-size-24" style="display: unset;" m-font-size-set="true">Your Partner Throughout the Entrepreneurial Journey</span></h2> 
+</div> 
+ <div class="dmNewParagraph u_1983373646" data-element-type="paragraph" data-version="5" id="1983373646"><p class="size-16 m-size-16"><span class="font-size-16 m-font-size-16" style="color: var(--color_4); display: unset;" m-font-size-set="true">At Dominari Securities, we understand the complexities you face as an entrepreneur because we have been in your shoes. We know that achieving extraordinary success requires more than a &ldquo;one-size-fits-all&rdquo; approach to planning.</span></p></div> 
+ <a data-display-type="block" class="u_1788684635 align-center dmButtonLink dmWidget dmWwr default dmOnlyButton dmDefaultGradient" file="false" href="/independent-channel" data-element-type="dButtonLinkId" id="1788684635" target="_blank"> <span class="iconBg" aria-hidden="true" id="1137756071"> <span class="icon hasFontIcon icon-star" id="1937291876"></span> 
+</span> 
+ <span class="text" id="1408400788">View</span> 
+</a> 
+</div> 
+ <div class="u_1728072476 dmRespCol small-12 large-6 medium-6" id="1728072476"> <div class="imageWidget align-center u_1851971479" data-element-type="image" data-widget-type="image" id="1851971479"><img src="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/d4259272955576ec9f4660af2bf6e0cb33e972b8-720w.jpg" alt="" id="1853021907" class="" width="1920" height="1280" data-dm-image-path="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/d4259272955576ec9f4660af2bf6e0cb33e972b8.jpg" onerror="handleImageLoadError(this)"/></div> 
+</div> 
+</div> 
+</div> 
+ <div class="dmRespRow u_1564123726" id="1564123726"> <div class="dmRespColsWrapper" id="1063836375"> <div class="dmRespCol large-12 medium-12 small-12" id="1833329717"> <div class="u_1151870600 dmNewParagraph" data-element-type="paragraph" data-version="5" id="1151870600" data-styletopreserve="{" background-image":""}"=""><p class="size-14 m-size-12" style="letter-spacing: 0.4em;"><strong class="font-size-14 m-font-size-12" style="color:var(--color_3);font-weight:bold;display:unset;font-family:NeueHaasDisplayMediu;" m-font-size-set="true">SERVICES</strong></p></div> 
+ <div class="dmRespRow u_1481828949" id="1481828949" mode="1"> <div class="dmRespColsWrapper" id="1454990928"> <div class="dmRespCol u_1881556383 medium-4 large-4 small-12" id="1881556383"> <div class="imageWidget align-center u_1528513274 hasFullWidth" data-element-type="image" data-widget-type="image" id="1528513274"><img src="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Dominari_Services_InvestmentBanking-469w.png" alt="Image of people working at a desk" id="1475884005" class="" width="821" height="275" data-dm-image-path="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/Dominari_Services_InvestmentBanking.png" onerror="handleImageLoadError(this)" loading="lazy"/></div> 
+ <div class="dmNewParagraph" data-element-type="paragraph" data-version="5" id="1744511773" style="transition: opacity 1s ease-in-out;"><p class="text-align-center size-28 m-size-24"><span class="font-size-28 m-font-size-24" style="color:var(--color_5);display:unset;font-family:NeueHaasDisplayMediu;" m-font-size-set="true">Investment Banking</span></p></div> 
+ <div class="u_1422410011 dmNewParagraph" data-element-type="paragraph" data-version="5" id="1422410011" style="transition: opacity 1s ease-in-out;"><p class="text-align-center size-16 m-size-16" style="line-height: 1.5;"><span class="font-size-16 m-font-size-16" style="display: unset; color: var(--color_5);" m-font-size-set="true">We help early-stage companies raise capital in both private and public markets. We advise public companies&nbsp;</span></p></div> 
+</div> 
+ <div class="dmRespCol u_1825241648 medium-4 large-4 small-12" id="1825241648"> <div class="imageWidget align-center u_1298510746 hasFullWidth" data-element-type="image" data-widget-type="image" id="1298510746"><img src="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Dominari_Services_WealthManagement-469w.png" alt="Image of people working at a desk" id="1577177936" class="" width="821" height="275" data-dm-image-path="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/Dominari_Services_WealthManagement.png" onerror="handleImageLoadError(this)" loading="lazy"/></div> 
+ <div class="dmNewParagraph" data-element-type="paragraph" data-version="5" id="1791623369" style="transition: opacity 1s ease-in-out;"><p class="text-align-center size-28 m-size-24"><span class="font-size-28 m-font-size-24" style="color:var(--color_5);display:unset;font-family:NeueHaasDisplayMediu;" m-font-size-set="true">Wealth Management</span></p></div> 
+ <div class="u_1584529355 dmNewParagraph" data-element-type="paragraph" data-version="5" id="1584529355" style="transition: opacity 1s ease-in-out; text-align: left;"><p class="text-align-center size-16 m-size-16" style="line-height: 1.5;"><span class="font-size-16 m-font-size-16" style="color: var(--color_5); display: unset;" m-font-size-set="true">Tailored wealth planning for business owners and high-net-worth individuals beyond their companies</span></p></div> 
+</div> 
+ <div class="dmRespCol small-12 u_1954693754 medium-4 large-4" id="1954693754"> <div class="imageWidget align-center u_1581911579 hasFullWidth" data-element-type="image" data-widget-type="image" id="1581911579"><img src="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Dominari_Services_CorporateExecutiveServices-469w.png" alt="Image of people working at a desk" id="1786909745" class="" width="821" height="275" data-dm-image-path="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/Dominari_Services_CorporateExecutiveServices.png" onerror="handleImageLoadError(this)" loading="lazy"/></div> 
+ <div class="dmNewParagraph" data-element-type="paragraph" data-version="5" id="1906199124" style="transition: opacity 1s ease-in-out;"><p class="text-align-center size-28 m-size-24"><span class="font-size-28 m-font-size-24" style="color:var(--color_5);display:unset;font-family:NeueHaasDisplayMediu;" m-font-size-set="true">Corporate Executive Services</span></p></div> 
+ <div class="u_1113849634 dmNewParagraph" data-element-type="paragraph" data-version="5" id="1113849634" style="transition: opacity 1s ease-in-out; text-align: left;"><p class="text-align-center size-16 m-size-16" style="line-height: 1.5;"><span class="font-size-16 m-font-size-16" style="display: unset; color: var(--color_5);" m-font-size-set="true">Customized services for corporate leaders navigating liquidity, equity, and tax complexity.</span></p></div> 
+</div> 
+</div> 
+</div> 
+ <div class="dmRespRow u_1319802607" id="1319802607"> <div class="dmRespColsWrapper" id="1910683248"> <div class="dmRespCol small-12 u_1027449907 medium-6 large-6" id="1027449907"> <div class="imageWidget align-center u_1507231817 hasFullWidth" data-element-type="image" data-widget-type="image" id="1507231817"><img src="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Dominari_Services_IndependentChannel-711w.png" alt="Image of people working at a desk" id="1316484814" class="" width="1233" height="275" data-dm-image-path="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/Dominari_Services_IndependentChannel.png" onerror="handleImageLoadError(this)" loading="lazy"/></div> 
+ <div class="dmNewParagraph" data-element-type="paragraph" data-version="5" id="1696184460" style="transition: opacity 1s ease-in-out;"><p class="text-align-center size-28 m-size-24"><span class="font-size-28 m-font-size-24" style="color:var(--color_5);display:unset;font-family:NeueHaasDisplayMediu;" m-font-size-set="true">Independent Channel</span></p></div> 
+ <div class="u_1239528556 dmNewParagraph" data-element-type="paragraph" data-version="5" id="1239528556" style="transition: opacity 1s ease-in-out; text-align: left;"><p class="text-align-center size-16 m-size-16" style="line-height: 1.5;"><span class="font-size-16 m-font-size-16" style="color: var(--color_5); display: unset;" m-font-size-set="true">Tools and resources designed for independent advisors &mdash; with platform flexibility and back-office support</span></p></div> 
+</div> 
+ <div class="dmRespCol small-12 u_1098252315 medium-6 large-6" id="1098252315"> <div class="imageWidget align-center u_1532465680 hasFullWidth" data-element-type="image" data-widget-type="image" id="1532465680"><img src="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Dominari_Services_InsuranceSolutions-711w.png" alt="Image of people working at a desk" id="1386103179" class="" width="1233" height="275" data-dm-image-path="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/Dominari_Services_InsuranceSolutions.png" onerror="handleImageLoadError(this)" loading="lazy"/></div> 
+ <div class="dmNewParagraph" data-element-type="paragraph" data-version="5" id="1812680538" style="transition: opacity 1s ease-in-out;"><p class="text-align-center size-28 m-size-24"><span class="font-size-28 m-font-size-24" style="color:var(--color_5);display:unset;font-family:NeueHaasDisplayMediu;" m-font-size-set="true">Insurance Solutions</span></p></div> 
+ <div class="u_1415974261 dmNewParagraph" data-element-type="paragraph" data-version="5" id="1415974261" style="transition: opacity 1s ease-in-out;"><p class="text-align-center size-16 m-size-16" style="line-height: 1.5;"><span class="font-size-16 m-font-size-16" style="color: var(--color_5); display: unset;" m-font-size-set="true">Solutions to safeguard wealth, support succession planning, and enhance long-term financial security</span></p></div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+ <div class="dmRespRow u_1092840239" id="1092840239"> <div class="dmRespColsWrapper" id="1496637644"> <div class="u_1848715820 dmRespCol small-12 vert-center medium-12 large-12" id="1848715820"> <div class="dmNewParagraph u_1202173502" data-element-type="paragraph" data-version="5" id="1202173502" data-styletopreserve="{" background-image":""}"=""><p class="text-align-center size-14 m-size-12" style="letter-spacing: 0.4em;"><strong class="font-size-14 m-font-size-12" style="color:var(--color_3);font-weight:bold;display:unset;font-family:NeueHaasDisplayMediu;" m-font-size-set="true">TRANSACTIONS</strong></p></div> 
+ <div class="u_1061986787 dmNewParagraph" data-element-type="paragraph" data-version="5" id="1061986787"> <h2 class="text-align-center size-38 m-size-24" style="line-height: 1.3;"><span class="font-size-38 m-font-size-24" style="display: unset;" m-font-size-set="true">Understand the Past Adapt to the Future</span></h2> 
+</div> 
+ <div class="u_1532842368 dmNewParagraph" data-element-type="paragraph" data-version="5" id="1532842368"><p class="text-align-center size-16 m-size-16"><span class="font-size-16 m-font-size-16" style="display: unset; color: var(--color_4);" m-font-size-set="true">At Dominari Securities, we believe success comes from combining tried-and-true investment principles with a forward-looking perspective. Our team's extensive experience provides a solid foundation, while our embrace of cutting-edge strategies allows us to unlock new opportunities for our clients.&nbsp;</span></p></div> 
+ <div data-element-type="html" class="dmCustomHtml u_1575805208" id="1575805208"> <style>.deals-slider {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 48px;
+}
+.slider-track {
+  display: flex;
+  gap: 16px;
+  transition: transform 0.45s ease;
+}
+.deal-card {
+  flex: 0 0 calc((100% - 48px) / 4);
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  min-height: 330px;
+  padding: 48px 24px 36px;
+  text-align: center;
+  box-sizing: border-box;
+}
+.deal-card img {
+  max-width: 150px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 36px;
+}
+.deal-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #10294a;
+}
+.deal-desc,
+.deal-role {
+  color: #4f6473;
+  margin-top: 14px;
+}
+.deal-role {
+  font-weight: 700;
+}
+.deal-link {
+  display: inline-block;
+  margin-top: 26px;
+  color: #c2a04a!important;
+  font-weight: 700;
+  text-decoration: none;
+}
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  border: 0;
+  background: transparent;
+  font-size: 42px;
+  color: #003b66;
+  cursor: pointer;
+}
+.prev { left: 12px; }
+.next { right: 12px; }
+@media (max-width: 991px) {
+  .deal-card {
+    flex-basis: calc((100% - 32px) / 3);
+  }
+}
+@media (max-width: 600px) {
+  .deals-slider {
+    padding: 20px 40px;
+  }
+  .deal-card {
+    flex-basis: 100%;
+  }
+}</style> 
+ <div class="deals-slider"> <button class="slider-btn prev">&lsaquo;</button> 
+ <div class="slider-track"></div> 
+ <button class="slider-btn next">&rsaquo;</button> 
+</div> 
+ <script>
+
+
+  const latestDeals = [...productsData]
+  .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded))
+  .slice(0, 8);
+const track = document.querySelector(".slider-track");
+const nextBtn = document.querySelector(".next");
+const prevBtn = document.querySelector(".prev");
+let visible = getVisibleCount();
+let index = visible;
+function getVisibleCount() {
+  if (window.innerWidth <= 600) return 1;
+  if (window.innerWidth <= 991) return 3;
+  return 4;
+}
+function renderSlider() {
+  visible = getVisibleCount();
+  const clonesBefore = latestDeals.slice(-visible);
+  const clonesAfter = latestDeals.slice(0, visible);
+  const sliderItems = [...clonesBefore, ...latestDeals, ...clonesAfter];
+  track.innerHTML = sliderItems.map(item => `
+    <div class="deal-card">
+      <img src="${item.image}" alt="${item.name}">
+      <div class="deal-price">${item.price}</div>
+      <div class="deal-desc">${item.description}</div>
+      <div class="deal-role">${item.role}</div>
+      <a class="deal-link" href="${item.pdf}" target="_blank">Learn More →</a>
+    </div>
+  `).join("");
+  index = visible;
+  moveSlider(false);
+}
+function getStep() {
+  const card = track.querySelector(".deal-card");
+  const gap = parseFloat(getComputedStyle(track).gap) || 0;
+  return card.offsetWidth + gap;
+}
+function moveSlider(animate = true) {
+  track.style.transition = animate ? "transform 0.45s ease" : "none";
+  track.style.transform = `translateX(-${index * getStep()}px)`;
+}
+nextBtn.addEventListener("click", () => {
+  index++;
+  moveSlider();
+});
+prevBtn.addEventListener("click", () => {
+  index--;
+  moveSlider();
+});
+track.addEventListener("transitionend", () => {
+  if (index >= latestDeals.length + visible) {
+    index = visible;
+    moveSlider(false);
+  }
+  if (index < visible) {
+    index = latestDeals.length + visible - 1;
+    moveSlider(false);
+  }
+});
+window.addEventListener("resize", renderSlider);
+renderSlider();
+                                     
+
+                </script> 
+</div> 
+ <a data-display-type="block" class="u_1760956621 align-center dmButtonLink dmWidget dmWwr default dmOnlyButton dmDefaultGradient" file="false" href="/transactions" data-element-type="dButtonLinkId" id="1760956621" target="_blank"> <span class="iconBg" aria-hidden="true" id="1948895305"> <span class="icon hasFontIcon icon-star" id="1854523903"></span> 
+</span> 
+ <span class="text" id="1800470939">View All Transactions</span> 
+</a> 
+</div> 
+</div> 
+</div> 
+ <div class="dmRespRow u_1312184645" id="1312184645"> <div class="dmRespColsWrapper" id="1229781920"> <div class="u_1283434668 dmRespCol small-12 vert-center medium-12 large-12" id="1283434668"> <div class="dmNewParagraph u_1802418256" data-element-type="paragraph" data-version="5" id="1802418256" data-styletopreserve="{" background-image":""}"=""><p class="text-align-left size-14 m-size-12" style="letter-spacing: 0.4em;"><strong class="font-size-14 m-font-size-12" style="color:var(--color_3);font-weight:bold;display:unset;font-family:NeueHaasDisplayMediu;" m-font-size-set="true">BLOG</strong></p></div> 
+ <div class="dmNewParagraph u_1999502773" data-element-type="paragraph" data-version="5" id="1999502773" style="transition: none; text-align: left; display: block;"> <h2 class="text-align-left size-38 m-size-24" style="line-height: 1.3;"><span class="font-size-38 m-font-size-24" style="display: unset;" m-font-size-set="true">Newsroom</span></h2> 
+</div> 
+ <div class="default u_1402107326 mainBlog layout4" id="1402107326" dmle_extension="internal_blog_list" data-element-type="internal_blog_list" show-images="true" wr="true" trim-title="false" show-blog-title="false" data-paginate-listable-widget="false" show-action-text="true" text-align="left" icon="true" surround="true" adwords="" list-layout="layout4" visible-items="3" visible-post-lines="0" search-tags="" search-term="" more-posts-text="Show More" header-type="H2" posts-padding="10" posts-per-row="3" show-author="true" text-box-padding="true" action-text="Read More →" skip-post-index="-1" blog-posts-feature-flag="true" data-image-hover-effect="zoomout" show-more-posts-text="false" data-paginate-total-elements="256"> <div class="inner "> <div style="-ms-grid-column:1; -ms-grid-row:1" class="postArticle " data-auto="blog-post-article"> <div class="inner clearfix wow" style="animation-delay: 200.0ms;"> <a class="blogImgLink" data-auto="blog-img-link" dont-color-link="true" href="/xtend-ai-robotics-inc-secures-u-s-patent-for-smart-payloads-capable-of-actively-directing-missions" data-blog-post-alias="xtend-ai-robotics-inc-secures-u-s-patent-for-smart-payloads-capable-of-actively-directing-missions" aria-label="XTEND AI Robotics, Inc. Secures U.S. Patent for Smart Payloads Capable of Actively Directing Missions"> <div class="blogImg lazy" data-auto="blog-img" style="background-image: url('data:image/jpeg; base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAECAIAAAA4WjmaAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAZElEQVQI1wXBARKDIAwEQP7/P6tgAEnMXXBo/UJ30+991/rGnA46QABwAiRjPmmtRdLMWmtVpJRc8lFFdIyISDPCb9NxNTnPko992z+blKxXD3gKkvDwG6Y2+ui1V9Gru+lD/AHkbmpCyhr9tgAAAABJRU5ErkJggg==');" data-background-image="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Xtend-Image-Drones-1920w.png"><img src="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Xtend-Image-Drones-1920w.png" alt="" onerror="handleImageLoadError(this)" fetchpriority="high" decoding="sync"/></div> 
+</a> 
+ <div class="postTextContainer"> <div class="postText clearfix"> <div class="postTitle" data-auto="blog-post-title"> <h3> <a dont-color-link="true" href="/xtend-ai-robotics-inc-secures-u-s-patent-for-smart-payloads-capable-of-actively-directing-missions" data-blog-post-alias="xtend-ai-robotics-inc-secures-u-s-patent-for-smart-payloads-capable-of-actively-directing-missions">XTEND AI Robotics, Inc. Secures U.S. Patent for Smart Payloads Capable of Actively Directing Missions</a> 
+</h3> 
+</div> 
+ <div class="authorBar" data-auto="blog-author-bar"> <span>October 5, 2026</span> 
+</div> 
+ <div class="postDescription" data-auto="blog-post-description">Powered by XOS, the patented system lets a smart payload steer the platform in real time, while the operator remains in command of every decision                                                                                                 TAMPA, Fla., October 05, 2026                                  --(                                  BUSINESS WIRE                                  )--XTEND AI Robotics, Inc. (NYSE: XTND), a leader in software systems and Physical AI, today announced that the United States Patent and Trademark Office has granted U.S. Utility Patent No. 12,743,960, covering a system in which a smart payload can give XTEND's platform real-time instructions on how to navigate and behave in the field.                                                                                     That capability runs through XOS, XTEND's proprietary operating system. A payload adaptor forms the physical and communications link between a smart payload and the platform's controller, and XOS is what turns the payload's signal a navigation instruction, such as avoiding a road or another UAV, into the platform's actual flight-control response. Through XOS, the payload can actively direct the mission.                                                                                     Beyond navigation, and while the operator remains in command throughout, XOS applies the same principle to other in-field behavior, including allowing a payload to switch the operator's display view or triggering defense-oriented modes like evasion, interception, or countermeasures.                                                                                     The U.S. utility patent, issued September 22, 2026, protects this multi-payload, smart-payload-driven architecture. It reflects a broader part of XTEND's IP strategy of protecting not just individual robotic platforms, but the underlying mechanisms that let a platform's behavior be shaped by what it's carrying and by the mission. The grant expands XTEND's intellectual property portfolio as the company continues to invest in XOS and the robotic platforms built on top of it.                                                                                     The same architecture is also what opens XTEND's platforms to the wider industry through the XOS Marketplace, XTEND's open ecosystem. Much like an app store, it lets third-party developers and manufacturers offer new capabilities to XTEND's customers, covering hardware as well as software. Through the XTEND Generic Payload Hub, a common interface on XTEND platforms, manufacturers of sensors, cameras, communications systems and mission modules, can design a payload and install it across the XTEND fleet, without a separate integration for each airframe. The patented architecture is what makes those payloads more than accessories. Through XOS, a partner's payload can take part in the mission itself, shaping how the platform navigates and responds, while the operator stays in command.                                                                                     &quot;Every mission is different, and until now, adapting a platform to a new mission meant an operator had to stop and reconfigure it by hand,&quot; said Aviv Shapira, Co-Founder and CEO of XTEND. &quot;With this patent, the platform adapts on its own, in real time, based on what it's carrying, while the operator still commands every decision that matters.&quot;                                                                                     Forward-Looking Statements                                                                                                                         This press release contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the capabilities and anticipated benefits of XOS, the patented smart-payload architecture, the XOS Marketplace and the XTEND Generic Payload Hub, and XTEND's intellectual property strategy and continued investment in XOS and the robotic platforms built on it. These statements are based on current expectations and assumptions and involve risks and uncertainties that could cause actual results to differ materially, including XTEND's ability to obtain, maintain and enforce protection for its intellectual property, XTEND's ability to attract third-party developers and manufacturers to the XOS ecosystem, market acceptance of XTEND's products, the timing and size of orders from government and defense customers, and the other risks described under &quot;Risk Factors&quot; in the registration statement on Form S-4 filed with the SEC in connection with the business combination and in XTEND's other filings with the SEC, available at                                              www.sec.gov                                  . Readers are cautioned not to place undue reliance on forward-looking statements, which speak only as of the date of this press release. XTEND does not undertake any obligation to update or revise any forward-looking statement, whether as a result of new information, future events, or otherwise, except as required by applicable law.                                                                                                            About XTEND AI Robotics, Inc.                                                                                                                         XTEND AI Robotics, Inc. (the &quot;Company&quot;) operates under two distinct business strategies. Through its wholly owned subsidiary XTEND Reality Expansion Ltd. (&quot;XTEND&quot;), the Company develops and sells software and advanced robotic hardware solutions for high-threat, complex operational environments where human exposure carries significant risk. Powered by its proprietary XTEND Operating System (&quot;XOS&quot;), these solutions are designed to provide autonomy at the edge. Through its wholly owned subsidiary JFB Construction Holdings (&quot;JFB&quot;), the Company operates a commercial and residential real estate construction and development strategy, delivering services including retail corporate buildouts, multifamily developments and luxury residential homes. The Company was formed through the combination of XTEND and JFB, uniting two complementary businesses to pursue shared technology and market opportunities, including applying XTEND's AI-enabled drone technology to jobsite security, land surveying, building inspections and monitoring on JFB's real estate projects, and leveraging JFB's construction expertise to help reduce the cost of XTEND's U.S. manufacturing expansion. For more information, visit                                              www.XTEND.me                                  .                                                                   View source version on businesswire.com:                                              https://www.businesswire.com/news/home/20261005052051/en/                                                                                                            Contacts                                                      Media Contacts                        XTEND AI Robotics, Inc.                                                                                                      Investor Relations                                  :                        MZ North America                        Shannon Devine                        203-741-8811,                                  XTND@mzgroup.us                                                                                Media                                  :                        Headline Media                        Sarah Small                        929-255-1449,                                  sarah@headline.media</div> 
+</div> 
+ <div class="readMore" data-auto="blog-read-more"> <a dont-color-link="true" href="/xtend-ai-robotics-inc-secures-u-s-patent-for-smart-payloads-capable-of-actively-directing-missions"></a> 
+</div> 
+</div> 
+</div> 
+</div> 
+ <div style="-ms-grid-column:2; -ms-grid-row:1" class="postArticle " data-auto="blog-post-article"> <div class="inner clearfix wow" style="animation-delay: 400.0ms;"> <a class="blogImgLink" data-auto="blog-img-link" dont-color-link="true" href="/powerus-nasdaq-pusa-awarded-82-million-order-for-counter-unmanned-aerial-systems" data-blog-post-alias="powerus-nasdaq-pusa-awarded-82-million-order-for-counter-unmanned-aerial-systems" aria-label="Powerus (Nasdaq: PUSA) Awarded $82 Million Order for Counter-Unmanned Aerial Systems"> <div class="blogImg lazy" data-auto="blog-img" style="background-image: url('data:image/jpeg; base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAECAIAAAA4WjmaAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAbklEQVQI1xXKWQ6DIBAAUO5/qKbxpwlKcSrrbCAY02M0fd/PCFel2PFQPIQyUxEuXevodA02Z6MrrwMWWh/gXm6z3tkUPGOcnc1/ZTth0fczgYV9A7+m4LGGpmjOTgPhJv+VfbYsHGv5EAbmLIo/f0ZlEpT9ZnIAAAAASUVORK5CYII=');" data-background-image="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Dominari-NewsFeed-Powerus-1920w.png"><img src="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Dominari-NewsFeed-Powerus-1920w.png" alt="" onerror="handleImageLoadError(this)" fetchpriority="high" decoding="sync"/></div> 
+</a> 
+ <div class="postTextContainer"> <div class="postText clearfix"> <div class="postTitle" data-auto="blog-post-title"> <h3> <a dont-color-link="true" href="/powerus-nasdaq-pusa-awarded-82-million-order-for-counter-unmanned-aerial-systems" data-blog-post-alias="powerus-nasdaq-pusa-awarded-82-million-order-for-counter-unmanned-aerial-systems">Powerus (Nasdaq: PUSA) Awarded $82 Million Order for Counter-Unmanned Aerial Systems</a> 
+</h3> 
+</div> 
+ <div class="authorBar" data-auto="blog-author-bar"> <span>October 5, 2026</span> 
+</div> 
+ <div class="postDescription" data-auto="blog-post-description">Second order placed under an existing U.S. government contract; deliveries expected over the next several quarters                                                                                                                         Powerus has received an order of $82 million for counter-unmanned aerial systems, the second order placed under an existing U.S. government contract.                                                           The contract also provides ancillary support equipment, operator training and field service representative support, with additional orders placed at the customer&rsquo;s discretion as requirements arise.                                                           The systems covered by the order are manufactured in the United States using NDAA-compliant components.                                                                                                                        ROCK HILL, S.C.--(                                  BUSINESS WIRE                                  )--Powerus Corporation (Nasdaq: PUSA), a U.S. defense technology company focused on autonomous and unmanned systems, today announced that it has received an order of $82 million for counter-unmanned aerial systems, placed under an existing U.S. government indefinite-delivery/indefinite-quantity (IDIQ) contract. It is the second order placed under that contract. Deliveries are expected over the next several quarters.                                                                                                            &ldquo;There is no substitute for American manufacturing when it comes to defending Americans,&rdquo; said Charlie Keebaugh, Executive Vice President of Sales at Powerus. &ldquo;I served alongside the men and women who use this equipment. Now we build it for them.&rdquo;                                                                                                                                              The IDIQ contract allows the customer to place individual orders against the contract ceiling as requirements arise, and provides for ancillary support equipment, operator training and field service representative support.                                                                                                            The systems covered by the order are manufactured in the United States using NDAA-compliant components. Powerus is U.S.-headquartered with domestic manufacturing at the core of its operations.                                                                                                            &ldquo;This is the work,&rdquo; said Brett Velicovich, Co-founder and President of Powerus. &ldquo;Build it here, build it well, and deliver on schedule.&rdquo;                                                                                                            About Powerus                                                                                                            Powerus Corporation (formerly Aureus Greenway Holdings Inc., Nasdaq: PUSA) builds and scales unified autonomous systems designed to move, protect, and sustain critical assets in high-risk environments, with capabilities spanning heavy-lift platforms, autonomous air systems, autonomous maritime systems, mission systems, training and support, and U.S.-based manufacturing. Powerus Corporation also owns and manages two golf courses in the Orlando, Florida region. On October 1, 2026, Powerus completed its previously announced merger with AGH; shares continue trading on Nasdaq under the symbol PUSA. Learn more at power.us.                                                                                                            Forward-Looking Statements                                                                                                            This press release contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding Powerus's business, operations, and prospects following completion of the merger. Forward-looking statements may be identified by terminology such as &ldquo;may,&rdquo; &ldquo;will,&rdquo; &ldquo;should,&rdquo; &ldquo;targets,&rdquo; &ldquo;plans,&rdquo; &ldquo;intends,&rdquo; &ldquo;goal,&rdquo; &ldquo;anticipates,&rdquo; &ldquo;expects,&rdquo; &ldquo;believes,&rdquo; &ldquo;potential,&rdquo; or &ldquo;continue&rdquo; or negatives of such terms or other comparable terminology. These statements are based on current expectations and assumptions and are subject to risks and uncertainties that could cause actual results to differ materially. All forward-looking statements are subject to risks, uncertainties and other factors that may cause actual results, performance or achievements to differ materially from any results expressed or implied by such forward-looking statements.                                                                                                            Forward-looking statements in this press release include, without limitation, statements regarding the value, scope and timing of the order described in this press release; the expected timing of deliveries; the placement of additional orders under the IDIQ contract; and the manufacture of the covered systems in the United States using NDAA-compliant components. Factors that could cause actual results to differ materially from those expressed or implied by these statements include, among others: (1) the risk that the customer does not place additional orders under the IDIQ contract, as orders are placed at the customer&rsquo;s discretion and the contract ceiling does not guarantee future revenue; (2) the U.S. government&rsquo;s rights to terminate, reduce, suspend or modify the order or the IDIQ contract, including for convenience, and the effect of changes in government budgets, appropriations, continuing resolutions or shutdowns on contract funding; (3) the risk of delays in production, delivery, inspection or acceptance, or of failure to satisfy contractual performance, quality or acceptance requirements; (4) Powerus&rsquo;s ability to scale manufacturing and to obtain NDAA-compliant components from third-party suppliers on acceptable terms and timelines, including as a result of supply chain disruptions, tariffs or changes in sourcing requirements; (5) changes in applicable laws and regulations, federal procurement regulations and export control laws; (6) competition in the counter-unmanned aerial systems market; (7) Powerus&rsquo;s ability to retain and hire key personnel; and (8) legislative, regulatory, political, market, economic and other conditions, including acts of terrorism or the outbreak of war or hostilities. Additional risks and uncertainties are described under &ldquo;Risk Factors&rdquo; in the registration statement on Form S-4 described below and in Powerus&rsquo;s other filings with the SEC. Forward-looking statements speak only as of the date of this press release, and except as required by law, Powerus undertakes no obligation to update them.                                                                                                            No Offer or Solicitation                                                                                                            This document is for informational purposes only and is not intended to and shall not constitute an offer to buy or sell or the solicitation of an offer to buy or sell any securities, or a solicitation of any vote or approval, nor shall there be any sale of securities in any jurisdiction in which such offer, solicitation or sale would be unlawful prior to registration or qualification under the securities laws of any such jurisdiction. No offering of securities shall be made, except by means of a prospectus meeting the requirements of Section 10 of the U.S. Securities Act of 1933, as amended.                                                                                                            Important Information and Where to Find It                                                                                                            Powerus Corporation (formerly Aureus Greenway Holdings Inc.) filed a registration statement on Form S-4 with the SEC in connection with its merger with Autonomous Power Corporation, which was completed on October 1, 2026. The registration statement includes an information statement/prospectus containing information about Powerus, its business and operations, and the risks related to its business. Investors and security holders are urged to read the registration statement, the related information statement/prospectus, and Powerus&rsquo;s other filings with the SEC, including any documents incorporated by reference therein, because they contain important information about Powerus. Investors and security holders may obtain free copies of these documents through the website maintained by the SEC at                                                                                http://www.sec.gov                                                                                or at Powerus&rsquo;s website at                                                                                https://www.power.us/                                  .                                                                                                            Contacts                                                      Powerus Investor Relations                                                      Jason Assad                                                      678-570-6791                                                                                                            Powerus Press Contact                                                      Escalate PR                                                      pr@power.us</div> 
+</div> 
+ <div class="readMore" data-auto="blog-read-more"> <a dont-color-link="true" href="/powerus-nasdaq-pusa-awarded-82-million-order-for-counter-unmanned-aerial-systems"></a> 
+</div> 
+</div> 
+</div> 
+</div> 
+ <div style="-ms-grid-column:3; -ms-grid-row:1" class="postArticle lastArticle" data-auto="blog-post-article"> <div class="inner clearfix wow" style="animation-delay: 600.0ms;"> <a class="blogImgLink" data-auto="blog-img-link" dont-color-link="true" href="/an-interview-with-kyle-m-wool-president-dominari-holdings-inc" data-blog-post-alias="an-interview-with-kyle-m-wool-president-dominari-holdings-inc" aria-label="An Interview with Kyle M. Wool, President, Dominari Holdings Inc."> <div class="blogImg" data-auto="blog-img" style="background-image: url('https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Dominari-NewsFeed-Leaders-1920w.png');"><img src="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Dominari-NewsFeed-Leaders-1920w.png" alt="" onerror="handleImageLoadError(this)" fetchpriority="high" decoding="sync"/></div> 
+</a> 
+ <div class="postTextContainer"> <div class="postText clearfix"> <div class="postTitle" data-auto="blog-post-title"> <h3> <a dont-color-link="true" href="/an-interview-with-kyle-m-wool-president-dominari-holdings-inc" data-blog-post-alias="an-interview-with-kyle-m-wool-president-dominari-holdings-inc">An Interview with Kyle M. Wool, President, Dominari Holdings Inc.</a> 
+</h3> 
+</div> 
+ <div class="authorBar" data-auto="blog-author-bar"> <span>October 4, 2026</span> 
+</div> 
+ <div class="postDescription" data-auto="blog-post-description">Entrepreneurs For Entrepreneurs                                                                                           An Interview with Kyle M. Wool, President, Dominari Holdings Inc. and Chief Executive Officer, Dominari Financial Inc. and Dominari Securities                                                                                                                        Editors&rsquo; Note                                                      Kyle Wool currently serves as the President of Dominari Holdings Inc. since July 2022 and a member of the board of directors since April 2021. He also serves as the CEO and Chairman of Dominari Securities LLC, a FINRA registered broker dealer and SEC registered investment advisor, since July 2022. Wool has served as Chairman and member of the board of directors of American Ventures Acquisition Corp. I, since February 27, 2026. He also serves as the Chairman and CEO of New America Acquisition Corp I, NWAXU. He is the CEO of American Ventures Global Opportunity Fund LLC, a multi-strategy hedge fund. He boasts over 20 years in various aspects of global finance as a Managing Director of Oppenheimer &amp; Co. and Head of The Professional Investors Group of Oppenheimer Asia LTD. from 2009 to 2013, and Executive Director at Morgan Stanley from May 2013 to January 2021. Wool is active in various philanthropic endeavors both domestically and abroad. He currently serves as a board member of LifeLine NY, board member of the CIRSD (Center for International Relations and Sustainable Development), and board member of Project Rousseau. Mr. Wool holds Series 7, 63, &amp; 24 securities licenses.</div> 
+</div> 
+ <div class="readMore" data-auto="blog-read-more"> <a dont-color-link="true" href="/an-interview-with-kyle-m-wool-president-dominari-holdings-inc"></a> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+ <a data-display-type="block" class="u_1352255461 align-center dmButtonLink dmWidget dmWwr default dmOnlyButton dmDefaultGradient" file="false" href="/newsroom" data-element-type="dButtonLinkId" id="1352255461" target="_blank"> <span class="iconBg" aria-hidden="true" id="1623894077"> <span class="icon hasFontIcon icon-star" id="1676635112"></span> 
+</span> 
+ <span class="text" id="1540047307">View Newsroom</span> 
+</a> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+ <div class="dmFooterContainer"> <div id="fcontainer" class="u_fcontainer f_hcontainer dmFooter p_hfcontainer" lock-element-for-editing="true"> <div dm:templateorder="250" class="dmFooterResp generalFooter" id="1943048428"> <div class="dmRespRow u_1632545611 lazy" id="1632545611" data-background-image="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/opt/Dominari-Lion-Icon-1920w.png"> <div class="dmRespColsWrapper" id="1718222888"> <div class="dmRespCol small-12 medium-6 large-6 u_1357329166" id="1357329166"> <div class="u_1689930188 imageWidget align-center" data-element-type="image" data-widget-type="image" id="1689930188"> <a href="/" id="1725747001"><img src="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/DominariLogo-Lion.svg" id="1289329933" class="" data-dm-image-path="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/DominariLogo-Lion.svg" width="300" height="67" alt="Dominari Securities Logo. Click to return to Home Page" onerror="handleImageLoadError(this)" loading="lazy"/></a> 
+</div> 
+ <div class="u_1783674262 dmNewParagraph" data-element-type="paragraph" data-version="5" id="1783674262" style="transition: none; text-align: left; display: block;"><p class="m-text-align-left size-18 m-size-16"><span class="font-size-18 m-font-size-16" style="color: rgba(255, 255, 255, 0.7); display: unset;" m-font-size-set="true">Dominari Securities provides clients access to products and services offered through bank and non-bank affiliates.</span></p></div> 
+ <div class="u_1948505440 dmNewParagraph" data-element-type="paragraph" data-version="5" id="1948505440" style="transition: none; text-align: left; display: block;"><p class="m-text-align-left size-18 m-size-16"><span class="font-size-18 m-font-size-16" style="display: unset; color: rgba(255, 255, 255, 0.7);" m-font-size-set="true">Securities and Registered Investment Advisory Services offered through Dominari Securities, LLC, an SEC registered investment advisor and broker-dealer. Member,</span><span class="font-size-18 m-font-size-16" style="display: unset; color: var(--color_5);" m-font-size-set="true">&nbsp;</span><a href="https://www.finra.org/" target="_blank" runtime_url="https://www.finra.org/" type="url" class="font-size-18 m-font-size-16" style="color:var(--color_5);display:unset;font-family:NeueHaasDisplayBold;" m-font-size-set="true">FINRA</a><span class="font-size-18 m-font-size-16" style="display: unset; color: rgba(255, 255, 255, 0.7);" m-font-size-set="true">, MSRB and</span><span single-space="true" class="font-size-18 m-font-size-16" style="display: unset; color: var(--color_5);"> <span class="font-size-18 m-font-size-16" style="display: unset; color: var(--color_5);" m-font-size-set="true"></span> 
+</span><a href="https://www.sipc.org/" target="_blank" runtime_url="https://www.sipc.org/" type="url" class="font-size-18 m-font-size-16" style="color:var(--color_5);display:unset;font-family:NeueHaasDisplayBold;" m-font-size-set="true">SIPC</a><span class="font-size-18 m-font-size-16" style="display: unset; color: var(--color_5);" m-font-size-set="true">.</span></p></div> 
+ <div class="u_1453494681 dmNewParagraph" data-element-type="paragraph" data-version="5" id="1453494681"><p class="m-size-16 size-18 m-text-align-left"><span class="font-size-18 m-font-size-16" m-font-size-set="true" style="color: rgba(255, 255, 255, 0.7); display: unset;">Securities, brokerage, investment advisory and other non-deposit investment products:</span><span single-space="true" class="font-size-18 m-font-size-16" style="color: rgba(255, 255, 255, 0.7); display: unset;"> <span class="font-size-18 m-font-size-16" style="color: rgba(255, 255, 255, 0.7); display: unset;"></span> 
+</span><span class="font-size-18 m-font-size-16" style="color:var(--color_5);font-weight:normal;display:unset;font-family:NeueHaasDisplayBold;" m-font-size-set="true">Are not FDIC insured - Are Not Bank- Guaranteed - May Lose Value, Including The Principal Invested. Check the background of Dominari Securities and our investment professionals on FINRA&rsquo;s Broker Check</span><span class="font-size-18 m-font-size-16" style="color: var(--color_5); display: unset;" m-font-size-set="true">.</span></p></div> 
+ <div class="dmNewParagraph u_1508238599" data-element-type="paragraph" data-version="5" id="1508238599" style="text-align: left; display: block; transition: none;"><p class="m-size-16 size-18 m-text-align-left"><span class="font-size-18 m-font-size-16" m-font-size-set="true" style="color: rgba(255, 255, 255, 0.7); display: unset;">Check the background of Dominari Securities and our investment professionals on</span><span single-space="true" class="font-size-18 m-font-size-16" style="color: rgba(255, 255, 255, 0.7); display: unset;"> <span class="font-size-18 m-font-size-16" style="color: rgba(255, 255, 255, 0.7); display: unset;"></span> 
+</span><a href="http://brokercheck.finra.org/firm/Summary/18975" target="_blank" runtime_url="http://brokercheck.finra.org/firm/Summary/18975" type="url" class="font-size-18 m-font-size-16" m-font-size-set="true" style="color:rgb(255, 255, 255);display:unset;font-family:NeueHaasDisplayBold;">FINRA&rsquo;s Broker Check</a><span m-font-size-set="true" class="font-size-18 m-font-size-16" style="color: rgb(255, 255, 255); display: unset;">.</span></p></div> 
+</div> 
+ <div class="dmRespCol small-12 u_1766290830 medium-6 large-6" id="1766290830"> <div class="dmNewParagraph u_1796626364" data-element-type="paragraph" data-version="5" id="1796626364" style="transition: opacity 1s ease-in-out;"> <h3 class="m-text-align-left m-size-22 size-28"><a href="/contact" runtime_url="/contact" type="page" class="m-font-size-22 font-size-28" style="display: unset; color: var(--color_5);">Talk to Our Team</a></h3> 
+</div> 
+ <a data-display-type="block" class="u_1229535219 align-center dmButtonLink dmWidget dmWwr default dmOnlyButton dmDefaultGradient" file="false" href="/contact" data-element-type="dButtonLinkId" id="1229535219" target="_blank"> <span class="iconBg" aria-hidden="true" id="1339887098"> <span class="icon hasFontIcon icon-star" id="1331444886"></span> 
+</span> 
+ <span class="text" id="1052208267">Contact Us Today</span> 
+</a> 
+ <div class="u_1625912457 dmNewParagraph" data-element-type="paragraph" data-version="5" id="1625912457"><p class="m-size-16 size-18 m-text-align-left"><span class="font-size-18 m-font-size-16" m-font-size-set="true" style="color: rgba(255, 255, 255, 0.7); display: initial;">We&rsquo;re here to help you navigate the complexities of modern finance. Reach out today to begin a conversation that could shape your financial future.</span></p></div> 
+ <div class="widget-85b0db u_1030385025 dmCustomWidget" data-lazy-load="" data-title="" id="1030385025" dmle_extension="custom_extension" data-element-type="custom_extension" icon="false" surround="false" data-widget-id="85b0db3860664a28b3031e6cd70abf8c" data-widget-version="40" data-widget-config="eyJpbWFnZSI6Imh0dHBzOi8vaXJwLmNkbi13ZWJzaXRlLmNvbS83MDE5ZmM1YS9kbXMzcmVwL211bHRpL0RvbWluYXJpX0ljb24tTG9jYXRpb24uc3ZnIiwiYWx0IjpudWxsLCJsaW5rIjpudWxsLCJ0ZXh0IjoiPHAgY2xhc3M9XCJydGVCbG9ja1wiPjcyNSBGaWZ0aCBBdmVudWUsIDIzcmQgRmxvb3I8L3A+PHAgY2xhc3M9XCJydGVCbG9ja1wiPk5ldyBZb3JrLCBOWSAxMDAyMjwvcD4iLCJkaXJlY3Rpb24iOiJsZWZ0In0="> <div class="wrapper"> <div class="spacer spacer-left"></div> 
+<img alt="" class="image left" src="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/Dominari_Icon-Location.svg" onerror="handleImageLoadError(this)" fetchpriority="high" decoding="sync"/> <div class="text"> <span class="text-inner"> <p class="rteBlock">725 Fifth Avenue, 23rd Floor</p><p class="rteBlock">New York, NY 10022</p> 
+</span> 
+</div> 
+ <div style="clear:both"></div> 
+</div> 
+</div> 
+ <div class="widget-85b0db u_1142828881 dmCustomWidget" data-lazy-load="" data-title="" id="1142828881" dmle_extension="custom_extension" data-element-type="custom_extension" icon="false" surround="false" data-widget-id="85b0db3860664a28b3031e6cd70abf8c" data-widget-version="40" data-widget-config="eyJpbWFnZSI6Imh0dHBzOi8vaXJwLmNkbi13ZWJzaXRlLmNvbS83MDE5ZmM1YS9kbXMzcmVwL211bHRpL0RvbWluYXJpX0ljb24tUGhvbmUuc3ZnIiwiYWx0IjoiUGhvbmUgTnVtYmVycyIsImxpbmsiOm51bGwsInRleHQiOiI8cCBjbGFzcz1cInJ0ZUJsb2NrXCI+KDIxMikgMzkzLTQ1MDDCoDwvcD48cCBjbGFzcz1cInJ0ZUJsb2NrXCI+KDgwMCkgMjk5LTc2MTg8L3A+IiwiZGlyZWN0aW9uIjoibGVmdCJ9"> <div class="wrapper"> <div class="spacer spacer-left"></div> 
+<img alt="Phone Numbers" class="image left" src="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/Dominari_Icon-Phone.svg" onerror="handleImageLoadError(this)" fetchpriority="high" decoding="sync"/> <div class="text"> <span class="text-inner"> <p class="rteBlock">(212) 393-4500&nbsp;</p><p class="rteBlock">(800) 299-7618</p> 
+</span> 
+</div> 
+ <div style="clear:both"></div> 
+</div> 
+</div> 
+ <div class="widget-85b0db u_1461681339 dmCustomWidget" data-lazy-load="" data-title="" id="1461681339" dmle_extension="custom_extension" data-element-type="custom_extension" icon="false" surround="false" data-widget-id="85b0db3860664a28b3031e6cd70abf8c" data-widget-version="40" data-widget-config="eyJpbWFnZSI6Imh0dHBzOi8vaXJwLmNkbi13ZWJzaXRlLmNvbS83MDE5ZmM1YS9kbXMzcmVwL211bHRpL0RvbWluYXJpX0ljb24tRW1haWwuc3ZnIiwiYWx0IjpudWxsLCJsaW5rIjpudWxsLCJ0ZXh0IjoiPHAgY2xhc3M9XCJydGVCbG9ja1wiPmluZm9AZG9taW5hcmlzZWN1cml0aWVzLmNvbTwvcD4iLCJkaXJlY3Rpb24iOiJsZWZ0In0="> <div class="wrapper"> <div class="spacer spacer-left"></div> 
+<img alt="" class="image left" src="https://irp.cdn-website.com/7019fc5a/dms3rep/multi/Dominari_Icon-Email.svg" onerror="handleImageLoadError(this)" fetchpriority="high" decoding="sync"/> <div class="text"> <span class="text-inner"> <p class="rteBlock">info@dominarisecurities.com</p> 
+</span> 
+</div> 
+ <div style="clear:both"></div> 
+</div> 
+</div> 
+ <div class="u_1135717704 dmNewParagraph" data-element-type="paragraph" data-version="5" id="1135717704"><p class="m-size-16 size-18 m-text-align-left"><a href="/disclosure" runtime_url="/disclosure" type="page" class="font-size-18 m-font-size-16" m-font-size-set="true" style="color:var(--color_5);display:initial;font-family:NeueHaasDisplayMediu;">Disclosure</a></p></div> 
+ <div class="u_1846705112 align-center text-align-center dmSocialHub gapSpacing" id="1846705112" dmle_extension="social_hub" data-element-type="social_hub" extractelementdata="true" wr="true" networks="" icon="true" surround="true" adwords=""> <div class="socialHubWrapper"> <div class="socialHubInnerDiv " data-auto="social-hub-inner"> <a href="https://www.linkedin.com/company/92716429/admin/dashboard/" target="_blank" dm_dont_rewrite_url="true" aria-label="Social network" onclick="dm_gaq_push_event &amp;&amp; dm_gaq_push_event(&apos;socialLink&apos;, &apos;click&apos;, &apos;Custom3&apos;)"> <span class="dmSocialCustom3 oneIcon socialHubIcon style5" aria-hidden="true" data-hover-effect=""> <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 40.78 40.78"> <defs> <style>.cls-1- {
+        fill: #fff;
+      }
+
+      .cls-2- {
+        fill: #c19f48;
+      }</style> 
+</defs> 
+ <circle class="cls-2-" cx="20.39" cy="20.39" r="20.39"></circle> 
+ <g> <rect class="cls-1-" x="10.53" y="16.97" width="4.04" height="12.95"></rect> 
+ <path class="cls-1-" d="M12.45,15.35h-.03c-1.47,0-2.41-.99-2.41-2.24s.98-2.25,2.47-2.25,2.41.97,2.44,2.25c0,1.25-.95,2.25-2.47,2.25Z"></path> 
+ <path class="cls-1-" d="M30.77,29.92h-4.59v-6.7c0-1.75-.71-2.95-2.3-2.95-1.2,0-1.88.81-2.19,1.59-.12.28-.1.67-.1,1.06v7.01h-4.54s.06-11.87,0-12.95h4.54v2.03c.27-.89,1.72-2.16,4.04-2.16,2.87,0,5.14,1.86,5.14,5.87v7.2Z"></path> 
+</g> 
+</svg> 
+</span> 
+</a> 
+ <a href="https://x.com/DominariSec" target="_blank" dm_dont_rewrite_url="true" aria-label="Social network" onclick="dm_gaq_push_event &amp;&amp; dm_gaq_push_event(&apos;socialLink&apos;, &apos;click&apos;, &apos;Custom1&apos;)"> <span class="dmSocialCustom1 oneIcon socialHubIcon style5" aria-hidden="true" data-hover-effect=""> <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 40.78 40.78"> <defs> <style>.cls-1- {
+        fill: #fff;
+      }
+
+      .cls-2- {
+        fill: #c19f48;
+      }</style> 
+</defs> 
+ <circle class="cls-2-" cx="20.39" cy="20.39" r="20.39"></circle> 
+ <path class="cls-1-" d="M29.26,28.7l-7.26-9.7,6.42-6.93h-1.5l-5.59,6.03-4.51-6.03h-5.27l6.87,9.18-6.9,7.45h1.5l6.07-6.55,4.9,6.55h5.27ZM13.75,13.17h2.52l10.79,14.43h-2.52l-10.79-14.43Z"></path> 
+</svg> 
+</span> 
+</a> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+ <div class="dmRespRow u_1891780166" id="1891780166"> <div class="dmRespColsWrapper" id="1227726987"> <div class="dmRespCol large-12 medium-12 small-12" id="1238194243"> <div class="u_1671682339 dmNewParagraph" data-element-type="paragraph" data-version="5" id="1671682339"><p class="text-align-center size-16 m-size-14"><span class="font-size-16 m-font-size-14" m-font-size-set="true" style="color: rgb(255, 255, 255); display: unset;">&copy;2025 Dominari Securities LLC | All Rights Reserved.</span></p></div> 
+</div> 
+</div> 
+</div> 
+</div> 
+ <div id="1236746004" dmle_extension="powered_by" data-element-type="powered_by" icon="true" surround="false"></div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preload" href="https://irp.cdn-website.com/fonts/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Bebas+Neue:ital,wght@0,400&family=Be+Vietnam:ital,wght@0,100;0,200;0,300;0,400;0,600;0,700;0,800;0,900&family=Comfortaa:ital,wght@0,300..700;1,300..700&family=Dancing+Script:ital,wght@0,400..700;1,400..700&family=DM+Sans:ital,wght@0,100..1000;1,100..1000&family=DM+Serif+Display:ital,wght@0,400;1,400&family=Droid+Sans:ital,wght@0,400;0,700&family=Droid+Sans+Mono:ital,wght@0,400&family=Droid+Serif:ital,wght@0,400;0,700&family=Epilogue:ital,wght@0,100..900;1,100..900&family=Fjalla+One:ital,wght@0,400&family=Heebo:ital,wght@0,100..900;1,100..900&family=Inter:ital,wght@0,100..900;1,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Muli:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;0,900&family=Noto+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&amp;subset=latin-ext&amp;display=swap"  as="style" fetchpriority="low" onload="loadCSS(this)" />
+
+<link rel="preload" href="https://irp.cdn-website.com/fonts/css2?family=Nunito+Sans:ital,wght@0,200..1000;1,200..1000&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:ital,wght@0,200..700;1,200..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Petit+Formal+Script:ital,wght@0,400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Prata:ital,wght@0,400&family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Quicksand:ital,wght@0,300..700;1,300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto+Slab:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Rock+Salt:ital,wght@0,400&family=Shadows+Into+Light:ital,wght@0,400&family=Slabo+27px:ital,wght@0,400&family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700;1,900&family=Spartan:ital,wght@0,100;0,200;0,300;0,400;0,600;0,700;0,800;0,900&family=Sulphur+Point:ital,wght@0,300;0,400;0,700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Vidaloka:ital,wght@0,400&amp;subset=latin-ext&amp;display=swap"  as="style" fetchpriority="low" onload="loadCSS(this)" />
+
+<link rel="preload" href="https://irp.cdn-website.com/fonts/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Yeseva+One:ital,wght@0,400&family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Red+Rose:ital,wght@0,300..700;1,300..700&family=Abril+Fatface:ital,wght@0,400&family=Fraunces:ital,wght@0,100..900;1,100..900&family=Albert+Sans:ital,wght@0,100..900;1,100..900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:ital,wght@0,300..700;1,300..700&family=Outfit:ital,wght@0,100..900;1,100..900&family=Aboreto:ital,wght@0,400&family=Arapey:ital,wght@0,400;1,400&family=Questrial:ital,wght@0,400&family=Marcellus:ital,wght@0,400&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&family=Quattrocento+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Hedvig+Letters+Serif:ital,wght@0,400&amp;subset=latin-ext&amp;display=swap"  as="style" fetchpriority="low" onload="loadCSS(this)" />
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayXXThin";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayXXThin-5cbc_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayMediu";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayMediu-9df0_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayBoldItalic";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayBoldItalic-77e5_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayXThinItalic";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayXThinItalic-41bc_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayBlackItalic";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayBlackItalic-cdb6_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayThinItalic";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayThinItalic-8633_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "Century Gothic Bold Italic";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/Century+Gothic+Bold+Italic-2909_400.otf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayMediumItalic";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayMediumItalic-45ba_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayRoman";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayRoman-5a3b_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayRomanItalic";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayRomanItalic-3885_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "Century Gothic";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/Century+Gothic-2c91_400.otf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "Century Gothic Bold";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/Century+Gothic+Bold-3ee8_400.otf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "times";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/times-8a7b_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayXXThinItalic";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayXXThinItalic-5616_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayBold";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayBold-fe29_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayLight";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayLight-325b_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "Times New Roman";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/Times+New+Roman-3cd3_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayBlack";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayBlack-3948_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "Times New Roman Bold Italic";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/Times+New+Roman+Bold+Italic-e7c2_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayThin";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayThin-ecca_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "Times New Roman Bold";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/Times+New+Roman+Bold-2938_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "Times New Roman Italic";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/Times+New+Roman+Italic-85f6_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayLightItalic";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayLightItalic-8a05_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "Century Gothic Italic";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/Century+Gothic+Italic-c7cb_400.otf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+<style>
+@font-face {
+  font-family: "NeueHaasDisplayXThin";
+  src: url("https://irp.cdn-website.com/7019fc5a/fonts/NeueHaasDisplayXThin-1280_400.ttf");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+
+
+
+
+
+
+
+<link rel="preload" as="style" fetchpriority="low" onload="loadCSS(this)" href="https://static.cdn-website.com/mnlt/production/6846/_dm/s/rt/dist/css/d-css-runtime-desktop-one-package-structured-global.min.css" />
+
+
+
+<link rel="preload" href="https://irp.cdn-website.com/WIDGET_CSS/3792c8595b3e6ee1d5891fdeaa02b955.css" id="widgetCSS" as="style" fetchpriority="low" onload="loadCSS(this)" />
+
+
+<style>img[width][height] {
+  height: auto;
+}</style>
+
+
+<style>
+  body[data-page-alias="home"] #dm [data-show-on-page-only="home"] {
+    display: block !important;
+  }
+</style>
+
+
+<style id="pageAdditionalWidgetsCss" type="text/css">
+</style>
+
+
+
+
+
+<link rel="preload" href="https://irp.cdn-website.com/7019fc5a/files/7019fc5a_withFlex_1.min.css?v=c17131e259ec98af4ab405d8567263c7" id="siteGlobalCss" as="style" fetchpriority="low" onload="loadCSS(this)" />
+
+
+
+<style id="customWidgetStyle" type="text/css">
+    
+</style>
+<style id="innerPagesStyle" type="text/css">
+    
+</style>
+
+
+<style
+        id="additionalGlobalCss" type="text/css"
+>
+</style>
+
+
+<link rel="preload" href="https://irp.cdn-website.com/7019fc5a/files/7019fc5a_home_withFlex_1.min.css?v=cfe6e4956b47d74bf5c65af5eea13d04" id="homeCssLink" as="style" fetchpriority="low" onload="loadCSS(this)" />
+
+<style id="pagestyle" type="text/css">
+    
+</style>
+
+<style id="pagestyleDevice" type="text/css">
+    
+</style>
+
+
+
+
+
+
+
+<style id="globalFontSizeStyle" type="text/css">
+    .font-size-14, .size-14, .size-14 > font { font-size: 14px !important; }.font-size-38, .size-38, .size-38 > font { font-size: 38px !important; }.font-size-16, .size-16, .size-16 > font { font-size: 16px !important; }.font-size-28, .size-28, .size-28 > font { font-size: 28px !important; }.font-size-18, .size-18, .size-18 > font { font-size: 18px !important; }
+</style>
+<style id="pageFontSizeStyle" type="text/css">
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div style="display:none;" id="P6iryBW0Wu"></div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" data-auto="pswp-close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" data-auto="pswp-share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                      <div class="pswp__preloader__cut">
+                        <div class="pswp__preloader__donut"></div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div> 
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div id="fb-root"
+        data-locale="en"></div>
+<!-- Alias: 7019fc5a -->
+<div class="dmPopupMask" id="dmPopupMask"></div>
+<div id="dmPopup" class="dmPopup" data-auto="popup">
+	<div class="dmPopupCloseWrapper"> <div class="dmPopupClose dm-common-icons-close oneIcon" data-auto="popup-close" onclick="dmHidePopup(event);"></div> </div>
+ 	<div class="dmPopupTitle"> <span></span> Share by:</div> 
+	<div class="data"></div>
+</div><script type="text/javascript">
+    
+    Parameters.NavigationAreaParams.MoreButtonText = 'MORE';
+    
+    Parameters.NavigationAreaParams.LessButtonText = 'LESS';
+    </script>
+<div><script type="text/javascript">
+             try{
+            if (globalThis.parent){
+                 var parentFlags =  globalThis.parent._flags;
+                 var parentStrings =  globalThis.parent.dmStr;
+
+             }
+            } catch(e) {}
+            _flags = window._flags || {};_flags = {...parentFlags,..._flags,...{"runtime.ssr.accordion.scroll.height.fix":true,"runtime.ssr.add.render":true,"runtime.ssr.checkbox.customizations":true,"runtime.ssr.enabled":true,"runtime.ssr.file.customizations":true,"runtime.ssr.initial-props-in-data-attribute":true,"runtime.ssr.lazyHydrate":true,"runtime.ssr.log.showHydrationDiff":false,"runtime.ssr.log.showHydrationErrors":true,"runtime.ssr.non-view-media-server-placeholder":true,"runtime.ssr.productCustomizations":true,"runtime.ssr.productStore.internal.observer":true,"runtime.ssr.render.overrideMarkup":true,"runtime.ssr.runtime.filter-sort.newFilterSortWidgetWithOptions.enabled":true,"runtime.ssr.script-fetch-priority-low":false,"runtime.ssr.search.layout.enabled":true,"runtime.ssr.slider-dev-logging":false,"runtime.ssr.slider-reOrderSelectedToBeFirst":true,"runtime.ssr.slider.alternative.animation.to.reduce.cls.enabled":true,"runtime.ssr.slider.image.fillAvailableSpace.enabled":true,"runtime.ssr.ssrAddToCart.snipcart.new.api.addProduct.enabled":true,"runtime.ssr.ssrSlider.jumpThreshold.enabled":true,"runtime.ssr.ssrSlider.multiplePaginationPerLayout.enabled":true,"runtime.ssr.ssrSlider.slideCleanWrap.enabled":true,"runtime.ssr.widget.migration.addtocart":false,"runtime.ssr.widget.migration.cart":false,"runtime.ssr.widget.migration.options.variations":false}}
+           
+        
+          var dmStr = {...parentStrings,...dmStr,...{"key.runtime":"some value","placeholder.add-content":"Add Content","second.key":"value2","widget.addtocart.title":"Add to cart","rt.advancedFormInput.requiredMessage":"This is required","rt.productPriceOptions.customAmount.placeholder":"Other amount","rt.productPriceOptions.customAmount.title":"Choose your preferred amount","ui.ed.breadcrumbs.empty.message":"There aren't any visible pages to show in the breadcrumbs. This message won't appear on your live published site.","ui.ed.ssr.orderConfirmation.content.intro.label":"Confirmation intro","ui.ed.ssr.orderConfirmation.content.intro.with":"With","ui.ed.ssr.orderConfirmation.content.intro.without":"Without","ui.runtimessr.addtocart.subscribe.title":"Subscribe Now","ui.runtimessr.addtocart.subscribe.tooltip.text":"Test your subscription’s checkout by publishing your site and using its live version. ","ui.runtimessr.advancedFormInput.requiredMessage":"This is required","ui.runtimessr.booker.404_page_not_found":"404: This page could not be found.","ui.runtimessr.booker.add_another":"Add another","ui.runtimessr.booker.additional_guests":"Add guests","ui.runtimessr.booker.additional_notes":"Additional notes","ui.runtimessr.booker.attendee_phone_number":"Attendee phone number","ui.runtimessr.booker.availability":"Availability","ui.runtimessr.booker.back":"Back","ui.runtimessr.booker.booker_event_not_found":"We could not find the event you are trying to book.","ui.runtimessr.booker.booking":"Booking","ui.runtimessr.booker.booking_fail":"Could not book the meeting.","ui.runtimessr.booker.booking_full":"No more seats available","ui.runtimessr.booker.cancel":"Cancel","ui.runtimessr.booker.code":"Code","ui.runtimessr.booker.confirm":"Confirm","ui.runtimessr.booker.custom_attendee_location":"Custom attendee location","ui.runtimessr.booker.default_conferencing_app":"Default conferencing app","ui.runtimessr.booker.duration":"Duration","ui.runtimessr.booker.email":"Email","ui.runtimessr.booker.email_address":"Email address","ui.runtimessr.booker.email_validation_error":"That doesn't look like an email address","ui.runtimessr.booker.enter_digit_code":"Enter the 6 digit code we sent to {email}","ui.runtimessr.booker.enter_phone_number":"Enter phone number","ui.runtimessr.booker.error_booking_event":"An error occurred when booking the event, please refresh the page and try again","ui.runtimessr.booker.error_required_field":"This field is required.","ui.runtimessr.booker.event_type_seats":"{numberOfSeats} seats","ui.runtimessr.booker.example_name":"John Doe","ui.runtimessr.booker.exclude_emails_match_found_error_message":"Please enter a valid work email address","ui.runtimessr.booker.first_name":"First name","ui.runtimessr.booker.former_time":"Former time","ui.runtimessr.booker.google_meet":"Google Meet","ui.runtimessr.booker.in_person":"In Person (Organizer Address)","ui.runtimessr.booker.in_person_attendee_address":"In Person (Attendee Address)","ui.runtimessr.booker.incorrect_email_verification_code":"Verification code is incorrect.","ui.runtimessr.booker.invalid_input":"Invalid input","ui.runtimessr.booker.invalid_number":"Invalid phone number","ui.runtimessr.booker.last_name":"Last name","ui.runtimessr.booker.link_meeting":"Link meeting","ui.runtimessr.booker.loading":"Loading...","ui.runtimessr.booker.location":"Location","ui.runtimessr.booker.no_available_slots":"No available slots","ui.runtimessr.booker.no_results":"No results","ui.runtimessr.booker.number_in_international_format":"Please enter number in international format.","ui.runtimessr.booker.number_text_notifications":"Phone number (Text notifications)","ui.runtimessr.booker.office_365_video":"MS Teams Video","ui.runtimessr.booker.organizer_default_conferencing_app":"Organizer's default app","ui.runtimessr.booker.phone_call":"Phone call","ui.runtimessr.booker.phone_number":"Phone number","ui.runtimessr.booker.reason_for_reschedule":"Reason for reschedule","ui.runtimessr.booker.remove":"Remove","ui.runtimessr.booker.require_emails_no_match_found_error_message":"You are not allowed to book with this email domain. Please contact the owner of this link.","ui.runtimessr.booker.requires_confirmation":"Requires confirmation","ui.runtimessr.booker.reschedule":"Reschedule","ui.runtimessr.booker.reschedule_placeholder":"Let others know why you need to reschedule","ui.runtimessr.booker.resend":"Resend","ui.runtimessr.booker.search_timezone":"Search","ui.runtimessr.booker.seats_available_one":"Seat available","ui.runtimessr.booker.seats_available_other":"Seats available","ui.runtimessr.booker.seats_half_full":"Seats filling fast","ui.runtimessr.booker.seats_nearly_full":"Seats almost full","ui.runtimessr.booker.select":"Select...","ui.runtimessr.booker.select_date":"Select date","ui.runtimessr.booker.sending":"Sending","ui.runtimessr.booker.share_additional_notes":"Please share anything that will help prepare for our meeting.","ui.runtimessr.booker.sms_reminder_consent_checkbox":"I agree to receive SMS reminders about this event.","ui.runtimessr.booker.sms_workflow_consent":"By entering your phone number you consent to receive SMS messages for this event.","ui.runtimessr.booker.somewhere_else":"Somewhere else","ui.runtimessr.booker.time_format":"Time format","ui.runtimessr.booker.timeslot_missing_description":"Please select a timeslot to book the event.","ui.runtimessr.booker.timezone":"Timezone","ui.runtimessr.booker.url_validation_error":"That doesn't look like a URL","ui.runtimessr.booker.user_away":"This user is currently away.","ui.runtimessr.booker.user_away_description":"The person you are trying to book has set themselves to away, and therefore is not accepting new bookings.","ui.runtimessr.booker.verify":"Verify","ui.runtimessr.booker.verify_email_button":"Verify email","ui.runtimessr.booker.verify_your_email":"Verify your email","ui.runtimessr.booker.view_next_month":"View next month","ui.runtimessr.booker.view_previous_month":"View previous month","ui.runtimessr.booker.what_is_this_meeting_about":"What is this meeting about?","ui.runtimessr.booker.your_name":"Your name","ui.runtimessr.booker.zoom":"Zoom","ui.runtimessr.calbooking.back.button":"Back","ui.runtimessr.calbooking.booking.title":"{eventTitle} between {staffMemberName} and {attendeeNames}","ui.runtimessr.calbooking.cancelBooking.cancelButton":"Cancel appointment","ui.runtimessr.calbooking.cancelBooking.cancelling":"Cancelling...","ui.runtimessr.calbooking.cancelBooking.cancelling.placeholder":"Why are you cancelling?","ui.runtimessr.calbooking.cancelBooking.reason":"Reason for cancellation (optional)","ui.runtimessr.calbooking.cancelBooking.title":"Cancel this appointment?","ui.runtimessr.calbooking.canceledBooking.title":"This appointment is canceled","ui.runtimessr.calbooking.confirmation.dryRun.note":"Check back later or contact us for more info","ui.runtimessr.calbooking.confirmation.dryRun.title":"This site isn’t accepting bookings yet","ui.runtimessr.calbooking.confirmation.pending.subtitle":"It’s now awaiting confirmation from our team","ui.runtimessr.calbooking.confirmation.pending.title":"Your booking request was sent","ui.runtimessr.calbooking.confirmation.preview.note":"Go to the live site at its actual domain to make a booking","ui.runtimessr.calbooking.confirmation.preview.title":"You can't create appointments in preview mode","ui.runtimessr.calbooking.confirmation.success.back":"Back","ui.runtimessr.calbooking.confirmation.success.cancel":"Cancel","ui.runtimessr.calbooking.confirmation.success.change":"Need to make a change?","ui.runtimessr.calbooking.confirmation.success.description":"We sent an email with the details to everyone.","ui.runtimessr.calbooking.confirmation.success.host":"Host","ui.runtimessr.calbooking.confirmation.success.notes":"Additional notes","ui.runtimessr.calbooking.confirmation.success.or":"or","ui.runtimessr.calbooking.confirmation.success.reschedule":"Reschedule","ui.runtimessr.calbooking.confirmation.success.title":"This meeting is scheduled","ui.runtimessr.calbooking.confirmation.success.videoCallLink":"Video Call","ui.runtimessr.calbooking.confirmation.success.what":"What","ui.runtimessr.calbooking.confirmation.success.when":"When","ui.runtimessr.calbooking.confirmation.success.where":"Where","ui.runtimessr.calbooking.confirmation.success.who":"Who","ui.runtimessr.calbooking.duration.minutes":"{duration} min","ui.runtimessr.calbooking.markup.eventType":"Free Consultation","ui.runtimessr.calbooking.markup.userName":"John Smith","ui.runtimessr.calbooking.meta.price.free":"Free","ui.runtimessr.calbooking.meta.price.includes.tax":"Includes {taxPercentage} tax","ui.runtimessr.calbooking.meta.price.might.change":"Total price might change depending on your location","ui.runtimessr.calbooking.paid.booking.next.step.button":"Next","ui.runtimessr.calbooking.reschedule.booking":"Reschedule Booking","ui.runtimessr.collectionSearch.noResults":"No results.","ui.runtimessr.fileupload.error.upload_failed":"Upload Failed","ui.runtimessr.filtersort.less-filters":"Less Filters ({count})","ui.runtimessr.filtersort.more-filters":"More Filters ({count})","ui.runtimessr.priceOptions.option.oneTimeOnly":"One-time purchase","ui.runtimessr.productCustomizations.checkbox.hint.exactly":"You can choose exactly {exact} options","ui.runtimessr.productCustomizations.checkbox.hint.max":"You can choose up to {max} options","ui.runtimessr.productCustomizations.checkbox.hint.maxReached":"You've reached the maximum number of choices","ui.runtimessr.productCustomizations.checkbox.hint.min":"You can choose at least {min} options","ui.runtimessr.productCustomizations.checkbox.hint.range":"You can choose {min}-{max} options","ui.runtimessr.productCustomizations.errors.checkbox.exactlyChoices":"Choose exactly {exact} choices","ui.runtimessr.productCustomizations.errors.checkbox.maxChoices":"Choose up to {max} choices","ui.runtimessr.productCustomizations.errors.checkbox.minChoices":"Choose at least {min} choices","ui.runtimessr.productCustomizations.errors.checkbox.required":"Choose at least one choice","ui.runtimessr.productCustomizations.errors.file.maxFiles":"Upload up to {max} files","ui.runtimessr.productCustomizations.errors.required":"This field is required","ui.runtimessr.productCustomizations.noCustomizations":"When you add product customizations they will show here.","ui.runtimessr.productCustomizations.quantity.decrementAriaLabel":"Decrease quantity of {label}","ui.runtimessr.productCustomizations.quantity.incrementAriaLabel":"Increase quantity of {label}","ui.runtimessr.productCustomizations.quantity.stepperAriaLabel":"Quantity for {label}","ui.runtimessr.productPrice.omnibus.last.price":"Lowest price in the last {period} days - {displayedPrice}","ui.runtimessr.productPrice.omnibus.total.price.might.change":"Total price might change depending on your location","ui.runtimessr.productPrice.omnibus.vat":"Includes {vatPercentage}% tax","ui.runtimessr.productPriceOptions.autoRenew":"Will auto-renew until canceled","ui.runtimessr.productPriceOptions.expiresAfter":"Expires after","ui.runtimessr.productPriceOptions.frequency.monthly":"month","ui.runtimessr.productPriceOptions.frequency.weekly":"week","ui.runtimessr.productPriceOptions.frequency.yearly":"year","ui.runtimessr.productPriceOptions.frequencyPlural.monthly":"months","ui.runtimessr.productPriceOptions.frequencyPlural.weekly":"weeks","ui.runtimessr.productPriceOptions.frequencyPlural.yearly":"years","ui.runtimessr.productPriceOptions.title":"Price options","ui.runtimessr.staffMemberSelection.anyoneAvailable":"Anyone available","widget.addtocart.disabledText.placeHolder":"OUT OF STOCK","widget.filtersort.clear-all":"clear all","widget.filtersort.filter-by.title":"Filter by","widget.filtersort.sort-by.title":"Sort by","widget.filtersort.title":"Sort & Filter"}}
+
+</script>
+        <script id="ssr-static" fetchpriority="low" type="module"  src="https://ms-cdn.multiscreensite.com/runtime-react/4286/res/js/runtime-react.js"></script></div><!--  Begin Body End Markup -->
+<!--DONT REMOVE CSS-->
+<style>
+/* Mobile Hero Placement */
+@media screen and (max-width: 768px){
+    *#dm *.dmBody div.u_1431101624 {
+    background-position: 79% 50% !important;
+    }
+    *#dm *.dmBody div.u_1262278607 {
+    background-position: 72% 50% !important;
+}
+*#dm *.dmBody div.u_1876100616 {
+    background-position: 45% 0% !important;
+}
+}
+    .menu-ham{
+        width: 32px;
+    }
+    .icon.icon-angle-down{
+        display: none!important;
+    }
+    #dm .u_1112353738.main-navigation.unifiednav:not([data-nav-structure='SPLIT']) .unifiednav__container:not([data-depth])>.unifiednav__item-wrap .unifiednav__container[data-depth='0']{
+        padding: 25px;
+    }
+    *#dm *.p_hfcontainer *.u_1112353738.main-navigation.unifiednav[data-nav-structure="HORIZONTAL"] .unifiednav__container:not([data-depth])>.unifiednav__item-wrap:not(:last-child) .unifiednav__container[data-depth="0"] {
+        left: auto!important;
+        right: 0!important;
+    }
+    *#dm *.dmBody div.u_1353630558{
+        z-index: 100!important;
+    }
+    .dmforminput{
+        padding-left: 0!important;
+        padding-right: 0!important;
+    }
+    #dm .dmform .dmformsubmit{
+        margin-left: 0!important;
+    }
+    #dm .custom-contact .text-inner p:first-of-type,
+    #dm .custom-contact .text-inner p:last-of-type{
+        display: none!important;
+    }
+    .u_dmStyle_template_leadership-and-advisory-team .wrapper{
+        display: flex!important;
+        justify-content: center!important;
+            line-break: anywhere!important;
+    }
+    *#dm *.dmBody div.u_1883841358,
+    *#dm *.dmBody div.u_1275418198{
+        height: auto!important;   
+    }
+    *#dm *.dmBody div.u_1214401551 {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    *#dm *.dmBody div.team-p > div > div{
+        max-width: 288px!important;
+    }
+    *#dm *.dmBody div.team-p a:hover{
+        text-decoration: underline!important;
+    }
+    @media only screen and (max-width: 1200px) and (min-width: 768px){
+        *#dm *.dmBody div.u_1243667655 .font-size-40{
+            font-size: 24px!important;
+        }
+        .leadership-container > div > div {
+            width: 23%!important;
+        }
+    }
+    @media screen and (max-width:767px){
+        *#dm *.dmBody div.u_1825360874,
+        *#dm *.dmBody div.u_1413871152,
+        *#dm *.dmBody div.u_1740573116{
+            border:0px !important;
+        }
+        .layout-drawer-hamburger{
+            width: 50px!important;
+            height: 50px!important;
+        }
+        *.responsiveTablet [dmtemplateid="mobileHamburgerLayout"].runtime-module-container .layout-drawer-hamburger {
+            top: 12px !important;
+        }
+        
+        /* Mobile Main Menu */
+        #dm-outer-wrapper.hamburger-reverse #hamburger-header-container #mobile-hamburger-header .dmRespRow .dmRespColsWrapper {
+            flex-wrap: nowrap !important;
+        }
+    }
+    /*Center Vertically */
+    .vert-center {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+    }
+</style>
+
+<!--Menu Hamburger Icon-->
+<script>
+    var menuElem = document.querySelector('#dm .unifiednav.main-navigation.u_1112353738 .unifiednav__container:not([data-depth])>.unifiednav__item-wrap:last-child>.unifiednav__item>.nav-item-text');
+    var hamElem = document.querySelector('#dm .layout-drawer-hamburger.hamburger-on-header');
+    if (typeof(menuElem) != 'undefined' && menuElem != null) {
+        menuElem.innerHTML = "<img src='https://irp.cdn-website.com/9ea4d189/dms3rep/multi/menu-blue.svg' class='menu-ham' alt='open menu icon' />";
+    } else if (typeof(hamElem) != 'undefined' && hamElem != null) {
+        hamElem.innerHTML = "<img src='https://irp.cdn-website.com/9ea4d189/dms3rep/multi/menu-blue.svg' class='menu-ham' alt='open menu icon' />";
+    }
+</script><!--  End Body End Markup -->
+<!--  Site Wide Html Markup -->
+<!--  Site Wide Html Markup -->
+</body>
+</html>

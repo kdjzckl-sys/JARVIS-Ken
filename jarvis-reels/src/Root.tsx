@@ -1,6 +1,8 @@
 import React from "react";
 import { Composition } from "remotion";
 import { Reel } from "./Reel";
+import { CdReel, cdDuration } from "./CdReel";
+import { CD_CLOCK, CD_NOAPI, CD_EARLYWARNING } from "./cdReels";
 import {
   JarvisDemo,
   DEMO_FPS,
@@ -59,6 +61,9 @@ export const RemotionRoot: React.FC = () => {
         durationInFrames: durationInFramesFor(props),
       })}
     />
+      {([["CdClock", CD_CLOCK], ["CdNoApi", CD_NOAPI], ["CdEarlyWarning", CD_EARLYWARNING]] as const).map(([id, p]) => (
+        <Composition key={id} id={id} component={CdReel} fps={30} width={1080} height={1920} defaultProps={p} durationInFrames={cdDuration(p)} />
+      ))}
     </>
   );
 };

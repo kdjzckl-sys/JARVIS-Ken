@@ -1,0 +1,261 @@
+{
+  "_meta": {
+    "status": "complete",
+    "built": "2026-10-13 overnight",
+    "note": "Every fact from a page retrieved 2026-10-13; see source_urls.",
+    "counts": "7 founders, 5 investors (below the 10/8 target on purpose: thin entries were cut, not padded)",
+    "web_calls": "about 60",
+    "gaps": [
+      "No SHU-tied AI founder found. SHU's judges and advisors are not AI builders and are mostly already in CRM: Pirates Pitch 2026 judges Bryan Jakovcic (in CRM), Gabino Roche (excluded), Carina Castagna (Pesto Joe) and Juliet Payseur (Curated Realty); 2025 judge Shannon D.M. Morris (Tent Collective); CES advisors Abe Kasbo and Frank Cannone (in CRM), Bill Catalano (excluded). Pirates Pitch is 2026-04-08, outside the window.",
+      "No named investor list for NJEDA NJ Founders & Funders, Thu 2026-12-03, The Helix, 20 French St, New Brunswick (form on njeda.gov/founders-and-funders; contact NJFoundersFunders@njeda.gov). It's the best NJ investor room in the window, but nobody is named, so no person entry was created.",
+      "Startup Grind NYC 'The Startup Pitch: Demo Showcase', Wed 2026-10-21, The Yard: Herald Square, 106 W 32nd St, $5; 6-min pitch+demo, 4-min Q&A; founders apply at https://forms.gle/A7LsswmLwwrQi3Jh7. No investors named. This is a stage for Kenneth, not a person.",
+      "Charlie O'Donnell (Brooklyn Bridge Ventures) dropped: his site says BBV 'is no longer making new investments' (May 2023).",
+      "2048 Ventures (Alex Iskold) dropped: thesis is vertical AI / deep tech / health, so it doesn't fit Alt. Ego.",
+      "Liat Krawczyk (NJ AI Hub Executive Director) hosts the AI Deck Club but is already in CRM.",
+      "Rough Draft Ventures site had an expired TLS cert; Contrary's 2026 student-partner window closed 2026-09-13. Neither was added.",
+      "Titles for Borthwick, Stracquatanio, Surendira, Glickman and Crowe come from press or aggregators, not their own org bio pages (flagged per entry)."
+    ],
+    "sort": "each list sorted by score = reachability x value, descending"
+  },
+  "founders": [
+    {
+      "name": "Gary Wolf",
+      "role": "Co-founder, The Quantified Self (also longtime WIRED writer and editor)",
+      "org": "The Quantified Self",
+      "city": "Event in New York, NY (home base not verified)",
+      "why_them": "Speaking at Startup Grind NYC on what AI can tell people about their own data (medical records, Apple Health, glucose sensors) and how founders make users trust the answers, the exact trust problem Alt. Ego's Astra 'Know Yourself' layer has.",
+      "path_in": "Startup Grind NYC fireside, Thu 2026-10-15, Civic Hall, 124 East 14th St, NYC; 6:00 networking, 7:00 fireside, 8:00 meet-the-speaker and book signing (ticket includes time with him).",
+      "path_type": "event",
+      "first_move": "Buy a ticket, read the book's premise beforehand, and at the 8pm signing ask one question: how should a self-knowledge app verify self-reported (not sensor) data before an AI interprets it?",
+      "give": "A real founder use case for his 'verify at point of recording' method in a consumer identity app; a short public write-up of the talk for the Alt. Ego audience.",
+      "reachability": 4,
+      "value": 4,
+      "source_urls": [
+        "https://www.startupgrind.com/events/details/startup-grind-new-york-city-presents-the-quantified-self-gary-wolf-on-what-ai-can-actually-tell-you-about-your-data/",
+        "https://www.startupgrind.com/new-york-city/"
+      ],
+      "notes": "Ticket price not stated on page. Quantified Self is a community/movement, not a venture-backed AI company; included for Alt. Ego relevance. Moderator Joshua Ness (Startup Grind) is a secondary contact in the same room.",
+      "score": 16
+    },
+    {
+      "name": "David Stengle",
+      "role": "Princeton Chapter Founder & Director, Board++ (organizer listing); host of Startup Grind Princeton",
+      "org": "Startup Grind Princeton / Board++",
+      "city": "Princeton, NJ",
+      "why_them": "He hosts Startup Grind Princeton's recurring AI Deck Club at the NJ AI Hub alongside the Hub's Executive Director and TechSpark NJ, and he's the organizer who controls who gets introduced to whom in that room.",
+      "path_in": "Free in-person rooms he runs: AI Deck Club @ NJ AI Hub (619 Alexander Rd, Princeton) 2026-10-23, 2026-11-06 10am-noon and 2026-12-18 10am-noon; Startup Grind Bar Night, Yankee Doodle Tap Room, Nassau Inn, 2026-10-27.",
+      "path_type": "nj_ecosystem",
+      "first_move": "RSVP for Bar Night on 2026-10-27, find him, and ask one thing: which NJ AI founders in his community are building consumer products? He's the router to the Quddus and Tacheva entries.",
+      "give": "A reliable attendee who brings SHU and Unity Trendsetters students into a Princeton-centric community; volunteer help as a Startup Grind Princeton ambassador if he wants it.",
+      "reachability": 5,
+      "value": 3,
+      "source_urls": [
+        "https://www.startupgrind.com/events/details/startup-grind-princeton-presents-ai-deck-club-nj-ai-hub-5/",
+        "https://www.startupgrind.com/princeton/"
+      ],
+      "notes": "Ecosystem organizer, not an AI founder; included because he's the highest-reachability path to NJ AI founders. What Board++ does is not verified. Possible eclub overlap (NJ ecosystem operator).",
+      "score": 15
+    },
+    {
+      "name": "Nelly V. Tacheva",
+      "role": "CEO & Founder, Tangra (per Startup Grind Princeton speaker listing); listed as Volunteer/organizer for Startup Grind Princeton",
+      "org": "Tangra",
+      "city": "Princeton, NJ area",
+      "why_them": "Spoke as CEO & Founder of Tangra on the AI x Education panel at the NJ AI Hub (2026-03-10) and is on the organizing team for Startup Grind Princeton's recurring AI Deck Club at the NJ AI Hub.",
+      "path_in": "She organizes the AI Deck Club @ NJ AI Hub (619 Alexander Rd, Princeton), free, in person: 2026-10-23, 2026-11-06 (10am-noon) and 2026-12-18 (10am-noon). Organizers are in the room by definition.",
+      "path_type": "nj_ecosystem",
+      "first_move": "RSVP for AI Deck Club on 2026-11-06, skim the posted deck, make one substantive comment in the open floor, then introduce yourself to her as an organizer and ask what Tangra is building.",
+      "give": "A recurring attendee who does the reading; a Unity Trendsetters or HSF speaking slot if Tangra's work fits; Auctus's SMB-AI field notes.",
+      "reachability": 4,
+      "value": 3,
+      "source_urls": [
+        "https://www.startupgrind.com/e/mct22h",
+        "https://www.startupgrind.com/events/details/startup-grind-princeton-presents-ai-deck-club-nj-ai-hub-5/",
+        "https://www.startupgrind.com/princeton/"
+      ],
+      "notes": "What Tangra does is NOT verified: no company page found (search returned an unrelated Bulgarian band). Confirm before any ask. Possible eclub overlap (NJ AI founder).",
+      "score": 12
+    },
+    {
+      "name": "Jason Glickman",
+      "role": "Co-founder and managing director, BetterFutureLabs (per NJBIZ/ROI-NJ coverage of the launch; no org bio page retrieved)",
+      "org": "BetterFutureLabs (startup studio launched by TechUnited:NJ)",
+      "city": "Jersey City, NJ",
+      "why_them": "BetterFutureLabs is TechUnited:NJ's startup studio, described as 'the institutional cofounder that establishes new companies designed to solve the hard problems corporations face', and it co-presents the AI Demo Night series with TechUnited:NJ.",
+      "path_in": "AI Demo Night (TechUnited:NJ x BetterFutureLabs): #13 ran Thu Oct 8 at Apprentice.io, 101 Hudson St 38th fl, Jersey City; ~80 founders, operators and investors; $8 ticket; three 5-min founder demos + 5-min Q&A. Founders apply to demo at a future night via the 'Apply here' Typeform on the Luma page. Next date not yet posted.",
+      "path_type": "nj_ecosystem",
+      "first_move": "Apply to demo Alt. Ego (or an Auctus build) at the next AI Demo Night via the Typeform on luma.com/kla5qo8u; whether or not selected, attend and ask the hosts which corporate problems the studio is currently building against.",
+      "give": "A shipped-product demo for their stage (they need founders who have shipped); Auctus's field data on which SMB ops problems AI actually fixes, which is studio-thesis input.",
+      "reachability": 3,
+      "value": 3,
+      "source_urls": [
+        "https://njbiz.com/techunited-launches-new-startup-studio",
+        "https://www.roi-nj.com/2024/10/03/tech/betterfuturework-techunited-rutgers-and-betterfuture-labs-to-collaborate-on-new-venture/",
+        "https://luma.com/kla5qo8u"
+      ],
+      "notes": "Title from press coverage surfaced in search (launch-era, likely 2022); current role not re-verified on an org page. Luma page names hosts MJ Durkin and Jackie Anzaroot without titles; NJII's MJ Durkin departed NJII's Venture Studio per an April 2026 NJEDA update, so his current affiliation is unclear. Aaron Price (TechUnited) is already in CRM. Possible eclub overlap.",
+      "score": 9
+    },
+    {
+      "name": "Angelo Stracquatanio III",
+      "role": "Founder, Chief Executive Officer, Apprentice (per CB Insights; Apprentice's own about page names no leadership)",
+      "org": "Apprentice (Apprentice.io)",
+      "city": "Jersey City, NJ (HQ 101 Hudson St, per apprentice.io/about)",
+      "why_them": "Apprentice is a Jersey City manufacturing-software company with embedded AI, including the A1 agent that automates production workflows and responds to alarms and schedules, and its office hosted TechUnited:NJ's AI Demo Night #13.",
+      "path_in": "His company is the venue host for AI Demo Night; the room is the path. Cold otherwise. Prior roles listed by CB Insights at Evercore, Lord Abbett and Lehman Brothers give a finance-to-founder angle Kenneth can ask about honestly.",
+      "path_type": "nj_ecosystem",
+      "first_move": "At the next AI Demo Night held at Apprentice, ask the TechUnited hosts whether he attends; if introduced, ask one question: what did Wall Street (Evercore/Lehman) teach him that transferred to building an AI operations company?",
+      "give": "Nothing transactional; an HSF or Unity Trendsetters speaker slot on the banker-to-founder path is a genuine offer.",
+      "reachability": 2,
+      "value": 4,
+      "source_urls": [
+        "https://www.apprentice.io/about",
+        "https://www.cbinsights.com/company/apprentice-fs/people",
+        "https://luma.com/kla5qo8u"
+      ],
+      "notes": "Title is from CB Insights (aggregator); Prospeo lists 'CEO & Co-founder'. Owler funding (~$375M) and headcount are estimates, not used. Not confirmed he attends Demo Nights. Possible eclub overlap.",
+      "score": 8
+    },
+    {
+      "name": "Ruhul Quddus",
+      "role": "Founder & CEO, QiMeta",
+      "org": "QiMeta",
+      "city": "NJ (spoke in Princeton; HQ not verified)",
+      "why_them": "Spoke as Founder & CEO of QiMeta on Startup Grind Princeton's AI x Education panel at the NJ AI Hub on 2026-03-10.",
+      "path_in": "Same NJ AI Hub / Startup Grind Princeton community; next free rooms are AI Deck Club 2026-10-23, 2026-11-06, 2026-12-18 and Startup Grind Bar Night at the Nassau Inn 2026-10-27. Attendance by him at those is NOT confirmed.",
+      "path_type": "nj_ecosystem",
+      "first_move": "Attend Bar Night 2026-10-27 at the Nassau Inn and ask the organizers (David Stengle) whether he's a regular; if not, wait for a warm intro from an organizer rather than cold-messaging.",
+      "give": "Student-side user feedback on an AI-for-education product (Kenneth is a current student); a Unity Trendsetters stage.",
+      "reachability": 2,
+      "value": 3,
+      "source_urls": [
+        "https://www.startupgrind.com/e/mct22h",
+        "https://www.startupgrind.com/princeton/"
+      ],
+      "notes": "QiMeta's product not verified (no company page fetched). Possible eclub overlap.",
+      "score": 6
+    },
+    {
+      "name": "Siva Surendira",
+      "role": "Founder and CEO, Lyzr AI (per Yespress profile; Lyzr's partner page refers only to 'Lyzr's Siva')",
+      "org": "Lyzr AI",
+      "city": "Jersey City, NJ per Yespress (Getlatka says New York; unresolved)",
+      "why_them": "Lyzr is an enterprise agent-infrastructure platform that runs a partner program with Consulting Partners and Reseller Partners, offering revenue share, rebates and co-sell/co-marketing support with a named partner success manager.",
+      "path_in": "Published partner intake rather than the founder: Lyzr's partner program page (lyzr.ai/partners) for Consulting Partners. That's an Auctus channel, not a social intro. No NYC/NJ Lyzr events listed for Oct-Dec 2026.",
+      "path_type": "office_hours",
+      "first_move": "Read the partner program terms at lyzr.ai/partners and decide (with TORQUE) whether Auctus qualifies as a Consulting Partner; only then submit the partner inquiry. No founder outreach.",
+      "give": "An NJ/NY SMB implementation partner that can deploy agents into small-business operations, which is what a consulting-partner tier exists for.",
+      "reachability": 2,
+      "value": 3,
+      "source_urls": [
+        "https://yespress.io/siva-surendira",
+        "https://www.lyzr.ai/partners/",
+        "https://getlatka.com/companies/lyzr.ai"
+      ],
+      "notes": "Title and HQ from third-party profiles, conflicting. $14.5M Series A+ (Mar 2026, Accenture Ventures) is from third-party sources only. Partner page gives no dedicated application URL. Enterprise-focused; Auctus fit is a judgment call for TORQUE.",
+      "score": 6
+    }
+  ],
+  "investors": [
+    {
+      "name": "Cory Levy",
+      "role": "Founder, Z Fellows (site names 'Cory' as the founder)",
+      "org": "Z Fellows",
+      "city": "SF / New York (cohort final day is in person in San Francisco or New York)",
+      "why_them": "Z Fellows is a one-week program for about ten technical builders with an optional $10,000 investment at a $1B cap, open to college students with no deadline, and its final day is held in person in SF or New York.",
+      "path_in": "Published intake: Apply Now Google Form on zfellows.com; rolling review, multiple cohorts per year, solo founders allowed.",
+      "path_type": "office_hours",
+      "first_move": "Apply via the form on zfellows.com with Alt. Ego as the build and the one-minute video third-party guides describe; request the New York in-person day.",
+      "give": "A technical student founder who ships, which is their stated admit profile.",
+      "reachability": 4,
+      "value": 4,
+      "source_urls": [
+        "https://www.zfellows.com/",
+        "https://wikipedia.com/wiki/Cory_Levy",
+        "https://techcrunch.com/?p=2248767"
+      ],
+      "notes": "Surname from Wikipedia/Business Insider; site gives first name only. Equity terms differ in older third-party sources; the official site says equity is optional ($10k at $1B cap converting at next priced round). Not NJ-based; highest-reachability investor on this list because intake is open.",
+      "score": 16
+    },
+    {
+      "name": "Molly Fowler",
+      "role": "Founding Partner, Dorm Room Fund",
+      "org": "Dorm Room Fund",
+      "city": "New York, NY",
+      "why_them": "She leads the student-run pre-seed fund that backs student founders, and per the Boston Globe (2026-09-29) just closed a $50M fund, about four times the last one, after targeting $30M.",
+      "path_in": "Published intake: 'Apply for funding' Airtable form on dormroomfund.com/our-team (https://airtable.com/appP6NRnqNGp9XyEH/shrIkIQTZqkdcS05v). Deals are sourced by student partners; Fowler and Principal Madison Jacox run diligence and terms.",
+      "path_type": "office_hours",
+      "first_move": "Submit Alt. Ego through the DRF funding form only once there is a beta date and a waitlist number to cite; until then, note that Kenneth himself missed the 2026 student-partner window (NY & Midwest deadline was 2026-09-16) and the next cycle is a fall 2027 option.",
+      "give": "A student founder with two shipped companies and an SHU/Unity network DRF has no partner coverage at; no SHU, NYU, Columbia, Princeton or Rutgers names appear on their team page.",
+      "reachability": 3,
+      "value": 5,
+      "source_urls": [
+        "https://www.dormroomfund.com/our-team",
+        "https://www.bostonglobe.com/2026/09/29/business/college-students-ai-investment-frenzy-dorm-room-fund/",
+        "https://www.dormroomfund.com/join"
+      ],
+      "notes": "Check sizes conflict across sources ($40k-$200k Bloomberg vs $90k-$250k Craft); not used. NY partner application closed 2026-09-16. Madison Jacox (Principal) is the second named contact. Boston Globe calls her 'a partner'; DRF page says 'Founding Partner' (used).",
+      "score": 15
+    },
+    {
+      "name": "Tyler Lange",
+      "role": "Plug and Play NJ Director (NJBIZ); 'New Jersey director of Plug and Play' (Daily Princetonian)",
+      "org": "Plug and Play (operator of the NJ AI Hub Accelerator and the NJEDA AI Innovation Challenge)",
+      "city": "West Windsor / Princeton, NJ",
+      "why_them": "Plug and Play runs the NJ AI Hub Accelerator in West Windsor (first cohort of 14 startups announced 2026-04-28) and administers NJEDA's AI Innovation Challenge (285 applicants, 10 winners, up to $3.34M in NJEDA funding). The NJEDA/CoreWeave $20M AI Hub Fund is tied to the same Strategic Innovation Center.",
+      "path_in": "NJ-ecosystem plus published intake: the last AI Innovation Challenge took applications Dec 15 to Jan 19. If it repeats, the next window opens around 2026-12-15 (inference, not announced). Cohorts are said to run every year; no open accelerator application was found tonight. In person, the NJ AI Hub rooms (AI Deck Club, same address) are the nearest public venue.",
+      "path_type": "nj_ecosystem",
+      "first_move": "Check njeda.gov/ai-challenge and Plug and Play's AI Innovation Challenge page on 2026-12-15. Meanwhile, at an NJ AI Hub event, ask NJ AI Hub staff whether the next accelerator cohort will take consumer AI. Do not cold-pitch.",
+      "give": "A NJ-based student founder applicant. Past winners included a 'student support' category (Prosperi, an AI counseling copilot for K-12), so student-facing AI is in scope, and Kenneth can offer user access to SHU students.",
+      "reachability": 3,
+      "value": 4,
+      "source_urls": [
+        "https://njbiz.com/nj-ai-innovation-challenge-demo-day-new-brunswick/",
+        "https://njbiz.com/nj-ai-hub-accelerator-selects-14-startups-first-cohort/",
+        "https://www.dailyprincetonian.com/article/2026/07/princeton-news-local-nj-ai-hub-marks-first-anniversary-with-inaugural-startup-cohort",
+        "https://www.njeda.gov/njeda-and-coreweave-announce-creation-of-20m-ai-hub-fund-to-support-innovative-startups/"
+      ],
+      "notes": "Plug and Play is an accelerator/investor, not a classic pre-seed VC; the AI Challenge winners skew public-good, B2G and health. The Dec 15 reopening is an inference from last cycle. NJBIZ names NJEDA CEO 'Evan Weiss' in the body but captions him as Newark Alliance; unresolved, not used. Possible eclub overlap.",
+      "score": 12
+    },
+    {
+      "name": "John Borthwick",
+      "role": "Founder and CEO, Betaworks (per TechCrunch caption; Betaworks apply page names no individuals)",
+      "org": "Betaworks",
+      "city": "New York, NY",
+      "why_them": "Betaworks runs AI Camp, a thematic in-residence program that invests a guaranteed up to $500k per team (Betaworks + syndicate up to $250k each), with spring-session applications opening December-January.",
+      "path_in": "Published intake: spring Camp applications run Dec-Jan (session March-May) via betaworks.com/apply; the current theme is agent-focused, so check the next theme when it posts.",
+      "path_type": "office_hours",
+      "first_move": "Set a reminder for 2026-12-01 to check betaworks.com/apply; apply only if the spring theme fits Alt. Ego's consumer-AI layer, otherwise skip this cycle.",
+      "give": "A pre-seed consumer-AI applicant with a shipping product and a beta date; nothing else honest at this stage.",
+      "reachability": 2,
+      "value": 4,
+      "source_urls": [
+        "https://betaworks.com/apply",
+        "https://techcrunch.com/?p=2591966"
+      ],
+      "notes": "Title taken from a TechCrunch photo caption surfaced in search, not from a Betaworks bio page. Recent Camp themes are agent/infrastructure, not consumer; fit is theme-dependent. Betaworks page listed no public events Oct-Dec 2026.",
+      "score": 8
+    },
+    {
+      "name": "Vaughn Crowe",
+      "role": "Managing Partner, Newark Venture Partners (per VC Sheet; NVP site unreachable tonight)",
+      "org": "Newark Venture Partners (NVP)",
+      "city": "Newark, NJ",
+      "why_them": "Newark's seed fund (sectors listed: SaaS, Fintech, Health, Logistics, AI; seed, $100K-$2M, leads rounds) and he joined in 2021 to lead NVP's second fund.",
+      "path_in": "NJ-ecosystem: NVP is the Audible-anchored Newark fund. No published office hours found; the realistic path is a TechUnited:NJ or NJEDA room (NJ Founders & Funders, Thu 2026-12-03, The Helix, 20 French St, New Brunswick) where NJ seed VCs are invited, though NVP's attendance is not confirmed.",
+      "path_type": "nj_ecosystem",
+      "first_move": "Don't pitch Alt. Ego to him (B2B/seed thesis mismatch). Attend an NJ ecosystem event and ask one question about which under-digitized physical industries NVP sees AI actually landing in; that is Auctus market intelligence.",
+      "give": "Ground-level data on how NJ SMBs adopt AI (from Auctus calls); a Unity Trendsetters or HSF stage on Newark venture.",
+      "reachability": 2,
+      "value": 3,
+      "source_urls": [
+        "https://www.vcsheet.com/who/vaughn-crowe-2e08b",
+        "https://njbiz.com/newark-venture-partners-newest-managing-partner-comes-home",
+        "https://www.njeda.gov/founders-and-funders/"
+      ],
+      "notes": "Alt. Ego fit is weak (NVP is B2B seed per Altss/VC Sheet). Tom Wisniewski's current role is unconfirmed (one profile lists him, another omits him); Dan Borok is also listed as Managing Partner. NVP site redirected to nvpcap.com and timed out.",
+      "score": 6
+    }
+  ]
+}

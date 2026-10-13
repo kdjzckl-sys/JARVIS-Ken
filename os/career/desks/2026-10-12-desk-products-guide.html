@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Four Desks: Convertibles, XVA, Exotics, Rates — a learning guide</title>
+<style>
+  @page { size: Letter; margin: 0.7in 0.7in 0.75in 0.7in; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Georgia, "Times New Roman", serif; font-size: 10.6pt; line-height: 1.45; color: #161616; margin: 0; }
+  h1, h2, h3, h4 { font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: #0d2340; line-height: 1.2; }
+  h1 { font-size: 22pt; margin: 0 0 6pt 0; border-bottom: 3px solid #0d2340; padding-bottom: 4pt; }
+  h2 { font-size: 14.5pt; margin: 16pt 0 5pt 0; border-bottom: 1px solid #b9c4d3; padding-bottom: 2pt; break-after: avoid; }
+  h3 { font-size: 11.8pt; margin: 12pt 0 4pt 0; break-after: avoid; }
+  h4 { font-size: 10.6pt; margin: 9pt 0 3pt 0; break-after: avoid; color: #2b4a73; }
+  p { margin: 0 0 6pt 0; orphans: 3; widows: 3; }
+  ul, ol { margin: 0 0 6pt 0; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+  section.chapter { break-before: page; }
+  section.chapter:first-of-type { break-before: auto; }
+  .kicker { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: #6a7a90; margin-bottom: 2pt; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt 0; font-size: 9.2pt; break-inside: avoid; }
+  th, td { border: 1px solid #c3ccd8; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #e8eef6; font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; color: #0d2340; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr { break-inside: avoid; }
+  .box { border: 1px solid #c3ccd8; border-left: 4px solid #2b6cb0; background: #f5f8fc; padding: 6pt 9pt; margin: 6pt 0 9pt 0; break-inside: avoid; }
+  .box.intuition { border-left-color: #2f855a; background: #f3faf5; }
+  .box.warn { border-left-color: #c05621; background: #fff8f1; }
+  .box.ex { border-left-color: #6b46c1; background: #f8f5fe; }
+  .box.loss { border-left-color: #9b2c2c; background: #fdf4f4; }
+  .box .label { font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; font-size: 8.6pt; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 2pt; }
+  .box.intuition .label { color: #2f855a; } .box.warn .label { color: #c05621; } .box.ex .label { color: #6b46c1; } .box.loss .label { color: #9b2c2c; } .box .label { color: #2b6cb0; }
+  .formula { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 10.8pt; background: #fbfbf7; border: 1px dashed #c9c5a8; padding: 4pt 8pt; margin: 4pt 0 7pt 0; break-inside: avoid; white-space: normal; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 9pt; }
+  .small { font-size: 8.8pt; color: #3d4652; }
+  .tag { display: inline-block; font-family: "Segoe UI", Arial, sans-serif; font-size: 7.6pt; font-weight: 700; color: #fff; background: #6b46c1; padding: 0 4pt; border-radius: 2pt; vertical-align: 1pt; letter-spacing: 0.05em; }
+  figure { margin: 6pt 0 10pt 0; text-align: center; break-inside: avoid; }
+  figure svg { max-width: 100%; height: auto; }
+  figcaption { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.4pt; color: #4a5568; margin-top: 2pt; }
+  .qa { margin: 0 0 7pt 0; break-inside: avoid; }
+  .qa .q { font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; color: #0d2340; font-size: 10pt; }
+  .qa .a { margin-left: 12pt; }
+  .two { display: flex; gap: 10pt; } .two > div { flex: 1; }
+  .cover { height: 9.3in; display: flex; flex-direction: column; justify-content: center; break-after: page; }
+  .cover h1 { font-size: 30pt; border: none; }
+  .cover .sub { font-family: "Segoe UI", Arial, sans-serif; font-size: 13pt; color: #2b4a73; margin-bottom: 18pt; }
+  .cover .meta { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; color: #4a5568; line-height: 1.6; }
+  .cover .bar { height: 6pt; background: linear-gradient(90deg, #0d2340 0%, #2b6cb0 50%, #6b46c1 100%); margin: 12pt 0; }
+  .toc { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; }
+  .toc ol { padding-left: 16pt; } .toc li { margin-bottom: 3pt; } .toc ul { font-size: 9pt; color: #4a5568; }
+  .deskcard { border: 1px solid #c3ccd8; padding: 5pt 8pt; margin-bottom: 7pt; break-inside: avoid; }
+  .deskcard h3 { margin: 0 0 3pt 0; }
+  .deskcard table { margin: 0; font-size: 9pt; } .deskcard td:first-child { width: 22%; font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; color: #2b4a73; }
+  .src { font-size: 8.6pt; color: #4a5568; }
+  table.exec td, table.exec th { padding: 2pt 3.5pt; line-height: 1.3; }
+  .fs { font-size: 8.6pt; } .fs td, .fs th { padding: 2pt 4pt; }
+  .gl dt { font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; color: #0d2340; font-size: 9.4pt; margin-top: 4pt; break-after: avoid; }
+  .gl dd { margin: 0 0 2pt 12pt; font-size: 9.3pt; }
+  .cols2 { column-count: 2; column-gap: 16pt; }
+  .cols2 dt, .cols2 dd { break-inside: avoid; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">OUTCRY · Career OS · S&amp;T prep</div>
+  <h1>Four Desks</h1>
+  <div class="sub">Convertibles · XVA · Exotics · Rates<br>What each desk trades, how it prices it, how it makes and loses money — intuition first, then mechanics, then math.</div>
+  <div class="bar"></div>
+  <div class="meta">
+    Prepared for Kenneth by Kenny (quant agent) · 2026-10-12 build, delivered 2026-10-13<br>
+    Audience: a strong Math Finance sophomore who wants to walk into an S&amp;T interview and not get caught on a single desk question.<br>
+    <b>Every worked example and every number in a "typical" column is ILLUSTRATIVE</b> — computed from made-up but realistic inputs (the script is at <span class="mono">os/career/desks/_build/calc.py</span>), not a live market quote. Market facts, history and regulation are cited to primary or trade sources in the Sources section.<br>
+    Companion file: <span class="mono">os/career/desks/product-spec.json</span> (machine-readable instrument list used by the trading-floor game).
+  </div>
+</div>
+
+<section class="chapter toc">
+  <h1>Contents</h1>
+  <ol start="0">
+    <li><b>Executive breakdown</b> — each desk in five lines</li>
+    <li><b>Primer</b>
+      <ul><li>Sell side vs buy side · flow vs structured · forwards, futures, swaps, options · OTC vs exchange, CCPs, margin, ISDA/CSA · the SOFR transition · Greeks, DV01, CS01 · how to read the rest of this guide</li></ul></li>
+    <li><b>Convertible Bonds</b>
+      <ul><li>Anatomy (floor, conversion ratio, parity, premium, calls/puts) · the four regimes · Greeks incl. credit · Tsiveriotis–Fernandes tree with a worked 3-step example · convertible arbitrage · new-issue flow, capped calls · asset swaps · 2005 and 2008 · typical day · P&amp;L attribution · 10 interview Q&amp;As</li></ul></li>
+    <li><b>XVA</b>
+      <ul><li>Why the desk exists · exposure (EE, PFE, EPE) · CVA with a worked example · DVA, FVA, ColVA, MVA, KVA · how XVA enters a client price · hedging · CSA terms · Basel III CVA, SA-CCR, FRTB-CVA · typical day · P&amp;L · JPMorgan's FVA charge · 10 Q&amp;As</li></ul></li>
+    <li><b>Exotics &amp; Structured Products</b>
+      <ul><li>Barriers and in–out parity · digitals · Asians · lookbacks · autocallables · quantos · variance swaps · rates exotics (callable range accruals, CMS) · closed form vs Monte Carlo vs PDE · vol surface &amp; correlation risk · pin risk · typical day · P&amp;L · Natixis 2018 · 10 Q&amp;As</li></ul></li>
+    <li><b>Rates</b>
+      <ul><li>Treasuries (price, yield, DV01, convexity, carry, roll) · SOFR futures · Treasury futures (CF, CTD, basis) · swaps (valuation, bootstrapping) · basis and cross-currency swaps · FRAs · caps/floors (Black-76) · swaptions · curve trades · DV01 hedging · clients · typical day · P&amp;L · UK LDI 2022 · 10 Q&amp;As</li></ul></li>
+    <li><b>Glossary</b></li>
+    <li><b>One-page formula sheet</b></li>
+    <li><b>Sources</b></li>
+  </ol>
+  <div class="box intuition"><span class="label">How to use this</span>
+  Read the primer once end-to-end — every desk chapter leans on it. Then read one desk per sitting. Each desk chapter is built the same way: <i>intuition → mechanics → math → worked example → risk → a day on the desk → P&amp;L → a famous loss → interview Q&amp;As</i>. If you can answer the ten questions at the end of a chapter out loud, without notes, in under a minute each, you know that desk well enough for a first-round S&amp;T interview.</div>
+  <div class="box warn"><span class="label">Correction worth making first</span>
+  You had sell side and buy side flipped. <b>JPMorgan, Goldman Sachs, Morgan Stanley, Citi, BofA, Barclays, BNP are the SELL side</b> — they are dealers who make markets and sell products. <b>BlackRock, PIMCO, Vanguard, Blackstone, Citadel, Millennium, pension funds and insurers are the BUY side</b> — they buy (invest) and are the dealers' clients. Every desk in this guide is a sell-side desk. Section 1.1 explains why the line is drawn there.</div>
+</section>
+
+<section class="chapter" id="exec">
+  <div class="kicker">Chapter 0</div>
+  <h1>Executive breakdown</h1>
+  <p>Four sell-side desks. Rates and Convertibles are <i>client-facing trading</i> businesses; Exotics is a <i>manufacturing</i> business that designs payoffs and warehouses the leftover risk; XVA is an <i>internal utility</i> that prices and hedges the cost of facing a counterparty at all. The test of whether you understand a desk: can you say <b>what risk it is paid to hold</b>.</p>
+  <table class="exec" style="font-size:8.2pt">
+    <tr><th style="width:10%"></th><th style="width:22.5%">Convertibles</th><th style="width:22.5%">XVA</th><th style="width:22.5%">Exotics</th><th style="width:22.5%">Rates</th></tr>
+    <tr><td><b>What it does</b></td>
+      <td>Underwrites (with ECM) and trades bonds convertible into the issuer's shares: a corporate bond plus a long-dated call on the stock.</td>
+      <td>Prices the cost of counterparty default (CVA), funding (FVA), margin (MVA) and capital (KVA) on every OTC trade, charges it into the client price, and hedges it.</td>
+      <td>Designs and risk-manages path-dependent and multi-asset payoffs (barriers, autocallables, worst-ofs, variance swaps), often wrapped as notes.</td>
+      <td>Makes markets in Treasuries, SOFR and Treasury futures, swaps (OIS, basis, cross-currency), caps/floors and swaptions; bids at Treasury auctions.</td></tr>
+    <tr><td><b>Clients</b></td>
+      <td>Convert-arb and multi-strategy hedge funds, long-only convert funds, crossover credit accounts; issuers on the primary side.</td>
+      <td>Mostly internal: rates, FX, commodity and equity derivatives desks facing corporates, sovereigns and pensions without full collateral.</td>
+      <td>Private banks and wealth networks (retail notes), insurers, hedge funds (vol, correlation), corporates (barrier hedges).</td>
+      <td>Corporates, pensions/LDI, asset managers, hedge funds (RV, basis, macro), GSEs (mortgage convexity), central banks and sovereigns.</td></tr>
+    <tr><td><b>How it makes money</b></td>
+      <td>Bid/offer; underwriting fees and the new-issue discount; capped calls sold to issuers; asset swaps; stock borrow and financing.</td>
+      <td>It isn't meant to: it charges the expected cost and aims to break even. Value comes from not giving trades away and from capital relief.</td>
+      <td>Structuring margin (issue price minus fair value), funding benefit on notes, unwinds, and the premium for warehousing skew, correlation and dividend risk.</td>
+      <td>Bid/offer on huge volume, auction distribution, curve and basis warehousing, repo financing, options vol.</td></tr>
+    <tr><td><b>Main risk</b></td>
+      <td>Equity delta/gamma, implied vol, issuer credit spread and jump-to-default, stock borrow — and liquidity when arbs de-lever together.</td>
+      <td>Counterparty spreads, the market moves that drive exposure, wrong-way risk, own funding spread, regulatory/methodology change.</td>
+      <td>Vol surface (skew, term), correlation, dividends, gamma and pin risk at barriers, and model risk in a crash.</td>
+      <td>DV01 by tenor (curve), basis (cash/futures, swap spreads, xccy), vol, convexity, liquidity in stress.</td></tr>
+    <tr><td><b>Know cold</b></td>
+      <td><b>CB ≥ max(bond floor, parity)</b> + option time value; delta runs from ~0 (busted) to ~100% (deep ITM).</td>
+      <td><b>CVA = (1−R)·Σ DF·EE·ΔPD</b>, and why an uncollateralised swap with a BBB corporate costs more than the bid/offer.</td>
+      <td><b>The autocallable</b>: investor sells a down-and-in put and digitals for a fat coupon; dealer ends long vol and dividends, short correlation, short gamma near the knock-in.</td>
+      <td><b>The SOFR swap</b>: par = (1 − DF(T)) / annuity; DV01 ≈ N × annuity × 1bp (≈ $81k per $100mm 10y).</td></tr>
+  </table>
+  <div class="box" style="font-size:9.2pt"><span class="label">The 30-second version for an interview</span>
+  Rates is the deepest flow market in the world and the template for everything else (curves, DV01, carry). Convertibles are a hybrid of credit and equity optionality, traded mostly against hedge funds. Exotics is where the bank manufactures payoffs and keeps the risks clients don't want, so its P&amp;L is about the vol surface and correlation. XVA is the counterparty, funding and capital cost every other desk's trade carries. It exists because in 2008 roughly two-thirds of counterparty-credit losses were mark-to-market CVA losses rather than defaults (BCBS, 2011).</div>
+</section>
+
+<section class="chapter" id="primer">
+  <div class="kicker">Chapter 1</div>
+  <h1>Primer: the vocabulary every desk assumes</h1>
+
+  <h2>1.1 Sell side vs buy side</h2>
+  <p>The line is drawn by <b>who provides liquidity and products, and who consumes them</b>.</p>
+  <table>
+    <tr><th></th><th>Sell side</th><th>Buy side</th></tr>
+    <tr><td><b>Who</b></td><td>Broker-dealers / investment banks: JPMorgan, Goldman Sachs, Morgan Stanley, Citi, Bank of America, Barclays, BNP Paribas, Deutsche Bank, UBS.</td><td>Asset managers (BlackRock, Vanguard, PIMCO, Fidelity), alternatives (Blackstone, KKR), hedge funds (Citadel, Millennium, Bridgewater), pensions, insurers, endowments, sovereign wealth funds.</td></tr>
+    <tr><td><b>Business model</b></td><td>Market-making and selling: quote two-way prices, underwrite securities, structure products, earn bid/offer, fees and structuring margin. Holds risk <i>temporarily</i> to serve clients.</td><td>Investing: takes positions to earn a return on capital it manages for its own investors. Holds risk <i>deliberately</i>.</td></tr>
+    <tr><td><b>Paid for</b></td><td>Turnover and risk management — revenue scales with client volume and the spread captured.</td><td>Performance — management and performance fees, scaled to AUM and returns.</td></tr>
+    <tr><td><b>S&amp;T roles</b></td><td>Sales (owns client relationships), trading (makes prices, manages the book), structuring, strats/quants.</td><td>Portfolio managers, buy-side traders (execute with dealers), analysts.</td></tr>
+  </table>
+  <div class="box intuition"><span class="label">Intuition</span>
+  The sell side "sells" liquidity: when PIMCO wants to receive fixed on $500mm of 10y swaps at 3pm, JPMorgan's rates desk quotes a price, takes the other side, and then hedges or works the risk down. The buy side "buys" that liquidity. Note the trap: a bank's own <i>asset management arm</i> (J.P. Morgan Asset Management, Goldman Sachs Asset Management) is buy side, even though the parent is a sell-side firm. And a hedge fund's "trader" is a buy-side trader who executes against sell-side dealers.</div>
+
+  <h2>1.2 Flow vs structured</h2>
+  <p><b>Flow</b> trading is high-volume, standardised, low-margin business: Treasuries, vanilla swaps, futures, listed options, FX spot and forwards. The trader's edge is pricing fast, managing inventory, and turning risk over quickly. P&amp;L ≈ (volume × bid/offer captured) minus hedging slippage.</p>
+  <p><b>Structured</b> (or "exotics") business is low-volume, bespoke, higher-margin: a note that pays 9% a year unless an index falls 40%, a callable range accrual, a cross-currency swap with an embedded FX option. The edge is designing something a client wants, pricing it with a model, and then risk-managing the residual exposures — often for years. P&amp;L ≈ day-one margin plus or minus how well the book is hedged over its life.</p>
+  <table>
+    <tr><th>Dimension</th><th>Flow</th><th>Structured / exotic</th></tr>
+    <tr><td>Margin per trade</td><td>Fractions of a bp (Treasuries) to a few bp (swaps)</td><td>Often 1–5% of notional on retail notes (ILLUSTRATIVE range)</td></tr>
+    <tr><td>Holding period of risk</td><td>Minutes to days</td><td>Months to the life of the trade (years)</td></tr>
+    <tr><td>Main skill</td><td>Market feel, inventory and hedging speed</td><td>Modeling, structuring, managing second-order risks</td></tr>
+    <tr><td>Pricing</td><td>Observable in the market</td><td>Model-derived; inputs (correlation, forward skew) partly unobservable</td></tr>
+  </table>
+
+  <h2>1.3 The four building blocks</h2>
+  <p>Almost every product in this guide is a combination of four contracts. Learn them as payoffs first.</p>
+  <figure>
+  <svg viewBox="0 0 640 170" width="640" height="170" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="10" fill="#222">
+      <!-- panel 1 forward -->
+      <rect x="5" y="5" width="150" height="150" fill="none" stroke="#c3ccd8"/>
+      <line x1="15" y1="90" x2="145" y2="90" stroke="#999"/><line x1="80" y1="20" x2="80" y2="145" stroke="#ddd"/>
+      <line x1="20" y1="140" x2="140" y2="25" stroke="#2b6cb0" stroke-width="2.2"/>
+      <text x="80" y="18" text-anchor="middle" font-weight="700">Long forward / future</text>
+      <text x="140" y="104" text-anchor="end">S_T</text><text x="84" y="100">K</text>
+      <!-- panel 2 long call -->
+      <rect x="165" y="5" width="150" height="150" fill="none" stroke="#c3ccd8"/>
+      <line x1="175" y1="110" x2="305" y2="110" stroke="#999"/>
+      <polyline points="180,118 240,118 300,48" fill="none" stroke="#2f855a" stroke-width="2.2"/>
+      <line x1="180" y1="110" x2="300" y2="110" stroke="#999"/>
+      <text x="240" y="18" text-anchor="middle" font-weight="700">Long call (net of premium)</text>
+      <text x="240" y="130" text-anchor="middle">K</text><text x="300" y="124" text-anchor="end">S_T</text>
+      <!-- panel 3 long put -->
+      <rect x="325" y="5" width="150" height="150" fill="none" stroke="#c3ccd8"/>
+      <line x1="335" y1="110" x2="465" y2="110" stroke="#999"/>
+      <polyline points="340,48 400,118 460,118" fill="none" stroke="#6b46c1" stroke-width="2.2"/>
+      <text x="400" y="18" text-anchor="middle" font-weight="700">Long put (net of premium)</text>
+      <text x="400" y="130" text-anchor="middle">K</text><text x="460" y="124" text-anchor="end">S_T</text>
+      <!-- panel 4 swap cash flows -->
+      <rect x="485" y="5" width="150" height="150" fill="none" stroke="#c3ccd8"/>
+      <text x="560" y="18" text-anchor="middle" font-weight="700">Receive-fixed swap</text>
+      <line x1="495" y1="85" x2="625" y2="85" stroke="#999"/>
+      <g stroke="#2b6cb0" stroke-width="2"><line x1="510" y1="85" x2="510" y2="55"/><line x1="540" y1="85" x2="540" y2="55"/><line x1="570" y1="85" x2="570" y2="55"/><line x1="600" y1="85" x2="600" y2="55"/></g>
+      <g stroke="#c05621" stroke-width="2"><line x1="510" y1="85" x2="510" y2="112"/><line x1="540" y1="85" x2="540" y2="122"/><line x1="570" y1="85" x2="570" y2="104"/><line x1="600" y1="85" x2="600" y2="118"/></g>
+      <text x="560" y="45" text-anchor="middle" fill="#2b6cb0">fixed K in (known)</text>
+      <text x="560" y="140" text-anchor="middle" fill="#c05621">floating SOFR out (unknown)</text>
+    </g>
+  </svg>
+  <figcaption>Figure 1.1 — Payoffs at expiry. Forwards and swaps are linear (symmetric); options are convex (one-sided).</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>Contract</th><th>What it is</th><th>Where it trades</th><th>Key pricing idea</th></tr>
+    <tr><td><b>Forward</b></td><td>Agreement today to buy/sell at price K on date T. No money changes hands at inception; settles once at T.</td><td>OTC (FX forwards are the biggest example)</td><td>No-arbitrage: F = S·e^{(r−q)T}. Borrow S, buy the asset, hold it, deliver — that cost <i>is</i> the forward.</td></tr>
+    <tr><td><b>Future</b></td><td>Exchange-traded, standardised forward that is <b>marked to market daily</b>: gains/losses settle every day as variation margin.</td><td>Exchanges (CME, ICE, Eurex), centrally cleared</td><td>≈ forward; differs when daily settlement correlates with rates (the <i>futures convexity adjustment</i>, Chapter 5).</td></tr>
+    <tr><td><b>Swap</b></td><td>Exchange a series of cash flows — e.g., fixed rate vs SOFR on a notional for 10 years. A strip of forwards.</td><td>OTC; standard swaps mostly cleared (LCH, CME)</td><td>Fixed rate set so PV(fixed) = PV(float) at inception.</td></tr>
+    <tr><td><b>Option</b></td><td>The <i>right</i> but not obligation to buy (call) or sell (put) at K. Buyer pays a premium.</td><td>Both: listed (CBOE, CME) and OTC</td><td>Price = discounted expected payoff under the risk-neutral measure; Black–Scholes/Black-76/Bachelier for vanillas.</td></tr>
+  </table>
+
+  <h4>Two identities you must be able to derive on a whiteboard</h4>
+  <div class="formula"><b>Forward price:</b> F₀ = S₀ · e^{(r − q)T}  ·  (r = funding rate, q = dividend/convenience yield)<br>
+  <b>Put–call parity (European):</b> C − P = S₀e^{−qT} − K e^{−rT}  ⇔  long call + short put = long forward struck at K</div>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  S = 100, K = 100, T = 1y, r = 4%, q = 0, σ = 20%. Black–Scholes gives C = 9.925, P = 6.004. Check parity: C − P = 3.921 and S − K·e^{−0.04} = 100 − 96.079 = 3.921. ✔ If a broker showed you C − P = 4.50, you would sell the call, buy the put, buy the stock and borrow K·e^{−rT}: a locked-in 0.58 per unit.</div>
+
+  <h2>1.4 OTC vs exchange-traded, clearing, margin and the ISDA</h2>
+  <p><b>Exchange-traded</b> contracts (futures, listed options) are standardised (size, expiry, strike), trade on a central order book, and are cleared by the exchange's clearing house. <b>OTC</b> ("over the counter") contracts are negotiated bilaterally between two parties, so they can be tailored — any notional, any date, any payoff — but each side faces the other's credit.</p>
+  <h4>Central clearing (CCPs)</h4>
+  <p>A <b>central counterparty</b> (CCP: LCH SwapClear, CME Clearing, ICE Clear, and FICC for Treasuries/repo) steps in between buyer and seller through <i>novation</i>: after clearing, each side faces the CCP, not each other. The CCP protects itself with a waterfall: the defaulter's initial margin → the defaulter's default-fund contribution → the CCP's own capital ("skin in the game") → the surviving members' default-fund contributions → further assessments. After 2008, G20 leaders committed (Pittsburgh, 2009) to clear standardised OTC derivatives through CCPs; in the US this became Title VII of Dodd-Frank, and the CFTC mandated clearing for standard interest-rate swaps and index CDS starting 2013. US Treasuries are next: the SEC's rule requires central clearing of eligible cash Treasury trades by <b>31 Dec 2026</b> and repo by <b>30 Jun 2027</b> (dates after the SEC's February 2025 one-year extension).</p>
+  <h4>Margin</h4>
+  <table>
+    <tr><th>Type</th><th>What it covers</th><th>How it's sized</th></tr>
+    <tr><td><b>Variation margin (VM)</b></td><td>Today's mark-to-market. The loser pays the winner the change in value, daily (or more often).</td><td>Exact MtM change. Settles the <i>current</i> exposure to ~zero.</td></tr>
+    <tr><td><b>Initial margin (IM)</b></td><td>The <i>potential</i> loss if the counterparty defaults and you need days to close out (the "margin period of risk", typically 5 days at a CCP, 10 days bilaterally).</td><td>CCP models (e.g., historical VaR / expected shortfall); bilateral trades use ISDA SIMM (sensitivity-based) under the uncleared margin rules (UMR), phased in 2016–2022.</td></tr>
+  </table>
+  <h4>ISDA Master Agreement and the CSA</h4>
+  <p>Every bilateral OTC relationship sits on an <b>ISDA Master Agreement</b> (the 1992 or 2002 form): standard legal terms for events of default, termination, and — crucially — <b>close-out netting</b>. Netting means that if a counterparty defaults, all trades under the Master collapse into one net amount rather than each being claimed separately. Without netting, a bank owed $100mm on trade A and owing $90mm on trade B would pay the $90mm in full and claim the $100mm in bankruptcy; with netting, it is owed $10mm. The <b>Schedule</b> customises the Master. The <b>Credit Support Annex (CSA)</b> is the collateral agreement: who posts, what collateral (cash, Treasuries), thresholds, minimum transfer amounts, the interest rate paid on cash collateral, and haircuts. CSA terms are the single biggest input to the XVA desk (Chapter 3).</p>
+
+  <h2>1.5 The SOFR transition (why every curve in this guide says "SOFR")</h2>
+  <p><b>LIBOR</b> was a daily survey of what panel banks <i>said</i> they would pay to borrow unsecured from other banks for 1 week to 12 months. Two problems: (1) it could be — and was — manipulated (the 2012 rate-rigging cases, with multi-billion-dollar fines), and (2) after 2008 the interbank unsecured term lending it claimed to measure barely existed, so it rested on judgment rather than transactions.</p>
+  <table>
+    <tr><th>Date</th><th>Event</th></tr>
+    <tr><td>June 2017</td><td>The Fed-convened Alternative Reference Rates Committee (ARRC) selects SOFR as its recommended USD alternative.</td></tr>
+    <tr><td>3 Apr 2018</td><td>The New York Fed begins publishing SOFR. CME lists SOFR futures the following month.</td></tr>
+    <tr><td>Oct 2020 / Jan 2021</td><td>CCPs switch USD discounting/price-alignment interest from Fed funds to SOFR; ISDA's IBOR Fallbacks Protocol takes effect 25 Jan 2021.</td></tr>
+    <tr><td>5 Mar 2021</td><td>FCA announces cessation dates; this fixes ISDA's fallback spread adjustments (e.g., 26.161bp for 3m USD LIBOR).</td></tr>
+    <tr><td>30 Jun 2023</td><td>Panel-bank USD LIBOR settings end. 1m/3m/6m continue as non-representative "synthetic" LIBOR for legacy contracts.</td></tr>
+    <tr><td>30 Sep 2024</td><td>Last publication of synthetic USD LIBOR; all 35 LIBOR settings have now permanently ceased.</td></tr>
+  </table>
+  <p><b>What changed economically.</b> SOFR (Secured Overnight Financing Rate) is the volume-weighted median rate on overnight Treasury repo — roughly $2 trillion-plus of daily transactions. It is <i>secured</i> (no bank credit risk), <i>overnight</i> (no term structure), and <i>transaction-based</i>. Consequences you'll meet in every chapter:</p>
+  <ul>
+    <li><b>Compounded in arrears.</b> A SOFR swap's floating coupon is the daily SOFR compounded over the period, known only at the end: Π(1 + SOFRᵢ·dᵢ/360) − 1. LIBOR was set at the start of the period.</li>
+    <li><b>OIS = the curve.</b> A SOFR swap <i>is</i> an overnight-indexed swap, so the projection curve and the (collateralised) discount curve are the same: back to "single-curve" pricing for vanilla USD swaps.</li>
+    <li><b>No credit component.</b> SOFR can fall in a crisis when bank credit spreads rise (flight to quality). Banks lending at SOFR + spread lost the natural hedge LIBOR gave them — the reason credit-sensitive alternatives (BSBY, Ameribor) were proposed, with limited uptake.</li>
+    <li><b>Term SOFR</b> (CME's forward-looking 1/3/6/12m rates, derived from SOFR futures) exists for loans, but ARRC best practice restricts its use in derivatives to hedging term-SOFR loans.</li>
+  </ul>
+
+  <h2>1.6 The Greeks, DV01 and CS01</h2>
+  <p>A desk doesn't manage "positions"; it manages <b>sensitivities</b>. Every desk report is a table of these.</p>
+  <table>
+    <tr><th>Greek</th><th>Definition</th><th>Intuition</th><th>Units on a risk report</th></tr>
+    <tr><td><b>Delta Δ</b></td><td>∂V/∂S</td><td>How many shares (or how much DV01) the position is "like". Hedge by trading −Δ of the underlying.</td><td>shares, or $ delta = Δ·S</td></tr>
+    <tr><td><b>Gamma Γ</b></td><td>∂²V/∂S²</td><td>How fast delta changes. Long gamma: you buy low and sell high when you re-hedge. Short gamma: the opposite.</td><td>Δ change per $1 (or per 1% move)</td></tr>
+    <tr><td><b>Vega ν</b></td><td>∂V/∂σ</td><td>Exposure to implied volatility. Long options = long vega.</td><td>$ per 1 vol point</td></tr>
+    <tr><td><b>Theta Θ</b></td><td>∂V/∂t</td><td>Time decay. Long gamma pays for itself through negative theta.</td><td>$ per day</td></tr>
+    <tr><td><b>Rho ρ</b></td><td>∂V/∂r</td><td>Rate sensitivity of an option.</td><td>$ per 1bp or 1%</td></tr>
+    <tr><td><b>DV01</b> (PV01, BPV)</td><td>Change in value for a 1bp parallel move in rates</td><td>"Dollar value of an 01" — the rates desk's delta.</td><td>$ per bp</td></tr>
+    <tr><td><b>CS01</b></td><td>Change in value for a 1bp move in credit spread</td><td>Credit delta. Long bonds / sold CDS protection lose when spreads widen.</td><td>$ per bp</td></tr>
+  </table>
+  <div class="box ex"><span class="label">Worked example — Greeks of an ATM call <span class="tag">ILLUSTRATIVE</span></span>
+  Same option (S = K = 100, T = 1, r = 4%, σ = 20%): d₁ = 0.30, d₂ = 0.10. Δ = N(d₁) = 0.618; Γ = n(d₁)/(Sσ√T) = 0.0191 per $1; ν = S·n(d₁)·√T = 0.381 per vol point; Θ = −0.0161 per day. On 10,000 calls: $ delta = 0.618 × 10,000 × $100 = $618k; a $1 rally changes delta by 191 shares; one vol point is worth $3,814; one day of decay costs $161.</div>
+
+  <h4>The one equation that explains option trading</h4>
+  <p>For a delta-hedged option, the Black–Scholes PDE gives Θ + ½σ²S²Γ + rSΔ − rV = 0. Rearranged into P&amp;L over a small step dt, the hedged position earns:</p>
+  <div class="formula">Daily P&amp;L of a delta-hedged option ≈ ½ · Γ · S² · (σ²<sub>realised</sub> − σ²<sub>implied</sub>) · dt  =  ½·Γ·(ΔS)² + Θ·dt  (ignoring financing)</div>
+  <p>Read it twice. If you are <b>long gamma</b> you lose theta every day and win back ½Γ(ΔS)² when the underlying moves. You profit if the stock realises more volatility than the vol you paid. Every desk in this guide is, at heart, running this trade on something: the convert desk is long gamma on stocks, the exotics desk is short or long gamma near barriers, the rates options book is long or short gamma on swap rates.</p>
+
+  <h4>DV01 and CS01 sign conventions (state them every time)</h4>
+  <p>DV01 is usually quoted as a <i>positive</i> number for a long bond: "$806 per bp per $1mm" means you <i>lose</i> $806 per $1mm face if yields rise 1bp. A receive-fixed swap behaves like a long bond; pay-fixed like a short bond. CS01 is the same idea for spreads. In interviews, say the sign out loud: "I'm long $80k DV01, so I make $80k if 10y yields fall a basis point."</p>
+
+  <h2>1.7 P&amp;L attribution — the common skeleton</h2>
+  <p>Every desk explains yesterday's P&amp;L by a Taylor expansion of its book value V(S, σ, r, s, t) over the day:</p>
+  <div class="formula">ΔV ≈ Δ·ΔS + ½Γ·(ΔS)² + ν·Δσ + Θ·Δt + DV01·Δr + CS01·Δs + (cross terms) + new-deal P&amp;L + unexplained</div>
+  <p>Plus two items that aren't Greeks: <b>carry</b> (coupon or fixed-leg accrual minus funding cost — what you earn if nothing moves) and <b>roll-down</b> (the price change from a bond or swap aging along an unchanged curve). A large "unexplained" line is a red flag: either a risk isn't being captured or a mark is wrong. Product control (the finance function) signs off on this every day; traders who can't explain their P&amp;L lose their limits.</p>
+</section>
+
+<section class="chapter" id="converts">
+  <div class="kicker">Chapter 2</div>
+  <h1>Convertible Bonds</h1>
+
+  <h2>2.1 Intuition: a bond with a lottery ticket attached</h2>
+  <p>A convertible bond (CB) is a corporate bond that the <i>holder</i> may exchange for a fixed number of the issuer's shares. The holder gets the downside of a bond (coupons and principal back, if the company survives) and the upside of the stock (if it rallies, convert into shares worth more than par). In exchange the coupon is lower than on straight debt — often near zero for growth companies — and the conversion price is set well above today's share price.</p>
+  <p>Why issuers like it: cheap coupon now, equity issued later at a premium (less dilution than selling stock today), and access to a hedge-fund buyer base that cares about volatility more than credit rating. Why the dealer cares: the instrument is a bundle of <b>rates + credit + equity delta + volatility + embedded calls/puts</b>, and each of those can be priced, hedged, split and resold.</p>
+
+  <h2>2.2 Anatomy, with one running example</h2>
+  <table>
+    <tr><th>Term</th><th>Definition</th><th class="num">Example <span class="tag">ILLUSTRATIVE</span></th></tr>
+    <tr><td>Face / par</td><td>Principal repaid at maturity if not converted</td><td class="num">$1,000</td></tr>
+    <tr><td>Coupon</td><td>Annual coupon, paid semiannually</td><td class="num">1.00%</td></tr>
+    <tr><td>Maturity</td><td></td><td class="num">5 years</td></tr>
+    <tr><td><b>Conversion ratio (CR)</b></td><td>Shares received per bond on conversion</td><td class="num">20 shares</td></tr>
+    <tr><td><b>Conversion price</b></td><td>Face / CR: the effective price paid per share if you convert</td><td class="num">$50.00</td></tr>
+    <tr><td>Stock price S</td><td>Today</td><td class="num">$40.00</td></tr>
+    <tr><td><b>Parity</b> (conversion value)</td><td>CR × S: what the bond is worth if converted right now</td><td class="num">$800 (80 pts)</td></tr>
+    <tr><td>CB price</td><td>Issued at par</td><td class="num">$1,000 (100 pts)</td></tr>
+    <tr><td><b>Conversion premium</b></td><td>(CB price − parity) / parity: how much more you pay vs owning the shares</td><td class="num">25.0%</td></tr>
+    <tr><td><b>Bond floor</b> (investment value)</td><td>PV of coupons + principal at the issuer's risky yield (here 4% risk-free + 300bp credit spread = 7%)</td><td class="num">$750.5</td></tr>
+    <tr><td>Investment premium</td><td>(CB price − floor) / floor: the price of the equity option, as a % of the floor</td><td class="num">33.2%</td></tr>
+  </table>
+  <div class="formula">Floor = Σ<sub>k=1..10</sub> (5 / 1.035<sup>k</sup>) + 1000 / 1.035<sup>10</sup> = 41.6 + 708.9 = <b>$750.5</b>  ·  Parity = 20 × 40 = <b>$800</b>  ·  CB ≥ max(floor, parity)</div>
+  <p>Market convention quotes everything in "points" (% of par): this bond is "100 with parity 80, premium 25, floor 75". A CB can never trade below parity for long (you'd buy it, convert and sell the shares) and, absent default fears, not below the floor (it's a bond at least). The difference above max(floor, parity) is the option's time value.</p>
+
+  <h4>Embedded features (where the real pricing work is)</h4>
+  <ul>
+    <li><b>Issuer call (hard call / soft call).</b> Typically non-callable for 3 years ("hard no-call"), then callable at par only if the stock trades above, e.g., 130% of the conversion price for 20 of 30 trading days ("soft call", "provisional call"). A call when the bond is in the money <i>forces conversion</i> — the holder converts to avoid receiving par for something worth more. The call caps the holder's upside and kills the remaining time value: it lowers the CB's value.</li>
+    <li><b>Holder put.</b> Right to sell back at par on set dates (e.g., year 3). Shortens effective maturity; raises the value, especially for weak credits.</li>
+    <li><b>Make-whole / fundamental change.</b> If the company is taken over, holders get extra shares from a make-whole table (stock price × date) to compensate for the time value they lose. Matters hugely in M&amp;A situations.</li>
+    <li><b>Dividend protection.</b> The conversion ratio adjusts upward if dividends exceed a threshold, so holders aren't hurt by cash leaving the company.</li>
+    <li><b>Contingent conversion (CoCo) and net-share settlement.</b> Common in US converts: conversion only allowed above a stock-price trigger; on conversion the issuer pays par in cash and only the excess in shares (better accounting, less dilution). Not to be confused with bank "CoCos" (contingent capital).</li>
+    <li><b>Mandatory convertibles.</b> Convert automatically at maturity, with a ratio that varies with the share price; trade far more like equity. Out of scope for most of this chapter.</li>
+  </ul>
+
+  <h2>2.3 The four regimes — read a CB by where parity sits</h2>
+  <figure>
+  <svg viewBox="0 0 520 290" width="520" height="290" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="10">
+      <line x1="50" y1="230" x2="490" y2="230" stroke="#333"/><line x1="50" y1="230" x2="50" y2="20" stroke="#333"/>
+      <text x="270" y="262" text-anchor="middle">Stock price S ($)</text>
+      <text x="16" y="125" transform="rotate(-90 16 125)" text-anchor="middle">Value per $1,000 bond</text>
+      <g fill="#555"><text x="92" y="244" text-anchor="middle">10</text><text x="176" y="244" text-anchor="middle">30</text><text x="260" y="244" text-anchor="middle">50</text><text x="344" y="244" text-anchor="middle">70</text><text x="428" y="244" text-anchor="middle">90</text>
+      <text x="45" y="233" text-anchor="end">0</text><text x="45" y="138" text-anchor="end">1000</text><text x="45" y="43" text-anchor="end">2000</text></g>
+      <line x1="50" y1="135" x2="490" y2="135" stroke="#eee"/><line x1="50" y1="40" x2="490" y2="40" stroke="#eee"/>
+      <line x1="50" y1="158.7" x2="490" y2="158.7" stroke="#c05621" stroke-dasharray="5,3"/>
+      <text x="486" y="153" text-anchor="end" fill="#c05621">bond floor ≈ 750</text>
+      <line x1="50" y1="230" x2="470" y2="40" stroke="#2f855a" stroke-dasharray="5,3"/>
+      <text x="440" y="70" fill="#2f855a">parity = 20·S</text>
+      <polyline points="92,158.6 134,154.2 176,145.2 218,133.1 260,119 302,103.3 386,68.8 470,33.1" fill="none" stroke="#0d2340" stroke-width="2.6"/>
+      <text x="300" y="92" fill="#0d2340" font-weight="700">CB value (TF model)</text>
+      <circle cx="218" cy="133.1" r="3.5" fill="#6b46c1"/><text x="224" y="146" fill="#6b46c1">today: S=40, CB≈1,020</text>
+      <g font-size="9" fill="#4a5568">
+        <text x="70" y="190">distressed /</text><text x="70" y="201">busted</text>
+        <text x="160" y="190">yield / busted</text>
+        <text x="235" y="175">balanced</text><text x="235" y="186">(hybrid)</text>
+        <text x="380" y="190">equity-like</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption>Figure 2.1 — CB value vs stock price from the Tsiveriotis–Fernandes tree (example terms, σ = 35%, r = 4%, spread 300bp, no call/put). Value hugs the floor on the left and parity on the right; the curvature in between is gamma.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Regime</th><th>Parity vs floor</th><th>Premium</th><th>Delta</th><th>Behaves like</th><th>Who owns it</th></tr>
+    <tr><td><b>Distressed</b></td><td>Parity tiny; credit in question</td><td>Huge</td><td>~0 (can even be positive via credit link)</td><td>Distressed debt; recovery matters</td><td>Distressed funds</td></tr>
+    <tr><td><b>Busted / yield</b></td><td>Parity well below floor</td><td>&gt; 60–100%</td><td>Low (0–30%)</td><td>Straight corporate bond; CS01 dominates</td><td>Credit accounts, asset swappers</td></tr>
+    <tr><td><b>Balanced</b></td><td>Parity near conversion price</td><td>15–40%</td><td>40–80%</td><td>Bond + option: max gamma and vega</td><td>Convert arb funds (the "sweet spot")</td></tr>
+    <tr><td><b>Equity-like</b></td><td>Parity far above floor</td><td>&lt; 5–10%</td><td>&gt; 90%</td><td>The stock (call risk dominates)</td><td>Outright longs</td></tr>
+  </table>
+  <p class="small">The model output behind Figure 2.1 (premium over parity): S = 10 → 276%; 20 → 99%; 30 → 49%; 40 → 28%; 50 → 17%; 60 → 11%; 80 → 6%; 100 → 4%. Premium falls monotonically as the bond moves into the money.</p>
+
+  <h2>2.4 Greeks of a convertible</h2>
+  <p>From the TF tree on the running example (smoothed by averaging 800- and 801-step trees, central differences, per bond):</p>
+  <table>
+    <tr><th>Greek</th><th class="num">Per $1,000 bond</th><th class="num">Per $10mm face (10,000 bonds)</th><th>What it means for the desk</th></tr>
+    <tr><td>Value</td><td class="num">$1,019.9</td><td class="num">$10.20mm</td><td>Model says the par issue is ~2% cheap (typical new-issue discount)</td></tr>
+    <tr><td>Delta</td><td class="num">14.25 shares (71% of CR)</td><td class="num">142,500 shares ≈ $5.7mm</td><td>Short 142,500 shares to be delta-neutral ("hedge ratio 71%")</td></tr>
+    <tr><td>Gamma</td><td class="num">0.263 shares per $1</td><td class="num">2,634 shares per $1</td><td>A $1 rally adds 2,634 shares of delta — sell them to rebalance (sell high)</td></tr>
+    <tr><td>Vega</td><td class="num">$6.08 per vol pt</td><td class="num">$60,800 per vol pt</td><td>Long vol: CB arb is a way to buy long-dated vol</td></tr>
+    <tr><td>CS01</td><td class="num">−$0.246 per bp</td><td class="num">−$2,457 per bp</td><td>Spread +100bp ≈ −$246k. Larger when busted.</td></tr>
+    <tr><td>Rho</td><td class="num">negative</td><td class="num"></td><td>Bond-floor duration; partly offset by higher forward on the stock</td></tr>
+    <tr><td>Jump-to-default</td><td class="num">≈ R·face − price</td><td class="num">≈ (400 − 1,020)×10,000 = −$6.2mm</td><td>Partly offset by the short stock (stock → ~0 earns +$5.7mm): delta hedge is a natural credit hedge</td></tr>
+  </table>
+  <div class="box intuition"><span class="label">Why the short stock hedges default</span>
+  On default the stock usually goes to near zero. The arb is short 142,500 shares at $40, so the short makes ≈ $5.7mm while the bond drops from ~$1,020 to recovery (~$400 at R = 40%): −$6.2mm. Net ≈ −$0.5mm. That's why a balanced CB with a decent delta is partly "self-hedged" against default, and why the busted, low-delta bonds are where credit risk bites.</div>
+
+  <h2>2.5 Pricing: why Black–Scholes isn't enough, and the Tsiveriotis–Fernandes tree</h2>
+  <p>Three things break a closed-form approach: (1) the option is <b>American</b> (convert any time) and interacts with issuer <b>calls</b> and holder <b>puts</b>, so the optimal decision must be checked at every point in time; (2) the <b>bond floor is risky</b> (issuer credit spread), but the shares you receive on conversion are not a claim on the issuer's debt — so cash flows from the bond should be discounted at r + s, while equity value should be discounted at r; (3) the decision of what to discount at what rate depends on the path.</p>
+  <p>Goldman Sachs' 1994 approach blended the discount rate at each node by the probability of conversion. <b>Tsiveriotis &amp; Fernandes (1998)</b> made it cleaner: split the CB value V into a <b>cash-only part C</b> (the value of the payments the holder will receive <i>in cash</i> — coupons, redemption, put proceeds — given optimal behaviour) and an equity part V − C. Then:</p>
+  <div class="formula">C discounted at r + s (risky)  ·  (V − C) discounted at r (risk-free)<br>
+  Backward step on a CRR tree: C<sub>cont</sub> = e<sup>−(r+s)Δt</sup>[p·C<sub>u</sub> + (1−p)·C<sub>d</sub>],  E<sub>cont</sub> = e<sup>−rΔt</sup>[p·(V<sub>u</sub> − C<sub>u</sub>) + (1−p)·(V<sub>d</sub> − C<sub>d</sub>)],  V = C<sub>cont</sub> + E<sub>cont</sub> (+ coupon)<br>
+  Then apply decisions: if called: V = max(call price, CR·S); if puttable: V = max(V, put price) and C = put price; if CR·S &gt; V: convert, V = CR·S and C = 0.<br>
+  Tree: u = e<sup>σ√Δt</sup>, d = 1/u, p = (e<sup>(r−q)Δt</sup> − d)/(u − d).</div>
+
+  <div class="box ex"><span class="label">Worked example — 3-step TF tree <span class="tag">ILLUSTRATIVE</span></span>
+  Simplify to a <b>zero-coupon</b> version of the bond (face 1,000, CR 20, S₀ = 40, σ = 35%, r = 4%, s = 300bp, T = 5, 3 steps so Δt = 1.667y). Then u = 1.5712, d = 0.6365, p = 0.4627. Discount factors per step: e<sup>−0.07·1.667</sup> = 0.8899 (cash), e<sup>−0.04·1.667</sup> = 0.9355 (equity).
+  <table style="margin-top:4pt">
+    <tr><th>Node (t, S)</th><th class="num">V (CB value)</th><th class="num">C (cash part)</th><th>Decision</th></tr>
+    <tr><td>t=3, S=155.15</td><td class="num">3,103.1</td><td class="num">0</td><td>Convert (parity 3,103 &gt; 1,000)</td></tr>
+    <tr><td>t=3, S=62.85</td><td class="num">1,257.0</td><td class="num">0</td><td>Convert</td></tr>
+    <tr><td>t=3, S=25.46 / 10.31</td><td class="num">1,000 / 1,000</td><td class="num">1,000 / 1,000</td><td>Redeem at par</td></tr>
+    <tr><td>t=2, S=98.75</td><td class="num">1,975.0</td><td class="num">0</td><td>Convert (parity 1,975 ≥ hold value)</td></tr>
+    <tr><td>t=2, S=40.00</td><td class="num">1,022.2</td><td class="num">478.2</td><td>Hold</td></tr>
+    <tr><td>t=2, S=16.20</td><td class="num">889.9</td><td class="num">889.9</td><td>Hold (pure bond)</td></tr>
+    <tr><td>t=1, S=62.85</td><td class="num">1,357.0</td><td class="num">228.6</td><td>Hold (parity 1,257 &lt; 1,357)</td></tr>
+    <tr><td>t=1, S=25.46</td><td class="num">857.9</td><td class="num">622.4</td><td>Hold</td></tr>
+    <tr><td><b>t=0, S=40</b></td><td class="num"><b>998.5</b></td><td class="num"><b>391.7</b></td><td></td></tr>
+  </table>
+  <b>One node by hand</b> (t=2, S=40): up-child converts (V = 1,257.0, C = 0), down-child redeems (V = C = 1,000).<br>
+  C<sub>cont</sub> = 0.8899 × [0.4627×0 + 0.5373×1,000] = 478.2.  E<sub>cont</sub> = 0.9355 × [0.4627×(1,257.0 − 0) + 0.5373×(1,000 − 1,000)] = 544.1.  V = 478.2 + 544.1 = <b>1,022.2</b>; parity is 800, so hold.<br>
+  With 500 steps and the real 1% semiannual coupon the same model gives <b>V = $1,019.4</b> (cash part $514.7). Adding a soft call (non-call 3y, then callable at par if S ≥ $65 = 130% of conversion price) lowers it to <b>$1,009.9</b>; adding instead a holder put at par in year 3 raises it to <b>$1,046.4</b>.</div>
+  <p><b>Implied volatility.</b> Desks quote CBs by the vol that makes the model price equal the market price, given a credit spread. Our CB is worth 1,019.9 at 35% vol; at a price of 100 the implied vol is ~32% (vega $6.08 per point → 19.9/6.08 ≈ 3.3 points lower). Arbs "buy cheap vol": if long-dated listed options trade at 38% and the CB implies 32%, the CB is cheap — provided you trust your credit spread input, because <b>implied vol and credit spread are traded off against each other</b> in the same price. The spread is the input you can be most wrong about.</p>
+  <p><b>Model refinements</b> a desk actually uses: soft-call triggers (path-dependent: approximated as a barrier, or a Parisian-style adjustment for the 20-of-30-days rule); a credit spread linked to the stock price (default intensity rises as the stock falls: jump-to-default / "equity-credit" models, e.g., Ayache–Forsyth–Vetzal); a PDE solver (Crank–Nicolson) instead of a tree for stable Greeks; and vol skew (local vol).</p>
+
+  <h2>2.6 Convertible arbitrage</h2>
+  <p><b>The trade:</b> buy the CB, short Δ shares, (optionally) buy CDS protection or asset-swap away the credit, and rebalance the hedge as the stock moves. You are left long <b>gamma and vega</b> — long volatility bought cheaply — and paid <b>carry</b> while you wait.</p>
+  <table>
+    <tr><th>Return source</th><th>Sign</th><th>Example on $10mm face <span class="tag">ILLUSTRATIVE</span></th></tr>
+    <tr><td>Coupon on the CB</td><td>+</td><td>1% × $10mm = $100k/yr ≈ $274/day</td></tr>
+    <tr><td>Short rebate (interest on cash proceeds of the short sale), net of borrow fee</td><td>+</td><td>$5.7mm × (3.75% rebate) ≈ $585/day</td></tr>
+    <tr><td>Financing the long CB (prime broker, leveraged)</td><td>−</td><td>$10.2mm × 4.50% ≈ −$1,258/day</td></tr>
+    <tr><td><b>Gamma P&amp;L</b> from re-hedging (½·Γ·ΔS²)</td><td>+</td><td>A $2 move: ½ × 2,634 × 4 = <b>+$5,268</b></td></tr>
+    <tr><td>Theta of the option component</td><td>−</td><td>Pays for the gamma; in a quiet market the hedged book bleeds</td></tr>
+    <tr><td>Vol mark (vega × Δσ)</td><td>±</td><td>+1 vol point on the marks ≈ +$60,800</td></tr>
+    <tr><td>Credit (CS01 × Δspread)</td><td>±</td><td>+50bp ≈ −$123k unless hedged with CDS</td></tr>
+  </table>
+  <p>The economic case: issuers sell CBs cheap (new-issue discount of 1–3% vs theory, plus an implied vol below the listed vol), so arbs buying new issues and hedging have historically earned a premium for providing capital. The catch: the trade is <b>levered</b> (often 3–6× via prime brokers), <b>crowded</b> (the same funds hold the same bonds), and <b>short liquidity</b> — when all arbs sell at once, there is no natural buyer and CBs fall below theoretical value. That is exactly what happened in 2005 and, far worse, 2008.</p>
+
+  <h2>2.7 New-issue flow: how a CB comes to market</h2>
+  <ol>
+    <li><b>Wall-crossing and launch.</b> ECM and the convert desk sound out a handful of large accounts under confidentiality, then launch after the close, typically as a Rule 144A offering (to qualified institutional buyers) with an overnight bookbuild.</li>
+    <li><b>Talk and pricing.</b> Terms are marketed as ranges — e.g., "coupon 0.75–1.25%, premium 27.5–32.5%" — and priced the next morning toward the tight end if the book is oversubscribed. The dealer's model tells it how cheap the deal is at each point in the range.</li>
+    <li><b>The delta placement.</b> Hedge funds buying the deal need to short stock. The bank often runs a simultaneous "delta placement" — the issuer buys back stock from the arbs at the pricing, so the shorting doesn't crush the stock.</li>
+    <li><b>Capped call (call spread).</b> The issuer buys from the dealer a call struck at the conversion price and sells a call at a higher cap, lifting the effective conversion price and reducing dilution. The dealer hedges by <i>buying</i> stock at pricing.</li>
+    <li><b>Greenshoe and allocations.</b> Underwriters typically have an option to upsize; allocations favour accounts that will hold rather than flip.</li>
+  </ol>
+  <div class="box ex"><span class="label">Worked example — capped call on a $500mm deal <span class="tag">ILLUSTRATIVE</span></span>
+  $500mm of our CB = 500,000 bonds × 20 = 10mm underlying shares. Capped call: long 5y call K = $50, short 5y call K = $80 (cap at a 100% premium to the $40 spot). Black–Scholes with σ = 35%, r = 4%: C(50) = 11.857, C(80) = 6.169 → <b>5.687 per share = 14.2% of spot</b>; total cost <b>≈ $56.9mm</b> (~11% of deal proceeds). Delta of the spread = 0.641 − 0.406 = 0.236, so the dealer buys ≈ <b>2.36mm shares</b> at pricing to hedge — supportive for the stock on the day. The dealer is now short the call spread to the issuer and long 2.36mm shares against it: short gamma and short vega for five years, re-hedged daily.</div>
+
+  <h2>2.8 Convertible asset swaps: splitting credit from equity</h2>
+  <p>A CB holder who wants only the equity option (an arb who doesn't want credit) or only the credit (an insurer who wants a high-yielding floater) can be served by an <b>asset swap</b>:</p>
+  <ol>
+    <li>The dealer buys the CB and sells it to a <b>credit investor</b> together with an interest-rate swap that turns the bond's fixed coupons into SOFR + a spread (the <i>asset-swap spread</i>, e.g., +250bp). The credit investor now owns a floating-rate credit exposure to the issuer.</li>
+    <li>The dealer keeps (or sells to a hedge fund) a <b>call option on the CB</b> — the right to buy the bond back from the credit investor at a strike equal to the PV of the remaining bond cash flows discounted at SOFR + a <i>recall spread</i>. This is an American option on the convertible: it is exercised when conversion value makes recalling worthwhile, or if credit tightens enough.</li>
+  </ol>
+  <p>Value check: CB ≈ credit leg (bond cash flows at the asset-swap spread) + recall option. The arb holding the option is long equity optionality with no issuer default exposure beyond the premium; the credit investor bears the default risk. In 2005-style credit shocks, asset-swapped books protected the arbs that used them.</p>
+
+  <h2>2.9 A typical day on the convert desk</h2>
+  <table>
+    <tr><th>Time (ET)</th><th>What happens</th></tr>
+    <tr><td>06:30–07:30</td><td>Overnight news: earnings, downgrades, M&amp;A (make-whole tables matter), Asia/Europe moves in dual-listed names. Check new issues launched after yesterday's close; review the book's delta, gamma, vega and CS01 by name and the overnight P&amp;L estimate.</td></tr>
+    <tr><td>07:30–08:30</td><td>Morning meeting; sales hear axes ("we're long Company X 2029s, showing them 101-102"). Pricing the overnight new issue: models run across the talk range; feedback from hedge-fund books.</td></tr>
+    <tr><td>09:30–10:30</td><td>Equity open: CBs trade "on a delta" — a client buys bonds and simultaneously sells shares to the desk at an agreed delta (the "delta-neutral" or "hedged" trade). Desk re-hedges the book's net delta in the stock.</td></tr>
+    <tr><td>10:30–15:00</td><td>Secondary flow, repricing on stock moves, inventory management, borrow checks with the securities-lending desk, discussions with ECM on pipeline issuers.</td></tr>
+    <tr><td>15:30–16:00</td><td>Close: end-of-day marks (stock closes + desk vols + credit spreads); final hedges. After the close: new deal launches.</td></tr>
+    <tr><td>Evening</td><td>P&amp;L explain with product control; overnight book of orders for the new issue.</td></tr>
+  </table>
+
+  <h2>2.10 P&amp;L attribution, one day <span class="tag">ILLUSTRATIVE</span></h2>
+  <p>Book: our $10mm face position, delta-hedged with 142,500 shares short. Overnight the stock rallies $40 → $42, the desk's implied vol mark rises 0.5 point, the issuer's credit spread tightens 10bp, and a new issue allocation is booked 1 point cheap to model on $5mm.</p>
+  <table>
+    <tr><th>Line</th><th>Calculation</th><th class="num">P&amp;L</th></tr>
+    <tr><td>Delta</td><td>Hedged at start: (142,500 − 142,500) × $2 = 0</td><td class="num">$0</td></tr>
+    <tr><td>Gamma</td><td>½ × 2,634 × 2²</td><td class="num">+$5,268</td></tr>
+    <tr><td>Vega</td><td>0.5 × $60,800</td><td class="num">+$30,400</td></tr>
+    <tr><td>Credit</td><td>−10bp × −$2,457</td><td class="num">+$24,570</td></tr>
+    <tr><td>Theta / carry</td><td>Carry from 2.6 (−$399) plus option time decay (assumed −$1,500)</td><td class="num">−$1,900</td></tr>
+    <tr><td>New deal</td><td>1 point on $5mm</td><td class="num">+$50,000</td></tr>
+    <tr><td>Unexplained</td><td>Cross terms, model vs market</td><td class="num">small</td></tr>
+  </table>
+
+  <h2>2.11 Famous losses: 2005 and 2008</h2>
+  <div class="box loss"><span class="label">May 2005 — General Motors, Kerkorian and the credit-equity squeeze</span>
+  In early May 2005 Kirk Kerkorian's Tracinda bid for GM shares (stock up) almost simultaneously with S&amp;P cutting GM's debt to junk (credit down). Convertible-arbitrage and capital-structure funds were commonly <b>long GM credit (bonds/converts) and short GM stock</b> — they lost on both legs at once. The episode hit during an already-weak year for the strategy: Hedge Fund Research data showed convert arb down 6.73% in the first five months of 2005, its worst start since records began in 1990; the Dow Jones convertible-arbitrage index was −2.50% for May and −9.18% YTD. Marin Capital, a ~$1.4bn convert-arb fund, announced it would liquidate. <b>Lesson:</b> equity and credit are not always negatively correlated — a hedge that relies on "stock up ⇒ credit tighter" fails in leveraged-buyout and activist scenarios.</div>
+  <div class="box loss"><span class="label">September–October 2008 — Lehman, the short-sale ban and forced deleveraging</span>
+  Three things hit at once. (1) <b>Funding:</b> Lehman's collapse froze assets held at its prime brokerage (rehypothecated collateral), and other prime brokers cut leverage. (2) <b>Hedging:</b> the SEC banned short sales of financial stocks from 18 September to 8 October 2008, so arbs in financial-sector converts could not maintain delta-neutral hedges. (3) <b>Crowding:</b> everyone sold the same bonds to the same few buyers. CBs traded far below theoretical value — many below their bond floors, implying a <i>negative</i> option value. The Hennessee Convertible Arbitrage Index fell 11.25% in September 2008 alone, its worst month on record; Barclay's index showed the strategy down 20.45% over September–October. <b>Lesson:</b> convert arb is long volatility but <b>short liquidity and short funding</b>. A model price is not a price you can sell at. In 2009, with leverage gone, the same bonds rebounded sharply.</div>
+
+  <h2>2.12 Ten interview questions — convertibles</h2>
+  <div class="qa"><div class="q">1. Walk me through the value of a convertible bond.</div><div class="a">It's a straight bond plus an American call on the issuer's stock, with strike effectively the bond itself. Lower bound: max(bond floor, parity). Above that, option time value. Embedded issuer calls reduce value (they cap upside and force conversion); holder puts increase it. Credit spread drives the floor; vol drives the option.</div></div>
+  <div class="qa"><div class="q">2. Define parity, conversion premium and bond floor for a $1,000 bond, CR 20, stock $40, price 100.</div><div class="a">Parity = 20 × 40 = $800. Conversion price = $50. Premium = (1,000 − 800)/800 = 25%. The floor is the PV of the coupons and principal at the issuer's risky yield — e.g., $750 at 7% for a 1% 5y bond.</div></div>
+  <div class="qa"><div class="q">3. What is the delta of a convertible and how does it change?</div><div class="a">∂V/∂S in shares per bond, often quoted as % of the conversion ratio. Near zero when busted, highest gamma around the conversion price, approaching 100% deep in the money. Our example: 14.25 shares of 20 (71%). An issuer call or a stock-linked credit spread modifies it.</div></div>
+  <div class="qa"><div class="q">4. Why would a hedge fund buy a convert and short the stock?</div><div class="a">To isolate the option: delta-neutral, long gamma and long vega, often bought at an implied vol below listed vol, earning coupon + short rebate. Re-hedging captures ½Γ(ΔS)². Risks: credit, borrow recall, leverage/liquidity, vol marks.</div></div>
+  <div class="qa"><div class="q">5. How does credit spread affect a CB, and does it matter more when it's in or out of the money?</div><div class="a">Wider spread lowers the floor and the bond-like value. CS01 is largest when busted (it's mostly a bond) and smallest deep in the money (it's mostly stock). Also, wider spreads often come with falling stocks — a joint move the model should capture.</div></div>
+  <div class="qa"><div class="q">6. Explain Tsiveriotis–Fernandes in one minute.</div><div class="a">Split value into a cash-only part (coupons, redemption, puts — paid by the issuer, so discounted at r + credit spread) and an equity part (shares you'd receive — discounted at r). Roll both back on a stock tree, applying convert/call/put decisions at each node. It fixes the problem of using one discount rate for a hybrid.</div></div>
+  <div class="qa"><div class="q">7. What does an issuer soft call do to the bond's value and Greeks?</div><div class="a">It caps the upside: once the stock is above the trigger, the issuer calls and forces conversion, wiping out time value. Value falls, delta rises toward 100% sooner, gamma and vega fall above the trigger. It's path-dependent (20 of 30 days), so trees approximate it as a barrier.</div></div>
+  <div class="qa"><div class="q">8. Why do issuers buy capped calls, and what does the dealer do?</div><div class="a">To raise the effective conversion price (less dilution) cheaply by selling the upside above the cap. The dealer sells the call spread and buys delta in stock at pricing (here ~0.24 per share → 2.4mm shares on a $500mm deal), then manages the long-dated short-vega position.</div></div>
+  <div class="qa"><div class="q">9. What happened to convert arb in 2008, in mechanism terms?</div><div class="a">Funding withdrawal (Lehman PB, leverage cuts) forced selling; the financials short-sale ban broke hedges; crowded positions had no buyer. Bonds fell below theory and even below floors. The strategy was long vol but short liquidity — the losses came from the liquidity leg.</div></div>
+  <div class="qa"><div class="q">10. A CB trades at 102 with parity 100 and three days to maturity. What's wrong?</div><div class="a">Little time value should remain; the holder can convert into 100 of stock or redeem at par plus coupon. Two points of premium for three days is too rich unless there's a coupon/dividend effect, settlement friction or borrow problem. Sell the CB, buy the shares, convert — check borrow and settlement first.</div></div>
+</section>
+
+<section class="chapter" id="xva">
+  <div class="kicker">Chapter 3</div>
+  <h1>XVA: the price of the counterparty, funding and capital</h1>
+
+  <h2>3.1 Intuition: why a swap with a corporate costs more than a swap with a CCP</h2>
+  <p>Two clients ask for the same 5-year swap. One is a hedge fund trading through a CCP with daily margin. The other is a BBB-rated manufacturer with no collateral agreement. The swap has the same market value for both on day one — zero — but it is not the same trade for the bank:</p>
+  <ul>
+    <li>If the manufacturer defaults when the swap is worth money to the bank, the bank loses that value (less recovery). That expected loss is <b>CVA</b>.</li>
+    <li>The bank hedges the swap with the street under a CSA, so it must post cash collateral when the hedge loses, while the manufacturer posts nothing. That cash must be borrowed at the bank's unsecured funding rate: <b>FVA</b>.</li>
+    <li>Regulators require the bank to hold capital against both the default risk and the volatility of CVA. Shareholders want a return on that capital: <b>KVA</b>.</li>
+    <li>If the trade required initial margin, funding it would cost <b>MVA</b>.</li>
+  </ul>
+  <p>The <b>XVA desk</b> computes these "valuation adjustments" for every OTC trade, charges them into the client price through the originating desk, books them as reserves, and hedges them. Its goal is to break even: a well-run XVA desk is an insurance and treasury function, not a profit center.</p>
+
+  <h2>3.2 Why the desk exists (post-2008)</h2>
+  <p>Before 2008, banks managed counterparty risk mainly with credit limits, and many did not actively hedge CVA. During the crisis, counterparty credit spreads exploded and CVA reserves had to be marked up. The Basel Committee's 2011 statement is the line to quote: <b>roughly two-thirds of counterparty-credit-risk losses during the crisis were due to CVA mark-to-market losses, and only about one-third to actual defaults.</b> Basel II capitalised default risk but not CVA volatility. Basel III added a CVA capital charge; banks responded by centralising CVA on one desk that could net exposures across all trades with a counterparty and hedge the credit. Funding (FVA, 2012–2014), margin (MVA, with uncleared margin rules from 2016) and capital (KVA) joined later — hence "XVA".</p>
+
+  <h2>3.3 Exposure: EE, ENE, PFE, EPE</h2>
+  <p>Let V(t) be the <b>netted</b> value of all trades with a counterparty at future time t, after collateral. If the counterparty defaults at t, the bank loses max(V(t), 0) × (1 − R). Exposure is therefore an <b>option-like</b> quantity: the bank is effectively short a call on its own portfolio's value, written by the counterparty's default.</p>
+  <table>
+    <tr><th>Measure</th><th>Definition</th><th>Used for</th></tr>
+    <tr><td><b>EE(t)</b> expected exposure</td><td>E[max(V(t), 0)]</td><td>CVA, FCA</td></tr>
+    <tr><td><b>ENE(t)</b> expected negative exposure</td><td>E[min(V(t), 0)]</td><td>DVA, FBA</td></tr>
+    <tr><td><b>PFE<sub>q</sub>(t)</b> potential future exposure</td><td>q-quantile (95% or 97.5%) of max(V(t), 0)</td><td>Credit limits ("how bad could it get")</td></tr>
+    <tr><td><b>EPE</b></td><td>Time-average of EE over [0, T]</td><td>Summary; Basel IMM</td></tr>
+    <tr><td><b>EEPE</b> effective EPE</td><td>Time-average over the first year of the non-decreasing EE</td><td>Basel IMM EAD = α × EEPE (α = 1.4)</td></tr>
+  </table>
+  <p><b>How it's computed:</b> Monte Carlo. Simulate risk factors (rates with Hull–White, FX with GBM, credit, etc.) on a time grid out to the longest trade; revalue every trade on every path at every date (often with fast proxies or regression for exotics); net within the netting set; apply the CSA (threshold, MTA, margin period of risk); average. A big bank runs this on millions of trades nightly.</p>
+  <figure>
+  <svg viewBox="0 0 520 280" width="520" height="280" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="10">
+      <line x1="50" y1="230" x2="490" y2="230" stroke="#333"/><line x1="50" y1="230" x2="50" y2="25" stroke="#333"/>
+      <g fill="#555"><text x="50" y="244" text-anchor="middle">0</text><text x="134" y="244" text-anchor="middle">1y</text><text x="218" y="244" text-anchor="middle">2y</text><text x="302" y="244" text-anchor="middle">3y</text><text x="386" y="244" text-anchor="middle">4y</text><text x="470" y="244" text-anchor="middle">5y</text>
+      <text x="45" y="233" text-anchor="end">0</text><text x="45" y="173" text-anchor="end">$2mm</text><text x="45" y="113" text-anchor="end">$4mm</text><text x="45" y="53" text-anchor="end">$6mm</text></g>
+      <line x1="50" y1="170" x2="490" y2="170" stroke="#eee"/><line x1="50" y1="110" x2="490" y2="110" stroke="#eee"/><line x1="50" y1="50" x2="490" y2="50" stroke="#eee"/>
+      <polyline points="50,230 92,90.5 134,49.4 176,39.5 218,37.4 260,51.8 302,69.5 344,101.6 386,134.9 428,179.9 470,230" fill="none" stroke="#c05621" stroke-width="2.2"/>
+      <polyline points="50,230 92,196.4 134,185.6 176,183.8 218,183.2 260,186.8 302,191.3 344,198.8 386,206.6 428,217.7 470,230" fill="none" stroke="#2b6cb0" stroke-width="2.6"/>
+      <text x="230" y="32" fill="#c05621" font-weight="700">PFE 95%</text>
+      <text x="230" y="176" fill="#2b6cb0" font-weight="700">EE</text>
+      <text x="270" y="265" text-anchor="middle">Time</text>
+    </g>
+  </svg>
+  <figcaption>Figure 3.1 — Simulated exposure of a $100mm 5y receive-fixed par swap, uncollateralised (20,000 paths, normal rate vol 100bp/yr; ILLUSTRATIVE). The "hump": uncertainty grows with √t while the remaining cash flows shrink, so EE peaks around one-third to one-half of maturity (~$1.56mm at 2y).</figcaption>
+  </figure>
+  <p><b>Shapes to know.</b> Interest-rate swaps: humped (diffusion × amortisation). FX forwards and cross-currency swaps with a final notional exchange: exposure <i>grows</i> to maturity, because the large final exchange carries all the accumulated FX move — xccy swaps are among the costliest trades in CVA terms. Options bought by the bank: exposure ≈ the option value (the counterparty owes the bank); options sold: no exposure (the bank owes).</p>
+  <div class="box ex"><span class="label">Netting in one line <span class="tag">ILLUSTRATIVE</span></span>
+  Three trades with one counterparty worth +$10mm, −$7mm, +$3mm to the bank. Without netting, exposure = 10 + 3 = $13mm. With an ISDA Master and enforceable close-out netting, exposure = max(10 − 7 + 3, 0) = <b>$6mm</b>. Netting is the single largest reducer of CVA; collateral is the second.</div>
+
+  <h2>3.4 CVA: the formula and a worked example</h2>
+  <p>Let τ be the counterparty's default time and R its recovery rate. The loss is (1 − R)·max(V(τ), 0) if τ ≤ T. Taking the risk-neutral expectation and assuming exposure is independent of default (no wrong-way risk):</p>
+  <div class="formula">CVA = (1 − R) · ∫₀ᵀ DF(t) · EE(t) · dPD(t)  ≈  <b>(1 − R) · Σᵢ DF(tᵢ) · EE(tᵢ) · [S(tᵢ₋₁) − S(tᵢ)]</b><br>
+  Survival S(t) = e<sup>−λt</sup>; hazard from the CDS spread via the credit triangle λ ≈ s / (1 − R)  (exact: bootstrap with the ISDA CDS Standard Model)</div>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  Bank receives fixed on a $100mm 5y swap with a BBB corporate, no CSA. Counterparty 5y CDS = 150bp, R = 40% ⇒ λ = 0.015 / 0.60 = 2.5%/yr. Discount at a flat 3.9%. Annual buckets with an EE profile from the simulation (rounded up a little):
+  <table style="margin-top:4pt">
+    <tr><th class="num">t (y)</th><th class="num">EE(t)</th><th class="num">S(t)</th><th class="num">PD(tᵢ₋₁, tᵢ)</th><th class="num">DF(t)</th><th class="num">(1−R)·EE·DF·PD</th></tr>
+    <tr><td class="num">1</td><td class="num">$2.0mm</td><td class="num">0.97531</td><td class="num">2.469%</td><td class="num">0.96175</td><td class="num">$28,495</td></tr>
+    <tr><td class="num">2</td><td class="num">$2.8mm</td><td class="num">0.95123</td><td class="num">2.408%</td><td class="num">0.92496</td><td class="num">$37,420</td></tr>
+    <tr><td class="num">3</td><td class="num">$3.0mm</td><td class="num">0.92774</td><td class="num">2.349%</td><td class="num">0.88959</td><td class="num">$37,607</td></tr>
+    <tr><td class="num">4</td><td class="num">$2.5mm</td><td class="num">0.90484</td><td class="num">2.291%</td><td class="num">0.85556</td><td class="num">$29,396</td></tr>
+    <tr><td class="num">5</td><td class="num">$1.4mm</td><td class="num">0.88250</td><td class="num">2.234%</td><td class="num">0.82283</td><td class="num">$15,441</td></tr>
+    <tr><th colspan="5">CVA</th><th class="num">$148,359</th></tr>
+  </table>
+  <b>As a running spread:</b> divide by the risky annuity (Σ DF ≈ 4.455) × notional: 148,359 / (100mm × 4.455) = <b>3.33bp per year</b> on the fixed rate.<br>
+  <b>Sanity check (credit triangle):</b> CVA ≈ EPE × spread × annuity = 2.34mm × 1.50% × 4.455 ≈ $156k. ✔ Close.<br>
+  <b>CS01 of the CVA:</b> bumping the CDS spread 1bp raises CVA by ≈ <b>$933</b>. To hedge, the desk buys ≈ 933 / (CS01 of $1mm 5y CDS ≈ $445) ≈ <b>$2.1mm notional of 5y CDS protection</b> on the counterparty (or a proxy index if no single-name CDS trades).</div>
+
+  <h4>Wrong-way and right-way risk</h4>
+  <p>The formula assumed exposure and default are independent. <b>Wrong-way risk</b> (WWR) is when exposure rises exactly as the counterparty gets weaker: buying CDS protection on a bank from a correlated bank; a cross-currency swap where an emerging-market sovereign pays USD and receives local currency (local currency crashes ↔ sovereign stress); total-return swaps with a concentrated hedge fund — when the referenced stocks fall, the fund owes the bank more <i>and</i> is weaker at the same moment (Archegos, 2021, is the modern case). The mirror image is <b>right-way risk</b>: an oil producer that sold oil forwards to the bank owes the bank when oil <i>rises</i>, which is when the producer is richest. The 2007–2008 example: banks bought protection on mortgage CDOs from monoline insurers whose solvency depended on those same mortgages, so the hedge failed exactly when it paid off. <b>Specific</b> WWR (legal/structural link) is excluded from netting under Basel; <b>general</b> WWR is modeled with correlation between the default intensity and market factors.</p>
+
+  <h2>3.5 The rest of the alphabet</h2>
+  <table>
+    <tr><th>Adjustment</th><th>What it prices</th><th>Formula (discrete)</th><th>Notes</th></tr>
+    <tr><td><b>DVA</b></td><td>The bank's <i>own</i> default: it won't pay what it owes if it defaults. A benefit to the bank.</td><td>(1 − R<sub>B</sub>) Σ DF · ENE · PD<sub>bank</sub></td><td>Creates the "DVA paradox": the bank books gains when its own credit worsens. Hard to hedge (can't sell CDS on yourself; desks proxy with peer CDS). Basel III <b>excludes DVA gains from CET1 capital</b>. Bilateral CVA = CVA − DVA.</td></tr>
+    <tr><td><b>FVA</b> = FCA + FBA</td><td>Cost (benefit) of funding an uncollateralised asset (liability) whose street hedge is collateralised.</td><td>FCA = Σ DF · EE · s<sub>F</sub> · Δt (survival-weighted); FBA uses ENE</td><td>s<sub>F</sub> = bank's unsecured funding spread over OIS. FBA overlaps with DVA — don't double count. Debated academically (Hull &amp; White argued in 2012 FVA shouldn't affect price); practice adopted it.</td></tr>
+    <tr><td><b>ColVA</b></td><td>Value of CSA optionality and non-standard collateral: choice of collateral currency (cheapest-to-deliver), collateral paid at a rate ≠ OIS, non-cash collateral.</td><td>Discount on the CTD-collateral curve minus base OIS discounting</td><td>Large for multi-currency CSAs; drives the xccy-basis sensitivity of the XVA book.</td></tr>
+    <tr><td><b>MVA</b></td><td>Cost of funding initial margin posted (to CCPs or under UMR).</td><td>Σ DF · E[IM(t)] · (s<sub>F</sub> − s<sub>IM</sub>) · Δt</td><td>Requires projecting SIMM/CCP IM along simulated paths — computationally the hardest XVA.</td></tr>
+    <tr><td><b>KVA</b></td><td>Cost of the regulatory capital the trade consumes over its life.</td><td>Σ DF · E[K(t)] · h · Δt (h = hurdle rate)</td><td>K = SA-CCR default-risk capital + CVA-risk capital + market risk. Often the largest XVA for long-dated uncollateralised trades.</td></tr>
+  </table>
+  <div class="box ex"><span class="label">Same trade, the other charges <span class="tag">ILLUSTRATIVE</span></span>
+  <b>FCA</b> at a 50bp funding spread on the same EE profile: ≈ <b>$48.8k = 1.1bp running</b>. <b>KVA</b> with an assumed capital profile of $0.80mm, 0.70, 0.55, 0.35, 0.15mm in years 1–5 and a 10% hurdle: ≈ <b>$233k = 5.2bp running</b>. <b>MVA</b> = 0: a non-financial corporate below UMR thresholds posts no IM. <b>DVA/FBA</b>: with a near-par receive-fixed swap the ENE is roughly symmetric, but many desks don't pass DVA to clients.</div>
+
+  <h2>3.6 How XVA enters a client price</h2>
+  <p>The corporate pays fixed (hedging floating-rate debt) and receives SOFR on $100mm for 5y. The bank receives fixed. Mid-market par rate from the curve in Chapter 5: 3.700%. 1bp running on this trade ≈ $44.5k of PV.</p>
+  <table>
+    <tr><th>Component</th><th class="num">bp running</th><th class="num">PV ≈</th><th>Who books it</th></tr>
+    <tr><td>Mid-market par rate</td><td class="num">370.00</td><td class="num">—</td><td>Rates desk (from the curve)</td></tr>
+    <tr><td>Rates desk bid/offer (half)</td><td class="num">+0.25</td><td class="num">$11k</td><td>Rates desk (new-deal P&amp;L)</td></tr>
+    <tr><td>CVA</td><td class="num">+3.33</td><td class="num">$148k</td><td>Transferred to XVA desk</td></tr>
+    <tr><td>FVA (FCA)</td><td class="num">+1.10</td><td class="num">$49k</td><td>XVA desk / Treasury</td></tr>
+    <tr><td>KVA</td><td class="num">+5.23</td><td class="num">$233k</td><td>XVA desk / capital charge</td></tr>
+    <tr><th>Client pays fixed</th><th class="num">≈ 379.9bp = 3.80%</th><th class="num">≈ $441k</th><th></th></tr>
+  </table>
+  <p>Mechanics inside the bank: the rates desk quotes 3.80%, books the swap at mid, and pays the XVA desk the ~$430k charge; the XVA desk books it as a reserve against the expected cost and hedges. Two consequences to say in an interview: (1) the <b>same</b> trade with a client under a two-way zero-threshold daily CSA would cost a fraction of a basis point of XVA; (2) a new trade can <i>reduce</i> XVA if it offsets existing exposure in the netting set — the XVA desk prices <b>incrementally</b> (portfolio XVA with the trade minus without), so the bank's best price goes to the client whose new trade nets down its book.</p>
+
+  <h2>3.7 Hedging the XVA book</h2>
+  <table>
+    <tr><th>Risk</th><th>Hedge</th><th>Complication</th></tr>
+    <tr><td>Counterparty credit (CS01)</td><td>Single-name CDS protection; index CDS (CDX/iTraxx) for proxy names</td><td>Most corporates have no liquid CDS → proxy curves by rating/sector/region leave basis risk; jump-to-default not hedged by index.</td></tr>
+    <tr><td>Exposure delta (rates, FX)</td><td>Swaps, FX forwards (opposite to the exposure's sensitivity)</td><td>CVA's rates delta changes with credit spreads (cross-gamma).</td></tr>
+    <tr><td>Exposure vega</td><td>Swaptions, FX options — CVA is long vol of the underlying (exposure is an option)</td><td>Vol of long-dated, OTM strikes is illiquid.</td></tr>
+    <tr><td>Cross-gamma (credit × market)</td><td>Hard: contingent CDS (CCDS) — default protection on a notional equal to the trade's future MtM</td><td>Thin market.</td></tr>
+    <tr><td>Own funding / DVA</td><td>Largely unhedgeable; proxy with peer-bank CDS</td><td>Proxy hedges add risk.</td></tr>
+    <tr><td>Capital (KVA)</td><td>Capital-eligible hedges (CDS; under SA-CVA also market hedges); risk-transfer trades (CLNs, securitisations of counterparty exposure)</td><td>A hedge that reduces accounting CVA can increase regulatory capital if it isn't eligible.</td></tr>
+  </table>
+
+  <h2>3.8 CSA terms that move XVA</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th><th>Effect on XVA</th></tr>
+    <tr><td>Threshold</td><td>Exposure allowed before collateral is called</td><td>Higher threshold ⇒ more uncollateralised exposure ⇒ higher CVA/FVA</td></tr>
+    <tr><td>Minimum transfer amount (MTA)</td><td>Smallest collateral call (operational convenience)</td><td>Small residual exposure</td></tr>
+    <tr><td>Independent amount / IM</td><td>Collateral posted upfront regardless of MtM</td><td>Reduces CVA; creates MVA for the poster</td></tr>
+    <tr><td>Margin frequency and MPoR</td><td>Daily vs weekly calls; time to close out after a default (10 business days bilateral convention)</td><td>Even with zero threshold, CVA = gap risk over the MPoR</td></tr>
+    <tr><td>One-way vs two-way</td><td>Sovereigns/supranationals often post nothing but receive collateral</td><td>One-way CSAs are worse than no CSA for FVA: the bank posts when it owes, receives nothing when owed</td></tr>
+    <tr><td>Eligible collateral &amp; haircuts</td><td>Cash in which currencies, government bonds, haircuts</td><td>Choice ⇒ ColVA (CTD option)</td></tr>
+    <tr><td>Collateral rate</td><td>Interest paid on cash collateral (e.g., SOFR or EFFR flat)</td><td>Defines the discount curve (OIS discounting); off-market rates ⇒ ColVA</td></tr>
+    <tr><td>Rating triggers / ATEs</td><td>Collateral or termination triggered by a downgrade</td><td>Can reduce CVA but create liquidity cliffs (AIG, 2008)</td></tr>
+  </table>
+
+  <h2>3.9 Regulation at a high level</h2>
+  <h4>Default-risk capital: SA-CCR</h4>
+  <p>The Standardised Approach for Counterparty Credit Risk (BCBS, March 2014) replaced the old Current Exposure Method. Exposure at default:</p>
+  <div class="formula">EAD = α × (RC + PFE),  α = 1.4  ·  RC = replacement cost = max(V − C, 0) (margined: max(V − C, TH + MTA − NICA, 0))  ·  PFE = multiplier × Σ asset-class add-ons (supervisory factor × adjusted notional × maturity factor × supervisory delta)</div>
+  <p>It recognises netting and margin far better than the old method and is the input to the bank's default-risk RWA (and into KVA). US banks were required to adopt it from 1 January 2022.</p>
+  <h4>CVA-risk capital: from Basel III to the revised CVA framework ("FRTB-CVA")</h4>
+  <p>Basel III (2010–2011) introduced a capital charge for CVA <i>volatility</i> — the exact risk that caused two-thirds of the crisis losses. The Committee then rewrote it (final standard December 2017, recalibrated in <b>July 2020</b>) into two approaches with a Basel implementation date of 1 January 2023 (national timing varies):</p>
+  <ul>
+    <li><b>BA-CVA</b> (basic approach): exposure-based formula using SA-CCR EADs and supervisory risk weights by counterparty sector/rating; a "full" version recognises eligible credit hedges. July 2020 added a 0.65 scalar.</li>
+    <li><b>SA-CVA</b> (standardised approach): sensitivity-based, mirroring FRTB's standardised method — delta and vega sensitivities of <i>regulatory</i> CVA to interest rates, FX, counterparty credit, reference credit, equity and commodity, with prescribed risk weights and correlations. Requires supervisory approval and a capable CVA desk; recognises market-risk hedges (not just credit hedges). July 2020 cut the multiplier m<sub>CVA</sub> to 1.</li>
+    <li>The internal-model approach for CVA was removed. That's why it's colloquially "FRTB-CVA": the CVA charge now speaks the same sensitivity language as the market-risk framework (FRTB, BCBS January 2019).</li>
+  </ul>
+  <p class="small">Jurisdictions: the EU applies the revised framework via CRR3 from 2025; US implementation sits inside the "Basel III endgame" rulemaking, whose final form and dates I could not confirm as of this writing — check the Fed/OCC/FDIC site before quoting it (unverified).</p>
+  <div class="box warn"><span class="label">Accounting CVA vs regulatory CVA</span>
+  The accounting CVA (IFRS 13 / ASC 820 fair value) uses market-implied spreads and the bank's own exposure models; it hits P&amp;L. Regulatory CVA (for capital) uses prescribed formulas and inputs. The desk hedges the first and is capitalised on the second, and a hedge can help one and hurt the other. Explaining that tension is a strong interview answer.</div>
+
+  <h2>3.10 A typical day on the XVA desk</h2>
+  <table>
+    <tr><th>Time</th><th>What happens</th></tr>
+    <tr><td>Overnight</td><td>The exposure engine runs: millions of trades × thousands of paths × time grid. Outputs: XVA by counterparty, sensitivities (CS01 by name, rates DV01 by bucket, FX delta, vega), CVA capital.</td></tr>
+    <tr><td>07:00–08:30</td><td>Check P&amp;L explain and limit breaches; credit news (downgrades, CDS moves) on large counterparties; hedge ratios.</td></tr>
+    <tr><td>Day</td><td>Pre-deal pricing requests from rates/FX/commodities desks ("incremental XVA on a $250mm 10y xccy swap with a Latin American utility, no CSA?"): run incremental CVA/FVA/KVA in minutes. Execute hedges: CDS, index, swaps. Work with legal/collateral teams on CSA renegotiations (moving a client to a CSA can release millions of XVA).</td></tr>
+    <tr><td>Afternoon</td><td>Novations, restructures and unwinds — e.g., a client wants to "blend and extend" an out-of-the-money swap; the XVA desk prices the change in exposure.</td></tr>
+    <tr><td>Month-end/quarter</td><td>Methodology, proxy-curve and funding-curve reviews with finance and model validation; capital reporting.</td></tr>
+  </table>
+
+  <h2>3.11 P&amp;L attribution <span class="tag">ILLUSTRATIVE</span></h2>
+  <table>
+    <tr><th>Line</th><th>Driver</th><th class="num">Example</th></tr>
+    <tr><td>Credit</td><td>Counterparty spreads move × CVA CS01, net of CDS hedges</td><td class="num">Spreads +10bp on our name: CVA +$9.3k (loss) vs hedge +$9.3k</td></tr>
+    <tr><td>Market</td><td>Rates/FX moves change exposure (CVA delta), net of hedges</td><td class="num">Rates −20bp: EE ↑ on receive-fixed ⇒ CVA ↑</td></tr>
+    <tr><td>Time decay</td><td>Reserve released as the trade ages without default</td><td class="num">≈ CVA/remaining life per year</td></tr>
+    <tr><td>New deal</td><td>XVA charged to the desk minus XVA booked</td><td class="num">≈ 0 by design</td></tr>
+    <tr><td>Defaults</td><td>Actual losses vs reserves</td><td class="num"></td></tr>
+    <tr><td>Methodology</td><td>Model, proxy or funding-curve changes</td><td class="num">Can be huge (see below)</td></tr>
+  </table>
+
+  <h2>3.12 Famous loss: JPMorgan's FVA charge</h2>
+  <div class="box loss"><span class="label">Q4 2013 — a $1.5 billion accounting change</span>
+  In its fourth-quarter 2013 results, JPMorgan reported a <b>$(1.5) billion loss from implementing a funding valuation adjustment (FVA) framework for OTC derivatives and structured notes</b> (SEC Form 8-K earnings supplement, January 2014). Risk.net reported the charge related mainly to uncollateralised derivative receivables and was understood to use a funding spread around LIBOR + 50bp (that detail is market understanding, not company disclosure). JPMorgan described the move as reflecting an industry migration toward valuing unsecured funding cost. Other large dealers had taken or followed with similar charges. <b>Lessons:</b> (1) a "methodology change" can be a billion-dollar P&amp;L event; (2) funding is a real cost on uncollateralised trades and was being given away in client prices; (3) after FVA came into prices, uncollateralised long-dated trades became much more expensive — one of the forces pushing clients onto CSAs and into clearing.</div>
+  <p>The broader lesson of the desk's origin story belongs here too: in 2007–2008 banks had hedged mortgage exposure by buying protection from monoline insurers, and the CVA on those hedges (pure wrong-way risk) became one of the large crisis write-down categories. Basel's two-thirds statistic is the regulatory summary of that experience.</p>
+
+  <h2>3.13 Ten interview questions — XVA</h2>
+  <div class="qa"><div class="q">1. What is CVA, and write the formula.</div><div class="a">The market value of counterparty default risk: the expected discounted loss if the counterparty defaults while owing you. CVA = (1 − R) Σ DF(tᵢ) EE(tᵢ) PD(tᵢ₋₁, tᵢ), assuming independence of exposure and default. Inputs: exposure profile from Monte Carlo, CDS-implied default probabilities, recovery.</div></div>
+  <div class="qa"><div class="q">2. Why does an interest-rate swap's exposure profile hump?</div><div class="a">Two opposing effects: uncertainty in future rates grows with √t, raising potential MtM; but remaining cash flows shrink as payments are made. The product peaks around a third to half of the way through. Cross-currency swaps with final notional exchange don't hump — exposure grows to maturity.</div></div>
+  <div class="qa"><div class="q">3. Quick estimate: CVA on $100mm 5y swap, EPE $2.3mm, counterparty spread 150bp.</div><div class="a">Credit triangle: CVA ≈ EPE × spread × annuity ≈ 2.3mm × 1.5% × 4.45 ≈ $155k ≈ 3.3–3.5bp running. Full calculation in this chapter: $148k.</div></div>
+  <div class="qa"><div class="q">4. What is wrong-way risk? Give two examples.</div><div class="a">Exposure increasing as the counterparty's credit deteriorates. Buying CDS on a bank from a correlated bank; receiving USD from an EM sovereign in a xccy swap; monoline-wrapped mortgage hedges in 2008. It breaks the independence assumption and makes standard CVA too low.</div></div>
+  <div class="qa"><div class="q">5. Explain FVA to a non-quant.</div><div class="a">The client posts no collateral, but the bank's offsetting hedge with another dealer does require collateral. When the client owes the bank, the bank is posting cash on the hedge it has to borrow. FVA is the cost of that borrowing over the trade's life, at the bank's funding spread.</div></div>
+  <div class="qa"><div class="q">6. What's DVA and why is it controversial?</div><div class="a">The benefit from the bank's own possible default on what it owes. It means a bank books gains when its own credit worsens. It's hard to hedge (can't sell protection on yourself) and Basel III excludes it from CET1.</div></div>
+  <div class="qa"><div class="q">7. How does a CSA change XVA?</div><div class="a">Daily two-way VM with zero threshold collapses exposure to the margin-period-of-risk gap, so CVA falls dramatically and FVA nearly disappears. Thresholds, one-way CSAs and MTAs leave residual exposure. IM reduces CVA further but creates MVA.</div></div>
+  <div class="qa"><div class="q">8. How would you hedge CVA on a counterparty with no CDS?</div><div class="a">Use a proxy curve (rating/sector/region) and hedge with index CDS or CDS on correlated names; hedge exposure delta with swaps/FX. Accept basis and jump-to-default risk. Or reduce exposure: CSA negotiation, restructuring, risk-transfer trades.</div></div>
+  <div class="qa"><div class="q">9. What's SA-CCR in one sentence, and what is α?</div><div class="a">The Basel standardised method for counterparty default-risk exposure: EAD = 1.4 × (replacement cost + potential future exposure), with PFE from supervisory add-ons that recognise netting and margin. α = 1.4 is a conservatism multiplier.</div></div>
+  <div class="qa"><div class="q">10. Why might the XVA desk give a better price to one client than another on an identical trade?</div><div class="a">XVA is priced incrementally against the existing netting set: a trade that offsets existing exposure reduces CVA/FVA/KVA (negative incremental XVA), so the bank can quote tighter. CSA terms and the counterparty's credit also differ.</div></div>
+</section>
+
+<section class="chapter" id="exotics">
+  <div class="kicker">Chapter 4</div>
+  <h1>Exotics &amp; Structured Products</h1>
+
+  <h2>4.1 Intuition: why anyone buys something complicated</h2>
+  <p>An exotic is any payoff that isn't a vanilla European call or put. Clients buy them for three reasons: <b>(1) cheaper hedges</b> — a corporate that only fears a big move can buy a knock-in option for a fraction of the vanilla premium; <b>(2) yield enhancement</b> — a retail investor gets a 9% coupon by implicitly <i>selling</i> optionality (usually downside puts) back to the bank; <b>(3) precise views</b> — "the average oil price over the year", "realised vol above 20", "the 10y–2y spread steepens". The desk's job is to price these with a model, sell them at a margin, and then hedge the residual risks — the ones no vanilla market fully offsets — for the life of the trade.</p>
+  <div class="box intuition"><span class="label">The one idea of this chapter</span>
+  When a bank sells a structured note, it <b>buys the client's optionality</b>. Across the whole street, that leaves dealers holding the same leftover exposures — long vol, long dividends, short correlation, short forward skew in some products. That "street position" is why some vol markets (e.g., Korean and European index vol) are structurally pushed around by note issuance, and why a crash that moves everything at once hurts every exotics desk together.</div>
+
+  <h2>4.2 Barrier options</h2>
+  <p>A barrier option is a vanilla option that comes alive ("knock-in") or dies ("knock-out") if the underlying touches a level H before expiry.</p>
+  <table>
+    <tr><th>Type</th><th>Alive if…</th><th>Typical use</th></tr>
+    <tr><td>Down-and-out call/put</td><td>S never trades ≤ H</td><td>Cheaper hedge; dies in a crash</td></tr>
+    <tr><td>Down-and-in call/put</td><td>S trades ≤ H at least once</td><td>The put sold inside autocallables and reverse convertibles</td></tr>
+    <tr><td>Up-and-out / up-and-in</td><td>Same, barrier above spot</td><td>Up-and-out call = "reverse" (barrier in the money) — the dangerous one</td></tr>
+  </table>
+  <div class="formula"><b>In–out parity</b> (same K, H, T, no rebate): knock-in + knock-out = vanilla. Exactly one of the two is alive at expiry on every path.</div>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  S = 100, K = 100, H = 80, T = 1, r = 4%, q = 2%, σ = 20%, continuous monitoring (Merton / Reiner–Rubinstein closed forms, as in Hull ch. 26).
+  <table style="margin-top:4pt">
+    <tr><th></th><th class="num">Vanilla</th><th class="num">Down-and-in (H=80)</th><th class="num">Down-and-out (H=80)</th></tr>
+    <tr><td>Call K=100</td><td class="num">8.740</td><td class="num">0.092</td><td class="num">8.648</td></tr>
+    <tr><td>Put K=100</td><td class="num">6.799</td><td class="num">4.996</td><td class="num">1.803</td></tr>
+  </table>
+  Read it: the down-and-out <i>call</i> is barely cheaper than the vanilla (paths that touch 80 rarely finish above 100), but the down-and-out <i>put</i> costs a quarter of the vanilla — it dies exactly where it would pay most. The down-and-in put keeps 73% of the vanilla's value, which is why investors who "sell a 60–80% knock-in put" are selling most of a put.<br>
+  Down-and-in call formula (H ≤ K): λ = (r − q + σ²/2)/σ², y = ln(H²/(SK))/(σ√T) + λσ√T, c<sub>di</sub> = S e<sup>−qT</sup>(H/S)<sup>2λ</sup>N(y) − K e<sup>−rT</sup>(H/S)<sup>2λ−2</sup>N(y − σ√T).</div>
+  <p><b>Discrete monitoring.</b> Real barriers are checked at daily closes, not continuously, so knocks are less likely. Broadie–Glasserman–Kou (1997) correction: price the continuous formula with a shifted barrier H·e<sup>∓0.5826σ√Δt</sup> (shift away from spot). Here: 80 → 79.41 for daily monitoring. Monte Carlo with daily fixings gives the down-and-in put at 4.738 vs 4.996 continuous — the gap is real money on a big book.</p>
+  <figure>
+  <svg viewBox="0 0 520 210" width="520" height="210" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="10">
+      <line x1="40" y1="190" x2="500" y2="190" stroke="#333"/><line x1="40" y1="190" x2="40" y2="15" stroke="#333"/>
+      <line x1="40" y1="60" x2="500" y2="60" stroke="#2f855a" stroke-dasharray="5,3"/><text x="496" y="54" text-anchor="end" fill="#2f855a">K = 100</text>
+      <line x1="40" y1="140" x2="500" y2="140" stroke="#9b2c2c" stroke-dasharray="5,3"/><text x="496" y="155" text-anchor="end" fill="#9b2c2c">H = 80 (knock-in level)</text>
+      <polyline points="40,60 70,52 95,70 120,64 145,88 170,96 195,90 220,118 245,126 262,140 280,128 305,110 330,116 355,98 380,92 405,84 430,92 455,80 480,86 500,82" fill="none" stroke="#0d2340" stroke-width="2"/>
+      <circle cx="262" cy="140" r="4" fill="#9b2c2c"/><text x="268" y="172" fill="#9b2c2c">touch: the down-and-in put is now a vanilla put</text>
+      <text x="20" y="64" text-anchor="end" font-size="9">100</text><text x="20" y="144" text-anchor="end" font-size="9">80</text>
+      <text x="270" y="205" text-anchor="middle">time →</text>
+    </g>
+  </svg>
+  <figcaption>Figure 4.1 — One path. After the touch, the knock-in put pays max(100 − S<sub>T</sub>, 0) at expiry (here ≈ 6 on a finish near 94); the knock-out put is dead.</figcaption>
+  </figure>
+  <h4>Greeks near the barrier — the hard part</h4>
+  <p>A <b>reverse knock-out</b> (e.g., up-and-out call, K = 100, H = 120) is worth up to 20 just below the barrier and 0 at it. Close to expiry, delta near H becomes hugely negative and gamma explodes; vega flips sign (more vol = more chance of knocking out = less value). You cannot delta-hedge a discontinuity: a 0.5% move can swing the hedge by millions of dollars of delta. Desks manage this by <b>barrier shifting</b> (pricing and hedging as if H were slightly further away, keeping the difference as a reserve), by <b>over-hedging with a call spread</b> struck around the barrier, and by limits on barrier notional per level. That is <b>pin risk</b>: being short a discontinuous payoff when spot sits on the discontinuity near expiry.</p>
+
+  <h2>4.3 Digital (binary) options</h2>
+  <p>Pays a fixed amount Q if S<sub>T</sub> &gt; K (cash-or-nothing) or the asset if S<sub>T</sub> &gt; K (asset-or-nothing). Under Black–Scholes: cash-or-nothing call = Q·e<sup>−rT</sup>N(d₂); asset-or-nothing call = S·e<sup>−qT</sup>N(d₁). A vanilla call = asset-or-nothing − K × cash-or-nothing.</p>
+  <div class="box ex"><span class="label">Worked example: pricing, skew and pin risk <span class="tag">ILLUSTRATIVE</span></span>
+  Same inputs (S = K = 100, T = 1, r = 4%, q = 2%, σ = 20%). Digital paying $1: d₂ = (r − q − σ²/2)T/(σ√T) = (0.04 − 0.02 − 0.02)/0.2 = 0, so price = e<sup>−0.04</sup>·N(0) = <b>0.4804</b>. Replicating with a call spread (long C(99), short C(101), divided by 2) gives 0.4804. ✔<br>
+  <b>Skew matters.</b> A digital is the negative strike-derivative of the call price: D = −∂C/∂K = BS digital − vega × ∂σ/∂K. With a typical equity skew of −0.2 vol points per $1 of strike (∂σ/∂K = −0.002) and vega 38.3 (per 1.00 of vol), D = 0.4804 + 38.3 × 0.002 = <b>0.557</b> — 7.7 cents more than the flat-vol price. Pricing digitals off flat vol is the classic junior mistake.<br>
+  <b>Pin risk.</b> Delta of the $1 digital at S = 100: 0.019 with one year to go, 0.144 with one week, 0.317 with one day. On a $10mm digital that is a hedge of $3.2mm of delta per $1 of spot the day before expiry — flipping to zero either side. Desks therefore book digitals as <i>call spreads</i> with a finite width (e.g., 99–100), and charge for it: the spread is set so the dealer is always over-hedged.</div>
+
+  <h2>4.4 Asian (average-price) options</h2>
+  <p>Payoff max(A − K, 0) where A is the average of the underlying over fixing dates. Averaging lowers the effective volatility and makes the option cheaper and harder to manipulate at expiry — which is why commodity consumers (airlines hedging average jet fuel cost) and FX hedgers (monthly revenues) use them.</p>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  12 monthly fixings, same inputs. A <b>geometric</b> average is lognormal, so it has a closed form (Kemna–Vorst): 5.088 with an effective vol of 12.3% (σ√[(n+1)(2n+1)/(6n²)] = 20% × 0.613). The <b>arithmetic</b> average (what is actually traded) has no closed form: plain Monte Carlo gives 5.300; using the geometric option as a <b>control variate</b> (arith<sub>MC</sub> − geo<sub>MC</sub> + geo<sub>closed</sub>) gives <b>5.272</b> with far lower variance. Compare the vanilla: 8.740. The Asian costs 60% of the vanilla.</div>
+
+  <h2>4.5 Lookback options</h2>
+  <p>A floating-strike lookback call pays S<sub>T</sub> − min(S) — you "buy at the low". Closed form (Goldman–Sosin–Gatto 1979). With S = running min = 100 and our inputs it costs <b>15.54</b> vs 8.74 for the vanilla: perfect hindsight is expensive. Always long vega. Rarely traded on its own but embedded in "best-entry" or "lookback-strike" notes. Discrete monitoring correction again by BGK.</p>
+
+  <h2>4.6 Autocallables — the product to know cold</h2>
+  <p>The single most-issued equity structured product globally. Typical terms (ILLUSTRATIVE): 3–5y note on an index or the <i>worst-of</i> 2–3 indices; observed annually or quarterly; if the underlying is at or above 100% of its initial level on an observation date, the note <b>autocalls</b> — repays par plus a coupon (here 8% per year elapsed, a "snowball"); if it never calls and finishes above the <b>knock-in barrier</b> (60%), par is repaid; if it finishes below 60%, the investor takes the full loss (receives S<sub>T</sub>/S₀ of par).</p>
+  <figure>
+  <svg viewBox="0 0 520 260" width="520" height="260" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="10">
+      <line x1="50" y1="230" x2="490" y2="230" stroke="#333"/><line x1="50" y1="230" x2="50" y2="20" stroke="#333"/>
+      <g fill="#555"><text x="50" y="244" text-anchor="middle">0%</text><text x="218" y="244" text-anchor="middle">60%</text><text x="330" y="244" text-anchor="middle">100%</text><text x="470" y="244" text-anchor="middle">150%</text>
+      <text x="45" y="233" text-anchor="end">0</text><text x="45" y="93" text-anchor="end">100</text><text x="45" y="60" text-anchor="end">124</text></g>
+      <line x1="50" y1="90" x2="490" y2="90" stroke="#eee"/>
+      <polyline points="50,230 218,146" fill="none" stroke="#9b2c2c" stroke-width="2.6"/>
+      <polyline points="218,90 330,90" fill="none" stroke="#0d2340" stroke-width="2.6"/>
+      <polyline points="330,56.4 470,56.4" fill="none" stroke="#2f855a" stroke-width="2.6"/>
+      <line x1="218" y1="146" x2="218" y2="90" stroke="#999" stroke-dasharray="3,3"/><line x1="330" y1="90" x2="330" y2="56.4" stroke="#999" stroke-dasharray="3,3"/>
+      <text x="100" y="170" fill="#9b2c2c">KI put: lose 1-for-1</text>
+      <text x="228" y="82" fill="#0d2340">par back</text>
+      <text x="340" y="50" fill="#2f855a">par + 3 × 8% coupon</text>
+      <text x="270" y="258" text-anchor="middle">Final level S_T / S_0 (if never autocalled)</text>
+    </g>
+  </svg>
+  <figcaption>Figure 4.2 — Payoff at maturity of the 3y snowball autocallable, conditional on no earlier call. Earlier calls pay 108 (year 1) or 116 (year 2).</figcaption>
+  </figure>
+  <p><b>Decomposition.</b> Investor position = zero-coupon bond (issuer credit) + a strip of <i>digital</i> payoffs on each observation date (the autocall coupons, which also cut the trade short) − a <b>down-and-in put</b> struck at 100 with a 60% barrier, conditional on survival to maturity. The investor is paid an above-market coupon for selling the put and for accepting that the note disappears early in good scenarios.</p>
+  <div class="box ex"><span class="label">Monte Carlo valuation <span class="tag">ILLUSTRATIVE</span></span>
+  3y, annual observation, autocall 100%, 8% snowball coupon, European 60% KI at maturity, single index, r = 4%, q = 2%, 40,000 GBM paths:
+  <table style="margin-top:4pt">
+    <tr><th class="num">Vol</th><th class="num">Fair value (% of par)</th><th class="num">P(call yr 1)</th><th class="num">P(call yr 2)</th><th class="num">P(par+coupon yr 3)</th><th class="num">P(KI loss)</th></tr>
+    <tr><td class="num">15%</td><td class="num">99.62</td><td class="num">52.2%</td><td class="num">13.1%</td><td class="num">6.6%</td><td class="num">1.8%</td></tr>
+    <tr><td class="num">20%</td><td class="num">97.14</td><td class="num">49.6%</td><td class="num">12.5%</td><td class="num">6.6%</td><td class="num">6.3%</td></tr>
+    <tr><td class="num">25%</td><td class="num">94.05</td><td class="num">47.7%</td><td class="num">12.1%</td><td class="num">6.3%</td><td class="num">11.8%</td></tr>
+  </table>
+  <b>Reading it.</b> Sold at 100 with 20% vol, the note is worth 97.14 on risk-free discounting: ~2.9 points of structuring margin. If the bank discounts its own note at its funding spread (+80bp), fair value falls to 95.76 — a further ~1.4 points of <b>funding benefit</b> (the bank borrowed cheaply by issuing the note). Each 1% of coupon is worth ≈ 0.88 points of value (6% → 95.38, 10% → 98.91), which is how structurers solve for the coupon that hits a target margin. Value <b>falls as vol rises</b> (≈ −0.6 points per vol point): the investor is short vol, so the dealer is <b>long vega</b>.</div>
+  <table>
+    <tr><th>Dealer's residual risk</th><th>Sign</th><th>Why</th></tr>
+    <tr><td>Vega</td><td>Long (mostly downside strikes)</td><td>Dealer bought the KI put from the investor</td></tr>
+    <tr><td>Correlation (worst-of)</td><td><b>Short</b></td><td>Low correlation → more dispersion → worst performer worse → the KI put the dealer owns is worth more and coupons less likely. The investor is long correlation; the dealer short (Risk.net coverage of dealer correlation books)</td></tr>
+    <tr><td>Dividends</td><td>Long</td><td>Higher dividends lower the forward, making the put the dealer owns more valuable; dealers sell dividend futures/swaps to hedge — the reason index dividend futures exist</td></tr>
+    <tr><td>Gamma near the KI barrier late in life</td><td>Sign-flipping, large</td><td>Pin risk on the barrier (4.2)</td></tr>
+    <tr><td>Forward skew / autocall timing</td><td>Model-dependent</td><td>Needs local or local-stochastic vol</td></tr>
+  </table>
+
+  <h2>4.7 Quanto options</h2>
+  <p>A <b>quanto</b> pays a foreign asset's return in domestic currency at a fixed FX rate — e.g., a USD investor gets Nikkei performance in dollars with no yen risk. The dealer, hedging with the foreign asset, must manage the covariance between the asset and the FX rate. Under the domestic measure the asset's drift picks up an adjustment:</p>
+  <div class="formula">F<sub>quanto</sub> = S₀ · e<sup>(r<sub>f</sub> − q − ρσ<sub>S</sub>σ<sub>X</sub>)T</sup>, discounted at r<sub>d</sub>; X = domestic per unit of foreign, ρ = corr(dS/S, dX/X)</div>
+  <p>Example: σ<sub>S</sub> = 18%, σ<sub>X</sub> = 9%, ρ = −0.3 ⇒ adjustment −ρσ<sub>S</sub>σ<sub>X</sub> = +0.49% per year on the drift: the quanto forward is ~0.5% above the plain forward. The dealer is exposed to <b>correlation</b> and to FX vol — neither easily hedged.</p>
+
+  <h2>4.8 Variance swaps</h2>
+  <p>A forward contract on realised variance. Payoff = N<sub>var</sub> × (σ²<sub>realised</sub> − K²<sub>var</sub>), with σ²<sub>realised</sub> = (252/n)·Σ ln(Sᵢ/Sᵢ₋₁)² × 100² (in vol points squared). Quoted in vol terms with a <b>vega notional</b>: N<sub>var</sub> = N<sub>vega</sub> / (2K).</p>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  Vega notional $100k, strike 20 ⇒ N<sub>var</sub> = 100,000/40 = $2,500 per variance point.
+  <table style="margin-top:4pt">
+    <tr><th class="num">Realised vol</th><th class="num">15</th><th class="num">18</th><th class="num">20</th><th class="num">22</th><th class="num">25</th><th class="num">35</th></tr>
+    <tr><td>Long var swap P&amp;L</td><td class="num">−$437.5k</td><td class="num">−$190k</td><td class="num">0</td><td class="num">+$210k</td><td class="num">+$562.5k</td><td class="num">+$2.06mm</td></tr>
+    <tr><td>Long vol swap (≈ N<sub>vega</sub> × Δσ)</td><td class="num">−$500k</td><td class="num">−$200k</td><td class="num">0</td><td class="num">+$200k</td><td class="num">+$500k</td><td class="num">+$1.50mm</td></tr>
+  </table>
+  The variance swap is <b>convex in vol</b>: a long position gains more in a blow-up than it loses in calm. That convexity is why the fair variance strike sits above ATM implied vol, and why sellers demand caps (single-stock var swaps are typically capped at 2.5× the strike).</div>
+  <p><b>Replication (Demeterfi–Derman–Kamal–Zou, 1999).</b> A log-contract pays realised variance; it can be built statically from a strip of out-of-the-money puts and calls weighted by 1/K², plus a dynamic delta hedge in the underlying. So K<sub>var</sub> ≈ (2e<sup>rT</sup>/T)·Σ (OTM option price / K²)·ΔK, with a small forward correction — the same formula that drives the VIX. A var swap gives pure exposure to vol with <b>constant dollar gamma</b>, unlike a single option whose gamma depends on spot. It is long skew-weighted vol: steep put skew raises the fair strike.</p>
+
+  <h2>4.9 Rates exotics: callable range accruals and CMS</h2>
+  <p><b>Callable range accrual.</b> A note paying coupon c × (days the reference rate — SOFR or a CMS rate — sits inside a range) / (days in period), callable by the issuer on coupon dates. Each day of accrual is a pair of digitals at the range edges (so digital/skew risk at both edges), and the issuer's call makes the investor short a <b>Bermudan</b> option. Pricing: a short-rate model (Hull–White 1F/2F) or LIBOR/SOFR market model, Monte Carlo with Longstaff–Schwartz regression for the call decision. Risks: bucketed DV01, the swaption <b>vol cube</b> (expiry × tenor × strike), <b>mean reversion</b> (controls how Bermudan value relates to the Europeans you hedge with) and inter-rate correlation.</p>
+  <p><b>CMS (constant-maturity swap).</b> A CMS leg pays the 10y swap rate fixing each period. Because a swap's value is a <i>convex</i> function of its rate (annuity changes with the rate), the expected CMS rate under the payment-date forward measure is <b>higher</b> than today's forward swap rate: the <b>CMS convexity adjustment</b>, which grows with vol, expiry and tenor. Desks compute it by static replication with swaptions across strikes (Hagan, 2003) using the SABR smile. <b>CMS spread options</b> (pay if 10y − 2y &gt; K) — the engine of "steepener notes" — add correlation between the two rates as the key unobservable.</p>
+
+  <h2>4.10 Closed form vs Monte Carlo vs PDE</h2>
+  <table>
+    <tr><th>Method</th><th>Best for</th><th>Strengths</th><th>Weaknesses</th></tr>
+    <tr><td><b>Closed form</b></td><td>Vanillas, continuous barriers, geometric Asians, lookbacks, quantos under BS</td><td>Instant; exact Greeks; great for checks</td><td>Only under simple dynamics (flat vol); ignores skew; continuous monitoring only</td></tr>
+    <tr><td><b>Monte Carlo</b></td><td>Path-dependent, multi-asset (worst-of), high-dimension (rates LMM)</td><td>Any payoff, any number of assets; easy to add features</td><td>Slow (error ∝ 1/√paths); noisy Greeks (fix with common random numbers, pathwise/likelihood-ratio methods, AAD); early exercise needs Longstaff–Schwartz</td></tr>
+    <tr><td><b>PDE / lattice</b></td><td>1–2 factors with early exercise or barriers (converts, Bermudans, single-asset barriers)</td><td>Accurate, stable Greeks; American features natural</td><td>Curse of dimensionality beyond ~3 factors; care at discontinuities (grid on the barrier)</td></tr>
+  </table>
+
+  <h2>4.11 Vol surface and correlation risk</h2>
+  <p>Black–Scholes assumes one vol. The market has a <b>surface</b>: implied vol by strike (equity skew: OTM puts richer) and by expiry (term structure). Three model families:</p>
+  <ul>
+    <li><b>Local vol</b> (Dupire, 1994): σ(S, t) fitted exactly to today's vanilla surface. Prices barriers consistently with vanillas today, but implies a forward skew that flattens over time — misprices products that depend on <i>future</i> smiles (cliquets, autocall timing).</li>
+    <li><b>Stochastic vol</b> (Heston, 1993; SABR, 2002 for rates): vol has its own random process correlated with spot. Realistic smile dynamics; doesn't fit the whole surface exactly.</li>
+    <li><b>Local-stochastic vol (LSV):</b> the industry standard for autocallables and barriers — stochastic vol for dynamics, a local-vol "leverage function" to fit vanillas exactly.</li>
+  </ul>
+  <p>Correlation is the dirtiest input: there are few liquid instruments to imply it from (some index-vs-components dispersion, correlation swaps, quanto markets), it is unstable, and it jumps toward 1 in crises. Desks hold reserves for unobservable parameters and release them as trades mature — a component of "new deal" and "reserve" P&amp;L lines.</p>
+
+  <h2>4.12 A typical day on the exotics desk</h2>
+  <table>
+    <tr><th>Time</th><th>What happens</th></tr>
+    <tr><td>Pre-open</td><td>Overnight Asia (big autocallable underlyings: Nikkei, HSCEI, Kospi). Check risk by underlying: delta, gamma ladder by spot, vega by strike/expiry bucket, correlation and dividend sensitivities, barrier proximity report ("which KI barriers are within 5% of spot?").</td></tr>
+    <tr><td>Morning</td><td>Structurers price term sheets for the private bank and distributors: "best coupon on a 5y worst-of SPX/SX5E/NKY, 60% KI, quarterly autocall at 100%". Traders hedge the day's issuance: buy delta, sell vega back to the street or hedge with listed options, sell dividend futures.</td></tr>
+    <tr><td>Intraday</td><td>Gamma hedging; observation-date processing (which notes called today, which KI'd); unwinds requested by clients.</td></tr>
+    <tr><td>Close</td><td>Marks on the vol surface and correlation; reserves; P&amp;L explain. Quant meetings on model changes.</td></tr>
+  </table>
+
+  <h2>4.13 P&amp;L attribution <span class="tag">ILLUSTRATIVE</span></h2>
+  <table>
+    <tr><th>Line</th><th>What drives it</th></tr>
+    <tr><td>Delta / gamma</td><td>Spot moves vs hedges; gamma P&amp;L ½Γ(ΔS)² minus theta</td></tr>
+    <tr><td>Vega (parallel, skew, term)</td><td>Surface moves × vega buckets</td></tr>
+    <tr><td>Correlation, dividends</td><td>Re-marks of unobservables (often monthly, via consensus services)</td></tr>
+    <tr><td>Theta</td><td>Time decay</td></tr>
+    <tr><td>New deal</td><td>Day-one structuring margin (may be deferred where inputs are unobservable — accounting "day-one P&amp;L reserve")</td></tr>
+    <tr><td>Events</td><td>Autocalls and knock-ins: payoff discontinuities realised</td></tr>
+    <tr><td>Model / reserves</td><td>Model changes, reserve releases</td></tr>
+  </table>
+
+  <h2>4.14 Famous loss: Natixis and Korean autocallables (2018)</h2>
+  <div class="box loss"><span class="label">Q4 2018 — €259–260m from an autocallable book</span>
+  Natixis had expanded rapidly in Asian equity derivatives, selling autocallable notes to South Korean investors (including a leveraged Kospi-linked product). In late 2018 markets fell sharply; Natixis announced in an 18 December trading statement a hit of about €260m, which Bloomberg broke down as a €160m provision on the autocallable trading book plus €100m of lost revenue, and Natixis described its hedging model as "deficient under current market conditions". It stopped producing the products and sold roughly a third of the book in February 2019; the ECB reviewed the episode. <b>Lessons:</b> (1) a book that is concentrated in one underlying and one product type is short the exact crash scenario its hedges assume away; (2) gamma near barriers plus correlation moving toward 1 in a sell-off are model risks, not just market risks; (3) growth in exotics revenue is a risk signal before it's a success.</div>
+  <p class="small">Related lesson (not costed here): when European banks cancelled dividends under ECB guidance in spring 2020, dealers' structural long-dividend positions from autocallables lost value suddenly; several banks cited dividend cancellations in weak Q1 2020 equity-derivatives results.</p>
+
+  <h2>4.15 Ten interview questions — exotics</h2>
+  <div class="qa"><div class="q">1. State in–out parity and use it.</div><div class="a">Knock-in + knock-out = vanilla (same K, H, T, no rebate). If a down-and-out put costs 1.80 and the vanilla 6.80, the down-and-in is 5.00 — no model needed.</div></div>
+  <div class="qa"><div class="q">2. Why is a down-and-out put much cheaper than a down-and-out call with the same barrier below spot?</div><div class="a">The put pays when spot falls — exactly where the barrier kills it. The call pays when spot rises, so paths that knock out rarely matter to it.</div></div>
+  <div class="qa"><div class="q">3. How do you price a digital, and why does skew matter?</div><div class="a">As a tight call spread: D = −∂C/∂K = BS digital − vega·∂σ/∂K. With negative equity skew, the digital call is worth more than the flat-vol price. Ignoring skew misprices it by several points.</div></div>
+  <div class="qa"><div class="q">4. What is pin risk?</div><div class="a">Being short a discontinuous payoff (digital, barrier) with spot near the discontinuity close to expiry: delta and gamma explode and flip, so hedging becomes impossible in practice. Managed with call-spread over-hedges, barrier shifts and limits.</div></div>
+  <div class="qa"><div class="q">5. Decompose an autocallable.</div><div class="a">Zero-coupon bond + autocall digitals/coupons − down-and-in put. The investor sells the put and early-redemption optionality for a high coupon; the dealer ends long vega, long dividends, short correlation (worst-of), with gamma risk at the KI barrier.</div></div>
+  <div class="qa"><div class="q">6. Why is the fair variance swap strike above ATM implied vol?</div><div class="a">Replication weights OTM options by 1/K², so it loads on downside puts, which carry higher implied vol under negative skew; plus variance is convex in vol.</div></div>
+  <div class="qa"><div class="q">7. Local vol vs stochastic vol — which for which product?</div><div class="a">Local vol fits today's surface exactly — good for European-style barriers. Stochastic vol gives realistic future smiles — needed for forward-skew products (cliquets, autocall timing). LSV combines both and is standard for autocallables.</div></div>
+  <div class="qa"><div class="q">8. Why does an Asian option cost less than a vanilla?</div><div class="a">Averaging lowers the variance of the payoff's underlying (effective vol ≈ σ/√3 for continuous averaging from inception). Lower vol, lower premium.</div></div>
+  <div class="qa"><div class="q">9. What's the CMS convexity adjustment, intuitively?</div><div class="a">A CMS payment is linear in the swap rate, but the hedge (a swap) has a value that is convex in the rate through the annuity. Under the right measure, the expected CMS rate exceeds the forward swap rate; the gap grows with vol and time. Priced by replication with swaptions.</div></div>
+  <div class="qa"><div class="q">10. When would you use Monte Carlo vs a PDE?</div><div class="a">MC for many underlyings or heavy path dependence (worst-of autocallables, LMM rates exotics); PDE for 1–2 factors with early exercise or barriers where stable Greeks matter (converts, single-asset barriers, Bermudans in Hull–White).</div></div>
+</section>
+
+<section class="chapter" id="rates">
+  <div class="kicker">Chapter 5</div>
+  <h1>Rates</h1>
+
+  <h2>5.1 Intuition: the desk that prices money across time</h2>
+  <p>Every other desk discounts cash flows off a curve the rates desk builds. The rates business is the largest and most liquid in fixed income: US Treasuries, SOFR futures, Treasury futures, interest-rate swaps, and options on all of them. The desk's core skill is managing <b>DV01 along the curve</b> — knowing exactly how much it makes or loses for a 1bp move at every maturity — while capturing bid/offer on enormous client volume.</p>
+  <table>
+    <tr><th>Client</th><th>What they trade with the desk</th><th>Why</th></tr>
+    <tr><td><b>Corporates</b></td><td>Swaps (fixed↔floating), forward-starting swaps and rate locks ahead of bond issuance, cross-currency swaps</td><td>Hedge debt; lock funding cost before a deal prices</td></tr>
+    <tr><td><b>Pensions / insurers (LDI)</b></td><td>Receive fixed in long-dated swaps (20–50y), buy long Treasuries and STRIPS, swaptions</td><td>Their liabilities are long-dated fixed payments; when rates fall, liabilities rise — they need assets that rise too</td></tr>
+    <tr><td><b>Asset managers / real money</b></td><td>Treasuries, Treasury futures (duration management), TBAs, swaps</td><td>Match benchmark duration cheaply; express views</td></tr>
+    <tr><td><b>Hedge funds</b></td><td>Basis trades (cash vs futures), swap spreads, curve and butterfly RV, macro directional, vol</td><td>Relative value with leverage via repo</td></tr>
+    <tr><td><b>GSEs and mortgage servicers</b></td><td>Swaps and swaptions, especially receivers/payers to hedge prepayment</td><td>Mortgage <i>negative convexity</i>: when rates fall, borrowers refinance and mortgage duration shortens</td></tr>
+    <tr><td><b>Central banks, sovereigns, SSAs</b></td><td>Treasuries, bills, swaps to convert issuance</td><td>Reserve management; liability management</td></tr>
+  </table>
+
+  <h2>5.2 Treasuries: price, yield, DV01, convexity, carry and roll</h2>
+  <p>Bills (≤ 1y, zero-coupon, quoted on a discount basis), notes (2–10y) and bonds (20–30y) pay semiannual coupons and are quoted in 32nds of a point ("99-12+" = 99 + 12.5/32). Settlement is T+1. New issues come through <b>auctions</b>; <b>primary dealers</b> are expected to bid and are the Fed's counterparties. The most recent issue in each tenor is "on-the-run" (most liquid; can trade "special" in repo); older issues are "off-the-run".</p>
+  <div class="formula">Price = Σ<sub>k=1..2T</sub> (c/2) / (1 + y/2)<sup>k</sup> + 100 / (1 + y/2)<sup>2T</sup>  ·  DV01 = −∂P/∂y × 0.0001  ·  Mod. duration D = DV01 / (P × 0.0001)  ·  ΔP/P ≈ −D·Δy + ½·Convexity·Δy²</div>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  10y note, 4.125% coupon, yield 4.20%: price <b>99.393</b>. DV01 = 0.0807 per 100 face = <b>$806.8 per $1mm</b>; modified duration <b>8.12</b>; convexity <b>78.1</b>. If yields fall 100bp to 3.20%: exact price 107.863; duration-plus-convexity estimate 99.393 × (1 + 8.1175×0.01 + ½×78.08×0.0001) = 107.849. Duration alone would give 107.461 — convexity is worth ~0.39 points on a 100bp move.</div>
+  <p><b>Carry</b> = coupon income − financing cost (repo) over the horizon. <b>Roll-down</b> = the price gain from the bond aging into a lower-yielding point of an upward-sloping curve, holding the curve fixed. Together they are what you earn if "nothing happens" — the first number a rates trader quotes for any position.</p>
+  <div class="box ex"><span class="label">Carry and roll over 3 months <span class="tag">ILLUSTRATIVE</span></span>
+  Same note financed in repo at 4.20%: coupon accrual 4.125 × 90/365 = 1.017; financing 99.393 × 4.20% × 90/360 = 1.044; <b>carry = −0.027 points ≈ −0.3bp</b> (negative: repo is above the bond's yield on price). If the 9.75y point of the curve yields 4.18% (2bp below), the bond rolls to 99.554: <b>roll-down = +0.16 points ≈ +2.0bp</b>. Carry + roll ≈ +1.7bp per quarter: the breakeven cushion against a sell-off.</div>
+
+  <h2>5.3 SOFR futures</h2>
+  <table>
+    <tr><th>Contract</th><th>Final settlement</th><th>Size / DV01</th><th>Use</th></tr>
+    <tr><td><b>Three-Month SOFR (SR3)</b></td><td>100 − <i>compounded</i> daily SOFR over the IMM reference quarter</td><td>$25 per bp per contract ($2,500 × index points); tick ¼bp ($6.25) near expiry, ½bp otherwise</td><td>The front of the USD curve; Fed path ("the strip"); hedging short-dated exposure</td></tr>
+    <tr><td><b>One-Month SOFR (SR1)</b></td><td>100 − <i>arithmetic average</i> of daily SOFR over the calendar month</td><td>$5mm notional; $41.67 per bp</td><td>Pricing individual FOMC meetings</td></tr>
+  </table>
+  <p>Price 96.15 ⇒ the market-implied average SOFR for that quarter is 3.85%. To hedge a $100mm exposure to a 3-month rate: $100mm × 0.25 × 0.0001 = $2,500 per bp ⇒ <b>100 contracts</b>.</p>
+  <p><b>Futures vs forward (convexity adjustment).</b> Futures are margined daily; a forward rate agreement settles once. A short futures position (which gains when rates rise) receives margin when rates are high and can reinvest it at high rates; it pays margin when rates are low. That asymmetry makes futures more attractive to shorts, pushing the futures <i>rate</i> above the forward rate. Under Ho–Lee: forward rate ≈ futures rate − ½σ²t₁t₂ (t₁ = start, t₂ = end of the period). Negligible for the first year; several bp for contracts 5–10 years out — which matters when futures are used to build the swap curve.</p>
+
+  <h2>5.4 Treasury futures: conversion factor, CTD and the basis</h2>
+  <p>CBOT Treasury futures (TU 2y, FV 5y, TY 10y, TN Ultra 10y, US bond, UB Ultra bond) are <b>physically delivered</b>: the short chooses which bond from a deliverable basket to deliver, and when in the delivery month. To make bonds with different coupons comparable, each has a <b>conversion factor</b> (CF) ≈ its price per $1 at a 6% yield.</p>
+  <div class="formula">Invoice price = F × CF + accrued interest  ·  Gross basis = P<sub>clean</sub> − F × CF  ·  Carry = coupon income − repo financing  ·  Net basis = gross basis − carry<br>
+  Implied repo rate (IRR) = (F × CF + coupon income − P) / P × 360/days  ·  <b>Cheapest-to-deliver = the bond with the highest IRR / lowest net basis</b></div>
+  <div class="box ex"><span class="label">Worked example — finding the CTD <span class="tag">ILLUSTRATIVE</span></span>
+  Futures 111.05, repo 4.20%, 60 days to delivery (CFs computed on simplified maturities, not CME's quarter-rounding):
+  <table style="margin-top:4pt">
+    <tr><th>Bond</th><th class="num">Yield</th><th class="num">Clean price</th><th class="num">CF</th><th class="num">Gross basis (32nds)</th><th class="num">Carry</th><th class="num">Net basis</th><th class="num">IRR</th></tr>
+    <tr><td>4.000% 2033</td><td class="num">4.150%</td><td class="num">99.097</td><td class="num">0.8870</td><td class="num">18.9</td><td class="num">−0.036</td><td class="num">0.627</td><td class="num">0.40%</td></tr>
+    <tr><td>4.375% 2034</td><td class="num">4.180%</td><td class="num">101.244</td><td class="num">0.9030</td><td class="num">30.9</td><td class="num">+0.011</td><td class="num">0.955</td><td class="num">−1.46%</td></tr>
+    <tr><td><b>3.875% 2033</b></td><td class="num">4.140%</td><td class="num">98.503</td><td class="num">0.8870</td><td class="num">0.05</td><td class="num">−0.053</td><td class="num"><b>0.054</b></td><td class="num"><b>3.87%</b></td></tr>
+  </table>
+  The 3.875% is CTD: buying it, financing it at repo and delivering it into the future earns 3.87% — close to the 4.20% repo rate. The other bonds earn far less. The remaining 0.054 of net basis is the value of the <b>delivery options</b> the short owns (switching CTD if yields move, timing, end-of-month, "wild card").</div>
+  <p><b>Futures DV01</b> ≈ DV01<sub>CTD</sub> / CF<sub>CTD</sub>: here ≈ $59.7 / 0.887 ≈ <b>$67 per contract</b> per bp. Hedging $50mm of the 10y note (DV01 $40.3k) takes ≈ 40,340 / 67 ≈ <b>600 TY contracts short</b>.</p>
+  <p><b>The basis trade.</b> Asset managers like to be long duration through futures (no balance sheet). Hedge funds take the other side: <b>buy the cash Treasury, finance it in repo, sell the future</b>, earning the small net basis with high leverage. It is a liquidity provision trade that is vulnerable when repo financing or margin spikes — as in March 2020, when cash Treasuries cheapened sharply against futures during the "dash for cash" (documented in official-sector research, e.g., Barth &amp; Kahn, OFR Working Paper 21-01, on the cash-futures disconnect).</p>
+
+  <h2>5.5 Interest-rate swaps: valuation and bootstrapping</h2>
+  <p>A USD SOFR OIS swap exchanges a fixed rate K (annual, ACT/360) for SOFR compounded daily in arrears over each period. With OIS discounting, the floating leg of a spot-starting swap is worth par minus the final discount factor:</p>
+  <div class="formula">PV<sub>fixed</sub> = K · Σ τᵢ · DF(tᵢ) = K · A  ·  PV<sub>float</sub> = 1 − DF(T)  ·  <b>Par swap rate S = (1 − DF(T)) / A</b>  ·  Value to receiver = N · (K − S) · A  ·  DV01 ≈ N · A · 0.0001</div>
+  <div class="box ex"><span class="label">Worked example — bootstrapping a curve from par swap rates <span class="tag">ILLUSTRATIVE</span></span>
+  Annual-pay par rates (τ = 1 for simplicity): 1y 4.00%, 2y 3.80%, 3y 3.70%, 4y 3.68%, 5y 3.70%. Each par swap prices at par, so solve sequentially:
+  <div class="formula" style="margin-top:4pt">DF(tₙ) = (1 − Sₙ · Σ<sub>i&lt;n</sub> DF(tᵢ)) / (1 + Sₙ)</div>
+  <table>
+    <tr><th class="num">Tenor</th><th class="num">Par rate</th><th class="num">DF</th><th class="num">Annuity A</th><th class="num">Zero rate (cont.)</th><th class="num">1y forward</th></tr>
+    <tr><td class="num">1y</td><td class="num">4.00%</td><td class="num">0.961538</td><td class="num">0.9615</td><td class="num">3.92%</td><td class="num">4.00%</td></tr>
+    <tr><td class="num">2y</td><td class="num">3.80%</td><td class="num">0.928190</td><td class="num">1.8897</td><td class="num">3.73%</td><td class="num">3.59%</td></tr>
+    <tr><td class="num">3y</td><td class="num">3.70%</td><td class="num">0.896895</td><td class="num">2.7866</td><td class="num">3.63%</td><td class="num">3.49%</td></tr>
+    <tr><td class="num">4y</td><td class="num">3.68%</td><td class="num">0.865598</td><td class="num">3.6522</td><td class="num">3.61%</td><td class="num">3.62%</td></tr>
+    <tr><td class="num">5y</td><td class="num">3.70%</td><td class="num">0.834009</td><td class="num">4.4862</td><td class="num">3.63%</td><td class="num">3.79%</td></tr>
+  </table>
+  Check: (1 − 0.834009)/4.4862 = 3.700%. ✔ Note how a gently inverted-then-flat par curve hides a forward curve that dips to 3.49% and rebounds to 3.79% — forwards exaggerate the shape, which is why traders watch them.<br>
+  <b>Valuing an off-market swap:</b> receive 4.00% on $100mm for 5y vs par 3.70%: (4.00% − 3.70%) × 4.4862 × $100mm = <b>+$1,345,869</b>. <b>DV01</b> = $100mm × 4.4862 × 0.0001 = <b>$44,862</b> per bp.</div>
+  <p><b>In practice</b> the curve is built from SR1/SR3 futures at the front (with convexity adjustment), OIS swaps from ~2y to 50y, an interpolation scheme (e.g., monotone-convex or log-linear on DFs), and adjustments for turn-of-year and FOMC dates. Risk is reported as <b>bucketed (key-rate) DV01</b>: the P&amp;L for bumping each input instrument by 1bp.</p>
+  <p><b>Swap spreads</b> = swap rate − Treasury yield of the same maturity. Long-dated USD swap spreads have been negative since around the financial crisis (swap rates below Treasury yields), commonly attributed to dealer balance-sheet costs of holding Treasuries and strong receiving demand from LDI — a textbook arbitrage that is not free to execute.</p>
+
+  <h2>5.6 Basis swaps and cross-currency swaps</h2>
+  <p>A <b>basis swap</b> exchanges two floating rates plus a spread: SOFR vs Fed funds, Term SOFR vs SOFR, or (outside the US) 3m vs 6m Euribor. Its risk is the <b>basis01</b> — value per 1bp of the basis spread.</p>
+  <p>A <b>cross-currency basis swap</b> (e.g., EUR €STR + basis vs USD SOFR) exchanges notionals at the start and end at the initial FX rate and floating coupons in between. Most interbank xccy swaps are <b>mark-to-market resetting</b>: the USD notional resets each period to the current FX rate, reducing FX exposure. The <b>xccy basis</b> (quoted on the non-USD leg, e.g., −15bp) measures the premium paid to borrow dollars synthetically: a negative EUR/USD basis means swapping euros into dollars costs more than covered interest parity implies. Persistent post-2008 deviations from CIP have been widely documented (e.g., BIS research) and are attributed to dollar funding demand and limits on bank balance sheets for arbitrage. Users: corporates converting foreign-currency bond issuance; Japanese and European investors hedging USD assets; supranationals.</p>
+
+  <h2>5.7 FRAs</h2>
+  <p>A forward rate agreement fixes the rate on a future period. Settled at the <i>start</i> of the period, discounted:</p>
+  <div class="formula">Payment at start = N × (L − K) × τ / (1 + L × τ)  ·  PV today = N × τ × (F − K) × DF(t<sub>end</sub>)</div>
+  <p>Example (ILLUSTRATIVE): $50mm 3×6 FRA at 4.00%, fixing 4.30%: 50mm × 0.30% × 0.25 / (1 + 0.043 × 0.25) = <b>$37,101</b> paid to the FRA buyer (vs $37,500 undiscounted). In USD, SOFR futures largely replaced FRAs after the LIBOR transition, because SOFR is known only in arrears; FRAs remain active in currencies with term IBORs (e.g., Euribor).</p>
+
+  <h2>5.8 Caps and floors (Black-76)</h2>
+  <p>A <b>cap</b> pays max(Lᵢ − K, 0) × τ × N each period — a strip of <b>caplets</b>, each a call on a forward rate. A floor is a strip of puts. Borrowers buy caps to limit floating-rate cost. Cap − floor (same strike) = payer swap.</p>
+  <div class="formula">Caplet = N · τ · DF(t<sub>pay</sub>) · [F·N(d₁) − K·N(d₂)],  d₁ = [ln(F/K) + ½σ²t]/(σ√t),  d₂ = d₁ − σ√t  (Black-76, lognormal vol)<br>
+  Bachelier (normal vol σ<sub>N</sub> in bp): Caplet = N·τ·DF·[(F − K)·N(d) + σ<sub>N</sub>√t·n(d)],  d = (F − K)/(σ<sub>N</sub>√t)</div>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  $100mm caplet on a 3-month period starting in 1y: F = 3.80%, K = 4.00%, σ = 25% (lognormal), τ = 0.25, DF(1.25y) = 0.95242 ⇒ <b>$70,491</b>. The market now often quotes rate vol in <b>normal (bp) terms</b>, a convention that spread after rates went near or below zero, where lognormal vol breaks down.</div>
+
+  <h2>5.9 Swaptions</h2>
+  <p>A <b>payer swaption</b> is the right to enter a swap paying fixed at strike K (a call on rates); a <b>receiver</b> is the right to receive fixed (a put on rates). "1y×10y" (1y10y) = 1-year expiry into a 10-year swap. The natural numeraire is the forward annuity A:</p>
+  <div class="formula">Payer = N · A · [F·N(d₁) − K·N(d₂)] (Black)  or  N · A · [(F − K)·N(d) + σ<sub>N</sub>√T·n(d)] (Bachelier)  ·  ATM: ≈ 0.4 · σ<sub>N</sub> · √T · A · N</div>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  1y10y ATM payer, $100mm, forward swap rate 4.00%, normal vol 100bp/yr, forward annuity 7.799 ⇒ premium <b>$3.11mm (3.11% of notional, ≈ 39.9bp running)</b>. Rule of thumb: 0.3989 × 0.0100 × 1 × 7.799 × $100mm = $3.11mm. ✔ Vega ≈ $31k per bp of normal vol.</div>
+  <p>Who trades them: mortgage hedgers buy swaptions to offset negative convexity; issuers of callable bonds (agencies, corporates) are effectively long Bermudan receivers and sell that vol to dealers through callable swaps; LDI funds buy receivers to protect against falling rates; hedge funds trade the <b>vol cube</b> (expiry × tenor × strike) via straddles, skew trades and Bermudan-vs-European switches.</p>
+
+  <h2>5.10 Curve trades: steepeners, flatteners, butterflies</h2>
+  <p>A curve trade is a view on the <i>shape</i> of the curve, neutral to parallel moves. Build it <b>DV01-neutral</b>: notional<sub>2y</sub> = notional<sub>10y</sub> × DV01<sub>10y</sub>/DV01<sub>2y</sub>.</p>
+  <div class="two">
+  <div>
+  <div class="box ex"><span class="label">Worked example — 2s10s steepener <span class="tag">ILLUSTRATIVE</span></span>
+  Flat 4% curve, annual swaps. DV01 per $100mm: 10y = $81,109; 2y = $18,861. Pay fixed $100mm 10y and receive fixed on 100 × 81,109/18,861 = <b>$430mm 2y</b>. Net DV01 ≈ 0. P&amp;L ≈ $81.1k per bp of 2s10s <i>steepening</i>, whether it comes from 2y falling (bull steepener — typical when the Fed is expected to cut) or 10y rising (bear steepener — typical on term-premium or supply fears).</div>
+  </div>
+  <div>
+  <figure>
+  <svg viewBox="0 0 260 180" width="260" height="180" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="9">
+      <line x1="30" y1="150" x2="250" y2="150" stroke="#333"/><line x1="30" y1="150" x2="30" y2="15" stroke="#333"/>
+      <polyline points="40,85 70,88 110,86 160,84 240,82" fill="none" stroke="#999" stroke-width="2"/>
+      <polyline points="40,115 70,108 110,92 160,78 240,62" fill="none" stroke="#2b6cb0" stroke-width="2.4"/>
+      <text x="70" y="128" fill="#2b6cb0">after: bull steepener</text><text x="150" y="98" fill="#777">before</text>
+      <text x="70" y="163" text-anchor="middle">2y</text><text x="160" y="163" text-anchor="middle">10y</text><text x="240" y="163" text-anchor="middle">30y</text>
+      <text x="16" y="85" transform="rotate(-90 16 85)" text-anchor="middle">yield</text>
+    </g>
+  </svg>
+  <figcaption>Figure 5.1 — A bull steepener: front end rallies more than the long end.</figcaption>
+  </figure>
+  </div>
+  </div>
+  <p><b>Butterfly</b> (e.g., 2s5s10s): a view on the belly vs the wings. "Long the belly" = receive 5y, pay 2y and 10y, with wing notionals sized so the trade is DV01-neutral and also neutral to 2s10s slope (50/50 DV01 split) or to regression-estimated moves. Always quote the trade's <b>carry and roll</b> per 3 months: a curve view with negative carry needs to be right quickly.</p>
+
+  <h2>5.11 DV01 hedging, in one procedure</h2>
+  <ol>
+    <li>Compute bucketed DV01 of the position (by key tenor).</li>
+    <li>Choose hedge instruments per bucket (SR3 strip for &lt;2y, swaps or futures at 2/5/10/30y).</li>
+    <li>Hedge ratio per bucket = −DV01<sub>position,bucket</sub> / DV01<sub>hedge</sub>.</li>
+    <li>Check residuals: basis (futures vs swaps, swap spreads), convexity (options, mortgages), and that carry of the hedged book is acceptable.</li>
+  </ol>
+
+  <h2>5.12 A typical day on the rates desk</h2>
+  <table>
+    <tr><th>Time (ET)</th><th>What happens</th></tr>
+    <tr><td>06:00–07:30</td><td>Overnight: Asia and Europe rates moves, gilts/Bunds, data (UK CPI, euro-area PMIs), Fed speakers. Risk: DV01 by bucket, basis, vega; overnight P&amp;L.</td></tr>
+    <tr><td>07:30</td><td>Morning meeting: calendar (auctions, data, FOMC), axes, supply (corporate issuance pipeline → expect swap flows and rate-lock unwinds).</td></tr>
+    <tr><td>08:30</td><td>US data (CPI, payrolls, retail sales): the biggest volatility of the day. Flow desks quote through it.</td></tr>
+    <tr><td>Late morning–13:00</td><td>Client flow; Treasury auctions (coupon auctions close at 1:00pm) — primary dealers bid; desk manages concession into the auction and the "tail" after.</td></tr>
+    <tr><td>14:00 (FOMC days)</td><td>Statement, then press conference: front-end repricing via SR1/SR3.</td></tr>
+    <tr><td>15:00</td><td>Treasury futures settlement (2:00pm CT); month-end index extension buying from asset managers.</td></tr>
+    <tr><td>Close</td><td>Curve marks, P&amp;L explain, repo for tomorrow.</td></tr>
+  </table>
+
+  <h2>5.13 P&amp;L attribution, one day <span class="tag">ILLUSTRATIVE</span></h2>
+  <p>Book: receive-fixed 10y swaps with DV01 +$81k, pay 2y with DV01 −$19k (net long $62k DV01), and short one $100mm 1y10y ATM swaption (vega −$31k per bp of normal vol). Overnight: 10y −3bp, 2y −6bp, normal vol +0.5bp, plus $1bn of client swaps (average DV01 ≈ $500 per $1mm) at an average 0.15bp captured.</p>
+  <table>
+    <tr><th>Line</th><th>Calculation</th><th class="num">P&amp;L</th></tr>
+    <tr><td>Delta (10y)</td><td>$81k × 3bp</td><td class="num">+$243k</td></tr>
+    <tr><td>Delta (2y)</td><td>−$19k × 6bp</td><td class="num">−$114k</td></tr>
+    <tr><td>Vega</td><td>−$31k × 0.5</td><td class="num">−$15.5k</td></tr>
+    <tr><td>Carry + roll</td><td>Daily accrual of fixed minus SOFR, plus roll-down</td><td class="num">+$4k</td></tr>
+    <tr><td>Convexity / gamma</td><td>Small on swaps</td><td class="num">≈ 0</td></tr>
+    <tr><td>New deal</td><td>1,000 × $500 × 0.15bp</td><td class="num">+$75k</td></tr>
+    <tr><td>Unexplained</td><td></td><td class="num">small</td></tr>
+  </table>
+
+  <h2>5.14 Famous loss: the UK LDI crisis (September 2022)</h2>
+  <div class="box loss"><span class="label">Gilts, leverage and collateral calls</span>
+  UK defined-benefit pension schemes used <b>liability-driven investment</b> (LDI) funds that held gilts and received fixed in swaps <b>with leverage</b> (repo and derivatives), so a 1bp fall in rates raised asset value as much as liability value. After the 23 September 2022 "mini-budget", long-dated gilt yields rose by more than 100bp within days. Leveraged LDI funds faced huge <b>collateral calls</b> on their swaps and repo; to meet them they sold gilts, pushing yields higher and triggering more calls — a doom loop. Most schemes had stress-tested roughly a 100bp rise in long yields; the move exceeded several funds' contingency plans. On 28 September the Bank of England announced temporary purchases of long-dated gilts of up to £5bn a day for 13 business days, a maximum of £65bn, ending 14 October; it ultimately bought far less than the ceiling. Bank of England analysis later estimated DB schemes and LDI funds sold about £37bn of gilts against roughly £70bn of margin and collateral calls. <b>Lessons for a rates desk:</b> (1) your clients' <i>leverage and liquidity</i> are your risk — the trade (receive fixed) was a hedge, but the collateral it needed wasn't there; (2) liquidity in "safe" government bonds can vanish when everyone sells the same maturity; (3) stress tests calibrated to history understate a policy shock.</div>
+
+  <h2>5.15 Ten interview questions — rates</h2>
+  <div class="qa"><div class="q">1. What's the DV01 of a $100mm 10y swap, roughly?</div><div class="a">N × annuity × 1bp. Annuity of a 10y at ~4% ≈ 8.1, so ≈ $81k per bp. A 10y Treasury at par is similar: ~$800 per $1mm.</div></div>
+  <div class="qa"><div class="q">2. How do you price a vanilla SOFR swap?</div><div class="a">Bootstrap discount factors from futures and OIS swaps. Fixed leg = K × Σ τ DF; float leg = 1 − DF(T) for a spot-starting OIS. Par rate = (1 − DF(T)) / annuity. Value = N(K − S)A for a receiver.</div></div>
+  <div class="qa"><div class="q">3. Explain carry and roll-down on a 10y bond.</div><div class="a">Carry = coupon income − repo financing over the horizon. Roll-down = price change from aging along an unchanged curve (on a positively sloped curve, yields fall as maturity shortens). Together, the return if the curve doesn't move.</div></div>
+  <div class="qa"><div class="q">4. What is the cheapest-to-deliver and how do you find it?</div><div class="a">The bond in the futures' deliverable basket that's cheapest to buy and deliver: highest implied repo rate, equivalently lowest net basis. CF adjusts for coupons at 6%; with yields below 6%, low-duration (short maturity, high coupon) bonds tend to be CTD; above 6% it flips to high-duration bonds.</div></div>
+  <div class="qa"><div class="q">5. Why is there a convexity adjustment between SOFR futures and forwards?</div><div class="a">Daily margining: shorts gain when rates rise and reinvest at higher rates, pay when rates fall and finance cheaply. So the futures rate exceeds the forward rate by ≈ ½σ²t₁t₂ — material for long-dated contracts.</div></div>
+  <div class="qa"><div class="q">6. Construct a DV01-neutral 2s10s steepener.</div><div class="a">Receive 2y, pay 10y with notionals in ratio DV01₁₀/DV01₂ (≈ 4.3×). Profits if 10y − 2y widens; neutral to parallel shifts. Quote its carry and roll.</div></div>
+  <div class="qa"><div class="q">7. What are swap spreads and why have long-dated USD spreads been negative?</div><div class="a">Swap rate − Treasury yield. Negative 30y spreads persisted since around 2008: balance-sheet cost for dealers to hold Treasuries vs swaps, heavy LDI receiving, and Treasury supply. It's arbitrage that's expensive in capital.</div></div>
+  <div class="qa"><div class="q">8. Price an ATM 1y10y swaption quickly.</div><div class="a">≈ 0.4 × normal vol × √T × annuity × N. With 100bp vol and a forward annuity of ~7.8: 0.4 × 0.01 × 1 × 7.8 ≈ 3.1% of notional.</div></div>
+  <div class="qa"><div class="q">9. Why do mortgage hedgers move rates markets?</div><div class="a">Mortgages are negatively convex: when rates fall, prepayments rise and duration shortens, so hedgers must receive fixed / buy duration into a rally (and pay into a sell-off), amplifying moves. They also buy swaptions to buy convexity.</div></div>
+  <div class="qa"><div class="q">10. What changed for rates desks when LIBOR ended?</div><div class="a">USD swaps reference SOFR, compounded in arrears; the OIS curve is both projection and discounting curve; FRAs gave way to SOFR futures; legacy contracts moved via ISDA fallbacks (SOFR + fixed spread, e.g., 26.161bp for 3m). SOFR has no bank-credit component, so banks lost a natural hedge on lending.</div></div>
+</section>
+
+<section class="chapter" id="glossary">
+  <div class="kicker">Chapter 6</div>
+  <h1>Glossary</h1>
+  <dl class="gl cols2">
+    <dt>Annuity (PV01 of the fixed leg)</dt><dd>Σ τᵢ·DF(tᵢ): PV of receiving 1 per year on the fixed schedule. Swap DV01 ≈ N × A × 1bp.</dd>
+    <dt>Asian option</dt><dd>Option on an average price; cheaper than vanilla because averaging lowers vol.</dd>
+    <dt>Asset swap</dt><dd>Bond + swap converting its fixed coupons into floating + spread. For converts: credit strip sold to a credit investor, recall option kept.</dd>
+    <dt>Autocallable</dt><dd>Note that redeems early with a coupon if the underlying is above a level on an observation date; investor is short a knock-in put.</dd>
+    <dt>Bachelier (normal) model</dt><dd>Option model where the underlying moves in absolute (bp) terms; standard for rates vol.</dd>
+    <dt>Barrier option</dt><dd>Knocks in or out if a level is touched. In + out = vanilla.</dd>
+    <dt>Basis (futures)</dt><dd>Cash bond price − futures × CF. Net basis subtracts carry.</dd>
+    <dt>Basis swap</dt><dd>Float-for-float swap (e.g., SOFR vs Fed funds).</dd>
+    <dt>Black-76</dt><dd>Black–Scholes on a forward; prices caplets and swaptions with lognormal vol.</dd>
+    <dt>Bond floor</dt><dd>A convertible's value as straight debt: PV of coupons + principal at the issuer's risky yield.</dd>
+    <dt>Bootstrapping</dt><dd>Solving discount factors sequentially from instruments that price at par.</dd>
+    <dt>Buy side</dt><dd>Investors: asset managers, hedge funds, pensions, insurers. Clients of dealers.</dd>
+    <dt>Capped call</dt><dd>Call spread bought by a convert issuer to raise the effective conversion price.</dd>
+    <dt>Carry</dt><dd>Income − financing cost of a position over a horizon if nothing moves.</dd>
+    <dt>CCP</dt><dd>Central counterparty; becomes buyer to every seller via novation; protected by margin and a default waterfall.</dd>
+    <dt>CMS</dt><dd>Constant-maturity swap rate paid as a coupon; needs a convexity adjustment.</dd>
+    <dt>Conversion premium</dt><dd>(CB price − parity)/parity.</dd>
+    <dt>Conversion ratio / price</dt><dd>Shares per bond; face/ratio.</dd>
+    <dt>Convertible arbitrage</dt><dd>Long CB, short delta in stock: long gamma and vega, paid carry; short liquidity.</dd>
+    <dt>Convexity</dt><dd>Second-order price sensitivity to yield; positive for bullet bonds, negative for mortgages.</dd>
+    <dt>Conversion factor (CF)</dt><dd>Price of a deliverable bond at 6% yield per $1; scales the futures invoice.</dd>
+    <dt>Correlation risk</dt><dd>Sensitivity to co-movement of underlyings (worst-ofs, quantos, CMS spreads).</dd>
+    <dt>CS01</dt><dd>Value change for +1bp credit spread.</dd>
+    <dt>CSA</dt><dd>Credit Support Annex to the ISDA: collateral terms (threshold, MTA, eligible collateral, rate).</dd>
+    <dt>CTD</dt><dd>Cheapest-to-deliver bond into a futures contract: highest implied repo.</dd>
+    <dt>CVA / DVA</dt><dd>Value of counterparty default risk / own default benefit.</dd>
+    <dt>Delta, gamma, vega, theta</dt><dd>First derivative to spot; change in delta; sensitivity to vol; time decay.</dd>
+    <dt>Digital option</dt><dd>Pays a fixed amount if in the money at expiry; priced as a tight call spread.</dd>
+    <dt>Discount factor (DF)</dt><dd>PV today of $1 paid at t.</dd>
+    <dt>DV01</dt><dd>Value change for a 1bp parallel rate move ("dollar value of an 01").</dd>
+    <dt>EE / ENE / PFE / EPE</dt><dd>Expected positive / negative exposure; quantile exposure; time-average EE.</dd>
+    <dt>FRA</dt><dd>Forward rate agreement: fixes a rate for a future period; settles at period start, discounted.</dd>
+    <dt>FRTB</dt><dd>Basel's revised market-risk framework (2019); the new CVA standard mirrors its sensitivity approach.</dd>
+    <dt>Flow vs structured</dt><dd>Standardised, high-volume, low-margin vs bespoke, model-priced, high-margin.</dd>
+    <dt>Forward / future</dt><dd>OTC agreement settled at T / exchange-traded, marked to market daily.</dd>
+    <dt>FVA, ColVA, MVA, KVA</dt><dd>Funding, collateral-option, initial-margin funding and capital-cost adjustments.</dd>
+    <dt>Hazard rate λ</dt><dd>Instantaneous default intensity; ≈ spread/(1 − R).</dd>
+    <dt>Implied repo rate</dt><dd>Return from buying a bond, financing it and delivering it into the future.</dd>
+    <dt>Initial / variation margin</dt><dd>Collateral for potential future loss over close-out / for today's MtM.</dd>
+    <dt>ISDA Master Agreement</dt><dd>Standard bilateral derivatives contract enabling close-out netting.</dd>
+    <dt>Key-rate (bucketed) DV01</dt><dd>DV01 to each curve tenor separately.</dd>
+    <dt>LDI</dt><dd>Liability-driven investment: pensions hedging long-dated liabilities with long bonds and receive-fixed swaps.</dd>
+    <dt>Local / stochastic vol</dt><dd>Vol as a function of spot and time (Dupire) / vol with its own random process (Heston, SABR).</dd>
+    <dt>Lookback</dt><dd>Payoff on the max or min of the path.</dd>
+    <dt>MPoR</dt><dd>Margin period of risk: assumed time to close out a defaulted counterparty.</dd>
+    <dt>Netting set</dt><dd>Trades under one ISDA whose values offset on default.</dd>
+    <dt>OIS</dt><dd>Overnight indexed swap: fixed vs compounded overnight rate (SOFR, €STR, SONIA).</dd>
+    <dt>OTC</dt><dd>Bilaterally negotiated, not exchange-listed.</dd>
+    <dt>Parity (conversion value)</dt><dd>Conversion ratio × share price.</dd>
+    <dt>Pin risk</dt><dd>Hedging breakdown when spot sits at a payoff discontinuity near expiry.</dd>
+    <dt>Primary dealer</dt><dd>Dealer designated by the NY Fed to bid at Treasury auctions and trade with the Fed.</dd>
+    <dt>Quanto</dt><dd>Foreign asset's return paid in domestic currency at a fixed FX rate; drift adjusted by −ρσ<sub>S</sub>σ<sub>X</sub>.</dd>
+    <dt>Repo</dt><dd>Sale and repurchase: collateralised borrowing; SOFR is the overnight Treasury repo rate.</dd>
+    <dt>Roll-down</dt><dd>Price change from aging along an unchanged curve.</dd>
+    <dt>SA-CCR</dt><dd>Basel standardised counterparty exposure: EAD = 1.4 × (RC + PFE).</dd>
+    <dt>Sell side</dt><dd>Dealers / investment banks that make markets and sell products.</dd>
+    <dt>SIMM</dt><dd>ISDA Standard Initial Margin Model for uncleared derivatives.</dd>
+    <dt>Skew / smile</dt><dd>Implied vol varying by strike.</dd>
+    <dt>SOFR</dt><dd>Secured Overnight Financing Rate, published by the NY Fed since April 2018; replaced USD LIBOR.</dd>
+    <dt>Soft call</dt><dd>Issuer call on a convert allowed only if the stock exceeds a trigger (e.g., 130% for 20 of 30 days).</dd>
+    <dt>Swap spread</dt><dd>Swap rate − Treasury yield at the same maturity.</dd>
+    <dt>Swaption</dt><dd>Option to enter a swap: payer (pay fixed) or receiver.</dd>
+    <dt>Tsiveriotis–Fernandes</dt><dd>Convertible model splitting value into cash part (risky discounting) and equity part (risk-free).</dd>
+    <dt>UMR</dt><dd>Uncleared margin rules: mandatory bilateral IM/VM, phased 2016–2022.</dd>
+    <dt>Variance swap</dt><dd>Forward on realised variance; replicated by a 1/K²-weighted option strip.</dd>
+    <dt>Vol cube</dt><dd>Swaption implied vol by expiry × tenor × strike.</dd>
+    <dt>Worst-of</dt><dd>Payoff on the worst performer in a basket; investor long correlation, dealer short.</dd>
+    <dt>Wrong-way risk</dt><dd>Exposure rising as counterparty credit falls.</dd>
+    <dt>Xccy basis</dt><dd>Spread on the non-USD leg of a cross-currency swap; measures deviation from covered interest parity.</dd>
+  </dl>
+</section>
+
+<section class="chapter" id="formulas">
+  <div class="kicker">Chapter 7</div>
+  <h1 style="font-size:17pt">One-page formula sheet</h1>
+  <table class="fs">
+    <tr><th style="width:18%">Topic</th><th>Formula</th></tr>
+    <tr><td>Forward</td><td>F = S·e<sup>(r−q)T</sup>  ·  Put–call parity: C − P = S e<sup>−qT</sup> − K e<sup>−rT</sup></td></tr>
+    <tr><td>Black–Scholes</td><td>C = S e<sup>−qT</sup>N(d₁) − K e<sup>−rT</sup>N(d₂);  d₁ = [ln(S/K) + (r − q + σ²/2)T]/(σ√T), d₂ = d₁ − σ√T</td></tr>
+    <tr><td>Greeks (call)</td><td>Δ = e<sup>−qT</sup>N(d₁); Γ = e<sup>−qT</sup>n(d₁)/(Sσ√T); ν = S e<sup>−qT</sup>n(d₁)√T; Θ + ½σ²S²Γ + (r−q)SΔ − rV = 0</td></tr>
+    <tr><td>Hedged option P&amp;L</td><td>dP&amp;L ≈ ½ Γ S² (σ²<sub>realised</sub> − σ²<sub>implied</sub>) dt</td></tr>
+    <tr><td>Bond</td><td>P = Σ (c/f)/(1 + y/f)<sup>k</sup> + 100/(1 + y/f)<sup>fT</sup>;  D<sub>mod</sub> = −(1/P)∂P/∂y;  DV01 = D<sub>mod</sub>·P·0.0001;  ΔP/P ≈ −DΔy + ½CΔy²</td></tr>
+    <tr><td>Swap</td><td>A = Σ τᵢ DF(tᵢ); S<sub>par</sub> = (1 − DF(T))/A; V<sub>receiver</sub> = N(K − S)A; DV01 ≈ N·A·10<sup>−4</sup></td></tr>
+    <tr><td>Bootstrap</td><td>DF(tₙ) = (1 − Sₙ Σ<sub>i&lt;n</sub> τᵢDF(tᵢ)) / (1 + Sₙτₙ);  fwd f(t₁,t₂) = (DF(t₁)/DF(t₂) − 1)/τ</td></tr>
+    <tr><td>FRA</td><td>Settle at start: N(L − K)τ/(1 + Lτ);  PV = Nτ(F − K)DF(t₂)</td></tr>
+    <tr><td>SOFR futures</td><td>Price = 100 − R; SR3 $25/bp, SR1 $41.67/bp; forward ≈ futures rate − ½σ²t₁t₂</td></tr>
+    <tr><td>Treasury futures</td><td>Invoice = F·CF + AI; gross basis = P − F·CF; net basis = gross − carry; IRR = (F·CF + coupon − P)/P × 360/d; DV01<sub>fut</sub> ≈ DV01<sub>CTD</sub>/CF</td></tr>
+    <tr><td>Caplet (Black-76)</td><td>Nτ DF(t<sub>pay</sub>)[F N(d₁) − K N(d₂)], d₁ = [ln(F/K) + ½σ²t]/(σ√t)</td></tr>
+    <tr><td>Bachelier</td><td>Call = DF·[(F − K)N(d) + σ<sub>N</sub>√T n(d)], d = (F − K)/(σ<sub>N</sub>√T); ATM ≈ 0.4σ<sub>N</sub>√T</td></tr>
+    <tr><td>Swaption</td><td>Payer = N·A·Black/Bachelier(F<sub>swap</sub>, K, T, σ); payer − receiver = forward payer swap</td></tr>
+    <tr><td>Curve trade</td><td>N<sub>short-end</sub> = N<sub>long-end</sub> × DV01<sub>long</sub>/DV01<sub>short</sub>;  P&amp;L ≈ DV01<sub>leg</sub> × Δspread</td></tr>
+    <tr><td>Convertible</td><td>Parity = CR·S; conv. price = face/CR; premium = (P − parity)/parity; CB ≥ max(floor, parity)</td></tr>
+    <tr><td>TF tree</td><td>C ← e<sup>−(r+s)Δt</sup>E[C]; V − C ← e<sup>−rΔt</sup>E[V − C]; convert if CR·S &gt; V; call: V = max(call px, CR·S); put: V = max(V, put px)</td></tr>
+    <tr><td>Credit</td><td>λ ≈ s/(1 − R); S(t) = e<sup>−λt</sup>; PD(t₁,t₂) = S(t₁) − S(t₂); CDS CS01 ≈ N × risky annuity × 1bp</td></tr>
+    <tr><td>CVA / DVA</td><td>CVA = (1 − R) Σ DF(tᵢ)EE(tᵢ)[S(tᵢ₋₁) − S(tᵢ)];  DVA = (1 − R<sub>B</sub>) Σ DF·ENE·PD<sub>B</sub>;  quick: CVA ≈ EPE × s × annuity</td></tr>
+    <tr><td>FVA / MVA / KVA</td><td>FCA = Σ DF·EE·s<sub>F</sub>Δt;  MVA = Σ DF·E[IM]·(s<sub>F</sub> − s<sub>IM</sub>)Δt;  KVA = Σ DF·E[K]·h·Δt</td></tr>
+    <tr><td>SA-CCR</td><td>EAD = 1.4 × (RC + PFE); RC = max(V − C, 0) (unmargined)</td></tr>
+    <tr><td>Barrier parity</td><td>Knock-in + knock-out = vanilla. Discrete monitoring: H → H·e<sup>±0.5826σ√Δt</sup> (BGK)</td></tr>
+    <tr><td>Digital</td><td>Cash-or-nothing call = Q e<sup>−rT</sup>N(d₂); with skew: D = −∂C/∂K = BS digital − ν ∂σ/∂K</td></tr>
+    <tr><td>Asian (geometric)</td><td>Lognormal; effective σ<sub>G</sub> = σ√[(n+1)(2n+1)/(6n²)] → σ/√3 continuous</td></tr>
+    <tr><td>Quanto</td><td>F<sub>q</sub> = S e<sup>(r<sub>f</sub> − q − ρσ<sub>S</sub>σ<sub>X</sub>)T</sup>, discount at r<sub>d</sub></td></tr>
+    <tr><td>Variance swap</td><td>Payoff = N<sub>var</sub>(σ²<sub>R</sub> − K²); N<sub>var</sub> = N<sub>vega</sub>/(2K); K²<sub>var</sub> ≈ (2e<sup>rT</sup>/T)Σ Q(K)/K² ΔK</td></tr>
+    <tr><td>Breakeven</td><td>Breakeven yield move (bp) = (carry + roll in $) / DV01 — how far rates can move against you over the horizon before the trade loses</td></tr>
+  </table>
+  <p class="small">Conventions: rates decimal p.a.; vol decimal annualised (normal vol in bp/yr); DV01 positive for long duration; CS01 negative for long credit; vega per 1 vol point.</p>
+</section>
+
+<section class="chapter" id="sources">
+  <div class="kicker">Chapter 8</div>
+  <h1>Sources</h1>
+  <p class="small">Accessed 2026-10-12/13 unless marked. Tier: <b>primary</b> (regulator, exchange, company filing), <b>trade</b> (Risk.net, Bloomberg, trade press), <b>reference</b> (textbooks/papers, cited from training knowledge, not re-fetched this run). Every worked example in this guide is ILLUSTRATIVE and computed by <span class="mono">os/career/desks/_build/calc.py</span>.</p>
+  <h4>Regulation, market structure, benchmarks</h4>
+  <ol class="src">
+    <li>BCBS press release, "Capital treatment for bilateral counterparty credit risk finalised", 1 Jun 2011 — two-thirds of CCR losses from CVA. https://www.bis.org/press/p110601.htm — primary.</li>
+    <li>BCBS, "Review of the Credit Valuation Adjustment Risk Framework" (d325), 2015. https://www.bis.org/bcbs/publ/d325.pdf — primary.</li>
+    <li>BIS media release, "Basel Committee publishes final revisions to the CVA risk framework", 8 Jul 2020 (d507). https://www.bis.org/media-releases/20200708-basel-committee-publishes-final-revisions-credit-valuation-adjustment-risk-framework — primary.</li>
+    <li>ISDA/AFME, CRR III CVA position paper (SA-CVA multiplier 1, BA-CVA 0.65 scalar). https://www.isda.org/a/1pVgE/AFME-ISDA-CRR-III-CVA-Position-Paper.docx — trade.</li>
+    <li>EY, "Revised CVA framework" regulatory alert, July 2020 (BA-CVA/SA-CVA, 1 Jan 2023 Basel date). https://assets.ey.com/content/dam/ey-sites/ey-com/en_us/topics/banking-and-capital-markets/ey-revised-cva-framework-july-2020-regulatory-alert.pdf — trade.</li>
+    <li>BCBS, "The standardised approach for measuring counterparty credit risk exposures" (bcbs279), March 2014. https://www.bis.org/publ/bcbs279.htm — primary (reference; not re-fetched).</li>
+    <li>CME Group, SOFR futures contract specifications ($25/bp SR3; tick sizes). https://www.cmegroup.com/content/dam/cmegroup/education/files/sofr-futures-contract-specifications.pdf — primary.</li>
+    <li>Arnold &amp; Porter, "US Treasury Clearing: SEC Extends Compliance Dates", March 2025 (cash 31 Dec 2026; repo 30 Jun 2027). https://arnoldporter.com/en/perspectives/advisories/2025/03/us-treasury-clearing-sec-extends-compliance-dates — trade (law-firm summary of SEC action). Check sec.gov for any 2026 change.</li>
+    <li>FCA, "Remaining synthetic US dollar LIBOR settings – less than 1 month to go". https://www.fca.org.uk/news/news-stories/remaining-synthetic-us-dollar-libor-settings-less-1-month-go — primary; ICMA, "The cessation of synthetic US dollar LIBOR". https://icmagroup.org/assets/The-cessation-of-synthetic-US-dollar-LIBOR.pdf — trade.</li>
+    <li>Federal Reserve Bank of New York, SOFR reference-rate page (publication since 3 Apr 2018). https://www.newyorkfed.org/markets/reference-rates/sofr — primary (reference; not re-fetched). ISDA fallback spread adjustments (26.161bp 3m USD) — reference, not re-fetched.</li>
+  </ol>
+  <h4>Losses and case studies</h4>
+  <ol class="src" start="11">
+    <li>JPMorgan Chase, Form 8-K Q4 2013 earnings supplement: "$(1.5) billion loss … implementing a funding valuation adjustment (FVA) framework". https://www.sec.gov/Archives/edgar/data/0000019617/000001961714000025/a4q13erfexhibit992suppleme.htm — primary.</li>
+    <li>Risk.net, "JP Morgan takes $1.5 billion FVA loss". https://www.risk.net/derivatives/2322843/jp-morgan-takes-15-billion-fva-loss — trade.</li>
+    <li>HedgeCo, "Worst start ever for convertible bond arbitrage" (HFR −6.73% Jan–May 2005; Marin Capital). https://www.hedgeco.net/news/?p=3177 — trade; HedgeCo, Dow Jones Hedge Fund Index May 2005 (−2.50% May, −9.18% YTD). https://www.hedgeco.net/news/?p=3164 — trade.</li>
+    <li>Euromoney, "Hedge funds: how bad was it for you?" (GM/Kerkorian and convert arb, 2005). https://www.euromoney.com/article/27bjsstsqxhkmh1e1v1lp/banking/hedge-funds-how-bad-was-it-for-you — trade.</li>
+    <li>Hedgeweek, Hennessee: Convertible Arbitrage Index −11.25% in Sept 2008. https://www.hedgeweek.com/hedge-funds-decline-624-cent-worst-month-1998-says-hennessee/ — trade; Hedgeweek, Barclay index Sept–Oct 2008 (−20.45%). https://www.hedgeweek.com/barclay-hedge-fund-index-down-804-cent-two-month-losses-approach-15-cent/ — trade.</li>
+    <li>Risk.net, "Natixis's €260m hit blamed on big books and Kospi3 product". https://www.risk.net/derivatives/6229806/natixiss-eu260m-hit-linked-to-rapid-asia-expansion-and-kospi3-leverage — trade; Bloomberg, "Natixis $290 Million Korea Losses Part of ECB Scrutiny of Risk", 24 Jul 2019. https://www.bloomberg.com/news/articles/2019-07-24/natixis-290-million-korea-losses-part-of-ecb-scrutiny-of-risk — trade; Risk.net, "Natixis's VAR returns to earth after sale of autocallables". https://www.risk.net/risk-quantum/6635056/natixis-var-returns-to-earth-after-sale-of-autocallables — trade.</li>
+    <li>Risk.net, "Sunk by correlation" (investors long correlation; dealers short). https://www.risk.net/derivatives/1510599/sunk-by-correlation — trade.</li>
+    <li>SUERF Policy Note, "Putting out the NBFire: lessons from the UK's LDI crisis" (£37bn gilt sales vs ~£70bn calls). https://www.suerf.org/publications/suerf-policy-notes-and-briefs/putting-out-the-nbfire-lessons-from-the-uks-liability-driven-investment-crisis/ — trade/academic; Corporate Adviser, "LDI funds would have gone bust without action, says BoE". https://corporate-adviser.com/ldi-funds-would-have-gone-bust-without-action-says-boe/amp/ — trade. Bank of England market notice of 28 Sep 2022 (£5bn/day, 13 days, £65bn max) — primary, reported via the above; not fetched directly.</li>
+    <li>Barth, D. &amp; Kahn, R. J., "Hedge Funds and the Treasury Cash-Futures Disconnect", OFR Working Paper 21-01 (2021) — reference, not re-fetched.</li>
+  </ol>
+  <h4>Textbooks and papers (reference)</h4>
+  <ol class="src" start="20">
+    <li>Hull, J. C., <i>Options, Futures, and Other Derivatives</i> (Pearson) — forwards, futures, Treasury futures and CTD, swaps, Black-76, barrier/lookback/Asian formulas, convexity adjustments.</li>
+    <li>Gregory, J., <i>The xVA Challenge: Counterparty Risk, Funding, Collateral, Capital and Initial Margin</i> (Wiley) — exposure, CVA/DVA/FVA/MVA/KVA, SA-CCR, regulatory CVA.</li>
+    <li>Tsiveriotis, K. &amp; Fernandes, C. (1998), "Valuing convertible bonds with credit risk", <i>Journal of Fixed Income</i>.</li>
+    <li>Ayache, E., Forsyth, P. &amp; Vetzal, K. (2003), "Valuation of convertible bonds with credit risk", <i>Journal of Derivatives</i>.</li>
+    <li>Broadie, M., Glasserman, P. &amp; Kou, S. (1997), "A continuity correction for discrete barrier options", <i>Mathematical Finance</i>.</li>
+    <li>Demeterfi, K., Derman, E., Kamal, M. &amp; Zou, J. (1999), "More than you ever wanted to know about volatility swaps", Goldman Sachs Quantitative Strategies Research Notes.</li>
+    <li>Hagan, P. (2003), "Convexity conundrums: pricing CMS swaps, caps and floors", <i>Wilmott</i>; Hagan et al. (2002), "Managing smile risk" (SABR).</li>
+    <li>Dupire, B. (1994), "Pricing with a smile", <i>Risk</i>; Heston, S. (1993), <i>Review of Financial Studies</i>.</li>
+    <li>Goldman, M. B., Sosin, H. &amp; Gatto, M. A. (1979), "Path dependent options: buy at the low, sell at the high", <i>Journal of Finance</i>; Kemna, A. &amp; Vorst, A. (1990), <i>Journal of Banking &amp; Finance</i>.</li>
+    <li>Longstaff, F. &amp; Schwartz, E. (2001), "Valuing American options by simulation", <i>Review of Financial Studies</i>.</li>
+    <li>Hull, J. &amp; White, A. (2012), "The FVA debate", <i>Risk</i>.</li>
+  </ol>
+  <div class="box warn"><span class="label">What I could not source this run</span>
+  (1) The current status and dates of US "Basel III endgame" implementation of the revised CVA framework — check federalreserve.gov. (2) The Bank of England's final total gilt purchases under the 2022 programme (reported here only as "far less than £65bn"). (3) Specific Q1 2020 dividend-cancellation loss amounts at European dealers — mentioned without numbers. (4) Exact CME conversion factors for real deliverable bonds — the CTD example uses simplified maturities.</div>
+</section>
+
+</body>
+</html>

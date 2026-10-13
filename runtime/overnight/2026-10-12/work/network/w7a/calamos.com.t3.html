@@ -1,0 +1,1277 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>ESG Policy | Calamos Investments</title>
+    <link rel="canonical" href="https://www.calamos.com/about/calamos-sustainability/" />
+    
+    <link rel="icon" type="image/x-icon" href="https://www.calamos.com/favicon.ico" />
+
+
+
+<!-- RawHtmlBlock - Start -->
+<link rel="preconnect" href="https://cmp.osano.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&family=Oswald&family=Roboto:wght@100..900&display=swap" />
+<link rel="preconnect" href="https://use.fontawesome.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<!-- RawHtmlBlock - End -->
+<!-- RawHtmlBlock - Start -->
+<script>
+  window.dataLayer = window.dataLayer ||[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{
+    'ad_storage':'denied',
+    'analytics_storage':'denied',
+    'ad_user_data':'denied',
+    'ad_personalization':'denied',
+    'personalization_storage':'denied',
+    'functionality_storage':'granted',
+    'security_storage':'granted',
+    'wait_for_update': 500
+  });
+  gtag("set", "ads_data_redaction", true);
+  gtag("set", "url_passthrough",true);
+</script>
+
+<script src="https://cmp.osano.com/NyhswSuika/14063008-ec42-44ae-a968-61cf4afc1b07/osano.js"></script>
+<!-- RawHtmlBlock - End -->
+<!-- RawHtmlBlock - Start -->
+<script>(function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f); })(window, document, 'script', 'dataLayer', 'GTM-WW3KSS');</script>
+<!-- RawHtmlBlock - End -->
+<!-- RawHtmlBlock - Start -->
+<style>
+@media (max-width: 991.98px) {
+  header .bootstrap-select:not([class*="col-"]):not([class*="form-control"]):not(.input-group-btn) {
+    width: 100% !important;
+  }
+}
+
+@media (min-width: 992px) {
+  header .bootstrap-select:not([class*="col-"]):not([class*="form-control"]):not(.input-group-btn) {
+    width: 200px !important;
+  }
+header .bootstrap-select .selectpicker {
+    opacity: 1 !important;
+}
+}
+
+
+
+header .bootstrap-select > button {
+  border: none;
+  border-radius: 0.125rem;
+  text-transform: none;
+  color: #093c71bb !important;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+header .bootstrap-select > .dropdown-menu {
+  max-width: 100vw;
+}
+
+header .bs-searchbox input:focus {
+  font-size: 16px;
+}
+
+@media (min-width: var(--breakpoint-lg)) {
+  header .bootstrap-select > .dropdown-menu {
+    top: 4px !important;
+  }
+}
+
+header .bootstrap-select > .dropdown-menu li a {
+  width: 100%;
+  color: black;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+header .bootstrap-select > .dropdown-menu li a:active,
+header .bootstrap-select > .dropdown-menu li a.active {
+  color: white;
+}
+
+header .bootstrap-select > .dropdown-menu li a.dropdown-item {
+  border-bottom: 1px solid #bcbcbc;
+}
+
+@media (max-width: 991.89px) {
+  header .bootstrap-select > .dropdown-menu li a.dropdown-item {
+    white-space: unset;
+    text-wrap-style: pretty;
+  }
+}
+
+header .bootstrap-select {
+  padding: 10px;
+}
+
+@media (min-width: 768px) {
+  header .bootstrap-select {
+    padding: 10px 40px 10px 40px;
+  }
+}
+
+@media (min-width: 992px) {
+  header .bootstrap-select {
+    padding: 0;
+  }
+}
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      const select = document.querySelector('header .selectpicker');
+      $(select).on('loaded.bs.select', (e) => {
+        const btn = e.target.closest('.bootstrap-select').querySelector(':scope > button');
+        const inp = e.target.closest('.bootstrap-select').querySelector('input');
+        inp.placeholder = btn.getAttribute('aria-label');
+      });
+    });
+  });
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const reposition = (e) => {
+      // If the window is smaller than the large breakpoint, move .bootstrap-select into the first li of .utility-nav__nav-list
+      const bootstrapSelect = e.target.closest('.bootstrap-select');
+      const utilityNavList = document.querySelector('.utility-nav__nav-list');
+      if (window.innerWidth >= parseInt(getComputedStyle(document.documentElement).getPropertyValue('--breakpoint-lg').slice(0, -2))) {
+        const firstLi = utilityNavList.querySelector('li:first-child');
+        if (firstLi && bootstrapSelect.parentNode !== firstLi) {
+          firstLi.appendChild(bootstrapSelect);
+        }
+      } else { // Move .bootstrap-select before .main-nav__container in header
+        const mainNavContainer = document.querySelector('header .main-nav__container');
+        if (mainNavContainer && bootstrapSelect.parentNode !== mainNavContainer.parentNode) {
+          mainNavContainer.parentNode.insertBefore(bootstrapSelect, mainNavContainer);
+        }
+      }
+    };
+
+    setTimeout(() => {
+      const select = document.querySelector('header .selectpicker');
+      $(select).on('loaded.bs.select', (e) => {
+        reposition(e);
+        // Add an event listener for when the size of the window changes
+        window.addEventListener('resize', () => {
+          reposition(e);
+        });
+      });
+    });
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const focusScroll = (element) => {
+      element.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+    };
+
+    setTimeout(() => {
+      const select = document.querySelector('header .selectpicker');
+
+      const activeObserver = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+            const target = mutation.target;
+            if (target.classList.contains('active')) {
+              focusScroll(target);
+            }
+          }
+        });
+      });
+
+      const activeObserverConfig = { attributes: true };
+
+      const bsSelectChildrenObserver = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          if (mutation.type === 'childList') {
+            mutation.addedNodes.forEach((node) => {
+              if (node.classList && node.classList.contains('dropdown-menu')) {
+                console.log('Observing new inner dropdown menu');
+                node.querySelectorAll('a').forEach((a) => {
+                  activeObserver.observe(a, activeObserverConfig);
+                });
+              }
+            });
+          }
+        });
+      });
+
+      $(select).on('rendered.bs.select', (e) => {
+        setTimeout(() => {
+          bsSelectChildrenObserver.observe(document.querySelector('.bootstrap-select .dropdown-menu .inner'), { childList: true });
+        }, 100);
+      });
+    });
+  });
+</script>
+<!-- RawHtmlBlock - End -->
+<!-- RawHtmlBlock - Start -->
+<style>
+.utility-nav__nav-list > li .btn-contact-us {
+  background-color: transparent;
+  border-radius: 8px;
+  border: 1px solid white;
+  color: white;
+  padding: 6px 12px;
+  text-transform: none;
+}
+.utility-nav__nav-list > li .btn-contact-us:hover {
+  outline: 1px solid ivory;
+  color: ivory;
+}
+</style>
+<script>
+document.addEventListener(`DOMContentLoaded`, () => {
+  const utilNavContactUs = document.querySelector(`.utility-nav__nav-list>li>a[href="/contact-us/"]`);
+  if (!utilNavContactUs)
+    return;
+  utilNavContactUs.classList.add('btn', 'btn-contact-us');
+  utilNavContactUs.parentNode.parentNode.appendChild(utilNavContactUs.parentNode);
+});
+</script>
+<!-- RawHtmlBlock - End -->    <script>
+    window.addEventListener('DOMContentLoaded', function () {
+        // Dynamically set scrollbar width css variable
+        function getScrollbarWidth() {
+            const outer = document.createElement('div');
+            outer.style.visibility = 'hidden';
+            outer.style.overflow = 'scroll';
+
+            document.body.appendChild(outer);
+
+            const inner = document.createElement('div');
+            outer.appendChild(inner);
+
+            const scrollbarWidth = (outer.offsetWidth - inner.offsetWidth);
+            outer.parentNode.removeChild(outer);
+
+            return scrollbarWidth + 'px';
+        }
+
+        document.documentElement.style.setProperty('--scrollbar-width', getScrollbarWidth());
+
+        window.addEventListener('resize', function () {
+            document.documentElement.style.setProperty('--scrollbar-width', getScrollbarWidth());
+        });
+    });
+</script>
+
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&family=Oswald&family=Roboto:wght@100..900&display=swap">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.1/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+    <link rel="stylesheet" href="/static/calamos/css/main.css?v=v1kfchVMJbUj9iStskxgfzCU7ksYmlyROM5DdKiOy1Q">
+
+        
+<meta name="title" content="ESG Policy" />
+    <meta name="description" content="The impact of Environmental, Social and Governance (ESG) factors on our investment decision is at all times within the context of our commitment to our clients&#x2019; long-term best interests." />
+    <meta property="og:title" content="ESG Policy">
+    <meta property="og:description" content="The impact of Environmental, Social and Governance (ESG) factors on our investment decision is at all times within the context of our commitment to our clients&#x2019; long-term best interests.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://www.calamos.com/globalassets/media/images/chicago-office_1200x628_1223.jpg">
+    <meta property="og:url" content="https://www.calamos.com/about/calamos-sustainability/">
+
+    <!-- START: Raw Head Content -->
+    
+
+    <!-- END: Raw Head Content -->
+    
+    
+<script type="application/ld+json">{"@type":"Article","@context":"http://schema.org","headline":"ESG Policy","description":"The impact of Environmental, Social and Governance (ESG) factors on our investment decision is at all times within the context of our commitment to our clients’ long-term best interests. ","datePublished":"2019-02-18","dateModified":"2019-02-18","mainEntityOfPage":"https://www.calamos.com/about/calamos-sustainability/","publisher":{"@type":"Organization","name":"Calamos Investments","email":"info@calamos.com","address":{"@type":"PostalAddress","streetAddress":"2020 Calamos Court","addressLocality":"Naperville","addressRegion":"IL","postalCode":"60563-2787","addressCountry":"USA"},"telephone":"630-245-7200","Url":"https://www.calamos.com/about/calamos-sustainability/","logo":{"@type":"ImageObject","height":63,"width":300,"url":"https://www.calamos.com/static/calamos/images/calamos-logo-blue.png"},"sameAs":["https://www.linkedin.com/company/calamos-investments","https://twitter.com/calamos","https://www.facebook.com/Calamos","https://www.youtube.com/user/CalamosInvestments"]},"copyrightHolder":{"@type":"Organization","name":"Calamos Investments","email":"info@calamos.com","address":{"@type":"PostalAddress","streetAddress":"2020 Calamos Court","addressLocality":"Naperville","addressRegion":"IL","postalCode":"60563-2787","addressCountry":"USA"},"telephone":"630-245-7200","Url":"https://www.calamos.com/about/calamos-sustainability/","logo":{"@type":"ImageObject","height":63,"width":300,"url":"https://www.calamos.com/static/calamos/images/calamos-logo-blue.png"},"sameAs":["https://www.linkedin.com/company/calamos-investments","https://twitter.com/calamos","https://www.facebook.com/Calamos","https://www.youtube.com/user/CalamosInvestments"]},"isFamilyFriendly":true,"author":{"@type":"Person","name":"Calamos Investments"},"sameAs":["https://www.linkedin.com/company/calamos-investments","https://twitter.com/calamos","https://www.facebook.com/Calamos","https://www.youtube.com/user/CalamosInvestments"],"image":{"@type":"ImageObject","url":"https://www.calamos.com/globalassets/media/images/chicago-office_1200x628_1223.jpg"}}</script>
+
+
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.18/css/bootstrap-select.min.css" integrity="sha512-ARJR74swou2y0Q2V9k0GbzQ/5vJ2RBSoCWokg4zkfM29Fb3vZEQyv0iWBMW/yvKgyHSR/7D64pFMmU8nYmbRkg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <script>
+!function(T,l,y){var S=T.location,k="script",D="instrumentationKey",C="ingestionendpoint",I="disableExceptionTracking",E="ai.device.",b="toLowerCase",w="crossOrigin",N="POST",e="appInsightsSDK",t=y.name||"appInsights";(y.name||T[e])&&(T[e]=t);var n=T[t]||function(d){var g=!1,f=!1,m={initialize:!0,queue:[],sv:"5",version:2,config:d};function v(e,t){var n={},a="Browser";return n[E+"id"]=a[b](),n[E+"type"]=a,n["ai.operation.name"]=S&&S.pathname||"_unknown_",n["ai.internal.sdkVersion"]="javascript:snippet_"+(m.sv||m.version),{time:function(){var e=new Date;function t(e){var t=""+e;return 1===t.length&&(t="0"+t),t}return e.getUTCFullYear()+"-"+t(1+e.getUTCMonth())+"-"+t(e.getUTCDate())+"T"+t(e.getUTCHours())+":"+t(e.getUTCMinutes())+":"+t(e.getUTCSeconds())+"."+((e.getUTCMilliseconds()/1e3).toFixed(3)+"").slice(2,5)+"Z"}(),iKey:e,name:"Microsoft.ApplicationInsights."+e.replace(/-/g,"")+"."+t,sampleRate:100,tags:n,data:{baseData:{ver:2}}}}var h=d.url||y.src;if(h){function a(e){var t,n,a,i,r,o,s,c,u,p,l;g=!0,m.queue=[],f||(f=!0,t=h,s=function(){var e={},t=d.connectionString;if(t)for(var n=t.split(";"),a=0;a<n.length;a++){var i=n[a].split("=");2===i.length&&(e[i[0][b]()]=i[1])}if(!e[C]){var r=e.endpointsuffix,o=r?e.location:null;e[C]="https://"+(o?o+".":"")+"dc."+(r||"services.visualstudio.com")}return e}(),c=s[D]||d[D]||"",u=s[C],p=u?u+"/v2/track":d.endpointUrl,(l=[]).push((n="SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details)",a=t,i=p,(o=(r=v(c,"Exception")).data).baseType="ExceptionData",o.baseData.exceptions=[{typeName:"SDKLoadFailed",message:n.replace(/\./g,"-"),hasFullStack:!1,stack:n+"\nSnippet failed to load ["+a+"] -- Telemetry is disabled\nHelp Link: https://go.microsoft.com/fwlink/?linkid=2128109\nHost: "+(S&&S.pathname||"_unknown_")+"\nEndpoint: "+i,parsedStack:[]}],r)),l.push(function(e,t,n,a){var i=v(c,"Message"),r=i.data;r.baseType="MessageData";var o=r.baseData;return o.message='AI (Internal): 99 message:"'+("SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details) ("+n+")").replace(/\"/g,"")+'"',o.properties={endpoint:a},i}(0,0,t,p)),function(e,t){if(JSON){var n=T.fetch;if(n&&!y.useXhr)n(t,{method:N,body:JSON.stringify(e),mode:"cors"});else if(XMLHttpRequest){var a=new XMLHttpRequest;a.open(N,t),a.setRequestHeader("Content-type","application/json"),a.send(JSON.stringify(e))}}}(l,p))}function i(e,t){f||setTimeout(function(){!t&&m.core||a()},500)}var e=function(){var n=l.createElement(k);n.src=h;var e=y[w];return!e&&""!==e||"undefined"==n[w]||(n[w]=e),n.onload=i,n.onerror=a,n.onreadystatechange=function(e,t){"loaded"!==n.readyState&&"complete"!==n.readyState||i(0,t)},n}();y.ld<0?l.getElementsByTagName("head")[0].appendChild(e):setTimeout(function(){l.getElementsByTagName(k)[0].parentNode.appendChild(e)},y.ld||0)}try{m.cookie=l.cookie}catch(p){}function t(e){for(;e.length;)!function(t){m[t]=function(){var e=arguments;g||m.queue.push(function(){m[t].apply(m,e)})}}(e.pop())}var n="track",r="TrackPage",o="TrackEvent";t([n+"Event",n+"PageView",n+"Exception",n+"Trace",n+"DependencyData",n+"Metric",n+"PageViewPerformance","start"+r,"stop"+r,"start"+o,"stop"+o,"addTelemetryInitializer","setAuthenticatedUserContext","clearAuthenticatedUserContext","flush"]),m.SeverityLevel={Verbose:0,Information:1,Warning:2,Error:3,Critical:4};var s=(d.extensionConfig||{}).ApplicationInsightsAnalytics||{};if(!0!==d[I]&&!0!==s[I]){var c="onerror";t(["_"+c]);var u=T[c];T[c]=function(e,t,n,a,i){var r=u&&u(e,t,n,a,i);return!0!==r&&m["_"+c]({message:e,url:t,lineNumber:n,columnNumber:a,error:i}),r},d.autoExceptionInstrumented=!0}return m}(y.cfg);function a(){y.onInit&&y.onInit(n)}(T[t]=n).queue&&0===n.queue.length?(n.queue.push(a),n.trackPageView({})):a()}(window,document,{src: "https://js.monitor.azure.com/scripts/b/ai.2.gbl.min.js", crossOrigin: "anonymous", cfg: {connectionString: 'InstrumentationKey=ac359df0-9cd2-4803-bffb-ddc5556dc940;IngestionEndpoint=https://eastus-8.in.applicationinsights.azure.com/;LiveEndpoint=https://eastus.livediagnostics.monitor.azure.com/;ApplicationId=a962dc98-7060-48a4-8108-65b0c3be4974', disableCookiesUsage: false }});
+</script>
+
+    <style>
+        
+    </style>
+</head>
+
+
+<body class="standardpage l-body off-canvas-right" data-off-canvas-breakpoint="992">
+    
+    <!-- START: Raw Body Content -->
+    
+
+    <!-- END: Raw Body Content -->
+
+    
+    
+    
+
+
+
+<div class="l-surround">
+    <div class="container position-relative">
+        <a href="#siteMain" class="skip-link">Skip to main content</a>
+    </div>
+
+    
+<header class="main-header l-header slide-over-transition">
+    <div class="main-nav__bar">
+        <div class="l-header__elements">
+            
+<div class="utility-nav__nav-bar d-none d-lg-block">
+    <div class="utility-nav__container container">
+        <div class="js-utility-nav-desktop-parking">
+            <nav id="utilityNav" class="utility-nav">
+                    <ul class="utility-nav__nav-list">
+                            <li>
+
+
+
+
+
+<select id="searchable-links-select-30319-865d0495-e30d-46ae-89de-bd34e066b124" class="selectpicker d-lg-block" data-live-search="true" title="Fund and ticker search" data-style="btn-light px-2 py-1 text-dark" data-size="10" data-live-search-placeholder="Search by Fund Name or Ticker">
+        <option data-href="/funds/etf/calamos-autocallable-income-caie/" data-target="" data-tokens="CAIE &#x2013; Autocallable Income ETF">CAIE &#x2013; Autocallable Income ETF</option>
+        <option data-href="/funds/etf/calamos-autocallable-growth-cage/" data-target="" data-tokens="CAGE &#x2013; Autocallable Growth ETF">CAGE &#x2013; Autocallable Growth ETF</option>
+        <option data-href="/funds/etf/calamos-nasdaq-autocallable-income-caiq/" data-target="" data-tokens="CAIQ &#x2013; Nasdaq Autocallable Income ETF">CAIQ &#x2013; Nasdaq Autocallable Income ETF</option>
+        <option data-href="/funds/etf/calamos-timpani-active-smid-growth-ctag/" data-target="" data-tokens="CTAG &#x2013; Timpani Active SMID Growth ETF">CTAG &#x2013; Timpani Active SMID Growth ETF</option>
+        <option data-href="/funds/etf/calamos-active-hedged-equity-chdg/" data-target="" data-tokens="CHDG &#x2013; Active Hedged Equity ETF">CHDG &#x2013; Active Hedged Equity ETF</option>
+        <option data-href="/funds/etf/calamos-tax-aware-collateral-cbox/" data-target="" data-tokens="CBOX &#x2013; Tax-Aware Collateral ETF">CBOX &#x2013; Tax-Aware Collateral ETF</option>
+        <option data-href="/funds/etf/calamos-laddered-sp-500-structured-alt-protection-cpsl/" data-target="" data-tokens="CPSL &#x2013; Laddered S&amp;P 500 Structured Alt Protection ETF">CPSL &#x2013; Laddered S&amp;P 500 Structured Alt Protection ETF</option>
+        <option data-href="/funds/etf/calamos-russell-2000-structured-alt-protection-etf-january-cpry/" data-target="" data-tokens="CPRY &#x2013; Russell 2000 Structured Alt Protection ETF &#x2013; January">CPRY &#x2013; Russell 2000 Structured Alt Protection ETF &#x2013; January</option>
+        <option data-href="/funds/etf/calamos-russell-2000-structured-alt-protection-etf-july-cprj/" data-target="" data-tokens="CPRJ &#x2013; Russell 2000 Structured Alt Protection ETF &#x2013; July">CPRJ &#x2013; Russell 2000 Structured Alt Protection ETF &#x2013; July</option>
+        <option data-href="/funds/etf/calamos-sp-500-structured-alt-protection-etf-may-cpsm/" data-target="" data-tokens="CPSM &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; May">CPSM &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; May</option>
+        <option data-href="/funds/etf/calamos-bitcoin-80-series-structured-alt-protection-etf-january-cbtj/" data-target="" data-tokens="CBTJ &#x2013; Bitcoin 80 Series Structured Alt Protection ETF &#x2013; January">CBTJ &#x2013; Bitcoin 80 Series Structured Alt Protection ETF &#x2013; January</option>
+        <option data-href="/funds/etf/calamos-nasdaq-100-structured-alt-protection-etf-june-cpnj/" data-target="" data-tokens="CPNJ &#x2013; Nasdaq-100 Structured Alt Protection ETF &#x2013; June">CPNJ &#x2013; Nasdaq-100 Structured Alt Protection ETF &#x2013; June</option>
+        <option data-href="/funds/etf/calamos-sp-500-structured-alt-protection-etf-december-cpsd/" data-target="" data-tokens="CPSD &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; December">CPSD &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; December</option>
+        <option data-href="/funds/etf/calamos-bitcoin-structured-alt-protection-etf-january-cboj/" data-target="" data-tokens="CBOJ &#x2013; Bitcoin Structured Alt Protection ETF &#x2013; January">CBOJ &#x2013; Bitcoin Structured Alt Protection ETF &#x2013; January</option>
+        <option data-href="/funds/etf/calamos-sp-500-structured-alt-protection-etf-august-cpsa/" data-target="" data-tokens="CPSA &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; August">CPSA &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; August</option>
+        <option data-href="/funds/etf/calamos-sp-500-structured-alt-protection-etf-july-cpsj/" data-target="" data-tokens="CPSJ &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; July">CPSJ &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; July</option>
+        <option data-href="/funds/etf/calamos-nasdaq-equity-and-income-canq/" data-target="" data-tokens="CANQ &#x2013; Nasdaq Equity &amp; Income ETF">CANQ &#x2013; Nasdaq Equity &amp; Income ETF</option>
+        <option data-href="/funds/etf/calamos-russell-2000-structured-alt-protection-etf-october-cpro/" data-target="" data-tokens="CPRO &#x2013; Russell 2000 Structured Alt Protection ETF &#x2013; October">CPRO &#x2013; Russell 2000 Structured Alt Protection ETF &#x2013; October</option>
+        <option data-href="/funds/etf/calamos-nasdaq-100-structured-alt-protection-etf-september-cpns/" data-target="" data-tokens="CPNS &#x2013; Nasdaq-100 Structured Alt Protection ETF &#x2013; September">CPNS &#x2013; Nasdaq-100 Structured Alt Protection ETF &#x2013; September</option>
+        <option data-href="/funds/etf/calamos-sp-500-structured-alt-protection-etf-september-cpst/" data-target="" data-tokens="CPST &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; September">CPST &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; September</option>
+        <option data-href="/funds/etf/calamos-bitcoin-90-series-structured-alt-protection-etf-january-cbxj/" data-target="" data-tokens="CBXJ &#x2013; Bitcoin 90 Series Structured Alt Protection ETF &#x2013; January">CBXJ &#x2013; Bitcoin 90 Series Structured Alt Protection ETF &#x2013; January</option>
+        <option data-href="/funds/etf/calamos-cef-income-and-arbitrage-ccef/" data-target="" data-tokens="CCEF &#x2013; CEF Income &amp; Arbitrage ETF">CCEF &#x2013; CEF Income &amp; Arbitrage ETF</option>
+        <option data-href="/funds/etf/calamos-sp-500-structured-alt-protection-etf-february-cpsf/" data-target="" data-tokens="CPSF &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; February">CPSF &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; February</option>
+        <option data-href="/funds/etf/calamos-antetokounmpo-global-sustainable-equities-sroi/" data-target="" data-tokens="SROI &#x2013; Calamos Antetokounmpo Global Sustainable Equities ETF">SROI &#x2013; Calamos Antetokounmpo Global Sustainable Equities ETF</option>
+        <option data-href="/funds/etf/calamos-sp-500-structured-alt-protection-etf-march-cpsr/" data-target="" data-tokens="CPSR &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; March">CPSR &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; March</option>
+        <option data-href="/funds/etf/calamos-sp-500-structured-alt-protection-etf-january-cpsy/" data-target="" data-tokens="CPSY &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; January">CPSY &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; January</option>
+        <option data-href="/funds/etf/calamos-nasdaq-100-structured-alt-protection-etf-december-cpnq/" data-target="" data-tokens="CPNQ &#x2013; Nasdaq-100 Structured Alt Protection ETF &#x2013; December">CPNQ &#x2013; Nasdaq-100 Structured Alt Protection ETF &#x2013; December</option>
+        <option data-href="/funds/etf/calamos-sp-500-structured-alt-protection-etf-october-cpso/" data-target="" data-tokens="CPSO &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; October">CPSO &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; October</option>
+        <option data-href="/funds/etf/calamos-nasdaq-100-structured-alt-protection-etf-march-cpnm/" data-target="" data-tokens="CPNM &#x2013; Nasdaq-100 Structured Alt Protection ETF &#x2013; March">CPNM &#x2013; Nasdaq-100 Structured Alt Protection ETF &#x2013; March</option>
+        <option data-href="/funds/etf/calamos-sp-500-structured-alt-protection-etf-november-cpsn/" data-target="" data-tokens="CPSN &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; November">CPSN &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; November</option>
+        <option data-href="/funds/etf/calamos-convertible-equity-alternative-cvrt/" data-target="" data-tokens="CVRT &#x2013; Convertible Equity Alternative ETF">CVRT &#x2013; Convertible Equity Alternative ETF</option>
+        <option data-href="/funds/etf/calamos-bitcoin-90-series-structured-alt-protection-etf-july-cbxy/" data-target="" data-tokens="CBXY &#x2013; Bitcoin 90 Series Structured Alt Protection ETF &#x2013; July">CBXY &#x2013; Bitcoin 90 Series Structured Alt Protection ETF &#x2013; July</option>
+        <option data-href="/funds/etf/calamos-sp-500-structured-alt-protection-etf-april-cpsp/" data-target="" data-tokens="CPSP &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; April">CPSP &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; April</option>
+        <option data-href="/funds/etf/calamos-bitcoin-80-series-structured-alt-protection-etf-july-cbty/" data-target="" data-tokens="CBTY &#x2013; Bitcoin 80 Series Structured Alt Protection ETF &#x2013; July">CBTY &#x2013; Bitcoin 80 Series Structured Alt Protection ETF &#x2013; July</option>
+        <option data-href="/funds/etf/calamos-russell-2000-structured-alt-protection-etf-april-cpra/" data-target="" data-tokens="CPRA &#x2013; Russell 2000 Structured Alt Protection ETF &#x2013; April">CPRA &#x2013; Russell 2000 Structured Alt Protection ETF &#x2013; April</option>
+        <option data-href="/funds/etf/calamos-bitcoin-90-series-structured-alt-protection-etf-april-cbxa/" data-target="" data-tokens="CBXA &#x2013; Bitcoin 90 Series Structured Alt Protection ETF &#x2013; April">CBXA &#x2013; Bitcoin 90 Series Structured Alt Protection ETF &#x2013; April</option>
+        <option data-href="/funds/etf/calamos-bitcoin-structured-alt-protection-etf-july-cboy/" data-target="" data-tokens="CBOY &#x2013; Bitcoin Structured Alt Protection ETF &#x2013; July">CBOY &#x2013; Bitcoin Structured Alt Protection ETF &#x2013; July</option>
+        <option data-href="/funds/etf/calamos-bitcoin-structured-alt-protection-etf-april-cboa/" data-target="" data-tokens="CBOA &#x2013; Bitcoin Structured Alt Protection ETF &#x2013; April">CBOA &#x2013; Bitcoin Structured Alt Protection ETF &#x2013; April</option>
+        <option data-href="/funds/etf/calamos-sp-500-structured-alt-protection-etf-june-cpsu/" data-target="" data-tokens="CPSU &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; June">CPSU &#x2013; S&amp;P 500 Structured Alt Protection ETF &#x2013; June</option>
+        <option data-href="/funds/etf/calamos-bitcoin-80-series-structured-alt-protection-etf-april-cbta/" data-target="" data-tokens="CBTA &#x2013; Bitcoin 80 Series Structured Alt Protection ETF &#x2013; April">CBTA &#x2013; Bitcoin 80 Series Structured Alt Protection ETF &#x2013; April</option>
+        <option data-href="/funds/etf/calamos-bitcoin-structured-alt-protection-etf-october-cboo/" data-target="" data-tokens="CBOO &#x2013; Bitcoin Structured Alt Protection ETF &#x2013; October">CBOO &#x2013; Bitcoin Structured Alt Protection ETF &#x2013; October</option>
+        <option data-href="/funds/etf/calamos-bitcoin-90-series-structured-alt-protection-etf-october-cbxo/" data-target="" data-tokens="CBXO &#x2013; Bitcoin 90 Series Structured Alt Protection ETF &#x2013; October">CBXO &#x2013; Bitcoin 90 Series Structured Alt Protection ETF &#x2013; October</option>
+        <option data-href="/funds/etf/calamos-bitcoin-80-series-structured-alt-protection-etf-october-cbto/" data-target="" data-tokens="CBTO &#x2013; Bitcoin 80 Series Structured Alt Protection ETF &#x2013; October">CBTO &#x2013; Bitcoin 80 Series Structured Alt Protection ETF &#x2013; October</option>
+        <option data-href="/funds/etf/calamos-laddered-bitcoin-structured-alt-protection-cbol/" data-target="" data-tokens="CBOL &#x2013; Laddered Bitcoin Structured Alt Protection ETF">CBOL &#x2013; Laddered Bitcoin Structured Alt Protection ETF</option>
+        <option data-href="/funds/etf/calamos-laddered-bitcoin-90-series-structured-alt-protection-cbxl/" data-target="" data-tokens="CBXL &#x2013; Laddered Bitcoin 90 Series Structured Alt Protection ETF">CBXL &#x2013; Laddered Bitcoin 90 Series Structured Alt Protection ETF</option>
+        <option data-href="/funds/etf/calamos-laddered-bitcoin-80-series-structured-alt-protection-cbtl/" data-target="" data-tokens="CBTL &#x2013; Laddered Bitcoin 80 Series Structured Alt Protection ETF">CBTL &#x2013; Laddered Bitcoin 80 Series Structured Alt Protection ETF</option>
+        <option data-href="https://www.acprivatemarkets.com/funds/capix/" data-target="_blank" data-tokens="CAPIX &#x2013; Calamos Aksia Alternative Credit and Income Fund Class I">CAPIX &#x2013; Calamos Aksia Alternative Credit and Income Fund Class I</option>
+        <option data-href="https://www.acprivatemarkets.com/funds/caphx/" data-target="_blank" data-tokens="CAPHX &#x2013; Calamos Aksia Alternative Credit and Income Fund Class A">CAPHX &#x2013; Calamos Aksia Alternative Credit and Income Fund Class A</option>
+        <option data-href="https://www.acprivatemarkets.com/funds/capgx/" data-target="_blank" data-tokens="CAPGX &#x2013; Calamos Aksia Alternative Credit and Income Fund Class C">CAPGX &#x2013; Calamos Aksia Alternative Credit and Income Fund Class C</option>
+        <option data-href="https://www.acprivatemarkets.com/funds/capvx/" data-target="_blank" data-tokens="CAPVX &#x2013; Calamos Aksia Private Equity and Alternatives Fund Class I">CAPVX &#x2013; Calamos Aksia Private Equity and Alternatives Fund Class I</option>
+        <option data-href="https://www.acprivatemarkets.com/funds/caahx/" data-target="_blank" data-tokens="CAAHX &#x2013; Calamos Aksia Private Equity and Alternatives Fund Class A">CAAHX &#x2013; Calamos Aksia Private Equity and Alternatives Fund Class A</option>
+        <option data-href="https://www.acprivatemarkets.com/funds/caccx/" data-target="_blank" data-tokens="CACCX &#x2013; Calamos Aksia Private Equity and Alternatives Fund Class C">CACCX &#x2013; Calamos Aksia Private Equity and Alternatives Fund Class C</option>
+        <option data-href="https://www.acprivatemarkets.com/funds/hedgx/" data-target="_blank" data-tokens="HEDGX &#x2013; Calamos Aksia Hedged Strategies Fund Class I">HEDGX &#x2013; Calamos Aksia Hedged Strategies Fund Class I</option>
+        <option data-href="https://www.acprivatemarkets.com/funds/hedax/" data-target="_blank" data-tokens="HEDAX &#x2013; Calamos Aksia Hedged Strategies Fund Class A">HEDAX &#x2013; Calamos Aksia Hedged Strategies Fund Class A</option>
+        <option data-href="https://www.acprivatemarkets.com/funds/hedcx/" data-target="_blank" data-tokens="HEDCX &#x2013; Calamos Aksia Hedged Strategies Fund Class C">HEDCX &#x2013; Calamos Aksia Hedged Strategies Fund Class C</option>
+        <option data-href="/funds/mutual/market-neutral-income-cmnix/" data-target="" data-tokens="CMNIX &#x2013; Market Neutral Income Fund Class I">CMNIX &#x2013; Market Neutral Income Fund Class I</option>
+        <option data-href="/funds/mutual/market-neutral-income-cvsix/" data-target="" data-tokens="CVSIX &#x2013; Market Neutral Income Fund Class A">CVSIX &#x2013; Market Neutral Income Fund Class A</option>
+        <option data-href="/funds/mutual/market-neutral-income-cvscx/" data-target="" data-tokens="CVSCX &#x2013; Market Neutral Income Fund Class C">CVSCX &#x2013; Market Neutral Income Fund Class C</option>
+        <option data-href="/funds/mutual/market-neutral-income-cvsox/" data-target="" data-tokens="CVSOX &#x2013; Market Neutral Income Fund Class R6">CVSOX &#x2013; Market Neutral Income Fund Class R6</option>
+        <option data-href="/funds/mutual/growth-and-income-cgiix/" data-target="" data-tokens="CGIIX &#x2013; Growth and Income Fund Class I">CGIIX &#x2013; Growth and Income Fund Class I</option>
+        <option data-href="/funds/mutual/growth-and-income-cvtrx/" data-target="" data-tokens="CVTRX &#x2013; Growth and Income Fund Class A">CVTRX &#x2013; Growth and Income Fund Class A</option>
+        <option data-href="/funds/mutual/growth-and-income-cvtcx/" data-target="" data-tokens="CVTCX &#x2013; Growth and Income Fund Class C">CVTCX &#x2013; Growth and Income Fund Class C</option>
+        <option data-href="/funds/mutual/growth-and-income-cgiox/" data-target="" data-tokens="CGIOX &#x2013; Growth and Income Fund Class R6">CGIOX &#x2013; Growth and Income Fund Class R6</option>
+        <option data-href="/funds/mutual/growth-cgrix/" data-target="" data-tokens="CGRIX &#x2013; Growth Fund Class I">CGRIX &#x2013; Growth Fund Class I</option>
+        <option data-href="/funds/mutual/growth-cvgrx/" data-target="" data-tokens="CVGRX &#x2013; Growth Fund Class A">CVGRX &#x2013; Growth Fund Class A</option>
+        <option data-href="/funds/mutual/growth-cvgcx/" data-target="" data-tokens="CVGCX &#x2013; Growth Fund Class C">CVGCX &#x2013; Growth Fund Class C</option>
+        <option data-href="/funds/mutual/phineus-long-short-cplix/" data-target="" data-tokens="CPLIX &#x2013; Phineus Long/Short Fund Class I">CPLIX &#x2013; Phineus Long/Short Fund Class I</option>
+        <option data-href="/funds/mutual/phineus-long-short-cplsx/" data-target="" data-tokens="CPLSX &#x2013; Phineus Long/Short Fund Class A">CPLSX &#x2013; Phineus Long/Short Fund Class A</option>
+        <option data-href="/funds/mutual/phineus-long-short-cpclx/" data-target="" data-tokens="CPCLX &#x2013; Phineus Long/Short Fund Class C">CPCLX &#x2013; Phineus Long/Short Fund Class C</option>
+        <option data-href="/funds/mutual/convertible-cicvx/" data-target="" data-tokens="CICVX &#x2013; Convertible Fund Class I">CICVX &#x2013; Convertible Fund Class I</option>
+        <option data-href="/funds/mutual/convertible-ccvix/" data-target="" data-tokens="CCVIX &#x2013; Convertible Fund Class A">CCVIX &#x2013; Convertible Fund Class A</option>
+        <option data-href="/funds/mutual/convertible-ccvcx/" data-target="" data-tokens="CCVCX &#x2013; Convertible Fund Class C">CCVCX &#x2013; Convertible Fund Class C</option>
+        <option data-href="/funds/mutual/hedged-equity-cihex/" data-target="" data-tokens="CIHEX &#x2013; Hedged Equity Fund Class I">CIHEX &#x2013; Hedged Equity Fund Class I</option>
+        <option data-href="/funds/mutual/hedged-equity-cahex/" data-target="" data-tokens="CAHEX &#x2013; Hedged Equity Fund Class A">CAHEX &#x2013; Hedged Equity Fund Class A</option>
+        <option data-href="/funds/mutual/hedged-equity-cchex/" data-target="" data-tokens="CCHEX &#x2013; Hedged Equity Fund Class C">CCHEX &#x2013; Hedged Equity Fund Class C</option>
+        <option data-href="/funds/mutual/timpani-small-cap-ctsix/" data-target="" data-tokens="CTSIX &#x2013; Timpani Small Cap Growth Fund Class I">CTSIX &#x2013; Timpani Small Cap Growth Fund Class I</option>
+        <option data-href="/funds/mutual/timpani-small-cap-ctasx/" data-target="" data-tokens="CTASX &#x2013; Timpani Small Cap Growth Fund Class A">CTASX &#x2013; Timpani Small Cap Growth Fund Class A</option>
+        <option data-href="/funds/mutual/timpani-small-cap-ctcsx/" data-target="" data-tokens="CTCSX &#x2013; Timpani Small Cap Growth Fund Class C">CTCSX &#x2013; Timpani Small Cap Growth Fund Class C</option>
+        <option data-href="/funds/mutual/timpani-small-cap-ctsox/" data-target="" data-tokens="CTSOX &#x2013; Timpani Small Cap Growth Fund Class R6">CTSOX &#x2013; Timpani Small Cap Growth Fund Class R6</option>
+        <option data-href="/funds/mutual/evolving-world-growth-cnwix/" data-target="" data-tokens="CNWIX &#x2013; Evolving World Growth Fund Class I">CNWIX &#x2013; Evolving World Growth Fund Class I</option>
+        <option data-href="/funds/mutual/evolving-world-growth-cnwgx/" data-target="" data-tokens="CNWGX &#x2013; Evolving World Growth Fund Class A">CNWGX &#x2013; Evolving World Growth Fund Class A</option>
+        <option data-href="/funds/mutual/evolving-world-growth-cnwdx/" data-target="" data-tokens="CNWDX &#x2013; Evolving World Growth Fund Class C">CNWDX &#x2013; Evolving World Growth Fund Class C</option>
+        <option data-href="/funds/mutual/global-opportunities-cgcix/" data-target="" data-tokens="CGCIX &#x2013; Global Opportunities Fund Class I">CGCIX &#x2013; Global Opportunities Fund Class I</option>
+        <option data-href="/funds/mutual/global-opportunities-cvlox/" data-target="" data-tokens="CVLOX &#x2013; Global Opportunities Fund Class A">CVLOX &#x2013; Global Opportunities Fund Class A</option>
+        <option data-href="/funds/mutual/global-opportunities-cvlcx/" data-target="" data-tokens="CVLCX &#x2013; Global Opportunities Fund Class C">CVLCX &#x2013; Global Opportunities Fund Class C</option>
+        <option data-href="/funds/mutual/international-growth-cigix/" data-target="" data-tokens="CIGIX &#x2013; International Growth Fund Class I">CIGIX &#x2013; International Growth Fund Class I</option>
+        <option data-href="/funds/mutual/international-growth-cigrx/" data-target="" data-tokens="CIGRX &#x2013; International Growth Fund Class A">CIGRX &#x2013; International Growth Fund Class A</option>
+        <option data-href="/funds/mutual/international-growth-cigcx/" data-target="" data-tokens="CIGCX &#x2013; International Growth Fund Class C">CIGCX &#x2013; International Growth Fund Class C</option>
+        <option data-href="/funds/mutual/international-growth-cigox/" data-target="" data-tokens="CIGOX &#x2013; International Growth Fund Class R6">CIGOX &#x2013; International Growth Fund Class R6</option>
+        <option data-href="/funds/mutual/global-equity-cigex/" data-target="" data-tokens="CIGEX &#x2013; Global Equity Fund Class I">CIGEX &#x2013; Global Equity Fund Class I</option>
+        <option data-href="/funds/mutual/global-equity-cagex/" data-target="" data-tokens="CAGEX &#x2013; Global Equity Fund Class A">CAGEX &#x2013; Global Equity Fund Class A</option>
+        <option data-href="/funds/mutual/global-equity-ccgex/" data-target="" data-tokens="CCGEX &#x2013; Global Equity Fund Class C">CCGEX &#x2013; Global Equity Fund Class C</option>
+        <option data-href="/funds/mutual/global-equity-cgeox/" data-target="" data-tokens="CGEOX &#x2013; Global Equity Fund Class R6">CGEOX &#x2013; Global Equity Fund Class R6</option>
+        <option data-href="/funds/mutual/global-convertible-cxgcx/" data-target="" data-tokens="CXGCX &#x2013; Global Convertible Fund Class I">CXGCX &#x2013; Global Convertible Fund Class I</option>
+        <option data-href="/funds/mutual/global-convertible-cagcx/" data-target="" data-tokens="CAGCX &#x2013; Global Convertible Fund Class A">CAGCX &#x2013; Global Convertible Fund Class A</option>
+        <option data-href="/funds/mutual/global-convertible-ccgcx/" data-target="" data-tokens="CCGCX &#x2013; Global Convertible Fund Class C">CCGCX &#x2013; Global Convertible Fund Class C</option>
+        <option data-href="/funds/mutual/short-term-bond-cstix/" data-target="" data-tokens="CSTIX &#x2013; Short-Term Bond Fund Class I">CSTIX &#x2013; Short-Term Bond Fund Class I</option>
+        <option data-href="/funds/mutual/short-term-bond-cstbx/" data-target="" data-tokens="CSTBX &#x2013; Short-Term Bond Fund Class A">CSTBX &#x2013; Short-Term Bond Fund Class A</option>
+        <option data-href="/funds/mutual/select-cvaix/" data-target="" data-tokens="CVAIX - Select Fund Class I">CVAIX - Select Fund Class I</option>
+        <option data-href="/funds/mutual/select-cvaax/" data-target="" data-tokens="CVAAX &#x2013; Select Fund Class A">CVAAX &#x2013; Select Fund Class A</option>
+        <option data-href="/funds/mutual/select-cvacx/" data-target="" data-tokens="CVACX &#x2013; Select Fund Class C">CVACX &#x2013; Select Fund Class C</option>
+        <option data-href="/funds/mutual/high-income-opportunities-cihyx/" data-target="" data-tokens="CIHYX &#x2013; High Income Opportunities Fund Class I">CIHYX &#x2013; High Income Opportunities Fund Class I</option>
+        <option data-href="/funds/mutual/high-income-opportunities-chydx/" data-target="" data-tokens="CHYDX &#x2013; High Income Opportunities Fund Class A">CHYDX &#x2013; High Income Opportunities Fund Class A</option>
+        <option data-href="/funds/mutual/high-income-opportunities-cchyx/" data-target="" data-tokens="CCHYX &#x2013; High Income Opportunities Fund Class C">CCHYX &#x2013; High Income Opportunities Fund Class C</option>
+        <option data-href="/funds/etf/calamos-timpani-active-smid-growth-ctag/" data-target="" data-tokens="CTIGX converted to CTAG &#x2013; Timpani Active SMID Growth ETF">CTIGX converted to CTAG &#x2013; Timpani Active SMID Growth ETF</option>
+        <option data-href="/funds/mutual/total-return-bond-ctrix/" data-target="" data-tokens="CTRIX &#x2013; Total Return Bond Fund Class I">CTRIX &#x2013; Total Return Bond Fund Class I</option>
+        <option data-href="/funds/mutual/total-return-bond-ctrax/" data-target="" data-tokens="CTRAX &#x2013; Total Return Bond Fund Class A">CTRAX &#x2013; Total Return Bond Fund Class A</option>
+        <option data-href="/funds/mutual/total-return-bond-ctrcx/" data-target="" data-tokens="CTRCX &#x2013; Total Return Bond Fund Class C">CTRCX &#x2013; Total Return Bond Fund Class C</option>
+        <option data-href="/funds/mutual/calamos-antetokounmpo-sustainable-equities-sroix/" data-target="" data-tokens="SROIX &#x2013; Calamos Antetokounmpo Sustainable Equities Fund Class I">SROIX &#x2013; Calamos Antetokounmpo Sustainable Equities Fund Class I</option>
+        <option data-href="/funds/mutual/calamos-antetokounmpo-sustainable-equities-sroax/" data-target="" data-tokens="SROAX &#x2013; Calamos Antetokounmpo Sustainable Equities Fund Class A">SROAX &#x2013; Calamos Antetokounmpo Sustainable Equities Fund Class A</option>
+        <option data-href="/funds/mutual/calamos-antetokounmpo-sustainable-equities-srocx/" data-target="" data-tokens="SROCX &#x2013; Calamos Antetokounmpo Sustainable Equities Fund Class C">SROCX &#x2013; Calamos Antetokounmpo Sustainable Equities Fund Class C</option>
+        <option data-href="/funds/mutual/calamos-antetokounmpo-sustainable-equities-srorx/" data-target="" data-tokens="SRORX &#x2013; Calamos Antetokounmpo Sustainable Equities Fund Class R6">SRORX &#x2013; Calamos Antetokounmpo Sustainable Equities Fund Class R6</option>
+        <option data-href="/funds/mutual/merger-arbitrage-cmrgx/" data-target="" data-tokens="CMRGX &#x2013; Merger Arbitrage Fund Class I">CMRGX &#x2013; Merger Arbitrage Fund Class I</option>
+        <option data-href="/funds/mutual/merger-arbitrage-cmrax/" data-target="" data-tokens="CMRAX &#x2013; Merger Arbitrage Fund Class A">CMRAX &#x2013; Merger Arbitrage Fund Class A</option>
+        <option data-href="/funds/mutual/merger-arbitrage-cmrcx/" data-target="" data-tokens="CMRCX &#x2013; Merger Arbitrage Fund Class C">CMRCX &#x2013; Merger Arbitrage Fund Class C</option>
+        <option data-href="/funds/closed-end/strategic-total-return-csq/" data-target="" data-tokens="CSQ &#x2013; Strategic Total Return Fund">CSQ &#x2013; Strategic Total Return Fund</option>
+        <option data-href="/funds/closed-end/convertible-high-income-chy/" data-target="" data-tokens="CHY &#x2013; Convertible and High Income Fund">CHY &#x2013; Convertible and High Income Fund</option>
+        <option data-href="/funds/closed-end/convertible-opportunities-income-chi/" data-target="" data-tokens="CHI &#x2013; Convertible Opportunities and Income Fund">CHI &#x2013; Convertible Opportunities and Income Fund</option>
+        <option data-href="/funds/closed-end/dynamic-convertible-income-ccd/" data-target="" data-tokens="CCD &#x2013; Dynamic Convertible and Income Fund">CCD &#x2013; Dynamic Convertible and Income Fund</option>
+        <option data-href="/funds/closed-end/global-dynamic-income-chw/" data-target="" data-tokens="CHW &#x2013; Global Dynamic Income Fund">CHW &#x2013; Global Dynamic Income Fund</option>
+        <option data-href="/funds/closed-end/long-short-equity-dynamic-income-cpz/" data-target="" data-tokens="CPZ &#x2013; Long/Short Equity &amp; Dynamic Income Trust">CPZ &#x2013; Long/Short Equity &amp; Dynamic Income Trust</option>
+        <option data-href="/funds/closed-end/global-total-return-cgo/" data-target="" data-tokens="CGO &#x2013; Global Total Return Fund">CGO &#x2013; Global Total Return Fund</option>
+        <option data-href="/funds/mutual/calamos-international-small-cap-growth-fund-csgix/" data-target="" data-tokens="CSGIX &#x2013; International Small Cap Growth Fund Class I">CSGIX &#x2013; International Small Cap Growth Fund Class I</option>
+        <option data-href="/funds/mutual/calamos-international-small-cap-growth-fund-caisx/" data-target="" data-tokens="CAISX &#x2013; International Small Cap Growth Fund Class A">CAISX &#x2013; International Small Cap Growth Fund Class A</option>
+        <option data-href="/funds/mutual/calamos-international-small-cap-growth-fund-ccisx/" data-target="" data-tokens="CCISX &#x2013; International Small Cap Growth Fund Class C">CCISX &#x2013; International Small Cap Growth Fund Class C</option>
+        <option data-href="/funds/mutual/calamos-international-small-cap-growth-fund-cisox/" data-target="" data-tokens="CISOX &#x2013; International Small Cap Growth Fund Class R6">CISOX &#x2013; International Small Cap Growth Fund Class R6</option>
+        <option data-href="/funds/insurance/calamos-growth-and-income-portfolio-class-i/" data-target="" data-tokens="Growth and Income Portfolio">Growth and Income Portfolio</option>
+        <option data-href="/funds/insurance/calamos-us-equity-autocallable-vip-class-ii/" data-target="" data-tokens="US Equity Autocallable VIP Fund Class II">US Equity Autocallable VIP Fund Class II</option>
+        <option data-href="/funds/ucits/global-convertible-a-eur-ay/" data-target="" data-tokens="Global Convertible Fund A EUR ACC">Global Convertible Fund A EUR ACC</option>
+        <option data-href="/funds/ucits/global-convertible-a-usd-ay/" data-target="" data-tokens="Global Convertible Fund A USD ACC">Global Convertible Fund A USD ACC</option>
+        <option data-href="/funds/ucits/global-convertible-a-usd-an/" data-target="" data-tokens="Global Convertible Fund A USD DIST">Global Convertible Fund A USD DIST</option>
+        <option data-href="/funds/ucits/global-convertible-c-eur-ay/" data-target="" data-tokens="Global Convertible Fund C EUR ACC">Global Convertible Fund C EUR ACC</option>
+        <option data-href="/funds/ucits/global-convertible-c-usd-ay/" data-target="" data-tokens="Global Convertible Fund C USD ACC">Global Convertible Fund C USD ACC</option>
+        <option data-href="/funds/ucits/global-convertible-c-usd-an/" data-target="" data-tokens="Global Convertible Fund C USD DIST">Global Convertible Fund C USD DIST</option>
+        <option data-href="/funds/ucits/global-convertible-i-eur-ay/" data-target="" data-tokens="Global Convertible Fund I EUR ACC">Global Convertible Fund I EUR ACC</option>
+        <option data-href="/funds/ucits/global-convertible-i-gbp-ay/" data-target="" data-tokens="Global Convertible Fund I GBP ACC">Global Convertible Fund I GBP ACC</option>
+        <option data-href="/funds/ucits/global-convertible-i-usd-ay/" data-target="" data-tokens="Global Convertible Fund I USD ACC">Global Convertible Fund I USD ACC</option>
+        <option data-href="/funds/ucits/global-convertible-i-usd-an/" data-target="" data-tokens="Global Convertible Fund I USD DIST">Global Convertible Fund I USD DIST</option>
+        <option data-href="/funds/ucits/global-convertible-n-usd-ay/" data-target="" data-tokens="Global Convertible Fund N USD ACC">Global Convertible Fund N USD ACC</option>
+        <option data-href="/funds/ucits/global-convertible-z-chf-ay/" data-target="" data-tokens="Global Convertible Fund Z CHF ACC">Global Convertible Fund Z CHF ACC</option>
+        <option data-href="/funds/ucits/global-convertible-z-eur-ay/" data-target="" data-tokens="Global Convertible Fund Z EUR ACC">Global Convertible Fund Z EUR ACC</option>
+        <option data-href="/funds/ucits/global-convertible-z-eur-an/" data-target="" data-tokens="Global Convertible Fund Z EUR DIST">Global Convertible Fund Z EUR DIST</option>
+        <option data-href="/funds/ucits/global-convertible-z-gbp-ay/" data-target="" data-tokens="Global Convertible Fund Z GBP ACC">Global Convertible Fund Z GBP ACC</option>
+        <option data-href="/funds/ucits/global-convertible-z-gbp-an/" data-target="" data-tokens="Global Convertible Fund Z GBP DIST">Global Convertible Fund Z GBP DIST</option>
+        <option data-href="/funds/ucits/global-convertible-z-usd-ay/" data-target="" data-tokens="Global Convertible Fund Z USD ACC">Global Convertible Fund Z USD ACC</option>
+        <option data-href="/funds/ucits/growth-and-income-a-usd-ay/" data-target="" data-tokens="Growth and Income Fund A USD ACC">Growth and Income Fund A USD ACC</option>
+        <option data-href="/funds/ucits/growth-and-income-a-usd-an/" data-target="" data-tokens="Growth and Income Fund A USD DIST">Growth and Income Fund A USD DIST</option>
+        <option data-href="/funds/ucits/growth-and-income-i-usd-ay/" data-target="" data-tokens="Growth and Income Fund I USD ACC">Growth and Income Fund I USD ACC</option>
+        <option data-href="/funds/ucits/growth-and-income-n-usd-ay/" data-target="" data-tokens="Growth and Income Fund N USD ACC">Growth and Income Fund N USD ACC</option>
+        <option data-href="/funds/ucits/growth-and-income-n-usd-an/" data-target="" data-tokens="Growth and Income Fund N USD DIST">Growth and Income Fund N USD DIST</option>
+        <option data-href="/funds/ucits/growth-and-income-z-usd-ay/" data-target="" data-tokens="Growth and Income Fund Z USD ACC">Growth and Income Fund Z USD ACC</option>
+        <option data-href="/funds/ucits/calamos-antetokounmpo-us-sustainable-equities-fund-a-usd-ay/" data-target="" data-tokens="Calamos Antetokounmpo US Sustainable Equities Fund A USD ACC">Calamos Antetokounmpo US Sustainable Equities Fund A USD ACC</option>
+        <option data-href="/funds/ucits/calamos-antetokounmpo-us-sustainable-equities-fund-i-usd-ay/" data-target="" data-tokens="Calamos Antetokounmpo US Sustainable Equities Fund I USD ACC">Calamos Antetokounmpo US Sustainable Equities Fund I USD ACC</option>
+        <option data-href="/funds/ucits/calamos-antetokounmpo-us-sustainable-equities-fund-n-usd-ay/" data-target="" data-tokens="Calamos Antetokounmpo US Sustainable Equities Fund N USD ACC">Calamos Antetokounmpo US Sustainable Equities Fund N USD ACC</option>
+        <option data-href="/funds/ucits/calamos-antetokounmpo-us-sustainable-equities-fund-z-chf-ay/" data-target="" data-tokens="Calamos Antetokounmpo US Sustainable Equities Fund Z CHF ACC">Calamos Antetokounmpo US Sustainable Equities Fund Z CHF ACC</option>
+        <option data-href="/funds/ucits/calamos-antetokounmpo-us-sustainable-equities-fund-z-eur-ay/" data-target="" data-tokens="Calamos Antetokounmpo US Sustainable Equities Fund Z EUR ACC">Calamos Antetokounmpo US Sustainable Equities Fund Z EUR ACC</option>
+        <option data-href="/funds/ucits/calamos-antetokounmpo-us-sustainable-equities-fund-z-gbp-ay/" data-target="" data-tokens="Calamos Antetokounmpo US Sustainable Equities Fund Z GBP ACC">Calamos Antetokounmpo US Sustainable Equities Fund Z GBP ACC</option>
+        <option data-href="/funds/ucits/calamos-antetokounmpo-us-sustainable-equities-fund-z-usd-ay/" data-target="" data-tokens="Calamos Antetokounmpo US Sustainable Equities Fund Z USD ACC">Calamos Antetokounmpo US Sustainable Equities Fund Z USD ACC</option>
+</select>
+
+                            </li>
+                            <li>
+
+<a href="https://wm.calamos.com/">Wealth Management</a>                            </li>
+                            <li>
+
+<a href="/contact-us/">Contact Us</a>                            </li>
+                            <li id="utilityNavMenu">
+                                <div class="nav-login__dropdown dropdown">
+                                    <button class="nav-login__dropdown-toggle dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false">
+                                        <span>Log In</span>
+                                    </button>
+                                    <div class="nav-login__dropdown-menu dropdown-menu bg-primary p-lg-2">
+                                            <ul class="nav-login__link-list">
+                                                    <li>
+    <a href="/institutional-login/institutional-report/" class="dropdown-item">Institutional Investors</a>
+</li>
+                                                    <li>
+    <a href="https://www.secureaccountview.com/BFWeb/clients/calamos/index" class="dropdown-item">Individual Investor Accounts</a>
+</li>
+                                            </ul>
+                                    </div>
+                                </div>
+                            </li>
+                    </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+            
+<div class="main-nav__wrap">
+    <!-- Branding  -->
+    <div class="site-logo d-lg-none">
+        <a href="/">
+            <span class="sr-only">Calamos Investments</span>
+            <img src="/globalassets/media/images/logo-calamos-today-for-tomorrow-vector-blue.svg" alt="">
+        </a>
+    </div>
+    <!-- Show/hide off-canvas button -->
+    <button class="toggle-off-canvas toggle-hamburger" type="button" aria-expanded="false" aria-controls="offCanvasArea" aria-label="Open Menu">
+        <span class="toggle-hamburger__wrapper">
+            <span class="toggle-hamburger__bun"></span>
+            <span class="toggle-hamburger__bun"></span>
+            <span class="toggle-hamburger__bun"></span>
+        </span>
+    </button>
+    <!-- Put elements in l-off-canvas container if you want them off canvas -->
+    <div class="l-off-canvas" id="offCanvasArea" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="offCanvasTitle">
+        <div class="l-off-canvas__helper">
+            <h4 id="offCanvasTitle" class="sr-only">Site navigation</h4>
+            <!-- Show/hide off-canvas button -->
+            <div class="off-canvas__toggle-bar">
+                <div class="site-logo off-canvas__site-logo">
+                    <a href="/">
+                        <span class="sr-only">Calamos Investments</span>
+                        <img src="/globalassets/media/images/logo-calamos-today-for-tomorrow-vector.svg" alt="">
+                    </a>
+                </div>
+                <button class="mln-back-button" type="button">
+                    <span class="mln-back-button__chevron"></span>
+                    Back to Menu
+                </button>
+                <button class="toggle-off-canvas toggle-hamburger toggle-hamburger--to-x" type="button" aria-expanded="false" aria-controls="offCanvasArea" aria-label="Close">
+                    <span class="toggle-hamburger__wrapper">
+                        <span class="toggle-hamburger__bun"></span>
+                        <span class="toggle-hamburger__bun"></span>
+                        <span class="toggle-hamburger__bun"></span>
+                    </span>
+                </button>
+            </div>
+            <!-- Navigation -->
+            <div class="main-nav__container">
+                <nav class="main-navbar mln mln--navbar mln--navbar-slide-over" data-mln-breakpoint="992" aria-label="primary">
+                    <!-- Branding  -->
+                    <div class="site-logo d-none d-lg-block">
+                        <a href="/">
+                            <span class="sr-only">Calamos Investments</span>
+                            <img src="/globalassets/media/images/logo-calamos-today-for-tomorrow-vector-blue.svg" alt="">
+                        </a>
+                    </div>
+                    <!-- Navigation list -->
+                    
+<ul class="mln__list"><li>
+
+<a href="#">Capabilities</a>
+<!-- Mega menu div -->
+
+<div class="mln__child__mega-menu">
+    <div class="container">
+        <button type="button" class="mega-menu__close-btn close-btn" aria-label="Close menu">
+            <span class="sr-only">Close menu</span>
+            <span class="close-symbol"></span>
+        </button>
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="mega-menu__intro mega-menu__col-content d-none d-lg-block">
+                        <p class="mega-menu-heading">
+                            <b>
+Capabilities                            </b>
+                        </p>
+                    
+<p>Our capabilities reflect a time-tested commitment to offering risk-adjusted returns through innovative strategies to all investors.</p>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="mega-menu__col-content">
+                    
+
+    <ul class="mega-menu-sub-nav">
+            <li><a href="https://www.calamos.com/capabilities/alternatives/">Alternatives</a></li>
+            <li><a href="https://www.calamos.com/capabilities/autocallable/">Autocallable ETFs</a></li>
+            <li><a href="https://www.calamos.com/capabilities/closed-end-funds/">Closed-End Funds</a></li>
+            <li><a href="https://www.calamos.com/capabilities/convertibles/">Convertibles</a></li>
+            <li><a href="https://www.calamos.com/capabilities/global-equities/">Global Equities</a></li>
+            <li><a href="https://www.calamos.com/capabilities/growth-equities/">Growth Equities</a></li>
+            <li><a href="https://www.acprivatemarkets.com/" target="_blank">Private Markets</a></li>
+            <li><a href="https://www.calamos.com/capabilities/protected-bitcoin-etfs/">Protected Bitcoin ETFs</a></li>
+            <li><a href="https://www.calamos.com/capabilities/structured-protection-etfs/">Structured Protection ETFs</a></li>
+            <li><a href="https://www.calamos.com/capabilities/volatility-opportunity/">Volatility Opportunity</a></li>
+    </ul>
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="mega-menu__col-content">
+                    
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="mega-menu__col-content">
+                    
+
+<div class="menu-promo">
+    
+
+    
+<p class="h4"><strong>Alternatives Snapshot</strong></p>
+<p style="font-size: 1rem;"><img loading="lazy" fetchpriority="low" decoding="async" src="/globalassets/media/images/menu/was-snapshot-265.jpg" width="265" height="149" class="img-fluid" alt="" /></p>
+<p style="font-size: 1rem;">Alternative performance, flows and other data delivered to your inbox every month.</p>
+        <a href="/alternativesnapshot/" class="btn btn--lg btn-fund-light">Subscribe</a>
+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</li><li>
+
+<a href="#">Products</a>
+<!-- Mega menu div -->
+
+<div class="mln__child__mega-menu">
+    <div class="container">
+        <button type="button" class="mega-menu__close-btn close-btn" aria-label="Close menu">
+            <span class="sr-only">Close menu</span>
+            <span class="close-symbol"></span>
+        </button>
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="mega-menu__intro mega-menu__col-content d-none d-lg-block">
+                        <p class="mega-menu-heading">
+                            <b>
+Products                            </b>
+                        </p>
+                    
+<p>Calamos offers mutual funds, closed-end funds, UCITS funds and separate accounts across the asset class spectrum.</p>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="mega-menu__col-content">
+                    
+
+    <ul class="mega-menu-sub-nav">
+            <li><a href="https://www.calamos.com/funds/mutual/">Mutual Funds</a></li>
+            <li><a href="https://www.calamos.com/funds/closed-end/">Closed-End Funds</a></li>
+            <li><a href="https://www.calamos.com/funds/etf/">Exchange-Traded Funds</a></li>
+            <li><a href="https://www.acprivatemarkets.com/" target="_blank">Interval Funds</a></li>
+            <li><a href="https://www.calamos.com/funds/insurance/">Insurance Funds</a></li>
+            <li><a href="https://www.calamos.com/strategies/">Institutional Strategies</a></li>
+            <li><a href="https://www.calamos.com/funds/ucits/">UCITS Funds</a></li>
+            <li><a href="https://www.calamos.com/resources/">Resources</a></li>
+    </ul>
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="mega-menu__col-content">
+                    
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="mega-menu__col-content">
+                    
+
+<div class="menu-promo">
+    
+
+    
+<p class="h4"><strong>Calamos Market Neutral Income Fund</strong></p>
+<p style="font-size: 1rem;"><img loading="lazy" fetchpriority="low" decoding="async" src="/globalassets/media/images/menu/1289251085-530.jpg" width="265" height="148" class="img-fluid" alt="" /></p>
+<p style="font-size: 1rem;">An Absolute Return, Liquid Alternative Strategy</p>
+        <a href="/funds/mutual/market-neutral-income-cmnix/" class="btn btn--lg btn-fund-light">View Fund</a>
+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</li><li>
+
+<a href="#">Research</a>
+<!-- Mega menu div -->
+
+<div class="mln__child__mega-menu">
+    <div class="container">
+        <button type="button" class="mega-menu__close-btn close-btn" aria-label="Close menu">
+            <span class="sr-only">Close menu</span>
+            <span class="close-symbol"></span>
+        </button>
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="mega-menu__intro mega-menu__col-content d-none d-lg-block">
+                        <p class="mega-menu-heading">
+                            <b>
+Research                            </b>
+                        </p>
+                    
+<p>Access perspectives on the markets, investment opportunities and how our capabilities can help investors achieve their objectives.</p>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="mega-menu__col-content">
+                    
+
+    <ul class="mega-menu-sub-nav">
+            <li><a href="https://www.calamos.com/blogs/voices/">Investment Team Voices</a></li>
+            <li><a href="https://www.calamos.com/blogs/investment-ideas/">Investment Ideas</a></li>
+            <li><a href="https://www.calamos.com/insights/">Commentary</a></li>
+    </ul>
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="mega-menu__col-content">
+                    
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="mega-menu__col-content">
+                    
+
+<div class="menu-promo">
+    
+
+    
+<p class="h4"><strong>The Opportunity of Alternatives</strong></p>
+<p style="font-size: 1rem;"><img loading="lazy" fetchpriority="low" decoding="async" src="/globalassets/media/images/menu/1317587887-265.jpg" width="265" height="149" class="img-fluid" alt="" /></p>
+<p style="font-size: 1rem;">Calamos Phineus Long/Short Fund continues to prove there is opportunity in all markets.</p>
+        <a href="/blogs/voices/high-altitudes/" class="btn btn--lg btn-fund-light">View More</a>
+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</li><li>
+
+<a href="#">About</a>
+<!-- Mega menu div -->
+
+<div class="mln__child__mega-menu">
+    <div class="container">
+        <button type="button" class="mega-menu__close-btn close-btn" aria-label="Close menu">
+            <span class="sr-only">Close menu</span>
+            <span class="close-symbol"></span>
+        </button>
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="mega-menu__intro mega-menu__col-content d-none d-lg-block">
+                        <p class="mega-menu-heading">
+                            <b>
+About                            </b>
+                        </p>
+                    
+<p>Calamos is a global investment firm committed to excellence in investment management and client service.</p>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="mega-menu__col-content">
+                    
+
+    <ul class="mega-menu-sub-nav">
+            <li><a href="https://www.calamos.com/about/firm-overview/">Our Firm</a></li>
+            <li><a href="https://www.calamos.com/about/executive_officers/">Executive Officers</a></li>
+            <li><a href="https://www.calamos.com/about/investment-organization/">Investment Organization</a></li>
+            <li><a href="https://www.calamos.com/about/news/">News</a></li>
+            <li><a href="https://www.calamos.com/about/biography/">John Calamos Biography</a></li>
+    </ul>
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="mega-menu__col-content">
+                    
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="mega-menu__col-content">
+                    
+
+<div class="menu-promo">
+    
+
+    
+<p class="h4"><strong>Calamos Careers</strong></p>
+<p style="font-size: 1rem;"><img loading="lazy" fetchpriority="low" decoding="async" src="/globalassets/media/images/menu/521810853-530.jpg" width="265" height="148" class="img-fluid" alt="" /></p>
+<p style="font-size: 1rem;">View career opportunities at Calamos Investments.</p>
+        <a href="/careers/" class="btn btn--lg btn-fund-light">View Careers</a>
+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</li></ul>
+                </nav>
+            </div>
+        </div>
+        
+<div class="js-utility-nav-mobile-parking"></div>
+
+    </div>
+</div>
+
+        </div>
+    </div>
+    
+</header>
+
+
+    <div id="siteMain">
+        
+
+<div class="container">
+    
+    
+    <img src="/siteassets/banner-images/about_company_banner.jpg" alt="" class="w-100 mb-4" />
+
+    
+
+
+
+
+    <div class="row">
+        <div class="col-lg-9 pr-lg-5">
+            
+
+
+
+<h1 class="sr-only">ESG Policy</h1>
+
+
+
+
+<h2>Calamos ESG Firmwide Policy Statement</h2>
+<p class="mb-5">View the <a target="_blank" rel="noopener" href="/globalassets/media/calamos/calamos-esg-firmwide-policy-statement.pdf">Calamos ESG Firmwide Policy Statement</a>.</p>
+<h2>Calamos is a UNPRI Signatory</h2>
+<p><img alt="PRI logo" src="/contentassets/df316cb8982e40bdab4c363cc49fddde/pri-logo.png" width="265" height="98" class="img-fluid" /></p>
+<p class="mb-5">Calamos Investments LLC has signed the internationally recognized <a href="https://www.unpri.org/" target="_blank" rel="noopener">UN Principles for Responsible Investment (PRI)</a>, expressing our commitment to responsible investment and participation in a global community seeking to build a more sustainable financial system.</p>
+<p class="mb-5"><a href="/globalassets/media/calamos/the-calamos-investments-unpri-leadership-statement.pdf" target="_blank" rel="noopener">The Calamos Investments UNPRI Leadership Statement</a></p>
+
+
+        </div>
+        <div class="col-lg-3">
+            
+
+
+<div style="max-width: 285px;" class="card bg-tan-light border-0 border-top-darker-4 mb-3"><img src="/siteassets/careers/calamos-green-building.jpg" alt="Calamos Headquarters" class="card-img card-img-top img-fluid" />
+<div class="card-body">
+<div class="card-text">
+<h3 class="h4">Calamos' Green Building (Naperville)</h3>
+<div><a href="/siteassets/careers/102_greenbldg-brochure_web.pdf" target="_blank" rel="noopener">Learn more &raquo;</a></div>
+</div>
+</div>
+</div>
+
+            
+        </div>
+    </div>
+    
+</div>
+
+
+        <footer class="footer bg-tan py-5 mt-5 d-print-none">
+    <div class="container">
+        <div class="d-flex">
+            <div class="flex-grow-1">
+                
+<div class="row Footer"><div class="col-md-2">
+        <h3 class="h5 mb-3">
+Capabilities        </h3>
+    <ul class="list-unstyled fw-light">
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/capabilities/alternatives/">Alternatives</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/capabilities/autocallable/">Autocallable ETFs</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/capabilities/closed-end-funds/">Closed-End Funds</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/capabilities/convertibles/">Convertibles</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/capabilities/global-equities/">Global Equities</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/capabilities/growth-equities/">Growth Equities</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="https://www.acprivatemarkets.com/" target="_blank">Private Markets</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/capabilities/protected-bitcoin-etfs/">Protected Bitcoin ETFs</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/capabilities/structured-protection-etfs/">Structured Protection ETFs</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/capabilities/volatility-opportunity/">Volatility Opportunity</a>
+            </li>
+    </ul>
+</div><div class="col-md-2">
+        <h3 class="h5 mb-3">
+Products        </h3>
+    <ul class="list-unstyled fw-light">
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/funds/mutual/">Mutual Funds</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/funds/closed-end/">Closed-End Funds</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/funds/etf/">Exchange-Traded Funds</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="https://www.acprivatemarkets.com/">Interval Funds</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/funds/insurance/">Insurance Funds</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/strategies/">Institutional Strategies</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/funds/ucits/">UCITS Funds</a>
+            </li>
+    </ul>
+</div><div class="col-md-2">
+        <h3 class="h5 mb-3">
+Research        </h3>
+    <ul class="list-unstyled fw-light">
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/blogs/voices/">Investment Team Voices</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/blogs/investment-ideas/">Investment Ideas</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/insights/">Commentary</a>
+            </li>
+    </ul>
+</div><div class="col-md-2">
+        <h3 class="h5 mb-3">
+Resources        </h3>
+    <ul class="list-unstyled fw-light">
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/resources/#mutualfunds">Mutual Funds</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/resources/#closedendfunds">Closed-End Funds</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/resources/#exchangetradedfunds">Exchange-Traded Funds</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/resources/#intervalfunds">Interval Funds</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/resources/#institutionalstrategies">Institutional Strategies</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/resources/#ucitsfunds">UCITS Funds</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/resources/#mutualfundsapplications">Applications &amp; Forms</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/resources/tax-center/">Tax Center</a>
+            </li>
+    </ul>
+</div><div class="col-md-2">
+        <h3 class="h5 mb-3">
+About        </h3>
+    <ul class="list-unstyled fw-light">
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/about/firm-overview/">Our Firm</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/about/executive_officers/">Executive Officers</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/about/investment-organization/">Investment Organization</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/about/news/">News</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/about/calamos-sustainability/">ESG Policy</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/about/locations/">Locations</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/careers/">Careers</a>
+            </li>
+            <li class="mb-2">
+                <a class="text-decoration-none" href="/contact-us/">Contact Us</a>
+            </li>
+    </ul>
+</div><div class="col-md-2"></div></div>
+
+<div class="disclosures clearfix">
+<div class="fs-2">
+<p>Calamos Financial Services LLC, Distributor</p>
+<p>Check the background of the firm and its investment professionals on <a href="https://brokercheck.finra.org" target="_blank" rel="noopener">FINRA's BrokerCheck.</a></p>
+<p><strong><em>Before investing, carefully consider the fund's investment objectives, risks, charges and expenses. Please see the <a href="/resources/">prospectus and summary prospectus</a> containing this and other information which can be obtained by calling 1-866-363-9219. Read it carefully before investing.</em></strong></p>
+<p>&copy;2026 Calamos Investments LLC. All Rights Reserved. Calamos&reg;, Calamos Investments&reg; and Investment strategies for your serious money&reg; are registered trademarks of Calamos Investments LLC.</p>
+<p>Calamos Investments LLC, referred to herein as Calamos Investments&reg;, is a financial services company offering such services through its subsidiaries: Calamos Advisors LLC, Calamos Wealth Management LLC, Calamos Financial Services LLC and Calamos Antetokounmpo Asset Management LLC.</p>
+<p><a href="/legal/gdpr/">The personal data collected by Calamos on this website, or by any other means, is collected and stored in accordance with the General Data Protection Regulation (EU) 2016/679 ("GDPR").</a></p>
+<p><a href="/legal/legal-information/">Important Legal Information</a> | <a href="/legal/privacy-policy/">Privacy Policy</a> | <a href="/legal/business-continuity/">Business Continuity</a> | <a href="/globalassets/media/pdfs/legalpdfs/conductethics.pdf" target="_blank" rel="noopener">Code of Business Conduct and Ethics</a> | <a href="/globalassets/media/pdfs/legalpdfs/erisa-408b2-disclosure-cal.pdf" target="_blank" rel="noopener">ERISA 408(b)(2)</a> | <a href="#" onclick="window.Osano.cm.showDrawer(); return false;">Manage Cookies</a></p>
+</div>
+</div>
+
+<!-- RawHtmlBlock - Start -->
+<script>
+(function(a, b, c, d, e, m) {
+	a['OktopostTrackerObject'] = d;
+	a[d] = a[d] || function() {
+		(a[d].q = a[d].q || []).push(arguments);
+	};
+	e = b.createElement('script');
+	m = b.getElementsByTagName('script')[0];
+	e.async = 1;
+	e.src = c;
+	m.parentNode.insertBefore(e, m);
+})(window, document, 'https://static.oktopost.com/oktrk.js', '_oktrk');
+
+_oktrk('create', '001xzzkxwbtugw3');
+</script>
+<!-- RawHtmlBlock - End -->
+            </div>
+                <div>
+                    <ul class="list-inline social">
+                            <li><a href="https://www.linkedin.com/company/calamos-investments" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><img src="/static/calamos/images/linkedin-white.svg" alt="Linked In logo in white" loading="lazy" width="13" height="13" /></a></li>
+                            <li><a href="https://twitter.com/calamos" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><img src="/static/calamos/images/twitterx-white.svg" alt="Twitter logo in white" loading="lazy" width="13" height="13" /></a></li>
+                            <li><a href="https://www.instagram.com/calamos_investments/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="/static/calamos/images/instagram-white.svg" alt="Instagram logo in white" loading="lazy" width="13" height="13" /></a></li>
+                    </ul>
+                </div>
+        </div>
+
+    </div>
+    <div class="d-none">
+This page was created Tuesday, October 13, 2026 1:51:59&#x202F;AM CDT    </div>
+</footer>
+
+
+
+
+
+
+    </div>
+</div>
+
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+    <script>(window.jQuery) || document.write('<script src="/static/calamos/scripts/jquery.min.js"><\/script>');</script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha256-/ijcOLwFf26xEYAjW75FizKVo5tnTYiQddPZoLUHHZ8=" crossorigin="anonymous"></script>
+    <script>(window.Popper) || document.write('<script src="/static/shared/popper/popper.min.js"><\/script>');</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha256-QjIXq/h3XOotww+h/j4cXiTcNZqA8cN60pqGCUv+gdE=" crossorigin="anonymous"></script>
+    <script>(window.bootstrap) || document.write('<script src="/static/calamos/scripts/bootstrap.min.js"><\/script>');</script>
+
+    <script src="/static/calamos/scripts/main.min.js?v=nxY51vfnd9hV9jQAHu6-CJ38K-JZw2RTYK3hAMDe530"></script>
+
+    <!-- START: Raw Footer Content -->
+    
+
+    <!-- END: Raw Footer Content -->
+    
+    
+
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.18/js/bootstrap-select.min.js" integrity="sha512-yDlE7vpGDP7o2eftkCiPZ+yuUyEcaBwoJoIhdXv71KZWugFqEphIS3PU60lEkFaz8RxaVsMpSvQxMBaKVwA5xg==" crossorigin="anonymous" referrerpolicy="no-referrer" fetchpriority="high"></script>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const selectElements = document.querySelectorAll('.selectpicker[id^="searchable-links-select-"]');
+
+            const resetPicker = (selectElement) => {
+                selectElement.selectedIndex = -1;
+                $(selectElement).selectpicker('refresh');
+
+                const button = selectElement.closest('.bootstrap-select').querySelector(':scope > button');
+                button.blur();
+            };
+
+            const observeActiveItemScroll = (selectElement) => {
+                $(selectElement).on('rendered.bs.select', () => {
+                    const dropdownMenuInner = selectElement.closest('.bootstrap-select').querySelector('.dropdown-menu .inner');
+                    if (!dropdownMenuInner)
+                    {
+                        return;
+                    }
+
+                    const activeItemObserver = new MutationObserver((mutations) => {
+                        mutations.forEach((mutation) => {
+                            if (mutation.attributeName === 'class' && mutation.target.classList.contains('active'))
+                            {
+                                mutation.target.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+                            }
+                        });
+                    });
+
+                    activeItemObserver.observe(dropdownMenuInner, {
+                        attributes: true,
+                        subtree: true,
+                        attributeFilter: ['class']
+                    });
+                });
+            };
+
+            const enableHeaderPositioning = (selectElement) => {
+                const utilityNavList = document.querySelector('.utility-nav__nav-list');
+
+                const reposition = () => {
+                    const bootstrapSelect = selectElement.closest('.bootstrap-select');
+                    const breakpointLarge = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--breakpoint-lg').slice(0, -2));
+
+                    if (window.innerWidth >= breakpointLarge)
+                    {
+                        const desktopParent = selectElement.desktopParentElement;
+                        if (desktopParent && bootstrapSelect.parentNode !== desktopParent)
+                        {
+                            desktopParent.appendChild(bootstrapSelect);
+                        }
+                    }
+                    else
+                    {
+                        const mainNavContainer = document.querySelector('header .main-nav__container');
+                        if (mainNavContainer && bootstrapSelect.parentNode !== mainNavContainer.parentNode)
+                        {
+                            mainNavContainer.parentNode.insertBefore(bootstrapSelect, mainNavContainer);
+                        }
+                    }
+                };
+
+                $(selectElement).on('loaded.bs.select', () => {
+                    const bootstrapSelect = selectElement.closest('.bootstrap-select');
+                    const desktopParent = bootstrapSelect.closest('li');
+                    selectElement.desktopParentElement = desktopParent;
+
+                    reposition();
+                    window.addEventListener('resize', reposition);
+                });
+            };
+
+            selectElements.forEach((selectElement) => {
+                $(selectElement).on('loaded.bs.select', (event) => {
+                    const button = event.target.closest('.bootstrap-select').querySelector(':scope > button');
+                    button.setAttribute('aria-label', "Search by Fund Name or Ticker");
+
+                    const searchInput = event.target.closest('.bootstrap-select').querySelector('input');
+                    searchInput.placeholder = "Search by Fund Name or Ticker";
+                });
+
+                $(selectElement).on('changed.bs.select', (event, clickedIndex) => {
+                    if (clickedIndex < 0)
+                    {
+                        return;
+                    }
+
+                    const selectedOption = event.target.children[clickedIndex];
+                    resetPicker(selectElement);
+
+                    if (selectedOption.dataset.target === "_blank")
+                    {
+                        window.open(selectedOption.dataset.href, selectedOption.dataset.target).focus();
+                    }
+                    else
+                    {
+                        window.location.href = selectedOption.dataset.href;
+                    }
+                });
+
+                observeActiveItemScroll(selectElement);
+
+                if (selectElement.closest('header'))
+                {
+                    enableHeaderPositioning(selectElement);
+                }
+            });
+
+            window.addEventListener('pageshow', () => {
+                selectElements.forEach((selectElement) => {
+                    resetPicker(selectElement);
+                });
+            });
+        });
+    </script>
+
+    <script defer="defer" src="/Util/Find/epi-util/find.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){if(typeof FindApi === 'function'){var api = new FindApi();api.setApplicationUrl('/');api.setServiceApiBaseUrl('/find_v2/');api.processEventFromCurrentUri();api.bindWindowEvents();api.bindAClickEvent();api.sendBufferedEvents();}})
+</script>
+
+
+
+<!-- RawHtmlBlock - Start -->
+<style>
+.alert-cookie {z-index:101!important;}
+.menu-promo .h4.mb-6 {margin-bottom:15px!important;}
+.menu-promo img.mb-4 {margin-bottom:15px!important;}
+
+.highcharts-exporting-group {display:none;}
+.fundpage .tab-pane .table-responsive {max-height:450px;}
+
+.disclosure-collapse.collapse:not(.show){display:block;height:105px}.disclosure-collapse{position:relative}.disclosure-collapse:after{content:'';position:absolute;bottom:0;height:50px;width:100%;display:block;background:linear-gradient(180deg,rgba(255,255,255,0) 0,#fff 90%)}.disclosure-collapse.show:after{display:none}.bg-tan .disclosure-collapse:after{background:linear-gradient(180deg,rgba(255,255,255,0) 0,#dddcdb 90%)}.bg-gray-300 .disclosure-collapse:after{background:linear-gradient(180deg,rgba(255,255,255,0) 0,#dee2e6 90%)}.bg-gray-100 .disclosure-collapse:after{background:linear-gradient(180deg,rgba(255,255,255,0) 0,#f8f9fa 90%)}.bg-gray-600 .disclosure-collapse:after{background:linear-gradient(180deg,rgba(255,255,255,0) 0,#6c757d 90%)}.disclosure-collapse.collapsing{height:105px}
+</style>
+<!-- RawHtmlBlock - End -->
+<!-- RawHtmlBlock - Start -->
+<script type="text/javascript" src="https://analytics.clickdimensions.com/ts.js" > </script>
+
+<script type="text/javascript">
+  var cdAnalytics = new clickdimensions.Analytics('analytics.clickdimensions.com');
+  cdAnalytics.setAccountKey('armVK2qahL0GQjzhKiaknF');
+  cdAnalytics.setDomain('calamos.com');
+  cdAnalytics.setScore(typeof(cdScore) == "undefined" ? 0 : (cdScore == 0 ? null : cdScore));
+  cdAnalytics.trackPage();
+</script>
+<!-- RawHtmlBlock - End -->
+<!-- RawHtmlBlock - Start -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1079760016959741');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1079760016959741&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<!-- RawHtmlBlock - End --></body>
+</html>
+

@@ -1,0 +1,842 @@
+
+<!DOCTYPE HTML >
+<html lang="en" dir="ltr">
+    <head>
+		<!-- TrustArc Autoblock -->
+		<script type="text/javascript" src="https://consent.trustarc.com/v2/autoblockasset/core.min.js?cmId=gzzkum"></script>
+		<script type="text/javascript" src="https://consent.trustarc.com/v2/autoblock?cmId=gzzkum"></script>
+		
+		<script>
+		    window.dataLayer = window.dataLayer || [];
+		    function gtag() { dataLayer.push(arguments); }
+		    					
+		    // Default Consent - Determine actual values based on TrustArc
+		    gtag('consent', 'default', {
+		    'ad_storage': 'denied',
+		    'ad_user_data': 'denied',
+		    'ad_personalization': 'denied',
+		    'analytics_storage': 'denied',
+		    'functionality_storage': 'denied',
+		    'personalization_storage': 'denied',
+		    'security_storage': 'denied',
+		    'wait_for_update': 500
+		    });
+		    
+		    gtag('set', 'developer_id.dNTIxZG', true);
+		    gtag('set', 'ads_data_redaction', true);
+		    gtag('set', 'url_passthrough', true);
+		  		    
+		    //Consent Mode Status
+		    const ConsentType = {
+		        DENIED: 'denied',
+		        GRANTED: 'granted',
+		    };
+		    
+		    const convertBooleanToGrantedOrDenied = (boolean) => boolean ? ConsentType.GRANTED : ConsentType.DENIED;
+		    
+		    const domain = 'alger.com';
+		    
+		    // Bucket Mapping
+		    const REQUIRED = 1;
+		    const FUNCTIONAL = 2;
+		    const ADVERTISING = 3;
+		    
+		    const consentTypesMapped = {
+		        'ad_storage': ADVERTISING,
+		        'ad_user_data': ADVERTISING,
+		        'ad_personalization': ADVERTISING,
+		        'analytics_storage': FUNCTIONAL,
+		        'functionality_storage': FUNCTIONAL,
+		        'personalization_storage': FUNCTIONAL,
+		        'security_storage': REQUIRED
+		    }
+		    
+		    const getConsentState = (prefCookie) => {
+		        var consentStates = {};
+		    
+		        var noticeBehavior = window.truste.util.readCookie("notice_behavior"); 
+		    
+		        // Autoblock holds Google back where the visitor must choose first (EU, California).
+		        // Only treat the location as implied consent when Autoblock has let the tags through.
+		        var googleTagBlocked = !!document.querySelector('script[src*="googletagmanager.com/"][type="ta-blocked"]');
+
+		        var impliedLocation = noticeBehavior && noticeBehavior.includes("na") && !googleTagBlocked;
+		    
+		        for (const consentType in consentTypesMapped) {
+		            var id = consentTypesMapped[consentType];
+		    
+		            if(prefCookie && !prefCookie.includes(0)) {
+		                console.log("Existing consent..");
+		                consentStates[consentType] = convertBooleanToGrantedOrDenied(prefCookie && prefCookie.includes(id));
+		            } else {
+		                console.log("Non Existing consent..");
+		                consentStates[consentType] = convertBooleanToGrantedOrDenied(impliedLocation);
+		            }
+		        }
+		    
+		        consentStates['wait_for_update'] = 500;
+		        console.log(consentStates);
+		        return consentStates;
+		    };
+		    
+		    function handleConsentDecisionForGCM(consent) {
+
+
+		        const consentStates = getConsentState(consent.consentDecision);
+
+		        console.log('consent is being updated');
+		        console.log(consentStates);
+
+		        //The default is set above, so every TrustArc decision is sent as an update
+		        gtag('consent', 'update', consentStates);
+		    }
+		    
+		    var interval = setInterval(() => {
+		        if (window.truste && truste.cma && truste.cma.callApi) {
+		            var consentDecision = truste.cma.callApi("getGDPRConsentDecision", domain);
+		            handleConsentDecisionForGCM(consentDecision);
+		            clearInterval(interval);
+		            console.log("running once...");
+		        }
+		    }, 100);
+		    
+		    
+		    // Start listening to when users submit their preferences  
+		    window.addEventListener("message", (event) => {
+		        let eventDataJson = null;
+		        // We only care about TrustArc Events at this point. And TrustArc's even it encoded in JSON
+		        try {
+		            eventDataJson = JSON.parse(event.data);
+		        } catch {
+		            // Some other event that is not JSON. 
+		            // TrustArc encodes the data as JSON
+		            // console.log(event.data);
+		        }
+		    
+		        // Safeguard to make sure we are only getting events from TrustArc
+		        if (eventDataJson && eventDataJson.source === "preference_manager") {
+		            // Means that the user has submited their preferences
+		            if (eventDataJson.message === "submit_preferences") {
+		                console.log("Event Data: ", eventDataJson);
+		                // Waiting half a second to make sure user's preferences are reflected. 
+		                setTimeout(() => {
+		                    var consentDecision = truste.cma.callApi("getGDPRConsentDecision", domain);
+		                    console.log("Consent Decision: ", consentDecision);
+		                    handleConsentDecisionForGCM(consentDecision);
+		                }, 500);
+		            }
+		        }
+		    }, false);
+		    
+		    /*
+		    This verification will check if tags are firing before default consent is defined.
+		    */
+		    var _taInterval;
+		    var _taAttempts = 0;
+		    var _taGoogleTagWasSetLate = function () {
+		    
+		      if(_taAttempts > 50)
+		        clearInterval(_taInterval);
+		    
+		      if(window.google_tag_data && window.google_tag_data.ics && window.google_tag_data.ics.wasSetLate) {
+		         console.warn("WARNING: Tags are firing before consent is initialized. Please ensure that the consent mode default is initialized before firing tags.");
+		         clearInterval(_taInterval);
+		       }
+		    
+		      _taAttempts++;
+		    }
+		    _taInterval = setInterval(_taGoogleTagWasSetLate, 200); 
+		
+		</script>
+				
+		<!-- TrustArc Notice script -->
+		<script type="text/javascript" async="async" src="https://consent.trustarc.com/v2/notice/gzzkum"></script>
+		
+		<!-- Google Tag Manager -->
+		<script>
+		(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-WMLHK6K');
+		</script>
+		<!-- End Google Tag Manager -->
+
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" /><meta http-equiv="X-UA-Compatible" content="IE=10" /><meta http-equiv="“X-UA-Compatible”" content="IE=9" /><meta charset="utf-8" /><meta name="GENERATOR" content="Microsoft SharePoint" /><meta http-equiv="Content-type" content="text/html; charset=utf-8" /><meta http-equiv="Expires" content="0" /><meta name="description" /><meta name="author" /><link rel="icon" href="/Style Library/Images/Alger_Favicon.ico" /><meta name="viewport" content="width=device-width" /><link href="/Style%20Library/Alger/css/bootstrap.min.css" rel="stylesheet" />
+        <!-- Bootstrap core CSS -->
+        <link href="/Style%20Library/Alger/plugins/jquery-ui/jquery-ui.min.css" rel="stylesheet" />
+        <!-- Bootstrap theme -->
+        <link href="/Style%20Library/Alger/css/bootstrap-theme.min.css" rel="stylesheet" />
+        <!-- Custom Select -->
+        <link href="/Style%20Library/Alger/plugins/selectIt/selectIt.css" rel="stylesheet" /><link href="/Style%20Library/Alger/plugins/swiper/swiper.css" rel="stylesheet" />
+        <!-- Custom scrollbar css -->
+        <link href="/Style%20Library/Alger/plugins/scrollbar/jquery.mCustomScrollbar.min.css" rel="stylesheet" />
+        <!-- Table Sort css -->
+        <link href="/Style%20Library/Alger/plugins/tablesort/css/theme.default.min.css" rel="stylesheet" /><link href="/Style%20Library/Alger/plugins/multiselect/jquery.multiselect.css" rel="stylesheet" /><link href="/Style%20Library/Alger/plugins/cool-share/plugin.css" rel="stylesheet" /><link href="/Style%20Library/Alger/plugins/hamburger/screen.css" rel="stylesheet" /><title>
+	
+	Investment Team | Alger
+
+</title>
+        <link id="CssLink-6167cd1941454288b3a4b697f7e84410" rel="stylesheet" type="text/css" href="/_layouts/15/1033/styles/Themable/corev15.css?rev=mDUzGfgO2aHnLoh30SeNyw%3D%3DTAG0"/>
+<link id="CssLink-213ea0e206e847b2ad932936d83fc8c2" rel="stylesheet" type="text/css" href="/Style%20Library/Alger/css/AlgerFonts.css"/>
+<style id="SPThemeHideForms" type="text/css">body {opacity:0 !important}</style><link href="/Style%20Library/Alger/css/style.css" rel="stylesheet" />
+        <script type="text/javascript">// <![CDATA[ 
+
+var g_SPOffSwitches={};
+// ]]>
+</script>
+<script type="text/javascript" src="/_layouts/15/1033/initstrings.js?rev=PwfqGMCAYeGaq4UXoAzNyA%3D%3DTAG0"></script>
+<script type="text/javascript" src="/_layouts/15/init.js?rev=OnwPJFgbRDrP1%2BflEUTKoA%3D%3DTAG0"></script>
+<script type="text/javascript" src="/_layouts/15/theming.js?rev=1ynWt6nLEOEdBs3AwvIoMw%3D%3DTAG0"></script>
+<script type="text/javascript" src="/ScriptResource.axd?d=NJmAwtEo3Ipnlaxl6CMhvtb-NtOcv5rd1koPkihVBTe1YbNRux9mhvDb3fdKQ2mAV7bHXKquDU09r5fSDUq-X-OdJfW0S71K5KjML3brXOXA3-SG-sI5HyHSHPTxKI2iYRSkTS-Tbv4iGE8ekiPrepY32emJKQ6IsYvP1fcnE0w1&amp;t=3e3fe94"></script>
+<script type="text/javascript" src="/_layouts/15/blank.js?rev=m6lUssBqJkX2tN7Paanqcg%3D%3DTAG0"></script>
+<script type="text/javascript" src="/ScriptResource.axd?d=dwY9oWetJoJoVpgL6Zq8OKdRgx5pF8htd4J1IXGhvgN0Ol4OfcuXfoqNWhzqxhlqdIiwtd8lnOE4S1eQPaSzB1HYwusnmObLaX7ixDOtLTMcX38hSnY6O_bQfLi9BtJ8y_rbN3XJM6PSJrbNnCVmJR6LDcrO0XH-mkN9Dsky3Iw1&amp;t=3e3fe94"></script>
+<script type="text/javascript">RegisterSod("require.js", "\u002f_layouts\u002f15\u002frequire.js?rev=bv3fWJhk0uFGpVwBxnZKNQ\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("strings.js", "\u002f_layouts\u002f15\u002f1033\u002fstrings.js?rev=tob137cgLCsvzDNjZIOCNQ\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("sp.res.resx", "\u002f_layouts\u002f15\u002f1033\u002fsp.res.js?rev=FnWveYddVjlqQYS2ZBOOzA\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("sp.runtime.js", "\u002f_layouts\u002f15\u002fsp.runtime.js?rev=Yy4f8vNb6ObKJVrCJAk6GA\u00253D\u00253DTAG0");RegisterSodDep("sp.runtime.js", "sp.res.resx");</script>
+<script type="text/javascript">RegisterSod("sp.js", "\u002f_layouts\u002f15\u002fsp.js?rev=LE5U7a2oc9SRLUbuPm9z6Q\u00253D\u00253DTAG0");RegisterSodDep("sp.js", "sp.runtime.js");RegisterSodDep("sp.js", "sp.ui.dialog.js");RegisterSodDep("sp.js", "sp.res.resx");</script>
+<script type="text/javascript">RegisterSod("sp.init.js", "\u002f_layouts\u002f15\u002fsp.init.js?rev=jkT6vp2jIjq8w1HXWb4jyg\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("sp.ui.dialog.js", "\u002f_layouts\u002f15\u002fsp.ui.dialog.js?rev=vVp4dUe1\u00252F9IBgn8yWpXqYg\u00253D\u00253DTAG0");RegisterSodDep("sp.ui.dialog.js", "sp.init.js");RegisterSodDep("sp.ui.dialog.js", "sp.res.resx");</script>
+<script type="text/javascript">RegisterSod("core.js", "\u002f_layouts\u002f15\u002fcore.js?rev=T7aKYiUnEhwhOQNSgNNa1w\u00253D\u00253DTAG0");RegisterSodDep("core.js", "strings.js");</script>
+<script type="text/javascript">RegisterSod("menu.js", "\u002f_layouts\u002f15\u002fmenu.js?rev=R0Lx0Q39BeiYrx\u00252BFwhsXTw\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("mQuery.js", "\u002f_layouts\u002f15\u002fmquery.js?rev=3f5yrT3GCbhpYYZnrpu\u00252BiQ\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("callout.js", "\u002f_layouts\u002f15\u002fcallout.js?rev=vF7Duyer3cgZnHg\u00252BLR9TMg\u00253D\u00253DTAG0");RegisterSodDep("callout.js", "strings.js");RegisterSodDep("callout.js", "mQuery.js");RegisterSodDep("callout.js", "core.js");</script>
+<script type="text/javascript">RegisterSod("sp.core.js", "\u002f_layouts\u002f15\u002fsp.core.js?rev=UX1MNXy4wCNAwzW0x5kjmg\u00253D\u00253DTAG0");RegisterSodDep("sp.core.js", "strings.js");RegisterSodDep("sp.core.js", "sp.init.js");RegisterSodDep("sp.core.js", "core.js");</script>
+<script type="text/javascript">RegisterSod("clienttemplates.js", "\u002f_layouts\u002f15\u002fclienttemplates.js?rev=b\u00252BpNKnEKpDlsqrXceM6l6A\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("sharing.js", "\u002f_layouts\u002f15\u002fsharing.js?rev=KRaSwMOaQgKyIspIQDlyIA\u00253D\u00253DTAG0");RegisterSodDep("sharing.js", "strings.js");RegisterSodDep("sharing.js", "mQuery.js");RegisterSodDep("sharing.js", "clienttemplates.js");RegisterSodDep("sharing.js", "core.js");</script>
+<script type="text/javascript">RegisterSod("suitelinks.js", "\u002f_layouts\u002f15\u002fsuitelinks.js?rev=FCjh0vIpdQRyHDfHsoFzMw\u00253D\u00253DTAG0");RegisterSodDep("suitelinks.js", "strings.js");RegisterSodDep("suitelinks.js", "core.js");</script>
+<script type="text/javascript">RegisterSod("userprofile", "\u002f_layouts\u002f15\u002fsp.userprofiles.js?rev=J0M1pzLkfDXcJflabMvTYA\u00253D\u00253DTAG0");RegisterSodDep("userprofile", "sp.runtime.js");</script>
+<script type="text/javascript">RegisterSod("followingcommon.js", "\u002f_layouts\u002f15\u002ffollowingcommon.js?rev=Fw5JD3ZylRSkf\u00252FO1pVH1vQ\u00253D\u00253DTAG0");RegisterSodDep("followingcommon.js", "strings.js");RegisterSodDep("followingcommon.js", "sp.js");RegisterSodDep("followingcommon.js", "userprofile");RegisterSodDep("followingcommon.js", "core.js");RegisterSodDep("followingcommon.js", "mQuery.js");</script>
+<script type="text/javascript">RegisterSod("profilebrowserscriptres.resx", "\u002f_layouts\u002f15\u002f1033\u002fprofilebrowserscriptres.js?rev=qwf69WaVc1mYlJLXqmZmVA\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("sp.ui.mysitecommon.js", "\u002f_layouts\u002f15\u002fsp.ui.mysitecommon.js?rev=PeX\u00252FsWmasz\u00252BnaV2tm7FB9A\u00253D\u00253DTAG0");RegisterSodDep("sp.ui.mysitecommon.js", "sp.init.js");RegisterSodDep("sp.ui.mysitecommon.js", "sp.runtime.js");RegisterSodDep("sp.ui.mysitecommon.js", "userprofile");RegisterSodDep("sp.ui.mysitecommon.js", "profilebrowserscriptres.resx");</script>
+<script type="text/javascript">RegisterSod("browserScript", "\u002f_layouts\u002f15\u002fie55up.js?rev=Gp5FU5MyiHbOX56prUbYsQ\u00253D\u00253DTAG0");RegisterSodDep("browserScript", "strings.js");</script>
+<script type="text/javascript">RegisterSod("inplview", "\u002f_layouts\u002f15\u002finplview.js?rev=Q2J8jghjpFDGZpnD7kgXTA\u00253D\u00253DTAG0");RegisterSodDep("inplview", "strings.js");RegisterSodDep("inplview", "core.js");RegisterSodDep("inplview", "clienttemplates.js");RegisterSodDep("inplview", "sp.js");</script>
+<script type="text/javascript">RegisterSod("datepicker.js", "\u002f_layouts\u002f15\u002fdatepicker.js?rev=5Lqy9H6hrf9iOkcRvgvLZQ\u00253D\u00253DTAG0");RegisterSodDep("datepicker.js", "strings.js");</script>
+<link type="text/xml" rel="alternate" href="/_vti_bin/spsdisco.aspx" />
+            
+            
+            <!-- _lcid="1033" _dal="1" -->
+<!-- _LocalBinding -->
+
+<link rel="canonical" href="https://www.alger.com:443/Pages/InvestmentTeam.aspx" />
+            
+            
+        <span id="DeltaSPWebPartManager">
+            
+        </span>        
+        <!--<meta name="viewport" content="width=device-width, initial-scale=1" />-->
+        <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+        
+                
+        <!-- Jquery UI -->
+        <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->        
+        </head>
+    <body style="overflow:auto;" onhashchange="if (typeof(_spBodyOnHashChange) != 'undefined') _spBodyOnHashChange();">
+	<!-- Google Tag Manager (noscript) -->
+	<noscript><iframe title="GTM" src="https://www.googletagmanager.com/ns.html?id=GTM-WMLHK6K"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	<!-- End Google Tag Manager (noscript) -->
+	
+	<div id="imgPrefetch" style="display:none">
+<img src="/_layouts/15/images/spcommon.png?rev=44" />
+</div>
+<form method="post" action="./InvestmentTeam.aspx" onsubmit="javascript:return WebForm_OnSubmit();" id="aspnetForm">
+<div class="aspNetHidden">
+<input type="hidden" name="_wpcmWpid" id="_wpcmWpid" value="" />
+<input type="hidden" name="wpcmVal" id="wpcmVal" value="" />
+<input type="hidden" name="MSOWebPartPage_PostbackSource" id="MSOWebPartPage_PostbackSource" value="" />
+<input type="hidden" name="MSOTlPn_SelectedWpId" id="MSOTlPn_SelectedWpId" value="" />
+<input type="hidden" name="MSOTlPn_View" id="MSOTlPn_View" value="0" />
+<input type="hidden" name="MSOTlPn_ShowSettings" id="MSOTlPn_ShowSettings" value="False" />
+<input type="hidden" name="MSOGallery_SelectedLibrary" id="MSOGallery_SelectedLibrary" value="" />
+<input type="hidden" name="MSOGallery_FilterString" id="MSOGallery_FilterString" value="" />
+<input type="hidden" name="MSOTlPn_Button" id="MSOTlPn_Button" value="none" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__REQUESTDIGEST" id="__REQUESTDIGEST" value="noDigest" />
+<input type="hidden" name="MSOSPWebPartManager_DisplayModeName" id="MSOSPWebPartManager_DisplayModeName" value="Browse" />
+<input type="hidden" name="MSOSPWebPartManager_ExitingDesignMode" id="MSOSPWebPartManager_ExitingDesignMode" value="false" />
+<input type="hidden" name="MSOWebPartPage_Shared" id="MSOWebPartPage_Shared" value="" />
+<input type="hidden" name="MSOLayout_LayoutChanges" id="MSOLayout_LayoutChanges" value="" />
+<input type="hidden" name="MSOLayout_InDesignMode" id="MSOLayout_InDesignMode" value="" />
+<input type="hidden" name="_wpSelected" id="_wpSelected" value="" />
+<input type="hidden" name="_wzSelected" id="_wzSelected" value="" />
+<input type="hidden" name="MSOSPWebPartManager_OldDisplayModeName" id="MSOSPWebPartManager_OldDisplayModeName" value="Browse" />
+<input type="hidden" name="MSOSPWebPartManager_StartWebPartEditingName" id="MSOSPWebPartManager_StartWebPartEditingName" value="false" />
+<input type="hidden" name="MSOSPWebPartManager_EndWebPartEditing" id="MSOSPWebPartManager_EndWebPartEditing" value="false" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZFW6p-nM_CsUOcNybcXcFMks2WO1UUr4MRQqGAN5unpZrJ6OxToymB4brz-LEohovA2&amp;t=639190599605538696" type="text/javascript"></script>
+
+
+<script type="text/javascript">
+//<![CDATA[
+var MSOWebPartPageFormName = 'aspnetForm';
+var g_presenceEnabled = true;
+var g_wsaEnabled = false;
+
+var g_correlationId = 'a75e44a2-3dcd-7087-12e3-3daa63a36140';
+var g_wsaQoSEnabled = false;
+var g_wsaQoSDataPoints = [];
+var g_wsaRUMEnabled = false;
+var g_wsaLCID = 1033;
+var g_wsaListTemplateId = 850;
+var g_wsaSiteTemplateId = 'BLANKINTERNET#0';
+var _spPageContextInfo={"webServerRelativeUrl":"/","webAbsoluteUrl":"https://www.alger.com","viewId":"","listId":"{abb3b483-c9ec-4798-a44f-026b4c0a4479}","listPermsMask":{"High":16,"Low":196673},"listUrl":"/Pages","listTitle":"Pages","listBaseTemplate":850,"viewOnlyExperienceEnabled":false,"blockDownloadsExperienceEnabled":false,"idleSessionSignOutEnabled":false,"cdnPrefix":"","siteAbsoluteUrl":"https://www.alger.com","siteId":"{85dec706-27b0-43ea-8b0d-9f2f4166b8dd}","showNGSCDialogForSyncOnTS":false,"supportPoundStorePath":true,"supportPercentStorePath":true,"siteSubscriptionId":null,"CustomMarkupInCalculatedFieldDisabled":true,"AllowCustomMarkupInCalculatedField":false,"isSPO":false,"farmLabel":null,"serverRequestPath":"/Pages/InvestmentTeam.aspx","layoutsUrl":"_layouts/15","webId":"{6a5b078c-b20d-44de-b747-10818e756d96}","webTitle":"Home","webTemplate":"53","webTemplateConfiguration":"BLANKINTERNET#0","webDescription":"Home","tenantAppVersion":"2280813504","isAppWeb":false,"webLogoUrl":"_layouts/15/images/siteicon.png","webLanguage":1033,"currentLanguage":1033,"currentUICultureName":"en-US","currentCultureName":"en-US","currentCultureLCID":1033,"spDocIntelligence":{"isEnabled":false,"isDocSummarizeEnabled":false,"isDocTranslateEnabled":false},"env":null,"nid":0,"fid":0,"serverTime":"2026-10-13T05:30:29.0101032Z","siteClientTag":"1919$$16.0.20326.20136","crossDomainPhotosEnabled":false,"openInClient":false,"Has2019Era":true,"webUIVersion":15,"webPermMasks":{"High":16,"Low":196673},"pageListId":"{abb3b483-c9ec-4798-a44f-026b4c0a4479}","pageItemId":2,"pagePermsMask":{"High":16,"Low":196673},"pagePersonalizationScope":1,"userEmail":"","userId":0,"userLoginName":null,"userDisplayName":null,"isAnonymousUser":true,"isAnonymousGuestUser":false,"isEmailAuthenticationGuestUser":false,"isExternalGuestUser":false,"sideBysideToken":"","systemUserKey":null,"alertsEnabled":false,"siteServerRelativeUrl":"/","allowSilverlightPrompt":"True","themeCacheToken":"/::14:","themedCssFolderUrl":null,"themedImageFileNames":null,"modernThemingEnabled":true,"isSiteAdmin":false,"ExpFeatures":[480216468,1884350801,1158731092,62197791,538521105,335811073,4194306,34614301,268500996,-1946025984,28445328,-2147475455,134291456,65544,288,950272,1282,808326148,134217873,0,0,-1073217536,545285252,18350656,-467402752,6291457,-2147483644,1074794496,-1728053184,1845537108,622628,4102,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"IsHybridEnabled":false,"SPOnPremFlights":[1635110,1608625,1615140,1574820,1554278,1536594,1451530,1437361,1293572,1281075,1266854,1262861,1263396,1261158,1245315,1242554,1241972,1232868,1227765,1225014,1220075,1218539,1175952,1174945,1165662,1159162,1149960,1149522,1113916,1111397,1101858,1099085,1086764,1080816,1079075,1075954,1073830,1073759,95255,1062921,1055593,1052809,1043614,1041859,1040063,1039112,1036486,1035189,1033993,1030381,1030382,1030364,1030362,1029854,1029586,1029565,1029556,1029555,1028671,1025113,1021288,1021275,1021274,1021272,1020637,1020043,1018275,1018016,1012433,1011886,1010592,1009740,1009585,1008744,1007603,1004459,1003886,1002806,1001164,116041,114176,114166,112973,108499,108186,107054,100994,100425,99885,99722,96075,94920],"InternalValidAuthorities":["www-sse-admin.alger.com","www-sse-ntlm.alger.com","www.alger.com"],"CorrelationId":"a75e44a2-3dcd-7087-12e3-3daa63a36140","hasManageWebPermissions":false,"isNoScriptEnabled":false,"groupId":null,"groupHasHomepage":true,"groupHasQuickLaunchConversationsLink":false,"departmentId":null,"hubSiteId":null,"hasPendingWebTemplateExtension":false,"isHubSite":false,"isWebWelcomePage":false,"siteClassification":"","hideSyncButtonOnODB":false,"showNGSCDialogForSyncOnODB":false,"sitePagesEnabled":false,"sitePagesFeatureVersion":0,"suiteNavInfo":{"suiteBarBackground":null,"suiteBarText":null,"suiteNavAccentColor":null,"suiteNavAllowCustom":false,"suiteNavAllowOverwrite":false,"suiteNavBrandingLogoNavigationUrl":null,"suiteNavBrandingLogoTitle":null,"suiteNavBrandingLogoUrl":null,"suiteNavBrandingText":null},"DesignPackageId":"00000000-0000-0000-0000-000000000000","groupType":null,"groupColor":"#ee0410","siteColor":"#ee0410","headerEmphasis":0,"navigationInfo":null,"guestsEnabled":false,"MenuData":{"SignInUrl":"/_layouts/15/Authenticate.aspx?Source=%2FPages%2FInvestmentTeam%2Easpx"},"RecycleBinItemCount":-1,"PublishingFeatureOn":true,"PreviewFeaturesEnabled":false,"disableAppViews":false,"disableFlows":false,"serverRedirectedUrl":null,"formDigestValue":"0xF28E5B7A870D472F5613207ACCEACC7D2680DBF71BED12E589DD95DC85FFD20ADA6A039A510CA10F9DB84378D332DDDC10C8A95682E122B3C892D449AA576090,13 Oct 2026 05:30:29 -0000","maximumFileSize":15360,"formDigestTimeoutSeconds":1800,"canUserCreateMicrosoftForm":false,"canUserCreateVisioDrawing":true,"readOnlyState":null,"isTenantDevSite":false,"preferUserTimeZone":false,"userTimeZoneData":null,"userTime24":false,"userFirstDayOfWeek":null,"webTimeZoneData":null,"webTime24":false,"webFirstDayOfWeek":null,"isSelfServiceSiteCreationEnabled":null,"alternateWebAppHost":"","aadTenantId":"","aadUserId":"","aadInstanceUrl":"","msGraphEndpointUrl":"https://","allowInfectedDownload":true};_spPageContextInfo.updateFormDigestPageLoaded=new Date();_spPageContextInfo.clientServerTimeDelta=new Date(_spPageContextInfo.serverTime)-new Date();if(typeof(define)=='function'){define('SPPageContextInfo',[],function(){return _spPageContextInfo;});}var L_Menu_BaseUrl="";
+var L_Menu_LCID="1033";
+var L_Menu_SiteTheme="null";
+document.onreadystatechange=fnRemoveAllStatus; function fnRemoveAllStatus(){removeAllStatus(true)};
+                            function DoCallBack(filterText)
+                            {WebForm_DoCallback('ctl00$g_ed0a6aec_c693_4cda_a7b1_6fe83aca3e04',filterText,UpdateFilterCallback,0,CallBackError,true)
+                            }
+                            function CallBackError(result, clientsideString)
+                            {                
+                            }
+                        Flighting.ExpFeatures = [480216468,1884350801,1158731092,62197791,538521105,335811073,4194306,34614301,268500996,-1946025984,28445328,-2147475455,134291456,65544,288,950272,1282,808326148,134217873,0,0,-1073217536,545285252,18350656,-467402752,6291457,-2147483644,1074794496,-1728053184,1845537108,622628,4102,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; (function()
+{
+    if(typeof(window.SP) == "undefined") window.SP = {};
+    if(typeof(window.SP.YammerSwitch) == "undefined") window.SP.YammerSwitch = {};
+
+    var ysObj = window.SP.YammerSwitch;
+    ysObj.IsEnabled = false;
+    ysObj.TargetYammerHostName = "www.yammer.com";
+} )(); _spBodyOnLoadFunctionNames.push('initPageRequestManagerForDFWP');
+//]]>
+</script>
+
+<script src="/_layouts/15/blank.js?rev=m6lUssBqJkX2tN7Paanqcg%3D%3DTAG0" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+window.__SP_THEMING_EVAL_FIX_DISABLED=false;window.SPThemeUtils && SPThemeUtils.RegisterCssReferences([{"Url":"\u002f_layouts\u002f15\u002f1033\u002fstyles\u002fThemable\u002fcorev15.css?rev=mDUzGfgO2aHnLoh30SeNyw\u00253D\u00253DTAG0","OriginalUrl":"\u002f_layouts\u002f15\u002f1033\u002fstyles\u002fThemable\u002fcorev15.css?rev=mDUzGfgO2aHnLoh30SeNyw\u00253D\u00253DTAG0","Id":"CssLink-6167cd1941454288b3a4b697f7e84410","ConditionalExpression":"","After":"","RevealToNonIE":"false"},{"Url":"\u002fStyle Library\u002fAlger\u002fcss\u002fAlgerFonts.css","OriginalUrl":"\u002fStyle Library\u002fAlger\u002fcss\u002fAlgerFonts.css","Id":"CssLink-213ea0e206e847b2ad932936d83fc8c2","ConditionalExpression":"","After":"System.String[]","RevealToNonIE":"false"}]);
+(function(){
+
+        if (typeof(_spBodyOnLoadFunctions) === 'undefined' || _spBodyOnLoadFunctions === null) {
+            return;
+        }
+        _spBodyOnLoadFunctions.push(function() {
+            SP.SOD.executeFunc('core.js', 'FollowingCallout', function() { FollowingCallout(); });
+        });
+    })();(function(){
+
+        if (typeof(_spBodyOnLoadFunctions) === 'undefined' || _spBodyOnLoadFunctions === null) {
+            return;
+        }
+        _spBodyOnLoadFunctions.push(function() {
+            SP.SOD.executeFunc('core.js', 'FollowingDocument', function() { FollowingDocument(); });
+        });
+    })();if (typeof(DeferWebFormInitCallback) == 'function') DeferWebFormInitCallback();function WebForm_OnSubmit() {
+UpdateFormDigest('\u002f', 1440000);if (typeof(_spFormOnSubmitWrapper) != 'undefined') {return _spFormOnSubmitWrapper();} else {return true;};
+return true;
+}
+//]]>
+</script>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="BAB98CB3" />
+</div><script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManager', 'aspnetForm', ['tctl00$g_ed0a6aec_c693_4cda_a7b1_6fe83aca3e04$updatePanelctl00_g_ed0a6aec_c693_4cda_a7b1_6fe83aca3e04','','tctl00$PlaceHolderMain$g_d96cdba1_90a8_4cfe_9471_13de68dc0b9c$updatePanelctl00_PlaceHolderMain_g_d96cdba1_90a8_4cfe_9471_13de68dc0b9c','','tctl00$PlaceHolderMain$g_76d4fb70_e30f_468d_87b0_b405d59b2abb$updatePanelctl00_PlaceHolderMain_g_76d4fb70_e30f_468d_87b0_b405d59b2abb','','tctl00$PlaceHolderMain$g_90908433_2457_45f6_aee2_19b55502aa88$updatePanelctl00_PlaceHolderMain_g_90908433_2457_45f6_aee2_19b55502aa88','','tctl00$PlaceHolderMain$g_81342315_71d9_43b7_97b4_a429e934d4bd$updatePanelctl00_PlaceHolderMain_g_81342315_71d9_43b7_97b4_a429e934d4bd','','tctl00$g_3b596e10_df91_41de_9480_cc414f371f4e$updatePanelctl00_g_3b596e10_df91_41de_9480_cc414f371f4e',''], [], [], 90, 'ctl00');
+//]]>
+</script>
+
+        <!--changes-->
+        <div data-name="SecurityTrimmedAuthenticated">
+                        
+        </div>
+        <div id="s4-workspace" class="ms-core-overlay" style="background-color:inherit;">
+            <div id="s4-bodyContainer">
+	            <a class="skip-main" href="#DeltaPlaceHolderMain" style="">Skip to main content</a>
+	            <input type="submit" value="" style="display:none"/>
+                <div id="header">
+                    <div class="inner">
+                        <div id="top">
+                            <a href="/Pages/AlgerAccessLanding.aspx" id="login-link">
+                            Log In
+                            </a>
+                        </div>
+                        <div>
+                        <div class="ms-webpart-chrome ms-webpart-chrome-fullWidth ">
+	<div WebPartID="00000000-0000-0000-0000-000000000000" HasPers="true" id="WebPartWPQ1" width="100%" class="noindex " OnlyForMePart="true" allowDelete="false" style="" ><div id="ctl00_g_ed0a6aec_c693_4cda_a7b1_6fe83aca3e04_updatePanelctl00_g_ed0a6aec_c693_4cda_a7b1_6fe83aca3e04">
+		<input id="ctl00_g_ed0a6aec_c693_4cda_a7b1_6fe83aca3e04_ctl01" type="hidden" value="" /><div class="row" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><div class="col-xs-2"><a href="/" id="logo"><img src="/Style%20Library/Alger/img/logo.png" alt="Alger"></a></div><div class="col-xs-10" id="main_nav"><ul class="nav"><li class="dropdown"><a href="#" class="dropdown-toggle" data-hover="dropdown"><span>About Alger</span></a><ul class="dropdown-menu"><li><div class="row"><div class="col-xs-6 menu-box-element"><div class="mtitle"><a href="/Pages/Timeline.aspx">Our History</a><div></div></div><div class="mtitle"><a href="/Pages/Approach.aspx">Our Investment Approach</a><div></div></div><div class="mtitle"><a href="/Pages/InvestmentTeam.aspx">Investment Team</a><div></div></div><div class="mtitle"><a href="/Pages/Careers.aspx">Careers</a><div></div></div></div><div class="col-xs-6 menu-box-element"><div class="mtitle"><a href="/Pages/Sustainability.aspx">Commitment to Sustainability</a><div></div></div><div class="mtitle"><a href="/Pages/Employees.aspx">Commitment to Culture &amp; Employees</a><div></div></div><div class="mtitle"><a href="/Pages/Candlelight.aspx">Charitable Giving</a><div></div></div><div class="mtitle"><a href="/Pages/WeRemember.aspx">We Remember</a><div></div></div></div></div></li></ul></li><li class="dropdown"><a href="/Pages/StrategyFinder.aspx?client=any" class="dropdown-toggle" data-hover="dropdown"><span>Strategies</span></a><ul class="dropdown-menu"><li><div class="row"><div class="col-xs-4"><div class="menu_title">Strategies Overview</div></div><div class="col-xs-4"><div class="menu_title">Asset Classes</div></div><div class="col-xs-4"><div class="menu_title">Vehicles</div></div></div><div class="row"><div class="col-xs-4 menu-box-element"><div class="mtitle"><a href="/Pages/StrategyFinder.aspx?client=any">Strategy Finder</a><div></div></div></div><div class="col-xs-4 menu-box-element"><div class="mtitle"><a href="/Pages/AlgerStrategies.aspx?AssetClass=Large%20Cap">Large Cap</a><div></div></div><div class="mtitle"><a href="/Pages/AlgerStrategies.aspx?AssetClass=Mid%20Cap">Mid Cap</a><div></div></div><div class="mtitle"><a href="/Pages/AlgerStrategies.aspx?AssetClass=Small/SMid%20Cap">Small/SMid Cap</a><div></div></div><div class="mtitle"><a href="/Pages/AlgerStrategies.aspx?AssetClass=International">International</a><div></div></div><div class="mtitle"><a href="/Pages/AlgerStrategies.aspx?AssetClass=Alternatives">Alternatives</a><div></div></div><div class="mtitle"><a href="/Pages/AlgerStrategies.aspx?AssetClass=Specialty">Specialty</a><div></div></div><div class="mtitle"><a href="/Pages/AlgerStrategies.aspx?AssetClass=Focus">Focus</a><div></div></div></div><div class="col-xs-4 menu-box-element"><div class="mtitle"><a href="/Pages/StrategyFinder.aspx?vehicle=mf">Mutual Funds</a><div></div></div><div class="mtitle"><a href="/Pages/ETFs.aspx">ETFs</a><div></div></div><div class="mtitle"><a href="/Pages/StrategyFinder.aspx?vehicle=sma">SMAs</a><div></div></div><div class="mtitle"><a href="/Pages/StrategyFinder.aspx?vehicle=isa">Institutional Separate Accounts</a><div></div></div><div class="mtitle"><a href="/Pages/StrategyFinder.aspx?vehicle=ucits">UCITS</a><div></div></div><div class="mtitle"><a href="/Pages/Article.aspx?pageLabel=cit">Collective Investment Trusts</a><div></div></div></div></div></li></ul></li><li class="dropdown"><a href="/Pages/Search.aspx" class="dropdown-toggle" data-hover="dropdown"><span>Insights</span></a><ul class="dropdown-menu"><li><div class="row"><div class="col-xs-12"><div class="menu_title">Insights</div></div><div class="col-xs-12"><div class="menu_title">Blogs</div></div></div><div class="row"><div class="col-xs-12 menu-box-element"><div class="mtitle"><a href="/Pages/Archive.aspx?listType=OnTheMoney">Alger On the Money</a><div></div></div><div class="mtitle"><a href="/Pages/OnTheRecord.aspx">Alger On the Record</a><div></div></div><div class="mtitle"><a href="/Pages/Archive.aspx?listType=ManagerCommentary">Manager Commentary</a><div></div></div><div class="mtitle"><a href="/Pages/Archive.aspx?listType=CapitalMarkets">Capital Markets Outlook</a><div></div></div><div class="mtitle"><a href="/Pages/RetirementSolutions.aspx">Retirement Solutions</a><div></div></div><div class="mtitle"><a href="/Pages/Archive.aspx?listType=SectorViewpoints">Viewpoints</a><div></div></div><div class="mtitle"><a href="/Pages/AlgerFocus.aspx">The Power of Focus</a><div></div></div></div></div></li></ul></li><li class="dropdown"><a href="#" class="dropdown-toggle" data-hover="dropdown"><span>Newsroom</span></a><div class="news-dropdown"><div class="news-links"><a href="/Pages/Press.aspx">Press Releases</a><a href="/Pages/IntheNews.aspx">In the News</a></div></div></li><li class="dropdown"><a href="/Pages/Contacts.aspx" class="dropdown-toggle" data-hover="dropdown"><span>Contact Us</span></a></li></ul></div></div>
+	</div><div class="ms-clear"></div></div>
+</div>
+</div>
+                    </div>
+                    <!--.inner-->
+                </div>
+                <!--#header-->
+                <!--#hero-->
+                <!-- /container -->
+                <div data-name="ContentPlaceHolderMain">                    
+                    <span id="DeltaPlaceHolderMain">
+                        
+
+<div class="alg21">
+<section class="hero-section investment-hero-section">
+    <div class="container hero-container ext-container">
+
+        <div class="h1-wrapper">
+            <h1>Investment<br/>Team</h1>
+        </div>
+        
+        <div id="hero-graphic" class="hero-graphic-wrapper">
+            <div class="ith-element ith-png-element ith-tri-left" style="background-image:url('/AlgerImages/it-hero-graphics/tri-left.png'); opacity: 0;" data-depth="0.25">
+            </div>
+            <div class="ith-element ith-png-element ith-tri-bottom-right" style="background-image:url('/AlgerImages/it-hero-graphics/tri-bottom-right.png'); opacity: 0;" data-depth="0.35">
+            </div>
+            <div class="ith-element ith-png-element ith-poly-top-right" style="background-image:url('/AlgerImages/it-hero-graphics/poly-top-right.png'); opacity: 0;" data-depth="0.45">
+            </div>
+            <div class="ith-element ith-png-element ith-poly-top-left" style="background-image:url('/AlgerImages/it-hero-graphics/poly-top-left.png'); opacity: 0;" data-depth="0.95">
+            </div>
+            <div class="ith-element ith-png-element ith-poly-bottom-left" style="background-image:url('/AlgerImages/it-hero-graphics/poly-bottom-left.png'); opacity: 0;" data-depth="0.85">
+            </div>
+            <div class="ith-element ith-png-element ith-image-cover-left" style="background-image:url('/AlgerImages/it-hero-graphics/image-cover-left.png'); opacity: 0;" data-depth="0.75">
+            </div>
+            <div class="ith-element ith-png-element ith-image-cover-right" style="background-image:url('/AlgerImages/it-hero-graphics/image-cover-right.png'); opacity: 0;" data-depth="0.65">
+            </div>
+            <div class="ith-element ith-png-element ith-investment-team" style="background-image:url('/AlgerImages/it-hero-graphics/investment-team-2.png'); opacity: 0;" data-depth="0.55">
+            </div>
+        </div>
+
+        <div class="hero-subtext">
+            <p>Our Portfolio Managers</p>
+        </div>
+
+        
+        <div class="ms-webpart-chrome ms-webpart-chrome-fullWidth ">
+	<div WebPartID="00000000-0000-0000-0000-000000000000" HasPers="true" id="WebPartWPQ2" width="100%" class="noindex " OnlyForMePart="true" allowDelete="false" style="" ><div id="ctl00_PlaceHolderMain_g_d96cdba1_90a8_4cfe_9471_13de68dc0b9c_updatePanelctl00_PlaceHolderMain_g_d96cdba1_90a8_4cfe_9471_13de68dc0b9c">
+		<input id="ctl00_PlaceHolderMain_g_d96cdba1_90a8_4cfe_9471_13de68dc0b9c_ctl01" type="hidden" value="" /><p xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal">At Alger, our seasoned Portfolio Managers and dedicated Analysts work in a culture of spirited collaboration. Alger Analysts, on average, have approximately 14 years of experience and serve as sector specialists, providing unique, extensive, and in-depth industry perspectives. The Alger investment team devotes its collective experience and expertise to managing clients’ assets using methods that investors have trusted for over 60 years. Each member of our team plays a pivotal role in keeping the Alger legacy alive.</p>
+	</div><div class="ms-clear"></div></div>
+</div>
+
+    </div>
+</section>
+
+<div  class="investment-team">
+				
+	
+<div class="ms-webpart-chrome ms-webpart-chrome-fullWidth ">
+	<div WebPartID="00000000-0000-0000-0000-000000000000" HasPers="true" id="WebPartWPQ3" width="100%" class="noindex " OnlyForMePart="true" allowDelete="false" style="" ><div id="ctl00_PlaceHolderMain_g_76d4fb70_e30f_468d_87b0_b405d59b2abb_updatePanelctl00_PlaceHolderMain_g_76d4fb70_e30f_468d_87b0_b405d59b2abb">
+		<input id="ctl00_PlaceHolderMain_g_76d4fb70_e30f_468d_87b0_b405d59b2abb_ctl01" type="hidden" value="" /><div class="row" style="margin: 0 0 40px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><div class="js-nav-wrapper"><div class="container"><div id="skewed-menu-item-1a" class="skewed-menu-item skewed-filter mobile-skewed-filter"><button type="button" data-toggle="collapse" data-target="#it-js-bios-nav" aria-expanded="false" aria-controls="it-js-bios-nav" tabindex="0" class="collapsed">Filter Options</button></div><ul class="bios-nav js-bios-nav" id="it-js-bios-nav"><li><a data-filter="Large Cap" aria-label="Asset Class Tab - Large Cap" href="#">Large Cap</a></li><li><a data-filter="Mid Cap" aria-label="Asset Class Tab - Mid Cap" href="#">Mid Cap</a></li><li><a data-filter="Small/SMid Cap" aria-label="Asset Class Tab - Small/SMid Cap" href="#">Small/SMid Cap</a></li><li><a data-filter="International" aria-label="Asset Class Tab - International" href="#">International</a></li><li><a data-filter="Alternatives" aria-label="Asset Class Tab - Alternatives" href="#">Alternatives</a></li><li><a data-filter="Specialty" aria-label="Asset Class Tab - Specialty" href="#">Specialty</a></li><li><a data-filter="Focus" aria-label="Asset Class Tab - Focus" href="#">Focus</a></li><li><a data-filter="All" aria-label="Asset Class Tab - View All" href="#" class="active">View All</a></li></ul></div></div></div>
+	</div><div class="ms-clear"></div></div>
+</div>
+	<!-- end of row -->
+
+<div id="container" role="main">
+	<div class="row" style="margin: 0 -20px 40px;" id="js-bios-faces-view">
+	<div class="ms-webpart-chrome ms-webpart-chrome-fullWidth ">
+	<div WebPartID="00000000-0000-0000-0000-000000000000" HasPers="true" id="WebPartWPQ4" width="100%" class="noindex " OnlyForMePart="true" allowDelete="false" style="" ><div id="ctl00_PlaceHolderMain_g_90908433_2457_45f6_aee2_19b55502aa88_updatePanelctl00_PlaceHolderMain_g_90908433_2457_45f6_aee2_19b55502aa88">
+		<input id="ctl00_PlaceHolderMain_g_90908433_2457_45f6_aee2_19b55502aa88_ctl03" type="hidden" value="" /><div class="col-xs-3 managerDiv Alternatives Alternatives LargeCap Focus  LargeCap LargeCap LargeCap MidCap Small-SMidCap Specialty Focus  Specialty" style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="1" sname="DChung" success="Yes"><div class="top-bar"></div><div><img alt="Dan Chung's Photo" src="/AlgerEmployeePhotos/DChung.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname1">Dan Chung, CFA</h5></a><div id="bios-person-position1" class="bios-person-position">Chief Executive Officer, Chief Investment Officer, Portfolio Manager</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background1" class="bios-person-background">Daniel C. Chung is Chief Executive Officer, Chief Investment Officer and Portfolio Manager of several Alger strategies. Dan joined Alger in 1994 and has 32 years of investment experience. He was named Chief Investment Officer in September 2001, President in 2003, and CEO in 2006. Dan is also a member of the Alger Partners Plan. Throughout his tenure at Alger, he has made numerous TV appearances on Bloomberg, CNBC, and Fox Business. Dan has also been featured and quoted frequently in Barron’s, Citywire, Forbes, Investment News, Pensions &amp; Investments, and USA Today. Prior to joining Alger, Dan was an associate at Simpson Thacher &amp; Bartlett LLP in New York City while he earned an LL.M. from New York University. He earned his J.D. magna cum laude from Harvard Law School, where he was an editor of the Harvard Law Review. After graduating, he served as law clerk for the Honorable Justice Anthony M. Kennedy, United States Supreme Court. Dan graduated from Stanford University with B.A. and B.S. degrees, with Distinction and Phi Beta Kappa. Dan is also a CFA charterholder and a member of the CFA Institute. Dan currently serves as a board trustee and former chairman of The Nature Conservancy in the State of New York and is a Global Campaign Committee Member of The Nature Conservancy. He is also actively involved with the Stanford in New York Internship Program, and frequently contributes to and supports various charitable organizations including the Harlem Education Activities Fund (HEAF) and Target Margin Theater.</div><div id="bios-person-strategies1" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=Alger35">Alger 35</a><br><a href="/Pages/Strategies.aspx?strategyShortName=RussInnov">Alger Russell Innovation</a><br><a href="/Pages/Strategies.aspx?strategyShortName=CapApp">Capital Appreciation</a><br><a href="/Pages/Strategies.aspx?strategyShortName=Dynamic">Dynamic Opportunities</a><br><a href="/Pages/Strategies.aspx?strategyShortName=DynamicA">Dynamic Return</a><br><a href="/Pages/Strategies.aspx?strategyShortName=Health">Health Sciences</a><br><a href="/Pages/Strategies.aspx?strategyShortName=LargeCap">Large Cap Growth</a><br><a href="/Pages/Strategies.aspx?strategyShortName=MidCap">Mid Cap Growth</a><br><a href="/Pages/Strategies.aspx?strategyShortName=SmallCap">Small Cap Growth</a><br><a href="/Pages/Strategies.aspx?strategyShortName=Spectra">Spectra</a><br></div><br><div class="bios-person-assetclass-strategies" id="DChung"><h4>Strategies</h4><div id="AssociatedStrategies1" class="AssociatedStrategies LargeCapStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=Alger35">Alger 35</a></div><div id="AssociatedStrategies1" class="AssociatedStrategies SpecialtyStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=RussInnov">Alger Russell Innovation</a></div><div id="AssociatedStrategies1" class="AssociatedStrategies LargeCapStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=CapApp">Capital Appreciation</a></div><div id="AssociatedStrategies1" class="AssociatedStrategies AlternativesStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=Dynamic">Dynamic Opportunities</a></div><div id="AssociatedStrategies1" class="AssociatedStrategies AlternativesStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=DynamicA">Dynamic Return</a></div><div id="AssociatedStrategies1" class="AssociatedStrategies SpecialtyStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=Health">Health Sciences</a></div><div id="AssociatedStrategies1" class="AssociatedStrategies LargeCapStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=LargeCap">Large Cap Growth</a></div><div id="AssociatedStrategies1" class="AssociatedStrategies MidCapStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=MidCap">Mid Cap Growth</a></div><div id="AssociatedStrategies1" class="AssociatedStrategies SmallSMidCapStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=SmallCap">Small Cap Growth</a></div><div id="AssociatedStrategies1" class="AssociatedStrategies LargeCapStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=Spectra">Spectra</a></div></div></div><div class="col-xs-3 managerDiv LargeCap LargeCap Focus  LargeCap Specialty Focus  Specialty" style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="2" sname="PKelly" success="Yes"><div class="top-bar"></div><div><img alt="Patrick Kelly's Photo" src="/AlgerEmployeePhotos/PKelly.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname2">Patrick Kelly, CFA</h5></a><div id="bios-person-position2" class="bios-person-position">Executive Vice President, Portfolio Manager, Head of Alger Capital Appreciation and Spectra Strategies</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background2" class="bios-person-background">Patrick Kelly is Executive Vice President, Portfolio Manager and Head of Alger Capital Appreciation and Spectra Strategies, which includes Alger Focus Equity, as well as Alger AI Enablers &amp; Adopters Strategy. He joined Alger in 1999 and has 29 years of investment experience. Additionally, Patrick is a member of the Alger Partners Plan. He began his career at Alger as a Research Associate and completed Alger’s in-house analyst training program. In early 2001, Patrick was promoted to Associate Analyst and Assistant Vice President, and then ultimately Senior Analyst, responsible for the Technology sector. Patrick was named Portfolio Manager of the Alger Capital Appreciation and Alger Spectra Strategies in 2004, was named Head of Alger Capital Appreciation and Alger Spectra Strategies in 2015. During his tenure at Alger, he has been featured and quoted in a number of publications such as: Barron’s, Investor’s Business Daily, Citywire, Bloomberg, and Fortune. Prior to joining Alger, Patrick was an investment banking analyst with SG Cowen. He earned his B.S. from Georgetown University where he graduated with honors. Patrick is a CFA charterholder and a member of the CFA Institute.</div><div id="bios-person-strategies2" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=ArtInt">AI Enablers &amp; Adopters</a><br><a href="/Pages/Strategies.aspx?strategyShortName=CapApp">Capital Appreciation</a><br><a href="/Pages/Strategies.aspx?strategyShortName=FocusEquity">Focus Equity</a><br><a href="/Pages/Strategies.aspx?strategyShortName=Spectra">Spectra</a><br><a href="/Pages/Strategies.aspx?strategyShortName=AllCapSoc">SRI Capital Appreciation</a><br></div><br><div class="bios-person-assetclass-strategies" id="PKelly"><h4>Strategies</h4><div id="AssociatedStrategies2" class="AssociatedStrategies SpecialtyStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=ArtInt">AI Enablers &amp; Adopters</a></div><div id="AssociatedStrategies2" class="AssociatedStrategies LargeCapStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=CapApp">Capital Appreciation</a></div><div id="AssociatedStrategies2" class="AssociatedStrategies LargeCapStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=FocusEquity">Focus Equity</a></div><div id="AssociatedStrategies2" class="AssociatedStrategies LargeCapStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=Spectra">Spectra</a></div><div id="AssociatedStrategies2" class="AssociatedStrategies SpecialtyStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=AllCapSoc">SRI Capital Appreciation</a></div></div></div><div class="col-xs-3 managerDiv LargeCap LargeCap Focus  LargeCap Focus  LargeCap Specialty" style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="3" sname="ACrawford" success="Yes"><div class="top-bar"></div><div><img alt="Ankur Crawford's Photo" src="/AlgerEmployeePhotos/ACrawford.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname3">Dr. Ankur Crawford</h5></a><div id="bios-person-position3" class="bios-person-position">Executive Vice President, Portfolio Manager</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background3" class="bios-person-background">Dr. Ankur Crawford is Executive Vice President and Portfolio Manager of the Alger Capital Appreciation, Alger Focus Equity, and Alger Spectra Strategies and she launched the Alger Concentrated Equity Strategy in 2024. She joined Alger in September 2004 and has 22 years of investment experience. Ankur began her career at Alger as a Research Associate and successfully completed Alger’s in-house analyst training program. Over the next several years, Ankur was promoted to Associate Analyst, Analyst, and, ultimately, Senior Analyst. She was named portfolio manager of the Alger Mid Cap Growth strategies in 2010 and promoted to Head of the Technology sector team in January 2013 (until April 2016). In 2015, Ankur was added as a portfolio manager of the Alger Capital Appreciation, Alger Focus Equity and Alger Spectra strategies and is a member of the Alger Partners Plan. During her tenure at Alger, she has been featured and quoted in InvestmentNews, Investor’s Business Daily, Fortune, CNBC, Bloomberg, and Fox News. In 2022, Ankur was named a “See It, Be It Role Model” by InvestmentNews as part of their Excellence in Diversity, Equity &amp; Inclusion Awards. In 2020, Ankur was recognized as a “Top Women in Asset Management” honoree by Money Management Executive. Ankur was elected to the board of The Knowledge House, a Bronx-based charity with the mission of teaching underprivileged communities a skill set in technology that enables them to enter the “gig” economy. Ankur was awarded a fellowship from the prestigious Intel PhD Fellowship Program and worked as an engineer with Intel. She holds several U.S. patents and was also awarded a fellowship from the National Academy of Sciences, Engineering and Medicine. Ankur earned a B.S. in both Mechanical Engineering and Materials Science and Engineering from the University of California, Berkeley and also received an M.S. and a Ph.D. in Materials Science and Engineering from Stanford University.</div><div id="bios-person-strategies3" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=CapApp">Capital Appreciation</a><br><a href="/Pages/Strategies.aspx?strategyShortName=ConcEq">Concentrated Equity</a><br><a href="/Pages/Strategies.aspx?strategyShortName=FocusEquity">Focus Equity</a><br><a href="/Pages/Strategies.aspx?strategyShortName=Spectra">Spectra</a><br><a href="/Pages/Strategies.aspx?strategyShortName=AllCapSoc">SRI Capital Appreciation</a><br></div><br><div class="bios-person-assetclass-strategies" id="ACrawford"><h4>Strategies</h4><div id="AssociatedStrategies3" class="AssociatedStrategies LargeCapStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=CapApp">Capital Appreciation</a></div><div id="AssociatedStrategies3" class="AssociatedStrategies LargeCapStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=ConcEq">Concentrated Equity</a></div><div id="AssociatedStrategies3" class="AssociatedStrategies LargeCapStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=FocusEquity">Focus Equity</a></div><div id="AssociatedStrategies3" class="AssociatedStrategies LargeCapStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=Spectra">Spectra</a></div><div id="AssociatedStrategies3" class="AssociatedStrategies SpecialtyStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=AllCapSoc">SRI Capital Appreciation</a></div></div></div><div class="col-xs-3 managerDiv MidCap Focus  MidCap Focus  Small-SMidCap Focus  Small-SMidCap" style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="4" sname="AZhang" success="Yes"><div class="top-bar"></div><div><img alt="Amy Zhang's Photo" src="/AlgerEmployeePhotos/AZhang.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname4">Amy Zhang, CFA</h5></a><div id="bios-person-position4" class="bios-person-position">Executive Vice President, Portfolio Manager</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background4" class="bios-person-background">Amy Y. Zhang is Executive Vice President and Portfolio Manager of the Alger Small Cap Focus, Alger Mid Cap Focus, Alger Mid Cap 40 and Alger Small Cap Growth Strategies. She joined Alger in 2015 and has 31 years of investment experience. Additionally, Amy is a member of the Alger Partners Plan. Prior to joining Alger, Amy worked at Brown Capital Management as a Partner, Managing Director, and Senior Portfolio Manager. Her previous experience includes working as a Portfolio Manager/Analyst at Epsilon Investment Management, Research Analyst at Templeton Worldwide, and Associate at Citicorp Securities. Amy earned her B.A. from Manhattanville College, where she graduated summa cum laude. She earned her M.B.A. from Columbia Business School, where she was inducted into the Beta Gamma Sigma honor society and named to the Dean’s List. Amy is a CFA charterholder and a member of the CFA Institute. <br> <br>During her tenure at Alger, Amy has been featured and quoted in The Wall Street Journal, Barron’s, The Financial Times, The New York Times, Citywire, Investor’s Business Daily, Bloomberg, Business Insider, InvestmentNews, MarketWatch, China Business Network, Xinhua, Forbes, CNBC, CNN and Morningstar Magazine. She is a former President of the CFA Society Baltimore and is former chair of their Advisory Board. Amy is on the Board of Directors of the Mulan Club, a non-profit organization for professional Asian-American women. Amy is a member of the Board of Trustees of Manhattanville College, where she founded the AYZ STEM scholarship. She is also on the Advisory Board for Programs for Financial Studies at Columbia Business School. In addition, she serves on the advisory council of Alliance for Impact. <br> <br>Amy was named one of the “Top Female Managers” by Morningstar in 2023 and 2024, one of the &quot;Best Female PMs to Invest with Now&quot; by Morningstar in 2022 and one of the “Top 20 Female Portfolio Managers” by Citywire in 2021, 2019 and 2018. In 2022, she was included on the Forbes 50 over 50: Money list. In 2021, she won the Women in Asset Management “Active US Equity Manager of the Year” award. In 2019, she was a “Women to Watch” honoree by InvestmentNews. In 2018, she was named a &quot;Top Women in Asset Management&quot; by Money Management Executive and was one of The Wall Street Journal&#39;s &quot;Best Stock-Fund Managers&quot;. Moreover, as a leader dedicated to opportunities for Asian women in professional fields, she was the recipient of Mulan Club’s “Outstanding Service Award” in 2022 and 2023, “Inspiring Master Commander Leadership Award” in 2021, Mulan Club’s “Charismatic Impactful Leadership Award” in 2020, and “The Mulan Award” in 2018. Amy received the “50 outstanding Asian Americans in Business Award” in 2019. Amy was also awarded the United Nations World Conference on Women organization’s “Outstanding Woman Philanthropy Award” in 2026. <br>&nbsp; <br>*Citywire’s methodology ranks the female portfolio managers within its database based on three-year risk-adjusted returns.</div><div id="bios-person-strategies4" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=MidCap40">Mid Cap 40</a><br><a href="/Pages/Strategies.aspx?strategyShortName=MidCapFocus">Mid Cap Focus</a><br><a href="/Pages/Strategies.aspx?strategyShortName=SmallCapFocus">Small Cap Focus</a><br><a href="/Pages/Strategies.aspx?strategyShortName=SmallCap">Small Cap Growth</a><br></div><br><div class="bios-person-assetclass-strategies" id="AZhang"><h4>Strategies</h4><div id="AssociatedStrategies4" class="AssociatedStrategies MidCapStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=MidCap40">Mid Cap 40</a></div><div id="AssociatedStrategies4" class="AssociatedStrategies MidCapStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=MidCapFocus">Mid Cap Focus</a></div><div id="AssociatedStrategies4" class="AssociatedStrategies SmallSMidCapStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=SmallCapFocus">Small Cap Focus</a></div><div id="AssociatedStrategies4" class="AssociatedStrategies SmallSMidCapStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=SmallCap">Small Cap Growth</a></div></div></div><div class="col-xs-3 managerDiv Alternatives Alternatives LargeCap Specialty Focus  Specialty Specialty" style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="5" sname="GAdams" success="Yes"><div class="top-bar"></div><div><img alt="Greg Adam's Photo" src="/AlgerEmployeePhotos/GAdams.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname5">Gregory Adams, CFA</h5></a><div id="bios-person-position5" class="bios-person-position">Senior Vice President, Portfolio Manager, Director of Quantitative & Risk Management</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background5" class="bios-person-background">Gregory Adams is Senior Vice President and Portfolio Manager of the Alger Dynamic Opportunities, Alger Responsible Investing and Alger Growth &amp; Income Strategies, and is Director of Quantitative &amp; Risk Management. Greg joined Alger in 2006 and has 39 years of investment experience. Previously, he was Director of Quantitative Research at Lord Abbett &amp; Co., and was responsible for portfolio construction simulation and quantitative stock selection. Over the course of his career, Greg was Managing Director and Portfolio Manager at Deutsche Asset Management and The Chase Manhattan Bank. At Deutsche, where he managed over $10 billion in assets, he was the lead Portfolio Manager for the U.S. Large Cap Core Funds, including Scudder’s flagship Growth &amp; Income Fund. Greg began his tenure at Chase in 1987 as an equity analyst and was promoted to Co-Manager of the Chase Vista Balanced Fund and the Chase Vista Growth &amp; Income Fund, managing over $2 billion during his tenure. In 1994, Greg was named Manager of the Chase Vista Large Cap Equity Fund. Greg earned a B.A. from the University of Pennsylvania’s School of Arts &amp; Sciences and a B.S. from The Wharton School. Greg is a CFA charterholder and a member of the CFA Institute.</div><div id="bios-person-strategies5" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=RussInnov">Alger Russell Innovation</a><br><a href="/Pages/Strategies.aspx?strategyShortName=Balanced">Balanced</a><br><a href="/Pages/Strategies.aspx?strategyShortName=Dynamic">Dynamic Opportunities</a><br><a href="/Pages/Strategies.aspx?strategyShortName=DynamicA">Dynamic Return</a><br><a href="/Pages/Strategies.aspx?strategyShortName=GrowthandIncome">Growth &amp; Income</a><br><a href="/Pages/Strategies.aspx?strategyShortName=RespInv">Responsible Investing</a><br></div><br><div class="bios-person-assetclass-strategies" id="GAdams"><h4>Strategies</h4><div id="AssociatedStrategies5" class="AssociatedStrategies SpecialtyStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=RussInnov">Alger Russell Innovation</a></div><div id="AssociatedStrategies5" class="AssociatedStrategies SpecialtyStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=Balanced">Balanced</a></div><div id="AssociatedStrategies5" class="AssociatedStrategies AlternativesStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=Dynamic">Dynamic Opportunities</a></div><div id="AssociatedStrategies5" class="AssociatedStrategies AlternativesStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=DynamicA">Dynamic Return</a></div><div id="AssociatedStrategies5" class="AssociatedStrategies LargeCapStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=GrowthandIncome">Growth &amp; Income</a></div><div id="AssociatedStrategies5" class="AssociatedStrategies SpecialtyStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=RespInv">Responsible Investing</a></div></div></div><div class="col-xs-3 managerDiv MidCap" style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="6" sname="BGeisler" success="Yes"><div class="top-bar"></div><div><img alt="Brandon Geisler" src="/AlgerEmployeePhotos/BGeisler.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname6">Brandon Geisler</h5></a><div id="bios-person-position6" class="bios-person-position">Senior Vice President, Portfolio Manager</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background6" class="bios-person-background">Brandon Geisler is Senior Vice President and Portfolio Manager of the Mid Cap Growth Strategy. He joined Alger in 2022 and has 25 years of investment experience. Before joining Alger, Brandon was a Partner, Managing Director of Research, Portfolio Manager and Senior Securities Analyst for Marsico Capital Management, where he managed several billion dollars in large and mid cap U.S., global and focused growth portfolios for mutual fund, institutional and high net worth clients. During his tenure at Marsico, his insights into market trends and company fundamentals were highlighted and quoted in a number of publications such as Barron’s, The Wall Street Journal, Citywire and Bloomberg. His managed strategies were named to “Barron’s Top-Performing Sustainable Funds” in both 2021 and 2022. He began his career at Goldman Sachs, where he was a Vice President of Equity Research with experience in the consumer, technology and energy industries. Brandon currently serves as a board member of the Ronald McDonald House Charities of Denver. Brandon earned an honors B.S. and an M.B.A. from McMaster University.</div><div id="bios-person-strategies6" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=MidCap">Mid Cap Growth</a><br></div><br><div class="bios-person-assetclass-strategies" id="BGeisler"><h4>Strategies</h4><div id="AssociatedStrategies6" class="AssociatedStrategies MidCapStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=MidCap">Mid Cap Growth</a></div></div></div><div class="col-xs-3 managerDiv Alternatives Alternatives Small-SMidCap Focus " style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="7" sname="GDai" success="Yes"><div class="top-bar"></div><div><img alt="George Dai's Photo" src="/AlgerEmployeePhotos/GDai.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname7">H. George Dai, Ph.D. </h5></a><div id="bios-person-position7" class="bios-person-position">Chief Investment Officer, Portfolio Manager, Senior Analyst, Weatherbie Capital, LLC</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background7" class="bios-person-background">George Dai is Chief Investment Officer, Portfolio Manager and Senior Analyst at Weatherbie Capital, LLC. George is a Portfolio Manager on the Weatherbie Specialized Growth, Weatherbie Long/Short, and Alger Dynamic Opportunities Strategies. Additionally, he maintains research responsibilities in the diversified business services, healthcare, and technology areas. George joined Weatherbie Capital in March 2001 and has 27 years of investment experience. During his tenure at Weatherbie, he has been featured and quoted in several publications such as: The New York Times, Investor’s Business Daily, Barron’s, Reuters, Business Insider and Bloomberg. Prior to joining Weatherbie, he was an equity analyst with 1838 Investment Advisors. George received his M.B.A. from the Wharton School, University of Pennsylvania, (Director’s List), and his Ph.D. in chemistry from Johns Hopkins University. Previously, he earned a B.S. from the University of Science and Technology of China and was a pharmaceutical research scientist at Procter &amp; Gamble. George is a prized Bridge player, and he holds four U.S. patents. George was issued the Sustainable Investing Certificate by the CFA Institute.</div><div id="bios-person-strategies7" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=Dynamic">Dynamic Opportunities</a><br><a href="/Pages/Strategies.aspx?strategyShortName=WeatherbieLongShort">Weatherbie Long/Short</a><br><a href="/Pages/Strategies.aspx?strategyShortName=SpecializedGrowth">Weatherbie Specialized Growth</a><br></div><br><div class="bios-person-assetclass-strategies" id="GDai"><h4>Strategies</h4><div id="AssociatedStrategies7" class="AssociatedStrategies AlternativesStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=Dynamic">Dynamic Opportunities</a></div><div id="AssociatedStrategies7" class="AssociatedStrategies AlternativesStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=WeatherbieLongShort">Weatherbie Long/Short</a></div><div id="AssociatedStrategies7" class="AssociatedStrategies SmallSMidCapStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=SpecializedGrowth">Weatherbie Specialized Growth</a></div></div></div><div class="col-xs-3 managerDiv Alternatives Alternatives Small-SMidCap Focus " style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="8" sname="JBennett" success="Yes"><div class="top-bar"></div><div><img alt="Joshua Bennett's Photo" src="/AlgerEmployeePhotos/JBennett.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname8">Joshua D. Bennett, CFA</h5></a><div id="bios-person-position8" class="bios-person-position">Director of Research, Portfolio Manager, Senior Analyst, Weatherbie Capital, LLC</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background8" class="bios-person-background">Joshua Bennett is Director of Research, Portfolio Manager and Senior Analyst at Weatherbie Capital, LLC. Josh is a Portfolio Manager on the Weatherbie Specialized Growth, Weatherbie Long/Short, and Alger Dynamic Opportunities Strategies. He also has research responsibilities in the consumer, information services, technology and diversified business services areas. Josh joined Weatherbie Capital, LLC in July 2007 and has 26 years of investment experience. During his tenure at Weatherbie, he has been featured and quoted in several publications such as: The New York Times, Investor&#39;s Business Daily, InvestmentNews, CNBC, Barron&#39;s and MarketWatch. Prior to joining Weatherbie, he was an Equity Research Analyst at MFS Investment Management in Boston where he focused on the Aerospace/Defense and Transportation sectors. Josh also has previous experience with Fidelity Investments as a High Yield research associate. Josh earned a B.A. in Economics (Summa Cum Laude) from Wheaton College (IL) and received his M.B.A. from the Tuck School of Business at Dartmouth (Edward Tuck Scholar with Distinction). Josh is a CFA charterholder and is a member of both the CFA Society Boston and the CFA Institute. Josh was issued the Sustainable Investing Certificate by the CFA Institute. He is a member of the Investment Committee of Christian Camps &amp; Conferences.</div><div id="bios-person-strategies8" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=Dynamic">Dynamic Opportunities</a><br><a href="/Pages/Strategies.aspx?strategyShortName=WeatherbieLongShort">Weatherbie Long/Short</a><br><a href="/Pages/Strategies.aspx?strategyShortName=SpecializedGrowth">Weatherbie Specialized Growth</a><br></div><br><div class="bios-person-assetclass-strategies" id="JBennett"><h4>Strategies</h4><div id="AssociatedStrategies8" class="AssociatedStrategies AlternativesStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=Dynamic">Dynamic Opportunities</a></div><div id="AssociatedStrategies8" class="AssociatedStrategies AlternativesStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=WeatherbieLongShort">Weatherbie Long/Short</a></div><div id="AssociatedStrategies8" class="AssociatedStrategies SmallSMidCapStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=SpecializedGrowth">Weatherbie Specialized Growth</a></div></div></div><div class="col-xs-3 managerDiv Alternatives Alternatives" style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="9" sname="DBrazeau" success="Yes"><div class="top-bar"></div><div><img alt="Daniel Brazeau's Photo" src="/AlgerEmployeePhotos/DBrazeau.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname9">Daniel J. Brazeau, CFA</h5></a><div id="bios-person-position9" class="bios-person-position">Senior Vice President, Portfolio Manager, Senior Analyst, Weatherbie Capital, LLC</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background9" class="bios-person-background">Daniel Brazeau is Senior Vice President, Portfolio Manager and Senior Analyst at Weatherbie Capital, LLC and Portfolio Manager on the Alger Dynamic Opportunities and Weatherbie Long/Short strategies. Dan&#39;s research responsibilities are in the consumer, media &amp; advertising, energy, health care and financials areas. Dan joined Weatherbie Capital in May 2004 as a research analyst and has 26 years of investment experience. Prior to joining the firm, he spent over three years as an equity analyst at Wellington Management Company, LLP, where he focused on the advertising, publishing and marketing services industries. He began his career at Kenetech Energy Systems, Inc., where he worked as a project finance analyst and manager for six years. Dan received his B.S. in Business Administration from Villanova University and received his M.B.A. from the Wharton School, University of Pennsylvania. Dan is a CFA charterholder and is a member of both the CFA Society Boston and the CFA Institute. Dan was issued the Sustainable Investing Certificate by the CFA Institute.</div><div id="bios-person-strategies9" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=Dynamic">Dynamic Opportunities</a><br><a href="/Pages/Strategies.aspx?strategyShortName=WeatherbieLongShort">Weatherbie Long/Short</a><br></div><br><div class="bios-person-assetclass-strategies" id="DBrazeau"><h4>Strategies</h4><div id="AssociatedStrategies9" class="AssociatedStrategies AlternativesStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=Dynamic">Dynamic Opportunities</a></div><div id="AssociatedStrategies9" class="AssociatedStrategies AlternativesStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=WeatherbieLongShort">Weatherbie Long/Short</a></div></div></div><div class="col-xs-3 managerDiv Alternatives Focus  Specialty" style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="13" sname="STalwar" success="Yes"><div class="top-bar"></div><div><img alt="" src="/AlgerEmployeePhotos/STalwar.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname13">Sanjiv Talwar, M.D., Ph.D.</h5></a><div id="bios-person-position13" class="bios-person-position">Senior Vice President, Portfolio Manager, Senior Analyst and Head of Healthcare</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background13" class="bios-person-background">Sanjiv Talwar, M.D., Ph.D. is Senior Vice President, Senior Analyst, Portfolio Manager of the Alger Life Sciences Innovation and Alger Health Sciences Strategies and the Head of Healthcare. He joined Alger in 2021 and has 20 years of investment experience and more than 12 years of experience in scientific and medical research. Before joining Alger, Sanjiv was Portfolio Manager for a life sciences fund at Invesco, where he also served as a Senior Healthcare Analyst on a global fund. Prior to that, Sanjiv was an Associate Principal at McKinsey &amp; Company, where he led consulting teams focused on health care, serving industry and private equity globally. Sanjiv’s research experience includes roles as a Research Assistant Professor in the Department of Pharmacology and Physiology at the State University of New York and a Postdoctoral Fellow in the Department of Neuroscience at the University of Pennsylvania, where he helped develop the science of brain-machine interfaces. Sanjiv was also a resident surgeon in Mumbai, India and a professional squash player in the U.S. Sanjiv earned an M.D. from the University of Bombay and both a Ph.D. and an M.B.A. from the University of Pennsylvania.</div><div id="bios-person-strategies13" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=LifeSnc">Alger Life Sciences Innovation</a><br><a href="/Pages/Strategies.aspx?strategyShortName=Health">Health Sciences</a><br></div><br><div class="bios-person-assetclass-strategies" id="STalwar"><h4>Strategies</h4><div id="AssociatedStrategies13" class="AssociatedStrategies AlternativesStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=LifeSnc">Alger Life Sciences Innovation</a></div><div id="AssociatedStrategies13" class="AssociatedStrategies SpecialtyStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=Health">Health Sciences</a></div></div></div><div class="col-xs-3 managerDiv Alternatives Alternatives LargeCap Focus " style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="14" sname="GOrtega" success="No"><div class="top-bar"></div><div><img alt="George Ortega Photo" src="/AlgerEmployeePhotos/GOrtega.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname14">George Ortega</h5></a><div id="bios-person-position14" class="bios-person-position">Senior Vice President, Portfolio Manager, Senior Analyst</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background14" class="bios-person-background">George Ortega is Senior Vice President, Portfolio Manager and Senior Analyst on the Alger 35 and Alger Dynamic Opportunities Strategies and he continues to provide coverage for the consumer and technology sectors. George joined Alger in 2013 and participated in the analyst training program. He has 13 years of investment experience and his previous experience includes internships at Credit Suisse Group and Goldman Sachs &amp; Co. George earned his B.A. from Yale University.</div><div id="bios-person-strategies14" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=Alger35">Alger 35</a><br><a href="/Pages/Strategies.aspx?strategyShortName=Dynamic">Dynamic Opportunities</a><br><a href="/Pages/Strategies.aspx?strategyShortName=DynamicA">Dynamic Return</a><br></div><br><div class="bios-person-assetclass-strategies" id="GOrtega"><h4>Strategies</h4><div id="AssociatedStrategies14" class="AssociatedStrategies LargeCapStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=Alger35">Alger 35</a></div><div id="AssociatedStrategies14" class="AssociatedStrategies AlternativesStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=Dynamic">Dynamic Opportunities</a></div><div id="AssociatedStrategies14" class="AssociatedStrategies AlternativesStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=DynamicA">Dynamic Return</a></div></div></div><div class="col-xs-3 managerDiv International International Focus  International International International Focus  International" style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="15" sname="MMufson" success="No"><div class="top-bar"></div><div><img alt="Michael Mufson Photo" src="/AlgerEmployeePhotos/MMufson.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname15">Michael J. Mufson, CFA</h5></a><div id="bios-person-position15" class="bios-person-position">Co-Founder, Chief Investment Officer, Portfolio Manager, Redwood Investments, LLC</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background15" class="bios-person-background">Michael J. Mufson is Co-Founder, Chief Investment Officer and Portfolio Manager at Redwood Investments, LLC. He co-founded Redwood Investments in 2004 and has 38 years of investment experience. He serves as CIO and Portfolio Manager on the Redwood investment team. Previously, Michael was Managing Director and Director of Specialty Growth Equity at Putnam Investments where he managed several funds including the Putnam OTC &amp; Emerging Growth Portfolio and TH Lee Putnam Emerging Opportunities Portfolio and was appointed a member of the Executive Committee. Michael began his career at Stein Roe &amp; Farnham where he was a Research Analyst and Portfolio Manager for the Liberty Utilities Fund. Michael received his B.A. from Vanderbilt University and his M.B.A. from Emory University. He is a CFA charterholder and a member of the CFA Institute.</div><div id="bios-person-strategies15" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=EmergingMarkets">Emerging Markets</a><br><a href="/Pages/Strategies.aspx?strategyShortName=GlbFocus">Global Equity</a><br><a href="/Pages/Strategies.aspx?strategyShortName=GlbSmallCap">Global Small Cap</a><br><a href="/Pages/Strategies.aspx?strategyShortName=IntlDev">International Developed Markets</a><br><a href="/Pages/Strategies.aspx?strategyShortName=IntFocus">International Opportunities</a><br><a href="/Pages/Strategies.aspx?strategyShortName=IntlSmallCap">International Small Cap</a><br></div><br><div class="bios-person-assetclass-strategies" id="MMufson"><h4>Strategies</h4><div id="AssociatedStrategies15" class="AssociatedStrategies InternationalStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=EmergingMarkets">Emerging Markets</a></div><div id="AssociatedStrategies15" class="AssociatedStrategies InternationalStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=GlbFocus">Global Equity</a></div><div id="AssociatedStrategies15" class="AssociatedStrategies InternationalStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=GlbSmallCap">Global Small Cap</a></div><div id="AssociatedStrategies15" class="AssociatedStrategies InternationalStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=IntlDev">International Developed Markets</a></div><div id="AssociatedStrategies15" class="AssociatedStrategies InternationalStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=IntFocus">International Opportunities</a></div><div id="AssociatedStrategies15" class="AssociatedStrategies InternationalStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=IntlSmallCap">International Small Cap</a></div></div></div><div class="col-xs-3 managerDiv International International Focus  International International International Focus  International" style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="16" sname="ESamet" success="No"><div class="top-bar"></div><div><img alt="Ezra Samet Photo" src="/AlgerEmployeePhotos/ESamet.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname16">Ezra Samet, CFA</h5></a><div id="bios-person-position16" class="bios-person-position">Senior Vice President, Portfolio Manager, Senior Analyst, Redwood Investments, LLC</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background16" class="bios-person-background">Ezra Samet is Senior Vice President, Portfolio Manager and Senior Analyst at Redwood Investments, LLC and has 20 years of investment experience. He started his career at Redwood as a trader and Investment Associate and was promoted to Research Analyst and then Portfolio Manager, where he launched the International Developed Markets, International Small Cap and Emerging Markets strategies. Previously, Ezra worked as an Associate at Rochester Management Corp., a commercial real estate firm, conducting market research and feasibility studies for commercial properties. Ezra received his B.A. from Columbia University and is a CFA charterholder and a member of the CFA Institute.</div><div id="bios-person-strategies16" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=EmergingMarkets">Emerging Markets</a><br><a href="/Pages/Strategies.aspx?strategyShortName=GlbFocus">Global Equity</a><br><a href="/Pages/Strategies.aspx?strategyShortName=GlbSmallCap">Global Small Cap</a><br><a href="/Pages/Strategies.aspx?strategyShortName=IntlDev">International Developed Markets</a><br><a href="/Pages/Strategies.aspx?strategyShortName=IntFocus">International Opportunities</a><br><a href="/Pages/Strategies.aspx?strategyShortName=IntlSmallCap">International Small Cap</a><br></div><br><div class="bios-person-assetclass-strategies" id="ESamet"><h4>Strategies</h4><div id="AssociatedStrategies16" class="AssociatedStrategies InternationalStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=EmergingMarkets">Emerging Markets</a></div><div id="AssociatedStrategies16" class="AssociatedStrategies InternationalStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=GlbFocus">Global Equity</a></div><div id="AssociatedStrategies16" class="AssociatedStrategies InternationalStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=GlbSmallCap">Global Small Cap</a></div><div id="AssociatedStrategies16" class="AssociatedStrategies InternationalStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=IntlDev">International Developed Markets</a></div><div id="AssociatedStrategies16" class="AssociatedStrategies InternationalStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=IntFocus">International Opportunities</a></div><div id="AssociatedStrategies16" class="AssociatedStrategies InternationalStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=IntlSmallCap">International Small Cap</a></div></div></div><div class="col-xs-3 managerDiv International Focus  International" style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="17" sname="AMakkas" success="No"><div class="top-bar"></div><div><img alt="Alexi Makkas photo" src="/AlgerEmployeePhotos/AMakkas.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname17">Alexi Makkas</h5></a><div id="bios-person-position17" class="bios-person-position">Senior Vice President, Portfolio Manager, Senior Analyst, Redwood Investments, LLC</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background17" class="bios-person-background">Alexi Makkas is Senior Vice President, Portfolio Manager and Senior Analyst at Redwood Investments, LLC and has 32 years of investment experience. Before joining Redwood, he was Lead Portfolio Manager for the Beacon Growth Equity Team at Wells Fargo Asset Management. Prior to that, he was a Senior Equity Analyst at Alydar Capital. Alexi also held several roles at State Street Global Advisors, most recently as Co-Lead Senior Portfolio Manager/Analyst for the small/mid cap team, covering the consumer sectors, industrials, technology hardware, semiconductors and utilities. Alexi received his B.A. from Bucknell University, graduating cum laude, and his M.B.A. from The University of Chicago Booth School of Business.</div><div id="bios-person-strategies17" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=GlbFocus">Global Equity</a><br><a href="/Pages/Strategies.aspx?strategyShortName=GlbSmallCap">Global Small Cap</a><br></div><br><div class="bios-person-assetclass-strategies" id="AMakkas"><h4>Strategies</h4><div id="AssociatedStrategies17" class="AssociatedStrategies InternationalStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=GlbFocus">Global Equity</a></div><div id="AssociatedStrategies17" class="AssociatedStrategies InternationalStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=GlbSmallCap">Global Small Cap</a></div></div></div><div class="col-xs-3 managerDiv International International International Focus  International" style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="18" sname="DSmith" success="No"><div class="top-bar"></div><div><img alt="Donald Smith Photo" src="/AlgerEmployeePhotos/DSmith.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname18">Donald W. Smith, CFA</h5></a><div id="bios-person-position18" class="bios-person-position">Senior Vice President, Portfolio Manager, Senior Analyst, Redwood Investments, LLC</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background18" class="bios-person-background">Donald W. Smith is Senior Vice President, Portfolio Manager and Senior Analyst at Redwood Investments, LLC and has 27 years of investment experience. Prior to joining Redwood, Donald was the CIO of Global Emerging Markets at BNP Paribas Asset Management where he managed the Equity World Emerging, Equity World Emerging Small Cap and New Frontiers portfolios. Before BNP, Donald was Turner Investment’s lead Portfolio Manager on the growth-oriented Emerging Markets Equity Portfolio, a Portfolio Manager on their Global and International Growth Portfolio and was Co-Lead Manager on their Resource and Infrastructure Long/Short Fund. Donald received his B.A. from Syracuse University and his M.B.A. from MIT’s Sloan School of Management. He is a CFA charterholder and a member of the CFA Institute.</div><div id="bios-person-strategies18" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=EmergingMarkets">Emerging Markets</a><br><a href="/Pages/Strategies.aspx?strategyShortName=IntlDev">International Developed Markets</a><br><a href="/Pages/Strategies.aspx?strategyShortName=IntFocus">International Opportunities</a><br><a href="/Pages/Strategies.aspx?strategyShortName=IntlSmallCap">International Small Cap</a><br></div><br><div class="bios-person-assetclass-strategies" id="DSmith"><h4>Strategies</h4><div id="AssociatedStrategies18" class="AssociatedStrategies InternationalStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=EmergingMarkets">Emerging Markets</a></div><div id="AssociatedStrategies18" class="AssociatedStrategies InternationalStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=IntlDev">International Developed Markets</a></div><div id="AssociatedStrategies18" class="AssociatedStrategies InternationalStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=IntFocus">International Opportunities</a></div><div id="AssociatedStrategies18" class="AssociatedStrategies InternationalStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=IntlSmallCap">International Small Cap</a></div></div></div><div class="col-xs-3 managerDiv Specialty Focus " style="height:350px;" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:my="http://www.example.com/my" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><a href="#" class="bios-person js-bios-person" count="100" sname="BNeuman" success="Yes"><div class="top-bar"></div><div><img alt="Brad Neuman's Photo" src="/AlgerEmployeePhotos/BNeuman.jpg" style="BORDER&#58;0px solid;" /></div><h5 id="bios-person-fullname100">Brad Neuman, CFA</h5></a><div id="bios-person-position100" class="bios-person-position">Senior Vice President, Director of Market Strategy</div><div class="view-pm">View bio and strategies »</div><div id="bios-person-background100" class="bios-person-background">Bradford Neuman is Senior Vice President and Director of Market Strategy. He joined Alger in 2015 and has 27 years of experience. Before joining Alger, Brad was a Partner at Omega Advisors, where he managed investments in the consumer sector. Prior to that, he was a Managing Director at Glenview Capital where he had similar responsibilities. Earlier in his career, Brad was an Equity Research Associate Analyst at Credit Suisse focusing on equity market strategy, and prior to that he was responsible for covering the wireless telecommunications industry for the firm. He started his career as an Equity Research Associate at Schroder &amp; Co. Brad has appeared frequently on CNBC and has been quoted in Barron&#39;s, The Wall Street Journal, Bloomberg, The Washington Post, Institutional Investor, Pensions &amp; Investments, and MarketWatch. Brad earned his B.B.A. with High Distinction from Emory University. He is also a CFA charterholder and a member of the CFA Institute.</div><div id="bios-person-strategies100" class="bios-person-strategies"><a href="/Pages/Strategies.aspx?strategyShortName=RussInnov">Alger Russell Innovation</a><br></div><br><div class="bios-person-assetclass-strategies" id="BNeuman"><h4>Strategies</h4><div id="AssociatedStrategies100" class="AssociatedStrategies SpecialtyStrategies FocusStrategies"><a href="/Pages/Strategies.aspx?strategyShortName=RussInnov">Alger Russell Innovation</a></div></div></div>
+	</div><div class="ms-clear"></div></div>
+</div>
+	</div>
+	
+	<div style="">
+	    <div class="row bios-details showAPortfolioManager" id="js-bios-full-view" style="display:none;">			
+		<div class="ms-webpart-chrome ms-webpart-chrome-fullWidth ">
+	<div WebPartID="00000000-0000-0000-0000-000000000000" HasPers="true" id="WebPartWPQ5" width="100%" class="noindex " OnlyForMePart="true" allowDelete="false" style="" ><div id="ctl00_PlaceHolderMain_g_81342315_71d9_43b7_97b4_a429e934d4bd_updatePanelctl00_PlaceHolderMain_g_81342315_71d9_43b7_97b4_a429e934d4bd">
+		<input id="ctl00_PlaceHolderMain_g_81342315_71d9_43b7_97b4_a429e934d4bd_ctl01" type="hidden" value="" /><a href="#" class="bios-button-close js-bios-button-close" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"></a><div class="col-xs-12" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><div class="row"><div class="col-md-3"><img id="js-bios-image" src=""></div><div class="col-md-4"><h3 class="header" id="js-bios-name"></h3><div class="bios-position" id="js-bios-position"></div></div></div><hr></div><div class="col-xs-8" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><h4>Background</h4><p id="js-bios-background"></p><br><div id="js-bios-success"></div></div><div class="col-xs-4" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><div class="st-icon-inv"><img src="/Style%20Library/Alger/img/smicon-blue.png" alt=""></div><h4>Strategies</h4><p id="js-bios-strategies"></p></div>
+	</div><div class="ms-clear"></div></div>
+</div>
+		</div><!-- end of row bios-details showAPortfolioManager -->
+	</div>
+</div>
+
+	
+	</div>
+
+</div>
+<div style='display:none' id='hidZone'><menu class="ms-hide">
+	<ie:menuitem id="MSOMenu_Help" iconsrc="/_layouts/15/images/HelpIcon.gif" onmenuclick="MSOWebPartPage_SetNewWindowLocation(MenuWebPart.getAttribute('helpLink'), MenuWebPart.getAttribute('helpMode'))" text="Help" type="option" style="display:none">
+
+	</ie:menuitem>
+</menu></div>
+                    </span>
+                </div>
+                <div id="footer">
+                	<!--<div class="ourcommitment">
+                			<img src="/Style%20Library/Alger/img/ESG-leaf-only.png" alt="PRI" width="32px" height="32px" >
+                			<a target="_blank" href="/Pages/Sustainability.aspx" aria-label="Our Commmitment to PRI">Signatory to the PRI and carbon neutral.</a>
+                    </div> -->
+                    <div class="inner">
+                    	<div>
+	                    <div class="ms-webpart-chrome ms-webpart-chrome-fullWidth ">
+	<div WebPartID="00000000-0000-0000-0000-000000000000" HasPers="true" id="WebPartWPQ6" width="100%" class="noindex " OnlyForMePart="true" allowDelete="false" style="" ><div id="ctl00_g_3b596e10_df91_41de_9480_cc414f371f4e_updatePanelctl00_g_3b596e10_df91_41de_9480_cc414f371f4e">
+		<input id="ctl00_g_3b596e10_df91_41de_9480_cc414f371f4e_ctl01" type="hidden" value="" /><div class="row" xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:d="http://schemas.microsoft.com/sharepoint/dsp" xmlns:asp="http://schemas.microsoft.com/ASPNET/20" xmlns:__designer="http://schemas.microsoft.com/WebParts/v2/DataView/designer" xmlns:SharePoint="Microsoft.SharePoint.WebControls" xmlns:ddwrt2="urn:frontpage:internal"><div class="col-xs-3" id="fmenu_about"><h3>ABOUT ALGER</h3><ul><li><a href="/Pages/Timeline.aspx" aria-label="ABOUT ALGER_Our History">Our History</a></li><li><a href="/Pages/Approach.aspx" aria-label="ABOUT ALGER_Our Investment Approach">Our Investment Approach</a></li><li><a href="/Pages/InvestmentTeam.aspx" aria-label="ABOUT ALGER_Investment Team">Investment Team</a></li><li><a href="/Pages/Careers.aspx" aria-label="ABOUT ALGER_Careers">Careers</a></li><li><a href="/Pages/Candlelight.aspx" aria-label="ABOUT ALGER_Charitable Giving">Charitable Giving</a></li><li><a href="/Pages/WeRemember.aspx" aria-label="ABOUT ALGER_We Remember">We Remember</a></li><li><a href="/Pages/DocumentsForms.aspx" aria-label="ABOUT ALGER_Documents &amp; Forms">Documents &amp; Forms</a></li><li><a href="https://connect.rightprospectus.com/Alger" aria-label="ABOUT ALGER_Fund Literature">Fund Literature</a></li><li><a href="/Pages/FAQs.aspx" aria-label="ABOUT ALGER_FAQs">FAQs</a></li></ul><h3>ESG</h3><ul><li><a href="/Pages/Sustainability.aspx" aria-label="ESG_Commitment to Sustainability">Commitment to Sustainability</a></li><li><a href="/AlgerDocuments/Alger-Approach-to-ESG-Overview.pdf" aria-label="ESG_Alger's Approach to ESG Investing and Oversight">Alger's Approach to ESG Investing and Oversight</a></li><li><a href="/AlgerDocuments/Weatherbie-Approach-to-ESG-Overview.pdf" aria-label="ESG_Weatherbie’s Approach to ESG Investing and Oversight">Weatherbie’s Approach to ESG Investing and Oversight</a></li><li><a href="/AlgerDocuments/Redwood-Approach-to-Responsible-Investing.pdf" aria-label="ESG_Redwood's Approach to Responsible Investing">Redwood's Approach to Responsible Investing</a></li><li><a href="/AlgerDocuments/Alger-VOICE-Statement.pdf" aria-label="ESG_Commitment to Culture &amp; Employees">Commitment to Culture &amp; Employees</a></li></ul></div><div class="col-xs-3" id="fmenu_assetclasses_vehicles"><h3>ASSET CLASSES</h3><ul><li><a href="/Pages/AlgerStrategies.aspx?AssetClass=Large%20Cap" aria-label="ASSET CLASSES_Large Cap">Large Cap</a></li><li><a href="/Pages/AlgerStrategies.aspx?AssetClass=Mid%20Cap" aria-label="ASSET CLASSES_Mid Cap">Mid Cap</a></li><li><a href="/Pages/AlgerStrategies.aspx?AssetClass=Small/SMid%20Cap" aria-label="ASSET CLASSES_Small/SMid Cap">Small/SMid Cap</a></li><li><a href="/Pages/AlgerStrategies.aspx?AssetClass=International" aria-label="ASSET CLASSES_International">International</a></li><li><a href="/Pages/AlgerStrategies.aspx?AssetClass=Alternatives" aria-label="ASSET CLASSES_Alternatives">Alternatives</a></li><li><a href="/Pages/AlgerStrategies.aspx?AssetClass=Specialty" aria-label="ASSET CLASSES_Specialty">Specialty</a></li><li><a href="/Pages/AlgerStrategies.aspx?AssetClass=Focus" aria-label="ASSET CLASSES_Focus">Focus</a></li></ul><h3>VEHICLES</h3><ul><li><a href="/Pages/StrategyFinder.aspx?vehicle=mf" aria-label="VEHICLES_Mutual Funds">Mutual Funds</a></li><li><a href="/Pages/ETFs.aspx" aria-label="VEHICLES_ETFs">ETFs</a></li><li><a href="/Pages/StrategyFinder.aspx?vehicle=sma" aria-label="VEHICLES_SMAs">SMAs</a></li><li><a href="/Pages/StrategyFinder.aspx?vehicle=isa" aria-label="VEHICLES_Institutional Separate Accounts">Institutional Separate Accounts</a></li><li><a href="/Pages/StrategyFinder.aspx?vehicle=ucits" aria-label="VEHICLES_UCITS">UCITS</a></li><li><a href="/Pages/Article.aspx?pageLabel=cit" aria-label="VEHICLES_Collective Investment Trusts">Collective Investment Trusts</a></li></ul><h3>TOOLS</h3><ul><li><a href="/Pages/StrategyFinder.aspx?client=any" aria-label="TOOLS_Strategy Finder">Strategy Finder</a></li><li><a href="/Pages/TenYearEstimator.aspx" aria-label="TOOLS_10 Year Estimator">10 Year Estimator</a></li><li><a href="/Pages/QuarterlyEstimator.aspx" aria-label="TOOLS_Quarterly Expense Estimator">Quarterly Expense Estimator</a></li></ul></div><div class="col-xs-3" id="fmenu_insights_news_literature"><h3>INSIGHTS</h3><ul><li><a href="/Pages/Search.aspx" aria-label="INSIGHTS_Featured Insights">Featured Insights</a></li><li><a href="/pages/Search.aspx#Default=%7B%22k%22:%22%22%2C%22r%22:%5B%7B%22n%22:%22MP-TxKeywords%22%2C%22t%22:%5B%22%5C%22%C7%82%C7%824361706974616c204d61726b657473204f75746c6f6f6b%5C%22%22%5D%2C%22o%22:%22and%22%2C%22k%22:false%2C%22m%22:null%7D%5D%7D" aria-label="INSIGHTS_Capital Markets Outlook">Capital Markets Outlook</a></li><li><a href="/Pages/Search.aspx#Default=%7B&quot;k&quot;%3A&quot;&quot;%2C&quot;r&quot;%3A%5B%7B&quot;n&quot;%3A&quot;MP-TxKeywords&quot;%2C&quot;t&quot;%3A%5B&quot;%5C&quot;ǂǂ416c676572204f6e20546865204d6f6e6579%5C&quot;&quot;%5D%2C&quot;o&quot;%3A&quot;and&quot;%2C&quot;k&quot;%3Afalse%2C&quot;m&quot;%3Anull%7D%5D%7D" aria-label="INSIGHTS_Alger On the Money">Alger On the Money</a></li><li><a href="/Pages/Search.aspx#Default=%7B&quot;k&quot;%3A&quot;&quot;%2C&quot;r&quot;%3A%5B%7B&quot;n&quot;%3A&quot;MP-TxKeywords&quot;%2C&quot;t&quot;%3A%5B&quot;%5C&quot;ǂǂ416c676572204f6e20546865205265636f7264%5C&quot;&quot;%5D%2C&quot;o&quot;%3A&quot;and&quot;%2C&quot;k&quot;%3Afalse%2C&quot;m&quot;%3Anull%7D%5D%7D" aria-label="INSIGHTS_Alger On the Record">Alger On the Record</a></li><li><a href="/Pages/Search.aspx#Default=%7B%22k%22%3A%22%22%2C%22r%22%3A%5B%7B%22n%22%3A%22MP-TxFormat%22%2C%22t%22%3A%5B%22%5C%22%C7%82%C7%82417564696f%5C%22%22%5D%2C%22o%22%3A%22and%22%2C%22k%22%3Afalse%2C%22m%22%3Anull%7D%5D%7D" aria-label="INSIGHTS_The Alger Podcast">The Alger Podcast</a></li><li><a href="/Pages/Search.aspx#" aria-label="INSIGHTS_Search All Insights">Search All Insights</a></li></ul><h3>NEWSROOM</h3><ul><li><a href="/Pages/Press.aspx" aria-label="NEWSROOM_Press Releases">Press Releases</a></li><li><a href="/Pages/IntheNews.aspx" aria-label="NEWSROOM_In the News">In the News</a></li></ul><h3>LITERATURE</h3><ul><li><a href="/Pages/StrategyFinder.aspx?vehicle=mf&amp;showdoc=true" aria-label="LITERATURE_Mutual Funds">Mutual Funds</a></li><li><a href="/Pages/StrategyFinder.aspx?vehicle=sma&amp;showdoc=true" aria-label="LITERATURE_SMAs">SMAs</a></li><li><a href="/Pages/StrategyFinder.aspx?vehicle=isa&amp;showdoc=true" aria-label="LITERATURE_Institutional Separate Accounts">Institutional Separate Accounts</a></li><li><a href="/Pages/StrategyFinder.aspx?vehicle=ucits&amp;showdoc=true" aria-label="LITERATURE_UCITS">UCITS</a></li></ul></div><div class="col-xs-3" id="fmenu_contact_legal"><h3>CONTACT US</h3><ul><li><a href="/Pages/Contacts.aspx" aria-label="CONTACT US_All Inquiries">All Inquiries</a></li></ul><h3>LEGAL NOTICES</h3><ul><li><a href="/Pages/Archive.aspx?listType=Notices" aria-label="LEGAL NOTICES_Proxy Information">Proxy Information</a></li><li><a href="/Pages/Page.aspx?pageLabel=DividendsDistributions" aria-label="LEGAL NOTICES_2025 Dividends &amp; Distribution Information">2025 Dividends &amp; Distribution Information</a></li><li><a href="/AlgerDocuments/SalesChargesPage.pdf" aria-label="LEGAL NOTICES_Sales Charges">Sales Charges</a></li><li><a href="/Pages/Page.aspx?pageLabel=Relationship_Summaries" aria-label="LEGAL NOTICES_Customer Relationship Summaries">Customer Relationship Summaries</a></li><li><a href="/AlgerDocuments/SICAV_UKInvestorReport.pdf" aria-label="LEGAL NOTICES_UK Investor Report">UK Investor Report</a></li><li><a href="/Pages/Page.aspx?pageLabel=Form_ADV" aria-label="LEGAL NOTICES_Form ADVs">Form ADVs</a></li></ul></div></div>
+	</div><div class="ms-clear"></div></div>
+</div>
+	                    </div>
+	                    <div id="viewMobileSite" class="row desktop-only text-center" style="margin: 10px 0;">
+                        	<a style="color:white" onclick="redirectPage()"><strong>View Mobile Site</strong></a>
+						</div>
+						<!--BrightEdge Autopilot Target Div-->
+						<div class="be-ix-link-block"></div>
+                        <div class="row">
+                        	<hr />
+                            <div class="col-xs-8" id="bottom_menu">
+                            Copyright Alger <span id="year"></span> All Rights Reserved
+                                <a href="/AlgerDocuments/PrivacyPolicy.pdf" target="_blank">
+                                Privacy  Policy
+                                </a>
+                                <a href="/AlgerDocuments/Alger_BCP_Public_Statement.pdf" target="_blank">
+                                Business Continuity
+                                </a>
+                                <a href="/Pages/TermsOfUse.aspx">
+                                Terms and Conditions
+                                </a>
+                                <div id="teconsent"></div>
+                            </div>
+                            <!--#bottom_menu-->
+                            <div class="col-xs-4" id="social_media">
+                                <a href="https://www.youtube.com/user/AlgerInvest" target="_blank">
+                                    <img src="/Style%20Library/Alger/img/yt.png" alt="youtube channel" />
+                                </a>
+                                <!-- Remove twitter
+                                <a href="https://twitter.com/algerinvest" target="_blank">
+                                    <img src="/Style%20Library/Alger/img/tw.png" alt="twitter" />
+                                </a> -->
+                                <a href="https://www.linkedin.com/company/alger" target="_blank">
+                                    <img src="/Style%20Library/Alger/img/li.png" alt="LinkedIn" />
+                                </a>
+                                <a href="https://www.instagram.com/algerinvest/" target="_blank">
+									<img src="/Style%20Library/Alger/img/ig.png" alt="Instagram">
+								</a>
+                            </div>
+                            <!--#social_link-->
+                        </div>
+                        <!--.row-->
+                    </div>
+                    <!--.inner-->
+                </div>
+                <!-- #footer-->
+            </div>
+            <div id="consent-banner"></div>
+        </div>
+        <!-- Bootstrap core JavaScript
+    ================================================== -->
+        <!-- Placed at the end of the document so the pages load faster -->
+        <script src="/Style%20Library/Alger/js/jquery-1.11.2.min.js"></script>
+        <script src="/Style%20Library/Alger/js/bootstrap.min.js"></script>
+        <script src="/Style%20Library/Alger/plugins/jquery-ui/jquery-ui.min.js"></script>
+        <!-- Browser detect -->
+        <script src="/Style%20Library/Alger/plugins/detect.min.js"></script>
+        <!--<script src="js/docs.min.js">//<![CDATA[//]]></script>-->
+        <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
+        <!--<script src="js/ie10-viewport-bug-workaround.js">//<![CDATA[//]]></script> -->
+        <!-- Front slider js -->
+        <script src="/Style%20Library/Alger/plugins/swiper/swiper.min.js"></script>
+        <!-- Custom Select -->
+        <script src="/Style%20Library/Alger/plugins/selectIt/selectIt.js"></script>
+        <!-- Custom Js fns -->
+        <script src="/Style%20Library/Alger/js/ActiveTab.js"></script>
+        <script src="/Style%20Library/Alger/plugins/multiselect/jquery.multiselect.js"></script>
+        <script src="/Style%20Library/Alger/plugins/cool-share/plugin.js"></script>
+		<script src="/Style%20Library/Alger/plugins/hamburger/hamburger.js"></script>
+        <script src="/Style%20Library/Alger/js/core-mobile.js"></script>
+        <script src="/Style%20Library/Alger/js/Alger.js"></script>
+        <script src="/Style%20Library/Alger/js/eloqua.js"></script>
+        <script async src="https://siteimproveanalytics.com/js/siteanalyze_6051445.js"></script>
+        <noscript><img alt="FBPixel" height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=517472182705791&ev=PageView&noscript=1"/></noscript>
+        <script type="text/javascript" src="https://attbeacon.vettafi.com/alger.js"></script>
+		<noscript><img src="//beacon.etfflows.com/piwik.php?idsite=38" style="border:0;" alt="" /></noscript>
+        <style>
+            #main_nav > ul > li > a {
+                -webkit-transform: skew(-32deg); 
+                -moz-transform: skew(-32deg); 
+                 -ms-transform: skew(-32deg); 
+                  -o-transform: skew(-32deg); 
+                     transform: skew(-32deg); 
+            }
+            
+            #main_nav > ul > li > a > span {
+                display: inline-block;
+                -webkit-transform: skew(32deg); 
+                -moz-transform: skew(32deg); 
+                 -ms-transform: skew(32deg); 
+                  -o-transform: skew(32deg); 
+                     transform: skew(32deg); 
+            }
+            #main_nav > ul > li.activeNew {
+                background-color: unset;
+            }
+            
+            #main_nav > ul > .activeNew > a {
+                background-color: #63b1e2;
+            }
+        </style>
+        <!-- 1st Party Cookie Alger -->
+        <script type="text/javascript">
+		    var _elqQ = _elqQ || [];
+		    _elqQ.push(['elqSetSiteId', '2778554']);
+		    _elqQ.push(['elqUseFirstPartyCookie', 'trk.alger.com']);
+		    _elqQ.push(['elqTrackPageView', window.location.href]);
+			
+		    (function() {
+		        function async_load() {
+		            var s = document.createElement('script'); s.type = 'text/javascript';
+		            s.async = true;
+		            s.src = '//img.en25.com/i/elqCfg.min.js';
+		            var x = document.getElementsByTagName('script')[0];
+		            x.parentNode.insertBefore(s, x);
+		        }
+		        if(window.addEventListener) window.addEventListener('DOMContentLoaded', async_load, false);
+		        else if (window.attachEvent) window.attachEvent('onload', async_load);
+		    })();
+		</script>
+        
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.7.1/gsap.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.7.1/ScrollTrigger.min.js"></script>
+	<script src="/Style%20Library/Alger/js/jquery.flexslider-min.js"></script>
+
+	<script type="text/javascript" src="/Style%20Library/Alger/js/alg21-bios3.js"></script>
+	<script type="text/javascript" src="/Style%20Library/Alger/js/alg21-investment-v2.js"></script>
+	<link rel="stylesheet" href="/Style%20Library/Alger/css/alg21-global.css" />
+	<link rel="stylesheet" href="/Style%20Library/Alger/css/investment-v2.css" />
+
+	<style>
+    @import url("https://use.typekit.net/yic0cgm.css");
+    
+        /* Start */
+	    #WebPartWPQ2 > div > p{
+			font-family: "Benton Sans Bk";
+		}
+		
+		.bios-details p {
+			text-align: left;
+		}
+
+
+    
+        .st-icon-inv{
+            width: 78px;
+            height: 78px;
+            position: relative;
+            margin-bottom: 15px;
+        }
+    
+        .st-icon img{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            margin: auto;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            text-align: center;
+        }
+    
+        .bios-position{
+            color: #3b3b3b;
+            font-weight: 600;
+            line-height: 22px;
+        }
+    
+        .bios-details h3.header{
+            color: #3b3b3b;
+        }
+    
+        .success-video-container{
+            position: relative;
+            width: 100%;
+            height: 160px;
+            margin-bottom: 25px;
+        }
+    
+        #successVideo{
+            height: 160px;
+            width: 100%;
+            object-fit: cover;
+        }
+    
+        .success-video-container .hero-overlay{
+            position: absolute !important;
+            z-index: 2;
+            top: 33%;
+            left: 40px;
+        }
+    
+        .success-video-container img{
+            display: block;
+            position: absolute;
+            z-index: 2;
+            width: auto;
+            height: 60px;
+            margin: auto;
+            top: 0;
+            right: 25px;
+            bottom: 0;
+        }
+    
+        .success-video-container .container-copy p{
+            font-size: 44px;
+            color: #fff;
+        }
+    
+        .success-video-container .overlay{
+            position: absolute;
+            z-index: 1;
+            background: black;
+            opacity: 0.3;
+            text-align: center;
+            margin: 0%;
+            width: 100%;
+            height: 100%;
+        }
+    
+        h4.profiles-goal{
+            font-size: 32px !important;
+            line-height: 34px;
+            color: #136caf !important;
+            font-family: benton-sans, sans-serif !important;
+            font-weight: normal !important;
+        }
+    
+        .bios-details h3.header{
+            margin-block-start: 1.5em;
+        }
+    
+        .bios-details hr{
+            margin-top: 15px;
+        }
+    
+    
+        @media only screen and (max-width: 1023px){
+    
+        }
+    
+        @media only screen and (max-width: 767px){
+            .st-icon-inv{
+                margin-top: 25px;
+            }
+            .success-video-container .hero-overlay {
+                top: 25%;
+                left: 30px;
+            }
+            .success-video-container .container-copy p {
+                font-size: 40px;
+                max-width: 60%;
+                line-height: 40px;
+                text-align: left;
+            }
+        }
+        </style>
+
+    <div id="DeltaFormDigest">
+	
+	    
+			<script type="text/javascript">//<![CDATA[
+        var formDigestElement = document.getElementsByName('__REQUESTDIGEST')[0];
+        if (!((formDigestElement == null) || (formDigestElement.tagName.toLowerCase() != 'input') || (formDigestElement.type.toLowerCase() != 'hidden') ||
+            (formDigestElement.value == null) || (formDigestElement.value.length <= 0)))
+        {
+            formDigestElement.value = '0xA5C2D03B6C0ECE77A9EC3D901D8AC01A233EAAE28D3A1E2ACB264BBCE76C3ACA52B5702C90CA275F0F01D06CA0545F284A0B4CB485BB33918FCAA16C025C15BB,13 Oct 2026 05:30:32 -0000';_spPageContextInfo.updateFormDigestPageLoaded = new Date();
+        }
+        //]]>
+        </script>
+	    
+    
+</div>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+var _spFormDigestRefreshInterval = 1440000;
+var callBackFrameUrl='/WebResource.axd?d=beToSAE3vdsL1QUQUxjWdV6hk4rayLsObn21qf_YKfMoc8hdtwL6Yi09QJ1w2p8nM1mb3QHairXsllZtBQowtA2&t=639190599605538696';
+WebForm_InitCallback();window.SPThemeUtils && SPThemeUtils.ApplyCurrentTheme(true); IsSPSocialSwitchEnabled = function() { return true; };var _fV4UI = true;
+function _RegisterWebPartPageCUI()
+{
+    var initInfo = {editable: false,isEditMode: false,allowWebPartAdder: false,listId: "{abb3b483-c9ec-4798-a44f-026b4c0a4479}",itemId: 2,recycleBinEnabled: true,enableMinorVersioning: true,enableModeration: false,forceCheckout: true,rootFolderUrl: "\u002fPages",itemPermissions:{High:16,Low:196673}};
+    SP.Ribbon.WebPartComponent.registerWithPageManager(initInfo);
+    var wpcomp = SP.Ribbon.WebPartComponent.get_instance();
+    var hid;
+    hid = document.getElementById("_wpSelected");
+    if (hid != null)
+    {
+        var wpid = hid.value;
+        if (wpid.length > 0)
+        {
+            var zc = document.getElementById(wpid);
+            if (zc != null)
+                wpcomp.selectWebPart(zc, false);
+        }
+    }
+    hid = document.getElementById("_wzSelected");
+    if (hid != null)
+    {
+        var wzid = hid.value;
+        if (wzid.length > 0)
+        {
+            wpcomp.selectWebPartZone(null, wzid);
+        }
+    }
+};
+function __RegisterWebPartPageCUI() {
+ExecuteOrDelayUntilScriptLoaded(_RegisterWebPartPageCUI, "sp.ribbon.js");}
+_spBodyOnLoadFunctionNames.push("__RegisterWebPartPageCUI");var __wpmExportWarning='This Web Part Page has been personalized. As a result, one or more Web Part properties may contain confidential information. Make sure the properties contain information that is safe for others to read. After exporting this Web Part, view properties in the Web Part description file (.WebPart) by using a text editor such as Microsoft Notepad.';var __wpmCloseProviderWarning='You are about to close this Web Part.  It is currently providing data to other Web Parts, and these connections will be deleted if this Web Part is closed.  To close this Web Part, click OK.  To keep this Web Part, click Cancel.';var __wpmDeleteWarning='You are about to permanently delete this Web Part.  Are you sure you want to do this?  To delete this Web Part, click OK.  To keep this Web Part, click Cancel.';var onLoadEvent=window.onload;
+function onLoadEventHandlerForDFWP()
+{
+if(onLoadEvent)  { onLoadEvent(); }
+if (typeof(_spBodyOnLoadWrapper) != 'undefined' && typeof(_spBodyOnLoadCalled) != 'undefined' && !_spBodyOnLoadCalled) _spBodyOnLoadWrapper();
+}
+window.onload = onLoadEventHandlerForDFWP;
+var g_clientIdDeltaPlaceHolderMain = "DeltaPlaceHolderMain";
+var g_clientIdDeltaPlaceHolderUtilityContent = "DeltaPlaceHolderUtilityContent";
+//]]>
+</script>
+</form>
+    <span id="DeltaPlaceHolderUtilityContent">
+    	
+    </span>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+	
+    </body>
+</html>

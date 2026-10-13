@@ -1,0 +1,161 @@
+
+<section class="chapter" id="glossary">
+  <div class="kicker">Chapter 6</div>
+  <h1>Glossary</h1>
+  <dl class="gl cols2">
+    <dt>Annuity (PV01 of the fixed leg)</dt><dd>Σ τᵢ·DF(tᵢ): PV of receiving 1 per year on the fixed schedule. Swap DV01 ≈ N × A × 1bp.</dd>
+    <dt>Asian option</dt><dd>Option on an average price; cheaper than vanilla because averaging lowers vol.</dd>
+    <dt>Asset swap</dt><dd>Bond + swap converting its fixed coupons into floating + spread. For converts: credit strip sold to a credit investor, recall option kept.</dd>
+    <dt>Autocallable</dt><dd>Note that redeems early with a coupon if the underlying is above a level on an observation date; investor is short a knock-in put.</dd>
+    <dt>Bachelier (normal) model</dt><dd>Option model where the underlying moves in absolute (bp) terms; standard for rates vol.</dd>
+    <dt>Barrier option</dt><dd>Knocks in or out if a level is touched. In + out = vanilla.</dd>
+    <dt>Basis (futures)</dt><dd>Cash bond price − futures × CF. Net basis subtracts carry.</dd>
+    <dt>Basis swap</dt><dd>Float-for-float swap (e.g., SOFR vs Fed funds).</dd>
+    <dt>Black-76</dt><dd>Black–Scholes on a forward; prices caplets and swaptions with lognormal vol.</dd>
+    <dt>Bond floor</dt><dd>A convertible's value as straight debt: PV of coupons + principal at the issuer's risky yield.</dd>
+    <dt>Bootstrapping</dt><dd>Solving discount factors sequentially from instruments that price at par.</dd>
+    <dt>Buy side</dt><dd>Investors: asset managers, hedge funds, pensions, insurers. Clients of dealers.</dd>
+    <dt>Capped call</dt><dd>Call spread bought by a convert issuer to raise the effective conversion price.</dd>
+    <dt>Carry</dt><dd>Income − financing cost of a position over a horizon if nothing moves.</dd>
+    <dt>CCP</dt><dd>Central counterparty; becomes buyer to every seller via novation; protected by margin and a default waterfall.</dd>
+    <dt>CMS</dt><dd>Constant-maturity swap rate paid as a coupon; needs a convexity adjustment.</dd>
+    <dt>Conversion premium</dt><dd>(CB price − parity)/parity.</dd>
+    <dt>Conversion ratio / price</dt><dd>Shares per bond; face/ratio.</dd>
+    <dt>Convertible arbitrage</dt><dd>Long CB, short delta in stock: long gamma and vega, paid carry; short liquidity.</dd>
+    <dt>Convexity</dt><dd>Second-order price sensitivity to yield; positive for bullet bonds, negative for mortgages.</dd>
+    <dt>Conversion factor (CF)</dt><dd>Price of a deliverable bond at 6% yield per $1; scales the futures invoice.</dd>
+    <dt>Correlation risk</dt><dd>Sensitivity to co-movement of underlyings (worst-ofs, quantos, CMS spreads).</dd>
+    <dt>CS01</dt><dd>Value change for +1bp credit spread.</dd>
+    <dt>CSA</dt><dd>Credit Support Annex to the ISDA: collateral terms (threshold, MTA, eligible collateral, rate).</dd>
+    <dt>CTD</dt><dd>Cheapest-to-deliver bond into a futures contract: highest implied repo.</dd>
+    <dt>CVA / DVA</dt><dd>Value of counterparty default risk / own default benefit.</dd>
+    <dt>Delta, gamma, vega, theta</dt><dd>First derivative to spot; change in delta; sensitivity to vol; time decay.</dd>
+    <dt>Digital option</dt><dd>Pays a fixed amount if in the money at expiry; priced as a tight call spread.</dd>
+    <dt>Discount factor (DF)</dt><dd>PV today of $1 paid at t.</dd>
+    <dt>DV01</dt><dd>Value change for a 1bp parallel rate move ("dollar value of an 01").</dd>
+    <dt>EE / ENE / PFE / EPE</dt><dd>Expected positive / negative exposure; quantile exposure; time-average EE.</dd>
+    <dt>FRA</dt><dd>Forward rate agreement: fixes a rate for a future period; settles at period start, discounted.</dd>
+    <dt>FRTB</dt><dd>Basel's revised market-risk framework (2019); the new CVA standard mirrors its sensitivity approach.</dd>
+    <dt>Flow vs structured</dt><dd>Standardised, high-volume, low-margin vs bespoke, model-priced, high-margin.</dd>
+    <dt>Forward / future</dt><dd>OTC agreement settled at T / exchange-traded, marked to market daily.</dd>
+    <dt>FVA, ColVA, MVA, KVA</dt><dd>Funding, collateral-option, initial-margin funding and capital-cost adjustments.</dd>
+    <dt>Hazard rate λ</dt><dd>Instantaneous default intensity; ≈ spread/(1 − R).</dd>
+    <dt>Implied repo rate</dt><dd>Return from buying a bond, financing it and delivering it into the future.</dd>
+    <dt>Initial / variation margin</dt><dd>Collateral for potential future loss over close-out / for today's MtM.</dd>
+    <dt>ISDA Master Agreement</dt><dd>Standard bilateral derivatives contract enabling close-out netting.</dd>
+    <dt>Key-rate (bucketed) DV01</dt><dd>DV01 to each curve tenor separately.</dd>
+    <dt>LDI</dt><dd>Liability-driven investment: pensions hedging long-dated liabilities with long bonds and receive-fixed swaps.</dd>
+    <dt>Local / stochastic vol</dt><dd>Vol as a function of spot and time (Dupire) / vol with its own random process (Heston, SABR).</dd>
+    <dt>Lookback</dt><dd>Payoff on the max or min of the path.</dd>
+    <dt>MPoR</dt><dd>Margin period of risk: assumed time to close out a defaulted counterparty.</dd>
+    <dt>Netting set</dt><dd>Trades under one ISDA whose values offset on default.</dd>
+    <dt>OIS</dt><dd>Overnight indexed swap: fixed vs compounded overnight rate (SOFR, €STR, SONIA).</dd>
+    <dt>OTC</dt><dd>Bilaterally negotiated, not exchange-listed.</dd>
+    <dt>Parity (conversion value)</dt><dd>Conversion ratio × share price.</dd>
+    <dt>Pin risk</dt><dd>Hedging breakdown when spot sits at a payoff discontinuity near expiry.</dd>
+    <dt>Primary dealer</dt><dd>Dealer designated by the NY Fed to bid at Treasury auctions and trade with the Fed.</dd>
+    <dt>Quanto</dt><dd>Foreign asset's return paid in domestic currency at a fixed FX rate; drift adjusted by −ρσ<sub>S</sub>σ<sub>X</sub>.</dd>
+    <dt>Repo</dt><dd>Sale and repurchase: collateralised borrowing; SOFR is the overnight Treasury repo rate.</dd>
+    <dt>Roll-down</dt><dd>Price change from aging along an unchanged curve.</dd>
+    <dt>SA-CCR</dt><dd>Basel standardised counterparty exposure: EAD = 1.4 × (RC + PFE).</dd>
+    <dt>Sell side</dt><dd>Dealers / investment banks that make markets and sell products.</dd>
+    <dt>SIMM</dt><dd>ISDA Standard Initial Margin Model for uncleared derivatives.</dd>
+    <dt>Skew / smile</dt><dd>Implied vol varying by strike.</dd>
+    <dt>SOFR</dt><dd>Secured Overnight Financing Rate, published by the NY Fed since April 2018; replaced USD LIBOR.</dd>
+    <dt>Soft call</dt><dd>Issuer call on a convert allowed only if the stock exceeds a trigger (e.g., 130% for 20 of 30 days).</dd>
+    <dt>Swap spread</dt><dd>Swap rate − Treasury yield at the same maturity.</dd>
+    <dt>Swaption</dt><dd>Option to enter a swap: payer (pay fixed) or receiver.</dd>
+    <dt>Tsiveriotis–Fernandes</dt><dd>Convertible model splitting value into cash part (risky discounting) and equity part (risk-free).</dd>
+    <dt>UMR</dt><dd>Uncleared margin rules: mandatory bilateral IM/VM, phased 2016–2022.</dd>
+    <dt>Variance swap</dt><dd>Forward on realised variance; replicated by a 1/K²-weighted option strip.</dd>
+    <dt>Vol cube</dt><dd>Swaption implied vol by expiry × tenor × strike.</dd>
+    <dt>Worst-of</dt><dd>Payoff on the worst performer in a basket; investor long correlation, dealer short.</dd>
+    <dt>Wrong-way risk</dt><dd>Exposure rising as counterparty credit falls.</dd>
+    <dt>Xccy basis</dt><dd>Spread on the non-USD leg of a cross-currency swap; measures deviation from covered interest parity.</dd>
+  </dl>
+</section>
+
+<section class="chapter" id="formulas">
+  <div class="kicker">Chapter 7</div>
+  <h1 style="font-size:17pt">One-page formula sheet</h1>
+  <table class="fs">
+    <tr><th style="width:18%">Topic</th><th>Formula</th></tr>
+    <tr><td>Forward</td><td>F = S·e<sup>(r−q)T</sup>  ·  Put–call parity: C − P = S e<sup>−qT</sup> − K e<sup>−rT</sup></td></tr>
+    <tr><td>Black–Scholes</td><td>C = S e<sup>−qT</sup>N(d₁) − K e<sup>−rT</sup>N(d₂);  d₁ = [ln(S/K) + (r − q + σ²/2)T]/(σ√T), d₂ = d₁ − σ√T</td></tr>
+    <tr><td>Greeks (call)</td><td>Δ = e<sup>−qT</sup>N(d₁); Γ = e<sup>−qT</sup>n(d₁)/(Sσ√T); ν = S e<sup>−qT</sup>n(d₁)√T; Θ + ½σ²S²Γ + (r−q)SΔ − rV = 0</td></tr>
+    <tr><td>Hedged option P&amp;L</td><td>dP&amp;L ≈ ½ Γ S² (σ²<sub>realised</sub> − σ²<sub>implied</sub>) dt</td></tr>
+    <tr><td>Bond</td><td>P = Σ (c/f)/(1 + y/f)<sup>k</sup> + 100/(1 + y/f)<sup>fT</sup>;  D<sub>mod</sub> = −(1/P)∂P/∂y;  DV01 = D<sub>mod</sub>·P·0.0001;  ΔP/P ≈ −DΔy + ½CΔy²</td></tr>
+    <tr><td>Swap</td><td>A = Σ τᵢ DF(tᵢ); S<sub>par</sub> = (1 − DF(T))/A; V<sub>receiver</sub> = N(K − S)A; DV01 ≈ N·A·10<sup>−4</sup></td></tr>
+    <tr><td>Bootstrap</td><td>DF(tₙ) = (1 − Sₙ Σ<sub>i&lt;n</sub> τᵢDF(tᵢ)) / (1 + Sₙτₙ);  fwd f(t₁,t₂) = (DF(t₁)/DF(t₂) − 1)/τ</td></tr>
+    <tr><td>FRA</td><td>Settle at start: N(L − K)τ/(1 + Lτ);  PV = Nτ(F − K)DF(t₂)</td></tr>
+    <tr><td>SOFR futures</td><td>Price = 100 − R; SR3 $25/bp, SR1 $41.67/bp; forward ≈ futures rate − ½σ²t₁t₂</td></tr>
+    <tr><td>Treasury futures</td><td>Invoice = F·CF + AI; gross basis = P − F·CF; net basis = gross − carry; IRR = (F·CF + coupon − P)/P × 360/d; DV01<sub>fut</sub> ≈ DV01<sub>CTD</sub>/CF</td></tr>
+    <tr><td>Caplet (Black-76)</td><td>Nτ DF(t<sub>pay</sub>)[F N(d₁) − K N(d₂)], d₁ = [ln(F/K) + ½σ²t]/(σ√t)</td></tr>
+    <tr><td>Bachelier</td><td>Call = DF·[(F − K)N(d) + σ<sub>N</sub>√T n(d)], d = (F − K)/(σ<sub>N</sub>√T); ATM ≈ 0.4σ<sub>N</sub>√T</td></tr>
+    <tr><td>Swaption</td><td>Payer = N·A·Black/Bachelier(F<sub>swap</sub>, K, T, σ); payer − receiver = forward payer swap</td></tr>
+    <tr><td>Curve trade</td><td>N<sub>short-end</sub> = N<sub>long-end</sub> × DV01<sub>long</sub>/DV01<sub>short</sub>;  P&amp;L ≈ DV01<sub>leg</sub> × Δspread</td></tr>
+    <tr><td>Convertible</td><td>Parity = CR·S; conv. price = face/CR; premium = (P − parity)/parity; CB ≥ max(floor, parity)</td></tr>
+    <tr><td>TF tree</td><td>C ← e<sup>−(r+s)Δt</sup>E[C]; V − C ← e<sup>−rΔt</sup>E[V − C]; convert if CR·S &gt; V; call: V = max(call px, CR·S); put: V = max(V, put px)</td></tr>
+    <tr><td>Credit</td><td>λ ≈ s/(1 − R); S(t) = e<sup>−λt</sup>; PD(t₁,t₂) = S(t₁) − S(t₂); CDS CS01 ≈ N × risky annuity × 1bp</td></tr>
+    <tr><td>CVA / DVA</td><td>CVA = (1 − R) Σ DF(tᵢ)EE(tᵢ)[S(tᵢ₋₁) − S(tᵢ)];  DVA = (1 − R<sub>B</sub>) Σ DF·ENE·PD<sub>B</sub>;  quick: CVA ≈ EPE × s × annuity</td></tr>
+    <tr><td>FVA / MVA / KVA</td><td>FCA = Σ DF·EE·s<sub>F</sub>Δt;  MVA = Σ DF·E[IM]·(s<sub>F</sub> − s<sub>IM</sub>)Δt;  KVA = Σ DF·E[K]·h·Δt</td></tr>
+    <tr><td>SA-CCR</td><td>EAD = 1.4 × (RC + PFE); RC = max(V − C, 0) (unmargined)</td></tr>
+    <tr><td>Barrier parity</td><td>Knock-in + knock-out = vanilla. Discrete monitoring: H → H·e<sup>±0.5826σ√Δt</sup> (BGK)</td></tr>
+    <tr><td>Digital</td><td>Cash-or-nothing call = Q e<sup>−rT</sup>N(d₂); with skew: D = −∂C/∂K = BS digital − ν ∂σ/∂K</td></tr>
+    <tr><td>Asian (geometric)</td><td>Lognormal; effective σ<sub>G</sub> = σ√[(n+1)(2n+1)/(6n²)] → σ/√3 continuous</td></tr>
+    <tr><td>Quanto</td><td>F<sub>q</sub> = S e<sup>(r<sub>f</sub> − q − ρσ<sub>S</sub>σ<sub>X</sub>)T</sup>, discount at r<sub>d</sub></td></tr>
+    <tr><td>Variance swap</td><td>Payoff = N<sub>var</sub>(σ²<sub>R</sub> − K²); N<sub>var</sub> = N<sub>vega</sub>/(2K); K²<sub>var</sub> ≈ (2e<sup>rT</sup>/T)Σ Q(K)/K² ΔK</td></tr>
+    <tr><td>Breakeven</td><td>Breakeven yield move (bp) = (carry + roll in $) / DV01 — how far rates can move against you over the horizon before the trade loses</td></tr>
+  </table>
+  <p class="small">Conventions: rates decimal p.a.; vol decimal annualised (normal vol in bp/yr); DV01 positive for long duration; CS01 negative for long credit; vega per 1 vol point.</p>
+</section>
+
+<section class="chapter" id="sources">
+  <div class="kicker">Chapter 8</div>
+  <h1>Sources</h1>
+  <p class="small">Accessed 2026-10-12/13 unless marked. Tier: <b>primary</b> (regulator, exchange, company filing), <b>trade</b> (Risk.net, Bloomberg, trade press), <b>reference</b> (textbooks/papers, cited from training knowledge, not re-fetched this run). Every worked example in this guide is ILLUSTRATIVE and computed by <span class="mono">os/career/desks/_build/calc.py</span>.</p>
+  <h4>Regulation, market structure, benchmarks</h4>
+  <ol class="src">
+    <li>BCBS press release, "Capital treatment for bilateral counterparty credit risk finalised", 1 Jun 2011 — two-thirds of CCR losses from CVA. https://www.bis.org/press/p110601.htm — primary.</li>
+    <li>BCBS, "Review of the Credit Valuation Adjustment Risk Framework" (d325), 2015. https://www.bis.org/bcbs/publ/d325.pdf — primary.</li>
+    <li>BIS media release, "Basel Committee publishes final revisions to the CVA risk framework", 8 Jul 2020 (d507). https://www.bis.org/media-releases/20200708-basel-committee-publishes-final-revisions-credit-valuation-adjustment-risk-framework — primary.</li>
+    <li>ISDA/AFME, CRR III CVA position paper (SA-CVA multiplier 1, BA-CVA 0.65 scalar). https://www.isda.org/a/1pVgE/AFME-ISDA-CRR-III-CVA-Position-Paper.docx — trade.</li>
+    <li>EY, "Revised CVA framework" regulatory alert, July 2020 (BA-CVA/SA-CVA, 1 Jan 2023 Basel date). https://assets.ey.com/content/dam/ey-sites/ey-com/en_us/topics/banking-and-capital-markets/ey-revised-cva-framework-july-2020-regulatory-alert.pdf — trade.</li>
+    <li>BCBS, "The standardised approach for measuring counterparty credit risk exposures" (bcbs279), March 2014. https://www.bis.org/publ/bcbs279.htm — primary (reference; not re-fetched).</li>
+    <li>CME Group, SOFR futures contract specifications ($25/bp SR3; tick sizes). https://www.cmegroup.com/content/dam/cmegroup/education/files/sofr-futures-contract-specifications.pdf — primary.</li>
+    <li>Arnold &amp; Porter, "US Treasury Clearing: SEC Extends Compliance Dates", March 2025 (cash 31 Dec 2026; repo 30 Jun 2027). https://arnoldporter.com/en/perspectives/advisories/2025/03/us-treasury-clearing-sec-extends-compliance-dates — trade (law-firm summary of SEC action). Check sec.gov for any 2026 change.</li>
+    <li>FCA, "Remaining synthetic US dollar LIBOR settings – less than 1 month to go". https://www.fca.org.uk/news/news-stories/remaining-synthetic-us-dollar-libor-settings-less-1-month-go — primary; ICMA, "The cessation of synthetic US dollar LIBOR". https://icmagroup.org/assets/The-cessation-of-synthetic-US-dollar-LIBOR.pdf — trade.</li>
+    <li>Federal Reserve Bank of New York, SOFR reference-rate page (publication since 3 Apr 2018). https://www.newyorkfed.org/markets/reference-rates/sofr — primary (reference; not re-fetched). ISDA fallback spread adjustments (26.161bp 3m USD) — reference, not re-fetched.</li>
+  </ol>
+  <h4>Losses and case studies</h4>
+  <ol class="src" start="11">
+    <li>JPMorgan Chase, Form 8-K Q4 2013 earnings supplement: "$(1.5) billion loss … implementing a funding valuation adjustment (FVA) framework". https://www.sec.gov/Archives/edgar/data/0000019617/000001961714000025/a4q13erfexhibit992suppleme.htm — primary.</li>
+    <li>Risk.net, "JP Morgan takes $1.5 billion FVA loss". https://www.risk.net/derivatives/2322843/jp-morgan-takes-15-billion-fva-loss — trade.</li>
+    <li>HedgeCo, "Worst start ever for convertible bond arbitrage" (HFR −6.73% Jan–May 2005; Marin Capital). https://www.hedgeco.net/news/?p=3177 — trade; HedgeCo, Dow Jones Hedge Fund Index May 2005 (−2.50% May, −9.18% YTD). https://www.hedgeco.net/news/?p=3164 — trade.</li>
+    <li>Euromoney, "Hedge funds: how bad was it for you?" (GM/Kerkorian and convert arb, 2005). https://www.euromoney.com/article/27bjsstsqxhkmh1e1v1lp/banking/hedge-funds-how-bad-was-it-for-you — trade.</li>
+    <li>Hedgeweek, Hennessee: Convertible Arbitrage Index −11.25% in Sept 2008. https://www.hedgeweek.com/hedge-funds-decline-624-cent-worst-month-1998-says-hennessee/ — trade; Hedgeweek, Barclay index Sept–Oct 2008 (−20.45%). https://www.hedgeweek.com/barclay-hedge-fund-index-down-804-cent-two-month-losses-approach-15-cent/ — trade.</li>
+    <li>Risk.net, "Natixis's €260m hit blamed on big books and Kospi3 product". https://www.risk.net/derivatives/6229806/natixiss-eu260m-hit-linked-to-rapid-asia-expansion-and-kospi3-leverage — trade; Bloomberg, "Natixis $290 Million Korea Losses Part of ECB Scrutiny of Risk", 24 Jul 2019. https://www.bloomberg.com/news/articles/2019-07-24/natixis-290-million-korea-losses-part-of-ecb-scrutiny-of-risk — trade; Risk.net, "Natixis's VAR returns to earth after sale of autocallables". https://www.risk.net/risk-quantum/6635056/natixis-var-returns-to-earth-after-sale-of-autocallables — trade.</li>
+    <li>Risk.net, "Sunk by correlation" (investors long correlation; dealers short). https://www.risk.net/derivatives/1510599/sunk-by-correlation — trade.</li>
+    <li>SUERF Policy Note, "Putting out the NBFire: lessons from the UK's LDI crisis" (£37bn gilt sales vs ~£70bn calls). https://www.suerf.org/publications/suerf-policy-notes-and-briefs/putting-out-the-nbfire-lessons-from-the-uks-liability-driven-investment-crisis/ — trade/academic; Corporate Adviser, "LDI funds would have gone bust without action, says BoE". https://corporate-adviser.com/ldi-funds-would-have-gone-bust-without-action-says-boe/amp/ — trade. Bank of England market notice of 28 Sep 2022 (£5bn/day, 13 days, £65bn max) — primary, reported via the above; not fetched directly.</li>
+    <li>Barth, D. &amp; Kahn, R. J., "Hedge Funds and the Treasury Cash-Futures Disconnect", OFR Working Paper 21-01 (2021) — reference, not re-fetched.</li>
+  </ol>
+  <h4>Textbooks and papers (reference)</h4>
+  <ol class="src" start="20">
+    <li>Hull, J. C., <i>Options, Futures, and Other Derivatives</i> (Pearson) — forwards, futures, Treasury futures and CTD, swaps, Black-76, barrier/lookback/Asian formulas, convexity adjustments.</li>
+    <li>Gregory, J., <i>The xVA Challenge: Counterparty Risk, Funding, Collateral, Capital and Initial Margin</i> (Wiley) — exposure, CVA/DVA/FVA/MVA/KVA, SA-CCR, regulatory CVA.</li>
+    <li>Tsiveriotis, K. &amp; Fernandes, C. (1998), "Valuing convertible bonds with credit risk", <i>Journal of Fixed Income</i>.</li>
+    <li>Ayache, E., Forsyth, P. &amp; Vetzal, K. (2003), "Valuation of convertible bonds with credit risk", <i>Journal of Derivatives</i>.</li>
+    <li>Broadie, M., Glasserman, P. &amp; Kou, S. (1997), "A continuity correction for discrete barrier options", <i>Mathematical Finance</i>.</li>
+    <li>Demeterfi, K., Derman, E., Kamal, M. &amp; Zou, J. (1999), "More than you ever wanted to know about volatility swaps", Goldman Sachs Quantitative Strategies Research Notes.</li>
+    <li>Hagan, P. (2003), "Convexity conundrums: pricing CMS swaps, caps and floors", <i>Wilmott</i>; Hagan et al. (2002), "Managing smile risk" (SABR).</li>
+    <li>Dupire, B. (1994), "Pricing with a smile", <i>Risk</i>; Heston, S. (1993), <i>Review of Financial Studies</i>.</li>
+    <li>Goldman, M. B., Sosin, H. &amp; Gatto, M. A. (1979), "Path dependent options: buy at the low, sell at the high", <i>Journal of Finance</i>; Kemna, A. &amp; Vorst, A. (1990), <i>Journal of Banking &amp; Finance</i>.</li>
+    <li>Longstaff, F. &amp; Schwartz, E. (2001), "Valuing American options by simulation", <i>Review of Financial Studies</i>.</li>
+    <li>Hull, J. &amp; White, A. (2012), "The FVA debate", <i>Risk</i>.</li>
+  </ol>
+  <div class="box warn"><span class="label">What I could not source this run</span>
+  (1) The current status and dates of US "Basel III endgame" implementation of the revised CVA framework — check federalreserve.gov. (2) The Bank of England's final total gilt purchases under the 2022 programme (reported here only as "far less than £65bn"). (3) Specific Q1 2020 dividend-cancellation loss amounts at European dealers — mentioned without numbers. (4) Exact CME conversion factors for real deliverable bonds — the CTD example uses simplified maturities.</div>
+</section>
+
+</body>
+</html>

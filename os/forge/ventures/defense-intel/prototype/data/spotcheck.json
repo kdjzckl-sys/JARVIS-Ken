@@ -1,0 +1,57 @@
+[
+ {
+  "ticker": "BA",
+  "award_id": "N0001924C0025",
+  "action_date": "2026-05-27",
+  "mod": "PZ0001",
+  "tape_amount": 3025924314.0,
+  "live_amount": 3025924314.0,
+  "match": true,
+  "award_endpoint_http": 200,
+  "link": "https://www.usaspending.gov/award/CONT_AWD_N0001924C0025_9700_-NONE-_-NONE-/"
+ },
+ {
+  "ticker": "LMT",
+  "award_id": "W31P4Q25F0080",
+  "action_date": "2026-05-29",
+  "mod": "P00006",
+  "tape_amount": 1169654209.0,
+  "live_amount": 1169654209.0,
+  "match": true,
+  "award_endpoint_http": 200,
+  "link": "https://www.usaspending.gov/award/CONT_AWD_W31P4Q25F0080_9700_W31P4Q23D0003_9700/"
+ },
+ {
+  "ticker": "RTX",
+  "award_id": "FA865925CB003",
+  "action_date": "2026-04-30",
+  "mod": "P00009",
+  "tape_amount": 742208076.02,
+  "live_amount": 742208076.02,
+  "match": true,
+  "award_endpoint_http": 200,
+  "link": "https://www.usaspending.gov/award/CONT_AWD_FA865925CB003_9700_-NONE-_-NONE-/"
+ },
+ {
+  "ticker": "GD",
+  "award_id": "W15QKN26F0176",
+  "action_date": "2026-05-11",
+  "mod": "0",
+  "tape_amount": 328029384.7,
+  "live_amount": 328029384.7,
+  "match": true,
+  "award_endpoint_http": 200,
+  "link": "https://www.usaspending.gov/award/CONT_AWD_W15QKN26F0176_9700_W15QKN24D0052_9700/"
+ },
+ {
+  "ticker": "PLTR",
+  "award_id": "W9128Z26FA001",
+  "action_date": "2026-05-07",
+  "mod": "P00006",
+  "tape_amount": 102695260.27,
+  "live_amount": 102695260.27,
+  "match": true,
+  "award_endpoint_http": 200,
+  "link": "https://www.usaspending.gov/award/CONT_AWD_W9128Z26FA001_9700_W519TC25D0039_9700/"
+ }
+]

@@ -166,3 +166,4 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 <!-- draft-count: 2 -->
 - 2026-10-12 11:18 | sourced 0 / drafted 2 | slug: pirate-alumni
 <!-- draft-count: 2 -->
+- 2026-10-13 | draft mode: confirmed BZ/CA/CB/CC/CF current for send today (Tue 10-13); CD/CG confirmed for Wed 10-14; flagged BZ2/CA2 cannot go Wed 10-14 (1-day gap — pushed to Tue 10-20); produced clean send schedule; BW (Motta, non-Forum Zoom) also due today, surfaced for Kenneth; no sourcing, no new drafts | slug: forum-send-window-final-schedule

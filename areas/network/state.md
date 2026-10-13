@@ -5425,3 +5425,5 @@ message until first-party confirmed), Office of the New York City Comptroller
 - Export sweep: 84 threads carry the pitch language, 48 never replied, 79 of 84 were cold opens, 5 had prior history, 14 sit in finance-adjacent seats and all 14 end on Kenneth.
 - New file: contacts/ansh-vakharia.md (recovered from the export, status strained). Drafts: Youngberg Fri 10-16, Vakharia Fri 10-23, both MASS 7 / SIGNAL 74 SEND. Adeel's 10-10 thank-you is unsent, slot unfilled.
 - Brief: JARVIS/wiki/raw/agents/extro/2026-10-11-extro-daily.md. Nothing sent.
+
+- 2026-10-13 03:34 (extro, 10-12 rooms-list retry): +3 contacts (gary-wolf, david-stengle, deniz-ozenbas; promoted from the rooms list after re-fetching their source pages). 8 new drafts inline in JARVIS/wiki/raw/agents/extro/2026-10-12-rooms-list-sendable.md. 12 of the 21 overnight S&T emails opened Mr./Ms.; switched to first names in the outbox and contact files (Masterson kept, first name ambiguous). Overdue: Hart thank-you (due 10-08), Quraish thank-you (due 10-10), Schild re-open (due 10-07), Krawczyk (due 10-02), Roche (due 09-02). Nothing sent.

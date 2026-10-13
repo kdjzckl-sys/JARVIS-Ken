@@ -1,0 +1,177 @@
+
+<section class="chapter" id="exotics">
+  <div class="kicker">Chapter 4</div>
+  <h1>Exotics &amp; Structured Products</h1>
+
+  <h2>4.1 Intuition: why anyone buys something complicated</h2>
+  <p>An exotic is any payoff that isn't a vanilla European call or put. Clients buy them for three reasons: <b>(1) cheaper hedges</b> — a corporate that only fears a big move can buy a knock-in option for a fraction of the vanilla premium; <b>(2) yield enhancement</b> — a retail investor gets a 9% coupon by implicitly <i>selling</i> optionality (usually downside puts) back to the bank; <b>(3) precise views</b> — "the average oil price over the year", "realised vol above 20", "the 10y–2y spread steepens". The desk's job is to price these with a model, sell them at a margin, and then hedge the residual risks — the ones no vanilla market fully offsets — for the life of the trade.</p>
+  <div class="box intuition"><span class="label">The one idea of this chapter</span>
+  When a bank sells a structured note, it <b>buys the client's optionality</b>. Across the whole street, that leaves dealers holding the same leftover exposures — long vol, long dividends, short correlation, short forward skew in some products. That "street position" is why some vol markets (e.g., Korean and European index vol) are structurally pushed around by note issuance, and why a crash that moves everything at once hurts every exotics desk together.</div>
+
+  <h2>4.2 Barrier options</h2>
+  <p>A barrier option is a vanilla option that comes alive ("knock-in") or dies ("knock-out") if the underlying touches a level H before expiry.</p>
+  <table>
+    <tr><th>Type</th><th>Alive if…</th><th>Typical use</th></tr>
+    <tr><td>Down-and-out call/put</td><td>S never trades ≤ H</td><td>Cheaper hedge; dies in a crash</td></tr>
+    <tr><td>Down-and-in call/put</td><td>S trades ≤ H at least once</td><td>The put sold inside autocallables and reverse convertibles</td></tr>
+    <tr><td>Up-and-out / up-and-in</td><td>Same, barrier above spot</td><td>Up-and-out call = "reverse" (barrier in the money) — the dangerous one</td></tr>
+  </table>
+  <div class="formula"><b>In–out parity</b> (same K, H, T, no rebate): knock-in + knock-out = vanilla. Exactly one of the two is alive at expiry on every path.</div>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  S = 100, K = 100, H = 80, T = 1, r = 4%, q = 2%, σ = 20%, continuous monitoring (Merton / Reiner–Rubinstein closed forms, as in Hull ch. 26).
+  <table style="margin-top:4pt">
+    <tr><th></th><th class="num">Vanilla</th><th class="num">Down-and-in (H=80)</th><th class="num">Down-and-out (H=80)</th></tr>
+    <tr><td>Call K=100</td><td class="num">8.740</td><td class="num">0.092</td><td class="num">8.648</td></tr>
+    <tr><td>Put K=100</td><td class="num">6.799</td><td class="num">4.996</td><td class="num">1.803</td></tr>
+  </table>
+  Read it: the down-and-out <i>call</i> is barely cheaper than the vanilla (paths that touch 80 rarely finish above 100), but the down-and-out <i>put</i> costs a quarter of the vanilla — it dies exactly where it would pay most. The down-and-in put keeps 73% of the vanilla's value, which is why investors who "sell a 60–80% knock-in put" are selling most of a put.<br>
+  Down-and-in call formula (H ≤ K): λ = (r − q + σ²/2)/σ², y = ln(H²/(SK))/(σ√T) + λσ√T, c<sub>di</sub> = S e<sup>−qT</sup>(H/S)<sup>2λ</sup>N(y) − K e<sup>−rT</sup>(H/S)<sup>2λ−2</sup>N(y − σ√T).</div>
+  <p><b>Discrete monitoring.</b> Real barriers are checked at daily closes, not continuously, so knocks are less likely. Broadie–Glasserman–Kou (1997) correction: price the continuous formula with a shifted barrier H·e<sup>∓0.5826σ√Δt</sup> (shift away from spot). Here: 80 → 79.41 for daily monitoring. Monte Carlo with daily fixings gives the down-and-in put at 4.738 vs 4.996 continuous — the gap is real money on a big book.</p>
+  <figure>
+  <svg viewBox="0 0 520 210" width="520" height="210" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="10">
+      <line x1="40" y1="190" x2="500" y2="190" stroke="#333"/><line x1="40" y1="190" x2="40" y2="15" stroke="#333"/>
+      <line x1="40" y1="60" x2="500" y2="60" stroke="#2f855a" stroke-dasharray="5,3"/><text x="496" y="54" text-anchor="end" fill="#2f855a">K = 100</text>
+      <line x1="40" y1="140" x2="500" y2="140" stroke="#9b2c2c" stroke-dasharray="5,3"/><text x="496" y="155" text-anchor="end" fill="#9b2c2c">H = 80 (knock-in level)</text>
+      <polyline points="40,60 70,52 95,70 120,64 145,88 170,96 195,90 220,118 245,126 262,140 280,128 305,110 330,116 355,98 380,92 405,84 430,92 455,80 480,86 500,82" fill="none" stroke="#0d2340" stroke-width="2"/>
+      <circle cx="262" cy="140" r="4" fill="#9b2c2c"/><text x="268" y="172" fill="#9b2c2c">touch: the down-and-in put is now a vanilla put</text>
+      <text x="20" y="64" text-anchor="end" font-size="9">100</text><text x="20" y="144" text-anchor="end" font-size="9">80</text>
+      <text x="270" y="205" text-anchor="middle">time →</text>
+    </g>
+  </svg>
+  <figcaption>Figure 4.1 — One path. After the touch, the knock-in put pays max(100 − S<sub>T</sub>, 0) at expiry (here ≈ 6 on a finish near 94); the knock-out put is dead.</figcaption>
+  </figure>
+  <h4>Greeks near the barrier — the hard part</h4>
+  <p>A <b>reverse knock-out</b> (e.g., up-and-out call, K = 100, H = 120) is worth up to 20 just below the barrier and 0 at it. Close to expiry, delta near H becomes hugely negative and gamma explodes; vega flips sign (more vol = more chance of knocking out = less value). You cannot delta-hedge a discontinuity: a 0.5% move can swing the hedge by millions of dollars of delta. Desks manage this by <b>barrier shifting</b> (pricing and hedging as if H were slightly further away, keeping the difference as a reserve), by <b>over-hedging with a call spread</b> struck around the barrier, and by limits on barrier notional per level. That is <b>pin risk</b>: being short a discontinuous payoff when spot sits on the discontinuity near expiry.</p>
+
+  <h2>4.3 Digital (binary) options</h2>
+  <p>Pays a fixed amount Q if S<sub>T</sub> &gt; K (cash-or-nothing) or the asset if S<sub>T</sub> &gt; K (asset-or-nothing). Under Black–Scholes: cash-or-nothing call = Q·e<sup>−rT</sup>N(d₂); asset-or-nothing call = S·e<sup>−qT</sup>N(d₁). A vanilla call = asset-or-nothing − K × cash-or-nothing.</p>
+  <div class="box ex"><span class="label">Worked example: pricing, skew and pin risk <span class="tag">ILLUSTRATIVE</span></span>
+  Same inputs (S = K = 100, T = 1, r = 4%, q = 2%, σ = 20%). Digital paying $1: d₂ = (r − q − σ²/2)T/(σ√T) = (0.04 − 0.02 − 0.02)/0.2 = 0, so price = e<sup>−0.04</sup>·N(0) = <b>0.4804</b>. Replicating with a call spread (long C(99), short C(101), divided by 2) gives 0.4804. ✔<br>
+  <b>Skew matters.</b> A digital is the negative strike-derivative of the call price: D = −∂C/∂K = BS digital − vega × ∂σ/∂K. With a typical equity skew of −0.2 vol points per $1 of strike (∂σ/∂K = −0.002) and vega 38.3 (per 1.00 of vol), D = 0.4804 + 38.3 × 0.002 = <b>0.557</b> — 7.7 cents more than the flat-vol price. Pricing digitals off flat vol is the classic junior mistake.<br>
+  <b>Pin risk.</b> Delta of the $1 digital at S = 100: 0.019 with one year to go, 0.144 with one week, 0.317 with one day. On a $10mm digital that is a hedge of $3.2mm of delta per $1 of spot the day before expiry — flipping to zero either side. Desks therefore book digitals as <i>call spreads</i> with a finite width (e.g., 99–100), and charge for it: the spread is set so the dealer is always over-hedged.</div>
+
+  <h2>4.4 Asian (average-price) options</h2>
+  <p>Payoff max(A − K, 0) where A is the average of the underlying over fixing dates. Averaging lowers the effective volatility and makes the option cheaper and harder to manipulate at expiry — which is why commodity consumers (airlines hedging average jet fuel cost) and FX hedgers (monthly revenues) use them.</p>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  12 monthly fixings, same inputs. A <b>geometric</b> average is lognormal, so it has a closed form (Kemna–Vorst): 5.088 with an effective vol of 12.3% (σ√[(n+1)(2n+1)/(6n²)] = 20% × 0.613). The <b>arithmetic</b> average (what is actually traded) has no closed form: plain Monte Carlo gives 5.300; using the geometric option as a <b>control variate</b> (arith<sub>MC</sub> − geo<sub>MC</sub> + geo<sub>closed</sub>) gives <b>5.272</b> with far lower variance. Compare the vanilla: 8.740. The Asian costs 60% of the vanilla.</div>
+
+  <h2>4.5 Lookback options</h2>
+  <p>A floating-strike lookback call pays S<sub>T</sub> − min(S) — you "buy at the low". Closed form (Goldman–Sosin–Gatto 1979). With S = running min = 100 and our inputs it costs <b>15.54</b> vs 8.74 for the vanilla: perfect hindsight is expensive. Always long vega. Rarely traded on its own but embedded in "best-entry" or "lookback-strike" notes. Discrete monitoring correction again by BGK.</p>
+
+  <h2>4.6 Autocallables — the product to know cold</h2>
+  <p>The single most-issued equity structured product globally. Typical terms (ILLUSTRATIVE): 3–5y note on an index or the <i>worst-of</i> 2–3 indices; observed annually or quarterly; if the underlying is at or above 100% of its initial level on an observation date, the note <b>autocalls</b> — repays par plus a coupon (here 8% per year elapsed, a "snowball"); if it never calls and finishes above the <b>knock-in barrier</b> (60%), par is repaid; if it finishes below 60%, the investor takes the full loss (receives S<sub>T</sub>/S₀ of par).</p>
+  <figure>
+  <svg viewBox="0 0 520 260" width="520" height="260" xmlns="http://www.w3.org/2000/svg">
+    <g font-size="10">
+      <line x1="50" y1="230" x2="490" y2="230" stroke="#333"/><line x1="50" y1="230" x2="50" y2="20" stroke="#333"/>
+      <g fill="#555"><text x="50" y="244" text-anchor="middle">0%</text><text x="218" y="244" text-anchor="middle">60%</text><text x="330" y="244" text-anchor="middle">100%</text><text x="470" y="244" text-anchor="middle">150%</text>
+      <text x="45" y="233" text-anchor="end">0</text><text x="45" y="93" text-anchor="end">100</text><text x="45" y="60" text-anchor="end">124</text></g>
+      <line x1="50" y1="90" x2="490" y2="90" stroke="#eee"/>
+      <polyline points="50,230 218,146" fill="none" stroke="#9b2c2c" stroke-width="2.6"/>
+      <polyline points="218,90 330,90" fill="none" stroke="#0d2340" stroke-width="2.6"/>
+      <polyline points="330,56.4 470,56.4" fill="none" stroke="#2f855a" stroke-width="2.6"/>
+      <line x1="218" y1="146" x2="218" y2="90" stroke="#999" stroke-dasharray="3,3"/><line x1="330" y1="90" x2="330" y2="56.4" stroke="#999" stroke-dasharray="3,3"/>
+      <text x="100" y="170" fill="#9b2c2c">KI put: lose 1-for-1</text>
+      <text x="228" y="82" fill="#0d2340">par back</text>
+      <text x="340" y="50" fill="#2f855a">par + 3 × 8% coupon</text>
+      <text x="270" y="258" text-anchor="middle">Final level S_T / S_0 (if never autocalled)</text>
+    </g>
+  </svg>
+  <figcaption>Figure 4.2 — Payoff at maturity of the 3y snowball autocallable, conditional on no earlier call. Earlier calls pay 108 (year 1) or 116 (year 2).</figcaption>
+  </figure>
+  <p><b>Decomposition.</b> Investor position = zero-coupon bond (issuer credit) + a strip of <i>digital</i> payoffs on each observation date (the autocall coupons, which also cut the trade short) − a <b>down-and-in put</b> struck at 100 with a 60% barrier, conditional on survival to maturity. The investor is paid an above-market coupon for selling the put and for accepting that the note disappears early in good scenarios.</p>
+  <div class="box ex"><span class="label">Monte Carlo valuation <span class="tag">ILLUSTRATIVE</span></span>
+  3y, annual observation, autocall 100%, 8% snowball coupon, European 60% KI at maturity, single index, r = 4%, q = 2%, 40,000 GBM paths:
+  <table style="margin-top:4pt">
+    <tr><th class="num">Vol</th><th class="num">Fair value (% of par)</th><th class="num">P(call yr 1)</th><th class="num">P(call yr 2)</th><th class="num">P(par+coupon yr 3)</th><th class="num">P(KI loss)</th></tr>
+    <tr><td class="num">15%</td><td class="num">99.62</td><td class="num">52.2%</td><td class="num">13.1%</td><td class="num">6.6%</td><td class="num">1.8%</td></tr>
+    <tr><td class="num">20%</td><td class="num">97.14</td><td class="num">49.6%</td><td class="num">12.5%</td><td class="num">6.6%</td><td class="num">6.3%</td></tr>
+    <tr><td class="num">25%</td><td class="num">94.05</td><td class="num">47.7%</td><td class="num">12.1%</td><td class="num">6.3%</td><td class="num">11.8%</td></tr>
+  </table>
+  <b>Reading it.</b> Sold at 100 with 20% vol, the note is worth 97.14 on risk-free discounting: ~2.9 points of structuring margin. If the bank discounts its own note at its funding spread (+80bp), fair value falls to 95.76 — a further ~1.4 points of <b>funding benefit</b> (the bank borrowed cheaply by issuing the note). Each 1% of coupon is worth ≈ 0.88 points of value (6% → 95.38, 10% → 98.91), which is how structurers solve for the coupon that hits a target margin. Value <b>falls as vol rises</b> (≈ −0.6 points per vol point): the investor is short vol, so the dealer is <b>long vega</b>.</div>
+  <table>
+    <tr><th>Dealer's residual risk</th><th>Sign</th><th>Why</th></tr>
+    <tr><td>Vega</td><td>Long (mostly downside strikes)</td><td>Dealer bought the KI put from the investor</td></tr>
+    <tr><td>Correlation (worst-of)</td><td><b>Short</b></td><td>Low correlation → more dispersion → worst performer worse → the KI put the dealer owns is worth more and coupons less likely. The investor is long correlation; the dealer short (Risk.net coverage of dealer correlation books)</td></tr>
+    <tr><td>Dividends</td><td>Long</td><td>Higher dividends lower the forward, making the put the dealer owns more valuable; dealers sell dividend futures/swaps to hedge — the reason index dividend futures exist</td></tr>
+    <tr><td>Gamma near the KI barrier late in life</td><td>Sign-flipping, large</td><td>Pin risk on the barrier (4.2)</td></tr>
+    <tr><td>Forward skew / autocall timing</td><td>Model-dependent</td><td>Needs local or local-stochastic vol</td></tr>
+  </table>
+
+  <h2>4.7 Quanto options</h2>
+  <p>A <b>quanto</b> pays a foreign asset's return in domestic currency at a fixed FX rate — e.g., a USD investor gets Nikkei performance in dollars with no yen risk. The dealer, hedging with the foreign asset, must manage the covariance between the asset and the FX rate. Under the domestic measure the asset's drift picks up an adjustment:</p>
+  <div class="formula">F<sub>quanto</sub> = S₀ · e<sup>(r<sub>f</sub> − q − ρσ<sub>S</sub>σ<sub>X</sub>)T</sup>, discounted at r<sub>d</sub>; X = domestic per unit of foreign, ρ = corr(dS/S, dX/X)</div>
+  <p>Example: σ<sub>S</sub> = 18%, σ<sub>X</sub> = 9%, ρ = −0.3 ⇒ adjustment −ρσ<sub>S</sub>σ<sub>X</sub> = +0.49% per year on the drift: the quanto forward is ~0.5% above the plain forward. The dealer is exposed to <b>correlation</b> and to FX vol — neither easily hedged.</p>
+
+  <h2>4.8 Variance swaps</h2>
+  <p>A forward contract on realised variance. Payoff = N<sub>var</sub> × (σ²<sub>realised</sub> − K²<sub>var</sub>), with σ²<sub>realised</sub> = (252/n)·Σ ln(Sᵢ/Sᵢ₋₁)² × 100² (in vol points squared). Quoted in vol terms with a <b>vega notional</b>: N<sub>var</sub> = N<sub>vega</sub> / (2K).</p>
+  <div class="box ex"><span class="label">Worked example <span class="tag">ILLUSTRATIVE</span></span>
+  Vega notional $100k, strike 20 ⇒ N<sub>var</sub> = 100,000/40 = $2,500 per variance point.
+  <table style="margin-top:4pt">
+    <tr><th class="num">Realised vol</th><th class="num">15</th><th class="num">18</th><th class="num">20</th><th class="num">22</th><th class="num">25</th><th class="num">35</th></tr>
+    <tr><td>Long var swap P&amp;L</td><td class="num">−$437.5k</td><td class="num">−$190k</td><td class="num">0</td><td class="num">+$210k</td><td class="num">+$562.5k</td><td class="num">+$2.06mm</td></tr>
+    <tr><td>Long vol swap (≈ N<sub>vega</sub> × Δσ)</td><td class="num">−$500k</td><td class="num">−$200k</td><td class="num">0</td><td class="num">+$200k</td><td class="num">+$500k</td><td class="num">+$1.50mm</td></tr>
+  </table>
+  The variance swap is <b>convex in vol</b>: a long position gains more in a blow-up than it loses in calm. That convexity is why the fair variance strike sits above ATM implied vol, and why sellers demand caps (single-stock var swaps are typically capped at 2.5× the strike).</div>
+  <p><b>Replication (Demeterfi–Derman–Kamal–Zou, 1999).</b> A log-contract pays realised variance; it can be built statically from a strip of out-of-the-money puts and calls weighted by 1/K², plus a dynamic delta hedge in the underlying. So K<sub>var</sub> ≈ (2e<sup>rT</sup>/T)·Σ (OTM option price / K²)·ΔK, with a small forward correction — the same formula that drives the VIX. A var swap gives pure exposure to vol with <b>constant dollar gamma</b>, unlike a single option whose gamma depends on spot. It is long skew-weighted vol: steep put skew raises the fair strike.</p>
+
+  <h2>4.9 Rates exotics: callable range accruals and CMS</h2>
+  <p><b>Callable range accrual.</b> A note paying coupon c × (days the reference rate — SOFR or a CMS rate — sits inside a range) / (days in period), callable by the issuer on coupon dates. Each day of accrual is a pair of digitals at the range edges (so digital/skew risk at both edges), and the issuer's call makes the investor short a <b>Bermudan</b> option. Pricing: a short-rate model (Hull–White 1F/2F) or LIBOR/SOFR market model, Monte Carlo with Longstaff–Schwartz regression for the call decision. Risks: bucketed DV01, the swaption <b>vol cube</b> (expiry × tenor × strike), <b>mean reversion</b> (controls how Bermudan value relates to the Europeans you hedge with) and inter-rate correlation.</p>
+  <p><b>CMS (constant-maturity swap).</b> A CMS leg pays the 10y swap rate fixing each period. Because a swap's value is a <i>convex</i> function of its rate (annuity changes with the rate), the expected CMS rate under the payment-date forward measure is <b>higher</b> than today's forward swap rate: the <b>CMS convexity adjustment</b>, which grows with vol, expiry and tenor. Desks compute it by static replication with swaptions across strikes (Hagan, 2003) using the SABR smile. <b>CMS spread options</b> (pay if 10y − 2y &gt; K) — the engine of "steepener notes" — add correlation between the two rates as the key unobservable.</p>
+
+  <h2>4.10 Closed form vs Monte Carlo vs PDE</h2>
+  <table>
+    <tr><th>Method</th><th>Best for</th><th>Strengths</th><th>Weaknesses</th></tr>
+    <tr><td><b>Closed form</b></td><td>Vanillas, continuous barriers, geometric Asians, lookbacks, quantos under BS</td><td>Instant; exact Greeks; great for checks</td><td>Only under simple dynamics (flat vol); ignores skew; continuous monitoring only</td></tr>
+    <tr><td><b>Monte Carlo</b></td><td>Path-dependent, multi-asset (worst-of), high-dimension (rates LMM)</td><td>Any payoff, any number of assets; easy to add features</td><td>Slow (error ∝ 1/√paths); noisy Greeks (fix with common random numbers, pathwise/likelihood-ratio methods, AAD); early exercise needs Longstaff–Schwartz</td></tr>
+    <tr><td><b>PDE / lattice</b></td><td>1–2 factors with early exercise or barriers (converts, Bermudans, single-asset barriers)</td><td>Accurate, stable Greeks; American features natural</td><td>Curse of dimensionality beyond ~3 factors; care at discontinuities (grid on the barrier)</td></tr>
+  </table>
+
+  <h2>4.11 Vol surface and correlation risk</h2>
+  <p>Black–Scholes assumes one vol. The market has a <b>surface</b>: implied vol by strike (equity skew: OTM puts richer) and by expiry (term structure). Three model families:</p>
+  <ul>
+    <li><b>Local vol</b> (Dupire, 1994): σ(S, t) fitted exactly to today's vanilla surface. Prices barriers consistently with vanillas today, but implies a forward skew that flattens over time — misprices products that depend on <i>future</i> smiles (cliquets, autocall timing).</li>
+    <li><b>Stochastic vol</b> (Heston, 1993; SABR, 2002 for rates): vol has its own random process correlated with spot. Realistic smile dynamics; doesn't fit the whole surface exactly.</li>
+    <li><b>Local-stochastic vol (LSV):</b> the industry standard for autocallables and barriers — stochastic vol for dynamics, a local-vol "leverage function" to fit vanillas exactly.</li>
+  </ul>
+  <p>Correlation is the dirtiest input: there are few liquid instruments to imply it from (some index-vs-components dispersion, correlation swaps, quanto markets), it is unstable, and it jumps toward 1 in crises. Desks hold reserves for unobservable parameters and release them as trades mature — a component of "new deal" and "reserve" P&amp;L lines.</p>
+
+  <h2>4.12 A typical day on the exotics desk</h2>
+  <table>
+    <tr><th>Time</th><th>What happens</th></tr>
+    <tr><td>Pre-open</td><td>Overnight Asia (big autocallable underlyings: Nikkei, HSCEI, Kospi). Check risk by underlying: delta, gamma ladder by spot, vega by strike/expiry bucket, correlation and dividend sensitivities, barrier proximity report ("which KI barriers are within 5% of spot?").</td></tr>
+    <tr><td>Morning</td><td>Structurers price term sheets for the private bank and distributors: "best coupon on a 5y worst-of SPX/SX5E/NKY, 60% KI, quarterly autocall at 100%". Traders hedge the day's issuance: buy delta, sell vega back to the street or hedge with listed options, sell dividend futures.</td></tr>
+    <tr><td>Intraday</td><td>Gamma hedging; observation-date processing (which notes called today, which KI'd); unwinds requested by clients.</td></tr>
+    <tr><td>Close</td><td>Marks on the vol surface and correlation; reserves; P&amp;L explain. Quant meetings on model changes.</td></tr>
+  </table>
+
+  <h2>4.13 P&amp;L attribution <span class="tag">ILLUSTRATIVE</span></h2>
+  <table>
+    <tr><th>Line</th><th>What drives it</th></tr>
+    <tr><td>Delta / gamma</td><td>Spot moves vs hedges; gamma P&amp;L ½Γ(ΔS)² minus theta</td></tr>
+    <tr><td>Vega (parallel, skew, term)</td><td>Surface moves × vega buckets</td></tr>
+    <tr><td>Correlation, dividends</td><td>Re-marks of unobservables (often monthly, via consensus services)</td></tr>
+    <tr><td>Theta</td><td>Time decay</td></tr>
+    <tr><td>New deal</td><td>Day-one structuring margin (may be deferred where inputs are unobservable — accounting "day-one P&amp;L reserve")</td></tr>
+    <tr><td>Events</td><td>Autocalls and knock-ins: payoff discontinuities realised</td></tr>
+    <tr><td>Model / reserves</td><td>Model changes, reserve releases</td></tr>
+  </table>
+
+  <h2>4.14 Famous loss: Natixis and Korean autocallables (2018)</h2>
+  <div class="box loss"><span class="label">Q4 2018 — €259–260m from an autocallable book</span>
+  Natixis had expanded rapidly in Asian equity derivatives, selling autocallable notes to South Korean investors (including a leveraged Kospi-linked product). In late 2018 markets fell sharply; Natixis announced in an 18 December trading statement a hit of about €260m, which Bloomberg broke down as a €160m provision on the autocallable trading book plus €100m of lost revenue, and Natixis described its hedging model as "deficient under current market conditions". It stopped producing the products and sold roughly a third of the book in February 2019; the ECB reviewed the episode. <b>Lessons:</b> (1) a book that is concentrated in one underlying and one product type is short the exact crash scenario its hedges assume away; (2) gamma near barriers plus correlation moving toward 1 in a sell-off are model risks, not just market risks; (3) growth in exotics revenue is a risk signal before it's a success.</div>
+  <p class="small">Related lesson (not costed here): when European banks cancelled dividends under ECB guidance in spring 2020, dealers' structural long-dividend positions from autocallables lost value suddenly; several banks cited dividend cancellations in weak Q1 2020 equity-derivatives results.</p>
+
+  <h2>4.15 Ten interview questions — exotics</h2>
+  <div class="qa"><div class="q">1. State in–out parity and use it.</div><div class="a">Knock-in + knock-out = vanilla (same K, H, T, no rebate). If a down-and-out put costs 1.80 and the vanilla 6.80, the down-and-in is 5.00 — no model needed.</div></div>
+  <div class="qa"><div class="q">2. Why is a down-and-out put much cheaper than a down-and-out call with the same barrier below spot?</div><div class="a">The put pays when spot falls — exactly where the barrier kills it. The call pays when spot rises, so paths that knock out rarely matter to it.</div></div>
+  <div class="qa"><div class="q">3. How do you price a digital, and why does skew matter?</div><div class="a">As a tight call spread: D = −∂C/∂K = BS digital − vega·∂σ/∂K. With negative equity skew, the digital call is worth more than the flat-vol price. Ignoring skew misprices it by several points.</div></div>
+  <div class="qa"><div class="q">4. What is pin risk?</div><div class="a">Being short a discontinuous payoff (digital, barrier) with spot near the discontinuity close to expiry: delta and gamma explode and flip, so hedging becomes impossible in practice. Managed with call-spread over-hedges, barrier shifts and limits.</div></div>
+  <div class="qa"><div class="q">5. Decompose an autocallable.</div><div class="a">Zero-coupon bond + autocall digitals/coupons − down-and-in put. The investor sells the put and early-redemption optionality for a high coupon; the dealer ends long vega, long dividends, short correlation (worst-of), with gamma risk at the KI barrier.</div></div>
+  <div class="qa"><div class="q">6. Why is the fair variance swap strike above ATM implied vol?</div><div class="a">Replication weights OTM options by 1/K², so it loads on downside puts, which carry higher implied vol under negative skew; plus variance is convex in vol.</div></div>
+  <div class="qa"><div class="q">7. Local vol vs stochastic vol — which for which product?</div><div class="a">Local vol fits today's surface exactly — good for European-style barriers. Stochastic vol gives realistic future smiles — needed for forward-skew products (cliquets, autocall timing). LSV combines both and is standard for autocallables.</div></div>
+  <div class="qa"><div class="q">8. Why does an Asian option cost less than a vanilla?</div><div class="a">Averaging lowers the variance of the payoff's underlying (effective vol ≈ σ/√3 for continuous averaging from inception). Lower vol, lower premium.</div></div>
+  <div class="qa"><div class="q">9. What's the CMS convexity adjustment, intuitively?</div><div class="a">A CMS payment is linear in the swap rate, but the hedge (a swap) has a value that is convex in the rate through the annuity. Under the right measure, the expected CMS rate exceeds the forward swap rate; the gap grows with vol and time. Priced by replication with swaptions.</div></div>
+  <div class="qa"><div class="q">10. When would you use Monte Carlo vs a PDE?</div><div class="a">MC for many underlyings or heavy path dependence (worst-of autocallables, LMM rates exotics); PDE for 1–2 factors with early exercise or barriers where stable Greeks matter (converts, single-asset barriers, Bermudans in Hull–White).</div></div>
+</section>

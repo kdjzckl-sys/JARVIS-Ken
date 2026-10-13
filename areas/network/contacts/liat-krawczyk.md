@@ -139,3 +139,15 @@ Clearing the block made this file draftable. See the draft below — written 202
 - **`bmw` collision, same class as the chambers and the SBDCs:** the Hub is a
   **referral channel, not an account.** If bmw builds a target list off Hub
   programming or accelerator cohorts, it routes through this file first.
+
+## Draft: re-dated 2026-10-13 (supersedes the 09-20 draft, whose "week of October 6" ask has passed). Send Tue 2026-10-20.
+
+**Channel:** email to liat@princeton.edu (printed on njaihub.org/about/leadership, verified 2026-09-17). **Follow-up trigger:** no second email. See her in person at AI Deck Club, Fri 2026-11-06.
+
+> Liat, I run Auctus Systems & Ops, an AI-implementation firm working with NJ and NY small businesses. Your June quote in Town Topics framed public libraries as an access point for AI, and the Library Learning Network's small-business track covers the "what can AI do" half. The owners who act on it then need someone to build the thing.
+>
+> I'll be at AI Deck Club on November 6. If a referral path for participants who are ready to implement would help the track, could I take five minutes with you there? If it's already covered, say so and I'll drop it.
+>
+> Kenneth
+
+- 2026-10-13: The 09-20 draft was 11 days past its 10-02 send date and never sent. Rewritten around the Nov 6 room she hosts. Nothing sent.

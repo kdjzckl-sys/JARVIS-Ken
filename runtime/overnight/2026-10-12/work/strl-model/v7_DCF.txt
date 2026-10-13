@@ -1,0 +1,730 @@
+===== DCF B2:O155
+B2	'Discounted Cash Flow - Unlevered FCF'
+B3	'$ in millions, except per-share data  |  FY ends Dec 31  |  2021A-2025A from the 10-Ks; 2026E-2030E projected'
+O4	'Notes / Source'
+B5	'Key Assumptions'
+F5	'Stub and Bridge Inputs'
+B6	'Valuation Date'
+D6	='Market Data'!C7	=> datetime.datetime(2026, 10, 7, 0, 0)
+F6	'FY2026 Year-End'
+I6	datetime.datetime(2026, 12, 31, 0, 0)
+O6	'Market Data pricing date (10/7/26). I6: fiscal year-end closing the stub.'
+B7	'WACC'
+D7	=WACC!D43	=> 0.10821114229481574
+F7	'Balance-Sheet Date'
+I7	='Market Data'!C31	=> datetime.datetime(2026, 6, 30, 0, 0)
+O7	'WACC tab (relevered peer beta, CAPM). I7: bridge balance-sheet date (6/30/26, pro forma for 7/2).'
+B8	'Terminal Growth Rate (%)'
+D8	0.03
+F8	'FY26E Cash After BS Date (%)'
+I8	=1-'Market Data'!E39/I23	=> 0.5341373678421323
+O8	'ESTIMATE 3.0%: below long-run nominal GDP (~4%, Summary D56). I8: share of FY26E not in the 6/30 balance sheet (1 - H1 actual / FY26E revenue).'
+B9	'Exit EV / EBITDA Multiple (x)'
+D9	=Comps!X18	=> 14.15019909176272
+F9	'NCI Share (s, %)'
+I9	='Market Data'!C59	=> 0.06831767719897523
+O9	'Peer mean 2027E EV/EBITDA (Comps X18; mean per team review 10/11/26), not LTM (cycle peak). I9: NCI share of consolidated earnings (Market Data row 59).'
+B10	'Mid-Year Convention (1 = On, 0 = Off)'
+D10	1
+O10	'ESTIMATE: on; cash arrives through the year, not on 12/31.'
+B11	'Current Share Price ($)'
+D11	='Market Data'!C6	=> 534.13
+O11	'Market Data.'
+D13	'Historical'
+I13	'Projected'
+B14	'Fiscal Year'
+D14	'2021A'
+E14	'2022A'
+F14	'2023A'
+G14	'2024A'
+H14	'2025A'
+I14	'2026E'
+J14	'2027E'
+K14	'2028E'
+L14	'2029E'
+M14	'2030E'
+B16	'Revenue Build'
+B17	'E-Infrastructure Solutions'
+D17	468.784
+E17	905.277
+F17	937.408
+G17	923.728
+H17	1466.777
+I17	=H17*(1+I18)	=> 3300.24825
+J17	=I17*(1+J18)	=> 4290.322725
+K17	=J17*(1+K18)	=> 4933.87113375
+L17	=K17*(1+L18)	=> 5427.258247125001
+M17	=L17*(1+M18)	=> 5807.166324423751
+O17	'Segment revenue · FY25 10-K MD&A (2024-25) · FY23 10-K XBRL segment facts (2021-23). H1-26 E-Infra $1,503mm incl. CEC + Stone Ridge.'
+B18	'% Growth'
+E18	=E17/D17-1	=> 0.9311175296085192
+F18	=F17/E17-1	=> 0.03549300379883724
+G18	=G17/F17-1	=> -0.014593432102137038
+H18	=H17/G17-1	=> 0.5878884260301735
+I18	1.25
+J18	0.3
+K18	0.15
+L18	0.1
+M18	0.07
+O18	'ESTIMATE, raised 10/12/26 (team review: E-Infra should grow faster on recent growth and continuing demand; v3: 111% / 28% / 12% / 8% / 6%). 2026E +125%: H2 E-Infra $1,797mm, just under 2x the Q2-26 quarter ($905.0mm = 77.5% of $1,168.2mm revenue; Bloomberg Financial Statements Quarters p.1, corrected in v7 from "~$911mm = 78%"), so no guided H2 step-down; total $4,280mm sits 3.1% above the top of the $4.00-4.15B FY26 guide (8/3/26). Precedent: FY25 revenue beat the final (Nov-25) guide top by 4.2% ($2.490B vs. $2.390B), and the FY26 guide has been raised twice (Feb $3.05-3.20B, May $3.70-3.80B). 2027E +30%: signed backlog $4.33B at 6/30/26 (+115% y/y, incl. acquired CEC), book-to-burn 2.1x / 1.4x in Q1 / Q2-26, 92% mission-critical; total 2027E $5,252mm is 5.3% above the $4,987mm Bloomberg BEst mean (10/7/26) and inside the Yahoo 10/9 Street range ($4,589-5,390mm, Summary D57). 2028-30E 15% / 10% / 7%: between the berkshire base (+12/+8/+6) and bull (+20/+15/+10) legacy paths. Labels: 2026E stretch (above guidance), 2027E defensible (inside the Street range). Sources: earnings 8-Ks via JARVIS berkshire initiation 10/4/26 (R2-2).'
+B19	'Transportation Solutions'
+D19	628.19
+E19	542.55
+F19	630.908
+G19	783.659
+H19	640.674
+I19	=H19*(1+I20)	=> 589.42008
+J19	=I19*(1+J20)	=> 559.949076
+K19	=J19*(1+K20)	=> 559.949076
+L19	=K19*(1+L20)	=> 571.14805752
+M19	=L19*(1+M20)	=> 588.2824992456
+O19	'Segment revenue · FY25 10-K (2024-25) · FY23 10-K XBRL (2021-23); 2021 continuing ops after the 2022 Texas Heavy Highway sale.'
+B20	'% Growth'
+E20	=E19/D19-1	=> -0.13632818096435806
+F20	=F19/E19-1	=> 0.16285687955027206
+G20	=G19/F19-1	=> 0.24211295466216942
+H20	=H19/G19-1	=> -0.18245818653266277
+I20	-0.08
+J20	-0.05
+K20	0
+L20	0.02
+M20	0.03
+O20	'ESTIMATE. Crews moving to E-Infra (Q2-26 Transportation revenue -20%); declines through 2027, then GDP-like.'
+B21	'Building Solutions'
+D21	317.4
+E21	321.609
+F21	403.913
+G21	408.369
+H21	382.598
+I21	=H21*(1+I22)	=> 390.24996000000004
+J21	=I21*(1+J22)	=> 401.95745880000004
+K21	=J21*(1+K22)	=> 418.03575715200003
+L21	=K21*(1+L22)	=> 434.75718743808005
+M21	=L21*(1+M22)	=> 447.79990306122244
+O21	'Segment revenue · FY25 10-K (2024-25) · FY23 10-K XBRL (2021-23).'
+B22	'% Growth'
+E22	=E21/D21-1	=> 0.013260869565217437
+F22	=F21/E21-1	=> 0.2559132362589356
+G22	=G21/F21-1	=> 0.011032078690212943
+H22	=H21/G21-1	=> -0.06310714084565683
+I22	0.02
+J22	0.03
+K22	0.04
+L22	0.04
+M22	0.03
+O22	'ESTIMATE. Housing affordability holds 2026 near flat (Q2-26 CEO remarks); low single digits after.'
+B23	'Total Revenue'
+D23	=D17+D19+D21	=> 1414.3740000000003
+E23	=E17+E19+E21	=> 1769.436
+F23	=F17+F19+F21	=> 1972.229
+G23	=G17+G19+G21	=> 2115.756
+H23	=H17+H19+H21	=> 2490.049
+I23	=I17+I19+I21	=> 4279.91829
+J23	=J17+J19+J21	=> 5252.2292598
+K23	=K17+K19+K21	=> 5911.855966902
+L23	=L17+L19+L21	=> 6433.163492083081
+M23	=M17+M19+M21	=> 6843.248726730573
+O23	'Ties to reported consolidated revenue every year (no intersegment eliminations); check row 103.'
+B24	'% Growth'
+E24	=E23/D23-1	=> 0.2510382685202073
+F24	=F23/E23-1	=> 0.11460883580982872
+G24	=G23/F23-1	=> 0.07277400342455143
+H24	=H23/G23-1	=> 0.17690745057558632
+I24	=I23/H23-1	=> 0.7188088627974789
+J24	=J23/I23-1	=> 0.22717979735075766
+K24	=K23/J23-1	=> 0.125589854226416
+L24	=L23/K23-1	=> 0.08818001116733276
+M24	=M23/L23-1	=> 0.06374550175075755
+B26	'Operating Model'
+B27	'Gross Profit'
+D27	203.532
+E27	274.567
+F27	337.638
+G27	426.123
+H27	572.314
+I27	=I23*I28	=> 1080.679368225
+J27	=J23*J28	=> 1355.287272683198
+K27	=K23*K28	=> 1538.1949211804633
+L27	=L23*L28	=> 1680.9222495850172
+M27	=M23*M28	=> 1792.255882056549
+O27	'Income statement · FY25 10-K (2023-25) · SEC XBRL (2021 restated continuing ops per the FY23 10-K; 2022). 2021 first reported $214.8mm.'
+B28	'% Margin'
+D28	=D27/D23	=> 0.14390253214496304
+E28	=E27/E23	=> 0.15517204352121242
+F28	=F27/F23	=> 0.17119614405832181
+G28	=G27/G23	=> 0.2014046043116503
+H28	=H27/H23	=> 0.22984045695486313
+I28	0.2525
+J28	=$I$28+J147	=> 0.2580403873563596
+K28	=$I$28+K147	=> 0.26018815914869564
+L28	=$I$28+L147	=> 0.26129014934155337
+M28	=$I$28+M147	=> 0.2619013210868365
+O28	'ESTIMATE. 2026E 25.25% = FY26 GM guide midpoint (25.0-25.5%; Q2-26 deck p.15, 8/3/26). 2027-30E = 2026E + the E-Infra mix uplift (rows 142-147; team call 10/12/26, v6): FY25 segment margins held, so GM rises from 25.8% (2027E) to 26.2% (2030E) as E-Infra goes from 77% to 85% of revenue. This is what lets G&A rise to 6.0% with operating margin holding. Label: STRETCH, above the FY26 guide (best peer LTM GM 26.3%). Against: H1-26 actual GM 24.3%; CEC (~10.5% margin) is a growing slice of E-Infra; ~7% of revenue came from prior-period estimate revisions (H1-26 $138.9mm); backlog GM 17.8% at YE25. History: v5 flat 25.25%; v3/v4 25.0%; v2 faded to 22%. Bloomberg BEst (10/7/26): 2026E 25.07%, 2027E 25.89% (xlsx sheet Gross Margin % E13:F13).'
+B29	'General & Administrative Expense'
+D29	69.153
+E29	86.48
+F29	98.703
+G29	118.424
+H29	154.814
+I29	=I23*I30	=> 235.39550594999997
+J29	=J23*J30	=> 315.133755588
+K29	=K23*K30	=> 354.71135801412
+L29	=L23*L30	=> 385.9898095249849
+M29	=M23*M30	=> 410.5949236038344
+O29	'Income statement, positive cost subtracted · FY25 10-K (2023-25) · SEC XBRL (2021 restated; 2022).'
+B30	'% of Revenue'
+D30	=D29/D23	=> 0.04889300849704533
+E30	=E29/E23	=> 0.048874330577652995
+F30	=F29/F23	=> 0.050046419558783486
+G30	=G29/G23	=> 0.055972427822489935
+H30	=H29/H23	=> 0.06217307370256569
+I30	0.055
+J30	0.06
+K30	0.06
+L30	0.06
+M30	0.06
+O30	'ESTIMATE (team, comment I30, resolved): 2026E 5.5% = top of the FY26 guide (5.2-5.5% ex intangible amortization; Q2-26 deck · p.15 · 8/3/26); 2027-30E 6.0% (one 0.5pt step), below 2025A 6.2%. G&A dollars rise 34% in 2027E ($235mm to $315mm) and EBIT margin still climbs from 18.7% (2026E) to 19.0% (2027E) and 19.8% (2030E): the mix-driven GM (rows 142-147) absorbs the payroll growth. v5: 5.5% flat; v3: 5.4% / 5.3%.'
+B31	'Other Operating (Income) / Expense'
+D31	=D27-D29-D104	=> 27.368000000000023
+E31	=E27-E29-E104	=> 28.216999999999985
+F31	=F27-F29-F104	=> 33.139999999999986
+G31	=G27-G29-G104	=> 43.07699999999994
+H31	=H27-H29-H104	=> 11.584000000000003
+I31	45
+J31	40
+K31	35
+L31	30
+M31	25
+O31	'Historical: GP - G&A - reported EBIT (row 104), the plug that ties EBIT (amortization, acquisition costs, earn-outs, other). 2026E: H1 actual $26mm + ~$19mm H2. Projections ESTIMATE.'
+B32	'Operating Income (EBIT)'
+D32	=D27-D29-D31	=> 107.011
+E32	=E27-E29-E31	=> 159.87
+F32	=F27-F29-F31	=> 205.795
+G32	=G27-G29-G31	=> 264.622
+H32	=H27-H29-H31	=> 405.916
+I32	=I27-I29-I31	=> 800.283862275
+J32	=J27-J29-J31	=> 1000.1535170951979
+K32	=K27-K29-K31	=> 1148.4835631663434
+L32	=L27-L29-L31	=> 1264.9324400600324
+M32	=M27-M29-M31	=> 1356.6609584527146
+O32	'EBIT = GP - G&A - Other. 2026E implies GAAP EPS ~$18.1, above the $17.25-17.85 guide (row 116): the row 18 revenue beat at guided margins. 2025A $405.9mm = FY25 10-K operating income (XBRL OperatingIncomeLoss, filed 2/26/26; ties in row 105). Bloomberg\'s ~$467mm is an adjusted figure: the 10-K\'s own add-backs (intangible amortization $22.2mm, acquisition costs $8.3mm, other operating expense $18.2mm) reach ~$455mm. GAAP kept; history does not drive the projection. Comment H32 ("Bloomberg says 467") answered here; no change (Notes row 93). v7: confirmed against Bloomberg. Segments Annual p.1 prints FY25 operating income $405.92mm, and the Financial Statements Annuals line items (572.31 - 154.81 - 22.19 - 8.33 + 18.93) sum to $405.91mm; $467.37mm is its adjusted headline.'
+B33	'% Margin'
+D33	=D32/D23	=> 0.07565962043985536
+E33	=E32/E23	=> 0.09035082365228243
+F33	=F32/F23	=> 0.10434640196447775
+G33	=G32/G23	=> 0.1250720782547704
+H33	=H32/H23	=> 0.1630152659646457
+I33	=I32/I23	=> 0.18698578058017087
+J33	=J32/J23	=> 0.1904245735711245
+K33	=K32/K23	=> 0.19426785253162812
+L33	=L32/L23	=> 0.19662681379335548
+M33	=M32/M23	=> 0.19824808546756886
+B34	'Depreciation & Amortization'
+D34	32.503
+E34	50.575
+F34	57.403
+G34	68.41
+H34	77.114
+I34	=I23*I35	=> 111.27787553999998
+J34	=J23*J35	=> 136.5579607548
+K34	=K23*K35	=> 153.70825513945198
+L34	=L23*L35	=> 167.2622507941601
+M34	=M23*M35	=> 177.9244668949949
+O34	'Cash-flow D&A · FY25 10-K (2023-25) · FY23 10-K XBRL continuing ops (2021-22). Projected 2.6% ESTIMATE, top of guide: depreciation $72-75mm + amortization ~$39mm - ~$8.6mm RHB basis = ~$102-105mm (Q2-26 deck · p.15).'
+B35	'% of Revenue'
+D35	=D34/D23	=> 0.02298048465257421
+E35	=E34/E23	=> 0.028582553988954675
+F35	=F34/F23	=> 0.029105646453834722
+G35	=G34/G23	=> 0.032333596123560564
+H35	=H34/H23	=> 0.03096886848411417
+I35	0.026
+J35	0.026
+K35	0.026
+L35	0.026
+M35	0.026
+B36	'EBITDA'
+D36	=D32+D34	=> 139.514
+E36	=E32+E34	=> 210.445
+F36	=F32+F34	=> 263.198
+G36	=G32+G34	=> 333.03200000000004
+H36	=H32+H34	=> 483.03
+I36	=I32+I34	=> 911.561737815
+J36	=J32+J34	=> 1136.711477849998
+K36	=K32+K34	=> 1302.1918183057953
+L36	=L32+L34	=> 1432.1946908541925
+M36	=M32+M34	=> 1534.5854253477096
+O36	"Includes the JV partners' share of EBITDA (row 72)."
+B37	'% Margin'
+D37	=D36/D23	=> 0.09864010509242957
+E37	=E36/E23	=> 0.1189333776412371
+F37	=F36/F23	=> 0.13345204841831246
+G37	=G36/G23	=> 0.157405674378331
+H37	=H36/H23	=> 0.19398413444875984
+I37	=I36/I23	=> 0.21298578058017087
+J37	=J36/J23	=> 0.2164245735711245
+K37	=K36/K23	=> 0.2202678525316281
+L37	=L36/L23	=> 0.22262681379335547
+M37	=M36/M23	=> 0.2242480854675689
+B39	'Unlevered Free Cash Flow'
+B40	'EBIT'
+I40	=I32	=> 800.283862275
+J40	=J32	=> 1000.1535170951979
+K40	=K32	=> 1148.4835631663434
+L40	=L32	=> 1264.9324400600324
+M40	=M32	=> 1356.6609584527146
+B41	'Less: Taxes on EBIT'
+I41	=-I40*I42	=> -196.069546257375
+J41	=-J40*J42	=> -245.0376116883235
+K41	=-K40*K42	=> -281.3784729757541
+L41	=-L40*L42	=> -309.9084478147079
+M41	=-M40*M42	=> -332.38193482091503
+B42	'Tax Rate'
+D42	0.28
+E42	0.298
+F42	0.251
+G42	0.244
+H42	0.242
+I42	0.245
+J42	0.245
+K42	0.245
+L42	0.245
+M42	0.245
+O42	'Effective rate (memo) · 10-K MD&A (2024-25) · SEC XBRL EffectiveIncomeTaxRateContinuingOperations (2021-23). Projected 24.5% = FY26 ETR guide (Q2-26 deck · p.15).'
+B43	'NOPAT'
+I43	=I40+I41	=> 604.214316017625
+J43	=J40+J41	=> 755.1159054068744
+K43	=K40+K41	=> 867.1050901905893
+L43	=L40+L41	=> 955.0239922453245
+M43	=M40+M41	=> 1024.2790236317996
+B44	'Plus: Depreciation & Amortization'
+I44	=I34	=> 111.27787553999998
+J44	=J34	=> 136.5579607548
+K44	=K34	=> 153.70825513945198
+L44	=L34	=> 167.2622507941601
+M44	=M34	=> 177.9244668949949
+B45	'Less: Capital Expenditures'
+D45	-46.651
+E45	-60.909
+F45	-64.379
+G45	-80.954
+H45	-77.312
+I45	=-I23*I46	=> -141.23730357
+J45	=-J23*J46	=> -173.32356557340003
+K45	=-K23*K46	=> -195.091246907766
+L45	=-L23*L46	=> -212.29439523874169
+M45	=-M23*M46	=> -225.82720798210892
+O45	'Capital expenditures, negative · FY25 10-K (2023-25) · SEC XBRL (2021-22). Projected 3.3% ESTIMATE (FY26 capex guide $130-140mm; Q2-26 deck · p.15).'
+B46	'% of Revenue'
+D46	=-D45/D23	=> 0.032983496585768685
+E46	=-E45/E23	=> 0.03442283303832408
+F46	=-F45/F23	=> 0.03264276105868031
+G46	=-G45/G23	=> 0.03826244614218274
+H46	=-H45/H23	=> 0.031048384991620645
+I46	0.033
+J46	0.033
+K46	0.033
+L46	0.033
+M46	0.033
+B47	'Less: (Increase) / Decrease in NWC'
+E47	=D48-E48	=> 16.738000000000003
+F47	=E48-F48	=> 276.96799999999996
+G47	=F48-G48	=> 81.82900000000004
+H47	=G48-H48	=> 7.526999999999987
+I47	=H48-I48	=> 19.041054649999978
+J47	=I48-J48	=> 82.64643243300009
+K47	=J48-K48	=> 56.06827010366993
+L47	=K48-L48	=> 44.31113964039196
+M47	=L48-M48	=> 34.85724494503677
+O47	'Prior NWC - current NWC. Historical moves include RHB out (12/31/24) and CEC in (9/1/25); they differ from the cash flow statement.'
+B48	'Net Working Capital (Balance)'
+D48	38.31
+E48	21.572
+F48	-255.396
+G48	-337.225
+H48	-344.752
+I48	=I23*I49	=> -363.79305465
+J48	=J23*J49	=> -446.4394870830001
+K48	=K23*K49	=> -502.50775718667
+L48	=L23*L49	=> -546.818896827062
+M48	=M23*M49	=> -581.6761417720987
+O48	'(Current assets - cash) - (current liabilities - current debt - current lease liabilities) · year-end 10-K balance sheets (SEC XBRL; original filings for 2021-23).'
+B49	'NWC % of Revenue'
+D49	=D48/D23	=> 0.02708618795311565
+E49	=E48/E23	=> 0.01219145535639605
+F49	=F48/F23	=> -0.1294961183513679
+G49	=G48/G23	=> -0.15938747190129676
+H49	=H48/H23	=> -0.13845189391855342
+I49	-0.085
+J49	-0.085
+K49	-0.085
+L49	-0.085
+M49	-0.085
+O49	'ESTIMATE. Held at -8.5% of revenue 2026-30E and in the PGM terminal year (row 64) (team review 10/11/26; v2 normalized to -5%). Customer prepayments are structural to mission-critical work: NWC ran -13% to -16% of revenue in 2023-25 ($803mm contract liabilities at 6/30/26). -8.5% still gives back ~5pts of the 2025 float.'
+B50	'Unlevered Free Cash Flow'
+I50	=I43+I44+I45+I47	=> 593.295942637625
+J50	=J43+J44+J45+J47	=> 800.9967330212744
+K50	=K43+K44+K45+K47	=> 881.7903685259453
+L50	=L43+L44+L45+L47	=> 954.3029874411349
+M50	=M43+M44+M45+M47	=> 1011.2335274897225
+B51	'% Margin'
+I51	=I50/I23	=> 0.13862319381747473
+J51	=J50/J23	=> 0.15250604903179255
+K51	=K50/K23	=> 0.14915626724715883
+L51	=L50/L23	=> 0.14834116816952342
+M51	=M50/M23	=> 0.14777097368092434
+B52	'Memo: Stock-Based Compensation'
+D52	11.771
+E52	12.726
+F52	14.622
+G52	19.003
+H52	24.181
+I52	38
+J52	44
+K52	48
+L52	52
+M52	55
+O52	'Cash flow statement · FY25 10-K (2023-25) · SEC XBRL (2021-22). 2026E ~$38mm per the guide reconciliation. Not added back: SBC is a cost.'
+B54	'Discounting'
+B55	'Stub Fraction of Year Remaining'
+I55	=($I$6-$D$6)/365	=> 0.2328767123287671
+J55	1
+K55	1
+L55	1
+M55	1
+O55	'Time left in FY26 after the 10/7 valuation date (discounting). Full years = 1.'
+B56	'UFCF to Discount'
+I56	=I50*$I$8	=> 316.9015331518777
+J56	=J50*J55	=> 800.9967330212744
+K56	=K50*K55	=> 881.7903685259453
+L56	=L50*L55	=> 954.3029874411349
+M56	=M50*M55	=> 1011.2335274897225
+O56	'2026E: only the share of FY26 cash not in the 6/30 bridge (I8). v1 used the post-valuation-date stub and dropped Jul 1-Oct 9 cash.'
+B57	'Discount Period (Years)'
+I57	=SUM($I$55:I55)-$D$10*I55/2	=> 0.11643835616438356
+J57	=SUM($I$55:J55)-$D$10*J55/2	=> 0.7328767123287672
+K57	=SUM($I$55:K55)-$D$10*K55/2	=> 1.7328767123287672
+L57	=SUM($I$55:L55)-$D$10*L55/2	=> 2.732876712328767
+M57	=SUM($I$55:M55)-$D$10*M55/2	=> 3.7328767123287676
+O57	'Mid-year: end of prior period + half of this one. The 2026E piece is discounted over the remaining stub (Jul-Oct cash slightly over-discounted, <$1/share).'
+B58	'Discount Factor'
+I58	=1/(1+$D$7)^I57	=> 0.9881075734724941
+J58	=1/(1+$D$7)^J57	=> 0.9274642959621713
+K58	=1/(1+$D$7)^K57	=> 0.8369021575091141
+L58	=1/(1+$D$7)^L57	=> 0.7551829480581728
+M58	=1/(1+$D$7)^M57	=> 0.6814432008817255
+B59	'Present Value of UFCF'
+I59	=I56*I58	=> 313.13280495241503
+J59	=J56*J58	=> 742.8958710595755
+K59	=K56*K58	=> 737.9722618901204
+L59	=L56*L58	=> 720.6733433965177
+M59	=M56*M58	=> 689.0982118115148
+B61	'Implied Value'
+D62	'Perpetuity Growth'
+E62	'Exit Multiple'
+B63	'Sum of PV of UFCF'
+D63	=SUM($I$59:$M$59)	=> 3203.7724931101434
+E63	=SUM($I$59:$M$59)	=> 3203.7724931101434
+B64	'Terminal-Year UFCF (PGM) / EBITDA (Exit)'
+D64	=M43+M44+M45-M49*M23*D65/(1+D65)	=> 993.318306091446
+E64	=M36	=> 1534.5854253477096
+O64	'PGM: 2030E NOPAT + D&A - capex with NWC at steady state (NWC % of revenue held, revenue growing at g); v1 repeated the one-off -$42mm 2030 float unwind. Exit: 2030E EBITDA.'
+B65	'Terminal Growth Rate / Exit Multiple'
+D65	=D8	=> 0.03
+E65	=D9	=> 14.15019909176272
+O65	'Key Assumptions block.'
+B66	'Terminal Value'
+D66	=D64*(1+D65)/(D7-D65)	=> 13081.48462296538
+E66	=E64*E65	=> 21714.68929198747
+B67	'PV of Terminal Value'
+D67	=D66/(1+$D$7)^SUM($I$55:$M$55)	=> 8467.894558049218
+E67	=E66/(1+$D$7)^SUM($I$55:$M$55)	=> 14056.33263999266
+O67	'Discounted from the end of 2030 (stub + 4.0 years).'
+B68	'Enterprise Value'
+D68	=D63+D67	=> 11671.667051159362
+E68	=E63+E67	=> 17260.105133102803
+B69	'% of EV from Terminal Value'
+D69	=D67/D68	=> 0.7255085773893877
+E69	=E67/E68	=> 0.8143827938240252
+O69	'Above ~75%: the value rests on the terminal assumption (stated on the Summary).'
+B70	'Less: Total Debt'
+D70	='Market Data'!C26	=> 90.305
+E70	='Market Data'!C26	=> 90.305
+O70	'Market Data, pro forma for the 7/2/26 refinancing.'
+B71	'Plus: Cash & Equivalents'
+D71	='Market Data'!C27	=> 269.451
+E71	='Market Data'!C27	=> 269.451
+B72	'Less: Noncontrolling Interest'
+D72	=(D68-D70+D71+D73)*$I$9	=> 816.5591836829624
+E72	=(E68-E70+E71+E73)*$I$9	=> 1198.3482926116346
+O72	"NCI at value: s x (EV - debt + cash + equity-method inv.). UFCF includes 100% of the JVs; the partners' share comes out at the same value. v1: $33mm book."
+B73	'Plus: Equity-Method Investments / Other'
+D73	='Market Data'!C29	=> 101.572
+E73	='Market Data'!C29	=> 101.572
+B74	'Equity Value'
+D74	=D68-D70+D71-D72+D73	=> 11135.8258674764
+E74	=E68-E70+E71-E72+E73	=> 16342.47484049117
+B75	'Diluted Shares Outstanding (mm)'
+D75	='Market Data'!F20	=> 31.042518
+E75	='Market Data'!F20	=> 31.042518
+O75	'RSU-only dilution (no options or converts): the TSM count does not move with the implied price; no circularity.'
+B76	'Implied Share Price ($)'
+D76	=D74/D75	=> 358.7281762219289
+E76	=E74/E75	=> 526.454549869027
+B77	'Current Share Price ($)'
+D77	='Market Data'!C6	=> 534.13
+E77	='Market Data'!C6	=> 534.13
+B78	'Implied Upside / (Downside)'
+D78	=D76/D77-1	=> -0.32838789017293746
+E78	=E76/E77-1	=> -0.014370003802394504
+B79	'Implied Exit EV / EBITDA (from PGM)'
+D79	=D66/M36	=> 8.524442111133272
+O79	'Exit multiple implied by the PGM value on 2030E EBITDA; compare with the peer 2027E mean (D9).'
+B80	'Implied Perpetuity Growth (from Exit)'
+E80	=(E66*D7-(M43+M44+M45))/(E66+(M43+M44+M45)-M49*M23)	=> 0.05901303194355129
+O80	'Perpetual growth implied by the exit multiple (same steady-state NWC). Above long-run nominal GDP: exit is the optimistic bookend.'
+B82	'Sensitivity - Implied Share Price ($)'
+B84	'Perpetuity Growth Method'
+E84	'Terminal Growth Rate  >'
+D85	=D76	=> 358.7281762219289
+E85	=$D$8-0.01	=> 0.019999999999999997
+F85	=$D$8-0.005	=> 0.024999999999999998
+G85	=$D$8	=> 0.03
+H85	=$D$8+0.005	=> 0.034999999999999996
+I85	=$D$8+0.01	=> 0.04
+O85	'Corner = implied share price (Data Table anchor).'
+D86	=$D$7-0.01	=> 0.09821114229481574
+E86	=((SUMPRODUCT($I$56:$M$56,1/(1+$D86)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+E$85)-$M$49*$M$23*E$85)/($D86-E$85)/(1+$D86)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 366.41086545017504
+F86	=((SUMPRODUCT($I$56:$M$56,1/(1+$D86)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+F$85)-$M$49*$M$23*F$85)/($D86-F$85)/(1+$D86)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 386.32046678881244
+G86	=((SUMPRODUCT($I$56:$M$56,1/(1+$D86)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+G$85)-$M$49*$M$23*G$85)/($D86-G$85)/(1+$D86)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 409.14888764414786
+H86	=((SUMPRODUCT($I$56:$M$56,1/(1+$D86)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+H$85)-$M$49*$M$23*H$85)/($D86-H$85)/(1+$D86)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 435.58876369971733
+I86	=((SUMPRODUCT($I$56:$M$56,1/(1+$D86)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+I$85)-$M$49*$M$23*I$85)/($D86-I$85)/(1+$D86)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 466.5707042146413
+O86	'Centred on base, even steps; same NWC steady state and NCI at value as the main build (check rows 106-107).'
+D87	=$D$7-0.005	=> 0.10321114229481573
+E87	=((SUMPRODUCT($I$56:$M$56,1/(1+$D87)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+E$85)-$M$49*$M$23*E$85)/($D87-E$85)/(1+$D87)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 345.2395057128827
+F87	=((SUMPRODUCT($I$56:$M$56,1/(1+$D87)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+F$85)-$M$49*$M$23*F$85)/($D87-F$85)/(1+$D87)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 362.5413752779158
+G87	=((SUMPRODUCT($I$56:$M$56,1/(1+$D87)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+G$85)-$M$49*$M$23*G$85)/($D87-G$85)/(1+$D87)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 382.2065284938665
+H87	=((SUMPRODUCT($I$56:$M$56,1/(1+$D87)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+H$85)-$M$49*$M$23*H$85)/($D87-H$85)/(1+$D87)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 404.75466424820587
+I87	=((SUMPRODUCT($I$56:$M$56,1/(1+$D87)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+I$85)-$M$49*$M$23*I$85)/($D87-I$85)/(1+$D87)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 430.86991411182305
+B88	'WACC  v'
+D88	=$D$7	=> 0.10821114229481574
+E88	=((SUMPRODUCT($I$56:$M$56,1/(1+$D88)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+E$85)-$M$49*$M$23*E$85)/($D88-E$85)/(1+$D88)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 326.48534147280293
+F88	=((SUMPRODUCT($I$56:$M$56,1/(1+$D88)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+F$85)-$M$49*$M$23*F$85)/($D88-F$85)/(1+$D88)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 341.6380533993957
+G88	=((SUMPRODUCT($I$56:$M$56,1/(1+$D88)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+G$85)-$M$49*$M$23*G$85)/($D88-G$85)/(1+$D88)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 358.7281762219289
+H88	=((SUMPRODUCT($I$56:$M$56,1/(1+$D88)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+H$85)-$M$49*$M$23*H$85)/($D88-H$85)/(1+$D88)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 378.1526599473029
+I88	=((SUMPRODUCT($I$56:$M$56,1/(1+$D88)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+I$85)-$M$49*$M$23*I$85)/($D88-I$85)/(1+$D88)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 400.4248431938812
+D89	=$D$7+0.005	=> 0.11321114229481574
+E89	=((SUMPRODUCT($I$56:$M$56,1/(1+$D89)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+E$85)-$M$49*$M$23*E$85)/($D89-E$85)/(1+$D89)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 309.75875670911194
+F89	=((SUMPRODUCT($I$56:$M$56,1/(1+$D89)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+F$85)-$M$49*$M$23*F$85)/($D89-F$85)/(1+$D89)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 323.12081884360737
+G89	=((SUMPRODUCT($I$56:$M$56,1/(1+$D89)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+G$85)-$M$49*$M$23*G$85)/($D89-G$85)/(1+$D89)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 338.0886830096569
+H89	=((SUMPRODUCT($I$56:$M$56,1/(1+$D89)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+H$85)-$M$49*$M$23*H$85)/($D89-H$85)/(1+$D89)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 354.9703236181511
+I89	=((SUMPRODUCT($I$56:$M$56,1/(1+$D89)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+I$85)-$M$49*$M$23*I$85)/($D89-I$85)/(1+$D89)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 374.1578482873682
+D90	=$D$7+0.01	=> 0.11821114229481573
+E90	=((SUMPRODUCT($I$56:$M$56,1/(1+$D90)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+E$85)-$M$49*$M$23*E$85)/($D90-E$85)/(1+$D90)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 294.7495011559775
+F90	=((SUMPRODUCT($I$56:$M$56,1/(1+$D90)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+F$85)-$M$49*$M$23*F$85)/($D90-F$85)/(1+$D90)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 306.605083429611
+G90	=((SUMPRODUCT($I$56:$M$56,1/(1+$D90)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+G$85)-$M$49*$M$23*G$85)/($D90-G$85)/(1+$D90)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 319.8046662416358
+H90	=((SUMPRODUCT($I$56:$M$56,1/(1+$D90)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+H$85)-$M$49*$M$23*H$85)/($D90-H$85)/(1+$D90)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 334.59052493547193
+I90	=((SUMPRODUCT($I$56:$M$56,1/(1+$D90)^$I$57:$M$57)+(($M$43+$M$44+$M$45)*(1+I$85)-$M$49*$M$23*I$85)/($D90-I$85)/(1+$D90)^SUM($I$55:$M$55)-$D$70+$D$71+$D$73)*(1-$I$9))/$D$75	=> 351.26688903045687
+B93	'Exit Multiple Method'
+E93	'Exit EV / EBITDA Multiple  >'
+D94	=E76	=> 526.454549869027
+E94	=$D$9-2	=> 12.15019909176272
+F94	=$D$9-1	=> 13.15019909176272
+G94	=$D$9	=> 14.15019909176272
+H94	=$D$9+1	=> 15.15019909176272
+I94	=$D$9+2	=> 16.150199091762723
+O94	'Corner = implied share price (Data Table anchor).'
+D95	=$D$7-0.01	=> 0.09821114229481574
+E95	=((SUMPRODUCT($I$56:$M$56,1/(1+$D95)^$I$57:$M$57)+$M$36*E$94/(1+$D95)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 482.75910538756244
+F95	=((SUMPRODUCT($I$56:$M$56,1/(1+$D95)^$I$57:$M$57)+$M$36*F$94/(1+$D95)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 513.7392766570254
+G95	=((SUMPRODUCT($I$56:$M$56,1/(1+$D95)^$I$57:$M$57)+$M$36*G$94/(1+$D95)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 544.7194479264886
+H95	=((SUMPRODUCT($I$56:$M$56,1/(1+$D95)^$I$57:$M$57)+$M$36*H$94/(1+$D95)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 575.6996191959516
+I95	=((SUMPRODUCT($I$56:$M$56,1/(1+$D95)^$I$57:$M$57)+$M$36*I$94/(1+$D95)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 606.6797904654148
+O95	'Centred on base, even steps; NCI at value in every cell.'
+D96	=$D$7-0.005	=> 0.10321114229481573
+E96	=((SUMPRODUCT($I$56:$M$56,1/(1+$D96)^$I$57:$M$57)+$M$36*E$94/(1+$D96)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 474.7013085773534
+F96	=((SUMPRODUCT($I$56:$M$56,1/(1+$D96)^$I$57:$M$57)+$M$36*F$94/(1+$D96)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 505.0914850037119
+G96	=((SUMPRODUCT($I$56:$M$56,1/(1+$D96)^$I$57:$M$57)+$M$36*G$94/(1+$D96)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 535.4816614300705
+H96	=((SUMPRODUCT($I$56:$M$56,1/(1+$D96)^$I$57:$M$57)+$M$36*H$94/(1+$D96)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 565.871837856429
+I96	=((SUMPRODUCT($I$56:$M$56,1/(1+$D96)^$I$57:$M$57)+$M$36*I$94/(1+$D96)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 596.2620142827875
+B97	'WACC  v'
+D97	=$D$7	=> 0.10821114229481574
+E97	=((SUMPRODUCT($I$56:$M$56,1/(1+$D97)^$I$57:$M$57)+$M$36*E$94/(1+$D97)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 466.82653030664216
+F97	=((SUMPRODUCT($I$56:$M$56,1/(1+$D97)^$I$57:$M$57)+$M$36*F$94/(1+$D97)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 496.6405400878345
+G97	=((SUMPRODUCT($I$56:$M$56,1/(1+$D97)^$I$57:$M$57)+$M$36*G$94/(1+$D97)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 526.454549869027
+H97	=((SUMPRODUCT($I$56:$M$56,1/(1+$D97)^$I$57:$M$57)+$M$36*H$94/(1+$D97)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 556.2685596502195
+I97	=((SUMPRODUCT($I$56:$M$56,1/(1+$D97)^$I$57:$M$57)+$M$36*I$94/(1+$D97)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 586.0825694314119
+D98	=$D$7+0.005	=> 0.11321114229481574
+E98	=((SUMPRODUCT($I$56:$M$56,1/(1+$D98)^$I$57:$M$57)+$M$36*E$94/(1+$D98)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 459.1297647760988
+F98	=((SUMPRODUCT($I$56:$M$56,1/(1+$D98)^$I$57:$M$57)+$M$36*F$94/(1+$D98)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 488.3810517946315
+G98	=((SUMPRODUCT($I$56:$M$56,1/(1+$D98)^$I$57:$M$57)+$M$36*G$94/(1+$D98)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 517.6323388131643
+H98	=((SUMPRODUCT($I$56:$M$56,1/(1+$D98)^$I$57:$M$57)+$M$36*H$94/(1+$D98)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 546.883625831697
+I98	=((SUMPRODUCT($I$56:$M$56,1/(1+$D98)^$I$57:$M$57)+$M$36*I$94/(1+$D98)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 576.1349128502299
+D99	=$D$7+0.01	=> 0.11821114229481573
+E99	=((SUMPRODUCT($I$56:$M$56,1/(1+$D99)^$I$57:$M$57)+$M$36*E$94/(1+$D99)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 451.60616533180763
+F99	=((SUMPRODUCT($I$56:$M$56,1/(1+$D99)^$I$57:$M$57)+$M$36*F$94/(1+$D99)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 480.3078014942694
+G99	=((SUMPRODUCT($I$56:$M$56,1/(1+$D99)^$I$57:$M$57)+$M$36*G$94/(1+$D99)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 509.0094376567314
+H99	=((SUMPRODUCT($I$56:$M$56,1/(1+$D99)^$I$57:$M$57)+$M$36*H$94/(1+$D99)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 537.7110738191933
+I99	=((SUMPRODUCT($I$56:$M$56,1/(1+$D99)^$I$57:$M$57)+$M$36*I$94/(1+$D99)^SUM($I$55:$M$55)-$E$70+$E$71+$E$73)*(1-$I$9))/$E$75	=> 566.4127099816552
+B101	'Tie-Outs, Checks and Diagnostics'
+B102	'Reported Revenue, 10-K ($mm)'
+D102	1414.374
+E102	1769.436
+F102	1972.229
+G102	2115.756
+H102	2490.049
+O102	'Consolidated revenue as reported · FY25 10-K (2023-25) · SEC XBRL (2021 restated continuing ops $1,414.4mm, first reported $1,581.8mm; 2022).'
+B103	'Check: Segments Sum to Reported Revenue'
+D103	=D23-D102	=> 0
+E103	=E23-E102	=> 0
+F103	=F23-F102	=> 0
+G103	=G23-G102	=> 0
+H103	=H23-H102	=> 0
+B104	'Reported Operating Income, 10-K ($mm)'
+D104	107.011
+E104	159.87
+F104	205.795
+G104	264.622
+H104	405.916
+O104	'Operating income as reported · FY25 10-K (2023-25) · SEC XBRL (2021 restated; 2022). Drives the Other Operating plug (row 31).'
+B105	'Check: EBIT Ties to the 10-K'
+D105	=D32-D104	=> 0
+E105	=E32-E104	=> 0
+F105	=F32-F104	=> 0
+G105	=G32-G104	=> 0
+H105	=H32-H104	=> 0
+B106	'Check: PGM Grid Centre = Implied Price'
+D106	=G88-D76	=> 0
+B107	'Check: Exit Grid Centre = Implied Price'
+D107	=G97-E76	=> 0
+B108	'Check: DCF Bridge at the Market Price = Market Data EV'
+D108	=('Market Data'!C34/(1-$I$9)+D70-D71-D73)-'Market Data'!C35	=> 0
+O108	'The DCF equity bridge run backwards from the market cap lands on Market Data EV (one bridge).'
+B110	'Per-Share Move per 1pt of WACC, PGM ($)'
+D110	=(G86-G90)/2	=> 44.67211070125603
+O110	'Average of the -1pt and +1pt moves at base growth / multiple (grid column G).'
+B111	'Per-Share Move per 1pt of WACC, Exit ($)'
+D111	=(G95-G99)/2	=> 17.85500513487858
+B112	'Per-Share Move per 1pt of 2027-30E Gross Margin, PGM ($)'
+D112	=(SUM(J131:M131)+D132)/100*(1-$I$9)/D75	=> 17.60177571841051
+B113	'Terminal Reinvestment, 2030E Steady State ($mm)'
+D113	=-M45-M44+M49*M23*D8/(1+D8)	=> 30.96071754035385
+B114	'Terminal Reinvestment Rate (% of NOPAT)'
+D114	=D113/M43	=> 0.03022683939243042
+B115	'Implied Return on New Invested Capital (g / Reinvestment Rate, %)'
+D115	=D8/D114	=> 0.9924954313123711
+O115	'Terminal-value sanity check. High because NWC is negative (growth partly customer-funded); compare LTM ROIC (Comps K44).'
+B116	'Model EPS, GAAP Basis ex Net Interest ($)'
+I116	=I32*(1-I42)*(1-$I$9)/$D$75	=> 18.134347136947245
+J116	=J32*(1-J42)*(1-$I$9)/$D$75	=> 22.663372241049377
+K116	=K32*(1-K42)*(1-$I$9)/$D$75	=> 26.024515296773295
+L116	=L32*(1-L42)*(1-$I$9)/$D$75	=> 28.663234452367288
+M116	=M32*(1-M42)*(1-$I$9)/$D$75	=> 30.74179291556312
+O116	'Anchor: 2026E $18.13 sits 1.6% above the top of the FY26 GAAP EPS guide of $17.25-17.85 (8/3/26 release), from the 2026E revenue beat (row 18). Excludes interest income on net cash.'
+B118	'Reverse DCF: What the Current Price Implies (One Input at a Time, Rest at Base)'
+B119	'Target Price ($)'
+D119	=D11	=> 534.13
+O119	'Each breakeven holds every other input at base. Labels on the Summary (rows 47-53).'
+B120	'Required PV of Terminal Value at the Target ($mm)'
+D120	=D119*D75/(1-$I$9)+D70-D71-D73-D63	=> 14312.069271479351
+B121	'Required Terminal Value, End-2030 ($mm)'
+D121	=D120*(1+D7)^SUM($I$55:$M$55)	=> 22109.759730027126
+B122	'2030E NOPAT + D&A - Capex ($mm)'
+D122	=M43+M44+M45	=> 976.3762825446858
+B123	'2030E NWC Balance (NWC % x Revenue, $mm)'
+D123	=M49*M23	=> -581.6761417720987
+B124	'Breakeven Terminal Growth, PGM (%)'
+D124	=(D121*D7-D122)/(D121+D122-D123)	=> 0.05983426201249244
+B125	'Check: PGM Price at Breakeven Growth = Target'
+D125	=((D63+(D122*(1+D124)-D123*D124)/(D7-D124)/(1+D7)^SUM($I$55:$M$55)-D70+D71+D73)*(1-$I$9))/D75-D119	=> 0
+B126	'Breakeven Exit Multiple, Exit Method (x 2030E EBITDA)'
+D126	=D121/M36	=> 14.40764350086112
+B127	'Check: Exit Price at Breakeven Multiple = Target'
+D127	=((D63+M36*D126/(1+D7)^SUM($I$55:$M$55)-E70+E71+E73)*(1-$I$9))/E75-D119	=> 0
+B128	'Breakeven WACC, PGM (Solved, %)'
+D128	0.0818219598
+O128	'Solved by bisection in the independent recompute for the 10/7/26 price ($534.13). To re-solve: Goal Seek D129 to 0 by changing D128.'
+B129	'Check: PGM Price at Breakeven WACC = Target'
+D129	=((SUMPRODUCT($I$56:$M$56,1/(1+D128)^$I$57:$M$57)+(D122*(1+D8)-D123*D8)/(D128-D8)/(1+D128)^SUM($I$55:$M$55)-D70+D71+D73)*(1-$I$9))/D75-D119	=> 4.886437636741903e-07
+B130	'Beta Implied by the Breakeven WACC (x)'
+D130	=((D128-WACC!D40*WACC!D33)/WACC!D39-WACC!D24-WACC!D27)/WACC!D25	=> 0.7908757732848354
+B131	'PV of 1.00 of Gross Margin, 2027-30E (Revenue x (1 - t) x DF)'
+J131	=J23*(1-J42)*J55*J58	=> 3677.797610067604
+K131	=K23*(1-K42)*K55*K58	=> 3735.4719852554767
+L131	=L23*(1-L42)*L55*L58	=> 3667.9526053250906
+M131	=M23*(1-M42)*M55*M58	=> 3520.780414163671
+B132	'PV of 1.00 of Gross Margin via the Terminal Value'
+D132	=M23*(1-M42)*(1+D8)/(D7-D8)/(1+D7)^SUM($I$55:$M$55)	=> 44044.96601372296
+B133	'Breakeven Flat Gross Margin, 2027-30E (PGM, %)'
+D133	=((D119-D76)*D75/(1-$I$9)+SUMPRODUCT(J131:M131,J28:M28)+D132*M28)/(SUM(J131:M131)+D132)	=> 0.36116192908234734
+O133	'Price is linear in the 2027-30 GM level (revenue, G&A, other, D&A, capex, NWC unchanged): closed-form solve.'
+B134	'dUFCF per 1.00x Revenue Scale, 2027-30E ($mm)'
+J134	=J23*((J28-J30)*(1-J42)+J35-J46-J49)	=> 1194.9897876712744
+K134	=K23*((K28-K30)*(1-K42)+K35-K46-K49)+J23*J49	=> 908.2153685259452
+L134	=L23*((L28-L30)*(1-L42)+L35-L46-L49)+K23*K49	=> 976.9529874411348
+M134	=M23*((M28-M30)*(1-M42)+M35-M46-M49)+L23*L49	=> 1030.1085274897223
+O134	'Scaling 2027-30 revenue by k scales every %-of-revenue line; Other Operating ($mm) and 2026E stay fixed. No lagged NWC term in 2027 (2026E NWC unscaled).'
+B135	'dTerminal Value per 1.00x Revenue Scale ($mm)'
+D135	=(M23*((M28-M30)*(1-M42)+M35-M46)-M23*M49*D8/(1+D8))*(1+D8)/(D7-D8)	=> 13330.058540051466
+B136	'dPrice per 1.00x Revenue Scale ($)'
+D136	=(SUMPRODUCT(J134:M134,J55:M55,J58:M58)+D135/(1+D7)^SUM($I$55:$M$55))*(1-$I$9)/D75	=> 358.26455175292983
+B137	'Breakeven Revenue Scale, 2027-30E (x Base)'
+D137	=1+(D119-D76)/D136	=> 1.4895874373276916
+B138	'Implied 2027E Revenue at Breakeven ($mm)'
+D138	=D137*J23	=> 7823.654723363001
+B139	'Implied 2027E Revenue Growth at Breakeven (%)'
+D139	=D138/I23-1	=> 0.8279916094760309
+B140	'Implied 2030E Revenue at Breakeven ($mm)'
+D140	=D137*M23	=> 10193.617333846583
+B142	'Gross Margin Mix Build (Team Call 10/12/26): FY25 Segment Margins, Weighted by the Revenue Build'
+B143	'E-Infrastructure Operating Margin, FY25 (%)'
+D143	0.236
+O143	'Segment operating margin (GAAP), FY25 10-K · segment note: E-Infra 23.6%, Transportation 12.1%, Building 10.2% (via JARVIS berkshire initiation 10/4/26, segment table). v7: confirmed against Bloomberg Segments Annual p.1 (346.04 / 1,466.78 = 23.59%; 77.81 / 640.67 = 12.15%; 39.07 / 382.60 = 10.21%). Held flat 2026-30E: a mix effect, not a margin call. Q2-26 ran 23.3% / 18.0% / 8.0%.'
+B144	'Transportation Operating Margin, FY25 (%)'
+D144	0.121
+B145	'Building Operating Margin, FY25 (%)'
+D145	0.102
+B146	'Mix-Weighted Segment Margin (%)'
+H146	=(H17*$D$143+H19*$D$144+H21*$D$145)/H23	=> 0.18582201474750096
+I146	=(I17*$D$143+I19*$D$144+I21*$D$145)/I23	=> 0.20794413638209902
+J146	=(J17*$D$143+J19*$D$144+J21*$D$145)/J23	=> 0.21348452373845858
+K146	=(K17*$D$143+K19*$D$144+K21*$D$145)/K23	=> 0.2156322955307947
+L146	=(L17*$D$143+L19*$D$144+L21*$D$145)/L23	=> 0.21673428572365241
+M146	=(M17*$D$143+M19*$D$144+M21*$D$145)/M23	=> 0.21734545746893555
+O146	'Revenue-weighted segment margin from rows 17-23. E-Infra rises from 77% of revenue (2026E) to 85% (2030E).'
+B147	'Mix Uplift vs. 2026E (pt)'
+J147	=J146-$I$146	=> 0.005540387356359561
+K147	=K146-$I$146	=> 0.007688159148695667
+L147	=L146-$I$146	=> 0.008790149341553394
+M147	=M146-$I$146	=> 0.009401321086836528
+O147	"Added to the 2026E GM (I28) to give 2027-30E GM (row 28). Proxy: segment operating-margin gaps stand in for gross-margin gaps. v7 correction: segment GM IS disclosed for FY24-25 (Bloomberg Segments Annual p.1-2; memo rows 149-155). The base keeps the team's v6 operating-margin build; the GM build is a team decision."
+B149	'Memo (Not in the Base Case): Mix Uplift on Disclosed FY25 Segment Gross Margins (Bloomberg Segments Annual)'
+B150	'E-Infrastructure Gross Profit, FY25 ($mm)'
+D150	424.55
+E150	=D150/$H$17	=> 0.2894441349980263
+O150	'Bloomberg Segments Annual p.1-2 · 10/7/26: FY25 segment GP (company basis) $424.55mm / $90.30mm / $57.46mm on revenue of $1,466.78 / $640.67 / $382.60mm (col E: 28.9% / 14.1% / 15.0%; sums to the $572.31mm consolidated GP). FY24: 27.6% / 12.9% / 17.2%.'
+B151	'Transportation Gross Profit, FY25 ($mm)'
+D151	90.3
+E151	=D151/$H$19	=> 0.14094531696307327
+O151	'Bloomberg Segments Annual p.2 · Gross Profit - Company Basis · FY25 (see row 150).'
+B152	'Building Gross Profit, FY25 ($mm)'
+D152	57.46
+E152	=D152/$H$21	=> 0.15018374377283727
+O152	'Bloomberg Segments Annual p.2 · Gross Profit - Company Basis · FY25 (see row 150).'
+B153	'Mix-Weighted Segment GM (%)'
+H153	=(H17*$E$150+H19*$E$151+H21*$E$152)/H23	=> 0.22983885056077213
+I153	=(I17*$E$150+I19*$E$151+I21*$E$152)/I23	=> 0.25629524343092075
+J153	=(J17*$E$150+J19*$E$151+J21*$E$152)/J23	=> 0.2629547107874325
+K153	=(K17*$E$150+K19*$E$151+K21*$E$152)/K23	=> 0.26553157694107643
+L153	=(L17*$E$150+L19*$E$151+L21*$E$152)/L23	=> 0.2668488336887786
+M153	=(M17*$E$150+M19*$E$151+M21*$E$152)/M23	=> 0.26756563087253654
+B154	'Mix Uplift vs. 2026E on Segment GM (pt)'
+J154	=J153-$I$153	=> 0.006659467356511739
+K154	=K153-$I$153	=> 0.009236333510155681
+L154	=L153-$I$153	=> 0.010553590257857848
+M154	=M153-$I$153	=> 0.011270387441615792
+O154	"The GM gap between E-Infra and the other two segments is wider than the operating-margin gap (14-15pt vs. 11-13pt), so this uplift exceeds row 147. Not linked to row 28: it raises a STRETCH input, and the mix build is the team's v6 call. $/share effect: deck-numbers file."
+B155	'Memo: 2027-30E GM on Segment GM Uplift (%)'
+J155	=$I$28+J154	=> 0.25915946735651174
+K155	=$I$28+K154	=> 0.2617363335101557
+L155	=$I$28+L154	=> 0.26305359025785785
+M155	=$I$28+M154	=> 0.2637703874416158

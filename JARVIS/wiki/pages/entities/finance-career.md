@@ -3,7 +3,7 @@ title: Finance Career
 type: entity
 created: 2026-05-20
 last_updated: 2026-07-15
-sources: [2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-08-fomc-minutes-june-2026, 2026-07-14-berkshire-winmark-fire-safety-rollup, 2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin, 2026-09-01-can-agentic-trading-systems-pay-for-their-own-intelligence]
+sources: [2026-10-13-creator-chase-enloe, 2026-10-13-creator-luke-stne, 2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-08-fomc-minutes-june-2026, 2026-07-14-berkshire-winmark-fire-safety-rollup, 2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin, 2026-09-01-can-agentic-trading-systems-pay-for-their-own-intelligence]
 tags: [career, finance, sales-and-trading, asset-management, life-area]
 status: stub
 last_updated: 2026-08-29
@@ -60,6 +60,10 @@ A 2026 survey (arXiv:2605.23955) adds **algorithmic determinism** as a fourth ev
 ## Investing / portfolio (Berkshire scout feed)
 
 The [[berkshire]] agent (weekly investment & venture scout) hangs its briefs here. Its job: originate asymmetric, moat-bearing, under-owned opportunities and track them toward a hold-for-life portfolio — always judged by [[margin-of-safety]]. First tracked name: [[winmark]]. The durable portfolio ledger lives in JARVIS at `areas/personal/berkshire/portfolio-ledger.md` (append-only), not in the wiki.
+
+## Creator brain (added 2026-10-13)
+
+Finance-recruiting creators Kenneth follows, with their claims graded: [[chase-enloe]], [[luke-stne]]. Hub: [[creator-brain]]. Sources: (2026-10-13-creator-chase-enloe), (2026-10-13-creator-luke-stne).
 
 ## Related
 

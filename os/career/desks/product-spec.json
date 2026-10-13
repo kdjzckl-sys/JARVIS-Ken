@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "status": "draft-v1 (written early for reconciliation; refined after the guide is complete -- check 'revision' below)",
-  "revision": 1,
+  "status": "v2 (refined after the guide was completed 2026-10-13; keys unchanged from revision 1, values corrected -- see autocallable correlation_sensitivity)",
+  "revision": 2,
   "generated": "2026-10-12",
   "author": "kenny",
   "source_guide": {
@@ -37,7 +37,7 @@
           "name": "Vanilla fixed-coupon convertible bond (callable/puttable)",
           "inputs": [
             {"name": "face", "unit": "currency", "typical": 1000},
-            {"name": "coupon", "unit": "decimal p.a.", "typical": 0.0},
+            {"name": "coupon", "unit": "decimal p.a.", "typical": 0.01},
             {"name": "coupon_freq", "unit": "per year", "typical": 2},
             {"name": "maturity", "unit": "years", "typical": 5},
             {"name": "conversion_ratio", "unit": "shares per bond", "typical": 20},
@@ -310,7 +310,7 @@
             {"name": "gamma", "definition": "large and sign-flipping near the KI barrier late in life"},
             {"name": "vega", "definition": "dealer is typically LONG vega from issuing (investor is short a down-and-in put) -- the street-wide 'long vol' position"},
             {"name": "skew_sensitivity"},
-            {"name": "correlation_sensitivity", "definition": "dealer typically LONG correlation on worst-of (investor short correlation)", "unit": "$ per 1% correlation"},
+            {"name": "correlation_sensitivity", "definition": "dealer typically SHORT correlation on worst-of (investor LONG correlation: higher correlation = less dispersion = worst performer less likely to breach the KI or miss the coupon). Corrected in revision 2; source Risk.net 'Sunk by correlation'", "unit": "$ per 1% correlation"},
             {"name": "dividend_sensitivity", "definition": "dealer typically LONG dividends (hedges forward with short dividend exposure via futures/swaps)", "unit": "$ per 1% dividend"},
             {"name": "issuer_credit_sensitivity", "unit": "$ per bp"}
           ]

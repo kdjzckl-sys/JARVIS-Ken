@@ -1,17 +1,21 @@
 # Overnight run status (rewritten every dispatcher tick)
 
-Updated 2026-10-12 23:59 | running 5/5 | commit free 1116 MB | disk free 4229 MB | HOLD: memory guard: 1116 MB commit free
+Updated 2026-10-13 05:48 | running 0/4 | commit free 2894 MB | disk free 8122 MB
 
 | worker | status | runs | started | progress | next |
 |---|---|---|---|---|---|
-| strl-model | running | 1 | 2026-10-12T23:40:43 | STATUS: RUNNING | Step B: build v7 xlsx via work/strl-model/build_v7.py (copy v6, Peer Build section D Bloomberg multi... |
-| eclub | running | 1 | 2026-10-12T23:40:43 | STATUS: RUNNING | Phase 2a: run 3 segment sourcing subagents (foreground, parallel) -> eclub/seg_faculty.json, seg_fou... |
-| network | running | 1 | 2026-10-12T23:43:55 | STATUS: RUNNING | Task 1: verify Ruchin Kansal public professional record -> contact file areas/network/contacts/ruchi... |
-| desks-pdf | running | 1 | 2026-10-12T23:43:55 | STATUS: RUNNING | Write HTML parts (00-02 done): 03-converts, 04-xva, 05-exotics, 06-rates, 07-glossary-formulas-sourc... |
-| auctus-page | running | 1 | 2026-10-12T23:49:10 | STATUS: RUNNING | Read index.html design system (CSS vars, nav, footer), search disk for real testimonials, then write... |
-| strl-deck | blocked | 0 |  |  |  |
-| trading-floor | queued | 0 |  |  |  |
-| altego-yellow | queued | 0 |  |  |  |
-| reels-scripts | queued | 0 |  |  |  |
-| creator-brain | queued | 0 |  |  |  |
-| uber-nba | queued | 0 |  |  |  |
+| strl-model | done | 1 | 2026-10-12T23:40:43 | STATUS: DONE | Nothing. strl-deck builds from 2026-10-13-deck-numbers-v7.md. |
+| eclub | waiting (after 2026-10-13T07:30) | 1 | 2026-10-12T23:40:43 | STATUS: WAITING-UNTIL 2026-10-13T07:30 | At 07:30 resume: |
+| network | done | 1 | 2026-10-12T23:43:55 | STATUS: DONE | Nothing. Every research pass has finished. Wave 7a's final file holds exactly the 3 already built (G... |
+| desks-pdf | done | 1 | 2026-10-12T23:43:55 | STATUS: DONE | Nothing. Optional: /ingest the vault brief; rerun calc.py with live SOFR/UST levels before a superda... |
+| auctus-page | done | 1 | 2026-10-12T23:49:10 | STATUS: DONE | Nothing. Kenneth's call. |
+| strl-deck | done | 0 |  | STATUS: DONE | Nothing. |
+| trading-floor | done | 1 | 2026-10-13T00:24:48 | STATUS: DONE | Nothing. Launch: `npm run dev` in C:/Users/lionelke/Downloads/trading-floor, open http://127.0.0.1:3... |
+| altego-yellow | blocked | 1 | 2026-10-13T01:08:59 | STATUS: BLOCKED - gate PASSED, but the classifier denied git push to beta/friends (Production Deploy); Kenneth runs push + Render deploy | - None for the worker. Kenneth runs the steps in section 3 of the status note. |
+| reels-scripts | done | 1 | 2026-10-13T01:18:54 | STATUS: DONE | Nothing. If the PDF needs a rebuild after you edit the .md files: run build_html.py in the scratch f... |
+| creator-brain | done | 1 | 2026-10-13T01:18:54 | STATUS: DONE | Nothing. Hub page: JARVIS\wiki\pages\entities\creator-brain.md |
+| uber-nba | done | 1 | 2026-10-13T01:38:55 | STATUS: DONE | Nothing for this worker. Kenneth: start the sim, then `node C:\Users\lionelke\Downloads\trading-floo... |
+| cd-warrant | done | 0 |  | STATUS: DONE | Nothing. Kenneth reads the proposal and picks A/B/C. |
+| cd-defense | done | 0 |  | STATUS: DONE | Nothing required. Optional: rerun `py -I prototype/proxy.py` (resumes from cache) when RAM allows. |
+| cd-presence | done | 0 |  | STATUS: DONE | Nothing. If cd-defense later writes os/forge/ventures/defense-intel/content/, swap its post 1 in for... |
+| cd-reels | done | 0 |  | STATUS: DONE | Nothing. Defense reel waits on prototype data. |

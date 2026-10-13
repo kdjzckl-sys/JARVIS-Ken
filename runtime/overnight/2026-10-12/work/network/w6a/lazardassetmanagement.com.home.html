@@ -1,0 +1,1136 @@
+
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8"/>
+
+    
+    <title>Lazard Asset Management | Lazard Asset Management</title>
+
+    <meta name="robots"/>
+    
+    
+    <meta name="template" content="global-landing-page-email-campaign"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="robots" content="noindex"/>
+    <!-- Open Graph Data -->
+    <meta property="og:title" content="Lazard Asset Management"/>
+    
+    <meta property="og:type" content="website"/>
+    <meta property="og:url"/>
+    
+    <meta property="og:image" content="/content/dam/lazard-asset-management/finished-assets/marketing-resources/images/logos/1440x960-LAM-logo-sapphire-bg.png"/>
+
+    
+    
+
+
+
+    
+
+  
+    <meta name="content-page-ref" content="hOk7SVaCO6p9rzQNqcbxh_AdM4a6Zgim2rmOdWuSb42FrS0DYNG499L_mzh1AG-d"/>
+<script defer="defer" type="text/javascript" src="/.rum/@adobe/helix-rum-js@%5E2/dist/micro.js"></script>
+<link rel="stylesheet" href="/etc.clientlibs/lam/clientlibs/clientlib-base.lc-5b6bf6bddb27a9ef3f911fb1eb20081a-lc.min.css" type="text/css">
+
+
+
+
+
+<script src="https://geoip-js.com/js/apis/geoip2/v2.1/geoip2.js" defer></script>
+
+<script type="text/javascript">
+  (() => {
+    // Shared key + PageFreezer-aware storage helper
+    const PREF_KEY = "country-pop-up-preferences";
+
+    const isPageFreezerBot = () => /pagefreezer/i.test(navigator.userAgent || '');
+
+    const getStorageItem = (key) => {
+      if (isPageFreezerBot()) {
+        const match = document.cookie.match(new RegExp('(^| )' + key + '=([^;]+)'));
+        return match ? decodeURIComponent(match[2]) : null;
+      }
+      return localStorage.getItem(key);
+    };
+
+    // Define html elements and variables
+    const localePreferences = getStorageItem(PREF_KEY);
+    const urlParams = new URLSearchParams(window.location.search);
+    const relativeTargetURL = urlParams.get("relTargetURL");
+    const urlHash = window.location.hash || "";
+
+    // Define methods of the component
+    window.buildCampaignRedirectURL = (
+      localeData,
+      language,
+      location,
+      region,
+      currentURL
+    ) => {
+      // Get the url relative target search param
+      const urlParams = new URLSearchParams(window.location.search);
+      const relativeTargetURL = urlParams.get("relTargetURL");
+      let segments = [];
+
+      // Verify if the locale path should be strutured from the current URL / language navigation component
+      if (relativeTargetURL && currentURL) {
+        const url = new URL(currentURL);
+        const urlPathname = url.pathname;
+        // Extract the pathname segments on the current target url
+        segments = urlPathname.split("/");
+      }
+      //Verify if the locale path should be strutured from the locale storage / campaign template
+      else if (relativeTargetURL && localeData) {
+        // Get the target home page based on the stored locale data
+        const targetHomePageNode =
+          localeData[region]?.[location]?.["languages"]?.[language];
+        const targetHomePage = targetHomePageNode?.targetHomepage;
+        // Extract the pathname segments on the current target url
+        segments = targetHomePage ? targetHomePage.split("/") : [];
+      }
+
+      // If path segments were extracted proceed to build the redirect url
+      if (segments && segments.length > 0) {
+        // Get the location and language indexes on the pathname segments array
+        let locationIndex = -1;
+        let languageIndex = -1;
+
+        // Dynamically find location and language indexes
+        for (let index = 0; index < segments.length; index++) {
+          // Check for potential location with relaxed length restriction i.e. /us/, /fr/, /ams/
+          if (segments[index].match(/^[a-z]{2,}$/i)) {
+            const nextIndex = index+1;
+            // Check if the next segment matches the language regular expression
+            if (
+              nextIndex < segments.length &&
+              segments[index + 1].match(/^[a-z]{2}_[A-Z]{2}$/i)
+            ) {
+              locationIndex = index;
+              languageIndex = index + 1;
+              break; // Found both, exit loop
+            }
+          }
+        }
+
+        if (locationIndex !== -1 && languageIndex !== -1) {
+          // If indexes exist then proceed to clean up any html in the language segment
+          if (segments[languageIndex].includes(".html")) {
+            segments[languageIndex] = segments[languageIndex].replace(".html", "");
+          }
+          // Get the website's content path if available on url
+          let contentLocationPath = "";
+          for (let i = 0; i < segments.length; i++) {
+            if (i < locationIndex && segments[i] !== "") {
+              contentLocationPath += "/" + segments[i];
+            }
+          }
+          // Return locale path
+          const localePath =
+            contentLocationPath +
+            "/" +
+            segments[locationIndex] +
+            "/" +
+            segments[languageIndex];
+
+          // Delete the relative target url param before performing the redirect
+          urlParams.delete("relTargetURL");
+          const urlQueryString = urlParams.toString();
+          // Verify that the local path was able to be stablished
+          if (localePath) {
+            const basePathWithLocale =
+              urlQueryString && urlQueryString !== ""
+                ? localePath + "/" + relativeTargetURL + "?" + urlQueryString
+                : localePath + "/" + relativeTargetURL;
+
+            // Append the original hash (e.g. #china) so jump links still work
+            const pathWithLocale =
+              urlHash && urlHash !== "#"
+                ? basePathWithLocale + urlHash
+                : basePathWithLocale;
+
+            const redirectURL = new URL(pathWithLocale, window.location.origin);
+            return redirectURL;
+          }
+        }
+      }
+      // If the new url wasn't able to be built then return null
+      return null;
+    };
+
+    // Initialize code execution
+    // If locale preferences exists in storage and have access to language options then proceed with the redirect
+    if (localePreferences) {
+      let preferencesObj = {};
+
+      try {
+        preferencesObj = JSON.parse(localePreferences);
+      } catch (error) {
+        console.error('Error parsing preferences from storage:', error);
+      }
+
+      if (
+        preferencesObj.language &&
+        preferencesObj.location &&
+        preferencesObj.region
+      ) {
+        let redirectURL;
+
+        if (preferencesObj.targetHomepage) {
+          // Get the redirect url based on the users target homepage
+          redirectURL = window.buildCampaignRedirectURL(
+            null,
+            null,
+            null,
+            null,
+            preferencesObj.targetHomepage
+          );
+
+          if (redirectURL) {
+            window.location.replace(redirectURL);
+          }
+        } else {
+          document.addEventListener("DOMContentLoaded", () => {
+            const languageNavigationCmp = document.querySelector(
+              ".cmp-languagenavigation"
+            );
+            const { languageOptions } = languageNavigationCmp.dataset;
+            const languageData = languageOptions ? JSON.parse(languageOptions) : {};
+
+            // Get the redirect url based on the users language data
+            redirectURL = window.buildCampaignRedirectURL(
+              languageData,
+              preferencesObj.language,
+              preferencesObj.location,
+              preferencesObj.region,
+              null
+            );
+
+            if (redirectURL) {
+              window.location.replace(redirectURL);
+            }
+          });
+        }
+
+      }
+    }
+  })();
+</script>
+
+<script>
+  window.globalFormatting = {
+    locale: "en\u002DUS",
+    currencyCode: "USD",
+    currencySymbol: "$",
+  };
+</script>
+    
+    
+    <script type="text/javascript">
+            if ( !window.CQ_Analytics ) {
+                window.CQ_Analytics = {};
+            }
+            if ( !CQ_Analytics.TestTarget ) {
+                CQ_Analytics.TestTarget = {};
+            }
+            CQ_Analytics.TestTarget.clientCode = 'lazard';
+            CQ_Analytics.TestTarget.currentPagePath = '\/content\/lam\/entry';
+        </script>
+    <script src="/etc.clientlibs/cq/testandtarget/clientlibs/testandtarget/parameters.lc-775c9eb7ff4c48025fbe3d707bcf5f55-lc.min.js"></script>
+<script src="/etc.clientlibs/clientlibs/granite/jquery.lc-7842899024219bcbdb5e72c946870b79-lc.min.js"></script>
+<script src="/etc.clientlibs/cq/personalization/clientlib/personalization/integrations/commons.lc-5370019fd157d93202ac2d6f771f04b8-lc.min.js"></script>
+<script src="/etc.clientlibs/cq/testandtarget/clientlibs/testandtarget/atjs-integration.lc-401aa9ea1dd109fe7762186a74ae6c2b-lc.min.js"></script>
+
+
+    
+
+    
+
+<script type="text/javascript">
+            if ( !window.CQ_Analytics ) {
+                window.CQ_Analytics = {};
+            }
+            if ( !CQ_Analytics.TestTarget ) {
+                CQ_Analytics.TestTarget = {};
+            }
+            CQ_Analytics.TestTarget.clientCode = 'lazard';
+            CQ_Analytics.TestTarget.currentPagePath = '\/content\/lam\/entry';
+        </script>
+    
+
+    
+
+
+        <script type="text/javascript" src="//assets.adobedtm.com/663085f81513/7b7acbd5edf1/launch-afb1b03f83ee.min.js" async></script>
+
+
+    
+    <script src="/etc.clientlibs/clientlibs/granite/utils.lc-e7bf340a353e643d198b25d0c8ccce47-lc.min.js"></script>
+<script src="/etc.clientlibs/clientlibs/granite/jquery/granite.lc-543d214c88dfa6f4a3233b630c82d875-lc.min.js"></script>
+<script src="/etc.clientlibs/foundation/clientlibs/jquery.lc-dd9b395c741ce2784096e26619e14910-lc.min.js"></script>
+<script src="/etc.clientlibs/lam/clientlibs/clientlib-dependencies.lc-d41d8cd98f00b204e9800998ecf8427e-lc.min.js"></script>
+
+
+    
+    <link rel="stylesheet" href="/etc.clientlibs/lam/clientlibs/clientlib-dependencies.lc-d41d8cd98f00b204e9800998ecf8427e-lc.min.css" type="text/css">
+<link rel="stylesheet" href="/etc.clientlibs/lam/clientlibs/clientlib-site.lc-7e5e8b2869700f3671d56c01c987aac9-lc.min.css" type="text/css">
+
+
+    
+    
+    <script async src="/etc.clientlibs/core/wcm/components/commons/datalayer/v2/clientlibs/core.wcm.components.commons.datalayer.v2.lc-1e0136bad0acfb78be509234578e44f9-lc.min.js"></script>
+
+
+    
+    <script async src="/etc.clientlibs/core/wcm/components/commons/datalayer/acdl/core.wcm.components.commons.datalayer.acdl.lc-bf921af342fd2c40139671dbf0920a1f-lc.min.js"></script>
+
+
+
+    
+    
+    <!-- Basic favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/content/dam/lam/favicon/favicon-32x32.png"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="/content/dam/lam/favicon/favicon-16x16.png"/>
+  <link rel="icon" type="image/x-icon" href="/content/dam/lam/favicon/favicon.ico"/>
+  <!-- Apple Touch Icon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/content/dam/lam/favicon/apple-touch-icon.png"/>
+  <!-- Android -->
+  <link rel="manifest" href="/content/dam/lam/favicon/site.webmanifest"/>
+</head>
+    <body class="global-landing-page page basicpage is-light" id="global-landing-page-41afe27405" data-cmp-link-accessibility-enabled data-cmp-link-accessibility-text="opens in a new tab" data-cmp-data-layer-enabled data-cmp-data-layer-name="adobeDataLayer">
+        <script>
+          var dataLayerName = 'adobeDataLayer' || 'adobeDataLayer';
+          window[dataLayerName] = window[dataLayerName] || [];
+          window[dataLayerName].push({
+              page: JSON.parse("{\x22global\u002Dlanding\u002Dpage\u002D41afe27405\x22:{\x22@type\x22:\x22lam\/components\/global\u002Dlanding\u002Dpage\x22,\x22repo:modifyDate\x22:\x222026\u002D05\u002D06T21:08:05Z\x22,\x22dc:title\x22:\x22Lazard Asset Management\x22,\x22xdm:template\x22:\x22\/conf\/lam\/settings\/wcm\/templates\/global\u002Dlanding\u002Dpage\u002Demail\u002Dcampaign\x22,\x22xdm:language\x22:\x22en\x22,\x22xdm:tags\x22:[],\x22repo:path\x22:\x22\/content\/lam\/entry.html\x22}}"),
+              event:'cmp:show',
+              eventInfo: {
+                  path: 'page.global\u002Dlanding\u002Dpage\u002D41afe27405'
+              }
+          });
+        </script>
+        
+        
+            
+
+
+
+
+            
+<div class="root container responsivegrid">
+
+    
+    
+        
+    
+    
+    
+
+        <div class="cmp-container uuid-class__1791866032423 ">
+            
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <header class="experiencefragment aem-GridColumn aem-GridColumn--default--12">
+    
+    
+    
+    
+
+    <div class="cmp-experiencefragment cmp-experiencefragment--header uuid-class__1791866032427 ">
+
+
+    
+    
+    
+    
+        
+    
+    
+    
+
+        <div class="cmp-container uuid-class__1791866032436 ">
+            
+            <div class="globalheader" data-cmp-name="Global Header">
+
+
+  
+    <script async src="/etc.clientlibs/lam/components/globalheader/clientlib.lc-dc16233bc2b194ee570a1e9ebda81a89-lc.min.js"></script>
+
+
+
+
+<div class="fixed-contained no-print">
+  <a tabindex="1" href='#content' class="skip-to-main-content-link">Skip to Main Content</a>
+  <div class="globalheader__account-links">
+    
+    
+    
+    
+
+    <!-- Not sure if this is still needed? -->
+    <!-- <ul class="account-ctas-content">
+      <li class="account-ctas-content__button">
+        <a href="">Login</a>
+      </li>
+      <li class="account-ctas-content__button">
+        <a href="/content/lam/lam-tests/login.html">Signup</a>
+      </li>
+    </ul> -->
+  </div>
+  <div class="globalheader__main">
+    <button class="globalheader__menu-button icon-menu" aria-label="Navigation" type="Button" aria-expanded="false"></button>
+    <div class="logo">
+      
+    
+    
+    
+    
+
+    <div data-cmp-is="image" data-cmp-dmimage data-cmp-src="https://s7d9.scene7.com/is/content/lazard/LazardLogoBlack?ts=1768231262887&amp;dpr=off" data-cmp-filereference="/content/dam/lam/LazardLogoBlack.svg" data-cmp-data-layer="{&#34;image-88297f2007&#34;:{&#34;@type&#34;:&#34;lam/components/image&#34;,&#34;repo:modifyDate&#34;:&#34;2026-01-12T15:21:02Z&#34;,&#34;dc:title&#34;:&#34;Lazard Asset Management&#34;,&#34;xdm:linkURL&#34;:&#34;https://www.lazardassetmanagement.com&#34;,&#34;image&#34;:{&#34;repo:id&#34;:&#34;f34f5a79-aba6-46d8-a5a2-685b4857aa6d&#34;,&#34;repo:modifyDate&#34;:&#34;2025-02-19T16:10:30Z&#34;,&#34;@type&#34;:&#34;image/svg+xml&#34;,&#34;repo:path&#34;:&#34;/content/dam/lam/LazardLogoBlack.svg&#34;}}}" data-cmp-hook-image="imageV3" class="cmp-image uuid-class__1791866032440 Image" itemscope itemtype="http://schema.org/ImageObject" id="0111">
+
+        <!-- Compute link enable / URL based on dialog + expand button -->
+        
+        
+        
+        
+        
+        
+
+        <a class="cmp-image__link" data-cmp-clickable tabindex="0" aria-label="Lazard" href="/language-masters/en/home">
+            <img src="https://s7d9.scene7.com/is/content/lazard/LazardLogoBlack?ts=1768231262887&dpr=off" class="cmp-image__image" itemprop="contentUrl" alt="Lazard" title="Lazard Asset Management"/>
+        </a>
+    
+    </div>
+
+
+    
+
+
+    </div>
+    <nav aria-label="Site" class="globalheader__main__content hidden-mobile">
+      <ul class="globalheader__main__content__links hidden-mobile" data-header-option>
+        <li class="globalheader__option column" data-is-button="false" data-syz-hide-handler="Backend" aria-expanded="false">
+          <a class="globalheader__option-label" href="/language-masters/en/investment-solutions" title="Investment Solutions" tabindex="0">Investment Solutions</a>
+          
+          <span class="icon-chevron-down hidden" data-chevron-icon></span>
+        </li>
+      
+        <li class="globalheader__option column" data-is-button="false" data-syz-hide-handler="Backend" aria-expanded="false">
+          
+          
+          <span class="icon-chevron-down hidden" data-chevron-icon></span>
+        </li>
+      
+        <li class="globalheader__option column" data-is-button="false" data-syz-hide-handler="Backend" aria-expanded="false">
+          
+          
+          <span class="icon-chevron-down hidden" data-chevron-icon></span>
+        </li>
+      </ul>
+    </nav>
+    <a tabindex="0" class="link-contact hidden-mobile"></a>
+    <div class="globalheader__search-button">
+      <button tabindex="0" class="icon-search" aria-label="Search" aria-expanded="false"></button>
+    </div>
+  </div>
+</div>
+<div class="fixed-contained fixed-contained--mobile fixed-container--navigation-container">
+  <div class="globalheader__content">
+    <button type="button" class="globalheader__back hidden"><span class="icon-chevron-left" aria-hidden="true"></span>Back</button>
+    <div class="globalheader__search-section hidden">
+      
+
+    
+    
+    
+    
+
+    <section id="search" class="cmp-search uuid-class__1791866032444 " role="search" data-cmp-is="search" data-cmp-min-length="3" data-cmp-results-size="10">
+        <div class="cmp_search__info secondary-blue-500" aria-live="polite" role="status"></div>
+        <form class="cmp-search__form" data-cmp-hook-search="form" method="get" action="/content/lam.searchresults.json/_jcr_content/root/global-header/search" autocomplete="off">
+            <div class="cmp-search__field">
+                
+                    <i class="cmp-search__custom-icon icon-search secondary-blue-500" data-cmp-hook-search="icon"></i>
+                
+                <span class="cmp-search__loading-indicator" data-cmp-hook-search="loadingIndicator"></span>
+                <input class="cmp-search__input body" data-href="https://www.lazardassetmanagement.com/language-masters/en/search-results?q=" data-cmp-hook-search="input" type="text" name="fulltext" id="fulltext" placeholder="Search here..." role="combobox" aria-autocomplete="list" aria-haspopup="true" aria-invalid="false" aria-expanded="false"/>
+                <button class="cmp-search__clear" data-cmp-hook-search="clear" aria-label="Clear">
+                    <i class="cmp-search__custom-icon icon-close secondary-grey-500"></i>
+                </button>
+            </div>
+        </form>
+        <div class="cmp-search__results" aria-label="Search results" data-cmp-hook-search="results" role="listbox" aria-multiselectable="false"></div>
+        
+<script data-cmp-hook-search="itemTemplate" type="x-template">
+    <a class="cmp-search__item" data-cmp-hook-search="item" role="option" aria-selected="false">
+        <span class="cmp-search__item-title" data-cmp-hook-search="itemTitle"></span>
+    </a>
+</script>
+
+    </section>
+    
+      
+    <script async src="/etc.clientlibs/lam/components/search/clientlib.lc-9c3c857608acf43f6a844bd476b2dcfb-lc.min.js"></script>
+
+
+    
+
+
+        
+    </div>
+
+    <nav class="globalheader__nav" aria-label="Site">
+      <ul class="globalheader__nav-section column level-0 hidden-desktop hidden">
+        <li class="globalheader__option" data-is-button="false">
+          <a class="globalheader__option-label" href="/language-masters/en/investment-solutions" title="Investment Solutions">Investment Solutions</a>
+          
+          <span class="icon-chevron-right hidden" data-chevron-icon></span>
+        </li>
+      
+        <li class="globalheader__option" data-is-button="false">
+          
+          
+          <span class="icon-chevron-right hidden" data-chevron-icon></span>
+        </li>
+      
+        <li class="globalheader__option" data-is-button="false">
+          
+          
+          <span class="icon-chevron-right hidden" data-chevron-icon></span>
+        </li>
+      </ul>
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+      <div class="globalheader__card-container hidden">
+        
+          
+        
+          
+        
+          
+        
+      </div>
+      
+        <div class="image hidden-mobile option-0 is-column" data-image-container data-type-of-content="column">
+          
+        </div>
+      
+        <div class="image hidden-mobile option-1 hidden is-column" data-image-container data-type-of-content="column">
+          
+        </div>
+      
+        <div class="image hidden-mobile option-2 hidden is-column" data-image-container data-type-of-content="column">
+          
+        </div>
+      
+      <nav aria-label="utility">
+        <ul class="globalheader__nav-section column section-account hidden-desktop hidden">
+          
+          
+          
+          <li class="globalheader__cta-container">
+            <a class="globalheader__cta hidden"></a>
+          </li>
+        </ul>
+      </nav>
+    </nav>
+  </div>
+</div>
+
+<div class="languagenavigation" data-cmp-name="Language Navigation">
+
+    <script defer src="/etc.clientlibs/lam/components/languagenavigation/clientlib.lc-1036860e917be324b85af795ab01fda3-lc.min.js"></script>
+
+
+
+<dialog data-cmp-data-layer="{}" id="mlanguage" class="cmp-languagenavigation" data-language-options="{&#34;Americas&#34;:{&#34;United States&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/us/en_us&#34;,&#34;legalText&#34;:&#34;&lt;p>If you are not a United States investor, then the following pages are not directed at you. By continuing you agree to the&amp;nbsp;&lt;a title=\&#34;Terms of Use\&#34; href=\&#34;/content/lam/us/en_us/terms-of-use.html\&#34; target=\&#34;_blank\&#34; rel=\&#34;noopener noreferrer\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;,&#34;Private Wealth Investor&#34;],&#34;audienceAndTargets&#34;:{&#34;Private Wealth Investor&#34;:&#34;https://www.lazardassetmanagement.com/us/en_us/investment-solutions/private-wealth-management/lazard-wealth&#34;}},&#34;Non-US&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/ams/en_us/home&#34;,&#34;legalText&#34;:&#34;&lt;p>If you are not an investor from the Americas, then the following pages are not directed at you. By continuing you agree to the&amp;nbsp;&lt;a title=\&#34;Terms of Use\&#34; href=\&#34;/content/lam/ams/en_us/terms-of-use.html\&#34; target=\&#34;_blank\&#34; rel=\&#34;noopener\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Location&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}}},&#34;Asia-Pacific&#34;:{&#34;Singapore&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/sg/en_us/home&#34;,&#34;legalText&#34;:&#34;&lt;p>&lt;b>Please read the important information below&lt;br>\n&lt;/b>&lt;/p>\n&lt;p>You are entering the Lazard Asset Management (Singapore) Pte. Ltd. site intended only for “institutional investors” and “accredited investors” as defined under the Securities and Futures Act (Chapter 289 of Singapore). If you are not an institutional or accredited investor, then the following pages are not directed at you.&lt;/p>\n&lt;p>By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/sg/en_us/privacy-policy.html\&#34; target=\&#34;_blank\&#34; rel=\&#34;noopener noreferrer\&#34;>terms and conditions&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Korea&#34;:{&#34;languages&#34;:{&#34;Korean&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/kr/ko_kr/home&#34;,&#34;legalText&#34;:&#34;&lt;p>다음의 웹페이지는 한국인 투자자를 대상으로 하고 있으며, 한국인 투자자가 아닌경우 글로벌 홈페이지로 확인해주시기 바랍니다. 한국인 투자자이며 계속하시려면 이사이트의 ‘&lt;a href=\&#34;/content/lam/kr/ko_kr/kr-legal-notice.html\&#34; target=\&#34;_blank\&#34; rel=\&#34;noopener noreferrer\&#34;>유의사항&lt;/a>’에 동의하시기 바랍니다.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;라자드자산운용 알아보기 &#34;,&#34;topText&#34;:&#34;최상의 경험을 제공해 드릴 수 있도록 해당 항목을 선택해 주시기 바랍니다.&#34;,&#34;regionLabel&#34;:&#34;지역&#34;,&#34;locationLabel&#34;:&#34;위치&#34;,&#34;languageLabel&#34;:&#34;언어&#34;,&#34;audienceLabel&#34;:&#34;당신은&#34;,&#34;continueText&#34;:&#34;계속하기&#34;,&#34;cancelText&#34;:&#34;취소&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Japan&#34;:{&#34;languages&#34;:{&#34;Japanese&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/jp/ja_jp/delete&#34;,&#34;legalText&#34;:&#34;&lt;p>ここから先はラザード・ジャパン・アセット・マネージメント株式会社のウェブサイトに移動します。記載の情報及び資料については「&lt;a href=\&#34;https://www.lazardassetmanagement.com/jp/ja_jp/site-information\&#34;>ご利用にあたって&lt;/a>」をお読みいただき、ご同意の上ご利用いただくようお願い申し上げます。&lt;a href=\&#34;/content/lam/jp/ja_jp/privacy-policy.html\&#34; target=\&#34;_blank\&#34; rel=\&#34;noopener noreferrer\&#34;>&lt;/a>&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;当サイトへようこそ&#34;,&#34;briefDescriptionMessage&#34;:&#34;Lazard Asset Managementについて&#34;,&#34;topText&#34;:&#34;以下の選択肢から、お客さまに該当する項目をお選びください。&#34;,&#34;regionLabel&#34;:&#34;地域&#34;,&#34;locationLabel&#34;:&#34;国&#34;,&#34;languageLabel&#34;:&#34;言語&#34;,&#34;audienceLabel&#34;:&#34;組織におけるあなたの役割&#34;,&#34;continueText&#34;:&#34;次へ&#34;,&#34;cancelText&#34;:&#34;キャンセル &#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Hong Kong&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/hk/en_us/home&#34;,&#34;legalText&#34;:&#34;&lt;p>Before you continue, please read this important information carefully. The information contained in this website is not intended for distribution to, or use by, any person in Hong Kong who is not a “professional investor”, as defined under the Hong Kong Securities and Futures Ordinance (Cap. 571 of the Laws of Hong Kong) and its subsidiary legislation. By clicking “Accept &amp;amp; Continue” and proceeding to access the information contained in this website, you represent and warrant that you are a “professional investor” as so defined. &lt;/p>\n&lt;p>&amp;nbsp;&lt;/p>\n&lt;p>The information contained in this website has not been approved by the Securities and Futures Commission in Hong Kong. The information contained in this website is provided for information purposes only and does not constitute a distribution, an offer to sell or a solicitation of an offer to buy any security. The information contained in this website should not be considered as an inducement or an invitation to engage in any investment activity.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Australia&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/au/en_us/home&#34;,&#34;legalText&#34;:&#34;&lt;p>If you are not an Australian investor, then the following pages are not directed at you. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/au/en_us/privacy-policy.html\&#34; target=\&#34;_blank\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}}},&#34;Europe&#34;:{&#34;United Kingdom&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/uk/en_gb/home&#34;,&#34;legalText&#34;:&#34;&lt;p>This site is not intended for United States citizens. If you are not a UK investor, then the following pages are not directed at you. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/uk/en_gb/terms-of-use.html\&#34; target=\&#34;_blank\&#34; title=\&#34;Terms of Use\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Switzerland&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/ch/en_gb/home&#34;,&#34;legalText&#34;:&#34;&lt;p>This site is not intended for US citizens. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/ch/en_gb/terms-of-use.html\&#34; target=\&#34;_blank\&#34; title=\&#34;Terms of Use\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Sweden&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/se/en_gb/home&#34;,&#34;legalText&#34;:&#34;&lt;p>This site is not intended for United States citizens. If you are not a Swedish investor, then the following pages are not directed at you. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/se/en_gb/terms-of-use.html\&#34; target=\&#34;_blank\&#34; title=\&#34;Terms of Use\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Spain&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/es/en_gb/home&#34;,&#34;legalText&#34;:&#34;&lt;p>If you are not a Spain investor, then the following pages are not directed at you. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/es/en_gb/terms-of-use.html\&#34; target=\&#34;_blank\&#34; title=\&#34;Terms of Use\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Portugal&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/pt/en_gb/home&#34;,&#34;legalText&#34;:&#34;&lt;p>If you are not a Portuguese investor, then the following pages are not directed at you. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/pt/en_gb/terms-of-use.html\&#34; target=\&#34;_blank\&#34; title=\&#34;Terms of Use\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Norway&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/no/en_gb/home&#34;,&#34;legalText&#34;:&#34;&lt;p>This site is not intended for United States citizens. If you are not a Norway investor, then the following pages are not directed at you. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/no/en_gb/terms-of-use.html\&#34; target=\&#34;_blank\&#34; title=\&#34;Terms of use\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Netherlands&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/nl/en_gb/home&#34;,&#34;legalText&#34;:&#34;&lt;p>This site is not intended for United States citizens. If you are not a Netherlands investor, then the following pages are not directed at you. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/nl/en_gb/terms-of-use.html\&#34; target=\&#34;_blank\&#34; title=\&#34;Terms ofu Use\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Luxembourg&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/lu/en_gb/home&#34;,&#34;legalText&#34;:&#34;&lt;p>This site is not intended for United States citizens. If you are not a Luxembourg investor, then the following pages are not directed at you. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/lu/en_gb/terms-of-use.html\&#34; target=\&#34;_blank\&#34; title=\&#34;Terms of Use\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Liechtenstein&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/li/en_gb/home&#34;,&#34;legalText&#34;:&#34;&lt;p>You are entering the Liechtenstein site of Lazard Asset Management Schweiz AG. This site is only intended for “institutional investors”. If you are not an institutional investor, please contact your broker for more information about Lazard’s products. This site is not intended for US citizens. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/li/en_gb/terms-of-use.html\&#34; target=\&#34;_blank\&#34; title=\&#34;Terms of Use\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Italy&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/it/en_gb/home&#34;,&#34;legalText&#34;:&#34;&lt;p>This site is not intended for US citizens. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/it/en_gb/terms-of-use.html\&#34; target=\&#34;_blank\&#34; rel=\&#34;noopener noreferrer\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Ireland&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/ie/en_gb/home&#34;,&#34;legalText&#34;:&#34;&lt;p>This site is not intended for United States citizens. If you are not an Irish investor, then the following pages are not directed at you and you should go back to the global page. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/ie/en_gb/terms-of-use.html\&#34; target=\&#34;_blank\&#34; title=\&#34;Terms of Use\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Germany&#34;:{&#34;languages&#34;:{&#34;Deutsch&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/de/de_de/home&#34;,&#34;legalText&#34;:&#34;&lt;p>Diese Website ist nicht für US-Staatsbürger bestimmt. Wenn Sie fortfahren, stimmen Sie den &lt;a href=\&#34;/content/lam/de/de_de/privacy-policy.html\&#34; target=\&#34;_blank\&#34; title=\&#34;Privacy Policy\&#34; rel=\&#34;noopener noreferrer\&#34;>Nutzungsbedingungen&lt;/a>&amp;nbsp;dieser Website zu.&lt;br>\n&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Willkommen&#34;,&#34;briefDescriptionMessage&#34;:&#34; &#34;,&#34;topText&#34;:&#34;Entdecken Sie Lazard Asset Management. Geben Sie Ihre Anmeldedaten für das bestmögliche Nutzererlebnis ein.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Land&#34;,&#34;languageLabel&#34;:&#34;Sprache&#34;,&#34;audienceLabel&#34;:&#34;Sie sind ein&#34;,&#34;continueText&#34;:&#34;Weiter&#34;,&#34;cancelText&#34;:&#34;Abbrechen&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;France&#34;:{&#34;languages&#34;:{&#34;French&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/fr/fr_fr/home&#34;,&#34;legalText&#34;:&#34;&lt;p>Les pages suivantes ne concernent que les investisseurs français. En continuant, vous acceptez les&amp;nbsp;&lt;a href=\&#34;/content/lam/fr/fr_fr/privacy-policy.html\&#34; target=\&#34;_blank\&#34; rel=\&#34;noopener\&#34;>Conditions d’utilisation&lt;/a>&amp;nbsp;de ce site.&lt;/p>&#34;,&#34;welcomeMessage&#34;:&#34;Bienvenue&#34;,&#34;briefDescriptionMessage&#34;:&#34;Découvrez Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Aidez-nous à vous offrir la meilleure expérience en sélectionnant vos identifiants.&#34;,&#34;regionLabel&#34;:&#34;Région&#34;,&#34;locationLabel&#34;:&#34;Emplacement&#34;,&#34;languageLabel&#34;:&#34;Langue&#34;,&#34;audienceLabel&#34;:&#34;Vous êtes un&#34;,&#34;continueText&#34;:&#34;Continuer&#34;,&#34;cancelText&#34;:&#34;Annuler&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Finland&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/fi/en_gb/home&#34;,&#34;legalText&#34;:&#34;&lt;p>This site is not intended for United States citizens. If you are not a Finnish investor, then the following pages are not directed at you. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/fi/en_gb/privacy-policy.html\&#34; target=\&#34;_blank\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Denmark&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/dk/en_gb/home&#34;,&#34;legalText&#34;:&#34;&lt;p>This site is not intended for United States citizens. If you are not a Denmark investor, then the following pages are not directed at you. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/dk/en_gb/privacy-policy.html\&#34; target=\&#34;_blank\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Belgium&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/be/en_gb/home&#34;,&#34;legalText&#34;:&#34;&lt;p>This site is not intended for US citizens. The following pages are only suitable for professional investors and financial advisors. If you are not a professional investor or a financial advisor, then the following pages are not directed at you. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/be/en_gb/privacy-policy.html\&#34; target=\&#34;_blank\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}},&#34;Austria&#34;:{&#34;languages&#34;:{&#34;Deutsch&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/at/de_de/home&#34;,&#34;legalText&#34;:&#34;&lt;p>Diese Website ist nicht für US-Staatsbürger bestimmt. Wenn Sie fortfahren, stimmen Sie den &lt;a href=\&#34;/content/lam/at/de_de/privacy-policy.html\&#34; target=\&#34;_blank\&#34;>Nutzungsbedingungen&lt;/a>&amp;nbsp;dieser Website zu.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Willkommen&#34;,&#34;briefDescriptionMessage&#34;:&#34;  &#34;,&#34;topText&#34;:&#34;Entdecken Sie Lazard Asset Management. Geben Sie Ihre Anmeldedaten für das bestmögliche Nutzererlebnis ein.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Land&#34;,&#34;languageLabel&#34;:&#34;Sprache&#34;,&#34;audienceLabel&#34;:&#34;Sie sind ein&#34;,&#34;continueText&#34;:&#34;Weiter&#34;,&#34;cancelText&#34;:&#34;Abbrechen&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}}},&#34;Middle East&#34;:{&#34;United Arab Emirates&#34;:{&#34;languages&#34;:{&#34;English&#34;:{&#34;targetHomepage&#34;:&#34;https://www.lazardassetmanagement.com/ae/en_us/home&#34;,&#34;legalText&#34;:&#34;&lt;p>If you are not a UAE investor, then the following pages are not directed at you. By continuing you agree to the&amp;nbsp;&lt;a href=\&#34;/content/lam/ae/en_us/terms-of-use.html\&#34; target=\&#34;_blank\&#34; title=\&#34;Terms of Use\&#34;>Terms Of Use&lt;/a>&amp;nbsp;of this site.&lt;/p>\n&#34;,&#34;welcomeMessage&#34;:&#34;Welcome&#34;,&#34;briefDescriptionMessage&#34;:&#34;Discover Lazard Asset Management&#34;,&#34;topText&#34;:&#34;Help us provide you with the best experience by selecting your credentials.&#34;,&#34;regionLabel&#34;:&#34;Region&#34;,&#34;locationLabel&#34;:&#34;Country&#34;,&#34;languageLabel&#34;:&#34;Language&#34;,&#34;audienceLabel&#34;:&#34;You are a&#34;,&#34;continueText&#34;:&#34;Continue&#34;,&#34;cancelText&#34;:&#34;Cancel&#34;,&#34;profileLegalTexts&#34;:null}},&#34;roles&#34;:[&#34;Institutional Investor&#34;,&#34;Financial Intermediary&#34;,&#34;Individual Investor&#34;],&#34;audienceAndTargets&#34;:{}}}}" data-localization="{}">
+  <section class="cmp-languagenavigation__container">
+    <aside class="cmp-languagenavigation__aside-container">
+      <div class="cmp-languagenavigation__aside-image">
+        
+    
+    
+    
+    
+
+    <div data-cmp-is="image" data-cmp-dmimage data-cmp-src="https://s7d9.scene7.com/is/content/lazard/trusted-partner-illustration?ts=1724361310607&amp;dpr=off" data-cmp-filereference="/content/dam/lazard-asset-management/finished-assets/marketing-resources/images/illustrations/trusted-partner-illustration.svg" data-cmp-data-layer="{&#34;image-cbfa8d9b48&#34;:{&#34;@type&#34;:&#34;lam/components/image&#34;,&#34;repo:modifyDate&#34;:&#34;2024-08-13T20:35:09Z&#34;,&#34;image&#34;:{&#34;repo:id&#34;:&#34;b7ac8ce7-79d4-46c6-9cc4-f1bb4b17d6ed&#34;,&#34;repo:modifyDate&#34;:&#34;2024-08-22T21:15:10Z&#34;,&#34;@type&#34;:&#34;image/svg+xml&#34;,&#34;repo:path&#34;:&#34;/content/dam/lazard-asset-management/finished-assets/marketing-resources/images/illustrations/trusted-partner-illustration.svg&#34;}}}" data-cmp-hook-image="imageV3" class="cmp-image uuid-class__1791866032527 " itemscope itemtype="http://schema.org/ImageObject">
+
+        <!-- Compute link enable / URL based on dialog + expand button -->
+        
+        
+        
+        
+        
+        
+
+        
+            <img src="https://s7d9.scene7.com/is/content/lazard/trusted-partner-illustration?ts=1724361310607&dpr=off" loading="lazy" class="cmp-image__image" itemprop="contentUrl"/>
+        
+    
+    </div>
+
+
+    
+
+
+      </div>
+      <footer class="cmp-languagenavigation__aside-footer-container">
+        <div class="cmp-languagenavigation__aside-title">
+          <h2 class="cmp-title__text" id="welcomeMessage">Welcome</h2>
+        </div>
+        <div class="cmp-languagenavigation__aside-description">
+          <p class="cmp-text"></p>
+        </div>
+      </footer>
+    </aside>
+    <section class="cmp-languagenavigation__content-container">
+      <section class="cmp-languagenavigation__content" tabindex='0'>
+        <div class="cmp-languagenavigation__description cmp-languagenavigation__description--first" id="topText">
+          <p></p>
+        </div>
+        <div class='cmp-languagenavigation__divisor'></div>
+        <form method="dialog" data-country-pop-up-form>
+          <fieldset class="cmp-languagenavigation__fieldset">
+            <div class="cmp-languagenavigation__select-group">
+              <label class="cmp-languagenavigation__select-label" for="cmp-languagenavigation__region" id="regionLabel">Region</label>
+              <div class="cmp-languagenavigation__select-wrapper">
+                <i class="cmp-languagenavigation__select-icon icon-chevron-down"></i>
+                <select class="cmp-languagenavigation__select" name="cmp-languagenavigation__region" id="cmp-languagenavigation__region">
+                </select>
+              </div>
+            </div>
+            <div class="cmp-languagenavigation__select-group">
+              <label class="cmp-languagenavigation__select-label" for="cmp-languagenavigation__location" id="locationLabel">Location</label>
+              <div class="cmp-languagenavigation__select-wrapper">
+                <i class="cmp-languagenavigation__select-icon icon-chevron-down"></i>
+                <select class="cmp-languagenavigation__select" name="cmp-languagenavigation__location" id="cmp-languagenavigation__location">
+                </select>
+              </div>
+            </div>
+            <div class="cmp-languagenavigation__select-group">
+              <label class="cmp-languagenavigation__select-label" for="cmp-languagenavigation__language" id="languageLabel">Language</label>
+              <div class="cmp-languagenavigation__select-wrapper">
+                <i class="cmp-languagenavigation__select-icon icon-chevron-down"></i>
+                <select class="cmp-languagenavigation__select" name="cmp-languagenavigation__language" id="cmp-languagenavigation__language">
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class='cmp-languagenavigation__divisor cmp-languagenavigation__divisor--mobile'></div>
+
+          <fieldset class="cmp-languagenavigation__fieldset cmp-languagenavigation__fieldset--radio-buttons">
+            <legend class="cmp-languagenavigation__fieldset-legend cmp-languagenavigation__fieldset-legend--audience hidden" id="audienceLabel" data-radio-buttons-fieldset>You are a</legend>
+            <div class="cmp-languagenavigation__radio-group-container">
+            </div>
+          </fieldset>
+
+          <menu class="cmp-languagenavigation__form-menu-controls">
+            <div class="cmp-languagenavigation__form-menu-control-container">
+              <button class="primary-btn--light cmp-languagenavigation__form-menu-control cmp-languagenavigation__form-menu-control--submit" type="submit" id="continueText" data-submit-button disabled>Continue</button>
+            </div>
+            <div class="cmp-languagenavigation__form-menu-control-container">
+              <button class="secondary-btn--dark cmp-languagenavigation__form-menu-control cmp-languagenavigation__form-menu-control--reset" type="reset" id="cancelText" data-language-navigation-cancel-button>Cancel</button>
+            </div>
+          </menu>
+        </form>
+
+        <div class="cmp-languagenavigation__legal-text" aria-live="polite">
+        </div>
+      </section>
+    </section>
+  </section>
+</dialog>
+</div>
+</div>
+
+            
+        </div>
+    
+
+</div>
+
+
+    
+</header>
+<main class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    
+        
+    
+    
+    
+
+        <div class="cmp-container uuid-class__1791866032533 ">
+            
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="showcasehero aem-GridColumn aem-GridColumn--default--12" data-cmp-name="Showcase Hero">
+    <script defer src="/etc.clientlibs/lam/components/showcasehero/clientlib.lc-79728f02e27b651c7ef97fdee102b8d8-lc.min.js"></script>
+
+
+
+<div>
+  <div class="cmp-showcasehero" data-is-published data-autoplay-duration="5000">
+    <div class="cmp-showcasehero__container">
+      <div class="cmp-showcasehero__background-image-container">
+        <div class="cmp-showcasehero__background-image" style="background-image: url('/content/dam/getty-stock-assets/GettyImages-1433411530-Hintergrund - Wandelanleihen_Green.jpg');">
+        </div>
+      </div>
+      <div class="custom-container__fixed cmp-showcasehero__custom-container">
+        <button class="cmp-showcasehero__carousel-controls previous" type="button" title="Previous" aria-label="Previous">
+          <i class="icon-chevron-left"></i>
+        </button>
+
+        <div class="cmp-showcasehero__live-region" aria-live="assertive">
+          Item 1 of {showcaseHero.tabItems.size}
+        </div>
+
+        <div class="cmp-showcasehero__content" aria-roledescription="carousel">
+          <!-- MCP prepend placeholders: hidden anchors that SFMC Personalization fills on a campaign decision. -->
+          
+
+          <div>
+            
+
+            <div class="cmp-showcasehero__subcontainer show" data-background-image="/content/dam/getty-stock-assets/GettyImages-1433411530-Hintergrund - Wandelanleihen_Green.jpg" data-overlay-color="#171A1C" data-transparency-percentage="50">
+              <!-- Title -->
+              <div class="cmp-showcasehero__title">
+                <div class="cmp-showcasehero__animate-title cmp-title" tabindex="-1">
+                  <span class="eyebrow link-sm cmp-showcasehero__eyebrow">
+                    <span>
+                      <h1 class="link-sm">Lazard Asset Management</h1>
+                    </span>
+
+                    
+
+                  </span>
+                  
+                  
+                    <h2 class="cmp-title__text cmp-title__text--eyebrow-heading">Countries where we do business</h2>
+                             
+                </div>
+                <div class="cmp-showcasehero__title-divisor"></div>
+              </div>
+              <div class="cmp-showcasehero__information-container">
+                <!-- Text -->
+                <div class="cmp-showcasehero__text"><p>Lazard Asset Management operates across key global markets. This country selection page lists the jurisdictions in which we do business and links to locally maintained sites for region-specific strategies, insights, documents, and contact details.</p></div>
+                <!-- Button -->
+                <div class="cmp-showcasehero__button no-print">
+                  <a href="/countries-where-we-do-business" class="primary-btn--dark">
+                    <span>Learn more</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          
+            
+
+            <div class="cmp-showcasehero__subcontainer hide" data-background-image="/content/dam/getty-stock-assets/fiv-april-2024.png" data-overlay-color="#00539A" data-transparency-percentage="60">
+              <!-- Title -->
+              <div class="cmp-showcasehero__title">
+                <div class="cmp-showcasehero__animate-title cmp-title" tabindex="-1">
+                  <span class="eyebrow link-sm cmp-showcasehero__eyebrow">
+                    <span>
+                      <h1 class="link-sm">Lazard Asset Management</h1>
+                    </span>
+
+                    
+
+                  </span>
+                  
+                  
+                    <h2 class="cmp-title__text ">You are being redirected</h2>
+                             
+                </div>
+                <div class="cmp-showcasehero__title-divisor"></div>
+              </div>
+              <div class="cmp-showcasehero__information-container">
+                <!-- Text -->
+                <div class="cmp-showcasehero__text"><p></p></div>
+                <!-- Button -->
+                <div class="cmp-showcasehero__button no-print">
+                  <a class="primary-btn--dark">
+                    <span></span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          
+
+          <div class="cmp-showcasehero__tabs-container">
+            <ul class="cmp-showcasehero__tab-list">
+              <!-- MCP prepend tab placeholders: aligned by order with the MCP slide placeholders above. -->
+              
+              
+                
+                <li class="cmp-showcasehero__tab-button active">
+                  <button type="button" title="Countries where we do business">Countries where we do business</button>
+                </li>
+              
+                
+                <li class="cmp-showcasehero__tab-button">
+                  <button type="button" title="You are being redirected">You are being redirected</button>
+                </li>
+              
+            </ul>
+          </div>
+        </div>
+
+        <button class="cmp-showcasehero__carousel-controls next" type="button" title="Next" aria-label="Next">
+          <i class="icon-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    
+    
+    
+        
+    
+    
+    
+
+        <div class="cmp-container uuid-class__1791866032540 ">
+            
+            
+            
+        </div>
+    
+
+</div>
+
+    
+</div>
+
+        </div>
+    
+
+    
+</main>
+<footer class="experiencefragment aem-GridColumn aem-GridColumn--default--12">
+    
+    
+    
+    
+
+    <div class="cmp-experiencefragment cmp-experiencefragment--footer uuid-class__1791866032541 ">
+
+
+    
+    
+        
+    
+    
+    
+
+        <div class="cmp-container uuid-class__1791866032550 ">
+            
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="cookie-acceptance aem-GridColumn aem-GridColumn--default--12" data-cmp-name="Cookie Acceptance">
+    
+    
+    
+    
+
+
+    
+    
+    <script async src="/etc.clientlibs/lam/components/cookie-acceptance/clientlib.lc-8a694d6c4016dfb07b01ec397d20a3e9-lc.min.js"></script>
+
+
+</div>
+<div class="globalfooter aem-GridColumn aem-GridColumn--default--12" data-cmp-name="Global Footer">
+    <div class="footer">
+        <div class="custom-container__fixed pt-64">
+            <div class="footer-container">
+                <section class="footer-column pt-40 pl-32 pr-32">
+                    <div data-cmp-dmimage data-asset-id="b9a219e4-9713-425f-9703-a634352af404" id="footer-logo-79339c3965" data-cmp-data-layer="{&#34;footer-logo-79339c3965&#34;:{&#34;@type&#34;:&#34;lam/components/footer-logo&#34;,&#34;repo:modifyDate&#34;:&#34;2025-12-24T17:50:00Z&#34;,&#34;xdm:linkURL&#34;:&#34;https://www.lazardassetmanagement.com&#34;,&#34;image&#34;:{&#34;repo:id&#34;:&#34;b9a219e4-9713-425f-9703-a634352af404&#34;,&#34;repo:modifyDate&#34;:&#34;2025-02-19T16:10:30Z&#34;,&#34;@type&#34;:&#34;image/svg+xml&#34;,&#34;repo:path&#34;:&#34;/content/dam/lam/LazardLogoWhite.svg&#34;}}}" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    <a class="cmp-image__link" data-cmp-clickable href="https://www.lazardassetmanagement.com">
+        <img src="https://s7d9.scene7.com/is/content/lazard/LazardLogoWhite?ts=1766598600278&dpr=off" class="f-logo" alt="Lazard Asset Management"/>
+    </a>
+</div>
+
+    
+
+                </section>
+                <section class="footer-column footer-column--twice pt-40 pl-32 pr-32">
+                    <div class="h-footer-column mb-32">
+                        
+                    </div>
+                    <div class="h-footer-column">
+                        <nav class="h-footer-item">
+                            
+
+    <div>
+        
+    </div>
+    
+    
+
+
+                        </nav>
+                        <nav class="h-footer-item">
+                            
+
+    <div>
+        
+    </div>
+    
+    
+
+
+                        </nav>
+                    </div>
+                </section>
+                <section class="footer-column pt-40 pl-32 pt-40 pr-32">
+                    <div class="hm-footer-column">
+                        <div class="hm-footer-item">
+                            
+
+    <div>
+        
+    </div>
+    
+    
+
+
+                        </div>
+                        <div class="hm-footer-item">
+                            
+
+    <div>
+        
+    </div>
+    
+    
+
+
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div class="pt-24 contact-footer-section">
+                <div class="local-settings">
+                    <div class="button primary-dark">
+    
+    
+    
+    
+
+    <a class="cmp-button no-print uuid-class__1791866032563 " aria-label="Location Settings" data-cmp-data-layer="{}" href="#locale-settings" data-cq-linkchecker="valid">
+        <span class="cmp-button__text">Location Settings</span>
+        
+    
+
+    </a>
+
+
+    
+
+</div>
+
+                </div>
+                <div class="contact">
+                    <div><div class="button primary-light">
+    
+    
+    
+    
+
+    
+
+
+    
+
+</div>
+</div>
+                </div>
+                <div class="client-login">
+                    <div class="button primary-light">
+    
+    
+    
+    
+
+    
+
+
+    
+
+</div>
+
+                </div>
+            </div>
+            <div class="pt-24">
+                <div>
+  
+</div>
+
+    <script async src="/etc.clientlibs/lam/components/footer-sitemap/clientlib.lc-26cda7eadf45e3422659924a69f7f275-lc.min.js"></script>
+
+
+
+    
+
+
+            </div>
+            <div class="footer-info pb-24">
+                <div>
+                    <div>
+    <div>
+        <a href="https://www.youtube.com/c/LazardAssetManagement" target="_blank" class="mr-24 footer-link">
+            <img src="/content/dam/lam/youtubeicon.svg" alt="YouTube Image" class="footer-social"/>
+        </a>
+        <a href="https://www.linkedin.com/company/4756/" target="_blank" class="footer-link">
+            <img src="/content/dam/lam/linkedinicon.svg" alt="Linkedin Image" class="footer-social"/>
+        </a>
+    </div>
+</div>
+
+    
+
+                </div>
+                <div>
+                    <div>
+     <div class="copyright">
+        <p>©2026  Lazard, Inc. ©2026 Lazard Asset Management LLC.</p>
+     </div>
+</div>
+
+    
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+</div>
+
+        </div>
+    
+
+    
+</div>
+
+
+    
+</footer>
+
+    
+</div>
+
+        </div>
+    
+
+    
+</div>
+
+
+            
+    
+    <script src="/etc.clientlibs/lam/clientlibs/clientlib-site.lc-1a785c9b97a54ada0ff2f6b8a6cbd996-lc.min.js"></script>
+
+
+    
+
+    
+    <script async src="/etc.clientlibs/core/wcm/components/commons/site/clientlibs/container.lc-0a6aff292f5cc42142779cde92054524-lc.min.js"></script>
+<script async src="/etc.clientlibs/clientlibs/granite/jquery/granite/csrf.lc-652a558c3774088b61b0530c184710d1-lc.min.js"></script>
+<script async src="/etc.clientlibs/lam/clientlibs/clientlib-base.lc-fc2ecf2559e6857bcc7b79b77824d5c3-lc.min.js"></script>
+
+
+
+
+
+
+    
+    <script defer src="/etc.clientlibs/core/wcm/components/commons/datalayer/v1/clientlibs/core.wcm.components.commons.datalayer.v1.lc-70264651675213ed7f7cc5a02a00f621-lc.min.js"></script>
+<script defer src="/etc.clientlibs/core/fd/components/af-commons/v1/datalayer.lc-a597ffa8eb84e6f40ea3f60e8c697b56-lc.min.js"></script>
+
+
+
+
+
+    
+    <script defer src="/etc.clientlibs/lam/clientlibs/clientlib-analytics.lc-3825ca8a0d1bd26ca4c557104cca3cd5-lc.min.js"></script>
+
+
+
+
+    <div class="cloudservice testandtarget"><script type="text/javascript">
+    CQ_Analytics.TestTarget.maxProfileParams = 11;
+
+    if (CQ_Analytics.CCM) {
+        if (CQ_Analytics.CCM.areStoresInitialized) {
+            CQ_Analytics.TestTarget.registerMboxUpdateCalls();
+        } else {
+            CQ_Analytics.CCM.addListener("storesinitialize", function (e) {
+                CQ_Analytics.TestTarget.registerMboxUpdateCalls();
+            });
+        }
+    } else {
+        // client context not there, still register calls
+        CQ_Analytics.TestTarget.registerMboxUpdateCalls();
+    }
+    </script>
+    </div>
+
+
+    
+
+    
+
+<script type="text/javascript">
+    CQ_Analytics.TestTarget.maxProfileParams = 11;
+
+    if (CQ_Analytics.CCM) {
+        if (CQ_Analytics.CCM.areStoresInitialized) {
+            CQ_Analytics.TestTarget.registerMboxUpdateCalls();
+        } else {
+            CQ_Analytics.CCM.addListener("storesinitialize", function (e) {
+                CQ_Analytics.TestTarget.registerMboxUpdateCalls();
+            });
+        }
+    } else {
+        // client context not there, still register calls
+        CQ_Analytics.TestTarget.registerMboxUpdateCalls();
+    }
+    </script>
+    
+
+    
+
+
+
+    
+    
+
+        
+    </body>
+</html>

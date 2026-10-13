@@ -1,0 +1,3850 @@
+[
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "G4KDGE4JFFK7",
+  "obligated_90d": 4786389063.05,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "XFJMYSYFJEK4",
+  "obligated_90d": 4157626980.96,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "CWM4UN76ZQW8",
+  "obligated_90d": 2062984099.2,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORP",
+  "uei": "FYHNA5WC8XD7",
+  "obligated_90d": 712168516.19,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "SIKORSKY AIRCRAFT CORPORATION",
+  "uei": "UTJWTSLMFNG4",
+  "obligated_90d": 601821039.83,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "H11HD5VHGHN3",
+  "obligated_90d": 485538276.64,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "NGBVY5X32XZ5",
+  "obligated_90d": 443906179.03,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "H7PNSVNN5827",
+  "obligated_90d": 361148833.18,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "JKVWEPKJRR65",
+  "obligated_90d": 220916959.77,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "KMEVRAKJVBD3",
+  "obligated_90d": 212793642.86,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORP",
+  "uei": "SJDEB3MKJEW5",
+  "obligated_90d": 200692619.52,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "HJP4JZG1FUL9",
+  "obligated_90d": 200593171.64,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORP",
+  "uei": "CQWLW9XRQTH5",
+  "obligated_90d": 181505514.92,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "KDT2YLB34NT6",
+  "obligated_90d": 149282249.24,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "LXKGXB75YKY6",
+  "obligated_90d": 126781474.11,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "NMHFLDYJJ4C5",
+  "obligated_90d": 117867170.51,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORP",
+  "uei": "KFN4YJH98D51",
+  "obligated_90d": 70845145.68,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "MJENSFHZJP11",
+  "obligated_90d": 65706081.94,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "XYUMJHQ1LJV5",
+  "obligated_90d": 64139941.34,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "Z9B5HQ9HSTM5",
+  "obligated_90d": 46768952.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN SERVICES, LLC",
+  "uei": "VA1WWN5RAG77",
+  "obligated_90d": 29753917.16,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "PAMVUBYPXF48",
+  "obligated_90d": 24215811.16,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "RAYTHEON/LOCKHEED MARTIN JAVELIN JV",
+  "uei": "WGB7GAKM7A68",
+  "obligated_90d": 12035225.73,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "HNXKWMN1HJL6",
+  "obligated_90d": 9925868.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "JHLMULLPJ2V5",
+  "obligated_90d": 9397208.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "NPTBVK49FNB3",
+  "obligated_90d": 8595975.78,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN SIPPICAN, INC.",
+  "uei": "YS2TNLEU8EK3",
+  "obligated_90d": 7257265.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "LJDGB6CXKRK5",
+  "obligated_90d": 4741602.93,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "TL1MRK244M47",
+  "obligated_90d": 3850000.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "P8RKVLSH4RL3",
+  "obligated_90d": 3067345.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "KC5NMK7R6TN5",
+  "obligated_90d": 2315633.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORP",
+  "uei": "MAENKG4UJLK8",
+  "obligated_90d": 1338881.91,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "HDHVQ4EF8A89",
+  "obligated_90d": 1125000.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN GLOBAL, INC",
+  "uei": "JM5LPWYMNC33",
+  "obligated_90d": 980327.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORP",
+  "uei": "KEDGNDMH1LN3",
+  "obligated_90d": 872376.3,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "PEJFHJDNAB21",
+  "obligated_90d": 400000.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN GLOBAL, INC.",
+  "uei": "E4FCLLSDMF86",
+  "obligated_90d": 298108.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "ENFLITE LLC",
+  "uei": "H2UQYMRJJJ85",
+  "obligated_90d": 159800.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "NARDZKFS4NJ7",
+  "obligated_90d": 46412.32,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN GLOBAL, INC.",
+  "uei": "LJKDLNNTB3V8",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN GLOBAL, INC.",
+  "uei": "W6FRDDAM8JE5",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "PREDASAR CORP",
+  "uei": "MR27AGHZGNJ3",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN ACULIGHT CORPORATION",
+  "uei": "WYAVK6MSRJ15",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORP",
+  "uei": "CMCXD2QLGKF9",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "L2Y1QCAQHRH5",
+  "obligated_90d": -35931.03,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN LOGISTIC SERVICES, INC.",
+  "uei": "XPNHKJDDSGJ5",
+  "obligated_90d": -70722.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "LOCKHEED MARTIN CORPORATION",
+  "uei": "CH5WNENNFHX5",
+  "obligated_90d": -110572.79,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LMT",
+  "recipient": "SIKORSKY SUPPORT SERVICES INC",
+  "uei": "DGMPAHA84UF3",
+  "obligated_90d": -167226.16,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "VTEWM5QSE598",
+  "obligated_90d": 6685855469.52,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RTX CORPORATION",
+  "uei": "QN1BCFY7JDJ5",
+  "obligated_90d": 1646184448.93,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "XSV6AZJ6SDJ7",
+  "obligated_90d": 1384135143.85,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "HEBCLD22EJD1",
+  "obligated_90d": 743812640.73,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "LWF3QUSCDNG1",
+  "obligated_90d": 698295807.2,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "YD6LTFVUZNG1",
+  "obligated_90d": 220532582.06,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "NBSLHP77ZJQ1",
+  "obligated_90d": 205915559.28,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "MZK8TCNF24G2",
+  "obligated_90d": 169997807.7,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "QF4VA87ST9F7",
+  "obligated_90d": 133333504.42,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "COLLINS ELBIT VISION SYSTEMS, LLC",
+  "uei": "FMHGG2CM9J66",
+  "obligated_90d": 124830546.81,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "ROCKWELL COLLINS, INC.",
+  "uei": "J4Q3HP6NHK47",
+  "obligated_90d": 123382100.8,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "HAMILTON SUNDSTRAND CORPORATION",
+  "uei": "JC42EBJ5NFJ1",
+  "obligated_90d": 86240989.94,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "DATA LINK SOLUTIONS LLC",
+  "uei": "PPVTFMDK1NN5",
+  "obligated_90d": 47157398.55,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "GOODRICH CORPORATION",
+  "uei": "NWJXD3EE75U7",
+  "obligated_90d": 41450279.82,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "Y5ZZFR2AQC63",
+  "obligated_90d": 40993197.98,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON SOUTHEAST ASIA SYSTEMS COMPANY",
+  "uei": "JAJTY1NGQFN9",
+  "obligated_90d": 32773644.86,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "JLWLJXQ3M995",
+  "obligated_90d": 32589953.23,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "GMBYU6KAN9J3",
+  "obligated_90d": 31376677.62,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "ROCKWELL COLLINS SIMULATION & TRAINING SOLUTIONS LLC",
+  "uei": "V1GUE46V5MS5",
+  "obligated_90d": 31006534.24,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RTX BBN TECHNOLOGIES, INC.",
+  "uei": "JAXJSTJJSP74",
+  "obligated_90d": 25237926.68,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "SOLIPSYS CORPORATION",
+  "uei": "DMGTCCJ2ZKG7",
+  "obligated_90d": 25165962.66,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RANGE GENERATION NEXT LLC",
+  "uei": "E6J8JNNJ6AA5",
+  "obligated_90d": 21948085.36,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "GOODRICH CORPORATION",
+  "uei": "JZNWHLVKADJ9",
+  "obligated_90d": 18899153.24,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "ROCKWELL COLLINS, INC.",
+  "uei": "SWBKVD2EKUH7",
+  "obligated_90d": 17076551.52,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "GT1XPHXLRRQ1",
+  "obligated_90d": 16898803.02,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "C6Z6WQKFN7M6",
+  "obligated_90d": 14606713.41,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "PRATT & WHITNEY MILITARY AFTERMARKET SERVICES, INC.",
+  "uei": "RBPHE19PDCD4",
+  "obligated_90d": 14587003.28,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "SIMMONDS PRECISION PRODUCTS INC",
+  "uei": "SYALZ4FMVK93",
+  "obligated_90d": 12318218.37,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "FBTTZQ8ZLK26",
+  "obligated_90d": 12294978.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON/LOCKHEED MARTIN JAVELIN JV",
+  "uei": "WGB7GAKM7A68",
+  "obligated_90d": 12035225.73,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "GOODRICH CORPORATION",
+  "uei": "CBMZJ3Z5SC89",
+  "obligated_90d": 10555773.49,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "M1BVCGDKJ1L7",
+  "obligated_90d": 8550993.44,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "CCGBEVKUU2F3",
+  "obligated_90d": 7125069.23,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "D9DKLKAJ48M9",
+  "obligated_90d": 5425592.69,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "SPARTON DELEON SPRINGS, LLC",
+  "uei": "H7KFX5RH75K3",
+  "obligated_90d": 4893915.1,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "COLLINS ELBIT VISION SYSTEMS, LLC",
+  "uei": "Y3MNMYARMEK8",
+  "obligated_90d": 4854730.09,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "GOODRICH CORPORATION",
+  "uei": "GNNJDFWNNEJ5",
+  "obligated_90d": 4147193.49,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "JVT2KW1LE2S3",
+  "obligated_90d": 4143128.13,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "ROSEMOUNT AEROSPACE INC",
+  "uei": "MYLBMN8EH9K9",
+  "obligated_90d": 3612299.6,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "HTMUK1RW2GY3",
+  "obligated_90d": 3487398.09,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "INTERTRADE LIMITED",
+  "uei": "GY4DM3WE2JS8",
+  "obligated_90d": 2614730.8,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "RKDNDETJMQZ2",
+  "obligated_90d": 2437000.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "FCMXL6ZRDKQ2",
+  "obligated_90d": 2300000.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "HAMILTON SUNDSTRAND CORPORATION",
+  "uei": "MKRCHD2CBAY1",
+  "obligated_90d": 1983981.92,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "KLW3ZYL15493",
+  "obligated_90d": 1960342.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "KIDDE TECHNOLOGIES, INC",
+  "uei": "HNHJQPCD4GB9",
+  "obligated_90d": 1777055.74,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "GWK5QDNNF6U4",
+  "obligated_90d": 1692696.57,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "COLLINS ENGINE NOZZLES, INC",
+  "uei": "TNGTBC4HJUM5",
+  "obligated_90d": 1277745.3,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "GYRELAMWFSR9",
+  "obligated_90d": 945613.4,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "HAMILTON SUNDSTRAND CORPORATION",
+  "uei": "NFZTKCLHXAB7",
+  "obligated_90d": 944285.53,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "KIDDE TECHNOLOGIES INC",
+  "uei": "HLQ2CYELNCE9",
+  "obligated_90d": 684244.61,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "SKL8FMKDWKJ9",
+  "obligated_90d": 565627.68,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "NM28F17E1ZY7",
+  "obligated_90d": 545830.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON SYSTEMS LIMITED",
+  "uei": "EMR9D7KJZV23",
+  "obligated_90d": 510529.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "HAMILTON SUNDSTRAND CORPORATION",
+  "uei": "HKNBD5TLMDL1",
+  "obligated_90d": 476457.79,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "HAMILTON SUNDSTRAND CUSTOMER SUPPORT CENTER MAASTRICHT B.V.",
+  "uei": "W27ERVLDC929",
+  "obligated_90d": 397234.28,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "GJJCW7W8HCF5",
+  "obligated_90d": 395000.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "ROHR, INC.",
+  "uei": "N1KNMDAF9M25",
+  "obligated_90d": 384544.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "PRATT & WHITNEY COMPONENT SOLUTIONS, INC.",
+  "uei": "JMKSMX1NRGF1",
+  "obligated_90d": 156713.9,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "SIMMONDS PRECISION PRODUCTS INC",
+  "uei": "XABLLJ8N8UQ3",
+  "obligated_90d": 129500.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "KIDDE TECHNOLOGIES, INC",
+  "uei": "E4HAF882ACJ5",
+  "obligated_90d": 127503.17,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "SENSITECH INC",
+  "uei": "YQJ2MAGE2NY5",
+  "obligated_90d": 125212.5,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RTX CORPORATION",
+  "uei": "KQG9ZKVSELH6",
+  "obligated_90d": 119871.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "GOODRICH CORPORATION",
+  "uei": "KC94HFV3ZS79",
+  "obligated_90d": 114915.78,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "MYA7PT4VMGS8",
+  "obligated_90d": 94000.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "PRATT & WHITNEY MEASUREMENT SYSTEMS, INC.",
+  "uei": "S8XQQYDS9NV6",
+  "obligated_90d": 82700.6,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "AMI INDUSTRIES, INC",
+  "uei": "MVNNSLH5FRG3",
+  "obligated_90d": 59000.9,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "PRATT & WHITNEY CANADA CORP",
+  "uei": "ZFF3JU7JDYM2",
+  "obligated_90d": 26800.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "WOVEN ELECTRONICS, LLC",
+  "uei": "FC2CNDSY8CL9",
+  "obligated_90d": 18000.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON CANADA LIMITED",
+  "uei": "G7XJKGBAHMN4",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "VS2BUYHM9PM4",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "KKMUHNUQ3MP5",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "G2JHA6V6KPV3",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "MACROLINK, INC.",
+  "uei": "FQGNVX4L1JT7",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "HSLPBHN3E7Q3",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "ENC9Y8JGL3E9",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "GOODRICH CONTROL SYSTEMS",
+  "uei": "WUWMH4M3LNH6",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMMAND & CONTROL SOLUTIONS LLC",
+  "uei": "LD3EGJJJTTP6",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "ROCKWELL COLLINS INC",
+  "uei": "LT9GG9AL9445",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "F1ZBMFDJMGL3",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "F1L6ZXS2MQG3",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "B/E AEROSPACE, INC.",
+  "uei": "YN2BWND3JNE8",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "HAMILTON SUNSTRAND AVIATION SERVICES INC",
+  "uei": "GY6MUBNJAR35",
+  "obligated_90d": -4212.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "HAMILTON SUNDSTRAND DE PUERTO RICO, INC.",
+  "uei": "NGHMBM6JDU68",
+  "obligated_90d": -30923.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "SAFRAN ACTUATION SYSTEMS UK LIMITED",
+  "uei": "GV5STS36R658",
+  "obligated_90d": -34659.24,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "K1H5GGQPBLV5",
+  "obligated_90d": -71948.77,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "RAYTHEON COMPANY",
+  "uei": "DK77NFABWLX7",
+  "obligated_90d": -138190.58,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "RTX",
+  "recipient": "ARINC INCORPORATED",
+  "uei": "ZNSTFUT7CAV9",
+  "obligated_90d": -947487.18,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "PK8PM2GNVMP8",
+  "obligated_90d": 576326219.08,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "H9M6J1PND9M3",
+  "obligated_90d": 401652373.58,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORP",
+  "uei": "D8QQPFNYJD63",
+  "obligated_90d": 324318000.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "LALWKM623MU7",
+  "obligated_90d": 239379569.85,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "DJUCEANK2KP4",
+  "obligated_90d": 229135277.61,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "E4X3BLZPPPX3",
+  "obligated_90d": 201887255.3,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "VSBAFMDKTWL4",
+  "obligated_90d": 201631674.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORP",
+  "uei": "JRVLDEXMYDK8",
+  "obligated_90d": 193092059.72,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORP",
+  "uei": "NYAPEDKLW2A5",
+  "obligated_90d": 176152057.16,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "GUVUU89P78Q3",
+  "obligated_90d": 160278862.59,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "F9PAEKAAXGB6",
+  "obligated_90d": 155670682.51,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "U6UKKQU345T7",
+  "obligated_90d": 146367509.49,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "ULU9F3WMEH66",
+  "obligated_90d": 59006537.69,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "LEMLXG994AU3",
+  "obligated_90d": 55034432.09,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "FVSEZFPCQ316",
+  "obligated_90d": 35450152.37,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "FNBAMFZ3GD53",
+  "obligated_90d": 32937229.2,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "LCV2N9FVV739",
+  "obligated_90d": 31867539.52,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "GWFBQY413N79",
+  "obligated_90d": 31348224.37,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "PQGNEEY9W5M3",
+  "obligated_90d": 31150714.79,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORP",
+  "uei": "D9SJDK872X57",
+  "obligated_90d": 26804697.01,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "PDKLLA6Q11N4",
+  "obligated_90d": 23133840.93,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "EPSYXPS5MK39",
+  "obligated_90d": 18410809.54,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "UG5JJDZF27Z3",
+  "obligated_90d": 15958893.24,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "Z9TUHQN8QK35",
+  "obligated_90d": 15670190.84,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "DE6HN4VGM3R1",
+  "obligated_90d": 13077651.36,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "X1MRDHSQMJ58",
+  "obligated_90d": 12367829.24,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "GHKDJMJNPL13",
+  "obligated_90d": 10334011.29,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "EH8UKZ6TML75",
+  "obligated_90d": 10000000.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "LRVQERN7YNH9",
+  "obligated_90d": 9789821.43,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "U6V4EWXNS1D8",
+  "obligated_90d": 8742208.14,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "T9XKQSKMW4J1",
+  "obligated_90d": 8457919.42,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "ALLIANT TECHSYSTEMS OPERATIONS LLC",
+  "uei": "HBCXZGZJ83M4",
+  "obligated_90d": 6810518.12,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "WTPJHYWAGGX7",
+  "obligated_90d": 6746762.04,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "FGUQXGJZ1U13",
+  "obligated_90d": 6638574.93,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "G7LEFNAN9J74",
+  "obligated_90d": 6521970.11,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "NP4KMYJL82B5",
+  "obligated_90d": 6381943.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "HUDHMPV9B6M9",
+  "obligated_90d": 3652966.73,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "REBFXSNFXAL4",
+  "obligated_90d": 2500000.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "Q11ZHUFBW741",
+  "obligated_90d": 1881437.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "VRFSS3NN1CQ3",
+  "obligated_90d": 1570986.82,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "ALLIANT TECHSYSTEMS OPERATIONS LLC",
+  "uei": "RZUVNJBJ3LC3",
+  "obligated_90d": 1349669.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "FVW9ABFZGMX3",
+  "obligated_90d": 768194.01,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "ORBITAL SCIENCES LLC",
+  "uei": "TZJ1G18YHW83",
+  "obligated_90d": 644501.96,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN TECHNICAL SERVICES, INC.",
+  "uei": "QCJNUT2JTAW9",
+  "obligated_90d": 184294.96,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "EHBBTWLFSMW1",
+  "obligated_90d": 138956.43,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN ITALIA S.P.A",
+  "uei": "L5VJJNAPBL44",
+  "obligated_90d": 56593.95,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "COI CERAMICS, INC.",
+  "uei": "JHL1LUML1R65",
+  "obligated_90d": 27682.43,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORP",
+  "uei": "FDB3JQRXYMG3",
+  "obligated_90d": 1598.17,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "FXJVRWCS64T7",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "ATK LAUNCH SYSTEMS LLC",
+  "uei": "GRJJTMCRKJD1",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "WNFAAJU8F1X1",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "ALLIANT TECHSYSTEMS OPERATIONS LLC",
+  "uei": "HDM5WRBME2K7",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "KV8YDNS7VMT9",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORP",
+  "uei": "WL6XPAJVBK83",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "DCA4UMKB63Q9",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "QR9HZJAHYH97",
+  "obligated_90d": -67798.15,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "MZJBM2CV63M1",
+  "obligated_90d": -152997.24,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "YGFEZY19YQR9",
+  "obligated_90d": -575905.61,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "DPL6DDL2WD47",
+  "obligated_90d": -637514.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "JJHBEYM2DJ66",
+  "obligated_90d": -1842325.08,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "NOC",
+  "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+  "uei": "CXE2M1F5NHG5",
+  "obligated_90d": -3248285.08,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "ELECTRIC BOAT CORPORATION",
+  "uei": "E7BEKJ4V9528",
+  "obligated_90d": 2861274331.14,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "BATH IRON WORKS CORPORATION",
+  "uei": "FREEMCLKFXE3",
+  "obligated_90d": 1715578685.49,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "NATIONAL STEEL AND SHIPBUILDING COMPANY",
+  "uei": "Q85KVUK3JBF5",
+  "obligated_90d": 887921386.41,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS LAND SYSTEMS INC.",
+  "uei": "HAWKSQF848W7",
+  "obligated_90d": 725496593.17,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS OTS (WILKES BARRE), LLC",
+  "uei": "V1TVADBWD4E9",
+  "obligated_90d": 544018811.84,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC.",
+  "uei": "SMNWM6HN79X5",
+  "obligated_90d": 390822728.2,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "METRO MACHINE CORP.",
+  "uei": "J1FCJLK5LGU5",
+  "obligated_90d": 388649752.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+  "uei": "LKMMNBMPUNH7",
+  "obligated_90d": 299862017.4,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+  "uei": "MU3CM1145E44",
+  "obligated_90d": 192061961.69,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+  "uei": "MWDRZJ2ZVPV7",
+  "obligated_90d": 181193531.9,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS-OTS, INC.",
+  "uei": "KZK8C85C1T94",
+  "obligated_90d": 122225745.31,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS ORDNANCE & TACTICAL SYSTEMS, INC.",
+  "uei": "D6BENLPTJ8H6",
+  "obligated_90d": 74379920.13,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS ORDNANCE AND TACTICAL SYSTEMS, INC.",
+  "uei": "H2TPPTLN7D18",
+  "obligated_90d": 65482588.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS GLOBAL FORCE, LLC",
+  "uei": "WJNDL3EZ9343",
+  "obligated_90d": 51653852.26,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+  "uei": "S4ZAF64LJ1G3",
+  "obligated_90d": 28027868.37,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS ONE SOURCE LLC",
+  "uei": "D93YKLC3MK67",
+  "obligated_90d": 22780986.07,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GULFSTREAM AEROSPACE CORPORATION",
+  "uei": "NGABP44KQF33",
+  "obligated_90d": 21190007.9,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+  "uei": "LDUJLC79HNK5",
+  "obligated_90d": 20779910.12,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "APPLIED PHYSICAL SCIENCES CORP",
+  "uei": "R494GGV1AEM8",
+  "obligated_90d": 19048778.43,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+  "uei": "YZNQG917LBE4",
+  "obligated_90d": 17754778.16,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "ARCWOOD ENVIRONMENTAL - JOPLIN, INC.",
+  "uei": "R1V7FJ9KB4M8",
+  "obligated_90d": 9162403.41,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS-OTS, INC.",
+  "uei": "Q9SBTF8ELUP4",
+  "obligated_90d": 7428708.55,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+  "uei": "E422A91WKZ57",
+  "obligated_90d": 6740325.48,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS EUROPEAN LAND SYSTEMS-BRIDGE SYSTEMS GMBH",
+  "uei": "MLABDELSCKN3",
+  "obligated_90d": 4267186.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "ST. MARKS POWDER, INC.",
+  "uei": "G6DDNKLHBZD3",
+  "obligated_90d": 2314600.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "IRON EAGLEX, INC.",
+  "uei": "F12DHDEN7GG5",
+  "obligated_90d": 2171594.01,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+  "uei": "JNBSGM6C8487",
+  "obligated_90d": 1391257.67,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "METRO MACHINE CORP",
+  "uei": "KBDQDSJL3U35",
+  "obligated_90d": 872311.59,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS LAND SYSTEMS - CANADA CORPORATION",
+  "uei": "UKN6CJ49WB54",
+  "obligated_90d": 542126.12,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+  "uei": "D8CMPLV4GKR5",
+  "obligated_90d": 506689.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "METRO MACHINE CORP",
+  "uei": "N7MEWB7D97U1",
+  "obligated_90d": 341173.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GPS SOURCE INC",
+  "uei": "HXLLQLBJK6D1",
+  "obligated_90d": 327600.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MOTION CONTROL LLC",
+  "uei": "HKMQFA7PV2F3",
+  "obligated_90d": 307285.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS LAND SYSTEMS - CANADA CORPORATION",
+  "uei": "E145JGXUWH24",
+  "obligated_90d": 129489.8,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS ORDNANCE AND TACTICAL SYSTEMS INC",
+  "uei": "NGT4B82M4Q51",
+  "obligated_90d": 124461.89,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS-OTS, INC.",
+  "uei": "KGF2CHWGJRK8",
+  "obligated_90d": 28765.98,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+  "uei": "NH3LQKBA1SN3",
+  "obligated_90d": 18268.95,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC.",
+  "uei": "E1Y7PS9K4L85",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS ORDNANCE AND TACTICAL SYSTEMS, INC.",
+  "uei": "MK5XMJTA71Q6",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "DYNPORT VACCINE COMPANY LLC",
+  "uei": "LXNEGTYDR755",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS OTS (AEROSPACE), INC.",
+  "uei": "Y4JRHZ11UUN6",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+  "uei": "MVVAKQUHTTQ6",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS ORDNANCE AND TACTICAL SYSTEMS, INC.",
+  "uei": "FNEJKBCACXL1",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC.",
+  "uei": "NYM8TAUFLXP3",
+  "obligated_90d": -3462.09,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS INFORMATION TECHNOLOGY, INC.",
+  "uei": "V3DSKJT5QTP5",
+  "obligated_90d": -128461.41,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+  "uei": "VE22NMZVNC99",
+  "obligated_90d": -141448.62,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+  "uei": "GTULK5DNAUB9",
+  "obligated_90d": -268187.18,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+  "uei": "D3RLWWNS55A5",
+  "obligated_90d": -412482.96,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS MISSION SYSTEMS, INC.",
+  "uei": "JHY6AZA6H191",
+  "obligated_90d": -582839.11,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "PRAXIS ENGINEERING TECHNOLOGIES LLC",
+  "uei": "GNJ6MR1FVA45",
+  "obligated_90d": -750000.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "GD",
+  "recipient": "GENERAL DYNAMICS LAND SYSTEMS CUSTOMER SERVICE & SUPPORT COMPANY",
+  "uei": "ZGZALLBLZRH2",
+  "obligated_90d": -1759806.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES INTEGRATED SYSTEMS L.P.",
+  "uei": "RDFKNPZNQ8E3",
+  "obligated_90d": 300465205.31,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES INTEGRATED SYSTEMS L.P.",
+  "uei": "CM2HHAV628D5",
+  "obligated_90d": 251597245.8,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES, INC.",
+  "uei": "LB5KVANFKPY7",
+  "obligated_90d": 167054825.49,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES, INC.",
+  "uei": "VJGEGN9GZM11",
+  "obligated_90d": 134390986.62,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES, INC.",
+  "uei": "FRJQGQHDX4J3",
+  "obligated_90d": 133637531.75,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS FORCEX, INC.",
+  "uei": "K7NTNUMRDFQ9",
+  "obligated_90d": 99617566.72,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES, INC.",
+  "uei": "QM4EZDV15JL8",
+  "obligated_90d": 99177236.64,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS GLOBAL COMMUNICATIONS, INC.",
+  "uei": "LJNAJVPB3MW1",
+  "obligated_90d": 95707090.71,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS FUZING AND ORDNANCE SYSTEMS, INC.",
+  "uei": "H42MN1TYJ257",
+  "obligated_90d": 93362002.44,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES INC",
+  "uei": "NB21QESAKUM9",
+  "obligated_90d": 92529179.6,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS INTERSTATE ELECTRONICS CORPORATION",
+  "uei": "JYAPS9B2MKE9",
+  "obligated_90d": 66948677.45,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES, INC.",
+  "uei": "ENMFLGV87MS4",
+  "obligated_90d": 65812804.37,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "AEROJET ROCKETDYNE COLEMAN AEROSPACE INC",
+  "uei": "H6GGLSFCL9G5",
+  "obligated_90d": 24059279.56,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS NEXGEN COMMUNICATIONS LLC",
+  "uei": "ZKE9UNL1NYF3",
+  "obligated_90d": 15582881.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES, INC.",
+  "uei": "LHJPD6T16EV9",
+  "obligated_90d": 12112471.98,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES, INC.",
+  "uei": "JXBPKGYKBXK6",
+  "obligated_90d": 11593453.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES, INC.",
+  "uei": "SLVERBJAVNS4",
+  "obligated_90d": 8736331.75,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES, INC.",
+  "uei": "CN7PNYLZLNV3",
+  "obligated_90d": 7631607.73,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES INTEGRATED SYSTEMS L.P.",
+  "uei": "K4ALBMAJPJJ5",
+  "obligated_90d": 6293540.58,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "ACRON AVIATION, INC.",
+  "uei": "JXBJK7KZBLF9",
+  "obligated_90d": 5851117.34,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES, INC.",
+  "uei": "UMA3J1BW1Z99",
+  "obligated_90d": 5236162.62,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS MARITIME POWER & ENERGY SOLUTIONS, INC",
+  "uei": "HLE1E2KALJA5",
+  "obligated_90d": 4502252.5,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES, INC.",
+  "uei": "J73QK4BTYJJ6",
+  "obligated_90d": 3950900.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "FISICA APPLIED TECHNOLOGIES, INC.",
+  "uei": "QRSWLGWF65E9",
+  "obligated_90d": 2802084.46,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS MARITIME SERVICES INC",
+  "uei": "QV38GMJUBJQ3",
+  "obligated_90d": 2797422.49,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES, INC.",
+  "uei": "JEGFV3LWEJH7",
+  "obligated_90d": 2492454.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES, INC.",
+  "uei": "QWQYJDNHA561",
+  "obligated_90d": 2082779.25,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES, INC",
+  "uei": "N91TELG3HNB6",
+  "obligated_90d": 2066607.03,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "CALZONI S.R.L.",
+  "uei": "RBVAKLPTAJU3",
+  "obligated_90d": 1923360.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES, INC.",
+  "uei": "N9G2TBRX8PQ3",
+  "obligated_90d": 1904132.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES, INC.",
+  "uei": "HA3UFSU8FN75",
+  "obligated_90d": 1865282.03,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "NV5 GEOSPATIAL SOLUTIONS, INC.",
+  "uei": "N2L8QZT89L97",
+  "obligated_90d": 1720041.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS CINCINNATI ELECTRONICS CORPORATION",
+  "uei": "PBCNEVB6QG19",
+  "obligated_90d": 1450852.52,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "FISICA APPLIED TECHNOLOGIES, INC.",
+  "uei": "GXRFARNF7PN3",
+  "obligated_90d": 1274801.96,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES, INC.",
+  "uei": "PMH3MAVQGE44",
+  "obligated_90d": 815697.38,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES, INC.",
+  "uei": "PTMFLMD2CUB4",
+  "obligated_90d": 548946.21,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES, INC.",
+  "uei": "DBTCEL4MTRE7",
+  "obligated_90d": 455240.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "WESCAM INC.",
+  "uei": "HAFGLGC4NF73",
+  "obligated_90d": 278446.22,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES, INC.",
+  "uei": "EBYPBY55M2J3",
+  "obligated_90d": 109138.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES, INC.",
+  "uei": "KMHHY4MN8H45",
+  "obligated_90d": 88000.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "WESCAM USA, INC.",
+  "uei": "C9P6LLA9PBL4",
+  "obligated_90d": 76000.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES, INC.",
+  "uei": "F5VFZH3XVKB7",
+  "obligated_90d": 15000.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES, INC.",
+  "uei": "FMNXG2RGM9Q5",
+  "obligated_90d": 11850.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "IRF - INTELLIGENT RF SOLUTIONS, LLC",
+  "uei": "Z6MLWN7UB1U4",
+  "obligated_90d": 4698.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "HARRIS COMMUNICATIONS, INC.",
+  "uei": "DXHRWSS3BB86",
+  "obligated_90d": 1300.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L-3 CHESAPEAKE SCIENCES CORPORATION",
+  "uei": "GJEUJECUQNN6",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "AEROJET ROCKETDYNE INC",
+  "uei": "MBSKB4QN71M1",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "BWXT ORDNANCE TENNESSEE, INC.",
+  "uei": "MMACD85DT5D5",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES, INC.",
+  "uei": "WPP2ABN6UCF5",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS MARITIME POWER & ENERGY SOLUTIONS, INC.",
+  "uei": "CFXRGJSB9UB6",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES, INC.",
+  "uei": "MG5GYUUNJ7V1",
+  "obligated_90d": -18923.61,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L-3 COMMUNICATIONS MARIPRO, INC.",
+  "uei": "RSJ3XTCX7NY4",
+  "obligated_90d": -51956.71,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES, INC.",
+  "uei": "TBM5NGMKWDN3",
+  "obligated_90d": -154337.95,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "STELLANT SYSTEMS INC",
+  "uei": "M7ANM2M6BKS7",
+  "obligated_90d": -319472.96,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "MANU KAI LLC",
+  "uei": "HD9LT6J78NB3",
+  "obligated_90d": -646886.65,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3 TECHNOLOGIES, INC.",
+  "uei": "LG6WVXVEEJN3",
+  "obligated_90d": -2593923.2,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LHX",
+  "recipient": "L3HARRIS TECHNOLOGIES INTEGRATED SYSTEMS L.P.",
+  "uei": "DK97RBJXMKF3",
+  "obligated_90d": -9412255.65,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "HII",
+  "recipient": "HUNTINGTON INGALLS INCORPORATED",
+  "uei": "C3NLZNSMU254",
+  "obligated_90d": 1727940973.49,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "HII",
+  "recipient": "HUNTINGTON INGALLS INC",
+  "uei": "WMXDDH6HJNA5",
+  "obligated_90d": 1077429942.35,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "HII",
+  "recipient": "HII MISSION TECHNOLOGIES CORP",
+  "uei": "GS7HBMNZEMK3",
+  "obligated_90d": 97487458.44,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "HII",
+  "recipient": "HII MISSION TECHNOLOGIES CORP",
+  "uei": "G5H7HWC4L2R5",
+  "obligated_90d": 67248413.45,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "HII",
+  "recipient": "ENLIGHTEN IT CONSULTING LLC",
+  "uei": "R1V7DQ3VKQP5",
+  "obligated_90d": 62832580.04,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "HII",
+  "recipient": "HII FLEET SUPPORT GROUP LLC",
+  "uei": "VGCPT3NSM831",
+  "obligated_90d": 41267445.65,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "HII",
+  "recipient": "HII TECHNICAL SOLUTIONS CORPORATION",
+  "uei": "C17YSNK69P77",
+  "obligated_90d": 33181275.51,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "HII",
+  "recipient": "CONTINENTAL MARITIME OF SAN DIEGO, LLC",
+  "uei": "EG1ZHLSHZW14",
+  "obligated_90d": 6965843.7,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "HII",
+  "recipient": "HII MISSION TECHNOLOGIES CORP",
+  "uei": "HHT6NC9UT8Z5",
+  "obligated_90d": 5539770.9,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "HII",
+  "recipient": "UNIVERSAL FIELD SERVICES INC",
+  "uei": "G9NARF68REN6",
+  "obligated_90d": 2500.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "HII",
+  "recipient": "HII MISSION TECHNOLOGIES CORP",
+  "uei": "Z6USGD96KM25",
+  "obligated_90d": -17034.94,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "WZWRLY4G3PL8",
+  "obligated_90d": 3295856256.44,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "JJM4FRDZJDX1",
+  "obligated_90d": 2087500522.01,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "BELL BOEING JOINT PROJECT OFFICE",
+  "uei": "JHFZTG8ZC9V2",
+  "obligated_90d": 688754917.18,
+  "basis": "rejected",
+  "source": "joint venture / ambiguous: left unmapped"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "UEGFHX6R6KJ1",
+  "obligated_90d": 686036446.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "MF2LE5RK6L84",
+  "obligated_90d": 559111331.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "E466BXU4KJH8",
+  "obligated_90d": 433920049.36,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "M25AW7P5S7K7",
+  "obligated_90d": 417289830.08,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "M6BRZ1FHEZQ1",
+  "obligated_90d": 283552852.8,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "PHJHM5MZKMN5",
+  "obligated_90d": 50951364.6,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "XM8ZJ6ML9CW7",
+  "obligated_90d": 40866946.54,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "LAJJQWA1PF31",
+  "obligated_90d": 32322280.84,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "SML4NN2CT556",
+  "obligated_90d": 29034872.28,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "H1C4ZVECADM6",
+  "obligated_90d": 24501742.86,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "LYL4E7AZMKN7",
+  "obligated_90d": 22776129.76,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "NJVNVWQJMPA4",
+  "obligated_90d": 21990735.97,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "M8JLMEHJADQ5",
+  "obligated_90d": 20128695.4,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "JEPPESEN FOREFLIGHT, INC.",
+  "uei": "F5VJXR8LLZP5",
+  "obligated_90d": 16119939.27,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "QK7VQKC76AA3",
+  "obligated_90d": 15794666.93,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "INSITU, INC.",
+  "uei": "QXMUHJ7XTF89",
+  "obligated_90d": 8353242.7,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "HRL LABORATORIES, LLC",
+  "uei": "CCBKQV2MBMV6",
+  "obligated_90d": 6000513.62,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "D27FSZD2L2U9",
+  "obligated_90d": 5929857.83,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "BOEING AEROSPACE OPERATIONS, INC.",
+  "uei": "QL4CHNKHQQF4",
+  "obligated_90d": 5453236.19,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "BOEING DISTRIBUTION, INC.",
+  "uei": "RMYAXLTM5S24",
+  "obligated_90d": 3395974.37,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "BOEING DISTRIBUTION SERVICES X, INC.",
+  "uei": "X3K6MA9ZLTW6",
+  "obligated_90d": 3337041.37,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "BOEING DISTRIBUTION SERVICES DEFENSE LLC",
+  "uei": "N64BN2M8M5G8",
+  "obligated_90d": 2455587.84,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "TAPESTRY SOLUTIONS, INC.",
+  "uei": "GWJRC3WZ3HS8",
+  "obligated_90d": 2122687.56,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "ARGON ST, INC.",
+  "uei": "GFLRXRHACMM9",
+  "obligated_90d": 1405458.21,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "SPIRIT AEROSYSTEMS INC",
+  "uei": "NWPXRE6THD37",
+  "obligated_90d": 1229875.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "TXT3HAAZREF1",
+  "obligated_90d": 852695.62,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "BOEING SIKORSKY AIRCRAFT SUPPORT, LLC",
+  "uei": "H91LD1GY6JN5",
+  "obligated_90d": 545935.97,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "BOEING DISTRIBUTION SERVICES, INC.",
+  "uei": "L6Q3WZQJCKK1",
+  "obligated_90d": 490586.91,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "DIGITAL RECEIVER TECHNOLOGY, INC.",
+  "uei": "WUU1SHJB7DN7",
+  "obligated_90d": 333290.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "YBMJKB9DJB21",
+  "obligated_90d": 138000.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "MILLENNIUM SPACE SYSTEMS, INC.",
+  "uei": "QFT4X9HPW4J1",
+  "obligated_90d": 100000.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "CTKLDK3V4M97",
+  "obligated_90d": 100000.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "FOREFLIGHT LLC",
+  "uei": "MUERAJ43CK41",
+  "obligated_90d": 6779.7,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "AURORA FLIGHT SCIENCES CORPORATION",
+  "uei": "K1L1BZLNPWC4",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "LIQUID ROBOTICS, INC.",
+  "uei": "TKPCKJTYLRB6",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "MCDONNELL DOUGLAS HELICOPTER C",
+  "uei": "MY47WV32XFM1",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "FBRTAX7SGND3",
+  "obligated_90d": -2244.13,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "THE BOEING COMPANY",
+  "uei": "JXHRK8FKNJN4",
+  "obligated_90d": -375932.08,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BA",
+  "recipient": "ARGON ST, INC.",
+  "uei": "LCKATM42Y1M1",
+  "obligated_90d": -459815.13,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "LEIDOS, INC.",
+  "uei": "UE9QJD4KK1L6",
+  "obligated_90d": 512646453.35,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "LEIDOS, INC.",
+  "uei": "KTMAJCY6JXM3",
+  "obligated_90d": 316308907.03,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "LEIDOS, INC.",
+  "uei": "QLNMVC12KWY3",
+  "obligated_90d": 122105325.66,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "LEIDOS, INC.",
+  "uei": "MDSWM6MB1BH7",
+  "obligated_90d": 99362628.64,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "QTC MEDICAL SERVICES INC",
+  "uei": "GN8YP96TMPK6",
+  "obligated_90d": 34624132.95,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "GIBBS & COX INC",
+  "uei": "FP4RE6MMV6P8",
+  "obligated_90d": 20199244.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "LEIDOS, INC.",
+  "uei": "MYKLJHTX3MM7",
+  "obligated_90d": 9133256.74,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "VAREC INC",
+  "uei": "WAAKUHYVHWZ9",
+  "obligated_90d": 3036755.66,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "LEIDOS, INC.",
+  "uei": "X38JVP4R72E1",
+  "obligated_90d": 2546069.05,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "LEIDOS, INC.",
+  "uei": "JSTDGZNFP4A3",
+  "obligated_90d": 1654201.65,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "LEIDOS, INC.",
+  "uei": "XGNZDXFUESH2",
+  "obligated_90d": 1629672.19,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "KUDU DYNAMICS LLC",
+  "uei": "KDSKEJQGLHZ1",
+  "obligated_90d": 275000.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "CARDNO TEC-LEIDOS, LLC",
+  "uei": "M7U8ERAYGD84",
+  "obligated_90d": 83637.11,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "LEIDOS INC",
+  "uei": "SK7ZAANKL1T6",
+  "obligated_90d": 46656.96,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "KALEIDOSCOPE AFFECT, LLC",
+  "uei": "JJPAEPF29M58",
+  "obligated_90d": 10443.65,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "LEIDOS, INC.",
+  "uei": "FNQDFB8Z8QA8",
+  "obligated_90d": 10003.06,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "KLEIDOSTY PACIFIC LLC",
+  "uei": "CA3XGD4RRDJ8",
+  "obligated_90d": 8924.76,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "LEIDOS, INC.",
+  "uei": "NRCCMBKQ6FD7",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "DYNETICS, INC.",
+  "uei": "FH7ML8E9EWJ7",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "LEIDOS SECURITY DETECTION & AUTOMATION, INC.",
+  "uei": "FG7CGCHSNML9",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "LEIDOS, INC.",
+  "uei": "E9BSACNAJ7G1",
+  "obligated_90d": -139239.7,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "LDOS",
+  "recipient": "ARANEA SOLUTIONS INC",
+  "uei": "YG55KE3JLZ97",
+  "obligated_90d": -339619.72,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "BAH",
+  "recipient": "BOOZ ALLEN HAMILTON INC",
+  "uei": "JCBMLGPE6Z71",
+  "obligated_90d": 696547472.2,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BAH",
+  "recipient": "BOOZ ALLEN HAMILTON INC.",
+  "uei": "VWE7ANVJJ948",
+  "obligated_90d": 10214038.36,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BAH",
+  "recipient": "EVERWATCH SOLUTIONS INC.",
+  "uei": "Z8RWC4KKCDX3",
+  "obligated_90d": 3518996.76,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "BAH",
+  "recipient": "RIVERSIDE ENGINEERING LLC",
+  "uei": "JBKGB64VRMH6",
+  "obligated_90d": 686372.42,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "BAH",
+  "recipient": "BOOZ ALLEN HAMILTON ENGINEERING SERVICES, LLC",
+  "uei": "LMKDJA7B7NV6",
+  "obligated_90d": -109029.61,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "CACI, INC. - FEDERAL",
+  "uei": "N3PBJAVNKF61",
+  "obligated_90d": 677194786.74,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "CACI TECHNOLOGIES, LLC",
+  "uei": "NGEEG7KP11V4",
+  "obligated_90d": 177513366.12,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "CACI NSS, LLC",
+  "uei": "EELEC8QCC3N8",
+  "obligated_90d": 35289620.61,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "MASTODON DESIGN LLC",
+  "uei": "SJUBJCY4WQJ9",
+  "obligated_90d": 28899044.39,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "CACI-ISS, LLC",
+  "uei": "EPPXR2P9KYU6",
+  "obligated_90d": 10336485.29,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "CACI LGS INNOVATIONS LLC",
+  "uei": "W479FKUUKM96",
+  "obligated_90d": 5486216.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "CACI ENTERPRISE SOLUTIONS, LLC",
+  "uei": "DCGLMVAM4VG5",
+  "obligated_90d": 5113450.54,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "CACI INTERNATIONAL INC",
+  "uei": "QSRTXLFKV857",
+  "obligated_90d": 3283528.17,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "CACI NSS, LLC",
+  "uei": "GS59ABNVD6N7",
+  "obligated_90d": 1929637.9,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "TELEFONICA SOLUCIONES DE INFORMATICA Y COMUNICACIONES DE ESPANA S.A.U.",
+  "uei": "UXGMTNH1D5A1",
+  "obligated_90d": 1836294.48,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "CACI IDT, LLC",
+  "uei": "K5TBNBLVG1F8",
+  "obligated_90d": 1195336.44,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "ACACIA7",
+  "uei": "U5L6F8C265J5",
+  "obligated_90d": 339165.47,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "CACI NSS, LLC",
+  "uei": "L2TTR2QRV8H9",
+  "obligated_90d": 249927.27,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "ACACIA HERITAGE CONSULTING LLC",
+  "uei": "YS2XWNK34SN7",
+  "obligated_90d": 191210.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "ESTUDIOS EDIFICACIONES E INTERVENTORIAS EN INGENIERIA EEII S A S",
+  "uei": "NJJEEN25BXN3",
+  "obligated_90d": 22870.09,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "COMUNICACION CELULAR S A COMCEL S A",
+  "uei": "WLLUD33H4LH6",
+  "obligated_90d": 20973.96,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "ACACIA INVESTMENTS LLC",
+  "uei": "ZGEGSP6S9D33",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "CACI AZURE SUMMIT TECHNOLOGY, LLC",
+  "uei": "P1LMDHFJSYH7",
+  "obligated_90d": -94642.45,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CACI",
+  "recipient": "CACI PHOTONICS, LLC",
+  "uei": "YNEBKYE8ZZN7",
+  "obligated_90d": -138795.89,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "SAIC",
+  "recipient": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+  "uei": "MMLKPW9JLX64",
+  "obligated_90d": 662115603.62,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "SAIC",
+  "recipient": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+  "uei": "L7EUZR8R5RZ3",
+  "obligated_90d": 6616525.34,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "SAIC",
+  "recipient": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+  "uei": "EMF7TKXPXKJ2",
+  "obligated_90d": 266325.04,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "SAIC",
+  "recipient": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+  "uei": "Y5GWLJFV2DV5",
+  "obligated_90d": 243132.14,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "SAIC",
+  "recipient": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+  "uei": "P34LFNV7ZBR1",
+  "obligated_90d": -750.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "SAIC",
+  "recipient": "ENGILITY SERVICES, LLC",
+  "uei": "HGJ8WM5JMH81",
+  "obligated_90d": -16526.13,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "KTOS",
+  "recipient": "KRATOS UNMANNED AERIAL SYSTEMS, INC",
+  "uei": "GURMFDFLENX4",
+  "obligated_90d": 45650998.07,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "KTOS",
+  "recipient": "KRATOS TECHNOLOGY & TRAINING SOLUTIONS, INC.",
+  "uei": "FLLRPTP8S7N4",
+  "obligated_90d": 11340239.92,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "KTOS",
+  "recipient": "KRATOS SRE, INC.",
+  "uei": "GM11ZH81LBY7",
+  "obligated_90d": 5728979.85,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "KTOS",
+  "recipient": "FLORIDA TURBINE TECHNOLOGIES, INC.",
+  "uei": "EJ5QQHF7B1P6",
+  "obligated_90d": 2681868.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "KTOS",
+  "recipient": "KRATOS DEFENSE & ROCKET SUPPORT SERVICES, INC.",
+  "uei": "XF6AHNQFTXU5",
+  "obligated_90d": 1016948.2,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "KTOS",
+  "recipient": "KRATOS MICROWAVE, INC.",
+  "uei": "PL89EHJU9KE4",
+  "obligated_90d": 72634.79,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "KTOS",
+  "recipient": "KRATOS S1, INC.",
+  "uei": "EL87FVGWGUL3",
+  "obligated_90d": 67987.6,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "KTOS",
+  "recipient": "KRATOS ANTENNA SOLUTIONS CORPORATION",
+  "uei": "WEPMW2JTJNS8",
+  "obligated_90d": 5646.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "KTOS",
+  "recipient": "TECHNICAL DIRECTIONS, INC.",
+  "uei": "NDDZLKM1CBK7",
+  "obligated_90d": 3290.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "KTOS",
+  "recipient": "GICHNER SYSTEMS GROUP, INC.",
+  "uei": "GL85ACATYXX5",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "KTOS",
+  "recipient": "KRATOS S2, INC",
+  "uei": "D7GMZLLJLXB3",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "KTOS",
+  "recipient": "KRATOS SPACE & MISSILE DEFENSE SYSTEMS, INC.",
+  "uei": "M7X3M2FNEPM7",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "AVAV",
+  "recipient": "AEROVIRONMENT, INC",
+  "uei": "MWKWXVSSC518",
+  "obligated_90d": 121775693.39,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "AVAV",
+  "recipient": "BLUEHALO LLC",
+  "uei": "HE86H1JJJTK5",
+  "obligated_90d": 30505014.95,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "AVAV",
+  "recipient": "AEROVIRONMENT, INC.",
+  "uei": "YJG1MDHLBC88",
+  "obligated_90d": 188983.32,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "AVAV",
+  "recipient": "AEROVIRONMENT, INC.",
+  "uei": "PN69XPUMA243",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "PLTR",
+  "recipient": "PALANTIR USG INC",
+  "uei": "HNN4F9JZWDY8",
+  "obligated_90d": 339347091.08,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "TXT",
+  "recipient": "BELL TEXTRON INC",
+  "uei": "N5QUZAYGPKM3",
+  "obligated_90d": 423344089.79,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "TXT",
+  "recipient": "AIRBORNE TACTICAL ADVANTAGE CO LLC",
+  "uei": "LHYAP8Y7N4M3",
+  "obligated_90d": 67952115.49,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "TXT",
+  "recipient": "TEXTRON SYSTEMS CORPORATION",
+  "uei": "SNJ8YY61GB95",
+  "obligated_90d": 20838878.53,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "TXT",
+  "recipient": "TEXTRON SYSTEMS CORP",
+  "uei": "WEE9WFHMACH9",
+  "obligated_90d": 15210527.12,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "TXT",
+  "recipient": "ABLE AEROSPACE SERVICES, INC.",
+  "uei": "Q4MLDTFGHDM7",
+  "obligated_90d": 8213652.89,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "TXT",
+  "recipient": "TEXTRON AVIATION DEFENSE LLC",
+  "uei": "RSCJXUGJNGE3",
+  "obligated_90d": 4819951.93,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "TXT",
+  "recipient": "TEXTRON AVIATION INC",
+  "uei": "LH8RF2CKLWK5",
+  "obligated_90d": 2002246.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "TXT",
+  "recipient": "BELL TEXTRON INC.",
+  "uei": "KUZ4MEX7N6Y3",
+  "obligated_90d": 227724.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "TXT",
+  "recipient": "TEXTRON, INC",
+  "uei": "M9EUUX4966S5",
+  "obligated_90d": 76362.25,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "TXT",
+  "recipient": "FLIGHTSAFETY TEXTRON AVIATION TRAINING LLC",
+  "uei": "K4CGXEJLWGM5",
+  "obligated_90d": 39600.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "TXT",
+  "recipient": "TEXTRON SYSTEMS CORPORATION",
+  "uei": "R9MCJ6BRC8M7",
+  "obligated_90d": -10510.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT DS, INC.",
+  "uei": "P4EGSZ1KNMN9",
+  "obligated_90d": 10294581.5,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT ELECTRO-MECHANICAL CORPORATION",
+  "uei": "JKZNKGGWYZ87",
+  "obligated_90d": 6555793.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT ELECTRO-MECHANICAL CORP",
+  "uei": "HLQLWMV97J37",
+  "obligated_90d": 5402975.55,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT DS, INC.",
+  "uei": "JKWWHMLK9AM6",
+  "obligated_90d": 4426052.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT FLOW CONTROL SERVICE, LLC",
+  "uei": "NGCRKJERS5T1",
+  "obligated_90d": 3305449.76,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT ELECTRO-MECHANICAL CORPORATION",
+  "uei": "MWAKL633WET8",
+  "obligated_90d": 2353963.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT DS, INC.",
+  "uei": "TZLLBMTVPHL4",
+  "obligated_90d": 2264107.91,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT ELECTRO-MECHANICAL CORPORATION",
+  "uei": "UVF8ZTYG9FV3",
+  "obligated_90d": 1510686.48,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "PENNY & GILES AEROSPACE LIMITED",
+  "uei": "FU8FK4GKA115",
+  "obligated_90d": 927005.28,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT ELECTRO-MECHANICAL CORPORATION",
+  "uei": "WYDAKCJ5K219",
+  "obligated_90d": 703591.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT DS, INC.",
+  "uei": "JU5GNH1H5FV6",
+  "obligated_90d": 560779.1,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT DS, INC.",
+  "uei": "E9KNWFM7ESD1",
+  "obligated_90d": 229725.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT ELECTRO-MECHANICAL CORP",
+  "uei": "VXHFDAKS2LZ6",
+  "obligated_90d": 136709.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT DS, INC.",
+  "uei": "HF3ML7G4HLF3",
+  "obligated_90d": 125508.43,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "EST GROUP INC",
+  "uei": "N6U1EU32U9J1",
+  "obligated_90d": 91745.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT FLOW CONTROL CORPORATION",
+  "uei": "NYGUEDY27AM8",
+  "obligated_90d": 85416.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "INDAL TECHNOLOGIES INC.",
+  "uei": "HLW2GH7TF2M4",
+  "obligated_90d": 78234.81,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT DS, INC.",
+  "uei": "NV9EM427WB15",
+  "obligated_90d": 20696.32,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "CW",
+  "recipient": "CURTISS-WRIGHT CONTROLS, INC.",
+  "uei": "TMFLTAKP1KH2",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "MRCY",
+  "recipient": "MERCURY MISSION SYSTEMS LLC",
+  "uei": "GELNG3K35FA5",
+  "obligated_90d": 31845388.09,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "MRCY",
+  "recipient": "MERCURY SYSTEMS INC",
+  "uei": "J51ULX3CNCZ4",
+  "obligated_90d": 9595095.11,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "MRCY",
+  "recipient": "MERCURY SYSTEMS, INC.",
+  "uei": "JJRQMU3NZBV5",
+  "obligated_90d": 360000.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "MRCY",
+  "recipient": "PHYSICAL OPTICS CORPORATION",
+  "uei": "DG3AB4E8R4D8",
+  "obligated_90d": 189205.59,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "MRCY",
+  "recipient": "MERCURY SYSTEMS, INC.",
+  "uei": "FKEYGBAYJLH3",
+  "obligated_90d": -279891.64,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BWXT",
+  "recipient": "BWXT ORDNANCE TENNESSEE, INC.",
+  "uei": "MMACD85DT5D5",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BWXT",
+  "recipient": "BWXT ADVANCED TECHNOLOGIES LLC",
+  "uei": "UMBKD2WKD8N5",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "BWXT",
+  "recipient": "BWXT TECHNICAL SERVICES GROUP INC",
+  "uei": "PZDQCRZW7GJ3",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "PARSONS GOVERNMENT SERVICES INC.",
+  "uei": "NMBCAG1JBKL7",
+  "obligated_90d": 141392804.25,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "SPACE GROUND SYSTEM SOLUTIONS, INC.",
+  "uei": "H3RFVAELHB73",
+  "obligated_90d": 12123432.75,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "XATOR LLC",
+  "uei": "ZJFDNMA46LT9",
+  "obligated_90d": 6964119.15,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "PARSONS GOVERNMENT SERVICES INTERNATIONAL INC.",
+  "uei": "E8E4EKJKKJW7",
+  "obligated_90d": 4858189.87,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "MICHAEL BAKER INTERNATIONAL, INC.",
+  "uei": "KKJHM4ZCGC43",
+  "obligated_90d": 1617147.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "QRC, LLC",
+  "uei": "QLDPLL13BRK9",
+  "obligated_90d": 445800.86,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "MICHAEL BAKER INTERNATIONAL, INC.",
+  "uei": "QCP9FHXUYUF6",
+  "obligated_90d": 248128.33,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "PARSONS-COLAS UKP JV",
+  "uei": "ZECEB9SUEDD6",
+  "obligated_90d": 241135.7,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "POLARIS ALPHA ADVANCED SYSTEMS INC",
+  "uei": "CS7FLKH7S8C5",
+  "obligated_90d": 2765.31,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "MICHAEL BAKER INTERNATIONAL, INC.",
+  "uei": "JCMES5KRLLJ8",
+  "obligated_90d": 2500.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "MICHAEL BAKER INTERNATIONAL, INC.",
+  "uei": "ER96J4KYBRL3",
+  "obligated_90d": 500.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "MICHAEL BAKER INTERNATIONAL, INC.",
+  "uei": "FJQMSBGAVSR1",
+  "obligated_90d": 0.0,
+  "basis": "parent",
+  "source": "USAspending parent-recipient field (not checked against 10-K Ex.21)"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "PARSONS TECHNICAL SERVICES INC",
+  "uei": "HJ8PBEJHM4P3",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "PARSONS GOVERNMENT SERVICES INC",
+  "uei": "QJD7W4CUEN63",
+  "obligated_90d": 0.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "PARSONS GOVERNMENT SERVICES INC.",
+  "uei": "QHCNKN8YJWK5",
+  "obligated_90d": -2500.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ },
+ {
+  "ticker": "PSN",
+  "recipient": "PARSONS GOVERNMENT SERVICES INC",
+  "uei": "KZ9MPMDLR5R4",
+  "obligated_90d": -912687.0,
+  "basis": "name",
+  "source": "USAspending recipient legal name"
+ }
+]

@@ -1,0 +1,1363 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge"><script type="text/javascript">(window.NREUM||(NREUM={})).init={ajax:{deny_list:["bam.nr-data.net"]}};(window.NREUM||(NREUM={})).loader_config={licenseKey:"NRJS-ca42f4c7de69f15a096",applicationID:"1007283482",browserID:"1134451518"};;/*! For license information please see nr-loader-rum-1.323.0.min.js.LICENSE.txt */
+(()=>{var e={8122(e,t,r){"use strict";r.d(t,{a:()=>i});var n=r(944);function i(e,t){try{if(!e||"object"!=typeof e)return(0,n.R)(3);if(!t||"object"!=typeof t)return(0,n.R)(4);const r=Object.create(Object.getPrototypeOf(t),Object.getOwnPropertyDescriptors(t)),a=0===Object.keys(r).length?e:r;for(let s in a)if(void 0!==e[s])try{if(null===e[s]){r[s]=null;continue}Array.isArray(e[s])&&Array.isArray(t[s])?r[s]=Array.from(new Set([...e[s],...t[s]])):e[s]instanceof Map||e[s]instanceof Set||e[s]instanceof Date||e[s]instanceof RegExp?r[s]=e[s]:"object"==typeof e[s]&&null!==t[s]&&"object"==typeof t[s]?r[s]=i(e[s],t[s]):r[s]=e[s]}catch(e){r[s]||(0,n.R)(1,e)}return r}catch(e){(0,n.R)(2,e)}}},2555(e,t,r){"use strict";r.d(t,{f:()=>s});var n=r(384),i=r(8122);const a={beacon:n.NT.beacon,errorBeacon:n.NT.errorBeacon,licenseKey:void 0,applicationID:void 0,sa:void 0,queueTime:void 0,applicationTime:void 0,ttGuid:void 0,user:void 0,account:void 0,product:void 0,extra:void 0,jsAttributes:{},userAttributes:void 0,atts:void 0,transactionName:void 0,tNamePlain:void 0};function s(e){try{return!!e.licenseKey&&!!e.errorBeacon&&!!e.applicationID}catch(e){return!1}}r.d(t,["D",0,e=>(0,i.a)(e,a)])},7699(e,t,r){"use strict";var n=r(860);const i={[n.K7.logging]:!0,[n.K7.genericEvents]:!0,[n.K7.jserrors]:!0,[n.K7.ajax]:!0};r.d(t,["It",0,1e6,"KC",0,i,"qh",0,"SESSION_ERROR"])},9324(e,t,r){"use strict";r.d(t,["xv",0,"1.323.0"])},981(e,t,r){"use strict";r.d(t,["R",0,{AJAX:"AjaxRequest",PA:"PageAction",UA:"UserAction",BP:"BrowserPerformance",WS:"WebSocket",SPV:"SecurityPolicyViolation",JSE:"JavaScriptError",LOG:"Log",PVE:"PageView",PVT:"PageViewTiming",SR:"SessionReplay",ST:"SessionTrace",BI:"BrowserInteraction"}])},6154(e,t,r){"use strict";var n=r(1863);const i="undefined"!=typeof window&&!!window.document,a="undefined"!=typeof WorkerGlobalScope&&("undefined"!=typeof self&&self instanceof WorkerGlobalScope&&self.navigator instanceof WorkerNavigator||"undefined"!=typeof globalThis&&globalThis instanceof WorkerGlobalScope&&globalThis.navigator instanceof WorkerNavigator),s=i?window:"undefined"!=typeof WorkerGlobalScope&&("undefined"!=typeof self&&self instanceof WorkerGlobalScope&&self||"undefined"!=typeof globalThis&&globalThis instanceof WorkerGlobalScope&&globalThis),o=Boolean("hidden"===s?.document?.visibilityState),c=""+s?.location,u=/iPad|iPhone|iPod/.test(s.navigator?.userAgent),d=u&&"undefined"==typeof SharedWorker,l=((()=>{const e=s.navigator?.userAgent?.match(/Firefox[/\s](\d+\.\d+)/);Array.isArray(e)&&e.length>=2&&e[1]})(),Date.now()-(0,n.t)());r.d(t,["OF",0,u,"RI",0,i,"WN",0,l,"bv",0,a,"gm",0,s,"m",0,c,"mw",0,o,"sb",0,d,"zk",0,()=>{const e=s?.performance?.getEntriesByType?.("navigation")?.[0];if(e&&e.responseStart>0&&e.responseStart<s.performance.now())return e}])},3241(e,t,r){"use strict";r.d(t,{W:()=>i});var n=r(6154);function i(e={}){try{n.gm.dispatchEvent(new CustomEvent("newrelic",{detail:e}))}catch(e){}}},1687(e,t,r){"use strict";r.d(t,{Ak:()=>o,Ze:()=>u,x3:()=>c});var n=r(3241),i=r(3606),a=r(860),s=r(2646);function o(e,t){if(!e)return;const r={staged:!1,priority:a.P3[t]||0};e.runtime.drainRegistry.get(t)||e.runtime.drainRegistry.set(t,r)}function c(e,t){if(!e)return;const r=e.runtime.drainRegistry;r&&(r.get(t)&&r.delete(t),l(e,t,!1),r.size&&d(e))}function u(e,t="feature",r=!1){if(e){if(!e.runtime.drainRegistry.get(t)||r)return l(e,t);e.runtime.drainRegistry.get(t).staged=!0,d(e)}}function d(e){if(!e)return;const t=Array.from(e.runtime.drainRegistry);t.every(([e,t])=>t.staged)&&(t.sort((e,t)=>e[1].priority-t[1].priority),t.forEach(([t])=>{e.runtime.drainRegistry.delete(t),l(e,t)}))}function l(e,t,r=!0){if(!e)return;const a=e.ee,o=i.i.handlers;if(a&&!a.aborted&&a.backlog&&o){if((0,n.W)({type:"lifecycle",name:"drain",feature:t}),r){const e=a.backlog[t],r=o[t];if(r){for(let t=0;e&&t<e.length;++t)f(e[t],r);Object.entries(r).forEach(([e,t])=>{Object.values(t||{}).forEach(t=>{t[0]?.on&&t[0].context()instanceof s.y&&!t[0].listeners(e).includes(t[1])&&t[0].on(e,t[1])})})}}a.isolatedBacklog||delete o[t],a.backlog[t]=null,a.emit("drain-"+t,[])}}function f(e,t){var r=e[1];Object.values(t[r]||{}).forEach(t=>{var r=e[0];if(t[0]===r){var n=t[1],i=e[3],a=e[2];n.apply(i,a)}})}},7836(e,t,r){"use strict";var n=r(384),i=r(8990),a=r(2646),s=r(5607);const o="nr@context:".concat(s.W),c=function e(t,r){var n={},s={},d={},l=!1;try{l=16===r.length&&u.initializedAgents?.[r]?.runtime.isolatedBacklog}catch(e){}var f={on:p,addEventListener:p,removeEventListener:function(e,t){var r=n[e];if(!r)return;for(var i=0;i<r.length;i++)r[i]===t&&r.splice(i,1)},emit:function(e,r,n,i,a){!1!==a&&(a=!0);if(c.aborted&&!i)return;t&&a&&t.emit(e,r,n);var o=g(n);m(e).forEach(e=>{e.apply(o,r)});var u=v()[s[e]];u&&u.push([f,e,r,o]);return o},get:h,listeners:m,context:g,buffer:function(e,t){const r=v();if(t=t||"feature",f.aborted)return;Object.entries(e||{}).forEach(([e,n])=>{s[n]=t,t in r||(r[t]=[])})},abort:function(){f._aborted=!0,Object.keys(f.backlog).forEach(e=>{delete f.backlog[e]})},isBuffering:function(e){return!!v()[s[e]]},debugId:r,backlog:l?{}:t&&"object"==typeof t.backlog?t.backlog:{},isolatedBacklog:l};return Object.defineProperty(f,"aborted",{get:()=>{let e=f._aborted||!1;return e||(t&&(e=t.aborted),e)}}),f;function g(e){return e&&e instanceof a.y?e:e?(0,i.I)(e,o,()=>new a.y(o)):new a.y(o)}function p(e,t){n[e]=m(e).concat(t)}function m(e){return n[e]||[]}function h(t){return d[t]=d[t]||e(f,t)}function v(){return f.backlog}}(void 0,"globalEE"),u=(0,n.Zm)();u.ee||(u.ee=c),r.d(t,["P",0,o,"ee",0,c])},2646(e,t,r){"use strict";r.d(t,{y:()=>n});class n{constructor(e){this.contextId=e}}},9908(e,t,r){"use strict";r.d(t,{d:()=>n,p:()=>i});var n=r(7836).ee.get("handle");function i(e,t,r,i,a){a?(a.buffer([e],i),a.emit(e,t,r)):(n.buffer([e],i),n.emit(e,t,r))}},3606(e,t,r){"use strict";r.d(t,{i:()=>a});var n=r(9908);a.on=s;var i=a.handlers={};function a(e,t,r,a){s(a||n.d,i,e,t,r)}function s(e,t,r,i,a){a||(a="feature"),e||(e=n.d);var s=t[a]=t[a]||{};(s[r]=s[r]||[]).push([e,i])}},3878(e,t,r){"use strict";function n(e,t){return{capture:e,passive:!1,signal:t}}function i(e,t,r=!1,i){window.addEventListener(e,t,n(r,i))}function a(e,t,r=!1,i){document.addEventListener(e,t,n(r,i))}r.d(t,{DD:()=>a,jT:()=>n,sp:()=>i})},5607(e,t,r){"use strict";const n=(0,r(9566).bz)();r.d(t,["W",0,n])},9566(e,t,r){"use strict";r.d(t,{LA:()=>s,bz:()=>a});var n=r(6154);function i(e,t){return e?15&e[t]:16*Math.random()|0}function a(){const e=n.gm?.crypto||n.gm?.msCrypto;let t,r=0;return e&&e.getRandomValues&&(t=e.getRandomValues(new Uint8Array(30))),"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".split("").map(e=>"x"===e?i(t,r++).toString(16):"y"===e?(3&i()|8).toString(16):e).join("")}function s(e){const t=n.gm?.crypto||n.gm?.msCrypto;let r,a=0;t&&t.getRandomValues&&(r=t.getRandomValues(new Uint8Array(e)));const s=[];for(var o=0;o<e;o++)s.push(i(r,a++).toString(16));return s.join("")}},2614(e,t,r){"use strict";r.d(t,["BB",0,18e5,"Wt",0,"NRBA_SESSION::","iL",0,{SAME_TAB:"same-tab",CROSS_TAB:"cross-tab"},"tS",0,{STARTED:"session-started",PAUSE:"session-pause",RESET:"session-reset",RESUME:"session-resume",UPDATE:"session-update"},"wk",0,144e5])},1863(e,t,r){"use strict";function n(){return Math.floor(performance.now())}r.d(t,{t:()=>n})},944(e,t,r){"use strict";r.d(t,{R:()=>i});var n=r(3241);function i(e,t){"function"==typeof console.debug&&(console.debug("New Relic Warning: https://github.com/newrelic/newrelic-browser-agent/blob/main/docs/warning-codes.md#".concat(e),t),(0,n.W)({drained:null,type:"data",name:"warn",feature:"warn",data:{code:e,secondary:t}}))}},8990(e,t,r){"use strict";r.d(t,{I:()=>i});var n=Object.prototype.hasOwnProperty;function i(e,t,r){if(n.call(e,t))return e[t];var i=r();if(Object.defineProperty&&Object.keys)try{return Object.defineProperty(e,t,{value:i,writable:!0,enumerable:!1}),i}catch(e){}return e[t]=i,i}},6389(e,t,r){"use strict";function n(e,t=500,r={}){const n=r?.leading||!1;let i;return(...r)=>{n&&void 0===i&&(e.apply(this,r),i=setTimeout(()=>{i=clearTimeout(i)},t)),n||(clearTimeout(i),i=setTimeout(()=>{e.apply(this,r)},t))}}function i(e){let t=!1;return(...r)=>{t||(t=!0,e.apply(this,r))}}r.d(t,{J:()=>i,s:()=>n})},1910(e,t,r){"use strict";r.d(t,{i:()=>a});var n=r(944);const i=new Map;function a(...e){return e.every(e=>{if(i.has(e))return i.get(e);const t="function"==typeof e?e.toString():"",r=t.includes("[native code]"),a=t.includes("nrWrapper");return r||a||(0,n.R)(64,e?.name||t),i.set(e,r),r})}},5289(e,t,r){"use strict";r.d(t,{GG:()=>s,Qr:()=>c,sB:()=>o});var n=r(3878),i=r(6389);function a(){return"undefined"==typeof document||"complete"===document.readyState}function s(e,t){if(a())return e();const r=(0,i.J)(e),s=setInterval(()=>{a()&&(clearInterval(s),r())},500);(0,n.sp)("load",r,t)}function o(e){if(a())return e();(0,n.DD)("DOMContentLoaded",e)}function c(e){if(a())return e();(0,n.sp)("popstate",e)}},384(e,t,r){"use strict";r.d(t,{Zm:()=>c,bQ:()=>d,dV:()=>u,pV:()=>l});var n=r(6154),i=r(1863),a=r(944),s=r(1910);const o={beacon:"bam.nr-data.net",errorBeacon:"bam.nr-data.net"};function c(){return n.gm.NREUM||(n.gm.NREUM={}),void 0===n.gm.newrelic&&(n.gm.newrelic=n.gm.NREUM),n.gm.NREUM}function u(){let e=c();return e.o||(e.o={ST:n.gm.setTimeout,SI:n.gm.setImmediate||n.gm.setInterval,CT:n.gm.clearTimeout,XHR:n.gm.XMLHttpRequest,REQ:n.gm.Request,EV:n.gm.Event,PR:n.gm.Promise,MO:n.gm.MutationObserver,FETCH:n.gm.fetch,WS:n.gm.WebSocket},(0,s.i)(...Object.values(e.o))),e}function d(e,t){let r=c();r.initializedAgents??={},t.initializedAt={ms:(0,i.t)(),date:new Date},r.initializedAgents[e]=t,2===Object.keys(r.initializedAgents).length&&(0,a.R)(69)}function l(){return function(){let e=c();const t=e.info||{};e.info={beacon:o.beacon,errorBeacon:o.errorBeacon,...t}}(),function(){let e=c();const t=e.init||{};e.init={...t}}(),u(),function(){let e=c();const t=e.loader_config||{};e.loader_config={...t}}(),c()}r.d(t,["NT",0,o])},2843(e,t,r){"use strict";r.d(t,{G:()=>a,u:()=>i});var n=r(3878);function i(e,t=!1,r,i){(0,n.DD)("visibilitychange",function(){if(t)return void("hidden"===document.visibilityState&&e());e(document.visibilityState)},r,i)}function a(e,t,r){(0,n.sp)("pagehide",e,t,r)}},9300(e,t,r){"use strict";r(860).K7.ajax;r.d(t,["mo",0,{NONE:"none",FAILURES:"failures",ALL:"all"}])},3969(e,t,r){"use strict";const n=r(860).K7.metrics;r.d(t,["TZ",0,n,"XG",0,"storeEventMetrics","xV",0,"storeSupportabilityMetrics"])},6630(e,t,r){"use strict";const n=r(860).K7.pageViewEvent;r.d(t,["T",0,n])},782(e,t,r){"use strict";const n=r(860).K7.pageViewTiming;r.d(t,["T",0,n])},4234(e,t,r){"use strict";r.d(t,{W:()=>i});var n=r(1687);class i{constructor(e,t){this.agentRef=e,this.ee=e?.ee,this.featureName=t,this.blocked=!1}deregisterDrain(){(0,n.x3)(this.agentRef,this.featureName)}}},7767(e,t,r){"use strict";var n=r(6154);r.d(t,["V",0,e=>n.RI&&!0===e?.privacy.cookies_enabled])},8362(e,t,r){"use strict";r.d(t,{d:()=>a});var n=r(9566),i=r(1741);class a extends i.W{agentIdentifier=(0,n.LA)(16)}},1741(e,t,r){"use strict";r.d(t,{W:()=>a});var n=r(944),i=r(4261);class a{#e(e,...t){if(this[e]!==a.prototype[e])return this[e](...t);(0,n.R)(35,e)}addPageAction(e,t){return this.#e(i.hG,e,t)}register(e){return this.#e(i.eY,e)}recordCustomEvent(e,t){return this.#e(i.fF,e,t)}setPageViewName(e,t){return this.#e(i.Fw,e,t)}setCustomAttribute(e,t,r){return this.#e(i.cD,e,t,r)}noticeError(e,t){return this.#e(i.o5,e,t)}setUserId(e,t=!1){return this.#e(i.Dl,e,t)}setApplicationVersion(e){return this.#e(i.nb,e)}setErrorHandler(e){return this.#e(i.bt,e)}addRelease(e,t){return this.#e(i.k6,e,t)}log(e,t){return this.#e("log",e,t)}start(){return this.#e("start")}finished(e){return this.#e(i.BL,e)}recordReplay(){return this.#e(i.CH)}pauseReplay(){return this.#e(i.Tb)}addToTrace(e){return this.#e(i.U2,e)}setCurrentRouteName(e){return this.#e(i.PA,e)}interaction(e){return this.#e(i.dT,e)}wrapLogger(e,t,r){return this.#e(i.Wb,e,t,r)}measure(e,t){return this.#e(i.V1,e,t)}consent(e){return this.#e(i.Pv,e)}}},4261(e,t,r){"use strict";r.d(t,["BL",0,"finished","CH",0,"recordReplay","Dl",0,"setUserId","Fw",0,"setPageViewName","PA",0,"setCurrentRouteName","Pv",0,"consent","Tb",0,"pauseReplay","U2",0,"addToTrace","V1",0,"measure","Wb",0,"wrapLogger","bt",0,"setErrorHandler","cD",0,"setCustomAttribute","dT",0,"interaction","eY",0,"register","fF",0,"recordCustomEvent","hG",0,"addPageAction","k6",0,"addRelease","nb",0,"setApplicationVersion","o5",0,"noticeError"])},1738(e,t,r){"use strict";r.d(t,{U:()=>l,Y:()=>d});var n=r(3241),i=r(9908),a=r(1863),s=r(944),o=r(3969),c=r(8362),u=r(860);function d(e,t,r,a){const d=a||r;!d||d[e]&&d[e]!==c.d.prototype[e]||(d[e]=function(){(0,i.p)(o.xV,["API/"+e+"/called"],void 0,u.K7.metrics,r.ee),(0,n.W)({drained:!!r.runtime?.activatedFeatures,type:"data",name:"api",feature:"api-"+e,data:{}});try{return t.apply(this,arguments)}catch(e){(0,s.R)(23,e)}})}function l(e,t,r,n,s){const o=e.info;null===r?delete o.jsAttributes[t]:o.jsAttributes[t]=r,(s||null===r)&&(0,i.p)("api-"+n,[(0,a.t)(),t,r],void 0,"session",e.ee)}},8374(e,t,r){r.nc=(()=>{try{return document?.currentScript?.nonce}catch(e){}return""})()},860(e,t,r){"use strict";const n="events",i="jserrors",a="browser/blobs",s="browser/logs",o={ajax:"ajax",genericEvents:"generic_events",jserrors:i,logging:"logging",metrics:"metrics",pageAction:"page_action",pageViewEvent:"page_view_event",pageViewTiming:"page_view_timing",sessionReplay:"session_replay",sessionTrace:"session_trace",softNav:"soft_navigations"},c={[o.pageViewEvent]:1,[o.pageViewTiming]:2,[o.metrics]:3,[o.jserrors]:4,[o.softNav]:5,[o.ajax]:6,[o.sessionTrace]:7,[o.sessionReplay]:8,[o.logging]:9,[o.genericEvents]:10},u={[o.pageViewEvent]:"rum",[o.pageViewTiming]:n,[o.ajax]:n,[o.softNav]:n,[o.metrics]:i,[o.jserrors]:i,[o.sessionTrace]:a,[o.sessionReplay]:a,[o.logging]:s,[o.genericEvents]:"ins"};r.d(t,["$J",0,u,"K7",0,o,"P3",0,c,"XX",0,i,"Yy",0,s,"df",0,a,"hg",0,"connect"])}};const t={};function r(n){const i=t[n];if(void 0!==i)return i.exports;const a=t[n]={exports:{}};return e[n](a,a.exports,r),a.exports}r.m=e,r.d=(e,t)=>{if(Array.isArray(t))for(var n=0;n<t.length;){var i=t[n++],a=t[n++];r.o(e,i)?0===a&&n++:0===a?Object.defineProperty(e,i,{enumerable:!0,value:t[n++]}):Object.defineProperty(e,i,{enumerable:!0,get:a})}else for(var i in t)r.o(t,i)&&!r.o(e,i)&&Object.defineProperty(e,i,{enumerable:!0,get:t[i]})},r.f={},r.e=e=>Promise.all(Object.keys(r.f).reduce((t,n)=>(r.f[n](e,t),t),[])),r.u=e=>"nr-rum-1.323.0.min.js",r.o=(e,t)=>Object.prototype.hasOwnProperty.call(e,t),(()=>{const e={},t="NRBA-1.323.0.PROD:";r.l=(n,i,a,s)=>{if(e[n])return void e[n].push(i);let o,c;if(void 0!==a){const e=document.getElementsByTagName("script");for(var u=0;u<e.length;u++){const r=e[u];if(r.getAttribute("src")==n||r.getAttribute("data-webpack")==t+a){o=r;break}}}if(!o){c=!0;var d={296:"sha512-zhTI1o3vPu0UcYWUELiLeb9P46+LBW0K7R4KO/PafMc68L5tJ2mSHyvZtcNeG9Cw/PTZstuo62K1wwaoAsHdXQ=="};o=document.createElement("script"),o.charset="utf-8",r.nc&&o.setAttribute("nonce",r.nc),o.setAttribute("data-webpack",t+a),o.src=n,0!==o.src.indexOf(window.location.origin+"/")&&(o.crossOrigin="anonymous"),d[s]&&(o.integrity=d[s])}e[n]=[i];const l=(t,r)=>{o.onerror=o.onload=null,clearTimeout(f);const i=e[n];if(delete e[n],o.parentNode?.removeChild(o),i?.forEach(e=>e(r)),t)return t(r)},f=setTimeout(l.bind(null,void 0,{type:"timeout",target:o}),12e4);o.onerror=l.bind(null,o.onerror),o.onload=l.bind(null,o.onload),c&&document.head.appendChild(o)}})(),r.r=e=>{Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},r.p="https://js-agent.newrelic.com/",(()=>{const e={374:0,840:0};r.f.j=(t,n)=>{let i=r.o(e,t)?e[t]:void 0;if(0!==i)if(i)n.push(i[2]);else{const a=new Promise((r,n)=>i=e[t]=[r,n]);n.push(i[2]=a);const s=r.p+r.u(t),o=new Error,c=n=>{if(r.o(e,t)&&(i=e[t],0!==i&&(e[t]=void 0),i)){const e=n&&("load"===n.type?"missing":n.type),r=n&&n.target&&n.target.src;o.message="Loading chunk "+t+" failed: ("+e+": "+r+")",o.name="ChunkLoadError",o.type=e,o.request=r,i[1](o)}};r.l(s,c,"chunk-"+t,t)}};const t=(t,n)=>{let[i,a,s]=n;var o,c,u=0;if(i.some(t=>0!==e[t])){for(o in a)r.o(a,o)&&(r.m[o]=a[o]);if(s)s(r)}for(t&&t(n);u<i.length;u++)c=i[u],r.o(e,c)&&e[c]&&e[c][0](),e[c]=0},n=self["webpackChunk:NRBA-1.323.0.PROD"]=self["webpackChunk:NRBA-1.323.0.PROD"]||[];n.forEach(t.bind(null,0)),n.push=t.bind(null,n.push.bind(n))})(),(()=>{"use strict";r(8374);var e=r(8362),t=r(860);const n=Object.values(t.K7);var i=r(384),a=r(1741);var s=r(2555),o=r(981);t.K7.genericEvents,o.R.PA,o.R.UA,o.R.BP;const c={RESOURCES:"experimental.resources",REGISTER:"register"};var u=r(9300);const d=e=>{if(!e||"string"!=typeof e)return!1;try{document.createDocumentFragment().querySelector(e)}catch{return!1}return!0};var l=r(2614),f=r(944),g=r(8122);const p="[data-nr-mask]",m=e=>(0,g.a)(e,(()=>{const e={feature_flags:[],experimental:{register:!1,resources:!1,iframe_bridge:!1,iframe_domains:[]},mask_selector:"*",block_selector:"[data-nr-block]",mask_input_options:{color:!1,date:!1,"datetime-local":!1,email:!1,month:!1,number:!1,range:!1,search:!1,tel:!1,text:!1,time:!1,url:!1,week:!1,textarea:!1,select:!1,password:!0}};return{ajax:{deny_list:void 0,block_internal:!0,enabled:!0,autoStart:!0,capture_payloads:u.mo.NONE},api:{register:{get enabled(){return e.feature_flags.includes(c.REGISTER)||e.experimental.register},set enabled(t){e.experimental.register=t},duplicate_data_to_container:!1,get allow_iframe_bridge(){return e.feature_flags.includes(c.IFRAME_BRIDGE)||e.experimental.iframe_bridge},set allow_iframe_bridge(t){e.experimental.iframe_bridge=t},get iframe_domains(){return e.experimental.iframe_domains},set iframe_domains(t){Array.isArray(t)?e.experimental.iframe_domains=t:(0,f.R)(1,t)}}},browser_consent_mode:{enabled:!1},distributed_tracing:{enabled:void 0,exclude_newrelic_header:void 0,cors_use_newrelic_header:void 0,cors_use_tracecontext_headers:void 0,allowed_origins:void 0},get feature_flags(){return e.feature_flags},set feature_flags(t){e.feature_flags=t},generic_events:{enabled:!0,autoStart:!0},harvest:{interval:30},jserrors:{enabled:!0,autoStart:!0},logging:{enabled:!0,autoStart:!0},metrics:{enabled:!0,autoStart:!0},obfuscate:void 0,page_action:{enabled:!0},page_view_event:{enabled:!0,autoStart:!0},page_view_timing:{enabled:!0,autoStart:!0},performance:{capture_marks:!1,capture_measures:!1,capture_detail:!0,resources:{get enabled(){return e.feature_flags.includes(c.RESOURCES)||e.experimental.resources},set enabled(t){e.experimental.resources=t},asset_types:[],first_party_domains:[],ignore_newrelic:!0}},privacy:{cookies_enabled:!0},proxy:{assets:void 0,beacon:void 0},session:{expiresMs:l.wk,inactiveMs:l.BB},session_replay:{autoStart:!0,enabled:!1,preload:!1,sampling_rate:10,error_sampling_rate:100,collect_fonts:!1,inline_images:!1,fix_stylesheets:!0,mask_all_inputs:!0,get mask_text_selector(){return e.mask_selector},set mask_text_selector(t){d(t)?e.mask_selector="".concat(t,",").concat(p):""===t||null===t?e.mask_selector=p:(0,f.R)(5,t)},get block_class(){return"nr-block"},get ignore_class(){return"nr-ignore"},get mask_text_class(){return"nr-mask"},get block_selector(){return e.block_selector},set block_selector(t){d(t)?e.block_selector+=",".concat(t):""!==t&&(0,f.R)(6,t)},get mask_input_options(){return e.mask_input_options},set mask_input_options(t){t&&"object"==typeof t?e.mask_input_options={...t,password:!0}:(0,f.R)(7,t)}},session_trace:{enabled:!0,autoStart:!0},soft_navigations:{enabled:!0,autoStart:!0},ssl:void 0,user_actions:{enabled:!0,elementAttributes:["id","className","tagName","type"]},web_sockets:{enabled:!1}}})());var h=r(6154),v=r(9324);let b=0;const y={buildEnv:"PROD",distMethod:"CDN",version:v.xv,originTime:h.WN},_={consented:!1},w={activatedFeatures:void 0,appMetadata:{},configured:!1,get consented(){return this.session?.state?.consent||_.consented},set consented(e){_.consented=e},customTransaction:void 0,denyList:[],disabled:!1,drainRegistry:new Map,connector:void 0,harvester:void 0,v2Target:void 0,isolatedBacklog:!1,isRecording:!1,loaderType:void 0,maxBytes:3e4,obfuscator:void 0,onerror:void 0,ptid:void 0,releaseIds:{},session:void 0,timeKeeper:void 0,registeredEntities:[],jsAttributesMetadata:{bytes:0},get harvestCount(){return++b},listeningForIframeMessages:!1},R="BA";var A=r(7836),x=r(3241);const E={accountID:void 0,trustKey:void 0,agentID:void 0,licenseKey:void 0,applicationID:void 0,xpid:void 0};var S=r(9908);const k="newrelic-iframe-";function T(e,t={},n,o){let{init:c,info:u,loader_config:d,runtime:l={},exposed:f=!0}=t;if(!u){const e=(0,i.pV)();c=e.init,u=e.info,d=e.loader_config}var p;e.init=m(c||{}),e.loader_config=(p=d||{},(0,g.a)(p,E)),u.jsAttributes??={},h.bv&&(u.jsAttributes.isWorker=!0),e.info=(0,s.D)(u);const v=e.init;e.runtime??=(e=>{const t=(0,g.a)(e,w),r=Object.keys(y).reduce((e,t)=>(e[t]={value:y[t],writable:!1,configurable:!0,enumerable:!0},e),{});return Object.defineProperties(t,r)})(l),e.runtime.v2Target??={type:R,instance:e.agentIdentifier,get id(){return e.runtime.appMetadata?.agents?.[0]?.entityGuid},get attributes(){return{"entity.guid":this.id,appId:e.info.applicationID}}},v.proxy.assets&&(e=>{const t=e.startsWith("http");e+="/",r.p=t?e:"https://"+e})(v.proxy.assets),e.runtime.configured||(Object.defineProperty(e,"beacons",{get:()=>[e.info.beacon,e.info.errorBeacon,e.init.proxy.assets,e.init.proxy.beacon].filter(Boolean)}),Object.defineProperty(e.runtime,"denyList",{get:()=>[...e.init.ajax.deny_list||[],...e.init.ajax.block_internal?e.beacons:[]]}),e.runtime.ptid=e.agentIdentifier,function(e){const t=(0,i.pV)();Object.getOwnPropertyNames(a.W.prototype).forEach(r=>{const n=a.W.prototype[r];if("function"!=typeof n||"constructor"===n)return;let i=t[r];e[r]&&!1!==e.exposed&&"micro-agent"!==e.runtime?.loaderType&&(t[r]=(...t)=>{const n=e[r](...t);return i?i(...t):n})})}(e),e.runtime.loaderType=n,e.ee=A.ee.get(e.agentIdentifier),e.exposed=f,(0,x.W)({drained:!!e.runtime.activatedFeatures,type:"lifecycle",name:"initialize",feature:void 0,data:e.config}),e.init.api.register.allow_iframe_bridge&&h.gm.addEventListener("message",t=>{"string"==typeof t.data?.type&&t.data.type.startsWith(k)&&(0,S.p)("iframe-message",[t],void 0,"IFRAME",e.ee)}),e.runtime.configured=!0)}var j=r(1863),P=r(4261),N=r(1738);var O=r(1687),M=r(4234),I=r(5289),D=r(7767);function V(e){return!!(0,i.dV)().o.MO&&(0,D.V)(e)&&!0===e?.session_trace.enabled}var W=r(6389),B=r(7699);const C=new WeakSet,K=new WeakMap;class U extends M.W{constructor(e,t){super(e,t),this.abortHandler=void 0,this.featAggregate=void 0,this.loadedSuccessfully=void 0,this.onAggregateImported=new Promise(e=>{this.loadedSuccessfully=e}),this.deferred=Promise.resolve(),!1===e.init[this.featureName].autoStart?this.deferred=new Promise((t,r)=>{this.ee.on("manual-start-all",(0,W.J)(()=>{(0,O.Ak)(e,this.featureName),t()}))}):(0,O.Ak)(e,t)}importAggregator(e,t,n={}){if(this.featAggregate)return;const i=async()=>{if(await this.deferred,this.#t(e),!(0,s.f)(e.info))return(0,f.R)(43),e.ee.abort(),void this.loadedSuccessfully(!1);try{await async function(e,t,n){if(K.has(e))return K.get(e);const i=(async()=>{if((0,D.V)(e.init))try{const{setupAgentSession:t}=await r.e(296).then(r.bind(r,1768));t(e)}catch(e){(0,f.R)(20,e),t.emit("internal-error",[e]),(0,S.p)(B.qh,[e],void 0,n,t)}if(e.init.api.register.allow_iframe_bridge)try{const{setupIframeMFEMessageListener:t}=await Promise.resolve().then(function(){const e=new Error("Cannot find module '../../loaders/configure/iframe-message-handler'");throw e.code="MODULE_NOT_FOUND",e});t(e)}catch(e){(0,f.R)(23,e)}const[{Connector:i},{Harvester:a}]=await Promise.all([r.e(296).then(r.bind(r,6589)),r.e(296).then(r.bind(r,5237))]);e.runtime.connector=new i(e),e.runtime.harvester=new a(e);const s=Object.values(e.features).filter(t=>e.runtime.drainRegistry.has(t.featureName));Promise.all(s.map(e=>e.onAggregateImported)).then(()=>e.runtime.harvester.startTimer())})();K.set(e,i),await i}(e,this.ee,this.featureName)}catch(e){return(0,f.R)(79,e),this.ee.abort(),void this.loadedSuccessfully(!1)}try{if(!this.#r(this.featureName,e.runtime.session,e.init))return this.abortHandler?.(),(0,O.Ze)(this.agentRef,this.featureName),void this.loadedSuccessfully(!1);const{Aggregate:r}=await t();this.featAggregate=new r(e,n),e.runtime.harvester.initializedAggregates.push(this.featAggregate),this.loadedSuccessfully(!0)}catch(e){(0,f.R)(34,e),this.abortHandler?.(),(0,O.Ze)(this.agentRef,this.featureName,!0),this.loadedSuccessfully(!1)}};h.RI?(0,I.GG)(()=>i(),!0):i()}#r(e,r,n){if(this.blocked)return!1;switch(e){case t.K7.sessionReplay:return V(n)&&!!r;case t.K7.sessionTrace:return!!r;default:return!0}}#t(e){if(!C.has(e)&&(C.add(e),!(0,s.f)(e.info))){const t=(0,i.pV)();let r={...t.info?.jsAttributes};try{r={...r,...e.info?.jsAttributes}}catch(e){}T(e,{...t,info:{...t.info,jsAttributes:r},runtime:e.runtime},e.runtime.loaderType)}}}var L=r(6630);class F extends U{static featureName=L.T;constructor(e){var t;super(e,L.T),this.setupInspectionEvents(),t=e,(0,N.Y)(P.Fw,function(e,r){"string"==typeof e&&("/"!==e.charAt(0)&&(e="/"+e),t.runtime.customTransaction=(r||"http://custom.transaction")+e,(0,S.p)("api-"+P.Fw,[(0,j.t)()],void 0,void 0,t.ee))},t),this.importAggregator(e,()=>e.init.feature_flags.includes("rum_v2")?r.e(296).then(r.bind(r,908)):r.e(296).then(r.bind(r,7927)))}setupInspectionEvents(){const e=(e,t)=>{e&&(0,x.W)({timeStamp:e.timeStamp,loaded:"complete"===e.target.readyState,type:"window",name:t,data:e.target.location+""})};(0,I.sB)(t=>{e(t,"DOMContentLoaded")}),(0,I.GG)(t=>{e(t,"load")}),(0,I.Qr)(t=>{e(t,"navigate")}),this.ee.on(l.tS.UPDATE,(e,t)=>{(0,x.W)({type:"lifecycle",name:"session",data:t})})}}class G extends e.d{constructor(e){var t;(super(),h.gm)?(this.features={},(0,i.bQ)(this.agentIdentifier,this),this.desiredFeatures=new Set(e.features||[]),this.desiredFeatures.add(F),T(this,e,e.loaderType||"agent"),t=this,(0,N.Y)(P.cD,function(e,r,n=!1){if("string"==typeof e){if(["string","number","boolean"].includes(typeof r)||null===r)return(0,N.U)(t,e,r,P.cD,n);(0,f.R)(40,typeof r)}else(0,f.R)(39,typeof e)},t),function(e){(0,N.Y)(P.Dl,function(t,r=!1){if("string"!=typeof t&&null!==t)return void(0,f.R)(41,typeof t);const n=e.info.jsAttributes["enduser.id"];r&&null!=n&&n!==t?(0,S.p)("api-setUserIdAndResetSession",[t],void 0,"session",e.ee):(0,N.U)(e,"enduser.id",t,P.Dl,!0)},e)}(this),function(e){(0,N.Y)(P.nb,function(t){if("string"==typeof t||null===t)return(0,N.U)(e,"application.version",t,P.nb,!1);(0,f.R)(42,typeof t)},e)}(this),function(e){(0,N.Y)("start",function(){e.ee.emit("manual-start-all")},e)}(this),function(e){(0,N.Y)(P.Pv,function(t=!0){if("boolean"==typeof t){if((0,S.p)("api-"+P.Pv,[t],void 0,"session",e.ee),e.runtime.consented=t,t){const t=e.features.page_view_event;t.onAggregateImported.then(e=>{const r=t.featAggregate;e&&!r.sentRum&&r.sendRum?.()})}}else(0,f.R)(65,typeof t)},e)}(this),this.run()):(0,f.R)(21)}get config(){return{info:this.info,init:this.init,loader_config:this.loader_config,runtime:this.runtime}}get api(){return this}run(){try{const e=function(e){const t={};return n.forEach(r=>{t[r]=!!e[r]?.enabled}),t}(this.init),r=[...this.desiredFeatures],i=this.init.feature_flags.includes("rum_v2");r.sort((e,r)=>t.P3[e.featureName]-t.P3[r.featureName]),r.forEach(r=>{if(!e[r.featureName]&&(i||r.featureName!==t.K7.pageViewEvent))return;const n=function(e){switch(e){case t.K7.ajax:return[t.K7.jserrors];case t.K7.sessionTrace:return[t.K7.ajax,t.K7.pageViewEvent];case t.K7.sessionReplay:return[t.K7.sessionTrace];case t.K7.pageViewTiming:return[t.K7.pageViewEvent];default:return[]}}(r.featureName).filter(e=>!(e in this.features));n.length>0&&(0,f.R)(36,{targetFeature:r.featureName,missingDependencies:n}),this.features[r.featureName]=new r(this)})}catch(e){(0,f.R)(22,e);for(const e in this.features)this.features[e].abortHandler?.();const t=(0,i.Zm)();delete t.initializedAgents[this.agentIdentifier]?.features,delete this.sharedAggregator;return t.ee.get(this.agentIdentifier).abort(),!1}}}var H=r(2843),z=r(782);class Y extends U{static featureName=z.T;constructor(e){super(e,z.T),h.RI&&((0,H.u)(()=>(0,S.p)("docHidden",[(0,j.t)()],void 0,z.T,this.ee),!0),(0,H.G)(()=>(0,S.p)("winPagehide",[(0,j.t)()],void 0,z.T,this.ee)),this.importAggregator(e,()=>r.e(296).then(r.bind(r,9981))))}}var Z=r(3969);class q extends U{static featureName=Z.TZ;constructor(e){super(e,Z.TZ),this.importAggregator(e,()=>r.e(296).then(r.bind(r,9623)))}}new G({features:[F,Y,q],loaderType:"lite"})})()})();</script>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Kopernik Global Investors | Steve Rosenthal, Analyst</title>
+	<link rel="profile" href="https://gmpg.org/xfn/11" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link type="text/css" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i" media="all" />
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO plugin v26.4 - https://yoast.com/wordpress/plugins/seo/ -->
+	<meta name="description" content="Steve Rosenthal is an analyst covering the energy sector at Kopernik. He has been in the investment industry since 1992." />
+	<link rel="canonical" href="https://www.kopernikglobal.com/people/stephen-rosenthal/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Kopernik Global Investors | Steve Rosenthal, Analyst" />
+	<meta property="og:description" content="Steve Rosenthal is an analyst covering the energy sector at Kopernik. He has been in the investment industry since 1992." />
+	<meta property="og:url" content="https://www.kopernikglobal.com/people/stephen-rosenthal/" />
+	<meta property="og:site_name" content="Kopernik Global Investors, LLC" />
+	<meta property="article:modified_time" content="2025-06-30T14:33:56+00:00" />
+	<meta property="og:image" content="https://www.kopernikglobal.com/wp-content/uploads/2013/10/BW-Rosenthal.jpg" />
+	<meta property="og:image:width" content="678" />
+	<meta property="og:image:height" content="847" />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:label1" content="Est. reading time" />
+	<meta name="twitter:data1" content="1 minute" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.kopernikglobal.com/people/stephen-rosenthal/","url":"https://www.kopernikglobal.com/people/stephen-rosenthal/","name":"Kopernik Global Investors | Steve Rosenthal, Analyst","isPartOf":{"@id":"https://www.kopernikglobal.com/#website"},"primaryImageOfPage":{"@id":"https://www.kopernikglobal.com/people/stephen-rosenthal/#primaryimage"},"image":{"@id":"https://www.kopernikglobal.com/people/stephen-rosenthal/#primaryimage"},"thumbnailUrl":"https://www.kopernikglobal.com/wp-content/uploads/2013/10/BW-Rosenthal.jpg","datePublished":"2024-02-12T07:46:11+00:00","dateModified":"2025-06-30T14:33:56+00:00","description":"Steve Rosenthal is an analyst covering the energy sector at Kopernik. He has been in the investment industry since 1992.","breadcrumb":{"@id":"https://www.kopernikglobal.com/people/stephen-rosenthal/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https://www.kopernikglobal.com/people/stephen-rosenthal/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https://www.kopernikglobal.com/people/stephen-rosenthal/#primaryimage","url":"https://www.kopernikglobal.com/wp-content/uploads/2013/10/BW-Rosenthal.jpg","contentUrl":"https://www.kopernikglobal.com/wp-content/uploads/2013/10/BW-Rosenthal.jpg","width":678,"height":847,"caption":"stephen rosenthal"},{"@type":"BreadcrumbList","@id":"https://www.kopernikglobal.com/people/stephen-rosenthal/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kopernikglobal.com/"},{"@type":"ListItem","position":2,"name":"Stephen Rosenthal, CFA"}]},{"@type":"WebSite","@id":"https://www.kopernikglobal.com/#website","url":"https://www.kopernikglobal.com/","name":"Kopernik Global Investors","description":"Kopernik Global Investors","publisher":{"@id":"https://www.kopernikglobal.com/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.kopernikglobal.com/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https://www.kopernikglobal.com/#organization","name":"Kopernik Global Investors","url":"https://www.kopernikglobal.com/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https://www.kopernikglobal.com/#/schema/logo/image/","url":"https://www.kopernikglobal.com/wp-content/uploads/2024/01/logo.png","contentUrl":"https://www.kopernikglobal.com/wp-content/uploads/2024/01/logo.png","width":600,"height":184,"caption":"Kopernik Global Investors"},"image":{"@id":"https://www.kopernikglobal.com/#/schema/logo/image/"}}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//ajax.googleapis.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel="alternate" type="application/rss+xml" title="Kopernik Global Investors, LLC &raquo; Feed" href="https://www.kopernikglobal.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Kopernik Global Investors, LLC &raquo; Comments Feed" href="https://www.kopernikglobal.com/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.kopernikglobal.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.kopernikglobal.com%2Fpeople%2Fstephen-rosenthal%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.kopernikglobal.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.kopernikglobal.com%2Fpeople%2Fstephen-rosenthal%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<link rel='stylesheet' id='editorskit-frontend-css' href='https://www.kopernikglobal.com/wp-content/plugins/block-options/build/style.build.css?ver=new' media='all' />
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--foreground: #000000;--wp--preset--color--background: var(--main-theme-background_color);--wp--preset--color--primary: var(--main-theme-primary-color);--wp--preset--color--secondary: var(--main-theme-secondary_color);--wp--preset--color--tertiary: var(--main-theme-tertiary_color);--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--gradient--vertical-secondary-to-tertiary: linear-gradient(to bottom,var(--wp--preset--color--secondary) 0%,var(--wp--preset--color--tertiary) 100%);--wp--preset--gradient--vertical-secondary-to-background: linear-gradient(to bottom,var(--wp--preset--color--secondary) 0%,var(--wp--preset--color--background) 100%);--wp--preset--gradient--vertical-tertiary-to-background: linear-gradient(to bottom,var(--wp--preset--color--tertiary) 0%,var(--wp--preset--color--background) 100%);--wp--preset--gradient--diagonal-primary-to-foreground: linear-gradient(to bottom right,var(--wp--preset--color--primary) 0%,var(--wp--preset--color--foreground) 100%);--wp--preset--gradient--diagonal-secondary-to-background: linear-gradient(to bottom right,var(--wp--preset--color--secondary) 50%,var(--wp--preset--color--background) 50%);--wp--preset--gradient--diagonal-background-to-secondary: linear-gradient(to bottom right,var(--wp--preset--color--background) 50%,var(--wp--preset--color--secondary) 50%);--wp--preset--gradient--diagonal-tertiary-to-background: linear-gradient(to bottom right,var(--wp--preset--color--tertiary) 50%,var(--wp--preset--color--background) 50%);--wp--preset--gradient--diagonal-background-to-tertiary: linear-gradient(to bottom right,var(--wp--preset--color--background) 50%,var(--wp--preset--color--tertiary) 50%);--wp--preset--font-size--small: 1rem;--wp--preset--font-size--medium: 1.125rem;--wp--preset--font-size--large: 1.75rem;--wp--preset--font-size--x-large: clamp(1.75rem, 3vw, 2.25rem);--wp--preset--font-family--system-font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;--wp--preset--font-family--source-serif-pro: "Source Serif Pro", serif;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);--wp--custom--spacing--small: max(1.25rem, 5vw);--wp--custom--spacing--medium: clamp(2rem, 8vw, calc(4 * var(--wp--style--block-gap)));--wp--custom--spacing--large: clamp(4rem, 10vw, 8rem);--wp--custom--spacing--outer: var(--wp--custom--spacing--small, 1.25rem);--wp--custom--typography--font-size--huge: clamp(2.25rem, 4vw, 2.75rem);--wp--custom--typography--font-size--gigantic: clamp(2.75rem, 6vw, 3.25rem);--wp--custom--typography--font-size--colossal: clamp(3.25rem, 8vw, 6.25rem);--wp--custom--typography--line-height--tiny: 1.15;--wp--custom--typography--line-height--small: 1.2;--wp--custom--typography--line-height--medium: 1.4;--wp--custom--typography--line-height--normal: 1.6;}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 650px;--wp--style--global--wide-size: 1000px; }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: 1.5rem; margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: 1.5rem; }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: 1.5rem;margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: 1.5rem;margin-block-end: 0;}:root :where(.is-layout-flex){gap: 1.5rem;}:root :where(.is-layout-grid){gap: 1.5rem;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{background-color: var(--wp--preset--color--background);color: var(--wp--preset--color--foreground);font-family: var(--wp--preset--font-family--system-font);font-size: var(--wp--preset--font-size--medium);line-height: var(--wp--custom--typography--line-height--normal);padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}a:where(:not(.wp-element-button)){color: var(--wp--preset--color--foreground);}h1{font-family: var(--wp--preset--font-family--source-serif-pro);font-size: var(--wp--custom--typography--font-size--colossal);font-weight: 300;line-height: var(--wp--custom--typography--line-height--tiny);}h2{font-family: var(--wp--preset--font-family--source-serif-pro);font-size: var(--wp--custom--typography--font-size--gigantic);font-weight: 300;line-height: var(--wp--custom--typography--line-height--small);}h3{font-family: var(--wp--preset--font-family--source-serif-pro);font-size: var(--wp--custom--typography--font-size--huge);font-weight: 300;line-height: var(--wp--custom--typography--line-height--tiny);}h4{font-family: var(--wp--preset--font-family--source-serif-pro);font-size: var(--wp--preset--font-size--x-large);font-weight: 300;line-height: var(--wp--custom--typography--line-height--tiny);}h5{font-family: var(--wp--preset--font-family--system-font);font-size: var(--wp--preset--font-size--medium);font-weight: 700;line-height: var(--wp--custom--typography--line-height--normal);text-transform: uppercase;}h6{font-family: var(--wp--preset--font-family--system-font);font-size: var(--wp--preset--font-size--medium);font-weight: 400;line-height: var(--wp--custom--typography--line-height--normal);text-transform: uppercase;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-foreground-color{color: var(--wp--preset--color--foreground) !important;}.has-background-color{color: var(--wp--preset--color--background) !important;}.has-primary-color{color: var(--wp--preset--color--primary) !important;}.has-secondary-color{color: var(--wp--preset--color--secondary) !important;}.has-tertiary-color{color: var(--wp--preset--color--tertiary) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-foreground-background-color{background-color: var(--wp--preset--color--foreground) !important;}.has-background-background-color{background-color: var(--wp--preset--color--background) !important;}.has-primary-background-color{background-color: var(--wp--preset--color--primary) !important;}.has-secondary-background-color{background-color: var(--wp--preset--color--secondary) !important;}.has-tertiary-background-color{background-color: var(--wp--preset--color--tertiary) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-foreground-border-color{border-color: var(--wp--preset--color--foreground) !important;}.has-background-border-color{border-color: var(--wp--preset--color--background) !important;}.has-primary-border-color{border-color: var(--wp--preset--color--primary) !important;}.has-secondary-border-color{border-color: var(--wp--preset--color--secondary) !important;}.has-tertiary-border-color{border-color: var(--wp--preset--color--tertiary) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-vertical-secondary-to-tertiary-gradient-background{background: var(--wp--preset--gradient--vertical-secondary-to-tertiary) !important;}.has-vertical-secondary-to-background-gradient-background{background: var(--wp--preset--gradient--vertical-secondary-to-background) !important;}.has-vertical-tertiary-to-background-gradient-background{background: var(--wp--preset--gradient--vertical-tertiary-to-background) !important;}.has-diagonal-primary-to-foreground-gradient-background{background: var(--wp--preset--gradient--diagonal-primary-to-foreground) !important;}.has-diagonal-secondary-to-background-gradient-background{background: var(--wp--preset--gradient--diagonal-secondary-to-background) !important;}.has-diagonal-background-to-secondary-gradient-background{background: var(--wp--preset--gradient--diagonal-background-to-secondary) !important;}.has-diagonal-tertiary-to-background-gradient-background{background: var(--wp--preset--gradient--diagonal-tertiary-to-background) !important;}.has-diagonal-background-to-tertiary-gradient-background{background: var(--wp--preset--gradient--diagonal-background-to-tertiary) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-system-font-font-family{font-family: var(--wp--preset--font-family--system-font) !important;}.has-source-serif-pro-font-family{font-family: var(--wp--preset--font-family--source-serif-pro) !important;}
+table.wp-block-advgb-table.alignfull.advgb-table-frontend{
+	margin: 15px 0;
+}
+.banner-sub img {
+	max-height: 350px;
+  object-fit: cover;
+  width: 100%;
+}
+.page-id-1400 .banner-sub img, .page-id-1401 .banner-sub img, .page-id-1402 .banner-sub img, .page-id-1403 .banner-sub img, .page-id-1428 .banner-sub img { max-height:none;}
+button#tts__listent_content_1.tts__listent_content {width:auto !important}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<link rel='stylesheet' id='menu-image-css' href='https://www.kopernikglobal.com/wp-content/plugins/menu-image/includes/css/menu-image.css?ver=3.13' media='all' />
+<link rel='stylesheet' id='dashicons-css' href='https://www.kopernikglobal.com/wp-includes/css/dashicons.min.css?ver=7.1.2' media='all' />
+<link rel='stylesheet' id='bootstrap-css-css' href='https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/css/bootstrap337.min.css?ver=7.1.2' media='all' />
+<link rel='stylesheet' id='bootstrap-min-css-css' href='https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/css/bootstrap.mindad2.css?ver=7.1.2' media='all' />
+<link rel='stylesheet' id='lightbox-css' href='https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/css/lightbox.min.css?ver=7.1.2' media='all' />
+<link rel='stylesheet' id='font-css-css' href='https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/css/font-awesome.min.css?ver=7.1.2' media='all' />
+<link rel='stylesheet' id='custom-css-css' href='https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/css/styledad2.min.css?ver=7.1.2' media='all' />
+<link rel='stylesheet' id='superfishdad2-css-css' href='https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/superfish/superfishdad2.css?ver=7.1.2' media='all' />
+<link rel='stylesheet' id='basic-css-css' href='https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/css/basic.css?ver=7.1.2' media='all' />
+<link rel='stylesheet' id='quicktabs-css-css' href='https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/css/quicktabs.css?ver=7.1.2' media='all' />
+<link rel='stylesheet' id='custom-styles-css' href='https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/layouts/custom-styles.css?ver=7.1.2' media='all' />
+<link rel='stylesheet' id='twentytwentytwo-style-css' href='https://www.kopernikglobal.com/wp-content/themes/twentytwentytwo/style.css?ver=1.8.0' media='all' />
+<link rel='stylesheet' id='wp-pagenavi-css' href='https://www.kopernikglobal.com/wp-content/plugins/wp-pagenavi/pagenavi-css.css?ver=2.70' media='all' />
+<link rel='stylesheet' id='filebird-document-library-frontend-css' href='https://www.kopernikglobal.com/wp-content/plugins/filebird-document-library/blocks/dist/index.css?ver=6.2.1' media='all' />
+<link rel='stylesheet' id='adminify-google-web-fonts-css' href='//fonts.googleapis.com/css?family=Nunito%20Sans:400%7Cinherit%7CLato&#038;display=swap' media='all' />
+<script id="jquery-js" src="//ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script id="hoverIntent-js-js" src="https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/js/hoverIntent.js?ver=7.1.2"></script>
+<script id="jquery.hoverIntent.minified-js-js" src="https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/js/jquery.hoverIntent.minified.js?ver=7.1.2"></script>
+<script id="custom-ajax-js-extra">
+var custom_ajax_object = {"ajax_url":"https://www.kopernikglobal.com/wp-admin/admin-ajax.php","security":"12162c64a9"};
+//# sourceURL=custom-ajax-js-extra
+</script>
+<script id="custom-ajax-js" src="https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/js/custom-ajax.js?ver=7.1.2"></script>
+<link rel="https://api.w.org/" href="https://www.kopernikglobal.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.kopernikglobal.com/wp-json/wp/v2/people/2420" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.kopernikglobal.com/xmlrpc.php?rsd" />
+<link rel='shortlink' href='https://www.kopernikglobal.com/?p=2420' />
+<style type="text/css">.blue-message {
+background: none repeat scroll 0 0 #3399ff;
+    color: #ffffff;
+    text-shadow: none;
+    font-size: 16px;
+    line-height: 24px;
+    padding: 10px;
+} 
+.green-message {
+background: none repeat scroll 0 0 #8cc14c;
+    color: #ffffff;
+    text-shadow: none;
+    font-size: 16px;
+    line-height: 24px;
+    padding: 10px;
+} 
+.orange-message {
+background: none repeat scroll 0 0 #faa732;
+    color: #ffffff;
+    text-shadow: none;
+    font-size: 16px;
+    line-height: 24px;
+    padding: 10px;
+} 
+.red-message {
+background: none repeat scroll 0 0 #da4d31;
+    color: #ffffff;
+    text-shadow: none;
+    font-size: 16px;
+    line-height: 24px;
+    padding: 10px;
+} 
+.grey-message {
+background: none repeat scroll 0 0 #53555c;
+    color: #ffffff;
+    text-shadow: none;
+    font-size: 16px;
+    line-height: 24px;
+    padding: 10px;
+} 
+.left-block {
+background: none repeat scroll 0 0px, radial-gradient(ellipse at center center, #ffffff 0%, #f2f2f2 100%) repeat scroll 0 0 rgba(0, 0, 0, 0);
+    color: #8b8e97;
+    padding: 10px;
+    margin: 10px;
+    float: left;
+} 
+.right-block {
+background: none repeat scroll 0 0px, radial-gradient(ellipse at center center, #ffffff 0%, #f2f2f2 100%) repeat scroll 0 0 rgba(0, 0, 0, 0);
+    color: #8b8e97;
+    padding: 10px;
+    margin: 10px;
+    float: right;
+} 
+.blockquotes {
+background: none;
+    border-left: 5px solid #f1f1f1;
+    color: #8B8E97;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 22px;
+    padding-left: 15px;
+    padding: 10px;
+    width: 60%;
+    float: left;
+} 
+</style>
+<!-- Start of WP Adminify Custom JS - Snippet#GTM-WCF4TF8Z -->
+<script>
+
+<!-- Google Tag Manager -->
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WCF4TF8Z');
+<!-- End Google Tag Manager -->
+
+
+</script>
+<!-- /End of WP Adminify Custom JS -->
+	<!--<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAdYHCh2_QgOH2S51s9bIjeCemlKVdWr-8&libraries=places"></script>-->
+<!-- Start of HubSpot Embed Code -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/50595941.js"></script>
+<!-- End of HubSpot Embed Code -->
+<link rel="stylesheet" id="asp-basic" href="https://www.kopernikglobal.com/wp-content/cache/asp/style.basic-ho-is-po-no-da-se-co-au-se-is.css?mq=oIMN2B" media="all" /><style id='asp-instance-1'>div[id*='ajaxsearchpro1_'] div.asp_loader,div[id*='ajaxsearchpro1_'] div.asp_loader *{box-sizing:border-box !important;margin:0;padding:0;box-shadow:none}div[id*='ajaxsearchpro1_'] div.asp_loader{box-sizing:border-box;display:flex;flex:0 1 auto;flex-direction:column;flex-grow:0;flex-shrink:0;flex-basis:28px;max-width:100%;max-height:100%;align-items:center;justify-content:center}div[id*='ajaxsearchpro1_'] div.asp_loader-inner{width:100%;margin:0 auto;text-align:center;height:100%}@-webkit-keyframes rotate-simple{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}50%{-webkit-transform:rotate(180deg);transform:rotate(180deg)}100%{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}@keyframes rotate-simple{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}50%{-webkit-transform:rotate(180deg);transform:rotate(180deg)}100%{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}div[id*='ajaxsearchpro1_'] div.asp_simple-circle{margin:0;height:100%;width:100%;animation:rotate-simple 0.8s infinite linear;-webkit-animation:rotate-simple 0.8s infinite linear;border:4px solid rgb(255,255,255);border-right-color:transparent;border-radius:50%;box-sizing:border-box}div[id*='ajaxsearchprores1_'] .asp_res_loader div.asp_loader,div[id*='ajaxsearchprores1_'] .asp_res_loader div.asp_loader *{box-sizing:border-box !important;margin:0;padding:0;box-shadow:none}div[id*='ajaxsearchprores1_'] .asp_res_loader div.asp_loader{box-sizing:border-box;display:flex;flex:0 1 auto;flex-direction:column;flex-grow:0;flex-shrink:0;flex-basis:28px;max-width:100%;max-height:100%;align-items:center;justify-content:center}div[id*='ajaxsearchprores1_'] .asp_res_loader div.asp_loader-inner{width:100%;margin:0 auto;text-align:center;height:100%}@-webkit-keyframes rotate-simple{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}50%{-webkit-transform:rotate(180deg);transform:rotate(180deg)}100%{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}@keyframes rotate-simple{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}50%{-webkit-transform:rotate(180deg);transform:rotate(180deg)}100%{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}div[id*='ajaxsearchprores1_'] .asp_res_loader div.asp_simple-circle{margin:0;height:100%;width:100%;animation:rotate-simple 0.8s infinite linear;-webkit-animation:rotate-simple 0.8s infinite linear;border:4px solid rgb(255,255,255);border-right-color:transparent;border-radius:50%;box-sizing:border-box}#ajaxsearchpro1_1 div.asp_loader,#ajaxsearchpro1_2 div.asp_loader,#ajaxsearchpro1_1 div.asp_loader *,#ajaxsearchpro1_2 div.asp_loader *{box-sizing:border-box !important;margin:0;padding:0;box-shadow:none}#ajaxsearchpro1_1 div.asp_loader,#ajaxsearchpro1_2 div.asp_loader{box-sizing:border-box;display:flex;flex:0 1 auto;flex-direction:column;flex-grow:0;flex-shrink:0;flex-basis:28px;max-width:100%;max-height:100%;align-items:center;justify-content:center}#ajaxsearchpro1_1 div.asp_loader-inner,#ajaxsearchpro1_2 div.asp_loader-inner{width:100%;margin:0 auto;text-align:center;height:100%}@-webkit-keyframes rotate-simple{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}50%{-webkit-transform:rotate(180deg);transform:rotate(180deg)}100%{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}@keyframes rotate-simple{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}50%{-webkit-transform:rotate(180deg);transform:rotate(180deg)}100%{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}#ajaxsearchpro1_1 div.asp_simple-circle,#ajaxsearchpro1_2 div.asp_simple-circle{margin:0;height:100%;width:100%;animation:rotate-simple 0.8s infinite linear;-webkit-animation:rotate-simple 0.8s infinite linear;border:4px solid rgb(255,255,255);border-right-color:transparent;border-radius:50%;box-sizing:border-box}@-webkit-keyframes asp_an_fadeInDown{0%{opacity:0;-webkit-transform:translateY(-20px)}100%{opacity:1;-webkit-transform:translateY(0)}}@keyframes asp_an_fadeInDown{0%{opacity:0;transform:translateY(-20px)}100%{opacity:1;transform:translateY(0)}}.asp_an_fadeInDown{-webkit-animation-name:asp_an_fadeInDown;animation-name:asp_an_fadeInDown}div.asp_r.asp_r_1,div.asp_r.asp_r_1 *,div.asp_m.asp_m_1,div.asp_m.asp_m_1 *,div.asp_s.asp_s_1,div.asp_s.asp_s_1 *{-webkit-box-sizing:content-box;-moz-box-sizing:content-box;-ms-box-sizing:content-box;-o-box-sizing:content-box;box-sizing:content-box;border:0;border-radius:0;text-transform:none;text-shadow:none;box-shadow:none;text-decoration:none;text-align:left;letter-spacing:normal}div.asp_r.asp_r_1,div.asp_m.asp_m_1,div.asp_s.asp_s_1{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;-ms-box-sizing:border-box;-o-box-sizing:border-box;box-sizing:border-box}div.asp_r.asp_r_1,div.asp_r.asp_r_1 *,div.asp_m.asp_m_1,div.asp_m.asp_m_1 *,div.asp_s.asp_s_1,div.asp_s.asp_s_1 *{padding:0;margin:0}.wpdreams_clear{clear:both}.asp_w_container_1{width:100%}#ajaxsearchpro1_1,#ajaxsearchpro1_2,div.asp_m.asp_m_1{width:100%;height:auto;max-height:none;border-radius:5px;background:#d1eaff;margin-top:0;margin-bottom:0;background-image:-moz-radial-gradient(center,ellipse cover,rgb(225,99,92),rgb(225,99,92));background-image:-webkit-gradient(radial,center center,0px,center center,100%,rgb(225,99,92),rgb(225,99,92));background-image:-webkit-radial-gradient(center,ellipse cover,rgb(225,99,92),rgb(225,99,92));background-image:-o-radial-gradient(center,ellipse cover,rgb(225,99,92),rgb(225,99,92));background-image:-ms-radial-gradient(center,ellipse cover,rgb(225,99,92),rgb(225,99,92));background-image:radial-gradient(ellipse at center,rgb(225,99,92),rgb(225,99,92));overflow:hidden;border:0 none rgb(141,213,239);border-radius:0;box-shadow:none}#ajaxsearchpro1_1 .probox,#ajaxsearchpro1_2 .probox,div.asp_m.asp_m_1 .probox{margin:0;height:34px;background:transparent;border:0 solid rgb(104,174,199);border-radius:0;box-shadow:none}p[id*=asp-try-1]{color:rgb(85,85,85) !important;display:block}div.asp_main_container+[id*=asp-try-1]{width:100%}p[id*=asp-try-1] a{color:rgb(255,181,86) !important}p[id*=asp-try-1] a:after{color:rgb(85,85,85) !important;display:inline;content:','}p[id*=asp-try-1] a:last-child:after{display:none}#ajaxsearchpro1_1 .probox .proinput,#ajaxsearchpro1_2 .probox .proinput,div.asp_m.asp_m_1 .probox .proinput{font-weight:normal;font-family:"Open Sans";color:rgb(255,255,255);font-size:12px;line-height:15px;text-shadow:none;line-height:normal;flex-grow:1;order:5;margin:0 0 0 10px;padding:0 5px}#ajaxsearchpro1_1 .probox .proinput input.orig,#ajaxsearchpro1_2 .probox .proinput input.orig,div.asp_m.asp_m_1 .probox .proinput input.orig{font-weight:normal;font-family:"Open Sans";color:rgb(255,255,255);font-size:12px;line-height:15px;text-shadow:none;line-height:normal;border:0;box-shadow:none;height:34px;position:relative;z-index:2;padding:0 !important;padding-top:2px !important;margin:-1px 0 0 -4px !important;width:100%;background:transparent !important}#ajaxsearchpro1_1 .probox .proinput input.autocomplete,#ajaxsearchpro1_2 .probox .proinput input.autocomplete,div.asp_m.asp_m_1 .probox .proinput input.autocomplete{font-weight:normal;font-family:"Open Sans";color:rgb(255,255,255);font-size:12px;line-height:15px;text-shadow:none;line-height:normal;opacity:0.25;height:34px;display:block;position:relative;z-index:1;padding:0 !important;margin:-1px 0 0 -4px !important;margin-top:-34px !important;width:100%;background:transparent !important}.rtl #ajaxsearchpro1_1 .probox .proinput input.orig,.rtl #ajaxsearchpro1_2 .probox .proinput input.orig,.rtl #ajaxsearchpro1_1 .probox .proinput input.autocomplete,.rtl #ajaxsearchpro1_2 .probox .proinput input.autocomplete,.rtl div.asp_m.asp_m_1 .probox .proinput input.orig,.rtl div.asp_m.asp_m_1 .probox .proinput input.autocomplete{font-weight:normal;font-family:"Open Sans";color:rgb(255,255,255);font-size:12px;line-height:15px;text-shadow:none;line-height:normal;direction:rtl;text-align:right}.rtl #ajaxsearchpro1_1 .probox .proinput,.rtl #ajaxsearchpro1_2 .probox .proinput,.rtl div.asp_m.asp_m_1 .probox .proinput{margin-right:2px}.rtl #ajaxsearchpro1_1 .probox .proloading,.rtl #ajaxsearchpro1_1 .probox .proclose,.rtl #ajaxsearchpro1_2 .probox .proloading,.rtl #ajaxsearchpro1_2 .probox .proclose,.rtl div.asp_m.asp_m_1 .probox .proloading,.rtl div.asp_m.asp_m_1 .probox .proclose{order:3}div.asp_m.asp_m_1 .probox .proinput input.orig::-webkit-input-placeholder{font-weight:normal;font-family:"Open Sans";color:rgb(255,255,255);font-size:12px;text-shadow:none;opacity:0.85}div.asp_m.asp_m_1 .probox .proinput input.orig::-moz-placeholder{font-weight:normal;font-family:"Open Sans";color:rgb(255,255,255);font-size:12px;text-shadow:none;opacity:0.85}div.asp_m.asp_m_1 .probox .proinput input.orig:-ms-input-placeholder{font-weight:normal;font-family:"Open Sans";color:rgb(255,255,255);font-size:12px;text-shadow:none;opacity:0.85}div.asp_m.asp_m_1 .probox .proinput input.orig:-moz-placeholder{font-weight:normal;font-family:"Open Sans";color:rgb(255,255,255);font-size:12px;text-shadow:none;opacity:0.85;line-height:normal !important}#ajaxsearchpro1_1 .probox .proinput input.autocomplete,#ajaxsearchpro1_2 .probox .proinput input.autocomplete,div.asp_m.asp_m_1 .probox .proinput input.autocomplete{font-weight:normal;font-family:"Open Sans";color:rgb(255,255,255);font-size:12px;line-height:15px;text-shadow:none;line-height:normal;border:0;box-shadow:none}#ajaxsearchpro1_1 .probox .proloading,#ajaxsearchpro1_1 .probox .proclose,#ajaxsearchpro1_1 .probox .promagnifier,#ajaxsearchpro1_1 .probox .prosettings,#ajaxsearchpro1_2 .probox .proloading,#ajaxsearchpro1_2 .probox .proclose,#ajaxsearchpro1_2 .probox .promagnifier,#ajaxsearchpro1_2 .probox .prosettings,div.asp_m.asp_m_1 .probox .proloading,div.asp_m.asp_m_1 .probox .proclose,div.asp_m.asp_m_1 .probox .promagnifier,div.asp_m.asp_m_1 .probox .prosettings{width:34px;height:34px;flex:0 0 34px;flex-grow:0;order:7;text-align:center}#ajaxsearchpro1_1 .probox .proclose svg,#ajaxsearchpro1_2 .probox .proclose svg,div.asp_m.asp_m_1 .probox .proclose svg{fill:rgb(254,254,254);background:rgb(51,51,51);box-shadow:0 0 0 2px rgba(255,255,255,0.9);border-radius:50%;box-sizing:border-box;margin-left:-10px;margin-top:-10px;padding:4px}#ajaxsearchpro1_1 .probox .proloading,#ajaxsearchpro1_2 .probox .proloading,div.asp_m.asp_m_1 .probox .proloading{width:34px;height:34px;min-width:34px;min-height:34px;max-width:34px;max-height:34px}#ajaxsearchpro1_1 .probox .proloading .asp_loader,#ajaxsearchpro1_2 .probox .proloading .asp_loader,div.asp_m.asp_m_1 .probox .proloading .asp_loader{width:30px;height:30px;min-width:30px;min-height:30px;max-width:30px;max-height:30px}#ajaxsearchpro1_1 .probox .promagnifier,#ajaxsearchpro1_2 .probox .promagnifier,div.asp_m.asp_m_1 .probox .promagnifier{width:auto;height:34px;flex:0 0 auto;order:7;-webkit-flex:0 0 auto;-webkit-order:7}div.asp_m.asp_m_1 .probox .promagnifier:focus-visible{outline:black outset}#ajaxsearchpro1_1 .probox .proloading .innericon,#ajaxsearchpro1_2 .probox .proloading .innericon,#ajaxsearchpro1_1 .probox .proclose .innericon,#ajaxsearchpro1_2 .probox .proclose .innericon,#ajaxsearchpro1_1 .probox .promagnifier .innericon,#ajaxsearchpro1_2 .probox .promagnifier .innericon,#ajaxsearchpro1_1 .probox .prosettings .innericon,#ajaxsearchpro1_2 .probox .prosettings .innericon,div.asp_m.asp_m_1 .probox .proloading .innericon,div.asp_m.asp_m_1 .probox .proclose .innericon,div.asp_m.asp_m_1 .probox .promagnifier .innericon,div.asp_m.asp_m_1 .probox .prosettings .innericon{text-align:center}#ajaxsearchpro1_1 .probox .promagnifier .innericon,#ajaxsearchpro1_2 .probox .promagnifier .innericon,div.asp_m.asp_m_1 .probox .promagnifier .innericon{display:block;width:34px;height:34px;float:right}#ajaxsearchpro1_1 .probox .promagnifier .asp_text_button,#ajaxsearchpro1_2 .probox .promagnifier .asp_text_button,div.asp_m.asp_m_1 .probox .promagnifier .asp_text_button{display:block;width:auto;height:34px;float:right;margin:0;padding:0 10px 0 2px;font-weight:normal;font-family:"Open Sans";color:rgba(51,51,51,1);font-size:15px;line-height:normal;text-shadow:none;line-height:34px}#ajaxsearchpro1_1 .probox .promagnifier .innericon svg,#ajaxsearchpro1_2 .probox .promagnifier .innericon svg,div.asp_m.asp_m_1 .probox .promagnifier .innericon svg{fill:rgb(255,255,255)}#ajaxsearchpro1_1 .probox .prosettings .innericon svg,#ajaxsearchpro1_2 .probox .prosettings .innericon svg,div.asp_m.asp_m_1 .probox .prosettings .innericon svg{fill:rgb(255,255,255)}#ajaxsearchpro1_1 .probox .promagnifier,#ajaxsearchpro1_2 .probox .promagnifier,div.asp_m.asp_m_1 .probox .promagnifier{width:34px;height:34px;background-image:-webkit-linear-gradient(180deg,rgb(190,76,70),rgb(190,76,70));background-image:-moz-linear-gradient(180deg,rgb(190,76,70),rgb(190,76,70));background-image:-o-linear-gradient(180deg,rgb(190,76,70),rgb(190,76,70));background-image:-ms-linear-gradient(180deg,rgb(190,76,70) 0,rgb(190,76,70) 100%);background-image:linear-gradient(180deg,rgb(190,76,70),rgb(190,76,70));background-position:center center;background-repeat:no-repeat;order:11;-webkit-order:11;float:right;border:0 solid rgb(0,0,0);border-radius:0;box-shadow:0 0 0 0 rgba(255,255,255,0.61);cursor:pointer;background-size:100% 100%;background-position:center center;background-repeat:no-repeat;cursor:pointer}#ajaxsearchpro1_1 .probox .prosettings,#ajaxsearchpro1_2 .probox .prosettings,div.asp_m.asp_m_1 .probox .prosettings{width:34px;height:34px;background-image:-webkit-linear-gradient(185deg,rgb(190,76,70),rgb(190,76,70));background-image:-moz-linear-gradient(185deg,rgb(190,76,70),rgb(190,76,70));background-image:-o-linear-gradient(185deg,rgb(190,76,70),rgb(190,76,70));background-image:-ms-linear-gradient(185deg,rgb(190,76,70) 0,rgb(190,76,70) 100%);background-image:linear-gradient(185deg,rgb(190,76,70),rgb(190,76,70));background-position:center center;background-repeat:no-repeat;order:10;-webkit-order:10;float:right;border:0 solid rgb(104,174,199);border-radius:0;box-shadow:0 0 0 0 rgba(255,255,255,0.63);cursor:pointer;background-size:100% 100%;align-self:flex-end}#ajaxsearchprores1_1,#ajaxsearchprores1_2,div.asp_r.asp_r_1{position:absolute;z-index:11000;width:auto;margin:12px 0 0 0}#ajaxsearchprores1_1 .asp_nores,#ajaxsearchprores1_2 .asp_nores,div.asp_r.asp_r_1 .asp_nores{border:0 solid rgb(0,0,0);border-radius:0;box-shadow:0 5px 5px -5px #dfdfdf;padding:6px 12px 6px 12px;margin:0;font-weight:normal;font-family:inherit;color:rgba(74,74,74,1);font-size:1rem;line-height:1.2rem;text-shadow:none;font-weight:normal;background:rgb(255,255,255)}#ajaxsearchprores1_1 .asp_nores .asp_nores_kw_suggestions,#ajaxsearchprores1_2 .asp_nores .asp_nores_kw_suggestions,div.asp_r.asp_r_1 .asp_nores .asp_nores_kw_suggestions{color:rgba(234,67,53,1);font-weight:normal}#ajaxsearchprores1_1 .asp_nores .asp_keyword,#ajaxsearchprores1_2 .asp_nores .asp_keyword,div.asp_r.asp_r_1 .asp_nores .asp_keyword{padding:0 8px 0 0;cursor:pointer;color:rgba(20,84,169,1);font-weight:bold}#ajaxsearchprores1_1 .asp_results_top,#ajaxsearchprores1_2 .asp_results_top,div.asp_r.asp_r_1 .asp_results_top{background:rgb(255,255,255);border:1px none rgb(81,81,81);border-radius:0;padding:6px 12px 6px 12px;margin:0;text-align:center;font-weight:normal;font-family:"Open Sans";color:rgb(74,74,74);font-size:13px;line-height:16px;text-shadow:none}#ajaxsearchprores1_1 .results .item,#ajaxsearchprores1_2 .results .item,div.asp_r.asp_r_1 .results .item{height:auto;background:rgb(255,255,255)}#ajaxsearchprores1_1 .results .item.hovered,#ajaxsearchprores1_2 .results .item.hovered,div.asp_r.asp_r_1 .results .item.hovered{background-image:-moz-radial-gradient(center,ellipse cover,rgb(245,245,245),rgb(245,245,245));background-image:-webkit-gradient(radial,center center,0px,center center,100%,rgb(245,245,245),rgb(245,245,245));background-image:-webkit-radial-gradient(center,ellipse cover,rgb(245,245,245),rgb(245,245,245));background-image:-o-radial-gradient(center,ellipse cover,rgb(245,245,245),rgb(245,245,245));background-image:-ms-radial-gradient(center,ellipse cover,rgb(245,245,245),rgb(245,245,245));background-image:radial-gradient(ellipse at center,rgb(245,245,245),rgb(245,245,245))}#ajaxsearchprores1_1 .results .item .asp_image,#ajaxsearchprores1_2 .results .item .asp_image,div.asp_r.asp_r_1 .results .item .asp_image{background-size:cover;background-repeat:no-repeat}#ajaxsearchprores1_1 .results .item .asp_image img,#ajaxsearchprores1_2 .results .item .asp_image img,div.asp_r.asp_r_1 .results .item .asp_image img{object-fit:cover}#ajaxsearchprores1_1 .results .item .asp_item_overlay_img,#ajaxsearchprores1_2 .results .item .asp_item_overlay_img,div.asp_r.asp_r_1 .results .item .asp_item_overlay_img{background-size:cover;background-repeat:no-repeat}#ajaxsearchprores1_1 .results .item .asp_content,#ajaxsearchprores1_2 .results .item .asp_content,div.asp_r.asp_r_1 .results .item .asp_content{overflow:hidden;background:transparent;margin:0;padding:0 10px}#ajaxsearchprores1_1 .results .item .asp_content h3,#ajaxsearchprores1_2 .results .item .asp_content h3,div.asp_r.asp_r_1 .results .item .asp_content h3{margin:0;padding:0;display:inline-block;line-height:inherit;font-weight:bold;font-family:"Open Sans";color:rgba(20,84,169,1);font-size:14px;line-height:20px;text-shadow:none}#ajaxsearchprores1_1 .results .item .asp_content h3 a,#ajaxsearchprores1_2 .results .item .asp_content h3 a,div.asp_r.asp_r_1 .results .item .asp_content h3 a{margin:0;padding:0;line-height:inherit;display:block;font-weight:bold;font-family:"Open Sans";color:rgba(20,84,169,1);font-size:14px;line-height:20px;text-shadow:none}#ajaxsearchprores1_1 .results .item .asp_content h3 a:hover,#ajaxsearchprores1_2 .results .item .asp_content h3 a:hover,div.asp_r.asp_r_1 .results .item .asp_content h3 a:hover{font-weight:bold;font-family:"Open Sans";color:rgba(20,84,169,1);font-size:14px;line-height:20px;text-shadow:none}#ajaxsearchprores1_1 .results .item div.etc,#ajaxsearchprores1_2 .results .item div.etc,div.asp_r.asp_r_1 .results .item div.etc{padding:0;font-size:13px;line-height:1.3em;margin-bottom:6px}#ajaxsearchprores1_1 .results .item .etc .asp_author,#ajaxsearchprores1_2 .results .item .etc .asp_author,div.asp_r.asp_r_1 .results .item .etc .asp_author{padding:0;font-weight:bold;font-family:"Open Sans";color:rgba(161,161,161,1);font-size:12px;line-height:13px;text-shadow:none}#ajaxsearchprores1_1 .results .item .etc .asp_date,#ajaxsearchprores1_2 .results .item .etc .asp_date,div.asp_r.asp_r_1 .results .item .etc .asp_date{margin:0 0 0 10px;padding:0;font-weight:normal;font-family:"Open Sans";color:rgba(173,173,173,1);font-size:12px;line-height:15px;text-shadow:none}#ajaxsearchprores1_1 .results .item div.asp_content,#ajaxsearchprores1_2 .results .item div.asp_content,div.asp_r.asp_r_1 .results .item div.asp_content{margin:0;padding:0;font-weight:normal;font-family:"Open Sans";color:rgba(74,74,74,1);font-size:13px;line-height:13px;text-shadow:none}#ajaxsearchprores1_1 span.highlighted,#ajaxsearchprores1_2 span.highlighted,div.asp_r.asp_r_1 span.highlighted{font-weight:bold;color:#d9312b;background-color:#eee}#ajaxsearchprores1_1 p.showmore,#ajaxsearchprores1_2 p.showmore,div.asp_r.asp_r_1 p.showmore{text-align:center;font-weight:normal;font-family:"Open Sans";color:rgba(5,94,148,1);font-size:12px;line-height:15px;text-shadow:none}#ajaxsearchprores1_1 p.showmore a,#ajaxsearchprores1_2 p.showmore a,div.asp_r.asp_r_1 p.showmore a{font-weight:normal;font-family:"Open Sans";color:rgba(5,94,148,1);font-size:12px;line-height:15px;text-shadow:none;padding:10px 5px;margin:0 auto;background:#FFF;display:block;text-align:center}#ajaxsearchprores1_1 .asp_res_loader,#ajaxsearchprores1_2 .asp_res_loader,div.asp_r.asp_r_1 .asp_res_loader{background:rgb(255,255,255);height:200px;padding:10px}#ajaxsearchprores1_1.isotopic .asp_res_loader,#ajaxsearchprores1_2.isotopic .asp_res_loader,div.asp_r.asp_r_1.isotopic .asp_res_loader{background:rgba(255,255,255,0);}#ajaxsearchprores1_1 .asp_res_loader .asp_loader,#ajaxsearchprores1_2 .asp_res_loader .asp_loader,div.asp_r.asp_r_1 .asp_res_loader .asp_loader{height:200px;width:200px;margin:0 auto}div.asp_s.asp_s_1.searchsettings,div.asp_s.asp_s_1.searchsettings,div.asp_s.asp_s_1.searchsettings{direction:ltr;padding:0;background-image:-webkit-linear-gradient(185deg,rgb(190,76,70),rgb(190,76,70));background-image:-moz-linear-gradient(185deg,rgb(190,76,70),rgb(190,76,70));background-image:-o-linear-gradient(185deg,rgb(190,76,70),rgb(190,76,70));background-image:-ms-linear-gradient(185deg,rgb(190,76,70) 0,rgb(190,76,70) 100%);background-image:linear-gradient(185deg,rgb(190,76,70),rgb(190,76,70));box-shadow:none;;max-width:208px;z-index:2}div.asp_s.asp_s_1.searchsettings.asp_s,div.asp_s.asp_s_1.searchsettings.asp_s,div.asp_s.asp_s_1.searchsettings.asp_s{z-index:11001}#ajaxsearchprobsettings1_1.searchsettings,#ajaxsearchprobsettings1_2.searchsettings,div.asp_sb.asp_sb_1.searchsettings{max-width:none}div.asp_s.asp_s_1.searchsettings form,div.asp_s.asp_s_1.searchsettings form,div.asp_s.asp_s_1.searchsettings form{display:flex}div.asp_sb.asp_sb_1.searchsettings form,div.asp_sb.asp_sb_1.searchsettings form,div.asp_sb.asp_sb_1.searchsettings form{display:flex}#ajaxsearchprosettings1_1.searchsettings div.asp_option_label,#ajaxsearchprosettings1_2.searchsettings div.asp_option_label,#ajaxsearchprosettings1_1.searchsettings .asp_label,#ajaxsearchprosettings1_2.searchsettings .asp_label,div.asp_s.asp_s_1.searchsettings div.asp_option_label,div.asp_s.asp_s_1.searchsettings .asp_label{font-weight:bold;font-family:"Open Sans";color:rgb(255,255,255);font-size:12px;line-height:15px;text-shadow:none}#ajaxsearchprosettings1_1.searchsettings .asp_option_inner .asp_option_checkbox,#ajaxsearchprosettings1_2.searchsettings .asp_option_inner .asp_option_checkbox,div.asp_sb.asp_sb_1.searchsettings .asp_option_inner .asp_option_checkbox,div.asp_s.asp_s_1.searchsettings .asp_option_inner .asp_option_checkbox{background-image:-webkit-linear-gradient(180deg,rgb(34,34,34),rgb(69,72,77));background-image:-moz-linear-gradient(180deg,rgb(34,34,34),rgb(69,72,77));background-image:-o-linear-gradient(180deg,rgb(34,34,34),rgb(69,72,77));background-image:-ms-linear-gradient(180deg,rgb(34,34,34) 0,rgb(69,72,77) 100%);background-image:linear-gradient(180deg,rgb(34,34,34),rgb(69,72,77))}#ajaxsearchprosettings1_1.searchsettings .asp_option_inner .asp_option_checkbox:after,#ajaxsearchprosettings1_2.searchsettings .asp_option_inner .asp_option_checkbox:after,#ajaxsearchprobsettings1_1.searchsettings .asp_option_inner .asp_option_checkbox:after,#ajaxsearchprobsettings1_2.searchsettings .asp_option_inner .asp_option_checkbox:after,div.asp_sb.asp_sb_1.searchsettings .asp_option_inner .asp_option_checkbox:after,div.asp_s.asp_s_1.searchsettings .asp_option_inner .asp_option_checkbox:after{font-family:'asppsicons2';border:none;content:"\e800";display:block;position:absolute;top:0;left:0;font-size:11px;color:rgb(255,255,255);margin:1px 0 0 0 !important;line-height:17px;text-align:center;text-decoration:none;text-shadow:none}div.asp_sb.asp_sb_1.searchsettings .asp_sett_scroll,div.asp_s.asp_s_1.searchsettings .asp_sett_scroll{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,0.5) transparent}div.asp_sb.asp_sb_1.searchsettings .asp_sett_scroll::-webkit-scrollbar,div.asp_s.asp_s_1.searchsettings .asp_sett_scroll::-webkit-scrollbar{width:7px}div.asp_sb.asp_sb_1.searchsettings .asp_sett_scroll::-webkit-scrollbar-track,div.asp_s.asp_s_1.searchsettings .asp_sett_scroll::-webkit-scrollbar-track{background:transparent}div.asp_sb.asp_sb_1.searchsettings .asp_sett_scroll::-webkit-scrollbar-thumb,div.asp_s.asp_s_1.searchsettings .asp_sett_scroll::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.5);border-radius:5px;border:none}#ajaxsearchprosettings1_1.searchsettings .asp_sett_scroll,#ajaxsearchprosettings1_2.searchsettings .asp_sett_scroll,div.asp_s.asp_s_1.searchsettings .asp_sett_scroll{max-height:220px;overflow:auto}#ajaxsearchprobsettings1_1.searchsettings .asp_sett_scroll,#ajaxsearchprobsettings1_2.searchsettings .asp_sett_scroll,div.asp_sb.asp_sb_1.searchsettings .asp_sett_scroll{max-height:220px;overflow:auto}#ajaxsearchprosettings1_1.searchsettings fieldset,#ajaxsearchprosettings1_2.searchsettings fieldset,div.asp_s.asp_s_1.searchsettings fieldset{width:200px;min-width:200px;max-width:10000px}#ajaxsearchprobsettings1_1.searchsettings fieldset,#ajaxsearchprobsettings1_2.searchsettings fieldset,div.asp_sb.asp_sb_1.searchsettings fieldset{width:200px;min-width:200px;max-width:10000px}#ajaxsearchprosettings1_1.searchsettings fieldset legend,#ajaxsearchprosettings1_2.searchsettings fieldset legend,div.asp_s.asp_s_1.searchsettings fieldset legend{padding:0 0 0 10px;margin:0;background:transparent;font-weight:normal;font-family:"Open Sans";color:rgb(31,31,31);font-size:13px;line-height:15px;text-shadow:none}#ajaxsearchprores1_1.vertical,#ajaxsearchprores1_2.vertical,div.asp_r.asp_r_1.vertical{padding:4px;background:rgb(225,99,92);border-radius:3px;border:0 none #000;border-radius:0;box-shadow:none;visibility:hidden;display:none}#ajaxsearchprores1_1.vertical .results,#ajaxsearchprores1_2.vertical .results,div.asp_r.asp_r_1.vertical .results{max-height:none;overflow-x:hidden;overflow-y:auto}#ajaxsearchprores1_1.vertical .item,#ajaxsearchprores1_2.vertical .item,div.asp_r.asp_r_1.vertical .item{position:relative;box-sizing:border-box}#ajaxsearchprores1_1.vertical .item .asp_content h3,#ajaxsearchprores1_2.vertical .item .asp_content h3,div.asp_r.asp_r_1.vertical .item .asp_content h3{display:inline}#ajaxsearchprores1_1.vertical .results .item .asp_content,#ajaxsearchprores1_2.vertical .results .item .asp_content,div.asp_r.asp_r_1.vertical .results .item .asp_content{overflow:hidden;width:auto;height:auto;background:transparent;margin:0;padding:8px}#ajaxsearchprores1_1.vertical .results .item .asp_image,#ajaxsearchprores1_2.vertical .results .item .asp_image,div.asp_r.asp_r_1.vertical .results .item .asp_image{width:70px;height:70px;margin:2px 8px 0 0}#ajaxsearchprores1_1.vertical .asp_simplebar-scrollbar::before,#ajaxsearchprores1_2.vertical .asp_simplebar-scrollbar::before,div.asp_r.asp_r_1.vertical .asp_simplebar-scrollbar::before{background:transparent;background-image:-moz-radial-gradient(center,ellipse cover,rgba(0,0,0,0.5),rgba(0,0,0,0.5));background-image:-webkit-gradient(radial,center center,0px,center center,100%,rgba(0,0,0,0.5),rgba(0,0,0,0.5));background-image:-webkit-radial-gradient(center,ellipse cover,rgba(0,0,0,0.5),rgba(0,0,0,0.5));background-image:-o-radial-gradient(center,ellipse cover,rgba(0,0,0,0.5),rgba(0,0,0,0.5));background-image:-ms-radial-gradient(center,ellipse cover,rgba(0,0,0,0.5),rgba(0,0,0,0.5));background-image:radial-gradient(ellipse at center,rgba(0,0,0,0.5),rgba(0,0,0,0.5))}#ajaxsearchprores1_1.vertical .results .item::after,#ajaxsearchprores1_2.vertical .results .item::after,div.asp_r.asp_r_1.vertical .results .item::after{display:block;position:absolute;bottom:0;content:"";height:1px;width:100%;background:rgba(204,204,204,1)}#ajaxsearchprores1_1.vertical .results .item.asp_last_item::after,#ajaxsearchprores1_2.vertical .results .item.asp_last_item::after,div.asp_r.asp_r_1.vertical .results .item.asp_last_item::after{display:none}.asp_spacer{display:none !important;}.asp_v_spacer{width:100%;height:0}#ajaxsearchprores1_1 .asp_group_header,#ajaxsearchprores1_2 .asp_group_header,div.asp_r.asp_r_1 .asp_group_header{background:#DDD;background:rgb(246,246,246);border-radius:3px 3px 0 0;border-top:1px solid rgb(248,248,248);border-left:1px solid rgb(248,248,248);border-right:1px solid rgb(248,248,248);margin:0 0 -3px;padding:7px 0 7px 10px;position:relative;z-index:1000;min-width:90%;flex-grow:1;font-weight:bold;font-family:"Open Sans";color:rgba(5,94,148,1);font-size:11px;line-height:13px;text-shadow:none}#ajaxsearchprores1_1.vertical .results,#ajaxsearchprores1_2.vertical .results,div.asp_r.asp_r_1.vertical .results{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,0.5) rgb(255,255,255)}#ajaxsearchprores1_1.vertical .results::-webkit-scrollbar,#ajaxsearchprores1_2.vertical .results::-webkit-scrollbar,div.asp_r.asp_r_1.vertical .results::-webkit-scrollbar{width:10px}#ajaxsearchprores1_1.vertical .results::-webkit-scrollbar-track,#ajaxsearchprores1_2.vertical .results::-webkit-scrollbar-track,div.asp_r.asp_r_1.vertical .results::-webkit-scrollbar-track{background:rgb(255,255,255);box-shadow:inset 0 0 12px 12px transparent;border:none}#ajaxsearchprores1_1.vertical .results::-webkit-scrollbar-thumb,#ajaxsearchprores1_2.vertical .results::-webkit-scrollbar-thumb,div.asp_r.asp_r_1.vertical .results::-webkit-scrollbar-thumb{background:transparent;box-shadow:inset 0 0 12px 12px rgba(0,0,0,0);border:solid 2px transparent;border-radius:12px}#ajaxsearchprores1_1.vertical:hover .results::-webkit-scrollbar-thumb,#ajaxsearchprores1_2.vertical:hover .results::-webkit-scrollbar-thumb,div.asp_r.asp_r_1.vertical:hover .results::-webkit-scrollbar-thumb{box-shadow:inset 0 0 12px 12px rgba(0,0,0,0.5)}@media(hover:none),(max-width:500px){#ajaxsearchprores1_1.vertical .results::-webkit-scrollbar-thumb,#ajaxsearchprores1_2.vertical .results::-webkit-scrollbar-thumb,div.asp_r.asp_r_1.vertical .results::-webkit-scrollbar-thumb{box-shadow:inset 0 0 12px 12px rgba(0,0,0,0.5)}}</style>
+				<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+				<style>
+					@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lato/v24/S6u9w4BMUTPHh7USSwiPHA.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lato/v24/S6uyw4BMUTPHjx4wWw.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lato/v24/S6u9w4BMUTPHh6UVSwiPHA.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v40/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsiH0B4gaVc.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v40/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0B4gaVc.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/opensans/v40/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsg-1x4gaVc.ttf) format('truetype');
+}
+
+				</style></head>
+
+<body class="wp-singular people-template-default single single-people postid-2420 wp-custom-logo wp-embed-responsive wp-theme-twentytwentytwo wp-child-theme-planeteriaweb">
+    <header id="header">
+    <div class="container-fluid">
+        <div class="row t-head">
+            <div id="logo" class="pull-left col-md-8">
+                <a href="https://www.kopernikglobal.com/" title="Home" rel="home">
+                    <img src="https://www.kopernikglobal.com/wp-content/uploads/2024/01/logo.png" alt="Kopernik Global" width="273" height="73"/>
+                </a>
+            </div>
+            <div class="col-md-4 pull-right">
+                <!--user menu-->
+                <div class="list-inline user-menu pull-right">
+                <div class="b-li"> 
+                    <div class="region region-header">
+                        <div id="block-block-30" class="block block-block">
+                            <div class="content">
+                                <ul>
+                                <li class="user-button"><a class="btn btn-primary" href="/cit-investors-login/">CIT INVESTORS</a></li>
+                                <li class="user-button"><a class="btn btn-primary" href="/private-fund-investors/">private fund investors</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sub-i"> 
+                    <div class="region region-header-search-links">
+                        <div id="block-block-1" class="block block-block">
+                            <div class="content">
+                                <ul>
+                                    <li><a class="contact-web" href="https://pages.kopernikglobal.com/subscribe/" target="_blank">Subscribe</a></li>
+                                    <li><a class="contact-web" href="https://pages.kopernikglobal.com/contact-us/" target="_blank">Contact</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <li><a href="#about">contact</a></li> -->
+                    <div class="input-group stylish-input-group">
+                        <!-- <input type="text" class="form-control"  placeholder="Search" > -->
+                        <div class="region region-header-search">
+                            <div id="block-search-form" class="block block-search">
+                                <div class="content">
+                                    <div class="asp_w_container asp_w_container_1 asp_w_container_1_1" data-id="1" data-instance="1"><div class='asp_w asp_m asp_m_1 asp_m_1_1 wpdreams_asp_sc wpdreams_asp_sc-1 ajaxsearchpro asp_main_container asp_non_compact' data-id="1" data-name="Header Search" data-instance="1" id='ajaxsearchpro1_1'><div class="probox"><div class='prosettings' style='display:none;' data-opened=0><div class='innericon'><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 512 512"><path d="M170 294c0 33.138-26.862 60-60 60-33.137 0-60-26.862-60-60 0-33.137 26.863-60 60-60 33.138 0 60 26.863 60 60zm-60 90c-6.872 0-13.565-.777-20-2.243V422c0 11.046 8.954 20 20 20s20-8.954 20-20v-40.243c-6.435 1.466-13.128 2.243-20 2.243zm0-180c6.872 0 13.565.777 20 2.243V90c0-11.046-8.954-20-20-20s-20 8.954-20 20v116.243c6.435-1.466 13.128-2.243 20-2.243zm146-7c12.13 0 22 9.87 22 22s-9.87 22-22 22-22-9.87-22-22 9.87-22 22-22zm0-38c-33.137 0-60 26.863-60 60 0 33.138 26.863 60 60 60 33.138 0 60-26.862 60-60 0-33.137-26.862-60-60-60zm0-30c6.872 0 13.565.777 20 2.243V90c0-11.046-8.954-20-20-20s-20 8.954-20 20v41.243c6.435-1.466 13.128-2.243 20-2.243zm0 180c-6.872 0-13.565-.777-20-2.243V422c0 11.046 8.954 20 20 20s20-8.954 20-20V306.757c-6.435 1.466-13.128 2.243-20 2.243zm146-75c-33.137 0-60 26.863-60 60 0 33.138 26.863 60 60 60 33.138 0 60-26.862 60-60 0-33.137-26.862-60-60-60zm0-30c6.872 0 13.565.777 20 2.243V90c0-11.046-8.954-20-20-20s-20 8.954-20 20v116.243c6.435-1.466 13.128-2.243 20-2.243zm0 180c-6.872 0-13.565-.777-20-2.243V422c0 11.046 8.954 20 20 20s20-8.954 20-20v-40.243c-6.435 1.466-13.128 2.243-20 2.243z"/></svg></div></div><div class='proinput'><form role="search" action='#' autocomplete="off" aria-label="Search form"><input type='search' class='orig' placeholder='Search here...' name='phrase' value='' aria-label="Search input" autocomplete="off"/><input type='text' class='autocomplete' name='phrase' value='' aria-label="Search autocomplete input" aria-hidden="true" tabindex="-1" autocomplete="off" disabled/></form></div><button class='promagnifier' aria-label="Search magnifier button"><span class='asp_text_button hiddend'> Search </span><span class='innericon'><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 512 512"><path d="M460.355 421.59l-106.51-106.512c20.04-27.553 31.884-61.437 31.884-98.037C385.73 124.935 310.792 50 218.685 50c-92.106 0-167.04 74.934-167.04 167.04 0 92.107 74.935 167.042 167.04 167.042 34.912 0 67.352-10.773 94.184-29.158L419.945 462l40.41-40.41zM100.63 217.04c0-65.095 52.96-118.055 118.056-118.055 65.098 0 118.057 52.96 118.057 118.056 0 65.097-52.96 118.057-118.057 118.057-65.096 0-118.055-52.96-118.055-118.056z"/></svg></span><span class="asp_clear"></span></button><div class='proloading'><div class="asp_loader"><div class="asp_loader-inner asp_simple-circle"></div></div></div><div class='proclose'><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><polygon points="438.393,374.595 319.757,255.977 438.378,137.348 374.595,73.607 255.995,192.225 137.375,73.622 73.607,137.352 192.246,255.983 73.622,374.625 137.352,438.393 256.002,319.734 374.652,438.378 "/></svg></div></div></div><div class='asp_data_container' style="display:none !important;"><div class="asp_init_data" style="display:none !important;" id="asp_init_id_1_1" data-asp-id="1" data-asp-instance="1" data-aspdata="eyJhbmltYXRpb25zIjp7InBjIjp7InNldHRpbmdzIjp7ImFuaW0iOiJmYWRlZHJvcCIsImR1ciI6MzAwfSwicmVzdWx0cyI6eyJhbmltIjoiZmFkZWRyb3AiLCJkdXIiOjMwMH0sIml0ZW1zIjoiZmFkZUluRG93biJ9LCJtb2IiOnsic2V0dGluZ3MiOnsiYW5pbSI6ImZhZGVkcm9wIiwiZHVyIjozMDB9LCJyZXN1bHRzIjp7ImFuaW0iOiJmYWRlZHJvcCIsImR1ciI6MzAwfSwiaXRlbXMiOiJ2b2lkYW5pbSJ9fSwiYXV0b2NvbXBsZXRlIjp7ImVuYWJsZWQiOjEsInRyaWdnZXJfY2hhcmNvdW50IjowLCJnb29nbGVPbmx5IjoxLCJsYW5nIjoiZW4iLCJtb2JpbGUiOjF9LCJhdXRvcCI6eyJzdGF0ZSI6ImRpc2FibGVkIiwicGhyYXNlIjoiIiwiY291bnQiOjEwfSwiY2hhcmNvdW50IjowLCJjbG9zZU9uRG9jQ2xpY2siOjEsImNvbXBhY3QiOnsiZW5hYmxlZCI6MCwiZm9jdXMiOjEsIndpZHRoIjoiMTAwJSIsIndpZHRoX3RhYmxldCI6IjQ4MHB4Iiwid2lkdGhfcGhvbmUiOiIzMjBweCIsImNsb3NlT25NYWduaWZpZXIiOjEsImNsb3NlT25Eb2N1bWVudCI6MCwicG9zaXRpb24iOiJzdGF0aWMiLCJvdmVybGF5IjowfSwiY3B0QXJjaGl2ZSI6eyJ1c2VBamF4IjowLCJzZWxlY3RvciI6IiNtYWluIiwidXJsIjoiIn0sImRldGVjdFZpc2liaWxpdHkiOjAsImRpdmkiOnsiYm9keWNvbW1lcmNlIjowfSwiZm9jdXNPblBhZ2Vsb2FkIjowLCJmc3NfbGF5b3V0IjoiZmxleCIsImhpZ2hsaWdodCI6MCwiaGlnaGxpZ2h0V2hvbGV3b3JkcyI6MSwiaG9tZXVybCI6Imh0dHBzOlwvXC93d3cua29wZXJuaWtnbG9iYWwuY29tXC8iLCJpc19yZXN1bHRzX3BhZ2UiOjAsImlzb3RvcGljIjp7Iml0ZW1XaWR0aCI6IjIwMHB4IiwiaXRlbVdpZHRoVGFibGV0IjoiMjAwcHgiLCJpdGVtV2lkdGhQaG9uZSI6IjIwMHB4IiwiaXRlbUhlaWdodCI6IjIwMHB4IiwiaXRlbUhlaWdodFRhYmxldCI6IjIwMHB4IiwiaXRlbUhlaWdodFBob25lIjoiMjAwcHgiLCJwYWdpbmF0aW9uIjoxLCJyb3dzIjoyLCJndXR0ZXIiOjUsInNob3dPdmVybGF5IjoxLCJibHVyT3ZlcmxheSI6MSwiaGlkZUNvbnRlbnQiOjF9LCJpdGVtc2NvdW50Ijo0LCJsb2FkZXJMb2NhdGlvbiI6ImF1dG8iLCJtb2JpbGUiOnsidHJpZ2dlcl9vbl90eXBlIjoxLCJjbGlja19hY3Rpb24iOiJyZXN1bHRzX3BhZ2UiLCJyZXR1cm5fYWN0aW9uIjoicmVzdWx0c19wYWdlIiwiY2xpY2tfYWN0aW9uX2xvY2F0aW9uIjoic2FtZSIsInJldHVybl9hY3Rpb25fbG9jYXRpb24iOiJzYW1lIiwicmVkaXJlY3RfdXJsIjoiP3M9e3BocmFzZX0iLCJlbGVtZW50b3JfdXJsIjoiaHR0cHM6XC9cL3d3dy5rb3Blcm5pa2dsb2JhbC5jb21cLz9hc3BfbHM9e3BocmFzZX0iLCJtZW51X3NlbGVjdG9yIjoiI21lbnUtdG9nZ2xlIiwiaGlkZV9rZXlib2FyZCI6MCwiZm9yY2VfcmVzX2hvdmVyIjowLCJmb3JjZV9zZXR0X2hvdmVyIjowLCJmb3JjZV9zZXR0X3N0YXRlIjoibm9uZSJ9LCJvdmVycmlkZV9tZXRob2QiOiJnZXQiLCJvdmVycmlkZXdwZGVmYXVsdCI6MSwicHJlc2NvbnRhaW5lcmhlaWdodCI6IjQwMHB4IiwicHJldmVudEJvZHlTY3JvbGwiOjAsInByZXZlbnRFdmVudHMiOjAsInJiIjp7ImFjdGlvbiI6Im5vdGhpbmcifSwicmVzUGFnZSI6eyJ1c2VBamF4IjowLCJzZWxlY3RvciI6IiNtYWluIiwidHJpZ2dlcl90eXBlIjoxLCJ0cmlnZ2VyX2ZhY2V0IjoxLCJ0cmlnZ2VyX21hZ25pZmllciI6MCwidHJpZ2dlcl9yZXR1cm4iOjB9LCJyZXN1bHRzIjp7IndpZHRoIjoiYXV0byIsIndpZHRoX3RhYmxldCI6ImF1dG8iLCJ3aWR0aF9waG9uZSI6ImF1dG8ifSwicmVzdWx0c1NuYXBUbyI6ImxlZnQiLCJyZXN1bHRzcG9zaXRpb24iOiJob3ZlciIsInJlc3VsdHN0eXBlIjoidmVydGljYWwiLCJzYiI6eyJyZWRpcmVjdF9hY3Rpb24iOiJhamF4X3NlYXJjaCIsInJlZGlyZWN0X2xvY2F0aW9uIjoic2FtZSIsInJlZGlyZWN0X3VybCI6Ij9zPXtwaHJhc2V9IiwiZWxlbWVudG9yX3VybCI6Imh0dHBzOlwvXC93d3cua29wZXJuaWtnbG9iYWwuY29tXC8/YXNwX2xzPXtwaHJhc2V9In0sInNjcm9sbEJhciI6eyJob3Jpem9udGFsIjp7ImVuYWJsZWQiOjF9fSwic2Nyb2xsVG9SZXN1bHRzIjp7ImVuYWJsZWQiOjAsIm9mZnNldCI6MH0sInNlbGVjdDIiOnsibm9yZXMiOiJObyByZXN1bHRzIG1hdGNoIn0sInNldHRpbmdzIjp7InVuc2VsZWN0Q2hpbGRyZW4iOjEsImhpZGVDaGlsZHJlbiI6MH0sInNldHRpbmdzSGlkZU9uUmVzIjowLCJzZXR0aW5nc2ltYWdlcG9zIjoicmlnaHQiLCJzZXR0aW5nc1Zpc2libGUiOjAsInNob3dfbW9yZSI6eyJlbmFibGVkIjowLCJ1cmwiOiI/cz17cGhyYXNlfSIsImVsZW1lbnRvcl91cmwiOiJodHRwczpcL1wvd3d3LmtvcGVybmlrZ2xvYmFsLmNvbVwvP2FzcF9scz17cGhyYXNlfSIsImFjdGlvbiI6ImFqYXgiLCJsb2NhdGlvbiI6InNhbWUiLCJpbmZpbml0ZSI6MX0sInNpbmdsZUhpZ2hsaWdodCI6MCwic3RhdGlzdGljcyI6MSwidGF4QXJjaGl2ZSI6eyJ1c2VBamF4IjowLCJzZWxlY3RvciI6IiNtYWluIiwidXJsIjoiIn0sInRyaWdnZXIiOnsiZGVsYXkiOjMwMCwiYXV0b2NvbXBsZXRlX2RlbGF5IjozMTAsInVwZGF0ZV9ocmVmIjowLCJmYWNldCI6MSwidHlwZSI6MSwiY2xpY2siOiJyZXN1bHRzX3BhZ2UiLCJjbGlja19sb2NhdGlvbiI6InNhbWUiLCJyZXR1cm4iOiJyZXN1bHRzX3BhZ2UiLCJyZXR1cm5fbG9jYXRpb24iOiJzYW1lIiwicmVkaXJlY3RfdXJsIjoiP3M9e3BocmFzZX0iLCJlbGVtZW50b3JfdXJsIjoiaHR0cHM6XC9cL3d3dy5rb3Blcm5pa2dsb2JhbC5jb21cLz9hc3BfbHM9e3BocmFzZX0iLCJtaW5Xb3JkTGVuZ3RoIjoyfSwid29vU2hvcCI6eyJ1c2VBamF4IjowLCJzZWxlY3RvciI6IiNtYWluIiwidXJsIjoiIn19"></div><div class='asp_hidden_data' style="display:none !important;"><div class='asp_item_overlay'><div class='asp_item_inner'><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 512 512"><path d="M448.225 394.243l-85.387-85.385c16.55-26.08 26.146-56.986 26.146-90.094 0-92.99-75.652-168.64-168.643-168.64-92.988 0-168.64 75.65-168.64 168.64s75.65 168.64 168.64 168.64c31.466 0 60.94-8.67 86.176-23.734l86.14 86.142c36.755 36.754 92.355-18.783 55.57-55.57zm-344.233-175.48c0-64.155 52.192-116.35 116.35-116.35s116.353 52.194 116.353 116.35S284.5 335.117 220.342 335.117s-116.35-52.196-116.35-116.352zm34.463-30.26c34.057-78.9 148.668-69.75 170.248 12.863-43.482-51.037-119.984-56.532-170.248-12.862z"/></svg></div></div></div></div><div id='__original__ajaxsearchprores1_1' class='asp_w asp_r asp_r_1 asp_r_1_1 vertical ajaxsearchpro wpdreams_asp_sc wpdreams_asp_sc-1' data-id="1" data-instance="1"><div class="results"><div class="resdrg"></div></div><div class="asp_res_loader hiddend"><div class="asp_loader"><div class="asp_loader-inner asp_simple-circle"></div></div></div></div><div id='__original__ajaxsearchprosettings1_1' class="asp_w asp_ss asp_ss_1 asp_s asp_s_1 asp_s_1_1 wpdreams_asp_sc wpdreams_asp_sc-1 ajaxsearchpro searchsettings" data-id="1" data-instance="1"><form name='options' class="asp-fss-flex" aria-label="Search settings form" autocomplete = 'off'><input type="hidden" name="current_page_id" value="2420"><input type='hidden' name='qtranslate_lang' value='0'/><input type="hidden" name="filters_changed" value="0"><input type="hidden" name="filters_initial" value="1"><div style="clear:both;"></div></form></div><div class="wpdreams_clear"></div></div>                                    <!-- <form action="https://kopernikglobal.com/" method="post" id="search-block-form" accept-charset="UTF-8"><div><div class="container-inline">
+                                        <h2 class="element-invisible">Search form</h2>
+                                        <div class="form-item form-type-textfield form-item-search-block-form">
+                                        <label class="element-invisible" for="edit-search-block-form--2">Search </label>
+                                        <input title="Enter the terms you wish to search for." placeholder="Search" type="text" id="edit-search-block-form--2" name="search_block_form" value="" size="15" maxlength="128" class="form-text" />
+                                        </div>
+                                        <div class="form-actions form-wrapper" id="edit-actions"><input type="submit" id="edit-submit" name="op" value="Search" class="form-submit" /></div><input type="hidden" name="form_build_id" value="form-MwkGim4uu9kfmWY_jBNEaXEvluUBTRVxQ0ilj-qE-6g" />
+                                        <input type="hidden" name="form_id" value="search_block_form" />
+                                        </div>
+                                        </div>
+                                    </form>  --> 
+                                </div>
+                            </div>
+                        </div>
+                        <span>
+                        
+                        </span>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        <nav id="nav-menu-container">
+            <div class="region region-main-menu">
+                <div id="block-superfish-1" class="block block-superfish">
+                    <div class="content">
+                        <ul id="menu-main-menu superfish-1" class="menu menu sf-menu sf-menu-kopernik-menu sf-horizontal sf-style-none sf-total-items-5 sf-parent-items-5 sf-single-items-0"><li id="nav-menu-item-1641" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><a href="#" class="nav-link" aria-haspopup="true">The Firm</a>
+<ul class="megadrop dropdown-menu menu-odd  menu-depth-1">
+	<li id="nav-menu-item-1642" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/firm-overview/" class="dropdown-item">Overview</a></li>
+	<li id="nav-menu-item-1643" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/fundamental-investment-approach-led-by-david-iben/" class="dropdown-item">Why Kopernik</a></li>
+	<li id="nav-menu-item-1644" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/firm-guiding-principles/" class="dropdown-item">Guiding Principles</a></li>
+	<li id="nav-menu-item-1645" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/firm-our-team/" class="dropdown-item">Our Team</a></li>
+	<li id="nav-menu-item-9739" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom"><a href="https://pages.kopernikglobal.com/contact-us" class="dropdown-item">Contact Us</a></li>
+</ul>
+</li>
+<li id="nav-menu-item-1767" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><a href="#" class="nav-link" aria-haspopup="true">Investment Approach</a>
+<ul class="megadrop dropdown-menu menu-odd  menu-depth-1">
+	<li id="nav-menu-item-1770" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-approach-overview/" class="dropdown-item">Overview</a></li>
+	<li id="nav-menu-item-1771" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-approach-philosophy/" class="dropdown-item">Distinctive Investment Philosophy</a></li>
+	<li id="nav-menu-item-1772" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-approach-investment-process/" class="dropdown-item">Investment Process</a></li>
+	<li id="nav-menu-item-1773" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-approach-real-vs-perceived-risk/" class="dropdown-item">Real vs. Perceived Risk</a></li>
+	<li id="nav-menu-item-1657" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-approach-esg/" class="dropdown-item">Environmental, Social, and Governance (ESG)</a></li>
+</ul>
+</li>
+<li id="nav-menu-item-1933" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><a href="#" class="nav-link" aria-haspopup="true">Investment Strategies</a>
+<ul class="megadrop dropdown-menu menu-odd  menu-depth-1">
+	<li id="nav-menu-item-1934" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-overview/" class="dropdown-item">Overview</a></li>
+	<li id="nav-menu-item-1935" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-kopernik-global-all-cap/" class="dropdown-item">Global All-Cap</a></li>
+	<li id="nav-menu-item-1938" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-kopernik-international/" class="dropdown-item">International</a></li>
+	<li id="nav-menu-item-9706" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-kopernik-global-opportunities/" class="dropdown-item">Global Opportunities</a></li>
+	<li id="nav-menu-item-1936" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-kopernik-global-unconstrained/" class="dropdown-item">Global Unconstrained</a></li>
+	<li id="nav-menu-item-1937" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-kopernik-global-long-term-opportunities/" class="dropdown-item">Global Long Term Opportunities</a></li>
+</ul>
+</li>
+<li id="nav-menu-item-1768" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><a href="#" class="nav-link" aria-haspopup="true">News &#038; Views</a>
+<ul class="megadrop dropdown-menu menu-odd  menu-depth-1">
+	<li id="nav-menu-item-3960" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom"><a href="/news-views/#iben-insights" class="dropdown-item">Iben Insights</a></li>
+	<li id="nav-menu-item-3961" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom"><a href="/news-views/#kopernik-perspectives" class="dropdown-item">Kopernik Perspectives</a></li>
+	<li id="nav-menu-item-9147" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom"><a href="/news-views/#industry-spotlights" class="dropdown-item">Industry Spotlights</a></li>
+	<li id="nav-menu-item-3962" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom"><a href="/news-views/#news-media" class="dropdown-item">News &#038; Media</a></li>
+	<li id="nav-menu-item-3963" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom"><a href="/news-views/#kopernik-quarterly-conference-calls" class="dropdown-item">Kopernik Quarterly Conference Calls</a></li>
+	<li id="nav-menu-item-9740" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom"><a href="https://pages.kopernikglobal.com/subscribe" class="dropdown-item">Subscribe to Commentaries &#038; Updates</a></li>
+</ul>
+</li>
+<li id="nav-menu-item-1769" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><a href="#" class="nav-link" aria-haspopup="true">Mutual Funds</a>
+<ul class="megadrop dropdown-menu menu-odd  menu-depth-1">
+	<li id="nav-menu-item-1779" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/mutual-fund-overview/" class="dropdown-item">Overview</a></li>
+	<li id="nav-menu-item-1778" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/mutual-fund-kopernik-global-all-cap-fund/" class="dropdown-item">Kopernik Global All Cap Fund</a></li>
+	<li id="nav-menu-item-1776" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/mutual-fund-kopernik-international-fund/" class="dropdown-item">Kopernik International Fund</a></li>
+	<li id="nav-menu-item-1777" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/prospectus-fund-documents/" class="dropdown-item">Prospectus &#038; Fund Documents</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                </div>
+            </div>
+        </nav><!-- #nav-menu-container -->
+        
+        <div class="kopernik-mobile-menu"> 
+            <div class="nav-toggle">
+                <div class="nav-toggle-bar"></div>
+            </div>
+            <nav class="nav">
+                <ul id="menu-main-menu-1 superfish-1" class="menu menu sf-menu sf-menu-kopernik-menu sf-horizontal sf-style-none sf-total-items-5 sf-parent-items-5 sf-single-items-0"><li id="nav-menu-item-1641" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><a href="#" class="nav-link" aria-haspopup="true">The Firm</a>
+<ul class="megadrop dropdown-menu menu-odd  menu-depth-1">
+	<li id="nav-menu-item-1642" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/firm-overview/" class="dropdown-item">Overview</a></li>
+	<li id="nav-menu-item-1643" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/fundamental-investment-approach-led-by-david-iben/" class="dropdown-item">Why Kopernik</a></li>
+	<li id="nav-menu-item-1644" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/firm-guiding-principles/" class="dropdown-item">Guiding Principles</a></li>
+	<li id="nav-menu-item-1645" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/firm-our-team/" class="dropdown-item">Our Team</a></li>
+	<li id="nav-menu-item-9739" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom"><a href="https://pages.kopernikglobal.com/contact-us" class="dropdown-item">Contact Us</a></li>
+</ul>
+</li>
+<li id="nav-menu-item-1767" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><a href="#" class="nav-link" aria-haspopup="true">Investment Approach</a>
+<ul class="megadrop dropdown-menu menu-odd  menu-depth-1">
+	<li id="nav-menu-item-1770" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-approach-overview/" class="dropdown-item">Overview</a></li>
+	<li id="nav-menu-item-1771" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-approach-philosophy/" class="dropdown-item">Distinctive Investment Philosophy</a></li>
+	<li id="nav-menu-item-1772" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-approach-investment-process/" class="dropdown-item">Investment Process</a></li>
+	<li id="nav-menu-item-1773" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-approach-real-vs-perceived-risk/" class="dropdown-item">Real vs. Perceived Risk</a></li>
+	<li id="nav-menu-item-1657" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-approach-esg/" class="dropdown-item">Environmental, Social, and Governance (ESG)</a></li>
+</ul>
+</li>
+<li id="nav-menu-item-1933" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><a href="#" class="nav-link" aria-haspopup="true">Investment Strategies</a>
+<ul class="megadrop dropdown-menu menu-odd  menu-depth-1">
+	<li id="nav-menu-item-1934" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-overview/" class="dropdown-item">Overview</a></li>
+	<li id="nav-menu-item-1935" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-kopernik-global-all-cap/" class="dropdown-item">Global All-Cap</a></li>
+	<li id="nav-menu-item-1938" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-kopernik-international/" class="dropdown-item">International</a></li>
+	<li id="nav-menu-item-9706" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-kopernik-global-opportunities/" class="dropdown-item">Global Opportunities</a></li>
+	<li id="nav-menu-item-1936" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-kopernik-global-unconstrained/" class="dropdown-item">Global Unconstrained</a></li>
+	<li id="nav-menu-item-1937" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-kopernik-global-long-term-opportunities/" class="dropdown-item">Global Long Term Opportunities</a></li>
+</ul>
+</li>
+<li id="nav-menu-item-1768" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><a href="#" class="nav-link" aria-haspopup="true">News &#038; Views</a>
+<ul class="megadrop dropdown-menu menu-odd  menu-depth-1">
+	<li id="nav-menu-item-3960" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom"><a href="/news-views/#iben-insights" class="dropdown-item">Iben Insights</a></li>
+	<li id="nav-menu-item-3961" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom"><a href="/news-views/#kopernik-perspectives" class="dropdown-item">Kopernik Perspectives</a></li>
+	<li id="nav-menu-item-9147" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom"><a href="/news-views/#industry-spotlights" class="dropdown-item">Industry Spotlights</a></li>
+	<li id="nav-menu-item-3962" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom"><a href="/news-views/#news-media" class="dropdown-item">News &#038; Media</a></li>
+	<li id="nav-menu-item-3963" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom"><a href="/news-views/#kopernik-quarterly-conference-calls" class="dropdown-item">Kopernik Quarterly Conference Calls</a></li>
+	<li id="nav-menu-item-9740" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-custom menu-item-object-custom"><a href="https://pages.kopernikglobal.com/subscribe" class="dropdown-item">Subscribe to Commentaries &#038; Updates</a></li>
+</ul>
+</li>
+<li id="nav-menu-item-1769" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children"><a href="#" class="nav-link" aria-haspopup="true">Mutual Funds</a>
+<ul class="megadrop dropdown-menu menu-odd  menu-depth-1">
+	<li id="nav-menu-item-1779" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/mutual-fund-overview/" class="dropdown-item">Overview</a></li>
+	<li id="nav-menu-item-1778" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/mutual-fund-kopernik-global-all-cap-fund/" class="dropdown-item">Kopernik Global All Cap Fund</a></li>
+	<li id="nav-menu-item-1776" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/mutual-fund-kopernik-international-fund/" class="dropdown-item">Kopernik International Fund</a></li>
+	<li id="nav-menu-item-1777" class="   menu-item-odd menu-item-depth-1 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/prospectus-fund-documents/" class="dropdown-item">Prospectus &#038; Fund Documents</a></li>
+</ul>
+</li>
+</ul>            </nav>
+        </div>
+    </div>
+</header>
+<!-- #header -->
+
+<div class="region region-site-banner">
+   <div id="block-block-11" class="block block-block">
+  		<div class="content">
+    		<div class="banner-sub">
+				<p class="rtecenter text-center"><img alt="banner" src="https://www.kopernikglobal.com/wp-content/uploads/2026/03/firm-photo-new-1.png"></p>
+				<div class="banner-content">&nbsp;</div>
+			</div>
+  		</div>
+	</div>
+</div>
+<section id="content-pages">
+  <div class="container">
+    <div id="innerpage-title">
+      <div class="span-1 content_page_title">Our Team</div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 right_side_content_wrapper">
+        <div class="region region-content">
+          <div id="block-system-main" class="block block-system">
+            <div class="content">
+              <section id="sub-content">
+                <div id="node-44" class="node node-page node-full clearfix" about="/content/firm-our-team-julie-trajkovski" typeof="foaf:Document">
+                  <span property="dc:title" content="Our Team" class="rdf-meta element-hidden"></span>
+                  <span property="sioc:num_replies" content="0" datatype="xsd:integer" class="rdf-meta element-hidden"></span>
+                  <div class="content clearfix">
+                    <div class="field field-name-body field-type-text-with-summary field-label-hidden">
+                      <div class="field-items">
+                        <div class="field-item even" property="content:encoded">
+                          <h2>Stephen Rosenthal, CFA</h2>
+
+                          <div class="bio">
+                            <p>
+                              <strong>Analyst</strong>
+                            </p>
+                                                        <p>
+                              <img alt="stephen rosenthal" class="bio alignright" src="https://www.kopernikglobal.com/wp-content/uploads/2013/10/BW-Rosenthal.jpg" style="width: 280px; height: 350px;">
+                            </p>
+                                                        <p class="rtejustify"><div class="bio">
+<p>Steve Rosenthal is an analyst covering the energy sector at Kopernik. He has been in the investment industry since 1992 and with Kopernik since 2013. Earlier in his career, he held positions at Mt. Eden Investment Advisors, Telegraph Hill Investment Counsel, and Farmers Insurance. Prior to his investment career, Steve was a Captain in the U.S. Marine Corps and a naval aviator flying attack helicopters. Steve has a Bachelor of Science from the University of Santa Clara and an MBA from the University of Southern California. He has received the Chartered Financial Analyst<sup>®</sup> designation.</p>
+</div>
+</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer id="footer">
+    <div class="footer-top">
+        <div class="container">
+            <div class="footer-links">
+                <div class="footermenu row">
+                    <div class="fooer-menu-1 col-md-2 col-sm-6 col-xs-6">
+                        <ul id="menu-footer-menu-1" class="menu nav-menu"><li id="nav-menu-item-1696" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom"><a class="nav-link">THE FIRM</a></li>
+<li id="nav-menu-item-1697" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/firm-overview/" class="nav-link">Overview</a></li>
+<li id="nav-menu-item-1698" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/fundamental-investment-approach-led-by-david-iben/" class="nav-link">Why Kopernik</a></li>
+<li id="nav-menu-item-1699" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/firm-guiding-principles/" class="nav-link">Guiding Principles</a></li>
+<li id="nav-menu-item-1780" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/firm-our-team/" class="nav-link">Our Team</a></li>
+<li id="nav-menu-item-9715" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom"><a href="https://pages.kopernikglobal.com/contact-us" class="nav-link">Contact Us</a></li>
+<li id="nav-menu-item-9716" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom"><a href="https://pages.kopernikglobal.com/subscribe" class="nav-link">Subscribe</a></li>
+</ul>                    </div>
+                    <div class="fooer-menu-2 col-md-2 col-sm-6 col-xs-6">
+                        <ul id="menu-footer-menu-2" class="menu nav-menu"><li id="nav-menu-item-1727" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom"><a class="nav-link">INVESTMENT APPROACH</a></li>
+<li id="nav-menu-item-3203" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-approach-overview/" class="nav-link">Overview</a></li>
+<li id="nav-menu-item-3207" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-approach-philosophy/" class="nav-link">Investment Philosophy</a></li>
+<li id="nav-menu-item-3204" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-approach-investment-process/" class="nav-link">Investment Process</a></li>
+<li id="nav-menu-item-3205" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-approach-real-vs-perceived-risk/" class="nav-link">Real vs. Perceived Risk</a></li>
+<li id="nav-menu-item-3206" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-approach-esg/" class="nav-link">Environmental, Social, and Governance (ESG)</a></li>
+</ul>                    </div>
+                    <div class="fooer-menu-3 col-md-2 col-sm-6 col-xs-6">
+                        <ul id="menu-footer-menu-3" class="menu nav-menu"><li id="nav-menu-item-1793" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom"><a class="nav-link">INVESTMENT STRATEGIES</a></li>
+<li id="nav-menu-item-1788" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-overview/" class="nav-link">Overview</a></li>
+<li id="nav-menu-item-1787" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-kopernik-global-all-cap/" class="nav-link">Global All-Cap</a></li>
+<li id="nav-menu-item-1791" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-kopernik-international/" class="nav-link">International</a></li>
+<li id="nav-menu-item-9707" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-kopernik-global-opportunities/" class="nav-link">Global Opportunities</a></li>
+<li id="nav-menu-item-1790" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-kopernik-global-unconstrained/" class="nav-link">Global Unconstrained</a></li>
+<li id="nav-menu-item-1792" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/investment-strategies-kopernik-global-long-term-opportunities/" class="nav-link">Global Long Term Opportunities</a></li>
+</ul>                    </div>
+                    <div class="fooer-menu-4 col-md-2 col-sm-6 col-xs-6">
+                        <ul id="menu-footer-menu-4" class="menu nav-menu"><li id="nav-menu-item-1759" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom"><a href="#" class="nav-link">NEWS &#038; VIEWS</a></li>
+<li id="nav-menu-item-3574" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom"><a href="https://www.kopernikglobal.com/news-views/?qt-news_views=0#iben-insights" class="nav-link">Iben Insights</a></li>
+<li id="nav-menu-item-3575" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom"><a href="https://www.kopernikglobal.com/news-views/?qt-news_views=1#kopernik-perspectives" class="nav-link">Kopernik Perspectives</a></li>
+<li id="nav-menu-item-9146" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom"><a href="/news-views/#industry-spotlights" class="nav-link">Industry Spotlights</a></li>
+<li id="nav-menu-item-3576" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom"><a href="https://www.kopernikglobal.com/news-views/?qt-news_views=2#news-media" class="nav-link">News &#038; Media</a></li>
+<li id="nav-menu-item-3577" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom"><a href="https://www.kopernikglobal.com/news-views/?qt-news_views=2#kopernik-quarterly-conference-calls" class="nav-link">Quarterly Conference Calls</a></li>
+</ul>                    </div>
+                    <div class="fooer-menu-5 col-md-2 col-sm-6 col-xs-6">
+                        <ul id="menu-footer-menu-5" class="menu nav-menu"><li id="nav-menu-item-1765" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom"><a class="nav-link">MUTUAL FUNDS</a></li>
+<li id="nav-menu-item-1794" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/mutual-fund-overview/" class="nav-link">Overview</a></li>
+<li id="nav-menu-item-1795" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/mutual-fund-kopernik-global-all-cap-fund/" class="nav-link">Global All Cap Fund</a></li>
+<li id="nav-menu-item-1796" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/mutual-fund-kopernik-international-fund/" class="nav-link">International Fund</a></li>
+<li id="nav-menu-item-1797" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/prospectus-fund-documents/" class="nav-link">Prospectus &#038; Fund Documents</a></li>
+</ul>                    </div>
+                    <div class="fooer-menu-6 col-md-2 col-sm-6 col-xs-6">
+                        <ul id="menu-footer-menu-6" class="menu nav-menu"><li id="nav-menu-item-1798" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom"><a class="nav-link">SUPPORT</a></li>
+<li id="nav-menu-item-1800" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/disclaimer/" class="nav-link">Disclaimer</a></li>
+<li id="nav-menu-item-1804" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/business-continuity-plan/" class="nav-link">Business Continuity</a></li>
+<li id="nav-menu-item-9741" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-custom menu-item-object-custom"><a href="https://pages.kopernikglobal.com/contact-us" class="nav-link">Contact Us</a></li>
+<li id="nav-menu-item-1802" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/privacy-policy/" class="nav-link">Privacy Policy</a></li>
+<li id="nav-menu-item-1801" class=" nav-item  menu-item-even menu-item-depth-0 menu-item menu-item-type-post_type menu-item-object-page"><a href="https://www.kopernikglobal.com/terms-of-use/" class="nav-link">Terms of Use</a></li>
+</ul>                    </div>
+                </div>
+            </div>
+            <div class="c-right">
+                <div class="region region-footer-copyright">
+                    <div id="block-block-10" class="block block-block">
+                        <div class="content">
+                            <p>Copyright © Kopernik 2026 All Rights Reserved.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        <div class="l-img">
+        <div class="region region-footer-logo">
+            <div id="block-block-35" class="block block-block">
+                <div class="content">
+                    <p>
+                        
+                    
+                    <a href="https://www.kopernikglobal.com/" target="_blank">
+                        <img src="https://www.kopernikglobal.com/wp-content/uploads/2024/01/f-logo.png" width="" height="71" alt="f-logo"/></a>
+                       
+                    
+                    <a href="https://www.linkedin.com/company/kopernik-global-investors-llc/?viewAsMember=true" target="_blank">
+                        <img src="https://www.kopernikglobal.com/wp-content/uploads/2024/01/linkedIn.png" width="" height="71" alt="linkedIn"/></a>
+                        
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </footer>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2X2XZEY83P"></script><script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2X2XZEY83P');
+</script>
+<a href="#" class="back-to-top" style="display: block;" aria-label="Click to top"><i class="fa fa-chevron-up"></i></a>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/planeteriaweb/*","/wp-content/themes/twentytwentytwo/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+		<div class='asp_hidden_data' id="asp_hidden_data" style="display: none !important;">
+			<svg style="position:absolute" height="0" width="0">
+				<filter id="aspblur">
+					<feGaussianBlur in="SourceGraphic" stdDeviation="4"/>
+				</filter>
+			</svg>
+			<svg style="position:absolute" height="0" width="0">
+				<filter id="no_aspblur"></filter>
+			</svg>
+		</div>
+		<script id="wp-adminify-disable-comments-js" src="https://www.kopernikglobal.com/wp-content/plugins/adminify-pro/Inc/Modules/DisableComments/disable-comments-links.js?ver=3.2.4.3"></script>
+<script id="bootstrap-js" defer="defer" src="https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/js/bootstrap.min.js"></script>
+<script id="expand-js-js" defer="defer" src="https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/js/expand.js"></script>
+<script id="match-js-js" defer="defer" src="https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/js/match-height.js"></script>
+<script id="maindad2-js-js" defer="defer" src="https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/js/maindad2.js"></script>
+<script id="hoverIntentdad2-js-js" defer="defer" src="https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/superfish/hoverIntentdad2.js"></script>
+<script id="superfish-js-js" defer="defer" src="https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/superfish/superfish.mindad2.js"></script>
+<script id="wow-js-js" defer="defer" src="https://www.kopernikglobal.com/wp-content/themes/planeteriaweb/wow/wow.mindad2.js"></script>
+<script id="react-js" src="https://www.kopernikglobal.com/wp-includes/js/dist/vendor/react.min.js?ver=18.3.1.1"></script>
+<script id="react-dom-js" src="https://www.kopernikglobal.com/wp-includes/js/dist/vendor/react-dom.min.js?ver=18.3.1.1"></script>
+<script id="wp-escape-html-js" src="https://www.kopernikglobal.com/wp-includes/js/dist/escape-html.min.js?ver=87ebe53e97bba59805a5"></script>
+<script id="wp-element-js" src="https://www.kopernikglobal.com/wp-includes/js/dist/element.min.js?ver=4a4370b2b349066fd440"></script>
+<script id="wp-hooks-js" src="https://www.kopernikglobal.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://www.kopernikglobal.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="filebird-document-library-frontend-js-extra">
+var fbdl = {"json_url":"https://www.kopernikglobal.com/wp-json/filebird/v1","rest_nonce":"9598ed42c7","assets_icon_url":"https://www.kopernikglobal.com/wp-content/plugins/filebird-document-library/blocks/assets/icons/","type_icons":{"jpg":"image.svg","jpeg":"image.svg","png":"image.svg","gif":"image.svg","webp":"image.svg","svg":"image.svg","mp3":"audio.svg","m4a":"audio.svg","ogg":"audio.svg","wav":"audio.svg","mp4":"video.svg","m4v":"video.svg","mov":"video.svg","wmv":"video.svg","avi":"video.svg","mpg":"video.svg","ogv":"video.svg","3gp":"video.svg","3g2":"video.svg","vtt":"video.svg","pdf":"pdf.svg","doc":"docx.svg","docx":"docx.svg","odt":"docx.svg","xls":"xls.svg","xlsx":"xls.svg","key":"pptx.svg","ppt":"pptx.svg","pptx":"pptx.svg","pps":"pptx.svg","ppsx":"pptx.svg","zip":"zip.svg","no_ext":"no-ext.svg"}};
+//# sourceURL=filebird-document-library-frontend-js-extra
+</script>
+<script id="filebird-document-library-frontend-js" src="https://www.kopernikglobal.com/wp-content/plugins/filebird-document-library/blocks/dist/frontend.js?ver=6.2.1"></script>
+<script type="text/javascript" src="https://addevent.com/libs/atc/1.6.1/atc.min.js" async defer></script>
+<script data-account="ioxTnBjlFl" src="https://accessibilityserver.org/widget.js" async></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAejXXC8w7Q_aLq5dVHFRApDK3en7lVohc" async></script>
+<!-- <script src='https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.10.0/js/lightbox.min.js' async></script> -->
+<script>
+    $(document).ready(function(){
+
+       
+        
+        $(".quicktabs-tabs li").on("click", function(){            
+            $(".quicktabs-tabs li").removeClass("active");
+            $(this).addClass("active");			
+        });
+        
+        $(".quicktabs-tabs li a").on("click", function(){
+            var divId = $(this).attr('id');
+            var divIdFin = '#'+divId;
+            var divIdFinz = '.quicktabs_main '+ divIdFin;
+			$('.quicktabs_main .quicktabs-tabpage').addClass('quicktabs-hide');
+            $(divIdFinz).removeClass('quicktabs-hide'); 
+			console.log("divIdFinz", divIdFinz);  
+        });  
+    });
+</script>
+<script type="text/javascript">
+  if(jQuery("body").find(".acf-map").length){   
+        var map;
+        (function($) {
+        /*
+        *  render_map
+        *  This function will render a Google Map onto the selected jQuery element
+        */
+        function render_map( $el ) {
+        // var
+        var $markers = $el.find('.marker');
+        // Add custom data-zoom
+        window.gmapzoom = parseInt($markers.attr('data-zoom'));
+        window.commzoom = parseInt($markers.attr('data-zoom'));
+
+        if ( isNaN(window.gmapzoom) ) { window.gmapzoom = 16; }
+        if ( isNaN(window.commzoom) ) { window.commzoom = 10; }
+
+        // debugger;
+        // vars
+        var previousMarker;
+        // vars
+        if($("body.page-id-338").length > 0){
+        var args = {
+            zoom		: window.gmapzoom,
+            center		: new google.maps.LatLng(0, 0),
+            scrollwheel: false,
+            mapTypeId	: google.maps.MapTypeId.SATELLITE
+        };
+        } else {
+        var args = {
+            zoom		: window.gmapzoom,
+            center		: new google.maps.LatLng(0, 0),
+            scrollwheel: false,
+            mapTypeId	: google.maps.MapTypeId.ROADMAP
+        };
+        }
+        // create map
+        map = new google.maps.Map( $el[0], args);
+        $(document).trigger( "map_ready" );
+        // add a markers reference
+        map.markers = [];
+        // add markers
+        $markers.each(function(){
+        add_marker( $(this), map );
+        });
+        // center map
+        center_map( map );
+        }
+
+        // create info window outside of each - then tell that singular infowindow to swap content based on click
+        var infowindow = new google.maps.InfoWindow({
+        content		: '',
+        pixelOffset: new google.maps.Size(0,500)
+        });
+
+        /*
+        *  add_marker
+        *  This function will add a marker to the selected Google Map
+        */
+
+        var infoWindows = [];
+        function add_marker( $marker, map ) {
+
+            // var
+            var latlng = new google.maps.LatLng( $marker.attr('data-lat'), $marker.attr('data-lng') );
+            var title = $marker.data('title');
+            
+            // create marker
+            var marker = new google.maps.Marker({
+                position	: latlng,
+                map			: map,
+                title: title,
+                icon:	"/wp-content/themes/planeteriaweb/img/Group_906.svg"
+            });
+
+            // add to array
+            map.markers.push( marker );
+
+            // if marker contains HTML, add it to an infoWindow
+            if( $marker.html() )
+                {
+                    // create info window
+                    var infoWindow = new google.maps.InfoWindow({
+                        content		: $marker.html()
+                    });
+                    
+                    infoWindows.push(infoWindow);
+            
+                    // show info window when marker is clicked
+                    google.maps.event.addListener(marker, 'click', function() {
+
+                        //close all
+                        for (var i = 0; i < infoWindows.length; i++) {
+                        infoWindows[i].close();
+                        }
+                                                                            
+                        infoWindow.open( map, marker );
+                    });
+                    
+                    google.maps.event.addListener(map, 'click', function() {
+                        infoWindow.close();
+                    });
+                }
+
+        }
+
+        /*
+        *  center_map
+        *  This function will center the map, showing all markers attached to this map
+        */
+        function center_map( map ) {
+
+        if (map.markers.length == 0) {
+        return;
+        }
+        // vars
+        var bounds = new google.maps.LatLngBounds();
+        // loop through all markers and create bounds
+        $.each( map.markers, function( i, marker ){
+        var latlng = new google.maps.LatLng( marker.position.lat(), marker.position.lng() );
+        bounds.extend( latlng );
+        });
+        // only 1 marker?
+        if( map.markers.length == 1 )
+        {
+        // set center of map
+        map.setCenter( bounds.getCenter() );
+        map.setZoom( window.gmapzoom );
+        if($("body.single-community").length > 0){
+        map.setZoom( window.commzoom );
+        }
+        }
+        else
+        {
+        // fit to bounds
+        map.fitBounds( bounds );
+        }
+        }
+
+        /*
+        *  document ready
+        *  This function will render each map when the document is ready (page has loaded)
+        */
+            $(document).ready(function(){
+                $('.acf-map').each(function(){
+                    render_map( $(this) );
+                });
+            });
+
+        })(jQuery);
+  }
+
+
+/*
+*  hide markers
+*  This function will show all the markers that have the filtered type
+*/
+function filterMarkers(type) {
+for (var i = 0; i < map.markers.length; i++) {
+var one_marker = map.markers[i];
+		console.log(one_marker);
+var typetax = one_marker.type.split(" ");
+if (!one_marker.getVisible() && typetax.indexOf(type)!=-1) {
+one_marker.setVisible(true);
+}
+}
+}
+
+/*
+*  hide markers
+*  This function will hide all the markers on the map
+*/
+function hideMarkers(){
+for (var i = 0; i < map.markers.length; i++) {
+var one_marker = map.markers[i];
+one_marker.setVisible(false);
+	console.log('hiding');
+}
+}
+/*
+*  show markers
+*  This function will show all the markers on the map
+*/
+function showMarkers(){
+for (var i = 0; i < map.markers.length; i++) {
+var one_marker = map.markers[i];
+one_marker.setVisible(true);
+	console.log('showing');
+}
+}
+/*
+$('.gm-ui-hover-effect').click(function(){
+    $(".acf-map").click();
+});*/
+
+</script>
+<script>
+        $(document).on("scroll", function() {
+            if ($(document).scrollTop() > 0) {
+                $(".main_header").addClass("shrink");
+				   $("body").addClass("bodyshrink");
+
+            } else {
+                $(".main_header").removeClass("shrink");
+				    $("body").removeClass("bodyshrink");
+
+            }
+        });
+    </script>
+    <script>
+        (function($) {
+            /* $('.accordion_event > li:eq(0) .acco_title').addClass('active').next().slideDown();*/
+
+            $('.meetingBox').click(function(j) {
+                var dropDown = $(this).closest('.meetingBoxblock').find('.meeting-panel-info');
+
+                $(this).closest('.meetingRow').find('.meeting-panel-info').not(dropDown).slideUp();
+
+                if ($(this).hasClass('active')) {
+                    $(this).removeClass('active');
+                } else {
+                    $(this).closest('.meetingRow').find('.meetingBox.active').removeClass('active');
+                    $(this).addClass('active');
+                }
+
+                dropDown.stop(false, true).slideToggle();
+
+                j.preventDefault();
+            });
+        })(jQuery);
+    </script>
+
+    <script>
+        (function($) {
+            /* $('.accordion_event > li:eq(0) .acco_title').addClass('active').next().slideDown();*/
+
+            $('.acc__main .acc__title').click(function(j) {
+                var dropDown = $(this).closest('.acc__card').find('.acc__panel');
+
+                $(this).closest('.acc__main').find('.acc__panel').not(dropDown).slideUp();
+
+                if ($(this).hasClass('active')) {
+                    $(this).removeClass('active');
+                } else {
+                    $(this).closest('.acc__main').find('.acc__title.active').removeClass('active');
+                    $(this).addClass('active');
+                }
+
+                dropDown.stop(false, true).slideToggle();
+
+                j.preventDefault();
+            });
+        })(jQuery);
+    </script>
+
+    <script>
+        (function($) {
+            /* $('.accordion_event > li:eq(0) .acco_title').addClass('active').next().slideDown();*/
+
+            $('.accordion_era .main_acco_title').click(function(j) {
+                var dropDown = $(this).closest('.accordion_block').find('.acco_panel');
+
+                $(this).closest('.accordion_era').find('.acco_panel').not(dropDown).slideUp();
+
+                if ($(this).hasClass('active')) {
+                    $(this).removeClass('active');
+                } else {
+                    $(this).closest('.accordion_era').find('.main_acco_title.active').removeClass('active');
+                    $(this).addClass('active');
+                }
+
+                dropDown.stop(false, true).slideToggle();
+
+                j.preventDefault();
+            });
+        })(jQuery);
+    </script>
+    <script>
+        $(document).ready(function() {
+            if( jQuery("body").find("#sync1").length){
+            var sync1 = $("#sync1");
+            var sync2 = $("#sync2");
+            var slidesPerPage = 4; //globaly define number of elements per page
+            var syncedSecondary = true;
+            
+            sync1.owlCarousel({
+                items: 1,
+                slideSpeed: 2000,
+                nav: true,
+                autoplay: true,
+                dots: true,
+                loop: true,
+                responsiveRefreshRate: 200,
+                navText: [
+                    '<img src="/wp-content/themes/planeteriaweb/img/gray-arrow-down.svg">',
+                    '<img src="/wp-content/themes/planeteriaweb/img/gray-arrow-down.svg">'
+                ],
+            }).on('changed.owl.carousel', syncPosition);
+            
+
+
+
+            sync2
+                .on('initialized.owl.carousel', function() {
+                    sync2.find(".owl-item").eq(0).addClass("current");
+                })
+                .owlCarousel({
+                    items: 1,
+                    dots: true,
+                    nav: true,
+                    smartSpeed: 200,
+                    slideSpeed: 500,
+                    slideBy: slidesPerPage, //alternatively you can slide by 1, this way the active slide will stick to the first item in the second carousel
+                    responsiveRefreshRate: 100
+                }).on('changed.owl.carousel', syncPosition2);
+
+            function syncPosition(el) {
+                //if you set loop to false, you have to restore this next line
+                //var current = el.item.index;
+
+                //if you disable loop you have to comment this block
+                var count = el.item.count - 1;
+                var current = Math.round(el.item.index - (el.item.count / 2) - .5);
+
+                if (current < 0) {
+                    current = count;
+                }
+                if (current > count)  {
+                    current = 0;
+                }
+
+                //end block
+
+                sync2
+                    .find(".owl-item")
+                    .removeClass("current")
+                    .eq(current)
+                    .addClass("current");
+                var onscreen = sync2.find('.owl-item.active').length - 1;
+                var start = sync2.find('.owl-item.active').first().index();
+                var end = sync2.find('.owl-item.active').last().index();
+
+                if (current > end) {
+                    sync2.data('owl.carousel').to(current, 100, true);
+                }
+                if (current < start) {
+                    sync2.data('owl.carousel').to(current - onscreen, 100, true);
+                }
+            }
+
+            function syncPosition2(el) {
+                if (syncedSecondary) {
+                    var number = el.item.index;
+                    sync1.data('owl.carousel').to(number, 100, true);
+                }
+            }
+
+            sync2.on("click", ".owl-item", function(e) {
+                e.preventDefault();
+                var number = $(this).index();
+                sync1.data('owl.carousel').to(number, 300, true);
+            });
+        }
+    });
+    </script>
+
+	
+	<script>
+		 
+$(document).ready(function () {
+if (jQuery(window).width() < 992 ) {
+	$('.navbar-nav  > li.menu-item-has-children  ').append('<div class="plusMinus"></div>');
+	jQuery(".navbar-nav  > li.menu-item-has-children  > .plusMinus").click( function () {
+	//jQuery(".show-mobile").slideToggle('fast');
+	//jQuery(this).parent().siblings('li').find('ul.sub-menu').slideUp("fast");
+	//jQuery(this).parent().siblings('li').find('.plus-minus').removeClass("minusIcon");
+	$(this).parent().find('.dropdown-menu').slideToggle("fast");
+	$(this).parent().toggleClass('activeBlue');
+	$(this).toggleClass("minsicon");
+	});
+$(".header-top  ").insertAfter('.top_header_cont');
+	}
+	/*if (jQuery(window).width() < 767 ) {
+			$(".foot_right  ").insertBefore('.footerBottom  .btn_center ');
+	}*/
+	
+	/*if (jQuery(window).width() < 992 ) {
+	$('.navbar-nav  > li.megamenu_item   ').append('<div class="plusMinus"></div>');
+	jQuery(".navbar-nav  > li.megamenu_item   > .plusMinus").click( function () {
+	$(this).parent().find('.megamenu').slideToggle("fast");
+	$(this).parent().toggleClass('activeBlue');
+	$(this).toggleClass("minsicon");
+	});
+	}
+	*/
+		 $(".navbar-toggler").on("click", function () {
+				    $(this).toggleClass("active");
+					$('.main_header').toggleClass("headerActive");
+			  });
+					
+	
+		$('.dropdown-menu  > li.menu-item-has-children').append('<div class="plus-minus"></div>');
+	jQuery(".dropdown-menu   > li.menu-item-has-children  > .plus-minus").click( function () {
+		jQuery(this).parent().find('.inner_submenu').slideToggle("fast");
+		jQuery(this).parent().siblings('li').find('ul.inner_submenu').slideUp("fast");
+		jQuery(this).parent().siblings('li').find('.plus-minus').removeClass("minus-icon");
+		jQuery(this).toggleClass("minus-icon");
+	}); 
+	
+	
+	}); 
+	</script>
+	
+	<script>
+          if( jQuery("body").find(".expand_det").length){
+		    $(" .expand_det h6 ").matchHeight({
+                byRow: true,
+                property: 'height',
+                target: null,
+                remove: false
+                }); 
+          }
+ 
+</script>
+
+
+<script>
+(function($, window) {
+        var adjustAnchor = function() {
+
+            var $anchor = $(':target'),
+                    fixedElementHeight = 150;
+
+            if ($anchor.length > 0) {
+
+                $('html, body')
+                    .stop()
+                    .animate({
+                        scrollTop: $anchor.offset().top - fixedElementHeight
+                    }, 200);
+
+            }
+
+        };
+
+        $(window).on('hashchange load', function() {
+            adjustAnchor();
+        });
+
+    })(jQuery, window);
+</script>
+<script>
+$(document).ready(function () {
+//$("button.fc-next-button").wrapInner("<strong>Next Month</strong>");
+$( "<strong>Next Month</strong>" ).insertBefore( ".fc-next-button" );
+$( "<strong>Last Month</strong>" ).insertAfter( ".fc-prev-button" );
+});
+</script>
+
+<script>
+    $(document).ready(function(){
+    $("#input_4_10, #input_9_9_5, #input_9_19_5, #input_9_25_5, #input_8_20_5, #input_5_3_5, #input_5_16_5, #input_6_3_5").keypress(function(e){
+          if(!(/^[0-9]*$/.test(e.key))){
+            e.preventDefault();
+        }
+    });
+});
+</script>
+
+<script>
+
+ $(document).ready(function(){
+    $("#input_1_1, #input_9_3_3, #input_9_3_4, #input_9_3_6, #input_9_3_8, #input_9_9_3, #input_9_9_4, #input_9_19_3, #input_9_19_4, #input_9_23_3, #input_9_23_6, #input_9_25_3, #input_9_25_4, #input_8_1, #input_8_5, #input_8_20_3, #input_8_20_4, #input_2_1, #input_7_4, #input_5_1, #input_5_3_3, #input_5_3_4, #input_5_7, #input_5_8, #input_5_13, #input_5_14, #input_5_15, #input_5_16_1, #input_6_1_3, #input_6_1_4, #input_6_1_6, #input_6_3_3, #input_6_10, #input_8_7, #input_8_39, #input_8_38, #input_8_37, #input_8_36").keypress(function(e){
+        if(!(/^[ A-Za-z]*$/.test(e.key))){
+            e.preventDefault();
+        }
+    });
+});
+</script>
+
+
+<script>
+	
+	$(document).ready(function(){
+    $("#input_1_8, #input_9_9_1, #input_9_9_2, #input_9_17, #input_9_19_1, #input_9_19_2, #input_9_25_1, #input_9_25_2, #input_8_20_1, #input_7_5, #input_7_7, #input_5_3_1, #input_5_3_2, #input_5_12, #input_5_16_1, #input_6_3_1, #input_6_12, #input_6_17, #input_9_20").keypress(function(e){
+        if(!(/^[ A-Za-z0-9".,?!]*$/.test(e.key))){
+            e.preventDefault();
+        }
+    });
+});
+</script>
+
+<script>
+	
+	$(document).ready(function(){
+    $("#searchbox1").keypress(function(e){
+        if(!(/^[ A-Za-z0-9.@]*$/.test(e.key))){
+            e.preventDefault();
+        }
+    });
+});
+</script>
+
+<script>
+	
+	$(document).ready(function(){
+    $("#searchbox3").keypress(function(e){
+        if(!(/^[ A-Za-z0-9]*$/.test(e.key))){
+            e.preventDefault();
+        }
+    });
+});
+</script>
+
+<script>
+	
+	$(document).ready(function(){
+    $("#searchbox6").keypress(function(e){
+        if(!(/^[ A-Za-z0-9]*$/.test(e.key))){
+            e.preventDefault();
+        }
+    });
+});
+</script>
+
+<script>
+	
+	$(document).ready(function(){
+    $("#searchbox2").keypress(function(e){
+        if(!(/^[ A-Za-z0-9]*$/.test(e.key))){
+            e.preventDefault();
+        }
+    });
+});
+</script>
+
+<script>
+	
+	$(document).ready(function(){
+    $("#searchbox8").keypress(function(e){
+        if(!(/^[ A-Za-z0-9.@]*$/.test(e.key))){
+            e.preventDefault();
+        }
+    });
+});
+</script>
+
+<script>
+	
+	$(document).ready(function(){
+    $("#input_2_3").keypress(function(e){
+        if(!(/^[ A-Za-z0-9.@]*$/.test(e.key))){
+            e.preventDefault();
+        }
+    });
+});
+</script>
+<script>
+$(document).ready(function(){
+    $("#input_2_1").keypress(function(e){
+        if(!(/^[ A-Za-z]*$/.test(e.key))){
+            e.preventDefault();
+        }
+    });
+});
+</script>
+<script>
+ $(document).ready(function(){
+    $("#input_10_3_3, #input_10_10_2, #input_10_3_6, #input_10_4, #input_10_5_1, #input_10_5_2, #input_10_5_3, #input_10_5_3, #input_10_6, #input_10_9_3, #input_10_9_6, #input_10_10_1, #input_10_10_3, #input_10_11, #input_10_14, #input_10_15, #input_10_16, #input_10_17, #input_10_18, #input_10_21, #input_10_22, #searchbox12").keypress(function(e){
+        if(!(/^[ A-Za-z]*$/.test(e.key))){
+            e.preventDefault();
+        }
+    });
+});
+</script>
+
+<script>
+	
+	$(document).ready(function(){
+    $("#input_10_5_5,#input_10_10_5").keypress(function(e){
+        if(!(/^[0-9]*$/.test(e.key))){
+            e.preventDefault();
+        }
+    });
+});
+</script>
+
+
+   <script>     
+        
+      $('#input_1_1, #input_1_5, #input_1_6, #input_1_8, #input_7_4, #input_7_5, #input_7_6, #input_7_7, #input_2_1, #input_2_3, #input_9_3_3, #input_9_3_4, #input_9_3_6, #input_9_3_8, #input_9_29, #input_9_15, #input_9_9_1, #input_9_9_2, #input_9_9_3, #input_9_9_5, #input_9_12, #input_9_13, #input_9_14, #input_9_17, #input_9_18, #input_9_19_1, #input_9_19_2, #input_9_19_3, #input_9_19_5, #input_9_20, #input_9_21, #input_9_22, #input_9_23_3, #input_9_23_6, #input_9_25_1, #input_9_25_2, #input_9_25_3, #input_9_25_5, #input_9_26, #input_9_27, #input_9_33').bind("cut copy paste",function(e) {
+     e.preventDefault();
+ });  
+        
+ </script> 
+
+   <script>     
+        
+      $('#searchbox12').bind("cut copy paste",function(e) {
+     e.preventDefault();
+ });  
+        
+ </script> 
+
+<script>     
+        
+      $('#searchbox3').bind("cut copy paste",function(e) {
+     e.preventDefault();
+ });  
+        
+ </script> 
+
+<script>     
+        
+      $('#searchbox1').bind("cut copy paste",function(e) {
+     e.preventDefault();
+ });  
+        
+ </script> 
+
+
+
+<script>
+$(document).ready(function(){
+    $('[data-toggle="popover"]').popover({
+        placement : 'top',
+        html : true,
+        title : 'User Info <a href="#" class="close" data-dismiss="alert">&times;</a>',
+        content : '<div class="media"><img src="images/avatar-tiny.jpg" class="mr-3" alt="Sample Image"><div class="media-body"><h5 class="media-heading">Jhon Carter</h5><p>Excellent Bootstrap popover! I really love it.</p></div></div>'
+    });
+    $(document).on("click", ".popover .close" , function(){
+        $(this).parents(".popover").popover('hide');
+    });
+});
+</script>
+
+<script>
+$(document).ready(function(){
+        $('img[src$="file.PNG"]').attr('src', '/wp-content/themes/planeteriaweb/img/Donate.png');
+});
+</script>
+<script>
+jQuery('.menu-item-has-children').click(function(){
+
+ jQuery('.menu-item-has-children').not(this).children('.megadrop').slideUp('500');
+     jQuery(this).children('.megadrop').toggle('show');
+})
+
+
+
+    /*jQuery(document).ready(function($) {
+        // Select all links with target="_blank" attribute
+        $('a[target="_blank"]').each(function() {
+            // Get the title attribute value
+            var title = $(this).attr('title');
+            // Add aria-label attribute with the same value as title
+            $(this).attr('aria-label', title);
+        });
+    });*/
+
+
+jQuery(document).ready(function($) {
+    // Select all links with target="_blank" attribute
+    $('a[target="_blank"]').each(function() {
+        // Get the href attribute value
+        var href = $(this).attr('href');
+        // Extract the file name from the href
+        var fileName = href.split('/').pop();
+        // Remove any query string from the file name
+        fileName = fileName.split('?')[0];
+        // Remove file extension if exists
+        fileName = fileName.split('.').slice(0, -1).join('.');
+        // Set aria-label attribute with the file name
+        $(this).attr('aria-label', fileName);
+    });
+});
+</script>
+<script>
+$(document).ready(function() {
+            function adjustHeight() {
+                if ($(window).width() >= 768) {
+                    var leftSection = $('.eq-content-left .k-theory');
+                    console.log(leftSection.outerHeight());
+                    var rightSection = $('.videoWrapper');
+
+                    // Set the height of the left section equal to the height of the right section
+                    rightSection.css("max-height",leftSection.outerHeight());
+                }
+            }
+
+            // Adjust height on load and resize
+            adjustHeight();
+            $(window).on('resize', adjustHeight);
+        });
+</script>
+<script>
+(function($) {
+    $(document).ready(function() {
+        if (!$('#global-image-enlarge-modal').length) {
+            $('body').append(
+                '<div id="global-image-enlarge-modal" style="display:none;position:fixed;z-index:999999;inset:0;background:rgba(0,0,0,.92);padding:20px;cursor:zoom-out;">' +
+                    '<button type="button" aria-label="Close image" style="position:absolute;top:12px;right:16px;border:0;background:transparent;color:#fff;font-size:34px;line-height:1;cursor:pointer;">&times;</button>' +
+                    '<img alt="Enlarged image preview" style="max-width:95vw;max-height:95vh;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 6px 30px rgba(0,0,0,.45);" />' +
+                '</div>'
+            );
+        }
+
+        var $modal = $('#global-image-enlarge-modal');
+        var $modalImg = $modal.find('img');
+
+        $('.wp-block-image > img').not('a img').css('cursor', 'zoom-in');
+        $(document).on('click', '.wp-block-image > img', function() {
+            if ($(this).closest('#global-image-enlarge-modal').length) {
+                return;
+            }
+
+            var src = this.currentSrc || $(this).attr('src');
+            if (!src) {
+                return;
+            }
+
+            if ($(this).closest('a').length) {
+                return;
+            }
+
+            $modalImg.attr('src', src);
+            $modal.fadeIn(150);
+            $('body').css('overflow', 'hidden');
+        });
+
+        $(document).on('click', '#global-image-enlarge-modal, #global-image-enlarge-modal button', function() {
+            $modal.fadeOut(150, function() {
+                $modalImg.attr('src', '');
+            });
+            $('body').css('overflow', '');
+        });
+
+        $(document).on('keydown', function(e) {
+            if (e.key === 'Escape' && $modal.is(':visible')) {
+                $modal.fadeOut(150, function() {
+                    $modalImg.attr('src', '');
+                });
+                $('body').css('overflow', '');
+            }
+        });
+    });
+})(jQuery);
+</script>
+<script id='wd-asp-instances-080d4e8b'>window.ASP_INSTANCES = [];window.ASP_INSTANCES[1] = {"animations":{"pc":{"settings":{"anim":"fadedrop","dur":300},"results":{"anim":"fadedrop","dur":300},"items":"fadeInDown"},"mob":{"settings":{"anim":"fadedrop","dur":300},"results":{"anim":"fadedrop","dur":300},"items":"voidanim"}},"autocomplete":{"enabled":1,"trigger_charcount":0,"googleOnly":1,"lang":"en","mobile":1},"autop":{"state":"disabled","phrase":"","count":10},"charcount":0,"closeOnDocClick":1,"compact":{"enabled":0,"focus":1,"width":"100%","width_tablet":"480px","width_phone":"320px","closeOnMagnifier":1,"closeOnDocument":0,"position":"static","overlay":0},"cptArchive":{"useAjax":0,"selector":"#main","url":""},"detectVisibility":0,"divi":{"bodycommerce":0},"focusOnPageload":0,"fss_layout":"flex","highlight":0,"highlightWholewords":1,"homeurl":"https:\/\/www.kopernikglobal.com\/","is_results_page":0,"isotopic":{"itemWidth":"200px","itemWidthTablet":"200px","itemWidthPhone":"200px","itemHeight":"200px","itemHeightTablet":"200px","itemHeightPhone":"200px","pagination":1,"rows":2,"gutter":5,"showOverlay":1,"blurOverlay":1,"hideContent":1},"itemscount":4,"loaderLocation":"auto","mobile":{"trigger_on_type":1,"click_action":"results_page","return_action":"results_page","click_action_location":"same","return_action_location":"same","redirect_url":"?s={phrase}","elementor_url":"https:\/\/www.kopernikglobal.com\/?asp_ls={phrase}","menu_selector":"#menu-toggle","hide_keyboard":0,"force_res_hover":0,"force_sett_hover":0,"force_sett_state":"none"},"override_method":"get","overridewpdefault":1,"prescontainerheight":"400px","preventBodyScroll":0,"preventEvents":0,"rb":{"action":"nothing"},"resPage":{"useAjax":0,"selector":"#main","trigger_type":1,"trigger_facet":1,"trigger_magnifier":0,"trigger_return":0},"results":{"width":"auto","width_tablet":"auto","width_phone":"auto"},"resultsSnapTo":"left","resultsposition":"hover","resultstype":"vertical","sb":{"redirect_action":"ajax_search","redirect_location":"same","redirect_url":"?s={phrase}","elementor_url":"https:\/\/www.kopernikglobal.com\/?asp_ls={phrase}"},"scrollBar":{"horizontal":{"enabled":1}},"scrollToResults":{"enabled":0,"offset":0},"select2":{"nores":"No results match"},"settings":{"unselectChildren":1,"hideChildren":0},"settingsHideOnRes":0,"settingsimagepos":"right","settingsVisible":0,"show_more":{"enabled":0,"url":"?s={phrase}","elementor_url":"https:\/\/www.kopernikglobal.com\/?asp_ls={phrase}","action":"ajax","location":"same","infinite":1},"singleHighlight":0,"statistics":1,"taxArchive":{"useAjax":0,"selector":"#main","url":""},"trigger":{"delay":300,"autocomplete_delay":310,"update_href":0,"facet":1,"type":1,"click":"results_page","click_location":"same","return":"results_page","return_location":"same","redirect_url":"?s={phrase}","elementor_url":"https:\/\/www.kopernikglobal.com\/?asp_ls={phrase}","minWordLength":2},"wooShop":{"useAjax":0,"selector":"#main","url":""}};</script><script type='text/javascript' id='asp-0ea02730-js-before'>if ( typeof window.ASP == 'undefined') { window.ASP = {wp_rocket_exception: "DOMContentLoaded", ajaxurl: "https:\/\/www.kopernikglobal.com\/wp-admin\/admin-ajax.php", backend_ajaxurl: "https:\/\/www.kopernikglobal.com\/wp-admin\/admin-ajax.php", asp_url: "https:\/\/www.kopernikglobal.com\/wp-content\/plugins\/ajax-search-pro\/", upload_url: "https:\/\/www.kopernikglobal.com\/wp-content\/uploads\/asp_upload\/", detect_ajax: 1, media_query: "oIMN2B", version: "4.27.2", build: 5095, pageHTML: "", additional_scripts: [{"handle":"wd-asp-ajaxsearchpro","src":"https:\/\/www.kopernikglobal.com\/wp-content\/plugins\/ajax-search-pro\/js\/min\/plugin\/optimized\/asp-prereq.min.js","prereq":[]},{"handle":"wd-asp-ajaxsearchpro-core","src":"https:\/\/www.kopernikglobal.com\/wp-content\/plugins\/ajax-search-pro\/js\/min\/plugin\/optimized\/asp-core.min.js","prereq":[]},{"handle":"wd-asp-ajaxsearchpro-vertical","src":"https:\/\/www.kopernikglobal.com\/wp-content\/plugins\/ajax-search-pro\/js\/min\/plugin\/optimized\/asp-results-vertical.min.js","prereq":["wd-asp-ajaxsearchpro"]},{"handle":"wd-asp-ajaxsearchpro-ga","src":"https:\/\/www.kopernikglobal.com\/wp-content\/plugins\/ajax-search-pro\/js\/min\/plugin\/optimized\/asp-ga.min.js","prereq":["wd-asp-ajaxsearchpro"]},{"handle":"wd-asp-ajaxsearchpro-live","src":"https:\/\/www.kopernikglobal.com\/wp-content\/plugins\/ajax-search-pro\/js\/min\/plugin\/optimized\/asp-live.min.js","prereq":["wd-asp-ajaxsearchpro"]},{"handle":"wd-asp-ajaxsearchpro-autocomplete","src":"https:\/\/www.kopernikglobal.com\/wp-content\/plugins\/ajax-search-pro\/js\/min\/plugin\/optimized\/asp-autocomplete.min.js","prereq":["wd-asp-ajaxsearchpro"]},{"handle":"wd-asp-ajaxsearchpro-addon-woocommerce","src":"https:\/\/www.kopernikglobal.com\/wp-content\/plugins\/ajax-search-pro\/js\/min\/plugin\/optimized\/asp-addons-woocommerce.min.js","prereq":["wd-asp-ajaxsearchpro-autocomplete"]}], script_async_load: false, font_url: "https:\/\/www.kopernikglobal.com\/wp-content\/plugins\/ajax-search-pro\/css\/fonts\/icons\/icons2.woff2", init_only_in_viewport: true, highlight: {"enabled":false,"data":[]}, debug: false, instances: {}, analytics: {"method":"event","tracking_id":"","event":{"focus":{"active":true,"action":"focus","category":"ASP {search_id} | {search_name}","label":"Input focus","value":"1"},"search_start":{"active":false,"action":"search_start","category":"ASP {search_id} | {search_name}","label":"Phrase: {phrase}","value":"1"},"search_end":{"active":true,"action":"search_end","category":"ASP {search_id} | {search_name}","label":"{phrase} | {results_count}","value":"1"},"magnifier":{"active":true,"action":"magnifier","category":"ASP {search_id} | {search_name}","label":"Magnifier clicked","value":"1"},"return":{"active":true,"action":"return","category":"ASP {search_id} | {search_name}","label":"Return button pressed","value":"1"},"try_this":{"active":true,"action":"try_this","category":"ASP {search_id} | {search_name}","label":"Try this click | {phrase}","value":"1"},"facet_change":{"active":false,"action":"facet_change","category":"ASP {search_id} | {search_name}","label":"{option_label} | {option_value}","value":"1"},"result_click":{"active":true,"action":"result_click","category":"ASP {search_id} | {search_name}","label":"{result_title} | {result_url}","value":"1"}}}}};</script><script async type='text/javascript' src='https://www.kopernikglobal.com/wp-content/cache/asp/asp-0ea02730.min.js' id='asp-0ea02730-js'></script><script type="text/javascript">window.NREUM||(NREUM={});NREUM.info={"beacon":"bam.nr-data.net","licenseKey":"NRJS-ca42f4c7de69f15a096","applicationID":"1007283482","transactionName":"NgEEN0UCXUpXBhUPWw9LJwBDClxXGRYICFMNAUsTUgxDVVM=","queueTime":0,"applicationTime":1116,"atts":"GkYHQQ0YTkQ=","errorBeacon":"bam.nr-data.net","agent":""}</script></body>
+</html>

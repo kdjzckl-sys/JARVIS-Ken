@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-09
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: "2026-10-31"
 last_touch: ""
-next_touch: ""
+next_touch: "2026-10-31"
 priority: medium
 pirate_overlap: false
 email: ""
@@ -27,7 +27,7 @@ channel_verified: verified
 channel_checked: 2026-09-10
 email_source: ""
 email_verified: ""
-blocked_by: retrieved-channel
+blocked_by: "NOT a retrieval block as of 2026-10-13 - channel resolved via a LinkedIn connection note (Janiak precedent), draft written, send staged 2026-10-31. The only remaining gate is a 30-second Kenneth-side check: LinkedIn shows 2 profiles under this name, send only to the one naming the NYC Comptroller."
 source_urls:
   - https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-114-june-2026/
 headline: "New York by the Numbers, seen from the analyst seat"
@@ -156,6 +156,13 @@ and it is the highest-value thing on this file.
   still barred by `README.md`. **No new channel found; `blocked_by:
   retrieved-channel` unchanged, still genuinely unresolved, not a Kenneth-side
   call.** No contact made.
+- 2026-10-13 — **Seat re-confirmed.** *New York by the Numbers* No. 117 (September
+  2026) lists "Aliyah Sahqani, Economic Research Analyst" under Contributors. The
+  channel is still not retrieved, and the guessed address stays out. A LinkedIn
+  connection note was drafted in `connect/drafts/2026-10-12.md` (send Sat 10-31),
+  gated on Kenneth confirming by hand which of the 2 LinkedIn profiles names the
+  NYC Comptroller. The 231874104 profile above is presumed to be someone else. The
+  queue's `fomc` "desk disagrees" ask was dropped as miscast. Nothing sent.
 
 
 ## Draft - first touch (volume batch, 2026-09-28)
