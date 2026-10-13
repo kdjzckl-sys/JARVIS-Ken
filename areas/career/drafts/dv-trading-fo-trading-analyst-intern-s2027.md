@@ -11,7 +11,7 @@ apply_url: https://job-boards.greenhouse.io/dvtrading/jobs/4722749005
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/dv-trading-fo-trading-analyst-intern-s2027.md
-generated: 2026-10-12
+generated: 2026-10-13
 review: pending
 reviewed_on: ""
 submitted: ""

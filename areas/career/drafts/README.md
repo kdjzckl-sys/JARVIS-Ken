@@ -1,20 +1,20 @@
 # Application drafts - review index
 
-Generated 2026-10-12 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
+Generated 2026-10-13 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
 
 Set `review:` and `submitted:` in the draft's frontmatter; those fields and your notes section survive regeneration. Text changes go in the role file, then rerun.
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-10-16 | 4 | New Enterprise Associates (NEA) - NEA Undergraduate Fellowship | yes | 82 | AI FOUNDER | pending | no | [nea-undergraduate-fellowship](nea-undergraduate-fellowship.md) |
-| 2026-10-16 | 4 | Bracebridge Capital, LLC - 2027 Sophomore Winternship | yes | 80 | S&T | pending | no | [bracebridge-capital-sophomore-winternship-2027](bracebridge-capital-sophomore-winternship-2027.md) |
-| 2026-10-21 | 9 | PGIM (the asset management business of Prudential Financial, Inc.) - PGIM: 2027 Public and Private Credit, Sophomore Externship P | yes | 87 | BUYSIDE-SELLSIDE | pending | no | [pgim-credit-sophomore-externship-2027](pgim-credit-sophomore-externship-2027.md) |
-| 2026-10-23 | 11 | Citi (Citigroup) - Early ID Program – Markets (Sales & Trading), Fall 2026 – Ne | yes | 88 | S&T | pending | no | [citi-early-identification](citi-early-identification.md) |
-| 2026-10-28 | 16 | TD Securities - 2027 Invest in Success Program (New York) | yes | 88 | S&T | pending | no | [td-securities-first-look-invest-in-success](td-securities-first-look-invest-in-success.md) |
-| 2026-10-30 | 18 | Morgan Stanley - Morgan Stanley 2026 Early Insights Program | yes | 87 | S&T | pending | no | [morgan-stanley-early-insights](morgan-stanley-early-insights.md) |
-| 2026-11-15 | 34 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
-| 2026-11-15 | 34 | Evercore Group L.L.C. - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analy | yes | 88 | IB | pending | no | [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md) |
-| 2027-01-31 | 111 | Kleiner Perkins - Kleiner Perkins Fellows | yes | 72 | AI FOUNDER | pending | no | [kleiner-perkins-fellows](kleiner-perkins-fellows.md) |
+| 2026-10-16 | 3 | New Enterprise Associates (NEA) - NEA Undergraduate Fellowship | yes | 82 | AI FOUNDER | pending | no | [nea-undergraduate-fellowship](nea-undergraduate-fellowship.md) |
+| 2026-10-21 | 8 | PGIM (the asset management business of Prudential Financial, Inc.) - PGIM: 2027 Public and Private Credit, Sophomore Externship P | yes | 87 | BUYSIDE-SELLSIDE | pending | no | [pgim-credit-sophomore-externship-2027](pgim-credit-sophomore-externship-2027.md) |
+| 2026-10-23 | 10 | Citi (Citigroup) - Early ID Program – Markets (Sales & Trading), Fall 2026 – Ne | yes | 88 | S&T | pending | no | [citi-early-identification](citi-early-identification.md) |
+| 2026-10-28 | 15 | TD Securities - 2027 Invest in Success Program (New York) | yes | 88 | S&T | pending | no | [td-securities-first-look-invest-in-success](td-securities-first-look-invest-in-success.md) |
+| 2026-10-30 | 17 | Morgan Stanley - Morgan Stanley 2026 Early Insights Program | yes | 87 | S&T | pending | no | [morgan-stanley-early-insights](morgan-stanley-early-insights.md) |
+| 2026-11-04 | 22 | Susquehanna International Group, LLP (SIG) - "Susquehanna Predictions - Predictions Cup | yes | 79 | S&T | pending | no | [sig-predictions-cup-2026](sig-predictions-cup-2026.md) |
+| 2026-11-15 | 33 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
+| 2026-11-15 | 33 | Evercore Group L.L.C. - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analy | yes | 88 | IB | pending | no | [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md) |
+| 2027-01-31 | 110 | Kleiner Perkins - Kleiner Perkins Fellows | yes | 72 | AI FOUNDER | pending | no | [kleiner-perkins-fellows](kleiner-perkins-fellows.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Graham Capital Management, L.P. - 2027 Graham Capital Summer Internship – CT / NYC | yes | 89 | S&T | pending | no | [graham-capital-summer-internship-2027](graham-capital-summer-internship-2027.md) |
 | none | none stated | Loop Capital Markets LLC - Taxable Sales & Trading 2027 Summer Intern | yes | 87 | S&T | pending | no | [loop-capital-taxable-sales-trading-intern-2027](loop-capital-taxable-sales-trading-intern-2027.md) |
@@ -71,6 +71,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [bain-consulting-kickstart-2026](bain-consulting-kickstart-2026.md)
 - [blackstone-future-leaders](blackstone-future-leaders.md)
 - [bmo-capital-markets-spotlight-series-2026](bmo-capital-markets-spotlight-series-2026.md)
+- [bracebridge-capital-sophomore-winternship-2027](bracebridge-capital-sophomore-winternship-2027.md)
 - [churchill-portfolio-analytics-intern-2027](churchill-portfolio-analytics-intern-2027.md)
 - [citi-markets-sales-trading-summer-analyst-2027](citi-markets-sales-trading-summer-analyst-2027.md)
 - [deutsche-bank-early-careers-info-session](deutsche-bank-early-careers-info-session.md)
