@@ -4,6 +4,20 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-13] ingest | Data-Driven Persona-Conditioned Agents for A/B Test Simulation (arXiv:2609.01038)
+
+Source: `raw/web/2026-10-13-data-driven-persona-conditioned-agents-for-a-b-test-simulati.md` (abstract only, arXiv:2609.01038, cs.AI).
+
+- **New source page**: `pages/sources/2026-10-13-data-driven-persona-conditioned-agents-for-a-b-test-simulati.md` — behavioral persona conditioning achieves 0.75-0.80 directional accuracy on 40 real-world A/B tests; paper #164 in JARVIS cluster; D83 in [[agentic-evaluation]]; 41st instance of [[eval-safety-gap]]; Auctus delivery surface #90.
+- **New concept**: `pages/concepts/ab-test-simulation.md` — founding page; four fidelity dimensions (persona data source alignment, per-persona depth, population diversity, efficient subsampling); directional accuracy only, not effect-size; links [[auctus-systems-and-ops]], [[alt-ego]], [[data-driven-persona-construction]], [[eval-safety-gap]].
+- **New concept**: `pages/concepts/data-driven-persona-construction.md` — founding page; behavioral-data grounding vs. rule-based/synthetic approaches; contrast with [[synthetic-persona-pretraining]]; behavioral grounding partially addresses [[knows-does-split]]; links [[alt-ego]], [[auctus-systems-and-ops]], [[ab-test-simulation]].
+- **Updated** `pages/entities/alt-ego.md` — source-id added to frontmatter + Sources section bullet; **load-bearing**: 0.75-0.80 directional accuracy result is the external empirical validation for Astra's design choice to ground persona construction in behavioral signals, not synthetic archetypes.
+- **Updated** `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter; HTML comment prepended (delivery surface #90 — A/B test pre-screening as new client workflow gate).
+- **Updated** `pages/concepts/agentic-evaluation.md` — source-id added to frontmatter (D83); `last_updated: 2026-10-13`.
+- **Updated** `pages/concepts/eval-safety-gap.md` — source-id added to frontmatter (41st instance); `last_updated: 2026-10-13`.
+- **Updated** `index.md` — new source entry + new [[ab-test-simulation]] + [[data-driven-persona-construction]] concept stub entries.
+- §4a check: source page → [[alt-ego]] ✓ (entity, first Connections link) + [[auctus-systems-and-ops]] ✓ (entity, second Connections link); [[ab-test-simulation]] stub → [[auctus-systems-and-ops]] ✓ + [[alt-ego]] ✓; [[data-driven-persona-construction]] stub → [[alt-ego]] ✓ + [[auctus-systems-and-ops]] ✓; reverse links: alt-ego.md + auctus-systems-and-ops.md frontmatter both updated ✓; no orphans.
+
 ## [2026-10-13] ingest | Can escalation channels redirect reward hacking toward defect disclosure? (arXiv:2608.29460)
 
 Source: `raw/web/2026-10-13-can-escalation-channels-redirect-reward-hacking-toward-defec.md` (abstract only, arXiv:2608.29460v3, cs.AI).
