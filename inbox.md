@@ -370,3 +370,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-13 05:48] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-13-webhook-signature-verification-hmac-raw-body-replay.md (turns=27, cost=$2.4545)
 [2026-10-13 06:10] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-13.md (turns=27, cost=$1.1265)
 [2026-10-13 06:23] bmw FAILED — API max_turns: max_turns
+- [P1] auto-commit held `runtime/bmw-1010-r3/raw/w4/hummusfit_com_.html` (2026-10-13): control byte 0x0D at offset 568, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
+- [P1] auto-commit held `runtime/bmw-1010-r3/raw/w4/www_hummusfit_com_pages_contact.html` (2026-10-13): control byte 0x0D at offset 547, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
