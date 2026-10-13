@@ -53,3 +53,4 @@
 - 2026-10-05 11:54 | [audit mode] Mini-audit (Wire 2): the attack class '2026-10-05-mcp-authorization | slug: audit-mode-mini-audit-wire-2-the-attack-class-20
 - 2026-10-06 05:48 | [audit mode] Mini-audit (Wire 2): the attack class 'capacitor-webview-bridge-dee | slug: audit-mode-mini-audit-wire-2-the-attack-class-ca
 - 2026-10-08 14:08 | [audit mode] Mini-audit (Wire 2): the attack class 'streamlit-client-deliverable | slug: audit-mode-mini-audit-wire-2-the-attack-class-st
+- 2026-10-13 05:51 | [audit mode] Mini-audit (Wire 2): the attack class 'webhook-signature-verificati | slug: audit-mode-mini-audit-wire-2-the-attack-class-we
