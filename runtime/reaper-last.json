@@ -1,1 +1,1 @@
-{"ts":"2026-10-14T17:31:14","killed":0,"freedMB":0,"spared":12,"ageLimitHrs":4,"underPressure":true,"commitBefore":91.5,"commitAfter":91.9,"availBefore":1219,"availAfter":1232,"dryRun":false}
+{"ts":"2026-10-14T19:49:25","killed":3,"freedMB":1803,"spared":12,"ageLimitHrs":4,"underPressure":true,"commitBefore":88.6,"commitAfter":82.3,"availBefore":388,"availAfter":1724,"dryRun":false}
