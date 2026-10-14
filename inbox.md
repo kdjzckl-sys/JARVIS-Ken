@@ -1,4 +1,4 @@
-# Inbox
+﻿# Inbox
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
@@ -199,6 +199,12 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - **Unity charter: SGA action needed (2026-10-12)** â€” Two drafts ready at `areas/unity/winston-roberts-brief-2026-10-12.md` (Draft 1 to Winston Roberts, Draft 2 thank-you to Mariam). M365 connector lacks Mail.ReadWrite; NOT sent. Before Draft 1: confirm 15 roster + advisor letter + Unity national letter all true; confirm Nov 4 Nasdaq date; decide whether to CC Jasmine Drew.
 - **Manual ingest needed: 'AI' Is Not a Tool (Rich Hickey, 2026-10-12)** â€” Auto-ingest SKIPPED (empty body); run `/ingest 2026-10-12-ai-is-not-a-tool-by-rich-hickey` manually. File: `queue/clippings/2026-10-12-ai-is-not-a-tool-by-rich-hickey.md`
 - **auto-commit held: overnight 2026-10-12 batch (35 files)** â€” 31 files under `runtime/overnight/2026-10-12/work/network/` and 2 files under `runtime/bmw-1010-r3/raw/w4/` plus 2 additional; all blocked by control bytes in scraped HTML. Repair per memory `project_shell_patch_escape_collapse`; they commit once clean.
+- [P0] **FRIDAY copilot: fast lane revived onto Mistral+NVIDIA (trains-on-input, Mistral rejected 5-0 on 09-01)** — next real meeting ships client transcript + calendar title, unguarded. Do NOT run FRIDAY in a real meeting until fixed. (Ultron 2026-10-14) Brief: `JARVIS/wiki/raw/agents/ultron/2026-10-14-jarvis-friday.md`
+- [P1] **Base44 MCP gate: GO-with-conditions, but default local scope loads it into every headless bypass dispatch; Neon MCP is ALREADY live there in write mode, unfenced (fleet-deny holds only Higgsfield)** — scope Base44 MCP before adding to `.mcp.json`. (Ultron 2026-10-13) Brief: `JARVIS/wiki/raw/agents/ultron/2026-10-13-base44-mcp-gate.md`
+- [P1] **auctus-portal `.env.local.bak-20260825222303` holds a LIVE STRIPE_SECRET_KEY and is untracked-NOT-ignored** — `.gitignore:19` pattern `.env*.bak` misses the timestamp suffix; one `git add .` commits it. Delete/move the file, add `.env*.bak*` to `.gitignore`, rotate key if ever synced off-box. Also: do NOT set `GOOGLE_CALENDAR_SCOPE=1` on Alt. Ego until `refresh_token` is encrypted (plaintext today). (Vision 2026-10-14) Brief: `JARVIS/wiki/raw/agents/vision/2026-10-14-aead-envelope-encryption-secrets-at-rest.md`
+- [P1] **auto-commit held: `runtime/resume-2026-10-13/progress/friday.md`** — control byte 0x0D at offset 4116; repair per memory `project_shell_patch_escape_collapse`. (2026-10-13)
+- **Manual ingest needed: OpenAI engineer arrested in bugging of executive conference room** — CLIP-REVIEW; run `/ingest 2026-10-13-openai-engineer-arrested-in-bugging-of-executive-conference` manually. File: `queue/clippings/2026-10-13-openai-engineer-arrested-in-bugging-of-executive-conference.md`
+- **[reels] 4 Reel Studio packets ready — post on @altdotego by hand, then run each register line:** (1) "your plan was written for someone else." keyword `ownplan` → `os/forge/reel-studio/outbox/altego-your-plan-was-written-for-someone-59688a/PACKET.md`; (2) "If you're a Sage, stop collecting answers. Ship one." keyword `shipone` → `os/forge/reel-studio/outbox/altego-if-you-re-a-sage-stop-c10075/PACKET.md`; (3) "what a Magician gets hired to do." keyword `lever` → `os/forge/reel-studio/outbox/altego-what-a-magician-gets-hired-to-8197af/PACKET.md`; (4) "Caregivers burn out first. Not because they're weak." keyword `steadyhand` → `os/forge/reel-studio/outbox/altego-caregivers-burn-out-first-not-because-c381be/PACKET.md`. (2026-10-13/14)
 
 ---
 
@@ -297,82 +303,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-02 17:30 -- "He takes this at 6.43am." (voice note inserted between agent log lines; no clear context â€” possibly supplement/medication timing; unroutable)
 [?] 2026-10-02 21:19 -- "I can't get jack shit done. Because I feel like I didn't socialize way too much." (personal reflection; no work action)
 [?] 2026-10-08 17:18 -- "But yeah, you want to sit here you're gonna do some work somewhere else." (ambient voice; no work content)
-- [P1] auto-commit held `runtime/bmw-1010-r3/raw/w4/hummusfit_com_.html` (2026-10-13): control byte 0x0D at offset 568, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/bmw-1010-r3/raw/w4/www_hummusfit_com_pages_contact.html` (2026-10-13): control byte 0x0D at offset 547, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/bmw-1010/nj_stira_pr.html` (2026-10-13): control byte 0x0D at offset 43317, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/st-fi-raw/home_sternbrothers.com.html` (2026-10-13): control byte 0x0D at offset 39452, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/st-fi-raw/p5.html` (2026-10-13): control byte 0x0D at offset 34432, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/st-fi-raw/p7.html` (2026-10-13): control byte 0x1A at offset 6, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/st-fi-raw/t_3.html` (2026-10-13): control byte 0x0D at offset 4245, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w3/rc-warren.html` (2026-10-13): control byte 0x00 at offset 4, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w4/i_1.html` (2026-10-13): control byte 0x1A at offset 6, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w5a/t_1.html` (2026-10-13): control byte 0x0D at offset 4245, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w5a/v_1.html` (2026-10-13): control byte 0x0D at offset 3308, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w5a/v_2.html` (2026-10-13): control byte 0x0D at offset 4276, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w5b/ccmg.com.1.html` (2026-10-13): control byte 0x0D at offset 86999, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w5b/ccmg.com.2.html` (2026-10-13): control byte 0x0D at offset 85881, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w5b/ccmg.com.3.html` (2026-10-13): control byte 0x0D at offset 85881, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w5b/ccmg.com.home.html` (2026-10-13): control byte 0x0D at offset 90783, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w5b/eagleasset.com.1.html` (2026-10-13): control byte 0x0D at offset 8, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w5b/emeraldmutualfunds.com.1.html` (2026-10-13): control byte 0x0D at offset 705, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w5b/emeraldmutualfunds.com.home.html` (2026-10-13): control byte 0x0D at offset 709, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w5b/garciahamiltonassociates.com.4.html` (2026-10-13): control byte 0x00 at offset 4, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w5b/nicholasco.com.2.html` (2026-10-13): control byte 0x00 at offset 3989, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w6a/onepoint-team.html` (2026-10-13): control byte 0x1D at offset 586648, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w6a/seixadvisors.com.1.html` (2026-10-13): control byte 0x0D at offset 31766, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w6a/seixadvisors.com.2.html` (2026-10-13): control byte 0x0D at offset 31766, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w6a/seixadvisors.com.3.html` (2026-10-13): control byte 0x0D at offset 31766, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w6a/seixadvisors.com.4.html` (2026-10-13): control byte 0x0D at offset 31766, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w6a/seixadvisors.com.5.html` (2026-10-13): control byte 0x0D at offset 31766, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w6b/clarkstoncapital.com.1.html` (2026-10-13): control byte 0x0D at offset 582, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w6b/clarkstoncapital.com.home.html` (2026-10-13): control byte 0x0D at offset 505, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w6b/deep/coldstream.com.t2.html` (2026-10-13): control byte 0x1E at offset 4, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w6b/deep4/fosterandmotley.com.p3.html` (2026-10-13): control byte 0x0D at offset 3604, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w6b/neamgroup.com.1.html` (2026-10-13): control byte 0x0B at offset 54645, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w6b/nuanceinvestments.com.home.html` (2026-10-13): control byte 0x1F at offset 0, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w7a/seizertcapital.com.home.html` (2026-10-13): control byte 0x0B at offset 0, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w7a/seizertcapital.com.t1.html` (2026-10-13): control byte 0x0B at offset 0, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-- [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w7b/harvest.html` (2026-10-13): control byte 0x0D at offset 255691, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-[2026-10-13 06:37] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-13T06-29-27.log) (turns=11, cost=$1.5261)
-[2026-10-13 06:45] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-10-13-0644.md (turns=24, cost=$2.3922)
-[2026-10-13 07:43] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-13T07-39-28.log) (turns=17, cost=$1.2702)
-- [2026-10-13 08:07] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-10-13 08:10] clipping ingested (auto): **Can escalation channels redirect reward hacking toward defect disclosure?**
-[2026-10-13 08:20] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-10-13-hunter-daily.md (turns=30, cost=$5.1071)
-- [2026-10-13 08:18] clipping ingested (auto): **Data-Driven Persona-Conditioned Agents for A/B Test Simulation**
-[2026-10-13 08:28] aston ran — JARVIS/wiki/raw/agents/aston/2026-10-13-mortgage-ai-answer-opener.md (turns=29, cost=$2.7831)
-[2026-10-13 08:52] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-13-markets-premarket.md (turns=21, cost=$1.6425)
-[2026-10-13 09:57] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-13-markets-open.md (turns=19, cost=$1.3987)
-[2026-10-13 11:08] extro FAILED — API max_turns: max_turns
-[2026-10-13 11:25] pirate FAILED — API max_turns: max_turns
-[2026-10-13 12:58] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-13-markets-midday.md (turns=29, cost=$1.6479)
-- [2026-10-13 13:30] I don't see them for an option.
-- [2026-10-13 13:36] Pull it up on my applique. It doesn't for some reason allow me to. I'll try again one more time.
-[2026-10-13T15:35:34] [P1] ultron escalation — jarvis: Base44 MCP gate: GO-with-conditions, but default local scope loads it into every headless bypass dispatch; Neon MCP is ALREADY live there in write mode, unfenced (fleet-deny holds only Higgsfield)  Brief: JARVIS/wiki/raw/agents/ultron/2026-10-13-base44-mcp-gate.md
-[2026-10-13 17:35] kenny SKIPPED — daily budget $7 hit (today: $8.1435359)
-[2026-10-13 18:13] aston SKIPPED — daily budget $30 hit (today: $31.4765251)
-[2026-10-13 18:20] kenny SKIPPED — daily budget $7 hit (today: $8.1435359)
-[2026-10-13 18:23] midas FAILED — API budget_exhausted: budget_exhausted
-[2026-10-13 18:32] midas ran — os\forge\reel-studio\work\altego\spec.json (turns=8, cost=$0.5478)
-- [P1] auto-commit held `runtime/resume-2026-10-13/progress/friday.md` (2026-10-13): control byte 0x0D at offset 4116, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
-
-- [reels] Reel Studio packet ready (altego, instagram): "your plan was written for someone else." keyword `ownplan`. Post by hand, then run its register line. os/forge/reel-studio/outbox/altego-your-plan-was-written-for-someone-59688a/PACKET.md (2026-10-13)
-- [2026-10-13 20:09] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-10-13 20:22] [CLIP-REVIEW] **OpenAI engineer arrested in bugging of executive conference room** -- auto-ingest returned no verdict (`SKIPPED — article body not captured by auto-clipper (empty payload, no claims to ingest).`), run `/ingest 2026-10-13-openai-engineer-arrested-in-bugging-of-executive-conference` manually
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-13)
-[2026-10-14T14:45:42] [P0] ultron escalation — jarvis: FRIDAY fast lane revived onto Mistral+NVIDIA (trains-on-input, Mistral rejected 5-0 on 09-01): next real meeting ships client transcript + calendar title, unguarded. Don't run FRIDAY in a real meeting until fixed.  Brief: JARVIS/wiki/raw/agents/ultron/2026-10-14-jarvis-friday.md
-[2026-10-14 14:52] midas ran — os\forge\reel-studio\work\altego\spec.json (turns=12, cost=$0.7701)
-
-- [reels] Reel Studio packet ready (altego, instagram): "If you're a Sage, stop collecting answers. Ship one." keyword `shipone`. Post by hand, then run its register line. os/forge/reel-studio/outbox/altego-if-you-re-a-sage-stop-c10075/PACKET.md (2026-10-14)
-[2026-10-14 15:34] bmw FAILED — API max_turns: max_turns
-[2026-10-14 15:39] midas ran — os\forge\reel-studio\work\altego\spec.json (turns=13, cost=$0.7237)
-[2026-10-14 15:41] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-14-markets-preclose.md (turns=19, cost=$1.0828)
-
-- [reels] Reel Studio packet ready (altego, instagram): "what a Magician gets hired to do." keyword `lever`. Post by hand, then run its register line. os/forge/reel-studio/outbox/altego-what-a-magician-gets-hired-to-8197af/PACKET.md (2026-10-14)
-[2026-10-14 16:08] midas ran — os\forge\reel-studio\work\altego\spec.json (turns=7, cost=$0.471)
-
-- [reels] Reel Studio packet ready (altego, instagram): "Caregivers burn out first. Not because they're weak." keyword `steadyhand`. Post by hand, then run its register line. os/forge/reel-studio/outbox/altego-caregivers-burn-out-first-not-because-c381be/PACKET.md (2026-10-14)
-[2026-10-14 16:48] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-13-markets-midday.md (turns=14, cost=$0.9129)
-[2026-10-14 21:06] Vision→Ultron (Wire 2): aead-envelope-encryption-secrets-at-rest applies to alt-ego, jarvis, auctus — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-14-aead-envelope-encryption-secrets-at-rest.md
-[2026-10-14 21:06] vision FLAG (Kenneth): auctus-portal/.env.local.bak-20260825222303 holds a LIVE STRIPE_SECRET_KEY and is untracked-NOT-ignored (.gitignore:19 '.env*.bak' misses the timestamp suffix) — one 'git add .' commits it. Delete/move the file, add '.env*.bak*', rotate if it was ever synced off-box. Also: do NOT set GOOGLE_CALENDAR_SCOPE=1 on Alt. Ego until refresh_token is encrypted (it is plaintext + write-only). Brief: JARVIS/wiki/raw/agents/vision/2026-10-14-aead-envelope-encryption-secrets-at-rest.md
-[2026-10-14 17:09] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-14-aead-envelope-encryption-secrets-at-rest.md (turns=37, cost=$2.5929)
+[?] 2026-10-13 13:30 -- "I don't see them for an option." (voice fragment; no context)
+[?] 2026-10-13 13:36 -- "Pull it up on my applique. It doesn't for some reason allow me to. I'll try again one more time." (voice fragment; possibly a UI/app issue but no identifiable context)
