@@ -4,6 +4,8 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-13] skip | OpenAI engineer arrested in bugging of executive conference room — auto-clip captured headline stub only; article body absent, nothing to ingest.
+
 ## [2026-10-13] ingest | Data-Driven Persona-Conditioned Agents for A/B Test Simulation (arXiv:2609.01038)
 
 Source: `raw/web/2026-10-13-data-driven-persona-conditioned-agents-for-a-b-test-simulati.md` (abstract only, arXiv:2609.01038, cs.AI).
