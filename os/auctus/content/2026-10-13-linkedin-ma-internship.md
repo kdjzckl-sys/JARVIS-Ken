@@ -1,4 +1,4 @@
-I'm building a small team of students to work live M&A deals, from finding the business to the close.
+I'm building a small, paid team of students to work live M&A deals, from finding the business to the close.
 
 Most students who want M&A only ever see one slice of it, usually a comps sheet or a pitch book for a case competition. The part that actually starts a deal is finding the right company and getting the owner on the phone. Almost nobody teaches that.
 
@@ -14,4 +14,4 @@ You do the heavy lifting at the top of the funnel. I work every deal with you. Y
 
 This is for students aiming at banking, private equity or search funds who are comfortable cold calling. Your school and major don't matter. Following up when you say you will does.
 
-I'm keeping the group small. If you want in, DM me one line on why and what you're working toward.
+I'm keeping the group small. If you want in, the application is in the first comment. Five minutes, no cover letter.

@@ -1,0 +1,17 @@
+**Angle A: a move for one type (the Sage).** Pick-set `altego-angles-1014`, reel 1 of 3. Kenneth: "try all three" (2026-10-13), after rejecting `altego-your-plan-was-written-for-someone-59688a` as "wrong angle". Why it missed: a situation hook ("your plan was written for someone else") and a feature name in the caption. Brief: `inbox/routed/2026-10-13-altego-reel-three-angles.md`.
+
+- **Lane:** meme (send-first outro). **Template:** `points`, 4 cards. Template row: AE7 (rebuilt) in `os/altego/content/2026-10-13-reel-templates-v2.md`, but ONE type for the whole reel, the Sage. Reels B and C use the Magician and the Caregiver, so do not name those two here.
+- **Hook (frame 1): the type first, the move second, a statement, never a question, <= 9 words.** Shape: `if you're a Sage, stop collecting answers. ship one.` You may tighten it; keep "Sage" in the first four words.
+- **Beats (4 cards, each text + sub <= 13 words):** the pattern, what it costs, the move, the smallest version of the move this week. See the length line at the end.
+- **Ground every line in the Sage's own copy in the live app** (alt-ego-app.html, Alt. Ego repo, read 2026-10-14; do not quote it word for word on screen unless it fits the budget):
+  - reveal line: "You see beneath the surface. You also use that clarity to stay out of reach of anything that could move you."
+  - pathway (The Seeker): "converting accumulated knowledge into lived practice. Less reading, more applying. The danger is mistaking the map for the territory."
+  - reflection prompt: "What did you understand today that you have not yet acted on?"
+  - mentor line: "What you need is permission to act on what you already see."
+  - House of the Open Eye, motto "See clearly. Speak truly."
+- **No feature names in the hook or caption line 1.** The brand gate's names_a_world check is met by the word `archetype` (or `House`) anywhere in the caption or a card. Use that; do NOT write "Astra", "Higher-Self" or "Brotherhood" anywhere in this reel, and never "the X plan".
+- **Outro (send-first, names a relationship via "to your"):** e.g. `Send this to your friend who's still researching. Save it for the week you stall.`
+- **Caption:** line 1 restates the hook in other words (<= 118 chars). One line saying the free read names your archetype, then `link in bio`. The `(//keyword)` coined from THIS reel's subject (Sage / ship / answers), checked with keywords.py. Hashtags: exactly 4, 1 tiny + 2 mid + #altego, none mass-generic (no #mindset #motivation #success #brotherhood).
+- **Visuals:** faceless, dark, cinematic, no text in images, no people words in prompts (no person, man, woman, people, face, portrait): a desk lamp over stacked open books at night, a cursor blinking in an empty document, a single sent envelope icon glow, a door ajar with light behind. The product UI never appears.
+- **No figures.** No numbers on screen or in the caption (provenance `{"figures": []}`). No outcomes, no user counts: Alt. Ego is pre-launch.
+- **Length vs your ledger:** your [MKT] lesson les-00001 (H04b) says <= 15s on a brand account; the routed brief for this pick-set says 16-30s preferred over the old 9.9s. For this pick-set the brief wins at its SHORT end: target 16-20s (`secondsPerCard` 3.5 with 4 cards). Open on the type, never on "stop" or "never" (the contrarian opener your les-00004 / H18 warns about); the move comes after the type.

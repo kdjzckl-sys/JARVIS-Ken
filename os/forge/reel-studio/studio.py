@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """studio.py - the Reel Studio front door: one brand, one reel, every stage, fail closed.
 
-  py -I -B os/forge/reel-studio/studio.py run <brand> [--lane L] [--no-agent]
+  py -I -B os/forge/reel-studio/studio.py run <brand> [--lane L] [--no-agent] [--angle F] [--set S]
+      --angle  angles/<file>.md, Kenneth's angle, written into the order (outranks the row choice)
+      --set    a pick-set: alternatives Kenneth chooses ONE of. The set holds one posting slot
+               and one per_day slot, so "try all three" never needs a cap raised.
   py -I -B os/forge/reel-studio/studio.py status
 
 `run` does, in order, stopping at the first failure:
@@ -58,15 +61,21 @@ def metas(brand=None):
     return sorted(out, key=lambda m: m.get("created") or "")
 
 
-def caps(brand, cfg):
+def caps(brand, cfg, pick_set=None):
     bc = cfg["brands"][brand]
     waiting = PK.unposted(brand)
-    if waiting >= int(bc["max_unposted"]):
+    set_open = bool(pick_set) and any(p.get("pick_set") == pick_set and not p.get("posted") and not p.get("rejected")
+                                      for p in PK.packets())
+    if waiting >= int(bc["max_unposted"]) and not set_open:
         return "%d packet(s) unposted >= cap %d" % (waiting, bc["max_unposted"])
     today = datetime.date.today().isoformat()
-    started = [m for m in metas(brand) if (m.get("created") or "").startswith(today)]
+    # A pick-set (N alternatives for ONE posting slot, Kenneth picks one) counts once.
+    started = {("set:" + m["pick_set"]) if m.get("pick_set") else m.get("id")
+               for m in metas(brand) if (m.get("created") or "").startswith(today)}
+    if pick_set and ("set:" + pick_set) in started:
+        return None
     if len(started) >= int(bc["per_day"]):
-        return "%d reel(s) already started today >= per_day %d" % (len(started), bc["per_day"])
+        return "%d reel slot(s) already started today >= per_day %d" % (len(started), bc["per_day"])
     return None
 
 
@@ -116,7 +125,7 @@ def finish(rid):
     return 1
 
 
-def run(brand, lane=None, no_agent=False):
+def run(brand, lane=None, no_agent=False, angle=None, pick_set=None):
     cfg = L.config()
     bc = cfg["brands"][brand]
     stage("packet sync", PY + [os.path.join(HERE, "packet.py"), "sync"])
@@ -126,12 +135,13 @@ def run(brand, lane=None, no_agent=False):
         rid = open_[0]["id"]
         print("studio: resuming %s (status %s) before ordering anything new" % (rid, open_[0]["status"]))
         return finish(rid)
-    held = caps(brand, cfg)
+    held = caps(brand, cfg, pick_set)
     if held:
         print("studio[%s]: [HOLD] %s; no agent run, no spend" % (brand, held))
         L.append_event("hold", brand=brand, why=held)
         return 0
-    cmd = PY + [os.path.join(HERE, "concept.py"), "order", brand] + (["--lane", lane] if lane else [])
+    cmd = PY + [os.path.join(HERE, "concept.py"), "order", brand] + (["--lane", lane] if lane else []) \
+        + (["--angle", angle] if angle else []) + (["--set", pick_set] if pick_set else [])
     rc, _ = stage("order", cmd)
     if rc != 0:
         return 1
@@ -189,13 +199,15 @@ def main():
     ap.add_argument("brand", nargs="?", choices=["altego", "auctus"])
     ap.add_argument("--lane")
     ap.add_argument("--no-agent", action="store_true")
+    ap.add_argument("--angle", help="os/forge/reel-studio/angles/<file>.md: Kenneth's angle for this reel")
+    ap.add_argument("--set", dest="pick_set", help="pick-set name: alternatives for ONE posting slot")
     a = ap.parse_args()
     if a.cmd == "status":
         return status()
     if not a.brand:
         print(__doc__)
         return 2
-    return run(a.brand, a.lane, a.no_agent)
+    return run(a.brand, a.lane, a.no_agent, a.angle, a.pick_set)
 
 
 if __name__ == "__main__":

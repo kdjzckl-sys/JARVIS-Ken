@@ -1,0 +1,332 @@
+# The Journey, Nov 4: three-week campaign
+
+Written 2026-10-14. Countdown from today (Wed Oct 14) to the event, **Wed Nov 4, 2026, 10 a.m. to noon,
+South Orange campus**. Every event fact below comes from Unity national's student sheet
+(`../sponsor-decks/journey-students.tpl.html`). Nothing here has been posted or sent.
+
+Landing page: `../web/journey/index.html`, served at `unity-trendsetters.vercel.app/journey` once it's on
+production. Until Kenneth deploys it to prod, every "link" line below points at a page that 404s.
+
+Owner roles are the six seats on the live site. Only the President seat has a name on disk
+(Kenneth), so the rest are named by role.
+
+## Gates before anything goes public
+
+Run these first. Each one changes copy below.
+
+| # | Gate | Owner | Due | If it fails |
+|---|---|---|---|---|
+| G1 | **Jeff Thomas confirmed in writing for Nov 4.** The name comes from Unity national's copy; the 10-07 sponsor-targets file still called Nasdaq unconfirmed. | President | Thu 10/15 | Use the **fallback** lines marked below. Say "markets-focused", never "Nasdaq", and pull his name from the landing page and the IG post. |
+| G2 | **Room booked.** Who booked it, and under which office? An unrecognized club can't reserve rooms through Campus Groups. | President | Fri 10/16 | Copy keeps "exact location will be announced". Don't print flyers with a room. |
+| G3 | **RSVP route.** There's no form or Eventbrite on disk. The page uses a mailto to `kenneth.lionel@student.shu.edu` as a placeholder. | Guest Relations & Membership | Fri 10/16 | Stays email. Membership logs every RSVP email into one sheet the same day. |
+| G4 | **Can we use the University's name in advertising?** Seton Hall lists "use of University name in campus events, activities, and advertising" and "permission to recruit, advertise, and fundraise through approved university channels" as privileges of *recognized* organizations ([shu.edu, Manage Your Organization](https://www.shu.edu/student-organizations/manage-your-organization.html)). The chapter isn't recognized yet. The event title is "Unity × Seton Hall University". | President | Fri 10/16 | Ask Mark Schild whether the event runs under a University office (he's on the program). If yes, that office's sponsorship covers the name. If no, flyers and posts say "on the Seton Hall campus" and drop "× Seton Hall University". |
+| G5 | **Landing page live on production.** Preview only so far. | President | Thu 10/15 | IG uses "RSVP: DM us" and the GroupMe copy uses the email. |
+
+This matters more than usual: the charter ask to Dean Roberts is in flight, and his office runs both the
+room bookings and the recognition process. A flyer that uses the University's name without clearance
+lands on the desk of the person you're asking for a favour.
+
+**Standing rules.** Never state a turnout number for Sept 14. No Nasdaq logo, wordmark or colour anywhere
+(the event name is set in the club's type). Logo is the route-03 lockup, as on the live site.
+
+## Calendar
+
+| Date | Channel | Item | Owner |
+|---|---|---|---|
+| Wed 10/14 | Internal | Gates G1–G5 opened | President |
+| Thu 10/15 | Instagram | Post 1: announcement (rendered: `ig-post-01-announce.png`) | Marketing & Media |
+| Thu 10/15 | Instagram | Story set A: save the date, 3 frames | Marketing & Media |
+| Fri 10/16 | GroupMe / class chats | Blast 1 | Head of Communications |
+| Mon 10/19 | Email | Faculty and department ask | Head of Communications (sent from the President's account) |
+| Mon 10/19 | Campus Groups / SHU events calendar | Listing request through a recognized host | President |
+| Tue 10/20 | Hall Street Fund | Cross-promo: meeting announcement + HSF chat | President (as HSF co-lead) |
+| Wed 10/21 | Instagram | Post 2: the program, carousel | Marketing & Media |
+| Thu 10/22 | Flyers | Print run and posting, only after G4 | Marketing & Media |
+| Fri 10/23 | GroupMe / class chats | Blast 2 | Head of Communications |
+| Mon 10/26 | Instagram | Story set B: who Jeff Thomas is | Marketing & Media |
+| Tue 10/27 | Email | Faculty follow-up, one line | Head of Communications |
+| Wed 10/28 | Instagram | Post 3: one week out | Marketing & Media |
+| Thu 10/29 | Instagram + landing page | Room announced (only after G2) | Marketing & Media, Executive Vice President |
+| Mon 11/2 | GroupMe / class chats | Blast 3 | Head of Communications |
+| Tue 11/3 | Email + text | Reminder to everyone who RSVP'd | Guest Relations & Membership |
+| Wed 11/4 | Instagram | Story set C: today, 10 a.m.; then live coverage | Marketing & Media |
+| Thu 11/5 | Instagram + LinkedIn | Recap by 9 a.m. (the Marketing & Media seat's own metric) | Marketing & Media |
+
+## Copy, ready to paste
+
+Run through `py bin/slop/score.py` on 2026-10-14. Scores are in the last section.
+
+### Thu 10/15 · Instagram post 1 · Marketing & Media
+
+```text
+The Journey comes to Seton Hall.
+
+Wednesday, November 4, from 10 a.m. to noon on the South Orange campus.
+
+Jeff Thomas, Global Head of Revenue and Global Head of Listings at Nasdaq, sits down with a journalist to talk about capital markets and how businesses grow. John Gaiters, founder of Unity, and Associate Dean Mark Schild open the morning.
+
+You leave with one concrete next step toward the work you want to do.
+
+RSVP at the link in bio.
+
+#SetonHall #UnityTrendsetters
+```
+
+Fallback for paragraph 3 if G1 fails:
+
+```text
+Executives talk through the decisions and relationships that shaped their careers, then take your questions. The featured conversation is on capital markets and how businesses grow.
+```
+
+### Thu 10/15 · Instagram story set A · Marketing & Media
+
+```text
+Frame 1: NOV 4. 10 A.M. ON CAMPUS.
+Frame 2: Featuring Jeff Thomas, Global Head of Revenue and Global Head of Listings, Nasdaq.
+Frame 3: The Journey. RSVP [link sticker: unity-trendsetters.vercel.app/journey]
+```
+
+### Fri 10/16 · GroupMe / class chats, blast 1 · Head of Communications
+
+```text
+Wednesday Nov 4, 10 to noon on campus: The Journey, put on by Unity Trendsetters. The featured conversation is Jeff Thomas, who runs revenue and listings at Nasdaq. Thinking about finance or markets, or just how a career actually gets built? Come. RSVP: unity-trendsetters.vercel.app/journey
+```
+
+### Mon 10/19 · Faculty and department email · Head of Communications
+
+Targets: Stillman School finance and economics faculty, plus any professor who already knows a board
+member. One email per professor, never a BCC blast. Attach the student program PDF
+(`Unity-x-Seton-Hall-The-Journey-Student-Program.pdf`).
+
+```text
+Subject: A Nasdaq executive on campus Nov 4, for your students
+
+Professor [Name],
+
+I'm Kenneth Lionel, a sophomore in Mathematical Finance and president of Unity Trendsetters, the Seton Hall chapter of Unity.
+
+On Wednesday, November 4, from 10 a.m. to noon on the South Orange campus, Unity is hosting The Journey. Jeff Thomas, Global Head of Revenue and Global Head of Listings at Nasdaq, is the featured conversation, and Associate Dean Mark Schild opens the morning.
+
+Would you be willing to mention it to your classes or post it on your course page? Everything is on one page: unity-trendsetters.vercel.app/journey. The one-page program is attached.
+
+If it's easier, I can come by for sixty seconds at the start of a class.
+
+Thank you,
+Kenneth Lionel
+President, Unity Trendsetters
+```
+
+### Mon 10/19 · Campus Groups / SHU events calendar · President
+
+**The club can't post there itself.** Seton Hall lists "representation on the University website and
+Campus Groups platform" and room reservations "through the Campus Groups event registration" as
+privileges of recognized organizations (shu.edu, Manage Your Organization). Unity Trendsetters isn't
+recognized until SOAC decides, Dec 16 at the earliest. Don't create a Campus Groups page or event
+under the club's name.
+
+The way through is a recognized host. In order of preference:
+1. The University office the event runs under, if G4 says there is one. Mark Schild is on the program.
+2. Hall Street Fund, a recognized organization Kenneth co-leads, listing it as a co-promoted event.
+   Only if HSF's officers agree, and only with the event credited to Unity, not to HSF.
+
+Ask to Mark Schild (in person first, this as the follow-up):
+
+```text
+Subject: Listing The Journey on Campus Groups
+
+Dean Schild,
+
+Thank you again for opening The Journey on November 4. One logistics question: Unity Trendsetters isn't a recognized organization yet, so we can't list the event on Campus Groups or the events calendar ourselves.
+
+Is the event running under your office, and if so, could it be listed there? If not, would you be comfortable with Hall Street Fund co-promoting it?
+
+The details are all on one page: unity-trendsetters.vercel.app/journey
+
+Thank you,
+Kenneth
+```
+
+### Tue 10/20 · Hall Street Fund cross-promo · President
+
+Said at the start of the HSF meeting, 30 seconds:
+
+```text
+One thing. On Wednesday, November 4, from 10 to noon on campus, Unity Trendsetters is hosting The Journey, and the featured conversation is Jeff Thomas, who runs revenue and listings at Nasdaq, talking capital markets with a journalist. If you're in this room, you're who it's for. Link's in the HSF chat.
+```
+
+Posted in the HSF group chat right after:
+
+```text
+As mentioned at the meeting: The Journey is Wed Nov 4, 10 to noon on campus. Jeff Thomas of Nasdaq talks capital markets with a journalist, and students get the floor after. Bring a question. RSVP: unity-trendsetters.vercel.app/journey
+```
+
+### Wed 10/21 · Instagram post 2, the program carousel · Marketing & Media
+
+Slides: cover, then one slide per segment from the student sheet (7), then a closing RSVP slide.
+
+```text
+Here's the full morning.
+
+10:00 Welcome from John Gaiters and Mark Schild
+10:10 Unity Trendsetters: a student perspective
+10:20 Defining Moments: executives on the decisions that shaped their careers
+10:50 Student dialogue: your questions to the panel
+11:10 Featured: Jeff Thomas of Nasdaq in conversation with a journalist
+11:45 Closing reflections
+11:50 Connections
+
+Wednesday, November 4, South Orange campus. RSVP at the link in bio.
+```
+
+### Thu 10/22 · Flyers · Marketing & Media
+
+**Only after G4.** Posting rules for campus boards weren't verified from public pages; ask the Office of
+Student Engagement or the building's front desk before anything goes on a wall. Reuse the student sheet
+layout, not a new design.
+
+```text
+THE JOURNEY
+Leadership, Enterprise & Opportunity
+
+Wednesday, November 4 · 10 a.m. to noon
+Seton Hall University, South Orange campus · exact location to be announced
+
+Featuring Jeff Thomas
+Global Head of Revenue and Global Head of Listings, Nasdaq
+
+Welcome from John Gaiters, Founder of Unity, and Mark Schild, Associate Dean for Student Success
+
+RSVP: unity-trendsetters.vercel.app/journey  [QR code to the same URL]
+```
+
+### Fri 10/23 · GroupMe / class chats, blast 2 · Head of Communications
+
+```text
+Reminder: The Journey is Wednesday Nov 4, 10 to noon on campus. Jeff Thomas of Nasdaq does a live conversation on capital markets, then students get the floor for questions. Bring one. Full schedule and RSVP: unity-trendsetters.vercel.app/journey
+```
+
+### Mon 10/26 · Instagram story set B · Marketing & Media
+
+```text
+Frame 1: Who is Jeff Thomas?
+Frame 2: Global Head of Revenue and Global Head of Listings at Nasdaq.
+Frame 3: On Wednesday, Nov 4, he's on our campus talking capital markets with a journalist.
+Frame 4: Bring a question. RSVP [link sticker]
+```
+
+Frame 2 uses only the title on Unity's sheet. Don't add biography lines that aren't on disk.
+
+### Tue 10/27 · Faculty follow-up · Head of Communications
+
+Reply on the same thread, only to professors who didn't answer:
+
+```text
+Professor [Name], a short follow-up on The Journey next Wednesday, Nov 4, 10 to noon, in case a mention in class is still possible. If not, no problem. Thank you.
+```
+
+### Wed 10/28 · Instagram post 3, one week out · Marketing & Media
+
+```text
+One week.
+
+Next Wednesday, 10 a.m., the Journey comes to the South Orange campus. Jeff Thomas of Nasdaq, an executive panel, and twenty minutes of student questions.
+
+RSVP at the link in bio.
+```
+
+### Thu 10/29 · Room announced · Marketing & Media, Executive Vice President
+
+Only after G2. Update the landing page's "Where" line, then story:
+
+```text
+The Journey has a room: [ROOM, BUILDING]. Wednesday, Nov 4, 10 a.m. See you there.
+```
+
+### Mon 11/2 · GroupMe / class chats, blast 3 · Head of Communications
+
+```text
+This Wednesday, 10 to noon: The Journey, with Jeff Thomas of Nasdaq. [ROOM]. If you RSVP'd, you're set. If you haven't, it takes ten seconds: unity-trendsetters.vercel.app/journey
+```
+
+### Tue 11/3 · Reminder email and text to RSVPs · Guest Relations & Membership
+
+Email:
+
+```text
+Subject: Tomorrow, 10 a.m.: The Journey
+
+Hi [First name],
+
+You're on the list for The Journey tomorrow, Wednesday, November 4, from 10 a.m. to noon in [ROOM].
+
+Jeff Thomas of Nasdaq is the featured conversation at 11:10, and the student dialogue at 10:50 is your chance to ask the panel a question. Come with one.
+
+If something changed and you can't make it, just reply and let us know.
+
+See you tomorrow,
+Unity Trendsetters
+```
+
+Text, Wednesday 8 a.m.:
+
+```text
+The Journey is today, 10 a.m., [ROOM]. Bring one question for the panel. See you there. Unity Trendsetters
+```
+
+Texts go only to people who gave a number and agreed to texts when they RSVP'd.
+
+### Wed 11/4 · Instagram story set C · Marketing & Media
+
+```text
+Frame 1 (8 a.m.): Today. 10 a.m. [ROOM].
+Frame 2 (10:00 onward): live frames from the room, no captions longer than one line.
+Frame 3 (noon): Thank you to Jeff Thomas, John Gaiters and Dean Schild. Recap tomorrow.
+```
+
+## Visual specs
+
+Brand: BRAND.md tokens. Ink `#101014` ground, Signal `#FFC426` only on ink, Paper `#FAF7F0`. Type is the
+club site's: Instrument Serif for display, a sans for detail (Inter on the rendered post). Logo is
+route 03, reversed cut, at or above 180px wide (BRAND.md floor). No Nasdaq mark or colour. No faces we
+don't have rights to; there is no Nov 4 photography yet.
+
+**V1 · IG post 1, announcement · 1080×1350 · rendered.** `ig-post-01-announce.png`, source
+`ig-post-01.tpl.html` (re-render with `py render.py` from this folder). Ink ground with a single soft gold wash top right (the site hero's treatment). Top
+left: eyebrow "Unity × Seton Hall University" in Signal, tracked caps. Middle: "The Journey" in Instrument
+Serif at ~190px, "Leadership, Enterprise & Opportunity" in italic beneath. A hairline rule, then
+"Featuring" over Jeff Thomas's name and title, then "Welcome & opening" over John Gaiters and Mark Schild. Bottom band: date, time, place in three columns, and the
+route-03 lockup bottom right at 260px wide. "RSVP at the link in bio" bottom left. **If G4 fails,** the
+eyebrow becomes "Unity Trendsetters · On the Seton Hall campus". **If G1 fails,** the Featuring block
+becomes "A morning on capital markets, growth and leadership".
+
+**V2 · Story set A and the program story · 1080×1920.** Ink ground, safe area 250px top and bottom (IG
+UI covers it). One idea per frame, set in Instrument Serif at 120–140px, left-aligned on a 96px margin.
+Frame 3 places the link sticker in the lower third, above the 250px safe line, with "RSVP" set in Signal
+directly above it. For the program story, the seven segments stack as time (Inter 600, Signal) over title
+(Instrument Serif 56px), the Featured row on a `#1A1A20` card.
+
+**V3 · Post 3, one week out · 1080×1350.** Paper ground for contrast against posts 1 and 2 in the grid.
+"One week." in Instrument Serif at 260px, Ink, top left. Below: "Wednesday, November 4 · 10 a.m. · South
+Orange campus" in Inter 500 at 38px. Bottom: route 03 can't sit on paper in its gold-script cut (BRAND.md:
+gold script on paper fails contrast), so use the `03-theset-mono` cut in Ink at 240px wide.
+
+## Slop scores
+
+Every fenced copy block above was split into its own file and run through `py bin/slop/score.py`
+(the /slop CLI) on 2026-10-14. **Zero lexicon tells in any block**: no slop words, no wordiness beyond
+one "your office" in the Schild email, no em dashes. All 19 blocks are under 150 words, so the scorer
+floors the denominator and any single structural feature reads as "heavy". What fired, and what was done:
+
+| Block | First pass | Final | Note |
+|---|---|---|---|
+| IG post 1 + fallback | 100 (tricolon, hashtag stuffing) | 0 | Cut "capital markets, growth and leadership" to two items; 4 hashtags to 2 |
+| GroupMe blast 1 | 91.9 (flat sentence lengths) | 0 | Turned one line into a question |
+| HSF announcement + chat | 86.7 / 100 | 0 / 0 | Merged two sentences, added a short one |
+| IG post 2 (program) | 100 (tricolon) | 0 | Featured line rewritten |
+| GroupMe blast 2 | 90.3 | 0 | Added "Bring one." |
+| Faculty follow-up | 87.9 | 0 | Rewritten as two sentences plus "Thank you." |
+| Story sets A and B | 100 (anaphora) | 0 without labels | The repeated "Frame N:" labels are the anaphora. Scored without them, both are 0. The labels don't get posted |
+| Flyer | 74.9 (paragraph length variance) | 74.9, left | A flyer is a stack of one-line fields by design |
+| All others | 0 | 0 | |
+
+To re-run: split the blocks into files and run `py bin/slop/score.py <files> --fix` from the repo root.

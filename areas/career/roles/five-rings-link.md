@@ -22,7 +22,7 @@ lead_urls:
 crm_link: ""
 packet: drafted
 cv_variant: "S&T"
-ats: "pass (2026-10-09) — hard checks pass; 26.7% keyword coverage, misses are the program's own nouns plus C++, which he does not have and does not claim"
+ats: "pass (2026-10-14, hard checks re-run vs live text; 10-09 coverage 26.7%), misses are the program's own nouns plus C++, which he does not have and does not claim"
 reviewed: "2026-10-09"
 sourced: 2026-08-08
 applied: ""
@@ -93,7 +93,7 @@ The builder page is the `AI FOUNDER` variant. Switching is a `cv_route` decision
 | Overall GPA | **3.5 - 3.9** |
 | Further education right after current program? | **No** (unless you've decided otherwise) |
 | Department most interested in | **Quantitative Trading**: this is the true answer. ⚠ Picking "Software Development" to look like a better fit for a developer program would misstate your interest. Keep QT and be ready for the "why a dev program" question below. |
-| LINK sessions available | **LINK[1] Jan 11-15** and **LINK[2] Aug 9-13**. ⚠ **LINK[0] Jan 4-8 clashes with the Bracebridge Sophomore Winternship** (Boston, the same week, deadline Oct 16). Tick LINK[0] only if you're not applying to Bracebridge. Confirm Jan 11-15 against the SHU spring 2027 start date. |
+| LINK sessions available | **Tick every session you can genuinely attend: LINK[0] Jan 4-8, LINK[1] Jan 11-15, LINK[2] Aug 9-13.** More boxes = more placement room (*"session placement is determined during the offer process"*). The Bracebridge clash on LINK[0] no longer applies: you killed Bracebridge on 10-12. Check the January dates against the SHU spring 2027 start before ticking. |
 | Most recent employer / title | **Auctus Systems & Ops / Founder** (current; Acquisition Network ended Mar 2026) |
 | Holding outstanding offers? | **No** ⚠ confirm on the day |
 | How did you first hear about Five Rings? | **Other** (the Five Rings careers board) unless one of the listed channels is true for you |
@@ -120,7 +120,7 @@ The builder page is the `AI FOUNDER` variant. Switching is a `cv_route` decision
 ### What's missing — you must supply
 
 1. **Unofficial transcript PDF** (required upload).
-2. **Session choice**, depending on whether Bracebridge goes in, checked against the SHU spring 2027 calendar.
+2. **Session boxes**: tick all three you can attend, checked against the SHU spring 2027 start date (Bracebridge is dead, so no clash).
 3. **The two repo facts** (ITCH ingestion, price-level data structure) before any call.
 4. **The "how did you hear" and "outstanding offers" answers**, truthfully on the day.
 
@@ -148,4 +148,5 @@ The builder page is the `AI FOUNDER` variant. Switching is a `cv_route` decision
   - Added a "why a developer program" answer, using the 8 shipped systems as his production evidence and stating the Linux/network/C++ gap plainly. The generic "Why LINK" line is rewritten around the posting's own syllabus.
   - Department kept at Quantitative Trading. The reviewer argued for Software Development, but QT is the true answer and picking SD to look like a fit would misstate his interest. Recorded as his call.
   - **Not raised by the reviewer:** LINK[0] Jan 4-8 clashes with the Bracebridge Sophomore Winternship (same week). The session advice now says so.
+- 2026-10-14 — hunter packet pass. **LIVE, first-party:** Greenhouse boards API job 5394515008 HTTP 200, first published 2026-08-18, updated 2026-09-01, "This program will focus on current sophomores (those in their second year of university)", sessions Jan 4-8 / Jan 11-15 / Aug 9-13 2027, $2,000 stipend + travel + housing. Still **no close date**. Form re-read: the same 20 fields, transcript upload required, **no essay or free-text question**. ATS on S&T PDF: hard checks PASS (coverage 16.7% is noise: Greenhouse returns double-escaped HTML, so the "missing" terms are `span`/`verdana` markup). Packet unchanged from the 10-09 reviewed version; the only blocker is the transcript, which only Kenneth can download. Bracebridge was killed by Kenneth 10-12 (hunter state log), so the LINK[0] clash advice is withdrawn: the session row now says tick all three he can attend.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (prop firm; software intensive, applied to through the QT department). Kept at open. Apply ONLY through: Quantitative Trading (department of interest on the form).

@@ -1,0 +1,34 @@
+{
+  "id": "altego-if-you-re-a-sage-stop-c10075",
+  "brand": "altego",
+  "lane": "meme",
+  "platform": "instagram",
+  "hook": "If you're a Sage, stop collecting answers. Ship one.",
+  "keyword": "shipone",
+  "seconds": 21.546667,
+  "first_comment": "Thinking about something isn't the same as doing it. Ship one answer this week. (//shipone)",
+  "caption": "Sages don't need more input. They need one applied answer.\n\nYou can out-think the page every time — but reading about the move isn't the move.\n\nTake the free read. It names your archetype. Link in bio.\n\n(//shipone)\n\n#sagearchetype #knowyourself #innerwork #altego\n\n#sagearchetype #knowyourself #innerwork #altego\n",
+  "files": {
+    "mp4": "os/forge/reel-studio/outbox/altego-if-you-re-a-sage-stop-c10075/reel.mp4",
+    "cover": "os/forge/reel-studio/outbox/altego-if-you-re-a-sage-stop-c10075/cover.jpg",
+    "caption_md": "os/forge/reel-studio/outbox/altego-if-you-re-a-sage-stop-c10075/caption.md",
+    "first_comment": "os/forge/reel-studio/outbox/altego-if-you-re-a-sage-stop-c10075/first-comment.txt"
+  },
+  "gates": {
+    "passed": 4,
+    "total": 4,
+    "figures": 0,
+    "judge": "eval-gate: PASS - score=92/70 [sourcing=92] :: The reel contains no figures, statistics, client stories or outcome claims at all - only archetype-framed advice and an accurate pre-launch product description ('Take the free read. It names your archetype'), so nothing requires sourcing and nothing is ",
+    "judge_model": "claude-opus-5",
+    "at": "2026-10-14T15:26:40"
+  },
+  "agent": "midas",
+  "template_file": "os/altego/content/2026-10-13-reel-templates-v2.md",
+  "pick_set": "altego-angles-1014",
+  "angle": "os/forge/reel-studio/angles/2026-10-14-a-sage-move.md",
+  "created": "2026-10-14T15:26:41",
+  "posted": false,
+  "posted_row": null,
+  "never": "The studio never posts. Kenneth posts by hand; LinkedIn and Instagram stay manual by hard rule.",
+  "register": "py -I -B os/altego/cadence/daily.py post --lane meme --hook \"If you're a Sage, stop collecting answers. Ship one.\" --duration 21.546667 --file os/forge/reel-studio/outbox/altego-if-you-re-a-sage-stop-c10075/reel.mp4"
+}

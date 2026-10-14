@@ -33,7 +33,7 @@ Equities S&T** ($115,000 base stated) moves up into slot 5.
 |---|---|---|---|---|---|---|
 | 1 | NEA Undergraduate Fellowship | 10-16 11:59pm PT | 10-16 | **3** | remote | paid (stipend, no amount) |
 | 2 | Citi Early ID - Markets (Sales & Trading), NYC | 10-23 11:59 PM ET | 10-23 | **10** | remote (virtual) | unverified |
-| 3 | TD Securities 2027 Invest in Success (Markets) | 10-28 11:59 PM ET | 10-27 | **14** | in-person | unverified |
+| 3 | TD Securities 2027 Invest in Success (Markets) | 10-28 11:59 PM ET | 10-27 | **14** | in-person | paid ($30-45/hr stated 10-14) |
 | 4 | Morgan Stanley 2026 Early Insights (S&T) | **none stated**; 10-30 estimated | before 10-30 | **<=17** | remote (virtual) | unverified |
 | 5 | Evercore ISI 2028 Equities: Sales & Trading Summer Intern | 11-15 stated (last re-read 10-09) | 11-14 | **33** | in-person | paid ($115,000 base) |
 
@@ -138,9 +138,9 @@ AI tooling for lower middle-market operations and deal origination. It is the ma
 
 # 2. Citi (Citigroup) - Early ID Program – Markets (Sales & Trading), Fall 2026 – New York City
 
-**Close:** "Applications close on October 23rd at 11:59 PM ET" (Workday site Citi_Early_Careers_Events_Site, req 261000166, re-read 10-13, canApply true). **10 days.** Only your first two completed Early ID applications count. Use one on Markets. Score 88 · CV `S&T`.
+**Re-verified LIVE first-party 2026-10-14 (Workday CXS HTTP 200, canApply true). Fresh-context reviewer 2026-10-14, revised once.**
 
-**Close:** "Applications close on October 23rd at 11:59 PM ET" (Workday req 261000166, read first-party 2026-10-12; this req carries no Workday endDate). **11 days. Time to submit: ~20 minutes**, most of it Workday account setup. The four answers below are paste-ready.
+**Close:** "Applications close on October 23rd at 11:59 PM ET" (Workday CXS req 261000166, re-read first-party **2026-10-14**: HTTP 200, `canApply: true`, startDate 2026-10-09, no Workday endDate, so the body text is the only close). **9 days. Time to submit: ~20 minutes**, most of it Workday account setup. The four answers below are paste-ready.
 
 **Where to apply:** https://citi.wd5.myworkdayjobs.com/Citi_Early_Careers_Events_Site/job/New-York-New-York-United-States/Early-ID-Program---Markets--Sales---Trading---Fall-2026---New-York-City_261000166
 
@@ -160,30 +160,30 @@ AI tooling for lower middle-market operations and deal origination. It is the ma
 **Short-answer bank.** Workday does not show the questions before sign-in; these are the four an Early ID application usually asks. Paste the matching one and trim if a field caps length.
 
 **Why are you interested in the Early ID Program and the Markets track?**
-> I spent this fall building markets tools to find out whether I understand markets or can only describe them. I fitted an ordered-logit model of the Fed's reaction function on 36 years of decisions, and the result that taught me most was the one where I lost: the fed funds futures strip prices moves 18.5 points better than my model at equal false-alarm cost. Then I built a limit order book simulator where a market-making seat and an execution seat trade one shared book, and checked it against real NASDAQ data instead of its own assumptions. Both projects pointed at the same gap: the people pricing risk every day know something a model doesn't. I want three weeks of mentorship from them, and to go into Summer 2028 recruiting knowing which desk I'm aiming at.
+> I spent this fall building markets tools to find out whether I understand markets or can only describe them. I fitted an ordered-logit model of the Fed's reaction function on 36 years of decisions, and the result that taught me most was the one where I lost: the fed funds futures strip prices moves 18.5 points better than my model at equal false-alarm cost. Then I built a limit order book simulator where a market-making seat and an execution seat trade one shared book, and checked it against real NASDAQ data instead of its own assumptions. Both projects pointed at the same gap: the futures strip knew something my model didn't, and the only way to learn what is from people who price that risk for a living. Citi's Markets rotations run across Equities, Spread Products, FX, Rates, Commodities and Markets Treasury. Three weeks of mentorship is how I find out which of those my work actually points at, before I apply for Summer 2028.
 
 **Why Citi?**
-> Rates and AI. Citi's analyst rotations include Rates and Markets Treasury, and the Fed is the macro question I've put the most work into. Citi also lists knowledge of AI concepts and applications as a required Markets skill. I run an AI implementation consultancy that has shipped eight working systems, so the part of my background most programs treat as a side note is one Citi asks for. I've completed Citi's Markets & Securities Services program and its Markets Quantitative Analysis virtual program; Early ID is how I test what they described against the people who do the work.
+> Rates and AI. Citi's analyst rotations include Rates and Markets Treasury, and the Fed is the macro question I've put the most work into. Citi also lists knowledge of AI concepts and applications as a required Markets skill. I run an AI implementation consultancy that has shipped eight working systems, so the part of my background most programs treat as a side note is one Citi asks for. I've completed Citi's Markets & Securities Services program and its Markets Quantitative Analysis virtual program; Those were simulations of the desk. Early ID is three weeks with the people on it.
 
 **Tell us about a time you solved a problem creatively.**
-> The order book simulator I built passed its own tests and was still wrong, twice. Its market-impact rule was superadditive under order splitting: 100 child orders cost ten times one block, which inverts the square-root law and taught the execution seat to do exactly the wrong thing. After finding it, I rescored the seat against Almgren-Chriss implementation-shortfall benchmarks. Separately, the model had only ever been checked against its own assumptions, so I calibrated it against 1.2 million messages of real NASDAQ order-book data across three names. The tape falsified five parameters and one missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.
+> The order book simulator I built looked right against its own assumptions and was still wrong, twice. Its market-impact rule was superadditive under order splitting: 100 child orders cost ten times one block, which inverts the square-root law and taught the execution seat to do exactly the wrong thing. After finding it, I rescored the seat against Almgren-Chriss implementation-shortfall benchmarks. Separately, the model had only ever been checked against its own assumptions, so I calibrated it against 1.2 million messages of real NASDAQ order-book data across three names. The tape falsified five parameters and one missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.
 
 **Describe a time you worked on a team, or with clients.**
-> At the Hall Street Fund, our student-managed fund, I'm Co-Vice President. I set the agenda for general meetings, interview incoming analysts alongside the Presidents, and run the fund's speaker events, office visits and networking nights. I also wrote the thesis behind our 200-share Merck allocation and defended it against the investment committee. Outside the fund I sell: Auctus, my AI consultancy, runs on a 970+ target outbound pipeline I built in-house, and every client starts as an operator who didn't owe me the call. I run both alongside a full course load.
+> Four of us took Li Auto through the Point72 equity research case at Seton Hall. We built a three-statement model, a DCF and comparable company analysis, and then had to turn three models into one recommendation: a Buy, backed by sensitivity analysis and an explicit risk/reward case. At the Hall Street Fund, our student-managed fund, I'm Co-Vice President. I help the Presidents interview incoming analysts, set the agenda for general meetings, and wrote the thesis behind our 200-share Merck allocation, which I defended in front of an investment committee whose job is to find the hole in it.
 
 **Referral path:** `areas/network/contacts/dirk-willer.md` (Dirk Willer, MD, Global Head of Macro Strategy and Asset Allocation, Citi). Cold, never touched. Extro is 20+ drafts deep and unsent, so no new ask is generated here. If one warm touch goes out this month, it should be this one, because his desk is the Fed question. Extro drafts it, not hunter.
 
-**What's missing, you supply:** (1) a Citi Workday account (hunter never creates accounts); (2) any GPA or transcript entry the form asks for (3.9 cumulative; the posting prefers 3.3+); (3) EEO answers; (4) confirm you have not already used an Early ID slot this cycle.
+**What's missing, you supply:** (1) a Citi Workday account (hunter never creates accounts); (2) any GPA or transcript entry the form asks for (3.9 cumulative; the posting prefers 3.3+); (3) EEO answers; (4) confirm you have not already used an Early ID slot this cycle; (5) the real Workday prompts. The four above are the likely set, not read from the form; if a prompt differs, answer from the closest one. (6) **Your call, not a fix:** the posting lists Sales first and asks for someone "confident and comfortable with clients", and the S&T page carries no sales line. If you have real client-facing sales work (WOW, field sales), one honest sentence of it belongs in the team answer. Hunter will not write it without the facts.
 
 ---
 
 # 3. TD Securities - 2027 Invest in Success Program (New York)
 
-**Close:** "Application deadline: Wednesday, October 28, 2026 11:59 PM ET" (Workday CXS re-read 10-13, endDate 10-28). **15 days; last safe evening 10-27.** Score 88 · CV `S&T`.
+**Re-verified LIVE first-party 2026-10-14 (Workday CXS endDate 10-28, pay $30-45/hr stated). Essay rewritten and reviewed 2026-10-14; PDF built. Last safe evening 10-27.**
 
 ### TD Securities — 2027 Invest in Success Program (New York) · closes 2026-10-28 11:59 PM ET · ~15 min
 
-**Time to submit, honestly:** ~15 min — Workday account (if he has no TD account yet) ~5, upload CV ~1, attach the essay as a second document ~2, the standard questions below ~5.
+**Time to submit, honestly:** ~12 min — Workday account (if he has no TD account yet) ~5, upload CV ~1, attach the already-built essay PDF as a second document ~1, the standard questions below ~5.
 
 **Where to apply:** https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/New-York-New-York/XMLNAME-2027-Invest-in-Success-Program--New-York-_R_1515362
 
@@ -194,7 +194,7 @@ AI tooling for lower middle-market operations and deal origination. It is the ma
 **What it is:** two days in TD Securities' NYC office, January 19 & 20, 2027 — IB and Global Markets (Fixed Income and U.S. Equities). Selected students get *"guaranteed on-site interviews for TD Securities' 2028 U.S. Summer Analyst Program."* That interview is the whole point: it is his Summer 2028 cycle.
 
 #### CV to attach
-`Lionel, Kenneth Resume - S&T.pdf` (role `cv_variant: S&T`). ATS gate 2026-10-07: **hard checks PASS** (text layer, name, email, phone, LinkedIn all read back). Keyword coverage 53.3%. Real gap, not patched: `sales`, `fixed income` read as missing because he has never worked a desk. That gap is closed honestly in the essay (the D2D sales line, the investment-committee line), not stuffed into the CV.
+`Lionel, Kenneth Resume - S&T.pdf` (role `cv_variant: S&T`). ATS gate 2026-10-14 against the live req text: **hard checks PASS** (text layer, name, email, phone, LinkedIn all read back). Keyword coverage 46.7%. Real gap, not patched: `sales`, `fixed income` read as missing because he has never worked a desk. It is not stuffed into the CV, and the essay does not claim desk experience either: it names the two desks his projects point at (Rates; ETF and electronic trading), both from TD's own Global Markets list.
 
 #### Resume bullets, re-angled for this posting (reference — the attached S&T PDF already carries these; use them if a form asks for an experience summary)
 - Built an ordered-logit model of the Federal Reserve's reaction function in Python, fit on 36 years of decisions and scored walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.
@@ -204,21 +204,23 @@ AI tooling for lower middle-market operations and deal origination. It is the ma
 
 #### Essay — attach as a PDF (prompt: "In 300 words or less, please share how this program would benefit your career advancement.")
 
-Last month a model I built lost to the fed funds futures market, and I published the loss.
+**The attachment is already built:** `C:\Users\lionelke\Downloads\applications-2026-10\Lionel, Kenneth - TD Invest in Success Essay.pdf` (one page, text layer verified; `.docx` beside it if you edit). If you change a word, edit the `.docx`, re-export, and keep it under 300.
 
-The model is an ordered-logit read of the Fed's reaction function, fit on 36 years of decisions and scored walk-forward across 233 meetings. It called direction correctly 84.6% of the time against a 68.7% always-hold baseline. The futures strip still priced moves 18.5 points better at equal false-alarm cost. I wrote that down instead of quietly picking an easier benchmark, because a market view that is never graded against the market is not a view.
+Last month a model I built lost to the fed funds futures market. I published the loss.
 
-I took the same approach with a limit order book simulator I calibrated against 1.2 million messages of NASDAQ order-book data. The real tape falsified five of my parameters, and I rebuilt around what it showed.
+The model is an ordered-logit read of the Fed's reaction function, fit on 36 years of decisions and scored walk-forward across 233 meetings. It called direction correctly 84.6% of the time against a 68.7% always-hold baseline, and the futures strip still priced moves 18.5 points better at equal false-alarm cost. I kept that benchmark instead of swapping in an easier one, because I wanted to know what the market knew that my model didn't.
 
-That is the half of Sales & Trading I can practise alone. The other half I have practised in person: direct door-to-door sales, where a weak pitch gets a closed door. And as Co-Vice President of Seton Hall's student-managed fund, I oversee our pitch process and defend sector views against our investment committee.
+Then I built a limit order book simulator and calibrated it against 1.2 million messages of NASDAQ order-book data. The tape falsified five of my parameters and exposed a mechanism I had left out entirely.
 
-I also worked as an investment banking intern at Acquisition Network, screening 300+ lower middle-market targets and advancing 100+ to pre-LOI. It taught me how slowly a deal moves, and that I want the faster feedback of markets.
+Both projects taught me the same thing. I can build a view alone. I can't learn alone how a desk uses one.
 
-What I have never had is a conversation with people who do this for a living about which desk fits how I think: rates, where my Fed work lives, or the electronic and ETF trading my order book models. Invest in Success gives me those conversations in TD's New York office before the 2028 Summer Analyst cycle, and the chance to earn the on-site interview that follows.
+TD's Global Markets list reads like a map of those two projects. Rates sits in Fixed Income, where my Fed work lives. Exchange-Traded Fund trading and global electronic trading sit in Equities, where my order book does. I don't know yet which of them fits how I think, and two days of career panels and networking with the people who run those desks is the fastest way I know to find out.
 
-> **The essay is 287 words against a 300 cap.** Any added sentence beyond 13 words means cutting one.
+The program also ends in a guaranteed on-site interview for TD's 2028 Summer Analyst Program, which rotates analysts across sales and trading desks. I want to walk into that interview knowing which desks I'd rotate through and why, not guessing from a careers page. As Co-Vice President of Seton Hall's student-managed fund, I already defend sector views to an investment committee. I'd like the next room I make a case in to be TD's.
 
-> **The optional second half of the prompt is his call, not hunter's.** The posting adds: *"Please add, if relevant to you, if you have experienced life situations in which opportunities were diminished significantly by factors outside of your control..."* Hunter has no facts on this and will not write one. If it applies to him, he adds two honest sentences inside the 300-word cap; if not, he leaves it out. Leaving it out costs nothing.
+> **287 words by the slop scorer's tokenizer, 294 by a raw `wc -w` (which counts `&` and `300+` style tokens). Under the 300 cap either way. Slop scorer (`bin/slop/score.py`) 2026-10-14: 0.0, clean, no tells.**
+
+> **The optional second half of the prompt is his call, not hunter's.** The posting adds: *"Please add, if relevant to you, if you have experienced life situations in which opportunities were diminished significantly by factors outside of your control..."* Hunter has no facts on this and will not write one. If it applies to him, he adds two honest sentences and cuts the same number of words elsewhere (headroom is ~6 words; the "Both projects taught me" paragraph is the cut); if not, he leaves it out. Leaving it out costs nothing.
 
 #### Short-answer bank (standard TD Workday questions)
 - **Are you legally authorized to work in the U.S.?** Yes.
@@ -235,7 +237,7 @@ What I have never had is a conversation with people who do this for a living abo
 #### What's missing — only Kenneth can supply
 1. A TD Workday account (create it himself; hunter never creates accounts).
 2. The decision on the optional adversity sentence above.
-3. The essay saved as a PDF to attach in the Resume/CV slot.
+3. Nothing else: the essay PDF is built (path above). Upload it as the second file in the Resume/CV slot.
 
 ---
 

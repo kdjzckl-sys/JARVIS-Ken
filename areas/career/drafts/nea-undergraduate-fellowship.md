@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 82
 closes: 2026-10-16
-days_left: 3
+days_left: 2
 apply_url: https://airtable.com/appZW1wQIX9ki0dUE/pagtT0idgPmbZyNSY/form
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/nea-undergraduate-fellowship.md
-generated: 2026-10-13
+generated: 2026-10-14
 review: pending
 reviewed_on: ""
 submitted: ""

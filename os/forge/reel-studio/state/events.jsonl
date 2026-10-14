@@ -11,3 +11,16 @@
 {"ts": "2026-10-13T18:45:26", "event": "gates", "id": "altego-your-plan-was-written-for-someone-59688a", "passed": true, "failed": [], "exit": 0}
 {"ts": "2026-10-13T18:45:27", "event": "packet", "id": "altego-your-plan-was-written-for-someone-59688a", "brand": "altego", "keyword": "ownplan", "platform": "instagram"}
 {"ts": "2026-10-13T18:47:15", "event": "capture_dryrun", "id": "altego-your-plan-was-written-for-someone-59688a", "brand": "altego", "passed": true}
+{"ts": "2026-10-14T14:44:11", "event": "reject", "id": "altego-your-plan-was-written-for-someone-59688a", "brand": "altego", "why": "i dont like it / wrong angle try again (Kenneth, 2026-10-13 20:50; situation hook + feature name in caption)"}
+{"ts": "2026-10-14T14:45:19", "event": "order", "brand": "altego", "lane": "meme", "template": "os/altego/content/2026-10-13-reel-templates-v2.md"}
+{"ts": "2026-10-14T14:48:22", "event": "order", "brand": "altego", "lane": "meme", "template": "os/altego/content/2026-10-13-reel-templates-v2.md"}
+{"ts": "2026-10-14T14:52:32", "event": "accept", "brand": "altego", "ok": true, "id": "altego-if-you-re-a-sage-stop-c10075", "keyword": "shipone"}
+{"ts": "2026-10-14T14:58:59", "event": "render", "id": "altego-if-you-re-a-sage-stop-c10075", "ok": false, "seconds": 307, "survivors": 4}
+{"ts": "2026-10-14T15:22:40", "event": "render", "id": "altego-if-you-re-a-sage-stop-c10075", "ok": false, "seconds": 223, "survivors": 0}
+{"ts": "2026-10-14T15:25:22", "event": "rebake", "id": "altego-if-you-re-a-sage-stop-c10075", "ok": true}
+{"ts": "2026-10-14T15:26:40", "event": "gates", "id": "altego-if-you-re-a-sage-stop-c10075", "passed": true, "failed": [], "exit": 0}
+{"ts": "2026-10-14T15:26:41", "event": "packet", "id": "altego-if-you-re-a-sage-stop-c10075", "brand": "altego", "keyword": "shipone", "platform": "instagram"}
+{"ts": "2026-10-14T15:31:29", "event": "order", "brand": "altego", "lane": "d2c", "template": "os/altego/content/2026-10-13-reel-templates-v2.md"}
+{"ts": "2026-10-14T15:39:26", "event": "accept", "brand": "altego", "ok": true, "id": "altego-what-a-magician-gets-hired-to-8197af", "keyword": "lever"}
+{"ts": "2026-10-14T15:45:28", "event": "render", "id": "altego-what-a-magician-gets-hired-to-8197af", "ok": false, "why": "free RAM 888 MB / commit 2.91 GB stayed under the floor (1200 MB / 0.80 GB)"}
+{"ts": "2026-10-14T16:03:32", "event": "render", "id": "altego-what-a-magician-gets-hired-to-8197af", "ok": true, "seconds": 487, "survivors": 0}

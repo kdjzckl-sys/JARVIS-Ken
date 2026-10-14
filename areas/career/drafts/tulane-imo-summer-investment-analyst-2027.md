@@ -11,7 +11,7 @@ apply_url: https://tulane-ibqejb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperienc
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/tulane-imo-summer-investment-analyst-2027.md
-generated: 2026-10-13
+generated: 2026-10-14
 review: pending
 reviewed_on: ""
 submitted: ""

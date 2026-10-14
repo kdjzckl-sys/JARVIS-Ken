@@ -1,0 +1,33 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "If you're a Sage, stop collecting answers. Ship one.",
+  "outro": "Send this to your friend who's still reading. Save it for the week you finally ship.",
+  "caption": "Sages don't need more input. They need one applied answer.\n\nYou can out-think the page every time — but reading about the move isn't the move.\n\nTake the free read. It names your archetype. Link in bio.\n\n(//shipone)\n\n#sagearchetype #knowyourself #innerwork #altego",
+  "cards": [
+    {
+      "text": "You see clearly, then step back out of reach.",
+      "imagePrompt": "cinematic dark minimal still: a desk lamp casting warm light over a stack of open books at night, empty room, moody shadows, no text, unoccupied"
+    },
+    {
+      "text": "The map isn't the territory. Understanding isn't action.",
+      "imagePrompt": "cinematic dark minimal still: a blinking cursor in an empty document on a dark screen, shallow depth of field, moody blue glow, no text, unoccupied"
+    },
+    {
+      "text": "Convert what you know into one lived practice.",
+      "imagePrompt": "cinematic dark minimal still: a single sealed envelope glowing softly on a dark desk, warm light leak, moody shadows, no text, unoccupied"
+    },
+    {
+      "text": "Act on one thing you understood today.",
+      "imagePrompt": "cinematic dark minimal still: a door left ajar with warm light spilling through the gap into a dark hallway, moody atmosphere, no text, unoccupied"
+    }
+  ],
+  "secondsPerCard": 3.5,
+  "music": "brand",
+  "hashtags": [
+    "#sagearchetype",
+    "#knowyourself",
+    "#innerwork",
+    "#altego"
+  ]
+}

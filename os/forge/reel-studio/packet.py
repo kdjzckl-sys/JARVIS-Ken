@@ -5,6 +5,7 @@
   py -I -B os/forge/reel-studio/packet.py sync              mark packets posted from the real stores
   py -I -B os/forge/reel-studio/packet.py index             rebuild outbox/index.html only
   py -I -B os/forge/reel-studio/packet.py unposted <brand>  print the unposted count (the cap input)
+  py -I -B os/forge/reel-studio/packet.py reject <id> "<Kenneth's words>"   record his rejection
 
 A packet is everything Kenneth's one-minute step needs, in one folder:
   reel.mp4          the gated file, cover already baked as frame 0
@@ -65,7 +66,42 @@ def packets():
 
 
 def unposted(brand):
-    return sum(1 for p in packets() if p.get("brand") == brand and not p.get("posted"))
+    """Posting slots waiting (the cap input). A packet Kenneth rejected holds no slot. A
+    pick-set (N alternatives of which he posts ONE; added 2026-10-14 for his 'try all three')
+    holds ONE slot, and none once any member is posted."""
+    pks = packets()
+    posted_sets = {p["pick_set"] for p in pks if p.get("pick_set") and p.get("posted")}
+    slots = set()
+    for p in pks:
+        if p.get("brand") != brand or p.get("posted") or p.get("rejected"):
+            continue
+        if p.get("pick_set"):
+            if p["pick_set"] not in posted_sets:
+                slots.add("set:" + p["pick_set"])
+        else:
+            slots.add(p.get("id"))
+    return len(slots)
+
+
+def reject(rid, why):
+    """Record Kenneth's rejection of a packet: a fact, kept in packet.json. The files stay
+    (nothing deleted); the packet stops holding a posting slot and is never offered again."""
+    p = os.path.join(L.OUTBOX, rid, "packet.json")
+    pk = L.read_json(p)
+    if not pk:
+        print("packet: no packet %s" % rid)
+        return 2
+    if pk.get("posted"):
+        print("packet: %s is already posted; a rejection after posting is not recorded here" % rid)
+        return 2
+    pk["rejected"] = {"at": datetime.datetime.now().isoformat(timespec="seconds"), "by": "Kenneth", "why": why}
+    L.write_json(p, pk)
+    L.write_text(os.path.join(L.OUTBOX, rid, "PACKET.md"),
+                 "# REJECTED - do not post\n\nKenneth, %s: %s\n\n" % (pk["rejected"]["at"], why) + packet_md(pk))
+    index()
+    L.append_event("reject", id=rid, brand=pk.get("brand"), why=why)
+    print("packet: %s marked rejected; unposted %s now %d" % (rid, pk.get("brand"), unposted(pk.get("brand"))))
+    return 0
 
 
 def register_cmd(cfg, pk):
@@ -111,7 +147,9 @@ def build(rid):
     brand = meta["brand"]
     bc = cfg["brands"][brand]
     out_dir = os.path.join(L.OUTBOX, rid)
-    if not os.path.exists(out_dir) and unposted(brand) >= int(bc["max_unposted"]):
+    set_has_slot = bool(meta.get("pick_set")) and any(
+        p.get("pick_set") == meta["pick_set"] and not p.get("rejected") and not p.get("posted") for p in packets())
+    if not os.path.exists(out_dir) and not set_has_slot and unposted(brand) >= int(bc["max_unposted"]):
         print("packet: [HOLD] %s already has %d unposted packet(s) (cap %d); post one first"
               % (brand, unposted(brand), bc["max_unposted"]))
         return 5
@@ -136,6 +174,7 @@ def build(rid):
                   "caption_md": rel_dir + "/caption.md", "first_comment": rel_dir + "/first-comment.txt"},
         "gates": gate_summary(gates),
         "agent": meta.get("agent"), "template_file": meta.get("template_file"),
+        "pick_set": meta.get("pick_set"), "angle": meta.get("angle"),
         "created": datetime.datetime.now().isoformat(timespec="seconds"),
         "posted": False, "posted_row": None,
         "never": "The studio never posts. Kenneth posts by hand; LinkedIn and Instagram stay manual by hard rule.",
@@ -290,7 +329,9 @@ SLIP = r"""<article class="slip" data-brand="__BRAND__" id="__ID__">
 def index():
     pks = packets()
     pks.sort(key=lambda p: (bool(p.get("posted")), p.get("created") or ""), reverse=False)
-    pks = [p for p in pks if not p.get("posted")] + sorted([p for p in pks if p.get("posted")], key=lambda p: p.get("created") or "", reverse=True)
+    live = [p for p in pks if not p.get("posted") and not p.get("rejected")]
+    pks = live + sorted([p for p in pks if p.get("posted")], key=lambda p: p.get("created") or "", reverse=True) \
+        + [p for p in pks if p.get("rejected") and not p.get("posted")]
     e = html.escape
     slips = []
     for p in pks:
@@ -300,8 +341,10 @@ def index():
             "__BRANDNAME__": "Auctus" if p["brand"] == "auctus" else "Alt. Ego",
             "__BRAND__": e(p["brand"]), "__ID__": e(p["id"]), "__LANE__": e(str(p.get("lane"))),
             "__PLATFORM__": e(p["platform"]), "__SECONDS__": e(str(p.get("seconds"))),
-            "__PILLCLASS__": "posted" if p.get("posted") else "ready",
-            "__PILL__": "Posted %s" % e(str((p.get("posted_row") or {}).get("posted") or "")) if p.get("posted") else "Ready to post",
+            "__PILLCLASS__": "posted" if (p.get("posted") or p.get("rejected")) else "ready",
+            "__PILL__": ("Posted %s" % e(str((p.get("posted_row") or {}).get("posted") or ""))) if p.get("posted")
+            else ("Rejected: do not post" if p.get("rejected")
+                  else ("Pick one of set %s" % e(p["pick_set"]) if p.get("pick_set") else "Ready to post")),
             "__HOOK__": e(p.get("hook") or ""), "__KEYWORD__": e(p.get("keyword") or ""),
             "__CAPTION__": e(p.get("caption") or ""), "__FIRST__": e(p.get("first_comment") or ""),
             "__STEP__": e(PLATFORM_STEP.get(p["platform"], "Post reel.mp4 with the caption.")),
@@ -329,6 +372,8 @@ def main(argv):
         return sync()
     if len(argv) >= 2 and argv[1] == "index":
         return index()
+    if len(argv) >= 4 and argv[1] == "reject":
+        return reject(argv[2], argv[3])
     if len(argv) >= 3 and argv[1] == "unposted":
         print(unposted(argv[2]))
         return 0

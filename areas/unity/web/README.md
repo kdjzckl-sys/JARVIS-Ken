@@ -21,6 +21,25 @@ The CLI sometimes dies with `ECONNRESET` while polling; the build still lands. C
 | `favicon.png` | LinkedIn ink wordmark tile, 300px (from `club-events/assets/`) |
 | `og.png` | LinkedIn cover 2256x382, the share image |
 | `vercel.json` | cleanUrls + basic security headers |
+| `journey/index.html` | The Nov 4 event page, served at `/journey`. Added 2026-10-14. Hand-edit |
+
+## /journey (added 2026-10-14)
+
+The Journey, Unity x Seton Hall, Wed Nov 4 2026, 10 to noon. Every event line is copied from
+`../sponsor-decks/journey-students.tpl.html` (Unity national's student sheet), which names Jeff Thomas of
+Nasdaq verbatim, so this page names him too. Same tokens, type and nav as `index.html`.
+
+- **Preview only.** Deployed 2026-10-14 with `vercel deploy --yes` (no `--prod`):
+  `unity-trendsetters-qdpy7bmei-alt-ego.vercel.app/journey`. It sits behind Vercel's team SSO, so
+  open it logged in. Production `/journey` still 404s until Kenneth runs `vercel deploy --prod --yes`.
+- **RSVP is a placeholder.** No registration route exists on disk. Every `[data-rsvp]` link is a mailto
+  to `kenneth.lionel@student.shu.edu` with an RSVP subject, plus a visible "Registration link coming"
+  line. Swap the hrefs and delete the `.rsvp-note` lines when a form exists.
+- **This conflicts with the line below on purpose.** The home page still leaves Nasdaq out and says the
+  next gathering is "in planning". Before promoting `/journey` to production, decide both together:
+  confirm Jeff Thomas in writing (gate G1 in `../journey-campaign/CAMPAIGN.md`), then update the home
+  page's Events section to link here.
+- Room is "will be announced", as on the sheet.
 
 ## Deliberately NOT on the page
 

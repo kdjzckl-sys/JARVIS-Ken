@@ -28,5 +28,10 @@
   "posted": false,
   "posted_row": null,
   "never": "The studio never posts. Kenneth posts by hand; LinkedIn and Instagram stay manual by hard rule.",
-  "register": "py -I -B os/altego/cadence/daily.py post --lane d2c --hook \"your plan was written for someone else.\" --duration 9.856 --file os/forge/reel-studio/outbox/altego-your-plan-was-written-for-someone-59688a/reel.mp4"
+  "register": "py -I -B os/altego/cadence/daily.py post --lane d2c --hook \"your plan was written for someone else.\" --duration 9.856 --file os/forge/reel-studio/outbox/altego-your-plan-was-written-for-someone-59688a/reel.mp4",
+  "rejected": {
+    "at": "2026-10-14T14:44:11",
+    "by": "Kenneth",
+    "why": "i dont like it / wrong angle try again (Kenneth, 2026-10-13 20:50; situation hook + feature name in caption)"
+  }
 }

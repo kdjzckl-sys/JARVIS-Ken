@@ -11,7 +11,7 @@ apply_url: https://job-boards.greenhouse.io/fiveringsllc/jobs/5394515008
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/five-rings-link.md
-generated: 2026-10-13
+generated: 2026-10-14
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -75,7 +75,7 @@ The builder page is the `AI FOUNDER` variant. Switching is a `cv_route` decision
 | Overall GPA | **3.5 - 3.9** |
 | Further education right after current program? | **No** (unless you've decided otherwise) |
 | Department most interested in | **Quantitative Trading**: this is the true answer. ⚠ Picking "Software Development" to look like a better fit for a developer program would misstate your interest. Keep QT and be ready for the "why a dev program" question below. |
-| LINK sessions available | **LINK[1] Jan 11-15** and **LINK[2] Aug 9-13**. ⚠ **LINK[0] Jan 4-8 clashes with the Bracebridge Sophomore Winternship** (Boston, the same week, deadline Oct 16). Tick LINK[0] only if you're not applying to Bracebridge. Confirm Jan 11-15 against the SHU spring 2027 start date. |
+| LINK sessions available | **Tick every session you can genuinely attend: LINK[0] Jan 4-8, LINK[1] Jan 11-15, LINK[2] Aug 9-13.** More boxes = more placement room (*"session placement is determined during the offer process"*). The Bracebridge clash on LINK[0] no longer applies: you killed Bracebridge on 10-12. Check the January dates against the SHU spring 2027 start before ticking. |
 | Most recent employer / title | **Auctus Systems & Ops / Founder** (current; Acquisition Network ended Mar 2026) |
 | Holding outstanding offers? | **No** ⚠ confirm on the day |
 | How did you first hear about Five Rings? | **Other** (the Five Rings careers board) unless one of the listed channels is true for you |
@@ -102,6 +102,6 @@ The builder page is the `AI FOUNDER` variant. Switching is a `cv_route` decision
 ### What's missing — you must supply
 
 1. **Unofficial transcript PDF** (required upload).
-2. **Session choice**, depending on whether Bracebridge goes in, checked against the SHU spring 2027 calendar.
+2. **Session boxes**: tick all three you can attend, checked against the SHU spring 2027 start date (Bracebridge is dead, so no clash).
 3. **The two repo facts** (ITCH ingestion, price-level data structure) before any call.
 4. **The "how did you hear" and "outstanding offers" answers**, truthfully on the day.

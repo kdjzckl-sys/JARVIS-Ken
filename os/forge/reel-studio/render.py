@@ -125,11 +125,17 @@ def render_procs(since=None):
     """Processes whose command line names this renderer, with their creation time (epoch s).
     Read through CIM because Python has no stdlib way to see another process's command line
     on Windows. cmd.exe counts only for `remotion render` (npx's shell), never for a shell
-    that merely mentions the folder. `since` keeps only processes created at/after it."""
+    that merely mentions the folder. `since` keeps only processes created at/after it.
+    An EXITED process is not a survivor: on 2026-10-14 three chrome-headless-shell objects
+    stayed listed in CIM with HasExited=True, 0 handles, 1 thread (an exited process kept as
+    a kernel object by someone's open handle; taskkill says 'no running instance'). They
+    failed a render whose mp4 was correct to 0.05s. Anything Get-Process cannot confirm as
+    exited (no access, gone between calls) still counts, so this stays fail closed."""
     names = ",".join("'%s'" % n for n in REAP_NAMES)
     marks = " -or ".join("$_.CommandLine -like '*%s*'" % m for m in REAP_MARKERS)
     ps = ("$n=@(%s); Get-CimInstance Win32_Process | Where-Object { $n -contains $_.Name -and $_.CommandLine -and (%s) -and "
-          "($_.Name -ne 'cmd.exe' -or $_.CommandLine -like '*remotion render*') } | "
+          "($_.Name -ne 'cmd.exe' -or $_.CommandLine -like '*remotion render*') -and "
+          "-not ((Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue).HasExited) } | "
           "Select-Object ProcessId,Name,@{n='Created';e={[int64](($_.CreationDate.ToUniversalTime()) - [datetime]'1970-01-01').TotalSeconds}},CommandLine "
           "| ConvertTo-Json -Compress" % (names, marks))
     r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=120)
@@ -292,15 +298,68 @@ def run(rid, waits):
     return 1
 
 
+def rebake(rid, waits):
+    """Redo ONLY the cover extract + bake for a reel whose render already passed the truth
+    test (exit 0, length within tolerance, 0 survivors) and failed at the bake. Added
+    2026-10-14: libx264 died in the bake at 394 MB free RAM after a correct 21.55s render;
+    a second full render would re-fetch four stills and spend ~4 min of Chrome for nothing.
+    Same guards and mutex as a render; the length is re-probed after the bake."""
+    cfg = L.config()
+    try:
+        d = L.reel_dir(rid)
+    except ValueError as ex:
+        print("render: %s" % ex)
+        return 2
+    meta_p, mp4 = os.path.join(d, "meta.json"), os.path.join(d, "reel.mp4")
+    meta = L.read_json(meta_p) or {}
+    r = meta.get("render") or {}
+    tol = float(cfg["guards"]["duration_tolerance_s"])
+    exp = r.get("expected_seconds")
+    eligible = (meta.get("status") == "render_failed" and r.get("render_exit") == 0 and r.get("survivors") == []
+                and r.get("cover_baked") is False and exp is not None and os.path.exists(mp4)
+                and duration(mp4) is not None and abs(duration(mp4) - exp) <= tol)
+    if not eligible:
+        print("render: --rebake refused for %s: only a reel whose render passed (exit 0, length ok, 0 survivors) and whose bake failed" % rid)
+        return 2
+    ok, why = guards(cfg, waits)
+    if not ok:
+        print("render: REFUSED - " + why)
+        return 4
+    mtx = RenderMutex(cfg["guards"]["render_mutex"])
+    if not mtx.acquire():
+        print("render: another render holds the mutex; not waiting")
+        return 3
+    try:
+        C = L.audit_module("cover")
+        jpg = os.path.join(d, "cover.jpg")
+        rc1, err1 = C.extract(mp4, jpg, C.DEFAULT_AT)
+        rc2, err2 = C.bake(mp4, jpg) if rc1 == 0 else (1, err1)
+        after = duration(mp4)
+    finally:
+        mtx.release()
+    good = rc1 == 0 and rc2 == 0 and after is not None and abs(after - exp) <= tol
+    meta.setdefault("render_history", []).append(dict(r))
+    r.update({"cover": rc1 == 0, "cover_baked": rc2 == 0, "seconds_after_bake": after, "ok": bool(good),
+              "rebaked": datetime.datetime.now().isoformat(timespec="seconds")})
+    r["why"] = None if good else "rebake failed: %s" % ((err1 or err2 or "").strip()[-200:])
+    meta["render"] = r
+    meta["status"] = "rendered" if good else "render_failed"
+    L.write_json(meta_p, meta)
+    L.append_event("rebake", id=rid, ok=bool(good))
+    print("render: %s %s (%.2fs after bake)" % ("REBAKED" if good else "REBAKE FAILED", rid, after or -1))
+    return 0 if good else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("id")
     ap.add_argument("--wait", type=int, default=3, help="RAM/commit re-checks, 2 min apart (default 3)")
+    ap.add_argument("--rebake", action="store_true", help="redo only the cover bake of a render that passed")
     a = ap.parse_args()
     if not L.safe_id(a.id):
         print(__doc__)
         return 2
-    return run(a.id, a.wait)
+    return rebake(a.id, a.wait) if a.rebake else run(a.id, a.wait)
 
 
 if __name__ == "__main__":

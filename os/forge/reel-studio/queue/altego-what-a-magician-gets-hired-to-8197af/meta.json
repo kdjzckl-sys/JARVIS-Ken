@@ -1,0 +1,32 @@
+{
+  "id": "altego-what-a-magician-gets-hired-to-8197af",
+  "brand": "altego",
+  "lane": "d2c",
+  "template_file": "os/altego/content/2026-10-13-reel-templates-v2.md",
+  "row": "angle",
+  "order_sha": "8b70c08d4350",
+  "agent": "midas",
+  "keyword": "lever",
+  "first_comment": "not sure you're a Magician? take the free read. (//lever)",
+  "angle": "os/forge/reel-studio/angles/2026-10-14-b-magician-hired-for.md",
+  "pick_set": "altego-angles-1014",
+  "created": "2026-10-14T15:39:26",
+  "status": "rendered",
+  "dropped_keys": [],
+  "render": {
+    "id": "altego-what-a-magician-gets-hired-to-8197af",
+    "started": "2026-10-14T15:54:39",
+    "render_exit": 0,
+    "render_seconds": 487,
+    "expected_seconds": 20.5,
+    "actual_seconds": 20.586667,
+    "cover": true,
+    "cover_baked": true,
+    "seconds_after_bake": 20.586667,
+    "stills_deleted": 4,
+    "reaped": 1,
+    "survivors": [],
+    "ok": true,
+    "finished": "2026-10-14T16:03:32"
+  }
+}

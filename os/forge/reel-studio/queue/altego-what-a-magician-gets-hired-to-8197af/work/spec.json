@@ -1,0 +1,33 @@
+{
+  "brand": "altego",
+  "template": "points",
+  "hook": "what a Magician gets hired to do.",
+  "cards": [
+    {
+      "text": "strategy.",
+      "sub": "sees leverage points others miss.",
+      "imagePrompt": "a chessboard mid-game, one piece lit under a single spotlight, dark cinematic background, minimal, no text"
+    },
+    {
+      "text": "systems.",
+      "sub": "bends them quietly and precisely.",
+      "imagePrompt": "a circuit board close-up in low ambient light, dark cinematic tone, minimal, no text"
+    },
+    {
+      "text": "technology.",
+      "sub": "builds systems that give people more power.",
+      "imagePrompt": "a city grid seen from directly above at night, dark cinematic aerial view, minimal, no text"
+    },
+    {
+      "text": "the honest edge:",
+      "sub": "people are not variables.",
+      "imagePrompt": "a single lever inside a dark machine room, cinematic low light, minimal, no text"
+    }
+  ],
+  "outro": "not sure you're a Magician? take the free read. link in bio.",
+  "secondsPerCard": 3.5,
+  "music": "brand",
+  "caption": "what a Magician gets hired to do.\n\nstrategy. systems. technology.\n\nthe free read names your archetype. link in bio. (//lever)",
+  "hashtags": ["#magicianarchetype", "#archetypes", "#selfawareness", "#altego"],
+  "firstComment": "not sure you're a Magician? take the free read. (//lever)"
+}

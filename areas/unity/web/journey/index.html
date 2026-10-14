@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Journey, Nov 4 | Unity Trendsetters at Seton Hall</title>
+<meta name="description" content="The Journey: Leadership, Enterprise & Opportunity. Unity x Seton Hall University, Wednesday, November 4, 2026, 10 a.m. to noon, South Orange campus. Featuring Jeff Thomas of Nasdaq.">
+<meta property="og:title" content="The Journey | Unity x Seton Hall University, Nov 4">
+<meta property="og:description" content="Wednesday, November 4, 10 a.m. to noon, South Orange campus. Featuring Jeff Thomas of Nasdaq.">
+<meta property="og:image" content="/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#101014">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@300;400;600;700&display=swap">
+<!--
+  The Journey, Nov 4 2026: event page for unity-trendsetters.vercel.app/journey
+  Copy comes ONLY from ../../sponsor-decks/journey-students.tpl.html (Unity national's student
+  sheet). Same tokens and type as ../index.html. Hand-edit; no build step.
+
+  RSVP PLACEHOLDER: there is no registration route on disk. Both RSVP buttons are a mailto to the
+  address already published on the club site. Swap href on every [data-rsvp] link for the real
+  form or Eventbrite URL when one exists, and delete the .rsvp-note line.
+-->
+<style>
+:root{
+  --ink:#101014; --ink-2:#1A1A20; --ink-3:#26262E;
+  --paper:#FAF7F0; --paper-2:#F2EDE1;
+  --text:#101014; --text-2:#4A463F; --text-3:#746F65;
+  --on-ink:#F4F1EA; --on-ink-2:#B5B1A8; --on-ink-3:#85827A;
+  --gold:#FFC426; --gold-deep:#E0A400;
+  --rule:rgba(16,16,20,.14); --rule-ink:rgba(244,241,234,.14);
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --wrap:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px;border-radius:2px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(16,16,20,.9);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--rule-ink)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font-family:var(--serif);font-size:22px;color:var(--on-ink);text-decoration:none;white-space:nowrap}
+.brand b{color:var(--gold);font-weight:400}
+.links{display:flex;align-items:center;gap:26px}
+.links a{color:var(--on-ink-2);text-decoration:none;font-size:15px;transition:color .15s}
+.links a:hover{color:var(--on-ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:600;font-size:15px;text-decoration:none;padding:12px 22px;border-radius:999px;border:1px solid transparent;transition:background .15s,color .15s,border-color .15s;cursor:pointer;white-space:nowrap}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:#FFD45A}
+.btn-ghost{border-color:rgba(244,241,234,.35);color:var(--on-ink)}
+.btn-ghost:hover{border-color:var(--on-ink);background:rgba(244,241,234,.06)}
+.links .btn{padding:9px 18px;font-size:14px;color:var(--ink)}
+@media (max-width:720px){.links a:not(.btn){display:none}}
+
+/* hero */
+.hero{background:var(--ink);color:var(--on-ink);position:relative;overflow:hidden;padding:150px 0 96px}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,rgba(255,196,38,.13),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:end}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.hero h1{margin-top:18px;font-family:var(--serif);font-weight:400;font-size:clamp(56px,9vw,112px);line-height:.95;letter-spacing:-.015em}
+.hero .sub{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,30px);color:var(--on-ink-2)}
+.when{margin-top:36px;display:grid;gap:12px;max-width:34em}
+.when div{display:grid;grid-template-columns:72px 1fr;gap:14px;font-size:17px}
+.when dt{color:var(--on-ink-3);font-size:14px;padding-top:2px}
+.when dd{color:var(--on-ink)}
+.when dd span{display:block;font-size:14.5px;color:var(--on-ink-3)}
+.cta-row{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.rsvp-note{font-size:14px;color:var(--on-ink-3)}
+.feature{border:1px solid var(--rule-ink);border-radius:18px;padding:30px;background:var(--ink-2)}
+.feature .k{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--on-ink-3)}
+.feature .nm{margin-top:10px;font-family:var(--serif);font-size:40px;line-height:1.05}
+.feature .rl{margin-top:8px;color:var(--on-ink-2);font-size:16px}
+.feature hr{border:0;border-top:1px solid var(--rule-ink);margin:24px 0}
+.feature .pair{display:grid;gap:14px}
+.feature .pair b{display:block;font-weight:600;color:var(--on-ink)}
+.feature .pair span{font-size:15px;color:var(--on-ink-3)}
+@media (max-width:860px){
+  .hero{padding:112px 0 64px}
+  .hero .wrap{grid-template-columns:1fr;gap:40px;align-items:start}
+}
+
+/* hook */
+.hook{background:var(--paper-2);padding:84px 0;border-bottom:1px solid var(--rule)}
+.hook p.big{font-family:var(--serif);font-size:clamp(28px,3.6vw,44px);line-height:1.18;max-width:22em;text-wrap:balance}
+.hook p.lede{margin-top:20px;max-width:40em;color:var(--text-2);font-size:18px;font-weight:300}
+.hook p.lede strong{font-weight:600;color:var(--text)}
+
+/* sections */
+section{padding:96px 0}
+.sec-head{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:end;margin-bottom:44px}
+.sec-head h2{margin-top:14px;font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,52px);line-height:1.08;text-wrap:balance}
+.sec-head p{color:var(--text-2);font-size:18px;font-weight:300;max-width:34em}
+.label{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep)}
+@media (max-width:860px){section{padding:72px 0}.sec-head{grid-template-columns:1fr;gap:16px;margin-bottom:32px}}
+
+/* program */
+.agenda{border-top:1px solid var(--rule)}
+.agenda li{display:grid;grid-template-columns:190px 1fr;gap:32px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.agenda .t{font-family:var(--serif);font-size:22px;line-height:1.2;color:var(--text)}
+.agenda .t span{display:block;margin-top:6px;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep)}
+.agenda h3{font-size:19px;font-weight:600;line-height:1.3}
+.agenda p{margin-top:6px;color:var(--text-2);font-size:16.5px;max-width:40em}
+.agenda li.feat{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:24px 26px;margin:12px 0;grid-template-columns:164px 1fr}
+@media (max-width:700px){.agenda li,.agenda li.feat{grid-template-columns:1fr;gap:6px}}
+
+/* takeaways */
+.takes{background:var(--paper-2)}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:t}
+.tgrid li{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:26px 24px 28px;counter-increment:t}
+.tgrid li::before{content:counter(t,decimal-leading-zero);display:block;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--gold-deep)}
+.tgrid p{margin-top:12px;font-family:var(--serif);font-size:23px;line-height:1.25}
+@media (max-width:960px){.tgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tgrid{grid-template-columns:1fr}}
+
+/* about + board */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.about-grid .body p{color:var(--text-2);font-weight:300}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;border-top:1px solid var(--rule)}
+.board li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.35}
+.board b{display:block;font-weight:600}
+.board span{color:var(--text-3);font-size:14px}
+.board-head{font-family:var(--serif);font-size:28px;font-weight:400;margin-bottom:6px}
+.board-sub{color:var(--text-2);font-size:16px;margin-bottom:18px}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr;gap:40px}}
+@media (max-width:520px){.board{grid-template-columns:1fr}}
+
+/* rsvp */
+.rsvp{background:var(--ink);color:var(--on-ink);position:relative;overflow:hidden}
+.rsvp::after{content:"";position:absolute;right:-160px;bottom:-200px;width:520px;height:520px;background:radial-gradient(closest-side,rgba(255,196,38,.14),transparent 70%);pointer-events:none}
+.rsvp .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.rsvp h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,64px);line-height:1.02}
+.rsvp h2 span{color:var(--gold);font-style:italic}
+.rsvp p{margin-top:18px;color:var(--on-ink-2);font-size:18px;font-weight:300;max-width:32em}
+.rsvp .lock{justify-self:end;width:100%;max-width:340px}
+@media (max-width:860px){.rsvp .wrap{grid-template-columns:1fr;gap:36px}.rsvp .lock{justify-self:start;max-width:220px}}
+
+/* footer */
+footer{background:var(--ink);color:var(--on-ink-3);padding:48px 0 40px;font-size:14.5px;border-top:1px solid var(--rule-ink)}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--on-ink-2);text-decoration:none}
+footer a:hover{color:var(--on-ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Unity Trendsetters, home">Unity Trendsetters<b>.</b></a>
+    <nav class="links" aria-label="Event">
+      <a href="#program">Program</a>
+      <a href="#about">About</a>
+      <a class="btn btn-gold" href="mailto:kenneth.lionel@student.shu.edu?subject=RSVP%3A%20The%20Journey%2C%20Nov%204" data-rsvp>RSVP</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Unity &times; Seton Hall University</div>
+      <h1 id="h1">The Journey</h1>
+      <p class="sub">Leadership, Enterprise &amp; Opportunity</p>
+      <dl class="when">
+        <div><dt>When</dt><dd>Wednesday, November 4, 2026<span>10 a.m. to noon</span></dd></div>
+        <div><dt>Where</dt><dd>Seton Hall University, South Orange Campus<span>400 South Orange Avenue, South Orange, NJ 07079. Exact location on campus will be announced.</span></dd></div>
+      </dl>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="mailto:kenneth.lionel@student.shu.edu?subject=RSVP%3A%20The%20Journey%2C%20Nov%204" data-rsvp>RSVP by email</a>
+        <a class="btn btn-ghost" href="#program">See the program</a>
+      </div>
+      <p class="rsvp-note" style="margin-top:14px">Registration link coming. Until then, RSVP by email.</p>
+    </div>
+    <aside class="feature" aria-label="Speakers">
+      <div class="k">Featuring</div>
+      <div class="nm">Jeff Thomas</div>
+      <div class="rl">Global Head of Revenue and Global Head of Listings, Nasdaq</div>
+      <hr>
+      <div class="k">Welcome &amp; opening</div>
+      <div class="pair" style="margin-top:12px">
+        <div><b>John Gaiters</b><span>Founder, Unity</span></div>
+        <div><b>Mark Schild</b><span>Associate Dean for Student Success and Instructor of Finance, Seton Hall University</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div class="hook">
+  <div class="wrap">
+    <p class="big">An introduction can open a door. The right conversation can help a student walk through it.</p>
+    <p class="lede">Unity connects students with business leaders for candid conversations about <strong>ambition, judgment, and the decisions that shape a career</strong>, bringing academic learning into dialogue with executive experience.</p>
+  </div>
+</div>
+
+<section id="program" aria-labelledby="program-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="label">The program</div><h2 id="program-h">Wednesday, November 4</h2></div>
+      <p>Two hours on the South Orange campus, from the opening welcome to informal conversations with the speakers.</p>
+    </div>
+    <ol class="agenda">
+      <li><div class="t">10:00&ndash;10:10</div><div><h3>Welcome &amp; Opening Remarks</h3><p>John Gaiters, Founder of Unity, and Mark Schild, Associate Dean for Student Success and Instructor of Finance, introduce the gathering and its focus on connecting education with professional opportunity.</p></div></li>
+      <li><div class="t">10:10&ndash;10:20</div><div><h3>Unity Trendsetters: A Student Perspective</h3><p>Ken shares the purpose of Unity Trendsetters and the value of mentorship and career exposure before introducing the executive panel.</p></div></li>
+      <li><div class="t">10:20&ndash;10:50</div><div><h3>Defining Moments: The Making of a Leader</h3><p>Executives discuss the decisions, relationships, and challenges that shaped their careers, and the qualities they seek in emerging talent.</p></div></li>
+      <li><div class="t">10:50&ndash;11:10</div><div><h3>Student Dialogue</h3><p>Moderated student Q&amp;A with the executive leadership panel.</p></div></li>
+      <li class="feat"><div class="t">11:10&ndash;11:45<span>Featured</span></div><div><h3>Capital, Growth &amp; Leadership</h3><p>Jeff Thomas, Global Head of Revenue and Global Head of Listings at Nasdaq, in conversation with a journalist on capital markets, business growth, and leadership.</p></div></li>
+      <li><div class="t">11:45&ndash;11:50</div><div><h3>Closing Reflections</h3><p>John Gaiters connects the morning&rsquo;s insights to practical next steps.</p></div></li>
+      <li><div class="t">11:50&ndash;noon</div><div><h3>Connections &amp; Departure</h3><p>Informal conversations among students, participating leaders, and university guests.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="takes" aria-labelledby="takes-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="label">What you take with you</div><h2 id="takes-h">Four things to leave with.</h2></div>
+      <p>From the program Unity has set for the morning.</p>
+    </div>
+    <ol class="tgrid">
+      <li><p>A deeper understanding of business leadership and capital markets.</p></li>
+      <li><p>Greater awareness of career pathways and professional expectations.</p></li>
+      <li><p>Insight into the relationships and decisions that shape a career.</p></li>
+      <li><p>One concrete next step toward your professional goals.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="label">About Unity Trendsetters</div>
+        <h2 id="about-h" style="margin-top:14px;font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.8vw,46px);line-height:1.1">The Seton Hall chapter of Unity.</h2>
+        <div class="body" style="margin-top:18px">
+          <p>Unity Trendsetters helps high school and college students discover their strengths, explore careers, and build a vision for their futures. Through mentorship, executive conversations, workshops, and industry experiences, the program connects students with leaders and practical guidance to move from ambition to action.</p>
+        </div>
+        <p style="margin-top:18px"><a href="/" style="color:var(--text);text-underline-offset:3px">More about the chapter</a></p>
+      </div>
+      <div>
+        <h3 class="board-head">The Unity Advisory Board</h3>
+        <p class="board-sub">Advisors spanning business, government, social impact and culture.</p>
+        <ul class="board">
+          <li><b>John Gaiters</b><span>Founder, Unity Brands Management</span></li>
+          <li><b>Myron Frazier</b><span>Chief Merchant Officer, Sam&rsquo;s Club</span></li>
+          <li><b>Marc S. Pritchard</b><span>Chief Brand Officer, Procter and Gamble</span></li>
+          <li><b>Wade Davis</b><span>Global Vice President, Inclusion Strategy, Netflix</span></li>
+          <li><b>Bob Sauerberg</b><span>Vice Chairman, Reddit</span></li>
+          <li><b>Kelvin Buncum</b><span>Former Executive Vice President, Neighborhood Markets, Walmart</span></li>
+          <li><b>Bob J. Nash</b><span>Former Personnel Director, White House, Clinton Administration</span></li>
+          <li><b>Matt Waller</b><span>Former Dean, Sam Walton Business College, University of Arkansas</span></li>
+          <li><b>Rob Apple</b><span>Co-Founder, Ropeswing</span></li>
+          <li><b>Janis F. Kearney</b><span>Founder, Celebrate! Maya Project</span></li>
+          <li><b>Anne Reynolds Robertson</b><span>CEO, Toxic Free Future for Our Children</span></li>
+          <li><b>Ed Wilson</b><span>Founder, Dreamcatcher Media</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rsvp" id="rsvp" aria-labelledby="rsvp-h">
+  <div class="wrap">
+    <div>
+      <h2 id="rsvp-h">The next generation is preparing to lead. <span>See what is possible.</span></h2>
+      <p>Wednesday, November 4, 10 a.m. to noon, on the South Orange campus.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="mailto:kenneth.lionel@student.shu.edu?subject=RSVP%3A%20The%20Journey%2C%20Nov%204" data-rsvp>RSVP by email</a>
+      </div>
+      <p class="rsvp-note" style="margin-top:14px">Registration link coming. Until then, RSVP by email.</p>
+    </div>
+    <img class="lock" src="/logo-reversed.svg" alt="Unity Trendsetters" width="568" height="350">
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap legal">
+    <span>&copy; 2026 Unity Trendsetters, Seton Hall University. <a href="/">unity-trendsetters.vercel.app</a></span>
+    <span><a href="mailto:kenneth.lionel@student.shu.edu">kenneth.lionel@student.shu.edu</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

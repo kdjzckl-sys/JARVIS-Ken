@@ -1,3 +1,7 @@
+# REJECTED - do not post
+
+Kenneth, 2026-10-14T14:44:11: i dont like it / wrong angle try again (Kenneth, 2026-10-13 20:50; situation hook + feature name in caption)
+
 # Post this: your plan was written for someone else.
 
 altego / d2c lane / instagram / keyword `ownplan` / 9.856s / gates 4 of 4 passed

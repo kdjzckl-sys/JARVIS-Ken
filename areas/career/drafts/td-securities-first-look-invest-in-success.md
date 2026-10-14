@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 88
 closes: 2026-10-28
-days_left: 15
+days_left: 14
 apply_url: https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/New-York-New-York/XMLNAME-2027-Invest-in-Success-Program--New-York-_R_1515362
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/td-securities-first-look-invest-in-success.md
-generated: 2026-10-13
+generated: 2026-10-14
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -54,7 +54,7 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet
 ### TD Securities — 2027 Invest in Success Program (New York) · closes 2026-10-28 11:59 PM ET · ~15 min
 
-**Time to submit, honestly:** ~15 min — Workday account (if he has no TD account yet) ~5, upload CV ~1, attach the essay as a second document ~2, the standard questions below ~5.
+**Time to submit, honestly:** ~12 min — Workday account (if he has no TD account yet) ~5, upload CV ~1, attach the already-built essay PDF as a second document ~1, the standard questions below ~5.
 
 **Where to apply:** https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/New-York-New-York/XMLNAME-2027-Invest-in-Success-Program--New-York-_R_1515362
 
@@ -65,7 +65,7 @@ _(write here - this section is yours and survives every regeneration)_
 **What it is:** two days in TD Securities' NYC office, January 19 & 20, 2027 — IB and Global Markets (Fixed Income and U.S. Equities). Selected students get *"guaranteed on-site interviews for TD Securities' 2028 U.S. Summer Analyst Program."* That interview is the whole point: it is his Summer 2028 cycle.
 
 #### CV to attach
-`Lionel, Kenneth Resume - S&T.pdf` (role `cv_variant: S&T`). ATS gate 2026-10-07: **hard checks PASS** (text layer, name, email, phone, LinkedIn all read back). Keyword coverage 53.3%. Real gap, not patched: `sales`, `fixed income` read as missing because he has never worked a desk. That gap is closed honestly in the essay (the D2D sales line, the investment-committee line), not stuffed into the CV.
+`Lionel, Kenneth Resume - S&T.pdf` (role `cv_variant: S&T`). ATS gate 2026-10-14 against the live req text: **hard checks PASS** (text layer, name, email, phone, LinkedIn all read back). Keyword coverage 46.7%. Real gap, not patched: `sales`, `fixed income` read as missing because he has never worked a desk. It is not stuffed into the CV, and the essay does not claim desk experience either: it names the two desks his projects point at (Rates; ETF and electronic trading), both from TD's own Global Markets list.
 
 #### Resume bullets, re-angled for this posting (reference — the attached S&T PDF already carries these; use them if a form asks for an experience summary)
 - Built an ordered-logit model of the Federal Reserve's reaction function in Python, fit on 36 years of decisions and scored walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.
@@ -75,21 +75,23 @@ _(write here - this section is yours and survives every regeneration)_
 
 #### Essay — attach as a PDF (prompt: "In 300 words or less, please share how this program would benefit your career advancement.")
 
-Last month a model I built lost to the fed funds futures market, and I published the loss.
+**The attachment is already built:** `C:\Users\lionelke\Downloads\applications-2026-10\Lionel, Kenneth - TD Invest in Success Essay.pdf` (one page, text layer verified; `.docx` beside it if you edit). If you change a word, edit the `.docx`, re-export, and keep it under 300.
 
-The model is an ordered-logit read of the Fed's reaction function, fit on 36 years of decisions and scored walk-forward across 233 meetings. It called direction correctly 84.6% of the time against a 68.7% always-hold baseline. The futures strip still priced moves 18.5 points better at equal false-alarm cost. I wrote that down instead of quietly picking an easier benchmark, because a market view that is never graded against the market is not a view.
+Last month a model I built lost to the fed funds futures market. I published the loss.
 
-I took the same approach with a limit order book simulator I calibrated against 1.2 million messages of NASDAQ order-book data. The real tape falsified five of my parameters, and I rebuilt around what it showed.
+The model is an ordered-logit read of the Fed's reaction function, fit on 36 years of decisions and scored walk-forward across 233 meetings. It called direction correctly 84.6% of the time against a 68.7% always-hold baseline, and the futures strip still priced moves 18.5 points better at equal false-alarm cost. I kept that benchmark instead of swapping in an easier one, because I wanted to know what the market knew that my model didn't.
 
-That is the half of Sales & Trading I can practise alone. The other half I have practised in person: direct door-to-door sales, where a weak pitch gets a closed door. And as Co-Vice President of Seton Hall's student-managed fund, I oversee our pitch process and defend sector views against our investment committee.
+Then I built a limit order book simulator and calibrated it against 1.2 million messages of NASDAQ order-book data. The tape falsified five of my parameters and exposed a mechanism I had left out entirely.
 
-I also worked as an investment banking intern at Acquisition Network, screening 300+ lower middle-market targets and advancing 100+ to pre-LOI. It taught me how slowly a deal moves, and that I want the faster feedback of markets.
+Both projects taught me the same thing. I can build a view alone. I can't learn alone how a desk uses one.
 
-What I have never had is a conversation with people who do this for a living about which desk fits how I think: rates, where my Fed work lives, or the electronic and ETF trading my order book models. Invest in Success gives me those conversations in TD's New York office before the 2028 Summer Analyst cycle, and the chance to earn the on-site interview that follows.
+TD's Global Markets list reads like a map of those two projects. Rates sits in Fixed Income, where my Fed work lives. Exchange-Traded Fund trading and global electronic trading sit in Equities, where my order book does. I don't know yet which of them fits how I think, and two days of career panels and networking with the people who run those desks is the fastest way I know to find out.
 
-> **The essay is 287 words against a 300 cap.** Any added sentence beyond 13 words means cutting one.
+The program also ends in a guaranteed on-site interview for TD's 2028 Summer Analyst Program, which rotates analysts across sales and trading desks. I want to walk into that interview knowing which desks I'd rotate through and why, not guessing from a careers page. As Co-Vice President of Seton Hall's student-managed fund, I already defend sector views to an investment committee. I'd like the next room I make a case in to be TD's.
 
-> **The optional second half of the prompt is his call, not hunter's.** The posting adds: *"Please add, if relevant to you, if you have experienced life situations in which opportunities were diminished significantly by factors outside of your control..."* Hunter has no facts on this and will not write one. If it applies to him, he adds two honest sentences inside the 300-word cap; if not, he leaves it out. Leaving it out costs nothing.
+> **287 words by the slop scorer's tokenizer, 294 by a raw `wc -w` (which counts `&` and `300+` style tokens). Under the 300 cap either way. Slop scorer (`bin/slop/score.py`) 2026-10-14: 0.0, clean, no tells.**
+
+> **The optional second half of the prompt is his call, not hunter's.** The posting adds: *"Please add, if relevant to you, if you have experienced life situations in which opportunities were diminished significantly by factors outside of your control..."* Hunter has no facts on this and will not write one. If it applies to him, he adds two honest sentences and cuts the same number of words elsewhere (headroom is ~6 words; the "Both projects taught me" paragraph is the cut); if not, he leaves it out. Leaving it out costs nothing.
 
 #### Short-answer bank (standard TD Workday questions)
 - **Are you legally authorized to work in the U.S.?** Yes.
@@ -106,4 +108,4 @@ What I have never had is a conversation with people who do this for a living abo
 #### What's missing — only Kenneth can supply
 1. A TD Workday account (create it himself; hunter never creates accounts).
 2. The decision on the optional adversity sentence above.
-3. The essay saved as a PDF to attach in the Resume/CV slot.
+3. Nothing else: the essay PDF is built (path above). Upload it as the second file in the Resume/CV slot.

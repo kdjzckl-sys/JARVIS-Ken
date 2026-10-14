@@ -208,7 +208,21 @@ def pick_lane(brand, cfg, want=None):
     return sorted(lanes, key=lambda l: (last.get(l, ""), l))[0]
 
 
-def build_order(brand, lane, row, cfg):
+def read_angle(path):
+    """An angle file: Kenneth's chosen angle for this one reel (repo-relative, under
+    os/forge/reel-studio/angles/). Its text goes into the order verbatim and outranks the
+    template's row choice; it never outranks the hard rules."""
+    if not path:
+        return None, None
+    ap = L.absp(path)
+    base = os.path.realpath(os.path.join(L.HERE, "angles"))
+    if not os.path.realpath(ap).startswith(base + os.sep) or not os.path.isfile(ap):
+        raise SystemExit("angle must be an existing file under os/forge/reel-studio/angles/ (got %s)" % path)
+    with open(ap, encoding="utf-8") as f:
+        return L.rel(ap), f.read().strip()
+
+
+def build_order(brand, lane, row, cfg, angle=None):
     b = cfg["brands"][brand]
     tpl = L.first_existing(b["templates"])
     v2 = b["templates"][0]
@@ -238,7 +252,7 @@ def build_order(brand, lane, row, cfg):
     A("- Every body scene (each card, or the stat / quote) carries an `imagePrompt`: cinematic, dark, minimal, NO text in the image, NO faces. Never set `image` (refused) or `video` (only existing clips under jarvis-reels/public/clips/).")
     A("- A UNIQUE CTA keyword coined from this reel's own subject, written in the CAPTION as `(//keyword)`. Check it first: `py -I -B os/forge/reel-studio/keywords.py check <keyword>` must exit 0. Never `workflow`.")
     if brand == "altego":
-        A("- Hashtags: exactly 4 = 1 tiny + 2 mid + 1 branded, exactly ONE branded tag (#altego), no mass-generic tag (areas/alt-ego/ig-format-spec.md). Name at least one world: Astra, Higher-Self or Brotherhood.")
+        A("- Hashtags: exactly 4 = 1 tiny + 2 mid + 1 branded, exactly ONE branded tag (#altego), no mass-generic tag (areas/alt-ego/ig-format-spec.md). Name at least one world in the caption or a card: the gate (bin/reels/brand-audit.py WORLDS) matches Astra or `archetype`, Higher-Self or `pathway`, Brotherhood or `House`. Feature names never go in the hook (os/altego/content/2026-10-13-reel-templates-v2.md); the plain word `archetype` meets the check without one.")
         if lane_rule["outro_rule"] == "send_first":
             A("- Outro (meme lane): SEND-FIRST two-verb, the send clause names a relationship, e.g. `Send this to the one who'd notice. Save it for the week you slip.` (ig-format-spec.md).")
         else:
@@ -271,6 +285,13 @@ def build_order(brand, lane, row, cfg):
     A("")
     A("## The concept")
     A("")
+    if angle:
+        A("### The angle for THIS reel (Kenneth's pick; `%s`)" % angle[0])
+        A("")
+        A("It outranks the template's row choice and the lane's default hook. It never outranks the hard rules above. Record `\"row\": \"angle\"` in provenance.json.")
+        A("")
+        A(angle[1])
+        A("")
     if tpl:
         A("Template file: `%s`%s. %s" % (tpl, "" if tpl == v2 else " (the v2 file `%s` has not landed; use it instead the moment it exists)" % v2,
                                           ("Use row `%s`." % row) if row else "Pick the ONE row that fits the %s lane and the Remotion templates (points | stat | quote), and record it in provenance.json as `\"row\": \"<row id>\"` (never on screen)." % lane))
@@ -289,10 +310,13 @@ def build_order(brand, lane, row, cfg):
     return "\n".join(lines) + "\n", tpl
 
 
-def cmd_order(brand, lane, row):
+def cmd_order(brand, lane, row, angle_path=None, pick_set=None):
     cfg = L.config()
     lane = pick_lane(brand, cfg, lane)
-    text, tpl = build_order(brand, lane, row, cfg)
+    angle = read_angle(angle_path)
+    if pick_set and not re.match(r"^[a-z0-9-]{3,40}$", pick_set):
+        raise SystemExit("--set must be 3-40 chars of a-z 0-9 -")
+    text, tpl = build_order(brand, lane, row, cfg, angle)
     wd = work_dir(brand)
     os.makedirs(wd, exist_ok=True)
     for f in ("spec.json", "provenance.json"):
@@ -301,6 +325,7 @@ def cmd_order(brand, lane, row):
             os.remove(p)       # the runner's deliverable check needs a file written DURING the run
     L.write_text(os.path.join(wd, "order.md"), text)
     L.write_json(os.path.join(wd, "order.json"), {"brand": brand, "lane": lane, "row": row, "template_file": tpl,
+                                                   "angle": angle[0] if angle else None, "pick_set": pick_set,
                                                    "order_sha": hashlib.sha256(text.encode("utf-8")).hexdigest()[:12],
                                                    "created": datetime.datetime.now().isoformat(timespec="seconds")})
     L.append_event("order", brand=brand, lane=lane, template=tpl)
@@ -386,6 +411,7 @@ def cmd_accept(brand):
     meta = {"id": rid, "brand": brand, "lane": order.get("lane"), "template_file": order.get("template_file"),
             "row": order.get("row") or (prov.get("row") if isinstance(prov.get("row"), str) else None), "order_sha": order.get("order_sha"), "agent": L.config()["brands"][brand]["spec_agent"],
             "keyword": kw, "first_comment": first_comment,
+            "angle": order.get("angle"), "pick_set": order.get("pick_set"),
             "created": datetime.datetime.now().isoformat(timespec="seconds"), "status": "spec",
             "dropped_keys": dropped}
     L.write_json(os.path.join(d, "meta.json"), meta)
@@ -408,9 +434,11 @@ def main():
     ap.add_argument("brand", choices=["altego", "auctus"])
     ap.add_argument("--lane")
     ap.add_argument("--row")
+    ap.add_argument("--angle")
+    ap.add_argument("--set", dest="pick_set")
     a = ap.parse_args()
     if a.cmd == "order":
-        return cmd_order(a.brand, a.lane, a.row)
+        return cmd_order(a.brand, a.lane, a.row, a.angle, a.pick_set)
     if a.cmd == "lint":
         return cmd_lint(a.brand)
     return cmd_accept(a.brand)

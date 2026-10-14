@@ -360,3 +360,10 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-13 20:09] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-10-13 20:22] [CLIP-REVIEW] **OpenAI engineer arrested in bugging of executive conference room** -- auto-ingest returned no verdict (`SKIPPED — article body not captured by auto-clipper (empty payload, no claims to ingest).`), run `/ingest 2026-10-13-openai-engineer-arrested-in-bugging-of-executive-conference` manually
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-13)
+[2026-10-14T14:45:42] [P0] ultron escalation — jarvis: FRIDAY fast lane revived onto Mistral+NVIDIA (trains-on-input, Mistral rejected 5-0 on 09-01): next real meeting ships client transcript + calendar title, unguarded. Don't run FRIDAY in a real meeting until fixed.  Brief: JARVIS/wiki/raw/agents/ultron/2026-10-14-jarvis-friday.md
+[2026-10-14 14:52] midas ran — os\forge\reel-studio\work\altego\spec.json (turns=12, cost=$0.7701)
+
+- [reels] Reel Studio packet ready (altego, instagram): "If you're a Sage, stop collecting answers. Ship one." keyword `shipone`. Post by hand, then run its register line. os/forge/reel-studio/outbox/altego-if-you-re-a-sage-stop-c10075/PACKET.md (2026-10-14)
+[2026-10-14 15:34] bmw FAILED — API max_turns: max_turns
+[2026-10-14 15:39] midas ran — os\forge\reel-studio\work\altego\spec.json (turns=13, cost=$0.7237)
+[2026-10-14 15:41] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-14-markets-preclose.md (turns=19, cost=$1.0828)
