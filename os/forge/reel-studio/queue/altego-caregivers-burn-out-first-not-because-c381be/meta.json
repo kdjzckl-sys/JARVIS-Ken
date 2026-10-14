@@ -11,6 +11,22 @@
   "angle": "os/forge/reel-studio/angles/2026-10-14-c-caregiver-stance.md",
   "pick_set": "altego-angles-1014",
   "created": "2026-10-14T16:08:56",
-  "status": "spec",
-  "dropped_keys": []
+  "status": "rendered",
+  "dropped_keys": [],
+  "render": {
+    "id": "altego-caregivers-burn-out-first-not-because-c381be",
+    "started": "2026-10-14T16:09:03",
+    "render_exit": 0,
+    "render_seconds": 161,
+    "expected_seconds": 11.9,
+    "actual_seconds": 11.946667,
+    "cover": true,
+    "cover_baked": true,
+    "seconds_after_bake": 11.946667,
+    "stills_deleted": 1,
+    "reaped": 3,
+    "survivors": [],
+    "ok": true,
+    "finished": "2026-10-14T16:12:20"
+  }
 }
