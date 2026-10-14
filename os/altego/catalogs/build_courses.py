@@ -65,21 +65,47 @@ FIX_URL = {
     'cisco_python1': 'https://www.netacad.com/courses/python-essentials-1',
     'mitx_supply': 'https://learn.mit.edu/courses/course-v1:MITxT+CTL.SC0x',
 }
-DROP = {  # id -> why (dead, or the URL now serves a different course)
-    'saylor_comm003': '404', 'hp_communication': 'id 19 now serves Growth Engine',
-    'hp_cashflow': 'id 22 now serves Finding Funding', 'hp_marketing': 'id 26 now serves Unique Value Proposition',
-    'ol_assertive': 'dead', 'ol_resilience': 'dead', 'ol_managing_pressure': 'dead',
-    'ibm_ai': 'redirects to high-school educators page', 'ibm_cyber': 'same', 'ibm_data': 'same',
-    'hub_seo': 'redirects to a different (AEO) certification', 'gs_ads_search': 'Not Found',
-    'gs_analytics': 'Not Found', 'oracle_cloud_explorer': '404', 'mit_oll_minds': '404', 'mit_oll_data': '404',
-    'forage_jpmc_swe': 'simulation gone', 'forage_deloitte_cyber': 'simulation gone', 'forage_gs_excel': 'simulation gone',
-    'alison_diploma_psych': 'redirects to catalog', 'simp_pm': 'catalog page, not a course',
-    'edx_python_for_ds': 'catalog page, not a course',
+# Dead course whose id is still REFERENCED (native Alt. Ego course modules, the prod DB seed,
+# the in-app composer list): the id is kept and re-pointed at a verified same-topic course from
+# bugatti's research. Native modules stay valid; the title and link become the real course.
+ALIAS = {
+    'saylor_comm003': 'saylor_prdv008',                     # Public Speaking (404) -> Preparing and Delivering Presentations
+    'ol_assertive': 'openlearn_effective_communication_workplace',
+    'ol_resilience': 'coursera_yale_science_of_wellbeing',
+    'ol_managing_pressure': 'saylor_prdv005',               # -> Time and Stress Management
+    'simp_pm': 'saylor_bus402',                             # -> Project Management
+    'forage_deloitte_cyber': 'forage_pwc_cybersecurity_consulting',
+    'hp_communication': 'hp_effective_presentations',
+    'hp_cashflow': 'hp_basics_of_finance',
+    'hp_marketing': 'hp_social_media_marketing',
+    'ibm_ai': 'coursera_deeplearningai_ai_for_everyone',
+    'ibm_cyber': 'coursera_google_foundations_cybersecurity',
+    'ibm_data': 'cisco_data_analytics_essentials',
+    'hub_seo': 'hubspot_digital_marketing',
+    'forage_jpmc_swe': 'forage_walmart_advanced_software_engineering',
+    'forage_gs_excel': 'forage_boa_investment_banking',
+    'gs_ads_search': 'hubspot_digital_advertising',
+    'alison_diploma_psych': 'coursera_yale_intro_psychology',
+}
+DROP = {  # dead, no honest same-topic replacement
+    'gs_analytics': 'Not Found', 'oracle_cloud_explorer': '404', 'mit_oll_minds': '404',
+    'mit_oll_data': '404 (MIT 6.0001 on OCW stays)', 'edx_python_for_ds': 'catalog page, not a course',
 }
 dropped_existing = []
 
+research_by_id = {r['id']: r for r in csv.DictReader(open(RESEARCH, encoding='utf-8'))} if os.path.exists(RESEARCH) else {}
+alias_targets = set()
 rows, ids, urls = [], set(), set()
 for c in json.load(open(EXISTING, encoding='utf-8'))['courses']:
+    if c['id'] in ALIAS:
+        t = research_by_id[ALIAS[c['id']]]
+        alias_targets.add(t['id'])
+        r = {k: (t.get(k) or '') for k in COLS}
+        r['id'], r['external_id'] = c['id'], c.get('external_id') or ''
+        r['description'] = (r['description'] + ' (Replaces a retired course: ' + c['title'] + '.)').strip()
+        rows.append(r); ids.add(r['id'].lower()); urls.add(r['url'].rstrip('/').lower())
+        dropped_existing.append((c['id'], 'retired -> now ' + t['title']))
+        continue
     if c['id'] in DROP:
         dropped_existing.append((c['id'], DROP[c['id']])); continue
     if c['id'] in FIX_URL:
@@ -101,6 +127,8 @@ if os.path.exists(RESEARCH):
         r = {k: (r.get(k) or '').strip() for k in COLS}
         if not r['id'] or not r['url']:
             skipped.append((r.get('title'), 'missing id/url')); continue
+        if r['id'] in alias_targets:
+            continue                                    # carried by the alias row
         if r['id'].lower() in ids or r['url'].rstrip('/').lower() in urls:
             skipped.append((r['title'], 'duplicate')); continue
         ids.add(r['id'].lower()); urls.add(r['url'].rstrip('/').lower())
@@ -123,6 +151,11 @@ if new and '--no-check' not in sys.argv:
     new = keep
 
 rows += new
+# One spelling per category (the Sheet is filtered on it): bugatti's lowercase "and" form.
+CAT_FIX = {'programming and cs': 'programming and computer science', 'general': 'business and entrepreneurship'}
+for r in rows:
+    c = (r['category'] or '').lower().replace(' & ', ' and ')
+    r['category'] = CAT_FIX.get(c, c)
 with open(OUT, 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=COLS); w.writeheader(); w.writerows(rows)
 print('existing kept', existing_n, '(dropped', len(dropped_existing), ', fixed', len(FIX_URL), ') + new', len(new), '=', len(rows), '->', OUT)
