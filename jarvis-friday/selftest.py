@@ -667,11 +667,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer           # 
 from friday import fastbrain as _fbm                                         # noqa: E402
 
 
+_HITS: list[tuple[str, bytes]] = []
+
+
 class _Provider(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
 
     def do_POST(self):
-        self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        body_in = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        _HITS.append((self.path, body_in))
         if self.path.startswith("/r429"):
             body = b'{"error":"rate limited (synthetic)"}'
             self.send_response(429)
@@ -690,16 +694,116 @@ class _Provider(BaseHTTPRequestHandler):
 _ps = ThreadingHTTPServer(("127.0.0.1", 0), _Provider)
 threading.Thread(target=_ps.serve_forever, daemon=True).start()
 _pp = _ps.server_address[1]
-_fbm.BASE_URLS.update({"st429": f"http://127.0.0.1:{_pp}/r429", "stok": f"http://127.0.0.1:{_pp}/ok"})
+_fbm.BASE_URLS.update({"st429": f"http://127.0.0.1:{_pp}/r429", "stok": f"http://127.0.0.1:{_pp}/ok",
+                       "sttrain": f"http://127.0.0.1:{_pp}/train", "stnofield": f"http://127.0.0.1:{_pp}/nofield",
+                       "stunknown": f"http://127.0.0.1:{_pp}/unknown", "stblocked": f"http://127.0.0.1:{_pp}/blocked"})
 os.environ["FRIDAY_SELFTEST_KEY"] = "synthetic"
+# The no-training gate covers injected chains too, so the synthetic providers get
+# a synthetic chamber record. Same shape as bin/revolver/chambers.json.
+_CH = TMP / "chambers.json"
+_CH.write_text(json.dumps({"chambers": {
+    "nokey": {"trains_on_input": "no_per_docs", "status": "live"},
+    "st429": {"trains_on_input": "no_per_docs", "status": "live"},
+    "stok": {"trains_on_input": "no_per_docs", "status": "live"},
+    "sttrain": {"trains_on_input": "yes_free_tier", "status": "live"},
+    "stnofield": {"status": "live"},
+    "stunknown": {"trains_on_input": "unknown", "status": "live"},
+    "stblocked": {"trains_on_input": "no_per_docs", "status": "blocked"},
+}}), encoding="utf-8")
 _fa = FastBrain(chain=[("nokey", "m", "FRIDAY_UNSET_KEY_XYZ"), ("st429", "m", "FRIDAY_SELFTEST_KEY"),
-                       ("stok", "m", "FRIDAY_SELFTEST_KEY")], timeout=5).ask("synthetic")
+                       ("stok", "m", "FRIDAY_SELFTEST_KEY")], timeout=5, chambers=_CH).ask("synthetic")
 check("missing key and a 429 both fail over to the next provider",
       _fa.text == "Quote the pilot." and _fa.provider == "stok" and not _fa.error, f"{_fa.text!r} {_fa.error}")
 _fa = FastBrain(chain=[("nokey", "m", "FRIDAY_UNSET_KEY_XYZ"), ("st429", "m", "FRIDAY_SELFTEST_KEY")],
-                timeout=5).ask("synthetic")
+                timeout=5, chambers=_CH).ask("synthetic")
 check("all providers down -> an error naming the missing key and the 429",
       bool(_fa.error) and "FRIDAY_UNSET_KEY_XYZ" in _fa.error and "429" in _fa.error, str(_fa.error)[:120])
+
+print("\nregressions — Ultron P0-1 2026-10-14 (no Class A to a provider that trains on input)")
+_HITS.clear()
+_gated = ["sttrain", "stnofield", "stunknown", "stblocked"]
+_fb = FastBrain(chain=[(p, "m", "FRIDAY_SELFTEST_KEY") for p in _gated] + [("stok", "m", "FRIDAY_SELFTEST_KEY")],
+                timeout=5, chambers=_CH)
+check("yes_* / missing / unknown / blocked chambers are dropped from the chain",
+      [p for p, _m, _e in _fb.chain] == ["stok"] and sorted(p for p, _m in _fb.excluded) == sorted(_gated),
+      f"chain={_fb.chain} excluded={_fb.excluded}")
+_fa = _fb.ask("Acme pricing, synthetic")
+check("a provider whose trains_on_input is yes_* is never called (gated, then the next one answers)",
+      _fa.provider == "stok" and [h[0] for h in _HITS] == ["/ok/chat/completions"], str([h[0] for h in _HITS]))
+_HITS.clear()
+_fb = FastBrain(chain=[("sttrain", "m", "FRIDAY_SELFTEST_KEY")], timeout=5, chambers=_CH)
+_fa = _fb.ask("synthetic")
+check("a chain of only training providers is empty, errors, and opens no socket",
+      _fb.chain == [] and bool(_fa.error) and "no-training gate" in _fa.error and not _HITS, f"{_fa.error} {_HITS}")
+_fb = FastBrain(chain=[("stok", "m", "FRIDAY_SELFTEST_KEY")], timeout=5, chambers=_CH)
+_fb.chain = [("sttrain", "m", "FRIDAY_SELFTEST_KEY")]           # reassigned after __init__
+_fa = _fb.ask("synthetic")
+check("a chain reassigned after init cannot route around the gate", not _HITS and bool(_fa.error), str(_HITS))
+check("an unreadable chamber record fails closed (empty chain)",
+      FastBrain(chambers=TMP / "no-such-chambers.json").chain == [])
+_bad = TMP / "bad-chambers.json"
+_bad.write_text("{not json", encoding="utf-8")
+check("a corrupt chamber record fails closed (empty chain)", FastBrain(chambers=_bad).chain == [])
+
+# Real record, real chain: the live fast lane carries no Class A to a training provider.
+_real = FastBrain()
+check("no live fast-lane provider trains on input (bin/revolver/chambers.json)",
+      all(p in _fbm.no_train_providers() for p, _m, _e in _real.chain), str(_real.chain))
+check("mistral and nvidia (trains_on_input yes_*) are out of the live chain",
+      not any(p in ("mistral", "nvidia") for p, _m, _e in _real.chain), str(_real.chain))
+
+# The fast prompt never carries the calendar title; the deep lane still does.
+_TITLE = "Zephyr Holdings <> Auctus intro"
+_cal = connectors.MeetingNow([{"id": "e9", "account": "a", "title": _TITLE, "start": "x"}], None)
+_seen: dict[str, list[str]] = {"fast": [], "deep": []}
+
+
+def _cap_fast(prompt, on_delta=None, stop=None):
+    _seen["fast"].append(prompt)
+    return FastAnswer(text="fast:ok", provider="stub", model="m", finished_at=time.time())
+
+
+s = new_session(deep=StubDeep(cfg.brain))
+_orig_deep = s.brain.ask
+s.brain.ask = lambda kind, prompt, on_delta=None, stop=None: (_seen["deep"].append(prompt),
+                                                              _orig_deep(kind, prompt, on_delta, stop))[1]
+s.fast.ask = _cap_fast
+s.arm("control", title="Synthetic")
+s.calendar = _cal
+s.on_text(THEM, "what would the rollout cost?", time.time())
+s.ask("question", "what do I say?", deep=False)
+wait_for(lambda: s.last_answer is not None)
+check("the fast prompt never contains the calendar title",
+      len(_seen["fast"]) == 1 and _TITLE not in _seen["fast"][0] and "CALENDAR CONTEXT" not in _seen["fast"][0]
+      and "rollout cost" in _seen["fast"][0], str(_seen["fast"])[:160])
+s.last_answer = None
+s.ask("question", "am I free thursday?", deep=True)
+wait_for(lambda: s.last_answer is not None)
+check("the deep lane still gets the calendar title", bool(_seen["deep"]) and _TITLE in _seen["deep"][-1])
+s.disarm()
+
+# Gated-empty fast lane, end to end: the deep lane answers, with calendar context,
+# and nothing reaches the training provider.
+_HITS.clear()
+_seen["deep"].clear()
+s = new_session(deep=StubDeep(cfg.brain, text="deep covers it"),
+                fast=FastBrain(chain=[("sttrain", "m", "FRIDAY_SELFTEST_KEY")], timeout=5, chambers=_CH))
+_orig_deep = s.brain.ask
+s.brain.ask = lambda kind, prompt, on_delta=None, stop=None: (_seen["deep"].append(prompt),
+                                                              _orig_deep(kind, prompt, on_delta, stop))[1]
+s.arm("control", title="Synthetic")
+s.calendar = _cal
+s.on_text(THEM, "what would the rollout cost?", time.time())
+s.ask("question", "what is 2 plus 2?", deep=False)
+wait_for(lambda: s.last_answer is not None)
+la = s.last_answer or {}
+check("gated-empty fast lane -> the deep lane answers instead of an error",
+      la.get("lane") == "deep" and la.get("text") == "deep covers it" and not la.get("error")
+      and "fast lane down" in (la.get("source") or "") and "no-training gate" in (la.get("fallback") or ""),
+      str(la)[:200])
+check("gated-empty fast lane opens no socket to the training provider", not _HITS, str(_HITS))
+check("the deep fallback keeps the calendar context", bool(_seen["deep"]) and _TITLE in _seen["deep"][-1])
+s.disarm()
 _ps.shutdown()
 _ps.server_close()
 
@@ -841,7 +945,9 @@ if "--live" in sys.argv:
     from friday import fastbrain as fbm                                       # noqa: E402
     probe = fbm.FastBrain(timeout=10)
     alive = 0
-    for prov, model, env in fbm.DEFAULT_CHAIN:
+    for prov, model in probe.excluded:
+        print(f"       {prov}/{model}: GATED (trains on input) - not probed")
+    for prov, model, env in probe.chain:
         key = os.environ.get(env)
         if not key:
             print(f"       {prov}/{model}: no {env}")

@@ -335,10 +335,15 @@ class Session:
                 }
                 self._paint()
                 return
+            # Two prompts (Ultron P0-1, 2026-10-14). The calendar title is the most
+            # counterparty-identifying string FRIDAY holds and the fast lane gains
+            # nothing from it, so the fast prompt is built WITHOUT it. The deep lane,
+            # and any fallback to it, keeps the note.
             prompt = self.brain.build_prompt(
                 kind, transcript_text, question,
                 self.calendar.note() if self.calendar else None,
             )
+            fast_prompt = self.brain.build_prompt(kind, transcript_text, question, None)
 
             # Auto-assist does not stream: it may conclude "(nothing needed)", and a
             # half-written answer flashing on the HUD mid-sentence is worse than silence.
@@ -357,7 +362,7 @@ class Session:
                 # the END of an answer, after an invented number; streamed, that
                 # number was on the HUD before the flag arrived. The whole answer
                 # takes 1-3s, so painting it once, after the check, costs little.
-                ans = self.fast.ask(prompt, on_delta=None, stop=stale)
+                ans = self.fast.ask(fast_prompt, on_delta=None, stop=stale)
                 source = f"{ans.provider}/{ans.model}" if ans.provider else "fast"
                 if stale():
                     return

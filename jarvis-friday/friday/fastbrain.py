@@ -26,11 +26,39 @@ import json
 import os
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Callable
 
 import httpx
 
 from .config import REPO
+
+# ── Class A egress gate (Ultron P0-1, 2026-10-14) ───────────────────────────
+# Every fast-lane turn carries Class A meeting data: FAST_SYSTEM names Kenneth,
+# Auctus and Alt. Ego, and the prompt holds up to 6k chars of live transcript,
+# both sides. Data absorbed into a provider's weights cannot be taken back, so
+# the chain is filtered IN CODE, fail closed, against the revolver's chamber
+# record — the one source of truth for provider data terms. A provider reaches
+# the network only if its `trains_on_input` starts with "no_" and it is not
+# `blocked`. Unreadable file, missing field or unknown value -> excluded.
+# Do NOT "fix" an empty chain by wiring egress_guard.scan() in here: the
+# 2026-09-01 board measured it blocking 8/8 speech payloads. An empty chain is
+# correct; Session falls back to the deep lane.
+CHAMBERS = REPO / "bin" / "revolver" / "chambers.json"
+
+
+def no_train_providers(path: Path | None = None) -> set[str]:
+    """Providers whose recorded terms say they do not train on input."""
+    try:
+        ch = json.loads(Path(path or CHAMBERS).read_text(encoding="utf-8")).get("chambers")
+    except Exception:
+        return set()
+    if not isinstance(ch, dict):
+        return set()
+    return {name for name, c in ch.items()
+            if isinstance(c, dict)
+            and str(c.get("trains_on_input") or "").startswith("no_")
+            and c.get("status") != "blocked"}
 
 BASE_URLS = {
     "nvidia": "https://integrate.api.nvidia.com/v1",
@@ -55,6 +83,11 @@ BASE_URLS = {
 #                                  costs nothing while the others answer
 # Check liveness with `selftest.py --live`. If the whole chain is down anyway,
 # Session falls back to the deep lane instead of showing an error.
+# Latency picked this order; data terms decide who is reachable. FastBrain
+# drops every entry whose chamber trains on input (see CHAMBERS above). As of
+# 2026-10-14 that is mistral (yes_free_tier) and nvidia (yes_hosted_endpoints),
+# leaving only cerebras (402) — the fast lane reports down and the deep lane
+# answers until a no-training provider is live. That is the /board's call.
 DEFAULT_CHAIN = [
     ("mistral", "ministral-14b-latest", "MISTRAL_API_KEY"),
     ("mistral", "mistral-small-latest", "MISTRAL_API_KEY"),
@@ -137,11 +170,17 @@ class FastAnswer:
 
 class FastBrain:
     def __init__(self, chain: list[tuple[str, str, str]] | None = None,
-                 timeout: float = 12.0, max_words: int = 60):
+                 timeout: float = 12.0, max_words: int = 60,
+                 chambers: Path | None = None):
         # 12s, not 20: a provider that has not answered in 12 seconds has
         # already lost the meeting. Fail over instead of waiting.
         _load_env_file()
-        self.chain = chain or DEFAULT_CHAIN
+        requested = list(chain or DEFAULT_CHAIN)
+        # The gate applies to every chain, injected ones included. `chambers`
+        # only points it at a different record (selftest); it cannot switch it off.
+        self._allowed = frozenset(no_train_providers(chambers))
+        self.excluded = [(p, m) for p, m, _e in requested if p not in self._allowed]
+        self.chain = [c for c in requested if c[0] in self._allowed]
         self.timeout = timeout
         self.max_words = max_words
 
@@ -155,11 +194,22 @@ class FastBrain:
         ans = FastAnswer()
         tried: list[str] = []
 
+        if not self.chain:
+            ex = ", ".join(f"{p}/{m}" for p, m in self.excluded) or "none"
+            ans.error = f"no fast provider passes the no-training gate (excluded: {ex})"
+            ans.finished_at = time.time()
+            return ans
+
         for provider, model, key_env in self.chain:
             if stop and stop():
                 ans.error = "cancelled"
                 ans.finished_at = time.time()
                 return ans
+            if provider not in self._allowed:
+                # Re-checked per call: a chain reassigned after __init__ must not
+                # route around the gate.
+                tried.append(f"{provider}: trains on input (blocked)")
+                continue
             key = os.environ.get(key_env)
             if not key:
                 tried.append(f"{provider}: no {key_env}")
