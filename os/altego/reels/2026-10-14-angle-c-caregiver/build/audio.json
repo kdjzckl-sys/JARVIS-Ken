@@ -1,0 +1,6 @@
+{
+  "_note": "Reel C (Caregiver). Warm F-major pad, slow 76 BPM low pulse that leaves room for the message pops (scene SFX), no lift on the cuts so the 1am beat stays quiet, kick on each cut.",
+  "pad": [[87.31, 0.065, 0.16], [130.81, 0.035, 0.24], [174.61, 0.02, 0.36], [220.0, 0.012, 0.5]],
+  "kick_amp": 0.8, "kick_lo": 48, "kick_hi": 140,
+  "pulse": {"bpm": 76, "div": 1, "notes": [174.61, 174.61, 220.0, 196.0], "amp": 0.045, "decay": 7, "start": 0.0}
+}

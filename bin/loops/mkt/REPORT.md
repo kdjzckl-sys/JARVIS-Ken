@@ -67,9 +67,9 @@ Never written to a ledger. FRAGILE = does not survive dropping >100x posts. Anec
 
 | lab | file | output date | age (d) | cells | admitted | held | fragile | anecdote | below gate | excluded | read |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| showcase-lab | `os/altego/showcase-lab/lessons.json` | 2026-10-07 | 6 | 9 | 4 | 4 | 1 | 0 | 0 | 0 | ok |
-| startup-reels-lab | `os/altego/startup-reels-lab/hypotheses.json` | 2026-10-07 | 6 | 30 | 7 | 5 | 0 | 3 | 13 | 2 | ok |
-| auctus-reels-lab | `os/auctus/reels-lab/hypotheses.json` | 2026-10-13 | 0 | 35 | 9 | 2 | 0 | 1 | 23 | 0 | ok |
+| showcase-lab | `os/altego/showcase-lab/lessons.json` | 2026-10-07 | 7 | 9 | 4 | 4 | 1 | 0 | 0 | 0 | ok |
+| startup-reels-lab | `os/altego/startup-reels-lab/hypotheses.json` | 2026-10-07 | 7 | 30 | 7 | 5 | 0 | 3 | 13 | 2 | ok |
+| auctus-reels-lab | `os/auctus/reels-lab/hypotheses.json` | 2026-10-13 | 1 | 35 | 9 | 2 | 0 | 1 | 23 | 0 | ok |
 
 Excluded by config: srl:H01b (subset of srl:H01 (identity hooks, brand accounts only, 16.45x n=8); one rule, one slot); srl:H01c (subset of srl:H01 (identity hooks, person-led accounts only, 5.22x n=6); one rule, one slot)
 

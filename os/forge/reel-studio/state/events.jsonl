@@ -29,3 +29,5 @@
 {"ts": "2026-10-14T16:06:48", "event": "order", "brand": "altego", "lane": "meme", "template": "os/altego/content/2026-10-13-reel-templates-v2.md"}
 {"ts": "2026-10-14T16:08:56", "event": "accept", "brand": "altego", "ok": true, "id": "altego-caregivers-burn-out-first-not-because-c381be", "keyword": "steadyhand"}
 {"ts": "2026-10-14T16:12:20", "event": "render", "id": "altego-caregivers-burn-out-first-not-because-c381be", "ok": true, "seconds": 161, "survivors": 0}
+{"ts": "2026-10-14T16:13:11", "event": "gates", "id": "altego-caregivers-burn-out-first-not-because-c381be", "passed": true, "failed": [], "exit": 0}
+{"ts": "2026-10-14T16:13:12", "event": "packet", "id": "altego-caregivers-burn-out-first-not-because-c381be", "brand": "altego", "keyword": "steadyhand", "platform": "instagram"}

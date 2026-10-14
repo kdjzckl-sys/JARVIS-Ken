@@ -131,6 +131,15 @@
    GREEN - Personal (self, money, network, learning)
    ============================================================ */
 
+/* Reading Notebook - Kenneth's own book notes at the vault root */
+.nav-folder-title[data-path="Reading Notebook"] .tree-item-inner,
+.nav-folder-title[data-path^="Reading Notebook/"] .tree-item-inner,
+.nav-file-title[data-path^="Reading Notebook/"] .tree-item-inner {
+  color: var(--jc-personal);
+  font-style: normal;
+}
+.nav-folder-title[data-path="Reading Notebook"] { border-left-color: var(--jc-personal); }
+
 .nav-folder-title[data-path="wiki/raw/agents/berkshire"] .tree-item-inner,
 .nav-folder-title[data-path="wiki/raw/agents/bolt"] .tree-item-inner,
 .nav-folder-title[data-path="wiki/raw/agents/ford"] .tree-item-inner,

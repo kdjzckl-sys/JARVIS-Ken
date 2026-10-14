@@ -7,5 +7,3 @@ Take the free read. It names your archetype. Link in bio.
 (//shipone)
 
 #sagearchetype #knowyourself #innerwork #altego
-
-#sagearchetype #knowyourself #innerwork #altego

@@ -1,0 +1,7 @@
+{
+  "_note": "Reel B (Magician). Low D-minor pad with a slow shimmer, a tight 96 BPM 8th-note pulse (machine-like, a system running), a struck bell on the lever press and a rising three-note figure as each ring lights (scene SFX), kick on each cut.",
+  "pad": [[73.42, 0.065, 0.14], [110.0, 0.035, 0.22], [174.61, 0.02, 0.35], [293.66, 0.01, 0.6]],
+  "kick_amp": 0.85, "kick_lo": 46, "kick_hi": 140,
+  "swell": [293.66, 0.05],
+  "pulse": {"bpm": 96, "div": 2, "notes": [146.83, 146.83, 220.0, 174.61], "amp": 0.05, "decay": 14, "start": 0.0}
+}

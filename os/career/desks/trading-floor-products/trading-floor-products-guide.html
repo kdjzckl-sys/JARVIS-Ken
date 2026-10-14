@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Floor Products Guide</title>
+<style>
+  :root {
+    --ink: #1a1d23;
+    --muted: #5b6270;
+    --rule: #d5d9e0;
+    --accent: #1f3a5f;
+    --accent-soft: #eef2f7;
+    --code-bg: #f4f5f7;
+    --real: #1e6b3a;
+    --real-bg: #e6f2ea;
+    --proxy: #8a5a00;
+    --proxy-bg: #fbf1dc;
+    --illus: #5a4a8a;
+    --illus-bg: #efecf7;
+  }
+  @page {
+    size: Letter;
+    margin: 0.7in 0.75in 0.75in 0.75in;
+    @bottom-left { content: "Trading Floor: what's in our game and how it's built"; font-family: Georgia, serif; font-size: 7.5pt; color: #8a909c; }
+    @bottom-right { content: counter(page); font-family: Georgia, serif; font-size: 8pt; color: #8a909c; }
+  }
+  @page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: Cambria, Georgia, "Times New Roman", serif;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+  .page-break { break-before: page; }
+  h1, h2, h3 { font-family: Cambria, Georgia, serif; color: var(--accent); line-height: 1.2; }
+  h1 { font-size: 20pt; margin: 0 0 4pt; font-weight: normal; letter-spacing: 0.01em; }
+  h2 { font-size: 11.5pt; margin: 14pt 0 5pt; padding-bottom: 2pt; border-bottom: 1px solid var(--rule); break-after: avoid; }
+  h3 { font-size: 10.5pt; margin: 10pt 0 3pt; break-after: avoid; }
+  h2 .n { display: inline-block; min-width: 15pt; color: #fff; background: var(--accent); text-align: center; border-radius: 2pt; font-size: 9pt; padding: 1pt 0; margin-right: 6pt; vertical-align: 1pt; }
+  p { margin: 0 0 6pt; }
+  ul { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin-bottom: 2.5pt; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; font-size: 8.8pt; }
+  code { background: var(--code-bg); padding: 0 2pt; border-radius: 2pt; }
+  .kicker { font-family: Consolas, monospace; font-size: 8pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 4pt; }
+  .lede { font-size: 10.6pt; color: #333a46; margin-bottom: 8pt; }
+  .instruments { background: var(--accent-soft); border-left: 3pt solid var(--accent); padding: 5pt 8pt; font-size: 9.6pt; margin: 6pt 0 4pt; }
+  .formula {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 8.3pt;
+    background: var(--code-bg);
+    border: 1px solid #e3e6eb;
+    border-radius: 3pt;
+    padding: 5pt 8pt;
+    margin: 4pt 0 6pt;
+    white-space: pre-wrap;
+    line-height: 1.5;
+    break-inside: avoid;
+  }
+  .formula .ref, .ref { color: #6b4f9e; }
+  .formula.fx { white-space: normal; padding: 4pt 8pt; }
+  .fx .fl { display: flex; align-items: baseline; gap: 10pt; }
+  .fx .fl .e { flex: 1 1 auto; min-width: 0; white-space: pre-wrap; }
+  .fx .fl .r { flex: 0 0 auto; white-space: nowrap; color: #6b4f9e; font-size: 7.6pt; }
+  figure.solo { width: 86%; margin-left: auto; margin-right: auto; }
+  .ref { font-family: Consolas, monospace; font-size: 8.4pt; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 8.9pt; break-inside: auto; }
+  th, td { text-align: left; vertical-align: top; padding: 3pt 5pt; border-bottom: 1px solid var(--rule); }
+  th { font-weight: bold; color: var(--accent); border-bottom: 1.5px solid var(--accent); font-size: 8.4pt; }
+  tr { break-inside: avoid; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .tag { display: inline-block; font-family: Consolas, monospace; font-size: 7.4pt; letter-spacing: 0.06em; padding: 0.5pt 4pt; border-radius: 2pt; font-weight: bold; white-space: nowrap; }
+  .tag.real { color: var(--real); background: var(--real-bg); }
+  .tag.proxy { color: var(--proxy); background: var(--proxy-bg); }
+  .tag.illus { color: var(--illus); background: var(--illus-bg); }
+  .tag.model { color: #1f3a5f; background: #e3eaf3; }
+  figure { margin: 6pt 0 8pt; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #c9ced6; display: block; }
+  figcaption { font-size: 8.4pt; color: var(--muted); margin-top: 3pt; line-height: 1.4; }
+  .qa { margin: 0 0 6pt; break-inside: avoid; }
+  .qa .q { font-weight: bold; color: #222833; }
+  .qa .a { color: #3a4150; }
+  .qa .q::before { content: "Q  "; color: var(--accent); font-family: Consolas, monospace; }
+  .qa .a::before { content: "A  "; color: #6b4f9e; font-family: Consolas, monospace; font-weight: bold; }
+  .box { border: 1px solid var(--rule); border-radius: 3pt; padding: 6pt 9pt; margin: 6pt 0 8pt; break-inside: avoid; }
+  .box.warn { border-color: #e2c98d; background: #fdf8ec; }
+  .box.note { border-color: #c9d4e4; background: #f5f8fc; }
+  .box h3 { margin-top: 0; }
+  .small { font-size: 8.6pt; color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .noscreen { font-size: 8.8pt; color: var(--muted); font-style: italic; border: 1px dashed #c9ced6; padding: 4pt 8pt; border-radius: 3pt; margin: 4pt 0 8pt; }
+
+  /* cover */
+  .cover { page: cover; height: 11in; padding: 1.25in 0.95in 0.8in; display: flex; flex-direction: column; background: #0f1a2b; color: #e9edf3; }
+  .cover .kicker { color: #8fa3c0; font-size: 9pt; }
+  .cover h1 { color: #ffffff; font-size: 34pt; margin: 8pt 0 10pt; line-height: 1.08; }
+  .cover .sub { font-size: 13pt; color: #c3cedd; max-width: 5.6in; line-height: 1.45; }
+  .cover .meta { margin-top: auto; font-family: Consolas, monospace; font-size: 8.6pt; color: #8fa3c0; line-height: 1.7; border-top: 1px solid #2c3d57; padding-top: 10pt; }
+  .cover .legend { margin-top: 22pt; font-size: 9.5pt; color: #c3cedd; max-width: 6in; }
+  .cover .legend p { margin-bottom: 5pt; }
+  .cover .tag { font-size: 8pt; }
+  .cover .howto { margin-top: 18pt; font-size: 9.5pt; color: #c3cedd; max-width: 6in; }
+  .cover .howto ol { padding-left: 16pt; margin: 4pt 0 0; }
+  .cover .howto li { margin-bottom: 2pt; }
+
+  .overview td { font-size: 8.5pt; }
+  .overview td:first-child { font-weight: bold; color: var(--accent); }
+  svg text { font-family: Georgia, serif; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ COVER -->
+<section class="cover">
+  <div class="kicker">Learning guide · S&amp;T prep · 2026-10-14</div>
+  <h1>Trading Floor<br>Products Guide</h1>
+  <p class="sub">Every product group we actually built into the Trading Floor game: what it is, how the code prices it, what you do with it in the seat, what is real and what is a stand-in, and what a desk interviewer would ask about it.</p>
+
+  <div class="howto">
+    <strong style="color:#fff">Each product section has the same six parts</strong>
+    <ol>
+      <li>What it is, and who trades it on a real desk</li>
+      <li>How the game prices it: model, formula, function name and <span class="mono">file:line</span></li>
+      <li>What the player does in the game, with a screenshot where one exists</li>
+      <li>Real vs proxy vs illustrative inputs</li>
+      <li>Known simplifications</li>
+      <li>Interview angle: two questions with one-line answers</li>
+    </ol>
+  </div>
+
+  <div class="legend">
+    <p><span class="tag real">REAL</span> &nbsp;public market data or a real contract specification</p>
+    <p><span class="tag proxy">PROXY</span> &nbsp;built from real data by an assumption we chose and label in the UI</p>
+    <p><span class="tag illus">ILLUSTRATIVE</span> &nbsp;a made-up but plausible number; no claim about any real name or firm</p>
+  </div>
+
+  <div class="meta">
+    Source of truth: C:\Users\lionelke\Downloads\trading-floor, committed tree 4c36b8d (master).<br>
+    All file:line references are to that tree. lib/engine/metrics.ts has uncommitted edits; its refs are to the committed version.<br>
+    Companion to os/career/desks/2026-10-12-desk-products-guide.pdf (the theory guide). This one is "what is in OUR game and how we built it".<br>
+    Simulation. Not affiliated with any institution named. Paper money.
+  </div>
+</section>
+
+<!-- ============================================================ OVERVIEW -->
+<section class="page-break">
+  <div class="kicker">Overview</div>
+  <h1>Ten product groups, one page</h1>
+  <p class="lede">The game has two modes. The original <strong>floor</strong> (<span class="mono">/</span>) is a cash-equities order book with a market-making seat and an execution seat. The <strong>derivatives desks</strong> (<span class="mono">/desks</span>) add four tabs (Rates, Exotics, Convertibles, XVA) and an RFQ market between named institutions. The table splits the 20 desk instruments into the groups this guide teaches them in.</p>
+
+  <table class="overview">
+    <thead>
+      <tr><th style="width:15%">Product group</th><th style="width:25%">Instruments in the game</th><th style="width:28%">Pricing model</th><th style="width:20%">Main file(s)</th><th class="num" style="width:12%">Tests run*</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1. Cash equities (original floor)</td><td>SPY, AAPL, NVDA, JPM, TSLA, XOM: lit-book market making, buy-side execution, closing cross</td><td>Hidden jump-diffusion fair value; square-root impact on net flow; price-time book; Hawkes flow; Almgren-Chriss benchmark</td><td class="mono">lib/engine/value.ts, book.ts, agents.ts, execution.ts, metrics.ts</td><td class="num">183</td></tr>
+      <tr><td>2. Rates: linear</td><td>SOFR OIS swap, EFFR/SOFR basis swap, FRA</td><td>Bootstrapped single-curve SOFR OIS (proxy curve); par rate = (1 − DF)/annuity</td><td class="mono">lib/desks/curve.ts, rates.ts</td><td class="num">15</td></tr>
+      <tr><td>3. Rates: futures &amp; cash</td><td>SR3/SR1 SOFR futures, 10Y Treasury note future (TY), on-the-run Treasury</td><td>Forward + Ho-Lee convexity; CBOT conversion factor + simple CTD; UST zero curve from H.15</td><td class="mono">rates.ts</td><td class="num">14</td></tr>
+      <tr><td>4. Rates: volatility</td><td>Caps/floors, European swaptions</td><td>Black-76 per caplet; Black-76 on the forward swap rate with the annuity as numeraire</td><td class="mono">rates.ts, equity.ts</td><td class="num">11</td></tr>
+      <tr><td>5. Equity vanillas</td><td>Index options, index futures</td><td>Black-Scholes-Merton with dividend yield; cost-of-carry future</td><td class="mono">equity.ts</td><td class="num">9</td></tr>
+      <tr><td>6. Exotics: closed form</td><td>Barriers (8 types), cash digitals, floating lookbacks; quanto in the library only</td><td>Reiner-Rubinstein + BGK daily shift; BS digital; Goldman-Sosin-Gatto; quanto drift</td><td class="mono">exotics.ts</td><td class="num">20</td></tr>
+      <tr><td>7. Exotics: Monte Carlo</td><td>Arithmetic Asian, phoenix autocallable note</td><td>MC with Kemna-Vorst geometric control variate; MC autocall with par-coupon solve</td><td class="mono">exotics.ts</td><td class="num">14</td></tr>
+      <tr><td>8. Convertibles</td><td>Convertible bond, convert-arb package, capped call (issuer stock as hedge only)</td><td>CRR binomial tree with Tsiveriotis-Fernandes cash/equity split; BS call spread</td><td class="mono">converts.ts</td><td class="num">18</td></tr>
+      <tr><td>9. Credit</td><td>Issuer CDS (100/500bp standard coupons)</td><td>Flat hazard from the credit triangle; premium and protection legs</td><td class="mono">credit.ts</td><td class="num">5</td></tr>
+      <tr><td>10. XVA</td><td>CVA, DVA, FVA on every OTC client trade; CSA threshold and MPoR</td><td>EE/ENE by full revaluation on simulated paths; PD from CDS hazard</td><td class="mono">xva.ts, quote.ts</td><td class="num">9</td></tr>
+      <tr><td style="color:var(--muted)">Shared plumbing</td><td>Normal CDF, product registry, product cards, the RFQ game</td><td>n/a</td><td class="mono">math.ts, products.ts, cards.ts, game.ts</td><td class="num">12</td></tr>
+    </tbody>
+  </table>
+  <p class="small">* Vitest, committed tree, 2026-10-13 clean-worktree run: 310/310 (183 engine + 127 desks); desk tests attributed to groups by test name. The 3 desk files declare 54 <code>it(</code> calls that execute as 127 because loops run checks per instrument, per desk and per seat (per-file detail on the last page). Not re-run for this guide.</p>
+</section>
+
+<!-- ============================================================ HOW A TRADE WORKS -->
+<section class="page-break">
+  <div class="kicker">Before the sections</div>
+  <h1>How one trade works on the desks</h1>
+  <p class="lede">Every derivatives section below plugs into the same machinery. Learn it once here; each section then only covers what is specific to its products.</p>
+
+  <svg viewBox="0 0 700 92" width="100%" role="img" aria-label="RFQ cycle: client RFQ, dealer quote, accept or walk, dealer hedges, market moves a day, P&amp;L and risk">
+    <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f3a5f"/></marker></defs>
+    <g font-size="10.5" fill="#1a1d23">
+      <rect x="2" y="14" width="98" height="56" rx="4" fill="#eef2f7" stroke="#1f3a5f"/><text x="51" y="37" text-anchor="middle">Client RFQ</text><text x="51" y="53" text-anchor="middle" font-size="8.5" fill="#5b6270">to 1–5 dealers</text>
+      <rect x="120" y="14" width="118" height="56" rx="4" fill="#eef2f7" stroke="#1f3a5f"/><text x="179" y="33" text-anchor="middle">Dealer quote</text><text x="179" y="49" text-anchor="middle" font-size="8.5" fill="#5b6270">mid ± bid/offer</text><text x="179" y="61" text-anchor="middle" font-size="8.5" fill="#5b6270">± XVA on client credit</text>
+      <rect x="258" y="14" width="104" height="56" rx="4" fill="#eef2f7" stroke="#1f3a5f"/><text x="310" y="33" text-anchor="middle">Best quote wins</text><text x="310" y="49" text-anchor="middle" font-size="8.5" fill="#5b6270">if inside client's</text><text x="310" y="61" text-anchor="middle" font-size="8.5" fill="#5b6270">walk-away level</text>
+      <rect x="382" y="14" width="96" height="56" rx="4" fill="#eef2f7" stroke="#1f3a5f"/><text x="430" y="37" text-anchor="middle">Hedge</text><text x="430" y="53" text-anchor="middle" font-size="8.5" fill="#5b6270">DV01 / delta, cleared</text>
+      <rect x="498" y="14" width="88" height="56" rx="4" fill="#eef2f7" stroke="#1f3a5f"/><text x="542" y="37" text-anchor="middle">Next day</text><text x="542" y="53" text-anchor="middle" font-size="8.5" fill="#5b6270">market moves</text>
+      <rect x="606" y="14" width="92" height="56" rx="4" fill="#1f3a5f" stroke="#1f3a5f"/><text x="652" y="37" text-anchor="middle" fill="#fff">P&amp;L + risk</text><text x="652" y="53" text-anchor="middle" font-size="8.5" fill="#c3cedd">DV01 Δ Γ vega CS01</text>
+    </g>
+    <g stroke="#1f3a5f" stroke-width="1.4" marker-end="url(#ar)">
+      <line x1="100" y1="42" x2="118" y2="42"/><line x1="238" y1="42" x2="256" y2="42"/><line x1="362" y1="42" x2="380" y2="42"/><line x1="478" y1="42" x2="496" y2="42"/><line x1="586" y1="42" x2="604" y2="42"/>
+    </g>
+  </svg>
+
+  <h2>The product contract</h2>
+  <p>Each instrument is one object in a registry (<span class="ref">products.ts:78 ProductDef</span>). Parameters always describe the trade from the <em>client's</em> side ("pays fixed", "buys the cap"). The object supplies <code>value</code> (PV to the client, $), <code>mid</code> (model fair value in the market's quote convention: a swap rate, a futures price, bp upfront, % of face), <code>apply</code> (books a quote and returns the upfront cash), <code>baseSpread</code> (the desk's usual half bid/offer), and for OTC trades <code>revalue</code> (the trade's value at a future date under simulated factors, which XVA needs). At the model mid a trade is worth exactly zero to the client on day one; a test checks this for all 20 instruments.</p>
+
+  <h2>The quote</h2>
+  <div class="formula fx"><div class="fl"><span class="e">slope  = d(client day-one P&amp;L) / d(quote)        exact, PV is linear in the quote</span><span class="r">products.ts:1126 quoteSlope</span></div><div class="fl"><span class="e">xvaQ   = (CVA + FVA) / |slope|                      $ charge in quote units</span><span class="r">quote.ts:102</span></div><div class="fl"><span class="e">quote  = mid − sign(slope) · (spreadQ + xvaQ)        always moves against the client</span><span class="r">quote.ts:103 makeQuote</span></div></div>
+  <p>So the same dollar XVA charge widens a swap rate, raises an option premium, or lowers an autocall coupon. The quote waterfall in the UI (<span class="ref">components/desks/Waterfall.tsx:12</span>) shows mid, then bid/offer, CVA, FVA, each bar sized in quote units.</p>
+
+  <h2>Who wins the RFQ</h2>
+  <p>On a sell-side seat, an AI client (<span class="ref">game.ts:341 inboundRfq</span>) sends an RFQ built from a template with a reason ("Turn floating-rate borrowing into fixed") to you plus 2–4 AI dealers. AI dealers quote with a random bid/offer multiplier of 0.8–1.7× the desk's usual and their own credit terms. The client's walk-away level is <code>|slope| · baseSpread · U(1.5, 3.5) + max(0, competitor XVA) · U(1.1, 1.5)</code> <span class="ref">game.ts:374</span>. It takes the lowest-cost quote if that is inside its level, otherwise it passes; the cover (second-best) is logged <span class="ref">game.ts:395 sendQuote</span>. Open RFQs expire after two days <span class="ref">game.ts:634</span>. On a buy-side seat you build the RFQ, pick which dealers compete, see every quote with its bid/offer and XVA in dollars, and accept or reject <span class="ref">game.ts:445 sendRfq, :457 acceptQuote</span>.</p>
+
+  <h2>Risk, hedging, P&amp;L, and the market clock</h2>
+  <ul>
+    <li><strong>Risk by bump-and-reprice</strong> <span class="ref">products.ts:1085 risk</span>: DV01 = (PV(−1bp) − PV(+1bp))/2 on a parallel shift of both curves (positive = long duration); index and issuer delta and gamma from ±1% spot bumps (gamma reported as change in delta per 1% move); vega = PV(all vols +1pt) − PV; CS01 = PV(issuer spread +1bp) − PV.</li>
+    <li><strong>Hedge buttons</strong> <span class="ref">game.ts:518 hedge</span> trade on "the street", cleared, at mid plus 0.5× the desk's usual half spread: DV01 with a 5Y SOFR OIS swap, index delta with front index futures, issuer delta with issuer stock.</li>
+    <li><strong>P&amp;L</strong> <span class="ref">game.ts:585 tradePnl, :599 pnl</span>: each trade is marked at model value minus upfront. On the dealer seat the XVA charged at trade is held as a reserve, so P&amp;L = mark-to-market − XVA reserve; what is left is your bid/offer plus market moves.</li>
+    <li><strong>Next day</strong> <span class="ref">game.ts:618 advanceDay</span> (or Run market, one day every 3.5 s): the rates curve shifts in parallel by N(0, 0.009·√(1/252)) ≈ 5.7bp s.d.; index and issuer stock follow driftless GBM at 18% and 35% vol; the issuer credit spread is multiplied by a lognormal factor with 40% vol; all vols shift together by an AR(1) process (0.97 persistence, 0.4 vol-pt shocks, clamped to −8/+15 pts). All shocks are independent.</li>
+  </ul>
+
+  <div class="box warn">
+    <h3>Read this before any section: trades do not age</h3>
+    <p style="margin:0">The day counter moves market factors only. A 5Y swap booked on day 0 is still valued as a 5Y swap on day 20 (<span class="ref">game.ts:308 envOf</span> never rolls time). So there is no theta, no carry or roll-down, no coupon or fixing accrual, no autocall observation or option expiry during play, and no default events. One consequence worth noticing: a long-gamma book (long options, convert arb) earns gamma P&amp;L from daily moves and re-hedges without ever paying theta for it, so the game flatters long optionality.</p>
+  </div>
+
+  <h2>The 20 desk instruments by tab</h2>
+  <table>
+    <thead><tr><th>Tab</th><th>RFQ-able instruments</th><th>Venue (decides whether XVA applies)</th></tr></thead>
+    <tbody>
+      <tr><td>Rates</td><td>SOFR OIS swap · SOFR future · 10Y Treasury future · on-the-run Treasury · EFFR/SOFR basis · FRA · cap/floor · swaption</td><td>OTC: swap, basis, FRA, cap/floor, swaption. Exchange: SOFR and TY futures. Security: Treasury.</td></tr>
+      <tr><td>Exotics</td><td>Index option · index future · barrier · digital · Asian · autocallable · lookback</td><td>All OTC except the index future (exchange).</td></tr>
+      <tr><td>Convertibles</td><td>Convertible bond · convert-arb package · capped call · issuer CDS (+ issuer stock, hedge only)</td><td>OTC: capped call, CDS. Security: CB, convert arb, stock.</td></tr>
+      <tr><td>XVA</td><td>No new instrument: it prices and holds the counterparty risk of every OTC trade above</td><td>n/a</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Registry: <span class="ref">lib/desks/products.ts:1024 PRODUCTS</span>. Desk tabs: <span class="ref">components/desks/DeskFloor.tsx:35</span>.</p>
+
+  <figure class="solo">
+    <img src="assets/desks-setup-1440.png" alt="Derivatives desks seat picker with sell side and buy side institutions">
+    <figcaption>Seat picker (<span class="mono">app/desks/page.tsx</span>). Five dealers on the sell side, six clients on the buy side, each with an illustrative 5Y CDS spread and CSA flag. Rates come Live (NY Fed + FRED, fetched now) or from the snapshot dated 2026-10-08, shown in amber.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ 1 CASH EQUITIES -->
+<section class="page-break">
+  <div class="kicker">Section 1 · The original floor</div>
+  <h1>Cash equities: market making and execution</h1>
+  <p class="instruments">In the game: six names (SPY, AAPL, NVDA, JPM, TSLA, XOM) on one shared limit order book. Two player seats: the sell-side market maker and the buy-side execution trader. Also the Nasdaq-style closing cross. Route <span class="mono">/</span>.</p>
+
+  <h2><span class="n">1</span>What it is</h2>
+  <p>A lit order book where buyers and sellers rest limit orders by price, then by time. A market maker posts a bid and an offer, earns the spread and exchange rebates from uninformed flow, and loses to traders who know where the price is going (adverse selection). An execution trader has a parent order to buy or sell and is judged on implementation shortfall: how far the average fill was from the mid at the moment of the decision.</p>
+  <p>Real desks: electronic market makers and designated market makers on the sell side; bank cash-equity and program-trading desks; buy-side execution desks at asset managers working orders through algos.</p>
+
+  <h2><span class="n">2</span>How the game prices it</h2>
+  <p>There is no "pricing" in the derivatives sense. There is a hidden fair value the market is discovering, and a modelled book around it.</p>
+  <div class="formula fx"><div class="fl"><span class="e">Fair value (hidden)   log-price jump-diffusion; σ_sec = annual Parkinson vol / √(252·6.5·3600)</span><span class="r"></span></div><div class="fl"><span class="e">                      vol regime: OU in log space, κ = 0.02/s, vol-of-vol 0.06, clamp [0.35, 4]</span><span class="r">value.ts:151 step</span></div><div class="fl"><span class="e">Impact (sqrt law)     impact_log = sign(Q) · Y · σ_daily · √( min(1, |Q| / ADV) ),  Y = 0.8</span><span class="r">value.ts:23, :125</span></div><div class="fl"><span class="e">                      Q = net signed volume, decayed with a 180 s half-life</span><span class="r">value.ts:30, :162</span></div><div class="fl"><span class="e">Live / Replay         fair value pulled to the real print each step by (1 − e^(−dt/2.5)) plus noise:</span><span class="r"></span></div><div class="fl"><span class="e">                      a Brownian bridge, not a straight line</span><span class="r">value.ts:164-179</span></div></div>
+  <p>Computing impact once on the decayed <em>net</em> flow makes it split-invariant: chopping a parent into 100 clips does not cost ten times one block, which is what a per-trade √size rule would wrongly teach.</p>
+  <ul>
+    <li><strong>Book</strong>: price-time priority, integer ticks, FIFO per level, 0.5% price collar on marketable orders, self-trade prevention by owner <span class="ref">book.ts:13 OrderBook, :320 COLLAR_PCT</span>.</li>
+    <li><strong>Flow</strong>: noise, informed (sees fair value early), momentum, rival market makers, a designated market maker, institutional parent orders <span class="ref">agents.ts:155, :204, :253, :299, :386</span>. Arrivals are self-exciting (Hawkes α = 0.30, β = 0.60, branching 0.5) <span class="ref">agents.ts:99-101</span>; resting orders cancel at a hazard of 0.16/s at the touch.</li>
+    <li><strong>Market-maker scoreboard</strong> <span class="ref">metrics.ts:75 computePnl</span>: spread capture (edge vs mid at the fill) + adverse selection (what the mid did over the next 30 s) + inventory (residual), reconciling exactly to gross P&amp;L; maker-taker fees sit outside. The risk score is a session t-stat, not an annualised Sharpe <span class="ref">metrics.ts:261</span>.</li>
+    <li><strong>Execution scoreboard</strong> <span class="ref">metrics.ts:201 computeShortfall</span>: shortfall bps = (avg fill − arrival mid, signed by side) × qty / arrival notional × 10⁴. Benchmarked against immediate, TWAP and Almgren-Chriss on the realised tape: remaining x(t) = X·sinh(κ(T−t))/sinh(κT) <span class="ref">execution.ts:36</span>, with urgency κ = min(8, 1.2 + 14σ_daily + 22·participation) <span class="ref">execution.ts:161</span>.</li>
+    <li><strong>Close</strong>: imbalance feed from 15:50, MOC cutoff 15:55, LOC cutoff 15:58, single-price cross at 16:00 maximising matched shares, heavy side rationed pro-rata <span class="ref">auction.ts:35-37, :193 runCross</span>.</li>
+  </ul>
+
+  <h2><span class="n">3</span>What the player does</h2>
+  <p>Keyboard-first order entry (<code>B</code>/<code>S</code> cross, <code>J</code>/<code>K</code> join the touch, <code>Q</code> post the two-sided quote, <code>F</code> flatten, <code>C</code> cancel all). Position and drawdown limits are set before the open; breaching them flattens you or pulls your line. The two seats trade on the same book, so your execution orders are flow your market-making desk has to price. The debrief reveals the hidden fair value, re-runs the same seed at six quoting widths (counterfactual), lets you retrade the identical tape, and drills short reps ("Read the flow", "Get flat"). Progress compares older vs newer sessions on per-share conduct, gated by Welch t &gt; 2.</p>
+  <p class="noscreen">No screenshot of the original floor exists in the 2026-10-12 run folder; only the derivatives desks were captured.</p>
+
+  <h2><span class="n">4</span>Real vs illustrative</h2>
+  <table>
+    <tr><td><span class="tag real">REAL</span></td><td>The price path in Live (Yahoo 1-minute last prints via <span class="mono">app/api/market</span>) and Replay (a real session's 1-minute path, compressed). Calibration: one year of daily bars per name gives vol, volume and a spread floor (<span class="mono">npm run bars</span> → <span class="mono">data/instruments.json</span>). Realism thresholds: measured from LOBSTER AAPL 2012-06-21 (400,391 events), with INTC and GOOG cross-checks.</td></tr>
+    <tr><td><span class="tag model">MODELLED</span></td><td>The book, queue position, every other participant, impact, and the whole price in Simulated mode. No free feed gives depth or queue position, so the book has to be simulated even when the price is real.</td></tr>
+  </table>
+
+  <h2><span class="n">5</span>Known simplifications</h2>
+  <ul>
+    <li>One book stands in for the market; no venue fragmentation or routing.</li>
+    <li>The realism harness misses one check: SPY's fitted per-trade impact exponent is 0.927 against a pass band of (0, 0.85). The other five names are 0.53–0.80. Trade-sign autocorrelation at lag 1 is 0.28 against a real 0.7–0.9 (orders sweep fewer levels here), a documented residual.</li>
+    <li>Two harness checks (intraday U-shape, impact exponent) measure mechanisms that were partly imposed, so they confirm wiring rather than independently validate the model (README).</li>
+    <li>Execution benchmarks are counterfactual on the realised path; they do not re-simulate the feedback of your own trading. κ is a heuristic urgency, not a calibrated λσ²/η.</li>
+    <li>On a real tape no headlines are printed; news jumps exist only in Simulated mode.</li>
+  </ul>
+
+  <h2><span class="n">6</span>Interview angle</h2>
+  <div class="qa"><div class="q">Your market-making P&amp;L is positive but adverse selection was large. Good day?</div><div class="a">Not necessarily: the job is spread capture net of adverse selection; positive P&amp;L from inventory is market direction, not edge.</div></div>
+  <div class="qa"><div class="q">Does slicing a big order into many small ones reduce its permanent impact?</div><div class="a">Roughly no: the square-root law ties permanent impact to the total metaorder, Y·σ·√(Q/V); slicing cuts temporary impact and signalling, not the √Q part.</div></div>
+</section>
+
+<!-- ============================================================ 2 RATES LINEAR -->
+<section class="page-break">
+  <div class="kicker">Section 2 · Rates desk</div>
+  <h1>Rates I: the curves and linear swaps</h1>
+  <p class="instruments">In the game: <strong>SOFR OIS swap</strong> (2/5/10/30Y, pay or receive fixed), <strong>EFFR/SOFR basis swap</strong> (1/2/5/10Y), <strong>FRA</strong> (1×4, 3×6, 6×9, 12×15). Rates tab.</p>
+
+  <h2><span class="n">1</span>What it is</h2>
+  <p>An OIS swap exchanges a fixed rate for daily-compounded SOFR on a notional; it is the standard way to add or remove duration without buying bonds. A basis swap exchanges two floating rates (here EFFR plus a spread against SOFR) to match assets and liabilities that reset off different overnight rates. A FRA locks a simple rate for a future period and settles in cash at the start.</p>
+  <p>Real desks: linear rates / swaps flow desks at dealers. Clients: corporates paying fixed to hedge floating debt, asset managers and LDI funds receiving fixed for duration, hedge funds expressing curve views.</p>
+
+  <h2><span class="n">2</span>How the game prices it</h2>
+  <div class="formula fx"><div class="fl"><span class="e">Curve        zero rates z(t) on knots, linear in z, flat beyond ends; DF(t) = e^(−z(t)·t)</span><span class="r">curve.ts:11, :31</span></div><div class="fl"><span class="e">UST curve    bootstrap H.15 par yields, semiannual, bond-equivalent</span><span class="r">curve.ts:93, :195</span></div><div class="fl"><span class="e">SOFR curve   pillars = UST par yield + s,  s = SOFR fixing − 1M bill yield (−27bp on 2026-10-08)</span><span class="r"></span></div><div class="fl"><span class="e">             + overnight knot DF = 1/(1 + SOFR/360); annual, ACT/360</span><span class="r">curve.ts:191-209 buildCurves</span></div><div class="fl"><span class="e">Bootstrap    DF(t_n) = (1 − k·Σ_{i&lt;n} τ_i·DF(t_i)) / (1 + k·τ_n),  k = par rate at t_n</span><span class="r">curve.ts:134-135</span></div><div class="fl"><span class="e">&nbsp;</span></div><div class="fl"><span class="e">Annuity      A = Σ τ_i · DF(t_i)</span><span class="r">curve.ts:67</span></div><div class="fl"><span class="e">Par rate     K* = (DF(start) − DF(end)) / A</span><span class="r">curve.ts:79</span></div><div class="fl"><span class="e">IRS          PV_payer = N · [ (DF(start) − DF(end)) − K · A ]      annual fixed vs compounded SOFR</span><span class="r">rates.ts:175 irs</span></div><div class="fl"><span class="e">Basis        PV_recvEFFR = N · Σ τ_i · (b + s) · DF(t_i),  b = EFFR − SOFR;  par spread = −b</span><span class="r">rates.ts:199 basisSwap</span></div><div class="fl"><span class="e">FRA          PV = N · τ · (F − K) · DF(end),  F = forward on the SOFR curve</span><span class="r">rates.ts:226 fra</span></div></div>
+  <p>Single-curve: SOFR both projects and discounts, so a float leg is worth DF(start) − DF(end). Quotes are in % (swap, FRA) or bp (basis). The desk's usual half bid/offer is 0.25bp on swaps under 10Y and 0.35bp at 10Y and over <span class="ref">products.ts:235</span>, 0.25bp on the basis and 0.5bp on FRAs. For XVA, the remaining legs are revalued on a rolled and shifted curve at each simulated date <span class="ref">products.ts:198 swapFrom</span>.</p>
+
+  <h2><span class="n">3</span>What the player does</h2>
+  <p><strong>Dealer seat.</strong> Clients call with a reason: corporates and Blackstone pay fixed 5Y or 10Y, PIMCO and BlackRock receive 10Y or 30Y, hedge funds go either way <span class="ref">game.ts:95-104</span>. The ticket shows par rate, annuity and PV01 per $1mm, the client's credit (CDS, CSA), a bid/offer slider (0–3× the desk's usual) and the waterfall. Win it and the trade lands in the risk book with its DV01; the Hedge button buys or sells a cleared 5Y OIS swap sized to flatten DV01, rounded to $1mm <span class="ref">game.ts:523-529</span>. <strong>Client seat.</strong> Build the RFQ, choose which dealers compete, and compare quotes on bid/offer, XVA and total cost against mid.</p>
+  <div class="two">
+  <figure>
+    <img src="assets/rates-client-1440.png" alt="Client seat: corporate treasurer pays fixed on a 5Y SOFR OIS swap, five dealer quotes">
+    <figcaption>Client seat, corporate treasurer (180bp CDS, no CSA) pays fixed 5Y SOFR OIS $100mm. Mid 4.7200%; best quote Goldman Sachs 4.7385%. The 1.85bp is 0.20bp bid/offer ($8,957), 1.82bp CVA ($80.8k) and −0.17bp FVA (−$7,733): for an uncollateralised corporate, credit is most of the price. DV01 −$45,641; the log shows the dealer selling 1,826 SR3 against it ($45,641 ÷ $25).</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/rates-dealer-1440.png" alt="Dealer seat: Citadel asks to pay a 1x4 FRA">
+    <figcaption>Dealer seat, JPMorgan. Citadel (CSA, $0 threshold) pays a 1×4 FRA $500mm. Mid 4.0078%, quote 4.0129%: 0.50bp bid/offer ($6,253) and only $49 of CVA, because the FRA settles in a month and Citadel posts collateral.</figcaption>
+  </figure>
+  </div>
+
+  <h2><span class="n">4</span>Real vs illustrative</h2>
+  <table>
+    <tr><td><span class="tag real">REAL</span></td><td>SOFR and EFFR fixings (NY Fed markets API) and Treasury par yields DGS1MO…DGS30 (FRED, H.15), each leg shown with its own date. If Live is off or a leg fails, the dated 2026-10-08 snapshot fills it with an amber notice; it is never shown as live.</td></tr>
+    <tr><td><span class="tag proxy">PROXY</span></td><td>The SOFR OIS curve. There is no free SOFR swap curve, so it is the Treasury curve shifted by the measured SOFR − 1M-bill spread. The EFFR/SOFR basis is today's fixing gap (+1bp on 10-08), held flat at every tenor.</td></tr>
+    <tr><td><span class="tag illus">ILLUSTRATIVE</span></td><td>Every institution's CDS spread, funding spread and CSA terms.</td></tr>
+  </table>
+
+  <h2><span class="n">5</span>Known simplifications</h2>
+  <ul>
+    <li>The proxy imposes the same −27bp UST-to-SOFR spread at every tenor; real swap spreads vary by tenor, so swap-spread trades cannot be learned here.</li>
+    <li>Model-time schedules: ACT/360 as a 365/360 multiplier on year fractions; no business-day calendar, payment lag or fixing lag.</li>
+    <li>Rates move by one parallel factor only, so steepeners and flatteners carry no P&amp;L, and the single 5Y hedge leaves curve (key-rate) risk the panel cannot show.</li>
+    <li>Trades don't age (no carry or roll-down). On the client seat the AI dealer's hedge is a log line only; it is not booked.</li>
+  </ul>
+
+  <h2><span class="n">6</span>Interview angle</h2>
+  <div class="qa"><div class="q">You receive fixed on a 10Y swap with a corporate and no CSA. When is your exposure largest?</div><div class="a">Mid-life: it is zero at inception (at par), grows as rates diffuse, then shrinks as cash flows run off, the humped EE profile the XVA test checks.</div></div>
+  <div class="qa"><div class="q">Rough DV01 of $100mm 5Y SOFR OIS?</div><div class="a">About notional × annuity × 1bp, roughly $45k here (the game shows $45,641).</div></div>
+</section>
+
+<!-- ============================================================ 3 RATES FUTURES -->
+<section class="page-break">
+  <div class="kicker">Section 3 · Rates desk</div>
+  <h1>Rates II: futures and cash Treasuries</h1>
+  <p class="instruments">In the game: <strong>SOFR futures</strong> (eight quarterly SR3 contracts from the next IMM date, three monthly SR1), the <strong>10Y Treasury note future (TY)</strong> with a five-bond deliverable basket, and the <strong>on-the-run Treasury</strong> (2/5/10/30Y). Rates tab.</p>
+
+  <h2><span class="n">1</span>What it is</h2>
+  <p>A SOFR future settles to 100 minus the SOFR rate over its reference period (SR3: compounded over an IMM quarter; SR1: a month's average). It is the exchange-traded way to bet on or hedge the path of the Fed. A Treasury note future lets the short deliver any eligible note, scaled by a conversion factor, so it trades off the cheapest-to-deliver (CTD) bond. The on-the-run Treasury is the benchmark cash bond for its maturity.</p>
+  <p>Real desks: STIR (short-term interest rate) futures traders, Treasury market makers at primary dealers, basis traders (cash vs futures), hedge funds running the basis trade, asset managers using futures as a duration overlay.</p>
+
+  <h2><span class="n">2</span>How the game prices it</h2>
+  <div class="formula fx"><div class="fl"><span class="e">SOFR future   F = forward over [t₁, t₂];  CA = ½ · σ² · t₁ · t₂  (Ho-Lee, σ = 90bp normal)</span><span class="r"></span></div><div class="fl"><span class="e">              price = 100 − 100 · (F + CA)</span><span class="r">rates.ts:33 sofrFuture</span></div><div class="fl"><span class="e">              $ per bp per contract: SR3 $25, SR1 $41.67</span><span class="r">rates.ts:23</span></div><div class="fl"><span class="e">              P&amp;L = contracts × Δprice × 100 × $/bp</span><span class="r">products.ts:460</span></div><div class="fl"><span class="e">&nbsp;</span></div><div class="fl"><span class="e">Bond          dirty = Σ CF_i · DF_UST(t_i);  clean = dirty − accrued;  YTM by Brent, semiannual</span><span class="r">rates.ts:65 bond</span></div><div class="fl"><span class="e">Conv. factor  CME formula: price per $1 at a 6% yield, maturity rounded down to whole quarters</span><span class="r">rates.ts:85 conversionFactor</span></div><div class="fl"><span class="e">TY future     fwd dirty = dirty·(1 + repo·t_D·365/360) − Σ coupons before delivery, carried at repo</span><span class="r"></span></div><div class="fl"><span class="e">              fwd clean = fwd dirty − accrued at delivery</span><span class="r"></span></div><div class="fl"><span class="e">              futures price = min_i  fwdClean_i / CF_i      (the argmin is the CTD)</span><span class="r">rates.ts:125 treasuryFuture</span></div><div class="fl"><span class="e">              implied repo = ((F·CF + AI_D + coupons) / dirty − 1) / (t_D · 365/360)</span><span class="r"></span></div><div class="fl"><span class="e">              gross basis = clean − F·CF;  net basis = fwdClean − F·CF  (= 0 for the CTD)</span><span class="r">rates.ts:141-158</span></div><div class="fl"><span class="e">              P&amp;L = contracts × Δprice × $1,000</span><span class="r">products.ts:497</span></div><div class="fl"><span class="e">On-the-run   coupon = par yield rounded down to 1/8%, like an auction; quoted clean</span><span class="r">products.ts:191</span></div></div>
+  <p>Example: a contract starting two years out carries CA = ½ × 0.009² × 2 × 2.25 ≈ 1.8bp. SR3 contract codes start on IMM Wednesdays after the valuation date <span class="ref">products.ts:141 sofrContracts</span>; the front TY is the next Mar/Jun/Sep/Dec at least a month out, delivery from the 1st <span class="ref">products.ts:170 tyContract</span>. Half bid/offer: 0.0025 in price on SOFR futures, 1/128 on TY, 1/64 (10Y and 30Y) or 1/128 on cash Treasuries.</p>
+
+  <h2><span class="n">3</span>What the player does</h2>
+  <p>SOFR futures RFQs come from Citadel, Bridgewater and PIMCO ("Position for more cuts than the curve prices"); TY from PIMCO, BlackRock and Citadel ("Extend portfolio duration with a futures overlay"); cash Treasuries from BlackRock and PIMCO <span class="ref">game.ts:105-122</span>. The ticket shows the forward, the convexity adjustment and $/bp for SOFR futures; for TY, the CTD with its conversion factor, its implied repo against the repo rate, and every basket bond's net basis in 32nds and its implied repo. These are exchange-traded or cash securities, so the XVA lines read zero and the note says why. The risk book shows DV01 only.</p>
+  <p class="noscreen">No screenshot of a futures or Treasury ticket exists. The SR3 hedge appears as a log line in the Section 2 client screenshot.</p>
+
+  <h2><span class="n">4</span>Real vs illustrative</h2>
+  <table>
+    <tr><td><span class="tag real">REAL</span></td><td>H.15 yields behind the UST curve; contract specs ($25/bp SR3, $1,000/pt TY on $100k face); the CME conversion-factor formula; IMM-date contract calendar.</td></tr>
+    <tr><td><span class="tag proxy">PROXY</span></td><td>Term repo to delivery = the overnight SOFR fixing (<span class="ref">env.ts:61</span>).</td></tr>
+    <tr><td><span class="tag illus">ILLUSTRATIVE</span></td><td>The TY basket: five representative notes (3.875% 6.9y, 4% 7.4y, 4.25% 8.1y, 4.5% 8.9y, 4.625% 9.6y), not the CBOT-published list (<span class="ref">products.ts:183</span>). The 90bp normal vol used for convexity.</td></tr>
+  </table>
+
+  <h2><span class="n">5</span>Known simplifications</h2>
+  <ul>
+    <li>The short's delivery options (timing, wildcard, quality/switch) are ignored, so the CTD's net basis is exactly zero; in reality it is positive, the value of those options.</li>
+    <li>SR1 is priced with the compounded forward, not an arithmetic monthly average.</li>
+    <li>The on-the-run is priced on its own bootstrapped curve, so it is never rich or cheap: no on-the-run premium and no specials repo.</li>
+    <li>Repo is flat to delivery; no settlement lag on bonds; accrual uses a model schedule built back from maturity.</li>
+  </ul>
+
+  <h2><span class="n">6</span>Interview angle</h2>
+  <div class="qa"><div class="q">Why does a SOFR futures rate sit above the forward rate for the same period?</div><div class="a">Daily margining: the short gains when rates rise and reinvests at higher rates, a convexity bias; Hull's Ho-Lee adjustment is ½σ²t₁t₂, about 1.8bp two years out at 90bp vol.</div></div>
+  <div class="qa"><div class="q">How do you pick the cheapest-to-deliver?</div><div class="a">The bond with the highest implied repo (equivalently lowest forward price ÷ conversion factor); with no delivery options its net basis is zero.</div></div>
+</section>
+
+<!-- ============================================================ 4 RATES VOL -->
+<section class="page-break">
+  <div class="kicker">Section 4 · Rates desk</div>
+  <h1>Rates III: caps, floors and swaptions</h1>
+  <p class="instruments">In the game: <strong>SOFR cap/floor</strong> (1/2/3/5Y, quarterly caplets) and the <strong>European swaption</strong> (3M/1Y/2Y/5Y expiry into 2/5/10Y swaps, payer or receiver, physically settled). Rates tab.</p>
+
+  <h2><span class="n">1</span>What it is</h2>
+  <p>A cap is a strip of quarterly options, each paying max(SOFR fixing − strike, 0) × τ × notional; a floor pays the other way. A swaption is the right, at expiry, to enter a swap at the strike rate: a payer swaption pays fixed (gains if rates rise), a receiver receives fixed.</p>
+  <p>Real desks: rates options (vol) desks. Clients: corporates and private-equity sponsors capping floating-rate debt, banks and asset managers flooring floating-rate assets, mortgage hedgers and liability managers buying swaptions for convexity, hedge funds trading vol.</p>
+
+  <h2><span class="n">2</span>How the game prices it</h2>
+  <div class="formula fx"><div class="fl"><span class="e">Black-76      c = F·N(d₁) − K·N(d₂),  d₁ = [ln(F/K) + ½σ²t] / (σ√t),  d₂ = d₁ − σ√t   (undiscounted)</span><span class="r">equity.ts:67 black76</span></div><div class="fl"><span class="e">Cap/floor     PV = Σ_{i≥2} N · τ_i · DF(t_i) · Black76(F_i, K, t_{i−1}, σ_cap)</span><span class="r"></span></div><div class="fl"><span class="e">              first period skipped: it is already fixed at trade</span><span class="r">rates.ts:250 capFloor</span></div><div class="fl"><span class="e">Swaption      PV = N · A(T_e, T_e + n) · Black76(S_fwd, K, T_e, σ_sw)</span><span class="r"></span></div><div class="fl"><span class="e">              S_fwd = forward par swap rate, A = forward annuity (annual, ACT/360)</span><span class="r">rates.ts:279 swaption</span></div><div class="fl"><span class="e">Vols          σ_cap = 22%, σ_sw = 20% lognormal, flat</span><span class="r">env.ts:49-50</span></div><div class="fl"><span class="e">Quote         bp upfront of notional = 10⁴ · PV / N</span><span class="r"></span></div><div class="fl"><span class="e">Half spread   max(0.25bp cap | 0.5bp swaption,  ½ × vega per vol point in bp)</span><span class="r">products.ts:360, :399</span></div></div>
+  <p>The library also has a Bachelier (normal-vol) pricer (<span class="ref">equity.ts:76</span>) that both functions accept, but the game always calls Black. For XVA, a cap is revalued caplet by caplet with fixed caplets at intrinsic (<span class="ref">products.ts:317 capFrom</span>). A swaption path is exercised at the first exposure date on or after expiry if the underlying swap is in the money, and from then on it is a swap (<span class="ref">products.ts:406-420</span>). Default strikes: cap = 3Y quarterly par rate rounded to 1/8 plus 25bp; swaption = the 1y-into-10y forward rounded to 1/8.</p>
+
+  <h2><span class="n">3</span>What the player does</h2>
+  <p>Corporates and Blackstone buy caps ("Cap the cost of floating-rate debt"), PIMCO buys floors; PIMCO, Bridgewater and Citadel trade swaptions, buying 75% of the time <span class="ref">game.ts:135-146</span>. The ticket shows forward swap rate, annuity and Black vol (or caplet count, vol and premium). Risk shows DV01 and vega.</p>
+  <figure class="solo">
+    <img src="assets/rates-dealer-after-hedge-1440.png" alt="Dealer seat: Citadel buys a 2Yx10Y receiver swaption; risk book after a DV01 hedge">
+    <figcaption>Day 1, dealer seat. Citadel buys a 2Y×10Y receiver at 5.125%, $75mm. Forward 5.2351%, annuity 7.0875, vol 19.8% after one day's vol shift. Mid 371.7bp upfront; +10.2bp bid/offer, +2.5bp CVA ($18.5k), +0.1bp FVA → 384.5. The client <em>buys</em> the option yet there is CVA: it is physically settled, so on exercised paths the dealer holds a swap with two-way exposure. Right panel: the earlier FRA trade hedged with a 5Y OIS swap (DV01 now −$285).</figcaption>
+  </figure>
+
+  <h2><span class="n">4</span>Real vs illustrative</h2>
+  <table>
+    <tr><td><span class="tag proxy">PROXY</span></td><td>Forwards and annuities from the SOFR proxy curve (Section 2).</td></tr>
+    <tr><td><span class="tag illus">ILLUSTRATIVE</span></td><td>Both vols: one flat lognormal number each. No smile, no skew, no term structure, no vol cube.</td></tr>
+  </table>
+
+  <h2><span class="n">5</span>Known simplifications</h2>
+  <ul>
+    <li>Flat Black vol prices every strike and expiry off one number. Real desks quote normal vols and fit a smile (e.g. SABR).</li>
+    <li>The risk panel's vega bumps <em>every</em> vol at once (index, issuer, cap, swaption) <span class="ref">env.ts:80-87</span>, so it is one aggregate number, not a vega by bucket.</li>
+    <li>In the exposure simulation, exercise happens on the grid date at or after expiry, not exactly at expiry. Cash-settled swaptions are not modelled.</li>
+  </ul>
+
+  <h2><span class="n">6</span>Interview angle</h2>
+  <div class="qa"><div class="q">Cap minus floor at the same strike equals what?</div><div class="a">A forward-starting payer swap at that strike, independent of vol; the game tests this to 4 decimal places.</div></div>
+  <div class="qa"><div class="q">The client paid the premium on a swaption. Why is the dealer still charging CVA?</div><div class="a">It is physically settled: if exercised it becomes a swap, which can be an asset to the dealer, so there is post-exercise exposure.</div></div>
+</section>
+
+<!-- ============================================================ 5 EQUITY VANILLA -->
+<section class="page-break">
+  <div class="kicker">Section 5 · Exotics desk (vanillas)</div>
+  <h1>Equity vanillas: index options and index futures</h1>
+  <p class="instruments">In the game: <strong>European index calls and puts</strong> (3M/6M/1Y/2Y) and <strong>index futures</strong> (front and second) on a generic index. They sit on the Exotics tab, where they are both client products and the desk's hedges.</p>
+
+  <h2><span class="n">1</span>What it is</h2>
+  <p>A call (put) is the right to buy (sell) the index at the strike on expiry. An index future is an obligation to buy the index at the futures price, the fastest way to add or remove equity delta.</p>
+  <p>Real desks: equity derivatives flow (index vol) trading. Clients: asset managers protecting an equity sleeve, hedge funds expressing views or selling rich skew, and anyone equitising cash with futures.</p>
+
+  <h2><span class="n">2</span>How the game prices it</h2>
+  <div class="formula fx"><div class="fl"><span class="e">Black-Scholes-Merton   c = S·e^(−qT)·N(d₁) − K·e^(−rT)·N(d₂)</span><span class="r"></span></div><div class="fl"><span class="e">                       p = K·e^(−rT)·N(−d₂) − S·e^(−qT)·N(−d₁)</span><span class="r"></span></div><div class="fl"><span class="e">                       d₁ = [ln(S/K) + (r − q + ½σ²)T] / (σ√T),  analytic Δ Γ vega θ ρ</span><span class="r">equity.ts:25 bs</span></div><div class="fl"><span class="e">Inputs                 S = 100, σ = 18%, q = 1.5%, r = SOFR zero to expiry</span><span class="r">env.ts:39-52, :66 rAt</span></div><div class="fl"><span class="e">Index future           F = S · e^((r − q)T);  P&amp;L = contracts × $1,000 × ΔF</span><span class="r">equity.ts:62, products.ts:806, :815</span></div><div class="fl"><span class="e">Half spread (options)  max($0.0025, 0.25 × |vega per vol pt|, 0.5% × price) per unit</span><span class="r">products.ts:594-598</span></div><div class="fl"><span class="e">Delta hedge            futures = round(|index delta| / (1,000 · e^((r−q)·0.25)))</span><span class="r">game.ts:509, :531-535</span></div></div>
+  <p>The normal CDF behind every model is the Hart (1968) double-precision approximation, accurate to about 1e-14, so parity tests hold to 10 decimals (<span class="ref">math.ts:15 normCdf</span>).</p>
+
+  <h2><span class="n">3</span>What the player does</h2>
+  <p>BlackRock, Citadel and Bridgewater ask for 5% out-of-the-money calls or 10% out-of-the-money puts, buying 70% of the time ("Protect an equity sleeve", "Monetise rich downside skew"); index futures come from BlackRock and Citadel ("Equitise incoming cash", "Reduce beta quickly") <span class="ref">game.ts:149-193</span>. The risk book shows index delta (units), gamma (change in delta per 1% move) and vega; the Hedge button on index delta trades front futures.</p>
+  <p class="noscreen">No vanilla-option ticket was captured. The futures delta hedge is visible in the Section 7 screenshot: "Hedged: Sell 31 IDX front future at 100.62 (mid 100.63), cleared."</p>
+
+  <h2><span class="n">4</span>Real vs illustrative</h2>
+  <table>
+    <tr><td><span class="tag illus">ILLUSTRATIVE</span></td><td>The index itself (level 100, 18% vol, 1.5% dividend yield) and the $1,000-per-point multiplier. It is a generic index on purpose: the brief ruled out claims about any real name.</td></tr>
+    <tr><td><span class="tag proxy">PROXY</span></td><td>r is the SOFR proxy curve's zero rate.</td></tr>
+    <tr><td><span class="tag real">REAL</span></td><td>The model and its reference check: Hull Example 15.6 (S = 42, K = 40, r = 10%, σ = 20%, T = 0.5 → c = 4.76, p = 0.81).</td></tr>
+  </table>
+
+  <h2><span class="n">5</span>Known simplifications</h2>
+  <ul>
+    <li>Flat vol: there is no skew in the model. The "rich downside skew" in the RFQ text is flavour.</li>
+    <li>European exercise and a continuous dividend yield only. Trades don't age, so the theta that <code>bs()</code> computes never hits P&amp;L.</li>
+  </ul>
+
+  <h2><span class="n">6</span>Interview angle</h2>
+  <div class="qa"><div class="q">Write put-call parity with dividends.</div><div class="a">C − P = S·e^(−qT) − K·e^(−rT); the game checks it across five strikes to 10 decimals.</div></div>
+  <div class="qa"><div class="q">You're short puts and long delta. How many futures do you sell?</div><div class="a">Delta ÷ (multiplier × futures delta per contract); here 1,000·e^((r−q)T) index units per contract.</div></div>
+</section>
+
+<!-- ============================================================ 6 EXOTICS CLOSED FORM -->
+<section class="page-break">
+  <div class="kicker">Section 6 · Exotics desk</div>
+  <h1>Exotics I: closed-form payoffs</h1>
+  <p class="instruments">In the game: <strong>barrier options</strong> (down/up, in/out, call/put: all eight, continuous or daily monitoring), <strong>cash-or-nothing digitals</strong>, <strong>floating-strike lookbacks</strong>. In the library and tested but not offered in the UI: the <strong>quanto</strong> option.</p>
+
+  <h2><span class="n">1</span>What it is</h2>
+  <p>A barrier option is a vanilla that switches on (knock-in) or off (knock-out) if the underlying touches a level; it is cheaper because you give back the paths that cross. A digital pays a fixed amount if the index finishes beyond the strike. A floating-strike lookback call pays the final level minus the lowest level seen (the put pays the highest minus the final), so you always buy at the low. A quanto pays a foreign asset's return in dollars at a fixed FX rate.</p>
+  <p>Real desks: equity exotics and structured-products desks. Clients: hedge funds and asset managers wanting cheaper or more targeted payoffs, often wrapped into notes for private banks.</p>
+
+  <h2><span class="n">2</span>How the game prices it</h2>
+  <div class="formula fx"><div class="fl"><span class="e">Barrier     Reiner-Rubinstein (1991) in Haug's A–F building blocks</span><span class="r"></span></div><div class="fl"><span class="e">            μ = (b − σ²/2)/σ²,  λ = √(μ² + 2r/σ²),  b = r − q</span><span class="r">exotics.ts:33 barrier</span></div><div class="fl"><span class="e">            value = combination of A..F chosen by type and strike vs barrier</span><span class="r">exotics.ts:62-75</span></div><div class="fl"><span class="e">            daily monitoring: H → H · e^(±0.5826 · σ · √(1/252))  (Broadie-Glasserman-Kou)</span><span class="r">exotics.ts:39</span></div><div class="fl"><span class="e">Digital     cash call = payout · e^(−rT) · N(d₂);  put uses N(−d₂)</span><span class="r">exotics.ts:94 digital</span></div><div class="fl"><span class="e">Lookback    Goldman-Sosin-Gatto (1979) closed form, as in Hull; continuous monitoring, needs r ≠ q</span><span class="r">exotics.ts:308 lookbackFloating</span></div><div class="fl"><span class="e">Quanto      BS with q_adj = r_dom − (r_for − q − ρ·σ_S·σ_X), discounted at r_dom, × fixed FX</span><span class="r">exotics.ts:355 quanto</span></div><div class="fl"><span class="e">Half spread max($0.0025, k × |vega per vol pt|, 0.5% × price),  k = 0.75 barrier, 0.5 digital, 0.75 lookback</span><span class="r"></span></div></div>
+  <p>The BGK shift moves the barrier away from spot, so a daily-monitored knock-out is worth more than a continuous one (tested). For XVA the barrier is tracked per path on the exposure grid: a knocked-in path revalues as the vanilla, a knocked-out one as zero (<span class="ref">products.ts:657-670</span>). The lookback carries its running extreme; if spot moves through it, the extreme moves with spot (<span class="ref">products.ts:717-721</span>).</p>
+
+  <h2><span class="n">3</span>What the player does</h2>
+  <p>Barrier RFQs: Citadel, Bridgewater and BlackRock buy a 1Y 95%-strike down-and-out put with the barrier at 75% ("Cheaper downside protection that dies in a crash"). Digitals: Bridgewater and Citadel take binary views at 95/105/110% strikes. Lookbacks: Citadel ("Buy the best price of the period, whatever it turns out to be") <span class="ref">game.ts:158-187</span>. On the client seat the barrier defaults to a 1Y at-the-money call, down-and-out at 85, daily monitored. Each ticket shows the product card's payoff sketch with strike and barrier marked.</p>
+  <p class="noscreen">No barrier, digital or lookback ticket was captured. The ticket layout matches the Asian ticket in Section 7.</p>
+
+  <h2><span class="n">4</span>Real vs illustrative</h2>
+  <table>
+    <tr><td><span class="tag illus">ILLUSTRATIVE</span></td><td>Every equity input (the generic index, flat vol, dividend yield).</td></tr>
+    <tr><td><span class="tag real">REAL</span></td><td>Reference values: Haug (2007) Table 4-13 (six barrier prices matched to 3 decimals) and Hull's lookback example (call 8.04, put 7.79).</td></tr>
+  </table>
+
+  <h2><span class="n">5</span>Known simplifications</h2>
+  <ul>
+    <li>Flat Black-Scholes vol. Real barrier and digital prices are driven by skew and smile dynamics (local or stochastic vol). This is the biggest gap between the game and a real exotics book.</li>
+    <li>No barrier-shift or call-spread over-hedge reserves; digitals are priced at the exact strike.</li>
+    <li>The exposure grid is coarser than the contract's monitoring, so knocks are slightly under-detected in XVA. The lookback assumes continuous monitoring.</li>
+    <li>The quanto has no UI.</li>
+  </ul>
+
+  <h2><span class="n">6</span>Interview angle</h2>
+  <div class="qa"><div class="q">Why is a down-and-out put cheaper than the vanilla, and what's nasty about hedging it?</div><div class="a">It dies exactly when the put pays most; near the barrier its value and delta jump on a touch, so desks shift the barrier and hold a reserve.</div></div>
+  <div class="qa"><div class="q">How does a desk hedge a digital?</div><div class="a">As a tight call spread, the limit (C(K−ε) − C(K+ε))/2ε, usually over-hedged by shifting strikes; the game tests digital ≈ call-spread limit.</div></div>
+</section>
+
+<!-- ============================================================ 7 EXOTICS MC -->
+<section class="page-break">
+  <div class="kicker">Section 7 · Exotics desk</div>
+  <h1>Exotics II: Monte Carlo products</h1>
+  <p class="instruments">In the game: the <strong>arithmetic Asian</strong> option (quarterly, monthly or weekly fixings) and the <strong>phoenix autocallable note</strong> (1/3/5Y, quarterly observations, coupon barrier, knock-in, optional memory).</p>
+
+  <h2><span class="n">1</span>What it is</h2>
+  <p>An Asian option pays on the average of the index over the fixing dates instead of the final level, which suits exposures that accrue over a year. An autocallable is a note: the investor pays par and collects a coupon each quarter the index is above the coupon barrier; it redeems early at par if the index is at or above the autocall level; at maturity, below the knock-in, the investor takes the index loss. It is the dominant equity structured product.</p>
+  <p>Real desks: structured-products desks issue autocalls through private banks and wealth channels, and the exotics desk runs the resulting vol and correlation risk. Asians are common with corporates hedging average-price exposures.</p>
+
+  <h2><span class="n">2</span>How the game prices it</h2>
+  <div class="formula fx"><div class="fl"><span class="e">Asian MC      simulate ln S at each fixing; per path arithmetic payoff A and geometric payoff G</span><span class="r"></span></div><div class="fl"><span class="e">              β = Cov(A, G) / Var(G)</span><span class="r">exotics.ts:178-184</span></div><div class="fl"><span class="e">              price = mean[ A − β·(G − G_exact) ]</span><span class="r">exotics.ts:186-188 asianMc</span></div><div class="fl"><span class="e">              G_exact: Kemna-Vorst discrete geometric closed form, ln G ~ Normal with</span><span class="r"></span></div><div class="fl"><span class="e">              mean ln S + (r − q − ½σ²)·mean(tᵢ), variance σ²·ΣΣ min(tᵢ, tⱼ) / n²</span><span class="r">exotics.ts:123 geometricAsian</span></div><div class="fl"><span class="e">              in game: 6,000 paths, seed 7</span><span class="r">products.ts:689</span></div><div class="fl"><span class="e">&nbsp;</span></div><div class="fl"><span class="e">Autocall MC   n = 4T observations; each quarter: coupon N·c/4 if level ≥ coupon barrier</span><span class="r"></span></div><div class="fl"><span class="e">              (memory pays all missed coupons); if level ≥ autocall and i &lt; n → redeem N, stop</span><span class="r"></span></div><div class="fl"><span class="e">              at maturity: N if level ≥ KI, else N × level; all cash flows discounted at r + funding</span><span class="r"></span></div><div class="fl"><span class="e">              8,000 paths, seed 11</span><span class="r">exotics.ts:239 autocallMc</span></div><div class="fl"><span class="e">Par coupon    PV is linear in c under common random numbers, so</span><span class="r"></span></div><div class="fl"><span class="e">              c* = 0.1 · (N − PV(0)) / (PV(0.1) − PV(0))</span><span class="r">products.ts:753 parCoupon</span></div></div>
+  <p>The autocall is quoted as a coupon (% p.a.). The client pays par, and the dealer's 0.25% bid/offer <em>lowers</em> the coupon. Defaults: 3Y, autocall 100%, coupon barrier 70%, knock-in 60%, memory on, funding spread 80bp <span class="ref">products.ts:776</span>. Seeded random numbers make every quote reproducible and let bump Greeks share paths. For XVA both use the martingale shortcut (Section 10). The autocall is a funded note, so the dealer owes the client and its CVA is zero.</p>
+
+  <h2><span class="n">3</span>What the player does</h2>
+  <p>Asians come from the corporate treasurer and BlackRock; autocalls from BlackRock and Blackstone, 3Y or 5Y, $5–50mm ("Source yield for a structured-note allocation") <span class="ref">game.ts:171-181</span>. The Asian ticket shows the control-variate price ± s.e., plain MC ± s.e., the Kemna-Vorst geometric price and the variance reduction. The autocall ticket shows P(called at first observation), P(knock-in loss), expected life and MC standard error.</p>
+  <div class="two">
+    <figure>
+      <img src="assets/exotics-dealer-1440.png" alt="Dealer ticket for a 1Y Asian put showing control variate statistics">
+      <figcaption>BlackRock buys 75,000 1Y 100-strike Asian puts. Control variate 3.6053 ± 0.0016 vs plain MC 3.6550 ± 0.0704: a 2,050× variance reduction. The geometric price (3.7107) is above the arithmetic for a put, as AM ≥ GM implies. Quoted at 0.4× the usual spread: 3.6522.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/exotics-dealer-hedged-1440.png" alt="Asian put done and delta-hedged with index futures">
+      <figcaption>Done at 3.6522 (cover: Citi 3.7657). Short the put means long delta, so the hedge sells 31 front futures; the residual is index delta +186, gamma −2,603, vega −$17,597. Trade P&amp;L +$3,519 is the bid/offer captured.</figcaption>
+    </figure>
+  </div>
+
+  <h2><span class="n">4</span>Real vs illustrative</h2>
+  <table>
+    <tr><td><span class="tag illus">ILLUSTRATIVE</span></td><td>All equity inputs and the 80bp issuer funding spread.</td></tr>
+    <tr><td><span class="tag real">REAL</span></td><td>The method: MC within 3 standard errors of the control, the control cutting s.e. by more than 10× (both tested), and arithmetic ≥ geometric for a call.</td></tr>
+  </table>
+
+  <h2><span class="n">5</span>Known simplifications</h2>
+  <ul>
+    <li><strong>Autocall knock-in is observed at maturity only</strong> (European KI). Many real notes monitor it daily or continuously, which is worth less to the holder.</li>
+    <li>Single underlying: no worst-of baskets, so none of the correlation risk that dominates real autocall books. Flat vol: no skew, which matters a lot for autocalls.</li>
+    <li>Funding spread fixed; the issuer's credit is not a separate risk factor.</li>
+    <li>Trades don't age, so no observation date ever passes in play: an autocall can never actually get called during a game.</li>
+    <li>XVA exposure uses the martingale shortcut, not nested simulation.</li>
+  </ul>
+
+  <h2><span class="n">6</span>Interview angle</h2>
+  <div class="qa"><div class="q">Why use the geometric Asian as a control variate?</div><div class="a">It is highly correlated with the arithmetic payoff and has a closed form, so its known pricing error corrects the arithmetic estimate; 2,050× variance reduction here.</div></div>
+  <div class="qa"><div class="q">What is the investor short in an autocallable?</div><div class="a">A down-and-in put on the index (and volatility); the coupon is the premium. More vol lowers the note's value, which the game tests.</div></div>
+</section>
+
+<!-- ============================================================ 8 CONVERTIBLES -->
+<section class="page-break">
+  <div class="kicker">Section 8 · Convertibles desk</div>
+  <h1>Convertibles: the bond, the arb and the capped call</h1>
+  <p class="instruments">In the game: the <strong>convertible bond</strong> ($1,000 face, semiannual coupon, 3/5/7Y, issuer call none / hard NC3 / soft NC3 with a 130% trigger, optional year-3 put), the <strong>convert-arb package</strong> (long CB, short delta in stock), and the <strong>capped call</strong> sold to the issuer. <strong>Issuer stock</strong> exists only as the delta hedge.</p>
+
+  <h2><span class="n">1</span>What it is</h2>
+  <p>A convertible is a bond the holder can swap for a fixed number of shares (the conversion ratio), so it is worth at least the larger of its bond floor and its parity (ratio × stock price). Convert arbitrage buys the bond and shorts delta × shares: delta-neutral, long gamma, so it makes money on a big move either way, paid for with time decay, borrow and credit risk. A capped call is a call spread the issuer buys alongside a new convertible to offset dilution, lifting the effective conversion price to the cap.</p>
+  <p>Real desks: convertibles sales and trading (with ECM on new issues). Buyers: convert-arb hedge funds (the dominant buyer base) and long-only convertible funds. Issuers buy capped calls, and the dealer hedges them in the stock.</p>
+
+  <h2><span class="n">2</span>How the game prices it</h2>
+  <div class="formula fx"><div class="fl"><span class="e">CRR tree        u = e^(σ√Δt), d = 1/u, p = (e^((r − q − borrow)Δt) − d) / (u − d);  150 steps</span><span class="r">converts.ts:56-60, products.ts:842</span></div><div class="fl"><span class="e">Tsiveriotis-    each node carries total V and a cash-only part C</span><span class="r"></span></div><div class="fl"><span class="e">Fernandes       C = e^(−(r + s)Δt) · E[C] + coupon      (issuer pays: discount with credit)</span><span class="r"></span></div><div class="fl"><span class="e">                V − C = e^(−rΔt) · E[V − C]             (shares: discount at r)</span><span class="r">converts.ts:94-95</span></div><div class="fl"><span class="e">Decisions       issuer call (t ≥ 3y; soft: only if parity ≥ 130% face) when V &gt; call price</span><span class="r"></span></div><div class="fl"><span class="e">                → holder takes max(shares, call cash)</span><span class="r">converts.ts:99-112</span></div><div class="fl"><span class="e">                holder put at its date if put price &gt; V;  convert whenever ratio·S &gt; V</span><span class="r">converts.ts:113-123</span></div><div class="fl"><span class="e">Bond floor      Σ coupons · e^(−(r+s)t) + face · e^(−(r+s)T)</span><span class="r">converts.ts:147 straightBond</span></div><div class="fl"><span class="e">Greeks          Δ, Γ by ±1% spot bumps; vega +1 vol pt; CS01 +1bp spread; ρ +1bp</span><span class="r">converts.ts:169 convertibleGreeks</span></div><div class="fl"><span class="e">Convert arb     hedge shares = round(Δ × bonds × hedge%);  value = bonds·CB − shares·S</span><span class="r">products.ts:887, :902</span></div><div class="fl"><span class="e">Capped call     C_BS(K_lower) − C_BS(K_cap) per share; default 125% / 200% of spot, 5Y</span><span class="r">converts.ts:201 cappedCall, products.ts:940</span></div></div>
+  <p>One blended discount rate would charge credit on equity upside the holder never needs the issuer to pay for; the TF split fixes that. Quotes are in % of face with a 0.25-point half bid/offer. The bond and the arb package settle DVP, so no XVA; the capped call is OTC, but the issuer pays the premium up front, so dealer CVA is zero (simulated anyway).</p>
+
+  <h2><span class="n">3</span>What the player does</h2>
+  <p>Citadel, BlackRock and PIMCO buy bonds ("Equity upside with a bond floor underneath"; Citadel sometimes sells). Citadel and Bridgewater ask for arb packages ("Buy cheap volatility and hedge out the stock"). The corporate treasurer buys capped calls ("Raise the effective conversion price on its new convertible") <span class="ref">game.ts:196-213</span>. The ticket shows parity, bond floor, premium, conversion price, delta in shares per bond and the TF cash/equity split; the arb ticket shows the short and scenario P&amp;L. Issuer delta is hedged with stock.</p>
+  <div class="two">
+  <figure>
+    <img src="assets/convertibles-dealer-1440.png" alt="Convertible bond ticket with parity, bond floor and premium">
+    <figcaption>BlackRock buys 24,000 bonds, 1% 5Y, ratio 20. Parity 80.00%, bond floor 72.15%, conversion premium 23.5%, conversion price $50, delta 14.06 shares per bond (70% of parity), TF cash/equity 42.6 / 56.2. Mid 98.835% of face, quoted 98.935%. The sketch shows the price above both the parity line and the floor.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/convertibles-dealer-hedged-1440.png" alt="Convert arb package ticket with scenario P&amp;L and hedged risk book">
+    <figcaption>Bridgewater asks for 6,000 bonds plus a short of 84,388 shares. Scenario P&amp;L with the hedge held static: −20% +$65,344, −10% +$20,922, +10% −$6,233, +20% +$13,697 (long gamma; the static hedge makes it lopsided). Risk book after selling the CB to BlackRock and buying 337,322 shares: issuer delta −229, vega −$139,894, CS01 +$4,920.</figcaption>
+  </figure>
+  </div>
+
+  <h2><span class="n">4</span>Real vs illustrative</h2>
+  <table>
+    <tr><td><span class="tag illus">ILLUSTRATIVE</span></td><td>The generic issuer: stock $40, vol 35%, no dividend, borrow 50bp, credit spread 300bp, recovery 40% (<span class="ref">env.ts:39-52</span>).</td></tr>
+    <tr><td><span class="tag real">REAL</span></td><td>Market-standard terms (soft call NC3 with a 130% trigger, semiannual coupons, $1,000 face) and the TF structure. Tests: CB ≥ max(floor, parity) at seven spots; it collapses to the floor deep out of the money; with no credit or coupon it equals a zero plus 20 European calls; wider credit lowers the price.</td></tr>
+  </table>
+
+  <h2><span class="n">5</span>Known simplifications</h2>
+  <ul>
+    <li>The credit spread is independent of the stock. Real spreads widen as the stock falls (the equity-credit link that hurt convert arb in 2005 and 2008).</li>
+    <li>The soft call is an instantaneous barrier: no 20-of-30-day rule, no notice period, no make-whole. One put date only; no dividends.</li>
+    <li>Borrow enters only through the tree's drift; with trades not ageing, the short never pays borrow and the long never pays theta, so re-hedged arb P&amp;L in the game is optimistic.</li>
+    <li>150 steps, with coupons snapped to the nearest step. The capped call is a plain BS spread on illustrative vol.</li>
+  </ul>
+
+  <h2><span class="n">6</span>Interview angle</h2>
+  <div class="qa"><div class="q">Why discount the equity part of a convertible at r but the cash part at r + credit spread?</div><div class="a">Coupons and redemption need the issuer to pay (credit risk); conversion value is paid in shares, so it is not a claim on the issuer's cash.</div></div>
+  <div class="qa"><div class="q">What does a convert-arb fund actually earn?</div><div class="a">Realised vol above the implied vol in the bond, harvested by re-hedging delta (long gamma), net of theta, borrow and credit.</div></div>
+</section>
+
+<!-- ============================================================ 9 CREDIT -->
+<section class="page-break">
+  <div class="kicker">Section 9 · Convertibles desk</div>
+  <h1>Credit: the issuer CDS</h1>
+  <p class="instruments">In the game: a <strong>single-name CDS</strong> on the convertible issuer: 3Y or 5Y, 100bp or 500bp standard running coupon, buy or sell protection, quoted in points upfront. It lives on the Convertibles tab, and the same hazard math drives every PD in XVA.</p>
+
+  <h2><span class="n">1</span>What it is</h2>
+  <p>Insurance on a borrower: the protection buyer pays a running coupon; the seller pays (1 − recovery) × notional if the name defaults. Since standardisation, coupons are fixed at 100 or 500bp and the difference from the fair spread changes hands upfront as points.</p>
+  <p>Real desks: credit flow (single-name CDS) trading. Users: credit hedge funds, convert-arb funds stripping credit out of a bond position, and bank XVA desks hedging CVA.</p>
+
+  <h2><span class="n">2</span>How the game prices it</h2>
+  <div class="formula fx"><div class="fl"><span class="e">Hazard        λ = s / (1 − R)        (credit triangle)</span><span class="r">credit.ts:8 hazardFromSpread</span></div><div class="fl"><span class="e">Survival      Q(t) = e^(−λt)</span><span class="r">credit.ts:12</span></div><div class="fl"><span class="e">Premium leg   RPV01 = Σ_quarterly τᵢ · DF(tᵢ) · [ Q(tᵢ) + ½(Q(tᵢ₋₁) − Q(tᵢ)) ]   (accrual on default)</span><span class="r">credit.ts:35-43</span></div><div class="fl"><span class="e">Protection    (1 − R) · Σ_monthly DF(mid) · [ Q(t_{k−1}) − Q(t_k) ]</span><span class="r">credit.ts:44-51</span></div><div class="fl"><span class="e">PV            par spread = Prot / RPV01;   PV_buyer = N · (Prot − c · RPV01)</span><span class="r">credit.ts:52-53 cds</span></div><div class="fl"><span class="e">JTD           ±N·(1 − R) − PV        (what the holder makes or loses the instant of default)</span><span class="r">credit.ts:60</span></div><div class="fl"><span class="e">Quote         points upfront = 100 · PV_buyer / N;  half spread ⅛ point;  R = 40%</span><span class="r">products.ts:976-978</span></div></div>
+  <p>Worked example: at the illustrative 300bp spread and 40% recovery, λ = 5%, so about a 4.9% chance of default in year one (1 − e^(−0.05)). With a 500bp coupon, above the fair spread, the protection buyer <em>receives</em> points upfront. CS01 in the risk book is PV(spread + 1bp) − PV.</p>
+
+  <h2><span class="n">3</span>What the player does</h2>
+  <p>Citadel, PIMCO and BlackRock buy protection 65% of the time ("Hedge the credit inside a convertible position") or sell it ("Earn spread on a credit the client likes") <span class="ref">game.ts:214-219</span>. The ticket shows par spread, hazard λ and jump-to-default. CDS is OTC and bilateral, so the dealer's XVA simulation treats the issuer spread as a lognormal factor.</p>
+  <p class="noscreen">No CDS ticket was captured.</p>
+
+  <h2><span class="n">4</span>Real vs illustrative</h2>
+  <table>
+    <tr><td><span class="tag illus">ILLUSTRATIVE</span></td><td>Issuer spread (300bp) and recovery (40%).</td></tr>
+    <tr><td><span class="tag real">REAL</span></td><td>Standard 100/500bp coupons with points upfront, quarterly premium dates, the credit-triangle relationship. Tested: a CDS struck at its par spread is worth zero, and the par spread is within 5bp of the input spread.</td></tr>
+  </table>
+
+  <h2><span class="n">5</span>Known simplifications</h2>
+  <ul>
+    <li>Flat hazard: one spread for every maturity, no credit curve.</li>
+    <li>Not the full ISDA Standard Model: no IMM date roll, no step-in or settlement conventions (stated on the product card).</li>
+    <li>Fixed 40% recovery. No default event is ever simulated, so JTD is shown but never realised. The spread moves independently of the stock.</li>
+  </ul>
+
+  <h2><span class="n">6</span>Interview angle</h2>
+  <div class="qa"><div class="q">A name trades at 300bp with 40% recovery. Implied default probability?</div><div class="a">Hazard ≈ s/(1 − R) = 5% a year, so about 4.9% in year one.</div></div>
+  <div class="qa"><div class="q">Why trade CDS with fixed coupons plus an upfront?</div><div class="a">Standardisation (the 2009 Big Bang) makes contracts fungible, so they net and clear; the gap to the fair spread is settled as points.</div></div>
+</section>
+
+<!-- ============================================================ 10 XVA -->
+<section class="page-break">
+  <div class="kicker">Section 10 · XVA desk</div>
+  <h1>XVA: pricing the counterparty</h1>
+  <p class="instruments">In the game: <strong>CVA, DVA and FVA on every OTC client trade</strong>, with CSA on/off, threshold and a 10-day margin period of risk. The XVA tab prices any trade on the book (or a sample swap) and lets you move the inputs.</p>
+
+  <h2><span class="n">1</span>What it is</h2>
+  <p>CVA is the expected loss from the counterparty defaulting while it owes you; DVA is the mirror image on your own default; FVA is the cost (or benefit) of funding uncollateralised exposure at your unsecured spread. Together they explain why a swap with an uncollateralised corporate is priced wider than the same swap with a collateralised fund.</p>
+  <p>Real desks: a central XVA desk at every dealer charges the trading desks for counterparty and funding risk at inception and hedges it (CDS, rates). The client sees it as a wider quote.</p>
+
+  <h2><span class="n">2</span>How the game prices it</h2>
+  <div class="formula fx"><div class="fl"><span class="e">Factors      x: parallel SOFR shift, dx = 0.009·dW₁                                  (normal, 90bp/√yr)</span><span class="r"></span></div><div class="fl"><span class="e">             S: ln S drifts (r − q − ½σ²), σ = index or issuer vol</span><span class="r"></span></div><div class="fl"><span class="e">             c: credit multiplier, ln c drifts −½σ_c², σ_c = 40%;   three independent normals</span><span class="r">xva.ts:134-136</span></div><div class="fl"><span class="e">Revalue      full repricing per path and date; curves rolled forward DF_t(τ) = DF₀(t+τ)/DF₀(t),</span><span class="r"></span></div><div class="fl"><span class="e">             then shifted</span><span class="r">env.ts:100 rollCurve, :119 envAt</span></div><div class="fl"><span class="e">Collateral   C(t) = max(V(t − MPoR) − H, 0) − max(−V(t − MPoR) − H, 0),  MPoR = 10 days</span><span class="r">xva.ts:99-100</span></div><div class="fl"><span class="e">Exposure     EE = E[max(V − C, 0)],  ENE = E[min(V − C, 0)],  PFE = 95th percentile</span><span class="r"></span></div><div class="fl"><span class="e">CVA          (1 − R_c) · Σ ½(EE*_{k−1} + EE*_k) · [Q_c(t_{k−1}) − Q_c(t_k)]</span><span class="r"></span></div><div class="fl"><span class="e">DVA          (1 − R_own) · Σ |ENE*| · ΔPD_own</span><span class="r"></span></div><div class="fl"><span class="e">FVA          FCA + FBA = s_f · Σ (EE* + ENE*) · Δt          (* = discounted on today's SOFR)</span><span class="r">xva.ts:171-187</span></div><div class="fl"><span class="e">Charge       CVA + FVA   (DVA reported, not passed on)</span><span class="r">xva.ts:194</span></div><div class="fl"><span class="e">Grid         steps = clamp(round(8T), 12, 40);  R = 40%;  paths 400 (AI competitor quotes),</span><span class="r"></span></div><div class="fl"><span class="e">             600 (buy-side RFQs), 800 (your quote), 1,200 (XVA tab)</span><span class="r">quote.ts:48-74 xvaFor</span></div></div>
+  <p><strong>Martingale shortcut</strong> for the Asian, lookback and autocall, which have no cheap revaluation: a non-negative claim's discounted expected value is today's value, so discounted EE = max(V₀, 0) at every date, capped at the threshold under a CSA <span class="ref">xva.ts:102-113</span>. That is exact without a CSA and a simplification with one. <strong>Credit terms</strong> come from the two institutions <span class="ref">game.ts:75 termsFor</span>: counterparty spread = client CDS, own spread = dealer CDS, funding = dealer funding spread, CSA and threshold = the client's.</p>
+  <table>
+    <thead><tr><th>Dealers (CDS / funding, bp)</th><th>Clients (CDS, CSA)</th></tr></thead>
+    <tbody><tr>
+      <td>JPMorgan 45/35 · Goldman Sachs 55/45 · Morgan Stanley 55/45 · Citi 60/50 · BofA 50/40</td>
+      <td>BlackRock 60, CSA $0 · Blackstone 90, CSA $10mm threshold · PIMCO 70, CSA $0 · Citadel 150, CSA $0 · Bridgewater 140, CSA $0 · Corporate treasurer 180, no CSA</td>
+    </tr></tbody>
+  </table>
+  <p class="small">All <span class="tag illus">ILLUSTRATIVE</span>, not the firms' quoted spreads (<span class="ref">game.ts:51 INSTITUTIONS</span>).</p>
+
+  <h2><span class="n">3</span>What the player does</h2>
+  <p>Every dealer quote shows its CVA and FVA in the waterfall, and on the dealer seat the charge is held as a reserve against your P&amp;L. The XVA tab lists every OTC trade, biggest CVA first, plus a sample swap; sliders move counterparty CDS (0–1,000bp), CSA (two-way VM or none) and threshold ($0–50mm); readouts show CVA, DVA, FVA, charge (also in quote units) and EPE, with the discounted EE/ENE/PFE profile as a chart or table and a by-counterparty table.</p>
+  <figure class="solo">
+    <img src="assets/xva-desk-1440.png" alt="XVA desk: sample 10Y swap with a corporate, exposure profile chart">
+    <figcaption>Sample: corporate treasurer pays fixed 10Y SOFR OIS $100mm, CDS 180bp, no CSA. CVA $340.6k, DVA $113.3k, FVA −$16.1k, charge $324.4k (0.0412%, about 4.1bp on the rate), EPE $2.14mm; PFE 95% peaks around $15mm. FVA is a benefit here: the dealer receives fixed on an upward-sloping curve, so its expected value mid-life is negative (ENE outweighs EE) and the funding benefit narrows the quote.</figcaption>
+  </figure>
+
+  <h2><span class="n">4</span>Real vs illustrative</h2>
+  <table>
+    <tr><td><span class="tag illus">ILLUSTRATIVE</span></td><td>Every CDS spread, funding spread and CSA term; the 40% credit vol; 40% recovery.</td></tr>
+    <tr><td><span class="tag proxy">PROXY</span></td><td>Discounting and the rates factor sit on the SOFR proxy curve.</td></tr>
+    <tr><td><span class="tag real">REAL</span></td><td>The structure: CVA from EE × ΔPD, CSA threshold and MPoR, DVA not charged, XVA moved into the quote. Tests: CVA = 0 at zero PD; CVA rises with spread; a zero-threshold CSA cuts CVA by more than 10×; a dealer only ever short an option has zero CVA; the swap EE profile is humped; an uncollateralised corporate pays more than 3× the XVA of a collateralised fund on the same swap.</td></tr>
+  </table>
+
+  <h2><span class="n">5</span>Known simplifications</h2>
+  <ul>
+    <li><strong>No wrong-way risk</strong>: default is independent of exposure. One-factor parallel rates; flat hazard.</li>
+    <li><strong>Standalone, per trade</strong>: no netting set, so two offsetting trades with the same client do not reduce each other's XVA. Real desks price incremental XVA on the netting set.</li>
+    <li>FVA is not survival-weighted and uses one symmetric funding spread. No MVA, KVA or ColVA.</li>
+    <li>The reserve is frozen at trade: XVA is not re-marked as the market moves, and the desk never hedges it with CDS.</li>
+    <li>Few paths (400–1,200) mean visible Monte Carlo noise; the martingale shortcut applies to path-dependent trades.</li>
+  </ul>
+
+  <h2><span class="n">6</span>Interview angle</h2>
+  <div class="qa"><div class="q">Same 10Y swap: why is the corporate quoted wider than PIMCO?</div><div class="a">The corporate has no CSA and a wider spread, so uncollateralised EE × higher PD gives far more CVA (and FVA); the game charges it more than 3×.</div></div>
+  <div class="qa"><div class="q">Why doesn't the dealer pass DVA on to the client?</div><div class="a">It is a gain from the dealer's own default: it can't be monetised or hedged (you can't sell CDS on yourself), and regulators strip it from capital.</div></div>
+</section>
+
+<!-- ============================================================ HOW IT'S BUILT -->
+<section class="page-break">
+  <div class="kicker">How it's built</div>
+  <h1>Architecture, data and the test harness</h1>
+
+  <h2>Architecture: lib → API route → components</h2>
+  <div class="formula">lib/desks/            pure TypeScript, no React; every game step is (state, action, rng) → state
+  math.ts            normal CDF (Hart/West), Brent root-finder, interpolation, mean ± s.e.
+  curve.ts           Curve, schedules, annuity, par rate, bootstrap, buildCurves (UST + SOFR proxy)
+  env.ts             MarketEnv, ILLUSTRATIVE inputs, bump(), rollCurve(), envAt()
+  equity.ts          Black-Scholes, index future, Black-76, Bachelier
+  rates.ts           SOFR/TY futures, bonds, conversion factor, IRS, basis, FRA, cap/floor, swaption
+  exotics.ts         barrier, digital, Asian MC, autocall MC, lookback, quanto
+  credit.ts          hazard, survival, CDS
+  converts.ts        TF convertible tree, Greeks, arb scenario, capped call
+  xva.ts             exposure simulation, CVA / DVA / FVA
+  products.ts        the registry: 20 ProductDefs, risk(), quoteSlope()
+  quote.ts           xvaFor(), makeQuote() = mid ± bid/offer ± XVA
+  cards.ts           five-line product cards and payoff sketches
+  game.ts            institutions, RFQ templates, AI dealers and clients, hedging, P&amp;L, advanceDay
+app/api/rates/route.ts   server-side, keyless: NY Fed SOFR + EFFR, FRED H.15 DGS1MO..DGS30;
+                     6 s timeout per leg, 10-minute cache, a failed leg falls back to the snapshot
+                     with a "degraded" notice; asOf = latest date the data carries
+data/rates-snapshot.json the same sources captured for 2026-10-08 (SOFR 3.87, EFFR 3.88, UST 4.14…5.60)
+app/desks/page.tsx       seat picker, Live vs Snapshot
+components/desks/        DeskFloor (tabs, dealer and client seats, market clock), RiskPanel, Waterfall,
+                     XvaDesk, ProductCard, LineChart, ParamFields
+lib/engine/              the original floor: book, value, agents, auction, execution, metrics,
+                     counterfactual, ledger, progress, drills, feed (no React; runs headless)
+app/api/market/          Yahoo 1-minute chart proxy for Live and Replay</div>
+
+  <h2>Data sources</h2>
+  <table>
+    <thead><tr><th>Input</th><th>Source</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>SOFR, EFFR</td><td>NY Fed markets API, latest fixing, with its effective date</td><td><span class="tag real">REAL</span></td></tr>
+      <tr><td>Treasury par curve</td><td>FRED H.15 constant maturities, 11 tenors 1M–30Y, latest complete row</td><td><span class="tag real">REAL</span></td></tr>
+      <tr><td>SOFR OIS curve</td><td>UST curve + (SOFR − 1M bill); overnight SOFR knot</td><td><span class="tag proxy">PROXY</span></td></tr>
+      <tr><td>Equity index, convertible issuer, all vols, CDS spreads, funding, CSA terms, TY basket</td><td>Constants in <span class="mono">env.ts</span>, <span class="mono">game.ts</span>, <span class="mono">products.ts</span></td><td><span class="tag illus">ILLUSTRATIVE</span></td></tr>
+      <tr><td>Cash-equity prices (floor)</td><td>Yahoo chart API: 1-minute bars (Live/Replay), 1 year of daily bars (calibration)</td><td><span class="tag real">REAL</span></td></tr>
+      <tr><td>Realism benchmark</td><td>LOBSTER NASDAQ sample, AAPL 2012-06-21 (+ INTC, GOOG), raw data not committed</td><td><span class="tag real">REAL</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Tests</h2>
+  <table>
+    <thead><tr><th>File</th><th class="num"><code>it(</code> declared</th><th class="num">Executed</th><th>Covers</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">test/desks/pricing.test.ts</td><td class="num">36</td><td class="num">36</td><td>Hull and Haug references, parity identities, curves, MC vs control, TF, CDS, XVA</td></tr>
+      <tr><td class="mono">test/desks/products.test.ts</td><td class="num">12</td><td class="num">81</td><td>Per-instrument loop: day-one P&amp;L = 0 at mid, spread costs the client, finite risk, XVA from the dealer side; cards; calendars; XVA widens quotes</td></tr>
+      <tr><td class="mono">test/desks/game.test.ts</td><td class="num">6</td><td class="num">10</td><td>Seat labels; a full RFQ cycle per desk on each seat; corporate vs fund XVA; expiry; seeded moves</td></tr>
+      <tr><td class="mono">test/*.test.ts (10 engine files)</td><td class="num">183</td><td class="num">183</td><td>book 20, engine 31, ledger 31, feed 12, metrics 18, progress 17, auction 15, drills 15, execution 15, counterfactual 9</td></tr>
+      <tr><td><strong>Committed tree</strong></td><td class="num"><strong>237</strong></td><td class="num"><strong>310</strong></td><td>310/310 passed, <code>tsc</code> clean, <code>next build</code> green in a clean worktree (2026-10-13)</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Kenneth's working tree (uncommitted 09-08 work: Campaign, Scenarios, Terminal, <span class="mono">player.ts</span>) ran 345/345 on 2026-10-13, adding <span class="mono">player.test.ts</span> (26) and 9 more feed tests. That work is not covered by this guide.</p>
+
+  <h2>Realism harness</h2>
+  <p><code>npm run realism</code> runs headless 20-minute sessions, 5 seeds each, on SPY, AAPL, NVDA, JPM, TSLA and XOM, and scores ten stylised facts per name against the LOBSTER-measured benchmark: fat tails, no return autocorrelation, volatility clustering, order-flow long memory, heavy-tailed sizes, bursty arrivals, cancellations dominating, concave impact, intraday U-shape and order-flow memory decay (<span class="ref">stylized.ts:344 scoreRealism</span>). <strong>Score: 59/60.</strong> The one failure is <strong>SPY concave market impact</strong>: the fitted per-trade impact exponent (OLS of log impact on log size) is <strong>0.927</strong> against a pass band of (0, 0.85) (<span class="ref">stylized.ts:406</span>); the other five names land at 0.53–0.80, around the square-root law's 0.5. The derivatives desks did not move it: 59/60 before and after.</p>
+
+  <h2>Build history and launch</h2>
+  <div class="formula">9d07d1b  Derivatives desks (a): pricing library for rates, exotics, convertibles and XVA
+1a4a777  Derivatives desks (b): rates desk end to end
+acda17b  Derivatives desks (c-g): exotics, convertibles, XVA desk, role-play, product cards
+b4fc5ab  README: derivatives desks;   4c36b8d  README: test count       (all 2026-10-13)
+Stack    Next.js 15.5.19 · React 19.0.0 · TypeScript 5.6.3 · Vitest 2.1.8
+Launch   npm run dev  →  http://127.0.0.1:3043/desks          (floor: http://127.0.0.1:3043/)</div>
+
+  <div class="box note">
+    <h3>Specified but not built</h3>
+    <p style="margin:0">From the desk product spec: MVA, KVA, ColVA, variance swaps, CMS, range accruals, cross-currency swaps, and the quanto in the UI (it exists in <span class="mono">exotics.ts</span> and is tested). Not wired: no link from the floor's home page to <span class="mono">/desks</span> yet, because <span class="mono">app/page.tsx</span> is in Kenneth's uncommitted set.</p>
+  </div>
+</section>
+
+</body>
+</html>

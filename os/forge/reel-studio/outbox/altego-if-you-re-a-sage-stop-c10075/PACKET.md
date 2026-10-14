@@ -20,8 +20,6 @@ Take the free read. It names your archetype. Link in bio.
 
 #sagearchetype #knowyourself #innerwork #altego
 
-#sagearchetype #knowyourself #innerwork #altego
-
 ## First comment
 
 Thinking about something isn't the same as doing it. Ship one answer this week. (//shipone)

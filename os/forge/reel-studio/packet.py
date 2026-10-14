@@ -115,6 +115,11 @@ def register_cmd(cfg, pk):
 def caption_text(spec):
     cap = (spec.get("caption") or "").rstrip()
     tags = " ".join(spec.get("hashtags") or [])
+    # An agent sometimes writes the hashtags into the caption AND the hashtags field
+    # (2026-10-14, reel A: the pasted caption carried 8 tags). Append only when the caption
+    # does not already end with the same tag line.
+    if tags and cap.endswith(tags):
+        return cap + "\n"
     return cap + ("\n\n" + tags if tags else "") + "\n"
 
 

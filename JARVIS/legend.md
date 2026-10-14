@@ -18,7 +18,7 @@ One color per lane. Four colors and a grey — nothing else is colored.
 
 - Blue: mercedes, bmw, aston, rolls, cruise, dyno, spotter
 - Red: bugatti, ferrari, midas, pagani, maybach, and the `Alt. Ego Notebook/` folder at the vault root (its `_templates/` stay grey)
-- Green: kenny, berkshire, bolt, ford, structuro, ultron, vision, extro
+- Green: kenny, berkshire, bolt, ford, structuro, ultron, vision, extro, and the `Reading Notebook/` folder at the vault root
 - Yellow: chairman
 - Grey: hermes-mail, and all of `raw/web`, `raw/manual`, `raw/chats`
 

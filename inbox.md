@@ -370,3 +370,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Reel Studio packet ready (altego, instagram): "what a Magician gets hired to do." keyword `lever`. Post by hand, then run its register line. os/forge/reel-studio/outbox/altego-what-a-magician-gets-hired-to-8197af/PACKET.md (2026-10-14)
 [2026-10-14 16:08] midas ran — os\forge\reel-studio\work\altego\spec.json (turns=7, cost=$0.471)
+
+- [reels] Reel Studio packet ready (altego, instagram): "Caregivers burn out first. Not because they're weak." keyword `steadyhand`. Post by hand, then run its register line. os/forge/reel-studio/outbox/altego-caregivers-burn-out-first-not-because-c381be/PACKET.md (2026-10-14)

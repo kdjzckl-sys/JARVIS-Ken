@@ -156,6 +156,9 @@ def sanitize(spec, brand):
         errs.append("hashtags must be at most 10 plain #tags")
         tags = []
     out["hashtags"] = ["#" + t.lstrip("#") for t in tags]
+    in_caption = [t for t in out["hashtags"] if re.search(re.escape(t) + r"\b", out.get("caption") or "", re.I)]
+    if in_caption:
+        errs.append("caption repeats hashtags %s: hashtags go in the `hashtags` field only (the packet appends them)" % ", ".join(in_caption))
     return out, errs, dropped
 
 

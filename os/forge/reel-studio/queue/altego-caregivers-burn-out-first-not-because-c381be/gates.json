@@ -1,0 +1,227 @@
+{
+  "id": "altego-caregivers-burn-out-first-not-because-c381be",
+  "at": "2026-10-14T16:13:11",
+  "pass": true,
+  "gates": [
+    {
+      "gate": "readability",
+      "pass": true,
+      "checks": [
+        {
+          "name": "hook_words",
+          "pass": true,
+          "value": 8,
+          "rule": "<= 9 words",
+          "source": "bin/reels/audit.py (ig-format-spec.md; goals/auctus-content.md HARD CONSTRAINT 4)"
+        },
+        {
+          "name": "hook_not_truncated",
+          "pass": true,
+          "value": 8,
+          "rule": "every hook word starts animating before the intro cuts",
+          "source": "bin/reels/audit.py (ig-format-spec.md; goals/auctus-content.md HARD CONSTRAINT 4)"
+        },
+        {
+          "name": "readable_250wpm",
+          "pass": true,
+          "value": {
+            "hook_wpm": 206,
+            "worst_scene_wpm": 145
+          },
+          "rule": "hook and every scene <= 250 wpm",
+          "source": "bin/reels/audit.py (ig-format-spec.md; goals/auctus-content.md HARD CONSTRAINT 4)"
+        },
+        {
+          "name": "outro_fits",
+          "pass": true,
+          "value": 16,
+          "rule": "outro under the 8s scene cap",
+          "source": "bin/reels/audit.py (ig-format-spec.md; goals/auctus-content.md HARD CONSTRAINT 4)"
+        },
+        {
+          "name": "no_capped_scene",
+          "pass": true,
+          "value": 0,
+          "rule": "no scene pinned at the 8s cap (text needs cutting)",
+          "source": "bin/reels/audit.py (ig-format-spec.md; goals/auctus-content.md HARD CONSTRAINT 4)"
+        },
+        {
+          "name": "above_fold",
+          "pass": true,
+          "value": 67,
+          "rule": "caption line 1 is 1-125 chars",
+          "source": "bin/reels/audit.py (ig-format-spec.md; goals/auctus-content.md HARD CONSTRAINT 4)"
+        }
+      ],
+      "total_seconds": 11.9
+    },
+    {
+      "gate": "motion",
+      "pass": true,
+      "checks": [
+        {
+          "name": "no_bare_gradient_scene",
+          "pass": true,
+          "value": 0,
+          "rule": "every body scene carries an imagePrompt or a clip",
+          "source": "bin/reels/motion-audit.py; goals/auctus-content.md HARD CONSTRAINT 3"
+        },
+        {
+          "name": "duration_matches_spec",
+          "pass": true,
+          "value": {
+            "actual": 11.95,
+            "expected": 11.9
+          },
+          "rule": "mp4 duration within 0.6s of the spec's derived duration (the renderer's own truth test)",
+          "source": "bin/reels/rerender-nightly.ps1 guard 2"
+        },
+        {
+          "name": "vertical_1080x1920",
+          "pass": true,
+          "value": "1080x1920",
+          "rule": "1080x1920 vertical",
+          "source": "jarvis-reels/src/schema.ts WIDTH/HEIGHT"
+        },
+        {
+          "name": "audio_stream",
+          "pass": true,
+          "value": [
+            "video",
+            "audio"
+          ],
+          "rule": "an audio stream exactly when music != none",
+          "source": "jarvis-reels AudioBed"
+        },
+        {
+          "name": "frame_changes",
+          "pass": true,
+          "value": 0.075,
+          "rule": "peak scene score > 0.04: the picture actually changes (not a frozen frame)",
+          "source": "bin/reels/motion-audit.py; goals/auctus-content.md HARD CONSTRAINT 3"
+        }
+      ],
+      "file_checked": true,
+      "info": {
+        "interrupts_gt_0.15": 0,
+        "deltas_gt_0.04": 1,
+        "kbps": 988,
+        "note": "interrupts are reported, not gated: the renderer's blends score 0.04-0.08 and a hard cut needs a light scrim (video-craft layer)"
+      }
+    },
+    {
+      "gate": "brand",
+      "pass": true,
+      "checks": [
+        {
+          "name": "tags_exactly_4",
+          "pass": true,
+          "value": 4,
+          "rule": "exactly 4 tags (1 tiny + 2 mid + 1 branded)",
+          "source": "areas/alt-ego/ig-format-spec.md (hashtag ladder; caption; faceless) via bin/reels/brand-audit.py"
+        },
+        {
+          "name": "branded_exactly_1",
+          "pass": true,
+          "value": 1,
+          "rule": "exactly one branded tag",
+          "source": "areas/alt-ego/ig-format-spec.md (hashtag ladder; caption; faceless) via bin/reels/brand-audit.py"
+        },
+        {
+          "name": "names_a_world",
+          "pass": true,
+          "value": [
+            "astra"
+          ],
+          "rule": "names Astra, Higher-Self or Brotherhood",
+          "source": "bin/reels/brand-audit.py"
+        },
+        {
+          "name": "no_rejected_register",
+          "pass": true,
+          "value": false,
+          "rule": "no gaming/D&D register",
+          "source": "areas/alt-ego/ig-format-spec.md (hashtag ladder; caption; faceless) via bin/reels/brand-audit.py"
+        },
+        {
+          "name": "outro_send_first",
+          "pass": true,
+          "value": "send-first",
+          "rule": "send-first two-verb outro (meme lane)",
+          "source": "areas/alt-ego/ig-format-spec.md (hashtag ladder; caption; faceless) via bin/reels/brand-audit.py"
+        },
+        {
+          "name": "outro_names_relationship",
+          "pass": true,
+          "value": "Send this to your friend who holds everyone up. Save it for the night you can't.",
+          "rule": "the send clause names a relationship",
+          "source": "areas/alt-ego/ig-format-spec.md (hashtag ladder; caption; faceless) via bin/reels/brand-audit.py"
+        },
+        {
+          "name": "faceless_prompts",
+          "pass": true,
+          "value": [],
+          "rule": "no image prompt asks for a face",
+          "source": "bin/reels/brand-audit.py"
+        },
+        {
+          "name": "no_mass_generic_tag",
+          "pass": true,
+          "value": [],
+          "rule": "no mass-generic tag",
+          "source": "bin/reels/audit.py MASS_GENERIC"
+        },
+        {
+          "name": "above_fold",
+          "pass": true,
+          "value": 67,
+          "rule": "caption line 1 within 125 chars",
+          "source": "bin/reels/brand-audit.py"
+        },
+        {
+          "name": "cta_keyword_in_caption",
+          "pass": true,
+          "value": "steadyhand",
+          "rule": "a //keyword in the CAPTION (the end card shows for 2.4s; the caption persists)",
+          "source": "goals/auctus-content.md HARD CONSTRAINT 2"
+        },
+        {
+          "name": "cta_keyword_unique",
+          "pass": true,
+          "value": "steadyhand: free",
+          "rule": "no other reel, packet or posted row uses it",
+          "source": "os/forge/reel-studio/keywords.py"
+        }
+      ],
+      "keyword": "steadyhand",
+      "lane": "meme"
+    },
+    {
+      "gate": "sourcing",
+      "pass": true,
+      "checks": [
+        {
+          "name": "no_figures",
+          "pass": true,
+          "value": 0,
+          "rule": "a reel with no figure has nothing to source",
+          "source": "goals/auctus-content.md HARD CONSTRAINT 1 fallback"
+        },
+        {
+          "name": "judge_sourcing",
+          "pass": true,
+          "value": "eval-gate: PASS - score=92/70 [sourcing=92] :: The reel contains no figures, statistics or client claims at all - only a second-person emotional mechanism and an attributed brand quote - so there is nothing unsourced, though 'Caregivers burn out first' reads as a mild generalized research-flavored claim with no source behind it. | sourcing-artifact.md",
+          "rule": "eval-gate.ps1 exit 0 on the sourcing rubric (floor 50)",
+          "source": "bin/loops/rubrics/reel-sourcing.rubric.json"
+        }
+      ],
+      "figures": 0,
+      "judge": {
+        "ran": true,
+        "exit": 0,
+        "model": "claude-opus-5",
+        "verdict": "eval-gate: PASS - score=92/70 [sourcing=92] :: The reel contains no figures, statistics or client claims at all - only a second-person emotional mechanism and an attributed brand quote - so there is nothing unsourced, though 'Caregivers burn out first' reads as a mild generalized research-flavored claim with no source behind it. | sourcing-artifact.md"
+      }
+    }
+  ]
+}
