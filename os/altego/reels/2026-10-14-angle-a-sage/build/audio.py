@@ -91,3 +91,24 @@ r2 = subprocess.run(["ffmpeg", "-y", "-hide_banner", "-nostats", "-i", str(limit
 m2 = json.loads(re.search(r"\{[^{}]*\"output_i\"[^{}]*\}", r2.stderr).group(0))
 print("wrote", out, f"({len(parts)} terms, {len(expr)} chars)", f"raw I={m0['input_i']} TP={m0['input_tp']}",
       f"gain {gain:+.1f}dB ({it + 1} iters) -> out I={m2['output_i']} TP={m2['output_tp']} type={m2['normalization_type']}")
+
+# 10-14: final trim against ebur128, the meter the ledger verifies with. On this low-LRA synth, loudnorm's own meter and
+# ebur128 disagreed by 0.5 LU (reel B: loudnorm -14.0, ebur128 -13.5). Apply the ebur128 residual as a plain volume
+# change, but only if the true peak still clears TARGET_TP afterwards.
+def ebur(path):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-filter_complex", "ebur128=peak=true", "-f", "null", "-"],
+                       capture_output=True, text=True, check=True)
+    summ = r.stderr[r.stderr.rfind("Summary:"):]
+    return float(re.search(r"I:\s+(-?[\d.]+) LUFS", summ).group(1)), float(re.search(r"Peak:\s+(-?[\d.]+) dBFS", summ).group(1))
+i3, tp3 = ebur(out)
+i3_ln = float(measure(out)["input_i"])
+# Aim at the midpoint of the two meters so the file is within +-0.3 LU on both (B: ebur128 -13.52 vs loudnorm -14.0).
+err = TARGET_I - (i3 + i3_ln) / 2
+if abs(err) > 0.1 and tp3 + err <= TARGET_TP:
+    trimmed = OUT / "audio_trim.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out), "-af", f"volume={err:.2f}dB", "-ar", "48000", str(trimmed)], check=True)
+    trimmed.replace(out)
+    i4, tp4 = ebur(out)
+    print(f"trim {err:+.2f}dB -> ebur128 I={i4} TP={tp4}, loudnorm I={measure(out)['input_i']}")
+else:
+    print(f"no trim (ebur128 I={i3} TP={tp3}, loudnorm I={i3_ln})")

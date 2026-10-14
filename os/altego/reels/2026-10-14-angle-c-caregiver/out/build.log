@@ -1,0 +1,27 @@
+gate ok: RAM 2847 MB, C: 6 GB (17:19:10)
+free: C: 6 GB, RAM 2949 MB
+frame 0 / 450
+frame 150 / 450
+frame 300 / 450
+wrote C:\Users\lionelke\Downloads\JARVIS\os\altego\reels\2026-10-14-angle-c-caregiver\out\picture.mp4 450 frames
+wrote C:\Users\lionelke\Downloads\JARVIS\os\altego\reels\2026-10-14-angle-c-caregiver\out\audio.wav (13 terms, 1445 chars) raw I=-23.25 TP=-3.62 gain +14.6dB (4 iters) -> out I=-14.07 TP=-3.71 type=linear
+no trim (ebur128 I=-14.1 TP=-3.7)
+stream|codec_type=video|width=1080|height=1920
+stream|codec_type=audio
+format|duration=15.000000
+[Parsed_ebur128_0 @ 000001e81ec9ef80] Summary:
+
+  Integrated loudness:
+    I:         -14.1 LUFS
+    Threshold: -24.1 LUFS
+
+  Loudness range:
+    LRA:         2.6 LU
+    Threshold: -34.2 LUFS
+    LRA low:   -15.8 LUFS
+    LRA high:  -13.1 LUFS
+
+  True peak:
+    Peak:       -3.4 dBFS
+[out#0/null @ 000001e81c6d2c00] video:186KiB audio:2816KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  450 fps=0.0 q=-0.0 Lsize=N/A time=00:00:15.00 bitrate=N/A speed=30.7x elapsed=0:00:00.48    

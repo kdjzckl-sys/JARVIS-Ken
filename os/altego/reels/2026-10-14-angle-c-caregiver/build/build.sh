@@ -17,4 +17,4 @@ python build/audio.py
 ffmpeg -y -loglevel error -i out/picture.mp4 -i out/audio.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k \
   -shortest -movflags +faststart "${SLUG}_1080x1920.mp4"
 ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of compact "${SLUG}_1080x1920.mp4"
-ffmpeg -hide_banner -nostats -i "${SLUG}_1080x1920.mp4" -filter_complex ebur128=peak=true -f null - 2>&1 | grep -A12 Summary
+ffmpeg -hide_banner -nostats -i "${SLUG}_1080x1920.mp4" -filter_complex ebur128=peak=true -f null - 2>&1 | grep -A16 Summary
