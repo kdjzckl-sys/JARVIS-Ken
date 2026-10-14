@@ -1,5 +1,11 @@
 # Handoff: Higher-Self catalogs → Google Sheets (2026-10-13, PRISM)
 
+**Start here (parked 10-13 night):**
+1. Free C: to at least 2 GB (a reboot shrinks the pagefile). That unblocks the e2e run in "Next steps" and opening ANVIL.
+2. Publish the 3 Sheets as CSV and paste the URLs into Alt.-Ego-/server/data/catalog-sources.json `url`, then `npm run import:catalogs`.
+3. Deploy feat/catalog-sheets (ba5322a, 5b9ea5d, 5ae624d; unpushed) + Render Manual Deploy.
+4. Usage: the ANVIL brief at os/altego/routed/2026-10-13-usage-score-cwd-and-fire-guard.md is written but not opened. Cadence cuts were declined "for now".
+
 Kenneth's ask (10-04): "The databases for the hobbies, gym, courses tabs should be on google sheets basically storing every possible thing that fits each tab on there. (1 sheet for each tab)"
 
 Session paused by Kenneth mid-test (C: drive near full; JARVIS resource alert: before any build/npm/render/download check C: free >= 2 GB and RAM >= 1200 MB; no new subagents).
