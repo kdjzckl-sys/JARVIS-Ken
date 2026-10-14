@@ -1,40 +1,41 @@
-# Markets read — 2026-10-13 midday
+# Markets read — 2026-10-14 post-close
 
-_As of 12:47 ET._
-
-**Fed-meeting odds (CME ZQ strip, fallback snapshot — fomc-dashboard-sigma.vercel.app/fed, generated 04:49 AM ET 2026-10-13; engine CLI timed out this run):**
-- **Oct 28 FOMC:** hike 18.0% / hold 82.0% / cut 0.0%; vs 375–400 current range: cumulative P(higher by Oct 28) = 18.0%
-- **Dec 9 FOMC:** meeting-specific hike 81.7% / hold 18.3%; cumulative P(higher by Dec 9) = 85.0% (arithmetic: 18% + 82% × 81.7%); SOFR options Dec-16 window: 91.4% — gap +6.4pp (within normal range)
-- **Jan 27 FOMC:** cumulative P(higher by Jan 27) = 90.8%
-- **Mar 17 FOMC:** cumulative P(higher by Mar 17) = 97.3% (ZQ strip); SOFR options Jun-16: 84.1% — gap **+13.2pp** (ZQ futures above SOFR options by 13.2pp; **flagged**: SOFR options pricing materially less tightening by mid-2027)
+_As of 17:40 ET._
 
 ## Tape
 
-The morning catalyst — bank earnings — has been eclipsed by a two-part AI-sentiment shock. CXMT (Chinese DRAM maker) released a more-efficient DRAM architecture overnight, crashing KOSPI −6% (Samsung, SK Hynix leading); CXMT has grown from 3% to ~8% global DRAM share in twelve months. Broadcom CEO Hock Tan described AI investment as speculation and likened the cycle to "a casino." The market verdict is a standoff: S&P −0.04% (7,804), Dow −0.27%, Russell −0.50%. The single biggest intraday development is oil: WTI opened −1.5% (~$90–91) on Russia-Ukraine ceasefire language and Bessent's Iran comments, then reversed to $94.38 (+0.68%) by noon. WTI at $94 heading into September CPI at 8:30 AM tomorrow is not a benign energy-component setup.
+One print ran the whole day. September CPI came in at +0.6% MoM / +3.7% YoY (Dow Jones cons: +3.6% YoY) with core +0.3% MoM / +2.6% YoY (cons: +0.2%/+2.5%). Gasoline alone was +9.1% MoM — the Iran/Hormuz structural floor feeding directly into the consumer price level. The read-through was immediate: Nasdaq -1.88%, S&P -1.11%, 10Y +8bps to 5.30%. Dow held near flat (-0.09%) because the energy component that torched equities is exactly what carries value names and energy producers. The day's telling signal is the shape of the rate move: 2Y +14bps to 4.91% vs 10Y +8bps to 5.30% — a bear-flattener, compressing 2s10s from +44bps to +39bps. The short end repriced more aggressively because the market is loading the Dec 9 hike to near-certainty (87.4%) while keeping the Oct 28 skip at 78%. The long end already knew this was coming.
 
 ## Moves that matter
 
-- **10Y UST** 5.23% (−1 bp): Post-Columbus Day bond reopening. 2s10s = 5.23% − 4.75% (2Y, H.15 Oct 9) = **+48 bps**, bear steepener intact. 30Y at 5.60% (H.15 Oct 9). Rate market in wait mode ahead of CPI. (Fed H.15 Oct 9; Yahoo Finance 12:24 ET)
-- **GS** ~+4%: Q3 EPS $17.01 vs $13.65 est (+25% beat); advisory fees $1.65B +18% YoY. M&A pipeline reopening confirmed in one number. (Yahoo Finance 12:24 ET)
-- **JPM** +modest: EPS $5.57 vs $5.90 est (−5.6% miss); noninterest expense +12% YoY is the cost-overhang read-through for regionals. (Yahoo Finance 12:24 ET)
-- **WTI** $94.38 (+0.68%; reversed from open ~$90–91): Ceasefire optimism faded through noon. Brent touched $105 intraday. Reloads tomorrow's headline energy component. (Yahoo Finance 12:24 ET)
-- **Chip complex / KOSPI −6%**: CXMT DRAM architecture threat drives South Korean memory names; bleeds into US silicon (NVDA, AMD, AVGO). AVGO CEO "casino" comment adds narrative overhang.
-- **VIX** 15.40 (+1.25%): Rising VIX on flat tape = pre-CPI hedging, not risk-off conviction.
+- **S&P 500** 7,718.94 (−1.11%, CNBC 10/14): tech and rate-sensitive names led the decline; energy/value partially offset — only the Dow escaped near-flat.
+- **10Y Treasury** ~5.30% (+8bps, CNN 10/14): breaks above the Oct 8 intraday 5.36% session but confirms 5.25–5.30% as the new structural regime; **2Y** ~4.91% (+14bps); **2s10s** ~+39bps — bear-flattener, not the structural steepener; short end is pricing the hike path harder than the term premium.
+- **SOX chip index** −4.5%, 7th consecutive daily decline (Benzinga 10/14): dual compression — rate repricing on growth multiples AND the CXMT DRAM competitive overhang from last week continue to compound. This is no longer a single-session selloff.
+- **GEV** (power/grid): held through the sell-off per pre-close read — contracted nuclear/grid revenues are inflation pass-through; no multiple compression at today's rate levels given deal structures.
+- **Russell 2000** ~−2% (pre-close, 15:31 ET): rate-sensitive small caps hardest hit on bear-flattener — consistent with the short-end repricing being the day's driver.
+- **BAC pre-open print**: net income $8.1B, diluted EPS $1.08 (includes $1.2B regulatory settlement charge, −$0.17 impact); adjusted EPS ~$1.25 — beat on adjusted basis vs $1.11–1.17 cons (SEC 8-K filing, 10/14/2026). The stock absorbed the macro tape; any AH reaction belongs to tomorrow's session.
 
 ## AI-infra basket
 
-**Power/grid holding.** GEV opened ~$1,014 (−1.5% from $1,029 Thursday close), CEG ~$298, VST ~$161, TLN ~$379 (Oct 11 confirmed closes) — third consecutive session of power/grid outperforming silicon. Structural reason: GEV turbine and wind backlog is contracted 2–5 years forward (multi-year PPAs; revenue isn't a quarterly capex decision), insulating it from CXMT DRAM competition which is a silicon-demand story. GEV Q3 earnings Oct 28 pre-market = near-term positive catalyst. AVGO's $42–60B AI chip debt-financing deal adds circular-financing overhang — hits silicon/networking first, not contracted power.
+Power/grid (CEG, TLN, VST) decoupled — Hormuz-driven energy pricing is a structural tailwind for nuclear and contracted power; these names are not duration-sensitive in the way silicon is. Silicon (NVDA, AMD, SOX −4.5%) took the double hit: rate repricing expands discount rate on growth AND CXMT competition overhang persists. Networking (ANET, CRDO) follows silicon. Data-center REITs (DLR, EQIX) face direct cap-rate headwind from every basis point the 10Y adds above 5.25%. The basket is bifurcating structurally: physical power generation is winning, everything built on cheap capital is repricing.
 
 ## Deals & IPOs
 
-GS record advisory quarter ($1.65B, +18%) confirms M&A reopening is real. JPM: pipeline "delayed not canceled." Broadcom $60B+ AI chip debt deal circulating. Anthropic IPO reportedly in preparation (SpaceX-scale); no pricing date. Nscale (NSCL) S-1 pending. Nothing priced today.
+BAC reported pre-open (6:45 AM ET) — adjusted beat but regulatory charge was the headline noise. No material M&A or IPO activity found post-close. Bank earnings season continues — watch for Morgan Stanley, Goldman follow-ons.
 
 ## The sensitivity
 
-**Sep CPI (Oct 14, 8:30 AM ET)** — Dow Jones survey: +0.6% headline / +0.2% core MoM; Cleveland Fed nowcast: +0.53% / +0.20%; Street: 3.70% YoY headline vs 3.4% prior. Last CPI before Oct 28 FOMC (hold 82% / hike 18%).
+10Y sustained above 5.30% is the single flip. If it holds here into next week, Oct 28 FOMC hike odds reprice from 22% toward 40%+, which sends NDX down another 3–5% and compresses the basket further. The key counterpoint: this CPI print was energy-dominant (gasoline +9.1% MoM), not services-led. Any Iran/Hormuz de-escalation signal — a ceasefire draft, OPEC output signal, or Bessent diplomatic signal — that pulls WTI below $88 strips the fuse. One oil headline = a 4–5% tech bounce and 10Y back toward 5.10–5.15%. The gasoline line is the master variable for the next CPI; watch the crude strip now, not in three weeks.
 
-WTI at $94 (reversed from −1.5%) reloads the energy contribution. Gasoline drove September's headline globally; Brent +42% in Q3.
+---
 
-**Hot print (core ≥0.3% MoM or headline ≥0.6% MoM):** Each 0.1% core surprise has moved 10Y ~8–12bps in 2026 (Aug 12: −8bps on in-line; Jul 14: −14bps on −0.5% headline shock). A 0.1% hot surprise → 10Y from 5.23% + 12–17bps = **5.35–5.40%**. Oct 28 hike reprices 18% → ~28–32% (roughly 10–14pp per 0.1% core shock in this environment). Silicon basket at 35–45x P/E has effective duration ~4–5 years → 15bp shock → ΔP/P ≈ **−4% to −6%**. Power/grid (GEV/CEG/VST) lose less (~−2% to −3%) because contracted revenue compresses the multiple less aggressively.
+**Fed-meeting odds** (fallback snapshot: fomc-dashboard-sigma.vercel.app/fed; underlying engine data 1:24:26 AM ET 2026-10-14, pre-CPI print; page generated_at 9:43 PM ET 2026-10-14):
 
-**Miss (core ≤0.1% MoM):** 10Y toward **5.10–5.15%**, VIX hedge unwinds (15.40 → sub-14), basket on offense +3–5%. The WTI reversal to $94 makes this the lower-probability path — requires a large shelter/services offset to hide energy contribution.
+| Meeting | Hike | Hold | Cut | Modal range |
+|---|---|---|---|---|
+| Oct 28, 2026 | 22.0% | 78.0% | 0.0% | 375–400 (hold) |
+| Dec 9, 2026 | 87.4% | 12.6% | 0.0% | 400–425 (+25bp) |
+| Jan 27, 2027 | 42.6% | 57.4% | 0.0% | 400–425 (pause) |
+| Mar 17, 2027 | 70.9% | 29.1% | 0.0% | 425–450 (+25bp) |
+
+SOFR options cross-check (Atlanta Fed, report_date 2026-10-09): Dec 9 options p_higher 92.7% vs ZQ futures 87.4% — gap 5.3pp, instruments aligned (below 10pp flag threshold). Note: engine snapshot is pre-CPI; actual post-print ZQ intraday repricing not captured — Oct 28 22% is a pre-CPI prior.

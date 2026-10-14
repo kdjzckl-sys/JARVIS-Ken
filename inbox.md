@@ -314,3 +314,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w6b/clarkstoncapital.com.home.html` (2026-10-14): control byte 0x0D at offset 505, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
 - [P1] auto-commit held `runtime/overnight/2026-10-12/work/network/w7b/harvest.html` (2026-10-14): control byte 0x0D at offset 255691, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
 [2026-10-14 17:35] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-14T17-25-40.log) (turns=8, cost=$1.0607)
+- [2026-10-14 17:46] or your bowl.
