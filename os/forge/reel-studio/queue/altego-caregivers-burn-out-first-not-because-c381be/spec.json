@@ -1,0 +1,22 @@
+{
+  "brand": "altego",
+  "template": "quote",
+  "hook": "Caregivers burn out first. Not because they're weak.",
+  "outro": "Send this to your friend who holds everyone up. Save it for the night you can't.",
+  "caption": "Caregivers burn out first — not because they're weak. Agree or not?\nFree archetype read, link in bio. (//steadyhand)",
+  "cards": [],
+  "quote": {
+    "text": "To serve without disappearing, to give without bleeding out.",
+    "attribution": "House of the Steady Hand",
+    "imagePrompt": "A single kitchen light left on at 2am above two mugs on a dark counter, warm glow against deep shadow, cinematic, minimal, no text.",
+    "scrim": 1
+  },
+  "secondsPerCard": 2.6,
+  "music": "brand",
+  "hashtags": [
+    "#caregiverarchetype",
+    "#selfawareness",
+    "#innerwork",
+    "#altego"
+  ]
+}
