@@ -33,7 +33,9 @@ Session paused by Kenneth mid-test (C: drive near full; JARVIS resource alert: b
 - DONE Google Sheets (owner kdjzck.l@gmail.com), verified exact via verify_sheet.py:
   - Gym: https://docs.google.com/spreadsheets/d/1hhOXV1aia1ZZUUhB4dJMyrT1h0JeaAPeN_Urj6whC-A/edit (309 rows)
   - Hobbies: https://docs.google.com/spreadsheets/d/1Uy6OcPXizvz_fxoPSeYqdD8R5b-_E47y0zlS74kz_fs/edit (541 rows)
-  - Courses: TODO
+  - Courses: https://docs.google.com/spreadsheets/d/1kZz2S1Ul1Xud8fvlxMXNhYWLkZpkJak2rBmnR0c5-I4/edit (281 rows; 0 diffs; Sheets shows true/false as TRUE/FALSE, importer lowercases)
+- DONE 5b9ea5d (retired-course notes name the course they replace) + 5ae624d (sheet links in catalog-sources.json `sheet`). All on feat/catalog-sheets, NOT pushed.
+- STILL BLOCKED 10-13 ~20:35: C: 0.35 GB, RAM 948 MB. e2e not re-run; gym movement-pattern slots + double-tap guard remain untested in a browser. Syntax 0 errors; native refs 0 missing.
 
 ## Next steps (in order; check resources first)
 1. `node os/altego/beta-launch/check-app-syntax.mjs` (last run before pattern edit: 0 errors).
