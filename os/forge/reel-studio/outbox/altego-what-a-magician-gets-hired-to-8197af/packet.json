@@ -1,0 +1,34 @@
+{
+  "id": "altego-what-a-magician-gets-hired-to-8197af",
+  "brand": "altego",
+  "lane": "d2c",
+  "platform": "instagram",
+  "hook": "what a Magician gets hired to do.",
+  "keyword": "lever",
+  "seconds": 20.586667,
+  "first_comment": "not sure you're a Magician? take the free read. (//lever)",
+  "caption": "what a Magician gets hired to do.\n\nstrategy. systems. technology.\n\nthe free read names your archetype. link in bio. (//lever)\n\n#magicianarchetype #archetypes #selfawareness #altego\n",
+  "files": {
+    "mp4": "os/forge/reel-studio/outbox/altego-what-a-magician-gets-hired-to-8197af/reel.mp4",
+    "cover": "os/forge/reel-studio/outbox/altego-what-a-magician-gets-hired-to-8197af/cover.jpg",
+    "caption_md": "os/forge/reel-studio/outbox/altego-what-a-magician-gets-hired-to-8197af/caption.md",
+    "first_comment": "os/forge/reel-studio/outbox/altego-what-a-magician-gets-hired-to-8197af/first-comment.txt"
+  },
+  "gates": {
+    "passed": 4,
+    "total": 4,
+    "figures": 0,
+    "judge": "eval-gate: PASS - score=93/70 [sourcing=93] :: The reel contains no figures, statistics or client scenarios at all - only archetype description and a free-read CTA - so there is nothing unsourced to penalize, though 'take the free read' leans on a product capability whose existence is asserted rathe",
+    "judge_model": "claude-opus-5",
+    "at": "2026-10-14T16:04:48"
+  },
+  "agent": "midas",
+  "template_file": "os/altego/content/2026-10-13-reel-templates-v2.md",
+  "pick_set": "altego-angles-1014",
+  "angle": "os/forge/reel-studio/angles/2026-10-14-b-magician-hired-for.md",
+  "created": "2026-10-14T16:04:49",
+  "posted": false,
+  "posted_row": null,
+  "never": "The studio never posts. Kenneth posts by hand; LinkedIn and Instagram stay manual by hard rule.",
+  "register": "py -I -B os/altego/cadence/daily.py post --lane d2c --hook \"what a Magician gets hired to do.\" --duration 20.586667 --file os/forge/reel-studio/outbox/altego-what-a-magician-gets-hired-to-8197af/reel.mp4"
+}

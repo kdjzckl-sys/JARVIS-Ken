@@ -11,7 +11,7 @@
   "angle": "os/forge/reel-studio/angles/2026-10-14-b-magician-hired-for.md",
   "pick_set": "altego-angles-1014",
   "created": "2026-10-14T15:39:26",
-  "status": "rendered",
+  "status": "packed",
   "dropped_keys": [],
   "render": {
     "id": "altego-what-a-magician-gets-hired-to-8197af",
@@ -28,5 +28,7 @@
     "survivors": [],
     "ok": true,
     "finished": "2026-10-14T16:03:32"
-  }
+  },
+  "gates_at": "2026-10-14T16:04:48",
+  "packet": "os/forge/reel-studio/outbox/altego-what-a-magician-gets-hired-to-8197af"
 }

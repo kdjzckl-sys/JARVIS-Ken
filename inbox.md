@@ -367,3 +367,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-14 15:34] bmw FAILED — API max_turns: max_turns
 [2026-10-14 15:39] midas ran — os\forge\reel-studio\work\altego\spec.json (turns=13, cost=$0.7237)
 [2026-10-14 15:41] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-14-markets-preclose.md (turns=19, cost=$1.0828)
+
+- [reels] Reel Studio packet ready (altego, instagram): "what a Magician gets hired to do." keyword `lever`. Post by hand, then run its register line. os/forge/reel-studio/outbox/altego-what-a-magician-gets-hired-to-8197af/PACKET.md (2026-10-14)

@@ -24,3 +24,5 @@
 {"ts": "2026-10-14T15:39:26", "event": "accept", "brand": "altego", "ok": true, "id": "altego-what-a-magician-gets-hired-to-8197af", "keyword": "lever"}
 {"ts": "2026-10-14T15:45:28", "event": "render", "id": "altego-what-a-magician-gets-hired-to-8197af", "ok": false, "why": "free RAM 888 MB / commit 2.91 GB stayed under the floor (1200 MB / 0.80 GB)"}
 {"ts": "2026-10-14T16:03:32", "event": "render", "id": "altego-what-a-magician-gets-hired-to-8197af", "ok": true, "seconds": 487, "survivors": 0}
+{"ts": "2026-10-14T16:04:48", "event": "gates", "id": "altego-what-a-magician-gets-hired-to-8197af", "passed": true, "failed": [], "exit": 0}
+{"ts": "2026-10-14T16:04:49", "event": "packet", "id": "altego-what-a-magician-gets-hired-to-8197af", "brand": "altego", "keyword": "lever", "platform": "instagram"}
