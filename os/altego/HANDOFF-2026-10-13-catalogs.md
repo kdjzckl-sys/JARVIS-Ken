@@ -29,6 +29,12 @@ Session paused by Kenneth mid-test (C: drive near full; JARVIS resource alert: b
 - DONE bugatti scratch deleted; local server on 3077 stopped.
 - BLOCKED on resource gate at 19:xx: C: 0.82 GB, RAM 436 MB. e2e (gym pattern fix + double-tap guard) NOT yet re-run.
 
+- DONE commit ba5322a on feat/catalog-sheets (not pushed).
+- DONE Google Sheets (owner kdjzck.l@gmail.com), verified exact via verify_sheet.py:
+  - Gym: https://docs.google.com/spreadsheets/d/1hhOXV1aia1ZZUUhB4dJMyrT1h0JeaAPeN_Urj6whC-A/edit (309 rows)
+  - Hobbies: https://docs.google.com/spreadsheets/d/1Uy6OcPXizvz_fxoPSeYqdD8R5b-_E47y0zlS74kz_fs/edit (541 rows)
+  - Courses: TODO
+
 ## Next steps (in order; check resources first)
 1. `node os/altego/beta-launch/check-app-syntax.mjs` (last run before pattern edit: 0 errors).
 2. Local server: `cd Alt.-Ego-/server; DATABASE_URL= NODE_ENV=development SERVE_STATIC=1 PORT=3077 node server.js` (slow start, wait ~10 s), then `node os/altego/beta-launch/e2e-intake.mjs http://localhost:3077 chromium` — check CATALOGS block: plans coherent (no curls in pull slot on push day), 0 page errors.

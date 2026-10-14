@@ -135,7 +135,18 @@ def run(brand, lane=None, no_agent=False):
     rc, _ = stage("order", cmd)
     if rc != 0:
         return 1
-    if not no_agent:
+    if not no_agent and bc.get("runner_engine") == "hermes":
+        # Open-weight lane (hermes_draft.py): drafts + lints work/<brand>/spec.json with no Claude spend.
+        rc, _ = stage("agent (hermes %s)" % (bc.get("open_lane") or {}).get("model"),
+                      PY + [os.path.join(HERE, "hermes_draft.py"), brand], timeout=2400)
+        if rc == 3:
+            print("studio: [DEFERRED] the open-weight lane could not run (guard block or provider down); nothing accepted, no spend")
+            L.append_event("deferred", brand=brand, why="hermes lane deferred")
+            return 3
+        if rc != 0:
+            print("studio: the hermes draft exited %d; nothing accepted" % rc)
+            return 1
+    elif not no_agent:
         ps = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", L.P("bin", "agents", "_runner.ps1"),
               "-Agent", bc["runner_agent"], "-PromptTemplate", bc["runner_template"],
               "-MaxBudgetUsd", str(bc["runner_max_usd"]), "-NoCache", "-SkipScoring"]

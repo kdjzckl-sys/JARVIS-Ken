@@ -6,7 +6,9 @@
 import csv, json, os, sys, urllib.request, urllib.error, concurrent.futures as cf, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-EXISTING = 'C:/Users/lionelke/Downloads/Alt.-Ego-/server/data/external-courses.json'
+# Frozen copy of the pre-Sheets catalog (git ba5322a~1). NOT the live external-courses.json:
+# the importer overwrites that, and reading it back made a second build re-process its own output.
+EXISTING = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'external-courses.orig-54.json')
 RESEARCH = os.path.join(HERE, 'courses-research.csv')
 OUT = os.path.join(HERE, 'courses.csv')
 COLS = ['id', 'external_id', 'platform', 'platform_name', 'title', 'url', 'description', 'estimated_hours', 'credential_type',
@@ -102,7 +104,7 @@ for c in json.load(open(EXISTING, encoding='utf-8'))['courses']:
         alias_targets.add(t['id'])
         r = {k: (t.get(k) or '') for k in COLS}
         r['id'], r['external_id'] = c['id'], c.get('external_id') or ''
-        r['description'] = (r['description'] + ' (Replaces a retired course: ' + c['title'] + '.)').strip()
+        r['description'] = (r['description'] + ' (Replaces a retired course: ' + c['title'].rstrip('.?!') + ')').strip()
         rows.append(r); ids.add(r['id'].lower()); urls.add(r['url'].rstrip('/').lower())
         dropped_existing.append((c['id'], 'retired -> now ' + t['title']))
         continue

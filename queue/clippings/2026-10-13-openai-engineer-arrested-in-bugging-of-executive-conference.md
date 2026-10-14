@@ -2,7 +2,7 @@
 source_id: 2026-10-13-openai-engineer-arrested-in-bugging-of-executive-conference
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-13-openai-engineer-arrested-in-bugging-of-executive-conference.md
 queued: 2026-10-13 20:22:33
-status: pending
+status: ingest-error
 ---
 
 # Brief: OpenAI engineer arrested in executive-suite bugging

@@ -61,6 +61,9 @@
       "_runner_model_why": "routing/resolve.ps1 -Workload agent:aston -> claude-sonnet-5 (status default, Class A). Pinned in full; never an alias.",
       "runner_max_usd": 2.00,
       "_runner_max_usd_why": "Same per-run ceiling as the midas lane; $1.00 starved the first midas run (see altego). aston has no DailyBudgetUsd, so it draws on the shared $30/day pool and the runner skips it when the pool is spent.",
+      "runner_engine": "hermes",
+      "open_lane": {"profile": "mercedes", "provider": "gemini", "model": "gemma-4-31b-it"},
+      "_open_lane_why": "Kenneth 2026-10-13: 'use the open source models more and not claude'. hermes_draft.py drafts on open-weight Gemma 4 31B through the Hermes lane: no tools, egress-guarded, no Claude fallback. Probed 20:10 ET: aston's only key (Mistral) was 429ing on mistral-small and magistral-small; NVIDIA deepseek-v4-flash, llama-3.3-70b and qwen3-next all hung with no output; gemma-4-31b-it answered. mercedes is the Auctus-side profile that holds a Gemini key. Set runner_engine to 'claude' to go back to _runner.ps1.",
       "ledgers": ["bin/loops/lessons/aston-content.md"],
       "templates": [
         "os/auctus/content/2026-10-13-reel-templates-v2.md",
