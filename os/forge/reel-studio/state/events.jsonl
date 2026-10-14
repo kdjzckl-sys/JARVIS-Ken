@@ -26,3 +26,4 @@
 {"ts": "2026-10-14T16:03:32", "event": "render", "id": "altego-what-a-magician-gets-hired-to-8197af", "ok": true, "seconds": 487, "survivors": 0}
 {"ts": "2026-10-14T16:04:48", "event": "gates", "id": "altego-what-a-magician-gets-hired-to-8197af", "passed": true, "failed": [], "exit": 0}
 {"ts": "2026-10-14T16:04:49", "event": "packet", "id": "altego-what-a-magician-gets-hired-to-8197af", "brand": "altego", "keyword": "lever", "platform": "instagram"}
+{"ts": "2026-10-14T16:06:48", "event": "order", "brand": "altego", "lane": "meme", "template": "os/altego/content/2026-10-13-reel-templates-v2.md"}
