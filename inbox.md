@@ -359,3 +359,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [reels] Reel Studio packet ready (altego, instagram): "your plan was written for someone else." keyword `ownplan`. Post by hand, then run its register line. os/forge/reel-studio/outbox/altego-your-plan-was-written-for-someone-59688a/PACKET.md (2026-10-13)
 - [2026-10-13 20:09] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-10-13 20:22] [CLIP-REVIEW] **OpenAI engineer arrested in bugging of executive conference room** -- auto-ingest returned no verdict (`SKIPPED — article body not captured by auto-clipper (empty payload, no claims to ingest).`), run `/ingest 2026-10-13-openai-engineer-arrested-in-bugging-of-executive-conference` manually
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-13)
