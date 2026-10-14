@@ -1,0 +1,7 @@
+<!doctype html><html><body style="margin:0;background:#888">
+<iframe id="f" src="/journey/" style="width:390px;height:7600px;border:0;display:block;background:#fff"></iframe>
+<script>document.getElementById('f').addEventListener('load',()=>{setTimeout(()=>{
+ const d=document.getElementById('f').contentDocument; const vw=d.documentElement.clientWidth; let worst=0, who='';
+ d.querySelectorAll('body *').forEach(e=>{const r=e.getBoundingClientRect(); if(r.width&&r.right-vw>worst){worst=r.right-vw; who=e.tagName+'.'+e.className+' '+(e.textContent||'').trim().slice(0,30);}});
+ document.body.setAttribute('data-probe',JSON.stringify({vw, sw:d.documentElement.scrollWidth, docH:d.documentElement.scrollHeight, worst:Math.round(worst), who}));
+},1500);});</script></body></html>
