@@ -372,3 +372,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-14 16:08] midas ran — os\forge\reel-studio\work\altego\spec.json (turns=7, cost=$0.471)
 
 - [reels] Reel Studio packet ready (altego, instagram): "Caregivers burn out first. Not because they're weak." keyword `steadyhand`. Post by hand, then run its register line. os/forge/reel-studio/outbox/altego-caregivers-burn-out-first-not-because-c381be/PACKET.md (2026-10-14)
+[2026-10-14 16:48] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-13-markets-midday.md (turns=14, cost=$0.9129)
+[2026-10-14 21:06] Vision→Ultron (Wire 2): aead-envelope-encryption-secrets-at-rest applies to alt-ego, jarvis, auctus — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-14-aead-envelope-encryption-secrets-at-rest.md
+[2026-10-14 21:06] vision FLAG (Kenneth): auctus-portal/.env.local.bak-20260825222303 holds a LIVE STRIPE_SECRET_KEY and is untracked-NOT-ignored (.gitignore:19 '.env*.bak' misses the timestamp suffix) — one 'git add .' commits it. Delete/move the file, add '.env*.bak*', rotate if it was ever synced off-box. Also: do NOT set GOOGLE_CALENDAR_SCOPE=1 on Alt. Ego until refresh_token is encrypted (it is plaintext + write-only). Brief: JARVIS/wiki/raw/agents/vision/2026-10-14-aead-envelope-encryption-secrets-at-rest.md
+[2026-10-14 17:09] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-14-aead-envelope-encryption-secrets-at-rest.md (turns=37, cost=$2.5929)

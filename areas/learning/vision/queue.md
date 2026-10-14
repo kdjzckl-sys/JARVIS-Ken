@@ -125,7 +125,7 @@
 ## Auto-refilled 2026-10-09
 
 # Webhook signature verification done right — HMAC over the exact raw body, timestamp tolerance and replay windows, constant-time compare, Stripe-Signature's multi-secret rotation, and why parsing JSON before verifying silently breaks it in a Next.js route handler (follow-up to the claim-vs-lease brief)  [done 2026-10-13]
-Authenticated encryption and envelope key management for secrets at rest in Postgres — AES-GCM nonce-reuse catastrophe, AEAD associated data to bind a ciphertext to its row, KMS/DEK envelope design, and rotating keys without downtime (OAuth refresh tokens, client credentials)
+# Authenticated encryption and envelope key management for secrets at rest in Postgres — AES-GCM nonce-reuse catastrophe, AEAD associated data to bind a ciphertext to its row, KMS/DEK envelope design, and rotating keys without downtime (OAuth refresh tokens, client credentials)  [done 2026-10-14]
 Zero-downtime Postgres schema migrations — the lock level each ALTER TABLE takes, lock_timeout and the lock queue pile-up, expand/contract, NOT VALID constraints, CREATE INDEX CONCURRENTLY, and backfills that don't block writes
 Prototype pollution and unsafe object merging in Node/Next.js — __proto__ and constructor.prototype in JSON bodies, deep-merge and query-string parsers, gadget chains to authz bypass or RCE, and Object.create(null)/Map as the structural fix
 File upload security — content-type sniffing vs declared type, polyglot and SVG-XSS uploads, image-decoder attack surface (sharp/libvips), presigned-URL scope and expiry, and serving user content from a separate origin

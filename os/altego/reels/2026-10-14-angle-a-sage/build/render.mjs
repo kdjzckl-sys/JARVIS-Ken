@@ -20,7 +20,9 @@ fs.writeFileSync(path.join(ROOT, 'out', 'timeline.json'), JSON.stringify({ fps: 
 
 const tmp = path.join(HERE, '_page.html');
 fs.writeFileSync(tmp, pageHtml(S.css, S.body)); // file:// page so file:// fonts load (setContent can't)
-const browser = await chromium.launch({ args: ['--disk-cache-size=1'] });
+// 10-14: CHROMIUM=<path to headless_shell.exe> overrides the bundled browser (the 1187 build the server's playwright
+// pins had been removed from ms-playwright; the 1234 headless shell renders the same page).
+const browser = await chromium.launch({ args: ['--disk-cache-size=1'], ...(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}) });
 try {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   await page.goto(pathToFileURL(tmp).href);

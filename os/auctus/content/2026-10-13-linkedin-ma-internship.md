@@ -14,4 +14,4 @@ You do the heavy lifting at the top of the funnel. I work every deal with you. Y
 
 This is for students aiming at banking, private equity or search funds who are comfortable cold calling. Your school and major don't matter. Following up when you say you will does.
 
-I'm keeping the group small. If you want in, the application is in the first comment. Five minutes, no cover letter.
+I'm keeping the group small. If you want in, DM me one line on why and what you're working toward.

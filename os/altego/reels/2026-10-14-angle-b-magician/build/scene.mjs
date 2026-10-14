@@ -68,7 +68,7 @@ export const body = `<div id="bg"></div>${svg}<div id="scrim"></div>
 <div id="rings"><div class="ln"></div>
   ${['STRATEGY', 'SYSTEMS', 'TECHNOLOGY'].map((t, j) => `<div class="rg" id="g${j}" style="left:${250 + j * 290}px"></div><div class="lb" id="b${j}" style="left:${250 + j * 290}px">${t}</div>`).join('')}
 </div>
-<div id="hook" class="layer"><div class="hw"><span class="cap">what a Magician actually gets hired to do. if you always spot the lever everyone else walks past, read this.</span></div></div>
+<div id="hook" class="layer"><div class="hw"><span class="cap">what a Magician actually gets hired to do, if you always spot the lever everyone else walks past.</span></div></div>
 ${END_HTML('<span class="hk">HOUSE OF THE HIDDEN LEVER</span><em>Transform the rules.</em>')}`;
 
 export function apply(st, D) {
@@ -102,9 +102,9 @@ export function apply(st, D) {
   document.getElementById('scrim').style.display = st.id === 'net' || st.id === 'hired' || st.id === 'shadow' ? 'block' : 'none';
   const txt = document.getElementById('txt'), kick = txt.querySelector('.kick'), l = txt.querySelector('.l');
   txt.style.display = st.id === 'net' || st.id === 'hired' || st.id === 'shadow' ? 'block' : 'none';
-  if (st.id === 'net') { kick.textContent = 'THE MAGICIAN'; l.innerHTML = 'Not through force.<br>The right point, at the right moment.'; }
+  if (st.id === 'net') { kick.textContent = 'THE MAGICIAN'; l.innerHTML = 'Not through force.<br>The right point,<br>at the right moment.'; }
   if (st.id === 'hired') { kick.textContent = 'WHAT A MAGICIAN GETS HIRED FOR'; l.innerHTML = 'The leverage points<br>others miss.'; }
-  if (st.id === 'shadow') { kick.textContent = 'THE SHADOW · THE MANIPULATOR'; l.innerHTML = 'Until the people inside the system<br>start to look like variables.'; }
+  if (st.id === 'shadow') { kick.textContent = 'THE SHADOW · THE MANIPULATOR'; l.innerHTML = 'Until the people<br>inside the system<br>start to look like variables.'; }
   if (st.id === 'net' || st.id === 'hired' || st.id === 'shadow') l.style.transform = `translateY(${(1 - E(st.k / 6)) * 20}px)`;
   const rings = document.getElementById('rings');
   rings.style.display = st.id === 'hired' ? 'block' : 'none';

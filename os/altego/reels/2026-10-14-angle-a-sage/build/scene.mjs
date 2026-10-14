@@ -77,7 +77,7 @@ export function apply(st, D) {
   const ph = document.getElementById('ph');
   const phoneOn = st.id === 'hook' || st.id === 'saved' || st.id === 'reveal' || st.id === 'ship';
   ph.style.display = phoneOn ? 'block' : 'none';
-  ph.style.opacity = st.id === 'hook' ? '0.22' : '1';
+  ph.style.opacity = st.id === 'hook' ? '0.12' : '1'; // hook: phone is only a ghost behind the caption (0.22 read as clutter)
   ph.style.transform = `translateY(${Math.sin(st.f / 28) * 7}px) rotate(${Math.sin(st.f / 41) * 0.6}deg)`;
   const lv = document.getElementById('lv'), av = document.getElementById('av');
   lv.style.display = st.id === 'reveal' ? 'none' : 'block';

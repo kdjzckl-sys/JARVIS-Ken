@@ -1,0 +1,23 @@
+gate ok: RAM 1596 MB, C: 6 GB (17:03:37)
+free: C: 6 GB, RAM 1407 MB
+frame 0 / 450
+frame 150 / 450
+frame 300 / 450
+wrote C:\Users\lionelke\Downloads\JARVIS\os\altego\reels\2026-10-14-angle-a-sage\out\picture.mp4 450 frames
+wrote C:\Users\lionelke\Downloads\JARVIS\os\altego\reels\2026-10-14-angle-a-sage\out\audio.wav (21 terms, 2099 chars) raw I=-21.84 TP=-2.56 gain +13.9dB (4 iters) -> out I=-14.01 TP=-3.59 type=linear
+stream|codec_type=video|width=1080|height=1920
+stream|codec_type=audio
+format|duration=15.000000
+[Parsed_ebur128_0 @ 000002e128416180] Summary:
+
+  Integrated loudness:
+    I:         -14.0 LUFS
+    Threshold: -24.1 LUFS
+
+  Loudness range:
+    LRA:         3.1 LU
+    Threshold: -33.9 LUFS
+    LRA low:   -15.1 LUFS
+    LRA high:  -12.1 LUFS
+
+  True peak:
