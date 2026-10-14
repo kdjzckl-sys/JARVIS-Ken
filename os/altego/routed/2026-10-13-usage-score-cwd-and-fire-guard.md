@@ -24,7 +24,7 @@ Source numbers: `runtime/agent-usage.log`, 2026-10-07..10-13. Measured spend $74
 - Every guard checks spend BEFORE the run (`if ($thisAgentSpend -ge $cap)`; see the hunter comment in registry.ps1 ~L371). So a cap decides how many passes stack, not how big one pass gets. PerFireBudgetUsd=10 evidently did not bind on bmw at all.
 - Ask: find out whether PerFireBudgetUsd is enforced anywhere in-run (turn cap, wall clock, or a streaming cost check). If not, decide the in-run limit. This is a gate decision, so stage it; don't ship a guard change without the usual verify.
 
-## Not in this brief (Kenneth's call, asked separately)
+## Not in this brief (Kenneth asked 2026-10-13: "None for now", so don't touch these)
 
 - bmw backlog hold: deals.json has 1,110 sourced / 244 contacted / 0 won, and bmw spends $12.80/day adding more.
 - extro autoresearch 247 -> window ($11.46/day).
