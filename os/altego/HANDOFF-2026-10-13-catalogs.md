@@ -23,6 +23,12 @@ Session paused by Kenneth mid-test (C: drive near full; JARVIS resource alert: b
 - Its audit: **29 of the existing 54 course URLs are broken or wrong** (14 dead incl. all 4 Forage; HP LIFE ids 19/22/26 now point to other courses, leadership moved to 13; 3 IBM + Alison + HubSpot SEO redirect away; 5 Saylor + Simplilearn + edX Python are landing pages). Fix these rows before importing.
 - Scratch to delete once consumed: %TEMP%/bugatti-pages/ and %TEMP%/bugatti-scripts/ (disk is tight).
 
+## Progress after Kenneth's "go" (10-13 evening)
+- DONE course links: build_courses.py now FIX_URL (11 repaired), ALIAS (17 retired ids kept, re-pointed at verified same-topic courses because native course modules / prod DB seed reference them), DROP (5). Categories normalized. Catalog = 280 courses, imported; check_native_refs.py: 0 missing refs (native-courses, course-seeds, seed SQL).
+- DONE in-app APPROVED_COURSES regenerated from the catalog (patches/2026-10-13-approved-courses.py): 47 rewritten, 5 removed. Syntax 0 errors.
+- DONE bugatti scratch deleted; local server on 3077 stopped.
+- BLOCKED on resource gate at 19:xx: C: 0.82 GB, RAM 436 MB. e2e (gym pattern fix + double-tap guard) NOT yet re-run.
+
 ## Next steps (in order; check resources first)
 1. `node os/altego/beta-launch/check-app-syntax.mjs` (last run before pattern edit: 0 errors).
 2. Local server: `cd Alt.-Ego-/server; DATABASE_URL= NODE_ENV=development SERVE_STATIC=1 PORT=3077 node server.js` (slow start, wait ~10 s), then `node os/altego/beta-launch/e2e-intake.mjs http://localhost:3077 chromium` — check CATALOGS block: plans coherent (no curls in pull slot on push day), 0 page errors.

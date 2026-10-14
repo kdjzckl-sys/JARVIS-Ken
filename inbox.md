@@ -357,3 +357,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] auto-commit held `runtime/resume-2026-10-13/progress/friday.md` (2026-10-13): control byte 0x0D at offset 4116, likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean.
 
 - [reels] Reel Studio packet ready (altego, instagram): "your plan was written for someone else." keyword `ownplan`. Post by hand, then run its register line. os/forge/reel-studio/outbox/altego-your-plan-was-written-for-someone-59688a/PACKET.md (2026-10-13)
+- [2026-10-13 20:09] feed-puller dropped 5 new clipping(s) into the triage queue
