@@ -1709,3 +1709,31 @@ Outside stale tier (actionable):
 No prospect-side signals. Log dated 2026-10-13 shows exclusively dyno re-routing (57 Tranche-2 LinkedIn leads re-queued to apex) and new apex/cruise drafts for sourced-stage leads (30+ new drafts). No interactions, replies, objections, DM changes, budget cycles named, or explicit "not now" in the contacted pool.
 
 0 new signals.
+
+---
+## 2026-10-14 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 21 deals with explicit next_touch in the past. Thresholds: any next_touch date < 2026-10-14.
+
+Ranked by (acv x days_overdue). 20 of 21 carry acv=0; tie-break is days_overdue. One closed deal (Stanton, acv=$3k) tops the raw sort but is closed — excluded from action list.
+
+Top 3 actionable (specific context in notes):
+
+1. **Ed Ryan Real Estate Group** — 22d overdue (next_touch 2026-09-22), HOT fit 44/intent 45, score 89. COLD CALL 631-647-4100 — navigate to signing DM (Paige Ryan is entry point only); qualify Budget + Timeline. Crossed into stale callback tier yesterday. Binary decide today: call and log outcome, or close-lost.
+2. **Librett Real Estate Group** — 36d overdue (next_touch 2026-09-08), fit 50. Dial Steve Librett 914-636-6100. Keel Phase-0 angle decayed per 2026-10-13 sheet; general AI-ops pivot or close.
+3. **KeyVest LLC** — 36d overdue (next_touch 2026-09-08), fit 50. Dial Thomas Santoro 732-597-1840. CO angle decayed; general AI-ops pivot or close.
+
+**Stale callback tier (16+ deals, 41-48d overdue, intent=0, 5+ consecutive sweeps unchanged):** Blue Wolf Capital Partners LLC (47d), Stone-Goff Partners (47d), Atlantic Westchester Inc (47d), The Agency Rutherford (45d), O'Neill Logistics (44d), MidCap Advisors LLC (44d), CSG Partners LLC (43d), Levitt-Fuirst Associates (43d), Thalle Industries Inc (43d), Clarion Capital Partners LLC (42d), Tompkins Excavating Corp (42d), Murphy Brothers Contracting (42d), Thompson & Bender (41d), Garnett Station Partners (41d), A Neumann & Associates (41d), Librett (36d), KeyVest (36d). Recommendation: one-time batch decision per deal — log terminal outcome, or name a single new angle. No further call instructions will repeat for these.
+
+**Stale deals** — Thresholds applied: Sourced >3d stale; Contacted >5d stale; Proposal >10d stale. 1354 of 1357 deals exceed threshold. Entire 2026-06-30 contact wave (106d stale, 0 follow-up logged) plus Aug-Sep outreach batches (56d stale). Structural follow-up discipline gap — not an enumerable list. The board's Needs Action section surfaces the actionable subset.
+
+**Signal changes (since 2026-10-13 sweep):**
+
+2 deals updated 2026-10-11 to closed-lost (Kenneth decision):
+
+1. **Brown Harris Stevens NJ - Hoboken** [now: lost] — fragment: "10-11 CLOSE-LOST: 52d since 08-20 warm convo with Richard Woodhold; proposal built never sent; no response after repeated dispatch attempts; past cold threshold per Kenneth 10-11." State change confirmed by Kenneth.
+2. **EFK Group** [now: lost] — fragment: "10-11 CLOSE-LOST: 39d since 09-02 meeting with Randy (Head of AI); no outcome received after multiple dispatch attempts; past cold threshold per Kenneth 10-11." State change confirmed by Kenneth.
+
+Both confirmed closes. No re-engage warranted.
+
+Inbox: no new items (inbox/README.md only).
