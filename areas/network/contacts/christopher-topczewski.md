@@ -44,9 +44,14 @@ deal-sourcing work: the shared-work hook is real.
 **Channel:** LinkedIn message, reply in the existing thread.
 **Send:** Tue 2026-10-27. **Follow-up trigger:** none. If no reply in 21 days, log `quiet` and leave it.
 
-> Hey Christopher, in March you asked what exactly I was looking to do. I gave you six words. Here's the real answer: I want a sales and trading seat for Summer 2028, and meanwhile I've been doing M&A deal sourcing at Acquisition Network, which sits closer to your world than mine. So, one question if you have a minute. What separates the sourced deals Mystic takes on from the ones it passes on?
+> Hey Christopher, in March you asked what exactly I was looking to do, and I gave you six words. The real answer: a sales and trading seat for Summer 2028, and meanwhile I source M&A deals at Acquisition Network, which is closer to your world than mine. So what separates the sourced deals Mystic takes on from the ones it passes on? A line back helps, or a quick call Monday 11/2 or Thursday 11/5 at 4:30pm ET.
+
+**Slots offered (2026-10-13 retry):** Mon 11/2 16:30 ET, Thu 11/5 16:30 ET (optional call; the one-line answer is the primary ask).
+
+**If they pick a slot:** confirm in the SAME reply (coffee: repeat the address and time; call: ask for the best number or send a Zoom). **If they counter:** accept it in the same reply, or offer the next free slot from the 2026-10-13 slot ledger. Never write "I'll get back to you with times" again: that sentence lost this meeting once already.
 
 ## Touchpoints
 
 - 2026-03-17 | cold note -> his question -> Kenneth's six-word answer -> silence.
 - 2026-10-13 | extro gone-quiet ledger: file created, answer-the-question draft for 10-27.
+- 2026-10-13 (retry) | draft rewritten to offer concrete slots instead of asking him to pick a time; superseded text kept in the brief.

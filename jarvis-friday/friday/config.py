@@ -80,6 +80,17 @@ class BrainConfig:
 
 
 @dataclass
+class FastConfig:
+    """The warm lane: ONE persistent `claude -p` (stream-json in and out) that
+    answers fast questions in ~1.5s instead of a 22-67s cold CLI start."""
+    warm: bool = True
+    warm_model: str = "claude-haiku-5-5"       # a pinned id, never a bare alias
+    warm_timeout_seconds: float = 20.0          # per question, boot wait included
+    warm_boot_timeout_seconds: float = 45.0     # spawn + first answer
+    warm_recycle_after: int = 12                # fresh process every N questions
+
+
+@dataclass
 class AssistConfig:
     auto: bool = False
     min_interval_seconds: int = 45
@@ -126,6 +137,7 @@ class Config:
     trigger: TriggerConfig
     control: ControlConfig
     session: SessionConfig
+    fast: FastConfig = field(default_factory=FastConfig)
     raw: dict = field(default_factory=dict)
 
 
@@ -197,6 +209,13 @@ def load(path: str | os.PathLike | None = None) -> Config:
             transcript_dir=_get(raw, "session.transcript_dir", "sessions"),
             write_recap=bool(_get(raw, "session.write_recap", True)),
             recap_to_inbox=bool(_get(raw, "session.recap_to_inbox", True)),
+        ),
+        fast=FastConfig(
+            warm=bool(_get(raw, "fast.warm", True)),
+            warm_model=str(_get(raw, "fast.warm_model", "claude-haiku-5-5")),
+            warm_timeout_seconds=float(_get(raw, "fast.warm_timeout_seconds", 20.0)),
+            warm_boot_timeout_seconds=float(_get(raw, "fast.warm_boot_timeout_seconds", 45.0)),
+            warm_recycle_after=max(1, int(_get(raw, "fast.warm_recycle_after", 12))),
         ),
         raw=raw,
     )

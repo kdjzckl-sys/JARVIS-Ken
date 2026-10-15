@@ -327,3 +327,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-14)
 [2026-10-14T23:36:49] [P1] ultron escalation — jarvis: Base44 MCP: connect via Claude Code local entry in a dedicated folder, never the claude.ai connector (deny rules miss mcp__claude_ai_* namespace); 10-13 conditions still not in config  Brief: JARVIS/wiki/raw/agents/ultron/2026-10-14-base44-mcp-regate.md
+[2026-10-15 02:09] aston FAILED — API max_turns: max_turns
+[2026-10-15 02:13] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-14-markets-postclose.md (turns=9, cost=$1.123)

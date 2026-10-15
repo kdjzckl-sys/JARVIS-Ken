@@ -22,8 +22,10 @@ Failover walks the chain: an exhausted free tier must not become silence.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -73,19 +75,107 @@ def _ratified(name: str, exceptions: dict[str, str], root: Path) -> bool:
     return (root / p).is_file()
 
 
+# ── Ratification (Ultron P3-1, 2026-10-14) ──────────────────────────────────
+# The revolver refuses to fire on a chamber record that is not ratified, or whose
+# security subtree changed since it was (bin/revolver/lib/revolver.mjs
+# loadChambers({forFiring:true}); the digest is securityDigest() there, set by
+# `node bin/revolver/cli.mjs ratify --commit`). FRIDAY used to read the same file
+# raw, once, at startup. Now it applies the same two checks, re-reads the record
+# on every call (stat + mtime cache, so an unchanged file is not re-parsed), and
+# treats unratified, digest-mismatched, unreadable or malformed as an EMPTY chain.
+
+# Field order and null handling mirror securityDigest() exactly: the first three
+# and `jurisdiction` are copied as-is (absent -> key omitted, as JSON.stringify
+# drops undefined); the `?? null` fields become null when absent.
+_DIGEST_FIELDS = (("base_url", False), ("class_ceiling", False), ("status", False),
+                  ("key_env", True), ("jurisdiction", False), ("request_extra", True),
+                  ("url_vars", True), ("host", True))
+
+
+def _js_norm(v):
+    """JSON.stringify writes 1.0 as 1; json.dumps writes 1.0. Integral floats
+    become ints so the bytes hashed match the revolver's."""
+    if isinstance(v, bool) or v is None:
+        return v
+    if isinstance(v, float) and v.is_integer() and abs(v) < 1e21:
+        return int(v)
+    if isinstance(v, dict):
+        return {k: _js_norm(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_js_norm(x) for x in v]
+    return v
+
+
+def security_digest(cfg: dict) -> str:
+    """Python port of securityDigest() in bin/revolver/lib/revolver.mjs."""
+    chambers = cfg.get("chambers") or {}
+    sub: dict = {}
+    for cid, c in (chambers.items() if isinstance(chambers, dict) else []):
+        c = c if isinstance(c, dict) else {}
+        row: dict = {}
+        for k, nullish in _DIGEST_FIELDS:
+            if nullish:
+                row[k] = c.get(k)
+            elif k in c:
+                row[k] = c[k]
+        sub[cid] = row
+    raw = json.dumps(_js_norm(sub), separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+_REC_CACHE: dict[str, tuple[tuple[int, int], dict | None, str]] = {}
+_REC_LOCK = threading.Lock()
+
+
+def load_record(path: Path | None = None) -> tuple[dict | None, str]:
+    """(chambers dict, "ok") only for a ratified record whose digest matches;
+    otherwise (None, why). Re-stat'd per call, re-parsed only when it changed."""
+    p = Path(path or CHAMBERS)
+    try:
+        st = p.stat()
+        sig = (st.st_mtime_ns, st.st_size)
+    except OSError:
+        return None, f"{p.name} unreadable"
+    key = str(p.resolve())
+    with _REC_LOCK:
+        hit = _REC_CACHE.get(key)
+        if hit and hit[0] == sig:
+            return hit[1], hit[2]
+    rec: dict | None = None
+    try:
+        cfg = json.loads(p.read_text(encoding="utf-8-sig"))
+    except Exception:
+        why = f"{p.name} unreadable or not JSON"
+    else:
+        ch = cfg.get("chambers") if isinstance(cfg, dict) else None
+        if not isinstance(ch, dict):
+            why = f"{p.name} has no chambers"
+        elif cfg.get("ratified_by_kenneth") is not True:
+            why = f"{p.name} is not ratified (revolver pool is cold)"
+        elif cfg.get("ratified_digest") != security_digest(cfg):
+            why = f"{p.name} changed since ratification (digest mismatch)"
+        else:
+            rec, why = ch, "ok"
+    with _REC_LOCK:
+        _REC_CACHE[key] = (sig, rec, why)
+    return rec, why
+
+
+def gate_reason(path: Path | None = None) -> str:
+    return load_record(path)[1]
+
+
 def no_train_providers(path: Path | None = None,
                        exceptions: dict[str, str] | None = None,
                        root: Path | None = None) -> set[str]:
-    """Providers allowed to receive Class A fast-lane content: recorded terms say
-    they do not train on input, they are not blocked, AND they are ceiling A or a
-    ratified exception. `exceptions`/`root` exist for selftest only."""
+    """Providers allowed to receive Class A fast-lane content: the record is
+    ratified and unchanged since, its terms say they do not train on input, they
+    are not blocked, AND they are ceiling A or a ratified exception.
+    `exceptions`/`root` exist for selftest only."""
     exc = RATIFIED_CLASS_A_EXCEPTIONS if exceptions is None else exceptions
     base = REPO if root is None else Path(root)
-    try:
-        ch = json.loads(Path(path or CHAMBERS).read_text(encoding="utf-8")).get("chambers")
-    except Exception:
-        return set()
-    if not isinstance(ch, dict):
+    ch, _why = load_record(path)
+    if not ch:
         return set()
     return {name for name, c in ch.items()
             if isinstance(c, dict)
@@ -209,14 +299,33 @@ class FastBrain:
         # 12s, not 20: a provider that has not answered in 12 seconds has
         # already lost the meeting. Fail over instead of waiting.
         _load_env_file()
-        requested = list(chain or DEFAULT_CHAIN)
         # The gate applies to every chain, injected ones included. `chambers`
         # only points it at a different record (selftest); it cannot switch it off.
-        self._allowed = frozenset(no_train_providers(chambers))
-        self.excluded = [(p, m) for p, m, _e in requested if p not in self._allowed]
-        self.chain = [c for c in requested if c[0] in self._allowed]
+        # `chain` and `excluded` are computed against the record AS IT IS NOW on
+        # every read (Ultron P3-1): a chamber flipped to blocked, or a record that
+        # loses its ratification, drops out mid-session without a restart.
+        self._chambers = chambers
+        self._requested = list(chain or DEFAULT_CHAIN)
         self.timeout = timeout
         self.max_words = max_words
+
+    def _allowed_now(self) -> frozenset[str]:
+        return frozenset(no_train_providers(self._chambers))
+
+    @property
+    def chain(self) -> list[tuple[str, str, str]]:
+        allowed = self._allowed_now()
+        return [c for c in self._requested if c[0] in allowed]
+
+    @chain.setter
+    def chain(self, value: list[tuple[str, str, str]]) -> None:
+        # Reassigning the chain changes what is REQUESTED; the gate still filters it.
+        self._requested = list(value or [])
+
+    @property
+    def excluded(self) -> list[tuple[str, str]]:
+        allowed = self._allowed_now()
+        return [(p, m) for p, m, _e in self._requested if p not in allowed]
 
     def available(self) -> list[str]:
         return [f"{p}/{m}" for p, m, env in self.chain if os.environ.get(env)]
@@ -227,20 +336,24 @@ class FastBrain:
         """`stop` returning True abandons the answer (a newer question arrived)."""
         ans = FastAnswer()
         tried: list[str] = []
+        allowed = self._allowed_now()                 # one read of the record per call
+        chain = [c for c in self._requested if c[0] in allowed]
 
-        if not self.chain:
-            ex = ", ".join(f"{p}/{m}" for p, m in self.excluded) or "none"
+        if not chain:
+            ex = ", ".join(f"{p}/{m}" for p, m, _e in self._requested if p not in allowed) or "none"
+            why = gate_reason(self._chambers)
             ans.error = ("no fast provider passes the Class A egress gate "
-                         f"(no-training + ceiling A or ratified exception; excluded: {ex})")
+                         f"(ratified record + no-training + ceiling A or ratified exception; "
+                         f"record: {why}; excluded: {ex})")
             ans.finished_at = time.time()
             return ans
 
-        for provider, model, key_env in self.chain:
+        for provider, model, key_env in chain:
             if stop and stop():
                 ans.error = "cancelled"
                 ans.finished_at = time.time()
                 return ans
-            if provider not in self._allowed:
+            if provider not in self._allowed_now():
                 # Re-checked per call: a chain reassigned after __init__ must not
                 # route around the gate.
                 tried.append(f"{provider}: fails the Class A egress gate (blocked)")

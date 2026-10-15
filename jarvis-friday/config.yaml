@@ -96,6 +96,32 @@ brain:
     - "NotebookEdit"
     - "WebFetch"
 
+fast:
+  # The warm lane — what the answer key and auto-assist hit first.
+  # ONE persistent `claude -p --input-format stream-json` process, booted in the
+  # background when a meeting is armed (arming never waits for it), fed one
+  # question per line. Anthropic + the subscription auth the deep lane already
+  # uses, so it is Class A-clean with no exception. No tools, no MCP servers,
+  # spawned in a temp dir OUTSIDE the repo (no project hooks, no auto-commit).
+  # Measured 2026-10-15 on this box: boot 5.8s once, first token 1.0-1.1s,
+  # full answer 1.3-1.7s — vs 22-67s for a cold deep-lane CLI.
+  # Set false to fall back to the gated third-party chain (empty today), and
+  # from there to the deep lane.
+  warm: true
+  # Pinned id. A bare alias ("haiku") is refused: an alias that moves under a
+  # Class A workload is a silent re-route (CLAUDE.md §8).
+  warm_model: "claude-haiku-5-5"
+  # Per question, including any wait for the process to finish booting. Past
+  # this the question goes to the deep lane and the warm process is replaced.
+  warm_timeout_seconds: 20
+  # Spawn + first (priming) answer. A boot that takes longer is a failed boot:
+  # the HUD says so and fast questions go to the deep lane.
+  warm_boot_timeout_seconds: 45
+  # The process keeps conversation history, so every question re-sends the
+  # earlier ones. A fresh process every N questions bounds that context (and
+  # the latency it adds); the replacement boots in the background.
+  warm_recycle_after: 12
+
 assist:
   # Auto-assist watches the transcript and speaks up on its own. OFF by
   # default: every fire is a real Claude call against the usage ceiling

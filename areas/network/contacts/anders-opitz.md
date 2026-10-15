@@ -46,7 +46,11 @@ for any later Hall Street Fund ask (pirate's, not this file's).
 **Channel:** LinkedIn message, reply in the existing thread.
 **Send:** Thu 2026-10-22. **Follow-up trigger:** no reply by 2026-11-05 -> `quiet`, next touch 2027-01.
 
-> Hey Anders, you answered my note in March almost right away and offered a call or lunch once you were back from vacation. I said I'd send availability, then let it slide. Late, but I'd like a second try. I'm a Seton Hall sophomore in Math Finance, and the question I'd bring is simple: which part of your seat at Regions did school not prepare you for? A call or a one-line answer both help.
+> Hey Anders, you answered my note in March almost right away and offered a call or lunch, and I let my follow-up slide. Second try, with times this time: Monday 10/26 at 4pm, Wednesday 10/28 at 12:30pm, or Thursday 10/29 at 3:30pm Eastern, by phone. I'm a Seton Hall sophomore in Math Finance, and my one question is which part of your seat at Regions school didn't prepare you for.
+
+**Slots offered (2026-10-13 retry):** Mon 10/26 16:00 ET, Wed 10/28 12:30 ET, Thu 10/29 15:30 ET, by phone. Regions is headquartered in Birmingham (Central time), so 12:30 ET is 11:30 his time if he sits there. His office location is not on file; the message states Eastern so he can convert.
+
+**If they pick a slot:** confirm in the SAME reply (coffee: repeat the address and time; call: ask for the best number or send a Zoom). **If they counter:** accept it in the same reply, or offer the next free slot from the 2026-10-13 slot ledger. Never write "I'll get back to you with times" again: that sentence lost this meeting once already.
 
 Pre-send: profile still shows Regions; if it shows Seton Hall, Kenneth may add "and congrats on the 2020 Research Challenge title" only after seeing it there.
 
@@ -54,3 +58,4 @@ Pre-send: profile still shows Regions; if it shows Seton Hall, Kenneth may add "
 
 - 2026-03-17 | cold note -> reply in 21 min offering call/lunch -> Kenneth promised times, never sent.
 - 2026-10-13 | extro gone-quiet ledger: file created, close-the-loop drafted for 10-22.
+- 2026-10-13 (retry) | draft rewritten to offer concrete slots instead of asking him to pick a time; superseded text kept in the brief.

@@ -383,43 +383,11 @@ class Brain:
             for line in proc.stdout:
                 if stop and stop():
                     break                       # superseded mid-stream: stop reading
-
-                line = line.strip()
-                if not line or not line.startswith("{"):
-                    continue
-                try:
-                    ev = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                kind_ = ev.get("type")
-
-                if kind_ == "stream_event":
-                    inner = ev.get("event", {})
-                    if inner.get("type") == "content_block_delta":
-                        delta = inner.get("delta", {})
-                        if delta.get("type") == "text_delta":
-                            piece = delta.get("text", "")
-                            if piece:
-                                ans.text += piece
-                                if on_delta:
-                                    on_delta(ans.text)
-                elif kind_ == "assistant":
-                    for block in ev.get("message", {}).get("content", []) or []:
-                        if block.get("type") == "tool_use":
-                            name = block.get("name")
-                            if name and name not in ans.tools_used:
-                                ans.tools_used.append(name)
-                elif kind_ == "result":
-                    saw_result = True
-                    if ev.get("is_error"):
-                        ans.error = str(ev.get("result") or "claude reported an error")
-                    else:
-                        final = ev.get("result")
-                        # The result field is authoritative; deltas can be partial.
-                        if isinstance(final, str) and final.strip():
-                            ans.text = final.strip()
+                ev = parse_event(line)
+                if ev is not None and apply_event(ev, ans, on_delta):
                     # The answer is complete. Reading on to EOF only waits out the
                     # CLI and its MCP servers shutting down; the tree is closed below.
+                    saw_result = True
                     break
 
             if halted():
@@ -449,6 +417,52 @@ class Brain:
 
         ans.finished_at = time.time()
         return ans
+
+
+def parse_event(line: str | None) -> dict | None:
+    """One stream-json line -> event dict, or None for noise. Shared by the
+    deep lane (one CLI per question) and the warm lane (one CLI, many questions)."""
+    line = (line or "").strip()
+    if not line.startswith("{"):
+        return None
+    try:
+        ev = json.loads(line)
+    except json.JSONDecodeError:
+        return None
+    return ev if isinstance(ev, dict) else None
+
+
+def apply_event(ev: dict, ans: Answer,
+                on_delta: Callable[[str], None] | None = None) -> bool:
+    """Fold one stream-json event into `ans`. Returns True on the `result`
+    event, which closes the answer."""
+    kind_ = ev.get("type")
+    if kind_ == "stream_event":
+        inner = ev.get("event") or {}
+        if inner.get("type") == "content_block_delta":
+            delta = inner.get("delta") or {}
+            if delta.get("type") == "text_delta":
+                piece = delta.get("text", "")
+                if piece:
+                    ans.text += piece
+                    if on_delta:
+                        on_delta(ans.text)
+    elif kind_ == "assistant":
+        for block in (ev.get("message") or {}).get("content", []) or []:
+            if isinstance(block, dict) and block.get("type") == "tool_use":
+                name = block.get("name")
+                if name and name not in ans.tools_used:
+                    ans.tools_used.append(name)
+    elif kind_ == "result":
+        if ev.get("is_error"):
+            ans.error = str(ev.get("result") or "claude reported an error")
+        else:
+            final = ev.get("result")
+            # The result field is authoritative; deltas can be partial.
+            if isinstance(final, str) and final.strip():
+                ans.text = final.strip()
+        return True
+    return False
 
 
 _ENV_REF = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")

@@ -1,0 +1,17 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "What does it cost a lender to make one mortgage?",
+  "cards": [
+    { "text": "$10,936", "sub": "to produce one loan." },
+    { "text": "$973", "sub": "pre-tax profit left on it." },
+    { "text": "Spend $11. Keep $1.", "sub": "Closed loans only, so the files that died are inside the cost.", "hardCut": true },
+    { "text": "Where do your processors' hours go between application and clear-to-close?" }
+  ],
+  "outro": "Free 20-minute call. Fri or Sat. Link in bio. Start with clarity. Start with Auctus Sys. & Ops.",
+  "kicker": "Source: Mortgage Bankers Association, Q2 2026. 334 companies. Per loan.",
+  "secondsPerCard": 4,
+  "music": "brand",
+  "caption": "Mortgage Bankers Association, Q2 2026: lenders spent $10,936 to produce each loan they closed and kept $973 pre-tax. About $11 spent for every $1 kept, across 334 independent mortgage banks and bank subsidiaries. The count is closed loans, so every file that died is inside that cost. Where do your processors' hours go between application and clear-to-close? Free 20-minute call on where AI fits, Fridays and Saturdays. Link in bio. Source: MBA newsroom, Aug 18, 2026.",
+  "hashtags": ["#mortgagelender", "#loanprocessing", "#mortgagebroker", "#njmortgage", "#nymortgage"]
+}

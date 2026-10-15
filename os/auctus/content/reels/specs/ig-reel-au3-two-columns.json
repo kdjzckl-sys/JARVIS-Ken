@@ -1,0 +1,17 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "What did AI finish for you in the last 30 days?",
+  "cards": [
+    { "text": "Draw two columns.", "sub": "Left: what AI finished. Done, not started." },
+    { "text": "Right: what still runs on one person's memory.", "sub": "Who chases the payoff letter. Which lender wants wet ink." },
+    { "text": "The pay stub you asked for twice.", "sub": "The title fees retyped into the lender's closing disclosure.", "hardCut": true },
+    { "text": "The right column is your bottleneck." }
+  ],
+  "outro": "Bring me the right column. Free 20-minute call. Fri or Sat. Link in bio.",
+  "kicker": "Start with clarity. Start with Auctus Sys. & Ops.",
+  "secondsPerCard": 3.5,
+  "music": "brand",
+  "caption": "Two lists. The left one is what AI finished for you this month. The right one is everything that still lives in one person's head: the payoff letter, the wet-ink lender, the pay stub you asked for twice. The right column is where your week goes. Bring it to a free 20-minute call, Fridays and Saturdays. Link in bio.",
+  "hashtags": ["#titleagency", "#mortgageprocessing", "#njrealestate", "#nyrealestate", "#backoffice"]
+}
