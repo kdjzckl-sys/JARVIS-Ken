@@ -5,10 +5,10 @@ keypress — invisible to whatever you are screen-sharing. Same idea as Cluely,
 built into JARVIS instead of being a separate silo, so mid-call it can reach the
 calendar, the vault, and every other connector the fleet already runs.
 
-Status: **built and verified on this box.** 155 selftest checks green, capture
-live on both channels, both answer lanes measured end to end (re-verified
-2026-10-13, when every pinned fast-lane model had died; see `fastbrain.py`).
-Not yet Ultron-gated.
+Status: **built and verified on this box.** 226 offline selftest checks green,
+capture live on both channels. Warm lane added 2026-10-15 and smoke-tested live
+(boot 6.1s, answers 1.3–1.6s). Ultron gated the third-party fast lane on
+2026-10-14 (P0-1/P1-1); the warm lane awaits his recheck.
 
 ```
   say "start meeting"  ─┐
@@ -16,8 +16,8 @@ Not yet Ultron-gated.
   a calendar event     ─┘                    ├─▶ whisper ──▶ transcript
   POST /arm            ─┘            system ─┘                    │
                                                                   ▼
-                                       Ctrl+Alt+Space  ──▶  fast lane   ~1–3s
-                                       Ctrl+Alt+D      ──▶  deep lane   ~15–50s
+                                       Ctrl+Alt+Space  ──▶  warm lane   ~1.5s
+                                       Ctrl+Alt+D      ──▶  deep lane   ~22–67s
                                                                   │
                                                                   ▼
                                                             HUD (hidden from
@@ -50,21 +50,61 @@ Two ways to reach a connector, deliberately:
   Calendar auto-arm polls every two minutes — routing that through an LLM would
   burn tokens all day to answer a question that is pure JSON.
 
-## The two answer lanes (and why)
+## The answer lanes (and why)
 
-Measured on this box, 2026-08-04, same prompt:
+| Lane | Engine | Latency | Tools | Receives |
+|---|---|---|---|---|
+| **warm** (answer key, auto-assist) | ONE persistent `claude -p --input-format stream-json`, pinned `claude-haiku-5-5`, subscription auth | boot **6.1s** once, on arm, in the background; then first token **1.1–1.2s**, full answer **1.3–1.6s** | none (every built-in denied, empty strict MCP set) | transcript + calendar note: Anthropic, Class A-clean |
+| deep (`Ctrl+Alt+D`, lookups, escalations, recap) | `claude -p` per question + MCP connectors | **22–67s** (cold start ~22s bare, ~32s with one MCP server) | calendar, vault, Read/Grep | transcript + calendar note |
+| fast (third-party; only when `fast.warm: false`) | Mistral → NVIDIA → Cerebras, filtered by the Class A egress gate | ~1–3s when a provider is allowed | none | transcript, **never** the calendar title |
 
-| Lane | Engine | Latency | Tools |
-|---|---|---|---|
-| fast | Mistral `ministral-14b` → Mistral small → NVIDIA `gpt-oss-20b` → Cerebras (402 until a card is attached) | **~1–3s** (1.2s model / 1.5s wall, end-to-end pass 2026-10-13) | none |
-| deep | `claude -p` + MCP connectors | **~14–41s** model, 22–50s wall (2026-10-13, box under load from sibling agents; 30–70s on 2026-08-04) | calendar, vault, Read/Grep |
+Warm-lane numbers: live smoke 2026-10-15 through `selftest.py --live-warm`
+(synthetic questions, no meeting data): boot 6.08s, then 1.10s / 1.62s and
+1.24s / 1.30s first token / total, both on one PID. The probe that motivated it
+measured boot 5.8s, first token 1.0–1.1s, total 1.3–1.7s.
+
+**Why the warm lane exists.** Ultron's 2026-10-14 audit gated the third-party
+fast lane to an **empty chain**: no hosted free provider may receive Class A
+meeting content (CLAUDE.md §8). Correct, and it sent every question to the deep
+lane's cold start. The warm lane keeps the deep lane's provider and auth and
+deletes the cold start: the CLI is booted when the meeting is armed (arming never
+waits on it) and fed one JSON line per question. It is spawned in a fresh temp
+dir **outside the repo** (no project hooks, no auto-commit), refuses to start
+inside it, and refuses a bare model alias.
+
+How it behaves:
+- One question at a time. A superseded question is drained (~1.5s) so the
+  process is reused; one that overruns 3s is killed and replaced.
+- `fast.warm_timeout_seconds` (20s, boot wait included) → the deep lane answers,
+  labelled `(warm lane down)`, and the warm process is replaced.
+- A process that dies is respawned; three deaths in a row and the lane gives up.
+- Every `fast.warm_recycle_after` questions (12) the process is replaced in the
+  background: it keeps conversation history, so every question re-sends the
+  earlier ones, and recycling bounds that.
+- Disarm, end and exit kill the whole process tree (job object; `taskkill /T`
+  fallback) and remove the temp dir.
+- The HUD meta line always says which lane fast questions will hit:
+  `warm (boot 6.1s)`, `warm booting`, or `warm DOWN → deep`. A warm lane that
+  cannot start also puts `WARM LANE DOWN — <reason>` on the banner, and fast
+  questions go straight to the deep lane. Never silently. `/status` carries a
+  `warm` block (state, pid, boot seconds, questions, spawns, error).
+
+**The third-party gate re-reads its record on every call** (Ultron P3-1).
+`bin/revolver/chambers.json` must be ratified the way the revolver itself
+requires it (`ratified_by_kenneth: true` and a `ratified_digest` matching
+`securityDigest()` in `bin/revolver/lib/revolver.mjs`, ported to Python and
+checked byte for byte against the node implementation). Unratified, digest
+mismatch, unreadable or malformed means an empty chain. The file is stat'd per
+call and re-parsed only when it changed, so a chamber blocked mid-meeting drops
+out without a restart. As of 2026-10-15 the record is unratified, so the chain
+is empty regardless of provider terms.
 
 Model pins rot — on 2026-10-13 every id in the original chain was dead (402,
-403, 410). `python selftest.py --live` probes each pin with one synthetic
-prompt. If the whole fast chain is down anyway, the deep lane answers instead
-of an error, labelled `(fast lane down)`.
+403, 410). `python selftest.py --live` probes each third-party pin with one
+synthetic prompt; `--live-warm` boots the real warm lane once and asks it two
+synthetic questions (skipped below 800 MB free RAM).
 
-The fast answer is painted once, when it is complete, not streamed. On
+Warm and fast answers are painted once, when complete, not streamed. On
 2026-10-13 `ministral-14b` answered a pricing question with an invented
 "$25K flat fee" and put its `unverified — hit deep` hand-off at the end;
 streamed, the number was on the HUD before the flag arrived. The hand-off
@@ -72,16 +112,17 @@ phrase is now caught anywhere in the answer: the HUD says it is checking and
 the deep lane answers. Auto-assist never paints a flagged answer.
 
 `claude -p` cold start alone is ~22s bare and ~32s with one MCP server attached.
-That is not a live assistant. So the reflex key (`Ctrl+Alt+Space`) runs the fast
-lane, which answers in about a second and is told plainly that it has no tools:
+That is not a live assistant. So the reflex key (`Ctrl+Alt+Space`) runs the warm
+lane, which answers in about a second and a half and is told plainly that it has no tools:
 if the answer turns on a real record it replies `unverified — hit deep` and
 FRIDAY escalates to the connector lane automatically. Questions that obviously
 need a lookup ("am I free Thursday", "what did we decide last time") route deep
 on their own. The recap always runs deep.
 
-The fast lane rides the free provider keys already in `jarvis-voice/.env` — no
-new key, no new bill. The order in `fastbrain.py` is measured, not assumed; the
-comment there carries the numbers.
+The third-party fast lane rides the free provider keys already in
+`jarvis-voice/.env` — no new key, no new bill — but is reached only with the
+warm lane disabled, and is gated empty today. The order in `fastbrain.py` is
+measured, not assumed; the comment there carries the numbers.
 
 Two startup costs were removed from the deep lane and are worth knowing about:
 
@@ -110,14 +151,15 @@ or directly:
 ```powershell
 ..\jarvis-voice\.venv\Scripts\python.exe -m friday
 ..\jarvis-voice\.venv\Scripts\python.exe -m friday --devices   # audio device report
-..\jarvis-voice\.venv\Scripts\python.exe selftest.py           # 155 checks, no keys, no network
+..\jarvis-voice\.venv\Scripts\python.exe selftest.py           # 226 checks, no keys, no network
+..\jarvis-voice\.venv\Scripts\python.exe selftest.py --live-warm   # + boots the real warm lane once (synthetic)
 ```
 
 ## Using it
 
 | Key | Does |
 |---|---|
-| `Ctrl+Alt+Space` | Answer the live question. Fast lane unless it needs a lookup. |
+| `Ctrl+Alt+Space` | Answer the live question. Warm lane unless it needs a lookup. |
 | `Ctrl+Alt+D` | Force the connector lane. |
 | `Ctrl+Alt+M` | Arm / disarm. |
 | `Ctrl+Alt+A` | Auto-assist on/off. |
@@ -183,7 +225,13 @@ because collapsing them into one is exactly how a boundary like this gets lost.
 
 - **Idle** costs nothing but CPU. Nothing is recorded, no tokens are spent.
 - **Armed** costs nothing until you ask for an answer.
-- **Fast-lane answers** run on free provider tiers.
+- **Arming** boots the warm lane: one Haiku priming turn ("Reply with just:
+  ready."), on the subscription, plus one more per recycle (every 12 questions).
+- **Warm-lane answers** are Haiku turns on the subscription. Each carries the
+  conversation so far (bounded by the recycle), so a long meeting costs more
+  per question than a short one.
+- **Third-party fast-lane answers** (warm lane disabled only) run on free
+  provider tiers.
 - **Auto-assist** is the only path that spends without a keypress. It is **off
   by default**, rate-limited to one fire per 45s, and runs a free local cue
   check (does their last turn end in a question / match a cue phrase) before it
@@ -245,14 +293,15 @@ in `jarvis-voice`, was out of scope for this build, and is deliberately not made
 
 ```
 config.yaml            every knob, every default documented
-selftest.py            155 checks — no keys, no network, no audio device needed
+selftest.py            226 checks — no keys, no network, no audio device needed
 friday/
   app.py               wire-up: HUD on the main thread, everything else behind it
   session.py           the state machine — arm, transcribe, answer, recap
   audio.py             dual capture, device ranking, resampling, honest degradation
   stt.py               faster-whisper wrapper + hallucination filter
   transcript.py        append-only turns, newest-biased context window
-  fastbrain.py         fast lane — OpenAI-compatible provider chain with failover
+  warmbrain.py         warm lane — one persistent claude -p (stream-json), no tools
+  fastbrain.py         third-party lane + Class A egress gate (ratified record, re-read per call)
   brain.py             deep lane — claude -p, streaming, trimmed MCP, no write verbs
   connectors.py        calendar snapshot with three honest degradation steps
   mcpclient.py         minimal stdio MCP client (initialize / tools/list / tools/call)

@@ -34,6 +34,9 @@ from .fastbrain import FastBrain, flags_unverified, needs_lookup
 from .overlay import Hud
 from .stt import Transcriber
 from .transcript import NOTHING_YET, Transcript
+from .warmbrain import FAILED as WARM_FAILED
+from .warmbrain import READY as WARM_READY
+from .warmbrain import WarmBrain
 
 IDLE, ARMED, ENDED = "idle", "armed", "ended"
 
@@ -102,7 +105,13 @@ class Session:
         # when asked again ("newest question wins"); sharing one meant a question
         # asked while the recap was being written silently killed the recap.
         self.recap_brain = Brain(cfg.brain)
-        self.fast = FastBrain()                # fast lane: no tools, ~1s
+        # Warm lane: one persistent `claude -p` (Anthropic, no tools), booted on
+        # arm. What the answer key and auto-assist hit first, ~1.5s.
+        self.warm = WarmBrain(cfg.fast, cli=cfg.brain.cli)
+        self.warm.on_change = self._on_warm
+        # Third-party fast lane: no tools. Consulted ONLY when the warm lane is
+        # disabled in config, and gated to an empty chain today (Ultron P0-1/P1-1).
+        self.fast = FastBrain()
         self.auto = cfg.assist.auto
         self.calendar: MeetingNow | None = None
         # Last answer, mirrored for /status so the cockpit (or a phone on
@@ -118,6 +127,7 @@ class Session:
         self._ask_gen = 0                      # bumps on every ask; older asks go quiet
         self._cal_seen: set[str] = set()       # calendar events already handled
         self._threads: list[threading.Thread] = []
+        self._last_extra = ""
 
     @property
     def paused(self) -> bool:
@@ -132,7 +142,7 @@ class Session:
         self._spawn(self._warmup, "friday-warmup")
         if self.cfg.trigger.calendar_autoarm:
             self._spawn(self._calendar_worker, "friday-calendar")
-        self.hud.set_banner(self.capture.banner())
+        self.hud.set_banner(self._banner())
         self._paint()
         listening = [k for k, v in status.items() if v.live]
         if not listening:
@@ -157,6 +167,7 @@ class Session:
         must not start one after FRIDAY is gone. A recap in flight is dropped;
         its transcript is already on disk."""
         self._stop.set()
+        self.warm.shutdown()
         self.brain.close()
         self.recap_brain.close()
         self.capture.stop()
@@ -175,6 +186,7 @@ class Session:
                       for k, v in cap.status.items()},
             "hearing_other_side": cap.hearing_them(),
             "last_answer": self.last_answer,
+            "warm": self.warm.status(),
             "calendar": (None if cal is None else {
                 "ok": cal.ok, "reason": cal.reason, "note": cal.note(),
             }),
@@ -199,6 +211,7 @@ class Session:
                                         started_at=time.time())
             self._open = True
             self.state = ARMED
+        self.warm.start()                      # background boot; arming never waits on it
         self.hud.show()
         self.hud.set_answer(
             (f"Resumed — {source}. Transcript kept.\n\n" if resumed else f"Armed — {source}.\n\nListening. ")
@@ -215,6 +228,7 @@ class Session:
             # the "Paused" message.
             self._ask_gen += 1
         self.brain.cancel()
+        self.warm.close()                      # no warm process outlives the armed state
         self._paint()
         self.hud.set_answer(
             f"Paused. Transcript kept — {self._key('arm')} resumes, {self._key('end')} closes out.", "dim")
@@ -314,7 +328,9 @@ class Session:
             if stale():
                 return
             self.hud.show()
-            lane = "deep" if deep else "fast"
+            # deep: connectors. warm: the persistent Anthropic process. fast: the
+            # gated third-party chain, reached only with the warm lane disabled.
+            lane = "deep" if deep else ("warm" if self.warm.enabled else "fast")
             self.hud.set_state(f"thinking · {lane}", ov.ACCENT, self._meta_line())
             if kind != "auto":
                 self.hud.set_answer("…", "dim")
@@ -336,9 +352,9 @@ class Session:
                 self._paint()
                 return
             # Two prompts (Ultron P0-1, 2026-10-14). The calendar title is the most
-            # counterparty-identifying string FRIDAY holds and the fast lane gains
-            # nothing from it, so the fast prompt is built WITHOUT it. The deep lane,
-            # and any fallback to it, keeps the note.
+            # counterparty-identifying string FRIDAY holds, so the THIRD-PARTY fast
+            # prompt is built WITHOUT it. The deep and warm lanes are both Anthropic
+            # under the subscription auth, so they keep the note.
             prompt = self.brain.build_prompt(
                 kind, transcript_text, question,
                 self.calendar.note() if self.calendar else None,
@@ -357,6 +373,31 @@ class Session:
                 ans = self.brain.ask(kind, prompt, on_delta=stream, stop=stale)
                 tools_used = ans.tools_used
                 source = f"claude/{self.cfg.brain.model}"
+            elif lane == "warm":
+                # Not streamed, for the same reason as the fast lane below: the
+                # "unverified — hit deep" hand-off can arrive after an invented
+                # number. The warm answer lands in ~1.5s; painting it once, after
+                # the check, costs ~0.5s against first-token streaming.
+                ans = self.warm.ask(prompt, on_delta=None, stop=stale)
+                source = f"claude/{self.warm.model} (warm)"
+                if stale():
+                    return
+                if kind != "auto":
+                    if ans.error:
+                        fallback = f"warm lane down: {ans.error[:160]}"
+                    elif flags_unverified(ans.text):
+                        fallback = "escalated"
+                if fallback:
+                    self.hud.set_answer(
+                        "Warm lane can't verify that. Checking with the connector lane…"
+                        if fallback == "escalated" else
+                        f"Warm lane unavailable ({ans.error[:80]}). Asking the connector lane…", "dim")
+                    self.hud.set_state("thinking · deep", ov.ACCENT, self._meta_line())
+                    ans = self.brain.ask(kind, prompt, on_delta=stream, stop=stale)
+                    tools_used = ans.tools_used
+                    source = (f"claude/{self.cfg.brain.model} "
+                              f"({'escalated' if fallback == 'escalated' else 'warm lane down'})")
+                    deep = True
             else:
                 # Not streamed. The fast lane can put its "unverified" hand-off at
                 # the END of an answer, after an invented number; streamed, that
@@ -390,6 +431,7 @@ class Session:
                 return                         # superseded mid-flight: say nothing
 
             text = hud_text((ans.text or "").strip())
+            lane = "deep" if deep else lane
             if kind == "auto" and not deep and not ans.error and flags_unverified(text):
                 # Auto-assist does not escalate on its own (each deep call is a real
                 # spend). It must not paint an answer the fast lane itself flagged.
@@ -405,12 +447,12 @@ class Session:
                     suffix = f"\n\n— checked: {used}"
                 self.hud.set_answer(text + suffix)
             self.last_answer = {
-                "kind": kind, "question": question, "lane": "deep" if deep else "fast",
+                "kind": kind, "question": question, "lane": lane,
                 "source": source, "text": text, "error": ans.error,
                 "tools_used": tools_used, "seconds": round(ans.elapsed, 1),
                 "fallback": fallback, "at": time.time(),
             }
-            self._paint(extra=f"{'deep' if deep else 'fast'} {ans.elapsed:.1f}s")
+            self._paint(extra=f"{lane} {ans.elapsed:.1f}s")
 
     # ── end + recap ──────────────────────────────────────────────────────────
 
@@ -432,6 +474,7 @@ class Session:
             self.state = ENDED
             self._ask_gen += 1                 # any answer still in flight is moot
         self.brain.cancel()
+        self.warm.close()
         self._paint()
         threading.Thread(target=self._end_blocking, args=(snap,),
                          name="friday-recap", daemon=True).start()
@@ -519,9 +562,44 @@ class Session:
             bits.append("auto")
         if not self.capture.hearing_them():
             bits.append("mic-only")
+        warm = self._warm_bit()
+        if warm:
+            bits.append(warm)
         return " · ".join(bits)
 
+    def _warm_bit(self) -> str:
+        """Which lane fast questions will actually hit, said on the HUD."""
+        w = self.warm
+        if not w.enabled:
+            return ""
+        if w.state == WARM_READY and w.boot_seconds is not None:
+            return f"warm (boot {w.boot_seconds:.1f}s)"
+        if w.state == WARM_FAILED:
+            return "warm DOWN → deep"
+        return "warm booting" if self.state == ARMED else ""
+
+    def _banner(self) -> str | None:
+        """Capture problems, plus a warm lane that could not start. Never silent:
+        a dead warm lane means every fast question waits on the deep lane."""
+        parts = [self.capture.banner()]
+        w = self.warm
+        if w.enabled and w.state == WARM_FAILED:
+            parts.append(f"WARM LANE DOWN — {(w.last_error or 'unknown')[:90]}. "
+                         f"Fast questions go to the deep lane (~30s).")
+        parts = [x for x in parts if x]
+        return "  ·  ".join(parts) if parts else None
+
+    def _on_warm(self) -> None:
+        """Warm-lane state changed (booted, failed, respawned): repaint."""
+        try:
+            self.hud.set_banner(self._banner())
+            if self.state == ARMED:
+                self._paint(extra=self._last_extra)
+        except Exception:
+            pass
+
     def _paint(self, extra: str = "") -> None:
+        self._last_extra = extra
         if self.paused:
             color, label = ov.WARN, f"paused — {self._key('arm')} resumes"
         else:

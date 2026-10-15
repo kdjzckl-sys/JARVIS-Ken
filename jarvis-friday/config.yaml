@@ -22,7 +22,7 @@ hud:
 
 hotkeys:
   # Global, system-wide (ctypes RegisterHotKey). "ctrl+alt+<key>".
-  ask: "ctrl+alt+space"       # answer now — fast lane unless the question needs a lookup
+  ask: "ctrl+alt+space"       # answer now — warm lane unless the question needs a lookup
   deep: "ctrl+alt+d"          # force the connector lane (calendar/vault), ~30s
   arm: "ctrl+alt+m"           # arm / disarm the meeting session
   auto: "ctrl+alt+a"          # toggle auto-assist

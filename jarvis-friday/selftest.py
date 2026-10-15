@@ -7,6 +7,8 @@ weights), live capture (hardware), or the Claude CLI (that costs tokens).
     python selftest.py           offline checks
     python selftest.py --live    + one synthetic prompt per fast-lane pin (network;
                                    no personal context is sent) — model pins rot
+    python selftest.py --live-warm   + boot the REAL warm lane once, two synthetic
+                                   questions (Haiku tokens; skipped < 800 MB free RAM)
 """
 from __future__ import annotations
 
@@ -58,6 +60,24 @@ check("no write/send tool is allow-listed",
       not any(t in cfg.brain.allowed_tools for t in ("Bash", "Write", "Edit", "WebFetch")))
 check("send-capable tools explicitly denied",
       {"Bash", "Write", "Edit"} <= set(cfg.brain.denied_tools))
+from friday import warmbrain as _wbm                                        # noqa: E402
+check("warm lane on by default, model pinned to claude-haiku-5-5 (never a bare alias)",
+      cfg.fast.warm is True and cfg.fast.warm_model == "claude-haiku-5-5" and _wbm.is_pinned(cfg.fast.warm_model))
+check("bare aliases are not pinned ids",
+      not any(_wbm.is_pinned(m) for m in ("haiku", "claude-haiku", "sonnet", "opus", "", None)))
+check("warm timeout and recycle defaults", cfg.fast.warm_timeout_seconds == 20 and cfg.fast.warm_recycle_after == 12)
+_wargv = _wbm.WarmBrain(cfg.fast)._argv()
+check("warm argv: persistent stream-json in and out, partial tokens",
+      _wargv[_wargv.index("--input-format") + 1] == "stream-json"
+      and _wargv[_wargv.index("--output-format") + 1] == "stream-json" and "--include-partial-messages" in _wargv)
+check("warm argv: pinned model, empty strict MCP set, no repo read grant",
+      _wargv[_wargv.index("--model") + 1] == cfg.fast.warm_model and "--strict-mcp-config" in _wargv
+      and json.loads(_wargv[_wargv.index("--mcp-config") + 1]) == {"mcpServers": {}} and "--add-dir" not in _wargv)
+check("warm argv: every built-in tool denied",
+      {"Bash", "Write", "Edit", "Read", "Glob", "Grep", "WebFetch", "WebSearch", "Task", "NotebookEdit"}
+      <= set(_wargv[_wargv.index("--disallowedTools") + 1].split(",")))
+check("warm system prompt keeps the 'unverified — hit deep' hand-off",
+      "unverified — hit deep" in _wargv[_wargv.index("--append-system-prompt") + 1])
 missing = fcfg.load(Path(tempfile.gettempdir()) / "friday-nonexistent.yaml")
 check("missing config still boots on defaults", missing.control.port == 8360)
 
@@ -275,7 +295,10 @@ class FakeHud:
 
     def set_state(self, *a, **k): pass
     def set_heard(self, *a, **k): pass
-    def set_banner(self, *a, **k): pass
+
+    def set_banner(self, text=None):
+        self.banners = getattr(self, "banners", []) + [text]
+
     def set_footer(self, *a, **k): pass
     def show(self): pass
     def hide(self): pass
@@ -328,11 +351,17 @@ atexit.register(shutil.rmtree, TMP, True)          # a run used to leave its tem
 SCFG = dataclasses.replace(cfg, session=SessionConfig(transcript_dir=str(TMP), write_recap=True, recap_to_inbox=False))
 
 
-def new_session(deep=None, fast=None, recap=None) -> Session:
+def new_session(deep=None, fast=None, recap=None, warm=None) -> Session:
+    """Warm lane DISABLED unless one is passed: these sessions must never boot a
+    real `claude -p`, and the fast-lane regressions below exercise the
+    third-party path, which is what runs when the warm lane is off."""
     s = Session(SCFG, FakeHud())
     s.brain = deep or StubDeep(cfg.brain)
     s.recap_brain = recap or StubDeep(cfg.brain, text="## What happened\n- synthetic")
     s.fast = fast or StubFast()
+    s.warm.shutdown()
+    s.warm = warm or _wbm.WarmBrain(dataclasses.replace(cfg.fast, warm=False))
+    s.warm.on_change = s._on_warm
     return s
 
 
@@ -714,7 +743,16 @@ os.environ["FRIDAY_SELFTEST_KEY"] = "synthetic"
 # training term alone; stceilb / stceilnone pass the training term and are
 # excluded for their ceiling alone (Ultron P1-1).
 _CH = TMP / "chambers.json"
-_CH.write_text(json.dumps({"chambers": {
+
+
+def _ratified_record(chambers: dict) -> dict:
+    """A record as `node bin/revolver/cli.mjs ratify --commit` leaves it (Ultron P3-1)."""
+    rec = {"ratified_by_kenneth": True, "chambers": chambers}
+    rec["ratified_digest"] = _fbm.security_digest(rec)
+    return rec
+
+
+_CH.write_text(json.dumps(_ratified_record({
     "nokey": {"trains_on_input": "no_per_docs", "status": "live", "class_ceiling": "A"},
     "st429": {"trains_on_input": "no_per_docs", "status": "live", "class_ceiling": "A"},
     "stok": {"trains_on_input": "no_per_docs", "status": "live", "class_ceiling": "A"},
@@ -724,7 +762,7 @@ _CH.write_text(json.dumps({"chambers": {
     "stblocked": {"trains_on_input": "no_per_docs", "status": "blocked", "class_ceiling": "A"},
     "stceilb": {"trains_on_input": "no_per_docs", "status": "live", "class_ceiling": "B"},
     "stceilnone": {"trains_on_input": "no_per_docs", "status": "live"},
-}}), encoding="utf-8")
+})), encoding="utf-8")
 _fa = FastBrain(chain=[("nokey", "m", "FRIDAY_UNSET_KEY_XYZ"), ("st429", "m", "FRIDAY_SELFTEST_KEY"),
                        ("stok", "m", "FRIDAY_SELFTEST_KEY")], timeout=5, chambers=_CH).ask("synthetic")
 check("missing key and a 429 both fail over to the next provider",
@@ -863,8 +901,348 @@ check("gated-empty fast lane -> the deep lane answers instead of an error",
 check("gated-empty fast lane opens no socket to the training provider", not _HITS, str(_HITS))
 check("the deep fallback keeps the calendar context", bool(_seen["deep"]) and _TITLE in _seen["deep"][-1])
 s.disarm()
+
+print("\nregressions — Ultron P3-1 2026-10-14 (gate honors ratification, re-read per call)")
+# Cross-implementation: this fixture's digest was computed by the revolver itself
+# (node, bin/revolver/lib/revolver.mjs securityDigest) on 2026-10-15. It covers an
+# explicit null, an absent field, an integral float and a non-digest field.
+_DIGEST_FX = {"chambers": {
+    "a": {"base_url": "https://x/v1", "class_ceiling": "A", "status": "live", "jurisdiction": None,
+          "request_extra": {"temperature": 1.0, "top_p": 0.5, "n": [1, 2]}, "extra": "ignored"},
+    "b": {"status": "blocked", "host": "h", "url_vars": {"k": "v"}},
+    "c": {}}}
+check("python security_digest matches the revolver's securityDigest byte for byte",
+      _fbm.security_digest(_DIGEST_FX) == "faf203ffb0cd6abcc4773604c4d1eade12efbb812dae8f14414026d79bf5c027",
+      _fbm.security_digest(_DIGEST_FX))
+_ok_ch = {"stok": {"trains_on_input": "no_per_docs", "status": "live", "class_ceiling": "A"}}
+_unrat = TMP / "unratified-chambers.json"
+_unrat.write_text(json.dumps({"ratified_by_kenneth": False, "chambers": _ok_ch}), encoding="utf-8")
+_HITS.clear()
+_fb = FastBrain(chain=[("stok", "m", "FRIDAY_SELFTEST_KEY")], timeout=5, chambers=_unrat)
+_fa = _fb.ask("synthetic")
+check("an unratified chamber record is an EMPTY chain (no socket, says why)",
+      _fb.chain == [] and not _HITS and "not ratified" in (_fa.error or ""), f"{_fa.error!r} {_HITS}")
+_nodig = TMP / "nodigest-chambers.json"
+_nodig.write_text(json.dumps({"ratified_by_kenneth": True, "chambers": _ok_ch}), encoding="utf-8")
+check("ratified_by_kenneth without a digest is an empty chain", FastBrain(chambers=_nodig).chain == []
+      and _fbm.no_train_providers(_nodig) == set())
+_tamper = _ratified_record(json.loads(json.dumps(_ok_ch)))
+_tamper["chambers"]["stok"]["status"] = "live-edited"            # security subtree changed after ratify
+_tamp = TMP / "tampered-chambers.json"
+_tamp.write_text(json.dumps(_tamper), encoding="utf-8")
+check("a security field edited after ratification (digest mismatch) is an empty chain",
+      _fbm.no_train_providers(_tamp) == set() and "digest mismatch" in _fbm.gate_reason(_tamp),
+      _fbm.gate_reason(_tamp))
+_bom = TMP / "bom-chambers.json"
+_bom.write_bytes(b"\xef\xbb\xbf" + json.dumps(_ratified_record(_ok_ch)).encode("utf-8"))
+check("a ratified record saved with a BOM still reads (the revolver strips it too)",
+      _fbm.no_train_providers(_bom) == {"stok"})
+# Re-read per call: one FastBrain, the record changes under it.
+_live = TMP / "live-chambers.json"
+_live.write_text(json.dumps(_ratified_record(_ok_ch)), encoding="utf-8")
+_fb = FastBrain(chain=[("stok", "m", "FRIDAY_SELFTEST_KEY")], timeout=5, chambers=_live)
+_HITS.clear()
+_first = _fb.ask("synthetic")
+_live.write_text(json.dumps(_ratified_record(
+    {"stok": {"trains_on_input": "no_per_docs", "status": "blocked", "class_ceiling": "A"}})), encoding="utf-8")
+_after = _fb.ask("synthetic")
+check("a chamber blocked mid-session drops out on the next call, no restart",
+      _first.provider == "stok" and bool(_after.error) and len(_HITS) == 1 and _fb.chain == [],
+      f"first={_first.provider} after={_after.error!r} hits={len(_HITS)}")
+_live.write_text(json.dumps({"ratified_by_kenneth": False, "chambers": _ok_ch}), encoding="utf-8")
+check("a record that loses its ratification mid-session empties the chain on the next call",
+      _fb.chain == [] and "not ratified" in (_fb.ask("synthetic").error or ""))
+_live_rec = json.loads(_fbm.CHAMBERS.read_text(encoding="utf-8-sig"))
+_live_ok = (_live_rec.get("ratified_by_kenneth") is True
+            and _live_rec.get("ratified_digest") == _fbm.security_digest(_live_rec))
+check("the live record is honored: unratified -> the live fast chain is empty",
+      _live_ok or FastBrain().chain == [], f"ratified={_live_ok} chain={FastBrain().chain}")
 _ps.shutdown()
 _ps.server_close()
+
+print("\nwarm lane — persistent CLI (stub speaking stream-json; no claude, no tokens)")
+_pre_warm_dirs = set(Path(tempfile.gettempdir()).glob("friday-warm-*"))
+FAKE_WARM = TMP / "fake_warm_cli.py"
+FAKE_WARM.write_text('''
+import json, os, subprocess, sys, time
+opts = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
+if opts.get("failboot"):
+    sys.stderr.write("synthetic boot failure" + chr(10)); sys.stderr.flush(); sys.exit(2)
+if opts.get("grandchild"):   # like claude's MCP servers: a child holding our std handles
+    g = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], close_fds=False)
+    open(opts["grandchild"], "w").write(str(g.pid))
+time.sleep(float(opts.get("boot", "0")))
+print(json.dumps({"type": "system", "subtype": "init", "cwd": os.getcwd()}), flush=True)
+n = 0
+for line in sys.stdin:
+    text = json.loads(line)["message"]["content"]
+    n += 1
+    if opts.get("log"):
+        with open(opts["log"], "a", encoding="utf-8") as f:
+            f.write(json.dumps({"pid": os.getpid(), "n": n, "text": text}) + chr(10))
+    if "@@DIE@@" in text:
+        os._exit(3)
+    if "@@HANG@@" in text:
+        time.sleep(3600)
+    if "@@SLOW@@" in text:
+        time.sleep(1.0)
+    if "@@FLAG@@" in text:
+        out = "$25K flat fee. (unverified — hit deep)"
+    else:
+        out = "pid=%d n=%d cwd=%s" % (os.getpid(), n, os.getcwd())
+    for i in range(0, len(out), 8):
+        print(json.dumps({"type": "stream_event", "event": {"type": "content_block_delta",
+              "delta": {"type": "text_delta", "text": out[i:i + 8]}}}), flush=True)
+    print(json.dumps({"type": "result", "is_error": False, "result": out}), flush=True)
+''', encoding="utf-8")
+
+
+class StubWarm(_wbm.WarmBrain):
+    def __init__(self, *opts, **fast_overrides):
+        super().__init__(dataclasses.replace(cfg.fast, warm=True, **fast_overrides))
+        self.opts = [str(o) for o in opts]
+
+    def _argv(self):
+        return [sys.executable, str(FAKE_WARM), *self.opts]
+
+
+def _stub_pid(text: str | None) -> int:
+    try:
+        return int((text or "").split("pid=")[1].split()[0])
+    except Exception:
+        return 0
+
+
+def _warm_q(w, text="synthetic", stop=None):
+    return w.ask(text, stop=stop)
+
+
+def _under_repo(path) -> bool:
+    try:
+        return _wbm._inside(Path(path), fcfg.REPO)
+    except Exception:
+        return True
+
+
+# 1. prewarm on arm, never blocking the arm
+_wlog = TMP / "warm.log"
+w = StubWarm("boot=1.0", f"log={_wlog}")
+s = new_session(deep=StubDeep(cfg.brain, text="deep covers it"), warm=w)
+_t0 = time.time()
+s.arm("control", title="Zephyr Holdings <> Auctus intro")
+_arm_dt = time.time() - _t0
+check("arming prewarms the warm lane in the background (arm returns at once)",
+      _arm_dt < 0.5 and w.state == _wbm.BOOTING, f"{_arm_dt:.2f}s state={w.state}")
+check("the warm process boots and reports its boot time",
+      wait_for(lambda: w.state == _wbm.READY, 15) and (w.boot_seconds or 0) >= 1.0, f"{w.state} {w.boot_seconds}")
+check("the HUD meta line shows the warm boot time", "warm (boot " in s._meta_line(), s._meta_line())
+check("/status carries the warm lane", s.status_dict().get("warm", {}).get("state") == "ready")
+
+# 2. fast questions go warm, reuse one process; calendar title allowed (Anthropic), third-party untouched
+_tp_calls: list = []
+s.fast.ask = lambda prompt, on_delta=None, stop=None: (_tp_calls.append(prompt), FastAnswer(
+    text="third-party", provider="stub", model="m", finished_at=time.time()))[1]
+s.calendar = _cal
+s.on_text(THEM, "what would the rollout cost?", time.time())
+s.ask("question", "first?", deep=False)
+wait_for(lambda: s.last_answer is not None, 10)
+la1 = s.last_answer or {}
+s.last_answer = None
+s.ask("question", "second?", deep=False)
+wait_for(lambda: s.last_answer is not None, 10)
+la2 = s.last_answer or {}
+check("the answer key goes to the warm lane first, and the HUD says so",
+      la1.get("lane") == "warm" and "(warm)" in (la1.get("source") or "") and not la1.get("error"), str(la1)[:160])
+check("two questions reuse ONE warm process (same PID)",
+      _stub_pid(la1.get("text")) and _stub_pid(la1.get("text")) == _stub_pid(la2.get("text"))
+      and "n=2" in la1.get("text", "") and "n=3" in la2.get("text", "") and w.spawns == 1,
+      f"{la1.get('text')!r} / {la2.get('text')!r} spawns={w.spawns}")
+check("the third-party chain is not consulted while the warm lane is up", not _tp_calls)
+_wlines = [json.loads(x) for x in _wlog.read_text(encoding="utf-8").splitlines() if x.strip()]
+check("the warm prompt may carry the calendar title (Anthropic lane)",
+      any(_TITLE in x["text"] for x in _wlines[1:]), str([x["text"][:40] for x in _wlines]))
+check("the warm lane is never spawned inside the repo",
+      w.workdir is not None and not _under_repo(w.workdir)
+      and not _under_repo(la1.get("text", "cwd=").split("cwd=")[-1]), f"{w.workdir}")
+_paint_lane = la1.get("text") and any(p == la2.get("text") for p in s.hud.paints)
+check("the warm answer reaches the HUD", bool(_paint_lane))
+
+# 3. superseded question: drained, process kept
+s.last_answer = None
+s.ask("question", "@@SLOW@@ stale", deep=False)
+time.sleep(0.3)
+s.ask("question", "newest", deep=False)
+wait_for(lambda: (s.last_answer or {}).get("question") == "newest", 10)
+la3 = s.last_answer or {}
+check("a superseded warm question is drained, the newest answers on the SAME process",
+      la3.get("lane") == "warm" and _stub_pid(la3.get("text")) == _stub_pid(la1.get("text")), str(la3)[:120])
+
+# 4. flagged answer escalates to deep; the invented number never paints
+_pre = len(s.hud.paints)
+s.last_answer = None
+s.ask("question", "@@FLAG@@ what's the price?", deep=False)
+wait_for(lambda: s.last_answer is not None, 10)
+la4 = s.last_answer or {}
+check("a warm answer flagged 'unverified — hit deep' escalates to the deep lane",
+      la4.get("lane") == "deep" and la4.get("fallback") == "escalated" and la4.get("text") == "deep covers it",
+      str(la4)[:160])
+check("the flagged warm answer's invented number never reaches the HUD",
+      not any("$25K" in p for p in s.hud.paints[_pre:]), str(s.hud.paints[_pre:])[:160])
+
+# 5. disarm kills the whole tree
+_gpf = TMP / "warm-grandchild.pid"
+w2 = StubWarm(f"grandchild={_gpf}")
+s2 = new_session(warm=w2)
+s2.arm("control")
+wait_for(lambda: w2.state == _wbm.READY, 15)
+_a = _warm_q(w2)
+_wpid, _spid = w2.pid, _stub_pid(_a.text)
+_gpid = int(_gpf.read_text() or 0) if _gpf.exists() else 0
+_wd = w2.workdir
+s2.disarm()
+check("disarm leaves no warm child process (CLI, its child, and grandchild all gone)",
+      bool(_wpid and _spid and _gpid)
+      and wait_for(lambda: not any(_pid_alive(x) for x in (_wpid, _spid, _gpid)), 5)
+      and w2.pid is None and w2.state == _wbm.OFF,
+      f"pids {_wpid}/{_spid}/{_gpid} alive={[x for x in (_wpid, _spid, _gpid) if x and _pid_alive(x)]}")
+check("disarm removes the warm temp dir", _wd is not None and wait_for(lambda: not _wd.exists(), 6), str(_wd))
+for _x in (_wpid, _spid, _gpid):
+    if _x and _pid_alive(_x):
+        os.kill(_x, 9)
+s2.end()
+wait_for(lambda: s2.state == IDLE)
+
+# 6. recycle after N questions
+w3 = StubWarm(warm_recycle_after=2)
+w3.start()
+wait_for(lambda: w3.state == _wbm.READY, 15)
+_r = [_warm_q(w3) for _ in range(2)]
+_recycled = wait_for(lambda: w3.state == _wbm.READY and w3.spawns == 2, 15)
+_r.append(_warm_q(w3))
+_rp = [_stub_pid(a.text) for a in _r]
+check("the warm process is recycled after N questions (fresh PID, booted in the background)",
+      _recycled and _rp[0] == _rp[1] and _rp[2] and _rp[2] != _rp[0] and wait_for(lambda: not _pid_alive(_rp[0]), 5),
+      f"pids={_rp} spawns={w3.spawns} errs={[a.error for a in _r]}")
+
+# 7. cancel = kill + respawn
+_out: dict = {}
+_t = threading.Thread(target=lambda: _out.setdefault("a", _warm_q(w3, "@@HANG@@")), daemon=True)
+_old = _rp[2]
+_t.start()
+time.sleep(0.4)
+_t0 = time.time()
+w3.cancel()
+_t.join(5)
+check("cancel() returns the in-flight warm question at once as 'cancelled'",
+      (_out.get("a") and _out["a"].error == "cancelled") and time.time() - _t0 < 5, str(_out.get("a") and _out["a"].error))
+_back = wait_for(lambda: w3.state == _wbm.READY, 15)
+_c = _warm_q(w3)
+check("cancel() kills the old process and a fresh one answers",
+      _back and not _pid_alive(_old) and _stub_pid(_c.text) not in (0, _old), f"old={_old} new={_stub_pid(_c.text)}")
+
+# 8. a process that dies is respawned — mid-answer, and on its own while idle
+_d = _warm_q(w3, "@@DIE@@")
+check("a warm process dying mid-answer returns an error (Session then asks deep)",
+      bool(_d.error) and "died" in _d.error, str(_d.error))
+_e = _warm_q(w3)
+check("the next warm question respawns and answers", not _e.error and _stub_pid(_e.text) > 0, str(_e.error))
+_idle_pid = _stub_pid(_e.text)
+_spawns = w3.spawns
+os.kill(_idle_pid, 9)                                    # dies with no question in flight
+check("a warm process that dies while idle is respawned automatically",
+      wait_for(lambda: w3.spawns == _spawns + 1 and w3.state == _wbm.READY, 15)
+      and _stub_pid(_warm_q(w3).text) not in (0, _idle_pid), f"spawns {_spawns}->{w3.spawns} {w3.state}")
+w3.close()
+
+# 9. per-question timeout falls through to deep
+w4 = StubWarm(warm_timeout_seconds=1.5)
+s4 = new_session(deep=StubDeep(cfg.brain, text="deep covers it"), warm=w4)
+s4.arm("control")
+wait_for(lambda: w4.state == _wbm.READY, 15)
+_hang_pid = w4.pid
+s4.on_text(THEM, "synthetic", time.time())
+_t0 = time.time()
+s4.ask("question", "@@HANG@@", deep=False)
+wait_for(lambda: s4.last_answer is not None, 15)
+la5 = s4.last_answer or {}
+check("a warm question past its timeout falls through to the deep lane",
+      la5.get("lane") == "deep" and la5.get("text") == "deep covers it" and "warm lane down" in (la5.get("source") or "")
+      and "timed out" in (la5.get("fallback") or "") and time.time() - _t0 < 8, str(la5)[:200])
+check("the timed-out warm process is killed and replaced",
+      wait_for(lambda: not _pid_alive(_hang_pid), 5) and wait_for(lambda: w4.state == _wbm.READY, 15)
+      and w4.pid != _hang_pid)
+s4.end()
+wait_for(lambda: s4.state == IDLE)
+check("end leaves no warm process", w4.pid is None and not _pid_alive(_hang_pid))
+
+# 10. a warm lane that cannot start: the HUD says so, fast questions go deep at once
+w5 = StubWarm("failboot=1")
+s5 = new_session(deep=StubDeep(cfg.brain, text="deep covers it"), warm=w5)
+s5.arm("control")
+wait_for(lambda: w5.state == _wbm.FAILED, 15)
+check("a warm boot failure is FAILED with its stderr, not silence",
+      w5.state == _wbm.FAILED and "synthetic boot failure" in (w5.last_error or ""), str(w5.last_error))
+check("a warm boot failure puts WARM LANE DOWN on the HUD banner",
+      wait_for(lambda: any(b and "WARM LANE DOWN" in b for b in getattr(s5.hud, "banners", [])), 3),
+      str(getattr(s5.hud, "banners", []))[-160:])
+check("the HUD meta line says fast questions go deep", "warm DOWN" in s5._meta_line(), s5._meta_line())
+s5.on_text(THEM, "synthetic", time.time())
+_t0 = time.time()
+s5.ask("question", "what is 2 plus 2?", deep=False)
+wait_for(lambda: s5.last_answer is not None, 10)
+la6 = s5.last_answer or {}
+check("with the warm lane down, a fast question goes to deep without waiting a timeout",
+      la6.get("lane") == "deep" and la6.get("text") == "deep covers it" and "warm lane down" in (la6.get("source") or "")
+      and time.time() - _t0 < 3, f"{time.time()-_t0:.1f}s {str(la6)[:120]}")
+s5.end()
+wait_for(lambda: s5.state == IDLE)
+
+# 11. pin + repo guards
+w6 = _wbm.WarmBrain(dataclasses.replace(cfg.fast, warm=True, warm_model="haiku"))
+w6.start()
+check("a bare-alias warm_model is refused: FAILED, nothing spawned",
+      wait_for(lambda: w6.state == _wbm.FAILED, 5) and "pinned" in (w6.last_error or "") and w6.pid is None,
+      f"{w6.state} {w6.last_error}")
+w6.shutdown()
+# Simulated: a stand-in "repo" under TMP, with both candidate bases inside it.
+_real_gettempdir, _real_lad, _real_repo = _wbm.tempfile.gettempdir, os.environ.get("LOCALAPPDATA"), _wbm.REPO
+_fake_repo = TMP / "fake-repo"
+try:
+    _wbm.REPO = _fake_repo
+    _wbm.tempfile.gettempdir = lambda: str(_fake_repo / "tmp")
+    os.environ["LOCALAPPDATA"] = str(_fake_repo / "lad")
+    try:
+        _wbm.WarmBrain._workdir()
+        _refused = False
+    except RuntimeError:
+        _refused = True
+finally:
+    _wbm.REPO = _real_repo
+    _wbm.tempfile.gettempdir = _real_gettempdir
+    if _real_lad is None:
+        os.environ.pop("LOCALAPPDATA", None)
+    else:
+        os.environ["LOCALAPPDATA"] = _real_lad
+check("the warm lane refuses a working dir inside the repo (and leaves none behind)",
+      _refused and not list(_fake_repo.rglob("friday-warm-*")))
+
+# 12. warm lane disabled in config -> the gated third-party chain is consulted, as before
+s7 = new_session(deep=StubDeep(cfg.brain))
+s7.arm("control")
+s7.on_text(THEM, "synthetic", time.time())
+s7.ask("question", "how should I frame it?", deep=False)
+wait_for(lambda: s7.last_answer is not None, 10)
+check("warm lane disabled -> the third-party fast lane is consulted",
+      (s7.last_answer or {}).get("lane") == "fast" and (s7.last_answer or {}).get("text", "").startswith("fast:"),
+      str(s7.last_answer)[:120])
+s7.end()
+wait_for(lambda: s7.state == IDLE)
+s.end()
+wait_for(lambda: s.state == IDLE)
+check("no warm process survives the warm-lane checks",
+      all(x.pid is None for x in (w, w2, w3, w4, w5)), str([x.pid for x in (w, w2, w3, w4, w5)]))
+_new_dirs = lambda: [d for d in Path(tempfile.gettempdir()).glob("friday-warm-*") if d not in _pre_warm_dirs]  # noqa: E731
+check("no warm temp dir survives the warm-lane checks", wait_for(lambda: not _new_dirs(), 8), str(_new_dirs()))
 
 print("\nregressions — phrases")
 check("end phrase: Whisper's 'Friday, and meeting.' closes", is_end_phrase("Friday, and meeting."))
@@ -1021,6 +1399,48 @@ if "--live" in sys.argv:
         except Exception as e:
             print(f"       {prov}/{model}: DEAD {str(e)[:90]}")
     check("at least one fast-lane pin answers live", alive >= 1, f"{alive} alive")
+
+
+def _free_mb() -> float:
+    class _MS(ctypes.Structure):
+        _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                    ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                    ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                    ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                    ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+    m = _MS()
+    m.dwLength = ctypes.sizeof(_MS)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    return m.ullAvailPhys / 2**20
+
+
+if "--live-warm" in sys.argv:
+    # The real warm lane: one `claude -p` (pinned Haiku, subscription auth), two
+    # SYNTHETIC questions, no meeting data. Costs a few hundred Haiku tokens.
+    print("\nlive warm lane (real claude -p; synthetic questions only)")
+    _mb = _free_mb()
+    if _mb < 800:
+        print(f"       SKIPPED: {_mb:.0f} MB free physical memory (< 800 MB)")
+    else:
+        lw = _wbm.WarmBrain(cfg.fast, cli=cfg.brain.cli)
+        lw.start()
+        wait_for(lambda: lw.state in (_wbm.READY, _wbm.FAILED), cfg.fast.warm_boot_timeout_seconds + 5)
+        print(f"       boot: {lw.state} {lw.boot_seconds if lw.boot_seconds is None else round(lw.boot_seconds, 2)}s"
+              f"{'' if lw.state == _wbm.READY else ' ' + str(lw.last_error)[:160]}")
+        _lt: list[float] = []
+        for _q in ("In one sentence: what is EV/EBITDA?", "What is 15% of 2,400? Number only."):
+            _first: list[float] = []
+            _t0 = time.time()
+            _la = lw.ask(_q, on_delta=lambda t, _f=_first, _s=_t0: _f.append(time.time() - _s) if not _f else None)
+            _lt.append(_la.elapsed)
+            print(f"       q: first token {(_first or [float('nan')])[0]:.2f}s, total {_la.elapsed:.2f}s, "
+                  f"pid {lw.pid} | {(_la.text or _la.error or '')[:70]!r}")
+        _lpid = lw.pid
+        lw.shutdown()
+        check("live warm lane boots and answers both questions on one process",
+              lw.boot_seconds is not None and len(_lt) == 2 and all(t < cfg.fast.warm_timeout_seconds for t in _lt)
+              and lw.spawns == 1, f"boot={lw.boot_seconds} times={_lt} spawns={lw.spawns}")
+        check("live warm process is gone after shutdown", _lpid is None or wait_for(lambda: not _pid_alive(_lpid), 5))
 
 print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
 if FAIL:
