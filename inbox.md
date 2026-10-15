@@ -326,3 +326,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-14 20:53] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.5928)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-14)
+[2026-10-14T23:36:49] [P1] ultron escalation — jarvis: Base44 MCP: connect via Claude Code local entry in a dedicated folder, never the claude.ai connector (deny rules miss mcp__claude_ai_* namespace); 10-13 conditions still not in config  Brief: JARVIS/wiki/raw/agents/ultron/2026-10-14-base44-mcp-regate.md
