@@ -331,3 +331,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-15 02:13] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-14-markets-postclose.md (turns=9, cost=$1.123)
 [2026-10-15 02:32] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-13-extro-daily-gone-quiet.md (turns=25, cost=$2.2657)
 [2026-10-15 02:33] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-14-markets-postclose.md (turns=12, cost=$1.501)
+[2026-10-15T02:47:13] [P1] ultron escalation — jarvis: FRIDAY warm lane: 'all tools denied' is false - Workflow/RemoteTrigger/SendMessage/PushNotification etc. reachable by a model reading counterparty speech; keep fast.warm:false until --tools '' + init.tools==[] assertion lands  Brief: JARVIS/wiki/raw/agents/ultron/2026-10-15-jarvis-friday-warm-lane.md
