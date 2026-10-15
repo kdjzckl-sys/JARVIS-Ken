@@ -13,10 +13,19 @@ question. Measured on this box, 2026-10-15: boot 5.8s once, first token
 1.0-1.1s, full answer 1.3-1.7s.
 
 What it is not allowed to do:
-  - Use tools. Every built-in is denied and the MCP set is empty
-    (--strict-mcp-config with no servers). It answers under FAST_SYSTEM, the
-    same "you cannot look anything up, say 'unverified - hit deep'" posture as
-    the fast lane, and Session escalates that line to the deep lane unchanged.
+  - Use tools. The CLI gets an EMPTY tool allowlist (`--tools ""`) and an
+    empty strict MCP set, and the claim is not trusted: boot refuses to go
+    ready unless the CLI's own stream-json `init` event reports zero tools and
+    zero MCP servers, and any later `init` showing a tool kills the process
+    (Ultron P1-1, 2026-10-15: a name denylist left ~16 harness tools reachable,
+    some outbound, and the set changed between CLI updates). Fail closed: the
+    HUD says WARM LANE DOWN and fast questions go to the deep lane. It answers
+    under FAST_SYSTEM, the same "you cannot look anything up, say 'unverified -
+    hit deep'" posture as the fast lane, and Session escalates that line.
+  - Leave a copy of the meeting on disk. `--no-session-persistence` stops the
+    CLI writing each session to ~/.claude/projects (Ultron P2-1), and
+    `--settings {"disableAllHooks": true}` keeps user-scope hooks, which would
+    receive the transcript path, out of it (Ultron P3-1).
   - Run inside the repo. It is spawned in a fresh temp dir outside JARVIS, so
     no project CLAUDE.md, settings or hooks load (the auto-commit Stop hook
     would otherwise fire per question). Spawning refuses a dir inside the repo.
@@ -55,8 +64,8 @@ Each message in this conversation is a NEW question from the same live meeting, 
 carrying its own transcript snapshot. Earlier messages are stale context: answer \
 only the latest one."""
 
-# Every built-in tool, denied by name. With no MCP servers either, the process
-# has nothing to call: it cannot look anything up, so it cannot pretend it did.
+# A belt only. The control is the empty `--tools ""` allowlist plus the init
+# assertion (init_is_clean): a denylist cannot keep up with an auto-updating CLI.
 NO_TOOLS = ("Bash", "BashOutput", "KillShell", "Edit", "MultiEdit", "Write", "NotebookEdit",
             "Read", "Glob", "Grep", "LS", "WebFetch", "WebSearch", "Task", "Agent",
             "TodoWrite", "Skill", "SlashCommand", "ExitPlanMode")
@@ -72,8 +81,34 @@ DRAIN_GRACE_SECONDS = 3.0      # a superseded answer this close to done is drain
 MAX_UNEXPECTED_DEATHS = 3      # consecutive deaths after boot before the lane gives up
 
 
+def is_init_event(ev: dict | None) -> bool:
+    return bool(ev) and ev.get("type") == "system" and ev.get("subtype") == "init"
+
+
+def init_is_clean(ev: dict | None) -> tuple[bool, str]:
+    """The CLI's own report of what the model can call. Clean only if BOTH
+    lists are present and empty; a missing or malformed field fails closed."""
+    if not is_init_event(ev):
+        return False, "no init event from the CLI"
+    tools, mcp = ev.get("tools"), ev.get("mcp_servers")
+    if not isinstance(tools, list) or not isinstance(mcp, list):
+        return False, f"init event missing tools/mcp_servers (tools={tools!r} mcp={mcp!r})"
+    if tools or mcp:
+        names = [m.get("name") if isinstance(m, dict) else m for m in mcp]
+        return False, f"warm process exposes tools={tools[:12]!r} mcp={names[:6]!r}; refusing (fail closed)"
+    return True, "ok"
+
+
 def is_pinned(model: str | None) -> bool:
     return bool(model) and bool(_PINNED.fullmatch(str(model)))
+
+
+def project_dir(cwd: Path) -> Path:
+    """Where the CLI keeps per-cwd state: <config>/projects/<cwd, every
+    non-alphanumeric as '-'>. Matches the dirs it created for the warm temp cwds
+    (C--Users-...-Temp-friday-warm-2ant-6ya for ...\\friday-warm-2ant_6ya)."""
+    base = Path(os.environ.get("CLAUDE_CONFIG_DIR") or (Path.home() / ".claude"))
+    return base / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(cwd))
 
 
 def _inside(path: Path, root: Path) -> bool:
@@ -99,6 +134,8 @@ class _Proc:
         self.boot_seconds: float | None = None
         self.questions = 0
         self.err_tail: list[str] = []
+        self.init: dict | None = None            # the CLI's system/init event
+        self.unsafe: str | None = None           # set when an init event shows any tool
 
 
 class WarmBrain:
@@ -115,6 +152,8 @@ class WarmBrain:
         self.last_error: str | None = None
         self.boot_seconds: float | None = None
         self.spawns = 0
+        self.init_tools: list | None = None      # from the last boot's verified init event
+        self.init_mcp: list | None = None
         self._failed_at = 0.0
         self._deaths = 0
         self.on_change: Callable[[], None] | None = None
@@ -144,6 +183,7 @@ class WarmBrain:
             "boot_seconds": None if self.boot_seconds is None else round(self.boot_seconds, 1),
             "questions": p.questions if p else 0, "spawns": self.spawns,
             "recycle_after": self.cfg.warm_recycle_after, "error": self.last_error,
+            "init_tools": self.init_tools, "init_mcp_servers": self.init_mcp,
         }
 
     def _changed(self) -> None:
@@ -166,7 +206,10 @@ class WarmBrain:
             "--permission-mode", "default",
             "--disable-slash-commands",
             "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
-            "--disallowedTools", ",".join(NO_TOOLS),
+            "--tools", "",                         # empty ALLOWLIST: the control
+            "--disallowedTools", ",".join(NO_TOOLS),   # belt
+            "--no-session-persistence",            # no ~/.claude/projects/*.jsonl copy
+            "--settings", '{"disableAllHooks":true}',
             "--append-system-prompt", WARM_SYSTEM,
         ]
 
@@ -241,10 +284,15 @@ class WarmBrain:
             if status == "dead":
                 err_pump.join(timeout=1.0)           # let the exit reason land before reporting it
             tail = next((e for e in reversed(p.err_tail) if e.strip()), "")
-            why = ans.error or {"timeout": f"no answer within {self.cfg.warm_boot_timeout_seconds:.0f}s",
+            why = p.unsafe or ans.error or {"timeout": f"no answer within {self.cfg.warm_boot_timeout_seconds:.0f}s",
                                 "dead": "process exited during boot"}.get(status, status)
             self._fail(p, why + (f" ({tail[:160]})" if tail else ""))
             return
+        clean, why = init_is_clean(p.init)
+        if not clean or p.unsafe:
+            self._fail(p, p.unsafe or why)
+            return
+        self.init_tools, self.init_mcp = list(p.init["tools"]), list(p.init["mcp_servers"])
         p.boot_seconds = time.time() - t0
         with self._mu:
             if p is not self._p or p.killed:
@@ -323,6 +371,15 @@ class WarmBrain:
             if line is None:
                 return "dead"
             ev = parse_event(line)
+            if is_init_event(ev):
+                # Every init the CLI emits is checked, not just the boot one: a
+                # tool appearing mid-session stops the answer before it is used.
+                p.init = ev
+                clean, why = init_is_clean(ev)
+                if not clean:
+                    p.unsafe = why
+                    return "unsafe"
+                continue
             if ev is not None and apply_event(ev, ans, on_delta):
                 return "ok"
 
@@ -369,6 +426,7 @@ class WarmBrain:
         wd = p.workdir
         if wd is None:
             return
+        WarmBrain._remove_project_scaffold(wd)
         end = time.time() + sync_seconds
         while True:
             shutil.rmtree(wd, ignore_errors=True)
@@ -386,6 +444,19 @@ class WarmBrain:
                     return
 
         threading.Thread(target=retry, name="friday-warm-rmdir", daemon=True).start()
+
+    @staticmethod
+    def _remove_project_scaffold(wd: Path) -> None:
+        """With --no-session-persistence the CLI writes no transcript, but it still
+        creates an empty ~/.claude/projects/<cwd-slug>/memory/ per spawn: one
+        dir per arm, forever. Removed only while it holds NO files. A dir with a
+        file in it is left alone as evidence (selftest --live-warm flags it)."""
+        d = project_dir(wd)
+        try:
+            if d.is_dir() and not any(f.is_file() for f in d.rglob("*")):
+                shutil.rmtree(d, ignore_errors=True)
+        except OSError:
+            pass
 
     @staticmethod
     def _sweep_stale(base: Path, older_than: float = 3600.0) -> None:
@@ -505,13 +576,21 @@ class WarmBrain:
                 # Superseded. Draining the stale answer keeps the warm process
                 # (~1.5s); a kill would cost the next question a 6s boot.
                 scratch = Answer(prompt_kind="warm")
-                if self._read_to_result(p, scratch, time.time() + DRAIN_GRACE_SECONDS) == "ok":
+                drained = self._read_to_result(p, scratch, time.time() + DRAIN_GRACE_SECONDS)
+                if drained == "ok":
                     p.questions += 1
                     if p.questions >= self.cfg.warm_recycle_after:
                         self._replace(p, "recycled", background=True)
+                elif drained == "unsafe":
+                    self._fail(p, p.unsafe or "unsafe init")
                 else:
                     self._replace(p, "superseded answer overran", background=True)
                 ans.error = "cancelled"
+            elif status == "unsafe":
+                # The CLI reported a tool mid-session: nothing it said is used.
+                ans.text = ""
+                ans.error = f"warm lane refused: {p.unsafe}"
+                self._fail(p, p.unsafe or "unsafe init")
             elif status == "timeout":
                 self._replace(p, "timed out")
                 ans.error = f"warm lane timed out after {timeout:.0f}s"

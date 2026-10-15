@@ -281,6 +281,9 @@ class Brain:
             "--verbose", "--include-partial-messages",
             "--permission-mode", "default",
             "--disable-slash-commands",
+            # Never resumed, so never saved: without this every deep question
+            # left a plaintext copy of the meeting in ~/.claude/projects (Ultron P2-1).
+            "--no-session-persistence",
             "--add-dir", str(REPO),
             "--append-system-prompt", SYSTEM_PROMPT,
         ]

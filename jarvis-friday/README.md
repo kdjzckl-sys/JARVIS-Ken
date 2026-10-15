@@ -5,10 +5,13 @@ keypress — invisible to whatever you are screen-sharing. Same idea as Cluely,
 built into JARVIS instead of being a separate silo, so mid-call it can reach the
 calendar, the vault, and every other connector the fleet already runs.
 
-Status: **built and verified on this box.** 226 offline selftest checks green,
+Status: **built and verified on this box.** 239 offline selftest checks green,
 capture live on both channels. Warm lane added 2026-10-15 and smoke-tested live
-(boot 6.1s, answers 1.3–1.6s). Ultron gated the third-party fast lane on
-2026-10-14 (P0-1/P1-1); the warm lane awaits his recheck.
+(boot 4.7–6.1s on an unloaded box, 26.7s once under memory pressure; answers
+0.9–2.5s). Ultron gated the third-party fast lane on 2026-10-14 (P0-1/P1-1)
+and passed the warm lane with conditions on 2026-10-15; its P1-1 (tool
+allowlist + init assertion), P2-1 (no session files) and P3-3 are landed and
+await his recheck.
 
 ```
   say "start meeting"  ─┐
@@ -54,7 +57,7 @@ Two ways to reach a connector, deliberately:
 
 | Lane | Engine | Latency | Tools | Receives |
 |---|---|---|---|---|
-| **warm** (answer key, auto-assist) | ONE persistent `claude -p --input-format stream-json`, pinned `claude-haiku-5-5`, subscription auth | boot **6.1s** once, on arm, in the background; then first token **1.1–1.2s**, full answer **1.3–1.6s** | none (every built-in denied, empty strict MCP set) | transcript + calendar note: Anthropic, Class A-clean |
+| **warm** (answer key, auto-assist) | ONE persistent `claude -p --input-format stream-json`, pinned `claude-haiku-5-5`, subscription auth | boot **6.1s** once, on arm, in the background; then first token **1.1–1.2s**, full answer **1.3–1.6s** | none: empty `--tools ""` allowlist + empty strict MCP set, **verified at boot from the CLI init event** (any tool or server = refuse) | transcript + calendar note: Anthropic, Class A-clean |
 | deep (`Ctrl+Alt+D`, lookups, escalations, recap) | `claude -p` per question + MCP connectors | **22–67s** (cold start ~22s bare, ~32s with one MCP server) | calendar, vault, Read/Grep | transcript + calendar note |
 | fast (third-party; only when `fast.warm: false`) | Mistral → NVIDIA → Cerebras, filtered by the Class A egress gate | ~1–3s when a provider is allowed | none | transcript, **never** the calendar title |
 
@@ -71,6 +74,29 @@ deletes the cold start: the CLI is booted when the meeting is armed (arming neve
 waits on it) and fed one JSON line per question. It is spawned in a fresh temp
 dir **outside the repo** (no project hooks, no auto-commit), refuses to start
 inside it, and refuses a bare model alias.
+
+**Tool-free is verified, not assumed** (Ultron P1-1, 2026-10-15). A name
+denylist left ~16 harness tools reachable (Workflow, SendMessage, RemoteTrigger,
+PushNotification, CronCreate, …), and the set changed between CLI updates. The
+warm process now gets an empty allowlist (`--tools ""`), and boot refuses to go
+ready unless the CLI's own stream-json `init` event reports `tools: []` and
+`mcp_servers: []`. Any later `init` showing a tool discards that answer and
+fails the lane. A missing field counts as a failure. Failing means WARM LANE
+DOWN, and the deep lane answers. Live 2026-10-15: `init` showed `tools=[]
+mcp_servers=[]`.
+
+**Nothing left on disk** (Ultron P2-1). Warm and deep both pass
+`--no-session-persistence`, so `claude -p` no longer writes each meeting to
+`~/.claude/projects/<cwd-slug>/*.jsonl`. The CLI still creates an empty
+`<slug>/memory/` per spawn. Warm teardown removes it while it holds no files,
+and leaves it as evidence if a file ever appears. The warm process also runs
+with `--settings {"disableAllHooks":true}`, so a future user-scope hook can't
+receive its transcript path (Ultron P3-1). Subscription auth still works with
+it (live smoke).
+
+The deep lane keeps its tools on purpose: calendar/vault MCP plus
+Read/Grep/Glob. It has NOT been moved to an allowlist + `init` assertion yet.
+That is the open deep-lane P2-1 (denylist half) from the 2026-10-14 audit.
 
 How it behaves:
 - One question at a time. A superseded question is drained (~1.5s) so the
@@ -151,7 +177,7 @@ or directly:
 ```powershell
 ..\jarvis-voice\.venv\Scripts\python.exe -m friday
 ..\jarvis-voice\.venv\Scripts\python.exe -m friday --devices   # audio device report
-..\jarvis-voice\.venv\Scripts\python.exe selftest.py           # 226 checks, no keys, no network
+..\jarvis-voice\.venv\Scripts\python.exe selftest.py           # 239 checks, no keys, no network
 ..\jarvis-voice\.venv\Scripts\python.exe selftest.py --live-warm   # + boots the real warm lane once (synthetic)
 ```
 
@@ -293,7 +319,7 @@ in `jarvis-voice`, was out of scope for this build, and is deliberately not made
 
 ```
 config.yaml            every knob, every default documented
-selftest.py            226 checks — no keys, no network, no audio device needed
+selftest.py            239 checks — no keys, no network, no audio device needed
 friday/
   app.py               wire-up: HUD on the main thread, everything else behind it
   session.py           the state machine — arm, transcribe, answer, recap

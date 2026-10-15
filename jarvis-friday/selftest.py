@@ -76,6 +76,19 @@ check("warm argv: pinned model, empty strict MCP set, no repo read grant",
 check("warm argv: every built-in tool denied",
       {"Bash", "Write", "Edit", "Read", "Glob", "Grep", "WebFetch", "WebSearch", "Task", "NotebookEdit"}
       <= set(_wargv[_wargv.index("--disallowedTools") + 1].split(",")))
+check("warm argv: EMPTY tool allowlist (--tools \"\"), not just a denylist (Ultron P1-1 2026-10-15)",
+      "--tools" in _wargv and _wargv[_wargv.index("--tools") + 1] == "")
+check("warm argv: no session file on disk, user hooks disabled (Ultron P2-1 / P3-1)",
+      "--no-session-persistence" in _wargv
+      and json.loads(_wargv[_wargv.index("--settings") + 1]) == {"disableAllHooks": True})
+check("deep argv: no session file on disk (Ultron P2-1)", "--no-session-persistence" in Brain(cfg.brain)._argv())
+_ok_init = {"type": "system", "subtype": "init", "tools": [], "mcp_servers": []}
+check("init check: empty tools + empty MCP is clean", _wbm.init_is_clean(_ok_init)[0])
+check("init check: any tool, any MCP server, a missing field, or no init fails closed",
+      not any(_wbm.init_is_clean(e)[0] for e in (
+          {**_ok_init, "tools": ["ToolSearch"]}, {**_ok_init, "mcp_servers": [{"name": "calendar"}]},
+          {"type": "system", "subtype": "init", "tools": []}, {"type": "system", "subtype": "init"},
+          {**_ok_init, "tools": None}, None, {"type": "result"})))
 check("warm system prompt keeps the 'unverified — hit deep' hand-off",
       "unverified — hit deep" in _wargv[_wargv.index("--append-system-prompt") + 1])
 missing = fcfg.load(Path(tempfile.gettempdir()) / "friday-nonexistent.yaml")
@@ -972,11 +985,19 @@ if opts.get("grandchild"):   # like claude's MCP servers: a child holding our st
     g = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], close_fds=False)
     open(opts["grandchild"], "w").write(str(g.pid))
 time.sleep(float(opts.get("boot", "0")))
-print(json.dumps({"type": "system", "subtype": "init", "cwd": os.getcwd()}), flush=True)
+def init(tools, mcp):
+    print(json.dumps({"type": "system", "subtype": "init", "cwd": os.getcwd(),
+                      "tools": tools, "mcp_servers": mcp}), flush=True)
+_tools = [t for t in opts.get("tools", "").split(",") if t]
+_mcp = [{"name": m, "status": "connected"} for m in opts.get("mcp", "").split(",") if m]
+if not opts.get("noinit"):
+    init(_tools, _mcp)
 n = 0
 for line in sys.stdin:
     text = json.loads(line)["message"]["content"]
     n += 1
+    if opts.get("taint_at") and n == int(opts["taint_at"]):
+        init(["Workflow", "SendMessage"], [])   # a tool appears mid-session
     if opts.get("log"):
         with open(opts["log"], "a", encoding="utf-8") as f:
             f.write(json.dumps({"pid": os.getpid(), "n": n, "text": text}) + chr(10))
@@ -1197,6 +1218,78 @@ check("with the warm lane down, a fast question goes to deep without waiting a t
 s5.end()
 wait_for(lambda: s5.state == IDLE)
 
+# 10b. Ultron P1-1 2026-10-15: the CLI's own init event decides, not the flags we passed
+print("  -- init assertion (fail closed on any tool / MCP server)")
+for _opt, _what in (("tools=Workflow,ToolSearch", "any tool"), ("mcp=calendar", "an MCP server"),
+                    ("noinit=1", "no init event")):
+    _wlog_i = TMP / f"warm-init-{_what.replace(' ', '-')}.log"
+    _wi = StubWarm(_opt, f"log={_wlog_i}")
+    _wi.start()
+    wait_for(lambda: _wi.state in (_wbm.READY, _wbm.FAILED), 15)
+    _ai = _wi.ask("synthetic question that must not be answered")
+    _asked = [json.loads(x)["text"] for x in _wlog_i.read_text(encoding="utf-8").splitlines()] if _wlog_i.exists() else []
+    check(f"init reporting {_what} -> warm lane FAILED, refuses to go ready, nothing answered",
+          _wi.state == _wbm.FAILED and _wi.pid is None and bool(_ai.error) and not _ai.text
+          and not any("must not be answered" in t for t in _asked),
+          f"{_wi.state} err={_wi.last_error!r} ans={_ai.text!r} asked={_asked}")
+    _wi.shutdown()
+_wc = StubWarm()
+_wc.start()
+check("init reporting zero tools and zero MCP servers -> READY, recorded in /status",
+      wait_for(lambda: _wc.state == _wbm.READY, 15) and _wc.status().get("init_tools") == []
+      and _wc.status().get("init_mcp_servers") == [], str(_wc.status()))
+_wc.shutdown()
+_wt = StubWarm("taint_at=3")                       # PRIME is message 1
+_wt.start()
+wait_for(lambda: _wt.state == _wbm.READY, 15)
+_ok1 = _wt.ask("first")
+_tpid = _stub_pid(_ok1.text)
+_bad = _wt.ask("second: the CLI reports a tool before answering")
+check("a tool appearing mid-session -> that answer is discarded and the lane goes FAILED",
+      not _ok1.error and bool(_bad.error) and "refused" in _bad.error and not _bad.text
+      and _wt.state == _wbm.FAILED and wait_for(lambda: not _pid_alive(_tpid), 5),
+      f"{_bad.error!r} text={_bad.text!r} state={_wt.state}")
+_wt.shutdown()
+_ws = StubWarm("tools=SendMessage")
+s8 = new_session(deep=StubDeep(cfg.brain, text="deep covers it"), warm=_ws)
+s8.arm("control")
+wait_for(lambda: _ws.state == _wbm.FAILED, 15)
+s8.on_text(THEM, "synthetic", time.time())
+s8.ask("question", "what is 2 plus 2?", deep=False)
+wait_for(lambda: s8.last_answer is not None, 10)
+check("a tool-bearing warm lane puts WARM LANE DOWN on the HUD and the deep lane answers",
+      wait_for(lambda: any(b and "WARM LANE DOWN" in b and "SendMessage" in b for b in getattr(s8.hud, "banners", [])), 3)
+      and (s8.last_answer or {}).get("lane") == "deep" and (s8.last_answer or {}).get("text") == "deep covers it",
+      f"{getattr(s8.hud, 'banners', [])[-1:]} {str(s8.last_answer)[:100]}")
+s8.end()
+wait_for(lambda: s8.state == IDLE)
+
+# 10c. the CLI's per-cwd project scaffold (Ultron P2-1 follow-through)
+_real_ccd = os.environ.get("CLAUDE_CONFIG_DIR")
+os.environ["CLAUDE_CONFIG_DIR"] = str(TMP / "claude-config")
+try:
+    check("project_dir() matches the CLI's slug for a warm temp cwd",
+          _wbm.project_dir(Path("C:/Users/lionelke/AppData/Local/Temp/friday-warm-2ant_6ya")).name
+          == "C--Users-lionelke-AppData-Local-Temp-friday-warm-2ant-6ya")
+    _sp = []
+    for _i, _with_file in enumerate((False, True)):
+        _p = _wbm._Proc()
+        _p.workdir = TMP / f"friday-warm-scaffold{_i}"
+        _p.workdir.mkdir()
+        _sd = _wbm.project_dir(_p.workdir)
+        (_sd / "memory").mkdir(parents=True)
+        if _with_file:
+            (_sd / "synthetic.jsonl").write_text("{}", encoding="utf-8")
+        _wbm.WarmBrain._cleanup(_p)
+        _sp.append(_sd)
+    check("teardown removes the CLI's EMPTY project scaffold, keeps one holding a file as evidence",
+          not _sp[0].exists() and (_sp[1] / "synthetic.jsonl").exists(), str([x.exists() for x in _sp]))
+finally:
+    if _real_ccd is None:
+        os.environ.pop("CLAUDE_CONFIG_DIR", None)
+    else:
+        os.environ["CLAUDE_CONFIG_DIR"] = _real_ccd
+
 # 11. pin + repo guards
 w6 = _wbm.WarmBrain(dataclasses.replace(cfg.fast, warm=True, warm_model="haiku"))
 w6.start()
@@ -1382,8 +1475,9 @@ if "--live" in sys.argv:
     from friday import fastbrain as fbm                                       # noqa: E402
     probe = fbm.FastBrain(timeout=10)
     alive = 0
+    _why = fbm.gate_reason()
     for prov, model in probe.excluded:
-        print(f"       {prov}/{model}: GATED (trains on input) - not probed")
+        print(f"       {prov}/{model}: GATED ({_why if _why != 'ok' else 'training terms / class ceiling'}) - not probed")
     for prov, model, env in probe.chain:
         key = os.environ.get(env)
         if not key:
@@ -1398,7 +1492,13 @@ if "--live" in sys.argv:
             print(f"       {prov}/{model}: {'ALIVE' if ok else 'empty'} {time.time()-t0:.2f}s")
         except Exception as e:
             print(f"       {prov}/{model}: DEAD {str(e)[:90]}")
-    check("at least one fast-lane pin answers live", alive >= 1, f"{alive} alive")
+    # Ultron P3-3 (2026-10-15): with the chain correctly gated empty, "a pin answers"
+    # asserts something policy forbids. It now asserts the gate did the emptying.
+    if probe.chain:
+        check("at least one fast-lane pin answers live", alive >= 1, f"{alive} alive")
+    else:
+        check("fast lane is gated empty BY THE GATE (not a crash), no pin probed",
+              alive == 0 and (_why != "ok" or bool(probe.excluded)), f"gate: {_why}; excluded={probe.excluded}")
 
 
 def _free_mb() -> float:
@@ -1422,6 +1522,8 @@ if "--live-warm" in sys.argv:
     if _mb < 800:
         print(f"       SKIPPED: {_mb:.0f} MB free physical memory (< 800 MB)")
     else:
+        _proj = Path.home() / ".claude" / "projects"
+        _pre_proj = set(_proj.glob("*friday-warm*")) if _proj.exists() else set()
         lw = _wbm.WarmBrain(cfg.fast, cli=cfg.brain.cli)
         lw.start()
         wait_for(lambda: lw.state in (_wbm.READY, _wbm.FAILED), cfg.fast.warm_boot_timeout_seconds + 5)
@@ -1441,6 +1543,16 @@ if "--live-warm" in sys.argv:
               lw.boot_seconds is not None and len(_lt) == 2 and all(t < cfg.fast.warm_timeout_seconds for t in _lt)
               and lw.spawns == 1, f"boot={lw.boot_seconds} times={_lt} spawns={lw.spawns}")
         check("live warm process is gone after shutdown", _lpid is None or wait_for(lambda: not _pid_alive(_lpid), 5))
+        print(f"       init: tools={lw.init_tools!r} mcp_servers={lw.init_mcp!r}")
+        check("live warm init event reports ZERO tools and ZERO MCP servers (Ultron P1-1)",
+              lw.init_tools == [] and lw.init_mcp == [], f"tools={lw.init_tools!r} mcp={lw.init_mcp!r} err={lw.last_error!r}")
+        time.sleep(0.5)
+        _new_proj = (set(_proj.glob("*friday-warm*")) if _proj.exists() else set()) - _pre_proj
+        _files = [f for d in _new_proj for f in d.rglob("*") if f.is_file()]
+        check("live warm run writes no session transcript to ~/.claude/projects (Ultron P2-1)",
+              not _files, str([str(f) for f in _files][:4]))
+        check("live warm run leaves no ~/.claude/projects scaffold dir behind",
+              not _new_proj, str(sorted(p.name for p in _new_proj)))
 
 print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
 if FAIL:

@@ -101,8 +101,12 @@ fast:
   # ONE persistent `claude -p --input-format stream-json` process, booted in the
   # background when a meeting is armed (arming never waits for it), fed one
   # question per line. Anthropic + the subscription auth the deep lane already
-  # uses, so it is Class A-clean with no exception. No tools, no MCP servers,
-  # spawned in a temp dir OUTSIDE the repo (no project hooks, no auto-commit).
+  # uses, so it is Class A-clean with no exception. Empty tool allowlist
+  # (`--tools ""`) and empty MCP set, VERIFIED at boot from the CLI's own init
+  # event: if it reports any tool or server, the lane refuses to start (WARM
+  # LANE DOWN on the HUD, fast questions go deep). No session file on disk
+  # (--no-session-persistence), user hooks disabled, spawned in a temp dir
+  # OUTSIDE the repo (no project hooks, no auto-commit).
   # Measured 2026-10-15 on this box: boot 5.8s once, first token 1.0-1.1s,
   # full answer 1.3-1.7s — vs 22-67s for a cold deep-lane CLI.
   # Set false to fall back to the gated third-party chain (empty today), and
