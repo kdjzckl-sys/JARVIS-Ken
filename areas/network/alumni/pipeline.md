@@ -6072,6 +6072,7 @@ rather than a specific job it cannot verify.
 ---
 
 ### Draft AC — Marcelo España '20, GoldenTree Asset Management — panel seat for Wed Nov 4.
+- **HANDOFF NOTE (extro, 2026-10-13):** España is already Kenneth's 1st-degree connection with a warm thread. On 2026-03-17 he offered Kenneth coffee at 49th and Park, and Kenneth never sent times. This connection note cannot be sent as written. Extro's close-the-loop (contacts/marcelo-espana.md, Fri 10-23) goes first. Fold AC into that thread only after he replies.
 
 - **Channel:** LinkedIn connection note.
 - **Suggested send date: Wed Aug 12, 2026.**

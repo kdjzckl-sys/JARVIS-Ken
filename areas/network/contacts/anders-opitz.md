@@ -1,0 +1,56 @@
+---
+name: Anders E. Opitz
+network: college
+tier: associate
+tier_basis: "Associate (LinkedIn export 09-06-2026) -> associate. Desk not stated; NOT placed in s-and-t until the desk is known."
+entry: warm
+role: Associate - Regions Bank (desk not stated in the export)
+firm: Regions Bank
+how_kenneth_knows: "LinkedIn 1st-degree since 2026-03-17. Replied to Kenneth's cold note in 21 MINUTES, offered a call or lunch the week after his vacation. Kenneth promised to send availability and never did."
+how_met: cold-converted
+status: warm-lapsed
+sourced: 2026-10-13
+first_touch: 2026-03-17
+last_touch: 2026-03-17
+next_touch: 2026-10-22
+priority: medium
+pirate_overlap: true   # pirate alumni/unverified.md lists an "Anders Opitz", Stillman '20, 2020 CFA Research Challenge championship team, with firm and title NOT PUBLISHED. Same person is LIKELY (rare name, '20 fits an associate seat) but NOT confirmed.
+email: ""
+linkedin: "https://www.linkedin.com/in/anders-e-opitz"
+phone: ""
+channel: linkedin
+channel_verified: verified
+channel_source: "Kenneth's own LinkedIn data export, Connections.csv + messages.csv, Complete_LinkedInDataExport_09-06-2026"
+source_urls: ["https://www.linkedin.com/in/anders-e-opitz"]
+blocked_by: ""
+---
+
+# Anders E. Opitz
+
+## Why he is on the gone-quiet ledger
+
+2026-03-17 13:28 Kenneth's March-batch cold note. 13:49 Opitz: "This type of initiative is what
+really sets up the foundation for post grad professional success. I would be happy to hop on a
+call or grab lunch, although next week would be better for me." 13:50 Kenneth: "I'll send my
+availability for next week." Never sent. **211 days**, ball in Kenneth's court. The fastest
+yes in the whole March batch.
+
+**Pirate gap this closes, if he is the same person:** pirate's `unverified.md` holds an Anders
+Opitz from the 2020 Stillman CFA Research Challenge championship team, blocked on "CURRENT FIRM
+and CURRENT TITLE". Kenneth's own export says Regions Bank, Associate. Do not merge the two
+until his profile shows Seton Hall. If it does, the Research Challenge is the better hook
+for any later Hall Street Fund ask (pirate's, not this file's).
+
+## Draft
+
+**Channel:** LinkedIn message, reply in the existing thread.
+**Send:** Thu 2026-10-22. **Follow-up trigger:** no reply by 2026-11-05 -> `quiet`, next touch 2027-01.
+
+> Hey Anders, you answered my note in March almost right away and offered a call or lunch once you were back from vacation. I said I'd send availability, then let it slide. Late, but I'd like a second try. I'm a Seton Hall sophomore in Math Finance, and the question I'd bring is simple: which part of your seat at Regions did school not prepare you for? A call or a one-line answer both help.
+
+Pre-send: profile still shows Regions; if it shows Seton Hall, Kenneth may add "and congrats on the 2020 Research Challenge title" only after seeing it there.
+
+## Touchpoints
+
+- 2026-03-17 | cold note -> reply in 21 min offering call/lunch -> Kenneth promised times, never sent.
+- 2026-10-13 | extro gone-quiet ledger: file created, close-the-loop drafted for 10-22.

@@ -316,3 +316,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-14 17:35] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-14T17-25-40.log) (turns=8, cost=$1.0607)
 - [2026-10-14 17:46] or your bowl.
 [2026-10-14 17:47] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-14-markets-postclose.md (turns=26, cost=$1.3466)
+- [2026-10-14 20:14] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-10-14 20:16] extro FAILED — API max_turns: max_turns

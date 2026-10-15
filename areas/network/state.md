@@ -31,6 +31,10 @@ pirate_handoff_pending: "Jason Lane - CCO, Santander US Capital Markets. JD Seto
 
 # Network
 
+## DAILY 2026-10-13 retry (extro): GONE-QUIET LEDGER from Kenneth's own export, 5 net-new warm files, 1 corrected, 4 drafts
+Joined messages.csv (85 Kenneth-opened two-way threads; only 9 had a CRM file) to every file's last_touch. Two events explain the finance silences: the 03-17 batch (4 same-day replies, 2 meeting offers, both lost because Kenneth never sent the times he promised) and the 02-28 re-ping (2/2 previously engaged people booked, 0/5 thin threads answered). New: anders-opitz, christopher-topczewski, frank-hreshko (drafted); john-losavio, alexander-cohn (held). marcelo-espana CORRECTED from cold to warm-lapsed; pirate Draft AC collision noted in both files. linkedin_graph.py slug() drops accented letters (España was read as missing). All 4 drafts SEND / SLOP 0.0. Brief: JARVIS/wiki/raw/agents/extro/2026-10-13-extro-daily-gone-quiet.md. Nothing sent.
+
+
 ## DAILY 2026-10-06 (extro): queue 8+1 handled, 4 net-new (all associate, 0 md), 7 drafts, 2 held
 
 **Queue (`connect/drafts/2026-10-06.md`, 10 sections).** **Savastano** re-issued for Wed 10-07 with one fix: the 10-04 text claimed his advice caused the move to markets, which nothing on file supports. **Steck** fixed in place to the Stillman Exchange feature ask (10-27; needs the editor's OK, same gate as Waldron). **Stier** cut from 79 to 49 words for the linkedin_note cap (10-07). **Xu** (10-14) and **Collazo** (10-21) are new files from the export, both "Associate Banker" at Chase retail, low S&T value. Xu sits on the Primerica August cohort list, so check for an off-LinkedIn pitch before sending. **Salvato** refit to kenneth-t1 with the RSIG presidency re-verified first-party today (email, 10-13). **Thayyar** t1 re-issued verbatim (10-09). **Held:** Youngberg (report_back; the 04-17 call has no record of happening or what was said; his SMIF Portfolio Manager role is now verified on shu.edu as the hook for whatever follows) and Posner (still gated behind Al's unsent report-back).

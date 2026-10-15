@@ -2,37 +2,62 @@
 name: Marcelo España
 network: s-and-t
 tier: associate
-entry: sourced
+entry: warm   # CORRECTED 2026-10-13 from `sourced`: 1st-degree LinkedIn since 2026-03-17, two-way thread on file
 role: Senior Business Development Associate — GoldenTree Asset Management
 firm: GoldenTree Asset Management
-how_kenneth_knows: ""
-how_met: school
-status: cold
+how_kenneth_knows: "LinkedIn 1st-degree since 2026-03-17. Answered Kenneth's cold note in 4h and OFFERED a coffee at his office (49th and Park). Kenneth said he would send availability the next Tuesday and never did."
+how_met: cold-converted
+status: warm-lapsed   # CORRECTED 2026-10-13 from `cold`
 sourced: 2026-09-18
-first_touch: ""
-planned_first_touch: 2026-12-01
-last_touch: ""
-next_touch: 2026-12-01
+first_touch: 2026-03-17
+planned_first_touch: ""   # superseded: the first touch already happened 2026-03-17
+last_touch: 2026-03-17
+next_touch: 2026-10-23
 priority: high
-pirate_overlap: false
+pirate_overlap: true   # pirate alumni/pipeline.md Draft AC (Nov 4 panel ask, written cold). Handoff noted 2026-10-13.
 email: ""
 email_pattern: ""
 email_pattern_basis: ""
-linkedin: ""
+linkedin: "https://www.linkedin.com/in/marcelo-esp"
 phone: ""
-channel: stillman-mentorship-program
-channel_verified: routed
-channel_source: "https://advancement.shu.edu/get-involved/business-mentorship-program.html - he is a listed volunteer mentor in the Stillman School of Business Executive Mentorship Program, so the program itself is the route."
+channel: linkedin
+channel_verified: verified
+channel_source: "Kenneth's own LinkedIn data export, Connections.csv + messages.csv, Complete_LinkedInDataExport_09-06-2026"
 email_source: ""
 email_verified: ""
 inbox: ""
 channel_checked: ""
-blocked_by: "NOT a research block. Kenneth must go through the Stillman Executive Mentorship Program rather than cold-messaging a listed mentor - see the routing note below. Prerequisite: confirm with Stillman / Career Center how a student requests a specific mentor, and whether Kenneth is eligible as a sophomore. That is one email to an office, not a sourcing task."
+blocked_by: ""   # CLEARED 2026-10-13. The mentorship-program routing assumed no existing relationship; there is one.
 source_urls:
   - https://advancement.shu.edu/get-involved/business-mentorship-program.html
 ---
 
 # Marcelo España
+
+## ⚠ CORRECTION 2026-10-13 (gone-quiet ledger): this file had the relationship backwards
+
+Every relationship field on this file said **cold / never touched / route through the mentorship
+program**. Kenneth's own LinkedIn export says otherwise. 2026-03-17 15:06 Kenneth sent the formal
+March-batch note; 19:13 España replied "Happy to chat. Sometime next week work for you? Tuesday or
+Wednesday I may be able to make a coffee chat happen, my office is on 49th and Park."; 19:14 Kenneth
+said he'd send availability "next Tuesday". He never did. **211 days with the ball in Kenneth's court.**
+
+The routing section below (go through the Stillman program, never cold-message a listed mentor) was
+right for a stranger and is superseded for him: the direct thread already exists and he opened the
+door himself. The 2026-09-18 sourcing pass could not have known; it read public pages, not the export.
+
+**Collision with pirate's Draft AC** (`alumni/pipeline.md`, Nov 4 panel ask, dated 2026-08-12, never
+sent): AC is written as a cold connection note to someone who is already 1st-degree and who offered
+Kenneth coffee. Order: this note first. AC only after he replies, folded into the same thread.
+
+## Draft (close-the-loop)
+
+**Channel:** LinkedIn message, reply in the existing 2026-03-17 thread (not a connection note).
+**Send:** Fri 2026-10-23. **Follow-up trigger:** no reply by 2026-11-06 -> log `quiet`, no second message; next touch 2027-01.
+
+> Hey Marcelo, back in March you offered me a coffee near 49th and Park, and I told you I'd send times the next Tuesday. I never did. That's on me. I'm a sophomore now, still Math Finance at Seton Hall, and since then I've been sourcing M&A deals at Acquisition Network. If the offer is still open, I'd like to hear how a credit manager like GoldenTree actually raises capital. Is there a week this fall that suits you?
+
+Pre-send: his profile still shows GoldenTree, or hold.
 
 ## Gate fields — all five cleared
 
@@ -95,6 +120,9 @@ through co-occurrence, even though either note alone is fine.
 move the easy one. Resolve the program route first; the message follows from it.
 
 ## Touchpoints
+
+- 2026-03-17 | Kenneth cold note (LinkedIn) -> España replied same day offering coffee at 49th & Park -> Kenneth promised times, never sent. (Recovered from the export 2026-10-13.)
+- 2026-10-13 | extro gone-quiet ledger: relationship fields corrected, close-the-loop drafted for 10-23.
 
 - 2026-09-18 — Sourced from the Stillman School of Business Executive Mentorship Program roster on Seton Hall's own domain. Five-field gate cleared. Entered routed-to-program rather than blocked-on-channel, staged 2026-12-01. Nothing sent.
 
