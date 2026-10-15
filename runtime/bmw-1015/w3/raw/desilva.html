@@ -1,0 +1,51 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+  <title>Squarespace - Website Expired</title>
+  <meta http-equiv="X-UA-Compatible" content="chrome=1">
+
+  <script src="//assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js" type="text/javascript" crossorigin="anonymous"></script>
+  <script crossorigin="anonymous" src="//assets.squarespace.com/universal/scripts-compressed/extract-css-runtime-223dc73d16248a12-min.en-US.js" ></script><script crossorigin="anonymous" src="//assets.squarespace.com/universal/scripts-compressed/extract-css-moment-js-vendor-a5cfdec1ae227f33-min.en-US.js" ></script><script crossorigin="anonymous" src="//assets.squarespace.com/universal/scripts-compressed/cldr-resource-pack-42a5d86b1fe8fbb5-min.en-US.js" ></script><script crossorigin="anonymous" src="//assets.squarespace.com/universal/scripts-compressed/common-vendors-stable-1988b40b24a74586-min.en-US.js" ></script><script crossorigin="anonymous" src="//assets.squarespace.com/universal/scripts-compressed/common-vendors-aeae969d7ae77d8c-min.en-US.js" ></script><script crossorigin="anonymous" src="//assets.squarespace.com/universal/scripts-compressed/common-64d5cfd903a8012a-min.en-US.js" ></script><link rel="stylesheet" type="text/css" href="//assets.squarespace.com/universal/styles-compressed/common-c13e73b92f77ec3b-min.en-US.css">
+  <script crossorigin="anonymous" src="//assets.squarespace.com/universal/scripts-compressed/dialog-82aeabcaaca00c4e-min.en-US.js" ></script><link rel="stylesheet" type="text/css" href="//assets.squarespace.com/universal/styles-compressed/dialog-86aacd645d83874c-min.en-US.css">
+  <script crossorigin="anonymous" src="//assets.squarespace.com/universal/scripts-compressed/system-page-136c0f3af1a46396-min.en-US.js" ></script><link rel="stylesheet" type="text/css" href="//assets.squarespace.com/universal/styles-compressed/system-page-63cf4a0dd152fac4-min.en-US.css">
+
+  <script>
+
+    Static = {};
+    Static.SQUARESPACE_CONTEXT = {"appDomain":"squarespace.com","description":"This account has expired. If you are the site owner, click below to login.","ownerLoginButton":"Owner Login","title":"Website Expired","websiteId":"57a76a4ed1758e28c2a9f361"};
+
+    YUI(YUI_CONFIG).use('squarespace-common', 'squarespace-system-page', function(Y) {
+
+      Y.on("domready", function() {
+
+        var lb = new Y.Squarespace.Lightbox({
+          disableNormalClose: true,
+          clickAnywhereToExit: false,
+          content: '<div class="bigtext"><div class="title">' + Static.SQUARESPACE_CONTEXT.title + '</div><div class="description">' + Static.SQUARESPACE_CONTEXT.description + '</div><div class="buttons"><input type="button" class="login-button" name="login" value="' + Static.SQUARESPACE_CONTEXT.ownerLoginButton + '"/></div></div>',
+          margin: 100,
+          noHeightConstrain: true
+        });
+
+        lb.show();
+
+        lb.getContentEl().on("click", function(e) {
+          if (e.target.ancestor(".login-button", true)) {
+            document.location.href = '/config/';
+          }
+        });
+
+      });
+
+    });
+
+  </script>
+
+
+</head>
+<body class="squarespace-config squarespace-system-page">
+
+  <div class="minimal-logo">&nbsp;</div>
+
+</body>
+</html>

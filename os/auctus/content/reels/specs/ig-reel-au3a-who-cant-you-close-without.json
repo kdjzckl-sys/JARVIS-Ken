@@ -1,0 +1,17 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "Who can your closings not run without?",
+  "cards": [
+    { "text": "Say the name out loud.", "sub": "The one person who knows which lender still wants wet ink." },
+    { "text": "If they're out Friday, the file waits for Monday.", "sub": "The payoff letter. The fee sheet retyped into the CD." },
+    { "text": "That person is your bottleneck.", "sub": "Fix that before you pay for another AI tool.", "hardCut": true },
+    { "text": "Comment COLUMN.", "sub": "I'll send you the three questions I ask first." }
+  ],
+  "outro": "Free 20-minute call. Fri or Sat. Link in bio.",
+  "kicker": "Start with clarity. Start with Auctus Sys. & Ops.",
+  "secondsPerCard": 3.5,
+  "music": "brand",
+  "caption": "Every title office and mortgage shop has one name nobody can close without. The one who knows which lender still wants wet ink, who chases the payoff letter, who retypes the fee sheet into the CD. If they're out Friday, the file waits for Monday. That's the first thing to fix, before any AI tool. Comment COLUMN and I'll send you the three questions I ask first. Free 20-minute call, Fridays and Saturdays. Link in bio.",
+  "hashtags": ["#titleagency", "#mortgageprocessing", "#njrealestate", "#nyrealestate", "#backoffice"]
+}
