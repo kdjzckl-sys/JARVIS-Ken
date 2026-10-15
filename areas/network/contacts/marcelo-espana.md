@@ -55,11 +55,11 @@ Kenneth coffee. Order: this note first. AC only after he replies, folded into th
 **Channel:** LinkedIn message, reply in the existing 2026-03-17 thread (not a connection note).
 **Send:** Fri 2026-10-23. **Follow-up trigger:** no reply by 2026-11-06 -> log `quiet`, no second message; next touch 2027-01.
 
-> Hey Marcelo, in March you offered me a coffee near 49th and Park, and I said I'd send times the following Tuesday. I never did, and that's on me. If the offer still stands, I can be at your office Thursday 10/29 at 8:30am, Wednesday 11/4 at 5pm, or Thursday 11/5 at 8:30am. I'd like to hear how GoldenTree raises capital for its credit funds, since I've spent this year sourcing M&A deals at Acquisition Network.
+> Hey Marcelo, in March you offered me a coffee near 49th and Park, and I said I'd send times the following Tuesday. I never did. That's on me. If the offer still stands, could we meet Thursday 10/29 at 8:30am, Wednesday 11/4 at 5pm, or Thursday 11/5 at 8:30am? I've spent this year sourcing M&A deals at Acquisition Network, and I'd like to hear how GoldenTree raises capital for its credit funds. Which of those works for you?
 
 **Slots offered (2026-10-13 retry):** Thu 10/29 08:30 ET, Wed 11/4 17:00 ET, Thu 11/5 08:30 ET, all in person at 49th and Park. Travel: Midtown Direct South Orange to NY Penn (~40 min) plus ~20 min crosstown; budget 75 min door to door and check the NJ Transit app for the exact train before confirming. Thu 08:30 puts Kenneth back on campus before ECON at 12:30; Wed 17:00 means taking the first train after PHYS ends at 3:15.
 
-**If they pick a slot:** confirm in the SAME reply (coffee: repeat the address and time; call: ask for the best number or send a Zoom). **If they counter:** accept it in the same reply, or offer the next free slot from the 2026-10-13 slot ledger. Never write "I'll get back to you with times" again: that sentence lost this meeting once already.
+**If they pick a slot:** confirm in the SAME reply (coffee: repeat the address and time; call: ask for the best number or send a Zoom). **If they counter:** accept it in the same reply, or offer the next free slot from the slot ledger in JARVIS/wiki/raw/agents/extro/2026-10-13-extro-daily-gone-quiet.md. Never write "I'll get back to you with times" again: that sentence lost this meeting once already.
 
 Pre-send: his profile still shows GoldenTree, or hold.
 

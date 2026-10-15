@@ -52,11 +52,11 @@ sells a fixed-scope diagnostic, so the question is about her craft, not a pitch.
 **Channel:** LinkedIn message, reply in the existing thread.
 **Send:** Mon 2026-10-26. **Follow-up trigger:** no reply by 2026-11-09 -> `quiet`, next touch 2027-01. No second message.
 
-> Hey Shegufta, seven months on from our call about EY-Parthenon, I owe you an update. The consulting firm I mentioned now has a name, Auctus Systems & Ops, and one fixed-scope offer: a diagnostic for small firms putting AI into their operations. My question is how EYP scopes the first two weeks of an engagement. A line back is plenty, or a call Monday 11/2 or Thursday 11/5 at 3:30pm ET, 12:30 your time if you're still on the West Coast.
+> Hey Shegufta, I owe you an update. Seven months ago we talked about EY-Parthenon, and the consulting firm I mentioned now has a name, Auctus Systems & Ops, plus one fixed-scope offer: a diagnostic for small firms putting AI into their operations. How does EYP scope the first two weeks of an engagement? A line back is plenty, or a call Monday 11/2 or Thursday 11/5 at 3:30pm ET, 12:30 your time if you're still on the West Coast.
 
 **Slots offered (2026-10-13 retry):** Mon 11/2 15:30 ET, Thu 11/5 15:30 ET (12:30 PT). Both fall after Kenneth's last class (PHYS / BITM end 3:15) and inside the 2-4 pm ET band she gave in March. This is advice, not an Auctus sales call, so the Fri/Sat Auctus call rule doesn't apply.
 
-**If they pick a slot:** confirm in the SAME reply and send the Zoom link right then, the way the March call worked. **If they counter:** accept it in the same reply, or offer the next free slot from the 2026-10-13 slot ledger.
+**If they pick a slot:** confirm in the SAME reply and send the Zoom link right then, the way the March call worked. **If they counter:** accept it in the same reply, or offer the next free slot from the slot ledger in JARVIS/wiki/raw/agents/extro/2026-10-13-extro-daily-gone-quiet.md.
 
 Pre-send: her profile still shows EY-Parthenon, or rewrite the firm line.
 
