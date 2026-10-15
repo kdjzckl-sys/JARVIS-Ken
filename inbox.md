@@ -319,3 +319,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-14 20:14] feed-puller dropped 5 new clipping(s) into the triage queue
 [2026-10-14 20:16] extro FAILED — API max_turns: max_turns
 - [2026-10-14 20:16] [CLIP-REVIEW] **Containment and monitoring failures are to blame for AI hacking reports: experts** -- auto-ingest returned no verdict (`SKIPPED — article body absent, nothing to ingest.`), run `/ingest 2026-10-14-containment-and-monitoring-failures-are-to-blame-for-ai-hack` manually
+[2026-10-14 20:21] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-14-picpet-deep-map.md (turns=42, cost=$1.8649)
