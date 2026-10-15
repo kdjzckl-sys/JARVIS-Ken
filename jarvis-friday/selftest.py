@@ -120,7 +120,16 @@ check("cue: empty does not fire", not looks_like_cue("", cfg.assist.cues))
 print("\nfast lane")
 from friday.fastbrain import DEFAULT_CHAIN, RETIRED, FastBrain, needs_lookup   # noqa: E402
 fb = FastBrain()
-check("a fast provider has a key", len(fb.available()) > 0, "no LLM keys found")
+# REPLACES "a fast provider has a key" (Ultron P1-1, 2026-10-14). That check
+# asserted a property policy now forbids: with every pinned provider failing the
+# Class A egress gate, a keyed fast lane would mean the gate had leaked. The
+# lane must be EITHER keyed (a provider passed the gate and has its key) OR gated
+# empty and saying so, so the deep lane answers. A non-empty chain with no keys
+# is still red, as before.
+_gate_err = None if fb.chain else fb.ask("synthetic").error
+check("the live fast lane is keyed, or gated empty and reports the gate",
+      len(fb.available()) > 0 or (fb.chain == [] and "Class A egress gate" in (_gate_err or "")),
+      f"chain={fb.chain} available={fb.available()} error={_gate_err!r}")
 # Replaces "cerebras is primary": by 2026-10-13 cerebras answered 402 and every
 # pinned id was dead, so the fast lane failed on every keypress.
 check("fast chain pins no id verified dead on this box",
@@ -696,19 +705,25 @@ threading.Thread(target=_ps.serve_forever, daemon=True).start()
 _pp = _ps.server_address[1]
 _fbm.BASE_URLS.update({"st429": f"http://127.0.0.1:{_pp}/r429", "stok": f"http://127.0.0.1:{_pp}/ok",
                        "sttrain": f"http://127.0.0.1:{_pp}/train", "stnofield": f"http://127.0.0.1:{_pp}/nofield",
-                       "stunknown": f"http://127.0.0.1:{_pp}/unknown", "stblocked": f"http://127.0.0.1:{_pp}/blocked"})
+                       "stunknown": f"http://127.0.0.1:{_pp}/unknown", "stblocked": f"http://127.0.0.1:{_pp}/blocked",
+                       "stceilb": f"http://127.0.0.1:{_pp}/ceilb", "stceilnone": f"http://127.0.0.1:{_pp}/ceilnone"})
 os.environ["FRIDAY_SELFTEST_KEY"] = "synthetic"
-# The no-training gate covers injected chains too, so the synthetic providers get
-# a synthetic chamber record. Same shape as bin/revolver/chambers.json.
+# The Class A egress gate covers injected chains too, so the synthetic providers
+# get a synthetic chamber record. Same shape as bin/revolver/chambers.json. Every
+# training-term case carries class_ceiling "A", so it is excluded for its
+# training term alone; stceilb / stceilnone pass the training term and are
+# excluded for their ceiling alone (Ultron P1-1).
 _CH = TMP / "chambers.json"
 _CH.write_text(json.dumps({"chambers": {
-    "nokey": {"trains_on_input": "no_per_docs", "status": "live"},
-    "st429": {"trains_on_input": "no_per_docs", "status": "live"},
-    "stok": {"trains_on_input": "no_per_docs", "status": "live"},
-    "sttrain": {"trains_on_input": "yes_free_tier", "status": "live"},
-    "stnofield": {"status": "live"},
-    "stunknown": {"trains_on_input": "unknown", "status": "live"},
-    "stblocked": {"trains_on_input": "no_per_docs", "status": "blocked"},
+    "nokey": {"trains_on_input": "no_per_docs", "status": "live", "class_ceiling": "A"},
+    "st429": {"trains_on_input": "no_per_docs", "status": "live", "class_ceiling": "A"},
+    "stok": {"trains_on_input": "no_per_docs", "status": "live", "class_ceiling": "A"},
+    "sttrain": {"trains_on_input": "yes_free_tier", "status": "live", "class_ceiling": "A"},
+    "stnofield": {"status": "live", "class_ceiling": "A"},
+    "stunknown": {"trains_on_input": "unknown", "status": "live", "class_ceiling": "A"},
+    "stblocked": {"trains_on_input": "no_per_docs", "status": "blocked", "class_ceiling": "A"},
+    "stceilb": {"trains_on_input": "no_per_docs", "status": "live", "class_ceiling": "B"},
+    "stceilnone": {"trains_on_input": "no_per_docs", "status": "live"},
 }}), encoding="utf-8")
 _fa = FastBrain(chain=[("nokey", "m", "FRIDAY_UNSET_KEY_XYZ"), ("st429", "m", "FRIDAY_SELFTEST_KEY"),
                        ("stok", "m", "FRIDAY_SELFTEST_KEY")], timeout=5, chambers=_CH).ask("synthetic")
@@ -734,7 +749,7 @@ _HITS.clear()
 _fb = FastBrain(chain=[("sttrain", "m", "FRIDAY_SELFTEST_KEY")], timeout=5, chambers=_CH)
 _fa = _fb.ask("synthetic")
 check("a chain of only training providers is empty, errors, and opens no socket",
-      _fb.chain == [] and bool(_fa.error) and "no-training gate" in _fa.error and not _HITS, f"{_fa.error} {_HITS}")
+      _fb.chain == [] and bool(_fa.error) and "Class A egress gate" in _fa.error and not _HITS, f"{_fa.error} {_HITS}")
 _fb = FastBrain(chain=[("stok", "m", "FRIDAY_SELFTEST_KEY")], timeout=5, chambers=_CH)
 _fb.chain = [("sttrain", "m", "FRIDAY_SELFTEST_KEY")]           # reassigned after __init__
 _fa = _fb.ask("synthetic")
@@ -751,6 +766,50 @@ check("no live fast-lane provider trains on input (bin/revolver/chambers.json)",
       all(p in _fbm.no_train_providers() for p, _m, _e in _real.chain), str(_real.chain))
 check("mistral and nvidia (trains_on_input yes_*) are out of the live chain",
       not any(p in ("mistral", "nvidia") for p, _m, _e in _real.chain), str(_real.chain))
+
+print("\nregressions — Ultron P1-1 2026-10-14 (Class A only to ceiling A or a ratified exception)")
+_HITS.clear()
+_fb = FastBrain(chain=[("stceilb", "m", "FRIDAY_SELFTEST_KEY")], timeout=5, chambers=_CH)
+_fa = _fb.ask("Acme pricing, synthetic")
+check("a no-training chamber with class_ceiling B is excluded and opens no socket",
+      _fb.chain == [] and [p for p, _m in _fb.excluded] == ["stceilb"] and not _HITS
+      and "Class A egress gate" in (_fa.error or ""), f"chain={_fb.chain} hits={_HITS} err={_fa.error!r}")
+_HITS.clear()
+_fb = FastBrain(chain=[("stceilnone", "m", "FRIDAY_SELFTEST_KEY")], timeout=5, chambers=_CH)
+_fa = _fb.ask("synthetic")
+check("a missing class_ceiling fails closed (excluded, no socket)",
+      _fb.chain == [] and not _HITS and bool(_fa.error), f"chain={_fb.chain} hits={_HITS}")
+_HITS.clear()
+_fb = FastBrain(chain=[("stceilb", "m", "FRIDAY_SELFTEST_KEY"), ("stok", "m", "FRIDAY_SELFTEST_KEY")],
+                timeout=5, chambers=_CH)
+_fa = _fb.ask("synthetic")
+check("ceiling B is skipped and the ceiling-A provider answers",
+      _fa.provider == "stok" and [h[0] for h in _HITS] == ["/ok/chat/completions"], str([h[0] for h in _HITS]))
+# The exception mechanism: an entry counts only if its decisions/ file exists.
+_DEC_ROOT = TMP / "exc-root"
+(_DEC_ROOT / "decisions").mkdir(parents=True, exist_ok=True)
+(_DEC_ROOT / "decisions" / "2099-01-01-synthetic-exception.md").write_text("synthetic", encoding="utf-8")
+(_DEC_ROOT / "elsewhere.md").write_text("synthetic", encoding="utf-8")
+check("a ratified exception whose decisions/ file exists admits a ceiling-B chamber",
+      "stceilb" in _fbm.no_train_providers(_CH, {"stceilb": "decisions/2099-01-01-synthetic-exception.md"}, _DEC_ROOT))
+check("an exception whose decisions/ file is missing is ignored",
+      "stceilb" not in _fbm.no_train_providers(_CH, {"stceilb": "decisions/2099-01-02-not-written.md"}, _DEC_ROOT))
+check("an exception pointing outside decisions/ is ignored",
+      "stceilb" not in _fbm.no_train_providers(_CH, {"stceilb": "elsewhere.md"}, _DEC_ROOT)
+      and "stceilb" not in _fbm.no_train_providers(_CH, {"stceilb": "decisions/../elsewhere.md"}, _DEC_ROOT))
+check("an exception cannot rescue a provider that trains on input",
+      "sttrain" not in _fbm.no_train_providers(_CH, {"sttrain": "decisions/2099-01-01-synthetic-exception.md"}, _DEC_ROOT))
+# Policy on the real record and the real exception list.
+check("every RATIFIED_CLASS_A_EXCEPTIONS entry names a decisions/ file on disk",
+      all(_fbm._ratified(n, _fbm.RATIFIED_CLASS_A_EXCEPTIONS, fcfg.REPO) for n in _fbm.RATIFIED_CLASS_A_EXCEPTIONS),
+      str(_fbm.RATIFIED_CLASS_A_EXCEPTIONS))
+_live_ch = json.loads(_fbm.CHAMBERS.read_text(encoding="utf-8")).get("chambers", {})
+check("every live fast-lane provider is ceiling A or a ratified exception",
+      all((_live_ch.get(p) or {}).get("class_ceiling") == "A" or p in _fbm.RATIFIED_CLASS_A_EXCEPTIONS
+          for p, _m, _e in _real.chain), str(_real.chain))
+check("cerebras (ceiling B, no ratified exception) is out of the live chain",
+      "cerebras" in _fbm.RATIFIED_CLASS_A_EXCEPTIONS or not any(p == "cerebras" for p, _m, _e in _real.chain),
+      str(_real.chain))
 
 # The fast prompt never carries the calendar title; the deep lane still does.
 _TITLE = "Zephyr Holdings <> Auctus intro"
@@ -799,7 +858,7 @@ wait_for(lambda: s.last_answer is not None)
 la = s.last_answer or {}
 check("gated-empty fast lane -> the deep lane answers instead of an error",
       la.get("lane") == "deep" and la.get("text") == "deep covers it" and not la.get("error")
-      and "fast lane down" in (la.get("source") or "") and "no-training gate" in (la.get("fallback") or ""),
+      and "fast lane down" in (la.get("source") or "") and "Class A egress gate" in (la.get("fallback") or ""),
       str(la)[:200])
 check("gated-empty fast lane opens no socket to the training provider", not _HITS, str(_HITS))
 check("the deep fallback keeps the calendar context", bool(_seen["deep"]) and _TITLE in _seen["deep"][-1])
