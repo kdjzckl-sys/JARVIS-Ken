@@ -322,3 +322,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-14 20:21] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-14-picpet-deep-map.md (turns=42, cost=$1.8649)
 [2026-10-14 20:26] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-14T20-15-43.log) (turns=15, cost=$1.0331)
 [2026-10-14T20:32:40] [P1] ultron escalation — jarvis: FRIDAY P0-1 closed (PASS); new P1: fast-lane gate ignores class ceiling, Class A still POSTed to cerebras (ceiling B) every keypress, only a 402 stops processing  Brief: JARVIS/wiki/raw/agents/ultron/2026-10-14-jarvis-friday-recheck.md
+[2026-10-14 20:48] pirate FAILED — API max_turns: max_turns
