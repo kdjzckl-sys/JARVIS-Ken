@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-05-daily-networking-pass.md.best.bak|21133|20260906010100 -->
+<!-- reflect-artifact: 2026-09-02-daily-networking-pass.md|15380|20260906010100 -->
 ## Lessons (newest first)
 - [les-00052] helpful=0 harmful=0 seen=2026-10-14 [2026-10-14] When a draft's "why this person" hook is a role, credential, or career fact, add an explicit omission decision for facts that are true and on the first-party page but would read as a comment on the target's qualifications, and record it beside the draft. In this pass, Zoellner's Political Science degree is on his Alpine page, but the note leads with his research-to-desk path instead, and the brief says the degree is "deliberately left out". Check each sourced fact for how it reads to a stranger, not only whether it is true.
 - [les-00051] helpful=0 harmful=0 seen=2026-10-14 [2026-10-14] When a draft's follow-up or chase trigger is anchored to a send-day event, write it relative to the send ("N days after send, capped at <hard date>") and never as an absolute date. Pair it with a one-line check that the cap sits before the contact's external clock. Evidence: the Droussiotis trigger "if no reply by 2026-09-04" came from a 09-01 send that never ran, so it was rewritten as "3 days after send, capped 09-07", one day before the 09-08 add/drop fuse. All three new drafts use "14 days after the note goes out" or "21 days after sending".
