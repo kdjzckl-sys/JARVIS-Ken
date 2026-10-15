@@ -1,0 +1,226 @@
+{
+  "hexstack": {
+    "label": "A - Hex Stack (current, refined)",
+    "files": {
+      "primary-dark": {
+        "svg": "logos/hexstack/svg/auctus-hexstack-primary-on-dark.svg",
+        "png": "logos/hexstack/png/auctus-hexstack-primary-on-dark.png",
+        "w": 284.59,
+        "h": 112
+      },
+      "primary-light": {
+        "svg": "logos/hexstack/svg/auctus-hexstack-primary-on-light.svg",
+        "png": "logos/hexstack/png/auctus-hexstack-primary-on-light.png",
+        "w": 284.59,
+        "h": 112
+      },
+      "secondary-dark": {
+        "svg": "logos/hexstack/svg/auctus-hexstack-secondary-on-dark.svg",
+        "png": "logos/hexstack/png/auctus-hexstack-secondary-on-dark.png",
+        "w": 151.11,
+        "h": 200.16
+      },
+      "secondary-light": {
+        "svg": "logos/hexstack/svg/auctus-hexstack-secondary-on-light.svg",
+        "png": "logos/hexstack/png/auctus-hexstack-secondary-on-light.png",
+        "w": 151.11,
+        "h": 200.16
+      },
+      "simplified-dark": {
+        "svg": "logos/hexstack/svg/auctus-hexstack-simplified-on-dark.svg",
+        "png": "logos/hexstack/png/auctus-hexstack-simplified-on-dark.png",
+        "w": 307.77,
+        "h": 112
+      },
+      "simplified-light": {
+        "svg": "logos/hexstack/svg/auctus-hexstack-simplified-on-light.svg",
+        "png": "logos/hexstack/png/auctus-hexstack-simplified-on-light.png",
+        "w": 307.77,
+        "h": 112
+      },
+      "submark-dark": {
+        "svg": "logos/hexstack/svg/auctus-hexstack-submark-on-dark.svg",
+        "png": "logos/hexstack/png/auctus-hexstack-submark-on-dark.png",
+        "w": 78,
+        "h": 107.5
+      },
+      "submark-light": {
+        "svg": "logos/hexstack/svg/auctus-hexstack-submark-on-light.svg",
+        "png": "logos/hexstack/png/auctus-hexstack-submark-on-light.png",
+        "w": 78,
+        "h": 107.5
+      },
+      "avatar": {
+        "png": "logos/hexstack/png/auctus-hexstack-avatar-1080.png"
+      }
+    }
+  },
+  "routed": {
+    "label": "B - Routed A",
+    "files": {
+      "primary-dark": {
+        "svg": "logos/routed/svg/auctus-routed-primary-on-dark.svg",
+        "png": "logos/routed/png/auctus-routed-primary-on-dark.png",
+        "w": 392.81,
+        "h": 112
+      },
+      "primary-light": {
+        "svg": "logos/routed/svg/auctus-routed-primary-on-light.svg",
+        "png": "logos/routed/png/auctus-routed-primary-on-light.png",
+        "w": 392.81,
+        "h": 112
+      },
+      "secondary-dark": {
+        "svg": "logos/routed/svg/auctus-routed-secondary-on-dark.svg",
+        "png": "logos/routed/png/auctus-routed-secondary-on-dark.png",
+        "w": 228.9,
+        "h": 201.6
+      },
+      "secondary-light": {
+        "svg": "logos/routed/svg/auctus-routed-secondary-on-light.svg",
+        "png": "logos/routed/png/auctus-routed-secondary-on-light.png",
+        "w": 228.9,
+        "h": 201.6
+      },
+      "simplified-dark": {
+        "svg": "logos/routed/svg/auctus-routed-simplified-on-dark.svg",
+        "png": "logos/routed/png/auctus-routed-simplified-on-dark.png",
+        "w": 428.96,
+        "h": 112
+      },
+      "simplified-light": {
+        "svg": "logos/routed/svg/auctus-routed-simplified-on-light.svg",
+        "png": "logos/routed/png/auctus-routed-simplified-on-light.png",
+        "w": 428.96,
+        "h": 112
+      },
+      "submark-dark": {
+        "svg": "logos/routed/svg/auctus-routed-submark-on-dark.svg",
+        "png": "logos/routed/png/auctus-routed-submark-on-dark.png",
+        "w": 72,
+        "h": 84
+      },
+      "submark-light": {
+        "svg": "logos/routed/svg/auctus-routed-submark-on-light.svg",
+        "png": "logos/routed/png/auctus-routed-submark-on-light.png",
+        "w": 72,
+        "h": 84
+      },
+      "avatar": {
+        "png": "logos/routed/png/auctus-routed-avatar-1080.png"
+      }
+    }
+  },
+  "handoff": {
+    "label": "C - Handoff",
+    "files": {
+      "primary-dark": {
+        "svg": "logos/handoff/svg/auctus-handoff-primary-on-dark.svg",
+        "png": "logos/handoff/png/auctus-handoff-primary-on-dark.png",
+        "w": 335.23,
+        "h": 112
+      },
+      "primary-light": {
+        "svg": "logos/handoff/svg/auctus-handoff-primary-on-light.svg",
+        "png": "logos/handoff/png/auctus-handoff-primary-on-light.png",
+        "w": 335.23,
+        "h": 112
+      },
+      "secondary-dark": {
+        "svg": "logos/handoff/svg/auctus-handoff-secondary-on-dark.svg",
+        "png": "logos/handoff/png/auctus-handoff-secondary-on-dark.png",
+        "w": 170.1,
+        "h": 200.16
+      },
+      "secondary-light": {
+        "svg": "logos/handoff/svg/auctus-handoff-secondary-on-light.svg",
+        "png": "logos/handoff/png/auctus-handoff-secondary-on-light.png",
+        "w": 170.1,
+        "h": 200.16
+      },
+      "simplified-dark": {
+        "svg": "logos/handoff/svg/auctus-handoff-simplified-on-dark.svg",
+        "png": "logos/handoff/png/auctus-handoff-simplified-on-dark.png",
+        "w": 361.58,
+        "h": 112
+      },
+      "simplified-light": {
+        "svg": "logos/handoff/svg/auctus-handoff-simplified-on-light.svg",
+        "png": "logos/handoff/png/auctus-handoff-simplified-on-light.png",
+        "w": 361.58,
+        "h": 112
+      },
+      "submark-dark": {
+        "svg": "logos/handoff/svg/auctus-handoff-submark-on-dark.svg",
+        "png": "logos/handoff/png/auctus-handoff-submark-on-dark.png",
+        "w": 84,
+        "h": 84
+      },
+      "submark-light": {
+        "svg": "logos/handoff/svg/auctus-handoff-submark-on-light.svg",
+        "png": "logos/handoff/png/auctus-handoff-submark-on-light.png",
+        "w": 84,
+        "h": 84
+      },
+      "avatar": {
+        "png": "logos/handoff/png/auctus-handoff-avatar-1080.png"
+      }
+    }
+  },
+  "ledger": {
+    "label": "D - Ledger (wordmark-led)",
+    "files": {
+      "primary-dark": {
+        "svg": "logos/ledger/svg/auctus-ledger-primary-on-dark.svg",
+        "png": "logos/ledger/png/auctus-ledger-primary-on-dark.png",
+        "w": 270.69,
+        "h": 122.85
+      },
+      "primary-light": {
+        "svg": "logos/ledger/svg/auctus-ledger-primary-on-light.svg",
+        "png": "logos/ledger/png/auctus-ledger-primary-on-light.png",
+        "w": 270.69,
+        "h": 122.85
+      },
+      "secondary-dark": {
+        "svg": "logos/ledger/svg/auctus-ledger-secondary-on-dark.svg",
+        "png": "logos/ledger/png/auctus-ledger-secondary-on-dark.png",
+        "w": 167.21,
+        "h": 210.51
+      },
+      "secondary-light": {
+        "svg": "logos/ledger/svg/auctus-ledger-secondary-on-light.svg",
+        "png": "logos/ledger/png/auctus-ledger-secondary-on-light.png",
+        "w": 167.21,
+        "h": 210.51
+      },
+      "simplified-dark": {
+        "svg": "logos/ledger/svg/auctus-ledger-simplified-on-dark.svg",
+        "png": "logos/ledger/png/auctus-ledger-simplified-on-dark.png",
+        "w": 270.69,
+        "h": 92.25
+      },
+      "simplified-light": {
+        "svg": "logos/ledger/svg/auctus-ledger-simplified-on-light.svg",
+        "png": "logos/ledger/png/auctus-ledger-simplified-on-light.png",
+        "w": 270.69,
+        "h": 92.25
+      },
+      "submark-dark": {
+        "svg": "logos/ledger/svg/auctus-ledger-submark-on-dark.svg",
+        "png": "logos/ledger/png/auctus-ledger-submark-on-dark.png",
+        "w": 100,
+        "h": 100
+      },
+      "submark-light": {
+        "svg": "logos/ledger/svg/auctus-ledger-submark-on-light.svg",
+        "png": "logos/ledger/png/auctus-ledger-submark-on-light.png",
+        "w": 100,
+        "h": 100
+      },
+      "avatar": {
+        "png": "logos/ledger/png/auctus-ledger-avatar-1080.png"
+      }
+    }
+  }
+}

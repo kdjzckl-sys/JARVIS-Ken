@@ -5,11 +5,39 @@ surface: jarvis
 date: 2026-10-15
 scope: Recheck of FRIDAY after stark's warm-lane build (46eb8dfb..HEAD = 01ccac3d + 2bcbfd22, jarvis-friday only). Covers (a) the P1-1 Class A egress gate, (b) the new warm lane, (c) P3-1 ratification + digest + per-call re-read, and stark's five flagged items
 p0_count: 0
-p1_count: 1
-p2_count: 1
-p3_count: 3
+p1_count: 0
+p2_count: 0
+p3_count: 2
 vision_topics: 1
-top_finding: The warm lane's core safety claim, "every built-in tool denied", is false. The recorded request shows Workflow, ToolSearch, ScheduleWakeup, ListAgents, advisor and 10 deferred tools (RemoteTrigger, SendMessage, PushNotification, CronCreate, Monitor...) reachable by a model reading counterparty speech. A name denylist cannot keep up with a tool inventory that auto-updates.
+top_finding: PASS after a021f9a5. The warm lane is now tool-free by allowlist plus a fail-closed init assertion, and writes no session files. Two P3s remain - the digest omits trains_on_input, and the init report has not been cross-checked against the request the CLI sends. Original finding (before the fix) - "every built-in tool denied" was false; ~16 harness tools were reachable, some of them outbound.
+---
+
+> **Update 2026-10-15, re-verified at a021f9a5: PASS.**
+>
+> **P1-1 is closed.**
+> - The warm argv passes `--tools ""`.
+> - `init_is_clean()` requires an init event with `tools` and `mcp_servers` both present, both lists, and both empty. A missing field fails, and so does a missing event.
+> - `_boot` refuses READY otherwise.
+> - Every later init is checked inside `_read_to_result`. A dirty one discards the answer (`ans.text = ""`), fails the lane and kills the process, and Session then hands the question to the deep lane. This holds on the boot path, the answer path and the drain path.
+>
+> **P2-1 is closed.**
+> - `--no-session-persistence` is on both the warm and the deep argv.
+> - `_remove_project_scaffold` deletes only the scaffold directory derived from FRIDAY's own temp cwd, and only while it holds no files.
+> - Both leftover `friday-warm-*` directories are gone. I found 0 under `~/.claude/projects`.
+>
+> **P3-1 and P3-3 are closed.**
+> - The warm process runs with `--settings {"disableAllHooks":true}`.
+> - The `--live` check now asserts that the gate is what emptied the chain, and keeps the original assertion for when the chain is non-empty. It was not weakened.
+>
+> **Selftest:** offline, **239 passed, 0 failed, EXIT 0**. It covers the warm argv, the deep argv, init with a tool, with an MCP server, with a missing field and with no event at all, a tool appearing mid-session, the HUD banner, and the scaffold. After the run there was no stream-json process, no temp dir and no projects dir.
+>
+> **Not verified by me:** stark's live `init tools=[] mcp_servers=[]` result. No live run was allowed.
+>
+> **Remaining:**
+> - **P3-2:** the digest omits `trains_on_input`. Unchanged.
+> - **New P3-4:** the assertion trusts the CLI's *init report*. I have not confirmed that `init.tools` lists harness and deferred tools such as ToolSearch and Workflow, i.e. the same set the request actually carries. If init lists them, the lane fails closed, which is safe. The gap is only if init leaves out a tool the request still sends.
+>   - **Fix:** one synthetic `--live-warm` run with persistence temporarily on, before and after `--tools ""`. Diff `api-request-shape.tools` against `init.tools`, then delete the session file.
+> - **Deep lane (parent P2-1 of 10-14):** still open, and stark scoped it out on purpose. It needs its MCP servers and Read/Grep/Glob, so it cannot take `--tools ""`. It very likely exposes the same harness tools. Fix: give it a named `--tools` allowlist plus the same init assertion, checked against that allowlist.
 ---
 
 # FRIDAY warm lane: security recheck - 2026-10-15

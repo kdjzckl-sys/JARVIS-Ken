@@ -1,0 +1,86 @@
+[
+  {
+    "fg": "paper",
+    "bg": "ink",
+    "hexFg": "#F2EFFA",
+    "hexBg": "#0B0A12",
+    "ratio": 17.35
+  },
+  {
+    "fg": "violet",
+    "bg": "ink",
+    "hexFg": "#9D7FFF",
+    "hexBg": "#0B0A12",
+    "ratio": 6.48
+  },
+  {
+    "fg": "gold",
+    "bg": "ink",
+    "hexFg": "#E8B84B",
+    "hexBg": "#0B0A12",
+    "ratio": 10.68
+  },
+  {
+    "fg": "cyan",
+    "bg": "ink",
+    "hexFg": "#6FE2FF",
+    "hexBg": "#0B0A12",
+    "ratio": 13.13
+  },
+  {
+    "fg": "violetDeep",
+    "bg": "ink",
+    "hexFg": "#6B4FE8",
+    "hexBg": "#0B0A12",
+    "ratio": 3.67
+  },
+  {
+    "fg": "ink",
+    "bg": "paper",
+    "hexFg": "#0B0A12",
+    "hexBg": "#F2EFFA",
+    "ratio": 17.35
+  },
+  {
+    "fg": "violetDeep",
+    "bg": "paper",
+    "hexFg": "#6B4FE8",
+    "hexBg": "#F2EFFA",
+    "ratio": 4.73
+  },
+  {
+    "fg": "violet",
+    "bg": "paper",
+    "hexFg": "#9D7FFF",
+    "hexBg": "#F2EFFA",
+    "ratio": 2.68
+  },
+  {
+    "fg": "gold",
+    "bg": "paper",
+    "hexFg": "#E8B84B",
+    "hexBg": "#F2EFFA",
+    "ratio": 1.62
+  },
+  {
+    "fg": "goldDeep",
+    "bg": "paper",
+    "hexFg": "#7E5E17",
+    "hexBg": "#F2EFFA",
+    "ratio": 5.29
+  },
+  {
+    "fg": "ink",
+    "bg": "violet",
+    "hexFg": "#0B0A12",
+    "hexBg": "#9D7FFF",
+    "ratio": 6.48
+  },
+  {
+    "fg": "ink",
+    "bg": "gold",
+    "hexFg": "#0B0A12",
+    "hexBg": "#E8B84B",
+    "ratio": 10.68
+  }
+]

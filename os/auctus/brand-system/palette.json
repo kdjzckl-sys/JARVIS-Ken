@@ -1,0 +1,96 @@
+{
+  "palette": {
+    "ledger": {
+      "name": "Ledger Green",
+      "role": "Primary",
+      "hex": "#0D6F3F"
+    },
+    "signal": {
+      "name": "Signal Green",
+      "role": "Accent",
+      "hex": "#16B36A"
+    },
+    "paper": {
+      "name": "Paper",
+      "role": "Neutral",
+      "hex": "#ECE7DA"
+    },
+    "ink": {
+      "name": "Ink",
+      "role": "Dark",
+      "hex": "#0D0D0B"
+    }
+  },
+  "contrast": [
+    {
+      "label": "Paper text on Ink",
+      "fg": "#ECE7DA",
+      "bg": "#0D0D0B",
+      "ratio": 15.76,
+      "verdict": "AAA"
+    },
+    {
+      "label": "Signal Green on Ink",
+      "fg": "#16B36A",
+      "bg": "#0D0D0B",
+      "ratio": 7.12,
+      "verdict": "AAA"
+    },
+    {
+      "label": "Ink text on Signal Green (CTA button)",
+      "fg": "#0D0D0B",
+      "bg": "#16B36A",
+      "ratio": 7.12,
+      "verdict": "AAA"
+    },
+    {
+      "label": "Ink text on Paper",
+      "fg": "#0D0D0B",
+      "bg": "#ECE7DA",
+      "ratio": 15.76,
+      "verdict": "AAA"
+    },
+    {
+      "label": "Ledger Green on Paper",
+      "fg": "#0D6F3F",
+      "bg": "#ECE7DA",
+      "ratio": 5.06,
+      "verdict": "AA"
+    },
+    {
+      "label": "Ledger Green on White",
+      "fg": "#0D6F3F",
+      "bg": "#FFFFFF",
+      "ratio": 6.25,
+      "verdict": "AA"
+    },
+    {
+      "label": "Paper text on Ledger Green (button on light)",
+      "fg": "#ECE7DA",
+      "bg": "#0D6F3F",
+      "ratio": 5.06,
+      "verdict": "AA"
+    },
+    {
+      "label": "Ledger Green on Ink",
+      "fg": "#0D6F3F",
+      "bg": "#0D0D0B",
+      "ratio": 3.11,
+      "verdict": "AA-large / graphics only"
+    },
+    {
+      "label": "Signal Green on Paper",
+      "fg": "#16B36A",
+      "bg": "#ECE7DA",
+      "ratio": 2.21,
+      "verdict": "FAIL - do not pair"
+    },
+    {
+      "label": "Signal Green on White",
+      "fg": "#16B36A",
+      "bg": "#FFFFFF",
+      "ratio": 2.73,
+      "verdict": "FAIL - do not pair"
+    }
+  ]
+}
