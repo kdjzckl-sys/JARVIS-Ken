@@ -233,3 +233,7 @@ JARVIS/wiki/raw/agents/bmw/_pm/*.json
 # dac730eb (2026-10-13 05:51), over GitHub's 100 MB limit. Stripped from unpushed history same day.
 /.remotion/
 /.cache/
+
+# Remotion downloads + webpack cache (194 MB exe blocked every push 10-13..10-14)
+.remotion/
+.cache/
