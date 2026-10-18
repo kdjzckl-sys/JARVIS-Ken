@@ -1,0 +1,86 @@
+{
+  "batch_id": "2026-10-17-csuite-w43-tue",
+  "send_on": "2026-10-20",
+  "messages": [
+    {
+      "lead_slug": "meadowbrook-financial-mortgage-bankers-corp",
+      "to": "EWetherall@mfmbankers.com",
+      "subject": "ESMBA president and loan conditions",
+      "body": "Erica,\n\nRunning Meadowbrook while serving as ESMBA president this year, events committee included, is two jobs. My guess is the hours that vanish first are on loan files: conditions lists, borrower follow ups, the missing pay stub.\n\nAt Auctus I build AI that chases and checks those conditions, so processors only open files that are ready. Payment is based on hours saved, not seats.\n\nIs 9 on Friday, October 23 open for you, or 12:30 that Saturday?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "association-seat",
+      "send_day": "tue"
+    },
+    {
+      "lead_slug": "lynx-mortgage-bank-llc",
+      "to": "zjafri@lynxmortgageny.com",
+      "subject": "Vendor oversight at a bank your size",
+      "body": "Zahra,\n\nYou co-chair ESMBA's legislative committee this year, so you know the vendor oversight rules better than most. At a bank the size of Lynx the hard part tends to be the evidence: which provider got reviewed, when, and where that file lives.\n\nI'm a growth operator at Auctus. We set up AI that keeps the vendor file current and drafts each annual review for you or Andre to sign. Our fee is tied to the result.\n\nAre you free Friday the 23rd at 1:30 or Saturday the 24th at 11?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "vendor-oversight",
+      "send_day": "tue"
+    },
+    {
+      "lead_slug": "premium-mortgage-corporation",
+      "to": "MDonoghue@PremiumMortgage.com",
+      "subject": "Premium at 25 years",
+      "body": "Mike,\n\nYour January post marked 25 years since you founded Premium, and you hold licenses in nine states yourself. A regional lender that size wins or loses on how fast a file goes from application to clear to close.\n\nAuctus puts AI on the slow middle of that: condition tracking, document checks, borrower status updates. I'm Kenneth, and we're paid on the days and hours it takes out.\n\nWould you have 20 minutes Friday the 23rd at 3:30 or Saturday the 24th at 10?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "cycle-time",
+      "send_day": "tue"
+    },
+    {
+      "lead_slug": "guardhill-financial-llc",
+      "to": "AR@guardhill.com",
+      "subject": "Taking your About page at its word",
+      "body": "Alan,\n\nYour About page says to email you directly, so I am. GuardHill works with more than 30 wholesale lenders on top of its banking side, which means every file gets shopped and each lender relationship carries its own paperwork.\n\nI run Auctus. Our AI does the comparison work and keeps the paper trail straight lender by lender, and what you pay depends on time your team gets back.\n\nHow does Saturday the 24th at 1:30 look, or Friday morning at 9:30? Or choose:\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "lender-network",
+      "send_day": "tue"
+    },
+    {
+      "lead_slug": "metro-title-agency-inc",
+      "to": "sadams@metrotitle.net",
+      "subject": "Payoffs, searches and status calls",
+      "body": "Samuel,\n\nMetro Title has been an ALTA member since 2008, so you've seen every version of the closing checklist. The time sink at most agencies hasn't changed: ordering searches, chasing payoff letters and answering lenders who want a status.\n\nMy company, Auctus, sets up AI that does those chases and status replies and drafts the routine pieces for an examiner to check. Payment is tied to hours saved.\n\nAre you open Friday the 23rd at 11 or Saturday the 24th at 2:30?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "title-workflow",
+      "send_day": "tue"
+    },
+    {
+      "lead_slug": "camassa-agency-inc",
+      "to": "frank@camassaagency.com",
+      "subject": "Eatontown's new CO chapter",
+      "body": "Frank,\n\nEatontown replaced its Certificate of Occupancy chapter on August 26. Section 116-2 makes it unlawful for a broker firm to rent a unit without the CO, and 116-4 sets the owner's filing between 30 days before and 10 days after a tenant leaves. Long Branch changed its CO rules in July too.\n\nBoth towns are on your farm list. Auctus sets up AI that watches each lease end and gets the CO filing moving in time. We're paid on the result.\n\nWould Friday the 23rd at 10 or Saturday the 24th at 9:30 work?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "ordinance-trigger",
+      "send_day": "tue"
+    },
+    {
+      "lead_slug": "jamie-pavlis-real-estate-inc",
+      "to": "jpavlis732@aol.com",
+      "subject": "Absentee landlords and the turnover window",
+      "body": "Jamie,\n\nYour property management side leases Eatontown homes for owners who live elsewhere, and the town's August rewrite of its CO rules lands on exactly that book. Every turnover now needs a filing inside a window that opens a month ahead of move out and closes ten days after.\n\nDanielle and Amanda can track that by hand until three leases end in one month. I'm Kenneth with Auctus; we set up AI that handles the tracking and reminders, paid on outcome.\n\nFree Friday the 23rd at 2 or Saturday the 24th at 12?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "ordinance-trigger",
+      "send_day": "tue"
+    },
+    {
+      "lead_slug": "silvera-realty-co",
+      "to": "esther@silverarealtyco.com",
+      "subject": "Long Branch, Eatontown and your rentals",
+      "body": "Esther,\n\nYour community pages cover Long Branch and Eatontown, and both rewrote their rental rules this summer. Long Branch now ties each CO to a specific tenant and bars stays under 60 days in one to four family homes. Eatontown added monthly and quarterly landlord reports in section 116-12.\n\nThat's a lot of dates per unit for one Oakhurst office. Auctus, my company, sets up AI that keeps those dates and reports on schedule, and our fee follows what it saves you.\n\nCould you do Friday the 23rd at 12:30 or Saturday the 24th at 3?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "ordinance-trigger",
+      "send_day": "tue"
+    },
+    {
+      "lead_slug": "partners-realty-group",
+      "to": "danl@njhomepartners.com",
+      "subject": "South Amboy lead checks at turnover",
+      "body": "Dan,\n\nSouth Amboy's Ord. 2026-10 from June requires a lead inspection at every tenant turnover and names the agent along with the owner and landlord. For rentals Partners leases there, a miss can land on you or Frank.\n\nBooking the inspection is easy. What slips is the early move out or the renewal that falls apart in the last week. I'm Kenneth from Auctus; we set up AI that reads lease end dates and books it, paid on results.\n\nWould Friday the 23rd at 3 or Saturday the 24th at 9 work?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "ordinance-trigger",
+      "send_day": "tue"
+    },
+    {
+      "lead_slug": "hudson-heritage-realty-inc",
+      "to": "Carole@HudsonHeritageRealty.com",
+      "subject": "Realtor of the Year, and the clerks",
+      "body": "Carole,\n\nCongratulations on HGAR Realtor of the Year and the Orange regional director seat. Between that and running Hudson Heritage since 1991, your week is spoken for.\n\nOrange County makes it harder, with villages keeping their own permit and CO records, so each closing means a different clerk. Auctus, the company I run, sets up AI that requests and follows those records for every listing, paid on time freed.\n\nI tried your office twice this summer. Could Friday the 23rd at 11:30 or Saturday the 24th at 1 work instead?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "association-seat",
+      "send_day": "tue"
+    }
+  ]
+}

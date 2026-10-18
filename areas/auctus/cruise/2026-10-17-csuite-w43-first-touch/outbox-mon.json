@@ -1,0 +1,86 @@
+{
+  "batch_id": "2026-10-17-csuite-w43-mon",
+  "send_on": "2026-10-19",
+  "messages": [
+    {
+      "lead_slug": "midcap-advisors-llc",
+      "to": "douglas.hendrickson@midcapadvisors.com",
+      "subject": "Three closings on a 28 person bench",
+      "body": "Douglas,\n\nI count three sell-side closings at MidCap this year: ASZ International to Sterling Risk in March, the psychiatric care provider to Health Catalyst Capital in July, and the Gulf Coast agency platform to Third Wave. Each one is its own CIM, buyer list and diligence room.\n\nI run Auctus. We put AI on the grunt work around a mandate, first drafts of buyer lists and data room indexing, and get paid on the hours it takes off your team.\n\nAre you free Friday the 23rd at 10 or Saturday the 24th at 1:30? Or any slot here:\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "deal-volume",
+      "send_day": "mon"
+    },
+    {
+      "lead_slug": "csg-partners-llc",
+      "to": "pfallon@csgpartners.com",
+      "subject": "The ESOP lifecycle work you added",
+      "body": "Patrick,\n\nIn April CSG widened its post-transaction work to cover the full ESOP lifecycle and brought in Steve Suckow to run client services. That turns one-time deal clients into companies you serve every year, and the yearly part is where staff hours pile up.\n\nThis is Kenneth Lionel. At Auctus I put AI on exactly that kind of repeat prep, pulling client data each cycle and drafting the annual deliverables your people then review. The fee depends on time freed.\n\nCould you do Friday the 23rd at 11:30 or Saturday the 24th at 10?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "service-line-launch",
+      "send_day": "mon"
+    },
+    {
+      "lead_slug": "aec-advisors",
+      "to": "tpomponio@aecadvisors.com",
+      "subject": "ENTACT, Qualus and the back office",
+      "body": "Tom,\n\nAugust was a good month on your deals page, with ENTACT's sale to Ridgemont alongside BGL and the Qualus deal with Clearlake. Your bio says you run and scale AEC's own finance and reporting, the side of a growing boutique nobody announces.\n\nThat's the side I work on. Auctus puts AI on internal finance chores like expense coding, fee accruals and month end tie-outs, and what we charge is tied to what it takes off your desk.\n\nWould Friday the 23rd at 2 or Saturday the 24th at 9:30 suit you? Otherwise pick here:\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "internal-finance",
+      "send_day": "mon"
+    },
+    {
+      "lead_slug": "cfo-consulting-partners-llc",
+      "to": "ddemuth@cfoconsultingpartners.com",
+      "subject": "More clients without another partner",
+      "body": "David,\n\nCFO Consulting Partners rents out finance capacity to middle market and PE-backed companies: the close, the reporting pack, diligence support. In that model every new client costs a senior person's calendar.\n\nMy work is adding capacity without adding headcount. Auctus sets up AI that does the first pass on recurring work like reconciliations and variance commentary, so your people review instead of build. Our fee rides on the result.\n\nDo you have Friday the 23rd at 3 or Saturday the 24th at 11 open? If not, grab one:\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "capacity-without-headcount",
+      "send_day": "mon"
+    },
+    {
+      "lead_slug": "bst-co-cpas-llp-now-bst-gallagher-flynn",
+      "to": "rguzior@bstco.com",
+      "subject": "A year or more, maybe two",
+      "body": "Ronald,\n\nWhen BST and Gallagher Flynn combined in August, the Albany Business Review was told the integration and technology upgrades would take a year or more, maybe two. Four offices across New York, Vermont, New Hampshire and India means client intake and document requests running more than one way.\n\nI'm Kenneth. Auctus puts AI to work on that layer so a client moves through the same steps whichever legacy office they started with, and we get paid on hours saved.\n\nCould we talk Friday the 23rd at 1 or Saturday the 24th at 10:30?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "merger-integration",
+      "send_day": "mon"
+    },
+    {
+      "lead_slug": "lumsden-mccormick-lumsden-mccormick-llp",
+      "to": "swilkinson@LumsdenCPA.com",
+      "subject": "Before busy season hits HR",
+      "body": "Stephanie,\n\nLumsden McCormick runs three businesses under one roof, the CPA firm plus Brisbane Consulting and Lifetime Wealth Management. With busy season starting after the new year, your desk is probably heading into seasonal hires, onboarding forms and a lot of the same policy questions.\n\nMy company, Auctus, sets up AI that handles the repeat parts, answering common policy questions and chasing new hire paperwork, and we're paid on the hours it gives back to you.\n\nWould Friday the 23rd at 9:30 or Saturday the 24th at 2 work for 20 minutes?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "hr-onboarding",
+      "send_day": "mon"
+    },
+    {
+      "lead_slug": "corporate-fuel-advisors",
+      "to": "john@corporatefuel.com",
+      "subject": "Four partners, five analysts",
+      "body": "John,\n\nCorporate Fuel doubled its partner bench in February when Philip Annacone and Robert Lubin made partner. Four partners and five analysts on a 15 person team means the analysts carry a lot: comps refreshes, teasers, tracking buyer outreach.\n\nAuctus, my company, puts AI on that analyst workload so the same team can run more mandates at once. We get paid on the hours it removes.\n\nAre you free Friday the 23rd at 2:30 or Saturday the 24th at 9? Or choose a time:\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "analyst-load",
+      "send_day": "mon"
+    },
+    {
+      "lead_slug": "all-ways-lending",
+      "to": "ryan@allwayslending.com",
+      "subject": "Shopping every file across lenders",
+      "body": "Ryan,\n\nA broker with as many lending partners as All Ways does a lot of shopping on each file. First the borrower's paperwork has to come together, then you compare what each lender will do with it.\n\nI'm Kenneth, and Auctus sets up AI that does that legwork, collecting and checking borrower documents and laying lender scenarios side by side, so your time goes to the borrower. We're paid on what it saves you.\n\nIs Friday the 23rd at 4 or Saturday the 24th at 11:30 good for you? If not:\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "lo-intake",
+      "send_day": "mon"
+    },
+    {
+      "lead_slug": "empire-valuation-consultants-llc",
+      "to": "cpayne@empireval.com",
+      "subject": "Same ESOP deadlines every year",
+      "body": "Chris,\n\nI left you a voicemail in September, so here it is in writing. Empire does recurring annual ESOP valuations out of New York and Rochester, which means the same cycle each year: financials requested, management calls scheduled, drafts reviewed and reissued.\n\nAs COO you own how that runs. Auctus puts AI on the collection and first draft steps so analysts start from a populated file, and our fee follows the hours removed.\n\nCould we find 20 minutes Friday the 23rd at 10:30 or Saturday the 24th at 1?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "recurring-deadlines",
+      "send_day": "mon"
+    },
+    {
+      "lead_slug": "cornell-pace-inc",
+      "to": "cvasquez@cornellpace.com",
+      "subject": "Your lead testing program and Albany",
+      "body": "Celeste,\n\nYour bio says you started testing every vacant unit for lead before re-rental, long before the state required it. With the registry's final rules out in April and New Rochelle 10801 a covered ZIP, the job grows: registering each pre-1980 building, tenant notices, county inspections, a certificate renewed every three years.\n\nYou already run this by hand. Auctus, my company, sets up AI that keeps that calendar and paperwork moving from your Yardi data, and we're paid on the time it saves.\n\nAre you around Friday the 23rd at 11 or Saturday the 24th at 3?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "lead-registry",
+      "send_day": "mon"
+    }
+  ]
+}

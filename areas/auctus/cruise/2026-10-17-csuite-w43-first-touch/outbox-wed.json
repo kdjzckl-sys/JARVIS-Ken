@@ -1,0 +1,86 @@
+{
+  "batch_id": "2026-10-17-csuite-w43-wed",
+  "send_on": "2026-10-21",
+  "messages": [
+    {
+      "lead_slug": "katora-realty",
+      "to": "Katora@KatoraRealty.com",
+      "subject": "Bradley Beach Chapter 274 and annual rentals",
+      "body": "Katora,\n\nBradley Beach's new Chapter 274 from May makes the owner, landlord or agent get a lead inspection every three years on each rental. Your summer book is mostly exempt under the seasonal carve-out. The year-round units aren't, and after 30 days to cure the fine can reach $1,000 a week.\n\nAuctus, my company, sets up AI that sorts which of your rentals are covered and keeps each inspection date from slipping. We get paid on results.\n\nIs Friday the 23rd at 1 or Saturday the 24th at 11:30 good?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "ordinance-trigger",
+      "send_day": "wed"
+    },
+    {
+      "lead_slug": "fleetwood-realty",
+      "to": "LRose@fleetwoodrealty.com",
+      "subject": "Mount Vernon and the lead registry",
+      "body": "Linda,\n\nIn August Westchester County told Mount Vernon landlords in 10550 to register every pre-1980 building with two or more units at Lead Safe NY and pass an inspection every three years. Fleetwood's office sits just outside that ZIP, but some of the rentals you handle may sit inside it.\n\nI'm Kenneth Lionel with Auctus. We put AI on that registry work, tracking each building's status and next inspection, and get paid on the time saved.\n\nCould we speak Friday the 23rd at 2:30 or Saturday the 24th at 10:30?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "lead-registry",
+      "send_day": "wed"
+    },
+    {
+      "lead_slug": "double-c-realty",
+      "to": "doublecrealty@aol.com",
+      "subject": "Yonkers rentals and Lead Safe NY",
+      "body": "Carmela,\n\nYonkers 10701 and 10705 are two of the four Westchester ZIPs in the state's lead rental registry, and the county reminded landlords in August that older buildings with two or more units must register and be inspected every three years. Double C lists rentals across Yonkers, so your owners will be asking you.\n\nAuctus, the company I run, sets up AI that checks which listings are covered and keeps the dates for each owner. Paid on results only.\n\nWould Friday the 23rd at 4 or Saturday the 24th at 9:30 suit you?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "lead-registry",
+      "send_day": "wed"
+    },
+    {
+      "lead_slug": "harborview-properties",
+      "to": "dk@hvp.com",
+      "subject": "Echo Bay is inside 10801",
+      "body": "Dale,\n\nEcho Bay puts HarborView inside New Rochelle 10801, one of the ZIPs the state lead registry covers now that its final rules came out in April. With Riverhill, Tarryhill and Purdy Lodge in the same portfolio, the compliance calendar is already crowded.\n\nI'm Kenneth. Auctus sets up AI that keeps registrations, tenant notices and the three year recertifications on schedule building by building, and we're paid on hours it takes off your staff.\n\nAre you free Friday the 23rd at 9 or Saturday the 24th at 2?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "lead-registry",
+      "send_day": "wed"
+    },
+    {
+      "lead_slug": "kaled-management-corporation",
+      "to": "jordan@kaled.com",
+      "subject": "58 and 64 Third Avenue",
+      "body": "Jordan,\n\nWhen I last pulled HPD's data, Kaled was managing agent on 52 buildings, and two of them, 58 and 64 Third Avenue, had registrations that ended September 30, 2024. Under MDL 325 an unregistered building can't recover rent in a nonpayment case until it re-registers.\n\nThat's usually a calendar slip, not a choice. Auctus sets up AI that watches every registration date across a portfolio and preps filings before they lapse. I'm Kenneth, and we're paid on outcome.\n\nCould you do Friday the 23rd at 12 or Saturday the 24th at 3:30?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "hpd-registration",
+      "send_day": "wed"
+    },
+    {
+      "lead_slug": "gumley-haft",
+      "to": "dwollman@gumleyhaft.com",
+      "subject": "325 East 72nd registration",
+      "body": "Daniel,\n\nHPD's records, last time I checked, list Gumley Haft as agent on 58 buildings, and the registration for 325 East 72nd Street ended September 1, 2025 with no renewal on file. Until it's renewed, that building can't bring a nonpayment case.\n\nYou already have COI tracking handled. My company Auctus sets up AI for the other recurring deadlines, registrations and required notices, so none of it rides on memory. Our fee follows results.\n\nWould Friday the 23rd at 10 or Saturday the 24th at 12:30 work?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "hpd-registration",
+      "send_day": "wed"
+    },
+    {
+      "lead_slug": "matthew-adam-properties",
+      "to": "imeister@matthewadam.com",
+      "subject": "12 West 18th Street",
+      "body": "Ira,\n\nHPD open data, as of my last pull, shows Matthew Adam as agent on 53 buildings, and 12 West 18th Street has a registration that ended in September 2023 with nothing newer.\n\nIf that one is already fixed, the point still stands for a book that size. My name is Kenneth Lionel; at Auctus I use AI to track every registration and annual filing date and prep each one early. You pay for the result.\n\nCould I grab 20 minutes at 1:30 next Friday, or 11 on Saturday the 24th?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "hpd-registration",
+      "send_day": "wed"
+    },
+    {
+      "lead_slug": "rise-real-estate",
+      "to": "dbrus@riserealestatenj.com",
+      "subject": "One town's rule versus a dozen",
+      "body": "Debra,\n\nRise covers Monmouth, Ocean, Middlesex and Hudson, and in Middlesex, South Amboy started requiring a lead inspection at each tenant turnover in June. The ordinance lists the agent as responsible too.\n\nOne town's rule is easy to remember. A dozen towns with different rules is where a rental slips. Auctus, which I run, sets up AI that matches each rental to its town's rules and flags what's due at turnover. Paid on outcome.\n\nCould Friday the 23rd at 3 or Saturday the 24th at 10 work for you?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "ordinance-trigger",
+      "send_day": "wed"
+    },
+    {
+      "lead_slug": "compass-nj-jc-office",
+      "to": "joelle.chilazi@compass.com",
+      "subject": "Relocation buyers and condo docs",
+      "body": "Joelle,\n\nRelocation buyers are their own kind of work. They're shopping Jersey City condos from another city, so every listing turns into building questions, condo documents, video tours and time zone juggling.\n\nCompass gives your team plenty of tools. What I do at Auctus is narrower: AI that takes that back and forth off your plate, answering building questions, collecting documents and booking tours, paid on hours it saves.\n\nDo you have Friday the 23rd at 11 or Saturday the 24th at 1?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "relocation-backoffice",
+      "send_day": "wed"
+    },
+    {
+      "lead_slug": "fischer-real-estate-brokers-richard-c-fischer-inc",
+      "to": "tom@fischerbrokers.com",
+      "subject": "Seven counties since 1937",
+      "body": "Tom,\n\nA family firm selling across seven New Jersey counties since 1937 deals with seven sets of county records and dozens of town rules on its listings.\n\nI'm Kenneth Lionel. Auctus sets up AI that pulls the town and county pieces each listing needs and keeps the transaction moving, so your agents spend those hours with clients instead. We're paid on the time it saves.\n\nWould Friday the 23rd at 2 or Saturday the 24th at 9 be good for 20 minutes?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em-w43\n\nKenneth\nAuctus Systems & Ops",
+      "template": "multi-county",
+      "send_day": "wed"
+    }
+  ]
+}
