@@ -137,4 +137,4 @@ Archetype × age job feed (`os/altego/job-feed/`), catalog expansion beyond the 
 |---|---|---|
 | R1/R2 | Landing v2 + entry copy (605a5a0) | **LIVE** after Kenneth's Manual Deploy. No time claim anywhere; "8 questions, a few either/or choices, then your card". Post-deploy baseline: `dashboard/2026-10-18-postdeploy-baseline.json`. |
 | R9 | Render root-file deploy gap | Worked around by the Manual Deploy. Permanent fix ready on `chore/render-build-filter` @ ce487f2. |
-| R3/R6 | Fabricated House numbers | **STILL LIVE: "47 active members" x2 on /app.** Fix verified on `fix/no-fabricated-state` @ e5e2b25 (e2e pass, fakeNames [], 0 errors). Ship it **before Monday's texts** (strangers' first look). Kenneth's call whether to wait for ultron or ship the copy-only fix now. |
+| R3/R6 | Fabricated House numbers | **PUSHED 10-18 (Kenneth: "yes"), e5e2b25 on beta/friends; needs Manual Deploy to go live.** Was: "47 active members" x2 on /app. Fix verified on `fix/no-fabricated-state` @ e5e2b25 (e2e pass, fakeNames [], 0 errors). Ship it **before Monday's texts** (strangers' first look). Kenneth's call whether to wait for ultron or ship the copy-only fix now. |
