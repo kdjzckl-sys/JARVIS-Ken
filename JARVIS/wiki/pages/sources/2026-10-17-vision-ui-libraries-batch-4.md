@@ -2,7 +2,7 @@
 title: Vision — UI libraries batch 4 (web components, Capacitor UI, data grids, GSAP, icons)
 type: source
 created: 2026-10-17
-last_updated: 2026-10-17
+last_updated: 2026-10-18
 sources: []
 raw: raw/agents/vision/2026-10-17-ui-libraries-batch-4.md
 source_id: 2026-10-17-vision-ui-libraries-batch-4
@@ -45,6 +45,10 @@ references: `.claude/skills/ui-libraries/references/` (`web-awesome`, `ionic`, `
 - [[jarvis]] — hosts the skill and lane; the git index-lock incident found during this batch (entity)
 - New entities: [[web-awesome]] · [[ionic-framework]] · [[konsta-ui]] · [[tanstack-table]] · [[ag-grid]] · [[gsap]] · [[lucide-icons]] · [[phosphor-icons]] · [[tabler-icons]] · [[heroicons]]
 - Touched: [[ark-ui-zag]] · [[shadcn-ui]] · [[motion-js]] · [[ui-library-layers]]
+
+## Contradictions
+
+- **Dialog ownership in Alt. Ego.** 2026-10-17 ([[2026-10-17-vision-ui-libraries-batch-4]]) said [[web-awesome]] handles closed widgets such as the dialog and [[ark-ui-zag]] handles own-markup surfaces. 2026-10-18 ([[2026-10-18-vision-ui-libraries-knowledge-base]]) says **Zag owns the dialog** in Alt. Ego (PRISM spike 10-17, ship with conditions, dialog + tabs bundle 23.3 KB gz), under one dialog engine per app; Web Awesome's dialog and drawer are out and it returns only for widgets Zag lacks. The earlier claim is kept above, not overwritten.
 
 ## Uncertainty flagged by the agents
 

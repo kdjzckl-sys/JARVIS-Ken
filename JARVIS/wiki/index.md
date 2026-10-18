@@ -12,6 +12,7 @@ Format: `- [[page-slug]] — one-line description (N sources)` where N is the co
 
 _Per-source summary pages. One row per ingested source. Newest first._
 
+- [[2026-10-18-vision-ui-libraries-knowledge-base]] — Vision UI/UX knowledge base build-out (2026-10-18): Alt. Ego's iOS deployment target is 15.0 (Capacitor default) and should be 15.4; 79% of iPhones on iOS 26; 18 vanilla recipes pass a Chromium + WebKit harness (26 of 27 mutants caught); "axe clean" is not WCAG 2.2 clean; Zag owns the dialog (supersedes batch 4's Web Awesome dialog rule). Nothing run on a physical device.
 - [[2026-10-17-vision-ui-libraries-batch-4]] — Vision lit review batch 4 (2026-10-17): Web Awesome is a second vanilla adopt for Alt. Ego (closed widgets; Zag for own-markup; one dialog engine); TanStack Table v9 broke the v8 API; GSAP free but barred in no-code animation builders; Ionic = steal safe-area pattern, not the shell; Konsta for quick Capacitor demos; icons = Lucide sprite, never icon fonts.
 - [[2026-10-16-vision-ui-libraries-batch-3]] — Vision lit review batch 3 (2026-10-16): chart tiers Recharts → uPlot (~22 KB gz, high-rate time series) → ECharts (chart types; 177 KB gz floor); Linear studied (three-input LCH theme generation, select-then-letter grammar); Raycast studied (↵/⌘↵ ActionPanel rule, enforced by store review).
 - [[2026-10-16-vision-ui-libraries-batch-2]] — Vision lit review batch 2 (2026-10-16): Zag.js has an official vanilla adapter, so Alt. Ego can ADOPT a headless library (dialog tested; vendor + Ultron + device check pending); Pico archived 2026-10-04; Open Props easings/shadows adoptable; Mantine vs shadcn rule; Recharts v3 + shadcn mapping. Supersedes batch 1's replicate-only claim for no-build code.
@@ -273,6 +274,20 @@ _Companies, products, organizations, ventures, books, software, datasets._
 - [[apache-echarts]] — chart-breadth library v6 (candlestick, heatmap, sankey), Apache-2.0. (1 source)
 - [[linear-app]] — studied product: theme generation + keyboard grammar. (1 source)
 - [[raycast]] — studied product: launcher ActionPanel grammar. (1 source)
+- [[daisyui]] — Tailwind-based component library; checkbox/anchor modals "legacy". (1 source)
+- [[floating-ui]] — positioning engine; bundled inside Zag. (1 source)
+- [[tailwind-css]] — utility CSS; v4 needs Safari 16.4. (1 source)
+- [[design-tokens-dtcg]] — DTCG token format, stable 2025.10, not a W3C Standard. (1 source)
+- [[style-dictionary]] — token build tool; v5 partial DTCG. (1 source)
+- [[radix-colors]] — step-role color scales; use step 8 borders on dark. (1 source)
+- [[dnd-kit]] — drag library; `@dnd-kit/react` pre-1.0. (1 source)
+- [[pragmatic-drag-and-drop]] — drag library; single-pointer alternative needed (WCAG 2.5.7). (1 source)
+- [[duolingo]] — studied product: guilt mechanic, streak repair as revenue. (1 source)
+- [[co-star]] — studied product: birth data of non-users, contact linking. (1 source)
+- [[stripe]] — studied design system: ~8 tokens, distance rule for color. (1 source)
+- [[playwright]] — browser runner for the recipe harness (1.62.1). (1 source)
+- [[axe-core]] — accessibility rule engine (4.14); gaps vs WCAG 2.2. (1 source)
+- [[mdn-browser-compat-data]] — BCD 8.1.6, source of engine floors. (1 source)
 - [[ark-ui-zag]] — framework-agnostic headless state machines; adoptable in vanilla, MIT. (1 source)
 - [[open-props]] — CSS tokens; adopt easings + shadows only, MIT. (1 source)
 - [[pico-css]] — classless CSS, archived 2026-10-04 (final 2.1.1), MIT. (1 source)
@@ -384,7 +399,9 @@ _Humans referenced across two or more sources, or referenced once but central to
 
 _Ideas, frameworks, theories, methods, mental models._
 
-- [[ui-library-layers]] — four layers of UI libraries (headless behavior, styled kits, motion, design systems) and the adopt-vs-replicate rule by stack. (1 source)
+- [[ui-library-layers]] — four layers of UI libraries (headless behavior, styled kits, motion, design systems), the adopt-vs-replicate rule by stack, and the five-layer knowledge base (patterns, platform, systems, libraries, verification). (5 sources)
+- [[ios-deployment-floor]] — Alt. Ego's iOS 15.0 floor vs engine feature floors; raise to 15.4. (1 source)
+- [[recipe-verification-harness]] — what run.mjs, mutate.mjs and bcd.py prove and don't. (1 source)
 - [[evidence-first-agentic-diagnosis]] — architecture pattern for interactive LLM diagnostic agents: three complementary reasoning behaviors (Diagnostic Reasoner, Hypothesis Investigator, Counterfactual Investigator) coordinated through shared investigation state; prevents premature hypothesis commitment when multiple root causes explain the same symptoms; final selection via cited evidence + verification step; founding source arXiv:2606.13220 (SIA); D90 in [[agentic-evaluation]]; Auctus delivery surface #97; paper #171 in JARVIS cluster; see [[tree-of-thoughts]], [[jarvis]], [[auctus-systems-and-ops]] (stub) (1 source)
 - [[execution-alignment-failure]] — failure class for LLM agent execution stacks where plausible reasoning becomes decoupled from tool feedback, workspace state, evidence, or verifiable output contracts; identified as a recurring pattern across 5,194 trajectories in Harness-Bench; invisible to base-model-only benchmarking; D89 in [[agentic-evaluation]]; 45th instance of [[eval-safety-gap]]; Auctus delivery surface #96; paper #170 in JARVIS multi-agent cluster; founding source arXiv:2605.27922; see [[auctus-systems-and-ops]], [[jarvis]], [[runtime-contract-transfer]], [[scaffold-architecture-evaluation]] (stub) (1 source)
 - [[programmatic-memory-agents]] — paradigm: LLM agents keep a complete, structured interaction log as external memory, then use programmatic search tools (not retrieval or compression) to access it; exits the info-preservation/retrieval-difficulty tradeoff faced by all 17 prior conversational-memory axes; founding result arXiv:2607.20064v3 (PRO-LONG): +18pp ARC-AGI-3 over baseline, 2.2× NetHack, 4.2-5.8x fewer tokens than specialized harnesses; 18th axis in [[conversational-memory]]; D86 in [[agentic-evaluation]]; 44th instance of [[eval-safety-gap]]; Auctus delivery surface #93; paper #167 in JARVIS multi-agent cluster; see [[auctus-systems-and-ops]], [[jarvis]] (stub) (1 source)

@@ -221,11 +221,11 @@ Unlayered styles beat layered styles of any specificity, which is why a layered 
 **What:** reduce font-swap layout shift by scaling and re-metricking a fallback face so it occupies the same box as the web font.
 
 ```css
-@font-face { font-family: "Michroma Fallback"; src: local("Arial"); size-adjust: 112%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
-body { font-family: "Michroma", "Michroma Fallback", sans-serif; }
+@font-face { font-family: "Fraunces Fallback"; src: local("Georgia"); size-adjust: 104%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
+h1, h2, .display { font-family: "Fraunces", "Fraunces Fallback", serif; }
 ```
 
-The numbers above are placeholders for the shape, not measured values for Michroma; compute them from the real font file. Support: `size-adjust` C92 / FF92 / S17; `ascent-override`, `descent-override`, `line-gap-override` C87 / FF89 / Safari "preview" only.
+The numbers above are placeholders for the shape, not measured values for Fraunces (Alt. Ego's display face; Michroma is brand-only); compute them from the real font file. Support: `size-adjust` C92 / FF92 / S17; `ascent-override`, `descent-override`, `line-gap-override` C87 / FF89 / Safari "preview" only.
 
 **For Alt. Ego this is nearly moot.** The app is a Capacitor bundle with fonts shipped locally and no network, so there is no swap, no FOUT. Use `font-display: block` or `swap` with a bundled WOFF2 (WOFF2 iOS 10+). The technique earns its keep on Next.js and the Auctus static site, where Chrome and Firefox honour it and Safari does not (so Safari still shifts).
 

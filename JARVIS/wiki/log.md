@@ -2555,3 +2555,13 @@ Source: `raw/agents/vision/2026-10-17-ui-libraries-batch-4.md`. Ingested in-sess
 - New entity stubs (10): web-awesome, ionic-framework, konsta-ui, tanstack-table, ag-grid, gsap, lucide-icons, phosphor-icons, tabler-icons, heroicons.
 - Updated: `ark-ui-zag`, `shadcn-ui`, `motion-js` (one line each), `ui-library-layers` (two-adopt-layer section), `alt-ego`, `auctus-systems-and-ops`, `jarvis`, `index.md`.
 - §4a check: source → [[alt-ego]], [[auctus-systems-and-ops]], [[jarvis]] ✓; 10 stubs → [[jarvis]] + a venture ✓; reverse links ✓.
+
+## [2026-10-18] ingest | Vision — UI/UX knowledge base build-out
+
+Source: `raw/agents/vision/2026-10-18-ui-libraries-knowledge-base.md`. Ingested after Kenneth said "wiki ingest"; §4 discussion done by JARVIS.
+
+- New source page: `pages/sources/2026-10-18-vision-ui-libraries-knowledge-base.md`. Load-bearing: Alt. Ego's iOS floor is 15.0 (raise to 15.4); WebKit does not focus a button on click; "axe clean" is not WCAG 2.2 clean. status: draft.
+- New entity stubs (14): daisyui, floating-ui, tailwind-css, design-tokens-dtcg, style-dictionary, radix-colors, dnd-kit, pragmatic-drag-and-drop, duolingo, co-star, stripe, playwright, axe-core, mdn-browser-compat-data. New concept stubs (2): ios-deployment-floor, recipe-verification-harness.
+- Contradiction recorded, not overwritten: batch 4 said Web Awesome handles the dialog; 2026-10-18 says Zag owns it. Contradictions sections added to the batch-4 source page, web-awesome and ark-ui-zag; ui-library-layers updated (five-layer structure).
+- Updated: shadcn-ui, ionic-framework, tanstack-table, open-props, material-3 (one feeds line each); alt-ego, auctus-systems-and-ops, jarvis (frontmatter, paragraph, feeds line); index.md.
+- §4a check: all touched pages link to an entity in one hop; hubs reachable from every new page.

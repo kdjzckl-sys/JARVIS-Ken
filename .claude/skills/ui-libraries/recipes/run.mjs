@@ -320,7 +320,9 @@ for (const [file, runs] of Object.entries(results.recipes)) {
   }
 }
 console.log(`${Object.keys(results.recipes).length - failed}/${Object.keys(results.recipes).length} recipes pass in every run.`);
-if (flag('--json') || !files.length) {
+const OUTF = opt('--out', null);
+if (OUTF) writeFileSync(path.resolve(OUTF), JSON.stringify(results, null, 2) + '\n');
+else if (flag('--json') || !files.length) {
   writeFileSync(path.join(HERE, FLOOR ? 'results-floor.json' : 'results.json'), JSON.stringify(results, null, 2) + '\n');
 }
 process.exit(failed ? 1 : 0);

@@ -138,7 +138,7 @@ These are owned by `systems/density-and-type.md` and `systems/motion.md`; this f
 | Easings | `--ease-standard/enter/exit/emphasized` | `(.2,0,0,1)` · `(.05,.7,.1,1)` · `(.3,0,1,1)` · `(.32,.72,0,1)` | `motion.md` §2.2 |
 | Distance / scale | `--dist-xs … -xl`, `--scale-enter/press` | 2 · 4 · 8 · 16 · 24 px · .98 / .96 | `motion.md` §2.5 |
 
-**Font contradiction (UNVERIFIED, not settled here).** `principles.md` (resolved 2026-08-22) says **Fraunces display + Inter Tight body**. `density-and-type.md` uses **Michroma** as `--font-display`, carried from `tailwind-v4.md`'s scratch block. Brand v1 (2026-10-06, memory `project_altego_brand_v1`) picked Michroma for the **wordmark** and kept Inter Tight for the tagline. So body = Inter Tight is agreed; whether in-app display headings are Fraunces or Michroma is a PRISM/Kenneth call. The blocks below use `--font-display` as a single swap point with Michroma as a placeholder value; whether either font file is bundled in the Capacitor `www/` is also UNVERIFIED.
+**Font contradiction: RESOLVED 2026-10-18.** Fraunces is the in-app display face, Inter Tight the body, Michroma the logo/wordmark/brand face (Kenneth 2026-10-18: "the display font is fraunces and for the logo and etc is michroma i think"; matches `altego-ui/principles.md` (Fraunces display + Inter Tight body). Confirm with PRISM before shipping). The original note follows for the record: `principles.md` (resolved 2026-08-22) says **Fraunces display + Inter Tight body**. `density-and-type.md` uses **Michroma** as `--font-display`, carried from `tailwind-v4.md`'s scratch block. Brand v1 (2026-10-06, memory `project_altego_brand_v1`) picked Michroma for the **wordmark** and kept Inter Tight for the tagline. So body = Inter Tight is agreed; whether in-app display headings are Fraunces or Michroma is a PRISM/Kenneth call. The blocks below use `--font-display` as a single swap point with Michroma as a placeholder value; whether either font file is bundled in the Capacitor `www/` is also UNVERIFIED.
 
 ### 1.8 Elevation (dark-UI shadows)
 
@@ -293,8 +293,9 @@ Three consequences:
   --r-control:var(--radius-md); --r-item:var(--radius-sm); --r-surface:var(--radius-lg);
   --r-overlay:var(--radius-xl); --r-pill:var(--radius-full);
 
-  /* type (density-and-type.md 2.4A; display face undecided, see 1.7) */
-  --font-display:"Michroma", ui-sans-serif, system-ui, sans-serif;
+  /* type (density-and-type.md 2.4A; display face decided 2026-10-18, see 1.7) */
+  --font-display:"Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --font-brand:"Michroma", ui-sans-serif, system-ui, sans-serif;   /* logo / wordmark / brand marks only */
   --font-body:"Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ae-label:15px; --ae-body:17px; --ae-body-lh:1.55; --ae-title:24px;
@@ -960,7 +961,7 @@ rgba(255,255,255,.14) over bg                              #2D2D33 on #0B0B12   
 ## UNVERIFIED in this file
 
 1. Production Alt. Ego's `data-world` value vocabulary and the presence of `--w-accent-rgb` beyond what `principles.md` states (source not in the repo).
-2. The in-app display face: Fraunces (`principles.md` 2026-08-22) vs Michroma (`density-and-type.md`; brand v1 wordmark). Whether either font is bundled in `www/`.
+2. ~~The in-app display face~~ Resolved 2026-10-18: Fraunces display, Michroma brand (Kenneth, pending PRISM confirmation). Still open: whether Fraunces and Inter Tight are bundled in `www/` (offline Capacitor app: no web fonts).
 3. The resolves-where-declared rule and the dependents fix, as browser behavior: spec reasoning, not executed this session (one harness step would prove it).
 4. How WebKit/Chromium map the out-of-sRGB relative-color hover for Higher-Self (§3.1b).
 5. `@media (hover: hover)` engine versions (carried from `motion.md`).

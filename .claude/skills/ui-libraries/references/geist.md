@@ -218,7 +218,7 @@ Primary = gray-1000 fill is this file's choice: gray-700 ("high contrast backgro
 ## Use / don't use (for Kenneth's stack)
 - **Use** for internal dashboards/cockpits (`/dash`, `/os`, `/markets`, `/network`): step-role tokens, the Label/Copy split and mono labels solve the dense-data problem directly. Highest ROI.
 - **Use selectively** on the Auctus marketing site: Geist Sans/Mono, monochrome palette and heading scale read as "serious infra vendor". Add one accent and real imagery or it reads as a Vercel clone.
-- **Don't use as Alt. Ego's identity**: its ratified look is dark/cinematic with violet/cyan/gold accents and Michroma. Steal the architecture (step = role, state = +100, named materials), keep Alt. Ego's own values and type.
+- **Don't use as Alt. Ego's identity**: its ratified look is dark/cinematic with violet/cyan/gold accents, Fraunces display type and a Michroma wordmark. Steal the architecture (step = role, state = +100, named materials), keep Alt. Ego's own values and type.
 - **Don't** pull the `geist` package into a non-Next project, and don't take a dependency on `@vercel/geistcn`.
 
 ## Sources (URLs actually fetched)

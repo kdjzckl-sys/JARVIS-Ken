@@ -4,7 +4,15 @@ Kenneth's rough prompt, run through `jarvis-voice/prompt-optimizer/prompt-optimi
 
 v2 (same day, Kenneth's correction): Auctus is a **growth operator**, not an "automations and websites" agency. The colors from the logo and from the previous landing page must be in the palette.
 
-## v4 override (2026-10-18, Kenneth: "I like the cream page on the bottom, add more of it on the landing page so there is more life to the pages")
+## v5 (2026-10-18, Kenneth, same day): v4 is REVERTED
+
+Kenneth: "i feel the cream takes away from what i'm trying to say, switch it back to how it was previous". **The landing page is dark. The only cream section is the closing call-to-action** (v3 rule: at most one Paper section, the close). Site revert commit `1f62b28`. Do not reintroduce cream bands without Kenneth asking.
+
+The Free bar must **always move on its own**, including under prefers-reduced-motion, where the swap is instant and the pause button stays (`337e4bd`).
+
+The two v4 sections below are kept for the record only and are SUPERSEDED.
+
+## v4 override (2026-10-18, SUPERSEDED by v5, Kenneth: "I like the cream page on the bottom, add more of it on the landing page so there is more life to the pages")
 
 v3 capped Paper at one section. **Lift that cap.** The page alternates Ink and Paper bands to give it rhythm.
 - Paper sections use **Ink type** and **Ledger Green `#0D6F3F`** as their accent (5.06:1 on Paper). **Signal Green never sits on Paper.**

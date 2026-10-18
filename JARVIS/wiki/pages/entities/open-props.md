@@ -2,8 +2,8 @@
 title: Open Props
 type: entity
 created: 2026-10-16
-last_updated: 2026-10-16
-sources: [2026-10-16-vision-ui-libraries-batch-2]
+last_updated: 2026-10-18
+sources: [2026-10-18-vision-ui-libraries-knowledge-base, 2026-10-16-vision-ui-libraries-batch-2]
 tags: [ui-libraries, software, frontend]
 status: stub
 ---
@@ -25,3 +25,7 @@ Full reference, with setup, tokens and vanilla recipes: `.claude/skills/ui-libra
 - [[jarvis]] — hosts the `ui-libraries` skill that carries the full reference (entity)
 - [[alt-ego]] — production surface (entity)
 - [[2026-10-16-vision-ui-libraries-batch-2]] — founding source
+
+## Agent research feeds
+
+- [[2026-10-18-vision-ui-libraries-knowledge-base]] — Open Props v2 beta has been stalled since January 2024.

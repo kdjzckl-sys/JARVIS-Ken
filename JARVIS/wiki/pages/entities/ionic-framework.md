@@ -2,8 +2,8 @@
 title: Ionic Framework
 type: entity
 created: 2026-10-17
-last_updated: 2026-10-17
-sources: [2026-10-17-vision-ui-libraries-batch-4]
+last_updated: 2026-10-18
+sources: [2026-10-18-vision-ui-libraries-knowledge-base, 2026-10-17-vision-ui-libraries-batch-4]
 tags: [ui-libraries, software, frontend]
 status: stub
 ---
@@ -25,3 +25,7 @@ Full reference: `.claude/skills/ui-libraries/references/ionic.md` (operational, 
 - [[jarvis]] — hosts the `ui-libraries` skill that carries the full reference (entity)
 - [[alt-ego]] — production surface (entity)
 - [[2026-10-17-vision-ui-libraries-batch-4]] — founding source
+
+## Agent research feeds
+
+- [[2026-10-18-vision-ui-libraries-knowledge-base]] — Ionic 9 needs iOS 16+, so it is blocked at [[alt-ego]]'s 15.0 floor ([[ios-deployment-floor]]).

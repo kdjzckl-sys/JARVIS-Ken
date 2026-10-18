@@ -122,7 +122,8 @@ Semantic variables live outside Tailwind: `:root { --background: oklch(1 0 0); -
 
 /* 5. Literal tokens (no references): plain @theme */
 @theme {
-  --font-display: "Michroma", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;   /* in-app display (Kenneth 2026-10-18) */
+  --font-brand: "Michroma", ui-sans-serif, system-ui, sans-serif;   /* logo / wordmark only */
   --spacing: 0.25rem;               /* default; 12 = 48px, the touch floor */
   --breakpoint-3xl: 120rem;
   --ease-cinematic: cubic-bezier(0.32, 0.72, 0, 1);

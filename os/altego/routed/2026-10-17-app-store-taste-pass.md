@@ -114,3 +114,26 @@ Not a verdict on its own. It's the checklist the token pass has to drive toward 
 ## D1 decided, 2026-10-18 (Kenneth): KEEP FRAUNCES
 
 `--display` stays Fraunces (reveal headline, Origin Card headline and essence). The A14 token pass does NOT change typefaces. It covers sizes, colors, radii, one blur material and zero glows only. TOKENS-v1.md §5 is updated to match.
+
+## R3/R6 PREPARED by PRISM, 2026-10-18: review and gate, don't rewrite
+
+- **Branch:** `fix/no-fabricated-state` @ `088f31c` (worktree `Downloads/altego-wt/honest`). It fast-forwards `beta/friends-2026-10-05` @ `605a5a0`. Unpushed.
+- **Fabrications removed:**
+  - "47 active members": static L6207 **and** rendered L12129, two copies.
+  - The home "Active mission … House standing: 3rd of 12" card.
+  - The House panel's "5 / 5 · 211 / 235 · 3rd of 12" block.
+  - The weekly line's computed fake proof count, `170 + week*37 % 80`, plus "rank 3 of 12".
+- **What replaces them:** an honest "forming" state with no numbers.
+- **R6:** the carry-attestation picker shows "No one in your House yet. Invite your people first." and disables itself when the House has only You. `submitCarryAttest` gives the same message.
+- **Untouched:** `*_DEMO_UNUSED` seeds (not rendered). `_combined.js` still carries the old string, but nothing references it (dead file).
+- **Checks run:** 6/6 inline scripts parse. 0 remaining hits outside the demo seed.
+- **NOT run** (box at 0.4 GB RAM): smoke:browser, e2e-intake, a visual check of the House panel. stark runs those. ultron gates. Kenneth pushes.
+- This unblocks the demo capture (C3), the Dorm Room Fund application (10-23) and both YC and speedrun.
+
+## Render build filter PREPARED by PRISM, 2026-10-18
+
+- **Branch:** `chore/render-build-filter` @ `ce487f2` (worktree `Downloads/altego-wt/renderfilter`), unpushed.
+- **Change:** `buildFilter.paths` = server/**, index.html, alt-ego-app.html, privacy.html, terms.html, assets/**. Paths are repo-root relative per render.com/docs/monorepo-support.
+- **Why:** with `rootDir: server`, root-file changes never auto-deployed. The landing push on 10-18 sat at the old build until a Manual Deploy.
+- **Applies only if the service is Blueprint-synced.** If it isn't, set the same paths in Render → Settings → Build Filters.
+- ultron: one look. It changes what triggers deploys, not what ships.

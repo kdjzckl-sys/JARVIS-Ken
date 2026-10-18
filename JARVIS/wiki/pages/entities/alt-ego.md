@@ -2,8 +2,8 @@
 title: Alt. Ego
 type: entity
 created: 2026-05-18
-last_updated: 2026-10-17
-sources: [2026-10-17-vision-ui-libraries-batch-4, 2026-10-16-vision-ui-libraries-batch-3, 2026-10-16-vision-ui-libraries-batch-2, 2026-10-16-vision-ui-libraries-landscape, 2026-10-13-creator-god-of-prompt, 2026-10-13-creator-michael-kocher, 2026-10-13-creator-alex-hormozi, 2026-10-13-creator-lana-fogarty, 2026-10-13-creator-udit-rathod, 2026-10-13-creator-aiden-johnston, 2026-05-18-waiting-for-motivation-rethink, 2026-05-19-cook-greuter-edt-summary, 2026-05-19-loevinger-ego-development-wiki, 2026-05-19-daniels-2018-enneagram-ego-development, 2026-05-20-bugatti-alt-ego-landscape-map, 2026-05-25-vision-supabase-row-level-security, 2026-05-26-vision-jwt-vs-sessions-supabase-nextjs, 2026-05-20-ford-girard-mimetic-theory, 2026-06-16-chatgpt-memory-export, 2026-06-26-where-do-models-find-happiness-emotion-vectors-in-open-sourc, 2026-06-30-modelling-human-values-for-value-aware-multi-agent-systems, 2026-07-08-brown-ai-cheating-in-person-final, 2026-07-14-proof-of-care-in-the-age-of-ai, 2026-07-16-a-causal-model-of-theory-of-mind-in-conflict-for-artificial, 2026-07-28-regulating-for-ai-legitimacy, 2026-08-03-cognitive-world-model-for-progressive-bdi-e-trajectory-evalu, 2026-08-05-autoreflection-agentic-strange-loops, 2026-08-06-ai-assistance-reduces-persistence-and-hurts-independent-perf, 2026-08-14-synthetic-persona-pretraining-alignment-from-token-zero, 2026-09-16-micro-mixture-modeling-and-context-aware-routing-for-persona, 2026-10-13-data-driven-persona-conditioned-agents-for-a-b-test-simulati, 2026-10-15-agents-dont-just-agree-they-remember-benchmarking-persistent]
+last_updated: 2026-10-18
+sources: [2026-10-18-vision-ui-libraries-knowledge-base, 2026-10-17-vision-ui-libraries-batch-4, 2026-10-16-vision-ui-libraries-batch-3, 2026-10-16-vision-ui-libraries-batch-2, 2026-10-16-vision-ui-libraries-landscape, 2026-10-13-creator-god-of-prompt, 2026-10-13-creator-michael-kocher, 2026-10-13-creator-alex-hormozi, 2026-10-13-creator-lana-fogarty, 2026-10-13-creator-udit-rathod, 2026-10-13-creator-aiden-johnston, 2026-05-18-waiting-for-motivation-rethink, 2026-05-19-cook-greuter-edt-summary, 2026-05-19-loevinger-ego-development-wiki, 2026-05-19-daniels-2018-enneagram-ego-development, 2026-05-20-bugatti-alt-ego-landscape-map, 2026-05-25-vision-supabase-row-level-security, 2026-05-26-vision-jwt-vs-sessions-supabase-nextjs, 2026-05-20-ford-girard-mimetic-theory, 2026-06-16-chatgpt-memory-export, 2026-06-26-where-do-models-find-happiness-emotion-vectors-in-open-sourc, 2026-06-30-modelling-human-values-for-value-aware-multi-agent-systems, 2026-07-08-brown-ai-cheating-in-person-final, 2026-07-14-proof-of-care-in-the-age-of-ai, 2026-07-16-a-causal-model-of-theory-of-mind-in-conflict-for-artificial, 2026-07-28-regulating-for-ai-legitimacy, 2026-08-03-cognitive-world-model-for-progressive-bdi-e-trajectory-evalu, 2026-08-05-autoreflection-agentic-strange-loops, 2026-08-06-ai-assistance-reduces-persistence-and-hurts-independent-perf, 2026-08-14-synthetic-persona-pretraining-alignment-from-token-zero, 2026-09-16-micro-mixture-modeling-and-context-aware-routing-for-persona, 2026-10-13-data-driven-persona-conditioned-agents-for-a-b-test-simulati, 2026-10-15-agents-dont-just-agree-they-remember-benchmarking-persistent]
 tags: [alt-ego, venture, product, identity-intelligence, ego-development]
 status: draft
 last_updated: 2026-10-17
@@ -156,6 +156,8 @@ Alt. Ego is the hub of one of the two wiki webs (see `wiki/CLAUDE.md` §7a). Two
 
 Bugatti's first landscape map ingested 2026-05-20. Six entity stubs spun out ([[finch]], [[rosebud]], [[latitude-voyage]], [[character-ai]], [[replika]], [[whoop]]) plus three concept stubs ([[gamified-self-development]], [[reverse-acquihire-pattern]], [[ai-chatbot-regulation]]). When Ferrari's first brief lands it gets the same treatment.
 
+- [[2026-10-18-vision-ui-libraries-knowledge-base]] — vision lane, 2026-10-18: UI/UX knowledge base build-out (iOS floor, pattern atlas, verification harness).
+
 ## Sources
 
 Non-agent sources (chats, clippings, manual notes) attaching to this page:
@@ -188,6 +190,8 @@ Batch 2 ([[2026-10-16-vision-ui-libraries-batch-2]]): **adoptable** after all. [
 Batch 3 ([[2026-10-16-vision-ui-libraries-batch-3]]): [[linear-app]]'s three-input theme generation (base, accent, contrast) maps onto the three world accents. On touch, tap runs the first action and a sheet replaces ⌘K ([[raycast]]).
 
 Batch 4 ([[2026-10-17-vision-ui-libraries-batch-4]]): a second adopt candidate, [[web-awesome]] (closed widgets, no import map), split against [[ark-ui-zag]] (own markup); one dialog engine. Icons are [[lucide-icons]] as an inline sprite, stroke re-weighted per world. Steal [[ionic-framework]]'s safe-area variable pattern.
+
+Build-out (2026-10-18): the iOS deployment target is 15.0, a Capacitor default nobody chose; raise it to 15.4 ([[ios-deployment-floor]]). [[ark-ui-zag]] owns the dialog (supersedes the batch-4 Web Awesome dialog rule). 18 vanilla pattern recipes pass a two-engine harness ([[recipe-verification-harness]]). Dark text on accent fills (white on violet is 3.04:1 and fails); birth dates as three text fields; Brotherhood comparison mutual opt-in ([[co-star]]); Higher-Self grace free ([[duolingo]]). [[tailwind-css]] v4 and [[ionic-framework]] 9 are blocked at the floor. (2026-10-18-vision-ui-libraries-knowledge-base)
 
 ## Related
 

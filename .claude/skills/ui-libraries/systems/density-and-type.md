@@ -198,7 +198,7 @@ Reasons: 4/8/12/16/20/28 is M3's shape scale minus the rarely used 32 and 48, an
 
 All three share one grammar: **Label** line-heights for single lines, **Copy** line-heights for wrapping text, **Display** for big text. Sizes are px; `rem` in the tokens is px ÷ 16.
 
-**A. Alt. Ego: cinematic display + reading (phone-first, dark).** Display face `Michroma` (`tailwind-v4.md` `--font-display`); body is the system stack.
+**A. Alt. Ego: cinematic display + reading (phone-first, dark).** Display face **Fraunces** (variable, optical size), body **Inter Tight**, and **Michroma only for the logo, wordmark and brand marks** (Kenneth 2026-10-18: "the display font is fraunces and for the logo and etc is michroma i think"; matches `altego-ui/principles.md` (Fraunces display + Inter Tight body). Confirm with PRISM before shipping). Fall back to the system stack if a face isn't bundled in `www/`.
 
 | Token | Size | Line-height | Tracking | Weight | Use |
 |---|---|---|---|---|---|
@@ -208,10 +208,10 @@ All three share one grammar: **Label** line-heights for single lines, **Copy** l
 | `--ae-body` | **17** | **1.55** | 0 | 400 | reading copy; input text |
 | `--ae-lead` | 20 | 1.45 | −0.005em | 400 | intro paragraphs |
 | `--ae-title` | 24 | 1.25 | −0.01em | 600 | card and screen titles |
-| `--ae-headline` | `clamp(28px, 6vw + 8px, 40px)` | 1.15 | 0 (Michroma) | 400 | section headlines |
-| `--ae-display` | `clamp(40px, 10vw + 4px, 72px)` | 1.05 | 0 to +0.02em (Michroma) | 400 | world names, hero lines |
+| `--ae-headline` | `clamp(28px, 6vw + 8px, 40px)` | 1.15 | −0.01em (Fraunces) | 500 | section headlines |
+| `--ae-display` | `clamp(40px, 10vw + 4px, 72px)` | 1.05 | −0.02em (Fraunces, opsz high) | 400 | world names, hero lines |
 
-Reasons: 17 is the iOS body size in Konsta's source (list, searchbar and large button are all 17px), so Alt. Ego reads like a native app, and input text at 17 clears the 16px zoom rule. 15px labels match Linear's body size and `patterns/tabs.md`. Michroma is an extended face, so the "tighten as size grows" rule (Linear, Carbon, M3) is overridden at the display sizes: tracking stays at 0 or goes slightly positive. Negative tracking on a wide face collides glyphs. That is a judgment call, not measured (**UNVERIFIED**; check it on the device at 72px). Uppercase eyebrows get +0.08em. That is also a choice, near M3's +0.5sp ÷ 12 ≈ +0.04em for labels and doubled because the text is uppercase.
+Reasons: 17 is the iOS body size in Konsta's source (list, searchbar and large button are all 17px), so Alt. Ego reads like a native app, and input text at 17 clears the 16px zoom rule. 15px labels match Linear's body size and `patterns/tabs.md`. Fraunces is a high-contrast optical-size serif, so the "tighten as size grows" rule (Linear, Carbon, M3) applies at display sizes (−0.01 to −0.02em). Michroma, an extended face used only for the logo and brand marks, is the exception: there tracking stays at 0 or goes slightly positive. Negative tracking on a wide face collides glyphs. That is a judgment call, not measured (**UNVERIFIED**; check it on the device at 72px). Uppercase eyebrows get +0.08em. That is also a choice, near M3's +0.5sp ÷ 12 ≈ +0.04em for labels and doubled because the text is uppercase.
 
 **B. Dense cockpit** (`/dash`, `/os`, WSO tables, Kenny `/markets`). The font is the system stack or Inter; for Plex, use Carbon's positive tracking instead.
 
@@ -248,7 +248,7 @@ Reasons: shadcn's own 14px UI text stays (`sm`). The one change: **inputs stay a
 1. **Label vs Copy.** Text that never wraps (buttons, cells, tabs, nav) uses line-height 1.2–1.33 (Carbon compact 1.286, Konsta and M3 labels 16/12 = 1.33). Text that wraps uses 1.45–1.6 (Carbon body 1.43, M3 body 1.5, Linear regular 1.6, Pico 1.5). Same size, two line-heights (Geist).
 2. **Line-height falls as size rises.** 1.6 at 15–17 body, ~1.25 at 24, ~1.15 at 32–40, ~1.0–1.05 for display (Linear: "Line-height tightens from 1.4 down to 1.0").
 3. **Use unitless line-heights** in tokens (`1.55`, not `26px`), so a user font-size change scales them. Tailwind's `--text-*--line-height` companions accept either; use unitless for Copy and px for single-line Labels where icon alignment matters (Geist: Label is tuned for "marrying up with icons").
-4. **Tracking tightens as size grows, and the face decides the sign.** Defaults for a neutral grotesk: 0 at ≤16, −0.01 to −0.012em from 17 to 24, −0.022em at ≥32 (Linear). For IBM Plex: Carbon's +0.32px at 12 and +0.16px at 14. For Michroma, see 2.4A. Uppercase text: +0.06 to +0.1em.
+4. **Tracking tightens as size grows, and the face decides the sign.** Defaults for a neutral grotesk: 0 at ≤16, −0.01 to −0.012em from 17 to 24, −0.022em at ≥32 (Linear). For IBM Plex: Carbon's +0.32px at 12 and +0.16px at 14. For Fraunces (display) and Michroma (brand marks only), see 2.4A. Uppercase text: +0.06 to +0.1em.
 5. **Tracking in `em`, never px**, so it scales with the size. Convert M3's sp tracking as sp ÷ size (0.5 / 16 = 0.03125em, `material-3.md`).
 6. **Measure (line length):** cap Copy at about 65ch. That is a choice. The repo's anchors are `patterns/dialog.md`'s `max-width: 28rem` and Linear's `--page-max-width: 1024px` for whole pages; no source in the repo states a ch value.
 
@@ -324,8 +324,9 @@ There is no `@layer`, no `@property`, no `color-mix`. `clamp()` (Safari 13.1) an
   --cell-px: var(--space-4); --cell-py: 0px;
 
   /* Alt. Ego type: size / line-height / tracking */
-  --font-display: "Michroma", ui-sans-serif, system-ui, sans-serif;
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;   /* in-app display (2026-10-18) */
+  --font-body: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-brand: "Michroma", ui-sans-serif, system-ui, sans-serif;   /* logo, wordmark, brand marks only */
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ae-caption: 13px;  --ae-caption-lh: 1.4;   --ae-caption-tr: .01em;
   --ae-eyebrow: 12px;  --ae-eyebrow-lh: 1.33;  --ae-eyebrow-tr: .08em;
@@ -454,7 +455,7 @@ Run it at 390px width on a phone-class viewport, and again at 1440 for desktop s
 9. **Numbers:** every column of figures, KPI, price, timer and countdown has `tabular-nums` and doesn't jitter when it ticks. Numeric columns are right-aligned.
 10. **Fluid type bounds:** at 320px and at 1920px, each `clamp()` hits its min and max. No body or control text uses `vw`. Zoom the page text to 200% (WCAG 1.4.4) and the display text still grows.
 11. **Smallest text:** no content text below 12px (cockpit headers) or 13px (Alt. Ego). 11px mono is only for IDs and kbd hints.
-12. **Tracking:** display sizes ≥ 32px are tightened (or held at 0 for Michroma); uppercase eyebrows are loosened; nothing uses px tracking.
+12. **Tracking:** display sizes ≥ 32px are tightened (Fraunces −0.01 to −0.02em; Michroma, brand marks only, held at 0); uppercase eyebrows are loosened; nothing uses px tracking.
 13. **Kit defaults raised:** if the screen uses shadcn, HeroUI, coss, Fluent, Mantine, Web Awesome or daisyUI controls, confirm the 32–43px defaults were raised on touch (§1.1). The ActionIcon at 28 and Web Awesome's close button are the usual misses.
 14. **Bottom bars:** tab bars and sticky CTAs are ≥ 48 (64 with labels), and they sit above the safe area with the `max(16px, env(...))` pattern, verified on a device, not desktop (`principles.md` §1).
 15. **Line length:** reading copy is ≤ ~65ch; dialogs cap at 28rem (`patterns/dialog.md`).

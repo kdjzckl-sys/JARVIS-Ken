@@ -2,9 +2,9 @@
 title: UI library layers (behavior vs look)
 type: concept
 created: 2026-10-16
-last_updated: 2026-10-17
-sources: [2026-10-17-vision-ui-libraries-batch-4, 2026-10-16-vision-ui-libraries-batch-3, 2026-10-16-vision-ui-libraries-batch-2, 2026-10-16-vision-ui-libraries-landscape]
-tags: [ui-libraries, design-systems, frontend, accessibility]
+last_updated: 2026-10-18
+sources: [2026-10-18-vision-ui-libraries-knowledge-base, 2026-10-17-vision-ui-libraries-batch-4, 2026-10-16-vision-ui-libraries-batch-3, 2026-10-16-vision-ui-libraries-batch-2, 2026-10-16-vision-ui-libraries-landscape]
+tags: [ui-libraries, design-systems, frontend, accessibility, ios-floor]
 status: draft
 ---
 
@@ -43,6 +43,20 @@ Products with no public system can be studied as a fifth kind of source: [[linea
 ## Update — batch 4 (2026-10-17): two vanilla adopt layers
 
 Alt. Ego's adopt path now has two engines with a split: [[web-awesome]] web components for closed widgets, [[ark-ui-zag]] for surfaces that must keep the app's own markup and CSS motion. Never both for the same widget class ([[2026-10-17-vision-ui-libraries-batch-4]]).
+
+## Update — 2026-10-18: five layers of the knowledge base
+
+The table above sorts *libraries* by what is worth taking. The 2026-10-18 build-out ([[2026-10-18-vision-ui-libraries-knowledge-base]]) organizes the whole `ui-libraries` skill into five layers, of which libraries is one:
+
+| Layer | What it holds |
+|---|---|
+| Patterns | 18 pattern files with 18 harness-tested vanilla recipes (dialog, sheet, menu, tabs, combobox, toast, stepper, date input, and others) |
+| Platform | Exact WebKit/iOS version floors for web-platform features ([[ios-deployment-floor]]) |
+| Systems | iOS floor, motion, density and type, accessibility, adoption ledger |
+| Libraries | 35 library references and 5 studied products ([[duolingo]], [[co-star]], [[stripe]] among them) |
+| Verification | `run.mjs`, `mutate.mjs`, `bcd.py` ([[recipe-verification-harness]]) |
+
+Dialog ownership changed: under one dialog engine per app, [[ark-ui-zag]] owns the dialog in [[alt-ego]] (PRISM spike 10-17), and the batch-4 split rule above (Web Awesome for the dialog) is superseded; see the Contradictions section on [[2026-10-17-vision-ui-libraries-batch-4]].
 
 ## Connections
 
