@@ -7,6 +7,8 @@ term: "In-person trading competition, New York (2026 edition: April 16-17, 2026;
 class_years: "UNVERIFIED by retrieval. Search snippets of the first-party page (403 to fetcher): 'first-and second-year undergraduate students with a passion for the markets and quantitative trading'; expected graduation December 2027 - June 2029."
 eligible: "unclear"
 location: "New York (travel and accommodation covered, per snippet)"
+seat: nyc
+seat_note: "New York"
 opens: ""
 closes: ""
 date_confidence: "estimated"
@@ -47,3 +49,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 ## Log
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep. First-party pages 403 on both domains; details from search snippets. Unverified, revisit 2027-01-15 (prior deadlines Feb 15 / Mar 2026).
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=st (market maker; trading competition). Kept at unverified. Apply ONLY through: Trading.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York).

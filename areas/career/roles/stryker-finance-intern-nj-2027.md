@@ -2,11 +2,13 @@
 employer: Stryker
 role: Summer 2027 Internship - Finance - New Jersey
 lane: fit-other
-status: open
+status: killed
 term: Summer 2027
 class_years: "stated: none — \"Currently pursuing a Bachelor's or Master's degree in a related field; must remain enrolled in a degree-seeking program after the internship.\""
 eligible: yes
 location: Mahwah, New Jersey (per the Workday requisition R572583)
+seat: out
+seat_note: "Mahwah, NJ"
 opens: ""
 closes: ""
 date_confidence: stated
@@ -22,7 +24,10 @@ packet: none
 cv_variant: "FINANCE"
 sourced: 2026-09-03
 applied: ""
-revisit: 2026-10-15
+revisit: ""
+last_verified: 2026-10-16
+pay: "$20 - $35 hourly (stated)"
+drop_reason: "location (Kenneth 10-16, NY only): seat is Mahwah, NJ"
 ---
 
 # Stryker — Summer 2027 Finance Internship, New Jersey
@@ -83,3 +88,4 @@ CRM grep 2026-09-03 for "stryker": none.
   The 2026-09-03 Kenneth class-year override does not reach this role: it is not class-year blocked,
   `eligible: yes`, and the 70 bar is what governs it.
 - 2026-10-01 — revisit: **still live, still `open` at 65, still no packet.** Workday cxs endpoint re-fetched first-party: *"Summer 2027 Internship - Finance - New Jersey"*, *"Posted 29 Days Ago"*, `canApply: true`, no end date or application deadline stated; eligibility unchanged (*"Cumulative 3.0 GPA or above (verified at time of hire)"*, *"must remain enrolled in a degree-seeking program after the internship"*, no sponsorship). Below the 70 bar by rule; remains the honest NJ fallback. `revisit: 2026-10-15` — no stated close, re-check it is still up.
+- 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Mahwah, NJ per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.

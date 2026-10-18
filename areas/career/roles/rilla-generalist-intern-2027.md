@@ -7,6 +7,8 @@ term: Summer 2027
 class_years: "Currently enrolled in an undergraduate or graduate program"
 eligible: yes
 location: New York City (in person)
+seat: nyc
+seat_note: "New York City in person"
 opens: 2026-03-19
 closes: ""
 date_confidence: stated
@@ -131,3 +133,4 @@ None. No contact in the CRM is at Rilla or one step from it. The two "Bessemer" 
 - 2026-09-30 - re-verified: Ashby board API still lists the posting. Packet still owed - deferred behind Lazard PM and NEA this pass.
 - 2026-10-01 - re-verified live: Ashby board API lists "Generalist Intern, 2027" (isListed true, published 2026-03-19, no deadline, compensation not stated); eligibility unchanged ("Currently enrolled in an undergraduate or graduate program", no class-year gate). Full posting saved to `areas/career/postings/rilla-generalist-intern-2027.txt`. Packet built: SALES variant, ATS PASS (exit 0, 5/5 hard checks, 23.3% coverage, no keyword added). Referral: none in 301 contacts (Bessemer hits are false friends). Form questions NOT read (Ashby JS form). **Flag:** score_note's "carried a D2D quota" is not supported by the SALES PDF or content.py ("the D2D log is empty"); the packet makes no D2D claim. Awaiting reviewer.
 - 2026-10-01 — reviewer (self, one pass): 'rising sophomore' -> 'sophomore' (fall term has started); removed 'multi-agent' and 'Next.js' from the hard-thing answer. Every number checked against the SALES PDF: 970+, 210+, 10-15/wk, 100+/wk, 61->1,100+, 300+, 3.9 all present. '8 working systems' and the lost-deal line are content.py-only and labelled so. Not a fresh-context review; a second reader should check before submit.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York City in person).

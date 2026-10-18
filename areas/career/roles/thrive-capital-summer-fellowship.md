@@ -7,6 +7,8 @@ term: Summer 2027 (next cycle)
 class_years: "Current college freshman, sophomore, or junior with US work authorization."
 eligible: yes
 location: In-person, New York office
+seat: nyc
+seat_note: "In-person, New York office"
 opens: ""
 closes: 2026-12-01
 date_confidence: estimated
@@ -105,3 +107,4 @@ No ask generated; extro is 23 drafts deep unsent.
 - 2026-08-24 - **Eligibility re-quoted verbatim and it is one of the strongest lines on the board: "Current college freshman, sophomore, or junior with US work authorization."** That names his class explicitly rather than merely failing to exclude it - **a fifth instance of the standing high-value pattern** (with Quadrillion, Palantir Year, HOF and Citi). Work authorization: he clears it. **The `~2026-12-01 (est)` on this file is confirmed as a well-derived roll-forward of the prior cycle's stated date and stays `date_confidence: estimated`** - it is NOT upgraded, because no 2027-cycle date has been published. Held at **84, `watch`**, check **2026-10-01**. **No apply URL is published while the application is closed**, so none is recorded - and when one appears it must be read off the first-party page, per the DRF lesson.
 - 2026-10-01 — revisit: **still between cohorts — held at `watch` 84.** `fellows.thrivecap.com` still shows the PRIOR cycle: *"Summer Fellowship 2026"*, *"Application is closed"*, *"Application Deadline, December 1, 2025"*, no apply link. Eligibility unchanged verbatim: *"Current college freshman, sophomore, or junior with US work authorization."* No 2027-cycle date published, so `closes: 2026-12-01` stays `date_confidence: estimated`. `revisit: 2026-10-08`, then weekly — prior close was Dec 1, so the 2027 posting should appear Oct/Nov.
 - 2026-10-08 - fellows.thrivecap.com re-read: still shows the prior cycle ("Application Deadline December 1, 2025"). Summer 2027 cycle not posted. Stays watch, close date stays ESTIMATED.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (In-person, New York office).

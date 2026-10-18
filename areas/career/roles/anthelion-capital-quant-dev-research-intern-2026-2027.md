@@ -7,6 +7,8 @@ term: Summer 2027 (June–August) — posting also offers Fall 2026 (Sep–Nov) 
 class_years: "\"Open to students graduating December 2026 through Summer 2028; PhD candidates with later graduation dates are also considered.\""
 eligible: no                      # KENNETH OVERRIDE 2026-09-03 — applying regardless of the stated graduation window
 location: New York, NY (onsite, Midtown)
+seat: nyc
+seat_note: "New York, NY (Midtown)"
 opens: 2026-07-23
 closes: ""
 date_confidence: stated
@@ -150,3 +152,4 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
   (`profile.yml` s-and-t → FINANCE) and the measurement now agree, so the divergence is gone
   rather than re-justified. Posting re-verified live: Ashby `isListed: true`, published
   2026-07-23.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY (Midtown)).

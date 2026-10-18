@@ -2,11 +2,13 @@
 employer: Federal Reserve Bank of San Francisco
 role: SF Fed Internship Program — 2027 Summer Internship
 lane: s-and-t
-status: watch
+status: killed
 term: Summer 2027 — "10.5-week internship"
 class_years: "Verbatim: \"Full-time undergraduate or graduate students currently enrolled in an accredited community college, four-year college, or university with an expected graduation date between December 2027 – June 2029\" · \"U.S. Citizen or Permanent Residency\" · \"Ability to work 40 hours per week for the full duration of the 10.5-week internship.\" GPA: stated: none."
 eligible: yes
 location: "San Francisco head office and Los Angeles branch"
+seat: out
+seat_note: "San Francisco / Los Angeles"
 opens: 2026-09-14
 closes: 2026-10-15
 date_confidence: stated
@@ -23,7 +25,8 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-10-22
+revisit: ""
+drop_reason: "location (Kenneth 10-16, NY only): seat is San Francisco / Los Angeles"
 ---
 
 # Federal Reserve Bank of San Francisco — 2027 Summer Internship
@@ -127,3 +130,4 @@ deadline is 2026-10-15. If no, it stays `watch` and is closed out on 10-15 with 
   institution family, same work, 13 days out.** Re-check on 2026-10-08 only if NY Fed comes back
   negative first; seven days would still be enough to file.
 - 2026-10-08 - revisit due today; no new first-party read this pass. Score 69, no packet owed. Re-dated.
+- 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is San Francisco / Los Angeles per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.

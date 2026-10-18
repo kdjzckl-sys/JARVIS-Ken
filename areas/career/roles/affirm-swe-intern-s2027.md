@@ -2,11 +2,13 @@
 employer: Affirm, Inc.
 role: "Software Engineer Intern (Summer 2027)"
 lane: ai
-status: watch
+status: killed
 term: Summer 2027
 class_years: "not stated - posting lists skills (Python/C++/Java, OOP, frontend, deployment/testing, APIs, AWS), no degree or graduation window"
 eligible: unclear
 location: San Francisco, California, United States (company is remote-first; this listing names SF)
+seat: out
+seat_note: "San Francisco, CA"
 opens: 2026-10-03
 closes: ""
 date_confidence: none-stated
@@ -22,9 +24,13 @@ packet: none
 cv_variant: AI FOUNDER
 sourced: 2026-10-04
 applied: ""
-revisit: 2026-11-01
+revisit: ""
+drop_reason: "location (Kenneth 10-16, NY only): seat is San Francisco, CA"
 ---
 
 # Affirm - Software Engineer Intern (Summer 2027)
 
 Pay as stated: $55.00/hr, $9,500/month. No class year, no deadline on the posting. Filed watch; see score_note.
+
+## Log
+- 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is San Francisco, CA per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.

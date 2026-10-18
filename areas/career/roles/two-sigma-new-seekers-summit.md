@@ -7,6 +7,8 @@ term: Academic year 2026-27 (summit event; feeds the internship pipeline)
 class_years: "\"first-and second-year undergraduates\" — stated first-party on twosigma.com/new-seekers-summit/"
 eligible: yes
 location: New York, NY
+seat: nyc
+seat_note: "New York, NY"
 opens: ""
 closes: ""
 date_confidence: estimated
@@ -168,3 +170,4 @@ bottleneck.**
 - 2026-10-01 — revisit: **not posted — held at `watch` 80.** `twosigma.com/new-seekers-summit/` re-fetched: eligibility unchanged (*"first-and second-year undergraduates"*), still no dates, deadline or registration link; the only contact remains `m&tcampus@twosigma.com` (recorded, not acted on — extro's lane). `careers.twosigma.com/events/SearchEvents` lists three events — *"Matcha and Mentors Brunch - Grace Hopper Conference 2026"* (Sep 21) and two University of Chicago quant-research coffee chat / meet-and-greet events (Oct 5) — **no New Seekers Summit**. Last eligible year and no notification mechanism, so the manual check is the safety net: `revisit: 2026-10-08`, then weekly.
 - 2026-10-07 — OUTCRY S&T insight sweep re-verify: first-party page re-fetched — eligibility unchanged ('first-and second-year undergraduates'), still no dates and no open/closed signal. Watch 80 holds; revisit moved 10-08 -> 11-01.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=buy-side (systematic quant fund; fits the 2026-10-08 opening to systematic/AI trading). Kept at watch. Apply ONLY through: Quantitative research (systematic trading). Buy-side call is OUTCRY's (keep), pending Kenneth.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).

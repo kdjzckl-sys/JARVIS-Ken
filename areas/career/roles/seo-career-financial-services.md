@@ -7,6 +7,8 @@ term: "Training + placement into partner-firm summer internships (rolling cohort
 class_years: "stated: none on the retrieved first-party homepage (\"recruits and prepares high-achieving undergraduates for summer internships\"; partner form refers to \"underserved undergraduates\"). Aggregator: first-years, sophomores, juniors; 3.2 GPA."
 eligible: "unclear"
 location: "US (NYC-heavy)"
+seat: nyc
+seat_note: "US, NYC-heavy: select New York"
 opens: ""
 closes: "rolling"
 date_confidence: "estimated"
@@ -45,3 +47,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 ## Log
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep. career.seo-usa.org homepage retrieved; eligibility and deadlines not on it. Watch 48, revisit 2026-11-10.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (page states no tracks). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (US, NYC-heavy: select New York).

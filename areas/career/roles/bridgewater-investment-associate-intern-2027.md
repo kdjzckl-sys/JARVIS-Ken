@@ -7,6 +7,8 @@ term: Eight weeks, summer 2027
 class_years: "stated: none - no graduation year, class year, GPA or work-authorization bar appears anywhere in the posting"
 eligible: unclear
 location: Westport, CT
+seat: ask
+seat_note: "Westport, CT (CT commuter ring)"
 opens: ""
 closes: ""
 date_confidence: stated
@@ -23,7 +25,8 @@ ats: ""
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: 2026-10-15
+revisit: 2026-11-01
+last_verified: 2026-10-16
 ---
 
 # Bridgewater Associates — Investment Associate Intern, 2027
@@ -64,3 +67,4 @@ year in writing.
   recorded rather than resolved**, because resolving it would require inferring an eligibility
   rule — which ROLE-SPEC forbids in both directions. `revisit: 2026-10-01`.
 - 2026-10-01 — revisit: **still live, still silent — held at `watch` 64.** Greenhouse posting re-fetched first-party: title *"Investment Associate Intern - 2027"*, *"Total compensation for this position is $71,000 for the 8-week internship ... In addition, our compensation package includes housing"*, and the embedded job JSON carries `"application_deadline":null` — no close date published. Still no class-year, graduation or GPA bar in the posting text. The form asks *"What year are you expected to graduate? If you have already graduated, please put your graduation year."* with a dropdown running 2030 back to 2018 — a generic form, **not** evidence of a gate in either direction, so the convention-blocked read stands. Form also asks *"Are you actively interviewing for Summer 2027 internships..."*. No packet below 70. `revisit: 2026-10-15` — rolling posting with no stated close; re-check it is still up.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=ask (Westport, CT (CT commuter ring)).

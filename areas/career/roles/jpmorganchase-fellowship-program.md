@@ -7,6 +7,8 @@ term: Summer — "five-week paid, full-time summer fellowship held in select JPM
 class_years: "\"All sophomore students who are interested in the JPMorganChase fellowship program, regardless of background, are welcome to apply.\""
 eligible: yes
 location: "\"select JPMorganChase offices\" — specific locations not published"
+seat: unverified
+seat_note: "'select JPMorganChase offices', not published"
 opens: ""
 closes: ""
 date_confidence: estimated
@@ -18,6 +20,8 @@ source_urls:
 lead_urls:
   - https://app.joinrunway.io/explore/job/cmhxz3jbv002ejp044cdc0ut2
   - https://prospectrockpartners.com/early-insight-programs-for-2027/
+  - https://blog.smu.edu/ecocareers/2025/11/19/jpmorgan-chase-2026-fellowship-program-cib-global-corporate-banking/banking-finance
+  - https://opportunitydesk.org/2025/12/10/jp-morgan-chase-fellowship-program-2026/
 crm_link: ""
 packet: none
 cv_variant: "S&T"
@@ -122,3 +126,5 @@ ask, not now against an unopened application.
 - 2026-08-24 - **Still no published application dates and still no direct requisition URL.** The page states only *"only locations where this program is currently open will be displayed"*, which means **the requisition is the calendar** - there is no announcement page to watch and no notification signup was found. Held unchanged at **78, `watch`**, check **2026-10-15**. Standing note reinforced: this is one of the three programmes that **expire with his sophomore year and never return** (with Two Sigma New Seekers Summit and HRT Inside HRT), so the 10-15 check is not routine.
 - 2026-10-07 — OUTCRY S&T insight sweep re-verify: first-party page re-fetched, still no locations, tracks or dates listed ('only locations where this program is currently open will be displayed'). New lead: aggregator mirror of the 2026 cycle shows a 'CIB - Global Markets Track' (NY) with grad window Dec 2027-Summer 2028 and 3.2 GPA, i.e. a Markets track existed last cycle. Aggregator estimates 2027 apps open ~Nov 2026, deadline ~mid-Jan 2027 (estimated, not first-party). Still watch; revisit moved 10-15 -> 11-01. This is the single highest-value JPM markets door for him — packet same day it posts.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (page does not confirm a Markets/S&T track). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.
+- 2026-10-15 - OUTCRY Lane B fork re-check (this was the file's flagged 10-15 date). **Not live.** (1) First-party program page re-read (HTTP 200): same text, "five-week paid, full-time summer fellowship", "All sophomore students ... are welcome to apply", no tracks, locations or dates. (2) JPMC Oracle careers REST (jpmc.fa.oraclecloud.com recruitingCEJobRequisitions, siteNumber CX_1001, public, no login) searched for "fellowship", "sophomore", "class of 2029", "markets sophomore", "2028", "summer analyst": **zero sophomore, fellowship or markets-insight requisitions**; the only "fellowship" hit is a Campus Recruiting Associate job. (3) Timing lead, aggregator only: last cycle's track reqs surfaced around 2025-11-19 (SMU blog, Global Corporate Banking track) and 2025-12-10, deadline Jan 12-13 2026. So the 2027 reqs most likely post mid-Nov to early Dec 2026. Nothing at JPM is actionable this month. Revisit stays 2026-11-01; re-run the CX_1001 "fellowship" query weekly from then. Packet same day a Markets track posts.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=unverified ('select JPMorganChase offices', not published).

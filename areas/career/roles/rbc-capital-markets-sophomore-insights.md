@@ -7,6 +7,8 @@ term: "Prior cycle: fall series (2024 cycle closed 9/22)"
 class_years: "No current first-party text."
 eligible: "unclear"
 location: "US"
+seat: unverified
+seat_note: "'US' only"
 opens: ""
 closes: ""
 date_confidence: "estimated"
@@ -46,3 +48,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Watch, re-check jobs.rbc.com weekly through October. CRM: blake-gwinn.md and izaac-brook.md (RBC CM New York).
 - 2026-10-07 — OUTCRY S&T insight sweep re-verify: rbccm.com campus page has no program content; jobs.rbc.com 'sophomore' search renders no listing to the fetcher (client-side shell). Aggregator: prior US deadline 2025-10-10, 2026 cycle 'October (expected)' — if it reposts it closes inside 21 days. Unconfirmed; revisit 2026-10-19 holds, check sooner if possible. CRM: blake-gwinn.md (Head of US Rates Strategy, RBC CM).
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (not posted; tracks unknown). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=unverified ('US' only).

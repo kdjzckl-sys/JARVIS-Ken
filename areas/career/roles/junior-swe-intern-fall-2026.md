@@ -7,6 +7,8 @@ term: Fall 2026
 class_years: "CORRECTED 2026-08-12 — NOT none. Posting states: \"Currently pursuing a degree in Computer Science, Software Engineering, or a related field\". No class year or graduation window is stated."
 eligible: yes
 location: New York City (on-site — posting states isRemote false)
+seat: nyc
+seat_note: "New York City on-site"
 opens: ""
 closes: ""
 date_confidence: stated
@@ -223,3 +225,4 @@ both sides of what they sell.
 - 2026-09-22 - **RE-VERIFIED, HELD.** Ashby board 200 / 21 jobs; ID
   `23ee686b-d305-4ac9-860d-16c99ddb4891` **`isListed: true`**, *"Software Engineering Intern - Fall 2026"*,
   New York City. 22 days stale before this check.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York City on-site).

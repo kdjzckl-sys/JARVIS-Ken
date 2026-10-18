@@ -7,6 +7,8 @@ term: not stated
 class_years: "Currently pursuing a B.S. or higher in Computer Science or a related technical field, graduating December 2027 or later"
 eligible: unclear
 location: New York, NY
+seat: nyc
+seat_note: "New York, NY"
 opens: 2026-09-24
 closes: ""
 date_confidence: stated
@@ -31,3 +33,4 @@ revisit: 2026-10-27
 
 ## Log
 - 2026-09-29 - sourced (research subagent fetched the first-party Ashby posting). Watch.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).

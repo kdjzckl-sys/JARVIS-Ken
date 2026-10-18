@@ -7,6 +7,8 @@ term: Summer 2027 (June 7 - August 13, 2027)
 class_years: "This program is open to rising undergraduate juniors only. You must be graduating in 2029!"
 eligible: yes
 location: New York, NY
+seat: nyc
+seat_note: "New York, NY"
 opens: 2026-09-23
 closes: rolling
 date_confidence: stated
@@ -120,3 +122,4 @@ Available June 7 - August 13, 2027, in New York for the full program. [Kenneth: 
 - 2026-09-30 - re-verified Oracle REST: req 6613 live, posted 2026-09-23, no end date. Packet built: draft -> ATS PASS (BUYSIDE-SELLSIDE, exit 0, 16.7% coverage, no keyword added) -> fresh-context review -> revised once. CRM path found: Savastano (met in person) - handed to extro as the single ask.
 - 2026-09-30 - reviewer: blocked two unsupported claims ("fixing the benchmark before seeing the answer", "refit at every step" - neither on the attached BUYSIDE-SELLSIDE page) - both cut; opening line now leads with his model instead of restating the posting; cut a generic line that also mislabelled the program as sophomore-year; skills answer now names statistics and LLM workflow design; PowerPoint flagged as his to confirm, not claimed.
 - 2026-10-01 — liveness spot-check: Oracle REST req 6613 returns 1 item, "2027 Portfolio Manager Summer Internship", ExternalPostedStartDate 2026-09-23, ExternalPostedEndDate null. Live; no close date.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).

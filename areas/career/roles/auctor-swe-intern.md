@@ -7,6 +7,8 @@ term: 10-12 weeks (season not stated)
 class_years: "stated: none"
 eligible: yes
 location: New York City — on-site 5 days/week
+seat: nyc
+seat_note: "New York City on-site"
 opens: ""
 closes: ""
 date_confidence: stated
@@ -228,3 +230,4 @@ No ask generated; extro is 23 drafts deep unsent.
 - 2026-09-22 - **RE-VERIFIED, HELD.** Ashby board 200 / 12 jobs; ID
   `9d67c881-3ca7-4616-a059-e94c03e19607` **`isListed: true`**, *"Software Engineering Intern"*, New York.
   **22 days since the last touch** - joint-stalest row on the undated surface, and clean.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York City on-site).

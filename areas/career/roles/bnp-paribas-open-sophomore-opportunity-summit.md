@@ -7,6 +7,8 @@ term: "Virtual two-day summit (prior cycle: January 14-15, 2026)"
 class_years: "UNVERIFIED for this cycle. Prior (2026) cycle, per search-snippet of first-party posting: 'current undergraduates at the sophomore level with a Winter 2027-Spring 2028 graduation date' — that was the class of 2028's cycle."
 eligible: "unclear"
 location: "Virtual (US)"
+seat: remote
+seat_note: "virtual"
 opens: ""
 closes: ""
 date_confidence: "estimated"
@@ -48,3 +50,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 ## Log
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep. group.bnpparibas job-offer pages 403 on fetch (both slugs); brochure PDF unreadable. Unverified, score 0, revisit 2026-11-15 (prior posting cycle ran ahead of a mid-January summit). Needs a human browser to read the -1 posting.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (Banking + Markets summit). Kept at unverified. Apply ONLY through: Global Markets.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual).

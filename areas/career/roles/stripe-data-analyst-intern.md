@@ -7,6 +7,8 @@ term: not stated
 class_years: "\"Enrolled in a quantitative Bachelor's or Master's degree program (e.g. Data Analytics, Statistics, Economics, Mathematics, etc.) with the expectation of graduating in December 2027 or spring/summer 2028\""
 eligible: no
 location: New York, Seattle, South San Francisco HQ
+seat: nyc
+seat_note: "New York, Seattle, South San Francisco: select New York"
 opens: 2026-10-01
 closes: ""
 date_confidence: stated
@@ -53,3 +55,4 @@ none — class-year blocked, watch.
 ## Log
 - 2026-10-01 — Sourced from bin/career/sweep.py lead. stripe.com/jobs is client-rendered; retrieved first-party via Greenhouse boards-api stripe/8194291 (HTTP 200, first_published 2026-10-01, title "Data Analyst, Intern"). Class-year blocked (Dec 2027 / spring-summer 2028 grads only). Watch at 35, revisit 2027-09-15 for the class-of-2029 edition.
 - 2026-10-02 - sweep MOVED: old search URL now redirects to `stripe.com/careers/listing/data-analyst-intern/8194291` (HTTP 200); Greenhouse API still lists 8194291. apply_url updated. Still class-blocked (Dec 2027 to 2028 grads); stays watch, revisit 2027-09-15.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, Seattle, South San Francisco: select New York).

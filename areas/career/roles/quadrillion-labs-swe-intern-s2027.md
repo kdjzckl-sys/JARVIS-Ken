@@ -7,6 +7,8 @@ term: Summer 2027
 class_years: "We prefer sophomores and juniors but are open to frosh. You must be a current undergraduate at a US or Canadian university."
 eligible: yes
 location: Midtown Manhattan, NYC — in-person 5 days/week
+seat: nyc
+seat_note: "Midtown Manhattan"
 opens: rolling
 closes: ""
 date_confidence: stated
@@ -356,3 +358,4 @@ nobody tells you.** Live since **2026-07-24 — 38 days.**
   > the prior week. It is fine. It was fine by luck, not by process, and `bin/career/undated.py` is the
   > process.
 - 2026-10-01 — liveness spot-check: Ashby posting-api job-board/quadrillion-labs still lists a4acc44c… "Software Engineering Intern (Summer 2027)", isListed true. Live; no close date published.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Midtown Manhattan).

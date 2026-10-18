@@ -7,6 +7,8 @@ term: Internship, no term stated — the form asks YOU for the start and end dat
 class_years: "\"You're pursuing a Bachelor's or Master's degree in Business, Economics, Information Systems, or a related field, or equivalent experience.\" - no class year, no graduation window, no work-authorization language"
 eligible: yes
 location: "Palo Alto - but isRemote: true, and \"Remote\" is a listed secondary location"
+seat: remote
+seat_note: "isRemote true; 'Remote' is a listed location"
 opens: 2026-07-29
 closes: ""
 date_confidence: stated
@@ -243,3 +245,4 @@ deliberate — the posting names HubSpot/Salesforce/Zapier/Airtable and he has u
   **Matched by ID, not by title, and that mattered:** the same board also lists a *"GTM Intern, Strategy &
   ..."* seat. Two near-identical intern titles on one board is precisely the shape of `les-00008`, where a
   lookalike requisition silently absorbs another's filing.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (isRemote true; 'Remote' is a listed location).

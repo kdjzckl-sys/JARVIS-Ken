@@ -7,6 +7,8 @@ term: "10–12 weeks, flexible start"
 class_years: "stated: none - no class year, degree or work-authorization language appears anywhere in the posting"
 eligible: yes
 location: Dumbo, Brooklyn - in-person
+seat: nyc
+seat_note: "Dumbo, Brooklyn"
 opens: 2026-04-23
 closes: ""
 date_confidence: stated
@@ -194,3 +196,4 @@ to the company, not a referral ask — extro is not involved.
 - 2026-09-22 - **RE-VERIFIED, HELD.** Ashby board 200 / 2 jobs; ID
   `406e99a2-51df-4229-adb9-451755691e77` **`isListed: true`**,
   *"Business Development Intern - Summer/Fall 2026"*, New York City.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Dumbo, Brooklyn).

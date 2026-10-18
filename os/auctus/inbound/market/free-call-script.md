@@ -37,7 +37,7 @@ Always offer two dated slots. Never "let me know". **Slots are Friday or Saturda
 | They say | Don't | Do |
 |---|---|---|
 | "Send me a proposal." | "Sure, I'll send it over." (fold) | "Happy to, but so I send the right one: is it [workflow A] or [B] you'd want fixed first?" Then put a 15-min review on the calendar to walk them through it. |
-| "Why pay for a diagnostic?" | Drop the price or give it away. | "Because the week produces the measured number and the instrumentation, and it's credited to the build. If the number comes back small, you've spent $2,499 instead of paying for a build you didn't need." |
+| "Why pay for a diagnostic?" | Drop the price or give it away. | "Because the week produces the measured number and the instrumentation, and it's credited to the build. And for my first three Diagnostics: if on day 7 the plan wasn't worth the fee, say so and I'll refund it in full." (Refund ratified by Kenneth 2026-10-17; first three Diagnostics only.) |
 | "We tried ChatGPT." | Defend AI. | "What did you try it on?" The answer is usually a chat window with no hook into their systems, which is exactly the gap. |
 | "Let me think about it / run it by my partner." | "No worries, get back to me." | "Makes sense. What would your partner need to see? Can we put 15 minutes on Friday or Saturday with both of you?" |
 

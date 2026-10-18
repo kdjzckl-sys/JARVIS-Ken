@@ -9,8 +9,9 @@ Auctus sells a call, so it measures appointments booked and closed. Alt. Ego sel
 
 | Auctus (Kenneth's brief) | Alt. Ego equivalent |
 |---|---|
-| 20 appointments on the calendar next week | **20 new people complete the Astra reveal**, Oct 19-25 |
-| Close 50% minimum, reach for 100% | **Close rate = reveal completes / intake starts at 50% or higher**, reaching for 100%. Last read: 6/15 = 40% (7 days to 10-07). |
+| 20 appointments on the calendar next week | **More traffic to www.alt-ego.org, week over week.** No fixed count. Kenneth, 10-17: "I wouldn't want to say 20 new reveals is my goal, more so generate more traffic to it & getting more people to complete the test." |
+| Close 50% minimum, reach for 100% | **More of that traffic completes the test.** Completion rate = reveal completes / intake starts, climbing toward 100%. Last read: 6/15 = 40% (7 days to 10-07). |
+| (new, Kenneth 10-17) | **UGC creator lane:** reach creators who promoted similar products, drove real traffic or revenue for them, and share the vision. Draft-only; Kenneth sends. |
 | Drop real estate (standing priority) | **No new features or worlds** (job feed, catalog expansion, brand labs) until a week hits 20 reveals. Parked, not killed. |
 | No pricing on the site; book the call, close on it | **The landing carries no numbers and one CTA**, "Start free" into the reveal (Kenneth, 10-16). The reveal is the close. |
 | Other seats grow the company | Three tracks run alongside the reveal goal: **Capital** (Founder's Playbook, deck, programs), **Reach** (Instagram), **App Store** (the native build, de-slopped) |
@@ -19,8 +20,9 @@ Auctus sells a call, so it measures appointments booked and closed. Alt. Ego sel
 
 | # | Number | Target Oct 19-25 | Source |
 |---|---|---|---|
-| 1 | New Astra reveal completes | **20** | `/api/events/funnel` via `os/altego/dashboard/snapshot.mjs` |
-| 2 | Close rate (completes / starts) | **at least 50%, reaching for 100%** | same |
+| 1 | Landings (traffic) and reveal completes, this week vs last | **up week over week** (last read 10-07: 42 landings, 6 completes) | `/api/events/funnel` via `os/altego/dashboard/snapshot.mjs` |
+| 2 | Completion rate (completes / starts) | **climbing toward 100%** (40% last read) | same |
+| 7 | UGC creator pilot | creator map + offer + drafts ready; starts and completes per creator tag (`kenneth-ep2NN`) once anything posts | `os/altego/csuite/ugc-creators/` + `via-readout.mjs` |
 | 3 | Reels posted by Kenneth | **5** (10-day test ep1-ep5) | `/posted` ground-truth store |
 | 4 | Starts per 1k **views**, by `?via=` tag (the instrument's unit, not reach) | read, no target (it's the test) | `via-readout.mjs` + `attribution/views.json` from IG Insights |
 | 5 | Capital packet | deck v1 + 2-min demo done by **Fri 10-24**; speedrun SR008 in by **Sun 10-26** (window closes Nov 1); YC W27 by **Thu 10-30** (deadline Nov 2) | `os/altego/vc-playbook/` |

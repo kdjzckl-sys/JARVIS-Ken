@@ -7,6 +7,8 @@ term: "\"How long is the commitment? You choose, totally up to you!\" — with a
 class_years: "\"You must be at least 18 years of age\" — not a student programme at all; no class year, no enrolment requirement, no graduation window"
 eligible: yes
 location: Anywhere — the four ambassador cities listed on the page are Bangalore, San Francisco, Florence and Tallinn
+seat: remote
+seat_note: "anywhere"
 opens: ""
 closes: rolling
 date_confidence: stated
@@ -301,3 +303,4 @@ address it is the thirty-day answer below, and it is addressed there.
   > *paraphrased* resume instead of the verbatim text layer. **The reviewer must be handed the
   > extracted PDF text, not a summary of it** — a summary silently converts every real claim it drops
   > into a fabrication finding, which costs a revision round and erodes trust in the gate.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (anywhere).

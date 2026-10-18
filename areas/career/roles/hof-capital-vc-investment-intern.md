@@ -7,6 +7,8 @@ term: Fall 2026 (stated duration "3 to 12 months")
 class_years: "stated: none — the posting states no class year, graduation window or year of study"
 eligible: yes
 location: New York / Remote — 1/2 Bond St, New York, NY 10012
+seat: nyc
+seat_note: "1/2 Bond St, New York (or remote)"
 opens: rolling
 closes: rolling
 date_confidence: stated
@@ -323,3 +325,4 @@ and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no re
   *(A token scan found the strings "expired." and "position is closed" in the raw HTML. Both are inert
   entries in Workstream's i18n translation dictionary, not live page state. Recorded so a future pass does
   not rediscover them and mis-read them as a closure.)*
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (1/2 Bond St, New York (or remote)).

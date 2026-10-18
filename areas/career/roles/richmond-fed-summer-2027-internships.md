@@ -2,11 +2,13 @@
 employer: Federal Reserve Bank of Richmond
 role: "Federal Reserve Summer Business 2027 Internship (R-0000033190) · Federal Reserve Summer Technical 2027 Internship (R-0000033194)"
 lane: fit-other
-status: open
+status: killed
 term: Summer 2027
 class_years: "Business req, verbatim: \"Pursuing degree or advanced certification.\" Technical req: the same, \"...with a STEM (Science, Technology, and Engineering, or Math) focused curriculum.\" NO CLASS-YEAR GATE IS STATED ON EITHER — recorded as stated: none, nothing inferred. Citizenship, verbatim: \"US Citizenship status required. Sponsorship is not available for this role.\" Richmond's own website separately says \"College sophomores, juniors, seniors or graduate students are invited to apply.\""
 eligible: yes
 location: Richmond, VA — "Onsite presence required."
+seat: out
+seat_note: "Richmond, VA"
 opens: 2026-08-27
 closes: rolling
 date_confidence: stated
@@ -24,7 +26,8 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-10-15
+revisit: ""
+drop_reason: "location (Kenneth 10-16, NY only): seat is Richmond, VA"
 ---
 
 # Federal Reserve Bank of Richmond — Summer 2027 Internships (Business · Technical)
@@ -113,3 +116,4 @@ honestly so it is never mistaken for a priority.**
   geography and one decision would flip it; **Richmond's gap is geography plus a weak career
   vector**, so it is an accurate 69 rather than a near-miss. Held `open` as a no-deadline fallback.
 - 2026-10-08 - revisit passed; still rolling, score 69 (<70, no packet owed). Re-dated.
+- 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Richmond, VA per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.

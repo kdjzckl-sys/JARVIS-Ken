@@ -7,6 +7,8 @@ term: rolling
 class_years: "All applicants must be 13 years of age or older."
 eligible: yes
 location: Global / remote
+seat: remote
+seat_note: "global / remote"
 opens: rolling
 closes: ""
 date_confidence: stated
@@ -297,3 +299,4 @@ a large round one.**
   for a sophomore.
   **No deadline is stated - and, recorded precisely, the page does not say "rolling" either.** `closes: ""`
   with nothing inferred in either direction. 22 days stale before this check.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (global / remote).

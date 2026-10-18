@@ -7,6 +7,8 @@ term: Summer 2027
 class_years: "stated: none — \"Bachelor's, Master's, or PhD student\" · \"Majoring in computer science, mathematics, physics, electrical engineering, or related fields\""
 eligible: yes
 location: New York (also Chicago)
+seat: nyc
+seat_note: "New York (also Chicago): select New York"
 opens: ""
 closes: ""
 date_confidence: stated
@@ -27,7 +29,8 @@ ats: "pass (2026-09-03) — hard checks pass; 50.0% keyword coverage, misses are
 reviewed: "2026-09-03"
 sourced: 2026-09-03
 applied: ""
-revisit: 2026-10-15
+revisit: 2026-11-01
+last_verified: 2026-10-16
 ---
 
 # Tower Research Capital — Quantitative Trader/Researcher Intern - Summer 2027
@@ -152,3 +155,4 @@ claim.
   drafted anyway per the Tier-1 instruction. ATS PASS on the S&T PDF. CRM: phil-mackintosh is
   a seminar guest, not a path. Not submitted.
 - 2026-09-03 — reviewer: no blocking claims; two soft overstatements fixed — '970+ verified targets' restored to 'NJ/NY targets', and '140 commits behind my consulting practice' corrected (the count includes his own tooling). Linux gap now disclosed alongside C++; simulator/hardware silence named; the generic 'why trading' answer rewritten against Tower's actual responsibilities.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York (also Chicago): select New York).

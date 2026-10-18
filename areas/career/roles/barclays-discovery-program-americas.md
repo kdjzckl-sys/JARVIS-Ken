@@ -7,6 +7,8 @@ term: "Two-part insight series (prior cycle: Nov + Dec)"
 class_years: "\"The Discovery Programme is an opportunity open to students that are two years away from graduation.\" (first-party hub, stale prior-cycle copy)"
 eligible: "unclear"
 location: "New York (virtual per lead)"
+seat: remote
+seat_note: "virtual"
 opens: ""
 closes: ""
 date_confidence: "estimated"
@@ -46,3 +48,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Watch, revisit 2026-10-20. The hub still shows prior-cycle copy ('2027 internship').
 - 2026-10-07 — OUTCRY S&T insight sweep re-verify: hub unchanged — still links the 2025 req 87270904032 for all regions, no dates, 'two years away from graduation', '2027 internship' copy. No new Americas req. Watch 45, revisit 2026-10-20 holds.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (prior-cycle copy only; tracks unknown). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual).

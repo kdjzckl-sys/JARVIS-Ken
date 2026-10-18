@@ -7,6 +7,8 @@ term: Summer 2027 — "10 week program, starting June 7th, 2027 - August 13th, 2
 class_years: "stated: none — this requisition states no class year or graduation window, but see the eligibility note: Virtu's sibling SWE requisition DOES state one"
 eligible: unclear
 location: New York — on-site
+seat: nyc
+seat_note: "New York on-site"
 opens: ""
 closes: "stated: none"
 date_confidence: stated
@@ -21,7 +23,8 @@ packet: none
 cv_variant: "S&T"
 sourced: 2026-08-11
 applied: ""
-revisit: 2026-10-15
+revisit: 2026-11-01
+last_verified: 2026-10-16
 ---
 
 # Virtu Financial — 2027 Internship - Quantitative Researcher (Undergrad)
@@ -102,3 +105,4 @@ saturated at 23 drafts unsent.
   absent and he has done the C++/probability prep with `belfort`, it becomes a legitimate
   low-cost swing. No CRM path.
 - 2026-10-01 — revisit: **class-year line still absent from the req text — but the form tightens the read; held at `watch`, trimmed 65 → 60.** Greenhouse posting re-fetched first-party and live: *"2027 Internship - Quantitative Researcher (Undergrad)"*, *"10 week program, starting June 7th, 2027 - August 13th, 2027 (with flexibility if needed)"*, *"$5,000 - $5,800 weekly"*, then *"an online programming test will be emailed to you via Hackerrank"*; no deadline. No class year in the description. **The application form**, though, asks *"What is your expected graduation year (of the degree you're currently pursuing)?"* (options 2026–2030) and, as a required question, *"Will you be ready for full-time employment in 2028?"* — a June 2029 graduate answers **No**. A class-of-2028 signal in the form, not a stated bar, so per the prior rule it is not killed; it does lower the odds the silence is an invitation. Still conditional on C++/probability prep with `belfort`. `revisit: 2026-10-15`.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York on-site).

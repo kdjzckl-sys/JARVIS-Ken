@@ -7,6 +7,8 @@ term: "Sophomore programs (one common application, three programs) — cycle dat
 class_years: "Prior cycle (search snippet of the first-party Yello req): enrolled at an accredited U.S. university, graduating December 2027-June 2028 — the class of 2028's cycle. First-party req as retrieved shows no window: \"Registration is closed for this job\"."
 eligible: "unclear"
 location: "US (St. Petersburg FL / NY per prior cycle; not stated on retrieved req)"
+seat: unverified
+seat_note: "not stated on the retrieved page"
 opens: ""
 closes: ""
 date_confidence: "estimated"
@@ -47,3 +49,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 ## Log
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep. First-party Yello req retrieved: 'Sophomore Opportunities', 'Registration is closed for this job'. raymondjames.com sophomore page timed out (one attempt, skipped). Watch 44, revisit 2026-11-15.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (program list not published). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=unverified (not stated on the retrieved page).

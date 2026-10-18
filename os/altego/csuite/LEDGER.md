@@ -26,6 +26,17 @@ Sources: `os/altego/HANDOFF-2026-10-16-landing-reels.md`, `os/altego/MEMORY.md`,
 | R5 | D1/D7 by cohort can't be queried yet | maybach → PRISM | OPEN | Confirm signup timestamps + per-day activity are queryable. YC/speedrun ask for it. |
 | R6 | Live carry attestation offers nobody (`HOUSE_MEMBERS = [You]` outside demo) | CTO (ANVIL) | OPEN | Fold into the App Store pass |
 
+> **Goal reframed by Kenneth, 10-17:** traffic up and more completions. There's no fixed "20 reveals". Pace checks in `cmo-plan.md` / `coo-plan.md` that say "20" now read as direction, not as a target.
+
+## UGC creators (CMO), new lane, Kenneth 10-17
+
+| # | Thread | Owner | Status | Next action |
+|---|---|---|---|---|
+| U1 | Creator map: people who promoted comparable products (personality tests, self-improvement and identity apps, student life), with evidence of traffic or revenue, vision fit, and a public business contact | ferrari | IN FLIGHT | Saved to `os/altego/csuite/ugc-creators/` |
+| U2 | Offer structure + pilot budget (no revenue, no entity) | ferrari proposes → **Kenneth decides budget** | OPEN | Flat fee vs per-completion bounty vs founding-creator, 5-creator pilot |
+| U3 | Outreach drafts (email first; a DM only where the bio invites one) | ferrari → midas polishes → Kenneth sends | OPEN | Draft-only |
+| U4 | Per-creator tracking via reserved `kenneth-ep2NN` tags (no code change) | PRISM | OPEN | Kill/keep rule set before anything posts |
+
 ## Reach (CMO / Content / Production)
 
 | # | Thread | Owner | Status | Next action |

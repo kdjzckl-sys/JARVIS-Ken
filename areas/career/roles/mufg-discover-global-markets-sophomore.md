@@ -7,6 +7,8 @@ term: "Virtual discovery session for sophomores (prior cycle: January 27, 2026, 
 class_years: "UNVERIFIED. Prior cycle per school career-center listings: 'sophomore-year undergraduates interested in Global Markets who do not require work sponsorship' — feeding the 2027 Summer Intern Program (class of 2028)."
 eligible: "unclear"
 location: "Virtual"
+seat: remote
+seat_note: "virtual"
 opens: ""
 closes: ""
 date_confidence: "estimated"
@@ -47,3 +49,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 ## Log
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep from school career-center listings (Rutgers, UNC). No first-party page found in one search. Unverified, revisit 2026-12-15.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=st (Global Markets-only session). Kept at unverified. Apply ONLY through: Global Markets.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual).

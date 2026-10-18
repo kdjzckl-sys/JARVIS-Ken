@@ -114,6 +114,9 @@ try {
             foreach ($f in @(& git diff --cached --name-only --diff-filter=ACMR)) {
                 if (-not $f) { continue }
                 if ($textExt -notcontains [System.IO.Path]::GetExtension($f).ToLower()) { continue }
+                # Scraped raw pages under runtime/ carry bare CRs from the source site. That isn't
+                # corruption, and holding them filed a P1 per scrape run (2026-10-17: 7 of 44 holds).
+                if ($f -like 'runtime/*' -and $f.ToLower().EndsWith('.html')) { continue }
                 $full = Join-Path $repo $f
                 if (-not (Test-Path -LiteralPath $full -PathType Leaf)) { continue }
                 if ((Get-Item -LiteralPath $full).Length -gt 5MB) { continue }
