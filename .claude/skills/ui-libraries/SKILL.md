@@ -11,7 +11,7 @@ Five layers, built to answer two questions: **what should I use**, and **how do 
 |---|---|---|---|
 | **Patterns** | `patterns/` + `recipes/` | 18 patterns, 18 tested recipes | How do I build *this component*: the APG contract, the numbers, how the best libraries differ, one recipe that passes the harness |
 | **Platform** | `references/platform-*.md` | 4 | What the browser gives me for free, from which engine version, against Alt. Ego's iOS 15.0 floor |
-| **Systems** | `systems/` | 5 | What every library agrees on: the iOS floor, motion, sizing and type, accessibility, licenses and sizes |
+| **Systems** | `systems/` | 6 | What every library agrees on: **the canonical theme**, the iOS floor, motion, sizing and type, accessibility, licenses and sizes |
 | **Libraries** | `references/` | 40 | Can I adopt it, what do I steal, what's the license |
 | **Verification** | `recipes/run.mjs`, `recipes/mutate.mjs`, `tools/bcd.py` | 3 tools | Which claims ran, where, and passed |
 

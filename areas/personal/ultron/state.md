@@ -55,3 +55,4 @@
 - 2026-10-08 14:08 | [audit mode] Mini-audit (Wire 2): the attack class 'streamlit-client-deliverable | slug: audit-mode-mini-audit-wire-2-the-attack-class-st
 - 2026-10-13 05:51 | [audit mode] Mini-audit (Wire 2): the attack class 'webhook-signature-verificati | slug: audit-mode-mini-audit-wire-2-the-attack-class-we
 - 2026-10-14 17:16 | [audit mode] Mini-audit (Wire 2): the attack class 'aead-envelope-encryption-sec | slug: audit-mode-mini-audit-wire-2-the-attack-class-ae
+- 2026-10-18 17:37 | [audit mode] Mini-audit (Wire 2): the attack class 'revocation-rolling-jwt-sessi | slug: audit-mode-mini-audit-wire-2-the-attack-class-re
