@@ -36,7 +36,7 @@ for (const id of deck.order) {
   html = html.replace(/data-crop="[\d.]+ ([\d.]+%) ([\d.]+%)" style="/g, (m, x, y) => `style="object-position:${x} ${y};`);
   const tmp = path.join(OUT, '_' + id + '.html');
   fs.writeFileSync(tmp, `<!doctype html><html><head><meta charset="utf-8">${fonts}<style>${css}</style></head><body>${html}</body></html>`);
-  await page.goto('file:///' + tmp.split(path.sep).join('/'), { waitUntil: 'networkidle' });
+  await page.goto('file:///' + tmp.split(path.sep).join('/'), { waitUntil: 'load', timeout: 90000 });
   await page.evaluate(async () => { for (const f of ['Michroma', 'Inter Tight']) { await document.fonts.load(`32px "${f}"`); await document.fonts.load(`500 32px "${f}"`); await document.fonts.load(`600 32px "${f}"`); } });
   // overflow audit: any text element whose content box spills past the slide's safe area
   const issues = await page.evaluate(() => {

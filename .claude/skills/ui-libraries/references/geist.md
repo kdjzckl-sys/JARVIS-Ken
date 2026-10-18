@@ -1,6 +1,6 @@
 # Vercel Geist — monochrome, role-numbered tokens for dense developer UI
 
-> Verified 2026-10-16 · fonts: npm `geist@1.8.1` (peer `next >=13.2.0`) · fonts: SIL Open Font License 1.1 (repo + package.json both say so) · **Public:** the docs at vercel.com/geist (token names, step roles, type class names, material names + radii) and the font family (github.com/vercel/geist-font, npm `geist`). **Not publicly installable:** the intro page says components "are published as `@vercel/geistcn`" and assets as `@vercel/geistcn-assets`, but `unpkg.com/@vercel/geistcn/package.json` returned **404** on 2026-10-16, i.e. it does not resolve on the public npm registry (private/internal scope; license unstated). Token CSS values and the `text-*` / `material-*` implementations are not published either. No hex/hsl/oklch value appears on the colors page; every value below is either quoted from a source or marked as an approximation.
+> Verified 2026-10-18 · fonts: npm `geist@1.8.1` (registry `latest` re-checked 2026-10-18; peer `next >=13.2.0`) · fonts: SIL Open Font License 1.1 (repo + registry both say so) · **Public:** the docs at vercel.com/geist (token names, step roles, type class names, material names + radii) and the font family (github.com/vercel/geist-font, npm `geist`). **Not publicly installable:** the intro page says components "are published as `@vercel/geistcn`" and assets as `@vercel/geistcn-assets`, but `unpkg.com/@vercel/geistcn/package.json` returned **404** on 2026-10-16 (not re-fetched; the Grid docs page, re-read 2026-10-18, still imports from `@vercel/geistcn/components`). **Color values are NOT published in the docs text** (no hex/hsl/oklch on the colors page), but they ARE observed in the site's shipped CSS (the three stylesheets linked from vercel.com/geist/colors; see Color). Those are labelled "observed-from-site-CSS": real, current as of 2026-10-18, not a documented contract, can change without notice. The `text-*` / `material-*` implementations are not published.
 
 ## Philosophy in 5 lines
 1. Gray does almost all the work; color is reserved for meaning (status, links, focus), never decoration.
@@ -11,7 +11,7 @@
 
 ## Token architecture (real names, e.g. gray-100…1000 scale, background-100/200)
 Scales listed on vercel.com/geist/colors: `backgrounds`, `gray`, `gray-alpha`, `blue`, `red`, `amber`, `green`, `teal`, `purple`, `pink`.
-CSS variable naming seen on the page: `var(--ds-gray-100)` … `var(--ds-gray-1000)`, `var(--ds-background-100)`, `var(--ds-background-200)`. The page only displayed variable names for gray and backgrounds; that the other scales follow the same `--ds-<scale>-<step>` pattern is an inference (UNVERIFIED, but consistent).
+CSS variable naming seen on the page: `var(--ds-gray-100)` … `var(--ds-gray-1000)`, `var(--ds-background-100)`, `var(--ds-background-200)`. The rendered docs text only names gray and backgrounds, but the page HTML (fetched 2026-10-18) references `--ds-blue-100…1000`, `--ds-amber-100…1000`, `--ds-gray-alpha-100…1000`, plus `--ds-focus-color`, `--ds-focus-ring`, `--ds-contrast-fg`, `--ds-shadow-border`, `--ds-shadow-border-small`. So the `--ds-<scale>-<step>` pattern is verified for blue and amber (observed-from-site-CSS/HTML); red/green/teal/purple/pink follow by the same pattern but were not individually grepped.
 Three layers, in practice:
 - **Primitive ramp** — `--ds-<hue>-100…1000` (10 steps per hue, step = role).
 - **Surface** — `--ds-background-100` (Background 1, "Default element background") and `--ds-background-200` (Background 2, "Secondary background").
@@ -41,7 +41,24 @@ Usage rules quoted from the page:
 - Borders: solid gray by default; the matching gray-alpha step only when the edge must blend with its surface.
 - "P3 colors are used on supported browsers and displays."
 
-Light/dark: the colors page does not mention themes. Vercel's product UI ships both, and the step-role design only works if each step is re-valued per theme (100 is always "background", 1000 always "primary text"). Real values: **not published** on the page fetched. UNVERIFIED.
+Light/dark: the colors page text does not mention themes, but the shipped CSS does: values are re-declared per theme under `.dark, .dark-theme, .invert-theme` (dark) and the default/`.light-theme` block (light), and each solid step is stored as `--ds-<scale>-<step>-value: H, S%, L%` consumed as `hsla(var(--ds-gray-100-value), 1)`. Gray is pure neutral (hue 0, sat 0%). **Observed-from-site-CSS (not published docs), 2026-10-18** (hex = this file's conversion of the lightness):
+
+| Step | Light L% (hex) | Dark L% (hex) |
+|---|---|---|
+| background-100 | 100 (#ffffff) | 4 (#0a0a0a) |
+| background-200 | 98 (#fafafa) | 0 (#000000) |
+| gray-100 | 95 (#f2f2f2) | 10 (#1a1a1a) |
+| gray-200 | 92 (#ebebeb) | 12 (#1f1f1f) |
+| gray-300 | 90 (#e6e6e6) | 16 (#292929) |
+| gray-400 | 92 (#ebebeb) | 18 (#2e2e2e) |
+| gray-500 | 79 (#c9c9c9) | 27 (#454545) |
+| gray-600 | 66 (#a8a8a8) | 53 (#878787) |
+| gray-700 | 56 (#8f8f8f) | 56 (#8f8f8f) |
+| gray-800 | 49 (#7d7d7d) | 49 (#7d7d7d) |
+| gray-900 | 30 (#4d4d4d) | 63 (#a1a1a1) |
+| gray-1000 | 9 (#171717) | 93 (#ededed) |
+
+Gray-alpha is stored as literal 8-digit hex: light `#0000000d / 14 / 1a / 14 / 36 / 57 / 70 / 82 / b3 / e8` (steps 100-1000), dark `#ffffff0f / 17 / 21 / 24 / 3d / 82 / 8a / 78 / 9c / eb`. Blue-700 appears as `#0070f7`/`#0071f6` with `oklch(57.61% .2321 258.23)` / `.2508` (P3) and `lab()` variants in the P3 `@media` blocks; `--ds-focus-color` is blue-700 (blue-900 in the other theme) and `--ds-focus-ring` is `0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-focus-color)`. Other hues' ramps were not extracted. Note: the approximate token block below pre-dates this and differs slightly (e.g. gray-300 light, gray-400, gray-600/900 dark); prefer the table above if you want Geist-exact grays.
 
 ## Type scale (real classes/sizes like text-heading-*/text-label-*/text-copy-*), Spacing/grid, Radius, Materials/elevation
 Class names quoted from vercel.com/geist/typography. The number is the font size in px (inferred from naming; the page gives no explicit size, line-height, weight or tracking: it says the classes pre-set those "based on the Geist Core Figma system").
@@ -66,8 +83,8 @@ Radius and materials, quoted from vercel.com/geist/materials:
 | `material-modal` | Floating | Further lift | 12px |
 | `material-fullscreen` | Floating | Biggest lift | 16px |
 
-Radius therefore collapses to three values: **6 / 12 / 16**. Shadow and border values are not published (UNVERIFIED).
-Spacing/grid: not verified this run (Geist has a grid page; values not fetched). UNVERIFIED.
+Radius therefore collapses to three values: **6 / 12 / 16**. Shadow and border values are not in the materials docs page (re-read 2026-10-18: radii and qualitative descriptions only). They are observable in site CSS (observed-from-site-CSS, 2026-10-18): `--ds-shadow-border-base: 0 0 0 1px #00000014` (light) / `#ffffff25` (dark); `--ds-shadow-small: 0px 1px 2px #00000029` (one theme) / `0px 2px 2px #0000000a` (other); `--ds-shadow-menu: border-base, 0px 1px 1px #00000005, 0px 4px 8px -4px #0000000a, 0px 16px 24px -8px #0000000f, background-border`; `--ds-shadow-modal: border-base, 0px 1px 1px #00000005, 0px 8px 16px -4px #0000000a, 0px 24px 32px -8px #0000000f, background-border`; `--ds-shadow-background-border: 0 0 0 1px var(--ds-background-200)`. Borders are done as 1px box-shadow rings, not `border`. Which small-shadow value belongs to light vs dark was not resolved.
+Spacing: no spacing page exists (intro page foundation list: Colors, Typography, Materials, Grid, Icons, Typeface; verified 2026-10-18). Grid (vercel.com/geist/grid) documents the `GridSystem`/`GridCell` component from `@vercel/geistcn/components` (responsive `sm`/`md`/`lg` column props, `guideWidth={1}`), and publishes no gutter values or CSS variables. There is no published spacing scale.
 
 ## Motion
 Nothing about motion was published on the pages fetched. No durations, easings or springs are verified. Treat any "Geist motion token" you see quoted elsewhere as UNVERIFIED. House default for a Geist-style UI: short (150–200ms), ease-out, color/opacity/shadow only, and nothing at all under `prefers-reduced-motion`. That is a recommendation, not Geist.
