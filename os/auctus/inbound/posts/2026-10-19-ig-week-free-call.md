@@ -15,7 +15,9 @@ Bio:
 > Owner-run businesses, any industry. NY · NJ · CT first.
 > Free 20-min calls on Fridays and Saturdays ↓
 
-Link: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=instagram&utm_medium=bio&utm_campaign=ig-bio-free-call-w43
+Link: https://auctussystemsops.com/?utm_source=instagram&utm_medium=bio&utm_campaign=ig-bio-free-call-w43
+
+(Kenneth 10-18: the bio link goes to the NEW site, replacing the old link. Set it only AFTER the site branch is pushed, or it shows the old page. The homepage passes the UTM through to its booking button, so bookings from the bio stay attributed to `ig-bio-free-call-w43`. Instagram's API can't edit a bio, so this is a manual change in the app: Edit profile → Links.)
 
 No price. Not "automation agency". Not "websites".
 
@@ -33,7 +35,7 @@ No price. Not "automation agency". Not "websites".
 
 **The keyword outro problem (unchanged from 10-09):** each reel's outro promises "the trigger, the match rule, and the agent that runs it" to commenters. None of that exists. Anyone who comments the keyword gets this reply instead (Kenneth, by hand, a DM):
 
-> Thanks for the comment. I haven't packaged that one as a download yet. Here's the one-page version of where I'd start: {Tuesday Test Google Doc link}. If you'd rather look at your own billing with me, I have free 20-minute calls this Friday and Saturday: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=instagram&utm_medium=bio&utm_campaign=ig-bio-free-call-w43
+> Thanks for the comment. I haven't packaged that one as a download yet. Here's the one-page version of where I'd start: https://auctussystemsops.com/tuesday-test?utm_source=instagram&utm_medium=dm&utm_campaign=course-tuesday-test. If you'd rather look at your own billing with me, I have free 20-minute calls this Friday and Saturday, and the booking link is on that page.
 
 ### LOG
 

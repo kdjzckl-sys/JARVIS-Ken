@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dialog recipe</title>
+<!--
+  Pattern atlas recipe: modal dialog + alertdialog (patterns/dialog.md is the write-up).
+  Feature-detection ladder:
+    1. 'showModal' in HTMLDialogElement.prototype  -> native showModal(): top layer, page inert, native Esc (cancel).
+    2. no showModal, 'inert' in HTMLElement.prototype -> <dialog open> as a fixed overlay + role/aria-modal + inert siblings.
+    3. neither (iOS 15.0-15.3)                       -> same overlay + aria-hidden siblings. The Tab loop below runs on every path.
+  Every path: own Tab/Shift+Tab loop (WebKit's default Tab order is not trusted), own Esc, explicit focus return
+  to the trigger (WebKit does not focus a <button> on click, so native restore lands on <body>), position:fixed
+  body scroll lock (iOS), JS-driven exit via [data-closing], @starting-style enter as pure enhancement.
+  No network. No colors that need iOS > 15 (no oklch / color-mix / light-dark).
+-->
+<style>
+:root {
+  --w-accent: #9D7FFF;            /* Astra. Higher-Self #6FE2FF, Brotherhood #E8B84B via [data-world] */
+  --on-accent: #0B0B12;           /* text on any of the three accents (all light): >= 6.4:1 */
+  --bg: #0B0B12;
+  --surface: #171625;
+  --surface-2: #211F33;
+  --text: #ECEAF6;
+  --muted: #A9A6BF;
+  --line: rgba(236, 234, 246, 0.14);
+  --danger: #FF6B7A;              /* semantic destructive fill, not a world color; #0B0B12 on it ~7:1 */
+  --scrim: rgba(5, 5, 10, 0.72);
+  --radius: 20px;
+  --dur-in: 240ms;                /* enter */
+  --dur-out: 180ms;               /* exit is shorter than enter */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  color-scheme: dark;
+}
+:root[data-world="higher"] { --w-accent: #6FE2FF; }
+:root[data-world="brotherhood"] { --w-accent: #E8B84B; }
+
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+html.is-scroll-locked { overflow: hidden; }
+
+main {
+  max-width: 40rem; margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left));
+}
+h1 { font-size: 24px; line-height: 32px; margin: 8px 0 4px; }
+.lede, .note { color: var(--muted); margin: 0 0 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 16px 0; }
+.card h2 { font-size: 16px; margin: 0 0 4px; }
+.card p { margin: 0; color: var(--muted); }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: var(--text); }
+
+/* ---------- controls: every target >= 48x48 ---------- */
+.btn {
+  min-width: 48px; min-height: 48px; padding: 0 20px; box-sizing: border-box;
+  font: inherit; font-weight: 600; color: var(--text);
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.btn--accent { background: var(--w-accent); border-color: transparent; color: var(--on-accent); }
+.btn--danger { background: var(--danger); border-color: transparent; color: var(--on-accent); }
+.btn--icon { width: 48px; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border-color: transparent; }
+.btn[aria-pressed="true"] { border-color: var(--w-accent); }
+.field label { display: block; font-size: 14px; line-height: 20px; margin: 0 0 6px; color: var(--muted); }
+.field input {
+  box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 14px;
+  font: inherit; font-size: 16px;   /* < 16px makes iOS zoom the page on focus */
+  color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+}
+.btn:focus-visible, .field input:focus-visible { outline: 2px solid var(--w-accent); outline-offset: 2px; }
+@supports not selector(:focus-visible) {          /* :focus-visible is Safari 15.4; iOS 15.0-15.3 get :focus */
+  .btn:focus, .field input:focus { outline: 2px solid var(--w-accent); outline-offset: 2px; }
+}
+@media (forced-colors: active) {
+  .btn:focus-visible, .field input:focus-visible { outline-color: Highlight; }
+  .btn { border-color: ButtonText; }
+  .dlg__panel { border-color: CanvasText; }
+}
+
+/* ---------- the dialog ----------
+   The <dialog> element is a full-viewport transparent FRAME that paints the scrim; the .dlg__panel is the
+   visible surface. Why: (1) a tap on the frame is a backdrop tap on every path (::backdrop does not exist on
+   iOS 15.0-15.3), (2) the frame catches taps that aria-hidden alone would let through, (3) tall content
+   scrolls inside the frame with overscroll containment. */
+.dlg {
+  position: fixed; inset: 0; z-index: 1000;          /* z-index only matters on the fallback path */
+  width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0;
+  box-sizing: border-box;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: var(--scrim); color: var(--text);
+  overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+}
+.dlg:not([open]) { display: none; }                  /* required on iOS 15.0-15.3, where <dialog> is an unknown inline element */
+.dlg[open] { display: block; }
+.dlg::backdrop { background: transparent; }          /* the frame paints the scrim; one layer, one fade */
+.dlg__panel {
+  position: relative; box-sizing: border-box;
+  width: 100%; max-width: 28rem;
+  margin: 6vh auto 16px;                               /* upper third: stays clear of the soft keyboard */
+  padding: 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+.dlg__panel:focus { outline: none; }                 /* tabindex=-1 last-resort focus target */
+.dlg__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin: -8px -12px 0 0; }
+.dlg__title { font-size: 20px; line-height: 28px; font-weight: 650; margin: 10px 0 0; }
+.dlg__desc { margin: 8px 0 16px; color: var(--muted); }
+.dlg__actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; margin-top: 20px; }
+
+/* motion: enter = @starting-style (no-op below Safari 17.5, the panel just appears);
+   exit = [data-closing] set by JS, then close() on transitionend (works on iOS 15). */
+@media (prefers-reduced-motion: no-preference) {
+  .dlg { transition: opacity var(--dur-in) var(--ease-out); }
+  .dlg__panel { transition: opacity var(--dur-in) var(--ease-out), transform var(--dur-in) var(--ease-out); }
+  .dlg[data-closing] { opacity: 0; transition-duration: var(--dur-out); transition-timing-function: var(--ease-in); }
+  .dlg[data-closing] .dlg__panel {
+    opacity: 0; transform: translateY(8px) scale(0.98);
+    transition-duration: var(--dur-out); transition-timing-function: var(--ease-in);
+  }
+  @starting-style {
+    .dlg[open] { opacity: 0; }
+    .dlg[open] .dlg__panel { opacity: 0; transform: translateY(16px) scale(0.98); }
+  }
+  .dlg__panel.is-nudged { animation: dlg-nudge 180ms var(--ease-out); }
+  @keyframes dlg-nudge { 50% { transform: scale(1.02); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dlg, .dlg__panel { transition: none; animation: none; }   /* no transform, no fade: JS closes at once */
+}
+</style>
+</head>
+<body>
+<main id="app">
+  <h1>Dialog + alertdialog</h1>
+  <p class="lede">Modal dialog (backdrop tap dismisses) and a destructive alertdialog (backdrop tap does not; the safe button takes focus).</p>
+  <p class="note">Path: <code id="path" data-test="path">detecting</code></p>
+
+  <div class="row">
+    <button type="button" class="btn btn--accent" data-open="dlg-edit" data-test="open-dialog">Rename world</button>
+    <button type="button" class="btn btn--danger" data-open="dlg-delete" data-test="open-alert">Delete world</button>
+  </div>
+  <p class="note" id="result" role="status" aria-live="polite" data-test="result"></p>
+
+  <div class="row" role="group" aria-label="World accent">
+    <button type="button" class="btn" data-world="" aria-pressed="true">Astra</button>
+    <button type="button" class="btn" data-world="higher" aria-pressed="false">Higher-Self</button>
+    <button type="button" class="btn" data-world="brotherhood" aria-pressed="false">Brotherhood</button>
+  </div>
+
+  <section class="card"><h2>Scroll lock</h2><p>Scroll this page, then open a dialog. The page must not move behind it on iOS, and must land at the same offset after close.</p></section>
+  <section class="card"><h2>Focus</h2><p>Tab and Shift+Tab cycle inside the open dialog. Esc closes both. Focus returns to the button that opened it, in WebKit too.</p></section>
+  <section class="card"><h2>Backdrop</h2><p>Tap the dim area: the rename dialog closes, the delete alert stays and nudges. A text selection dragged from the panel onto the scrim does not count as a tap.</p></section>
+  <section class="card"><h2>Re-tint</h2><p>Switch world above: the Save button and the focus ring follow <code>--w-accent</code>.</p></section>
+  <section class="card"><h2>Floor</h2><p>On iOS 15.0-15.3 there is no showModal and no inert: the same markup runs as a fixed overlay with aria-hidden on the page behind it.</p></section>
+  <section class="card"><h2>Filler</h2><p>Enough content to make the page scroll at phone height, so the lock has something to lock.</p></section>
+</main>
+
+<dialog id="dlg-edit" class="dlg" data-kind="dialog" data-test="dialog-frame"
+        aria-labelledby="dlg-edit-title" aria-describedby="dlg-edit-desc">
+  <div class="dlg__panel" tabindex="-1" data-test="dialog-surface">
+    <div class="dlg__head">
+      <h2 class="dlg__title" id="dlg-edit-title">Rename this world</h2>
+      <button type="button" class="btn btn--icon" data-close="cancel" aria-label="Close" data-test="dialog-close">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+    </div>
+    <p class="dlg__desc" id="dlg-edit-desc">The name shows on your profile and in Brotherhood.</p>
+    <div class="field">
+      <label for="world-name">World name</label>
+      <input id="world-name" type="text" value="Astra" autocomplete="off" data-autofocus data-test="dialog-input">
+    </div>
+    <div class="dlg__actions">
+      <button type="button" class="btn" data-close="cancel" data-test="dialog-cancel">Cancel</button>
+      <button type="button" class="btn btn--accent" data-close="save" data-test="dialog-save">Save</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-delete" class="dlg" role="alertdialog" data-kind="alert" data-test="alert-frame"
+        aria-labelledby="dlg-delete-title" aria-describedby="dlg-delete-desc">
+  <div class="dlg__panel" tabindex="-1" data-test="alert-surface">
+    <h2 class="dlg__title" id="dlg-delete-title">Delete this world?</h2>
+    <p class="dlg__desc" id="dlg-delete-desc">Your entries and streaks in it are removed. This cannot be undone.</p>
+    <div class="dlg__actions">
+      <button type="button" class="btn" data-close="cancel" data-autofocus data-test="alert-cancel">Cancel</button>
+      <button type="button" class="btn btn--danger" data-close="delete" data-test="alert-delete">Delete world</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var NATIVE = typeof HTMLDialogElement === 'function' && 'showModal' in HTMLDialogElement.prototype;
+  var HAS_INERT = 'inert' in HTMLElement.prototype;
+  var root = document.documentElement;
+  var pathEl = document.getElementById('path');
+  pathEl.textContent = NATIVE ? 'native showModal()' : (HAS_INERT ? 'fallback: overlay + inert' : 'fallback: overlay + aria-hidden + trap');
+
+  var FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  var cur = null;      // the open dialog's state; one modal at a time
+  var lockY = 0;
+
+  function tabbables(panel) {
+    return Array.prototype.filter.call(panel.querySelectorAll(FOCUSABLE), function (el) {
+      return el.getClientRects().length > 0;
+    });
+  }
+  function focusInitial(s) {
+    var el = s.panel.querySelector('[data-autofocus]') || tabbables(s.panel)[0] || s.panel;
+    el.focus();
+  }
+
+  /* iOS scroll lock: overflow:hidden on <html>/<body> does not stop the WKWebView main scroller from
+     moving under a touch, so pin <body> with position:fixed at -scrollY and restore the offset on close. */
+  function lockScroll() {
+    lockY = window.pageYOffset || root.scrollTop || 0;
+    var gutter = window.innerWidth - root.clientWidth;   // desktop scrollbar width, 0 on phones
+    var b = document.body.style;
+    b.position = 'fixed'; b.top = (-lockY) + 'px'; b.left = '0'; b.right = '0';
+    if (gutter > 0) b.paddingRight = gutter + 'px';
+    root.classList.add('is-scroll-locked');
+  }
+  function unlockScroll() {
+    var b = document.body.style;
+    b.position = ''; b.top = ''; b.left = ''; b.right = ''; b.paddingRight = '';
+    root.classList.remove('is-scroll-locked');
+    window.scrollTo(0, lockY);            // two-argument form: the options form with 'instant' throws on old engines
+  }
+
+  function openDialog(dlg, trigger) {
+    if (!dlg) return;
+    if (cur) finish(cur.value);           // reopen during an exit: finish the old one first
+    var s = { dlg: dlg, panel: dlg.querySelector('.dlg__panel'), trigger: trigger, marked: [], addedRole: false, closing: false, timer: 0, value: 'cancel', onEnd: null };
+    cur = s;
+    lockScroll();
+    if (NATIVE) {
+      dlg.showModal();                    // top layer + page inert + aria-modal; native focus lands on the first focusable
+      focusInitial(s);                    // then we pick: [data-autofocus] or the first tabbable
+    } else {
+      dlg.setAttribute('open', '');
+      if (!dlg.hasAttribute('role')) { dlg.setAttribute('role', 'dialog'); s.addedRole = true; }
+      dlg.setAttribute('aria-modal', 'true');
+      focusInitial(s);                    // move focus in BEFORE hiding the page, so focus is never inside aria-hidden
+      Array.prototype.forEach.call(document.body.children, function (el) {
+        if (el === dlg || el.tagName === 'SCRIPT') return;
+        if (HAS_INERT) {
+          if (!el.inert) { el.inert = true; s.marked.push(el); }
+        } else if (el.getAttribute('aria-hidden') !== 'true') {
+          el.setAttribute('aria-hidden', 'true'); s.marked.push(el);
+        }
+      });
+    }
+  }
+
+  function finish(value) {
+    var s = cur;
+    if (!s) return;
+    cur = null;                           // clear first: the focusin guard must not pull focus back
+    clearTimeout(s.timer);
+    if (s.onEnd) s.panel.removeEventListener('transitionend', s.onEnd);
+    s.dlg.removeAttribute('data-closing');
+    if (NATIVE) {
+      if (s.dlg.open) s.dlg.close(value || 'cancel');
+    } else {
+      s.marked.forEach(function (el) { if (HAS_INERT) el.inert = false; else el.removeAttribute('aria-hidden'); });
+      if (s.addedRole) s.dlg.removeAttribute('role');
+      s.dlg.removeAttribute('aria-modal');
+      s.dlg.removeAttribute('open');
+    }
+    unlockScroll();
+    if (s.trigger && s.trigger.isConnected) s.trigger.focus({ preventScroll: true });   // explicit: WebKit restores to <body>
+    report(s.dlg, value);
+  }
+
+  /* animated close: [data-closing] plays the exit, close() runs on transitionend, a timer caps it */
+  function requestClose(value) {
+    var s = cur;
+    if (!s || s.closing) return;
+    s.closing = true; s.value = value;
+    var dur = parseFloat(getComputedStyle(s.panel).transitionDuration) || 0;
+    if (!dur) { finish(value); return; }  // reduced motion: transition is none, close at once
+    s.onEnd = function (e) {
+      if (e && (e.target !== s.panel || e.propertyName !== 'opacity')) return;
+      finish(value);
+    };
+    s.panel.addEventListener('transitionend', s.onEnd);
+    s.timer = setTimeout(s.onEnd, 320);
+    s.dlg.setAttribute('data-closing', '');
+  }
+
+  function moveFocus(dir) {
+    var list = tabbables(cur.panel);
+    if (!list.length) { cur.panel.focus(); return; }
+    var i = list.indexOf(document.activeElement);
+    i = i === -1 ? (dir > 0 ? 0 : list.length - 1) : (i + dir + list.length) % list.length;
+    list[i].focus();
+  }
+
+  function nudge(panel) {
+    panel.classList.remove('is-nudged');
+    void panel.offsetWidth;               // restart the animation
+    panel.classList.add('is-nudged');
+  }
+
+  function report(dlg, value) {
+    var out = document.getElementById('result');
+    if (value === 'save') out.textContent = 'Saved "' + document.getElementById('world-name').value + '".';
+    else if (value === 'delete') out.textContent = 'Deleted (demo: nothing was removed).';
+  }
+
+  /* one keyboard owner for every path: Esc closes, Tab/Shift+Tab wrap inside the panel */
+  document.addEventListener('keydown', function (e) {
+    if (!cur || e.isComposing) return;    // Esc during IME composition cancels the composition, not the dialog
+    if (e.key === 'Escape' || e.key === 'Esc') {
+      e.preventDefault();
+      requestClose('cancel');
+    } else if (e.key === 'Tab') {
+      e.preventDefault();
+      moveFocus(e.shiftKey ? -1 : 1);
+    }
+  }, true);
+
+  /* if anything (a screen-reader jump, a stray tap on the fallback path) puts focus outside, pull it back */
+  document.addEventListener('focusin', function (e) {
+    if (cur && !cur.panel.contains(e.target)) focusInitial(cur);
+  });
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var opener = t.closest && t.closest('[data-open]');
+    if (opener) { openDialog(document.getElementById(opener.getAttribute('data-open')), opener); return; }
+    var closer = t.closest && t.closest('[data-close]');
+    if (closer && cur && cur.dlg.contains(closer)) { requestClose(closer.getAttribute('data-close')); return; }
+    var world = t.closest && t.closest('[data-world]');
+    if (world) {
+      var w = world.getAttribute('data-world');
+      if (w) root.setAttribute('data-world', w); else root.removeAttribute('data-world');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-world]'), function (b) {
+        b.setAttribute('aria-pressed', String(b === world));
+      });
+    }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('dialog.dlg'), function (dlg) {
+    var downOnFrame = false;              // a drag that starts in the panel and ends on the scrim is not a tap
+    function down(e) { downOnFrame = e.target === dlg; }
+    dlg.addEventListener('pointerdown', down);
+    dlg.addEventListener('mousedown', function (e) {
+      down(e);
+      if (e.target === dlg) e.preventDefault();   // a scrim tap must not blur the focused control
+    });
+    dlg.addEventListener('click', function (e) {
+      if (e.target !== dlg || !downOnFrame || !cur || cur.dlg !== dlg) return;
+      downOnFrame = false;
+      if (dlg.getAttribute('data-kind') === 'alert') {
+        nudge(cur.panel);                 // alertdialog: backdrop never dismisses
+        if (!cur.panel.contains(document.activeElement)) focusInitial(cur);
+      } else {
+        requestClose('dismiss');
+      }
+    });
+    dlg.querySelector('.dlg__panel').addEventListener('animationend', function (e) {
+      e.currentTarget.classList.remove('is-nudged');
+    });
+    /* native Esc / close request: take it over so the exit animation runs */
+    dlg.addEventListener('cancel', function (e) {
+      e.preventDefault();
+      if (cur && cur.dlg === dlg) requestClose('cancel');
+    });
+    /* a close we did not start (non-cancelable cancel, form method=dialog): still clean up */
+    dlg.addEventListener('close', function () {
+      if (cur && cur.dlg === dlg) finish(dlg.returnValue || 'cancel');
+    });
+  });
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "dialog",
+  "targets48": "button, [role=tab], [role=option], a, input, select, [role=menuitem]",
+  "steps": [
+    {"click": "open-dialog"},
+    {"expect": "visible", "el": "dialog-surface"},
+    {"expect": "focused", "el": "dialog-input"},
+    {"press": "Tab"},
+    {"expect": "focused", "el": "dialog-cancel"},
+    {"press": "Tab"},
+    {"press": "Tab"},
+    {"expect": "focused", "el": "dialog-close"},
+    {"press": "Shift+Tab"},
+    {"expect": "focused", "el": "dialog-save"},
+    {"press": "Escape"},
+    {"expect": "hidden", "el": "dialog-surface"},
+    {"expect": "focused", "el": "open-dialog"},
+    {"click": "open-dialog"},
+    {"expect": "focusWithin", "el": "dialog-surface"},
+    {"click": "dialog-frame"},
+    {"expect": "hidden", "el": "dialog-surface"},
+    {"expect": "focused", "el": "open-dialog"},
+    {"click": "open-alert"},
+    {"expect": "visible", "el": "alert-surface"},
+    {"expect": "attr", "el": "alert-frame", "name": "role", "value": "alertdialog"},
+    {"expect": "focused", "el": "alert-cancel"},
+    {"press": "Tab"},
+    {"expect": "focused", "el": "alert-delete"},
+    {"press": "Tab"},
+    {"expect": "focused", "el": "alert-cancel"},
+    {"press": "Shift+Tab"},
+    {"expect": "focused", "el": "alert-delete"},
+    {"click": "alert-frame"},
+    {"expect": "visible", "el": "alert-surface"},
+    {"expect": "focused", "el": "alert-delete"},
+    {"press": "Escape"},
+    {"expect": "hidden", "el": "alert-surface"},
+    {"expect": "focused", "el": "open-alert"}
+  ]
+}
+</script>
+</body>
+</html>

@@ -598,6 +598,7 @@ def update_sitemap(pub):
 
 
 def main():
+    global SITE, OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=dt.date.today().isoformat(),
                     help="treat this as today (YYYY-MM-DD)")
@@ -608,7 +609,6 @@ def main():
     ap.add_argument("--site", default=str(SITE),
                     help="site checkout to write into (default: the main checkout ship-tuesday uses)")
     args = ap.parse_args()
-    global SITE, OUT
     SITE = pathlib.Path(args.site)
     OUT = SITE / "newsletter"
     today = d(args.date)
