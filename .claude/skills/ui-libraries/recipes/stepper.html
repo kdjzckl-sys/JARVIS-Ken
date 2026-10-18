@@ -153,6 +153,9 @@
   /* ---------- focus: :focus first (iOS 15.0-15.3 has no :focus-visible); outline survives forced colors ---------- */
   .btn:focus, .errsum a:focus, .text:focus, .opt input:focus { outline: 2px solid var(--w-accent); outline-offset: 2px; }
   .btn:focus:not(:focus-visible), .errsum a:focus:not(:focus-visible) { outline: none; }
+  /* Script-moved focus after a key (Escape closing the confirm) must show a ring in every engine, whatever
+     the engine's :focus-visible heuristic decides for programmatic focus. html[data-input] is set from JS. */
+  html[data-input="key"] .btn:focus, html[data-input="key"] .errsum a:focus { outline: 2px solid var(--w-accent); outline-offset: 2px; }
 
   @media (prefers-reduced-motion: reduce) {
     .step.enter-fwd, .step.enter-back, .cheer.pop { animation: none; }
@@ -192,8 +195,8 @@
           <button type="button" class="btn quiet" data-test="restart">Start over</button>
         </div>
       </div>
-      <div data-part="confirm" hidden>
-        <p>Erase your answers and start again from step 1?</p>
+      <div data-part="confirm" data-test="confirm" role="group" aria-labelledby="confirm-q" hidden>
+        <p id="confirm-q">Erase your answers and start again from step 1?</p>
         <div class="row">
           <button type="button" class="btn" data-test="erase">Erase answers</button>
           <button type="button" class="btn quiet" data-test="keep">Keep my answers</button>
@@ -497,12 +500,14 @@
   }
 
   /* ---------------- resume banner + inline confirm ---------------- */
+  /* Destructive confirm: the SAFE choice gets focus first, Escape / back = keep, focus returns to the opener. */
   function openConfirm() { confirming = true; bannerMain.hidden = true; bannerConfirm.hidden = false; focusEl(T('keep')); }
   function closeConfirm() { confirming = false; bannerConfirm.hidden = true; bannerMain.hidden = false; focusEl(T('restart')); }
   function eraseAll() {
-    forget();
     model.answers = { name: '', pull: '', energy: '' }; model.skipped = { energy: false }; model.seen = 0; model.editing = null;
     goTo(0);
+    forget();                                  /* goTo saved an empty draft; remove the key entirely */
+    saveLine.textContent = 'Answers erased.';
   }
 
   /* ---------------- history mirror (recipes/navigation.html): entries above the base == back steps ---------------- */
@@ -577,8 +582,10 @@
     if (t.closest('[data-test="erase"]')) { eraseAll(); return; }
   });
   document.addEventListener('keydown', function (e) {
+    document.documentElement.setAttribute('data-input', 'key');
     if (e.key === 'Escape' && confirming) { e.preventDefault(); closeConfirm(); }
-  });
+  }, true);
+  document.addEventListener('pointerdown', function () { document.documentElement.setAttribute('data-input', 'pointer'); }, true);
 
   /* ---------------- boot: resume where you left off ---------------- */
   if ('scrollRestoration' in history) { try { history.scrollRestoration = 'manual'; } catch (e) {} }
@@ -652,6 +659,17 @@
     {"expect": "text", "el": "css:title", "contains": "Step 3 of 4"},
     {"expect": "text", "el": "r-name", "contains": "Kenneth"},
     {"expect": "text", "el": "r-pull", "contains": "Connection"},
+    {"click": "restart"},
+    {"expect": "visible", "el": "confirm"},
+    {"expect": "focusWithin", "el": "confirm"},
+    {"expect": "focused", "el": "keep"},
+    {"press": "Escape"},
+    {"expect": "hidden", "el": "confirm"},
+    {"expect": "visible", "el": "resume"},
+    {"expect": "focused", "el": "restart"},
+    {"expect": "visible", "el": "s3"},
+    {"expect": "text", "el": "r-name", "contains": "Kenneth"},
+    {"expect": "text", "el": "r-pull", "contains": "Connection"},
     {"click": "resume-ok"},
     {"expect": "hidden", "el": "resume"},
     {"expect": "focused", "el": "h3"},
@@ -704,6 +722,20 @@
     {"expect": "hidden", "el": "resume"},
     {"expect": "visible", "el": "s1"},
     {"expect": "attr", "el": "p1", "name": "aria-current", "value": "step"},
+    {"expect": "attr", "el": "name", "name": "value", "value": ""},
+    {"type": "Ada", "on": "name"},
+    {"reload": true},
+    {"expect": "visible", "el": "resume"},
+    {"expect": "attr", "el": "name", "name": "value", "value": "Ada"},
+    {"click": "restart"},
+    {"expect": "focused", "el": "keep"},
+    {"click": "erase"},
+    {"expect": "hidden", "el": "resume"},
+    {"expect": "visible", "el": "s1"},
+    {"expect": "focused", "el": "h1"},
+    {"expect": "attr", "el": "name", "name": "value", "value": ""},
+    {"reload": true},
+    {"expect": "hidden", "el": "resume"},
     {"expect": "attr", "el": "name", "name": "value", "value": ""}
   ]
 }
