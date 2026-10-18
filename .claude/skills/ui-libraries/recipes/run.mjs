@@ -219,6 +219,8 @@ async function runStep(page, s) {
   }
   if ('type' in s) { await page.locator(sel(s.on)).first().pressSequentially(s.type, { timeout: 5000 }); await settle(page); return null; }
   if ('wait' in s) { await page.waitForTimeout(Math.min(600, s.wait)); return null; }
+  /* Reload the page in the same context (localStorage survives), for autosave/resume plans. */
+  if ('reload' in s) { await page.reload({ waitUntil: 'load' }); await settle(page); return null; }
   if ('expect' in s) {
     const r = await page.evaluate(({ s, selector, shown }) => {
       const isShown = new Function('return ' + shown)();
