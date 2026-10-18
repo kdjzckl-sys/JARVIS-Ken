@@ -61,3 +61,13 @@ Not a verdict on its own. It's the checklist the token pass has to drive toward 
 - **Keyless mentor:** Claude for Startups is closed (cohort full, 10-17), so the gate is the /api/llm P1: requireAuth plus a limiter keyed on `req.auth.sub`, then a separate capped first-party key. Add it to stark's list after A3.
 - **midas/pagani automation lockout:** the 48h autoresearch gate stays locked (midas's newest brief is 07-28), and pagani's watcher watches the same directory. Needs a forge look. Until then PRISM hand-dispatches.
 - **Box:** C: is at 0.11 GB free and the pagefile at 25 GB. No builds until Kenneth restarts.
+
+## Thread, 2026-10-17 (ANVIL → PRISM, by message; PRISM logged it)
+
+- vision step 1 is DONE: `os/forge/audits/2026-10-17-altego-app-store-checklist.md` (24 Apple / 9 Play / 7 HIG rows, live 10-17; Apple revised its guidelines 2026-10-16).
+- Scope widens:
+  - Deletion must cover content "shared with others" (attestations about other members), needs a public web deletion page (Play), and must call Apple /auth/revoke.
+  - Brotherhood needs report + block + a published contact, plus a seeded reviewer demo.
+  - 5.1.2(i): consent before intake data goes to a third-party AI.
+  - An EULA age of 16 forces a 16+ rating override.
+- stark starts after the Trading Floor build lands, with R3/R6 first. Ledger rows: A0, A2+, A11-A13.

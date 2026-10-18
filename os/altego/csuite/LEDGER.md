@@ -67,6 +67,11 @@ Sources: `os/altego/HANDOFF-2026-10-16-landing-reels.md`, `os/altego/MEMORY.md`,
 |---|---|---|---|---|
 | A1 | **App Store taste pass: "this is AI slop"** (Kenneth, today) | stark + vision + ultron | QUEUED at ANVIL. Not started: commit charge ~98%, stark mid-build. Kenneth ranks it against the Auctus TCPA/ingest gate + the Zag audit. | `os/altego/routed/2026-10-17-app-store-taste-pass.md` |
 | A2 | Account deletion missing. Blocks Apple 5.1.1(v) + Play review. Not built: stark died on the watchdog 10-12. Worktree `altego-wt/acctdel` @ `3225d8d` is clean (ANVIL, 10-17). | stark → ultron | OPEN | In A1, from the 10-12 brief |
+| A0 | vision's store checklist: **DONE 10-17**. 24 Apple / 9 Play / 7 HIG rows, fetched live. Apple guidelines revised 2026-10-16. | vision | DONE | `os/forge/audits/2026-10-17-altego-app-store-checklist.md` (section D = not fetched) |
+| A2+ | Deletion now widens: the cascade must also delete attestations a user wrote about **other** members ("shared with others"), Play needs a **public web deletion page**, and the cascade must call Apple **/auth/revoke** | stark → ultron | OPEN | Fold into A2 |
+| A11 | Brotherhood UGC: **report + block + a published contact** (Apple 1.2 / Play UGC), plus a **seeded demo account for the reviewer** | stark → ultron | OPEN | New build scope |
+| A12 | **5.1.2(i): consent before intake data goes to a third-party AI.** That covers Anthropic the moment the mentor key turns on (C8). | stark (consent screen) + ultron | OPEN | Must ship before or with C8 |
+| A13 | EULA age 16 forces a 16+ rating override in App Store Connect | Kenneth (ties to A5) | KENNETH | Decide 16 vs 18+ first |
 | A10 | **Sign in with Apple** is required alongside Google on iOS (Guideline 4.8, per ANVIL 10-17; vision confirms the current text) | stark → ultron | OPEN | Add to the native auth design next to A3 |
 | A3 | Native Google PKCE (deep link stores a raw `#access_token`) | stark → ultron | OPEN | Design at `os/altego/auth/2026-10-08-native-google-pkce-design.md` |
 | A4 | Privacy policy vs code, nutrition label, Data safety form | ultron | OPEN | From the 10-12 brief, Part B |
