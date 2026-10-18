@@ -1,0 +1,356 @@
+{
+  "base": "http://127.0.0.1:3078",
+  "label": "simple-v2",
+  "at": "2026-10-18T02:35:46.855Z",
+  "viewports": {
+    "phone": {
+      "viewport": {
+        "vw": 390,
+        "vh": 844
+      },
+      "overflowX": false,
+      "pageHeight": 7752,
+      "folds": 9.2,
+      "cta": {
+        "text": "Start free\n→",
+        "top": -1110,
+        "aboveFold": true,
+        "h": 55
+      },
+      "text": {
+        "leaves": 124,
+        "words": 573,
+        "emDashes": 0,
+        "minSize": 11,
+        "tinyCount": 10,
+        "tinySample": [
+          {
+            "s": "Private beta · Chasing Greatness",
+            "size": 12,
+            "weight": 600,
+            "family": "Inter Tight",
+            "cr": 5.88,
+            "need": 4.5,
+            "top": 141
+          },
+          {
+            "s": "/ 01",
+            "size": 11,
+            "weight": 600,
+            "family": "Inter Tight",
+            "cr": 6.1,
+            "need": 4.5,
+            "top": 1288
+          },
+          {
+            "s": "/ 02",
+            "size": 11,
+            "weight": 600,
+            "family": "Inter Tight",
+            "cr": 6.1,
+            "need": 4.5,
+            "top": 1390
+          },
+          {
+            "s": "/ 03",
+            "size": 11,
+            "weight": 600,
+            "family": "Inter Tight",
+            "cr": 6.1,
+            "need": 4.5,
+            "top": 1492
+          },
+          {
+            "s": "The fix",
+            "size": 12,
+            "weight": 600,
+            "family": "Inter Tight",
+            "cr": 9.83,
+            "need": 4.5,
+            "top": 1662
+          },
+          {
+            "s": "01 · Astra",
+            "size": 12,
+            "weight": 600,
+            "family": "Inter Tight",
+            "cr": 7.31,
+            "need": 4.5,
+            "top": 2450
+          }
+        ],
+        "families": [
+          "Inter Tight",
+          "Fraunces"
+        ]
+      },
+      "contrast": {
+        "failures": 0,
+        "worst": [],
+        "unmeasurable": 0
+      },
+      "targets": {
+        "total": 11,
+        "under44": 6,
+        "sample": [
+          {
+            "label": "Alt. Ego home",
+            "w": 116,
+            "h": 22
+          },
+          {
+            "label": "A",
+            "w": 92,
+            "h": 20
+          },
+          {
+            "label": "Back to top",
+            "w": 95,
+            "h": 18
+          },
+          {
+            "label": "Privacy",
+            "w": 44,
+            "h": 17
+          },
+          {
+            "label": "Terms",
+            "w": 37,
+            "h": 17
+          },
+          {
+            "label": "Contact",
+            "w": 48,
+            "h": 17
+          }
+        ]
+      },
+      "brand": {
+        "chasingGreatness": 3,
+        "altEgo": 2,
+        "oldTagline": 0,
+        "wordmarks": [
+          {
+            "cls": "brand",
+            "family": "Inter Tight",
+            "style": "normal",
+            "text": "",
+            "img": false
+          },
+          {
+            "cls": "brand",
+            "family": "Inter Tight",
+            "style": "normal",
+            "text": "",
+            "img": false
+          }
+        ],
+        "accentHueBuckets": [
+          30,
+          180,
+          240
+        ]
+      },
+      "claims": {
+        "emailSignIn": 0,
+        "preBeta": 1
+      },
+      "product": {
+        "images": [],
+        "realProductShots": 0
+      },
+      "motion": {
+        "runningAnimations": 1,
+        "reducedMotionRule": true
+      },
+      "perf": {
+        "domContentLoadedMs": 3559,
+        "loadMs": 3575,
+        "transferKB": 51,
+        "requests": 3
+      }
+    },
+    "desktop": {
+      "viewport": {
+        "vw": 1440,
+        "vh": 900
+      },
+      "overflowX": false,
+      "pageHeight": 6568,
+      "folds": 7.3,
+      "cta": {
+        "text": "Start free\n→",
+        "top": 9,
+        "aboveFold": true,
+        "h": 55
+      },
+      "text": {
+        "leaves": 127,
+        "words": 580,
+        "emDashes": 0,
+        "minSize": 11,
+        "tinyCount": 10,
+        "tinySample": [
+          {
+            "s": "Private beta · Chasing Greatness",
+            "size": 12,
+            "weight": 600,
+            "family": "Inter Tight",
+            "cr": 5.88,
+            "need": 4.5,
+            "top": 189
+          },
+          {
+            "s": "/ 01",
+            "size": 11,
+            "weight": 600,
+            "family": "Inter Tight",
+            "cr": 6.1,
+            "need": 4.5,
+            "top": 1360
+          },
+          {
+            "s": "/ 02",
+            "size": 11,
+            "weight": 600,
+            "family": "Inter Tight",
+            "cr": 6.1,
+            "need": 4.5,
+            "top": 1450
+          },
+          {
+            "s": "/ 03",
+            "size": 11,
+            "weight": 600,
+            "family": "Inter Tight",
+            "cr": 6.1,
+            "need": 4.5,
+            "top": 1541
+          },
+          {
+            "s": "The fix",
+            "size": 12,
+            "weight": 600,
+            "family": "Inter Tight",
+            "cr": 9.83,
+            "need": 4.5,
+            "top": 1691
+          },
+          {
+            "s": "01 · Astra",
+            "size": 12,
+            "weight": 600,
+            "family": "Inter Tight",
+            "cr": 7.31,
+            "need": 4.5,
+            "top": 2554
+          }
+        ],
+        "families": [
+          "Inter Tight",
+          "Fraunces"
+        ]
+      },
+      "contrast": {
+        "failures": 0,
+        "worst": [],
+        "unmeasurable": 0
+      },
+      "targets": {
+        "total": 14,
+        "under44": 9,
+        "sample": [
+          {
+            "label": "Alt. Ego home",
+            "w": 116,
+            "h": 22
+          },
+          {
+            "label": "What you get",
+            "w": 83,
+            "h": 23
+          },
+          {
+            "label": "How it works",
+            "w": 81,
+            "h": 23
+          },
+          {
+            "label": "Questions",
+            "w": 63,
+            "h": 23
+          },
+          {
+            "label": "A",
+            "w": 92,
+            "h": 20
+          },
+          {
+            "label": "Back to top",
+            "w": 95,
+            "h": 18
+          },
+          {
+            "label": "Privacy",
+            "w": 44,
+            "h": 17
+          },
+          {
+            "label": "Terms",
+            "w": 37,
+            "h": 17
+          },
+          {
+            "label": "Contact",
+            "w": 48,
+            "h": 17
+          }
+        ]
+      },
+      "brand": {
+        "chasingGreatness": 3,
+        "altEgo": 2,
+        "oldTagline": 0,
+        "wordmarks": [
+          {
+            "cls": "brand",
+            "family": "Inter Tight",
+            "style": "normal",
+            "text": "",
+            "img": false
+          },
+          {
+            "cls": "brand",
+            "family": "Inter Tight",
+            "style": "normal",
+            "text": "",
+            "img": false
+          }
+        ],
+        "accentHueBuckets": [
+          30,
+          180,
+          240
+        ]
+      },
+      "claims": {
+        "emailSignIn": 0,
+        "preBeta": 1
+      },
+      "product": {
+        "images": [],
+        "realProductShots": 0
+      },
+      "motion": {
+        "runningAnimations": 1,
+        "reducedMotionRule": true
+      },
+      "perf": {
+        "domContentLoadedMs": 583,
+        "loadMs": 743,
+        "transferKB": 51,
+        "requests": 3
+      }
+    }
+  }
+}

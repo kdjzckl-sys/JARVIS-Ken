@@ -30,7 +30,7 @@ Sources: `os/altego/HANDOFF-2026-10-16-landing-reels.md`, `os/altego/MEMORY.md`,
 
 | # | Thread | Owner | Status | Next action |
 |---|---|---|---|---|
-| R1 | Simple landing v2 + entry-copy fix @ `605a5a0` on `feat/landing-simple`, worktree `altego-wt/landing`. Unrendered, unpushed. It fast-forwards `origin/beta/friends-2026-10-05` (`ef44b13` is an ancestor, checked 10-17). | PRISM → Kenneth | BLOCKED (RAM + disk) | Restart, then PRISM render-checks with `probe.mjs --label simple-v2`, then Kenneth pushes `feat/landing-simple:beta/friends-2026-10-05` |
+| R1 | Simple landing v2 + entry-copy fix @ `605a5a0` on `feat/landing-simple`, worktree `altego-wt/landing`. Unrendered, unpushed. It fast-forwards `origin/beta/friends-2026-10-05` (`ef44b13` is an ancestor, checked 10-17). | Kenneth | **READY TO PUSH** | PRISM render-checked it 10-17 (box recovered to 9.4 GB / 2.6 GB). Probe `runs/2026-10-18-simple-v2*`: no hscroll at 390, 0 em dashes, contrast passes, CTA "Start free" above the fold, and the full phone page renders every section. The blank fold shot is a scrolled-capture artifact. Kenneth: `git push origin feat/landing-simple:beta/friends-2026-10-05` from `Downloads/altego-wt/landing`, then a live check. |
 | R2 | "About 10 minutes" on app entry vs ~25 min measured | PRISM | DONE on branch (`605a5a0`, `feat/landing-simple`) | The entry now reads "8 questions, a few either/or choices, then your card". Landing v2 has no time claim either, so 0 of 3 spots remain. It ships with R1's push, which fast-forwards from `ef44b13`. Kenneth times it later, and a number goes back in only once measured. |
 | R3 | "47 active members" hardcoded in live `/app` (2 hits), plus "House standing: 3rd of 12" | stark builds (in the A1 brief); PRISM verifies live | OPEN, due Tue 10-20 | Blocks the demo capture (C3) and every receipts or Brotherhood post |
 | R7 | **Direct invite waves: the critical path** (maybach). Wave 1 Mon 10-19, wave 2 Thu if under 6 reveals by Wed. | Kenneth sends; midas packs (Mon AM); ferrari reads `kenneth-ep110/120/130` | OPEN | If no wave has gone out by Tue 10-20, 20 reveals can't be reached |
@@ -45,8 +45,9 @@ Sources: `os/altego/HANDOFF-2026-10-16-landing-reels.md`, `os/altego/MEMORY.md`,
 
 | # | Thread | Owner | Status | Next action |
 |---|---|---|---|---|
-| U1 | Creator map: people who promoted comparable products (personality tests, self-improvement and identity apps, student life), with evidence of traffic or revenue, vision fit, and a public business contact | ferrari | IN FLIGHT | Saved to `os/altego/csuite/ugc-creators/` |
-| U2 | Offer structure + pilot budget (no revenue, no entity) | ferrari proposes → **Kenneth decides budget** | OPEN | Flat fee vs per-completion bounty vs founding-creator, 5-creator pilot |
+| U1 | Creator map: people who promoted comparable products (personality tests, self-improvement and identity apps, student life), with evidence of traffic or revenue, vision fit, and a public business contact | ferrari | DONE 10-17 | `ugc-creators/CREATOR-MAP.md` + `OUTREACH-DRAFTS.md`. 17 ranked + 5 reference. #1 Personality Hacker (published business email). The TikTok/IG micro tier is missing: Kenneth's logged-in searches fill it. |
+| U2 | Offer structure + pilot budget (no revenue, no entity) | ferrari proposed → **Kenneth decides budget** | HELD by the Advisory Board (5 of 5) | Hybrid fee + capped bounty, $250-1K for 5 creators. **No paid creator this week.** Decide after warm-channel conversion is measured (~Thu 10-29 or after Nov 2). The $0 founding-creator email to Personality Hacker (+ C.S. Joseph) can go now. `advisory/2026-10-17-memo.md` |
+| U5 | TikTok silent-UGC personality creator tier (unscouted) | Kenneth, 20 min logged-in → ferrari re-ranks | OPEN | Do it before any dollars move (Distribution Native) |
 | U3 | Outreach drafts (email first; a DM only where the bio invites one) | ferrari → midas polishes → Kenneth sends | OPEN | Draft-only |
 | U4 | Per-creator tracking via reserved `kenneth-ep2NN` tags (no code change) | PRISM | OPEN | Kill/keep rule set before anything posts |
 
