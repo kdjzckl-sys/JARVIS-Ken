@@ -25,7 +25,26 @@ On `ef44b13` (feedback: email every note to the team inbox):
 - **Real miss found and fixed (2275af4):** `alt-ego-app.html:6459`, the House Elders modal, still said "Your standing: Sovereign track · rising. Office hours and requests are open to you." The standing was hard-coded for every user (Sovereign whatever the archetype, computed by nothing), and "office hours are open" contradicted "No Elders yet", which `renderHouseElders()` renders right under it. Same class as the "House standing: rising" that 5ad2b88 removed. Removed the line, added no new copy, so the `/slop` score cannot rise. `server/check-html-js.mjs`: all inline scripts OK after the edit.
 
 ## Before/after static count
-_pending_
+Fresh runs this session, same instrument both sides: `node scripts/static-count.mjs` on HEAD (2275af4), and `--app` on `git show ef44b13:alt-ego-app.html` (serves the same assets, so the instrument doesn't change). Both EXIT 0, page errors none. No temp worktree needed, so none was left behind. Raw output: `C:\Users\lionelke\AppData\Local\Temp\claude\C--Users-lionelke-Downloads-JARVIS\90a06701-4ddf-4908-a8fe-28b839f3ec16\scratchpad\altego-count\{before,after}.{txt,json}`.
+
+Cells are before → after, per screen: Origin Card / Entry / Intake question / Reveal.
+
+| metric | Origin Card | Entry | Intake | Reveal | target | met |
+|---|---|---|---|---|---|---|
+| distinct border-radius (rendered) | 3 → 2 | 1 → 1 | 3 → 2 | 5 → 2 | ≤ 3 | yes |
+| distinct font-size, max per viewport | 3 → 2 | 4 → 3 | 7 → 4 | 10 → 5 | ≤ 7 | yes |
+| distinct font-size, union 390+1440 | 3 → 2 | 4 → 3 | 9 → 5 | 12 → 6 | n/a | n/a |
+| hex outside token block (source) | 11 → 0 | 1 → 0 | 3 → 0 | 1 → 0 | 0 | yes |
+| distinct backdrop-filter (rendered) | 1 → 0 | 1 → 0 | 1 → 0 | 2 → 1 | ≤ 1 | yes |
+| glows `0 0 Npx` (rendered + forced hover/focus + canvas) | 2 → 0 | 2 → 0 | 4 → 0 | 6 → 0 | 0 | yes |
+| gradients painted | 2 → 0 | 1 → 0 | 0 → 0 | 3 → 1 | n/a | n/a |
+| inline `style=` elements | 4 → 0 | 0 → 0 | 0 → 0 | 2 → 1 | n/a | n/a |
+| ✦ | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 | yes |
+
+- The Reveal's one blur is `blur(16px) saturate(1.1)` (`--mat-blur`), the one material, used on the plate and the meta grid over the portrait. Its one gradient is the `#reveal-portrait::after` legibility scrim, kept on purpose. Its one inline style is `#reveal-portrait`'s `background-image`, set by JS from the archetype (data, not styling).
+- Origin Card canvas: gradients 1 → 0, shadowBlur 1 → 0, themes ink/paper/glow → ink/paper.
+- **Whole-file text count (reference only, not the acceptance number) went UP:** radius 20 → 23, font-size 42 → 48, backdrop 27 → 37, glow 55 → 57; hex 40 → 39, inline 264 → 245, ✦ 10 → 10. Cause: the pass is an override layer (`#ae-screens`, scoped by screen id, last in the document). The older rules for these screens are still in the file, and the override adds declarations like `backdrop-filter: none`, which a text grep counts. Nothing the four screens render is affected (the rendered counts above). The full pass should delete the overridden rules instead of layering on them, or the file keeps two sources of truth.
+- PRISM's 2026-10-17 baseline (20 / 28 / 37 / 27 / 21 / 39 / 264 / ✦10) was a whole-file count in a different shape, so it isn't comparable to the per-screen columns.
 
 ## Test lines
 _pending_
