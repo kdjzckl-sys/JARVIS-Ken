@@ -41,9 +41,14 @@ merge to master, never deploy, never send any email.**
       generated name isn't run through the reserved-name check at creation (near-miss, not a
       hijack). Brief: JARVIS/wiki/raw/agents/ultron/2026-10-18-wall-street-os-e2a6e66-reverify.md.
       Gate re-confirmed green same day (SMOKE GATE: GO, exit 0).
-- [ ] **P2-4: multi-instance safe account store** - on Postgres, read-through (no long-lived
-      in-process cache) or a version column with compare-and-swap in updateDoc, so revocations
-      propagate and stale writes are refused. Until then docs say single instance.
+- [x] **P2-4: multi-instance safe account store** - DONE 2026-10-18 (7c0e0b6). pg path is now
+      read-through (no in-process cache) and every write is compare-and-swap against migration
+      0007's `version` column; a writer whose row changed since its read re-reads and retries.
+      Local (file) backend untouched, still single-instance by design. Offline CAS-retry suite
+      added to scripts/check-accounts.ts (7/7 pass, no live Postgres needed). tsc clean, full
+      `npm run check:accounts` green (all assertions pass), smoke gate GO (exit 0, build +
+      boot + pagination + advisory-parked + login + auth-providers all PASS). Committed locally
+      on feat/accounts-connectors; not pushed.
 - [ ] **Market-book refresh for secondary workspaces** - an owner action ("Pull latest market
       book") that merges newly sourced companies/signals/buyers/contacts from the primary book into
       the workspace WITHOUT touching its stages, activities, outreach, snapshots, outcomes or
