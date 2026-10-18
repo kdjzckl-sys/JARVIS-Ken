@@ -71,3 +71,25 @@ Not a verdict on its own. It's the checklist the token pass has to drive toward 
   - 5.1.2(i): consent before intake data goes to a third-party AI.
   - An EULA age of 16 forces a 16+ rating override.
 - stark starts after the Trading Floor build lands, with R3/R6 first. Ledger rows: A0, A2+, A11-A13.
+
+## Kenneth's decisions, 2026-10-18 (PRISM relaying; these change the order)
+
+1. **The four-screen taste pass goes to ANVIL AHEAD of account deletion** (Kenneth: "goes to anvil"). It settles the Advisory Board dissent in the Taste Director's favor. New stark order:
+   1. **R3/R6** fabricated-state removal (unchanged, due Tue 10-20).
+   2. **Four-screen token pass**, in this order: **Origin Card** (it's the shared artifact, so every share advertises it), **entry**, **intake question**, **reveal**. Spec from the Taste Director, `os/altego/csuite/advisory/2026-10-17-memo.md`:
+      - one radius scale (3 values)
+      - one type scale (6-7 sizes)
+      - one blur material
+      - zero glows
+      - no ✦
+      - accents stay violet/cyan/gold (ratified)
+
+      Tokens are defined once and applied to these four screens only. Worlds and settings wait for the full pass. No Motion/Zag until the tokens exist. Acceptance: re-run the static count scoped to these four screens, then a real-phone look (desktop can't stand in for mobile, per `webview-ui`).
+   3. **A2 account deletion** (with the widened scope from vision's checklist).
+   4. **A3 native PKCE + Sign in with Apple.**
+2. **Age floor = 16** (Kenneth). privacy.html already says 16. ultron's calls:
+   - Is a stated floor with no gate in intake enough, or does intake need an age attestation?
+   - The App Store 16+ rating override (A13).
+   - The Play content rating.
+   - GDPR digital-consent age (13-16 by EU member state) for an EU visitor.
+3. Speedrun leave of absence: still undecided. Not an ANVIL item.

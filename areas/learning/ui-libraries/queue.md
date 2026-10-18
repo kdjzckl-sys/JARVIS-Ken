@@ -31,7 +31,7 @@
 # Raycast (studied).  [done - ActionPanel ↵/⌘↵ rule + shared shortcut table, enforced by store review]
 # Arc.  [dropped - The Browser Company moved focus to Dia; a studied product in maintenance teaches the past]
 
-## Batch 4 — 2026-10-17 (6 references, in flight)
+## Batch 4 — 2026-10-17 (6 references, done + ingested)
 
 # Command-bar convention.  [ROUTED to ANVIL 2026-10-17 with the ingest gate - inbox/routed/2026-10-17-anvil-ingest-gate-and-command-bar.md; queued behind the Trading Floor UI build]
 # Web Awesome.  [done - ADOPTABLE: vendored dist-cdn/, no import map; ~47 KB gz dialog; patch reduced-motion + 43px. Rule vs Zag: WA for closed widgets, Zag for own-markup/cinematic; one dialog engine per app. Shoelace archived.]
@@ -41,18 +41,20 @@
 # GSAP.  [done - free under Webflow's license, but no no-code animation builders; GSAP for scenes, Motion for component state; Remotion supported without plugins]
 # Icons.  [done - Lucide default (ship ISC + Feather MIT notices); inline <symbol> sprite ~10 KB/40 icons; never icon fonts]
 
-## Batch 5 — candidates
+## Batch 5 — 2026-10-18 (closed)
 
-Feed the Zag-vs-Web-Awesome comparison into PRISM's spike. The PRISM seat can't be
-messaged (opened from inside a Claude session), so Kenneth pastes the pointer
-`.claude/skills/ui-libraries/references/web-awesome.md` into its tab, or it's picked up at verdict time.
-shadcn Data Table vs TanStack v9: check whether shadcn's docs moved to v9. If not, the
-cockpit recipes copy stale v8 code. A cheap re-verify, not a study.
+# Zag-vs-Web-Awesome into PRISM.  [done - the spike had already landed 10-17 as SHIP-WITH-CONDITIONS (os/altego/MEMORY.md: Zag dialog+tabs bundle 23.3 KB gz, blocked on Ultron audit + device items). So the split rule now reads: Zag owns the dialog in Alt. Ego, and under one dialog engine per app, Web Awesome's dialog/drawer are out. WA's only remaining Alt. Ego case is widgets Zag doesn't cover well (color/time pickers, tag-input, rating), and each one is its own vendor + audit event. Handed to PRISM in inbox/routed/2026-10-18-resume-prism-csuite-ugc.md.]
+# shadcn Data Table vs TanStack v9.  [done - shadcn docs ARE on v9 (useTable + tableFeatures + create*RowModel, apps/v4 pins ^9.0.0). Inverse trap: a fresh shadcn snippet breaks a v8 codebase. No repo under Downloads/ depends on @tanstack/react-table today. Recorded in data-grids.md + hub.]
+
+## Batch 6 — candidates
+
+Nothing ranked. The lane's next items are builds routed out (command bar → ANVIL; Zag vendor + audit → ANVIL/ultron via PRISM), not studies. Open a batch only when Kenneth names a library or a build hits a gap the skill doesn't cover.
 
 ## Later
 
 Park UI (Ark + styled, Chakra team): only worth a file if the Zag spike succeeds
-and a styled layer on the same machines is wanted for the Next.js side.
+and a styled layer on the same machines is wanted for the Next.js side. (2026-10-18: the
+spike succeeded with conditions. The second condition, a Next.js styled layer, isn't wanted yet.)
 
 Chakra UI v3: deprioritized. Ark already gives its behavior layer, and shadcn
 covers the styled kit.

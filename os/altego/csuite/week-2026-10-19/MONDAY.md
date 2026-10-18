@@ -103,6 +103,6 @@ The board cut @altdotego to 3 test posts (ep1-ep3). Post `2026-10-08b-which-one/
 
 ## Still open (only you can answer)
 
-- **speedrun leave of absence: GO or NO-GO.** The residency is Feb-Apr 2027 in SF. Decide it before submitting.
-- **Age floor: 16 or 18+.** This sets the App Store rating and the privacy policy.
-- **The Taste Director's dissent:** does the four-screen design pass (start, intake question, reveal, Origin Card) go to ANVIL ahead of account deletion?
+- **speedrun leave of absence:** you said "not too sure" (10-18). YC W27 (Nov 2) is also in SF, Jan-Mar, so the leave question applies to both. speedrun reviews late applications for its next residency.
+- ~~Age floor~~: decided, 16 (10-18).
+- ~~Four-screen design pass~~: decided, goes to ANVIL ahead of deletion (10-18).

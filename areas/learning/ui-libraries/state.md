@@ -152,4 +152,25 @@ A subagent noticed the skill folder was **untracked**. Cause: a stale zero-byte
 2026-10-15 03:33, leaving 806 files pending. That included this whole lane, the pivot decision and ~30
 wiki pages. JARVIS removed it after confirming the only running git processes were
 `--no-optional-locks` pollers. Logged in memory. The auto-clear routed to ANVIL on
-10-09 never landed.
+10-09 never landed. (Fixed for real 10-17 by JARVIS: the hook now runs a detached
+worker, so the 30 s timeout can't kill git mid-write. ANVIL accepted the healer change.)
+
+## 2026-10-18 — batch 4 ingest confirmed, batch 5 closed
+
+**Ingest check:** batch 4 is in the wiki (source `2026-10-17-vision-ui-libraries-batch-4`
++ entity stubs for web-awesome, ionic-framework, konsta-ui, gsap, lucide-icons,
+tanstack-table). The skill has 31 references.
+
+**Batch 5, both items closed without a study:**
+- **Zag vs Web Awesome.** PRISM's spike had already returned **SHIP-WITH-CONDITIONS**
+  on 10-17, before batch 4's split rule existed. Read together: Zag owns the Alt. Ego
+  dialog, so under one dialog engine per app, Web Awesome's dialog and drawer are
+  out. What's left for WA is the widgets Zag lacks (pickers, tag-input, rating), and
+  each is a separate vendor + audit event. Handed to PRISM through its resume brief.
+- **shadcn Data Table.** The docs are on TanStack v9 (`useTable`, `tableFeatures`,
+  `create*RowModel`), and shadcn's `apps/v4` pins `^9.0.0`. The risk inverted: a fresh
+  shadcn snippet fails in a v8 codebase. No repo under `Downloads/` depends on
+  `@tanstack/react-table`, so there's nothing to migrate. Recorded in `data-grids.md` and the hub.
+
+**Lane status:** study queue empty. Remaining work is builds already routed out
+(command bar → ANVIL, Zag vendor + Ultron audit). The next quarterly status re-verify is 2027-01-16.

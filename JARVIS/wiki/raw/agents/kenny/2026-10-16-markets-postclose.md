@@ -12,46 +12,46 @@ _As of 19:13 ET._
 
 ## Fed-meeting odds (engine block)
 
-Oct 28, 2026: hike 16% / hold 84% / cut 0% this meeting; cumulative vs 375-400: higher 16% (ZQ futures via engine, 2026-10-16)
-Dec 9, 2026: hike 90% / hold 10% / cut 0% this meeting; cumulative vs 375-400: higher 92% (SOFR options 96.4% — gap −4.4pp, within 10pp)
-Jan 27, 2027: hike 40% / hold 60% / cut 0% this meeting; cumulative vs 375-400: higher 95% (SOFR options 90.3% — gap +4.7pp, within 10pp)
-Mar 17, 2027: hike 66% / hold 34% / cut 0% this meeting; cumulative vs 375-400: higher 98%
-Source: ZQ strip via FOMC engine, quote_date 2026-10-16, not stale. Current range: 375–400.
-Secondhand: CNBC "87% hold" for October — engine: 84% hold (diff 3pp, within 10pp).
+Oct 28, 2026: hike 16% / hold 84% / cut 0% this meeting; cumulative vs 375–400: higher 16% (ZQ futures via FOMC engine, quote_date 2026-10-16, not stale)
+Dec 9, 2026: hike 90% / hold 10% / cut 0% this meeting; cumulative vs 375–400: higher 92% (SOFR options cross-check 96.4% — gap −4.4pp, within 10pp threshold)
+Jan 27, 2027: hike 40% / hold 60% / cut 0% this meeting; cumulative vs 375–400: higher 95% (SOFR options 90.3% — gap +4.7pp, within 10pp)
+Mar 17, 2027: hike 66% / hold 34% / cut 0% this meeting; cumulative vs 375–400: higher 98%
+Source: ZQ strip via FOMC engine, quote_date 2026-10-16, not stale. Current range: 375–400 bps.
+Secondhand: CNT Trading cited ~18% Oct 28 hike — engine: 16% (diff 2pp, within 10pp).
 
 ---
 
 ## Tape
 
-The week closed on a clean tech selloff for the second consecutive session. The S&P 500 shed 1.1% to 7,659.44, the Nasdaq dropped 2.1% to 26,140.03 (−4.5% for the week), and the Dow escaped with a 0.3% decline to 52,002.41. (Source: AP/KENS5, 2026-10-16 market close.) The single variable: AI-financing stress — the CoreWeave/Oracle credit crack from Thursday bled into chips and the broader AI-infrastructure complex for a second day, amplified by the hot Sep CPI/PPI stack (CPI +0.6% MoM /+3.7% YoY on Oct 14; PPI +1.3% MoM on Oct 15 — both above consensus). Warsh issued an intraday hold signal that compressed Oct 28 hike odds from ~27% intraday to a 16% EOD close on ZQ (engine). Bonds went bid (10Y −3bps to ~5.07%; CNBC/BNN Bloomberg, Oct 16, 2026) on flight-to-safety and the Warsh signal — not a pivot bid; the structural bear-steepener is intact. Oil added to the stagflation dynamic: WTI +2.21% to $96 (preclose read, Oct 16), driving the Energy sector up 2.52% as the day's sole green sector (TheStreet, Oct 16, 2026). Two-thirds of U.S. issues declined.
+Two sessions into the AI-financing selloff and the Sep CPI/PPI stack hasn't let go. S&P 500 shed 1.1% to 7,659.44, Nasdaq dropped 2.1% to 26,140.03 (−4.5% for the week), Dow escaped with −0.3% to 52,002.41 (AP/KENS5, Oct 16, 2026). The Philadelphia SOX fell 3.8% for its **eighth consecutive losing session** — the longest semiconductor losing streak since 2008 (CNN/substack, Oct 16, 2026). The driver: CoreWeave credit stress running concurrent with the hot Sep CPI (+0.6% MoM / +3.7% YoY on Oct 14) and PPI (+1.3% MoM on Oct 15). CRWV's unsecured 2031/2032 notes are trading at 76.5–81¢ on the dollar (implied yield 15–16%); CDS spreads hit 1,000–1,200 bps, implying ~60% five-year default probability (CNT Trading/letsdatascience, Oct 15–16). That reads as AI-financing fragility across the complex, not neocloud idiosyncrasy — it hit everything in the capex stack. WTI settled at $101.41 (+3.7%), Brent touched $110 intraday for the first time since May ($109.86, CNT Trading/Bloomberg, Oct 16), re-loading the November CPI energy component at the worst moment for a hold case. Bonds sold off into the close: 10Y settled at 5.09% (+3 bps; Bloomberg/swissinfo, Oct 16) after an intraday rally off Warsh's IMF Bangkok remarks partially reversed. Six of 11 S&P 500 sectors closed lower.
 
 ---
 
 ## Moves that matter
 
-- **S&P 500** 7,659.44 (−1.1%) / **Nasdaq** 26,140.03 (−2.1%, −4.5% WoW) / **Dow** 52,002.41 (−0.3%): clean tech-to-value rotation week. S&P Tech −3%+, Energy +2.52%. (AP/KENS5, Oct 16, 2026.)
-- **MU** (−5.6%): chip selloff depth signal; CXMT DRAM competition + AI-cycle doubt driving memory hardest. (AP, Oct 16, 2026.)
-- **INTC** (−5.8%): broad-based, not single-name; Intel's decline confirms sector repricing not company-specific. (AP, Oct 16, 2026.)
-- **10Y UST** ~5.07% (−3bps); **2Y** ~4.73% (−4bps); **2s10s** = 5.07% − 4.73% = **+34bps** (derived): bull steepener session on flight-to-safety + Warsh signal; prior close 10Y 5.10% / 2Y 4.77% (Forbes H.15, Oct 15). Structural bear-steepener regime holds.
-- **WTI** ~$96 (+2.21%): Bessent intensifying Iran economic pressure (Benzinga, Oct 16, 2026) + supply dynamics; loads Nov CPI energy component.
-- **NFLX** (−3.3%): Peter Rice appointed chief content officer + largest layoff round in four years. Q3 due 10/20 (consensus EPS $0.82). (TradingKey/TheStreet, Oct 16, 2026.)
-- **AAPL** (+modest): iPhone Duo preorder surge edges it higher against the tape — hyperscaler floor holding. (Motley Fool, Oct 16, 2026.)
-- **Stagflation rotation executing**: pharma (LLY, MRK) and financials (BLK) bid on week; AI-infra complex offered on financing + rate stress. (Preclose context, Oct 16.)
+- **S&P 500** 7,659.44 (−1.1%) / **Nasdaq** 26,140.03 (−2.1%, −4.5% WoW) / **Dow** 52,002.41 (−0.3%): IT −2.38%, Communication Services −2.52%, Software sector −4.8%. Not a single-sector story — three of the largest sectors distributed simultaneously (CNT Trading/Kotak, Oct 16).
+- **SOX** −3.8%, 8th straight session lower: AMD −6.0%, MU −5.6%, INTC −5.8%, AVGO −3.6% (CNT Trading/Kotak, Oct 16). Two concurrent headwinds: CRWV financing risk (neoclouds are the demand sink for GPU clusters) and CXMT DRAM competition (running since the Oct 13 midday read).
+- **CRWV** $61.39 (−11.9%, −25.2% WoW): the credit event. Unsecured notes 76.5–81¢ / 15–16% implied yield; CDS 1,000–1,200 bps. Jensen Huang denied a debt backstop on Oct 15 — Nvidia's actual exposure is a $6.3B **capacity-purchase agreement** (commercial contract, not debt guarantee). Circular-financing risk survives that denial: CRWV is solvent only if inference demand fills capacity; inference demand depends on AI workloads scaling; GPU purchase agreements are the financial scaffold under all of it (letsdatascience/CNT Trading, Oct 15–16).
+- **10Y UST** 5.09% (+3 bps at close); **2Y** ~4.73% (from Oct 16 preclose read; close not independently confirmed); **2s10s** = 5.09% − 4.73% = **+36 bps** (arithmetic): bonds gave back their intraday Warsh-rally by the close. Structural bear-steepener intact. Prior session (Oct 15): 10Y ~5.08% (midday read context). (Bloomberg/swissinfo, Oct 16.)
+- **WTI** $101.41 (+3.7%), **Brent** $109.86 (+3.7%, first above $110 intraday since May): Middle East supply concerns drove the move; no specific Bessent-Iran development confirmed for Oct 16 (CNT Trading/Bloomberg, Oct 16). At $101 WTI, EIA pass-through of ~$0.07–0.10/gal per $1/bbl means every dollar crude holds above $90 adds ~$0.77–1.10/gal to gasoline. Gasoline is 3.6% of the CPI basket; the full energy weight is 7%. Sustained $101 oil through October loads ~0.3–0.4% onto the November headline MoM — right on top of a core that already printed +0.3% in September.
+- **Energy sector** (S&P Energy: XOM, COP, CVX) +2.52%; COP +3.4%, XOM +2.5% confirmed green (CNT Trading, Oct 16). **Defense, Insurers (ALL +3.5%, PGR +2.2%, TRV +1.5%), and Consumer Staples also closed green** — five of 11 sectors positive. GEV trades in **Industrials**; CEG and VST trade in **Utilities** — neither is the S&P Energy sector, and their Oct 16 moves cannot be bundled into the "Energy +2.52%" line.
+- **Gold** $4,167.04 (−0.1%; Bloomberg/swissinfo, Oct 16): no flight-to-safety bid. 5Y TIPS real yield at 2.52% (CNT Trading) is compressing the gold carry; real yields at this level are the ceiling on gold absent a credit event that directly hits sovereign debt.
+- **AAPL** +0.4% to $343.46 (CNT Trading, Oct 16): iPhone Duo preorder demand. AAPL is consumer hardware/services — it is **not a hyperscaler** (hyperscalers = MSFT Azure, AWS, GCP, Meta Compute). AAPL's positive day is its own story and says nothing about hyperscaler capex sentiment.
 
 ---
 
 ## AI-infra basket
 
-Silicon in broad distribution for a second session: MU −5.6%, INTC −5.8%, NVDA trimmed losses but closed negative as AI-financing narratives dominate over underlying demand signals. The CoreWeave $7.5B bond / NVDA-collateral credit mechanism named yesterday hit networking/interconnect hardest (COHR −7.2%, VRT −6.6%, ANET −6.2% per midday Oct 15 reads). ASML reported Q3 on Oct 14 (EUR 11.7B revenue / EUR 5.0B net income / 57.5% GM — above its 55–57% guided range; Q4 guide €14.2–15.2B, FY2026 €44–45B): beat on EPS, missed the Zacks revenue consensus of $13.18B; BofA cut target to $2,858. (Finviz/SEC 6-K, Oct 14, 2026.) Demand commentary was strong — the Q4 guide implies demand intact; the caution is on multiple. Power/grid (CEG, VST, TLN) bid alongside Energy +2.52%: nuclear/grid decoupling from silicon on the AI-energy-constraint thesis holds. Hyperscaler capex cycle: ASML's FY2026 guide raise to €44–45B confirms no customer pullback in the underlying buildout.
+Silicon in broad distribution for the eighth SOX losing day of nine. The read-through is not that AI capex is slowing — it's that the **financing structure built on top of it is fragile**. ASML reported Q3 on Oct 14: €11.7B net sales vs LSEG EUR consensus ~€11.85B (−1.3% miss on a like-for-like EUR basis — the prior Zacks $13.18B figure is USD, not EUR, and is not a comparable), EPS €12.95 beat, GM 57.5% above the company's 55–57% guided range; Q4 guide €14.2–15.2B, FY 2026 guide €44–45B (SEC 6-K/Finviz, Oct 14, 2026). Revenue was a slight miss; EPS and margins beat. BofA cut target to $2,858 — the concern is multiple, not demand. Demand commentary in the guide is constructive: a €44–45B FY raise signals no customer pullback in leading-edge orders. Power/grid (GEV = Industrials; CEG/VST = Utilities) decouples from the silicon selloff because contracted-revenue, asset-heavy business models have no exposure to CRWV credit risk. Hyperscaler capex read-through: ASML's FY raise is the clearest signal that MSFT, GOOGL, AMZN, META haven't blinked on silicon order books despite the neocloud credit noise.
 
 ---
 
 ## Deals & IPOs
 
-Nothing material confirmed for tonight's AH session. NFLX Q3 is due 10/20 (EPS consensus $0.82). GEV Q3 is estimated 10/28 pre-market (consensus $3.01 EPS, MarketBeat estimate — company has not confirmed). Oct 28 FOMC decision is a dual-event risk week.
+Nothing material in post-close. NFLX Q3 due 10/20 (EPS consensus $0.82; prior context). GEV Q3 estimated 10/28 pre-market (consensus $3.01 EPS; MarketBeat — company not confirmed). Oct 28 FOMC + GEV Q3 is a dual-event risk week.
 
 ---
 
 ## The sensitivity
 
-**WTI sustained above $96 into November → energy component loads Nov CPI (+0.4%+ MoM path) → 10Y re-test of 5.30–5.35% → AI basket −8–10% and further tech-to-value rotation.** Flip scenario: Bessent Iran deal progress + WTI pullback to $88–90 → Nov CPI benign → Dec 9 hike odds (now 90% engine) ease → tech relief, 10Y back toward 5.00%. Warsh Oct 28 hold (84% engine, 16% hike) is already consensus; the read that matters is whether the December hike path (90% priced) softens on an oil/energy disinflation leg.
+**WTI sustained above $100 into November → EIA pass-through (~$0.07–0.10/gal per $1/bbl, BLS energy weight 7%, gasoline 3.6%) adds ~0.3–0.4% to November headline CPI MoM → headline re-accelerates past +0.4% MoM → Jan 27 hike reprices toward 55%+ from current 40% → 10Y extends the bear steepener to 5.30–5.35% → AI-infra basket multiple compression: at SOX trailing P/E ~35x, each +25-bp 10Y move = ~2.5% basket repricing; 5.09% → 5.35% (+26 bps) implies basket −6–7%.** Flip: Bessent-Iran progress + WTI pulls back below $90 → November CPI energy headwind reverses → Dec 9 hike still 90% priced but Jan 27 path softens → 10Y retreats toward 5.00% → SOX break of the 8-session losing streak. Warsh's Oct 28 hold (84% consensus, engine) is not the decision that matters — what matters on Oct 28 is whether he signals the December path is contingent on the WTI/CPI trajectory softening.
