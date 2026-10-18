@@ -22,3 +22,4 @@
 - 2026-10-01 07:36 | Draft cold-email first touches for the 2 cruise-cleared leads in dyno's 2026-10- | slug: draft-cold-email-first-touches-for-the-2-cruise
 - 2026-10-06 06:47 | Draft cold-email first touches for the 4 cruise-cleared leads in dyno's 2026-10- | slug: draft-cold-email-first-touches-for-the-4-cruise
 - 2026-10-13 06:59 | Dyno cadence 2026-10-13: 1 lead(s) cleared for cruise: abstracts-incorporated. R | slug: dyno-cadence-2026-10-13-1-leads-cleared-for-crui
+- 2026-10-18 18:43 | Draft + stage approval-ready cold-email sequences for the dyno-cleared, email-de | slug: draft-stage-approval-ready-cold-email-sequences
