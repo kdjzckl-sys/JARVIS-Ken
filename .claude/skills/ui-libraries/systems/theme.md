@@ -113,8 +113,8 @@ Recipe drift: `dialog.html` uses `#FF6B7A` (7.13 for dark text on it; fine but d
 
 | Property | Value | Source / reason |
 |---|---|---|
-| Color | `--ring: var(--w-accent)` | 4.92–13.07 against every surface (§1.4). Every recipe already rings in the accent |
-| Width / style | `2px solid`, as `outline` | 12 of 14 recipes use 2px; `form.html` and `feedback-states.html` use 3px (drift, harmless). `outline` survives forced colors, `box-shadow` doesn't (`platform-css.md`) |
+| Color | `--ring: var(--w-accent)` | 4.92–13.07 against every surface (§1.4). 17 of the 18 recipes that draw an outline ring use the accent; `slider.html` rings in `--text` (also valid: 12.73+ on every surface), and `toggles` (segmented control: "light ring: readable next to a light accent fill"), `select` (`.btn`) and `form` (`.summary`) use a `--text`/`--fg` ring on some elements (grep 2026-10-18). A `--text` ring is an allowed alternative wherever the accent ring would sit next to an accent fill |
+| Width / style | `2px solid`, as `outline` | 16 of those 18 use 2px; `form.html` and `feedback-states.html` use 3px (drift, harmless). `outline` survives forced colors, `box-shadow` doesn't (`platform-css.md`) |
 | Offset | `2px` outside | the 2px gap shows the surface, so the ring is measured against the surface, including on accent-filled buttons |
 | Inset rings (tabs, accordion, date cells, offset −2 to −4px) | on a neutral fill: `--ring`; **on an accent fill: `--on-accent`** (6.46 / 13.07 / 10.64 vs the accent) | an accent ring inset on an accent fill is invisible. AAA 2.4.13 says an inset indicator "must be thicker" (`accessibility.md`): use 3px when inset |
 | Selector | `:focus` ring + `:focus:not(:focus-visible) { outline: none }` | `platform-css.md`; bare `:focus-visible` shows **no ring on iOS 15.0–15.3** (`accessibility.md` finding 4) |
@@ -451,11 +451,10 @@ For the Auctus portal, PropSignal and Wall Street OS, `--w-accent` is the produc
   --color-sidebar-border: var(--sidebar-border); --color-sidebar-ring: var(--sidebar-ring);
   --radius-sm: calc(var(--radius) * 0.6);  --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);              --radius-xl: calc(var(--radius) * 1.4);
-  --ease-standard: var(--ease-standard-v); /* see note: easing names */
 }
 ```
 
-Note on the last line: Tailwind's `--ease-*` namespace would self-reference if the raw token had the same name. Either rename the raw motion tokens in the Next build (e.g. `--ease-standard-v`) or put literal curves in plain `@theme` (`density-and-type.md` §4.2 avoids the same collision for radius with `--r-*`). The spacing, type and density `@theme` blocks are in `density-and-type.md` §4.2; the motion preset is `motion.md` §5.3.
+Motion and radius in the bridge: never write `--ease-standard: var(--ease-standard)` (or `--radius-md: var(--radius-md)`) in `@theme inline`; the alias points at itself. Put literal curves in plain `@theme` (`--ease-*` is a theme namespace, `tailwind-v4.md`), and keep raw radius roles named `--r-*` as `density-and-type.md` §4.2 does. The spacing, type and density `@theme` blocks are in `density-and-type.md` §4.2; the Motion (framer) preset is `motion.md` §5.3.
 
 **Required shadcn component edits** (measured; these are not optional):
 
@@ -592,7 +591,7 @@ DTCG 2025.10 (`design-tokens.md`): colors are objects with `hex` kept so the con
 }
 ```
 
-**The converter** is `design-tokens.md`'s 35-line zero-dependency script with four additions, all run this session on Node 24.13.1 against the un-abridged twin of the file above (the version run had two extra `sys.space` steps and three extra scalar tokens; output trimmed to match):
+**The converter** is `design-tokens.md`'s 35-line zero-dependency script with four additions. It was run this session on Node 24.13.1 against **exactly the JSON above** (extracted from this file by script and parse-checked), producing the two outputs below unchanged except for the trimmed primitives:
 
 ```js
 // 1. alpha -> rgba()     (in fmt, color branch)
