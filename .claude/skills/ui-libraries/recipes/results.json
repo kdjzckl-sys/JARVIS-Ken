@@ -1,5 +1,5 @@
 {
-  "ran": "2026-10-18T20:07:15.479Z",
+  "ran": "2026-10-18T20:11:00.149Z",
   "playwright": "1.62.1",
   "floorShim": false,
   "browsers": {
@@ -45,6 +45,44 @@
         "rings": []
       }
     },
+    "carousel.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      }
+    },
     "combobox.html": {
       "chromium": {
         "ok": false,
@@ -53,17 +91,9 @@
         "errors": [],
         "small": [],
         "contrast": [
-          "input[input]#city boundary 0.00:1 fill 1.00:1 (need 3:1)"
+          "input[input]#city boundary 1.44:1 fill 1.08:1 (need 3:1)"
         ],
-        "rings": [
-          "step 16: no visible focus ring on input[input]#city",
-          "step 21: no visible focus ring on input[input]#city",
-          "step 25: no visible focus ring on input[input]#city",
-          "step 28: no visible focus ring on input[input]#city",
-          "step 36: no visible focus ring on input[input]#city",
-          "step 38: no visible focus ring on input[input]#city",
-          "step 49: no visible focus ring on input[input]#city"
-        ]
+        "rings": []
       },
       "chromium-reduced": {
         "ok": false,
@@ -72,17 +102,9 @@
         "errors": [],
         "small": [],
         "contrast": [
-          "input[input]#city boundary 0.00:1 fill 1.00:1 (need 3:1)"
+          "input[input]#city boundary 1.44:1 fill 1.08:1 (need 3:1)"
         ],
-        "rings": [
-          "step 16: no visible focus ring on input[input]#city",
-          "step 21: no visible focus ring on input[input]#city",
-          "step 25: no visible focus ring on input[input]#city",
-          "step 28: no visible focus ring on input[input]#city",
-          "step 36: no visible focus ring on input[input]#city",
-          "step 38: no visible focus ring on input[input]#city",
-          "step 49: no visible focus ring on input[input]#city"
-        ]
+        "rings": []
       },
       "webkit": {
         "ok": false,
@@ -91,17 +113,9 @@
         "errors": [],
         "small": [],
         "contrast": [
-          "input[input]#city boundary 0.00:1 fill 1.00:1 (need 3:1)"
+          "input[input]#city boundary 1.44:1 fill 1.08:1 (need 3:1)"
         ],
-        "rings": [
-          "step 16: no visible focus ring on input[input]#city",
-          "step 21: no visible focus ring on input[input]#city",
-          "step 25: no visible focus ring on input[input]#city",
-          "step 28: no visible focus ring on input[input]#city",
-          "step 36: no visible focus ring on input[input]#city",
-          "step 38: no visible focus ring on input[input]#city",
-          "step 49: no visible focus ring on input[input]#city"
-        ]
+        "rings": []
       },
       "webkit-reduced": {
         "ok": false,
@@ -110,17 +124,9 @@
         "errors": [],
         "small": [],
         "contrast": [
-          "input[input]#city boundary 0.00:1 fill 1.00:1 (need 3:1)"
+          "input[input]#city boundary 1.44:1 fill 1.08:1 (need 3:1)"
         ],
-        "rings": [
-          "step 16: no visible focus ring on input[input]#city",
-          "step 21: no visible focus ring on input[input]#city",
-          "step 25: no visible focus ring on input[input]#city",
-          "step 28: no visible focus ring on input[input]#city",
-          "step 36: no visible focus ring on input[input]#city",
-          "step 38: no visible focus ring on input[input]#city",
-          "step 49: no visible focus ring on input[input]#city"
-        ]
+        "rings": []
       }
     },
     "command-palette.html": {
@@ -131,7 +137,7 @@
         "errors": [],
         "small": [],
         "contrast": [
-          "input[input]#pal-input boundary 0.00:1 fill 1.00:1 (need 3:1)"
+          "input[input]#pal-input boundary 1.41:1 fill 1.00:1 (need 3:1)"
         ],
         "rings": []
       },
@@ -142,7 +148,7 @@
         "errors": [],
         "small": [],
         "contrast": [
-          "input[input]#pal-input boundary 0.00:1 fill 1.00:1 (need 3:1)"
+          "input[input]#pal-input boundary 1.41:1 fill 1.00:1 (need 3:1)"
         ],
         "rings": []
       },
@@ -153,7 +159,7 @@
         "errors": [],
         "small": [],
         "contrast": [
-          "input[input]#pal-input boundary 0.00:1 fill 1.00:1 (need 3:1)"
+          "input[input]#pal-input boundary 1.41:1 fill 1.00:1 (need 3:1)"
         ],
         "rings": []
       },
@@ -164,8 +170,46 @@
         "errors": [],
         "small": [],
         "contrast": [
-          "input[input]#pal-input boundary 0.00:1 fill 1.00:1 (need 3:1)"
+          "input[input]#pal-input boundary 1.41:1 fill 1.00:1 (need 3:1)"
         ],
+        "rings": []
+      }
+    },
+    "date-picker.html": {
+      "chromium": {
+        "ok": false,
+        "step": 26,
+        "why": "{\"expect\":\"text\",\"el\":\"dob-error\",\"contains\":\"in the past\"}: dob-error text lacks \"in the past\"",
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "chromium-reduced": {
+        "ok": false,
+        "step": 26,
+        "why": "{\"expect\":\"text\",\"el\":\"dob-error\",\"contains\":\"in the past\"}: dob-error text lacks \"in the past\"",
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "webkit": {
+        "ok": false,
+        "step": 25,
+        "why": "{\"expect\":\"text\",\"el\":\"dob-error\",\"contains\":\"in the past\"}: dob-error text lacks \"in the past\"",
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "webkit-reduced": {
+        "ok": false,
+        "step": 25,
+        "why": "{\"expect\":\"text\",\"el\":\"dob-error\",\"contains\":\"in the past\"}: dob-error text lacks \"in the past\"",
+        "errors": [],
+        "small": [],
+        "contrast": [],
         "rings": []
       }
     },
@@ -257,6 +301,64 @@
         "small": [],
         "contrast": [
           "input[opt-input]#opt-input boundary 1.92:1 fill 1.06:1 (need 3:1)"
+        ],
+        "rings": []
+      }
+    },
+    "form.html": {
+      "chromium": {
+        "ok": false,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [
+          "input[name]#name boundary 2.22:1 fill 1.07:1 (need 3:1)",
+          "input[email]#email boundary 2.22:1 fill 1.07:1 (need 3:1)",
+          "input[password]#password boundary 2.22:1 fill 1.07:1 (need 3:1)",
+          "input[company]#company boundary 2.22:1 fill 1.07:1 (need 3:1)"
+        ],
+        "rings": []
+      },
+      "chromium-reduced": {
+        "ok": false,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [
+          "input[name]#name boundary 2.22:1 fill 1.07:1 (need 3:1)",
+          "input[email]#email boundary 2.22:1 fill 1.07:1 (need 3:1)",
+          "input[password]#password boundary 2.22:1 fill 1.07:1 (need 3:1)",
+          "input[company]#company boundary 2.22:1 fill 1.07:1 (need 3:1)"
+        ],
+        "rings": []
+      },
+      "webkit": {
+        "ok": false,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [
+          "input[name]#name boundary 2.22:1 fill 1.07:1 (need 3:1)",
+          "input[email]#email boundary 2.22:1 fill 1.07:1 (need 3:1)",
+          "input[password]#password boundary 2.22:1 fill 1.07:1 (need 3:1)",
+          "input[company]#company boundary 2.22:1 fill 1.07:1 (need 3:1)"
+        ],
+        "rings": []
+      },
+      "webkit-reduced": {
+        "ok": false,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [
+          "input[name]#name boundary 2.22:1 fill 1.07:1 (need 3:1)",
+          "input[email]#email boundary 2.22:1 fill 1.07:1 (need 3:1)",
+          "input[password]#password boundary 2.22:1 fill 1.07:1 (need 3:1)",
+          "input[company]#company boundary 2.22:1 fill 1.07:1 (need 3:1)"
         ],
         "rings": []
       }

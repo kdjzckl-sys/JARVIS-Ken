@@ -299,10 +299,13 @@
   var confirming = false;
 
   /* ---------------- storage: per-viewer convenience, every access guarded ---------------- */
-  var store = (function () {
-    try { var t = '__probe'; window.localStorage.setItem(t, t); window.localStorage.removeItem(t); return window.localStorage; }
+  function probe(kind) {
+    try { var s = window[kind], t = '__probe'; s.setItem(t, t); s.removeItem(t); return s; }
     catch (e) { return null; }                 /* private mode, blocked site data, sandboxed file: */
-  })();
+  }
+  /* localStorage survives an app restart; sessionStorage at least survives a reload or a WebView recreate */
+  var store = probe('localStorage') || probe('sessionStorage');
+  var durable = !!store && store === probe('localStorage');
   function clean(s) {                          /* storage is input: validate every field, drop the rest */
     if (!s || s.v !== 1 || typeof s.step !== 'number' || !s.answers) return null;
     var a = s.answers;
@@ -325,7 +328,7 @@
     if (!store) { saveLine.textContent = 'Not saved on this device (storage is off). Your answers stay while this screen is open.'; return; }
     try {
       store.setItem(KEY, JSON.stringify({ v: 1, step: model.editing ? REVIEW : model.step, seen: model.seen, answers: model.answers, skipped: model.skipped, at: Date.now() }));
-      saveLine.textContent = 'Saved on this device.';
+      saveLine.textContent = durable ? 'Saved on this device.' : 'Saved for this session only.';
     } catch (e) { saveLine.textContent = 'Could not save on this device. Your answers stay while this screen is open.'; }
   }
   function forget() { if (store) { try { store.removeItem(KEY); } catch (e) {} } }
@@ -640,6 +643,18 @@
     {"expect": "visible", "el": "s3"},
     {"expect": "focused", "el": "h3"},
     {"expect": "attr", "el": "p3", "name": "aria-current", "value": "step"},
+    {"reload": true},
+    {"expect": "visible", "el": "resume"},
+    {"expect": "text", "el": "resume-text", "contains": "step 3 of 4"},
+    {"expect": "visible", "el": "s3"},
+    {"expect": "hidden", "el": "s1"},
+    {"expect": "attr", "el": "p3", "name": "aria-current", "value": "step"},
+    {"expect": "text", "el": "css:title", "contains": "Step 3 of 4"},
+    {"expect": "text", "el": "r-name", "contains": "Kenneth"},
+    {"expect": "text", "el": "r-pull", "contains": "Connection"},
+    {"click": "resume-ok"},
+    {"expect": "hidden", "el": "resume"},
+    {"expect": "focused", "el": "h3"},
     {"click": "back"},
     {"expect": "visible", "el": "s2"},
     {"expect": "focused", "el": "h2"},
@@ -684,7 +699,12 @@
     {"click": "next"},
     {"expect": "visible", "el": "done"},
     {"expect": "focused", "el": "h-done"},
-    {"expect": "hidden", "el": "next"}
+    {"expect": "hidden", "el": "next"},
+    {"reload": true},
+    {"expect": "hidden", "el": "resume"},
+    {"expect": "visible", "el": "s1"},
+    {"expect": "attr", "el": "p1", "name": "aria-current", "value": "step"},
+    {"expect": "attr", "el": "name", "name": "value", "value": ""}
   ]
 }
 </script>
