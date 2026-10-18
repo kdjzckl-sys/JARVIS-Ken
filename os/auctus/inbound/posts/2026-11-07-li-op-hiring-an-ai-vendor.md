@@ -25,7 +25,9 @@ How is a number in your weekly report checked against the source it came from? "
 
 What does it cost to run each month, and who pays when it breaks? Something that was cheap to build can still be expensive to keep alive, and that part rarely makes it into the pitch deck.
 
-A good vendor answers all four without a pause. If you've had a pitch and want a second opinion, I have the last few free 20-minute slots for this Friday and Saturday. Link in the comments.
+A good vendor answers all four without a pause. If you've had a pitch and want a second opinion, I have {N} free 20-minute slots left this Friday and Saturday. Link in the comments.
+
+**Kenneth, before pasting:** replace {N} with the real open-slot count from Calendly Thursday morning. If you can't check, or more than about half the slots are still open, use this sentence instead: "If you've had a pitch and want a second opinion, I'm doing free 20-minute calls this Friday and Saturday." Never post "last few" unless it's true.
 
 ### FIRST COMMENT (post immediately, then pin)
 
