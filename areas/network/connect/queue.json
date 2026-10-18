@@ -1,38 +1,40 @@
 {
- "date": "2026-10-17",
- "generated": "2026-10-17T20:47:00",
+ "date": "2026-10-18",
+ "generated": "2026-10-18T17:17:27",
  "moves": [
   {
-   "id": "shegufta-tasneem",
-   "name": "Shegufta Tasneem",
-   "firm": "EY-Parthenon",
-   "role": "Associate - EY-Parthenon",
-   "tier": "associate",
-   "lane": "college",
+   "id": "john-novak",
+   "name": "John Novak",
+   "firm": "Matrix Executions",
+   "role": "Sales Specialist, Matrix Executions",
+   "tier": "analyst",
+   "lane": "s-and-t",
    "rung": "known",
    "move": "report_back",
    "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 2026-03-05. Answered Kenneth's cold note, the call happened 2026-03-17 on Zoom after three reschedules (two on her side). She signed off 'Likewise, Kenneth. Take care!' Kenneth never wrote again.",
+   "evidence": "LinkedIn 1st-degree since 2026-03-11. He replied within 20 minutes, asked Kenneth to call him after the close, and they spoke that evening (Kenneth: 'great talking to you'). He sent his email 03-12. Nothing since: Kenneth owes the move.",
    "hooks": [],
    "gives": [],
    "in_crm": true,
    "open_draft": false
   },
   {
-   "id": "christopher-topczewski",
-   "name": "Christopher Topczewski",
-   "firm": "Mystic Capital Advisors Group",
-   "role": "Vice President, M&A - Mystic Capital Advisors Group",
-   "tier": "vp",
-   "lane": "college",
+   "id": "nicholas-nelson",
+   "name": "Nicholas Nelson",
+   "firm": "JPMorgan Chase & Co.",
+   "role": "Senior Associate, JPMorgan Chase & Co. (export title; in his own words a \"financial tech, more support style role\")",
+   "tier": "associate",
+   "lane": "s-and-t",
    "rung": "known",
    "move": "report_back",
    "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 2026-03-17. Replied in 4h with a real question ('Quant finance vs. investment banking are pretty far apart... What exactly are you looking to do?'). Kenneth answered in six words ('To get on a trading desk so s&t'). He did not write again.",
+   "evidence": "LinkedIn 1st-degree. Kenneth cold-opened 2026-03-05; Nicholas replied 2026-03-26, agreed a call for Tuesday 2026-03-31 after 7pm, switched to phone at Kenneth's request, CALLED KENNETH at 23:01 that night and asked him to call back. No callback on record.",
    "hooks": [],
-   "gives": [],
+   "gives": [
+    "tempo"
+   ],
    "in_crm": true,
    "open_draft": false
   },
@@ -73,40 +75,23 @@
    "open_draft": true
   },
   {
-   "id": "trey-valentine",
-   "name": "Trey Valentine",
-   "firm": "Northland Securities, Inc. (Northland Fixed Income, Kansas City)",
-   "role": "VP, Institutional Sales, Northland Fixed Income",
-   "tier": "vp",
+   "id": "vina-reddy",
+   "name": "Vina (Tailor) Reddy",
+   "firm": "BlackRock",
+   "role": "Associate, COO team — US Wealth Advisory, BlackRock",
+   "tier": "associate",
    "lane": "s-and-t",
    "rung": "institution",
    "move": "exchange_feature",
    "do": "Ask to feature their path in the Stillman Exchange. It is a real publication, they get the profile, and the interview is the conversation.",
    "owner": "extro",
-   "evidence": "sourced and drafted by extro (OUTCRY delegation, SHU-mailbox batch).",
+   "evidence": "Advisory, BlackRock BlackRock https://advancement.shu.edu/about/alumni-board.html https://www.shu.edu/b",
    "hooks": [],
    "gives": [
-    "fomc"
+    "auctus_build"
    ],
    "in_crm": true,
-   "open_draft": false
-  },
-  {
-   "id": "li:manushri-gupta",
-   "name": "Manushri Gupta",
-   "firm": "Jefferies",
-   "role": "Incoming 2027 Investment Banking Summer Analyst",
-   "tier": "analyst",
-   "lane": "finance",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 06 Nov 2025; NEVER-MESSAGED",
-   "hooks": [],
-   "gives": [],
-   "in_crm": false,
-   "open_draft": false
+   "open_draft": true
   },
   {
    "id": "li:matthew-gonzales",
@@ -141,6 +126,23 @@
    "gives": [],
    "in_crm": false,
    "open_draft": false
+  },
+  {
+   "id": "li:ryan-rudnick",
+   "name": "Ryan Rudnick",
+   "firm": "Prudential Financial",
+   "role": "Senior Data Analyst",
+   "tier": "analyst",
+   "lane": "finance",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree since 28 Oct 2025; NEVER-MESSAGED",
+   "hooks": [],
+   "gives": [],
+   "in_crm": false,
+   "open_draft": false
   }
  ],
  "followups": [
@@ -157,5 +159,5 @@
    "days_overdue": 14
   }
  ],
- "note": "extro drafts every `owner: extro` move into drafts/2026-10-17.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
+ "note": "extro drafts every `owner: extro` move into drafts/2026-10-18.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
 }

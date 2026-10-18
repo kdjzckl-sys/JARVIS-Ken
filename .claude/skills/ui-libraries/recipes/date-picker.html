@@ -361,8 +361,9 @@ legend { font-size: 20px; line-height: 28px; font-weight: 650; padding: 0; margi
   });
   /* after the first submit, clear an error as soon as the field is fixed (reward early), never raise new ones while typing */
   Object.keys(F).forEach(function (k) {
-    /* caret to the end on focus, so a correction is Backspace-then-type in every engine (WebKit and Chromium
-       otherwise disagree on where a programmatic focus leaves the caret). A tap still places it where tapped. */
+    /* caret to the end on a programmatic focus (the error path), so a correction is Backspace-then-type.
+       A tap still places it where tapped. NOTE for test plans: Playwright's locator.press/pressSequentially
+       on an UNFOCUSED input resets the caret to 0 after focusing, overriding this; click the field first. */
     F[k].addEventListener('focus', function () {
       var n = F[k].value.length;
       try { F[k].setSelectionRange(n, n); } catch (e) {}
@@ -619,6 +620,7 @@ legend { font-size: 20px; line-height: 28px; font-weight: 650; padding: 0; margi
     {"expect": "attr", "el": "dob-day", "name": "aria-describedby", "value": "dob-hint dob-error"},
     {"expect": "focused", "el": "dob-day"},
     {"expect": "attr", "el": "dob-iso", "name": "value", "value": ""},
+    {"click": "dob-day"},
     {"press": "Backspace", "on": "dob-day"},
     {"press": "Backspace", "on": "dob-day"},
     {"type": "28", "on": "dob-day"},
@@ -626,10 +628,12 @@ legend { font-size: 20px; line-height: 28px; font-weight: 650; padding: 0; margi
     {"expect": "hidden", "el": "dob-error"},
     {"expect": "attr", "el": "dob-iso", "name": "value", "value": "2001-02-28"},
     {"expect": "attr", "el": "dob-day", "name": "aria-invalid", "value": null},
+    {"click": "dob-year"},
     {"press": "Backspace", "on": "dob-year"},
     {"press": "Backspace", "on": "dob-year"},
     {"press": "Backspace", "on": "dob-year"},
     {"press": "Backspace", "on": "dob-year"},
+    {"expect": "attr", "el": "dob-year", "name": "aria-invalid", "value": null},
     {"type": "2099", "on": "dob-year"},
     {"click": "dob-submit"},
     {"expect": "text", "el": "dob-error", "contains": "in the past"},

@@ -16,7 +16,7 @@
 :root {
   --w-accent: #9D7FFF;                 /* Astra. Higher-Self #6FE2FF, Brotherhood #E8B84B (see [data-world]) */
   --on-accent: #0B0B12;                /* dark text on all three light accents */
-  --bg: #0B0B12; --surface: #16161F; --line: #2A2A38; --text: #ECECF4; --muted: #A3A3B8;
+  --bg: #0B0B12; --surface: #16161F; --line: #2A2A38; --field-line: #73738B; --text: #ECECF4; --muted: #A3A3B8;
   --sheet-ease: cubic-bezier(.32, .72, 0, 1);  /* Vaul TRANSITIONS.EASE (emil-kowalski-libs.md) */
   --sheet-dur: 300ms;                  /* Vaul uses 500ms; 300 is the KB cap (harness settles at ~400) */
   color-scheme: dark;
@@ -93,7 +93,7 @@ p { color: var(--muted); margin: 0 0 16px; }
   -webkit-overflow-scrolling: touch;
 }
 .field { display: block; width: 100%; min-height: 48px; padding: 0 14px; margin-bottom: 16px; border-radius: 12px;
-  border: 1px solid var(--line); background: var(--bg); color: inherit; font: inherit; }
+  border: 1px solid var(--field-line); background: var(--bg); color: inherit; font: inherit; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .chip[aria-pressed="true"] { background: color-mix(in srgb, var(--w-accent) 22%, transparent); border-color: var(--w-accent); }
 .sheet__foot {

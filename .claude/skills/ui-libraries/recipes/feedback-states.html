@@ -30,7 +30,7 @@
 :root {
   --w-accent: #9D7FFF;            /* Astra violet (CONTRACT.md) */
   --bg: #0B0B12; --fg: #EDEBF5; --muted: #A7A3BD;
-  --surface: #14131C; --line: rgba(255, 255, 255, .12);
+  --surface: #14131C; --line: rgba(255, 255, 255, .12); --field-line: #73738B;
   --skel-base: #1E1D29; --skel-hi: #2A2938;
   --danger: #FF8389;              /* carbon.md dark support-error */
   --ease: cubic-bezier(0.2, 0, 0, 1);   /* M3 standard (material-3.md) */
@@ -112,7 +112,7 @@ label { display: block; font-size: 14px; color: var(--muted); margin: 0 0 6px; }
 input[type="text"] {
   width: 100%; min-height: 48px; padding: 0 12px; margin: 0 0 12px;
   font: inherit; font-size: 16px;   /* >= 16px: no iOS zoom on focus (stripe.md, webview-ui) */
-  color: var(--fg); background: var(--surface); border: 1px solid rgba(255, 255, 255, .22); border-radius: 12px;
+  color: var(--fg); background: var(--surface); border: 1px solid var(--field-line); border-radius: 12px;
 }
 .committed { color: var(--fg); }
 .committed strong[data-pending="true"]::after { content: " \00B7 syncing"; font-weight: 400; color: var(--muted); }

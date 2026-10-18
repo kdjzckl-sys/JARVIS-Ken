@@ -110,10 +110,14 @@
      survives forced-colors; box-shadow does not. */
   .range:focus, .step-btn:focus { outline: 2px solid var(--text); outline-offset: 2px; }
   .range:focus:not(:focus-visible), .step-btn:focus:not(:focus-visible) { outline: none; }
-  /* Custom thumb: the ring goes on the 28px visual, not the 48px hit box. */
-  .rs-thumb:focus { outline: none; }
-  .rs-thumb:focus::before { outline: 2px solid var(--text); outline-offset: 3px; }
-  .rs-thumb:focus:not(:focus-visible)::before { outline: none; }
+  /* Custom thumb: the ring is on the focused element itself (the 48px hit box), drawn inward
+     so it hugs the 28px visual. outline survives forced-colors; box-shadow adds the accent halo.
+     iOS-15-safe pair: ring on :focus, removed only where :focus-visible parses. */
+  .rs-thumb:focus {
+    outline: 2px solid var(--text); outline-offset: -6px;
+    box-shadow: inset 0 0 0 4px var(--bg), 0 0 0 3px var(--w-accent);
+  }
+  .rs-thumb:focus:not(:focus-visible) { outline: none; box-shadow: none; }
 
   /* ---------- 2. custom two-thumb range ---------- */
   .rs { --lo: .2; --hi: .9; position: relative; }

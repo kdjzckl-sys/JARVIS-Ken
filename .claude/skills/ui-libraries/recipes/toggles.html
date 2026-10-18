@@ -233,9 +233,12 @@
   .check:focus, .radio:focus { outline-offset: -10px; }   /* 2px outside the 24px box */
   .tbtn:focus { outline-offset: 2px; }
   .seg-item input:focus { outline: 2px solid var(--text); outline-offset: 2px; }   /* light ring: readable next to a light accent fill */
-  /* Separate rule: on iOS 15.0-15.3 this selector does not parse and is dropped, so :focus keeps the ring. */
-  .switch:focus:not(:focus-visible), .check:focus:not(:focus-visible), .radio:focus:not(:focus-visible),
-  .tbtn:focus:not(:focus-visible), .seg-item input:focus:not(:focus-visible) { outline: none; }
+  /* Separate rule: on iOS 15.0-15.3 this selector does not parse and is dropped, so :focus keeps the ring.
+     Gated by html.pointer (set on pointerdown, cleared on keydown): WebKit 26.5 does not match :focus-visible
+     on a radio that arrow keys focused (harness, 2026-10-18), so the removal must never run after a key press. */
+  html.pointer .switch:focus:not(:focus-visible), html.pointer .check:focus:not(:focus-visible),
+  html.pointer .radio:focus:not(:focus-visible), html.pointer .tbtn:focus:not(:focus-visible),
+  html.pointer .seg-item input:focus:not(:focus-visible) { outline: none; }
 
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
@@ -327,6 +330,12 @@
 <script>
 (function () {
   'use strict';
+
+  /* ---- Input modality: the ring-removal rule only applies after a pointer, never after a key. ---- */
+  var root = document.documentElement;
+  document.addEventListener('pointerdown', function () { root.classList.add('pointer'); }, true);
+  document.addEventListener('mousedown', function () { root.classList.add('pointer'); }, true);   /* iOS 15.0 has PointerEvent (13+); belt */
+  document.addEventListener('keydown', function () { root.classList.remove('pointer'); }, true);
 
   /* ---- Tri-state select-all. Native indeterminate property, mirrored to data-state. ---- */
   var parent = document.getElementById('all');
