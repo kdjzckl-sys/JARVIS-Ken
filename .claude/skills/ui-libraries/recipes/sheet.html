@@ -167,7 +167,7 @@ p { color: var(--muted); margin: 0 0 16px; }
   /* decide:start  pure release rule. snap = 'half'|'full', dy = px moved (down > 0), ms = gesture time, H = panel height */
   function decide(snap, dy, ms, H) {
     const y = (snap === 'full' ? 0 : H / 2) + dy;            // panel top offset after the drag; 0 = full, H/2 = half
-    if (Math.abs(dy) / Math.max(ms, 1) > VEL)                // flick: one step in the flick's direction
+    if (Math.abs(dy) / Math.max(ms, 1) > VEL && Math.abs(dy) < H * 0.4)   // short flick: one step (Vaul's 0.4 cap)
       return dy > 0 ? (snap === 'full' ? 'half' : 'closed') : 'full';
     if (y >= (H / 2) * (1 + CLOSE)) return 'closed';         // >= 25% of the half sheet's visible height below half
     return y < H / 4 ? 'full' : 'half';                      // otherwise the nearest snap point

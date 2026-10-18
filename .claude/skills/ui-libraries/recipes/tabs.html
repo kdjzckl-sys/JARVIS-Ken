@@ -123,6 +123,7 @@
   @keyframes vt-out { to { opacity: 0; } }
   @keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
 
+  .tabs.is-init [role="tablist"]::after { transition: none; }          /* no slide-in from tab 0 on first paint */
   @media (prefers-reduced-motion: reduce) {
     [role="tablist"]::after, [role="tab"] { transition: none; }       /* the indicator jumps */
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
@@ -161,20 +162,20 @@
   <p class="note">Arrows move focus only. Enter or Space shows the panel. Use when a panel is expensive to show.</p>
 
   <section class="tabs" data-test="manual-root" data-activation="manual">
-    <div role="tablist" aria-label="Report range" data-test="manual-list">
-      <button type="button" role="tab" id="t-week" aria-controls="p-week" aria-selected="true" tabindex="0" data-test="m1">Week</button>
-      <button type="button" role="tab" id="t-month" aria-controls="p-month" aria-selected="false" tabindex="-1" data-test="m2">Month</button>
-      <button type="button" role="tab" id="t-year" aria-controls="p-year" aria-selected="false" tabindex="-1" data-test="m3">Year</button>
+    <div role="tablist" aria-label="Profile sections" data-test="manual-list">
+      <button type="button" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true" tabindex="0" data-test="m1">Overview</button>
+      <button type="button" role="tab" id="t-rituals" aria-controls="p-rituals" aria-selected="false" tabindex="-1" data-test="m2">Rituals</button>
+      <button type="button" role="tab" id="t-history" aria-controls="p-history" aria-selected="false" tabindex="-1" data-test="m3">History</button>
     </div>
     <div class="panels-manual" data-test="manual-panels">
-      <div role="tabpanel" id="p-week" aria-labelledby="t-week" tabindex="0" data-test="mp1">
-        <h3>This week</h3><p>Seven days of entries.</p>
+      <div role="tabpanel" id="p-overview" aria-labelledby="t-overview" tabindex="0" data-test="mp1">
+        <h3>Overview</h3><p>Already rendered.</p>
       </div>
-      <div role="tabpanel" id="p-month" aria-labelledby="t-month" tabindex="0" data-test="mp2" hidden>
-        <h3>This month</h3><p>Imagine this panel costs a fetch to render.</p>
+      <div role="tabpanel" id="p-rituals" aria-labelledby="t-rituals" tabindex="0" data-test="mp2" hidden>
+        <h3>Rituals</h3><p>Imagine this panel costs a fetch to render.</p>
       </div>
-      <div role="tabpanel" id="p-year" aria-labelledby="t-year" tabindex="0" data-test="mp3" hidden>
-        <h3>This year</h3><p>Heavier still.</p>
+      <div role="tabpanel" id="p-history" aria-labelledby="t-history" tabindex="0" data-test="mp3" hidden>
+        <h3>History</h3><p>A long list; heavier still.</p>
       </div>
     </div>
   </section>
@@ -254,11 +255,14 @@
     });
 
     var initial = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+    root.classList.add('is-init');
     tabs.forEach(function (t) { t.setAttribute('aria-selected', t === initial ? 'true' : 'false'); });
     rove(initial);
     root.style.setProperty('--i', String(tabs.indexOf(initial)));
     if (initial.dataset.world) root.dataset.world = initial.dataset.world;
     syncPanels();
+    /* Two frames: the first paints the start position, the second re-enables the transition. */
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('is-init'); }); });
   }
 
   initTabs(document.querySelector('[data-test="auto-root"]'), { manual: false });

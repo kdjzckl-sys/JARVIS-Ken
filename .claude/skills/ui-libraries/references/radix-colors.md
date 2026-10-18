@@ -1,6 +1,6 @@
 # Radix Colors: 12-step role-numbered color scales, light/dark pairs, alpha twins
 
-> Verified 2026-10-18 · `@radix-ui/colors` **3.0.0** (npm latest) · license **MIT** · status: maintained package (6 npm maintainers incl. WorkOS-era Radix team; no `repository` field in the registry record, `gitHead` c4d0e500…) · the docs site shows "Please upgrade to the new version" on `/colors/custom`, meaning the generator moved to the Radix Themes/new-site line (UNVERIFIED where). Radix Themes' own generator algorithm is **not documented**.
+> Verified 2026-10-18 · `@radix-ui/colors` **3.0.0** (npm latest) · license **MIT** · status: published by 6 npm maintainers (registry record has no `repository` field; activity cadence UNVERIFIED, check the publish date before betting on updates) · the docs site shows "Please upgrade to the new version" on `/colors/custom`, meaning the generator moved to the Radix Themes/new-site line (UNVERIFIED where). Radix Themes' own generator algorithm is **not documented**.
 
 ## What it is
 
@@ -163,7 +163,7 @@ Use as `.btn{background:var(--w-3);border:1px solid var(--w-7);color:var(--w-11)
 | Higher-Self | 12.93 / 12.04 | 15.49 / 14.42 | 12.75 / 12.02 | 15.28 / 14.40 | 12.58 | **13.07** / 14.26 | 1.50 |
 | Brotherhood | 10.60 / 9.86 | 15.31 / 14.25 | 10.50 / 9.92 | 15.18 / 14.34 | 10.23 | **10.64** / 11.79 | 1.84 |
 
-All text steps clear 4.5:1 (AA) and 7:1 (AAA) except nothing; the weakest text pairing is Astra step 11 on n-2 at 9.19. Dark text on step 9 clears AA for all three; Astra is the tightest at 6.46 (fine for body text, below AAA 7). **White on step 9 fails 4.5 in every world, so the "most step 9s take white text" Radix default must be inverted for these accents.** Borders: step 7 is 2.5-2.7:1 and step 8 is 3.5-3.8:1 against n-1, so only step 8 meets the 3:1 non-text bar for an input border or focus ring; use step 8 (or 9) for focus, not 7. These are WCAG 2.x ratios; APCA (which Radix cites) was not run.
+Every step 11 and 12 pairing clears 7:1 (AAA); the weakest text pairing is Astra step 11 on n-2 at 9.19. Dark text on step 9 clears AA for all three; Astra is the tightest at 6.46 (fine for body text, below AAA 7). **White on step 9 fails 4.5 in every world, so the "most step 9s take white text" Radix default must be inverted for these accents.** Borders: step 7 is 2.5-2.7:1 and step 8 is 3.5-3.8:1 against n-1, so only step 8 meets the 3:1 non-text bar for an input border or focus ring; use step 8 (or 9) for focus, not 7. These are WCAG 2.x ratios; APCA (which Radix cites) was not run.
 
 Caveat: step 11 sits at or below step 9 lightness for cyan/gold (11 < 10 in lightness order), the same bright-scale behavior Radix shows for amber. If you need step 11 strictly distinguishable from 9 as text on a step-9 fill, it is not (and shouldn't be used there).
 
