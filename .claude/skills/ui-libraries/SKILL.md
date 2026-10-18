@@ -33,7 +33,7 @@ Lane state, queue, principles and the agent contract: `areas/learning/ui-librari
 
 ## Layer 1: the pattern atlas
 
-Each pattern file follows one template (`areas/learning/ui-libraries/CONTRACT.md`): pick the right pattern → APG contract → numbers canon → library comparison → phone specifics → failure modes → recipe → per surface. Each recipe is a standalone vanilla page with an embedded test plan, run by `recipes/run.mjs` in **Chromium and WebKit**, with and without reduced motion, normally and under `--floor` (iOS 15.0 simulation). Status as of the last full run is in `recipes/results.json` / `results-floor.json`.
+Each pattern file follows one template (`areas/learning/ui-libraries/CONTRACT.md`): pick the right pattern → APG contract → numbers canon → library comparison → phone specifics → failure modes → recipe → per surface. Each recipe is a standalone vanilla page with an embedded test plan, run by `recipes/run.mjs` in **Chromium and WebKit**, with and without reduced motion, normally and under `--floor` (iOS 15.0 simulation). **Last full run (2026-10-18): 144/144 runs pass** (18 recipes × Chromium 151 / WebKit 26.5 × motion / reduced × modern / `--floor`), and **46/46 applicable mutants are caught** by the recipes' own plans. Details: `recipes/results.json` / `results-floor.json`.
 
 | Pattern | Use it for | Not for (use instead) |
 |---|---|---|

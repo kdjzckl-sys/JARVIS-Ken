@@ -206,7 +206,19 @@ About 15,200 lines, up from about 6,300. The agent contract is `CONTRACT.md` in 
   - The slider's thumb ring sat on a `::before`. Moved to the thumb.
   - The segmented-control ring was missing in WebKit only (WebKit doesn't match `:focus-visible` after arrow-key focus on radios). Pointer-class removal rule.
   - The date picker's future-birthday error never appeared. Routed back for a root cause.
-- **The final full re-run (normal + floor, all 18) is pending.** The OS killed the suite on low memory, and per the kill notice browser runs restart only when Kenneth says so.
+- **Final run (Kenneth: "rerun"): 144/144 runs pass.** That's 18 recipes × Chromium/WebKit × motion/reduced × modern/`--floor`. Mutation testing caught **46/46 applicable mutants**. It ran per engine in foreground chunks, because free RAM sat at 0.3–1.6 GB.
+- The last mutation gap was in stepper's erase-confirm Escape. The fix also exposed a real bug: erase left an empty draft instead of deleting it.
+- The 2.4.7 check passes under `--floor` too, which deletes every `:focus-visible` and `:has(` rule. So every recipe now keeps a visible ring at the iOS 15.0 cascade.
+
+**Fonts (Kenneth 2026-10-18):** "the display font is fraunces and for the logo and etc is michroma i think". This matches `altego-ui/principles.md` (Fraunces display + Inter Tight body).
+- Applied across density-and-type, theme, tailwind-v4, geist and platform-css: `--font-display` Fraunces, `--font-body` Inter Tight, `--font-brand` Michroma (logo, wordmark and brand marks only).
+- Marked pending PRISM confirmation because of the "i think".
+
+**Wiki ingest done** (Kenneth's go-ahead):
+- source page `2026-10-18-vision-ui-libraries-knowledge-base`;
+- 14 entity stubs and 2 concept stubs;
+- 14 pages updated, including Contradictions sections that supersede batch 4's Web Awesome dialog rule;
+- 0 dangling links.
 
 **Findings that change a default:** see the raw brief `JARVIS/wiki/raw/agents/vision/2026-10-18-ui-libraries-knowledge-base.md`. The top ones:
 - the iOS 15.0 floor and the recommendation to raise it to 15.4;

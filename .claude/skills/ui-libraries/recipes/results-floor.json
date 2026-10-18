@@ -692,5 +692,6 @@
       }
     }
   },
-  "summary": "72/72 runs pass across 18 recipes"
+  "summary": "72/72 runs pass across 18 recipes",
+  "mutation": "46/46 applicable mutants caught (2026-10-18; no-escape / no-focus / no-aria, normal then --floor)"
 }
