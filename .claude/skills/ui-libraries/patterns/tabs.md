@@ -148,7 +148,7 @@ From the APG Tabs pattern page (fetched 2026-10-18).
 | `prefers-reduced-motion: reduce` | indicator and label transitions `none`: the indicator jumps |
 | `forced-colors: active` | indicator `Highlight`, `forced-color-adjust: none`; selected label `Highlight` |
 
-**Test plan** (embedded `#recipe-test`, 25 steps): initial roving tabindex (selected `0`, two at `-1`), ArrowRight selects the next tab, focuses it, shows its panel and leaves exactly one panel visible, two more ArrowRights wrap to the first tab, End selects the last and re-tints `data-world="brother"`, Home returns, Tab from the tab focuses the active panel; on the manual list ArrowRight moves focus without selecting (old panel still visible), Enter selects and swaps panels.
+**Test plan** (embedded `#recipe-test`, 22 steps): initial roving tabindex (selected `0`, two at `-1`), ArrowRight selects the next tab, focuses it, shows its panel and leaves exactly one panel visible, two more ArrowRights wrap to the first tab, End selects the last tab and re-tints `data-world="brother"`, Home returns, Tab from the tab focuses the active panel; on the manual list ArrowRight moves focus without selecting (`aria-selected="false"` on the focused tab), Enter selects, shows the new panel and hides the old one.
 
 **Key code.**
 

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recipe: tooltip + toggletip</title>
+<!--
+  Pattern atlas recipe: tooltip (WAI-ARIA APG tooltip pattern + WCAG 2.2 SC 1.4.13) and its
+  touch-correct neighbor, the toggletip. Source of truth for patterns/tooltip.md.
+  Vanilla, no network, no dependencies.
+
+  TOOLTIP (icon-only buttons, desktop pointer + keyboard):
+    - role="tooltip", referenced STATICALLY by aria-describedby (so VoiceOver/TalkBack read the
+      description on a phone even though the tooltip never paints there).
+    - Mouse hover: opens after DELAY ms. Warm-up skip: if another tooltip is open, or one closed
+      less than SKIP ms ago, the next opens instantly (Radix delayDuration/skipDelayDuration idea).
+    - Keyboard focus: opens immediately. Pointer/touch focus does not open it.
+    - Escape: closes it, focus does NOT move, it stays closed until blur / pointer leave (1.4.13 dismissible).
+    - Hoverable: pointer can move from trigger onto the tooltip (8px invisible bridge + close grace).
+    - Persistent: stays until blur, pointer leave, Escape. No auto-hide timer.
+    - Never contains interactive content. Touch pointers never open it.
+
+  TOGGLETIP (help text, works on touch):
+    - A 48px "i" <button aria-expanded>. A role="status" region is ALWAYS in the DOM; the bubble
+      lives inside it and its text is inserted on open, removed on close, so it is announced.
+    - Closes on Escape (focus returns to the toggle), outside pointerdown, second activation, Tab away.
+
+  Feature ladder (JS-detected, never @supports, so the harness --floor shim takes the fallback):
+    top layer : 'showPopover' in HTMLElement.prototype -> popover="manual" (iOS 17+; we own every dismissal)
+                else                                    -> [hidden] toggle + position:fixed + z-index
+    position  : CSS.supports('anchor-name: --a') && CSS.supports('position-area: top')
+                                                        -> CSS anchor positioning + position-try-fallbacks: flip-block
+                else                                    -> JS flip + clamp, rAF-throttled, listeners only while open
+  iOS 15.0 floor runs the second branch of both.
+-->
+<style>
+:root {
+  --w-accent: #9D7FFF;                       /* Astra violet (ratified) */
+  --bg: #0B0B12;
+  --surface: #16161F;
+  --surface-2: #22222E;                      /* tooltip fill: one step lighter than the card it floats over */
+  --line: #2C2C3A;
+  --line-strong: #3A3A4C;
+  --text: #ECECF4;
+  --muted: #A3A3B8;
+  --on-accent: #0B0B12;                      /* text ON an accent fill is dark: all three accents are light */
+  --tip-gap: 8px;                            /* trigger edge -> tooltip edge */
+  --viewport-pad: 8px;
+  --tip-max: 280px;
+  --tip-radius: 8px;
+  --dur-in: 120ms;
+  --ease-out: cubic-bezier(.2, 0, 0, 1);
+  --z-tip: 1100;                             /* fallback path only; Linear ladder puts tooltip above popover (600) */
+  color-scheme: dark;
+}
+:root[data-world="higher-self"] { --w-accent: #6FE2FF; }
+:root[data-world="brotherhood"] { --w-accent: #E8B84B; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body { font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+main {
+  max-width: 640px; margin: 0 auto;
+  padding: 24px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
+}
+header { padding: 8px 0 16px; }
+h1 { font-size: 20px; margin: 0 0 6px; }
+h2 { font-size: 15px; margin: 0 0 10px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+p { margin: 0 0 12px; color: var(--muted); }
+.path { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 20px; }
+section { padding: 16px; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+
+.btn {
+  min-width: 48px; min-height: 48px; padding: 0 16px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font: inherit; color: inherit; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 12px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.btn--icon { width: 48px; padding: 0; }
+.btn--icon svg { width: 22px; height: 22px; }
+/* Focus-ring pair (systems/ios-floor.md): :focus-visible is iOS 15.4, so the ring lives on :focus and
+   is removed only by a selector that iOS 15.0-15.3 drops as invalid. */
+.btn:focus { outline: 2px solid var(--w-accent); outline-offset: 2px; }
+.btn:focus:not(:focus-visible) { outline: none; }
+.btn[aria-pressed="true"] { background: var(--w-accent); color: var(--on-accent); border-color: transparent; }
+@media (hover: hover) { .btn:hover { border-color: var(--line-strong); } }
+
+/* ---- tooltip + toggletip surfaces ----------------------------------------------------
+   Never set `display` on these: in the popover path the UA hides :not(:popover-open) with
+   display:none, and an author display would override it. */
+.tip, .bubble {
+  position: fixed; inset: auto; margin: 0;   /* reset UA [popover] inset:0 + margin:auto */
+  z-index: var(--z-tip);
+  width: max-content; max-width: min(var(--tip-max), calc(100vw - 2 * var(--viewport-pad)));
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong); border-radius: var(--tip-radius);
+  background: var(--surface-2); color: var(--text);
+  font-size: 14px; line-height: 1.4;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+  overflow: visible;                         /* UA [popover] is overflow:auto; it would clip the hover bridge */
+}
+.tip[hidden], .bubble[hidden] { display: none; }
+/* Hoverable (1.4.13): an invisible extension the size of the gap on both block sides, so the
+   pointer never crosses "nothing" between trigger and tooltip, whichever side it flipped to. */
+.tip::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--tip-gap)); bottom: calc(-1 * var(--tip-gap)); }
+.bubble { padding: 12px 14px; font-size: 15px; border-left: 3px solid var(--w-accent); }
+
+/* CSS anchor positioning. Gated by a class set from CSS.supports(), not by @supports,
+   so the iOS 15.0 simulation (which patches CSS.supports) really takes the JS path. */
+html.has-anchor .tip {
+  position-area: top;
+  justify-self: anchor-center;
+  position-try-fallbacks: flip-block;
+  margin: var(--tip-gap) 0;
+}
+html.has-anchor .bubble {
+  position-area: bottom;
+  justify-self: anchor-center;
+  position-try-fallbacks: flip-block;
+  margin: var(--tip-gap) 0;
+}
+
+@keyframes tip-in {
+  from { opacity: 0; transform: translateY(2px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tip[data-open], .bubble[data-open] { animation: tip-in var(--dur-in) var(--ease-out); }
+}
+
+/* ---- toggletip trigger ---- */
+.label-row { display: flex; align-items: center; gap: 4px; }
+.label-row strong { font-weight: 600; }
+.score { margin-left: auto; font: 600 28px/1 system-ui, -apple-system, sans-serif; color: var(--w-accent); }
+.info {
+  width: 48px; height: 48px; padding: 0; border: 0; background: transparent; color: var(--muted);
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.info span {                                /* 22px visible glyph inside a 48px hit target */
+  width: 22px; height: 22px; border: 1.5px solid currentColor; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font: italic 700 13px/1 Georgia, "Times New Roman", serif;
+}
+.info:focus { outline: 2px solid var(--w-accent); outline-offset: -2px; }
+.info:focus:not(:focus-visible) { outline: none; }
+.info[aria-expanded="true"] { color: var(--w-accent); }
+.live { display: inline; }                   /* always rendered: an empty live region is invisible, not absent */
+
+@media (forced-colors: active) {
+  .btn:focus, .info:focus { outline-color: Highlight; }
+  .tip, .bubble { border-color: CanvasText; }
+}
+.outside { padding: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <header data-test="outside" class="outside">
+    <h1>Tooltip + toggletip</h1>
+    <p>Tooltip: keyboard focus shows it at once, mouse hover after a delay, Escape hides it without moving focus. Touch never shows it. Toggletip: tap or Enter the "i" button; Escape, a tap outside, or a second press closes it.</p>
+    <p class="path" data-test="path">detecting…</p>
+  </header>
+
+  <div class="row" role="group" aria-label="World accent">
+    <button type="button" class="btn" data-world="astra" aria-pressed="true">Astra</button>
+    <button type="button" class="btn" data-world="higher-self" aria-pressed="false">Higher-Self</button>
+    <button type="button" class="btn" data-world="brotherhood" aria-pressed="false">Brotherhood</button>
+  </div>
+
+  <section aria-labelledby="h-tooltip">
+    <h2 id="h-tooltip">Tooltip on icon-only buttons (desktop)</h2>
+    <div class="row">
+      <button type="button" class="btn" data-test="before">Edit profile</button>
+      <!-- Name from aria-label, description from the tooltip: different words, so no double-announce. -->
+      <button type="button" class="btn btn--icon" id="icon-share" data-test="icon-share"
+              aria-label="Share" aria-describedby="tip-share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+      </button>
+      <div class="tip" id="tip-share" role="tooltip" data-test="tip-share" hidden>Copy a link to this profile</div>
+      <button type="button" class="btn btn--icon" id="icon-save" data-test="icon-save"
+              aria-label="Save" aria-describedby="tip-save">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+      </button>
+      <div class="tip" id="tip-save" role="tooltip" data-test="tip-save" hidden>Save to your library</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-toggletip">
+    <h2 id="h-toggletip">Toggletip for help text (phone-safe)</h2>
+    <div class="label-row">
+      <strong>Resonance</strong>
+      <button type="button" class="info" id="tip-toggle" data-test="tip-toggle"
+              aria-label="About resonance" aria-expanded="false" aria-controls="tip-live"><span aria-hidden="true">i</span></button>
+      <span class="score">72</span>
+    </div>
+    <!-- The live region exists from page load. The bubble inside it is filled on open. -->
+    <span class="live" id="tip-live" role="status" data-test="tip-live"><span class="bubble" id="tip-bubble" data-test="toggletip" hidden></span></span>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var HAS_POPOVER = 'showPopover' in HTMLElement.prototype;
+  var HAS_ANCHOR = CSS.supports('anchor-name: --a') && CSS.supports('position-area: top');
+  root.classList.toggle('has-popover', HAS_POPOVER);
+  root.classList.toggle('has-anchor', HAS_ANCHOR);
+  document.querySelector('[data-test="path"]').textContent =
+    'top layer: ' + (HAS_POPOVER ? 'popover="manual"' : 'fixed + z-index') +
+    ' · position: ' + (HAS_ANCHOR ? 'CSS anchor' : 'JS flip + clamp');
+
+  var DELAY = 600;        /* hover open delay: Base UI Trigger default 600; Radix 700, Zag 400 (patterns/tooltip.md) */
+  var SKIP = 300;         /* warm-up window: Radix skipDelayDuration default 300 */
+  var CLOSE_GRACE = 150;  /* pointer leave -> close: Zag closeDelay default 150; lets the pointer cross onto the tooltip */
+  var now = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+
+  /* ---------- input modality: keyboard focus shows, pointer/touch focus does not ---------- */
+  var modality = 'keyboard';
+  document.addEventListener('keydown', function (e) { if (!e.metaKey && !e.ctrlKey && !e.altKey) modality = 'keyboard'; }, true);
+  document.addEventListener('pointerdown', function () { modality = 'pointer'; }, true);
+
+  /* ---------- shared layer helpers ---------- */
+  function layer(el, name, trigger) {
+    if (HAS_POPOVER) { el.removeAttribute('hidden'); el.setAttribute('popover', 'manual'); }
+    if (HAS_ANCHOR) {
+      trigger.style.setProperty('anchor-name', name);
+      el.style.setProperty('position-anchor', name);
+    }
+  }
+  function reveal(el) {
+    if (HAS_POPOVER) { if (!el.matches(':popover-open')) el.showPopover(); } else el.hidden = false;
+    el.setAttribute('data-open', '');
+  }
+  function conceal(el) {
+    if (HAS_POPOVER) { if (el.matches(':popover-open')) el.hidePopover(); } else el.hidden = true;
+    el.removeAttribute('data-open');
+  }
+
+  /* ---------- JS positioning: flip + clamp (floating-ui.md tier 3) ---------- */
+  function tracker(trigger, el, prefer) {
+    var raf = 0, on = false;
+    function place() {
+      var r = trigger.getBoundingClientRect();
+      var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      var gap = 8, pad = 8, w = el.offsetWidth, h = el.offsetHeight, side = prefer, top;
+      var above = r.top - gap - h, below = r.bottom + gap;
+      if (prefer === 'top') { top = above; if (above < pad && below + h <= vh - pad) { top = below; side = 'bottom'; } }
+      else { top = below; if (below + h > vh - pad && above >= pad) { top = above; side = 'top'; } }
+      top = Math.min(Math.max(top, pad), Math.max(pad, vh - h - pad));
+      var left = r.left + r.width / 2 - w / 2;                                   /* centered on the trigger */
+      left = Math.min(Math.max(left, pad), Math.max(pad, vw - w - pad));          /* shift/clamp */
+      el.style.top = Math.round(top) + 'px';
+      el.style.left = Math.round(left) + 'px';
+      el.setAttribute('data-side', side);
+    }
+    function queue() { cancelAnimationFrame(raf); raf = requestAnimationFrame(place); }
+    return {
+      start: function () {
+        if (HAS_ANCHOR) return;
+        if (!on) {
+          on = true;
+          window.addEventListener('scroll', queue, { capture: true, passive: true });
+          window.addEventListener('resize', queue, { passive: true });
+          if (window.visualViewport) window.visualViewport.addEventListener('resize', queue);
+        }
+        place();
+      },
+      stop: function () {
+        if (!on) return;
+        on = false;
+        window.removeEventListener('scroll', queue, { capture: true });
+        window.removeEventListener('resize', queue);
+        if (window.visualViewport) window.visualViewport.removeEventListener('resize', queue);
+        cancelAnimationFrame(raf);
+      }
+    };
+  }
+
+  /* ---------- tooltip ---------- */
+  var group = { current: null, lastClose: -1e9 };   /* one tooltip at a time; warm-up state */
+
+  function Tooltip(trigger, tip, i) {
+    var api = {}, openT = 0, closeT = 0, isOpen = false, suppressed = false, focused = false, hovering = false;
+    var pos = tracker(trigger, tip, 'top');
+    layer(tip, '--tt-' + i, trigger);
+
+    function show() {
+      clearTimeout(openT); clearTimeout(closeT);
+      if (isOpen || suppressed) return;
+      if (group.current && group.current !== api) group.current.hide();
+      isOpen = true; group.current = api;
+      reveal(tip); pos.start();
+    }
+    function hide() {
+      clearTimeout(openT); clearTimeout(closeT);
+      if (!isOpen) return;
+      isOpen = false;
+      if (group.current === api) group.current = null;
+      group.lastClose = now();
+      conceal(tip); pos.stop();
+    }
+    function scheduleClose() {
+      clearTimeout(closeT);
+      closeT = setTimeout(function () { if (!focused && !hovering) hide(); }, CLOSE_GRACE);
+    }
+    api.hide = hide;
+    api.dismiss = function () { suppressed = true; hide(); };   /* Escape: closed until blur / leave */
+
+    trigger.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse') return;                   /* touch and pen: never */
+      hovering = true; clearTimeout(closeT);
+      if (isOpen || suppressed) return;
+      var warm = group.current || (now() - group.lastClose < SKIP);
+      if (warm) show(); else { clearTimeout(openT); openT = setTimeout(show, DELAY); }
+    });
+    trigger.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      hovering = false; clearTimeout(openT);
+      if (!focused) suppressed = false;
+      scheduleClose();
+    });
+    tip.addEventListener('pointerenter', function () { hovering = true; clearTimeout(closeT); });
+    tip.addEventListener('pointerleave', function () { hovering = false; scheduleClose(); });
+    trigger.addEventListener('pointerdown', function () { suppressed = true; hide(); });   /* pressing = intent to act */
+    trigger.addEventListener('focus', function () {
+      focused = true;
+      if (modality === 'keyboard') show();                    /* immediate: no delay on keyboard focus */
+    });
+    trigger.addEventListener('blur', function () {
+      focused = false; suppressed = false;
+      if (!hovering) hide();
+    });
+    return api;
+  }
+
+  var tips = [];
+  Array.prototype.forEach.call(document.querySelectorAll('[aria-describedby]'), function (t, i) {
+    var tip = document.getElementById(t.getAttribute('aria-describedby'));
+    if (tip && tip.getAttribute('role') === 'tooltip') tips.push(Tooltip(t, tip, i));
+  });
+
+  /* ---------- toggletip ---------- */
+  var toggle = document.getElementById('tip-toggle');
+  var bubble = document.getElementById('tip-bubble');
+  var MESSAGE = 'How closely this week’s check-ins matched the values you set. Updated nightly.';
+  var tOpen = false;
+  var tPos = tracker(toggle, bubble, 'bottom');
+  layer(bubble, '--toggletip', toggle);
+
+  function openToggletip() {
+    if (tOpen) return;
+    tOpen = true;
+    toggle.setAttribute('aria-expanded', 'true');
+    reveal(bubble);
+    bubble.textContent = MESSAGE;      /* inserted into an existing role=status region -> announced */
+    tPos.start();
+  }
+  function closeToggletip(returnFocus) {
+    if (!tOpen) return;
+    tOpen = false;
+    toggle.setAttribute('aria-expanded', 'false');
+    conceal(bubble);
+    bubble.textContent = '';           /* emptied, so the next open is a fresh insertion */
+    tPos.stop();
+    if (returnFocus) toggle.focus();   /* explicit: WebKit never focused the button on click */
+  }
+  toggle.addEventListener('click', function () { if (tOpen) closeToggletip(false); else openToggletip(); });
+  toggle.addEventListener('blur', function (e) {
+    if (e.relatedTarget && !bubble.contains(e.relatedTarget)) closeToggletip(false);   /* Tab away */
+  });
+  document.addEventListener('pointerdown', function (e) {
+    if (tOpen && !toggle.contains(e.target) && !bubble.contains(e.target)) closeToggletip(false);
+  }, true);
+
+  /* ---------- Escape: closes the topmost transient only ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' && e.key !== 'Esc') return;
+    /* preventDefault: the Escape is consumed here, so an enclosing <dialog>/sheet should not also close */
+    if (group.current) { e.preventDefault(); group.current.dismiss(); return; }   /* focus stays put (1.4.13) */
+    if (tOpen) {
+      e.preventDefault();
+      var ae = document.activeElement;
+      closeToggletip(!ae || ae === document.body || ae === toggle || bubble.contains(ae));
+    }
+  });
+
+  /* ---------- world re-tint ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-world]'), function (b) {
+    b.addEventListener('click', function () {
+      root.setAttribute('data-world', b.getAttribute('data-world'));
+      Array.prototype.forEach.call(document.querySelectorAll('button[data-world]'), function (o) {
+        o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+      });
+    });
+  });
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "tooltip",
+  "targets48": "button, a, [role=button]",
+  "steps": [
+    {"expect": "hidden", "el": "tip-share"},
+    {"expect": "attr", "el": "icon-share", "name": "aria-describedby", "value": "tip-share"},
+    {"expect": "attr", "el": "tip-share", "name": "role", "value": "tooltip"},
+    {"press": "Tab", "on": "before"},
+    {"expect": "focused", "el": "icon-share"},
+    {"expect": "visible", "el": "tip-share"},
+    {"press": "Escape"},
+    {"expect": "hidden", "el": "tip-share"},
+    {"expect": "focused", "el": "icon-share"},
+    {"press": "Tab"},
+    {"expect": "focused", "el": "icon-save"},
+    {"expect": "visible", "el": "tip-save"},
+    {"expect": "hidden", "el": "tip-share"},
+    {"press": "Shift+Tab"},
+    {"expect": "visible", "el": "tip-share"},
+    {"expect": "hidden", "el": "tip-save"},
+    {"expect": "attr", "el": "tip-live", "name": "role", "value": "status"},
+    {"expect": "attr", "el": "tip-toggle", "name": "aria-expanded", "value": "false"},
+    {"press": "Enter", "on": "tip-toggle"},
+    {"expect": "visible", "el": "toggletip"},
+    {"expect": "attr", "el": "tip-toggle", "name": "aria-expanded", "value": "true"},
+    {"expect": "hidden", "el": "tip-share"},
+    {"expect": "text", "el": "tip-live", "contains": "Updated nightly"},
+    {"press": "Escape"},
+    {"expect": "hidden", "el": "toggletip"},
+    {"expect": "focused", "el": "tip-toggle"},
+    {"expect": "attr", "el": "tip-toggle", "name": "aria-expanded", "value": "false"},
+    {"press": "Enter"},
+    {"expect": "visible", "el": "toggletip"},
+    {"press": "Space"},
+    {"expect": "hidden", "el": "toggletip"},
+    {"expect": "attr", "el": "tip-toggle", "name": "aria-expanded", "value": "false"},
+    {"click": "tip-toggle"},
+    {"expect": "visible", "el": "toggletip"},
+    {"click": "outside"},
+    {"expect": "hidden", "el": "toggletip"},
+    {"expect": "attr", "el": "tip-toggle", "name": "aria-expanded", "value": "false"}
+  ]
+}
+</script>
+</body>
+</html>

@@ -69,7 +69,16 @@ Step vocabulary (anything else fails the test): `{"click": name}`, `{"press": "K
 
 **Engine facts already proven by this harness (2026-10-18), design for them:**
 - **WebKit does not focus a `<button>` on click.** `<dialog>`'s native "restore focus on close" therefore restores to `<body>` in WebKit, while Chromium restores the trigger. Always record the trigger and return focus to it explicitly on close.
-- Engines tested: Chromium 151, WebKit 26.5 (Playwright 1.62.1). Keep timings: the harness waits for transitions to settle (~400 ms max), so keep durations ≤ 300 ms (the reduced-motion run uses ~0).
+- Engines tested: Chromium 151, WebKit 26.5 (Playwright 1.62.1).
+
+**Lessons from pattern wave 1 (dialog, sheet, menu, tabs, combobox, toast, accordion, tooltip: all 8 passed the harness first time). Build them in:**
+- **`--floor` patches only the JS `CSS.supports`.** A stylesheet's `@supports` still sees the real engine. Gate modern CSS with a class JS sets on `<html>` from the same checks (e.g. `html.has-anchor`), never with `@supports` alone. Add `popover`/`popovertarget` from JS, not markup, so an engine without the API never sees a half-working popover.
+- **Chromium focuses a button on tap; WebKit doesn't.** Track the last input type (`pointerType`) for anything that reacts to focus (tooltips, auto-open), or Android taps flash it.
+- **Space activates on keyup.** If keydown moves focus, the keyup clicks the new target. Ignore held keys (`e.repeat`) for open-then-select chains.
+- **Escape closes only the topmost layer** and calls `preventDefault()`, so an enclosing dialog stays open.
+- **Own the Tab loop inside a modal.** The native modal trap doesn't wrap; handle every Tab, not just edges, for identical behavior in both engines and on iOS 15.
+- **A disappearing message is a time limit (WCAG 2.2.1).** Anything a toast offers (Undo) must also exist somewhere permanent.
+- Test plans may run 20–55 steps when the contract demands it. Playwright key names like `Alt+ArrowDown` are fine. Keep timings: the harness waits for transitions to settle (~400 ms max), so keep durations ≤ 300 ms (the reduced-motion run uses ~0).
 
 ## Pattern file template (`patterns/<pattern>.md`)
 

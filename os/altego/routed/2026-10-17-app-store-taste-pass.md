@@ -93,3 +93,20 @@ Not a verdict on its own. It's the checklist the token pass has to drive toward 
    - The Play content rating.
    - GDPR digital-consent age (13-16 by EU member state) for an EU visitor.
 3. Speedrun leave of absence: still undecided. Not an ANVIL item.
+
+## A14 spec + measuring stick, 2026-10-18 (PRISM)
+
+- **Token sheet:** `os/altego/brand-system/TOKENS-v1.md`. It has the `:root` tokens, the legacy-to-token map, per-screen fixes with line numbers, the Origin Card canvas changes, and decision D1 (display face) for Kenneth.
+- **Audit:** `node os/altego/brand-system/token-audit.mjs <base>`. It measures computed styles on #entry / #assessment / #reveal at 390×844 and exits non-zero over the bar.
+- **Baseline FAIL on @605a5a0** (8 checks):
+  - 4 glows: begin-btn, reveal-plate, origin-share-btn, btn-primary.
+  - Text under 12px: 8px `·` and 11px Ink/Paper/Glow.
+  - 2 blur materials on #reveal.
+  - Legacy off-palette colors on all three screens.
+- **Done when:** the audit prints PASS, plus a real-phone look.
+
+## Instrument asks for stark, 2026-10-18 (PRISM, from os/altego/csuite/MEASUREMENT.md §5)
+
+- **G-1:** an admin-only `/api/events/cohorts?days=N`: finishers per ET day × returned on days 7-13 and on day 30. Aggregate counts only, same `x-admin-token` gate as `/funnel`. ultron gates it.
+- **G-2:** exclude `test-ep*` tags and a founder `anon_id` allowlist from `/funnel`, `/via` and `/cohorts` when `exclude=test` is passed.
+- **Priority:** after R3/R6 and the A14 token pass, before A2. Retention can't be read without it, and YC asks for it.

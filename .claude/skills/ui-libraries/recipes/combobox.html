@@ -287,17 +287,18 @@ p{ margin:0 0 20px; color:var(--muted); font-size:14px; }
     hidden.value = it ? it.label : '';
     out.textContent = it ? it.label : 'Nothing selected';
     setOpen(false);
+    if (IS_APPLE && it) say(it.label + ', selected', 0);
     try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
     root.dispatchEvent(new CustomEvent('cb-change', { detail: it ? it.label : null }));
   }
 
+  function say(msg, ms) { clearTimeout(tAnnounce); tAnnounce = setTimeout(() => { status.textContent = msg; }, ms); }
   function announce() {                      /* debounced: one announcement per typing pause, not per key */
-    clearTimeout(tAnnounce);
-    tAnnounce = setTimeout(() => {
-      const n = view.length;
-      status.textContent = !open ? '' : n ? n + (n === 1 ? ' result' : ' results') + ' available' : 'No matches';
-    }, ANNOUNCE_MS);
+    const n = view.length;
+    say(!open ? '' : n ? n + (n === 1 ? ' result' : ' results') + ' available' : 'No matches', ANNOUNCE_MS);
   }
+  /* VoiceOver does not confirm a committed choice on its own; React Aria announces it on Apple devices only. */
+  const IS_APPLE = /Mac|iPhone|iPad|iPod/.test(navigator.platform || '');
 
   /* Side choice from the VISUAL viewport, so the iOS keyboard counts as "no room". */
   function place() {
@@ -349,8 +350,8 @@ p{ margin:0 0 20px; color:var(--muted); font-size:14px; }
         if (open) { e.preventDefault(); setOpen(false); }
         else if (input.value) { e.preventDefault(); commit(null); }
         return;
-      case 'Tab':
-        if (open) setOpen(false);
+      case 'Tab':                            /* React Aria and Headless UI commit the active option on Tab; so do we */
+        if (open) { if (active >= 0) commit(view[active].it); else setOpen(false); }
         return;
       case 'Home': case 'End': case 'ArrowLeft': case 'ArrowRight':
         setActive(-1);                       /* caret keys belong to the textbox */

@@ -50,7 +50,12 @@ const targets = files.length ? files.map((f) => path.resolve(f))
 
 /* --floor: approximate an old engine by removing the modern APIs before any
    page script runs, so the recipe's fallback path is what gets tested. This is
-   a simulation of feature ABSENCE only; it cannot reproduce old-engine bugs. */
+   a simulation of feature ABSENCE only; it cannot reproduce old-engine bugs.
+   LIMIT (found by the menu and combobox agents, 2026-10-18): only the JS
+   CSS.supports() is patched. A stylesheet's @supports block still sees the real
+   engine, so recipes gate modern CSS with a class JS sets on <html> from the
+   same checks (e.g. html.has-anchor). A recipe that gates CSS with @supports
+   alone runs BOTH paths under --floor and can pass for the wrong reason. */
 const FLOOR_SHIM = () => {
   try { delete HTMLElement.prototype.showPopover; delete HTMLElement.prototype.hidePopover; delete HTMLElement.prototype.togglePopover; } catch (e) {}
   try { Object.defineProperty(HTMLElement.prototype, 'popover', { get() { return undefined; }, set() {}, configurable: true }); } catch (e) {}

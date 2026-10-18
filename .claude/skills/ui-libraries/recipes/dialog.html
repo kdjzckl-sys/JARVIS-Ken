@@ -28,10 +28,10 @@
   --danger: #FF6B7A;              /* semantic destructive fill, not a world color; #0B0B12 on it ~7:1 */
   --scrim: rgba(5, 5, 10, 0.72);
   --radius: 20px;
-  --dur-in: 240ms;                /* enter */
-  --dur-out: 180ms;               /* exit is shorter than enter */
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --dur-in: 240ms;                /* enter (Carbon moderate-02) */
+  --dur-out: 150ms;               /* exit is shorter than enter (Fluent durationFast, Headless UI leave) */
+  --ease-out: cubic-bezier(0.05, 0.7, 0.1, 1);   /* M3 emphasized-decelerate: entering decelerates */
+  --ease-in: cubic-bezier(0.3, 0, 1, 1);         /* M3 standard-accelerate: leaving accelerates */
   color-scheme: dark;
 }
 :root[data-world="higher"] { --w-accent: #6FE2FF; }
@@ -71,7 +71,7 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; c
   color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
 }
 .btn:focus-visible, .field input:focus-visible { outline: 2px solid var(--w-accent); outline-offset: 2px; }
-@supports not selector(:focus-visible) {          /* :focus-visible is Safari 15.4; iOS 15.0-15.3 get :focus */
+@supports not selector(:focus-visible) {          /* engines without :focus-visible (iOS 15.0 support UNVERIFIED) get :focus */
   .btn:focus, .field input:focus { outline: 2px solid var(--w-accent); outline-offset: 2px; }
 }
 @media (forced-colors: active) {
@@ -125,7 +125,7 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; c
     .dlg[open] { opacity: 0; }
     .dlg[open] .dlg__panel { opacity: 0; transform: translateY(16px) scale(0.98); }
   }
-  .dlg__panel.is-nudged { animation: dlg-nudge 180ms var(--ease-out); }
+  .dlg__panel.is-nudged { animation: dlg-nudge 150ms var(--ease-out); }
   @keyframes dlg-nudge { 50% { transform: scale(1.02); } }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -210,8 +210,20 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; c
       return el.getClientRects().length > 0;
     });
   }
+  /* Initial focus: [data-autofocus], else the first tabbable, else the panel. Not the autofocus attribute:
+     the page-load autofocus pass would also see it on iOS 15.0-15.3, where <dialog> is an unknown element.
+     Touch-opened + text field (Base UI's default): focus the panel instead, so the iOS keyboard does not
+     pop over the dialog before the user has read it. Mouse and keyboard opens focus the field. */
+  var lastPointer = 'keyboard';
+  document.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType || 'mouse'; }, true);
+  document.addEventListener('keydown', function () { lastPointer = 'keyboard'; }, true);
+  function isTextEntry(el) {
+    return el.tagName === 'TEXTAREA' || el.isContentEditable ||
+      (el.tagName === 'INPUT' && !/^(button|submit|reset|checkbox|radio|range|color|file|image)$/i.test(el.type));
+  }
   function focusInitial(s) {
     var el = s.panel.querySelector('[data-autofocus]') || tabbables(s.panel)[0] || s.panel;
+    if (s.touch && el !== s.panel && isTextEntry(el)) el = s.panel;
     el.focus();
   }
 
@@ -235,7 +247,7 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; c
   function openDialog(dlg, trigger) {
     if (!dlg) return;
     if (cur) finish(cur.value);           // reopen during an exit: finish the old one first
-    var s = { dlg: dlg, panel: dlg.querySelector('.dlg__panel'), trigger: trigger, marked: [], addedRole: false, closing: false, timer: 0, value: 'cancel', onEnd: null };
+    var s = { dlg: dlg, panel: dlg.querySelector('.dlg__panel'), trigger: trigger, touch: lastPointer === 'touch', marked: [], addedRole: false, closing: false, timer: 0, value: 'cancel', onEnd: null };
     cur = s;
     lockScroll();
     if (NATIVE) {

@@ -36,7 +36,7 @@ Sources: `os/altego/HANDOFF-2026-10-16-landing-reels.md`, `os/altego/MEMORY.md`,
 | R7 | **Direct invite waves: the critical path** (maybach). Wave 1 Mon 10-19, wave 2 Thu if under 6 reveals by Wed. | Kenneth sends; midas packs (Mon AM); ferrari reads `kenneth-ep110/120/130` | OPEN | If no wave has gone out by Tue 10-20, 20 reveals can't be reached |
 | S1 | Scoreboard #3 instrument is broken: `snapshot.mjs` `reelsPosted()` reads stores that don't exist, so it prints 0 forever. `/posted` writes `areas/content/altego/performance.jsonl`. | PRISM | DONE 10-17 | `reelsPosted()` now reads `areas/content/altego/performance.jsonl` from the repo root, independent of cwd: 0 rows = 0, no store = null. Baseline saved (`latest.json` + `2026-10-17-baseline.json`). Re-snapshot Mon AM before ep1. |
 | R4 | Close-rate drop-offs between intake start and reveal (6 birth abandons of 15 starts on 10-07) | ferrari | DONE (plan) | `week-2026-10-19/cmo-plan.md` §3. #1: make the time claim true (3 places), #2: abandoner recovery, #3: payoff preview. Phase indicator hard-codes "Mapped / Aligned" as done: check it on a phone. |
-| R5 | D1/D7 by cohort can't be queried yet | maybach → PRISM | OPEN | Confirm signup timestamps + per-day activity are queryable. YC/speedrun ask for it. |
+| R5 | D1/D7 by cohort can't be queried yet (MEASUREMENT G-1/G-2) | stark (ANVIL): admin `/api/events/cohorts` + test/founder exclusion | ROUTED 10-18 | Confirm signup timestamps + per-day activity are queryable. YC/speedrun ask for it. |
 | R6 | Live carry attestation offers nobody (`HOUSE_MEMBERS = [You]` outside demo) | CTO (ANVIL) | OPEN | Fold into the App Store pass |
 
 > **Goal reframed by Kenneth, 10-17:** traffic up and more completions. There's no fixed "20 reveals". Pace checks in `cmo-plan.md` / `coo-plan.md` that say "20" now read as direction, not as a target.
@@ -68,9 +68,9 @@ Sources: `os/altego/HANDOFF-2026-10-16-landing-reels.md`, `os/altego/MEMORY.md`,
 | # | Thread | Owner | Status | Next action |
 |---|---|---|---|---|
 | C1 | Claude Founder's Playbook: scrape it and map it to Alt. Ego (Kenneth, today) | bugatti | DONE 10-17 | `os/altego/vc-playbook/PLAYBOOK.md`, full text in `source/` (v2 + v3). Headline: it's a stage-gating guide, not a fundraising guide. Alt. Ego never cleared the Idea exit (0 discovery interviews on record). |
-| C2 | Pitch deck: none exists, and `/raise` has never been run | PRISM (assembles) | OUTLINE DONE | 12-slide outline with HAVE / MISSING per slide in PLAYBOOK §2. Deck v1 by Fri 10-24, blanks left blank. |
+| C2 | Pitch deck | PRISM | **v1 BUILT 10-18**: 14 slides, brand system, real product screenshots, every number sourced, QA-rendered (https://claude.ai/artifact/DCjwVij9FcsG8cPsLFt1gQ, source `vc-playbook/deck/`). Update traction + next-14 slides after 10-21. | 12-slide outline with HAVE / MISSING per slide in PLAYBOOK §2. Deck v1 by Fri 10-24, blanks left blank. |
 | C3 | 2-min demo video (YC, speedrun and Embed all ask for one) | pagani EDL, Kenneth on camera | BLOCKED (R3/R6 + R1 live) | Concept + shot list DONE (ferrari 10-12). Don't capture until the fabricated states are gone. EDL Wed, cut Fri. |
-| C9 | Idea-exit gap: Sean Ellis question to every completer + 10 past-behavior interviews (completers and quitters) + D7/D30 targets and false-positive definition written down | bugatti drafts the script; Kenneth runs the interviews | OPEN | Playbook move #1. Feeds deck slides 2 and 6 and the reel hooks. |
+| C9 | Idea-exit gap (call script ready in MONDAY.md §3; targets in MEASUREMENT.md): Sean Ellis question to every completer + 10 past-behavior interviews (completers and quitters) + D7/D30 targets and false-positive definition written down | bugatti drafts the script; Kenneth runs the interviews | OPEN | Playbook move #1. Feeds deck slides 2 and 6 and the reel hooks. |
 | C4 | Wave 0 programs: Z Fellows, Dorm Room Fund, Contrary. Planned to go out by 10-11. | Kenneth | **UNKNOWN** | Kenneth: did any go out? |
 | C5 | speedrun SR008 (priority window closes Nov 1), YC W27 (Nov 2), PearX W27, LAUNCH, Founders Inc | bugatti drafts; Kenneth submits | KENNETH (speedrun): **"not too sure" on the leave, 10-18** | speedrun is open through Nov 1 (verified 10-17) and the residency is **Feb 1 to Apr 16, 2027, in SF**, so the gate is a **leave-of-absence GO/NO-GO**, unanswered since 10-11. YC W27 deadline: Nov 2, 8pm PT. |
 | C6 | Tier-A fund emails (13), wave 2 after D7 exists | bugatti | BLOCKED (R5 + traction) | Hold until the reveal numbers exist |
@@ -101,3 +101,13 @@ Sources: `os/altego/HANDOFF-2026-10-16-landing-reels.md`, `os/altego/MEMORY.md`,
 ## Parked by the standing priority (no new features until 20 reveals/week)
 
 Archetype × age job feed (`os/altego/job-feed/`), catalog expansion beyond the live Gym and Courses sheets, brand-books and showcase labs, older-user acquisition (25-40 career changers), LinkedIn page. None are killed. Each comes back after a week hits 20 reveals.
+
+## Added 10-18 (PRISM, the six-hour build)
+
+| # | Thread | Owner | Status | Next action |
+|---|---|---|---|---|
+| S2 | Daily scoreboard as code (`scoreboard.mjs`, $0) replaces the agent read | PRISM | DONE | Kenneth or maybach runs it daily; the 23:00 read uses its output |
+| S3 | Measurement framework (`MEASUREMENT.md`): definitions, sourced benchmarks, targets set before cohort 2, false positives | PRISM | DONE, awaiting Kenneth's ratification | Read on 10-21, 10-29, Nov 1 |
+| C10 | YC W27 + speedrun SR008 application drafts (`vc-playbook/APPLICATIONS-DRAFT.md`) | bugatti → Kenneth | DRAFTED | Leave decision first; update the [UPDATE AFTER 10-21] answers; Kenneth fills [FILL] and submits |
+| A15 | Token sheet + computed-style audit for the four-screen pass (`brand-system/TOKENS-v1.md`, `token-audit.mjs`); baseline FAILS 8 checks | stark → ultron | ROUTED 10-18 | Audit must PASS + real-phone look. D1 (display face) is Kenneth's. |
+| K1 | Did Kenneth take the test on the live site after 10-05? (affects 6/15) | Kenneth | OPEN | One-word answer |
