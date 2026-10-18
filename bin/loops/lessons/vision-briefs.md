@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-10-15-zero-downtime-postgres-schema-migrations.md|22382|20261015094007 -->
+<!-- reflect-artifact: 2026-10-16-tenant-seeding-provenance-allowlist.md|19183|20261016153923 -->
 ## Lessons (newest first)
 - [les-00022] helpful=0 harmful=0 seen=2026-10-16 [2026-10-16] When a brief ranks a finding by blast radius, first compute the effect of every code path that re-runs on each execution (here, idempotent "rerun-everything" migrations) against the same lock/timeout mechanics, because re-run cost compounds and is separate from the change you are reviewing. In this brief, `portal schema.sql:124-128` re-issues five `enable row level security` statements, which take ACCESS EXCLUSIVE, on every push even though they are no-ops. With no `lock_timeout`, that means a standing recurring stall risk that no new migration introduced.
 - [les-00021] helpful=0 harmful=0 seen=2026-10-15 [2026-10-15] A "latent" security finding is incomplete until you test its trigger and the prod value that gates it, so before ranking a plaintext-credential finding "latent, not live," read the gating flag's actual deployed value or a row count. In the AEAD brief, `google_oauth_tokens.refresh_token` was ranked latent because `GOOGLE_CALENDAR_SCOPE=1` gates the write (`auth.js:202,207,275`), but the Render value and the table's row count were left "unchecked". The Neon MCP the agent had in session could run `select count(*)` and settle live versus latent, so the headline finding was left unresolved when a one-query check was in reach.
