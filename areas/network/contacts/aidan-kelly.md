@@ -231,3 +231,21 @@ Call days are tied to send date 2026-10-22. If it goes out later, swap in the ne
 **Follow-up:** The send-relative trigger already in this file stands (it counts from the actual send).
 
 After sending: `py -3 bin/network/mark_sent.py aidan-kelly`. A reply or booked call: `py -3 bin/network/mark_reply.py aidan-kelly [--booked]`.
+
+## Draft - alumni-voice connection note, 2026-10-18 (send 2026-10-22). LIVE. Supersedes the 2026-10-15 call-ask draft.
+
+**Why rewritten:** Kenneth asked for a note "based on the messages I sent out to alumni." Source: his own LinkedIn export (messages.csv, 09-06): 94 first touches with a Seton Hall hook, 29 replied (31%). The ones that got replies opened the same way: who he is, the shared Seton Hall thing ("I see you were part of HSF / SMIF, I'm part of it"), then one ask. That opener is kept. The long "hope this finds you well ... truly inspiring ... grateful for the opportunity" body is cut, because a connection note caps at 300 characters and the gate flags those phrases.
+
+**Channel:** LinkedIn connection note to linkedin.com/in/aidan-a-kelly. No sign-off. Kenneth sends it by hand.
+
+```
+Hey Aidan, I'm Kenneth, a Seton Hall sophomore in Math Finance and co-VP of the Hall Street Fund. At the April 2025 Buccino panel you were asked how students get a foot in the door. Two years into Goldman, would your answer change? Could I hear it on a call Tue 10/27 or Thu 10/29?
+```
+
+*Length (len(), 2026-10-18):* 281 characters, 55 words.
+
+**Before sending:** (1) two-signal identity check: the profile must show BOTH Seton Hall and Goldman Sachs; (2) don't expand "XIG"; (3) if it goes out after 10-22, swap in the next Tue/Thu pair at least 4 days out. "Two years into Goldman" counts from his 2024 graduation; his start date is not on file, so if his profile shows a later start, change it to "Now at Goldman". It does not claim Kenneth attended the panel.
+
+After sending: `py -3 bin/network/mark_sent.py aidan-kelly`. Reply or booked call: `py -3 bin/network/mark_reply.py aidan-kelly [--booked]`.
+
+- 2026-10-18 - Alumni-voice rewrite (OUTCRY, at Kenneth's ask). Nothing sent.

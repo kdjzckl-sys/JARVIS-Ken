@@ -35,7 +35,10 @@ function mutate(html, fn) {
   return html.replace(/<script(?![^>]*application\/json)([^>]*)>([\s\S]*?)<\/script>/g, (m, attrs, body) => `<script${attrs}>${fn(body)}</script>`);
 }
 
-const recipes = readdirSync(HERE).filter((f) => f.endsWith('.html')).sort();
+/* Optional filter: pass recipe basenames (e.g. dialog.html sheet.html) to mutate only those,
+   so a RAM-constrained box can run the suite in chunks. */
+const only = process.argv.slice(2).filter((a) => a.endsWith('.html')).map((a) => path.basename(a));
+const recipes = readdirSync(HERE).filter((f) => f.endsWith('.html') && (!only.length || only.includes(f))).sort();
 const rows = [];
 for (const r of recipes) {
   const src = readFileSync(path.join(HERE, r), 'utf8');

@@ -1,5 +1,5 @@
 {
-  "ran": "2026-10-18T19:59:39.195Z",
+  "ran": "2026-10-18T21:54:33.822Z",
   "playwright": "1.62.1",
   "floorShim": true,
   "browsers": {
@@ -13,28 +13,74 @@
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "chromium-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
+      }
+    },
+    "carousel.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
       }
     },
     "combobox.html": {
@@ -43,28 +89,36 @@
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "chromium-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       }
     },
     "command-palette.html": {
@@ -73,28 +127,74 @@
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "chromium-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
+      }
+    },
+    "date-picker.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
       }
     },
     "dialog.html": {
@@ -103,28 +203,36 @@
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "chromium-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       }
     },
     "feedback-states.html": {
@@ -133,28 +241,74 @@
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "chromium-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
+      }
+    },
+    "form.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
       }
     },
     "menu.html": {
@@ -163,28 +317,36 @@
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "chromium-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       }
     },
     "navigation.html": {
@@ -193,28 +355,36 @@
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "chromium-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       }
     },
     "select.html": {
@@ -223,28 +393,36 @@
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "chromium-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       }
     },
     "sheet.html": {
@@ -253,28 +431,36 @@
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "chromium-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       }
     },
     "slider.html": {
@@ -283,28 +469,74 @@
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "chromium-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
+      }
+    },
+    "stepper.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
       }
     },
     "tabs.html": {
@@ -313,28 +545,36 @@
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "chromium-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       }
     },
     "toast.html": {
@@ -343,28 +583,36 @@
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "chromium-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       }
     },
     "toggles.html": {
@@ -373,28 +621,36 @@
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "chromium-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       }
     },
     "tooltip.html": {
@@ -403,29 +659,38 @@
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "chromium-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       },
       "webkit-reduced": {
         "ok": true,
         "step": null,
         "why": null,
         "errors": [],
-        "small": []
+        "small": [],
+        "contrast": [],
+        "rings": []
       }
     }
-  }
+  },
+  "summary": "72/72 runs pass across 18 recipes"
 }

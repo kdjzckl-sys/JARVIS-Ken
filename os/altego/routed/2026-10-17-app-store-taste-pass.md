@@ -137,3 +137,7 @@ Not a verdict on its own. It's the checklist the token pass has to drive toward 
 - **Why:** with `rootDir: server`, root-file changes never auto-deployed. The landing push on 10-18 sat at the old build until a Manual Deploy.
 - **Applies only if the service is Blueprint-synced.** If it isn't, set the same paths in Render → Settings → Build Filters.
 - ultron: one look. It changes what triggers deploys, not what ships.
+
+## R3 follow-up, 2026-10-18: `fix/no-fabricated-state` now @ `e5e2b25`
+
+Added: the static "Recent signal" Brotherhood Feed card showed three invented items to every user: "Marcus…", "House of Iron pulled ahead of House of the Spear", "an elder… opened office hours". It's replaced with the House feed's own empty-state copy. A sweep outside `*_DEMO_UNUSED` finds no invented names or counts. `HOUSE_ELDERS` is reference data and isn't rendered. 6/6 inline scripts parse.

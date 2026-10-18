@@ -26,7 +26,9 @@ const get = async (path) => {
 const funnel = async (days) => {
   const j = await get(`/api/events/funnel?days=${days}`); const by = {};
   for (const row of j.funnel) { const k = row.step ? `${row.name}:${row.step}` : row.name; by[k] = (by[k] || 0) + row.people; }
-  return { landing: by.landing_view || 0, cta: by.landing_cta_click || 0, start: by.intake_start || 0, complete: by.intake_complete || 0 };
+  return { landing: by.landing_view || 0, cta: by.landing_cta_click || 0, start: by.intake_start || 0, complete: by.intake_complete || 0,
+    p1View: by['intake_step_view:p1'] || 0, p1Submit: by['intake_step_submit:p1'] || 0,
+    shared: by.share_card_shared || 0, generated: by.share_card_generated || 0 };
 };
 const pad = (s, n) => String(s).padEnd(n);
 const flag = (bad, s) => (bad ? '  !! ' : '     ') + s;
@@ -51,6 +53,9 @@ for (const [k, label] of [['landing', 'landings'], ['start', 'intake starts'], [
 }
 const fr = d7.start ? `${d7.complete} of ${d7.start}` : 'no starts';
 console.log(flag(d7.start >= 10 && d7.complete / d7.start < 0.5, `finish rate (7d): ${fr}   target 50%+, reported as counts until 50 finishers`));
+const d30 = await funnel(30);
+console.log(flag(d7.p1View >= 5 && d7.p1Submit / d7.p1View < 0.7, `first prompt (7d): ${d7.p1Submit} of ${d7.p1View} submitted   30d: ${d30.p1Submit} of ${d30.p1View}   (the measured leak: findings/2026-10-18-intake-leak-is-prompt-one.md)`));
+console.log(flag(d7.complete >= 4 && d7.shared === 0, `card shares (7d): ${d7.shared} shared / ${d7.generated} generated / ${d7.complete} finishers   target 25%+ of finishers`));
 
 // 3. Channels (first-touch ?via=)
 console.log('\nCHANNELS, 7 days (first touch; test-* excluded)');

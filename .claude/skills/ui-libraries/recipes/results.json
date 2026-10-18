@@ -1,5 +1,5 @@
 {
-  "ran": "2026-10-18T20:11:00.149Z",
+  "ran": "2026-10-18T21:45:49.881Z",
   "playwright": "1.62.1",
   "floorShim": false,
   "browsers": {
@@ -85,128 +85,112 @@
     },
     "combobox.html": {
       "chromium": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[input]#city boundary 1.44:1 fill 1.08:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "chromium-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[input]#city boundary 1.44:1 fill 1.08:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "webkit": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[input]#city boundary 1.44:1 fill 1.08:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "webkit-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[input]#city boundary 1.44:1 fill 1.08:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       }
     },
     "command-palette.html": {
       "chromium": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[input]#pal-input boundary 1.41:1 fill 1.00:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "chromium-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[input]#pal-input boundary 1.41:1 fill 1.00:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "webkit": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[input]#pal-input boundary 1.41:1 fill 1.00:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "webkit-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[input]#pal-input boundary 1.41:1 fill 1.00:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       }
     },
     "date-picker.html": {
       "chromium": {
-        "ok": false,
-        "step": 26,
-        "why": "{\"expect\":\"text\",\"el\":\"dob-error\",\"contains\":\"in the past\"}: dob-error text lacks \"in the past\"",
+        "ok": true,
+        "step": null,
+        "why": null,
         "errors": [],
         "small": [],
         "contrast": [],
         "rings": []
       },
       "chromium-reduced": {
-        "ok": false,
-        "step": 26,
-        "why": "{\"expect\":\"text\",\"el\":\"dob-error\",\"contains\":\"in the past\"}: dob-error text lacks \"in the past\"",
+        "ok": true,
+        "step": null,
+        "why": null,
         "errors": [],
         "small": [],
         "contrast": [],
         "rings": []
       },
       "webkit": {
-        "ok": false,
-        "step": 25,
-        "why": "{\"expect\":\"text\",\"el\":\"dob-error\",\"contains\":\"in the past\"}: dob-error text lacks \"in the past\"",
+        "ok": true,
+        "step": null,
+        "why": null,
         "errors": [],
         "small": [],
         "contrast": [],
         "rings": []
       },
       "webkit-reduced": {
-        "ok": false,
-        "step": 25,
-        "why": "{\"expect\":\"text\",\"el\":\"dob-error\",\"contains\":\"in the past\"}: dob-error text lacks \"in the past\"",
+        "ok": true,
+        "step": null,
+        "why": null,
         "errors": [],
         "small": [],
         "contrast": [],
@@ -215,151 +199,115 @@
     },
     "dialog.html": {
       "chromium": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[dialog-input]#world-name boundary 1.46:1 fill 1.10:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "chromium-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[dialog-input]#world-name boundary 1.46:1 fill 1.10:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "webkit": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[dialog-input]#world-name boundary 1.46:1 fill 1.10:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "webkit-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[dialog-input]#world-name boundary 1.46:1 fill 1.10:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       }
     },
     "feedback-states.html": {
       "chromium": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[opt-input]#opt-input boundary 1.92:1 fill 1.06:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "chromium-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[opt-input]#opt-input boundary 1.92:1 fill 1.06:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "webkit": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[opt-input]#opt-input boundary 1.92:1 fill 1.06:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "webkit-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[opt-input]#opt-input boundary 1.92:1 fill 1.06:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       }
     },
     "form.html": {
       "chromium": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[name]#name boundary 2.22:1 fill 1.07:1 (need 3:1)",
-          "input[email]#email boundary 2.22:1 fill 1.07:1 (need 3:1)",
-          "input[password]#password boundary 2.22:1 fill 1.07:1 (need 3:1)",
-          "input[company]#company boundary 2.22:1 fill 1.07:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "chromium-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[name]#name boundary 2.22:1 fill 1.07:1 (need 3:1)",
-          "input[email]#email boundary 2.22:1 fill 1.07:1 (need 3:1)",
-          "input[password]#password boundary 2.22:1 fill 1.07:1 (need 3:1)",
-          "input[company]#company boundary 2.22:1 fill 1.07:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "webkit": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[name]#name boundary 2.22:1 fill 1.07:1 (need 3:1)",
-          "input[email]#email boundary 2.22:1 fill 1.07:1 (need 3:1)",
-          "input[password]#password boundary 2.22:1 fill 1.07:1 (need 3:1)",
-          "input[company]#company boundary 2.22:1 fill 1.07:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "webkit-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input[name]#name boundary 2.22:1 fill 1.07:1 (need 3:1)",
-          "input[email]#email boundary 2.22:1 fill 1.07:1 (need 3:1)",
-          "input[password]#password boundary 2.22:1 fill 1.07:1 (need 3:1)",
-          "input[company]#company boundary 2.22:1 fill 1.07:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       }
     },
@@ -441,184 +389,154 @@
     },
     "select.html": {
       "chromium": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "select[native]#country boundary 1.44:1 fill 1.08:1 (need 3:1)",
-          "div[combo]#focus-combo boundary 1.44:1 fill 1.08:1 (need 3:1)",
-          "input[next]#nick boundary 1.44:1 fill 1.08:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "chromium-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "select[native]#country boundary 1.44:1 fill 1.08:1 (need 3:1)",
-          "div[combo]#focus-combo boundary 1.44:1 fill 1.08:1 (need 3:1)",
-          "input[next]#nick boundary 1.44:1 fill 1.08:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "webkit": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "select[native]#country boundary 1.44:1 fill 1.08:1 (need 3:1)",
-          "div[combo]#focus-combo boundary 1.44:1 fill 1.08:1 (need 3:1)",
-          "input[next]#nick boundary 1.44:1 fill 1.08:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "webkit-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "select[native]#country boundary 1.44:1 fill 1.08:1 (need 3:1)",
-          "div[combo]#focus-combo boundary 1.44:1 fill 1.08:1 (need 3:1)",
-          "input[next]#nick boundary 1.44:1 fill 1.08:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       }
     },
     "sheet.html": {
       "chromium": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input boundary 1.27:1 fill 1.09:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "chromium-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input boundary 1.27:1 fill 1.09:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "webkit": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input boundary 1.27:1 fill 1.09:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       },
       "webkit-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
-        "contrast": [
-          "input boundary 1.27:1 fill 1.09:1 (need 3:1)"
-        ],
+        "contrast": [],
         "rings": []
       }
     },
     "slider.html": {
       "chromium": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
         "contrast": [],
-        "rings": [
-          "step 14: no visible focus ring on div[thumb-lo]",
-          "step 18: no visible focus ring on div[thumb-lo]",
-          "step 21: no visible focus ring on div[thumb-lo]",
-          "step 25: no visible focus ring on div[thumb-lo]",
-          "step 27: no visible focus ring on div[thumb-lo]",
-          "step 30: no visible focus ring on div[thumb-hi]",
-          "step 32: no visible focus ring on div[thumb-hi]",
-          "step 35: no visible focus ring on div[thumb-hi]",
-          "step 37: no visible focus ring on div[thumb-hi]",
-          "step 39: no visible focus ring on div[thumb-hi]"
-        ]
+        "rings": []
       },
       "chromium-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
         "contrast": [],
-        "rings": [
-          "step 14: no visible focus ring on div[thumb-lo]",
-          "step 18: no visible focus ring on div[thumb-lo]",
-          "step 21: no visible focus ring on div[thumb-lo]",
-          "step 25: no visible focus ring on div[thumb-lo]",
-          "step 27: no visible focus ring on div[thumb-lo]",
-          "step 30: no visible focus ring on div[thumb-hi]",
-          "step 32: no visible focus ring on div[thumb-hi]",
-          "step 35: no visible focus ring on div[thumb-hi]",
-          "step 37: no visible focus ring on div[thumb-hi]",
-          "step 39: no visible focus ring on div[thumb-hi]"
-        ]
+        "rings": []
       },
       "webkit": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
         "contrast": [],
-        "rings": [
-          "step 14: no visible focus ring on div[thumb-lo]",
-          "step 18: no visible focus ring on div[thumb-lo]",
-          "step 21: no visible focus ring on div[thumb-lo]",
-          "step 25: no visible focus ring on div[thumb-lo]",
-          "step 27: no visible focus ring on div[thumb-lo]",
-          "step 30: no visible focus ring on div[thumb-hi]",
-          "step 32: no visible focus ring on div[thumb-hi]",
-          "step 35: no visible focus ring on div[thumb-hi]",
-          "step 37: no visible focus ring on div[thumb-hi]",
-          "step 39: no visible focus ring on div[thumb-hi]"
-        ]
+        "rings": []
       },
       "webkit-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
         "contrast": [],
-        "rings": [
-          "step 14: no visible focus ring on div[thumb-lo]",
-          "step 18: no visible focus ring on div[thumb-lo]",
-          "step 21: no visible focus ring on div[thumb-lo]",
-          "step 25: no visible focus ring on div[thumb-lo]",
-          "step 27: no visible focus ring on div[thumb-lo]",
-          "step 30: no visible focus ring on div[thumb-hi]",
-          "step 32: no visible focus ring on div[thumb-hi]",
-          "step 35: no visible focus ring on div[thumb-hi]",
-          "step 37: no visible focus ring on div[thumb-hi]",
-          "step 39: no visible focus ring on div[thumb-hi]"
-        ]
+        "rings": []
+      }
+    },
+    "stepper.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": [],
+        "contrast": [],
+        "rings": []
       }
     },
     "tabs.html": {
@@ -717,26 +635,22 @@
         "rings": []
       },
       "webkit": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
         "contrast": [],
-        "rings": [
-          "step 45: no visible focus ring on input[seg-brother]"
-        ]
+        "rings": []
       },
       "webkit-reduced": {
-        "ok": false,
+        "ok": true,
         "step": null,
         "why": null,
         "errors": [],
         "small": [],
         "contrast": [],
-        "rings": [
-          "step 45: no visible focus ring on input[seg-brother]"
-        ]
+        "rings": []
       }
     },
     "tooltip.html": {
@@ -777,5 +691,6 @@
         "rings": []
       }
     }
-  }
+  },
+  "summary": "72/72 runs pass across 18 recipes"
 }

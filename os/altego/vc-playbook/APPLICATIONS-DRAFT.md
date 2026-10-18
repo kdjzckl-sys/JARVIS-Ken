@@ -148,7 +148,10 @@ I'd rather show you a real slope than a polished number. On October 17, starts w
 [UPDATE AFTER 10-21 and again before submitting: what changed in 14 days, e.g. "two weeks later: X starts, Y finishes, from channels other than my friends."]
 
 **Something surprising or amusing you've discovered.**
-My app told people the intake took about 10 minutes. It actually takes about 25. Five of the first fourteen finished it anyway. I've since taken the time claim off the entry screen until I can measure it properly.
+I assumed people would quit my intake because it's long: 37 screens, about 25 minutes. They don't. Half the people who reached the very first question left right there, and everyone who answered the first two finished all 37. The leak was one heavy essay question shown ten seconds after "Begin". Next I'm testing opening with the easiest question instead.
+[UPDATE AFTER the prompt-order test: the before/after counts at the first question.]
+
+*(Previous version, kept as an alternative: the app said 10 minutes, it takes about 25, and five of the first fourteen finished anyway.)*
 
 **What convinced you to apply? How did you hear about YC?** [FILL: the true answer]
 
