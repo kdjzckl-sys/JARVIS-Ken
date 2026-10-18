@@ -17,7 +17,7 @@ Read the hub `.claude/skills/ui-libraries/SKILL.md` before writing. Existing ref
 
 ## Kenneth's surfaces (facts, read from the repos)
 
-- **Alt. Ego production**: ONE HTML document + CSS + vanilla JS, packaged with Capacitor 8.4.1. **iOS deployment target 15.0** (WKWebView = the device's Safari engine, so the floor is Safari/iOS 15.0). **Android minSdk 24**, evergreen Chromium WebView (auto-updates; known bug: safe-area insets read 0px on WebView < 140). CSS-only motion (JS motion is an exception that needs a reason). **No WebGL.** No bundler, no framework. Accents are ratified as violet / cyan / gold through one variable `--w-accent` (one accent per "world": Astra, Higher-Self, Brotherhood). Dark, cinematic.
+- **Alt. Ego production**: ONE HTML document + CSS + vanilla JS, packaged with Capacitor 8.4.1. **iOS deployment target 15.0** (WKWebView = the device's Safari engine, so the floor is Safari/iOS 15.0). **Android minSdk 24**, evergreen Chromium WebView (auto-updates; known bug: safe-area insets read 0px on WebView < 140). CSS-only motion (JS motion is an exception that needs a reason). **No WebGL.** No bundler, no framework. Accents are ratified (`areas/learning/altego-ui/principles.md`): **Astra = violet `#9D7FFF`**, **Higher-Self = cyan `#6FE2FF`**, **Brotherhood = gold `#E8B84B`**, applied through one variable `--w-accent`. Use these exact hexes; never invent world colors. Dark, cinematic.
 - **Next.js production** (Auctus portal, PropSignal, Wall Street OS): App Router, React 19, TS, Tailwind v4, shadcn.
 - **Prototypes**: React + TS + Tailwind v4 + Motion, one dark page.
 - **Internal one-file tools / cockpits**: single HTML files, dense, keyboard-first.
@@ -36,7 +36,7 @@ Read the hub `.claude/skills/ui-libraries/SKILL.md` before writing. Existing ref
 
 - Vanilla HTML/CSS/JS unless the file is explicitly about a React library (then give the React usage AND a vanilla replication).
 - Every interactive target ≥ 48×48 CSS px. `:focus-visible` ring that survives forced-colors. Reduced motion handled (`@media (prefers-reduced-motion: reduce)`), not just mentioned.
-- Use `--w-accent` (default it, e.g. `--w-accent: oklch(0.68 0.19 295)` violet) so recipes re-tint per world.
+- Use `--w-accent` (default `--w-accent: #9D7FFF`, Astra violet) so recipes re-tint per world; show the cyan `#6FE2FF` / gold `#E8B84B` swap where re-tinting matters. Check contrast of text on the accent (all three are light, so text ON the accent fill is dark, e.g. `#0B0B12`).
 - Progressive enhancement: feature-detect (`@supports`, `'popover' in HTMLElement.prototype`, `CSS.supports(...)`, `document.startViewTransition`) and degrade to something that still works on iOS 15.
 - No external network in a recipe (no CDN, no fonts from the web). It must run from a file.
 
