@@ -13,7 +13,7 @@ For an email reply, swap `utm_medium=phone` for `utm_medium=email`. For a Linked
 
 ## B1. Confirmation after you booked them live on the call (send within 5 minutes)
 
-Calendly sends the calendar invite and its two native reminders (24h and 1h). This is the human note that goes with it.
+Calendly sends the calendar invite and its two native reminders (24h and 1h). This is the human note that goes with it. Cut "from the truck" for desk-based firms. Field trades (HVAC, contractors) book from the job, so never ask them to have a spreadsheet open.
 
 > **Subject:** [Friday at 2pm]
 >
@@ -21,7 +21,7 @@ Calendly sends the calendar invite and its two native reminders (24h and 1h). Th
 >
 > Good talking just now. You're on my calendar for [Friday 10/23] at [2:00 PM ET], 20 minutes. The invite comes separately from Calendly.
 >
-> Have [the workflow they named] open the way it runs today. The spreadsheet or the inbox is fine, and messy is fine.
+> No prep needed. Rough numbers on [the workflow they named] are plenty, and you can take it from the truck.
 >
 > If the time stops working, use the reschedule link in the invite. Moving it beats missing it.
 >

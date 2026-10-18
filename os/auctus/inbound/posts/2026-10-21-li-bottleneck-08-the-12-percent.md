@@ -29,7 +29,7 @@ It isn't only real estate. Any step that sits between two roles belongs to neith
 
 The test: pull last year's late ones and write the actual cause next to each. Not the category. The specific thing that was missing, and who was waiting on whom. Then group them. A cause that repeats isn't luck. It's a defect, and a defect has an owner and a fix.
 
-What are your two? If you'd rather work through them out loud, I have 20-minute slots left this Friday and Saturday. Link in the comments.
+What are your two? If you'd rather work through them out loud, I'm keeping 20-minute slots open this Friday and Saturday. Link in the comments.
 
 ### FIRST COMMENT (post immediately, then pin)
 
