@@ -61,6 +61,8 @@ p { margin: 0 0 12px; color: var(--muted); }
 .btn[aria-pressed="true"] { border-color: var(--w-accent); border-width: 2px; }
 :focus-visible { outline: 3px solid var(--w-accent); outline-offset: 2px; }
 :focus:not(:focus-visible) { outline: none; }
+/* Engines without :focus-visible drop both rules above (unknown selector) and keep the UA ring; this adds ours. */
+@supports not selector(:focus-visible) { :focus { outline: 3px solid var(--w-accent); outline-offset: 2px; } }
 
 /* ---------- busy button (origin-ui.md: width-stable loading) ---------- */
 /* The label stays in the DOM and keeps the button's width and accessible name. opacity (not color:transparent)

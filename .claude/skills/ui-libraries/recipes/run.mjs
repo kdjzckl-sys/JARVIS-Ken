@@ -67,7 +67,10 @@ const FLOOR_SHIM = () => {
   try { delete HTMLDialogElement.prototype.showModal; delete HTMLDialogElement.prototype.show; } catch (e) {}
   try { delete HTMLElement.prototype.inert; } catch (e) {}
   const real = CSS.supports.bind(CSS);
-  const modern = /anchor|position-area|position-try|view-transition|animation-timeline|interpolate-size|calc-size|field-sizing|base-select|light-dark|@starting-style|starting-style|text-wrap|from var\(|from oklch|from #/;
+  /* Everything newer than iOS 15.0 that platform-*.md lists, so a JS feature check
+     for any of them takes the fallback: 15.4 (:has, :focus-visible, oklch/oklab, dvh/svh/lvh),
+     16.0 (container queries), 16.2 (color-mix), 17.2 (linear() springs), 17.5+, 18, 26. */
+  const modern = /anchor|position-area|position-try|view-transition|animation-timeline|interpolate-size|calc-size|field-sizing|base-select|light-dark|@starting-style|starting-style|text-wrap|from var\(|from oklch|from #|linear\(|:has\(|focus-visible|oklch|oklab|color-mix|container-type|\bcq[iwhb]\b|\b[dsl]vh\b/;
   CSS.supports = (...a) => (modern.test(a.join(' ')) ? false : real(...a));
 };
 
