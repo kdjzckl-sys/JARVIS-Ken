@@ -11,7 +11,7 @@ apply_url: https://icbpjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/si
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/lazard-am-portfolio-manager-summer-internship-2027.md
-generated: 2026-10-16
+generated: 2026-10-18
 review: pending
 reviewed_on: ""
 submitted: ""

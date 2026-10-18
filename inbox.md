@@ -1,4 +1,4 @@
-﻿# Inbox
+# Inbox
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
@@ -213,6 +213,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **FRIDAY warm lane: 'all tools denied' is false — Workflow/RemoteTrigger/SendMessage/PushNotification reachable by model reading counterparty speech** — keep fast.warm:false until `--tools ''` + `init.tools==[]` assertion lands. (Ultron 2026-10-15) Brief: `JARVIS/wiki/raw/agents/ultron/2026-10-15-jarvis-friday-warm-lane.md`
 - [P1] **Wall Street OS: invite flow mailbox-sync exfil + below RCE fix line** — Ultron (2026-10-15): invite flow lets any workspace owner silently pull existing users into a look-alike desk (mailbox-sync exfil); running next@15.5.19 which is below the critical RCE fix line. 3 other P1s fixed locally (844c45e). Brief: `JARVIS/wiki/raw/agents/ultron/2026-10-15-wall-street-os-accounts-connectors.md`
 - [P1] **Alt. Ego: midas PERMANENT LOCKOUT** — Chairman (2026-10-16): autoresearch gate keys on dead wiki dir (1776h vs 48h cap); midas cannot run until gate is fixed. Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-16-executive-brief.md`
+- [P2] **Vision→Ultron Wire 2: revocation-rolling-jwt-sessions-request-time-authz (2026-10-18)** — applies to alt-ego, auctus, wall-street-os; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-10-18-revocation-rolling-jwt-sessions-request-time-authz.md`
 
 ---
 
@@ -315,34 +316,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-13 13:36 -- "Pull it up on my applique. It doesn't for some reason allow me to. I'll try again one more time." (voice fragment; possibly a UI/app issue but no identifiable context)
 [?] 2026-10-16 11:19 -- voice fragment: "That's where it is. Whenever we encounter one of these rational functions, we should kind of do this quick check." (math/lecture fragment; no work intent)
 [?] 2026-10-16 11:51 -- voice fragment: "That's what convergence can always have. That's it when it works. It works beautifully." (ambient math/lecture audio; no work intent)
-[2026-10-16 11:54] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-10-16-pirate-alumni.md (turns=25, cost=$8.6057)
-[2026-10-16 11:54] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-16T11-41-55.log) (turns=24, cost=$2.0469)
-[2026-10-16 11:56] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-16T11-51-08.log) (turns=18, cost=$0.9353)
-[2026-10-16 12:04] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-10-16-hunter-daily.md (turns=25, cost=$1.9517)
-- [2026-10-16 14:16] You should not take that. Yeah, so do you know that like you get married with your life like No, I'm the boss
-[2026-10-16 15:08] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-16-markets-preclose.md (turns=24, cost=$1.3245)
-[2026-10-16 19:21] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-16-markets-postclose.md (turns=32, cost=$1.99)
-- [2026-10-16 20:21] feed-puller dropped 5 new clipping(s) into the triage queue
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-17)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-17)
-[2026-10-17 22:40] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.2, turns=22, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-17T20-45-30.log)
-[2026-10-17 22:41] vision FAILED — API max_turns: max_turns
-[2026-10-17 22:42] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.63, turns=17, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-17T20-44-51.log)
-[2026-10-18 14:55] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-18-habit-doom-anti-cheat-deep-map.md (turns=27, cost=$1.672)
-[2026-10-18 14:56] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-16-markets-postclose.md (turns=12, cost=$1.7887)
-[2026-10-18 15:15] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-18-markets-postclose.md (turns=17, cost=$1.0043)
-[2026-10-18 15:16] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-10-18-winmark-fails-its-gate-and-the-spin-off-orphans.md (turns=18, cost=$7.7967)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-18)
-[2026-10-18 16:14] bmw FAILED — API max_turns: max_turns
-[2026-10-18 16:20] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-18-executive-brief.md (turns=41, cost=$2.7124)
-[2026-10-18 17:16] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-18-markets-close.md (turns=22, cost=$1.198)
-[2026-10-18 17:29] vision: the 2026-10-16 run wrote the tenant-seeding brief but skipped state.md + the queue comment-out (likely the same max_turns class as 10-17); backfilled today so the topic wasn't re-run.
-[2026-10-18 17:29] Vision→Ultron (Wire 2): revocation-rolling-jwt-sessions-request-time-authz applies to alt-ego, auctus (+ wall-street-os) — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-18-revocation-rolling-jwt-sessions-request-time-authz.md
-[2026-10-18 17:31] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-18-revocation-rolling-jwt-sessions-request-time-authz.md (turns=28, cost=$2.2083)
-[2026-10-18 17:41] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-18-habit-doom-anti-cheat-deep-map.md (turns=3, cost=$0.9235)
-[2026-10-18 18:19] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-10-18-auctus-rollup.md (turns=23, cost=$2.0159)
-[2026-10-18 18:39] kenny ran — areas\personal\kenny\podcast-brief.md (turns=11, cost=$0.8829)
-[2026-10-18 18:42] chairman SKIPPED — daily budget $2 hit (today: $2.71235115)
+[2026-10-18T18:52:53] [QUESTION from maybach] You set the Alt. Ego age floor to 16 on 10-18: is 16+ now the positioning (pitch, Brotherhood rules, application copy), or is 16 only the legal floor while marketing and the wedge stay 18+?  (id: 20261018-185253-maybach-0 — answer via dashboard or: write reply to runtime/agent-replies/20261018-185253-maybach-0.md)  Brief: JARVIS/wiki/raw/agents/maybach/2026-10-18-altego-rollup.md
+[2026-10-18 18:53] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-18T18-47-06.log) (turns=11, cost=$1.0094)

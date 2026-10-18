@@ -2,6 +2,20 @@
 
 > One block per weekly steer. Newest on top. What the fleet should produce against next week, and why — grounded in that week's results. Workers read this for intent; the watchlist/queue carry the literal picks.
 
+## 2026-10-18: Real users exist (14 started / 5 finished). Applications are 4–13 days out. The next research target is Wishew 4.0.
+
+**Focus.** The bottleneck moved from getting anyone in to distribution plus applications: Z Fellows 10-22, DRF 10-23, speedrun 10-30, YC 10-31. Kenneth answered the spring-leave go/no-go in-session (take it, apply). The research half's job this week is to settle facts the applications will lean on. It isn't to open new positioning work. The wedge line both bugatti reads now support: **machine verification is free commodity infrastructure; the defensible layer is human attestation** (Habit Doom 10-18 confirms it, Wishew's helper-axis RP doesn't contest it).
+
+**Bugatti.** #1 is the Wishew 4.0 pre-launch VERIFY pass (Wed 10-21): close your own three open items from 10-12 so the competitor answer is filing-accurate before 10-30. FineStreak is #2. The post-launch Wishew re-check sits at the bottom on purpose, and Maybach promotes it on 11-08. Any number that goes into an application must be first-party or flagged.
+
+**Ferrari.** The two C-Suite CREATEs come first because they're dated (founder episode script due 10-21, 72h reel read 10-22; if 0 reels are registered, report that and stop). Then the Wishew pre-launch social decode, which is a baseline for a post-launch re-read. Apply the farm test every time: four of the last five "organic" breakouts were bought.
+
+**What midas produces against.** The founder episode script's shot list from ferrari, in Alt. Ego's own format under `os/altego/reels/`. **Not Reel Studio.** The 10-13/14 runs wrote to `os/forge/reel-studio/work/altego/spec.json`, and that's off-rule. Midas still has no trigger that works (gate 1,961h vs 48h, and the 10-15 chain dispatch never ran), so assume a human or PRISM dispatches it. The metric is via-tagged link taps per 1k views, not follows.
+
+**What pagani produces against.** Finishing on whatever midas lands for the founder episode: captions, end card, 9:16 export. No generated human figures, QA at full size. Never the broadcast-footage Chasing Greatness cut.
+
+**Gate above all of it.** "47 active members" is still live on the landing page. Nothing the fleet produces this week should cite any member count other than the scoreboard's raw numbers.
+
 ## 2026-09-28: MANDEM is closed. There's no alternative channel. Prep the reels, fix the plumbing.
 
 **Focus.** Bugatti and ferrari each confirmed that MANDEM is a page with no product behind it: no store listing, no funnel, no script tags, no MX record. The "store/word of mouth instead of content" branch is closed, and nothing has replaced it. Focustown (+7.2% ratings in 8 days, social presence as accountability) is now the one live test of whether a Brotherhood-adjacent loop grows and where that growth comes from. Bugatti maps the product and funding (Wed). Ferrari decodes the content trail (Thu). The two cross-check, the same way they did on MANDEM.
