@@ -1825,3 +1825,37 @@ Log through 2026-10-15 shows cruise drafts queued for workspace-warmup-batch (Li
 - Close/booking drafts: close/2026-10-17-booking-close-followup-drafts.md (7/7 pass human_voice). Plan: os/auctus/csuite/2026-10-17-cro.md.
 - Found: log.csv has 1 `call` event in 1,429 rows; 150 of 244 contacted have no call outcome on record. Calendly API 401; the live BOOK_BASE page is titled "Consulting Appointment", not the free-call event.
 - No writes to deals.json or log.csv.
+
+---
+## 2026-10-18 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 27 deals with next_touch set and past-due. Top 10 by stage-value x days overdue:
+
+1. Ed Ryan Real Estate Group — contacted, 26d overdue, fit 44 / intent 45 (score 89 HOT), 631-647-4100
+2. Blue Wolf Capital Partners LLC — contacted, 51d overdue, fit 48 / intent 0, (212) 488-1340
+3. Stone-Goff Partners — contacted, 51d overdue, fit 48 / intent 0, 215-805-7634
+4. Atlantic Westchester, Inc. — contacted, 51d overdue, fit 48 / intent 0, (914) 666-2268
+5. O'Neill Logistics — contacted, 48d overdue, fit 48 / intent 0, 732-340-1200
+6. MidCap Advisors, LLC — contacted, 48d overdue, fit 48 / intent 0, 212-722-6547
+7. CSG Partners, LLC — contacted, 47d overdue, fit 48 / intent 0, (646) 867-2783
+8. Levitt-Fuirst Associates, Ltd. — contacted, 47d overdue, fit 48 / intent 0, 914-457-4200
+9. Thalle Industries, Inc. — contacted, 47d overdue, fit 48 / intent 0, (845) 896-5156
+10. The Agency Rutherford — contacted, 49d overdue, fit 7 / intent 39, (201) 939-7500
+
+Stale callback tier (decide recommendation): Ranks 2-10 (the 8/28 batch) have appeared in every sweep since 2026-08-28 — well past 5 consecutive sweeps. Each had one dial attempt logged on 8/28 (voicemail or GK, no response since). Recommendation: log terminal outcome (cold/no-answer) for the 8/28 batch to clear the queue, or switch channel via email/apex before next Fri call day. No further call instructions warranted on these.
+
+Ed Ryan Real Estate Group (rank 1) is active: score 89 hot, not in the repeat-voicemail pattern, only 26d overdue. This is the one active overdue call in the queue.
+
+**Stale deals** — threshold applied: Contacted >7d = stale (no Proposal or Meeting stage deals exist).
+
+- 244 of 244 contacted deals are stale. Range: 26-110 days since last update.
+  - 110d group (~215 deals): entire 2026-06-30 contact wave, zero follow-up since.
+  - 60d group (3 deals): All Island Property Options, Blue Island Homes, Mission Realty — last touch 2026-08-19.
+  - 40-51d group: 8/28 batch + Librett/KeyVest — last touches 2026-08-28 to 2026-09-08.
+  - 26d: Ed Ryan Real Estate Group — last updated 2026-09-19.
+
+**Signal changes** — 0 new signals from the contacted pipeline since 2026-10-17 sweep.
+
+2026-10-15 deal updates are all BMW-sourced new sourced-stage leads, not responses. 2026-10-18 log entries are cruise/apex outbound drafts — no inbound replies, no DM changes, no objections in the contacted pool.
+
+Board flagged Librett Real Estate Group and KeyVest LLC with "Keel Phase-0 operator conversation Day 7 — signal decays today" (board-generated staleness annotation based on next_touch 2026-09-08, now 40d overdue). No new activity in deals.json since 2026-09-08. Underlying compliance signals (NYS Lead Rental Registry, Long Branch Ord. O-16-26) are live regulations, not expiring events. "Decays today" is a board-script staleness tag, not a deal event.
