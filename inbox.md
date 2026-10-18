@@ -327,3 +327,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-17)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-17)
+[2026-10-17 22:40] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.2, turns=22, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-17T20-45-30.log)
