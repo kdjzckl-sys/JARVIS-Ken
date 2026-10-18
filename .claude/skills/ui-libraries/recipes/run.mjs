@@ -159,9 +159,10 @@ async function runOne(browser, file, reduced) {
     for (let i = 0; i < plan.steps.length; i++) {
       let why;
       try { why = await runStep(page, plan.steps[i]); } catch (e) { why = String(e.message || e).split('\n')[0].slice(0, 200); }
+      /* Targets inside overlays only exist once opened, so size-check after every interaction. */
+      if (!('expect' in plan.steps[i]) && !('wait' in plan.steps[i])) res.small.push(...(await smallTargets(page, plan.targets48)));
       if (why) { res.step = i + 1; res.why = `${JSON.stringify(plan.steps[i])}: ${why}`; break; }
     }
-    if (!res.why) res.small.push(...(await smallTargets(page, plan.targets48)));
     res.small = [...new Set(res.small)];
     res.ok = !res.why && errors.length === 0 && res.small.length === 0;
     return res;

@@ -216,7 +216,6 @@ function check(input){
   const key = Object.keys(MSG).find(k => v[k]);
   const msg = key ? MSG[key] : '';
   err.textContent = msg;                         // role=status announces the change
-  input.toggleAttribute('aria-invalid', !!msg);
   if (msg) input.setAttribute('aria-invalid','true'); else input.removeAttribute('aria-invalid');
   return !msg;
 }
