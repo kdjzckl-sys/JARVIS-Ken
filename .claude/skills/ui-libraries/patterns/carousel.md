@@ -65,7 +65,7 @@ From the APG Carousel pattern page (fetched 2026-10-18). APG defines three picke
 |---|---|---|---|---|
 | Prev/next and dot hit target | 48px floor | CONTRACT, `tabs.md` | **48×48** buttons; the visible dot is 8px inside | 5 dots = 240px; with prev/next and 4px gaps = 344px, fits a 390px phone with 16px gutters (358px) |
 | Visible dot | NN/g: a subtle size difference is not enough; dots are a poor cue on mobile | NN/g | **8px circle → 24px accent pill** | size *and* colour change; the counter text backs it up |
-| Unselected dot colour | 3:1 non-text contrast (WCAG 1.4.11, not fetched this session) | — | `#8A8A9C` on `#0B0B12` (≈5.9:1 by my calculation) | clears 3:1 with margin |
+| Unselected dot colour | 3:1 non-text contrast (WCAG 1.4.11, not fetched this session) | — | `#8A8A9C` on `#0B0B12` (≈5.8:1, computed from WCAG relative luminance) | clears 3:1 with margin |
 | Frames | "5 or fewer" | NN/g | **≤ 5** | more is a scroller or a list |
 | Peek (next slide showing) | NN/g recommends "bleeding" part of the next frame; `wa-carousel` `--scroll-hint` | NN/g, Web Awesome docs | slide = scrollport − **32px**, gap **12px** → ~36px of the next slide shows at 390px | the affordance that says "swipe" without a hint animation |
 | Gutters | safe areas; Android WebView < 140 reads 0px (CONTRACT) | CONTRACT, `tabs.md` | `max(16px, env(safe-area-inset-left/right))` on padding **and** `scroll-padding` | snap positions sit inside the notch gutter in landscape |
@@ -170,7 +170,7 @@ The recipe's `goTo` takes `how`. Rotation should call it with a mode that does n
 | `scroll-behavior: smooth` in CSS + `behavior: 'auto'` in JS | reduced motion still animates (`auto` inherits the CSS value) | don't set CSS `scroll-behavior` on the track; choose `smooth`/`auto` in JS |
 | `touch-action: pan-x pan-y` on the track | pinch-zoom dead on the slides | leave `touch-action` alone on the track |
 | `scrollIntoView()` for prev/next | the whole page jumps vertically to the carousel | `track.scrollTo({ left })` with the offset computed from `offsetLeft` |
-| Loop by cloning slides | duplicate content in the a11y tree; "1 of 5" lies | no loop; if you must, Embla (it transforms rather than clones: UNVERIFIED) |
+| Loop by cloning slides | duplicate content in the a11y tree; "1 of 5" lies | no loop; if you must, Embla (its docs: for loop it applies `translateX` to the slides that need to move, rather than cloning) |
 | Carousel on the homepage | frames 2–5 unseen (NN/g) | static hero + sections |
 
 ## The recipe
