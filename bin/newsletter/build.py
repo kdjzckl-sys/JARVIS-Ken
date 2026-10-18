@@ -188,7 +188,6 @@ def nav(current_is_hub, campaign):
     <div class="navlinks">
       <a href="/#services">Services</a>
       <a href="/#how">How it works</a>
-      <a href="/#how">How it works</a>
       <a href="/#principal">Operator</a>
       <a href="/insights/">Insights</a>
       <a class="pill" href="/newsletter/"{hub}>Newsletter</a>
@@ -203,7 +202,6 @@ FOOTER = """<footer>
     <img class="brand-logo brand-logo-foot" src="/logo.svg" width="339" height="154" loading="lazy" decoding="async" alt="Auctus Systems &amp; Ops">
     <div class="fnav">
       <a href="/#services">Services</a>
-      <a href="/#how">How it works</a>
       <a href="/#how">How it works</a>
       <a href="/insights/">Insights</a>
       <a href="/newsletter/">Newsletter</a>
