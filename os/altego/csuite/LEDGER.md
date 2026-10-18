@@ -111,3 +111,14 @@ Archetype × age job feed (`os/altego/job-feed/`), catalog expansion beyond the 
 | C10 | YC W27 + speedrun SR008 application drafts (`vc-playbook/APPLICATIONS-DRAFT.md`) | bugatti → Kenneth | DRAFTED | Leave decision first; update the [UPDATE AFTER 10-21] answers; Kenneth fills [FILL] and submits |
 | A15 | Token sheet + computed-style audit for the four-screen pass (`brand-system/TOKENS-v1.md`, `token-audit.mjs`); baseline FAILS 8 checks | stark → ultron | ROUTED 10-18 | Audit must PASS + real-phone look. D1 (display face) is Kenneth's. |
 | K1 | Kenneth took the test on the live site (confirmed 10-18) | PRISM | DONE | His run is subtracted everywhere: 14 starts / 5 finishes / 68 landings (deck v10, drafts, MEASUREMENT) |
+
+## Application calendar (set 10-18; Kenneth submits every one himself)
+
+| Date | Program | Draft | Gate before submitting |
+|---|---|---|---|
+| Thu 10-22 | Z Fellows | `vc-playbook/APPLICATIONS-WAVE0.md` §1 | 10-21 stranger-wave number in Q19; Kenneth's [FILL]s |
+| Fri 10-23 | Dorm Room Fund | `APPLICATIONS-WAVE0.md` §2 | 10-21 counts; deck clean of fabricated UI numbers (R3/R6) |
+| Fri 10-30 | a16z speedrun SR008 | `APPLICATIONS-DRAFT.md` A2 | [UPDATE AFTER 10-21] answers; demo video |
+| Sat 10-31 | YC W27 | `APPLICATIONS-DRAFT.md` A1 | Founder video (`YC-FOUNDER-VIDEO.md`); post-batch base |
+| optional | Contrary | `APPLICATIONS-WAVE0.md` §3 | Kenneth picks A (late VP application, email first) or B (hold the note for a warm intro) |
+| before money | Delaware C-corp + 83(b) | `os/altego/entity/formation-questions.md` | Triggered by the first yes or the first money |

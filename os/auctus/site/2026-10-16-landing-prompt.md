@@ -4,6 +4,14 @@ Kenneth's rough prompt, run through `jarvis-voice/prompt-optimizer/prompt-optimi
 
 v2 (same day, Kenneth's correction): Auctus is a **growth operator**, not an "automations and websites" agency. The colors from the logo and from the previous landing page must be in the palette.
 
+## v4 override (2026-10-18, Kenneth: "I like the cream page on the bottom, add more of it on the landing page so there is more life to the pages")
+
+v3 capped Paper at one section. **Lift that cap.** The page alternates Ink and Paper bands to give it rhythm.
+- Paper sections use **Ink type** and **Ledger Green `#0D6F3F`** as their accent (5.06:1 on Paper). **Signal Green never sits on Paper.**
+- The hero stays Ink. The booking band stays Ink (the Calendly embed is dark-tuned).
+- Every Ink↔Paper seam is designed (no muddy hairline). Contrast is re-measured.
+- The free-resources rotating bar above the nav stays (added 10-18).
+
 ## v3 override (2026-10-16, Kenneth: "I want the color schemes of the old website but make it pop more")
 
 The grey/blue palette is **retired**. Return to the old site's dark scheme (from `article.css` at 18aa6d4) and turn up the energy. **Where this section conflicts with the v2 palette table and "Aesthetic" notes below, this section wins.** Everything else in v2 still binds: positioning, sections, hard constraints and acceptance.

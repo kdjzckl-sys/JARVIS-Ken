@@ -28,6 +28,10 @@ It prints the box check, landings, starts and finishers against the 10-17 baseli
 | **Seed deck** (claude.ai, private until shared) | https://claude.ai/artifact/DCjwVij9FcsG8cPsLFt1gQ · source in `../vc-playbook/deck/` |
 | The Founder's Playbook, mapped to Alt. Ego | `../vc-playbook/PLAYBOOK.md` (full text in `source/`) |
 | YC W27 + speedrun SR008 drafts | `../vc-playbook/APPLICATIONS-DRAFT.md` |
+| Z Fellows + Dorm Room Fund + Contrary drafts | `../vc-playbook/APPLICATIONS-WAVE0.md` |
+| Application calendar (ZF 10-22, DRF 10-23, speedrun 10-30, YC 10-31) | `LEDGER.md`, last section |
+| YC founder video shoot card | `../vc-playbook/YC-FOUNDER-VIDEO.md` |
+| Finisher interview template | `interviews/TEMPLATE.md` |
 | App Store work at ANVIL (stark → ultron) | `../routed/2026-10-17-app-store-taste-pass.md` |
 | Token sheet + four-screen audit for stark | `../brand-system/TOKENS-v1.md`, `../brand-system/token-audit.mjs` |
 
