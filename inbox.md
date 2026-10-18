@@ -336,3 +336,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-18 15:16] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-10-18-winmark-fails-its-gate-and-the-spin-off-orphans.md (turns=18, cost=$7.7967)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-18)
+[2026-10-18 16:14] bmw FAILED — API max_turns: max_turns
