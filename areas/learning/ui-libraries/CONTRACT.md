@@ -78,6 +78,9 @@ Step vocabulary (anything else fails the test): `{"click": name}`, `{"press": "K
 - **Escape closes only the topmost layer** and calls `preventDefault()`, so an enclosing dialog stays open.
 - **Own the Tab loop inside a modal.** The native modal trap doesn't wrap; handle every Tab, not just edges, for identical behavior in both engines and on iOS 15.
 - **A disappearing message is a time limit (WCAG 2.2.1).** Anything a toast offers (Undo) must also exist somewhere permanent.
+- **WebKit doesn't match `:focus-visible` on a radio that arrow keys focused** (toggles, 2026-10-18), so `:focus:not(:focus-visible)` strips the ring there. For radio groups and segmented controls, remove the ring only under a JS-set `html.pointer` class (set on pointerdown, cleared on keydown).
+- **Put the ring on the focused element itself** (or a control-sized wrapper via `:focus-within`), never on a `::before`/child: the harness's 2.4.7 check reads the focused element and up to two wrapper levels.
+- **Field boundaries need 3:1** (WCAG 1.4.11): use a `--field-line` token (`#73738B` gives 3.47–4.25:1 on the recipe surfaces), not the decorative `--line` hairline.
 - Test plans may run 20–55 steps when the contract demands it. Playwright key names like `Alt+ArrowDown` are fine. Keep timings: the harness waits for transitions to settle (~400 ms max), so keep durations ≤ 300 ms (the reduced-motion run uses ~0).
 
 ## Pattern file template (`patterns/<pattern>.md`)

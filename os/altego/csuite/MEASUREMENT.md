@@ -37,7 +37,7 @@ This is the Founder's Playbook MVP exercise 5, written before the next cohort: *
 
 | Metric | Kill / false positive | Floor (not a signal) | Target | North |
 |---|---|---|---|---|
-| Finish rate | below 30% two weeks running (the intake is the leak) | 40% (today: 6 of 15) | **50%+** | 70% |
+| Finish rate | below 30% two weeks running (the intake is the leak) | 36% (today: 5 of 14, founder run excluded) | **50%+** | 70% |
 | Finishers from non-friend tags | **0 by Nov 1** (the effort test fails: every finish still takes Kenneth's 1:1 text) | 10 | **25 by Nov 1** | 100 by Dec 1 |
 | Sean Ellis "very disappointed" (finishers) | below 20% | 25% | **40%+** | 50% |
 | Card share rate (sharers ÷ finishers) | below 15% (GOLDEN-GTM kill) | 15% | **25%+** (GOLDEN-GTM Ring 3 gate) | 40% |

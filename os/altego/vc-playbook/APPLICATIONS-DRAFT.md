@@ -16,7 +16,7 @@ Markers used throughout:
 2. **Traction counts.** PRISM stepped the live funnel window on 10-18:
    - All 6 completions happened between about 10-05 and 10-08, plus 1 on 10-16/17.
    - The 10-04 production end-to-end test added starts but **no completions**, so test runs are not in the 6.
-   - **Open:** if Kenneth took the test himself on the live site after 10-05, one of the 6 is his. Subtract it before submitting.
+   - **Resolved 10-18:** Kenneth confirmed he took the test on the live site, so his run is removed. The honest count is **14 started, 5 finished** (68 landings). Every answer below already uses it.
 3. **The speedrun residency end date differs** between its own pages: Apr 16, 2027 on /apply, Apr 18 on /faq.
 4. **Removed by PRISM:** bugatti cited "16Personalities, nearly 100M" as a company claim. On 10-18 PRISM found only third-party counts, ranging from 276M to 1B+, with no first-party figure. No number is used for it below.
 5. **Never use "47 active members".** It's fabricated UI state, being stripped (R3, due 10-20).
@@ -52,7 +52,7 @@ I do. I'm the only founder and the only person who has worked on it. I write the
 [FILL: URL]
 
 Script, about 60 seconds, to camera, no slides:
-> I'm Kenneth Lionel, a freshman at Seton Hall studying math finance. I built Alt. Ego by myself. It tells you who you are and then builds a plan around it. It went live October 4. Six of the first fifteen people who started finished an intake that takes about 25 minutes. Then I stopped texting people and starts went to zero, so this week I'm fixing distribution. I'm applying because I can build fast and I need to learn to grow fast.
+> I'm Kenneth Lionel, a freshman at Seton Hall studying math finance. I built Alt. Ego by myself. It tells you who you are and then builds a plan around it. It went live October 4. Five of the first fourteen people who started finished an intake that takes about 25 minutes. Then I stopped texting people and starts went to zero, so this week I'm fixing distribution. I'm applying because I can build fast and I need to learn to grow fast.
 
 **Something impressive each founder has built or achieved.**
 I built and shipped Alt. Ego alone: the intake, the reveal, a shareable Origin Card, course and routine catalogs, Google sign-in, and my own event tracking with per-link attribution. I also started Auctus Systems & Ops, an AI consulting business that sets up AI tools inside companies' daily operations.
@@ -88,7 +88,7 @@ Alt. Ego tells you who you are and then helps you act on it. You take an intake 
 ### Progress
 
 **How far along are you?**
-Alt. Ego went live on October 4 as a free web beta at www.alt-ego.org. In the first two weeks, 69 people landed on the site, 15 started the intake and 6 finished it. Nearly all of them were people I texted. In the 7 days to October 17 there were 16 landings and 0 new starts. Once I stopped personally texting people, nobody started. This week I'm sending invite waves to people outside my close friends, each on its own tracked link, posting my first founder reels, and interviewing the people who finished.
+Alt. Ego went live on October 4 as a free web beta at www.alt-ego.org. In the first two weeks, 68 people landed on the site, 14 started the intake and 5 finished it. Nearly all of them were people I texted. In the 7 days to October 17 there were 16 landings and 0 new starts. Once I stopped personally texting people, nobody started. This week I'm sending invite waves to people outside my close friends, each on its own tracked link, posting my first founder reels, and interviewing the people who finished.
 [UPDATE AFTER 10-21: "Last week I texted 15 people who aren't close friends: X started, Y finished." Add starts per tag from `kenneth-ep110/120/130`.]
 
 **How long have each of you been working on this? How much of that has been full-time?**
@@ -98,10 +98,10 @@ Alt. Ego went live on October 4 as a free web beta at www.alt-ego.org. In the fi
 A Node/Express server and a single-page web app, Postgres on Neon, Google sign-in, deployed on Render. The iOS and Android shells use Capacitor and haven't shipped. I write code with Claude Code. No AI model is live in the product today: the mentor uses scripted replies until authentication and per-user rate limits on the model endpoint are finished.
 
 **Are people using your product?**
-Yes, but only a few, and only people I know. 15 have started the intake and 6 have finished it. In the last 7 days, 0 started.
+Yes, but only a few, and only people I know. 14 have started the intake and 5 have finished it. In the last 7 days, 0 started.
 [UPDATE AFTER 10-21]
 
-**Active users / paying:** 6 people have finished the intake. None are paying, because there's no paid tier yet.
+**Active users / paying:** 5 people have finished the intake. None are paying, because there's no paid tier yet.
 
 **Do you have revenue?** No.
 
@@ -114,9 +114,9 @@ Yes, but only a few, and only people I know. 15 have started the intake and 6 ha
 **Why did you pick this idea? Do you have domain expertise? How do you know people need what you're making?**
 I'm the user. I train 4-5 days a week and I care about psychology and philosophy, and nothing I've used connects knowing yourself to acting on it. Personality tests stop at the label. Habit apps start at the habit and skip the why. And nobody else sees your progress, so it's easy to quit. I have no formal expertise in psychology. I'm a math finance student. What I have is speed: I built and shipped the product alone.
 
-How I know people need it: I don't know yet, and I'd rather say so. The best evidence I have is that 6 of the 15 people who started sat through an intake that runs about 25 minutes, when the app told them it would take 10. That's interest, not proof of need.
+How I know people need it: I don't know yet, and I'd rather say so. The best evidence I have is that 5 of the 14 people who started sat through an intake that runs about 25 minutes, when the app told them it would take 10. That's interest, not proof of need.
 
-[UPDATE AFTER 10-21: "I interviewed N of the 6. X said they'd be very disappointed if it went away." Add one verbatim quote, with permission.]
+[UPDATE AFTER 10-21: "I interviewed N of the 5. X said they'd be very disappointed if it went away." Add one verbatim quote, with permission.]
 
 **What's new? What substitutes do people use?**
 The substitutes are free personality tests like 16Personalities, astrology apps like Co-Star, journaling, habit trackers, and asking ChatGPT to describe you. What's new is that the profile is the input to the plan rather than the end of it, and the result is a card made to be shared.
@@ -150,7 +150,7 @@ I'd rather show you a real slope than a polished number. On October 17, starts w
 [UPDATE AFTER 10-21 and again before submitting: what changed in 14 days, e.g. "two weeks later: X starts, Y finishes, from channels other than my friends."]
 
 **Something surprising or amusing you've discovered.**
-My app told people the intake took about 10 minutes. It actually takes about 25. Six of the first fifteen finished it anyway. I've since taken the time claim off the entry screen until I can measure it properly.
+My app told people the intake took about 10 minutes. It actually takes about 25. Five of the first fourteen finished it anyway. I've since taken the time claim off the entry screen until I can measure it properly.
 
 **What convinced you to apply? How did you hear about YC?** [FILL: the true answer]
 
@@ -177,7 +177,7 @@ The field list comes from a [third-party skill](https://skillsmp.com/creators/th
 > It's just me. I write the code, do the design, write the copy and send every invite. No one else has written code for the product. I use AI coding tools heavily, which is how one person shipped three product areas before the beta. Being solo is a real risk and I know it: there's no one to split distribution and product with, and right now distribution is the bottleneck. I'm not hiring before there's a signal worth scaling. The first person I'd add is someone who has grown a consumer app on short video. Until then my rule is that every hour has to either put the link in front of a new person or fix the step where people drop off.
 
 **Traction notes (1000 max, optional), about 790 characters:**
-> Live since October 4, free, web only, no paid spend. In the first two weeks, 69 people landed, 15 started the intake and 6 finished it. Nearly all of them were people I texted. The intake runs about 25 minutes. In the 7 days to October 17: 16 landings and 0 new starts. Once I stopped texting people, nobody started. That's the honest read: the product hasn't pulled strangers in yet. No revenue and no retention numbers yet, because the cohort is too small to read. This week: invite waves to people outside my close friends, each on its own tracked link; my first founder reels; and interviews with the people who finished.
+> Live since October 4, free, web only, no paid spend. In the first two weeks, 68 people landed, 14 started the intake and 5 finished it. Nearly all of them were people I texted. The intake runs about 25 minutes. In the 7 days to October 17: 16 landings and 0 new starts. Once I stopped texting people, nobody started. That's the honest read: the product hasn't pulled strangers in yet. No revenue and no retention numbers yet, because the cohort is too small to read. This week: invite waves to people outside my close friends, each on its own tracked link; my first founder reels; and interviews with the people who finished.
 >
 > [UPDATE AFTER 10-21: non-close-friend wave starts and finishes, the Sean Ellis split, one quote with permission. Stay under 1000.]
 

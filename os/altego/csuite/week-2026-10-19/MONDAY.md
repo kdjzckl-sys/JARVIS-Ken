@@ -39,7 +39,7 @@ Same message to each person, with your result filled in. Never write "10" minute
 - **Kill signal:** fewer than 4 of 15 start, or fewer than 2 finish. That means the problem is the product or the hook, not traffic.
 - **Go signal:** above that, wave 2 goes Thursday, plus group chats (copy B in `cmo-plan.md`, tag `kenneth-ep120`).
 
-## 3. Call 5 of the 6 people who finished (10 min each)
+## 3. Call all 5 people who finished (10 min each)
 
 This closes the playbook's Idea-stage gap and gives us deck slides 2 and 6 and the reel hooks. Ask these in order. Don't explain the product first, and don't defend it when they criticize it.
 
