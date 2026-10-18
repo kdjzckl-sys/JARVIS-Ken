@@ -7,7 +7,8 @@ DRAFT ONLY. Kenneth posts by hand from his personal profile. Nothing schedules o
 - **CTA:** comment keyword TUESDAY. Kenneth DMs each commenter the one-page "Tuesday Test" (the lead magnet, from lessons 01 and 04 of The Operator's Stack) plus the call link. The call link also sits in the first comment for anyone who skips the worksheet.
 - **Audience:** owners and ops leads at small firms, any industry
 - **Source:** os/auctus/course/APPLY-TO-AUCTUS.md §3 and course lessons 01/04. No client claims, no numbers that need a source.
-- **Precondition:** the Tuesday Test must be live at a shareable link (Kenneth: paste `os/auctus/course/free-course/preview/the-tuesday-test.md` into a Google Doc, "anyone with the link can view") before this posts. No link, no keyword CTA: fall back to the call-only close in the comment.
+- **Precondition:** the Tuesday Test lives on the site at https://auctussystemsops.com/tuesday-test (ungated, printable; built 10-17 on the site branch `feat/grey-blue-landing`). Before posting, check it is live: `curl -s -o /dev/null -w "%{http_code}" https://auctussystemsops.com/tuesday-test` must print 200. A 404 means the branch isn't published yet: no keyword CTA, fall back to the call-only close in the comment. No Google Doc needed.
+- **Attribution:** the DM link carries `utm_campaign=course-tuesday-test`, and the page copies those UTMs onto its own call button, so worksheet bookings stay separate from bookings straight off the post.
 
 ### POST (paste this)
 
@@ -31,7 +32,7 @@ Want to go through your list together? I'm doing free 20-minute calls this Frida
 
 Edit the first line for each person. A copy-pasted DM to forty people reads like a bot.
 
-> Thanks for the comment, {first name}. Here's the one-pager: {Google Doc link}
+> Thanks for the comment, {first name}. Here's the one-pager: https://auctussystemsops.com/tuesday-test?utm_source=linkedin-personal&utm_medium=dm&utm_campaign=course-tuesday-test
 >
 > If you run it and the count surprises you, bring it to a 20-minute call. I have slots this Friday and Saturday: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-op-write-your-day
 
