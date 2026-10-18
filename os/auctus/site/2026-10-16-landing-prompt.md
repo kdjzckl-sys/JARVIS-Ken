@@ -12,6 +12,12 @@ v3 capped Paper at one section. **Lift that cap.** The page alternates Ink and P
 - Every Ink↔Paper seam is designed (no muddy hairline). Contrast is re-measured.
 - The free-resources rotating bar above the nav stays (added 10-18).
 
+## v4 override (2026-10-18, Kenneth: "I like the cream page on the bottom, add more of it on the landing page so there is more life")
+
+The page now runs in chapters: Ink hero → **Paper** "What I install" → Ink "How it works" → **Paper** "Where I work" → Ink (newsletter, booking, who you'll talk to) → **Paper** FAQ + close. The footer stays Ink.
+
+This replaces v3's rule of at most one Paper section. On Paper, type is Ink, the accent is Ledger Green `#0D6F3F`, and CTAs are an Ink fill with Paper text. Signal Green never sits on Paper. The hero and the booking band stay Ink. Built in site commit `6a4e63b`; details in `os/auctus/site/masterpiece/CHANGELOG.md` v6.
+
 ## v3 override (2026-10-16, Kenneth: "I want the color schemes of the old website but make it pop more")
 
 The grey/blue palette is **retired**. Return to the old site's dark scheme (from `article.css` at 18aa6d4) and turn up the energy. **Where this section conflicts with the v2 palette table and "Aesthetic" notes below, this section wins.** Everything else in v2 still binds: positioning, sections, hard constraints and acceptance.

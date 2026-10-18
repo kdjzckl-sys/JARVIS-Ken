@@ -115,3 +115,71 @@ Numbers come from `os/auctus/site/learn` (v4-no-price `f0a1cd8` → v5-masterpie
 ## Screenshots
 
 `os/auctus/site/masterpiece/shots/after-*.png` (1440 and 390 full pages for `/`, `/course/`, `/tuesday-test/`, `/newsletter/`, `/newsletter/the-275-million`), plus `after-tuesday-test-print.png`, `after-tuesday-test.pdf` and the fold crops. The before shots sit beside them.
+
+## v6: cream rhythm + promo bar to carousel rules (2026-10-18, site commit 6a4e63b)
+
+Kenneth: "I like the cream page on the bottom, add more of it on the landing page so there is more life to the pages... use taste skill and other skills and use the new ui/ux libraries."
+
+**Skills used:**
+- `frontend-design`: the taste skill. No skill is literally named "taste". It drove the hero label and promo template-tell fixes.
+- `apple-design-web`: light/dark chapters, not stripes, and the nav stays dark chrome.
+- `apple-design-foundations`: semantic tokens, and "elevated = lighter" for the raised Paper card.
+- `ui-libraries`:
+  - `patterns/carousel.md` auto-rotation rules: Stop/Start first tab stop, focus stops it for good, interval = max(5000, words/3*1000+2000) ms.
+  - Rule 3: 48px hit areas.
+  - `systems/accessibility.md`: WCAG 2.2.2.
+
+**Chapters:**
+
+| Chapter | Ground | Why |
+|---|---|---|
+| Hero | Ink | The opening moment |
+| What I install (+ operator stance) | Paper | The product in daylight, right after the dark hero |
+| How it works | Ink | The green step numerals need the dark |
+| Where I work | Paper | A short light breath; the region card becomes raised paper |
+| Newsletter, booking, who you'll talk to | Ink | The act chapter; the booking band had to stay Ink |
+| FAQ + close | Paper | Kenneth's favourite; the FAQ joins the cream close as one long light finish, with a hairline between |
+
+The footer stays Ink.
+
+**How:** `section.paper` remaps the semantic tokens (`--canvas`, `--panel`, `--type*`, `--rule`, `--green`/`--signal`/`--link` → Ledger). Components inside adapt without per-component rules. Paper CTAs are Ink fill with Paper text; hover is Ledger with white.
+
+**Contrast:**
+
+| Text on | Ratio |
+|---|---|
+| Type on Paper | 15.76 |
+| Dim on Paper | 9.19 |
+| Faint on Paper | 5.57 |
+| Ledger on Paper | 5.06 |
+| Ledger on the raised card | 5.49 |
+
+In the browser, every Paper text node measured ≥ 5.06, with 0 fails. The page-wide minimum is still 4.73, on an Ink band, unchanged from v5.
+
+**Promo bar:**
+- 48×48 targets.
+- Stop/Start is the first tab stop.
+- Focus stops rotation for good.
+- 7 s per slide.
+- Sentence-case "Free" tag; appended arrows removed.
+
+Browser check (Chromium, `v6_verify.py`): rotates; hover pauses; focus stops it for good; Next advances; dismiss hides and persists across reload; reduced motion never auto-rotates. 0 overflow at 1440 and 390; console clean.
+
+**Learning layer (v5 → v6):**
+
+| Metric | v5 | v6 |
+|---|---|---|
+| Slop | 0 | 0 |
+| Outcome share | 0.672 | 0.678 |
+| Contrast fails | 0 | 0 |
+| CTAs under 44px | 0 | 0 |
+| HTML bytes | 60,448 | 71,149 |
+| CLS mobile (noisy) | 0.0007 | 0.0037 |
+
+"First body CTA 0px" is an artifact: the scorer counts the promo bar's links as body CTAs.
+
+**Not changed:**
+- `/course` and `/tuesday-test`: the Paper treatment doesn't obviously belong there yet. The worksheet already prints on paper.
+- No conversion data exists for any version.
+
+**Shots:** `shots/v6-home-1440(.png|-fold.png)`, `v6-home-390*`, `v6-promo-390.png`.
