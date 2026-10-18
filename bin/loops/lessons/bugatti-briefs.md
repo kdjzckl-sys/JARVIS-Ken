@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-10-14-picpet-deep-map.md.best.bak|16467|20261015002009 -->
+<!-- reflect-artifact: 2026-10-14-picpet-deep-map.md|17677|20261016134933 -->
 ## Lessons (newest first)
 - [les-00008] helpful=0 harmful=0 seen=2026-10-16 [2026-10-16] When a headline figure rests on a proxy, add a third-party-independent, direct cross-check on a different axis (e.g., a Taiwan time series with per-day rates plus a downloads-to-DAU ratio sanity test) and label each derived ratio as inference. PicPet's brief tests the claimed ">240K DAU" against the 623K downloads figure and gets a 38.5% DAU/download ratio, which it flags as extreme for social apps (inference). It also checks the 54% D30 claim against its own dating: the Jan 2026 press piece already reports the funding, so the ">240K" profile numbers must be later than the "160K" ones.
 - [les-00007] helpful=0 harmful=0 seen=2026-10-15 [2026-10-15] When the headline stat is a ratings-share proxy, put the proxy caveat in the top_finding and the VERIFY line, and add a falsifiable follow-up test with a date and a threshold that would flip the conclusion. PicPet's brief says "88% Taiwan" is a ratings share, not a user split. It names the US ratings jump (109 to 1,148) as "cause unknown", because a rating-prompt change would give the same curve. It then sets a re-pull on 2026-10-28 where 10+ ratings/day moves the threat to medium and about 1/day means a prompt change.
