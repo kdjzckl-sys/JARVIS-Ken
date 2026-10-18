@@ -9,3 +9,4 @@
 - 2026-09-28 (backfilled 2026-10-04) | Bayesian reasoning as a decision discipline — priors, updating, misapplication | slug: bayesian-reasoning-decision-discipline
 - 2026-10-04 16:43 | Frank Knight's risk vs. uncertainty — portfolio and venture decisions | slug: knight-risk-vs-uncertainty
 - 2026-10-11 17:07 | Herbert Simon's bounded rationality and satisficing — ancestor of behavioral finance | slug: simon-bounded-rationality-satisficing
+- 2026-10-18 19:15 | Gigerenzer vs. Kahneman — the "heuristics are rational" counterargument to the biases program | slug: gigerenzer-vs-kahneman-heuristics-rational

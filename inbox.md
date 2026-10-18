@@ -325,3 +325,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-18 19:05] hunter FAILED — API max_turns: max_turns
 - [2026-10-18 19:05] feed-puller dropped 2 new clipping(s) into the triage queue
 [2026-10-18 19:09] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-10-18T19-06-41.log) (turns=14, cost=$1.0093)
+[2026-10-18 19:16] ford ran — JARVIS/wiki/raw/agents/ford/2026-10-18-gigerenzer-vs-kahneman-heuristics-rational.md (turns=32, cost=$2.1441)
