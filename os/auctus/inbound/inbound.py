@@ -159,7 +159,14 @@ def verify_row(row: dict, built: dict) -> list[str]:
     txt = dp.read_text(encoding="utf-8-sig")
     if row.get("issue") and L["issue"] not in txt:
         probs.append("draft's issue link is missing this asset's UTM")
-    if row.get("cta") == "call" and L["book"] not in txt:
+    # A call CTA may point at Calendly directly OR at our own site carrying this
+    # asset's UTM: the homepage copies utm_* onto its booking button (index.html
+    # "Attribution" script), so the booking stays attributed. Kenneth 2026-10-18:
+    # the IG bio links to the site, not to Calendly.
+    utm = L["book"].split("?", 1)[1] if "?" in L["book"] else ""
+    site_ok = bool(utm) and re.search(
+        r"https://auctussystemsops\.com/[^\s)\"'<]*\?" + re.escape(utm), txt) is not None
+    if row.get("cta") == "call" and L["book"] not in txt and not site_ok:
         probs.append("draft's booking link is missing, stale, or lacks this asset's UTM")
     for u in set(re.findall(r"https://calendly\.com/[^\s)\"'<]+", txt)):
         if not u.startswith(booking.BOOK_BASE + "?"):

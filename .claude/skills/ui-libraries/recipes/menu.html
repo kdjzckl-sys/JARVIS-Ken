@@ -325,9 +325,23 @@ html.has-anchor .menu {
       close(false);
       (e.shiftKey ? trigger : nextTabbable(trigger)).focus();
     }
-    else if (k === 'Enter') { e.preventDefault(); resetType(); activate(list[i], 'enter'); }
-    else if (k === ' ' || k === 'Spacebar') { e.preventDefault(); resetType(); activate(list[i], 'space'); }
+    else if (k === 'Enter') {
+      e.preventDefault(); resetType();
+      if (!e.repeat) activate(list[i], 'enter');  /* held Enter on the button must not also pick an item */
+    }
+    else if (k === ' ' || k === 'Spacebar') {
+      e.preventDefault(); resetType();              /* no page scroll; activation waits for keyup */
+      spaceItem = e.repeat ? spaceItem : list[i];
+    }
     else if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { typeahead(k, i, list); }
+  });
+  /* Space activates on keyup, like a native button. Activating on keydown would move focus
+     to the trigger, and the keyup would then "click" the trigger and reopen the menu. */
+  var spaceItem = null;
+  menu.addEventListener('keyup', function (e) {
+    if (e.key !== ' ' && e.key !== 'Spacebar') return;
+    var el = spaceItem; spaceItem = null;
+    if (el && el === document.activeElement) { e.preventDefault(); activate(el, 'space'); }
   });
 
   menu.addEventListener('click', function (e) {
@@ -379,7 +393,7 @@ html.has-anchor .menu {
   }
 
   /* ---------- world re-tint ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-world]'), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-world]'), function (b) {
     b.addEventListener('click', function () {
       root.setAttribute('data-world', b.getAttribute('data-world'));
       Array.prototype.forEach.call(document.querySelectorAll('button[data-world]'), function (o) {

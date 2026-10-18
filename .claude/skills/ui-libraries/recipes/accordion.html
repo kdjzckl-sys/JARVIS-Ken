@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recipe: accordion (button + region) and native details group</title>
+<!--
+  Pattern atlas recipe: patterns/accordion.md is the write-up, this file is the source of truth.
+  Contract: WAI-ARIA APG Accordion (https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
+  and Disclosure (https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
+
+  Group 1 (the canonical build): h3 > button[aria-expanded][aria-controls] + div[role=region][aria-labelledby].
+  - Single-open by default (opening one closes the others); the open one can still be collapsed
+    (Radix `collapsible`). A pressed toggle switches to multiple-open.
+  - Keys: Enter/Space toggle (native button activation, no keydown code). ArrowDown/ArrowUp move
+    between headers with wrap; Home/End jump to first/last (the APG optional keys).
+  - Collapsed content carries the hidden attribute, so find-in-page, the a11y tree and Tab order
+    never see it. Where hidden="until-found" exists ('onbeforematch' in HTMLElement.prototype:
+    Chrome 102, Safari 26.2), collapsed content is hidden="until-found" and a beforematch from
+    find-in-page opens the section (and closes the others in single mode).
+  - Height animation: WAAPI measure-and-animate. Expand = unhide, read scrollHeight, animate
+    0 -> Npx, then drop the inline height (back to auto). Collapse = animate current px -> 0,
+    then set hidden. Interruptible: a toggle mid-flight starts from the current rendered height.
+    interpolate-size / calc-size are not used: WebKit ships neither (platform-motion.md).
+    prefers-reduced-motion: reduce -> no animation, state flips instantly.
+
+  Group 2 (zero-JS path): <details name="faq"> x3. Exclusive opening comes from the name attribute
+  (Chrome 120, Safari/iOS 17.2). On iOS 15.0-17.1 the name is ignored and the three disclosures
+  open independently: no crash, no single-open. No height animation (::details-content is
+  Safari 18.4, interpolate-size is not in WebKit), no Home/End or arrow keys, Tab only.
+
+  Floors: :focus-visible is iOS 15.4, so the ring lives on :focus and is removed only where
+  :focus-visible is understood. Element.animate is in every engine at the iOS 15.0 floor.
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0B0B12;
+    --surface: #14141F;
+    --line: #2A2A3A;
+    --text: #ECECF4;
+    --muted: #A9A9B8;
+    --on-accent: #0B0B12;
+    --w-accent: #9D7FFF;                       /* Astra violet (default) */
+    --ease: cubic-bezier(0.2, 0, 0, 1);        /* M3 standard (material-3.md) */
+    --dur: 220ms;
+  }
+  /* Re-tint per world: one variable (principles.md hexes). */
+  [data-world="higher"]  { --w-accent: #6FE2FF; }
+  [data-world="brother"] { --w-accent: #E8B84B; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 32px 0 8px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+  p.note { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
+
+  .toolbar { display: flex; gap: 8px; margin: 0 0 12px; }
+  .mode {
+    appearance: none;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .mode[aria-pressed="true"] { background: var(--w-accent); color: var(--on-accent); border-color: var(--w-accent); }
+
+  /* ---------- Group 1: button + region ---------- */
+  .accordion {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    overflow: hidden;                         /* clips the rounded corners, not the content */
+  }
+  .accordion h3 { margin: 0; font-size: inherit; font-weight: inherit; }
+  .item + .item { border-top: 1px solid var(--line); }
+
+  .trigger {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;                         /* 48px header, the whole row is the target */
+    margin: 0;
+    padding: 12px 16px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .trigger:hover { background: rgba(255, 255, 255, .04); }
+  .trigger[aria-expanded="true"] { color: var(--w-accent); }
+  .chev {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform var(--dur) var(--ease);
+  }
+  .trigger[aria-expanded="true"] .chev { transform: translateY(2px) rotate(-135deg); }
+
+  /* The region must have NO padding/border: the height animation goes 0 -> scrollHeight on it,
+     and the inner div carries the spacing, so 0 really is 0. */
+  .region { overflow: hidden; }
+  /* Same as the UA rule in engines that ship until-found; restated so the collapsed box is
+     size-contained (0px tall) even if an engine's UA sheet differs. Engines without until-found
+     still apply [hidden] { display: none }, which this does not override. */
+  .region[hidden="until-found"] { content-visibility: hidden; }
+  .region-inner { padding: 0 16px 16px; color: var(--muted); }
+  .region-inner p { margin: 0 0 8px; }
+  .region-inner p:last-child { margin: 0; }
+
+  /* Focus ring: :focus first (iOS 15.0-15.3 has no :focus-visible), removed only where supported.
+     outline, not box-shadow, so it survives forced-colors. */
+  .trigger:focus, .mode:focus, summary:focus { outline: 2px solid var(--w-accent); outline-offset: -4px; }
+  .trigger:focus:not(:focus-visible), .mode:focus:not(:focus-visible), summary:focus:not(:focus-visible) { outline: none; }
+
+  /* ---------- Group 2: native details ---------- */
+  .natives { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+  .natives details + details { border-top: 1px solid var(--line); }
+  .natives summary {
+    display: flex;                            /* drops the list-item marker in Chromium/Firefox */
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px 16px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .natives summary::-webkit-details-marker { display: none; }   /* WebKit's marker */
+  .natives summary::after {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .natives details[open] > summary { color: var(--w-accent); }
+  .natives details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+  .natives .body { padding: 0 16px 16px; color: var(--muted); margin: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chev { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .trigger[aria-expanded="true"], .natives details[open] > summary { color: Highlight; }
+    .trigger:focus, .mode:focus, summary:focus { outline-color: Highlight; }
+    .mode[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  }
+</style>
+</head>
+<body>
+  <h1>Accordion</h1>
+  <p class="note">Single-open by default. Arrow keys move between headers, Home/End jump, Enter/Space toggle.</p>
+
+  <div class="toolbar">
+    <button type="button" class="mode" aria-pressed="false" data-test="mode">Allow multiple open</button>
+  </div>
+
+  <div class="accordion" data-test="group" data-multiple="false">
+    <div class="item">
+      <h3><button type="button" class="trigger" id="acc-h1" aria-expanded="false" aria-controls="acc-r1" data-test="h1"><span>What is Astra?</span><span class="chev" aria-hidden="true"></span></button></h3>
+      <div class="region" role="region" id="acc-r1" aria-labelledby="acc-h1" data-test="r1" hidden>
+        <div class="region-inner"><p>Astra is the Know Yourself world: the read on who you are.</p><p>Searchable while collapsed where hidden="until-found" ships.</p></div>
+      </div>
+    </div>
+    <div class="item">
+      <h3><button type="button" class="trigger" id="acc-h2" aria-expanded="false" aria-controls="acc-r2" data-test="h2"><span>What is Higher-Self?</span><span class="chev" aria-hidden="true"></span></button></h3>
+      <div class="region" role="region" id="acc-r2" aria-labelledby="acc-h2" data-test="r2" hidden>
+        <div class="region-inner"><p>Higher-Self is the Build Yourself world: the plan built from the read.</p></div>
+      </div>
+    </div>
+    <div class="item">
+      <h3><button type="button" class="trigger" id="acc-h3" aria-expanded="false" aria-controls="acc-r3" data-test="h3"><span>What is Brotherhood?</span><span class="chev" aria-hidden="true"></span></button></h3>
+      <div class="region" role="region" id="acc-r3" aria-labelledby="acc-h3" data-test="r3" hidden>
+        <div class="region-inner"><p>Brotherhood is the Prove Yourself world: the plan, tested in public.</p></div>
+      </div>
+    </div>
+    <div class="item">
+      <h3><button type="button" class="trigger" id="acc-h4" aria-expanded="false" aria-controls="acc-r4" data-test="h4"><span>When is the beta?</span><span class="chev" aria-hidden="true"></span></button></h3>
+      <div class="region" role="region" id="acc-r4" aria-labelledby="acc-h4" data-test="r4" hidden>
+        <div class="region-inner"><p>Target: summer or fall 2026.</p><p>This section is longer, to show the height animation measure a taller panel.</p><p>Third line.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Zero-JS path: &lt;details name&gt;</h2>
+  <p class="note">Exclusive on Chrome 120+ / iOS 17.2+. On iOS 15.0-17.1 these open independently. No animation, no arrow keys.</p>
+
+  <div class="natives" data-test="natives">
+    <details name="faq" data-test="d1">
+      <summary data-test="s1">Does it cost anything?</summary>
+      <p class="body" data-test="b1">The beta is free.</p>
+    </details>
+    <details name="faq" data-test="d2">
+      <summary data-test="s2">Which phones?</summary>
+      <p class="body" data-test="b2">iOS 15 and up, Android 7 (API 24) and up.</p>
+    </details>
+    <details name="faq" data-test="d3">
+      <summary data-test="s3">Is my data private?</summary>
+      <p class="body" data-test="b3">Yes. See the privacy page.</p>
+    </details>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var canAnimate = typeof Element.prototype.animate === 'function';
+  /* hidden="until-found" + beforematch: Chrome 102, Safari 26.2. The attribute value alone is not
+     detectable, the event handler IDL is. Old engines treat any hidden value as display:none. */
+  var untilFound = 'onbeforematch' in HTMLElement.prototype;
+  var DUR = 220;
+  var EASE = 'cubic-bezier(0.2, 0, 0, 1)';
+
+  function initAccordion(root, modeBtn) {
+    var triggers = Array.prototype.slice.call(root.querySelectorAll('.trigger'));
+    var regionOf = function (t) { return document.getElementById(t.getAttribute('aria-controls')); };
+    var anims = new Map();
+
+    function isOpen(t) { return t.getAttribute('aria-expanded') === 'true'; }
+    function multiple() { return root.getAttribute('data-multiple') === 'true'; }
+
+    function stop(region) {
+      var a = anims.get(region);
+      if (a) { a.onfinish = null; a.cancel(); anims.delete(region); }
+    }
+    function clearInline(region) { region.style.height = ''; region.style.overflow = ''; }
+    function conceal(region) {
+      if (untilFound) region.setAttribute('hidden', 'until-found');
+      else region.hidden = true;
+    }
+
+    /* animate: false for the beforematch path (the browser already revealed it) and for reduced motion. */
+    function setOpen(t, open, animate) {
+      var region = regionOf(t);
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var from = region.hidden ? 0 : region.getBoundingClientRect().height;   /* current rendered height, mid-flight too */
+      stop(region);
+      var motion = animate && canAnimate && !reduce.matches;
+
+      if (open) {
+        region.removeAttribute('hidden');
+        if (!motion) { clearInline(region); return; }
+        var to = region.scrollHeight;
+        if (Math.abs(to - from) < 1) { clearInline(region); return; }
+        region.style.overflow = 'hidden';
+        var a = region.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: DUR, easing: EASE });
+        anims.set(region, a);
+        a.onfinish = function () { anims.delete(region); clearInline(region); };   /* back to height:auto */
+      } else {
+        if (!motion || from < 1) { clearInline(region); conceal(region); return; }
+        region.style.overflow = 'hidden';
+        region.style.height = '0px';            /* the end state, so nothing snaps back for a frame */
+        var b = region.animate([{ height: from + 'px' }, { height: '0px' }], { duration: DUR, easing: EASE });
+        anims.set(region, b);
+        b.onfinish = function () { anims.delete(region); clearInline(region); conceal(region); };
+      }
+    }
+
+    function toggle(t, animate) {
+      var opening = !isOpen(t);
+      if (opening && !multiple()) {
+        triggers.forEach(function (o) { if (o !== t && isOpen(o)) setOpen(o, false, animate); });
+      }
+      setOpen(t, opening, animate);
+    }
+
+    root.addEventListener('click', function (e) {
+      var t = e.target.closest('.trigger');
+      if (!t || !root.contains(t)) return;
+      t.focus();                    /* WebKit does not focus a button on click; keeps arrow keys working after a tap */
+      toggle(t, true);
+    });
+
+    /* Enter and Space are the button's own activation (click). Only navigation keys are handled here. */
+    root.addEventListener('keydown', function (e) {
+      var i = triggers.indexOf(document.activeElement);
+      if (i < 0) return;
+      var j;
+      switch (e.key) {
+        case 'ArrowDown': j = (i + 1) % triggers.length; break;
+        case 'ArrowUp': j = (i - 1 + triggers.length) % triggers.length; break;
+        case 'Home': j = 0; break;
+        case 'End': j = triggers.length - 1; break;
+        default: return;
+      }
+      e.preventDefault();           /* stops the page scrolling on arrows/Home/End */
+      triggers[j].focus();
+    });
+
+    /* Find-in-page hit inside a collapsed section: the browser removes hidden="until-found" itself,
+       then we bring the state (aria-expanded, single-open) in line. No animation: it is already open. */
+    if (untilFound) {
+      triggers.forEach(function (t) {
+        regionOf(t).addEventListener('beforematch', function () {
+          if (!isOpen(t)) toggle(t, false);
+        });
+      });
+    }
+
+    if (modeBtn) {
+      modeBtn.addEventListener('click', function () {
+        var next = !multiple();
+        root.setAttribute('data-multiple', next ? 'true' : 'false');
+        modeBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        /* Back to single: keep the first open section, close the rest. */
+        if (!next) {
+          var kept = false;
+          triggers.forEach(function (t) {
+            if (!isOpen(t)) return;
+            if (kept) setOpen(t, false, true); else kept = true;
+          });
+        }
+      });
+    }
+
+    /* Normalise the markup's initial state onto the real mechanism. */
+    triggers.forEach(function (t) {
+      var r = regionOf(t);
+      if (isOpen(t)) r.removeAttribute('hidden'); else conceal(r);
+    });
+  }
+
+  initAccordion(document.querySelector('[data-test="group"]'), document.querySelector('[data-test="mode"]'));
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "accordion",
+  "targets48": "button, summary, a, input, select",
+  "steps": [
+    {"expect": "attr", "el": "h1", "name": "aria-expanded", "value": "false"},
+    {"expect": "hidden", "el": "r1"},
+    {"expect": "count", "el": "group", "selector": "[role=region]:not([hidden])", "n": 0},
+    {"press": "Enter", "on": "h1"},
+    {"expect": "attr", "el": "h1", "name": "aria-expanded", "value": "true"},
+    {"expect": "visible", "el": "r1"},
+    {"press": "ArrowDown"},
+    {"expect": "focused", "el": "h2"},
+    {"press": "Enter"},
+    {"expect": "visible", "el": "r2"},
+    {"expect": "hidden", "el": "r1"},
+    {"expect": "attr", "el": "h1", "name": "aria-expanded", "value": "false"},
+    {"press": "ArrowUp"},
+    {"expect": "focused", "el": "h1"},
+    {"press": "ArrowUp"},
+    {"expect": "focused", "el": "h4"},
+    {"press": "Home"},
+    {"expect": "focused", "el": "h1"},
+    {"press": "End"},
+    {"expect": "focused", "el": "h4"},
+    {"press": "Space"},
+    {"expect": "visible", "el": "r4"},
+    {"expect": "hidden", "el": "r2"},
+    {"press": "Space"},
+    {"expect": "hidden", "el": "r4"},
+    {"click": "mode"},
+    {"expect": "attr", "el": "mode", "name": "aria-pressed", "value": "true"},
+    {"press": "Enter", "on": "h1"},
+    {"press": "Enter", "on": "h3"},
+    {"expect": "count", "el": "group", "selector": "[role=region]:not([hidden])", "n": 2},
+    {"click": "s1"},
+    {"expect": "visible", "el": "b1"},
+    {"click": "s2"},
+    {"expect": "count", "el": "natives", "selector": "details[open]", "n": 1}
+  ]
+}
+</script>
+</body>

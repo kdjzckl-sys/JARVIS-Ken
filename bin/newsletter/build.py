@@ -269,7 +269,7 @@ def image_credits():
     if not IMAGES:
         return ""
     rows = NL.join(
-        f'    <li>{esc(e["caption"])} &mdash; '
+        f'    <li>{esc(e["caption"])} Source: '
         f'<a href="{e["page"]}" rel="noopener noreferrer" target="_blank">{esc(e["commons"].replace("File:", ""))}</a>, '
         f'{esc(e["artist"])}, {esc(e["licence"])}.</li>'
         for e in IMAGES.values())

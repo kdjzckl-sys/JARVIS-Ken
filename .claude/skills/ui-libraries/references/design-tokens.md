@@ -262,7 +262,7 @@ ref.color.gold.400   (#E8B84B)  ─┘                              │
                        sys.color.on-accent = ink.950 (#0B0B12) ─▶ text ON the accent (dark; all three accents are light)
 ```
 
-Contrast of `#0B0B12` text on the three accents was computed in the repo's contract as "dark text on light accent"; no ratio was measured in this session (UNVERIFIED numbers).
+Contrast of `#0B0B12` text on the three accents (WCAG 2, measured by JARVIS 2026-10-18 and independently reproduced in `radix-colors.md`): violet `#9D7FFF` 6.46:1, cyan `#6FE2FF` 13.07:1, gold `#E8B84B` 10.64:1, all AA. White on violet is 3.04:1, so text on an accent fill is always dark.
 
 ## Replicate without the dependency
 
