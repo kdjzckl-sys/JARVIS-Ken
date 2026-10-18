@@ -50,15 +50,18 @@ try {
     }
     $acLog = Join-Path $repo 'runtime\auto-commit.log'
     function Write-AcLog([string]$msg) { try { Add-Content -Path $acLog -Value ("{0} {1}" -f (Get-Date -Format s), $msg) -Encoding ascii } catch { } }
-    function Write-AcInbox([string]$what, [string]$detail) {
+    # -Partial: the rest of the tree still committed (a file skipped or held), so not "nothing commits".
+    function Write-AcInbox([string]$what, [string]$detail, [switch]$Partial) {
         try {
             $inbox = Join-Path $repo 'inbox.md'
             $existing = if (Test-Path -LiteralPath $inbox) { [System.IO.File]::ReadAllText($inbox) } else { '' }
             $today = Get-Date -Format 'yyyy-MM-dd'
-            $key = "auto-commit FAILED at $what ($today)"
+            $verb = if ($Partial) { 'NEEDS ATTENTION' } else { 'FAILED' }
+            $key = "auto-commit $verb at $what ($today)"
             if ($existing.Contains($key)) { return }
             $lead = if ($existing.Length -gt 0 -and -not $existing.EndsWith("`n")) { "`r`n" } else { '' }
-            $line = "- [P1] $key`: $detail. Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it (memory project_autocommit_stop_hook)."
+            $tail = if ($Partial) { 'Details in runtime/auto-commit.log.' } else { 'Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it.' }
+            $line = "- [P1] $key`: $detail. $tail (memory project_autocommit_stop_hook)"
             [System.IO.File]::AppendAllText($inbox, $lead + $line + "`r`n", (New-Object System.Text.UTF8Encoding($false)))
         } catch { }
     }
@@ -84,19 +87,43 @@ try {
     if (-not (& git status --porcelain)) { exit 0 }
 
     if (-not $DryRun) {
-        # Capture stderr without letting PS 5.1 turn a CRLF warning into a terminating error.
-        $ErrorActionPreference = 'Continue'
-        $addOut = & git add -A 2>&1
-        $addCode = $LASTEXITCODE
-        $ErrorActionPreference = 'Stop'
+        # 2026-10-17: a scratch file named prn.py (PRN is a reserved Windows device name) made
+        # every `git add -A` fatal for ~3 days. ONE unindexable file must not block the whole
+        # tree, so exclude it, retry, commit everything else, and name the file loudly.
+        # A lock error gets one heal + retry.
+        $excluded = @(); $healedOnce = $false; $addCode = 1; $addOut = @()
+        for ($try = 0; $try -lt 8; $try++) {
+            $addArgs = @('add', '-A', '--', '.') + @($excluded | ForEach-Object { ":(exclude,literal)$_" })
+            # Capture stderr without letting PS 5.1 turn a CRLF warning into a terminating error.
+            $ErrorActionPreference = 'Continue'
+            $addOut = @(& git @addArgs 2>&1 | ForEach-Object { "$_" })
+            $addCode = $LASTEXITCODE
+            $ErrorActionPreference = 'Stop'
+            if ($addCode -eq 0) { break }
+            $bad = $null
+            foreach ($l in $addOut) {
+                if ($l -match "unable to index file '([^']+)'") { $bad = $Matches[1]; break }
+                if ($l -match 'open\("([^"]+)"\)') { $bad = $Matches[1]; break }
+            }
+            if ($bad -and ($excluded -notcontains $bad)) { $excluded += $bad; continue }
+            if (-not $healedOnce -and ($addOut -match 'index\.lock')) {
+                $healedOnce = $true
+                if (Test-Path $healer) { & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $healer -RepoRoot $repo | Out-Null }
+                continue
+            }
+            break
+        }
         if ($addCode -ne 0) {
-            # 2026-10-17: a scratch file named prn.py (PRN is a reserved Windows device name)
-            # made every `git add -A` fatal for ~3 days, with no symptom. Say it out loud.
-            $errLines = @($addOut | ForEach-Object { "$_" } | Where-Object { $_ -match '^(error|fatal):' } | Select-Object -First 2)
+            $errLines = @($addOut | Where-Object { $_ -match '^(error|fatal):' } | Select-Object -First 2)
             $detail = if ($errLines.Count) { ($errLines -join ' | ') } else { "git add -A exited $addCode" }
             Write-AcLog ("ADD FAILED: " + $detail)
             Write-AcInbox 'git add' $detail
             exit 0
+        }
+        if ($excluded.Count -gt 0) {
+            $names = ($excluded | ForEach-Object { '`' + $_ + '`' }) -join ', '
+            Write-AcLog ("ADD EXCLUDED (unindexable, rest committed): " + ($excluded -join ', '))
+            Write-AcInbox -Partial 'git add (file skipped)' ("git cannot index " + $names + " (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it")
         }
     }
 
@@ -110,7 +137,7 @@ try {
             $textExt = @('.md','.ps1','.psm1','.py','.mjs','.cjs','.js','.jsx','.ts','.tsx','.json','.yaml','.yml','.toml','.sh','.html','.css')
             $latin1  = [System.Text.Encoding]::GetEncoding(28591)
             $ctrlRx  = New-Object System.Text.RegularExpressions.Regex('[\x00-\x08\x0B\x0C\x0E-\x1F]|\r(?!\n)')
-            $held = @()
+            $held = @(); $repaired = @()
             foreach ($f in @(& git diff --cached --name-only --diff-filter=ACMR)) {
                 if (-not $f) { continue }
                 if ($textExt -notcontains [System.IO.Path]::GetExtension($f).ToLower()) { continue }
@@ -123,25 +150,31 @@ try {
                 $bytes = [System.IO.File]::ReadAllBytes($full)
                 # UTF-16 files are full of 0x00 by design; skip them.
                 if ($bytes.Length -ge 2 -and (($bytes[0] -eq 0xFF -and $bytes[1] -eq 0xFE) -or ($bytes[0] -eq 0xFE -and $bytes[1] -eq 0xFF))) { continue }
-                $m = $ctrlRx.Match($latin1.GetString($bytes))
+                $txt = $latin1.GetString($bytes)
+                # A doubled CR before LF is always a CRLF line re-written with CRLF (2026-10-17: 37
+                # career role files). Unambiguous, so repair it in place, restage, and log it.
+                # Every other control byte is still held for a human.
+                $dbl = "`r`r`n"
+                if ($txt.Contains($dbl)) {
+                    while ($txt.Contains($dbl)) { $txt = $txt.Replace($dbl, "`r`n") }
+                    [System.IO.File]::WriteAllBytes($full, $latin1.GetBytes($txt))
+                    & git add -- $f 2>$null | Out-Null
+                    $repaired += $f
+                }
+                $m = $ctrlRx.Match($txt)
                 if ($m.Success) {
                     & git reset -q -- $f | Out-Null
                     $held += [pscustomobject]@{ File = $f; Offset = $m.Index; Byte = [int][char]$m.Value[0] }
                 }
             }
+            if ($repaired.Count -gt 0) { Write-AcLog ("REPAIRED doubled CR (\r\r\n -> \r\n) in " + $repaired.Count + " file(s): " + ($repaired -join ', ')) }
             if ($held.Count -gt 0) {
-                $inbox = Join-Path $repo 'inbox.md'
-                $existing = if (Test-Path -LiteralPath $inbox) { [System.IO.File]::ReadAllText($inbox) } else { '' }
-                $today = Get-Date -Format 'yyyy-MM-dd'
-                foreach ($h in $held) {
-                    $key = "auto-commit held ``$($h.File)``"
-                    if ($existing.Contains($key)) { continue }
-                    $hex  = $h.Byte.ToString('X2')
-                    $line = "- [P1] $key ($today): control byte 0x$hex at offset $($h.Offset), likely a collapsed backslash escape. Repair it (memory project_shell_patch_escape_collapse); it commits on the next turn once clean."
-                    $lead = if ($existing.Length -gt 0 -and -not $existing.EndsWith("`n")) { "`r`n" } else { '' }
-                    [System.IO.File]::AppendAllText($inbox, $lead + $line + "`r`n", (New-Object System.Text.UTF8Encoding($false)))
-                    $existing += $lead + $line + "`r`n"
-                }
+                # One inbox line per day, not one per file (2026-10-17: 44 holds = 44 P1 lines).
+                # The full list goes to runtime/auto-commit.log on every run.
+                foreach ($h in $held) { Write-AcLog ("HELD control byte 0x{0} at offset {1}: {2}" -f $h.Byte.ToString('X2'), $h.Offset, $h.File) }
+                $first = ($held | Select-Object -First 3 | ForEach-Object { '`' + $_.File + '`' }) -join ', '
+                $more  = if ($held.Count -gt 3) { " and $($held.Count - 3) more" } else { '' }
+                Write-AcInbox -Partial 'control-byte gate (files held)' ("$($held.Count) file(s) held out of the commit: $first$more. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean")
             }
         } catch {}
     }

@@ -28,14 +28,16 @@ async function funnel(days) {
   };
 }
 
-// Reels posted: ground-truth store written by /posted. Count altego rows if the file exists.
+// Reels posted: the store /posted actually writes (.claude/commands/posted.md brand table:
+// altego -> areas/content/altego/performance.jsonl). Paths resolve from the repo root, not cwd.
+// Store present: count its rows (0 rows is a real 0: nothing registered). No store: null (UNMEASURED).
+// Fixed 2026-10-17 (C-Suite S1): the old candidates never existed, so this printed 0 forever.
+const ROOT = new URL('../../../', import.meta.url);
 function reelsPosted() {
-  const cands = ['runtime/ground-truth.jsonl', 'areas/reels/ground-truth.jsonl', 'areas/learning/ground-truth.jsonl'];
-  for (const p of cands) if (fs.existsSync(p)) {
-    const rows = fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
-    return rows.filter(r => /altego/i.test(JSON.stringify(r))).length;
-  }
-  return 0; // no store = nothing was ever registered as posted
+  const store = new URL('areas/content/altego/performance.jsonl', ROOT);
+  if (!fs.existsSync(store)) return null;
+  return fs.readFileSync(store, 'utf8').split('\n').filter(l => l.trim())
+    .map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean).length;
 }
 
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
