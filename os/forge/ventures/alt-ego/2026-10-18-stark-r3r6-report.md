@@ -118,3 +118,14 @@ Line numbers are `ef44b13` for the fixed hits and HEAD for the listed ones.
 - Worth knowing for the gate: `server.js` with `SERVE_STATIC=1` listens on all interfaces and prints LAN + Tailscale URLs. That's fine for its stated local-testing purpose, but anyone running it on an untrusted network exposes a dev-auth server.
 
 **Status: DONE.** Branch `feat/app-store-pass` @ 2275af4, not pushed, not merged. No device builds, no Capacitor sync.
+
+## Addendum: ANVIL, 2026-10-18 (Kenneth: "remove the fake data and start test touch targets")
+- **eccb85f.** Deleted the invented House data that still shipped in the bundle:
+  - HOUSE_MEMBERS_DEMO_UNUSED (46 names).
+  - HOUSE_ELDERS (5), plus requestElder(), which had 0 callers.
+  - HOUSE_FEED_SEED_DEMO_UNUSED and BH_CARRY_SEED_DEMO_UNUSED.
+  - "House of the Iron Throne" was hard-coded in 5 modal eyebrows and the House card's default text. These now read "Your House" and are filled from `u.house` on hydrate.
+  - 82 lines out, 14 in. check-html-js shows all inline scripts parse, and test-origin-card passes.
+- **a15267b.** Added `scripts/touch-targets.mjs`, which measures against Apple 44pt and WCAG 2.5.8 24px in Playwright WebKit at iPhone 13 size. Result: 19 targets across entry, intake (prompt, choice, shadow) and reveal/Origin Card. 0 are under 44pt, 0 are under 24px, and there were 0 page errors. JSON is in `.shots/touch-webkit.json`. The smallest targets are Ink/Paper at 96x48 and Back at 72.6x48.
+- **a15267b.** Added `scripts/iphone-preview.mjs`, a headed WebKit window at iPhone 13 size bound to 127.0.0.1 with /api aborted. It is not iOS Safari: there is no notch, no real safe-area insets and no keyboard.
+- **Left in place:** `_combined.js` at the repo root, a 495 KB tracked file from commit b2d8e3f. Nothing references it, but it still holds the old fake data. Delete it or keep it; PRISM or Kenneth decides.
