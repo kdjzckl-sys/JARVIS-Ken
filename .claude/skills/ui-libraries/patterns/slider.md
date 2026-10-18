@@ -69,7 +69,7 @@ APG note 2 allows "reversing the direction of the value change" (RTL). In RTL, f
 | Track height | 6px | Ours. M3 slider track/handle specs: the specs page didn't render (JS-only), **UNVERIFIED** |
 | Inactive track color | `#6B6B82` on `#14141F` = **3.5:1** | WCAG 1.4.11 non-text 3:1 (my arithmetic from sRGB luminance). `#2A2A3A`, the usual divider, is ~1.4:1 and fails |
 | Thumb ring | 3px `--bg` border around the accent | Separates the thumb from a same-color fill |
-| Focus ring | 2px outline, offset 3px, on the visual `::before` | `outline` survives forced-colors. `box-shadow` doesn't |
+| Focus ring | 2px outline + accent box-shadow **on the focused thumb itself** (`:focus`, removed by `:focus:not(:focus-visible)`) | `outline` survives forced-colors; `box-shadow` doesn't. Moved off `::before` on 2026-10-18: the harness's WCAG 2.4.7 check found no ring on the focused element, and a ring on a pseudo-element of a 48px hit box can't be attributed to the control |
 | Step / large step | step 5, large = 10 steps ($50) | Base UI `largeStep` default 10 (fetched) |
 | Min gap between thumbs | 0 steps | Radix `minStepsBetweenThumbs` 0, Base UI `minStepsBetweenValues` 0 (fetched). Mantine `minRange` defaults to **10** (fetched) |
 | Collision | **stop** (the other thumb is a wall) | Base UI default `thumbCollisionBehavior: 'push'`, Mantine `pushOnOverlap: true`. We stop: pushing changes a value the user never touched, and a keyboard End on the low thumb would silently move the high one |
@@ -147,7 +147,8 @@ Key code (the HTML file is the source of truth):
 .rs-rail  { position:relative; height:48px; touch-action:pan-y; }       /* page still scrolls */
 .rs-thumb { position:absolute; top:0; width:48px; height:48px;
   left:calc((100% - 48px) * var(--p)); touch-action:none; }             /* the only none */
-.rs-thumb::before { /* 28px visual circle, focus ring lives here */ }
+.rs-thumb::before { /* 28px visual circle */ }
+.rs-thumb:focus { /* ring on the thumb itself */ }
 ```
 
 ```js

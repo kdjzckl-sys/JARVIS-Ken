@@ -174,3 +174,51 @@ tanstack-table). The skill has 31 references.
 
 **Lane status:** study queue empty. Remaining work is builds already routed out
 (command bar → ANVIL, Zag vendor + Ultron audit). The next quarterly status re-verify is 2027-01-16.
+
+## 2026-10-18 (later) — the knowledge base build-out (Kenneth: "6 hours … a masterpiece")
+
+**What changed structurally.** The skill was a 31-card library catalog. It's now five layers (hub `SKILL.md` routes task → file):
+- **Patterns:** 18 `patterns/*.md` + 18 standalone vanilla `recipes/*.html`, each with an embedded test plan.
+- **Platform:** 4 `references/platform-*.md` with BCD engine versions.
+- **Systems:** 5 `systems/*.md` (ios-floor, motion, density-and-type, accessibility, adoption-ledger).
+- **Libraries:** 40 references, including 13 new: floating-ui, daisyui, tailwind-v4, design-tokens, radix-colors, drag-and-drop, duolingo, co-star, stripe, plus the 4 platform files.
+- **Verification:** `recipes/run.mjs`, `recipes/mutate.mjs`, `tools/bcd.py`.
+
+About 15,200 lines, up from about 6,300. The agent contract is `CONTRACT.md` in this folder, and every agent built to it.
+
+**Process (what worked):**
+- **One target per agent, write the skeleton first.** About 40 agents ran with zero stalls, confirming the batch-1 lesson at scale.
+- **A shared contract that evolves.** Each wave's lessons were folded into it before the next wave launched. Wave 2 still repeated some wave-1 mistakes that the contract hadn't yet named.
+- **Put the exact ratified constants in the brief.** Two agents invented placeholder world colors until the hexes were written into the contract.
+
+**Verification layer, built this session:**
+- **`run.mjs`** runs every recipe four ways (Chromium 151, WebKit 26.5, each with and without reduced motion, at a 390×844 viewport). It fails on any test-plan step, console error, target under 48px, keyboard-focused control without a visible ring (2.4.7), or field boundary under 3:1 (1.4.11).
+- **`--floor`** simulates iOS 15.0. It deletes `showModal`/`show`, `inert`, the Popover API and `startViewTransition`; makes `CSS.supports` false for all 15.4+ CSS; and deletes every stylesheet rule whose selector uses `:focus-visible` or `:has(` (iOS 15.0's parser drops those rules whole).
+- **Canaries:** planted defects proved each check fires.
+- **`mutate.mjs`** breaks each recipe (no Escape, no focus calls, no aria setAttribute) and requires the recipe's own plan to catch it. First run caught 23 of 27; the 3 dialog/sheet/menu Escape mutants are equivalent on modern engines (native handling) and die under `--floor`, which makes 26 of 27; the combobox focus gap was closed.
+- **`tools/bcd.py`** gives a one-command BCD lookup with an Alt. Ego verdict. JARVIS re-checked 23 platform versions with it; all matched the agents.
+- **Dependency:** `playwright-core@1.62.1` was installed outside the repo at `%LOCALAPPDATA%/jarvis-tools/pw-1.62.1`. That version matches the installed chromium-1234 / webkit-2336 builds; the npm package had gone missing from the box.
+
+**Results:**
+- Waves 1–2: 14 recipes passed all 8 runs (normal + floor) under the original checks.
+- After adding 2.4.7 and 1.4.11, the normal pass found **12 real defects in 10 recipes**:
+  - 7 recipes had hairline field borders at 1.27–2.22:1. Fixed with a `--field-line #73738B` token.
+  - The slider's thumb ring sat on a `::before`. Moved to the thumb.
+  - The segmented-control ring was missing in WebKit only (WebKit doesn't match `:focus-visible` after arrow-key focus on radios). Pointer-class removal rule.
+  - The date picker's future-birthday error never appeared. Routed back for a root cause.
+- **The final full re-run (normal + floor, all 18) is pending.** The OS killed the suite on low memory, and per the kill notice browser runs restart only when Kenneth says so.
+
+**Findings that change a default:** see the raw brief `JARVIS/wiki/raw/agents/vision/2026-10-18-ui-libraries-knowledge-base.md`. The top ones:
+- the iOS 15.0 floor and the recommendation to raise it to 15.4;
+- WebKit doesn't focus clicked buttons;
+- axe can't see 2.4.7, 1.4.11 or 2.5.7;
+- the Villar 2013 progress-bar result for the intake;
+- birthdays are three fields;
+- Zag owns the dialog.
+
+**Not done:**
+- The wiki ingest is staged: the raw brief is saved, and §4 needs Kenneth's discussion first.
+- No physical-device run.
+- About 430 UNVERIFIED marks remain, mostly device-only.
+- The axe-core layer is specified in `systems/accessibility.md` §3a and not installed.
+- The material-3 state-layer contradiction (0.10 Compose vs 0.12 web) is recorded, not resolved upstream.

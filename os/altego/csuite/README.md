@@ -31,11 +31,14 @@ It prints the box check, landings, starts and finishers against the 10-17 baseli
 | App Store work at ANVIL (stark → ultron) | `../routed/2026-10-17-app-store-taste-pass.md` |
 | Token sheet + four-screen audit for stark | `../brand-system/TOKENS-v1.md`, `../brand-system/token-audit.mjs` |
 
-## Decisions only Kenneth can make (open as of 10-18)
-1. **Leave of absence.** Both programs are in person in SF (speedrun Feb-Apr 2027, YC Jan-Mar 2027). Decide before submitting.
-2. **D1, the display face:** keep Fraunces on the reveal, or move to Inter Tight / Michroma (`TOKENS-v1.md` §5).
-3. **Creator pilot budget,** $250-1,000. Held until about 10-29, when the warm channels have finish rates.
-4. **Did you take the test yourself on the live site after 10-05?** If yes, one of the 6 finishers is you.
-5. **Did Z Fellows, Dorm Room Fund or Contrary go out?**
+## Decisions only Kenneth can make
+1. **Creator pilot budget,** $250-1,000. Held until about 10-29, when the warm channels have finish rates.
+2. **Post-batch base** for the YC answer: SF or NJ.
 
-Decided: age floor 16 (10-18), and the four-screen taste pass goes ahead of account deletion (10-18).
+Decided 10-18:
+- Age floor 16.
+- The four-screen taste pass goes ahead of account deletion.
+- Applying to YC + speedrun, and he'd take the leave of absence.
+- Keep Fraunces.
+- Kenneth's own run is in the live counts, so the honest count is **5 of 14**.
+- No wave-0 program went out (Z Fellows, DRF, Contrary drafts in progress).

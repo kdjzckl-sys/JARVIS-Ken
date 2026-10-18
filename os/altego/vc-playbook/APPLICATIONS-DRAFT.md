@@ -32,7 +32,7 @@ Markers used throughout:
 | Solo founders | Accepted ("one-person startups are tough") | Accepted. Multi-founder teams "generally preferred". Students OK. |
 | Decision | By Dec 11 | n/a |
 
-**The gate for both is Kenneth's leave of absence** (undecided as of 10-18). Decide before submitting, not after a yes.
+**Leave of absence: decided 10-18.** Kenneth is applying to both and would take the leave.
 
 ---
 
@@ -78,12 +78,10 @@ Not applicable. I'm a solo founder.
 Alt. Ego tells you who you are and then helps you act on it. You take an intake (8 questions and a set of either/or choices, about 25 minutes in my measurements so far) and get a reveal and an Origin Card you can share. Then the app turns your profile into a plan: courses, routines and goals matched to you (Higher-Self), plus a deeper read on your personality (Astra). The third part, Brotherhood, is small groups that hold each other to the plan. It's built but not open to real users yet. Today the in-app mentor runs on scripted replies, not a live model. The bet is that the reveal is why people show up and the plan and the group are why they come back. I've shown the first half with friends. I haven't shown the second half yet.
 
 **Where do you live now, and where would the company be based after YC?**
-[DECIDE BEFORE SUBMIT]
-- **Version A (GO):** I live in New Jersey and I'm a full-time student at Seton Hall. If we're accepted I'll take a leave of absence and be in San Francisco for the batch. After that, the company would be based [FILL].
-- **Version B (undecided):** don't submit until it's Version A.
+I live in New Jersey and I'm a full-time student at Seton Hall. If we're accepted I'll take a leave of absence and be in San Francisco for the batch. After that, the company would be based [FILL: SF or NJ]. *(Kenneth decided 10-18: he's applying, and he'll take the leave.)*
 
 **Explain your decision regarding location.**
-[DECIDE] Version A: The product is built for people my age, and I can test it on campus from anywhere. What I can't get from New Jersey is people around me who've grown consumer products. That's worth a semester.
+The product is built for people my age, and I can test it on campus from anywhere. What I can't get from New Jersey is people around me who've grown consumer products. That's worth a semester.
 
 ### Progress
 
@@ -107,7 +105,7 @@ Yes, but only a few, and only people I know. 14 have started the intake and 5 ha
 
 **Same idea as a previous batch / pivot:** [FILL: "First time applying." if true]
 
-**Incubator / accelerator participation:** [FILL: "None" unless Z Fellows, Dorm Room Fund or Contrary said yes.] Add "Also applying to a16z speedrun SR008" only if Kenneth is applying.
+**Incubator / accelerator participation:** None. I'm also applying to a16z speedrun SR008. [UPDATE if Z Fellows, Dorm Room Fund or Contrary respond before you submit.]
 
 ### Idea
 
@@ -140,7 +138,7 @@ So far, only through me: I texted friends. Since October 16 every link I send ca
 - **Entities:** None.
 - **Equity breakdown:** There's no entity yet, so no stock has been issued. I'm the only founder and would own 100% at formation.
 - **Investment taken?** No.
-- **Currently fundraising?** I'm not raising a round. I'm applying to YC [and a16z speedrun, if applying].
+- **Currently fundraising?** I'm not raising a round. I'm applying to YC and a16z speedrun.
 - **Monthly spend / bank / runway:** [FILL: real numbers. Small is fine; blank isn't.]
 
 ### Others
@@ -182,7 +180,7 @@ The field list comes from a [third-party skill](https://skillsmp.com/creators/th
 > [UPDATE AFTER 10-21: non-close-friend wave starts and finishes, the Sean Ellis split, one quote with permission. Stay under 1000.]
 
 **Anything else (1000 max, optional):**
-> [DECIDE BEFORE SUBMIT: the residency answer] I live in New Jersey and I'm in school. The SR008 residency is full-time in San Francisco, Feb 1 to April 2027. [GO: I'd take a leave of absence for the residency.] What I'd do with the money and the residency: find the channel that brings strangers in and prove the plan brings them back. I'm not raising a round right now.
+> I live in New Jersey and I'm in school. The SR008 residency is full-time in San Francisco, Feb 1 to April 2027, and I'd take a leave of absence for it. What I'd do with the money and the residency: find the channel that brings strangers in and prove the plan brings them back. I'm not raising a round right now.
 
 **Deck upload:** the Alt. Ego Seed Deck (claude.ai artifact). A thin, honest deck beats a padded one.
 
@@ -197,7 +195,7 @@ The field list comes from a [third-party skill](https://skillsmp.com/creators/th
 | "How do you know people need it" / traction | 0 discovery interviews; completes are friends | Monday's 15 non-close-friend texts (`kenneth-ep110`) + calls to the finishers with the Sean Ellis question. Report counts ("X of 6"), not percentages. |
 | "How far along" / "Are people using" | 0 starts in the last 7 days | One tagged non-friends cohort. "4 of 15 started" beats zero, and the slope is what reviewers read. |
 | All traction numbers | May include Kenneth's own run | Subtract it if he took the test on the live site after 10-05 |
-| Location / residency | Leave undecided | Decide GO/NO-GO before writing either form |
+| Location / residency | Resolved 10-18: GO | Fill the post-batch base (SF or NJ) |
 | Money | No model, no price | A fake-door price tap after the reveal, with no charge, read as "X of Y" |
 | Competitors | Thin | One paragraph per tier, naming what Tomo and Rosebud do better |
 | Founder video + demo | Neither exists | Cut after R3/R6 removes the fabricated numbers (due 10-20). Reviewers click through. |

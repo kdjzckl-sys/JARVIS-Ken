@@ -110,7 +110,9 @@ Add this to the existing `:root` (L71) and migrate the four screens onto it. Don
   - `halo` `shadowBlur 22` (L11683) **stays**. It's functional (legibility over the sigil), not decoration.
   - Card fonts: see D1.
 
-## 5. Decision for Kenneth (D1): the display face
+## 5. D1, the display face: DECIDED 10-18, KEEP FRAUNCES
+
+Kenneth: "keep it fraunces". `--display` stays Fraunces on the reveal and the Origin Card headline and essence. Don't swap faces in this pass. The token pass systematizes size, color, radius, blur and glow only. What follows is the record of the options he weighed.
 
 The app's `--display` is **Fraunces**: the reveal's "The Creator", the card headline and essence (L11730/L11736). The brand system (10-15) flags Fraunces as Auctus's display serif, which is a cross-brand leak. Generic AI-made UI also overuses it.
 

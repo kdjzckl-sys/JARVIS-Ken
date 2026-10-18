@@ -110,3 +110,7 @@ Not a verdict on its own. It's the checklist the token pass has to drive toward 
 - **G-1:** an admin-only `/api/events/cohorts?days=N`: finishers per ET day × returned on days 7-13 and on day 30. Aggregate counts only, same `x-admin-token` gate as `/funnel`. ultron gates it.
 - **G-2:** exclude `test-ep*` tags and a founder `anon_id` allowlist from `/funnel`, `/via` and `/cohorts` when `exclude=test` is passed.
 - **Priority:** after R3/R6 and the A14 token pass, before A2. Retention can't be read without it, and YC asks for it.
+
+## D1 decided, 2026-10-18 (Kenneth): KEEP FRAUNCES
+
+`--display` stays Fraunces (reveal headline, Origin Card headline and essence). The A14 token pass does NOT change typefaces. It covers sizes, colors, radii, one blur material and zero glows only. TOKENS-v1.md §5 is updated to match.

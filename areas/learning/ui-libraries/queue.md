@@ -50,6 +50,15 @@
 
 Nothing ranked. The lane's next items are builds routed out (command bar → ANVIL; Zag vendor + audit → ANVIL/ultron via PRISM), not studies. Open a batch only when Kenneth names a library or a build hits a gap the skill doesn't cover.
 
+## Next (from the 2026-10-18 build-out)
+
+# Final verification run.  [PENDING Kenneth's go-ahead: the OS killed the full suite on low memory. Run `node .claude/skills/ui-libraries/recipes/run.mjs` and `--floor` once RAM allows (close Highlight/Comet/Notion/Cluely first), then `mutate.mjs` on all 18. Record results in state.md + the hub atlas.]
+# axe-core layer.  [Spec'd in systems/accessibility.md §3a: install axe-core@4.14.0 outside the repo, add an optional --axe step to run.mjs. Covers what axe CAN see; the harness already covers 2.4.7 + 1.4.11 that it can't.]
+# Device pass.  [Every recipe on one real iPhone (TestFlight via Codemagic) + one Android. The only real proof; clears most of the ~430 UNVERIFIED marks, which are device-only.]
+# iOS floor decision.  [systems/ios-floor.md recommends 15.0 → 15.4 now. PRISM/Kenneth's call; kill condition in the file.]
+# Wiki ingest.  [Raw brief saved: JARVIS/wiki/raw/agents/vision/2026-10-18-ui-libraries-knowledge-base.md. Needs Kenneth's §4 discussion, then source page + ~11 entity stubs (daisyui, floating-ui, tailwind-css, design-tokens-dtcg, style-dictionary, radix-colors, dnd-kit, pragmatic-drag-and-drop, duolingo, co-star, stripe) + a superseded note on batch 4's Web Awesome dialog rule.]
+# Remaining UNVERIFIED sweeps.  [geist.md (6), mantine.md (6), echarts.md (5), plus the new files' marks. One agent per file, primary sources only.]
+
 ## Later
 
 Park UI (Ark + styled, Chakra team): only worth a file if the Zag spike succeeds
