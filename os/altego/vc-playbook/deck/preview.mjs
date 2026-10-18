@@ -15,6 +15,7 @@ const BLOBS = {
   'a07df5bf4419cdd8fd097c4b83170f41': J + 'os/altego/beta-launch/e2e-prod-chromium-reveal.png',
   'ee9f0a9745654991f5c0eb834834983b': J + 'os/altego/beta-launch/e2e-prod-chromium-hexagon.png',
   '7ae4e4151eeffb661f32b3c95b05f95a': J + 'os/altego/beta-launch/e2e-prod-chromium-world-home.png',
+  '1b98aadf72f8f40bc35257f45e02726c': 'file:///C:/Users/lionelke/AppData/Local/Temp/claude/C--Users-lionelke-Downloads-JARVIS/4b43a906-ff01-4aa2-8a3f-8a3bd17cf11f/scratchpad/cards/card-ink.png',
 };
 const deck = JSON.parse(fs.readFileSync(path.join(ROOT, 'project/deck.json'), 'utf8'));
 const css = `*{margin:0;padding:0;box-sizing:border-box}

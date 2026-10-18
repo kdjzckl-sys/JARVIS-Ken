@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recipe: slider (native single + custom two-thumb range + steppers)</title>
+<!--
+  Pattern atlas recipe: patterns/slider.md is the write-up, this file is the source of truth.
+  Contracts: WAI-ARIA APG Slider (https://www.w3.org/WAI/ARIA/apg/patterns/slider/) and
+  Multi-Thumb Slider (https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/).
+  WCAG 2.2 SC 2.5.7 Dragging Movements: keyboard equivalence does NOT satisfy it; a tap on the
+  track that moves the thumb there does, and so does a text input. This file gives both
+  sliders a single-pointer path: steppers on the native one, tap-on-track on the custom one.
+
+  1. NATIVE <input type=range>. Restyled with appearance:none (+ the -webkit- prefix, because
+     unprefixed `appearance` on iOS 15.0 is UNVERIFIED; the prefix is harmless everywhere). Fill = a gradient stop driven by --p (0..1), written on
+     every `input`. Height 48px so the whole row is the touch target. Steppers (-/+, 48px)
+     call stepDown()/stepUp() and re-dispatch `input`, so one listener owns the output.
+     A keydown guard re-applies an arrow step only if the engine did not (a no-op where it did).
+  2. CUSTOM two-thumb range. Two role=slider thumbs, fixed tab order (APG), dependent
+     aria-valuemin/aria-valuemax (the low thumb's max is the high thumb's value), aria-valuetext
+     with units ("$40"), thumbs never cross (collision = stop, minimum gap 0 steps).
+     Pointer: setPointerCapture on the rail; touch-action:none on the thumbs only, pan-y on the
+     rail, so a vertical swipe that starts on the rail still scrolls the page.
+     Tap-on-track moves the NEAREST thumb (tie: the side the tap is on) and focuses it.
+  Feature ladder: nothing here needs a modern API. Pointer Events are iOS 13; the only floor
+  items are `appearance` (prefixed for iOS 15.0) and :focus-visible (iOS 15.4, so the ring lives
+  on :focus and is removed only where :focus-visible parses). The --floor run takes the same path.
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0B0B12;
+    --surface: #14141F;
+    --line: #2A2A3A;
+    --rail: #6B6B82;                 /* inactive track: 3.5:1 on --surface (WCAG 1.4.11) */
+    --text: #ECECF4;
+    --muted: #A9A9B8;
+    --on-accent: #0B0B12;            /* text that sits ON the accent fill */
+    --w-accent: #9D7FFF;             /* Astra violet (default) */
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+    --dur: 120ms;
+    --thumb: 28px;                   /* visual thumb; the hit area is 48px */
+    --track: 6px;
+  }
+  /* World re-tint: one variable (principles.md hexes). This page runs in Brotherhood gold. */
+  [data-world="astra"]   { --w-accent: #9D7FFF; }
+  [data-world="higher"]  { --w-accent: #6FE2FF; }
+  [data-world="brother"] { --w-accent: #E8B84B; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 0 0 4px; font-weight: 600; letter-spacing: .02em; }
+  p.note { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 20px 0; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  output { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+  /* ---------- 1. native range ---------- */
+  .native-row { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 8px; }
+  .step-btn {
+    width: 48px; height: 48px; border-radius: 12px;
+    border: 1px solid var(--line); background: transparent; color: var(--text);
+    font: 600 22px/1 system-ui, sans-serif; cursor: pointer;
+    touch-action: manipulation;              /* no double-tap zoom on iOS */
+  }
+  .step-btn:active { background: var(--line); }
+  .step-btn:disabled { opacity: .4; cursor: default; }
+
+  .range {
+    --p: .5;
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 48px; margin: 0;
+    background: transparent; cursor: pointer;
+  }
+  /* WebKit/Blink. Never put ::-webkit-* and ::-moz-* in one selector list: one unknown
+     pseudo-element invalidates the whole rule in the other engine. */
+  .range::-webkit-slider-runnable-track {
+    height: var(--track); border-radius: var(--track);
+    background: linear-gradient(to right,
+      var(--w-accent) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p)),
+      var(--rail) 0);
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: var(--thumb); height: var(--thumb); border-radius: 50%;
+    margin-top: calc((var(--track) - var(--thumb)) / 2);   /* WebKit does not center it */
+    background: var(--w-accent); border: 3px solid var(--bg);
+  }
+  /* Firefox */
+  .range::-moz-range-track {
+    height: var(--track); border-radius: var(--track);
+    background: linear-gradient(to right,
+      var(--w-accent) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p)),
+      var(--rail) 0);
+  }
+  .range::-moz-range-thumb {
+    width: var(--thumb); height: var(--thumb); border-radius: 50%;
+    background: var(--w-accent); border: 3px solid var(--bg); box-sizing: border-box;
+  }
+
+  /* Focus: ring on :focus for iOS < 15.4, removed only where :focus-visible parses. outline
+     survives forced-colors; box-shadow does not. */
+  .range:focus, .step-btn:focus { outline: 2px solid var(--text); outline-offset: 2px; }
+  .range:focus:not(:focus-visible), .step-btn:focus:not(:focus-visible) { outline: none; }
+  /* Custom thumb: the ring goes on the 28px visual, not the 48px hit box. */
+  .rs-thumb:focus { outline: none; }
+  .rs-thumb:focus::before { outline: 2px solid var(--text); outline-offset: 3px; }
+  .rs-thumb:focus:not(:focus-visible)::before { outline: none; }
+
+  /* ---------- 2. custom two-thumb range ---------- */
+  .rs { --lo: .2; --hi: .9; position: relative; }
+  .rs-rail {
+    position: relative; height: 48px; margin: 8px 0 0;
+    touch-action: pan-y;                     /* vertical scroll still starts here */
+    cursor: pointer;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Inner geometry: the value line runs from 24px to (100% - 24px), so a thumb at either end
+     keeps its full 48px hit area inside the rail. JS maps pointers with the same inset. */
+  .rs-line, .rs-fill {
+    position: absolute; top: 50%; height: var(--track); margin-top: calc(var(--track) / -2);
+    border-radius: var(--track); pointer-events: none;
+  }
+  .rs-line { left: 24px; right: 24px; background: var(--rail); }
+  .rs-fill {
+    left: calc(24px + (100% - 48px) * var(--lo));
+    right: calc(24px + (100% - 48px) * (1 - var(--hi)));
+    background: var(--w-accent);
+  }
+  .rs-thumb {
+    position: absolute; top: 0; width: 48px; height: 48px;
+    left: calc((100% - 48px) * var(--p));    /* hit-area box: its center sits on the value */
+    touch-action: none;                      /* the ONLY none: drags here never scroll */
+    border-radius: 50%; z-index: 1;
+  }
+  .rs-thumb.is-top { z-index: 2; }           /* last-touched thumb wins overlaps */
+  .rs-thumb::before {                        /* the visible 28px thumb */
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: var(--thumb); height: var(--thumb); margin: calc(var(--thumb) / -2) 0 0 calc(var(--thumb) / -2);
+    border-radius: 50%; background: var(--w-accent); border: 3px solid var(--bg);
+  }
+  .rs-thumb.is-dragging::before { transform: scale(1.12); }
+  /* Value chip above the active thumb, dark text on the light accent. Reads the same
+     aria-valuetext screen readers hear, so the two can never disagree. */
+  /* Two rules, not one list: iOS < 15.4 does not parse :focus-visible, and one unknown
+     selector drops the whole list, which would kill the drag chip too. */
+  .rs-thumb:focus-visible::after { content: attr(aria-valuetext); }
+  .rs-thumb.is-dragging::after { content: attr(aria-valuetext); }
+  .rs-thumb::after {
+    position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%);
+    padding: 2px 8px; border-radius: 8px; white-space: nowrap;
+    background: var(--w-accent); color: var(--on-accent); font: 600 13px/1.4 system-ui, sans-serif;
+    pointer-events: none;
+  }
+  .rs:not(.is-dragging) .rs-thumb, .rs:not(.is-dragging) .rs-fill {
+    transition: left var(--dur) var(--ease), right var(--dur) var(--ease);
+  }
+  .rs-thumb::before { transition: transform var(--dur) var(--ease); }
+  [dir="rtl"] .rs-thumb { left: auto; right: calc((100% - 48px) * var(--p)); }
+  [dir="rtl"] .rs-fill { left: calc(24px + (100% - 48px) * (1 - var(--hi))); right: calc(24px + (100% - 48px) * var(--lo)); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rs-thumb, .rs-fill, .rs-thumb::before { transition: none !important; }
+    .rs-thumb.is-dragging::before { transform: none; }
+  }
+  @media (forced-colors: active) {
+    .rs-line { background: GrayText; }
+    .rs-fill { background: Highlight; }
+    .rs-thumb::before { background: ButtonText; border-color: Canvas; }
+    .range::-webkit-slider-runnable-track { background: GrayText; }
+    .range::-webkit-slider-thumb { background: ButtonText; }
+    .range::-moz-range-track { background: GrayText; }
+    .range::-moz-range-thumb { background: ButtonText; }
+  }
+</style>
+</head>
+<body>
+<main data-world="brother">
+  <h1>Slider</h1>
+  <p class="note">Native range with steppers, and a two-thumb price range. Brotherhood gold via <code>--w-accent</code>.</p>
+
+  <!-- 1. Native single slider: the default. -->
+  <section class="card" aria-labelledby="intensity-label">
+    <div class="row">
+      <h2 id="intensity-label"><label for="intensity">Session intensity</label></h2>
+      <output data-test="native-out" for="intensity" id="intensity-out">50%</output>
+    </div>
+    <div class="native-row">
+      <button type="button" class="step-btn" data-test="native-minus" data-step="-1" aria-label="Decrease intensity" aria-controls="intensity">&minus;</button>
+      <input class="range" data-test="native" id="intensity" name="intensity" type="range"
+             min="0" max="100" step="1" value="50" aria-valuetext="50%">
+      <button type="button" class="step-btn" data-test="native-plus" data-step="1" aria-label="Increase intensity" aria-controls="intensity">+</button>
+    </div>
+  </section>
+
+  <!-- 2. Custom two-thumb range: native cannot do two thumbs. -->
+  <section class="card">
+    <div class="row">
+      <h2 id="price-label">Price per session</h2>
+      <output data-test="range-out" id="price-out">$40 &ndash; $180</output>
+    </div>
+    <div class="rs" data-test="range" role="group" aria-labelledby="price-label"
+         data-min="0" data-max="200" data-step="5" data-large="10" data-prefix="$">
+      <div class="rs-rail" data-test="track">
+        <div class="rs-line"></div>
+        <div class="rs-fill"></div>
+        <div class="rs-thumb" data-test="thumb-lo" data-i="0" role="slider" tabindex="0"
+             aria-label="Minimum price" aria-valuemin="0" aria-valuemax="180" aria-valuenow="40" aria-valuetext="$40"></div>
+        <div class="rs-thumb" data-test="thumb-hi" data-i="1" role="slider" tabindex="0"
+             aria-label="Maximum price" aria-valuemin="40" aria-valuemax="200" aria-valuenow="180" aria-valuetext="$180"></div>
+      </div>
+      <input type="hidden" name="price_min" value="40">
+      <input type="hidden" name="price_max" value="180">
+    </div>
+    <p class="note">Tap the track to move the nearest thumb. Arrows &plusmn;$5, Page Up/Down &plusmn;$50, Home/End to the limit.</p>
+  </section>
+</main>
+
+<script>
+/* ---------- 1. native range ---------- */
+(function () {
+  const input = document.getElementById('intensity');
+  const out = document.getElementById('intensity-out');
+  const btns = document.querySelectorAll('.step-btn[aria-controls="intensity"]');
+  const fmt = (v) => v + '%';
+
+  function sync() {
+    const min = +input.min, max = +input.max, v = +input.value;
+    input.style.setProperty('--p', String((v - min) / (max - min)));
+    const t = fmt(v);
+    out.textContent = t;
+    input.setAttribute('aria-valuetext', t);     /* native range: AT reads this instead of "50" */
+    btns.forEach((b) => { b.disabled = (+b.dataset.step < 0) ? v <= min : v >= max; });
+  }
+  input.addEventListener('input', sync);
+  input.addEventListener('change', sync);
+
+  /* Steppers: the 2.5.7 single-pointer path on engines where tapping the track does not jump. */
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const before = input.value;
+    if (+b.dataset.step > 0) input.stepUp(); else input.stepDown();
+    if (input.value !== before) {
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }));
+
+  /* Keyboard guard: if an engine's default action did not step the value, step it once.
+     Where the engine did step (the normal case), the value has changed and this is a no-op. */
+  const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 };
+  input.addEventListener('keydown', (e) => {
+    if (!(e.key in dir) || e.altKey || e.ctrlKey || e.metaKey) return;
+    const before = input.value;
+    setTimeout(() => {
+      if (input.value === before) {
+        const rtl = getComputedStyle(input).direction === 'rtl';
+        const d = (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && rtl ? -dir[e.key] : dir[e.key];
+        const v = +input.value;
+        if (d > 0 && v < +input.max) input.stepUp();          /* never step past a bound */
+        else if (d < 0 && v > +input.min) input.stepDown();
+        if (input.value !== before) input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      sync();                       /* idempotent: also covers an engine that steps but fires no input */
+    }, 0);
+  });
+  sync();
+})();
+
+/* ---------- 2. custom two-thumb range ---------- */
+function rangeSlider(root, { onChange, format } = {}) {
+  const min = +root.dataset.min, max = +root.dataset.max, step = +root.dataset.step;
+  const large = step * (+root.dataset.large || 10);          /* PageUp/PageDown = 10 steps */
+  const rail = root.querySelector('.rs-rail');
+  const thumbs = [...root.querySelectorAll('[role="slider"]')];
+  const hidden = [...root.querySelectorAll('input[type="hidden"]')];
+  const fmt = format || ((v) => (root.dataset.prefix || '') + v);
+  const values = thumbs.map((t) => +t.getAttribute('aria-valuenow'));
+  const INSET = 24;                                           /* matches .rs-line left/right */
+  const isRtl = () => getComputedStyle(root).direction === 'rtl';
+
+  const snap = (v) => {
+    const s = Math.round((v - min) / step) * step + min;
+    return +Math.min(max, Math.max(min, s)).toFixed(6);       /* kill float dust (0.1 + 0.2) */
+  };
+  /* Allowed band for thumb i: the other thumb is a wall (no crossing, gap 0). */
+  const lowFor = (i) => (i === 0 ? min : values[0]);
+  const highFor = (i) => (i === 1 ? max : values[1]);
+
+  function render() {
+    thumbs.forEach((t, i) => {
+      const v = values[i], p = (v - min) / (max - min);
+      t.style.setProperty('--p', String(p));
+      t.setAttribute('aria-valuenow', String(v));
+      t.setAttribute('aria-valuetext', fmt(v));
+      t.setAttribute('aria-valuemin', String(lowFor(i)));    /* APG: dependent thumbs update */
+      t.setAttribute('aria-valuemax', String(highFor(i)));
+      if (hidden[i]) hidden[i].value = String(v);
+    });
+    root.style.setProperty('--lo', String((values[0] - min) / (max - min)));
+    root.style.setProperty('--hi', String((values[1] - min) / (max - min)));
+  }
+
+  function set(i, v, commit) {
+    const next = Math.min(highFor(i), Math.max(lowFor(i), snap(v)));
+    const changed = next !== values[i];
+    values[i] = next;
+    render();
+    if (changed && onChange) onChange(values.slice(), { index: i, commit: !!commit });
+    return changed;
+  }
+  function raise(i) { thumbs.forEach((t, j) => t.classList.toggle('is-top', j === i)); }
+
+  /* Keyboard: APG slider keys on each thumb. RTL flips Left/Right only (APG note 2). */
+  thumbs.forEach((t, i) => {
+    t.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const rtl = isRtl();
+      const big = e.shiftKey ? large : step;
+      let v = values[i];
+      switch (e.key) {
+        case 'ArrowRight': v += rtl ? -big : big; break;
+        case 'ArrowLeft':  v += rtl ? big : -big; break;
+        case 'ArrowUp':    v += big; break;
+        case 'ArrowDown':  v -= big; break;
+        case 'PageUp':     v += large; break;
+        case 'PageDown':   v -= large; break;
+        case 'Home':       v = lowFor(i); break;
+        case 'End':        v = highFor(i); break;
+        default: return;
+      }
+      e.preventDefault();                                     /* no page scroll on keys */
+      raise(i);
+      set(i, v, true);
+    });
+    t.addEventListener('focus', () => raise(i));
+  });
+
+  /* Pointer: one handler on the rail covers thumb drags AND tap-on-track (WCAG 2.5.7).
+     Capture goes on the rail (it owns pointermove), touch-action:none stays on the thumbs. */
+  function valueAt(clientX) {
+    const r = rail.getBoundingClientRect();
+    const w = r.width - INSET * 2;
+    let ratio = (clientX - r.left - INSET) / w;
+    if (isRtl()) ratio = 1 - ratio;
+    return min + Math.min(1, Math.max(0, ratio)) * (max - min);
+  }
+  let drag = null;                                            /* { id, i, x0, undecided } */
+
+  rail.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || drag) return;
+    const v = valueAt(e.clientX);
+    const hit = e.target.closest('[role="slider"]');
+    let i, undecided = false, offset = 0;
+    if (hit) {
+      i = +hit.dataset.i;
+      offset = v - values[i];                                 /* grabbed off-center: no jump */
+      if (values[0] === values[1]) undecided = true;          /* stacked: first move decides */
+    } else {
+      const d0 = Math.abs(v - values[0]), d1 = Math.abs(v - values[1]);
+      i = d0 < d1 ? 0 : d1 < d0 ? 1 : (v < values[0] ? 0 : 1);  /* tie: the side tapped */
+      set(i, v, false);                                       /* tap-on-track: jump now */
+    }
+    e.preventDefault();                                       /* no text selection / ghost mouse */
+    drag = { id: e.pointerId, i, x0: e.clientX, undecided, offset };
+    try { rail.setPointerCapture(e.pointerId); } catch (_) {}
+    root.classList.add('is-dragging');
+    thumbs[i].classList.add('is-dragging');
+    raise(i);
+    thumbs[i].focus({ preventScroll: true });
+  });
+  rail.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.undecided) {
+      const dx = e.clientX - drag.x0;
+      if (Math.abs(dx) < 3) return;
+      const toRight = isRtl() ? dx < 0 : dx > 0;
+      const i = toRight ? 1 : 0;
+      if (i !== drag.i) {
+        thumbs[drag.i].classList.remove('is-dragging');
+        drag.i = i; thumbs[i].classList.add('is-dragging'); raise(i);
+        thumbs[i].focus({ preventScroll: true });
+      }
+      drag.undecided = false;
+    }
+    set(drag.i, valueAt(e.clientX) - drag.offset, false);
+  });
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const i = drag.i;
+    drag = null;
+    root.classList.remove('is-dragging');
+    thumbs.forEach((t) => t.classList.remove('is-dragging'));
+    if (onChange) onChange(values.slice(), { index: i, commit: true });   /* onValueCommit */
+  }
+  rail.addEventListener('pointerup', end);
+  rail.addEventListener('pointercancel', end);                /* e.g. the OS took the gesture */
+  rail.addEventListener('lostpointercapture', end);
+
+  render();
+  return { get value() { return values.slice(); }, set };
+}
+
+(function () {
+  const out = document.getElementById('price-out');
+  rangeSlider(document.querySelector('[data-test="range"]'), {
+    onChange: (v) => { out.textContent = '$' + v[0] + ' – $' + v[1]; }
+  });
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "slider",
+  "targets48": "button, input, [role=slider]",
+  "steps": [
+    {"expect": "text", "el": "native-out", "contains": "50%"},
+    {"press": "ArrowRight", "on": "native"},
+    {"expect": "focused", "el": "native"},
+    {"expect": "text", "el": "native-out", "contains": "51%"},
+    {"expect": "attr", "el": "native", "name": "aria-valuetext", "value": "51%"},
+    {"click": "native-plus"},
+    {"expect": "text", "el": "native-out", "contains": "52%"},
+    {"click": "native-minus"},
+    {"click": "native-minus"},
+    {"expect": "text", "el": "native-out", "contains": "50%"},
+
+    {"expect": "attr", "el": "thumb-lo", "name": "aria-valuenow", "value": "40"},
+    {"expect": "attr", "el": "thumb-lo", "name": "aria-valuetext", "value": "$40"},
+    {"expect": "attr", "el": "thumb-lo", "name": "aria-label", "value": "Minimum price"},
+    {"press": "ArrowRight", "on": "thumb-lo"},
+    {"expect": "focused", "el": "thumb-lo"},
+    {"expect": "attr", "el": "thumb-lo", "name": "aria-valuenow", "value": "45"},
+    {"expect": "attr", "el": "thumb-lo", "name": "aria-valuetext", "value": "$45"},
+    {"press": "PageUp"},
+    {"expect": "attr", "el": "thumb-lo", "name": "aria-valuenow", "value": "95"},
+    {"expect": "attr", "el": "thumb-hi", "name": "aria-valuemin", "value": "95"},
+    {"press": "End"},
+    {"expect": "attr", "el": "thumb-lo", "name": "aria-valuenow", "value": "180"},
+    {"expect": "attr", "el": "thumb-hi", "name": "aria-valuenow", "value": "180"},
+    {"expect": "attr", "el": "thumb-lo", "name": "aria-valuemax", "value": "180"},
+    {"press": "ArrowRight"},
+    {"expect": "attr", "el": "thumb-lo", "name": "aria-valuenow", "value": "180"},
+    {"press": "Home"},
+    {"expect": "attr", "el": "thumb-lo", "name": "aria-valuenow", "value": "0"},
+    {"expect": "attr", "el": "thumb-lo", "name": "aria-valuetext", "value": "$0"},
+
+    {"press": "Tab"},
+    {"expect": "focused", "el": "thumb-hi"},
+    {"press": "ArrowLeft"},
+    {"expect": "attr", "el": "thumb-hi", "name": "aria-valuenow", "value": "175"},
+    {"expect": "attr", "el": "thumb-hi", "name": "aria-valuetext", "value": "$175"},
+    {"press": "PageDown"},
+    {"expect": "attr", "el": "thumb-hi", "name": "aria-valuenow", "value": "125"},
+    {"press": "End"},
+    {"expect": "attr", "el": "thumb-hi", "name": "aria-valuenow", "value": "200"},
+    {"press": "Home"},
+    {"expect": "attr", "el": "thumb-hi", "name": "aria-valuenow", "value": "0"},
+    {"expect": "text", "el": "range-out", "contains": "$0"},
+
+    {"click": "track"},
+    {"expect": "focused", "el": "thumb-hi"},
+    {"expect": "attr", "el": "thumb-hi", "name": "aria-valuenow", "value": "100"},
+    {"expect": "attr", "el": "thumb-hi", "name": "aria-valuetext", "value": "$100"},
+    {"expect": "attr", "el": "thumb-lo", "name": "aria-valuenow", "value": "0"},
+    {"expect": "attr", "el": "thumb-lo", "name": "aria-valuemax", "value": "100"},
+    {"expect": "text", "el": "range-out", "contains": "$100"}
+  ]
+}
+</script>
+</body>
+</html>

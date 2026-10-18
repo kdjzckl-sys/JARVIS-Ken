@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en" data-world="astra">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recipe: toggles (switch, tri-state checkbox, radio group, segmented control, toggle button)</title>
+<!--
+  Pattern atlas recipe: patterns/toggles.md is the write-up, this file is the source of truth.
+  Contracts: WAI-ARIA APG Switch, Checkbox (mixed), Radio Group; ARIA in HTML for which
+  attributes a native input may carry.
+
+  The one decision: every toggle here is a NATIVE input, styled. Form participation, label
+  click, autofill/restore, the keyboard contract and the accessibility mapping come from the
+  browser. The only toggle that is a <button> is the toggle button, because aria-pressed is
+  a button state.
+
+  - Switch: <input type="checkbox" role="switch">. State = the checked property, NEVER
+    aria-checked (ARIA in HTML: authors MUST NOT use aria-checked on input type=checkbox).
+    The input box is 68x48 (the hit area); an 8px transparent border + background-clip
+    leaves a 52x32 visual track (M3 track size). Thumb = a radial-gradient layer whose
+    background-position slides; 16px off, 24px on, 28px pressed (M3 handle sizes).
+    On/off is shown by thumb position + size + fill, plus an aria-hidden "On/Off" word.
+  - Select-all: native checkbox + the indeterminate PROPERTY (no HTML attribute exists).
+    It is mirrored to data-state="unchecked|mixed|checked" for styling and tests, never to
+    aria-checked. Activation cycles mixed -> all -> none -> the remembered partial set (APG).
+  - Radio group: native radios in a fieldset/legend. Arrow keys move focus AND check, and
+    Tab enters on the checked radio: browser-native roving, zero JS.
+  - Segmented control: also a native radio group (patterns/tabs.md: a segmented control is a
+    radio group, not tabs). Each input covers its segment; a ::before indicator slides by
+    transform; the checked world re-tints --w-accent on <html> via data-world.
+  - Toggle button: <button aria-pressed>. The label never changes; the icon fills.
+
+  Floors (Alt. Ego = iOS 15.0): appearance unprefixed is iOS 15.4 (BCD), so
+  -webkit-appearance:none comes first. :focus-visible is iOS 15.4, so the ring lives on
+  :focus and is removed by :focus:not(:focus-visible) only where that selector parses.
+  No :has(), no popover, no dialog, no View Transitions: the --floor run takes the same path.
+  forced-colors: switch + segments redraw in system colors; checkbox and radio are handed
+  back to the OS renderer (appearance:auto), which already knows checked/mixed/radio.
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0B0B12;
+    --surface: #14141F;
+    --line: #2A2A3A;
+    --text: #ECECF4;
+    --muted: #A9A9B8;
+    --outline: #8C8CA3;                         /* off-state track/box outline: ~5.8:1 on --bg (>= 3:1, WCAG 1.4.11) */
+    --on-accent: #0B0B12;                       /* all three accents are light: dark ink on the fill */
+    --w-accent: #9D7FFF;                        /* Astra violet (default) */
+    --ease: cubic-bezier(0.2, 0, 0, 1);         /* M3 standard (material-3.md) */
+    --dur: 200ms;                               /* M3 short4; React Aria's switch example also uses 200ms */
+  }
+  /* World re-tint: one variable (areas/learning/altego-ui/principles.md hexes). */
+  html[data-world="astra"]   { --w-accent: #9D7FFF; }
+  html[data-world="higher"]  { --w-accent: #6FE2FF; }
+  html[data-world="brother"] { --w-accent: #E8B84B; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 32px 0 8px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+  p.note { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 4px 12px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; font-size: 15px; font-weight: 600; margin: 12px 0 4px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 0 0 8px; }   /* never overlaps a control: no negative margins */
+
+  /* Every row is a 48px label: the label is a hit target of its own, and so is each input. */
+  .row { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+  .row-label { flex: 1; display: flex; align-items: center; min-height: 48px; cursor: pointer; touch-action: manipulation; }
+  label.opt { display: flex; align-items: center; gap: 4px; min-height: 48px; cursor: pointer; touch-action: manipulation; }
+  .kids { padding-left: 24px; }
+  @media (hover: hover) { .row-label:hover, label.opt:hover { color: #FFFFFF; } }
+
+  /* ---------- Switch: native checkbox, role=switch ---------- */
+  .switch {
+    -webkit-appearance: none;                  /* iOS 15.0 needs the prefix (unprefixed = 15.4, BCD) */
+    appearance: none;
+    flex: none;
+    order: 2;
+    margin: 0;
+    width: 68px;                               /* hit area 68x48 ... */
+    height: 48px;
+    border: 8px solid transparent;             /* ... visual track 52x32 inside it (M3 track) */
+    border-radius: 24px;                       /* inner radius 16px = a full pill on the 32px track */
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-color: transparent;
+    box-shadow: inset 0 0 0 2px var(--outline); /* M3 track-outline-width 2px; inset shadows paint inside the padding edge */
+    background-image: radial-gradient(circle 8px, var(--outline) 94%, transparent 100%);   /* 16px off handle */
+    background-repeat: no-repeat;
+    background-size: 32px 32px;
+    background-position: 0% 50%;              /* thumb centre 16px from the left edge */
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-position var(--dur) var(--ease), background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+  .switch:checked {
+    background-color: var(--w-accent);
+    box-shadow: inset 0 0 0 2px var(--w-accent);
+    background-image: radial-gradient(circle 12px, var(--on-accent) 94%, transparent 100%); /* 24px on handle */
+    background-position: 100% 50%;           /* thumb centre 36px: moves 20px */
+  }
+  .switch:active { background-image: radial-gradient(circle 14px, var(--outline) 94%, transparent 100%); }          /* 28px pressed */
+  .switch:checked:active { background-image: radial-gradient(circle 14px, var(--on-accent) 94%, transparent 100%); }
+  .sw-state { order: 1; width: 28px; text-align: right; font-size: 13px; color: var(--muted); }
+  .sw-state::before { content: "Off"; }
+  .switch:checked + .sw-state::before { content: "On"; }
+  .switch:checked + .sw-state { color: var(--text); }
+
+  /* ---------- Checkbox (and the mixed parent) ---------- */
+  .check, .radio {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: none;
+    margin: 0;
+    width: 48px;
+    height: 48px;
+    border: 12px solid transparent;            /* 48px target, 24px visual box */
+    background-clip: padding-box;
+    background-origin: padding-box;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: inset 0 0 0 2px var(--outline);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+  .check { border-radius: 18px; }            /* 18 - 12 = 6px inner radius */
+  .check:checked {
+    background-color: var(--w-accent);
+    box-shadow: inset 0 0 0 2px var(--w-accent);
+    background-size: 16px 16px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%230B0B12' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  /* Mixed wins over checked: :indeterminate is the native signal, data-state the mirror. */
+  .check:indeterminate, .check[data-state="mixed"] {
+    background-color: var(--w-accent);
+    box-shadow: inset 0 0 0 2px var(--w-accent);
+    background-size: 12px 2px;
+    background-image: linear-gradient(var(--on-accent), var(--on-accent));
+  }
+
+  /* ---------- Radio ---------- */
+  .radio { border-radius: 50%; }
+  .radio:checked {
+    box-shadow: inset 0 0 0 2px var(--w-accent);
+    background-image: radial-gradient(circle 6px, var(--w-accent) 94%, transparent 100%);   /* 12px dot in a 24px ring */
+  }
+
+  /* ---------- Segmented control = radio group ---------- */
+  .seg-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .seg.is-ready .seg-track::before {           /* sliding indicator, only once JS has measured nothing (equal widths) */
+    content: "";
+    position: absolute;
+    top: 4px; bottom: 4px; left: 4px;
+    width: calc((100% - 8px) / 3);
+    border-radius: 10px;
+    background: var(--w-accent);
+    transform: translateX(calc(var(--i, 0) * 100%));
+    transition: transform 240ms var(--ease), background-color 240ms var(--ease);
+    pointer-events: none;
+  }
+  .seg-item { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 10px; }
+  .seg-item input {
+    -webkit-appearance: none;
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    top: 0; right: 0; bottom: 0; left: 0;     /* inset longhands: inset is iOS 14.5, kept explicit anyway */
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    z-index: 1;
+  }
+  .seg:not(.is-ready) .seg-item input:checked { background: var(--w-accent); }  /* no-JS fallback fill */
+  .seg-item span { position: relative; z-index: 2; pointer-events: none; font-weight: 600; font-size: 15px; color: var(--muted); transition: color var(--dur) var(--ease); }
+  .seg-item input:checked + span { color: var(--on-accent); }
+
+  .world-card { margin-top: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--w-accent); color: var(--muted); font-size: 14px; }
+  .world-card b { color: var(--w-accent); }
+
+  /* ---------- Toggle button ---------- */
+  .tbtn {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 0 16px;
+    margin: 0;
+    border-radius: 12px;
+    border: 2px solid var(--outline);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+  .tbtn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+  .tbtn[aria-pressed="true"] { background: var(--w-accent); border-color: var(--w-accent); color: var(--on-accent); }
+  .tbtn[aria-pressed="true"] svg { fill: currentColor; }        /* shape change, not just color */
+
+  /* ---------- Focus: the iOS 15.0 pair ---------- */
+  .switch:focus, .check:focus, .radio:focus, .tbtn:focus { outline: 2px solid var(--w-accent); }
+  .switch:focus { outline-offset: -6px; }    /* ring sits 2px outside the 52x32 track */
+  .check:focus, .radio:focus { outline-offset: -10px; }   /* 2px outside the 24px box */
+  .tbtn:focus { outline-offset: 2px; }
+  .seg-item input:focus { outline: 2px solid var(--text); outline-offset: 2px; }   /* light ring: readable next to a light accent fill */
+  /* Separate rule: on iOS 15.0-15.3 this selector does not parse and is dropped, so :focus keeps the ring. */
+  .switch:focus:not(:focus-visible), .check:focus:not(:focus-visible), .radio:focus:not(:focus-visible),
+  .tbtn:focus:not(:focus-visible), .seg-item input:focus:not(:focus-visible) { outline: none; }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .switch, .check, .radio, .tbtn, .seg-item span, .seg.is-ready .seg-track::before { transition: none; }
+  }
+
+  /* ---------- Forced colors (Windows High Contrast) ---------- */
+  @media (forced-colors: active) {
+    .switch { forced-color-adjust: none; background-color: Canvas; box-shadow: inset 0 0 0 2px CanvasText;
+              background-image: radial-gradient(circle 8px, CanvasText 94%, transparent 100%); }
+    .switch:checked { background-color: Highlight; box-shadow: inset 0 0 0 2px Highlight;
+              background-image: radial-gradient(circle 12px, HighlightText 94%, transparent 100%); }
+    .switch:focus { outline-color: CanvasText; }
+    /* Hand checkbox and radio back to the OS: it already draws checked, mixed and radio in system colors. */
+    .check, .radio { -webkit-appearance: auto; appearance: auto; width: 24px; height: 24px; margin: 12px; border: 0;
+              box-shadow: none; background: none; }
+    .seg-track { border-color: CanvasText; }
+    .seg.is-ready .seg-track::before { forced-color-adjust: none; background: Highlight; }
+    .seg-item span { forced-color-adjust: none; color: CanvasText; }
+    .seg-item input:checked + span { color: HighlightText; }
+    .tbtn[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+  }
+</style>
+</head>
+<body>
+  <h1>Toggles</h1>
+  <p class="note">Every control is a native input, styled. Only the toggle button is a button.</p>
+
+  <!-- 1. Switch -->
+  <h2>Switch</h2>
+  <div class="card">
+    <div class="row">
+      <label for="sw" class="row-label" data-test="switch-label">Ritual reminders</label>
+      <input type="checkbox" role="switch" id="sw" class="switch" name="reminders" data-test="switch" aria-describedby="sw-hint">
+      <span class="sw-state" aria-hidden="true"></span>
+    </div>
+    <p class="hint" id="sw-hint">One push at 07:00. Takes effect immediately.</p>
+  </div>
+
+  <!-- 2. Select-all checkbox (tri-state parent) -->
+  <h2>Checkbox with select-all</h2>
+  <div class="card">
+    <fieldset>
+      <legend>Morning rituals</legend>
+      <label class="opt">
+        <input type="checkbox" class="check" id="all" data-test="all" data-state="unchecked"
+               aria-controls="c1 c2 c3" aria-describedby="all-count">
+        <span>All rituals</span>
+      </label>
+      <p class="hint" id="all-count" data-test="count" style="margin:0 0 4px 52px">0 of 3 selected</p>
+      <div class="kids" data-test="kids">
+        <label class="opt"><input type="checkbox" class="check" id="c1" name="ritual" value="breath" data-test="c1"><span>Breathwork</span></label>
+        <label class="opt"><input type="checkbox" class="check" id="c2" name="ritual" value="journal" data-test="c2"><span>Journal</span></label>
+        <label class="opt"><input type="checkbox" class="check" id="c3" name="ritual" value="sprint" data-test="c3"><span>Sprint session</span></label>
+      </div>
+    </fieldset>
+  </div>
+
+  <!-- 3. Radio group -->
+  <h2>Radio group</h2>
+  <div class="card">
+    <fieldset>
+      <legend>Check-in time</legend>
+      <label class="opt"><input type="radio" class="radio" name="time" value="morning" checked data-test="r-morning"><span>Morning</span></label>
+      <label class="opt"><input type="radio" class="radio" name="time" value="midday" data-test="r-midday"><span>Midday</span></label>
+      <label class="opt"><input type="radio" class="radio" name="time" value="evening" data-test="r-evening"><span>Evening</span></label>
+    </fieldset>
+  </div>
+
+  <!-- 4. Segmented control (a radio group styled as segments) -->
+  <h2>Segmented control</h2>
+  <fieldset class="seg" data-test="seg">
+    <legend>World</legend>
+    <div class="seg-track">
+      <label class="seg-item"><input type="radio" name="world" value="astra" checked data-test="seg-astra"><span>Astra</span></label>
+      <label class="seg-item"><input type="radio" name="world" value="higher" data-test="seg-higher"><span>Higher-Self</span></label>
+      <label class="seg-item"><input type="radio" name="world" value="brother" data-test="seg-brother"><span>Brotherhood</span></label>
+    </div>
+  </fieldset>
+  <div class="world-card">Accent follows the checked world: <b data-test="world-name">Astra</b>. The switch, checkboxes and radios re-tint with it.</div>
+
+  <!-- 5. Toggle button -->
+  <h2>Toggle button</h2>
+  <button type="button" class="tbtn" aria-pressed="false" data-test="pin">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+    Pin to Today
+  </button>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---- Tri-state select-all. Native indeterminate property, mirrored to data-state. ---- */
+  var parent = document.getElementById('all');
+  var kids = [document.getElementById('c1'), document.getElementById('c2'), document.getElementById('c3')];
+  var count = document.getElementById('all-count');
+  var saved = null;                                  // the user's last partial selection (APG: activation restores it)
+
+  function render(state) {
+    parent.indeterminate = state === 'mixed';        // no HTML attribute exists for this; property only
+    parent.checked = state === 'checked';
+    parent.setAttribute('data-state', state);        // styling + test hook. Never aria-checked on a native input.
+    var n = kids.filter(function (k) { return k.checked; }).length;
+    count.textContent = n + ' of ' + kids.length + ' selected';
+  }
+  function fromKids() {
+    var n = kids.filter(function (k) { return k.checked; }).length;
+    return n === 0 ? 'unchecked' : n === kids.length ? 'checked' : 'mixed';
+  }
+  kids.forEach(function (k) {
+    k.addEventListener('change', function () {
+      var s = fromKids();
+      saved = s === 'mixed' ? kids.map(function (x) { return x.checked; }) : null;
+      render(s);
+    });
+  });
+  /* change fires after the browser has already toggled checked/indeterminate; we overwrite with our cycle. */
+  parent.addEventListener('change', function () {
+    var was = parent.getAttribute('data-state');
+    var next = was === 'mixed' ? 'checked' : was === 'checked' ? 'unchecked' : (saved ? 'mixed' : 'checked');
+    kids.forEach(function (k, i) { k.checked = next === 'mixed' ? saved[i] : next === 'checked'; });
+    render(next);
+  });
+  render(fromKids());                               // also corrects a state restored by bfcache / form restore
+
+  /* ---- Segmented control: radios do the keyboard; JS only moves the indicator and re-tints. ---- */
+  var seg = document.querySelector('[data-test="seg"]');
+  var segInputs = Array.prototype.slice.call(seg.querySelectorAll('input[type="radio"]'));
+  var worldName = document.querySelector('[data-test="world-name"]');
+  function syncSeg() {
+    var i = 0;
+    for (var j = 0; j < segInputs.length; j++) if (segInputs[j].checked) i = j;
+    seg.style.setProperty('--i', String(i));
+    document.documentElement.setAttribute('data-world', segInputs[i].value);
+    worldName.textContent = segInputs[i].nextElementSibling.textContent;
+  }
+  seg.addEventListener('change', syncSeg);
+  syncSeg();
+  seg.classList.add('is-ready');
+
+  /* ---- Toggle button: flip aria-pressed; the label text never changes (APG). ---- */
+  var pin = document.querySelector('[data-test="pin"]');
+  pin.addEventListener('click', function () {
+    pin.setAttribute('aria-pressed', pin.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  });
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "toggles",
+  "targets48": "button, input, label, select, a",
+  "steps": [
+    {"expect": "attr", "el": "switch", "name": "role", "value": "switch"},
+    {"expect": "attr", "el": "switch", "name": "aria-checked", "value": null},
+    {"expect": "hidden", "el": "css:[data-test=switch]:checked"},
+    {"press": "Space", "on": "switch"},
+    {"expect": "visible", "el": "css:[data-test=switch]:checked"},
+    {"expect": "focused", "el": "switch"},
+    {"click": "switch-label"},
+    {"expect": "hidden", "el": "css:[data-test=switch]:checked"},
+
+    {"expect": "attr", "el": "all", "name": "data-state", "value": "unchecked"},
+    {"click": "c1"},
+    {"expect": "attr", "el": "all", "name": "data-state", "value": "mixed"},
+    {"expect": "visible", "el": "css:[data-test=all]:indeterminate"},
+    {"expect": "attr", "el": "all", "name": "aria-checked", "value": null},
+    {"expect": "text", "el": "count", "contains": "1 of 3"},
+    {"click": "all"},
+    {"expect": "attr", "el": "all", "name": "data-state", "value": "checked"},
+    {"expect": "count", "el": "kids", "selector": "input:checked", "n": 3},
+    {"expect": "hidden", "el": "css:[data-test=all]:indeterminate"},
+    {"click": "all"},
+    {"expect": "attr", "el": "all", "name": "data-state", "value": "unchecked"},
+    {"expect": "count", "el": "kids", "selector": "input:checked", "n": 0},
+    {"click": "all"},
+    {"expect": "attr", "el": "all", "name": "data-state", "value": "mixed"},
+    {"expect": "visible", "el": "css:[data-test=c1]:checked"},
+    {"expect": "count", "el": "kids", "selector": "input:checked", "n": 1},
+    {"press": "Space", "on": "all"},
+    {"expect": "attr", "el": "all", "name": "data-state", "value": "checked"},
+    {"click": "c2"},
+    {"expect": "attr", "el": "all", "name": "data-state", "value": "mixed"},
+    {"click": "c2"},
+    {"expect": "attr", "el": "all", "name": "data-state", "value": "checked"},
+
+    {"expect": "visible", "el": "css:[data-test=r-morning]:checked"},
+    {"press": "ArrowRight", "on": "r-morning"},
+    {"expect": "focused", "el": "r-midday"},
+    {"expect": "visible", "el": "css:[data-test=r-midday]:checked"},
+    {"expect": "hidden", "el": "css:[data-test=r-morning]:checked"},
+    {"press": "ArrowLeft"},
+    {"expect": "focused", "el": "r-morning"},
+    {"expect": "visible", "el": "css:[data-test=r-morning]:checked"},
+
+    {"expect": "attr", "el": "css:html", "name": "data-world", "value": "astra"},
+    {"click": "seg-higher"},
+    {"expect": "attr", "el": "css:html", "name": "data-world", "value": "higher"},
+    {"expect": "visible", "el": "css:[data-test=seg-higher]:checked"},
+    {"expect": "text", "el": "world-name", "contains": "Higher-Self"},
+    {"press": "ArrowRight", "on": "seg-higher"},
+    {"expect": "focused", "el": "seg-brother"},
+    {"expect": "attr", "el": "css:html", "name": "data-world", "value": "brother"},
+
+    {"expect": "attr", "el": "pin", "name": "aria-pressed", "value": "false"},
+    {"click": "pin"},
+    {"expect": "attr", "el": "pin", "name": "aria-pressed", "value": "true"},
+    {"press": "Space", "on": "pin"},
+    {"expect": "attr", "el": "pin", "name": "aria-pressed", "value": "false"},
+    {"press": "Enter"},
+    {"expect": "attr", "el": "pin", "name": "aria-pressed", "value": "true"},
+    {"expect": "text", "el": "pin", "contains": "Pin to Today"}
+  ]
+}
+</script>
+</body>
+</html>

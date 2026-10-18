@@ -16,7 +16,9 @@ Auctus sells a call, so it measures appointments booked and closed. Alt. Ego sel
 | No pricing on the site; book the call, close on it | **The landing carries no numbers and one CTA**, "Start free" into the reveal (Kenneth, 10-16). The reveal is the close. |
 | Other seats grow the company | Three tracks run alongside the reveal goal: **Capital** (Founder's Playbook, deck, programs), **Reach** (Instagram), **App Store** (the native build, de-slopped) |
 
-## The week's scoreboard (maybach reads it daily)
+## The week's scoreboard
+
+Read it with `node os/altego/csuite/scoreboard.mjs` (Class C, $0). It replaced the agent read on 10-18. Targets and kill conditions: `MEASUREMENT.md`.
 
 | # | Number | Target Oct 19-25 | Source |
 |---|---|---|---|

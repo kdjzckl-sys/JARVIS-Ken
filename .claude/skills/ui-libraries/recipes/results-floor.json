@@ -1,0 +1,251 @@
+{
+  "ran": "2026-10-18T19:38:57.555Z",
+  "playwright": "1.62.1",
+  "floorShim": true,
+  "browsers": {
+    "chromium": "151.0.7922.34",
+    "webkit": "26.5"
+  },
+  "recipes": {
+    "accordion.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      }
+    },
+    "combobox.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      }
+    },
+    "dialog.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      }
+    },
+    "menu.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      }
+    },
+    "sheet.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      }
+    },
+    "tabs.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      }
+    },
+    "toast.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      }
+    },
+    "tooltip.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      }
+    }
+  }
+}

@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Select recipe</title>
+<!--
+  Pattern atlas recipe: SELECT.
+  (1) The default: a styled NATIVE <select> (appearance:none + an SVG chevron, 48px, 16px). On iOS it opens
+      the OS wheel picker, on Android the OS dialog; free a11y, free autofill, 0 KB of JS.
+  (2) The exception: a custom select-only combobox (APG "Select-Only Combobox"): a focusable div with
+      role=combobox, aria-expanded, aria-controls, aria-activedescendant into a role=listbox. DOM focus never
+      leaves the combobox. A hidden <input> carries the value into the form.
+  Feature ladder:
+    modern : CSS anchor positioning (anchor-name + anchor() + position-try-fallbacks) -> html.has-anchor
+    iOS 15 : position:absolute under the trigger + JS side choice (flip) from visualViewport
+  The anchor path is switched on by a JS class, never by @supports, so the harness --floor shim (which only
+  patches JS CSS.supports) really exercises the fallback. Nothing else needs an API newer than iOS 15.0:
+  no <dialog>, no popover, no inert, no color-mix(), no :focus-visible in a shared selector list.
+-->
+<style>
+:root{
+  --w-accent:#9D7FFF;                    /* Astra. Higher-Self #6FE2FF, Brotherhood #E8B84B */
+  --w-accent-soft:rgba(157,127,255,.18); /* color-mix() is iOS 16.2+, so the soft tint is its own token */
+  --w-on-accent:#0B0B12;
+  --bg:#0B0B12; --surface:#15151F; --surface-2:#1C1C29;
+  --fg:#ECECF4; --muted:#A3A3B8; --line:rgba(255,255,255,.14);
+  --row:48px; --radius:12px; --gap:6px; --maxh:296px;   /* 6 rows of 48 + 8px list padding */
+  --dur:140ms; --ease:cubic-bezier(.2,.8,.2,1);
+}
+[data-world="higher"]{ --w-accent:#6FE2FF; --w-accent-soft:rgba(111,226,255,.16); }
+[data-world="brotherhood"]{ --w-accent:#E8B84B; --w-accent-soft:rgba(232,184,75,.18); }
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; background:var(--bg); color:var(--fg);
+  font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-text-size-adjust:100%; }
+main{ max-width:480px; margin:0 auto;
+  padding:calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)); }
+h1{ font-size:20px; margin:0 0 4px; }
+h2{ font-size:15px; margin:28px 0 4px; }
+p{ margin:0 0 16px; color:var(--muted); font-size:14px; }
+.field{ margin:0 0 20px; }
+.label{ display:block; font-weight:600; font-size:14px; margin:0 0 8px; }
+.hint{ font-size:13px; color:var(--muted); margin:8px 0 0; }
+
+/* ---------- (1) native select, styled ---------- */
+.ns{ position:relative; }
+.ns select{
+  display:block; width:100%; height:48px; margin:0; padding:0 48px 0 14px;
+  font:inherit; font-size:16px;                 /* >= 16px: iOS does not zoom the page on focus */
+  color:var(--fg); background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  -webkit-appearance:none; -moz-appearance:none; appearance:none;   /* -webkit- is the one iOS 15 reads */
+  touch-action:manipulation; cursor:pointer; text-overflow:ellipsis;
+}
+.ns select option{ background:var(--surface-2); color:var(--fg); }   /* desktop popups; the iOS wheel ignores it */
+.ns svg{ position:absolute; right:14px; top:50%; width:20px; height:20px; margin-top:-10px;
+  color:var(--muted); pointer-events:none; }   /* taps fall through to the select */
+/* :focus ring for iOS 15.0 (no :focus-visible until 15.4); the second rule is dropped there, kept elsewhere */
+.ns select:focus{ outline:2px solid var(--w-accent); outline-offset:2px; border-color:var(--w-accent); }
+.ns select:focus:not(:focus-visible){ outline:none; }
+
+/* ---------- (2) custom select-only combobox ---------- */
+.sel__anchor{ position:relative; }            /* containing block for the iOS 15 path */
+.sel__trigger{
+  display:flex; align-items:center; gap:10px; width:100%; min-height:48px; padding:0 14px;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  cursor:pointer; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.sel__value{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sel__trigger[data-placeholder] .sel__value{ color:var(--muted); }
+.sel__trigger svg{ flex:0 0 20px; width:20px; height:20px; color:var(--muted); }
+.sel__trigger[aria-expanded="true"] svg{ transform:rotate(180deg); }
+.sel__trigger:focus{ outline:2px solid var(--w-accent); outline-offset:2px; border-color:var(--w-accent); }
+.sel__trigger:focus:not(:focus-visible){ outline:none; }
+.sel__trigger[aria-expanded="true"]{ border-color:var(--w-accent); }
+
+.sel__pop{
+  position:absolute; left:0; right:0; top:calc(100% + var(--gap)); z-index:20;
+  max-height:var(--sel-max, var(--maxh)); overflow-y:auto; overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  list-style:none; margin:0; padding:4px;
+  background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:0 12px 32px rgba(0,0,0,.55); outline:none;
+  --sel-dy:-4px;
+}
+.sel__pop[hidden]{ display:none; }
+.sel__pop[data-side="top"]{ top:auto; bottom:calc(100% + var(--gap)); --sel-dy:4px; }
+
+/* modern path: on when JS confirms anchor positioning */
+.has-anchor .sel__trigger{ anchor-name:--sel-trigger; }
+.has-anchor .sel__pop{
+  position:fixed; position-anchor:--sel-trigger;
+  top:anchor(bottom); left:anchor(left); right:anchor(right); bottom:auto;
+  margin:var(--gap) 0 0;
+  position-try-fallbacks:flip-block;          /* backstop; JS still picks the side because of the iOS keyboard */
+}
+.has-anchor .sel__pop[data-side="top"]{ top:auto; bottom:anchor(top); margin:0 0 var(--gap); }
+
+.sel__opt{ display:flex; align-items:center; gap:10px; min-height:var(--row); padding:0 12px;
+  border-radius:8px; cursor:pointer; user-select:none; -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent; }
+.sel__dot{ flex:0 0 8px; width:8px; height:8px; border-radius:50%; background:var(--muted); }
+.sel__opt[data-active]{ background:var(--w-accent-soft); box-shadow:inset 3px 0 0 var(--w-accent); }
+.sel__opt[aria-selected="true"]{ color:var(--w-accent); font-weight:600; }
+.sel__opt[aria-selected="true"] .sel__dot{ background:var(--w-accent); }
+.sel__opt[aria-selected="true"]::after{ content:"\2713"; margin-left:auto; }   /* a glyph, not a color: survives forced colors */
+.sel__opt[aria-disabled="true"]{ color:var(--muted); cursor:not-allowed; opacity:.55; }
+.sel__badge{ margin-left:auto; font-size:12px; padding:2px 8px; border:1px solid var(--line); border-radius:999px; }
+
+@media (forced-colors:active){
+  .sel__trigger:focus, .ns select:focus{ outline-color:Highlight; }
+  .sel__opt[data-active]{ outline:2px solid Highlight; outline-offset:-2px; }
+  .sel__opt[aria-disabled="true"]{ color:GrayText; opacity:1; }
+}
+@media (prefers-reduced-motion:no-preference){
+  .sel__pop:not([hidden]){ animation:sel-in var(--dur) var(--ease); }
+  .sel__trigger svg{ transition:transform var(--dur) var(--ease); }
+}
+@keyframes sel-in{ from{ opacity:0; transform:translateY(var(--sel-dy)); } to{ opacity:1; transform:none; } }
+
+/* ---------- demo chrome ---------- */
+.text{ display:block; width:100%; height:48px; padding:0 14px; font:inherit; font-size:16px; color:var(--fg);
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); -webkit-appearance:none; appearance:none; }
+.text:focus{ outline:2px solid var(--w-accent); outline-offset:2px; border-color:var(--w-accent); }
+.btn{ min-height:48px; min-width:48px; padding:0 18px; font:inherit; font-size:15px; font-weight:600;
+  color:var(--w-on-accent); background:var(--w-accent); border:0; border-radius:var(--radius);
+  touch-action:manipulation; cursor:pointer; }
+.btn:focus-visible{ outline:2px solid var(--fg); outline-offset:2px; }
+.out{ margin:16px 0 0; padding:12px 14px; border:1px dashed var(--line); border-radius:var(--radius); font-size:14px;
+  overflow-wrap:anywhere; }
+.out output{ color:var(--fg); font-weight:600; }
+.worlds{ display:flex; flex-wrap:wrap; gap:8px; margin:24px 0 0; padding:0; border:0; }
+.worlds legend{ font-size:13px; color:var(--muted); margin-bottom:8px; padding:0; }
+.worlds button{ min-height:48px; min-width:48px; padding:0 14px; font:inherit; font-size:14px; color:var(--fg);
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); touch-action:manipulation; cursor:pointer; }
+.worlds button[aria-pressed="true"]{ background:var(--w-accent); color:var(--w-on-accent); border-color:var(--w-accent); }
+.worlds button:focus-visible{ outline:2px solid var(--w-accent); outline-offset:2px; }
+@media (forced-colors:active){ .worlds button:focus-visible, .btn:focus-visible{ outline-color:Highlight; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Select</h1>
+  <p>Native first. Custom only when options need rich content or brand styling the OS picker can't show.</p>
+
+  <form id="profile" data-test="form" novalidate>
+    <!-- (1) native: the default on a phone -->
+    <h2>1. Native &lt;select&gt;</h2>
+    <p>iOS opens the wheel picker, Android the system dialog. Autofill works.</p>
+    <div class="field">
+      <label class="label" for="country">Country</label>
+      <div class="ns">
+        <select id="country" name="country" autocomplete="country" data-test="native">
+          <option value="" disabled>Choose a country</option>
+          <option value="CA">Canada</option>
+          <option value="GB">United Kingdom</option>
+          <option value="IN">India</option>
+          <option value="MX">Mexico</option>
+          <option value="US" selected>United States</option>
+        </select>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+
+    <!-- (2) custom: select-only combobox -->
+    <h2>2. Custom select-only combobox</h2>
+    <p>Arrows, Home/End, PageUp/PageDown, type to jump. Enter or Space picks, Escape cancels, Tab picks and moves on.</p>
+    <div class="field" data-sel>
+      <span class="label" id="focus-label">Primary focus</span>
+      <div class="sel__anchor">
+        <div class="sel__trigger" id="focus-combo" data-test="combo" tabindex="0"
+             role="combobox" aria-labelledby="focus-label" aria-controls="focus-list"
+             aria-expanded="false" aria-describedby="focus-hint">
+          <span class="sel__value" data-test="value">Career</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <ul class="sel__pop" id="focus-list" role="listbox" aria-labelledby="focus-label" tabindex="-1"
+            data-test="listbox" hidden>
+          <li class="sel__opt" role="option" id="opt-athletics"  data-value="athletics"  aria-selected="false"><span class="sel__dot" aria-hidden="true"></span>Athletics</li>
+          <li class="sel__opt" role="option" id="opt-career"     data-value="career"     aria-selected="true"><span class="sel__dot" aria-hidden="true"></span>Career</li>
+          <li class="sel__opt" role="option" id="opt-craft"      data-value="craft"      aria-selected="false" aria-disabled="true"><span class="sel__dot" aria-hidden="true"></span>Craft<span class="sel__badge" aria-hidden="true">Locked</span></li>
+          <li class="sel__opt" role="option" id="opt-discipline" data-value="discipline" aria-selected="false"><span class="sel__dot" aria-hidden="true"></span>Discipline</li>
+          <li class="sel__opt" role="option" id="opt-family"     data-value="family"     aria-selected="false"><span class="sel__dot" aria-hidden="true"></span>Family</li>
+          <li class="sel__opt" role="option" id="opt-finance"    data-value="finance"    aria-selected="false"><span class="sel__dot" aria-hidden="true"></span>Finance</li>
+          <li class="sel__opt" role="option" id="opt-fitness"    data-value="fitness"    aria-selected="false"><span class="sel__dot" aria-hidden="true"></span>Fitness</li>
+          <li class="sel__opt" role="option" id="opt-mind"       data-value="mind"       aria-selected="false"><span class="sel__dot" aria-hidden="true"></span>Mind</li>
+        </ul>
+      </div>
+      <div class="hint" id="focus-hint">Craft unlocks at level 3.</div>
+      <!-- the form value: a hidden input mirrors the selection (no autofill: see select.md section 5) -->
+      <input type="hidden" name="focus" value="career" data-test="hidden">
+    </div>
+
+    <div class="field">
+      <label class="label" for="nick">Nickname</label>
+      <input class="text" id="nick" name="nick" type="text" data-test="next" autocomplete="nickname" value="">
+    </div>
+
+    <button class="btn" type="submit" data-test="save">Save</button>
+    <div class="out">Submitted: <output data-test="submitted" for="focus-combo country">nothing yet</output></div>
+  </form>
+
+  <fieldset class="worlds">
+    <legend>World tint (re-tints --w-accent)</legend>
+    <button type="button" data-world-set="astra" aria-pressed="true">Astra</button>
+    <button type="button" data-world-set="higher" aria-pressed="false">Higher-Self</button>
+    <button type="button" data-world-set="brotherhood" aria-pressed="false">Brotherhood</button>
+  </fieldset>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const MAXH = 296, ROW = 48, GAP = 6, PAD = 8, TYPE_MS = 500, PAGE = 10;   /* APG example: 500ms, page 10 */
+
+  /* Feature ladder. Exactly the checks the --floor shim removes. */
+  const HAS_ANCHOR = !!(window.CSS && CSS.supports &&
+    CSS.supports('anchor-name: --a') && CSS.supports('top: anchor(bottom)') &&
+    CSS.supports('position-try-fallbacks: flip-block'));
+  if (HAS_ANCHOR) document.documentElement.classList.add('has-anchor');
+
+  const root   = document.querySelector('[data-sel]');
+  const combo  = root.querySelector('[role="combobox"]');
+  const valEl  = combo.querySelector('.sel__value');
+  const list   = root.querySelector('[role="listbox"]');
+  const hidden = root.querySelector('input[type="hidden"]');
+  const label  = document.getElementById('focus-label');
+  const opts   = Array.from(list.querySelectorAll('[role="option"]')).map((el) => ({
+    el, value: el.dataset.value, label: el.textContent.replace('Locked', '').trim(),
+    key: el.textContent.replace('Locked', '').trim().toLowerCase(),
+    disabled: el.getAttribute('aria-disabled') === 'true'
+  }));
+
+  let open = false, active = -1, raf = 0;
+  let selected = opts.findIndex((o) => o.value === hidden.value);
+
+  const enabled = (i) => i >= 0 && i < opts.length && !opts[i].disabled;
+  function firstEnabled(from, dir) {               /* nearest enabled index from `from`, walking `dir`, no wrap */
+    for (let i = from; i >= 0 && i < opts.length; i += dir) if (enabled(i)) return i;
+    return -1;
+  }
+  const first = () => firstEnabled(0, 1);
+  const last  = () => firstEnabled(opts.length - 1, -1);
+  const startIndex = () => (enabled(selected) ? selected : first());
+
+  /* ---- type-ahead: APG select-only behavior (prefix match, 500ms buffer, same-letter repeats cycle) ---- */
+  let buf = '', bufTimer = 0;
+  function resetBuf() { buf = ''; clearTimeout(bufTimer); }
+  function typeahead(ch) {
+    clearTimeout(bufTimer);
+    bufTimer = setTimeout(resetBuf, TYPE_MS);
+    buf += ch.toLowerCase();
+    let same = true;
+    for (let c = 1; c < buf.length; c++) if (buf[c] !== buf[0]) { same = false; break; }
+    const q = same ? buf[0] : buf;
+    /* one char or a same-letter run: search after the active option (cycles "f" items);
+       a real multi-char string: search FROM the active option, so "fi" can stay put on "Finance" */
+    const base = active < 0 ? -1 : active;
+    const start = same ? base + 1 : Math.max(base, 0);
+    const n = opts.length;
+    for (let k = 0; k < n; k++) {
+      const i = ((start + k) % n + n) % n;
+      if (!opts[i].disabled && opts[i].key.indexOf(q) === 0) return i;   /* disabled never matches */
+    }
+    resetBuf();                                    /* APG: a miss clears the buffer */
+    return -1;
+  }
+
+  /* ---- state ---- */
+  function setActive(i, scroll) {
+    const prev = list.querySelector('[data-active]');
+    if (prev) prev.removeAttribute('data-active');
+    active = enabled(i) ? i : -1;
+    if (active < 0) { combo.removeAttribute('aria-activedescendant'); return; }
+    const el = opts[active].el;
+    el.setAttribute('data-active', '');
+    combo.setAttribute('aria-activedescendant', el.id);
+    if (scroll !== false) {                         /* manual scroll: scrollIntoView can scroll the whole WebView */
+      const top = el.offsetTop, h = el.offsetHeight;
+      if (top < list.scrollTop) list.scrollTop = top - 4;
+      else if (top + h > list.scrollTop + list.clientHeight) list.scrollTop = top + h - list.clientHeight + 4;
+    }
+  }
+
+  function openAt(i) {
+    if (!open) {
+      open = true;
+      list.hidden = false;
+      combo.setAttribute('aria-expanded', 'true');
+      place(); listen(true);
+    }
+    setActive(i >= 0 ? i : startIndex());
+  }
+
+  function close() {
+    if (!open) return;
+    open = false;
+    setActive(-1);
+    list.hidden = true;
+    list.scrollTop = 0;
+    combo.setAttribute('aria-expanded', 'false');
+    listen(false);
+    resetBuf();
+  }
+
+  function commit(i) {
+    if (enabled(i) && i !== selected) {
+      selected = i;
+      opts.forEach((o, k) => o.el.setAttribute('aria-selected', String(k === i)));
+      valEl.textContent = opts[i].label;
+      combo.removeAttribute('data-placeholder');
+      hidden.value = opts[i].value;
+      hidden.setAttribute('value', opts[i].value);  /* type=hidden reflects anyway; explicit for old engines */
+      hidden.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    close();
+  }
+
+  /* Side choice from the VISUAL viewport, so the iOS keyboard (if a field above had focus) counts as "no room". */
+  function place() {
+    const r = combo.getBoundingClientRect();
+    const vv = window.visualViewport;
+    const vTop = vv ? vv.offsetTop : 0;
+    const vBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+    const below = vBottom - r.bottom - GAP - PAD;
+    const above = r.top - vTop - GAP - PAD;
+    const natural = Math.min(MAXH, list.scrollHeight || ROW + 10);
+    const side = (below >= natural || below >= above) ? 'bottom' : 'top';
+    const room = Math.max(ROW * 2 + 10, side === 'bottom' ? below : above);
+    list.style.setProperty('--sel-max', Math.min(MAXH, Math.floor(room)) + 'px');
+    if (side === 'top') list.setAttribute('data-side', 'top'); else list.removeAttribute('data-side');
+  }
+  const onMove = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (open) place(); }); };
+  function listen(on) {
+    const m = on ? 'addEventListener' : 'removeEventListener';
+    window[m]('resize', onMove);
+    window[m]('scroll', onMove, true);
+    if (window.visualViewport) { visualViewport[m]('resize', onMove); visualViewport[m]('scroll', onMove); }
+  }
+
+  /* ---- keyboard: APG select-only combobox ---- */
+  const printable = (e) => e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
+  combo.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.keyCode === 229) return;
+    const k = e.key;
+    if (!open) {
+      if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'Enter' || k === ' ') {
+        e.preventDefault();                          /* Space would scroll the page; Enter would submit */
+        if (!e.repeat) openAt(startIndex());         /* open on the current value, without changing it */
+        return;
+      }
+      if (k === 'Home') { e.preventDefault(); openAt(first()); return; }
+      if (k === 'End')  { e.preventDefault(); openAt(last());  return; }
+      if (printable(e)) { e.preventDefault(); const i = typeahead(k); openAt(i >= 0 ? i : startIndex()); return; }
+      return;
+    }
+    switch (k) {
+      case 'ArrowDown':
+        e.preventDefault();
+        if (!e.altKey) { const i = firstEnabled(active + 1, 1); if (i >= 0) setActive(i); }   /* stops at the end */
+        return;
+      case 'ArrowUp':
+        e.preventDefault();
+        if (e.altKey) { commit(active); return; }    /* APG: Alt+Up selects and closes */
+        { const i = firstEnabled(active - 1, -1); if (i >= 0) setActive(i); }
+        return;
+      case 'Home': e.preventDefault(); setActive(first()); return;
+      case 'End':  e.preventDefault(); setActive(last());  return;
+      case 'PageUp':   e.preventDefault(); setActive(firstEnabled(Math.max(0, active - PAGE), 1)); return;
+      case 'PageDown': e.preventDefault(); setActive(firstEnabled(Math.min(opts.length - 1, active + PAGE), -1)); return;
+      case 'Enter':
+      case ' ':
+        if (k === ' ' && buf) { e.preventDefault(); const i = typeahead(k); if (i >= 0) setActive(i); return; }
+        e.preventDefault();
+        if (!e.repeat) commit(active);               /* a held key that opened the list must not also pick */
+        return;
+      case 'Escape':
+        e.preventDefault(); e.stopPropagation();     /* topmost layer only: an enclosing dialog stays open */
+        close();                                     /* value unchanged */
+        return;
+      case 'Tab':
+        commit(active);                              /* APG: Tab selects the active option, focus moves on */
+        return;
+      default:
+        if (printable(e)) { e.preventDefault(); const i = typeahead(k); if (i >= 0) setActive(i); }
+    }
+  });
+
+  /* ---- pointer ---- */
+  combo.addEventListener('click', () => {
+    if (open) close(); else openAt(startIndex());   /* clicking to collapse keeps the value (APG) */
+    if (document.activeElement !== combo) combo.focus();   /* WebKit may not focus on click */
+  });
+  label.addEventListener('click', () => combo.focus());   /* a <span> label does nothing on its own */
+  list.addEventListener('mousedown', (e) => e.preventDefault());   /* DOM focus stays on the combobox */
+  list.addEventListener('click', (e) => {
+    const li = e.target.closest('[role="option"]'); if (!li) return;
+    const i = opts.findIndex((o) => o.el === li);
+    if (!enabled(i)) return;                         /* disabled: not selectable, list stays open */
+    commit(i);
+    combo.focus();
+  });
+  /* pointermove (not pointerenter): a keyboard scroll that slides an option under a resting cursor must not steal active */
+  list.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const li = e.target.closest('[role="option"]'); if (!li) return;
+    const i = opts.findIndex((o) => o.el === li);
+    if (enabled(i) && i !== active) setActive(i, false);
+  });
+  /* outside tap dismisses WITHOUT selecting (APG's blur-selects is surprising on a phone) */
+  document.addEventListener('pointerdown', (e) => { if (open && !root.contains(e.target)) close(); });
+  combo.addEventListener('blur', (e) => { if (open && !list.contains(e.relatedTarget)) close(); });
+
+  /* Capacitor: route Android hardware back here first, e.g.
+     App.addListener('backButton', () => { if (selIsOpen()) selClose(); else history.back(); }) */
+  window.selIsOpen = () => open;
+  window.selClose = () => close();
+
+  /* demo: show what the form would submit */
+  const form = document.getElementById('profile');
+  const out = document.querySelector('[data-test="submitted"]');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const pairs = [];
+    new FormData(form).forEach((v, k) => pairs.push(k + '=' + v));
+    out.textContent = pairs.join('&');
+  });
+
+  /* demo: world tint */
+  document.querySelectorAll('[data-world-set]').forEach((b) => b.addEventListener('click', () => {
+    const w = b.getAttribute('data-world-set');
+    if (w === 'astra') document.documentElement.removeAttribute('data-world');
+    else document.documentElement.setAttribute('data-world', w);
+    document.querySelectorAll('[data-world-set]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "select",
+  "targets48": "button, select, input:not([type=hidden]), [role=combobox], [role=option]",
+  "steps": [
+    {"expect": "visible", "el": "native"},
+    {"expect": "text", "el": "value", "contains": "Career"},
+    {"expect": "attr", "el": "css:input[name=focus]", "name": "value", "value": "career"},
+    {"press": "ArrowDown", "on": "combo"},
+    {"expect": "visible", "el": "listbox"},
+    {"expect": "attr", "el": "combo", "name": "aria-expanded", "value": "true"},
+    {"expect": "attr", "el": "combo", "name": "aria-activedescendant", "value": "opt-career"},
+    {"press": "ArrowDown"},
+    {"expect": "attr", "el": "css:#opt-craft", "name": "aria-disabled", "value": "true"},
+    {"expect": "attr", "el": "combo", "name": "aria-activedescendant", "value": "opt-discipline"},
+    {"press": "ArrowUp"},
+    {"expect": "attr", "el": "combo", "name": "aria-activedescendant", "value": "opt-career"},
+    {"press": "End"},
+    {"expect": "attr", "el": "combo", "name": "aria-activedescendant", "value": "opt-mind"},
+    {"press": "Home"},
+    {"expect": "attr", "el": "combo", "name": "aria-activedescendant", "value": "opt-athletics"},
+    {"type": "cr", "on": "combo"},
+    {"expect": "attr", "el": "combo", "name": "aria-activedescendant", "value": "opt-career"},
+    {"wait": 600},
+    {"type": "fit", "on": "combo"},
+    {"expect": "attr", "el": "combo", "name": "aria-activedescendant", "value": "opt-fitness"},
+    {"press": "Enter"},
+    {"expect": "hidden", "el": "listbox"},
+    {"expect": "text", "el": "value", "contains": "Fitness"},
+    {"expect": "attr", "el": "css:input[name=focus]", "name": "value", "value": "fitness"},
+    {"expect": "attr", "el": "combo", "name": "aria-expanded", "value": "false"},
+    {"expect": "focused", "el": "combo"},
+    {"expect": "count", "el": "listbox", "selector": "#opt-fitness[aria-selected=true]", "n": 1},
+    {"expect": "count", "el": "listbox", "selector": "[role=option][aria-selected=true]", "n": 1},
+    {"press": "Space"},
+    {"expect": "visible", "el": "listbox"},
+    {"expect": "attr", "el": "combo", "name": "aria-activedescendant", "value": "opt-fitness"},
+    {"press": "ArrowUp"},
+    {"expect": "attr", "el": "combo", "name": "aria-activedescendant", "value": "opt-finance"},
+    {"press": "Escape"},
+    {"expect": "hidden", "el": "listbox"},
+    {"expect": "text", "el": "value", "contains": "Fitness"},
+    {"expect": "attr", "el": "css:input[name=focus]", "name": "value", "value": "fitness"},
+    {"expect": "focused", "el": "combo"},
+    {"press": "Alt+ArrowDown"},
+    {"expect": "visible", "el": "listbox"},
+    {"press": "PageUp"},
+    {"expect": "attr", "el": "combo", "name": "aria-activedescendant", "value": "opt-athletics"},
+    {"press": "PageDown"},
+    {"expect": "attr", "el": "combo", "name": "aria-activedescendant", "value": "opt-mind"},
+    {"press": "ArrowUp"},
+    {"press": "ArrowUp"},
+    {"expect": "attr", "el": "combo", "name": "aria-activedescendant", "value": "opt-finance"},
+    {"press": "Tab"},
+    {"expect": "hidden", "el": "listbox"},
+    {"expect": "text", "el": "value", "contains": "Finance"},
+    {"expect": "attr", "el": "css:input[name=focus]", "name": "value", "value": "finance"},
+    {"expect": "focused", "el": "next"},
+    {"click": "combo"},
+    {"expect": "visible", "el": "listbox"},
+    {"expect": "focused", "el": "combo"},
+    {"click": "css:#opt-athletics"},
+    {"expect": "hidden", "el": "listbox"},
+    {"expect": "text", "el": "value", "contains": "Athletics"},
+    {"expect": "focused", "el": "combo"},
+    {"click": "save"},
+    {"expect": "text", "el": "submitted", "contains": "focus=athletics"}
+  ]
+}
+</script>
+</body>
+</html>

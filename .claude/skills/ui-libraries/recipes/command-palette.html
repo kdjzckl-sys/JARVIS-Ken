@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Command palette recipe</title>
+<!--
+  Pattern atlas recipe: command palette (patterns/command-palette.md is the write-up).
+  Shape: a modal dialog (recipes/dialog.html shell) containing an editable combobox whose popup is an
+  always-visible, grouped listbox (recipes/combobox.html keyboard model). DOM focus never leaves the input;
+  the active option is aria-activedescendant.
+  Feature ladder (exactly the checks the harness --floor shim removes):
+    1. 'showModal' in HTMLDialogElement.prototype -> native showModal(): top layer, page inert.
+    2. else 'inert' in HTMLElement.prototype     -> <dialog open> as a fixed overlay + role/aria-modal + inert siblings.
+    3. else (iOS 15.0-15.3)                      -> same overlay + aria-hidden siblings.
+  Every path: own Tab loop, own Escape ladder, explicit focus return (WebKit does not focus a clicked <button>),
+  position:fixed body scroll lock. Nothing here needs an API newer than iOS 15.0
+  (no :focus-visible without a fallback, no color-mix, no Array#at, no element.role reflection).
+-->
+<style>
+:root{
+  --w-accent:#9D7FFF;                      /* Astra. Higher-Self #6FE2FF, Brotherhood #E8B84B */
+  --w-accent-soft:rgba(157,127,255,.18);   /* color-mix() is iOS 16.2+, so the tint is its own token */
+  --w-on-accent:#0B0B12;                   /* text on any of the three accents */
+  --bg:#0B0B12; --surface:#15151F; --surface-2:#1C1C29;
+  --fg:#ECECF4; --muted:#A3A3B8; --line:rgba(255,255,255,.12);
+  --scrim:rgba(5,5,10,.66);
+  --row:48px; --bar:56px; --radius:16px; --radius-row:10px;
+  --z-palette:650;                         /* Linear's ladder: command menu 650 < dialog 700 */
+  --dur-in:140ms; --dur-h:120ms; --ease-out:cubic-bezier(.25,.46,.45,.94);   /* ease-out-quad */
+}
+:root[data-world="higher"]{ --w-accent:#6FE2FF; --w-accent-soft:rgba(111,226,255,.16); }
+:root[data-world="brotherhood"]{ --w-accent:#E8B84B; --w-accent-soft:rgba(232,184,75,.18); }
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; background:var(--bg); color:var(--fg); }
+body{ font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-text-size-adjust:100%; }
+html.is-scroll-locked{ overflow:hidden; }
+main{ max-width:40rem; margin:0 auto;
+  padding:max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left)); }
+h1{ font-size:24px; line-height:32px; margin:0 0 4px; }
+.lede,.note{ color:var(--muted); margin:0 0 16px; font-size:14px; }
+code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; color:var(--fg); }
+.sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+kbd{ display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px; padding:0 6px;
+  font:600 12px/1 ui-monospace,Menlo,Consolas,monospace; color:var(--muted);
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px; }
+
+/* ---------- trigger: the touch entry point (phones have no ⌘K) ---------- */
+.trigger{ display:flex; align-items:center; gap:10px; width:100%; min-height:48px; padding:0 8px 0 14px;
+  font:inherit; color:var(--muted); text-align:left; background:var(--surface); border:1px solid var(--line);
+  border-radius:12px; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.trigger span{ flex:1 1 auto; }
+.trigger svg{ width:18px; height:18px; flex:0 0 18px; }
+.btn{ min-width:48px; min-height:48px; padding:0 16px; font:inherit; font-size:14px; color:var(--fg);
+  background:var(--surface); border:1px solid var(--line); border-radius:12px; cursor:pointer; touch-action:manipulation; }
+.btn[aria-pressed="true"]{ background:var(--w-accent); color:var(--w-on-accent); border-color:var(--w-accent); }
+.row{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+.out{ margin:16px 0; padding:12px 14px; border:1px dashed var(--line); border-radius:12px; font-size:14px; }
+.out output{ font-weight:600; }
+
+.trigger:focus-visible,.btn:focus-visible,.pal__icon:focus-visible{ outline:2px solid var(--w-accent); outline-offset:2px; }
+@supports not selector(:focus-visible){      /* iOS 15.0-15.3 has no :focus-visible */
+  .trigger:focus,.btn:focus,.pal__icon:focus{ outline:2px solid var(--w-accent); outline-offset:2px; }
+}
+
+/* ---------- the palette ----------
+   <dialog> = full-viewport transparent frame that paints the scrim (one hit target for "backdrop tap" on every
+   path, since ::backdrop does not exist on iOS 15.0-15.3). .pal__panel = the visible surface, near the top so the
+   phone keyboard never covers the input or the first rows. */
+.pal{ position:fixed; inset:0; z-index:var(--z-palette); width:100%; height:100%; max-width:none; max-height:none;
+  margin:0; border:0; color:var(--fg); background:var(--scrim);
+  padding:max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 8px max(8px, env(safe-area-inset-left));
+  overflow:hidden; overscroll-behavior:contain; }
+.pal:not([open]){ display:none; }            /* iOS 15.0-15.3: <dialog> is an unknown inline element */
+.pal[open]{ display:block; }
+.pal::backdrop{ background:transparent; }
+.pal__panel{ position:relative; width:100%; max-width:640px; margin:12vh auto 0; overflow:hidden;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:0 16px 48px rgba(0,0,0,.55); }
+.pal__panel:focus{ outline:none; }
+@media (max-width:600px){ .pal__panel{ margin-top:0; } }   /* phones: pinned to the top, keyboard below */
+
+.pal__bar{ display:flex; align-items:center; gap:4px; min-height:var(--bar); padding:4px; border-bottom:1px solid var(--line); }
+.pal__bar:focus-within{ box-shadow:inset 0 -2px 0 var(--w-accent); }   /* the input's ring: rows never take DOM focus */
+.pal__input{ flex:1 1 auto; min-width:0; min-height:48px; padding:0 10px; margin:0;
+  font:inherit; font-size:16px;              /* >= 16px: iOS does not zoom on focus */
+  color:inherit; background:transparent; border:0; outline:none; -webkit-appearance:none; appearance:none; }
+.pal__input::placeholder{ color:var(--muted); opacity:1; }
+.pal__crumb{ flex:0 0 auto; max-width:40%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  padding:4px 10px; font-size:13px; font-weight:600; color:var(--w-on-accent); background:var(--w-accent); border-radius:999px; }
+.pal__crumb[hidden]{ display:none; }
+.pal__icon{ flex:0 0 48px; width:48px; height:48px; margin:0; padding:0; display:grid; place-items:center;
+  color:var(--muted); background:transparent; border:0; border-radius:12px; cursor:pointer;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.pal__icon[hidden]{ display:none; }
+.pal__icon svg{ width:20px; height:20px; }
+
+.pal__wrap{ position:relative;               /* offsetParent for the manual scroll math */
+  min-height:var(--row);                     /* zero results never collapses the panel: no jump, no flash */
+  max-height:var(--pal-max,384px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  padding:4px 6px; }
+.pal__list[hidden]{ display:none; }
+.pal__heading{ padding:10px 10px 4px; font-size:12px; font-weight:600; letter-spacing:.02em; color:var(--muted); }
+.pal__opt{ display:flex; align-items:center; gap:10px; min-height:var(--row); padding:0 10px; border-radius:var(--radius-row);
+  cursor:pointer; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+.pal__opt[data-active]{ background:var(--w-accent-soft); box-shadow:inset 3px 0 0 var(--w-accent); }
+.pal__label{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pal__label mark{ background:none; color:var(--w-accent); font-weight:700; }
+.pal__meta{ flex:0 0 auto; font-size:13px; color:var(--muted); }
+.pal__empty{ display:flex; align-items:center; min-height:var(--row); padding:0 10px; color:var(--muted); }
+.pal__empty[hidden]{ display:none; }
+
+.pal__foot{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; min-height:40px; padding:8px 12px;
+  font-size:12px; color:var(--muted); border-top:1px solid var(--line); background:var(--bg); }
+.pal__foot span{ display:inline-flex; align-items:center; gap:6px; }
+.pal__foot span[hidden]{ display:none; }   /* a class display rule beats the UA [hidden] rule */
+@media (hover:none) and (pointer:coarse){ .pal__foot{ display:none; } }   /* no keyboard to teach */
+
+@media (forced-colors:active){
+  .pal__panel{ border-color:CanvasText; }
+  .pal__opt[data-active]{ outline:2px solid Highlight; outline-offset:-2px; }
+  .pal__bar:focus-within{ outline:2px solid Highlight; outline-offset:-2px; }
+  .trigger:focus-visible,.btn:focus-visible,.pal__icon:focus-visible{ outline-color:Highlight; }
+  .pal__label mark{ color:inherit; text-decoration:underline; }
+}
+/* Motion: open fades/scales in; close is instant (a palette opens hundreds of times a day, and an exit
+   animation adds a state in which Enter or ⌘K can race the close). List height follows results. */
+@media (prefers-reduced-motion:no-preference){
+  .pal[open] .pal__panel{ animation:pal-in var(--dur-in) var(--ease-out); }
+  .pal__wrap.is-sized{ transition:height var(--dur-h) var(--ease-out); }
+}
+@keyframes pal-in{ from{ opacity:0; transform:scale(.98); } to{ opacity:1; transform:none; } }
+</style>
+</head>
+<body>
+<main id="app">
+  <h1>Command palette</h1>
+  <p class="lede">Press <kbd id="mod-key">Ctrl</kbd> <kbd>K</kbd> anywhere, or tap the bar. Type to fuzzy-filter, arrows move, Enter runs, Escape clears then closes.</p>
+
+  <button type="button" class="trigger" data-test="open" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search commands</span>
+    <kbd aria-hidden="true" id="trigger-kbd">Ctrl K</kbd>
+  </button>
+
+  <div class="out">Last run: <output data-test="output">Nothing yet</output></div>
+  <p class="note">Path: <code data-test="path" id="path">detecting</code></p>
+
+  <div class="row" role="group" aria-label="World accent (same as the Change world command)">
+    <button type="button" class="btn" data-world-set="astra" aria-pressed="true">Astra</button>
+    <button type="button" class="btn" data-world-set="higher" aria-pressed="false">Higher-Self</button>
+    <button type="button" class="btn" data-world-set="brotherhood" aria-pressed="false">Brotherhood</button>
+  </div>
+</main>
+
+<dialog class="pal" id="pal" data-test="frame" aria-label="Command palette">
+  <div class="pal__panel" tabindex="-1" data-test="surface">
+    <div class="pal__bar">
+      <button type="button" class="pal__icon" data-test="back" aria-label="Back" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="pal__crumb" data-test="crumb" hidden></span>
+      <input class="pal__input" id="pal-input" data-test="input" type="text"
+             role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list"
+             aria-label="Search commands" aria-describedby="pal-help"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             inputmode="search" enterkeyhint="go" placeholder="Type a command or search">
+      <button type="button" class="pal__icon" data-test="close" aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+    </div>
+    <div class="pal__wrap" data-test="wrap">
+      <div class="pal__list" id="pal-list" role="listbox" aria-label="Commands" data-test="list"></div>
+      <div class="pal__empty" data-test="empty" hidden>No results</div>
+    </div>
+    <!-- the footer teaches the keys (Raycast's action bar); its labels change with state -->
+    <div class="pal__foot" aria-hidden="true" data-test="foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+      <span><kbd>↵</kbd> <b data-test="enter-hint">Run</b></span>
+      <span><kbd>Esc</kbd> <b data-test="esc-hint">Close</b></span>
+      <span data-test="bksp-hint" hidden><kbd>⌫</kbd> Back</span>
+    </div>
+    <div class="sr-only" id="pal-help">Arrow keys move, Enter runs, Escape clears the search, goes back, then closes.</div>
+    <!-- live region inside the dialog: content outside a modal dialog is inert, so a region there may go unheard -->
+    <div class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-test="status"></div>
+  </div>
+</dialog>
+
+<script>
+/*<core>*/
+/* Clean-room fuzzy ranking (no cmdk source). Every query character must appear in order (a subsequence).
+   Each matched character earns a weight:
+     1.0  directly after the previous match (or at index 0 for the first character)  -> "continuous"
+     0.8  at the start of a word                                                       -> "acronym"
+     0.3  anywhere else, minus 0.01 per skipped character, floor 0.1                   -> "scattered"
+   Two passes, keep the better: greedy-leftmost, and word-start-first (jumps to the next word that starts
+   with the character, which is what makes "nje" find "New journal entry"). Score = mean weight, times a
+   small length penalty so a shorter label wins a tie. Keywords (aliases) count at 0.9 of a label match. */
+var SEP = /[\s\-_\/.:,]/;
+function fold(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+function pass(t, q, wordFirst) {
+  var total = 0, prev = -1, hits = [];
+  for (var k = 0; k < q.length; k++) {
+    var ch = q[k], i = -1, j;
+    if (t[prev + 1] === ch) i = prev + 1;
+    else if (wordFirst) {
+      for (j = prev + 1; j < t.length; j++) if (t[j] === ch && (j === 0 || SEP.test(t[j - 1]))) { i = j; break; }
+    }
+    if (i < 0) i = t.indexOf(ch, prev + 1);
+    if (i < 0) return null;
+    total += i === prev + 1 ? 1 : (SEP.test(t[i - 1]) ? 0.8 : Math.max(0.1, 0.3 - 0.01 * (i - prev - 1)));
+    hits.push(i); prev = i;
+  }
+  return { s: total / q.length * (1 - Math.min(0.1, (t.length - q.length) * 0.002)), hits: hits };
+}
+function scoreText(t, q) {
+  var a = pass(t, q, false), b = pass(t, q, true);
+  if (!a) return null;
+  return b && b.s > a.s ? b : a;
+}
+function rank(cmd, q) {                       /* q is already folded and trimmed */
+  var best = scoreText(cmd.f, q), hits = best ? best.hits : null, s = best ? best.s : 0;
+  (cmd.keywords || []).forEach(function (kw) {
+    var r = scoreText(fold(kw), q);
+    if (r && r.s * 0.9 > s) { s = r.s * 0.9; hits = null; }   /* matched by alias: nothing to highlight */
+  });
+  return { s: s, hits: hits };
+}
+
+var ROOT_GROUPS = [
+  { id: 'nav', heading: 'Navigate', items: [
+    { id: 'go-home', label: 'Go to Home', keywords: ['dashboard', 'start'] },
+    { id: 'go-journal', label: 'Go to Journal', keywords: ['entries', 'log'] },
+    { id: 'go-profile', label: 'Open Profile', keywords: ['me', 'account'] },
+    { id: 'go-settings', label: 'Open Settings', keywords: ['preferences', 'prefs'] } ] },
+  { id: 'act', heading: 'Actions', items: [
+    { id: 'new-entry', label: 'New journal entry', keywords: ['create', 'write', 'add'] },
+    { id: 'change-world', label: 'Change world…', keywords: ['theme', 'accent', 'tint', 'color'], page: 'world' },
+    { id: 'share-profile', label: 'Share profile link', keywords: ['copy', 'invite'] },
+    { id: 'start-timer', label: 'Start focus timer', keywords: ['pomodoro', 'timer'] },
+    { id: 'sign-out', label: 'Sign out', keywords: ['log out', 'logout'] } ] },
+  { id: 'help', heading: 'Help', items: [
+    { id: 'help-shortcuts', label: 'Keyboard shortcuts', keywords: ['keys', 'hotkeys'] },
+    { id: 'help-feedback', label: 'Send feedback', keywords: ['bug', 'report'] } ] }
+];
+var WORLD_GROUPS = [
+  { id: 'worlds', heading: 'Worlds', items: [
+    { id: 'world-astra', label: 'Astra', meta: 'Know Yourself', world: 'astra', keywords: ['violet'] },
+    { id: 'world-higher', label: 'Higher-Self', meta: 'Build Yourself', world: 'higher', keywords: ['cyan'] },
+    { id: 'world-brotherhood', label: 'Brotherhood', meta: 'Prove Yourself', world: 'brotherhood', keywords: ['gold'] } ] }
+];
+var PAGES = {
+  root: { title: '', label: 'Commands', placeholder: 'Type a command or search', groups: ROOT_GROUPS },
+  world: { title: 'Change world', label: 'Worlds', placeholder: 'Choose a world', groups: WORLD_GROUPS }
+};
+var BY_ID = {};
+[ROOT_GROUPS, WORLD_GROUPS].forEach(function (gs) { gs.forEach(function (g) { g.items.forEach(function (c) { c.f = fold(c.label); BY_ID[c.id] = c; }); }); });
+
+/* Build the visible groups for a page + query. Empty query: Recent (root only) + every group in source order.
+   Query: each group keeps its matches sorted by score; groups are ordered by their best match (cmdk's rule),
+   so the first option in DOM order is always the global best. Ties keep source order (stable sort). */
+function buildView(pageId, rawQuery, recents) {
+  var page = PAGES[pageId], q = fold(rawQuery.trim()), out = [];
+  if (!q) {
+    if (pageId === 'root' && recents.length) {
+      out.push({ id: 'recent', heading: 'Recent', items: recents.map(function (id) { return { c: BY_ID[id], uid: 'recent-' + id, hits: null }; }) });
+    }
+    page.groups.forEach(function (g) {
+      out.push({ id: g.id, heading: g.heading, items: g.items.map(function (c) { return { c: c, uid: 'cmd-' + c.id, hits: null }; }) });
+    });
+    return out;
+  }
+  page.groups.forEach(function (g) {
+    var items = [];
+    g.items.forEach(function (c) { var r = rank(c, q); if (r.s > 0) items.push({ c: c, uid: 'cmd-' + c.id, s: r.s, hits: r.hits }); });
+    if (!items.length) return;
+    items.sort(function (a, b) { return b.s - a.s; });
+    out.push({ id: g.id, heading: g.heading, items: items, best: items[0].s });
+  });
+  out.sort(function (a, b) { return b.best - a.best; });
+  return out;
+}
+/*</core>*/
+
+(function () {
+  'use strict';
+  var NATIVE = typeof HTMLDialogElement === 'function' && 'showModal' in HTMLDialogElement.prototype;
+  var HAS_INERT = 'inert' in HTMLElement.prototype;
+  var IS_MAC = /Mac|iPhone|iPad|iPod/.test(navigator.platform || '');
+  var EMPTY_MS = 200, ANNOUNCE_MS = 300, MAX_RECENT = 3;
+
+  var root = document.documentElement;
+  var dlg = document.getElementById('pal');
+  var panel = dlg.querySelector('.pal__panel');
+  var input = document.getElementById('pal-input');
+  var list = document.getElementById('pal-list');
+  var wrap = dlg.querySelector('.pal__wrap');
+  var empty = dlg.querySelector('[data-test="empty"]');
+  var status = dlg.querySelector('[role="status"]');
+  var backBtn = dlg.querySelector('[data-test="back"]');
+  var closeBtn = dlg.querySelector('[data-test="close"]');
+  var crumb = dlg.querySelector('[data-test="crumb"]');
+  var enterHint = dlg.querySelector('[data-test="enter-hint"]');
+  var escHint = dlg.querySelector('[data-test="esc-hint"]');
+  var bkspHint = dlg.querySelector('[data-test="bksp-hint"]');
+  var trigger = document.querySelector('[data-test="open"]');
+  var output = document.querySelector('[data-test="output"]');
+
+  document.getElementById('path').textContent = NATIVE ? 'native showModal()' : (HAS_INERT ? 'fallback: overlay + inert' : 'fallback: overlay + aria-hidden');
+  if (IS_MAC) { document.getElementById('mod-key').textContent = '⌘'; document.getElementById('trigger-kbd').textContent = '⌘K'; }
+
+  var isOpen = false, returnTo = null, marked = [], addedRole = false, lockY = 0;
+  var stack = [], view = [], active = -1, tEmpty = 0, tSay = 0;
+  var recents = ['go-journal', 'new-entry', 'change-world'];   /* production: persist (Capacitor Preferences / localStorage in try/catch) */
+
+  function top() { return stack[stack.length - 1]; }
+
+  /* ---------- render ---------- */
+  function labelNode(c, hits) {
+    var span = document.createElement('span');
+    span.className = 'pal__label';
+    if (!hits) { span.textContent = c.label; return span; }
+    /* hits index the folded label; NFD folding of these labels is 1:1, so indices line up.
+       Text nodes only: never innerHTML with anything a user typed. */
+    var set = {}, buf = '', i;
+    hits.forEach(function (h) { set[h] = true; });
+    for (i = 0; i < c.label.length; i++) {
+      if (set[i]) { if (buf) { span.appendChild(document.createTextNode(buf)); buf = ''; }
+        var m = document.createElement('mark'); m.textContent = c.label[i]; span.appendChild(m); }
+      else buf += c.label[i];
+    }
+    if (buf) span.appendChild(document.createTextNode(buf));
+    return span;
+  }
+
+  function render(preferUid) {
+    var groups = buildView(top().page, input.value, recents);
+    var frag = document.createDocumentFragment();
+    view = [];
+    groups.forEach(function (g) {
+      var wrapG = document.createElement('div');
+      wrapG.setAttribute('role', 'presentation');
+      var h = document.createElement('div');
+      h.className = 'pal__heading'; h.id = 'pal-h-' + g.id; h.setAttribute('aria-hidden', 'true'); h.textContent = g.heading;
+      var grp = document.createElement('div');
+      grp.setAttribute('role', 'group'); grp.setAttribute('aria-labelledby', h.id);
+      g.items.forEach(function (it, n) {
+        var el = document.createElement('div');
+        el.className = 'pal__opt'; el.id = it.uid;
+        el.setAttribute('role', 'option');           /* setAttribute: element.role reflection is Safari 16+ */
+        el.setAttribute('aria-selected', 'false');
+        el.setAttribute('data-i', String(view.length));
+        el.appendChild(labelNode(it.c, it.hits));
+        var metaText = it.c.page ? '→' : (it.c.world && it.c.world === (root.getAttribute('data-world') || 'astra') ? 'Current' : (it.c.meta || ''));
+        if (metaText) { var meta = document.createElement('span'); meta.className = 'pal__meta'; meta.setAttribute('aria-hidden', 'true'); meta.textContent = metaText; el.appendChild(meta); }
+        grp.appendChild(el);
+        view.push({ c: it.c, uid: it.uid, el: el, first: n === 0, groupEl: wrapG });
+      });
+      wrapG.appendChild(h); wrapG.appendChild(grp);
+      frag.appendChild(wrapG);
+    });
+    list.textContent = '';
+    list.appendChild(frag);
+    list.hidden = view.length === 0;
+
+    /* Empty state never flashes: zero results must hold for EMPTY_MS before "No results" shows.
+       (With an async source, also never show it while loading; show a loading row instead.) */
+    clearTimeout(tEmpty);
+    if (view.length) empty.hidden = true;
+    else tEmpty = setTimeout(function () { if (isOpen && !view.length) empty.hidden = false; }, EMPTY_MS);
+
+    var idx = -1;
+    if (preferUid) view.forEach(function (v, i) { if (v.uid === preferUid && idx < 0) idx = i; });
+    if (idx < 0 && top().page === 'world') view.forEach(function (v, i) { if (v.c.world === (root.getAttribute('data-world') || 'astra') && idx < 0) idx = i; });
+    setActive(idx < 0 ? (view.length ? 0 : -1) : idx);
+    size();
+    hints();
+    announce();
+  }
+
+  function setActive(i, scroll) {
+    var prev = list.querySelector('[data-active]');
+    if (prev) { prev.removeAttribute('data-active'); prev.setAttribute('aria-selected', 'false'); }
+    active = i;
+    if (i < 0 || !view[i]) { active = -1; input.removeAttribute('aria-activedescendant'); hints(); return; }
+    var v = view[i];
+    v.el.setAttribute('data-active', ''); v.el.setAttribute('aria-selected', 'true');
+    input.setAttribute('aria-activedescendant', v.uid);
+    if (scroll !== false) {                    /* manual scroll: scrollIntoView can scroll the page in a WebView */
+      var el = v.first ? v.groupEl : v.el;     /* first row of a group: bring its heading into view too */
+      var t = el.offsetTop, b = v.el.offsetTop + v.el.offsetHeight;
+      if (i === 0) wrap.scrollTop = 0;
+      else if (t < wrap.scrollTop) wrap.scrollTop = t - 4;
+      else if (b > wrap.scrollTop + wrap.clientHeight) wrap.scrollTop = b - wrap.clientHeight + 4;
+    }
+    hints();
+  }
+
+  function move(d) {
+    var n = view.length; if (!n) return;
+    setActive(active < 0 ? (d > 0 ? 0 : n - 1) : (active + d + n) % n);   /* loop across groups (cmdk `loop`) */
+  }
+
+  /* footer labels follow state, so the footer always tells the truth about what Enter and Escape do */
+  function hints() {
+    var v = view[active];
+    enterHint.textContent = v && v.c.page ? 'Open' : 'Run';
+    escHint.textContent = input.value ? 'Clear' : (stack.length > 1 ? 'Back' : 'Close');
+    bkspHint.hidden = !(stack.length > 1 && !input.value);
+  }
+
+  function say(msg, ms) { clearTimeout(tSay); tSay = setTimeout(function () { if (isOpen) status.textContent = msg; }, ms); }
+  function announce(prefix) {                /* one announcement per typing pause, not per key */
+    var n = view.length;
+    say((prefix ? prefix + ', ' : '') + (n ? n + (n === 1 ? ' result' : ' results') : 'No results'), ANNOUNCE_MS);
+  }
+
+  /* list height follows the results (cmdk animates --cmdk-list-height); cap from the VISUAL viewport,
+     so with the iOS keyboard up the list shrinks instead of hiding rows under the keys */
+  function size() {
+    var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    var cap = Math.max(144, Math.min(384, Math.round(vh * 0.55)));
+    wrap.style.setProperty('--pal-max', cap + 'px');
+    var h = Math.min(cap, Math.max(48, list.hidden ? 48 : list.offsetHeight + 8));
+    wrap.style.height = h + 'px';
+  }
+
+  /* ---------- pages ---------- */
+  function setPageChrome() {
+    var p = PAGES[top().page];
+    crumb.hidden = !p.title; crumb.textContent = p.title;
+    backBtn.hidden = stack.length < 2;
+    input.placeholder = p.placeholder;
+    list.setAttribute('aria-label', p.label);
+  }
+  function push(pageId) {
+    top().query = input.value;
+    top().activeUid = view[active] ? view[active].uid : null;
+    stack.push({ page: pageId, query: '', activeUid: null });
+    input.value = '';
+    setPageChrome();
+    render();
+    announce(PAGES[pageId].title);
+  }
+  function pop() {
+    if (stack.length < 2) return;
+    stack.pop();
+    input.value = top().query || '';        /* back restores the query and the row you left from */
+    setPageChrome();
+    render(top().activeUid);
+    try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
+  }
+
+  /* ---------- run ---------- */
+  function setWorld(w) {
+    if (w === 'astra') root.removeAttribute('data-world'); else root.setAttribute('data-world', w);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-world-set]'), function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-world-set') === w));
+    });
+  }
+  function remember(id) {
+    recents = [id].concat(recents.filter(function (r) { return r !== id; })).slice(0, MAX_RECENT);
+  }
+  function run(v) {
+    if (!v) return;
+    var c = v.c;
+    if (c.page) { push(c.page); return; }
+    remember(c.world ? 'change-world' : c.id);
+    closePalette();                          /* close first: a dialog the command opens must not stack under us */
+    if (c.world) { setWorld(c.world); output.textContent = 'Ran: Switch to ' + c.label; }
+    else output.textContent = 'Ran: ' + c.label;
+  }
+
+  /* ---------- open / close (the dialog.html shell) ---------- */
+  function lockScroll() {
+    lockY = window.pageYOffset || root.scrollTop || 0;
+    var gutter = window.innerWidth - root.clientWidth, b = document.body.style;
+    b.position = 'fixed'; b.top = (-lockY) + 'px'; b.left = '0'; b.right = '0';
+    if (gutter > 0) b.paddingRight = gutter + 'px';
+    root.classList.add('is-scroll-locked');
+  }
+  function unlockScroll() {
+    var b = document.body.style;
+    b.position = ''; b.top = ''; b.left = ''; b.right = ''; b.paddingRight = '';
+    root.classList.remove('is-scroll-locked');
+    window.scrollTo(0, lockY);
+  }
+  function focusableOutside(el) {
+    return el && el !== document.body && el !== root && el.isConnected && typeof el.focus === 'function' && !dlg.contains(el);
+  }
+  function openPalette(from) {
+    if (isOpen) return;
+    /* WebKit does not focus a clicked button and ⌘K usually fires with focus on <body>: fall back to the trigger */
+    returnTo = focusableOutside(from) ? from : (focusableOutside(document.activeElement) ? document.activeElement : trigger);
+    isOpen = true;
+    stack = [{ page: 'root', query: '', activeUid: null }];
+    input.value = '';
+    status.textContent = '';
+    setPageChrome();
+    lockScroll();
+    if (NATIVE) dlg.showModal();
+    else {
+      dlg.setAttribute('open', '');
+      if (!dlg.hasAttribute('role')) { dlg.setAttribute('role', 'dialog'); addedRole = true; }
+      dlg.setAttribute('aria-modal', 'true');
+    }
+    input.focus();                           /* focus in BEFORE hiding the page: focus is never inside aria-hidden */
+    if (!NATIVE) {
+      Array.prototype.forEach.call(document.body.children, function (el) {
+        if (el === dlg || el.tagName === 'SCRIPT') return;
+        if (HAS_INERT) { if (!el.inert) { el.inert = true; marked.push(el); } }
+        else if (el.getAttribute('aria-hidden') !== 'true') { el.setAttribute('aria-hidden', 'true'); marked.push(el); }
+      });
+    }
+    wrap.classList.remove('is-sized');       /* first size is not animated */
+    render();
+    void wrap.offsetHeight;
+    wrap.classList.add('is-sized');
+    window.addEventListener('resize', size);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', size);
+  }
+  function closePalette() {
+    if (!isOpen) return;
+    isOpen = false;                          /* first: the focusin guard must not pull focus back */
+    clearTimeout(tEmpty); clearTimeout(tSay);
+    window.removeEventListener('resize', size);
+    if (window.visualViewport) window.visualViewport.removeEventListener('resize', size);
+    if (NATIVE) { if (dlg.open) dlg.close(); }
+    else {
+      marked.forEach(function (el) { if (HAS_INERT) el.inert = false; else el.removeAttribute('aria-hidden'); });
+      marked = [];
+      if (addedRole) { dlg.removeAttribute('role'); addedRole = false; }
+      dlg.removeAttribute('aria-modal');
+      dlg.removeAttribute('open');
+    }
+    unlockScroll();
+    status.textContent = '';
+    if (returnTo && returnTo.isConnected) returnTo.focus({ preventScroll: true });
+  }
+
+  /* Escape ladder, one step per press: clear the query -> pop a page -> close. */
+  function escape() {
+    if (input.value) { input.value = ''; render(); return; }
+    if (stack.length > 1) { pop(); return; }
+    closePalette();
+  }
+
+  function tabbables() {
+    return [backBtn, input, closeBtn].filter(function (el) { return !el.hidden && el.getClientRects().length > 0; });
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && (k === 'k' || k === 'K')) {
+      e.preventDefault();                    /* also stops the browser's own Ctrl+K (search bar) */
+      if (e.repeat) return;                  /* a held chord must not flicker the palette */
+      if (isOpen) closePalette(); else openPalette(null);
+      return;
+    }
+    if (!isOpen || e.isComposing || e.keyCode === 229) return;   /* IME: keys belong to the composition */
+    if (k === 'Escape' || k === 'Esc') { e.preventDefault(); escape(); return; }
+    if (k === 'Tab') {                       /* own the loop on every path (native trap does not wrap the same everywhere) */
+      e.preventDefault();
+      var t = tabbables(), i = t.indexOf(document.activeElement);
+      t[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + t.length) % t.length].focus();
+    }
+  }, true);
+
+  input.addEventListener('keydown', function (e) {
+    if (e.isComposing || e.keyCode === 229) return;
+    var k = e.key;
+    /* Ctrl+N / Ctrl+P (the macOS text-field convention) on Mac only: on Windows/Linux Chrome reserves Ctrl+N
+       (new window; the page never sees it — UNVERIFIED in this harness) and Ctrl+P is Print. Ctrl+J/K vim bindings deliberately absent:
+       Ctrl+K is the open/close chord on Windows and Linux. */
+    var emacs = IS_MAC && e.ctrlKey && !e.metaKey;
+    if (k === 'ArrowDown' || (emacs && k === 'n')) { e.preventDefault(); move(1); }
+    else if (k === 'ArrowUp' || (emacs && k === 'p')) { e.preventDefault(); move(-1); }
+    else if (k === 'Enter') { e.preventDefault(); if (!e.repeat) run(view[active]); }
+    else if (k === 'Backspace' && !input.value && stack.length > 1) {
+      e.preventDefault();
+      if (!e.repeat) pop();                  /* holding Backspace to clear a query must not also pop the page */
+    }
+  });
+  input.addEventListener('input', function () { render(); });
+
+  /* pointer: keep DOM focus (and the phone keyboard) on the input; tap runs; mouse hover moves active */
+  wrap.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  list.addEventListener('click', function (e) {
+    var el = e.target.closest('[role="option"]'); if (!el) return;
+    run(view[+el.getAttribute('data-i')]);
+  });
+  list.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;   /* pointermove, not enter: a keyboard scroll under a resting cursor must not steal active */
+    var el = e.target.closest('[role="option"]');
+    if (el && +el.getAttribute('data-i') !== active) setActive(+el.getAttribute('data-i'), false);
+  });
+  backBtn.addEventListener('click', function () { pop(); input.focus(); });
+  closeBtn.addEventListener('click', function () { closePalette(); });
+  trigger.addEventListener('click', function () { openPalette(trigger); });
+
+  /* backdrop: a press that starts AND ends on the frame (a drag-select out of the panel is not a tap) */
+  var downOnFrame = false;
+  dlg.addEventListener('pointerdown', function (e) { downOnFrame = e.target === dlg; });
+  dlg.addEventListener('mousedown', function (e) { downOnFrame = e.target === dlg; if (downOnFrame) e.preventDefault(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg && downOnFrame) closePalette(); downOnFrame = false; });
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); });          /* our Escape ladder owns Escape */
+  dlg.addEventListener('close', function () { if (isOpen) closePalette(); });    /* a close we did not start */
+  document.addEventListener('focusin', function (e) { if (isOpen && !panel.contains(e.target)) input.focus(); });
+
+  /* Capacitor: route Android hardware back through the same ladder, e.g.
+     App.addListener('backButton', () => { if (window.palIsOpen()) window.palBack(); else history.back(); }) */
+  window.palIsOpen = function () { return isOpen; };
+  window.palBack = escape;
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-world-set]'), function (b) {
+    b.addEventListener('click', function () { setWorld(b.getAttribute('data-world-set')); });
+  });
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "command-palette",
+  "targets48": "button, input, [role=option]",
+  "steps": [
+    {"expect": "hidden", "el": "surface"},
+    {"press": "Control+k"},
+    {"expect": "visible", "el": "surface"},
+    {"expect": "focused", "el": "input"},
+    {"expect": "attr", "el": "input", "name": "aria-expanded", "value": "true"},
+    {"expect": "count", "el": "list", "selector": "[role=option]", "n": 14},
+    {"expect": "count", "el": "list", "selector": "[role=group]", "n": 4},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "recent-go-journal"},
+    {"press": "ArrowUp"},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "cmd-help-feedback"},
+    {"press": "ArrowDown"},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "recent-go-journal"},
+    {"type": "sh", "on": "input"},
+    {"wait": 450},
+    {"expect": "count", "el": "list", "selector": "[role=option]", "n": 3},
+    {"expect": "count", "el": "list", "selector": "[role=group]", "n": 3},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "cmd-share-profile"},
+    {"expect": "text", "el": "status", "contains": "3 results"},
+    {"expect": "text", "el": "esc-hint", "contains": "Clear"},
+    {"press": "ArrowDown"},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "cmd-help-shortcuts"},
+    {"press": "ArrowDown"},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "cmd-go-home"},
+    {"press": "ArrowDown"},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "cmd-share-profile"},
+    {"press": "Enter"},
+    {"expect": "hidden", "el": "surface"},
+    {"expect": "text", "el": "output", "contains": "Share profile link"},
+    {"expect": "focused", "el": "open"},
+    {"click": "open"},
+    {"expect": "visible", "el": "surface"},
+    {"expect": "focused", "el": "input"},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "recent-share-profile"},
+    {"type": "zz", "on": "input"},
+    {"wait": 450},
+    {"expect": "visible", "el": "empty"},
+    {"expect": "text", "el": "status", "contains": "No results"},
+    {"press": "Escape"},
+    {"expect": "visible", "el": "surface"},
+    {"expect": "hidden", "el": "empty"},
+    {"expect": "count", "el": "list", "selector": "[role=option]", "n": 14},
+    {"type": "world", "on": "input"},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "cmd-change-world"},
+    {"press": "Enter"},
+    {"expect": "visible", "el": "crumb"},
+    {"expect": "text", "el": "crumb", "contains": "Change world"},
+    {"expect": "count", "el": "list", "selector": "[role=option]", "n": 3},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "cmd-world-astra"},
+    {"expect": "focused", "el": "input"},
+    {"press": "Backspace"},
+    {"expect": "hidden", "el": "crumb"},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "cmd-change-world"},
+    {"press": "Enter"},
+    {"press": "ArrowDown"},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "cmd-world-higher"},
+    {"press": "Enter"},
+    {"expect": "hidden", "el": "surface"},
+    {"expect": "text", "el": "output", "contains": "Higher-Self"},
+    {"expect": "attr", "el": "css:html", "name": "data-world", "value": "higher"},
+    {"expect": "focused", "el": "open"},
+    {"press": "Control+k"},
+    {"press": "Enter"},
+    {"expect": "visible", "el": "crumb"},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "cmd-world-higher"},
+    {"press": "Escape"},
+    {"expect": "hidden", "el": "crumb"},
+    {"expect": "visible", "el": "surface"},
+    {"press": "Escape"},
+    {"expect": "hidden", "el": "surface"},
+    {"expect": "focused", "el": "open"}
+  ]
+}
+</script>
+</body>
+</html>

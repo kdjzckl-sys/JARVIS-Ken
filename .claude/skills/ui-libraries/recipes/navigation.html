@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Astra · Alt. Ego</title>
+<!--
+  Pattern atlas recipe: patterns/navigation.md is the write-up, this file is the source of truth.
+  App navigation for a single-document Capacitor app:
+  - Bottom bar of three worlds: <nav aria-label="Worlds"> + <a> + aria-current="page". Not a tablist.
+  - Each world owns its own screen stack (push a detail, pop back). Re-tapping the current world pops to its root.
+  - ONE back ladder for every back source (Android hardware back, browser back, the simulated button):
+      1. close the topmost overlay   2. pop the current world's stack
+      3. at a non-first root, go to the first world   4. at the first root, exit / minimize
+    The on-screen back button only ever pops (step 2); it never switches worlds or exits.
+  - The in-memory model is the truth. History is a mirror: the number of history entries above the
+    base always equals the number of steps the ladder can take, so browser back == hardware back.
+  - Focus moves to the new screen's <h1 tabindex="-1"> on every change; a pop returns focus to the
+    link that pushed the screen. document.title is updated (announced via the heading, not a live region).
+  - Each screen is its own scroller; its scrollTop is saved on leave and restored on return.
+  Feature ladder:
+  - document.startViewTransition present and motion allowed (Chrome 111, iOS 18): the render runs inside a
+    View Transition scoped to #screens, direction by a class on <html> (types need iOS 18.2, not used).
+    ready / updateCallbackDone / finished are all consumed.
+  - API absent (iOS 15-17, the --floor run) or reduced motion: the same render runs synchronously.
+  - window.Capacitor.Plugins.App present on a native platform: the real backButton listener is wired.
+    Otherwise the [data-test=hw-back] button stands in for it.
+  Floors: :focus-visible is iOS 15.4, so rings live on :focus and are removed only where :focus-visible is
+  understood. env(safe-area-inset-*) reads 0px on Android WebView < 140, so every inset has a floor.
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0B0B12;
+    --surface: #14141F;
+    --line: #2A2A3A;
+    --text: #ECECF4;
+    --muted: #A9A9B8;
+    --on-accent: #0B0B12;
+    --w-accent: #9D7FFF;                       /* Astra violet (default) */
+    --ease: cubic-bezier(0.2, 0, 0, 1);        /* M3 standard (material-3.md) */
+    /* Safe-area seam (ionic.md): a native shim may set --safe-area-inset-* on <html> to repair the
+       Android WebView < 140 bug where env() reads 0px. */
+    --sa-t: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+    --sa-b: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+    --sa-l: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+    --sa-r: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+    --appbar-row: 56px;
+    --bar-row: 64px;                           /* Konsta iOS tabbar with icons + labels (konsta-ui.md) */
+    --bar-float: 16px;                         /* Konsta iOS: floats 16px above the safe area */
+  }
+  body[data-world="astra"]   { --w-accent: #9D7FFF; }
+  body[data-world="higher"]  { --w-accent: #6FE2FF; }
+  body[data-world="brother"] { --w-accent: #E8B84B; }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;                          /* the screens scroll, not the document */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ---------- top app bar (global: back, the simulated hardware back, screen options) ---------- */
+  .appbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+    display: flex; align-items: center; gap: 8px;
+    min-height: calc(var(--appbar-row) + var(--sa-t));
+    padding: var(--sa-t) max(8px, var(--sa-r)) 0 max(8px, var(--sa-l));
+    background: rgba(11, 11, 18, .94);
+    border-bottom: 1px solid var(--line);
+  }
+  .appbar .spacer { flex: 1; }
+  .btn {
+    appearance: none; margin: 0; border: 0; font: inherit; cursor: pointer;
+    min-height: 48px; min-width: 48px; padding: 0 12px; border-radius: 12px;
+    background: transparent; color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    touch-action: manipulation;
+  }
+  .btn.back { color: var(--w-accent); font-weight: 600; padding-left: 6px; }
+  .btn.back .chev { font-size: 26px; line-height: 1; margin-top: -2px; }
+  .btn.sim { border: 1px dashed var(--line); color: var(--muted); font-size: 13px; }
+  .btn.icon { font-size: 22px; padding: 0; }
+  .btn[hidden] { display: none; }
+
+  /* ---------- screens ---------- */
+  #screens {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    top: calc(var(--appbar-row) + var(--sa-t));
+    view-transition-name: screen;              /* ignored where View Transitions do not exist */
+  }
+  .screen {
+    position: absolute; inset: 0;
+    overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px max(16px, var(--sa-r)) calc(var(--sa-b) + var(--bar-float) + var(--bar-row) + 16px) max(16px, var(--sa-l));
+  }
+  .screen[hidden] { display: none; }
+  .screen h1 { font-size: 30px; line-height: 1.15; margin: 8px 0 4px; letter-spacing: -.01em; }
+  .screen h1:focus { outline: none; }        /* a heading is not an operable control (WCAG 2.4.7 is about controls) */
+  .screen .lede { color: var(--muted); margin: 0 0 16px; }
+  .rows { list-style: none; margin: 0; padding: 0; border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+  .rows li + li { border-top: 1px solid var(--line); }
+  .rows .row { display: flex; align-items: center; min-height: 56px; padding: 0 16px; color: var(--muted); }
+  .rows a.row { color: var(--text); text-decoration: none; font-weight: 600; touch-action: manipulation; }
+  .rows a.row::after { content: "\203A"; margin-left: auto; font-size: 22px; color: var(--w-accent); }
+  .detail-card { padding: 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
+  .detail-card strong { color: var(--w-accent); }
+  .status { min-height: 1.5em; margin: 16px 0 0; color: var(--w-accent); font-size: 14px; }
+
+  /* ---------- bottom navigation bar: floats 16px above the safe area (konsta-ui.md iOS) ---------- */
+  .tabbar {
+    position: fixed; z-index: 20;
+    left: max(16px, var(--sa-l)); right: max(16px, var(--sa-r));
+    bottom: calc(var(--sa-b) + var(--bar-float));
+    height: var(--bar-row);
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+    padding: 0 4px; border-radius: 32px;
+    background: rgba(20, 20, 31, .96); border: 1px solid var(--line);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .45);
+  }
+  .tabbar a {
+    min-height: 48px; min-width: 48px; margin: 4px 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    border-radius: 28px; color: var(--muted); text-decoration: none;
+    font-size: 12px; font-weight: 600; letter-spacing: .01em;
+    touch-action: manipulation;
+  }
+  .tabbar .ico {
+    width: 48px; height: 26px; border-radius: 13px;     /* pill behind the active icon (M3 idea, konsta-ui.md) */
+    display: grid; place-items: center; font-size: 15px; line-height: 1;
+    transition: background-color 200ms var(--ease), color 200ms var(--ease);
+  }
+  .tabbar a[aria-current="page"] { color: var(--w-accent); }
+  .tabbar a[aria-current="page"] .ico { background: var(--w-accent); color: var(--on-accent); }
+
+  /* ---------- the overlay stub (non-modal sheet) ---------- */
+  .sheet {
+    position: fixed; z-index: 30;
+    top: calc(var(--appbar-row) + var(--sa-t) + 8px); right: max(8px, var(--sa-r));
+    width: min(260px, calc(100vw - 16px));
+    padding: 8px; border-radius: 16px;
+    background: #1B1B29; border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(0, 0, 0, .55);
+    display: grid; gap: 4px;
+  }
+  .sheet[hidden] { display: none; }
+  .sheet p { margin: 4px 8px 4px; font-size: 13px; color: var(--muted); }
+  .sheet .btn { justify-content: flex-start; width: 100%; }
+
+  /* ---------- focus: :focus first (iOS 15.0-15.3 has no :focus-visible); outline survives forced colors ---------- */
+  .btn:focus, .tabbar a:focus, .rows a.row:focus { outline: 2px solid var(--w-accent); outline-offset: -3px; }
+  .btn:focus:not(:focus-visible), .tabbar a:focus:not(:focus-visible), .rows a.row:focus:not(:focus-visible) { outline: none; }
+
+  /* ---------- View Transition: only #screens animates; direction from a class on <html> ---------- */
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  ::view-transition-group(screen) { animation-duration: 260ms; }
+  html.vt-push::view-transition-old(screen) { animation: vt-out-left 260ms var(--ease) both; }
+  html.vt-push::view-transition-new(screen) { animation: vt-in-right 260ms var(--ease) both; }
+  html.vt-pop::view-transition-old(screen)  { animation: vt-out-right 220ms var(--ease) both; }
+  html.vt-pop::view-transition-new(screen)  { animation: vt-in-left 220ms var(--ease) both; }
+  html.vt-switch::view-transition-old(screen) { animation: vt-fade-out 140ms linear both; }
+  html.vt-switch::view-transition-new(screen) { animation: vt-fade-in 200ms var(--ease) both; }
+  @keyframes vt-in-right  { from { transform: translateX(28%); opacity: 0; } }
+  @keyframes vt-out-left  { to   { transform: translateX(-12%); opacity: 0; } }
+  @keyframes vt-in-left   { from { transform: translateX(-12%); opacity: 0; } }
+  @keyframes vt-out-right { to   { transform: translateX(28%); opacity: 0; } }
+  @keyframes vt-fade-out  { to   { opacity: 0; } }
+  @keyframes vt-fade-in   { from { opacity: 0; transform: translateY(6px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tabbar .ico { transition: none; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  }
+  @media (forced-colors: active) {
+    .tabbar a[aria-current="page"] { color: Highlight; }
+    .tabbar a[aria-current="page"] .ico { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+    .btn:focus, .tabbar a:focus, .rows a.row:focus { outline-color: Highlight; }
+  }
+</style>
+</head>
+<body data-world="astra" data-test="app">
+
+  <header class="appbar">
+    <button type="button" class="btn back" data-test="back" hidden><span class="chev" aria-hidden="true">&#8249;</span><span>Back</span></button>
+    <span class="spacer"></span>
+    <button type="button" class="btn sim" data-test="hw-back" title="Stands in for Capacitor's backButton event">HW back</button>
+    <button type="button" class="btn icon" data-test="menu-btn" aria-label="Screen options" aria-expanded="false" aria-controls="opts">&#8943;</button>
+  </header>
+
+  <div class="sheet" id="opts" role="dialog" aria-labelledby="opts-title" data-test="menu" hidden>
+    <p id="opts-title">Screen options</p>
+    <button type="button" class="btn" data-test="menu-share">Share</button>
+    <button type="button" class="btn" data-close>Close</button>
+  </div>
+
+  <main id="screens">
+    <section class="screen" data-screen="astra" data-title="Astra" data-test="s-astra">
+      <h1 tabindex="-1" data-test="h-astra">Astra</h1>
+      <p class="lede">Know yourself.</p>
+      <ul class="rows" data-fill="Transit">
+        <li><a class="row" href="#/astra/chart" data-push="astra/chart" data-test="push-astra">Natal chart</a></li>
+      </ul>
+      <p class="status" role="status" data-test="status"></p>
+    </section>
+    <section class="screen" data-screen="astra/chart" data-title="Natal chart" data-test="s-astra-detail" hidden>
+      <h1 tabindex="-1" data-test="h-astra-detail">Natal chart</h1>
+      <p class="lede">A pushed screen inside Astra.</p>
+      <div class="detail-card">Back pops to <strong>Astra</strong> and returns focus to the row that opened this.</div>
+    </section>
+
+    <section class="screen" data-screen="higher" data-title="Higher-Self" data-test="s-higher" hidden>
+      <h1 tabindex="-1" data-test="h-higher">Higher-Self</h1>
+      <p class="lede">Build yourself.</p>
+      <ul class="rows" data-fill="Ritual">
+        <li><a class="row" href="#/higher/ritual" data-push="higher/ritual" data-test="push-higher">Morning ritual</a></li>
+      </ul>
+    </section>
+    <section class="screen" data-screen="higher/ritual" data-title="Morning ritual" data-test="s-higher-detail" hidden>
+      <h1 tabindex="-1" data-test="h-higher-detail">Morning ritual</h1>
+      <p class="lede">A pushed screen inside Higher-Self.</p>
+      <div class="detail-card">Hardware back here pops. Back again at the Higher-Self root goes to <strong>Astra</strong>, the first world.</div>
+    </section>
+
+    <section class="screen" data-screen="brother" data-title="Brotherhood" data-test="s-brother" hidden>
+      <h1 tabindex="-1" data-test="h-brother">Brotherhood</h1>
+      <p class="lede">Prove yourself.</p>
+      <ul class="rows" data-fill="Proof">
+        <li><a class="row" href="#/brother/proof" data-push="brother/proof" data-test="push-brother">Weekly proof</a></li>
+      </ul>
+    </section>
+    <section class="screen" data-screen="brother/proof" data-title="Weekly proof" data-test="s-brother-detail" hidden>
+      <h1 tabindex="-1" data-test="h-brother-detail">Weekly proof</h1>
+      <p class="lede">A pushed screen inside Brotherhood.</p>
+      <div class="detail-card">Each world keeps its own stack. Switch away and come back: you land here again.</div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Worlds" data-test="nav">
+    <a href="#/astra" data-world="astra" data-test="w-astra" aria-current="page"><span class="ico" aria-hidden="true">&#10022;</span><span>Astra</span></a>
+    <a href="#/higher" data-world="higher" data-test="w-higher"><span class="ico" aria-hidden="true">&#9651;</span><span>Higher-Self</span></a>
+    <a href="#/brother" data-world="brother" data-test="w-brother"><span class="ico" aria-hidden="true">&#11041;</span><span>Brotherhood</span></a>
+  </nav>
+
+<script>
+(function () {
+  'use strict';
+  var WORLDS = ['astra', 'higher', 'brother'];
+  var FIRST = WORLDS[0];
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var quiet = function (p) { if (p && typeof p.catch === 'function') p.catch(function () {}); };
+
+  var screens = {};
+  $$('.screen').forEach(function (s) { screens[s.dataset.screen] = s; });
+  var navLinks = $$('.tabbar a');
+  var backBtn = $('[data-test="back"]');
+  var hwBtn = $('[data-test="hw-back"]');
+  var menuBtn = $('[data-test="menu-btn"]');
+  var sheet = $('#opts');
+  var status = $('[data-test="status"]');
+
+  /* Demo filler rows so every root list scrolls (scroll restoration is per screen). */
+  $$('.rows[data-fill]').forEach(function (ul) {
+    for (var i = 1; i <= 14; i++) {
+      var li = document.createElement('li');
+      li.innerHTML = '<div class="row">' + ul.dataset.fill + ' ' + i + '</div>';
+      ul.appendChild(li);
+    }
+  });
+
+  /* ---------------- the model: the only source of truth ---------------- */
+  var model = { world: FIRST, stacks: {} };
+  WORLDS.forEach(function (w) { model.stacks[w] = [w]; });
+  var triggers = {};         /* screen key -> element that pushed it (focus returns there on pop) */
+  var scrollPos = {};        /* screen key -> saved scrollTop */
+  var layers = [];           /* open overlays, topmost last: [{ el, close(restoreFocus) }] */
+  var focusNext = null;      /* consumed by render() */
+
+  var stack = function (w) { return model.stacks[w || model.world]; };
+  var top = function () { var s = stack(); return s[s.length - 1]; };
+  var titleOf = function (key) { return screens[key].dataset.title; };
+  var headingOf = function (key) { return $('h1', screens[key]); };
+
+  /* ---------------- render: idempotent, reads the model at call time ----------------
+     Safe to run late (inside a View Transition) or twice (a skipped transition still runs its callback). */
+  function render() {
+    var key = top();
+    Object.keys(screens).forEach(function (k) { screens[k].hidden = k !== key; });
+    document.body.dataset.world = model.world;
+    navLinks.forEach(function (a) {
+      if (a.dataset.world === model.world) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    var s = stack();
+    backBtn.hidden = s.length < 2;
+    if (s.length >= 2) backBtn.setAttribute('aria-label', 'Back to ' + titleOf(s[s.length - 2]));
+    document.title = titleOf(key) + ' · Alt. Ego';
+    var scroller = screens[key];
+    var y = scrollPos[key] || 0;
+    scroller.scrollTop = y;
+    if (focusNext) {
+      var el = focusNext; focusNext = null;
+      try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+      if (scroller.scrollTop !== y) scroller.scrollTop = y;     /* engines without preventScroll */
+    }
+  }
+
+  /* Run render once, inside a View Transition where it exists (platform-motion.md recipe 2). */
+  var vtToken = 0;
+  function swap(kind) {
+    if (typeof document.startViewTransition !== 'function' || reduce.matches || kind === 'none') { render(); return; }
+    var root = document.documentElement;
+    var token = ++vtToken;
+    root.classList.remove('vt-push', 'vt-pop', 'vt-switch');
+    root.classList.add('vt-' + kind);
+    var vt;
+    try { vt = document.startViewTransition(render); } catch (e) { render(); return; }
+    quiet(vt.ready); quiet(vt.updateCallbackDone);
+    vt.finished.then(done, done);
+    function done() { if (token === vtToken) root.classList.remove('vt-' + kind); }
+  }
+
+  function saveScroll() { var k = top(); scrollPos[k] = screens[k].scrollTop; }
+
+  function commit(kind) {
+    closeAllLayers(false);
+    status.textContent = '';
+    swap(kind);
+    reconcile();
+  }
+
+  /* ---------------- navigation verbs ---------------- */
+  function push(key, trigger) {
+    var s = stack();
+    if (!screens[key] || s[s.length - 1] === key) return;
+    saveScroll();
+    s.push(key);
+    triggers[key] = trigger || null;
+    scrollPos[key] = 0;
+    focusNext = headingOf(key);
+    commit('push');
+  }
+
+  function pop() {
+    var s = stack();
+    if (s.length < 2) return false;
+    var popped = s.pop();
+    var t = triggers[popped];
+    delete triggers[popped]; delete scrollPos[popped];
+    focusNext = (t && screens[top()].contains(t)) ? t : headingOf(top());
+    commit('pop');
+    return true;
+  }
+
+  function goWorld(w) {
+    if (WORLDS.indexOf(w) < 0) return;
+    var s = stack(w);
+    if (w === model.world) {                /* re-tap the current world: pop to its root, or scroll it to top */
+      if (s.length > 1) {
+        s.splice(1).forEach(function (k) { delete triggers[k]; delete scrollPos[k]; });
+        focusNext = headingOf(top());
+        commit('pop');
+      } else {
+        scrollPos[top()] = 0;
+        focusNext = headingOf(top());
+        commit('none');
+      }
+      return;
+    }
+    saveScroll();
+    model.world = w;                         /* the target world keeps its own stack */
+    focusNext = headingOf(top());
+    commit('switch');
+  }
+
+  /* THE back ladder. Every back source calls this. Returns what it did. */
+  function back() {
+    if (layers.length) { layers[layers.length - 1].close(true); return 'overlay'; }
+    if (pop()) return 'pop';
+    if (model.world !== FIRST) { goWorld(FIRST); return 'first'; }
+    return 'exit';
+  }
+
+  /* ---------------- overlays (the stub: a non-modal options sheet) ---------------- */
+  var sheetLayer = {
+    el: sheet,
+    close: function (restoreFocus) {
+      if (sheet.hidden) return;
+      sheet.hidden = true;
+      menuBtn.setAttribute('aria-expanded', 'false');
+      layers.splice(layers.indexOf(sheetLayer), 1);
+      if (restoreFocus) menuBtn.focus();     /* WebKit never focused the trigger on click: do it explicitly */
+      reconcile();
+    }
+  };
+  function openSheet() {
+    if (!sheet.hidden) return;
+    sheet.hidden = false;
+    menuBtn.setAttribute('aria-expanded', 'true');
+    layers.push(sheetLayer);
+    $('button', sheet).focus();
+    reconcile();                             /* an open overlay is one back step: it gets a history entry */
+  }
+  function closeAllLayers(restoreFocus) {
+    while (layers.length) layers[layers.length - 1].close(restoreFocus);
+  }
+
+  /* ---------------- history mirror ----------------
+     Entries above the base == steps the back ladder can take. pushState/go only; the URL is a fragment,
+     which the spec allows even from file:. Forward is undone (an app has no forward button). */
+  var hist = { on: false, H: 0, pending: false, timer: 0 };
+  function depth() {
+    var d = layers.length + stack().length - 1;
+    if (model.world !== FIRST) d += 1 + stack(FIRST).length - 1;
+    return d;
+  }
+  var hashFor = function () { return '#/' + top(); };
+  function reconcile() {
+    if (!hist.on || hist.pending) return;   /* a traversal is in flight: popstate re-runs us */
+    var d = depth();
+    try {
+      if (d > hist.H) { while (hist.H < d) { hist.H++; history.pushState({ nav: hist.H }, '', hashFor()); } }
+      else if (d < hist.H) {
+        var n = d - hist.H; hist.H = d; hist.pending = true;
+        clearTimeout(hist.timer);
+        hist.timer = setTimeout(function () { hist.pending = false; }, 1000);   /* never wedge on a lost popstate */
+        history.go(n);
+      } else history.replaceState({ nav: hist.H }, '', hashFor());
+    } catch (e) { hist.on = false; }         /* sandboxed or opaque document: the model still works */
+  }
+  window.addEventListener('popstate', function (e) {
+    if (!hist.on) return;
+    var i = e.state && typeof e.state.nav === 'number' ? e.state.nav : 0;
+    if (hist.pending) { hist.pending = false; clearTimeout(hist.timer); hist.H = i; reconcile(); return; }
+    if (i < hist.H) {                         /* browser back, Alt+Left, a swipe: run the same ladder */
+      var n = hist.H - i; hist.H = i; hist.on = false;   /* batch: no reconcile per step */
+      while (n-- > 0) { if (back() === 'exit') break; }
+      hist.on = true;
+    } else hist.H = i;                       /* forward: reconcile undoes it */
+    reconcile();
+  });
+
+  /* ---------------- hardware back: Capacitor when native, the button otherwise ---------------- */
+  var Cap = window.Capacitor;
+  var CapApp = Cap && Cap.Plugins && Cap.Plugins.App;
+  var native = !!(CapApp && typeof Cap.isNativePlatform === 'function' && Cap.isNativePlatform());
+  function hardwareBack() {
+    if (back() !== 'exit') return;
+    if (native) {                            /* Android: minimize keeps the app warm; exitApp kills it */
+      if (typeof CapApp.minimizeApp === 'function') CapApp.minimizeApp(); else CapApp.exitApp();
+    } else {
+      status.textContent = 'At the root of ' + titleOf(FIRST) + ': a native app would exit or minimize here.';
+    }
+  }
+  if (native) {
+    /* Registering this listener disables the WebView's default back (history back / close).
+       The ladder decides instead; ev.canGoBack is not needed because the model knows. */
+    CapApp.addListener('backButton', function () { hardwareBack(); });
+  }
+
+  /* ---------------- wiring ---------------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-push], .tabbar a');
+    if (a) {
+      e.preventDefault();                    /* the router owns history; the href is for deep links and AT */
+      if (a.dataset.push) push(a.dataset.push, a); else goWorld(a.dataset.world);
+      return;
+    }
+    if (e.target.closest('[data-test="back"]')) { pop(); return; }
+    if (e.target.closest('[data-test="hw-back"]')) { hardwareBack(); return; }
+    if (e.target.closest('[data-test="menu-btn"]')) { if (sheet.hidden) openSheet(); else sheetLayer.close(true); return; }
+    if (e.target.closest('[data-close]')) { sheetLayer.close(true); return; }
+  });
+  /* Outside press closes the sheet (no focus restore: the press is going somewhere). The simulated
+     hardware button is excluded: it stands in for a key, not a press on the screen, so the ladder must see the open layer. */
+  document.addEventListener('pointerdown', function (e) {
+    if (sheet.hidden || sheet.contains(e.target) || menuBtn.contains(e.target) || hwBtn.contains(e.target)) return;
+    sheetLayer.close(false);
+  });
+  /* Escape closes only the topmost layer. It does not navigate: on the web, Escape is not back. */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && layers.length) { e.preventDefault(); layers[layers.length - 1].close(true); }
+  });
+
+  /* ---------------- boot: deep link or reload restores the stack ---------------- */
+  if ('scrollRestoration' in history) { try { history.scrollRestoration = 'manual'; } catch (e) {} }
+  var m = /^#\/(astra|higher|brother)(\/[a-z-]+)?$/.exec(location.hash || '');
+  if (m) {
+    model.world = m[1];
+    if (m[2] && screens[m[1] + m[2]]) model.stacks[m[1]].push(m[1] + m[2]);   /* synthesized back stack */
+  }
+  try {
+    var st = history.state;
+    hist.H = st && typeof st.nav === 'number' ? st.nav : 0;
+    history.replaceState({ nav: hist.H }, '');           /* URL unchanged; reconcile() writes the hash */
+    hist.on = true;
+  } catch (e) { hist.on = false; }
+  render();
+  reconcile();
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "navigation",
+  "targets48": "button, a",
+  "steps": [
+    {"expect": "attr", "el": "w-astra", "name": "aria-current", "value": "page"},
+    {"expect": "visible", "el": "s-astra"},
+    {"expect": "hidden", "el": "s-higher"},
+    {"expect": "hidden", "el": "back"},
+    {"click": "w-higher"},
+    {"expect": "attr", "el": "w-higher", "name": "aria-current", "value": "page"},
+    {"expect": "attr", "el": "app", "name": "data-world", "value": "higher"},
+    {"expect": "visible", "el": "s-higher"},
+    {"expect": "hidden", "el": "s-astra"},
+    {"expect": "focused", "el": "h-higher"},
+    {"click": "push-higher"},
+    {"expect": "visible", "el": "s-higher-detail"},
+    {"expect": "focused", "el": "h-higher-detail"},
+    {"expect": "visible", "el": "back"},
+    {"click": "hw-back"},
+    {"expect": "hidden", "el": "s-higher-detail"},
+    {"expect": "visible", "el": "s-higher"},
+    {"expect": "focused", "el": "push-higher"},
+    {"click": "hw-back"},
+    {"expect": "attr", "el": "w-astra", "name": "aria-current", "value": "page"},
+    {"expect": "attr", "el": "app", "name": "data-world", "value": "astra"},
+    {"expect": "visible", "el": "s-astra"},
+    {"expect": "focused", "el": "h-astra"},
+    {"click": "push-astra"},
+    {"expect": "focused", "el": "h-astra-detail"},
+    {"click": "menu-btn"},
+    {"expect": "visible", "el": "menu"},
+    {"expect": "focusWithin", "el": "menu"},
+    {"expect": "attr", "el": "menu-btn", "name": "aria-expanded", "value": "true"},
+    {"click": "hw-back"},
+    {"expect": "hidden", "el": "menu"},
+    {"expect": "visible", "el": "s-astra-detail"},
+    {"expect": "focused", "el": "menu-btn"},
+    {"click": "menu-btn"},
+    {"press": "Escape"},
+    {"expect": "hidden", "el": "menu"},
+    {"expect": "visible", "el": "s-astra-detail"},
+    {"click": "w-brother"},
+    {"expect": "focused", "el": "h-brother"},
+    {"click": "w-astra"},
+    {"expect": "visible", "el": "s-astra-detail"},
+    {"expect": "focused", "el": "h-astra-detail"},
+    {"click": "back"},
+    {"expect": "visible", "el": "s-astra"},
+    {"expect": "focused", "el": "push-astra"},
+    {"click": "push-astra"},
+    {"click": "w-astra"},
+    {"expect": "visible", "el": "s-astra"},
+    {"expect": "focused", "el": "h-astra"},
+    {"click": "hw-back"},
+    {"expect": "text", "el": "status", "contains": "exit"},
+    {"expect": "visible", "el": "s-astra"}
+  ]
+}
+</script>
+</body>
+</html>

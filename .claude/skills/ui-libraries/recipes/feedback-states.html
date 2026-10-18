@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pattern recipe: feedback states</title>
+<!--
+  Feedback states, vanilla. Source of truth for patterns/feedback-states.md.
+
+  Four things on one page:
+    1. A results region with a fetch state machine: idle -> (pending) -> skeleton -> content | empty | filtered-empty | error.
+       - Nothing changes visually for the first SHOW_DELAY (250 ms): a fast answer never flashes a skeleton.
+       - Once the skeleton is shown it stays at least MIN_SHOW (400 ms): a 260 ms answer never flickers.
+       - aria-busy="true" on the region for the whole request; ONE polite status OUTSIDE the region says
+         "Loading readings..." (only if the skeleton actually appeared) and then the result ("12 results").
+       - Render order is loading -> error -> empty -> content (stripe.md): an empty panel never renders mid-load.
+       - Error: Retry gets focus only when the USER started the request (or focus would otherwise be lost).
+         A background refresh that fails announces and shows Retry, but does not move focus.
+       - When the focused control is destroyed by the new state (Retry, Clear filters), focus goes to the
+         region heading (tabindex=-1), never to <body>.
+    2. A width-stable busy submit button: label kept (opacity 0, still the accessible name), spinner overlaid,
+       aria-disabled (NOT disabled) so it stays focusable, double submit ignored in the submit handler.
+    3. An optimistic save that paints the new value immediately and rolls back on failure, keeping the
+       user's typed text in the field.
+  Nothing here uses an API on the harness --floor list, so the floor run takes the same path as the normal run
+  (that is the point: every technique below works on iOS 15.0).
+  Re-tint: set --w-accent to #6FE2FF (Higher-Self) or #E8B84B (Brotherhood). Text on the accent fill is #0B0B12.
+-->
+<style>
+:root {
+  --w-accent: #9D7FFF;            /* Astra violet (CONTRACT.md) */
+  --bg: #0B0B12; --fg: #EDEBF5; --muted: #A7A3BD;
+  --surface: #14131C; --line: rgba(255, 255, 255, .12);
+  --skel-base: #1E1D29; --skel-hi: #2A2938;
+  --danger: #FF8389;              /* carbon.md dark support-error */
+  --ease: cubic-bezier(0.2, 0, 0, 1);   /* M3 standard (material-3.md) */
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 40rem; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(48px + env(safe-area-inset-bottom, 0px)); }
+h1 { font-size: 22px; margin: 0 0 8px; }
+h2 { font-size: 18px; margin: 0 0 12px; }
+section.card { margin: 0 0 32px; }
+p { margin: 0 0 12px; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+
+.btn {
+  position: relative;             /* the busy spinner is positioned against the button */
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 48px; min-height: 48px; padding: 0 16px;
+  font: inherit; font-weight: 600; color: var(--fg); background: transparent;
+  border: 1px solid rgba(255, 255, 255, .22); border-radius: 12px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn--accent { background: var(--w-accent); border-color: transparent; color: #0B0B12; }
+.btn small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.btn--accent small { color: #2A2340; }
+.btn[aria-pressed="true"] { border-color: var(--w-accent); border-width: 2px; }
+:focus-visible { outline: 3px solid var(--w-accent); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+
+/* ---------- busy button (origin-ui.md: width-stable loading) ---------- */
+/* The label stays in the DOM and keeps the button's width and accessible name. opacity (not color:transparent)
+   so forced-colors mode, which overrides color, still hides it under the spinner. */
+.btn__label { transition: opacity 120ms linear; }
+.btn[data-busy="true"] { cursor: progress; }
+.btn[data-busy="true"] .btn__label { opacity: 0; }
+.btn[data-busy="true"]::after {
+  content: ""; position: absolute; inset: 0; margin: auto;
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: spin 700ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes pulse { 50% { opacity: .35; } }
+
+/* ---------- results region ---------- */
+.region { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-height: 360px; }
+.region-h:focus { outline: none; }
+.region-h:focus-visible { outline: 3px solid var(--w-accent); outline-offset: 4px; border-radius: 6px; }
+.filters { font-size: 14px; margin: 0 0 12px; }
+.status { min-height: 24px; color: var(--fg); font-variant-numeric: tabular-nums; }
+.list { list-style: none; margin: 0; padding: 0; }
+.item, .skel__row { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.item__meta { font-size: 14px; color: var(--muted); }
+
+/* Skeleton: same row height as the content row, so the swap does not shift layout. */
+.skel__bar { position: relative; overflow: hidden; height: 12px; border-radius: 6px; background: var(--skel-base); }
+.skel__bar--title { width: 62%; height: 14px; }
+.skel__bar--meta { width: 28%; }
+.skel__bar::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, var(--skel-hi), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1400ms ease-in-out infinite;
+}
+@keyframes shimmer { to { transform: translateX(100%); } }
+
+.panel { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 24px 16px; border: 1px dashed var(--line); border-radius: 12px; }
+.panel__title { margin: 0; color: var(--fg); font-weight: 400; }   /* stripe.md: body weight, ends with a period */
+.panel__desc { margin: 0 0 12px; font-size: 14px; }
+.panel--error { border-style: solid; border-color: rgba(255, 131, 137, .45); }
+.panel--error .panel__title { color: var(--danger); }
+
+/* ---------- optimistic save ---------- */
+label { display: block; font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+input[type="text"] {
+  width: 100%; min-height: 48px; padding: 0 12px; margin: 0 0 12px;
+  font: inherit; font-size: 16px;   /* >= 16px: no iOS zoom on focus (stripe.md, webview-ui) */
+  color: var(--fg); background: var(--surface); border: 1px solid rgba(255, 255, 255, .22); border-radius: 12px;
+}
+.committed { color: var(--fg); }
+.committed strong[data-pending="true"]::after { content: " \00B7 syncing"; font-weight: 400; color: var(--muted); }
+.msg { min-height: 24px; }
+.msg[data-tone="error"] { color: var(--danger); }
+
+@media (prefers-reduced-motion: reduce) {
+  .skel__bar::after { animation: none; display: none; }        /* static skeleton: no shimmer */
+  .btn[data-busy="true"]::after { animation: pulse 1600ms ease-in-out infinite; border-right-color: currentColor; }
+  .btn__label { transition: none; }
+}
+@media (forced-colors: active) {
+  .skel__bar { border: 1px solid GrayText; }
+  .panel, .region { border-color: CanvasText; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Feedback states</h1>
+  <p>Loading, empty, filtered-empty, error with retry, a busy submit, and an optimistic save. Latencies are simulated.</p>
+
+  <!-- 1. Results region -->
+  <section class="card" aria-label="Fetch scenarios">
+    <div class="row">
+      <button class="btn btn--accent" type="button" data-test="load-ok" data-load="ok" data-latency="900">Load<small>900 ms</small></button>
+      <button class="btn" type="button" data-test="load-edge" data-load="ok" data-latency="300">Load<small>300 ms</small></button>
+      <button class="btn" type="button" data-test="load-empty" data-load="empty" data-latency="200">Empty</button>
+      <button class="btn" type="button" data-test="load-filtered-empty" data-load="filtered" data-latency="200">Filtered empty</button>
+      <button class="btn" type="button" data-test="load-error" data-load="error" data-latency="200">Error</button>
+      <button class="btn" type="button" data-test="load-bg-error" data-load="error" data-latency="200" data-user="false">Background refresh fails</button>
+    </div>
+
+    <!-- The ONE polite announcer for the region. Outside the busy region, so aria-busy does not hold it back.
+         In the DOM and empty from load; text is replaced, with a NBSP toggle so an identical repeat re-announces. -->
+    <p class="status" role="status" aria-live="polite" data-test="status"></p>
+
+    <section class="region" data-test="region" aria-labelledby="results-h" aria-busy="false" data-state="idle" data-skeleton-shown="false">
+      <!-- tabindex=-1: the focus target when the focused control is destroyed by a state change. -->
+      <h2 id="results-h" class="region-h" tabindex="-1" data-test="results-heading">Readings</h2>
+      <p class="filters" data-test="filters">Filters: none</p>
+
+      <p data-test="idle">Pick a scenario above.</p>
+
+      <div class="skel" data-test="skeleton" aria-hidden="true" hidden>
+        <div class="skel__row"><div class="skel__bar skel__bar--title"></div><div class="skel__bar skel__bar--meta"></div></div>
+        <div class="skel__row"><div class="skel__bar skel__bar--title"></div><div class="skel__bar skel__bar--meta"></div></div>
+        <div class="skel__row"><div class="skel__bar skel__bar--title"></div><div class="skel__bar skel__bar--meta"></div></div>
+        <div class="skel__row"><div class="skel__bar skel__bar--title"></div><div class="skel__bar skel__bar--meta"></div></div>
+        <div class="skel__row"><div class="skel__bar skel__bar--title"></div><div class="skel__bar skel__bar--meta"></div></div>
+      </div>
+
+      <ul class="list" data-test="list" hidden></ul>
+
+      <!-- True empty: say what is missing, what happens next, and an action that echoes the title (stripe.md). -->
+      <div class="panel" data-test="empty" hidden>
+        <p class="panel__title">No readings yet.</p>
+        <p class="panel__desc">Readings appear here after your first session.</p>
+        <button class="btn btn--accent" type="button" data-test="add">Add reading</button>
+      </div>
+
+      <!-- Filtered empty: data may exist, so NO create action; offer the way back instead (stripe.md). -->
+      <div class="panel" data-test="filtered-empty" hidden>
+        <p class="panel__title">No results match your filters.</p>
+        <p class="panel__desc">Clear them to see every reading.</p>
+        <button class="btn" type="button" data-test="clear-filters">Clear filters</button>
+      </div>
+
+      <!-- Error: explain the failure and offer retry (stripe.md). Persistent, not a toast (toast.md, WCAG 2.2.1). -->
+      <div class="panel panel--error" data-test="error" hidden>
+        <p class="panel__title">Couldn't load readings.</p>
+        <p class="panel__desc">Check your connection, then retry.</p>
+        <button class="btn btn--accent" type="button" data-test="retry" data-busy="false"><span class="btn__label">Retry</span></button>
+      </div>
+    </section>
+  </section>
+
+  <!-- 2. Busy submit -->
+  <section class="card" aria-labelledby="busy-h">
+    <h2 id="busy-h">Busy button</h2>
+    <form data-test="form" novalidate>
+      <div class="row">
+        <button class="btn btn--accent" type="submit" data-test="submit" data-busy="false"><span class="btn__label">Save changes</span></button>
+      </div>
+      <p class="status" role="status" aria-live="polite" data-test="submit-status"></p>
+      <p data-test="submit-count">Requests sent: 0</p>
+      <p data-test="submit-ignored">Ignored while busy: 0</p>
+    </form>
+  </section>
+
+  <!-- 3. Optimistic save -->
+  <section class="card" aria-labelledby="opt-h">
+    <h2 id="opt-h">Optimistic save</h2>
+    <p class="committed">Pinned ritual: <strong data-test="opt-value" data-value="Morning pages" data-pending="false">Morning pages</strong></p>
+    <label for="opt-input">New name</label>
+    <input type="text" id="opt-input" data-test="opt-input" autocomplete="off" placeholder="e.g. Night walk">
+    <div class="row">
+      <button class="btn btn--accent" type="button" data-test="opt-save">Save</button>
+      <button class="btn" type="button" data-test="opt-fail" aria-pressed="false">Server fails: Off</button>
+    </div>
+    <p class="msg" role="status" aria-live="polite" data-test="opt-msg"></p>
+  </section>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  /* Timing canon (patterns/feedback-states.md). Demo values; keep them in one place. */
+  const SHOW_DELAY = 250;   // show nothing before this: NN/g 0.1 s "instantaneous", spin-delay default 500
+  const MIN_SHOW = 400;     // once shown, keep it this long: spin-delay minDuration 200, M3 minHideDelay
+  const SUBMIT_MS = 1500, OPT_MS = 500, RETRY_MS = 900;
+
+  const $ = (n) => document.querySelector('[data-test="' + n + '"]');
+  const region = $('region'), heading = $('results-heading'), skel = $('skeleton'), list = $('list'),
+    empty = $('empty'), fempty = $('filtered-empty'), error = $('error'), idle = $('idle'),
+    status = $('status'), retry = $('retry'), filtersOut = $('filters');
+  const panels = [idle, skel, list, empty, fempty, error];
+  let seq = 0, showTimer = 0;
+
+  /* Replace the message; if it is identical to the current one, toggle a trailing NBSP so AT sees a change. */
+  function say(el, msg) { el.textContent = el.textContent === msg ? msg + ' ' : msg; }
+  function show(panel) { panels.forEach((p) => { p.hidden = p !== panel; }); }
+  const inPanels = (n) => !!n && panels.some((p) => p.contains(n));
+  const bodyFocus = () => !document.activeElement || document.activeElement === document.body;
+
+  /* Busy state for any button: label kept, spinner overlaid, aria-disabled (stays focusable). */
+  function setBusy(btn, on) {
+    const before = btn.getBoundingClientRect().width;
+    btn.dataset.busy = String(on);
+    if (on) btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled');
+    const after = btn.getBoundingClientRect().width;
+    btn.dataset.widthStable = String(Math.abs(before - after) < 0.5);
+  }
+  const isBusy = (btn) => btn.dataset.busy === 'true';
+
+  function setFilters(text) { filtersOut.textContent = 'Filters: ' + text; }
+
+  function load(kind, latency, opts) {
+    opts = opts || {};
+    const id = ++seq;                       // last request wins; stale responses are dropped
+    let shownAt = 0;
+    clearTimeout(showTimer);
+    region.setAttribute('aria-busy', 'true');
+    region.dataset.skeletonShown = 'false';
+    if (opts.inline) setBusy(opts.inline, true);          // Retry: busy in place, no skeleton
+    else showTimer = setTimeout(() => {
+      if (id !== seq) return;
+      shownAt = performance.now();
+      region.dataset.skeletonShown = 'true';
+      const hadFocus = inPanels(document.activeElement);
+      show(skel);
+      if (hadFocus) heading.focus();                      // the focused control just disappeared
+      say(status, 'Loading readings…');              // one polite "Loading", never one per row
+    }, SHOW_DELAY);
+    setTimeout(() => {
+      if (id !== seq) return;
+      clearTimeout(showTimer);
+      const hold = shownAt ? Math.max(0, MIN_SHOW - (performance.now() - shownAt)) : 0;
+      setTimeout(() => { if (id === seq) render(kind, opts); }, hold);
+    }, latency);
+  }
+
+  function fill(n) {
+    const kinds = ['Breathwork', 'Journal', 'Sprint', 'Reading'];
+    list.textContent = '';
+    for (let i = 1; i <= n; i++) {
+      const li = document.createElement('li'), t = document.createElement('span'), m = document.createElement('span');
+      li.className = 'item'; m.className = 'item__meta';
+      t.textContent = 'Session ' + String(i).padStart(2, '0') + ' · ' + kinds[i % kinds.length];
+      m.textContent = (8 + (i * 7) % 30) + ' min';
+      li.append(t, m); list.appendChild(li);
+    }
+  }
+
+  function render(kind, opts) {
+    const ae = document.activeElement;
+    // Focus is "lost" if it sits in a panel we are about to hide, or fell to <body> after the user
+    // activated a control inside one (WebKit does not focus a clicked button, CONTRACT.md).
+    const lost = inPanels(ae) || (bodyFocus() && inPanels(opts.origin));
+    if (opts.inline) setBusy(opts.inline, false);
+    region.dataset.state = kind;
+    if (kind === 'ok') { fill(12); show(list); }
+    else if (kind === 'empty') show(empty);
+    else if (kind === 'filtered') show(fempty);
+    else show(error);
+    region.setAttribute('aria-busy', 'false');           // content is complete before AT is told
+    if (kind === 'ok') say(status, '12 results');
+    else if (kind === 'empty') say(status, 'No results. No readings yet.');
+    else if (kind === 'filtered') say(status, 'No results match your filters.');
+    else say(status, 'Couldn’t load readings. Retry is available.');
+    if (kind === 'error') { if (opts.user || lost) retry.focus(); }   // user asked and is waiting: take them to the fix
+    else if (lost) heading.focus();                                   // never leave focus on <body>
+  }
+
+  document.querySelectorAll('[data-load]').forEach((b) => b.addEventListener('click', () => {
+    const kind = b.dataset.load;
+    setFilters(kind === 'filtered' ? 'World = Brotherhood, last 7 days' : 'none');
+    load(kind, Number(b.dataset.latency), { user: b.dataset.user !== 'false', origin: b });
+  }));
+  $('clear-filters').addEventListener('click', (e) => {
+    setFilters('none');
+    load('ok', 200, { user: true, origin: e.currentTarget });
+  });
+  retry.addEventListener('click', () => {
+    if (isBusy(retry)) return;              // aria-disabled does not block activation; the handler does
+    say(status, 'Retrying…');
+    load('ok', RETRY_MS, { user: true, inline: retry, origin: retry });
+  });
+  $('add').addEventListener('click', () => say(status, 'Add reading is not part of this demo.'));
+
+  /* ---------- busy submit ---------- */
+  const form = $('form'), submit = $('submit'), submitStatus = $('submit-status');
+  let sent = 0, ignored = 0;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (isBusy(submit)) {                    // second click / Enter / implicit submit while busy
+      ignored++; $('submit-ignored').textContent = 'Ignored while busy: ' + ignored;
+      return;
+    }
+    sent++; $('submit-count').textContent = 'Requests sent: ' + sent;
+    setBusy(submit, true);
+    say(submitStatus, 'Saving…');
+    setTimeout(() => { setBusy(submit, false); say(submitStatus, 'Saved.'); }, SUBMIT_MS);
+  });
+
+  /* ---------- optimistic save with rollback ---------- */
+  const optValue = $('opt-value'), optInput = $('opt-input'), optMsg = $('opt-msg'), optFail = $('opt-fail');
+  let committed = optValue.dataset.value, saveSeq = 0;
+  function paint(v, pending) { optValue.textContent = v; optValue.dataset.value = v; optValue.dataset.pending = String(pending); }
+  optFail.addEventListener('click', () => {
+    const on = optFail.getAttribute('aria-pressed') !== 'true';
+    optFail.setAttribute('aria-pressed', String(on));
+    optFail.textContent = 'Server fails: ' + (on ? 'On' : 'Off');
+  });
+  $('opt-save').addEventListener('click', () => {
+    const next = optInput.value.trim();
+    optMsg.dataset.tone = '';
+    if (!next) { say(optMsg, 'Type a name first.'); return; }
+    if (next === optValue.dataset.value) { say(optMsg, 'No changes.'); return; }
+    const id = ++saveSeq, fails = optFail.getAttribute('aria-pressed') === 'true';
+    paint(next, true);                       // optimistic: the UI shows the result now
+    optMsg.textContent = '';
+    setTimeout(() => {
+      if (!fails) committed = next;          // the server state moves even if a newer save superseded us
+      if (id !== saveSeq) return;            // a newer save owns the screen
+      if (fails) {
+        paint(committed, false);             // roll back to the last value the server confirmed
+        optMsg.dataset.tone = 'error';
+        say(optMsg, 'Couldn’t save “' + next + '”. Your edit is still in the field; Save to try again.');
+      } else {
+        paint(next, false); optInput.value = '';
+        say(optMsg, 'Saved.');
+      }
+    }, OPT_MS);
+  });
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "feedback-states",
+  "targets48": "button, a, input, select",
+  "steps": [
+    {"click": "load-ok"},
+    {"expect": "attr", "el": "region", "name": "aria-busy", "value": "true"},
+    {"wait": 300},
+    {"expect": "visible", "el": "skeleton"},
+    {"expect": "text", "el": "status", "contains": "Loading"},
+    {"wait": 600},
+    {"wait": 250},
+    {"expect": "count", "el": "list", "selector": "li", "n": 12},
+    {"expect": "attr", "el": "region", "name": "aria-busy", "value": "false"},
+    {"expect": "text", "el": "status", "contains": "12 results"},
+
+    {"click": "load-edge"},
+    {"wait": 300},
+    {"expect": "visible", "el": "skeleton"},
+    {"wait": 500},
+    {"expect": "hidden", "el": "skeleton"},
+
+    {"click": "load-empty"},
+    {"wait": 400},
+    {"expect": "attr", "el": "region", "name": "data-skeleton-shown", "value": "false"},
+    {"expect": "text", "el": "empty", "contains": "No readings yet."},
+    {"expect": "visible", "el": "add"},
+    {"expect": "text", "el": "status", "contains": "No results"},
+
+    {"click": "load-filtered-empty"},
+    {"wait": 400},
+    {"expect": "visible", "el": "filtered-empty"},
+    {"expect": "hidden", "el": "add"},
+    {"click": "clear-filters"},
+    {"wait": 400},
+    {"expect": "count", "el": "list", "selector": "li", "n": 12},
+    {"expect": "focused", "el": "results-heading"},
+
+    {"click": "load-error"},
+    {"wait": 400},
+    {"expect": "visible", "el": "error"},
+    {"expect": "focused", "el": "retry"},
+    {"expect": "text", "el": "status", "contains": "Couldn"},
+    {"click": "retry"},
+    {"expect": "attr", "el": "retry", "name": "data-busy", "value": "true"},
+    {"wait": 600},
+    {"wait": 300},
+    {"expect": "count", "el": "list", "selector": "li", "n": 12},
+    {"expect": "focused", "el": "results-heading"},
+
+    {"click": "submit"},
+    {"expect": "attr", "el": "submit", "name": "data-busy", "value": "true"},
+    {"expect": "attr", "el": "submit", "name": "aria-disabled", "value": "true"},
+    {"expect": "attr", "el": "submit", "name": "data-width-stable", "value": "true"},
+    {"expect": "text", "el": "submit", "contains": "Save changes"},
+    {"press": "Enter", "on": "submit"},
+    {"expect": "focused", "el": "submit"},
+    {"expect": "text", "el": "submit-count", "contains": "Requests sent: 1"},
+    {"expect": "text", "el": "submit-ignored", "contains": "Ignored while busy: 1"},
+    {"wait": 600},
+    {"wait": 400},
+    {"expect": "attr", "el": "submit", "name": "data-busy", "value": "false"},
+
+    {"click": "opt-fail"},
+    {"type": "Night walk", "on": "opt-input"},
+    {"click": "opt-save"},
+    {"expect": "attr", "el": "opt-value", "name": "data-value", "value": "Night walk"},
+    {"wait": 600},
+    {"expect": "attr", "el": "opt-value", "name": "data-value", "value": "Morning pages"},
+    {"expect": "text", "el": "opt-msg", "contains": "Couldn"},
+    {"click": "opt-fail"},
+    {"click": "opt-save"},
+    {"wait": 600},
+    {"expect": "attr", "el": "opt-value", "name": "data-value", "value": "Night walk"}
+  ]
+}
+</script>
+</body>
+</html>

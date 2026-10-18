@@ -61,6 +61,8 @@ Ground in the facts in context (LEDGER, MEASUREMENT targets, scoreboard output, 
 Decisions on the table: <2-3 decisions>.
 Do NOT write files, call tools, or spawn agents. Return <= 250 words, exactly: POSITION (2 sentences) / THE ONE MOVE / STOP (max 3) / BIGGEST RISK / CONFIDENCE (low/med/high + why).
 ```
+**Cost warning (measured 10-18):** a fork inherits the whole parent context. Three 300-word deck reviews cost about 556K tokens each late in a long session. Convene the board early in a session, or from a fresh PRISM session with a one-page brief.
+
 Lenses: **Operator** (what to stop; WIP), **Seed Partner** (what a speedrun/YC reader needs), **Bear** (the assumption most likely wrong, plus the cheapest test), **Taste Director** (what reads as AI-made; the smallest fix set), **Distribution Native** (where real traffic comes from this week). PRISM anonymizes the positions, writes `advisory/YYYY-MM-DD-memo.md`, opens it with what's unresolved, and keeps dissent verbatim.
 
 ## What this saves
