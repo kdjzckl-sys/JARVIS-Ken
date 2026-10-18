@@ -87,7 +87,7 @@ Radius therefore collapses to three values: **6 / 12 / 16**. Shadow and border v
 Spacing: no spacing page exists (intro page foundation list: Colors, Typography, Materials, Grid, Icons, Typeface; verified 2026-10-18). Grid (vercel.com/geist/grid) documents the `GridSystem`/`GridCell` component from `@vercel/geistcn/components` (responsive `sm`/`md`/`lg` column props, `guideWidth={1}`), and publishes no gutter values or CSS variables. There is no published spacing scale.
 
 ## Motion
-Nothing about motion was published on the pages fetched. No durations, easings or springs are verified. Treat any "Geist motion token" you see quoted elsewhere as UNVERIFIED. House default for a Geist-style UI: short (150–200ms), ease-out, color/opacity/shadow only, and nothing at all under `prefers-reduced-motion`. That is a recommendation, not Geist.
+No motion page exists in the Geist docs (intro foundation list, 2026-10-18), and the materials and grid pages carry no durations or easings. No durations, easings or springs are verified. Treat any "Geist motion token" you see quoted elsewhere as UNVERIFIED (tried: intro, materials, grid pages; did not scan the site CSS for transition tokens). House default for a Geist-style UI: short (150–200ms), ease-out, color/opacity/shadow only, and nothing at all under `prefers-reduced-motion`. That is a recommendation, not Geist.
 
 ## Signature patterns worth stealing (monochrome restraint, etc.)
 - **Step = role, state = +100.** The most valuable idea. A component never invents a color; it walks its scale (100/200/300 fill, 400/500/600 border, 900/1000 text). Hover and active fall out for free; theming is one remap.
@@ -205,7 +205,7 @@ Primary = gray-1000 fill is this file's choice: gray-700 ("high contrast backgro
 ```
 
 ## Gotchas
-- **No published values.** Anyone quoting Geist hex codes is quoting a scrape of Vercel's CSS or a guess. UNVERIFIED unless you scrape it yourself, and a scrape can change without notice.
+- **No documented values.** The docs publish names and roles, not values. Geist hex codes come from Vercel's shipped CSS (this file's tables were scraped 2026-10-18) or are guesses; a scrape can change without notice, so re-scrape before relying on exact values.
 - **`@vercel/geistcn` is not installable from public npm** (404 on unpkg, 2026-10-16). Don't plan a build around it; replicate.
 - **Step 700 is not "the brand color".** It is "high contrast background"; on gray it is mid-gray. Check contrast before putting text on it.
 - **Tailwind gray collision.** Defining `--color-gray-100…1000` without the `--color-gray-*: initial` reset leaves Tailwind's gray-50/950 live beside yours.
@@ -230,4 +230,7 @@ Primary = gray-1000 fill is this file's choice: gray-700 ("high contrast backgro
 - https://unpkg.com/geist/README.md — import paths, exported names, CSS variables, Tailwind v4/v3 notes, transpilePackages
 - https://unpkg.com/geist/package.json — version 1.8.1, license, peer next >=13.2.0, exports map
 - https://unpkg.com/@vercel/geistcn/package.json — 404 (not on the public registry)
+- https://registry.npmjs.org/geist/latest — re-fetched 2026-10-18: 1.8.1, OFL, peer next >=13.2.0, exports ./font, ./font/{sans,mono,pixel,sans-non-variable,mono-non-variable}
+- https://vercel.com/geist/grid — Grid component docs; no gutters/CSS vars; imports from `@vercel/geistcn/components`
+- https://vercel.com/geist/colors (raw HTML) and its three linked stylesheets under https://vercel.com/vc-ap-b3331f/_next/static/immutable/chunks/ (26m9pll27sgli.css, 2w5uwfm252rr8.css, 39s0xqqmdc-71.css) — source of every "observed-from-site-CSS" value, 2026-10-18
 - Attempted, failed: https://www.npmjs.com/package/geist (403)

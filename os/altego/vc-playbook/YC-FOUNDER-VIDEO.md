@@ -9,7 +9,7 @@ You film it. No agent replaces you on camera. It takes about 20 minutes includin
 - Under 60 seconds. Read it twice, then put the card down.
 
 ## Script (about 140 words, edit into your own words)
-> I'm Kenneth Lionel, a freshman at Seton Hall studying math finance, and I build Alt. Ego by myself.
+> I'm Kenneth Lionel, a freshman at Seton Hall studying math finance, and I built Alt. Ego by myself.
 >
 > It's a personality test that doesn't stop at the label. You get your type and your shadow, the trait you'd rather not hear, on a card you can share. Then the app turns that into a plan, and the next step is a small group that holds you to it.
 >

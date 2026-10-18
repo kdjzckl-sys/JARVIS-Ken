@@ -50,7 +50,7 @@ This closes the playbook's Idea-stage gap and gives us deck slides 2 and 6 and t
 5. "Did you show it to anyone? Who, and what did they say?"
 6. "Who are the 2 people you'd most want to compare yours with?" Text them yourself with tag `kenneth-ep130`.
 
-**Write their words down, not your summary**, in `os/altego/csuite/interviews/2026-10-19.md`. Their exact phrasing becomes the first frame of the next reels. Names stay local (Class A).
+**Write their words down, not your summary.** Copy `os/altego/csuite/interviews/TEMPLATE.md` to one file per call. Their exact phrasing becomes the first frame of the next reels. Names stay local (Class A).
 
 ## 4. Founding-creator email to Personality Hacker (5 min)
 
