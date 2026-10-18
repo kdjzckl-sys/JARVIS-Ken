@@ -55,6 +55,12 @@ const FLOOR_SHIM = () => {
   try { delete HTMLElement.prototype.showPopover; delete HTMLElement.prototype.hidePopover; delete HTMLElement.prototype.togglePopover; } catch (e) {}
   try { Object.defineProperty(HTMLElement.prototype, 'popover', { get() { return undefined; }, set() {}, configurable: true }); } catch (e) {}
   try { delete Document.prototype.startViewTransition; } catch (e) {}
+  /* iOS 15.0-15.3 has no <dialog> methods (15.4) and no inert (15.5). Removing the
+     IDL members steers feature-detecting recipes onto their fallback. The native
+     inert ATTRIBUTE still works in the test engine, so a recipe's own inert
+     fallback (aria-hidden + focus trap) is exercised for its code path, not proven. */
+  try { delete HTMLDialogElement.prototype.showModal; delete HTMLDialogElement.prototype.show; } catch (e) {}
+  try { delete HTMLElement.prototype.inert; } catch (e) {}
   const real = CSS.supports.bind(CSS);
   const modern = /anchor|position-area|position-try|view-transition|animation-timeline|interpolate-size|calc-size|field-sizing|base-select|light-dark|@starting-style|starting-style|text-wrap|from var\(|from oklch|from #/;
   CSS.supports = (...a) => (modern.test(a.join(' ')) ? false : real(...a));
