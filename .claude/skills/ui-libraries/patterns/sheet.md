@@ -95,7 +95,7 @@ From the fetched APG Dialog (Modal) pattern; a sheet adds nothing to the roles, 
 
 Disagreements and our side:
 
-1. **Is the handle a control?** M3 and Ionic: yes, it cycles detents. React Aria and Vaul: decoration. We take the control side: a drag with no keyboard/switch equivalent fails WCAG 2.5.1 (pointer gestures need a single-pointer alternative) and 2.1.1.
+1. **Is the handle a control?** M3 and Ionic: yes, it cycles detents. React Aria and Vaul: decoration. We take the control side: a drag with no keyboard/switch equivalent fails WCAG 2.2 SC 2.5.7 Dragging Movements (needs a single-pointer, non-drag alternative) and 2.1.1 Keyboard.
 2. **Does a flick skip snap points?** Vaul and Base UI: yes by default (Vaul at > 2 px/ms). With two snaps the question is only "can one flick from full close it". We say no.
 3. **Content scroll at a partial snap.** React Aria: content does not scroll until full. Ionic: `expandToScroll` toggles the same choice. We follow React Aria; it also makes the lower half reachable (pull up expands first).
 4. **Backdrop at low snaps.** Ionic's `backdropBreakpoint` and Vaul's `fadeFromIndex` let the page stay interactive at the lowest snap (a map + results sheet). That is a standard (non-modal) sheet at that snap and must drop `aria-modal`/inert there. The recipe stays modal at every snap.

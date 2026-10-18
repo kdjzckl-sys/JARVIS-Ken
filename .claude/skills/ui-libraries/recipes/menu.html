@@ -237,8 +237,14 @@ html.has-anchor .menu {
     trigger.setAttribute('aria-expanded', 'true');
     menu.setAttribute('data-open', '');
     if (!HAS_ANCHOR) startTracking();
-    focusItem(where);
+    /* A finger tap focuses the menu container, not item 1, so no item looks preselected.
+       Keyboard, mouse and screen-reader "virtual" clicks get APG first-item focus. */
+    if (where === 'first' && lastPointer === 'touch') menu.focus();
+    else focusItem(where);
+    lastPointer = '';
   }
+  var lastPointer = '';
+  trigger.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType; });
   function close(returnFocus) {
     if (isOpen()) { if (HAS_POPOVER) menu.hidePopover(); else menu.hidden = true; }
     afterClose();
@@ -289,7 +295,9 @@ html.has-anchor .menu {
       var on = el.getAttribute('aria-checked') !== 'true';
       el.setAttribute('aria-checked', on ? 'true' : 'false');
       announce(label(el) + ': ' + (on ? 'on' : 'off'));
-      if (via === 'space') return;      /* APG optional: Space toggles without closing */
+      /* Space (APG optional) and pointer (Base UI CheckboxItem closeOnClick=false) toggle in
+         place; Enter toggles and closes (APG: "activates the item and closes the menu"). */
+      if (via === 'space' || via === 'pointer') return;
     } else {
       announce(label(el));
     }
