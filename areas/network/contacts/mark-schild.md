@@ -142,3 +142,22 @@ Book a slot in Compass for the week of 2026-10-12 first, then send:
   500 finance majors"; Seton Hall's CFA team has reached the "Final Four" 14
   times in 17 years, winning the American Championship in 2017 and 2020.
 - Channel is **email from his Seton Hall address**, never LinkedIn.
+
+## Draft - re-open + intro ask for Christine Milano (Compass booking, then email from the SHU address, send Mon 2026-10-19). SUPERSEDES the 2026-10-07 re-open above.
+
+Why: the 10-07 draft never went out and its "week of October 12" is now in the past. The connect queue (2026-10-18) also routes Christine Milano through Schild as a double-opt-in intro, so the ask rides in this one message instead of a second email. Book a Compass slot for the week of 2026-10-26 first, then send:
+
+> Hi Dean Schild,
+>
+> Last August you told me to book time through Compass, and I never did. I've now requested a slot for the week of October 26.
+>
+> I'm a sophomore in Mathematical Finance and co-VP of the Hall Street Fund.
+>
+> I'll bring one question: which Stillman programs should a markets-track sophomore not miss? Would you also introduce me to Christine Milano at the Career Center, if she's open to it? She covers the Math Finance cohort.
+>
+> Best regards,
+> Kenneth Lionel
+
+- 81 words with greeting and sign-off. Gate `--level faculty` (stdin): MASS 8 / SIGNAL 59; only flag ANCHOR (stdin artifact; the anchor is his own 2025-08-29 reply telling Kenneth to book through Compass).
+- Follow-up trigger: no Compass confirmation by Fri 10-23, re-book the next open slot; no second email. At the meeting, the Hult question in Notes still applies.
+- 2026-10-18 — Rewritten by extro (connect queue move `ask_for_intro` for christine-milano). Nothing sent. After sending: `py -3 bin/network/mark_sent.py mark-schild`.

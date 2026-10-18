@@ -327,3 +327,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-18 19:09] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-10-18T19-06-41.log) (turns=14, cost=$1.0093)
 [2026-10-18 19:16] ford ran — JARVIS/wiki/raw/agents/ford/2026-10-18-gigerenzer-vs-kahneman-heuristics-rational.md (turns=32, cost=$2.1441)
 [2026-10-18 19:23] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-10-18-weekly-review.md (turns=18, cost=$0.8054)
+[2026-10-18 19:47] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-18-extro-daily.md (turns=27, cost=$6.8159)

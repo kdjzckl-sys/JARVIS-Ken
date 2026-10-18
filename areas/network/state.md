@@ -1,8 +1,8 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-10-06
-next_pass: 2026-10-07
+last_pass: 2026-10-18
+next_pass: 2026-10-19
 crm_status: live
 frontmatter_note: "TERMINATED 2026-09-18. This file opened with `---` on line 1 and had NO closing delimiter - `grep '^---$'` returned only line 1 and line 4798, and 4798 is a horizontal rule inside a prose section. **This file has never had parseable frontmatter.** Every number below has been read by agents as prose and by no parser at all, which is exactly how a wrong `sends_ever` sat here unchallenged. The closing `---` was added this pass."
 contacts_total: 336     # RE-COUNTED FROM DISK 2026-10-06 (`ls areas/network/contacts | grep -v README | wc -l` -> 336). 332 + 4 this pass: andrew-youngberg, alan-xu, alyssa-collazo (connect queue, in_crm:false) + paul-tscherednikov (sourced from the export markets gap).
@@ -5432,3 +5432,11 @@ message until first-party confirmed), Office of the New York City Comptroller
 
 - 2026-10-13 03:34 (extro, 10-12 rooms-list retry): +3 contacts (gary-wolf, david-stengle, deniz-ozenbas; promoted from the rooms list after re-fetching their source pages). 8 new drafts inline in JARVIS/wiki/raw/agents/extro/2026-10-12-rooms-list-sendable.md. 12 of the 21 overnight S&T emails opened Mr./Ms.; switched to first names in the outbox and contact files (Masterson kept, first name ambiguous). Overdue: Hart thank-you (due 10-08), Quraish thank-you (due 10-10), Schild re-open (due 10-07), Krawczyk (due 10-02), Roche (due 09-02). Nothing sent.
 - 2026-10-13 (retry 2, run 2026-10-15) | gone-quiet close-the-loop drafts (España, Opitz, Topczewski, Hreshko) rewritten to offer concrete slots from Kenneth's class schedule + Google Calendar (10-26..11-06); slot ledger in JARVIS/wiki/raw/agents/extro/2026-10-13-extro-daily-gone-quiet.md. New warm file shegufta-tasneem.md (export thread: booked in 3 min when Kenneth sent concrete slots). Calendly 401 -> Hreshko Fri/Sat slots need a manual block before send. Nothing sent.
+
+## Pass 2026-10-18 (extro daily, 19:30 ET)
+
+- **Contacts on disk: 490** (`ls areas/network/contacts | grep -v README | wc -l`). +3 this pass: pete-desantis, ryan-rudnick (connect queue, in_crm false, from Kenneth's export), koushiki-bose (PGIM Fixed Income VP, public bio). All `s-and-t`, tiers analyst/analyst/vp, 0 md. Quota met 3/3 junior.
+- **Drafts:** 5 new (desantis, rudnick, schild re-open carrying the Milano intro ask, aadi-thayyar followup-t1, bose), plus 3 live drafts restated (novak, nelson, vina-reddy). Sheet: `connect/drafts/2026-10-18.md`.
+- **Gated:** li:samuel-w (surname not in export, full-name gate); tessa-benson-greenwald (office hours not on file).
+- **Correction:** PGIM does carry Seton Hall alumni (Harnischfeger, Motta, Godwin, all VPs, all pirate's). Noted in `jordan-rosenhouse.md`.
+- **Bottleneck:** sends. The 10-15 call-push batch is unsent across the board. Next pass should check `mark_sent` records before writing more.

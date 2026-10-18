@@ -187,3 +187,5 @@ Did PAG create that mobility, or did you have to ask for every move? Even a one-
 
 Kenneth
 ```
+
+- 2026-10-18 — **Correction (extro sourcing sweep):** the note above that "no Seton Hall tie exists at PGIM" is wrong. Three PGIM Fixed Income VP bios print Seton Hall degrees: Andrew Harnischfeger (BS Finance), Scott Motta (BA/MBA joint program), Derek Godwin (BSBA + MS Accounting). All three are pirate's (pipeline or unverified list), so extro did not file them. Do not skip PGIM on a Seton Hall search.

@@ -154,3 +154,20 @@ Email **reply inside Kenneth's own Sent thread `1a0a628299d9d68f`**. **Send Fri 
 - Gate `--level followup`: MASS 10.0 / SIGNAL 60.0, SEND (2026-10-04). 59 words, 317 characters.
 
 - 2026-10-04 — Voice rewrite written (extro). Nothing sent. After sending: `py -3 bin/network/mark_sent.py aadi-thayyar`.
+
+## Draft - followup-t1 (email, send Tue 2026-10-20, ONLY after the checks below)
+
+> Hey Aadi,
+>
+> Following up on my note from September. Since then I launched a public dashboard that models how the Fed reacts to each new data release, which is the closest I've come to building for a desk.
+>
+> One question, answerable in a line: what does equities technology at JPM Asset Management decide that the portfolio managers never see?
+>
+> Best regards,
+> Kenneth Lionel
+
+- 63 words. Gate `--level md` (stdin): MASS 10 / SIGNAL 49; only flag ANCHOR (stdin artifact). The template's call re-offer was removed: the gate flags a call ask to a cold MD as the wrong channel, so the ask is one question answerable in a line.
+- New information: the FOMC reaction-function dashboard went public 2026-09-30, after the 09-21 first touch.
+- **Before sending:** (1) the address `aadi.thayyar@jpmorgan.com` is CONSTRUCTED, never observed; search Gmail for a bounce on the 09-21 send first, and if it bounced, do not send this to the same address. (2) The Chennai hook in the first touch is still UNSOURCED; this follow-up does not repeat it.
+- Follow-up trigger: this is t1. One t2 ten business days after it, then stop.
+- 2026-10-18 — Drafted by extro (connect queue followup, 14 days overdue). Nothing sent.

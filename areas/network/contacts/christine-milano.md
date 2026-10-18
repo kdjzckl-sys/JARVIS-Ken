@@ -384,3 +384,5 @@ Claims: co-VP HSF, `memory/user_education_recruiting_facts.md`. Hook: her assign
 24-hour rule after the meeting: a thank-you referencing one thing she said. Honor the panel offer if she takes it.
 
 - 2026-10-01: Email retired; office-hours slot staged 2026-10-08 via Compass. Nothing sent.
+
+- 2026-10-18 — Connect queue moved her to `ask_for_intro` via mark-schild. The intro ask now rides in Schild's re-open (`contacts/mark-schild.md`, 2026-10-18 section). The direct email above stays HELD until Schild answers or 2026-11-06, whichever first. Review note: it runs ~150 words, over the kenneth-t1 80-word line; if it fires as a fallback, cut it to the one employer-timeline question first. Nothing sent.
