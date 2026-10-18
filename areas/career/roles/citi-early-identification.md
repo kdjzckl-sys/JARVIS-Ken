@@ -35,7 +35,7 @@ st_track: "Markets"
 ats: "pass (2026-10-14) — S&T page vs live req text, 5,692 chars, all contact fields parse, 33.3% coverage"
 reviewed: "2026-10-14"
 resume_as_of: 2026-10-12
-last_verified: 2026-10-16
+last_verified: 2026-10-18
 ---
 
 # Citi — Early Identification
@@ -167,6 +167,8 @@ not the ask. `david-silber.md` remains barred here for the reason above.
 **What's missing, you supply:** (1) a Citi Workday account (hunter never creates accounts); (2) any GPA or transcript entry the form asks for (3.9 cumulative; the posting prefers 3.3+); (3) EEO answers; (4) confirm you have not already used an Early ID slot this cycle; (5) the real Workday prompts. The four above are the likely set, not read from the form; if a prompt differs, answer from the closest one. (6) **Your call, not a fix:** the posting lists Sales first and asks for someone "confident and comfortable with clients", and the S&T page carries no sales line. If you have real client-facing sales work (WOW, field sales), one honest sentence of it belongs in the team answer. Hunter will not write it without the facts.
 
 ## Log
+
+- 2026-10-18 (hunter daily): Workday CXS re-read: canApply true, 'Applications close on October 23rd at 11:59 PM ET'. 5 days.
 - 2026-10-10 — DEMOTED open -> unverified. The only known Early ID req (IB SF Healthcare, _26999868) now returns 403 on Workday CXS (same signature as Blackstone after its close). Searches of site `2` for "Early ID" and "Early Identification" return no Early ID program in the top 20. The Markets req was never posted. Not queue-eligible on this evidence. Kenneth: one look at jobs.citi.com/early-career-programs in a browser settles it.
 - 2026-10-05 — Re-checked Citi Workday ("Early ID" search, CXS API): still ONLY req 26999868 (IB, SF Healthcare). The Markets-track req has NOT posted. No packet, on purpose: the 2-application cap means the wrong req burns a slot. Blocker = Markets req not live. Closes 2026-10-23 (18 days). Re-check daily.
 - 2026-08-31 - **Referral path RE-CHECKED against the live CRM (now 147 files, up from 121)

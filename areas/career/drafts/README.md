@@ -6,7 +6,6 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-10-16 | -2 | New Enterprise Associates (NEA) - NEA Undergraduate Fellowship | yes | 82 | AI FOUNDER | pending | no | [nea-undergraduate-fellowship](nea-undergraduate-fellowship.md) |
 | 2026-10-23 | 5 | Citi (Citigroup) - Early ID Program – Markets (Sales & Trading), Fall 2026 – Ne | yes | 88 | S&T | pending | no | [citi-early-identification](citi-early-identification.md) |
 | 2026-10-28 | 10 | TD Securities - 2027 Invest in Success Program (New York) | yes | 88 | S&T | pending | no | [td-securities-first-look-invest-in-success](td-securities-first-look-invest-in-success.md) |
 | 2026-10-30 | 12 | Morgan Stanley - Morgan Stanley 2026 Early Insights Program | yes | 87 | S&T | pending | no | [morgan-stanley-early-insights](morgan-stanley-early-insights.md) |
@@ -78,6 +77,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [moelis-discovery-and-ldp](moelis-discovery-and-ldp.md)
 - [moelis-leadership-development-program-2026](moelis-leadership-development-program-2026.md)
 - [munich-re-sldp-underwriting-intern-2027](munich-re-sldp-underwriting-intern-2027.md)
+- [nea-undergraduate-fellowship](nea-undergraduate-fellowship.md)
 - [newform-bd-intern](newform-bd-intern.md)
 - [ny-fed-sophomore-career-exploration](ny-fed-sophomore-career-exploration.md)
 - [optiver-quantitative-intern-s2027](optiver-quantitative-intern-s2027.md)

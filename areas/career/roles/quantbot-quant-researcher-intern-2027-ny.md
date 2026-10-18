@@ -43,5 +43,7 @@ areas/network/contacts/paul-white.md
 
 
 ## Log
+
+- 2026-10-18 (hunter daily): Greenhouse API quantbot-technologies 4299496009 live (updated 2026-08-12). Sweep MOVED flag benign (same redirect).
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch): sourced first-party today; watch at 46. Eligibility 15/35 ('ideally with one year left'; he has two). Edge 8/25: a research seat priced for MS/PhD-level candidates. Vector 12/20. Timing 9/10. Logistics 2/10 placeholder for mode unstated. Re
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York).

@@ -342,6 +342,8 @@ room the answer it wants.
 5. **The two-application decision - see the decision block at the top of the apply queue.**
 
 ## Log
+
+- 2026-10-18 (hunter daily): tal.net opp 3220 rendered live (sweep MOVED flag = xf- token stripped on redirect, benign). Takes queue slot 5 after NEA closed.
 - 2026-09-06 — **Sourced and verified first-party.** Retrieved Evercore's own candidate-portal
   event page (HTTP 200, full text read) and captured the sentence *"The 2028 Summer Analyst
   application will open on September 8, 2026 and close on November 15, 2026."* Scored **88** —

@@ -34,7 +34,7 @@ reviewed: 2026-09-12
 sourced: 2026-09-08
 applied: ""
 revisit: ""
-last_verified: 2026-10-16
+last_verified: 2026-10-18
 ---
 
 # Evercore ISI — Equities: Sales & Trading Summer Intern Program (2028 cycle)
@@ -324,6 +324,8 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
    submit, the slot is spent. Withdrawal does not give it back.
 
 ## Log
+
+- 2026-10-18 (hunter daily): tal.net opp 3260 rendered live, Dec 2028-Jun 2029 window. 11-15 still from the students page.
 - 2026-10-15 - OUTCRY apply-board pass: re-verified first-party, evercore.tal.net opp 3260 HTTP 200 (rendered this time, no bot check): "Applications open September 9, 2026, and close November 15, 2026"; "graduation date between December 2028 and June 2029"; "Applications will not be reviewed on a rolling basis"; "Students may submit a maximum of two applications".
 - 2026-09-08 — **Sourced first-party and used to correct Kenneth's stated premise.** He believed
   Evercore ISI Summer 2027 applications opened today. Retrieved the actual 2027 ISI requisition

@@ -220,3 +220,6 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 - 2026-10-16 17:30 | sourced 13 / packets 4 / submitted 0 | slug: outcry-apply-board-2026-10-16
 <!-- packet-count: 4 -->
   [packet+scan, OUTCRY dispatch] Re-verified 18 board items first-party (all live; Bracebridge 404). Added SIG Discovery to board (missing 10-15). New packets: RBC GM SA Origination DE (77, 11-13, sophomore-eligible), Voloridge QT (77), Trillium NYC (53, class-yr rule), Capula (43, class-yr rule); all ATS pass + fresh reviewer + one revision (Capula, Voloridge blocked on claims, fixed). Watch: Quantbot DTA/QR, Akuna QD&S, Std Chartered (unpaid, 11-15). Killed 6. 2028 S&T: none live anywhere. MS EI close 10-30 from MS feed field. Queue slot 5 Evercore ISI -> RBC. Brief: os/career/2026-10-16-apply-board.md
+- 2026-10-18 19:10 | sourced 0 / packets 0 / submitted 0 | slug: hunter-daily
+<!-- packet-count: 0 -->
+  [daily] Sweep 0 net-new, 9 drift all benign (Quantbot x2 + Trillium live on Greenhouse API). Re-verified first-party: Citi EI 10-23 (5d), TD 10-28 (10d), MS EI no stated close (10-30 est, 12d), Evercore ISI + SA 11-15 (28d), SC 11-15. NEA closed 10-16, submission unknown; Evercore SA takes slot 5. No open >=70 without a packet. queue_query/undated --check PASS, track_gate 0, cv_route 0 MISSING. Brief: JARVIS/wiki/raw/agents/hunter/2026-10-18-hunter-daily.md

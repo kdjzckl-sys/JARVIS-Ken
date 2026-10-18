@@ -133,6 +133,8 @@ None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/`
 
 ## Log
 
+- 2026-10-18 (hunter daily): jobs.standardchartered.com 63952 rendered live: 'Sophomore students', fast-track to 2028 NY SI.
+
 - 2026-08-08 — Sourced. First-party eligibility quoted from sc.com's Insight Programme page
   (*"first year students (or second year of a four-year degree)"*, *"February – New York"*).
   2026 New York job page confirmed dead first-party. Scored 72 → `watch`. **Revisit 2026-10-01

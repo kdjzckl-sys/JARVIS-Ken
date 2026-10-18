@@ -1,14 +1,14 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-10-16
-last_verified: 2026-10-16
-next_pass: 2026-10-17
+last_pass: 2026-10-18
+last_verified: 2026-10-18
+next_pass: 2026-10-19
 board_status: live
 roles_total: 208
 queue_live: 5
-queue_method: "bin/career/queue_query.py --check PASS 2026-10-16 17:30 (manifest = top-5 query: NEA, Citi EI, TD, MS EI, RBC GM SA Origination DE); undated.py --check PASS (26); track_gate 0 violations."
-sweep_status: "2026-10-16 11:45 sweep read first. 0 net-new across 55 boards (6348 postings). Drift 6: Evercore x3 + Academy = benign redirects (all render 200); Future Founders 403 now 200 (get-notified form, no dates); Valiant forms.gle 401 held (Google sign-in wall)."
+queue_method: "bin/career/queue_query.py --check PASS 2026-10-18 (manifest = top-5 query: Citi EI, TD, MS EI, Evercore ISI, Evercore SA); undated.py --check PASS (23); track_gate 0 violations."
+sweep_status: "2026-10-18 18:51 sweep read first. 0 net-new across 55 boards (6369 postings). Drift 9, all benign: Evercore x3 + Academy redirects; Quantbot x2 + Trillium confirmed live on Greenhouse API; Future Founders 200 (interest form, no dates); Valiant forms.gle 401 held."
 ---
 
 # Career - opportunity board
@@ -50,6 +50,22 @@ sit outside the split. Whether insight programs are exempt from the paid rule is
 conflict 1). Hybrid is empty. His own fall LinkedIn sends split 3 remote / 11 hybrid / 12 in-person / 19 unstated.
 
 ---
+
+# 0. HUNTER DAILY, 2026-10-18: NEA CLOSED. CITI HAS 5 DAYS. EVERCORE SA TAKES SLOT 5
+
+- **Re-verified first-party today:** Citi Early ID Markets 261000166 canApply true, "close on October 23rd at 11:59 PM ET"
+  (**5d**) · TD R_1515362 endDate 10-28, "9 days left to apply" (**10d**) · MS EI 22166 renders, still no stated close,
+  10-30 estimate (**12d**) · Evercore ISI 3260 and SA 3220 render (**28d**, 11-15 from the students page) · Standard
+  Chartered 63952 renders (**28d**, first above the cap).
+- **NEA -> `closed`** (10-16 11:59pm PT passed). No `applied:` date, 0 drafts submitted: submission UNKNOWN, Kenneth to confirm.
+- **Sweep drift 9, all benign.** Quantbot DTA/QR and Trillium confirmed live on the Greenhouse API (careers-page redirect
+  strips the path). Valiant 401 held.
+- **Sourced 0.** Sweep 0 net-new; workday.py scan nothing for his class; no web search (the 10-16 searches on the same
+  lanes cleared nothing).
+- **Packets 0 new.** No open >=70 role without one. cv_route 0 MISSING; claims 1 stale (Citi Markets SA, already
+  drafted-stale); prose 0. drafts.py 33 pending / 0 approved / 0 submitted.
+- **Split:** 2 remote / 0 hybrid / 3 in-person against 50/25/25. Remote and hybrid have no live dated qualifier.
+- Brief: `JARVIS/wiki/raw/agents/hunter/2026-10-18-hunter-daily.md`
 
 # 0a-bis. OUTCRY APPLY-BOARD PASS, 2026-10-16 17:30: RBC TAKES SLOT 5; 4 NEW PACKETS; NO 2028 S&T LIVE ANYWHERE
 

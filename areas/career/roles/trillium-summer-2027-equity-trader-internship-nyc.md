@@ -95,6 +95,8 @@ None in CRM. `areas/network/contacts/` has no Trillium contact.
 - **Class year.** The window is Spring 2028, and your resume says May 2029. This is an apply-anyway seat, so expect the filter.
 
 ## Log
+
+- 2026-10-18 (hunter daily): Greenhouse API trillium 5076003007 live (updated 2026-09-23). Sweep MOVED flag benign (redirect strips path).
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch): sourced first-party via Greenhouse boards API (board `trillium`, HTTP 200, req 5076003007, requisition 77). Class-of-2028 window, so eligible: no. Routed to open with a packet under the class-year rule. Packet drafted.
 - 2026-10-16 - ATS gate pass; fresh-context reviewer: no blocking claim in the application text. One unsupported line in the internal header ('expected to be filled by January 2027', from an aggregator-relayed page that 404s) was REMOVED. Letter rewritten once: the opener misread the program (interns make simulated decisions), it no longer repeats the essay's simulator paragraph, the checklist sentence is gone, and it's now tied to Trillium's in-house tech, mentor and trade review. The essay's macro paragraph (18.5 had no usable unit for an equities shop) was replaced with team and committee work (Point72 four-person case, Hall Street committee).
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (NYC req 5076003007 only (Chicago and Miami reqs are separate)).

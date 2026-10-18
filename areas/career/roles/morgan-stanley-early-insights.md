@@ -38,7 +38,7 @@ resume_as_of: 2026-09-22
 program: insight
 track_class: markets-scoped
 st_track: "Sales & Trading"
-last_verified: 2026-10-16
+last_verified: 2026-10-18
 ---
 
 # Morgan Stanley — Early Insights Program
@@ -193,6 +193,8 @@ None usable. `areas/network/contacts/cheryl-glory.md` (Morgan Stanley & Co. LLC,
 - **Possibly requested:** an unofficial transcript or a current GPA. The 2025 edition asked for the GPA.
 
 ## Log
+
+- 2026-10-18 (hunter daily): tal.net opp 22166 rendered: Dec 2028-Jun 2029 window, sessions Nov 2 + Nov 5 virtual. Still no stated close; MS events feed rejected the query today, 10-30 stays the 10-16 feed read.
 - 2026-10-15 — OUTCRY Lane B fork: opp 22166 READ first-party today (single WebFetch on the tal.net req, no browser, no account): page live, title "Morgan Stanley 2026 Early Insights Program", eligibility "second-year undergraduate students graduating between December 2028 and June 2029", sessions "November 2nd and November 5th" 5:30pm ET virtual, Sales & Trading listed among the areas of interest. **Still no registration deadline stated; no pay stated.** 10-30 stays `estimated`. The 2025 cycle closed 10-23 for late-Oct sessions (about a week before); this year's sessions are 11-02/11-05, so 10-30 is consistent, but an undated tal.net req can be pulled without notice. Submit this week, not on the 29th.
 - 2026-10-10 — PACKET BUILT (S&T PDF). Re-verified first-party: eligibility text unchanged, program dates 11-02 / 11-05, still no stated registration deadline. ATS: hard checks pass; keyword report meaningless (page chrome). reviewer: BLOCKED the first draft on unsupported or overstated claims: "Campus Application Center" as how-he-heard (invented), 18.5 points without "at equal false-alarm cost", "instead of a baseline I could beat" (he did beat one), "hold-versus-move" (metric is directional accuracy), a causal claim for why the strip wins, "track" and "two sessions" (posting states neither), "full course load", "rate path". Also flagged: no why-MS, IB/GCM ignored. Revised once: every flagged claim removed or corrected, IB/GCM tied to the Acquisition Network seat, how-heard left to Kenneth, case-study prep pointed to belfort.
 - 2026-08-31 - **SAME-EMPLOYER REFERRAL PATH FOUND. Third one surfaced by this pass's fresh

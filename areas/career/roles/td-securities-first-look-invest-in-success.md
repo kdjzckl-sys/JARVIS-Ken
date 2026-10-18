@@ -35,7 +35,7 @@ revisit: ""
 program: insight
 track_class: markets-scoped
 st_track: "Global Markets (Fixed Income / U.S. Equities)"
-last_verified: 2026-10-16
+last_verified: 2026-10-18
 ---
 # TD Securities — First Look: Sales & Trading Insights Program / Invest in Success Program
 
@@ -108,6 +108,8 @@ The program also ends in a guaranteed on-site interview for TD's 2028 Summer Ana
 3. Nothing else: the essay PDF is built (path above). Upload it as the second file in the Resume/CV slot.
 
 ## Log
+
+- 2026-10-18 (hunter daily): Workday CXS re-read: canApply true, endDate 2026-10-28, '9 days left to apply', Class of 2029, $30-45 stated.
 - 2026-10-10 — re-verified first-party: Workday CXS endDate 2026-10-28, canApply true. Last safe evening 2026-10-27.
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Watch, re-check the TD Workday feed weekly from 2026-10-19. CRM: reid-noch.md and sergio-ferreira.md (TD Securities).
 - 2026-10-07 — LIVE. OUTCRY S&T insight sweep found req R_1515362 '2027 Invest in Success Program (New York)' posted TODAY on TD Workday (CXS API: startDate 2026-10-07, endDate 2026-10-28, canApply true). Verbatim: 'Sophomores currently enrolled in a bachelor's degree program (Class of 2029)'; 'Application deadline: Wednesday, October 28, 2026 11:59 PM ET'; program January 19 & 20, 2027; notification by 2027-01-08; essay ≤300 words attached as a secondary document under Resume/CV; 'Receive guaranteed on-site interviews for TD Securities' 2028 U.S. Summer Analyst Program'. watch 50 -> open 88. First Look: Sales & Trading Insights has NOT posted (Workday search 'First Look' / 'Sales & Trading Insights' returns nothing relevant) — when it does, it gets its own role file. crm_link reid-noch.md (VP S&T, TD Securities) retained.

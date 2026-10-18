@@ -45,5 +45,7 @@ areas/network/contacts/paul-white.md
 
 
 ## Log
+
+- 2026-10-18 (hunter daily): Greenhouse API quantbot-technologies 4299767009 live (updated 2026-08-11). Sweep MOVED flag = careers page strips the path; its 'Summer 2026 closed' banner is a stale JS fallback, not this req.
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch): sourced first-party today; watch at 64. Eligibility 15/35: CS/Data Science field is the stated bar and Math Finance is adjacent at best; juniors/seniors 'encouraged', not required; 2029 is a form option. Edge 16/25: alt-data signal screenin
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York).

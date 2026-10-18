@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-10-16 (rulings 10-16 applied: NY-only seats, insight pay exemption; rebuilt from role files after a disk-full truncation)
+generated: 2026-10-18 (hunter daily; NEA closed 10-16 and dropped; Evercore SA takes slot 5; items 1-4 carried verbatim from the 10-16 rebuild)
 method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) - order and cap from bin/career/queue_query.py; the undated section is produced by bin/career/undated.py. Insight programs pass bin/career/track_gate.py (S&T-only rule, 2026-10-11) and every role passes bin/career/seat_gate.py (NY-only seat + insight pay exemption, 2026-10-16) before score is read.
 cap: 5
 ---
@@ -12,138 +12,69 @@ cap: 5
 Kenneth submits every one of these himself. Nothing here has been or will be auto-submitted.
 
 ```queue-manifest
-nea-undergraduate-fellowship
 citi-early-identification
 td-securities-first-look-invest-in-success
 morgan-stanley-early-insights
 evercore-isi-equities-sales-trading-2028
+evercore-summer-analyst-2028
 ```
 
 ---
 
-# THE COUNTDOWN - RE-VERIFIED FIRST-PARTY 2026-10-16 (hunter daily, read at ~12:00 ET)
+# THE COUNTDOWN - RE-VERIFIED FIRST-PARTY 2026-10-18 (hunter daily)
 
-**Rulings 10-16 (Kenneth: "ok I'm only looking at NY, unpaid is fine for insights"), applied this pass and enforced by `bin/career/seat_gate.py`.** In-person and hybrid seats count only in the NYC metro (boroughs plus Jersey City and Hoboken). Remote stays eligible. Insight programs are exempt from the paid rule; internships stay paid-only. **RBC Wilmington was killed on location, so Evercore ISI takes slot 5.** Standard Chartered Spring Insight (11-15) is promoted with a reviewed packet and sits first above the cap.
+Days are counted from **10-18**. Every row below was re-read today by plain HTTP against the employer's own system. The
+day counts inside each packet were written on the day the packet was built; **this table supersedes them.**
 
-Days are counted from **10-16**. Re-read today by plain HTTP, all first-party: NEA (neafellowship.com: "Applications are
-open until Friday, October 16 at 11:59pm PT"), Citi (Workday CXS 261000166, canApply true, "Applications close on October
-23rd at 11:59 PM ET"), TD (Workday CXS R_1515362, endDate 2026-10-28, "Application deadline: Wednesday, October 28, 2026
-11:59 PM ET", pay "$30.00 - $45.00 USD"). **Morgan Stanley and Evercore ISI both rendered on tal.net today without the bot
-check** - first fresh read of either in days. MS: "open to second-year undergraduate students graduating between December
-2028 and June 2029", sessions **November 2nd and November 5th, 5:30pm ET, virtual**; still no application deadline on the
-page. MS's own careers feed (eventdetails.json) carries eventEndDate **Friday, October 30, 2026** for opp 22166, so submit by
-10-29. Evercore ISI 3260: live, "graduation date between December 2028 and June 2029" (you, exactly); the posting body states
-no close, the 11-15 close is from Evercore's own students page (quoted in the role file).
+- **Citi** Workday CXS 261000166: `canApply: true`, body "Applications close on October 23rd at 11:59 PM ET". **5 days.**
+- **TD** Workday CXS R_1515362: `canApply: true`, endDate 2026-10-28, Workday shows "9 days left to apply", body
+  "Application deadline: Wednesday, October 28, 2026 11:59 PM ET", "Sophomores ... (Class of 2029)", pay "$30.00 - $45.00",
+  program January 19 & 20, 2027. **10 days, safe evening 10-27.**
+- **Morgan Stanley** opp 22166 rendered on tal.net: "graduating between December 2028 and June 2029", "November 2nd and
+  November 5th, 5:30pm ET, Virtual". **Still no stated close on the page.** MS's events feed rejected the query today, so
+  10-30 stays the 10-16 feed read, unconfirmed today. **12 days; submit by 10-29, earlier is cheaper** (MS closed its UK
+  edition early on demand).
+- **Evercore ISI** opp 3260 rendered: "graduation date between December 2028 and June 2029". Body states no close; 11-15
+  is from Evercore's students page (10-16 read). **28 days.**
+- **Evercore SA** opp 3220 rendered live today. 11-15 is the same students-page date. **28 days.**
 
-**NEA closes TONIGHT, 11:59pm PT = 2:59am ET Saturday. 0 days. ~25 min. It is the only item on this board where a missed
-evening costs the whole cycle.** Bracebridge also closed at noon today; it stayed killed per your 10-12 call.
+**NEA closed Friday 10-16, 11:59pm PT.** It is off the queue. Nothing on disk shows a submission (no `applied:` date, 0
+drafts marked submitted). If you sent it, tell me and it gets `applied: 2026-10-16`; if you didn't, it is gone for this cycle.
 
 | # | Role | Stated close, first-party | Last safe evening | Days | Mode | Pay |
 |---|---|---|---|---|---|---|
-| 1 | NEA Undergraduate Fellowship | 10-16 11:59pm PT (re-read 10-16) | **tonight** | **0** | remote | paid (stipend, no amount) |
-| 2 | Citi Early ID - Markets (Sales & Trading), NYC | 10-23 11:59 PM ET (re-read 10-16) | 10-23 | **7** | remote (virtual) | unverified (insight: exempt) |
-| 3 | TD Securities 2027 Invest in Success (Markets) | 10-28 11:59 PM ET (re-read 10-16) | 10-27 | **12** | in-person (NYC) | paid ($30-45/hr stated) |
-| 4 | Morgan Stanley 2026 Early Insights (S&T) | **none stated**; 10-30 per MS feed; sessions 11-02 + 11-05 (re-read 10-16) | 10-29 | **14** | remote (virtual) | unverified (insight: exempt) |
-| 5 | Evercore ISI 2028 Equities Sales & Trading (New York) | 11-15 (Evercore students page; posting body states no close) | 11-14 | **30** | in-person (NYC) | paid ($115k stated) |
+| 1 | Citi Early ID - Markets (Sales & Trading), NYC | 10-23 11:59 PM ET (re-read 10-18) | 10-23 | **5** | remote (virtual) | unstated (insight: exempt) |
+| 2 | TD Securities 2027 Invest in Success (Markets) | 10-28 11:59 PM ET (re-read 10-18) | 10-27 | **10** | in-person (NYC) | paid ($30-45/hr stated) |
+| 3 | Morgan Stanley 2026 Early Insights (S&T) | **none stated**; 10-30 per MS feed (10-16); sessions 11-02 + 11-05 | 10-29 | **12** | remote (virtual) | unstated (insight: exempt) |
+| 4 | Evercore ISI 2028 Equities Sales & Trading (New York) | 11-15 (Evercore students page) | 11-14 | **28** | in-person (NYC) | paid ($115k stated) |
+| 5 | Evercore 2028 M&A Summer Analyst, NY Generalist | 11-15 (Evercore students page) | 11-14 | **28** | in-person (NYC) | not recorded on the role file |
 
-**Split (10-13 rule, with the 10-16 insight exemption: insight programs count whatever their pay):** the five queue items are
-**3 remote (NEA, Citi Early ID, MS Early Insights) / 0 hybrid / 2 in-person (TD, Evercore ISI)**. No unverified-pay row is left
-outside the count. Hybrid is still empty. After tonight NEA drops and remote falls to 2.
+**Split (10-13 rule, 10-16 insight exemption):** 2 remote (Citi, MS) / 0 hybrid / 3 in-person (TD, Evercore ISI, Evercore SA)
+against a 50/25/25 target. NEA's drop took the only paid-remote seat. Remote is under target and hybrid is still empty;
+neither lane had a live dated qualifier on the board or in today's sweep. That is a sourcing gap, not something to pad.
+
+**Order of work this week:** Citi tonight or tomorrow (~20 min, 5 days left). TD by Thursday (~15 min, essay already
+written). MS by 10-25 so the estimated close never matters (~10 min). Both Evercore applications share one Oleeo account,
+so do them in one sitting (~65 min combined) before 11-08.
 
 **What you've actually sent:** PGIM and Blackstone BXPE (both 09-21, direct Workday) plus 45 LinkedIn applications since
 09-06. The live one is Innovent Capital (intro call offered 09-26). Full table:
-`JARVIS/wiki/raw/agents/hunter/2026-10-13-linkedin-applications-status.md`. Review folder: packets pending, 0 marked
-submitted there.
+`JARVIS/wiki/raw/agents/hunter/2026-10-13-linkedin-applications-status.md`.
 
 # NEXT IN, ABOVE THE CAP
 
-- **Standard Chartered Spring Insight Programme 2027 - US (82), closes 11-15.** Promoted 10-16 on your unpaid-insight ruling. In person in NYC, Feb 1-3, 2027. The packet is built Markets-only, ATS pass, reviewed (2 claims fixed). Full packet in `roles/standard-chartered-insight-program.md`, ~15 min. It ties Evercore on the 11-15 date and ranks after both Evercore seats on score. Nothing stops you submitting it from the role file before a slot opens.
-- **Evercore SA (M&A) (88), 11-15.** IB. Under the two-application Evercore cap, ISI S&T goes first. It takes slot 5 when NEA drops off after tonight.
+- **Standard Chartered Spring Insight Programme 2027 - US (82), closes 11-15.** Re-read live 10-18 ("Sophomore students",
+  three-day in-person, fast-track to the 2028 NY Summer Internship). Packet Markets-only, ATS pass, reviewed. Full packet in
+  `roles/standard-chartered-insight-program.md`, ~15 min. Ties both Evercore seats on date, ranks below them on score.
+  Nothing stops you submitting it from the role file before a slot opens.
 - **Fox Ad Sales (73), 2027-01-10.** Packet built and reviewed 10-13.
-- **Killed on location 10-16 (packets kept as history):** RBC Wilmington DE, Kleiner Perkins Fellows (Bay Area), T. Rowe Equity Research (Baltimore), Voloridge (Jupiter FL), and Chicago (Group One, Gelber), among others. The full list is on the 10-16 board.
+- **Killed on location 10-16 (packets kept as history):** RBC Wilmington DE, Kleiner Perkins Fellows (Bay Area), T. Rowe
+  Equity Research (Baltimore), Voloridge (Jupiter FL), and Chicago (Group One, Gelber), among others.
 - **SIG Predictions Cup stays killed.** It is a competition, not an insight program, so the 10-16 exemption does not reach it.
 
 ---
 
-# 1. New Enterprise Associates (NEA) - NEA Undergraduate Fellowship
-
-*Packet verbatim from `roles/nea-undergraduate-fellowship.md`.*
-
-**Employer:** New Enterprise Associates (NEA) · **Role:** NEA Undergraduate Fellowship (2027 cohort, spring semester) ·
-**Closes 2026-10-16, 11:59pm PT** · **Time to submit: ~20 minutes** once you have the form open -
-the answers below are written; the form itself has not been read.
-
-**Apply at:** https://airtable.com/appZW1wQIX9ki0dUE/pagtT0idgPmbZyNSY/form (the "Apply here" link on neafellowship.com).
-
-> **The form's questions were NOT read by hunter** - it is a JavaScript-rendered Airtable form and
-> hunter does not drive a browser against application portals. The answers below cover the
-> questions a venture fellowship form almost always asks. **Open the form first, spend one minute
-> reading its questions, and paste the matching answers.** If it asks something not covered here,
-> that is the only writing left.
-
-**CV to attach: `Lionel, Kenneth Resume - AI FOUNDER.pdf`** from `C:\Users\lionelke\Downloads\resume-2026-08\`.
-**ATS: PASS 2026-09-30, exit 0 - all five hard checks green (text layer 5,562 chars, 1 page, contact fields readable). Keyword coverage 6.7% - meaningless here: the only first-party text is a marketing homepage and FAQ ("fellows faq", "friday october"), not a job description. No keyword added.**
-
-**Referral path:** none in CRM - `areas/network/contacts/` has no NEA or New Enterprise Associates
-contact. Cold application.
-
-### The strategy, in one line
-
-NEA says it wants *"students who are involved in their campus venture and entrepreneurship
-ecosystem or who have backgrounds in engineering, product, or design."* **He is both halves of
-that "or".** Lead with the two companies and what he shipped; the fund work proves he can think
-like an investor.
-
-### Resume bullets - use as-is (all on the attached page)
-
-- Founded Auctus Systems & Ops (Jan 2026), an AI implementation consultancy building custom software, automations and agent systems for operators across M&A, real estate, capital markets and consumer products.
-- Shipped 8 working systems, including an M&A deal-origination platform, a real-estate distress-scoring engine and a client portal with Stripe billing, on Node, Python and Postgres.
-- Founded Alt. Ego, a consumer identity-intelligence platform targeting a 2026 beta; own product strategy and go-to-market, and shipped a V1 web app whose LLM mentor schedules focus blocks and regenerates a user's weekly plan.
-- Co-Vice President of the Hall Street Fund, Seton Hall's student-managed investment fund; run its speaker events, office visits and networking nights and authored the thesis behind a 200-share Merck allocation.
-- Screened 300+ lower middle-market companies at Acquisition Network through CIMs and full financials; advanced 100+ to pre-LOI.
-
-### Statement of interest - paste if the form asks "why NEA / why this fellowship" (~200 words)
-
-I run two companies and co-lead a student investment fund, and the fellowship is the chance to see the decision from the investor's side of the table.
-
-Auctus Systems & Ops is an AI implementation consultancy; I have shipped 8 working systems for it, including an M&A deal-origination platform and a multi-agent pipeline that has produced 970+ verified targets. Alt. Ego is a consumer identity-intelligence platform I am taking to a beta this year. Building both has taught me how long it takes to find a first customer, and how easy it is to mistake a busy pipeline for a real one.
-
-NEA invests across technology and healthcare, from seed to IPO. I build in the first and research the second: as Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, I wrote the healthcare thesis behind the fund's 200-share Merck position. The market map is where I would put both to work. I would start with AI tooling for lower middle-market operators and deal origination - the market I sell into at Auctus, and the one I saw from the buy side screening 300+ companies at Acquisition Network.
-
-I study Mathematical Finance at Seton Hall and graduate in 2029.
-
-Kenneth Lionel
-
-### Short-answer bank - paste the ones the form asks
-
-**Tell us about something you have built.**
-The outbound engine behind Auctus. It is a multi-agent pipeline that sources prospects, verifies each record, and routes it to an outreach channel. The core is a deterministic evidence gate every record must pass before anyone can contact it, because a pipeline that looks full but is wrong costs more than an empty one. It has produced 970+ verified targets and moved 210+ into active outreach, on Next.js, Node and Postgres.
-
-**Describe your involvement in the venture / entrepreneurship ecosystem.**
-I founded two companies in January 2026: Auctus Systems & Ops, an AI implementation consultancy, and Alt. Ego, a consumer platform heading to beta. On campus I am Co-Vice President of the Hall Street Fund, where I run the speaker events, office visits and networking nights that bring practitioners to Seton Hall, and I work as a business analyst with Consult Your Community - the client work that led directly to founding Auctus. [Kenneth: if you are part of any Seton Hall founder or entrepreneurship programme, add one line here. NEA's first criterion is campus venture involvement and this answer is thin on it.]
-
-**What is a market or company you would invest in, and why?**
-[Kenneth: pick ONE company you would defend in an interview and write this yourself - hunter will not state facts about a startup it has not verified.] A market thesis you can defend from your own work, if the form allows it: AI-assisted deal origination for the lower middle market. At Acquisition Network I screened 300+ lower middle-market companies from CIMs, and most of the work was sorting, not judging - exactly the part software can take over. Tools that do that sorting well could sit in front of search funds and independent sponsors, and that is also the market map I would build first.
-
-**Why you / what would you contribute?**
-A builder's read in founder meetings. I have shipped 8 systems for my consultancy and I am still closing the gap between a working demo and a product someone depends on, so I know what to ask about it. Add the diligence habit from screening 300+ companies at an M&A sourcing firm, and a healthcare equity thesis from the student fund for NEA's other half.
-
-**Hours / availability.**
-The fellowship is about one day per week, remote. [Kenneth: confirm the honest number of hours you can give in the spring alongside both companies and your courses.]
-
-**Sector for your market map (the fellowship's core deliverable).**
-AI tooling for lower middle-market operations and deal origination. It is the market I sell into at Auctus, and I have seen its buyers from the other side at Acquisition Network.
-
-### What's missing - you must supply
-
-- **Read the Airtable form's questions first** - not captured by hunter.
-- **The company pick** for the "what would you invest in" question, in your own words.
-- **Honest spring hours** number.
-- **LinkedIn / GitHub / personal site** links if the form asks.
-
----
-
-# 2. Citi (Citigroup) - Early ID Program - Markets (Sales & Trading), Fall 2026 - New York City
+# 1. Citi (Citigroup) - Early ID Program - Markets (Sales & Trading), Fall 2026 - New York City
 
 *Packet verbatim from `roles/citi-early-identification.md`.*
 
@@ -184,7 +115,7 @@ AI tooling for lower middle-market operations and deal origination. It is the ma
 
 ---
 
-# 3. TD Securities - 2027 Invest in Success Program (New York)
+# 2. TD Securities - 2027 Invest in Success Program (New York)
 
 *Packet verbatim from `roles/td-securities-first-look-invest-in-success.md`.*
 
@@ -248,7 +179,7 @@ The program also ends in a guaranteed on-site interview for TD's 2028 Summer Ana
 
 ---
 
-# 4. Morgan Stanley - Morgan Stanley 2026 Early Insights Program
+# 3. Morgan Stanley - Morgan Stanley 2026 Early Insights Program
 
 *Packet verbatim from `roles/morgan-stanley-early-insights.md`.*
 
@@ -304,7 +235,7 @@ None usable. `areas/network/contacts/cheryl-glory.md` (Morgan Stanley & Co. LLC,
 
 ---
 
-# 5. Evercore ISI - 2028 Equities Sales & Trading Summer Intern Program (New York)
+# 4. Evercore ISI - 2028 Equities Sales & Trading Summer Intern Program (New York)
 
 *Packet verbatim from `roles/evercore-isi-equities-sales-trading-2028.md`.*
 
@@ -483,11 +414,209 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 
 ---
 
+---
+
+# 5. Evercore - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analyst Program - New York Generalist
+
+*Packet verbatim from `roles/evercore-summer-analyst-2028.md`.*
+
+**Score 88 - closes 2026-11-15 - 64 days - time to submit ~30 min** (same Oleeo account as the ISI
+application; every long answer is written below).
+**Reviewed 2026-09-12 - one cold-reviewer pass, revised once. This is the revised text; the first
+draft contained an unsupported claim and is superseded.**
+
+**Apply at:**
+https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3220-2028-Strategic-Advisory-Mergers-Acquisitions-Summer-Analyst-Program-New-York-Generalist/en-GB
+
+**CV to attach: `Lionel, Kenneth Resume - IB.pdf`.**
+**ATS: PASS (2026-09-12)** - hard checks all green. Keyword coverage 36.7%; the misses are the firm's
+own name and page furniture (`evercore`, `strategic advisory`, `york generalist`, `applications`,
+`submit`, `chance`, `desire`). **Nothing was added to the resume to chase them.**
+**No salary is stated on this requisition** - unlike the ISI one, which carries $115,000. Do not
+carry the ISI figure across.
+
+> **/!\ Same Oleeo portal, same rule: you create the account, you upload, you submit.**
+
+#### The one-liner to lead with
+
+> For six months I read private companies for a living - 300+ lower middle-market targets through
+> CIMs, P&Ls and full financial statements, 100+ advanced to pre-LOI - and I produced the M&A
+> analysis of a $59.5 billion announced transaction. Diligence and industry analysis, two of the
+> tasks this posting lists.
+
+> **/!\ ONE CONFLATION TO AVOID, AND THE FIRST DRAFT OF THIS PACKET MADE IT.** The posting lists
+> *"new business development"* among the analyst's tasks. **At a sell-side advisory firm that means
+> originating mandates - persuading a board to hire Evercore. Acquisition Network's deal sourcing is
+> buy-side target screening for an acquirer.** Adjacent, genuinely useful, **not the same job**, and
+> every banker reading it knows the difference. **Do not claim it.** The sourcing seat is strong on
+> its own merits as *due diligence* and *industry analysis* - which the posting also lists by name.
+
+#### Tailored resume bullets - every line traces to `Lionel, Kenneth Resume - IB.pdf`
+
+- **M&A Analyst, Oil & Gas, High Finance Club** - produced the M&A analysis of **ExxonMobil's $59.5
+  billion all-stock acquisition of Pioneer Natural Resources ($64.5 billion enterprise value)**;
+  **walked the transaction from announced premium through pro-forma combination, sizing the
+  accretion case** against reserve quality and the oil-price deck the deal was underwritten on.
+  *(Leads the page deliberately: a real announced transaction taken through premium -> pro-forma ->
+  accretion is the single most on-point thing he owns for this seat.)*
+- **Investment Banking Intern - Deal Sourcing, Acquisition Network** (Oct 2025-Mar 2026) - screened
+  **300+** lower middle-market targets across manufacturing, automotive, transportation and legacy
+  industrials through **CIMs, P&Ls and full financial statements**, assessing business quality,
+  earnings durability, customer concentration and **acquisition fit**; **advanced 100+ to the pre-LOI
+  stage**; held the sector-level view behind sourcing decisions - where fragmentation, succession
+  risk and multiple spreads made a vertical worth working - and translated it into the week's target
+  list.
+- **Point72 Equity Research Case Study (Oct 2025) - Li Auto Inc. (NASDAQ: LI)** - built a
+  **three-statement model, DCF and comparable company analysis**; owned the valuation build and the
+  sensitivity case, stress-testing the price target against delivery volume and gross-margin
+  assumptions before the team committed to a rating.
+- **Co-Vice President, Hall Street Fund** - oversee the fund's pitch process, interview incoming
+  analysts alongside the Presidents, and run its external programming; produce healthcare-sector
+  equity research and pitch to the investment committee; authored the thesis behind a **200-share
+  allocation to Merck & Co.**
+- **Founder, Auctus Systems & Ops** - AI implementation consultancy; **shipped 8 working systems**,
+  including an M&A deal-origination platform, on Node and Postgres backends, **scoped from discovery
+  calls with owner-operators.** *(Deliberately fifth and deliberately short. The discovery-call
+  clause is the point - the posting asks for "preparing for and attending client meetings", and this
+  is the only client-contact evidence he has. **See the warning below before you say a word about
+  Auctus's commercial status.**)*
+- **BS Mathematical Finance, Seton Hall University**, **GPA 3.9/4.0**, expected **May 2029**;
+  Business and Service Leadership Scholarship; **2x High School Chess Champion**; fluent Tamil.
+  *(The chess and the language are not filler - "strong academic record coupled with diverse
+  interests" is a stated qualification on this posting.)*
+
+> **AUCTUS HAS NEVER SIGNED OR CHARGED A CLIENT. NOT ONE, EVER.** The resume line says the
+> consultancy builds *"for operators across M&A, real estate, capital markets and consumer
+> products"* - that describes who the work is built for, **not who has paid.** If you are asked
+> whether you have clients, the answer is **no, and I would rather say so**: eight shipped systems,
+> real discovery calls and proposals, zero closed. **Do not let "running a consultancy" imply
+> revenue. That claim cannot be walked back.**
+
+#### Cover letter / statement of interest - paste
+
+> For six months I read private companies for a living. At Acquisition Network I screened over 300
+> lower middle-market targets through CIMs, P&Ls and full financial statements - business quality,
+> earnings durability, customer concentration, acquisition fit - and advanced 100-plus to the pre-LOI
+> stage. I also held the sector view behind the sourcing: where fragmentation, succession risk and
+> multiple spreads made a vertical worth working that week.
+>
+> I want to be precise about what that is and is not. It is buy-side target screening, not
+> originating mandates. So the diligence and industry-analysis half of a summer analyst's job is
+> something I have done on a desk, and the origination half is something I would be learning here
+> rather than repeating.
+>
+> On the technical side: I produced the M&A analysis of ExxonMobil's $59.5 billion all-stock
+> acquisition of Pioneer Natural Resources - $64.5 billion including debt - taking it from the
+> announced premium through pro-forma combination and sizing the accretion case against reserve
+> quality and the oil-price deck it was underwritten on. On a Point72 case I built a three-statement
+> model, DCF and comps on Li Auto and owned the sensitivity work. I am a Mathematical Finance
+> sophomore at Seton Hall with a 3.9, graduating May 2029.
+>
+> What draws me to Evercore rather than a balance-sheet bank is that M&A and restructuring sit in the
+> same advisory house, so the advice is the entire product and there is nothing else being sold
+> alongside it. I have run discovery calls with owner-operators for my own consultancy. I would like
+> to see what that conversation is when a board is on the other side of it.
+
+*(~270 words. Every figure traces to the attached FINANCE PDF or the public transaction record.)*
+
+#### Short-answer bank
+
+**Why investment banking?**
+> Because I have done the upstream half and it made me want the downstream half. Sourcing is where
+> you decide a company is worth a conversation. Advisory is where someone has to be right about what
+> it is worth and defend that to a board. I screened 300 companies and never once saw the other end
+> of one. That is the specific gap, and it is not one I can close on my own.
+
+**Why Evercore, and why Generalist?**
+> Because of what the firm does with a bad quarter. Evercore runs M&A and restructuring out of the
+> same advisory business, so the franchise is counter-cyclical by construction and the advice does
+> not change depending on what else the firm is trying to place. I would rather learn this job where
+> the advice is the only product. Generalist, because I have sourced across manufacturing,
+> automotive, transportation and legacy industrials and taken an oil and gas transaction through
+> accretion - that is breadth, not a sector, and claiming one now would be a story rather than a
+> view.
+
+**Walk me through the ExxonMobil / Pioneer deal.** **DRILL THIS - it leads your resume, so it is the
+question most certain to be asked.**
+> The structure below is built only on what you actually did. Fill the bracketed parts from your own
+> analysis; do not let this board put words in them.
+>
+> *Rationale:* Exxon buying scale and contiguous Permian acreage - reserve life and development
+> inventory rather than a near-term production number.
+> *Consideration:* all-stock, **$59.5bn equity value / $64.5bn enterprise value including net debt**,
+> announced October 2023.
+> *Premium:* what the exchange ratio implied against the unaffected price, and why an all-stock deal
+> changes who bears the commodity risk between signing and close.
+> *Pro-forma:* the combined share count and what it does to the denominator.
+> *Accretion:* **[the line your analysis actually turned on - say which, and say what you assumed]**.
+> *The deck:* the oil-price assumption the whole case rests on, and **[what happens if the deck is
+> wrong]**.
+>
+> **Then stop.** Say plainly where your analysis ended rather than reaching past it - reaching is how
+> a good answer becomes a bad interview. Reps with `belfort`.
+
+**"Demonstrated knowledge in investment banking and global markets" - your evidence?**
+> Six months on a deal desk, the Exxon/Pioneer analysis, a three-statement model, DCF and comps on Li
+> Auto, and an officer seat on our student-managed fund where I cover healthcare and defend a thesis
+> to a committee. On markets specifically: I write on rate decisions, earnings and policy every week
+> for the Stillman Exchange, and I have completed the Forage programmes for Bank of America Global
+> Markets S&T and Citi Markets Quantitative Analysis - which are exercises, not experience, and I
+> would describe them that way in a room.
+
+**"Several projects concurrently" - evidence?**
+> The honest version is about sequencing, not volume. Between October and March I was screening for
+> Acquisition Network on their weekly target-list cadence, covering healthcare for the fund on its
+> pitch calendar, and filing a column every week. The way that worked was that the two fixed
+> deadlines - the column and the target list - got slotted first, and the research, which had slack,
+> filled around them. What I have not done is carry three workstreams on somebody else's deadlines at
+> once, which is the actual question, and I would expect that to be the hardest adjustment of the ten
+> weeks.
+
+**Walk me through a DCF / an accretion-dilution.** **Technicals - route to `belfort`.** You have built
+the model; what you need is reps at interview pace. Prep item, not a submission blocker.
+
+**Why should we take a sophomore from Seton Hall?** **YOURS - and never open with the school.**
+> The frame: you are not asking them to bet on potential. Point at a deal seat, a modelled
+> transaction and an elected officer role - a combination most applicants from target schools do not
+> have either. State it flat, once, and move to the next thing.
+
+#### Referral path
+
+**None in CRM at Evercore** - 212 contact files re-grepped 2026-09-12. See
+`evercore-isi-equities-sales-trading-2028.md` for the one adjacent lead (James Demchuk, Baruch IMG,
+incoming Evercore Restructuring intern, one degree from `nayeem-azan.md`), handed to extro and **not
+actioned here.** Extro's queue is saturated; one name, not five.
+
+#### The honest risk in submitting BOTH Evercore applications, stated so it is a choice and not an accident
+
+Evercore invites two - *"apply only to the two opportunities that interest you most"* - so two is
+within its own rules and two different businesses is not disqualifying. **The real risk is
+narrative, not procedural:** the ISI letter says a markets desk is what you want, and this one says
+advisory is. Both cannot be maximally true, and the inconsistent version reads as spraying.
+
+**The fix is built into the two letters and you should keep it.** The ISI letter is the conviction
+letter - it names the thing you want and admits the gap. This one is framed as the *deal side of the
+same interest*, anchored on a seat you genuinely held, and **it never claims investment banking is
+your life plan.** If asked directly, the true answer is: the deal desk is what I have done, the
+markets desk is what I am aiming at, and I would rather be honest about the order than give each
+room the answer it wants.
+
+#### What's missing - you must supply
+
+1. **The Exxon/Pioneer walk-through, rehearsed, with the bracketed parts filled.** It leads your
+   resume; it will be asked.
+2. **An Evercore/Oleeo candidate account.** Hunter never creates accounts.
+3. **Whether the form takes a cover letter.** Not visible without an account.
+4. **Your transcript**, if the portal asks.
+5. **The two-application decision - see the decision block at the top of the apply queue.**
+
+---
+
 <!-- UNDATED-SURFACE:START -->
 
 # THE UNDATED QUALIFIERS — 23 roles the deadline sort CANNOT see
 
-*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-10-16.*
+*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-10-18.*
 
 **These are NOT queue items and they do not count against the cap of five.** Every row is
 `status: open`, scores **≥70**, and publishes **no close date**, so `queue_query.py` — which
@@ -505,29 +634,29 @@ dangerous row**, and the sort says so.
 
 | # | Score | Stale | Employer — role | Lane | Closes | Packet | Resume |
 |---|---|---|---|---|---|---|---|
-| 1 | **91** | 0d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 2 | **89** | 0d | Graham Capital Management, L.P. — 2027 Graham Capital Summer Internship – CT … | `s-and-t` | (empty) | ✅ ready | S&T |
-| 3 | **87** | 0d | Loop Capital Markets LLC — Taxable Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
-| 4 | **84** | 0d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 5 | **83** | 0d | Five Rings LLC — LINK 2027: Software Development Intensive Program | `s-and-t` | (empty) | ✅ ready | S&T |
-| 6 | **83** | 0d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
-| 7 | **82** | 0d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 8 | **82** | 0d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 9 | **82** | 0d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
-| 10 | **81** | 0d | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
-| 11 | **81** | 0d | SpaceXAI (xAI) — Summer 2027 Business Operations Internship/Co-op | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 12 | **80** | 0d | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
-| 13 | **78** | 0d | DV Trading, LLC (DV Securities) — Futures & Options Trading Analyst Intern - … | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
-| 14 | **78** | 0d | Garda Capital Partners — Trading Analyst Intern, Mortgages | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 15 | **78** | 0d | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
-| 16 | **75** | 0d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
-| 17 | **74** | 0d | Loop Capital Markets LLC — Municipal Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
-| 18 | **74** | 0d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
-| 19 | **74** | 0d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
-| 20 | **72** | 0d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 21 | **71** | 0d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
-| 22 | **70** | 0d | Brownstone Investment Group, LLC — Internships (rolling; resume and cover let… | `s-and-t` | rolling | ✅ ready | S&T |
-| 23 | **70** | 0d | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 1 | **91** | 2d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 2 | **89** | 2d | Graham Capital Management, L.P. — 2027 Graham Capital Summer Internship – CT … | `s-and-t` | (empty) | ✅ ready | S&T |
+| 3 | **87** | 2d | Loop Capital Markets LLC — Taxable Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
+| 4 | **84** | 2d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 5 | **83** | 2d | Five Rings LLC — LINK 2027: Software Development Intensive Program | `s-and-t` | (empty) | ✅ ready | S&T |
+| 6 | **83** | 2d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
+| 7 | **82** | 2d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 8 | **82** | 2d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 9 | **82** | 2d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
+| 10 | **81** | 2d | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
+| 11 | **81** | 2d | SpaceXAI (xAI) — Summer 2027 Business Operations Internship/Co-op | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 12 | **80** | 2d | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
+| 13 | **78** | 2d | DV Trading, LLC (DV Securities) — Futures & Options Trading Analyst Intern - … | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
+| 14 | **78** | 2d | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
+| 15 | **78** | 1d | Garda Capital Partners — Trading Analyst Intern, Mortgages | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 16 | **75** | 2d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
+| 17 | **74** | 2d | Loop Capital Markets LLC — Municipal Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
+| 18 | **74** | 2d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
+| 19 | **74** | 2d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
+| 20 | **72** | 2d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 21 | **71** | 2d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
+| 22 | **70** | 2d | Brownstone Investment Group, LLC — Internships (rolling; resume and cover let… | `s-and-t` | rolling | ✅ ready | S&T |
+| 23 | **70** | 2d | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
 
 **How to use this block.** Work the five dated items first — they expire. When a slot clears,
 pull the top row here whose packet reads `✅ ready`; its full packet is in its role file and

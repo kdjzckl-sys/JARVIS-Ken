@@ -2,7 +2,7 @@
 employer: New Enterprise Associates (NEA)
 role: NEA Undergraduate Fellowship
 lane: pe-vc
-status: open
+status: closed
 term: Spring 2027 cohort
 class_years: "Current undergraduate students (graduating Spring 2027 or after)."
 eligible: yes
@@ -32,7 +32,7 @@ revisit: ""
 ats: "pass (2026-09-30)"
 reviewed: "2026-09-30"
 resume_as_of: 2026-09-30
-last_verified: 2026-10-16
+last_verified: 2026-10-18
 ---
 
 # New Enterprise Associates — NEA Undergraduate Fellowship
@@ -160,6 +160,8 @@ AI tooling for lower middle-market operations and deal origination. It is the ma
 - **LinkedIn / GitHub / personal site** links if the form asks.
 
 ## Log
+
+- 2026-10-18 (hunter daily): CLOSED. neafellowship.com still reads 'open until Friday, October 16 at 11:59pm PT'; that date has passed. No applied: date and 0 drafts marked submitted, so submission is UNKNOWN; Kenneth to confirm. Dropped from the queue.
 - 2026-10-10 — re-verified first-party (neafellowship.com): "Applications are open until Friday, October 16 at 11:59pm PT"; Airtable form link unchanged.
 - 2026-10-05 — neafellowship.com is client-rendered and returned no readable deadline to a plain fetch this pass; the 10-04 first-party read ("Friday, October 16 at 11:59pm PT") stands. Not re-confirmed today, not changed. 11 days.
 - 2026-08-09 — **Sourced and verified first-party at `neafellowship.com` and its FAQ.**
