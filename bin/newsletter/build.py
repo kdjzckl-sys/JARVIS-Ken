@@ -78,7 +78,7 @@ ISSUES = [
         h1="82% of agents use AI.<br>46% say it <em>changed nothing.</em>",
         standfirst="Adoption is effectively finished and half the users report no impact at all. The reason is visible in what the industry actually bought it for — and one industry over, the same eighteen months produced the opposite result.",
         blurb="82% of real estate agents use AI. 46% report no noticeable impact. The split tracks what the AI was pointed at, not which model was used.",
-        card="Adoption in real estate is effectively finished and half the users report no impact at all. The reason is visible in what the industry actually bought it for — and one industry over, the same eighteen months produced the opposite result.",
+        card="Adoption in real estate is effectively finished and half the users report no impact at all. The reason is visible in what the industry actually bought it for, and one industry over, the same eighteen months produced the opposite result.",
     ),
     dict(
         n=2, slug="the-179", date="2026-09-08", read=6,
@@ -86,7 +86,7 @@ ISSUES = [
         h1="179 tasks.<br>59 after somebody <em>says yes.</em>",
         standfirst="NAR publishes a numbered list of every task an agent may perform in a transaction. The numbering says something the total doesn't — and the count per file doesn't fall when sides per agent do.",
         blurb="NAR's own list runs to 179 numbered tasks. Items 121 to 179 — fifty-nine of them — happen after the contract is already signed.",
-        card="NAR publishes a numbered list of every task an agent may perform in a residential transaction. Items 121 to 179 — fifty-nine of them — happen after somebody already said yes. The typical Realtor closed nine sides last year, down from ten. Sides fall; the list doesn't.",
+        card="NAR publishes a numbered list of every task an agent may perform in a residential transaction. Items 121 to 179, fifty-nine of them, happen after somebody already said yes. The typical Realtor closed nine sides last year, down from ten. Sides fall; the list doesn't.",
     ),
     dict(
         n=3, slug="the-filing-clock", date="2026-09-15", read=7,
@@ -94,7 +94,7 @@ ISSUES = [
         h1="June 30 in Hoboken.<br>April 1 in <em>New Brunswick.</em>",
         standfirst="More than a hundred New Jersey municipalities run their own rent-control ordinance, and the resale certificate changes at every town line. The work with a date and a penalty attached is the work worth systematising — and nobody sells software for it.",
         blurb="Rent-control registration is June 30 in Hoboken, April 1 in New Brunswick, and different again in a hundred other New Jersey municipalities.",
-        card="Hoboken's rent-control registration deadline is June 30. New Brunswick's is April 1. More than a hundred New Jersey municipalities run their own ordinance, and the resale certificate changes at every town line. The work with a date and a penalty attached is the work worth systematising — and nobody sells software for it.",
+        card="Hoboken's rent-control registration deadline is June 30. New Brunswick's is April 1. More than a hundred New Jersey municipalities run their own ordinance, and the resale certificate changes at every town line. The work with a date and a penalty attached is the work worth systematising, and nobody sells software for it.",
     ),
     dict(
         n=4, slug="the-fare-act-year", date="2026-09-22", read=6,
@@ -110,7 +110,7 @@ ISSUES = [
         h1="40% bought it.<br>90% are <em>using it.</em>",
         standfirst="MIT measured a fifty-point gap between what leadership thinks is deployed and what is actually running. In a Fair-Housing-exposed business, that gap is the risk — and a ban is not what closes it.",
         blurb="MIT found only 40% of companies had bought an AI subscription while staff at more than 90% were using personal tools for work anyway.",
-        card="MIT found only 40% of companies had bought an AI subscription while staff at more than 90% were using personal tools for work anyway. In a Fair-Housing-exposed business that gap is the actual risk — and banning it is not what closes it.",
+        card="MIT found only 40% of companies had bought an AI subscription while staff at more than 90% were using personal tools for work anyway. In a Fair-Housing-exposed business that gap is the actual risk, and banning it is not what closes it.",
     ),
     dict(
         n=6, slug="nineteen-days", date="2026-10-06", read=7,
@@ -118,7 +118,7 @@ ISSUES = [
         h1="It took effect March 1st.<br>It was gone by <em>March 19th.</em>",
         standfirst="A federal reporting rule landed on residential closings, was vacated nationwide eighteen days later, and is now on appeal. What it demands, where it actually stands, and why the shops preparing during the pause are the only ones who won't scramble.",
         blurb="FinCEN's residential reporting rule took effect March 1 2026 and was vacated nationwide on March 19. It is on appeal, and the deadline attached to it is 30 days.",
-        card="A federal reporting rule for residential closings took effect on March 1st and was vacated nationwide on the 19th. It's now before the Fifth Circuit. If it returns, the filing window is thirty days — which is not enough time to invent a way to collect beneficial-ownership data you have never asked anyone for.",
+        card="A federal reporting rule for residential closings took effect on March 1st and was vacated nationwide on the 19th. It's now before the Fifth Circuit. If it returns, the filing window is thirty days, which is not enough time to invent a way to collect beneficial-ownership data you have never asked anyone for.",
     ),
     dict(
         n=7, slug="the-275-million", date="2026-10-13", read=6,
@@ -134,7 +134,7 @@ ISSUES = [
         h1="One file in eight settles late.<br>Appraisals explain <em>six of a hundred.</em>",
         standfirst="NAR asks the same question every month, measures exactly one cause, and that cause accounts for six percent of the delays. The unexplained ninety-four percent is a handoff inside your own shop that nobody owns.",
         blurb="12% of contracts settle late. NAR's one published cause explains 6% of those delays — read the denominator — and nothing accounts for the rest.",
-        card="NAR asks the same question every month and gets the same answer: around 12% of contracts settle late. It measures exactly one cause, and read carefully, that cause explains six delays in every hundred. Nothing accounts for the other ninety-four. That isn't the market — it's a handoff nobody owns.",
+        card="NAR asks the same question every month and gets the same answer: around 12% of contracts settle late. It measures exactly one cause, and read carefully, that cause explains six delays in every hundred. Nothing accounts for the other ninety-four. That isn't the market, it's a handoff nobody owns.",
     ),
     dict(
         n=9, slug="the-71-percent", date="2026-10-27", read=6,
@@ -142,7 +142,7 @@ ISSUES = [
         h1="Your agents already ran<br>the comparison. <em>Yours lost.</em>",
         standfirst="71% of agents use their own AI tools over the ones their brokerage provides — and report roughly double the rate of significant gains doing it. That is not an adoption problem, and treating it as one is why the second rollout goes worse than the first.",
         blurb="Inman surveyed 435 agents: 71% prefer their own AI tools to the brokerage's, and report significant gains at 33% against 17%.",
-        card="Inman surveyed 435 agents in April. 71% use their own AI tools more than the ones their brokerage provides — and report significant gains at 33% against 17% for brokerage tools. That's not an adoption problem, and treating it as one is why the second rollout goes worse than the first.",
+        card="Inman surveyed 435 agents in April. 71% use their own AI tools more than the ones their brokerage provides, and report significant gains at 33% against 17% for brokerage tools. That's not an adoption problem, and treating it as one is why the second rollout goes worse than the first.",
     ),
     dict(
         n=10, slug="the-5-percent", date="2026-11-03", read=7,
@@ -181,40 +181,50 @@ def short_date(iso):
 
 
 def nav(current_is_hub, campaign):
+    # One primary nav across the site (masterpiece pass 2026-10-18), same links and
+    # order as the homepage. The markup keeps the classes article.css already
+    # styles, so a build against an older checkout still renders cleanly. Course
+    # appears only when the site being built actually has /course, so a build from
+    # a checkout without it never ships a link that 404s.
     hub = ' aria-current="page"' if current_is_hub else ""
-    return f"""<nav class="top">
+    course = '      <a href="/course/">Course</a>' + NL if has_course() else ""
+    return f"""<nav class="top" aria-label="Primary">
   <div class="wrap">
-    <a href="/" aria-label="Auctus Systems and Ops — home"><img class="brand-logo" src="/logo.svg" width="339" height="154" decoding="async" alt="Auctus Systems &amp; Ops"></a>
+    <a class="brand" href="/" aria-label="Auctus Systems and Ops, home"><img class="brand-logo" src="/logo.svg" width="339" height="154" decoding="async" alt="Auctus Systems &amp; Ops"></a>
     <div class="navlinks">
-      <a href="/#services">Services</a>
+      <a href="/#services">What we install</a>
       <a href="/#how">How it works</a>
-      <a href="/#principal">Operator</a>
-      <a href="/insights/">Insights</a>
-      <a class="pill" href="/newsletter/"{hub}>Newsletter</a>
+{course}      <a href="/newsletter/"{hub}>Newsletter</a>
     </div>
-    <a href="{booking.book(campaign, content="nav")}" target="_blank" rel="noopener noreferrer" class="cta">{booking.CTA_NAV}</a>
+    <a href="{booking.book(campaign, content="nav")}" target="_blank" rel="noopener noreferrer" class="cta">Book a call</a>
   </div>
 </nav>"""
 
 
-FOOTER = """<footer>
+def has_course():
+    return (SITE / "course" / "index.html").exists()
+
+
+def footer():
+    course = '      <a href="/course/">Course</a>' + NL if has_course() else ""
+    return f"""<footer>
   <div class="wrap">
     <img class="brand-logo brand-logo-foot" src="/logo.svg" width="339" height="154" loading="lazy" decoding="async" alt="Auctus Systems &amp; Ops">
     <div class="fnav">
-      <a href="/#services">Services</a>
+      <a href="/#services">What we install</a>
       <a href="/#how">How it works</a>
+{course}      <a href="/newsletter/">Newsletter</a>
       <a href="/insights/">Insights</a>
-      <a href="/newsletter/">Newsletter</a>
       <a href="/#contact">Contact</a>
       <a href="/portal">Client login</a>
     </div>
-    <div class="copy">&copy; Auctus Systems &amp; Ops / MMXXVI</div>
+    <div class="copy">&copy; 2026 Auctus Systems &amp; Ops &middot; <a href="mailto:kenneth@auctussystemsops.com">kenneth@auctussystemsops.com</a></div>
   </div>
 </footer>"""
 
 FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,50;1,9..144,400..600,50&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..500,50;1,9..144,400..500,50&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/article.css">"""
 
 ICON = """<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0b'/%3E%3Cg fill='%2316b36a'%3E%3Crect x='17' y='38' width='8' height='12' rx='2'/%3E%3Crect x='28' y='28' width='8' height='22' rx='2'/%3E%3Crect x='39' y='16' width='8' height='34' rx='2'/%3E%3C/g%3E%3C/svg%3E" />"""
@@ -364,7 +374,8 @@ def render_issue(iss, published, prev_iss, next_pub):
 
 {nav(False, 'nl-' + iss['slug'])}
 
-<header class="art-head" id="main">
+<main id="main">
+<header class="art-head">
   <div class="wrap">
     <div class="meta">
       <span class="eyebrow">{PUBLICATION} &middot; Issue {iss['n']:02d}</span>
@@ -397,7 +408,9 @@ def render_issue(iss, published, prev_iss, next_pub):
   </div>
 </section>
 
-{FOOTER}
+</main>
+
+{footer()}
 
 </body>
 </html>
@@ -498,11 +511,12 @@ def render_hub(pub, sched, preview_links=False):
 
 {nav(True, 'nl-hub')}
 
-<header class="idx-head" id="main">
+<main id="main">
+<header class="idx-head">
   <div class="wrap">
     <span class="eyebrow">Newsletter</span>
     <h1>The <em>Bottleneck:</em><br>Real Estate.</h1>
-    <p>One idea an issue, every Tuesday at 7am. Each one names a place operators lose time or money, proves it with published research, and gives you a way to check it in your own shop that week — without hiring anyone.</p>
+    <p>One idea an issue, every Tuesday at 7am. Each one names a place operators lose time or money, proves it with published research, and gives you a way to check it in your own shop that week, without hiring anyone.</p>
   </div>
 </header>
 
@@ -513,12 +527,12 @@ def render_hub(pub, sched, preview_links=False):
   <div class="sub-box">
     <h2>Every number in it is <em>checkable.</em></h2>
     <p>I have no client case studies to show you, so I don't use any. Every figure in every issue is third-party published research with a named source, a date, and a sample size where one exists. You can verify the whole argument in ten minutes, which is rather the point.</p>
-    <p>No gated PDFs, no lead magnets, no drip sequence. One email on Tuesday, and every issue is published here in full whether you subscribe or not.</p>
+    <p>Nothing is gated, and there's no drip sequence. One email on Tuesday, and every issue is published here in full whether you subscribe or not.</p>
     <div class="actions">
       <a class="cta" href="mailto:kenneth@auctussystemsops.com?subject=Subscribe%20%E2%80%94%20The%20Bottleneck&amp;body=Add%20me%20to%20The%20Bottleneck.%0A%0AName%3A%0ACompany%3A%0AWhat%20you%20run%3A%0A%0A(Optional%2C%20but%20it%20shapes%20what%20I%20write%3A%20the%20one%20recurring%20task%20that%20most%20often%20costs%20you%20a%20day.)">Subscribe &rarr;</a>
       {read_current}
     </div>
-    <p class="fineprint">Opens your mail client. I add you by hand — no list-broker, no third party, no resale. Reply "stop" to any issue and you're off it the same day.</p>
+    <p class="fineprint">Opens your mail client. I add you by hand. Your address never goes to a list broker or anyone else. Reply "stop" to any issue and you're off it the same day.</p>
   </div>
 
   <div class="idx-list">
@@ -540,7 +554,9 @@ def render_hub(pub, sched, preview_links=False):
   </div>
 </section>
 
-{FOOTER}
+</main>
+
+{footer()}
 
 </body>
 </html>
@@ -589,7 +605,12 @@ def main():
                     help="render every issue as published — LOCAL PREVIEW ONLY, never commit the result")
     ap.add_argument("--preview-links", action="store_true",
                     help="make scheduled issues clickable on the hub, for reading the run locally")
+    ap.add_argument("--site", default=str(SITE),
+                    help="site checkout to write into (default: the main checkout ship-tuesday uses)")
     args = ap.parse_args()
+    global SITE, OUT
+    SITE = pathlib.Path(args.site)
+    OUT = SITE / "newsletter"
     today = d(args.date)
 
     for i in ISSUES:

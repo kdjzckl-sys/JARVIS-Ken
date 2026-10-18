@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Combobox recipe</title>
+<!--
+  Pattern atlas recipe: editable combobox with list autocomplete (APG "list autocomplete, manual selection").
+  DOM focus never leaves the <input>; the active option is exposed with aria-activedescendant.
+  Feature ladder:
+    modern  : CSS anchor positioning (anchor-name + anchor() + position-try-fallbacks) -> class .cb--anchor
+    iOS 15  : absolute positioning inside the field wrapper + JS side choice (flip) from visualViewport
+  The anchor path is switched on by a JS class, not by @supports in CSS, so the harness --floor shim
+  (which only patches CSS.supports) really exercises the fallback.
+  Nothing else here needs an API newer than iOS 15.0.
+-->
+<style>
+:root{
+  --w-accent:#9D7FFF;                    /* Astra. Higher-Self #6FE2FF, Brotherhood #E8B84B */
+  --w-accent-soft:rgba(157,127,255,.18); /* color-mix() is iOS 16.2+, so the soft tint is its own token */
+  --w-on-accent:#0B0B12;
+  --bg:#0B0B12; --surface:#15151F; --surface-2:#1C1C29;
+  --fg:#ECECF4; --muted:#A3A3B8; --line:rgba(255,255,255,.14);
+  --row:48px; --radius:12px; --gap:6px; --pad:8px; --maxh:288px;   /* 6 rows of 48 */
+  --dur:140ms; --ease:cubic-bezier(.2,.8,.2,1);
+}
+[data-world="higher"]{ --w-accent:#6FE2FF; --w-accent-soft:rgba(111,226,255,.16); }
+[data-world="brotherhood"]{ --w-accent:#E8B84B; --w-accent-soft:rgba(232,184,75,.18); }
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; background:var(--bg); color:var(--fg);
+  font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-text-size-adjust:100%; }
+main{ max-width:480px; margin:0 auto;
+  padding:calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)); }
+h1{ font-size:20px; margin:0 0 4px; }
+p{ margin:0 0 20px; color:var(--muted); font-size:14px; }
+
+.sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+/* ---------- combobox ---------- */
+.cb__label{ display:block; font-weight:600; font-size:14px; margin:0 0 8px; }
+.cb__hint{ font-size:13px; color:var(--muted); margin:8px 0 0; }
+.cb__anchor{ position:relative; }                    /* containing block for the iOS 15 path */
+.cb__field{ display:flex; align-items:center; background:var(--surface);
+  border:1px solid var(--line); border-radius:var(--radius); }
+.cb__field:focus-within{ border-color:var(--w-accent); outline:2px solid var(--w-accent); outline-offset:2px; }
+.cb__input{ flex:1 1 auto; min-width:0; min-height:48px; padding:0 14px; margin:0;
+  font:inherit; font-size:16px;                      /* >= 16px: iOS does not zoom on focus */
+  color:inherit; background:transparent; border:0; border-radius:var(--radius);
+  outline:none;                                      /* the ring is on .cb__field (focus-within) */
+  touch-action:manipulation; -webkit-appearance:none; appearance:none; }
+.cb__input::placeholder{ color:var(--muted); opacity:1; }
+.cb__toggle{ flex:0 0 48px; width:48px; height:48px; margin:0; padding:0; display:grid; place-items:center;
+  color:var(--muted); background:transparent; border:0; border-radius:var(--radius);
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent; cursor:pointer; }
+.cb__toggle svg{ width:20px; height:20px; }
+.cb__toggle[aria-expanded="true"] svg{ transform:rotate(180deg); }
+
+.cb__popup{
+  position:absolute; left:0; right:0; top:calc(100% + var(--gap)); z-index:20;
+  max-height:var(--cb-max, var(--maxh)); overflow-y:auto; overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:4px; background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:0 12px 32px rgba(0,0,0,.55);
+  --cb-dy:-4px;
+}
+.cb__popup[hidden]{ display:none; }
+.cb__popup[data-side="top"]{ top:auto; bottom:calc(100% + var(--gap)); --cb-dy:4px; }
+
+/* modern path: on when JS confirms anchor positioning (Chrome 125+/128+, Safari & iOS 26) */
+.cb--anchor .cb__field{ anchor-name:--cb-field; }
+.cb--anchor .cb__popup{
+  position:fixed; position-anchor:--cb-field;
+  top:anchor(bottom); left:anchor(left); right:anchor(right); bottom:auto;
+  margin:var(--gap) 0 0;
+  position-try-fallbacks:flip-block;        /* backstop; JS still picks the side because of the iOS keyboard */
+}
+.cb--anchor .cb__popup[data-side="top"]{ top:auto; bottom:anchor(top); margin:0 0 var(--gap); }
+
+.cb__list{ list-style:none; margin:0; padding:0; }
+.cb__list[hidden]{ display:none; }
+.cb__opt{ display:flex; align-items:center; gap:10px; min-height:var(--row); padding:0 12px;
+  border-radius:8px; cursor:pointer; user-select:none; -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent; }
+.cb__opt[data-active]{ background:var(--w-accent-soft); box-shadow:inset 3px 0 0 var(--w-accent); }
+.cb__opt:active{ background:var(--w-accent-soft); }
+.cb__opt[aria-selected="true"]{ color:var(--w-accent); font-weight:600; }
+.cb__opt[aria-selected="true"]::after{ content:"\2713"; margin-left:auto; }
+.cb__opt mark{ background:none; color:var(--w-accent); font-weight:700; text-decoration:underline;
+  text-underline-offset:3px; }
+.cb__empty{ display:flex; align-items:center; min-height:var(--row); padding:0 12px; color:var(--muted); }
+.cb__empty[hidden]{ display:none; }
+
+@media (forced-colors:active){
+  .cb__field:focus-within{ outline-color:Highlight; }
+  .cb__opt[data-active]{ outline:2px solid Highlight; outline-offset:-2px; }
+  .cb__opt mark{ color:inherit; }
+}
+@media (prefers-reduced-motion:no-preference){
+  .cb__popup:not([hidden]){ animation:cb-in var(--dur) var(--ease); }
+  .cb__toggle svg{ transition:transform var(--dur) var(--ease); }
+}
+@keyframes cb-in{ from{ opacity:0; transform:translateY(var(--cb-dy)); } to{ opacity:1; transform:none; } }
+
+/* ---------- demo chrome ---------- */
+.out{ margin:24px 0 0; padding:12px 14px; border:1px dashed var(--line); border-radius:var(--radius); font-size:14px; }
+.out output{ color:var(--fg); font-weight:600; }
+.worlds{ display:flex; gap:8px; margin:24px 0 0; padding:0; border:0; }
+.worlds legend{ font-size:13px; color:var(--muted); margin-bottom:8px; padding:0; }
+.worlds button{ min-height:48px; min-width:48px; padding:0 14px; font:inherit; font-size:14px; color:var(--fg);
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); touch-action:manipulation; cursor:pointer; }
+.worlds button[aria-pressed="true"]{ background:var(--w-accent); color:var(--w-on-accent); border-color:var(--w-accent); }
+.worlds button:focus-visible{ outline:2px solid var(--w-accent); outline-offset:2px; }
+@media (forced-colors:active){ .worlds button:focus-visible{ outline-color:Highlight; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Combobox</h1>
+  <p>List autocomplete, manual selection. Type to filter; arrows move; Enter picks; Escape closes, then clears.</p>
+
+  <form class="cb" data-cb onsubmit="return false">
+    <label class="cb__label" id="city-label" for="city">Home city</label>
+    <div class="cb__anchor">
+      <div class="cb__field">
+        <input class="cb__input" id="city" data-test="input" type="text"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-list"
+               aria-describedby="city-hint"
+               autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+               inputmode="text" enterkeyhint="done" placeholder="Start typing a city">
+        <button class="cb__toggle" type="button" tabindex="-1" data-test="toggle"
+                aria-label="Show cities" aria-expanded="false" aria-controls="city-list">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="cb__popup" data-test="popup" hidden>
+        <ul class="cb__list" id="city-list" role="listbox" aria-labelledby="city-label" data-test="list"></ul>
+        <div class="cb__empty" data-test="empty" hidden>No matches</div>
+      </div>
+    </div>
+    <div class="cb__hint" id="city-hint">20 cities. Arrow keys to choose, Enter to select.</div>
+    <input type="hidden" name="city" value="">
+  </form>
+  <!-- live region exists at load: regions injected later are often not announced -->
+  <div class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="cb-status" data-test="status"></div>
+
+  <div class="out">Selected: <output data-test="selected" for="city">Nothing selected</output></div>
+
+  <fieldset class="worlds">
+    <legend>World tint (re-tints --w-accent)</legend>
+    <button type="button" data-world-set="astra" aria-pressed="true">Astra</button>
+    <button type="button" data-world-set="higher" aria-pressed="false">Higher-Self</button>
+    <button type="button" data-world-set="brotherhood" aria-pressed="false">Brotherhood</button>
+  </fieldset>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const CITIES = ['Amsterdam','Athens','Austin','Barcelona','Berlin','Bogotá','Boston','Brussels','Budapest','Cairo',
+                  'Chicago','Dublin','Lisbon','London','Madrid','Melbourne','Mumbai','Munich','New York','Toronto'];
+  const MAXH = 288, ROW = 48, GAP = 6, PAD = 8, ANNOUNCE_MS = 300;
+
+  const root   = document.querySelector('[data-cb]');
+  const input  = root.querySelector('[role="combobox"]');
+  const field  = root.querySelector('.cb__field');
+  const toggle = root.querySelector('.cb__toggle');
+  const popup  = root.querySelector('.cb__popup');
+  const list   = root.querySelector('[role="listbox"]');
+  const empty  = root.querySelector('.cb__empty');
+  const hidden = root.querySelector('input[type="hidden"]');
+  const status = document.getElementById('cb-status');
+  const out    = document.querySelector('[data-test="selected"]');
+
+  /* Feature ladder. Exactly the checks the --floor shim removes. */
+  const HAS_ANCHOR = !!(window.CSS && CSS.supports &&
+    CSS.supports('anchor-name: --a') && CSS.supports('top: anchor(bottom)') &&
+    CSS.supports('position-try-fallbacks: flip-block'));
+  if (HAS_ANCHOR) root.classList.add('cb--anchor');
+
+  /* Accent- and case-insensitive matching, with an index map so the <mark> lands on the original text. */
+  const MARKS = /[̀-ͯ]/g;
+  const fold = (s) => s.normalize('NFD').replace(MARKS, '').toLowerCase();
+  function foldMap(s) {
+    let f = ''; const map = [];
+    for (let i = 0; i < s.length; i++) { const c = fold(s[i]); for (let k = 0; k < c.length; k++) { f += c[k]; map.push(i); } }
+    map.push(s.length);
+    return { f, map };
+  }
+  const items = CITIES.map((label, idx) => {
+    const fm = foldMap(label);
+    return { label, idx, f: fm.f, map: fm.map, id: 'city-' + fm.f.replace(/[^a-z0-9]+/g, '-') };
+  });
+
+  /* Rank: 0 = starts with, 1 = a word starts with, 2 = contains anywhere. Ties keep source order. */
+  function score(it, q) {
+    let best = -1, at = -1, from = 0, i;
+    while ((i = it.f.indexOf(q, from)) !== -1) {
+      const s = i === 0 ? 0 : (/[\s\-]/.test(it.f[i - 1]) ? 1 : 2);
+      if (best === -1 || s < best) { best = s; at = i; }
+      if (s === 0) break;
+      from = i + 1;
+    }
+    return { s: best, at };
+  }
+
+  let view = [], active = -1, open = false, selected = null, qLen = 0, tAnnounce = 0, raf = 0;
+
+  function render(text) {
+    const q = fold(text.trim());
+    const browseAll = !q || (selected && text === selected.label);
+    view = browseAll
+      ? items.map((it) => ({ it, at: -1 }))
+      : items.map((it) => Object.assign({ it }, score(it, q))).filter((r) => r.s >= 0)
+             .sort((a, b) => a.s - b.s || a.it.idx - b.it.idx);
+    qLen = browseAll ? 0 : q.length;
+    const frag = document.createDocumentFragment();
+    view.forEach((r, i) => {
+      const li = document.createElement('li');
+      li.className = 'cb__opt'; li.id = r.it.id; li.setAttribute('role', 'option');
+      li.dataset.i = String(i);
+      li.setAttribute('aria-selected', selected === r.it ? 'true' : 'false');
+      const L = r.it.label;
+      if (r.at >= 0) {                       /* text nodes only: never innerHTML with user input */
+        const a = r.it.map[r.at], b = r.it.map[r.at + qLen];
+        const m = document.createElement('mark'); m.textContent = L.slice(a, b);
+        li.append(L.slice(0, a), m, L.slice(b));
+      } else li.textContent = L;
+      frag.appendChild(li);
+    });
+    list.textContent = '';
+    list.appendChild(frag);
+    list.hidden = view.length === 0;
+    empty.hidden = view.length !== 0;
+    active = -1;
+    input.removeAttribute('aria-activedescendant');
+  }
+
+  function setExpanded() {
+    const v = String(open && view.length > 0);   /* "No matches" is visible, but nothing is navigable */
+    input.setAttribute('aria-expanded', v);
+    toggle.setAttribute('aria-expanded', v);
+  }
+
+  function setOpen(v) {
+    open = v;
+    popup.hidden = !v;
+    if (v) { place(); listen(true); } else { setActive(-1); listen(false); popup.scrollTop = 0; }
+    setExpanded();
+    announce();
+  }
+
+  function setActive(i, scroll) {
+    const prev = list.querySelector('[data-active]');
+    if (prev) prev.removeAttribute('data-active');
+    active = i;
+    if (i < 0 || !view[i]) { active = -1; input.removeAttribute('aria-activedescendant'); return; }
+    const li = list.children[i];
+    li.setAttribute('data-active', '');
+    input.setAttribute('aria-activedescendant', li.id);
+    if (scroll !== false) {                  /* manual scroll: scrollIntoView can also scroll the page in a WebView */
+      const top = li.offsetTop, h = li.offsetHeight;
+      if (top < popup.scrollTop) popup.scrollTop = top - 4;
+      else if (top + h > popup.scrollTop + popup.clientHeight) popup.scrollTop = top + h - popup.clientHeight + 4;
+    }
+  }
+
+  function move(d) {
+    const n = view.length; if (!n) return;
+    setActive(active < 0 ? (d > 0 ? 0 : n - 1) : (active + d + n) % n);   /* wraps, like the APG example */
+  }
+
+  function openWith(text, moveTo) {
+    render(text);
+    setOpen(true);
+    const sel = view.findIndex((r) => r.it === selected);
+    if (moveTo === 'first') setActive(sel >= 0 ? sel : 0);
+    else if (moveTo === 'last') setActive(sel >= 0 ? sel : view.length - 1);
+    else if (sel >= 0) setActive(-1);        /* Alt+ArrowDown: open, do not move */
+  }
+
+  function commit(it) {
+    selected = it;
+    input.value = it ? it.label : '';
+    hidden.value = it ? it.label : '';
+    out.textContent = it ? it.label : 'Nothing selected';
+    setOpen(false);
+    try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
+    root.dispatchEvent(new CustomEvent('cb-change', { detail: it ? it.label : null }));
+  }
+
+  function announce() {                      /* debounced: one announcement per typing pause, not per key */
+    clearTimeout(tAnnounce);
+    tAnnounce = setTimeout(() => {
+      const n = view.length;
+      status.textContent = !open ? '' : n ? n + (n === 1 ? ' result' : ' results') + ' available' : 'No matches';
+    }, ANNOUNCE_MS);
+  }
+
+  /* Side choice from the VISUAL viewport, so the iOS keyboard counts as "no room". */
+  function place() {
+    const r = field.getBoundingClientRect();
+    const vv = window.visualViewport;
+    const vTop = vv ? vv.offsetTop : 0;
+    const vBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+    const below = vBottom - r.bottom - GAP - PAD;
+    const above = r.top - vTop - GAP - PAD;
+    const natural = Math.min(MAXH, popup.scrollHeight || ROW + 10);
+    const side = (below >= natural || below >= above) ? 'bottom' : 'top';
+    const room = Math.max(ROW * 2 + 10, side === 'bottom' ? below : above);
+    popup.style.setProperty('--cb-max', Math.min(MAXH, Math.floor(room)) + 'px');
+    if (side === 'top') popup.setAttribute('data-side', 'top'); else popup.removeAttribute('data-side');
+  }
+  const onMove = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (open) place(); }); };
+  function listen(on) {
+    const m = on ? 'addEventListener' : 'removeEventListener';
+    window[m]('resize', onMove);
+    window[m]('scroll', onMove, true);
+    if (window.visualViewport) { visualViewport[m]('resize', onMove); visualViewport[m]('scroll', onMove); }
+  }
+
+  /* ---- events ---- */
+  input.addEventListener('input', () => {
+    if (input.value.trim()) { render(input.value); if (!open) setOpen(true); else { place(); setExpanded(); announce(); } }
+    else { render(''); setOpen(false); }
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.keyCode === 229) return;   /* IME: Enter confirms the candidate, not an option */
+    switch (e.key) {
+      case 'ArrowDown':
+        e.preventDefault();
+        if (e.altKey) { if (!open) openWith(input.value, null); return; }
+        if (!open) { openWith(input.value, 'first'); return; }
+        move(1); return;
+      case 'ArrowUp':
+        e.preventDefault();
+        if (e.altKey) { if (open) setOpen(false); return; }
+        if (!open) { openWith(input.value, 'last'); return; }
+        move(-1); return;
+      case 'Enter':
+        if (!open) return;                  /* closed: let the form handle Enter */
+        e.preventDefault();
+        if (active >= 0) commit(view[active].it); else setOpen(false);
+        return;
+      case 'Escape':
+        if (open) { e.preventDefault(); setOpen(false); }
+        else if (input.value) { e.preventDefault(); commit(null); }
+        return;
+      case 'Tab':
+        if (open) setOpen(false);
+        return;
+      case 'Home': case 'End': case 'ArrowLeft': case 'ArrowRight':
+        setActive(-1);                       /* caret keys belong to the textbox */
+        return;
+    }
+  });
+
+  /* Keep DOM focus (and the phone keyboard) on the input while the pointer works the list. */
+  popup.addEventListener('mousedown', (e) => e.preventDefault());
+  toggle.addEventListener('mousedown', (e) => e.preventDefault());
+
+  list.addEventListener('click', (e) => {
+    const li = e.target.closest('[role="option"]'); if (!li) return;
+    commit(view[+li.dataset.i].it);
+    if (document.activeElement !== input) input.focus();
+  });
+  /* pointermove, not pointerenter: a keyboard scroll that slides an option under a resting cursor must not steal active */
+  list.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const li = e.target.closest('[role="option"]');
+    if (li && +li.dataset.i !== active) setActive(+li.dataset.i, false);
+  });
+
+  toggle.addEventListener('click', () => {
+    if (open) setOpen(false); else openWith(input.value, null);
+    if (document.activeElement !== input) input.focus();
+  });
+
+  /* iOS does not always blur the input when you tap a non-focusable area, so dismiss on outside pointerdown too. */
+  document.addEventListener('pointerdown', (e) => { if (open && !root.contains(e.target)) setOpen(false); });
+
+  /* Constrained value: on blur, an exact match commits; anything else reverts to the last committed choice. */
+  input.addEventListener('blur', () => {
+    if (open) setOpen(false);
+    const q = fold(input.value.trim());
+    if (!q) { if (selected) commit(null); return; }
+    const exact = items.find((it) => it.f === q);
+    if (exact) { if (exact !== selected || input.value !== exact.label) commit(exact); }
+    else input.value = selected ? selected.label : '';
+  });
+
+  /* Capacitor: route Android hardware back here first, e.g.
+     App.addListener('backButton', () => { if (cbIsOpen()) closeIt(); else history.back(); }) */
+  window.cbIsOpen = () => open;
+  window.cbClose = () => setOpen(false);
+
+  render('');
+
+  /* demo: world tint */
+  document.querySelectorAll('[data-world-set]').forEach((b) => b.addEventListener('click', () => {
+    const w = b.getAttribute('data-world-set');
+    if (w === 'astra') document.documentElement.removeAttribute('data-world');
+    else document.documentElement.setAttribute('data-world', w);
+    document.querySelectorAll('[data-world-set]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "combobox",
+  "targets48": "button, input, [role=option]",
+  "steps": [
+    {"click": "input"},
+    {"expect": "hidden", "el": "list"},
+    {"type": "bo", "on": "input"},
+    {"wait": 450},
+    {"expect": "visible", "el": "list"},
+    {"expect": "count", "el": "list", "selector": "[role=option]", "n": 4},
+    {"expect": "text", "el": "status", "contains": "4 results"},
+    {"expect": "attr", "el": "input", "name": "aria-expanded", "value": "true"},
+    {"press": "ArrowDown"},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "city-bogota"},
+    {"press": "ArrowDown"},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "city-boston"},
+    {"press": "ArrowUp"},
+    {"expect": "attr", "el": "input", "name": "aria-activedescendant", "value": "city-bogota"},
+    {"press": "ArrowDown"},
+    {"press": "Enter"},
+    {"expect": "hidden", "el": "list"},
+    {"expect": "text", "el": "selected", "contains": "Boston"},
+    {"expect": "attr", "el": "input", "name": "aria-expanded", "value": "false"},
+    {"expect": "focused", "el": "input"},
+    {"press": "Alt+ArrowDown"},
+    {"expect": "visible", "el": "list"},
+    {"expect": "count", "el": "list", "selector": "[role=option]", "n": 20},
+    {"expect": "count", "el": "list", "selector": "[role=option][aria-selected=true]", "n": 1},
+    {"press": "Escape"},
+    {"expect": "hidden", "el": "list"},
+    {"expect": "focused", "el": "input"},
+    {"press": "Escape"},
+    {"expect": "text", "el": "selected", "contains": "Nothing selected"},
+    {"type": "zz", "on": "input"},
+    {"wait": 450},
+    {"expect": "visible", "el": "empty"},
+    {"expect": "text", "el": "status", "contains": "No matches"},
+    {"expect": "attr", "el": "input", "name": "aria-expanded", "value": "false"},
+    {"expect": "focused", "el": "input"}
+  ]
+}
+</script>
+</body>
+</html>

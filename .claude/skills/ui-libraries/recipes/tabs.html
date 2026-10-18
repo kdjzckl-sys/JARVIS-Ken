@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recipe: tabs (automatic + manual activation)</title>
+<!--
+  Pattern atlas recipe: patterns/tabs.md is the write-up, this file is the source of truth.
+  Contract: WAI-ARIA APG Tabs (https://www.w3.org/WAI/ARIA/apg/patterns/tabs/).
+  - List 1 (automatic activation): arrow keys move focus AND select. Use when panels are
+    already in the DOM and swapping is instant (the Alt. Ego world switcher case).
+  - List 2 (manual activation): arrow keys move focus only; Enter/Space selects. Use when
+    showing a panel is slow (fetch, heavy render) so arrowing past a tab must not pay for it.
+  Feature ladder:
+  - document.startViewTransition present and motion allowed -> panel swap cross-fades inside
+    one named group (tabpanels); ready/updateCallbackDone/finished all consumed.
+  - absent (iOS < 18, the --floor run) or reduced motion -> the same update runs synchronously.
+  - indicator: one ::after on the tablist, moved by transform: translateX(--i * 100%) on
+    equal-width tabs. No measuring, no layout animation. Reduced motion -> it jumps.
+  Floors: :focus-visible is iOS 15.4, so the ring lives on :focus and is removed only where
+  :focus-visible is understood (platform-css.md).
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0B0B12;
+    --surface: #14141F;
+    --line: #2A2A3A;
+    --text: #ECECF4;
+    --muted: #A9A9B8;
+    --on-accent: #0B0B12;
+    --w-accent: #9D7FFF;                       /* Astra violet (default) */
+    --ease: cubic-bezier(0.2, 0, 0, 1);        /* M3 standard (material-3.md) */
+    --dur: 240ms;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 32px 0 8px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+  p.note { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
+
+  /* World re-tint: one variable, set by the selected tab (principles.md hexes). */
+  .tabs[data-world="astra"]   { --w-accent: #9D7FFF; }
+  .tabs[data-world="higher"]  { --w-accent: #6FE2FF; }
+  .tabs[data-world="brother"] { --w-accent: #E8B84B; }
+
+  .tabs { --n: 3; --i: 0; }
+
+  [role="tablist"] {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));   /* equal widths: indicator needs no measuring */
+    border-bottom: 1px solid var(--line);
+  }
+  /* The sliding indicator. A pseudo-element, so the tablist owns only tabs (ARIA). */
+  [role="tablist"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: calc(100% / var(--n));
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--w-accent);
+    transform: translateX(calc(var(--i) * 100%));
+    transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease);
+    pointer-events: none;
+  }
+
+  [role="tab"] {
+    appearance: none;
+    min-height: 48px;
+    min-width: 48px;
+    margin: 0;
+    padding: 12px 12px;
+    border: 0;
+    border-radius: 10px 10px 0 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: color var(--dur) var(--ease), background-color 120ms linear;
+  }
+  [role="tab"]:hover { background: color-mix(in srgb, var(--w-accent) 8%, transparent); }
+  @supports not (background: color-mix(in srgb, red 8%, transparent)) {
+    [role="tab"]:hover { background: rgba(255, 255, 255, .04); }        /* iOS 15.0-16.1 */
+  }
+  [role="tab"][aria-selected="true"] { color: var(--w-accent); }
+
+  /* Focus ring: :focus first (iOS 15.0-15.3 has no :focus-visible), removed only where supported.
+     outline, not box-shadow, so it survives forced-colors. */
+  [role="tab"]:focus, [role="tabpanel"]:focus { outline: 2px solid var(--w-accent); outline-offset: -4px; }
+  [role="tab"]:focus:not(:focus-visible), [role="tabpanel"]:focus:not(:focus-visible) { outline: none; }
+
+  .panels { view-transition-name: tabpanels; }      /* ignored where View Transitions do not exist */
+  .panels-manual { view-transition-name: tabpanels-manual; }
+  [role="tabpanel"] {
+    margin-top: 12px;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    min-height: 120px;
+  }
+  [role="tabpanel"] h3 { margin: 0 0 6px; font-size: 18px; color: var(--w-accent); }
+  [role="tabpanel"] p { margin: 0; color: var(--muted); }
+
+  /* View Transition: only the panel group animates; the rest of the page shows its new state at once. */
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  ::view-transition-group(tabpanels), ::view-transition-group(tabpanels-manual) { animation-duration: 200ms; }
+  ::view-transition-old(tabpanels), ::view-transition-old(tabpanels-manual) { animation: vt-out 140ms var(--ease) both; }
+  ::view-transition-new(tabpanels), ::view-transition-new(tabpanels-manual) { animation: vt-in 200ms var(--ease) both; }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    [role="tablist"]::after, [role="tab"] { transition: none; }       /* the indicator jumps */
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  }
+  @media (forced-colors: active) {
+    [role="tablist"]::after { background: Highlight; forced-color-adjust: none; }
+    [role="tab"][aria-selected="true"] { color: Highlight; }
+    [role="tab"]:focus { outline-color: Highlight; }
+  }
+</style>
+</head>
+<body>
+  <h1>Tabs</h1>
+  <p class="note">Automatic activation: arrows select. Tab moves into the panel. The indicator re-tints per world.</p>
+
+  <section class="tabs" data-test="auto-root" data-world="astra">
+    <div role="tablist" aria-label="Worlds" data-test="auto-list">
+      <button type="button" role="tab" id="t-astra" aria-controls="p-astra" aria-selected="true" tabindex="0" data-world="astra" data-test="a1">Astra</button>
+      <button type="button" role="tab" id="t-higher" aria-controls="p-higher" aria-selected="false" tabindex="-1" data-world="higher" data-test="a2">Higher-Self</button>
+      <button type="button" role="tab" id="t-brother" aria-controls="p-brother" aria-selected="false" tabindex="-1" data-world="brother" data-test="a3">Brotherhood</button>
+    </div>
+    <div class="panels" data-test="auto-panels">
+      <div role="tabpanel" id="p-astra" aria-labelledby="t-astra" tabindex="0" data-test="p1">
+        <h3>Astra</h3><p>Know yourself.</p>
+      </div>
+      <div role="tabpanel" id="p-higher" aria-labelledby="t-higher" tabindex="0" data-test="p2" hidden>
+        <h3>Higher-Self</h3><p>Build yourself.</p>
+      </div>
+      <div role="tabpanel" id="p-brother" aria-labelledby="t-brother" tabindex="0" data-test="p3" hidden>
+        <h3>Brotherhood</h3><p>Prove yourself.</p>
+      </div>
+    </div>
+  </section>
+
+  <h2>Manual activation</h2>
+  <p class="note">Arrows move focus only. Enter or Space shows the panel. Use when a panel is expensive to show.</p>
+
+  <section class="tabs" data-test="manual-root" data-activation="manual">
+    <div role="tablist" aria-label="Report range" data-test="manual-list">
+      <button type="button" role="tab" id="t-week" aria-controls="p-week" aria-selected="true" tabindex="0" data-test="m1">Week</button>
+      <button type="button" role="tab" id="t-month" aria-controls="p-month" aria-selected="false" tabindex="-1" data-test="m2">Month</button>
+      <button type="button" role="tab" id="t-year" aria-controls="p-year" aria-selected="false" tabindex="-1" data-test="m3">Year</button>
+    </div>
+    <div class="panels-manual" data-test="manual-panels">
+      <div role="tabpanel" id="p-week" aria-labelledby="t-week" tabindex="0" data-test="mp1">
+        <h3>This week</h3><p>Seven days of entries.</p>
+      </div>
+      <div role="tabpanel" id="p-month" aria-labelledby="t-month" tabindex="0" data-test="mp2" hidden>
+        <h3>This month</h3><p>Imagine this panel costs a fetch to render.</p>
+      </div>
+      <div role="tabpanel" id="p-year" aria-labelledby="t-year" tabindex="0" data-test="mp3" hidden>
+        <h3>This year</h3><p>Heavier still.</p>
+      </div>
+    </div>
+  </section>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var quiet = function (p) { if (p && typeof p.catch === 'function') p.catch(function () {}); };
+
+  /* Run a DOM update, cross-faded where View Transitions exist (Chrome 111 / iOS 18), plain otherwise.
+     The update runs exactly once on every path (platform-motion.md recipe 2). */
+  function swap(update) {
+    if (typeof document.startViewTransition !== 'function' || reduce.matches) { update(); return; }
+    var vt;
+    try { vt = document.startViewTransition(update); } catch (e) { update(); return; }
+    quiet(vt.ready); quiet(vt.updateCallbackDone); quiet(vt.finished);   /* engines reject different members when skipped */
+  }
+
+  function initTabs(root, opts) {
+    var manual = !!(opts && opts.manual);
+    var list = root.querySelector('[role="tablist"]');
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    var panelOf = function (t) { return document.getElementById(t.getAttribute('aria-controls')); };
+    root.style.setProperty('--n', String(tabs.length));
+
+    /* Panels read the selection at call time, so a skipped (interrupted) transition still lands correctly. */
+    function syncPanels() {
+      tabs.forEach(function (t) { panelOf(t).hidden = t.getAttribute('aria-selected') !== 'true'; });
+    }
+
+    function rove(tab) { tabs.forEach(function (t) { t.tabIndex = t === tab ? 0 : -1; }); }
+
+    function select(tab) {
+      var current = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0];
+      rove(tab);
+      if (tab === current) return;
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      root.style.setProperty('--i', String(tabs.indexOf(tab)));
+      if (tab.dataset.world) root.dataset.world = tab.dataset.world;
+      swap(syncPanels);
+    }
+
+    list.addEventListener('click', function (e) {
+      var t = e.target.closest('[role="tab"]');
+      if (!t) return;
+      t.focus();                       /* WebKit does not focus a button on click; keep roving focus honest */
+      select(t);
+    });
+
+    list.addEventListener('keydown', function (e) {
+      var i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      var j = -1;
+      switch (e.key) {
+        case 'ArrowRight': j = (i + 1) % tabs.length; break;
+        case 'ArrowLeft': j = (i - 1 + tabs.length) % tabs.length; break;
+        case 'Home': j = 0; break;
+        case 'End': j = tabs.length - 1; break;
+        case 'Enter': case ' ': case 'Spacebar':
+          if (manual) { e.preventDefault(); select(tabs[i]); }
+          return;
+        default: return;
+      }
+      e.preventDefault();
+      var next = tabs[j];
+      if (manual) { rove(next); next.focus(); }
+      else { next.focus(); select(next); }
+    });
+
+    /* Manual mode: if focus leaves the tablist on a non-selected tab, put the tab stop back
+       on the selected one, so re-entering lands on what is showing. */
+    list.addEventListener('focusout', function (e) {
+      if (!manual || list.contains(e.relatedTarget)) return;
+      var sel = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0];
+      if (sel) rove(sel);
+    });
+
+    var initial = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t === initial ? 'true' : 'false'); });
+    rove(initial);
+    root.style.setProperty('--i', String(tabs.indexOf(initial)));
+    if (initial.dataset.world) root.dataset.world = initial.dataset.world;
+    syncPanels();
+  }
+
+  initTabs(document.querySelector('[data-test="auto-root"]'), { manual: false });
+  initTabs(document.querySelector('[data-test="manual-root"]'), { manual: true });
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "tabs",
+  "targets48": "button, [role=tab], a, input, select",
+  "steps": [
+    {"expect": "attr", "el": "a1", "name": "tabindex", "value": "0"},
+    {"expect": "count", "el": "auto-list", "selector": "[role=tab][tabindex='-1']", "n": 2},
+    {"press": "ArrowRight", "on": "a1"},
+    {"expect": "focused", "el": "a2"},
+    {"expect": "attr", "el": "a2", "name": "aria-selected", "value": "true"},
+    {"expect": "visible", "el": "p2"},
+    {"expect": "count", "el": "auto-panels", "selector": "[role=tabpanel]:not([hidden])", "n": 1},
+    {"press": "ArrowRight"},
+    {"press": "ArrowRight"},
+    {"expect": "attr", "el": "a1", "name": "aria-selected", "value": "true"},
+    {"press": "End"},
+    {"expect": "visible", "el": "p3"},
+    {"expect": "attr", "el": "auto-root", "name": "data-world", "value": "brother"},
+    {"press": "Home"},
+    {"expect": "attr", "el": "a1", "name": "tabindex", "value": "0"},
+    {"press": "Tab"},
+    {"expect": "focused", "el": "p1"},
+    {"press": "ArrowRight", "on": "m1"},
+    {"expect": "focused", "el": "m2"},
+    {"expect": "attr", "el": "m2", "name": "aria-selected", "value": "false"},
+    {"expect": "visible", "el": "mp1"},
+    {"press": "Enter"},
+    {"expect": "attr", "el": "m2", "name": "aria-selected", "value": "true"},
+    {"expect": "visible", "el": "mp2"},
+    {"expect": "hidden", "el": "mp1"}
+  ]
+}
+</script>
+</body>
+</html>

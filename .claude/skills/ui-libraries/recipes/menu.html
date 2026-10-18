@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recipe: menu button + action menu</title>
+<!--
+  Pattern atlas recipe: menu button + action menu (WAI-ARIA APG menu-button + menu).
+  Source of truth for patterns/menu.md. Vanilla, no network, no dependencies.
+
+  Feature ladder (two independent axes, each feature-detected in JS, never by @supports,
+  because the harness --floor shim only patches the JS surface):
+    open/close : 'showPopover' in HTMLElement.prototype  -> popover="auto" + popovertarget (light dismiss, top layer)
+                 else                                     -> [hidden] toggle + capture-phase pointerdown outside-dismiss
+    position   : CSS.supports('anchor-name: --a') && CSS.supports('position-area: bottom span-right')
+                                                          -> CSS anchor positioning (position-try-fallbacks: flip-block, flip-inline)
+                 else                                     -> JS flip + clamp (floating-ui.md tier 3), rAF-throttled, listeners only while open
+  iOS 15.0 floor runs the second branch of both.
+
+  Disabled-item choice: APG reading. The disabled item stays FOCUSABLE (arrow keys and
+  type-ahead land on it, aria-disabled="true" is announced) but cannot be activated.
+  Radix/Base UI/React Aria skip it instead; see patterns/menu.md for why we side with APG.
+-->
+<style>
+:root {
+  --w-accent: #9D7FFF;                       /* Astra violet (ratified) */
+  --w-accent-soft: rgba(157, 127, 255, .20); /* highlight fill; explicit per world so iOS 15 needs no color-mix() */
+  --bg: #0B0B12;
+  --surface: #16161F;
+  --line: #2C2C3A;
+  --text: #ECECF4;
+  --muted: #A3A3B8;
+  --danger: #FF8A80;
+  --danger-soft: rgba(255, 138, 128, .16);
+  --on-accent: #0B0B12;                      /* text ON an accent fill is dark: all three accents are light */
+  --menu-radius: 12px;
+  --item-radius: 8px;
+  --menu-pad: 6px;
+  --anchor-gap: 6px;
+  --viewport-pad: 8px;
+  --item-h: 48px;                            /* touch floor; one-file desktop tools may drop to 32-36px */
+  --dur-in: 140ms;
+  --ease-out: cubic-bezier(.2, 0, 0, 1);
+  --z-menu: 1000;                            /* only used by the no-popover path; popover="auto" lives in the top layer */
+  color-scheme: dark;
+}
+:root[data-world="higher-self"] { --w-accent: #6FE2FF; --w-accent-soft: rgba(111, 226, 255, .18); }
+:root[data-world="brotherhood"] { --w-accent: #E8B84B; --w-accent-soft: rgba(232, 184, 75, .18); }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body { font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+main {
+  max-width: 640px; margin: 0 auto;
+  padding: 24px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
+}
+header { padding: 8px 0 16px; }
+h1 { font-size: 20px; margin: 0 0 6px; }
+p { margin: 0 0 12px; color: var(--muted); }
+.path { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 20px; }
+
+.btn {
+  min-width: 48px; min-height: 48px; padding: 0 16px;
+  display: inline-flex; align-items: center; gap: 10px;
+  font: inherit; color: inherit; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.btn:focus-visible { outline: 2px solid var(--w-accent); outline-offset: 2px; }
+.btn[aria-pressed="true"] { background: var(--w-accent); color: var(--on-accent); border-color: transparent; }
+.trigger[aria-expanded="true"] { border-color: var(--w-accent); }
+.chev {
+  width: 8px; height: 8px; margin-top: -4px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chev { transition: transform 140ms var(--ease-out), margin 140ms var(--ease-out); }
+}
+.trigger[aria-expanded="true"] .chev { transform: rotate(225deg); margin-top: 4px; }
+
+/* ---- the menu surface ------------------------------------------------------------
+   Never set `display` on .menu: in the popover path the UA hides :not(:popover-open)
+   with display:none, and an author display would override it. */
+.menu {
+  position: fixed; inset: auto; margin: 0;   /* reset UA [popover] inset:0 + margin:auto */
+  z-index: var(--z-menu);
+  min-width: 224px; max-width: calc(100vw - 2 * var(--viewport-pad));
+  padding: var(--menu-pad);
+  border: 1px solid var(--line); border-radius: var(--menu-radius);
+  background: var(--surface); color: var(--text);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .4);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.menu[hidden] { display: none; }
+
+/* CSS anchor positioning. Gated by a class set from CSS.supports(), not by @supports,
+   so the iOS 15.0 simulation (which patches CSS.supports) really takes the JS path. */
+html.has-anchor .trigger { anchor-name: --actions-trigger; }
+html.has-anchor .menu {
+  position-anchor: --actions-trigger;
+  position-area: bottom span-right;          /* below, start edges aligned */
+  position-try-fallbacks: flip-block, flip-inline;
+  margin: var(--anchor-gap) 0;
+}
+
+.item {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  min-height: var(--item-h);
+  padding: 0 12px 0 40px;                    /* 40px start inset keeps labels aligned with the checkbox column */
+  border-radius: var(--item-radius);
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: 2px solid transparent; outline-offset: -2px;  /* becomes visible in forced-colors */
+}
+.item:focus { background: var(--w-accent-soft); }
+.item .hint { margin-left: auto; color: var(--muted); font-size: 13px; }
+.item[aria-disabled="true"] { color: var(--muted); opacity: .6; cursor: default; }
+.item[aria-disabled="true"]:focus { background: rgba(255, 255, 255, .05); }
+.item--danger { color: var(--danger); }
+.item--danger:focus { background: var(--danger-soft); }
+.item[role="menuitemcheckbox"]::before {
+  content: ""; position: absolute; left: 15px; top: 50%;
+  width: 12px; height: 6px; margin-top: -5px;
+  border-left: 2px solid var(--w-accent); border-bottom: 2px solid var(--w-accent);
+  transform: rotate(-45deg); opacity: 0;
+}
+.item[role="menuitemcheckbox"][aria-checked="true"]::before { opacity: 1; }
+.sep { height: 1px; margin: 6px 8px; background: var(--line); }
+
+@media (forced-colors: active) {
+  .item:focus { outline-color: Highlight; }
+  .btn:focus-visible { outline-color: Highlight; }
+  .item[role="menuitemcheckbox"]::before { border-color: CanvasText; }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* position is top/left (JS) or anchor (CSS); transform is free for motion */
+  .menu[data-open] { animation: menu-in var(--dur-in) var(--ease-out); transform-origin: top left; }
+  .menu[data-open][data-side="top"] { transform-origin: bottom left; }
+}
+
+.outside { padding: 4px 0; }
+.status { min-height: 1.45em; margin-top: 8px; color: var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <header data-test="outside" class="outside">
+    <h1>Menu button + action menu</h1>
+    <p>Enter, Space or ArrowDown opens on the first item, ArrowUp on the last. Arrows wrap, Home/End jump, letters type ahead, Escape returns to the button, Tab moves on.</p>
+    <p class="path" data-test="path">detecting…</p>
+  </header>
+
+  <div class="row" role="group" aria-label="World accent">
+    <button type="button" class="btn" data-world="astra" aria-pressed="true">Astra</button>
+    <button type="button" class="btn" data-world="higher-self" aria-pressed="false">Higher-Self</button>
+    <button type="button" class="btn" data-world="brotherhood" aria-pressed="false">Brotherhood</button>
+  </div>
+
+  <div class="row">
+    <button type="button" class="btn trigger" id="actions-trigger" data-test="trigger"
+            aria-haspopup="menu" aria-expanded="false" aria-controls="actions-menu">
+      Actions <span class="chev" aria-hidden="true"></span>
+    </button>
+    <!-- The menu sits right after its button in the DOM, so Shift+Tab / Tab semantics stay sane
+         and the no-popover path needs no portal. -->
+    <div class="menu" id="actions-menu" role="menu" aria-labelledby="actions-trigger" data-test="menu" hidden>
+      <div class="item" role="menuitem" tabindex="-1" data-test="item-rename"><span class="label">Rename</span><span class="hint" aria-hidden="true">R</span></div>
+      <div class="item" role="menuitem" tabindex="-1" data-test="item-duplicate"><span class="label">Duplicate</span></div>
+      <div class="item" role="menuitem" tabindex="-1" aria-disabled="true" data-test="item-archive"><span class="label">Archive</span><span class="hint">Pro</span></div>
+      <div class="sep" role="separator"></div>
+      <div class="item" role="menuitemcheckbox" tabindex="-1" aria-checked="false" data-test="item-pin"><span class="label">Pin to top</span></div>
+      <div class="item item--danger" role="menuitem" tabindex="-1" data-test="item-delete"><span class="label">Delete</span></div>
+    </div>
+    <button type="button" class="btn" data-test="after">Next control</button>
+  </div>
+
+  <p class="status" role="status" aria-live="polite" data-test="status"></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var trigger = document.getElementById('actions-trigger');
+  var menu = document.getElementById('actions-menu');
+  var status = document.querySelector('[data-test="status"]');
+
+  var HAS_POPOVER = 'showPopover' in HTMLElement.prototype;
+  var HAS_ANCHOR = CSS.supports('anchor-name: --a') && CSS.supports('position-area: bottom span-right');
+  root.classList.toggle('has-popover', HAS_POPOVER);
+  root.classList.toggle('has-anchor', HAS_ANCHOR);
+  document.querySelector('[data-test="path"]').textContent =
+    'open/close: ' + (HAS_POPOVER ? 'Popover API (auto)' : 'JS fallback') +
+    ' · position: ' + (HAS_ANCHOR ? 'CSS anchor' : 'JS flip + clamp');
+
+  var TABBABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function items() { return Array.prototype.slice.call(menu.querySelectorAll('[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]')); }
+  function isOpen() { return HAS_POPOVER ? menu.matches(':popover-open') : !menu.hidden; }
+  function label(el) { var l = el.querySelector('.label'); return (l ? l.textContent : el.textContent).trim(); }
+  function announce(msg) { status.textContent = msg; }
+
+  /* ---------- focus ---------- */
+  function focusItem(where) {
+    var list = items(); if (!list.length) return;
+    var el = where === 'last' ? list[list.length - 1]
+           : typeof where === 'number' ? list[((where % list.length) + list.length) % list.length]
+           : list[0];
+    el.focus();
+  }
+  function nextTabbable(from) {
+    var all = Array.prototype.filter.call(document.querySelectorAll(TABBABLE), function (el) {
+      return !menu.contains(el) && el.getClientRects().length > 0;
+    });
+    for (var i = 0; i < all.length; i++) {
+      if (from.compareDocumentPosition(all[i]) & Node.DOCUMENT_POSITION_FOLLOWING) return all[i];
+    }
+    return from;
+  }
+
+  /* ---------- open / close ---------- */
+  function open(where) {
+    if (!isOpen()) {
+      if (HAS_POPOVER) menu.showPopover(); else menu.hidden = false;
+    }
+    afterOpen(where);
+  }
+  function afterOpen(where) {
+    trigger.setAttribute('aria-expanded', 'true');
+    menu.setAttribute('data-open', '');
+    if (!HAS_ANCHOR) startTracking();
+    focusItem(where);
+  }
+  function close(returnFocus) {
+    if (isOpen()) { if (HAS_POPOVER) menu.hidePopover(); else menu.hidden = true; }
+    afterClose();
+    if (returnFocus) trigger.focus();   /* explicit: WebKit never focused the button on click */
+  }
+  function afterClose() {
+    trigger.setAttribute('aria-expanded', 'false');
+    menu.removeAttribute('data-open');
+    stopTracking();
+    resetType();
+  }
+
+  if (HAS_POPOVER) {
+    /* Modern path: popover="auto" gives top layer, light dismiss, Esc, and treats the
+       popovertarget invoker as inside (so clicking the button while open closes it
+       instead of dismiss-then-reopen). Attributes are added here, not in markup, so an
+       engine without the API never sees a half-working popover. */
+    menu.removeAttribute('hidden');
+    menu.setAttribute('popover', 'auto');
+    trigger.setAttribute('popovertarget', menu.id);
+    menu.addEventListener('toggle', function (e) {
+      if (e.newState === 'open') { if (!menu.contains(document.activeElement)) afterOpen('first'); }
+      else afterClose();                // light dismiss, Esc, or our own hidePopover()
+    });
+  } else {
+    /* iOS 15.0-16.x path: same behavior, by hand. */
+    trigger.addEventListener('click', function () { if (isOpen()) close(true); else open('first'); });
+    document.addEventListener('pointerdown', function (e) {
+      if (isOpen() && !menu.contains(e.target) && !trigger.contains(e.target)) close(false);
+    }, true);
+  }
+
+  trigger.addEventListener('keydown', function (e) {
+    /* Enter and Space fall through to the native click (both paths open on 'first'). */
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      open(e.key === 'ArrowUp' ? 'last' : 'first');
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen() && !menu.contains(e.target)) close(true);
+  });
+
+  /* ---------- activation ---------- */
+  function activate(el, via) {
+    if (!el || el.getAttribute('aria-disabled') === 'true') return;   /* focusable, not activatable */
+    if (el.getAttribute('role') === 'menuitemcheckbox') {
+      var on = el.getAttribute('aria-checked') !== 'true';
+      el.setAttribute('aria-checked', on ? 'true' : 'false');
+      announce(label(el) + ': ' + (on ? 'on' : 'off'));
+      if (via === 'space') return;      /* APG optional: Space toggles without closing */
+    } else {
+      announce(label(el));
+    }
+    close(true);
+  }
+
+  /* ---------- type-ahead ---------- */
+  var typeBuf = '', typeTimer = 0;
+  function resetType() { typeBuf = ''; clearTimeout(typeTimer); }
+  function typeahead(ch, i, list) {
+    clearTimeout(typeTimer);
+    typeTimer = setTimeout(resetType, 500);
+    typeBuf += ch.toLowerCase();
+    var same = true;
+    for (var c = 1; c < typeBuf.length; c++) if (typeBuf[c] !== typeBuf[0]) { same = false; break; }
+    var q = same ? typeBuf[0] : typeBuf;          /* "ddd" cycles d-items; "de" matches a prefix */
+    var start = same ? i + 1 : Math.max(i, 0);
+    for (var n = 0; n < list.length; n++) {
+      var el = list[(start + n) % list.length];
+      if (label(el).toLowerCase().indexOf(q) === 0) { el.focus(); return; }
+    }                                             /* no match: focus does not move (APG) */
+  }
+
+  menu.addEventListener('keydown', function (e) {
+    var list = items(), i = list.indexOf(document.activeElement), k = e.key;
+    if (k === 'ArrowDown') { e.preventDefault(); resetType(); focusItem(i + 1); }
+    else if (k === 'ArrowUp') { e.preventDefault(); resetType(); focusItem(i < 0 ? 'last' : i - 1); }
+    else if (k === 'Home' || k === 'PageUp') { e.preventDefault(); resetType(); focusItem('first'); }
+    else if (k === 'End' || k === 'PageDown') { e.preventDefault(); resetType(); focusItem('last'); }
+    else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+    else if (k === 'Tab') {
+      e.preventDefault();                         /* close, then move on from the BUTTON's position */
+      close(false);
+      (e.shiftKey ? trigger : nextTabbable(trigger)).focus();
+    }
+    else if (k === 'Enter') { e.preventDefault(); resetType(); activate(list[i], 'enter'); }
+    else if (k === ' ' || k === 'Spacebar') { e.preventDefault(); resetType(); activate(list[i], 'space'); }
+    else if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { typeahead(k, i, list); }
+  });
+
+  menu.addEventListener('click', function (e) {
+    var el = e.target.closest('[role^="menuitem"]');
+    if (el) activate(el, 'pointer');
+  });
+  /* Highlight follows the mouse by moving real focus (one highlight, never two). */
+  menu.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var el = e.target.closest('[role^="menuitem"]');
+    if (el && document.activeElement !== el) el.focus();
+  });
+
+  /* ---------- JS positioning: flip + clamp (floating-ui.md tier 3) ---------- */
+  var raf = 0, tracking = false;
+  function place() {
+    var r = trigger.getBoundingClientRect();
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var gap = 6, pad = 8;
+    menu.style.maxHeight = (vh - 2 * pad) + 'px';
+    var w = menu.offsetWidth, h = menu.offsetHeight, side = 'bottom';
+    var top = r.bottom + gap;
+    if (top + h > vh - pad && r.top - gap - h >= pad) { top = r.top - gap - h; side = 'top'; }   /* flip-block */
+    top = Math.min(Math.max(top, pad), Math.max(pad, vh - h - pad));                              /* clamp */
+    var left = r.left;
+    if (left + w > vw - pad) left = r.right - w;                                                  /* flip-inline */
+    left = Math.min(Math.max(left, pad), Math.max(pad, vw - w - pad));                            /* shift/clamp */
+    menu.style.top = Math.round(top) + 'px';
+    menu.style.left = Math.round(left) + 'px';
+    menu.setAttribute('data-side', side);
+  }
+  function queue() { cancelAnimationFrame(raf); raf = requestAnimationFrame(place); }
+  function startTracking() {
+    if (!tracking) {
+      tracking = true;
+      window.addEventListener('scroll', queue, { capture: true, passive: true });
+      window.addEventListener('resize', queue, { passive: true });
+      if (window.visualViewport) window.visualViewport.addEventListener('resize', queue);
+    }
+    place();
+  }
+  function stopTracking() {
+    if (!tracking) return;
+    tracking = false;
+    window.removeEventListener('scroll', queue, { capture: true });
+    window.removeEventListener('resize', queue);
+    if (window.visualViewport) window.visualViewport.removeEventListener('resize', queue);
+    cancelAnimationFrame(raf);
+  }
+
+  /* ---------- world re-tint ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-world]'), function (b) {
+    b.addEventListener('click', function () {
+      root.setAttribute('data-world', b.getAttribute('data-world'));
+      Array.prototype.forEach.call(document.querySelectorAll('button[data-world]'), function (o) {
+        o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+      });
+    });
+  });
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "menu",
+  "targets48": "button, a, [role=menuitem], [role=menuitemcheckbox], [role=menuitemradio]",
+  "steps": [
+    {"expect": "attr", "el": "trigger", "name": "aria-expanded", "value": "false"},
+    {"expect": "hidden", "el": "menu"},
+    {"press": "ArrowDown", "on": "trigger"},
+    {"expect": "visible", "el": "menu"},
+    {"expect": "attr", "el": "trigger", "name": "aria-expanded", "value": "true"},
+    {"expect": "focused", "el": "item-rename"},
+    {"press": "ArrowUp"},
+    {"expect": "focused", "el": "item-delete"},
+    {"press": "ArrowDown"},
+    {"expect": "focused", "el": "item-rename"},
+    {"press": "End"},
+    {"expect": "focused", "el": "item-delete"},
+    {"press": "Home"},
+    {"expect": "focused", "el": "item-rename"},
+    {"press": "ArrowDown"},
+    {"press": "ArrowDown"},
+    {"expect": "focused", "el": "item-archive"},
+    {"press": "Enter"},
+    {"expect": "visible", "el": "menu"},
+    {"press": "p"},
+    {"expect": "focused", "el": "item-pin"},
+    {"expect": "attr", "el": "item-pin", "name": "aria-checked", "value": "false"},
+    {"press": "Space"},
+    {"expect": "attr", "el": "item-pin", "name": "aria-checked", "value": "true"},
+    {"expect": "visible", "el": "menu"},
+    {"press": "d"},
+    {"expect": "focused", "el": "item-delete"},
+    {"press": "d"},
+    {"expect": "focused", "el": "item-duplicate"},
+    {"press": "Escape"},
+    {"expect": "hidden", "el": "menu"},
+    {"expect": "focused", "el": "trigger"},
+    {"expect": "attr", "el": "trigger", "name": "aria-expanded", "value": "false"},
+    {"press": "ArrowUp", "on": "trigger"},
+    {"expect": "focused", "el": "item-delete"},
+    {"press": "Tab"},
+    {"expect": "hidden", "el": "menu"},
+    {"expect": "focused", "el": "after"},
+    {"press": "Enter", "on": "trigger"},
+    {"expect": "focused", "el": "item-rename"},
+    {"press": "ArrowDown"},
+    {"press": "Enter"},
+    {"expect": "hidden", "el": "menu"},
+    {"expect": "focused", "el": "trigger"},
+    {"expect": "text", "el": "status", "contains": "Duplicate"},
+    {"click": "trigger"},
+    {"expect": "visible", "el": "menu"},
+    {"click": "outside"},
+    {"expect": "hidden", "el": "menu"},
+    {"expect": "attr", "el": "trigger", "name": "aria-expanded", "value": "false"},
+    {"click": "trigger"},
+    {"click": "item-rename"},
+    {"expect": "hidden", "el": "menu"},
+    {"expect": "focused", "el": "trigger"},
+    {"expect": "text", "el": "status", "contains": "Rename"}
+  ]
+}
+</script>
+</body>
+</html>
