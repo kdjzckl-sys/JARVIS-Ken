@@ -44,10 +44,19 @@ for (const r of recipes) {
     if (mutated === src) { rows.push([r, name, 'n/a (mutation changed nothing)']); continue; }
     const f = path.join(OUT, `${r.replace('.html', '')}--${name}.html`);
     writeFileSync(f, mutated);
-    const res = spawnSync(process.execPath, [path.join(HERE, 'run.mjs'), '--engines', engines, f], { encoding: 'utf8', timeout: 240000 });
-    const caught = res.status !== 0;
-    const why = (res.stdout.split('\n').find((l) => /step \d+:|console:|<48px/.test(l)) || '').trim().slice(0, 110);
-    rows.push([r, name, caught ? `CAUGHT  ${why}` : 'SURVIVED (plan does not test this)']);
+    /* Run normal first, then --floor. Native platform behavior (dialog cancel, popover
+       light-dismiss) can make a JS mutation invisible on modern engines; the iOS 15
+       path is where the JS is the only implementation, so the mutant must die there. */
+    let caught = false, why = '', where = '';
+    for (const extra of [[], ['--floor']]) {
+      const res = spawnSync(process.execPath, [path.join(HERE, 'run.mjs'), '--engines', engines, ...extra, f], { encoding: 'utf8', timeout: 240000 });
+      if (res.status !== 0) {
+        caught = true; where = extra.length ? ' [floor]' : '';
+        why = (res.stdout.split('\n').find((l) => /step \d+:|console:|<48px/.test(l)) || '').trim().slice(0, 100);
+        break;
+      }
+    }
+    rows.push([r, name, caught ? `CAUGHT${where}  ${why}` : 'SURVIVED (plan does not test this)']);
   }
 }
 for (const [r, n, v] of rows) console.log(`${r.padEnd(26)} ${n.padEnd(10)} ${v}`);

@@ -66,6 +66,25 @@ const FLOOR_SHIM = () => {
      fallback (aria-hidden + focus trap) is exercised for its code path, not proven. */
   try { delete HTMLDialogElement.prototype.showModal; delete HTMLDialogElement.prototype.show; } catch (e) {}
   try { delete HTMLElement.prototype.inert; } catch (e) {}
+  /* iOS 15.0-15.3's CSS parser does not know :focus-visible or :has() (both 15.4),
+     and an unknown pseudo-class invalidates the WHOLE selector list, so the rule
+     is dropped. Emulate that: once the document's own stylesheets exist, delete
+     every style rule whose selector mentions either. A recipe that relies on a
+     bare :focus-visible ring then shows no ring here, exactly as on iOS 15.0. */
+  const dropModernSelectors = () => {
+    for (const sheet of Array.from(document.styleSheets)) {
+      let rules; try { rules = sheet.cssRules; } catch (e) { continue; }
+      const walk = (list) => {
+        for (let i = list.length - 1; i >= 0; i--) {
+          const r = list[i];
+          if (r.selectorText !== undefined && /:focus-visible|:has\(/.test(r.selectorText)) { (r.parentRule || r.parentStyleSheet).deleteRule(i); continue; }
+          if (r.cssRules) walk(r.cssRules);
+        }
+      };
+      walk(rules);
+    }
+  };
+  document.addEventListener('DOMContentLoaded', dropModernSelectors);
   const real = CSS.supports.bind(CSS);
   /* Everything newer than iOS 15.0 that platform-*.md lists, so a JS feature check
      for any of them takes the fallback: 15.4 (:has, :focus-visible, oklch/oklab, dvh/svh/lvh),
@@ -117,6 +136,63 @@ async function smallTargets(page, selector) {
   }, { selector, shown: SHOWN.toString() });
 }
 
+/* WCAG 2.4.7: after a keyboard step, the focused operable control must show a ring.
+   Accepts a non-none outline with width > 0, or any box-shadow. Exempt: body, and
+   non-operable focus targets (tabindex=-1 headings/regions/containers that receive
+   programmatic focus). Returns null or a reason. */
+async function focusRing(page) {
+  return page.evaluate(() => {
+    const el = document.activeElement;
+    if (!el || el === document.body || el === document.documentElement) return null;
+    const role = el.getAttribute('role') || '';
+    const operable = /^(button|a|input|select|textarea|summary)$/i.test(el.tagName) || /button|tab|option|menuitem|switch|checkbox|radio|slider|combobox|link|gridcell|treeitem/.test(role) || el.isContentEditable;
+    if (!operable) return null;
+    if (el.getAttribute('tabindex') === '-1' && !role) return null;
+    /* aria-activedescendant widgets show focus on the active option, not the input */
+    if (el.getAttribute('aria-activedescendant')) return null;
+    const cs = getComputedStyle(el);
+    const outline = cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0;
+    const shadow = cs.boxShadow && cs.boxShadow !== 'none';
+    if (outline || shadow) return null;
+    const d = `${el.tagName.toLowerCase()}${el.dataset.test ? '[' + el.dataset.test + ']' : ''}${el.id ? '#' + el.id : ''}`;
+    return `no visible focus ring on ${d}`;
+  });
+}
+
+/* WCAG 1.4.11: a text field / select / combobox must be identifiable by a boundary
+   (border) or fill that reaches 3:1 against the surface around it. */
+async function fieldContrast(page) {
+  return page.evaluate(() => {
+    const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
+    const over = (top, bot) => { const a = top[3]; return [0, 1, 2].map((i) => top[i] * a + bot[i] * (1 - a)).concat(1); };
+    const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+    const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+    const bgOf = (start) => {
+      const chain = [];
+      for (let n = start; n && n.nodeType === 1; n = n.parentElement) { const c = parse(getComputedStyle(n).backgroundColor); if (c && c[3] > 0) chain.push(c); if (c && c[3] >= 1) break; }
+      let acc = [0, 0, 0, 1]; /* recipes are dark; an unpainted root reads as black */
+      for (let i = chain.length - 1; i >= 0; i--) acc = over(chain[i], acc);
+      return acc;
+    };
+    const out = [];
+    const sel = 'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=color]):not([type=submit]):not([type=button]), select, textarea, [role=combobox]';
+    for (const el of document.querySelectorAll(sel)) {
+      const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
+      const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+      if (el.closest('[hidden],[inert]')) continue;
+      const outside = bgOf(el.parentElement);
+      const fillRaw = parse(cs.backgroundColor) || [0, 0, 0, 0];
+      const inside = over(fillRaw, outside);
+      const bw = parseFloat(cs.borderBottomWidth) || 0;
+      const border = bw > 0 && cs.borderBottomStyle !== 'none' ? over(parse(cs.borderBottomColor) || [0, 0, 0, 0], outside) : null;
+      const rb = border ? ratio(border, outside) : 0;
+      const rf = ratio(inside, outside);
+      if (Math.max(rb, rf) < 3) out.push(`${el.tagName.toLowerCase()}${el.dataset.test ? '[' + el.dataset.test + ']' : ''}${el.id ? '#' + el.id : ''} boundary ${rb.toFixed(2)}:1 fill ${rf.toFixed(2)}:1 (need 3:1)`);
+    }
+    return out;
+  });
+}
+
 async function runStep(page, s) {
   if ('click' in s) { await page.locator(sel(s.click)).first().click({ timeout: 3000 }); await settle(page); return null; }
   if ('press' in s) {
@@ -163,22 +239,29 @@ async function runOne(browser, file, reduced) {
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)); });
   page.on('pageerror', (e) => errors.push('uncaught: ' + String(e.message || e).slice(0, 200)));
-  const res = { ok: false, step: null, why: null, errors, small: [] };
+  const res = { ok: false, step: null, why: null, errors, small: [], contrast: [], rings: [] };
   try {
     await page.goto(pathToFileURL(file).href, { waitUntil: 'load' });
     await settle(page);
     const plan = await page.evaluate(() => { const n = document.getElementById('recipe-test'); return n ? JSON.parse(n.textContent) : null; });
     if (!plan || !Array.isArray(plan.steps) || !plan.steps.length) { res.why = 'no #recipe-test plan'; return res; }
     res.small.push(...(await smallTargets(page, plan.targets48)));
+    res.contrast.push(...(await fieldContrast(page)));
     for (let i = 0; i < plan.steps.length; i++) {
       let why;
       try { why = await runStep(page, plan.steps[i]); } catch (e) { why = String(e.message || e).split('\n')[0].slice(0, 200); }
       /* Targets inside overlays only exist once opened, so size-check after every interaction. */
-      if (!('expect' in plan.steps[i]) && !('wait' in plan.steps[i])) res.small.push(...(await smallTargets(page, plan.targets48)));
+      if (!('expect' in plan.steps[i]) && !('wait' in plan.steps[i])) {
+        res.small.push(...(await smallTargets(page, plan.targets48)));
+        res.contrast.push(...(await fieldContrast(page)));
+      }
+      if (!why && 'press' in plan.steps[i]) { const ring = await focusRing(page); if (ring) res.rings.push(`step ${i + 1}: ${ring}`); }
       if (why) { res.step = i + 1; res.why = `${JSON.stringify(plan.steps[i])}: ${why}`; break; }
     }
     res.small = [...new Set(res.small)];
-    res.ok = !res.why && errors.length === 0 && res.small.length === 0;
+    res.contrast = [...new Set(res.contrast)];
+    res.rings = [...new Set(res.rings)];
+    res.ok = !res.why && errors.length === 0 && res.small.length === 0 && res.contrast.length === 0 && res.rings.length === 0;
     return res;
   } catch (e) {
     res.why = 'load: ' + String(e.message || e).split('\n')[0];
@@ -213,10 +296,8 @@ for (const [file, runs] of Object.entries(results.recipes)) {
     if (r.why) console.log(`        ${k} step ${r.step ?? '-'}: ${r.why}`);
     if (r.errors.length) console.log(`        ${k} console: ${r.errors.slice(0, 3).join(' | ')}`);
     if (r.small.length) console.log(`        ${k} <48px: ${r.small.slice(0, 6).join(', ')}`);
+    if (r.contrast?.length) console.log(`        ${k} 1.4.11: ${r.contrast.slice(0, 4).join(' | ')}`);
+    if (r.rings?.length) console.log(`        ${k} 2.4.7: ${r.rings.slice(0, 4).join(' | ')}`);
   }
 }
-console.log(`${Object.keys(results.recipes).length - failed}/${Object.keys(results.recipes).length} recipes pass in every run.`);
-if (flag('--json') || !files.length) {
-  writeFileSync(path.join(HERE, FLOOR ? 'results-floor.json' : 'results.json'), JSON.stringify(results, null, 2) + '\n');
-}
-process.exit(failed ? 1 : 0);
+console.log(`${Object.keys(results.recipes).length - failed}/${Object.keys(results.recipes).length} recipes pass in every ru

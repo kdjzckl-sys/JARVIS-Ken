@@ -1,5 +1,5 @@
 # Open Props — framework-free CSS custom-property design tokens you `@import`, not a component kit
-> Verified 2026-10-16 · `open-props@1.7.23` (npm `latest`, published 2026-01-31; `beta` tag = `2.0.0-beta.4`, a `beta.5` tag = `2.0.0-beta.5`) · MIT · sole npm maintainer `argyleink` (Adam Argyle) · status: v1 is the stable line (last release 2026-01-31, ~8.5 months ago); v2 in beta, start date UNVERIFIED
+> Verified 2026-10-18 (registry re-checked; UNVERIFIED sweep) · `open-props@1.7.23` (npm `latest`, published 2026-01-31; `beta` tag = `2.0.0-beta.4` published 2024-01-28, `beta.5` tag = `2.0.0-beta.5` published 2024-01-28 · MIT · sole npm maintainer `argyleink` (Adam Argyle) · status: v1 is the stable line (last release 2026-01-31, ~8.5 months ago; registry `modified` 2026-01-31, nothing newer); v2 betas are stalled since 2024-01-28 (~21 months); `2.0.0-beta.0` published 2023-12-05, `beta.1` 2023-12-06
 
 ## What it is
 
@@ -40,7 +40,7 @@ Better for a single no-build HTML document: paste the minified text into the exi
 }
 ```
 
-Coexistence rule: import **category files**, not `open-props/style` (the full bundle), and never `open-props/normalize` alongside Tailwind's Preflight (two resets fighting). The full bundle defines `--font-sans`, `--font-serif`, `--font-mono` — the same names Tailwind v4's default theme uses for its font utilities (Tailwind names UNVERIFIED this run, from prior knowledge). Map Open Props into Tailwind under distinct names in `@theme inline` rather than letting both define the same variable.
+Coexistence rule: import **category files**, not `open-props/style` (the full bundle), and never `open-props/normalize` alongside Tailwind's Preflight (two resets fighting). The full bundle defines `--font-sans`, `--font-serif`, `--font-mono` — the same names Tailwind v4's default theme uses for its font utilities (Tailwind v4 uses `--font-sans`, `--font-serif`, `--font-mono` as its font theme variables; verified 2026-10-18 on tailwindcss.com/docs/font-family). Map Open Props into Tailwind under distinct names in `@theme inline` rather than letting both define the same variable.
 
 ## Token catalog (real names: sizes, fonts, colors, easings incl. spring/elastic, animations, shadows, gradients, radius, z — with real values for the ones worth knowing)
 
@@ -67,7 +67,7 @@ All values below were read from the 1.7.23 files on jsDelivr.
 
 **Z** (`zindex.min.css`, 102 B): `--layer-1:1` … `--layer-5:5`, `--layer-important:2147483647`.
 
-**Gradients** (`gradients.min.css`, 5,580 B): `--gradient-1..30` + `--noise-1..5` / `--noise-filter-*` (SVG noise). Values not quoted — UNVERIFIED individually.
+**Gradients** (`gradients.min.css`, 5,580 B): `--gradient-1..30` + `--noise-1..5` / `--noise-filter-*` (SVG noise). Not quoted individually; structure verified 2026-10-18 from `src/props.gradients.css` on main: declared on `:where(html)`, with a `--gradient-space` hook (empty by default) injected into each gradient, e.g. `--gradient-2:linear-gradient(to bottom right var(--gradient-space),#48005c,#8300e2,#a269ff)`. Individual values 3..30 not read.
 
 ## Signature patterns worth stealing
 
@@ -102,20 +102,25 @@ Measured bytes (1.7.23, raw / `gzip -c`):
 | `borders.min.css` | 1,285 | 395 |
 | `zindex.min.css` | 102 | 101 |
 
-In a packaged Capacitor app gzip is irrelevant (files load from disk); raw bytes are what WebKit parses. Recommended set = easings + shadows = **8,604 B raw**. Even the full 29.6 KB is cheap to parse; the reason to skip it is namespace pollution, not weight.
+In a packaged Capacitor app gzip is irrelevant (files load from disk); raw bytes are what WebKit parses. Recommended set = easings + shadows = **8,604 B raw** (re-measured 2026-10-18 from unpkg `open-props@1.7.23`: 5,504 + 3,100). Gzip `-9` re-measured: easings 1,521 B + shadows 504 B = **2,025 B separately**, 1,959 B concatenated (the table's `gzip -c` default figures 1,532 / 506 differ by a few bytes). Even the full 29.6 KB is cheap to parse; the reason to skip it is namespace pollution, not weight.
 
 **Why not the rest.** `animations.min.css` declares 23 global `@keyframes` (`fade-in`, `spin`, `pulse`, `float`, `bounce`, `scale-up`, `slide-in-up`…) — if Alt. Ego already has a keyframe with any of those names, whichever loads last silently wins. It contains zero `prefers-reduced-motion` guards. `normalize` restyles every element, forces `color-scheme` from the OS, and reads `--brand` for `accent-color`. `buttons` styles every bare `<button>` in the document. Sizes/colors/fonts duplicate what an existing token system already owns.
 
 **Naming-collision plan with `--w-accent`.** Open Props names are unprefixed (`--ease-*`, `--shadow-*`, `--size-*`, `--gray-*`, `--font-*`, `--radius-*`, `--layer-*`); nothing starts with `--w-`, so `--w-accent` itself is safe. Real risks:
 1. Alt. Ego already defines some `--shadow-*`, `--ease-*`, `--radius-*`, `--layer-*`, `--font-sans`, `--brand`, `--surface-*`, `--text-1`. Grep the production HTML for those prefixes before importing (the Alt. Ego source is not in the JARVIS repo; `--w-accent` returned 0 hits here). Open Props declares on `:where(html)` (specificity 0), so your `:root` value wins any tie — silently, which means you can lose the Open Props value you expected.
 2. World scope sits **below** html: `[data-world="astra"]{--w-accent:…}` overrides nothing in Open Props. Bridge only through consumers, e.g. `--shadow-color: var(--w-accent-hsl)` on a world card.
-3. For hard isolation, don't link the file — paste it and search-replace `--ease-` → `--op-ease-` (internal refs like `--ease-elastic-1:var(--ease-elastic-out-1)` move with it). A first-party prefix option for the build tooling: UNVERIFIED this run.
+3. For hard isolation, don't link the file — paste it and search-replace `--ease-` → `--op-ease-` (internal refs like `--ease-elastic-1:var(--ease-elastic-out-1)` move with it). A first-party prefix option for the build tooling: UNVERIFIED (2026-10-18: tried the argyleink/open-props README on main, grep "prefix" = 0 hits; `postcss-jit-props@1.0.16` registry readme has no "prefix" line; the csstools README URL 404'd. Absence in two sources is not proof, so the mark stays).
 
 **Always-dark trap.** Shadows switch to dark values (`--shadow-color:220 40% 2%`, `--shadow-strength:25%`) only under `@media (prefers-color-scheme: dark)`. Alt. Ego is dark regardless of OS setting, so a phone in light mode gets 1%-strength shadows on a dark UI — invisible. Set both variables yourself.
 
 **Reduced motion.** Nothing in easings/shadows animates on its own; you own the guard. Put motion inside `@media (prefers-reduced-motion: no-preference)` — the same pattern Open Props' own normalize and buttons use.
 
-**`linear()` support.** Springs/bounces need CSS `linear()` (Safari/iOS 17.2+, Chromium 113+ — UNVERIFIED this run). An engine without it drops the whole declaration, so declare the bezier first as a fallback.
+**`linear()` support.** Springs/bounces (`--ease-spring-1..5`, `--ease-bounce-1..5`) need CSS `linear()`. BCD 8.1.6 (`css.types.easing-function.linear-function`, checked 2026-10-18): Safari / **iOS Safari 17.2**, Chrome 113, Android WebView 113, Firefox 112. **Below iOS 17.2 (including Alt. Ego's iOS 15.0 floor) the spring tokens do nothing useful**: the custom property still holds the `linear(...)` string, but `transition-timing-function: var(--ease-spring-N)` is invalid at computed time and drops to the default `ease`, not to your bezier. Open Props ships no fallback of its own, and its spring tokens are verbatim in `src/props.easing.js` (`--ease-spring-3` there matches the 1.7.23 min file). Verdict for Alt. Ego: **ships with fallback**. Rule (from `systems/motion.md`): the custom property *defaults* to a cubic-bezier (`--ease-elastic-out-3` for spring-3) and is *upgraded* only under `html.has-linear`, a class JS sets from `CSS.supports('transition-timing-function','linear(0,1)')`. Do not gate with `@supports` alone: the test harness's `--floor` patches only JS `CSS.supports`. Never reverse it (linear default, bezier override), since `var()` defeats cascade fallback. The example below uses `@supports` for brevity; in Alt. Ego production use the `html.has-linear` form:
+
+```css
+:root{ --ease-spring-w: var(--ease-elastic-out-3); }   /* iOS 15.0 default */
+html.has-linear{ --ease-spring-w: var(--ease-spring-3); }  /* iOS 17.2+, Chromium 113+ */
+```
 
 Working example (single file, no build, ≥48px targets, world-scoped):
 
@@ -163,13 +168,13 @@ Why `@supports` and not two stacked declarations: `var()` makes any declaration 
 
 ## Gotchas
 
-- **v1 vs v2.** `latest` is 1.7.23 (2026-01-31). npm also carries `2.0.0-beta.4` (`beta`) and `2.0.0-beta.5` (`beta.5`). Pin `1.7.23` exactly; v2 names/files UNVERIFIED this run.
+- **v1 vs v2.** `latest` is 1.7.23 (2026-01-31). npm also carries `2.0.0-beta.4` (`beta`) and `2.0.0-beta.5` (`beta.5`). Pin `1.7.23` exactly. v2 shape (registry, `2.0.0-beta.5`, 2026-10-18): exports map is `.`, `./*`, `./src`, `./json`, `./style`, `./tokens`, `./design-tokens`, `./style-dictionary-tokens`, a different layout from v1's per-category entries listed below. Token names inside v2 not read; the betas are 21 months stale, so treat v2 as not shipping.
 - **Exports map ≠ file names.** `open-props/style` = full bundle; `open-props/normalize`, `open-props/buttons` plus `/light` and `/dark` variants (`./normalize/light`, `./buttons/dark`); `./postcss/*` un-minified sources; `./gray-hd`, `./colors-hd` = oklch builds; `./durations`; `./tokens` = JSON. A no-build app copies the `.min.css` file directly.
 - **`durations` is not in the full bundle** (grep of `open-props.min.css` for `duration-` = 0 matches).
 - **Normalize is not standalone** — depends on `--gray-*`, `--indigo-*`, `--purple-*` and reads `--brand`.
 - **Dark mode is OS-driven** in shadows, animations (bloom keyframes), normalize, buttons — never a class/attribute unless you use the `/light`/`/dark` variant files or set the vars yourself.
 - **Global keyframes** in `animations` (see verdict). Rename on paste if you take them.
-- **"Open Props UI" is not Argyle's.** Separate copy-paste component set by Felix Bohlin ("ShadCN and Open Props had a baby"), announced on Argyle's blog 2025-01-15; docs at open-props-ui.netlify.app; its example CSS uses `@layer components.base` and unprefixed `:where(.button)` classes — collision-prone in an existing app. A search snippet mentions an `opui-css` package and Astro components — UNVERIFIED.
+- **"Open Props UI" is not Argyle's.** Separate copy-paste component set by Felix Bohlin ("ShadCN and Open Props had a baby"), announced on Argyle's blog 2025-01-15; docs at open-props-ui.netlify.app; its example CSS uses `@layer components.base` and unprefixed `:where(.button)` classes — collision-prone in an existing app. The `opui-css` package exists on npm (`latest` = 5.4.3, 344 files, bugs URL `github.com/felix-bohlin/ui/issues`, verified 2026-10-18), confirming it is Felix Bohlin's repo, not argyleink's. Astro components: not checked.
 - **Overshoot only on transforms.** Elastic/spring overshoot on `height`, `clip-path` or layout props visibly clips or reflows; use on `transform`/`translate`/`scale`/`opacity`.
 - **`--size-*` is rem; `--size-px-*` is px.** `--size-8` = 3rem = 48px only at a 16px root. Use `--size-px-8` (48px) or a literal for touch-target floors.
 
@@ -189,4 +194,5 @@ Why `@supports` and not two stacked declarations: `var()` makes any declaration 
 - https://cdn.jsdelivr.net/npm/open-props@1.7.23/src/props.shadows.css — shadow layers, dark overrides
 - https://nerdy.dev/open-props-ui — Open Props UI authorship, date, docs URL
 - WebSearch result lists only (pages not opened): "Open Props UI" argyleink; open props tailwind v4 @theme
-- NOT fetched this run: open-props.style, github.com/argyleink/open-props (README, v2 branch), caniuse for `linear()`, Tailwind v4 theme docs.
+- 2026-10-18 sweep: https://registry.npmjs.org/open-props (times, dist-tags), https://registry.npmjs.org/open-props/2.0.0-beta.5 (v2 exports), https://unpkg.com/open-props@1.7.23/easings.min.css and shadows.min.css (bytes, gzip -9), https://raw.githubusercontent.com/argyleink/open-props/main/src/props.easing.js, .../src/props.gradients.css, .../package.json (1.7.23), .../README.md, https://registry.npmjs.org/opui-css/latest, https://registry.npmjs.org/postcss-jit-props/latest, https://tailwindcss.com/docs/font-family, local BCD 8.1.6 (`css.types.easing-function.linear-function`)
+- NOT fetched: open-props.style.

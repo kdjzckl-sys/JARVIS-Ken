@@ -366,7 +366,7 @@ p{ margin:0 0 20px; color:var(--muted); font-size:14px; }
   list.addEventListener('click', (e) => {
     const li = e.target.closest('[role="option"]'); if (!li) return;
     commit(view[+li.dataset.i].it);
-    if (document.activeElement !== input) input.focus();
+    input.focus();                           /* unconditional: guarantees focus is in the input after a pointer pick */
   });
   /* pointermove, not pointerenter: a keyboard scroll that slides an option under a resting cursor must not steal active */
   list.addEventListener('pointermove', (e) => {
@@ -377,7 +377,7 @@ p{ margin:0 0 20px; color:var(--muted); font-size:14px; }
 
   toggle.addEventListener('click', () => {
     if (open) setOpen(false); else openWith(input.value, null);
-    if (document.activeElement !== input) input.focus();
+    input.focus();                           /* touch AT may activate the button without the input focused */
   });
 
   /* iOS does not always blur the input when you tap a non-focusable area, so dismiss on outside pointerdown too. */
@@ -449,6 +449,22 @@ p{ margin:0 0 20px; color:var(--muted); font-size:14px; }
     {"expect": "visible", "el": "empty"},
     {"expect": "text", "el": "status", "contains": "No matches"},
     {"expect": "attr", "el": "input", "name": "aria-expanded", "value": "false"},
+    {"expect": "focused", "el": "input"},
+    {"press": "Escape"},
+    {"expect": "hidden", "el": "empty"},
+    {"press": "Escape"},
+    {"type": "bo", "on": "input"},
+    {"expect": "visible", "el": "list"},
+    {"click": "css:#city-boston"},
+    {"expect": "hidden", "el": "list"},
+    {"expect": "text", "el": "selected", "contains": "Boston"},
+    {"expect": "focused", "el": "input"},
+    {"click": "toggle"},
+    {"expect": "visible", "el": "list"},
+    {"expect": "count", "el": "list", "selector": "[role=option][aria-selected=true]", "n": 1},
+    {"expect": "focused", "el": "input"},
+    {"press": "Escape"},
+    {"expect": "hidden", "el": "list"},
     {"expect": "focused", "el": "input"}
   ]
 }
