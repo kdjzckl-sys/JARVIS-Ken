@@ -11,8 +11,8 @@
 > cap in `bin/agents/prompts/vision-daily.md` (step 2) if you want it to keep going.
 
 ## From Ultron audits (priority — grounded in real findings)
-- Seeding new tenants from a shared reference dataset: separating operator-owned data from public reference data by provenance, and testing the boundary in the direction it leaks (primary → new tenant), not only tenant → tenant  [ultron wall-street-os 2026-10-15 P1]
-- Revocation under rolling JWT sessions: re-deriving authorization from current state on every request (seat provenance, role, env-granted privilege) instead of relying on state written at sign-in  [ultron wall-street-os 2026-10-15 P1]
+# - Seeding new tenants from a shared reference dataset: separating operator-owned data from public reference data by provenance, and testing the boundary in the direction it leaks (primary → new tenant), not only tenant → tenant  [ultron wall-street-os 2026-10-15 P1]  [done 2026-10-16]
+# - Revocation under rolling JWT sessions: re-deriving authorization from current state on every request (seat provenance, role, env-granted privilege) instead of relying on state written at sign-in  [ultron wall-street-os 2026-10-15 P1]  [done 2026-10-18]
 - Denial of service in hand-rolled file parsers: overlapping-entry zip bombs, archive-wide versus per-part budgets, and quadratic lazy-regex scanning on unclosed elements  [ultron wall-street-os 2026-10-15 P1]
 - Multi-tenant invitation design: consent-to-join, collisions between invites from different tenants, forced tenant switching, and tenant-name impersonation  [ultron wall-street-os 2026-10-15 P1]
 

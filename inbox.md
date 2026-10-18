@@ -339,3 +339,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-18 16:14] bmw FAILED — API max_turns: max_turns
 [2026-10-18 16:20] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-18-executive-brief.md (turns=41, cost=$2.7124)
 [2026-10-18 17:16] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-18-markets-close.md (turns=22, cost=$1.198)
+[2026-10-18 17:29] vision: the 2026-10-16 run wrote the tenant-seeding brief but skipped state.md + the queue comment-out (likely the same max_turns class as 10-17); backfilled today so the topic wasn't re-run.
+[2026-10-18 17:29] Vision→Ultron (Wire 2): revocation-rolling-jwt-sessions-request-time-authz applies to alt-ego, auctus (+ wall-street-os) — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-18-revocation-rolling-jwt-sessions-request-time-authz.md
