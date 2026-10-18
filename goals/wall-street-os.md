@@ -33,10 +33,14 @@ merge to master, never deploy, never send any email.**
 - [x] **Ultron audit of aaccf29 closed** - all 5 P1s fixed (844c45e, e2a6e66), P2s logged in
       docs/SECURITY.md. DONE 2026-10-15.
 - [x] **CSRF on the pre-existing mutating routes** - crossSiteDenied on every mutating route (e2a6e66).
-- [ ] **Ultron re-verification of e2a6e66** - ultron (verify) attacks the P1-4 fix (join flow,
-      per-workspace invites, admin-only admission in invite mode, reserved name) and the P2 fixes;
-      anything it finds becomes the next box. Re-run scripts/smoke-accounts.ts against a scratch
-      server (WSO_STATE_DIR) — never the live book.
+- [x] **Ultron re-verification of e2a6e66** - DONE 2026-10-18. Verdict: GO. Attacked (not just
+      diff-reviewed) P1-4 invite hijack (cross-user invite-ID theft, replay, non-admin admission
+      in invite mode, silent move at sign-in, operator-desk name spoofing), P1-5 pin, P2-1/2/3/5/6.
+      0 P0/P1. P2-4 remains open and documented (pre-existing, out of scope). Two new P3s logged
+      (non-blocking): full npm audit still shows 13 dev-tooling-only advisories; personalWorkspace's
+      generated name isn't run through the reserved-name check at creation (near-miss, not a
+      hijack). Brief: JARVIS/wiki/raw/agents/ultron/2026-10-18-wall-street-os-e2a6e66-reverify.md.
+      Gate re-confirmed green same day (SMOKE GATE: GO, exit 0).
 - [ ] **P2-4: multi-instance safe account store** - on Postgres, read-through (no long-lived
       in-process cache) or a version column with compare-and-swap in updateDoc, so revocations
       propagate and stale writes are refused. Until then docs say single instance.
