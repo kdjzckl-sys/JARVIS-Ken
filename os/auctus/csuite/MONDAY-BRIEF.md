@@ -43,7 +43,7 @@ This merges the C-Suite and the Advisory Board, launched 2026-10-17. Sources are
 
 - **Before the call:** within 12 hours of the booking, have a sourced one-page sheet of the prospect's numbers (`bin/auctus/your_numbers.py`).
 - **Price:** if they ask, answer straight: $2,499, credited to the build. Otherwise give it once at about minute 15, after they confirm their own number. Then stop and offer two dated kickoff slots.
-- **"You have no clients":** "You'd be one of the first, and I won't pretend otherwise." Show the day-3 map on a made-up business. Offer the **day-7 refund** (first three Diagnostics, ratified 10-17).
+- **"You have no clients":** "You'd be one of the first, and I won't pretend otherwise." Show the day-3 map on a made-up business. Offer **50% off for the first three clients** ($1,250 instead of $2,499; Kenneth 10-18, replaces the day-7 refund).
 - **Capacity:** about 1 Diagnostic of delivery a week. Sell staggered kickoffs at two a week max, and don't discount.
 - **Closed** means signed or paid. Have the Diagnostic agreement and invoice ready in the portal before Friday. Stripe couldn't be checked; its connector is down.
 
