@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-02-daily-networking-pass.md|15380|20260906010100 -->
+<!-- reflect-artifact: 2026-09-04-daily-networking-pass.md|14737|20260906010100 -->
 ## Lessons (newest first)
 - [les-00053] helpful=0 harmful=0 seen=2026-10-18 [2026-10-18] Before a pass stages a draft's "why them" hook, it should record what that fact was retrieved from and whether it is a first-party page, a snippet, or a third-party source. Facts seen only in snippets or at a degraded level are excluded and the exclusion is logged. Evidence: Burgio's join year and degree were "seen only in snippets", so they were excluded and he was left as `blocked_by` with no draft. Makino's email was used only because it is printed on his own gabelli.com page, and the brief says no address was guessed or pattern-built. Sourcing without that tier rule yields plausible but unverifiable hooks.
 - [les-00052] helpful=0 harmful=0 seen=2026-10-14 [2026-10-14] When a draft's "why this person" hook is a role, credential, or career fact, add an explicit omission decision for facts that are true and on the first-party page but would read as a comment on the target's qualifications, and record it beside the draft. In this pass, Zoellner's Political Science degree is on his Alpine page, but the note leads with his research-to-desk path instead, and the brief says the degree is "deliberately left out". Check each sourced fact for how it reads to a stranger, not only whether it is true.
