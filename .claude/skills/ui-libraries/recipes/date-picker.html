@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Date picker recipe</title>
+<!--
+  Pattern atlas recipe: date entry (patterns/date-picker.md is the write-up). Two controls, two jobs:
+
+  1. MEMORABLE DATE (Astra birth date): three text fields, GOV.UK date-input style. No calendar grid: a grid
+     for a date 20+ years back costs ~240 month-pages of PageUp. Fields follow the locale's D/M/Y order
+     (Intl formatToParts), accept month names ("feb"), never auto-advance focus, validate on submit
+     (missing > impossible > out of range), mark only the wrong field(s) aria-invalid, tie the message by
+     aria-describedby and move focus to the first wrong field. The value is a PLAIN DATE string
+     (YYYY-MM-DD) in a hidden input. Never a Date at midnight UTC: new Date('2001-02-28') renders as
+     27 Feb anywhere west of Greenwich. Optional birth time = native type=time + "I don't know" checkbox.
+
+  2. NEAR-FUTURE DATE (booking): a calendar grid in a modal dialog, APG datepicker-dialog keyboard model.
+     Arrows = day/week, PageUp/PageDown = month (Shift = year), Home/End = start/end of week,
+     Enter/Space = select + close + focus back to the trigger, Escape = close. Roving tabindex, one cell
+     in the Tab order, aria-selected on the chosen day only, aria-current="date" on today, past days
+     aria-disabled (still focusable, as in APG / React Aria). Calendar math runs on Date.UTC integers,
+     so DST never shifts a day.
+
+  Dialog ladder (same as recipes/dialog.html):
+    'showModal' in HTMLDialogElement.prototype -> native top layer
+    else 'inert' in HTMLElement.prototype     -> <dialog open> as fixed overlay + inert siblings
+    else (iOS 15.0-15.3)                       -> same overlay + aria-hidden siblings
+  Every path: own Tab loop, own Escape, explicit focus return (WebKit restores to <body>), body scroll lock.
+  No network. No colors that need iOS > 15.
+-->
+<style>
+:root {
+  --w-accent: #9D7FFF;            /* Astra. Higher-Self #6FE2FF, Brotherhood #E8B84B via [data-world] */
+  --on-accent: #0B0B12;           /* text on any of the three accents (all light) */
+  --bg: #0B0B12;
+  --surface: #171625;
+  --surface-2: #211F33;
+  --text: #ECEAF6;
+  --muted: #A9A6BF;
+  --faint: #77748C;               /* disabled day numbers: decorative-only contrast, state also in aria-disabled */
+  --line: rgba(236, 234, 246, 0.14);
+  --danger: #FF8A96;              /* error text on --bg ~7.9:1 */
+  --scrim: rgba(5, 5, 10, 0.72);
+  --dur-in: 200ms;
+  --ease-out: cubic-bezier(0.05, 0.7, 0.1, 1);
+  color-scheme: dark;
+}
+:root[data-world="higher"] { --w-accent: #6FE2FF; }
+:root[data-world="brotherhood"] { --w-accent: #E8B84B; }
+
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+html.is-scroll-locked { overflow: hidden; }
+main {
+  max-width: 40rem; margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left));
+}
+h1 { font-size: 24px; line-height: 32px; margin: 8px 0 4px; }
+.lede, .note { color: var(--muted); margin: 0 0 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 16px 0; }
+.vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+
+/* ---------- shared controls: every target >= 48x48, 16px text (iOS zooms below 16px) ---------- */
+.btn {
+  min-width: 48px; min-height: 48px; padding: 0 20px; box-sizing: border-box;
+  font: inherit; font-weight: 600; color: var(--text);
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.btn--accent { background: var(--w-accent); border-color: transparent; color: var(--on-accent); }
+.btn--icon { width: 48px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.input {
+  box-sizing: border-box; min-height: 48px; height: 48px; padding: 0 12px; margin: 0;
+  font: inherit; font-size: 16px; color: var(--text);
+  background: var(--bg); border: 1px solid rgba(236, 234, 246, 0.42); border-radius: 12px;
+  -webkit-appearance: none; appearance: none;          /* both: unprefixed appearance is Safari 15.4+ */
+}
+.input[aria-invalid="true"] { border: 2px solid var(--danger); }
+.input:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:focus-visible, .input:focus-visible, .check input:focus-visible { outline: 2px solid var(--w-accent); outline-offset: 2px; }
+@supports not selector(:focus-visible) {
+  .btn:focus, .input:focus, .check input:focus { outline: 2px solid var(--w-accent); outline-offset: 2px; }
+}
+
+/* ---------- 1. memorable date: three fields ---------- */
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-size: 20px; line-height: 28px; font-weight: 650; padding: 0; margin: 0 0 4px; }
+.hint { color: var(--muted); margin: 0 0 8px; }
+.err { color: var(--danger); font-weight: 600; margin: 0 0 8px; }
+.err[hidden] { display: none; }
+.dob__fields { display: flex; flex-wrap: wrap; gap: 12px; }
+.dob__item label { display: block; font-size: 16px; line-height: 24px; margin: 0 0 4px; }
+.dob__item .input { width: 72px; text-align: left; }   /* 2 chars + room for "feb"; GOV.UK width-2 */
+.dob__item--year .input { width: 104px; }               /* 4 chars; GOV.UK width-4 */
+.time { margin-top: 24px; }
+.time label[for="tob"] { display: block; font-weight: 600; margin: 0 0 4px; }
+.time .input { width: 100%; max-width: 12rem; }
+.check { display: flex; align-items: center; gap: 12px; margin-top: 12px; cursor: pointer; }
+.check input {
+  -webkit-appearance: none; appearance: none; flex: none;
+  width: 48px; height: 48px; margin: 0; border-radius: 12px;     /* the whole 48px box is the target */
+  background: var(--surface-2); border: 1px solid rgba(236, 234, 246, 0.42); cursor: pointer;
+}
+.check input:checked {
+  background: var(--w-accent) center / 24px 24px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%230B0B12' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  border-color: transparent;
+}
+.actions { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+.out { color: var(--muted); margin: 12px 0 0; min-height: 24px; }
+
+/* ---------- 2. calendar grid in a dialog ---------- */
+.dlg {
+  position: fixed; inset: 0; z-index: 1000;
+  width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; box-sizing: border-box;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+           max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: var(--scrim); color: var(--text);
+  overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+}
+.dlg:not([open]) { display: none; }                  /* iOS 15.0-15.3: <dialog> is an unknown inline element */
+.dlg[open] { display: block; }
+.dlg::backdrop { background: transparent; }
+.panel {
+  box-sizing: border-box; width: 100%; max-width: 400px; margin: 10vh auto 16px; padding: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+.panel:focus { outline: none; }
+.cal__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.cal__title { font-size: 18px; line-height: 24px; font-weight: 650; margin: 0; text-align: center; flex: 1; }
+.cal { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }   /* 7 x >= 48px: needs >= 336px */
+.cal th { font-size: 13px; line-height: 32px; font-weight: 600; color: var(--muted); text-align: center; }
+.cal td { height: 48px; padding: 0; text-align: center; vertical-align: middle; font-size: 16px; border-radius: 12px; }
+.cal td[data-date] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cal td[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--w-accent); font-weight: 700; }
+.cal td[aria-disabled="true"] { color: var(--faint); text-decoration: line-through; cursor: default; }
+.cal td[aria-selected="true"] { background: var(--w-accent); color: var(--on-accent); font-weight: 700; }
+.cal td:focus { outline: 2px solid var(--w-accent); outline-offset: -2px; }   /* always visible: the grid's cursor */
+.cal td[aria-selected="true"]:focus { outline-color: var(--text); }
+.cal__foot { display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px; }
+.booking { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+
+@media (forced-colors: active) {
+  .btn, .input { border-color: ButtonText; }
+  .check input { -webkit-appearance: checkbox; appearance: auto; width: 24px; height: 24px; margin: 12px; }
+  .cal td[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .cal td:focus, .btn:focus-visible, .input:focus-visible { outline-color: Highlight; }
+  .panel { border-color: CanvasText; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dlg { transition: opacity var(--dur-in) var(--ease-out); }
+  .panel { transition: opacity var(--dur-in) var(--ease-out), transform var(--dur-in) var(--ease-out); }
+  @starting-style {                                   /* enhancement only: older engines just show it */
+    .dlg[open] { opacity: 0; }
+    .dlg[open] .panel { opacity: 0; transform: translateY(12px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dlg, .panel { transition: none; }
+}
+</style>
+</head>
+<body>
+<main id="app">
+  <h1>Date entry</h1>
+  <p class="lede">A birth date is typed, not hunted for on a calendar. A booking date a few weeks out is picked from a grid.</p>
+  <p class="note">Dialog path: <code id="path" data-test="path">detecting</code></p>
+
+  <!-- 1. Memorable date -->
+  <form class="card" id="dob-form" novalidate data-test="dob-form">
+    <fieldset id="dob">
+      <legend>What is your date of birth?</legend>
+      <p class="hint" id="dob-hint" data-test="dob-hint">For example, 27 3 2007</p>
+      <p class="err" id="dob-error" data-test="dob-error" hidden><span class="vh">Error:</span> <span id="dob-error-text"></span></p>
+      <div class="dob__fields" id="dob-fields">
+        <div class="dob__item" data-part="day">
+          <label for="dob-day">Day</label>
+          <input class="input" id="dob-day" name="dob-day" type="text" inputmode="numeric" autocomplete="bday-day"
+                 maxlength="2" spellcheck="false" aria-describedby="dob-hint" data-test="dob-day">
+        </div>
+        <div class="dob__item" data-part="month">
+          <label for="dob-month">Month</label>
+          <input class="input" id="dob-month" name="dob-month" type="text" inputmode="numeric" autocomplete="bday-month"
+                 maxlength="9" spellcheck="false" aria-describedby="dob-hint" data-test="dob-month">
+        </div>
+        <div class="dob__item dob__item--year" data-part="year">
+          <label for="dob-year">Year</label>
+          <input class="input" id="dob-year" name="dob-year" type="text" inputmode="numeric" autocomplete="bday-year"
+                 maxlength="4" spellcheck="false" aria-describedby="dob-hint" data-test="dob-year">
+        </div>
+      </div>
+    </fieldset>
+    <input type="hidden" name="birth_date" id="dob-iso" value="" data-test="dob-iso">
+
+    <div class="time">
+      <label for="tob">Birth time <span class="hint">(optional)</span></label>
+      <p class="hint" id="tob-hint">From a birth certificate if you have it. It sharpens the reading; nothing breaks without it.</p>
+      <input class="input" id="tob" name="tob" type="time" aria-describedby="tob-hint" data-test="tob">
+      <label class="check">
+        <input type="checkbox" id="tob-unknown" name="tob-unknown" data-test="tob-unknown">
+        <span>I don't know my birth time</span>
+      </label>
+      <input type="hidden" name="birth_time" id="tob-iso" value="" data-test="tob-iso">
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn--accent" data-test="dob-submit">Continue</button>
+    </div>
+    <p class="out" id="dob-out" role="status" data-test="dob-out"></p>
+  </form>
+
+  <!-- 2. Near-future date -->
+  <section class="card booking">
+    <h2 style="font-size:20px;margin:0" id="book-label">First session</h2>
+    <p class="hint" style="margin:0">Pick a day from tomorrow onward.</p>
+    <button type="button" class="btn" id="cal-open" aria-haspopup="dialog" data-test="cal-open">
+      <span id="cal-open-text">Choose date</span>
+    </button>
+    <input type="hidden" name="session_date" id="cal-iso" value="" data-test="cal-iso">
+  </section>
+</main>
+
+<dialog id="cal-dlg" class="dlg" aria-labelledby="cal-title" data-test="cal-frame">
+  <div class="panel" tabindex="-1" data-test="cal-panel">
+    <div class="cal__head">
+      <button type="button" class="btn btn--icon" id="cal-prev" aria-label="Previous month" data-test="cal-prev">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4.5L7 10l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </button>
+      <h2 class="cal__title" id="cal-title" aria-live="polite" data-test="cal-title"></h2>
+      <button type="button" class="btn btn--icon" id="cal-next" aria-label="Next month" data-test="cal-next">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5L13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </button>
+    </div>
+    <table class="cal" role="grid" aria-labelledby="cal-title" id="cal-grid" data-test="cal-grid">
+      <thead><tr id="cal-dow"></tr></thead>
+      <tbody id="cal-body"></tbody>
+    </table>
+    <div class="cal__foot">
+      <button type="button" class="btn" id="cal-cancel" data-test="cal-cancel">Cancel</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var LOCALE = navigator.language || 'en-US';
+
+  /* ===================== plain-date helpers =====================
+     A calendar date is three integers. Arithmetic runs on Date.UTC milliseconds and reads back with getUTC*,
+     so there is no local midnight and no DST hour to fall across. Display uses Intl with timeZone 'UTC'
+     for the same reason. The only local-time read is "what is today here". */
+  var DAY = 86400000;
+  function utc(o) { return Date.UTC(o.y, o.m - 1, o.d); }
+  function fromUtc(ms) { var t = new Date(ms); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }; }
+  function addDays(o, n) { return fromUtc(utc(o) + n * DAY); }
+  function daysIn(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function addMonths(o, n) {
+    var t = o.y * 12 + (o.m - 1) + n, y = Math.floor(t / 12), m = (t % 12 + 12) % 12 + 1;
+    return { y: y, m: m, d: Math.min(o.d, daysIn(y, m)) };       // Jan 31 + 1 month = Feb 28/29 (APG rule)
+  }
+  function cmp(a, b) { return utc(a) - utc(b); }
+  function same(a, b) { return !!a && !!b && a.y === b.y && a.m === b.m && a.d === b.d; }
+  function dow(o) { return new Date(utc(o)).getUTCDay(); }
+  function pad(n, w) { n = String(n); while (n.length < w) n = '0' + n; return n; }
+  function iso(o) { return pad(o.y, 4) + '-' + pad(o.m, 2) + '-' + pad(o.d, 2); }
+  function localToday() { var t = new Date(); return { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() }; }
+  function fmt(o, opts) {
+    opts.timeZone = 'UTC';
+    try { return new Intl.DateTimeFormat(LOCALE, opts).format(new Date(utc(o))); }
+    catch (e) { return iso(o); }
+  }
+
+  /* ===================== 1. memorable date ===================== */
+  var form = document.getElementById('dob-form');
+  var F = { day: document.getElementById('dob-day'), month: document.getElementById('dob-month'), year: document.getElementById('dob-year') };
+  var errBox = document.getElementById('dob-error');
+  var errText = document.getElementById('dob-error-text');
+  var dobIso = document.getElementById('dob-iso');
+  var dobOut = document.getElementById('dob-out');
+  var LABEL = 'Date of birth';
+
+  /* Field order follows the locale (en-US: M D Y, en-GB: D M Y, ja: Y M D). The markup default is D M Y, so
+     a no-JS page still reads correctly with its visible Day/Month/Year labels. The hint keeps day >= 13 and
+     month <= 9 (GOV.UK rule) so it cannot be read in the wrong order. */
+  (function orderFields() {
+    var order = ['day', 'month', 'year'];
+    try {
+      var parts = new Intl.DateTimeFormat(LOCALE, { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' })
+        .formatToParts(new Date(Date.UTC(2007, 2, 27)))
+        .map(function (p) { return p.type; })
+        .filter(function (t) { return t === 'day' || t === 'month' || t === 'year'; });
+      if (parts.length === 3) order = parts;
+    } catch (e) {}
+    var box = document.getElementById('dob-fields');
+    order.forEach(function (p) { box.appendChild(box.querySelector('[data-part="' + p + '"]')); });
+    var ex = { day: '27', month: '3', year: '2007' };
+    document.getElementById('dob-hint').textContent = 'For example, ' + order.map(function (p) { return ex[p]; }).join(' ');
+  })();
+
+  var MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+  function parseMonth(s) {
+    if (/^\d{1,2}$/.test(s)) return parseInt(s, 10);
+    var k = s.toLowerCase().replace(/\.$/, '');
+    if (k.length < 3) return NaN;
+    for (var i = 0; i < 12; i++) if (MONTHS[i].indexOf(k) === 0) return i + 1;   // "feb", "Feb.", "february"
+    return NaN;
+  }
+
+  /* GOV.UK priority: missing > impossible > out of range. Returns {ok, date} or {msg, fields}. */
+  function validateDob() {
+    var raw = { day: F.day.value.trim(), month: F.month.value.trim(), year: F.year.value.trim() };
+    var missing = ['day', 'month', 'year'].filter(function (k) { return !raw[k]; });
+    if (missing.length === 3) return { msg: 'Enter your date of birth', fields: ['day', 'month', 'year'] };
+    if (missing.length) {
+      return { msg: LABEL + ' must include a ' + missing.join(' and '), fields: missing };
+    }
+    if (!/^\d{4}$/.test(raw.year)) return { msg: 'Year must include 4 numbers', fields: ['year'] };
+    var y = parseInt(raw.year, 10), m = parseMonth(raw.month), d = /^\d{1,2}$/.test(raw.day) ? parseInt(raw.day, 10) : NaN;
+    if (!(m >= 1 && m <= 12)) return { msg: LABEL + ' must be a real date', fields: ['month'] };
+    if (!(d >= 1 && d <= 31)) return { msg: LABEL + ' must be a real date', fields: ['day'] };
+    if (d > daysIn(y, m)) return { msg: LABEL + ' must be a real date', fields: ['day'] };      // 30 Feb, 29 Feb 2001, 31 Apr
+    var date = { y: y, m: m, d: d };
+    if (cmp(date, localToday()) > 0) return { msg: LABEL + ' must be today or in the past', fields: ['day', 'month', 'year'] };
+    if (y < 1900) return { msg: LABEL + ' must be the same as or after 1 January 1900', fields: ['day', 'month', 'year'] };
+    return { ok: true, date: date };
+  }
+
+  function paintDob(res) {
+    ['day', 'month', 'year'].forEach(function (k) {
+      var bad = !res.ok && res.fields.indexOf(k) !== -1;
+      if (bad) F[k].setAttribute('aria-invalid', 'true'); else F[k].removeAttribute('aria-invalid');
+      /* error id only on the fields it is about; the fieldset carries no description, so nothing reads twice */
+      F[k].setAttribute('aria-describedby', bad ? 'dob-hint dob-error' : 'dob-hint');
+    });
+    if (res.ok) {
+      errBox.hidden = true; errText.textContent = '';
+      setHidden(dobIso, iso(res.date));
+      dobOut.textContent = 'Saved: ' + fmt(res.date, { day: 'numeric', month: 'long', year: 'numeric' }) + ' (' + iso(res.date) + ')';
+    } else {
+      errText.textContent = res.msg;
+      errBox.hidden = false;
+      setHidden(dobIso, '');
+      dobOut.textContent = '';
+    }
+  }
+  function setHidden(input, v) { input.value = v; input.setAttribute('value', v); }
+
+  var submitted = false;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    submitted = true;
+    var res = validateDob();
+    paintDob(res);
+    if (!res.ok) F[res.fields[0]].focus();     // the error is in its description, so focus announces it once
+    syncTime();
+  });
+  /* after the first submit, clear an error as soon as the field is fixed (reward early), never raise new ones while typing */
+  Object.keys(F).forEach(function (k) {
+    /* caret to the end on focus, so a correction is Backspace-then-type in every engine (WebKit and Chromium
+       otherwise disagree on where a programmatic focus leaves the caret). A tap still places it where tapped. */
+    F[k].addEventListener('focus', function () {
+      var n = F[k].value.length;
+      try { F[k].setSelectionRange(n, n); } catch (e) {}
+    });
+    F[k].addEventListener('input', function () {
+      if (!submitted || errBox.hidden) return;
+      var res = validateDob();
+      if (res.ok) paintDob(res);
+    });
+  });
+
+  /* birth time: native type=time (iOS wheel, Android clock dialog; value is always HH:mm, 24h). The checkbox
+     disables the field and clears what is stored, but keeps the typed value so unticking restores it. */
+  var tob = document.getElementById('tob');
+  var tobUnknown = document.getElementById('tob-unknown');
+  var tobIso = document.getElementById('tob-iso');
+  function syncTime() { setHidden(tobIso, tobUnknown.checked ? '' : tob.value); }
+  tobUnknown.addEventListener('change', function () { tob.disabled = tobUnknown.checked; syncTime(); });
+  tob.addEventListener('change', syncTime);
+
+  /* ===================== 2. calendar grid in a dialog ===================== */
+  var NATIVE = typeof HTMLDialogElement === 'function' && 'showModal' in HTMLDialogElement.prototype;
+  var HAS_INERT = 'inert' in HTMLElement.prototype;
+  document.getElementById('path').textContent = NATIVE ? 'native showModal()' : (HAS_INERT ? 'fallback: overlay + inert' : 'fallback: overlay + aria-hidden + trap');
+
+  var dlg = document.getElementById('cal-dlg');
+  var panel = dlg.querySelector('.panel');
+  var grid = document.getElementById('cal-grid');
+  var body = document.getElementById('cal-body');
+  var title = document.getElementById('cal-title');
+  var openBtn = document.getElementById('cal-open');
+  var openText = document.getElementById('cal-open-text');
+  var calIso = document.getElementById('cal-iso');
+
+  /* First day of week from the locale (Intl.Locale weekInfo: Chrome 99+, Safari 17+), else Sunday. */
+  var FIRST = 0;
+  try {
+    var L = new Intl.Locale(LOCALE);
+    var wi = typeof L.getWeekInfo === 'function' ? L.getWeekInfo() : L.weekInfo;
+    if (wi && wi.firstDay) FIRST = wi.firstDay % 7;   // weekInfo uses 1 = Monday ... 7 = Sunday
+  } catch (e) {}
+
+  var today = localToday();
+  var minDate = addDays(today, 1);                      // bookable from tomorrow
+  var maxDate = addDays(today, 365);
+  var selected = null, active = today, view = null, isOpen = false;
+  var state = { marked: [], lockY: 0 };
+
+  (function header() {
+    var tr = document.getElementById('cal-dow');
+    var sun = { y: 2023, m: 1, d: 1 };                   // 1 Jan 2023 was a Sunday
+    for (var i = 0; i < 7; i++) {
+      var o = addDays(sun, (FIRST + i) % 7);
+      var th = document.createElement('th');
+      th.scope = 'col';
+      th.abbr = fmt(o, { weekday: 'long' });
+      th.textContent = fmt(o, { weekday: 'short' });
+      tr.appendChild(th);
+    }
+  })();
+
+  function disabled(o) { return cmp(o, minDate) < 0 || cmp(o, maxDate) > 0; }
+  function colOf(o) { return (dow(o) - FIRST + 7) % 7; }
+
+  function render() {
+    view = { y: active.y, m: active.m };
+    title.textContent = fmt({ y: view.y, m: view.m, d: 1 }, { month: 'long', year: 'numeric' });
+    body.textContent = '';
+    var first = { y: view.y, m: view.m, d: 1 }, lead = colOf(first), n = daysIn(view.y, view.m);
+    var tr = null;
+    for (var i = 0; i < lead + n; i++) {
+      if (i % 7 === 0) { tr = document.createElement('tr'); body.appendChild(tr); }
+      var td = document.createElement('td');
+      if (i >= lead) {
+        var o = { y: view.y, m: view.m, d: i - lead + 1 };
+        td.textContent = String(o.d);
+        td.setAttribute('data-date', iso(o));
+        td.setAttribute('aria-label', fmt(o, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+        td.tabIndex = same(o, active) ? 0 : -1;
+        if (same(o, selected)) td.setAttribute('aria-selected', 'true');   // APG: only on the chosen day
+        if (same(o, today)) td.setAttribute('aria-current', 'date');
+        if (disabled(o)) td.setAttribute('aria-disabled', 'true');
+      }
+      tr.appendChild(td);
+    }
+    while (tr && tr.children.length < 7) tr.appendChild(document.createElement('td'));
+    report();
+  }
+
+  /* test + debug surface: where the cursor is, relative to today */
+  function report() {
+    grid.setAttribute('data-offset', String(Math.round((utc(active) - utc(today)) / DAY)));
+    grid.setAttribute('data-month-delta', String((active.y * 12 + active.m) - (today.y * 12 + today.m)));
+    grid.setAttribute('data-col', String(colOf(active)));
+    grid.setAttribute('data-active-selected', String(same(active, selected)));
+  }
+
+  function cellFor(o) { return body.querySelector('td[data-date="' + iso(o) + '"]'); }
+
+  function moveTo(o, focus) {
+    var prev = cellFor(active);
+    active = o;
+    if (!view || o.y !== view.y || o.m !== view.m) render();
+    else {
+      if (prev) prev.tabIndex = -1;
+      cellFor(active).tabIndex = 0;
+      report();
+    }
+    if (focus) cellFor(active).focus();
+  }
+
+  function choose(o) {
+    if (disabled(o)) return false;                         // aria-disabled days take focus but not selection
+    selected = o;
+    setHidden(calIso, iso(o));
+    calIso.setAttribute('data-filled', 'true');
+    openText.textContent = 'Change date: ' + fmt(o, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    closeCal();
+    return true;
+  }
+
+  /* ---- dialog plumbing (recipes/dialog.html, trimmed) ---- */
+  var FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  function tabbables() {
+    return Array.prototype.filter.call(panel.querySelectorAll(FOCUSABLE), function (el) { return el.getClientRects().length > 0; });
+  }
+  function lockScroll() {
+    state.lockY = window.pageYOffset || root.scrollTop || 0;
+    var gutter = window.innerWidth - root.clientWidth, b = document.body.style;
+    b.position = 'fixed'; b.top = (-state.lockY) + 'px'; b.left = '0'; b.right = '0';
+    if (gutter > 0) b.paddingRight = gutter + 'px';
+    root.classList.add('is-scroll-locked');
+  }
+  function unlockScroll() {
+    var b = document.body.style;
+    b.position = ''; b.top = ''; b.left = ''; b.right = ''; b.paddingRight = '';
+    root.classList.remove('is-scroll-locked');
+    window.scrollTo(0, state.lockY);
+  }
+
+  function openCal() {
+    if (isOpen) return;
+    isOpen = true;
+    active = selected || today;                            // APG: focus the selected day, else today
+    render();
+    lockScroll();
+    if (NATIVE) {
+      dlg.showModal();
+    } else {
+      dlg.setAttribute('open', '');
+      dlg.setAttribute('role', 'dialog');
+      dlg.setAttribute('aria-modal', 'true');
+    }
+    cellFor(active).focus();                               // focus in BEFORE hiding the page behind
+    if (!NATIVE) {
+      state.marked = [];
+      Array.prototype.forEach.call(document.body.children, function (el) {
+        if (el === dlg || el.tagName === 'SCRIPT') return;
+        if (HAS_INERT) { if (!el.inert) { el.inert = true; state.marked.push(el); } }
+        else if (el.getAttribute('aria-hidden') !== 'true') { el.setAttribute('aria-hidden', 'true'); state.marked.push(el); }
+      });
+    }
+  }
+
+  function closeCal() {
+    if (!isOpen) return;
+    isOpen = false;                                        // first: the focusin guard must stop pulling focus in
+    if (NATIVE) { if (dlg.open) dlg.close(); }
+    else {
+      state.marked.forEach(function (el) { if (HAS_INERT) el.inert = false; else el.removeAttribute('aria-hidden'); });
+      state.marked = [];
+      dlg.removeAttribute('aria-modal'); dlg.removeAttribute('role'); dlg.removeAttribute('open');
+    }
+    unlockScroll();
+    openBtn.focus({ preventScroll: true });                // explicit: WebKit restores focus to <body>
+  }
+
+  openBtn.addEventListener('click', openCal);
+  document.getElementById('cal-cancel').addEventListener('click', closeCal);
+  document.getElementById('cal-prev').addEventListener('click', function () { moveTo(addMonths(active, -1), false); });
+  document.getElementById('cal-next').addEventListener('click', function () { moveTo(addMonths(active, 1), false); });
+  body.addEventListener('click', function (e) {
+    var td = e.target.closest && e.target.closest('td[data-date]');
+    if (!td) return;
+    var p = td.getAttribute('data-date').split('-');
+    var o = { y: +p[0], m: +p[1], d: +p[2] };
+    if (!choose(o)) moveTo(o, true);
+  });
+
+  /* APG grid keyboard map. RTL: swap ArrowLeft/ArrowRight when dir=rtl. */
+  var spaceDown = false;
+  grid.addEventListener('keydown', function (e) {
+    if (!isOpen || e.altKey || e.ctrlKey || e.metaKey) return;
+    var o = null;
+    switch (e.key) {
+      case 'ArrowRight': o = addDays(active, 1); break;
+      case 'ArrowLeft': o = addDays(active, -1); break;
+      case 'ArrowDown': o = addDays(active, 7); break;
+      case 'ArrowUp': o = addDays(active, -7); break;
+      case 'Home': o = addDays(active, -colOf(active)); break;
+      case 'End': o = addDays(active, 6 - colOf(active)); break;
+      case 'PageDown': o = addMonths(active, e.shiftKey ? 12 : 1); break;
+      case 'PageUp': o = addMonths(active, e.shiftKey ? -12 : -1); break;
+      case 'Enter': e.preventDefault(); if (!e.repeat) choose(active); return;
+      case ' ': case 'Spacebar': e.preventDefault(); spaceDown = !e.repeat; return;   // act on keyup: see below
+      default: return;
+    }
+    e.preventDefault();                                    // arrows and PageUp/Down must not scroll the frame
+    moveTo(o, true);
+  });
+  /* Space activates on keyup. Selecting on keydown would move focus to the trigger, and the keyup would
+     click it and reopen the dialog. */
+  grid.addEventListener('keyup', function (e) {
+    if ((e.key === ' ' || e.key === 'Spacebar') && spaceDown) { spaceDown = false; choose(active); }
+  });
+
+  /* one owner for Escape and Tab while open, every path */
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen || e.isComposing) return;
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closeCal(); }
+    else if (e.key === 'Tab') {
+      e.preventDefault();
+      var list = tabbables(), i = list.indexOf(document.activeElement), dir = e.shiftKey ? -1 : 1;
+      if (!list.length) { panel.focus(); return; }
+      i = i === -1 ? (dir > 0 ? 0 : list.length - 1) : (i + dir + list.length) % list.length;
+      list[i].focus();
+    }
+  }, true);
+  document.addEventListener('focusin', function (e) {
+    if (isOpen && !panel.contains(e.target)) { var c = cellFor(active); (c || panel).focus(); }
+  });
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); closeCal(); });
+  dlg.addEventListener('close', function () { if (isOpen) closeCal(); });
+  var downOnFrame = false;
+  dlg.addEventListener('pointerdown', function (e) { downOnFrame = e.target === dlg; });
+  dlg.addEventListener('mousedown', function (e) { downOnFrame = e.target === dlg; if (downOnFrame) e.preventDefault(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg && downOnFrame) closeCal(); downOnFrame = false; });
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "date-picker",
+  "targets48": "button, a, input, select, td[tabindex]",
+  "steps": [
+    {"type": "30", "on": "dob-day"},
+    {"type": "2", "on": "dob-month"},
+    {"type": "2001", "on": "dob-year"},
+    {"click": "dob-submit"},
+    {"expect": "visible", "el": "dob-error"},
+    {"expect": "text", "el": "dob-error", "contains": "must be a real date"},
+    {"expect": "attr", "el": "dob-day", "name": "aria-invalid", "value": "true"},
+    {"expect": "attr", "el": "dob-month", "name": "aria-invalid", "value": null},
+    {"expect": "attr", "el": "dob-day", "name": "aria-describedby", "value": "dob-hint dob-error"},
+    {"expect": "focused", "el": "dob-day"},
+    {"expect": "attr", "el": "dob-iso", "name": "value", "value": ""},
+    {"press": "Backspace", "on": "dob-day"},
+    {"press": "Backspace", "on": "dob-day"},
+    {"type": "28", "on": "dob-day"},
+    {"click": "dob-submit"},
+    {"expect": "hidden", "el": "dob-error"},
+    {"expect": "attr", "el": "dob-iso", "name": "value", "value": "2001-02-28"},
+    {"expect": "attr", "el": "dob-day", "name": "aria-invalid", "value": null},
+    {"press": "Backspace", "on": "dob-year"},
+    {"press": "Backspace", "on": "dob-year"},
+    {"press": "Backspace", "on": "dob-year"},
+    {"press": "Backspace", "on": "dob-year"},
+    {"type": "2099", "on": "dob-year"},
+    {"click": "dob-submit"},
+    {"expect": "text", "el": "dob-error", "contains": "in the past"},
+    {"expect": "attr", "el": "dob-year", "name": "aria-invalid", "value": "true"},
+    {"expect": "attr", "el": "dob-iso", "name": "value", "value": ""},
+    {"expect": "attr", "el": "tob", "name": "disabled", "value": null},
+    {"click": "tob-unknown"},
+    {"expect": "attr", "el": "tob", "name": "disabled", "value": ""},
+    {"click": "tob-unknown"},
+    {"expect": "attr", "el": "tob", "name": "disabled", "value": null},
+
+    {"click": "cal-open"},
+    {"expect": "visible", "el": "cal-panel"},
+    {"expect": "focusWithin", "el": "cal-grid"},
+    {"expect": "attr", "el": "cal-grid", "name": "data-offset", "value": "0"},
+    {"expect": "count", "el": "cal-grid", "selector": "td[aria-current=date]", "n": 1},
+    {"expect": "count", "el": "cal-grid", "selector": "td[aria-selected=true]", "n": 0},
+    {"expect": "count", "el": "cal-grid", "selector": "td[tabindex='0']", "n": 1},
+    {"press": "ArrowRight"},
+    {"expect": "attr", "el": "cal-grid", "name": "data-offset", "value": "1"},
+    {"expect": "focusWithin", "el": "cal-grid"},
+    {"press": "ArrowLeft"},
+    {"expect": "attr", "el": "cal-grid", "name": "data-offset", "value": "0"},
+    {"press": "PageDown"},
+    {"expect": "attr", "el": "cal-grid", "name": "data-month-delta", "value": "1"},
+    {"press": "Home"},
+    {"expect": "attr", "el": "cal-grid", "name": "data-col", "value": "0"},
+    {"press": "End"},
+    {"expect": "attr", "el": "cal-grid", "name": "data-col", "value": "6"},
+    {"press": "Enter"},
+    {"expect": "hidden", "el": "cal-panel"},
+    {"expect": "focused", "el": "cal-open"},
+    {"expect": "attr", "el": "cal-iso", "name": "data-filled", "value": "true"},
+
+    {"click": "cal-open"},
+    {"expect": "attr", "el": "cal-grid", "name": "data-active-selected", "value": "true"},
+    {"expect": "count", "el": "cal-grid", "selector": "td[aria-selected=true]", "n": 1},
+    {"press": "Tab"},
+    {"expect": "focused", "el": "cal-cancel"},
+    {"press": "Tab"},
+    {"expect": "focused", "el": "cal-prev"},
+    {"press": "Escape"},
+    {"expect": "hidden", "el": "cal-panel"},
+    {"expect": "focused", "el": "cal-open"}
+  ]
+}
+</script>
+</body>
+</html>

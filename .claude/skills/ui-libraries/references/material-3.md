@@ -1,8 +1,8 @@
 # Material Design 3 — Google's token-driven design system: HCT-generated color roles, a 15-role type scale, and state layers instead of hand-picked hover colors
 
-> Verified 2026-10-16 · token sources: Jetpack Compose `androidx.compose.material3.tokens` on `androidx-main` (`TypeScaleTokens` header `VERSION: v0_103`; `ExpressiveMotionTokens` header `VERSION: v0_14_0`) · color: `@material/material-color-utilities` **0.4.0 on npm**. GitHub `main` is already ahead of it: it delegates to `ColorSpecDelegateImpl2026`, while the npm build ships `color_spec_2025.js` · license **Apache-2.0** (Compose tokens and material-web, both checked; color-utilities license UNVERIFIED but assumed Apache-2.0) · **material-web (`@material/web`) README: "MWC is in maintenance mode pending new maintainers"**. Don't build new web work on it. The spec is alive. The official web implementation is not.
+> Verified 2026-10-16 · token sources: Jetpack Compose `androidx.compose.material3.tokens` on `androidx-main` (`TypeScaleTokens` header `VERSION: v0_103`; `ExpressiveMotionTokens` header `VERSION: v0_14_0`) · color: `@material/material-color-utilities` **0.4.0 on npm**. GitHub `main` is already ahead of it: it delegates to `ColorSpecDelegateImpl2026`, while the npm build ships `color_spec_2025.js` · license **Apache-2.0** (Compose tokens, material-web and color-utilities all checked; color-utilities = Apache-2.0 per GitHub API `spdx_id` and npm registry `license`, 2026-10-18) · **material-web (`@material/web`) README: "MWC is in maintenance mode pending new maintainers"**. Don't build new web work on it. The spec is alive. The official web implementation is not.
 
-**M3 Expressive** is real in code. Compose ships `ExpressiveMotionTokens` (spring physics), `*Emphasized` type roles, and new shape steps (`CornerLargeIncreased` 20, `CornerExtraLargeIncreased` 32, `CornerExtraExtraLarge` 48). The marketing launch date and the full Expressive component set (button groups, loading indicator, shape morphing) were not fetched: UNVERIFIED.
+**M3 Expressive** is real in code. Compose ships `ExpressiveMotionTokens` (spring physics), `*Emphasized` type roles, and new shape steps (`CornerLargeIncreased` 20, `CornerExtraLargeIncreased` 32, `CornerExtraExtraLarge` 48). The marketing launch date and the full Expressive component set (button groups, loading indicator, shape morphing) stay UNVERIFIED: no token file states a launch date (tried `ExpressiveMotionTokens.kt` header, version `v0_14_0` only).
 
 ## Philosophy in 5 lines
 1. Color is **generated, not picked**: one seed color goes into HCT, which produces 5 tonal palettes, and those produce ~30 semantic roles for light and dark.
@@ -14,7 +14,7 @@
 ## Token architecture (ref → sys → comp tiers)
 - **Reference (`md.ref.*`)**: raw palette tones and typefaces, e.g. `md.ref.palette.primary40`, `md.ref.typeface.brand` / `.plain`. Compose mirrors this as `TypefaceTokens.Brand` / `Plain`, which `TypeScaleTokens` references.
 - **System (`md.sys.*`)**: semantic roles. `md.sys.color.primary`, `md.sys.color.on-surface`, `md.sys.typescale.body-large.size`, `md.sys.shape.corner.large`, `md.sys.motion.duration.medium2`, `md.sys.motion.easing.emphasized`, `md.sys.state.hover.state-layer-opacity`, `md.sys.elevation.level2`.
-- **Component (`md.comp.*`)**: e.g. `md.comp.filled-button.container.color` → `md.sys.color.primary`. material-web exposes these as CSS vars `--md-sys-color-primary`, `--md-filled-button-container-color` (naming pattern from the repo docs I know; individual comp-token names UNVERIFIED).
+- **Component (`md.comp.*`)**: e.g. `md.comp.filled-button.container.color` → `md.sys.color.primary`. material-web exposes these as CSS vars `--md-sys-color-primary`, `--md-filled-button-container-color` (verified 2026-10-18 in material-web `tokens/versions/v0_192/_md-comp-*.scss`: e.g. `container-shape`, `active-indicator-height`, `track-width`; the CSS var form `--md-filled-text-field-container-shape` appears in `tokens/_md-comp-filled-text-field.scss`).
 - The rule: comp → sys → ref, never skip a tier. Your app touches **sys** only. (The dotted `md.*` names are the spec convention. The Compose files use PascalCase `ColorSchemeKeyTokens`-style names; m3.material.io itself was not fetched.)
 
 ## Color (HCT, tonal palettes, roles, light/dark tones, contrast levels)
@@ -43,7 +43,7 @@ Role → palette → tone, verbatim from `color_spec_2021.ts` as `isDark ? D : L
 | inverse-primary | primary | 80 | 40 |
 | scrim / shadow | neutral | 0 | 0 |
 
-**Contrast levels.** Surface containers use `ContrastCurve(a,b,c,d).get(contrastLevel)`, which picks one of four values as contrast rises. For example, dark `surfaceContainerHighest` = `ContrastCurve(22, 22, 26, 30)`. Text roles carry contrast *ratio* targets: `primary` `ContrastCurve(3, 4.5, 7, 7)`, `onPrimary` `(4.5, 7, 11, 21)`, `outline` `(1.5, 3, 4.5, 7)`. The contrastLevel inputs, conventionally −1, 0, 0.5, 1, were not shown in the fetched file: UNVERIFIED. Fidelity/Content variants set `primaryContainer` to the **seed's own tone**. Use these when the brand color must survive.
+**Contrast levels.** Surface containers use `ContrastCurve(a,b,c,d).get(contrastLevel)`, which picks one of four values as contrast rises. For example, dark `surfaceContainerHighest` = `ContrastCurve(22, 22, 26, 30)`. Text roles carry contrast *ratio* targets: `primary` `ContrastCurve(3, 4.5, 7, 7)`, `onPrimary` `(4.5, 7, 11, 21)`, `outline` `(1.5, 3, 4.5, 7)`. `contrastLevel` is a value from -1 to 1: -1 minimum contrast, 0 standard (`dynamic_scheme.ts` doc comment). Which of the four ContrastCurve slots maps to 0.5 is UNVERIFIED (tried `dynamic_scheme.ts`, `scheme_tonal_spot.ts`: no named levels). Fidelity/Content variants set `primaryContainer` to the **seed's own tone**. Use these when the brand color must survive.
 
 ## Type scale, Spacing/grid, Shape, Elevation (real values)
 **Type** (`TypeScaleTokens`, size/line-height in sp ≈ px on web, tracking in sp. Divide by size for em.)
@@ -60,7 +60,7 @@ Role → palette → tone, verbatim from `color_spec_2021.ts` as `isDark ? D : L
 
 Display, headline and title-large use the **Brand** face. Everything else uses **Plain**. *Emphasized* (Expressive) keeps the same sizes and bumps weight: display through title-large go to Medium, title-medium/small and labels go to Bold, body goes to Medium. Compose marks that block "TODO update with the generated tokens once available", so treat it as provisional. Compose lists body-medium tracking as 0.2, but its Emphasized twin says 0.25. Pick one deliberately.
 
-**Spacing/grid**: 4dp base / 8dp rhythm, window size classes (compact <600, medium 600–839, expanded 840+). Not re-fetched: UNVERIFIED. Touch target **48×48dp** (matches Kenneth's floor).
+**Spacing/grid**: 4dp base / 8dp rhythm, window size classes: medium starts at 600dp, expanded at 840dp, large at 1200dp, extra-large at 1600dp (`WindowSizeClass.kt` `WIDTH_DP_*_LOWER_BOUND`; height classes 480 / 900). The 4dp base / 8dp rhythm is not a token and stays UNVERIFIED (tried: material-web and Compose token files hold no spacing scale). Touch target **48×48dp** (matches Kenneth's floor).
 
 **Shape** (`ShapeTokens`, dp): none 0 · extra-small 4 · small 8 · medium 12 · large 16 · **large-increased 20** · extra-large 28 · **extra-large-increased 32** · **extra-extra-large 48** · full = pill. Variants: `*Top`, `LargeStart`/`LargeEnd` (only one side rounded, for sheets and drawers). Bold = Expressive additions.
 
@@ -83,10 +83,10 @@ The design rule worth stealing: **spatial springs bounce, effect springs never d
 
 ## Signature patterns worth stealing
 - **State layers.** Opacity tokens (`StateTokens`): hover **0.08**, focus **0.10**, pressed **0.10**, dragged **0.16**. The layer color is the content color (`on-primary` on a primary button), so it works on every surface for free.
-- **Disabled** = container on-surface at 12%, content on-surface at 38% (from memory, not in fetched files: UNVERIFIED).
+- **Disabled** = container 12%, content 38% (verified: `_md-comp-filled-button.scss` `disabled-container-opacity` 0.12, `disabled-label-text-opacity` 0.38; text fields use 0.38 content and 0.04 container; `SwitchTokens.kt` track 0.12).
 - **Container / on-container pairs.** Every accent has a loud (`primary`) and a quiet (`primary-container`) form, each with a guaranteed-contrast foreground. That gives dashboards four accent emphasis levels without new colors.
 - **Surface-container ladder** instead of shadows. Ideal for dark mode, where shadows are invisible anyway.
-- **Tone-delta contrast reasoning**: ~50 tones apart ≈ 4.5:1 for text (rule of thumb; exact ratio UNVERIFIED). Use it to audit any palette, not just Material ones.
+- **Tone-delta contrast reasoning**: ~50 tones apart ≈ 4.5:1 for text (rule of thumb; exact ratio UNVERIFIED. Tried `color_spec_2021.ts` ContrastCurves: they give per-role targets such as 4.5 for onPrimary, not a tone-delta-to-ratio rule). Use it to audit any palette, not just Material ones.
 - **Spatial vs effects split** in motion (above).
 
 ## Replicate without the dependency
@@ -190,7 +190,7 @@ This gives you `bg-surface-container-high text-on-surface rounded-md3-xl ease-md
 .md-field:hover::before { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
   background:var(--md-sys-color-on-surface); opacity:var(--md-sys-state-hover); }
 ```
-The 56px field height and 4px top corners are the M3 filled-field spec as I remember it: UNVERIFIED. The tokens it uses are verified.
+The 56px field height is verified (`TextFieldDefaults.kt` `MinHeight = 56.dp`, `MinWidth = 280.dp`); the top-only 4px corners are verified (`_md-comp-filled-text-field.scss` `container-shape` = `corner-extra-small-top`; extra-small = 4). Indicator is 1px, 2px on focus (same file).
 
 ## Gotchas
 - **material-web is in maintenance mode.** Don't adopt `@material/web` for Next.js. It is also Lit web components, so expect SSR/hydration friction in React. Copy the tokens and leave the library.
@@ -200,8 +200,9 @@ The 56px field height and 4px top corners are the M3 filled-field spec as I reme
 - **Springs to CSS:** Compose specs a spring with no duration, and CSS needs one. The `linear()` curves above were computed from the damped-oscillator closed form (mass 1, settle = ln(1000)/(ζ·ω0)). Default and slow spatial share ζ = 0.8, so their **shape is identical**. Only the duration differs (443 vs 611 ms). Effects springs are critically damped: plain `ease-out` around 230 ms (default), 150 ms (fast) and 325 ms (slow) is a fair stand-in. These durations are derived, not official.
 - **"Emphasized" easing ≠ its bezier.** Compose stores `0.2,0,0,1`, the same as standard. The real emphasized curve is a path. Use `emphasized-decelerate` for enters.
 - **Type values are in sp.** Tracking is absolute sp, not em. Convert as tracking ÷ size em (0.5 / 16 = 0.03125em).
+- **Focus/pressed opacity disagree across sources.** Compose `StateTokens.kt` says focus 0.10 / pressed 0.10; material-web `tokens/versions/v0_192/_md-sys-state.scss` says focus 0.12 / pressed 0.12 (hover 0.08 and dragged 0.16 agree). Web tokens are the web spec, so 0.12 is the safer value for CSS.
 - **State-layer opacities are tiny on dark surfaces.** At 8%, hover on `#151218` is subtle, so check that it's perceivable. Focus must also have a visible outline. A 10% layer alone fails WCAG 2.4.7/2.4.11 intent.
-- **Surface roles.** `background` and `surface` resolve to the same tone (98/6). Card on `surface-variant` is the older pattern; the `surface-container-*` ladder replaced it (the 2023 date is from memory: UNVERIFIED).
+- **Surface roles.** `background` and `surface` resolve to the same tone (98/6). Card on `surface-variant` is the older pattern; the `surface-container-*` ladder replaced it (the 2023 date is UNVERIFIED: no token file carries a date).
 
 ## Use / don't use (for Kenneth's stack)
 - **Dense internal dashboards: USE the tokens.** The surface-container ladder, container/on-container pairs, the type scale and state layers are a ready-made, contrast-safe system. Map them through `@theme inline` and pair with shadcn/Radix for behavior.
@@ -209,7 +210,30 @@ The 56px field height and 4px top corners are the M3 filled-field spec as I reme
 - **Auctus marketing site: DON'T** look Material. It reads "Google template" to execs. Borrow only the tone-delta contrast discipline and easing curves.
 - **Never** install `@material/web` or MUI just for the look. Zero-dependency CSS vars cover 90% of it.
 
+## Component token values (from source)
+Read 2026-10-18. Web = material-web `tokens/versions/v0_192/_md-comp-<name>.scss`. Compose = `androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/` (`tokens/<X>Tokens.kt` unless noted). Shape names resolve via the shape table above (extra-small 4, medium 12, extra-large 28).
+
+| Component | Value | File |
+|---|---|---|
+| Menu | container shape corner-extra-small (4dp); item min width 112dp, max width 280dp; vertical padding 8dp; item horizontal padding 4dp; group min height 32dp | `_md-comp-menu.scss`; Compose `Menu.kt` (`DropdownMenuItemDefaultMinWidth/MaxWidth`, `DropdownMenuVerticalPadding`) |
+| Menu item height | 48px (select menu list item) | `_md-comp-filled-select.scss` `menu-list-item-container-height`. Standalone menu item height not found in a v0_192 file: UNVERIFIED |
+| Plain tooltip | corner-extra-small; text body-small; min height 24dp, min width 40dp, padding 8dp horizontal / 4dp vertical, max width 200dp, gap to anchor 4dp | `tokens/PlainTooltipTokens.kt`; `Tooltip.kt` (`TooltipMinHeight`, `PlainTooltipContentPadding`, `plainTooltipMaxWidth`, `SpacingBetweenTooltipAndAnchor`) |
+| Rich tooltip | corner-medium (12); subhead title-small; horizontal padding 16dp, max width 320dp, subhead first line 28dp from top, subhead to text 24dp, text bottom padding 16dp, action label min height 36dp | `tokens/RichTooltipTokens.kt`; `Tooltip.kt`; `_md-comp-rich-tooltip.scss` |
+| Bottom sheet | drag handle 32 wide x 4 high; docked container shape corner-extra-large-top (28dp); max width 640dp; peek height 56dp | `_md-comp-sheet-bottom.scss`, `tokens/SheetBottomTokens.kt`; `SheetDefaults.kt` (`SheetMaxWidth`, `SheetPeekHeight`) |
+| Snackbar | single-line height 48dp, two-line 68dp; corner-extra-small; icon 24dp; durations Short 4000 ms, Long 10000 ms, Indefinite (default when an action label exists) | `tokens/SnackbarTokens.kt`; `SnackbarHost.kt` `toMillis` |
+| Slider | active and inactive track height 4px; handle 20x20; state layer 40px; value label container 28px; tick mark 2px | `_md-comp-slider.scss` |
+| Navigation bar | container height 80px (web; Compose `TallContainerHeight` 80dp, `ContainerHeight` 64dp); active indicator 64 x 32, fully rounded; icon 24 | `_md-comp-navigation-bar.scss`; `tokens/NavigationBarTokens.kt` |
+| Switch | track 52 x 32; handle 16 unselected, 24 selected or with icon, 28 pressed; icon 16; state layer 40; touch target 48 | `_md-comp-switch.scss` |
+| Filled / outlined text field | min height 56dp, min width 280dp; filled corner-extra-small-top, outlined corner-extra-small; filled indicator 1px (2px focus); outlined outline 1px (2px focus); icons 24; input and label body-large | `TextFieldDefaults.kt`; `_md-comp-filled-text-field.scss`, `_md-comp-outlined-text-field.scss` |
+| Select | same field tokens as text field (prefixed `text-field-`); menu items 48px; menu corner-extra-small; divider 1px | `_md-comp-filled-select.scss` |
+
 ## Sources (URLs actually fetched)
+- https://raw.githubusercontent.com/material-components/material-web/main/tokens/versions/v0_192/_md-comp-menu.scss (same directory: `_md-comp-plain-tooltip`, `-rich-tooltip`, `-sheet-bottom`, `-snackbar`, `-slider`, `-navigation-bar`, `-switch`, `-filled-text-field`, `-outlined-text-field`, `-filled-select`, `-filled-button`, `_md-sys-state`, `_md-sys-motion` .scss)
+- https://raw.githubusercontent.com/androidx/androidx/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/SnackbarTokens.kt (also `PlainTooltipTokens`, `RichTooltipTokens`, `SheetBottomTokens`, `NavigationBarTokens`, `SwitchTokens`, `FilledTextFieldTokens`)
+- .../androidx/compose/material3/Tooltip.kt, Menu.kt, SheetDefaults.kt, SnackbarHost.kt, TextFieldDefaults.kt
+- https://raw.githubusercontent.com/androidx/androidx/androidx-main/window/window-core/src/commonMain/kotlin/androidx/window/core/layout/WindowSizeClass.kt
+- https://raw.githubusercontent.com/material-foundation/material-color-utilities/main/typescript/dynamiccolor/dynamic_scheme.ts and scheme/scheme_tonal_spot.ts
+- https://api.github.com/repos/material-foundation/material-color-utilities (Apache-2.0) and https://registry.npmjs.org/@material/material-color-utilities/latest (0.4.0, Apache-2.0)
 - https://raw.githubusercontent.com/androidx/androidx/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/TypeScaleTokens.kt
 - https://raw.githubusercontent.com/androidx/androidx/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/MotionTokens.kt
 - https://raw.githubusercontent.com/androidx/androidx/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ExpressiveMotionTokens.kt

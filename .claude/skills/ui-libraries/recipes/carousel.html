@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recipe: carousel (native scroll-snap, tabbed slide picker)</title>
+<!--
+  Pattern atlas recipe: patterns/carousel.md is the write-up, this file is the source of truth.
+  Contract: WAI-ARIA APG Carousel, "tabbed" variant (https://www.w3.org/WAI/ARIA/apg/patterns/carousel/):
+  - container: role=region + aria-roledescription="carousel", named by its visible heading (no word "carousel")
+  - slide picker = ONE tablist; each tab names its slide; slides are role=tabpanel (no aria-roledescription)
+  - prev / next are native buttons; activating them does not move focus; at the ends they carry
+    aria-disabled="true" (stay focusable and announced), never the disabled attribute
+  - NO auto-rotation. The opt-in rotation code (with its pause button) lives in the .md.
+  Engine: the browser's own scroller. scroll-snap-type: x mandatory (iOS 11+) gives momentum, touch,
+  rubber-band and trackpad scrolling for free. JS only (a) scrolls to a slide on prev/next/tab and
+  (b) reads which slide is on screen with an IntersectionObserver, committing after the scroll goes
+  quiet (150 ms debounce). No scrollend dependency (scrollend is iOS 26.2: platform-motion.md).
+  Feature ladder:
+  - scrollTo({behavior:'smooth'}) where scroll-behavior exists (iOS 15.4+); 'auto' (instant) under
+    prefers-reduced-motion, and on iOS 15.0-15.3 the option is ignored, so the jump is instant there too.
+  - 'inert' in HTMLElement.prototype (iOS 15.5+) -> off-screen slides get inert.
+    Absent (iOS 15.0-15.4, the --floor run) -> aria-hidden="true" + tabindex=-1 on their focusables.
+  - no IntersectionObserver -> the same settle debounce computes the nearest slide from scrollLeft.
+  Floors: :focus-visible is iOS 15.4, so the ring lives on :focus and is removed only where
+  :focus-visible is understood (platform-css.md). No color-mix (iOS 16.2): glows are literal rgba.
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0B0B12;
+    --surface: #14141F;
+    --line: #2A2A3A;
+    --text: #ECECF4;
+    --muted: #A9A9B8;
+    --dot: #8A8A9C;                 /* unselected dot: ~5.9:1 on --bg, clears the 3:1 non-text floor */
+    --on-accent: #0B0B12;           /* dark text ON the light accent fill */
+    --w-accent: #E8B84B;            /* Brotherhood gold for this recipe; swap #9D7FFF / #6FE2FF per world */
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+    --dur: 200ms;
+    --g-l: max(16px, env(safe-area-inset-left));    /* gutters respect the notch in landscape */
+    --g-r: max(16px, env(safe-area-inset-right));
+    --peek: 32px;                   /* how much narrower than the scrollport a slide is: next one shows */
+    --gap: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: max(16px, env(safe-area-inset-top)) 0 max(48px, env(safe-area-inset-bottom));
+  }
+  .wrap { padding: 0 var(--g-r) 0 var(--g-l); }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.note { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .carousel h2 { font-size: 15px; margin: 0 0 8px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+
+  /* ---- The engine: a native scroller with mandatory snap. ---- */
+  .track {
+    position: relative;                       /* offsetParent for slide.offsetLeft */
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(100% - var(--peek));
+    gap: var(--gap);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--g-r) 0 var(--g-l);  /* snap positions sit inside the safe-area gutters */
+    padding: 4px var(--g-r) 12px var(--g-l);
+    overscroll-behavior-x: contain;           /* iOS 16+ (partial); harmless before: no chaining to page/back swipe */
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;                    /* the dots + counter are the position cue */
+    /* no touch-action here: pan-x pan-y would also kill pinch-zoom on the slides */
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .slide {
+    scroll-snap-align: start;
+    min-height: 300px;
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(120% 90% at 85% 0%, var(--glow, rgba(232, 184, 75, .22)), transparent 60%),
+      var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .slide[data-world="astra"]   { --glow: rgba(157, 127, 255, .30); --tint: #9D7FFF; }
+  .slide[data-world="higher"]  { --glow: rgba(111, 226, 255, .24); --tint: #6FE2FF; }
+  .slide[data-world="brother"] { --glow: rgba(232, 184, 75, .26);  --tint: #E8B84B; }
+  .slide .kicker { font-size: 13px; color: var(--tint, var(--w-accent)); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin: 0; }
+  .slide h3 { margin: 0; font-size: 24px; line-height: 1.2; }
+  .slide p { margin: 0; color: var(--muted); }
+  .slide .cta {
+    margin-top: auto;
+    align-self: flex-start;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--w-accent);
+    color: var(--on-accent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ---- Controls: prev | tablist of dots | next. Every target is 48x48. ---- */
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 4px var(--g-r) 0 var(--g-l);
+  }
+  .nav {
+    appearance: none;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity var(--dur) var(--ease);
+  }
+  .nav svg { width: 20px; height: 20px; }
+  .nav[aria-disabled="true"] { opacity: .38; cursor: default; }   /* still focusable and announced */
+
+  [role="tablist"] { display: flex; gap: 0; }
+  [role="tab"] {
+    appearance: none;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* The visible dot is small; the hit target is the whole 48px button. Selected = wider pill AND accent,
+     so the state is not carried by a size nuance alone (NN/g) nor by colour alone. */
+  [role="tab"] .dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--dot);
+    transition: width var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+  [role="tab"][aria-selected="true"] .dot { width: 24px; background: var(--w-accent); }
+
+  .count { text-align: center; color: var(--muted); font-size: 13px; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* Focus ring: :focus first (iOS 15.0-15.3 has no :focus-visible), removed only where supported.
+     outline, not box-shadow, so it survives forced-colors. */
+  .nav:focus, [role="tab"]:focus, .cta:focus { outline: 2px solid var(--w-accent); outline-offset: 2px; }
+  [role="tab"]:focus { outline-offset: -6px; }
+  .nav:focus:not(:focus-visible), [role="tab"]:focus:not(:focus-visible), .cta:focus:not(:focus-visible) { outline: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav, [role="tab"] .dot { transition: none; }
+  }
+  @media (forced-colors: active) {
+    [role="tab"] .dot { forced-color-adjust: none; background: CanvasText; }
+    [role="tab"][aria-selected="true"] .dot { background: Highlight; }
+    .nav:focus, [role="tab"]:focus, .cta:focus { outline-color: Highlight; }
+    .nav[aria-disabled="true"] { color: GrayText; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Carousel</h1>
+    <p class="note">Swipe, or use the arrows and dots. Arrow keys move between dots. Nothing moves on its own.</p>
+  </div>
+
+  <section class="carousel" role="region" aria-roledescription="carousel" aria-labelledby="c-title" data-test="carousel">
+    <div class="wrap"><h2 id="c-title">Choose your world</h2></div>
+
+    <div class="track" id="c-track" data-test="track">
+      <div class="slide" role="tabpanel" id="c-s1" aria-labelledby="c-d1" data-world="astra" data-test="s1">
+        <p class="kicker">Astra</p><h3>Know yourself</h3><p>Your chart, read without the fog.</p>
+        <button type="button" class="cta">Preview Astra</button>
+      </div>
+      <div class="slide" role="tabpanel" id="c-s2" aria-labelledby="c-d2" data-world="higher" data-test="s2">
+        <p class="kicker">Higher-Self</p><h3>Build yourself</h3><p>Rituals that compound.</p>
+        <button type="button" class="cta">Preview Higher-Self</button>
+      </div>
+      <div class="slide" role="tabpanel" id="c-s3" aria-labelledby="c-d3" data-world="brother" data-test="s3">
+        <p class="kicker">Brotherhood</p><h3>Prove yourself</h3><p>Show up where others can see it.</p>
+        <button type="button" class="cta">Preview Brotherhood</button>
+      </div>
+      <div class="slide" role="tabpanel" id="c-s4" aria-labelledby="c-d4" data-test="s4">
+        <p class="kicker">One identity</p><h3>Three worlds, one you</h3><p>What you learn in one world shapes the next.</p>
+        <button type="button" class="cta">How it connects</button>
+      </div>
+      <div class="slide" role="tabpanel" id="c-s5" aria-labelledby="c-d5" data-test="s5">
+        <p class="kicker">Begin</p><h3>Start with Astra</h3><p>Ten minutes. No account needed to look.</p>
+        <button type="button" class="cta">Begin</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="nav" aria-controls="c-track" aria-label="Previous slide" aria-disabled="true" data-test="prev">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div role="tablist" aria-label="Choose a slide" data-test="dots">
+        <button type="button" role="tab" id="c-d1" aria-controls="c-s1" aria-selected="true" tabindex="0" aria-label="Astra" data-test="d1"><span class="dot"></span></button>
+        <button type="button" role="tab" id="c-d2" aria-controls="c-s2" aria-selected="false" tabindex="-1" aria-label="Higher-Self" data-test="d2"><span class="dot"></span></button>
+        <button type="button" role="tab" id="c-d3" aria-controls="c-s3" aria-selected="false" tabindex="-1" aria-label="Brotherhood" data-test="d3"><span class="dot"></span></button>
+        <button type="button" role="tab" id="c-d4" aria-controls="c-s4" aria-selected="false" tabindex="-1" aria-label="Three worlds, one you" data-test="d4"><span class="dot"></span></button>
+        <button type="button" role="tab" id="c-d5" aria-controls="c-s5" aria-selected="false" tabindex="-1" aria-label="Begin" data-test="d5"><span class="dot"></span></button>
+      </div>
+      <button type="button" class="nav" aria-controls="c-track" aria-label="Next slide" aria-disabled="false" data-test="next">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <!-- Visible counter is aria-hidden; the polite live region below speaks once per settled move,
+         and stays quiet when a focused tab already announced itself (no double announce). -->
+    <p class="count" aria-hidden="true" data-test="count">Slide 1 of 5</p>
+    <div class="sr-only" aria-live="polite" aria-atomic="true" data-test="live"></div>
+  </section>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var hasInert = 'inert' in HTMLElement.prototype;               /* iOS 15.5+; deleted under --floor */
+  var hasIO = typeof window.IntersectionObserver === 'function';
+  var FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]';
+  var SETTLE_MS = 150;        /* scroll quiet this long = settled (scrollend stand-in) */
+  var PENDING_MS = 1200;      /* safety: give up waiting for a programmatic scroll to arrive */
+  var VISIBLE = 0.6;          /* a slide counts as "on screen" past 60% visible */
+
+  var root = document.querySelector('[data-test="carousel"]');
+  var track = root.querySelector('.track');
+  var slides = Array.prototype.slice.call(track.children);
+  var list = root.querySelector('[role="tablist"]');
+  var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+  var prev = root.querySelector('[data-test="prev"]');
+  var next = root.querySelector('[data-test="next"]');
+  var count = root.querySelector('[data-test="count"]');
+  var live = root.querySelector('[data-test="live"]');
+  var n = slides.length;
+
+  var current = -1;           /* committed index: tabs, buttons, counter, inert */
+  var seen = 0;               /* what the observer last saw on screen */
+  var pending = null;         /* target of a programmatic scroll still in flight */
+  var announceOnSettle = false;
+  var ratios = slides.map(function () { return 0; });
+  var settleTimer = 0, pendingTimer = 0;
+
+  function nameOf(i) { var h = slides[i].querySelector('h3'); return h ? h.textContent : ''; }
+
+  /* Off-screen slides leave the a11y tree and the tab order, as unselected tabpanels should.
+     They stay scrollable: inert removes interaction, not the scroll position. */
+  function setHidden(slide, hide) {
+    if (hasInert) { slide.inert = hide; return; }
+    if (hide) slide.setAttribute('aria-hidden', 'true'); else slide.removeAttribute('aria-hidden');
+    Array.prototype.forEach.call(slide.querySelectorAll(FOCUSABLE), function (el) {
+      if (hide) {
+        if (!el.hasAttribute('data-prev-tabindex')) el.setAttribute('data-prev-tabindex', el.getAttribute('tabindex') || '');
+        el.setAttribute('tabindex', '-1');
+      } else if (el.hasAttribute('data-prev-tabindex')) {
+        var t = el.getAttribute('data-prev-tabindex');
+        if (t) el.setAttribute('tabindex', t); else el.removeAttribute('tabindex');
+        el.removeAttribute('data-prev-tabindex');
+      }
+    });
+  }
+
+  function commit(i) {
+    if (i === current) return;
+    var hadFocus = current >= 0 && slides[current].contains(document.activeElement);
+    current = i;
+    tabs.forEach(function (t, k) {
+      t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+      t.tabIndex = k === i ? 0 : -1;
+    });
+    slides.forEach(function (s, k) { setHidden(s, k !== i); });
+    prev.setAttribute('aria-disabled', i === 0 ? 'true' : 'false');
+    next.setAttribute('aria-disabled', i === n - 1 ? 'true' : 'false');
+    count.textContent = 'Slide ' + (i + 1) + ' of ' + n;
+    /* Focus was inside the slide that just went inert (tabbed to its button, then swiped):
+       hand it to the new slide instead of dropping it on <body>. */
+    if (hadFocus) {
+      var f = slides[i].querySelector(FOCUSABLE);
+      if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }
+    }
+  }
+
+  function announce() { live.textContent = 'Slide ' + (current + 1) + ' of ' + n + ': ' + nameOf(current); }
+
+  function nearest() {
+    var x = track.scrollLeft, max = track.scrollWidth - track.clientWidth;
+    if (x >= max - 2) return n - 1;
+    var base = slides[0].offsetLeft, best = 0, d = Infinity;
+    slides.forEach(function (s, k) { var dk = Math.abs(s.offsetLeft - base - x); if (dk < d) { d = dk; best = k; } });
+    return best;
+  }
+
+  /* The scroll went quiet (or a programmatic scroll arrived): adopt what is on screen. */
+  function settle() {
+    if (pending !== null) return;
+    var i = hasIO ? seen : nearest();
+    var changed = i !== current;
+    if (changed) commit(i);
+    if (changed || announceOnSettle) announce();
+    announceOnSettle = false;
+  }
+  function scheduleSettle() { clearTimeout(settleTimer); settleTimer = setTimeout(settle, SETTLE_MS); }
+  function arrive() { pending = null; clearTimeout(pendingTimer); clearTimeout(settleTimer); settle(); }
+
+  function scrollToX(x) {
+    var behavior = reduce.matches ? 'auto' : 'smooth';     /* never set CSS scroll-behavior: 'auto' would inherit it */
+    if (typeof track.scrollTo === 'function') {
+      try { track.scrollTo({ left: x, behavior: behavior }); return; } catch (e) { /* old engines: fall through */ }
+    }
+    track.scrollLeft = x;
+  }
+
+  /* how: 'button' | 'tab-click' announce on arrival; 'tab-key' does not (the focused tab speaks). */
+  function goTo(i, how) {
+    i = Math.max(0, Math.min(n - 1, i));
+    var max = track.scrollWidth - track.clientWidth;
+    var x = Math.min(slides[i].offsetLeft - slides[0].offsetLeft, max);
+    commit(i);                                    /* optimistic: controls reflect the intent at once */
+    announceOnSettle = how !== 'tab-key';
+    if (Math.abs(track.scrollLeft - x) < 2) { pending = null; settle(); return; }
+    pending = i;
+    clearTimeout(pendingTimer);
+    pendingTimer = setTimeout(function () { pending = null; scheduleSettle(); }, PENDING_MS);
+    scrollToX(x);
+  }
+
+  prev.addEventListener('click', function () {
+    if (prev.getAttribute('aria-disabled') === 'true') return;
+    goTo(current - 1, 'button');                  /* focus stays on the button (APG) */
+  });
+  next.addEventListener('click', function () {
+    if (next.getAttribute('aria-disabled') === 'true') return;
+    goTo(current + 1, 'button');
+  });
+
+  list.addEventListener('click', function (e) {
+    var t = e.target.closest('[role="tab"]');
+    if (!t) return;
+    t.focus();                                    /* WebKit does not focus a button on click */
+    goTo(tabs.indexOf(t), 'tab-click');
+  });
+  list.addEventListener('keydown', function (e) {
+    var k = tabs.indexOf(document.activeElement);
+    if (k < 0) return;
+    var j;
+    switch (e.key) {
+      case 'ArrowRight': j = (k + 1) % n; break;
+      case 'ArrowLeft': j = (k - 1 + n) % n; break;
+      case 'Home': j = 0; break;
+      case 'End': j = n - 1; break;
+      case 'Enter': case ' ': case 'Spacebar':
+        e.preventDefault(); goTo(k, 'tab-click'); return;
+      default: return;
+    }
+    e.preventDefault();
+    tabs[j].focus();
+    goTo(j, 'tab-key');                           /* automatic activation: slides are preloaded */
+  });
+
+  /* The user grabbed the scroller: stop waiting for our own scroll and follow theirs. */
+  ['pointerdown', 'touchstart', 'wheel'].forEach(function (type) {
+    track.addEventListener(type, function () {
+      if (pending !== null) { pending = null; clearTimeout(pendingTimer); }
+    }, { passive: true });
+  });
+  track.addEventListener('scroll', function () { if (pending === null) scheduleSettle(); }, { passive: true });
+
+  if (hasIO) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { ratios[slides.indexOf(en.target)] = en.intersectionRatio; });
+      var best = 0;
+      for (var k = 1; k < n; k++) if (ratios[k] > ratios[best]) best = k;
+      if (ratios[best] < VISIBLE) return;         /* between two slides: keep the last answer */
+      seen = best;
+      if (pending !== null) { if (best === pending) arrive(); return; }   /* ignore slides we pass through */
+      scheduleSettle();
+    }, { root: track, threshold: [0, 0.25, 0.5, 0.6, 0.75, 1] });
+    slides.forEach(function (s) { io.observe(s); });
+  }
+
+  commit(0);
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "carousel",
+  "targets48": "button, [role=tab], a, input, select",
+  "steps": [
+    {"expect": "text", "el": "count", "contains": "Slide 1 of 5"},
+    {"expect": "attr", "el": "prev", "name": "aria-disabled", "value": "true"},
+    {"expect": "attr", "el": "next", "name": "aria-disabled", "value": "false"},
+    {"expect": "attr", "el": "d1", "name": "aria-selected", "value": "true"},
+    {"expect": "count", "el": "track", "selector": ":scope > [inert], :scope > [aria-hidden='true']", "n": 4},
+    {"press": "Enter", "on": "prev"},
+    {"expect": "text", "el": "count", "contains": "Slide 1 of 5"},
+    {"expect": "focused", "el": "prev"},
+    {"click": "next"},
+    {"wait": 600},
+    {"expect": "text", "el": "count", "contains": "Slide 2 of 5"},
+    {"expect": "attr", "el": "d2", "name": "aria-selected", "value": "true"},
+    {"expect": "attr", "el": "d1", "name": "aria-selected", "value": "false"},
+    {"expect": "attr", "el": "d2", "name": "tabindex", "value": "0"},
+    {"expect": "attr", "el": "prev", "name": "aria-disabled", "value": "false"},
+    {"expect": "visible", "el": "s2"},
+    {"wait": 600},
+    {"wait": 600},
+    {"expect": "text", "el": "live", "contains": "Slide 2 of 5"},
+    {"expect": "text", "el": "count", "contains": "Slide 2 of 5"},
+    {"press": "ArrowRight", "on": "d2"},
+    {"expect": "focused", "el": "d3"},
+    {"expect": "attr", "el": "d3", "name": "aria-selected", "value": "true"},
+    {"expect": "text", "el": "count", "contains": "Slide 3 of 5"},
+    {"press": "End"},
+    {"expect": "focused", "el": "d5"},
+    {"wait": 600},
+    {"expect": "text", "el": "count", "contains": "Slide 5 of 5"},
+    {"expect": "attr", "el": "next", "name": "aria-disabled", "value": "true"},
+    {"expect": "attr", "el": "prev", "name": "aria-disabled", "value": "false"},
+    {"expect": "visible", "el": "s5"},
+    {"press": "Enter", "on": "next"},
+    {"expect": "text", "el": "count", "contains": "Slide 5 of 5"},
+    {"expect": "attr", "el": "next", "name": "aria-disabled", "value": "true"},
+    {"press": "Home", "on": "d5"},
+    {"expect": "focused", "el": "d1"},
+    {"expect": "text", "el": "count", "contains": "Slide 1 of 5"},
+    {"expect": "attr", "el": "prev", "name": "aria-disabled", "value": "true"},
+    {"press": "ArrowLeft"},
+    {"expect": "focused", "el": "d5"},
+    {"wait": 600},
+    {"wait": 600},
+    {"expect": "text", "el": "count", "contains": "Slide 5 of 5"},
+    {"expect": "attr", "el": "d5", "name": "aria-selected", "value": "true"},
+    {"expect": "count", "el": "track", "selector": ":scope > [inert], :scope > [aria-hidden='true']", "n": 4}
+  ]
+}
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 # Open Props — framework-free CSS custom-property design tokens you `@import`, not a component kit
-> Verified 2026-10-18 (registry re-checked; UNVERIFIED sweep) · `open-props@1.7.23` (npm `latest`, published 2026-01-31; `beta` tag = `2.0.0-beta.4` published 2024-01-28, `beta.5` tag = `2.0.0-beta.5` published 2024-01-28 · MIT · sole npm maintainer `argyleink` (Adam Argyle) · status: v1 is the stable line (last release 2026-01-31, ~8.5 months ago; registry `modified` 2026-01-31, nothing newer); v2 betas are stalled since 2024-01-28 (~21 months); `2.0.0-beta.0` published 2023-12-05, `beta.1` 2023-12-06
+> Verified 2026-10-18 (registry re-checked; UNVERIFIED sweep) · `open-props@1.7.23` (npm `latest`, published 2026-01-31; `beta` tag = `2.0.0-beta.4` published 2024-01-28, `beta.5` tag = `2.0.0-beta.5` published 2024-01-28) · MIT · sole npm maintainer `argyleink` (Adam Argyle) · status: v1 is the stable line (last release 2026-01-31, ~8.5 months ago; registry `modified` 2026-01-31, nothing newer); v2 betas are stalled since 2024-01-28 (~21 months); `2.0.0-beta.0` published 2023-12-05, `beta.1` 2023-12-06
 
 ## What it is
 

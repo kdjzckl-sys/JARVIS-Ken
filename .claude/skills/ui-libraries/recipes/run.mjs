@@ -150,10 +150,15 @@ async function focusRing(page) {
     if (el.getAttribute('tabindex') === '-1' && !role) return null;
     /* aria-activedescendant widgets show focus on the active option, not the input */
     if (el.getAttribute('aria-activedescendant')) return null;
-    const cs = getComputedStyle(el);
-    const outline = cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0;
-    const shadow = cs.boxShadow && cs.boxShadow !== 'none';
-    if (outline || shadow) return null;
+    const ringed = (n) => { const cs = getComputedStyle(n); return (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || (cs.boxShadow && cs.boxShadow !== 'none'); };
+    if (ringed(el)) return null;
+    /* A field wrapper that shows the ring via :focus-within counts: walk up at most
+       two levels while the ancestor is the same control-sized box. */
+    const h = el.getBoundingClientRect().height;
+    for (let n = el.parentElement, i = 0; n && i < 2; n = n.parentElement, i++) {
+      if (n.getBoundingClientRect().height > h + 24) break;
+      if (ringed(n)) return null;
+    }
     const d = `${el.tagName.toLowerCase()}${el.dataset.test ? '[' + el.dataset.test + ']' : ''}${el.id ? '#' + el.id : ''}`;
     return `no visible focus ring on ${d}`;
   });
@@ -178,9 +183,21 @@ async function fieldContrast(page) {
     const sel = 'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=color]):not([type=submit]):not([type=button]), select, textarea, [role=combobox]';
     for (const el of document.querySelectorAll(sel)) {
       const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
-      const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+      if (getComputedStyle(el).visibility === 'hidden' || getComputedStyle(el).display === 'none') continue;
       if (el.closest('[hidden],[inert]')) continue;
-      const outside = bgOf(el.parentElement);
+      /* If the control itself paints no boundary or fill, its field wrapper may (a
+         bordered box around a bare input). Use the nearest control-sized ancestor
+         that paints one, at most two levels up. */
+      let box = el;
+      const paints = (n) => { const c = getComputedStyle(n); const b = parseFloat(c.borderBottomWidth) > 0 && c.borderBottomStyle !== 'none' && (parse(c.borderBottomColor) || [0, 0, 0, 0])[3] > 0; const f = (parse(c.backgroundColor) || [0, 0, 0, 0])[3] > 0; return b || f; };
+      if (!paints(el)) {
+        for (let n = el.parentElement, i = 0; n && i < 2; n = n.parentElement, i++) {
+          if (n.getBoundingClientRect().height > r.height + 24) break;
+          if (paints(n)) { box = n; break; }
+        }
+      }
+      const cs = getComputedStyle(box);
+      const outside = bgOf(box.parentElement);
       const fillRaw = parse(cs.backgroundColor) || [0, 0, 0, 0];
       const inside = over(fillRaw, outside);
       const bw = parseFloat(cs.borderBottomWidth) || 0;
@@ -300,4 +317,8 @@ for (const [file, runs] of Object.entries(results.recipes)) {
     if (r.rings?.length) console.log(`        ${k} 2.4.7: ${r.rings.slice(0, 4).join(' | ')}`);
   }
 }
-console.log(`${Object.keys(results.recipes).length - failed}/${Object.keys(results.recipes).length} recipes pass in every ru
+console.log(`${Object.keys(results.recipes).length - failed}/${Object.keys(results.recipes).length} recipes pass in every run.`);
+if (flag('--json') || !files.length) {
+  writeFileSync(path.join(HERE, FLOOR ? 'results-floor.json' : 'results.json'), JSON.stringify(results, null, 2) + '\n');
+}
+process.exit(failed ? 1 : 0);

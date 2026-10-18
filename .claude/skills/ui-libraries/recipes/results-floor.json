@@ -1,5 +1,5 @@
 {
-  "ran": "2026-10-18T19:38:57.555Z",
+  "ran": "2026-10-18T19:59:39.195Z",
   "playwright": "1.62.1",
   "floorShim": true,
   "browsers": {
@@ -67,7 +67,67 @@
         "small": []
       }
     },
+    "command-palette.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      }
+    },
     "dialog.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      }
+    },
+    "feedback-states.html": {
       "chromium": {
         "ok": true,
         "step": null,
@@ -127,7 +187,97 @@
         "small": []
       }
     },
+    "navigation.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      }
+    },
+    "select.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      }
+    },
     "sheet.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      }
+    },
+    "slider.html": {
       "chromium": {
         "ok": true,
         "step": null,
@@ -188,6 +338,36 @@
       }
     },
     "toast.html": {
+      "chromium": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "chromium-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      },
+      "webkit-reduced": {
+        "ok": true,
+        "step": null,
+        "why": null,
+        "errors": [],
+        "small": []
+      }
+    },
+    "toggles.html": {
       "chromium": {
         "ok": true,
         "step": null,

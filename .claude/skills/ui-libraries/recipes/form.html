@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Create your account</title>
+<!--
+  Pattern atlas recipe: FORM (field anatomy + validation + error summary + submit).
+  Source of truth for patterns/form.md section "The recipe".
+  - novalidate + the Constraint Validation API (validity, setCustomValidity, validationMessage)
+  - order inside a field: label, hint, error, control; aria-describedby = "hint error" (error only while shown)
+  - validate on submit first; on blur once the field was edited; on input ONLY to clear an error
+  - error summary on submit: focused (tabindex=-1), heading + one link per error, link focuses the field
+  - submit is never disabled: aria-disabled while busy, second activation ignored
+  - server errors map back to fields through setCustomValidity and stay until the value changes
+  - password: show/hide toggle button (48px, aria-pressed, fixed label), paste allowed, caret kept
+  - 16px controls, 48px targets, --w-accent re-tints, dark, reduced motion, forced colors
+  Runs from file://, no network. Nothing here needs an API newer than iOS 15.0.
+-->
+<style>
+  :root{
+    --w-accent:#9D7FFF;          /* Astra violet. Higher-Self: #6FE2FF. Brotherhood: #E8B84B */
+    --w-on-accent:#0B0B12;       /* all three accents are light: text ON the fill is dark */
+    --w-bg:#0B0B12; --w-surface:#14141F; --w-fg:#ECEAF6; --w-muted:#A9A6BD;
+    --w-line:rgba(236,234,246,.28); --w-bad:#FF8F8F; --w-good:#7BE0A8;
+    color-scheme:dark;
+  }
+  /* [data-world] swap, same component, one variable */
+  [data-world="higher-self"]{ --w-accent:#6FE2FF }
+  [data-world="brotherhood"]{ --w-accent:#E8B84B }
+
+  *{ box-sizing:border-box }
+  html{ -webkit-text-size-adjust:100% }
+  body{ margin:0; background:var(--w-bg); color:var(--w-fg); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif }
+  main{ max-width:480px; margin:0 auto; padding:24px 16px calc(48px + env(safe-area-inset-bottom)) }
+  h1{ font-size:28px; line-height:1.2; margin:0 0 8px }
+  .lede{ color:var(--w-muted); margin:0 0 24px }
+  .vh{ position:absolute!important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0 }
+
+  /* Focus: :focus everywhere, then remove it for mouse-only focus where :focus-visible exists.
+     iOS 15.0 has no :focus-visible (15.4), drops the second rule, and keeps the ring: safe. */
+  :focus{ outline:3px solid var(--w-accent); outline-offset:2px }
+  :focus:not(:focus-visible){ outline:none }
+  input:focus{ outline:3px solid var(--w-accent); outline-offset:2px }   /* text fields always show it */
+  @media (forced-colors:active){ :focus, input:focus{ outline-color:Highlight } }
+
+  /* Error summary */
+  .summary{ border:3px solid var(--w-bad); border-radius:12px; padding:16px; margin:0 0 24px; background:var(--w-surface) }
+  .summary h2{ font-size:20px; line-height:1.3; margin:0 0 8px }
+  .summary ul{ list-style:none; margin:0; padding:0 }
+  .summary a{ display:flex; align-items:center; min-height:48px; padding:4px 0; color:var(--w-bad); font-weight:600; text-decoration:underline; text-underline-offset:3px; touch-action:manipulation }
+  .summary:focus{ outline:3px solid var(--w-fg); outline-offset:3px }
+
+  /* Field anatomy: label, hint, error, control */
+  .field{ margin:0 0 24px; padding-left:0 }
+  .field.has-error{ border-left:4px solid var(--w-bad); padding-left:12px }
+  .field > label, .field > .label{ display:block; font-weight:600; margin:0 0 4px }
+  .opt{ font-weight:400; color:var(--w-muted) }
+  .hint{ color:var(--w-muted); margin:0 0 8px; font-size:15px }
+  .err{ color:var(--w-bad); font-weight:600; margin:0 0 8px; font-size:15px }
+  .err[hidden], .summary[hidden]{ display:none }
+
+  input[type=text], input[type=email], input[type=password]{
+    display:block; width:100%; min-height:48px; padding:10px 14px;
+    font-family:inherit; font-size:16px; line-height:1.25;  /* 16px: no iOS focus zoom */
+    color:var(--w-fg); background:var(--w-surface); border:2px solid var(--w-line); border-radius:12px;
+    -webkit-appearance:none; appearance:none; touch-action:manipulation;
+  }
+  input[aria-invalid="true"]{ border-color:var(--w-bad) }   /* one source of truth: the ARIA state (Pico's idea) */
+
+  /* Password + toggle */
+  .pw{ position:relative }
+  .pw input{ padding-right:84px }
+  .pw button{
+    position:absolute; top:0; right:0; min-width:72px; min-height:48px; height:100%;
+    padding:0 14px; border:0; border-left:2px solid var(--w-line); border-radius:0 12px 12px 0;
+    background:transparent; color:var(--w-fg); font-family:inherit; font-size:16px; font-weight:600; line-height:1; touch-action:manipulation; cursor:pointer;
+  }
+  .pw button[aria-pressed="true"]{ background:var(--w-accent); color:var(--w-on-accent) }
+
+  /* Checkbox: the native input, the 48px target is the wrapping label */
+  .check{ display:flex; align-items:center; gap:12px; min-height:48px; cursor:pointer; touch-action:manipulation }
+  .check input{ width:24px; height:24px; margin:0; flex:none; accent-color:var(--w-accent) }
+  .check input[aria-invalid="true"]{ outline:2px solid var(--w-bad); outline-offset:2px }
+
+  /* Submit: never disabled; aria-disabled while busy */
+  .submit{
+    position:relative; display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    min-height:48px; min-width:48px; padding:0 24px; border:2px solid transparent; border-radius:12px;
+    background:var(--w-accent); color:var(--w-on-accent); font-family:inherit; font-size:16px; font-weight:700; line-height:1; cursor:pointer; touch-action:manipulation;
+  }
+  .submit[aria-disabled="true"]{ cursor:progress; opacity:.85 }
+  .spin{ display:none; width:18px; height:18px; border-radius:50%; border:3px solid currentColor; border-right-color:transparent }
+  .submit[aria-disabled="true"] .spin{ display:inline-block }
+  @media (forced-colors:active){ .submit{ border-color:ButtonText } .summary{ border-color:CanvasText } }
+
+  .status{ min-height:24px; margin:16px 0 0; font-weight:600 }
+  .status.ok{ color:var(--w-good) }
+
+  @media (prefers-reduced-motion:no-preference){
+    input{ transition:border-color .15s ease }
+    .spin{ animation:spin .8s linear infinite }
+  }
+  @keyframes spin{ to{ transform:rotate(360deg) } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Create your account</h1>
+  <p class="lede">All fields are required unless marked optional.</p>
+
+  <!-- Error summary: rendered on submit, focused, one link per error. -->
+  <div class="summary" data-test="summary" id="summary" tabindex="-1" hidden>
+    <div role="alert"><!-- GOV.UK 4.4.0 moved role=alert inside the root: JAWS would not read the whole summary -->
+      <h2 id="summary-title">There is a problem</h2>
+      <ul id="summary-list" data-test="summary-list"></ul>
+    </div>
+  </div>
+
+  <form id="signup" novalidate data-test="form">
+    <div class="field" id="f-name">
+      <label for="name">Full name</label>
+      <p class="err" id="name-error" hidden><span class="vh">Error:</span> <span class="msg"></span></p>
+      <input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false"
+             enterkeyhint="next" required data-test="name">
+    </div>
+
+    <div class="field" id="f-email">
+      <label for="email">Email address</label>
+      <p class="hint" id="email-hint">We'll send a confirmation link here.</p>
+      <p class="err" id="email-error" hidden><span class="vh">Error:</span> <span class="msg"></span></p>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none"
+             spellcheck="false" enterkeyhint="next" required aria-describedby="email-hint" data-test="email">
+    </div>
+
+    <div class="field" id="f-password">
+      <label for="password">Password</label>
+      <p class="hint" id="password-hint">8 characters or more. Pasting from a password manager is fine.</p>
+      <p class="err" id="password-error" hidden><span class="vh">Error:</span> <span class="msg"></span></p>
+      <div class="pw">
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="8"
+               autocapitalize="none" spellcheck="false" enterkeyhint="next" required aria-describedby="password-hint" data-test="password">
+        <button type="button" id="pw-toggle" aria-controls="password" aria-pressed="false" aria-label="Show password" data-test="toggle">Show</button>
+      </div>
+      <p class="vh" id="pw-live" aria-live="polite"></p>
+    </div>
+
+    <div class="field" id="f-company">
+      <label for="company">Company <span class="opt">(optional)</span></label>
+      <p class="err" id="company-error" hidden><span class="vh">Error:</span> <span class="msg"></span></p>
+      <input id="company" name="company" type="text" autocomplete="organization" maxlength="200"
+             enterkeyhint="done" data-test="company">
+    </div>
+
+    <div class="field" id="f-terms">
+      <p class="err" id="terms-error" hidden><span class="vh">Error:</span> <span class="msg"></span></p>
+      <label class="check" for="terms" data-test="terms-label">
+        <input id="terms" name="terms" type="checkbox" value="yes" required data-test="terms">
+        <span>I agree to the terms of service</span>
+      </label>
+    </div>
+
+    <button class="submit" type="submit" data-test="submit"><span class="spin" aria-hidden="true"></span><span class="lbl">Create account</span></button>
+    <p class="status" id="status" role="status" data-test="status"></p>
+  </form>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('signup');
+  var summary = document.getElementById('summary');
+  var list = document.getElementById('summary-list');
+  var status = document.getElementById('status');
+  var submit = form.querySelector('.submit');
+  var BASE_TITLE = document.title;
+  var ORDER = ['name', 'email', 'password', 'company', 'terms'];   // DOM order = summary order
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;                         // type=email alone accepts "a@b"
+
+  /* Our wording per ValidityState flag. Never show the browser's bubble text. */
+  var MSG = {
+    name:     { valueMissing: 'Enter your full name' },
+    email:    { valueMissing: 'Enter your email address',
+                typeMismatch: 'Enter an email address in the correct format, like name@example.com' },
+    password: { valueMissing: 'Enter a password', tooShort: 'Password must be 8 characters or more' },
+    company:  { tooLong: 'Company must be 200 characters or fewer' },
+    terms:    { valueMissing: 'Confirm that you agree to the terms of service' }
+  };
+  var FLAGS = ['valueMissing', 'typeMismatch', 'tooShort', 'tooLong', 'patternMismatch', 'badInput', 'customError'];
+
+  var serverErr = {};     // id -> { value, msg } : stays until the value changes
+  var dirty = {};         // id -> true once the user changed it
+  var busy = false;
+  var submitted = false;  // first submit attempt flips this; blur validation starts after it
+
+  function $(id) { return document.getElementById(id); }
+
+  /* Constraint Validation API + the rules it cannot express, via setCustomValidity. */
+  function validate(el) {
+    var id = el.id, v = el.value, s = serverErr[id];
+    el.setCustomValidity('');                                   // clear first, or it sticks forever
+    if (s && s.value === v) el.setCustomValidity(s.msg);
+    else if (s) delete serverErr[id];
+    if (!el.validity.customError) {
+      if (id === 'email' && v && !el.validity.typeMismatch && !EMAIL.test(v.trim())) el.setCustomValidity(MSG.email.typeMismatch);
+      /* tooShort only fires after a user edit; autofill/programmatic values need the explicit check */
+      if (el.minLength > 0 && v && v.length < el.minLength) el.setCustomValidity(MSG[id].tooShort);
+    }
+    if (el.validity.valid) return '';
+    for (var i = 0; i < FLAGS.length; i++) {
+      var f = FLAGS[i];
+      if (el.validity[f]) return f === 'customError' ? el.validationMessage : (MSG[id][f] || el.validationMessage);
+    }
+    return el.validationMessage;
+  }
+
+  /* Paint one field: aria-invalid + inline error + describedby order "hint error". */
+  function paint(el, msg) {
+    var err = $(el.id + '-error'), hint = $(el.id + '-hint');
+    var ids = [];
+    if (hint) ids.push(hint.id);
+    if (msg) {
+      err.querySelector('.msg').textContent = msg;
+      err.hidden = false;
+      el.setAttribute('aria-invalid', 'true');
+      ids.push(err.id);
+    } else {
+      err.hidden = true;
+      err.querySelector('.msg').textContent = '';
+      el.removeAttribute('aria-invalid');
+    }
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+    else el.removeAttribute('aria-describedby');
+    el.closest('.field').classList.toggle('has-error', !!msg);
+  }
+
+  function hasError(el) { return el.getAttribute('aria-invalid') === 'true'; }
+
+  /* The summary reflects the last submit; entries drop out as they are fixed. */
+  function renderSummary(errors) {
+    list.textContent = '';
+    errors.forEach(function (e) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + e.el.id;
+      a.textContent = e.msg;
+      a.setAttribute('data-for', e.el.id);
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    summary.hidden = errors.length === 0;
+    document.title = errors.length ? 'Error: ' + BASE_TITLE : BASE_TITLE;
+  }
+  function dropFromSummary(id) {
+    var a = list.querySelector('a[data-for="' + id + '"]');
+    if (a) a.parentNode.remove();
+    if (!list.children.length) { summary.hidden = true; document.title = BASE_TITLE; }
+  }
+
+  function showErrors(errors) {
+    renderSummary(errors);
+    summary.focus();                       // moves the screen reader to the heading + list
+  }
+
+  /* Summary links: move focus to the field, keep its label in view (GOV.UK behaviour). */
+  summary.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-for]');
+    if (!a) return;
+    e.preventDefault();
+    var el = $(a.getAttribute('data-for'));
+    var label = form.querySelector('label[for="' + el.id + '"]');
+    var field = el.closest('.field');
+    (field || label || el).scrollIntoView(true);
+    el.focus({ preventScroll: true });
+  });
+
+  /* Timing: blur validates only once the field was edited (or already shows an error). */
+  form.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el.id || !MSG[el.id]) return;
+    dirty[el.id] = true;
+    if (hasError(el) && !validate(el)) { paint(el, ''); dropFromSummary(el.id); }   // live: clear only
+  });
+  form.addEventListener('change', function (e) {          // checkboxes report through change
+    var el = e.target;
+    if (el.type !== 'checkbox') return;
+    dirty[el.id] = true;
+    if (hasError(el) && !validate(el)) { paint(el, ''); dropFromSummary(el.id); }
+  });
+  form.addEventListener('focusout', function (e) {
+    var el = e.target;
+    if (!el.id || !MSG[el.id] || el.type === 'checkbox') return;
+    /* Before the first submit, blur says nothing (GOV.UK: "Do not validate when the user moves away
+       from a field"). After it, a field the user edited re-validates when they leave it. */
+    if (!hasError(el) && !(submitted && dirty[el.id])) return;
+    var msg = validate(el);
+    paint(el, msg);
+    if (!msg) dropFromSummary(el.id);
+  });
+
+  /* Password show/hide: fixed label + aria-pressed, caret kept, focus kept for pointer users. */
+  var pw = $('password'), toggle = $('pw-toggle'), pwLive = $('pw-live');
+  toggle.addEventListener('pointerdown', function (e) {
+    if (document.activeElement === pw) e.preventDefault();   // don't steal focus from the field
+  });
+  toggle.addEventListener('click', function () {
+    var show = toggle.getAttribute('aria-pressed') !== 'true';
+    var hadFocus = document.activeElement === pw;
+    var a = pw.selectionStart, b = pw.selectionEnd;
+    pw.type = show ? 'text' : 'password';
+    toggle.setAttribute('aria-pressed', show ? 'true' : 'false');
+    pwLive.textContent = show ? 'Your password is shown' : 'Your password is hidden';
+    if (hadFocus) pw.focus();
+    if (hadFocus && a != null) { try { pw.setSelectionRange(a, b); } catch (err) { /* type swap edge cases */ } }
+  });
+  function hidePassword() {
+    if (pw.type !== 'password') { pw.type = 'password'; toggle.setAttribute('aria-pressed', 'false'); pwLive.textContent = ''; }
+  }
+
+  /* Simulated server: one rule the client cannot know. */
+  function fakeServer(data) {
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        if (String(data.get('email')).trim().toLowerCase() === 'taken@example.com') {
+          resolve({ ok: false, errors: { email: 'An account with this email address already exists. Sign in instead' } });
+        } else resolve({ ok: true });
+      }, 250);
+    });
+  }
+
+  function setBusy(on) {
+    busy = on;
+    if (on) { submit.setAttribute('aria-disabled', 'true'); submit.querySelector('.lbl').textContent = 'Creating account'; }
+    else { submit.removeAttribute('aria-disabled'); submit.querySelector('.lbl').textContent = 'Create account'; }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;                                       // second tap / Enter while busy: ignored
+    submitted = true;
+    status.textContent = ''; status.className = 'status';
+    var errors = [];
+    ORDER.forEach(function (id) {
+      var el = $(id), msg = validate(el);
+      paint(el, msg);
+      if (msg) errors.push({ el: el, msg: msg });
+    });
+    if (errors.length) { showErrors(errors); return; }
+    renderSummary([]);
+    hidePassword();                                         // never submit with the password on screen
+    var data = new FormData(form);
+    setBusy(true);
+    status.textContent = 'Creating your account';
+    fakeServer(data).then(function (res) {
+      setBusy(false);
+      if (res.ok) {
+        status.className = 'status ok';
+        status.textContent = 'Account created. Check your email for the confirmation link.';
+        return;
+      }
+      status.textContent = '';
+      var mapped = [];
+      ORDER.forEach(function (id) {
+        if (!res.errors[id]) return;
+        var el = $(id);
+        serverErr[id] = { value: el.value, msg: res.errors[id] };
+        var msg = validate(el);
+        paint(el, msg);
+        mapped.push({ el: el, msg: msg });
+      });
+      showErrors(mapped);
+    });
+  });
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "form",
+  "targets48": "button, a, input:not([type=checkbox]), select, label.check",
+  "steps": [
+    {"click": "submit"},
+    {"expect": "focused", "el": "summary"},
+    {"expect": "text", "el": "summary", "contains": "There is a problem"},
+    {"expect": "count", "el": "summary", "selector": "a", "n": 4},
+    {"expect": "attr", "el": "name", "name": "aria-invalid", "value": "true"},
+    {"expect": "attr", "el": "name", "name": "aria-describedby", "value": "name-error"},
+    {"expect": "attr", "el": "email", "name": "aria-invalid", "value": "true"},
+    {"expect": "attr", "el": "email", "name": "aria-describedby", "value": "email-hint email-error"},
+    {"expect": "visible", "el": "css:#email-error"},
+    {"expect": "attr", "el": "password", "name": "aria-describedby", "value": "password-hint password-error"},
+    {"expect": "attr", "el": "terms", "name": "aria-invalid", "value": "true"},
+    {"expect": "attr", "el": "terms", "name": "aria-describedby", "value": "terms-error"},
+    {"expect": "attr", "el": "company", "name": "aria-invalid", "value": null},
+    {"expect": "attr", "el": "submit", "name": "disabled", "value": null},
+    {"click": "css:#summary a[data-for=email]"},
+    {"expect": "focused", "el": "email"},
+    {"type": "taken@example.com", "on": "email"},
+    {"expect": "hidden", "el": "css:#email-error"},
+    {"expect": "attr", "el": "email", "name": "aria-invalid", "value": null},
+    {"expect": "attr", "el": "email", "name": "aria-describedby", "value": "email-hint"},
+    {"expect": "count", "el": "summary", "selector": "a", "n": 3},
+    {"click": "toggle"},
+    {"expect": "attr", "el": "toggle", "name": "aria-pressed", "value": "true"},
+    {"expect": "attr", "el": "password", "name": "type", "value": "text"},
+    {"expect": "attr", "el": "toggle", "name": "aria-label", "value": "Show password"},
+    {"click": "toggle"},
+    {"expect": "attr", "el": "toggle", "name": "aria-pressed", "value": "false"},
+    {"expect": "attr", "el": "password", "name": "type", "value": "password"},
+    {"type": "Kenneth Lionel", "on": "name"},
+    {"type": "correct horse battery", "on": "password"},
+    {"click": "terms-label"},
+    {"expect": "hidden", "el": "css:#terms-error"},
+    {"expect": "hidden", "el": "summary"},
+    {"click": "submit"},
+    {"wait": 400},
+    {"expect": "focused", "el": "summary"},
+    {"expect": "count", "el": "summary", "selector": "a", "n": 1},
+    {"expect": "text", "el": "summary", "contains": "already exists"},
+    {"expect": "attr", "el": "email", "name": "aria-invalid", "value": "true"},
+    {"click": "css:#summary a[data-for=email]"},
+    {"expect": "focused", "el": "email"},
+    {"press": "End", "on": "email"},
+    {"type": ".uk", "on": "email"},
+    {"expect": "attr", "el": "email", "name": "aria-invalid", "value": null},
+    {"click": "submit"},
+    {"wait": 400},
+    {"expect": "text", "el": "status", "contains": "Account created"},
+    {"expect": "hidden", "el": "summary"}
+  ]
+}
+</script>
+</body>
+</html>

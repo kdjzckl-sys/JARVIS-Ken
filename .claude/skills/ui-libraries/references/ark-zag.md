@@ -158,4 +158,6 @@ The verdict is yes, so this section is a **vanilla integration recipe** rather t
 - https://cdn.jsdelivr.net/npm/@zag-js/vanilla@1.46.0/dist/index.mjs · /dist/machine.mjs · /dist/spread-props.mjs
 - https://esm.sh/@zag-js/{vanilla,dialog,tabs,accordion}@1.46.0/es2022/*.bundle.mjs (sizes measured locally)
 - https://zagjs.com/llms.txt · https://zagjs.com/guides/framework-adapters
-- 2026-10-18 re-check: https://registry.npmjs.org/@zag-js/vanilla/latest · /@zag-js/core/latest · /@ark-ui/react/latest (peers, exports, sideEffects) · https://raw.gith
+- 2026-10-18 re-check: https://registry.npmjs.org/@zag-js/vanilla/latest · /@zag-js/core/latest · /@ark-ui/react/latest (peers, exports, sideEffects) · https://raw.githubusercontent.com/chakra-ui/zag/main/packages/machines/ {tabs/src/tabs.connect.ts, tabs/src/tabs.anatomy.ts, dialog/src/dialog.types.ts, dialog/src/dialog.connect.ts, dialog/src/dialog.machine.ts, menu/src/menu.connect.ts, menu/src/menu.machine.ts, listbox/src/listbox.connect.ts, combobox/src/combobox.connect.ts} · https://raw.githubusercontent.com/chakra-ui/ark/main/packages/react/src/components/ {dialog/index.ts, dialog/dialog.ts, dialog/dialog-content.tsx, portal/index.ts}
+- os/altego/MEMORY.md, 2026-10-17 entry (PRISM Zag spike: 23.3 KB gz, .js not .mjs, desktop focus and aria-hidden)
+- Live test: the vanilla dialog page loaded esm.sh `@zag-js/dialog@1.46.0` + `@zag-js/vanilla@1.46.0` in Playwright Chromium (attributes quoted above come from that run)

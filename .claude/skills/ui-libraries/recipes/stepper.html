@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Step 1 of 4: Your name · Intake · Alt. Ego</title>
+<!--
+  Pattern atlas recipe: patterns/stepper.md is the write-up, this file is the source of truth.
+  A 4-step progressive intake (name -> single choice -> 1-5 scale -> review), one question per screen.
+  - Progress = <ol aria-label="Intake progress"> with aria-current="step" on the current item and visually
+    hidden "Completed: / Current: " prefixes (W3C WAI multi-page forms tutorial). Not role=progressbar: a
+    percentage is announced only when reached and can lie under branching; a step list is checkable.
+    The thin bar under it is decorative (aria-hidden) and counts answered questions, never time.
+  - The question is the <h1 tabindex="-1">, with "Step N of 4" inside it; focus moves to it on every step
+    change and document.title leads with "Step N of 4:" (W3C). Errors prefix the title with "Error: ".
+  - Continue validates the CURRENT step only, on submit, never while typing. Failure shows an error summary
+    (role="alert" on an inner element, focused, GOV.UK) with links that focus the field (radios: the first
+    option), plus an inline message per field. Typing only CLEARS an error, it never raises one.
+  - Answers live in one model; Back, hardware back and Edit never lose them (WCAG 2.2 SC 3.3.7). Every
+    change autosaves to localStorage inside try/catch; on reload the intake resumes at the saved step with a
+    banner. Storage off = an honest "not saved" line, the intake still works.
+  - Review: every answer with an Edit button. Edit opens the step in edit mode (Continue = "Save and return
+    to review", Back = "Cancel"), and returns focus to the Edit button that opened it.
+  - One back ladder for the on-screen Back, the simulated hardware back (data-test="hw-back"), Capacitor's
+    backButton and browser back: close the inline confirm -> cancel an edit -> previous step -> exit.
+    History mirrors the model (depth = step index), as in recipes/navigation.html.
+  Floors: nothing here needs more than iOS 15.0. :focus-visible is iOS 15.4, so rings live on :focus and are
+  removed only where :focus-visible parses. :has() is avoided (iOS 15.4): the checked option gets a class
+  from JS. accent-color (iOS 15.4) is cosmetic; below it the radio is the system blue.
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0B0B12;
+    --surface: #14141F;
+    --line: #2A2A3A;
+    --field-line: #8A8AA0;                     /* 5.6:1 on --bg: a field boundary must reach 3:1 (WCAG 1.4.11) */
+    --text: #ECECF4;
+    --muted: #A9A9B8;
+    --bad: #FF9A8F;
+    --on-accent: #0B0B12;                      /* all three world accents are light: text ON them is dark */
+    --w-accent: #6FE2FF;                       /* Higher-Self cyan. Astra: #9D7FFF. Brotherhood: #E8B84B */
+    --w-accent-soft: rgba(111, 226, 255, .10);
+    --ease: cubic-bezier(0.2, 0, 0, 1);        /* M3 standard (material-3.md) */
+    --sa-t: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+    --sa-b: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+    --sa-l: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+    --sa-r: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vh {                                        /* visually hidden, still read */
+    position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 max(16px, var(--sa-r)) calc(24px + var(--sa-b)) max(16px, var(--sa-l)); }
+
+  /* ---------- top: simulated hardware back + progress ---------- */
+  .top { padding-top: calc(8px + var(--sa-t)); }
+  .topbar { display: flex; align-items: center; min-height: 48px; }
+  .topbar .spacer { flex: 1; }
+  .steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .steps li { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; font-weight: 600; text-align: center; }
+  .steps .dot {
+    width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+    border: 2px solid var(--line); font-size: 13px; line-height: 1; color: var(--muted);
+  }
+  .steps li.current { color: var(--text); }
+  .steps li.current .dot { border-color: var(--w-accent); color: var(--w-accent); }
+  .steps li.done .dot { background: var(--w-accent); border-color: var(--w-accent); color: var(--on-accent); }
+  .bar { height: 4px; margin: 12px 0 0; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .bar .fill { display: block; height: 100%; width: 100%; background: var(--w-accent); transform-origin: 0 50%; transform: scaleX(0); transition: transform 240ms var(--ease); }
+
+  /* ---------- banner, error summary ---------- */
+  .banner { margin: 16px 0 0; padding: 12px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+  .banner p { margin: 0 0 8px; }
+  .banner .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .errsum { margin: 16px 0 0; padding: 12px 16px; border: 2px solid var(--bad); border-radius: 14px; }
+  .errsum:focus { outline: none; }             /* a programmatic focus target, not a control */
+  .errsum h2 { margin: 0; font-size: 18px; }
+  .errsum ul { list-style: none; margin: 4px 0 0; padding: 0; }
+  .errsum a { display: flex; align-items: center; min-height: 48px; color: var(--bad); font-weight: 600; text-underline-offset: 3px; touch-action: manipulation; }
+
+  /* ---------- steps ---------- */
+  .step h1 { font-size: 26px; line-height: 1.2; margin: 24px 0 8px; letter-spacing: -.01em; }
+  .step h1:focus { outline: none; }
+  .step h1 .cap { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--w-accent); }
+  .step h1 label { cursor: default; }
+  .lede { margin: 0 0 16px; color: var(--muted); }
+  .err { margin: 0 0 8px; color: var(--bad); font-weight: 700; }
+  .text {
+    display: block; width: 100%; min-height: 52px; padding: 0 14px; margin: 0;
+    font: 18px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;   /* >= 16px: no iOS focus zoom */
+    color: var(--text); background: #101019; border: 1px solid var(--field-line); border-radius: 12px;
+    -webkit-appearance: none; appearance: none; touch-action: manipulation;
+  }
+  .text[aria-invalid="true"] { border: 2px solid var(--bad); }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  fieldset[data-invalid] .opt { border-color: var(--bad); }
+  .opts { display: grid; gap: 8px; }
+  .opt {
+    display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 16px;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
+    cursor: pointer; touch-action: manipulation;
+    transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+  }
+  .opt.is-checked { border-color: var(--w-accent); background: var(--w-accent-soft); }
+  .opt input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--w-accent); }
+  .opt .t { display: block; font-weight: 600; }
+  .opt .d { display: block; font-size: 14px; color: var(--muted); }
+  .scale .row5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .scale .opt { flex-direction: column; justify-content: center; gap: 6px; min-height: 72px; padding: 8px 0; }
+  .scale .n { font-size: 18px; font-weight: 700; }
+  .ends { display: flex; justify-content: space-between; gap: 12px; margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+
+  .review { margin: 0; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+  .review .row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 12px; padding: 8px 8px 8px 16px; }
+  .review .row + .row { border-top: 1px solid var(--line); }
+  .review dt { grid-column: 1; font-size: 13px; color: var(--muted); }
+  .review dd { margin: 0; }
+  .review dd.v { grid-column: 1; font-weight: 600; }
+  .review dd.a { grid-column: 2; grid-row: 1 / span 2; }
+
+  /* ---------- actions ---------- */
+  .actions { display: flex; gap: 12px; margin: 24px 0 0; }
+  .btn {
+    appearance: none; -webkit-appearance: none; margin: 0; font: 600 16px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 48px; min-width: 48px; padding: 0 18px; border-radius: 12px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    color: var(--text); background: transparent; border: 1px solid var(--line); touch-action: manipulation;
+  }
+  .btn.primary { flex: 1; background: var(--w-accent); color: var(--on-accent); border-color: var(--w-accent); }
+  .btn.quiet { border-color: transparent; color: var(--w-accent); padding: 0 8px; }
+  .btn.sim { border-style: dashed; color: var(--muted); font-size: 13px; }
+  .skip { margin: 12px 0 0; }
+  .save { min-height: 1.5em; margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+  .status { min-height: 1.5em; margin: 4px 0 0; font-size: 14px; color: var(--w-accent); }
+  .cheer { margin: 16px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--w-accent-soft); color: var(--text); font-weight: 600; }
+  .cheer.pop { animation: cheer-pop 280ms var(--ease) both; }
+  @keyframes cheer-pop { from { transform: scale(.96); opacity: .3; } }
+
+  /* step entry: short and directional; the harness and the input-block budget both want <= 300ms */
+  .step.enter-fwd  { animation: enter-fwd 220ms var(--ease) both; }
+  .step.enter-back { animation: enter-back 200ms var(--ease) both; }
+  @keyframes enter-fwd  { from { opacity: .3; transform: translateX(16px); } }
+  @keyframes enter-back { from { opacity: .3; transform: translateX(-16px); } }
+
+  /* ---------- focus: :focus first (iOS 15.0-15.3 has no :focus-visible); outline survives forced colors ---------- */
+  .btn:focus, .errsum a:focus, .text:focus, .opt input:focus { outline: 2px solid var(--w-accent); outline-offset: 2px; }
+  .btn:focus:not(:focus-visible), .errsum a:focus:not(:focus-visible) { outline: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .step.enter-fwd, .step.enter-back, .cheer.pop { animation: none; }
+    .bar .fill, .opt { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .steps li.done .dot, .steps li.current .dot { border-color: Highlight; }
+    .steps li.done .dot { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+    .opt.is-checked { border: 2px solid Highlight; }
+    .btn:focus, .errsum a:focus, .text:focus, .opt input:focus { outline-color: Highlight; }
+  }
+</style>
+</head>
+<body data-test="app">
+<div class="wrap">
+
+  <header class="top">
+    <div class="topbar">
+      <span class="spacer"></span>
+      <button type="button" class="btn sim" data-test="hw-back" title="Stands in for Capacitor's backButton event">HW back</button>
+    </div>
+    <ol class="steps" aria-label="Intake progress" data-test="progress">
+      <li data-test="p1"><span class="vh st"></span><span class="dot" aria-hidden="true">1</span><span>Name</span></li>
+      <li data-test="p2"><span class="vh st"></span><span class="dot" aria-hidden="true">2</span><span>Pull</span></li>
+      <li data-test="p3"><span class="vh st"></span><span class="dot" aria-hidden="true">3</span><span>Energy</span></li>
+      <li data-test="p4"><span class="vh st"></span><span class="dot" aria-hidden="true">4</span><span>Review</span></li>
+    </ol>
+    <div class="bar" aria-hidden="true"><span class="fill" data-test="bar"></span></div>
+  </header>
+
+  <main>
+    <div class="banner" data-test="resume" hidden>
+      <div data-part="main">
+        <p data-test="resume-text"></p>
+        <div class="row">
+          <button type="button" class="btn" data-test="resume-ok">Got it</button>
+          <button type="button" class="btn quiet" data-test="restart">Start over</button>
+        </div>
+      </div>
+      <div data-part="confirm" hidden>
+        <p>Erase your answers and start again from step 1?</p>
+        <div class="row">
+          <button type="button" class="btn" data-test="erase">Erase answers</button>
+          <button type="button" class="btn quiet" data-test="keep">Keep my answers</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="errsum" data-test="err-summary" tabindex="-1" hidden>
+      <div role="alert">
+        <h2>There is a problem</h2>
+        <ul data-test="err-list"></ul>
+      </div>
+    </div>
+
+    <form id="intake" novalidate data-test="form">
+      <section class="step" data-step="0" data-test="s1">
+        <h1 tabindex="-1" data-test="h1"><span class="cap">Step 1 of 4</span><label for="f-name">What should we call you?</label></h1>
+        <p class="lede" id="f-name-hint">4 short steps. Answers save on this device as you go, so you can stop and come back.</p>
+        <p class="err" id="f-name-err" data-test="name-err" hidden></p>
+        <input class="text" id="f-name" name="name" type="text" autocomplete="given-name" autocapitalize="words"
+               spellcheck="false" enterkeyhint="next" maxlength="40" required aria-describedby="f-name-hint" data-test="name">
+      </section>
+
+      <section class="step" data-step="1" data-test="s2" hidden>
+        <h1 tabindex="-1" data-test="h2"><span class="cap">Step 2 of 4</span><span id="q-pull">Which pull is strongest for you right now?</span></h1>
+        <p class="lede">Answering as <strong data-echo="name"></strong>. Pick one.</p>
+        <p class="err" id="f-pull-err" hidden></p>
+        <fieldset class="opts" id="fs-pull" aria-labelledby="q-pull" data-test="fs-pull">
+          <label class="opt" data-test="opt-pull-0"><input type="radio" name="pull" id="f-pull-0" value="clarity"><span><span class="t">Clarity</span><span class="d">Knowing what I actually want</span></span></label>
+          <label class="opt" data-test="opt-pull-1"><input type="radio" name="pull" id="f-pull-1" value="discipline"><span><span class="t">Discipline</span><span class="d">Doing it when I don't feel like it</span></span></label>
+          <label class="opt" data-test="opt-pull-2"><input type="radio" name="pull" id="f-pull-2" value="connection"><span><span class="t">Connection</span><span class="d">People who see who I'm becoming</span></span></label>
+          <label class="opt" data-test="opt-pull-3"><input type="radio" name="pull" id="f-pull-3" value="purpose"><span><span class="t">Purpose</span><span class="d">Work that feels like mine</span></span></label>
+        </fieldset>
+      </section>
+
+      <section class="step" data-step="2" data-test="s3" hidden>
+        <h1 tabindex="-1" data-test="h3"><span class="cap">Step 3 of 4 · Optional</span><span id="q-energy">How much energy do you usually bring to the start of a day?</span></h1>
+        <p class="lede">1 is running on empty, 5 is fully charged.</p>
+        <fieldset class="scale" id="fs-energy" aria-labelledby="q-energy" data-test="fs-energy">
+          <div class="row5">
+            <label class="opt" data-test="opt-energy-1"><span class="n">1</span><input type="radio" name="energy" id="f-energy-1" value="1"><span class="vh">running on empty</span></label>
+            <label class="opt" data-test="opt-energy-2"><span class="n">2</span><input type="radio" name="energy" id="f-energy-2" value="2"></label>
+            <label class="opt" data-test="opt-energy-3"><span class="n">3</span><input type="radio" name="energy" id="f-energy-3" value="3"></label>
+            <label class="opt" data-test="opt-energy-4"><span class="n">4</span><input type="radio" name="energy" id="f-energy-4" value="4"></label>
+            <label class="opt" data-test="opt-energy-5"><span class="n">5</span><input type="radio" name="energy" id="f-energy-5" value="5"><span class="vh">fully charged</span></label>
+          </div>
+          <p class="ends" aria-hidden="true"><span>Running on empty</span><span>Fully charged</span></p>
+        </fieldset>
+        <button type="button" class="btn quiet skip" data-test="skip">Skip this question</button>
+      </section>
+
+      <section class="step" data-step="3" data-test="s4" hidden>
+        <h1 tabindex="-1" data-test="h4"><span class="cap">Step 4 of 4</span>Check your answers</h1>
+        <p class="lede">Nothing is sent until you choose "See my reading".</p>
+        <dl class="review" data-test="review">
+          <div class="row"><dt>Name</dt><dd class="v" data-test="r-name"></dd>
+            <dd class="a"><button type="button" class="btn quiet" data-edit="0" data-test="edit-1">Edit<span class="vh"> name</span></button></dd></div>
+          <div class="row"><dt>Strongest pull</dt><dd class="v" data-test="r-pull"></dd>
+            <dd class="a"><button type="button" class="btn quiet" data-edit="1" data-test="edit-2">Edit<span class="vh"> strongest pull</span></button></dd></div>
+          <div class="row"><dt>Energy</dt><dd class="v" data-test="r-energy"></dd>
+            <dd class="a"><button type="button" class="btn quiet" data-edit="2" data-test="edit-3"><span data-part="verb">Edit</span><span class="vh"> energy</span></button></dd></div>
+        </dl>
+      </section>
+
+      <section class="step" data-step="4" data-test="done" hidden>
+        <h1 tabindex="-1" data-test="h-done">You're done</h1>
+        <p class="lede">In the real intake this is where the reading starts. The saved draft on this device has been cleared.</p>
+      </section>
+
+      <p class="cheer" data-test="cheer" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn" data-test="back" hidden>Back</button>
+        <button type="submit" class="btn primary" data-test="next">Continue</button>
+      </div>
+      <p class="save" data-test="save"></p>
+      <p class="status" role="status" data-test="status"></p>
+    </form>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'altego.intake.v1';
+  var REVIEW = 3, DONE = 4, TOTAL = 4;
+  var TITLES = ['Your name', 'Strongest pull', 'Energy', 'Check your answers'];
+  var PULL = { clarity: 'Clarity', discipline: 'Discipline', connection: 'Connection', purpose: 'Purpose' };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var T = function (name) { return $('[data-test="' + name + '"]'); };
+
+  var form = $('#intake');
+  var sections = $$('.step');
+  var nameInput = $('#f-name');
+  var nextBtn = T('next'), backBtn = T('back'), hwBtn = T('hw-back'), skipBtn = T('skip');
+  var summary = T('err-summary'), errList = T('err-list');
+  var saveLine = T('save'), statusLine = T('status'), cheer = T('cheer');
+  var banner = T('resume'), bannerMain = $('[data-part="main"]', banner), bannerConfirm = $('[data-part="confirm"]', banner);
+  var progressItems = $$('.steps li'), fill = T('bar');
+
+  /* ---------------- the model: the only source of truth ---------------- */
+  var model = { step: 0, seen: 0, answers: { name: '', pull: '', energy: '' }, skipped: { energy: false }, editing: null };
+  var confirming = false;
+
+  /* ---------------- storage: per-viewer convenience, every access guarded ---------------- */
+  var store = (function () {
+    try { var t = '__probe'; window.localStorage.setItem(t, t); window.localStorage.removeItem(t); return window.localStorage; }
+    catch (e) { return null; }                 /* private mode, blocked site data, sandboxed file: */
+  })();
+  function clean(s) {                          /* storage is input: validate every field, drop the rest */
+    if (!s || s.v !== 1 || typeof s.step !== 'number' || !s.answers) return null;
+    var a = s.answers;
+    return {
+      step: Math.max(0, Math.min(REVIEW, s.step | 0)),
+      seen: Math.max(0, Math.min(REVIEW, (s.seen | 0))),
+      answers: {
+        name: typeof a.name === 'string' ? a.name.slice(0, 40) : '',
+        pull: PULL.hasOwnProperty(a.pull) ? a.pull : '',
+        energy: /^[1-5]$/.test(a.energy) ? a.energy : ''
+      },
+      skipped: { energy: !!(s.skipped && s.skipped.energy) }
+    };
+  }
+  function load() {
+    if (!store) return null;
+    try { return clean(JSON.parse(store.getItem(KEY) || 'null')); } catch (e) { return null; }
+  }
+  function save() {
+    if (!store) { saveLine.textContent = 'Not saved on this device (storage is off). Your answers stay while this screen is open.'; return; }
+    try {
+      store.setItem(KEY, JSON.stringify({ v: 1, step: model.editing ? REVIEW : model.step, seen: model.seen, answers: model.answers, skipped: model.skipped, at: Date.now() }));
+      saveLine.textContent = 'Saved on this device.';
+    } catch (e) { saveLine.textContent = 'Could not save on this device. Your answers stay while this screen is open.'; }
+  }
+  function forget() { if (store) { try { store.removeItem(KEY); } catch (e) {} } }
+
+  /* ---------------- validation: the current step only ---------------- */
+  function validate(i) {
+    var errs = [];
+    if (i === 0 && !model.answers.name.trim()) errs.push({ key: 'name', field: 'f-name', msg: 'Enter your name' });
+    if (i === 1 && !PULL.hasOwnProperty(model.answers.pull)) errs.push({ key: 'pull', field: 'f-pull-0', msg: 'Choose the pull that is strongest for you right now' });
+    return errs;
+  }
+  function describe(el, id, on) {
+    var ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (x) { return x && x !== id; });
+    if (on) ids.unshift(id);                   /* the error is read first, then the hint */
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
+  }
+  function fieldError(key, msg) {
+    var errEl = $('#f-' + key + '-err');
+    if (!errEl) return;
+    var ctl = key === 'name' ? nameInput : $('#fs-' + key);
+    errEl.textContent = '';
+    if (msg) {
+      var pre = document.createElement('span'); pre.className = 'vh'; pre.textContent = 'Error: ';
+      errEl.appendChild(pre); errEl.appendChild(document.createTextNode(msg));
+      errEl.hidden = false;
+      if (key === 'name') ctl.setAttribute('aria-invalid', 'true'); else ctl.setAttribute('data-invalid', '');
+      describe(ctl, errEl.id, true);
+    } else {
+      errEl.hidden = true;
+      ctl.removeAttribute('aria-invalid'); ctl.removeAttribute('data-invalid');
+      describe(ctl, errEl.id, false);
+    }
+  }
+  function clearErrors() { fieldError('name', ''); fieldError('pull', ''); hideSummary(); }
+  function showSummary(errs) {
+    summary.hidden = false;                    /* reveal first, then fill: insertion into a live alert is what gets read */
+    errList.textContent = '';
+    errs.forEach(function (er) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + er.field; a.textContent = er.msg; a.setAttribute('data-field', er.field); a.setAttribute('data-test', 'err-link');
+      li.appendChild(a); errList.appendChild(li);
+    });
+    document.title = 'Error: ' + titleFor(model.step);
+    summary.focus();                           /* plain focus: scrolls the summary into view on a long step */
+  }
+  function hideSummary() { summary.hidden = true; errList.textContent = ''; }
+
+  /* ---------------- render: idempotent, reads the model ---------------- */
+  function titleFor(i) { return (i === DONE ? 'Done' : 'Step ' + (i + 1) + ' of ' + TOTAL + ': ' + TITLES[i]) + ' · Intake · Alt. Ego'; }
+  function headingOf(i) { return $('h1', sections[i]); }
+  function syncRadios(name) {
+    $$('input[name="' + name + '"]').forEach(function (r) {
+      var on = r.value === model.answers[name];
+      r.defaultChecked = on; r.checked = on;   /* defaultChecked mirrors to the attribute: reload-safe and testable */
+      r.closest('.opt').classList.toggle('is-checked', on);
+    });
+  }
+  function render(dir) {
+    var i = model.step;
+    sections.forEach(function (s) {
+      var on = +s.dataset.step === i;
+      var was = !s.hidden;
+      s.hidden = !on;
+      s.classList.remove('enter-fwd', 'enter-back');
+      if (on && !was && dir) { void s.offsetWidth; s.classList.add(dir === 'back' ? 'enter-back' : 'enter-fwd'); }
+    });
+    progressItems.forEach(function (li, k) {
+      var st = $('.st', li);
+      var done = i === DONE || (k !== i && k < model.seen);
+      li.className = k === i ? 'current' : done ? 'done' : '';
+      st.textContent = k === i ? 'Current: ' : done ? 'Completed: ' : '';
+      if (k === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    var answered = (model.answers.name.trim() ? 1 : 0) + (model.answers.pull ? 1 : 0) + (model.answers.energy || model.skipped.energy ? 1 : 0);
+    fill.style.transform = 'scaleX(' + (i === DONE ? 1 : answered / 3) + ')';
+
+    backBtn.hidden = i === DONE || (i === 0 && !model.editing);
+    backBtn.textContent = model.editing ? 'Cancel' : 'Back';
+    nextBtn.hidden = i === DONE;
+    nextBtn.textContent = model.editing ? 'Save and return to review' : i === REVIEW ? 'See my reading' : 'Continue';
+    skipBtn.hidden = i !== 2;
+    document.title = titleFor(i);
+
+    nameInput.defaultValue = model.answers.name; nameInput.value = model.answers.name;
+    syncRadios('pull'); syncRadios('energy');
+    $$('[data-echo="name"]').forEach(function (n) { n.textContent = model.answers.name.trim() || 'you'; });   /* SC 3.3.7: shown, not re-asked */
+    T('r-name').textContent = model.answers.name.trim() || 'Not answered';
+    T('r-pull').textContent = PULL[model.answers.pull] || 'Not answered';
+    T('r-energy').textContent = model.answers.energy ? model.answers.energy + ' of 5' : model.skipped.energy ? 'Skipped' : 'Not answered';
+    $('[data-part="verb"]', T('edit-3')).textContent = model.answers.energy ? 'Edit' : 'Answer';
+  }
+  function focusEl(el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+
+  /* ---------------- verbs ---------------- */
+  function goTo(i, opts) {
+    opts = opts || {};
+    var prev = model.step;
+    model.step = i;
+    if (i > model.seen && i < DONE) { model.seen = i; milestone(i); } else if (i !== prev) cheer.hidden = true;
+    clearErrors();
+    banner.hidden = true; confirming = false;
+    statusLine.textContent = '';
+    render(i < prev ? 'back' : 'fwd');
+    if (i !== DONE) save();
+    reconcile();
+    if (opts.focus) { opts.focus.focus(); return; }   /* returning to review: back to the Edit button, scrolled into view */
+    window.scrollTo(0, 0);
+    focusEl(headingOf(i));
+  }
+  function milestone(i) {                      /* momentum without guilt: a fact, once, no modal, no sound */
+    var msg = i === 2 ? 'Halfway. Everything so far is saved.' : i === REVIEW ? 'All questions answered. Check them, then see your reading.' : '';
+    if (!msg) { cheer.hidden = true; return; }
+    cheer.textContent = msg; cheer.hidden = false;
+    cheer.classList.remove('pop'); void cheer.offsetWidth; cheer.classList.add('pop');
+  }
+  function next() {
+    var i = model.step;
+    if (i === DONE) return;
+    if (i === REVIEW) {
+      var bad = [0, 1].filter(function (k) { return validate(k).length; });
+      if (bad.length) { goTo(bad[0]); showSummary(validate(bad[0])); return; }   /* only reachable from a hand-edited draft */
+      finish(); return;
+    }
+    var errs = validate(i);
+    errs.forEach(function (er) { fieldError(er.key, er.msg); });
+    if (errs.length) { showSummary(errs); return; }
+    if (i === 2 && !model.answers.energy) model.skipped.energy = true;   /* Continue on an optional step = skip */
+    advance();
+  }
+  function advance() {
+    if (model.editing) { var t = model.editing.trigger; model.editing = null; goTo(REVIEW, { focus: t }); return; }
+    goTo(model.step + 1);
+  }
+  function skip() {
+    model.answers.energy = ''; model.skipped.energy = true;
+    advance();
+  }
+  function startEdit(i, trigger) {
+    var key = ['name', 'pull', 'energy'][i];
+    model.editing = { trigger: trigger, key: key, value: model.answers[key], skipped: model.skipped.energy };
+    goTo(i);
+  }
+  function cancelEdit() {
+    var ed = model.editing; model.editing = null;
+    model.answers[ed.key] = ed.value; model.skipped.energy = ed.skipped;   /* Cancel restores what review showed */
+    goTo(REVIEW, { focus: ed.trigger });
+  }
+  function finish() {
+    model.step = DONE; model.editing = null;
+    forget();                                  /* the draft has done its job; do not leave a name on the device */
+    clearErrors(); cheer.hidden = true;
+    saveLine.textContent = '';
+    render('fwd');
+    reconcile();
+    window.scrollTo(0, 0);
+    focusEl(headingOf(DONE));
+  }
+
+  /* THE back ladder: on-screen Back, hardware back, browser back. Returns what it did. */
+  function back() {
+    if (confirming) { closeConfirm(); return 'overlay'; }
+    if (model.editing) { cancelEdit(); return 'cancel'; }
+    if (model.step === DONE || model.step === 0) return 'exit';
+    goTo(model.step - 1);
+    return 'prev';
+  }
+
+  /* ---------------- resume banner + inline confirm ---------------- */
+  function openConfirm() { confirming = true; bannerMain.hidden = true; bannerConfirm.hidden = false; focusEl(T('keep')); }
+  function closeConfirm() { confirming = false; bannerConfirm.hidden = true; bannerMain.hidden = false; focusEl(T('restart')); }
+  function eraseAll() {
+    forget();
+    model.answers = { name: '', pull: '', energy: '' }; model.skipped = { energy: false }; model.seen = 0; model.editing = null;
+    goTo(0);
+  }
+
+  /* ---------------- history mirror (recipes/navigation.html): entries above the base == back steps ---------------- */
+  var hist = { on: false, H: 0, pending: false, timer: 0 };
+  function depth() { return model.step === DONE ? 0 : model.editing ? REVIEW + 1 : model.step; }
+  function hashFor() { return model.step === DONE ? '#/done' : '#/step-' + (model.step + 1); }
+  function reconcile() {
+    if (!hist.on || hist.pending) return;
+    var d = depth();
+    try {
+      if (d > hist.H) { while (hist.H < d) { hist.H++; history.pushState({ nav: hist.H }, '', hashFor()); } }
+      else if (d < hist.H) {
+        var n = d - hist.H; hist.H = d; hist.pending = true;
+        clearTimeout(hist.timer);
+        hist.timer = setTimeout(function () { hist.pending = false; }, 1000);
+        history.go(n);
+      } else history.replaceState({ nav: hist.H }, '', hashFor());
+    } catch (e) { hist.on = false; }
+  }
+  window.addEventListener('popstate', function (e) {
+    if (!hist.on) return;
+    var i = e.state && typeof e.state.nav === 'number' ? e.state.nav : 0;
+    if (hist.pending) { hist.pending = false; clearTimeout(hist.timer); hist.H = i; reconcile(); return; }
+    if (i < hist.H) {
+      var n = hist.H - i; hist.H = i; hist.on = false;
+      while (n-- > 0) { if (back() === 'exit') break; }
+      hist.on = true;
+    } else hist.H = i;
+    reconcile();
+  });
+
+  /* ---------------- hardware back: Capacitor when native, the button otherwise ---------------- */
+  var Cap = window.Capacitor;
+  var CapApp = Cap && Cap.Plugins && Cap.Plugins.App;
+  var native = !!(CapApp && typeof Cap.isNativePlatform === 'function' && Cap.isNativePlatform());
+  function hardwareBack() {
+    if (back() !== 'exit') return;
+    if (native) { if (typeof CapApp.minimizeApp === 'function') CapApp.minimizeApp(); else CapApp.exitApp(); }
+    else statusLine.textContent = 'At the first step: a native app would minimize here. Your answers stay saved.';
+  }
+  if (native) CapApp.addListener('backButton', function () { hardwareBack(); });
+
+  /* ---------------- wiring ---------------- */
+  form.addEventListener('submit', function (e) { e.preventDefault(); next(); });
+  form.addEventListener('input', function (e) {
+    if (e.target !== nameInput) return;
+    model.answers.name = nameInput.value;
+    if (nameInput.getAttribute('aria-invalid') === 'true' && nameInput.value.trim()) fieldError('name', '');   /* clear, never raise, while typing */
+    save();
+  });
+  form.addEventListener('change', function (e) {
+    var r = e.target;
+    if (r.type !== 'radio') return;
+    model.answers[r.name] = r.value;
+    if (r.name === 'energy') model.skipped.energy = false;
+    if (r.name === 'pull') fieldError('pull', '');
+    syncRadios(r.name);
+    save();
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var link = t.closest('a[data-field]');
+    if (link) { e.preventDefault(); var f = document.getElementById(link.getAttribute('data-field')); if (f) f.focus(); return; }
+    var edit = t.closest('[data-edit]');
+    if (edit) { startEdit(+edit.getAttribute('data-edit'), edit); return; }
+    if (t.closest('[data-test="back"]')) { back(); return; }
+    if (t.closest('[data-test="hw-back"]')) { hardwareBack(); return; }
+    if (t.closest('[data-test="skip"]')) { skip(); return; }
+    if (t.closest('[data-test="resume-ok"]')) { banner.hidden = true; focusEl(headingOf(model.step)); return; }
+    if (t.closest('[data-test="restart"]')) { openConfirm(); return; }
+    if (t.closest('[data-test="keep"]')) { closeConfirm(); return; }
+    if (t.closest('[data-test="erase"]')) { eraseAll(); return; }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && confirming) { e.preventDefault(); closeConfirm(); }
+  });
+
+  /* ---------------- boot: resume where you left off ---------------- */
+  if ('scrollRestoration' in history) { try { history.scrollRestoration = 'manual'; } catch (e) {} }
+  var saved = load();
+  if (saved && (saved.answers.name || saved.answers.pull || saved.answers.energy || saved.skipped.energy)) {
+    model.step = saved.step; model.seen = Math.max(saved.seen, saved.step);
+    model.answers = saved.answers; model.skipped = saved.skipped;
+    T('resume-text').textContent = 'Welcome back. You are on step ' + (model.step + 1) + ' of ' + TOTAL + ', and your earlier answers are still here.';
+    banner.hidden = false;
+  }
+  try {
+    var st = history.state;
+    hist.H = st && typeof st.nav === 'number' ? st.nav : 0;
+    history.replaceState({ nav: hist.H }, '');
+    hist.on = true;
+  } catch (e) { hist.on = false; }
+  render(null);
+  if (!store) save();                          /* say "not saved" up front instead of on the first keystroke */
+  reconcile();
+})();
+</script>
+
+<script type="application/json" id="recipe-test">
+{
+  "pattern": "stepper",
+  "targets48": "button, a, input:not([type=radio]), .opt",
+  "steps": [
+    {"expect": "visible", "el": "s1"},
+    {"expect": "attr", "el": "p1", "name": "aria-current", "value": "step"},
+    {"expect": "hidden", "el": "back"},
+    {"expect": "hidden", "el": "err-summary"},
+    {"click": "next"},
+    {"expect": "visible", "el": "err-summary"},
+    {"expect": "focused", "el": "err-summary"},
+    {"expect": "text", "el": "err-summary", "contains": "Enter your name"},
+    {"expect": "visible", "el": "s1"},
+    {"expect": "attr", "el": "name", "name": "aria-invalid", "value": "true"},
+    {"expect": "text", "el": "css:title", "contains": "Error:"},
+    {"click": "err-link"},
+    {"expect": "focused", "el": "name"},
+    {"type": "Kenneth", "on": "name"},
+    {"expect": "hidden", "el": "name-err"},
+    {"press": "Enter", "on": "name"},
+    {"expect": "hidden", "el": "s1"},
+    {"expect": "visible", "el": "s2"},
+    {"expect": "focused", "el": "h2"},
+    {"expect": "hidden", "el": "err-summary"},
+    {"expect": "attr", "el": "p2", "name": "aria-current", "value": "step"},
+    {"expect": "text", "el": "css:title", "contains": "Step 2 of 4"},
+    {"expect": "text", "el": "s2", "contains": "Kenneth"},
+    {"click": "next"},
+    {"expect": "focused", "el": "err-summary"},
+    {"expect": "visible", "el": "s2"},
+    {"click": "err-link"},
+    {"expect": "focused", "el": "css:#f-pull-0"},
+    {"press": "ArrowDown"},
+    {"expect": "focused", "el": "css:#f-pull-1"},
+    {"expect": "attr", "el": "css:#f-pull-1", "name": "checked", "value": ""},
+    {"click": "opt-pull-2"},
+    {"expect": "attr", "el": "css:#f-pull-2", "name": "checked", "value": ""},
+    {"click": "next"},
+    {"expect": "visible", "el": "s3"},
+    {"expect": "focused", "el": "h3"},
+    {"expect": "attr", "el": "p3", "name": "aria-current", "value": "step"},
+    {"click": "back"},
+    {"expect": "visible", "el": "s2"},
+    {"expect": "focused", "el": "h2"},
+    {"expect": "attr", "el": "css:#f-pull-2", "name": "checked", "value": ""},
+    {"click": "hw-back"},
+    {"expect": "visible", "el": "s1"},
+    {"expect": "focused", "el": "h1"},
+    {"expect": "attr", "el": "name", "name": "value", "value": "Kenneth"},
+    {"expect": "attr", "el": "p1", "name": "aria-current", "value": "step"},
+    {"click": "next"},
+    {"click": "next"},
+    {"expect": "visible", "el": "s3"},
+    {"click": "opt-energy-4"},
+    {"click": "next"},
+    {"expect": "visible", "el": "s4"},
+    {"expect": "focused", "el": "h4"},
+    {"expect": "attr", "el": "p4", "name": "aria-current", "value": "step"},
+    {"expect": "text", "el": "r-name", "contains": "Kenneth"},
+    {"expect": "text", "el": "r-pull", "contains": "Connection"},
+    {"expect": "text", "el": "r-energy", "contains": "4 of 5"},
+    {"click": "edit-2"},
+    {"expect": "visible", "el": "s2"},
+    {"expect": "focused", "el": "h2"},
+    {"expect": "text", "el": "next", "contains": "review"},
+    {"click": "opt-pull-0"},
+    {"click": "hw-back"},
+    {"expect": "visible", "el": "s4"},
+    {"expect": "focused", "el": "edit-2"},
+    {"expect": "text", "el": "r-pull", "contains": "Connection"},
+    {"click": "edit-2"},
+    {"click": "opt-pull-0"},
+    {"click": "next"},
+    {"expect": "visible", "el": "s4"},
+    {"expect": "focused", "el": "edit-2"},
+    {"expect": "text", "el": "r-pull", "contains": "Clarity"},
+    {"click": "edit-1"},
+    {"expect": "visible", "el": "s1"},
+    {"expect": "focused", "el": "h1"},
+    {"click": "next"},
+    {"expect": "visible", "el": "s4"},
+    {"expect": "focused", "el": "edit-1"},
+    {"click": "next"},
+    {"expect": "visible", "el": "done"},
+    {"expect": "focused", "el": "h-done"},
+    {"expect": "hidden", "el": "next"}
+  ]
+}
+</script>
+</body>
+</html>
