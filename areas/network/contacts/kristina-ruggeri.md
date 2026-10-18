@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-05
 first_touch: ""
-planned_first_touch: 2026-09-17
+planned_first_touch: 2026-10-22
 last_touch: ""
-next_touch: 2026-09-17
+next_touch: 2026-10-22
 blocked_by: ""  # CLEARED 2026-09-11 — the unblock condition was already met and nobody cleared the field. Evidence in the "Block cleared" section.
 priority: high
 pirate_overlap: false
@@ -33,6 +33,7 @@ source_urls:
 headline: "Industrials at Argus, and conflicting signals"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Kristina Ruggeri
@@ -140,7 +141,7 @@ hardened into a field, and then got treated as verified because it was written d
 **Unblocking a contact is exactly the moment to re-read her gate fields** — a file that
 has been frozen has also been unaudited.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-17)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-17)
 
 **287 characters**, re-derived today with `len()` against the literal string per
 `les-00004`. Not estimated, not carried from a prior edit. Ceiling is 300 including the note.
@@ -209,11 +210,32 @@ note under her byline, or a second MoneyShow appearance.
 what she actually said, not the queued one above.
 
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-22)
+
+**Channel:** LinkedIn connection note to the verified profile in frontmatter. Kenneth sends it by hand.
+
+```
+Hey Kristina, Argus lists you on Industrials, and your MoneyShow session was Navigating Mixed Signals. I cover Industrials for Seton Hall's student fund as a Math Finance sophomore. Free for a 10-minute call Tue 10/27 or Thu 10/29? I'd ask which data point you trust first on a name.
+```
+
+*Length (len(), 2026-10-15):* 283 characters, 47 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level analyst, 2026-10-15):* MASS 29 / SIGNAL 76 / boilerplate 0% scored alone, 15% across this pass's 27-draft batch / SEND. The COST note is the 10-minute call ask itself, which is the point of this rewrite.
+
+Call days are tied to send date 2026-10-22. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** 'I cover Industrials for Seton Hall's student fund' rests on Kenneth's 10-01 statement (os/career/MEMORY.pending.md: HSF Senior ER Analyst, Industrials); confirm it is still true. The note does not call her Portfolio Manager. Do not assert NYC.
+
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
+
+After sending: `py -3 bin/network/mark_sent.py kristina-ruggeri`. A reply or booked call: `py -3 bin/network/mark_reply.py kristina-ruggeri [--booked]`.
+
 ## Touchpoints
 - 2026-09-30 — **CURRENCY CHECK: STILL-CURRENT, and the FILE was wrong, not the world.** `argusresearch.com/AboutUs/OurPeople.aspx` retrieved 2026-09-30 prints verbatim: 'Kristina covers Industrial stocks for Argus. She is also the Portfolio Manager for the Argus High-Yield and Mid-Cap theme portfolios.' This file's own gate table already quoted that text, yet the 09-11 pass struck the PM half as unsupported. `role:` restored. The draft does not use the PM title and sends as written.
 
 - 2026-08-05 — Sourced by extro from Argus Research's own People page (seat, both portfolio mandates, tenure, prior employer, credentials, all verbatim). **Gated on channel. No contact.**
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. Argus OurPeople bio confirms her, no email; EDGAR 0. flast@argusresearch.com (akelleher@, 2021 filing). Login-gated reports not used.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-17 -> 2026-10-22. Gate: SEND. Nothing sent.
 
 ## ⚠ CORRECTION 2026-08-06 — she is NOT peer-tier, and this file said she was
 
@@ -285,7 +307,7 @@ that each believed they had partly closed it.
 
 - 2026-09-11 — **UNBLOCKED, SEAT CORRECTED, FIRST DRAFT WRITTEN.** `blocked_by: retrieved-channel` cleared against evidence re-retrieved today: the MoneyShow expert page publishes her LinkedIn URL verbatim, and the Argus People page re-confirms Argus itself publishes nothing for anyone. Clearing it immediately exposed a second defect — the `role:` field claimed **Portfolio Manager, Argus High-Yield and Mid-Cap theme portfolios** and **neither retrieved source carries that title**; corrected to **Analyst, Industrial coverage**, which is what MoneyShow and the Argus roster actually print. `next_touch` set to **2026-09-17** — the first date this file has ever carried; it was empty for 37 days and invisible to every queue the board draws. LinkedIn note drafted, **287 ch re-counted with `len()`**, `Hook expiry: NONE`, `Prerequisites to send: NONE`. No contact made.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Industrials at Argus, and conflicting signals
 

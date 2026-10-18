@@ -13,7 +13,7 @@ sourced: 2026-10-04
 first_touch: 2026-08-15
 planned_first_touch: ""
 last_touch: 2026-08-15
-next_touch: 2026-10-14
+next_touch: 2026-10-20
 priority: medium
 pirate_overlap: false
 email: ""
@@ -25,6 +25,7 @@ source_urls:
   - https://www.linkedin.com/in/michael-carswell
   - https://www.shu.edu/news/celebrating-the-seton-hall-university-class-of-2026.html
 queued_at: "2026-10-04"
+crm: st
 ---
 
 # Michael Carswell
@@ -46,8 +47,9 @@ He's a Seton Hall '26 grad at Morgan Stanley in NYC who says SHU alumni walked h
 - 2026-05-05: Kenneth sent the connection request. Accepted 05-06.
 - 2026-08-15: Kenneth's only message, a pitch: "I started something new with a company ... Could you jump on a Zoom call with my trainer and me". No reply. **This is the thread's last word, and the new draft owns it.**
 - 2026-10-04: Entered from the connect queue (move: linkedin_note, give: fomc). Draft below, send 2026-10-14. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): the reset now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 10-14 -> 10-20 (MS: Adeel follow-up 10-15 first). Gate analyst: SEND. Nothing sent.
 
-## Draft: LinkedIn message (existing thread, send Wed 2026-10-14)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below): LinkedIn message (existing thread, send Wed 2026-10-14)
 
 > Hey Michael,
 >
@@ -64,3 +66,24 @@ He's a Seton Hall '26 grad at Morgan Stanley in NYC who says SHU alumni walked h
 ## Notes
 - Also in pirate's `alumni/pipeline.md` (row 829, `lane: recruiting-2027`, "extro drafts, not pirate"). No Hall Street Fund ask attached.
 - Georgia native, came to SHU to play baseball, worked in Athletics; Transportation Manager for the 2025 NCAA Men's Basketball East Regional; Pirate Recognition Award (SHU feature).
+
+## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-10-20)
+
+**Channel:** LinkedIn, existing thread. Kenneth sends by hand.
+**Last real exchange on file:** 2026-08-15, Kenneth's only message: a side-venture Zoom pitch. No reply. The draft names it first.
+
+```
+Hey Michael,
+
+My August note pitched you a side venture. Wrong first message to send another Pirate, so I'm starting over.
+
+You went from running transport for the 2025 East Regional to corporate treasury at Morgan Stanley. I built a 36-year FOMC model and I'm curious how closely treasury tracks the Fed path. Could I call you for 10 minutes Tue 10/27 or Thu 10/29?
+
+Kenneth
+```
+
+*Length (len(), 2026-10-15):* 375 characters, 66 words.
+*Gate, 2026-10-15 (score.py --level analyst): MASS 31 / SIGNAL 94 / boilerplate 0% / SEND.*
+Call days are tied to send date 2026-10-20. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+**Follow-up:** If no reply 7 business days after it actually goes out, one note with something new, then stop. Do not ask him for D'Alessandro or Glory (pirate's rows).
+After sending: `py -3 bin/network/mark_sent.py michael-carswell` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).

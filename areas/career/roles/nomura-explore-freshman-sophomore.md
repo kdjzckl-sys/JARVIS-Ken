@@ -7,6 +7,8 @@ term: Insight programme (Americas)
 class_years: "UNVERIFIED - programme name indicates freshman and sophomore; no first-party eligibility text retrieved"
 eligible: unclear
 location: Americas (New York)
+seat: nyc
+seat_note: "Americas (New York)"
 opens: ""
 closes: ""
 date_confidence: estimated
@@ -109,3 +111,5 @@ spend a fetch on it.**
 - 2026-10-05 — Re-verify attempted: every nomuracampus.tal.net URL (posting 249 and the job board) serves an Oleeo/ALTCHA 'Quick Check Needed' bot gate, even to raw curl. I did not bypass it. nomura.com internship pages list only EMEA Spring Insight (UK) and say Americas SA apps open 'Jan (IB & GM)'. Stays unverified. Kenneth opens posting 249 by hand in a browser (about 1 min) to read eligibility and close date.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (IB + Global Markets program). Kept at unverified. Apply ONLY through: Global Markets.
 - 2026-10-12 — hunter daily: still unverifiable (tal.net bot check); nomura.com lists Insight Programs as EMEA only. Revisit 10-19.
+- 2026-10-16 - hunter (OUTCRY insight sweep #3): the source URL on file (postings/249) is the 2021 edition ('Event Start 3rd March 2021 ... closed to applications'). The live nomuracampus.tal.net board (34 reqs) has only London editions ('2027 - Discover Nomura Programme', deadline 10 Jan 2027). No US edition posted. Stays unverified; the 2021 URL is not evidence of a current program.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Americas (New York)).

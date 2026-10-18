@@ -13,7 +13,7 @@ sourced: 2026-10-02
 first_touch: 2026-03-05
 planned_first_touch: ""
 last_touch: 2026-03-31
-next_touch: 2026-10-23
+next_touch: 2026-10-20
 priority: high
 pirate_overlap: false
 email: ""
@@ -31,6 +31,7 @@ channel_checked: 2026-10-02
 source: kenneth
 source_urls: []
 queued_at: "2026-10-02"
+crm: st
 ---
 
 # Nicholas Nelson
@@ -45,6 +46,7 @@ He is the only person in Kenneth's export who actually **dialed Kenneth's phone*
 - 2026-03-31 19:57 — Kenneth asked to switch to phone; Nicholas agreed; Kenneth sent his number.
 - 2026-03-31 23:01 — **Nicholas: "Hey just gave you a call. Feel free to call back once your available."** Last message in the thread. **Kenneth owes the callback: 185 days.**
 - 2026-10-02 — Entered by extro from the gone-quiet ledger (warm thread that was outside the CRM). Re-open drafted below for 2026-10-23. Nothing sent.
+- 2026-10-15 — Call-push check (OUTCRY dispatch): the 10-04 draft already asks for a call (Tue 10/27 at 7:30, his own after-7 window); text unchanged. Send 10-23 -> 10-20. Nothing sent.
 
 ## Draft - re-open (LinkedIn, existing thread, send 2026-10-23)
 

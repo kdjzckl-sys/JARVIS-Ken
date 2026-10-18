@@ -7,6 +7,8 @@ term: Summer 2028 (the 2027 requisition is quoted below as the evidence base)
 class_years: "Verbatim on the live 2027 requisition: \"Expected graduation between Winter 2027 – Spring 2028.\" That is class of 2028 — NOT his. His equivalent is the 2028 cycle, whose window would read Winter 2028 – Spring 2029; THAT IS AN INFERENCE FROM A ONE-YEAR STEP, NOT A QUOTE."
 eligible: no
 location: New York, NY — onsite
+seat: nyc
+seat_note: "New York, NY on-site"
 opens: ""
 closes: 2027-10-05
 date_confidence: estimated
@@ -110,3 +112,4 @@ does not exist — would be writing against a guess.
   to reach the career-vector ceiling.** `watch` is driven by the hard zero, not the total.
 - 2026-09-08 — **Both the 2028 graduation window and the 2027-10-05 close are one-year steps and are
   labelled `estimated`.** Neither is a date the Fed has published.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY on-site).

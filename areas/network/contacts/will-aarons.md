@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-06
 first_touch: ""
-planned_first_touch: 2026-09-29
+planned_first_touch: 2026-10-23
 last_touch: ""
-next_touch: 2026-09-29
+next_touch: 2026-10-23
 priority: high
 pirate_overlap: false
 email: ""
@@ -32,6 +32,7 @@ source_urls:
 headline: "Tariff pass-through in NJ small businesses"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Will Aarons
@@ -82,8 +83,10 @@ exact year he is recruiting into full-time seats.
 
 - 2026-08-06 — Sourced by extro from the Liberty Street Economics post (author bio line verbatim, publication date, and the tariff pass-through finding). No contact yet.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. LSE author page /authorship/will-aarons/ (3 posts 2026), no email. Will vs William local part still unresolved; NY Fed first.last seen on Research staff reports.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-29 -> 2026-10-23. Gate: SEND. Nothing sent.
+- 2026-10-15 — NY Fed door check (merge step): `owen-engbretson.md`'s file records the deliberate two-door limit at R&S (Engbretson + this file, distinct topic teams). This file stays an open door, send 2026-10-23, six business days after Engbretson's email. Nothing sent.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-29)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-29)
 
 **Channel:** LinkedIn connection request with note. **286 characters** (limit 300),
 machine-counted 2026-08-06.
@@ -130,6 +133,26 @@ Gildea 08-12, Gormally 08-17, Chizmar 08-18, Kolchin 08-19, Unger 08-24, Mackint
 09-08, Freeman 09-15). The week of 09-28 is the first with room, and it stays a clear
 week clear of Curnutt (10-07).
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-23)
+
+**Channel:** LinkedIn connection note to the verified profile in frontmatter. Kenneth sends it by hand.
+
+```
+Hey Will, your July 9 Federal Reserve piece had ~80% of goods and retail firms passing tariff cost through, NJ/NY/CT hotter than national. I'm a Seton Hall sophomore running an ops firm for NJ small businesses. 10 minutes by phone Tue 10/27 or Thu 10/29 on whether pass-through tracked firm size?
+```
+
+*Length (len(), 2026-10-15):* 296 characters, 49 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level analyst, 2026-10-15):* MASS 30 / SIGNAL 76 / boilerplate 0% scored alone, 20% across this pass's 27-draft batch / SEND. The COST note is the 10-minute call ask itself, which is the point of this rewrite.
+
+Call days are tied to send date 2026-10-23. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** NY Fed one-door rule binds here (five RAs are blocked_by this file). owen-engbretson (NY Fed) is separately scheduled 10-16 by another fork: confirm two NY Fed doors a week apart is intended. No @ny.frb.org address may be constructed. 'an ops firm for NJ small businesses' is Auctus.
+
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
+
+After sending: `py -3 bin/network/mark_sent.py will-aarons`. A reply or booked call: `py -3 bin/network/mark_reply.py will-aarons [--booked]`.
+
 ## Follow-up trigger
 
 **If no reply or accept by 2026-11-03** (5 weeks), send once, only if accepted:
@@ -172,7 +195,7 @@ Nothing by 2026-12-08 → park to 2027-02-02. **Do not send a third message.**
   first-party says he is gone. Recorded because it is a clean example of the surface
   working correctly: **the same bio line that verifies a seat also retires one.**
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Tariff pass-through in NJ small businesses
 

@@ -16,7 +16,8 @@ For each pipeline lead that has NO phone but DOES have a reachable domain (from
 its email) or a URL in its bmw notes:
   1. fetch the firm's own site -- contact/about pages first, they carry the number
   2. extract candidate NANP numbers from the visible text
-  3. reject fax lines, toll-free-only, and out-of-footprint area codes
+  3. reject fax lines, toll-free-only, and area codes not local to the lead's
+     market (see MARKET GATE below)
   4. write the best candidate to the bosch SIDECAR with its source URL
 
 It never writes deals.json (that store is lambo's), never touches a lead that
@@ -49,17 +50,55 @@ SIDECAR = REPO / "areas/auctus/enrich/channels.json"
 UA = "AuctusPipelineBot/1.0 (+contact enrichment; small-volume; business listings only)"
 TIMEOUT = 12
 
-# NJ + NY area codes. The NJ/NY footprint is a standing hard gate, so a number
-# outside these is either a wrong match (a national franchise's HQ line, a
-# directory site's own number) or an out-of-footprint lead. Either way: not ours.
-NJ_NY = {
-    # NJ
-    "201", "551", "609", "640", "732", "848", "856", "862", "908", "973",
-    # NY
-    "212", "315", "332", "347", "363", "516", "518", "585", "607", "631",
-    "646", "680", "716", "718", "838", "845", "914", "917", "929", "934",
-}
+# MARKET GATE (pivot 2026-10-16, Kenneth: whole US, Tri-State primary).
+# The footprint used to be NJ/NY only. It is now the whole US, but the area code
+# still has to be LOCAL TO THE LEAD, because that is what catches a national
+# franchise's HQ line or a directory site's own number:
+#   - lead in a known non-Tri-State state -> only that state's area codes
+#   - lead in NJ/NY/CT, or state unknown  -> only Tri-State area codes
+# Unknown stays Tri-State on purpose: blank-state was how a national directory
+# batch leaked in on 2026-07-31, and a blank lead with a Texas number is far more
+# often a wrong match than a Texas firm.
+_CODES_DOC = json.loads((Path(__file__).with_name("us_area_codes.json")).read_text(encoding="utf-8"))
+US_AREA: dict = _CODES_DOC["codes"]          # "201" -> "NJ"
+US_STATES = set(US_AREA.values())            # 50 states + DC
+TRI_STATE_STATES = {"NJ", "NY", "CT"}
+TRI_STATE = {c for c, s in US_AREA.items() if s in TRI_STATE_STATES}
+NJ_NY = TRI_STATE  # legacy name kept for older callers; it now includes CT
 TOLL_FREE = {"800", "833", "844", "855", "866", "877", "888"}
+
+_STATE_TAG = re.compile(r",\s*([A-Za-z]{2})\b")
+
+
+def lead_state(lead: dict) -> str:
+    """The lead's US state, or "" when it can't be read positively.
+
+    Order: a structured hq_state/state field, then the last ", ST" tag in the
+    subtitle. Free-text notes are NOT scanned (same rule as the cockpit ingest
+    gate): "vs the Austin, TX market" in a note must not re-home an NJ firm.
+    """
+    for key in ("hq_state", "state"):
+        v = str(lead.get(key) or "").strip().upper()
+        if v in US_STATES:
+            return v
+    for m in reversed(_STATE_TAG.findall(str(lead.get("subtitle") or ""))):
+        if m.upper() in US_STATES:
+            return m.upper()
+    return ""
+
+
+def market_tier(state: str) -> str:
+    """'primary' for NJ/NY/CT, 'secondary' for any other US state, 'unknown' if blank."""
+    if not state:
+        return "unknown"
+    return "primary" if state in TRI_STATE_STATES else "secondary"
+
+
+def allowed_codes(state: str = "") -> set:
+    """Area codes a number may carry for a lead in `state` (see MARKET GATE)."""
+    if state and state in US_STATES and state not in TRI_STATE_STATES:
+        return {c for c, s in US_AREA.items() if s == state}
+    return TRI_STATE
 
 # The leading (?<![\d\-.]) is not decoration. Without it the pattern matches
 # INSIDE a long digit run -- a 2.5MB page of listing ids yielded "(296) 556-8130"
@@ -428,9 +467,10 @@ def extract_phones(structured_text: str, tel_text: str, body_text: str = "") -> 
     return out
 
 
-def pick(phones: list) -> tuple:
+def pick(phones: list, state: str = "") -> tuple:
     """
-    -> (digits, note) or (None, reason).
+    -> (digits, note) or (None, reason). `state` is the lead's US state from
+    lead_state(); blank means Tri-State codes only (see MARKET GATE).
 
     Precision beats recall here, and the first version of this function proved
     why. It fell back to toll-free and returned (800) 821-4989 for a small Hudson
@@ -438,31 +478,33 @@ def pick(phones: list) -> tuple:
     firm's. On the same run it returned Douglas Elliman's Manhattan HQ line for a
     NJ office. Both would have been a wasted call and a confused prospect.
 
-    So: NJ/NY area codes ONLY, no toll-free fallback, no fax. A lead we cannot
-    complete is reported as not-found; a lead completed with the wrong number is
-    worse than one left blank, because blank is honest and wrong is expensive.
+    So: area codes local to the lead's market ONLY, no toll-free fallback, no
+    fax. A lead we cannot complete is reported as not-found; a lead completed
+    with the wrong number is worse than one left blank, because blank is honest
+    and wrong is expensive.
     """
     if not phones:
         return None, "no phone pattern on page"
-    local = [(d, f, tel) for d, f, tel in phones if d[:3] in NJ_NY and not f]
+    ok = allowed_codes(state)
+    local = [(d, f, tel) for d, f, tel in phones if d[:3] in ok and not f]
     if not local:
         if any(d[:3] in TOLL_FREE for d, _, _ in phones):
             return None, "only a toll-free number (likely the site vendor's, not the firm's)"
         if all(f for _, f, _ in phones):
             return None, "only fax numbers found"
-        return None, f"found {len(phones)} number(s), none in the NJ/NY footprint"
+        return None, f"found {len(phones)} number(s), none local to the lead's market"
     # Structured data beats a tel: href beats body copy. Each step down is a
     # weaker claim that this number is the firm's main line rather than a
     # number that merely appears on the firm's page.
     for level, why in (
         (2, "declared in the site's own structured data (schema.org telephone)"),
         (1, "tel: link on the firm's own page"),
-        (0, "NJ/NY number on the firm's contact page"),
+        (0, "local number on the firm's contact page"),
     ):
         at_level = [x for x in local if x[2] == level]
         if at_level:
             return at_level[0][0], why
-    return local[0][0], "NJ/NY number on the firm's contact page"
+    return local[0][0], "local number on the firm's contact page"
 
 
 def fetch(url: str, session: requests.Session) -> str:
@@ -588,7 +630,7 @@ def main() -> int:
             except Exception:
                 continue
             struct_t, tel_t, body_t = split_html(html)
-            digits, note = pick(extract_phones(struct_t, tel_t, body_t))
+            digits, note = pick(extract_phones(struct_t, tel_t, body_t), lead_state(lead))
             if digits:
                 used_url = url
                 break

@@ -14,6 +14,7 @@ first_touch: ""
 planned_first_touch: 2026-10-20
 last_touch: ""
 next_touch: 2026-10-20
+crm: st
 priority: high
 pirate_overlap: false
 email: ""
@@ -44,8 +45,9 @@ He's an analyst-tier seat on a markets desk (rates), the tier the README says to
 
 ## Touchpoints
 - 2026-10-04: Sourced by extro (RBC first-party archive + BrokerCheck currency check). Draft below. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-10-20 -> 2026-10-20. Gate: SEND (analyst). Nothing sent.
 
-## Draft: LinkedIn connection note (send Tue 2026-10-20)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below): LinkedIn connection note (send Tue 2026-10-20)
 
 > Hey Izaac, you're on RBC's US rates desk strategy team. I built a walk-forward ordered-logit model of 36 years of FOMC decisions. Where does a desk strategist's Fed call part ways with a model like that? Seton Hall Math Finance sophomore.
 
@@ -53,6 +55,20 @@ He's an analyst-tier seat on a markets desk (rates), the tier the README says to
 - Network: s-and-t. Rung 4 (his seat, named the way RBC prints it). He's never been met, and the note doesn't pretend otherwise.
 - **Check before send:** find his profile. If none exists, RBC is channel-dead and the file parks (per `blake-gwinn.md`). If his profile shows a different rank, update `tier:`.
 - Follow-up trigger: if he accepts and is silent 14 days, send one message with the model link and nothing else. If no accept by 2026-11-20, don't re-request.
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-20)
+
+Same hook (his seat as RBC prints it; no episode cited, none listened to). The Fed-call-versus-model question is now the call's topic. The Kenneth line is reworded so it does not share a sentence with the Hartman and Engbretson drafts in the same push.
+
+```
+Hey Izaac, you're on RBC's US rates desk strategy team. I'm a Seton Hall Math Finance sophomore, and my FOMC model is tested walk-forward across 36 years of meetings. Any chance of a 10-minute call Tue 10/27 or Thu 10/29 on where a desk strategist's Fed call parts ways with a model like that?
+```
+
+*Length (len(), 2026-10-15):* 293 characters, 54 words.
+
+*Gate (score.py --level analyst, 2026-10-15):* MASS 32 / SIGNAL 84 / boilerplate 0% (batch of 24 in this pass: 19%) / SEND.
+
+Call days are tied to send date 2026-10-20. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. Check before send unchanged: find his profile; if none exists RBC parks. Follow-up: if he accepts and is silent 14 days after the send, one message with the model link and nothing else (no re-ask of the call); no re-request if not accepted within 30 days of the send.
 
 ## Notes
 - Episodes on file: "Sticky Core & Right Tails" (2023-05-30), "Higher, Wider, Steeper" (2023-10-10), "Ready, Set, Go - Policy Divergence" (2024-05-28), "Green Light, Yellow Light, Red Light" (2024-06-26), plus a 2025-10-02 appearance. **None has been listened to.** The draft cites none of them.

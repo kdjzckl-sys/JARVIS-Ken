@@ -47,7 +47,12 @@ from _lib import RUBRIC, read_json  # noqa: E402
 # stored rep -- it read the send-me-an-email fold as a perfect engage, because
 # "Okay, what's the best email?" is interrogative, and the reps store was still
 # empty when that was found. v2 is the first instrument any rep is scored on.
-SCORER_VERSION = 2
+SCORER_VERSION = 3
+# v3 (2026-10-17, maverick's audit, fixed at 0 logged reps so no trend mixes
+# instruments): "have her call me back at this number" is a fold; Saturday and
+# Sunday are named days; "thanks for booking" is not a calendar ask; new cues
+# proof-no-clients and free-pilot-ask; a statement with "how" in it ("walk you
+# through how it works") no longer counts as a discovery question.
 
 # =============================================================================
 # LEXICONS
@@ -58,6 +63,7 @@ SCORER_VERSION = 2
 # counts.
 _SPECIFIC_TIME = re.compile(
     r"\b(?:mon|tues?|wed(?:nes)?|thur?s?|fri)(?:day)?\b"
+    r"|\b(?:satur|sun)day\b"  # whole words only: "sat" alone matches "I sat down"
     r"|\b(?:tomorrow|this week|next week)\b\s*(?:at|@)?\s*\d"
     r"|\b\d{1,2}\s*(?::\d{2})?\s*(?:am|pm)\b"
     r"|\b(?:15|20|30|45|10|60)\s*(?:-|\s)?(?:min(?:ute)?s?)\b",
@@ -67,7 +73,9 @@ _CALENDAR_VERB = re.compile(
     # "put it on the calendar", "put fifteen minutes on his calendar". Pinning the
     # literal "it |something " missed the version that names a duration, which is
     # the stronger ask of the two.
-    r"\b(?:put (?:\w+ ){0,4}(?:on|in) (?:the|his|her|their|your) calendar|book|schedul|pencil|"
+    # "book" is forward-looking only: "thanks for booking" / "you booked" are the
+    # free-call frame looking BACK and must not bank a next-step ask (v3).
+    r"\b(?:put (?:\w+ ){0,4}(?:on|in) (?:the|his|her|their|your) calendar|(?<!for )book(?!ed\b)|schedul|pencil|"
     r"lock in|put me down|set (?:something|a time|it) up|"
     r"grab (?:\d+ )?minutes|send (?:you |the |an )?invite|get (?:you |us )?on the calendar)", re.I)
 # A question mark is not a question: "So you're the owner, right?" is a statement.
@@ -109,7 +117,13 @@ _CONCEDE = re.compile(
     r"i'?ll (?:send|email|shoot|fire|get) (?:you |them |it |that )?(?:an? )?"
     r"(?:email|info|something|it|that|over|across|along)|"
     r"i'?ll follow up (?:by|via|with an?) (?:email|note)|"
-    r"send (?:it|that) (?:over|along|across))\b", re.I)
+    r"send (?:it|that) (?:over|along|across)|"
+    # v3: the tape's #1 gatekeeper failure (17/29 left Kenneth's number with the GK)
+    r"(?:have|ask) (?:him|her|them|the owner|\w+) (?:to )?(?:call|ring|get back to) me|"
+    r"(?:call|get back to) me (?:back )?(?:at|on) (?:this|my)|"
+    r"(?:leave|give) (?:you )?my (?:number|cell|info|details|contact)|"
+    r"can (?:you|i) (?:take|leave) a message|"
+    r"pass (?:my|along my) (?:number|info))\b", re.I)
 # Engaging an objection: a question back, a reframe, or a bounded ask. Most real
 # engages are interrogative and are caught by _REAL_QUESTION; this covers the ones
 # that are not -- the bounded challenge and the reframe.
@@ -163,6 +177,10 @@ _OBJECTION_CUES = {
     "think-it-over": re.compile(r"\bthink (?:it over|about it)\b|\b(?:talk to|run it by|check with) (?:my |our )?(?:partner|team|boss|owner)\b|\bsleep on it\b", re.I),
     "tried-ai-already": re.compile(r"\btried (?:chatgpt|ai|copilot|that)\b|\b(?:chatgpt|ai) (?:didn'?t|doesn'?t) (?:work|help)\b|\bburned (?:before|already)\b", re.I),
     "why-pay-for-diagnostic": re.compile(r"\bpay (?:for|just for) (?:a |the )?(?:diagnostic|audit|assessment)\b|\bwhy (?:would i )?pay\b|\bisn'?t (?:that|the (?:diagnostic|audit)) free\b", re.I),
+    # v3 cues (maverick 10-17): Auctus has zero clients, so "who else" is the
+    # likeliest close objection; and the "do it free" ask the pilot policy answers.
+    "proof-no-clients": re.compile(r"\bwho else (?:have|has|do|did) you\b|\bdone this (?:before|for anyone)\b|\b(?:any|got) (?:references?|case stud(?:y|ies)|testimonials?)\b|\b(?:talk|speak) (?:to|with) (?:one of )?your (?:clients|customers)\b|\bhow many clients\b", re.I),
+    "free-pilot-ask": re.compile(r"\b(?:do|try|run) (?:it|this|one|that) (?:for )?free\b|\bfree (?:pilot|trial)\b|\b(?:for|in exchange for) a (?:testimonial|review)\b", re.I),
     "send-me-an-email": re.compile(r"\bsend (?:me |us )?(?:an? )?(?:email|info|something)\b|\bemail (?:me|us|it)\b", re.I),
     "not-interested-flat": re.compile(r"\bnot interested\b|\bno thanks\b|\bwe'?re (?:all )?set\b", re.I),
     "not-right-now": re.compile(r"\bnot (?:right now|at the moment)\b|\bbad time\b|\bcall back later\b", re.I),
@@ -274,10 +292,30 @@ def score_objection_handling(turns):
     return won / len(events), {"events": events, "engaged": won, "total": len(events)}
 
 
+_SENT_SPLIT = re.compile(r"(?<=[.!?;])\s+|\s+(?:--|—)\s+")
+_LEAD_IN = re.compile(r"^(?:so|and|but|okay|ok|right|great|got it|sure)[,\s]+", re.I)
+
+
+def _is_question(turn: str) -> bool:
+    """v3: a turn asks a question when some sentence in it either ends in "?" and
+    is interrogative, or STARTS with an interrogative (spoken transcripts drop the
+    "?"). "Walk you through how it works" contains "how" but asks nothing."""
+    for s in _SENT_SPLIT.split(turn or ""):
+        s = s.strip()
+        if not s:
+            continue
+        head = _LEAD_IN.sub("", s)
+        if s.endswith("?") and _REAL_QUESTION.search(s):
+            return True
+        if _REAL_QUESTION.match(head):
+            return True
+    return False
+
+
 def score_discovery(rep_turns):
     if not rep_turns:
         return 0.0, {"questions": 0, "turns": 0}
-    q = sum(1 for t in rep_turns if _REAL_QUESTION.search(t))
+    q = sum(1 for t in rep_turns if _is_question(t))
     rate = q / len(rep_turns)
     # 50% of turns carrying a real question is a strong discovery call; cap there
     # rather than rewarding an interrogation.

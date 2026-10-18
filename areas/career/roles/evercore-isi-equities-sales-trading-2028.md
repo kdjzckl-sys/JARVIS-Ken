@@ -7,6 +7,8 @@ term: Summer 2028
 class_years: "Verbatim from the live 2028 requisition: \"Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029\" and \"All majors encouraged to apply\". CONFIRMED STATED 2026-09-10 - this was an INFERRED one-year step until today and is now quoted."
 eligible: yes
 location: New York, NY
+seat: nyc
+seat_note: "New York, NY"
 work_mode: in-person
 pay: paid
 pay_note: "Expected Base Salary Range: $115,000 – $115,000 (live 2028 requisition, annualised). work_mode in-person: the requisition names New York and no remote days are recorded in the retrieved text"
@@ -32,6 +34,7 @@ reviewed: 2026-09-12
 sourced: 2026-09-08
 applied: ""
 revisit: ""
+last_verified: 2026-10-16
 ---
 
 # Evercore ISI — Equities: Sales & Trading Summer Intern Program (2028 cycle)
@@ -321,6 +324,7 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
    submit, the slot is spent. Withdrawal does not give it back.
 
 ## Log
+- 2026-10-15 - OUTCRY apply-board pass: re-verified first-party, evercore.tal.net opp 3260 HTTP 200 (rendered this time, no bot check): "Applications open September 9, 2026, and close November 15, 2026"; "graduation date between December 2028 and June 2029"; "Applications will not be reviewed on a rolling basis"; "Students may submit a maximum of two applications".
 - 2026-09-08 — **Sourced first-party and used to correct Kenneth's stated premise.** He believed
   Evercore ISI Summer 2027 applications opened today. Retrieved the actual 2027 ISI requisition
   (HTTP 200): **closed 2026-02-01**, graduation window **"December 2027 and June 2028"**. He was
@@ -399,3 +403,5 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 - 2026-10-05 — Re-verified first-party in OUTCRY insight sweep: opens 2026-09-09, closes 2026-11-15 (stated), grad Dec 2028-Jun 2029. Unchanged. Two-application cap across all Evercore postings still applies. Separately, the 2028 SA Virtual Open Houses (Restructuring 10-09, PCM 10-20, Menlo Tech / PCA 10-28) are invite-only for selected candidates, so no file. The Sophomore Diversity Leadership Summit is not posted this cycle.
 - 2026-10-09 — tal.net opp 3260 re-read: 200; 'Applications open September 9, 2026, and close November 15, 2026'; 'graduation date between December 2028 and June 2029'. 37 days.
 - 2026-10-13 - Paid + 50/25/25 rule (Kenneth, 2026-10-13): work_mode in-person, pay paid ($115,000 base stated on the requisition). Enters apply-queue slot 5: PGIM left as already applied (09-21) and SIG Predictions Cup was killed as unpaid. Close 11-15 last confirmed 10-09; not re-read this pass. No Evercore application found in his SHU Outlook (tal.net), so the two-application Evercore cap is untouched.
+- 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:40 ET re-verify): opp 3260 HTTP 200: "graduation date between December 2028 and June 2029"; "Applications open September 9, 2026, and close November 15, 2026". 30 days.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).

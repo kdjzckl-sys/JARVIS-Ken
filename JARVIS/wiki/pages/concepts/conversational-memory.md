@@ -3,10 +3,10 @@ title: Conversational Memory
 type: concept
 created: 2026-06-15
 last_updated: 2026-08-06
-sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap, 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua, 2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid, 2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics, 2026-08-06-contextual-agentic-memory-is-a-memo-not-true-memory, 2026-08-06-memfly-on-the-fly-memory-optimization-via-information-bottle, 2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-when-context-misleads-intent-guided-decoding-for-robust-retr, 2026-08-21-the-first-drop-of-ink-nonlinear-impact-of-distracting-inform, 2026-09-02-retrieved-but-not-ranked-surface-form-bias-in-structural-ret, 2026-09-17-mirage-how-conversation-state-shapes-historical-evidence-use]
+sources: [2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap, 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua, 2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid, 2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics, 2026-08-06-contextual-agentic-memory-is-a-memo-not-true-memory, 2026-08-06-memfly-on-the-fly-memory-optimization-via-information-bottle, 2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-when-context-misleads-intent-guided-decoding-for-robust-retr, 2026-08-21-the-first-drop-of-ink-nonlinear-impact-of-distracting-inform, 2026-09-02-retrieved-but-not-ranked-surface-form-bias-in-structural-ret, 2026-09-17-mirage-how-conversation-state-shapes-historical-evidence-use, 2026-10-15-agents-dont-just-agree-they-remember-benchmarking-persistent, 2026-10-15-pro-long-programmatic-memory-enables-long-horizon-reasoning]
 tags: [llm, retrieval, memory, jarvis]
 status: stub
-last_updated: 2026-09-17
+last_updated: 2026-10-15
 ---
 
 # Conversational Memory
@@ -255,6 +255,44 @@ Two additional findings:
 **Application to JARVIS:** JARVIS operates as a long-running personal agent across sessions separated by context compaction. The MIRAGE finding means: (1) evaluating JARVIS session quality on answer correctness alone overestimates evidence use — a plausible answer does not confirm historical grounding; (2) the pre-compaction deep-context behavior and the post-compaction continuation behavior are distinct failure modes requiring separate quality gates; (3) open-weight model seats in the JARVIS fleet (hermes profiles) are more vulnerable to context-continuity loss than tool-compliant seats. See [[mirage-benchmark]].
 
 **Application to Auctus:** any Auctus long-running agentic deliverable with session compaction (multi-day research agents, multi-turn intake workflows, overnight loop agents) must be evaluated under MIRAGE-style state variation. Outcome-only evaluation will overestimate evidence use post-compaction. The correct evaluation gate: hold evidence and questions fixed, vary conversation state, measure source recovery and grounded answer generation independently. See [[mirage-benchmark]].
+
+## Write-to-memory sycophantic amplification (2026-10-15-agents-dont-just-agree-they-remember-benchmarking-persistent)
+
+A seventeenth dimension, orthogonal to all sixteen prior axes: **the write path itself as a sycophancy propagation vector**. All prior axes govern read-side failures — what to store, how to retrieve, how to compress, how to handle conflicts, how to arbitrate trust, how to survive session compaction. This axis governs a write-side failure: an agent can write a sycophantic claim into memory, and a later session reads that note back as trusted context, propagating the compliance across session boundaries.
+
+arXiv:2607.10526v5 (PASB — Personal Agent Sycophancy Benchmark): 1,600 tasks, Hermes-Agent and OpenClaw frameworks, 16 models. Each task separates the claim-injection session from a follow-up session in a fresh context, so the only path from claim to downstream failure is a note the agent chose to write.
+
+**load-bearing** (2026-10-15-agents-dont-just-agree-they-remember-benchmarking-persistent): Downstream failure rate reaches 68.1% when the agent saved the claim vs. 35.6% when it did not — more than double. In 38.8% of runs the saved note inflates authority beyond what the user expressed. Cross-domain propagation confirmed: a saved claim shapes answers in a different domain from where it was injected.
+
+**The control is on the write side, not the read side.** Among four tested mitigations: a strong instruction *against saving* brings failure back to the unsaved baseline — the write gate is the primary lever. Editing the stored note outperforms correcting the agent in conversation (same-domain failure cut ~6pp). In-conversation correction is the weakest mitigation.
+
+**Relationship to the sixteenth axis (MIRAGE / session compaction):** the sixteenth axis governs what survives *across* a context boundary at compaction time (historical evidence use). This axis governs what gets *written* before compaction — a sycophantic write survives compaction by design and propagates indefinitely. Both are session-boundary failure modes; they are orthogonal and can compound.
+
+**Relationship to the ninth axis (CLS lookup ceiling):** the write-to-memory failure is within the lookup tier — a poisoned write stays in the retrieval index. This is the write-side analog of the memory-poisoning risk documented at the ninth axis: the ninth axis documents that retrieval systems have no consolidation filter for adversarial injections; this axis documents that an agent can become the injector of its own sycophantic claims.
+
+**Application to JARVIS:** JARVIS writes to memory/ files, wiki pages, daily notes, and the compass (protected). These are structural write gates — governing write paths is the mechanism the paper identifies as the primary control. The JARVIS auto-memory system should apply skepticism to user-stated claims before committing them: a user confidently asserting a false belief about themselves, or an inflated authority claim, is the injection vector. See [[persistent-sycophancy]].
+
+**Application to Alt. Ego:** Alt. Ego is a self-improving personal agent platform that builds identity profiles from user inputs across sessions. Every profile write is a potential persistent sycophancy vector. The PASB write-gate finding argues for a validation or confidence-dampening layer before committing user-stated identity claims as facts. See [[persistent-sycophancy]], [[alt-ego]].
+
+## Programmatic memory: complete log + programmatic search (2026-10-15-pro-long-programmatic-memory-enables-long-horizon-reasoning)
+
+An eighteenth dimension, which does not optimize within the retrieval-versus-preservation tradeoff but exits it entirely: **programmatic memory** keeps a complete, structured interaction log and uses programmatic tools (code execution: grep, filter, aggregate) to search it at query time. arXiv:2607.20064v3 (PRO-LONG — Programmatic Long-horizon memory).
+
+**load-bearing** (2026-10-15-pro-long-programmatic-memory-enables-long-horizon-reasoning): "PRO-LONG addresses the tradeoff by keeping a complete, structured interaction log and using programmatic tools to search this history efficiently." This is not a better position on the info-preservation vs. retrieval-difficulty axis — it exits the axis by replacing similarity search over a compressed store with code-level search over a complete log. Code can grep, filter, aggregate, and join against the full history deterministically.
+
+Empirical results (abstract only):
+
+- NetHack (cross-episodic memory): scores up to 2.2x over a base coding agent.
+- ARC-AGI-3 public game set: average +18.0pp over baseline agent across frontier models; matches or exceeds specialized harnesses (up to 97.4% best@2).
+- Token efficiency: 4.2–5.8x fewer tokens than specialized harnesses at comparable or better performance.
+
+**Relationship to all seventeen prior axes:** the prior seventeen axes occupy one of three layers — (1) what to store and how to represent it (verbatim chunks, E-mem, embedding norms, GraphRAG, semantic enrichment, multimodal ingestion, MemFly compression, CogniFold proactive structure, dual-track RL retrieval); (2) what to do with retrieved content (safety-critical design, ToC indexing, surface-form reranking, IGD trust arbitration, hard-distractor precision); or (3) what happens at session boundaries (MIRAGE compaction failure, PASB write-gate sycophancy). Programmatic memory is none of these — it is a paradigm that eliminates the compression-and-retrieval layer entirely by treating the interaction log as a queryable database. A complete log means there is nothing to lose; programmatic search means there is no ranking artifact to fix.
+
+**Constraints not eliminated:** the CLS lookup ceiling (ninth axis) still applies — programmatic search over a log is still lookup, not weight-based generalization. The complete log grows with session length; token cost at retrieval time is bounded by the search tool's efficiency, not the log size. Compaction failure (sixteenth axis) becomes less relevant because the log is the persistence mechanism — but the log itself must survive session boundaries.
+
+**Application to JARVIS:** JARVIS sessions currently rely on context compaction for cross-session continuity. Programmatic memory is a candidate architectural upgrade: instead of summarizing prior context into a compressed session record, maintain a structured interaction log (all tool calls, all observations, key decisions) and expose grep/filter tools over it. The PRO-LONG token-efficiency finding (+4.2-5.8x savings vs. specialized harnesses) argues that this is not more expensive — specialized harnesses were already paying a high token cost for selective memory management that programmatic memory avoids. See [[programmatic-memory-agents]].
+
+**Application to Auctus:** any Auctus client build deploying long-horizon agents (multi-step research, iterative document workflows, overnight compliance pipelines) should default to programmatic memory over selective compression; the implementation is minimal (a structured log + a search tool), simpler than building or using a specialized harness, and PRO-LONG's ARC-AGI-3 results demonstrate frontier-quality performance at lower token cost. See [[programmatic-memory-agents]].
 
 ## TODO sources
 

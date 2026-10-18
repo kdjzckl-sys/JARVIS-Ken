@@ -7,6 +7,8 @@ term: Spring 2027 cohort
 class_years: "Current undergraduate students (graduating Spring 2027 or after)."
 eligible: yes
 location: Remote
+seat: remote
+seat_note: "remote"
 work_mode: remote
 pay: paid
 pay_note: "NEA will provide each Fellow with a stipend (first-party FAQ; no amount stated)"
@@ -30,6 +32,7 @@ revisit: ""
 ats: "pass (2026-09-30)"
 reviewed: "2026-09-30"
 resume_as_of: 2026-09-30
+last_verified: 2026-10-16
 ---
 
 # New Enterprise Associates — NEA Undergraduate Fellowship
@@ -195,3 +198,6 @@ AI tooling for lower middle-market operations and deal origination. It is the ma
 - 2026-10-04 - re-verified neafellowship.com/faq (WebFetch): "The deadline for submission is Friday, October 16 at 11:59pm PT." Unchanged. 12 days.
 - 2026-10-09 — Re-verified first-party (the page rendered statically today): neafellowship.com reads 'Applications are open until Friday, October 16 at 11:59pm PT'; the FAQ reads 'The deadline for submission is Friday, October 16 at 11:59pm PT', eligibility = current undergraduates at U.S. universities graduating Spring 2027 or after, 'remote for the 2027 cohort', stipend, part-time. 7 days. The Airtable form itself is still unread (JS-rendered).
 - 2026-10-13 - Paid + 50/25/25 rule (Kenneth, 2026-10-13): work_mode remote, pay paid; counts toward the split. Not re-fetched this pass; read from this file's recorded posting text.
+- 2026-10-15 - Re-verified first-party (hunter daily): neafellowship.com HTTP 200, "Applications are open until Friday, October 16 at 11:59pm PT"; FAQ eligibility unchanged ("graduating Spring 2027 or after"). **1 day left.**
+- 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): neafellowship.com HTTP 200 15:30 ET: "Applications are open until Friday, October 16 at 11:59pm PT". Closes TONIGHT. Airtable form re-fetched: questions still render client-side only, not readable without a browser.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (remote).

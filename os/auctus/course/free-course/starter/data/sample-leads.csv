@@ -1,0 +1,13 @@
+lead_id,received_at,source,name,company,email,phone,message,owner,first_touch_at,status
+L-001,2026-10-05 08:12,web form,Sam Rivera,Example Plumbing Co,sam@example.com,555-0101,"Need a quote for a water heater swap, ideally this week",Dana,2026-10-05 09:40,quoted
+L-002,2026-10-05 09:03,phone,Pat Chen,,pat.chen@example.net,555-0102,"Called about pricing, left voicemail",Luis,2026-10-05 16:22,new
+L-003,2026-10-05 11:47,referral,Jordan Lee,Lee Dental Group,jordan@example.org,555-0103,"Referred by Morgan. Want to talk about ongoing maintenance for 3 offices",Dana,2026-10-05 11:58,call booked
+L-004,2026-10-05 13:30,web form,Alex Kim,,alexk@example.com,,"just browsing prices",Luis,,new
+L-005,2026-10-05 19:55,web form,Riley Moore,Moore Property Mgmt,riley@example.com,555-0105,"12 units, recurring work, need someone reliable. Current vendor no-shows.",Dana,2026-10-06 10:05,new
+L-006,2026-10-06 07:41,google ads,Casey Wu,,casey.wu@example.net,555-0106,"Emergency leak in kitchen",Luis,2026-10-06 07:52,won
+L-007,2026-10-06 10:15,web form,Taylor Brooks,Brooks Cafe,taylor@example.org,555-0107,"Grease trap service quote",Dana,2026-10-06 15:30,quoted
+L-008,2026-10-06 12:02,phone,Morgan Diaz,,,555-0108,"Asked if we do weekends",Luis,2026-10-07 09:10,new
+L-009,2026-10-06 22:18,web form,Jamie Fox,,jamie@example.com,555-0109,"Can you send a price for a bathroom remodel estimate?",Dana,2026-10-07 11:45,new
+L-010,2026-10-07 08:30,referral,Drew Patel,Patel Restaurants,drew@example.net,555-0110,"Three locations, want a service contract. Call me.",Dana,2026-10-07 08:41,call booked
+L-011,2026-10-07 14:44,google ads,Avery Scott,,avery@example.org,,"How much for a drain cleaning",Luis,2026-10-08 10:02,new
+L-012,2026-10-07 17:20,web form,Quinn Hall,Hall & Sons HVAC,quinn@example.com,555-0112,"Looking for a plumbing partner for subcontract work",Dana,,new

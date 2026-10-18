@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-08
 first_touch: ""
-planned_first_touch: 2026-09-16
+planned_first_touch: 2026-11-10
 last_touch: ""
-next_touch: 2026-09-16
+next_touch: 2026-11-10
 priority: high
 pirate_overlap: false
 email: ""
@@ -33,6 +33,7 @@ source_urls:
 headline: "Positive funding and the October 2025 unwind"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Jeff Garofano
@@ -83,7 +84,7 @@ buy-side desks, and he will be three years further along.
 
 `s-and-t` — 4–8 week minimum gap. One follow-up maximum, then park.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-16)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-16)
 
 **Channel:** LinkedIn connection request with note. **250 characters** (limit 300),
 machine-counted against the literal string 2026-09-08 (`len()`, not asserted).
@@ -133,13 +134,27 @@ other live NY Fed touch) sits on 09-29, **thirteen days later and in a different
 group**. Two notes into one institution in one week, from one student, is the campaign
 signature `les-00007` exists to prevent.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-11-10)
+
+```
+Hey Jeff, as a NY Fed trading associate you co-wrote June's Liberty Street piece on synthetic stablecoins and positive funding. I'm a Seton Hall Math Finance sophomore. Could I call you for 10 minutes Tue 11/17 or Wed 11/18 on whether the perp basis moved before the Oct 2025 USDe redemptions?
+```
+
+*Length (len(), 2026-10-15):* 293 characters, 51 words. Connection note limit 300.
+
+*Gate (score.py --level associate, 2026-10-15):* MASS 30 / SIGNAL 84 / boilerplate 0% / SEND.
+
+Call days are tied to send date 2026-11-10. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Year is written out ("Oct 2025") per the year-elision fix. No LinkedIn URL on file: name search, confirm the NY Fed. Never use the guessed @ny.frb.org address; the volume-batch email is retired.
+
 ## Follow-up trigger
 
-**If no reply or accept by 2026-10-21** (5 weeks), send once, only if accepted:
+**If no reply or accept 5 weeks after the note actually goes out**, send once, only if accepted:
 
 > Jeff — following up once, then I'll stop. Narrower: would the desk read a negative-funding regime as a liquidity event or a credit event? If the honest answer is "neither, it's a basis trade unwinding," I'd rather hear that and stop over-reading it.
 
-**Nothing by 2026-11-25** — park to 2027-01-25. **Do not send a third message.**
+**Nothing 10 weeks after it goes out** — park for 8 weeks. **Do not send a third message.**
 
 **If he replies:** 24-hour rule. The correct second move is a 15-minute call, not a
 second question.
@@ -148,6 +163,8 @@ second question.
 
 - 2026-09-08 — Sourced by extro. Author bio line, post title, publication date and the funding-condition quote all retrieved first-hand from the Liberty Street Economics post; the page was fetched and the bio line read verbatim rather than taken from a relay. All five gate fields pass. Channel resolved to LinkedIn; no email published, none constructed. Draft staged 2026-09-16. No contact made.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. LSE byline and author page use 'Jeff' (/authorship/jeffrey-garofano/ does not exist); no email. NY Fed first.last seen only on Research Group authors, not Markets Group. Jeff vs Jeffrey local part still unresolved.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 11/17 or Wed 11/18). Old draft retired, not deleted. Send 2026-09-16 -> 2026-11-10. Gate: SEND. Nothing sent.
+- 2026-10-15 — NY Fed door check (merge step): this file is its own Markets Group door (`julian-gonzalez-murphy.md` sits behind it), separate from the R&S pair (Engbretson, Aarons). No `blocked_by`; the 2026-11-10 date keeps it 18 business days after Engbretson's email. Nothing sent.
 
 ## Notes
 
@@ -169,7 +186,7 @@ second question.
   legitimate second touch later. **Do not mention the application in the first note** —
   it converts a peer question into an ask.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Positive funding and the October 2025 unwind
 

@@ -4,9 +4,14 @@
   "_format": "Claude Code permission-rule names. One entry per item, no commas (the list is passed comma-joined to --disallowedTools). mcp__<server> denies every tool of that server; mcp__<server>__* is the wildcard form of the same rule.",
   "deny": [
     "mcp__claude_ai_Higgsfield",
-    "mcp__claude_ai_Higgsfield__*"
+    "mcp__claude_ai_Higgsfield__*",
+    "mcp__claude_ai_Base44",
+    "mcp__claude_ai_Base44__*",
+    "mcp__base44",
+    "mcp__base44__*"
   ],
   "why": {
+    "mcp__claude_ai_Base44": "Ultron gate 2026-10-14 C1. The claude.ai Base44 connector is installed account-wide (seen 2026-10-15) and would load into every headless run. Base44 is interactive-only, from C:\\Users\\lionelke\\base44-lane, and is a Class-A-forbidden processor. mcp__base44 covers the local entry if it is ever registered anywhere a dispatch can reach.",
     "mcp__claude_ai_Higgsfield": "Kenneth banned Higgsfield for the fleet on 2026-06-20 (paid generator, outside the free + commercial-safe stack). Enforced here 2026-10-09: until then the ban lived only in prose, and a headless claude -p keeps the claude.ai connectors."
   }
 }

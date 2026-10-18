@@ -7,6 +7,8 @@ term: Spring/Summer 2027
 class_years: "stated: none on class year. BUT a degree gate IS stated: \"Are pursuing a degree in CS (or equivalent)\" — plus an artifact bar: \"have built something real: a side project people actually used, open source contributions, a previous internship where you shipped.\""
 eligible: yes
 location: New York City
+seat: nyc
+seat_note: "New York City"
 opens: rolling
 closes: rolling
 date_confidence: estimated
@@ -141,3 +143,4 @@ to look first.** Applying to both would also burn the same recruiter twice for n
 - 2026-08-17 — Sibling requisition found and boarded separately:
   `roles/melius-swe-intern-fall-winter-2026.md` (score 59) — Melius is running **two** intern
   reqs and this board had only one.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York City).

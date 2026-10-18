@@ -33,6 +33,7 @@ source_urls:
 headline: "Mester on Fed frameworks, and the front end"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Matthew Raskin
@@ -99,7 +100,7 @@ with anyway and which is what the actual application process is for.
 `s-and-t` — **4–8 week minimum gap, and treat the 8 as the target, not the 4.** He is
 senior. One follow-up maximum, then park.
 
-## Draft — first touch (LinkedIn connection note, send 2026-10-23)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-10-23)
 
 **Channel:** LinkedIn connection request with note. **286 characters** (limit 300),
 machine-counted against the literal string 2026-09-08 (`len()`, not asserted).
@@ -131,6 +132,28 @@ not go.** That is a prerequisite of honesty, not of research.
 month, so the firm is salient, but the note is far enough from any application that it
 cannot read as one.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-23)
+
+**Channel:** LinkedIn connection note to the verified profile in frontmatter. Kenneth sends it by hand.
+
+```
+Hey Matthew, I listened to your Aug 31 Macro MATTers with Loretta Mester on the Fed's inflation frameworks. Second-year Math Finance student at Seton Hall, aiming at rates. Would you take a 10-minute call Tue 10/27 or Thu 10/29 on whether a framework review changes how the front end trades?
+```
+
+*Length (len(), 2026-10-15):* 291 characters, 48 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level md, 2026-10-15):* MASS 29 / SIGNAL 54 / boilerplate 0% scored alone, 19% across this pass's 27-draft batch / REWRITE.
+
+**HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.**
+
+Call days are tied to send date 2026-10-23. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Honesty condition: Kenneth must have listened to the 2026-08-31 Macro MATTers episode; listen first or do not send. Do not mention DB's FIC STS program. Tue 10/27 is FOMC day one: if he offers one slot, take 10/29.
+
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
+
+After sending: `py -3 bin/network/mark_sent.py matthew-raskin`. A reply or booked call: `py -3 bin/network/mark_reply.py matthew-raskin [--booked]`.
+
 ## Follow-up trigger
 
 **If no reply or accept by 2026-11-27** (5 weeks), send once, only if accepted:
@@ -146,6 +169,7 @@ like a pretext.
 ## Touchpoints
 
 - 2026-09-08 — Sourced by extro from Deutsche Bank Research's Expert Voices page; the page was fetched directly and the title and episode name read verbatim rather than taken from a relay. The relay had carried a shortened episode title ("A conversation with Loretta Mester") — the actual printed title adds "on the Fed's inflation frameworks", which is the half the draft's question is built on. All five gate fields pass. Channel resolved to LinkedIn; no personal email published, none constructed. Draft staged 2026-10-23. No contact made.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-10-23 -> 2026-10-23. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
 ## Notes
 
@@ -173,7 +197,7 @@ like a pretext.
   campus event — again hunter's item, recorded here because it changes what this
   relationship can and cannot do.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Mester on Fed frameworks, and the front end
 

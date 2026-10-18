@@ -2,11 +2,13 @@
 employer: Aquatic Capital Management LLC
 role: "Quantitative Researcher, Intern (Summer 2027)"
 lane: ai
-status: watch
+status: killed
 term: "Summer 2027"
 class_years: '"Active student pursuing a BS, MS, or PhD in mathematics, statistics, machine learning, physics, computer science, or other scientific disciplines with an expected graduation date between Fall 2027 and Summer 2028."'
 eligible: no
 location: "Chicago; London"
+seat: out
+seat_note: "Chicago, IL / London"
 opens: 2026-07-29
 closes: ""
 date_confidence: stated
@@ -24,7 +26,8 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-09
 applied: ""
-revisit: 2027-07-15
+revisit: ""
+drop_reason: "location (Kenneth 10-16, NY only): seat is Chicago, IL / London"
 ---
 
 # Aquatic Capital Management LLC — Quantitative Researcher, Intern (Summer 2027)
@@ -48,3 +51,4 @@ None this pass. The small-firm-2027 run built packets only for the eligible-as-w
 ## Log
 
 - 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep, AI/ML bucket (Greenhouse aquaticcapitalmanagement 8489186002, first-party). Watch; revisit 2027-07-15.
+- 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Chicago, IL / London per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.

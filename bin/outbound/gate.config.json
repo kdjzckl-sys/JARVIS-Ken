@@ -1,14 +1,17 @@
 {
   "_comment": "Auctus outbound send gate config. The gate is FAIL-CLOSED: null values below deny every batch until they are filled in with real values. Do not invent them.",
 
-  "sender_identity": "kenneth.lionel73@gmail.com",
-  "_sender_identity_help": "The verified sending mailbox, set by Kenneth 2026-08-23. This is a consumer gmail.com account, which means: (a) SPF/DKIM/DMARC are Google's and already correct — there is no DNS work and no warmup period; (b) there is NO custom domain to burn, but also no domain to insulate the account — a spam-complaint pattern puts THIS mailbox at suspension risk, not a throwaway subdomain. Keep volume low and personalization real. MUST NOT be astanwa@gmail.com (a friend's account, see memory project_connectors_own_identity).",
+  "sender_identity": "kenneth@auctussystemsops.com",
+  "_sender_identity_help": "The verified sending mailbox. Moved 2026-10-15 from kenneth.lionel73@gmail.com to the Google Workspace mailbox on auctussystemsops.com (decisions/2026-10-15-auctus-sender-workspace-warmup.md). MX, SPF and Google DKIM are live; DMARC must be added in Cloudflare before the first send. This is a NEW mailbox on the company's primary domain: a complaint spike hurts the portal and client mail on the same domain, so volume ramps slowly (see daily_cap). send_cdp refuses a batch unless the profile's Gmail is signed in as exactly this address. MUST NOT be astanwa@gmail.com (a friend's account, see memory project_connectors_own_identity).",
+
+  "sender_profile": "kenneth-auctus",
+  "_sender_profile_help": "browser-use Chrome profile slug (C:\\Users\\lionelke\\browser-use-agent\\profiles\\<slug>) that send_cdp launches. Kenneth signs it in once with: python run.py --login kenneth-auctus. Deliberately NOT in any access list in profiles.json, so no fleet agent can drive it through run.py (Ultron R-1).",
 
   "physical_address": null,
   "_physical_address_help": "REQUIRED before anything sends. Valid physical postal address, mandated in every commercial email by CAN-SPAM (15 U.S.C. 7704). The gate denies any message whose body does not contain this exact string. A PO box or registered-agent address is acceptable and is the right call here — do not publish a dorm address to 245 strangers.",
 
-  "daily_cap": 25,
-  "_daily_cap_help": "Hard ceiling on live-authorized sends per UTC day, counted from audit.jsonl. Consumer Gmail's own quota is ~500 recipients/day, so this cap is not about the quota — it is about the complaint rate that gets a personal Google account suspended. 25/day of genuinely personalized mail reads as a person working a list; 200/day reads as a tool.",
+  "daily_cap": 10,
+  "_daily_cap_help": "Hard ceiling on live-authorized sends per UTC day, counted from audit.jsonl. Warmup cap for the new Workspace mailbox, set by Kenneth 2026-10-15: 5-10/day until the warmup review in the decision file, then raise. Workspace's own quota is ~2,000/day, so this cap is about domain reputation and complaint rate, not quota.",
 
   "channel": "email",
   "gate_version": 1

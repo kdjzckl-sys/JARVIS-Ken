@@ -37,6 +37,7 @@ never touch. Single writer per file, no lock protocol needed.
 | `alumni/{pipeline,events,unverified}.md` | pirate only | UI (read-only) |
 | `decisions.json` | UI only | UI, and agents may read for context |
 | `draft-queue.jsonl` | UI only (append) | the CDP Gmail flow |
+| `crm-overrides.json` | UI only | UI, and extro reads before setting `crm:` (see §Multi-CRM) |
 
 ## Read model
 
@@ -48,6 +49,11 @@ YAML frontmatter, all fields present in the live files today:
 name: Michael Gormally
 network: s-and-t          # career: s-and-t | auctus | alt-ego | college
                           # standing: faculty | work | personal   (added 2026-07-30)
+crm: st                   # st | auctus | altego | entrepreneurship   (added 2026-10-15)
+                          # Which CRM's worklist this person is worked from. extro writes it on
+                          # every NEW or touched file; absent on older files, where the board's
+                          # classifier derives it. See §Multi-CRM.
+crm_secondary: []         # optional — other CRM ids this person is also relevant to
 entry: sourced            # sourced | known — which verification gate applied
 how_kenneth_knows: ""     # required when entry: known, "" when sourced
 role: Credit Executive Director, Portfolio Manager and Trader — PGIM Credit
@@ -491,3 +497,61 @@ referral path. Those are the most qualified targets the system produces.
 - **Run strip** — a `hunter` lane. A missed pass makes the sweep stale, and stale is
   indistinguishable from "no new doors" unless the date is on screen. `packets` and
   `submitted` are labelled as such, never as `drafted` — a packet is not a message.
+
+---
+
+## Multi-CRM (added 2026-10-15)
+
+Kenneth's ask: "a multi-crm system, each one should relate to one of these: Entrepreneurship, S&T,
+Auctus, Alt. EGO". `/network` is now four CRMs over ONE parsed snapshot — not four stores. The rail
+opens with a CRM switcher (`?crm=st|auctus|altego|entrepreneurship`, validated server-side in
+`page.tsx`; no or unknown value = `st`, so every older `?desk=` link lands where it did). Inside a CRM:
+Queue, Contacts, Drafts (every draft + the CRM's funnel). S&T alone also carries the Hall Street Fund
+and hunter desks — both are S&T by definition; a CRM-less desk falls back to the queue. Unclassified
+(`?desk=sort`) is CRM-independent.
+
+### One primary per contact
+
+Every contact has at most ONE primary CRM and is worked only from that CRM's queue, so nobody can be
+touched twice from two worklists. Secondary tags are reference only (listed under "Also tagged" on the
+other CRM's roster). Fund invitees from `alumni/pipeline.md` are always S&T and are not reassignable.
+
+### Where an assignment comes from — strongest first
+
+| Source | Written by | Rule |
+|---|---|---|
+| override | UI → `crm-overrides.json` | Kenneth's call. Outranks everything. `crm: null` = held unclassified on purpose. |
+| field | extro → `crm:` frontmatter | One of the four ids. An unknown value is UNCLASSIFIED with the bad value named, never guessed. |
+| lane | extro → `network:` | `s-and-t`→st, `auctus`→auctus, `alt-ego`→altego. |
+| content | derived | `college`/`faculty`/`work`/`personal` only: `campaign: hult-*` → entrepreneurship; founder words in the role's PRIMARY title clause (or startup/accelerator/innovation-center firms) → entrepreneurship; finance-career words → st; both → unclassified. |
+| none | — | No clear signal. Shown under Unclassified for Kenneth to assign. |
+
+The classifier is `lib/network-crm.mjs` (pure, deterministic, no model), pinned by
+`lib/network-crm.test.mjs`. It never force-fits: a wrong CRM puts a person on the wrong worklist under
+the wrong cadence, which is worse than leaving them unassigned.
+
+### `areas/network/crm-overrides.json`
+
+```json
+{
+  "updated": "2026-10-15T14:02:00-04:00",
+  "overrides": {
+    "mark-kuehn": { "crm": "st", "set_at": "2026-10-15", "note": "" },
+    "dorothy-lee": { "crm": null, "set_at": "2026-10-15", "note": "" },
+    "abe-kasbo": { "crm": "auctus", "secondary": ["entrepreneurship"], "set_at": "2026-10-15", "note": "" }
+  }
+}
+```
+
+UI-only writer (`POST /api/network/crm`, cockpit-guarded), atomic temp+rename. Same doctrine as
+`decisions.json`: absent = empty; **present but wrong-shape, unknown id, or unsafe slug key THROWS** —
+syntactic validity is not shape validity. While it is unreadable the board shows classifier-only
+assignments with a warning and every reassign is refused. Its errors live in `snapshot.crm.errors`, NOT
+`snapshot.errors`, so a bad override file never freezes draft verdicts. Override keys naming no contact
+file are kept and reported, never pruned. It never touches contacts, decisions or the queue, and sends
+nothing.
+
+### Hard constraint
+
+12. **The UI never writes `crm:` into a contact file.** extro is the single writer of `contacts/*.md`;
+    the override sidecar is how Kenneth's call is recorded without colliding with an agent pass.

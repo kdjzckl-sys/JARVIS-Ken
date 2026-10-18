@@ -2,11 +2,13 @@
 employer: Kleiner Perkins
 role: Kleiner Perkins Fellows
 lane: founder-edge
-status: open
+status: killed
 term: Summer 2027 (next cycle)
 class_years: "stated: none — 2027 Engineering Fellow posting asks for 'Degree in computer science, engineering, math, physics or other fields related to software engineering' and 'Candidates available to be in the San Francisco Bay Area during their summer internships'; no class year or graduation window"
 eligible: yes                      # on every stated field; Bay Area summer availability is Kenneth's call
 location: San Francisco Bay Area / portfolio company placements
+seat: out
+seat_note: "San Francisco Bay Area ('available to be in the San Francisco Bay Area')"
 opens: ""
 closes: 2027-01-31
 date_confidence: stated
@@ -23,10 +25,11 @@ packet: drafted
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-07
 applied: ""
-revisit: 2026-11-02
+revisit: ""
 reviewed: "2026-10-02"
 resume_as_of: 2026-10-02
 ats: "pass (2026-10-02) - AI FOUNDER, 5/5 hard checks, exit 0, coverage 23.3% (misses are proper nouns, boilerplate, logistics). Posting text: areas/career/postings/kleiner-perkins-engineering-fellow-2027.txt"
+drop_reason: "location (Kenneth 10-16, NY only): seat is San Francisco Bay Area ('available to be in the San Francisco Bay Area')"
 ---
 
 # Kleiner Perkins — Kleiner Perkins Fellows
@@ -156,3 +159,5 @@ for one; rolling review rewards an early cold submission over a late warm one.
 - 2026-10-01 — revisit: **2027 cycle is OPEN — `watch` → `open`, rescored 55 → 72.** `kleinerperkins.com/fellows` now carries an *"Apply Here"* link to `jobs.ashbyhq.com/kleinerperkinsfellows`; KP's Ashby board API lists two postings published 2026-09-19: *"2027 Kleiner Perkins Engineering Fellow"* and *"2027 Kleiner Perkins Design Fellow"* (both *"Bay Area Offices"*). Both state verbatim: *"Applications are now open until 11:59pm PST on January 31. Applications will be reviewed on a rolling basis."* Engineering track asks for *"Experience launching a meaningful product/project from scratch"*, *"Position(s) of influence in campus organization or other programs"*, *"Degree in computer science, engineering, math, physics or other fields related to software engineering"*, *"Candidates available to be in the San Francisco Bay Area during their summer internships"*. No class year stated. `closes: 2027-01-31` (stated; rolling review). Engineering is the fit track; Design is not. **Score 72 ≥ 70 — a packet is owed; flagged, not written this pass.** `revisit: 2026-10-15`.
 - 2026-10-02 - Ashby posting re-verified (published 2026-09-19, 'open until 11:59pm PST on January 31', rolling review). **Packet built** (AI FOUNDER, ATS PASS). Gate only Kenneth can clear: Bay Area summer availability. Fresh-context reviewer pass run; outcome logged below.
 - 2026-10-02 - reviewer: no unsupported numbers (all 7 checked against content.py); fixed 2 overreaches ("eight systems for my own companies" - the 8 include WOW internship builds and JARVIS; "defended" Merck -> "pitched"), reattributed 970+ to the pipeline not the gate, rewrote the influence answer's dead opening, added Alt. Ego. Revised once, shipped.
+- 2026-10-15 - Re-verified first-party via Ashby posting API: "Applications are now open until 11:59pm PST on January 31". 108 days.
+- 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is San Francisco Bay Area ('available to be in the San Francisco Bay Area') per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.

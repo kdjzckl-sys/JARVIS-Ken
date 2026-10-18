@@ -13,6 +13,7 @@ first_touch: ""
 planned_first_touch: 2026-10-16
 last_touch: ""
 next_touch: 2026-10-16
+crm: st
 priority: medium
 pirate_overlap: false
 email: ""
@@ -46,7 +47,7 @@ source_urls:
 
 `kevin-mcpartland.md` sets no one-door rule, and its first touch has never gone out. She goes first because the junior seat answers and the head doesn't (README §`s-and-t`). McPartland's file stays as is. If she replies, his 12-15 note can cite her name only with her OK. **Inherited constraint (from mcpartland.md):** never claim Kenneth read a paywalled Greenwich report. The draft says she *wrote* the study, which the public page proves. It does not say he read it.
 
-## Draft: LinkedIn connection note. Send Fri 2026-10-16.
+## Draft (retired 2026-10-15, superseded by the call-ask draft below): LinkedIn connection note. Send Fri 2026-10-16.
 
 > Hey Audrey, you wrote Greenwich's July study on how OMS providers stand out in fixed income. I'm a Math Finance sophomore at Seton Hall aiming for S&T. What separates the OMS a credit desk keeps from the one it rips out?
 
@@ -56,6 +57,21 @@ source_urls:
 - Follow-up trigger: if she accepts and doesn't reply within 10 business days, send one followup-t1 that names one concrete takeaway from the report's public summary. Then stop. Cadence floor is 4 weeks for any further touch.
 - **Gate (file mode, `cli.py score <slug>.txt --level analyst`, 2026-10-11): MASS 5 / SIGNAL 74, SEND.** The anchor matched on the report title.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-16)
+
+Same hook (sole author, 2026-07-14 OMS study, public page). Still does not claim Kenneth read the paywalled report. The keep-or-rip-out question is now the topic of the call.
+
+```
+Hey Audrey, you wrote Greenwich's July study on how OMS providers stand out in fixed income. I study Math Finance at Seton Hall, aiming for S&T. Could you give me 10 minutes, Tue 10/20 or Wed 10/21, by phone? I'd like to hear what separates the OMS a credit desk keeps from the one it rips out.
+```
+
+*Length (len(), 2026-10-15):* 294 characters, 57 words.
+
+*Gate (score.py --level analyst, 2026-10-15):* MASS 30 / SIGNAL 84 / boilerplate 0% (batch of 24 in this pass: 14%) / SEND.
+
+Call days are tied to send date 2026-10-16. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. Follow-up trigger above stands.
+
 ## Touchpoints
 - 2026-10-11: Sourced by extro (daily pass, down-the-desk from McPartland). Draft above. Nothing sent.
 - 2026-10-12: Re-gated in a batch with Sagal, Noei and Torskiy: SEND 74, no shared sentences. Send Fri 10-16 unchanged. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/20 or Wed 10/21). Old draft retired, not deleted. Send 2026-10-16 -> 2026-10-16. Gate: SEND (analyst). Nothing sent.

@@ -1,6 +1,6 @@
 # Unity LA Summit — The Journey (Nov 19–20, 2026)
 
-Built 2026-10-11 from copy supplied for Ken. One template, two 2-page US Letter decks:
+Built 2026-10-11 from copy supplied for Ken. One template, two US Letter decks (sponsor 3 pp, student 2 pp):
 
 | Variant | For | PDF (also copied to `Downloads/`) |
 |---|---|---|
@@ -10,6 +10,16 @@ Built 2026-10-11 from copy supplied for Ken. One template, two 2-page US Letter 
 Page 1 is the cover (a widescreen still with a title card) over two compact schedule columns.
 Page 2 is "Sponsor the Next Chapter" with the five tiers (sponsor deck), or "Your journey starts
 here" with the takeaways and a photo strip (student deck).
+
+**Sponsor page 3, "Sponsorship in Detail"** (Kenneth, 2026-10-16: more detail on what each tier entails),
+is a proposed benefits-by-level matrix: both days, Thursday's dinner, Friday's summit, and after. The
+supplied copy gives one line per tier, so **every cell is a proposal, not Unity copy**. That covers the dinner
+seats (10/8/6/4/2), the recruiting tables, the At the Table host counts, the named segments (Executive
+Conversation for Leadership, Pathway to Greatness Workshop for Career Pathways) and the report. The page is
+labelled "Proposed" and keeps the keynote and the Netflix/Lionsgate/Amazon recruiter panel out of the
+benefits. The closing end card moved from p2 to p3, and p2's still grew into the space. Photo: the real Unity
+Soho House panel frame. There's no corner eyebrow, because it collided with the projector text. `build.py`
+`PAGES` sets the count per variant.
 
 ## Rebuild
 
@@ -65,6 +75,10 @@ The supplied copy is used verbatim. Only case and list punctuation were restyled
   is the opening's *Behind every breakthrough…*, and the closer is *Talent deserves a way forward*.
 
 ## Open before sending
+
+- [ ] **John signs off on every p3 cell** before a sponsor sees it. Check especially whether Soho House can
+      fit four or more sponsor recruiting tables beside Netflix, Lionsgate and Amazon, and whether Amazon
+      Studios, as dinner host, will allow a table of 10 for another Presenting brand.
 
 - [ ] The student photos are Unsplash stock, not Unity students. Real Unity student photos would
       beat them; swap them in `prep_photos.py`.

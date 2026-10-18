@@ -16,6 +16,7 @@ import {
   parseAlumniUnverified,
   parseContact,
   parseEvents,
+  parseFrontmatter,
   parseRunState,
   researchRefusal,
   slugFromFilename,
@@ -29,6 +30,18 @@ import {
   type RunState,
   type UnverifiedRow,
 } from "./network-parse.mjs";
+import {
+  CRM_IDS,
+  classifyContact,
+  isCrmId,
+  parseOverrides,
+  resolveCrm,
+  type CrmAssignment,
+  type CrmClassification,
+  type CrmId,
+  type CrmOverridesFile,
+  type CrmSource,
+} from "./network-crm.mjs";
 
 /**
  * Server-side reader/writer for the network CRM (`areas/network/`).
@@ -64,6 +77,9 @@ const REL = {
   // "one writer per file", and career/ has no writer at all.
   decisions: "areas/network/decisions.json",
   draftQueue: "areas/network/draft-queue.jsonl",
+  // Which of the four CRMs Kenneth has put a contact in, when the classifier's
+  // answer is wrong or empty. UI is the only writer — see lib/network-crm.mjs.
+  crmOverrides: "areas/network/crm-overrides.json",
 } as const;
 
 function abs(rel: string): string {
@@ -320,9 +336,73 @@ async function appendDraftQueue(entry: QueueEntry): Promise<void> {
   await fs.appendFile(target, prefix + JSON.stringify(entry) + "\n", "utf8");
 }
 
+// ── crm-overrides.json ────────────────────────────────────────────────────
+
+/**
+ * Read the CRM override sidecar. Same doctrine as `readDecisions`: ABSENT is an
+ * empty store, PRESENT-BUT-UNUSABLE THROWS (bad syntax, wrong shape, or any
+ * record that fails validation — see `parseOverrides`). A torn read is retried;
+ * a shape error is deterministic and is not.
+ */
+export async function readCrmOverrides(): Promise<CrmOverridesFile> {
+  const p = abs(REL.crmOverrides);
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    let text: string;
+    try {
+      text = await fs.readFile(p, "utf8");
+    } catch {
+      return { updated: "", overrides: {} };
+    }
+    if (text.length > 0) {
+      try {
+        return parseOverrides(text);
+      } catch (e) {
+        lastErr = e;
+        if (!(e instanceof SyntaxError)) break;
+      }
+    }
+    await new Promise((r) => setTimeout(r, 25 * (attempt + 1)));
+  }
+  throw new Error(
+    `readCrmOverrides: ${p} is present but unusable — refusing to reset it to {}. ` +
+      `${lastErr instanceof Error ? lastErr.message : String(lastErr)}`,
+  );
+}
+
+async function writeCrmOverrides(file: CrmOverridesFile): Promise<void> {
+  const target = abs(REL.crmOverrides);
+  await fs.mkdir(path.dirname(target), { recursive: true });
+  const tmp = `${target}.tmp-${process.pid}-${writeSeq++}`;
+  await fs.writeFile(tmp, JSON.stringify(file, null, 2) + "\n", "utf8");
+  try {
+    await renameWithRetry(tmp, target);
+  } catch (e) {
+    await fs.unlink(tmp).catch(() => {});
+    throw e;
+  }
+}
+
+/** The fund lane is the Hall Street Fund ask — S&T by definition, not by rule. */
+const FUND_CRM: CrmAssignment = {
+  primary: "st",
+  secondary: [],
+  source: "lane",
+  reason: "Hall Street Fund invitee (pirate, alumni/pipeline.md) — always S&T",
+  classifier: "st",
+  classifierReason: "Hall Street Fund invitee",
+};
+
 // ── read model ────────────────────────────────────────────────────────────
 
 export interface ContactView extends Contact {
+  /**
+   * Which of the four CRMs this contact sits in. `primary: null` = unclassified,
+   * shown in the Unclassified view for Kenneth to assign. Derived on every read
+   * from the file's own fields plus `crm-overrides.json`; never written to the
+   * contact file.
+   */
+  crm: CrmAssignment;
   due: DueState;
   /**
    * Verdicts for THIS contact, keyed by draft index. A contact with two drafts
@@ -444,6 +524,7 @@ function buildFundTargets(pipelineText: string, rows: AlumniRow[]): ContactView[
       },
       decisions: {},
       undecidedDrafts: [],
+      crm: FUND_CRM,
     } as ContactView);
   }
   return out;
@@ -498,6 +579,24 @@ export interface NetworkSnapshot {
    * that warning has to appear to do its job.
    */
   career: CareerView;
+  /**
+   * The multi-CRM roll-up. Counts are over CONTACT FILES only (fund invitees are
+   * always S&T and are counted separately by the fund desk).
+   *
+   * `errors` is deliberately NOT the snapshot's `errors`: a corrupt override file
+   * must refuse override writes, but it has nothing to do with decisions.json and
+   * must not freeze verdicts. While it stands, assignments fall back to the
+   * classifier and the board says so.
+   */
+  crm: {
+    counts: Record<CrmId | "unclassified", number>;
+    sources: Record<CrmSource, number>;
+    overridesUpdated: string;
+    overrideCount: number;
+    /** Override keys naming no contact file (renamed or removed). Kept, never pruned. */
+    orphanOverrides: string[];
+    errors: string[];
+  };
   /** Hard errors (e.g. a corrupt decisions.json). Surfaced, never swallowed. */
   errors: string[];
 }
@@ -512,13 +611,18 @@ export interface NetworkSnapshot {
  * files in a second pass every 20-second poll to get the same bytes would be the
  * only alternative.
  */
-async function readContacts(): Promise<{ contacts: Contact[]; haystacks: ContactHaystack[] }> {
+async function readContacts(): Promise<{
+  contacts: Contact[];
+  haystacks: ContactHaystack[];
+  classes: Map<string, CrmClassification>;
+}> {
   const dir = abs(REL.contactsDir);
+  const classes = new Map<string, CrmClassification>();
   let names: string[];
   try {
     names = await fs.readdir(dir);
   } catch {
-    return { contacts: [], haystacks: [] };
+    return { contacts: [], haystacks: [], classes };
   }
   const contacts: Contact[] = [];
   const haystacks: ContactHaystack[] = [];
@@ -537,8 +641,15 @@ async function readContacts(): Promise<{ contacts: Contact[]; haystacks: Contact
     const parsed = parseContact(slug, text);
     contacts.push(parsed);
     haystacks.push({ slug, name: parsed.name, text });
+    // The classifier reads the raw frontmatter (for `crm:`, `crm_secondary:`,
+    // `campaign:`) — fields the parsed Contact does not carry.
+    const { data } = parseFrontmatter(text);
+    classes.set(
+      slug,
+      classifyContact({ lane: String(data.network ?? ""), role: parsed.role, firm: parsed.firm, data }),
+    );
   }
-  return { contacts, haystacks };
+  return { contacts, haystacks, classes };
 }
 
 /**
@@ -577,7 +688,19 @@ export async function readNetwork(): Promise<NetworkSnapshot> {
       readTextOrEmpty(REL.extroState),
       readTextOrEmpty(REL.pirateState),
     ]);
-  const { contacts, haystacks } = roster;
+  const { contacts, haystacks, classes } = roster;
+
+  // CRM overrides. Unreadable -> classifier-only assignments, a visible error in
+  // `crm.errors`, and the override write path refuses. Never a silent {}.
+  const crmErrors: string[] = [];
+  let overridesFile: CrmOverridesFile = { updated: "", overrides: {} };
+  try {
+    overridesFile = await readCrmOverrides();
+  } catch (e) {
+    crmErrors.push(
+      `${e instanceof Error ? e.message : String(e)} — showing the classifier's assignments; reassigning is disabled until the file is fixed.`,
+    );
+  }
 
   // hunter's board is read AFTER the contacts, because the coverage sweep needs
   // their text. A failure here degrades the career panes to empty and leaves the
@@ -633,13 +756,26 @@ export async function readNetwork(): Promise<NetworkSnapshot> {
       const rec = decisionsFile.decisions[decisionKey(c.slug, d.index)];
       if (rec) decisions[d.index] = rec;
     }
+    const cls = classes.get(c.slug) ?? classifyContact({ lane: c.lane, role: c.role, firm: c.firm });
     return {
       ...c,
       due: dueState(c, day),
       decisions,
       undecidedDrafts: undecidedDraftIndexes(c.drafts, decisions),
+      crm: resolveCrm(cls, overridesFile.overrides[c.slug]),
     };
   });
+
+  const crmCounts = Object.fromEntries(
+    [...CRM_IDS, "unclassified"].map((k) => [k, 0]),
+  ) as Record<CrmId | "unclassified", number>;
+  const crmSources: Record<CrmSource, number> = { override: 0, field: 0, lane: 0, content: 0, none: 0 };
+  for (const v of views) {
+    crmCounts[v.crm.primary ?? "unclassified"]++;
+    crmSources[v.crm.source]++;
+  }
+  const slugSet = new Set(views.map((v) => v.slug));
+  const orphanOverrides = Object.keys(overridesFile.overrides).filter((s) => !slugSet.has(s));
 
   const fundTargets = fundTargetsRaw.map(overlay);
 
@@ -723,6 +859,14 @@ export async function readNetwork(): Promise<NetworkSnapshot> {
     },
     gate: goalGate(contacts.length, verifiedAlumni, extroRun.draftsToday + pirateRun.draftsToday),
     career,
+    crm: {
+      counts: crmCounts,
+      sources: crmSources,
+      overridesUpdated: overridesFile.updated,
+      overrideCount: Object.keys(overridesFile.overrides).length,
+      orphanOverrides,
+      errors: crmErrors,
+    },
     decisionsUpdated: decisionsFile.updated,
     errors,
   };
@@ -867,4 +1011,77 @@ export async function recordDecision(
   }
 
   return { ok: true, status: 200, queued, snapshot: await readNetwork() };
+}
+
+/**
+ * Put a contact in a CRM (or take an override back off it).
+ *
+ * Writes ONLY `crm-overrides.json`. The contact file is extro's and is never
+ * touched — extro will write `crm:` into it on its next touch of that contact,
+ * and the override keeps winning until Kenneth clears it.
+ *
+ *   crm: CrmId           -> assign as primary
+ *   crm: "unclassified"  -> hold unclassified on purpose (stored as `crm: null`)
+ *   clear: true          -> delete the override; the classifier answers again
+ *
+ * No message, no queue, no send. Fund invitees are not reassignable: they are
+ * the Hall Street Fund ask and are S&T by definition.
+ */
+export async function setCrmOverride(input: {
+  slug: string;
+  crm?: unknown;
+  secondary?: unknown;
+  clear?: unknown;
+  note?: unknown;
+}): Promise<RecordResult> {
+  const slug = String(input.slug ?? "");
+  if (!isSafeSlug(slug)) return { ok: false, status: 400, error: "invalid slug" };
+
+  const clear = input.clear === true;
+  const crmRaw = input.crm;
+  if (!clear && !(isCrmId(crmRaw) || crmRaw === "unclassified")) {
+    return {
+      ok: false,
+      status: 400,
+      error: `crm must be one of ${CRM_IDS.join(" | ")} | unclassified, or clear: true`,
+    };
+  }
+  let secondary: CrmId[] | undefined;
+  if (input.secondary !== undefined) {
+    if (!Array.isArray(input.secondary) || !input.secondary.every(isCrmId)) {
+      return { ok: false, status: 400, error: `secondary must be an array of ${CRM_IDS.join(" | ")}` };
+    }
+    secondary = [...new Set(input.secondary as CrmId[])];
+  }
+
+  const snapshot = await readNetwork();
+  // Never write over a store we could not read.
+  if (snapshot.crm.errors.length) {
+    return { ok: false, status: 409, error: snapshot.crm.errors[0] };
+  }
+  if (!snapshot.contacts.some((c) => c.slug === slug)) {
+    return {
+      ok: false,
+      status: 404,
+      error: `no contact "${slug}" in areas/network/contacts/ (fund invitees are S&T by definition and are not reassignable)`,
+    };
+  }
+
+  const file = await readCrmOverrides();
+  if (clear) {
+    delete file.overrides[slug];
+  } else {
+    const crm = crmRaw === "unclassified" ? null : (crmRaw as CrmId);
+    const prior = file.overrides[slug];
+    const sec = (secondary ?? prior?.secondary)?.filter((s) => s !== crm);
+    file.overrides[slug] = {
+      crm,
+      ...(sec && sec.length ? { secondary: sec } : {}),
+      set_at: today(),
+      note: String(input.note ?? prior?.note ?? "").slice(0, 500),
+    };
+  }
+  file.updated = localIso();
+  await writeCrmOverrides(file);
+  return { ok: true, status: 200, snapshot: await readNetwork() };
 }

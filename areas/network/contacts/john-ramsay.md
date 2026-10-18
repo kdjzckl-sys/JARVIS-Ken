@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-07
 first_touch: ""
-planned_first_touch: 2026-10-14
+planned_first_touch: 2026-10-28
 last_touch: ""
-next_touch: 2026-10-14
+next_touch: 2026-10-28
 priority: medium
 pirate_overlap: false
 email: ""
@@ -33,6 +33,7 @@ source_urls:
 headline: "Square Edge 2019: the 1,800% markup, seven years on"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-10-08"
+crm: st
 ---
 
 # John Ramsay
@@ -88,7 +89,7 @@ but that is not a send path. **Channel is LinkedIn.**
 in one step — the LinkedIn URL appeared directly in a search for his name and firm,
 and the firm is a well-known single-location NY-based exchange operator.
 
-## Draft — first touch (LinkedIn connection note, send 2026-10-14)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-10-14)
 
 **Channel:** LinkedIn connection request with note to
 `https://www.linkedin.com/in/john-ramsay-8b37239b/` — retrieved, confirmed.
@@ -134,13 +135,27 @@ Finance student aiming at S&T (true), and that the note is cold with no mutual
 (true). **It does not claim Kenneth has studied market structure, taken any IEX
 positions, or heard him speak.** The question is genuinely open.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-28)
+
+```
+Hey John, your 2019 Square Edge piece put exchange market-data markups near 1,800% and connectivity past 4,000%. I'm a Seton Hall sophomore in Math Finance, aiming at S&T. Would Wed 11/4 or Thu 11/5 suit a 10-minute call on whether that gap has narrowed or just moved desks?
+```
+
+*Length (len(), 2026-10-15):* 274 characters, 48 words. Connection note limit 300.
+
+*Gate (score.py --level md, 2026-10-15):* MASS 30 / SIGNAL 54 / boilerplate 0% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.
+
+Call days are tied to send date 2026-10-28. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** md: HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. Never describe him as a trader. The volume-batch email is retired too (pattern address, "Mr." salutation).
+
 ## Follow-up trigger
 
-**If no reply / no accept by 2026-11-18** (5 weeks), send once, only if connected:
+**If no reply / no accept 5 weeks after the note actually goes out**, send once, only if connected:
 
 > John — following up once, then stopping. Narrower: is the cost structure actually the thing that pushes certain types of strategies offshore, or is that a different constraint altogether?
 
-**If still nothing by 2026-12-23** — park to 2027-03-17. Next touch only on a
+**If still nothing 10 weeks after it goes out** — park for 12 weeks. Next touch only on a
 real trigger: a specific IEX Square Edge piece Kenneth has read and has one question
 about. **No generic third message.**
 
@@ -150,6 +165,7 @@ not a new ask.
 ## Touchpoints
 
 - 2026-08-07 — Sourced from IEX's own leadership page and the STANY 2025 Annual Conference speaker bio list. LinkedIn URL confirmed from a direct search result. Square Edge article retrieved and data points (1,800% / 4,000%) verified from article body. Draft written, staged 2026-10-14. No contact yet.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-10-14 -> 2026-10-28. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
 ## Notes
 
@@ -171,7 +187,7 @@ not a new ask.
   conference appearances are consistent with NY. Do not assert a specific office
   address.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Square Edge 2019: the 1,800% markup, seven years on
 

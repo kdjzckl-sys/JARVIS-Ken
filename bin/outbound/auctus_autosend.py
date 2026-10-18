@@ -24,7 +24,10 @@ Subcommands
 Outbox shape cruise writes (no footer; this file adds it):
   {"batch_id": "...", "messages": [
      {"lead_slug": "...", "to": "...", "subject": "...", "body": "...",
-      "template": "<short arm name, for the learning layer>"}]}
+      "template": "<short arm name, for the learning layer>",
+      "fact": {"text": "<the exact sentence in the body>", "source_url": "https://...",
+               "read_on": "YYYY-MM-DD"}}]}   # OPTIONAL; send_gate.check_fact refuses it unsourced
+
 """
 
 from __future__ import annotations

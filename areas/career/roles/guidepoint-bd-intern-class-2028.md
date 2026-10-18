@@ -7,6 +7,8 @@ term: Summer 2027, starting 2027-06-07
 class_years: "\"Pursuing a Bachelors degree, graduating in 2028\""
 eligible: no
 location: New York City - hybrid
+seat: nyc
+seat_note: "New York City, hybrid"
 opens: ""
 closes: 2026-11-01
 date_confidence: stated
@@ -59,3 +61,4 @@ stated** — recorded so the annual shape is on file, not because he can act on 
   find the 2029 edition without re-sourcing the employer from scratch. **Killing this outright
   would have thrown away the most predictable corp-dev calendar item on the board.**
 - 2026-09-30 - re-verified: Greenhouse API 8716357002 HTTP 200, live. Sweep TimeoutError was transient. Still class of 2028 - watch.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York City, hybrid).

@@ -7,6 +7,9 @@ term: Summer 2027 (June 7 to August 13, 2027; 10 weeks)
 class_years: "\"Enrollment as a rising college Junior or Senior in Summer of 2027 with a record of high academic achievement\""
 eligible: yes
 location: New York, NY (posting body "Location: New York, NY"; header lists Chicago, IL and New York, NY)
+seat: nyc
+seat_note: "posting body: 'Location: New York, NY'"
+pay: "$22.00-$30.00/hr (stated)"
 opens: ""
 closes: ""
 date_confidence: stated
@@ -129,6 +132,7 @@ page. If the form doesn't ask for a cover letter, attach it anyway wherever it t
 5. **The field-sales line:** confirm "carried a quota in door-to-door field sales" is how you'd describe the WOW role. It comes from your profile, not the resume.
 
 ## Log
+- 2026-10-15 - OUTCRY apply-board pass: re-verified first-party, Paycor posting HTTP 200, "Salary Range: $22.00 - $30.00 per hour", "Enrollment as a rising college Junior or Senior in Summer of 2027" (he is a rising junior in Summer 2027: eligible as written). No close stated.
 
 - 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep (broker-dealer slice). First-party: Loop's Paycor requisition
   (Job Id 415), linked from loopcapital.com/careers. Full text read; the first apply screen read via GET (a single
@@ -142,3 +146,5 @@ page. If the form doesn't ask for a cover letter, attach it anyway wherever it t
   - **M&A sourcing:** it is now tied to the issuer read a taxable desk makes.
   - **Bloomberg:** the unsupported "learn it in the first week" promise is cut. BMC-before-submit is in what's missing, and PowerPoint is flagged too.
   - **Short answers:** the generic "Why Loop?" is rewritten around the posting's between-the-desks wording, and a "what does taxable mean" prep answer is added.
+- 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Paycor Job Id 415 HTTP 200: live, "$22.00 - $30.00 per hour", program June 7 - Aug 13 2027, no close stated.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (posting body: 'Location: New York, NY').

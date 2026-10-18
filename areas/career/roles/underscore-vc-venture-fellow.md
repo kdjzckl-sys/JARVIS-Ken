@@ -2,7 +2,7 @@
 employer: Underscore VC
 role: Venture Fellow
 lane: pe-vc
-status: watch
+status: closed
 term: Academic year (page states "2025-2026 academic year" — cohort year unconfirmed)
 class_years: "stated: none"
 eligible: unclear
@@ -21,7 +21,9 @@ packet: none
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-07
 applied: ""
-revisit: 2026-10-15
+revisit: ""
+last_verified: 2026-10-16
+kill_reason: "2026-10-16: first-party page still reads 2025-2026 academic year, Apply by 9/25. Closed. Re-check next Aug for the 2026-27 cohort."
 ---
 
 # Underscore VC — Venture Fellow

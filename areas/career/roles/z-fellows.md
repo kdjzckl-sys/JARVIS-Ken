@@ -7,6 +7,8 @@ term: Multiple cohorts per year
 class_years: "stated: none — 'technical builders of all ages'"
 eligible: yes
 location: Mostly virtual; final day in-person in SF or NYC
+seat: remote
+seat_note: "mostly virtual; final day SF or NYC"
 opens: rolling
 closes: rolling
 date_confidence: stated
@@ -144,4 +146,4 @@ None in CRM.
   > exists.** Not "check whether the employer sounds familiar" — check the path. `areas/career/roles/` is
   > 109 files deep and no pass holds all of them in mind. This is a two-second file test standing in for a
   > memory nobody has.
-
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (mostly virtual; final day SF or NYC).

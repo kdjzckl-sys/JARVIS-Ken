@@ -195,7 +195,9 @@ type IconName =
   | "x"
   | "clock"
   | "lock"
-  | "alert";
+  | "alert"
+  | "file"
+  | "tag";
 
 const PATHS: Record<IconName, string> = {
   inbox: "M2 9.5h3.5l1.2 2h4.6l1.2-2H16M2 9.5 4.4 3.2h9.2L16 9.5v5.3H2z",
@@ -212,6 +214,8 @@ const PATHS: Record<IconName, string> = {
   clock: "M9 16a7 7 0 1 0 0-14 7 7 0 0 0 0 14M9 5.2V9l2.6 1.6",
   lock: "M4.4 7.8h9.2a1 1 0 0 1 1 1v5.4a1 1 0 0 1-1 1H4.4a1 1 0 0 1-1-1V8.8a1 1 0 0 1 1-1M6.2 7.8V5.6a2.8 2.8 0 0 1 5.6 0v2.2",
   alert: "M9 6.2v3.6M9 12.6h.01M7.7 2.9 1.5 13.4a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L10.3 2.9a1.5 1.5 0 0 0-2.6 0",
+  file: "M4.5 1.8h6l3.5 3.5v10.9H4.5zM10.5 1.8v3.5H14M6.8 9h4.4M6.8 11.8h4.4",
+  tag: "M2.2 2.2h6.1l7.5 7.5-6.1 6.1-7.5-7.5zM5.6 5.6h.01",
 };
 
 export function Icon({ name, className = "" }: { name: IconName; className?: string }) {

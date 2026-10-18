@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-18
 first_touch: ""
-planned_first_touch: 2026-09-08
+planned_first_touch: 2026-10-26
 last_touch: ""
-next_touch: 2026-09-08
+next_touch: 2026-10-26
 priority: high
 pirate_overlap: false
 email: jsaluzzi@ThemisTrading.com
@@ -30,9 +30,10 @@ email_verified: ""
 blocked_by: ""
 source_urls:
   - http://www.themistrading.com/management
-headline: "Broken Markets, thirteen years on"
+headline: "Instinet to market structure research"
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Joseph Saluzzi
@@ -116,7 +117,7 @@ This is the Brindisi rule applied to a co-founder.
 
 `s-and-t` — 4 to 8 weeks, **one** follow-up maximum, then park.
 
-## Draft - first touch (personalized batch, 2026-09-22)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (personalized batch, 2026-09-22)
 
 **Subject:** Broken Markets, thirteen years on
 
@@ -135,6 +136,41 @@ Your call on format. If it is a no, one line and I am gone.
 ```
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+
+## Draft - call ask, email, 2026-10-15 (send 2026-10-26)
+
+**Channel:** Email to jsaluzzi@ThemisTrading.com, from Kenneth's Seton Hall address. Kenneth sends it by hand.
+
+**Subject:** Instinet to market structure research
+
+```
+Hey Joe,
+
+You led equity sales and trading at Instinet for nine-plus years, then co-founded Themis in Chatham, where you head equity market structure research.
+
+I'm a Math Finance sophomore at Seton Hall, and order routing and adverse selection are where my coursework maps onto a real desk.
+
+Could I call for 10 minutes Thu 10/29 or Wed 11/4 on what a student should study first to understand market structure properly?
+
+Best regards,
+Kenneth Lionel
+```
+
+Signature block empty (st-emails.json signature would print the name twice).
+
+*Length (len(), 2026-10-15):* 450 characters, 69 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level md, 2026-10-15):* MASS 29 / SIGNAL 54 / boilerplate 0% scored alone, 20% across this pass's 27-draft batch / REWRITE.
+
+**HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.**
+
+Call days are tied to send date 2026-10-26. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** jsaluzzi@ThemisTrading.com is printed on the firm's management page. 'Broken Markets' is NOT named: this file quarantines the book title. The 09-22 Hall Street Fund speaker invite (pirate's lane) is retired. Do not mention Sal Arnuk. Drive time to campus is not asserted. Headline/subject changed to match.
+
+**Follow-up:** The send-relative trigger already in this file stands (it counts from the actual send).
+
+After sending: `py -3 bin/network/mark_sent.py joseph-saluzzi`. A reply or booked call: `py -3 bin/network/mark_reply.py joseph-saluzzi [--booked]`.
 
 ## Follow-up trigger
 
@@ -159,6 +195,7 @@ date in any reply-triggered text — standing rule 2.)*
 - 2026-08-18 — Sourced by extro from Themis Trading's own management page. Title, bio and plaintext email all retrieved first-party in a single fetch. Two additional partners recorded and deliberately not entered under the one-door rule. Sal Arnuk attribution refused as unsupported by the first-party page. No contact yet.
 
 - 2026-08-23 — **SEAT RE-VERIFIED first-party, HELD.** `themistrading.com/management`, retrieved 2026-08-23: **"Partner & Co-Founder"** — verbatim, unchanged since sourcing on 2026-08-18. Plaintext email **`jsaluzzi@ThemisTrading.com`** still published; firm line 973-665-9600 and the Chatham address (10 Town Square) still printed. The other two partners (**Scott Wilson, "Partner"**; **Paul S. Zajac, "Partner & Co-Founder"**) also unchanged — **Themis remains one-doored by this file; do not source a second.** Draft unaltered, `Prerequisites: NONE` still true. Re-verified because the send is 2026-08-25. No contact.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/29 or Wed 11/4). Old draft retired, not deleted. Send 2026-09-08 -> 2026-10-26. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
 ## Notes
 

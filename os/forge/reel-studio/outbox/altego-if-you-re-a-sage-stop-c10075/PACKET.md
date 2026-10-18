@@ -1,3 +1,7 @@
+# REJECTED - do not post
+
+Kenneth, 2026-10-15T11:12:06: i really dont like the format of the reels they look like auctus and on top of that the other reels look better (Kenneth, 2026-10-14, pick-set altego-angles-1014; Alt. Ego reels are built in os/altego/reels, never on the studio's shared templates)
+
 # Post this: If you're a Sage, stop collecting answers. Ship one.
 
 altego / meme lane / instagram / keyword `shipone` / 21.546667s / gates 4 of 4 passed

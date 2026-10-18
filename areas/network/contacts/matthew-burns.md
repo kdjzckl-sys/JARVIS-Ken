@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-02
 first_touch: ""
-planned_first_touch: 2026-09-10
+planned_first_touch: 2026-11-02
 last_touch: ""
-next_touch: 2026-09-10
+next_touch: 2026-11-02
 priority: medium
 pirate_overlap: false
 email: mburns@hamlincm.com
@@ -33,6 +33,7 @@ source_urls:
 headline: "Municipal credit and the thing that does not show up"
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Matthew Burns, CFA
@@ -68,7 +69,7 @@ construct a `@hamlincm.com` pattern.** Firm switchboard, first-party:
 "Hamlin Capital Management" and "CFA" on the profile before sending.** That is a
 one-glance check, but it is the one place a wrong click is possible.
 
-## Draft - first touch (personalized batch, 2026-09-22)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (personalized batch, 2026-09-22)
 
 **Subject:** Municipal credit and the thing that does not show up
 
@@ -87,6 +88,33 @@ Math Finance sophomore at Seton Hall, class of 2029. I sized a 5-name allocation
 ```
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+
+## Draft - call ask, email, 2026-10-15 (send 2026-11-02)
+
+**Subject:** Municipal credit and the thing that does not show up
+
+```
+Hey Matthew,
+
+You moved from Deutsche Bank's private bank into municipal credit at Hamlin, toward less liquid and more idiosyncratic paper rather than the usual direction.
+
+I'm a Seton Hall sophomore in Math Finance, aiming at a markets seat.
+
+Is Thu 11/5 or Tue 11/10, after the close, open for 10 minutes by phone on how much of muni work is the credit itself and how much is knowing which issuers pick up the phone in a bad year?
+
+Best regards,
+Kenneth Lionel
+```
+
+Signature block empty (st-emails.json signature would print the name twice).
+
+*Length (len(), 2026-10-15):* 462 characters, 83 words.
+
+*Gate (score.py --level analyst, 2026-10-15):* MASS 30 / SIGNAL 84 / boilerplate 0% / SEND.
+
+Call days are tied to send date 2026-11-02. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Address mburns@hamlincm.com was printed first-party (re-read 2026-09-30). Common name: the address is the identity check, not LinkedIn.
 
 ## Follow-up trigger
 
@@ -107,6 +135,7 @@ it. Coffee near 57th and Fifth is the conversion.
 - 2026-09-30 — Currency check (daily pass): STILL-CURRENT. hamlincm.com/about/team retrieved: 'Matthew Burns, CFA Fixed Income Analyst', joined June 2024; mburns@hamlincm.com printed. Draft sends as written.
 
 - 2026-09-02 — Sourced by extro from Hamlin's own team page (seat verbatim, bio inline) and contact page (address). All five gate fields pass. LinkedIn note written, 277 characters by `len()`, staged 2026-09-10, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 11/5 or Tue 11/10). Old draft retired, not deleted. Send 2026-09-10 -> 2026-11-02. Gate: SEND. Nothing sent.
 
 ## Notes
 

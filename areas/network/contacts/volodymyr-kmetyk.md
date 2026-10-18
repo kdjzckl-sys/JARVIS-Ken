@@ -11,9 +11,10 @@ how_kenneth_knows: ""
 status: "cold"
 sourced: "2026-10-06"
 first_touch: ""
-planned_first_touch: "2026-10-13"
+planned_first_touch: "2026-10-20"
 last_touch: ""
-next_touch: "2026-10-13"
+next_touch: "2026-10-20"
+crm: st
 priority: "high"
 pirate_overlap: false
 email: "volodymyr.kmetyk@bbva.com"
@@ -100,7 +101,7 @@ BBVA's equity business hit record results again in Q1 2026, with client activity
 
 I'm a Seton Hall sophomore in Math Finance and cover industrials in our student investment fund.
 
-Would 15 minutes Wednesday 10/21 or Thursday 10/22 work, anytime 9-11am ET?
+Would 15 minutes Tuesday 10/27 or Thursday 10/29 work, anytime 9-11am ET?
 
 Best regards,
 Kenneth Lionel
@@ -115,6 +116,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 - 2026-10-06: Sourced from the team page and author page; email verified first-party. Nothing sent.
 - 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-13. Nothing sent. The 2026-10-08 Gmail draft holds the OLD copy: replace it before sending.
 - 2026-10-10: Gmail draft in kenneth.lionel73 REPLACED in place with the 10-10 copy at Kenneth's request (new subject + body, no signature footer, to volodymyr.kmetyk@bbva.com). The old draft's middle paragraph was garbled ("I'm a Mathematical..."). Re-read from Drafts afterwards: one draft, new subject. Outreach gate: 1/1 cleared on the new copy. Nothing sent; Kenneth sends 10-13.
+- 2026-10-15 — Call-push check: draft already asks for a call; text unchanged except the days (Wed 10/21 / Thu 10/22 -> Tue 10/27 / Thu 10/29, because the send moved 2026-10-13 -> 2026-10-20 and 10/21 would be one day's notice). Gate: SEND (analyst, MASS 25 / SIGNAL 84). ⚠ The Gmail draft replaced on 10-10 still says Wednesday 10/21 or Thursday 10/22: edit those days in the draft before sending. Nothing sent.
 
 ## Notes
 

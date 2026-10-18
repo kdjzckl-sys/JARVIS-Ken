@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/simular/0597dd82-d5e7-4d3d-b434-7396a81c91d4
 cv_variant: "SALES"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf"
 source_role_file: areas/career/roles/simular-gtm-intern-growth-ops.md
-generated: 2026-10-14
+generated: 2026-10-16
 review: pending
 reviewed_on: ""
 submitted: ""

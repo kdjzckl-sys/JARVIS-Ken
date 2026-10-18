@@ -10,9 +10,10 @@ how_met: cold
 status: cold
 sourced: 2026-08-27
 first_touch: ""
-planned_first_touch: 2026-10-09
+planned_first_touch: 2026-10-19
 last_touch: ""
-next_touch: 2026-10-09
+next_touch: 2026-10-19
+crm: st
 priority: high
 pirate_overlap: false
 email: ""
@@ -111,8 +112,9 @@ otherwise.
 ## Touchpoints
 
 - 2026-08-27 — Sourced by extro. Seat verbatim from a retrieved team page; Newfound's own domain independently confirms co-founder/CIO; podcast host role and episode count confirmed on Apple Podcasts. All five gate fields pass. ⛔ **Channel not retrieved — unstaged deliberately** (`next_touch: ""`). No contact.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/22 or Tue 10/27). Both old drafts retired, not deleted. Send 2026-10-09 -> 2026-10-19. Gate: REWRITE, md call ask HELD (levels.json unratified). Listening prerequisite unchanged. Nothing sent.
 
-## Draft — first touch (LinkedIn connection note) — UNSTAGED
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note) — UNSTAGED
 
 **Channel:** LinkedIn connection request with note. **Prerequisite: Kenneth confirms the
 profile by name + firm. Thirty seconds. Do not send to a guessed profile.**
@@ -177,7 +179,7 @@ with what Kenneth did with the answer.
   retrieved channel), and this file has no channel. **A date here would be a date on a message
   with nowhere to send it.**
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below; pattern-only address, never send) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Rebalance timing luck: noise or a disclosed cost?
 
@@ -198,3 +200,19 @@ Two sentences would do it.
 
 Kenneth
 ```
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-19)
+
+Supersedes both drafts above. One channel: LinkedIn (profile URL on file; no address may be guessed). Same hook as the 08-27 note (his own show, framing only: no episode, no guest, no title, no congratulations). The "what breaks a strategy that backtests clean" question is now the call's topic. "Newfound" named so the gate anchor matches; still no title asserted.
+
+```
+Hey Corey, I've been working through Flirting with Models, the closest thing to a systematic-strategy education I can get without a desk. Math Finance, Seton Hall, second year. I'd value 10 minutes on the phone Thu 10/22 or Tue 10/27: at Newfound, what breaks strategies that backtest clean?
+```
+
+*Length (len(), 2026-10-15):* 291 characters, 48 words.
+
+*Gate (score.py --level md, 2026-10-15):* MASS 35 / SIGNAL 54 / boilerplate 0% (batch of 24 in this pass: 11%) / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.
+
+**Prerequisite still binds (unchanged from 08-27):** Kenneth has actually listened to the show. The note says he has. If that is not true on the day, do not send it. Plus the 30-second profile check (Corey Hoffstein + Newfound / Return Stacked).
+
+Call days are tied to send date 2026-10-19. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. Follow-up trigger above stands (7 days after accept, no re-ask of the call; no re-request).

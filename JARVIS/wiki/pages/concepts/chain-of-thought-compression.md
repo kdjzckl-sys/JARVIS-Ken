@@ -2,8 +2,8 @@
 title: Chain-of-Thought Compression
 type: concept
 created: 2026-07-02
-last_updated: 2026-07-02
-sources: [2026-07-02-cot-x-an-adaptive-framework-for-cross-model-chain-of-thought]
+last_updated: 2026-10-15
+sources: [2026-07-02-cot-x-an-adaptive-framework-for-cross-model-chain-of-thought, 2026-10-15-when-llms-develop-languages-symbolic-communication-for-effic]
 tags: [ai-reasoning, token-efficiency, chain-of-thought, llm, inference-efficiency]
 status: stub
 ---
@@ -30,9 +30,21 @@ A Gaussian Process-based Bayesian optimization module tunes compression hyperpar
 - **Cross-model transferability** confirmed across 64 model pairs from 8 LLMs (1.5B–32B, including DeepSeek-R1 and Qwen3) — architecture-agnostic.
 - Power-law: larger models exhibit better cross-domain robustness under compressed CoT transfer.
 
+## CLSR / LSF: test-time symbolic protocol invention (arXiv:2606.29354)
+
+Distinct paradigm operating earlier in the pipeline than CoT-X. CLSR (Communicative Language Symbolism Routing) lets multiple LLM agents autonomously invent, evolve, and share compact Language Symbolism Frameworks (LSFs) — reusable symbolic protocols with compact symbols, usage rules, and message-passing contracts. A latent-free router selects/composes LSFs per query at test time (no retraining).
+
+**Key result** (abstract only — treat as preliminary): 3–6× reduction in token completion vs. standard CoT while maintaining accuracy; information-theoretic lower bound on token cost proved.
+
+Where CoT-X compresses an existing CoT trace at handoff, CLSR reduces what's generated at the source. In a JARVIS inter-agent pipeline: CLSR operates at the generating agent; CoT-X operates at the receiving agent. Not mutually exclusive. See [[communicative-language-symbolism-routing]] for the concept page.
+
 ## Relevance to JARVIS
 
-JARVIS's dispatch chain produces verbose intermediate reasoning traces. The failure mode: truncating a trace to fit the next agent's context budget destroys load-bearing reasoning steps. CoT-X's importance scoring + coherence reconstruction addresses this — a direct alternative to naive truncation or lossy paraphrase. The cross-model result matters because JARVIS dispatches heterogeneous models; a compressed trace from one agent is usable by another.
+JARVIS's dispatch chain produces verbose intermediate reasoning traces. Two complementary strategies now exist:
+- **CLSR** (generation-side): agents develop compact symbolic protocols at test time, reducing CoT volume before it's passed.
+- **CoT-X** (handoff-side): importance scoring + coherence reconstruction compresses existing traces to fit the next agent's context budget.
+
+The cross-model transferability result for CoT-X matters because JARVIS dispatches heterogeneous models; a compressed trace from one agent is usable by another.
 
 Pairs with [[conversational-memory]] (verbatim retrieval is for stored knowledge; CoT compression is for live inter-agent trace passing — different problem, different fix) and [[llm-reasoning-quality]] (downstream: the six-dimension reasoning quality framework should be applied post-compression to verify coherence isn't destroyed).
 

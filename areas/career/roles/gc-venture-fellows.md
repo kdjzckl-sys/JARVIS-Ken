@@ -7,6 +7,8 @@ term: Academic year 2027-28
 class_years: "enrolled at an eligible U.S., Canadian or U.K. university"
 eligible: yes
 location: Remote / on-campus
+seat: remote
+seat_note: "remote / on-campus"
 opens: ""
 closes: ""
 date_confidence: estimated
@@ -75,3 +77,4 @@ None in CRM.
 ## Log
 - 2026-08-01 — Surfaced via aggregator; 2026-27 cohort confirmed closed 2026-03-01. Watch
   with `revisit: 2027-01-05`. First-party confirmation still owed.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (remote / on-campus).

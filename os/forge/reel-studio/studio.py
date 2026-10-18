@@ -84,6 +84,16 @@ def finish(rid):
     m = L.read_json(os.path.join(L.QUEUE, rid, "meta.json"), {}) or {}
     st = m.get("status")
     if st in ("spec", "render_failed"):
+        lane_cfg = (L.config()["brands"].get(m.get("brand"), {}).get("lanes") or {}).get(m.get("lane")) or {}
+        if not lane_cfg.get("studio_renders"):
+            # Draft-only lane (Alt. Ego, Kenneth 2026-10-14). The accepted, linted spec is the
+            # hand-off to os/altego/reels; `drafted` is terminal here, so a resume never loops.
+            m["status"] = "drafted"
+            L.write_json(os.path.join(L.QUEUE, rid, "meta.json"), m)
+            L.append_event("drafted", id=rid, brand=m.get("brand"), lane=m.get("lane"))
+            print("studio: %s drafted (draft-only lane). Hand-off: os/forge/reel-studio/queue/%s/spec.json; "
+                  "render it in os/altego/reels, never on the studio's shared templates." % (rid, rid))
+            return 0
         if st == "render_failed" and (m.get("render") or {}).get("retried"):
             print("studio: %s failed its render twice; leaving it for a human" % rid)
             return 1

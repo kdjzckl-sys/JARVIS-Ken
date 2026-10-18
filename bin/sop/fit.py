@@ -150,6 +150,23 @@ def find_deals(args):
     return [d for d in deals if d.get("stage") == args.stage]
 
 
+def builds_for(lib, pres_id):
+    """Menu builds (presentations.json `builds`) that sit under one presentation.
+
+    Menu-only items: things to DISCUSS, never cited as delivered work. A build
+    marked delivered=true would need a proof block that actually happened, and
+    none exists, so this refuses to list one rather than let it read as a result.
+    """
+    out = []
+    for b in lib.get("builds") or []:
+        if pres_id in (b.get("fits_under") or []):
+            if b.get("delivered"):
+                raise SystemExit("presentations.json build '{}' says delivered=true with no "
+                                 "proof block -- fix the file, do not ship the claim".format(b.get("id")))
+            out.append(b)
+    return out
+
+
 def card(deal, lib, top_n=3):
     rows = rank(deal, lib)
     live = [r for r in rows if not r["disqualified"]]
@@ -199,6 +216,10 @@ def card(deal, lib, top_n=3):
                 p.get("internal_name", "")))
             out.append("      {}".format(xu.get("why", "")))
             out.append("      instead : {}".format(xu.get("say_instead", "")))
+
+        for b in builds_for(lib, p["id"]):
+            out.append("   menu    : {} -- {} [MENU ONLY, never delivered]".format(
+                b["name"], b.get("week_one_number") or b["what"]))
 
         pr = r["proof"]
         if pr.get("available"):

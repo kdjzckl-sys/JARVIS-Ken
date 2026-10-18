@@ -7,6 +7,8 @@ term: Summer 2027
 class_years: "UNCONFIRMED — not retrieved first-party"
 eligible: unclear
 location: Unconfirmed
+seat: unverified
+seat_note: "unconfirmed"
 opens: ""
 closes: ""
 date_confidence: estimated
@@ -66,3 +68,4 @@ None in CRM.
 - 2026-08-01 — Surfaced during the corp-dev sweep. Eligibility unretrieved → `watch`,
   `revisit: 2027-04-01` as the conservative default. Linked to the open "Loki" question
   from the 2026-07-13 monitor. Verification queued.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=unverified (unconfirmed).

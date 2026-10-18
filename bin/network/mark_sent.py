@@ -60,7 +60,15 @@ def get_field(text: str, key: str) -> str:
     if not text.startswith("---") or end == -1:
         return ""
     m = re.search(r"^" + re.escape(key) + r":\s*(.*)$", text[: end + 1], re.M)
-    return m.group(1).strip().strip('"').strip("'") if m else ""
+    if not m:
+        return ""
+    v = m.group(1).strip()
+    # A trailing YAML comment is not part of the value: `first_touch: ""   # note` is EMPTY.
+    # (2026-10-15: adeel-quraish read as "already sent" because of exactly that.)
+    q = re.match(r"""^(["'])(.*?)\1\s*(#.*)?$""", v)
+    if q:
+        return q.group(2).strip()
+    return re.sub(r"\s+#.*$", "", v).strip()
 
 
 def add_touchpoint(text: str, date: str) -> str:
@@ -80,7 +88,8 @@ OUTCOMES = LEARNING / "outcomes.jsonl"
 
 
 def register_outcome(cid: str, path: Path, text: str, date: str,
-                     body: str | None = None, extra: dict | None = None) -> None:
+                     body: str | None = None, extra: dict | None = None,
+                     reengage: bool = False) -> None:
     """Append this send to the outcome ledger. AUTOMATIC, never a separate step.
 
     This is the whole lesson of `memory/project_ground_truth_seam_never_fired.md`
@@ -112,10 +121,14 @@ def register_outcome(cid: str, path: Path, text: str, date: str,
     }
     row.update(extra or {})
     # Idempotent: a re-stamp must not double-count a send in the denominator.
+    # A re-engage is a NEW send to someone already on file (2026-10-15): one row per
+    # (id, sent_at), so the same re-engage logged twice still counts once.
+    # mark_reply.py attaches a reply to the newest row for the id.
     if OUTCOMES.exists():
         for line in OUTCOMES.read_text(encoding="utf-8").splitlines():
             try:
-                if json.loads(line).get("id") == cid:
+                old = json.loads(line)
+                if old.get("id") == cid and (not reengage or old.get("sent_at") == date):
                     return
             except (json.JSONDecodeError, AttributeError):
                 continue
@@ -158,6 +171,9 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--mailbox", choices=["gmail", "outlook"], default="gmail",
                     help="which address it went out of (outlook = SHU). One ledger either way.")
+    ap.add_argument("--reengage", action="store_true",
+                    help="a NEW message to someone already sent before (warm re-engage, follow-up). Keeps "
+                         "first_touch, moves last_touch, and adds a ledger row so a reply to it can be logged.")
     args = ap.parse_args()
 
     try:
@@ -176,6 +192,18 @@ def main() -> int:
         text, had_bom = read(path)
 
         existing = get_field(text, "first_touch")
+        if existing and args.reengage:
+            text, ok = set_field(text, "last_touch", args.date)
+            if not ok:
+                missing.append(cid + " (no frontmatter)")
+                continue
+            text = add_touchpoint(text, args.date)
+            if not args.dry_run:
+                write(path, text, had_bom)
+                register_outcome(cid, path, text, args.date, reengage=True,
+                                 extra={"mailbox": args.mailbox, "kind": "reengage", "first_touch": existing})
+            stamped.append(cid + " (re-engage; first_touch " + existing + " kept)")
+            continue
         if existing:
             skipped.append((cid, existing))
             continue
@@ -194,9 +222,10 @@ def main() -> int:
         stamped.append(cid)
 
     for cid in stamped:
-        print(("WOULD STAMP  " if args.dry_run else "STAMPED      ") + cid + "  first_touch=" + args.date)
+        print(("WOULD STAMP  " if args.dry_run else "STAMPED      ") + cid
+              + ("  sent=" if "(re-engage" in cid else "  first_touch=") + args.date)
     for cid, when in skipped:
-        print("SKIPPED      " + cid + "  (already sent " + when + ")")
+        print("SKIPPED      " + cid + "  (already sent " + when + "; a new message to them = add --reengage)")
     for cid in missing:
         print("NOT FOUND    " + cid)
 

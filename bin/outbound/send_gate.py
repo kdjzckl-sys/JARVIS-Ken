@@ -65,6 +65,12 @@ AUDIT_LOG = (
 SUPPRESSION = REPO / "areas" / "auctus" / "cruise" / "suppression.txt"
 LEAD_STORE = REPO / "areas" / "auctus" / "lambo" / "deals.json"
 WARM_LIST = REPO / "areas" / "primerica" / "warm-list.json"
+# Auctus provenance is no longer "any email-shaped string in deals.json" (ANVIL
+# finding 2026-10-17: a guessed first.last@ in a deal passed the final gate). An
+# address is sendable only with POSITIVE verification from one of:
+ROUTING = REPO / "areas" / "auctus" / "bmw" / "outbound.json"       # dyno: lead routed to cruise, email check pass
+SIDECAR = REPO / "areas" / "auctus" / "enrich" / "channels.json"    # bosch: email entry confidence == "verified"
+_TEMPLATE_MARKERS = re.compile(r"[{}\[\]<>]|\b(?:first|last|firstname|lastname|fname|lname|name)\b", re.I)
 
 # Provenance is PER LANE, and the lanes read different stores.
 #
@@ -183,13 +189,44 @@ def load_verified_recipients(lane: str = "auctus") -> dict[str, str]:
     if not isinstance(leads, list):
         raise Denied("lead store has unexpected shape; expected a list of leads")
 
+    # Positive verification only. Before 2026-10-17 this walked every string in a
+    # lead (notes included, depth 6) and accepted anything email-shaped, so a
+    # guessed or pattern-built address passed provenance. Now an address counts
+    # only when (a) dyno routed that lead to cruise with its email check passing
+    # AND the address is the lead's own channels.email field, or (b) bosch's
+    # sidecar holds it with confidence "verified". Notes are never read.
+    routed_email: set[str] = set()
+    try:
+        routing = json.loads(ROUTING.read_text(encoding="utf-8-sig")) if ROUTING.exists() else {}
+        for rec in routing.get("per_lead") or []:
+            if (isinstance(rec, dict) and rec.get("verified") is True
+                    and "cruise" in (rec.get("channels") or [])
+                    and (rec.get("checks") or {}).get("email") == "pass"):
+                routed_email.add(str(rec.get("lead_id")))
+    except Exception as exc:
+        raise Denied(f"dyno routing record unreadable: {exc}")
+
     found: dict[str, str] = {}
     for lead in leads:
         if not isinstance(lead, dict):
             continue
-        slug = lead.get("slug") or lead.get("id") or lead.get("company") or "?"
-        for addr in _emails_in(lead):
-            found.setdefault(addr, str(slug))
+        slug = str(lead.get("slug") or lead.get("id") or lead.get("company") or "?")
+        if slug not in routed_email:
+            continue
+        addr = str((lead.get("channels") or {}).get("email") or "").strip().lower()
+        if EMAIL_RE.match(addr) and not _TEMPLATE_MARKERS.search(addr.split("@")[0]):
+            found.setdefault(addr, slug)
+
+    try:
+        side = json.loads(SIDECAR.read_text(encoding="utf-8-sig")) if SIDECAR.exists() else {}
+        for lid, rec in (side.get("leads") or {}).items():
+            em = ((rec or {}).get("channels") or {}).get("email") or {}
+            addr = str(em.get("value") or "").strip().lower()
+            if (em.get("confidence") == "verified" and EMAIL_RE.match(addr)
+                    and not _TEMPLATE_MARKERS.search(addr.split("@")[0])):
+                found.setdefault(addr, str(lid))
+    except Exception as exc:
+        raise Denied(f"enrichment sidecar unreadable: {exc}")
     return found
 
 
@@ -365,7 +402,40 @@ def check_message(msg: dict, idx: int, cfg: dict, suppressed: set[str],
     if to and "@" in to and to.split("@")[0] in ROLE_LOCALPARTS:
         warnings.append("generic role mailbox (gatekeeper) — low reply rate, higher complaint risk")
 
+    reasons.extend(check_fact(msg.get("fact"), body))
+
     return (not reasons), reasons, warnings
+
+
+def check_fact(fact, body: str) -> list[str]:
+    """The optional "one checkable fact" line (2026-10-16, APPLY-TO-AUCTUS §2).
+
+    A first touch MAY open with one fact about the prospect's own business. When
+    it does, the message carries {"fact": {"text", "source_url", "read_on"}} and
+    this refuses it unless the fact is sourced, dated, and actually the line in
+    the body -- so the gate vouches for the sentence the prospect reads, not a
+    different one. No `fact` key = no change: this can only add denials.
+    """
+    if fact is None:
+        return []
+    if not isinstance(fact, dict):
+        return ["'fact' must be an object {text, source_url, read_on}"]
+    out = []
+    text = str(fact.get("text") or "").strip()
+    url = str(fact.get("source_url") or "").strip()
+    if not text:
+        out.append("fact has no 'text'")
+    elif text not in body:
+        out.append("fact 'text' is not in the body verbatim (the gate vouches for the line the prospect reads)")
+    if not re.match(r"^https?://[^\s/]+\.[^\s]+", url):
+        out.append("fact has no http(s) 'source_url' -- an unsourced fact never goes in a first touch")
+    raw = str(fact.get("read_on") or "").strip()
+    try:
+        if dt.date.fromisoformat(raw) > dt.date.today():
+            out.append(f"fact 'read_on' {raw} is in the future")
+    except ValueError:
+        out.append("fact has no valid 'read_on' date (YYYY-MM-DD)")
+    return out
 
 
 # ---------------------------------------------------------------- commands

@@ -32,6 +32,7 @@ source_urls:
 headline_retired: "Free diving next to a Treasury algo desk"  # 2026-10-13 extro: retired so st_line cannot sweep the superseded 09-22 text into the auto-send outbox
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Anselmo Reyes
@@ -70,7 +71,7 @@ the hook; the service is context Kenneth holds and does not deploy.
 so `channel_verified: none`. AmeriVet's bio page prints no email and **none was
 constructed.** Kenneth resolves him by name + firm at send time.
 
-## Draft - first touch (personalized batch, 2026-09-22)
+## Draft (retired 2026-10-15, superseded by the 2026-10-13 fomc draft below) - first touch (personalized batch, 2026-09-22)
 
 **Subject:** Free diving next to a Treasury algo desk
 
@@ -92,6 +93,7 @@ Math Finance sophomore at Seton Hall. I ran a 10-name sector book this year. Two
 
 ## Touchpoints
 - 2026-09-15 — Sourced from AmeriVet's own team page. Nothing sent.
+- 2026-10-15 — Call-push check (OUTCRY dispatch): the 10-13 fomc draft already asked for a call; the vague "next week, Tuesday through Thursday" was replaced in place with Tue 10/27 or Thu 10/29. The 09-22 free-diving draft heading is now marked retired so no tool picks it up. Send stays 2026-10-23 (perishable: FOMC 10-28). Nothing sent.
 
 ## Notes
 AmeriVet Securities is a **veteran-owned New York broker-dealer** and was the
@@ -118,7 +120,7 @@ Connect queue `fomc`. Hobby hooks are 0/27 in the S&T personal-hook ledger, and 
 >
 > You trade Treasuries at AmeriVet as a 2024 UCF grad. Where does your desk disagree?
 >
-> I'm a Seton Hall sophomore in Mathematical Finance. Could I call for 10 minutes next week, Tuesday through Thursday?
+> I'm a Seton Hall sophomore in Mathematical Finance. Could I call for 10 minutes Tue 10/27 or Thu 10/29?
 >
 > Best regards,
 > Kenneth Lionel

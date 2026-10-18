@@ -2,8 +2,8 @@
 title: Tree of Thoughts
 type: concept
 created: 2026-08-06
-last_updated: 2026-08-06
-sources: [2026-08-06-tree-of-thoughts-as-a-classical-heuristic-search-problem-for]
+last_updated: 2026-10-16
+sources: [2026-08-06-tree-of-thoughts-as-a-classical-heuristic-search-problem-for, 2026-10-16-llm-as-an-investigator-evidence-first-agentic-reasoning-for]
 tags: [llm-reasoning, heuristic-search, agentic-ai]
 status: stub
 ---
@@ -48,3 +48,4 @@ Full-paper verification required for:
 - [[auctus-systems-and-ops]] — Auctus multi-agent deliverables use reasoning chains; this taxonomy provides a principled search-strategy design axis
 - [[llm-reasoning-quality]] — orthogonal complement: reasoning quality evaluates *outputs*; ToT concerns the *search architecture* that produces them
 - [[chain-of-thought-compression]] — CoT-X compresses traces; ToT generates the trace trees those compressors act on
+- [[evidence-first-agentic-diagnosis]] — SIA (arXiv:2606.13220) compared ToT as a baseline; counterfactual investigation is a diagnosis-specific complement to ToT's general solution-path search; where ToT asks "best next reasoning step?", counterfactual investigation asks "what question most reduces hypothesis uncertainty?"

@@ -7,6 +7,8 @@ term: "year-long program"
 class_years: "\"open to 18 to 30 year-olds\" · \"School enrollment is not a factor in Fellowship eligibility\""
 eligible: yes
 location: Remote — "Our Fellowship is mostly virtual, so you can participate from anywhere"
+seat: remote
+seat_note: "mostly virtual"
 opens: 2026-10-01   # "Applications Open October 2026" — the page's own Program Timeline. Month only; no day published.
 closes: ""
 date_confidence: stated   # 2026-09-21: the 403 cleared and the page now states its own timeline first-party. Day-of-month still unpublished.
@@ -21,7 +23,8 @@ packet: none
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-11
 applied: ""
-revisit: 2026-10-22
+revisit: 2026-11-15
+last_verified: 2026-10-16
 ---
 
 # Future Founders — Fellowship
@@ -258,3 +261,5 @@ matches. No ask generated; extro is 23 drafts deep unsent.
 - 2026-10-02 - sweep 403 is the bot wall (les-00003): same URL returns HTTP 200 with a browser user-agent. Exists; no date published. Stays watch, revisit 2026-10-06.
 - 2026-10-08 - interest page returns HTTP 200 to a browser UA today (sweep 403 = bot wall, as on 10-05). Interest-form only, no dated cycle. Stays watch.
 - 2026-10-09 — Sweep flagged 403 again. Plain HTTP read with a browser UA: still 403 (bot wall, same as 10-08). Not evidence of closure (les-00003); stays watch.
+- 2026-10-15 - Sweep drift was a 403 at 06:33; plain HTTP at the pass returned 200 (Gravity Forms interest form, no close date rendered). Bot wall, not a dead URL. Held at watch.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (mostly virtual).

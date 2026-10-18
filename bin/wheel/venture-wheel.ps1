@@ -5,7 +5,9 @@
 #   up/down, k/j, w/s   spin the wheel
 #   1-9                 jump to a card
 #   enter               work on it: a forge venture opens ANVIL on it; a venture another OS
-#                       owns opens THAT OS's console (prism / torque) -- ownership holds
+#                       owns opens THAT OS's console (prism / torque) -- ownership holds.
+#                       The NORMAL SESSION card (last; one up from ANVIL) opens plain `claude`
+#                       at the repo root: no agent, no walls -- same as JARVIS on the OS wheel
 #   g                   pitch it to the Pitch Council (/greenlight <id>)
 #   n                   new idea -> intake, then the council
 #   esc, q, backspace   back to the OS wheel
@@ -83,7 +85,10 @@ foreach ($v in @($reg.ventures)) {
 }
 $cards.Add([pscustomobject]@{ Kind = 'new'; Id = 'new'; Name = '+ NEW IDEA'; Line = 'Pitch something new. Intake, prototype, then the council votes.'
                                Accent = '#c9ced6'; Console = $forge.Code.ToLower(); V = $null })
+$cards.Add([pscustomobject]@{ Kind = 'session'; Id = 'session'; Name = 'NORMAL SESSION'; Line = 'Plain Claude Code at the repo root. No agent, no walls, no venture.'
+                               Accent = '#c9ced6'; Console = 'claude'; V = $null })
 $N = $cards.Count
+$NEW = [array]::IndexOf(@($cards | ForEach-Object { $_.Kind }), 'new')
 
 # ---- render -----------------------------------------------------------------
 function KillLine($kc) {
@@ -133,6 +138,7 @@ function Render([int]$sel) {
     $right = switch ($c.Kind) {
         'venture' { "$($c.V.owner) $MID $($c.Console.ToUpper())" }
         'plain'   { 'forge' }
+        'session' { 'kernel' }
         default   { 'the Pitch Council' }
     }
     $gap = $inner - $head.Length - $right.Length
@@ -158,6 +164,10 @@ function Render([int]$sel) {
         $oc = if ($overdue) { $RED } else { $GREY }
         & $field 'overdue' "$overdue kill check(s) past their date" $oc
         $open = "enter $ARR anvil"
+    } elseif ($c.Kind -eq 'session') {
+        & $field 'runs' 'claude  (cwd = repo root)' $WHITE
+        & $field 'scope' 'Full CLAUDE.md, every agent and tool. Forge walls do not apply.' $GREY
+        $open = "enter $ARR claude"
     } else {
         & $field 'flow' "your words $ARR PITCH.md $ARR stark prototype $ARR fact pack $ARR 7 seats vote" $WHITE
         & $field 'rule' 'GREENLIGHT needs 4 of 7. Anything less is a KILL: park it.' $WHITE
@@ -208,11 +218,11 @@ try {
             { $_ -in 'UpArrow', 'K', 'W', 'LeftArrow', 'PageUp' }    { $sel = ($sel - 1 + $N) % $N }
             { $_ -in 'DownArrow', 'J', 'S', 'RightArrow', 'PageDown', 'Tab' } { $sel = ($sel + 1) % $N }
             'Enter' {
-                $action = switch ($cards[$sel].Kind) { 'venture' { 'open' } 'plain' { 'plain' } default { 'new' } }
+                $action = switch ($cards[$sel].Kind) { 'venture' { 'open' } 'plain' { 'plain' } 'session' { 'session' } default { 'new' } }
                 $done = $true
             }
             'G' { if ($cards[$sel].Kind -eq 'venture') { $action = 'greenlight'; $done = $true } }
-            'N' { $action = 'new'; $sel = $N - 1; $done = $true }
+            'N' { $action = 'new'; $sel = $NEW; $done = $true }
             { $_ -in 'Escape', 'Q', 'Backspace' } { $action = 'back'; $done = $true }
             default {
                 $d = [int][char]$k.KeyChar - 48
@@ -238,6 +248,7 @@ if ($action -eq 'back') { return }
 Write-Host "$(Rgb $c.Accent)$PTR $($c.Name)$RST $GREY$MID $action$RST"
 switch ($action) {
     'plain'      { & anvil --plain }
+    'session'    { Push-Location $Root; try { & claude } finally { Pop-Location } }
     'new'        { & anvil --venture new }
     'greenlight' { & anvil --venture $c.Id --greenlight }
     default      { & anvil --venture $c.Id }

@@ -18,6 +18,11 @@ TBD — Kenneth fills this in.
   distinct from what Alt. Ego should look like (`altego-ui/`). First audit found
   **36 touch targets under 48px**, worst on the accountability board where the
   wrong tap destroys state. Skill: `webview-ui`.
+- **`ui-libraries/`** (opened 2026-10-16) — third-party UI libraries and design
+  systems, studied to adopt or replicate. Batch 1 = 16 references (headless, Tailwind
+  kits, motion, design systems). Skill: `ui-libraries`. Default-changers: shadcn
+  now defaults to Base UI, Origin UI → coss ui, Vaul unmaintained, Aceternity
+  free tier not MIT.
 
 
 ## Recent context

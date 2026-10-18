@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-07-30
 first_touch: ""
-planned_first_touch: 2026-08-10
+planned_first_touch: 2026-10-28
 last_touch: ""
-next_touch: 2026-08-10
+next_touch: 2026-10-28
 priority: high
 pirate_overlap: false
 email: ""
@@ -35,6 +35,7 @@ source_urls:
   # (mingw64 toolchain has one; the "no PDF parser on this box" finding was wrong).
   # Confirms the seat verbatim. This is now the file's primary live source.
   - https://www.lordabbett.com/content/dam/shared-assets/biography/traub-leah/traub-leah-biography.pdf
+crm: st
 ---
 
 # Leah G. Traub
@@ -81,8 +82,9 @@ worth more in early 2027, when the Summer 2028 cycle opens, than she is today.
 
 - 2026-07-30 — Sourced by extro from Lord Abbett's own published commentary page, which states her seat verbatim. No contact yet.
 - 2026-08-06 — **Seat re-verified, UNCHANGED.** `lordabbett.com` Core Plus Bond Fund investment-team roster retrieved; title verbatim **"Partner & Portfolio Manager."** **Freshest "as of" date in the entire CRM** — portfolio data as of 2026-06-30, pricing as of **2026-08-05, one day old.** ⚠ **Correction to a search-snippet claim:** a snippet asserted "31 years of industry experience"; the retrieved fund page says **25**. The retrieved page wins. Neither number is used in the draft and neither should be.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-08-10 -> 2026-10-28. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
-## Draft — first touch (LinkedIn connection note, send-ready as of 2026-08-25)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send-ready as of 2026-08-25)
 
 > ## ✅ UNBLOCKED 2026-08-25 — seat re-verified first-party, sendable as written.
 >
@@ -127,9 +129,23 @@ Gormally send (08-17), so it does not stack on the five touches already queued
 for a cold approach to a sitting partner. A 15-minute ask here would have been a
 bad trade and is deliberately absent.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-28)
+
+```
+Hey Leah, you went from a PhD in economics and an economist seat at the Fed to heading global rates and liquid products at Lord Abbett. I study Math Finance at Seton Hall. Might you have 10 minutes Wed 11/4 or Thu 11/5 for a call on what a rates book selects for that economics doesn't teach?
+```
+
+*Length (len(), 2026-10-15):* 292 characters, 57 words. Connection note limit 300.
+
+*Gate (score.py --level md, 2026-10-15):* MASS 29 / SIGNAL 54 / boilerplate 0% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.
+
+Call days are tied to send date 2026-10-28. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** md: HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. Seat re-check: the lordabbett.com source URL has been 404 since 08-24 (PDF confirmed 08-25); re-read the bio PDF before sending. Lord Abbett house: leiya-istambouli (SHU alum, analyst) is the second door; this file says one door per house, so Kenneth sends one of the two, not both inside 4 weeks.
+
 ## Follow-up trigger
 
-**If no reply / no accept by 2026-09-14** (5 weeks), send once — and only if the
+**If no reply / no accept 5 weeks after the note actually goes out**, send once — and only if the
 connection was accepted:
 
 > Leah — no reply needed. One addition, since I kept reading: the thing I did not
@@ -137,7 +153,7 @@ connection was accepted:
 > rather than in separate silos. If that structure is deliberate rather than
 > historical, that is the whole answer and I'll stop there.
 
-**If still nothing by 2026-10-19** — park her. Next touch no earlier than
+**If still nothing 10 weeks after it goes out** — park her. Next touch no earlier than
 2027-01-05, and only with a real new reason (a Lord Abbett publication of hers, a
 rates event on her book, or an application to a Lord Abbett early-career program).
 Do not send a third unprompted message.

@@ -10,9 +10,10 @@ how_met: cold
 status: cold
 sourced: 2026-09-05
 first_touch: ""
-planned_first_touch: 2026-10-08
+planned_first_touch: 2026-10-19
 last_touch: ""
-next_touch: 2026-10-08
+next_touch: 2026-10-19
+crm: st
 priority: high
 pirate_overlap: false
 email: ""
@@ -72,7 +73,7 @@ sentence. Kenneth asks for nothing: no meeting, no resume, no referral.
 `s-and-t` — 4–8 weeks, never faster. One follow-up maximum. He is senior; a second
 unanswered message would cost more than the first one earns.
 
-## Draft — first touch (LinkedIn connection note, send 2026-10-08)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-10-08)
 
 **293 characters**, re-derived with `len()` against the literal string below on
 2026-09-05. **Limit 300 — 7 characters of margin. Any edit must be re-counted from
@@ -128,6 +129,7 @@ earlier than 2027-02-08, and only with a real trigger.
 - 2026-09-05 — Sourced by extro from the Virtus affiliate page (first-party to the firm's parent, retrieved today). All five gate fields pass. Office location not printed and deliberately not asserted. LinkedIn note drafted, 293 characters by `len()`, staged 2026-10-08. `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 497Ks (2023, 2025) name him co-PM, no email; bio page no email. mergerfund.com confirmed current via obfuscated jharris-stern@mergerfund.com on the live contact page. stan@ is collision-prone, treat as especially weak.
 - 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). UNCONFIRMED. No paper, speaker page or filing with his own address found this pass; stan@ stays a derived guess.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/22 or Tue 10/27). Both old drafts retired, not deleted; "currently interning" corrected to past tense. Send 2026-10-08 -> 2026-10-19. Gate: REWRITE, md call ask HELD (levels.json unratified). Nothing sent.
 
 ## Notes
 
@@ -135,7 +137,7 @@ earlier than 2027-02-08, and only with a real trigger.
 - `westchestercapital.com/team` returns **404**; `virtus.com/investment-partners/westchester-capital-management-llc` is the working surface. Do not re-run the 404 on a future pass.
 - His bio names board seats and prior employers only. It says nothing about what he covers today. **Do not reference any current position, deal or view.**
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below; derived address, never send) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Dresdner M&A to merger arb: one question
 
@@ -156,3 +158,17 @@ One sentence is a full answer. I'm not asking for anything beyond it.
 
 Kenneth
 ```
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-19)
+
+Supersedes both drafts above. One channel: LinkedIn (find by hand; `stan@mergerfund.com` is derived and never observed). Same hook (Virtus affiliate bio: Dresdner M&A, Avenue event-driven, Westchester). **Fixed a stale claim:** both retired drafts said Kenneth is "currently" interning in M&A sourcing; Acquisition Network is past tense (OUTCRY memory, 2026-10-01), so this says "sourced ... as an intern". The spread-pricing question is now the call's topic.
+
+```
+Hey Steven, your path ran M&A analyst at Dresdner, event-driven at Avenue, then Westchester. I'm a Seton Hall Math Finance sophomore who sourced M&A deals as an intern. Could I call you for 10 minutes Thu 10/22 or Tue 10/27 about what the sell-side deal work taught you about pricing arb spreads?
+```
+
+*Length (len(), 2026-10-15):* 296 characters, 52 words.
+
+*Gate (score.py --level md, 2026-10-15):* MASS 30 / SIGNAL 54 / boilerplate 0% (batch of 24 in this pass: 23%) / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.
+
+Call days are tied to send date 2026-10-19. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. Follow-up: the accept-then-silent DM below stands, but its 30-day park date is now relative: park if not accepted 30 days after the note actually goes out. The Zoellner spacing (merger-arb twin, `colton-zoellner.md`) is dated 2026-11-06, 18 days after this slot; do not let the two converge.

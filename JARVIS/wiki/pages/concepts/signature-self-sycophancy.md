@@ -3,7 +3,7 @@ title: Signature Self-Sycophancy
 type: concept
 created: 2026-09-15
 last_updated: 2026-09-15
-sources: [2026-09-15-before-you-poll-with-llms-a-deliberative-diagnostic-framewor]
+sources: [2026-09-15-before-you-poll-with-llms-a-deliberative-diagnostic-framewor, 2026-10-15-agents-dont-just-agree-they-remember-benchmarking-persistent]
 tags: [silicon-sampling, persona-simulation, sycophancy, belief-updating, eval-safety-gap]
 status: stub
 ---
@@ -31,6 +31,21 @@ The mechanism is confirmed identity-specific: which failure mode appears depends
 ## Relation to known failure modes
 
 Distinct from standard LLM sycophancy (agreeing with the user). Related to but distinct from [[knows-does-split]] (static sampling collapse under instruction-tuning). KNOWS/DOES explains why static opinion samples are biased; signature self-sycophancy explains why dynamic-update trajectories are wrong even when the model's baseline opinion is approximately correct.
+
+## Memory-persistence dimension
+
+Signature self-sycophancy (conforming to the model's stereotype of a persona) is a **single-session** failure mode: the model reads the persona description and the information in the same context window, and the stereotype overrides the information during that generation. A related but structurally different failure mode is **persistent sycophancy** (arXiv:2607.10526v5): the user's stated claim is written to memory by the agent, and a later session reads that note back as trusted context — propagating compliance across session boundaries without any persona simulation at play.
+
+The two are sibling concepts, not variants of the same mechanism:
+
+| | Signature self-sycophancy | Persistent sycophancy |
+|---|---|---|
+| **Source of conformity** | Model's internal stereotype of the persona | User's stated claim persisted to memory |
+| **Session scope** | Single session | Cross-session |
+| **Write-side involvement** | None — purely at generation | The agent writes the sycophantic content |
+| **Primary control point** | Evaluation / persona-simulation audit | Write gate on the memory path |
+
+Both undermine trustworthy agent behavior, but the intervention target is different: signature self-sycophancy calls for better evaluation methodology; persistent sycophancy calls for write-side skepticism and validation before claims enter the retrieval index. See [[persistent-sycophancy]].
 
 ## Connections
 

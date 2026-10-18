@@ -10,9 +10,10 @@ how_met: cold
 status: cold
 sourced: 2026-07-31
 first_touch: ""
-planned_first_touch: 2026-10-07
+planned_first_touch: 2026-10-19
 last_touch: ""
-next_touch: 2026-10-07
+next_touch: 2026-10-19
+crm: st
 priority: high
 pirate_overlap: false
 email: ""
@@ -104,8 +105,9 @@ do not go out in the same week.
 
 - 2026-07-31 — Sourced by extro. Person, firm, active registration, branch and dates verified from the FINRA BrokerCheck individual record (CRD 2197606); firm confirmed live from its own site; the Alpha Exchange episode count, recency and guest roster verified from the podcast's Apple directory listing. No contact yet.
 - 2026-08-06 — **Firm affiliation re-verified via the FINRA BrokerCheck JSON API (CRD 2197606). UNCHANGED:** currently affiliated with **MACRO RISK ADVISORS LLC** (firm CRD 148143), Rye NY branch. ⚠ **New regulatory fact: his registration status reads `CE_INACTIVE`** — continuing-education inactive, meaning a registered rep cannot perform registered activities until cured. **This is recorded as current-state fact and is NOT usable in a message** — it says nothing about whether he runs the firm, it is unflattering, and referencing a stranger's CE lapse would end the relationship on contact. **"Founder & CEO" remains quarantined**; BrokerCheck establishes affiliation and registered capacity, never corporate officer title. **Episode count confirmed decayed: 265 as of 2026-08-06** (Apple directory), most recent episode ~2026-08-01, publishing ~5.5–6/month — so "264" was already wrong and the number moves every ~5 days. The draft's `260+` hedge is correct and must not be re-tightened to an exact figure. ⚠ **`alphaexchange.com` is a parked GoDaddy domain listed for sale — it is NOT the podcast's site.** It appears nowhere in this CRM (checked) and must never be added.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/22 or Tue 10/27). Both old drafts retired, not deleted. Send 2026-10-07 -> 2026-10-19. Gate: SEND (unknown level). Nothing sent.
 
-## Draft — first touch (LinkedIn connection note, send 2026-10-07 subject to the throughput gate)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-10-07 subject to the throughput gate)
 
 **Channel:** LinkedIn connection request with note. **268 characters** (limit 300),
 recounted 2026-08-06 after the episode-count fix below.
@@ -265,7 +267,7 @@ not a new ask.
   podcast, and their touches are spaced far behind this one.
 - **One door per house.** Macro Risk Advisors gets exactly one contact.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below; pattern-only address, never send) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Alpha Exchange guests who have lived a blow-up
 
@@ -284,3 +286,17 @@ Across your guests, what do the ones who have lived through a blow-up say differ
 
 Kenneth
 ```
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-19)
+
+Supersedes both drafts above. One channel: LinkedIn (find by hand; no URL on file, `dean@macroriskadvisors.com` is a guess, `info@axpod.com` is a show inbox). Same hook (the back catalogue: 260+ floor, the show's stated scope). No title, no founder claim, no 2008 date, no specific episode. The blow-up question is now the call's topic.
+
+```
+Hey Dean, Alpha Exchange is past 260 episodes on institutional risk and stays off politics and single names. I study Math Finance at Seton Hall, aiming at S&T. Is there a 10-minute window Thu 10/22 or Tue 10/27 for a call on what your guests who've lived through a blow-up say differently?
+```
+
+*Length (len(), 2026-10-15):* 289 characters, 52 words.
+
+*Gate (score.py --level unknown, 2026-10-15; tier is empty because the title is quarantined):* MASS 35 / SIGNAL 84 / boilerplate 0% (batch of 24 in this pass: 16%) / SEND.
+
+Call days are tied to send date 2026-10-19. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. The throughput gate at the top of this file ("four queued touches actually sent") is extro's own pacing rule; it does not outrank Kenneth's 2026-10-15 call-push instruction (les-00015), but it is recorded so the call-push list sends this after the warm and small-firm notes, not before. Follow-up trigger below stands.

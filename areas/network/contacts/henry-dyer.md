@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-08
 first_touch: ""
-planned_first_touch: 2026-09-22
+planned_first_touch: 2026-11-02
 last_touch: ""
-next_touch: 2026-09-22
+next_touch: 2026-11-02
 priority: high
 pirate_overlap: false
 email: ""
@@ -30,6 +30,7 @@ email_verified: ""
 blocked_by: ""
 source_urls:
   - https://libertystreeteconomics.newyorkfed.org/2026/08/does-the-equity-term-structure-respond-to-monetary-policy-shocks/
+crm: st
 ---
 
 # Henry Dyer
@@ -80,7 +81,7 @@ and costs less to form now than it ever will again.
 student, not a professional contact** — if this converts, it converts into a peer
 relationship, and the cadence ceiling stops applying the moment he replies.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-22)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-22)
 
 **Channel:** LinkedIn connection request with note. **286 characters** (limit 300),
 machine-counted against the literal string 2026-09-08 (`len()`, not asserted).
@@ -112,13 +113,27 @@ replicated anything.
 works there**, so a note to him and a note to Garofano (09-16) or Aarons (09-29) do
 not co-occur inside one institution and cannot be compared internally.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-11-02)
+
+```
+Hey Henry, your Aug 12 Liberty Street piece on the equity term structure landed on a null and said so. I'm a second-year Math Finance student at Seton Hall. I'd like 10 minutes on the phone, Thu 11/5 or Tue 11/10, to ask if the NY Fed RA seat made the Sloan MFin obvious. Does either day work?
+```
+
+*Length (len(), 2026-10-15):* 293 characters, 58 words. Connection note limit 300.
+
+*Gate (score.py --level analyst, 2026-10-15):* MASS 30 / SIGNAL 84 / boilerplate 0% / SEND.
+
+Call days are tied to send date 2026-11-02. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Binding: the profile must show BOTH the NY Fed and MIT Sloan, or it is a different Henry Dyer. He is a former Fed RA and current student, never pitch him as a Fed insider.
+
 ## Follow-up trigger
 
-**If no reply or accept by 2026-10-27** (5 weeks), send once, only if accepted:
+**If no reply or accept 5 weeks after the note actually goes out**, send once, only if accepted:
 
 > Henry — following up once, then I'll stop. Narrower: if you were a sophomore again, would you chase the RA seat first or go straight at a desk internship? Either answer is useful and I won't keep asking.
 
-**Nothing by 2026-12-01** — park to 2027-02-01. **Do not send a third message.**
+**Nothing 10 weeks after it goes out** — park for 8 weeks. **Do not send a third message.**
 
 **If he replies:** 24-hour rule. He is a peer, not a target — the correct second move
 is a genuine conversation, not a second interrogation.
@@ -128,6 +143,8 @@ is a genuine conversation, not a second interrogation.
 - 2026-09-08 (2nd) — ✅ **Departure from the NY Fed independently re-confirmed first-party during the employer-gap sweep**, on a *different* Liberty Street Economics page from the one that sourced this file: his bio there reads **"a former research analyst … is pursuing a master's in finance at the MIT Sloan School of Management."** Two separate Fed-published pages now agree he has left and where he went, which is what the staged draft depends on. **No field changed and no date moved** — `next_touch` stays 2026-09-22. Recorded because the same sweep found three people (Oliver Hannaoui, Christopher Gresh, Frank Keane) whose bylines look current and whose bios say "former": at this institution the byline is not evidence of employment, and Dyer is the case where that distinction was already handled correctly. No contact.
 
 - 2026-09-08 — Sourced by extro. Author bio line, post title, publication date and the null-result quote all retrieved first-hand from the Liberty Street Economics post; the page was fetched and the bio line read verbatim rather than taken from a relay. Worth recording: an intermediate summary of this same post asserted only the "25-basis-point" figure and omitted the authors' own "statistically insignificant" qualifier — reading the source directly is what produced the actual hook. All five gate fields pass. Channel resolved to LinkedIn; no email published, none constructed. Draft staged 2026-09-22. No contact made.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 11/5 or Tue 11/10). Old draft retired, not deleted. Send 2026-09-22 -> 2026-11-02. Gate: SEND. Nothing sent.
+- 2026-10-15 — NY Fed door check (merge step): not a NY Fed door. He is at MIT Sloan now (former Fed RA), so no `blocked_by`. Send 2026-11-02 stands. Nothing sent.
 
 ## Notes
 

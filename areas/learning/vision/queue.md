@@ -11,6 +11,10 @@
 > cap in `bin/agents/prompts/vision-daily.md` (step 2) if you want it to keep going.
 
 ## From Ultron audits (priority — grounded in real findings)
+- Seeding new tenants from a shared reference dataset: separating operator-owned data from public reference data by provenance, and testing the boundary in the direction it leaks (primary → new tenant), not only tenant → tenant  [ultron wall-street-os 2026-10-15 P1]
+- Revocation under rolling JWT sessions: re-deriving authorization from current state on every request (seat provenance, role, env-granted privilege) instead of relying on state written at sign-in  [ultron wall-street-os 2026-10-15 P1]
+- Denial of service in hand-rolled file parsers: overlapping-entry zip bombs, archive-wide versus per-part budgets, and quadratic lazy-regex scanning on unclosed elements  [ultron wall-street-os 2026-10-15 P1]
+- Multi-tenant invitation design: consent-to-join, collisions between invites from different tenants, forced tenant switching, and tenant-name impersonation  [ultron wall-street-os 2026-10-15 P1]
 
 # - Shared-state rate limiters: why a prune or sweep must use a fixed horizon rather than the calling request's window, and how a single short-window caller becomes a reset switch for every other control sharing the table  [ultron auctus-portal 2026-08-22 P1]  [done 2026-08-23]
 # - Postgres data-modifying CTEs: what `with pruned as (delete ...)` actually sees and affects inside one statement, snapshot visibility between branches, and why `on conflict do update ... where` is atomic where read-then-write is not  [ultron auctus-portal 2026-08-22 P1]  [done 2026-08-24]
@@ -126,7 +130,7 @@
 
 # Webhook signature verification done right — HMAC over the exact raw body, timestamp tolerance and replay windows, constant-time compare, Stripe-Signature's multi-secret rotation, and why parsing JSON before verifying silently breaks it in a Next.js route handler (follow-up to the claim-vs-lease brief)  [done 2026-10-13]
 # Authenticated encryption and envelope key management for secrets at rest in Postgres — AES-GCM nonce-reuse catastrophe, AEAD associated data to bind a ciphertext to its row, KMS/DEK envelope design, and rotating keys without downtime (OAuth refresh tokens, client credentials)  [done 2026-10-14]
-Zero-downtime Postgres schema migrations — the lock level each ALTER TABLE takes, lock_timeout and the lock queue pile-up, expand/contract, NOT VALID constraints, CREATE INDEX CONCURRENTLY, and backfills that don't block writes
+# Zero-downtime Postgres schema migrations — the lock level each ALTER TABLE takes, lock_timeout and the lock queue pile-up, expand/contract, NOT VALID constraints, CREATE INDEX CONCURRENTLY, and backfills that don't block writes  [done 2026-10-15]
 Prototype pollution and unsafe object merging in Node/Next.js — __proto__ and constructor.prototype in JSON bodies, deep-merge and query-string parsers, gadget chains to authz bypass or RCE, and Object.create(null)/Map as the structural fix
 File upload security — content-type sniffing vs declared type, polyglot and SVG-XSS uploads, image-decoder attack surface (sharp/libvips), presigned-URL scope and expiry, and serving user content from a separate origin
 Email sender authentication — SPF, DKIM, DMARC alignment and policy, ARC, and why a sending domain without p=reject is spoofable in Kenneth's name; what auto-send deliverability actually depends on

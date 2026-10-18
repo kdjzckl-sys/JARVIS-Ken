@@ -349,3 +349,10 @@ _inbox-processor update 2026-09-11_
 render queue; covers exported. Nothing is blocking post #1 — chairman escalation flags posting reel #1
 today as a 10-minute action (@altdotego, no agents needed). Fix `server/.env` (5 vars: DATABASE_URL,
 AUTH_SESSION_SECRET, RESEND_API_KEY, AUTH_MAIL_FROM, APP_BASE_URL) to unblock 0-to-first-user.
+
+---
+_inbox-processor update 2026-10-16_
+
+## Recent context (added)
+
+2026-10-16 — **All 41 reels re-rendered and current, covers exported.** Nightly scheduler confirmed complete; nothing is blocking post #1 on @altdotego. (Source: reel-nightly log appended to inbox.)

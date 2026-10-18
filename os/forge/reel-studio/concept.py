@@ -198,10 +198,14 @@ def held_rules(brand):
 
 
 def pick_lane(brand, cfg, want=None):
-    lanes = [k for k, v in cfg["brands"][brand]["lanes"].items() if v.get("studio_renders")]
+    # A lane the studio may DRAFT for: renderable, or draft-only (Alt. Ego since Kenneth's
+    # 2026-10-14 ruling - the copy is drafted and gated here, rendered in os/altego/reels).
+    lanes = [k for k, v in cfg["brands"][brand]["lanes"].items() if v.get("studio_renders") or v.get("studio_drafts")]
+    if not lanes:
+        raise SystemExit("no lane the studio may draft for %s" % brand)
     if want:
         if want not in lanes:
-            raise SystemExit("lane %s is not studio-renderable for %s (renderable: %s)" % (want, brand, ", ".join(lanes)))
+            raise SystemExit("lane %s is not a studio lane for %s (studio lanes: %s)" % (want, brand, ", ".join(lanes)))
         return want
     last = {}
     for m in glob.glob(os.path.join(L.QUEUE, "*", "meta.json")):

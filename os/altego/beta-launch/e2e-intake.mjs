@@ -20,6 +20,34 @@ const OUT = 'C:/Users/lionelke/Downloads/JARVIS/os/altego/beta-launch/';
 const tag = (PROD ? 'prod-' : '') + engine;
 const device = () => (engine === 'webkit' ? { ...pw.devices['iPhone 13'] } : { viewport: { width: 390, height: 844 } });
 
+// Runs in the page: centers the element, then reports whether it ends up clear of the fixed
+// mobile tab bar, plus the scroll container that ran out of room and which screen is active.
+const tabbarDiag = sel => {
+  const s = document.querySelector(sel), bar = document.querySelector('.mobile-tabbar');
+  if (!s) return 'missing';
+  // html has scroll-behavior: smooth; an animated scroll would be measured mid-flight.
+  s.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const r = s.getBoundingClientRect();
+  // A bar inside a display:none ancestor still computes display:flex but has a 0x0 rect.
+  const barOn = !!bar && getComputedStyle(bar).display !== 'none' && bar.getBoundingClientRect().height > 0;
+  const bt = barOn ? bar.getBoundingClientRect().top : innerHeight;
+  let sc = s.parentElement;
+  while (sc && sc !== document.documentElement && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+  sc = sc || document.scrollingElement;
+  const pb = el => el ? getComputedStyle(el).paddingBottom : null;
+  return { bottom: Math.round(r.bottom), tabbarTop: Math.round(bt), barOn, clear: r.bottom <= bt, innerHeight,
+    screen: (document.querySelector('.screen.active') || {}).id || null,
+    scroller: (sc.id || sc.className || sc.tagName).toString().slice(0, 40), scrollTop: Math.round(sc.scrollTop),
+    maxScroll: sc.scrollHeight - sc.clientHeight, scrollerPadBottom: pb(sc),
+    appShellPad: pb(document.getElementById('app-shell')), inAppShell: !!s.closest('#app-shell'),
+    win: { scrollY: Math.round(scrollY), max: document.documentElement.scrollHeight - innerHeight },
+    chain: (() => { const o = []; let e = s.parentElement; while (e && e !== document.body && o.length < 12) {
+      const cs = getComputedStyle(e), rr = e.getBoundingClientRect();
+      if (cs.position !== 'static' || cs.overflowY !== 'visible' || cs.height.indexOf('px') > 0 && e.id)
+        o.push([(e.id || e.className || e.tagName).toString().slice(0, 28), cs.position, cs.overflowY, Math.round(rr.top), Math.round(rr.bottom), cs.paddingBottom].join(' '));
+      e = e.parentElement; } return o; })() };
+};
+
 const b = await pw[engine].launch();
 const p = await (await b.newContext(device())).newPage();
 const errs = [];
@@ -145,6 +173,7 @@ try {
     await p.screenshot({ path: OUT + 'e2e-' + tag + '-unlock-report.png' });
     if (cont) {
       await cont.scrollIntoViewIfNeeded();
+      console.log('UNLOCK_CONTINUE_TABBAR', JSON.stringify(await p.evaluate(tabbarDiag, '#phase1-reveal button[onclick="confirmPhase1()"]')));
       await cont.click({ timeout: 8000 }).catch(e => console.log('CLICKFAIL', e.message.split('\n')[0]));
       await p.waitForTimeout(2500);
     } else console.log('UNLOCK report Continue never became visible');
@@ -176,6 +205,10 @@ try {
     const vals = ['Fits', 'Sort of', 'Not me'];
     for (let i = 0; i < rows.length; i++) { const b = await rows[i].$(`.fit-check-choice:text-is("${vals[i % 3]}")`); if (b) await b.click(); }
     const send = await p.$('#fit-check-send:not([disabled])');
+    // Playwright only scrolls until the button is in the viewport, which can leave it under the
+    // fixed mobile tab bar. Measure whether the page can scroll it CLEAR of the bar (a real
+    // user scrolls further), then center it and tap.
+    fit.sendClearOfTabbar = await p.evaluate(tabbarDiag, '#fit-check-send');
     if (send) { await send.click(); await p.waitForTimeout(800); fit.sent = true; }
     fit.status = await p.evaluate(() => (document.getElementById('fit-check-status') || {}).textContent || '');
     await p.evaluate(() => window.AE && window.AE.flush && window.AE.flush(false)); // batch flushes every 4s otherwise

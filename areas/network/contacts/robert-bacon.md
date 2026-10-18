@@ -13,6 +13,7 @@ first_touch: ""
 planned_first_touch: 2026-10-16
 last_touch: ""
 next_touch: 2026-10-16
+crm: st
 priority: medium
 pirate_overlap: false
 email: rbacon@castleoaklp.com
@@ -109,7 +110,7 @@ technical specialism a sophomore can ask a real question about, and (b) Howard
 University, not a target school — he is likelier than most EVPs to answer a kid
 from Seton Hall.
 
-## Draft - first touch (personalized batch, 2026-09-22)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (personalized batch, 2026-09-22)
 
 **Subject:** Leaving UBS GCM for a boutique
 
@@ -129,8 +130,42 @@ I am a Math Finance sophomore at Seton Hall aiming at sales and trading, and eve
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
+## Draft - call ask, email, 2026-10-15 (send 2026-10-16)
+
+**Subject:** Leaving UBS GCM for a boutique
+
+Same hook as the retired draft (his own CastleOak bio: UBS Global Capital Markets treasury/funding, then Head of Capital Markets & Syndicate). The question is now the topic of the call. Still no internship or position mention (CastleOak careers page: "Please do not contact employees of the firm directly regarding open positions").
+
+```
+Hey Robert,
+
+You ran treasury and funding work inside UBS Global Capital Markets, then went to CastleOak to head capital markets and syndicate.
+
+I'm a Math Finance sophomore at Seton Hall aiming at sales and trading, and every piece of advice I get assumes bigger is the goal.
+
+Could I get 10 minutes by phone Tue 10/20 or Wed 10/21 on what your CastleOak seat can do that the bulge-bracket one could not?
+
+Best regards,
+Kenneth Lionel
+```
+
+Signature block empty (st-emails.json signature would print the name twice).
+
+*Length (len(), 2026-10-15):* 435 characters, 77 words.
+
+*Gate (score.py --level md, 2026-10-15):* MASS 30 / SIGNAL 54 / boilerplate 0% (batch of 24 in this pass: 17%) / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. No other fix listed beyond the "10 min" cliché note.
+
+Call days are tied to send date 2026-10-16. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+⚠ The 2026-09-28 Gmail draft (`gmail_draft_at`) holds the OLD copy. Replace it in place before sending; do not send both.
+
+## Follow-up trigger
+
+If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. Never turn a follow-up into a seat ask (CastleOak careers-page line above).
+
 ## Touchpoints
 - 2026-09-22 — Sourced from CastleOak's first-party bio page. Title and bio read verbatim; email read out of the page's own JSON-LD. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/20 or Wed 10/21). Old draft retired, not deleted. Send 2026-10-16 -> 2026-10-16. Gate: REWRITE, md call ask HELD (levels.json unratified). Nothing sent.
 
 ## Notes
 

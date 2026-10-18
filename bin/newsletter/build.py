@@ -188,7 +188,7 @@ def nav(current_is_hub, campaign):
     <div class="navlinks">
       <a href="/#services">Services</a>
       <a href="/#how">How it works</a>
-      <a href="/#pricing">Pricing</a>
+      <a href="/#how">How it works</a>
       <a href="/#principal">Operator</a>
       <a href="/insights/">Insights</a>
       <a class="pill" href="/newsletter/"{hub}>Newsletter</a>
@@ -204,7 +204,7 @@ FOOTER = """<footer>
     <div class="fnav">
       <a href="/#services">Services</a>
       <a href="/#how">How it works</a>
-      <a href="/#pricing">Pricing</a>
+      <a href="/#how">How it works</a>
       <a href="/insights/">Insights</a>
       <a href="/newsletter/">Newsletter</a>
       <a href="/#contact">Contact</a>
@@ -391,7 +391,7 @@ def render_issue(iss, published, prev_iss, next_pub):
 <section class="art-cta">
   <div class="wrap">
     <h2>Or have it <em>measured.</em></h2>
-    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,499, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
+    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, scoped and priced on the call, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
     <div class="actions">
       <a href="{booking.book('nl-' + iss['slug'], content="end")}" target="_blank" rel="noopener noreferrer" class="cta">{booking.CTA_BODY}</a>
       {issue_nav}
@@ -517,7 +517,7 @@ def render_hub(pub, sched, preview_links=False):
     <p>I have no client case studies to show you, so I don't use any. Every figure in every issue is third-party published research with a named source, a date, and a sample size where one exists. You can verify the whole argument in ten minutes, which is rather the point.</p>
     <p>No gated PDFs, no lead magnets, no drip sequence. One email on Tuesday, and every issue is published here in full whether you subscribe or not.</p>
     <div class="actions">
-      <a class="cta" href="mailto:auctussystemsandops@gmail.com?subject=Subscribe%20%E2%80%94%20The%20Bottleneck&amp;body=Add%20me%20to%20The%20Bottleneck.%0A%0AName%3A%0ACompany%3A%0AWhat%20you%20run%3A%0A%0A(Optional%2C%20but%20it%20shapes%20what%20I%20write%3A%20the%20one%20recurring%20task%20that%20most%20often%20costs%20you%20a%20day.)">Subscribe &rarr;</a>
+      <a class="cta" href="mailto:kenneth@auctussystemsops.com?subject=Subscribe%20%E2%80%94%20The%20Bottleneck&amp;body=Add%20me%20to%20The%20Bottleneck.%0A%0AName%3A%0ACompany%3A%0AWhat%20you%20run%3A%0A%0A(Optional%2C%20but%20it%20shapes%20what%20I%20write%3A%20the%20one%20recurring%20task%20that%20most%20often%20costs%20you%20a%20day.)">Subscribe &rarr;</a>
       {read_current}
     </div>
     <p class="fineprint">Opens your mail client. I add you by hand — no list-broker, no third party, no resale. Reply "stop" to any issue and you're off it the same day.</p>
@@ -534,7 +534,7 @@ def render_hub(pub, sched, preview_links=False):
 <section class="art-cta">
   <div class="wrap">
     <h2>Or skip the reading and have it <em>measured.</em></h2>
-    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, fixed fee, $2,499, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
+    <p>The issues give you the thinking. A free 20-minute call tells you whether your operation has something worth fixing. If it does, the diagnostic measures it: one week, scoped and priced on the call, credited against the build if you go forward. If it doesn't, I'll say so on the call.</p>
     <div class="actions">
       <a href="{booking.book('nl-hub', content="end")}" target="_blank" rel="noopener noreferrer" class="cta">{booking.CTA_BODY}</a>
       <a href="/insights/" class="cta ghost">Longer writing</a>

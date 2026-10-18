@@ -1,6 +1,7 @@
 ---
 name: Anthony (Tony) McDevitt
 network: s-and-t
+crm: st
 tier: md
 tier_basis: "Equity partner on the desk, so `md`. Entered over the md cap under BRIEF.md. His hiring say is INFERRED (see below)."
 entry: sourced
@@ -79,7 +80,7 @@ Brownstone door #1. Robert Stevens (Partner, Trading; Villanova) is the alternat
 
 **LinkedIn.** No individual email was published first-party, and none may be constructed. No profile URL was confirmed (LinkedIn returns 999 headless), so Kenneth finds the profile by hand and confirms the firm and title match this file before sending.
 
-## Draft — LinkedIn connection note
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — LinkedIn connection note
 
 **Channel:** LinkedIn connection note. Kenneth sends it by hand.
 
@@ -95,6 +96,20 @@ Brownstone door #1. Robert Stevens (Partner, Trading; Villanova) is the alternat
 
 *Gate (`py -3 os/career/outreach/cli.py score --level md`, 2026-10-09):* MASS 13 / SIGNAL 74 / boilerplate 18% / **SEND**.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-22)
+
+**Channel:** LinkedIn connection note, sent by hand. Same hook and sources as the retired draft above; the only change is the call ask (OUTCRY call push, 2026-10-15).
+
+```
+Hey Tony, Brownstone's bio has you as a former collegiate and pro lacrosse player, now on Duke's Board of Athletics. I play lacrosse too, as a Math Finance sophomore at Seton Hall. Is there a Tue 10/27 or Thu 10/29 slot for a 10-minute call on what carried over from the field to the desk?
+```
+
+*Length (len(), 2026-10-15):* 289 characters, 55 words. Under the 300-character connection-note cap; no sign-off fits.
+
+*Gate (score.py --level md, 2026-10-15, scored as one batch of the lane's 22 LinkedIn notes / 2 emails):* MASS 36 / SIGNAL 54 / boilerplate 15% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. The only other flag is the "10 min" cliche (and, where listed, its 15-minute cost), which comes with kenneth-t1's own 10-minute phone ask and is kept on purpose.
+
+Call days are tied to send date 2026-10-22. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
 ## Follow-up trigger
 
 Send-relative (`les-00020`). If there's no reply **21 days after the message actually goes out**, stop. No chase: a cold note to a firm's decision-maker doesn't get a second ask. The next touch comes only with something new to give, and no sooner than 6 weeks after the send (`s-and-t` cadence 4-8 weeks). If he replies, the 10-minute phone call unlocks (kenneth-t1). Propose a specific Tuesday, Wednesday or Thursday.
@@ -102,6 +117,7 @@ Send-relative (`les-00020`). If there's no reply **21 days after the message act
 ## Touchpoints
 
 - 2026-10-09 — Sourced by extro for the OUTCRY small-firm-2027 dispatch (cluster rates-credit-commod-bd). Every seat, hook and email fact re-read first-party on 2026-10-09. Drafts written. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-10-22 -> 2026-10-22. Gate: REWRITE (md call ask; HELD until Kenneth ratifies levels.json or sends with --no-gate). Nothing sent.
 
 ## Notes
 

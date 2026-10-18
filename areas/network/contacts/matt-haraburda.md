@@ -1,6 +1,7 @@
 ---
 name: Matt Haraburda
 network: s-and-t
+crm: st
 tier: md
 entry: sourced
 role: "President, XR Trading"
@@ -99,12 +100,14 @@ No email is on file. No personal address was published on any page retrieved, an
 - role — "president of XR Trading LLC since 2011" — https://www.marketswiki.com/wiki/Matthew_Haraburda (retrieved 2026-10-09)
 - firm — XR Securities' FY2025 audited report: derivative activities "are limited to the trading of equity options and futures" (research pass read; extro re-fetch rate-limited) — https://www.sec.gov/Archives/edgar/data/1413732/000141373226000001/FULLPUBLIC3.pdf (retrieved 2026-10-09)
 
-> Hey Matt, you started at the CBOT in 1995 while working your way through school. I'm a sophomore at Seton Hall majoring in Mathematical Finance. I'd like to hear how XR has brought an undergrad into options and futures market making for a summer. Would a 10-minute call next Thursday work?
+> Hey Matt, you started at the CBOT in 1995 while working your way through school. I'm a sophomore at Seton Hall majoring in Mathematical Finance. I'd like to hear how XR has brought an undergrad into options and futures market making for a summer. Would a 10-minute call Wed 11/4 or Thu 11/5 work?
 
 - **Length:** 289 characters by `len()`, 51 words. Under the 300-character connection-note cap. No sign-off: LinkedIn shows the sender, and "Best regards, Kenneth Lionel" doesn't fit under 300 characters.
 - *Gate `py -3 os/career/outreach/cli.py score --level md` (2026-10-09, scored as one batch of 13): MASS 33 / SIGNAL 54, boilerplate 13%, verdict REWRITE.* Fails on the call ask alone: the md gate forbids any call ask (level-fit 0). Anchor hit, MASS under 40, boilerplate under 25%. Kept because BRIEF.md and kenneth-t1 make the 10-minute phone ask Kenneth's ratified choice, and the gate's reason ("campus recruiting owns the process") is the opposite of this run's premise. With the call sentence deleted the note scores MASS 9 / SIGNAL 40, REWRITE.
 - **Before sending (les-00041):** confirm on his LinkedIn profile that he still holds this seat at XR Trading. If the profile disagrees, hold the note and fix this file. Never send on a stale title.
 - No GPA, no attachment, no referral ask, no request for a cell, text or WhatsApp.
+
+*Days refreshed 2026-10-15 (OUTCRY call push): "next Thursday" read as 10/29 from a Wed 10/28 send (one day out), so the two options replace it; send 2026-10-28. Current text: 296 characters, 54 words by len(). Any length line above is the 2026-10-09 count.* *Gate (score.py --level md, 2026-10-15, scored as one batch of the lane's 22 LinkedIn notes / 2 emails):* MASS 35 / SIGNAL 54 / boilerplate 19% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. The only other flag is the "10 min" cliche (and, where listed, its 15-minute cost), which comes with kenneth-t1's own 10-minute phone ask and is kept on purpose. Call days are tied to send date 2026-10-28. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
 
 ## Follow-up trigger
 
@@ -118,6 +121,7 @@ Send-relative, not dated (les-00020):
 ## Touchpoints
 
 - 2026-10-09 — Sourced by extro, small-firm-2027 derivs-prop pass. Seat, hook and hiring-say evidence re-fetched first-party. Connection note drafted, planned 2026-10-28. Nothing sent.
+- 2026-10-15 — Call-push check (OUTCRY dispatch): draft already asked for a call; days refreshed in place to Wed 11/4 or Thu 11/5 ("next Thursday" read as 10/29 from a Wed 10/28 send (one day out)). Send 2026-10-28 -> 2026-10-28. Gate: REWRITE (md call ask; HELD until ratified or --no-gate). Nothing sent.
 
 ## Notes
 

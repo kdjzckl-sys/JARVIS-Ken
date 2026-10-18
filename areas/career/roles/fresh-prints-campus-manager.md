@@ -6,7 +6,9 @@ status: watch
 term: Academic year, flexible around classes
 class_years: "\"Note: This position is only for undergraduate college students in the United States.\" - no class year or graduation window stated"
 eligible: yes
-location: Seton Hall University campus
+location: "Seton Hall University campus (on-campus role)"
+seat: remote
+seat_note: "on-campus at Seton Hall: no commute"
 opens: ""
 closes: ""
 date_confidence: stated
@@ -69,3 +71,4 @@ graduation bar. **Dates: none stated.** `updated_at` 2026-05-22, live at retriev
   still correct: commission-only, explicitly *"not a guaranteed-pay position"*, and campus
   apparel sales does not move the compass. Apply URL re-verified HTTP 200. `revisit`
   2026-10-01 → **2027-01-15**, the spring campus-manager cycle.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (on-campus at Seton Hall: no commute).

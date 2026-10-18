@@ -231,7 +231,9 @@ def claude_tools_for(codename: str) -> str:
 # allowlist above already omits every MCP tool, but a bus message can pass its own
 # allowed_tools, and a deny beats an allow in every permission mode. Fails CLOSED:
 # an unreadable json still denies this floor.
-_FLEET_DENY_FLOOR = ("mcp__claude_ai_Higgsfield", "mcp__claude_ai_Higgsfield__*")
+_FLEET_DENY_FLOOR = ("mcp__claude_ai_Higgsfield", "mcp__claude_ai_Higgsfield__*",
+                     "mcp__claude_ai_Base44", "mcp__claude_ai_Base44__*",
+                     "mcp__base44", "mcp__base44__*")
 _FLEET_DENY_RULE = re.compile(r"^[A-Za-z0-9_*().:/ -]+$")
 
 

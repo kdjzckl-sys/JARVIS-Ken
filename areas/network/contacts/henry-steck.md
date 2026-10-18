@@ -25,6 +25,7 @@ source_urls:
   - https://www.shu.edu/business/news/business-leadership-center-celebrates-class-of-2020.html
   - https://www.linkedin.com/in/henry-steck-417438122
   - https://api.brokercheck.finra.org/search/individual/7123481?wt=json
+crm: st
 ---
 
 # Henry Steck
@@ -68,6 +69,7 @@ He sat in Kenneth's exact student seat six years earlier and is now an associate
 ## Touchpoints
 - 2026-04-13: Connected on LinkedIn. Never messaged.
 - 2026-10-05: Sourced by extro from pirate's `recruiting-2027` handoff (pirate row: "RECRUITING LANE, extro drafts, not pirate"). SHU page re-read first-party; seat taken from Kenneth's export. Draft above, send 2026-10-27. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-10-27 -> 2026-10-27. Gate: SEND. Nothing sent.
 
 ## Notes
 - `pirate_overlap: true`. He's in pirate's alumni pipeline, marked extro's. No Hall Street Fund ask may reach him in the same 4-week window as this note.
@@ -89,7 +91,7 @@ The connect queue re-issued him as `exchange_feature` (open_draft). Same person,
 - Follow-up trigger: if no reply 14 days after send, one message with three interview questions written out, then stop.
 - 2026-10-06: Draft fixed in place to the exchange_feature ask (extro). Nothing sent.
 
-## 2026-10-10: LIVE SEND, sendable as-is (extro-daily 10-06 retry). Supersedes BOTH the 10-05 and 10-06 drafts. Send Tue 2026-10-27.
+## (retired 2026-10-15, superseded by the call-ask draft below) 2026-10-10: LIVE SEND, sendable as-is (extro-daily 10-06 retry). Supersedes BOTH the 10-05 and 10-06 drafts. Send Tue 2026-10-27.
 
 **Channel:** LinkedIn message, 1st-degree, never messaged. The 10-06 exchange_feature text couldn't go out until the Stillman Exchange editor said yes. This one has no prerequisite. The rung-1 hook (SHU class-of-2020 feature: SMIF leadership, then the MS rotational program) carries it. The ask is one question about his path. The Exchange shows up as an offer to pitch his path to the editor, which Kenneth can do as a staff writer whatever the editor decides. The interview ask moves to the follow-up and goes only after the editor says yes.
 
@@ -105,3 +107,25 @@ The connect queue re-issued him as `exchange_feature` (open_draft). Same person,
 - The date holds for Morgan Stanley spacing (Carswell 10-14, Hoffman 11-04). The three messages share no sentence.
 - Follow-up: if silent by 2026-11-10 AND the editor has approved the feature, send the 10-06 interview-ask text above, once. If the editor hasn't approved, stop.
 - After sending: `py -3 bin/network/mark_sent.py henry-steck`.
+
+## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-10-27)
+
+```
+Hey Henry,
+
+Seton Hall's class of 2020 feature has you in leadership roles in Stillman's Student Managed Investment Fund before Morgan Stanley's rotational program. I run that fund now as co-VP, under its new name, the Hall Street Fund.
+
+Do you have 10 minutes by phone Wed 11/4 or Thu 11/5? I'd like to hear how the rotation landed you in Transportation & Infrastructure.
+
+Kenneth
+```
+
+*Length (len(), 2026-10-15):* 381 characters, 65 words.
+
+*Gate (score.py --level associate, 2026-10-15):* MASS 30 / SIGNAL 84 / boilerplate 0% / SEND.
+
+Call days are tied to send date 2026-10-27. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Morgan Stanley house: goes after the warm MS threads (Adeel Quraish, Michael Carswell). pirate overlap: no Hall Street Fund ask in the same 4-week window. The Stillman Exchange feature pitch moves to the second touch.
+
+**Follow-up:** If no reply 10 business days after it goes out, one in-thread follow-up with something new (the Exchange feature offer, if the editor has said yes); then stop.

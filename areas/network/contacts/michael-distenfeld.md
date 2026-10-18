@@ -10,9 +10,10 @@ how_met: cold
 status: cold
 sourced: 2026-08-24
 first_touch: ""
-planned_first_touch: 2026-09-23
+planned_first_touch: 2026-10-15
 last_touch: ""
-next_touch: 2026-09-23
+next_touch: 2026-10-15
+crm: st
 priority: high
 pirate_overlap: false
 email: ""
@@ -89,7 +90,7 @@ What he has is a narrow, informed question about *that* desk rather than a gener
 
 `s-and-t` — **4–8 week minimum gap. One follow-up maximum, then park.**
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-23)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-23)
 
 **Channel:** LinkedIn connection request with note. **249 characters** (limit 300) —
 counted with `len()` before this number was written down.
@@ -128,6 +129,22 @@ desk seat.
 **not** claim Kenneth has traded RMBS, read Odeon research, or been referred. **Do not
 assert Odeon's headcount, AUM or trading volumes** — none was retrieved.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-15)
+
+Same hook (Odeon's own team page: "Senior Vice-President, RMBS Sales & Trading", desks named individually). The one-line question is now the topic of a 10-minute call.
+
+```
+Hey Michael, Odeon splits sales and trading into named product desks, and you own RMBS. I'm a Seton Hall sophomore in Math Finance. Could you do 10 minutes by phone after the close Tue 10/20 or Wed 10/21? I'd ask whether you still price the bonds as an SVP on a desk that size.
+```
+
+*Length (len(), 2026-10-15):* 277 characters, 54 words.
+
+*Gate (score.py --level vp, 2026-10-15):* MASS 29 / SIGNAL 84 / boilerplate 0% (batch of 24 in this pass: 19%) / SEND.
+
+Call days are tied to send date 2026-10-15. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+⚠ Frontmatter `channel: inbox` / `inbox: info@allenbyfinance.com` / `channel_source: allenbyfinance.com/about` does not belong to this person (Odeon publishes no individual address; see ## CHANNEL). The channel is LinkedIn. Never send this to that inbox.
+
 ## Follow-up trigger
 
 **If he accepts but has not replied 4 weeks after the note goes out**, send one DM
@@ -146,6 +163,7 @@ securitized research under his name, or an event where he is present.
 - 2026-09-30 — Currency check (daily pass): STILL-CURRENT. odeoncap.com/team.html retrieved: 'Senior Vice-President, RMBS Sales & Trading'; FINRA BrokerCheck public API CRD 4987805 Active at Odeon. Draft sends as written.
 
 - 2026-08-24 — Sourced by extro from Odeon Capital Group's own team page, **re-retrieved directly by extro the same day** to confirm the seat verbatim and to establish that no individual channel is published. All five gate fields pass; channel resolves via a single named LinkedIn search step. Staged 2026-09-23. No contact.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/20 or Wed 10/21). Old draft retired, not deleted. Send 2026-09-23 -> 2026-10-15. Gate: SEND (vp). Nothing sent.
 
 ## Notes
 

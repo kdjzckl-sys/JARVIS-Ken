@@ -11,9 +11,9 @@ how_kenneth_knows: "LinkedIn 1st-degree since 17 Feb 2026. NEVER-MESSAGED: zero 
 status: "connected-never-messaged"
 sourced: "2026-10-07"
 first_touch: ""
-planned_first_touch: "2026-10-13"
+planned_first_touch: 2026-10-27
 last_touch: ""
-next_touch: "2026-10-13"
+next_touch: 2026-10-27
 priority: "medium"
 pirate_overlap: false
 email: ""
@@ -32,6 +32,7 @@ channel_checked: "2026-10-07"
 blocked_by: ""
 headline: ""
 source_urls: []
+crm: st
 ---
 # Anthony Gonzalez, MBA
 
@@ -66,7 +67,7 @@ jpmorgan/j.p. morgan/jpmc/jpm chase) for 2026-10-07 through 2026-12-08:** 10-06 
 12-08 olayiwola. **2026-10-13 carries zero JPM touches** and sits in the gap between the 10-09 and
 10-14 cluster — the only genuinely JPM-free weekday in the near-term window. Staged there.
 
-## Draft — LinkedIn message to an existing 1st-degree connection, 2026-10-07 (send 2026-10-13)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — LinkedIn message to an existing 1st-degree connection, 2026-10-07 (send 2026-10-13)
 
 **Channel:** in-thread LinkedIn DM, sent by Kenneth by hand. Connect-queue `do` field caps this
 move at "under 60 words, one question about their seat" — this draft: 47 words, 255 characters
@@ -92,8 +93,31 @@ second ask.
   never messaged). One-door-per-house checked against the whole JPM-tagged set on disk; Gilbert
   Rodriguez (same firm, same queue, same day) deliberately left undrafted. LinkedIn message
   drafted, dated 2026-10-13 after a full JPM-collision sweep. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 10-13 -> 10-27, behind the four warm JPM threads. Gate associate: SEND. Nothing sent.
 
 ## Notes
 
 If he replies, Gilbert Rodriguez's stalled no-reply thread becomes a natural second JPM touch in
 a later pass rather than a same-week collision with this one.
+
+## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-10-27)
+
+**Channel:** LinkedIn DM to an existing 1st-degree connection (never messaged). Kenneth sends by hand.
+**Last real exchange on file:** None. Connected 2026-02-17, never messaged in either direction.
+
+```
+Hey Anthony,
+
+We've been connected since February and never actually talked. Your profile has you as an Associate at JPMorgan Chase after your MBA.
+
+I'm a Seton Hall sophomore in Math Finance aiming at markets. Could I call you for 10 minutes Wed 11/4 or Thu 11/5 on what the MBA prepared you for, versus what you had to learn on the job?
+
+Kenneth
+```
+
+*Length (len(), 2026-10-15):* 347 characters, 64 words.
+*Gate, 2026-10-15 (score.py --level associate): MASS 29 / SIGNAL 84 / boilerplate 0% / SEND.*
+Call days are tied to send date 2026-10-27. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop.
+Seat is LinkedIn-stated only; the draft asserts nothing beyond "Associate at JPMorgan Chase after your MBA" (export).
+After sending: `py -3 bin/network/mark_sent.py anthony-gonzalez` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).

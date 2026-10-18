@@ -25,7 +25,7 @@ ats: "pass (2026-09-02, standing) — FINANCE hard checks green. No keyword chec
 reviewed: ""
 sourced: 2026-09-06
 applied: ""
-revisit: 2026-10-15
+revisit: ""
 ---
 
 # Deutsche Bank — Virtual Insight Series, Corporate Bank

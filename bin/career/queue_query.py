@@ -21,6 +21,7 @@ import sys, re, datetime, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import track_gate  # noqa: E402  S&T-only insight rule (Kenneth, 2026-10-11). Runs before score.
+import seat_gate   # noqa: E402  NY-only seat + insight pay exemption (Kenneth, 2026-10-16). Runs before score.
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ROLES = ROOT / "areas" / "career" / "roles"
@@ -111,6 +112,11 @@ def why_excluded(r):
     gate = track_gate.blocked(r)
     if gate:
         return gate
+    # 2026-10-16: the NY-only seat rule and the paid rule are scope rules too. Wilmington,
+    # Jupiter and three Chicago seats sat on the SUBMIT-TODAY list because nothing here asked.
+    gate = seat_gate.blocked(r)
+    if gate:
+        return gate
     if r["_closes"] is None:
         return f"closes={r.get('closes', '') or '(empty)'} (not a date)"
     if r["_score"] < 70:
@@ -185,7 +191,8 @@ def main():
                if str(r.get("status", "")).strip() == "open"
                and r["_score"] >= 70
                and r["_closes"] is None
-               and not track_gate.blocked(r)]
+               and not track_gate.blocked(r)
+               and not seat_gate.blocked(r)]
     undated.sort(key=lambda r: -r["_score"])
     print(f"\nUNDATED QUALIFIERS (open, score>=70, no parseable close date): {len(undated)}")
     print("  Not sortable by deadline, so NOT auto-queued. The pass must place or defer each one.")
@@ -311,6 +318,22 @@ def main():
         if blocked_in_manifest:
             print("\nFAIL: the queue manifest carries insight programs the track gate blocks:")
             for x in blocked_in_manifest:
+                print(f"  - {x}")
+            rc = 1
+
+        # NY-only seat rule + insight pay exemption (2026-10-16). Same shape as the track gate:
+        # an untagged live role, an out-of-NYC seat still live, or a mistagged seat is a FAIL.
+        sv = seat_gate.violations(roles)
+        if sv:
+            print(f"\nFAIL: {len(sv)} seat-gate violation(s) (NY-only rule, ROLE-SPEC 'Seat gate'):")
+            for slug, msg in sv:
+                print(f"  - {slug}: {msg}")
+            rc = 1
+        seat_blocked = [s for s in declared if s in known
+                        and seat_gate.blocked(next(r for r in roles if r["_slug"] == s))]
+        if seat_blocked:
+            print("\nFAIL: the queue manifest carries roles the seat gate blocks:")
+            for x in seat_blocked:
                 print(f"  - {x}")
             rc = 1
 

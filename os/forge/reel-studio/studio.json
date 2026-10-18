@@ -37,8 +37,8 @@
         "JARVIS/wiki/raw/agents/bugatti"
       ],
       "lanes": {
-        "meme": {"studio_renders": true, "outro_rule": "send_first", "why": "decisions/2026-10-08-altego-unflinching-and-three-lane-daily.md: meme = identity humour built to be sent; ig-format-spec.md: send-first two-verb outro naming a relationship"},
-        "d2c": {"studio_renders": true, "outro_rule": "free_read", "why": "same decision: d2c ends on a direct CTA to take the free read"},
+        "meme": {"studio_renders": false, "studio_drafts": true, "outro_rule": "send_first", "why": "decisions/2026-10-08-altego-unflinching-and-three-lane-daily.md: meme = identity humour built to be sent; ig-format-spec.md: send-first two-verb outro naming a relationship", "why_no_render": "Kenneth 2026-10-14 rejected all three studio Alt. Ego reels: 'i really dont like the format of the reels they look like auctus and on top of that the other reels look better'. Alt. Ego renders in os/altego/reels (common.mjs SEGS, render.mjs, audio.py; PRISM); the studio drafts and gates the copy only"},
+        "d2c": {"studio_renders": false, "studio_drafts": true, "outro_rule": "free_read", "why": "same decision: d2c ends on a direct CTA to take the free read", "why_no_render": "same 2026-10-14 ruling as meme: draft and gate here, render in os/altego/reels"},
         "founder": {"studio_renders": false, "outro_rule": "none", "why": "Kenneth on camera, face on the cover, personal IG (decisions/2026-10-09-altego-founder-lane-personal-account.md). The studio never renders a founder reel; Kenneth films it."}
       },
       "per_day": 2,

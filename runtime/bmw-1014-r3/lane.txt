@@ -1,0 +1,24 @@
+NIGHTLY VERTICAL: Accounting
+slug           : accounting
+weekday        : Wednesday
+sub-segments   : regional CPA / tax / audit / advisory firms
+size band      : $5M-$250M revenue, 25-600 headcount   (Kenneth's 2026-08-27 override - see header)
+geo            : NEW JERSEY / NEW YORK ONLY - hard gate, non-negotiable
+DM title family: Managing Partner, Managing Member, CEO, COO, Firm Administrator, Director of Operations, Controller
+
+PRIMARY SOURCES (sweep in this order):
+  1. Accounting Today M&A coverage (accountingtoday.com) - dated, named, weekly
+  2. CPA Practice Advisor mergers-acquisitions section
+  3. ROI-NJ and NJBIZ finance sections
+  4. NJCPA member and classified directories (njcpa.org)
+  5. NJBIZ annual Top NJ Accounting Firms ranking table
+
+LANE NOTE:
+  Highest-yield lane in the whole rotation and the reason the rotation exists. The NJ/NY accounting M&A wave publishes a dated, named integration signal almost weekly. A merger IS the buying signal: two workpaper conventions, two client-file systems, two staffs. Screen hard for a PE sponsor - a sponsor-backed firm usually has a transformation function, which is a no-in-house-AI-team disqualifier.
+
+DEDUPE CORPUS (every company below is already taken - check before you ship):
+  60 BMW CSVs, 1303 unique companies
+  1371 deals already in areas/auctus/lambo/deals.json
+  corpus dir: JARVIS/wiki/raw/agents/bmw/
+
+OUTPUT SLUG: 2026-10-16-njny-accounting

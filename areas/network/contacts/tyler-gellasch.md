@@ -30,9 +30,10 @@ email_verified: ""
 source_urls:
   - https://healthymarkets.org/tyler-gellasch
   - https://healthymarkets.org/archives/3031
-headline: "Webster, and why market structure"
+headline: "Senate counsel to Healthy Markets"
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Tyler Gellasch
@@ -114,8 +115,9 @@ the trade is honestly weak**, not because the person is uninteresting.
 ## Touchpoints
 
 - 2026-08-27 — Sourced by extro. Seat **"President and CEO"** verbatim from the org's own bio page and confirmed on a second page of the same site; prior roles (US Senate counsel, counsel to SEC Commissioner Kara M. Stein) recorded from the same page. ⛔ **Stale third-party title caught and rejected at sourcing** (a conference speaker page prints "Executive Director"). All five gate fields pass. **Channel not retrieved — unstaged deliberately** (`next_touch: ""`). No contact.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-10-29 -> 2026-10-29. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
-## Draft - first touch (personalized batch, 2026-09-22)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (personalized batch, 2026-09-22)
 
 **Subject:** Webster, and why market structure
 
@@ -134,6 +136,33 @@ The question: does the Webster version of the argument ever actually land in a r
 ```
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+
+## Draft - call ask, email, 2026-10-15 (send 2026-10-29)
+
+**Subject:** Senate counsel to Healthy Markets
+
+```
+Hey Tyler,
+
+You drafted Dodd-Frank provisions as Senate counsel and advised SEC Commissioner Kara Stein before launching Healthy Markets in 2015.
+
+I'm a sophomore studying Mathematical Finance at Seton Hall, aiming at a trading seat, and trying to learn which market-structure rules are genuinely contested and which only sound contested from outside.
+
+Is Wed 11/4 or Thu 11/5 open for a 10-minute call on the fight a trading desk still misreads most?
+
+Best regards,
+Kenneth Lionel
+```
+
+Signature block empty (st-emails.json signature would print the name twice).
+
+*Length (len(), 2026-10-15):* 481 characters, 76 words.
+
+*Gate (score.py --level md, 2026-10-15):* MASS 30 / SIGNAL 46 / boilerplate 0% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.
+
+Call days are tied to send date 2026-10-29. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** md: HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. Hook changed on purpose: the retired draft leaned on family details from a partisan campaign bio; the rewrite uses the career path on the organisation's own bio page. Subject/headline changed to match. Never write "Executive Director". Address ty@healthymarkets.org is first-party.
 
 ## Follow-up trigger
 

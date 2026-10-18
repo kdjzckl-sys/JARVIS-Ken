@@ -34,6 +34,7 @@ source_urls:
 headline: "Investor relations to the sell-side"
 queued_at: "2026-10-07"
 gmail_draft_at: "2026-10-08"
+crm: st
 ---
 
 # Brandon Vazquez
@@ -52,7 +53,7 @@ gmail_draft_at: "2026-10-08"
 
 Junior-band `s-and-t` seat at a house with **no prior door in this CRM**. The future trade: a one-line answer now, a name that recognises Kenneth's when the Summer 2028 cycle opens in early 2027. Kenneth's give: a specific, answerable question about their own path (attention, not a favour), and nothing asked for beyond one line.
 
-## Draft - first touch (email). Send 2026-10-27.
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (email). Send 2026-10-27.
 
 **Network:** `s-and-t` / `analyst`. **Channel:** email to `bvazquez@williamblair.com` (printed first-party). **Body 454 characters.**
 
@@ -73,17 +74,45 @@ Kenneth
 **Honesty check.** Every career fact is on the firm's own bio page. Cold, stated as cold. No mutual, no flattery, no title inflation. "Sophomore" is correct as of September 2026.
 **Trade check.** One question, answerable in a line. No call, no referral, no resume.
 
+## Draft - call ask, email, 2026-10-15 (send 2026-10-27)
+
+**Subject:** Investor relations to the sell-side
+
+```
+Hey Brandon,
+
+Your William Blair bio runs from medtech investor relations at the Ruth Group to associate at Canaccord to your own animal health and dental coverage. Coming in from the company side is a route I rarely see from a non-target school.
+
+I'm a second-year Math Finance student at Seton Hall.
+
+Would a 10-minute phone call Wed 11/4 or Thu 11/5 work, so I can hear whether the IR years helped you win the associate seat?
+
+Best regards,
+Kenneth Lionel
+```
+
+Signature block empty (st-emails.json signature would print the name twice).
+
+*Length (len(), 2026-10-15):* 458 characters, 81 words.
+
+*Gate (score.py --level analyst, 2026-10-15):* MASS 29 / SIGNAL 84 / boilerplate 0% / SEND.
+
+Call days are tied to send date 2026-10-27. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Verified address bvazquez@williamblair.com. The 2026-10-08 Gmail draft holds the OLD copy: replace it before sending.
+
 ## Follow-up trigger
 
-No reply by **2026-11-10** -> send once:
+No reply 7 business days after it actually goes out -> send once (new information, no re-ask of the call):
 
 > Brandon - one line, then I'll leave it: what would you tell a sophomore to build first if research is the goal?
 
-Nothing by **2026-11-24** -> close. No third message.
+Nothing 10 business days after that -> close. No third message.
 
 ## Touchpoints
 
 - 2026-09-30 - Sourced by extro (daily pass). Page and FINRA currency both checked the same day. Draft staged for 2026-10-27; no contact made.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-10-27 -> 2026-10-27. Gate: SEND. Nothing sent.
 
 ## Notes
 

@@ -1,0 +1,101 @@
+---
+name: "Morgan Stanley Campus Recruiting (North America inbox)"
+network: s-and-t
+crm: st
+entry: sourced
+tier: recruiter
+role: "North America campus recruiting inbox"
+firm: "Morgan Stanley"
+how_kenneth_knows: ""
+how_met: cold
+status: cold
+sourced: 2026-10-16
+first_touch: ""
+planned_first_touch: 2026-10-21
+last_touch: ""
+next_touch: 2026-10-21
+priority: high
+pirate_overlap: false
+email: ""
+email_pattern: ""
+linkedin: ""
+phone: ""
+inbox: "MSCampusRecruiting@MorganStanley.com"
+channel: inbox
+channel_source: "https://www.morganstanley.com/people-opportunities/apply-contact"
+channel_verified: routed
+channel_checked: 2026-10-16
+email_source: "https://www.morganstanley.com/people-opportunities/apply-contact"
+email_verified: ""
+blocked_by: ""
+campaign: shu-2026-10-16
+first_touch_mailbox: ""
+source_urls:
+  - https://www.morganstanley.com/people-opportunities/apply-contact
+  - https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/pl/2/opp/22166-Morgan-Stanley-2026-Early-Insights-Program/en-GB
+---
+
+# Morgan Stanley Campus Recruiting (North America inbox)
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Morgan Stanley Campus Recruiting (North America inbox) |
+| Current firm | Morgan Stanley |
+| Current seat | North America campus recruiting inbox |
+| Why them | MS publishes a North America campus inbox and runs the one live bulge-bracket sophomore program with Sales & Trading listed and Kenneth's exact graduation window. |
+| Source URL | https://www.morganstanley.com/people-opportunities/apply-contact |
+
+## Why them
+
+Retrieved facts the draft is built on (quoted from https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/pl/2/opp/22166-Morgan-Stanley-2026-Early-Insights-Program/en-GB): "open to second-year undergraduate students graduating between December 2028 and June 2029"; Sales & Trading listed among the areas; virtual sessions November 2 and November 5, 5:30pm ET. Close: MS careers feed eventEndDate 'Friday, October 30, 2026' (hunter, 2026-10-16); the posting text states no deadline.
+
+## Why this person matters
+
+MS publishes a North America campus inbox and runs the one live bulge-bracket sophomore program with Sales & Trading listed and Kenneth's exact graduation window.
+
+**Channel evidence.** MSCampusRecruiting@MorganStanley.com is printed at https://www.morganstanley.com/people-opportunities/apply-contact: Morgan Stanley North America Headquarters ... For general recruiting inquiries, email: MSCampusRecruiting@MorganStanley.com (also printed on /people-opportunities/students-graduates/resources/note-on-recruitment-scams) Checked: 2026-10-16 (sub-pass fetched both first-party pages). No address was guessed.
+
+**Hook source.** https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/pl/2/opp/22166-Morgan-Stanley-2026-Early-Insights-Program/en-GB -- "open to second-year undergraduate students graduating between December 2028 and June 2029"; Sales & Trading listed among the areas; virtual sessions November 2 and November 5, 5:30pm ET. Close: MS careers feed eventEndDate 'Friday, October 30, 2026' (hunter, 2026-10-16); the posting text states no deadline.
+
+## Proposed draft (for Kenneth's review: NOT queued)
+
+Mailbox: **SHU** (kenneth.lionel@student.shu.edu), channel: email. Subject: `Early Insights, Class of 2029`. Batch copy: `areas/network/outbox/2026-10-16-shu/morgan-stanley-campus-recruiting.md`. Nothing sends; this heading is deliberately not `## Draft`, so `st_line.py queue` (whose output the SHU auto-send path reads) cannot pick it up.
+
+```
+Hello,
+
+The 2026 Early Insights Program is open to "second-year undergraduate students graduating between December 2028 and June 2029," with Sales & Trading among the areas and sessions on November 2 and 5. That's my class: I graduate from Seton Hall in 2029 with a Mathematical Finance degree.
+
+One thing the posting doesn't say: does Early Insights feed the Summer 2028 Sales & Trading summer analyst process directly, or does a separate sophomore markets track open later this year?
+
+Happy to cover it in a 10-minute phone call instead, any afternoon Tuesday through Thursday next week.
+
+Best regards,
+Kenneth Lionel
+
+Seton Hall University | Stillman School of Business
+B.S. Mathematical Finance, Class of 2029
+```
+
+**Follow-up** (5 business days after the first note goes out, once; then stop):
+
+```
+Hello,
+
+Following up on my Early Insights question. All I'm trying to learn is whether there's a second sophomore markets entry point after the November sessions, or whether Early Insights is the one. A one-line answer is plenty.
+
+Best regards,
+Kenneth Lionel
+```
+
+**Pre-send checks:**
+- Register for Early Insights (opp 22166) BEFORE sending. MS's careers feed puts the close at Fri 2026-10-30; submit by 10-29. Do not send this about a program you haven't registered for.
+- Send by 10-28 so the question is still live before the window closes.
+
+## Touchpoints
+
+## Notes
+
+- 2026-10-16 -- sourced and drafted by extro (OUTCRY delegation, SHU-mailbox batch). 

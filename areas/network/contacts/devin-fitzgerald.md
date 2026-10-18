@@ -93,3 +93,6 @@ Seton Hall, Math Finance '29, aiming at markets. Which half actually transferred
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
+## Touchpoints
+
+- 2026-10-15 — Call-push pass (OUTCRY dispatch): SKIPPED, not rewritten. No sendable channel (no LinkedIn URL on file; the email is an unobserved jpmorgan.com pattern) and the Lehman hook is an unsourced line from Kenneth's sheet. Cold JPM doors also wait behind the warm JPM threads. To unblock: Kenneth confirms the Lehman detail and finds the profile by hand, then a call-ask note gets written. Nothing sent.

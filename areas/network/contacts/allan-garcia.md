@@ -11,9 +11,9 @@ how_kenneth_knows: "LinkedIn 1st-degree since 2026-04-12. NEVER MESSAGED: zero t
 status: "connected-never-messaged"
 sourced: "2026-10-06"
 first_touch: ""
-planned_first_touch: "2026-10-09"
+planned_first_touch: 2026-10-26
 last_touch: ""
-next_touch: "2026-10-09"
+next_touch: 2026-10-26
 priority: "medium"
 pirate_overlap: false
 email: ""
@@ -33,6 +33,7 @@ blocked_by: ""
 headline: ""
 source_urls:
   - https://www.linkedin.com/in/allangarcia7
+crm: st
 ---
 # Allan Garcia
 
@@ -62,7 +63,7 @@ A warm-ish VP at the same house. Not a Global Markets seat, so he is the wrong p
 
 No email. LinkedIn only.
 
-## Draft - LinkedIn message, 2026-10-06 (send 2026-10-09)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - LinkedIn message, 2026-10-06 (send 2026-10-09)
 
 **Channel:** LinkedIn DM to an existing 1st-degree connection, sent by Kenneth by hand. 367 characters, 63 words.
 
@@ -77,7 +78,24 @@ If no reply 7 days after the actual send, stop. LinkedIn silence carries near-ze
 ## Touchpoints
 
 - 2026-10-06: Entered from the LinkedIn export (1st-degree, never messaged). LinkedIn message drafted. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch), Kenneth's 10-10 BBVA order: ends in a 10-minute call ask (Thu 10/29 or Wed 11/4). Old draft's 10/20-10/21 days moved with the send. Old draft retired, not deleted. Send 10-09 -> 10-26 (a BBVA-email-free day; Denzel first 10-15). Gate vp: SEND. Nothing sent.
 
 ## Notes
 
 Send after Denzel (10-07) so two BBVA LinkedIn messages don't land on the same day.
+
+## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-10-26)
+
+**Channel:** LinkedIn DM to an existing 1st-degree connection (never messaged). Kenneth sends by hand.
+**Last real exchange on file:** None. Connected since April, never messaged.
+
+```
+Hey Allan, trade finance sales inside BBVA's Institutional Client Group is a part of the floor I can't picture yet, in a year when BBVA CIB posted record first-half revenue. I'm a Seton Hall sophomore in Math Finance aiming at markets. Could I call you for 10 minutes Thu 10/29 or Wed 11/4 on what problem a client usually brings you?
+```
+
+*Length (len(), 2026-10-15):* 334 characters, 61 words.
+*Gate, 2026-10-15 (score.py --level vp): MASS 35 / SIGNAL 84 / boilerplate 0% / SEND.*
+Call days are tied to send date 2026-10-26. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+**Follow-up:** If no reply 7 days after it actually goes out, stop. Do not nudge a VP twice on LinkedIn.
+BBVA group fact: record H1 2026 CIB revenue, same bbva.com source as denzel-boateng.md, worded differently. His seat is Trade Finance Sales, Institutional Client Group; never called Global Markets.
+After sending: `py -3 bin/network/mark_sent.py allan-garcia` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).

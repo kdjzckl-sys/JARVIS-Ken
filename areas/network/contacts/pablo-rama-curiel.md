@@ -11,9 +11,9 @@ how_kenneth_knows: ""
 status: "cold"
 sourced: "2026-10-06"
 first_touch: ""
-planned_first_touch: "2026-10-19"
+planned_first_touch: "2026-10-22"
 last_touch: ""
-next_touch: "2026-10-19"
+next_touch: "2026-10-22"
 priority: "medium"
 pirate_overlap: false
 email: "pablo.ramacuriel@bbva.com"
@@ -36,6 +36,7 @@ source_urls:
   - https://www.bbvamarketstrategy.com/author/pablo-rama-curiel/
 queued_at: "2026-10-07"
 gmail_draft_at: "2026-10-08"
+crm: st
 ---
 # Pablo Rama Curiel
 
@@ -81,7 +82,7 @@ Best regards,
 Kenneth Lionel
 ```
 
-## Draft - first touch email, 2026-10-10 (send 2026-10-19)
+## Draft - first touch email, 2026-10-10 (send 2026-10-22)
 
 **Subject:** Seton Hall sophomore - SSAs to Financials credit
 
@@ -114,6 +115,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 
 - 2026-10-06: Sourced from the team page and author page; email verified first-party. Nothing sent.
 - 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-19. Nothing sent. The 2026-10-08 Gmail draft holds the OLD copy: replace it before sending.
+- 2026-10-15 — Call-push check (OUTCRY dispatch): the 10-10 draft already asks for a call (15 minutes, Wed 10/28 or Thu 10/29); text unchanged, days still clear of the new send date. Send 2026-10-19 -> 2026-10-22. The 2026-10-08 Gmail draft still holds the OLD copy: replace it before sending. Nothing sent.
 
 ## Notes
 

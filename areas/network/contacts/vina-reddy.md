@@ -10,9 +10,10 @@ how_met: school
 status: cold
 sourced: 2026-07-28
 first_touch: ""
-planned_first_touch: 2026-07-30
+planned_first_touch: 2026-10-15
 last_touch: ""
-next_touch: 2026-10-07  # Re-dated 2026-09-25 — Variant B unchanged (297 ch), send as-is. Was 2026-09-03, 22 days overdue.
+next_touch: 2026-10-15
+crm: st
 priority: high
 pirate_overlap: true
 email: ""
@@ -125,6 +126,7 @@ verification is not verification, and the guard is asking *which surface did thi
 - 2026-09-25 — Gone-quiet audit: **class 1, drafted never sent** (`next_touch: 2026-09-03`, 22 days overdue; `first_touch: ""`). Live Variant B re-read: "in the next two weeks" is relative, no dead clause; 297 ch, 3 of margin, do not edit without re-counting. Re-dated 2026-10-07. Nothing sent.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. Searched EDGAR full-text (address, 'Vina Reddy', 'Vina Tailor'), BlackRock IR, shu.edu. BlackRock first.last@blackrock.com confirmed on other staff (see areas/network/learning/firm-format-evidence.md); vina.tailor@ also possible if mail is under maiden name.
 - 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). UNCONFIRMED. SHU alumni-board and colloquium pages print only alumniboard@shu.edu; EDGAR "vina.reddy" = 0.
+- 2026-10-15 — Pulled forward from 2026-10-19 into SEND TODAY (`os/career/calls/2026-10-15-call-push.md`); the call days in the 2026-10-15 draft still sit 4+ days out. Nothing sent.
 
 ## Draft — first touch, VARIANT A — ⛔ RETIRED 2026-08-27. DO NOT SEND. Kept for the diff only.
 
@@ -361,7 +363,7 @@ send moment and neither contains an absolute date.
   **"August 31 Monday Classes Begin"** and **"September 8 Tuesday Add/Drop and Late
   Registration End."** "Second year" is true from tomorrow.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-04, superseded; pattern-only address, never send) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Seton Hall '29, writing to a Seton Hall '17
 
@@ -383,7 +385,7 @@ Typing two lines back works. So does 15 minutes, if that's easier.
 Kenneth
 ```
 
-## 2026-10-04 — VOICE REWRITE. THIS IS THE LIVE SEND. Supersedes every earlier draft in this file and in connect/drafts/2026-10-01.md / 2026-10-02.md.
+## 2026-10-04 — VOICE REWRITE (retired 2026-10-15, superseded by the call-ask draft below). Was the live send. Supersedes every earlier draft in this file and in connect/drafts/2026-10-01.md / 2026-10-02.md.
 
 Why rewritten: the 10-02 send sheet scored 17/20 and lost on voice: every message ended on a soft escape hatch plus "Best regards, Kenneth Lionel", and "10 minutes by phone, Tuesday through Thursday" repeated across the batch. This version drops the escape hatch, signs by channel (chat-register "Kenneth" or nothing in threads Kenneth has already had; no sign-off on connection notes; "Best regards, Kenneth Lionel" only on cold first-touch email), and asks for one specific thing.
 
@@ -394,3 +396,19 @@ LinkedIn connection request with note, no sign-off. **Send Wed 2026-10-07.** Mov
 - Gate `--level associate`: MASS 3.3 / SIGNAL 68.8, SEND (2026-10-04). 48 words, 260 characters.
 
 - 2026-10-04 — Voice rewrite written (extro). Nothing sent. After sending: `py -3 bin/network/mark_sent.py vina-reddy`.
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-19)
+
+THIS IS THE LIVE SEND. Same move as the 10-04 voice rewrite (Stillman Exchange feature on her Stillman-to-BlackRock path, alumni-board hook, no title named, no sign-off). "Would you do a phone interview this month?" named no length and no day; this names 15 minutes and two days. pirate HSF speaker ask stays out of this 4-week window.
+
+```
+Hey Vina, you sit on Seton Hall's Alumni Board and went from Stillman '17 to BlackRock. I'm a sophomore staff writer at the Stillman Exchange and want to feature that path in the paper. Could I interview you for 15 minutes by phone Thu 10/22 or Tue 10/27? I can send the questions ahead.
+```
+
+*Length (len(), 2026-10-15):* 287 characters, 54 words.
+
+*Gate (score.py --level associate, 2026-10-15):* MASS 30 / SIGNAL 94 / boilerplate 0% (batch of 24 in this pass: 8%) / SEND.
+
+Call days are tied to send date 2026-10-19. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. The feature is a real obligation: if she says yes, the Exchange piece has to run. Follow-up: if she accepts and is silent 7 business days after the send, one DM with the three interview questions written out and no re-ask of the slot; then stop.
+
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): the feature ask now names a 15-minute phone interview (Thu 10/22 or Tue 10/27). 10-04 draft retired, not deleted. Send 2026-10-07 -> 2026-10-19. Gate: SEND (associate). Nothing sent.

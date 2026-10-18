@@ -10,9 +10,10 @@ how_met: cold
 status: cold
 sourced: 2026-09-08
 first_touch: ""
-planned_first_touch: 2026-10-13
+planned_first_touch: 2026-10-15
 last_touch: ""
-next_touch: 2026-10-13
+next_touch: 2026-10-15
+crm: st
 priority: high
 pirate_overlap: false
 email: owen.engbretson@ny.frb.org
@@ -104,7 +105,7 @@ nothing; queuing them costs the one thing this lane is actually short of, which 
 `s-and-t` — 4–8 week minimum gap. One follow-up maximum, then park. **If he replies, the
 ceiling stops applying** — a research analyst is a peer-adjacent contact, not a gatekeeper.
 
-## Draft: first touch, kenneth-t1 rewrite (2026-10-05). SUPERSEDES the 09-22 draft and the 09-28 Gmail draft.
+## Draft (retired 2026-10-15, superseded by the call-ask draft below): first touch, kenneth-t1 rewrite (2026-10-05). SUPERSEDES the 09-22 draft and the 09-28 Gmail draft.
 
 **Channel: email to owen.engbretson@ny.frb.org.** The address is printed on page 2 of Staff Report No. 1189 ("Repo and the Liquidity Risk Premium", Copeland & Engbretson, March 2026), re-read by extro 2026-10-05 from the PDF itself. That corrects the "NO email exists" section above, which predates the staff report check on 09-10. **Send Tue 2026-10-13.**
 
@@ -130,14 +131,43 @@ Kenneth Lionel
 - **Delete the 2026-09-28 Gmail draft** (old text) before sending this one. Two drafts in the mailbox to the same person is how the wrong one goes out.
 - **Seat freshness:** the newest first-party byline is the April 2026 LSE post plus the March 2026 staff report. No fresher bio exists. Re-check on send day per the note below; soften to past tense if he's listed as "former".
 
+## Draft - call ask, email, 2026-10-15 (send 2026-10-16)
+
+**Subject:** 0.9 bp and $429 billion: a repo question
+
+Same SR1189 hook and address (printed on page 2 of Staff Report No. 1189). The retired draft asked for "one afternoon next week, Tuesday to Thursday" with no length and no date; this one names 10 minutes and two days, and the lever question becomes the call's topic. "Federal Reserve" added so the gate's anchor matches.
+
+```
+Hey Owen,
+
+Your March Federal Reserve staff report with Adam Copeland finds that 100 basis points on IORB moves the repo liquidity risk premium by 0.9 bp, the same as a $429 billion drop in reserves.
+
+I study Mathematical Finance at Seton Hall and built a walk-forward model of 36 years of FOMC decisions.
+
+Would a 10-minute call Tue 10/20 or Wed 10/21 work, to ask which of those two levers the Desk actually watches?
+
+Best regards,
+Kenneth Lionel
+```
+
+Signature block empty (st-emails.json signature would print the name twice).
+
+*Length (len(), 2026-10-15):* 448 characters, 79 words (greeting and sign-off included; body 77).
+
+*Gate (score.py --level analyst, 2026-10-15):* MASS 30 / SIGNAL 84 / boilerplate 0% (batch of 24 in this pass: 14%) / SEND.
+
+Call days are tied to send date 2026-10-16. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. Still true: delete the 2026-09-28 Gmail draft (old text) first, and re-check the seat on send day. The lacrosse line stays held.
+
 ## Follow-up trigger
 
-If no reply 10 business days after the send (by about 2026-10-27), send one t1 with something new: the FOMC model's call for the next meeting and the driver it weights most. Then stop. **Do not send a third message.**
+If no reply 10 business days after it actually goes out (the old "by about 2026-10-27" was keyed to a 10-13 send that never ran), send one t1 with something new: the FOMC model's call for the next meeting and the driver it weights most. Then stop. **Do not send a third message.**
 
 ## Touchpoints
 
 - 2026-10-05: Connect queue issued `affinity_open` (lacrosse). Hook verified against the source: the article is real, but the person-link is unproven, so the lacrosse line is held. Draft rewritten in place to kenneth-t1 on the SR1189 result, email channel confirmed from the PDF. Send 2026-10-13. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/20 or Wed 10/21). Old draft retired, not deleted. Send 2026-10-13 -> 2026-10-16. Gate: SEND (analyst). Nothing sent.
 - 2026-09-08 — Sourced by extro. The Liberty Street Economics post was **fetched and read directly by extro**, not taken from a relay or a search snippet: the author bio line, the publication date, the 226bp/2.1–3.5bp estimate and the 7.5bp dealer spread were each read verbatim off the retrieved page. All five gate fields pass. Channel resolved to LinkedIn; no email published for him, none constructed. Entered as a deliberate second live thread inside the R&S Group with the reasoning recorded above. Draft staged 2026-09-11. No contact made.
+- 2026-10-15 — Pulled forward from 2026-10-16 into SEND TODAY (`os/career/calls/2026-10-15-call-push.md`); the call days in the 2026-10-15 draft still sit 4+ days out. Nothing sent.
 
 ## Notes
 

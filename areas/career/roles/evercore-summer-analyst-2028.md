@@ -6,7 +6,9 @@ status: open
 term: Summer 2028 (the "Junior Internship" — his penultimate summer)
 class_years: "Verbatim from the live 2028 requisition: \"Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029\" and \"All majors encouraged to apply\"."
 eligible: yes
-location: Americas — Investment Banking
+location: "New York, NY (req: '2028 Strategic Advisory: Mergers & Acquisitions Summer Analyst Program - New York Generalist')"
+seat: nyc
+seat_note: "req title: 'New York Generalist'"
 opens: 2026-09-09
 closes: 2026-11-15
 date_confidence: stated
@@ -435,3 +437,4 @@ room the answer it wants.
   > Kenneth should have before he spends key one of two.
 - 2026-10-01 — re-verify attempted: tal.net opp 3220 returned an ALTCHA "Quick Check Needed" bot wall (HTTP 200, 4.7KB, no posting body); evercore.com students page HTTP 403. **Could not render, date unconfirmed this pass.** closes left at 2026-11-15 (last confirmed by a prior pass).
 - 2026-10-05 — Re-verified first-party in OUTCRY insight sweep: closes 2026-11-15 (stated), grad Dec 2028-Jun 2029. Unchanged. Shares the two-application cap with the Equities S&T posting.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (req title: 'New York Generalist').

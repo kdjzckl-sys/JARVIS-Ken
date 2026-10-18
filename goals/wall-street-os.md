@@ -1,0 +1,66 @@
+# Goal: Wall Street OS v2 - a self-serve SaaS: Google/Microsoft sign-up, private workspaces, Gmail/Outlook/Sheets/Excel connectors, ready for real users
+owner: stark
+verify: ultron
+gate: cmd `powershell -NoProfile -ExecutionPolicy Bypass -File bin/loops/gates/wall-street-os-smoke.ps1` exits 0
+require_checklist: true
+status: active
+review: weekly
+
+Reopened 2026-10-15 on Kenneth's instruction: "the only one i want working is Wall Street OS and
+make it a fully functional software that can actually do everything ... signup with gmail,
+connect connectors like gmail, excel etc." v1 (origination engine) is archived at
+goals/done/wall-street-os.md.
+
+Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connectors`
+(aaccf29 shipped accounts + workspaces + connectors + import/export; 844c45e + e2a6e66 closed the
+Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
+merge to master, never deploy, never send any email.**
+
+## Hard rules (Ultron gates these; breaking one fails the night)
+- **NEVER run `npm run seed`, `npm run loop -- --reset`, or write `data/dataset.json` directly.**
+  `data/dataset.json` is the LIVE sourced book (100 real companies). The gate boots against a
+  scratch copy via `WSO_STATE_DIR`; do the same for any runtime test (see scripts/smoke-accounts.ts).
+- No send path, ever. Mail connectors create DRAFTS. `lib/integrations/http.ts` refuses every send
+  endpoint - do not weaken it, do not add a send scope (Mail.Send, mail.google.com).
+- Every route that reads or writes workspace data resolves the workspace from the SESSION
+  (`requireAuth().ctx.workspaceId` / `getStore()`), never from a body/query field.
+- Every new mutating route calls `crossSiteDenied(req)` first.
+- Tokens only through `lib/integrations/vault.ts`. Nothing token-shaped in logs or responses.
+- Imported data carries no invented signals; contacts stay unverified (only lib/verify may verify).
+- Pin any new dependency exactly; prefer none (the xlsx codec is zero-dep on purpose).
+
+## Checklist (code-only increments; Kenneth's hands are listed separately below)
+- [x] **Ultron audit of aaccf29 closed** - all 5 P1s fixed (844c45e, e2a6e66), P2s logged in
+      docs/SECURITY.md. DONE 2026-10-15.
+- [x] **CSRF on the pre-existing mutating routes** - crossSiteDenied on every mutating route (e2a6e66).
+- [ ] **Ultron re-verification of e2a6e66** - ultron (verify) attacks the P1-4 fix (join flow,
+      per-workspace invites, admin-only admission in invite mode, reserved name) and the P2 fixes;
+      anything it finds becomes the next box. Re-run scripts/smoke-accounts.ts against a scratch
+      server (WSO_STATE_DIR) — never the live book.
+- [ ] **P2-4: multi-instance safe account store** - on Postgres, read-through (no long-lived
+      in-process cache) or a version column with compare-and-swap in updateDoc, so revocations
+      propagate and stale writes are refused. Until then docs say single instance.
+- [ ] **Market-book refresh for secondary workspaces** - an owner action ("Pull latest market
+      book") that merges newly sourced companies/signals/buyers/contacts from the primary book into
+      the workspace WITHOUT touching its stages, activities, outreach, snapshots, outcomes or
+      imported rows. Dedupe on the store key. Smoke-test isolation both ways.
+- [ ] **Postgres parity for new workspaces** - on pg backends a new workspace's org starts empty;
+      seed it from the primary org's market rows (same rules as cloneMarketBook) inside one
+      transaction. Test against a Neon BRANCH only, never main.
+- [ ] **First-run onboarding** - for a workspace with no connectors and no activity, a dismissible
+      checklist on /terminal: connect Gmail or Outlook, import a list, invite a teammate, open a
+      top-ranked company. State per user, no tracking of anything else.
+- [ ] **Contacts export + contact-only import** - a `contacts` export dataset (company, name, role,
+      email, phone, source, verified flags as-is) and import rows that match an existing company by
+      WSO id or name add contacts without creating a company.
+- [ ] **Scheduled reply sync (opt-in per connection)** - a toggle on the Gmail/Outlook card that,
+      while the server runs, syncs every 6h with jitter; capped, logged, off by default.
+
+## Kenneth's hands (the loop never waits on these; it builds around them)
+1. Google Cloud OAuth client (one client for sign-in + Gmail + Sheets) - see the repo's
+   docs/SETUP-ACCOUNTS.md. Add himself as a test user until Google verification.
+2. Azure app registration (sign-in + Outlook + OneDrive Excel).
+3. `.env.local`: AUTH_SECRET, AUTH_URL, WSO_ADMIN_EMAILS, WSO_SIGNUP_MODE, GOOGLE_*, AZURE_AD_*,
+   WSO_SEC_CONTACT_EMAIL/URL.
+4. Hosting decision (a Node host with a persistent disk -> WSO_STATE_DIR, or Neon + migrations 0005/0006).
+5. Base44: connector needs his own /mcp authentication before any agent can use it.

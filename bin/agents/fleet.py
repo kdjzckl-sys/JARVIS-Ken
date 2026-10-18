@@ -11,6 +11,7 @@
     python bin/agents/fleet.py --install-consoles   # then type `torque` etc. anywhere
     torque | prism | outcry | anvil | ballast   # one session scoped to that OS
     anvil                                # spins the venture wheel first, then opens the pick
+                                         #   (NORMAL SESSION card = plain `claude`, no agent/walls)
     anvil --venture warrant              # skip the wheel: ANVIL on one venture
     anvil --venture alt-ego              # a venture another OS owns opens THAT console (prism)
     anvil --venture holdfast --greenlight   # pitch it to the Pitch Council (/greenlight)
@@ -469,6 +470,9 @@ def run_console(key: str, ros: list[dict], remote: bool, dry: bool, venture: str
             return BACK
         if pick and pick.get("action") == "abort":
             return 130
+        if pick and pick.get("action") == "session":
+            # NORMAL SESSION card: plain Claude Code at the repo root -- no agent, no walls
+            return subprocess.call(["claude"], cwd=str(REPO))
         if pick and pick.get("action") in ("open", "greenlight", "new"):
             venture, greenlight = pick.get("id") or None, pick["action"] == "greenlight"
     prompt = None

@@ -43,6 +43,12 @@ $ErrorActionPreference = "Stop"
 # scoring calls were invisible to the ledger it reads to decide when to stop.
 $LedgerLib = Join-Path (Split-Path -Parent $PSScriptRoot) "lib\usage-ledger.ps1"
 if (Test-Path $LedgerLib) { . $LedgerLib } else { Write-Host "WARN: usage-ledger.ps1 not found; scoring spend will NOT be ledgered." }
+# Neutral cwd for the self-contained scoring call (2026-10-15). See bin/lib/neutral-cwd.ps1.
+$NeutralCwdLib = Join-Path (Split-Path -Parent $PSScriptRoot) "lib\neutral-cwd.ps1"
+if (Test-Path $NeutralCwdLib) { . $NeutralCwdLib }
+# In-run spend caps for -IgnoreBudget runner calls (2026-10-15). See bin/lib/spend-guard.ps1.
+$SpendGuardLib = Join-Path (Split-Path -Parent $PSScriptRoot) "lib\spend-guard.ps1"
+if (Test-Path $SpendGuardLib) { . $SpendGuardLib }
 
 $RepoRoot       = $global:JarvisRepoRoot
 $Cfg            = $global:JarvisAutoresearchConfig
@@ -119,10 +125,20 @@ $brief
     # Pipe via stdin — scoring prompts embed the full rubric + brief and
     # easily exceed Windows' 32KB command-line cap when passed as -p argument.
     $tempFile = [System.IO.Path]::GetTempFileName()
-    Push-Location $script:RepoRoot
+    # Neutral cwd (2026-10-15, ANVIL). This prompt is self-contained (rubric + brief
+    # inline), so starting at the repo root only added the project CLAUDE.md + .mcp.json
+    # tool definitions to every call: $0.299 vs $0.131 per-call floor
+    # (docs/jarvis-usage-control.md). Same model (no --model either way), same prompt,
+    # same JSON envelope. Project hooks don't load there, so the scorer is also denied
+    # the exec/write tools a text grader never needs. Falls back to the repo root.
+    $scoreCwd = if (Get-Command Get-NeutralCwd -ErrorAction SilentlyContinue) { Get-NeutralCwd } else { $null }
+    if (-not $scoreCwd) { $scoreCwd = $script:RepoRoot }
+    $scoreDenyAlso = if ($global:JarvisNeutralCwdDeny) { $global:JarvisNeutralCwdDeny } else { @('Bash', 'PowerShell', 'Write', 'Edit', 'NotebookEdit') }
+    $scoreDeny = if (Get-Command Get-FleetDenyArg -ErrorAction SilentlyContinue) { Get-FleetDenyArg -Also $scoreDenyAlso } else { (@($scoreDenyAlso) + @('mcp__claude_ai_Higgsfield', 'mcp__claude_ai_Higgsfield__*')) -join ',' }
+    Push-Location $scoreCwd
     try {
         Set-Content -Path $tempFile -Value $scorePrompt -Encoding utf8
-        $raw = Get-Content -Raw $tempFile | & claude -p --output-format json --max-turns 5 --dangerously-skip-permissions --disallowedTools $(if (Get-Command Get-FleetDenyArg -ErrorAction SilentlyContinue) { Get-FleetDenyArg } else { 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*' }) 2>&1 | Out-String
+        $raw = Get-Content -Raw $tempFile | & claude -p --output-format json --max-turns 5 --dangerously-skip-permissions --disallowedTools $scoreDeny 2>&1 | Out-String
     } finally {
         Pop-Location
         Remove-Item $tempFile -Force -ErrorAction SilentlyContinue
@@ -321,6 +337,18 @@ foreach ($c in $candidates) {
         continue
     }
 
+    # Affordability BEFORE the initial scoring call (2026-10-15): if the agent's median
+    # run can't fit the smallest remaining cap, no iteration can run, so don't pay to
+    # score it. Same rule as the in-loop check below.
+    if (Get-Command Test-RunAffordable -ErrorAction SilentlyContinue) {
+        $preHeadroom = [math]::Min([math]::Min([double]$Cfg.PerAgentBudgetUsd, [double]$Cfg.PerFireBudgetUsd - $fireSpend), [double]$Cfg.PerAgentDailyBudgetUsd - $todaySpend)
+        $pre = Test-RunAffordable -Agent $agentName -UsageLog $usageLog -HeadroomUsd $preHeadroom
+        if (-not $pre.Afford) {
+            Write-LoopLog "agent=$agentName skip reason=cannot_afford median=$($pre.MedianUsd) headroom=$($pre.HeadroomUsd)" $nightId
+            continue
+        }
+    }
+
     $currentScore = Get-BriefScore -BriefPath $c.BriefPath -RubricPath $c.RubricPath -Agent $agentName
     if (-not $currentScore) {
         Write-LoopLog "skip agent=$agentName reason=initial_score_failed" $nightId
@@ -372,6 +400,25 @@ foreach ($c in $candidates) {
             }
         }
 
+        # In-run cap (2026-10-15, Kenneth "yes"). Every guard above is pre-flight, and
+        # the runner goes out -IgnoreBudget, so before this one iteration could spend
+        # anything (extro 10-04: $11.25 against a $2 cap, for no new brief). Pass the
+        # smallest remaining cap as --max-budget-usd, and don't start a run whose median
+        # cost exceeds it. Sits before the hint write so a stop leaves no stale hint.
+        $iterHeadroom = [math]::Min([math]::Min([double]$Cfg.PerAgentBudgetUsd - $agentSpend, [double]$Cfg.PerFireBudgetUsd - $fireSpend), [double]$Cfg.PerAgentDailyBudgetUsd - $todaySpendNow)
+        $iterCapUsd = 0.0
+        if (Get-Command Test-RunAffordable -ErrorAction SilentlyContinue) {
+            $afford = Test-RunAffordable -Agent $agentName -UsageLog $usageLog -HeadroomUsd $iterHeadroom
+            if (-not $afford.Afford) {
+                Write-LoopLog "agent=$agentName stop reason=cannot_afford median=$($afford.MedianUsd) headroom=$($afford.HeadroomUsd)" $nightId
+                break
+            }
+            $iterCapUsd = $afford.HeadroomUsd
+        } else {
+            Write-LoopLog "agent=$agentName stop reason=spend_guard_missing" $nightId
+            break
+        }
+
         # The DryRun check sits BEFORE the hint write. The runner consumes and
         # deletes retry-hint.txt on its next run, so a hint written by a dry run
         # was picked up by the next real fire as if it were a live retry (#1167).
@@ -405,7 +452,7 @@ This retry runs $($c.Template), the template that produced that brief. The brief
         # SkipScoring — we do our own scoring loop.
         # PromptTemplate - the template that produced this brief (Resolve-BriefTemplate),
         # not the agent's first registry entry.
-        & $Runner -Agent $agentName -PromptTemplate $c.Template -IgnoreBudget -SkipScoring
+        & $Runner -Agent $agentName -PromptTemplate $c.Template -IgnoreBudget -SkipScoring -MaxBudgetUsd $iterCapUsd
 
         $spendAfter = Read-LatestSpendForAgent -Agent $agentName -UsageLog $usageLog
         $iterSpend = if ($spendAfter -gt $spendBefore) { $spendAfter - $spendBefore } else { 0 }

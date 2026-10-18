@@ -1,0 +1,68 @@
+{
+  "batch_id": "2026-10-15-workspace-warmup-batch",
+  "messages": [
+    {
+      "lead_slug": "silvera-realty-co",
+      "to": "esther@silverarealtyco.com",
+      "subject": "Eatontown's CO chapter and your rentals",
+      "body": "Esther,\n\nEatontown rewrote its Certificate of Occupancy chapter in August. A CO is now needed on every rental and re-rental, the broker is named as a liable party, and section 116-12 adds monthly and quarterly landlord reports. In July, Long Branch banned one to four family rentals under 60 days and made each CO tenant specific.\n\nYour community pages cover both towns, so one lease written out of Oakhurst can carry dates from two different rulebooks. I set up small systems that pull those dates off each lease and remind whoever owns the unit before one gets missed.\n\nWould Friday the 23rd at 11 or Saturday the 24th at 9:30 work?\n\nKenneth\nAuctus Systems & Ops",
+      "template": "ordinance-trigger"
+    },
+    {
+      "lead_slug": "partners-realty-group",
+      "to": "danl@njhomepartners.com",
+      "subject": "South Amboy lead checks at turnover",
+      "body": "Dan,\n\nSouth Amboy adopted Ord. 2026-10 in June, and it calls for a lead inspection every time a tenant turns over, in single family, two family and multifamily rentals alike. The text puts that on the owner, landlord or agent, so the units Partners leases there can come back to you and Frank.\n\nBooking the inspection is the easy part. What slips is the early move out, or the renewal that falls through in the last week. A lease end date can book the inspection and tell the owner without anybody having to remember.\n\nDo you have time Friday the 23rd at 10 or Saturday the 24th at 11?\n\nKenneth\nAuctus Systems & Ops",
+      "template": "ordinance-trigger"
+    },
+    {
+      "lead_slug": "botwinick-company-llc",
+      "to": "SteveB@Botwinick.com",
+      "subject": "After Abrams and McKeever joined",
+      "body": "Steve,\n\nI left a voicemail at your office on September 1, so here it is in writing. With the Abrams & McKeever partners now on your roster and Boca Raton open, Botwinick is serving two client bases from two states. Until someone standardizes it, that usually means two ways of handling intake and document requests.\n\nWhat I set up for CPA firms is the plumbing underneath: engagement letters, client intake and the document chasing that eats the spring, built once so every client moves through the same steps whichever partner they came from.\n\nCould we talk Friday the 23rd at 1:30 or Saturday the 24th at 10?\n\nKenneth\nAuctus Systems & Ops",
+      "template": "merger-integration"
+    },
+    {
+      "lead_slug": "cornell-pace-inc",
+      "to": "cvasquez@cornellpace.com",
+      "subject": "Your lead testing program and the registry",
+      "body": "Celeste,\n\nYour bio says you started testing every vacant apartment for lead before re-rental, well before the state asked anyone to. Now that the registry's final rules are out and 10801 is one of the covered Westchester ZIPs, that same program comes with a certificate, a county inspection and a three year renewal.\n\nYou already do the testing. What grows is keeping track of it building by building: which certificates expire when, which tenant notices went out, which units are next. I'd like to show you how that can run off the Yardi data you already keep.\n\nWould Friday the 23rd at 9:30 or 3 suit you?\n\nKenneth\nAuctus Systems & Ops",
+      "template": "own-workflow"
+    },
+    {
+      "lead_slug": "librett-real-estate-group",
+      "to": "Steve@Librett.com",
+      "subject": "3,000 doors and the lead registry",
+      "body": "Steve,\n\nNew Rochelle is one of four Westchester ZIP codes under the state lead rental registry, and with close to 3,000 units, many of yours are likely pre-1980 buildings with two or more apartments. Each must be entered in Lead Safe NY, tenants notified, a county inspection scheduled and a certificate issued, then all of it again in three years.\n\nAt your size the hard part is the one building nobody flagged. I can set up a tracker that takes your building list, picks out what's covered and follows each step until the certificate is filed.\n\nAre you free Friday the 23rd at 12 or Saturday the 24th at 10:30?\n\nKenneth\nAuctus Systems & Ops",
+      "template": "ordinance-trigger"
+    },
+    {
+      "lead_slug": "stone-goff-partners",
+      "to": "dave@stonegoff.com",
+      "subject": "5Q and One11 under one roof",
+      "body": "Dave,\n\nI left you a voicemail back in August, so I'll keep this short. Congratulations on Principal in January. Taking on 5Q Partners and the One11 Advisors add-on in the same deal a few months later is a heavy first year for a portfolio ops seat, especially with no engineers on the Stone Goff side.\n\nMy work starts after the close: getting the reporting, client data and recurring workflows of two businesses into one process that doesn't have to be rebuilt every month.\n\nI'm curious how 5Q is coming together five months in. Could you do Friday the 23rd at 11:30 or 4?\n\nKenneth\nAuctus Systems & Ops",
+      "template": "post-close-integration"
+    },
+    {
+      "lead_slug": "csg-partners-llc",
+      "to": "pfallon@csgpartners.com",
+      "subject": "The ESOP lifecycle work since April",
+      "body": "Patrick,\n\nWhen CSG added post-transaction services in April, the firm took on work that doesn't stop at closing. Each employee-owned company you stay with comes back every year with its valuation cycle and administration deadlines, and Steve Suckow's group is now the one carrying that.\n\nAs COO you get to decide whether that load grows with headcount or with process. I set up the recurring pieces for practices like yours, such as intake, document requests and per-company deadline reminders, so the client list can grow faster than the staff.\n\nWould Friday the 23rd at 10 or 3:30 work for you?\n\nKenneth\nAuctus Systems & Ops",
+      "template": "new-service-line"
+    },
+    {
+      "lead_slug": "midcap-advisors-llc",
+      "to": "douglas.hendrickson@midcapadvisors.com",
+      "subject": "Three sell side closings this year",
+      "body": "Douglas,\n\nASZ International to Sterling Risk in March, then the Gulf Coast agency platform to Third Wave and the psychiatric care sale to Health Catalyst Capital in July. Each of those meant its own CIM, buyer list and data room, run by a 28 person team without a dedicated operations seat that I could find.\n\nThat back office work is where I help banks your size: tracking buyer outreach, indexing the data room and drafting first passes of CIM sections from the client's own numbers, inside your existing systems.\n\nI tried the office in late August and missed you. Would Friday the 23rd at 2:30 or Saturday the 24th at 10 be possible?\n\nKenneth\nAuctus Systems & Ops",
+      "template": "deal-velocity"
+    },
+    {
+      "lead_slug": "abstracts-incorporated",
+      "to": "sturano@abstractsinc.com",
+      "subject": "Three FinCEN posts since March",
+      "body": "Sal,\n\nAbstracts has put up three FinCEN updates on its site since March, which tells me the reporting changes are landing on your staff and not only on outside counsel. With application, closing, recording and accounting each running its own queue, new data to collect usually falls on whoever sits nearest the closing table.\n\nI build operations tooling for title and abstract offices, mostly the check that a file has what the closing desk needs before it closes. After 42 years and a seat on the NYSLTA executive committee, you've seen plenty of rules come through, and I'd value your read.\n\nWould Friday the 23rd at 11 or Saturday the 24th at 9 work?\n\nKenneth\nAuctus Systems & Ops",
+      "template": "regulatory-change"
+    }
+  ]
+}

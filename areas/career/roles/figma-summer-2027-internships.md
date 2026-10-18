@@ -7,6 +7,8 @@ term: Summer 2027
 class_years: "stated: none — no graduation window appears anywhere in any of the five postings"
 eligible: unclear
 location: San Francisco, CA and New York, NY (Brand Design is San Francisco only)
+seat: nyc
+seat_note: "San Francisco and New York: select New York"
 opens: ""
 closes: ""
 date_confidence: stated
@@ -89,3 +91,4 @@ None in CRM.
   aggregate scan is a statement about the scan. The employer's own board is the statement about the
   posting** — and it says nothing closed. Score unchanged at 61; still `watch` on career vector, never
   on eligibility.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (San Francisco and New York: select New York).

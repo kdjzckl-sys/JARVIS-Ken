@@ -1737,3 +1737,91 @@ Top 3 actionable (specific context in notes):
 Both confirmed closes. No re-engage warranted.
 
 Inbox: no new items (inbox/README.md only).
+- 2026-10-15 05:23 | [Context from JARVIS/wiki/raw/agents/rolls/2026-10-11-auctus-rollup.md]
+---
+agen | slug: context-from-jarviswikirawagentsrolls2026-10-11
+
+---
+## 2026-10-15 | Daily sweep (lambo autonomous)
+
+_Board regenerated 2026-10-15: 1371 deals — Sourced 1124, Contacted 244, Lost 3. Active (workable): 244. No proposals, no meetings._
+
+**Overdue follow-ups (top 10 by days overdue; stale callback tier flagged separately):**
+
+Stale callback tier — 17 deals, no further call instructions issued. All confirmed 5+ consecutive sweeps unchanged. Batch-decide required from Kenneth.
+
+1. **Blue Wolf Capital Partners LLC** — 48d overdue (next_touch 2026-08-28), intent 0. (212) 488-1340. STALE CALLBACK TIER.
+2. **Stone-Goff Partners** — 48d overdue (next_touch 2026-08-28), intent 0. 215-805-7634 / dave@stonegoff.com. STALE CALLBACK TIER.
+3. **Atlantic Westchester, Inc.** — 48d overdue (next_touch 2026-08-28), intent 0. DM changed (Bud Hammer gone; Thomas J. McCarthy VP Business Operations). (914) 666-2268. STALE CALLBACK TIER.
+4. **The Agency Rutherford** — 46d overdue (next_touch 2026-08-30), intent 39. Phone (201) 939-7500. Email justinassociates@theagencyre.com. STALE CALLBACK TIER (email path untried — one cruise draft then close if no response).
+5. **O'Neill Logistics** — 45d overdue (next_touch 2026-08-31), intent 0. sreilly@oneilllogistics.com. STALE CALLBACK TIER.
+6. **MidCap Advisors, LLC** — 45d overdue (next_touch 2026-08-31), intent 0. 212-722-6547. STALE CALLBACK TIER.
+7. **CSG Partners, LLC** — 44d overdue (next_touch 2026-09-01), intent 0. (646) 867-2783. Note 2026-08-28: "Dialed, busy, call back later today." Last live pickup 2026-08-28. STALE CALLBACK TIER.
+8. **Levitt-Fuirst Associates, Ltd.** — 44d overdue (next_touch 2026-09-01), intent 0. 914-457-4200. STALE CALLBACK TIER.
+9. **Thalle Industries, Inc.** — 44d overdue (next_touch 2026-09-01), intent 0. (845) 896-5156. STALE CALLBACK TIER.
+10. **Clarion Capital Partners, LLC** — 43d overdue (next_touch 2026-09-02), intent 0. (212) 821-0111. STALE CALLBACK TIER.
+(+ Tompkins Excavating 43d, Murphy Brothers 43d, Thompson & Bender 42d, Garnett Station 42d, A Neumann 42d, Librett 37d, KeyVest 37d — all STALE CALLBACK TIER)
+
+Outside stale tier — only actionable overdue deal:
+- **Ed Ryan Real Estate Group** — 23d overdue (next_touch 2026-09-22), fit 44, intent 45, score 89 HOT. Crossed stale callback tier 2026-10-13; no outcome logged through 2026-10-14. Binary decide today: call 631-647-4100 (navigate to Paige Ryan → signing DM, qualify Budget + Timeline) and log outcome, or explicitly close-lost. Cannot be dispatched again without a logged decision.
+
+**Stale deals** — Thresholds applied: Contacted HOT/warm (intent >0) >14d without activity = stale; Contacted cold (intent=0) >21d without activity = stale. Sourced backlog not tracked for staleness.
+
+- **All Island Property Options** — HOT (fit 44/intent 32), 57d stale (last touch 2026-08-19, no next_touch set). jason@rentaloptionsmgmt.com / 631-565-7899. Second-highest active value after Ed Ryan.
+- **Blue Island Homes** — warm (fit 50/intent 16), 57d stale (last touch 2026-08-19). (646) 678-2875. Note 2026-08-19: "Uses Claude for listing, market news, sourcing properties."
+- **Mission Realty** — warm (fit 40/intent 20), 57d stale (last touch 2026-08-19). info@myrealestatemission.com / 201-359-5843.
+- June-30 wave cluster (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG RE, RHO, CORE RE, Hudson Digs) — warm, 107d stale, no next_touch.
+- Board flags 216+ more stale active deals (up to 107d). Structural gap: no next_touch discipline in the contacted pool.
+
+**Signal changes (since 2026-10-14 sweep):**
+
+Log tail (through 2026-10-13) shows exclusively routing and draft activity for sourced-pool leads. No deals.json updates or log entries dated 2026-10-14 or 2026-10-15 as of this run. No replies, objections, DM changes, budget cycles named, or explicit "not now" in the contacted pool.
+
+0 new signals.
+
+---
+## 2026-10-16 | Daily sweep (lambo autonomous)
+
+_Board regenerated 2026-10-16: 1371 deals — Sourced 1124, Contacted 244, Lost 3. Active (workable): 244. No proposals, no meetings._
+
+**Overdue follow-ups (top 10 by days overdue; all contacted stage = equal stage value):**
+
+Entire top-10 remains in STALE CALLBACK TIER — confirmed 5+ consecutive sweeps unchanged, no further individual call instructions issued. Batch-decide required from Kenneth.
+
+1. **Blue Wolf Capital Partners LLC** — 49d overdue (next_touch 2026-08-28), intent 0. (212) 488-1340. STALE CALLBACK TIER.
+2. **Stone-Goff Partners** — 49d overdue (next_touch 2026-08-28), intent 0. 215-805-7634 / dave@stonegoff.com. Cruise draft queued 2026-10-15. STALE CALLBACK TIER.
+3. **Atlantic Westchester, Inc.** — 49d overdue (next_touch 2026-08-28), intent 0. (914) 666-2268. DM changed: Thomas J. McCarthy VP Biz Ops. STALE CALLBACK TIER.
+4. **The Agency Rutherford** — 47d overdue (next_touch 2026-08-30), intent 39. (201) 939-7500 / justinassociates@theagencyre.com. Highest intent in stale tier. Email path untried — one send then close. STALE CALLBACK TIER.
+5. **O'Neill Logistics** — 46d overdue (next_touch 2026-08-31), intent 0. sreilly@oneilllogistics.com / 732-340-1200. STALE CALLBACK TIER.
+6. **MidCap Advisors, LLC** — 46d overdue (next_touch 2026-08-31), intent 0. 212-722-6547. Cruise draft queued 2026-10-15. STALE CALLBACK TIER.
+7. **CSG Partners, LLC** — 45d overdue (next_touch 2026-09-01), intent 0. (646) 867-2783. "Dialed, busy, call back later today" (2026-08-28). Cruise draft queued 2026-10-15. STALE CALLBACK TIER.
+8. **Levitt-Fuirst Associates, Ltd.** — 45d overdue (next_touch 2026-09-01), intent 0. 914-457-4200. STALE CALLBACK TIER.
+9. **Thalle Industries, Inc.** — 45d overdue (next_touch 2026-09-01), intent 0. (845) 896-5156. STALE CALLBACK TIER.
+10. **Clarion Capital Partners, LLC** — 44d overdue (next_touch 2026-09-02), intent 0. (212) 821-0111. STALE CALLBACK TIER.
+(+ Tompkins 44d, Murphy Brothers 44d, Thompson & Bender 43d, Garnett Station 43d, A Neumann 43d, Librett 38d, KeyVest 38d — all STALE CALLBACK TIER. Librett + KeyVest have cruise drafts queued 2026-10-15.)
+
+Outside stale tier — only actionable overdue deal:
+- **Ed Ryan Real Estate Group** — 24d overdue (next_touch 2026-09-22), fit 44, intent 45, score 89 HOT. In stale callback tier since 2026-10-13; no outcome logged through 2026-10-15. Today is Friday (call day). Binary decide: call 631-647-4100 (navigate to Paige Ryan → signing DM; qualify Budget + Timeline) and log outcome, or explicitly close-lost. No further dispatches without a logged decision.
+
+**Stale deals** — Thresholds applied: Contacted HOT/warm (intent >0) >14d without activity = stale; Contacted cold (intent=0) >21d without activity = stale. Sourced backlog not tracked.
+
+- **All Island Property Options** — HOT (fit 44/intent 32), 58d stale (last touch 2026-08-19). jason@rentaloptionsmgmt.com / 631-565-7899. GK Mya gave Jason's direct email (note 2026-08-19): "will call back" — 58d elapsed, no callback logged. Email overdue.
+- **Blue Island Homes** — warm (fit 50/intent 16), 58d stale (last touch 2026-08-19). (646) 678-2875. Note 2026-08-19: "Uses Claude for listing, market news, sourcing properties." Confirmed need; no follow-up.
+- **Mission Realty** — warm (fit 40/intent 20), 58d stale (last touch 2026-08-19). info@myrealestatemission.com / 201-359-5843.
+- June-30 wave cluster (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG RE, RHO, CORE RE, Hudson Digs) — warm, 108d stale, no next_touch.
+- Board flags 216+ more stale active deals (up to 108d). Structural gap: no next_touch discipline in the contacted pool.
+
+**Signal changes (since 2026-10-15 sweep):**
+
+Log through 2026-10-15 shows cruise drafts queued for workspace-warmup-batch (Librett, Stone-Goff, CSG Partners, MidCap Advisors, Botwinick & Company). Outbound drafts pending Kenneth's send authorization per auto-send gate. No prospect-side responses, no deals.json updates dated 2026-10-16, no replies, objections, DM changes, budget cycles named, or explicit "not now" in the contacted pool.
+
+0 new signals.
+
+
+---
+## 2026-10-17 | CRO seat (Auctus C-Suite)
+
+- Dial sheet for Mon 10-19 to Thu 10-22: areas/auctus/lambo/dial-sheet-2026-10-19.csv. 200 rows, all Tri-State: 100 re-touches (35 warm threads on Monday) and 100 fresh. Built by tools/build_dial_sheet.py (deterministic, read-only).
+- Close/booking drafts: close/2026-10-17-booking-close-followup-drafts.md (7/7 pass human_voice). Plan: os/auctus/csuite/2026-10-17-cro.md.
+- Found: log.csv has 1 `call` event in 1,429 rows; 150 of 244 contacted have no call outcome on record. Calendly API 401; the live BOOK_BASE page is titled "Consulting Appointment", not the free-call event.
+- No writes to deals.json or log.csv.

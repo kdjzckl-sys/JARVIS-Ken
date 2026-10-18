@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-31
 first_touch: ""
-planned_first_touch: 2026-09-14
+planned_first_touch: 2026-10-23
 last_touch: ""
-next_touch: 2026-09-14
+next_touch: 2026-10-23
 priority: high
 pirate_overlap: false
 email: ""
@@ -32,6 +32,7 @@ source_urls:
 headline: "If Rule 611 goes, what changes for a sales-trader"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Reid Noch
@@ -93,7 +94,7 @@ Haynes is the fallback, not a parallel track.
 
 `s-and-t` — 4 to 8 week minimum gap. One follow-up maximum, then park.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-14)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-14)
 
 **Channel:** LinkedIn connection request with note. **287 characters** (limit 300) —
 re-derived with `len()` against this file's own bytes on 2026-08-31. **The first figure
@@ -134,6 +135,26 @@ question inside his stated subject that costs him a sentence, and an explicit si
 that a one-line answer is a complete answer. The question is also genuinely open — the
 sell-side has not settled it — so it is a question, not a quiz.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-23)
+
+**Channel:** LinkedIn connection note; profile resolved by hand from name + firm. Kenneth sends it by hand.
+
+```
+Hey Reid, TD Securities' Bid Out 84 puts you on the Rule 611 repeal proposal. I'm a Math Finance sophomore at Seton Hall aiming at sales and trading. If 611 goes, does a sales-trader's job get harder or just different? I'd value 10 minutes by phone on it, Tue 10/27 or Thu 10/29.
+```
+
+*Length (len(), 2026-10-15):* 279 characters, 51 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level vp, 2026-10-15):* MASS 30 / SIGNAL 84 / boilerplate 0% scored alone, 18% across this pass's 27-draft batch / SEND. The COST note is the 10-minute call ask itself, which is the point of this rewrite.
+
+Call days are tied to send date 2026-10-23. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** No profile URL on file (channel unspecified): find 'Reid Noch' + TD Securities by hand and confirm the seat. The note does not claim he listened to the episode; keep it that way. Not the same day as katie-kolchin (same Rule 611 topic). sergio-ferreira (TD) waits behind this door.
+
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
+
+After sending: `py -3 bin/network/mark_sent.py reid-noch`. A reply or booked call: `py -3 bin/network/mark_reply.py reid-noch [--booked]`.
+
 ## Follow-up trigger
 
 **If he accepts but has not replied by 2026-10-12** (4 weeks), send one DM (≤100 words),
@@ -154,6 +175,7 @@ said, and do **not** convert the reply into a meeting ask on the spot.
 
 - 2026-08-31 — Sourced by extro. **Title corrected at sourcing:** a relayed sweep reported "Vice President of U.S. Equity Market Structure" from trade press and a LinkedIn caption; TD Securities' own Bid Out page, fetched directly the same day, says **"Vice President, Sales & Trading."** First-party string recorded, secondary string rejected — and the market-structure title on that page belongs to the *host*, Peter Haynes, not to Noch. Draft written, staged 2026-09-14. No contact made.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 'Reid Noch' 0. first.last@tdsecurities.com confirmed (Limpert 2026-02-20, Sabnis 2025-06-06).
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-14 -> 2026-10-23. Gate: SEND. Nothing sent.
 
 ## Notes
 
@@ -165,7 +187,7 @@ said, and do **not** convert the reply into a meeting ask on the spot.
 
 > **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `vp` from the title ALREADY verified in this file — no new guess, no new source. Reason: "Vice President, Sales & Trading" is a plain VP-band seat: no Head-of, Chief, Partner or desk-head component. See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** If Rule 611 goes, what changes for a sales-trader
 

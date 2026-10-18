@@ -1,6 +1,7 @@
 ---
 name: John Kinahan
 network: s-and-t
+crm: st
 tier: md
 entry: sourced
 role: "Chief Executive Officer, Group One Trading"
@@ -10,9 +11,9 @@ how_met: cold
 status: cold
 sourced: 2026-10-09
 first_touch: ""
-planned_first_touch: 2026-10-13
+planned_first_touch: 2026-10-15
 last_touch: ""
-next_touch: 2026-10-13
+next_touch: 2026-10-15
 priority: high
 pirate_overlap: false
 email: ""
@@ -106,12 +107,14 @@ No email is on file. No personal address was published on any page retrieved, an
 - interest — Said at the roundtable: "if those market marker guarantees didn't exist, we would make different markets. And my guess is they would be tighter or deeper" — https://www.sec.gov/files/transcript-options-roundtable-041626.pdf (retrieved 2026-10-09)
 - role — CEO of Group One since 2014 after starting as a CBOE floor trader in 1998 — https://www.sifma.org/people/john-kinahan (retrieved 2026-10-09)
 
-> Hey John, at the SEC options roundtable you guessed Group One would quote tighter or deeper without five-lot guarantees. I'm a sophomore at Seton Hall majoring in Mathematical Finance. My market-making sim runs on a pure price-time book. Could I call Tuesday for 10 minutes on what changes first?
+> Hey John, at the SEC options roundtable you guessed Group One would quote tighter or deeper without five-lot guarantees. Seton Hall sophomore here (Math Finance); my market-making sim runs on a pure price-time book. Could I call Tue 10/20 or Wed 10/21 for 10 minutes on what changes first?
 
 - **Length:** 296 characters by `len()`, 49 words. Under the 300-character connection-note cap. No sign-off: LinkedIn shows the sender, and "Best regards, Kenneth Lionel" doesn't fit under 300 characters.
 - *Gate `py -3 os/career/outreach/cli.py score --level md` (2026-10-09, scored as one batch of 13): MASS 38 / SIGNAL 54, boilerplate 13%, verdict REWRITE.* Fails on the call ask alone: the md gate forbids any call ask (level-fit 0). Anchor hit, MASS under 40, boilerplate under 25%. Kept because BRIEF.md and kenneth-t1 make the 10-minute phone ask Kenneth's ratified choice, and the gate's reason ("campus recruiting owns the process") is the opposite of this run's premise. With the call sentence deleted the note scores MASS 13 / SIGNAL 30, REWRITE.
 - **Before sending (les-00041):** confirm on his LinkedIn profile that he still holds this seat at Group One Trading. If the profile disagrees, hold the note and fix this file. Never send on a stale title.
 - No GPA, no attachment, no referral ask, no request for a cell, text or WhatsApp.
+
+*Days refreshed 2026-10-15 (OUTCRY call push): named day set to the two options and the intro line shortened to stay under 300 characters; send 2026-10-15. Current text: 289 characters, 49 words by len(). Any length line above is the 2026-10-09 count.* *Gate (score.py --level md, 2026-10-15, scored as one batch of the lane's 22 LinkedIn notes / 2 emails):* MASS 38 / SIGNAL 54 / boilerplate 17% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. The only other flag is the "10 min" cliche (and, where listed, its 15-minute cost), which comes with kenneth-t1's own 10-minute phone ask and is kept on purpose. Call days are tied to send date 2026-10-15. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
 
 ## Follow-up trigger
 
@@ -125,6 +128,7 @@ Send-relative, not dated (les-00020):
 ## Touchpoints
 
 - 2026-10-09 — Sourced by extro, small-firm-2027 derivs-prop pass. Seat, hook and hiring-say evidence re-fetched first-party. Connection note drafted, planned 2026-10-13. Nothing sent.
+- 2026-10-15 — Call-push check (OUTCRY dispatch): draft already asked for a call; days refreshed in place to Tue 10/20 or Wed 10/21 (named day set to the two options and the intro line shortened to stay under 300 characters). Send 2026-10-13 -> 2026-10-15. Gate: REWRITE (md call ask; HELD until ratified or --no-gate). Nothing sent.
 
 ## Notes
 

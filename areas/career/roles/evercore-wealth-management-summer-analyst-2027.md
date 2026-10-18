@@ -7,6 +7,8 @@ term: Summer 2027
 class_years: "Verbatim from Evercore's own requisition: \"Undergraduate – Junior (Class of 2028).\" Also verbatim: \"This position requires valid United States work authorization and is not eligible for visa sponsorship.\""
 eligible: no
 location: New York, NY
+seat: nyc
+seat_note: "New York, NY"
 opens: ""
 closes: 2026-11-15
 date_confidence: stated
@@ -79,3 +81,4 @@ could produce.
 - 2026-09-08 — **Scored 31 and filed `watch` / `eligible: no`.** Eligibility is a hard zero:
   *"Undergraduate – Junior (Class of 2028)."* **Recorded specifically so no future pass re-sources
   a 15 November deadline at a firm this board is actively watching and mistakes it for an opening.**
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).

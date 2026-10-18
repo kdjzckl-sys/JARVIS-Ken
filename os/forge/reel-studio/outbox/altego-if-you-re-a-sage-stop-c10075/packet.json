@@ -33,5 +33,10 @@
   "register": "py -I -B os/altego/cadence/daily.py post --lane meme --hook \"If you're a Sage, stop collecting answers. Ship one.\" --duration 21.546667 --file os/forge/reel-studio/outbox/altego-if-you-re-a-sage-stop-c10075/reel.mp4",
   "fixes": [
     "2026-10-14 caption: hashtags were in the caption AND appended (8 tags); now once"
-  ]
+  ],
+  "rejected": {
+    "at": "2026-10-15T11:12:06",
+    "by": "Kenneth",
+    "why": "i really dont like the format of the reels they look like auctus and on top of that the other reels look better (Kenneth, 2026-10-14, pick-set altego-angles-1014; Alt. Ego reels are built in os/altego/reels, never on the studio's shared templates)"
+  }
 }

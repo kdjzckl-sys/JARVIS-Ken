@@ -10,9 +10,10 @@ how_met: cold
 status: cold
 sourced: 2026-09-10
 first_touch: ""
-planned_first_touch: 2026-10-12
+planned_first_touch: 2026-10-19
 last_touch: ""
-next_touch: 2026-10-12
+next_touch: 2026-10-19
+crm: st
 priority: high
 pirate_overlap: false
 email: ""
@@ -73,7 +74,7 @@ first-party for him personally; none asserted.
 CFA designation on the profile. Both "Ken D'Souza" and "Ken DSouza" appear in
 third-party listings, so the profile spelling may drop the apostrophe.
 
-## Draft — first touch (LinkedIn connection note, send 2026-10-12)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-10-12)
 
 **270 characters** (limit 300) — derived with `len()` against the literal string
 below on 2026-09-10, before this number was written. Not copied from any other file.
@@ -130,6 +131,7 @@ did with the answer — that update is the relationship, not the first note.
 ## Touchpoints
 
 - 2026-09-10 — Sourced by extro from PGIM's own biography page (seat verbatim, education and prior roles inline) and cross-checked against the Society of Quantitative Analysts' own board roster. Both retrieved and read as raw HTML this pass. All five gate fields pass. LinkedIn note written, 270 characters by `len()`, staged 2026-10-12, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/22 or Tue 10/27). Both old drafts retired, not deleted. Send 2026-10-12 -> 2026-10-19 (schedule slot; PGIM one-door hold behind Gormally and SQA-week rule vs Kolm still apply). Gate: REWRITE, md call ask HELD (levels.json unratified). Nothing sent.
 
 ## Notes
 
@@ -137,7 +139,7 @@ did with the answer — that update is the relationship, not the first note.
 - Do not assert PGIM Quantitative Solutions AUM. Third-party pages claim "$51 billion" and "$60 billion" on the Quantitative Equity platform; PGIM's own page states no figure. Nothing from any aggregator (ZoomInfo, RocketReach, Wiza, success.ai) was used anywhere in this file.
 - ⛔ One door per house — PGIM. `pgim.com` already appears in 12 prior source URLs across this CRM. Check the existing PGIM references before opening a second live thread into the firm.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below; pattern-only address, never send) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Georgia Tech engineering to quant equity at PGIM
 
@@ -156,3 +158,19 @@ In your seat, did the engineering training do the real work, or was it the MBA t
 
 Kenneth
 ```
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-19)
+
+Supersedes both drafts above. One channel: LinkedIn (profile URL on file; no @pgim.com address may be constructed). Same hook (PGIM's own bio: Georgia Tech chemical engineering to overseeing the Quantitative Equity analysts); the engineering-or-Booth question is now the call's topic. The "20 minutes from Newark" line was cut (length, and it reads as a minutes cliché to the gate). SQA still not mentioned.
+
+```
+Hey Ken, you went from chemical engineering at Georgia Tech to overseeing the analysts on PGIM's Quantitative Equity team. I'm a Math Finance sophomore at Seton Hall. Would you take a 10-minute call Thu 10/22 or Tue 10/27 on whether the engineering or Booth did the real work for you?
+```
+
+*Length (len(), 2026-10-15):* 284 characters, 50 words.
+
+*Gate (score.py --level md, 2026-10-15):* MASS 29 / SIGNAL 54 / boilerplate 0% (batch of 24 in this pass: 19%) / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.
+
+Call days are tied to send date 2026-10-19. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+⛔ **Two ordering holds still bind, independent of the gate:** (1) PGIM one-door: `michael-gormally.md` is the earlier PGIM door; this note waits until that thread resolves. (2) SQA-board week rule: `petter-kolm.md` must not go out in the same calendar week. The 2026-10-19 date is the call-push schedule's slot, not a clearance; re-date after Gormally resolves if the gate is ratified.

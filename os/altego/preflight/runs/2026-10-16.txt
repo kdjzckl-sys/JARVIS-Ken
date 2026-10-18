@@ -1,0 +1,1544 @@
+PRISM preflight 2026-10-16 | gated rules: 8 showcase-lab + 14 startup-reels-lab | 1 FRAGILE + 16 open claims print as hypotheses
+Every rule is borrowed from other accounts (Alt. Ego has 0 posted reels). PASS/FLAG/MISS = agrees/disagrees with that borrowed evidence, not a prediction for our audience.
+
+== cut-angle-a-sage  [cut, @altdotego]  os/altego/reels/2026-10-14-angle-a-sage/angle-a-sage_1080x1920.mp4
+   probe 15.0s 1080x1920 audio=yes | median shot 2.25s (os/altego/reels/2026-10-14-angle-a-sage/out/timeline.json (median)) | frame-1 words 17 | grade light (os/altego/reels/2026-10-14-angle-a-sage/build/scene.mjs --bg #EEF1F0 (luma 240)) | no product on screen
+   frame 1: "if you’re a Sage, your next move isn’t another answer. it’s shipping the one you already have."
+   VERDICT: 3 flag(s), 1 miss(es), 9 pass, 9 n/a, 0 unknown on gated rules | 0 house flag(s) | 8 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=meme
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   PASS    [SC] format = lifestyle_broll loses: format=meme
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H04b] brand_dur = <=15s wins: brand_dur=<=15s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01b] brand_hook = identity wins: brand_hook=identity
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=motion_graphic
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H04] duration = <=15s wins: duration=<=15s
+           evidence: 2.70x vs 2.18x, n=32/14 accts, P(dir)=0.741, open (H04: "15 seconds or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = meme (not gated)
+           evidence: 3.62x vs 2.00x, n=6/4 accts, P(better)=0.689, within 2.13x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] format = motion_graphic (no claim; not gated)
+           evidence: median 0.46x own-median, breakout 22%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    CTA link: bio
+   PASS    footage: synthetic (CSS render + original synthesized audio)
+   NOTE    phone mock of a generic saved-for-later list, then the Sage archetype + Seeker pathway cards in the reel family's type; no real app capture, so shows_product=false (judgment call)
+   NOTE    caption body from caption.md (the native-caption hook is frame 1, derived from scene.mjs)
+
+== cut-angle-b-magician  [cut, @altdotego]  os/altego/reels/2026-10-14-angle-b-magician/angle-b-magician_1080x1920.mp4
+   probe 15.0s 1080x1920 audio=yes | median shot 3.0s (os/altego/reels/2026-10-14-angle-b-magician/out/timeline.json (median)) | frame-1 words 18 | grade dark (os/altego/reels/2026-10-14-angle-b-magician/build/scene.mjs --bg #0B0A12 (luma 11)) | no product on screen
+   frame 1: "what a Magician actually gets hired to do, if you always spot the lever everyone else walks past."
+   VERDICT: 3 flag(s), 1 miss(es), 9 pass, 9 n/a, 0 unknown on gated rules | 0 house flag(s) | 8 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=meme
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   PASS    [SC] format = lifestyle_broll loses: format=meme
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H04b] brand_dur = <=15s wins: brand_dur=<=15s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01b] brand_hook = identity wins: brand_hook=identity
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=motion_graphic
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H04] duration = <=15s wins: duration=<=15s
+           evidence: 2.70x vs 2.18x, n=32/14 accts, P(dir)=0.741, open (H04: "15 seconds or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = meme (not gated)
+           evidence: 3.62x vs 2.00x, n=6/4 accts, P(better)=0.689, within 2.13x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] format = motion_graphic (no claim; not gated)
+           evidence: median 0.46x own-median, breakout 22%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    CTA link: bio
+   PASS    footage: synthetic (CSS render + original synthesized audio)
+   NOTE    abstract systems-network animation + career-track rings; caption.md lane says d2c, but no app UI is on screen, so shows_product=false (judgment call)
+   NOTE    caption body from caption.md (the native-caption hook is frame 1, derived from scene.mjs)
+
+== cut-angle-c-caregiver  [cut, @altdotego]  os/altego/reels/2026-10-14-angle-c-caregiver/angle-c-caregiver_1080x1920.mp4
+   probe 15.0s 1080x1920 audio=yes | median shot 2.2s (os/altego/reels/2026-10-14-angle-c-caregiver/out/timeline.json (median)) | frame-1 words 17 | grade light (os/altego/reels/2026-10-14-angle-c-caregiver/build/scene.mjs --bg #EEEAE2 (luma 234)) | no product on screen
+   frame 1: "Caregivers run out first. not because they’re weak. because they carry everyone and let nobody carry them."
+   VERDICT: 3 flag(s), 1 miss(es), 9 pass, 9 n/a, 0 unknown on gated rules | 0 house flag(s) | 8 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=meme
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   PASS    [SC] format = lifestyle_broll loses: format=meme
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H04b] brand_dur = <=15s wins: brand_dur=<=15s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01b] brand_hook = identity wins: brand_hook=identity
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=motion_graphic
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H04] duration = <=15s wins: duration=<=15s
+           evidence: 2.70x vs 2.18x, n=32/14 accts, P(dir)=0.741, open (H04: "15 seconds or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = meme (not gated)
+           evidence: 3.62x vs 2.00x, n=6/4 accts, P(better)=0.689, within 2.13x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] format = motion_graphic (no claim; not gated)
+           evidence: median 0.46x own-median, breakout 22%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    CTA link: bio
+   PASS    footage: synthetic (CSS render + original synthesized audio)
+   NOTE    group-chat thread mock, then Caregiver + Martyr shadow cards and House end card; no real app capture
+   NOTE    caption body from caption.md (the native-caption hook is frame 1, derived from scene.mjs)
+
+== cut-chasing-greatness-v5  [cut, @altdotego]  os/altego/reels/2026-10-05-chasing-greatness/pagani/preview/REAL-athlete_cut_v5-fullbleed_pop_1080x1920_30fps.mp4
+   probe 12.0s 1080x1920 audio=yes | median shot 2.5s (declared in spec (median)) | frame-1 words 2 | grade natural (declared in spec) | no product on screen
+   frame 1: "Chasing Greatness"
+   VERDICT: 3 flag(s), 4 miss(es), 5 pass, 9 n/a, 1 unknown on gated rules | 1 house flag(s) | 6 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SC] format = lifestyle_broll loses: this cut is in the losing cell (format=lifestyle_broll)
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=lifestyle_broll
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   MISS    [SR H01] hook_type = identity wins: winning lever unused: this cut has hook_type=other
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   MISS    [SR H01b] brand_hook = identity wins: winning lever unused: this cut has brand_hook=other
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SR H19] hook_type = secret wins: winning lever unused: this cut has hook_type=other
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   UNKNOWN [SR H05] face_in_first_second = False loses: spec does not carry `face_in_first_second`
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   PASS    [SR H04b] brand_dur = <=15s wins: brand_dur=<=15s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=other
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=faceless_broll
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H04] duration = <=15s wins: duration=<=15s
+           evidence: 2.70x vs 2.18x, n=32/14 accts, P(dir)=0.741, open (H04: "15 seconds or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H09] format = faceless_broll wins: format=faceless_broll
+           evidence: 1.77x vs 2.34x, n=17/7 accts, P(dir)=0.416, open (H09: "Faceless atmosphere B-roll beats other formats")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] hook_type = other (no claim; not gated)
+           evidence: median 2.14x own-median, breakout 51%, n=121/29 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   FLAG    rights: third-party broadcast footage of real athletes in a brand post (Rights Manager mute/removal risk; athlete likeness in a commercial post). A licensed-stock FALLBACK cut exists
+   NOTE    shots declared from pagani/README + MEMORY 2026-10-06 (whips F60/F120, Bolt F120-209, card F210, end card); not measured
+   NOTE    face_in_first_second left UNKNOWN: the frame-1 face read needs a look at the cover
+   NOTE    format lifestyle_broll is the closest lab vocab for a borrowed sports montage with no product: a judgment call
+   NOTE    trend_audio False as rendered; if a trending track is added in the IG app, SR H14 flips to FLAG
+
+== cut-creator-unfinished  [cut, @altdotego]  os/altego/reels/2026-10-08-creator-unfinished/creator-unfinished_1080x1920.mp4
+   probe 15.02s 1080x1920 audio=yes | median shot 2.4s (os/altego/reels/2026-10-08-creator-unfinished/build/common.mjs HOOK/CARD/NC (median)) | frame-1 words 18 | grade dark (os/altego/reels/2026-10-08-creator-unfinished/build/scene.mjs --bg #070a0e (luma 10)) | no product on screen
+   frame 1: "you’re a Creator if your camera roll is 4,000 unfinished ideas and you’re starting a new one tonight."
+   VERDICT: 3 flag(s), 1 miss(es), 9 pass, 9 n/a, 0 unknown on gated rules | 0 house flag(s) | 9 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=meme
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   PASS    [SC] format = lifestyle_broll loses: format=meme
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H04b] brand_dur = <=15s wins: brand_dur=<=15s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01b] brand_hook = identity wins: brand_hook=identity
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=motion_graphic
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H04] duration = <=15s wins: duration=<=15s
+           evidence: 2.70x vs 2.18x, n=32/14 accts, P(dir)=0.741, open (H04: "15 seconds or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H13] episodic = True wins: episodic=True
+           evidence: 4.22x vs 2.19x, n=8/4 accts, P(dir)=0.809, open (H13: "Numbered / episodic posts (Ep 3, Day 12) beat one-offs")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = meme (not gated)
+           evidence: 3.62x vs 2.00x, n=6/4 accts, P(better)=0.689, within 2.13x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] format = motion_graphic (no claim; not gated)
+           evidence: median 0.46x own-median, breakout 22%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    CTA link: bio
+   PASS    footage: synthetic (CSS render + original synthesized audio)
+
+== cut-explorer-stay  [cut, @altdotego]  os/altego/reels/2026-10-08b-explorer-stay/explorer-stay_1080x1920.mp4
+   probe 22.0s 1080x1920 audio=yes | median shot 0.9s (os/altego/reels/2026-10-08b-explorer-stay/out/timeline.json (median)) | frame-1 words 18 | grade dark (os/altego/reels/2026-10-08b-explorer-stay/build/scene.mjs --bg #070a12 (luma 10)) | no product on screen
+   frame 1: "you’re an Explorer if you’ve moved to three cities in your head this month and unpacked in none."
+   VERDICT: 3 flag(s), 2 miss(es), 8 pass, 9 n/a, 0 unknown on gated rules | 0 house flag(s) | 7 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=meme
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   MISS    [SR H04b] brand_dur = <=15s wins: winning lever unused: this cut has brand_dur=16-30s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SC] format = lifestyle_broll loses: format=meme
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01b] brand_hook = identity wins: brand_hook=identity
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=motion_graphic
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = meme (not gated)
+           evidence: 3.62x vs 2.00x, n=6/4 accts, P(better)=0.689, within 2.13x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] format = motion_graphic (no claim; not gated)
+           evidence: median 0.46x own-median, breakout 22%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    CTA link: bio
+   PASS    footage: synthetic (CSS render + original synthesized audio)
+   NOTE    grade: night sky warming to dawn; dark for roughly the first 11s, labeled dark conservatively
+
+== cut-gym-split  [cut, @altdotego]  os/altego/reels/2026-10-07-gym-split/out/altego-gym-split_1080x1920.mp4
+   probe 15.0s 1080x1920 audio=yes | median shot 1.07s (declared in spec (median)) | frame-1 words 10 | grade dark (declared in spec) | no product on screen
+   frame 1: "EACH ARCHETYPE as a gym split which one are you?"
+   VERDICT: 3 flag(s), 1 miss(es), 9 pass, 9 n/a, 0 unknown on gated rules | 0 house flag(s) | 8 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=meme
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   PASS    [SC] format = lifestyle_broll loses: format=meme
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H04b] brand_dur = <=15s wins: brand_dur=<=15s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01b] brand_hook = identity wins: brand_hook=identity
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=motion_graphic
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H04] duration = <=15s wins: duration=<=15s
+           evidence: 2.70x vs 2.18x, n=32/14 accts, P(dir)=0.741, open (H04: "15 seconds or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = meme (not gated)
+           evidence: 3.62x vs 2.00x, n=6/4 accts, P(better)=0.689, within 2.13x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] format = motion_graphic (no claim; not gated)
+           evidence: median 0.46x own-median, breakout 22%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    CTA link: bio
+   PASS    footage: synthetic (CSS render + original synthesized audio)
+   NOTE    frame-1 text and timeline from build/render.mjs (HOOK 36f, CARD 32f x12, end 30f); bg #06070b
+
+== cut-jester-quiet-car  [cut, @altdotego]  os/altego/reels/2026-10-08-jester-quiet-car/jester-quiet-car_1080x1920.mp4
+   probe 15.02s 1080x1920 audio=yes | median shot 2.4s (os/altego/reels/2026-10-08-jester-quiet-car/build/common.mjs HOOK/CARD/NC (median)) | frame-1 words 18 | grade dark (os/altego/reels/2026-10-08-jester-quiet-car/build/scene.mjs --bg #0b0d1c (luma 14)) | no product on screen
+   frame 1: "Jesters: funniest in the room, quietest in the car after. if that’s you, there’s a name for it."
+   VERDICT: 3 flag(s), 1 miss(es), 9 pass, 9 n/a, 0 unknown on gated rules | 0 house flag(s) | 8 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=meme
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   PASS    [SC] format = lifestyle_broll loses: format=meme
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H04b] brand_dur = <=15s wins: brand_dur=<=15s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01b] brand_hook = identity wins: brand_hook=identity
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=motion_graphic
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H04] duration = <=15s wins: duration=<=15s
+           evidence: 2.70x vs 2.18x, n=32/14 accts, P(dir)=0.741, open (H04: "15 seconds or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = meme (not gated)
+           evidence: 3.62x vs 2.00x, n=6/4 accts, P(better)=0.689, within 2.13x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] format = motion_graphic (no claim; not gated)
+           evidence: median 0.46x own-median, breakout 22%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    CTA link: bio
+   PASS    footage: synthetic (CSS render + original synthesized audio)
+
+== cut-launch-brag  [cut, @altdotego]  os/altego/reels/2026-10-07-launch-brag/altego-launch-brag_1080x1920.mp4
+   probe 21.1s 1080x1920 audio=yes | median shot 2.9s (declared in spec (median)) | frame-1 words 2 | grade dark (declared in spec) | product on screen
+   frame 1: "Know yourself."
+   VERDICT: 4 flag(s), 8 miss(es), 7 pass, 3 n/a, 0 unknown on gated rules | 2 house flag(s) | 19 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SC] grade = dark loses (product-showcase posts): this cut is in the losing cell (grade=dark)
+           evidence: 1.04x vs 2.82x (0.37x), n=12/6 accts, P(better)=0.038, within 0.25x k=6; drop>100x: without >100x posts: 0.55x vs 1.93x, n=11, P=0.082  [showcase-lab/LESSONS.md]  caveat: a hand label; the MEASURED dark cell (Y<85) is 1.64x vs 2.08x, P 0.406 (cells.json)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=launch_film
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   MISS    [SC] text_style = tiktok_native wins (product-showcase posts): winning lever unused: this cut has text_style=designed_headline
+           evidence: 3.93x vs 1.82x (2.16x), n=26/10 accts, P(better)=0.911, within 1.62x k=7; drop>100x: without >100x posts: 3.2x vs 1.58x, n=23, P=0.862  [showcase-lab/LESSONS.md]  caveat: softens to P 0.862 without >100x posts (PLAYBOOK)
+   MISS    [SC] first_frame_words = 15+ words wins (product-showcase posts): winning lever unused: this cut has first_frame_words=1-6 words
+           evidence: 11.36x vs 1.84x (6.17x), n=9/6 accts, P(better)=0.992, within 16.26x k=6; drop>100x: without >100x posts: 5.55x vs 1.58x, n=7, P=0.989  [showcase-lab/LESSONS.md]
+   MISS    [SC] hook = meme_text wins (product-showcase posts): winning lever unused: this cut has hook=claim_text
+           evidence: 3.95x vs 1.93x (2.05x), n=7/5 accts, P(better)=0.977, within 4.11x k=5; drop>100x: without >100x posts: 3.93x vs 1.64x, n=6, P=0.957  [showcase-lab/LESSONS.md]
+   MISS    [SR H01] hook_type = identity wins: winning lever unused: this cut has hook_type=other
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   MISS    [SR H04b] brand_dur = <=15s wins: winning lever unused: this cut has brand_dur=16-30s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   MISS    [SR H01b] brand_hook = identity wins: winning lever unused: this cut has brand_hook=other
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SR H19] hook_type = secret wins: winning lever unused: this cut has hook_type=other
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SC] format = lifestyle_broll loses: format=launch_film
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): median_shot_length=2.0-3.5s
+           evidence: 5.81x vs 1.71x (3.4x), n=16/8 accts, P(better)=0.977, within 2.30x k=8; drop>100x: without >100x posts: 3.6x vs 1.45x, n=13, P=0.97  [showcase-lab/LESSONS.md]
+   PASS    [SC] product_first_appears = 2-5s loses (product-showcase posts): product_first_appears=0s (first frame)
+           evidence: 1.00x vs 3.20x (0.31x), n=18/9 accts, P(better)=0.082, within 0.22x k=9; drop>100x: without >100x posts: 1.0x vs 1.84x, n=17, P=0.166  [showcase-lab/LESSONS.md]  caveat: softens to P 0.166 without >100x posts (PLAYBOOK)
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=other
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=screen_demo
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     FRAGILE [SC] hook = visual_spectacle wins (product-showcase posts): would be MISS: winning lever unused: this cut has hook=claim_text
+           evidence: 5.80x vs 1.93x (3.01x), n=11/7 accts, P(better)=0.903, within 4.14x k=7; drop>100x: without >100x posts: 1.75x vs 1.71x, n=6, P=0.527  [showcase-lab/LESSONS.md]
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H06] shows_product_ui = True loses: shows_product_ui=True
+           evidence: 1.07x vs 2.51x, n=15/5 accts, P(dir)=0.817, open (H06: "Showing the product UI lags posts without it")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = launch_film (not gated)
+           evidence: 1.73x vs 2.02x, n=10/3 accts, P(better)=0.395, within 14.57x k=2  [showcase-lab/cells.json]
+   HYP     [SC cell] duration = 20-35s (not gated)
+           evidence: 1.32x vs 2.12x, n=18/12 accts, P(better)=0.294, within 0.79x k=11  [showcase-lab/cells.json]
+   HYP     [SC cell] cuts_in_first_3s = 1-2 cuts (not gated)
+           evidence: 2.00x vs 2.18x, n=33/13 accts, P(better)=0.388, within 1.28x k=12  [showcase-lab/cells.json]
+   HYP     [SC cell] framing = phone_mockup (ANECDOTE n<5)
+           evidence: 170.18x vs 2.00x, n=4/3 accts, P(better)=0.815, within 39.17x k=3  [showcase-lab/cells.json]
+   HYP     [SC cell] product_first_appears = 0s (first frame) (not gated)
+           evidence: 2.12x vs 2.02x, n=25/11 accts, P(better)=0.522, within 0.96x k=10  [showcase-lab/cells.json]
+   HYP     [SC cell] transition = soft (ANECDOTE n<5)
+           evidence: 1.93x vs 2.12x, n=4/3 accts, P(better)=0.409, within 9.10x k=3  [showcase-lab/cells.json]
+   HYP     [SC cell] text_style = designed_headline (not gated)
+           evidence: 2.00x vs 2.43x, n=17/8 accts, P(better)=0.319, within 1.96x k=7  [showcase-lab/cells.json]
+   HYP     [SC cell] first_frame_words = 1-6 words (not gated)
+           evidence: 1.86x vs 3.01x, n=23/10 accts, P(better)=0.216, within 0.70x k=9  [showcase-lab/cells.json]
+   HYP     [SC cell] font_class = serif (ANECDOTE n<5)
+           evidence: 1.00x vs 2.08x, n=1/1 accts, P(better)=None, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] hook = claim_text (not gated)
+           evidence: 2.39x vs 2.05x, n=14/7 accts, P(better)=0.465, within 0.78x k=7  [showcase-lab/cells.json]
+   HYP     [SC cell] audio_mode = music_or_unknown (not gated)
+           evidence: 2.14x vs 2.00x, n=46/14 accts, P(better)=0.486, within 0.32x k=10  [showcase-lab/cells.json]
+   HYP     [SC cell] human = none (not gated)
+           evidence: 1.67x vs 3.36x, n=20/9 accts, P(better)=0.116, within 0.20x k=7  [showcase-lab/cells.json]
+   HYP     [SC cell] aspect = 9:16 (not gated)
+           evidence: 2.08x vs 1.82x, n=64/14 accts, P(better)=0.567, within 1.08x k=2  [showcase-lab/cells.json]
+   HYP     [SR table] format = screen_demo (no claim; not gated)
+           evidence: median 2.05x own-median, breakout 56%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] hook_type = other (no claim; not gated)
+           evidence: median 2.14x own-median, breakout 51%, n=121/29 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   FLAG    end card: url (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    footage: own app screenshots (synthetic user)
+   FLAG    claim: 'Get your read in about 10 minutes': the intake measured ~25 min (MEMORY 2026-10-03; script 07)
+   NOTE    timeline = build.cjs starts [0,2.5,7,8.5,11.3,14.2,17.2,21]; frame-1 text from brag-plan.md
+   NOTE    POST-PACK.md: do not post (URL end card, 10-minute claim, source assets gone)
+
+== cut-launch-interactive-v4  [cut, @altdotego]  os/altego/reels/2026-10-07-launch-interactive/altego-launch-interactive_1080x1920.mp4
+   probe 39.6s 1080x1920 audio=yes | median shot 4.47s (os/altego/showcase-lab/ours/altego-launch-interactive-v4.json (extract.py --local)) | frame-1 words 4 | grade dark (declared in spec) | product on screen
+   frame 1: "ALT. EGO Know yourself."
+   VERDICT: 4 flag(s), 9 miss(es), 6 pass, 3 n/a, 0 unknown on gated rules | 0 house flag(s) | 26 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SC] grade = dark loses (product-showcase posts): this cut is in the losing cell (grade=dark)
+           evidence: 1.04x vs 2.82x (0.37x), n=12/6 accts, P(better)=0.038, within 0.25x k=6; drop>100x: without >100x posts: 0.55x vs 1.93x, n=11, P=0.082  [showcase-lab/LESSONS.md]  caveat: a hand label; the MEASURED dark cell (Y<85) is 1.64x vs 2.08x, P 0.406 (cells.json)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=mockup_motion
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   MISS    [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): winning lever unused: this cut has median_shot_length=3.5-6s
+           evidence: 5.81x vs 1.71x (3.4x), n=16/8 accts, P(better)=0.977, within 2.30x k=8; drop>100x: without >100x posts: 3.6x vs 1.45x, n=13, P=0.97  [showcase-lab/LESSONS.md]
+   MISS    [SC] text_style = tiktok_native wins (product-showcase posts): winning lever unused: this cut has text_style=designed_headline
+           evidence: 3.93x vs 1.82x (2.16x), n=26/10 accts, P(better)=0.911, within 1.62x k=7; drop>100x: without >100x posts: 3.2x vs 1.58x, n=23, P=0.862  [showcase-lab/LESSONS.md]  caveat: softens to P 0.862 without >100x posts (PLAYBOOK)
+   MISS    [SC] first_frame_words = 15+ words wins (product-showcase posts): winning lever unused: this cut has first_frame_words=1-6 words
+           evidence: 11.36x vs 1.84x (6.17x), n=9/6 accts, P(better)=0.992, within 16.26x k=6; drop>100x: without >100x posts: 5.55x vs 1.58x, n=7, P=0.989  [showcase-lab/LESSONS.md]
+   MISS    [SC] hook = meme_text wins (product-showcase posts): winning lever unused: this cut has hook=product_cold_open
+           evidence: 3.95x vs 1.93x (2.05x), n=7/5 accts, P(better)=0.977, within 4.11x k=5; drop>100x: without >100x posts: 3.93x vs 1.64x, n=6, P=0.957  [showcase-lab/LESSONS.md]
+   MISS    [SR H01] hook_type = identity wins: winning lever unused: this cut has hook_type=other
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   MISS    [SR H04b] brand_dur = <=15s wins: winning lever unused: this cut has brand_dur=31-60s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   MISS    [SR H01b] brand_hook = identity wins: winning lever unused: this cut has brand_hook=other
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SR H19] hook_type = secret wins: winning lever unused: this cut has hook_type=other
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SC] format = lifestyle_broll loses: format=mockup_motion
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SC] product_first_appears = 2-5s loses (product-showcase posts): product_first_appears=0s (first frame)
+           evidence: 1.00x vs 3.20x (0.31x), n=18/9 accts, P(better)=0.082, within 0.22x k=9; drop>100x: without >100x posts: 1.0x vs 1.84x, n=17, P=0.166  [showcase-lab/LESSONS.md]  caveat: softens to P 0.166 without >100x posts (PLAYBOOK)
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=other
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=screen_demo
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     FRAGILE [SC] hook = visual_spectacle wins (product-showcase posts): would be MISS: winning lever unused: this cut has hook=product_cold_open
+           evidence: 5.80x vs 1.93x (3.01x), n=11/7 accts, P(better)=0.903, within 4.14x k=7; drop>100x: without >100x posts: 1.75x vs 1.71x, n=6, P=0.527  [showcase-lab/LESSONS.md]
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H06] shows_product_ui = True loses: shows_product_ui=True
+           evidence: 1.07x vs 2.51x, n=15/5 accts, P(dir)=0.817, open (H06: "Showing the product UI lags posts without it")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = mockup_motion (not gated)
+           evidence: 0.80x vs 2.02x, n=6/4 accts, P(better)=0.159, within 0.28x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] duration = 35-60s (not gated)
+           evidence: 1.67x vs 2.82x, n=18/8 accts, P(better)=0.117, within 0.70x k=8  [showcase-lab/cells.json]
+   HYP     [SC cell] median_shot_length = 3.5-6s (not gated)
+           evidence: 0.55x vs 2.08x, n=7/4 accts, P(better)=0.334, within 0.39x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] cuts_in_first_3s = 1-2 cuts (not gated)
+           evidence: 2.00x vs 2.18x, n=33/13 accts, P(better)=0.388, within 1.28x k=12  [showcase-lab/cells.json]
+   HYP     [SC cell] framing = phone_mockup (ANECDOTE n<5)
+           evidence: 170.18x vs 2.00x, n=4/3 accts, P(better)=0.815, within 39.17x k=3  [showcase-lab/cells.json]
+   HYP     [SC cell] product_first_appears = 0s (first frame) (not gated)
+           evidence: 2.12x vs 2.02x, n=25/11 accts, P(better)=0.522, within 0.96x k=10  [showcase-lab/cells.json]
+   HYP     [SC cell] ui_pace = readable (not gated)
+           evidence: 2.05x vs 2.06x, n=51/14 accts, P(better)=0.502, within 0.48x k=11  [showcase-lab/cells.json]
+   HYP     [SC cell] transition = soft (ANECDOTE n<5)
+           evidence: 1.93x vs 2.12x, n=4/3 accts, P(better)=0.409, within 9.10x k=3  [showcase-lab/cells.json]
+   HYP     [SC cell] text_style = designed_headline (not gated)
+           evidence: 2.00x vs 2.43x, n=17/8 accts, P(better)=0.319, within 1.96x k=7  [showcase-lab/cells.json]
+   HYP     [SC cell] text_size = medium (not gated)
+           evidence: 2.00x vs 3.20x, n=15/8 accts, P(better)=0.246, within 0.73x k=8  [showcase-lab/cells.json]
+   HYP     [SC cell] text_place = top (not gated)
+           evidence: 2.02x vs 3.40x, n=18/10 accts, P(better)=0.241, within 0.23x k=8  [showcase-lab/cells.json]
+   HYP     [SC cell] first_frame_words = 1-6 words (not gated)
+           evidence: 1.86x vs 3.01x, n=23/10 accts, P(better)=0.216, within 0.70x k=9  [showcase-lab/cells.json]
+   HYP     [SC cell] font_class = serif (ANECDOTE n<5)
+           evidence: 1.00x vs 2.08x, n=1/1 accts, P(better)=None, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] hook = product_cold_open (not gated)
+           evidence: 1.64x vs 2.47x, n=13/7 accts, P(better)=0.143, within 0.32x k=6  [showcase-lab/cells.json]
+   HYP     [SC cell] cta = link_in_bio (ANECDOTE n<5)
+           evidence: 36.15x vs 2.05x, n=2/2 accts, P(better)=0.739, within 4.38x k=2  [showcase-lab/cells.json]
+   HYP     [SC cell] audio_mode = music_or_unknown (not gated)
+           evidence: 2.14x vs 2.00x, n=46/14 accts, P(better)=0.486, within 0.32x k=10  [showcase-lab/cells.json]
+   HYP     [SC cell] human = none (not gated)
+           evidence: 1.67x vs 3.36x, n=20/9 accts, P(better)=0.116, within 0.20x k=7  [showcase-lab/cells.json]
+   HYP     [SC cell] aspect = 9:16 (not gated)
+           evidence: 2.08x vs 1.82x, n=64/14 accts, P(better)=0.567, within 1.08x k=2  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] format = screen_demo (no claim; not gated)
+           evidence: median 2.05x own-median, breakout 56%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] hook_type = other (no claim; not gated)
+           evidence: median 2.14x own-median, breakout 51%, n=121/29 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    CTA link: bio
+   PASS    footage: own app capture (synthetic user)
+   NOTE    labels quoted from showcase-lab/CRITIQUE-launch-interactive-v4.md; measured fields from ours/...-v4.json
+   NOTE    the data-led recut (build-golden.cjs: light, hard cuts, 20s) has a build script but its render was deleted
+
+== cut-rebel-texts  [cut, @altdotego]  os/altego/reels/2026-10-08b-rebel-texts/rebel-texts_1080x1920.mp4
+   probe 17.0s 1080x1920 audio=yes | median shot 2.4s (os/altego/reels/2026-10-08b-rebel-texts/out/timeline.json (median)) | frame-1 words 17 | grade light (os/altego/reels/2026-10-08b-rebel-texts/build/scene.mjs --bg #EEEAE2 (luma 234)) | no product on screen
+   frame 1: "you’re a Rebel if “you should really start lifting” is the exact reason you never started lifting."
+   VERDICT: 3 flag(s), 2 miss(es), 8 pass, 9 n/a, 0 unknown on gated rules | 0 house flag(s) | 7 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=meme
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   MISS    [SR H04b] brand_dur = <=15s wins: winning lever unused: this cut has brand_dur=16-30s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SC] format = lifestyle_broll loses: format=meme
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01b] brand_hook = identity wins: brand_hook=identity
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=motion_graphic
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = meme (not gated)
+           evidence: 3.62x vs 2.00x, n=6/4 accts, P(better)=0.689, within 2.13x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = True (ANECDOTE n<5)
+           evidence: 3.33x vs 1.96x, n=3/1 accts, P(better)=0.97, within 3.33x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] format = motion_graphic (no claim; not gated)
+           evidence: median 0.46x own-median, breakout 22%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    CTA link: bio
+   PASS    footage: synthetic (CSS render + original synthesized audio)
+
+== cut-receipts  [cut, @altdotego]  os/altego/reels/2026-10-08-receipts/receipts_1080x1920.mp4
+   probe 15.02s 1080x1920 audio=yes | median shot 2.4s (os/altego/reels/2026-10-08-receipts/build/common.mjs HOOK/CARD/NC (median)) | frame-1 words 20 | grade light (os/altego/reels/2026-10-08-receipts/build/scene.mjs --bg #EEEAE2 (luma 234)) | no product on screen
+   frame 1: "you’re the friend who says “starting Monday” every Sunday night. this is what happens when your House can see it."
+   VERDICT: 3 flag(s), 1 miss(es), 9 pass, 9 n/a, 0 unknown on gated rules | 0 house flag(s) | 8 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=meme
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   PASS    [SC] format = lifestyle_broll loses: format=meme
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H04b] brand_dur = <=15s wins: brand_dur=<=15s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01b] brand_hook = identity wins: brand_hook=identity
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=motion_graphic
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H04] duration = <=15s wins: duration=<=15s
+           evidence: 2.70x vs 2.18x, n=32/14 accts, P(dir)=0.741, open (H04: "15 seconds or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = meme (not gated)
+           evidence: 3.62x vs 2.00x, n=6/4 accts, P(better)=0.689, within 2.13x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] format = motion_graphic (no claim; not gated)
+           evidence: median 0.46x own-median, breakout 22%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    CTA link: bio
+   PASS    footage: synthetic (CSS render + original synthesized audio)
+
+== cut-sage-and-innocent  [cut, @altdotego]  os/altego/reels/2026-10-08b-sage-and-innocent/sage-and-innocent_1080x1920.mp4
+   probe 17.0s 1080x1920 audio=yes | median shot 2.8s (os/altego/reels/2026-10-08b-sage-and-innocent/out/timeline.json (median)) | frame-1 words 19 | grade light (os/altego/reels/2026-10-08b-sage-and-innocent/build/scene.mjs --bg #EEEAE2 (luma 234)) | no product on screen
+   frame 1: "every group chat has a Sage and an Innocent. one says it won’t work. one says it can’t fail."
+   VERDICT: 3 flag(s), 2 miss(es), 8 pass, 9 n/a, 0 unknown on gated rules | 0 house flag(s) | 7 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=meme
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   MISS    [SR H04b] brand_dur = <=15s wins: winning lever unused: this cut has brand_dur=16-30s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SC] format = lifestyle_broll loses: format=meme
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01b] brand_hook = identity wins: brand_hook=identity
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=motion_graphic
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = meme (not gated)
+           evidence: 3.62x vs 2.00x, n=6/4 accts, P(better)=0.689, within 2.13x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = True (ANECDOTE n<5)
+           evidence: 3.33x vs 1.96x, n=3/1 accts, P(better)=0.97, within 3.33x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] format = motion_graphic (no claim; not gated)
+           evidence: median 0.46x own-median, breakout 22%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    CTA link: bio
+   PASS    footage: synthetic (CSS render + original synthesized audio)
+
+== cut-sage-research  [cut, @altdotego]  os/altego/reels/2026-10-08b-sage-research/sage-research_1080x1920.mp4
+   probe 16.8s 1080x1920 audio=yes | median shot 2.75s (os/altego/reels/2026-10-08b-sage-research/out/timeline.json (median)) | frame-1 words 15 | grade light (os/altego/reels/2026-10-08b-sage-research/build/scene.mjs --bg #EEF1F0 (luma 240)) | no product on screen
+   frame 1: "you’re a Sage if you’ve watched more videos about starting than days you’ve actually started."
+   VERDICT: 3 flag(s), 2 miss(es), 8 pass, 9 n/a, 0 unknown on gated rules | 0 house flag(s) | 7 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=meme
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   MISS    [SR H04b] brand_dur = <=15s wins: winning lever unused: this cut has brand_dur=16-30s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SC] format = lifestyle_broll loses: format=meme
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01b] brand_hook = identity wins: brand_hook=identity
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=motion_graphic
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = meme (not gated)
+           evidence: 3.62x vs 2.00x, n=6/4 accts, P(better)=0.689, within 2.13x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] format = motion_graphic (no claim; not gated)
+           evidence: median 0.46x own-median, breakout 22%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    CTA link: bio
+   PASS    footage: synthetic (CSS render + original synthesized audio)
+
+== cut-shadow-pairs  [cut, @altdotego]  os/altego/reels/2026-10-08-shadow-pairs/shadow-pairs_1080x1920.mp4
+   probe 15.02s 1080x1920 audio=yes | median shot 2.4s (os/altego/reels/2026-10-08-shadow-pairs/build/common.mjs HOOK/CARD/NC (median)) | frame-1 words 18 | grade dark (os/altego/reels/2026-10-08-shadow-pairs/build/scene.mjs --bg #07070c (luma 7)) | no product on screen
+   frame 1: "every archetype has a shadow. it’s who you become when you’re tired, stressed, or losing. here are four."
+   VERDICT: 3 flag(s), 4 miss(es), 6 pass, 9 n/a, 0 unknown on gated rules | 0 house flag(s) | 8 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=meme
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   MISS    [SR H01] hook_type = identity wins: winning lever unused: this cut has hook_type=list
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   MISS    [SR H01b] brand_hook = identity wins: winning lever unused: this cut has brand_hook=list
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SR H19] hook_type = secret wins: winning lever unused: this cut has hook_type=list
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SC] format = lifestyle_broll loses: format=meme
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H04b] brand_dur = <=15s wins: brand_dur=<=15s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=list
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=motion_graphic
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H04] duration = <=15s wins: duration=<=15s
+           evidence: 2.70x vs 2.18x, n=32/14 accts, P(dir)=0.741, open (H04: "15 seconds or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H20] hook_type = list wins: hook_type=list
+           evidence: 4.13x vs 2.19x, n=11/8 accts, P(dir)=0.619, open (H20: "List hooks (numbered / 'things you can do') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = meme (not gated)
+           evidence: 3.62x vs 2.00x, n=6/4 accts, P(better)=0.689, within 2.13x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] format = motion_graphic (no claim; not gated)
+           evidence: median 0.46x own-median, breakout 22%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    CTA link: bio
+   PASS    footage: synthetic (CSS render + original synthesized audio)
+
+== cut-sovereign-plan-changes  [cut, @altdotego]  os/altego/reels/2026-10-08-sovereign-plan-changes/sovereign-plan-changes_1080x1920.mp4
+   probe 15.02s 1080x1920 audio=yes | median shot 2.4s (os/altego/reels/2026-10-08-sovereign-plan-changes/build/common.mjs HOOK/CARD/NC (median)) | frame-1 words 16 | grade dark (os/altego/reels/2026-10-08-sovereign-plan-changes/build/scene.mjs --bg #0a0907 (luma 9)) | no product on screen
+   frame 1: "how it feels to be a Sovereign when the plan changes and nobody asked you first."
+   VERDICT: 3 flag(s), 1 miss(es), 9 pass, 9 n/a, 0 unknown on gated rules | 0 house flag(s) | 8 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=meme
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   PASS    [SC] format = lifestyle_broll loses: format=meme
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H04b] brand_dur = <=15s wins: brand_dur=<=15s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01b] brand_hook = identity wins: brand_hook=identity
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=motion_graphic
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H04] duration = <=15s wins: duration=<=15s
+           evidence: 2.70x vs 2.18x, n=32/14 accts, P(dir)=0.741, open (H04: "15 seconds or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = meme (not gated)
+           evidence: 3.62x vs 2.00x, n=6/4 accts, P(better)=0.689, within 2.13x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = True (ANECDOTE n<5)
+           evidence: 3.33x vs 1.96x, n=3/1 accts, P(better)=0.97, within 3.33x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] format = motion_graphic (no claim; not gated)
+           evidence: median 0.46x own-median, breakout 22%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    CTA link: bio
+   PASS    footage: synthetic (CSS render + original synthesized audio)
+
+== cut-which-one  [cut, @altdotego]  os/altego/reels/2026-10-08b-which-one/which-one_1080x1920.mp4
+   probe 18.0s 1080x1920 audio=yes | median shot 2.4s (os/altego/reels/2026-10-08b-which-one/out/timeline.json (median)) | frame-1 words 17 | grade light (os/altego/reels/2026-10-08b-which-one/build/scene.mjs --bg #EEEAE2 (luma 234)) | no product on screen
+   frame 1: "four kinds of people who still haven’t started. which one are you? pick before the last card."
+   VERDICT: 3 flag(s), 2 miss(es), 8 pass, 9 n/a, 0 unknown on gated rules | 0 house flag(s) | 7 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   FLAG    [SR H05] face_in_first_second = False loses: this cut is in the losing cell (face_in_first_second=False)
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   FLAG    [SR H12] founder_on_camera = True wins: this cut is on the losing side (founder_on_camera=False)
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   FLAG    [SR S02] founder_on_camera = True wins (share rate): this cut is on the losing side (founder_on_camera=False)
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=meme
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   MISS    [SR H04b] brand_dur = <=15s wins: winning lever unused: this cut has brand_dur=16-30s
+           evidence: 3.34x vs 1.00x, n=21/9 accts, P(dir)=0.99, holding (H04b: "Within product/brand accounts, 15s or under beats longer cuts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SC] format = lifestyle_broll loses: format=meme
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01b] brand_hook = identity wins: brand_hook=identity
+           evidence: 16.45x vs 1.02x, n=8/4 accts, P(dir)=0.973, holding (H01b: "Within product/brand accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=motion_graphic
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H05c] person_face = True wins: scope: rule is for person-led accounts
+   N/A     [SR H01c] person_hook = identity wins: scope: rule is for person-led accounts
+   N/A     [SR H16] personal_on_cam = True wins: scope: rule is for founder-personal accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H05b] brand_face = False wins: brand_face=False
+           evidence: 1.39x vs 1.99x, n=36/8 accts, P(dir)=0.436, open (H05b: "Within product/brand accounts, a faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = meme (not gated)
+           evidence: 3.62x vs 2.00x, n=6/4 accts, P(better)=0.689, within 2.13x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = True (ANECDOTE n<5)
+           evidence: 3.33x vs 1.96x, n=3/1 accts, P(better)=0.97, within 3.33x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = True (ANECDOTE n<5)
+           evidence: 589.89x vs 2.00x, n=1/1 accts, P(better)=None, within 344.97x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] format = motion_graphic (no claim; not gated)
+           evidence: median 0.46x own-median, breakout 22%, n=9/3 accts  [startup-reels-lab/FINDINGS.md]
+   HYP     [SR table] account_type = founder_led_brand (no claim; not gated)
+           evidence: median 1.2x own-median, breakout 39%, n=18/3 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    frame 1080x1920 (9:16 1080x1920 wanted)
+   PASS    audio stream present
+   PASS    end card: link_in_bio (Kenneth 2026-10-07: end cards say Link in bio, never the URL)
+   PASS    CTA link: bio
+   PASS    footage: synthetic (CSS render + original synthesized audio)
+
+== script-01-took-my-own-test  [script, @kenneth]  
+   length 37.5s (os/altego/brand-books-lab/scripts/01-took-my-own-test.md est. length (midpoint)) | median shot 4.25s (os/altego/brand-books-lab/scripts/01-took-my-own-test.md planned beats (the edit decides) (median)) | frame-1 words 12 | grade natural (declared in spec) | product on screen
+   frame 1: "I built a personality test and it told me my worst trait"
+   VERDICT: 0 flag(s), 4 miss(es), 16 pass, 2 n/a, 0 unknown on gated rules | 0 house flag(s) | 19 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=founder_talking
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   MISS    [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): winning lever unused: this cut has median_shot_length=3.5-6s
+           evidence: 5.81x vs 1.71x (3.4x), n=16/8 accts, P(better)=0.977, within 2.30x k=8; drop>100x: without >100x posts: 3.6x vs 1.45x, n=13, P=0.97  [showcase-lab/LESSONS.md]
+   MISS    [SC] first_frame_words = 15+ words wins (product-showcase posts): winning lever unused: this cut has first_frame_words=7-14 words
+           evidence: 11.36x vs 1.84x (6.17x), n=9/6 accts, P(better)=0.992, within 16.26x k=6; drop>100x: without >100x posts: 5.55x vs 1.58x, n=7, P=0.989  [showcase-lab/LESSONS.md]
+   MISS    [SC] hook = meme_text wins (product-showcase posts): winning lever unused: this cut has hook=face_talking
+           evidence: 3.95x vs 1.93x (2.05x), n=7/5 accts, P(better)=0.977, within 4.11x k=5; drop>100x: without >100x posts: 3.93x vs 1.64x, n=6, P=0.957  [showcase-lab/LESSONS.md]
+   PASS    [SC] format = lifestyle_broll loses: format=founder_talking
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SC] product_first_appears = 2-5s loses (product-showcase posts): product_first_appears=>5s
+           evidence: 1.00x vs 3.20x (0.31x), n=18/9 accts, P(better)=0.082, within 0.22x k=9; drop>100x: without >100x posts: 1.0x vs 1.84x, n=17, P=0.166  [showcase-lab/LESSONS.md]  caveat: softens to P 0.166 without >100x posts (PLAYBOOK)
+   PASS    [SC] text_style = tiktok_native wins (product-showcase posts): text_style=tiktok_native
+           evidence: 3.93x vs 1.82x (2.16x), n=26/10 accts, P(better)=0.911, within 1.62x k=7; drop>100x: without >100x posts: 3.2x vs 1.58x, n=23, P=0.862  [showcase-lab/LESSONS.md]  caveat: softens to P 0.862 without >100x posts (PLAYBOOK)
+   PASS    [SC] grade = dark loses (product-showcase posts): grade=natural
+           evidence: 1.04x vs 2.82x (0.37x), n=12/6 accts, P(better)=0.038, within 0.25x k=6; drop>100x: without >100x posts: 0.55x vs 1.93x, n=11, P=0.082  [showcase-lab/LESSONS.md]  caveat: a hand label; the MEASURED dark cell (Y<85) is 1.64x vs 2.08x, P 0.406 (cells.json)
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H05] face_in_first_second = False loses: face_in_first_second=True
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   PASS    [SR H05c] person_face = True wins: person_face=True
+           evidence: 3.22x vs 1.06x, n=124/20 accts, P(dir)=0.985, holding (H05c: "Within person-led accounts (founders / creators), a face on the cover beats no face")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01c] person_hook = identity wins: person_hook=identity
+           evidence: 5.22x vs 2.49x, n=6/4 accts, P(dir)=0.941, holding (H01c: "Within person-led accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=talking_head
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H12] founder_on_camera = True wins: founder_on_camera=True
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H16] personal_on_cam = True wins: personal_on_cam=True
+           evidence: 4.13x vs 0.75x, n=15/3 accts, P(dir)=0.961, holding (H16: "On a founder-personal account, the founder on camera beats the same account's off-camera posts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR S02] founder_on_camera = True wins (share rate): founder_on_camera=True
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   N/A     [SR H04b] brand_dur = <=15s wins: scope: rule is for brand/product accounts
+   N/A     [SR H01b] brand_hook = identity wins: scope: rule is for brand/product accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     FRAGILE [SC] hook = visual_spectacle wins (product-showcase posts): would be MISS: winning lever unused: this cut has hook=face_talking
+           evidence: 5.80x vs 1.93x (3.01x), n=11/7 accts, P(better)=0.903, within 4.14x k=7; drop>100x: without >100x posts: 1.75x vs 1.71x, n=6, P=0.527  [showcase-lab/LESSONS.md]
+   HYP     OPEN [SR H06] shows_product_ui = True loses: shows_product_ui=True
+           evidence: 1.07x vs 2.51x, n=15/5 accts, P(dir)=0.817, open (H06: "Showing the product UI lags posts without it")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H08] format = talking_head loses: format=talking_head
+           evidence: 2.61x vs 1.76x, n=99/23 accts, P(dir)=0.104, open (H08: "Talking heads lag other formats on reach")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H15] account_type = founder_personal wins: account_type=founder_personal
+           evidence: 2.29x vs 2.27x, n=20/3 accts, P(dir)=0.482, open (H15: "Founder-personal accounts out-run their own norm more often than the other account types")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = founder_talking (not gated)
+           evidence: 1.82x vs 2.02x, n=10/7 accts, P(better)=0.422, within 1.61x k=7  [showcase-lab/cells.json]
+   HYP     [SC cell] duration = 35-60s (not gated)
+           evidence: 1.67x vs 2.82x, n=18/8 accts, P(better)=0.117, within 0.70x k=8  [showcase-lab/cells.json]
+   HYP     [SC cell] median_shot_length = 3.5-6s (not gated)
+           evidence: 0.55x vs 2.08x, n=7/4 accts, P(better)=0.334, within 0.39x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] cuts_in_first_3s = 1-2 cuts (not gated)
+           evidence: 2.00x vs 2.18x, n=33/13 accts, P(better)=0.388, within 1.28x k=12  [showcase-lab/cells.json]
+   HYP     [SC cell] product_first_appears = >5s (not gated)
+           evidence: 3.60x vs 2.00x, n=27/12 accts, P(better)=0.814, within 2.80x k=10  [showcase-lab/cells.json]
+   HYP     [SC cell] ui_pace = readable (not gated)
+           evidence: 2.05x vs 2.06x, n=51/14 accts, P(better)=0.502, within 0.48x k=11  [showcase-lab/cells.json]
+   HYP     [SC cell] transition = hard_cut (not gated)
+           evidence: 2.06x vs 2.05x, n=64/15 accts, P(better)=0.515, within 0.77x k=6  [showcase-lab/cells.json]
+   HYP     [SC cell] first_frame_words = 7-14 words (not gated)
+           evidence: 3.93x vs 2.00x, n=14/8 accts, P(better)=0.666, within 0.40x k=8  [showcase-lab/cells.json]
+   HYP     [SC cell] grade = natural (not gated)
+           evidence: 3.01x vs 1.71x, n=42/13 accts, P(better)=0.839, within 2.76x k=11  [showcase-lab/cells.json]
+   HYP     [SC cell] hook = face_talking (not gated)
+           evidence: 1.11x vs 2.24x, n=12/7 accts, P(better)=0.121, within 0.32x k=7  [showcase-lab/cells.json]
+   HYP     [SC cell] audio_mode = voice (not gated)
+           evidence: 2.00x vs 2.14x, n=29/11 accts, P(better)=0.514, within 3.10x k=10  [showcase-lab/cells.json]
+   HYP     [SC cell] human = face (not gated)
+           evidence: 3.36x vs 1.86x, n=45/12 accts, P(better)=0.804, within 2.44x k=9  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = False (not gated)
+           evidence: 2.00x vs 589.89x, n=99/16 accts, P(better)=None, within 0.00x k=1  [showcase-lab/cells.json]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    footage: founder-captured
+   NOTE    planned, not filmed: shot lengths are the script's beat table; the edit decides
+
+== script-02-why-im-building-this  [script, @kenneth]  
+   length 42.5s (os/altego/brand-books-lab/scripts/02-why-im-building-this.md est. length (midpoint)) | median shot 7.25s (os/altego/brand-books-lab/scripts/02-why-im-building-this.md planned beats (the edit decides) (median)) | frame-1 words 9 | grade natural (declared in spec) | no product on screen
+   frame 1: "every plan I followed was written for somebody else"
+   VERDICT: 0 flag(s), 1 miss(es), 13 pass, 8 n/a, 0 unknown on gated rules | 0 house flag(s) | 7 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=founder_talking
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   PASS    [SC] format = lifestyle_broll loses: format=founder_talking
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H05] face_in_first_second = False loses: face_in_first_second=True
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   PASS    [SR H05c] person_face = True wins: person_face=True
+           evidence: 3.22x vs 1.06x, n=124/20 accts, P(dir)=0.985, holding (H05c: "Within person-led accounts (founders / creators), a face on the cover beats no face")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01c] person_hook = identity wins: person_hook=identity
+           evidence: 5.22x vs 2.49x, n=6/4 accts, P(dir)=0.941, holding (H01c: "Within person-led accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=talking_head
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H12] founder_on_camera = True wins: founder_on_camera=True
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H16] personal_on_cam = True wins: personal_on_cam=True
+           evidence: 4.13x vs 0.75x, n=15/3 accts, P(dir)=0.961, holding (H16: "On a founder-personal account, the founder on camera beats the same account's off-camera posts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR S02] founder_on_camera = True wins (share rate): founder_on_camera=True
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H04b] brand_dur = <=15s wins: scope: rule is for brand/product accounts
+   N/A     [SR H01b] brand_hook = identity wins: scope: rule is for brand/product accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H08] format = talking_head loses: format=talking_head
+           evidence: 2.61x vs 1.76x, n=99/23 accts, P(dir)=0.104, open (H08: "Talking heads lag other formats on reach")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H13] episodic = True wins: episodic=True
+           evidence: 4.22x vs 2.19x, n=8/4 accts, P(dir)=0.809, open (H13: "Numbered / episodic posts (Ep 3, Day 12) beat one-offs")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H15] account_type = founder_personal wins: account_type=founder_personal
+           evidence: 2.29x vs 2.27x, n=20/3 accts, P(dir)=0.482, open (H15: "Founder-personal accounts out-run their own norm more often than the other account types")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = founder_talking (not gated)
+           evidence: 1.82x vs 2.02x, n=10/7 accts, P(better)=0.422, within 1.61x k=7  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = False (not gated)
+           evidence: 2.00x vs 589.89x, n=99/16 accts, P(better)=None, within 0.00x k=1  [showcase-lab/cells.json]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    footage: founder-captured
+   NOTE    planned, not filmed: shot lengths are the script's beat table; the edit decides
+
+== script-03-the-plan-for-someone-else  [script, @kenneth]  
+   length 32.5s (os/altego/brand-books-lab/scripts/03-the-plan-for-someone-else.md est. length (midpoint)) | median shot 6.5s (os/altego/brand-books-lab/scripts/03-the-plan-for-someone-else.md planned beats (the edit decides) (median)) | frame-1 words 11 | grade natural (declared in spec) | no product on screen
+   frame 1: "if you've quit 3 programs this year, this one's for you"
+   VERDICT: 0 flag(s), 1 miss(es), 13 pass, 8 n/a, 0 unknown on gated rules | 0 house flag(s) | 6 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=founder_talking
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   PASS    [SC] format = lifestyle_broll loses: format=founder_talking
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H05] face_in_first_second = False loses: face_in_first_second=True
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   PASS    [SR H05c] person_face = True wins: person_face=True
+           evidence: 3.22x vs 1.06x, n=124/20 accts, P(dir)=0.985, holding (H05c: "Within person-led accounts (founders / creators), a face on the cover beats no face")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01c] person_hook = identity wins: person_hook=identity
+           evidence: 5.22x vs 2.49x, n=6/4 accts, P(dir)=0.941, holding (H01c: "Within person-led accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=talking_head
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H12] founder_on_camera = True wins: founder_on_camera=True
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H16] personal_on_cam = True wins: personal_on_cam=True
+           evidence: 4.13x vs 0.75x, n=15/3 accts, P(dir)=0.961, holding (H16: "On a founder-personal account, the founder on camera beats the same account's off-camera posts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR S02] founder_on_camera = True wins (share rate): founder_on_camera=True
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H04b] brand_dur = <=15s wins: scope: rule is for brand/product accounts
+   N/A     [SR H01b] brand_hook = identity wins: scope: rule is for brand/product accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H08] format = talking_head loses: format=talking_head
+           evidence: 2.61x vs 1.76x, n=99/23 accts, P(dir)=0.104, open (H08: "Talking heads lag other formats on reach")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H15] account_type = founder_personal wins: account_type=founder_personal
+           evidence: 2.29x vs 2.27x, n=20/3 accts, P(dir)=0.482, open (H15: "Founder-personal accounts out-run their own norm more often than the other account types")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = founder_talking (not gated)
+           evidence: 1.82x vs 2.02x, n=10/7 accts, P(better)=0.422, within 1.61x k=7  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = False (not gated)
+           evidence: 2.00x vs 589.89x, n=99/16 accts, P(better)=None, within 0.00x k=1  [showcase-lab/cells.json]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    footage: founder-captured
+   NOTE    planned, not filmed: shot lengths are the script's beat table; the edit decides
+
+== script-06-six-of-fifteen-quit  [script, @kenneth]  
+   length 35.0s (os/altego/brand-books-lab/scripts/06-six-of-fifteen-quit.md est. length (midpoint)) | median shot 4.5s (os/altego/brand-books-lab/scripts/06-six-of-fifteen-quit.md planned beats (the edit decides) (median)) | frame-1 words 12 | grade natural (declared in spec) | product on screen
+   frame 1: "6 of 15 people quit my app at the exact same question"
+   VERDICT: 0 flag(s), 7 miss(es), 13 pass, 2 n/a, 0 unknown on gated rules | 0 house flag(s) | 19 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=founder_talking
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   MISS    [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): winning lever unused: this cut has median_shot_length=3.5-6s
+           evidence: 5.81x vs 1.71x (3.4x), n=16/8 accts, P(better)=0.977, within 2.30x k=8; drop>100x: without >100x posts: 3.6x vs 1.45x, n=13, P=0.97  [showcase-lab/LESSONS.md]
+   MISS    [SC] first_frame_words = 15+ words wins (product-showcase posts): winning lever unused: this cut has first_frame_words=7-14 words
+           evidence: 11.36x vs 1.84x (6.17x), n=9/6 accts, P(better)=0.992, within 16.26x k=6; drop>100x: without >100x posts: 5.55x vs 1.58x, n=7, P=0.989  [showcase-lab/LESSONS.md]
+   MISS    [SC] hook = meme_text wins (product-showcase posts): winning lever unused: this cut has hook=stat
+           evidence: 3.95x vs 1.93x (2.05x), n=7/5 accts, P(better)=0.977, within 4.11x k=5; drop>100x: without >100x posts: 3.93x vs 1.64x, n=6, P=0.957  [showcase-lab/LESSONS.md]
+   MISS    [SR H01] hook_type = identity wins: winning lever unused: this cut has hook_type=other
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   MISS    [SR H01c] person_hook = identity wins: winning lever unused: this cut has person_hook=other
+           evidence: 5.22x vs 2.49x, n=6/4 accts, P(dir)=0.941, holding (H01c: "Within person-led accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   MISS    [SR H19] hook_type = secret wins: winning lever unused: this cut has hook_type=other
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SC] format = lifestyle_broll loses: format=founder_talking
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SC] product_first_appears = 2-5s loses (product-showcase posts): product_first_appears=>5s
+           evidence: 1.00x vs 3.20x (0.31x), n=18/9 accts, P(better)=0.082, within 0.22x k=9; drop>100x: without >100x posts: 1.0x vs 1.84x, n=17, P=0.166  [showcase-lab/LESSONS.md]  caveat: softens to P 0.166 without >100x posts (PLAYBOOK)
+   PASS    [SC] text_style = tiktok_native wins (product-showcase posts): text_style=tiktok_native
+           evidence: 3.93x vs 1.82x (2.16x), n=26/10 accts, P(better)=0.911, within 1.62x k=7; drop>100x: without >100x posts: 3.2x vs 1.58x, n=23, P=0.862  [showcase-lab/LESSONS.md]  caveat: softens to P 0.862 without >100x posts (PLAYBOOK)
+   PASS    [SC] grade = dark loses (product-showcase posts): grade=natural
+           evidence: 1.04x vs 2.82x (0.37x), n=12/6 accts, P(better)=0.038, within 0.25x k=6; drop>100x: without >100x posts: 0.55x vs 1.93x, n=11, P=0.082  [showcase-lab/LESSONS.md]  caveat: a hand label; the MEASURED dark cell (Y<85) is 1.64x vs 2.08x, P 0.406 (cells.json)
+   PASS    [SR H05] face_in_first_second = False loses: face_in_first_second=True
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   PASS    [SR H05c] person_face = True wins: person_face=True
+           evidence: 3.22x vs 1.06x, n=124/20 accts, P(dir)=0.985, holding (H05c: "Within person-led accounts (founders / creators), a face on the cover beats no face")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=other
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=talking_head
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H12] founder_on_camera = True wins: founder_on_camera=True
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H16] personal_on_cam = True wins: personal_on_cam=True
+           evidence: 4.13x vs 0.75x, n=15/3 accts, P(dir)=0.961, holding (H16: "On a founder-personal account, the founder on camera beats the same account's off-camera posts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR S02] founder_on_camera = True wins (share rate): founder_on_camera=True
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   N/A     [SR H04b] brand_dur = <=15s wins: scope: rule is for brand/product accounts
+   N/A     [SR H01b] brand_hook = identity wins: scope: rule is for brand/product accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     FRAGILE [SC] hook = visual_spectacle wins (product-showcase posts): would be MISS: winning lever unused: this cut has hook=stat
+           evidence: 5.80x vs 1.93x (3.01x), n=11/7 accts, P(better)=0.903, within 4.14x k=7; drop>100x: without >100x posts: 1.75x vs 1.71x, n=6, P=0.527  [showcase-lab/LESSONS.md]
+   HYP     OPEN [SR H06] shows_product_ui = True loses: shows_product_ui=True
+           evidence: 1.07x vs 2.51x, n=15/5 accts, P(dir)=0.817, open (H06: "Showing the product UI lags posts without it")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H08] format = talking_head loses: format=talking_head
+           evidence: 2.61x vs 1.76x, n=99/23 accts, P(dir)=0.104, open (H08: "Talking heads lag other formats on reach")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H15] account_type = founder_personal wins: account_type=founder_personal
+           evidence: 2.29x vs 2.27x, n=20/3 accts, P(dir)=0.482, open (H15: "Founder-personal accounts out-run their own norm more often than the other account types")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = founder_talking (not gated)
+           evidence: 1.82x vs 2.02x, n=10/7 accts, P(better)=0.422, within 1.61x k=7  [showcase-lab/cells.json]
+   HYP     [SC cell] duration = 20-35s (not gated)
+           evidence: 1.32x vs 2.12x, n=18/12 accts, P(better)=0.294, within 0.79x k=11  [showcase-lab/cells.json]
+   HYP     [SC cell] median_shot_length = 3.5-6s (not gated)
+           evidence: 0.55x vs 2.08x, n=7/4 accts, P(better)=0.334, within 0.39x k=4  [showcase-lab/cells.json]
+   HYP     [SC cell] cuts_in_first_3s = 1-2 cuts (not gated)
+           evidence: 2.00x vs 2.18x, n=33/13 accts, P(better)=0.388, within 1.28x k=12  [showcase-lab/cells.json]
+   HYP     [SC cell] product_first_appears = >5s (not gated)
+           evidence: 3.60x vs 2.00x, n=27/12 accts, P(better)=0.814, within 2.80x k=10  [showcase-lab/cells.json]
+   HYP     [SC cell] ui_pace = readable (not gated)
+           evidence: 2.05x vs 2.06x, n=51/14 accts, P(better)=0.502, within 0.48x k=11  [showcase-lab/cells.json]
+   HYP     [SC cell] transition = hard_cut (not gated)
+           evidence: 2.06x vs 2.05x, n=64/15 accts, P(better)=0.515, within 0.77x k=6  [showcase-lab/cells.json]
+   HYP     [SC cell] first_frame_words = 7-14 words (not gated)
+           evidence: 3.93x vs 2.00x, n=14/8 accts, P(better)=0.666, within 0.40x k=8  [showcase-lab/cells.json]
+   HYP     [SC cell] grade = natural (not gated)
+           evidence: 3.01x vs 1.71x, n=42/13 accts, P(better)=0.839, within 2.76x k=11  [showcase-lab/cells.json]
+   HYP     [SC cell] hook = stat (ANECDOTE n<5)
+           evidence: 108.63x vs 2.02x, n=1/1 accts, P(better)=None, within 1.00x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] audio_mode = voice (not gated)
+           evidence: 2.00x vs 2.14x, n=29/11 accts, P(better)=0.514, within 3.10x k=10  [showcase-lab/cells.json]
+   HYP     [SC cell] human = face (not gated)
+           evidence: 3.36x vs 1.86x, n=45/12 accts, P(better)=0.804, within 2.44x k=9  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = False (not gated)
+           evidence: 2.00x vs 589.89x, n=99/16 accts, P(better)=None, within 0.00x k=1  [showcase-lab/cells.json]
+   HYP     [SR table] hook_type = other (no claim; not gated)
+           evidence: median 2.14x own-median, breakout 51%, n=121/29 accts  [startup-reels-lab/FINDINGS.md]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    footage: founder-captured
+   NOTE    planned, not filmed: shot lengths are the script's beat table; the edit decides
+
+== script-11-my-week-in-receipts  [script, @kenneth]  
+   length 30.0s (os/altego/brand-books-lab/scripts/11-my-week-in-receipts.md est. length (midpoint)) | median shot 6.0s (os/altego/brand-books-lab/scripts/11-my-week-in-receipts.md planned beats (the edit decides) (median)) | frame-1 words 11 | grade natural (declared in spec) | no product on screen
+   frame 1: "my week in receipts (for people who keep score on themselves)"
+   VERDICT: 0 flag(s), 1 miss(es), 13 pass, 8 n/a, 0 unknown on gated rules | 0 house flag(s) | 6 hypotheses (never failures)
+   GATED (showcase-lab active lessons; startup-reels-lab holding/killed with n>=5 across >=3 accounts)
+   MISS    [SC] format = screen_demo wins: winning lever unused: this cut has format=founder_talking
+           evidence: 3.77x vs 1.96x (1.92x), n=7/4 accts, P(better)=0.901, within 1.17x k=4; drop>100x: without >100x posts: 3.49x vs 1.64x, n=6, P=0.918  [showcase-lab/LESSONS.md]
+   PASS    [SC] format = lifestyle_broll loses: format=founder_talking
+           evidence: 0.94x vs 2.12x (0.44x), n=13/6 accts, P(better)=0.013, within 0.18x k=6; drop>100x: without >100x posts: 0.63x vs 2.0x, n=11, P=0.001  [showcase-lab/LESSONS.md]
+   PASS    [SR H01] hook_type = identity wins: hook_type=identity
+           evidence: 7.88x vs 2.12x, n=14/8 accts, P(dir)=0.999, holding (H01: "Identity hooks ('you are X', 'how it feels to be X') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H05] face_in_first_second = False loses: face_in_first_second=True
+           evidence: 1.06x vs 2.66x, n=58/18 accts, P(dir)=0.018, killed (H05: "A faceless cover beats a face on the cover")  [startup-reels-lab/hypotheses.md]  caveat: inside brand accounts this is H05b (1.39x vs 1.99x, P 0.436): OPEN, not settled
+   PASS    [SR H05c] person_face = True wins: person_face=True
+           evidence: 3.22x vs 1.06x, n=124/20 accts, P(dir)=0.985, holding (H05c: "Within person-led accounts (founders / creators), a face on the cover beats no face")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H01c] person_hook = identity wins: person_hook=identity
+           evidence: 5.22x vs 2.49x, n=6/4 accts, P(dir)=0.941, holding (H01c: "Within person-led accounts, identity hooks beat the rest")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H18] hook_type = contrarian loses: hook_type=identity
+           evidence: 0.29x vs 2.36x, n=13/7 accts, P(dir)=0.946, holding (H18: "Contrarian hooks ('stop being X', 'never say this') lag on reach")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H19] hook_type = secret wins: hook_type=identity (another gated winner in the same field)
+           evidence: 8.13x vs 2.18x, n=5/4 accts, P(dir)=0.942, holding (H19: "Secret / insider hooks ('the secret to', 'fast it feels illegal') beat the account's normal")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H07] format = interview_street loses: format=talking_head
+           evidence: 1.00x vs 2.35x, n=8/3 accts, P(dir)=0.931, holding (H07: "Street interviews lag other formats")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H10] on_screen_text = True wins: on_screen_text=True
+           evidence: 2.58x vs 1.07x, n=183/32 accts, P(dir)=0.922, holding (H10: "An on-screen text overlay beats none")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H12] founder_on_camera = True wins: founder_on_camera=True
+           evidence: 3.09x vs 1.02x, n=113/20 accts, P(dir)=0.017, killed (H12: "Founder on camera lags on cold reach (founder content is for trust, not reach)")  [startup-reels-lab/hypotheses.md]  caveat: pooled across account types: the True side is founder accounts only (startup-reels-lab/sources.md); inside brand accounts face vs faceless is H05b, OPEN
+   PASS    [SR H14] trend_audio = True loses: trend_audio=False
+           evidence: 1.02x vs 2.99x, n=25/12 accts, P(dir)=0.906, holding (H14: "Borrowed / trending audio lags original sound")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR H16] personal_on_cam = True wins: personal_on_cam=True
+           evidence: 4.13x vs 0.75x, n=15/3 accts, P(dir)=0.961, holding (H16: "On a founder-personal account, the founder on camera beats the same account's off-camera posts")  [startup-reels-lab/hypotheses.md]
+   PASS    [SR S02] founder_on_camera = True wins (share rate): founder_on_camera=True
+           evidence: share rate 0.33% vs 0.13%, n=58/9 accts, P(dir)=0.034, killed (S02: "Founder-on-camera posts earn a lower share rate than the rest")  [startup-reels-lab/hypotheses.md]
+   N/A     [SC] median_shot_length = 2.0-3.5s wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] product_first_appears = 2-5s loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] text_style = tiktok_native wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] first_frame_words = 15+ words wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] grade = dark loses (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SC] hook = meme_text wins (product-showcase posts): scope: measured on product-showcase posts; this cut shows no product
+   N/A     [SR H04b] brand_dur = <=15s wins: scope: rule is for brand/product accounts
+   N/A     [SR H01b] brand_hook = identity wins: scope: rule is for brand/product accounts
+   HYPOTHESIS (FRAGILE, open, n<5 or un-gated; printed for context, never a failure)
+   HYP     OPEN [SR H08] format = talking_head loses: format=talking_head
+           evidence: 2.61x vs 1.76x, n=99/23 accts, P(dir)=0.104, open (H08: "Talking heads lag other formats on reach")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR H15] account_type = founder_personal wins: account_type=founder_personal
+           evidence: 2.29x vs 2.27x, n=20/3 accts, P(dir)=0.482, open (H15: "Founder-personal accounts out-run their own norm more often than the other account types")  [startup-reels-lab/hypotheses.md]
+   HYP     OPEN [SR S01] hook_type = identity wins (share rate): hook_type=identity
+           evidence: share rate 0.67% vs 0.17%, n=3/3 accts, P(dir)=0.851, open (S01: "Identity hooks earn a higher share rate (repost_count / views)")  [startup-reels-lab/hypotheses.md]
+   HYP     [SC cell] format = founder_talking (not gated)
+           evidence: 1.82x vs 2.02x, n=10/7 accts, P(better)=0.422, within 1.61x k=7  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_share_prompt = False (not gated)
+           evidence: 1.96x vs 3.33x, n=97/16 accts, P(better)=0.033, within 0.30x k=1  [showcase-lab/cells.json]
+   HYP     [SC cell] caption_link_in_bio = False (not gated)
+           evidence: 2.00x vs 589.89x, n=99/16 accts, P(better)=None, within 0.00x k=1  [showcase-lab/cells.json]
+   HOUSE (Kenneth's standing rules, platform facts, rights; not lab evidence)
+   PASS    footage: founder-captured
+   NOTE    planned, not filmed: shot lengths are the script's beat table; the edit decides
+
+SUMMARY
+id                                     acct          len FLAG MISS PASS  N/A  HYP HOUSE  FLAG rules | MISS rules
+cut-angle-a-sage                       altdotego   15.00    3    1    9    9    8     0  H05, H12, S02 | format=screen_demo
+cut-angle-b-magician                   altdotego   15.00    3    1    9    9    8     0  H05, H12, S02 | format=screen_demo
+cut-angle-c-caregiver                  altdotego   15.00    3    1    9    9    8     0  H05, H12, S02 | format=screen_demo
+cut-chasing-greatness-v5               altdotego   12.00    3    4    5    9    6     1  format=lifestyle_broll, H12, S02 | format=screen_demo, H01, H01b, H19
+cut-creator-unfinished                 altdotego   15.02    3    1    9    9    9     0  H05, H12, S02 | format=screen_demo
+cut-explorer-stay                      altdotego   22.00    3    2    8    9    7     0  H05, H12, S02 | format=screen_demo, H04b
+cut-gym-split                          altdotego   15.00    3    1    9    9    8     0  H05, H12, S02 | format=screen_demo
+cut-jester-quiet-car                   altdotego   15.02    3    1    9    9    8     0  H05, H12, S02 | format=screen_demo
+cut-launch-brag                        altdotego   21.10    4    8    7    3   19     2  grade=dark, H05, H12, S02 | format=screen_demo, text_style=tiktok_native, first_frame_words=15+ words, hook=meme_text, H01, H04b, H01b, H19
+cut-launch-interactive-v4              altdotego   39.60    4    9    6    3   26     0  grade=dark, H05, H12, S02 | format=screen_demo, median_shot_length=2.0-3.5s, text_style=tiktok_native, first_frame_words=15+ words, hook=meme_text, H01, H04b, H01b, H19
+cut-rebel-texts                        altdotego   17.00    3    2    8    9    7     0  H05, H12, S02 | format=screen_demo, H04b
+cut-receipts                           altdotego   15.02    3    1    9    9    8     0  H05, H12, S02 | format=screen_demo
+cut-sage-and-innocent                  altdotego   17.00    3    2    8    9    7     0  H05, H12, S02 | format=screen_demo, H04b
+cut-sage-research                      altdotego   16.80    3    2    8    9    7     0  H05, H12, S02 | format=screen_demo, H04b
+cut-shadow-pairs                       altdotego   15.02    3    4    6    9    8     0  H05, H12, S02 | format=screen_demo, H01, H01b, H19
+cut-sovereign-plan-changes             altdotego   15.02    3    1    9    9    8     0  H05, H12, S02 | format=screen_demo
+cut-which-one                          altdotego   18.00    3    2    8    9    7     0  H05, H12, S02 | format=screen_demo, H04b
+script-01-took-my-own-test             kenneth     37.50    0    4   16    2   19     0  - | format=screen_demo, median_shot_length=2.0-3.5s, first_frame_words=15+ words, hook=meme_text
+script-02-why-im-building-this         kenneth     42.50    0    1   13    8    7     0  - | format=screen_demo
+script-03-the-plan-for-someone-else    kenneth     32.50    0    1   13    8    6     0  - | format=screen_demo
+script-06-six-of-fifteen-quit          kenneth     35.00    0    7   13    2   19     0  - | format=screen_demo, median_shot_length=2.0-3.5s, first_frame_words=15+ words, hook=meme_text, H01, H01c, H19
+script-11-my-week-in-receipts          kenneth     30.00    0    1   13    8    6     0  - | format=screen_demo

@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://stembrook.com/meet-your-team
+crm: st
 ---
 
 # Tom Kosinski
@@ -116,7 +117,7 @@ Stembrook Asset Management resolves one profile from LinkedIn's own search box.
 Named person, named small firm. **Passes.** No handle was retrieved and none was
 guessed.
 
-## Draft — first touch (LinkedIn connection note, send 2026-10-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-10-28)
 
 **Channel:** LinkedIn connection request with note.
 **254 characters** (limit 300) — machine-counted from the message bytes with
@@ -155,6 +156,20 @@ if the answer is interesting the conversation offers itself.
 Seton Hall tie is claimed — he is a **Villanova** graduate and there is no
 school connection to lean on. **Do not invent one.**
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-28)
+
+```
+Hey Tom, you started on Lucas Capital's trading desk and now direct the daily trading at Stembrook. Seton Hall sophomore here, Math Finance, working toward a trading seat. Could I call you for 10 minutes Wed 11/4 or Thu 11/5 on what running the whole book teaches that a desk seat doesn't?
+```
+
+*Length (len(), 2026-10-15):* 289 characters, 52 words. Connection note limit 300.
+
+*Gate (score.py --level unknown, 2026-10-15):* MASS 29 / SIGNAL 84 / boilerplate 0% / SEND.
+
+Call days are tied to send date 2026-10-28. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** The retired note carried a GPA ("3.9"); the rewrite drops it (never GPA). Never use the Stembrook client scheduler. Re-check the team page if this slips past 2026-12-31.
+
 ## Follow-up trigger
 
 **If no reply and no accept 4 weeks after you send**, send once — and only if the
@@ -178,6 +193,7 @@ referencing one specific thing he said.
 ## Touchpoints
 
 - 2026-08-22 — Sourced by extro from Stembrook's own team page, retrieved first-party. No contact. First touch staged 2026-10-28 into the slot vacated by `dan-veru.md`.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-10-28 -> 2026-10-28. Gate: SEND. Nothing sent.
 
 ## Notes
 

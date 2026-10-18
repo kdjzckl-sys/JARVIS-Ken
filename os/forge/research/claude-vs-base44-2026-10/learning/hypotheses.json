@@ -1,0 +1,68 @@
+{
+ "_about": "Claude vs Base44 learning layer (forge / ANVIL, opened 2026-10-15). Question: which build platform should Kenneth put work on -- Base44 (Wix-owned AI app builder, hosted backend) or Claude (Claude Code + the Claude API on his own stack: Next.js + Neon/Supabase + Vercel). EVERY hypothesis is phrased as a pro-Base44 claim, so the sign convention is uniform: '+' favors Base44, '-' favors Claude, '0' is context. Evidence accrues in evidence.jsonl (append-only) via merge.py; score.py (Class C, no LLM) writes LEDGER.md. Kill-relevant rows that contradict the current sign are held, not merged. Kill check 2027-01-15.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "claim": "Base44 gets a non-developer from prompt to a working, deployed, multi-user app (auth + database + hosting) materially faster than Claude Code does.",
+   "supports_if": "timed head-to-heads, independent reviews or docs showing auth/db/hosting are built in and live in minutes; Claude Code requiring separate setup of hosting, DB, auth",
+   "weakens_if": "comparisons where Claude Code (or Claude artifacts / Claude-built apps) reaches a deployed app in comparable time, or Base44 time-to-working is inflated by debugging loops",
+   "kill_relevant": true
+  },
+  {
+   "id": "H2",
+   "claim": "Base44 handles production-grade complexity (custom backend logic, third-party integrations, non-trivial data models, scale) without hitting a ceiling that forces a rewrite.",
+   "supports_if": "documented production apps of real complexity on Base44; backend functions, custom code, integrations and scale limits that are generous",
+   "weakens_if": "user reports, reviews or docs of hard limits (rate limits, entity/schema limits, no arbitrary backend code, debugging loops, credit burn on fixes) and migrations off Base44",
+   "kill_relevant": true
+  },
+  {
+   "id": "H3",
+   "claim": "Base44's security and data posture is acceptable for sensitive (Class A) data: client PII, credentials, proprietary source.",
+   "supports_if": "SOC 2 / ISO certification, DPA, no-training and retention commitments, clean security track record, granular OAuth scopes",
+   "weakens_if": "disclosed vulnerabilities (auth bypass, data exposure), no training/retention commitment, broad tool/OAuth scopes, Kenneth's own Ultron gate findings",
+   "kill_relevant": true
+  },
+  {
+   "id": "H4",
+   "claim": "Code built on Base44 is portable: it can be exported and run off-platform without a substantial rewrite (low lock-in).",
+   "supports_if": "full-stack export, GitHub sync, standard frameworks, self-hostable backend",
+   "weakens_if": "export is frontend-only or tied to the Base44 SDK/backend; entities, auth and functions only run on Base44 infra",
+   "kill_relevant": false
+  },
+  {
+   "id": "H5",
+   "claim": "At Kenneth's usage, Base44 is cheaper all-in than building with Claude (subscription + hosting + DB) for the same output.",
+   "supports_if": "Base44 plan pricing that undercuts Claude Max + Vercel + Neon for comparable app count; credits that do not burn on debugging",
+   "weakens_if": "credit-based pricing that burns on iteration, pricing increases, Kenneth already paying the Claude subscription (marginal cost of a Claude-built app near zero)",
+   "kill_relevant": false
+  },
+  {
+   "id": "H6",
+   "claim": "Base44's generated apps are higher quality (fewer bugs, better UX, better security defaults) than what Claude Code produces for the same spec.",
+   "supports_if": "independent evals, benchmarks, or head-to-head reviews favoring Base44 output",
+   "weakens_if": "Base44 runs on the same frontier models (incl. Claude) so model quality is not a differentiator; evals/benchmarks (SWE-bench, Terminal-Bench etc.) favor Claude Code; reports of broken output",
+   "kill_relevant": false
+  },
+  {
+   "id": "H7",
+   "claim": "Base44 is a stable platform to bet on: reliable uptime, predictable pricing, and a parent (Wix) strategy that keeps it open to builders like Kenneth.",
+   "supports_if": "strong uptime record, stable pricing, Wix public commitments to the builder product",
+   "weakens_if": "outages, pricing/credit changes, Wix financials signalling margin pressure (near-zero gross margin, own-model switch), terms changes",
+   "kill_relevant": false
+  },
+  {
+   "id": "H8",
+   "claim": "Base44 is a better delivery platform than Claude-built apps for Auctus client work (SMB internal tools that a non-technical client can own and maintain).",
+   "supports_if": "agencies/consultants delivering on Base44, client-handoff and workspace features, non-dev clients editing safely",
+   "weakens_if": "client data is Class A, handoff/ownership transfer is weak, agencies report churn/limits, Auctus offer needs custom integrations",
+   "kill_relevant": false
+  },
+  {
+   "id": "H9",
+   "claim": "Base44 fits Kenneth's existing stack and workflow (Next.js, Neon/Supabase, GitHub, Vercel, Claude Code agents, MCP) at least as well as Claude does.",
+   "supports_if": "native integrations with his stack; MCP server usable by his agents safely; GitHub round-trip",
+   "weakens_if": "Base44 is its own walled stack; his shipped products (Alt. Ego, PropSignal, Wall Street OS, Auctus portal) are all Next.js built with Claude Code; MCP needs fencing",
+   "kill_relevant": false
+  }
+ ]
+}

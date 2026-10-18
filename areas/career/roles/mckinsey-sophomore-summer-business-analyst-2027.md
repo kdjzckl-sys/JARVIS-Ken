@@ -7,6 +7,8 @@ term: Summer 2027 — one application window per year
 class_years: "US: stated: none retrievable — the US programme page 301-redirects to the generic undergraduate page and the requisition reads \"This position is no longer available.\" THE CANADIAN TWIN states, verbatim: \"Student in or entering the second year of an undergraduate degree; with an anticipated graduation date between December 2028 and August 2029\" AND \"Self-identify as a member of a historically underrepresented group in the management consulting profession including Black and/or part of Indigenous groups in Canada.\" WHETHER THE US PROGRAMME CARRIES THE SAME DEMOGRAPHIC GATE IS UNRESOLVED AND IS NOT ASSUMED EITHER WAY."
 eligible: unclear
 location: "US — cities on McKinsey's live evergreen BA requisition include New Jersey and New York City"
+seat: nyc
+seat_note: "evergreen BA req lists New Jersey and New York City: select New York City"
 opens: ""
 closes: ""
 date_confidence: estimated
@@ -113,3 +115,4 @@ no class year, no demographic criterion. **US cities include New Jersey and New 
   `estimated`. **`revisit: 2027-01-05`, set to the window opening rather than its close.**
 - 2026-09-08 — **Four named McKinsey programmes were checked and found not to exist or not to apply**
   (Achieve, Leadership Academy, NGWL, Early Access). Recorded so no future pass re-sources them.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (evergreen BA req lists New Jersey and New York City: select New York City).

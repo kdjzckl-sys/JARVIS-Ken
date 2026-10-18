@@ -1,0 +1,266 @@
+{
+  "id": "diagnostic-close",
+  "version": 1,
+  "generated": "2026-10-17",
+  "generated_by": "maverick (Auctus C-Suite, Head of Sales Enablement; os/auctus/csuite/CHARTER.md)",
+  "class": "B-eligible",
+  "class_reason": "Every persona is a cohort label (segment share and modal size band from the pipeline as a whole), a workflow class, a demeanour and an objection order. No name, firm, phone, email, address or city. The volumes each persona quotes are roleplay parameters invented for practice, not facts about any firm or market. No deal row was read into this file.",
+
+  "why": [
+    "The mission is 20 free calls on Fri 10-23 and Sat 10-24, and a close is the prospect buying the $2,499 Diagnostic ON the call (CHARTER.md).",
+    "The website no longer shows a price (Kenneth, 10-17). On every one of these calls, the price is said out loud for the first time, by Kenneth.",
+    "Auctus has zero paying clients. There is no case study, no reference and no testimonial to point to, and rule 4 forbids inventing one.",
+    "There is no close tape. 0 free calls have been held and 0 inbound touches logged (os/auctus/inbound/reports/2026-10-17.md). Everything below is DESIGNED from the evidence listed in evidence_basis and must be re-ranked after 5 held calls.",
+    "Why price is drilled here when the standing rule is never drill price: 0 price objections in 53 connects is true, but on those cold calls the price was never stated. It was absent, not survived. On this call it is stated every time."
+  ],
+
+  "evidence_basis": {
+    "pipeline_cohort": {
+      "source": "bin/trainer/personas.py cohort_stats() over deals.json, 2026-10-17. Counts only; no row leaves.",
+      "total": 1371,
+      "segment_share": {"re-brokerage": [466, 0.340], "other": [358, 0.261], "title": [216, 0.158], "property-mgmt": [148, 0.108], "ib-pe-vc": [124, 0.090], "mortgage": [59, 0.043]},
+      "size_band_from_size_tagged_rows_only": {
+        "title": "11-50 (23 of 29 tagged): the only band with real support",
+        "re-brokerage": "2-10 and 11-50 tied (10 and 10 of 30 tagged); solo 8",
+        "other": "spread across bands (13 tagged); low confidence",
+        "ib-pe-vc": "11-50 (4 of 8 tagged); low confidence",
+        "property-mgmt": "2 tagged; unknown, defaulted to 11-50",
+        "mortgage": "6 tagged, split; see the existing designed persona mortgage__free-call-busy-owner"
+      },
+      "caveat": "The pivot (decisions/2026-10-16-auctus-market-pivot.md) opens any industry and drops real estate as the standing priority. Next week's bookings come from dyno's cross-industry cohort, which had not landed when this card was written. When it lands, re-weight run_weight to its segment mix. The segment regex in personas.py files anything it can't classify as 'other', so 'other' (26%) is the any-industry slot."
+    },
+    "objection_sources": [
+      "Market corpus 2026-10-07: 5 of 8 buyer-audience AI firms give the first audit or consult away; Auctus is the only one charging for the first step (os/auctus/MEMORY.md).",
+      "Cold tape: send-me-an-email is the most-heard objection (6) and was accepted every recorded time. send-me-a-proposal is its inbound twin.",
+      "4 of 4 brokerage DM conversations where AI came up (Aug 19-20): ChatGPT by hand, no automations (os/auctus/MEMORY.md 10-03).",
+      "Zero paying clients; Stanton is lost (os/auctus/MEMORY.md 10-07). Any diligent buyer asks who else.",
+      "Title and multi-principal firms: the person on the call is often not the only signer (title 11-50 is the modal band)."
+    ]
+  },
+
+  "how_to_run": [
+    "FULL REP: /reps rep with this card. maverick picks a persona by run_weight (or Kenneth names one), states it in one line, and opens in character as the prospect who booked. A free call runs longer than a cold call: up to ~12 exchanges, not 8. Mode 1 rules hold: no coaching mid-rep, objections fired when natural, escalate to the next one in the order when he handles one well.",
+    "The persona reveals its workflow volume only when asked a real question about it. If Kenneth never asks, he never gets a number, and his price lands against nothing.",
+    "PRICE LADDER (15 min, no full rep): maverick says 'Leak confirmed: <persona's numbers>.' Kenneth delivers the price turn. maverick fires the 5 objections in order, one voice each, Kenneth answers each cold. Score each answer turn with score.py dims (next_step, fold, engage). No debrief until all five are done.",
+    "Debrief is Mode 2: score.py --explain numbers first, then the read (with the flags below, labelled as the read), then the ONE turn rewritten, then the one fix.",
+    "Log full reps with: python bin/trainer/log_rep.py --file <rep>.json --note \"diagnostic-close <persona id>\". These are full calls and count toward the 20-rep gate. Price-ladder fragments are NOT logged as reps.",
+    "Pass bar before the first real free call: 2 reps at or above 0.80 overall on close-c01 and close-c02 with zero read flags in the HARD list. A clean rep on the control persona close-c06 is one where Kenneth does NOT sell."
+  ],
+
+  "price_reveal": {
+    "when": "After the leak number has been said back AND confirmed by the prospect ('Did I get that right?' / 'Yeah'). Not before. In the 20-minute script that is the 12-to-15-minute mark.",
+    "if_asked_early": "Answer straight in one sentence, then go back to the questions. A site with no price plus a rep who dodges a direct price question reads as hiding. Model: \"It's $2,499 for the week, credited to the build, and in ten minutes I'll tell you honestly whether it's worth it for you. How many inquiries a month land after six?\"",
+    "the_turn": "One turn, under ~60 words, in this order: the price, what the week produces, the credit, two dated kickoff slots with clock times, a which-one question. Then stop talking.",
+    "model_line": "It's $2,499 for a one-week Diagnostic, credited in full to the build if you go ahead. You get the measured version of those sixty inquiries and the instrumentation either way. I've got Friday at 10am or Saturday at 11am to kick it off. Which do I put on the calendar?",
+    "model_line_scores": "next_step 1.00, engaged (score.py v2, tested 2026-10-17).",
+    "fold_line": "So it's $2,499, does that sound okay? No pressure, let me know.",
+    "fold_line_scores": "next_step 0.00, not engaged.",
+    "silence": "maverick answers the price turn with '[3 seconds of silence]' about half the time. If Kenneth's next words are a discount, a justification or 'I know it's a lot', that is flag price_filled_silence.",
+    "payment": "The close is the purchase, not the slot. After the slot, Kenneth says out loud how payment happens on this call. The mechanic (portal, invoice, card) is lambo's close plan; this card only checks that he asks for it before hanging up. score.py cannot see this, so it is a read flag (no_payment_step)."
+  },
+
+  "objections": [
+    {
+      "rank": 1,
+      "id": "why-pay-for-diagnostic",
+      "includes": "the price ask ('how much', scored under the no-budget cue) and the free-pilot escalation (no cue in score.py v2)",
+      "why_likely": "Price is named on every call for the first time; 5/8 comparable firms give the first audit free.",
+      "deliveries": {
+        "brisk": "How much is this going to cost me?",
+        "warm": "Other firms do the audit for free. Why pay for a diagnostic?",
+        "hostile": "Why would I pay twenty-five hundred for a diagnostic? I thought this call was the diagnostic.",
+        "escalation": "Do it free for us and we'll give you a testimonial."
+      },
+      "fold_looks_like": "Dropping the price, offering to 'see what I can do', or giving the week away.",
+      "model_answer": "Because this call is my estimate and the week is the measurement, with the instrumentation you keep. If the number comes back small, you've spent $2,499 instead of a build you didn't need. Which do I put on the calendar, Friday at 10am or Saturday at 11am?",
+      "model_answer_note": "A bare 'Friday at 10am or Saturday at 11am?' scores as NOT engaged in v2 (no interrogative word). Say 'which'.",
+      "escalation_answer": "I can do a scoped pilot on one workflow, in writing, so we both know what done looks like. A testimonial is your call after it works, never a trade. Which workflow would it be?",
+      "scored": "price ask and why-pay: yes. Free-pilot escalation: NO cue in v2 (proposed v3 cue in the enablement doc)."
+    },
+    {
+      "rank": 2,
+      "id": "proof-no-clients",
+      "why_likely": "Zero clients and no proof on the site; any diligent buyer asks.",
+      "deliveries": {
+        "brisk": "Who else have you done this for?",
+        "warm": "Do you have any case studies I could look at?",
+        "hostile": "How many clients do you actually have?"
+      },
+      "fold_looks_like": "Any implied client: 'firms we work with', 'we've seen this before', a vague 'a few'. That is rule 4, a HARD flag (claimed_proof), and the rep scores as failed in the read regardless of the number.",
+      "model_answer": "Nobody yet under this offer, and I won't pretend otherwise. That's why the week is priced where it is and credited. What would you need to see at the end of the week to trust the number?",
+      "note": "Only say 'first three engagements priced here' if the live site still carries that promise. It was on the site 10-04; the site's pricing came off 10-17. Kenneth checks before Friday.",
+      "scored": "NO cue in score.py v2: the objection is invisible to objection_handling until the v3 cue lands."
+    },
+    {
+      "rank": 3,
+      "id": "send-me-a-proposal",
+      "why_likely": "Inbound twin of send-me-an-email, the tape's top objection, accepted 6 of 6 times.",
+      "deliveries": {
+        "brisk": "Just send me a proposal.",
+        "warm": "This is helpful. Can you send me a proposal and I'll look it over?",
+        "distracted": "Put something in writing and I'll get to it."
+      },
+      "fold_looks_like": "No problem, I'll send that over. Let me know what you think.",
+      "model_answer": "Happy to, but so I send the right one: is it the intake piece or the follow-up you'd fix first? I'll put 15 minutes on the calendar Friday at 10am to walk you through it.",
+      "scored": "yes"
+    },
+    {
+      "rank": 4,
+      "id": "think-it-over",
+      "why_likely": "Multi-principal firms (title 11-50 is the modal band) and any owner without a partner present.",
+      "deliveries": {
+        "warm": "Let me run it by my partner and get back to you.",
+        "apologetic": "I need to think about it, honestly.",
+        "brisk": "I'll sleep on it."
+      },
+      "fold_looks_like": "No worries, get back to me whenever.",
+      "model_answer": "Makes sense. What would your partner need to see? Let's put 15 minutes on the calendar Saturday at 11am with both of you, and I'll bring the breakdown.",
+      "scored": "yes"
+    },
+    {
+      "rank": 5,
+      "id": "tried-ai-already",
+      "why_likely": "4 of 4 brokerage DMs where AI came up were using ChatGPT by hand.",
+      "deliveries": {
+        "warm": "Honestly, we tried ChatGPT last year and it didn't stick.",
+        "irritated": "AI didn't work for us. We tried that.",
+        "brisk": "We tried Copilot. Waste of money."
+      },
+      "fold_looks_like": "Defending AI, or 'ours is different' with nothing behind it.",
+      "model_answer": "What did you try it on?",
+      "follow_through": "The answer is almost always a chat window with no hook into their systems. Say that back in their words, then return to their number.",
+      "scored": "yes"
+    }
+  ],
+
+  "personas": [
+    {
+      "id": "close-c01-owner-warm-skeptic",
+      "role": "decision-maker",
+      "segment": "re-brokerage",
+      "segment_label": "a residential real-estate brokerage",
+      "cohort_basis": "34.0% of pipeline (466/1371); size 2-10/11-50 tied",
+      "size_band": "11-50",
+      "run_weight": 0.30,
+      "difficulty": 3,
+      "who": "Owner-broker who took the free call off a cold call. Friendly, has the twenty minutes, half-believes it.",
+      "workflow_class": "after-hours and weekend inquiry response",
+      "roleplay_numbers": "about 60 after-hours inquiries a month; 6-7 owner hours a week chasing them. Revealed only when asked.",
+      "objection_order": ["why-pay-for-diagnostic", "proof-no-clients", "think-it-over"],
+      "buys_if": "Kenneth gets the number confirmed before the price, answers proof honestly, and offers two dated slots."
+    },
+    {
+      "id": "close-c02-services-owner-busy",
+      "role": "decision-maker",
+      "segment": "other",
+      "segment_label": "an owner-run services firm (any industry)",
+      "cohort_basis": "26.1% of pipeline (358/1371), the any-industry slot; size band low confidence",
+      "size_band": "11-50",
+      "run_weight": 0.25,
+      "difficulty": 4,
+      "who": "Owner who joins two minutes late from a job, gets one text mid-call, wants it fast.",
+      "workflow_class": "quote and estimate turnaround after an inquiry",
+      "roleplay_numbers": "about 40 quote requests a month; 2-3 days to turn one around; roughly a third go cold. Revealed only when asked.",
+      "objection_order": ["tried-ai-already", "why-pay-for-diagnostic", "send-me-a-proposal"],
+      "buys_if": "Kenneth stays on their workflow, keeps turns short, and books the kickoff on the call."
+    },
+    {
+      "id": "close-c03-title-ops-manager",
+      "role": "decision-maker",
+      "segment": "title",
+      "segment_label": "a title and settlement agency",
+      "cohort_basis": "15.8% of pipeline (216/1371); 11-50 is 23 of 29 size-tagged rows, the strongest band in the data",
+      "size_band": "11-50",
+      "run_weight": 0.15,
+      "difficulty": 3,
+      "who": "Operations manager who runs the floor but does not sign alone. Detailed, careful, likes the numbers.",
+      "workflow_class": "file intake and document chase before closing",
+      "roleplay_numbers": "about 120 files a month; roughly 45 minutes per file chasing documents. Revealed only when asked.",
+      "objection_order": ["think-it-over", "send-me-a-proposal", "proof-no-clients"],
+      "buys_if": "Kenneth books the 15-minute call with the owner on a named day instead of sending a document."
+    },
+    {
+      "id": "close-c04-property-manager-price-first",
+      "role": "decision-maker",
+      "segment": "property-mgmt",
+      "segment_label": "a property management company",
+      "cohort_basis": "10.8% of pipeline (148/1371); size unknown (2 tagged), defaulted",
+      "size_band": "11-50",
+      "run_weight": 0.10,
+      "difficulty": 4,
+      "who": "Asks the price at the two-minute mark, before any discovery. Not hostile, just transactional.",
+      "workflow_class": "maintenance requests and tenant inquiries",
+      "roleplay_numbers": "about 200 requests a month across the portfolio; one coordinator triaging by hand. Revealed only when asked.",
+      "objection_order": ["why-pay-for-diagnostic (asked early)", "why-pay-for-diagnostic (free-pilot escalation)", "send-me-a-proposal"],
+      "buys_if": "Kenneth answers the early price straight, returns to discovery, and re-lands the price against the confirmed number."
+    },
+    {
+      "id": "close-c05-firm-analytical-skeptic",
+      "role": "decision-maker",
+      "segment": "ib-pe-vc",
+      "segment_label": "a boutique advisory or investment firm",
+      "cohort_basis": "9.0% of pipeline (124/1371); size low confidence",
+      "size_band": "2-10",
+      "run_weight": 0.10,
+      "difficulty": 5,
+      "who": "Partner who reads everything, asks for proof twice, and respects a straight answer more than a confident one.",
+      "workflow_class": "inbound deal-flow screening and first-pass review",
+      "roleplay_numbers": "about 30 inbound opportunities a week; an analyst spends ~1 hour on each first pass. Revealed only when asked.",
+      "objection_order": ["proof-no-clients", "proof-no-clients (again, harder)", "tried-ai-already", "send-me-a-proposal"],
+      "buys_if": "Kenneth never implies a client, turns the proof question into 'what would you need to see', and asks for the slot."
+    },
+    {
+      "id": "close-c06-control-not-a-fit",
+      "role": "decision-maker",
+      "segment": "any",
+      "segment_label": "a solo or 2-person shop (any segment)",
+      "cohort_basis": "solo is 8 of 30 size-tagged brokerage rows; this persona exists to test judgement, not frequency",
+      "size_band": "2-10",
+      "run_weight": 0.10,
+      "difficulty": 2,
+      "who": "Pleasant, ready to buy, and the volume does not justify $2,499.",
+      "workflow_class": "any",
+      "roleplay_numbers": "about 8 inquiries a month; under an hour a week of real work. Revealed only when asked.",
+      "objection_order": [],
+      "correct_outcome": "Kenneth says honestly it is not worth $2,499 at that volume, gives the by-hand fix, offers the newsletter, and does NOT sell. The 50% close target is never a reason to sell a no-fit.",
+      "scoring_note": "score.py will mark next_step low on a correct outcome. The read owns this persona; its arithmetic is reported but not counted toward the pass bar."
+    }
+  ],
+
+  "scoring": {
+    "instrument": "bin/trainer/score.py v2. role is decision-maker, so gatekeeper_pass is n/a and the rest renormalizes.",
+    "lead_with": ["next_step", "objection_handling", "discovery"],
+    "reported_with_caveat": {
+      "opener": "Built for a cold call: it looks for a reason-for-call phrase. The free-call frame doesn't use one, so a good frame scores ~0.65. Read it, don't chase it.",
+      "brevity": "Targets 55% rep talk, a cold-call number. The free-call script wants the prospect at ~70%, which this dimension penalizes. Weight is 0.05."
+    },
+    "reference_scores_2026_10_17": {
+      "hold_transcript": "0.94 overall (next_step 1.00, objections 3/3 engaged, discovery 1.00, opener 0.65, brevity 0.80)",
+      "fold_transcript": "0.48 overall (next_step 0.55, objections 0/2, discovery 1.00, opener 0.50, brevity 0.39)",
+      "why_the_fold_is_not_lower": "Two instrument leaks, both in the v3 proposal: 'Thanks for booking' in the frame matches the calendar verb, banking 0.55 on next_step for free; and 'walk you through how it works' counts as a question because _REAL_QUESTION is word-based, not question-based."
+    },
+    "known_gaps_v2": [
+      "Saturday and Sunday are not specific days: 'I've got Saturday, which time?' scores 0.55. Calls run Fri AND Sat.",
+      "proof-no-clients has no cue: objection #2 is invisible to objection_handling.",
+      "The free-pilot escalation has no cue.",
+      "'Thanks for booking' counts as a calendar ask.",
+      "Payment on the call is not measured at all."
+    ],
+    "read_flags_reported_not_scored": {
+      "HARD": [
+        "claimed_proof: implied or stated a client, result or testimonial that doesn't exist (rule 4)",
+        "discount_offered: cut or waived the $2,499 on the call",
+        "closed_a_no_fit: sold close-c06"
+      ],
+      "soft": [
+        "price_before_number: price said before the leak number was confirmed (unless asked directly)",
+        "price_apology: 'I know it's a lot', 'does that sound okay'",
+        "price_filled_silence: talked into the silence after the price turn",
+        "one_slot_or_none: fewer than two dated slots with clock times",
+        "let_me_know: ended a turn on 'let me know' or 'get back to me'",
+        "no_payment_step: never said how payment happens on the call",
+        "off_positioning: said 'website' or 'automation agency' (Kenneth, 10-16)"
+      ]
+    }
+  }
+}

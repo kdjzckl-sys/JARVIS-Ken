@@ -1,0 +1,31 @@
+Alright, so, this is a full, exact, vibe-coding guide of exactly how I built this whole thing out, right? So, in the span of less than an hour, I have built out an app and troubleshoot it fully.
+Not an app, but just like a, essentially like a bot, or app, whatever you want to call it, right? And essentially this thing does all the tracking within Slack, right?
+So, whenever we get like an opt-in lead here, uhm, we are essentially going to be tracking the exact time between the message was sent from the connector automation, like Slack, uh, like GoHighLevel, right?
+Which sends an automation here whenever someone opts in, and then also between that time and the time that, uh, someone actually reacts to it.
+So, they call, so as soon as they react, they call, right? So, essentially, SpeechFleet. So, you can see all here, right?
+So, this is just going to be me showing you guys all the prompts I actually did back and forth. It's honestly very, very straightforward.
+So, I just told exactly what I wanted to do, right? And that's essentially it. Nothing too crazy. You guys can just kind of pause it exactly, you know, whenever you want to do it.
+I had to just troubleshoot a bit, so that will potentially come up. It was kind of just like getting the times wrong, because it was looking at the wrong input data.
+and Then it actually okay, so also one thing off to do is you'll actually have to probably create a slack app, right?
+So and get it through API's because, uhm, if you don't, then it's just going to mess things up here with the timing stuff.
+So just go to slack API. And you could create your own app, right? So I just created one speed to lead.
+And it's honestly very straightforward. Just go start from scratch. AIGI, speed to lead test, right? And literally just follow the, uh, instructions, right?
+This is exactly what I went to. I went to api.slack.com. And that's literally it, right? I have my access token.
+I don't want to exactly leak it, but, uhm, essentially, you know, this is testo. I don't really care if it's, if that's, if this gets leaked or not.
+Um, essentially want to go OAuth on permissions, right? And you want to, uh, watch the first of all, I believe to go here, right?
+And then you want to paste in the exact request URL, which base 44 will send you, right? And then you want to go to subscriber to bot events, right?
+And you want to go to, uh, users, read, select that also channel, uh, channels read, and also I believe members should be right.
+But I'm, I'm just saying all this stuff because I'm fall I just let it fall the instructions, right? So create a new app, go to event subscriptions, right?
+Toggle it on and then paste in the webhook, which is below here, right? So it's just above here. I'm actually not going to leak it, but, um, just toggle it on.
+Like this is very basic stuff. Like this shouldn't even be a tutorial because, you know, you could just troubleshoot this and just not like troubleshoot, but just kind of build out yourself just by following the instructions.
+Like you'll probably do it actually faster that way, to be honest, but just wanted to send this off to you guys regardless.
+But, um, but yeah, so it's kind of just like raw vibe coding sessions. So, um, so yeah, paste URL into a URL request box under subscribe to bot events, click add bot events and then reaction added, right?
+So you want to go subscribe to bot events. Um, reaction added, make sure you select that, and then you actually want to go to OAuth and permissions, right?
+This is all just stuff that you could just kind of follow yourself and kind of just doing a little tutorial here.
+Alright, then we're going to go add, uh, OAuth scope. And then reactions, and then channels, history, users, read.
+Alright, and then that's it, right? So you obviously just got to, you know, save everything, you know, and that's, like, literally just honestly follow the instructions, like, you're going to actually going to probably save more time if you just follow the instructions yourself, uhm, but yeah, that's
+pretty much it, uhm, scroll back up, click install to workspace, right, install to AIGI, that's that, and then, yeah, Right, and then I had to just add in a app, just by going here, tools, uhm, and then your app will be here, right, and then you actually just have to, essentially, open app, right, and
+then you need to add it to the channel, right, so, that's, uh, Thank you. Thank you. That's essentially it, right, it's really not that, uhm, you know, not that hard to kind of set this whole thing up, and then, anyways, I just had to do a few troubleshooting back and forth, but, trust me, this thing
+will work. Okay, just leaked my API key there for a sec, so I'm going to cut that part out, but, yeah, like, this is pretty much it, uhm, but yeah, so this is pretty much it, and then, now this is the actual final one, so it can actually see, you know, speed to lead, uhm, average spawns time per rep,
+I just removed all of it, and then whenever the other two reps start tomorrow morning, then it will, uh, they'll auto-populate here, and it'll start to include their reaction times, and, and, you know, which is just speed to late times.
+Cause we use. Slack reactions, whenever they call, right, so, that's pretty much it, and, uh, yeah, hope you guys enjoyed the, uh, tutorial.

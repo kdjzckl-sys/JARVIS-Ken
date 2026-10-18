@@ -13,7 +13,7 @@ sourced: 2026-10-05
 first_touch: 2026-08-09
 planned_first_touch: ""
 last_touch: 2026-08-10
-next_touch: 2026-10-12
+next_touch: 2026-10-22
 priority: medium
 pirate_overlap: false
 email: ""
@@ -24,6 +24,7 @@ channel_source: "Kenneth's own LinkedIn data export, Connections.csv + messages.
 source_urls:
   - https://www.linkedin.com/in/grayson-stier-110925338
 queued_at: "2026-10-05"
+crm: st
 ---
 
 # Grayson Stier
@@ -53,6 +54,7 @@ The queue issued him as `report_back`, but he gave no advice, so there's nothing
 - 2026-08-09/10: Casual exchange, then the Primerica ask, which went unanswered.
 - 2026-09-12: Dropped with the Primerica August cohort (no phone handoff, no agreed time).
 - 2026-10-05: Entered from the connect queue (`li:grayson-stier`, move report_back, re-cut as a reset). Draft in `connect/drafts/2026-10-05.md`, send Wed 2026-10-07. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): the 10-10 question-only note now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 10-12 -> 10-22 (JPM warm threads staggered: Rizzo 10-15, Rossi 10-16, Nelson 10-20, Stier 10-22). Gate analyst: SEND. Nothing sent.
 
 ## Notes
 - His school isn't on file. Don't assert one.
@@ -71,7 +73,7 @@ The queue issued him as `report_back`, but he gave no advice, so there's nothing
 - Gate `--level analyst`: MASS 7 / SIGNAL 69, SEND (2026-10-06). 49 words, 283 characters.
 - 2026-10-06: Cut to 49 words for the linkedin_note move (extro). Nothing sent.
 
-## 2026-10-10: LIVE SEND (extro-daily 10-06 retry). Supersedes the 10-06 text. Send Mon 2026-10-12.
+## (retired 2026-10-15, superseded by the call-ask draft below) 2026-10-10: LIVE SEND (extro-daily 10-06 retry). Supersedes the 10-06 text. Send Mon 2026-10-12.
 
 **Channel:** LinkedIn, the August thread. The FOMC line is gone. The give is now the Acquisition Network screening work (profile fact `acqnet`, stated in past tense).
 
@@ -86,3 +88,24 @@ The queue issued him as `report_back`, but he gave no advice, so there's nothing
 - Gate `--level analyst`, file mode against this contact's anchors: MASS 7 / SIGNAL 94, SEND (2026-10-10). 39 words, 265 characters.
 - No reply by 2026-10-26 means the thread is closed.
 - After sending: `py -3 bin/network/mark_sent.py grayson-stier`.
+
+## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-10-22)
+
+**Channel:** LinkedIn, the August thread. Kenneth sends by hand.
+**Last real exchange on file:** 2026-08-10, Grayson: "It's been pretty good how about you?"; Kenneth's next message was the Primerica training ask, unanswered. The draft names that ask in its first line.
+
+```
+Hey Grayson,
+
+My August training ask was the wrong one, and I've dropped that project.
+
+I ran 300-plus company screens at Acquisition Network and I'm aiming at a markets seat. Could I call you for 10 minutes Tue 10/27 or Thu 10/29 to hear how JPMorganChase's Emerging Talent program picked you, and what the work actually is?
+
+Kenneth
+```
+
+*Length (len(), 2026-10-15):* 334 characters, 58 words.
+*Gate, 2026-10-15 (score.py --level analyst): MASS 33 / SIGNAL 94 / boilerplate 0% / SEND.*
+Call days are tied to send date 2026-10-22. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+**Follow-up:** If no reply 7 business days after it actually goes out, the thread is closed. No chase.
+After sending: `py -3 bin/network/mark_sent.py grayson-stier` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).

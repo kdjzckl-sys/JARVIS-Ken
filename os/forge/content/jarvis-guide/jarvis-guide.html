@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The JARVIS Guide</title>
+<style>
+/* Tokens. Fonts are Windows-local on purpose: the measurer and the renderer
+   use the same faces, so a fit check here is a fit check in the PDF. */
+:root {
+  --bg: #0b0b10;
+  --surface: #13131b;
+  --surface-2: #1a1a25;
+  --line: #2a2a3c;
+  --text: #ecebf3;
+  --muted: #9b9aae;
+  --dim: #6c6b80;
+  --accent: #8b5cf6;
+  --accent-soft: rgba(139, 92, 246, 0.14);
+  --cyan: #5eead4;
+  --gold: #e6c27a;
+  --display: "Bahnschrift", "Segoe UI", sans-serif;
+  --body: "Segoe UI", sans-serif;
+  --mono: "Cascadia Mono", "Consolas", monospace;
+  --pad-x: 0.7in;
+  --pad-top: 0.7in;
+  --pad-bottom: 0.85in;
+  --gap: 14px;
+}
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body {
+  color: var(--text); font-family: var(--body); font-size: 10pt; line-height: 1.52;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.page {
+  position: relative; width: 8.5in; height: 11in; overflow: hidden;
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+  background: radial-gradient(120% 60% at 100% 0%, rgba(139,92,246,0.10), transparent 60%), var(--bg);
+  break-after: page;
+}
+.page:last-of-type { break-after: auto; }
+.c { display: flex; flex-direction: column; gap: var(--gap); }
+.c.fill { height: 100%; justify-content: space-between; gap: 0; }
+.rules2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+.rules2 .rule:nth-child(2) { border-top: 0; }
+.flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.flow .arr { color: var(--dim); font-family: var(--display); }
+.foot {
+  position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: 0.42in;
+  display: flex; justify-content: space-between;
+  font-family: var(--display); font-size: 7.5pt; letter-spacing: 0.16em; color: var(--dim);
+  border-top: 1px solid var(--line); padding-top: 8px;
+}
+.kicker { font-family: var(--display); font-size: 8.5pt; letter-spacing: 0.22em; color: var(--accent); text-transform: uppercase; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 25pt; line-height: 1.1; letter-spacing: -0.01em; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 13pt; line-height: 1.25; margin-top: 4px; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 10.5pt; color: var(--text); }
+p { color: #d6d5e0; }
+.lede { font-size: 11.5pt; line-height: 1.55; color: var(--text); }
+.muted { color: var(--muted); }
+strong { color: var(--text); font-weight: 600; }
+code { font-family: var(--mono); font-size: 8.6pt; color: var(--cyan); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.card.accent { border-color: rgba(139,92,246,0.45); background: linear-gradient(180deg, var(--accent-soft), var(--surface)); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.num { font-family: var(--display); font-size: 22pt; font-weight: 700; color: var(--accent); line-height: 1; }
+.label { font-size: 8pt; color: var(--muted); letter-spacing: 0.04em; margin-top: 4px; }
+ul.list, ol.list { padding-left: 16px; display: flex; flex-direction: column; gap: 5px; }
+ul.list li::marker { color: var(--accent); }
+ol.list li::marker { color: var(--accent); font-family: var(--display); font-weight: 700; }
+.rule { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
+.rule:first-child { border-top: 0; }
+.rule .n { font-family: var(--display); font-size: 16pt; font-weight: 700; color: var(--accent); line-height: 1.1; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+th { text-align: left; font-family: var(--display); font-weight: 600; font-size: 8pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 7px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; color: #d6d5e0; }
+td:first-child { color: var(--text); font-weight: 600; }
+pre { font-family: var(--mono); font-size: 8.2pt; line-height: 1.5; color: #cfcde0; background: #0f0f16; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; white-space: pre-wrap; }
+pre .k { color: var(--cyan); } pre .s { color: var(--gold); } pre .cm { color: var(--dim); }
+.quote { font-family: var(--display); font-size: 15pt; line-height: 1.3; color: var(--text); border-left: 3px solid var(--accent); padding-left: 14px; }
+.tag { display: inline-block; font-family: var(--display); font-size: 7.5pt; letter-spacing: 0.12em; padding: 2px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.tag.a { color: #f2a7b5; border-color: rgba(242,167,181,0.4); }
+.tag.b { color: var(--gold); border-color: rgba(230,194,122,0.4); }
+.tag.c { color: var(--cyan); border-color: rgba(94,234,212,0.4); }
+
+/* Tier diagram */
+.tiers { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.tier { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
+.tier .name { font-family: var(--display); font-size: 8pt; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; text-align: right; }
+.boxes { display: flex; gap: 8px; flex-wrap: wrap; }
+.box { font-family: var(--display); font-size: 9pt; padding: 7px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); }
+.box.hi { border-color: var(--accent); background: var(--accent-soft); }
+.box.k { border-color: var(--cyan); color: var(--cyan); background: rgba(94,234,212,0.07); }
+
+/* OS grid */
+.os { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.os .card { padding: 11px 11px; }
+.os .code { font-family: var(--display); font-weight: 700; font-size: 10.5pt; letter-spacing: 0.06em; }
+.os .id { font-family: var(--mono); font-size: 7.5pt; color: var(--muted); }
+.os .ns { font-size: 8pt; color: #d6d5e0; margin-top: 6px; line-height: 1.4; }
+
+/* Cover */
+.cover { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+.cover h1 { font-size: 46pt; line-height: 1.0; letter-spacing: -0.02em; }
+.cover .sub { font-size: 13.5pt; color: var(--muted); max-width: 5.4in; line-height: 1.45; }
+.stack { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.stack .k { width: 300px; }
+.stack .row { display: flex; gap: 6px; }
+.stack .row .box { width: 56px; text-align: center; font-size: 7.5pt; letter-spacing: 0.08em; padding: 7px 0; }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page" id="p1">
+  <div class="c cover">
+    <div class="kicker">A field guide · October 2026</div>
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <h1>The JARVIS<br>Guide</h1>
+      <p class="sub">The skeleton of a personal AI operating system: one kernel, five operating systems, and the rules that keep forty agents from turning into noise.</p>
+      <div class="stack" aria-hidden="true">
+        <div class="box k" style="width:316px;text-align:center;letter-spacing:0.2em;font-size:8pt">KERNEL · JARVIS</div>
+        <div class="row">
+          <div class="box hi">TORQUE</div><div class="box hi">PRISM</div><div class="box hi">OUTCRY</div><div class="box hi">ANVIL</div><div class="box hi">BALLAST</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <div style="font-family:var(--display);font-size:11pt;font-weight:600">Kenneth Lionel</div>
+        <div class="muted" style="font-size:9pt">Founder, Auctus Systems &amp; Ops · Alt. Ego</div>
+      </div>
+      <div class="muted" style="font-size:8pt;text-align:right;max-width:2.6in">Free to share. Built from a system that runs every day, including the parts that are still broken.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. WHY -->
+<section class="page" id="p2">
+  <div class="c fill">
+    <div class="kicker">00 · The problem</div>
+    <h1>The cost isn't switching.<br>It's the tabs you left open.</h1>
+    <p class="lede">I run two companies, a recruiting pipeline, my training and school out of one folder on a laptop. The expensive part of carrying that many roles isn't moving between them. It's that the ones I'm not touching keep running in the back of my head like background tabs, eating memory while I look at something else.</p>
+    <p>Everything in this guide exists to close those tabs. The top of my system is scored on one number, <strong>background tabs closed</strong>. It doesn't count tasks done or hours worked. It measures whether my head is quiet. Every layer below is a tool for getting there without losing track of anything.</p>
+    <div class="quote">JARVIS exists to close those tabs.</div>
+    <div class="grid3" style="--n:32pt">
+      <div class="card" style="padding:20px 18px"><div class="num" style="font-size:32pt">42</div><div class="label">agents, every one with exactly one owner</div></div>
+      <div class="card" style="padding:20px 18px"><div class="num" style="font-size:32pt">14</div><div class="label">loops that run whether or not I'm looking</div></div>
+      <div class="card" style="padding:20px 18px"><div class="num" style="font-size:32pt">5</div><div class="label">operating systems under one kernel</div></div>
+    </div>
+    <h2>What's inside</h2>
+    <table>
+      <tr><td>01 · The kernel</td><td>What never gets delegated, and why the first version had no agents at all.</td></tr>
+      <tr><td>02 · The fleet</td><td>Workers, chiefs of staff and a chairman. Goals come before autonomy.</td></tr>
+      <tr><td>03 · The nervous system</td><td>Three message verbs, scheduled loops, and why most failures are quiet.</td></tr>
+      <tr><td>04 · Governance</td><td>A sensitivity gate nobody can vote down, and a board that has to name its own blind spot.</td></tr>
+      <tr><td>05 · The OS layer</td><td>The five-question test, owner vs. operator, and exactly one owner.</td></tr>
+      <tr><td>06 · Instruments</td><td>Three questions that tell you whether a fleet is real.</td></tr>
+      <tr><td>07 · Build order</td><td>A 30-day path, and six rules to steal.</td></tr>
+    </table>
+    <p class="muted">Read it in order. Each layer assumes the one beneath it, and the last page lists what's still broken in mine.</p>
+  </div>
+  <div class="foot"><span>THE JARVIS GUIDE</span><span>02</span></div>
+</section>
+
+<!-- 3. KERNEL -->
+<section class="page" id="p3">
+  <div class="c fill">
+    <div class="kicker">01 · The kernel</div>
+    <h1>Version zero had no agents.<br>It had files.</h1>
+    <p class="lede">Before any automation, JARVIS was a handful of plain-text files and one command. That turned out to be the most important layer, because everything built later reads from it.</p>
+    <div class="grid2">
+      <div class="card accent">
+        <h3>The compass</h3>
+        <p style="margin-top:6px">The bet, what "this worked" looks like by a date, who I'm walking toward and away from, and what I refuse to trade (sleep, training, reading). <strong>No agent edits it, ever.</strong> Only one command can, and I have to run it myself.</p>
+      </div>
+      <div class="card">
+        <h3>The daily note</h3>
+        <p style="margin-top:6px">The same six sections every day: Top 3, Blocks, Log, Wins, Open loops, and Compass-serve (did today's work serve the bet?). The weekly review counts the days where the Top 3 skipped compass work.</p>
+      </div>
+      <div class="card">
+        <h3>Park</h3>
+        <p style="margin-top:6px">When I stop working on an area, I park it. JARVIS writes down exactly where my head was, so I can let it go and pick it up cold later. This is what closing a tab means in practice.</p>
+      </div>
+      <div class="card">
+        <h3>Decisions, append-only</h3>
+        <p style="margin-top:6px">One file per decision. A past decision is never edited. A new one supersedes it. When I'm wrong, the record shows when and why I changed my mind.</p>
+      </div>
+    </div>
+    <h2>The kernel never delegates</h2>
+    <p>Compass, memory, decisions, the daily and weekly journal, the second-brain wiki, and an inbox for anything unrouted. Every operating system can <strong>read</strong> these. None of them can <strong>write</strong> them. An OS proposes a decision. It never appends one.</p>
+    <div class="card" style="display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center">
+      <div class="quote" style="font-size:13pt;border:0;padding:0;color:var(--accent)">Not a task<br>manager.</div>
+      <p>Task state lives in a separate tool. JARVIS owns attention: focus, parking, decisions, rituals. If I try to turn it into a second to-do list, it's instructed to push back. Two systems tracking the same task means neither one is the truth.</p>
+    </div>
+    <div class="grid2">
+      <pre><span class="cm"># compass.md: the only file no agent may edit</span>
+<span class="k">## The bet</span>
+<span class="k">## What "this worked" looks like</span>
+<span class="k">## Who I'm walking toward / away from</span>
+<span class="k">## What I refuse to trade</span>
+<span class="k">## Three things that, if true in 90 days</span></pre>
+      <pre><span class="cm"># journal/daily/YYYY-MM-DD.md</span>
+<span class="k">## Top 3</span>
+<span class="k">## Blocks</span>
+<span class="k">## Log</span>
+<span class="k">## Wins</span>
+<span class="k">## Open loops</span>
+<span class="k">## Compass-serve</span></pre>
+    </div>
+  </div>
+  <div class="foot"><span>THE JARVIS GUIDE</span><span>03</span></div>
+</section>
+
+<!-- 4. FLEET -->
+<section class="page" id="p4">
+  <div class="c fill">
+    <div class="kicker">02 · The fleet</div>
+    <h1>Ten agents isn't a company.<br>It's ten interns with no manager.</h1>
+    <p class="lede">The agents came next. Each is named after a car: Mercedes researches, BMW builds lead lists, Lambo runs the sales pipeline, Ultron audits security. A noun instead of a job title lets a role change without a rename, and at forty agents a name has to tell you which world it lives in at a glance.</p>
+    <div class="card">
+      <div class="tiers">
+        <div class="tier"><div class="name">Executive</div><div class="boxes"><div class="box hi">chairman · daily, 05:00</div></div></div>
+        <div class="tier"><div class="name">Chiefs of staff</div><div class="boxes"><div class="box">rolls · Auctus</div><div class="box">maybach · Alt. Ego</div></div></div>
+        <div class="tier"><div class="name">Workers</div><div class="boxes"><div class="box">mercedes</div><div class="box">bmw</div><div class="box">aston</div><div class="box">lambo</div><div class="box">ferrari</div><div class="box">bugatti</div><div class="box">…</div></div></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <h2>Chiefs of staff</h2>
+        <p style="margin-top:6px">One per business. Each reads its team's output, writes one weekly rollup, re-orders the queues from results, and flags the three things that matter. It's synthesis and steering, not more work.</p>
+      </div>
+      <div>
+        <h2>The chairman</h2>
+        <p style="margin-top:6px">It runs every morning above both chiefs. It reads the goals, the live numbers and the overnight briefs, computes the gap between where each business is and where its ramp says it should be today, and dispatches work to close that gap. It's internal only: it plans, drafts and queues, and never sends anything outside.</p>
+      </div>
+    </div>
+    <div class="card accent">
+      <h3>Lesson: goals before autonomy</h3>
+      <p style="margin-top:6px">When I audited why the fleet couldn't direct itself, the infrastructure was fine. The goal files were blank templates. <strong>A self-directing fleet pointed at empty goals just burns compute.</strong> Before the chairman could run, I had to write each north star and its weekly ramp by hand. That part can't be delegated.</p>
+    </div>
+    <div class="card">
+      <h3>Lesson: check the action, not the narration</h3>
+      <p style="margin-top:6px">On its first run the chairman found a stale proposal and a batch of leads that had gone dark, without being asked to look. It also reported a dispatch it never made. It described the action instead of taking it. Now every claim an agent makes is checked against the log, never against its own summary.</p>
+    </div>
+  </div>
+  <div class="foot"><span>THE JARVIS GUIDE</span><span>04</span></div>
+</section>
+
+<!-- 5. NERVOUS SYSTEM -->
+<section class="page" id="p5">
+  <div class="c fill">
+    <div class="kicker">03 · The nervous system</div>
+    <h1>Three verbs, one file,<br>and a clock.</h1>
+    <p class="lede">Agents talk over a bus: a single append-only file and a watcher that reads it every few seconds. There are only three message types, and that constraint is the design.</p>
+    <div class="grid3">
+      <div class="card"><span class="tag c">DISPATCH</span><p style="margin-top:8px">Agent to agent. "Do this." The watcher routes it to the right runtime and model.</p><p class="muted" style="margin-top:6px;font-size:8.5pt">research &rarr; lead-gen: "build a list for this segment"</p></div>
+      <div class="card"><span class="tag b">ESCALATE</span><p style="margin-top:8px">Agent to me. "This needs a human." It lands in my inbox and on the dashboard.</p><p class="muted" style="margin-top:6px;font-size:8.5pt">"this proposal goes stale tomorrow"</p></div>
+      <div class="card"><span class="tag a">QUESTION</span><p style="margin-top:8px">Agent to me, blocking. I answer from the dashboard and the answer flows back.</p><p class="muted" style="margin-top:6px;font-size:8.5pt">"draft is ready: approve the tone?"</p></div>
+    </div>
+    <div class="card flow"><div class="box">agent</div><span class="arr">&rarr;</span><div class="box hi">bus file</div><span class="arr">&rarr;</span><div class="box">watcher</div><span class="arr">&rarr;</span><div class="box">agent</div><span class="arr">/</span><div class="box">my inbox</div><span class="arr">/</span><div class="box">dashboard</div></div>
+    <p>Below the bus are the <strong>loops</strong>: scheduled jobs on the operating system's own task scheduler. Each one has a budget cap, and the fleet shares one daily pool, so a runaway loop can't eat tomorrow.</p>
+    <h2>Most failures are quiet</h2>
+    <p class="muted">Every one of these happened. None of them crashed or threw an error.</p>
+    <div class="card" style="padding:4px 16px">
+      <div class="rule"><div class="n">1</div><div><strong>An invisible byte.</strong> The bus silently dropped the first message of every new file, because one writer put a byte-order mark at the start. Nothing failed. The message just never existed.</div></div>
+      <div class="rule"><div class="n">2</div><div><strong>A missing path returns empty.</strong> Point a job at a moved folder and it doesn't error. It finds nothing, reports nothing, and looks healthy. I've hit this four separate times.</div></div>
+      <div class="rule"><div class="n">3</div><div><strong>A retired model.</strong> A provider retired the model eight agents ran on, the security auditor included. It was found four days later, because an agent "seemed quiet." Pins are now checked weekly.</div></div>
+      <div class="rule"><div class="n">4</div><div><strong>A zero that wasn't.</strong> A job-search agent reported zero openings. The market wasn't empty. The source was blocked. Before believing a zero, check whether the agent could reach anything at all.</div></div>
+    </div>
+    <div class="quote">Quiet is a state, not an absence of state.</div>
+  </div>
+  <div class="foot"><span>THE JARVIS GUIDE</span><span>05</span></div>
+</section>
+
+<!-- 6. GOVERNANCE -->
+<section class="page" id="p6">
+  <div class="c fill">
+    <div class="kicker">04 · Governance</div>
+    <h1>Who decides,<br>and what can't be voted down.</h1>
+    <h2>The sensitivity gate</h2>
+    <table>
+      <thead><tr><th style="width:70px">Class</th><th>What it covers</th><th style="width:190px">Where it may run</th></tr></thead>
+      <tr><td><span class="tag a">A</span></td><td>Anything that can touch client or prospect data, my personal data, credentials, or proprietary source code. <strong>Unclassified work is Class A by default.</strong></td><td>One trusted provider. No exceptions for cost or speed.</td></tr>
+      <tr><td><span class="tag b">B</span></td><td>Work with a named, written reason why its input is non-sensitive.</td><td>Eligible for free or open models.</td></tr>
+      <tr><td><span class="tag c">C</span></td><td>Work that needs no model at all: counting, parsing, checking.</td><td>A plain script. Check this first, because it's the cheapest route there is.</td></tr>
+    </table>
+    <p>I built the routing layer expecting to move loops onto free models. When I classified all thirteen production loops, <strong>every one came out Class A.</strong> The free route unlocked none of them. The real savings were elsewhere: most loops were pinned to a model a generation old.</p>
+    <h2>The decision board</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Seats are functions</h3>
+        <p style="margin-top:6px">There's an operator, a capital seat, a bear, an adversary, the domain chiefs, and a fresh-eyes seat that never sees the discussion. There are no celebrity personas.</p>
+      </div>
+      <div class="card">
+        <h3>Isolation, then anonymity</h3>
+        <p style="margin-top:6px">In round one every seat answers alone, so nobody anchors on anyone else. They cross-read anonymized before ranking. Debate is capped at three rounds.</p>
+      </div>
+      <div class="card">
+        <h3>Protected dissent</h3>
+        <p style="margin-top:6px">A minority view goes into the decision word for word, with a name on it. A lone dissenter with evidence outranks an unchallenged unanimous room.</p>
+      </div>
+      <div class="card">
+        <h3>Open with the blind spot</h3>
+        <p style="margin-top:6px">The verdict states what it couldn't resolve before what it settled. The open question is where the risk is.</p>
+      </div>
+    </div>
+    <pre><span class="cm"># Every decision ends with two lines (example values). A script flags the overdue ones.</span>
+<span class="k">**Kill condition:**</span> <span class="s">fewer than 3 qualified calls in the first 30 days</span>
+<span class="k">**Kill check:**</span> <span class="s">2026-11-15</span></pre>
+  </div>
+  <div class="foot"><span>THE JARVIS GUIDE</span><span>06</span></div>
+</section>
+
+<!-- 7. OS LAYER -->
+<section class="page" id="p7">
+  <div class="c fill">
+    <div class="kicker">05 · The OS layer</div>
+    <h1>The breaking point was a question<br>I couldn't answer.</h1>
+    <p class="lede">By mid-September I had 34 agents, 15 loops, 99 commands and 30 scheduled tasks. Nothing was broken. But asked "what does Auctus actually consist of?", the only honest answer was to read the whole folder. An agent could be added or a loop could stop firing, and nothing would notice.</p>
+    <p>So I split the fleet into five operating systems under one kernel. Each one has a codename that people use, and an id that the paths use.</p>
+    <div class="os">
+      <div class="card"><div class="code">TORQUE</div><div class="id">auctus</div><div class="ns">AI-ops work into cashflow. <span class="muted">North star: qualified calls / week.</span></div></div>
+      <div class="card"><div class="code">PRISM</div><div class="id">altego</div><div class="ns">The identity platform to beta. <span class="muted">North star: audience reach.</span></div></div>
+      <div class="card"><div class="code">OUTCRY</div><div class="id">career</div><div class="ns">The work into a trading seat. <span class="muted">North star: live recruiting conversations.</span></div></div>
+      <div class="card"><div class="code">ANVIL</div><div class="id">forge</div><div class="ns">Build and gate what the others run on. <span class="muted">North star: verified increments, zero critical escapes.</span></div></div>
+      <div class="card"><div class="code">BALLAST</div><div class="id">self</div><div class="ns">Keep the operator running. <span class="muted">North star: non-negotiables held / week.</span></div></div>
+    </div>
+    <h2>The five-question test</h2>
+    <p>A domain is an operating system only if it can answer all five. If it can't, it's a lane inside another OS.</p>
+    <div class="card" style="padding:4px 16px">
+      <div class="rule"><div class="n">1</div><div><strong>A mission.</strong> One sentence, no hedging.</div></div>
+      <div class="rule"><div class="n">2</div><div><strong>A north star.</strong> One metric that belongs to it, not to a neighbor.</div></div>
+      <div class="rule"><div class="n">3</div><div><strong>A chief of staff.</strong> The agent that synthesizes and steers it. A vacancy is reported, not hidden, and "acting" is not "filled."</div></div>
+      <div class="rule"><div class="n">4</div><div><strong>Its own state.</strong> Files and ledgers that are its alone to write.</div></div>
+      <div class="rule"><div class="n">5</div><div><strong>Its own loops.</strong> Work that runs whether or not you're looking.</div></div>
+    </div>
+    <div class="card accent"><p><strong>No north star, no OS.</strong> Don't invent a sixth OS to file something awkward. Products with no home incubate inside the builder OS until one earns its own. That's how a sixth OS should get born.</p></div>
+  </div>
+  <div class="foot"><span>THE JARVIS GUIDE</span><span>07</span></div>
+</section>
+
+<!-- 8. OWNER/OPERATOR + MANIFEST -->
+<section class="page" id="p8">
+  <div class="c fill">
+    <div class="kicker">05 · The OS layer, continued</div>
+    <h1>Owner is not operator.</h1>
+    <p class="lede">My revenue engine is a loop. The agent that runs it is a builder from the Forge OS, but the number it moves is Auctus revenue. File it under Forge and Auctus's own manifest doesn't list the loop that drives its number. File it under Auctus and Forge looks idle.</p>
+    <div class="grid2">
+      <div class="card accent"><span class="tag">OWNER · os</span><p style="margin-top:8px"><strong>Whose north star it moves.</strong> That's ownership. The revenue engine is owned by auctus.</p></div>
+      <div class="card"><span class="tag">OPERATOR</span><p style="margin-top:8px"><strong>Which agent runs it.</strong> That's staffing. The revenue engine is operated by stark (forge).</p></div>
+    </div>
+    <p>Builder agents show up as operators across all the other OSes. That isn't the builder OS losing its work. It's the builder OS doing its job, and it still owns its own metric: critical bugs that escape the pre-deploy gate are its number and nobody else's.</p>
+    <h2>Rule: exactly one owner, checked</h2>
+    <p>Every agent, loop, area and command is owned by exactly one OS or by the kernel. Zero owners is an orphan. Two is a conflict. A script fails on either one, and it runs every week. <strong>A manifest nobody checks is a diagram.</strong></p>
+    <pre><span class="cm">// os/auctus/os.json, trimmed: a declaration, not a folder move</span>
+{
+  <span class="k">"id"</span>: <span class="s">"auctus"</span>,  <span class="k">"codename"</span>: <span class="s">"TORQUE"</span>,
+  <span class="k">"mission"</span>: <span class="s">"Turn AI-ops work into cashflow."</span>,
+  <span class="k">"north_star"</span>: { <span class="k">"metric"</span>: <span class="s">"qualified calls per week"</span> },
+  <span class="k">"chief_of_staff"</span>: <span class="s">"rolls"</span>,
+  <span class="k">"agents"</span>: [ { <span class="k">"id"</span>: <span class="s">"bmw"</span>, <span class="k">"role"</span>: <span class="s">"verified lead lists"</span> } ],
+  <span class="k">"loops"</span>: [
+    { <span class="k">"id"</span>: <span class="s">"rev-engine"</span>, <span class="k">"os"</span>: <span class="s">"auctus"</span>, <span class="k">"operator"</span>: <span class="s">"stark"</span> }
+  ],
+  <span class="k">"new_work_lands_in"</span>: <span class="s">"os/auctus/"</span>
+}</pre>
+    <h2>Each OS becomes its own AI</h2>
+    <p>Typing <code>torque</code> in a terminal opens a session that <em>is</em> the Auctus OS, with its own identity, its own memory and its own roster. It's also walled in by about sixty deny rules that block edits to other OSes and to the kernel. When it finds work that belongs elsewhere, it writes a brief and routes it. <strong>A seat that's walled out of a file routes the work. It never routes around the wall.</strong></p>
+  </div>
+  <div class="foot"><span>THE JARVIS GUIDE</span><span>08</span></div>
+</section>
+
+<!-- 9. MIGRATION + INSTRUMENTS -->
+<section class="page" id="p9">
+  <div class="c fill">
+    <div class="kicker">06 · Instruments</div>
+    <h1>The fix wasn't a folder move.<br>It was a declaration, checked.</h1>
+    <p class="lede">The obvious move is to drag every file into its new OS folder. But thirty scheduled tasks pointed at the old paths, and a missing path returns empty instead of failing. So nothing existing moved. Each OS got a manifest saying what it owns, and new work lands inside its OS folder. The tree drifts toward clean without a big-bang migration.</p>
+    <p>Then three instruments, each answering one question:</p>
+    <div class="grid3">
+      <div class="card"><span class="tag c">REGISTRY</span><h3 style="margin-top:8px">Who is supposed to do what?</h3><p style="margin-top:4px">Reads the manifests. Finds orphans, conflicts, vacancies, and drift from the routing table.</p></div>
+      <div class="card"><span class="tag b">HEALTH</span><h3 style="margin-top:8px">Who actually did it?</h3><p style="margin-top:4px">Reads the run log. Shows runs, errors and cost share per OS over 30 days.</p></div>
+      <div class="card accent"><span class="tag a">AFFERENT</span><h3 style="margin-top:8px">Did reality answer?</h3><p style="margin-top:4px">Reads the outcome stores. Counts results graded against something outside the system.</p></div>
+    </div>
+    <h2>What health is built to catch</h2>
+    <table>
+      <tr><td style="width:120px">SILENT</td><td>Declared, but nothing ran in the window. Something broke.</td></tr>
+      <tr><td>NEVER RUN</td><td>Declared and wired, but dispatched zero times, ever. It was never turned on, which is a different fix.</td></tr>
+      <tr><td>UNMAPPED</td><td>Spent real budget, but no manifest declares it. The first run found a lane firing about 40 times a week that nothing in the fleet acknowledged.</td></tr>
+    </table>
+    <div class="card accent" style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center">
+      <div><div class="num" style="font-size:30pt">64</div><div class="label">of 1,586 decisions checked against anything outside the system</div></div>
+      <p>The first afferent pass humbled me. In 30 days the fleet made 1,586 decisions and labeled 329 of them, but only 64 were graded against the real world, and all 64 came from one store mined out of old notes. <strong>A system can be fully declared, fully staffed and busy every day, and still learn nothing</strong>, because every grade was written by another agent in the same repo.</p>
+    </div>
+    <p class="muted">All three instruments are plain scripts. They use no model and no key, and cost nothing to run. Whatever checks the fleet shouldn't be part of the fleet.</p>
+  </div>
+  <div class="foot"><span>THE JARVIS GUIDE</span><span>09</span></div>
+</section>
+
+<!-- 10. BUILD ORDER -->
+<section class="page" id="p10">
+  <div class="c fill">
+    <div class="kicker">07 · Build order</div>
+    <h1>Thirty days,<br>in the order that matters.</h1>
+    <p class="lede">Don't start with agents. Start with the files they'll read, and add each layer only when the one below it is real.</p>
+    <div class="grid2">
+      <div class="card accent"><span class="tag">WEEK 1 · KERNEL</span><ul class="list" style="margin-top:8px">
+        <li>Write a compass: the bet, the date, and what you refuse to trade.</li>
+        <li>Start a daily note with fixed sections. Same shape every day.</li>
+        <li>Add a park command for each area you're carrying.</li>
+        <li>Open an append-only decisions folder.</li></ul></div>
+      <div class="card"><span class="tag">WEEK 2 · FIRST AGENTS</span><ul class="list" style="margin-top:8px">
+        <li>Two or three workers, each with one job and one output file.</li>
+        <li>One scheduled loop with a hard budget cap.</li>
+        <li>Write each north star and its weekly ramp by hand.</li>
+        <li>Check every agent claim against the log.</li></ul></div>
+      <div class="card"><span class="tag">WEEK 3 · GOVERNANCE</span><ul class="list" style="margin-top:8px">
+        <li>Classify every workload A / B / C. Unclassified means A.</li>
+        <li>Pin full model ids. Check them weekly.</li>
+        <li>Add a kill condition and a check date to every decision.</li>
+        <li>Add a chief of staff once a team has three or more workers.</li></ul></div>
+      <div class="card"><span class="tag">WEEK 4 · SPLIT, IF NEEDED</span><ul class="list" style="margin-top:8px">
+        <li>Run the five-question test on each domain.</li>
+        <li>Write manifests. Don't move files.</li>
+        <li>Script the one-owner check and run it weekly.</li>
+        <li>Measure whether anything came back from outside.</li></ul></div>
+    </div>
+    <h2>Six rules to steal</h2>
+    <div class="card rules2" style="padding:4px 16px">
+      <div class="rule"><div class="n">1</div><div><strong>Build for attention, not tasks.</strong> The cost is the tabs you left open.</div></div>
+      <div class="rule"><div class="n">2</div><div><strong>Goals before autonomy.</strong> Agents pointed at nothing burn money.</div></div>
+      <div class="rule"><div class="n">3</div><div><strong>One owner, checked.</strong> Every piece has exactly one, and a script proves it.</div></div>
+      <div class="rule"><div class="n">4</div><div><strong>Owner is not operator.</strong> Who moves the number isn't always who does the work.</div></div>
+      <div class="rule"><div class="n">5</div><div><strong>Kill condition and a date.</strong> And something has to check the date.</div></div>
+      <div class="rule"><div class="n">6</div><div><strong>Did reality answer?</strong> Busy agents aren't evidence. Outside signal is.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>THE JARVIS GUIDE</span><span>10</span></div>
+</section>
+
+<!-- 11. BACK -->
+<section class="page" id="p11">
+  <div class="c" style="height:100%">
+    <div class="kicker">Last page · The honest part</div>
+    <h1>What's still broken in mine.</h1>
+    <p class="lede">If a dashboard is always green, it's lying to you. So here's mine as of October 2026.</p>
+    <div class="card" style="padding:4px 16px">
+      <div class="rule"><div class="n">×</div><div><strong>Two OSes have no chief of staff.</strong> Career and Self are covered by the chairman as an acting seat. The registry prints that in its own block with an asterisk, because covered isn't filled.</div></div>
+      <div class="rule"><div class="n">×</div><div><strong>Self has zero loops.</strong> The OS that's supposed to keep me running only works when I work it.</div></div>
+      <div class="rule"><div class="n">×</div><div><strong>Outside signal is thin.</strong> Most grades are still written by agents grading agents. Afferent is the number I'm working hardest to move.</div></div>
+      <div class="rule"><div class="n">×</div><div><strong>Some lanes error too often.</strong> One outreach agent failed on more than a third of its runs in a single week. Health shows it, so it gets fixed instead of hidden.</div></div>
+    </div>
+    <h2>Stack, for the curious</h2>
+    <p>Claude Code as the agent runtime. Markdown and JSON on disk as the state, with Obsidian over the top as the second brain. PowerShell and Python for the loops and instruments, and the operating system's own scheduler for the clock. There's no orchestration platform and no database for the kernel. Files you can read beat infrastructure you have to trust.</p>
+    <div class="card">
+      <span class="tag c">THE WEEKLY 15 MINUTES</span>
+      <div class="grid2" style="margin-top:10px">
+        <div>
+          <h3>Three checks, all scripts</h3>
+          <ul class="list" style="margin-top:6px">
+            <li>One-owner check, strict: any orphan or conflict fails.</li>
+            <li>30-day health: what went silent, what never ran, what nobody owns.</li>
+            <li>Decision ledger: which kill checks are overdue.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Three drift signals, one line each</h3>
+          <ul class="list" style="margin-top:6px">
+            <li>Days the Top 3 skipped the bet.</li>
+            <li>Blocks where intent and output diverged.</li>
+            <li>Non-negotiables broken this week.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1"></div>
+    <div class="card accent" style="padding:16px 20px">
+      <div class="quote" style="font-size:14.5pt">It started as one assistant whose job was to make my head quiet. The kernel's north star is still the same number: background tabs closed.</div>
+      <div style="margin-top:10px;font-family:var(--display);font-size:10pt;font-weight:600">Kenneth Lionel</div>
+      <div class="muted" style="font-size:8.5pt">Founder, Auctus Systems &amp; Ops · Alt. Ego</div>
+    </div>
+  </div>
+  <div class="foot"><span>THE JARVIS GUIDE</span><span>11</span></div>
+</section>
+
+<pre id="report" style="display:none"></pre>
+<script>
+// Fit + overlap measurement (Class C). Writes into #report for --dump-dom.
+(function () {
+  function run() {
+    var out = [];
+    document.querySelectorAll('.page').forEach(function (pg) {
+      var pr = pg.getBoundingClientRect();
+      var padB = parseFloat(getComputedStyle(pg).paddingBottom);
+      var limit = pr.top + pr.height - padB;
+      var maxB = pr.top, worst = '';
+      pg.querySelectorAll('.c *').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.height === 0 || getComputedStyle(el).display === 'none') return;
+        if (r.bottom > maxB) { maxB = r.bottom; worst = el.tagName + '.' + (el.className || '') + ' "' + (el.textContent || '').trim().slice(0, 40) + '"'; }
+      });
+      var over = Math.round(maxB - limit);
+      var c = pg.querySelector(':scope > .c');
+      if (c.classList.contains('fill')) {
+        // natural height at the default gap, measured from the children themselves
+        var ch = Array.prototype.slice.call(c.children), sum = 0;
+        ch.forEach(function (k) { sum += k.getBoundingClientRect().height; });
+        var natural = sum + 14 * (ch.length - 1);
+        over = Math.round(natural - (limit - c.getBoundingClientRect().top));
+      }
+      // sibling overlap among direct children of .c
+      var kids = Array.prototype.slice.call(pg.querySelectorAll(':scope > .c > *'));
+      var overlaps = 0;
+      for (var i = 0; i < kids.length; i++) for (var j = i + 1; j < kids.length; j++) {
+        var a = kids[i].getBoundingClientRect(), b = kids[j].getBoundingClientRect();
+        if (a.height && b.height && a.left < b.right && b.left < a.right && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) overlaps++;
+      }
+      out.push(pg.id + ' over=' + over + 'px slack=' + (-over) + 'px overlaps=' + overlaps + (over > 0 ? ' worst=' + worst : ''));
+    });
+    document.getElementById('report').textContent = 'REPORT\n' + out.join('\n') + '\nEND';
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(function () { requestAnimationFrame(run); }); });
+  else window.addEventListener('load', run);
+})();
+</script>
+</body>
+</html>

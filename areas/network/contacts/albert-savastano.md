@@ -11,7 +11,7 @@ status: met-in-person
 sourced: 2026-09-17
 first_touch: 2026-03-17
 last_touch: 2026-03-19
-next_touch: 2026-10-12  # re-dated 2026-10-10, extro-daily 10-06 retry
+next_touch: 2026-10-15
 priority: high
 pirate_overlap: true
 email: ""
@@ -30,6 +30,7 @@ source_urls: []
 headline: "30 Rock in March, and the report-back I owe you"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Albert "Al" Savastano, CFA, CPA
@@ -202,6 +203,8 @@ student who pings him twice for a one-line answer has misread what he already sp
 - 2026-09-17 — Recovered into the CRM from Kenneth's LinkedIn export by `bin/network/linkedin_graph.py`.
 - 2026-09-18 — **Draft B written** — the send-ready, no-slot version the 09-17 pass named and did not write. `tier: director` -> `vp`, re-derived from the title in the file. `next_touch` held at **2026-09-24** and is now actually sendable on that date. **Dormant 183 days — 3.3x the 56-day `s-and-t` ceiling.** Nothing sent.
 - 2026-09-25 — Gone-quiet audit: **class 1, drafted never sent** (`next_touch: 2026-09-24`, Draft B send-ready since 09-18; last touch his 2026-03-19 meeting, 190 days). `channel: phone` corrected to `linkedin` to match Draft B's own instruction. Re-dated 2026-09-30. Nothing sent.
+- 2026-10-15 — Call-push check (OUTCRY dispatch): the 10-10 report-back already asked for a call, on a now-dead Thu 10-15. Re-issued with two days (Tue 10/20 or Wed 10/21 at 4) and trimmed to 79 words ("You said afternoons work" cut; 4pm still honours it). Old drafts retired, not deleted. Send 10-12 -> 10-16. Gate vp: SEND. Peña / Sadineni / Posner intro asks stay frozen until he replies. Nothing sent.
+- 2026-10-15 — Pulled forward from 2026-10-16 into SEND TODAY (`os/career/calls/2026-10-15-call-push.md`); the call days in the 2026-10-15 draft still sit 4+ days out. Nothing sent.
 
 ## Notes
 
@@ -227,7 +230,7 @@ student who pings him twice for a one-line answer has misread what he already sp
 - ⚠ **His mobile is in this file because he published it to Kenneth in writing.** It is **not** a
   channel for anyone or anything else, and it does not go into any tool, list or export.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** 30 Rock in March, and the report-back I owe you
 
@@ -322,7 +325,7 @@ The 10-04 voice rewrite was due 10-05 and wasn't sent. One correction: it said "
 
 - 2026-10-08: Draft B's call ask was dated Thu 10-08 and the message did not go out by 10-07, so it is stale. Re-dated, nothing else changed: last line now reads "Could I call Tuesday the 13th at 4?" Gate `--level vp` MASS 7 / SIGNAL 69, SEND, 78 words. Send today 10-08 or Fri 10-09; if it slips past 10-09, move the ask to Thursday the 15th at 4. Nothing sent (extro).
 
-## 2026-10-10: LIVE SEND, re-dated (extro-daily 10-06 retry). Send Mon 2026-10-12.
+## (retired 2026-10-15, superseded by the call-ask draft below) 2026-10-10: LIVE SEND, re-dated (extro-daily 10-06 retry). Send Mon 2026-10-12.
 
 **Channel:** LinkedIn, the March thread. Nothing went out 10-07 to 10-10, so the 10-08 text's "Tuesday the 13th" is dead. The call ask is now Thu 10-15 at 4, and the message names his seat (Financials Research) so the gate can verify it against this file. This is the only message on the 10-06 sheet that mentions the Fed model, because the question is about his seat: rates drive bank earnings.
 
@@ -340,3 +343,24 @@ The 10-04 voice rewrite was due 10-05 and wasn't sent. One correction: it said "
 - After sending: `py -3 bin/network/mark_sent.py albert-savastano`.
 
 - 2026-10-13: Connect queue routed `li:sandeep-sadineni` (Lazard AM, Director FX Advisory) as an intro ask through Al. Drafted as the ALTERNATE to the Peña ask, never stacked on it; both still wait on the unsent report-back above. Live text `connect/drafts/2026-10-13.md`. Nothing sent (extro).
+
+## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-10-16)
+
+**Channel:** LinkedIn, the March thread. Not the mobile.
+**Last real exchange on file:** 2026-03-19 met in person at 30 Rock; Kenneth's thank-you: "I will adjust based on your experiences and advice for IB"; Al: "Best of luck and nice meeting you."
+
+```
+Hey Al,
+
+In March you had me up to 30 Rock and I said I'd adjust based on your advice. Since then I've moved from banking toward markets, and the Hall Street Fund elected me co-VP.
+
+I built a model of the Fed's reaction function, which left me one question for your seat in Financials Research: how fast does a rate call reach your bank earnings estimates? Could I call you Tue 10/20 or Wed 10/21 at 4?
+
+Kenneth
+```
+
+*Length (len(), 2026-10-15):* 411 characters, 79 words.
+*Gate, 2026-10-15 (score.py --level vp): MASS 7 / SIGNAL 94 / boilerplate 0% / SEND.*
+Call days are tied to send date 2026-10-16. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+**Follow-up:** None. 21 days of silence after it actually goes out = stop.
+After sending: `py -3 bin/network/mark_sent.py albert-savastano` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).

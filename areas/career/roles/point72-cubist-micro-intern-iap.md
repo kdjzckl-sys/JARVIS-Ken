@@ -2,7 +2,7 @@
 employer: Cubist Systematic Strategies (an affiliate of Point72), posted on Point72's Greenhouse board
 role: "Micro-Intern: Research Technology Developer (IAP)"
 lane: ai
-status: watch
+status: killed
 term: January (posting says "work with the team in January"; year not stated)
 class_years: "stated: none. Under 'Desirable Candidates': \"Undergraduate or graduate candidates in computer science or engineering\" and \"Significant experience in Python and/or C++\". The application form asks about US work authorization / visa sponsorship."
 eligible: unclear
@@ -24,7 +24,9 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-02
 applied: ""
-revisit: 2026-10-16
+revisit: ""
+last_verified: 2026-10-16
+kill_reason: "2026-10-16: Cubist research-technology DEVELOPER micro-intern (January IAP term); desirable candidates are CS/engineering with significant Python and/or C++. Engineering seat, not his lane. Do not re-source."
 ---
 
 # Cubist (Point72) - Micro-Intern: Research Technology Developer (IAP)

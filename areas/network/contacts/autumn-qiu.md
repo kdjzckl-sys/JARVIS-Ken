@@ -10,9 +10,10 @@ how_met: cold
 status: cold
 sourced: 2026-09-19
 first_touch: ""
-planned_first_touch: 2026-10-05
+planned_first_touch: 2026-10-20
 last_touch: ""
-next_touch: 2026-10-05
+next_touch: 2026-10-20
+crm: st
 priority: high
 pirate_overlap: false
 email: ""
@@ -79,7 +80,7 @@ broker-dealers and because a two-years-out junior in NJ fixed income is a
 decade-long relationship that will actually answer a student. Recorded rather
 than glossed.
 
-## Draft
+## Draft (retired 2026-10-15, superseded by the call-ask draft below)
 
 **Person:** Autumn Qiu - **Network:** `s-and-t` (tier `analyst`) - **Channel:**
 LinkedIn connection note - **Character count: 277** (`len()`-derived against the
@@ -114,6 +115,7 @@ Then stop. No third touch on a cold first contact.
 ## Touchpoints
 - 2026-09-19 - Sourced from NW Financial's first-party Professionals roster; public LinkedIn URL retrieved by search, no login. Nothing sent.
 - 2026-10-13 - Hoboken pass (geo check). **Not tagged `geo: hoboken`, status UNVERIFIED.** The firm's contact page lists six offices with HQ in Bloomfield; Hoboken (95 River Street) is one of them, and neither the roster nor anything else retrieved says which office she sits in. Her LinkedIn location was not fetched (never is). Both drafts asserted Hoboken and were rewritten to say "New Jersey" (LinkedIn note now 277 chars; email subject and body changed; both SLOP 0.0). **The Gmail draft saved 2026-09-29 to the pattern address aqiu@nwfinancial.com still carries the old "Public finance in Hoboken" text. Kenneth: delete it rather than send it.** Upgrade path: if her profile shows Hoboken as her location, add `geo: hoboken` with that as the basis. Nothing sent.
+- 2026-10-15 - Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Both old drafts retired, not deleted. Send 2026-10-05 -> 2026-10-20. Gate: SEND (analyst). Nothing sent.
 
 ## Notes
 
@@ -133,7 +135,7 @@ this pass was run under.
 shape to the same kind of seat. The two are deliberately staged **ten weeks
 apart** (10-05 vs 12-14) so they never read as one campaign (`les-00007`).
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below; pattern-only address, never send) - first touch (volume batch, 2026-09-28)
 
 **Subject:** NJ public finance: what you model by hand
 
@@ -152,3 +154,17 @@ On a live deal, what ends up being modeled by hand that no textbook mentions? A 
 
 Kenneth
 ```
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-20)
+
+Supersedes both drafts above. One channel: LinkedIn (public profile URL on file). Same hook as the 10-13 rewrite (roster rank + "New Jersey", no Hoboken claim). The model-by-hand question is now the call's topic.
+
+```
+Hey Autumn, NW Financial's roster lists you as a Public Finance analyst at a New Jersey muni shop, the bond market closest to me. I'm a sophomore at Seton Hall. Would a 10-minute call Tue 10/27 or Thu 10/29 suit you? I'd ask what you model on a deal that a textbook would never tell me to.
+```
+
+*Length (len(), 2026-10-15):* 289 characters, 57 words.
+
+*Gate (score.py --level analyst, 2026-10-15):* MASS 32 / SIGNAL 84 / boilerplate 0% (batch of 24 in this pass: 14%) / SEND.
+
+Call days are tied to send date 2026-10-20. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. Follow-up: 21 days after the note actually goes out (the old 2026-11-16 cap was keyed to a 10-05 send and now moves with the send), the one follow-up above with no re-ask of the call; then stop. The 09-29 Gmail draft to the pattern address must be deleted, not sent.

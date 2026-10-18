@@ -3,10 +3,11 @@
 
   "entry_offer": {
     "name": "Diagnostic",
-    "price": 2500,
+    "price": 2499,
+    "price_note": "$2,499 since 2026-10-13 (Kenneth). The 2500 that sat here was stale against the live site.",
     "terms": "One week - fixed fee - credited to the build",
     "site_line": "Most engagements begin with a diagnostic.",
-    "why_public": "The number is on the page instead of behind a call. Do not re-quote it upward on a call; the prospect can read it."
+    "why_public": "Since 2026-10-17 the price is NOT on the site (Kenneth: the call sells it). Say it once on the call, after the prospect has named their own cost, and never re-quote it upward."
   },
 
   "mode_ladder": ["Advisory", "Build", "Managed"],
@@ -99,6 +100,58 @@
       "opens_with": "Ask what breaks first if they take two weeks off. Do not pitch until they have described it.",
       "proof": "mechanism",
       "disqualify_if": ["professional management already in seat"]
+    }
+  ],
+
+  "builds_rule": "Menu items to DISCUSS on a free call or inside the Diagnostic. Auctus has zero clients: none of these has been delivered, so none may be described as delivered work, a case study or a result -- on a call, on the site or in a post. Source: os/auctus/course/APPLY-TO-AUCTUS.md (2026-10-16).",
+  "builds": [
+    {
+      "id": "response-time-meter",
+      "name": "Response-time meter",
+      "outcome": "revenue",
+      "fits_under": ["response-time"],
+      "what": "Every inbound lead gets a received time and a first-touch time; the meter reports minutes between, per rep, per hour of day and weekday, plus the leads nobody touched. No CRM change.",
+      "week_one_number": "Median and p90 minutes to first touch, and % answered inside 5 and 60 minutes.",
+      "tooling": "bin/auctus/response_meter.py (exhibit kit; runs on the prospect's own export)",
+      "status": "menu-only",
+      "delivered": false
+    },
+    {
+      "id": "weekly-numbers-brief",
+      "name": "Weekly numbers brief",
+      "outcome": "time+revenue",
+      "fits_under": ["single-view"],
+      "what": "One Friday page from read-only pulls: ad spend, cost per lead, booked, won, cash in. Read scopes only (e.g. a Meta system-user token with read permissions).",
+      "status": "menu-only",
+      "delivered": false
+    },
+    {
+      "id": "spend-audit",
+      "name": "Spend and subscription audit",
+      "outcome": "cost",
+      "fits_under": ["single-view", "founder-bottleneck"],
+      "what": "Vendor invoices and subscription receipts from an inbox export into one sheet: duplicates, idle seats, price rises, then a build-vs-buy test per tool.",
+      "status": "menu-only",
+      "delivered": false
+    },
+    {
+      "id": "ask-our-sops",
+      "name": "Ask-our-SOPs assistant",
+      "outcome": "time",
+      "fits_under": ["founder-bottleneck"],
+      "what": "Internal Q&A over the firm's own documents and recorded trainings, answering with a cite back to the source. Staff-facing only, never customer-facing.",
+      "gate": "ultron audits before any client document goes in.",
+      "status": "menu-only",
+      "delivered": false
+    },
+    {
+      "id": "quote-followup-drafts",
+      "name": "Quote follow-up drafts",
+      "outcome": "revenue",
+      "fits_under": ["response-time"],
+      "what": "Quotes with no reply after N days get a follow-up drafted in the owner's voice and queued for the owner to send. Draft-only by design.",
+      "status": "menu-only",
+      "delivered": false
     }
   ]
 }

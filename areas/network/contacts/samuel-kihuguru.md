@@ -24,6 +24,7 @@ channel_source: "Kenneth's own LinkedIn data export, Invitations.csv inviteeProf
 source_urls:
   - https://www.shu.edu/business/news/improving-supply-chain-management-with-data-science.html
   - https://api.brokercheck.finra.org/search/individual/7632576?wt=json
+crm: st
 ---
 
 # Samuel Kihuguru
@@ -42,7 +43,7 @@ source_urls:
 
 Seton Hall's 2022 piece covers his supply-chain data science program, built under Prof. Orenstein, which won an undergraduate research award. He still collaborates with her research group. He went from that into public finance products at JPMorgan. Same major family as Kenneth (Mathematical Finance at Stillman). Hook rung 1, shared affiliation. Seat honesty: this is a data seat in public finance, not a trading desk. He's an internal-referral name at JPMorgan, not a desk voice.
 
-## Draft: works as a connection note OR a first message. Send Thu 2026-10-15.
+## Draft (retired 2026-10-15, superseded by the call-ask draft below): works as a connection note OR a first message. Send Thu 2026-10-15.
 
 > Hey Samuel, Seton Hall's 2022 piece on your supply-chain data work with Prof. Orenstein is how I found you. I'm in your program, Math Finance, as a sophomore. How did that data work lead you to public finance products at JPMorgan?
 
@@ -54,3 +55,20 @@ Seton Hall's 2022 piece covers his supply-chain data science program, built unde
 ## Touchpoints
 - 2026-04-08: Kenneth sent a LinkedIn invitation with no note. Not accepted as of the 09-06 export.
 - 2026-10-10: Sourced by extro (10-06 retry pass) from pirate's `recruiting-2027` handoff. FINRA re-read live. Draft above. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): the note now ends in a 10-minute call ask (Tue 10/20 or Wed 10/21). Old draft retired, not deleted. Still gated on the April invite: check the profile 10-15; send only as a message once he accepts, or as a new connection note if the invite lapsed. Gate analyst: SEND. Nothing sent.
+
+## Draft - call ask, LinkedIn note or message, 2026-10-15 (send on accept)
+
+**Channel:** LinkedIn. Same three cases as the retired draft: "Message" = send as a message; "Pending" = do nothing until he accepts; "Connect" = new request with this as the note. Under 300 characters, so it fits either.
+**Last real exchange on file:** 2026-04-08, Kenneth sent an invitation with no note. Not accepted as of the 09-06 export. No message either way.
+
+```
+Hey Samuel, Seton Hall's 2022 piece on your supply-chain data work with Prof. Orenstein is how I found you. I'm a Math Finance sophomore in your program. Could I call you for 10 minutes Tue 10/20 or Wed 10/21 on how that data work led to public finance at JPMorgan?
+```
+
+*Length (len(), 2026-10-15):* 265 characters, 50 words.
+*Gate, 2026-10-15 (score.py --level analyst): MASS 30 / SIGNAL 84 / boilerplate 0% / SEND.*
+Call days are tied to send date 2026-10-15. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+**Follow-up:** Connected with no reply in 14 days: one line with the FOMC model's next-meeting call, then stop.
+NOT SENDABLE TODAY unless the profile shows "Message" or "Connect". Class year is derived, never printed.
+After sending: `py -3 bin/network/mark_sent.py samuel-kihuguru` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).

@@ -196,6 +196,14 @@ def run(rid, waits):
     if meta.get("status") not in ("spec", "render_failed"):
         print("render: %s is status %r; only an accepted spec (or a failed render) renders" % (rid, meta.get("status")))
         return 2
+    lane_cfg = (cfg["brands"].get(meta.get("brand"), {}).get("lanes") or {}).get(meta.get("lane")) or {}
+    if not lane_cfg.get("studio_renders"):
+        # Kenneth 2026-10-14 rejected the studio's Alt. Ego reels: "they look like auctus".
+        # Alt. Ego renders in os/altego/reels (PRISM); the studio drafts and gates copy only.
+        print("render: REFUSED - %s/%s is draft-only in studio.json (%s). The accepted spec is the hand-off."
+              % (meta.get("brand"), meta.get("lane"), lane_cfg.get("why_no_render") or "studio_renders is false"))
+        L.append_event("render", id=rid, ok=False, why="lane is draft-only")
+        return 2
 
     ok, why = guards(cfg, waits)
     if not ok:

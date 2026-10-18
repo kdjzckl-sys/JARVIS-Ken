@@ -93,16 +93,38 @@ and says nothing about remote days is `in-person`. A posting that states some re
 Silent or contradictory is `unverified`.
 
 **Open conflicts, stated rather than resolved silently (2026-10-13):**
-- **Insight programs.** Four of the five queue items on 2026-10-13 (PGIM, Citi Early ID, TD, MS Early
-  Insights) are S&T insight programs that state no pay. Under rule 1 they stay as `unverified` rows and
-  never count toward the split. They are also the only S&T door the 2026-10-11 Track gate leaves open
-  this cycle. Whether insight programs are exempt from the paid rule (they are recruiting events, not
-  jobs) is Kenneth's call. Until he makes it, they keep their queue slots on deadline and count as
-  unverified.
+- **Insight programs: RESOLVED 2026-10-16.** Kenneth: *"unpaid is fine for insights"*. Insight /
+  early-ID / spring-week programs (as `track_gate.is_insight` reads them) are exempt from the paid
+  rule, and they count toward the 50/25/25 split whatever their pay. Internships and summer-analyst
+  seats stay paid-only. A competition is not an insight program (SIG Predictions Cup stays killed).
 - **The 5-item queue cap** (Apply-queue rules below) is unchanged. Volume is served by more packets in
   `drafts/` for Kenneth to send; the action file still shows five. Raising the cap is Kenneth's call.
-- **Enforcement is manual for now.** `queue_query.py` does not yet read `pay` or `work_mode`. Until it
-  does, hunter applies the split by hand and reports it every pass.
+- **Enforcement is code as of 2026-10-16:** `bin/career/seat_gate.py` (below). `seat_gate.split()`
+  computes the split; hunter still reports it every pass.
+
+---
+
+## Seat gate: NY only (standing rule, 2026-10-16)
+
+Kenneth, verbatim (2026-10-16): *"ok I'm only looking at NY, unpaid is fine for insights"*.
+
+- **An in-person or hybrid seat counts only in the NYC metro:** the five boroughs, plus Jersey City
+  and Hoboken (they commute as NYC). **Remote stays eligible**, because remote isn't a location.
+  On-campus roles with no commute count as remote.
+- **ASK, never kill:** Stamford, Greenwich, Rowayton and Westport CT, Westchester (White Plains) and
+  Long Island. Hold them at `watch` with `seat: ask` until Kenneth rules.
+- **Multi-office postings** pass only if New York is a choosable office. `seat_note:` and the packet
+  say "select New York".
+- **Read the city from the posting itself**, never from the firm's HQ. On 10-16, DV Trading (a Chicago
+  firm) and Garda (Wayzata HQ) both had New York seats and were kept. Group One's New York office was
+  not its seat (CBOE floor, Chicago), so it was killed.
+- **A seat outside the metro is `killed`**, with `drop_reason: "location (Kenneth 10-16, NY only): ..."`.
+  The file and packet stay as history. Applied and interviewing roles are not gated.
+- **Field:** `seat: nyc | remote | ask | out | unverified` plus `seat_note:` (the posting's words).
+  `bin/career/seat_gate.py --check` fails on a live role with no seat, a live `out`, an `ask` or
+  `unverified` at `open`, a `nyc`/`remote` tag the `location:` text contradicts, and a live unpaid
+  non-insight role. `queue_query.py --check` runs it, and `undated.py` and `drafts.py` skip anything
+  it blocks. Tests: `py bin/career/test_seat_gate.py`.
 
 ---
 
@@ -118,6 +140,8 @@ term: <Summer 2027 | Fall 2026 | Academic year 2026-27 | rolling>
 class_years: <as stated, or "stated: none">
 eligible: yes | no | unclear      # for KENNETH, THIS cycle
 location: <city / remote / hybrid>
+seat: nyc | remote | ask | out | unverified   # Seat gate, 2026-10-16 (NY only)
+seat_note: ""                      # the posting's own words for the city; "select New York" if multi-office
 work_mode: remote | hybrid | in-person | unverified   # Pay + work-mode split, 2026-10-13
 pay: paid | unpaid | unverified    # unverified = keep the row, exclude it from the 50/25/25 count
 pay_note: ""                       # the posting's own pay words, or "stated: none"

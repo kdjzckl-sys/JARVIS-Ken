@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-04
 first_touch: ""
-planned_first_touch: 2026-09-03
+planned_first_touch: 2026-10-26
 last_touch: ""
-next_touch: 2026-09-03
+next_touch: 2026-10-26
 priority: high
 pirate_overlap: false
 email: ""
@@ -32,6 +32,7 @@ source_urls:
 headline: "CooperNeff convert arb to the Palisade book"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Michael Chizmar
@@ -105,8 +106,9 @@ sourced from 2026-08-04 forward is staged inside August or September.**
 - 2026-08-04 — Sourced by extro from Palisade Capital Management's own team bio page. No contact yet.
 - 2026-08-06 — **Seat re-verified, UNCHANGED.** `palisadecapital.com/people/michael-chizmar` retrieved; title verbatim **"Vice President, Convertible Strategies"** — matches the recorded seat exactly. Bio confirms he is responsible for all convertible securities trading, joined Palisade 2006, prior BNP Paribas/CooperNeff — **which independently corroborates the draft's CooperNeff-to-Palisade career arc.** ⚠ **Retrieval note for future passes: `www.palisadecapital.com` fails TLS** (cert altnames cover only the apex, `adv.` and `crs.`). **Use the apex domain with no `www` or the fetch dies before HTTP.**
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. Bio page confirms title, no email; EDGAR 0. flast@palcap.com confirmed on live palisadecapital.com/contact (chenderson@, achase@, ccarpenter@, lsalvo@).
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/29 or Wed 11/4). Old draft retired, not deleted. Send 2026-09-03 -> 2026-10-26. Gate: SEND. Nothing sent.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-03)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-03)
 
 > **RE-DATED 2026-08-31** from 2026-08-18, thirteen days unexecuted. **The note body is
 > unchanged and needed no change** — its hook is his own career arc (CooperNeff convert
@@ -149,6 +151,26 @@ student, not a mass mailing.
 between Fort Lee and South Orange, not a claim to have visited. Do not upgrade it
 to "I've been by the office."
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-26)
+
+**Channel:** LinkedIn connection note to the verified profile in frontmatter. Kenneth sends it by hand.
+
+```
+Hey Michael, you went from junior trader in CooperNeff's convert arb group to running Palisade's convert trading. Converts are the one desk where the math I'm taking is the job. Seton Hall sophomore, Math Finance. Could we talk 10 minutes Thu 10/29 or Wed 11/4 on what the math didn't cover?
+```
+
+*Length (len(), 2026-10-15):* 291 characters, 49 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level vp, 2026-10-15):* MASS 30 / SIGNAL 84 / boilerplate 0% scored alone, 24% across this pass's 27-draft batch / SEND. The COST note is the 10-minute call ask itself, which is the point of this rewrite.
+
+Call days are tied to send date 2026-10-26. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Palisade stays one door (Mashia is next, not parallel). Do not inflate his title; he is a VP.
+
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
+
+After sending: `py -3 bin/network/mark_sent.py michael-chizmar`. A reply or booked call: `py -3 bin/network/mark_reply.py michael-chizmar [--booked]`.
+
 ## Follow-up trigger
 
 **If he accepts but has not replied by 2026-10-01** (4 weeks), send one DM
@@ -176,7 +198,7 @@ update on something he suggested, never a new ask.
 
 > **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `vp` from the title ALREADY verified in this file — no new guess, no new source. Reason: "Vice President, Convertible Strategies" is a plain VP-band seat: no Head-of, Chief, Partner or desk-head component. See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** CooperNeff convert arb to the Palisade book
 

@@ -10,9 +10,10 @@ how_met: cold
 status: cold
 sourced: 2026-08-27
 first_touch: ""
-planned_first_touch: 2026-10-15
+planned_first_touch: 2026-10-16
 last_touch: ""
-next_touch: 2026-10-15
+next_touch: 2026-10-16
+crm: st
 priority: medium
 pirate_overlap: false
 email: hitesh@bestexresearch.com
@@ -100,8 +101,9 @@ it. There is no other currency available and the draft does not invent one.
 ## Touchpoints
 
 - 2026-08-27 — Sourced by extro. Seat **"Founder & CEO"** verbatim from the firm's own page and independently confirmed on MarketsWiki. Prior roles (AQR global trading desk, ITG algorithmic trading business) recorded from the firm's about page. All five gate fields pass. ⛔ **Channel not retrieved — unstaged deliberately** (`next_touch: ""`). No contact.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/20 or Wed 10/21). Old draft retired, not deleted. Send 2026-10-15 -> 2026-10-16. Gate: REWRITE, md call ask HELD (levels.json unratified). Nothing sent.
 
-## Draft - first touch (personalized batch, 2026-09-22)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (personalized batch, 2026-09-22)
 
 **Subject:** Computer science first, finance second
 
@@ -120,6 +122,33 @@ Did the engineering training do work at AQR that a finance degree would not have
 ```
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+
+## Draft - call ask, email, 2026-10-15 (send 2026-10-16)
+
+**Subject:** Computer science first, finance second
+
+Same hook (his firm's About page: CS degree, NYU finance MBA, AQR global trading desk, founded BestEx). The one-line question is now the topic of the call. No paper attributed to him, no Auctus pitch (quarantine above). Address `hitesh@bestexresearch.com` is first-party (BestEx's own 2020 SEC NMS II comment letter, `email_source`).
+
+```
+Hey Hitesh,
+
+Computer science in India, an NYU finance MBA, AQR's global trading desk, then BestEx Research. The engineering came first, and everything after it looks downstream of that order.
+
+I'm doing the reverse: Math Finance at Seton Hall while building two AI systems on the side.
+
+Is a 10-minute call possible for you Tue 10/20 or Wed 10/21? I'd ask whether the engineering training did work at AQR that a finance degree would not have.
+
+Best regards,
+Kenneth Lionel
+```
+
+Signature block empty (st-emails.json signature would print the name twice).
+
+*Length (len(), 2026-10-15):* 473 characters, 80 words.
+
+*Gate (score.py --level md, 2026-10-15):* MASS 35 / SIGNAL 54 / boilerplate 0% (batch of 24 in this pass: 9%) / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.
+
+Call days are tied to send date 2026-10-16. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. The 2026-09-28 Gmail draft holds the OLD copy; replace it in place, never send both.
 
 ## Follow-up trigger
 

@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Real business data and anything generated from it
+data/private/
+drafts/*
+!drafts/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# Tool state
+.codex/
+.gemini/tmp/
+node_modules/
+.DS_Store

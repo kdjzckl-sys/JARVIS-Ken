@@ -25,7 +25,7 @@ CHROME = next(p for p in (
 DECKS = {
     "nasdaq": ("Unity-Trendsetters-Markets-Half-Day-Sponsorship.pdf", 4),
     "la": ("Unity-Trendsetters-LA-Sponsorship.pdf", 4),
-    "journey-sponsor": ("Unity-x-Seton-Hall-The-Journey-Sponsorship.pdf", 4),
+    "journey-sponsor": ("Unity-x-Seton-Hall-The-Journey-Sponsorship.pdf", 5),  # p5 = benefit matrix (2026-10-16)
     "journey-students": ("Unity-x-Seton-Hall-The-Journey-Student-Program.pdf", 2),
 }
 

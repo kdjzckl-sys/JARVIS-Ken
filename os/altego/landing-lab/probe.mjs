@@ -61,7 +61,8 @@ function measure() {
   const smallTargets = targets.filter(t => t.h < 44 || t.w < 44);
 
   // CTA above the fold
-  const cta = document.querySelector('.btn-primary');
+  // [data-ae-cta="hero"] = the simple landing (2026-10-16); .btn-primary = the long page before it.
+  const cta = document.querySelector('[data-ae-cta="hero"]') || document.querySelector('.btn-primary');
   const ctaBox = cta && cta.getBoundingClientRect();
 
   // Brand

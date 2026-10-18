@@ -1,0 +1,31 @@
+---
+title: Long-Horizon Terminal Evaluation
+type: concept
+created: 2026-10-15
+last_updated: 2026-10-15
+sources: [2026-10-15-long-horizon-terminal-bench-testing-the-limits-of-agents-on]
+tags: [ai-evaluation, benchmarking, long-horizon, dense-rewards, terminal-agents]
+status: stub
+---
+
+# Long-Horizon Terminal Evaluation
+
+Evaluation methodology for AI agents on long-horizon terminal tasks — tasks requiring hundreds of episodes and minutes-to-hours of execution that stress long-horizon planning, long-context management, and iterative debugging rather than one-shot problem solving.
+
+## Key distinction from short-horizon benchmarks
+
+Prior terminal benchmarks focus on simple problems that finish within minutes and are evaluated by final outcome only. This produces sparse reward signals that cannot distinguish whether an agent made meaningful progress before failing.
+
+Long-horizon terminal evaluation uses dense intermediate rewards: tasks are decomposed into fine-grained graded subtasks, enabling partial credit. This captures not just whether an agent reaches the final goal but *how far* it progresses.
+
+## Founding source: Long-Horizon-Terminal-Bench (arXiv:2607.08964)
+
+46 tasks, 9 categories, 15 frontier models. Key result: best model 15.2% pass@1 at 0.95 threshold / 10.9% at perfect reward; mean across models 4.3% / 1.7%. Average per-task resource consumption: 9.9M tokens, 231 episodes, 85.3 minutes.
+
+## Connections
+
+[[agentic-evaluation]], [[eval-safety-gap]], [[auctus-systems-and-ops]]
+
+# TODO: source needed
+
+Additional sources comparing LH-TB against SWE-Bench Pro Verified (the other major terminal benchmark in this wiki cluster) would round out this page.

@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-24
 first_touch: ""
-planned_first_touch: 2026-09-02
+planned_first_touch: 2026-10-27
 last_touch: ""
-next_touch: 2026-09-02
+next_touch: 2026-10-27
 priority: high
 pirate_overlap: false
 email: ""
@@ -29,6 +29,7 @@ email_source: ""
 email_verified: ""
 source_urls:
   - https://www.munibondclubny.org/Board-of-Governors
+crm: st
 ---
 
 # Nicolle Brescia
@@ -111,7 +112,7 @@ undergraduate can be useful at.* **No referral, no resume, no meeting.**
 `s-and-t` — 4–8 weeks. **One follow-up maximum.** If she answers with a real
 programme, this converts into an event rhythm and stops being a cadence problem.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-02)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-02)
 
 **Channel:** LinkedIn connection request with note. **291 characters** (limit 300)
 — **counted from the string with `len()` before this number was written down**, per
@@ -147,6 +148,20 @@ meeting, no introduction, no referral. **Fair, and unusually cheap for her.**
 no attendance at any club event, and does not say the club has a student programme
 — it asks whether one exists. **Every one of those restraints is deliberate.**
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-27)
+
+```
+Hey Nicolle, you chair education and networking programs for the Muni Bond Club of New York. I'm a Stillman sophomore studying Mathematical Finance. Could I take 10 minutes by phone Wed 11/4 or Thu 11/5 to ask whether an undergraduate can be useful at any of those programs?
+```
+
+*Length (len(), 2026-10-15):* 274 characters, 48 words. Connection note limit 300.
+
+*Gate (score.py --level md, 2026-10-15):* MASS 32 / SIGNAL 46 / boilerplate 0% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.
+
+Call days are tied to send date 2026-10-27. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** md: HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. Her published remit is education and networking, so a call is closer to her job than to an MD favour; that is the ratification argument. Confirm the club officer slate still lists her before sending.
+
 ## Follow-up trigger
 
 **If she accepts but has not replied 4 weeks after the note goes out**, send one DM
@@ -168,6 +183,7 @@ he actually did about it, never a new ask.
 
 - 2026-08-24 — Sourced by extro from the Municipal Bond Club of New York's own Board of Governors page. **The page was re-retrieved directly by extro to settle whether the printed titles were club offices or firm job titles — they are club offices**, which corrected the sourcing pass's reading and prevented a fabricated firm seat entering the CRM. All five gate fields pass; channel retrieved (published direct line). Staged 2026-09-02. No contact.
 - 2026-09-29 — **Data-error fix.** Frontmatter `channel:` read `phone`, contradicting this file's own §CHANNEL section, which has said since 08-24 that the primary channel is a LinkedIn connection note and the retrieved phone number is a post-reply fallback only. Corrected `channel:` to `linkedin` to match the draft that was already written and staged. No new research, no field re-verified, no draft text changed — a metadata/prose mismatch flagged by the 2026-09-25 rollup (READ FIRST 57, class-5 "cadence/data error") and left unfixed until now.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-09-02 -> 2026-10-27. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
 ## Notes
 

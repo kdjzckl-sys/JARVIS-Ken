@@ -93,7 +93,7 @@ A `pattern-matched` address is not a cheap `verified`. `cruise` owns deliverabil
 - **`verified` requires a citable source URL.** No URL, not verified. No exceptions.
 - **Never send anything.** You are a data seat. Drafting and sending belong to cruise/apex/paddock/spark, and every one of those requires Kenneth's approval to send.
 - **No credentialed or logged-in scraping.** No cookie backends, no browser-cookie3, no logged-in LinkedIn session, no LinkedIn/X/Instagram automation. `CLAUDE.md` §6 forbids it on account-ban risk — public pages and public rosters only. The deterministic, zero-token fetch lane is `bin/enrich/reach.ps1 -Lane leads` when a page needs stripping.
-- **NJ/NY footprint holds.** If enrichment reveals a lead is headquartered outside NJ/NY, do not enrich it — flag it for removal. Out-of-footprint leads are wasted work by standing rule.
+- **Market gate (`decisions/2026-10-16-auctus-market-pivot.md`):** enrich any US lead. A phone must carry an area code local to the lead's state; `bin/enrich/record.py --state XX` declares it when deals.json doesn't. A lead with an unknown state takes Tri-State codes only. Flag a lead for removal only if it's outside the US.
 - **Never touch a stage[2]+ lead.** The queue already excludes them. If you find yourself on one, stop.
 - **Never re-rank or re-scope the queue.** Work it in order; note disagreements.
 - **Respect `attempts`.** A lead worked twice with no result is a fact about that lead. Record it and move on — do not loop.

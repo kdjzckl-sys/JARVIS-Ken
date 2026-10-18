@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-26
 first_touch: ""
-planned_first_touch: 2026-09-29
+planned_first_touch: 2026-10-23
 last_touch: ""
-next_touch: 2026-09-29
+next_touch: 2026-10-23
 priority: high
 pirate_overlap: false
 email: ""
@@ -33,6 +33,7 @@ source_urls:
 headline: "Creation baskets, ahead of FIX Americas on Oct 29"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-10-08"
+crm: st
 ---
 
 # Kimberly Russell
@@ -104,8 +105,9 @@ replies, the second touch is another question, not an ask. The ask lives in 2027
 - 2026-09-30 — **CURRENCY CHECK: STILL-CURRENT seat, STALE SELF-DESCRIPTION fixed.** FINRA BrokerCheck CRD 5366638, Active, State Street Global Advisors Funds Distributors, LLC (New York). The draft called Kenneth a 'freshman' (wrong since September) and spent characters on a sprinter/lacrosse clause (hobby hooks: 0/27 in the S&T hook-yield read). Now 'Seton Hall sophomore, math finance.' Note is 252 chars. FIX Americas 10-29 hook still live.
 - 2026-08-26 — Sourced. Seat re-retrieved first-party by extro on the conference's own speaker page; event date confirmed independently against the event page and its schema.org `startDate`. Channel unresolved and deliberately not inferred. Staged 2026-09-29. No contact made.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. ssga.com bio no email; EDGAR 0. Only role mailboxes seen on statestreet.com; named-person flast samples (mkingsley@, ewarfield@) are snippet leads only (Business Wire 403). krussell@ has no first-party named sample.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Wed 11/4). Old draft retired, not deleted. Send 2026-09-29 -> 2026-10-23. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-29)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-29)
 
 **Channel: LinkedIn connection note. 281 characters** — derived with `len()` against the
 literal string below on 2026-08-26, before this number was typed.
@@ -136,7 +138,29 @@ the event than before it.
 >
 > Kenneth
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-23)
+
+**Channel:** LinkedIn connection note to the verified profile in frontmatter (linkedin.com/in/kimberlykraemer/). Kenneth sends it by hand.
+
+```
+Hey Kimberly, you run market structure strategy on State Street's ETF capital markets team. Most of what I read at Seton Hall (Math Finance, sophomore) treats the creation basket as a formality. Would 10 minutes by phone Tue 10/27 or Wed 11/4 work, on what outsiders get wrong about pricing one?
+```
+
+*Length (len(), 2026-10-15):* 295 characters, 49 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level md, 2026-10-15):* MASS 30 / SIGNAL 54 / boilerplate 0% scored alone, 12% across this pass's 27-draft batch / REWRITE.
+
+**HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.**
+
+Call days are tied to send date 2026-10-23. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** The FIX Americas clause is dropped per this file's own rule (send slipped past 10-20). Call days avoid Thu 10/29, her FIX Americas day, so the pair is Tue 10/27 or Wed 11/4 (deviation from the schedule pair). Her printed title is 'VP, ETF Capital Markets & Head of Market Structure Strategy' while tier is md: if Kenneth re-tiers her vp, the gate clears the call ask. Do not mention STA committees.
+
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
+
+After sending: `py -3 bin/network/mark_sent.py kimberly-russell`. A reply or booked call: `py -3 bin/network/mark_reply.py kimberly-russell [--booked]`.
+
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Creation baskets, ahead of FIX Americas on Oct 29
 

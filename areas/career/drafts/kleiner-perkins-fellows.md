@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 72
 closes: 2027-01-31
-days_left: 109
+days_left: 107
 apply_url: https://jobs.ashbyhq.com/kleinerperkinsfellows/ae095fcc-c38e-4c41-814d-b562f05fa776
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/kleiner-perkins-fellows.md
-generated: 2026-10-14
+generated: 2026-10-16
 review: pending
 reviewed_on: ""
 submitted: ""

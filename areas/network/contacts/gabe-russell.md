@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-04
 first_touch: ""
-planned_first_touch: 2026-09-11
+planned_first_touch: 2026-10-26
 last_touch: ""
-next_touch: 2026-09-11
+next_touch: 2026-10-26
 priority: high
 pirate_overlap: false
 email: grussell@roberts-ryan.com
@@ -34,6 +34,7 @@ source_urls:
 headline: "Sociology into equity research"
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Gabe Russell
@@ -72,7 +73,7 @@ referral asked.
 `s-and-t` — 4–8 weeks, never faster. One follow-up maximum. If he replies,
 convert to a coffee — Red Bank is 50 minutes from campus, New York is a train.
 
-## Draft - first touch (personalized batch, 2026-09-22)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (personalized batch, 2026-09-22)
 
 **Subject:** Sociology into equity research
 
@@ -92,6 +93,39 @@ I am a sophomore at Seton Hall and I covered 10 names on our student fund. One l
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
+## Draft - call ask, email, 2026-10-15 (send 2026-10-26)
+
+**Channel:** Email to grussell@roberts-ryan.com (his own bio page), from Kenneth's Seton Hall address. Kenneth sends it by hand.
+
+**Subject:** Sociology into equity research
+
+```
+Hey Gabe,
+
+Your Roberts & Ryan page has you coming in through the firm's internship program, with a Columbia sociology degree, and now working as a research analyst.
+
+I'm a Math Finance sophomore at Seton Hall who covered 10 names on our student fund, and I keep hearing the quant training is the whole job.
+
+Could I call for 10 minutes Thu 10/29 or Wed 11/4 on whether the sociology changed how you read a management team?
+
+Best regards,
+Kenneth Lionel
+```
+
+Signature block empty (st-emails.json signature would print the name twice).
+
+*Length (len(), 2026-10-15):* 453 characters, 75 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level analyst, 2026-10-15):* MASS 29 / SIGNAL 84 / boilerplate 0% scored alone, 18% across this pass's 27-draft batch / SEND. The COST note is the 10-minute call ask itself, which is the point of this rewrite.
+
+Call days are tied to send date 2026-10-26. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** grussell@roberts-ryan.com is printed on his own bio page. Do not use the veteran-owned identity as a hook. christopher-hannon stays blocked_by this file.
+
+**Follow-up:** The send-relative trigger already in this file stands (it counts from the actual send).
+
+After sending: `py -3 bin/network/mark_sent.py gabe-russell`. A reply or booked call: `py -3 bin/network/mark_reply.py gabe-russell [--booked]`.
+
 ## Follow-up trigger
 
 **If no reply 30 days after send** (the email itself promises "once in a month"),
@@ -110,6 +144,7 @@ question.
 - 2026-09-30 — Currency check (daily pass): STILL-CURRENT. FINRA BrokerCheck public API: Gabriel Russell CRD 8132503, Active, Roberts & Ryan. Draft sends as written; still the R&R door ahead of john-panin.
 
 - 2026-09-04 — Sourced by extro from the firm's team page and his own bio page (both first-party, retrieved today). All five gate fields pass; channel solved by a published email, nothing guessed. Email drafted, 128 words, staged 2026-09-11, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/29 or Wed 11/4). Old draft retired, not deleted. Send 2026-09-11 -> 2026-10-26. Gate: SEND. Nothing sent.
 
 ## Notes
 

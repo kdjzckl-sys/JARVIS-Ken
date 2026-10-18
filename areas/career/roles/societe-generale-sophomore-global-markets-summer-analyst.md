@@ -7,6 +7,8 @@ term: "Summer 2027 edition (closed); Summer 2028 edition expected"
 class_years: "First-party SocGen Americas summer-analyst page states no eligibility. Aggregator/snippet only (not a source): 'graduation date between December 2027 and June 2028… current sophomores are eligible to apply' = class of 2028."
 eligible: "no"
 location: "New York, NY"
+seat: nyc
+seat_note: "New York, NY"
 opens: ""
 closes: ""
 date_confidence: "estimated"
@@ -42,3 +44,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 
 ## Log
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Watch, revisit 2026-12-15 for the Summer 2028 sophomore GM SA req.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).

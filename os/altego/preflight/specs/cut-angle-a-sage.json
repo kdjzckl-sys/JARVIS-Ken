@@ -1,0 +1,40 @@
+{
+ "id": "cut-angle-a-sage",
+ "kind": "cut",
+ "account": "altdotego",
+ "title": "LEDGER #13 angle A sage (//shipone)",
+ "media": "os/altego/reels/2026-10-14-angle-a-sage/angle-a-sage_1080x1920.mp4",
+ "derive": {
+  "scene_mjs": "os/altego/reels/2026-10-14-angle-a-sage/build/scene.mjs",
+  "timeline_json": "os/altego/reels/2026-10-14-angle-a-sage/out/timeline.json"
+ },
+ "labels": {
+  "shows_product": false,
+  "format_sc": "meme",
+  "format_sr": "motion_graphic",
+  "text_style": "tiktok_native",
+  "human": "none",
+  "face_first_second": false,
+  "founder_on_camera": false,
+  "on_screen_text": true,
+  "trend_audio": false,
+  "audio_mode": "music_or_unknown",
+  "transition": "hard_cut",
+  "cta_sc": "link_in_bio",
+  "cta_sr": "other",
+  "text_place": "center",
+  "hook_sc": "meme_text",
+  "hook_type": "identity",
+  "caption": "Sages don't need more input. They need one applied answer.\n38 saved. 0 shipped. Pick one this week and ship it.\nTake the free read. It names your archetype. Link in bio.\n(//shipone)"
+ },
+ "house": {
+  "end_card": "link_in_bio",
+  "footage": "synthetic (CSS render + original synthesized audio)",
+  "cta_link": "bio",
+  "notes": [
+   "phone mock of a generic saved-for-later list, then the Sage archetype + Seeker pathway cards in the reel family's type; no real app capture, so shows_product=false (judgment call)",
+   "caption body from caption.md (the native-caption hook is frame 1, derived from scene.mjs)"
+  ]
+ },
+ "label_source": "labels declared by ferrari 2026-10-16 from build source + LEDGER rows 13-15 + caption.md; judgment calls, same vocab as the labs"
+}

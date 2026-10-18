@@ -33,6 +33,7 @@ blocked_by: ""
 headline: "Seton Hall sophomore - BBVA's New York securitization hub"
 source_urls:
   - https://www.bbvacib.com/insights/news/bbva-cib-bolsters-new-york-securitization-hub-with-new-hires-expanding-product-depth-and-client-coverage/
+crm: st
 ---
 # Jaykumar Shiyani
 
@@ -116,6 +117,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 
 - 2026-10-06: Sourced from BBVA CIB release 2025-04-23. Address not found; pattern held. Nothing sent.
 - 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-29. Nothing sent.
+- 2026-10-15 — Call-push check (OUTCRY dispatch): draft already asks for a call (15 minutes Mon 11/9 or Wed 11/11, after 4pm ET); text unchanged. Send 2026-10-29 -> 2026-10-29. Gate (score.py --level associate, 2026-10-15): MASS 25 / SIGNAL 76 / boilerplate 0% / SEND. Still HELD on the address (pattern only). Nothing sent.
 
 ## Notes
 

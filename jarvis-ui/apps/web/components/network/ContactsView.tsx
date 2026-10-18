@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { NetworkSnapshot } from "@/lib/network";
+import type { ContactView, NetworkSnapshot } from "@/lib/network";
+import { crmLabel as labelFor } from "./crm";
 import { Badge, EmptyState, Icon } from "./ds";
 import { laneMeta, laneRank, whenLabel } from "./lane";
 
@@ -21,9 +22,17 @@ import { laneMeta, laneRank, whenLabel } from "./lane";
 export function ContactsView({
   snapshot,
   onOpen,
+  also = [],
+  crmLabel = "",
 }: {
+  /** Already scoped to ONE CRM by the shell. */
   snapshot: NetworkSnapshot;
   onOpen: (slug: string) => void;
+  /** Contacts whose primary CRM is elsewhere but are tagged as relevant here.
+   *  Listed below the roster for reference only — they are worked in their
+   *  primary CRM's queue, never this one, so nobody gets touched twice. */
+  also?: ContactView[];
+  crmLabel?: string;
 }) {
   const [query, setQuery] = useState("");
 
@@ -94,7 +103,12 @@ export function ContactsView({
       </div>
 
       <div className="nx-scroll min-h-0 flex-1 overflow-y-auto">
-        {shown === 0 ? (
+        {snapshot.contacts.length === 0 ? (
+          <EmptyState title={`No contacts in ${crmLabel || "this CRM"} yet`}>
+            Nobody on file is assigned here. Assign contacts from Unclassified or from any contact
+            file&apos;s CRM section; extro writes <code>crm:</code> on every new contact.
+          </EmptyState>
+        ) : shown === 0 ? (
           <EmptyState title="No matches">Nothing in the roster matches that search.</EmptyState>
         ) : (
           groups.map(({ lane, list }) => {
@@ -191,6 +205,60 @@ export function ContactsView({
               </section>
             );
           })
+        )}
+
+        {also.length > 0 && (
+          <section>
+            <div
+              className="flex items-baseline gap-2.5 px-6 py-2.5"
+              style={{ background: "var(--nx-raised)", borderBottom: "1px solid var(--nx-line)" }}
+            >
+              <h3 className="nx-h3">Also tagged {crmLabel}</h3>
+              <span className="nx-meta nx-num">{also.length}</span>
+              <span className="nx-meta">
+                primary CRM is elsewhere — worked in that CRM&apos;s queue, listed here for reference
+              </span>
+            </div>
+            <table className="nx-table">
+              <colgroup>
+                <col style={{ width: "26%" }} />
+                <col />
+                <col style={{ width: 210 }} />
+              </colgroup>
+              <thead className="sr-only">
+                <tr>
+                  <th scope="col">Contact</th>
+                  <th scope="col">Seat</th>
+                  <th scope="col">Primary CRM</th>
+                </tr>
+              </thead>
+              <tbody>
+                {also.map((c) => (
+                  <tr key={c.slug}>
+                    <td>
+                      <button
+                        type="button"
+                        onClick={() => onOpen(c.slug)}
+                        className="block max-w-full truncate text-left hover:underline"
+                        style={{ color: "var(--nx-fg)", fontWeight: 500 }}
+                      >
+                        {c.name}
+                      </button>
+                      <span className="nx-meta block truncate">{c.firm || "no firm on file"}</span>
+                    </td>
+                    <td>
+                      <span className="block truncate" title={c.role}>
+                        {c.role || "—"}
+                      </span>
+                    </td>
+                    <td>
+                      <Badge>primary: {labelFor(c.crm.primary)}</Badge>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
         )}
       </div>
     </div>

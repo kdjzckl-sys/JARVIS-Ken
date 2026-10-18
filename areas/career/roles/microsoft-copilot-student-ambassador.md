@@ -7,6 +7,8 @@ term: Academic year 2026-27
 class_years: "stated: none — 'full-time student and a Copilot user enrolled at one of our affiliated four-year universities'"
 eligible: unclear
 location: Remote / on-campus
+seat: remote
+seat_note: "remote / on-campus"
 opens: 2026-06
 closes: rolling
 date_confidence: stated
@@ -67,3 +69,4 @@ None in CRM.
   microsoft.com. Scored 61 → `watch`. Eligibility held at `unclear`: the "affiliated four-year
   universities" list is unpublished and Seton Hall's status could not be confirmed. Flagged as
   potentially mutually exclusive with the OpenAI Campus Lead program.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (remote / on-campus).

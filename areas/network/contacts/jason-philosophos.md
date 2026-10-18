@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-05
 first_touch: ""
-planned_first_touch: 2026-09-24
+planned_first_touch: 2026-10-21
 last_touch: ""
-next_touch: 2026-09-24
+next_touch: 2026-10-21
 priority: high
 pirate_overlap: false
 email: ""
@@ -34,6 +34,7 @@ source_urls:
 headline: "Midwest and New York accounts, from 2005 on"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Jason Philosophos
@@ -76,7 +77,7 @@ he never left. No meeting requested, no resume attached, no referral asked.
 thread has warmth, the correct second move is a 15-minute call, not a second
 question by message.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-24)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-24)
 
 **291 characters**, re-derived with `len()` against the literal string below on
 2026-09-05 — not carried from any prior figure. **Limit 300.**
@@ -110,6 +111,26 @@ teams." Nothing is claimed about his education, his city, or his accounts.
 sends (Agudelo 09-21, Sirotkin and Distenfeld 09-23) — none at a research boutique,
 none junior-band, no shared circuit with Sidoti.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-21)
+
+**Channel:** LinkedIn connection note to the verified profile in frontmatter. Kenneth sends it by hand.
+
+```
+Hey Jason, Sidoti's page has you starting there in 2005 as an institutional salesman covering the Midwest and New York, and now heading institutional sales. I'm at Seton Hall, second year, Math Finance. Could we talk 10 minutes Tue 10/27 or Thu 10/29 about what year one actually was?
+```
+
+*Length (len(), 2026-10-15):* 284 characters, 47 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level vp, 2026-10-15):* MASS 30 / SIGNAL 84 / boilerplate 0% scored alone, 21% across this pass's 27-draft batch / SEND. The COST note is the 10-minute call ask itself, which is the point of this rewrite.
+
+Call days are tied to send date 2026-10-21. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Profile URL in frontmatter. Sidoti stays one door.
+
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
+
+After sending: `py -3 bin/network/mark_sent.py jason-philosophos`. A reply or booked call: `py -3 bin/network/mark_reply.py jason-philosophos [--booked]`.
+
 ## Follow-up trigger
 
 **If the request is accepted and he sends nothing within 7 days**, one short DM,
@@ -128,6 +149,7 @@ another question in the thread.
 
 - 2026-09-05 — Sourced by extro from the firm's own management page (first-party, retrieved today). All five gate fields pass. No email published; channel set to LinkedIn, nothing constructed. LinkedIn connection note drafted, 291 characters by `len()`, staged 2026-09-24. `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. sidoti.com/management raw HTML: bio present, no encoded email; /contact decoded 5 cfemail strings, all role/unnamed. flast@sidoti.com (mriddick@ 2022 8-K; hfischer@, Jdebono@ live).
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-24 -> 2026-10-21. Gate: SEND. Nothing sent.
 
 ## Notes
 
@@ -135,7 +157,7 @@ another question in the thread.
 - His page does not state his education, his age, his city, or which accounts he covers. **None of that may appear in a message.**
 - `portal.sidoti.com/analysts` is a client portal. It was not opened and is not a sourcing surface — do not re-run it on a future pass.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Midwest and New York accounts, from 2005 on
 

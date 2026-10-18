@@ -1,6 +1,7 @@
 ---
 name: Evgeny Gaevoy
 network: s-and-t
+crm: st
 tier: md
 entry: sourced
 role: Founder & CEO @ Wintermute
@@ -71,7 +72,7 @@ Strength A rather than S: it is a distinctive path plus a general statement, not
 
 The best-documented hiring philosophy in the cluster ("Lack of preparation ... are red flags"), and a New York trading desk that is hiring. The trade: Kenneth shows preparation in the one place Gaevoy made his career, market making, through something he built rather than something he read.
 
-## Draft — LinkedIn connection note (first touch)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — LinkedIn connection note (first touch)
 
 **Channel:** LinkedIn connection note. No email found. Confirm the profile still shows Wintermute founder and CEO before sending.
 
@@ -84,6 +85,21 @@ The best-documented hiring philosophy in the cluster ("Lack of preparation ... a
 > Hey Evgeny, you called ETF market making at Optiver very difficult, with many small things to account for. My sim found one: it mis-taught queue position until I added cancels. I'm a sophomore at Seton Hall majoring in Mathematical Finance. Which of those do you test new traders on first?
 
 289 characters by `len()`. Gate (`score.py --level md`, scored as a batch of 9 notes): MASS 12 / SIGNAL 74, SEND.
+
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-22)
+
+**Channel:** LinkedIn connection note, sent by hand. Same hook and sources as the retired draft above; the only change is the call ask (OUTCRY call push, 2026-10-15).
+
+```
+Hey Evgeny, you called ETF market making at Optiver very difficult, with many small things to account for. My sim found one: it mis-taught queue position until I added cancels. Seton Hall sophomore, Math Finance. Free Tue 10/27 or Thu 10/29 for 10 minutes on which you test traders on first?
+```
+
+*Length (len(), 2026-10-15):* 291 characters, 51 words. Under the 300-character connection-note cap; no sign-off fits.
+
+*Gate (score.py --level md, 2026-10-15, scored as one batch of the lane's 22 LinkedIn notes / 2 emails):* MASS 38 / SIGNAL 54 / boilerplate 18% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. The only other flag is the "10 min" cliche (and, where listed, its 15-minute cost), which comes with kenneth-t1's own 10-minute phone ask and is kept on purpose.
+
+Call days are tied to send date 2026-10-22. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
 
 ## Follow-up trigger
 
@@ -106,6 +122,8 @@ He is in London. A Tuesday call means a morning slot in New York.
 ## Touchpoints
 
 - 2026-10-09 — Sourced by extro (OUTCRY small-firm-2027 dispatch, ai-trading cluster). Nothing sent.
+
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-10-22 -> 2026-10-22. Gate: REWRITE (md call ask; HELD until Kenneth ratifies levels.json or sends with --no-gate). Nothing sent.
 
 ## Notes
 

@@ -10,9 +10,9 @@ how_met: school
 status: cold
 sourced: 2026-07-28
 first_touch: ""
-planned_first_touch: 2026-09-14
+planned_first_touch: 2026-10-23
 last_touch: ""
-next_touch: 2026-09-14
+next_touch: 2026-10-23
 priority: high
 pirate_overlap: true
 email: ""
@@ -32,6 +32,7 @@ source_urls:
 headline: "HSBC capital markets to BofA: a Stillman '29 question"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Alison Kruse
@@ -91,7 +92,7 @@ conversation, which converts a cold touch into a genuinely warm one.~~ Still
 true if a reply ever lands — see Follow-up trigger below — but it is not a
 precondition for writing the first-touch draft.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-14)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-14)
 
 **Channel:** LinkedIn connection request with note to
 `https://www.linkedin.com/in/alisonkruse` (verified, `channel_checked:
@@ -133,6 +134,26 @@ come verbatim off the SHU Alumni Board bio. Nothing about the Sustainable
 Banking Solutions Group's day-to-day (not a trading desk — see Notes below)
 is claimed in the message; the ask is about her path, not her current seat.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-23)
+
+**Channel:** LinkedIn connection note to linkedin.com/in/alisonkruse. Kenneth sends it by hand.
+
+```
+Hey Alison, you went from HSBC capital markets to Sustainable Banking Solutions at BofA, the NJ-school-to-markets path I'm trying to walk, and you sit on the SHU Alumni Board. Stillman sophomore, Math Finance. Could I call for 10 minutes Tue 10/27 or Thu 10/29 on how the HSBC years set that up?
+```
+
+*Length (len(), 2026-10-15):* 295 characters, 50 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level vp, 2026-10-15):* MASS 30 / SIGNAL 84 / boilerplate 0% scored alone, 24% across this pass's 27-draft batch / SEND. The COST note is the 10-minute call ask itself, which is the point of this rewrite.
+
+Call days are tied to send date 2026-10-23. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** pirate_overlap: confirm no Hall Street Fund speaker ask to her within 4 weeks of the send. Do not describe Sustainable Banking Solutions as a trading desk.
+
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
+
+After sending: `py -3 bin/network/mark_sent.py alison-kruse`. A reply or booked call: `py -3 bin/network/mark_reply.py alison-kruse [--booked]`.
+
 ## Follow-up trigger
 
 **If she accepts but doesn't reply within two weeks**, send one DM:
@@ -171,6 +192,7 @@ new contact — **this file already existed and was already overdue (`next_touch
 - 2026-09-10 — **Dedicated email hunt run and CLOSED NEGATIVE. No address is published anywhere reachable; none constructed.** Identity re-confirmed on two independent signals — SHU Alumni Board (`advancement.shu.edu/about/alumni-board.html`, "Alison Kruse '15 ... Director at Bank of America in the Sustainable Banking Solutions Group") and ICMA's 12th Annual Conference of the Principles speaker listing ("Director, Sustainable Solutions, Bank of America Securities"); FINRA CRD **6564015** resolves to Alison Jeanne Kruse at BofA Securities Inc., New York. **Surfaces checked and empty — do not re-run these:** ICMA both event pages (only `sustainabilitybonds@`/`events@`/`info@`/`education@icmagroup.org`), Future of Sustainable Investing 2023 speakers (`fsicon.com/2023-speakers` — the only address is a `user@domain.com` template placeholder), NYCEDC first-ever Green Bond release (she is quoted, no contacts block), SEC EDGAR full-text (hard zero, verified against a control term). `inbox: alumniboard@shu.edu` remains the only routed path and it reaches SHU, not her. Channel stays LinkedIn. No contact made.
 - 2026-07-28 — Sourced by extro from the SHU Alumni Board roster. No contact yet. First touch staged for 2026-09-14.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. No public first-party document names her; EDGAR 0. firstname.lastname@bofa.com confirmed (BofA Q3-2025 release); whether her group uses bofasecurities.com is unresolved.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-14 -> 2026-10-23. Gate: SEND. Nothing sent.
 
 ## ⚠ pirate overlap
 
@@ -187,7 +209,7 @@ should sit outside a 4-week radius of that date.
   capital-markets *start* accurately and ask about the transition.
 
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** HSBC capital markets to BofA: a Stillman '29 question
 

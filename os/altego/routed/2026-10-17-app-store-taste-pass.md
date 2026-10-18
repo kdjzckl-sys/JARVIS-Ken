@@ -1,0 +1,63 @@
+# Routed to ANVIL: Alt. Ego App Store taste pass (stark + vision + ultron)
+
+**From:** PRISM, 2026-10-17. Kenneth, verbatim: *"I want you to have multiple engineering agents like Stark, Vision, Ultron on this, I want to go on the app store and this is ai slop. Use taste skills and other skills for this."*
+**Why ANVIL:** stark, vision and ultron are forge's seats. PRISM owns the outcome (the app is Alt. Ego's surface; the `altego-mobile` loop is owned here and operated by stark) but doesn't command forge's agents. Inside the Alt. Ego C-Suite these three sit as the embedded CTO, Head of Eng Research and CISO (`os/altego/csuite/CHARTER.md`).
+
+## The ask
+
+Take the Alt. Ego app from "reads as AI-generated" to "reads as built, and passes App Store + Play review." Both halves count: **taste** (it looks and behaves like one designed product) and **review** (nothing in it gets rejected).
+
+## Team and order
+
+1. **vision (research, first, cheap):** current text of the App Store Review Guidelines that bite this app (5.1.1(v) account deletion, 1.2 UGC, 4.2 minimum functionality, which matters for a WebView wrapper, 5.1.2 data use, age rating), plus the Play equivalents and the HIG bar for a Capacitor app. Return a checklist with guideline numbers and first-party URLs. No paraphrase from memory.
+2. **stark (build, on a branch off `origin/beta/friends-2026-10-05` @ `ef44b13`):**
+   - **Design system before restyling.** The static count below shows there isn't one. Collapse the values to tokens first (radius scale, type scale, color roles, one shadow/elevation scale, one blur material), then apply them screen by screen.
+   - Taste pass by the skills listed below, starting with the screens a reviewer sees first: entry → intake → reveal → the four world headers → settings.
+   - Store blockers: in-app **account deletion** (the server cascade already exists at `server/migrations/neon/0002_events.sql:81`), **native Google PKCE** (design at `os/altego/auth/2026-10-08-native-google-pkce-design.md`), `PROFILE_REQUIRE_OWNER=1` for any tester build.
+   - Remove fabricated UI state: `"47 active members"` (2 hits in live `/app`), and `HOUSE_MEMBERS = [You]` outside demo, which leaves carry attestation with nobody to select.
+3. **ultron (gate, last, on every surface stark touches):** auth, deletion, the privacy policy vs code vs nutrition label vs Data safety form, the age floor (16, no gate), Brotherhood UGC exposure, the Capacitor/WebView cookie + base-URL audit still open from 10-04, and the Zag + Motion vendor gates already queued (`routed/2026-10-16-*.md`). SHIP / SHIP-WITH-CONDITIONS / HOLD.
+
+## Skills to use (taste + platform)
+
+`apple-design` (hub) → `apple-design-foundations` (type scale, color roles, 8pt grid, safe areas), `apple-design-materials` (one glass material, not 27), `apple-design-motion` (springs, reduced motion), `apple-design-interaction` (sheet vs push, loading/empty/error states, 44pt targets), `apple-design-os` (iOS components), `apple-design-tactics` (a11y + copy voice) · `webview-ui` (Capacitor safe-area/keyboard traps; **desktop can't falsify mobile**) · `frontend-design` · `ui-libraries` (CSP is `script-src 'self'`, so vendor only, pinned + SHA) · `a11y` · `/slop` on all user-facing copy · `/mobile` · `/predeploy` before Kenneth deploys anything.
+
+## Evidence: why it reads as slop (static count, PRISM, 2026-10-17)
+
+`alt-ego-app.html` on `feat/feedback-email` (same tip as the deploy branch), 1.13 MB, a single file. Counted with a deterministic script (no model):
+
+| Tell | Count | What it means |
+|---|---|---|
+| Distinct `border-radius` values | **20** (4px ×41, 6px ×34, 100px ×33, 2px ×19, 50% ×16, 8px ×15, 3px ×8…) | No radius scale |
+| Distinct `font-size` values | **28** | No type scale |
+| Distinct hex colors | **37** | No color roles. The ratified accents are violet / cyan / gold. |
+| `backdrop-filter` | **27** | Glass applied ad hoc, a classic generated-UI tell |
+| Glow shadows (`0 0 Npx`) | **21** | Same |
+| `linear/radial-gradient` | **39** | Same |
+| Inline `style="` | **264**, across 14 `<style>` blocks | Styling isn't systematized, so any change drifts |
+| Em dashes (copy + comments) | **949** | The friend path was de-slopped on 10-04. The rest wasn't. |
+| ✦ sparkle glyph | **10** | Generic "AI magic" iconography |
+
+Not a verdict on its own. It's the checklist the token pass has to drive toward zero drift.
+
+## Acceptance (what "done" means)
+
+- One token sheet with every color, radius, type size, shadow and blur drawn from it. Re-running the static count shows radius ≤ 5 values, font sizes ≤ 9, hex colors only in the token sheet, at most 2 blur materials, 0 ad-hoc glows.
+- The reviewer path (entry → reveal → worlds → settings → **delete account**) runs on a **real iPhone and a real Android phone**. Playwright WebKit on Windows can't stand in: it ignores variable-font weight. Device items 6/8/11 are in `os/altego/ui-spike/DEVICE-SESSION.md`.
+- `e2e-intake.mjs` passes on Chromium + WebKit, plus `smoke:auth` 18/18 and `smoke:browser` 14/14 on the branch.
+- `/slop` on the user-facing copy at or below the friend path's 10-04 score (46.1).
+- ultron: SHIP on native auth + deletion + privacy. vision's checklist is fully answered.
+
+## Rules
+
+- Class A: Alt. Ego source never leaves Anthropic. No third-party code reader, generator or model.
+- Branch only. Kenneth merges, pushes and deploys. Nothing is submitted to App Store Connect or Play Console by an agent.
+- Routing law (`docs/token-optimization.md`): vision + stark on Sonnet, ultron's gate on Opus with `effort: high`. Run the static count (Class C) instead of a model wherever it answers the question.
+- **Box check first:** at routing time C: had 9.9 GB free and RAM 0.3 GB. No device builds, renders or Gradle runs until Kenneth restarts.
+- Report back to PRISM through `os/forge/` audits + a line in this file's thread. PRISM updates `os/altego/csuite/LEDGER.md` rows A1-A9.
+
+## Addendum, 2026-10-17 PM (PRISM, from the C-Suite COO + CSO reads)
+
+- **Priority inside the queue (maybach):** R3 + R6 fabricated-state removal comes FIRST (due Tue 10-20). Strip "47 active members", `HOUSE_MEMBERS = [You]` outside demo, and "House standing: 3rd of 12". These block the demo capture for the YC and speedrun applications. Then A2 deletion, then A3 PKCE. The token/taste pass comes after, unless A2 lands early. Kenneth still ranks all of it against the Auctus work.
+- **Keyless mentor:** Claude for Startups is closed (cohort full, 10-17), so the gate is the /api/llm P1: requireAuth plus a limiter keyed on `req.auth.sub`, then a separate capped first-party key. Add it to stark's list after A3.
+- **midas/pagani automation lockout:** the 48h autoresearch gate stays locked (midas's newest brief is 07-28), and pagani's watcher watches the same directory. Needs a forge look. Until then PRISM hand-dispatches.
+- **Box:** C: is at 0.11 GB free and the pagefile at 25 GB. No builds until Kenneth restarts.

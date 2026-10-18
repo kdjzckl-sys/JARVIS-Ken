@@ -1,6 +1,7 @@
 ---
 name: Eric Swanson
 network: s-and-t
+crm: st
 tier: md
 entry: sourced
 role: "CEO, XTX Markets (Americas)"
@@ -119,6 +120,7 @@ Send-relative, not dated (les-00020):
 ## Touchpoints
 
 - 2026-10-09 — Sourced by extro, small-firm-2027 derivs-prop pass. Seat, hook and hiring-say evidence re-fetched first-party. Connection note drafted, planned 2026-10-27. Nothing sent.
+- 2026-10-15 — Call-push check (OUTCRY dispatch): draft already asks for a 10-minute call on a named day that still reads correctly from send 2026-10-27; text unchanged. Send 2026-10-27 -> 2026-10-27. Gate: md call ask, HELD until Kenneth ratifies levels.json or sends with --no-gate. Nothing sent.
 
 ## Notes
 

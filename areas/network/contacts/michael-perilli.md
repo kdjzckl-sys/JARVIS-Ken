@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-04
 first_touch: ""
-planned_first_touch: 2026-09-18
+planned_first_touch: 2026-10-21
 last_touch: ""
-next_touch: 2026-09-18
+next_touch: 2026-10-21
 priority: high
 pirate_overlap: false
 email: ""
@@ -33,6 +33,7 @@ source_urls:
 headline: "TCNJ accounting to a MacKay Shields muni book"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Michael Perilli, CFA
@@ -72,7 +73,7 @@ read the actual page and noticed the path, not the title.
 pattern. Destination test: "Michael Perilli" + MacKay Shields resolves from name
 + firm on LinkedIn search; confirm the firm on the profile before sending.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-18)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-18)
 
 **273 characters** (limit 300) — derived with `len()` against the literal
 string below on 2026-09-04, before this number was written.
@@ -101,6 +102,28 @@ ask for time. Fair for a cold approach to an MD.
 **Honesty check:** "cold note, no mutual" — true. No Seton Hall tie exists and
 none is implied. "PM and trader" is the page's own description of the seat.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-21)
+
+**Channel:** LinkedIn connection note to the verified profile in frontmatter. Kenneth sends it by hand.
+
+```
+Hey Michael, TCNJ accounting to BlackRock's muni desk to PM and trader at MacKay Shields is the least-advertised NJ-to-desk path I've found. I'm walking a version of it from Seton Hall, Math Finance. Could we speak 10 minutes, Tue 10/27 or Thu 10/29, about what a muni desk selects for?
+```
+
+*Length (len(), 2026-10-15):* 286 characters, 48 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level md, 2026-10-15):* MASS 35 / SIGNAL 54 / boilerplate 0% scored alone, 15% across this pass's 27-draft batch / REWRITE.
+
+**HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.**
+
+Call days are tied to send date 2026-10-21. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Profile linkedin.com/in/michael-perilli-cfa-03827a7/. MacKay Shields stays one door.
+
+**Follow-up:** The send-relative trigger already in this file stands (it counts from the actual send).
+
+After sending: `py -3 bin/network/mark_sent.py michael-perilli`. A reply or booked call: `py -3 bin/network/mark_reply.py michael-perilli [--booked]`.
+
 ## Follow-up trigger
 
 **If the connection is accepted and no reply 21 days after the note goes out**,
@@ -120,6 +143,7 @@ thing he said. The conversion is a 15-minute call in a named week, asked in the
 
 - 2026-09-04 — Sourced by extro from his first-party NYLIM profile page. All five gate fields pass; title is "Managing Director" on the page (a search snippet said "Director" — discarded). LinkedIn note written, 273 characters by `len()`, staged 2026-09-18, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 0. First.Last@mackayshields.com confirmed (Young.Lee@, Dohyun.cha@; 2020, 2023 filings).
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-18 -> 2026-10-21. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
 ## Notes
 
@@ -127,7 +151,7 @@ thing he said. The conversion is a 15-minute call in a named week, asked in the
 - Fund AUM, performance and MacKay's total AUM were not retrieved — do not cite any number.
 - `kristina-ruggeri.md` mentions "MacKay Shields / NYLIM" in passing (line 149) — a different context, not a contact at the house. Checked 2026-09-04.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** TCNJ accounting to a MacKay Shields muni book
 

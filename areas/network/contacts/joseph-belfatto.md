@@ -10,9 +10,10 @@ how_met: cold
 status: cold
 sourced: 2026-09-08
 first_touch: ""
-planned_first_touch: 2026-10-06
+planned_first_touch: 2026-10-19
 last_touch: ""
-next_touch: 2026-10-06
+next_touch: 2026-10-19
+crm: st
 priority: high
 pirate_overlap: false
 email: ""
@@ -64,7 +65,7 @@ Firm switchboard, first-party from the same filing: **(973) 525-1000**, 360 Moun
 
 `s-and-t` - 4-8 week minimum gap. One follow-up maximum, then park.
 
-## Draft - first touch (LinkedIn connection note, send 2026-10-06)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (LinkedIn connection note, send 2026-10-06)
 
 **Channel:** LinkedIn connection request with note. **289 characters** (limit 300) - derived with `len()` against the literal string below, after this file was written, per `les-00004`. Never incremented from a prior number.
 
@@ -95,13 +96,14 @@ Firm switchboard, first-party from the same filing: **(973) 525-1000**, 360 Moun
 ## Touchpoints
 
 - 2026-09-08 - Sourced. All five gate fields read verbatim off a page fetched directly this pass; no search snippet was used as a source. First touch drafted in the same pass - a person sourced with no first-touch draft is an incomplete record, not restraint (READ FIRST 33).
+- 2026-10-15 - Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/22 or Tue 10/27). Both old drafts retired, not deleted. Send 2026-10-06 -> 2026-10-19. Gate: REWRITE, md call ask HELD (levels.json unratified). Nothing sent.
 
 ## Notes
 
 - Nothing sent, queued, scheduled or automated. No LinkedIn action of any kind was taken to create this file.
 - Send date chosen after a per-date `next_touch` sweep across every contact file (`les-00011`): no other `s-and-t` touch shares this date, and the week it sits in is at the light end of the board.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below; single-sample pattern address, never send) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Seton Hall '76 to HSBC's markets committee
 
@@ -120,3 +122,17 @@ What did the markets side teach you that you still use on the wealth side? Two s
 
 Kenneth
 ```
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-19)
+
+Supersedes both drafts above (the retired email also used "Mr. Belfatto", banned). One channel: LinkedIn (profile on file). Same hook (his own Form ADV Part 2B: Seton Hall economics, HSBC executive committee for Corporate, Investment Banking, and Markets, now Simon Quick). The markets-to-wealth question is now the call's topic. "Simon Quick" named so the gate anchor matches.
+
+```
+Hey Joseph, your ADV supplement is how I found you: Seton Hall economics, HSBC's executive committee for banking and markets, then Simon Quick. I'm a Stillman sophomore in Math Finance. Would a 10-minute phone call Thu 10/22 or Tue 10/27 work, on what the markets side taught you that you still use?
+```
+
+*Length (len(), 2026-10-15):* 299 characters, 52 words.
+
+*Gate (score.py --level md, 2026-10-15):* MASS 30 / SIGNAL 54 / boilerplate 0% (batch of 24 in this pass: 8%) / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. (Alumni modifier: SHU '76. levels.json treats alumni as a modifier, not a level, so the md rule still applies.)
+
+Call days are tied to send date 2026-10-19. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. Follow-up trigger above stands (send-relative).

@@ -202,6 +202,42 @@
       ],
       "invitation_note": "The ONLY route to this seat. An invitation to speak to the Hall Street Fund arrives as status; a request for 15 minutes arrives as a cost. Same person, opposite transaction. That lane belongs to pirate, not extro."
     },
+    "md_small_firm": {
+      "label": "MD / founder / desk head at a firm of 500 or fewer employees",
+      "rank": 2,
+      "ratified_by_kenneth": "2026-10-15",
+      "_ratified": "Kenneth, 2026-10-15, answering 'Ratify a small-firm carve-out (call ask allowed for MDs at firms of 500 or fewer)?': 'yes they do'. Scoped to this level only; the file-level ratified_by_kenneth flag and the bank md rule are unchanged.",
+      "applies_when": "score.resolve_level: the contact's tier resolves to md AND the contact is in the small-firm-2027 universe (campaign small-firm-2027, or firm matches os/career/small-firm-2027/research/firms-ranked.json).",
+      "what_they_can_do": "Create the seat. At a shop this size there is often no campus program; the founder, partner or desk head is the hiring process.",
+      "what_they_cannot_do": "Vouch for someone they have never spoken to.",
+      "allowed_asks": [
+        "reply",
+        "call",
+        "invitation"
+      ],
+      "forbidden_asks": [
+        "referral",
+        "resume",
+        "job"
+      ],
+      "forbidden_why": "the call IS the ask; asking for the seat or a resume review in the first note skips the conversation that earns it",
+      "unlocks_after_reply": [
+        "resume",
+        "job"
+      ],
+      "word_band": [
+        25,
+        100
+      ],
+      "opening_move": "one line only someone who read what they said or built could write, one line on Kenneth, then a 10-minute call ask with named days",
+      "never": [
+        "do not ask a bank MD for a call under this level; size is the whole justification"
+      ],
+      "evidence": [
+        "os/career/small-firm-2027/BRIEF.md",
+        "os/career/MEMORY.md 2026-10-08 (at small shops the founder or desk head can create a seat)"
+      ]
+    },
     "recruiter": {
       "label": "Campus / diversity recruiter (HR)",
       "rank": 1,

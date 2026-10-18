@@ -7,6 +7,9 @@ term: "Summer 2027 (4 weeks)"
 class_years: '"Currently pursuing a Bachelor''s, Master''s, or PhD in: Financial Engineering, Quantitative Finance, Mathematics / Applied Mathematics, Statistics, Physics, Computer Science, Economics (quantitative track)" (no graduation window)'
 eligible: yes
 location: "New York (DV Securities Liquid Products Group)"
+seat: nyc
+seat_note: "posting: 'Location: New York Office' (Greenhouse 4722749005, read 10-16)"
+pay: "$18.75/hr (stated)"
 opens: 2026-08-25
 closes: ""
 date_confidence: stated
@@ -98,7 +101,10 @@ None in CRM (grep of `areas/network/contacts/` and `alumni/` on 2026-10-09).
 **resume_as_of: 2026-10-11** (BUYSIDE-SELLSIDE PDF text layer read this pass; every number above appears on it).
 
 ## Log
+- 2026-10-15 - OUTCRY apply-board pass: re-verified first-party, Greenhouse API job 4722749005 HTTP 200, no close stated, "Compensation rate: $18.75/hr". Form unchanged (21 fields).
 
 - 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep (Greenhouse dvtrading 4722749005, first-party). Over-cap firm (600+, stated). Score 78, open, no packet (deferred; four in-cap packets first).
 - 2026-10-11 — hunter daily: re-verified live (Greenhouse API dvtrading/4722749005 HTTP 200, title unchanged, no close stated). Form questions read via boards API (?questions=true). Packet built against the BUYSIDE-SELLSIDE PDF text layer; ATS PASS exit 0, coverage 50.0%. packet: none -> drafted. Not submitted.
 - 2026-10-11 — reviewer: BLOCKED first draft on two unsupported claims ("real ITCH data": the page says NASDAQ order-book data; "rates policy is where I've spent my research time": one rates project on the page) and a misread of the desk as repo. Fixed: both claims cut, opening moved to the futures-strip result, options gap stated plainly with the two Forage programs that are on the page.
+- 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Greenhouse API 4722749005 HTTP 200: live, "$18.75/hr", Summer 2027 (4 weeks) NY, no close stated.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (posting: 'Location: New York Office' (Greenhouse 4722749005, read 10-16)).

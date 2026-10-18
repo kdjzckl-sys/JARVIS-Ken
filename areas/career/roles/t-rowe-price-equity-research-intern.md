@@ -2,11 +2,13 @@
 employer: T. Rowe Price
 role: Equity Research Internship Opportunity - Summer 2027
 lane: s-and-t
-status: open
+status: killed
 term: Summer 2027
 class_years: "\"Full time student pursing a bachelor's degree with an expected graduation date of December 2027 - May/June 2029.\""
 eligible: yes
 location: Baltimore, MD
+seat: out
+seat_note: "Baltimore, MD"
 opens: ""
 closes: ""
 date_confidence: stated
@@ -25,6 +27,7 @@ reviewed: "2026-10-13"
 sourced: 2026-08-31
 applied: ""
 revisit: ""
+drop_reason: "location (Kenneth 10-16, NY only): seat is Baltimore, MD"
 ---
 
 # T. Rowe Price — Equity Research Internship Opportunity, Summer 2027
@@ -195,3 +198,4 @@ FINRA, Baltimore). The page already carries the work behind them, so nothing get
 - 2026-10-13 - packet rebuilt against the current BUYSIDE-SELLSIDE page (Stillman Exchange bullet, the "sector views from filings, sell-side estimates and macro data / committee challenge" line and the stale FINANCE-variant note removed). Posting re-read first-party: live, no close stated, grad window Dec 2027-May/Jun 2029. ATS pass. drafted-stale -> drafted.
 - 2026-10-13 - reviewer: no unsupported claims. Fixed: letter never named T. Rowe and opened without a fact; ATS-miss summary understated; Exxon bullet swapped for the sector-view line; added "why research not trading" (the resume reads markets) and work authorization to missing; Li Auto now "my team built".
 - 2026-10-13 - referral: CRM now holds areas/network/contacts/mehmet-kinak.md (Global Head, Equity Trading, T. Rowe Price). Cold-but-named, no relationship recorded. Handed to extro as the single ask; hunter drafts no message.
+- 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Baltimore, MD per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.

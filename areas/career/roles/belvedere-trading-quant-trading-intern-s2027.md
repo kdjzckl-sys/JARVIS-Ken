@@ -2,11 +2,13 @@
 employer: Belvedere Trading
 role: "Quantitative Trading Intern - Summer 2027"
 lane: s-and-t
-status: open
+status: killed
 term: "Summer 2027 (Chicago, in person)"
 class_years: '"Graduation date of December 2027/Spring 2028"'
 eligible: no
 location: "Chicago, IL"
+seat: out
+seat_note: "Chicago, IL"
 opens: 2026-08-04
 closes: ""
 date_confidence: stated
@@ -23,7 +25,8 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-09
 applied: ""
-revisit: 2027-08-01
+revisit: ""
+drop_reason: "location (Kenneth 10-16, NY only): seat is Chicago, IL"
 ---
 
 # Belvedere Trading — Quantitative Trading Intern - Summer 2027
@@ -47,3 +50,4 @@ None this pass. The small-firm-2027 run built packets only for the eligible-as-w
 ## Log
 
 - 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep (Lever belvederetrading, first-party). Winter Quarter 2027 sibling noted here, same gate. Score 34.
+- 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Chicago, IL per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.

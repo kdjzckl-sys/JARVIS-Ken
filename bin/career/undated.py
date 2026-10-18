@@ -79,6 +79,7 @@ import pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import track_gate  # noqa: E402  (S&T-only insight rule, 2026-10-11)
+import seat_gate   # noqa: E402  (NY-only seat + insight pay exemption, 2026-10-16)
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ROLES = ROOT / "areas" / "career" / "roles"
@@ -185,6 +186,8 @@ def load():
             continue                      # dated -> queue_query.py owns it
         if track_gate.blocked(dict(fm, _slug=p.stem)):
             continue                      # S&T-only insight rule 2026-10-11; score never overrides it
+        if seat_gate.blocked(dict(fm, _slug=p.stem)):
+            continue                      # NY-only seat rule 2026-10-16; score never overrides it
         lv = last_verified(fm, body)
         rows.append({
             "slug": p.stem,

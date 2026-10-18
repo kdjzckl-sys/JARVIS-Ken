@@ -9,10 +9,10 @@ how_kenneth_knows: ""
 how_met: school
 status: cold
 sourced: 2026-09-08
-first_touch: ""
-planned_first_touch: 2026-10-16
-last_touch: ""
-next_touch: 2026-10-08  # 24h thank-you after the 2026-10-07 call; was 2026-10-16 (cold note, now superseded)
+first_touch: 2026-10-07
+planned_first_touch: 2026-10-15
+last_touch: 2026-10-07
+next_touch: 2026-10-15
 priority: high
 pirate_overlap: true
 email: ""
@@ -33,6 +33,8 @@ source_urls:
 headline: "Hall Street Fund, three years behind you"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
+first_touch_mailbox: gmail
 ---
 
 # Sarah Hart
@@ -84,7 +86,7 @@ to be asked, costs a fraction of what it costs in three years.
 `s-and-t` — 4–8 week minimum gap. One follow-up maximum, then park. **If she replies,
 the ceiling stops applying** — she is a near-peer alum, not a managed cold sequence.
 
-## Draft — first touch (LinkedIn connection note, send 2026-10-16)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-10-16)
 
 **Channel:** LinkedIn connection request with note. **276 characters** (limit 300),
 machine-counted against the literal string 2026-09-08 (`len()`, not asserted).
@@ -132,8 +134,10 @@ real conversation about the fund, not a second interrogation.
 
 ## Touchpoints
 
+- 2026-10-07 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-09-08 — Sourced by extro from Seton Hall's Class of 2026 feature; page fetched directly and the SMIF role, the Board of Regents line, the majors, the GPA, the internships and the JPMorgan seat all read verbatim rather than taken from a relay. All five gate fields pass. Channel resolved to LinkedIn; no email published, none constructed. Binding two-signal profile prerequisite recorded because the name is common. Draft staged 2026-10-16. No contact made.
 - 2026-10-07 — 30-min networking call SCHEDULED for today (Kenneth, via coordinator). Booking channel and time NOT found in Gmail, Google Calendar, or SHU Outlook mail/calendar, so likely LinkedIn/text/in person; Kenneth to confirm. Prep: `os/career/calls/2026-10-07-sarah-hart.md`. New finding: a "Sarah E Hart <sarah.hart1@student.shu.edu>" was on Prof. Schild's Spring 2026 SMIF/HSF roster alongside Kenneth (SHU Outlook, 2026-01-29/02-10). Likely a prior overlap, identity not proven. Both staged cold drafts (10-16 LinkedIn feature ask, 09-28 volume email) are SUPERSEDED by the call; do not send either. Thank-you due 2026-10-08. Nothing sent.
+- 2026-10-15 — Post-call follow-up drafted (OUTCRY dispatch): thanks her for the call last week and asks for one person on a Markets desk at JPM. The 10-07 call is UNCONFIRMED on file (no touchpoint, no notes); OUTCRY's dispatch says it happened. One slot only Kenneth can fill. The three cold drafts are formally retired, not deleted. NOT SENDABLE until Kenneth confirms the call and fills the slot. Gate analyst: SEND. Nothing sent.
 
 ## Notes
 
@@ -159,7 +163,7 @@ real conversation about the fund, not a second interrogation.
   unverified and unverified respectively**. Only the first may ever be referenced, and
   the draft deliberately references none of them.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Hall Street Fund, three years behind you
 
@@ -181,7 +185,7 @@ Two lines is a complete answer, though I would enjoy comparing notes on the fund
 Kenneth
 ```
 
-## 2026-10-01: STILLMAN EXCHANGE FEATURE ASK. SUPERSEDES BOTH DRAFTS ABOVE. Send 2026-10-16.
+## (retired 2026-10-15, superseded by the call-ask draft below) 2026-10-01: STILLMAN EXCHANGE FEATURE ASK. SUPERSEDES BOTH DRAFTS ABOVE. Send 2026-10-16.
 
 The 09-28 volume email said *"I cover a sector on the Hall Street Fund"* and went to a constructed `@jpmorgan.com` address the file forbids. Both are retired. Kenneth's seat is now stated as **co-VP of the Hall Street Fund** (`memory/user_education_recruiting_facts.md`, effective 2026-09-01) and **Stillman Exchange staff** (`os/career/connect/profile.json` gives.exchange_feature; `memory/project_resume_variant_system.md`). The ask is to *pitch the editors*, which a staff writer can promise. Publication is the editors' call, and the draft doesn't promise it.
 
@@ -196,3 +200,27 @@ The 09-28 volume email said *"I cover a sector on the Hall Street Fund"* and wen
 **Follow-up:** accepted but silent by 2026-11-13 -> once: "Sarah, one line and I'll leave it: is SMIF worth chasing hard as a sophomore, or did the internships matter more?" Nothing by 2026-12-11 -> park to 2027-02. pirate coordination unchanged (no institutional ask the same month).
 
 - 2026-10-01: Feature-ask rewrite staged 2026-10-16; volume email and its constructed address retired. Nothing sent.
+
+## Draft - post-call follow-up with next-person ask, 2026-10-15 (send once the slot is filled)
+
+**Channel:** Whatever thread booked the 10-07 call (not on file; LinkedIn if connected). Never a constructed @jpmorgan.com / @jpmchase.com address, never the lapsed student address.
+**Last real exchange on file:** 2026-10-07, a 30-minute networking call SCHEDULED (Kenneth via coordinator). Whether it happened, and what she said, is NOT on file.
+
+```
+Hey Sarah,
+
+Thanks again for the call last week. [ONE specific thing you said that I'm acting on, in one sentence.]
+
+One follow-up: is there one person on a Markets desk at JPMorgan you'd suggest I talk to next? If an intro is easy, I'll keep my note short and mention you. If not, a name is plenty.
+
+I'll send a short update when Insights applications open.
+
+Kenneth
+```
+
+*Length (len(), 2026-10-15):* 367 characters, 68 words.
+*Gate, 2026-10-15 (score.py --level analyst): MASS 7 / SIGNAL 79 / boilerplate 0% / SEND, slot unfilled.*
+
+**Follow-up:** If she names someone: message that person within 48 hours, mention her, and report back to her within a week of the conversation. Otherwise a two-line update when JPM Markets Insights opens, no earlier than 2026-11-18. No re-send if silent.
+PRE-SEND: (1) confirm the call happened; (2) fill the bracket with one specific thing she said, in one sentence, or cut it. Never send with the bracket in. It is a week late, so it says "last week", not "today".
+After sending: `py -3 bin/network/mark_sent.py sarah-hart` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).

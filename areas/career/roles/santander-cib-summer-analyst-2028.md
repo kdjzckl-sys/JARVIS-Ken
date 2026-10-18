@@ -7,6 +7,8 @@ term: Summer 2028 — the penultimate-summer flagship cycle (applications Januar
 class_years: "stated: none. No live Santander page publishes a class year, graduation window, GPA floor or work-authorization rule for this programme. The prior cycle (applications Jan 4 – Mar 13, 2026, for Summer 2027) targeted May/June 2028 graduates; projected forward one year that is May/June 2029 — Kenneth's class. INFERRED FROM CYCLE SHAPE, NOT STATED."
 eligible: unclear
 location: New York, NY · Los Angeles, CA · San Francisco, CA
+seat: nyc
+seat_note: "New York, Los Angeles, San Francisco: select New York"
 opens: ""
 closes: ""
 date_confidence: stated
@@ -201,3 +203,4 @@ the thing this board exists to not do.
   sentence; (2) the Santander S&T seat is **not** absent from the board because nobody wrote it
   down — it is absent because Santander has not posted it, and `searchText:"Summer Analyst"`
   returned two requisitions today, neither of them this one.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, Los Angeles, San Francisco: select New York).

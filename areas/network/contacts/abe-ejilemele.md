@@ -13,6 +13,7 @@ first_touch: ""
 planned_first_touch: 2026-10-20
 last_touch: ""
 next_touch: 2026-10-20
+crm: st
 priority: high
 pirate_overlap: false
 email: ""
@@ -81,8 +82,9 @@ years early, and those are the relationships this CRM has almost none of.
 ## Touchpoints
 
 - 2026-08-08 — Sourced by extro from Two Sigma's own article page (title stated in prose, article dated 2026-04-16, his quotes reproduced verbatim). No contact yet.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Both old drafts retired, not deleted. Send 2026-10-20 -> 2026-10-20. Gate: SEND (analyst). Nothing sent.
 
-## Draft — first touch (LinkedIn connection note, send 2026-10-20)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-10-20)
 
 **Channel:** LinkedIn connection request with note. **267 characters** (limit 300),
 machine-counted 2026-08-08.
@@ -170,7 +172,7 @@ Nothing by 2026-12-29 → park to 2027-02-16. **Do not send a third message.**
   Academy in detail and publish compensation, but **no named associate profile was
   retrieved.** Fields 1–4 unavailable. Recoverable if a named story page ever surfaces.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below; pattern-only address, never send) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Phenomenon or paper, year one at Two Sigma
 
@@ -191,3 +193,17 @@ I'm a Math Finance sophomore at Seton Hall aiming at markets, and the no-PhD rou
 
 Kenneth
 ```
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-20)
+
+Supersedes both drafts above. One channel: LinkedIn (profile on file; no @twosigma.com address may be constructed). Same hook (his own quote in Two Sigma's 2026-04-16 profile). No tenure asserted. The phenomenon-or-paper question is now the call's topic.
+
+```
+Hey Abe, in Two Sigma's piece on you, research starts from a phenomenon in the data or a paper that inspires you. I'm a Seton Hall Math Finance sophomore. Would you be up for 10 minutes by phone Tue 10/27 or Thu 10/29? I'd ask which of the two started more of your work in year one.
+```
+
+*Length (len(), 2026-10-15):* 282 characters, 57 words.
+
+*Gate (score.py --level analyst, 2026-10-15):* MASS 28 / SIGNAL 84 / boilerplate 0% (batch of 24 in this pass: 14%) / SEND.
+
+Call days are tied to send date 2026-10-20. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. Follow-up below is now send-relative (les-00051): one message 5 weeks after the note actually goes out, only if accepted, no re-ask of the call; park 5 weeks after that. The absolute 11-24 / 12-29 dates were keyed to this 10-20 slot and hold only if it goes out that day.

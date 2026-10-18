@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-07-31
 first_touch: ""
-planned_first_touch: 2026-09-08
+planned_first_touch: 2026-10-26
 last_touch: ""
-next_touch: 2026-09-08
+next_touch: 2026-10-26
 priority: high
 pirate_overlap: false
 email: phil.mackintosh@nasdaq.com
@@ -35,6 +35,7 @@ source_urls:
 headline: "From KPMG chartered accountant to Nasdaq"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Phil Mackintosh
@@ -90,8 +91,9 @@ to the cheapest possible request.
 - 2026-08-06 — **Seat re-verified, UNCHANGED — but the newsletter was RENAMED.** Title verbatim: **"Senior Vice President, Nasdaq Chief Economist"**; the column still runs weekly under his byline (most recent retrieved: 2026-07-23). **_Market Makers_ is now _The Print_** — Nasdaq's own page says *"The Print, formerly Market Makers."* Why-them field corrected. **Also un-quarantined the 2026 Intern's Guide series** (2026-07-09 and 2026-07-23, both his byline) — the hook this file had been explicitly waiting on. `nasdaq.com` times out under normal fetching and needs a headless browser, which is why two prior passes failed to retrieve it.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 0; nasdaq.com author page timed out. Firstname.Lastname@Nasdaq.com reconfirmed (David.Lurie@, Ato.Garrett@, Nasdaq release 2025-09-29).
 - 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). CONFIRMED phil.mackintosh@nasdaq.com: his own author line, Journal of Investing 33(1), DOI 10.3905/joi.2023.1.290 (2023-11-10 online / 2024-01-02 issue). The 10-05 send was Google-blocked outbound, not refused by Nasdaq. Send only under the resend plan rules.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/29 or Wed 11/4). Old draft retired, not deleted. Send 2026-09-08 -> 2026-10-26. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-08)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-08)
 
 **Channel:** LinkedIn connection request with note. **291 characters** (limit 300) — ⛔ **COUNT CORRECTED 2026-09-08. This file said 283 and was wrong; the true count is 291, derived with `len()` against the file's own bytes.**
 
@@ -139,6 +141,28 @@ do not land together.
 
 **Trade check:** one question, no meeting, no ask for a referral, and it is a question
 that flatters by being specific rather than by being complimentary.
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-26)
+
+**Channel:** LinkedIn connection note to the verified profile in frontmatter. Kenneth sends it by hand.
+
+```
+Hey Phil, the Tower Research recap of your Nasdaq seminar put the 24-hour trading problem in corporate actions, settlement timing and hours alignment, not the trading. I study Math Finance at Seton Hall and want S&T. Is a 10-minute call Thu 10/29 or Wed 11/4 possible? I'd ask which binds first.
+```
+
+*Length (len(), 2026-10-15):* 295 characters, 49 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level md, 2026-10-15):* MASS 30 / SIGNAL 46 / boilerplate 0% scored alone, 14% across this pass's 27-draft batch / REWRITE.
+
+**HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.**
+
+Call days are tied to send date 2026-10-26. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** A 10-05 Gmail send to phil.mackintosh@nasdaq.com was blocked by Google outbound and never delivered, so this LinkedIn note is the real first touch. Nasdaq has a second file (nicole-torskiy, held on a kenneth-door-call): one door only. Do not quote the 66,000-subscriber figure.
+
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
+
+After sending: `py -3 bin/network/mark_sent.py phil-mackintosh`. A reply or booked call: `py -3 bin/network/mark_reply.py phil-mackintosh [--booked]`.
 
 ## Follow-up trigger
 
@@ -191,7 +215,7 @@ unprompted message.
   routing (wholesalers vs ATSs) and 0DTE options growth. Both are live backup hooks if
   the 24-hour trading angle turns out to be stale.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** From KPMG chartered accountant to Nasdaq
 

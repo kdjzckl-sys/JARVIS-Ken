@@ -7,6 +7,8 @@ term: Summer 2027 (9 weeks, early June to early August, New York)
 class_years: "\"Graduating in winter of 2027 or spring/summer of 2028\""
 eligible: no
 location: New York (Five Rings HQ, Brookfield Place)
+seat: nyc
+seat_note: "Brookfield Place, New York"
 opens: 2026-07-14
 closes: ""
 date_confidence: stated
@@ -59,3 +61,4 @@ None. Watch.
 - 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep (Greenhouse `fiveringsllc`, job 5139668008, first published
   2026-07-14, updated 2026-09-01; full text read from the boards API). Class of 2028 verbatim. Watch at 38, revisit
   2027-07-15. Do not apply alongside LINK.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Brookfield Place, New York).

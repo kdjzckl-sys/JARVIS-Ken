@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-04
 first_touch: ""
-planned_first_touch: 2026-09-15
+planned_first_touch: 2026-10-23
 last_touch: ""
-next_touch: 2026-09-15
+next_touch: 2026-10-23
 priority: high
 pirate_overlap: false
 email: ken.freeman@rutgers.edu
@@ -36,6 +36,7 @@ headline: "The philosophy minor under the 4.0"
 tier_basis: "corrected from md/vp 2026-09-22 -- Assistant Professor of Professional Practice, Rutgers Business School; runs the Road to Wall Street programme."
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Ken Freeman
@@ -150,7 +151,7 @@ about third parties and it is not corroborated anywhere. **Do not repeat his
 client list back to him.** The thesis sentence is his own words about his own
 belief and is safe; the client roster is a claim about other firms and is not.
 
-## Draft - first touch (personalized batch, 2026-09-22)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (personalized batch, 2026-09-22)
 
 **Subject:** The philosophy minor under the 4.0
 
@@ -169,6 +170,26 @@ So: what did the philosophy actually buy you on a desk? 15 minutes, or one line.
 ```
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-23)
+
+**Channel:** LinkedIn connection note to linkedin.com/in/freemankenneth/. Kenneth sends it by hand.
+
+```
+Hey Ken, your Rutgers CV pairs a finance degree with a philosophy minor. I'm building the same pair on purpose, Math Finance plus philosophy at Seton Hall, another school off the target lists. Could I call for 10 minutes Tue 10/27 or Thu 10/29 on what the philosophy bought you on a desk?
+```
+
+*Length (len(), 2026-10-15):* 288 characters, 51 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level faculty, 2026-10-15):* MASS 32 / SIGNAL 84 / boilerplate 0% scored alone, 22% across this pass's 27-draft batch / SEND. The COST note is the 10-minute call ask itself, which is the point of this rewrite.
+
+Call days are tied to send date 2026-10-23. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** His 4.00 GPA is deliberately left out (les-00052: reads as a comment on his record). Rutgers: no third contact. LinkedIn is the channel; info@theroadtowallstreet.com is the fallback, not the opener.
+
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
+
+After sending: `py -3 bin/network/mark_sent.py ken-freeman`. A reply or booked call: `py -3 bin/network/mark_reply.py ken-freeman [--booked]`.
 
 ## Follow-up trigger
 
@@ -198,6 +219,7 @@ He is the contact where lateness costs the most.
 
 - 2026-08-04 — Sourced by extro from Rutgers Business School's own Road to Wall Street page, seat continuity cross-checked against RBS's own 2019 news item. **Gated on address retrieval. No contact.**
 - 2026-08-05 — **Gate lifted.** RBS faculty page retrieved (adds "Assistant Professor of Professional Practice, Finance & Economics"); his own company site `theroadtowallstreet.com` retrieved and publishes a LinkedIn URL, an email, and two creator handles. Channel set to LinkedIn, draft written, staged 2026-09-15. Still no contact.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-15 -> 2026-10-23. Gate: SEND. Nothing sent.
 
 ## Notes
 

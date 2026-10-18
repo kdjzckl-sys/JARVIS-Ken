@@ -1,0 +1,18 @@
+date,vendor,description,amount_usd,card,category_hint
+2026-09-01,FormStack Example,Online forms - Team plan,99.00,ops card,software
+2026-09-01,CRM Example Inc,CRM - 6 seats,330.00,ops card,software
+2026-09-03,Phone Example Co,Business phone - 5 lines,150.00,ops card,telecom
+2026-09-05,Design Tool Example,Design suite - 2 seats,30.00,owner card,software
+2026-09-05,Design Tool Example,Design suite - 1 seat,15.00,ops card,software
+2026-09-10,Scheduler Example,Booking pages,16.00,owner card,software
+2026-09-12,Fuel Example,Fleet fuel,612.40,fleet card,vehicles
+2026-09-15,Survey Example,Customer surveys - annual billed monthly,49.00,ops card,software
+2026-09-20,Storage Example,Cloud storage 2TB,9.99,owner card,software
+2026-10-01,FormStack Example,Online forms - Team plan,99.00,ops card,software
+2026-10-01,CRM Example Inc,CRM - 6 seats,385.00,ops card,software
+2026-10-03,Phone Example Co,Business phone - 5 lines,150.00,ops card,telecom
+2026-10-05,Design Tool Example,Design suite - 2 seats,30.00,owner card,software
+2026-10-05,Design Tool Example,Design suite - 1 seat,15.00,ops card,software
+2026-10-10,Scheduler Example,Booking pages,16.00,owner card,software
+2026-10-15,Survey Example,Customer surveys - annual billed monthly,49.00,ops card,software
+2026-10-20,Storage Example,Cloud storage 2TB,9.99,owner card,software

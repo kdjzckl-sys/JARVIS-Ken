@@ -1,0 +1,36 @@
+Alright guys, so in this video I'm going to show you exactly, kind of just like an introduction of terms you're going to need to potentially understand or know when you are doing this.
+Now, I want to make this as simple as possible. And also, the coolest thing about this was, I didn't even make this presentation myself.
+I literally, I literally used Base44 to build up this presentation that I'm about to show you guys right now. So, let's get into it.
+So, this is, This is just so cool, like, the stuff that we could do with this is absolutely insane. So, I didn't even do this myself, right?
+All I did was just give a context of exactly what I wanted to add. And it literally made all these modules for me.
+Now, I'm going to make this super simple. A lot of these things you're really not going to actually need to know.
+It's kind of just for slightly more advanced stuff. There's just a few small terms you're going to, You're going to just kind of need to understand when you're actually doing these things.
+Uhm, but this is literally the prompt, right? And I just pumped out this exact presentation. So, this is also, like, another cool thing you guys could do with your own super agent, right?
+So, uhm, anyways. So, let's actually get into it. So, in this, uhm, presentation, I'm just going to show you guys very, like, just overall kind of just overview of exactly what even Base44 is in the first place and how to use it to your best capability, uhm, which will actually be kind of more for future
+videos of how to use it to your best capability, but this is kind of just, like, some, like, really, like, basic terms.
+Anyways, let's kind of just, just, like, I want to just, honestly, have this be a very fast video and just kind of have, like, a very high-level overview of it, right?
+I don't want to get too technical with this one because it's not really needed. You don't really need to know any of these, you know, all these coding things and stuff like that, right?
+So, anyways. So, Base44 is an AI-powered platform that lets you help build full-stack web apps, dashboards, AI agents, and, and a ton of other stuff, right?
+So, you could do a lot, a lot of stuff with this, right? So, there's just a few small terms you're going to potentially need to know.
+So, an API. So, an API, Okay, so, let's honestly get right into it. Now, Base44 is literally the best software you're ever going to need to know and, and obviously use when it comes to, you know, building out, you know, automations, uh, you know, web apps, even landing pages, like, I literally made this
+a whole entire landing page, uh, just in the matter of a few minutes as well, right? So, you guys might have seen this before, but this, I literally spilled this out in a few minutes as well, which is actually crazy.
+So, obviously, you guys need to stick on this for pretty much an eternity because, and, and keep, you know, your, your subscriptions going.
+because it is insane the level of stuff you could do with this, right? And we are, this update literally just came out.
+Like, imagine all the stuff you could, you could do with it, right? So, um, anyway, so pretty much you could, you know, do a lot, a lot of stuff with this, right?
+You could build out dashboards, uh, CRM client portals, booking systems, internal tools. You could obviously sell to businesses, which I'll show you guys later on how to do with our other program.
+Uh, obviously deploy AI agents, like super agents, automate workflows, monetize. And this is just scraping the surface. This is like literally one tenth of, of what the actual capability is, right?
+Which I'll kind of show you guys later on. Anyways, just some overall super simple terms to understand. So API. Now, when you're connecting apps, uh, they will have these specific ones here, right?
+So there are around 32,000. Available apps. They're probably going to be more at the time you guys are watching this, cause they're going to be adding, adding constantly more, but for example, I've connected my Slack, also my Google calendar, and I've connected my API to a few other things.
+So an API is going to be necessary when the app isn't currently available here. Right? So for example, I've connected my, uh, my, my Instagram API to, uh, to super rich and it's like base 44, right?
+So what this does now is it can literally scan my retention data across all of my reels. And it will just tell me in, I'll actually pull up right now.
+Right? So for example, here I said, okay, tell me the most, tell me my most recent, uh, you know, reels retention data.
+And it literally told me exactly, you know, 9.2 seconds, exactly how much the retention was, uh, you know, totally, total hours as well.
+Um, the total interactions, all the accounts, you know, and it told me pretty much exactly what I need to do to make it better next time.
+Now, obviously this is not public data. No one could access publicly what my retention rates on my reels are. Now, how do you even do this in the first place?
+I'm going to show you guys exactly later on of what to do and kind of how to do it. But, um, an API is something that is so important.
+It's simply just not on one of these apps available and you have to just connect the softwares internally kind of thing, right?
+So, it's honestly pretty simple stuff. Um, now, you guys probably, these are all pretty self-explanatory. I honestly don't really have to go into any of these.
+You're not going to need to know this. You're not going to need to know this or maybe this. OAuth is just literally just connecting these apps together, right?
+So, that's, that's honestly pretty much it, right? So, I don't really even need to show you guys any of these other stuff.
+But, uhm, yeah, that's pretty much it. You don't really need to know any of these. I'll kind of go into more, uh, things later on.
+That's pretty much it.

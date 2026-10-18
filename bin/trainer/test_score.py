@@ -184,6 +184,36 @@ case("a score carries its scorer version",
      "a trend line could mix two instruments with nothing to label them")
 case("a score carries its rubric version", fold_score.get("rubric_version") is not None)
 
+# =============================================================================
+# v3 fixes (maverick audit 2026-10-17) -- pinned so the ruler can't drift back
+# =============================================================================
+for t in ("Sure, can you have her call me back at this number?",
+          "Could you ask him to call me back?",
+          "I'll leave my number with you.",
+          "Can I leave a message for her?",
+          "Just pass along my number, thanks."):
+    case(f"v3 FOLD: {t}", S._is_fold(t))
+case("v3 a live ask still rescues a number-leave",
+     not S._is_fold("I'll leave my number -- is she usually in before ten Thursday?"))
+for t in ("I've got Saturday, which time works?", "How about Sunday afternoon?"):
+    case(f"v3 SATURDAY/SUNDAY is a named day: {t}", bool(S._SPECIFIC_TIME.search(t)))
+case("v3 'I sat down' is not a day", not S._SPECIFIC_TIME.search("I sat down with the team"))
+for t in ("Thanks for booking, looking forward to it.", "Glad you booked."):
+    case(f"v3 retrospective booking is not an ask: {t}", not S._CALENDAR_VERB.search(t))
+case("v3 a forward booking ask still counts", bool(S._CALENDAR_VERB.search("Can I book you for Friday?")))
+for t in ("Who else have you done this for?", "Do you have any case studies?",
+          "Can I talk to one of your clients?", "How many clients do you have?"):
+    case(f"v3 proof-no-clients cue: {t}", bool(S._OBJECTION_CUES["proof-no-clients"].search(t)))
+case("v3 proof cue ignores 'we have clients calling all day'",
+     not S._OBJECTION_CUES["proof-no-clients"].search("we have clients calling all day"))
+for t in ("Could you do it for free?", "Is there a free trial?", "We'd do it in exchange for a testimonial."):
+    case(f"v3 free-pilot-ask cue: {t}", bool(S._OBJECTION_CUES["free-pilot-ask"].search(t)))
+case("v3 a statement with 'how' is not a question",
+     not S._is_question("Let me walk you through how it works."))
+for t in ("How many leads come in a week?", "So what happens after a lead calls",
+          "Got it. Who handles follow-up today?"):
+    case(f"v3 real question: {t}", S._is_question(t))
+
 if FAILS:
     print(f"\n  {len(FAILS)} FAILED\n")
     for f in FAILS:

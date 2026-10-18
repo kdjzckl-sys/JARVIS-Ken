@@ -143,6 +143,8 @@ field that renders as blank on the board.
 ---
 name: <Full Name>
 network: s-and-t | auctus | alt-ego | college | faculty | work | personal
+crm: st | auctus | altego | entrepreneurship   # REQUIRED on every NEW file and every file you touch — see "CRM" below
+crm_secondary: []                # optional; other CRM ids this person is also relevant to
 entry: sourced | known          # which gate this file came in on — see above
 role: <Title @ Company>          # known contacts: may be a plain description ("Corporate Finance professor")
 firm: <Company / school / team>  # "" if it doesn't apply
@@ -173,6 +175,30 @@ One paragraph. What's the future trade — what could Kenneth offer them, what c
 ## Notes
 Anything else worth remembering — interests, family, ongoing projects, things they said, things they care about.
 ```
+
+### CRM — which of Kenneth's four CRMs the person belongs to (added 2026-10-15)
+
+`/network` is four CRMs, not one: **S&T** (`st`), **Auctus** (`auctus`), **Alt. Ego** (`altego`),
+**Entrepreneurship** (`entrepreneurship`). Every contact has exactly ONE primary CRM. `network:` is the
+relationship lane (cadence, channel); `crm:` is which CRM's worklist the person is worked from. They are
+different fields on purpose — a `college` peer can be an S&T contact, a `faculty` member can be an
+Entrepreneurship one.
+
+- **Write `crm:` on every new contact, and add it to any existing file you edit for any reason.** Never
+  bulk-rewrite files just to add it; it fills in as you touch them.
+- Mapping: `s-and-t` lane, Hall Street Fund overlap, IB/markets/asset-management peers and finance faculty
+  → `st`. Auctus prospects and referrers → `auctus`. Alt. Ego advisors, peers, investors, creators →
+  `altego`. Founders, VCs, operators, startup peers, venture / Pitch Council / Holdfast relationships that
+  are not specifically Auctus or Alt. Ego → `entrepreneurship`.
+- **If it is genuinely unclear, leave `crm:` out** — the board shows the person under Unclassified and
+  Kenneth assigns them. Never force-fit; a wrong CRM puts a person on the wrong worklist.
+- `crm_secondary:` takes other ids when a person matters to a second CRM (e.g. an Auctus referrer who runs
+  a startup accelerator → `[entrepreneurship]`). Secondary is reference only; the person is worked from
+  the primary CRM, so nobody is touched twice.
+- Use exactly those four ids. Anything else renders as Unclassified with the bad value named.
+- **Kenneth's assignments live in `areas/network/crm-overrides.json`** (UI-written; never edit it). An
+  override outranks your `crm:` field. Read it before setting `crm:` on an existing file, and do not
+  write a `crm:` that contradicts an override — if you think his call is wrong, say so in your brief.
 
 ## Brief structure (campaigns + weekly recaps)
 

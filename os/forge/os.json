@@ -56,6 +56,13 @@
     "areas/jarvis-ui",
     "areas/jarvis-voice"
   ],
+  "code_roots": [
+    {
+      "path": "jarvis-ui",
+      "what": "the cockpit app (Next.js, /dash and the OS consoles), including jarvis-ui/apps/web/lib/bmwIngest.ts. Assigned to forge by Kenneth 2026-10-16, because ANVIL declined the market-pivot ingest-gate change on the grounds that the file had no owner.",
+      "note": "registry.py does not read this key yet. `who` matches exact claimed items only, so it reports every file path as owned by nobody. Whether `who` should resolve path prefixes against code_roots/areas/bins is ANVIL's call."
+    }
+  ],
   "bins": [
     {
       "path": "bin/loops",

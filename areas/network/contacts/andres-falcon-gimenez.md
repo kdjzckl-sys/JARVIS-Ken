@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-02
 first_touch: ""
-planned_first_touch: 2026-09-04
+planned_first_touch: 2026-10-26
 last_touch: ""
-next_touch: 2026-09-04
+next_touch: 2026-10-26
 priority: high
 pirate_overlap: false
 email: ""
@@ -33,6 +33,7 @@ source_urls:
 headline: "Intern to ops to credit research at Belle Haven"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Andres Falcon Gimenez
@@ -75,7 +76,7 @@ first-party: (914) 816-4633. Destination test: "Andres Falcon Gimenez" + Belle
 Haven resolves from name + firm on LinkedIn search; confirm the firm on the
 profile before sending.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-04)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-04)
 
 **255 characters** (limit 300) — derived with `len()` against the literal string
 below on 2026-09-02, before this number was written.
@@ -105,6 +106,26 @@ than about Kenneth's. No ask for time. Fair, and cheap for him.
 what the page prints. "Fixed income seat" is Kenneth's stated aim, not a claim
 about Belle Haven hiring.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-26)
+
+**Channel:** LinkedIn connection note to the verified profile in frontmatter. Kenneth sends it by hand.
+
+```
+Hey Andres, Belle Haven's page has you going intern to trading ops to credit research. I'm in my second year of Math Finance at Seton Hall, from NJ, aiming at fixed income. Would a 10-minute call Thu 10/29 or Wed 11/4 work, to hear what the ops seat taught you that research uses daily?
+```
+
+*Length (len(), 2026-10-15):* 286 characters, 52 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level associate, 2026-10-15):* MASS 32 / SIGNAL 84 / boilerplate 0% scored alone, 15% across this pass's 27-draft batch / SEND. The COST note is the 10-minute call ask itself, which is the point of this rewrite.
+
+Call days are tied to send date 2026-10-26. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** kevin-beneventine stays blocked_by this file. No Belle Haven address may be constructed.
+
+**Follow-up:** The send-relative trigger already in this file stands (it counts from the actual send).
+
+After sending: `py -3 bin/network/mark_sent.py andres-falcon-gimenez`. A reply or booked call: `py -3 bin/network/mark_reply.py andres-falcon-gimenez [--booked]`.
+
 ## Follow-up trigger
 
 **If the connection is accepted and no reply 14 days after the note goes out**,
@@ -127,6 +148,7 @@ Brook is the conversion, not another question.
 
 - 2026-09-02 — Sourced by extro from Belle Haven's own team page (bio inline; seat verbatim) and contact page (address). All five gate fields pass. LinkedIn note written, 255 characters by `len()`, staged 2026-09-04, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. Team page confirms seat, no email. NO named-person bellehaven.com address exists on any first-party page (only service@/preclear@/compliance@); the lastname+initial schema traces to broker snippets and is inadmissible, so gimeneza@ is a guess, not a pattern.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/29 or Wed 11/4). Old draft retired, not deleted. Send 2026-09-04 -> 2026-10-26. Gate: SEND. Nothing sent.
 
 ## Notes
 
@@ -135,7 +157,7 @@ Brook is the conversion, not another question.
 - Do not describe Belle Haven's AUM or strategy performance — nothing was retrieved first-party.
 - Nothing from any aggregator was used; ZoomInfo/fintrx surfaced in search and were discarded.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Intern to ops to credit research at Belle Haven
 

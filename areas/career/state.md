@@ -1,14 +1,14 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-10-13
-last_verified: 2026-10-13
-next_pass: 2026-10-14
+last_pass: 2026-10-16
+last_verified: 2026-10-16
+next_pass: 2026-10-17
 board_status: live
-roles_total: 190
+roles_total: 208
 queue_live: 5
-queue_method: "bin/career/queue_query.py --check PASS 2026-10-13 status pass (manifest = top-5 query: NEA, Citi EI, TD, MS EI, Evercore ISI; PGIM out as applied 09-21, SIG killed unpaid); undated.py --check PASS."
-sweep_status: "2026-10-13 06:33 sweep read first. 3 net-new, all killed at the gate (Point72 DRF needs a conferred degree; DV Data Center Eng + Databricks SWE are CS-degree eng seats, class of 2028). Drift: Future Founders 403 held; Valiant 401 not re-checked."
+queue_method: "bin/career/queue_query.py --check PASS 2026-10-16 17:30 (manifest = top-5 query: NEA, Citi EI, TD, MS EI, RBC GM SA Origination DE); undated.py --check PASS (26); track_gate 0 violations."
+sweep_status: "2026-10-16 11:45 sweep read first. 0 net-new across 55 boards (6348 postings). Drift 6: Evercore x3 + Academy = benign redirects (all render 200); Future Founders 403 now 200 (get-notified form, no dates); Valiant forms.gle 401 held (Google sign-in wall)."
 ---
 
 # Career - opportunity board
@@ -50,6 +50,43 @@ sit outside the split. Whether insight programs are exempt from the paid rule is
 conflict 1). Hybrid is empty. His own fall LinkedIn sends split 3 remote / 11 hybrid / 12 in-person / 19 unstated.
 
 ---
+
+# 0a-bis. OUTCRY APPLY-BOARD PASS, 2026-10-16 17:30: RBC TAKES SLOT 5; 4 NEW PACKETS; NO 2028 S&T LIVE ANYWHERE
+
+- Brief: `os/career/2026-10-16-apply-board.md` (supersedes 10-15). 21 submit-ready packets, all re-verified first-party today.
+- New packets (ATS pass, fresh reviewer, one revision each): **RBC 2027 Global Markets SA, Origination, Wilmington DE** ("Sophomore status or rising Junior", salaried, closes 11-13, accepted to 11-12 23:59; score 77) takes queue slot 5, and Evercore ISI moves first above the cap. **Voloridge QT Intern** (77, Jupiter FL). **Trillium Equity Trader NYC** (53, Spring-2028 window, class-year rule). **Capula 2027 T&R** (43, 2027/28 window, borderline size).
+- Watch: Quantbot Data Trading Analyst (64), Quantbot QR (46), Akuna QD&S (40), Standard Chartered Spring Insight US (posted today, closes 11-15, STATED UNPAID, held on Kenneth's insight-exemption call). Killed: Walleye vol QR, Quantbot MLRE, Five Rings TOE, Jain x2, Voloridge Ascend (buy-side track gate; Kenneth can override; closes 10-31; needs a professor letter).
+- MS EI: the MS careers feed has eventEndDate = Fri Oct 30 2026 for opp 22166 (matched the stated deadline on 10/10 events). Still estimated on the posting itself; submit by 10-29.
+- 2028 S&T: JPM Oracle API plus 28 other banks/AMs, none live. Piper posted a 2028 IB SA req (not filed), so the cycle is starting at the mid-market.
+- Board: 208 files. Open 46 / watch 63 / killed 59 / closed 30 / unverified 7 / applied 3.
+
+# 0a. HUNTER DAILY, 2026-10-16: NEA CLOSES TONIGHT. MS AND EVERCORE ISI READ LIVE FOR THE FIRST TIME IN DAYS
+
+- **Re-verified first-party today (~12:00 ET):** NEA "open until Friday, October 16 at 11:59pm PT" (**0d**) · Citi Early ID
+  Markets 261000166 "close on October 23rd at 11:59 PM ET", canApply true (**7d**) · TD R_1515362 endDate 10-28, "$30.00 -
+  $45.00 USD" (**12d**, safe 10-27) · **Morgan Stanley EI rendered on tal.net, no bot check:** "graduating between December
+  2028 and June 2029", sessions Nov 2 + Nov 5 virtual, still no stated close (10-30 stays an estimate, **<=14d**) ·
+  **Evercore ISI 3260 rendered:** "graduation date between December 2028 and June 2029", body states no close; 11-15 from
+  Evercore's students page (**30d**). Evercore SA 3220 hit the bot check; carries its last read.
+- **Overdue revisits cleared (9 + 2 due today):** Bridgewater IA ($71,000 / 8 weeks), Tower ($3,500-5,700/wk), Virtu
+  ($5,000-5,800/wk) all still posted on Greenhouse -> re-dated 11-01, statuses unchanged (class/eligibility still the
+  blocker). Stryker Finance NJ live, **pay now stated $20-35/hr** (score 65, stays un-packeted). Richmond Fed, Santander
+  re-dated 11-01. Citi Spring Insight (killed) and DB Virtual Insight (closed) revisits cleared.
+- **Killed / closed (2):** Point72 Cubist micro-intern -> `killed` (CS/engineering developer seat, "significant experience in
+  Python and/or C++", January IAP term). Underscore VC Venture Fellow -> `closed` (page still reads 2025-2026 cohort,
+  "Apply by 9/25").
+- **Sourcing:** 2 web searches on the empty lanes (VC/founder-edge spring fellowships; S&T sophomore insight with Nov
+  closes). **0 sourced.** Nothing cleared the five-field gate. Leads only, none first-party: Stifel Sophomore Explorers and
+  Standard Chartered Sophomore Insight (both already on the board; aggregator says mid/late-Nov *expected*), D. E. Shaw
+  fellowships (mid-Nov expected), Hustle Fund Venture Fellowship (opportunitydesk 09-22). Re-check Stifel/SC first-party
+  on the 11-01 revisit.
+- **Packets:** 0 new. Every `open` score >=70 role already carries a `drafted` packet (8 dated + 25 undated). cv_route:
+  0 MISSING; 1 REVIEW (Jefferies, unverified, no packet, harmless); claims: 1 stale cite = Citi Markets SA, already
+  `drafted-stale`. drafts.py: 36 pending / 0 approved / 0 submitted.
+- **Queue:** NEA (0d) · Citi EI (7d) · TD (12d) · MS EI (<=14d) · Evercore ISI (30d). Above the cap: Evercore SA 11-15,
+  Fox 01-10, KP 01-31. Split, paid and counted: 1 remote / 0 hybrid / 2 in-person (TD was mislabelled unpaid in the 10-15
+  header; fixed). **After tonight the paid-remote bucket is empty.**
+- **Board:** 195 role files · open 42 · watch 60 · killed 53 · closed 30 · unverified 7 · applied 3.
 
 # 0a. STATUS PASS, 2026-10-13: WHAT HE ACTUALLY SENT. THE BOARD MISSED TWO OF ITS OWN ROLES
 

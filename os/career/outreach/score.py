@@ -433,10 +433,65 @@ def verdict(mass, sig, thresholds):
 
 # ---------------------------------------------------------------- batch
 
+_SMALL_FIRM = None
+
+
+def _small_firm_ids():
+    """Contact slugs at a firm in the Summer 2027 small-firm universe (500 or fewer employees).
+
+    Membership: the contact's campaign names small-firm-2027, or its firm matches a firm in
+    os/career/small-firm-2027/research/firms-ranked.json (hunter's universe, which already dropped
+    every firm known to be over 500). Cached per process. Deterministic, no network.
+    """
+    global _SMALL_FIRM
+    if _SMALL_FIRM is not None:
+        return _SMALL_FIRM
+    _SMALL_FIRM = set()
+    p = REPO / "os" / "career" / "small-firm-2027" / "research" / "firms-ranked.json"
+    keys = []
+    for f in (load_json(p, []) or []):
+        k = f.get("firm") or ""
+        for stop in (" Capital", " Management", " Technologies", " Trading", " Securities", " Partners",
+                     " Group", " Investment", " LP", " LLC", " Inc", " &", " (", ","):
+            i = k.find(stop)
+            if i >= 3:
+                k = k[:i]
+        k = re.sub(r"[^a-z0-9 ]", "", k.lower()).strip()
+        if len(k) >= 3:
+            keys.append(k)
+    for path in CONTACTS.glob("*.md"):
+        fm = contact_fm(path.stem)
+        if "small-firm-2027" in (fm.get("campaign") or "").lower():
+            _SMALL_FIRM.add(path.stem)
+            continue
+        # The file's own sourced size: size_tier A (<200) / B (200-500), or a numeric firm_size <= 500.
+        size = re.match(r"\s*(\d[\d,]*)", str(fm.get("firm_size") or ""))
+        if (str(fm.get("size_tier") or "").strip().upper() in ("A", "B")
+                or (size and int(size.group(1).replace(",", "")) <= 500)):
+            _SMALL_FIRM.add(path.stem)
+            continue
+        firm = re.sub(r"[^a-z0-9 ]", "", (fm.get("firm") or "").lower()).strip()
+        if firm and any(re.search(r"(^| )%s( |$)" % re.escape(k), firm) for k in keys):
+            _SMALL_FIRM.add(path.stem)
+    return _SMALL_FIRM
+
+
+def resolve_level(cid, level, levels):
+    """Seat level for scoring. An MD at a firm of 500 or fewer scores as md_small_firm
+    (ratified by Kenneth 2026-10-15: there the founder or desk head can create the seat,
+    so a 10-minute call ask is legitimate). Bank MDs keep the md rule."""
+    raw = (level or "").strip() or "unknown"
+    lv = levels.get("aliases", {}).get(raw.lower(), raw)
+    if lv == "md" and "md_small_firm" in levels.get("levels", {}) and cid in _small_firm_ids():
+        return "md_small_firm"
+    return level
+
+
 def score_batch(items, lex, levels, thresholds):
     """items: [{id, subject, body, level, anchors}]. Boilerplate share is computed
     ACROSS the batch, so a message is scored against its own cohort -- which is
     exactly the comparison its recipients could make."""
+    items = [dict(it, level=resolve_level(it.get("id"), it.get("level", "unknown"), levels)) for it in items]
     shs = [shingles(words(it["body"])) for it in items]
     out = []
     for i, it in enumerate(items):

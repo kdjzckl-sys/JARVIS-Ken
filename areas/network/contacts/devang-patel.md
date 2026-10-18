@@ -10,9 +10,9 @@ how_kenneth_knows: "LinkedIn 1st-degree since 2026-03-26 (Kenneth's own export).
 status: cold
 sourced: 2026-10-01
 first_touch: ""
-planned_first_touch: 2026-10-12
+planned_first_touch: 2026-10-29
 last_touch: ""
-next_touch: 2026-10-12
+next_touch: 2026-10-29
 priority: medium
 pirate_overlap: false
 email: ""
@@ -23,6 +23,7 @@ channel_source: "Kenneth's own LinkedIn data export, Connections.csv (Complete_L
 source_urls:
   - https://www.linkedin.com/in/devang-patel721
 queued_at: "2026-09-30"
+crm: st
 ---
 
 # Devang Patel
@@ -40,10 +41,27 @@ queued_at: "2026-09-30"
 ## Why this person matters
 Equity options trader at SIG — a market-making seat, the purest version of the trading job Kenneth is targeting, at a firm with no other door in the CRM. 1st-degree since 2026-03-26, never messaged. Tier `analyst` derived DOWNWARD: 'Equity Options Trader' states no rank.
 
+## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-10-29)
+
+```
+Hey Devang, you trade equity options at SIG, the market-making seat I'm aiming at. When you skew a quote, is it the vol surface moving first or the inventory you're already carrying? I'm a Math Finance sophomore at Seton Hall. I'd love your answer over a 10-minute call; is Wed 11/4 or Thu 11/5 better?
+```
+
+*Length (len(), 2026-10-15):* 302 characters, 55 words.
+
+*Gate (score.py --level analyst, 2026-10-15):* MASS 29 / SIGNAL 84 / boilerplate 0% / SEND.
+
+Call days are tied to send date 2026-10-29. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Supersedes the connect-queue draft in areas/network/connect/drafts/2026-10-03.md (li:devang-patel), which asked for "next week" with no named day and a soft-out; not edited (outside the write wall).
+
+**Follow-up:** No follow-up for 4 weeks after it goes out; park if still silent.
+
 ## Touchpoints
 - 2026-03-26 — LinkedIn 1st-degree connection. Never messaged.
 - 2026-10-01 — Entered from the connect queue (linkedin_note). Draft staged 2026-10-12.
 - 2026-10-03 -- Gap fix. The 2026-10-01 kenneth-t1 redraft of the connect queue silently dropped this contact's draft (it existed only in the superseded `2026-10-01.v1-old-format.md`). Rewritten in the current format and re-scored: `py -3 os/career/outreach/cli.py score --stdin --level analyst` -> MASS 28 / SIGNAL 64, SEND. Live draft now in `areas/network/connect/drafts/2026-10-03.md`. `next_touch` unchanged (2026-10-12). Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-10-12 -> 2026-10-29. Gate: SEND. Nothing sent.
 
 ## Notes
 - Seat is self-reported on LinkedIn and five weeks old at entry. Nothing about this person beyond the export row is known; nothing may be invented. Draft lives in `areas/network/connect/drafts/2026-10-03.md` (the 2026-10-01.md pointer went stale when that file's redraft dropped this contact -- see Touchpoints 2026-10-03).

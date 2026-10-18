@@ -7,6 +7,8 @@ term: Summer 2027 (10 weeks)
 class_years: "stated: none — \"Pursuing a Bachelor's degree, Master's degree, or PhD in finance, economics, applied mathematics, statistics, business, computer science, or a related field.\""
 eligible: yes
 location: New York, NY (also Chicago · Greenwich · Houston · Miami · Norwalk · San Francisco — form asks which cities you can work in)
+seat: nyc
+seat_note: "New York among several offices: select New York"
 opens: ""
 closes: ""
 date_confidence: stated
@@ -207,3 +209,4 @@ hedge-fund job, so those terms stay off it.
 - 2026-09-29 — cv_route.py claims: packet cites Stillman Exchange, which the attached BUYSIDE-SELLSIDE page does not carry (Stillman came off S&T by Kenneth's instruction 2026-09-21, bin/resume/README.md; the fitter does not ship it on BUYSIDE-SELLSIDE either). packet -> `drafted-stale` (Stillman cited in bullets and/or short answers; rebuild needed, not a one-line cut). Undated and not in the live queue, so no deadline is lost.
 - 2026-10-13 - packet rebuilt against the current BUYSIDE-SELLSIDE page (Stillman bullet, sector-view/committee line, "Node, Python and Postgres", and the evidence-gate/intent-layer/retrieval claims that are not on the page all removed; FOMC engine and Trading Floor now lead). Greenhouse re-read: live, updated 2026-09-24, 18 fields. ATS pass. drafted-stale -> drafted.
 - 2026-10-13 - reviewer: no unsupported claims. Fixed: opener misstated the PM pairing and never named Verition; multi-strategy answer argued against the program; ML answer skipped the walk-forward/point-in-time evidence; added Point72 case (hedge-fund interest) and the strategy mapping (Fixed Income & Macro, Quantitative Trading); authorization answers handed back to Kenneth as legal attestations.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York among several offices: select New York).

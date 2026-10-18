@@ -5,7 +5,7 @@
 # Verifies:
 #   1. tsc --noEmit clean
 #   2. next lint clean
-#   3. seed dataset generates (scripts/seed.ts)
+#   3. account + connector + file suite (scripts/check-accounts.ts); NO seed (live book)
 #   4. offline logic suite (scripts/wso-check.ts): DPI formula, demo classification,
 #      financeability gate, lender matcher, source parsers, dedupe key, verify funnel
 #   5. next build green
@@ -63,8 +63,15 @@ try {
   Step "Lint (next lint)"
   if (Invoke-Bin "next" @("lint")) { Pass "lint clean" } else { Fail "lint errors" }
 
-  Step "Seed local dataset"
-  if (Invoke-Bin "tsx" @("scripts/seed.ts")) { Pass "seed generated" } else { Fail "seed failed" }
+  # NO SEED STEP (removed 2026-10-15). scripts/seed.ts writes data/dataset.json, which since
+  # 2026-08-25 is the LIVE sourced book (100 real companies), not a regenerable seed. Running
+  # it from a nightly gate would overwrite the real book with synthetic data. The runtime
+  # checks below boot against a scratch COPY of the live book instead (WSO_STATE_DIR).
+
+  Step "Account + connector + file suite (scripts/check-accounts.ts)"
+  if (Invoke-Bin "tsx" @("--conditions=react-server", "scripts/check-accounts.ts")) {
+    Pass "sign-up policy + token vault + egress send-ban + MIME + xlsx/CSV + import mapping all green"
+  } else { Fail "check-accounts.ts failed" }
 
   Step "Offline logic suite (scripts/wso-check.ts)"
   $chk = Join-Path $AppDir "scripts\wso-check.ts"
@@ -102,9 +109,15 @@ try {
   # AUTH_SECRET: NextAuth v5 requires a secret even with zero providers configured; supply a
   # gate-only dummy so /api/auth/providers mounts cleanly without real OAuth creds.
   $savedBackend = $env:WSO_BACKEND; $savedDbUrl = $env:DATABASE_URL
-  $savedAuthSecret = $env:AUTH_SECRET
+  $savedAuthSecret = $env:AUTH_SECRET; $savedStateDir = $env:WSO_STATE_DIR
   $env:WSO_BACKEND = "local"; $env:DATABASE_URL = ""
   $env:AUTH_SECRET = "gate-test-secret-not-for-production-use"
+  # Boot against a scratch copy so nothing the gate does can write to the live book.
+  $scratch = Join-Path $env:TEMP ("wso-gate-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
+  New-Item -ItemType Directory -Force -Path $scratch | Out-Null
+  $liveBook = Join-Path $AppDir "data\dataset.json"
+  if (Test-Path $liveBook) { Copy-Item $liveBook (Join-Path $scratch "dataset.json") }
+  $env:WSO_STATE_DIR = $scratch
 
   $env:PORT = "$Port"
   $startExe = Join-Path $AppDir "node_modules\.bin\next.cmd"
@@ -166,6 +179,7 @@ finally {
   if ($null -ne $savedBackend)     { $env:WSO_BACKEND = $savedBackend }
   if ($null -ne $savedDbUrl)       { $env:DATABASE_URL = $savedDbUrl }
   if ($null -ne $savedAuthSecret)  { $env:AUTH_SECRET = $savedAuthSecret } else { Remove-Item Env:\AUTH_SECRET -ErrorAction SilentlyContinue }
+  if ($null -ne $savedStateDir)    { $env:WSO_STATE_DIR = $savedStateDir } else { Remove-Item Env:\WSO_STATE_DIR -ErrorAction SilentlyContinue }
 
   if ($server -and -not $server.HasExited) {
     Step "Teardown"

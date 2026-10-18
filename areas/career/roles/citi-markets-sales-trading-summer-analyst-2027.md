@@ -7,6 +7,8 @@ term: Summer 2027 (10 weeks, New York)
 class_years: "\"currently pursuing a Bachelor's degree (graduating in Fall 2027 or Spring 2028)\" · \"GPA of 3.3 or above\""
 eligible: no                      # KENNETH OVERRIDE 2026-09-03 — applying regardless of the stated graduation window
 location: "New York, NY (posting: \"excited to work in our New York office\"; LinkedIn lists Hybrid)"
+seat: nyc
+seat_note: "New York office"
 opens: 2025-12-24
 closes: ""
 date_confidence: stated
@@ -155,3 +157,4 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 - 2026-09-03 — reviewer: no unsupported claims; cut the Early-ID hedge from the third short answer (it appeared three times), replaced the generic 'rotation' sentence in Why Citi with the two Citi programmes he has actually done, added the New York line the posting asks for.
 - 2026-09-29 — cv_route.py claims: packet cites Stillman Exchange, which the attached S&T page does not carry (Stillman came off S&T by Kenneth's instruction 2026-09-21, bin/resume/README.md; the fitter does not ship it on BUYSIDE-SELLSIDE either). packet -> `drafted-stale` (Stillman cited in bullets and/or short answers; rebuild needed, not a one-line cut). Undated and not in the live queue, so no deadline is lost.
 - 2026-10-08 - packet: drafted-stale (cv_route claims: cites Stillman Exchange, not on the S&T page). Score 46, not queue-eligible; not rebuilt.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York office).

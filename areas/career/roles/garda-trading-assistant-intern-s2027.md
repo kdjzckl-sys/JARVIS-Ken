@@ -2,11 +2,13 @@
 employer: Garda Capital Partners
 role: Trading Assistant Intern
 lane: s-and-t
-status: watch
+status: killed
 term: Summer 2027
 class_years: "stated: none - 'Pursuing or completed a Bachelor's degree in Finance, Economics, Business, or related field'"
 eligible: "yes"
 location: Wayzata, Minnesota, United States
+seat: out
+seat_note: "Wayzata, MN"
 opens: ""
 closes: ""
 date_confidence: stated
@@ -25,6 +27,7 @@ reviewed: ""
 sourced: 2026-09-30
 applied: ""
 revisit: ""
+drop_reason: "location (Kenneth 10-16, NY only): seat is Wayzata, MN"
 ---
 
 # Garda Capital Partners - Trading Assistant Intern
@@ -41,3 +44,4 @@ None in CRM (no Garda contact in `areas/network/contacts/`).
 ## Log
 - 2026-09-30 - sourced from sweep.py net-new (Greenhouse board gardacp, updated 2026-09-29); verified via the Greenhouse API. Score 58, watch. No packet.
 - 2026-10-09 — Re-verified first-party in the OUTCRY small-firm-2027 sweep: Greenhouse board `gardacp` lists this requisition (14 jobs on the board; Rates/Credit/Mortgages updated_at 2026-09-14, Trading Assistant 2026-09-29). Still live, still no close date. Firm size from Form ADV Part 1A Item 5.A: **224 employees** (CRD 282439, annual amendment 2026-03-27) = Tier B in `os/career/small-firm-2027/firms.md`.
+- 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Wayzata, MN per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.

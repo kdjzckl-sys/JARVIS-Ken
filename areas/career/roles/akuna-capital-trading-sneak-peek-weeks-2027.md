@@ -2,11 +2,13 @@
 employer: Akuna Capital
 role: "Expression of Interest: 2027 Trading Sneak Peek Weeks"
 lane: s-and-t
-status: watch
+status: killed
 term: "One-week sessions during 2027 (Chicago)"
 class_years: '"Graduating between December 2027 – August 2028"'
 eligible: no
 location: "Chicago, IL"
+seat: out
+seat_note: "Chicago, IL"
 opens: 2026-07-19
 closes: ""
 date_confidence: stated
@@ -23,10 +25,11 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-09
 applied: ""
-revisit: 2027-07-15
+revisit: ""
 program: insight
 track_class: st
 st_track: "Trading"
+drop_reason: "location (Kenneth 10-16, NY only): seat is Chicago, IL"
 ---
 
 # Akuna Capital — Expression of Interest: 2027 Trading Sneak Peek Weeks
@@ -52,3 +55,4 @@ None this pass. The small-firm-2027 run built packets only for the eligible-as-w
 - 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep (Greenhouse akunacapital 7986086, first-party). Watch; revisit 2027-07-15 for the class-of-2029 edition.
 - 2026-10-09 — Sweep URL drift [MOVED]: www.akunacapital.com redirects to akunacapital.com. Greenhouse API 7986086 re-read: 200, unchanged ('Graduating between December 2027 – August 2028'). apply_url updated. Stays watch.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=st (options market maker; trading program). Kept at watch. Apply ONLY through: Trading.
+- 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Chicago, IL per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.

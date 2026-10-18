@@ -32,6 +32,7 @@ source_urls:
 headline: "Morgan Stanley, Cantor, Titan: a trader's view"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Dennis Santangelo
@@ -83,7 +84,7 @@ conversation from remembering a name. If Kenneth is a known quantity here by
 early 2027, this is a person who can say something useful about him to someone
 who matters — which is the entire point of the lane.
 
-## Draft
+## Draft (retired 2026-10-15, superseded by the call-ask draft below)
 
 **Person:** Dennis Santangelo — **Network:** `s-and-t` (tier `vp`) —
 **Channel:** **EMAIL** to `dsantangelo@titanpartnersgrp.com`. **Not a LinkedIn
@@ -125,6 +126,7 @@ Then stop. No third touch on a cold first contact.
 
 ## Touchpoints
 - 2026-09-22 — Sourced from Titan Partners' first-party team page; title, bio and email all re-pulled from raw bytes by extro. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-10-27 -> 2026-10-27. Gate: SEND. Nothing sent.
 
 ## Notes
 
@@ -165,7 +167,7 @@ or `md` touches that day. Verified by a per-date and per-week `next_touch` sweep
 across all contact files on 2026-09-22 (`les-00011` / `les-00007`).
 
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Morgan Stanley, Cantor, Titan: a trader's view
 
@@ -184,3 +186,30 @@ Two sentences whenever you have them. I'm two years from applying, so nothing ri
 
 Kenneth
 ```
+
+## Draft - call ask, email, 2026-10-15 (send 2026-10-27)
+
+**Subject:** Morgan Stanley, Cantor, Titan: a trader's view
+
+```
+Hey Dennis,
+
+Your Titan bio runs Morgan Stanley, then eleven years of institutional equity trading at Cantor, now Director of Trading at a boutique. Most accounts of the job I hear come from people who have worked at one size of firm.
+
+I'm in my second year of Mathematical Finance at Seton Hall.
+
+Could we talk for 10 minutes by phone Wed 11/4 or Thu 11/5, after the close, about what a boutique desk shows you that Cantor never did?
+
+Best regards,
+Kenneth Lionel
+```
+
+Signature block empty (st-emails.json signature would print the name twice).
+
+*Length (len(), 2026-10-15):* 464 characters, 84 words.
+
+*Gate (score.py --level vp, 2026-10-15):* MASS 30 / SIGNAL 84 / boilerplate 0% / SEND.
+
+Call days are tied to send date 2026-10-27. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Verified address dsantangelo@titanpartnersgrp.com. If a Gmail draft exists from the 09-28/10-08 batch it holds the old copy: replace it.

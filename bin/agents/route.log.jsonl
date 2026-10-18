@@ -28,3 +28,9 @@
 {"ts": "2026-10-12T15:42:42", "os": "auctus", "seat": "TORQUE", "brief": "inbox/routed/2026-10-12-ig-saves-torque.md", "note": "", "from": "JARVIS", "result": "opened"}
 {"ts": "2026-10-12T15:42:54", "os": "forge", "seat": "ANVIL", "brief": "inbox/routed/2026-10-12-ig-saves-anvil.md", "note": "", "from": "JARVIS", "result": "open-use-sendmessage"}
 {"ts": "2026-10-12T15:43:30", "os": "self", "seat": "BALLAST", "brief": "inbox/routed/2026-10-12-ig-saves-ballast.md", "note": "", "from": "JARVIS", "result": "opened"}
+{"ts": "2026-10-15T12:00:05", "os": "forge", "seat": "ANVIL", "brief": "os/altego/routed/2026-10-13-usage-score-cwd-and-fire-guard.md", "note": "", "from": "PRISM", "result": "opened"}
+{"ts": "2026-10-15T15:57:20", "os": "forge", "seat": "ANVIL", "brief": "os/career/routed/2026-10-15-network-workbook-link.md", "note": "", "from": "OUTCRY", "result": "ram-guard"}
+{"ts": "2026-10-15T17:24:35", "os": "forge", "seat": "ANVIL", "brief": "os/career/routed/2026-10-15-network-workbook-link.md", "note": "", "from": "OUTCRY", "result": "opened"}
+{"ts": "2026-10-16T15:26:44", "os": "forge", "seat": "ANVIL", "brief": "os/career/routed/2026-10-16-jarvis-on-vercel.md", "note": "", "from": "OUTCRY", "result": "opened"}
+{"ts": "2026-10-16T20:41:14", "os": "altego", "seat": "PRISM", "brief": "inbox/routed/2026-10-16-zag-vanilla-adoption-spike.md", "note": "", "from": "JARVIS", "result": "opened"}
+{"ts": "2026-10-16T21:08:04", "os": "self", "seat": "BALLAST", "brief": "os/career/routed/2026-10-16-sticky-retro-bullets.md", "note": "", "from": "OUTCRY", "result": "opened"}

@@ -474,6 +474,31 @@ body {
 }
 .nx-nav[aria-current="page"] .nx-nav-count { color: var(--nx-fg-2); }
 
+/* CRM switcher — the top of the rail. Four scopes over one snapshot; the desks
+   below it work inside whichever is selected. Selection is a raised surface and
+   a border, NOT the accent: the accent already marks the selected desk, and two
+   accent fills in one rail would make neither read as "where am I". */
+.nx-crm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--nx-r);
+  color: var(--nx-fg-2);
+  font-size: 13px;
+  text-align: left;
+  transition: background-color 90ms linear, color 90ms linear, border-color 90ms linear;
+}
+.nx-crm:hover { background: var(--nx-hover); color: var(--nx-fg); }
+.nx-crm[aria-pressed="true"] {
+  background: var(--nx-raised);
+  border-color: var(--nx-line-2);
+  color: var(--nx-fg);
+  font-weight: 600;
+}
+
 .nx-header {
   height: 56px;
   flex: none;

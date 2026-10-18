@@ -7,6 +7,9 @@ term: Summer 2027
 class_years: "stated: none — \"Pursuing a Bachelor's or Master's Degree in finance, economics, etc.\""
 eligible: yes
 location: New York (on-site)
+seat: nyc
+seat_note: "posting: 'Rates Trading Desk in New York' (Greenhouse 4934006004, read 10-16)"
+pay: "$55/hr (stated)"
 opens: 2026-09-02
 closes: rolling
 date_confidence: stated
@@ -18,7 +21,7 @@ source_urls:
   - https://boards-api.greenhouse.io/v1/boards/gardacp/jobs/4934006004?questions=true
 lead_urls:
   - https://www.linkedin.com/jobs/view/4462721993/
-crm_link: ""
+crm_link: "areas/network/contacts/gary-cameron.md (cold, unsent; also tim-magnusson)"
 packet: drafted
 resume_as_of: 2026-10-12
 cv_variant: "BUYSIDE-SELLSIDE"
@@ -65,9 +68,12 @@ Sibling postings on the same board: **Credit** (6163540004, own role file) and *
 
 ## Referral path
 
-CRM grep for "garda" in `areas/network/contacts/` on 2026-09-03: **no hits.** No known Seton
-Hall alumni at Garda in `areas/network/alumni/`. Cold application; the referral line is empty
-and this file does not invent one.
+**Updated 2026-10-15: two Garda decision-makers are now on file, both cold, neither messaged.**
+`gary-cameron.md` (Deputy CIO, head of the New York office: the office this seat sits in; extro
+first touch drafted for 10-13, unsent) and `tim-magnusson.md` (CIO, Wayzata; drafted for 11-03).
+Neither is a referral. The Greenhouse form has no referral field, so nothing changes in the
+application. Apply first; if the Cameron note is sent and answered, that thread can carry the
+fact that the application is in. Extro owns it (`os/career/small-firm-2027/README.md` slot 2).
 
 ## Packet
 
@@ -97,6 +103,7 @@ https://linkedin.com/in/kenneth-lionel73 · Website: leave blank (ASK_KENNETH) �
 **Time to submit: ~10 minutes** once the two files are attached.
 
 ## Log
+- 2026-10-15 - OUTCRY apply-board pass: re-verified first-party, Greenhouse API job 4934006004 HTTP 200, rolling, "Hourly Compensation for this role is expected to be between: $55 - $55 USD". Form: 10 fields, cover letter required, unchanged. Referral updated: gary-cameron + tim-magnusson on file, cold, unsent.
 
 - 2026-09-03 — Sourced from the LinkedIn "Finance Intern" job alert (Hoboken + South Orange, both
   carried job 4462721993). Description pulled first-party from Greenhouse `gardacp`
@@ -113,3 +120,5 @@ https://linkedin.com/in/kenneth-lionel73 · Website: leave blank (ASK_KENNETH) �
 - 2026-10-09 — Re-verified first-party in the OUTCRY small-firm-2027 sweep: Greenhouse board `gardacp` lists this requisition (14 jobs on the board; Rates/Credit/Mortgages updated_at 2026-09-14, Trading Assistant 2026-09-29). Still live, still no close date. Firm size from Form ADV Part 1A Item 5.A: **224 employees** (CRD 282439, annual amendment 2026-03-27) = Tier B in `os/career/small-firm-2027/firms.md`.
 - 2026-10-11 — hunter daily: packet -> drafted-stale. The cover letter cites the Stillman Exchange column, which the attached BUYSIDE-SELLSIDE page does not carry (PDF text layer read 10-11). cv_route.py claims did NOT flag it (it reported only Citi/T. Rowe/Verition), so the checker misses claims inside the blockquoted letter. Rebuild the letter from the current page before it returns to review.
 - 2026-10-12 — hunter daily: cover letter rebuilt from the current BUYSIDE-SELLSIDE page. Removed the Stillman Exchange claim, "Node, Python and Postgres" (page says Node and Postgres), and the evidence-gate / intent-layer systems (not on the page); FOMC engine + Trading Floor in. ATS pass. reviewer: no unsupported claims; "rates experience" contradicted the skills line and "same loop with a different dataset" read naive (he has not backtested a trade) — both replaced; Trading Floor + trading/risk-systems line added. packet drafted-stale -> drafted.
+- 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Greenhouse API 4934006004 HTTP 200: live, Summer 2027 Rates desk NY, "$55 - $55 USD" hourly. Rolling.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (posting: 'Rates Trading Desk in New York' (Greenhouse 4934006004, read 10-16)).

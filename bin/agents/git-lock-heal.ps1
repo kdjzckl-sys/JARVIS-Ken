@@ -10,9 +10,11 @@
 # RULE - all three must hold, or nothing is touched:
 #   1. the lock is ZERO bytes  (a live git op writes the new index INTO the lock,
 #      so a non-empty lock may be a write in flight)
-#   2. it is older than -MinAgeMinutes (default 10; a real op holds it for ms-s)
-#   3. no git.exe process is running (parallel sessions fire short `git status`
-#      calls constantly; wait for a gap rather than race one)
+#   2. it is older than -MinAgeMinutes (default 2 since 2026-10-17; a real op holds it for ms-s)
+#   3. no git.exe that could OWN it is running: started before the lock's mtime
+#      (+5s) and not a `--no-optional-locks` reader. Later processes cannot own it.
+#      ("no git at all" never happened with the editor and fleet polling, so the
+#      healer starved.)
 #
 # Output, one line:
 #   "git-lock: none"                                    exit 0
@@ -25,7 +27,7 @@
 [CmdletBinding()]
 param(
   [string]$RepoRoot,
-  [int]$MinAgeMinutes = 10,
+  [int]$MinAgeMinutes = 2,
   [switch]$DryRun
 )
 $ErrorActionPreference = 'Continue'
@@ -41,7 +43,20 @@ try {
   $fi     = Get-Item -LiteralPath $lock -Force
   $ageMin = [math]::Round(((Get-Date) - $fi.LastWriteTime).TotalMinutes, 1)
   $ageTxt = if ($ageMin -ge 120) { '{0:N1}h' -f ($ageMin / 60) } else { '{0}m' -f $ageMin }
-  $gits   = @(Get-Process -Name git -ErrorAction SilentlyContinue)
+  # Only the git process that CREATED the lock can own it, and it must have started before
+  # the lock's mtime. A git that started later would have failed to create the lock.
+  # "Any git running" starved this healer: editor/Claude UI pollers and fleet `git config`
+  # reads run near-constantly (JARVIS, 2026-10-17). So count only git processes that started
+  # before the lock (+5s slack) and are not --no-optional-locks readers.
+  $gits = @()
+  try {
+    $cutoff = $fi.LastWriteTime.AddSeconds(5)
+    $gits = @(Get-CimInstance Win32_Process -Filter "Name='git.exe'" -ErrorAction Stop |
+      Where-Object { $_.CreationDate -le $cutoff -and (-not $_.CommandLine -or $_.CommandLine -notmatch '--no-optional-locks') } |
+      ForEach-Object { [pscustomobject]@{ Id = $_.ProcessId } })
+  } catch {
+    $gits = @(Get-Process -Name git -ErrorAction SilentlyContinue)
+  }
 
   $why = @()
   if ($fi.Length -gt 0)           { $why += ("non-empty ({0} bytes): may be a write in flight" -f $fi.Length) }

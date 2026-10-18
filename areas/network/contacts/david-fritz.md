@@ -11,9 +11,10 @@ how_kenneth_knows: ""
 status: "cold"
 sourced: "2026-10-06"
 first_touch: ""
-planned_first_touch: "2026-10-13"
+planned_first_touch: "2026-10-19"
 last_touch: ""
-next_touch: "2026-10-13"
+next_touch: "2026-10-19"
+crm: st
 priority: "high"
 pirate_overlap: false
 email: "david.fritz@bbva.com"
@@ -115,6 +116,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 
 - 2026-10-06: Sourced from the team page and author page; email verified first-party. Nothing sent.
 - 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-13. Nothing sent. The 2026-10-08 Gmail draft holds the OLD copy: replace it before sending.
+- 2026-10-15 — Call-push check: draft already asks for a call (Thu 10/22 or Fri 10/23, 9-11am ET; still valid for a Mon 10-19 send); text unchanged. Send 2026-10-13 -> 2026-10-19. Gate: SEND (vp, MASS 25 / SIGNAL 61). The 10-08 Gmail draft still holds the OLD copy; replace it first. Nothing sent.
 
 ## Notes
 

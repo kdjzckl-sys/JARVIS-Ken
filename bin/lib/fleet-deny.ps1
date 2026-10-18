@@ -21,7 +21,8 @@
 #     occurrence or a space-split list is the kind of argv detail that breaks quietly.
 
 $global:JarvisFleetDenyJson  = Join-Path $PSScriptRoot 'fleet-deny.json'
-$global:JarvisFleetDenyFloor = @('mcp__claude_ai_Higgsfield', 'mcp__claude_ai_Higgsfield__*')
+$global:JarvisFleetDenyFloor = @('mcp__claude_ai_Higgsfield', 'mcp__claude_ai_Higgsfield__*',
+                                 'mcp__claude_ai_Base44', 'mcp__claude_ai_Base44__*', 'mcp__base44', 'mcp__base44__*')
 
 function Get-FleetDeniedTools {
     $denyList = New-Object System.Collections.Generic.List[string]

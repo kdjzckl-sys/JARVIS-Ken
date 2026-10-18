@@ -7,6 +7,8 @@ term: Summer 2027
 class_years: "usually approaching their final year of full-time study"
 eligible: no
 location: New York
+seat: nyc
+seat_note: "New York"
 opens: ""
 closes: ""
 date_confidence: stated
@@ -68,3 +70,4 @@ contacts there, and it recruits both markets and strategy seats.
 ## Log
 - 2026-08-01 — Sourced, first-party verified. Class-year blocked → watch. Eligibility
   language quoted verbatim so no future pass has to re-fetch to re-derive it.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York).

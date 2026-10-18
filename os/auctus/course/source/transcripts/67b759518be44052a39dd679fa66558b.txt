@@ -1,0 +1,104 @@
+Alright guys, so in this video I'm actually gonna show you exactly how to get your, you know, real retention data, uh, you know, your ad spend from the day.
+If you have anything you're doing on Facebook, on Meta, on Instagram, whatever it is, um, in this video I'm gonna show you guys exactly how to connect your access tokens.
+So you could actually pull, you know, your, you know, the amount of comments you're getting every single day, the amount of likes you're getting every single day, um, you know, your ad spend for the day, uh, your cost per lead for the day, you know, all the, you know, the negative comments you've got
+And it can actually literally reply to the negative comments for you if you want it could also create posts for you It could literally do all the posting itself.
+It could respond to DMs It could do anything which is actually crazy just from a simple, you know, text from your WhatsApp if you want to connect it here Or you can obviously talk to her in here as well, right?
+So for the sake of this video, I actually just made a new a new super agents I just called it retention bots But I'll probably do quite a lot of other stuff for this as well And what you're gonna need to do is you're gonna need to just simply just access access, your access token, and then essentially
+prompt it, right? So if you do say, you know, connect it through Meta, or just, hey, I want to, you know, connect my Instagram APIs and stuff like that, please send them every morning.
+They'll actually say, just, no, this is impossible. So what you need to ask is simply, just, hey, I have access token.
+I want to see my Edson for Day-On-Ads manager. You can also say, I want also want you to, you know, reply to negative comments.
+I also want you to, you know, see my retention data, like whatever it is, the opportunities or essentially endless here.
+So how do you have to do this in the first place? How do you get your access token? Now, this is gonna get slightly complicated, which I'll kind of just show you guys exactly how to do things here, but let's get into the video.
+So what you're gonna need to do is you're gonna, there's gonna be a few different things here. So you're gonna need to go to apps.
+So the way to get to apps is you wanna go to businessofffacebook.com and then just go to your settings here, right?
+So you're probably gonna be, you know, if you just go to your ads manager, if you guys are running ads, and then just click on settings, right?
+That's all we need to do, just go to businessoffface.com, and then you should be good, and then click on settings, right?
+If you do not have a portfolio, like a business portfolio, just create one, and then connect your Instagram to this, or your Facebook to this, whatever sort of thing you actually want to do this for, and then from there, you're going to be able to get all this data.
+So this is going to get slightly complicated, but it's actually relatively pretty, pretty simple. So I just created this now, I called it super agent, right?
+So let's just, I'm actually just going to honestly just redo everything just to walk you guys step by step, right?
+So what you need to do is you need to click on apps, right? And then you need to click on add, create a new app ID, right?
+And then I'm just going to call it super agent 2.0. Click on next, use cases, all right, to go to all, and this is really just gonna depend on what you're actually gonna use it for, right?
+For example, I'm probably gonna need to, well, I'm probably gonna actually maybe have it, you know, create some ads for me.
+This is gonna be pretty cool. Also, I'm going to actually have it manage content on Instagram, and let's see what else we could do.
+It could also start WhatsApp conversations as well, which is pretty crazy too. But I think that's pretty much it. Let's probably just do these as well.
+So yeah, that is pretty much it. For my specific use case scenario, if you guys want to do more stuff with this, you could also do it engage with customers on messenger, whatever it is.
+For this example, you can literally have a response to native comments. You could do whatever you want. It's actually crazy the amount of stuff you can even post content for you, which is crazy.
+So from here, obviously all these other ones are blurred out. But what you need to do is you just need to connect to your exact business portfolio, that your Instagram is connected to or your ad accounts are connected to, whatever sort of thing, all your digital assets, like your Instagram account, Facebook
+account, whatever it is, is connect to that one, the correct one, and then click on next, and then just review everything and then click on create app.
+So from here it's going to take a tiny bit and then essentially from here we're just going to actually give it access to you know permissions and kind of things we're actually going to need you to do with it right.
+So let's go into use cases. So here we're just going to customize and we're essentially just going to select all the things that we're actually going to do with that, right?
+So for example, let's just say that we want to, let's say read the engagement, add to app review, continue. Okay, boom, let's go.
+And then let's just say ads read, go to app review. I believe this is actually already added when it kind of shows that, so that's good.
+So it technically already has all these things selected already. I'm just going to go back to a few things to actually add in a few more.
+So let's just go to here. So, for example, let's, okay, then click on permissions and features. And then let's just say we want to look at, you know, insights, right?
+Okay, so let's get into the insights. Okay, boom, this is the right one. Cool, manage messages, right? So, a Galitdi talk to your clients or you can talk to people that you want.
+For example, you know, Galitdi have, you can have like an auto DM bot in here, right? Whatever you want to do.
+This is already selected. Do, do, do, let's just see a few of the things. I'm pretty sure this is honestly just for this specific case scenario.
+It can also leave comments, right? So, for example, here, you know, Galitdi, It can literally like reply to negative comments for you and just like keep your reputation up Or it can you know message anyone you want or you know whatever is there's an insane amount of stuff you can do It can even post
+content for you. This is actually insane guys I don't think you guys realize the extent of how crazy this is like you could literally just have this run your entire business for you Right could let you just post content for you it could post content for your clients.
+You know, whatever you want to do This is actually crazy stuff So, I'm not going to give it access to this specifically because I don't really need it for this case scenario, but I don't really need to for this one as well, but yeah, that's pretty much it.
+Anything you guys need to do, just click on Add to App Review, and then after you've done that, it should be good to go.
+And then from here, what you need to do is you just need to click on Add Account, right? So, this is just going to essentially, you're just going to connect your Instagram account, right?
+So, I'm obviously, I don't need to log in, but this is pretty much what you guys are going to do in this specific case scenario.
+Okay, so I'm actually just not going to log in here, but what you're going to need to do is, you obviously need to log in to it, and then you're pretty much good to go, right?
+So that's it. You're going to be able to generate the access token here. Click on Verify and save. Actually, no, you don't need to do that because that's for a different section, but from here, you don't even need to publish it, right, which is really, really good.
+So you're just going to need to go back to here, right, and then your app's actually, if you just refresh, it's going to show up in this section.
+It should, okay, boom. So we have it here. Now we actually just want to connect the assets, right? So I'm just going to connect the specific ad accounts.
+Okay, so this is also a super important part as well. This will actually just make everything way more simpler. So you don't have to connect direct access keys every single time.
+And this is just the easiest way to do it, right? So what you need to do is you need to go to system users and this will also make some make sense in the next step.
+I'm going to do it right after this, right? So go to system users, you probably will not have any available here.
+And then you just want to do is just click on add and then just you could just name it whatever you want to do, like even like super agent 2.0 or whatever it is.
+And then you could give it an admin access. I actually won't be able to cry one because I've already capped out on the maximum number ones, but I have mine here.
+So what you need to do is you need to go to assigned assets and essentially just assign it more assets.
+So you can actually go, if you go back to your apps, here, super agent, assign people, right, and then essentially here you just want to assign the system user, right, so click on assign and then if you go to system users here, make sure you also assign your Instagram account as well and also any other
+add accounts too, right, so for example if you guys have some add accounts, for example this one, you know, you could literally just click on Assign People and then make sure you sign that, manage a lot of account to click on Assign.
+And then also Instagram accounts as well. Assign People. Boom, click on Assign. And then anyways, you should be good to go.
+From here, after you've done all this stuff, then all you literally have to do is click click on generate access token, select the app, and then you should be good to go, right?
+So I've already done this in the next step, but I'll still do it again for you guys right here. So just make sure all the ones are selected properly which ones you actually want to do.
+Click on generate access token, copy that, and then paste it into base 44, and then you should be good to go.
+Just want to make this quick video to kind of make sure you guys actually create the system using the first place, and then make sure it has access to everything.
+So yeah, and I'm also going to assign people as well. Okay, then I'm actually going to assign people as well here.
+So I'm just going to click on Manage App and it should be good to go, right. So from here, what we're going to do is go to Systems Users, I've assigned it to this one.
+As you can see, my app is down here, right. And then we're going to do click on Generate Token, then you're going to select the exact app you just built, click on Next, never.
+And then you're just going to select the exact permissions you're going to need, right? So for example, let's just say we want it to manage insights, manage ads, reengagement, ads read.
+And if I wanted to post ads as well for me, I could do that. But let's just say for these, that's pretty much it.
+Um, no, obviously you need to verify myself. All right, so I've just verified myself and it's just going to give me the access token now.
+Okay, so this is obviously going to be blurred out. And I'm not going to leak myself, but waiting to do is just need to copy it, right?
+And then you're just going to go back to base 44, this is also going to blurred out as well. And then, uh, click on submit secrets.
+All right, and then it's going to take a bit to obviously submit it. And then from here, it's pretty much good to go, right?
+So there's nothing really else you guys have to do after this point. It will essentially just start to, yeah, just populate all the data.
+It's going to be able to see all your attention data, all your ads data. It also depends on the things you need to do for it.
+For example, if you want to respond to comments, you could obviously give it, you could upload like an S.O.P. document or example comments you wanted to, you know, of exactly how it could respond to negative ones, or, you know, whatever it is, or even like the posting schedule and you could give it,
+you know, all those things, right? And then from here, this is kind of just, you know, things that you guys can, you know, just figure out kind of yourself after this point and kind of just customize it, for example, if I wanted to say what was my biggest spend day, or whatever, this is just going to
+be customizable to you guys after this point and is pretty self-explanatory. But after this, this was honestly the hardest part is getting the access token.
+So you guys are good to go, and that's pretty much it. So what was my biggest spend day? We've just paused the answer for the past, but let's just see if you can see the previous data.
+So, yeah, this is really good stuff. So this is just one example. Now since it does have access to everything, like I said, it could start posting for me, or it didn't actually give it a posting access, but it could like seal my retention data or whatever it is.
+Um, what was the most recent retention data? Let's see, right? So it's good to give me really good, you know, suggestions, small, just daily morning report, just kind of, you know, tell me what the actual breakdown is.
+Um, and this could obviously connect to WhatsApp, and it could just text you every single morning, which is actually just, it's still, it still amazes me to this date that we have access to this kind of technology.
+So it is crazy, crazy stuff. Um, we have, we do not have access to this. Okay, no problem. It requires mention inside scope.
+Okay, no problem. Let me just give an access. So there is going to be slightly back and forth. It might be some bugs and stuff like that.
+So I'm pretty sure I technically already did give an access to that. But let me just go into here. Because I'm pretty sure I already give an access.
+But there's going to be a bit of back and forth and stuff like that, which is obviously normal, so let me just kind of do this right now.
+Okay, yeah, technically I actually didn't even have that, so bone, oh, do not mean to do that. Okay, so yeah, there's just a bit of like kind of messed around back and forth.
+might have not added it in here. Let's just go and see if we did that. I'm pretty sure we did.
+That is answering engagement. It's going to be basic. Okay, let's see. And, yeah, so this is just another method of getting it.
+If this is seriously failing you, this is just another way of getting it. If you guys are still having issues, all you need to do is just go to up here.
+So, developer is on Facebook.com slash tools slash explorer. And it will give you the option to get an access token as well if it is seriously failing you.
+Now, you will still have to go through the app way to give the permissions in the first place. because this is a limited amount of things, and these ones are only the ones that I actually gave it access for the app, right?
+So, right, so just to, you know, kind of recap, like these are all the ones that I actually gave it access to.
+Right, so, let me just pull it up here. All right, so these are all the ones here, and these are all the ones as well.
+That's the same ones. So if it's for whatever reason you can't get the access token, you know, through the Meta business suite And also this is like not the full ones.
+I don't think you guys could start, you know hacking and stuff like that. I'm joking But so yeah, so this is pretty much like You know, you just whatever it is we'll do ads read You know manage insights and scum basics, you know, whatever it is You click on generate access token It's gonna prompt you
+, you know, up up here to kind of verify yourself as well log in But if if this method if the first one is not working you could also technically get it through there Copy it and then just paste it in to hear and you guys should not have any issues If just if you guys are still a bit lost on this just
+watch of it again, I know it's got slightly technical You know if you guys are obviously slightly confused all you got to do is just watch this video one more time Maybe just put in one X speed if you guys were speeding up just kind of review it again just walk step-by-step because this should not fail
+you at all, and yeah, that's pretty much it. Now, like I said, if you guys do want to start actually selling this exact tool to businesses, and even, for example, even a good, you could literally give it just average retention data or just generate scripts for the businesses that you're selling this
+to or even post it automatically for you like we were going on in previous video, I'm going to show you guys exactly how to package is correctly, how to pitch us to businesses, the whole operations of it, the whole mindset of it, how to scale, we're going to give you guys direct one-on-one support of
+exactly how to take this next level. If you guys do want to start getting results just like this, which is going to be great, you guys will kind of see just some of the results for that game.
+This is pretty insane stuff, right? So it's zero to 10k weeks in the first screen, half weeks of joining, $800 per month, they were trying to make money online for two years in a row or make an $800 per month after two years, and they jumped to $25,000 per month in the first 60 days of joining the high
+ticket program. One came out to 10, came out to 13 days, zero to 12 K profit weeks in the first two weeks, zero to 20, came out to the first 30 days, all the stuff, zero to 50, came out to nine 30 days.
+We have a lot of crazy results, and trust me, you cannot do this on your own, you need guys, you need mentor, which is going to be me, and you need a very tight, tight, tight community.
+You need way more course modules and all that stuff, right? So, if you You guys can't really do this on your own, it's going to be extremely, extremely hard to.
+We have a way, way, way better way of doing this. We have over $10 million in client results in verified, you know, client results revenue.
+Right. So all you guys want you to do is just book a call below. And yeah, that's pretty much it.
+So we bond the description, just book a call with my team, and I'll see you guys very soon on the next one.
+And so, yeah.

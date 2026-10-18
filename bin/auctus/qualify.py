@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Inbound qualifier for Auctus free-call bookings -- Class C, deterministic, no model.
 
-Ratified by Kenneth 2026-10-07: a free 20-min call sits in front of the $2,500
+Ratified by Kenneth 2026-10-07: a free 20-min call sits in front of the $2,499
 Diagnostic, with three required Calendly questions. This script scores one
 booking from those answers, writes lambo a reply DRAFT, and logs the touch into
 the inbound layer so attribution is never lost.
@@ -15,11 +15,20 @@ Usage
       --workflow "chasing payoff letters and lender docs before closing" \
       [--asset li-bottleneck-03-filing-clock] [--booked "2026-10-09 14:05"] [--dry-run]
 
-Score (0-6): vertical 0-2 + headcount 0-2 + workflow 0-2.
+Score (0-6): business 0-2 + headcount 0-2 + workflow 0-2.
   >=5 fit   -> confirm + one prep question
   3-4 maybe -> confirm + one qualifying question
   <=2 no    -> polite redirect to the newsletter (the call is still honoured if they keep it)
-Vertical 0 AND headcount 0 is always "no".
+Business 0 AND headcount 0 is always "no".
+
+Business fit is INDUSTRY-NEUTRAL since the 2026-10-16 pivot
+(decisions/2026-10-16-auctus-market-pivot.md: any industry, whole US, Tri-State
+primary). It used to score title/mortgage 2 and real estate 1, which would have
+marked a 40-person HVAC firm a weaker fit than a 3-person title shop. Now:
+  2 = a named operating business of any kind
+  1 = blank or too vague to tell ("other", "n/a", "small business")
+  0 = not a buyer: students, job seekers, and agencies/freelancers who sell the
+      same thing Auctus sells (they're peers or competitors, not clients)
 """
 from __future__ import annotations
 import argparse, datetime as dt, re, subprocess, sys
@@ -29,9 +38,14 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "areas" / "auctus" / "lambo" / "qualify"
 INBOUND = ROOT / "os" / "auctus" / "inbound" / "inbound.py"
 
-V2 = ("title", "settlement", "escrow", "mortgage", "lender", "closing")
-V1 = ("real estate", "brokerage", "realty", "law", "legal", "accounting", "cpa", "insurance",
-      "property management", "appraisal", "home inspection")
+# Not a buyer. Matched as phrases so "title agency" / "insurance agency" /
+# "staffing agency" still count as operating businesses.
+NOT_A_BUYER = ("student", "job seeker", "looking for a job", "looking for work", "unemployed",
+               "ai agency", "automation agency", "marketing agency", "digital agency", "seo agency",
+               "web agency", "web design", "smma", "lead gen agency", "freelancer", "freelance",
+               "ai consultant", "automation consultant", "reseller", "affiliate")
+TOO_VAGUE = ("", "n/a", "na", "none", "other", "business", "small business", "company", "self",
+             "personal", "me", "idk", "not sure")
 WORKFLOW_WORDS = ("intake", "closing", "schedul", "follow", "invoice", "document", "doc ", "docs",
                   "data entry", "email", "report", "onboard", "payoff", "search", "crm", "lead",
                   "file", "order", "quote", "commission", "transaction", "compliance", "billing")
@@ -40,16 +54,22 @@ VAGUE = ("curious", "learn about ai", "not sure", "exploring", "just looking", "
 SOURCE_CHANNEL = {
     "linkedin": "linkedin-personal", "instagram": "instagram", "newsletter": "newsletter",
     "referral": "referral", "search": "search", "google": "search",
+    # outbound-sourced bookings (C-Suite scoreboard 2026-10-17); checked after the inbound words
+    "cold call": "outbound-phone", "phone": "outbound-phone", "called me": "outbound-phone",
+    "email": "outbound-email", "friend": "network", "network": "network", "knew you": "network",
 }
 
 
-def vertical_score(t: str) -> int:
-    t = t.lower()
-    if any(w in t for w in V2):
-        return 2
-    if any(w in t for w in V1):
+def business_score(t: str) -> int:
+    t = re.sub(r"\s+", " ", (t or "").lower()).strip(" .")
+    if any(p in t for p in NOT_A_BUYER):
+        return 0
+    if t in TOO_VAGUE or len(t) < 3:
         return 1
-    return 0
+    return 2
+
+
+vertical_score = business_score  # legacy name; any caller still gets the neutral score
 
 
 def headcount_score(n: int | None) -> int:
@@ -96,9 +116,9 @@ def draft(verdict: str, first: str, workflow: str) -> str:
         return (f"Hi {first},\n\nThanks for booking. One quick question so the 20 minutes are useful: "
                 f"which single task eats the most staff hours in a normal week? "
                 f"A rough number of hours is plenty.\n\nKenneth")
-    return (f"Hi {first},\n\nThanks for booking. Honest heads-up: most of what I install is built "
-            f"for title, mortgage and real-estate teams of about 5 to 200 people, so I may not be the "
-            f"right fit. Happy to keep the call if you'd like a second opinion. If not, The Bottleneck "
+    return (f"Hi {first},\n\nThanks for booking. Honest heads-up: what I install is built for "
+            f"owner-run businesses of about 5 to 200 people with a workflow that repeats every week, "
+            f"so I may not be the right fit. Happy to keep the call if you'd like a second opinion. If not, The Bottleneck "
             f"newsletter is where I write up what's working: https://auctussystemsops.com/newsletter/\n\nKenneth")
 
 
@@ -116,7 +136,7 @@ def main() -> int:
     a = ap.parse_args()
 
     hc = parse_headcount(a.headcount)
-    v, h, w = vertical_score(a.firm_type), headcount_score(hc), workflow_score(a.workflow)
+    v, h, w = business_score(a.firm_type), headcount_score(hc), workflow_score(a.workflow)
     total = v + h + w
     verdict = "fit" if total >= 5 else "maybe" if total >= 3 else "no"
     if v == 0 and h == 0:
@@ -124,7 +144,7 @@ def main() -> int:
     booked = dt.datetime.strptime(a.booked, "%Y-%m-%d %H:%M") if a.booked else dt.datetime.now()
     due = booked + dt.timedelta(minutes=60)
 
-    print(f"{a.firm}: {verdict.upper()} {total}/6 (vertical {v}, headcount {h} [{hc}], workflow {w})")
+    print(f"{a.firm}: {verdict.upper()} {total}/6 (business {v}, headcount {h} [{hc}], workflow {w})")
     print(f"reply due by {due:%Y-%m-%d %H:%M} (60 min). Draft only: Kenneth sends.")
     if a.dry_run:
         print("\n" + draft(verdict, a.first, a.workflow))
@@ -135,7 +155,7 @@ def main() -> int:
     path = OUT / f"{booked:%Y-%m-%d}-{slug}.md"
     path.write_text(
         f"# Free-call booking: {a.firm}\n\n"
-        f"- verdict: **{verdict}** ({total}/6: vertical {v}, headcount {h}, workflow {w})\n"
+        f"- verdict: **{verdict}** ({total}/6: business {v}, headcount {h}, workflow {w})\n"
         f"- booked: {booked:%Y-%m-%d %H:%M} · **reply due {due:%H:%M}**\n"
         f"- source: {a.source} · asset: {a.asset or 'unattributed'}\n"
         f"- firm type: {a.firm_type} · headcount: {a.headcount}\n"

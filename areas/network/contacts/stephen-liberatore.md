@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-26
 first_touch: ""
-planned_first_touch: 2026-09-08
+planned_first_touch: 2026-10-21
 last_touch: ""
-next_touch: 2026-10-02  # POST-EVENT REWRITE 2026-09-25 is the live send. Was 2026-09-08; hook died 2026-09-25.
+next_touch: 2026-10-21
 priority: high
 pirate_overlap: false
 email: ""
@@ -32,6 +32,7 @@ source_urls:
   - https://fiasi.org/events/event/2026-09-25-the-nuclear-renaissance-financing-the-global-expansion-2/
 headline: "FIASI's nuclear panel: tenor versus sponsor"
 queued_at: "2026-09-28"
+crm: st
 ---
 
 # Stephen M. Liberatore, CFA
@@ -106,8 +107,9 @@ question is thinking, not doing a favour.**
 - 2026-08-26 — Sourced. Event date, venue and panel title retrieved first-party by extro via `curl` (WebFetch 403s this host). **Seat NOT resolved — two conflicting strings, recorded and unreconciled.** Draft written to assert no title. Channel unresolved and not inferred. Staged 2026-09-08. No contact made.
 - 2026-09-25 — Gone-quiet audit: **class 4, hook expired** (`next_touch: 2026-09-08`, draft hook "Sept 25" present tense, send-by 09-19 missed). Post-event connection note written: 289 ch by `len()`, `/pitch` SEND, "freshman" corrected to "sophomore" (flagged for Kenneth). Re-dated 2026-10-02. Nothing sent.
 - 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). UNCONFIRMED. Nuveen profiles and FIASI event page print no address (FIASI prints only nauser@fiasi.org). The 10-05 block was Google-side.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-10-02 -> 2026-10-21. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
-## Draft — POST-EVENT REWRITE 2026-09-25. THIS IS THE LIVE SEND. Send 2026-10-02 (Friday).
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — POST-EVENT REWRITE 2026-09-25. THIS IS THE LIVE SEND. Send 2026-10-02 (Friday).
 
 **The 09-08 connection note below is DEAD — do not send it.** Its hook was *"Saw you're on the ESG
 panel at FIASI's nuclear financing session Sept 25"*: present tense, hard expiry **2026-09-25
@@ -140,7 +142,29 @@ already met** — it was never cleared from the draft text.
 **Why 10-02:** a week after the event, while the session is still recent. 10-02 carries one other
 `s-and-t` touch (`mehmet-kinak`, different house). Nuveen has no other file in the CRM.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-08)
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-21)
+
+**Channel:** LinkedIn connection note to the verified profile in frontmatter. Kenneth sends it by hand.
+
+```
+Hey Stephen, I read the agenda for FIASI's Sept 25 nuclear financing session. My question: can a fifteen-year construction program be underwritten in a tenor that prices today, or is the market pricing the sponsor? Seton Hall sophomore, Math Finance. 10 minutes by phone Tue 10/27 or Thu 10/29?
+```
+
+*Length (len(), 2026-10-15):* 294 characters, 47 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level md, 2026-10-15):* MASS 35 / SIGNAL 46 / boilerplate 0% scored alone, 17% across this pass's 27-draft batch / REWRITE.
+
+**HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.**
+
+Call days are tied to send date 2026-10-21. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Title is contested between two sources: the note names no title, keep it that way. Not connected: connection note to linkedin.com/in/stephen-m-liberatore-cfa-837b45233/. 'Sophomore' replaces the old 'freshman'.
+
+**Follow-up:** The send-relative trigger already in this file stands (it counts from the actual send).
+
+After sending: `py -3 bin/network/mark_sent.py stephen-liberatore`. A reply or booked call: `py -3 bin/network/mark_reply.py stephen-liberatore [--booked]`.
+
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-08)
 
 **Channel: LinkedIn connection note. 286 characters** — derived with `len()` against the
 literal string below on 2026-08-26, before this number was typed.
@@ -193,7 +217,7 @@ stand.
 >
 > Kenneth
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** FIASI's nuclear panel: tenor versus sponsor
 

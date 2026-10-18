@@ -2,11 +2,13 @@
 employer: Geneva Trading
 role: "Quantitative Trading Internship – Summer 2027"
 lane: s-and-t
-status: open
+status: killed
 term: "Summer 2027 (10 weeks, June 2027 start)"
 class_years: '"Graduation Dates: December 2027 – June 2028"'
 eligible: no
 location: "Chicago, IL"
+seat: out
+seat_note: "Chicago, IL"
 opens: 2026-09-10
 closes: 2026-12-23
 date_confidence: estimated
@@ -23,7 +25,8 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-09
 applied: ""
-revisit: 2027-09-01
+revisit: ""
+drop_reason: "location (Kenneth 10-16, NY only): seat is Chicago, IL"
 ---
 
 # Geneva Trading — Quantitative Trading Internship – Summer 2027
@@ -47,3 +50,5 @@ None this pass. The small-firm-2027 run built packets only for the eligible-as-w
 ## Log
 
 - 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep (Greenhouse genevatrading 5232641007, first-party; close 'expected' 12/23/2026 as stated). Score 36. Revisit 2027-09-01 for the 2028 cycle.
+- 2026-10-15 - Re-verified via Greenhouse API: "Application expected to close: 12/23/2026"; graduation dates December 2027 - June 2028 (class-year miss stands).
+- 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Chicago, IL per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.

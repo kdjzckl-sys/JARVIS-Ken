@@ -32,6 +32,7 @@ source_urls:
 headline: "Desk strategist: what the HY desk asks for"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Alina Golant
@@ -62,7 +63,7 @@ Her path is also a straight sell-side research career - *"Prior to her role at S
 
 `s-and-t` - 4-8 week minimum gap. One follow-up maximum, then park.
 
-## Draft - first touch (LinkedIn connection note, send 2026-10-27)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (LinkedIn connection note, send 2026-10-27)
 
 **Channel:** LinkedIn connection request with note. **285 characters** (limit 300) - derived with `len()` against the literal string below, after this file was written, per `les-00004`. Never incremented from a prior number.
 
@@ -80,6 +81,20 @@ Her path is also a straight sell-side research career - *"Prior to her role at S
 
 **Trade check:** one question with a one- or two-sentence answer. No meeting, no resume, no referral, no introduction requested. That is a fair trade for a cold approach.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-27)
+
+```
+Hey Alina, you write trade ideas for SMBC's high yield desk after leading HY research at the UBS CIO. I study Mathematical Finance at Seton Hall, class of 2029. Could you spare 10 minutes on the phone Wed 11/4 or Thu 11/5? I'd ask what a desk wants from a strategist that research clients never do.
+```
+
+*Length (len(), 2026-10-15):* 298 characters, 56 words. Connection note limit 300.
+
+*Gate (score.py --level analyst, 2026-10-15):* MASS 29 / SIGNAL 84 / boilerplate 0% / SEND.
+
+Call days are tied to send date 2026-10-27. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Find the profile by hand and confirm SMBC still shows (seat is from a FIASI board bio). The volume-batch email is retired too (pattern address).
+
 ## Follow-up trigger
 
 **If no reply / no accept 4 weeks after send** - send once, and only if the connection was accepted:
@@ -93,13 +108,14 @@ Her path is also a straight sell-side research career - *"Prior to her role at S
 ## Touchpoints
 
 - 2026-09-08 - Sourced. All five gate fields read verbatim off a page fetched directly this pass; no search snippet was used as a source. First touch drafted in the same pass - a person sourced with no first-touch draft is an incomplete record, not restraint (READ FIRST 33).
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-10-27 -> 2026-10-27. Gate: SEND. Nothing sent.
 
 ## Notes
 
 - Nothing sent, queued, scheduled or automated. No LinkedIn action of any kind was taken to create this file.
 - Send date chosen after a per-date `next_touch` sweep across every contact file (`les-00011`): no other `s-and-t` touch shares this date, and the week it sits in is at the light end of the board.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Desk strategist: what the HY desk asks for
 

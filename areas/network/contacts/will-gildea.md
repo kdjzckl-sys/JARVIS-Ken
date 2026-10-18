@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-02
 first_touch: ""
-planned_first_touch: 2026-08-12
+planned_first_touch: 2026-10-28
 last_touch: ""
-next_touch: 2026-08-12
+next_touch: 2026-10-28
 priority: high
 pirate_overlap: false
 email: ""
@@ -30,6 +30,7 @@ email_verified: ""
 source_urls:
   - https://www.cjssecurities.com/about
   - https://api.brokercheck.finra.org/search/individual?query=Gildea&wt=json
+crm: st
 ---
 
 # William Joseph Gildea IV ("Will Gildea")
@@ -102,7 +103,7 @@ the initiation from a first-party CJS document, it becomes the strongest possibl
 which is precisely the trap that makes a guessed pattern wrong. A personal note
 to an associate does not belong in a general info@ inbox anyway.
 
-## Draft — first touch (LinkedIn connection note, send 2026-08-12)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-08-12)
 
 **Channel:** LinkedIn connection request with note. **247 characters**
 (limit 300, machine-counted 2026-08-08 after the elapsed-time fix below;
@@ -153,9 +154,23 @@ send that actually returns something.
 and gets "Mr. Oelz." Gildea is roughly three years older than Kenneth. "Mr.
 Gildea" would read as sarcasm.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-28)
+
+```
+Hey Will, you went from Bucknell econ straight into an equity research associate seat at CJS in Sept 2023, no detour. I'm a Seton Hall sophomore in Math Finance. Can I grab 10 minutes on a call Wed 11/4 or Thu 11/5 to hear what you did as a sophomore that ended up mattering?
+```
+
+*Length (len(), 2026-10-15):* 275 characters, 54 words. Connection note limit 300.
+
+*Gate (score.py --level associate, 2026-10-15):* MASS 32 / SIGNAL 84 / boilerplate 0% / SEND.
+
+Call days are tied to send date 2026-10-28. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** None beyond the standard profile check. Seat re-verified first-party 2026-09-30.
+
 ## Follow-up trigger
 
-**If no reply / no accept by 2026-09-16** (5 weeks), send once — and only if the
+**If no reply / no accept 5 weeks after the note actually goes out**, send once — and only if the
 connection was accepted:
 
 > **⚠ Fixed 2026-09-01 — this follow-up note was 305 characters, over LinkedIn's 300 limit, and would have been silently truncated or rejected.** It had never been counted: the first-touch note above carries a machine-derived count (247, re-verified 2026-09-01 from file bytes — accurate), the follow-up carried none. Rewrote *"Either answer is useful — I'd rather know it's the internship and stop optimising the rest"* → *"If it's just the internship, I'd rather know and stop optimising the rest"*. **Now 288 characters, 12 of margin.** Same meaning, same easy out.
@@ -164,7 +179,7 @@ connection was accepted:
 
 > Will — following up once, then I'll stop. Narrower, so it's answerable in a line: was there anything you did before junior year that actually showed up in interviews, or did none of it matter until the internship? If it's just the internship, I'd rather know and stop optimising the rest.
 
-**If still nothing by 2026-10-21** — park him. Next touch no earlier than
+**If still nothing 10 weeks after it goes out** — park him. Next touch no earlier than
 2027-01-12 and only with a real trigger: a CJS initiation Kenneth has genuinely
 read and has a specific reaction to, or a CJS internship/analyst posting. Do not
 send a third unprompted message.
@@ -202,3 +217,4 @@ lasts a decade. That is the whole reason this contact is `priority: high`.
   and verified verbatim; FINRA CRD 7803912 confirms Active, single employment,
   industry start 2023-12-19. No contact made.
 - 2026-08-06 — **Seat re-verified via FINRA BrokerCheck JSON API (CRD 7803912, WILLIAM JOSEPH GILDEA IV). UNCHANGED:** currently **Approved/Active at CJS SECURITIES, INC.** (firm CRD 44823), registered as **General Securities Representative and Research Analyst**, NY state approved. Firm registration began **2023-12-20**, branch effective **2023-09-05**, Series 63 passed 2024-01-25. Branch address matches CJS's own. **The draft's "Sept 2023" is corroborated by the branch effective date.** ⚠ **Caveat, stated plainly: BrokerCheck confirms the registration category "Research Analyst," not the internal title "equity research associate."** `cjssecurities.com/team` returns **404** and no working first-party team page was found, so the *associate* level is inferred from registration, not verified. **The draft says "CJS research," not a title — which is why it is safe.** Do not upgrade it to a specific internal title.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-08-12 -> 2026-10-28. Gate: SEND. Nothing sent.

@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-24
 first_touch: ""
-planned_first_touch: 2026-09-30
+planned_first_touch: 2026-10-21
 last_touch: ""
-next_touch: 2026-09-30
+next_touch: 2026-10-21
 priority: high
 pirate_overlap: false
 email: "info@wallstreetbound.org"
@@ -33,6 +33,7 @@ source_urls:
 headline: "Which desks open sophomore pipelines first?"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-10-08"
+crm: st
 ---
 
 # Troy Prince
@@ -113,7 +114,7 @@ the third and the most direct.
 `s-and-t` — 4–8 weeks. If the relationship becomes real it converts to a
 programme rhythm and stops needing a cadence.
 
-## Draft — first touch (email, send 2026-09-30)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (email, send 2026-09-30)
 
 **Channel:** Email to **`info@wallstreetbound.org`**, from Kenneth's **Seton Hall
 address** — the student framing is the entire basis of the approach and a founder
@@ -205,6 +206,7 @@ it traded a correct org route for an address the file had already refused.
 ## Touchpoints
 
 - 2026-08-24 — Sourced by extro from `wallstreetbound.org/team`, **re-retrieved directly by extro the same day**. Seat verified verbatim as **"Troy Prince, CEO"**. All five gate fields pass. ⚠ **A `troy@wallstreetbound.org` address surfaced on RocketReach and was discarded — never retrieved first-party.** Channel is the organisation's published front-door inbox, accepted under the `christine-milano.md` discriminator (who the front door is for). Staged 2026-09-30. No contact.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-30 -> 2026-10-21. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
 ## Notes
 
@@ -227,7 +229,7 @@ it traded a correct org route for an address the file had already refused.
 - **Not a `pirate` overlap** — Wall Street Bound is not a Seton Hall body and this is
   not a Hall Street Fund speaker ask.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Which desks open sophomore pipelines first?
 
@@ -248,3 +250,38 @@ Which desks open their sophomore pipelines first, and how far ahead of the posti
 
 Kenneth
 ```
+
+## Draft - call ask, email, 2026-10-15 (send 2026-10-21)
+
+**Channel:** Email to info@wallstreetbound.org, from Kenneth's Seton Hall address. Kenneth sends it by hand.
+
+**Subject:** Which desks open sophomore pipelines first?
+
+```
+Hey Troy and the Wall Street Bound team,
+
+You exist to get college students into markets seats, and Troy has twenty-plus years on Wall Street behind that.
+
+I'm a Math Finance sophomore at Seton Hall aiming at the Summer 2028 S&T cycle, and nobody has told me how early relationships need to exist.
+
+Could someone give me 10 minutes by phone Tue 10/27 or Thu 10/29 to map which desks open sophomore pipelines first? If I should apply to a program instead, I'll apply.
+
+Best regards,
+Kenneth Lionel
+```
+
+Signature block empty (st-emails.json signature would print the name twice).
+
+*Length (len(), 2026-10-15):* 496 characters, 76 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level md, 2026-10-15):* MASS 30 / SIGNAL 54 / boilerplate 0% scored alone, 16% across this pass's 27-draft batch / REWRITE.
+
+**HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.**
+
+Call days are tied to send date 2026-10-21. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Send to info@wallstreetbound.org (the org's own published inbox), never troy@wallstreetbound.org (discarded aggregator address). If Chris Riggs answers, the thread moves to him. 'twenty-plus years on Wall Street' is Troy's printed bio ('20 year+ wall street veteran').
+
+**Follow-up:** The send-relative trigger already in this file stands (it counts from the actual send).
+
+After sending: `py -3 bin/network/mark_sent.py troy-prince`. A reply or booked call: `py -3 bin/network/mark_reply.py troy-prince [--booked]`.

@@ -1,10 +1,26 @@
 # Handoff: Higher-Self catalogs → Google Sheets (2026-10-13, PRISM)
 
-**Start here (parked 10-13 night):**
-1. Free C: to at least 2 GB (a reboot shrinks the pagefile). That unblocks the e2e run in "Next steps" and opening ANVIL.
-2. Publish the 3 Sheets as CSV and paste the URLs into Alt.-Ego-/server/data/catalog-sources.json `url`, then `npm run import:catalogs`.
-3. Deploy feat/catalog-sheets (ba5322a, 5b9ea5d, 5ae624d; unpushed) + Render Manual Deploy.
-4. Usage: the ANVIL brief at os/altego/routed/2026-10-13-usage-score-cwd-and-fire-guard.md is written but not opened. Cadence cuts were declined "for now".
+**Status 10-15 (after reboot: C: 10.4 GB):**
+- DONE e2e, local :3077, chromium 390x844 + webkit iPhone 13: reveal reached, catalogs 540/308 loaded, hobby datalist 540, sheet target/milestone applied, check-in Skill +4, gym plans pattern-coherent, Brotherhood/feed show no demo names, report 9 sections, 0 console / 0 page errors on both.
+- DONE double-tap guard verified (os/altego/beta-launch/check-double-tap.mjs): 2 taps -> 1 advance; last prompt stops at 8; both engines.
+- WebKit "Send under the tab bar" failure was a TEST artifact (html scroll-behavior: smooth, measured mid-scroll). Centered instantly, Send sits at y=354 vs the bar at 602. e2e-intake.mjs now measures with behavior:'instant' (tabbarDiag).
+- Gym plan nits (not bugs): Ring row lands as the antagonist on a gym beginner push day; Ruck march 45-60 min appears in a gym conditioning day.
+- Playwright browsers had been wiped; reinstalled chromium_headless_shell-1187 + webkit-2203 (server pins playwright 1.55.0).
+- ANVIL opened 10-15 on the usage brief (jarvis terminal window). It can't be messaged (opened from inside a Claude session).
+
+- DONE 10-15 via Claude in Chrome (account kdjzck.l@gmail.com): all 3 sheets Published to web as CSV and wired into catalog-sources.json `url`. Live CSVs = seeds row-for-row (541/309/281, 0 diffs). `npm run import:catalogs` now reads Google Sheets (source: google-sheet). Commits 59297ef + 9de6d17.
+  - Hobbies pub: https://docs.google.com/spreadsheets/d/e/2PACX-1vRdV9rbc1_rPgjTZIGJOM9dEn3jpeeDK8NOTfmUN2q2NcYHmWLLmbxxzvhYto_q2rZVDRUl9WZQWX0p/pub?output=csv
+  - Gym pub: https://docs.google.com/spreadsheets/d/e/2PACX-1vTOM4au_skY5fyZHq5-GK_QtL8W8UDCYhxBgMPxAoIX4rsR7ShummQTTHAT9ssjEZH9sQC_ja8CnUX-/pub?output=csv
+  - Courses pub: https://docs.google.com/spreadsheets/d/e/2PACX-1vTA_8AAX8zZMC46k1-Fx1SLrUyNUw7cwDnNEnyxGAg0C0SxCfkC2KAJdh-Hv_sRlycViiSU5x3iN2Tl/pub?output=csv
+- Editing a sheet does NOT change the app until someone re-runs `npm run import:catalogs` and deploys (the importer writes static JSON).
+
+**SHIPPED 2026-10-15:** Kenneth granted the push via /permissions; `4bc7c12..b00cf6a` pushed to beta/friends-2026-10-05. Render rebuilt server AND root files without a Manual Deploy this time. Live checks: /api/courses/health course_count 280 (generated 10-15T16:58); alt-ego-app.html, index.html and /privacy byte-identical to b00cf6a; catalogs/hobbies.json + gym.json 200; live browser smoke (chromium + webkit, /api/events aborted): hobbies 540, gym 308, double-tap -> 1, 0 page errors. /privacy.html 404s by design (served only at /privacy).
+
+**Deploy notes (history):** Do NOT deploy feat/catalog-sheets alone: it was cut from feat/birth-optional, so it carries the GTM P2 intake change WITHOUT privacy.html 308660b and ultron's profile-sync fixes (c3548f0, 4561ef0, 3225d8d), which live on fix/gtm-p3-2026-10-08.
+- Built local branch `release/2026-10-15-gtm-p3-catalogs` @b00cf6a = fix/gtm-p3-2026-10-08 + merge feat/catalog-sheets. Clean merge. Syntax 0, native refs 0 missing, e2e chromium + webkit 0 errors, double-tap holds. NOT pushed.
+- Ships vs live beta/friends (4bc7c12): license, Origin Card share, ?c= / ?via= attribution, birth-optional intake + privacy, ultron profile fixes, catalogs. The catalog part has not had an ultron gate (import script only fetches docs.google.com and writes static JSON).
+- Deploy = push it to the branch Render watches (autoDeploy for server/) + Render Manual Deploy for root files.
+- 10-15: verified a pure fast-forward of origin/beta/friends (4bc7c12 -> b00cf6a, 20 commits, 17 files, no env/secret files, no schema change: ?via reads existing public.events props). PRISM's push was DENIED by the auto-mode classifier [Production Deploy], both to beta/friends AND to a same-named release branch. Kenneth runs the push.
 
 Kenneth's ask (10-04): "The databases for the hobbies, gym, courses tabs should be on google sheets basically storing every possible thing that fits each tab on there. (1 sheet for each tab)"
 

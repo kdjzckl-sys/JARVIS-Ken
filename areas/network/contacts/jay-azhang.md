@@ -1,6 +1,7 @@
 ---
 name: Jay Azhang
 network: s-and-t
+crm: st
 tier: md
 entry: sourced
 role: Founder @ Nof1 (AI research lab for financial markets; ran Alpha Arena)
@@ -73,7 +74,7 @@ Kenneth's linked anchor: his two-sided paper-trading sim (a market-making seat a
 
 The purest "AI trading" seat in the cluster, and NY-based. A founder who frames LLM trading as "much to test and learn" is the right audience for a student who measured his own environment and found it too easy. The trade: Kenneth brings a concrete environment-realism lesson from something he built.
 
-## Draft — LinkedIn connection note (first touch)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — LinkedIn connection note (first touch)
 
 **Channel:** LinkedIn connection note. No email found. Confirm the profile still shows Nof1 founder before sending.
 
@@ -86,6 +87,21 @@ The purest "AI trading" seat in the cluster, and NY-based. A founder who frames 
 > Hey Jay, after Alpha Arena you said you're excited about LLMs trading but still skeptical. My sim on real 1-minute tape made market making too easy until I pulled retail flow out of the book. I'm a sophomore at Seton Hall majoring in Mathematical Finance. What makes an environment worth trusting?
 
 297 characters by `len()`. Gate (`score.py --level md`, scored as a batch of 9 notes): MASS 11 / SIGNAL 74, SEND.
+
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-21)
+
+**Channel:** LinkedIn connection note, sent by hand. Same hook and sources as the retired draft above; the only change is the call ask (OUTCRY call push, 2026-10-15).
+
+```
+Hey Jay, after Alpha Arena you said you're excited about LLMs trading but still skeptical. My sim on real 1-minute tape made market making too easy until I pulled retail flow out. Seton Hall sophomore, Math Finance. 10 minutes Tue 10/27 or Thu 10/29 on what makes an environment worth trusting?
+```
+
+*Length (len(), 2026-10-15):* 294 characters, 51 words. Under the 300-character connection-note cap; no sign-off fits.
+
+*Gate (score.py --level md, 2026-10-15, scored as one batch of the lane's 22 LinkedIn notes / 2 emails):* MASS 37 / SIGNAL 54 / boilerplate 20% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. The only other flag is the "10 min" cliche (and, where listed, its 15-minute cost), which comes with kenneth-t1's own 10-minute phone ask and is kept on purpose.
+
+Call days are tied to send date 2026-10-21. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
 
 ## Follow-up trigger
 
@@ -108,6 +124,8 @@ The purest "AI trading" seat in the cluster, and NY-based. A founder who frames 
 ## Touchpoints
 
 - 2026-10-09 — Sourced by extro (OUTCRY small-firm-2027 dispatch, ai-trading cluster). Nothing sent.
+
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-10-21 -> 2026-10-21. Gate: REWRITE (md call ask; HELD until Kenneth ratifies levels.json or sends with --no-gate). Nothing sent.
 
 ## Notes
 

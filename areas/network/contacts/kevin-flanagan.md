@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-08
 first_touch: ""
-planned_first_touch: 2026-09-17
+planned_first_touch: 2026-10-21
 last_touch: ""
-next_touch: 2026-09-17
+next_touch: 2026-10-21
 priority: high
 pirate_overlap: false
 email: ""
@@ -32,6 +32,7 @@ source_urls:
 headline: "Power Your Advice: rates as 'historical normalcy'"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-10-08"
+crm: st
 ---
 
 # Kevin Flanagan
@@ -66,7 +67,7 @@ Flanagan spent 30 years at Morgan Stanley as MD and Chief Fixed Income Strategis
 
 **Destination test passes.** "Kevin Flanagan" + "WisdomTree" resolves unambiguously — LinkedIn search returned his profile URL as the first result, slug confirmed, and title matches the source URL.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-17)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-17)
 
 **Channel:** LinkedIn connection request with note to `https://www.linkedin.com/in/kevin-flanagan-wt/`
 **268 characters** (machine-counted), limit 300.
@@ -96,6 +97,28 @@ the parser correctly refused to guess which text goes out.)*
 
 **Trade check.** His 30-year career as Chief Fixed Income Strategist is a specific verifiable fact, not "I read your work." The question (desk vs. strategy view on rate-duration) is one he has opinions about and can answer in a sentence. No meeting request. No resume. Kenneth signals he's thinking at the desk-mechanics level, not just the career-aspiration level.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-21)
+
+**Channel:** LinkedIn connection note to the verified profile in frontmatter. Kenneth sends it by hand.
+
+```
+Hey Kevin, on Power Your Advice in July you called rates a return to historical normalcy, with less Fed forward guidance. Math Finance sophomore at Seton Hall here, aiming at S&T. Do you have 10 minutes Tue 10/27 or Thu 10/29 for a call on how you set duration at WisdomTree without it?
+```
+
+*Length (len(), 2026-10-15):* 286 characters, 51 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level md, 2026-10-15):* MASS 25 / SIGNAL 54 / boilerplate 0% scored alone, 17% across this pass's 27-draft batch / REWRITE.
+
+**HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.**
+
+Call days are tied to send date 2026-10-21. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** WisdomTree has a second file, behnood-noei (held on a kenneth-door-call): confirm Flanagan is the WisdomTree door before sending, never both. Title drift was flagged 09-30; the note names no title. The podcast is from July: the note says 'in July', not 'recent'.
+
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
+
+After sending: `py -3 bin/network/mark_sent.py kevin-flanagan`. A reply or booked call: `py -3 bin/network/mark_reply.py kevin-flanagan [--booked]`.
+
 ## Follow-up trigger
 
 **If no reply / no accept by 2026-10-22** (5 weeks): send once, only if connected:
@@ -109,6 +132,7 @@ the parser correctly refused to guess which text goes out.)*
 
 - 2026-08-08 — Sourced from WisdomTree's 2025 Economic & Market Outlook authors page (title stated verbatim). LinkedIn profile confirmed from a direct search result. Morgan Stanley career (30 years, MD, Chief Fixed Income Strategist) confirmed from LinkedIn profile description returned in the same search. Draft written, staged 2026-09-17. No contact yet.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 0; contributor pages no email. WisdomTree uses TWO schemas on one page (jzaloom@/nramsammy@ flast for media; Jeremy.Campbell@ for the IR head), so kflanagan@ is not safely 'high confidence'.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-17 -> 2026-10-21. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
 ## Notes
 
@@ -117,7 +141,7 @@ the parser correctly refused to guess which text goes out.)*
 - **Do not assert his age or career length** in a message. The "30 years" is from his LinkedIn bio summary, returned in a search snippet. Use it as context for the why-them, not as a claim in the draft.
 - **Do not fabricate a specific article.** WisdomTree's blog is 403 to retrieval. No specific article has been read; no specific article should be cited. The draft references his Morgan Stanley career and his current seat — both verified facts — without claiming to have read a specific piece.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Power Your Advice: rates as 'historical normalcy'
 

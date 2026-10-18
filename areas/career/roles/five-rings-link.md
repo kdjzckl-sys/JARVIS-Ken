@@ -7,6 +7,9 @@ term: "LINK 2027, one 5-day session: LINK[0] Jan 4-8 2027 · LINK[1] Jan 11-15 2
 class_years: "\"This program will focus on current sophomores (those in their second year of university).\""
 eligible: yes
 location: New York City — Five Rings HQ, Brookfield Place, in person
+seat: nyc
+seat_note: "Brookfield Place, New York (Greenhouse 5394515008, read 10-16)"
+pay: "$2,000 stipend + travel + housing (stated)"
 opens: 2026-08-18
 closes: ""
 date_confidence: stated
@@ -125,6 +128,7 @@ The builder page is the `AI FOUNDER` variant. Switching is a `cv_route` decision
 4. **The "how did you hear" and "outstanding offers" answers**, truthfully on the day.
 
 ## Log
+- 2026-10-15 - OUTCRY apply-board pass: re-verified first-party, Greenhouse API job 5394515008 HTTP 200, no close stated, "Selected candidates will receive: a $2,000 stipend", sessions unchanged. Bracebridge is killed (Kenneth 10-12), so LINK[0] Jan 4-8 no longer clashes with anything on the board; list all three sessions.
 
 - 2026-08-08 — Sourced while sweeping the prop-shop class for sophomore carve-outs (the standing
   Optiver exception). LINK confirmed as Five Rings' completing-sophomore early pipeline. **2026
@@ -150,3 +154,5 @@ The builder page is the `AI FOUNDER` variant. Switching is a `cv_route` decision
   - **Not raised by the reviewer:** LINK[0] Jan 4-8 clashes with the Bracebridge Sophomore Winternship (same week). The session advice now says so.
 - 2026-10-14 — hunter packet pass. **LIVE, first-party:** Greenhouse boards API job 5394515008 HTTP 200, first published 2026-08-18, updated 2026-09-01, "This program will focus on current sophomores (those in their second year of university)", sessions Jan 4-8 / Jan 11-15 / Aug 9-13 2027, $2,000 stipend + travel + housing. Still **no close date**. Form re-read: the same 20 fields, transcript upload required, **no essay or free-text question**. ATS on S&T PDF: hard checks PASS (coverage 16.7% is noise: Greenhouse returns double-escaped HTML, so the "missing" terms are `span`/`verdana` markup). Packet unchanged from the 10-09 reviewed version; the only blocker is the transcript, which only Kenneth can download. Bracebridge was killed by Kenneth 10-12 (hunter state log), so the LINK[0] clash advice is withdrawn: the session row now says tick all three he can attend.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (prop firm; software intensive, applied to through the QT department). Kept at open. Apply ONLY through: Quantitative Trading (department of interest on the form).
+- 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Greenhouse API 5394515008 HTTP 200: live, "current sophomores", "$2,000 stipend", no close stated.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Brookfield Place, New York (Greenhouse 5394515008, read 10-16)).

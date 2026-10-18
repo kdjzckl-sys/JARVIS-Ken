@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-07-30
 first_touch: ""
-planned_first_touch: 2026-09-14
+planned_first_touch: 2026-10-23
 last_touch: ""
-next_touch: 2026-09-14
+next_touch: 2026-10-23
 priority: high
 pirate_overlap: false
 email: kimu@stany.org
@@ -34,6 +34,7 @@ source_urls:
 headline: "Human UPtions lists Seton Hall - so here I am"
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Kimberly Unger
@@ -84,8 +85,9 @@ the whole point.
 - 2026-08-24 — ✅ **SEAT RE-VERIFIED FIRST-PARTY ON THE DAY OF SEND. HELD.** `stany.org/board`, retrieved 2026-08-24: **"CEO/Executive Director"** — verbatim, unchanged. The full officer slate also re-confirmed: Bill Cody (President), David Weisberger (First VP), Jeff Mendl (Second VP), Joseph Sellitto (Secretary), Mark Davies (Treasurer), Brian Kennedy (Past President). **`stany.org/about` remains dead** — it was checked yesterday and is not re-listed as evidence; `stany.org/board` is the only live first-party proof of her seat and is the page to re-check before any future touch. `Prerequisites to send: NONE`; destination is the named form `https://stany.org/contact.php`. **Sendable today, unchanged.** No contact.
 
 - 2026-07-30 — Sourced by extro from STANY's own officers page; student membership categories and mission language confirmed on stany.org/about; office contact confirmed on stany.org/contact.php. No contact yet.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-14 -> 2026-10-23. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
-## Draft - first touch (personalized batch, 2026-09-22)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (personalized batch, 2026-09-22)
 
 **Subject:** Human UPtions lists Seton Hall - so here I am
 
@@ -104,6 +106,41 @@ Your format, your date. If it is not a fit, one line closes it.
 ```
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+
+## Draft - call ask, email, 2026-10-15 (send 2026-10-23)
+
+**Channel:** Email from Kenneth's Seton Hall address to kimu@stany.org, or the stany.org/contact.php form. Kenneth sends it by hand.
+
+**Subject:** Human UPtions lists Seton Hall - so here I am
+
+```
+Hey Kimberly,
+
+You co-founded Human UPtions to put students in front of industry people, and Seton Hall is on its published school list.
+
+I'm a Math Finance sophomore at Seton Hall headed for a sales and trading seat, and I'm applying for STANY's undergraduate student membership.
+
+Could I call for 10 minutes Tue 10/27 or Thu 10/29 on what STANY wants from a student member, so I'm useful rather than a name on the roster?
+
+Best regards,
+Kenneth Lionel
+```
+
+Signature block empty (st-emails.json signature would print the name twice).
+
+*Length (len(), 2026-10-15):* 453 characters, 73 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level md, 2026-10-15):* MASS 32 / SIGNAL 54 / boilerplate 0% scored alone, 20% across this pass's 27-draft batch / REWRITE.
+
+**HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.**
+
+Call days are tied to send date 2026-10-23. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Email to kimu@stany.org (decoded first-party on the 09-10 channel pass) or STANY's form at stany.org/contact.php. 'I'm applying for STANY's undergraduate student membership' must be true: apply, or commit to it, before sending. The 09-22 Hall Street Fund speaker invite is pirate's institutional lane and is retired here. Per this file, bill-cody / joseph-sellitto / shelly-brown unfreeze on her reply or on 10-23.
+
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
+
+After sending: `py -3 bin/network/mark_sent.py kimberly-unger`. A reply or booked call: `py -3 bin/network/mark_reply.py kimberly-unger [--booked]`.
 
 ## Follow-up trigger
 
@@ -138,7 +175,7 @@ with `Prerequisites to send: NONE` on file the whole time. The block was never v
 — the seat has now held across six first-party checks — and it was never the channel. It
 was the send.
 
-## Draft — first touch, REWRITE 2026-09-11 (supersedes the 2026-08-24 draft; send 2026-09-14)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch, REWRITE 2026-09-11 (supersedes the 2026-08-24 draft; send 2026-09-14)
 
 **Why rewrite instead of rolling the date.** The retired draft's second question read
 *"Once the fall calendar is set, which STANY events are worth an undergraduate coming into

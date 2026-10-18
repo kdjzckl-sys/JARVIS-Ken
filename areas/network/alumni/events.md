@@ -17,6 +17,55 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-10-16: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: zero `sent` statuses, seventeenth week.** Today's due send is **CE (Rucker, Fri 10-16)**, and CH (Weidner) is next on **Tue 10-20**. **New this run:** Zoom A gets its first asks to *recent* alumni, the two 2024 CFA Research Challenge winners.
+
+### What changed on the roster this run
+
+```
+### Zoom evenings A — 2026-11-18 (Wed) / 2026-11-19 (Thu), 6pm ET   [UPDATED 2026-10-16]
+format: 30-min Zoom, two Hall Street Fund analysts per alum · 4 seats
+invited (drafts, unsent): Weidner (CH, Tue 10-20), Caron (CI), Kruk (CJ) + seven Forum fallbacks
+NEW: Walier (CM) + Istambouli (CN), both send Wed 10-21, asked as a PAIR = ONE seat if both say yes
+     topic: how the 2024 Stillman team won the CFA Research Challenge NY final
+at risk: (1) the send verb; (2) 4+ yeses -> open Tue 2026-11-17 6pm before double-booking a slot
+
+### Zoom evenings B — 2026-12-01 (Tue) / 2026-12-03 (Thu), 6pm ET   [UNCHANGED]
+### Finance Networking Forum — 2026-10-27   [WINDOW CLOSED 2026-10-15; show-up event for Kenneth only]
+```
+
+Calendar check, run with a script: Oct 21 Wed, Nov 4 Wed, Nov 11 Wed, Nov 17 Tue, Nov 18 Wed, Nov 19 Thu.
+
+---
+
+## 2026-10-15: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: `grep -c 'status:[ ]se[n]t'` = 0, sixteenth week.** The Forum (Tue 10-27) send window closed yesterday with **0 confirmed of the 2 it
+needs.** Any unsent Forum ask is dead as a Forum ask. **The Forum is now a show-up event for Kenneth, not a speaker slot.** The calendar's open lanes are the
+two Zoom pairs below.
+
+### What changed on the roster this run
+
+```
+### Finance Networking Forum (Career Center / Stillman) — 2026-10-27   [WINDOW CLOSED 2026-10-15]
+need (fund's own): 2 · confirmed: none · invited: BZ, CA, CB, CC, CD, CF, CG (status unknown; none logged sent)
+the first follow-up that lands moves to that alum's Zoom fallback; no new Forum ask is possible
+
+### Zoom evenings A — 2026-11-18 (Wed) / 2026-11-19 (Thu), 6pm ET   [UNCHANGED]
+invited (unsent): Weidner (CH), Caron (CI), Kruk (CJ) + seven Forum fallbacks · 4 seats
+
+### Zoom evenings B — 2026-12-01 (Tue) / 2026-12-03 (Thu), 6pm ET   [UPDATED 2026-10-15]
+format: 30-min Zoom, two Hall Street Fund analysts per alum · 4 seats
+invited (drafts, unsent): Rucker (CE, Fri 10-16) · NEW Ogrodnick (CL, Wed 10-28, only if BZ never went out)
+                          · NEW Mak (CK, HELD behind the PGIM one-note lock, earliest Thu 10-29)
+at risk: (1) the send verb; (2) a 4th+ yes -> open Tue 2026-12-08 6pm before double-booking
+```
+
+Calendar check, run with a script: Oct 28 Wed, Oct 29 Thu, Nov 11 Wed, Nov 25 Wed, Dec 1 Tue, Dec 3 Thu. Nov 26 is Thanksgiving, and nothing lands on it.
+
+---
+
 ## 2026-10-13 — THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb: `grep -c 'status:[ ]se[n]t'` = 0.** The Forum's last send date is **tomorrow, Wed 10-14**. No Forum ask was added; the 10-11 cap

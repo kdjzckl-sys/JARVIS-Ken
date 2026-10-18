@@ -7,6 +7,8 @@ term: One year, full-time, taken as time away from school
 class_years: "\"Note this opportunity is open to freshmen and sophomores, as well as juniors and seniors in college.\""
 eligible: yes
 location: New York, NY — onsite
+seat: nyc
+seat_note: "New York, NY on-site"
 opens: ""
 closes: ""
 date_confidence: estimated
@@ -166,3 +168,4 @@ saturated.
   the requisition is gone. Still no packet: gated on Kenneth's unmade leave-of-absence decision,
   and a role gated on an unmade personal decision is not a live queue item.
 - 2026-08-24 - **RE-VERIFIED LIVE - and this is a first-party POSITIVE after last pass's 403.** The Lever API rendered fully today. Title verbatim unchanged (**"Year at Palantir - Software Engineer, Internship"**), New York NY, and the eligibility line is now re-quoted first-party rather than carried forward: **"this opportunity is open to freshmen and sophomores, as well as juniors and seniors in college."** **This vindicates the standing rule that a 403 is a fetch artifact and not evidence** - the role was held unchanged at 71 on 08-17 rather than demoted, and holding was right. **Apply URL CORRECTED** to the application path `.../655f9937-a4ce-4e7d-80e2-a6659af07329/apply`. **Still deliberately NOT queued and still NO packet** - reasoning unchanged: this is a leave-of-absence decision, not an application decision, and a year in an engineering seat collides with the Summer 2028 flagship cycle the whole board is organised around. Standing offer unchanged and not repeated again: say the word and a full packet lands the same pass.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY on-site).

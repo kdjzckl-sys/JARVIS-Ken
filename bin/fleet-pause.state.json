@@ -1,0 +1,10 @@
+{
+    "pausedAt":  "2026-10-15T11:24:52",
+    "reason":  "Kenneth 2026-10-15: pause overnight VENTURE projects (WOW, Rev Engine); agents keep running",
+    "disabled":  [
+                     "WOW-Cockpit",
+                     "WOW-Sales-UI",
+                     "Overnight-Dispatch-20261012"
+                 ],
+    "goalRunnerArgs":  null
+}

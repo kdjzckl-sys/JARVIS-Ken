@@ -1,0 +1,60 @@
+---
+employer: Jefferies
+role: "Global Markets Insight Day (sophomore) - title not read first-party"
+lane: s-and-t
+status: unverified
+track_class: unconfirmed
+st_track: "Global Markets (per aggregator; not confirmed)"
+term: ""
+class_years: ""
+eligible: unclear
+location: ""
+seat: unverified
+seat_note: "no location on file"
+work_mode: ""
+pay: unverified
+pay_note: ""
+opens: ""
+closes: ""
+date_confidence: none
+score: 0
+score_note: "Not scored: no first-party page retrieved. Track gate unconfirmed."
+apply_url: ""
+source_urls: []
+lead_urls:
+  - https://careerhub.students.duke.edu/blog/2025/12/04/early-insight-programs-for-first-year-and-sophomore-students/
+  - https://prospectrockpartners.com/early-insight-programs-for-2027/
+crm_link: ""
+packet: none
+cv_variant: "FINANCE"
+sourced: 2026-10-15
+applied: ""
+revisit: 2026-10-22
+---
+
+# Jefferies - Global Markets Insight Day (sophomore)
+
+## Why this fits (or doesn't)
+
+Lead only. Duke's career blog (Dec 2025) lists a Jefferies "Class of 2028: Global Markets Insight Day" for
+sophomores; the class-of-2029 edition would be this cycle's analogue if Jefferies runs it again. Global Markets is
+the S&T track, so it would pass the 10-11 S&T-only gate as `st` if the page confirms it. Jefferies runs campus
+applications on a tal.net portal, which is JS-rendered and cannot be read by plain HTTP; hunter does not run a
+headless browser against careers sites.
+
+## Eligibility check
+
+Unknown. Nothing first-party read.
+
+## Referral path
+
+Not checked; no packet until the posting is verified.
+
+## Packet
+
+None. Promote only after the five fields are read first-party (open jefferies.com/careers in a real browser).
+
+## Log
+- 2026-10-15 - Sourced as a lead from a web search on the empty-gap list (Jefferies had 0 rows on the board). Aggregator only; `unverified`.
+- 2026-10-16 - hunter (OUTCRY insight sweep #3): first-party jefferies.tal.net (62 reqs) has exactly one insight day, 'Class of 2029: Investment Banking Insight Day' (ib-only, not filed). There is no Markets insight day, and the events board shows no active events. Stays unconfirmed/unverified. Kill candidate if nothing posts by 11-15.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=unverified (no location on file).

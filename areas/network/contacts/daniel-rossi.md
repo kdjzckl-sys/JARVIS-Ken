@@ -12,7 +12,7 @@ sourced: 2026-10-01
 first_touch: 2025-10-01
 planned_first_touch: ""
 last_touch: 2026-02-28
-next_touch: 2026-10-15  # Re-dated 2026-10-02: the 10-01 date collided with albert-savastano.md (10-02) plus two other S&T sends on disk that day. One S&T send per day; Savastano keeps 10-02.
+next_touch: 2026-10-16
 priority: high
 pirate_overlap: true
 email: ""
@@ -22,6 +22,7 @@ channel_verified: verified
 channel_source: "Kenneth's own LinkedIn data export (Complete_LinkedInDataExport_09-06-2026), messages.csv via bin/network/linkedin_graph.py thread"
 source_urls: []
 queued_at: "2026-10-01"
+crm: st
 ---
 
 # Daniel Rossi
@@ -35,6 +36,7 @@ He is a former Hall Street Fund president (per Kenneth's own 2025-10-01 opener, 
 - 2026-02-28 — Kenneth's check-in. **Unanswered.**
 - 2026-10-01 — Entered from the connect queue (report_back). Draft in kenneth-t1 format staged for 2026-10-02 in `areas/network/connect/drafts/2026-10-01.md`. Nothing sent.
 - 2026-10-02 — Gone-quiet ledger: Kenneth owes the move. On 2025-11-11 he wrote "I'll send my personal zoom link early in the day next Wednesday" and Daniel answered with a phone number. Nothing after that until a templated 02-28 check-in. Send date **10-02 -> 10-15** (collision with Savastano). Draft text unchanged. Nothing sent.
+- 2026-10-15 — Call-push check (OUTCRY dispatch): the 10-04 draft already asks for a call (Wed 10/21 after 2, the day he picked last November); text unchanged. Send 10-15 -> 10-16 (JPM stagger: Rizzo 10-15 first). Nothing sent.
 
 ## Notes
 - The HSF-president tie may be used as shared ground in a message to Daniel himself. Do not cite it to `pirate` or anyone else as a verified alumnus until the fund's roster confirms it.

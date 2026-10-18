@@ -7,6 +7,8 @@ term: Fall cohort (09/01 – 11/20)
 class_years: "You must currently be enrolled in a full-time university program in the US"
 eligible: yes
 location: Remote / on-campus
+seat: remote
+seat_note: "remote / on-campus"
 opens: 2027-04-13
 closes: 2027-07-31
 date_confidence: estimated
@@ -79,3 +81,4 @@ None in CRM.
   here is the process finding, not the role:** the `pe-vc` fellowship lane has only ever been
   swept in August, and this one opened in April and closed in July. **A spring sweep
   (April–June) is now required and is recorded in `state.md`.**
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (remote / on-campus).

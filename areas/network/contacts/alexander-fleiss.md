@@ -1,6 +1,7 @@
 ---
 name: Alexander Fleiss
 network: s-and-t
+crm: st
 tier: md
 entry: sourced
 role: CEO, Chairman & Co-Founder @ Rebellion Research (ADV: CEO / CIO)
@@ -67,7 +68,7 @@ Strength A, not S: the book chapter is a distinctive public fact, but Kenneth ha
 
 The cheapest real reply in the cluster: a 4-person firm, a published personal address, and a founder who visibly likes students and events. The risk is the opposite of the others. It may not lead to a summer seat at all, so it ranks last in the send order. The trade: Kenneth brings a tested result on exactly the question Rebellion's think-tank side writes about.
 
-## Draft — LinkedIn connection note (first touch)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — LinkedIn connection note (first touch)
 
 **Channel:** LinkedIn connection note. Send this or the email below, not both. LinkedIn first. If the note is not accepted in 10 days, send the email instead.
 
@@ -79,6 +80,21 @@ The cheapest real reply in the cluster: a 4-person firm, a published personal ad
 > Hey Alex, Scott Patterson gave you a chapter of Dark Pools, and Rebellion calls itself a machine learning think tank and hedge fund in one. I'm a sophomore at Seton Hall majoring in Mathematical Finance. What convinces you a model is fit to invest on?
 
 251 characters by `len()`. Gate (`score.py --level md`, scored as a batch of 9 notes): MASS 9 / SIGNAL 74, SEND.
+
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-29)
+
+**Channel:** LinkedIn connection note, sent by hand. Same hook and sources as the retired draft above; the only change is the call ask (OUTCRY call push, 2026-10-15).
+
+```
+Hey Alex, Scott Patterson gave you a chapter of Dark Pools, and Rebellion calls itself a machine learning think tank and hedge fund in one. I'm a sophomore at Seton Hall in Math Finance. What convinces you a model is fit to invest on? I'd like to ask by phone, Wed 11/4 or Thu 11/5, for 10 minutes.
+```
+
+*Length (len(), 2026-10-15):* 298 characters, 58 words. Under the 300-character connection-note cap; no sign-off fits.
+
+*Gate (score.py --level md, 2026-10-15, scored as one batch of the lane's 22 LinkedIn notes / 2 emails):* MASS 35 / SIGNAL 54 / boilerplate 18% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. The only other flag is the "10 min" cliche (and, where listed, its 15-minute cost), which comes with kenneth-t1's own 10-minute phone ask and is kept on purpose.
+
+Call days are tied to send date 2026-10-29. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
 
 ## Draft — email (alternate, first touch)
 
@@ -112,6 +128,8 @@ Gate (`score.py --level any`): MASS 32 / SIGNAL 69, SEND. 76 words.
 ## Touchpoints
 
 - 2026-10-09 — Sourced by extro (OUTCRY small-firm-2027 dispatch, ai-trading cluster). Nothing sent.
+
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-10-29 -> 2026-10-29. Gate: REWRITE (md call ask; HELD until Kenneth ratifies levels.json or sends with --no-gate). Nothing sent.
 
 ## Notes
 

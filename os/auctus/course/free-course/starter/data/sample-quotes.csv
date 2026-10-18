@@ -1,0 +1,8 @@
+quote_id,lead_id,client,sent_on,amount_usd,status,last_contact_on,notes
+Q-101,L-001,Example Plumbing Co,2026-10-05,1850,open,2026-10-05,"Water heater swap, 50 gal, install Thursday possible"
+Q-102,L-007,Brooks Cafe,2026-10-06,640,open,2026-10-06,"Quarterly grease trap service, first visit discounted"
+Q-103,L-005,Moore Property Mgmt,2026-10-08,4200,open,2026-10-09,"12-unit maintenance retainer draft, asked about response SLA"
+Q-104,L-006,Casey Wu,2026-10-06,380,won,2026-10-06,"Emergency leak, paid on site"
+Q-105,L-010,Patel Restaurants,2026-10-09,9600,open,2026-10-12,"3-location service contract, decision maker is the owner"
+Q-106,,Northside Gym,2026-09-28,1250,lost,2026-10-02,"Went with cheaper vendor"
+Q-107,,Elm St Condo Assoc,2026-10-01,2900,open,2026-10-01,"Riser replacement, board meets monthly"

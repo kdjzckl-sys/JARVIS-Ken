@@ -1,0 +1,170 @@
+Alright, so this is going to be a very, very interesting video. I'm going to, essentially, from A to Z, build out the community right now that you're viewing this course on as I speak.
+So, right now, I don't have anything built out for this course. I don't have, like, or like the community dashboard that you're currently viewing this on, right?
+All I have is this other website, which is this, uh, uh, essentially like a funnel, right? Like a landing page.
+Now, what I'm going to do is I'm going to completely vibe code this thing from step A to Z to show you guys exactly how my whole thought process around it is, uh, you know, what my prompts are, kind of how I'm doing this, kind of how I'm troubleshooting specific things, and all that stuff.
+So, it's going to be a decently long video, um, it's not going to be applicable to absolutely everyone, but if you guys are kind of just, you know, worried about how to actually start off with this thing, or you know, whatever it is, then this is the, uh, exact video for you, and kind of just my whole
+, uh, you know, thought process, process around specific things, and kind of how, you know, I'm, I'm kind of operating and doing things.
+Now, um, a lot of time, you know, you guys might not even really need this video at all because this is very, very, very self-explanatory stuff, right?
+So, the, the way that, you know, vibe coding works, quote-unquote, is all you have to do is just give it simple prompts and just essentially just instruct it on what to fix and stuff like that.
+So, essentially, anyone could do this. I don't think this video is really necessary. I thought it would honestly just be pretty cool to kind of just, just make because the fact that I haven't built this out yet, and I'm also, you know, building out the community, uh, the community dashboard that you're
+viewing this on right now using the software that we're all using as well, which is crazy. That is, that is hosted on.
+So, um, anyways, let's just honestly get straight into it. So, I'm actually just going to start off with, uh, speech attacks and kind of just, uh, explain exactly kind of what I, what I need to do with it.
+Alright, so, I essentially want you to make a, I'm just going to test if it actually works. Okay, perfect. Okay, so, I actually want you to make a, uh, speech uh, a dashboard that's going to be like a community for my, uh, low-tickets program, which is just going to be all my, uh, affiliates.
+So, essentially every single person who signed up to Base44 using my own link, I want to have a, a community, uh, kind of like a dashboard similar to school, but, like, way, way, way better.
+And I want it to have a bunch of sidebars including a community center like where people could talk and stuff.
+Stuff like that, uhm, maybe like a live group chat as well, uh, for a different one, uh, a wins channel, uh, I also want to have other affiliate links where I could put there.
+I also want to have all the course modules as well, uhm, I also want to have, uh, a, a place where top agents could, uh, top super agent ideas could be put there, uhm, that would be, like, submitted by me.
+By other people, and, like, their specific base use case scenarios for it, uhm, what else, I also, I also want to maybe have, like, a, a, an Eric AI or something like that, where it could pretty much just, like, scan all the transcripts of the videos, and people could ask it questions specifically, that
+might be the, uh, cool option as well, if that's a possibility, if you can make that, that'd be great, uhm, what else, and honestly, just any other idea that you think would increase retention, keep everyone happy in the community, uhm, and just, essentially just increase client results, and, and get
+everything, uh, you know, as, as good as possible, uhm, and also, yeah, make sure just in one of the, one of the community sections, you have, like, a Q&A, which I think will just be, like, the main one.
+I'm also not opposed to having them all in the same one. I think it's probably best if we just do a Q&A, and then, like, a win channel as well, uhm, so, yeah.
+So, yeah, let's see, let's see what, uh, kind of pops up. I, I think there'll be slight back and forth with kind of, like, the colors and stuff like that of, of kind of how I want it to have, uhm, it looked like, but let's just, uh, let's just see.
+What it kind of cooks up with. So, it'll take, like, a few minutes to kind of make, uhm, so, I'll, uh, I'll probably just, okay, sweet.
+Nice, I kind of like that style. Okay, so, it's just writing everything out, and you guys will kind of see, you know, and, eh, the thing is, I was so creative on that.
+I was just, like, thinking of things on the fly, and that's one thing I like the voice chat, like, the voice, uh, text-to-speech, uhm, sorry, speech-to-text wars, because, like, you could, I feel like me, personally, whenever I am speaking things, and I'm just speaking about certain things, about different
+topics, and different ideas, I, like, automatically just, uh, will come up with new ideas as I'm speaking things out into the to, you know, kind of existence here, so, uhm, so, yeah, let's just see, kind of, what it goes on with, but this is pretty much, you know, the overall, uh, kind of view, uh, so
+far, and I think, yeah, just having, like, a leaderboard as well would actually be pretty sick, so we could see everyone's usage, maybe, if that's a possibility, uhm, if we could somehow connect that, uhm, so, yeah, we'll kind of see what goes on here, uhm, but this is crazy, guys, like, you guys have
+to realize that, you know, these, these things you could literally sell to business owners for thousands of thousands of dollars, like, it's actually insane, uhm, and obviously, if you guys are interested in, in kind of doing that and, and more learning that, we do have a higher-ticket program for that
+, for more, you know, special higher-up clients, uh, who obviously do get a substance to it, so, like I said, if you guys are interested in that, just, let me just book a call with my team and, you know, or I might even be on the call as well, so, uhm, anyways, let's kind of just see what's going on,
+because here's the thing, you could do all this stuff, but in order to actually understand the sales skills around it, how to position yourself correctly, the whole operations of the business, uhm, the whole structure of it, automating everything, uh, you know, the whole back-end, uh, even having, you
+know, the client acquisition methods, the, the hiring methods as well, the mindset as well, there's just a lot of stuff that's, uh, you know, also the accountability, more group coaching calls, in-person events as well, there's a lot of stuff that's, uh, you know, you're obviously going to need to scale
+. Uhm, anyways, let's kind of just see, see what happens, uhm, with this, and we will be good to go. So I'll probably just, uh, pause now, and then I'll, I'll see what kind of sets out us all right so We have the, uh, the first product that it has pumped out, so, this is definitely not bad, I think it
+could do probably a bit better, to be honest, uhm, I don't really like the, I think, honestly, like, the colorway isn't actually, it's actually not terrible, to be fair, uhm, but, let's get into it, so, this is pretty much, it's honestly pretty, pretty solid, to be fair, uhm, Thank you.
+Let's say, yeah, I kind of want to change the colors, to make it more, uhm, gold, and cool, cool, cool.
+So, yeah, from here, you honestly just have to vibe code the rest of it. It is pretty, like, you know, suffix mandatory.
+Let's just say you want to change one specific thing, uhm, you could say, hey, let me just change this, and then it's pretty much good to go.
+Uhm, with the live chat, I'll probably, it's probably going to ask me to add in, like, a ton of context, or, sorry, not for the live chat, but for Eric AI, it's probably going to ask me to add in a ton of context.
+It's also, for the courses, okay, yeah, this is a bit better to me. To be honest, uhm, okay, cool, sweet, and it has that sound whenever, whenever something comes up, so, uhm, so, yeah, this is, uh, you know, this is just, like, some really, really solid stuff, uhm, top Asian ideas, and then, yeah, you
+submit ideas, blah, blah, so, it's, yeah, it's really cool already, everything's built out super fast, uhm, so, let me just actually go into, you know, I believe this is ready, okay, okay, okay, so sweet, so yeah, here we have the first video, I'm just gonna copy it into here, uhm, uh, please, uhm, put
+this video in the course module. What's the gradients make, okay, sweet, uhm, uhm, uuuh, and then another one's uploading, so yeah, it'll start to upload some of the course modules, and I'll actually have to upload this video I'm filming right now into this, so you guys can watch it, which is pretty
+cool, uhm, which is, which is pretty, pretty cool stuff, uhm, so yeah, and then, when it comes to each stuff you'll just have to give it context, right, so with affiliate links, you'll also have to say, okay, just please add in my affiliate link here, uhm, when it comes to, you know, EricAI, we're gonna
+have to probably, well, to be fair, I actually probably just could give it, you know, just, I'll just tell it to, like, scan all the stuff from the, the courses, right, so we'll probably just have to download all the transcripts for me completely done for you, uhm, and then it will just add it in there
+, which is good, I could also probably upload some of my other uhm, you know, YouTube videos, or, or other course modules, or just kinda like, you know, PDFs and documents I've made over the past few years, uhm, which is, which is really cool as well, right, so, and, and the thing is, guys, like, people
+will pay, you know, hundreds of dollars per month for these softwares, but I literally just made EricAI in, in the span of a few minutes, and obviously I haven't added all the module, or, I haven't added all the context yet, and the knowledge, but, like, there's other softwares people will pay for, for
+, for hundreds of dollars per month to, you know, to even get access to, like, uh, their, you know, their own AI version of themselves, but I literally just made this in the span of a few minutes with, with Base44, which is actually crazy, so, this is why Base44 is so key to literally use for your entire
+f****** life, because, sorry for, for my French, but, essentially, what you could do with this is, you could, any sort of software you're currently paying for right now, you could just build out your stuff, right, it is actually insane to think of, it is crazy, obviously, maybe for some specific things
+like, you know, like Loom and stuff like that I have now, but maybe even just for basic things, uhm, you, even for, like, automation softwares or, you know, LinkedIn posting automation softwares, you could just build all the stuff out yourself with Base44 and with SuperAgents, right.
+Any sort of thing that's, like, multiple softwares you could essentially just take out, all the top CEOs, uh, Elon Musk actually just said, uh, AI, uh, just killed software, right, also Naval Ravikant just said AI killed software as well, and the reason why they're selling these things is because it's
+simply, the barrier to entry of software used to be so high because you had to pay all these software developers and stuff like that, but now with Base44, you could literally just do all this yourself in the span of a few minutes, right, which is actually crazy.
+Uhm, so, so yeah, that is, let's just check this out here, okay, perfect, nice, so look how, like, fast and just smooth it, like, it's actually crazy on how easy it is to kinda, you know, build all the stuff out, so, anyways, uhm, Bye for now.
+So, let's just play it here, I'm gonna have to, like, just publish it, so you're gonna have to log in, actually, but honestly, I just wanted to check out this video, kinda watch it, cause I think there's, pretty much, boom, it's done, uhm, into the, so yeah, I'll have to, obviously, rename it and stuff
+like that, so, like, let's just rename the, uhm, please change the title to, okay, sweet, so yeah, that'll, that'll be good, and yeah, like, this, this is crazy, guys, like, I don't think you guys watch or realize the, you know.
+the capabilities of this until you actually start using it yourself, and your brain starts to get extremely, extremely creative, uhm, so yeah, it is, uh, it is pretty, pretty crazy stuff, uhm, okay, I'll start to update in a few seconds here now, and I'm also just gonna have to change the name as well
+, it's not gonna be Philosophy Hub, uhm, So yeah, here's just like another prompt I will, uh, I'll do for EricAI.
+Uhm, so I just told it to scan all the transcripts of videos, uh, and course modules in here to add in the database for EricAI.
+I'm also gonna give you guys some more, you know, documents, YouTube videos, stuff like that as well. Uhm, so yeah.
+Boom, boom, boom.
+So yeah, it's currently just, uh, editing up the Eric AI stuff, so, So yeah. Here's just kind of just more, more context.
+It's kind of just me going back and forth. You guys will obviously start to learn some more, like, troubleshooting skills and stuff like that, of exactly how to do this.
+But it is, it is honestly pretty basic stuff. It is pretty, pretty self-explanatory. Which is why I love it so much because, you know, it's, it's just able to just do everything for me.
+Uhm, which is the craziest part about it. And it's just like, you know, especially just how fast everything's moving. It's just like, it's honestly crazy.
+Uhm, so yeah. Uhm, let's just kind of do some more things. Doo-doo-doo. Let's just check out, uh, KBMN. So yeah, here's just like, the knowledge base.
+So, I'll just start to add in, uh, some more sources and stuff like that. So it literally just already did that.
+And I didn't even send it the link. I just told it to scan the course inside here. And it just scanned that, which is crazy as well.
+Uhm, so let's see if the other video's ready. I'm just gonna upload it now. Okay, perfect. So, this one is ready to be uploaded.
+Uhm, add this in the Boom! Okay, so let's see what happens. It's obviously going to add to the course module, uhm, one of these ones, and then it's essentially just going to add it to this as well.
+Okay, nice. Uhm, so yeah, this is really, really solid stuff. So, so yeah, and then obviously this was a slight error here, so I just needed to update the, uh, the, uh, name for that as well.
+And I'll kind of see what I'll want to do if I actually want to structure it, if it's like, you know, tutorials over here and then it's just like per video, it's, you know, how to automate or how to do this, this, and that, or maybe like introduction and then it's like a few videos here kind of thing
+. So, I'll also probably mess around with that as well, uhm, but all you got to do is just, literally just tell it what to do and that's pretty much it.
+So, I'll probably add in some more affiliate links here as well, uhm, I don't even really, I don't do any, sort of, affiliate for any of these, but I guess these are kind of just placeholders, so, uhm, so yeah, it's, uh, just pending right now, everything's processing and we'll kind of see, uh, what
+goes on, okay, I'm just processing it now, so yeah, we'll kind of see what goes on with Eric AI, it's honestly going to be pretty interesting, so I'll probably add in some more, uhm, currently unavailable due to technological issues in the platform, one.
+Okay. No problem, okay, I think this one is just, what's this content, do do do, okay, uhm, uhm, also going to give you transcripts, as well from Loom for each video, these are might have already been there, document text, okay, sweet, so it's already there, uhm, so I'm going to just get the transcripts
+, copy it, and then we're going to do that, I'm actually I'm actually just gonna pause that. I'm just going to paste it in there, okay, sweet, text, and then I'm just going to copy the title, and then I'm just going to copy the title as well.
+Add source. And then, let's also grab the other one too. Where was it? Okay, sweet. And let's just grab the transcript.
+Boom, okay. Let's see what it says. I think this might get a bit messy, to be honest, but I'll just, uh, I'll just add it in here, anyways.
+Boom, okay, nice. So, just, uh, added that in. I'm gonna process these now. So, I honestly, I think transcripts are probably a bit easier.
+to It's kind of just like, I don't know if it's actually understanding the correct context here. So, just to make things simple, let's see.
+So, yeah, let's, let's kind of just see what, what happens. How to, uh, how to connect, um, meta, uh, access token to base 44.
+Okay. Let's see what happens. It, I don't know if it's actually going to give it out straight away correctly, but let's just, let's just see what happens.
+Wow. This was really good. This is generally pretty correct. Yeah. Okay. Wow. Yeah. So I guess it is, it is pretty good.
+Um.
+Okay, nice. So yeah, this, this is actually really good as well. So yeah, this is, this is crazy.
+Guys, like, this is actually crazy. Wow, this is insane. Um. Okay, let's see what we can do for the leaderboard stuff.
+Um. Can we connect everyone's? Or, say, how, ah, yeah, can we track everyone's base 44 usage that I have people, under Affiliate People can also opt out for this as well.
+If they don't want to be tracked. If they don't want to be tracked. Also, or, yeah, let's actually just, let's just do a different, ah, I'll probably do, like, a usage, uhm, in the leaderboard section.
+But. Creates a different of leaderboard, which will be a usage leaderboard. People can also opt out for this as well if they don't want to be tracked.
+Uhm, somehow, uh, yeah, they can give access. to their Base44 Insights by logging into this portal.
+Or something like that. Let's just see what happens. I don't know if this is actually going to work, because, uhm, there might be some privacy issues and stuff like that, so I don't know if this will actually work, but this might be a bit of a stretch, to be honest, so I don't think it's going to work
+, just because of privacy issues. Uhm. Let's see, okay, yeah, okay, no, probably not.
+Yeah, it's not going to work. Self-report, update in their stats, yeah, no. Uhm, I don't want empty self-report. Yeah. So, yeah.
+I'll kind of see what I want to do for some more stuff. Uhm, oh, let's actually just do that. Yeah, let's do, let's do this one.
+Just kind of went back and forth there. Uhm, hmm. Yeah, we'll see if we can override it, but I don't think it's actually going to work.
+Yeah, no. Yeah, okay, so what we'll do is we'll probably do a leaderboard for other stuff instead of this. So maybe, like, yeah, honestly, I think that's probably easiest.
+Just, like, wins, Asian ideas, like, receive. Yeah, this is actually perfect already, so. So, yeah, that's, like, that's really solid.
+I'll probably add in my affiliate links here as well. Top agents, yeah, live chats, community.
+Tell me some more ideas. second. Okay, what kind of modules, uhm, let's just say, what can I add in my dashboard?
+To increase retention. Slash community. Oh, yes, okay, this is actually, this is important.
+I need to add in, uhm, Calendar. That's really important. Uh, Personal Goal Tracker, Commissions Calculator.
+then I might actually do that, you know, I might actually have it where they, if someone has a specific subscription, they could self-report it and it'll actually be the highest tier and it's kind of like a status game.
+Uhm, that could be pretty cool. Uh, PromptsLibrary, SwipeFile, Streetcracker. Yeah, the calendar is super important.
+AccountabilityPartnerSection, I'll have that. I'll have that added as well. So yeah, this is, like, it's so much fun as well.
+Like, I, like, love doing this. It's crazy, uh, of how, like, how much fun it is as well. Uhm, so yeah, it's, like, I, I just, I just love doing this because it's, like, you just put your, all your creative brains just into this and you can just do so much with it.
+So it's going to get added here on the side in a second. So, yeah, we'll see. Okay, nice. So Calendar.
+So I'll probably add in some, okay, sweet. So I'll just add in the, uh, Zoom link. So, uh, group call with.
+Eric, Office Hours, uhm, let's just say 26, 03, let's just say it's tomorrow, at, uhm, okay, that's actually way easier, uhm, let's just say 3, 30, and I'll do, uh, like, the GoogleMeets link as well, I'll do this one, The Repeating, WeeklyMonday, JointGoogleMeets, boom, I'll have that saved, and then
+I'll put in the link there. Okay, let me actually just grab that. Okay, nice. So, that is pretty much it.
+So, I'm just going to, um, one hour call with Eric to jump on. Okay, all right, sweet. That's, uh, that's super cool.
+So, yeah, that is tomorrow, you can join link, you can reserve it, uhm, wow, I, I honestly love Base24 so much, this is crazy.
+So, yeah, this is, this is insane. Let's get a little loading here.
+So it actually might be a potential bug here, so what I'm going to do is try to fix this that and just have it where people could join the link, uhm, and it's like the exact same one that I, that I've submitted, so yeah, I think there's a slight bug actually, so what we'll do is, I will, I'm just going
+to change it right there, uhm, okay, for the meeting links do parts to it only only, uhm, right, for example, just this.
+Okay, let's see what happens now. So, that is perfect.
+So now there's, there's no bug. So that, that was a slight bug. That can happen sometimes. You just need to double check.
+We'll check everything and then just tell it to fix it, right? Uhm, let's go into the accountability partners. Uhm, name the partner section, accountability partners.
+Focus area, building as content, checking weekly. Primary self, uhm, 23, from Dubai, uhm, in the AI agency niche.
+Uhm, goal is, let's just say, close, you know, two clients this month. Join board, boom, okay. So that, that's like super cool, like, and then, I also wanted to maybe, I'll probably add in like a section where they could just, they could to people, they could probably just talk in the live chat, or they
+could just directly message them as well. So that would be an option too. Uhm, so yeah, like, this is, this is crazy on how easy this is to build everything out, guys.
+Like, it's actually insane. So, this thing's already fixed, so that's really good. Uhm, let's see, people could reserve it. Okay, let's say, uhm, also have an option for people to add in the, uhm, events calendar, uhm, and the events in the calendar section to their Google Calendar by adding a button
+next to that says add to calendar. Give it the option for Google Calendar and maybe Apple Calendar or Microsoft.
+Ah, or no, Outlook Calendar, yeah. Let's see what it says. Should pop up in a few seconds here. All right.
+So it has added it there. So just click add a calendar, Google Calendar. Boom. This thing is so crazy. Oh my God.
+I just, I just love, I love Base44 so much. Like you guys need to use this, like literally. Just like for the rest of your life, pretty much, because it's just so, so crazy, uhm, how, how useful this is.
+Like I was, like, for example, right, I was, I was, when I was talking about the, you know, for example, the stuff that, you know, Base44 could, could replace with, like, for example, with, with, uh, with software, right?
+So, for example, school, I was about to pay for school for 99 bucks per month, uh, you know, sign up to it and, and use a community service.
+The platform, and this is better than the entire thing, multiple times, they don't have accountability partners, they don't have an Eric AI, they don't have an affiliate link section, they don't have a leaderboard with different factors that will get them up to the specific points, you know, they don't
+have the course modules exactly like this, they don't have a live chat, uhm, they do have a community, right? But that's, that's pretty much, that's pretty much it, right?
+So they also do have a calendar, right? To be fair, uhm, but, but yeah, it is, it is generally crazy the, the level of extent, you know, you could do with this stuff, uhm, so obviously, I'm not, okay, yeah, that makes sense, it would download it and then you could add it to your calendar, uhm, so yeah
+, I'm not gonna, I'm not gonna do that though, uhm, so yeah, that's, uh, that, like, it's just, it's insane, the, the level of things, you know, you could, you could do with it, so, uhm, so yeah, I, I literally saved myself so much money by doing that because school pricing is literally, let's see what
+it is, uh, I was gonna pay 99 dollars per month to, to do that, right, so, that is crazy, and I literally just built a better software There's a and school in the span of, like, like, less than an hour, because there's also the previous video, but, like, that is insane to think of, they, they don't have
+, uh, you know, affiliates page, they don't have EricAI, they don't have accountability partner section, they don't have a live chat, you know, they, they're missing out, they don't have a leaderboard with multi-level point systems, where they give an agent ID, or like, receive, or, or win, or a post
+, like, there's just so many things that, uh, that I was gonna pay for, that, that school's missing for, that I was gonna pay school for, right?
+And Base44's gonna be cheaper as well, so, which is the craziest part as well. Uhm, so, uh, so, yeah, this is, this is insane stuff.
+Uhm, so, yeah, let's see what, what else we could do. Uhm, do, do, do, I'll probably do, let's kind of mess around with this a bit more, let's see.
+Top agents, yeah, I'll probably add in some stuff myself there. Uhm, I've obviously gotta add in a lot more stuff to the course modules, I'm filming everything, you know, this, this week, so, uhm, so that's good.
+Calendar, accountability partners, I guess I just need to, let's see what we can do. I'll probably, I'm definitely changing this as well, uhm, super agents, don't, yeah, I think I've already changed the other one to that, so yeah, it's not gonna be able to do it.
+Uhm, so yeah, let's see, let me just publish this, just to save it, everything's already automatically saved, but it's online now.
+Uhm, so yeah, let's just go and let's publish it, let's just see what goes on, let's continue with email. Access requested, okay, sweet, so what you're gonna do here is you are going to go into users, and then set people in, right, so, for example, I just requested it, I'm just gonna approve, and then
+I can have them as a admin or a user, right, so, for example, there's specific things in here for the KB, uh, the KB admin where, you know, obviously I don't want people who are just randomly in the program to, to add random stuff, right, so, obviously that's, that's not gonna be good, uhm, I'm just
+gonna refresh here, let's see. I'll try to log in again, alright, let's do this one more time, so I'm just gonna log in here, okay, sweet.
+Uhm, okay, so that is a slight bug as well with the, you know, the knowledge base, uhm, obviously I'm a user and I could still add in stuff to that, so, that's a slight issue, uhm, let's just see if it shows up on this side, let's see what it looks like, let's see.
+Live chat, oh nice, okay, yeah, yeah, it works. Uh, in about 7 hours, okay, that's a slight bug, so I'm just gonna troubleshoot that, uhm, please fix the live chat, there's a 60 minutes, and then do hour by hour, how's that, uhm.
+And then past 24 hours, just do day by day. Okay, let's see what happens. So yeah, here's the thing, there will be some slight bugs, obviously with websites it's not going to be like this, but if you're building like a pretty complicated dashboard, even though it's not, this isn't complicated at all,
+but if you're building out stuff like this, then yeah, there is going to be some, you know, slight bugs and stuff like that, which you'll have to fix, which is just very simple to do, it's just a bit of troubleshooting, just kind of, you know, just testing things out and then, uh, you know, just, just
+doing it for yourself. So, so let's see what it does when it shows up again. It should be, should be fixed.
+Peace. Okay, uh, okay, it's still showing just now and it's been two minutes ago from the initial message. Maybe I just have to refresh it, let's see.
+Okay, nevermind, No, it's good, yeah. No, it's... Okay, I think I just reset it, actually. Okay, sweet, so, unofficial render, so we'll essentially just continue to update, so you don't have to refresh the page every time, so that's good.
+I think I actually still have to publish this, let's see. And I'm hoping that, and I'll probably add in some, like, spam prevention rules as well, uhm, also, like, no link sharing as well, uhm, or it has to be approved by admins and stuff like that, and then, yeah.
+Okay, sweet.
+Let's see what is going on. Okay, I think it literally just logged out, so that's weird. Okay, I know what happened, so yeah, it just.
+Okay, that makes sense, so yeah, just like, I logged into this one, so it logged into that as well. Okay, that makes sense.
+I, I need to double check which one. So, let's see what's going on.
+Live chat. Also add notifications. Show the users. Yeah, it seems to be still kind of glitching out, so I'll probably have to troubleshoot that a bit back and forth as well.
+Uhm, how many live chats have there been since they last checked On the, uh, e-ta- number of Uh, all the chats still say, just now, just please, for a final time, uhm, please.
+fix this where it shows how And sometimes you'll have to do it from different angles, so, like, we'll see. We'll see what happens here.
+Whenever there's like a new, new live chat in there, and it kind of shows the total amount of chats as well, uhm, that have been posted since they last checked it out.
+Cause yeah, this issue is still there, which is not good, so I'm just gonna fix that. I think I re-originally fixed it, but then it came back, cause I, I kinda told it to do it again, so, we'll see what happens.
+Okay, cool. Nice, okay, it's officially fixed, that's good. Nice. I don't know if it'll be updated yet, so let me just update it.
+And then if I refresh it should show. Okay, it's good to go. Sweet. Let's see. Flasher, Camels, do, do, Just adding some more kind of small things here, but I hope you guys understand I'll probably, I'll probably end off the video here to be honest because I'll add in a few more things I just don't want
+to bore you guys because, uhm, you know, there's obviously, this has been a very, very long video, so, and it's not been too, too exciting, you know, constantly but it's just like, you know, troubleshooting, kind of just going back and forth and kind of fixing a few things, so, uhm, so yeah, that's,
+uh, that's pretty much it so, this is probably going to take a while to build out, uhm, with this specific, you know, uh, this specific update, it's probably going to take a few minutes kind of thing, so, maybe not.
+Not that long, but, uhm, but yeah, that's pretty much it, so, obviously, if you guys want, like, more status and stuff like that, just make sure you guys have, like, a higher plan as well, uhm, that'd be cool, so I'm just going to add that in as well, and, uhm, yeah, that's, uh, that's pretty much it
+, so, I will see you guys in the next one, and, uh, and yeah, obviously, if you want to start, you know, selling these dashboards to, uh, you know, businesses, and selling them to, you know, big companies that they're typically, you know, spending a few thousand dollars per month on, uhm, when you could
+just be the guy who does that for them, and charge them a few thousand dollars per month, uhm, then just book a call below, we have a whole entire high-ticket program, showing you exactly how to position yourself, how to sell this, giving you the right sales skills, showing you all the client acquisition
+methods we've been using to generate over ten million dollars in client results over the past few years of running my own high-ticket coaching program with this.
+So, it is pretty, pretty insane the kind of stuff you could do with this. Uhm, obviously, you do need to correctly position yourself, you need to understand how to use sales, how to, you know, do the client acquisition methods, how to get sales calls in the first place, and a ton, a ton of other stuff
+, and also more accountability partners, more group coaching calls, in-person events, and also direct access to me as well, which is the best part.
+So, these are kind of some of the results, like I said, you know, I don't have to go into all of them, but, uhm, we do pump out crazy, crazy, crazy results, right?
+So, 0-10k weeks in the first 3-9 weeks of joining, trying to make money online for two years straight, and then we're making $800 per month after two years, and then jumping within the first 60 days of joining the High Ticket Program to $25,000 per month, 1k month, a 10k month, and 13 days after being
+stuck for an entire 11 months, uhm, you know, 0-12k profit weeks in the first 2 weeks, 0-20k month in the first 30 days, 0-50k month in 95 days, there's so many, you know, use case examples of crazy results we've we've been able to get over the past two years or so, uhm, so anyways, there's going to
+be a lot more client results coming in as well, so you guys will kind of see those coming in too, and, uh, anyways, that's pretty much it, and, uhm, yeah, just book a call below with, uh, with Calendly, uhm, it will probably be at the top right of this video or just in the bottom of the video as well
+, uhm, and that's pretty much it, so I love you guys so much, and, yeah, I'll, uh, I'll see you guys in the next one.

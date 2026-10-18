@@ -7,6 +7,9 @@ term: Summer 2027 (in person, Rowayton CT or New York NY)
 class_years: "\"Prior to the start of your summer internship at Graham, you must have completed at least two (2) years of undergraduate studies\" · \"A minimum cumulative GPA of 3.5\" · \"Bachelors, Masters, or PhD candidate\""
 eligible: yes
 location: New York, NY or Rowayton, CT (in person, Mon-Fri; candidate states a preference)
+seat: nyc
+seat_note: "posting: 'indicate their preferred office location (Rowayton, CT or New York, NY)': select New York. Graham assigns the office"
+pay: "$40-55/hr (stated)"
 opens: 2026-09-14
 closes: ""
 date_confidence: stated
@@ -18,7 +21,7 @@ source_urls:
   - https://boards-api.greenhouse.io/v1/boards/grahamcapitalmanagement/jobs/4721074005?questions=true
   - https://reports.adviserinfo.sec.gov/reports/ADV/160925/PDF/160925.pdf
 lead_urls: []
-crm_link: ""
+crm_link: "areas/network/contacts/jens-foehrenbach.md (cold, unsent; also thomas-feng, barry-fox)"
 packet: drafted
 cv_variant: "S&T"
 ats: "pass (2026-10-09) — hard checks pass; 40.0% keyword coverage; misses are Graham's nouns plus discretionary, alpha, risk management, investment management, technology, analytical"
@@ -60,9 +63,12 @@ No close date is printed. Greenhouse first published it 2026-09-14 and last upda
 
 ## Referral path
 
-None in CRM. `areas/network/contacts/` has no Graham file, and the one `alumni/pipeline.md` text hit is not a Graham
-employee. The form asks "If you were referred by a Graham employee, please enter their name", so the answer is **N/A**.
-Do not delay the application for a referral; extro's queue is already saturated.
+**Updated 2026-10-15: three Graham people are now on file, all cold, none ever messaged.** `jens-foehrenbach.md`
+(President and CIO; extro first touch drafted for 10-14, unsent), `thomas-feng.md` (CIO, Quant Strategies; drafted for
+11-04), `barry-fox.md` (MD, Quantitative Strategies). None of them has referred him, so the form's "If you were referred
+by a Graham employee" answer stays **N/A**. Writing a name there on a cold, unsent note would be a false claim.
+Apply first. If the Foehrenbach note goes out and he replies, that is a reason to tell him the application is in, not a
+reason to wait. Extro owns the note; it is in `os/career/small-firm-2027/README.md` slot 3.
 
 ## Packet
 
@@ -137,6 +143,7 @@ and the non-investment departments.
 4. **The futures-as-input fact** from the repo, before any phone screen.
 
 ## Log
+- 2026-10-15 - OUTCRY apply-board pass: re-verified first-party, Greenhouse boards API job 4721074005 HTTP 200 (updated 2026-09-24). No close date stated; "paid internship", "The anticipated hourly rate for this position ranges from $40/hr to $55/hr"; eligibility unchanged ("completed at least two (2) years of undergraduate studies", GPA 3.5+). Form re-read: 17 questions, same as the packet table. Referral section updated: 3 Graham contacts on file, all cold and unsent, so the referral field stays N/A.
 
 - 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep. First-party: Greenhouse board `grahamcapitalmanagement`,
   job 4721074005, full text and the 14-question form read from the boards API. Headcount: Form ADV Part 1A Item 5.A =
@@ -147,3 +154,5 @@ and the non-investment departments.
   - **Weak opening:** the letter no longer opens by restating Graham's own department list; it opens with the failed test. The generic lines are cut ("I've applied that habit elsewhere", the HSF/Merck sentence in the letter). Trend-following, Graham's core identity, is now addressed in the letter and in "Why Graham?". The weak "why a sophomore" answer was replaced. Work-authorization answers now cite profile.yml, and the Rowayton commute is flagged as his decision.
   - The ATS note had misreported its own misses and is corrected.
 - 2026-10-09 — Sweep flagged URL drift [MOVED]: boards.greenhouse.io now 301s to job-boards.greenhouse.io. Greenhouse API 4721074005 re-read: 200, unchanged ('completed at least two (2) years of undergraduate studies', GPA 3.5). apply_url updated to the job-boards host. Still open, undated.
+- 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Greenhouse API 4721074005 HTTP 200: live, "$40/hr to $55/hr", CT + NYC in-person, no close stated.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (posting: 'indicate their preferred office location (Rowayton, CT or New York, NY)': select New York. Graham assigns the office).

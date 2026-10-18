@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/junior/23ee686b-d305-4ac9-860d-16c99ddb4891/
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/junior-swe-intern-fall-2026.md
-generated: 2026-10-14
+generated: 2026-10-16
 review: pending
 reviewed_on: ""
 submitted: ""

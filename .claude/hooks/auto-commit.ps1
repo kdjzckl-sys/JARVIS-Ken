@@ -10,15 +10,58 @@
   - Bails silently on a clean tree or mid-operation state (merge/rebase/cherry-pick).
   - `-DryRun` prints the message it would commit and changes nothing.
   - Always exits 0 so a hiccup here never blocks the turn.
+  - DETACHED since 2026-10-17. The Stop hook only LAUNCHES a worker (`-Worker`) through
+    WMI, which puts it outside the harness's process tree, and then returns. The harness's
+    30s hook timeout used to kill `git add`/`git commit` mid-write on a big tree and leave
+    a zero-byte .git/index.lock behind. Every later turn then failed on that lock, so the
+    backlog only grew (memory project_autocommit_stop_hook, 5th recurrence). One worker at
+    a time (named mutex). A failed add/commit now writes ONE P1 line per day to inbox.md
+    and to runtime/auto-commit.log instead of failing silently.
 #>
-param([switch]$DryRun)
+param([switch]$DryRun, [switch]$Worker)
 
 $ErrorActionPreference = 'Stop'
+$mutex = $null
 
 try {
     # Run from the repo root (script lives in .claude/hooks/).
     $repo = Resolve-Path (Join-Path $PSScriptRoot '..\..')
     Set-Location $repo
+
+    # Hook mode: launch the detached worker and return. A WMI-created process is not a child
+    # of the hook, so the harness timeout cannot reach the git calls.
+    if (-not $DryRun -and -not $Worker) {
+        $cmd = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $PSCommandPath + '" -Worker'
+        try {
+            $null = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $cmd; CurrentDirectory = [string]$repo }
+        } catch {
+            # WMI unavailable: fall back to a normal detached start (still faster than committing inline).
+            Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', $PSCommandPath, '-Worker') -WorkingDirectory $repo -WindowStyle Hidden
+        }
+        exit 0
+    }
+
+    # Worker mode: one at a time. Wait up to 2 min for a running worker so this turn's
+    # changes are not skipped; give up quietly after that (the next turn picks them up).
+    if ($Worker) {
+        $mutex = New-Object System.Threading.Mutex($false, 'Local\JARVIS-AutoCommit')
+        try { if (-not $mutex.WaitOne(120000)) { $mutex = $null; exit 0 } }
+        catch [System.Threading.AbandonedMutexException] { }   # previous worker died; we own it now
+    }
+    $acLog = Join-Path $repo 'runtime\auto-commit.log'
+    function Write-AcLog([string]$msg) { try { Add-Content -Path $acLog -Value ("{0} {1}" -f (Get-Date -Format s), $msg) -Encoding ascii } catch { } }
+    function Write-AcInbox([string]$what, [string]$detail) {
+        try {
+            $inbox = Join-Path $repo 'inbox.md'
+            $existing = if (Test-Path -LiteralPath $inbox) { [System.IO.File]::ReadAllText($inbox) } else { '' }
+            $today = Get-Date -Format 'yyyy-MM-dd'
+            $key = "auto-commit FAILED at $what ($today)"
+            if ($existing.Contains($key)) { return }
+            $lead = if ($existing.Length -gt 0 -and -not $existing.EndsWith("`n")) { "`r`n" } else { '' }
+            $line = "- [P1] $key`: $detail. Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it (memory project_autocommit_stop_hook)."
+            [System.IO.File]::AppendAllText($inbox, $lead + $line + "`r`n", (New-Object System.Text.UTF8Encoding($false)))
+        } catch { }
+    }
     # Heal a provably stale .git/index.lock first (0 bytes, >10 min old, no git.exe running).
     # Four outages of 11h-4d came from a leftover lock (memory project_autocommit_stop_hook).
     $healer = Join-Path $repo 'bin\agents\git-lock-heal.ps1'
@@ -40,7 +83,22 @@ try {
     # Anything to commit at all?
     if (-not (& git status --porcelain)) { exit 0 }
 
-    if (-not $DryRun) { & git add -A | Out-Null }
+    if (-not $DryRun) {
+        # Capture stderr without letting PS 5.1 turn a CRLF warning into a terminating error.
+        $ErrorActionPreference = 'Continue'
+        $addOut = & git add -A 2>&1
+        $addCode = $LASTEXITCODE
+        $ErrorActionPreference = 'Stop'
+        if ($addCode -ne 0) {
+            # 2026-10-17: a scratch file named prn.py (PRN is a reserved Windows device name)
+            # made every `git add -A` fatal for ~3 days, with no symptom. Say it out loud.
+            $errLines = @($addOut | ForEach-Object { "$_" } | Where-Object { $_ -match '^(error|fatal):' } | Select-Object -First 2)
+            $detail = if ($errLines.Count) { ($errLines -join ' | ') } else { "git add -A exited $addCode" }
+            Write-AcLog ("ADD FAILED: " + $detail)
+            Write-AcInbox 'git add' $detail
+            exit 0
+        }
+    }
 
     # Control-byte gate (2026-10-09). A backslash escape that collapses on a shell write path leaves an
     # invisible control byte in the file (backspace, BEL, a bare CR). Hold any such text file out of the
@@ -143,10 +201,24 @@ try {
     # Commit via temp file (UTF-8, no BOM) to keep multi-line messages intact.
     $tmp = [System.IO.Path]::GetTempFileName()
     [System.IO.File]::WriteAllText($tmp, $message, (New-Object System.Text.UTF8Encoding($false)))
-    & git commit -F $tmp | Out-Null
+    $ErrorActionPreference = 'Continue'
+    $commitOut = & git commit -F $tmp 2>&1
+    $commitCode = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
     Remove-Item $tmp -ErrorAction SilentlyContinue
+    if ($commitCode -eq 0) {
+        Write-AcLog ("committed {0} files: {1}" -f $files.Count, $subject)
+    } else {
+        $errLines = @($commitOut | ForEach-Object { "$_" } | Where-Object { $_ -match '^(error|fatal):' } | Select-Object -First 2)
+        $detail = if ($errLines.Count) { ($errLines -join ' | ') } else { "git commit exited $commitCode" }
+        Write-AcLog ("COMMIT FAILED: " + $detail)
+        Write-AcInbox 'git commit' $detail
+    }
 }
 catch {
     # Never let an auto-commit failure surface as a turn error.
+}
+finally {
+    if ($mutex) { try { $mutex.ReleaseMutex() } catch { } ; $mutex.Dispose() }
 }
 exit 0

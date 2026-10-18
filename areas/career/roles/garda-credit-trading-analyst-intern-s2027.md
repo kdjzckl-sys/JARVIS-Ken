@@ -7,6 +7,9 @@ term: Summer 2027
 class_years: "stated: none — \"Pursuing a Bachelor's or Master's Degree in finance, economics, etc.\""
 eligible: yes
 location: New York (on-site)
+seat: nyc
+seat_note: "posting: 'Credit Trading Desk in New York' (Greenhouse 6163540004, read 10-16)"
+pay: "$55/hr (stated)"
 opens: 2026-09-02
 closes: rolling
 date_confidence: stated
@@ -18,7 +21,7 @@ source_urls:
   - https://boards-api.greenhouse.io/v1/boards/gardacp/jobs/6163540004?questions=true
 lead_urls:
   - https://www.linkedin.com/jobs/view/4462464751/
-crm_link: ""
+crm_link: "areas/network/contacts/gary-cameron.md (cold, unsent; also tim-magnusson)"
 packet: drafted
 resume_as_of: 2026-10-12
 cv_variant: "BUYSIDE-SELLSIDE"
@@ -54,7 +57,9 @@ Identical to the Rates file: degree **yes** · class year **not gated** · Pytho
 
 ## Referral path
 
-CRM grep 2026-09-03: **no hits** for "garda". Cold application.
+**Updated 2026-10-15:** `gary-cameron.md` (Deputy CIO, head of NY) and `tim-magnusson.md` (CIO)
+are on file, both cold and never messaged, so neither is a referral. No referral field on the form.
+Apply first; extro owns the Cameron note (`os/career/small-firm-2027/README.md` slot 2).
 
 ## Packet
 
@@ -80,6 +85,7 @@ https://linkedin.com/in/kenneth-lionel73 · Website blank · Authorized **Yes** 
 application lands on the same candidate record as the first — that is normal, not a duplicate.
 
 ## Log
+- 2026-10-15 - OUTCRY apply-board pass: re-verified first-party, Greenhouse API job 6163540004 HTTP 200, rolling, $55/hr stated. Form unchanged (cover letter required). Referral updated: gary-cameron + tim-magnusson on file, cold, unsent.
 
 - 2026-09-03 — Sourced from the LinkedIn "Finance Intern" alert (job 4462464751). Description and
   form read first-party from Greenhouse `gardacp` 6163540004 (first published 2026-09-02).
@@ -90,3 +96,5 @@ application lands on the same candidate record as the first — that is normal, 
 - 2026-10-09 — Re-verified first-party in the OUTCRY small-firm-2027 sweep: Greenhouse board `gardacp` lists this requisition (14 jobs on the board; Rates/Credit/Mortgages updated_at 2026-09-14, Trading Assistant 2026-09-29). Still live, still no close date. Firm size from Form ADV Part 1A Item 5.A: **224 employees** (CRD 282439, annual amendment 2026-03-27) = Tier B in `os/career/small-firm-2027/firms.md`.
 - 2026-10-11 — hunter daily: packet -> drafted-stale. The cover letter cites the Stillman Exchange column, which the attached BUYSIDE-SELLSIDE page does not carry (PDF text layer read 10-11). cv_route.py claims did NOT flag it (it reported only Citi/T. Rowe/Verition), so the checker misses claims inside the blockquoted letter. Rebuild the letter from the current page before it returns to review.
 - 2026-10-12 — hunter daily: cover letter rebuilt from the current BUYSIDE-SELLSIDE page. Removed the Stillman Exchange claim, "Node, Python and Postgres" (page says Node and Postgres), and the evidence-gate / intent-layer systems (not on the page); FOMC engine + Trading Floor in. ATS pass. reviewer: BLOCKED the opening (relative-value claim about private, untraded companies) and found 51-58% verbatim overlap with the Rates letter on the same Garda candidate record, incl. "I'd rather be running it on rates/credit". Rewritten: macro-credit opener, de-duplicated, says he applied to both. packet drafted-stale -> drafted.
+- 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Greenhouse API 6163540004 HTTP 200: live, Summer 2027 Credit desk NY, "$55 - $55 USD" hourly. Rolling.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (posting: 'Credit Trading Desk in New York' (Greenhouse 6163540004, read 10-16)).

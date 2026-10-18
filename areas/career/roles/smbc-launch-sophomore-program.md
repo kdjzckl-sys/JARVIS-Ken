@@ -7,6 +7,8 @@ term: "Prior edition 2026-02-20 (virtual summit)"
 class_years: "Prior cycle (aggregator only): \"current undergraduate sophomores graduating ... between December 2027 and May 2028\". First-party page: \"Early talent development programs for individuals pursuing an undergraduate degree in their sophomore year\"."
 eligible: "unclear"
 location: "US (virtual)"
+seat: remote
+seat_note: "virtual"
 opens: ""
 closes: ""
 date_confidence: "estimated"
@@ -46,3 +48,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 ## Log
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Watch, revisit 2027-01-05. Distributed via Handshake and the SMBC Talent Network, which requires an account Kenneth creates himself.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (front-office program covering Global Markets Americas). Kept at watch. Apply ONLY through: Global Markets Americas.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual).

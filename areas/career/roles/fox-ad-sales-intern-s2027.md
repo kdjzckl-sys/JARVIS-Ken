@@ -7,6 +7,8 @@ term: "Summer 2027 (Session 1 Jun 7 - Jul 30, 2027; Session 2 Jun 21 - Aug 13, 2
 class_years: "Current class standing of sophomore, (second-year college student) or above"
 eligible: yes
 location: "New York, NY (onsite)"
+seat: nyc
+seat_note: "New York, NY on-site"
 opens: "2026-09-28"
 closes: "2027-01-10"
 date_confidence: stated
@@ -141,3 +143,5 @@ talent" as a top-candidate trait. Answer from what you actually watch.
 - 2026-10-12 — sourced (hunter daily, lane sales). Five fields read first-party; ATS pass on SALES. Packet owed.
 - 2026-10-13 - packet built (SALES). Posting re-read first-party: "General Application Deadline: Sunday, January 10, 2027", sophomore or above, on-site NYC, $20/hr. ATS pass.
 - 2026-10-13 - reviewer: no unsupported claims. Fixed: letter named no FOX property and its opener mixed pricing into prospecting; added the Hall Street Fund events line (executive-facing demeanor) and a Crowe team answer; the "did they buy?" follow-up is flagged for Kenneth because hunter has no close count.
+- 2026-10-15 - Re-verified first-party foxcareers.com R50034000: "General Application Deadline: Sunday, January 10, 2027"; class standing sophomore stated.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY on-site).

@@ -75,7 +75,7 @@ for _s in (sys.stdout, sys.stderr):
 # The system proxy intercepts localhost; an explicit empty ProxyHandler is the
 # only reliable way to reach the debug port on this box.
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-PROFILE_DIR = Path(r"C:\Users\lionelke\browser-use-agent\profiles\kenneth-lionel73")
+PROFILES = Path(r"C:\Users\lionelke\browser-use-agent\profiles")
 CHROME = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 CDP = ""  # set by launch_chrome(); never a fixed port
 
@@ -174,8 +174,19 @@ def reverify(messages: list[dict], exclude: Path) -> tuple[list[dict], list[tupl
 
 # ------------------------------------------------------------ P1-3 own Chrome
 
+def profile_dir() -> Path:
+    """The sending Chrome profile, named by `sender_profile` in gate.config.json
+    (2026-10-15: sender moved to the Workspace mailbox). A bare slug, never a
+    path, so the config cannot point Chrome at an arbitrary directory."""
+    name = str(sg.load_config().get("sender_profile") or "")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,39}", name):
+        raise sg.Refused(f"sender_profile {name!r} is not a plain profile slug")
+    return PROFILES / name
+
+
 def launch_chrome(headed: bool = False) -> subprocess.Popen:
     global CDP
+    PROFILE_DIR = profile_dir()
     port_file = PROFILE_DIR / "DevToolsActivePort"
     try:
         port_file.unlink()

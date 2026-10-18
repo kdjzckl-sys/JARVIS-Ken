@@ -1,6 +1,7 @@
 ---
 name: Ravi Doshi
 network: s-and-t
+crm: st
 tier: md
 entry: sourced
 role: Global Co-Head of Markets @ FalconX
@@ -67,7 +68,7 @@ Kenneth's linked anchor: the FOMC reaction-function model, which reads fed funds
 
 FalconX is a 350-person firm with a live New York trading seat and a markets org that runs systematic strategies. Doshi is the decision-maker on the trading side who has also lived the FICC-to-crypto path. The trade: Kenneth brings rates work, not a crypto pitch.
 
-## Draft — LinkedIn connection note (first touch)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — LinkedIn connection note (first touch)
 
 **Channel:** LinkedIn connection note. No email found. Confirm the profile shows FalconX Global Co-Head of Markets and New York before sending.
 
@@ -79,6 +80,21 @@ FalconX is a 350-person firm with a live New York trading seat and a markets org
 > Hey Ravi, 12 years in fixed income, FX and commodities at Chicago Trading Company, then crypto in 2018, is the path I want to understand. I built an FOMC model on fed funds futures. I'm a sophomore at Seton Hall majoring in Mathematical Finance. What from CTC mattered most in crypto?
 
 284 characters by `len()`. Gate (`score.py --level md`, scored as a batch of 9 notes): MASS 15 / SIGNAL 94, SEND.
+
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-27)
+
+**Channel:** LinkedIn connection note, sent by hand. Same hook and sources as the retired draft above; the only change is the call ask (OUTCRY call push, 2026-10-15).
+
+```
+Hey Ravi, 12 years in fixed income, FX and commodities at Chicago Trading Company, then crypto in 2018, is the path I want to understand. I built an FOMC model on fed funds futures as a Seton Hall sophomore. Could we speak Wed 11/4 or Thu 11/5, 10 minutes, on what from CTC mattered most in crypto?
+```
+
+*Length (len(), 2026-10-15):* 298 characters, 57 words. Under the 300-character connection-note cap; no sign-off fits.
+
+*Gate (score.py --level md, 2026-10-15, scored as one batch of the lane's 22 LinkedIn notes / 2 emails):* MASS 37 / SIGNAL 64 / boilerplate 6% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. The only other flag is the "10 min" cliche (and, where listed, its 15-minute cost), which comes with kenneth-t1's own 10-minute phone ask and is kept on purpose.
+
+Call days are tied to send date 2026-10-27. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
 
 ## Follow-up trigger
 
@@ -100,6 +116,8 @@ FalconX is a 350-person firm with a live New York trading seat and a markets org
 ## Touchpoints
 
 - 2026-10-09 — Sourced by extro (OUTCRY small-firm-2027 dispatch, ai-trading cluster). Nothing sent.
+
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-10-27 -> 2026-10-27. Gate: REWRITE (md call ask; HELD until Kenneth ratifies levels.json or sends with --no-gate). Nothing sent.
 
 ## Notes
 

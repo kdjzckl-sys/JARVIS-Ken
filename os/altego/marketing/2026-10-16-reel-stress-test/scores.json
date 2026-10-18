@@ -1,0 +1,876 @@
+{
+ "generated": "2026-10-16",
+ "by": "ferrari for PRISM",
+ "posted_reels": 0,
+ "label": "PRE-POST PREDICTIONS. 0 Alt. Ego reels are posted; every score below is borrowed-evidence + rubric judgment, not an audience result.",
+ "model": "Build scores.json for the 2026-10-16 reel stress test. Every score is a PRE-POST PREDICTION (0 reels posted).\nModel (stated in REPORT.md):\n  preflight_component: 2 if 0 discriminating levers flagged/missed, 1 if 1, 0 if >=2\n      (H05 / H12 / S02 / format=screen_demo hit every faceless brand cut identically, so they are excluded as non-discriminating;\n       H01 + H01b + H19 all come from one label, hook_type, so they count as one lever)\n  scroll (gate b, 0-2, judged at 360px from frames at 0.0/1.0/3.0s, muted)\n  reach_prior = preflight_component + scroll                       (0-4)\n  intent (gate d, 0-2)\n  traffic_index = reach_prior * intent / 8 * 10                    (0-10; multiplicative: traffic = reach x tap rate)\n  Gate c (IG-proxy SSIM on the frame-1 text area) is reported but does not enter the index: every measured text card is >= 0.997.\nUNMEASURED inputs produce a range (scroll 0..2), never a guessed value.",
+ "resource_log": {
+  "c_free_gb_start": 5.4,
+  "c_free_gb_stop": 1.91,
+  "ram_free_mb_start": 451,
+  "stopped": "ffmpeg halted at C: 1.91 GB (<2 GB rule); x264 malloc failures on 4 proxy encodes at low RAM",
+  "full_reel_lab_measure": "skipped (C: and RAM low), per brief"
+ },
+ "format_ranking": [
+  {
+   "rank": 1,
+   "format": "A",
+   "name": "Identity quiz (open loop across archetypes: 'which one are you')",
+   "cuts": [
+    "which-one",
+    "gym-split",
+    "shadow-pairs"
+   ],
+   "predicted_traffic_index_0_10": {
+    "median": 7.5,
+    "best": 7.5,
+    "best_cut": "which-one"
+   }
+  },
+  {
+   "rank": 2,
+   "format": "C",
+   "name": "Identity + product angle (archetype -> what the app gives that archetype)",
+   "cuts": [
+    "angle-b-magician",
+    "angle-a-sage",
+    "creator-unfinished"
+   ],
+   "predicted_traffic_index_0_10": {
+    "median": 5.0,
+    "best": 10.0,
+    "best_cut": "angle-b-magician"
+   }
+  },
+  {
+   "rank": 3,
+   "format": "D",
+   "name": "D2C proof (a product mechanic dramatized)",
+   "cuts": [
+    "receipts"
+   ],
+   "predicted_traffic_index_0_10": {
+    "median": 5.0,
+    "best": 5.0,
+    "best_cut": "receipts"
+   }
+  },
+  {
+   "rank": 4,
+   "format": "B",
+   "name": "Identity meme card (single archetype: 'you're an X if')",
+   "cuts": [
+    "angle-c-caregiver",
+    "jester-quiet-car",
+    "sage-research",
+    "sovereign-plan-changes",
+    "rebel-texts",
+    "explorer-stay",
+    "sage-and-innocent"
+   ],
+   "predicted_traffic_index_0_10": {
+    "median": 3.75,
+    "best": 5.0,
+    "best_cut": "angle-c-caregiver"
+   }
+  },
+  {
+   "rank": 5,
+   "format": "E",
+   "name": "Product showcase (real app capture)",
+   "cuts": [
+    "launch-interactive-v4",
+    "launch-brag"
+   ],
+   "predicted_traffic_index_0_10": {
+    "median": 1.25,
+    "best": 2.5,
+    "best_cut": "launch-interactive-v4"
+   }
+  },
+  {
+   "rank": 6,
+   "format": "F",
+   "name": "Brand anthem (montage)",
+   "cuts": [
+    "chasing-greatness-v5"
+   ],
+   "predicted_traffic_index_0_10": {
+    "median": 0.0,
+    "best": 0.0,
+    "best_cut": "chasing-greatness-v5"
+   }
+  }
+ ],
+ "formats_unranked": [
+  {
+   "format": "G",
+   "name": "Founder on camera (scripts only, personal IG)",
+   "cuts": [],
+   "predicted_traffic_index_0_10": "UNMEASURED",
+   "note": "no finished cut; 5 script specs pass preflight with 0 flags; on Kenneth's personal IG, so not comparable on @altdotego"
+  }
+ ],
+ "cuts": [
+  {
+   "cut": "which-one",
+   "format": "A",
+   "media": "os/altego/reels/2026-10-08b-which-one/which-one_1080x1920.mp4",
+   "length_s": 18.0,
+   "grade": "light",
+   "frame1_words": 17,
+   "gate_a_preflight": {
+    "discriminating_levers": [
+     "H04b brand_dur <=15s (18.0s)"
+    ],
+    "component_0_2": 1,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": 2,
+   "gate_b_note": "17-word hook in black caption pills, legible at 360px from 0.0s; names the viewer (people who haven't started) and asks which one; static to 3.0s",
+   "gate_c_ig_proxy_ssim_text_area_1s": 0.999304,
+   "gate_d_traffic_intent_0_2": 2,
+   "gate_d_reason": "asks 'which one are you?' and leaves it open; end card 'Find out which one you are. Not which one you'd pick.' + link in bio",
+   "reach_prior_0_4": 3,
+   "predicted_traffic_index_0_10": {
+    "low": 7.5,
+    "high": 7.5,
+    "mid": 7.5
+   },
+   "status": "TEST"
+  },
+  {
+   "cut": "gym-split",
+   "format": "A",
+   "media": "os/altego/reels/2026-10-07-gym-split/out/altego-gym-split_1080x1920.mp4",
+   "length_s": 15.0,
+   "grade": "dark",
+   "frame1_words": 10,
+   "gate_a_preflight": {
+    "discriminating_levers": [],
+    "component_0_2": 2,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": 1,
+   "gate_b_note": "headline 'EACH ARCHETYPE as a gym split' reads at 360px, but the traffic question 'which one are you?' is small grey type (about 8px tall at feed scale) and nearly lost; first card (REBEL) by 3.0s",
+   "gate_c_ig_proxy_ssim_text_area_1s": 0.999546,
+   "gate_d_traffic_intent_0_2": 2,
+   "gate_d_reason": "'which one are you?' then 12 archetype cards; end card 'find yours, link in bio'",
+   "reach_prior_0_4": 3,
+   "predicted_traffic_index_0_10": {
+    "low": 7.5,
+    "high": 7.5,
+    "mid": 7.5
+   },
+   "status": "TEST"
+  },
+  {
+   "cut": "shadow-pairs",
+   "format": "A",
+   "media": "os/altego/reels/2026-10-08-shadow-pairs/shadow-pairs_1080x1920.mp4",
+   "length_s": 15.0,
+   "grade": "dark",
+   "frame1_words": 18,
+   "gate_a_preflight": {
+    "discriminating_levers": [
+     "H01/H01b/H19 hook_type=list, not identity"
+    ],
+    "component_0_2": 1,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": "UNMEASURED",
+   "gate_b_note": "UNMEASURED: ffmpeg stopped when C: fell to 1.91 GB; no existing stills in out/. Same 10-08 template as jester/creator, which passed, but that is an inference, not a measurement",
+   "gate_c_ig_proxy_ssim_text_area_1s": "UNMEASURED",
+   "gate_d_traffic_intent_0_2": 2,
+   "gate_d_reason": "'every archetype has a shadow... here are four' leaves 'what is MY shadow' open; end card 'Astra maps your shadow before it runs you.' + link in bio",
+   "reach_prior_0_4": "1+UNMEASURED",
+   "predicted_traffic_index_0_10": {
+    "low": 2.5,
+    "high": 7.5,
+    "mid": 5.0,
+    "note": "range: scroll gate UNMEASURED (0..2)"
+   },
+   "status": "TEST (eyeball frame 1 at phone size first)"
+  },
+  {
+   "cut": "angle-b-magician",
+   "format": "C",
+   "media": "os/altego/reels/2026-10-14-angle-b-magician/angle-b-magician_1080x1920.mp4",
+   "length_s": 15.0,
+   "grade": "dark",
+   "frame1_words": 18,
+   "gate_a_preflight": {
+    "discriminating_levers": [],
+    "component_0_2": 2,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": 2,
+   "gate_b_note": "18-word hook in white pills over a faint violet network, legible at 360px from 0.0s; names a behavior the viewer recognizes (spotting the lever); static to 3.0s",
+   "gate_c_ig_proxy_ssim_text_area_1s": 0.99918,
+   "gate_d_traffic_intent_0_2": 2,
+   "gate_d_reason": "'what a Magician actually gets hired to do' shows one archetype's career tracks and implies every archetype has its own: 'what would I get hired for' is answered only by the read; first comment 'not sure you're a Magician? take the free read'; ends link in bio",
+   "reach_prior_0_4": 4,
+   "predicted_traffic_index_0_10": {
+    "low": 10.0,
+    "high": 10.0,
+    "mid": 10.0
+   },
+   "status": "TEST"
+  },
+  {
+   "cut": "angle-a-sage",
+   "format": "C",
+   "media": "os/altego/reels/2026-10-14-angle-a-sage/angle-a-sage_1080x1920.mp4",
+   "length_s": 15.0,
+   "grade": "light",
+   "frame1_words": 17,
+   "gate_a_preflight": {
+    "discriminating_levers": [],
+    "component_0_2": 2,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": 2,
+   "gate_b_note": "17-word hook legible at 360px from 0.0s over a ghosted phone outline (0.12 opacity, reads as texture); names the Sage; static to 3.0s",
+   "gate_c_ig_proxy_ssim_text_area_1s": "UNMEASURED",
+   "gate_d_traffic_intent_0_2": 1,
+   "gate_d_reason": "the hook names the archetype and the fix (ship one answer), so the reel closes its own loop; caption 'Take the free read. It names your archetype. Link in bio.'",
+   "reach_prior_0_4": 4,
+   "predicted_traffic_index_0_10": {
+    "low": 5.0,
+    "high": 5.0,
+    "mid": 5.0
+   },
+   "status": "TEST"
+  },
+  {
+   "cut": "creator-unfinished",
+   "format": "C",
+   "media": "os/altego/reels/2026-10-08-creator-unfinished/creator-unfinished_1080x1920.mp4",
+   "length_s": 15.0,
+   "grade": "dark",
+   "frame1_words": 18,
+   "gate_a_preflight": {
+    "discriminating_levers": [],
+    "component_0_2": 2,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": 2,
+   "gate_b_note": "18-word hook in white pills over a dim grid of unfinished-idea tiles, legible at 360px from 0.0s; the grid slowly scrolls (only motion in the first 3s of any text card)",
+   "gate_c_ig_proxy_ssim_text_area_1s": 0.99697,
+   "gate_d_traffic_intent_0_2": 1,
+   "gate_d_reason": "names the Creator in the hook; end card promises the product output ('Who you want to become, as a week-by-week plan.') + link in bio",
+   "reach_prior_0_4": 4,
+   "predicted_traffic_index_0_10": {
+    "low": 5.0,
+    "high": 5.0,
+    "mid": 5.0
+   },
+   "status": "TEST"
+  },
+  {
+   "cut": "angle-c-caregiver",
+   "format": "B",
+   "media": "os/altego/reels/2026-10-14-angle-c-caregiver/angle-c-caregiver_1080x1920.mp4",
+   "length_s": 15.0,
+   "grade": "light",
+   "frame1_words": 17,
+   "gate_a_preflight": {
+    "discriminating_levers": [],
+    "component_0_2": 2,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": 2,
+   "gate_b_note": "17 words on 4 short lines, legible at 360px from 0.0s; names the viewer (the one who carries everyone); static to 3.0s",
+   "gate_c_ig_proxy_ssim_text_area_1s": 0.999276,
+   "gate_d_traffic_intent_0_2": 1,
+   "gate_d_reason": "takes a side and asks 'Agree or not?': built for comments and tags, not for a tap; ends link in bio",
+   "reach_prior_0_4": 4,
+   "predicted_traffic_index_0_10": {
+    "low": 5.0,
+    "high": 5.0,
+    "mid": 5.0
+   },
+   "status": "TEST"
+  },
+  {
+   "cut": "jester-quiet-car",
+   "format": "B",
+   "media": "os/altego/reels/2026-10-08-jester-quiet-car/jester-quiet-car_1080x1920.mp4",
+   "length_s": 15.0,
+   "grade": "dark",
+   "frame1_words": 18,
+   "gate_a_preflight": {
+    "discriminating_levers": [],
+    "component_0_2": 2,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": 2,
+   "gate_b_note": "18-word hook legible at 360px from 0.0s over a night-road scene; names the viewer; static text to 3.0s",
+   "gate_c_ig_proxy_ssim_text_area_1s": 0.998295,
+   "gate_d_traffic_intent_0_2": 1,
+   "gate_d_reason": "'if that's you, there's a name for it' points at the app, but the hook already says the name (Jesters); end card 'Astra reads the pattern, not the label you'd pick.' + link in bio",
+   "reach_prior_0_4": 4,
+   "predicted_traffic_index_0_10": {
+    "low": 5.0,
+    "high": 5.0,
+    "mid": 5.0
+   },
+   "status": "TEST"
+  },
+  {
+   "cut": "sage-research",
+   "format": "B",
+   "media": "os/altego/reels/2026-10-08b-sage-research/sage-research_1080x1920.mp4",
+   "length_s": 16.8,
+   "grade": "light",
+   "frame1_words": 15,
+   "gate_a_preflight": {
+    "discriminating_levers": [
+     "H04b brand_dur <=15s (16.8s)"
+    ],
+    "component_0_2": 1,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": 2,
+   "gate_b_note": "15-word hook legible at 360px from 0.0s; names the viewer; static to 3.0s",
+   "gate_c_ig_proxy_ssim_text_area_1s": "UNMEASURED",
+   "gate_d_traffic_intent_0_2": 1,
+   "gate_d_reason": "names the Sage; end card asks a reflection question, not an app question; take the free read, link in bio",
+   "reach_prior_0_4": 3,
+   "predicted_traffic_index_0_10": {
+    "low": 3.75,
+    "high": 3.75,
+    "mid": 3.75
+   },
+   "status": "TEST"
+  },
+  {
+   "cut": "sovereign-plan-changes",
+   "format": "B",
+   "media": "os/altego/reels/2026-10-08-sovereign-plan-changes/sovereign-plan-changes_1080x1920.mp4",
+   "length_s": 15.0,
+   "grade": "dark",
+   "frame1_words": 16,
+   "gate_a_preflight": {
+    "discriminating_levers": [],
+    "component_0_2": 2,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": "UNMEASURED",
+   "gate_b_note": "UNMEASURED: ffmpeg stopped when C: fell to 1.91 GB; no existing stills in out/",
+   "gate_c_ig_proxy_ssim_text_area_1s": "UNMEASURED",
+   "gate_d_traffic_intent_0_2": 1,
+   "gate_d_reason": "'how it feels to be a Sovereign' names the archetype; end card 'Your archetype has a House. Standing there is earned.' + link in bio",
+   "reach_prior_0_4": "2+UNMEASURED",
+   "predicted_traffic_index_0_10": {
+    "low": 2.5,
+    "high": 5.0,
+    "mid": 3.75,
+    "note": "range: scroll gate UNMEASURED (0..2)"
+   },
+   "status": "TEST (eyeball frame 1 at phone size first)"
+  },
+  {
+   "cut": "rebel-texts",
+   "format": "B",
+   "media": "os/altego/reels/2026-10-08b-rebel-texts/rebel-texts_1080x1920.mp4",
+   "length_s": 17.0,
+   "grade": "light",
+   "frame1_words": 17,
+   "gate_a_preflight": {
+    "discriminating_levers": [
+     "H04b brand_dur <=15s (17.0s)"
+    ],
+    "component_0_2": 1,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": 2,
+   "gate_b_note": "17-word hook legible at 360px from 0.0s; static to 3.0s",
+   "gate_c_ig_proxy_ssim_text_area_1s": "UNMEASURED",
+   "gate_d_traffic_intent_0_2": 1,
+   "gate_d_reason": "names the Rebel; closes its own loop; link in bio",
+   "reach_prior_0_4": 3,
+   "predicted_traffic_index_0_10": {
+    "low": 3.75,
+    "high": 3.75,
+    "mid": 3.75
+   },
+   "status": "RESERVE"
+  },
+  {
+   "cut": "explorer-stay",
+   "format": "B",
+   "media": "os/altego/reels/2026-10-08b-explorer-stay/explorer-stay_1080x1920.mp4",
+   "length_s": 22.0,
+   "grade": "dark",
+   "frame1_words": 18,
+   "gate_a_preflight": {
+    "discriminating_levers": [
+     "H04b brand_dur <=15s (22.0s)"
+    ],
+    "component_0_2": 1,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": 2,
+   "gate_b_note": "18-word hook legible at 360px from 0.0s on a starfield; static to 3.0s",
+   "gate_c_ig_proxy_ssim_text_area_1s": "UNMEASURED",
+   "gate_d_traffic_intent_0_2": 1,
+   "gate_d_reason": "names the Explorer; end card 'Move toward what calls. Then stay.' + link in bio",
+   "reach_prior_0_4": 3,
+   "predicted_traffic_index_0_10": {
+    "low": 3.75,
+    "high": 3.75,
+    "mid": 3.75
+   },
+   "status": "RESERVE"
+  },
+  {
+   "cut": "sage-and-innocent",
+   "format": "B",
+   "media": "os/altego/reels/2026-10-08b-sage-and-innocent/sage-and-innocent_1080x1920.mp4",
+   "length_s": 17.0,
+   "grade": "light",
+   "frame1_words": 19,
+   "gate_a_preflight": {
+    "discriminating_levers": [
+     "H04b brand_dur <=15s (17.0s)"
+    ],
+    "component_0_2": 1,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": 2,
+   "gate_b_note": "19-word hook legible at 360px from 0.0s; static to 3.0s",
+   "gate_c_ig_proxy_ssim_text_area_1s": 0.999289,
+   "gate_d_traffic_intent_0_2": 1,
+   "gate_d_reason": "pair + 'Tag yours': a share loop; 'which one are you' lives only in the caption",
+   "reach_prior_0_4": 3,
+   "predicted_traffic_index_0_10": {
+    "low": 3.75,
+    "high": 3.75,
+    "mid": 3.75
+   },
+   "status": "RESERVE"
+  },
+  {
+   "cut": "receipts",
+   "format": "D",
+   "media": "os/altego/reels/2026-10-08-receipts/receipts_1080x1920.mp4",
+   "length_s": 15.0,
+   "grade": "light",
+   "frame1_words": 20,
+   "gate_a_preflight": {
+    "discriminating_levers": [],
+    "component_0_2": 2,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": 2,
+   "gate_b_note": "20 words on 4 lines, legible at 360px from 0.0s; static to 3.0s",
+   "gate_c_ig_proxy_ssim_text_area_1s": 0.999196,
+   "gate_d_traffic_intent_0_2": 1,
+   "gate_d_reason": "dramatizes the House mechanic; end card 'You don't post highlights. You post receipts.' + link in bio",
+   "reach_prior_0_4": 4,
+   "predicted_traffic_index_0_10": {
+    "low": 5.0,
+    "high": 5.0,
+    "mid": 5.0
+   },
+   "status": "HOLD: sends people toward Brotherhood House cards; '47 active members' is still in the local Alt.-Ego- main checkout (2 hits), live not checked"
+  },
+  {
+   "cut": "launch-interactive-v4",
+   "format": "E",
+   "media": "os/altego/reels/2026-10-07-launch-interactive/altego-launch-interactive_1080x1920.mp4",
+   "length_s": 39.6,
+   "grade": "dark",
+   "frame1_words": 4,
+   "gate_a_preflight": {
+    "discriminating_levers": [
+     "first_frame_words=1-6 (4)",
+     "text_style designed_headline",
+     "hook product_cold_open (meme_text unused)",
+     "median_shot 4.47s",
+     "grade dark",
+     "H01 group hook_type=other",
+     "H04b 39.6s"
+    ],
+    "component_0_2": 0,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": 1,
+   "gate_b_note": "frame 0 = 'ALT. EGO / Know yourself.' over the landing screen: it is clearly an app, but nothing names who it is for; by 3.0s an overlay reads 'Get your read in about 10 minutes.'",
+   "gate_c_ig_proxy_ssim_text_area_1s": 0.997911,
+   "gate_d_traffic_intent_0_2": 2,
+   "gate_d_reason": "shows a real result screen ('Your archetype. Your shadow.'), which invites 'what would mine be'; ends LINK IN BIO",
+   "reach_prior_0_4": 1,
+   "predicted_traffic_index_0_10": {
+    "low": 2.5,
+    "high": 2.5,
+    "mid": 2.5
+   },
+   "status": "RESERVE (house: on-screen '10 minutes' claim, the claim launch-brag is held for)"
+  },
+  {
+   "cut": "launch-brag",
+   "format": "E",
+   "media": "os/altego/reels/2026-10-07-launch-brag/altego-launch-brag_1080x1920.mp4",
+   "length_s": 21.1,
+   "grade": "dark",
+   "frame1_words": 2,
+   "gate_a_preflight": {
+    "discriminating_levers": [
+     "first_frame_words",
+     "text_style",
+     "hook meme_text unused",
+     "grade dark",
+     "H01 group",
+     "H04b 21.1s"
+    ],
+    "component_0_2": 0,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": 1,
+   "gate_b_note": "frame 0 = 'Know yourself.' + phone with a Creator result; product clear, viewer unnamed; '10 minutes' overlay by 3.0s",
+   "gate_c_ig_proxy_ssim_text_area_1s": 0.998032,
+   "gate_d_traffic_intent_0_2": 0,
+   "gate_d_reason": "end card shows the URL, not link in bio",
+   "reach_prior_0_4": 1,
+   "predicted_traffic_index_0_10": {
+    "low": 0.0,
+    "high": 0.0,
+    "mid": 0.0
+   },
+   "status": "DO NOT POST (POST-PACK)"
+  },
+  {
+   "cut": "chasing-greatness-v5",
+   "format": "F",
+   "media": "os/altego/reels/2026-10-05-chasing-greatness/pagani/preview/REAL-athlete_cut_v5-fullbleed_pop_1080x1920_30fps.mp4",
+   "length_s": 12.0,
+   "grade": "natural",
+   "frame1_words": 2,
+   "gate_a_preflight": {
+    "discriminating_levers": [
+     "format=lifestyle_broll",
+     "H01 group hook_type=other"
+    ],
+    "component_0_2": 0,
+    "run": "os/altego/preflight/runs/2026-10-16.txt"
+   },
+   "gate_b_scroll_0_2": 1,
+   "gate_b_note": "'Chasing Greatness' over broadcast basketball/tennis: reads as a sports-motivation edit; nothing says what Alt. Ego is or who it is for",
+   "gate_c_ig_proxy_ssim_text_area_1s": 0.968135,
+   "gate_d_traffic_intent_0_2": 0,
+   "gate_d_reason": "no question the app answers; link in bio end card only",
+   "reach_prior_0_4": 1,
+   "predicted_traffic_index_0_10": {
+    "low": 0.0,
+    "high": 0.0,
+    "mid": 0.0
+   },
+   "status": "HELD (rights: third-party broadcast footage)"
+  }
+ ],
+ "test_calendar": [
+  {
+   "day": 1,
+   "date": "2026-10-17",
+   "post_time_et": "12:00",
+   "format": "A",
+   "cut": "which-one",
+   "via": "altdotego-ep1",
+   "bio_link": "https://www.alt-ego.org/?via=altdotego-ep1",
+   "caption_draft": "os/altego/marketing/2026-10-16-reel-stress-test/captions/d01-which-one.md",
+   "posted_line": "/posted altego --draft os/altego/marketing/2026-10-16-reel-stress-test/captions/d01-which-one.md --platform instagram --via altdotego-ep1",
+   "observed_72h": {
+    "reach": null,
+    "views": null,
+    "skip_rate_pct": null,
+    "profile_visits": null,
+    "external_link_taps": null,
+    "shares": null,
+    "saves": null,
+    "follows": null
+   },
+   "observed_via": {
+    "landed": null,
+    "cta": null,
+    "intake_start": null,
+    "intake_complete": null
+   },
+   "status": "UNMEASURED (not posted)"
+  },
+  {
+   "day": 2,
+   "date": "2026-10-18",
+   "post_time_et": "12:00",
+   "format": "C",
+   "cut": "angle-b-magician",
+   "via": "altdotego-ep2",
+   "bio_link": "https://www.alt-ego.org/?via=altdotego-ep2",
+   "caption_draft": "os/altego/marketing/2026-10-16-reel-stress-test/captions/d02-angle-b-magician.md",
+   "posted_line": "/posted altego --draft os/altego/marketing/2026-10-16-reel-stress-test/captions/d02-angle-b-magician.md --platform instagram --via altdotego-ep2",
+   "observed_72h": {
+    "reach": null,
+    "views": null,
+    "skip_rate_pct": null,
+    "profile_visits": null,
+    "external_link_taps": null,
+    "shares": null,
+    "saves": null,
+    "follows": null
+   },
+   "observed_via": {
+    "landed": null,
+    "cta": null,
+    "intake_start": null,
+    "intake_complete": null
+   },
+   "status": "UNMEASURED (not posted)"
+  },
+  {
+   "day": 3,
+   "date": "2026-10-19",
+   "post_time_et": "12:00",
+   "format": "B",
+   "cut": "angle-c-caregiver",
+   "via": "altdotego-ep3",
+   "bio_link": "https://www.alt-ego.org/?via=altdotego-ep3",
+   "caption_draft": "os/altego/marketing/2026-10-16-reel-stress-test/captions/d03-angle-c-caregiver.md",
+   "posted_line": "/posted altego --draft os/altego/marketing/2026-10-16-reel-stress-test/captions/d03-angle-c-caregiver.md --platform instagram --via altdotego-ep3",
+   "observed_72h": {
+    "reach": null,
+    "views": null,
+    "skip_rate_pct": null,
+    "profile_visits": null,
+    "external_link_taps": null,
+    "shares": null,
+    "saves": null,
+    "follows": null
+   },
+   "observed_via": {
+    "landed": null,
+    "cta": null,
+    "intake_start": null,
+    "intake_complete": null
+   },
+   "status": "UNMEASURED (not posted)"
+  },
+  {
+   "day": 4,
+   "date": "2026-10-20",
+   "post_time_et": "12:00",
+   "format": "C",
+   "cut": "angle-a-sage",
+   "via": "altdotego-ep4",
+   "bio_link": "https://www.alt-ego.org/?via=altdotego-ep4",
+   "caption_draft": "os/altego/marketing/2026-10-16-reel-stress-test/captions/d04-angle-a-sage.md",
+   "posted_line": "/posted altego --draft os/altego/marketing/2026-10-16-reel-stress-test/captions/d04-angle-a-sage.md --platform instagram --via altdotego-ep4",
+   "observed_72h": {
+    "reach": null,
+    "views": null,
+    "skip_rate_pct": null,
+    "profile_visits": null,
+    "external_link_taps": null,
+    "shares": null,
+    "saves": null,
+    "follows": null
+   },
+   "observed_via": {
+    "landed": null,
+    "cta": null,
+    "intake_start": null,
+    "intake_complete": null
+   },
+   "status": "UNMEASURED (not posted)"
+  },
+  {
+   "day": 5,
+   "date": "2026-10-21",
+   "post_time_et": "12:00",
+   "format": "B",
+   "cut": "jester-quiet-car",
+   "via": "altdotego-ep5",
+   "bio_link": "https://www.alt-ego.org/?via=altdotego-ep5",
+   "caption_draft": "os/altego/marketing/2026-10-16-reel-stress-test/captions/d05-jester-quiet-car.md",
+   "posted_line": "/posted altego --draft os/altego/marketing/2026-10-16-reel-stress-test/captions/d05-jester-quiet-car.md --platform instagram --via altdotego-ep5",
+   "observed_72h": {
+    "reach": null,
+    "views": null,
+    "skip_rate_pct": null,
+    "profile_visits": null,
+    "external_link_taps": null,
+    "shares": null,
+    "saves": null,
+    "follows": null
+   },
+   "observed_via": {
+    "landed": null,
+    "cta": null,
+    "intake_start": null,
+    "intake_complete": null
+   },
+   "status": "UNMEASURED (not posted)"
+  },
+  {
+   "day": 6,
+   "date": "2026-10-22",
+   "post_time_et": "12:00",
+   "format": "A",
+   "cut": "gym-split",
+   "via": "altdotego-ep6",
+   "bio_link": "https://www.alt-ego.org/?via=altdotego-ep6",
+   "caption_draft": "os/altego/marketing/2026-10-16-reel-stress-test/captions/d06-gym-split.md",
+   "posted_line": "/posted altego --draft os/altego/marketing/2026-10-16-reel-stress-test/captions/d06-gym-split.md --platform instagram --via altdotego-ep6",
+   "observed_72h": {
+    "reach": null,
+    "views": null,
+    "skip_rate_pct": null,
+    "profile_visits": null,
+    "external_link_taps": null,
+    "shares": null,
+    "saves": null,
+    "follows": null
+   },
+   "observed_via": {
+    "landed": null,
+    "cta": null,
+    "intake_start": null,
+    "intake_complete": null
+   },
+   "status": "UNMEASURED (not posted)"
+  },
+  {
+   "day": 7,
+   "date": "2026-10-23",
+   "post_time_et": "12:00",
+   "format": "B",
+   "cut": "sage-research",
+   "via": "altdotego-ep7",
+   "bio_link": "https://www.alt-ego.org/?via=altdotego-ep7",
+   "caption_draft": "os/altego/marketing/2026-10-16-reel-stress-test/captions/d07-sage-research.md",
+   "posted_line": "/posted altego --draft os/altego/marketing/2026-10-16-reel-stress-test/captions/d07-sage-research.md --platform instagram --via altdotego-ep7",
+   "observed_72h": {
+    "reach": null,
+    "views": null,
+    "skip_rate_pct": null,
+    "profile_visits": null,
+    "external_link_taps": null,
+    "shares": null,
+    "saves": null,
+    "follows": null
+   },
+   "observed_via": {
+    "landed": null,
+    "cta": null,
+    "intake_start": null,
+    "intake_complete": null
+   },
+   "status": "UNMEASURED (not posted)"
+  },
+  {
+   "day": 8,
+   "date": "2026-10-24",
+   "post_time_et": "12:00",
+   "format": "A",
+   "cut": "shadow-pairs",
+   "via": "altdotego-ep8",
+   "bio_link": "https://www.alt-ego.org/?via=altdotego-ep8",
+   "caption_draft": "os/altego/marketing/2026-10-16-reel-stress-test/captions/d08-shadow-pairs.md",
+   "posted_line": "/posted altego --draft os/altego/marketing/2026-10-16-reel-stress-test/captions/d08-shadow-pairs.md --platform instagram --via altdotego-ep8",
+   "observed_72h": {
+    "reach": null,
+    "views": null,
+    "skip_rate_pct": null,
+    "profile_visits": null,
+    "external_link_taps": null,
+    "shares": null,
+    "saves": null,
+    "follows": null
+   },
+   "observed_via": {
+    "landed": null,
+    "cta": null,
+    "intake_start": null,
+    "intake_complete": null
+   },
+   "status": "UNMEASURED (not posted)"
+  },
+  {
+   "day": 9,
+   "date": "2026-10-25",
+   "post_time_et": "12:00",
+   "format": "C",
+   "cut": "creator-unfinished",
+   "via": "altdotego-ep9",
+   "bio_link": "https://www.alt-ego.org/?via=altdotego-ep9",
+   "caption_draft": "os/altego/marketing/2026-10-16-reel-stress-test/captions/d09-creator-unfinished.md",
+   "posted_line": "/posted altego --draft os/altego/marketing/2026-10-16-reel-stress-test/captions/d09-creator-unfinished.md --platform instagram --via altdotego-ep9",
+   "observed_72h": {
+    "reach": null,
+    "views": null,
+    "skip_rate_pct": null,
+    "profile_visits": null,
+    "external_link_taps": null,
+    "shares": null,
+    "saves": null,
+    "follows": null
+   },
+   "observed_via": {
+    "landed": null,
+    "cta": null,
+    "intake_start": null,
+    "intake_complete": null
+   },
+   "status": "UNMEASURED (not posted)"
+  },
+  {
+   "day": 10,
+   "date": "2026-10-26",
+   "post_time_et": "12:00",
+   "format": "B",
+   "cut": "sovereign-plan-changes",
+   "via": "altdotego-ep10",
+   "bio_link": "https://www.alt-ego.org/?via=altdotego-ep10",
+   "caption_draft": "os/altego/marketing/2026-10-16-reel-stress-test/captions/d10-sovereign-plan-changes.md",
+   "posted_line": "/posted altego --draft os/altego/marketing/2026-10-16-reel-stress-test/captions/d10-sovereign-plan-changes.md --platform instagram --via altdotego-ep10",
+   "observed_72h": {
+    "reach": null,
+    "views": null,
+    "skip_rate_pct": null,
+    "profile_visits": null,
+    "external_link_taps": null,
+    "shares": null,
+    "saves": null,
+    "follows": null
+   },
+   "observed_via": {
+    "landed": null,
+    "cta": null,
+    "intake_start": null,
+    "intake_complete": null
+   },
+   "status": "UNMEASURED (not posted)"
+  }
+ ],
+ "decision_rules": {
+  "primary": "pooled external link taps per 1k reach per format (IG)",
+  "secondary": "pooled via landings per 1k reach (via-readout)",
+  "valid_read": ">=3 posts per format with a 72h snapshot AND >=10 link taps across all formats; else NO CALL",
+  "split_test_one_sided_p_lt_0.10_equal_reach": {
+   "6": 6,
+   "8": 7,
+   "10": 8,
+   "12": 9,
+   "15": 11,
+   "20": 14,
+   "30": 20
+  },
+  "reach_power": {
+   "sd_ln_reach": 1.48,
+   "posts_per_arm": 3,
+   "se_diff": 1.21,
+   "ci95_factor": 10.7,
+   "mde80_factor": 29.5
+  }
+ }
+}

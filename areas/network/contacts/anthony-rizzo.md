@@ -11,7 +11,7 @@ status: warm-lapsed
 sourced: 2026-09-17
 first_touch: 2025-11-24
 last_touch: 2026-02-28
-next_touch: 2026-10-08  # Re-dated 2026-10-02 (gone-quiet ledger): was 09-28, never sent, and missing from the 10-01 send sheet. First warm JPM door; draft unchanged.
+next_touch: 2026-10-15
 priority: high
 pirate_overlap: true
 email: ""
@@ -30,6 +30,7 @@ source_urls: []
 headline: "The Friday call I cancelled last November"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Anthony Rizzo
@@ -85,7 +86,7 @@ person who did not notice, which is worse than one who did.**
 **And the phone number Kenneth gave him was wrong.** *"this is my number 917703115"* — nine digits.
 He may have tried it. **Do not assume the silence was disinterest until that is ruled out.**
 
-## Draft — LinkedIn message. Send 2026-09-23.
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — LinkedIn message. Send 2026-09-23.
 
 > Anthony — Kenneth Lionel. Last November you offered me a Friday call, I cancelled two days
 > before, said I would send times, and then never did. That was on me.
@@ -177,6 +178,7 @@ returned zero from this box.)*
 - 2026-09-25 — Gone-quiet audit: **class 2, sent / no reply past cadence** (Kenneth's 2026-02-28 templated check-in unanswered, 209 days) and the 09-23 re-engage draft also unsent. Draft re-read: no date-bound clause, 426 ch in-thread message, no change needed. Re-dated 2026-09-28. Nothing sent.
 - 2026-10-02 — Gone-quiet ledger: class (a), Kenneth owes the move (he cancelled the agreed 2025-11-28 call and never sent the promised times). **Overdue since 09-28 and absent from the 10-01 send sheet.** Re-dated to **2026-10-08**, the first warm JPMorgan door; cold JPM notes (hart 10-16, dimauro 10-22, kewlani 10-29) should wait behind the warm ones. Draft unchanged. Nothing sent.
 - 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). UNCONFIRMED. No admissible source names him with an address.
+- 2026-10-15 — Call-push re-engage (OUTCRY dispatch): new in-thread draft owns the 2025-11-28 cancellation and ends in a 10-minute call ask (Tue 10/20 or Wed 10/21 after the close). Dispatch overrides the earlier "question first, let him re-offer" call: Kenneth's stated goal is a call. Both older drafts retired, not deleted. Send 10-08 -> 10-15. Gate vp: SEND. Nothing sent.
 
 ## Notes
 
@@ -203,7 +205,7 @@ time commitment, named no reason, and referenced nothing that had happened betwe
 **The draft above asks for one line and opens by admitting the no-show.** That is the difference the
 gate is measuring.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** The Friday call I cancelled last November
 
@@ -226,3 +228,25 @@ Blunt is fine.
 
 Kenneth
 ```
+
+## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-10-15)
+
+**Channel:** LinkedIn, the existing 1st-degree thread. Kenneth sends by hand. Not the email (pattern address, never observed).
+**Last real exchange on file:** 2025-11-28 16:22, Rizzo: "No worries man" after Kenneth cancelled the agreed 11am Friday call on the day and promised times he never sent. Kenneth's templated 2026-02-28 check-in went unanswered.
+
+```
+Hey Anthony,
+
+Last November you offered me a Friday call, I backed out on the day, said I'd send new times, and never did. That was on me.
+
+I'm a sophomore now and on Seton Hall's student fund. If the offer still stands, could I call you for 10 minutes Tue 10/20 or Wed 10/21 after the close, on what makes a student worth taking onto a cross-asset derivatives desk? If it's dead, fair enough.
+
+Kenneth
+```
+
+*Length (len(), 2026-10-15):* 402 characters, 76 words.
+*Gate, 2026-10-15 (score.py --level vp): MASS 33 / SIGNAL 84 / boilerplate 0% / SEND. The "10 min" cliche note is Kenneth's ratified phone ask.*
+Call days are tied to send date 2026-10-15. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+**Follow-up:** None. After a no-show, one message is the whole entitlement. Silent 21 days after it actually goes out = mark dormant.
+Dispatch override (2026-10-15): the earlier reasoning in this file held the call ask back until he re-offered. Kenneth's instruction is that the goal is a call, so the ask is in, with an explicit out ("If it's dead, fair enough"). The cancel is described as "on the day", matching the thread (16:12 on the Friday).
+After sending: `py -3 bin/network/mark_sent.py anthony-rizzo` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).

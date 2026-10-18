@@ -10,9 +10,10 @@ how_met: cold
 status: cold
 sourced: 2026-08-27
 first_touch: ""
-planned_first_touch: 2026-10-02
+planned_first_touch: 2026-10-20
 last_touch: ""
-next_touch: 2026-10-02
+next_touch: 2026-10-20
+crm: st
 priority: high
 pirate_overlap: false
 email: ""
@@ -116,8 +117,9 @@ follow-up sequence is worse than never writing.
 ## Touchpoints
 
 - 2026-08-27 — Sourced by extro. Seat verified **verbatim on the firm's own bio page**; contributor byline confirmed on the Q3 2026 article. ⛔ **Stale title caught and rejected at sourcing** (SIFMA prints a different, older seat). All five gate fields pass. **Channel not retrieved — unstaged deliberately** (`next_touch: ""`). No contact.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-10-02 -> 2026-10-20. Gate: REWRITE, md call ask HELD (levels.json unratified); extro recommends the retired no-time-ask note for this seat even if ratified. Nothing sent.
 
-## Draft — first touch (LinkedIn connection note) — UNSTAGED
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note) — UNSTAGED
 
 **Channel:** LinkedIn connection request with note. **Prerequisite: Kenneth confirms the
 profile by name + firm.**
@@ -158,6 +160,22 @@ rule doing its job across two messages rather than one bloated note.
 **Honesty check.** *"That reframed what I thought equity trading was"* is a claim about
 Kenneth's own head, so it cannot be factually wrong — **but it must be true.** No mutual is
 claimed, no shared event, no school tie. The approach reads as cold because it is.
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-20)
+
+Written on the OUTCRY call-push instruction. Same hook (T. Rowe Price's Q3 2026 *Metamorphosis* piece, his contributor byline; argument referenced, not a claim he read it all). No title, no SIFMA. The flows-and-structure question moves from the follow-up DM into the call topic. "That reframed what I thought equity trading was" was cut: it is a claim about Kenneth's head that nobody has confirmed.
+
+```
+Hey Mehmet, T. Rowe Price's Q3 piece argued flows and market structure drive the path prices take more than fundamentals do. I'm studying Math Finance at Seton Hall and want a trading seat. Might you have 10 minutes for a call Tue 10/27 or Thu 10/29 on what that changes about how your desk is run?
+```
+
+*Length (len(), 2026-10-15):* 298 characters, 56 words.
+
+*Gate (score.py --level md, 2026-10-15):* MASS 30 / SIGNAL 54 / boilerplate 0% (batch of 24 in this pass: 22%) / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.
+
+⚠ **Extro pushback, recorded:** this is the weakest call ask in the push. A global head of equity trading at a top-five asset manager is the case this file already argued a time ask would be refused, correctly. If Kenneth ratifies the md gate for small-firm decision-makers, this one should still go as the retired no-time-ask note (question in the follow-up), not as a call ask.
+
+Call days are tied to send date 2026-10-20. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. Prerequisite unchanged: profile check by name + T. Rowe Price.
 
 ## Follow-up trigger
 

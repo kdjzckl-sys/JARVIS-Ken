@@ -7,6 +7,8 @@ term: Summer 2027 (June–August 2027, 10-week rotational)
 class_years: "stated: none — \"We encourage all students regardless of major or specialization to apply.\" Portal field: \"Type of Student Employment: Any student may apply\""
 eligible: unclear
 location: White Plains, NY (on-site)
+seat: ask
+seat_note: "White Plains, NY (Westchester)"
 opens: 2026-09-02
 closes: ""
 date_confidence: stated
@@ -23,7 +25,7 @@ resume_as_of: 2026-09-22
 cv_variant: "BUYSIDE-SELLSIDE"
 sourced: 2026-09-03
 applied: ""
-revisit: 2026-10-13
+revisit: 2026-10-29
 ---
 
 # Tulane University — Summer Investment Analyst, Investment Management Office (Summer 2027)
@@ -113,3 +115,5 @@ below is used.
   again.** Re-dating a revisit is legitimate; letting it lapse silently is the failure this board
   keeps reproducing.
 - 2026-09-29 — revisit came due. Oracle REST requisition 1838 (site CX_2) still live, posted 2026-09-02, ExternalPostedEndDate null — no deadline. The open question that caps it at `unverified` (whether a non-Tulane student can apply through Tulane's student portal) is not answerable from the posting; still `unverified`, not promoted. Next revisit 2026-10-13.
+- 2026-10-15 - Overdue revisit actioned: Oracle HCM REST req 1838 still returns HTTP 200 with a body; eligibility question still unresolved first-party. Held unverified, no packet promotion. Revisit 10-29.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=ask (White Plains, NY (Westchester)).

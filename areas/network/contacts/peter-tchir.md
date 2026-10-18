@@ -34,6 +34,7 @@ source_urls:
 headline: "Provocative vs. wrong: a question on macro calls"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Peter Tchir
@@ -74,7 +75,7 @@ paid in readers. Nothing is asked of his calendar.
 the highest-volume inbox in this batch. A reply is less likely than from the junior
 band, and the cost of a second unanswered message is higher.
 
-## Draft — first touch (LinkedIn connection note, send 2026-10-26)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-10-26)
 
 **291 characters**, re-derived with `len()` against the literal string below on
 2026-09-05. **Limit 300.**
@@ -115,6 +116,28 @@ other `s-and-t` send (Kosinski, 10-28) — one of the two lightest `s-and-t` wee
 board between now and December. `jessica-rabe.md`, also sourced this pass, is held to
 11-05 so that no two independent-research/strategy asks land in the same week.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-26)
+
+**Channel:** LinkedIn connection note to the verified profile in frontmatter. Kenneth sends it by hand.
+
+```
+Hey Peter, Academy's page says your macro desk analyzes developments "in a provocative way." I've been reading the notes as a Seton Hall Math Finance sophomore. How do you tell a provocative call from a wrong one before the tape does? I'd value 10 minutes on it by phone, Thu 10/29 or Wed 11/4.
+```
+
+*Length (len(), 2026-10-15):* 294 characters, 52 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level md, 2026-10-15):* MASS 25 / SIGNAL 54 / boilerplate 0% scored alone, 15% across this pass's 27-draft batch / REWRITE.
+
+**HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.**
+
+Call days are tied to send date 2026-10-26. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Honesty condition: 'I've been reading the notes' must be true. Read at least two Academy Macro Strategy notes before 10-26, or cut that clause and re-count. chris-bury stays blocked_by this file.
+
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
+
+After sending: `py -3 bin/network/mark_sent.py peter-tchir`. A reply or booked call: `py -3 bin/network/mark_reply.py peter-tchir [--booked]`.
+
 ## Follow-up trigger
 
 **If the request is accepted and nothing follows within 14 days**, one short DM,
@@ -132,6 +155,7 @@ his desk has actually published.
 ## Touchpoints
 
 - 2026-09-05 — Sourced by extro from the firm's own leadership page and its Macro Strategy Insights page (both first-party, retrieved today). All five gate fields pass. Dated note titles found on the insights page were **deliberately excluded** from the draft: they carry no author attribution and would expire before the send date. LinkedIn note drafted, 291 characters by `len()`, staged 2026-10-26. `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/29 or Wed 11/4). Old draft retired, not deleted. Send 2026-10-26 -> 2026-10-26. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
 ## Notes
 
@@ -140,7 +164,7 @@ his desk has actually published.
 - The leadership page publishes **no individual bio pages and no email addresses**. Per `les-00001`, do not spend retrieval effort trying to recover a channel from this firm on a future pass.
 - `academysecurities.com/market-commentary/` returns **404**. The working surface is `academysecurities.com/advisory/macro-strategy-insights/`. Do not re-run the 404.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Provocative vs. wrong: a question on macro calls
 

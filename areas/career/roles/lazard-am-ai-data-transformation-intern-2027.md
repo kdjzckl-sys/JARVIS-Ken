@@ -7,6 +7,8 @@ term: Summer 2027 (June 7 - August 13, 2027)
 class_years: "For rising seniors (Class of 2028) in Financial Engineering, Data Science, or related fields."
 eligible: no
 location: New York, NY
+seat: nyc
+seat_note: "New York, NY"
 opens: 2026-09-24
 closes: ""
 date_confidence: stated
@@ -111,3 +113,4 @@ Python, TypeScript, Next.js, React, Node, Postgres/Supabase; multi-agent LLM sys
 - 2026-09-29 - sourced (lead: hunter research subagent); verified first-party via Lazard Oracle HCM REST: posted 2026-09-24, no end date. Score 80. **Packet owed.**
 - 2026-09-30 - **Demoted open -> watch, score 80 -> 35.** Full posting text read: "For rising seniors (Class of 2028)". The 09-29 gate recorded stated: none from a truncated read. Draft built, ATS PASS (AI FOUNDER, 33.3%), reviewed, revised once, then parked rather than queued.
 - 2026-09-30 - reviewer: blocked "the evaluation that shows whether it helped - is the job I do" and "I measure whether it changed anything" (no client outcome measurement on record) and softened "I know what an analyst does with a filing" (CIM screening is not public filings) - all revised; reviewer also caught the Class of 2028 line, which drove the demotion.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).

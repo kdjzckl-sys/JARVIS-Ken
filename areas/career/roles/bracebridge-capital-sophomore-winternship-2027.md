@@ -121,6 +121,7 @@ coverage is 50%. Every miss is a firm or format noun (bracebridge, boston, nbsp,
 4. **Submit before 12:00 PM EST on Oct 16.** It closes at noon, not midnight.
 
 ## Log
+- 2026-10-15 - OUTCRY dispatch asked to verify this and put it first. Verified LIVE first-party (Greenhouse API job 4729561005 HTTP 200: "DEADLINE TO APPLY: October 16, 2026 at 12PM EST"). **Status left at killed:** Kenneth said "no bracebridge" on 10-12, and an agent dispatch does not overrule him. The packet below is intact. If he reverses before noon 10-16 it is ~30 min (transcript PDF, cover-letter PDF, the why-answer in his own words). Surfaced once on the 10-15 board, not again.
 - 2026-10-10 — re-verified first-party (Greenhouse API): "DEADLINE TO APPLY: October 16, 2026 at 12PM EST". Noon, so the last safe evening is 10-15.
 
 - 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep (hedge-fund slice). First-party: Greenhouse board
@@ -135,3 +136,4 @@ coverage is 50%. Every miss is a firm or format noun (bracebridge, boston, nbsp,
   - "International capital markets" is flagged as his to answer, not invented.
 - 2026-10-09 — Hunter daily: Greenhouse API 4729561005 re-read: 200, 'DEADLINE TO APPLY: October 16, 2026 at 12PM EST'. 7 days, noon. resume_as_of set to 2026-09-22, the S&T PDF's generation date (the FOMC and Trading Floor claims are content.py FOMC_B / TFLOOR_B).
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=st (fixed-income absolute-return fund; the program sits in the Trading Floor department). Kept at open. Apply ONLY through: Trading Floor department.
+- 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Greenhouse API 4729561005 now HTTP 404 "Job not found" - the posting came down after its 10-16 12PM ET close. Stays killed (Kenneth 10-12).

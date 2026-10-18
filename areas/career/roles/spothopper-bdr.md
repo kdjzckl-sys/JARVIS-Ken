@@ -7,6 +7,8 @@ term: rolling
 class_years: "stated: none"
 eligible: yes
 location: Remote
+seat: remote
+seat_note: "remote"
 opens: ""
 closes: rolling
 date_confidence: stated
@@ -72,3 +74,4 @@ None in CRM.
   Scored 70 — packet-eligible by the rubric. **Held at `watch` by judgment:** it duplicates the
   WOW quota-carrying credential and costs hours he does not have. Recorded so a future pass
   does not re-litigate it as a new find.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (remote).

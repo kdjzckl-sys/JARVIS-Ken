@@ -7,6 +7,8 @@ term: not stated
 class_years: "\"currently pursuing a degree in Data Science, Computer Science, Math, Physics, Economics, Statistics, or other quantitative fields with an expected graduation date between Dec 2027 - 2029. Graduate degrees are preferred, but not a must.\""
 eligible: unclear
 location: New York, NY (HQ)
+seat: nyc
+seat_note: "New York HQ"
 opens: 2026-09-15
 closes: ""
 date_confidence: stated
@@ -59,3 +61,4 @@ none — score 62, watch.
 
 ## Log
 - 2026-10-01 — Sourced from bin/career/sweep.py lead. Retrieved first-party via Ashby posting-api (job-board/ramp, HTTP 200): title "Applied Scientist Intern", location "New York, NY (HQ)", publishedAt 2026-09-15, employmentType Intern, compensation "$12.5K per month". Scored 62 → watch. Revisit 2026-10-27 alongside the Ramp frontend file; promote only if Kenneth can point to a model he has actually trained and evaluated.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York HQ).

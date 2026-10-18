@@ -7,6 +7,8 @@ term: "Virtual, two live sessions: November 2nd and November 5th (2026), 5:30pm 
 class_years: "'This program is open to second-year undergraduate students graduating between December 2028 and June 2029' (US req opp 22166, read 2026-10-09)"
 eligible: yes
 location: Virtual (Americas / United States of America)
+seat: remote
+seat_note: "virtual"
 work_mode: remote
 pay: unverified
 pay_note: "stated: none in the retrieved posting text. Virtual sessions"
@@ -29,13 +31,14 @@ packet: drafted
 cv_variant: "S&T"
 sourced: 2026-08-01
 applied: ""
-revisit: "2026-10-16"
+revisit: 2026-10-23
 ats: "pass (2026-10-10)"
 reviewed: "2026-10-10"
 resume_as_of: 2026-09-22
 program: insight
 track_class: markets-scoped
 st_track: "Sales & Trading"
+last_verified: 2026-10-16
 ---
 
 # Morgan Stanley — Early Insights Program
@@ -119,7 +122,18 @@ as before — just a better-understood reason.
 
 ## Referral path
 
-None usable. `areas/network/contacts/cheryl-glory.md` is FINRA CRD-verified at Morgan Stanley
+**Updated 2026-10-15: one live relationship at the firm, and it is not on this file before today.**
+`areas/network/contacts/adeel-quraish.md`: QIS (Exotic Derivatives) Trader at Morgan Stanley, status
+**active**. He messaged Kenneth on 2026-10-06 and a call was booked for 10-09 15:30 ET. As of 10-12
+there is no record the call happened and the thank-you (due 10-10) was never sent. Early Insights is a
+registration program with no referral field, so he does not change the application. **Apply first.**
+What he can change is the thread: if the call happened, the thank-you can say the registration is in.
+Handed to extro (it owns the message, and the 10-12 gone-quiet ledger already flags it).
+**One thing to check before that call or thank-you:** the call prep
+(`os/career/calls/2026-10-07-adeel-quraish.md`, lines 138 and 161) has Kenneth saying "I'm registered for
+Early Insights on November 2nd and 5th." The board shows no application. Do not say it until it is true.
+
+`areas/network/contacts/cheryl-glory.md` is FINRA CRD-verified at Morgan Stanley
 & Co. LLC, Seton Hall '91, and returns to campus. **She is not a recruiter and must not be
 treated as one** — she is a pirate/extro relationship with `pirate_overlap: true` and an
 unresolved lead-ask decision. Do not route a program question through her. Noted only so a
@@ -179,6 +193,7 @@ None usable. `areas/network/contacts/cheryl-glory.md` (Morgan Stanley & Co. LLC,
 - **Possibly requested:** an unofficial transcript or a current GPA. The 2025 edition asked for the GPA.
 
 ## Log
+- 2026-10-15 — OUTCRY Lane B fork: opp 22166 READ first-party today (single WebFetch on the tal.net req, no browser, no account): page live, title "Morgan Stanley 2026 Early Insights Program", eligibility "second-year undergraduate students graduating between December 2028 and June 2029", sessions "November 2nd and November 5th" 5:30pm ET virtual, Sales & Trading listed among the areas of interest. **Still no registration deadline stated; no pay stated.** 10-30 stays `estimated`. The 2025 cycle closed 10-23 for late-Oct sessions (about a week before); this year's sessions are 11-02/11-05, so 10-30 is consistent, but an undated tal.net req can be pulled without notice. Submit this week, not on the 29th.
 - 2026-10-10 — PACKET BUILT (S&T PDF). Re-verified first-party: eligibility text unchanged, program dates 11-02 / 11-05, still no stated registration deadline. ATS: hard checks pass; keyword report meaningless (page chrome). reviewer: BLOCKED the first draft on unsupported or overstated claims: "Campus Application Center" as how-he-heard (invented), 18.5 points without "at equal false-alarm cost", "instead of a baseline I could beat" (he did beat one), "hold-versus-move" (metric is directional accuracy), a causal claim for why the strip wins, "track" and "two sessions" (posting states neither), "full course load", "rate path". Also flagged: no why-MS, IB/GCM ignored. Revised once: every flagged claim removed or corrected, IB/GCM tied to the Acquisition Network seat, how-heard left to Kenneth, case-study prep pointed to belfort.
 - 2026-08-31 - **SAME-EMPLOYER REFERRAL PATH FOUND. Third one surfaced by this pass's fresh
   CRM sweep.**
@@ -269,3 +284,5 @@ None usable. `areas/network/contacts/cheryl-glory.md` (Morgan Stanley & Co. LLC,
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (firmwide program; S&T is a named track). Kept at open. Apply ONLY through: Sales & Trading.
 - 2026-10-11 - OUTCRY: packet scoped to Sales & Trading only (S&T-only rule). Statement: 'Sales & Trading comes first ... IB and GCM come next ... how those businesses connect' replaced with 'That is why I am applying for Sales & Trading' + the Acquisition Network line reused verbatim from the reviewed TD essay. Short answer 'which business area' now S&T only, with a note that IB/GCM are off the table as a second choice. No new facts added.
 - 2026-10-13 - Paid + 50/25/25 rule (Kenneth, 2026-10-13): work_mode remote, pay unverified; does NOT count toward the split until pay is confirmed first-party. Not re-fetched this pass; read from this file's recorded posting text.
+- 2026-10-16 - hunter (OUTCRY insight sweep #3): close-date evidence upgraded. MS's own careers feed (morganstanley.com/web/career_services/webapp/service/careerservice/eventdetails.json?category=sg, HTTP 200, re-read by hunter today) returns eventId 22166 with eventEndDate 'Friday, October 30, 2026' against eventStartDate 'Monday, November 02, 2026'. On 10 of 10 feed events whose text states a registration deadline, eventEndDate equals that deadline. 10-30 is now a first-party structured field, not an aggregator figure. date_confidence stays 'estimated' because the posting text still states no close verbatim. Submit by 10-29.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual).

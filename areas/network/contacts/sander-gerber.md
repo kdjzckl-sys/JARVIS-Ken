@@ -1,6 +1,7 @@
 ---
 name: Sander Gerber
 network: s-and-t
+crm: st
 tier: md
 tier_basis: "Founder, CEO and CIO, so `md`. Entered over the md cap under BRIEF.md decision-maker targeting."
 entry: sourced
@@ -116,7 +117,7 @@ Send the email first. The LinkedIn note below is the fallback, used only if the 
 >
 > I'm a sophomore at Seton Hall majoring in Mathematical Finance, and co-VP of the Hall Street Fund, our student-run fund.
 >
-> How did market making lead you to the statistic? Could I call you for 10 minutes on a Tuesday, Wednesday or Thursday?
+> How did market making lead you to the statistic? Could I call you for 10 minutes Tue 10/27 or Thu 10/29?
 >
 > Best regards,
 > Kenneth Lionel
@@ -127,6 +128,8 @@ Send the email first. The LinkedIn note below is the fallback, used only if the 
 
 **Gate conflict, stated plainly.** The REWRITE comes only from `levels.json`'s md rule against asking an MD for a call. That file is unratified (`ratified_by_kenneth: false`). kenneth-t1, Kenneth's own ratified format, keeps the 10-minute phone ask ("The phone ask with days stays (Kenneth's choice) ... Measure it."). With the last sentence of the body deleted, the same email scores MASS 6 / SIGNAL 84 / **SEND**. **Send as written** (kenneth-t1) unless OUTCRY rules the md gate binding, in which case the only edit is to delete that final sentence.
 
+*Days refreshed 2026-10-15 (OUTCRY call push): "a Tuesday, Wednesday or Thursday" named no date, so the two options replace it; send 2026-10-22. Current text: 489 characters, 83 words by len(). Any length line above is the 2026-10-09 count.* *Gate (score.py --level md, 2026-10-15, scored as one batch of the lane's 22 LinkedIn notes / 2 emails):* MASS 30 / SIGNAL 54 / boilerplate 7% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. The only other flag is the "10 min" cliche (and, where listed, its 15-minute cost), which comes with kenneth-t1's own 10-minute phone ask and is kept on purpose. Call days are tied to send date 2026-10-22. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
 ## Follow-up trigger
 
 Send-relative (`les-00020`). If there's no reply **21 days after the message actually goes out**, stop. No chase: a cold note to a firm's decision-maker doesn't get a second ask. The next touch comes only with something new to give, and no sooner than 6 weeks after the send (`s-and-t` cadence 4-8 weeks). If he replies, the 10-minute phone call unlocks (kenneth-t1). Propose a specific Tuesday, Wednesday or Thursday.
@@ -134,6 +137,7 @@ Send-relative (`les-00020`). If there's no reply **21 days after the message act
 ## Touchpoints
 
 - 2026-10-09 — Sourced by extro for the OUTCRY small-firm-2027 dispatch (cluster rates-credit-commod-bd). Every seat, hook and email fact re-read first-party on 2026-10-09. Drafts written. Nothing sent.
+- 2026-10-15 — Call-push check (OUTCRY dispatch): draft already asked for a call; days refreshed in place to Tue 10/27 or Thu 10/29 (the old "a Tuesday, Wednesday or Thursday" named no date). Send 2026-10-22 -> 2026-10-22. Gate: REWRITE (md call ask; HELD until ratified or --no-gate). Nothing sent.
 
 ## Notes
 

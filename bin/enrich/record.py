@@ -16,7 +16,8 @@ Two reasons, both of which have already cost this repo a day.
 2. The value being written is the one thing bmw says must never be invented. A
    free-text write lets a plausible number through; a validating CLI does not.
    Every claim here is checked against the same gates the deterministic
-   harvester obeys -- NANP shape, the NJ/NY footprint, no fax, no toll-free, a
+   harvester obeys -- NANP shape, the market gate (area code local to the
+   lead's state; Tri-State when unknown), no fax, no toll-free, a
    real lead id, a real source URL -- and a rejection prints WHY so the agent
    can fix the input rather than retry the same bad write.
 
@@ -28,7 +29,9 @@ USAGE
       --phone "(201) 868-6300" --source https://realestatenj.com/contact/ \
       --confidence main-line --method "published on the firm's own contact page"
 
-  python bin/enrich/record.py --id some-lead --skip "out of NJ/NY footprint"
+  python bin/enrich/record.py --id some-lead --phone "(512) 555-0100" --state TX --source https://firm.example/contact/
+      (a firm outside the Tri-State: name its state, or the number is refused)
+  python bin/enrich/record.py --id some-lead --skip "no local number published"
   python bin/enrich/record.py --check            # validate the sidecar, write nothing
 """
 from __future__ import annotations
@@ -99,6 +102,8 @@ def main() -> int:
     ap.add_argument("--confidence", choices=list(ROUTING), default="main-line")
     ap.add_argument("--method", default="", help="how it was found, in a few words")
     ap.add_argument("--skip", help="record that this lead cannot be completed, and why")
+    ap.add_argument("--state", help="the FIRM's US state (2 letters) when deals.json doesn't carry it; "
+                    "required to record a number outside the Tri-State")
     ap.add_argument("--check", action="store_true", help="validate the sidecar, write nothing")
     ap.add_argument("--coverage", action="store_true",
                     help="how much of the pipeline is reachable by phone, end to end")
@@ -209,7 +214,7 @@ def main() -> int:
             if not val:
                 continue
             digits = re.sub(r"\D", "", val)
-            if len(digits) != 10 or digits[:3] not in ph.NJ_NY:
+            if len(digits) != 10 or digits[:3] not in ph.US_AREA:
                 print(f"  bad number on {lid}: {val}")
                 bad += 1
             if entry.get("confidence") in ROUTING and not entry.get("sources"):
@@ -263,10 +268,15 @@ def main() -> int:
         return fail(
             f"{args.phone} is toll-free — that is usually the website vendor's line, not the firm's"
         )
-    if area not in ph.NJ_NY:
+    state = (args.state or "").strip().upper() or ph.lead_state(lead)
+    if state and state not in ph.US_STATES:
+        return fail(f"--state {args.state!r} is not a US state code")
+    if area not in ph.allowed_codes(state):
+        where = state or "the Tri-State (lead's state unknown)"
         return fail(
-            f"area code {area} is outside the NJ/NY footprint. If the FIRM is out of "
-            "footprint, use --skip to say so; do not record the number."
+            f"area code {area} ({ph.US_AREA.get(area, 'not a US code')}) is not local to {where}. "
+            "If the firm really is in that state, pass --state XX; otherwise the number is "
+            "probably a franchise HQ or vendor line -- do not record it."
         )
     if re.search(r"\bfax\b", args.method, re.I):
         return fail("that method describes a fax line")
@@ -278,6 +288,8 @@ def main() -> int:
         "method": args.method or "found by bosch and read on the source page",
         "sources": [args.source],
         "harvested_by": "bosch via bin/enrich/record.py",
+        "state": state or None,
+        "market_tier": ph.market_tier(state),
     }
     entry.pop("last_miss", None)
     ph.save_sidecar(side)

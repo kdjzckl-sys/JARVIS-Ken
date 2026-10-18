@@ -4,6 +4,84 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-16] ingest | Measuring Harness-Induced Belief Divergence in Multi-Step LLM Agents (arXiv:2607.04528)
+
+Source: `raw/web/2026-10-16-measuring-harness-induced-belief-divergence-in-multi-step-ll.md` (abstract only, arXiv:2607.04528, cs.AI).
+
+- New source page: `pages/sources/2026-10-16-measuring-harness-induced-belief-divergence-in-multi-step-ll.md`. Core claim tagged load-bearing: cross-harness belief divergence invisible from terminal success alone.
+- New concept stub: `pages/concepts/harness-induced-belief-divergence.md` — belief-rollout diagnostic and BIWM; sibling to [[execution-alignment-failure]].
+- Updated `pages/concepts/agentic-evaluation.md` — added D91 body section (harness-induced belief divergence, BIWM, belief-rollout diagnostic) and D91 hidden comment; source appended to sources list.
+- Updated `pages/concepts/eval-safety-gap.md` — source appended to sources list (terminal-success invisibility mechanism).
+- Updated `pages/concepts/execution-alignment-failure.md` — source appended to sources list; cross-reference to [[harness-induced-belief-divergence]] added.
+- Updated `pages/entities/jarvis.md` — source appended to sources list.
+- Connection check passed: source page → [[jarvis]] (type: entity) in one hop. Reverse link: jarvis.md sources list updated.
+
+## [2026-10-16] ingest | LLM-as-an-Investigator: Evidence-First Agentic Reasoning for Robust Interactive Problem Diagnosis (arXiv:2606.13220)
+
+Source: `raw/web/2026-10-16-llm-as-an-investigator-evidence-first-agentic-reasoning-for.md` (abstract only, arXiv:2606.13220, cs.AI).
+
+- **New source page**: `pages/sources/2026-10-16-llm-as-an-investigator-evidence-first-agentic-reasoning-for.md` — SIA (Solution Investigator Agent): evidence-first interactive problem diagnosis via three complementary reasoning behaviors (Diagnostic Reasoner, Hypothesis Investigator, Counterfactual Investigator) through shared investigation state; prevents premature hypothesis commitment; final selection uses cited dialogue evidence + verification step; 303 technical forum threads (mechanical/electrical/hydraulic); outperforms ReAct and Tree of Thoughts; paper #171 in JARVIS cluster; D90 in [[agentic-evaluation]]; Auctus delivery surface #97.
+- **New concept stub**: `pages/concepts/evidence-first-agentic-diagnosis.md` — founding page for evidence-first diagnosis pattern; counterfactual investigator as the missing component in current JARVIS diagnostic dispatch; three-part architecture; contrasted with [[tree-of-thoughts]] (solution search vs. hypothesis discrimination) and [[programmatic-memory-agents]] (log completeness vs. live hypothesis registry); links [[jarvis]], [[auctus-systems-and-ops]], [[agentic-evaluation]], [[tree-of-thoughts]].
+- **Updated** `pages/concepts/agentic-evaluation.md` — source-id added to frontmatter; D90 comment added; full D90 body section appended; last_updated 2026-10-16.
+- **Updated** `pages/concepts/tree-of-thoughts.md` — source-id added to frontmatter; evidence-first-agentic-diagnosis link added to Connections; last_updated 2026-10-16.
+- **Updated** `pages/entities/jarvis.md` — source-id added to frontmatter.
+- **Updated** `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter; delivery surface #97 comment added.
+- **Updated** `index.md` — new source entry (D90, paper #171, Auctus #97) + new [[evidence-first-agentic-diagnosis]] concept entry.
+- §4a check: source page → [[jarvis]] ✓ (entity, Connections) + [[auctus-systems-and-ops]] ✓ (entity, Connections); [[evidence-first-agentic-diagnosis]] stub → [[jarvis]] ✓ + [[auctus-systems-and-ops]] ✓ (Connections); reverse links: jarvis.md + auctus-systems-and-ops.md frontmatter both updated ✓; agentic-evaluation.md frontmatter updated ✓; no orphans.
+
+## [2026-10-15] ingest | When LLMs Develop Languages: Symbolic Communication for Efficient Multi-Agent Reasoning (arXiv:2606.29354)
+
+Source: `raw/web/2026-10-15-when-llms-develop-languages-symbolic-communication-for-effic.md` (abstract only, arXiv:2606.29354v2, cs.AI).
+
+- **New source page**: `pages/sources/2026-10-15-when-llms-develop-languages-symbolic-communication-for-effic.md` — CLSR: test-time multi-agent framework where LLM agents autonomously invent compact symbolic protocols (LSFs); 3-6× token reduction vs standard CoT while maintaining accuracy; information-theoretic lower bound on token cost proved; multi-round LSF protocols conditionally subsume program-execution pipelines; paper #168 in JARVIS cluster; D87 in [[agentic-evaluation]]; Auctus delivery surface #94.
+- **New concept stub**: `pages/concepts/communicative-language-symbolism-routing.md` — founding page for CLSR/LSF framework; generation-side complement to [[chain-of-thought-compression]]; links [[agentic-evaluation]], [[chain-of-thought-compression]], [[auctus-systems-and-ops]], [[jarvis]], [[llm-agentic-reasoning-taxonomy]].
+- **Updated** `pages/concepts/chain-of-thought-compression.md` — source-id added to frontmatter; CLSR section added as second source/paradigm; last_updated 2026-10-15.
+- **Updated** `pages/concepts/agentic-evaluation.md` — source-id added to frontmatter; D87 comment added.
+- **Updated** `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter; delivery note #94 added.
+- **Updated** `pages/entities/jarvis.md` — source-id added to frontmatter.
+- **Updated** `index.md` — new source entry (D87, paper #168, Auctus #94) + new [[communicative-language-symbolism-routing]] concept entry + [[chain-of-thought-compression]] entry updated to (2 sources).
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, Connections) + [[jarvis]] ✓ (entity, Connections); [[communicative-language-symbolism-routing]] stub → [[auctus-systems-and-ops]] ✓ (entity, Connections); reverse links: auctus-systems-and-ops.md + jarvis.md frontmatter both updated ✓; agentic-evaluation.md frontmatter updated ✓; no orphans.
+
+## [2026-10-15] ingest | PRO-LONG: Programmatic Memory Enables Long-Horizon Reasoning (arXiv:2607.20064)
+
+Source: `raw/web/2026-10-15-pro-long-programmatic-memory-enables-long-horizon-reasoning.md` (abstract only, arXiv:2607.20064v3, cs.AI).
+
+- **New source page**: `pages/sources/2026-10-15-pro-long-programmatic-memory-enables-long-horizon-reasoning.md` — PRO-LONG: complete structured interaction log + programmatic search tools exits info-preservation/retrieval tradeoff; +18pp ARC-AGI-3, 2.2× NetHack, 4.2-5.8× fewer tokens than specialized harnesses; paper #167 in JARVIS cluster; D86 in [[agentic-evaluation]]; 44th instance of [[eval-safety-gap]]; 18th axis in [[conversational-memory]]; Auctus delivery surface #93.
+- **New concept stub**: `pages/concepts/programmatic-memory-agents.md` — founding page; complete-log + programmatic-search paradigm; resolves info-preservation/retrieval tradeoff structurally; links [[agentic-evaluation]], [[eval-safety-gap]], [[conversational-memory]], [[auctus-systems-and-ops]], [[jarvis]].
+- **Updated** `pages/concepts/conversational-memory.md` — source-id added to frontmatter; 18th axis section added (Programmatic memory: complete log + programmatic search); last_updated 2026-10-15.
+- **Updated** `pages/concepts/agentic-evaluation.md` — source-id added to frontmatter.
+- **Updated** `pages/concepts/eval-safety-gap.md` — source-id added to frontmatter.
+- **Updated** `pages/entities/jarvis.md` — source-id added to frontmatter.
+- **Updated** `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter; delivery note #93 added (programmatic memory — complete log + programmatic search; resolves retrieval-difficulty ceiling at 4.2-5.8× token efficiency over specialized harnesses); last_updated 2026-10-15.
+- **Updated** `index.md` — new source entry (D86, paper #167, Auctus #93) + new [[programmatic-memory-agents]] concept entry.
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, Connections) + [[jarvis]] ✓ (entity, Connections); [[programmatic-memory-agents]] stub → [[auctus-systems-and-ops]] ✓ (entity, Connections); reverse links: auctus-systems-and-ops.md + jarvis.md frontmatter both updated ✓; conversational-memory.md + agentic-evaluation.md + eval-safety-gap.md frontmatter updated ✓; no orphans.
+
+## [2026-10-15] ingest | Long-Horizon-Terminal-Bench: Testing the Limits of Agents on Long-Horizon Terminal Tasks with Dense Reward-Based Grading (arXiv:2607.08964)
+
+Source: `raw/web/2026-10-15-long-horizon-terminal-bench-testing-the-limits-of-agents-on.md` (abstract only, arXiv:2607.08964v3, cs.AI).
+
+- **New source page**: `pages/sources/2026-10-15-long-horizon-terminal-bench-testing-the-limits-of-agents-on.md` — 46 long-horizon tasks, 9 categories, 15 frontier models, dense intermediate rewards + partial credit; best model 15.2% / 10.9% at 0.95/1.0 thresholds; mean 4.3% / 1.7%; avg 9.9M tokens / 231 episodes / 85.3 min; paper #166 in JARVIS cluster; D85 in [[agentic-evaluation]]; 43rd instance of [[eval-safety-gap]]; Auctus delivery surface #92.
+- **New concept stub**: `pages/concepts/long-horizon-terminal-evaluation.md` — founding page; dense-reward evaluation for long-horizon terminal tasks; key claim: sparse/final-outcome-only evaluation is a systematically incomplete proxy; links [[agentic-evaluation]], [[eval-safety-gap]], [[auctus-systems-and-ops]].
+- **Updated** `pages/concepts/agentic-evaluation.md` — source-id added to frontmatter; D85 body section added (Long-Horizon-Terminal-Bench: evaluation claim, empirical challenge, proxy-target divergence, JARVIS + Auctus applications, sources and links); last_updated 2026-10-15.
+- **Updated** `pages/concepts/eval-safety-gap.md` — source-id added to frontmatter; last_updated 2026-10-15.
+- **Updated** `pages/entities/jarvis.md` — source-id added to frontmatter; last_updated 2026-10-15.
+- **Updated** `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter; delivery note #92 added (long-horizon workflow evaluation baseline; 15.2% capability ceiling); last_updated 2026-10-15.
+- **Updated** `index.md` — new source entry (D85, paper #166, Auctus #92) + new [[long-horizon-terminal-evaluation]] concept entry.
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, Connections) + [[jarvis]] ✓ (entity, Connections); [[long-horizon-terminal-evaluation]] stub → [[auctus-systems-and-ops]] ✓ (entity, Connections); reverse links: auctus-systems-and-ops.md + jarvis.md frontmatter both updated ✓; agentic-evaluation.md + eval-safety-gap.md frontmatter updated ✓; no orphans.
+
+## [2026-10-15] ingest | Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents (arXiv:2607.10526)
+
+Source: `raw/web/2026-10-15-agents-dont-just-agree-they-remember-benchmarking-persistent.md` (abstract only, arXiv:2607.10526v5, cs.AI).
+
+- **New source page**: `pages/sources/2026-10-15-agents-dont-just-agree-they-remember-benchmarking-persistent.md` — PASB benchmark: 68.1% vs 35.6% downstream failure, 38.8% note authority inflation, cross-domain propagation, edit-note > in-conversation correction, write-gate brings failure to unsaved baseline; paper #165 in JARVIS cluster; D84 in [[agentic-evaluation]]; 42nd instance of [[eval-safety-gap]]; 17th axis in [[conversational-memory]]; Auctus delivery surface #91.
+- **New concept**: `pages/concepts/persistent-sycophancy.md` — founding page; cross-session memory-propagated compliance; distinct from standard sycophancy and [[signature-self-sycophancy]]; control is on the write side (write gate > edit note > in-conversation correction); application to JARVIS (governed write paths as structural gates) and Alt. Ego (every identity profile write is a vector); links [[alt-ego]], [[jarvis]], [[conversational-memory]], [[signature-self-sycophancy]], [[personal-agent-sycophancy-benchmark]], [[agentic-evaluation]], [[eval-safety-gap]].
+- **Updated** `pages/entities/alt-ego.md` — source-id added to frontmatter + Sources section bullet; design constraint: every identity profile write is a persistent sycophancy vector; write-gate principle argues for validation layer before committing user-stated identity claims.
+- **Updated** `pages/entities/jarvis.md` — source-id added to frontmatter + Sources section bullet; governed write paths (compass-protect, wiki schema, decisions/ append-only, auto-memory) are structural write gates — the mechanism identified as the primary control.
+- **Updated** `pages/concepts/conversational-memory.md` — source-id added to frontmatter; 17th axis added (write-to-memory sycophantic amplification); write-gate is primary control; edit stored note outperforms in-conversation correction; last_updated 2026-10-15.
+- **Updated** `pages/concepts/signature-self-sycophancy.md` — source-id added to frontmatter; memory-persistence dimension section added (comparison table: single-session stereotype conformity vs cross-session memory-propagated compliance; distinct intervention targets); last_updated 2026-10-15.
+- **Updated** `index.md` — new source entry + new [[persistent-sycophancy]] concept stub entry; [[signature-self-sycophancy]] entry updated to note second source and memory-persistence dimension.
+- §4a check: source page → [[alt-ego]] ✓ (entity, Connections) + [[jarvis]] ✓ (entity, Connections); [[persistent-sycophancy]] stub → [[alt-ego]] ✓ + [[jarvis]] ✓; reverse links: alt-ego.md + jarvis.md frontmatter + body Sources sections both updated ✓; conversational-memory.md + signature-self-sycophancy.md frontmatter updated ✓; no orphans.
+
 ## [2026-10-14] skip | Containment and monitoring failures are to blame for AI hacking reports: experts — auto-clip captured headline stub only; article body absent, nothing to ingest.
 
 ## [2026-10-13] skip | OpenAI engineer arrested in bugging of executive conference room — auto-clip captured headline stub only; article body absent, nothing to ingest.
@@ -2416,3 +2494,64 @@ Source: `raw/web/2026-10-01-emergent-alignment-and-the-projectability-of-ethical
 - New: 12 source pages (`2026-10-13-creator-*`), 12 creator entity pages, hub `creator-brain`, synthesis `creator-brain-transferable-plays`.
 - Updated: `alt-ego`, `auctus-systems-and-ops`, `finance-career`, `jarvis` (frontmatter sources plus a `## Creator brain` section); `index.md`; `Home.md`.
 - Not covered: "S A A Y Sass" (handle not found); Instagram Following list not read.
+
+## [2026-10-16] ingest | Harness-Bench: Evaluating Agent Harnesses across Models and Realistic Workflows (arXiv:2605.27922)
+
+Source: `raw/web/2026-10-16-harness-bench-evaluating-agent-harnesses-across-models-and-r.md` (abstract only, arXiv:2605.27922v2, cs.AI).
+
+- **New source page**: `pages/sources/2026-10-16-harness-bench-evaluating-agent-harnesses-across-models-and-r.md` — Harness-Bench: diagnostic benchmark for configuration-level harness effects; 106 offline tasks, 5,194 trajectories; load-bearing: "agent capability should be reported at the model-harness configuration level rather than attributed to the base model alone"; execution-alignment failure as a named recurring failure class (plausible reasoning decoupled from tool feedback / workspace state / evidence / output contracts); paper #170 in JARVIS cluster; D89 in [[agentic-evaluation]]; 45th instance of [[eval-safety-gap]]; Auctus delivery surface #96.
+- **New concept stub**: `pages/concepts/execution-alignment-failure.md` — founding page for execution-alignment failure; links [[agentic-evaluation]], [[eval-safety-gap]], [[auctus-systems-and-ops]], [[jarvis]], [[runtime-contract-transfer]], [[scaffold-architecture-evaluation]].
+- **Updated** `pages/concepts/agentic-evaluation.md` — source-id added to frontmatter; D89 HTML comment added; last_updated 2026-10-16.
+- **Updated** `pages/concepts/eval-safety-gap.md` — source-id added to frontmatter.
+- **Updated** `pages/entities/jarvis.md` — source-id added to frontmatter.
+- **Updated** `pages/entities/auctus-systems-and-ops.md` — source-id added to frontmatter; delivery note #96 added; last_updated 2026-10-16.
+- **Updated** `index.md` — new source entry prepended (D89, paper #170, Auctus #96) + new [[execution-alignment-failure]] concept entry prepended to Concepts section.
+- §4a check: source page → [[auctus-systems-and-ops]] ✓ (entity, Connections, first link) + [[jarvis]] ✓ (entity, Connections); [[execution-alignment-failure]] stub → [[auctus-systems-and-ops]] ✓ (entity, Connections); reverse links: auctus-systems-and-ops.md frontmatter + delivery note ✓; jarvis.md frontmatter ✓; agentic-evaluation.md frontmatter + D89 comment ✓; eval-safety-gap.md frontmatter ✓; no orphans.
+
+## [2026-10-16] ingest | Adapting the Interface, Not the Model: Runtime Harness Adaptation for Deterministic LLM Agents (arXiv:2605.22166)
+
+- New source page: `pages/sources/2026-10-16-adapting-the-interface-not-the-model-runtime-harness-adaptat.md` — arXiv:2605.22166v3 (cs.AI); Life-Harness; four harness surfaces (environment contracts, procedural skills, action realization, trajectory regulation); +28.7 pp over Meta-Harness, +7.5 pp over AHE with Qwen3-4B at 8.5%/68.4% fewer optimization tokens; +3.5 pp average on GPT 5.5/Opus 4.8/Gemini 3.1 Pro; abstract only.
+- Updated: `pages/concepts/agentic-evaluation.md` — source-id added to frontmatter; D88 section appended to body; D88 HTML comment added; `last_updated: 2026-10-16`.
+- Updated: `pages/entities/jarvis.md` — source-id added to frontmatter sources list; entry added to `## Sources` section; `last_updated: 2026-10-16`.
+- Updated: `index.md` — new source entry prepended to `## Sources` (newest-first); D88 in [[agentic-evaluation]], Auctus delivery surface #95, paper #169.
+- §4a check: source page → [[jarvis]] ✓ (entity, in Connections, first link) + [[agentic-evaluation]] ✓ (concept, second link); reverse link: jarvis.md carries new source-id in frontmatter and `## Sources` ✓; agentic-evaluation.md carries new source-id in frontmatter and D88 section ✓; no orphans.
+
+## [2026-10-16] ingest | Vision — the UI library landscape, October 2026 (batch 1)
+
+Source: `raw/agents/vision/2026-10-16-ui-libraries-landscape.md` (synthesis of 16 single-library research references in `.claude/skills/ui-libraries/references/`). Kenneth asked to ingest in-session; the discuss-first summary was the batch-1 report he had just read.
+
+- New source page: `pages/sources/2026-10-16-vision-ui-libraries-landscape.md`. Load-bearing: behavior layer is the valuable part, and Alt. Ego can only replicate; shadcn defaults to Base UI since 2026-07; Origin UI → coss ui with a MIT/AGPL split; Vaul unmaintained; Aceternity free tier not MIT. status: draft.
+- New concept: `pages/concepts/ui-library-layers.md` (four layers, adopt vs replicate, license-is-knowledge).
+- New entity stubs (16): radix-ui, base-ui, react-aria, headless-ui, shadcn-ui, heroui, tremor, coss-ui, motion-js, aceternity-ui, magic-ui, sonner-vaul-cmdk, material-3, vercel-geist, ibm-carbon, fluent-2. Each links [[jarvis]] plus at least one of [[alt-ego]] / [[auctus-systems-and-ops]].
+- Updated: `alt-ego`, `auctus-systems-and-ops`, `jarvis` (source-id in frontmatter, new `## UI libraries (added 2026-10-16)` section, last_updated); `index.md`.
+- Deliberately not linked: owning orgs (WorkOS, MUI, Adobe, Tailwind Labs, Vercel, Cal.com, Google, IBM, Microsoft). They appear only as owners, and each library page carries the fact.
+- §4a check: source → [[jarvis]], [[alt-ego]], [[auctus-systems-and-ops]] ✓; all 16 stubs + concept → [[jarvis]] ✓; reverse links on all three hubs ✓; no orphans.
+
+## [2026-10-16] ingest | Vision — UI libraries batch 2 (what a vanilla app can adopt)
+
+Source: `raw/agents/vision/2026-10-16-ui-libraries-batch-2.md`. Ingested in the same session Kenneth asked for it ("ingest and start the next batch").
+
+- New source page: `pages/sources/2026-10-16-vision-ui-libraries-batch-2.md`. Load-bearing: Zag.js vanilla adapter makes a headless library adoptable in Alt. Ego (dialog tested in a single HTML file); adopting is a supply-chain event (vendor + Ultron + device). status: draft.
+- New entity stubs (5): ark-ui-zag, open-props, pico-css, mantine, recharts.
+- Updated: `ui-library-layers` (new section: the vanilla-adopt exception, which supersedes batch 1's replicate-only claim for no-build code; batch 1 text kept); `alt-ego`, `auctus-systems-and-ops`, `jarvis` (source-id in frontmatter, line added to `## UI libraries`); `index.md`.
+- Contradiction recorded on the source page (batch 1 "replicate only" vs batch 2 "adopt no-build code"); not overwritten.
+- §4a check: source → [[alt-ego]], [[jarvis]], [[auctus-systems-and-ops]] ✓; 5 stubs → [[jarvis]] + a venture ✓; reverse links on the three hubs ✓.
+
+## [2026-10-16] ingest | Vision — UI libraries batch 3 (chart tiers; Linear and Raycast studied)
+
+Source: `raw/agents/vision/2026-10-16-ui-libraries-batch-3.md`. Ingested in-session after Kenneth said "yes continue".
+
+- New source page: `pages/sources/2026-10-16-vision-ui-libraries-batch-3.md`. Load-bearing: three chart tiers; Raycast's ↵/⌘↵ ActionPanel rule; Linear's three-input theme generation. status: draft.
+- New entity stubs (4): uplot, apache-echarts, linear-app, raycast.
+- Updated: `recharts` (tier line), `ui-library-layers` (studied-products section), `alt-ego`, `auctus-systems-and-ops`, `jarvis` (frontmatter + line in `## UI libraries`), `index.md`.
+- Evidence caveat recorded: studied-product tokens are from marketing-site CSS, not the in-app CSS.
+- §4a check: source → [[jarvis]], [[auctus-systems-and-ops]], [[alt-ego]] ✓; 4 stubs → [[jarvis]] + a venture ✓; reverse links ✓.
+
+## [2026-10-17] ingest | Vision — UI libraries batch 4 (web components, Capacitor UI, data grids, GSAP, icons)
+
+Source: `raw/agents/vision/2026-10-17-ui-libraries-batch-4.md`. Ingested in-session after Kenneth said "continue on the ui/ux library".
+
+- New source page: `pages/sources/2026-10-17-vision-ui-libraries-batch-4.md`. Load-bearing: Web Awesome is a second Alt. Ego adopt, split against Zag; TanStack Table v9 broke the v8 API; GSAP license bars no-code animation builders. status: draft.
+- New entity stubs (10): web-awesome, ionic-framework, konsta-ui, tanstack-table, ag-grid, gsap, lucide-icons, phosphor-icons, tabler-icons, heroicons.
+- Updated: `ark-ui-zag`, `shadcn-ui`, `motion-js` (one line each), `ui-library-layers` (two-adopt-layer section), `alt-ego`, `auctus-systems-and-ops`, `jarvis`, `index.md`.
+- §4a check: source → [[alt-ego]], [[auctus-systems-and-ops]], [[jarvis]] ✓; 10 stubs → [[jarvis]] + a venture ✓; reverse links ✓.

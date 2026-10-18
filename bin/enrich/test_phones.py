@@ -72,14 +72,28 @@ check("no match inside a long id", digits_of("listing 12965568130456 ref"), None
 check("no match after a digit run", digits_of("SKU 8-201-555-1234"), None)
 check("no match with trailing digits", digits_of("2019609835123"), None)
 
-print("\nthe NJ/NY footprint gate")
-check("out-of-footprint is refused", digits_of("call (415) 555-0134"), None)
+print("\nthe market gate (pivot 2026-10-16: whole US, Tri-State primary)")
+check("unknown-state lead: out-of-Tri-State number refused", digits_of("call (415) 555-0134"), None)
 check(
-    "out-of-footprint says so",
+    "out-of-market says so",
     note_of("call (415) 555-0134"),
-    "found 1 number(s), none in the NJ/NY footprint",
+    "found 1 number(s), none local to the lead's market",
 )
 check("NY number is accepted", digits_of("call (718) 555-0134"), "7185550134")
+check("CT number is now Tri-State", digits_of("call (203) 555-0134"), "2035550134")
+pk = lambda text, st: ph.pick(ph.extract_phones("", "", text), st)[0]
+check("CA lead takes a CA number", pk("call (415) 555-0134", "CA"), "4155550134")
+check("CA lead refuses a TX number (franchise HQ shape)", pk("call (512) 555-0134", "CA"), None)
+check("TX lead refuses a NJ number", pk("call (201) 555-0134", "TX"), None)
+check("NJ lead takes a NY number (cross-river metro)", pk("call (212) 555-0134", "NJ"), "2125550134")
+check("lead_state reads a structured hq_state", ph.lead_state({"hq_state": "tx"}), "TX")
+check("lead_state reads a subtitle 'City, ST'", ph.lead_state({"subtitle": "Jane Doe · Austin, TX"}), "TX")
+check("lead_state ignores notes", ph.lead_state({"notes": "vs the Austin, TX market"}), "")
+check("lead_state ignores a non-state tag", ph.lead_state({"subtitle": "Acme, LLC"}), "")
+check("tier primary", ph.market_tier("CT"), "primary")
+check("tier secondary", ph.market_tier("TX"), "secondary")
+check("tier unknown", ph.market_tier(""), "unknown")
+check("all 50 states + DC mapped", len(ph.US_STATES), 51)
 check(
     "toll-free alone is refused",
     note_of("call (800) 944-6242"),

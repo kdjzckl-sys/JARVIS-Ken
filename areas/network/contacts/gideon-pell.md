@@ -10,9 +10,10 @@ how_met: cold
 status: cold
 sourced: 2026-08-05
 first_touch: ""
-planned_first_touch: 2026-10-14
+planned_first_touch: 2026-10-15
 last_touch: ""
-next_touch: 2026-10-14
+next_touch: 2026-10-15
+crm: st
 priority: high
 pirate_overlap: false
 email: Gideon.Pell@baruch.cuny.edu
@@ -82,8 +83,10 @@ calendar applies as a secondary constraint: mid-October is mid-semester and fine
 ## Touchpoints
 
 - 2026-08-05 — Sourced by extro from the Subotnick Center's own page (seat, phone, email, named assets) cross-confirmed against his Zicklin faculty profile (lecturer appointment, department, expertise). No contact yet.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/20 or Wed 10/21). Old draft retired, not deleted. Send 2026-10-14 -> 2026-10-16. Follow-up trigger made send-relative. Gate: SEND (faculty). Nothing sent.
+- 2026-10-15 — Pulled forward from 2026-10-16 into SEND TODAY (`os/career/calls/2026-10-15-call-push.md`); the call days in the 2026-10-15 draft still sit 4+ days out. Nothing sent.
 
-## Draft - first touch (personalized batch, 2026-09-22)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (personalized batch, 2026-09-22)
 
 **Subject:** Maths degree to chief risk officer
 
@@ -103,9 +106,38 @@ I am a Math Finance sophomore at Seton Hall and I run an AI infrastructure busin
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
+## Draft - call ask, email, 2026-10-15 (send 2026-10-16)
+
+**Subject:** Maths degree to chief risk officer
+
+Same hook (his own Zicklin profile: Imperial maths, built New York Life's ERM programme, writes on Wirecard and Colonial Pipeline). The retired draft's "15 minutes, or one line" named no day; this one names two. "Interim" still never used.
+
+```
+Hey Gideon,
+
+Imperial maths, then building New York Life's enterprise risk programme from nothing, and now writing on Wirecard and Colonial Pipeline.
+
+I'm a Math Finance sophomore at Seton Hall and I run an AI infrastructure business, so I keep shipping controls after the fact.
+
+Could you spare 10 minutes on the phone Tue 10/20 or Wed 10/21? I'd like to hear what you measured first when there was no risk function yet, and whether it was the right thing.
+
+Best regards,
+Kenneth Lionel
+```
+
+Signature block empty (st-emails.json signature would print the name twice).
+
+*Length (len(), 2026-10-15):* 487 characters, 84 words (greeting and sign-off included).
+
+*Gate (score.py --level faculty, 2026-10-15):* MASS 35 / SIGNAL 84 / boilerplate 0% (batch of 24 in this pass: 13%) / SEND.
+
+Call days are tied to send date 2026-10-16. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. The 2026-09-28 Gmail draft holds the OLD copy; replace it in place.
+
 ## Follow-up trigger
 
-**If no reply by 2026-11-18** (5 weeks), send once:
+**Current (2026-10-15):** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. Never during finals. The block below is RETIRED: absolute dates keyed to a send that never ran (les-00051), a "Mr. Pell" salutation, and a Challenge/data question from an older draft.
+
+*(Retired)* **If no reply by 2026-11-18** (5 weeks), send once:
 
 > Mr. Pell — following up once, then I'll stop. If the answer is that neither is open outside CUNY, one line saying so is genuinely useful to me and I'll stop looking. If it's the Challenge that's reachable and not the data, that's just as good an answer.
 

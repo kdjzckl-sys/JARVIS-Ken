@@ -1,6 +1,7 @@
 ---
 name: Paul White
 network: s-and-t
+crm: st
 tier: md
 entry: sourced
 role: Co-founder, CEO & President @ Quantbot Technologies
@@ -10,9 +11,9 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-10-09
 first_touch: ""
-planned_first_touch: 2026-10-14
+planned_first_touch: 2026-10-15
 last_touch: ""
-next_touch: 2026-10-14
+next_touch: 2026-10-15
 priority: high
 pirate_overlap: false
 cluster: ai-trading
@@ -74,7 +75,7 @@ Machine learning in the loop, first-party: co-founder Michael Botlo on the found
 
 Quantbot is the cleanest fit in the cluster: under 100 people, ML-driven, NYC-headquartered with a NJ office, and it runs a 20-person summer class with NYC as the largest. The trade: Kenneth brings a founder's view from the client side of AI adoption. White can tell him what Quantbot keeps human, which is the honest version of "what would an undergrad do here".
 
-## Draft — LinkedIn connection note (first touch)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — LinkedIn connection note (first touch)
 
 **Channel:** LinkedIn connection note. No personal email exists; `jobs@quantbot.com` is a routing inbox, not a channel for this note. Confirm the profile shows Quantbot CEO before sending.
 
@@ -87,6 +88,21 @@ Quantbot is the cleanest fit in the cluster: under 100 people, ML-driven, NYC-he
 > Hey Paul, Quantbot's recap of your Cornell chat had Data + People + Compute = P&L becoming Data + Intelligence + Compute. I run Auctus, an AI-ops firm, and pitch that swap to small firms. I'm a sophomore at Seton Hall majoring in Mathematical Finance. Where do people still beat the model?
 
 289 characters by `len()`. Gate (`score.py --level md`, scored as a batch of 9 notes): MASS 11 / SIGNAL 74, SEND.
+
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-15)
+
+**Channel:** LinkedIn connection note, sent by hand. Same hook and sources as the retired draft above; the only change is the call ask (OUTCRY call push, 2026-10-15).
+
+```
+Hey Paul, Quantbot's recap of your Cornell chat had Data + People + Compute = P&L becoming Data + Intelligence + Compute. I run Auctus, an AI-ops firm pitching that swap to small firms. Seton Hall sophomore, Math Finance. 10 minutes Tue 10/20 or Wed 10/21 on where people still beat the model?
+```
+
+*Length (len(), 2026-10-15):* 293 characters, 53 words. Under the 300-character connection-note cap; no sign-off fits.
+
+*Gate (score.py --level md, 2026-10-15, scored as one batch of the lane's 22 LinkedIn notes / 2 emails):* MASS 38 / SIGNAL 54 / boilerplate 23% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. The only other flag is the "10 min" cliche (and, where listed, its 15-minute cost), which comes with kenneth-t1's own 10-minute phone ask and is kept on purpose.
+
+Call days are tied to send date 2026-10-15. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
 
 ## Follow-up trigger
 
@@ -109,6 +125,8 @@ Quantbot is the cleanest fit in the cluster: under 100 people, ML-driven, NYC-he
 ## Touchpoints
 
 - 2026-10-09 — Sourced by extro (OUTCRY small-firm-2027 dispatch, ai-trading cluster). Nothing sent.
+
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/20 or Wed 10/21). Old draft retired, not deleted. Send 2026-10-14 -> 2026-10-15. Gate: REWRITE (md call ask; HELD until Kenneth ratifies levels.json or sends with --no-gate). Nothing sent.
 
 ## Notes
 

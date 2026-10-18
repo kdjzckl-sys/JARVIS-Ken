@@ -7,6 +7,8 @@ term: "Fall 2026 – three-week virtual programme, 2026-11-30 to 2026-12-18 (Mar
 class_years: "You are currently a sophomore enrolled in a four-year bachelor's degree program from an accredited institution. (verbatim, req 261000166)"
 eligible: yes
 location: "New York City opportunity; programme is virtual"
+seat: remote
+seat_note: "virtual program"
 work_mode: remote
 pay: unverified
 pay_note: "stated: none in the retrieved posting text. Programme is virtual"
@@ -33,6 +35,7 @@ st_track: "Markets"
 ats: "pass (2026-10-14) — S&T page vs live req text, 5,692 chars, all contact fields parse, 33.3% coverage"
 reviewed: "2026-10-14"
 resume_as_of: 2026-10-12
+last_verified: 2026-10-16
 ---
 
 # Citi — Early Identification
@@ -201,3 +204,6 @@ not the ask. `david-silber.md` remains barred here for the reason above.
 - 2026-10-12 — hunter daily: Markets (S&T) req 261000166 found live on Workday site Citi_Early_Careers_Events_Site (posted 10-09; prior passes searched site 2). unverified -> open, 79 -> 88, closes 10-23 stated. Packet built; ATS pass. reviewer: blocked Q3 on a causal claim (the NASDAQ calibration did not fix the impact rule; two separate findings), flagged the Why-Citi opener as posting-derived, a thin team answer, and 1.2M duplicated across Q1/Q3. All revised once.
 - 2026-10-14 — hunter packet pass (sticky-pad S&T insight items). **LIVE, confirmed first-party:** Workday CXS req 261000166 HTTP 200, `canApply: true`, posted 10-09, body "Applications close on October 23rd at 11:59 PM ET", eligibility "You are currently a sophomore enrolled in a four-year bachelor's degree program". No pay stated. The sticky's "NOT POSTED yet" is stale. ATS re-run vs live text: hard checks PASS, 33.3% coverage (misses are boilerplate plus "sales", which he has no line for). reviewer: no number wrong; flagged the team answer's "every conversation... didn't owe me the call" (implies call volume, no record) and "full course load" (not in facts) — both cut; the team answer, a duty list with no situation, was rebuilt on the Point72 four-person Li Auto case; "passed its own tests" -> "looked right against its own assumptions"; generic closers in Q1/Q2 rewritten on Citi's own rotation list. Sales/clients gap left as Kenneth's call.
 - 2026-10-13 - Paid + 50/25/25 rule (Kenneth, 2026-10-13): work_mode remote, pay unverified; does NOT count toward the split until pay is confirmed first-party. Not re-fetched this pass; read from this file's recorded posting text.
+- 2026-10-15 - Re-verified first-party via Workday CXS req 261000166: HTTP 200, "Applications close on October 23rd at 11:59 PM ET", posted 6 days ago. **8 days left.**
+- 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Workday CXS 261000166 HTTP 200: canApply true, "Applications close on October 23rd at 11:59 PM ET". 7 days.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual program).

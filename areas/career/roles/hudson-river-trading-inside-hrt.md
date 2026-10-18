@@ -7,6 +7,8 @@ term: Spring (2027 cycle not yet posted; express-interest form live now)
 class_years: "\"first and second-year students\" pursuing degrees in \"computer science, mathematics, or another STEM-related field\""
 eligible: yes
 location: New York City
+seat: nyc
+seat_note: "New York City"
 opens: rolling (express interest)
 closes: ""
 date_confidence: stated
@@ -206,3 +208,4 @@ you are not on the list you find out after it closed.
 - 2026-08-24 - **APPLY-URL PROBLEM FOUND HERE, and it is a partial one - stated honestly rather than papered over.** The board carried a *navigation instruction* ("go to `/student-opportunities/` and find the Inside HRT button"), not a URL at all, which is precisely the blind spot lesson les-00001 exists to close. The page's own Inside HRT href is **`/hrt-job/inside-hrt`** - and that path **404s on direct retrieval, with and without a trailing slash.** Per the standing board rule a 404 on a linked subpage is a fetch artifact, **not evidence the programme is gone**, and the parent page still lists it live; **held unchanged.**
 - 2026-08-24 - **A verified working first-party alternative WAS found: HRT's Campus Talent Community at `https://job-boards.greenhouse.io/hrttalentcommunity/jobs/3432773`** (301 redirect from the older `boards.greenhouse.io` host). It renders, it is live, and it carries an explicit **"early student programs"** notification preference described for **"first or second year undergraduate students"** - so it is a real route onto the Inside HRT notification list rather than a guess. **The honest cost: that form asks for a Resume/CV attachment.** The apply queue has described this item as "~2 min, no CV" for five passes. **That is no longer accurate for the route that actually works**, and the queue has been corrected rather than left flattering. Score unchanged at **79**.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=st (HFT prop firm). Kept at watch. Apply ONLY through: Trading.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York City).

@@ -7,6 +7,8 @@ term: Summer (three-month internship at 8VC portfolio companies)
 class_years: "stated: none — 'undergraduate students'"
 eligible: unclear
 location: 8VC portfolio company placements (not stated on the page)
+seat: unverified
+seat_note: "placements not stated on the page"
 opens: ""
 closes: ""
 date_confidence: stated
@@ -60,3 +62,4 @@ None in CRM.
   for both Engineering and Design.** Entered as `watch` at 50 — a calendar entry, not a
   rejection. Noted that deadline, term dates, location and compensation are **all unpublished**
   and none were inferred. Revisit 2026-11-01.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=unverified (placements not stated on the page).

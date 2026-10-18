@@ -11,7 +11,7 @@ status: connected-no-reply
 sourced: 2026-09-17
 first_touch: 2026-04-10
 last_touch: 2026-04-10
-next_touch: 2026-10-28  # Re-sequenced 2026-10-02: third door at 437 Madison, 7 days behind ryan-mcneilly.md (10-21), who is behind chris-bracco.md (10-05). Draft unchanged ("this fall" holds through October).
+next_touch: 2026-10-28
 priority: high
 pirate_overlap: false
 email: ""
@@ -33,6 +33,7 @@ source_urls:
 headline: "Twelve years at Jefferies, then Santander"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-10-08"
+crm: st
 ---
 
 # David William Bradley
@@ -98,7 +99,7 @@ three notes into one building inside a week is the pattern that gets a sophomore
 pipeline. **Bracco 09-18 → Ryan McNeilly 09-22 → Bradley 09-25.** A week between the first and the
 third, and three visibly different questions. **Do not compress further.**
 
-## Draft — LinkedIn message. Send 2026-09-25. No longer gated on a reply.
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — LinkedIn message. Send 2026-09-25. No longer gated on a reply.
 
 > Mr. Bradley — Kenneth Lionel. I sent you a generic note in April and you were right to ignore it.
 > Here is a specific one.
@@ -157,6 +158,7 @@ does, and **an anchor built from FINRA-published employment history** rather tha
 - 2026-09-18 — Draft re-verified, unchanged; a corrupted orphan fragment repaired in the annotations. Date held at 2026-09-25 — third and last door into 437 Madison, **exactly seven days behind Bracco**, which is the campaign's own floor and must not be compressed. **Dormant 161 days on an accepted-but-unanswered note — 2.9x the 56-day ceiling.** Nothing sent.
 - 2026-09-25 — Re-sequenced, not rewritten: Bracco and McNeilly never went out (09-18 / 09-22), so this third door moves 09-25 -> 10-12 to keep the 7-day floor behind them. Draft text ("this fall") holds through October. Nothing sent.
 - 2026-10-02 — Re-sequenced behind Bracco (10-05) and McNeilly (10-21): **2026-10-28**. Not a warm relationship (accepted, never replied), so it goes last at the house. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): draft now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5); "applying ... this fall" clause dropped (not applied). Older drafts retired, not deleted. Send stays 10-28, third door at 437 Madison. HELD by the outreach gate: md call ask, no reply on file (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. Nothing sent.
 
 ## Notes
 
@@ -168,7 +170,7 @@ does, and **an anchor built from FINRA-published employment history** rather tha
   seat — but he is a genuine markets seat and a legitimate future S&T conversation. **Not entered,
   not drafted, not cold-opened during this window.**
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Twelve years at Jefferies, then Santander
 
@@ -189,3 +191,27 @@ One question, answerable in a line: what is Santander building on the US platfor
 
 Kenneth
 ```
+
+## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-10-28)
+
+**Channel:** LinkedIn, in-thread (connection accepted 2026-04-10). Not the email (pattern address).
+**Last real exchange on file:** 2026-04-10: Kenneth's generic invite note (coffee or call ask), accepted, never answered.
+
+```
+Hey David,
+
+I sent you a generic note in April, and you were right to ignore it. Here's a specific one.
+
+Twelve years at Jefferies, then Santander in 2024. I'm a Seton Hall sophomore in Math Finance, aiming at Santander's CIB sophomore class.
+
+What is Santander building on the US platform that a mid-cap advisory shop couldn't? Could I call you for 10 minutes Wed 11/4 or Thu 11/5 to hear it?
+
+Kenneth
+```
+
+*Length (len(), 2026-10-15):* 402 characters, 73 words.
+*Gate, 2026-10-15 (score.py --level md): MASS 30 / SIGNAL 54 / boilerplate 0% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.*
+Call days are tied to send date 2026-10-28. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+**Follow-up:** None. One send.
+"Twelve years at Jefferies, then Santander in 2024" are the FINRA facts already on file. Division beyond Managing Director is not published; not asserted.
+After sending: `py -3 bin/network/mark_sent.py david-bradley` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).

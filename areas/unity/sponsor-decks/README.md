@@ -7,8 +7,8 @@ the PepsiCo x Unity / Bentonville 4-pager (`Downloads/Unity-Journey-Sponsorship-
 |---|---|---|
 | Nasdaq-themed markets half-day (SHU chapter) | `nasdaq.tpl.html` | `Unity-Trendsetters-Markets-Half-Day-Sponsorship.pdf` |
 | Unity Trendsetters LA (general, all TBA) | `la.tpl.html` | `Unity-Trendsetters-LA-Sponsorship.pdf` |
-| The Journey, Unity x Seton Hall, Nov 4 2026: sponsor deck (4 pp) | `journey-sponsor.tpl.html` | `Unity-x-Seton-Hall-The-Journey-Sponsorship.pdf` |
-| The Journey, Unity x Seton Hall, Nov 4 2026: student program (2 pp, one sheet) | `journey-students.tpl.html` | `Unity-x-Seton-Hall-The-Journey-Student-Program.pdf` |
+| The Journey, Unity x Seton Hall, Wed Nov 4 2026: sponsor deck (5 pp) | `journey-sponsor.tpl.html` | `Unity-x-Seton-Hall-The-Journey-Sponsorship.pdf` |
+| The Journey, Unity x Seton Hall, Wed Nov 4 2026: student program (2 pp, one sheet) | `journey-students.tpl.html` | `Unity-x-Seton-Hall-The-Journey-Student-Program.pdf` |
 
 The **Unity Los Angeles Summit, Nov 19–20** ("The Journey" LA: 2-page sponsor and student decks,
 priced tiers) is a separate build with its own look, fonts and checks: see `la-summit/README.md`.
@@ -44,8 +44,19 @@ national's own text. Program lines, tiers and benefits are that copy. Only the l
 - The `j-` classes at the bottom of `_deck.css` are used only by these two. `build.py` now takes a
   page count per deck and runs Chrome on a throwaway profile. On the default profile the probe hung
   for 120 s while desktop Chrome was open.
+- **Page 5, "What Each Level Includes"** (Kenneth, 2026-10-16: more detail on what each tier entails). It's a
+  benefit-by-level matrix plus a "Which Level Fits" row. The closing band moved from p4 to p5, and p4's freed
+  space holds a four-step "How Sponsorship Works" strip. The matrix restates p4's benefits, with two
+  **proposals that aren't in Unity's copy**: the representative counts (up to 4 / 3 / 2 / 1) and giving
+  Presenting the same "dedicated acknowledgment" in event communications as Premier. Styles are
+  `.j-steps` / `.j-matrix` / `.j-fit` at the bottom of `_deck.css`. build.py now expects 5 pages.
 
 Open before either goes out:
+- [ ] **John signs off on the p5 proposals** (representative counts, Presenting comms recognition). They're
+      Unity national's commitments to keep, not ours.
+- [x] Date is **Wed Nov 4** (Kenneth, 2026-10-16). It was moved to Mon Nov 9 earlier that day and reverted
+      everywhere: these decks, `../web/journey/`, `../journey-campaign/`, `../charter-deck/`,
+      `../winston-roberts-brief-2026-10-12.md`. Vercel preview `jigkg0d7v` shows Nov 9 and is stale; `qdpy7bmei` shows Nov 4.
 - [ ] **No RSVP or registration route** in the source, so the student sheet doesn't tell anyone how to attend.
 - [ ] "Watch a Unity Gathering" was dropped from both because there's no link target on disk.
 - [ ] The exact room on campus is TBA. Both pieces say it will be announced.

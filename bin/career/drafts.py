@@ -37,6 +37,7 @@ PROFILE = os.path.join(REPO, "areas", "career", "profile.yml")
 sys.path.insert(0, HERE)
 import cv_route  # noqa: E402  (same directory; the variant table + frontmatter parser)
 import track_gate  # noqa: E402  (S&T-only insight rule, 2026-10-11)
+import seat_gate   # noqa: E402  (NY-only seat + insight pay exemption, 2026-10-16)
 
 LIVE = ("open", "unverified")
 KEEP_FIELDS = ("review", "reviewed_on", "submitted", "submitted_on")
@@ -207,6 +208,8 @@ def main():
         # S&T-only insight rule (2026-10-11): a blocked insight program never reaches the
         # review folder, whatever its status or score says. See track_gate.py.
         if track_gate.blocked(dict(fm, _slug=slug)):
+            continue
+        if seat_gate.blocked(dict(fm, _slug=slug)):     # NY-only seat rule, 2026-10-16
             continue
         packet = packet_section(txt)
         # A `## Packet` HEADING IS NOT A PACKET, and keying off the heading inflated this

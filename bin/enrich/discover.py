@@ -57,7 +57,7 @@ left blank is honest; a lead completed with a stranger's number is expensive.
 WHAT IT DOES NOT DO
 -------------------
 Never writes deals.json (lambo's store). Never invents digits -- extraction and
-the NJ/NY footprint gate are phones.py's, imported rather than re-implemented so
+the market gate are phones.py's, imported rather than re-implemented so
 the two can never drift. Never marks anything `verified`: a number read off a
 firm's published contact page is `main-line`, same as phones.py.
 
@@ -87,7 +87,7 @@ REPO = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 
 # Import phones.py as a module rather than copying its regexes. Extraction, the
-# NJ/NY gate, the fax guard and the directory blocklist are the parts that must
+# market gate, the fax guard and the directory blocklist are the parts that must
 # behave identically in both scripts; a second copy is a second thing to fix.
 _spec = importlib.util.spec_from_file_location("phones", HERE / "phones.py")
 ph = importlib.util.module_from_spec(_spec)
@@ -168,7 +168,7 @@ def internal_links(html: str, base: str, limit: int = MAX_CRAWL) -> list:
     return [u for _, _, u in scored[:limit]]
 
 
-def harvest_pages(urls: list, session: requests.Session, delay: float) -> tuple:
+def harvest_pages(urls: list, session: requests.Session, delay: float, state: str = "") -> tuple:
     """Fetch each URL in order, return (digits, note, url) at the first hit."""
     last_note = None
     for url in urls:
@@ -181,7 +181,7 @@ def harvest_pages(urls: list, session: requests.Session, delay: float) -> tuple:
             time.sleep(delay)
             continue
         struct_t, tel_t, body_t = ph.split_html(html)
-        digits, note = ph.pick(ph.extract_phones(struct_t, tel_t, body_t))
+        digits, note = ph.pick(ph.extract_phones(struct_t, tel_t, body_t), state)
         if digits:
             return digits, note, url, html
         last_note = note
@@ -430,9 +430,10 @@ ROUTES_FOR = [
     ("only a toll-free number", "CHECK BY HAND",
      "Only an 800-series number was published, which is usually the website "
      "vendor's line rather than the firm's. Worth one look before dialing it."),
-    ("none in the NJ/NY footprint", "PROBABLY NOT OURS",
-     "Numbers were found and every one is outside NJ/NY. Usually means the lead "
-     "itself is out of footprint — check whether it belongs in the pipeline at all."),
+    ("none local to the lead's market", "PROBABLY NOT OURS",
+     "Numbers were found but none carry an area code local to the lead's market "
+     "(Tri-State when the lead's state is unknown). Usually the number is a franchise "
+     "HQ or vendor line, or the lead's state is missing — add hq_state and re-run."),
 ]
 
 
@@ -594,10 +595,11 @@ def main() -> int:
         ]
         print(f"== pass C: re-read {min(budget, len(known))} already-discovered sites")
         for lead, site in known[:budget]:
-            digits, note, used, html = harvest_pages([site], session, args.delay)
+            st = ph.lead_state(lead)
+            digits, note, used, html = harvest_pages([site], session, args.delay, st)
             if not digits and html:
                 digits, note, used, _ = harvest_pages(
-                    internal_links(html, site), session, args.delay
+                    internal_links(html, site), session, args.delay, st
                 )
             if digits:
                 found += 1
@@ -637,12 +639,12 @@ def main() -> int:
                     time.sleep(args.delay)
                     continue
                 struct_t, tel_t, body_t = ph.split_html(html)
-                digits, note = ph.pick(ph.extract_phones(struct_t, tel_t, body_t))
+                digits, note = ph.pick(ph.extract_phones(struct_t, tel_t, body_t), ph.lead_state(lead))
                 if digits:
                     used = root
                     break
                 links = internal_links(html, root)
-                digits, note2, used, _ = harvest_pages(links, session, args.delay)
+                digits, note2, used, _ = harvest_pages(links, session, args.delay, ph.lead_state(lead))
                 note = note2 or note
                 if digits:
                     break
@@ -667,11 +669,11 @@ def main() -> int:
                 save_merged(side)
                 continue
             struct_t, tel_t, body_t = ph.split_html(html)
-            digits, note = ph.pick(ph.extract_phones(struct_t, tel_t, body_t))
+            digits, note = ph.pick(ph.extract_phones(struct_t, tel_t, body_t), ph.lead_state(lead))
             used = url
             if not digits:
                 digits, note, used, _ = harvest_pages(
-                    internal_links(html, url), session, args.delay
+                    internal_links(html, url), session, args.delay, ph.lead_state(lead)
                 )
             if digits:
                 found += 1

@@ -11,7 +11,7 @@ status: spoke
 sourced: 2026-09-17
 first_touch: 2025-12-02
 last_touch: 2026-01-06
-next_touch: 2026-10-05  # Re-dated 2026-10-02 (gone-quiet ledger): first door into 437 Madison. 4 days overdue and missing from the 10-01 send sheet; he is the only Santander contact who has spoken to Kenneth. Rewrite unchanged; hook holds to 10-31.
+next_touch: 2026-10-19
 priority: high
 pirate_overlap: true
 email: ""
@@ -35,6 +35,7 @@ source_urls:
 headline: "Santander FX sales, and the sophomore class"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-10-08"
+crm: st
 ---
 
 # Christopher T. Bracco
@@ -116,7 +117,7 @@ one who changed them.**
 > available, it is public, and it is genuinely news to Kenneth.** It resets the clock without
 > Kenneth having to pretend he forgot what he said.
 
-## Draft — REWRITE 2026-09-25. THIS IS THE LIVE SEND. Send 2026-09-28 (Monday).
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — REWRITE 2026-09-25. THIS IS THE LIVE SEND. Send 2026-09-28 (Monday).
 
 **Supersedes the 2026-09-18 draft below — do not send that one.** Two defects found in the
 gone-quiet audit, both in the old text:
@@ -295,6 +296,7 @@ Kenneth's own guess is how the ask dies.
 - 2026-09-18 — **DUE TODAY.** Draft re-verified against disk and left unchanged (`/pitch`: MASS 10, SIGNAL 74, SEND). Length re-derived by `len()`: **504 characters, 84 words** — this is an in-thread LinkedIn **message**, not a connection note, so **the 300-character ceiling does not apply** (they have been 1st-degree since 2025-11-26). Chase trigger rewritten from an absolute date to a send-relative one per `les-00020`. **Dormant 255 days — 4.6x the `s-and-t` 56-day ceiling, the longest gap on any warm file in the CRM.** Nothing sent by any agent.
 - 2026-09-25 — Gone-quiet audit: **class 1, drafted never sent** (`next_touch: 2026-09-18`, `last_touch: 2026-01-06`). Draft REWRITTEN: "this month" clause would have died 2026-09-30, and the old text wrongly placed him at Wells Fargo on the 01-06 call (his FINRA dates put him between firms). 478 ch / 76 words by `len()`, `/pitch` SEND. Re-dated 2026-09-28. Nothing sent.
 - 2026-10-02 — Gone-quiet ledger: class (a), Kenneth owes the move (he self-deferred after the 01-06 call). Found **missing from the 10-01 send sheet** while overdue since 09-28. Moved AHEAD of ryan-mcneilly.md as the first door into 437 Madison: send **2026-10-05**. The 09-25 rewrite sends as written. Nothing sent.
+- 2026-10-15 — Call-push re-engage (OUTCRY dispatch): in-thread draft ends in a 10-minute call ask (Thu 10/22 or Tue 10/27, around 2). Older drafts retired, not deleted; the "I'm applying through the portal regardless" clause is dropped (no requisition, not applied). Send 10-05 -> 10-19, four days behind Ryan McNeilly. Gate md: REWRITE on the call ask only, which levels.json unlocks after a reply (he called Kenneth 2026-01-06). Nothing sent.
 
 ## 437 Madison sweep, 2026-09-18 — what was found and deliberately NOT entered
 
@@ -363,7 +365,7 @@ subject is wrong.
   contacts, one building. **Do not send both the same week and do not mention either to the other**
   unless Kenneth knows they know each other.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Santander FX sales, and the sophomore class
 
@@ -386,3 +388,25 @@ One question you can answer in a line: is that sophomore class IB coverage only,
 
 Kenneth
 ```
+
+## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-10-19)
+
+**Channel:** LinkedIn, reply inside the existing thread. Not the email (pattern address, never observed).
+**Last real exchange on file:** 2026-01-06: phone call held (he called around 2pm); Kenneth: "will keep in touch Next January"; Bracco: emoji. He joined Santander 2026-02-17, after the call.
+
+```
+Hey Chris,
+
+When we spoke on January 6 I said I'd circle back next January. I'm early, and here's why: you've since landed at Santander in institutional FX sales, congratulations, and Santander's CIB sophomore summer analyst program is aimed at my class.
+
+Could I call you for 10 minutes Thu 10/22 or Tue 10/27, around 2? I'd like to know whether that sophomore class ever goes to Markets.
+
+Kenneth
+```
+
+*Length (len(), 2026-10-15):* 398 characters, 69 words.
+*Gate, 2026-10-15 (score.py --level md): MASS 35 / SIGNAL 54 / boilerplate 0% / REWRITE. The only blocking fix is the md call ask. levels.json lists `call` under md `unlocks_after_reply`, and this thread has a reply AND a held call, so the hold does not apply in substance; the tool cannot see reply state. LinkedIn is not on the gate's path; if it ever goes by email, it needs --no-gate.*
+Call days are tied to send date 2026-10-19. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+**Follow-up:** None. If he answers, the next move is his.
+Hook expiry: the sophomore-class line holds while the program window is open (hub says September to October 2026). If sent after 10-31, cut "and Santander's CIB sophomore summer analyst program is aimed at my class" and re-count.
+After sending: `py -3 bin/network/mark_sent.py chris-bracco` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).

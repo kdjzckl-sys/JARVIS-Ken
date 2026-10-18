@@ -7,6 +7,8 @@ term: "Two-day in-office program, January 19 & 20, 2027 (NYC); guaranteed on-sit
 class_years: "\"Sophomores currently enrolled in a bachelor's degree program (Class of 2029). Must be authorized to work in the U.S.\" (first-party req R_1515362)"
 eligible: "yes"
 location: "New York, NY (TD Securities office)"
+seat: nyc
+seat_note: "TD Securities, New York"
 work_mode: in-person
 pay: "$30.00 - $45.00 USD (stated)"
 pay_note: "Workday header on R_1515362, read first-party 2026-10-14: 'Pay Details: $30.00 - $45.00 USD'. Two-day in-office program, NYC"
@@ -33,6 +35,7 @@ revisit: ""
 program: insight
 track_class: markets-scoped
 st_track: "Global Markets (Fixed Income / U.S. Equities)"
+last_verified: 2026-10-16
 ---
 # TD Securities — First Look: Sales & Trading Insights Program / Invest in Success Program
 
@@ -114,3 +117,6 @@ The program also ends in a guaranteed on-site interview for TD's 2028 Summer Ana
 - 2026-10-11 - OUTCRY: area-of-interest second choice changed from Investment Banking to the other Global Markets desk (S&T-only rule). Essay unchanged (287 words, already markets-led).
 - 2026-10-14 — hunter packet pass. **LIVE, first-party:** Workday CXS R_1515362 HTTP 200, `canApply: true`, endDate 2026-10-28, "13 days left to apply", body "Application deadline: Wednesday, October 28, 2026 11:59 PM ET", eligibility "(Class of 2029)" unchanged. **Pay now stated in the Workday header: $30.00 - $45.00 USD** -> `pay` updated; counts as paid under the 10-13 rule. Essay rewritten (v4, 287/294 words, slop 0.0 clean) and **rendered to PDF** at `Downloads/applications-2026-10/`. reviewer: no number wrong; blocked nothing; flagged (a) "a year before the 2028 Summer Analyst cycle" as wrong timing (the program IS the start of that cycle via the guaranteed interview) and the guaranteed interview never named, (b) door-to-door line not on the attached page, (c) an IB swipe in a program IB co-sponsors, (d) ~60% resume restatement, (e) British "practise". All revised once: essay now ties to TD's own Global Markets list (Rates; ETF and electronic trading), names the guaranteed interview and the SA desk rotation, drops the D2D and Acquisition Network lines. Draft defect to stop repeating: describing program timing relative to a cycle without checking what the program itself confers.
 - 2026-10-13 - Paid + 50/25/25 rule (Kenneth, 2026-10-13): work_mode in-person, pay unverified; does NOT count toward the split until pay is confirmed first-party. Not re-fetched this pass; read from this file's recorded posting text.
+- 2026-10-15 - Re-verified first-party via Workday CXS R_1515362: HTTP 200, "Application deadline: Wednesday, October 28, 2026 11:59 PM ET"; eligibility "Sophomores ... (Class of 2029)"; program January 19 & 20, 2027. **13 days left.**
+- 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Workday CXS R_1515362 HTTP 200: endDate 2026-10-28, canApply true, "Application deadline: Wednesday, October 28, 2026 11:59 PM ET", "$30.00 - $45.00 USD". 12 days.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (TD Securities, New York).

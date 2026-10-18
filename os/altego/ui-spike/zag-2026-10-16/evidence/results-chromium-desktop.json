@@ -1,0 +1,183 @@
+[
+  {
+    "profile": "chromium-desktop",
+    "checks": {
+      "module_loaded": {
+        "pass": true
+      },
+      "closed_hidden": {
+        "pass": true
+      },
+      "closed_aria_wired": {
+        "pass": true,
+        "detail": {
+          "open": false,
+          "contentHidden": true,
+          "contentState": "closed",
+          "contentId": "dialog:carry-attest:content",
+          "role": "dialog",
+          "ariaModal": "true",
+          "labelledbyText": "Who carried you?",
+          "describedbyOk": true,
+          "triggerExpanded": "false",
+          "triggerControlsResolves": true,
+          "triggerId": "dialog:carry-attest:trigger",
+          "positionerPE": "none",
+          "active": "BODY",
+          "activeInside": false,
+          "activeIsTrigger": false,
+          "shellAriaHidden": null,
+          "shellInert": false,
+          "bodyKidsHidden": 2,
+          "bodyKidsTotal": 43,
+          "bodyStyle": "",
+          "htmlStyle": "--bh-dock-h: 0px;",
+          "scrollY": 0,
+          "selectOptions": 0,
+          "accent": "232, 184, 75",
+          "eyebrowColor": "rgb(232, 184, 75)",
+          "btnBg": "rgb(232, 184, 75)",
+          "contentVisible": false
+        }
+      },
+      "ids_rewritten_as_documented": {
+        "pass": true,
+        "detail": {
+          "content": "dialog:carry-attest:content",
+          "trigger": "dialog:carry-attest:trigger"
+        }
+      },
+      "open_visible": {
+        "pass": true
+      },
+      "select_populated_via_onOpenChange": {
+        "pass": false,
+        "detail": 1
+      },
+      "initial_focus_inside": {
+        "pass": true,
+        "detail": "SELECT#carry-attest-who.bh-select"
+      },
+      "outside_hidden_from_AT": {
+        "pass": true,
+        "detail": {
+          "shellAriaHidden": "true",
+          "shellInert": false,
+          "bodyKidsHidden": "42/43"
+        }
+      },
+      "world_accent_gold": {
+        "pass": true,
+        "detail": {
+          "accent": "232, 184, 75",
+          "eyebrow": "rgb(232, 184, 75)",
+          "btn": "rgb(232, 184, 75)"
+        }
+      },
+      "scroll_lock_style": {
+        "pass": true,
+        "detail": "overflow: hidden; pointer-events: none; | --bh-dock-h: 111px; --scrollbar-width: 0px;"
+      },
+      "wheel_does_not_scroll_page": {
+        "pass": true,
+        "detail": {
+          "yBefore": 0,
+          "yAfterWheel": 0
+        }
+      },
+      "focus_trapped": {
+        "pass": true,
+        "detail": {
+          "escapedPresses": 0
+        }
+      },
+      "escape_closes": {
+        "pass": true
+      },
+      "escape_focus_returns_to_trigger": {
+        "pass": true,
+        "detail": "BUTTON#dialog:carry-attest:trigger.bh-attest-btn"
+      },
+      "lock_released": {
+        "pass": true,
+        "detail": {
+          "body": "",
+          "html": "--bh-dock-h: 111px;",
+          "shell": null
+        }
+      },
+      "scroll_restored": {
+        "pass": true,
+        "detail": {
+          "yBefore": 0,
+          "after": 0
+        }
+      },
+      "outside_click_closes": {
+        "pass": false
+      }
+    },
+    "lastCheck": "outside_click_closes",
+    "closed": {
+      "open": false,
+      "contentHidden": true,
+      "contentState": "closed",
+      "contentId": "dialog:carry-attest:content",
+      "role": "dialog",
+      "ariaModal": "true",
+      "labelledbyText": "Who carried you?",
+      "describedbyOk": true,
+      "triggerExpanded": "false",
+      "triggerControlsResolves": true,
+      "triggerId": "dialog:carry-attest:trigger",
+      "positionerPE": "none",
+      "active": "BODY",
+      "activeInside": false,
+      "activeIsTrigger": false,
+      "shellAriaHidden": null,
+      "shellInert": false,
+      "bodyKidsHidden": 2,
+      "bodyKidsTotal": 43,
+      "bodyStyle": "",
+      "htmlStyle": "--bh-dock-h: 0px;",
+      "scrollY": 0,
+      "selectOptions": 0,
+      "accent": "232, 184, 75",
+      "eyebrowColor": "rgb(232, 184, 75)",
+      "btnBg": "rgb(232, 184, 75)",
+      "contentVisible": false
+    },
+    "yBefore": 0,
+    "docScrollable": true,
+    "open1": {
+      "open": true,
+      "contentHidden": false,
+      "contentState": "open",
+      "contentId": "dialog:carry-attest:content",
+      "role": "dialog",
+      "ariaModal": "true",
+      "labelledbyText": "Who carried you?",
+      "describedbyOk": true,
+      "triggerExpanded": "true",
+      "triggerControlsResolves": true,
+      "triggerId": "dialog:carry-attest:trigger",
+      "positionerPE": "",
+      "active": "SELECT#carry-attest-who.bh-select",
+      "activeInside": true,
+      "activeIsTrigger": false,
+      "shellAriaHidden": "true",
+      "shellInert": false,
+      "bodyKidsHidden": 42,
+      "bodyKidsTotal": 43,
+      "bodyStyle": "overflow: hidden; pointer-events: none;",
+      "htmlStyle": "--bh-dock-h: 111px; --scrollbar-width: 0px;",
+      "scrollY": 0,
+      "selectOptions": 1,
+      "accent": "232, 184, 75",
+      "eyebrowColor": "rgb(232, 184, 75)",
+      "btnBg": "rgb(232, 184, 75)",
+      "contentVisible": true
+    },
+    "crashed": "locator.click: Timeout 30000ms exceeded."
+  }
+]

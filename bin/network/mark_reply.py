@@ -116,7 +116,8 @@ def main() -> int:
     for cid, when in already:
         print(f"ALREADY      {cid}  (replied {when})")
     for cid in missing:
-        print(f"NO SEND      {cid}  — refusing to record a reply with no send on file",
+        print(f"NO SEND      {cid}  — refusing to record a reply with no send on file. Log the send first: "
+              f"py -3 bin/network/mark_sent.py {cid} --date <sent> (add --reengage if they were messaged before)",
               file=sys.stderr)
 
     replied = sum(1 for r in rows if r.get("replied_at"))

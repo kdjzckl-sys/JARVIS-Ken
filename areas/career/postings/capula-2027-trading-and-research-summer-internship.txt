@@ -1,0 +1,98 @@
+Account: capula-investment-management-ltd
+Title: 2027 Trading and Research Summer Internship
+Shortcode: A15A62A8BE  id: 5751329
+Locations: [{"city": "London", "country": "United Kingdom", "countryCode": "GB", "hidden": false, "region": "England"}, {"city": "New York", "country": "United States", "countryCode": "US", "hidden": false, "region": "New York"}, {"city": "Singapore", "country": "Singapore", "countryCode": "SG", "hidden": false, "region": "Singapore"}, {"city": "Hong Kong", "country": "Hong Kong", "countryCode": "HK", "hidden": false, "region": "Hong Kong"}]
+Workplace: on_site  remote: False  type: full
+Published: 2026-04-30T00:00:00.000Z
+URL: https://apply.workable.com/capula-investment-management-ltd/j/A15A62A8BE/
+Fetched (API): https://apply.workable.com/api/v2/accounts/capula-investment-management-ltd/jobs/A15A62A8BE
+Fetched on: 2026-10-16
+
+===== DESCRIPTION =====
+Capula Investment Management is a leading global hedge fund managing over $35 billion in assets. We are headquartered in London and have offices in New York, Singapore, Hong Kong, Tokyo, Geneva and Abu Dhabi. We manage absolute return, enhanced fixed income, macro and crisis alpha strategies for a diversified group of investors worldwide. Capula invests in a broad universe of asset classes, including fixed income, equities, currencies and commodities, as well as derivatives related to these asset classes.
+The Internship Programme:
+Each year we hire a small cohort of highly motivated and intellectually curious students who are interested in pursuing a career in trading to join our Summer Internship Programme. We hire interns our global offices in London, New York, Hong Kong, Singapore and Tokyo. 
+This is a fantastic opportunity to work with some of the industry's best traders who have a strong, proven track record. Interns are embedded within a specific team and will gain direct experience of working with portfolio managers and traders, develop quantitative strategies and models that will contribute to real trading decisions. 
+The internship runs for ten weeks from June to August. At the start of the internship, you will join us at our London headquarters for Intern Orientation Week, where you will participate in training and activities that will help prepare you with the skills and knowledge to excel in the internship. This includes: 
+
+- Training on financial markets;
+
+- Trading Simulation game;
+
+- Presentations from senior stakeholders and managers of front office and support teams; and
+
+- Social and networking activities, including an intern dinner with Senior Portfolio Managers
+
+Your responsibilities as an intern will include:
+
+- Working closely with Traders, Portfolio Managers and Quantitative Researchers on defined project(s) leading directly to trading decisions;
+
+- Receiving and participating in training in financial modelling, analysis, research methods and trading strategies;
+
+- Evaluating market conditions and economic data analysis;
+
+- Assisting in developing research ideas to support the desk's trading strategies; and
+
+- Developing tools and reports to aid in trade analysis and identification
+
+The recruitment process is typically as follows:
+
+- Python coding challenge 
+
+- Interview with our Talent team
+
+- Quantitative interview with a member of the Quantitative Strategy team
+
+- Final interview with a Senior Trader or Portfolio Manager, and Chief of Staff
+
+Applications are screened on a rolling basis, so we recommend you apply as early as possible.
+
+Diversity, Equity and Inclusion
+Capula is committed to fostering a collaborative and inclusive environment, providing employees with the opportunity to develop their skills and advance their careers in the financial sector. We actively promote equality of opportunity for all with the right mix of talent, skills and potential, and welcome applications from a wide range of candidates.
+
+===== REQUIREMENTS =====
+- Students due to graduate in 2027 or 2028, who are working towards a Bachelor's, Master's or PhD degree in a Economics, Finance or a quantitative discipline (e.g. Mathematics, Physics, Computer Science, Engineering etc.)
+
+- A demonstrable interest in financial markets and trading (although no previous finance experience is required)
+
+- Outstanding quantitative and analytical skills
+
+- Experience with Python and Excel (C++, R and Java are also beneficial, though not essential)
+
+- Strong interpersonal and communication skills
+
+===== BENEFITS =====
+- Competitive salary
+
+- Relocation assistance (accommodation allowance and travel to/from the internship location)
+
+- Visa sponsorship
+
+- Employee restaurant with free breakfast, lunch and dinner in London, and subsidised lunch options in our other global offices
+
+===== APPLICATION FORM =====
+- First name*
+- Last name*
+- Email*
+- Phone*
+- Address*
+- Resume*
+- What school are you currently attending?*
+- If you have selected 'Other' from the options in the question above, please enter your school below*
+- Which level of degree are you currently completing?*
+- Please select your ‘broad’ degree/ subject*
+- Please enter the specific name of your degree course/ major*
+- What is your expected grade/GPA? Please provide the scale.*
+- When is your expected graduation year?*
+- Please specify which office location is your top choice:*
+- Please specify which other office locations you would be open to:*
+- Please specify your gender:*
+- Please select your level of proficiency in Python:*
+- Please note any other computer programming languages that you have experience with and your level of proficiency (basic/intermediate/fully proficient):*
+- Please note any positions of responsibility / awards / accomplishments that you feel are relevant to your application:*
+- In 300 words or less, please state why you are interested in this programme at Capula and what you think you would bring to the organisation in terms of skills set:*
+- Please detail any specific trading experience, if any, that you have including managing a personal or family portfolio, holding an account with an online brokerage or trading platform or any other experience you may have acquired:*
+- Please enter your nationality and, if applicable, any visas you hold:*
+- If you were referred by a Capula employee, please give their name below:*
+- How did you hear about this vacancy?*
+- None*

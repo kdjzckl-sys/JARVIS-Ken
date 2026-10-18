@@ -13,7 +13,7 @@ sourced: 2026-10-06
 first_touch: 2026-04-07
 planned_first_touch: ""
 last_touch: 2026-04-13
-next_touch: 2026-10-16  # re-dated 2026-10-12 gone-quiet ledger: close-the-loop draft, see bottom of file
+next_touch: 2026-10-15
 priority: high
 pirate_overlap: true
 email: ""
@@ -25,6 +25,7 @@ source_urls:
   - https://www.linkedin.com/in/andrew-youngberg
   - https://www.shu.edu/leadership/great-minds/what-great-minds-can-do-andrew-youngberg.cfm
 queued_at: "2026-10-06"
+crm: st
 ---
 
 # Andrew Youngberg
@@ -60,6 +61,7 @@ The queue issued `report_back`. **Nothing on file says whether the 2026-04-17 ca
 - 2026-04-07: Kenneth cold template; Andrew replied in under 3 hours.
 - 2026-04-13: Call set for Fri 2026-04-17, 3pm. Outcome not recorded.
 - 2026-10-06: Entered from the connect queue (`li:andrew-youngberg`, report_back). SMIF Portfolio Manager role verified on SHU's own page. Held: nothing to report back on file. Nothing sent.
+- 2026-10-15 — Call-push re-engage (OUTCRY dispatch): close-the-loop draft now ends in a concrete call ask on his own Friday-afternoon window (Fri 10/23 or Fri 10/30, around 3). Older drafts retired, not deleted. Send 10-16 -> 10-15. Gate associate: SEND. Nothing sent.
 
 ## Notes
 - `pirate_overlap: true`. pirate's alumni log lists him (Guggenheim Securities NYC). Any Hall Street Fund speaker ask waits until this relationship has had its own touch, and never inside the same 4-week window.
@@ -84,7 +86,7 @@ The queue issued `report_back`. **Nothing on file says whether the 2026-04-17 ca
 
 - 2026-10-08: Reset draft written (extro), send Fri 10-09 after 3pm. Nothing sent.
 
-## 2026-10-10: LIVE SEND (extro-daily 10-06 retry). Supersedes the 10-08 draft. Send Fri 2026-10-16, after 3pm.
+## (retired 2026-10-15, superseded by the call-ask draft below) 2026-10-10: LIVE SEND (extro-daily 10-06 retry). Supersedes the 10-08 draft. Send Fri 2026-10-16, after 3pm.
 
 **Channel:** LinkedIn, the April thread. Fri 10-09 passed unsent. The Fed-model line is gone. The give is now the Merck thesis (profile fact `merck_thesis`: Kenneth wrote the thesis behind the fund's 200-share Merck position), which shows a former SMIF PM what the fund looks like today.
 
@@ -105,7 +107,7 @@ The queue issued `report_back`. **Nothing on file says whether the 2026-04-17 ca
 
 The 10-06 hold said "nothing to report back on file". The thread says more. Andrew answered the cold template in 2h37m ("always have time for a pirate"), **he** picked the slot (Fri 2026-04-17, 3pm) and gave his cell, and Kenneth confirmed at 19:03 on 04-13. Those are the last messages. No thank-you, no reschedule, nothing about the call. Whether the call happened is not on file. Either way the failed touch is the same one: **the message after the call was never sent.** 181 days silent on 2026-10-11. Kenneth's move.
 
-## Draft: LinkedIn, existing thread, send 2026-10-16
+## Draft (retired 2026-10-15, superseded by the call-ask draft below): LinkedIn, existing thread, send 2026-10-16
 
 > Hey Andrew, in April you set a Friday at 3 for me and I never followed up afterward. That's on me. Since then I was elected co-VP of the Hall Street Fund, the SMIF you were a Portfolio Manager in. What do you know now at Guggenheim Securities that you wish you'd known as a PM there? Happy to take a Friday afternoon whenever one works.
 
@@ -114,3 +116,25 @@ Works whether or not the 04-17 call happened. **Before sending, Kenneth answers 
 **If he replies:** book the Friday within 48 hours and send a thank-you the same day as the call. **If no reply in 10 business days:** one followup-t1 with new information, then stop.
 
 - 2026-10-12: Gone-quiet ledger. Close-the-loop drafted for 2026-10-16 (was held 10-06). Nothing sent.
+
+## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-10-15)
+
+**Channel:** LinkedIn, the April thread. Kenneth sends by hand.
+**Last real exchange on file:** 2026-04-13 19:03, Kenneth: "That works perfectly, looking forward to speaking with you" (Andrew had set Fri 2026-04-17, 3pm). Nothing after; whether the call happened is not on file, so the draft does not claim it.
+
+```
+Hey Andrew,
+
+In April you set a Friday at 3 for me, and I never followed up afterward. That's on me.
+
+Since then I was elected co-VP of the Hall Street Fund, the SMIF you were a Portfolio Manager in. You said Friday afternoons work best: could I call you for 10 minutes Fri 10/23 or Fri 10/30 around 3, on what from running the fund carried over to Guggenheim Securities?
+
+Kenneth
+```
+
+*Length (len(), 2026-10-15):* 380 characters, 72 words.
+*Gate, 2026-10-15 (score.py --level associate): MASS 32 / SIGNAL 84 / boilerplate 0% / SEND.*
+
+**Follow-up:** None. Silent 21 days after it actually goes out = stop. No Hall Street Fund speaker ask inside 4 weeks (pirate_overlap).
+Call days are his stated Friday-afternoon window, not the Tue/Wed/Thu table. If it goes out after 10-20, move to the next two Fridays. Optional swap if Kenneth confirms the April call happened: second sentence becomes the one thing Andrew said.
+After sending: `py -3 bin/network/mark_sent.py andrew-youngberg` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).

@@ -10,9 +10,9 @@ how_kenneth_knows: "LinkedIn 1st-degree since 2026-01-14 (Kenneth's export). Nev
 status: cold
 sourced: 2026-10-01
 first_touch: ""
-planned_first_touch: 2026-10-14
+planned_first_touch: 2026-11-02
 last_touch: ""
-next_touch: 2026-10-14
+next_touch: 2026-11-02
 priority: medium
 pirate_overlap: false
 email: ""
@@ -23,6 +23,7 @@ channel_source: "Kenneth's own LinkedIn data export, Connections.csv (Complete_L
 source_urls:
   - https://api.brokercheck.finra.org/search/individual/7149361?wt=json
   - https://www.linkedin.com/in/sergio-ferreira-91581314a
+crm: st
 ---
 
 # Sergio Ferreira
@@ -43,8 +44,9 @@ A first-year associate has no gate to guard and recent recruiting memory. Kennet
 ## Touchpoints
 - 2026-01-14: LinkedIn 1st-degree connection. Never messaged.
 - 2026-10-01: Sourced (export identity + FINRA currency). Draft staged 2026-10-14 (`connect/drafts/2026-10-01.md` has the queue; this one is in the 10-01 brief and below).
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 11/5 or Tue 11/10). Old draft retired, not deleted. Send 2026-10-14 -> 2026-11-02. Gate: SEND. Nothing sent.
 
-## Draft: LinkedIn message, send 2026-10-14
+## Draft (retired 2026-10-15, superseded by the call-ask draft below): LinkedIn message, send 2026-10-14
 
 Gate `--level associate`: 363 ch / 66 w, MASS 10.0, SIGNAL 73.8, SEND.
 
@@ -53,6 +55,22 @@ Gate `--level associate`: 363 ch / 66 w, MASS 10.0, SIGNAL 73.8, SEND.
 > Kenneth Lionel, Math Finance '29, Seton Hall
 
 Follow-up: none for 4 weeks. Read and silent by 2026-11-11 -> park to 2027-01.
+
+## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-11-02)
+
+```
+Hey Sergio, you joined TD Securities in February as an equity research associate. I built a three-statement model, DCF and comps on Li Auto for a Point72 case and pitched it as a Buy. I'm a Seton Hall sophomore in Math Finance. Could we talk for 10 minutes by phone Thu 11/5 or Tue 11/10 about how much of an associate's week is the model versus calls and writing?
+```
+
+*Length (len(), 2026-10-15):* 364 characters, 69 words.
+
+*Gate (score.py --level associate, 2026-10-15):* MASS 32 / SIGNAL 94 / boilerplate 0% / SEND.
+
+Call days are tied to send date 2026-11-02. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Seat is from the export; FINRA confirms TD Securities registration (2026-02-09), not the research seat. Never name a coverage sector.
+
+**Follow-up:** No follow-up for 4 weeks after it goes out; park if still silent.
 
 ## Notes
 - FINRA proves registration at TD Securities, not the research seat. The draft names the firm and "sell-side associate", nothing narrower. Coverage sector unknown; do not invent one.

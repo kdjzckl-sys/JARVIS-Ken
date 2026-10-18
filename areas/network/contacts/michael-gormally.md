@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-07-28
 first_touch: ""
-planned_first_touch: 2026-08-17
+planned_first_touch: 2026-10-26
 last_touch: ""
-next_touch: 2026-09-05
+next_touch: 2026-10-26
 priority: high
 pirate_overlap: false
 email: ""
@@ -32,6 +32,7 @@ source_urls:
 headline: "From PGIM's portfolio-analyst team to the HY book"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-10-08"
+crm: st
 ---
 
 # Michael Gormally
@@ -84,8 +85,9 @@ more in 2027 than he is today.
 - 2026-08-06 — **Seat re-verified, UNCHANGED.** `pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally` retrieved; bio reads verbatim *"Michael Gormally is an Executive Director and portfolio manager and trader for PGIM Credit's U.S. High Yield Bond Team"* (joined 2014, prior BNY Mellon credit analyst). **The draft asserts what this page says, out loud, to the person the page is about — so this was the highest-consequence page-state claim in the CRM, and it holds.** No "as of" date is published, so re-verify again before any 2027 touch.
 - 2026-08-17 — **Seat re-verified UNCHANGED, pre-send (today's scheduled first touch).** `pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally` fetched. Bio reads verbatim: **"Credit Executive Director and Portfolio Manager and Trader"** — exact match to file's recorded seat. Hook expiry declared "page-state, no date" — this fetch is the check. Draft stands: 292 ch, channel LinkedIn, `Prerequisites to send: NONE`. Kenneth can send today.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR fund docs name him as PM, no email. pgim.com is JS-only / 403 to fetch; firstname.lastname@pgim.com media contacts seen only in search snippets, not first-party confirmed.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/29 or Wed 11/4). Old draft retired, not deleted. Send 2026-09-05 -> 2026-10-26. Gate: SEND. Nothing sent.
 
-## Draft — first touch (LinkedIn connection note, send 2026-08-17)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-08-17)
 
 **Channel:** LinkedIn connection request with note. **283 characters** (limit 300) — re-counted from the file bytes 2026-08-24; this file previously recorded 292, which was never derived.
 
@@ -121,6 +123,26 @@ contact.
 meeting attached. That is a fair trade for a cold approach to a sitting PM. A
 15-minute call as a first ask here would have been a bad trade and is
 deliberately not in this draft.
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-26)
+
+**Channel:** LinkedIn connection note; profile resolved by hand from name + firm. Kenneth sends it by hand.
+
+```
+Hey Michael, you ran PGIM's High Yield portfolio-analyst team and oversaw its trading tools before taking the PM-and-trader seat on that book. Seton Hall sophomore, studying Math Finance. What does the trader see that the analyst didn't? A 10-minute phone call Thu 10/29 or Wed 11/4 would cover it.
+```
+
+*Length (len(), 2026-10-15):* 298 characters, 47 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level vp, 2026-10-15):* MASS 25 / SIGNAL 84 / boilerplate 0% scored alone, 8% across this pass's 27-draft batch / SEND. The COST note is the 10-minute call ask itself, which is the point of this rewrite.
+
+Call days are tied to send date 2026-10-26. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** No profile URL (channel unspecified): find 'Michael Gormally' + PGIM by hand. Re-check his PGIM bio on send day (the note restates it). Do not mention the PGIM sophomore externship; do not assert Newark. ken-dsouza (PGIM Quantitative Solutions) is scheduled 10-19 by another fork.
+
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
+
+After sending: `py -3 bin/network/mark_sent.py michael-gormally`. A reply or booked call: `py -3 bin/network/mark_reply.py michael-gormally [--booked]`.
 
 ## Follow-up trigger
 
@@ -167,7 +189,7 @@ third unprompted message.
   verification. Rolling it a fourth time is the mechanism that produced 145
   contacts and zero sends. It stays overdue until it is sent or dropped.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** From PGIM's portfolio-analyst team to the HY book
 

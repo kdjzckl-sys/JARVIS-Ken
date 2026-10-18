@@ -293,7 +293,7 @@
   .arch td.lvl,.arch td.uw{white-space:nowrap}
   .bf th{letter-spacing:.02em}
 
-  /* ================= ADDITIONS (The Journey, Unity x Seton Hall, 2026-11-04) =================
+  /* ================= ADDITIONS (The Journey, Unity x Seton Hall, 2026-11-09) =================
      Used only by journey-sponsor / journey-students. Every class is j- prefixed so the
      Markets and LA decks render exactly as before. */
   .j-hook{font-family:'Poppins',sans-serif;font-weight:600;font-size:15pt;line-height:1.3;color:var(--ink)}
@@ -388,6 +388,37 @@
   .j-mast{padding:12px 58px 14px}
   .j-mast img{height:100px}
   .j-close img{height:100px;flex:none;margin:-8px 0}
+
+  /* journey-sponsor p4 "How Sponsorship Works" strip + p5 benefit matrix (added 2026-10-16) */
+  .j-steps ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:10px}
+  .j-steps li{border-top:4px solid var(--yellow);padding-top:8px}
+  .j-steps li b{display:block;font-family:'Poppins',sans-serif;font-weight:800;font-size:15pt;line-height:1;color:var(--gold)}
+  .j-steps li span{display:block;font-size:8.8pt;line-height:1.45;color:var(--ink);margin-top:6px}
+
+  .j-matrix{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
+  .j-matrix th,.j-matrix td{text-align:center;vertical-align:middle;padding:4px 5px;font-size:8.2pt;line-height:1.3;color:var(--body)}
+  .j-matrix th.b,.j-matrix td.b{width:2.7in;text-align:left;padding-left:0}
+  .j-matrix td.b{color:var(--ink);font-weight:500}
+  .j-matrix thead th{padding:8px 5px 7px;background:var(--cream);border-top:4px solid var(--yellow)}
+  .j-matrix thead th.b{background:none;border-top:0}
+  .j-matrix thead th span{display:block;font-family:'Poppins',sans-serif;font-weight:700;font-size:8pt;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink)}
+  .j-matrix thead th b{display:block;font-family:'Poppins',sans-serif;font-weight:800;font-size:14pt;color:var(--ink);margin-top:2px}
+  .j-matrix thead th.lead{background:var(--ink)}
+  .j-matrix thead th.lead span{color:#fff}
+  .j-matrix thead th.lead b{color:var(--yellow)}
+  .j-matrix tbody td{border-bottom:1px solid var(--line)}
+  .j-matrix tbody td.lead{background:var(--cream-soft);color:var(--ink);font-weight:600}
+  .j-matrix tr.grp td{text-align:left;padding:9px 0 3px;font-family:'Poppins',sans-serif;font-weight:700;font-size:7.6pt;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border-bottom:2px solid var(--ink);background:none}
+  .j-matrix i{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle}
+  .j-matrix i.y{background:var(--gold)}
+  .j-matrix i.n{width:10px;height:2px;border-radius:1px;background:#C9C9C9}
+
+  .j-fit{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:9px}
+  .j-fit>div{border-left:3px solid var(--yellow);padding-left:10px}
+  .j-fit b{font-family:'Poppins',sans-serif;font-weight:700;font-size:9pt;color:var(--ink)}
+  .j-fit p{font-size:8.2pt;line-height:1.45;color:var(--body);margin-top:3px}
 
 </style>
 </head>
@@ -665,6 +696,81 @@
 
   <div class="spacer"></div>
   <div class="dash"></div>
+  <div class="band band-cream j-steps" style="padding-top:18px;padding-bottom:20px">
+    <div class="eyebrow-dk" style="color:var(--gold)">How Sponsorship Works</div>
+    <ol>
+      <li><b>01</b><span>Choose a level. The full benefit breakdown is on the next page.</span></li>
+      <li><b>02</b><span>Confirm with Unity in a short partner agreement.</span></li>
+      <li><b>03</b><span>Send logo files and the names of your representatives.</span></li>
+      <li><b>04</b><span>Join students at Seton Hall on Wednesday, November 4.</span></li>
+    </ol>
+  </div>
+  <div class="dash"></div>
+  <div class="foot"><span>Unity &times; Seton Hall University &mdash; The Journey &middot; Sponsorship Opportunity</span><span>4</span></div>
+</section>
+
+<!-- ==================== PAGE 5 - WHAT EACH LEVEL INCLUDES ====================
+     Added 2026-10-16 at Kenneth's ask ("more details on what each tier entails"). Every cell
+     restates a page-4 benefit EXCEPT two proposals, which are not in Unity's source copy and
+     need John's sign-off (README, "Open before sending"): the representative counts, and
+     inheriting event-communications recognition up to Presenting. -->
+<section class="page">
+  <div class="runhead">
+    <div class="center"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjExIDEwLjUgMTc0IDY3IiB3aWR0aD0iMTc0IiBoZWlnaHQ9IjY3IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9InVuaXR5IHdvcmRtYXJrIj4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMiwxMikiPgogICAgPHBhdGggZmlsbD0iIzEwMTAxNCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTAxLjU3LDQuNzhDMTAxLjQzLDQuOTYgMTAxLjQ4LDYuNDggMTAxLjQ3LDYuNzlDMTAxLjQsOC44NSAxMDEuNDUsMTAuOTIgMTAxLjQ1LDEyLjk4QzEwMS40NSwxMy4yOSAxMDEuNDgsMTUuMzMgMTAxLjM4LDE1LjQ0QzEwMS4wMiwxNS42NiAxMDAuNDgsMTUuNTYgMTAwLjA3LDE1LjU2TDk3LjE3LDE1LjU2Qzk2Ljc2LDE1LjU2IDk2LjEzLDE1LjQzIDk1LjgsMTUuN0M5NS41OCwxNS45MyA5NS42NiwxNi44NyA5NS42NiwxNy4yTDk1LjY2LDIxLjQxQzk1LjY2LDIxLjczIDk1LjU3LDIyLjc4IDk1Ljc4LDIzLjAxQzk2LjEzLDIzLjI1IDk2LjY2LDIzLjE1IDk3LjA3LDIzLjE1TDk5Ljk4LDIzLjE1QzEwMC4zNiwyMy4xNSAxMDAuOTcsMjMuMDMgMTAxLjI5LDIzLjI1QzEwMS41NSwyMy41MyAxMDEuNDMsMjQuNDkgMTAxLjQzLDI0Ljg4TDEwMS40MywyOS4zOEwxMDEuNDMsMzYuOTdMMTAxLjQ3LDM5LjVMMTAxLjQ3LDM5Ljk3TDEwMS42Miw0MC44MUwxMDEuNjIsNDEuMjhMMTAyLDQyLjc4QzEwMi4yMSw0My41IDEwMi41NCw0NC4xNyAxMDIuODUsNDQuODRDMTAzLjEzLDQ1LjQ2IDEwMy42MSw0Ni4wMiAxMDQuMDQsNDYuNTNDMTA1LjgsNDguNjUgMTA4LjM1LDQ5LjU5IDExMC45NCw1MC4xM0wxMTEuMzIsNTAuMTNMMTEyLjQ0LDUwLjMyQzExMi45Niw1MC4zOSAxMTQuNzksNTAuMzMgMTE1LjM1LDUwLjI4TDExNS43Miw1MC4yNUwxMTYuNDcsNTAuMkwxMTYuNzUsNTAuMTZMMTE3LjQxLDUwLjE2TDExOC42Myw0OS45M0wxMjAuNSw0OS40OUMxMjAuOTUsNDkuMzYgMTIxLjgyLDQ5LjI2IDEyMi4xMSw0OC44N0MxMjIuMjMsNDguNCAxMjEuOTksNDcuNTkgMTIxLjk2LDQ3LjA5QzEyMS45LDQ2LjM2IDEyMS44NSw0NS40NSAxMjEuNjcsNDQuNzVMMTIxLjY3LDQ0LjI4TDEyMS41MSw0My4xNUMxMjEuNDEsNDIuNzYgMTIxLjU1LDQxLjg1IDEyMS4yNSw0MS41NUMxMjAuOTQsNDEuNDQgMTE5LjE5LDQxLjk3IDExOC43Miw0Mi4wM0wxMTcuNSw0Mi4wM0MxMTUuODIsNDIuMjUgMTE0LjA0LDQyLjM3IDExMi41Myw0MS41MUMxMTEuNDUsNDAuODggMTEwLjksMzkuNzEgMTEwLjYxLDM4LjU2TDExMC41NywzOC4wOUwxMTAuNTQsMzcuODFMMTEwLjUzLDM2LjU5TDExMC41MiwyNy42OUwxMTAuNTIsMjQuNDFDMTEwLjUyLDI0LjA2IDExMC40LDIzLjUxIDExMC42NiwyMy4yNEMxMTAuOTEsMjMuMDMgMTEyLjE1LDIzLjE1IDExMi41MywyMy4xNUwxMTcuODgsMjMuMTVDMTE4LjI4LDIzLjE1IDExOS44NiwyMy4yNyAxMjAuMTEsMjMuMDFMMTIwLjExLDIyLjczQzEyMC4xNywyMi4yNCAxMjAuMTcsMjEuNzEgMTIwLjE3LDIxLjIzTDEyMC4xNywxNy44NUMxMjAuMTcsMTcuMTYgMTIwLjI5LDE2LjM1IDEyMC4wNSwxNS43QzExOS43OSwxNS40MyAxMTguMjgsMTUuNTYgMTE3Ljg4LDE1LjU2TDExMi4zNSwxNS41NkMxMTEuOTEsMTUuNTYgMTEwLjcsMTUuNjkgMTEwLjQxLDE1LjQyQzExMC4yNiwxNS4yNCAxMTAuMzIsMTMuNiAxMTAuMzIsMTMuMjZMMTEwLjMyLDcuMTdDMTEwLjMyLDYuNjggMTEwLjQ2LDUuMDUgMTEwLjE0LDQuNzNDMTA5LjkzLDQuNTcgMTA4LjY0LDQuNjcgMTA4LjMyLDQuNjdMMTAzLjQ0LDQuNjdDMTAzLjA4LDQuNjcgMTAxLjc5LDQuNTYgMTAxLjU3LDQuNzhaTTQ5LjI4LDE5LjExQzQ5LjAzLDE5LjAzIDQ5LjE0LDE4LjQ1IDQ5LjE0LDE4LjIzQzQ5LjE0LDE3Ljg5IDQ5LjAxLDE1Ljg1IDQ4Ljg4LDE1LjdDNDguNTEsMTUuNDIgNDcuNSwxNS41NiA0Ny4wMywxNS41Nkw0Mi4zNCwxNS41NkM0MS45MywxNS41NiA0MC43MSwxNS40MyA0MC40NCwxNS43QzQwLjIxLDE2LjExIDQwLjMzLDE3LjUgNDAuMzMsMTguMDRMNDAuMzMsMjMuNjZMNDAuMzMsNDIuMTJMNDAuMzMsNDcuMjhDNDAuMzMsNDcuOTEgNDAuMTgsNDguOTggNDAuNDYsNDkuNTNDNDAuNzIsNDkuNzkgNDIuMDUsNDkuNjcgNDIuNDQsNDkuNjdMNDcuNSw0OS42N0M0Ny44OSw0OS42NyA0OSw0OS43OSA0OS4yOCw0OS41MUM0OS41Nyw0OS4wNSA0OS40Miw0OC4yOCA0OS40Miw0Ny43NUw0OS40Miw0My41M0w0OS40MiwzMy44OEM0OS40MiwzMS45OCA0OS4xOCwyOS43NiA0OS44MiwyNy45N0w1MC4zNywyNi43NkM1MC41LDI2LjQ4IDUwLjcyLDI2LjI0IDUwLjkxLDI2LjAxQzUyLjM4LDI0LjEgNTQuOSwyMy4yMyA1Ny4yNCwyMy4zNEw1Ny45LDIzLjM0QzU5LjQsMjMuNjEgNTkuNjUsMjMuNzcgNjAuOTksMjQuMzhDNjEuMiwyNC40OCA2MS4zNywyNC42OCA2MS41NSwyNC44MkM2Mi44NSwyNS43OSA2My40NiwyNy4zMyA2My44NSwyOC44Mkw2My45LDI5LjQ3TDYzLjksMjkuODVDNjQuMDIsMzEuMiA2My45NiwzMi42MSA2My45NiwzMy45N0w2My45Niw0NC4xOUw2My45Niw0OC4xMkM2My45Niw0OC4zNSA2My45Nyw0OS4zOSA2NC4xLDQ5LjUzQzY0LjYsNDkuODEgNjUuNjYsNDkuNjcgNjYuMjQsNDkuNjdMNzAuOTMsNDkuNjdDNzEuNDUsNDkuNjcgNzIuNDUsNDkuOCA3Mi44OSw0OS41N0M3My4yNCw0OS4zIDczLjEyLDQ2Ljk3IDczLjEyLDQ2LjQzTDczLjEyLDM3LjE2TDczLjEyLDMzLjEzQzczLjEyLDMxLjE2IDczLjE4LDI5LjE4IDczLjA0LDI3LjIyTDczLjA0LDI2LjM4QzcyLjk0LDI1LjgzIDcyLjg5LDI1LjIzIDcyLjczLDI0LjY5QzcyLjA0LDIyLjMxIDcxLjI1LDIwLjM2IDY5LjQzLDE4LjU1QzY4LjgsMTcuOTQgNjcuOTcsMTcuMTggNjcuMTgsMTYuOEM2Ni42OCwxNi41NyA2Ni4xOSwxNi4yNSA2NS42OCwxNi4wNEM2NC44NywxNS43MiA2NC4wNywxNS40OSA2My4yNCwxNS4yN0M2MS41OCwxNC44MiA1OS44MiwxNC43NiA1OC4wOSwxNC45QzU2LjY0LDE1LjAzIDU1LjIzLDE1LjQ2IDUzLjg3LDE1Ljk1QzUzLjE4LDE2LjIgNTIuNTUsMTYuNjUgNTEuOSwxNi45OEM1MS4yNCwxNy4zMiA1MC41OCwxNy45OCA1MC4wMywxOC40OEM0OS44LDE4LjY5IDQ5LjYyLDE5LjExIDQ5LjI4LDE5LjExWk0wLjIyLDE1LjdDMC4wMywxNS45IDAuMTIsMTYuMzcgMC4xMiwxNi42M0wwLjEyLDE5LjE2TDAuMTIsMjkuMTlMMC4xMiwzNC45MUMwLjEyLDM1LjYyIDAuMTEsMzYuMzUgMC4xNywzNy4wNkwwLjIsMzcuNDRMMC4yLDM4TDAuNDEsMzkuMDNDMC41NSwzOS44OCAwLjg3LDQwLjc2IDEuMTgsNDEuNTZDMS40MSw0Mi4xNCAxLjc1LDQyLjY5IDIuMDIsNDMuMjVMMi40Niw0My45TDIuOTIsNDQuNTZDNC4wOSw0Ni4yNSA2LjE3LDQ3Ljg5IDguMDUsNDguNjVDOS4xNiw0OS4xIDEwLjIzLDQ5LjYxIDExLjQyLDQ5Ljg1QzEzLjIyLDUwLjIyIDE0Ljk4LDUwLjM2IDE2Ljg1LDUwLjMyTDE3LjcsNTAuMzJDMjAuOTcsNDkuOTUgMjQuMTUsNDkuMDQgMjYuNzksNDYuOTZDMjcuNDMsNDYuNDUgMjguMDcsNDUuOTMgMjguNiw0NS4zMUMzMC41Niw0My4wNSAzMS44Miw0MC4yMSAzMi4wOCwzNy4yNUMzMi4yMSwzNS43IDMyLjE0LDM0LjEyIDMyLjE0LDMyLjU3QzMyLjE0LDMwLjU0IDMyLjE5LDI4LjUgMzIuMTIsMjYuNDdDMzIuMDMsMjMuODMgMzIuMTIsMjEuMTYgMzIuMTIsMTguNTFDMzIuMTIsMTguMDggMzIuMjEsMTUuOTIgMzIuMDEsMTUuN0MzMS42MiwxNS40MSAzMC40OCwxNS41NiAyOS45NywxNS41NkwyNS4xLDE1LjU2QzI0LjYsMTUuNTYgMjMuNTUsMTUuNDIgMjMuMTYsMTUuN0MyMi45NCwxNS45MyAyMy4wNywxNy4wNCAyMy4wNywxNy4zOEwyMy4wNywyMS45OEwyMy4wNywzMS40NEMyMy4wNywzNC41MSAyMy4zNywzNi4yOCAyMS44NiwzOS4wM0MyMS41NiwzOS41NiAyMS4wNyw0MC4wMyAyMC42LDQwLjRDMTcuODgsNDIuNTQgMTMuOTEsNDIuNTMgMTEuMzMsNDAuMTZDMTAuMTgsMzkuMSA5LjYyLDM3LjU3IDkuMjcsMzYuMTNMOS4yNywzNC4wNkM5LjE5LDI5LjUxIDkuMjMsMjQuOTQgOS4yMywyMC4zOEw5LjIzLDE2LjkyQzkuMjMsMTYuNjQgOS4zLDE1Ljg5IDkuMTIsMTUuN0M4LjgxLDE1LjQyIDcuNTUsMTUuNTYgNy4xMSwxNS41NkwyLjA1LDE1LjU2QzEuNjEsMTUuNTYgMC41NCwxNS40MyAwLjIyLDE1LjdaTTgwLjQ4LDE1LjY5QzgwLjI0LDE1Ljk0IDgwLjM0LDE3LjI5IDgwLjM0LDE3LjY3TDgwLjM0LDIzLjE5TDgwLjM0LDQyLjU5TDgwLjM0LDQ3LjU2QzgwLjM0LDQ3Ljk5IDgwLjIzLDQ5LjE2IDgwLjQ4LDQ5LjQ4QzgwLjgsNDkuNzkgODIuMDEsNDkuNjcgODIuNDUsNDkuNjdMODcuNDIsNDkuNjdDODcuODcsNDkuNjcgODksNDkuOCA4OS4zNCw0OS41M0M4OS41Niw0OS4yOSA4OS40Nyw0Ny45NCA4OS40Nyw0Ny41Nkw4OS40Nyw0Mi4xMkw4OS40NywyMi40NEw4OS40NywxNy40OEM4OS40NywxNy4xIDg5LjU3LDE1Ljk2IDg5LjM0LDE1LjdDODkuMDMsMTUuNDIgODcuNjgsMTUuNTYgODcuMjMsMTUuNTZMODIuNTUsMTUuNTZDODEuOTIsMTUuNTYgODEuMDUsMTUuNCA4MC40OCwxNS42OVpNMTI0LjIyLDE1LjdDMTI0LjE2LDE2LjA4IDEyNC44NSwxNy41IDEyNS4wMywxNy45NUwxMjcuMjgsMjMuMzhMMTMwLjEyLDMwLjMyTDEzMS40MywzMy41TDEzMS45NiwzNC43MkwxMzMuNDksMzguNDdDMTM0LjE2LDQwLjI0IDEzNSw0MS45NCAxMzUuNjUsNDMuNzJDMTM2LjE3LDQ1LjE0IDEzNi44OCw0Ni41OSAxMzcuNDMsNDguMDNDMTM3LjY0LDQ4LjU2IDEzNy45NCw0OS4wNiAxMzguMDYsNDkuNjJDMTM4LjE2LDUwLjA4IDEzNy42LDUxLjIyIDEzNy40Myw1MS42OEMxMzYuNzYsNTMuNDQgMTM1LjIxLDU1LjMzIDEzMy40Myw1Ni4wM0MxMzEuOTcsNTYuNjEgMTMwLjYsNTYuNjggMTI5LjAzLDU2LjUxQzEyOC40Nyw1Ni40NSAxMjYuOCw1NS44IDEyNi40LDU1Ljg3QzEyNi4wOSw1Ni4xMSAxMjUuOTgsNTcuMzYgMTI1LjkzLDU3Ljc3TDEyNS45Myw1OC4wNUwxMjUuNjEsNTkuODRMMTI1LjQxLDYxLjQzQzEyNS4yOSw2MS44NyAxMjUuMTQsNjIuNTcgMTI1LjI2LDYzLjAyQzEyNS40OSw2My4zMiAxMjYuMjMsNjMuNTIgMTI2LjU5LDYzLjY1QzEyNy42NSw2NC4wMiAxMjguNjYsNjQuMjUgMTI5Ljc4LDY0LjM5QzEzMy42OSw2NC45IDEzOC4wMyw2NC4wNyAxNDEuMDIsNjEuMzlDMTQxLjQ4LDYwLjk4IDE0MS45Nyw2MC42IDE0Mi4zNSw2MC4xMkMxNDIuNzgsNTkuNTYgMTQzLjMzLDU5LjA1IDE0My42Nyw1OC40M0MxNDQuMDIsNTcuNzkgMTQ0LjUxLDU3LjIyIDE0NC44LDU2LjU2TDE0NS40NSw1NS4yNEMxNDYuMDgsNTMuNyAxNDYuNzksNTIuMjEgMTQ3LjM2LDUwLjY1QzE0Ny44NCw0OS4zNiAxNDguNDcsNDguMTEgMTQ4Ljk2LDQ2LjgxQzE0OS40LDQ1LjY0IDE0OS45OCw0NC41MSAxNTAuNDMsNDMuMzRDMTUxLjQ5LDQwLjU2IDE1Mi43MywzNy44NiAxNTMuODMsMzUuMUwxNTUuMTQsMzEuOTFMMTU1LjQ5LDMxLjE2TDE1Ni43NCwyOC4wN0wxNTcuNTUsMjYuMTlDMTU4LjQxLDIzLjg1IDE1OS40OSwyMS41OCAxNjAuNCwxOS4yNkMxNjAuNjMsMTguNjggMTYxLjc4LDE2LjIxIDE2MS43NywxNS43OUwxNjEuNTUsMTUuNTlDMTYxLjA3LDE1LjQ1IDE2MC4wMiwxNS41NiAxNTkuNDgsMTUuNTZMMTU0LjI0LDE1LjU2QzE1My42NSwxNS41NiAxNTIuMzgsMTUuNDMgMTUxLjg5LDE1LjY2QzE1MS42LDE1LjkyIDE1MS4zMSwxNi45OCAxNTEuMTcsMTcuMzhMMTQ5Ljg3LDIxLjA0TDE0OC45NSwyMy41N0wxNDYuMTIsMzEuNjNMMTQ1LjMsMzMuODhMMTQzLjcsMzguMzhDMTQzLjYsMzguNjkgMTQzLjMsMzkuODggMTQyLjk5LDM5LjkyQzE0Mi43OCwzOS44NyAxNDIuNDYsMzguNzQgMTQyLjM3LDM4LjQ3QzE0MS44NywzNi45OSAxNDEuMjUsMzUuNTYgMTQwLjc4LDM0LjA2QzE0MC4zMiwzMi42MiAxMzkuNzEsMzEuMTkgMTM5LjIxLDI5Ljc1TDEzNS45NSwyMC42NkwxMzQuNjMsMTcuMDFDMTM0LjUyLDE2LjcgMTM0LjMsMTUuODUgMTM0LjA5LDE1LjY2QzEzMy40NywxNS40MSAxMzIuNDIsMTUuNTYgMTMxLjc0LDE1LjU2TDEyNi41OSwxNS41NkMxMjYuMTgsMTUuNTYgMTI0LjQ1LDE1LjQ0IDEyNC4yMiwxNS43WiIvPgogICAgPHBhdGggZmlsbD0iI0ZGRDMwMCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNzkuNjM4LDQuNjM0YTUuMjgsNS4yOCAwIDEsMCAxMC41NiwwYTUuMjgsNS4yOCAwIDEsMCAtMTAuNTYsMFpNMTYxLjY1Miw0NS4xMDhhNS4yOCw1LjI4IDAgMSwwIDEwLjU2LDBhNS4yOCw1LjI4IDAgMSwwIC0xMC41NiwwWiIvPgogIDwvZz4KPC9zdmc+Cg==" alt="Unity Trendsetters"></div>
+    <div class="eyebrow">What Each Level Includes</div>
+  </div>
+  <div class="dash"></div>
+
+  <div class="band" style="padding-top:22px;padding-bottom:14px">
+    <h2>What Each Level Includes</h2>
+    <p class="small" style="margin-top:6px">Every level puts your company in the room with students. Higher levels put your name on the morning.</p>
+
+    <table class="j-matrix">
+      <thead>
+        <tr>
+          <th class="b"></th>
+          <th class="lead"><span>Presenting</span><b>$25,000</b></th>
+          <th><span>Premier</span><b>$15,000</b></th>
+          <th><span>Leadership</span><b>$10,000</b></th>
+          <th><span>Opportunity</span><b>$5,000</b></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="grp"><td colspan="5">Name &amp; Recognition</td></tr>
+        <tr><td class="b">&ldquo;Presented by [Company]&rdquo; event designation</td><td class="lead"><i class="y"></i></td><td><i class="n"></i></td><td><i class="n"></i></td><td><i class="n"></i></td></tr>
+        <tr><td class="b">Logo on approved invitations</td><td class="lead">Lead placement</td><td><i class="n"></i></td><td><i class="n"></i></td><td><i class="n"></i></td></tr>
+        <tr><td class="b">Logo on event signage and presentation materials</td><td class="lead">Lead placement</td><td>Prominent</td><td>Included</td><td><i class="n"></i></td></tr>
+        <tr><td class="b">Logo on the sponsor recognition slide</td><td class="lead"><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td></tr>
+        <tr><td class="b">Recognition in Unity&rsquo;s event communications</td><td class="lead">Dedicated acknowledgment</td><td>Dedicated acknowledgment</td><td>Thank-you recognition</td><td>Thank-you recognition</td></tr>
+
+        <tr class="grp"><td colspan="5">On Stage</td></tr>
+        <tr><td class="b">Recognition from the stage</td><td class="lead">Opening and closing remarks</td><td>Opening remarks</td><td>Verbal acknowledgment</td><td><i class="n"></i></td></tr>
+        <tr><td class="b">Brief sponsor welcome</td><td class="lead">Subject to program approval</td><td><i class="n"></i></td><td><i class="n"></i></td><td><i class="n"></i></td></tr>
+
+        <tr class="grp"><td colspan="5">Time With Students</td></tr>
+        <tr><td class="b">Company representatives at Connections &amp; Departure</td><td class="lead">Up to 4</td><td>Up to 3</td><td>Up to 2</td><td>1</td></tr>
+        <tr><td class="b">Share approved resources with students</td><td class="lead">Career and recruitment</td><td>Career</td><td><i class="n"></i></td><td><i class="n"></i></td></tr>
+
+        <tr class="grp"><td colspan="5">After The Event</td></tr>
+        <tr><td class="b">Post-event summary of attendance, programming and student feedback</td><td class="lead"><i class="y"></i></td><td><i class="n"></i></td><td><i class="n"></i></td><td><i class="n"></i></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="band" style="padding-top:4px;padding-bottom:14px">
+    <div class="eyebrow-dk">Which Level Fits</div>
+    <div class="j-fit">
+      <div><b>Presenting</b><p>Own the morning: your name on the event, your voice at the open, your recruiters in the room.</p></div>
+      <div><b>Premier</b><p>Early-career visibility at Seton Hall, with a direct line to students.</p></div>
+      <div><b>Leadership</b><p>Your name on the program and a team in the room for the close.</p></div>
+      <div><b>Opportunity</b><p>The entry point: the recognition slide and one representative.</p></div>
+    </div>
+    <p class="j-allnote">Representative counts are per sponsor and subject to room capacity. All benefits are subject to university approval
+      and final agreement. Executive panel participation is curated separately and is not a sponsorship benefit.</p>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="dash"></div>
   <div class="band band-dark" style="padding-top:20px;padding-bottom:20px">
     <div class="j-close">
       <div>
@@ -675,7 +781,7 @@
     </div>
   </div>
   <div class="dash"></div>
-  <div class="foot"><span>Unity &times; Seton Hall University &mdash; The Journey &middot; Sponsorship Opportunity</span><span>4</span></div>
+  <div class="foot"><span>Unity &times; Seton Hall University &mdash; The Journey &middot; Sponsorship Opportunity</span><span>5</span></div>
 </section>
 
 </body>

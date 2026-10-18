@@ -11,7 +11,7 @@ status: warm-dormant
 sourced: 2026-09-17
 first_touch: 2025-09-23
 last_touch: 2026-02-28
-next_touch: 2026-10-21  # Re-dated 2026-10-02 (gone-quiet ledger): yields 10-05 to chris-bracco.md (warmer, overdue, hook expires 10-31); 16 days behind him at the same house. 10-01 report-back draft unchanged.
+next_touch: 2026-10-15
 priority: high
 pirate_overlap: true
 email: ""
@@ -34,6 +34,7 @@ source_urls:
   - https://shupirates.com/sports/mens-cross-country/roster/ryan-mcneilly/3001
 headline: "Truist then, Santander sub-IG coverage now"
 queued_at: "2026-09-28"
+crm: st
 ---
 
 # Ryan Nuno McNeilly
@@ -123,7 +124,7 @@ the February ask verbatim.
 **Send Bracco first (2026-09-18). Send this on 2026-09-22 at the earliest**, and only as a lighter
 touch than the Bracco one.
 
-## Draft — REWRITE 2026-09-25. THIS IS THE LIVE SEND. Send 2026-10-05 (Monday).
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — REWRITE 2026-09-25. THIS IS THE LIVE SEND. Send 2026-10-05 (Monday).
 
 **Supersedes the 2026-09-18 draft below — do not send that one.** Two defects in the old text:
 
@@ -231,6 +232,7 @@ until **January 2027**, and the January re-approach should come from the Hall St
 - 2026-09-18 — Draft body re-verified, unchanged. One annotation corrected (it quoted a commitment the draft does not make). Date held at 2026-09-22 — second of three doors into 437 Madison, four days behind Bracco. **Dormant 202 days on Kenneth's own unanswered ask — 3.6x the 56-day ceiling.** Nothing sent.
 - 2026-09-25 — Gone-quiet audit: **class 2, sent / no reply past cadence** (Kenneth's 2026-02-28 check-in unanswered, 209 days) and the 09-22 re-engage also unsent. Draft REWRITTEN: "opens this month" dies 09-30; opener asserted a call the file says is unverifiable. 409 ch / 72 words by `len()`, `/pitch` SEND. Re-dated 2026-10-05. Nothing sent.
 - 2026-10-02 — Gone-quiet ledger: class (b) on the thread (his last reply 2025-10-06; Kenneth's 02-28 check-in unanswered). The 10-01 report-back has no advice on file to report, so it yields the 10-05 slot to Bracco, who actually spoke to Kenneth. Re-dated 10-05 -> **10-21**. Second re-date with no send (09-22 -> 10-05 -> 10-21); a third is not allowed: if not sent by 10-23, mark dormant until 2027-01. Nothing sent.
+- 2026-10-15 — Call-push re-engage (OUTCRY dispatch): in-thread draft ends in a 10-minute call ask (Tue 10/20 or Wed 10/21, after 4:30, his own stated window). Supersedes the 10-01 rewrite here and the connect/drafts 2026-10-01 text. Older drafts retired, not deleted. Send 10-21 -> 10-15 (first Santander door; Bracco 10-19, Bradley 10-28). Gate analyst: SEND. Nothing sent.
 
 ## Notes
 
@@ -246,7 +248,7 @@ until **January 2027**, and the January re-approach should come from the Hall St
   correcting by `pirate`; extro does not own it.
 - Kenneth gave Ryan `917-704-4995` and gave Chris Bracco `917-703-1115`. **Resolve which is live.**
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Truist then, Santander sub-IG coverage now
 
@@ -268,7 +270,7 @@ One question instead: what does sub-investment grade coverage actually do day to
 Kenneth
 ```
 
-## 2026-10-01: REPORT-BACK REWRITE. THIS SUPERSEDES THE 2026-09-25 DRAFT. Send 2026-10-05.
+## (retired 2026-10-15, superseded by the call-ask draft below) 2026-10-01: REPORT-BACK REWRITE. THIS SUPERSEDES THE 2026-09-25 DRAFT. Send 2026-10-05.
 
 **Why the 09-25 draft must not send:** it says *"I'm applying to the sophomore analyst program before its window closes in October."* `areas/career/roles/santander-cib-sophomore-summer-analyst.md` reads `status: watch`, `applied: ""`, `apply_url: ""`. No requisition exists and Kenneth has not applied. That is a claim about Kenneth the repo cannot back.
 
@@ -285,3 +287,25 @@ Kenneth
 - 2026-10-01: Connect-queue pass. 09-25 draft retired (unsourced "applying" clause). Report-back rewrite staged 2026-10-05. Nothing sent.
 
 - 2026-10-01 (pm): Report-back REDRAFTED in kenneth-t1 format ("Hey Ryan", 77 w, 10-min phone ask Tue-Thu). Live text: `areas/network/connect/drafts/2026-10-01.md` section `ryan-mcneilly`. It supersedes the 10-01 rewrite above. Gate analyst MASS 33 / SIGNAL 64. Send 2026-10-05. Nothing sent.
+
+## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-10-15)
+
+**Channel:** LinkedIn, existing thread (1st-degree since 2025-09-23). Never text.
+**Last real exchange on file:** 2025-10-06, Ryan: "Does tomorrow work for you ... Before 1 and after 4:30"; Kenneth: "I can do after 4:30." Whether that call happened is not on file, so the draft does not claim it. Kenneth's 2026-02-28 check-in is unanswered.
+
+```
+Hey Ryan,
+
+Last September I asked you about Truist without realizing you'd already moved on, and my February check-in came with no reason attached. I'm a Seton Hall sophomore now and co-VP of the Hall Street Fund.
+
+I'd like to hear how you landed in sub-investment grade coverage at Santander. Could I call you for 10 minutes Tue 10/20 or Wed 10/21, after 4:30?
+
+Kenneth
+```
+
+*Length (len(), 2026-10-15):* 370 characters, 65 words.
+*Gate, 2026-10-15 (score.py --level analyst): MASS 33 / SIGNAL 84 / boilerplate 0% / SEND.*
+Call days are tied to send date 2026-10-15. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+**Follow-up:** None. Third consecutive Kenneth send into this thread. Silent by 2026-11-18 = dormant until 2027-01.
+No application claim (no Santander requisition exists and Kenneth has not applied). Never mention Matthew McNeilly.
+After sending: `py -3 bin/network/mark_sent.py ryan-mcneilly` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).

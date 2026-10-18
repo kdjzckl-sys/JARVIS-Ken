@@ -18,13 +18,13 @@
 | 08 | Sat 10-24 | The closing-leak calculator | calculator | site patch applied |
 | 09 | Tue 10-27 | Issue 08, The 12% (late settlements) | read issue | issue live 10-20 |
 | 10 | Thu 10-29 | WEEKS results: the range from post 04's DMs | DM / call | **only if ≥3 answers**; else issue 07 alt angle |
-| 11 | Sat 10-31 | Free-call field note: what owners actually said, no names | free call | **only if ≥1 held call**; else issue 08 alt |
+| 11 | Sat 10-31 | Free-call field note: what owners actually said, no names | free call | **only if ≥1 held call**; else `li-op-write-your-day` (queued 10-16, os/auctus/inbound/posts/) |
 | 12 | Tue 11-03 | Issue 09, The 71% (agents' own AI tools) | read issue | issue live 10-27 |
 | 13 | Thu 11-05 | Issue 07, The $275 Million (wire fraud, BEC), moved from slot 07 | free call | issue live 10-13 |
-| 14 | Sat 11-07 | FinCEN/Fifth Circuit status (post 06 follow-up) | free call | only if there's news; else issue 09 alt |
+| 14 | Sat 11-07 | FinCEN/Fifth Circuit status (post 06 follow-up) | free call | only if there's news; else `li-op-hiring-an-ai-vendor` (queued 10-16) |
 | 15 | Tue 11-10 | Issue 10, The 5% | read issue | issue live 11-03 |
 | 16 | Thu 11-12 | Issue 11, The $10,936 (mortgage cost to originate). READY: os/auctus/inbound/posts/2026-11-12-li-bottleneck-11-the-10936.md. Send it to NYAMB contacts too | free call | issue ships 11-10 (in ISSUES, approved 10-07) |
-| 17 | Sat 11-14 | Calculator results: anonymized ranges, if people share them | calculator | only if there's data; else issue 10 alt |
+| 17 | Sat 11-14 | Calculator results: anonymized ranges, if people share them | calculator | only if there's data; else `li-op-five-star-filter` (queued 10-16; sources verified in the draft) |
 | 18 | Tue 11-17 | Issue 12, The 43,149 (NJ mortgage files withdrawn or closed incomplete, HMDA 2025). STAGED 10-08: bin/newsletter/staging/12-the-43149*; post queued as li-bottleneck-12-the-43149 | free call | Kenneth approves into ISSUES by 10-27 |
 | 19 | Thu 11-19 | Field note 2 / room recap | free call | conditional |
 | 20 | Sat 11-21 | Issue 11 alt angle | read issue | |

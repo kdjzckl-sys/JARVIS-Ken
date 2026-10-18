@@ -53,7 +53,9 @@ REPORTS = HERE / "reports"
 MIN_N = 5
 
 CHANNELS = {"linkedin-personal", "linkedin-company", "instagram", "x", "newsletter",
-            "site", "referral", "talk", "podcast", "search", "event", "other"}
+            "site", "referral", "talk", "podcast", "search", "event", "other",
+            # outbound sources of a booked call (C-Suite scoreboard, 2026-10-17)
+            "outbound-phone", "outbound-email", "outbound-linkedin", "network"}
 INBOUND_PREFIXES = ("inbound", "referral", "site", "newsletter", "content")
 
 

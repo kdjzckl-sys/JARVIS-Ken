@@ -2,7 +2,7 @@
 employer: Structured AI (getstructured)
 role: GTM Intern
 lane: sales
-status: unverified
+status: killed
 term: "stated: none (aggregator copy says internship; term not seen first-party)"
 class_years: "stated: none"
 eligible: unclear
@@ -22,7 +22,8 @@ packet: none
 cv_variant: SALES
 sourced: 2026-10-07
 applied: ""
-revisit: 2026-10-14
+revisit: ""
+kill_reason: "No first-party posting: YC jobs page (re-read 2026-10-07 and 2026-10-15) lists no intern seat; the GTM intern exists only on an aggregator. Do not re-source."
 ---
 
 # Structured AI — GTM Intern
@@ -39,3 +40,4 @@ Not checked; unverified.
 
 ## Log
 - 2026-10-07 — Lead from a web search (sales lane was empty). First-party check failed: ycombinator.com/companies/structured-ai/jobs lists only Founding Engineer + Founding Account Executive; getstructured.ai/careers 307; Ashby boards structured/getstructured/structured-ai return nothing. Entered `unverified`, no score. Revisit 10-14; kill if still not on a first-party page.
+- 2026-10-15 - Revisit actioned. YC company jobs page re-read: no intern role listed. Killed - lead never had a first-party source.

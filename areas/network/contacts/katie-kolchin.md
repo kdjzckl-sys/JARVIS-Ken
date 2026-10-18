@@ -10,9 +10,10 @@ how_met: cold
 status: cold
 sourced: 2026-07-31
 first_touch: ""
-planned_first_touch: 2026-10-06
+planned_first_touch: 2026-10-20
 last_touch: ""
-next_touch: 2026-10-06
+next_touch: 2026-10-20
+crm: st
 priority: high
 pirate_overlap: false
 email: ""
@@ -83,6 +84,7 @@ quarterly stays the current edition until roughly mid-October, which is the natu
 freshness window on this hook.
 
 ## Touchpoints
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). 09-30 draft retired, not deleted. Send 2026-10-06 -> 2026-10-20. Gate: REWRITE, md call ask HELD (levels.json unratified). Nothing sent.
 - 2026-09-30 — **CURRENCY CHECK: NEW-HOOK.** Seat unchanged. Two public events since the draft was staged, both retrieved: (1) **SIFMA press release 2026-08-17, 'SIFMA Comments on SEC Proposal to Rescind Rule 611'**, quoting her as 'Managing Director and Head of Equity and Options Market Structure'; the letter asks the SEC and FINRA for joint guidance that a broker may reasonably disconnect from a venue without presumptively violating best execution, before rescission takes effect, plus NBBO minimum-volume/accessibility thresholds. (2) **SEC Options Market Structure Roundtable, 2026-04-16**: panelist on Panel One, 'Facilitating Competition in a Quote Driven Market' (SEC agenda release 2026-04-02 via newsfilecorp). The staged 2Q26-statistics draft had a hard stop ~2026-10-10 (3Q26 quarterly) and is RETIRED. Replacement below, to the verified `research@sifma.org` inbox, NOT the guessed `kkolchin@` pattern the 09-28 Gmail draft used. Send 2026-10-06.
 - 2026-08-31 — **RE-DATED. Send moves 2026-08-19 → 2026-09-15; follow-up 09-23 → 10-20; park-date 11-02 → 11-30.** Twelve days overdue. **Body unchanged, but this is the one re-date today that cost something real.** The note cites SIFMA's 2Q26 Research Quarterly, which 3Q26 supersedes around mid-October: the original send had roughly eight weeks of hook runway, the new one has about four. **Hard stop now written into the draft — if this slips past ~2026-10-10 it must not be sent as written; rewrite the hook off the 3Q26 edition instead.** Character count re-derived with `len()` against file bytes today: **272**, matching the stored figure, 28 under the limit. No contact made.
 - 2026-08-26 — **CLASSIFIED `HELD` in the event-decay sweep — with a title drift that would have put a stale string in a live note.** ✅ **Hook verified live.** `sifma.org/research/statistics/research-quarterly-equity-and-related/` retrieved 2026-08-26: the most recent edition is still **2Q26, published 2026-07-16**, and **no 3Q26 report exists yet**. The draft's citation is current, and this file's ~2026-10-15 expiry estimate is holding exactly as written. ⚠ **Her title has gained a word since the source press release.** This file records *"Managing Director, Equity and Options Market Structure"* from SIFMA's 2025-06-26 release. `sifma.org/people/katie-kolchin`, retrieved 2026-08-26, prints **"Managing Director, Head of Equity & Options Market Structure"**, and her bio opens *"Katie Kolchin is Head of Equity & Options Market Structure at SIFMA."* **Not a seat move — a refinement, and upward.** Recorded rather than corrected in the draft, because the draft references her remit rather than asserting her title string (the reference-the-remit-not-the-title habit, working as designed). **If any future draft names her title, use the live string.** ⛔ `events.sifma.org/listed-options` returns **HTTP 404** — a surface worth knowing is dead before someone builds a conference hook on it. No contact made.
@@ -164,7 +166,7 @@ send a third unprompted message.
   organisations with different rosters. But both first touches are association plays
   of a similar shape, so they are spaced: Kolchin 08-19, Unger 08-24.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-09-30, superseded; guessed address, expired 2Q26 hook, never send) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Options ADV +27.3% vs equities +9.9% in 2Q26
 
@@ -185,7 +187,7 @@ Kenneth
 ```
 
 
-## Draft — REWRITE 2026-09-30 (NEW-HOOK). THIS IS THE LIVE SEND. Supersedes the 2Q26 drafts above.
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — REWRITE 2026-09-30 (NEW-HOOK). Was the live send. Supersedes the 2Q26 drafts above.
 
 **Network:** `s-and-t` / `md`. **Channel:** email to the verified inbox `research@sifma.org`, subject addressed to her (the personal address is a guessed pattern and is not used). **Send:** 2026-10-06 (Tue).
 
@@ -208,3 +210,32 @@ Kenneth
 **Follow-up trigger:** no reply by 2026-11-03 -> one bump: "Katie - narrower: does the NBBO minimum-size threshold in the letter matter more to the options side or the equity side?" Nothing by 2026-12-01 -> close.
 **House note:** `reid-noch` (TD) also carries a Rule 611 hook. Different house, no spacing rule, but do not send both the same day.
 **Kenneth: delete the 09-28 Gmail draft to kkolchin@sifma.org (guessed address, retired hook).**
+
+## Draft - call ask, email, 2026-10-15 (send 2026-10-20)
+
+THIS IS THE LIVE SEND. **To:** `research@sifma.org` (verified inbox; NOT the guessed `kkolchin@` pattern). Manual send: `st_line.py` will not queue it, because `email:` is empty and the pattern is held.
+
+**Subject:** For Katie Kolchin: disconnecting from venues after Rule 611
+
+Same hook as the 09-30 rewrite (SIFMA's 2026-08-17 Rule 611 release that quotes her; "the release that quotes you", not "your letter"; roundtable not used; no title asserted). The thin-or-expensive-venues question is now the call's topic. "Cold note, no mutual" dropped for kenneth-t1.
+
+```
+Hey Katie,
+
+SIFMA's August 17 Rule 611 letter, the release that quotes you, asks for guidance that a broker can disconnect from a venue without presumptively breaching best execution.
+
+I'm a Math Finance sophomore at Seton Hall, aiming at a markets seat.
+
+Could we speak for 10 minutes Tue 10/27 or Thu 10/29 about whether you'd expect brokers to drop the thin venues first or the expensive ones?
+
+Best regards,
+Kenneth Lionel
+```
+
+Signature block empty (st-emails.json signature would print the name twice).
+
+*Length (len(), 2026-10-15):* 426 characters, 72 words (greeting and sign-off included).
+
+*Gate (score.py --level md, 2026-10-15):* MASS 30 / SIGNAL 54 / boilerplate 0% (batch of 24 in this pass: 17%) / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.
+
+Call days are tied to send date 2026-10-20. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. Do not send the same day as `reid-noch.md` (also a Rule 611 hook). Follow-up: if no reply 7 business days after it actually goes out, the one NBBO-threshold bump above (no re-ask of the call); then stop. The absolute 11-03 / 12-01 dates above are retired (les-00051).

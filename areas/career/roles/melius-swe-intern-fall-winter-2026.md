@@ -7,6 +7,8 @@ term: Fall/Winter 2026
 class_years: "stated: none on class year. BUT a degree gate IS stated: \"Are pursuing a degree in CS (or equivalent)\". Also a demonstrated-artifact bar: \"have built something real: a side project people actually used, open source contributions, a previous internship where you shipped.\""
 eligible: unclear
 location: New York City — "In-person in NYC"
+seat: nyc
+seat_note: "In-person in NYC"
 opens: rolling
 closes: rolling
 date_confidence: stated
@@ -81,3 +83,4 @@ own logistics disqualify it.
   during his fall semester.** Degree gate and artifact gate both recorded explicitly.
   `revisit: 2027-04-01` — if Melius runs a Fall/Winter 2027 cycle it lands after he has more
   runway, but the semester conflict is structural and will likely recur.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (In-person in NYC).

@@ -7,6 +7,8 @@ term: Academic year 2026-27
 class_years: "2025 cycle stated: 'We generally prefer people with more than one year of school left, but have made exceptions in the past'"
 eligible: yes
 location: Remote / on-campus
+seat: remote
+seat_note: "remote / on-campus"
 opens: ""
 closes: ""
 date_confidence: estimated
@@ -25,7 +27,7 @@ resume_as_of: 2026-09-22
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-05
 applied: ""
-revisit: 2026-10-13
+revisit: 2026-10-29
 ---
 
 # Contrary (Contrary Capital) — Venture Partner
@@ -324,3 +326,5 @@ relationship.
   standing record on those outbound lanes is 0 sends) **and "live clients" in Q4** - supported by
   the resume's "sold on a build fee plus a monthly retainer", but a cold reader may hear a
   delivering book of business. **Flag carried to the next pass.**
+- 2026-10-15 - Overdue revisit actioned. Typeform ContraryVP2026 still returns HTTP 200 (JS-rendered, no close text readable by plain HTTP). No close stated anywhere first-party; packet stands. Revisit 10-29.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (remote / on-campus).

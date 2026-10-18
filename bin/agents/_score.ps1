@@ -34,6 +34,12 @@ $ErrorActionPreference = "Stop"
 # silently retuned. See bin/lib/usage-ledger.ps1.
 $LedgerLib = Join-Path (Split-Path -Parent $PSScriptRoot) "lib\usage-ledger.ps1"
 if (Test-Path $LedgerLib) { . $LedgerLib } else { Write-Host "WARN: usage-ledger.ps1 not found; scoring spend will NOT be ledgered." }
+# Neutral cwd for the self-contained scoring call (2026-10-15). See bin/lib/neutral-cwd.ps1.
+$NeutralCwdLib = Join-Path (Split-Path -Parent $PSScriptRoot) "lib\neutral-cwd.ps1"
+if (Test-Path $NeutralCwdLib) { . $NeutralCwdLib }
+# In-run spend caps for -IgnoreBudget runner calls (2026-10-15). See bin/lib/spend-guard.ps1.
+$SpendGuardLib = Join-Path (Split-Path -Parent $PSScriptRoot) "lib\spend-guard.ps1"
+if (Test-Path $SpendGuardLib) { . $SpendGuardLib }
 
 $RepoRoot          = $global:JarvisRepoRoot
 $RubricPath        = Join-Path $RepoRoot ".claude\scoring\$Agent.md"
@@ -84,10 +90,20 @@ $brief
 # Pipe via stdin — scoring prompts embed the full rubric + brief and easily
 # exceed Windows' 32KB command-line cap when passed as -p argument.
 $tempFile = [System.IO.Path]::GetTempFileName()
-Push-Location $RepoRoot
+# Neutral cwd (2026-10-15, ANVIL). This prompt is self-contained (rubric + brief
+# inline), so starting at the repo root only added the project CLAUDE.md + .mcp.json
+# tool definitions to every call: $0.299 vs $0.131 per-call floor
+# (docs/jarvis-usage-control.md). Same model (no --model either way), same prompt,
+# same JSON envelope. Project hooks don't load there, so the scorer is also denied
+# the exec/write tools a text grader never needs. Falls back to the repo root.
+$scoreCwd = if (Get-Command Get-NeutralCwd -ErrorAction SilentlyContinue) { Get-NeutralCwd } else { $null }
+if (-not $scoreCwd) { $scoreCwd = $RepoRoot }
+$scoreDenyAlso = if ($global:JarvisNeutralCwdDeny) { $global:JarvisNeutralCwdDeny } else { @('Bash', 'PowerShell', 'Write', 'Edit', 'NotebookEdit') }
+$scoreDeny = if (Get-Command Get-FleetDenyArg -ErrorAction SilentlyContinue) { Get-FleetDenyArg -Also $scoreDenyAlso } else { (@($scoreDenyAlso) + @('mcp__claude_ai_Higgsfield', 'mcp__claude_ai_Higgsfield__*')) -join ',' }
+Push-Location $scoreCwd
 try {
     Set-Content -Path $tempFile -Value $scorePrompt -Encoding utf8
-    $scoreRaw = Get-Content -Raw $tempFile | & claude -p --output-format json --max-turns 5 --dangerously-skip-permissions --disallowedTools $(if (Get-Command Get-FleetDenyArg -ErrorAction SilentlyContinue) { Get-FleetDenyArg } else { 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*' }) 2>&1 | Out-String
+    $scoreRaw = Get-Content -Raw $tempFile | & claude -p --output-format json --max-turns 5 --dangerously-skip-permissions --disallowedTools $scoreDeny 2>&1 | Out-String
 } finally {
     Pop-Location
     Remove-Item $tempFile -Force -ErrorAction SilentlyContinue
@@ -109,7 +125,9 @@ try {
     }
     $resultText = $envelope.result
     # The scoring response is JSON-only per the prompt; try direct parse.
-    if ($resultText -match '\{.*\}') {
+    # [^{}] spans newlines. The old '\{.*\}' never matched pretty-printed JSON, so
+    # 9 of 10 paid calls 10-10..10-15 ended score_invalid (same regex as _autoresearch).
+    if ($resultText -match '\{[^{}]*"total"[^{}]*\}') {
         $jsonBlob = $Matches[0]
         $scoreJson = $jsonBlob | ConvertFrom-Json
     }
@@ -191,6 +209,24 @@ if ($RetryCount -ge $MaxRetries) {
     return
 }
 
+# Retry budget (2026-10-15). The retry runs -IgnoreBudget, so without a cap one
+# retry could spend anything. Cap = the agent's remaining DailyBudgetUsd, or $2
+# when it has none; skip the retry when its median run wouldn't fit. Checked
+# BEFORE the hint write so a skipped retry leaves no stale retry-hint.txt.
+$retryBudget = $null
+if (Get-Command Get-ScoreRetryBudget -ErrorAction SilentlyContinue) {
+    $retryBudget = Get-ScoreRetryBudget -Agent $Agent -UsageLog (Join-Path $RepoRoot "runtime\agent-usage.log")
+}
+if (-not $retryBudget -or -not $retryBudget.Afford) {
+    $capTxt = if ($retryBudget) { "cap=$($retryBudget.HeadroomUsd) median=$($retryBudget.MedianUsd)" } else { "cap=unknown (spend-guard.ps1 missing)" }
+    Add-Content -Path $AutoresearchLog -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=retry_unaffordable retry=$($RetryCount + 1) $capTxt" -Encoding utf8
+    $warnLine = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] ⚠️ $Agent shipped $BriefRelativePath at $total/20, retry skipped ($capTxt) - weakest: $weakest ($weakestReason)"
+    Add-Content -Path $InboxPath -Value $warnLine -Encoding utf8
+    if (Test-Path $RetryHintPath) { Remove-Item $RetryHintPath -Force }
+    Write-Host $warnLine
+    return
+}
+
 # Retry: write a hint file the runner reads on its next invocation, then
 # re-invoke the runner. The runner template includes a line that reads the
 # hint file if present.
@@ -206,7 +242,7 @@ Write-Host "$Agent scored $total/20 — retrying (attempt $($RetryCount + 1) of 
 # Re-invoke the runner. SkipScoring so this scorer doesn't recursively spawn;
 # we'll explicitly re-score below.
 $Runner = Join-Path $RepoRoot "bin\agents\_runner.ps1"
-& $Runner -Agent $Agent -IgnoreBudget -SkipScoring
+& $Runner -Agent $Agent -IgnoreBudget -SkipScoring -MaxBudgetUsd $retryBudget.HeadroomUsd
 
 # Find the newest brief the retry produced (it lands at a fresh timestamp).
 $AgentWikiDir = Join-Path $RepoRoot "JARVIS\wiki\raw\agents\$Agent"

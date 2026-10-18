@@ -11,7 +11,7 @@ apply_url: https://job-boards.greenhouse.io/xai/jobs/5255116007
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/xai-business-operations-intern-s2027.md
-generated: 2026-10-14
+generated: 2026-10-16
 review: pending
 reviewed_on: ""
 submitted: ""

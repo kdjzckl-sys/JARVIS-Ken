@@ -41,9 +41,16 @@ Always offer two dated slots. Never "let me know". **Slots are Friday or Saturda
 | "We tried ChatGPT." | Defend AI. | "What did you try it on?" The answer is usually a chat window with no hook into their systems, which is exactly the gap. |
 | "Let me think about it / run it by my partner." | "No worries, get back to me." | "Makes sense. What would your partner need to see? Can we put 15 minutes on Friday or Saturday with both of you?" |
 
+## Free work, pilots and testimonials (policy, 2026-10-16)
+
+If they ask "can you do it free and we'll give you a testimonial":
+- **A free pilot only as a disclosed pilot with a written scope.** That means one workflow, an end date, what they provide and what you deliver, all agreed by email before any work starts. Never start a build unscoped, and never "throw together a demo" for them.
+- **A testimonial only with their written permission, and only for work that actually happened.** Quote them as they said it, with no edits that change the meaning. An unpaid demo or a pilot that never shipped is never "we worked together".
+- Say it plainly: "I can do a scoped pilot on one workflow, in writing, so we both know what done looks like. If it works and you want to say so publicly, that's your call."
+
 ## After the call (within the hour)
 
-- `python os/auctus/inbound/inbound.py update --firm "<firm>" --qualified yes|no` (and `--won 2500` when the Diagnostic is paid).
+- `python os/auctus/inbound/inbound.py update --firm "<firm>" --qualified yes|no` (and `--won 2499` when the Diagnostic is paid).
 - lambo drafts the recap, and you send it.
 
 ## Rehearse first

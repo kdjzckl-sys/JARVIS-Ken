@@ -1,0 +1,70 @@
+# Alt. Ego C-Suite ledger: every open thread, with an owner
+
+On 2026-10-17 everything Kenneth had in flight on Alt. Ego was handed to the C-Suite (`CHARTER.md`). One row per thread. maybach keeps this file current through PRISM. Status words: **OPEN** · **IN FLIGHT** · **BLOCKED** (the blocker is named) · **KENNETH** (only his hands can do it) · **PARKED** (standing priority: no new features until a week hits 20 reveals) · **DONE**.
+
+Sources: `os/altego/HANDOFF-2026-10-16-landing-reels.md`, `os/altego/MEMORY.md`, `os/altego/routed/`, `areas/alt-ego/raise/brief.md`, plus git state of `Alt.-Ego-` read today.
+
+## Live state at hand-off (read 2026-10-17)
+
+- **Web beta:** live at www.alt-ego.org, deployed from `origin/beta/friends-2026-10-05` @ `ef44b13` (feedback emails to the team inbox). Sign-in is Google only. Keyless: the mentor runs on the scripted fallback.
+- **Funnel, last measured:** 42 views → 22 CTA → 15 starts → 6 completes (7 days to 10-07). Nothing newer is logged. **UNMEASURED since 10-07.**
+- **Instagram:** @altdotego, **0 reels posted**.
+- **Native app:** Capacitor `com.altego.app`, with `ios/` and `android/` present. Not shipping, held on the native-auth P1.
+- **Entity:** none on record.
+- **Box:** at stand-up, C: 9.9 GB free and RAM 0.3 GB. By 10-17 PM, **C: 0.11 GB free**, RAM 1.1 GB, pagefile allocated at **25 GB** (4.5 GB in use). Nothing that renders, builds or runs long until Kenneth restarts and frees C:.
+
+## Reveals + close rate (CEO / CMO)
+
+| # | Thread | Owner | Status | Next action |
+|---|---|---|---|---|
+| R1 | Simple landing v2 @ `0cdc35b` on `feat/landing-simple`, worktree `altego-wt/landing`. Unrendered, unpushed. | PRISM → Kenneth | BLOCKED (RAM + disk) | Restart, then PRISM render-checks with `probe.mjs --label simple-v2`, then Kenneth pushes `feat/landing-simple:beta/friends-2026-10-05` |
+| R2 | "About 10 minutes" on app entry vs ~25 min measured | ferrari (copy) → PRISM (edit) | OPEN | Kenneth times the test, then the claim is set to the real number or removed. A close-rate lever. |
+| R3 | "47 active members" hardcoded in live `/app` (2 hits), plus "House standing: 3rd of 12" | stark builds (in the A1 brief); PRISM verifies live | OPEN, due Tue 10-20 | Blocks the demo capture (C3) and every receipts or Brotherhood post |
+| R7 | **Direct invite waves: the critical path** (maybach). Wave 1 Mon 10-19, wave 2 Thu if under 6 reveals by Wed. | Kenneth sends; midas packs (Mon AM); ferrari reads `kenneth-ep110/120/130` | OPEN | If no wave has gone out by Tue 10-20, 20 reveals can't be reached |
+| S1 | Scoreboard #3 instrument is broken: `snapshot.mjs` `reelsPosted()` reads stores that don't exist, so it prints 0 forever. `/posted` writes `areas/content/altego/performance.jsonl`. | PRISM | OPEN, due Mon AM | Point it at the real store, return null when empty, write a 10-19 baseline `latest.json` before ep1 |
+| R4 | Close-rate drop-offs between intake start and reveal (6 birth abandons of 15 starts on 10-07) | ferrari | DONE (plan) | `week-2026-10-19/cmo-plan.md` §3. #1: make the time claim true (3 places), #2: abandoner recovery, #3: payoff preview. Phase indicator hard-codes "Mapped / Aligned" as done: check it on a phone. |
+| R5 | D1/D7 by cohort can't be queried yet | maybach → PRISM | OPEN | Confirm signup timestamps + per-day activity are queryable. YC/speedrun ask for it. |
+| R6 | Live carry attestation offers nobody (`HOUSE_MEMBERS = [You]` outside demo) | CTO (ANVIL) | OPEN | Fold into the App Store pass |
+
+## Reach (CMO / Content / Production)
+
+| # | Thread | Owner | Status | Next action |
+|---|---|---|---|---|
+| G1 | 10-day @altdotego reel test: ep1 `which-one`, `?via=altdotego-ep1`, 12:00 ET | Kenneth films + posts; midas packs; ferrari reads | KENNETH | Week calendar in the CMO plan. `/posted` after each one. |
+| G2 | `gym-split` "which one are you?" line is ~8px at feed scale | pagani | OPEN | Enlarge it if format A wins |
+| G3 | Founder episodes on Kenneth's PERSONAL account (3.09x, n=113) | ferrari → Kenneth | OPEN | One founder episode per week minimum |
+| G4 | Ferrari's competitor-decode queue (Mon/Thu loop) | ferrari | REDIRECTED 10-17 | Two CREATE lines inserted above the steer list: Mon = founder-episode script (G3), Thu = 72h ep1-ep3 read (G1). Decodes resume after. |
+| G5 | midas + pagani automation lockout: midas's newest brief is 07-28, so the 48h autoresearch gate stays locked, and pagani's watcher watches the same directory | ANVIL (route) | OPEN | Until it's fixed, every midas/pagani item is hand-dispatched by PRISM |
+
+## Capital (CSO)
+
+| # | Thread | Owner | Status | Next action |
+|---|---|---|---|---|
+| C1 | Claude Founder's Playbook: scrape it and map it to Alt. Ego (Kenneth, today) | bugatti | DONE 10-17 | `os/altego/vc-playbook/PLAYBOOK.md`, full text in `source/` (v2 + v3). Headline: it's a stage-gating guide, not a fundraising guide. Alt. Ego never cleared the Idea exit (0 discovery interviews on record). |
+| C2 | Pitch deck: none exists, and `/raise` has never been run | PRISM (assembles) | OUTLINE DONE | 12-slide outline with HAVE / MISSING per slide in PLAYBOOK §2. Deck v1 by Fri 10-24, blanks left blank. |
+| C3 | 2-min demo video (YC, speedrun and Embed all ask for one) | pagani EDL, Kenneth on camera | BLOCKED (R3/R6 + R1 live) | Concept + shot list DONE (ferrari 10-12). Don't capture until the fabricated states are gone. EDL Wed, cut Fri. |
+| C9 | Idea-exit gap: Sean Ellis question to every completer + 10 past-behavior interviews (completers and quitters) + D7/D30 targets and false-positive definition written down | bugatti drafts the script; Kenneth runs the interviews | OPEN | Playbook move #1. Feeds deck slides 2 and 6 and the reel hooks. |
+| C4 | Wave 0 programs: Z Fellows, Dorm Room Fund, Contrary. Planned to go out by 10-11. | Kenneth | **UNKNOWN** | Kenneth: did any go out? |
+| C5 | speedrun SR008 (priority window closes Nov 1), YC W27 (Nov 2), PearX W27, LAUNCH, Founders Inc | bugatti drafts; Kenneth submits | KENNETH (speedrun) | speedrun is open through Nov 1 (verified 10-17) and the residency is **Feb 1 to Apr 16, 2027, in SF**, so the gate is a **leave-of-absence GO/NO-GO**, unanswered since 10-11. YC W27 deadline: Nov 2, 8pm PT. |
+| C6 | Tier-A fund emails (13), wave 2 after D7 exists | bugatti | BLOCKED (R5 + traction) | Hold until the reveal numbers exist |
+| C7 | Entity: DE C-corp + 83(b), triggered by the first program yes, money, or paying user | Kenneth (`/board`) | KENNETH | CPA list at `os/altego/entity/formation-questions.md` |
+| C8 | Keyless mentor | stark → ultron (ANVIL) | OPEN | **Claude for Startups is CLOSED** (cohort full, 10-17), and its $100K comes only through partner VCs. Money was never the gate: the gate is the /api/llm P1 (requireAuth plus a limiter keyed on `req.auth.sub`), then a separate capped first-party key. Route it to ANVIL with A1. |
+
+## App Store (CTO / CISO / Eng Research, all at ANVIL)
+
+| # | Thread | Owner | Status | Next action |
+|---|---|---|---|---|
+| A1 | **App Store taste pass: "this is AI slop"** (Kenneth, today) | stark + vision + ultron | QUEUED at ANVIL. Not started: commit charge ~98%, stark mid-build. Kenneth ranks it against the Auctus TCPA/ingest gate + the Zag audit. | `os/altego/routed/2026-10-17-app-store-taste-pass.md` |
+| A2 | Account deletion missing. Blocks Apple 5.1.1(v) + Play review. Not built: stark died on the watchdog 10-12. Worktree `altego-wt/acctdel` @ `3225d8d` is clean (ANVIL, 10-17). | stark → ultron | OPEN | In A1, from the 10-12 brief |
+| A10 | **Sign in with Apple** is required alongside Google on iOS (Guideline 4.8, per ANVIL 10-17; vision confirms the current text) | stark → ultron | OPEN | Add to the native auth design next to A3 |
+| A3 | Native Google PKCE (deep link stores a raw `#access_token`) | stark → ultron | OPEN | Design at `os/altego/auth/2026-10-08-native-google-pkce-design.md` |
+| A4 | Privacy policy vs code, nutrition label, Data safety form | ultron | OPEN | From the 10-12 brief, Part B |
+| A5 | Age floor: 16 in privacy.html, no gate, and the positioning is 18+ self-development. Brotherhood UGC rules (Apple 1.2). | **Kenneth** (age call), then ultron | KENNETH | Kenneth picks 16 or 18+, then ultron gates the store rating + UGC |
+| A6 | Zag vendor audit gate | ultron | QUEUED | `routed/2026-10-16-zag-vendor-audit-gate.md` |
+| A7 | Motion vendor pre-clear + UI-library section | ultron / ANVIL | QUEUED | `routed/2026-10-16-ui-library-altego-section.md` |
+| A8 | Campus-NAT per-IP limiters | ultron | OPEN (low until email sign-in or the LLM key turns on) | `routed/2026-10-12-appstore-readiness-campus-nat.md` Part A |
+| A9 | Secrets pasted in chat on 10-04 (session, admin, Neon password) | Kenneth + ultron | KENNETH | Rotate before any public or store launch |
+
+## Parked by the standing priority (no new features until 20 reveals/week)
+
+Archetype × age job feed (`os/altego/job-feed/`), catalog expansion beyond the live Gym and Courses sheets, brand-books and showcase labs, older-user acquisition (25-40 career changers), LinkedIn page. None are killed. Each comes back after a week hits 20 reveals.

@@ -1,6 +1,7 @@
 ---
 name: Ben Blander
 network: s-and-t
+crm: st
 tier: md
 entry: sourced
 role: "Co-Founder, Radix Trading"
@@ -122,6 +123,7 @@ Send-relative, not dated (les-00020):
 
 - 2026-10-09 — Sourced by extro, small-firm-2027 derivs-prop pass. Seat, hook and hiring-say evidence re-fetched first-party. Connection note drafted, planned 2026-10-22. Nothing sent.
 - 2026-10-13 — Hoboken pass (geo check). **Not tagged, UNVERIFIED.** The file mentioned Hoboken only as a commute distance; Radix prints Chicago HQ and a One WTC office, and no self-published Hoboken location for him exists on any retrieved page. Distance line corrected (WTC is three PATH stops from Hoboken, not one). Nothing sent.
+- 2026-10-15 — Call-push check (OUTCRY dispatch): draft already asks for a 10-minute call on a named day that still reads correctly from send 2026-10-22; text unchanged. Send 2026-10-22 -> 2026-10-22. Gate: md call ask, HELD until Kenneth ratifies levels.json or sends with --no-gate. Nothing sent.
 
 ## Notes
 

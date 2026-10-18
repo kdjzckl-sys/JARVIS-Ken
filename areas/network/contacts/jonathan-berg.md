@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-23
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: 2026-10-26
 last_touch: ""
-next_touch: 2026-09-08
+next_touch: 2026-10-26
 priority: high
 pirate_overlap: false
 email: ""
@@ -33,6 +33,7 @@ source_urls:
   - https://www.crossingbridgefunds.com/team
   - https://reports.adviserinfo.sec.gov/reports/ADV/286594/PDF/286594.pdf
   - https://www.sec.gov/Archives/edgar/data/1141819/000089418921000864/crossingbridgenewfunds485a.htm
+crm: st
 ---
 
 # Jonathan Berg
@@ -165,7 +166,7 @@ Form ADV's own instructions confirm why no amount of digging would have worked:
 - **All three domains' contact pages publish zero email addresses.** Only
   **(914) 741-1515** and the street address. Fax, from the 2B: **(914) 206-4163.**
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-08)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-08)
 
 **Channel:** LinkedIn connection request with note, sent to the **retrieved** profile
 **`https://www.linkedin.com/in/jonberg/`**. **270 characters** (limit 300) — counted
@@ -214,6 +215,26 @@ and is deliberately absent.
 **Honesty check.** The note claims no mutual, no shared event and no school tie, and
 opens by naming itself cold. It does **not** claim Kenneth has read the fund's
 commentary, attended anything, or been referred by anyone. **Do not add a mutual.**
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-26)
+
+**Channel:** LinkedIn connection note to linkedin.com/in/jonberg/. Kenneth sends it by hand.
+
+```
+Hey Jonathan, your bio runs Bear Stearns, Merrill, Ellington, TCW, and you're still head trader at CrossingBridge. NJ student here, Math Finance at Seton Hall. Do you have 10 minutes by phone Thu 10/29 or Wed 11/4? I'd ask what a desk that traded through 2008 still does that newer desks don't.
+```
+
+*Length (len(), 2026-10-15):* 294 characters, 50 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level analyst, 2026-10-15):* MASS 25 / SIGNAL 84 / boilerplate 0% scored alone, 14% across this pass's 27-draft batch / SEND. The COST note is the 10-minute call ask itself, which is the point of this rewrite.
+
+Call days are tied to send date 2026-10-26. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Re-retrieve crossingbridgeadvisors.com/our-team/ on send morning (the note says he is still head trader). Never email jon@crossingbridge.com: that is the CFO, Jonathan Barkoe.
+
+**Follow-up:** The send-relative trigger already in this file stands (it counts from the actual send).
+
+After sending: `py -3 bin/network/mark_sent.py jonathan-berg`. A reply or booked call: `py -3 bin/network/mark_reply.py jonathan-berg [--booked]`.
 
 ## Follow-up trigger
 
@@ -289,6 +310,7 @@ Conner (`jconner@`) and Spencer Rolfe (`srolfe@`).
 
 - 2026-08-24 — ✅ **UNBLOCKED. Channel retrieved, draft written, staged 2026-09-08.** A dedicated sweep across Form ADV (CRD 286594), the ADV Part 2B supplements, FINRA BrokerCheck (all 132 name matches paginated), the funds' 485APOS, **EDGAR full-text across all 71 filings containing `crossingbridge.com`**, conference/podcast surfaces and all three firm contact pages **confirmed no individual email or direct dial exists for him anywhere** — and surfaced the **two-Jonathans trap** (`jon@crossingbridge.com` is the CFO, Jonathan Barkoe). The firm's `firstinitial+lastname` convention was **tested against EDGAR, not asserted**, and returned zero hits for every Berg variant. **The channel that did resolve is a LinkedIn profile URL returned by a public search-results page** — `https://www.linkedin.com/in/jonberg/`, titled *"Jonathan Berg - CrossingBridge Advisors, LLC | LinkedIn"* — reproduced across independent searches including one run directly by extro. **Retrieved, not inferred; no login, no scraping.** `blocked_by` cleared. Draft written at **270 characters**, counted before recording. No contact.
 - 2026-08-23 — Sourced by extro from `crossingbridgeadvisors.com/our-team/` and confirmed independently on `crossingbridgefunds.com/team`, both retrieved first-party. All five gate fields pass. **Not staged — no retrievable channel.** No contact.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/29 or Wed 11/4). Old draft retired, not deleted. Send 2026-09-08 -> 2026-10-26. Gate: SEND. Nothing sent.
 
 ## Notes
 

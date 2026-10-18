@@ -1,6 +1,7 @@
 ---
 name: Cactus Raazi
 network: s-and-t
+crm: st
 tier: md
 entry: sourced
 role: CEO, Americas @ B2C2
@@ -68,7 +69,7 @@ Path, for the call: Goldman Sachs, Nomura, Tradeweb, a FinTech he founded and ex
 
 The only senior crypto-markets executive in the batch who works in New Jersey. A summer seat a mile from home removes the relocation question entirely. The trade: a local student who asks about the one thing Raazi wrote, not about B2C2's job board.
 
-## Draft — LinkedIn connection note (first touch)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — LinkedIn connection note (first touch)
 
 **Channel:** LinkedIn connection note. No personal email found; `jobs@b2c2.com` is a CV inbox, not a channel for this. Confirm the profile shows B2C2 CEO, Americas before sending.
 
@@ -81,6 +82,21 @@ The only senior crypto-markets executive in the batch who works in New Jersey. A
 > Hey Cactus, B2C2's US office at 101 Hudson is two PATH stops from me in Hoboken. I'm a sophomore at Seton Hall majoring in Mathematical Finance. How does the author of Price think about pricing a counterparty in crypto?
 
 219 characters by `len()` (recounted 2026-10-13 after the "one PATH stop" fix; was 218). Gate (`score.py --level md`, scored as a batch of 9 notes): MASS 18 / SIGNAL 84, SEND.
+
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-20)
+
+**Channel:** LinkedIn connection note, sent by hand. Same hook and sources as the retired draft above; the only change is the call ask (OUTCRY call push, 2026-10-15).
+
+```
+Hey Cactus, B2C2's US office at 101 Hudson is two PATH stops from me in Hoboken; I'm a Math Finance sophomore at Seton Hall. How does the author of Price think about pricing a counterparty in crypto? I'd value a 10-minute call on it, Tue 10/27 or Thu 10/29.
+```
+
+*Length (len(), 2026-10-15):* 257 characters, 49 words. Under the 300-character connection-note cap; no sign-off fits.
+
+*Gate (score.py --level md, 2026-10-15, scored as one batch of the lane's 22 LinkedIn notes / 2 emails):* MASS 40 / SIGNAL 54 / boilerplate 13% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. The only other flag is the "10 min" cliche (and, where listed, its 15-minute cost), which comes with kenneth-t1's own 10-minute phone ask and is kept on purpose.
+
+Call days are tied to send date 2026-10-20. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
 
 ## Follow-up trigger
 
@@ -103,6 +119,8 @@ The only senior crypto-markets executive in the batch who works in New Jersey. A
 
 - 2026-10-09 — Sourced by extro (OUTCRY small-firm-2027 dispatch, ai-trading cluster). Nothing sent.
 - 2026-10-13 — Hoboken pass (geo check). **Not tagged `geo: hoboken`:** B2C2's own team page prints Jersey City (101 Hudson Street, 07302), and Jersey City is outside the approved Hoboken scope. Logged as a Jersey City / Exchange Place candidate only. **Correction:** the note said B2C2 was "one PATH stop" from Hoboken. On the HOB-WTC line Newport sits between Hoboken and Exchange Place (Wikipedia, Exchange Place station infobox, retrieved 2026-10-13), so it is two stops. Note, Why-them and hook rewritten to "two PATH stops"; note recounted at 219 chars; the evidence line no longer attributes the distance to B2C2's page. "Kenneth's Hoboken apartment" changed to "where Kenneth lives" (memory.md records Hoboken residence, not housing type). Nothing sent.
+
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-10-20 -> 2026-10-20. Gate: REWRITE (md call ask; HELD until Kenneth ratifies levels.json or sends with --no-gate). Nothing sent.
 
 ## Notes
 

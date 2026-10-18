@@ -13,6 +13,7 @@ first_touch: ""
 planned_first_touch: 2026-10-19
 last_touch: ""
 next_touch: 2026-10-19
+crm: st
 priority: medium
 pirate_overlap: false
 email: ""
@@ -70,7 +71,7 @@ resolves (`/daniel-munro` returns the homepage). He has not entered. Re-check be
 **Christopher Nolan, CFA** (Managing Director, Equity Research) is also at Ladenburg: `md`,
 one-door rule, not entered.
 
-## Draft — first touch (LinkedIn connection note). Send 2026-10-19.
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note). Send 2026-10-19.
 
 **Channel:** LinkedIn connection note.
 **Length, `len()`-derived against the literal string below: 288 characters, 48 words.**
@@ -93,11 +94,12 @@ exists.
 
 ## Touchpoints
 - 2026-09-25 — Sourced from her own ladenburg.com bio (seat verbatim, LinkedIn link in the raw HTML). All five gate fields plus channel pass. Connection note drafted, 288 ch by `len()`. Staged 2026-10-19. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/22 or Tue 10/27). Both old drafts retired, not deleted. Send 2026-10-19 -> 2026-10-19. Gate: SEND (vp). Nothing sent.
 
 ## Notes
 - Series 7, 86 and 87; BS Lynn University; MBA University of Florida (same bio page). Do not use these in a message. They are context, not hooks.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below; pattern-only address, never send) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Intern in 2017 to Associate Director at Ladenburg
 
@@ -116,3 +118,17 @@ I'm a Seton Hall sophomore in Math Finance, roughly two years from applying for 
 
 Kenneth
 ```
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-19)
+
+Supersedes BOTH drafts above (the 09-25 LinkedIn note and the 09-28 pattern-address email). One channel: LinkedIn, URL from her own firm bio. Same hook (the intern-to-Associate-Director ladder on ladenburg.com/destiny-hance); the intern question is now the call's topic.
+
+```
+Hey Destiny, your Ladenburg bio reads intern in 2017, then associate, senior associate, VP, and now Associate Director covering medtech. I'm in my second year of Math Finance at Seton Hall. Could we talk for 10 minutes Thu 10/22 or Tue 10/27 about what the intern did that made the firm keep her?
+```
+
+*Length (len(), 2026-10-15):* 296 characters, 53 words.
+
+*Gate (score.py --level vp, 2026-10-15):* MASS 32 / SIGNAL 84 / boilerplate 0% (batch of 24 in this pass: 20%) / SEND.
+
+Call days are tied to send date 2026-10-19. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. Follow-up trigger above stands (21 days after the actual send, capped 2026-11-20, only if she accepted). The 2026-10-08 Gmail draft to the pattern address must not be sent; delete it.

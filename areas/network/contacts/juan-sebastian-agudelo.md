@@ -10,9 +10,9 @@ how_met: school
 status: cold
 sourced: 2026-07-28
 first_touch: ""
-planned_first_touch: 2026-09-21
+planned_first_touch: 2026-11-02
 last_touch: ""
-next_touch: 2026-09-21
+next_touch: 2026-11-02
 priority: medium
 pirate_overlap: true
 email: ""
@@ -32,6 +32,7 @@ source_urls:
 headline: "PGIM Private Alternatives, then capital raising"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-10-08"
+crm: st
 ---
 
 # Juan Sebastian Agudelo
@@ -86,7 +87,7 @@ time Agudelo's turn comes Kenneth should be able to open with something real
 from the earlier conversations. That converts the third cold touch into a warm
 one.
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-21)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-21)
 
 **Channel:** LinkedIn connection request with note. No profile URL was
 retrieved at sourcing (`linkedin: ""` in frontmatter) — the only verified
@@ -131,15 +132,29 @@ anyone at PGIM or Core Spaces, and does not mention Michael Gormally —
 raising that bridge on a cold first touch would read as using Agudelo as a
 means to a different end.
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-11-02)
+
+```
+Hey Juan Sebastian, the SHU Alumni Board page traces your path from PGIM Private Alternatives to capital raising at Core Spaces. I'm a Stillman sophomore in Math Finance. Any chance of a 10-minute call Thu 11/5 or Tue 11/10 on how allocators actually decide, seen from the raising side?
+```
+
+*Length (len(), 2026-10-15):* 286 characters, 49 words. Connection note limit 300.
+
+*Gate (score.py --level md, 2026-10-15):* MASS 30 / SIGNAL 54 / boilerplate 0% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.
+
+Call days are tied to send date 2026-11-02. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** md: HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. ALSO BLOCKED on Kenneth: the pirate overlap is open (Hall Street Fund speaker ask vs this 1:1 note; do not run both). Alumni Board sequence Reddy -> Kruse -> Agudelo still holds. No LinkedIn URL on file: name search, confirm Core Spaces + PGIM.
+
 ## Follow-up trigger
 
-**If he accepts but doesn't reply within two weeks of 2026-09-21**, send one DM:
+**If he accepts but doesn't reply within two weeks of the note actually going out**, send one DM:
 
 > Juan Sebastian — thanks for connecting. Making it concrete: what does capital raising actually teach you about how institutions decide to allocate that a trading seat wouldn't? And is the PGIM background why Core Spaces brought you in, or a separate thread entirely?
 
 **266 characters** — `len()`-derived against the literal string above.
 
-**If no accept within 4 weeks of 2026-09-21** — do not re-request. Next
+**If no accept within 4 weeks of the note going out** — do not re-request. Next
 touch no earlier than 12 weeks out, different hook.
 
 ## Touchpoints
@@ -147,6 +162,7 @@ touch no earlier than 12 weeks out, different hook.
 
 - 2026-09-15 — **First-touch draft written, 256 characters (`len()`-derived).** Channel resolved to LinkedIn name-search (no personal URL on file; SHU inbox is a routed fallback, not the send channel — same finding as `dean-curnutt.md`). One open prerequisite recorded: Kenneth must confirm extro leads before pirate on this contact (unresolved, unlike Reddy). No contact made, nothing sent. Staged send date unchanged (2026-09-21).
 - 2026-07-28 — Sourced by extro from the SHU Alumni Board roster. No contact yet. First touch staged for 2026-09-21.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 11/5 or Tue 11/10). Old draft retired, not deleted. Send 2026-09-21 -> 2026-11-02. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
 ## ⚠ pirate overlap — OPEN, not resolved
 
@@ -165,7 +181,7 @@ unlike Reddy, no decision has been logged yet.
   to Auctus's real-estate lane as well, but that is a much later conversation
   and should not appear anywhere near the first touch.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** PGIM Private Alternatives, then capital raising
 

@@ -1,6 +1,7 @@
 ---
 name: Peter Yianilos
 network: s-and-t
+crm: st
 tier: md
 entry: sourced
 role: Chief Investment Officer @ Edgestream Partners
@@ -67,7 +68,7 @@ A computer-science research path into running money, in New Jersey. Strength A: 
 
 The only Tier-A ML fund headquartered in New Jersey that this pass found. A summer seat in Princeton is commutable. The trade is thin, and the honest version of the ask carries it: a local Math Finance student asking whether the firm has ever taken an undergraduate.
 
-## Draft — LinkedIn connection note (first touch)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — LinkedIn connection note (first touch)
 
 **Channel:** LinkedIn connection note. No email found; `ir@edgestreamlp.com` is investor relations and is never a channel for this. Confirm the profile shows Edgestream CIO before sending.
 
@@ -80,6 +81,21 @@ The only Tier-A ML fund headquartered in New Jersey that this pass found. A summ
 > Hey Peter, a Princeton PhD under Robert Tarjan on hidden-state modeling, then an ML-driven fund in Princeton, is a route I'd like to understand. I'm a sophomore at Seton Hall majoring in Mathematical Finance, here in New Jersey. Has your firm ever taken an undergraduate for a summer?
 
 284 characters by `len()`. Gate (`score.py --level md`, scored as a batch of 9 notes): MASS 10 / SIGNAL 74, SEND.
+
+
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-10-28)
+
+**Channel:** LinkedIn connection note, sent by hand. Same hook and sources as the retired draft above; the only change is the call ask (OUTCRY call push, 2026-10-15).
+
+```
+Hey Peter, a Princeton PhD under Robert Tarjan on hidden-state modeling, then an ML-driven fund in Princeton, is a route I want to understand. I'm in my second year of Math Finance at Seton Hall. How did that research turn into a fund? Could I hear it by phone, Wed 11/4 or Thu 11/5, in 10 minutes?
+```
+
+*Length (len(), 2026-10-15):* 298 characters, 57 words. Under the 300-character connection-note cap; no sign-off fits.
+
+*Gate (score.py --level md, 2026-10-15, scored as one batch of the lane's 22 LinkedIn notes / 2 emails):* MASS 39 / SIGNAL 54 / boilerplate 11% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. The only other flag is the "10 min" cliche (and, where listed, its 15-minute cost), which comes with kenneth-t1's own 10-minute phone ask and is kept on purpose.
+
+Call days are tied to send date 2026-10-28. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
 
 ## Follow-up trigger
 
@@ -102,6 +118,8 @@ The only Tier-A ML fund headquartered in New Jersey that this pass found. A summ
 
 - 2026-10-09 — Sourced by extro (OUTCRY small-firm-2027 dispatch, ai-trading cluster). Nothing sent.
 - 2026-10-13 — Hoboken pass (geo check). **Not tagged, UNVERIFIED.** Hoboken appears here only as a distance reference. His Form ADV seat is at Edgestream, Princeton NJ (NYC office at 650 5th Ave), and no self-published Hoboken location exists. Nothing sent.
+
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-10-28 -> 2026-10-28. Gate: REWRITE (md call ask; HELD until Kenneth ratifies levels.json or sends with --no-gate). Nothing sent.
 
 ## Notes
 

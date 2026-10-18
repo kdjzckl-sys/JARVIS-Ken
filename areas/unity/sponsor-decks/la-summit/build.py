@@ -68,6 +68,9 @@ def board_html():
     return f'<ul class="grid">{cells}</ul>'
 
 
+# The sponsor deck gained p3, the benefits-by-level matrix, on 2026-10-16.
+PAGES = {"sponsor": 3, "student": 2}
+
 VARIANTS = {
     "sponsor": "Unity-LA-Summit-The-Journey-Sponsorship.pdf",
     "student": "Unity-LA-Summit-The-Journey-Students.pdf",
@@ -246,7 +249,7 @@ def build(variant):
         doc.close()
 
         want = ("Cormorant", "Poppins", "Inter")
-        ok = not res["problems"] and pages == 2 and all(any(w in f for f in embedded) for w in want)
+        ok = not res["problems"] and pages == PAGES[variant] and all(any(w in f for f in embedded) for w in want)
         if ok:
             shutil.copy(pdf, os.path.join(DOWNLOADS, VARIANTS[variant]))
             print(f"  OK -> Downloads/{VARIANTS[variant]}")

@@ -2,11 +2,13 @@
 employer: Maven Securities
 role: "Trader Summer Internship Chicago 2027"
 lane: s-and-t
-status: open
+status: killed
 term: "Summer 2027 (9 weeks, June start)"
 class_years: '"You must be a penultimate-year undergraduate or master''s student"'
 eligible: no
 location: "Chicago, IL"
+seat: out
+seat_note: "Chicago, IL"
 opens: 2026-08-05
 closes: ""
 date_confidence: stated
@@ -24,7 +26,8 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-09
 applied: ""
-revisit: 2027-08-01
+revisit: ""
+drop_reason: "location (Kenneth 10-16, NY only): seat is Chicago, IL"
 ---
 
 # Maven Securities — Trader Summer Internship Chicago 2027
@@ -48,3 +51,4 @@ None this pass. The small-firm-2027 run built packets only for the eligible-as-w
 ## Log
 
 - 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep (Greenhouse mavensecuritiesholdingltd 8051937, first-party; the Ashby 'maven' board is a different company). Score 31.
+- 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Chicago, IL per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.

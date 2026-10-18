@@ -7,6 +7,8 @@ term: "Apps deadline Jan 2nd 11:59pm; semi-final invitations Jan 9th, presentati
 class_years: "stated: none beyond the title \"2027 Undergraduate Stock Pitch Competition\". No school restriction stated; the page says Valiant wants to \"identify talented students across various universities\"."
 eligible: yes
 location: "Remote submission (2-page memo); finals in person in San Francisco, all expenses paid for the top 5"
+seat: remote
+seat_note: "remote memo; finals in SF only if selected"
 opens: ""                          # page: "Application Release September" (no day stated)
 closes: 2027-01-02
 date_confidence: stated
@@ -100,3 +102,4 @@ None in the CRM: no Valiant, Berkeley Investment Group or Tiger-lineage contact.
   Classified by the 10-11 Point72 precedent as **leans drop (buy-side equity research)**, and the
   call is left to Kenneth. Score 67 -> `watch`. `revisit: 2026-12-01`, one month before the
   deadline, as the go/no-go on writing a short over winter break. **Nothing registered.**
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (remote memo; finals in SF only if selected).

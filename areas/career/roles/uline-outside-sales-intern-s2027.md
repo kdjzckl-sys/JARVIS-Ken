@@ -7,6 +7,8 @@ term: Summer 2027
 class_years: "This full-time internship is open to college Sophomore and Junior-status students only."
 eligible: yes
 location: "Paramus, NJ (R265813); also New York City (R265815) and Garden City, NY (R265867)"
+seat: nyc
+seat_note: "apply to the New York City req R265815, not Paramus R265813"
 opens: ""
 closes: ""
 date_confidence: stated
@@ -39,3 +41,4 @@ None in CRM.
 
 ## Log
 - 2026-10-12 — sourced (hunter daily, lane sales), watch 69.
+- 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (apply to the New York City req R265815, not Paramus R265813).

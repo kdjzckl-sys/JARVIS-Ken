@@ -3,8 +3,27 @@
 import { useEffect, useRef } from "react";
 import type { ContactView } from "@/lib/network";
 import type { ReferralHit } from "@/lib/career-parse.mjs";
-import { Badge, SectionLabel } from "./ds";
+import { CRM_IDS, CRM_META, crmLabel, type CrmId } from "./crm";
+import { Badge, Button, Icon, SectionLabel } from "./ds";
 import { laneMeta } from "./lane";
+
+/** A CRM assignment request — the body of POST /api/network/crm. */
+export interface CrmAssignRequest {
+  slug: string;
+  /** `"unclassified"` holds the contact in no CRM on purpose. */
+  crm?: CrmId | "unclassified";
+  secondary?: CrmId[];
+  /** Delete Kenneth's override; the classifier answers again. */
+  clear?: boolean;
+}
+
+export const CRM_SOURCE_LABEL: Record<string, string> = {
+  override: "set by you",
+  field: "from the file's crm: field",
+  lane: "from the file's lane",
+  content: "inferred from role / firm",
+  none: "no rule could place it",
+};
 
 /**
  * The whole contact file, as a slide-over.
@@ -25,11 +44,18 @@ export function ContactDrawer({
   contact: c,
   hunter = [],
   onClose,
+  onAssign,
+  assignPending = false,
+  assignDisabled = false,
 }: {
   contact: ContactView | null;
   /** Roles hunter named this contact on. Empty for almost everyone. */
   hunter?: ReferralHit[];
   onClose: () => void;
+  onAssign?: (req: CrmAssignRequest) => void;
+  assignPending?: boolean;
+  /** The override store is unreadable — every reassign is refused server-side too. */
+  assignDisabled?: boolean;
 }) {
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
@@ -84,6 +110,10 @@ export function ContactDrawer({
         </header>
 
         <div className="mt-4 flex flex-wrap gap-1.5">
+          <Badge tone={c.crm.primary ? "accent" : "warn"}>CRM: {crmLabel(c.crm.primary)}</Badge>
+          {c.crm.secondary.map((s) => (
+            <Badge key={s}>also {CRM_META[s].label}</Badge>
+          ))}
           <Badge>{meta.label}</Badge>
           <Badge>{c.priority || "no"} priority</Badge>
           <Badge>{c.status || "no status"}</Badge>
@@ -99,6 +129,15 @@ export function ContactDrawer({
           <SectionLabel>Why them</SectionLabel>
           <p className="nx-body mt-1.5">{c.gate.whyThem || "—"}</p>
         </section>
+
+        {onAssign && (
+          <CrmSection
+            contact={c}
+            onAssign={onAssign}
+            pending={assignPending}
+            disabled={assignDisabled}
+          />
+        )}
 
         <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
           <Meta k="Sourced" v={c.sourced} />
@@ -224,6 +263,104 @@ export function ContactDrawer({
         )}
       </div>
     </div>
+  );
+}
+
+/**
+ * Which CRM this contact is in, why, and the controls to move it.
+ *
+ * Every control writes `crm-overrides.json` and nothing else. The contact file is
+ * extro's; extro writes `crm:` into it the next time it touches this contact,
+ * and the override keeps winning until it is cleared here.
+ */
+function CrmSection({
+  contact: c,
+  onAssign,
+  pending,
+  disabled,
+}: {
+  contact: ContactView;
+  onAssign: (req: CrmAssignRequest) => void;
+  pending: boolean;
+  disabled: boolean;
+}) {
+  const a = c.crm;
+  const off = pending || disabled;
+  const toggleSecondary = (id: CrmId) => {
+    const next = a.secondary.includes(id) ? a.secondary.filter((s) => s !== id) : [...a.secondary, id];
+    onAssign({ slug: c.slug, crm: a.primary ?? "unclassified", secondary: next });
+  };
+  return (
+    <section
+      className="mt-5 px-4 py-3"
+      style={{ border: "1px solid var(--nx-line)", borderRadius: "var(--nx-r)" }}
+      aria-label="CRM assignment"
+    >
+      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <SectionLabel>CRM</SectionLabel>
+        <span className="nx-h3">{crmLabel(a.primary)}</span>
+        <span className="nx-meta">· {CRM_SOURCE_LABEL[a.source] ?? a.source}</span>
+      </div>
+      <p className="nx-body mt-1">{a.reason}</p>
+      {a.source === "override" && a.classifier !== a.primary && (
+        <p className="nx-meta mt-1">
+          Without your override: {crmLabel(a.classifier)} — {a.classifierReason}
+        </p>
+      )}
+
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        <span className="nx-meta mr-1">Move to</span>
+        {CRM_IDS.map((id) => (
+          <Button
+            key={id}
+            size="sm"
+            variant="secondary"
+            disabled={off || a.primary === id}
+            aria-pressed={a.primary === id}
+            onClick={() => onAssign({ slug: c.slug, crm: id })}
+          >
+            {a.primary === id && <Icon name="check" className="!h-3 !w-3" />}
+            {CRM_META[id].label}
+          </Button>
+        ))}
+        {a.primary !== null && (
+          <Button size="sm" variant="ghost" disabled={off} onClick={() => onAssign({ slug: c.slug, crm: "unclassified" })}>
+            Hold unclassified
+          </Button>
+        )}
+        {a.source === "override" && (
+          <Button size="sm" variant="ghost" disabled={off} onClick={() => onAssign({ slug: c.slug, clear: true })}>
+            Clear override
+          </Button>
+        )}
+      </div>
+
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+        <span className="nx-meta mr-1">Also tag</span>
+        {CRM_IDS.filter((id) => id !== a.primary).map((id) => {
+          const on = a.secondary.includes(id);
+          return (
+            <Button
+              key={id}
+              size="sm"
+              variant="ghost"
+              disabled={off}
+              aria-pressed={on}
+              onClick={() => toggleSecondary(id)}
+              title={on ? `Remove the ${CRM_META[id].label} tag` : `Tag as also relevant to ${CRM_META[id].label}`}
+            >
+              {on && <Icon name="check" className="!h-3 !w-3" />}
+              {CRM_META[id].label}
+            </Button>
+          );
+        })}
+      </div>
+      <p className="nx-meta mt-2">
+        {disabled
+          ? "Reassigning is disabled: crm-overrides.json is unreadable."
+          : "Writes areas/network/crm-overrides.json only — this contact file is extro's and is never edited from here."}
+      </p>
+    </section>
   );
 }
 

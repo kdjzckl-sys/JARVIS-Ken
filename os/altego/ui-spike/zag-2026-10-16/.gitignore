@@ -1,0 +1,4 @@
+# Scratch copy of alt-ego-app.html (Alt. Ego source, Class A) and npm tree stay out of git.
+scratch/
+npm/node_modules/
+evidence/*.png

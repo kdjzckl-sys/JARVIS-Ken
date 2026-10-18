@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-10
 first_touch: ""
-planned_first_touch: 2026-09-28
+planned_first_touch: 2026-10-27
 last_touch: ""
-next_touch: 2026-09-28
+next_touch: 2026-10-27
 priority: high
 pirate_overlap: false
 email: pxk583@miami.edu
@@ -35,6 +35,7 @@ source_urls:
 headline: "Courant to Miami: the one thing to derive by hand"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Petter N. Kolm
@@ -87,7 +88,7 @@ page carries names and titles only.
 form, not a readable name. Confirm it is still live (a bounce is the only failure
 mode here, and it is harmless).
 
-## Draft — first touch (email, send 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (email, send 2026-09-28)
 
 **Length: ~165 words.** Not a LinkedIn note — the 300-character ceiling does not
 apply to email, and does not apply to post-accept messages either.
@@ -170,6 +171,7 @@ a question into a relationship.
 ## Touchpoints
 
 - 2026-09-10 — Sourced by extro. Found on the Society of Quantitative Analysts board roster; **the SQA title was found to be stale and was rejected.** Current seat established from Miami Herbert's own Finance faculty listing and confirmed by the University of Miami newsroom (05-19-2026). NYU Courant's own page independently corroborates the departure ("Ex-Program Director") and publishes the `@miami.edu` contact used here. All four sources retrieved and read as raw HTML this pass. All five gate fields pass. Email drafted, ~165 words, staged 2026-09-28, `Prerequisites: NONE`, `Hook expiry: 2026-12-05 (soft)`. No contact made.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-09-28 -> 2026-10-27. Gate: SEND. Nothing sent.
 
 ## Notes
 
@@ -179,7 +181,7 @@ a question into a relationship.
 - Do not assert a chaired professorship, a program directorship at Miami, or an endowed title. Miami Herbert's listing says "Professor Prof. Practice" and nothing more; the newsroom piece describes intent, not an appointed role.
 - Nothing from LinkedIn was used. No profile fetch was attempted.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Courant to Miami: the one thing to derive by hand
 
@@ -200,3 +202,36 @@ A one-line answer is complete.
 
 Kenneth
 ```
+
+## Draft - call ask, email, 2026-10-15 (send 2026-10-27)
+
+**Channel:** Email to pxk583@miami.edu (published on NYU Courant's team page), from Kenneth's Seton Hall address. Kenneth sends it by hand.
+
+**Subject:** Courant to Miami: the one thing to derive by hand
+
+```
+Professor Kolm,
+
+You ran Courant's Mathematics in Finance program for nearly two decades and now build quant finance at Miami Herbert. In May you told Miami's newsroom that "just because a tool can give you an answer, it does not mean you understand it."
+
+That's my problem as a Seton Hall Math Finance sophomore: I ship what I couldn't derive.
+
+Could I have 10 minutes Wed 11/4 or Thu 11/5 on the one thing an undergraduate should derive by hand?
+
+Best regards,
+Kenneth Lionel
+```
+
+Signature block empty (st-emails.json signature would print the name twice).
+
+*Length (len(), 2026-10-15):* 479 characters, 78 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level unknown, 2026-10-15):* MASS 25 / SIGNAL 61 / boilerplate 0% scored alone, 12% across this pass's 27-draft batch / SEND. The COST note is the 10-minute call ask itself, which is the point of this rewrite.
+
+Call days are tied to send date 2026-10-27. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** Moved to 10-27, not the scheduled 10-21: ken-dsouza (same SQA board) is scheduled 10-19, and this file's SQA rule forbids two SQA-board first touches in one calendar week. Salutation 'Professor Kolm' kept deliberately for an academic Kenneth has never met. Confirm pxk583@miami.edu is still live (NetID form). Not into finals (after 12-05 hold to January).
+
+**Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
+
+After sending: `py -3 bin/network/mark_sent.py petter-kolm`. A reply or booked call: `py -3 bin/network/mark_reply.py petter-kolm [--booked]`.

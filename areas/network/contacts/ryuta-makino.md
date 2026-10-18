@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-02
 first_touch: ""
-planned_first_touch: 2026-09-09
+planned_first_touch: 2026-10-26
 last_touch: ""
-next_touch: 2026-09-09
+next_touch: 2026-10-26
 priority: high
 pirate_overlap: false
 email: RMakino@gabelli.com
@@ -30,9 +30,10 @@ email_verified: ""
 source_urls:
   - https://gabelli.com/team/ryuta-makino/
   - https://gabelli.com/contact/
-headline: "Semis: the capex question"
+headline: "From an ARGA internship to Gabelli semis"
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
+crm: st
 ---
 
 # Ryuta Makino
@@ -72,7 +73,7 @@ address. Direct line also published there: (914) 921-8382 — do not call before
 an email has gone out. LinkedIn is the fallback, not the default, because a
 retrieved address exists.
 
-## Draft - first touch (personalized batch, 2026-09-22)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (personalized batch, 2026-09-22)
 
 **Subject:** Semis: the capex question
 
@@ -91,6 +92,39 @@ Seton Hall, Math Finance, class of 2029. I backtested a 12-month momentum screen
 ```
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
+
+## Draft - call ask, email, 2026-10-15 (send 2026-10-26)
+
+**Channel:** Email to RMakino@gabelli.com (his own gabelli.com page), from Kenneth's Seton Hall address. Kenneth sends it by hand.
+
+**Subject:** From an ARGA internship to Gabelli semis
+
+```
+Hey Ryuta,
+
+Your Gabelli page has you going from NYU economics and an internship at ARGA straight into a research seat covering semiconductors and software in 2022.
+
+That jump from undergrad into buy-side research is the one I'm trying to make as a Math Finance sophomore at Seton Hall.
+
+Could I call for 10 minutes Thu 10/29 or Wed 11/4 on what the ARGA internship taught you that the seat needed?
+
+Best regards,
+Kenneth Lionel
+```
+
+Signature block empty (st-emails.json signature would print the name twice).
+
+*Length (len(), 2026-10-15):* 428 characters, 69 words (body, greeting and sign-off excluded).
+
+*Gate (score.py --level analyst, 2026-10-15):* MASS 29 / SIGNAL 84 / boilerplate 0% scored alone, 22% across this pass's 27-draft batch / SEND. The COST note is the 10-minute call ask itself, which is the point of this rewrite.
+
+Call days are tied to send date 2026-10-26. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** RMakino@gabelli.com is published on his own page. Dropped from the old draft: 'CHIPS Act priced twice' (an inference about his work, not on file) and 'I backtested a 12-month momentum screen on the SOX' (a Kenneth claim not recorded anywhere; restore only if true). 'cum laude' deliberately omitted (les-00052). Headline/subject changed to match the new hook. michael-burgio stays blocked_by this file.
+
+**Follow-up:** The send-relative trigger already in this file stands (it counts from the actual send).
+
+After sending: `py -3 bin/network/mark_sent.py ryuta-makino`. A reply or booked call: `py -3 bin/network/mark_reply.py ryuta-makino [--booked]`.
 
 ## Follow-up trigger
 
@@ -112,6 +146,7 @@ conversion.
 - 2026-09-30 — Currency check (daily pass): STILL-CURRENT. FINRA BrokerCheck public API: CRD 7630880, Active, G.distributors, LLC (Rye), the Gabelli broker-dealer. Draft sends as written.
 
 - 2026-09-02 — Sourced by extro from his own gabelli.com team page (seat verbatim, email and phone published) and the firm contact page (Rye office address). All five gate fields pass. Email draft written, staged 2026-09-09, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/29 or Wed 11/4). Old draft retired, not deleted. Send 2026-09-09 -> 2026-10-26. Gate: SEND. Nothing sent.
 
 ## Notes
 

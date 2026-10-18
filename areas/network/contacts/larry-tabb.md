@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-31
 first_touch: ""
-planned_first_touch: 2026-09-29
+planned_first_touch: 2026-11-02
 last_touch: ""
-next_touch: 2026-09-29
+next_touch: 2026-11-02
 priority: medium
 pirate_overlap: false
 email: ""
@@ -32,6 +32,7 @@ source_urls:
 headline: "Liquidity gets liquidity, and the overnight session"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-10-08"
+crm: st
 ---
 
 # Larry Tabb
@@ -100,7 +101,7 @@ door into it.**
 `s-and-t` — 4 to 8 week minimum gap. One follow-up maximum, then park. Given the
 response odds, **park quickly and without sentiment.**
 
-## Draft — first touch (LinkedIn connection note, send 2026-09-29)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-09-29)
 
 **Channel:** LinkedIn connection request with note. **274 characters** (limit 300) —
 re-derived with `len()` against this file's own bytes on 2026-08-31. **The first figure
@@ -142,14 +143,28 @@ than demanding an analysis.
 article names, in the month the article gives. It does **not** claim Kenneth attended,
 read his research, or subscribes to anything. **Do not upgrade it.**
 
+## Draft - call ask, LinkedIn connection note, 2026-10-15 (send 2026-11-02)
+
+```
+Hey Larry, at FIA Global Cleared Markets in April you said "liquidity gets liquidity" about 24-hour trading. I'm a Stillman sophomore studying Math Finance. Could I call you for 10 minutes Thu 11/5 or Tue 11/10 on the market structure question: does a longer session spread volume or bunch it?
+```
+
+*Length (len(), 2026-10-15):* 293 characters, 50 words. Connection note limit 300.
+
+*Gate (score.py --level md, 2026-10-15):* MASS 30 / SIGNAL 54 / boilerplate 0% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate.
+
+Call days are tied to send date 2026-11-02. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+
+**Before sending:** md: HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. Seat is trade-press only and was UNVERIFIABLE for 2026 on 09-30: re-check before sending. The note names neither his firm nor his title; it quotes him.
+
 ## Follow-up trigger
 
-**If he accepts but has not replied by 2026-10-27** (4 weeks), send one DM (≤100 words),
+**If he accepts but has not replied 4 weeks after the note goes out**, send one DM (≤100 words),
 and only if the connection was accepted:
 
 > Larry — one follow-up, then I'll stop. Narrower: if 24-hour trading does spread volume, is the thing that breaks first the clearing side or the staffing side? Two words is a complete answer.
 
-**If no accept at all by 2026-11-10** — do not re-request, do not message, park him.
+**If no accept at all 6 weeks after it goes out** — do not re-request, do not message, park him.
 Re-open only on a real trigger: a Bloomberg Intelligence market-structure piece under his
 name that Kenneth has actually read, or a conference where both are present.
 
@@ -160,6 +175,7 @@ said, and do not convert it into a meeting ask.
 - 2026-09-30 — Currency check (daily pass): UNVERIFIABLE. No 2026 public source found for his Bloomberg Intelligence seat in one search. Re-check before send.
 
 - 2026-08-31 — Sourced by extro from a John Lothian News report of his 2026-04-10 FIA Global Cleared Markets remarks, retrieved and verified first-hand the same day. **Entered with an explicit verification limit: the seat string is trade press, not a firm bio page** — Bloomberg's own bio surface 403s to retrieval. The draft therefore never states his title and quotes him instead. The `@ltabb` X account seen in search listings was **not** confirmed (HTTP 402) and is not recorded as a channel. Draft written, staged 2026-09-29. No contact made.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 11/5 or Tue 11/10). Old draft retired, not deleted. Send 2026-09-29 -> 2026-11-02. Gate: REWRITE (HELD: md call ask). Nothing sent.
 
 ## Notes
 
@@ -172,7 +188,7 @@ said, and do not convert it into a meeting ask.
   retrievable before 2026-09-29, record the string. If the seat has moved, the quote
   hook still works — that is the advantage of quoting rather than titling.
 
-## Draft - first touch (volume batch, 2026-09-28)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - first touch (volume batch, 2026-09-28)
 
 **Subject:** Liquidity gets liquidity, and the overnight session
 

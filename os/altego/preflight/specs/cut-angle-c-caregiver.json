@@ -1,0 +1,40 @@
+{
+ "id": "cut-angle-c-caregiver",
+ "kind": "cut",
+ "account": "altdotego",
+ "title": "LEDGER #15 angle C caregiver (//steadyhand)",
+ "media": "os/altego/reels/2026-10-14-angle-c-caregiver/angle-c-caregiver_1080x1920.mp4",
+ "derive": {
+  "scene_mjs": "os/altego/reels/2026-10-14-angle-c-caregiver/build/scene.mjs",
+  "timeline_json": "os/altego/reels/2026-10-14-angle-c-caregiver/out/timeline.json"
+ },
+ "labels": {
+  "shows_product": false,
+  "format_sc": "meme",
+  "format_sr": "motion_graphic",
+  "text_style": "tiktok_native",
+  "human": "none",
+  "face_first_second": false,
+  "founder_on_camera": false,
+  "on_screen_text": true,
+  "trend_audio": false,
+  "audio_mode": "music_or_unknown",
+  "transition": "hard_cut",
+  "cta_sc": "link_in_bio",
+  "cta_sr": "other",
+  "text_place": "center",
+  "hook_sc": "meme_text",
+  "hook_type": "identity",
+  "caption": "Caregivers run out first. Not because they're weak.\nEveryone gets a yes. Nobody gets asked back.\nAgree or not?\nFree archetype read, link in bio. (//steadyhand)"
+ },
+ "house": {
+  "end_card": "link_in_bio",
+  "footage": "synthetic (CSS render + original synthesized audio)",
+  "cta_link": "bio",
+  "notes": [
+   "group-chat thread mock, then Caregiver + Martyr shadow cards and House end card; no real app capture",
+   "caption body from caption.md (the native-caption hook is frame 1, derived from scene.mjs)"
+  ]
+ },
+ "label_source": "labels declared by ferrari 2026-10-16 from build source + LEDGER rows 13-15 + caption.md; judgment calls, same vocab as the labs"
+}

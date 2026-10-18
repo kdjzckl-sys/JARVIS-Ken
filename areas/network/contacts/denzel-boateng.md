@@ -11,9 +11,9 @@ how_kenneth_knows: "LinkedIn 1st-degree since 2025-09-09. NEVER MESSAGED: zero t
 status: "connected-never-messaged"
 sourced: "2026-10-06"
 first_touch: ""
-planned_first_touch: "2026-10-07"
+planned_first_touch: 2026-10-15
 last_touch: ""
-next_touch: "2026-10-07"
+next_touch: 2026-10-15
 priority: "high"
 pirate_overlap: false
 email: ""
@@ -33,6 +33,7 @@ blocked_by: ""
 headline: ""
 source_urls:
   - https://www.linkedin.com/in/denzelboateng
+crm: st
 ---
 # Denzel Boateng
 
@@ -62,7 +63,7 @@ He is the one person in the CRM who has done the seat Kenneth wants. The trade i
 
 No email. LinkedIn only (`channel: linkedin`). Kenneth sends by hand. Never automate.
 
-## Draft - LinkedIn message, 2026-10-06 (send 2026-10-07)
+## Draft (retired 2026-10-15, superseded by the call-ask draft below) - LinkedIn message, 2026-10-06 (send 2026-10-07)
 
 **Channel:** LinkedIn DM to an existing 1st-degree connection, sent by Kenneth by hand. 294 characters, 54 words.
 
@@ -77,7 +78,24 @@ If no reply 7 days after the actual send, one nudge in the same thread: "Even a 
 ## Touchpoints
 
 - 2026-10-06: Entered from the LinkedIn export (1st-degree, never messaged). LinkedIn message drafted. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch), Kenneth's 10-10 BBVA order (about him, a BBVA group fact, short intro, call): ends in a 10-minute call ask (Tue 10/20 or Wed 10/21). The old draft's Thu 10/15 / Fri 10/16 days were stale. Old draft retired, not deleted. Send 10-07 -> 10-15. Gate analyst: SEND. Nothing sent.
 
 ## Notes
 
 The near-peer door named in the OUTCRY brief. If he replies, the second question is who ran BBVA US campus recruiting for his class. That fills the recruiter seat this pass could not source.
+
+## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-10-15)
+
+**Channel:** LinkedIn DM to an existing 1st-degree connection (never messaged). Kenneth sends by hand.
+**Last real exchange on file:** None. 1st-degree, never messaged.
+
+```
+Hey Denzel, your profile has you as a Global Markets Summer Analyst at BBVA, the seat I'm chasing for summer 2028, and BBVA CIB just closed a record first half. I'm a Math Finance sophomore at Seton Hall. Could I call you for 10 minutes Tue 10/20 or Wed 10/21 on how you landed it?
+```
+
+*Length (len(), 2026-10-15):* 281 characters, 55 words.
+*Gate, 2026-10-15 (score.py --level analyst): MASS 31 / SIGNAL 84 / boilerplate 0% / SEND.*
+Call days are tied to send date 2026-10-15. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
+**Follow-up:** If no reply 7 days after it actually goes out, one nudge in-thread: "Even a two-line answer helps: was it a campus event, a referral, or the online application?" Then stop.
+BBVA group fact: BBVA CIB closed H1 2026 with record revenues, https://www.bbva.com/en/economy-and-finance/bbva-cib-closes-the-first-half-of-2026-with-record-revenues-of-e4-251-billion/ (cited in david-fritz.md, read 2026-10-10). No school, class year, desk or 'last summer' asserted.
+After sending: `py -3 bin/network/mark_sent.py denzel-boateng` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).
