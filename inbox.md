@@ -3,6 +3,8 @@
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
 
+- [learned] journal/learned/ledger.md — weekly knowledge review logged (2026-10-12→2026-10-18)
+
 ## For your task tool
 
 - [P0] **Stanton Company REALTORS** â€” 48 days at proposal, ACV null, no next touch. Chairman final escalation (2026-08-18, 12th and last flag). Price it (give a number + a close date) or mark close-lost today. Phone: 917-536-8257 / office: 973-746-1313. Brief: `JARVIS/wiki/raw/agents/chairman/2026-08-07-executive-brief.md`
@@ -321,3 +323,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-18 18:53] maybach ran — JARVIS/wiki/raw/agents/maybach/2026-10-18-altego-rollup.md (turns=32, cost=$2.1535)
 [2026-10-18 19:00] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-18T18-55-55.log) (turns=22, cost=$1.1435)
 [2026-10-18 19:05] hunter FAILED — API max_turns: max_turns
+- [2026-10-18 19:05] feed-puller dropped 2 new clipping(s) into the triage queue
+[2026-10-18 19:09] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-10-18T19-06-41.log) (turns=14, cost=$1.0093)
