@@ -328,3 +328,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-18 19:16] ford ran — JARVIS/wiki/raw/agents/ford/2026-10-18-gigerenzer-vs-kahneman-heuristics-rational.md (turns=32, cost=$2.1441)
 [2026-10-18 19:23] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-10-18-weekly-review.md (turns=18, cost=$0.8054)
 [2026-10-18 19:47] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-18-extro-daily.md (turns=27, cost=$6.8159)
+[2026-10-18 19:47] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-10-18-extro-daily.md at 11/20, retry skipped (cap=2 median=2.5) - weakest: actionability (The brief contains no draft message text at all, only slugs, send dates and gating notes that point to an external sheet, so it is impossible to verify that any draft is sendable as-is or carries a recipient-specific hook.)
