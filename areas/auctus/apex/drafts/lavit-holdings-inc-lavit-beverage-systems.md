@@ -1,0 +1,45 @@
+---
+lead_id: lavit-holdings-inc-lavit-beverage-systems
+contact: Adam Chojnacki
+title: Chief Executive Officer, LAVIT Holdings Inc. (LAViT Beverage Systems)
+linkedin: https://www.linkedin.com/in/adam-chojnacki-3a225a2/
+drafted_by: apex
+drafted: 2026-10-17
+status: draft
+channel: apex (LinkedIn)
+campaign: li-w43
+dyno_rank: 39
+segment: vc-startups
+---
+
+## Connection request
+
+Adam, came across LAVIT while looking at beverage equipment companies in New Jersey. I'm a growth operator in the NJ/NY area and keep up with operators growing here. Would be glad to connect.
+
+*(191 chars, under LinkedIn's 300-char note limit)*
+
+---
+
+## First DM (send after the invite is accepted)
+
+Thanks for connecting, Adam.
+
+Making countertop dispensers and servicing them in offices means you run manufacturing and a field route at the same time. Which side creates more back-office work right now?
+
+I run Auctus. We build AI that takes over a specific piece of the work, like service scheduling and parts follow-ups, and we sell it on the outcome: time and cost back, or more revenue coming in.
+
+I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
+
+Kenneth
+
+---
+
+## Notes (apex)
+
+- LinkedIn: https://www.linkedin.com/in/adam-chojnacki-3a225a2/
+- Identity: dyno-cleared 2026-10-17 (personal /in/ slug matches the named DM). Open the profile and confirm name + firm before sending.
+- Fact used: LAVIT makes countertop single-serve beverage dispensers for offices; HQ Brick Township NJ | source: lavit.com; SEC Form D 2026-08-18
+- dyno rank #39 | segment vc-startups | NJ | stage sourced | score 42
+- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates in the DM for the next Fri/Sat.
+- Reply on any network goes to lambo; apex goes silent on this lead.
+- DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.

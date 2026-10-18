@@ -17,3 +17,4 @@
 - 2026-10-06 06:51 | Stage LinkedIn connection-request + first-touch DM DRAFTS for the 5 apex-cleared | slug: stage-linkedin-connection-request-first-touch-dm
 - 2026-10-08 14:34 | Stage LinkedIn connection-request + first-touch DM DRAFTS for the 5 apex-cleared | slug: stage-linkedin-connection-request-first-touch-dm
 - 2026-10-13 06:56 | Dyno cadence 2026-10-13: 69 leads cleared for apex. Read the routing record JARV | slug: dyno-cadence-2026-10-13-69-leads-cleared-for-ape
+- 2026-10-17 | C-Suite li-w43: 100 fresh LinkedIn first touches drafted (new positioning, Fri/Sat CTA), send order 2026-10-19-send-order.md, 25 old drafts superseded, 2 held for OUTCRY | slug: li-w43

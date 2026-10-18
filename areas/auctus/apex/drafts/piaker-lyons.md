@@ -5,7 +5,7 @@ title: Co-Managing Partner, Piaker & Lyons, P.C.
 linkedin: https://www.linkedin.com/in/janeen-schrann-71939933/
 drafted_by: apex
 drafted: 2026-09-17
-status: draft
+status: superseded 2026-10-17 by drafts/piaker-lyons-pc.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 signal: Active hiring push at both Binghamton and Syracuse offices — capacity constraint stated publicly (2026-06-24). src: Facebook post. BMW fit 4 / signal 4 / reach 4.
 identity_note: CONFIRMED — using Schrann only. Co-Managing Partner Richard A. Lynch is the other DM; his LinkedIn (/in/richard-lynch-75893b14/) shows only 3 connections — identity confidence LOW. Schrann's profile is the corroborated one. Do NOT send to Lynch.

@@ -5,7 +5,7 @@ title: Managing Partner, Whittemore, Dowen & Ricciardelli LLP
 linkedin: https://www.linkedin.com/in/phillip-whittemore-cpa-94597a9
 drafted_by: apex
 drafted: 2026-09-17
-status: draft
+status: superseded 2026-10-17 by drafts/whittemore-dowen-ricciardelli-llp.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 signal: Name-only (no signal). Queensbury NY HQ + Saratoga Springs office. BMW fit 3 / signal 1 / reach 3.
 identity_note: CONFIRMED. Phillip K. Whittemore, Managing Partner, Whittemore Dowen & Ricciardelli LLP, Queensbury NY. Dyno-cleared. Independent — confirmed NOT the CMJ LLP that UHY took in Queensbury Feb 2026.

@@ -1,0 +1,45 @@
+---
+lead_id: obrien-title-agency
+contact: Kerrin O'Brien
+title: Owner / Co-Founder, O'Brien Title Agency
+linkedin: https://www.linkedin.com/in/kerrinobriennjrealtor/
+drafted_by: apex
+drafted: 2026-10-17
+status: draft
+channel: apex (LinkedIn)
+campaign: li-w43
+dyno_rank: 92
+segment: title-mortgage
+---
+
+## Connection request
+
+Kerrin, came across O'Brien Title while looking at independent agencies at the Jersey Shore. I'm a growth operator in the NJ/NY area and keep up with title shops here. Would be glad to connect.
+
+*(193 chars, under LinkedIn's 300-char note limit)*
+
+---
+
+## First DM (send after the invite is accepted)
+
+Thanks for connecting, Kerrin.
+
+Saw you're hiring a licensed escrow officer in Monmouth Beach to handle final title checks, back taxes and payoffs. When a shop adds that seat, it's usually because the clearing queue is backing up. Is that the case?
+
+I run Auctus. We build AI that takes over a specific piece of the work, like order opening and chasing payoffs and searches, and we sell it on the outcome: time and cost back, or more revenue coming in.
+
+I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
+
+Kenneth
+
+---
+
+## Notes (apex)
+
+- LinkedIn: https://www.linkedin.com/in/kerrinobriennjrealtor/
+- Identity: dyno-cleared 2026-10-17 (personal /in/ slug matches the named DM). Open the profile and confirm name + firm before sending.
+- Fact used: Open Licensed Title Escrow Officer req in Monmouth Beach naming Qualia | source: Indeed listing (bmw note)
+- dyno rank #92 | segment title-mortgage | NJ | stage sourced | score 32
+- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates in the DM for the next Fri/Sat.
+- Reply on any network goes to lambo; apex goes silent on this lead.
+- DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.

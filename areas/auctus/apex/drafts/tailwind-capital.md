@@ -1,0 +1,45 @@
+---
+lead_id: tailwind-capital
+contact: Syed O. Mohsin, CPA
+title: Partner & Chief Financial Officer, Tailwind Capital
+linkedin: https://www.linkedin.com/in/syed-mohsin-cpa-6787998/
+drafted_by: apex
+drafted: 2026-10-17
+status: draft
+channel: apex (LinkedIn)
+campaign: li-w43
+dyno_rank: 71
+segment: ib-pe
+---
+
+## Connection request
+
+Syed, saw Valor Fleet's three add-ons in June and Cloud for Good adding StackNexus in August. I'm a growth operator in the NJ/NY area and keep up with sponsors here. Would be glad to connect.
+
+*(191 chars, under LinkedIn's 300-char note limit)*
+
+---
+
+## First DM (send after the invite is accepted)
+
+Thanks for connecting, Syed.
+
+Three add-ons in 18 days on one platform is a lot of onboarding and reporting to absorb. As CFO, how much of that lands on the firm's finance team versus the companies?
+
+I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we sell it on the outcome: time and cost back, or more revenue coming in.
+
+I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
+
+Kenneth
+
+---
+
+## Notes (apex)
+
+- LinkedIn: https://www.linkedin.com/in/syed-mohsin-cpa-6787998/
+- Identity: dyno-cleared 2026-10-17 (personal /in/ slug matches the named DM). Open the profile and confirm name + firm before sending.
+- Fact used: Valor Fleet: three add-ons 2026-06-12/22/30; Cloud for Good acquired StackNexus 2026-08-03 | source: tailwind.com news
+- dyno rank #71 | segment ib-pe | NY | stage sourced | score 38
+- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates in the DM for the next Fri/Sat.
+- Reply on any network goes to lambo; apex goes silent on this lead.
+- DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.

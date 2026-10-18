@@ -1,0 +1,46 @@
+---
+lead_id: argand-partners-lp
+contact: David Faiman, CPA
+title: Chief Financial Officer & Director of Portfolio Operations, Argand Partners, LP
+linkedin: https://www.linkedin.com/in/davidfaiman
+drafted_by: apex
+drafted: 2026-10-17
+status: draft
+channel: apex (LinkedIn)
+campaign: li-w43
+dyno_rank: 27
+segment: ib-pe
+---
+
+## Connection request
+
+David, saw the Capezio deal was named Mid-Market Deal of the Year this spring. Congrats to the Argand team. I'm a growth operator in the NJ/NY area and would be glad to connect.
+
+*(177 chars, under LinkedIn's 300-char note limit)*
+
+---
+
+## First DM (send after the invite is accepted)
+
+Thanks for connecting, David.
+
+Between Capezio integrating Discount Dance Supply and Camfaud adding Templant Hire, there's a lot of integration work sitting on a small firm-side team. How much of it lands on you as CFO and head of portfolio ops?
+
+I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we sell it on the outcome: time and cost back, or more revenue coming in.
+
+I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
+
+Kenneth
+
+---
+
+## Notes (apex)
+
+- LinkedIn: https://www.linkedin.com/in/davidfaiman
+- Identity: dyno-cleared 2026-10-17 (personal /in/ slug matches the named DM). Open the profile and confirm name + firm before sending.
+- Fact used: Capezio named M&A 2026 Mid-Market Deal of the Year; Camfaud acquired Templant Hire (Apr 2026) | source: Argand Spring Briefing 2026-05-12
+- dyno rank #27 | segment ib-pe | NY | stage sourced | score 46
+- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates in the DM for the next Fri/Sat.
+- Reply on any network goes to lambo; apex goes silent on this lead.
+- DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.
+- Supersedes the older draft areas/auctus/apex/drafts/argand-partners.md (old positioning, never logged as sent). Don't send both.

@@ -5,7 +5,7 @@ title: Managing Partner, Lougen, Valenti, Bookbinder & Weintraub LLP
 linkedin: UNCONFIRMED — SEE FLAG BELOW
 drafted_by: apex
 drafted: 2026-09-17
-status: draft
+status: superseded 2026-10-17 by drafts/lougen-valenti-bookbinder-weintraub-llp.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 signal: Name-only (no signal). Multi-office western/central NY presence (Amherst/Buffalo HQ + Rochester + Syracuse). BMW fit 3 / signal 1 / reach 4.
 identity_note: ⚠️ NO LINKEDIN URL CONFIRMED in bmw research. Kenneth must locate and confirm the handle manually before sending. Phone also missing from enrichment record. Do not send until handle is confirmed.

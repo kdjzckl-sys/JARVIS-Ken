@@ -5,7 +5,7 @@ title: Senior Partner (most senior named human — firm prints no Managing Partn
 linkedin: https://www.linkedin.com/in/danowski-james-a8403a44/
 drafted_by: apex
 drafted: 2026-09-17
-status: draft
+status: superseded 2026-10-17 by drafts/cullen-danowski-llp.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 signal: Name-only (no signal). Port Jefferson Station, NY (Long Island). BMW fit 3 / signal 1 / reach 4.
 identity_note: ⚠️ TITLE CAVEAT — Cullen & Danowski LLP prints no Managing Partner title on their own website. Danowski is the most senior named human and first-listed partner. He is NOT confirmed as a decision seat — he is the closest identifiable contact. Do NOT assert a Managing Partner title in the connect note or DM.

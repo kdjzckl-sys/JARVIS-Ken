@@ -5,7 +5,7 @@ title: President & Founder, Heritage Abstract Company
 linkedin: https://www.linkedin.com/in/mike-harris-1537a628/
 drafted_by: apex
 drafted: 2026-09-17
-status: draft
+status: superseded 2026-10-17 by drafts/heritage-abstract-company.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 signal: Two senior GTM hires — Tommy Ryan SVP Sales (joined 2021) and Joe Detrick VP Business Development (joined 2024, ex-COO of a DC-metro settlement company). Hiring a GTM bench at ~17 staff = growth posture, volume ambition. BMW fit 4 / signal 3 / reach 4.
 identity_note: CONFIRMED. Mike Harris Esq., President & Founder, Heritage Abstract Company, Morristown NJ / Wall NJ. Dyno-cleared. Founded Feb 1976 (~50 yrs). ALTA member (profile 1039734, current through 2026).

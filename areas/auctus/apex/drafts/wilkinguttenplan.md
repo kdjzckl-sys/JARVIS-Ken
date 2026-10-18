@@ -5,7 +5,7 @@ title: Shareholder & Chief Operating Officer, WilkinGuttenplan (Wilkin & Guttenp
 linkedin: https://www.linkedin.com/in/debnorwicke/
 drafted_by: apex
 drafted: 2026-10-08
-status: draft
+status: superseded 2026-10-17 by drafts/wilkinguttenplan-wilkin-guttenplan-pc.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 fit: 36
 signal: Two partner promotions effective 2026-01-01 — leadership-bench expansion under Managing Shareholder Daniel Fiorentino (in seat since 2024-01-01); firm has Tom Hasard as IT Shareholder (in-house IT lead, not an AI team).

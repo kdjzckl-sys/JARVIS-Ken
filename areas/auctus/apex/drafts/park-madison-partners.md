@@ -5,7 +5,7 @@ title: Partner & COO, Park Madison Partners
 linkedin: https://www.linkedin.com/in/johnhardingsweeney
 drafted_by: apex
 drafted: 2026-09-29
-status: draft
+status: superseded 2026-10-17 by drafts/park-madison-partners-llc.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 fit: 42
 tranche: 2

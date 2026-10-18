@@ -1,0 +1,45 @@
+---
+lead_id: spp-capital-partners-llc
+contact: Amy Lazarus
+title: Partner, CFO, & COO, SPP Capital Partners, LLC
+linkedin: https://www.linkedin.com/in/amy-lazarus-95696025
+drafted_by: apex
+drafted: 2026-10-17
+status: draft
+channel: apex (LinkedIn)
+campaign: li-w43
+dyno_rank: 81
+segment: ib-pe
+---
+
+## Connection request
+
+Amy, I read SPP's Middle Market Deal Terms at a Glance in The Lead Left. Useful every month. I'm a growth operator in the NJ/NY area and keep up with private credit firms here. Would be glad to connect.
+
+*(202 chars, under LinkedIn's 300-char note limit)*
+
+---
+
+## First DM (send after the invite is accepted)
+
+Thanks for connecting, Amy.
+
+Putting out a monthly deal-terms read means someone gathers and cleans that data every cycle. On the operations side, which recurring work takes your team the most hours?
+
+I run Auctus. We build AI that takes over a specific piece of the work, like first-draft CIMs and diligence request tracking, and we sell it on the outcome: time and cost back, or more revenue coming in.
+
+I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
+
+Kenneth
+
+---
+
+## Notes (apex)
+
+- LinkedIn: https://www.linkedin.com/in/amy-lazarus-95696025
+- Identity: dyno-cleared 2026-10-17 (personal /in/ slug matches the named DM). Open the profile and confirm name + firm before sending.
+- Fact used: Publishes monthly 'Middle Market Deal Terms at a Glance' via The Lead Left (latest 2026-05-28) | source: The Lead Left
+- dyno rank #81 | segment ib-pe | NY | stage sourced | score 36
+- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates in the DM for the next Fri/Sat.
+- Reply on any network goes to lambo; apex goes silent on this lead.
+- DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.

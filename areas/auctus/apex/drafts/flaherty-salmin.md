@@ -5,7 +5,7 @@ title: Managing Partner, Flaherty Salmin CPAs
 linkedin: https://www.linkedin.com/in/timothy-flaherty-281a1b30/
 drafted_by: apex
 drafted: 2026-09-17
-status: draft
+status: superseded 2026-10-17 by drafts/flaherty-salmin-cpas.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 signal: Named to RBJ 2026 Power List (Accounting & Insurance) AND gave RBJ profile interview naming AI and talent as the industry's pressure points (2026-03-27). src: https://rbj.net/2026/03/27/tim-flaherty-3/ — BMW fit 5 / signal 5 / reach 4. STRONGEST OPENER IN THIS BATCH.
 identity_note: CONFIRMED. Timothy Flaherty, CPA, Managing Partner, Flaherty Salmin CPAs, Rochester NY. Dyno-cleared. On-record DM quote from dateable source.

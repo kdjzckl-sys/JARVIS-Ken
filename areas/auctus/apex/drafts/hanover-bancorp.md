@@ -5,7 +5,7 @@ title: President, Hanover Bancorp, Inc. & Hanover Community Bank
 linkedin: https://www.linkedin.com/in/kevin-o-connor-73567812/
 drafted_by: apex
 drafted: 2026-10-08
-status: draft
+status: superseded 2026-10-17 by drafts/hanover-bancorp-inc-hanover-bank.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 fit: 46
 signal: Appointed President effective 7/27/2026 (announced 7/20/2026), hired to drive Long Island expansion. Former CEO of Dime Community Bank and Bridgehampton National Bank; most recently Long Island Market President at Valley Bank. Eight weeks in seat.

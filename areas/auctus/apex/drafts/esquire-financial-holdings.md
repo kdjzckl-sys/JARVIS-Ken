@@ -5,7 +5,7 @@ title: EVP & COO, Esquire Financial Holdings
 linkedin: https://www.linkedin.com/in/eric-s-bader
 drafted_by: apex
 drafted: 2026-09-29
-status: draft
+status: superseded 2026-10-17 by drafts/esquire-financial-holdings-inc-esquire-bank-na.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 fit: 48
 tranche: 1

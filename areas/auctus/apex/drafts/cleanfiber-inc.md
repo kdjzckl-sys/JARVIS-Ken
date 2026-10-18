@@ -1,0 +1,45 @@
+---
+lead_id: cleanfiber-inc
+contact: Sami Rahman
+title: Chief Executive Officer, CleanFiber Inc.
+linkedin: https://www.linkedin.com/in/samirahman/
+drafted_by: apex
+drafted: 2026-10-17
+status: draft
+channel: apex (LinkedIn)
+campaign: li-w43
+dyno_rank: 23
+segment: vc-startups
+---
+
+## Connection request
+
+Sami, came across CleanFiber's plant in Blasdell while looking at manufacturers growing in western New York. I'm a growth operator in the NJ/NY area and keep up with operators there. Would be glad to connect.
+
+*(208 chars, under LinkedIn's 300-char note limit)*
+
+---
+
+## First DM (send after the invite is accepted)
+
+Thanks for connecting, Sami.
+
+A plant that turns recycled corrugate into insulation generates paperwork every shift: inbound fiber, production runs, QC. Where does your team lose the most hours to it?
+
+I run Auctus. We build AI that takes over a specific piece of the work, like quoting and order entry, and we sell it on the outcome: time and cost back, or more revenue coming in.
+
+I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
+
+Kenneth
+
+---
+
+## Notes (apex)
+
+- LinkedIn: https://www.linkedin.com/in/samirahman/
+- Identity: dyno-cleared 2026-10-17 (personal /in/ slug matches the named DM). Open the profile and confirm name + firm before sending.
+- Fact used: CleanFiber converts recycled corrugate into cellulose insulation at its Blasdell NY plant | source: cleanfiber.com
+- dyno rank #23 | segment vc-startups | NY | stage sourced | score 46
+- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates in the DM for the next Fri/Sat.
+- Reply on any network goes to lambo; apex goes silent on this lead.
+- DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.

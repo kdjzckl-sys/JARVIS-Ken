@@ -5,7 +5,7 @@ title: CEO & Managing Shareholder, Buffamante Whipple Buttafaro, P.C.
 linkedin: https://www.linkedin.com/in/jack-whipple-06026a13/
 drafted_by: apex
 drafted: 2026-09-17
-status: draft
+status: superseded 2026-10-17 by drafts/buffamante-whipple-buttafaro-pc.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 signal: Awarded independent-auditor contract by Avoca Central School District — new public-sector engagement with fixed deadlines (2026-02-24). src: civiciq.com. BMW fit 4 / signal 4 / reach 4.
 identity_note: CONFIRMED. Jack Whipple, CEO & Managing Shareholder, Buffamante Whipple Buttafaro P.C., Olean NY. Dyno-cleared. Thomas Buffamante is President and co-DM.

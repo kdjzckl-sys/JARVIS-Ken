@@ -1,0 +1,45 @@
+---
+lead_id: traphagen-cpas-wealth-advisors
+contact: Robert J. Traphagen, CPA, CGMA
+title: Managing Partner, Traphagen CPAs & Wealth Advisors
+linkedin: https://www.linkedin.com/in/robert-traphagen/
+drafted_by: apex
+drafted: 2026-10-17
+status: draft
+channel: apex (LinkedIn)
+campaign: li-w43
+dyno_rank: 62
+segment: accounting
+---
+
+## Connection request
+
+Robert, saw Traphagen made the 2026 IPA Top 500 this summer. Congrats. I'm a growth operator in the NJ/NY area and keep up with CPA firms growing in New Jersey. Would be glad to connect.
+
+*(186 chars, under LinkedIn's 300-char note limit)*
+
+---
+
+## First DM (send after the invite is accepted)
+
+Thanks for connecting, Robert.
+
+Saw Traphagen is also looking to acquire smaller practices. Every firm you bring in arrives with its own intake, engagement letters and document habits. How do you plan to fold those in?
+
+I run Auctus. We build AI that takes over a specific piece of the work, like client intake and chasing missing documents, and we sell it on the outcome: time and cost back, or more revenue coming in.
+
+I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
+
+Kenneth
+
+---
+
+## Notes (apex)
+
+- LinkedIn: https://www.linkedin.com/in/robert-traphagen/
+- Identity: dyno-cleared 2026-10-17 (personal /in/ slug matches the named DM). Open the profile and confirm name + firm before sending.
+- Fact used: Ranked #500 on 2026 IPA Top 500; NJCPA classified seeking to acquire small firms | source: https://insidepublicaccounting.com/ipa-top-500-firms/
+- dyno rank #62 | segment accounting | NJ | stage sourced | score 40
+- Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates in the DM for the next Fri/Sat.
+- Reply on any network goes to lambo; apex goes silent on this lead.
+- DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.

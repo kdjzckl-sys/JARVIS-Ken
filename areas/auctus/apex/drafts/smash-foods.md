@@ -5,7 +5,7 @@ title: Co-Founder & CEO, Smash Foods
 linkedin: https://www.linkedin.com/in/anna-peck
 drafted_by: apex
 drafted: 2026-10-13
-status: draft
+status: superseded 2026-10-17 by drafts/smash-foods-legal-entity-oswald-co-ltd.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 fit: 55
 tranche: reroute-09-15

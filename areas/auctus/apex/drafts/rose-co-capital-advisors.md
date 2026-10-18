@@ -5,7 +5,7 @@ title: President & Co-Founder, Rose & Co. Capital Advisors
 linkedin: https://www.linkedin.com/in/robert-brinberg-7b7b2713
 drafted_by: apex
 drafted: 2026-09-29
-status: draft
+status: superseded 2026-10-17 by drafts/rose-co-capital-advisors-llc.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 fit: 32
 tranche: 2

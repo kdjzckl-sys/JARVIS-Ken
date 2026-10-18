@@ -5,7 +5,7 @@ title: President & Chief Executive Officer, PRINE Health (PRINE Health Holdings,
 linkedin: https://www.linkedin.com/in/seprince/
 drafted_by: apex
 drafted: 2026-10-08
-status: draft
+status: superseded 2026-10-17 by drafts/prine-health-prine-health-holdings-llc.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 fit: 46
 signal: Six-practice merger into a multi-specialty supergroup (nephrology → primary care, OBGYN, rheumatology, endocrinology, vascular, podiatry); $2.2M equity offering filed 2026-08-03 — announced raise, not yet closed.

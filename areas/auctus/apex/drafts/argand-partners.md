@@ -5,7 +5,7 @@ title: CFO & Director of Portfolio Operations, Argand Partners, LP
 linkedin: https://www.linkedin.com/in/davidfaiman
 drafted_by: apex
 drafted: 2026-09-17
-status: draft
+status: superseded 2026-10-17 by drafts/argand-partners-lp.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 signal: Spring Briefing 2026-05-12. Faiman = CFO since 04/2025 + Director of Portfolio Operations; bio states he has overseen IT; ex-CFO of 3 portfolio companies + 1 public company. No CTO/data seat on roster. Net-new this run (from 09-03 ADV-only queue). BMW fit 4 / signal 3 / reach 4.
 identity_note: CONFIRMED. David Faiman, CPA, CFO & Director of Portfolio Operations, Argand Partners LP. HQ 28 W 44th St Ste 501 NY. Dyno-cleared. ADV Schedule A + firm bio page corroboration.

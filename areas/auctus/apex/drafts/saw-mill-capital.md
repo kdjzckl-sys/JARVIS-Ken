@@ -5,7 +5,7 @@ title: COO & CFO, Saw Mill Capital L.L.C.
 linkedin: https://www.linkedin.com/in/brian-o-reilly-152a94/
 drafted_by: apex
 drafted: 2026-09-17
-status: draft
+status: superseded 2026-10-17 by drafts/saw-mill-capital-llc.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 signal: Fund III partnership with Fidelity Memorial Group (deathcare consolidator) announced 2026-03-09. O'Reilly joined 2024 and owns all financial, accounting, and operational functions. No CTO/data seat on roster. BMW fit 4 / signal 3 / reach 4.
 identity_note: CONFIRMED. Brian O'Reilly, CPA, COO & CFO, Saw Mill Capital L.L.C. HQ 555 Pleasantville Rd South Bldg Ste 220 Briarcliff Manor NY. Dyno-cleared. IAPD CRD 156472 ACTIVE.

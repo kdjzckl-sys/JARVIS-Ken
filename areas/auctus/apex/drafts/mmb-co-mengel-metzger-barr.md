@@ -5,7 +5,7 @@ title: Managing Partner, MMB+CO (Mengel Metzger Barr & Co. LLP)
 linkedin: https://www.linkedin.com/in/mark-kovaleski-652a647/
 drafted_by: apex
 drafted: 2026-10-13
-status: draft
+status: superseded 2026-10-17 by drafts/mmb-co-mengel-metzger-barr-co-llp.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 fit: 55
 tranche: reroute-09-15

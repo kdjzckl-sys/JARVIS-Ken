@@ -5,7 +5,7 @@ title: President & CEO, Bogota Savings Bank
 linkedin: https://www.linkedin.com/in/kevin-pace-81959516
 drafted_by: apex
 drafted: 2026-09-29
-status: draft
+status: superseded 2026-10-17 by drafts/bogota-savings-bank-bogota-financial-corp.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 fit: 48
 tranche: 1

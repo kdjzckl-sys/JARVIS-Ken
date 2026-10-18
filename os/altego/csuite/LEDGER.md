@@ -7,7 +7,20 @@ Sources: `os/altego/HANDOFF-2026-10-16-landing-reels.md`, `os/altego/MEMORY.md`,
 ## Live state at hand-off (read 2026-10-17)
 
 - **Web beta:** live at www.alt-ego.org, deployed from `origin/beta/friends-2026-10-05` @ `ef44b13` (feedback emails to the team inbox). Sign-in is Google only. Keyless: the mentor runs on the scripted fallback.
-- **Funnel, last measured:** 42 views → 22 CTA → 15 starts → 6 completes (7 days to 10-07). Nothing newer is logged. **UNMEASURED since 10-07.**
+- **Funnel baseline, live 10-17** (`os/altego/dashboard/2026-10-17-baseline.json`):
+
+  | Window | Landings | CTA | Starts | Completes |
+  |---|---|---|---|---|
+  | Last 7 days | **16** | **2** | **0** | **1** |
+  | Week to 10-07 | 42 | 22 | 15 | 6 |
+  | 30 days | 68 | 25 | 15 | 6 |
+
+  - The 30-day starts and completes equal 10-07's, so **nobody new has started since 10-07**.
+  - The friends wave ended and nothing replaced it.
+  - The `intake_start` emitter is intact (`goToIntake`, alt-ego-app.html:10294), so the zero is real, not an instrument break. The 1 completion is likely a pre-10-10 start finishing.
+  - CTA rate this week is 2 of 16 (n is small).
+  - Counts include Kenneth's and test sessions.
+  - **This is the week-over-week bar to beat.**
 - **Instagram:** @altdotego, **0 reels posted**.
 - **Native app:** Capacitor `com.altego.app`, with `ios/` and `android/` present. Not shipping, held on the native-auth P1.
 - **Entity:** none on record.
@@ -17,11 +30,11 @@ Sources: `os/altego/HANDOFF-2026-10-16-landing-reels.md`, `os/altego/MEMORY.md`,
 
 | # | Thread | Owner | Status | Next action |
 |---|---|---|---|---|
-| R1 | Simple landing v2 @ `0cdc35b` on `feat/landing-simple`, worktree `altego-wt/landing`. Unrendered, unpushed. | PRISM → Kenneth | BLOCKED (RAM + disk) | Restart, then PRISM render-checks with `probe.mjs --label simple-v2`, then Kenneth pushes `feat/landing-simple:beta/friends-2026-10-05` |
-| R2 | "About 10 minutes" on app entry vs ~25 min measured | ferrari (copy) → PRISM (edit) | OPEN | Kenneth times the test, then the claim is set to the real number or removed. A close-rate lever. |
+| R1 | Simple landing v2 + entry-copy fix @ `605a5a0` on `feat/landing-simple`, worktree `altego-wt/landing`. Unrendered, unpushed. It fast-forwards `origin/beta/friends-2026-10-05` (`ef44b13` is an ancestor, checked 10-17). | PRISM → Kenneth | BLOCKED (RAM + disk) | Restart, then PRISM render-checks with `probe.mjs --label simple-v2`, then Kenneth pushes `feat/landing-simple:beta/friends-2026-10-05` |
+| R2 | "About 10 minutes" on app entry vs ~25 min measured | PRISM | DONE on branch (`605a5a0`, `feat/landing-simple`) | The entry now reads "8 questions, a few either/or choices, then your card". Landing v2 has no time claim either, so 0 of 3 spots remain. It ships with R1's push, which fast-forwards from `ef44b13`. Kenneth times it later, and a number goes back in only once measured. |
 | R3 | "47 active members" hardcoded in live `/app` (2 hits), plus "House standing: 3rd of 12" | stark builds (in the A1 brief); PRISM verifies live | OPEN, due Tue 10-20 | Blocks the demo capture (C3) and every receipts or Brotherhood post |
 | R7 | **Direct invite waves: the critical path** (maybach). Wave 1 Mon 10-19, wave 2 Thu if under 6 reveals by Wed. | Kenneth sends; midas packs (Mon AM); ferrari reads `kenneth-ep110/120/130` | OPEN | If no wave has gone out by Tue 10-20, 20 reveals can't be reached |
-| S1 | Scoreboard #3 instrument is broken: `snapshot.mjs` `reelsPosted()` reads stores that don't exist, so it prints 0 forever. `/posted` writes `areas/content/altego/performance.jsonl`. | PRISM | OPEN, due Mon AM | Point it at the real store, return null when empty, write a 10-19 baseline `latest.json` before ep1 |
+| S1 | Scoreboard #3 instrument is broken: `snapshot.mjs` `reelsPosted()` reads stores that don't exist, so it prints 0 forever. `/posted` writes `areas/content/altego/performance.jsonl`. | PRISM | DONE 10-17 | `reelsPosted()` now reads `areas/content/altego/performance.jsonl` from the repo root, independent of cwd: 0 rows = 0, no store = null. Baseline saved (`latest.json` + `2026-10-17-baseline.json`). Re-snapshot Mon AM before ep1. |
 | R4 | Close-rate drop-offs between intake start and reveal (6 birth abandons of 15 starts on 10-07) | ferrari | DONE (plan) | `week-2026-10-19/cmo-plan.md` §3. #1: make the time claim true (3 places), #2: abandoner recovery, #3: payoff preview. Phase indicator hard-codes "Mapped / Aligned" as done: check it on a phone. |
 | R5 | D1/D7 by cohort can't be queried yet | maybach → PRISM | OPEN | Confirm signup timestamps + per-day activity are queryable. YC/speedrun ask for it. |
 | R6 | Live carry attestation offers nobody (`HOUSE_MEMBERS = [You]` outside demo) | CTO (ANVIL) | OPEN | Fold into the App Store pass |

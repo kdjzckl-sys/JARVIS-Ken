@@ -5,7 +5,7 @@ title: CEO, Smolin Lupin & Co., LLC
 linkedin: https://www.linkedin.com/in/paulfried1/
 drafted_by: apex
 drafted: 2026-09-17
-status: draft
+status: superseded 2026-10-17 by drafts/smolin-lupin-co-llc.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 signal: Acquired Vitolo & Associates (Wall Township NJ) 2026-07-20 — post-acquisition integration = live ops pain. Also covered by ROI-NJ 2026-07-09. BMW fit 5 / signal 5 / reach 4.
 identity_note: CONFIRMED. Paul Fried, CEO, Smolin Lupin & Co., LLC. 10 Waterview Blvd Parsippany NJ. Dyno-cleared. Ted Dudek (Managing Member) is second DM if Fried screens.

@@ -5,7 +5,7 @@ title: Managing Partner, SKC & Co. CPAs LLC
 linkedin: https://www.linkedin.com/in/sarah-krom-cpa-mst-8b89706/
 drafted_by: apex
 drafted: 2026-09-17
-status: draft
+status: superseded 2026-10-17 by drafts/skc-co-cpas-llc.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 signal: Partner Caitlin Smith awarded NJCPA 2025 Impact Ovation Award (2025-10-09). Krom is a past NJCPA president — high visibility in NJ accounting community. BMW fit 4 / signal 3 / reach 4.
 identity_note: CONFIRMED. Sarah Krom, CPA, MST, Managing Partner, SKC & Co. CPAs LLC, Boonton NJ. Dyno-cleared.

@@ -5,7 +5,7 @@ title: CEO, Goldstein Lieberman & Company LLC
 linkedin: https://www.linkedin.com/in/phillip-goldstein-884836b/
 drafted_by: apex
 drafted: 2026-09-17
-status: draft
+status: superseded 2026-10-17 by drafts/goldstein-lieberman-company-llc.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 signal: Name-only (no signal). ROI-NJ Influencers Power List for accounting 8th straight year (Mar 2026) — recognition, not a buying event. BMW fit 4 / signal 1 / reach 4.
 identity_note: CONFIRMED. Phillip E. Goldstein, CPA, CEO, Goldstein Lieberman & Company LLC, Park Ridge NJ. Dyno-cleared.

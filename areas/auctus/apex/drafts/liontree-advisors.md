@@ -5,7 +5,7 @@ title: Co-Founder & Managing Partner, LionTree Advisors
 linkedin: https://www.linkedin.com/in/ehren-stenzler-69565a8
 drafted_by: apex
 drafted: 2026-09-29
-status: draft
+status: superseded 2026-10-17 by drafts/liontree-advisors-llc.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 fit: 42
 tranche: 2

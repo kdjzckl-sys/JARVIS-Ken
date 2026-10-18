@@ -5,7 +5,7 @@ title: President & CEO, FinPro Inc.
 linkedin: https://www.linkedin.com/in/donald-musso-2b551b212
 drafted_by: apex
 drafted: 2026-09-29
-status: draft
+status: superseded 2026-10-17 by drafts/finpro-inc-dba-finpro-capital-advisors.md (li-w43, new positioning). Do not send this copy.
 channel: apex (LinkedIn)
 fit: 38
 tranche: 2
