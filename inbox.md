@@ -332,3 +332,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-17 22:42] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.63, turns=17, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-17T20-44-51.log)
 [2026-10-18 14:55] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-18-habit-doom-anti-cheat-deep-map.md (turns=27, cost=$1.672)
 [2026-10-18 14:56] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-16-markets-postclose.md (turns=12, cost=$1.7887)
+[2026-10-18 15:15] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-18-markets-postclose.md (turns=17, cost=$1.0043)
+[2026-10-18 15:16] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-10-18-winmark-fails-its-gate-and-the-spin-off-orphans.md (turns=18, cost=$7.7967)

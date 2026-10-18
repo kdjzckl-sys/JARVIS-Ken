@@ -71,6 +71,21 @@ Step vocabulary (anything else fails the test): `{"click": name}`, `{"press": "K
 - **WebKit does not focus a `<button>` on click.** `<dialog>`'s native "restore focus on close" therefore restores to `<body>` in WebKit, while Chromium restores the trigger. Always record the trigger and return focus to it explicitly on close.
 - Engines tested: Chromium 151, WebKit 26.5 (Playwright 1.62.1). Keep timings: the harness waits for transitions to settle (~400 ms max), so keep durations ≤ 300 ms (the reduced-motion run uses ~0).
 
+## Pattern file template (`patterns/<pattern>.md`)
+
+A pattern file is the answer to "how do I build this component well". It is a synthesis of the libraries already studied, not a new library study. Sections, in order:
+
+1. `# Pattern: <Name>` + `> Verified 2026-10-18 · APG: <url> · recipe: recipes/<pattern>.html (harness status filled in by JARVIS)`
+2. **Pick the right pattern**: when this is the answer, and the neighbors it's confused with (e.g. dialog vs sheet vs popover; menu vs listbox vs combobox; tabs vs segmented control). A decision table.
+3. **The contract**: from the fetched W3C ARIA APG pattern page (`https://www.w3.org/WAI/ARIA/apg/patterns/<x>/`): roles, states/properties, a keyboard table, focus rules. Note where APG is silent and phones need more (touch, Android back, screen-reader swipe order).
+4. **Numbers canon**: a table of the concrete numbers (sizes, paddings, radii, durations, easings, thresholds, z-index, delays) from the existing references, each cited by file name, and the value we choose with the reason.
+5. **How the best libraries do it**: comparison table across the libraries that implement it (Radix, Base UI, React Aria, Headless UI, Ark/Zag, Web Awesome, Ionic, Konsta, Mantine, platform-native, plus Sonner/Vaul/cmdk where relevant): what each gets right, where they disagree, and which side we take and why. Read those reference files; quote their findings; fetch the library's own docs page for this component when a reference is thin (counts toward the budget).
+6. **Phone specifics**: Capacitor/WKWebView, safe areas, the keyboard, Android hardware back, VoiceOver/TalkBack, 48px.
+7. **Failure modes**: the bugs everyone ships (focus lost, scroll bleed, double-announce, dismiss-on-drag-select, etc.), each with the fix.
+8. **The recipe**: what `recipes/<pattern>.html` does, its feature-detection ladder (modern path → iOS 15.0 path), and the key code inline (~60–150 lines). The HTML file is the source of truth.
+9. **Per surface**: Alt. Ego (the recipe, or the Zag machine if adopted), Next.js prod (which shadcn/Base UI component, and the props that matter), one-file tools, prototypes.
+10. **Sources**: fetched URLs only.
+
 ## Output rules
 
 - Write only your assigned file(s). Do not edit the hub, other references, the lane, the wiki, memory, or anything outside `.claude/skills/ui-libraries/`. JARVIS integrates.
