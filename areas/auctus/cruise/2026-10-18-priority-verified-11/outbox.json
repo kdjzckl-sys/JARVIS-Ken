@@ -1,0 +1,82 @@
+{
+  "batch_id": "2026-10-18-priority-verified-11",
+  "messages": [
+    {
+      "lead_slug": "leslie-j-garfield-co",
+      "to": "jhg@lesliegarfield.com",
+      "subject": "Townhouse paperwork at $5M volume",
+      "body": "Jed,\n\nThe townhouse paperwork at 505 Park Ave moves through a lot of hands per deal. Title, attorneys, buyer agents, co-ops. When almost every transaction is north of $5M, the coordination cost adds up before closing even gets scheduled.\n\nWe put together an AI operations layer that handles that mid-deal back-and-forth. Faster turnaround on document requests, no extra staff.\n\nAre you around Tuesday at 10 or Thursday at 2?",
+      "template": "townhouse-doc-load"
+    },
+    {
+      "lead_slug": "prestige-title-agency-inc",
+      "to": "ray@prestigetitle.net",
+      "subject": "Two new entities one workflow",
+      "body": "Raymond,\n\nThe two new entities you stood up this year, PTCS Title Agency and PTCS Paralegal Services, plus the Clifton location, are a real ops surface to manage. The closing pipeline now runs across three legal entities and two offices.\n\nWhen that kind of growth happens fast, the internal workflow doesn't always keep up. We handle the coordination and status layer so your team isn't manually routing updates across all three.\n\nAre you around Tuesday at 11 or Wednesday at 2?",
+      "template": "new-entity-workflow"
+    },
+    {
+      "lead_slug": "nicholas-real-estate-agency",
+      "to": "nick@nicholasrealestate.com",
+      "subject": "Clifton rent control compliance gap",
+      "body": "Nicholas,\n\n46 years in Clifton and Passaic puts your office in the middle of the current rent-control push. Passaic County independents are carrying more compliance exposure per transaction than they were two years ago.\n\nMost of what we do is take the verification and document workflow off the desk of the agent or broker. When rent-control applies to a deal, those checks happen automatically rather than by hand.\n\nCan you do Tuesday at 2 or Thursday at 11 next week?",
+      "template": "rent-control-indie"
+    },
+    {
+      "lead_slug": "passaic-valley-title-service-inc",
+      "to": "DaveP@pvts.com",
+      "subject": "Closing status at family title shops",
+      "body": "Dave,\n\nWith Nancy Withers running title examination and Mary Kuepfer heading the closing department, you have a real bench at 1037 Route 46. What those two desks deal with on status updates, attorney calls back, and lender turnaround is where most of the day goes.\n\nWe put an AI system on top of that loop. Status updates go out automatically; attorney and lender inbounds get answered without the phone tag.\n\nAre you available Tuesday at 10 or Thursday at 3?",
+      "template": "title-examiner-desk"
+    },
+    {
+      "lead_slug": "rosa-agency-inc-neno-rosa",
+      "to": "rosaagencyhomes@gmail.com",
+      "subject": "Kearny growth and the ops gap",
+      "body": "Augie,\n\nYour Kearny office is 45 years old and still actively adding agents. That growth is real but it means the back office at 551-553 Kearny Ave is absorbing more transaction load without proportionally more staff.\n\nWe help independent brokers automate the ops side so growth doesn't mean you personally spend more time on coordination.\n\nAre you around Tuesday the 21st at 10 or Thursday the 23rd at 2?",
+      "template": "indie-growth-ops"
+    },
+    {
+      "lead_slug": "all-island-property-options",
+      "to": "jason@rentaloptionsmgmt.com",
+      "subject": "Following up after Mya's call",
+      "body": "Jason,\n\nMya mentioned she'd pass my contact info along and that you'd be in touch. Figured I'd drop you a note directly.\n\nYou're running SFR leasing across Riverhead, Patchogue, Hampton Bays, 20-plus years solo. When an owner can't get you on the phone, they tend not to wait.\n\nWe built an AI front desk that picks up when you can't and gets you the lead info when you're free. No outsourced call center, just a system that fits into how you already work.\n\nAre you free Tuesday at 11 or Wednesday at 3?",
+      "template": "missed-call-churn"
+    },
+    {
+      "lead_slug": "coleman-real-estate",
+      "to": "matt@colemanrealestate.com",
+      "subject": "Luxury volume on a lean desk",
+      "body": "Matt,\n\nYour team's median sale price ran to about $7M this year, +400% on price, per TRD's independent broker data. That's real transaction complexity on what's still a boutique shop.\n\nAt that volume per deal, the coordination between attorneys, buyers, and listing side adds up. We built an AI system that handles that back-and-forth so the desk doesn't slow down between contract and close.\n\nCan you do Tuesday at 1 or Thursday at 10?",
+      "template": "luxury-deal-desk"
+    },
+    {
+      "lead_slug": "md-squared-property-group",
+      "to": "michael@mdsquaredpropertygroup.com",
+      "subject": "After hours at 80 buildings",
+      "body": "Michael,\n\nYou're marketing 24/7 availability across 80-plus buildings in Brooklyn and the city. That's a promise that's hard to keep when the after-hours inquiries pile up.\n\nThe gap isn't advertising, it's response coverage. When a leasing inquiry comes in at 8pm, whoever picks it up first usually gets the lease.\n\nWe built a system that handles that inbound layer, qualifies the lead, and gets you a clean handoff when you're back online.\n\nCan you do Tuesday at 11 or Thursday at 2?",
+      "template": "after-hours-leasing"
+    },
+    {
+      "lead_slug": "lone-eagle-management",
+      "to": "ron@loneeaglemanagement.com",
+      "subject": "Six-person shop across four counties",
+      "body": "Ron,\n\nSix people, four counties, four property types. At that coverage, the maintenance and tenant-facing calls pile up faster than anyone can dispatch them cleanly.\n\nMost of what lands on a founder's desk in a lean shop like yours is work that a good system could route without a person. That's what we built.\n\nAre you around Tuesday at 10 or Thursday at 3?",
+      "template": "founder-ops-hire"
+    },
+    {
+      "lead_slug": "corner-property-management",
+      "to": "tnardone@cp-management.com",
+      "subject": "Three rent-control regimes one shop",
+      "body": "Tony,\n\nRunning AAMC-accredited management across every NJ county puts you in the middle of three different rent-control regimes at once. Jersey City, Newark, Englewood. Each one with its own notice requirements and timing.\n\nMost shops that operate at that breadth are still handling the per-jurisdiction compliance checks manually. We built a system that catches the relevant rules per property and surfaces what needs to happen before a deadline hits.\n\nAre you available Tuesday at 1 or Thursday at 11?",
+      "template": "multi-jurisdiction-compliance"
+    },
+    {
+      "lead_slug": "rem-residential",
+      "to": "rick@remny.com",
+      "subject": "Rent stab at 300 buildings",
+      "body": "Rick,\n\n300-plus buildings and 12,000-plus units across NYC and the metro, all family-owned. Rent-stabilization compliance runs through every lease renewal, every unit turnover, every DHCR filing.\n\nAt that portfolio size, the compliance surface area is real. Most of what we do is automate the document and notice generation so the legal exposure doesn't depend on someone catching it manually.\n\nAre you free Tuesday at 2 or Thursday at 11?",
+      "template": "rent-stab-scale"
+    }
+  ]
+}

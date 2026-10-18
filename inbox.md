@@ -344,3 +344,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-18 17:31] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-18-revocation-rolling-jwt-sessions-request-time-authz.md (turns=28, cost=$2.2083)
 [2026-10-18 17:41] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-18-habit-doom-anti-cheat-deep-map.md (turns=3, cost=$0.9235)
 [2026-10-18 18:19] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-10-18-auctus-rollup.md (turns=23, cost=$2.0159)
+[2026-10-18 18:39] kenny ran — areas\personal\kenny\podcast-brief.md (turns=11, cost=$0.8829)
+[2026-10-18 18:42] chairman SKIPPED — daily budget $2 hit (today: $2.71235115)
