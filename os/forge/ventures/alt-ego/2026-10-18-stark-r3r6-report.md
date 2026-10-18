@@ -50,7 +50,19 @@ Cells are before → after, per screen: Origin Card / Entry / Intake question / 
 _pending_
 
 ## Screenshot paths
-_pending_
+All under `C:\Users\lionelke\Downloads\altego-wt\appstore\.shots\` (gitignored). Complete set, so no gaps to fill this run:
+
+| screen | before 390x844 | before 1440x900 | after 390x844 | after 1440x900 |
+|---|---|---|---|---|
+| Origin Card | before-origin-card-390x844.png | before-origin-card-1440x900.png | after-origin-card-390x844.png | after-origin-card-1440x900.png |
+| Entry | before-entry-390x844.png | before-entry-1440x900.png | after-entry-390x844.png | after-entry-1440x900.png |
+| Intake (prompt) | before-intake-prompt-390x844.png | before-intake-prompt-1440x900.png | after-intake-prompt-390x844.png | after-intake-prompt-1440x900.png |
+| Intake (choice) | before-intake-choice-390x844.png | before-intake-choice-1440x900.png | after-intake-choice-390x844.png | after-intake-choice-1440x900.png |
+| Reveal | before-reveal-390x844.png | before-reveal-1440x900.png | after-reveal-390x844.png | after-reveal-1440x900.png |
+| Card PNG export | before-card-{ink,paper,glow}.png | | after-card-{ink,paper}.png | |
+
+- **Freshness:** the before shots (15:33 to 15:37) were taken after 5ad2b88, which touches only Brotherhood, Home and the `?demo=1` gate, none of the four screens, so for these screens they show ef44b13. The after shots (15:59) postdate the last screen commit (3dc7cb4 Reveal, 15:58). The two later commits don't change these screens: 1e31f52 is the counter script only, and 2275af4 is the Elders modal.
+- **Desktop shots do not prove mobile.** 390x844 is a Chromium viewport, not a phone: no WebView, no real safe-area insets, no keyboard, no notch, no iOS WebKit. The real-phone look is Kenneth's call on a device.
 
 ## Fabricated-state hits
 _pending_
