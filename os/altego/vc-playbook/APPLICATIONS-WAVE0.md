@@ -14,7 +14,7 @@ bugatti (CSO), 2026-10-18. Saved by PRISM. **DRAFT ONLY.** Kenneth reads, edits 
 | 2 | **Dorm Room Fund** | **Fri 10-23** | Rolling, but two partner calls plus a regional pitch take time, so start the clock early. Needs the 10-21 stranger-wave counts and the deck with fabricated numbers stripped (R3/R6, due 10-20). **Least new writing.** |
 | 3 | **a16z speedrun SR008** | **Fri 10-30** | Closes Nov 1, 11:59pm PT (`APPLICATIONS-DRAFT.md`) |
 | 4 | **YC W27** | **Sat 10-31** | Closes Nov 2, 8pm PT. List Z Fellows or DRF under accelerator participation only if one has said yes. |
-| 5 | **Contrary** | optional | No founder application exists (see §3) |
+| 5 | **Contrary** | held (B) | No founder application exists. The note waits for a warm intro (Kenneth, 10-18). |
 
 Leave of absence: decided 10-18 (Kenneth is applying and would take it). Z Fellows and DRF don't need one.
 
@@ -55,7 +55,7 @@ The form says: "Please try to write concise answers with no fluff." Character co
 24. **How did you hear about Z Fellows?** [FILL]
 25. **One thing you need help with (500 max, 308):** Distribution. I can build fast, but once I stopped texting friends, starts went to zero. I want to learn from people who have taken a consumer app from friends to strangers: which channel to test first, how to read a tiny cohort without fooling myself, and how to make a shareable result actually get shared.
 
-**Take the $10K?** [DECIDE] It's about 0.001% and converts only at a priced round. It doesn't change the YC or speedrun math.
+**Take the $10K?** **Yes (Kenneth, 10-18).** It's about 0.001% and converts only at a priced round. The money can't land without a company to sign: if Z Fellows says yes, form the Delaware C-corp first (LEDGER C7).
 
 ## 2. Dorm Room Fund (form gated: map each field to a block below)
 
@@ -87,7 +87,7 @@ Don't submit DRF before the 10-21 number exists. Student partners will see that 
 
 **What exists (10-18):** the Venture Partner Program (a student investing role) and the Research Fellowship. **There's no founder application**, and "Contrary Talent" is on no current first-party page. The VP 2026 final deadline was Sep 13. The Typeform still loads.
 
-[DECIDE between A and B]
+**Kenneth chose B (10-18):** hold the founder note until a warm intro exists. No late VP application. Option A is kept below for the record only.
 - **A. Late VP application.** It puts you inside the network Contrary sources founders from. The cost is a school-year role that runs until you graduate, competing with Alt. Ego for hours. Disclose that you're a founder. Email vp@contrary.com about late applications first. You send that email; no one has been contacted.
 - **B. Founder note, held for a warm intro.** There's no Seton Hall VP. The closest campus VPs are Columbia, Princeton and Penn.
 

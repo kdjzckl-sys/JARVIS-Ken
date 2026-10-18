@@ -341,3 +341,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-18 17:16] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-18-markets-close.md (turns=22, cost=$1.198)
 [2026-10-18 17:29] vision: the 2026-10-16 run wrote the tenant-seeding brief but skipped state.md + the queue comment-out (likely the same max_turns class as 10-17); backfilled today so the topic wasn't re-run.
 [2026-10-18 17:29] Vision→Ultron (Wire 2): revocation-rolling-jwt-sessions-request-time-authz applies to alt-ego, auctus (+ wall-street-os) — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-18-revocation-rolling-jwt-sessions-request-time-authz.md
+[2026-10-18 17:31] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-18-revocation-rolling-jwt-sessions-request-time-authz.md (turns=28, cost=$2.2083)
