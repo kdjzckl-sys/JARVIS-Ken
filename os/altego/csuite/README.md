@@ -32,6 +32,9 @@ It prints the box check, landings, starts and finishers against the 10-17 baseli
 | Application calendar (ZF 10-22, DRF 10-23, speedrun 10-30, YC 10-31) | `LEDGER.md`, last section |
 | YC founder video shoot card | `../vc-playbook/YC-FOUNDER-VIDEO.md` |
 | Finisher interview template | `interviews/TEMPLATE.md` |
+| 2-minute product demo plan | `../vc-playbook/DEMO-VIDEO-PLAN.md` |
+| Measured findings (the intake leaks at prompt 1) | `findings/` |
+| **Latest handoff: where everything stands** | `../HANDOFF-2026-10-18-csuite.md` |
 | App Store work at ANVIL (stark → ultron) | `../routed/2026-10-17-app-store-taste-pass.md` |
 | Token sheet + four-screen audit for stark | `../brand-system/TOKENS-v1.md`, `../brand-system/token-audit.mjs` |
 

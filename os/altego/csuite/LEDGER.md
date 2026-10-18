@@ -127,6 +127,14 @@ Archetype × age job feed (`os/altego/job-feed/`), catalog expansion beyond the 
 
 | # | Thread | Owner | Status | Next action |
 |---|---|---|---|---|
-| R8 | **Measured leak = prompt 1, not intake length.** 30d: 5 of the 11 who reached p1 left there; everyone past p2 finished all 37 screens. | Kenneth decides → stark builds → ultron gates | PROPOSED | Experiment: open with p8 ("I feel most like myself when I'm ___"), move p1 last, first placeholder "One honest sentence is enough." Keep if the next 10 at p1 submit ≥ 8. `findings/2026-10-18-intake-leak-is-prompt-one.md` |
+| R8 | **Measured leak = prompt 1, not intake length.** 30d: 5 of the 11 who reached p1 left there; everyone past p2 finished all 37 screens. | Kenneth decides; ultron gates | **PREPARED + e2e-verified**: exp/easy-first-prompt @ cff68d6 | Experiment: open with p8 ("I feel most like myself when I'm ___"), move p1 last, first placeholder "One honest sentence is enough." Keep if the next 10 at p1 submit ≥ 8. `findings/2026-10-18-intake-leak-is-prompt-one.md` |
 | R9 | Landing v2 pushed (605a5a0) but NOT LIVE: Render only redeploys on server/ changes | Kenneth (one click) | BLOCKED on Manual Deploy | Render → altego-backend → Manual Deploy → Deploy latest commit. Permanent fix: branch `chore/render-build-filter` @ ce487f2 |
 | R10 | Share rate unmeasured: 0 `share_card_shared` events in 30d; all finishers predate the share ship | PRISM (scoreboard reads it) | OPEN | First post-10-19 finisher is the first reading |
+
+## Deploy status, 10-18 evening (verified live with curl)
+
+| # | What | State |
+|---|---|---|
+| R1/R2 | Landing v2 + entry copy (605a5a0) | **LIVE** after Kenneth's Manual Deploy. No time claim anywhere; "8 questions, a few either/or choices, then your card". Post-deploy baseline: `dashboard/2026-10-18-postdeploy-baseline.json`. |
+| R9 | Render root-file deploy gap | Worked around by the Manual Deploy. Permanent fix ready on `chore/render-build-filter` @ ce487f2. |
+| R3/R6 | Fabricated House numbers | **STILL LIVE: "47 active members" x2 on /app.** Fix verified on `fix/no-fabricated-state` @ e5e2b25 (e2e pass, fakeNames [], 0 errors). Ship it **before Monday's texts** (strangers' first look). Kenneth's call whether to wait for ultron or ship the copy-only fix now. |

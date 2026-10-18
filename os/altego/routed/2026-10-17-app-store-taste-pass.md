@@ -141,3 +141,14 @@ Not a verdict on its own. It's the checklist the token pass has to drive toward 
 ## R3 follow-up, 2026-10-18: `fix/no-fabricated-state` now @ `e5e2b25`
 
 Added: the static "Recent signal" Brotherhood Feed card showed three invented items to every user: "Marcus…", "House of Iron pulled ahead of House of the Spear", "an elder… opened office hours". It's replaced with the House feed's own empty-state copy. A sweep outside `*_DEMO_UNUSED` finds no invented names or counts. `HOUSE_ELDERS` is reference data and isn't rendered. 6/6 inline scripts parse.
+
+## R8 experiment PREPARED + VERIFIED by PRISM, 2026-10-18: `exp/easy-first-prompt` @ `cff68d6` (stacked on `e5e2b25`)
+
+- **Change:** p8 ("I feel most like myself when I'm ___") opens, p1 (the heavy essay) closes. The first placeholder reads "One honest sentence is enough."
+- **Verified locally:**
+  - e2e-intake on Chromium: `birth-optional (P2)`, reveal reached after 52 steps, `fakeNames: []`, 0 console or page errors.
+  - Direct check: Prompt 1 of 8 renders the p8 text plus the new placeholder.
+  - test-archetype-read 6/6. Inline scripts 6/6.
+- **Scoring is order-independent:** extraction is additive over `promptId`, and the server read labels each answer with its `promptId`.
+- **Not run:** WebKit, smoke:auth, smoke:browser. stark runs those, ultron gates, and Kenneth decides whether to ship the experiment or only the fix.
+- **Cosmetic, pre-existing:** the static `#q-counter` reads "Question 1 of 8" for about 1s before JS sets "Prompt 1 of 8".
