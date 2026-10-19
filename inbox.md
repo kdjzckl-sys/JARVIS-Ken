@@ -349,3 +349,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-19 10:38] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-19-extro-daily.md (turns=26, cost=$3.6082)
 [2026-10-19 10:38] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-10-19-extro-daily.md at 9/20, retry skipped (cap=2 median=2.47) - weakest: actionability (The brief contains no draft text at all, only pointers to files and a vague 'hook is its seat or news line' description, and it lists only three drafts despite claiming four, so none can be judged sendable as-is.)
 [2026-10-19T11:26:13] [P1] ultron escalation — jarvis: jarvis-mcp-vercel re-verify: write-gate hook fails OPEN (no onFailure block) and set_env can create NODE_OPTIONS/npm_config keys - writes NO-GO until 3 XS/S fixes  Brief: JARVIS/wiki/raw/agents/ultron/2026-10-19-jarvis-mcp-vercel.md
+[2026-10-19 12:09] bmw FAILED — API max_turns: max_turns
