@@ -49,10 +49,20 @@ merge to master, never deploy, never send any email.**
       `npm run check:accounts` green (all assertions pass), smoke gate GO (exit 0, build +
       boot + pagination + advisory-parked + login + auth-providers all PASS). Committed locally
       on feat/accounts-connectors; not pushed.
-- [ ] **Market-book refresh for secondary workspaces** - an owner action ("Pull latest market
-      book") that merges newly sourced companies/signals/buyers/contacts from the primary book into
-      the workspace WITHOUT touching its stages, activities, outreach, snapshots, outcomes or
-      imported rows. Dedupe on the store key. Smoke-test isolation both ways.
+- [x] **Market-book refresh for secondary workspaces** - DONE 2026-10-19 (cf64513). Owner-only
+      "Pull latest market book" button on /settings (non-primary workspaces), POST
+      /api/workspace/refresh, CSRF + rate-limited (1/min). Merges net-new public
+      companies/signals/buyers/contacts from the primary org's book, deduped on each record's own
+      id; reuses cloneMarketBook's public/private split (co_imp_* + import-sourced contacts never
+      leave primary) so the two paths can't disagree. Never touches the workspace's own stages,
+      activities, outreach, snapshots, outcomes, or imports - verified both directions
+      (check-accounts.ts + smoke-accounts.ts: pulls net-new, skips duplicates, second refresh is a
+      no-op, a moved card's stage survives a refresh, primary's own refresh is always a no-op,
+      rate-limited). Local backend only - pgStore.refreshMarketBook fails loudly and names why
+      (wso_companies.id is a GLOBAL primary key, not composite with org_id) rather than reporting a
+      false 0-added success; Postgres parity is the next checklist item. Fixed a latent
+      check-accounts.ts bug along the way (ok() only took 2 args, new tests needed 3 for a debug
+      message). tsc clean, check:accounts all PASS, smoke gate GO (exit 0).
 - [ ] **Postgres parity for new workspaces** - on pg backends a new workspace's org starts empty;
       seed it from the primary org's market rows (same rules as cloneMarketBook) inside one
       transaction. Test against a Neon BRANCH only, never main.
