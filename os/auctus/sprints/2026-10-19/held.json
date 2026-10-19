@@ -1,0 +1,72 @@
+[
+ {
+  "to": "pfallon@csgpartners.com",
+  "lead_slug": "csg-partners-llc",
+  "verdict": "PATTERN-ONLY",
+  "reason": "Firm publishes first-initial+lastname addresses for ~21 staff; Fallon's own not listed.",
+  "source_checked": "https://www.csgpartners.com/team"
+ },
+ {
+  "to": "ddemuth@cfoconsultingpartners.com",
+  "lead_slug": "cfo-consulting-partners-llc",
+  "verdict": "UNVERIFIED",
+  "reason": "Firm site publishes no staff emails at all, so no pattern evidence either. RocketReach-type sources only.",
+  "source_checked": "https://cfoconsultingpartners.com/our-team/"
+ },
+ {
+  "to": "natalie@jcityrealty.com",
+  "lead_slug": "jcity-realty-llc",
+  "verdict": "STALE",
+  "reason": "Moved to Triplemint 2020, now Corcoran Sawyer Smith (JerseyDigs 2025). jcityrealty.com homepage/office page does not mention her; agents page not confirmed.",
+  "source_checked": "https://www.realtrends.com/agent-profile/natalie-miniard-new-jersey/"
+ },
+ {
+  "to": "brian@boynerealtyjc.com",
+  "lead_slug": "boyne-realty",
+  "verdict": "UNVERIFIED",
+  "reason": "Site publishes only info@ in this format; Brian Henry not named on homepage; 'Meet My team' page not seen; search found nothing on him.",
+  "source_checked": "https://boynerealtyjc.com"
+ },
+ {
+  "to": "jan@cocciarealty.com",
+  "lead_slug": "coccia-realty-inc-better-homes-gardens",
+  "verdict": "UNVERIFIED",
+  "reason": "Homepage lists only that gmail address; no jan@ found. Domain-format pattern not shown by any first-party page.",
+  "source_checked": "https://cocciarealty.com"
+ },
+ {
+  "to": "bmorgenweck@gmail.com",
+  "lead_slug": "power-realty-group",
+  "verdict": "UNVERIFIED",
+  "reason": "No first-party site found; gmail address not published anywhere seen; only stale 2010 ActiveRain, phone 201-546-0040 matches 2010 post.",
+  "source_checked": "https://www.activerain.com/profile/jerseyrealestate"
+ },
+ {
+  "to": "kzama@aol.com",
+  "lead_slug": "kza-realty-group",
+  "verdict": "UNVERIFIED",
+  "reason": "No email published on site; aol address found nowhere first-party. Identity of 'K. Zama' is an inference.",
+  "source_checked": "https://kzarealty.com"
+ },
+ {
+  "to": "rick@remny.com",
+  "lead_slug": "rem-residential",
+  "verdict": "UNVERIFIED",
+  "reason": "Phone (212) 260-8060 only; no address or format published.",
+  "source_checked": "https://remny.com"
+ },
+ {
+  "to": "gpine@gebroehammer.com",
+  "lead_slug": "gebroe-hammer-associates",
+  "verdict": "UNVERIFIED",
+  "reason": "No Pine on management page (lists Ken Uranowitz, Nancy Reilly); only info@ published, so no pattern either.",
+  "source_checked": "https://www.gebroehammer.com/management/"
+ },
+ {
+  "to": "dk@hvp.com",
+  "lead_slug": "harborview-properties",
+  "verdict": "UNVERIFIED",
+  "reason": "address is published, but nothing first-party ties it to 'Dale', whom the email greets",
+  "source_checked": "https://hvp.com"
+ }
+]

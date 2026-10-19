@@ -1,7 +1,7 @@
 {
  "from": "kenneth@auctussystemsops.com",
  "built": "2026-10-19",
- "status": "STAGED, not sent",
+ "status": "STAGED, not sent. VERIFIED-ONLY (JARVIS 2026-10-19 live first-party check)",
  "messages": [
   {
    "lead_slug": "midcap-advisors-llc",
@@ -11,17 +11,8 @@
    "vertical": "finance",
    "core_words": 91,
    "provenance": "midcap-advisors-llc",
-   "campaign": "em-1019-sprint"
-  },
-  {
-   "lead_slug": "csg-partners-llc",
-   "to": "pfallon@csgpartners.com",
-   "subject": "The ESOP lifecycle work you added",
-   "body": "Patrick,\n\nIn April CSG widened its post-transaction work to the full ESOP lifecycle, with Steve Suckow running client services. That turns one-time deal clients into companies you serve every year, and the yearly prep is where staff hours pile up.\n\nAt Auctus I build workflows for repeat work like that. AI pulls each client's data every cycle and drafts the annual deliverables for your team to review.\n\nIs Friday the 23rd at 11:30 or Saturday the 24th at 10 open for a short call?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em1019&utm_content=csg-partners-llc\n\nKenneth\nAuctus Systems & Ops",
-   "vertical": "finance",
-   "core_words": 87,
-   "provenance": "csg-partners-llc",
-   "campaign": "em-1019-sprint"
+   "campaign": "em-1019-sprint",
+   "verified_by": "JARVIS 2026-10-19: https://midcapadvisors.com/team"
   },
   {
    "lead_slug": "aec-advisors",
@@ -31,17 +22,8 @@
    "vertical": "finance",
    "core_words": 88,
    "provenance": "aec-advisors",
-   "campaign": "em-1019-sprint"
-  },
-  {
-   "lead_slug": "cfo-consulting-partners-llc",
-   "to": "ddemuth@cfoconsultingpartners.com",
-   "subject": "More clients without another partner",
-   "body": "David,\n\nCFO Consulting Partners rents out finance capacity to middle market and PE-backed companies, so every new client costs a senior person's calendar.\n\nThis is Kenneth Lionel. What Auctus does is hand the first pass of recurring work, reconciliations and variance commentary, to AI. Your people review it rather than build it, which is how a firm adds clients without adding a partner.\n\nDoes this Friday at 3pm work, or Saturday morning at 11? No fee for the conversation.\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em1019&utm_content=cfo-consulting-partners-llc\n\nKenneth\nAuctus Systems & Ops",
-   "vertical": "finance",
-   "core_words": 80,
-   "provenance": "cfo-consulting-partners-llc",
-   "campaign": "em-1019-sprint"
+   "campaign": "em-1019-sprint",
+   "verified_by": "JARVIS 2026-10-19: https://www.aecadvisors.com/about/people"
   },
   {
    "lead_slug": "corporate-fuel-advisors",
@@ -51,7 +33,8 @@
    "vertical": "finance",
    "core_words": 80,
    "provenance": "corporate-fuel-advisors",
-   "campaign": "em-1019-sprint"
+   "campaign": "em-1019-sprint",
+   "verified_by": "JARVIS 2026-10-19: https://corporatefuel.com/team/john-c-simons"
   },
   {
    "lead_slug": "stone-goff-partners",
@@ -61,17 +44,19 @@
    "vertical": "finance",
    "core_words": 81,
    "provenance": "stone-goff-partners",
-   "campaign": "em-1019-sprint"
+   "campaign": "em-1019-sprint",
+   "verified_by": "JARVIS 2026-10-19: https://www.stonegoff.com/contact/"
   },
   {
    "lead_slug": "coldwell-banker-realty-hoboken",
-   "to": "jill.biggs@cbrealty.com",
+   "to": "jill.biggs@coldwellbankermoves.com",
    "subject": "Leads after six in Hoboken",
    "body": "Jill,\n\nA RealTrends Top 30 mega team that is also the top Coldwell Banker team in New Jersey has a lot of buyers moving through Hoboken and Jersey City at once. The inquiries that slip tend to be the ones that land after six.\n\nI'm Kenneth and I run Auctus. I set up AI that answers a new inquiry within minutes, asks the qualifying questions and books the showing with the right agent on your team.\n\nWould Friday the 23rd at 10:30 or Saturday the 24th at 11 work for a quick call?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em1019&utm_content=coldwell-banker-realty-hoboken\n\nKenneth\nAuctus Systems & Ops",
    "vertical": "real estate",
    "core_words": 94,
    "provenance": "coldwell-banker-realty-hoboken",
-   "campaign": "em-1019-sprint"
+   "campaign": "em-1019-sprint",
+   "verified_by": "JARVIS 2026-10-19: published on https://www.coldwellbankerluxury.com/specialist/2Gs6sNY/jill-biggs (replaces jill.biggs@cbrealty.com, not published)"
   },
   {
    "lead_slug": "harper-management",
@@ -81,17 +66,8 @@
    "vertical": "real estate",
    "core_words": 83,
    "provenance": "harper-management",
-   "campaign": "em-1019-sprint"
-  },
-  {
-   "lead_slug": "jcity-realty-llc",
-   "to": "natalie@jcityrealty.com",
-   "subject": "Hiring agents at JCity",
-   "body": "Natalie,\n\nYour careers page says JCity is hiring agents, and you run a developers side next to the downtown brokerage. Every new agent adds leads to route and follow-ups somebody has to chase.\n\nAuctus is the company I run. We set up AI that takes the first reply on a new inquiry, sorts buyers from browsers and hands the warm ones to the right agent, so growing doesn't eat more of your evenings.\n\nCan we talk Friday the 23rd at 12 or Saturday the 24th at 10:30?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em1019&utm_content=jcity-realty-llc\n\nKenneth\nAuctus Systems & Ops",
-   "vertical": "real estate",
-   "core_words": 89,
-   "provenance": "jcity-realty-llc",
-   "campaign": "em-1019-sprint"
+   "campaign": "em-1019-sprint",
+   "verified_by": "JARVIS 2026-10-19: https://harpermgt.com"
   },
   {
    "lead_slug": "salmon-real-estate",
@@ -101,47 +77,8 @@
    "vertical": "real estate",
    "core_words": 86,
    "provenance": "salmon-real-estate",
-   "campaign": "em-1019-sprint"
-  },
-  {
-   "lead_slug": "boyne-realty",
-   "to": "brian@boynerealtyjc.com",
-   "subject": "Buyer agreements on Grove Street",
-   "body": "Brian,\n\nSince the NAR settlement, a buyer needs a signed written agreement before you tour a home with them, and a one-office shop on Grove Street carries that paperwork on top of everything else.\n\nI'm Kenneth Lionel and I run Auctus. The AI I set up sends the buyer agreement the moment a showing is booked, chases the signature and files it with the deal.\n\nDo you have 20 minutes Friday the 23rd at 1:30 or Saturday the 24th at 12:30?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em1019&utm_content=boyne-realty\n\nKenneth\nAuctus Systems & Ops",
-   "vertical": "real estate",
-   "core_words": 84,
-   "provenance": "boyne-realty",
-   "campaign": "em-1019-sprint"
-  },
-  {
-   "lead_slug": "coccia-realty-inc-better-homes-gardens",
-   "to": "jan@cocciarealty.com",
-   "subject": "Owning the Kearny franchise",
-   "body": "Jan,\n\nOwning the Better Homes and Gardens franchise in Kearny yourself means every call about the office lands on you, from onboarding a new agent to how fast a fresh lead hears back.\n\nMy name is Kenneth, and Auctus is my company. I set up AI that answers new inquiries within minutes, books the showing and keeps each agent's follow-ups going, so leads stop waiting on whoever is free.\n\nHow is Friday the 23rd at 2, or Saturday the 24th at 1?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em1019&utm_content=coccia-realty-inc-better-homes-gardens\n\nKenneth\nAuctus Systems & Ops",
-   "vertical": "real estate",
-   "core_words": 83,
-   "provenance": "coccia-realty-inc-better-homes-gardens",
-   "campaign": "em-1019-sprint"
-  },
-  {
-   "lead_slug": "power-realty-group",
-   "to": "bmorgenweck@gmail.com",
-   "subject": "Passaic's new rent rules",
-   "body": "Brian,\n\nPassaic's rent control ordinance caps increases at 3 percent and ended vacancy decontrol, and plenty of the landlords you sell for in Passaic County will be asking what it means for their buildings.\n\nI'm Kenneth Lionel with Auctus. We build AI that tracks each landlord client's units, flags what the new rules touch and drafts the notices for you to approve.\n\nCould you do Friday the 23rd at 3:30 or Saturday the 24th at 2:30? No charge for the call.\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em1019&utm_content=power-realty-group\n\nKenneth\nAuctus Systems & Ops",
-   "vertical": "real estate",
-   "core_words": 83,
-   "provenance": "power-realty-group",
-   "campaign": "em-1019-sprint"
-  },
-  {
-   "lead_slug": "kza-realty-group",
-   "to": "kzama@aol.com",
-   "subject": "The move into Westchester",
-   "body": "Kathy,\n\nI saw KZA announced its move from the Bronx into Westchester. A second market brings a second set of town rules and a lead flow you can't watch personally anymore.\n\nI'm Kenneth, and I run Auctus. We install AI that answers new inquiries in minutes, routes them by market and keeps following up until the person books.\n\nCould we find 20 minutes on Friday the 23rd at 4 or Saturday the 24th at 3?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em1019&utm_content=kza-realty-group\n\nKenneth\nAuctus Systems & Ops",
-   "vertical": "real estate",
-   "core_words": 75,
-   "provenance": "kza-realty-group",
-   "campaign": "em-1019-sprint"
+   "campaign": "em-1019-sprint",
+   "verified_by": "JARVIS 2026-10-19: https://salmonrealestate.com"
   },
   {
    "lead_slug": "coleman-real-estate",
@@ -151,7 +88,8 @@
    "vertical": "real estate",
    "core_words": 77,
    "provenance": "coleman-real-estate",
-   "campaign": "em-1019-sprint"
+   "campaign": "em-1019-sprint",
+   "verified_by": "JARVIS 2026-10-19: http://colemanrealestate.com/Agent/29761/Matthew-Coleman"
   },
   {
    "lead_slug": "librett-real-estate-group",
@@ -161,17 +99,8 @@
    "vertical": "real estate",
    "core_words": 87,
    "provenance": "librett-real-estate-group",
-   "campaign": "em-1019-sprint"
-  },
-  {
-   "lead_slug": "rem-residential",
-   "to": "rick@remny.com",
-   "subject": "300 buildings, two rent systems",
-   "body": "Rick,\n\nA family-owned book of 300 buildings and 12,000 units across the city, Westchester and North Jersey runs under two different rent regimes and a constant stream of maintenance tickets.\n\nMy company is Auctus. One workflow we install reads each repair request, ranks it by building and urgency, sends the routine ones straight to a vendor and keeps your stabilized filings on schedule.\n\nIs 11:30 this Friday good, or 9:30 Saturday morning?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em1019&utm_content=rem-residential\n\nKenneth\nAuctus Systems & Ops",
-   "vertical": "real estate",
-   "core_words": 76,
-   "provenance": "rem-residential",
-   "campaign": "em-1019-sprint"
+   "campaign": "em-1019-sprint",
+   "verified_by": "JARVIS 2026-10-19: https://librett.com"
   },
   {
    "lead_slug": "zona-properties",
@@ -181,27 +110,8 @@
    "vertical": "real estate",
    "core_words": 83,
    "provenance": "zona-properties",
-   "campaign": "em-1019-sprint"
-  },
-  {
-   "lead_slug": "gebroe-hammer-associates",
-   "to": "gpine@gebroehammer.com",
-   "subject": "Multifamily packages in Bergen and Hudson",
-   "body": "Greg,\n\nThirteen years selling multifamily across Bergen and Hudson means every listing starts with rent rolls, operating statements and a buyer list rebuilt for that deal.\n\nKenneth Lionel here, from Auctus. We use AI to turn a seller's rent roll and statements into a first draft of the offering package, then log each buyer follow-up, so your hours go to the phone.\n\nGot time Friday afternoon at 3:30, or Saturday at 12:30?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em1019&utm_content=gebroe-hammer-associates\n\nKenneth\nAuctus Systems & Ops",
-   "vertical": "real estate",
-   "core_words": 75,
-   "provenance": "gebroe-hammer-associates",
-   "campaign": "em-1019-sprint"
-  },
-  {
-   "lead_slug": "harborview-properties",
-   "to": "dk@hvp.com",
-   "subject": "Echo Bay is inside 10801",
-   "body": "Dale,\n\nEcho Bay puts HarborView inside New Rochelle 10801, which the state's lead registry now covers. Add Riverhill, Tarryhill and Purdy Lodge and the compliance calendar is already crowded.\n\nI'm Kenneth. Auctus installs AI that keeps registrations, tenant notices and the three year recertifications on time for each building, with your staff signing off rather than tracking.\n\nAre you free Friday the 23rd at 9 or Saturday the 24th at 2:30 for 20 minutes?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=em1019&utm_content=harborview-properties\n\nKenneth\nAuctus Systems & Ops",
-   "vertical": "real estate",
-   "core_words": 75,
-   "provenance": "harborview-properties",
-   "campaign": "em-1019-sprint"
+   "campaign": "em-1019-sprint",
+   "verified_by": "JARVIS 2026-10-19: https://zonaproperties.com"
   }
  ]
 }

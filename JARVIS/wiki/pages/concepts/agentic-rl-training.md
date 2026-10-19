@@ -267,6 +267,30 @@ This axis diverges from all thirteen prior axes in training paradigm: it uses fl
 
 Abstract only — one source. See [[flow-based-agent-training]] for the concept hub and [[llm-agent-skill-revision]] for the full skill lifecycle table (updated to include R²Flow).
 
+## Fifteenth axis: Metro-WM — Retrieval-Based Sub-Goal Grounding (2026-10-19)
+
+This axis diverges from all fourteen prior axes in its core planning mechanism: it replaces latent sub-goal *generation* with sub-goal *retrieval* from observed experience, and operates entirely at inference time without training.
+
+**The diagnosed failure**: every prior hierarchical JEPA-based approach trains a macro planner to predict latent sub-goals. Metro-WM shows empirically that this is structurally flawed — SOTA macro planners routinely emit physically unrealisable latent states that the micro planner cannot follow, regardless of training quality.
+
+**The Metro-WM fix**: construct a graph whose vertices are frames from offline expert demonstrations or random trajectories. Frames from different episodes can be stitched into routes. Planning over the full graph finds an optimal path of real, observable states to the goal. If the micro planner drifts, the graph is re-queried from the current position — instant re-planning, no retraining required.
+
+**Key results** (abstract only — treat as preliminary):
+- 37.33pp improvement in long-horizon success over next-best hierarchical approach
+- 10.9× faster inference
+- 13–56× less offline compute; fewer tuned hyperparameters
+- Outperforms an oracle with access to the query's own demonstration (graph stitching finds shorter paths)
+- Maintains performance under extremely sparse dataset conditions
+
+**Positioning against prior axes**:
+- Axes 1–14 all involve training (RL, GRPO, curriculum, flow matching), inference-time evolution (CORAL), or formal theory.
+- This axis involves no training and no evolutionary search. It is pure inference-time retrieval-based planning. The world model is the dataset of observed frames itself, not a learned approximation of dynamics.
+- Orthogonal to axis 12 (MDLM world model architecture — improves the learned world model) and axis 8 (CORAL inference-time evolution — improves through knowledge reuse across agents). Metro-WM bypasses the learned world model for sub-goal selection entirely, using raw observed states.
+
+**Implication for this cluster**: the unrealisability finding casts doubt on any hierarchical approach that generates latent sub-goals without a grounding constraint, regardless of training quality. The "quality of learned world model" variable that axes 8 and 12 optimize may be avoidable for sub-goal selection when a graph of observed states is available.
+
+Abstract only — one source. See [[hierarchical-planning]] for the concept hub and [[world-models]] for the broader world model landscape.
+
 ## Related
 
 - [[jarvis]] — runs Claude-based research agents; Claude-4.5 Sonnet is a comparison baseline in the LiteResearcher paper
@@ -293,3 +317,5 @@ Abstract only — one source. See [[flow-based-agent-training]] for the concept 
 - [[contractrl]] — concept stub for the 13th axis; contract-constrained patch repair; founding source arXiv:2610.00328
 - [[paired-output-contract-evaluation]] — sibling concept; PECA is the evaluation-time analog of ContractRL's training-time contract check
 - [[flow-based-agent-training]] — concept hub for the 14th axis; R²Flow; flow matching for recursive agent skill evolution; three flow-specific failure modes cataloged
+- [[hierarchical-planning]] — concept hub for the 15th axis; Metro-WM; retrieval-based sub-goal grounding via graph-of-frames JEPA world models; founding source arXiv:2609.31868
+- [[world-models]] — broader landscape of world model architectures used in this cluster; JEPA visual / text-based (axis 12) / code-based variants

@@ -2420,6 +2420,21 @@
       "channels": {},
       "last_run": "2026-09-11",
       "last_miss": "name too generic to search reliably; no firm-owned website found"
+    },
+    "coldwell-banker-realty-hoboken": {
+      "attempts": 0,
+      "channels": {
+        "email": {
+          "value": "jill.biggs@coldwellbankermoves.com",
+          "confidence": "verified",
+          "method": "published in Jill Biggs' own agent contact section on Coldwell Banker's site; the cbrealty.com address on file is not published",
+          "sources": [
+            "https://www.coldwellbankerluxury.com/specialist/2Gs6sNY/jill-biggs"
+          ],
+          "harvested_by": "JARVIS verify pass 2026-10-19"
+        }
+      },
+      "last_run": "2026-10-19"
     }
   }
 }
