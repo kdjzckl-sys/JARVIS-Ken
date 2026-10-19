@@ -79,7 +79,7 @@ start on the same day as every on-time club. That's a defensible yes for him.
 4. **National letter.** You're affiliated, so you need a letter from Unity national.
 5. **Distinctness.** Check the 135 RSOs for overlap: career, diversity, entertainment or networking clubs. The
    answer is the one-to-one pairing. Nobody else does that.
-6. **The Nov 4 event (Jeff Thomas, Nasdaq, South Orange).** If that room is booked, how was it booked without
+6. **The Nov 9 event (Jeff Thomas, Nasdaq, South Orange; moved from Nov 4 on 10-19).** If that room is booked, how was it booked without
    recognition? His office runs 25Live. Know the answer before he asks it.
 7. **09-14 turnout was never recorded.** Don't quote a number you can't back. "Thirty seats" was an allocation, not attendance.
 8. One line, not re-litigated: the route-04 lockup's trademark exposure was flagged to surface at the
@@ -132,7 +132,7 @@ so copy this into Outlook yourself.
 >
 > I missed the deadline, and that's on me.
 >
-> Unity Trendsetters is the first student chapter of Unity, a national organization that pairs students one-on-one with executives in entertainment, business and culture. Unity is bringing Jeff Thomas of Nasdaq to campus on November 4 for our students.
+> Unity Trendsetters is the first student chapter of Unity, a national organization that pairs students one-on-one with executives in entertainment, business and culture. Unity is bringing Jeff Thomas of Nasdaq to campus on November 9 for our students.
 >
 > We have our 15-member roster. **[PICK ONE BEFORE SENDING]** (a) if both letters are in hand: "Our advisor letter and a letter from Unity national are ready, so the application can be submitted today." (b) if not: "I can have our advisor letter and Unity national's letter to you by [date]."
 >
@@ -145,7 +145,7 @@ so copy this into Outlook yourself.
 > President, Unity Trendsetters
 
 Before sending, check two things:
-- Is the Nov 4 Nasdaq event confirmed? It comes from Unity national's copy.
+- Is the Nov 9 Nasdaq event confirmed? Kenneth: yes, Jeff Thomas confirmed (2026-10-19); start time pending Nasdaq.
 - CC Jasmine Drew. She's the **Assistant Director of Clubs and Organizations** (shu.edu advisers page), the
   co-approver for new clubs. Advisor letter template: `areas/unity/advisor-letter-2026-10-12.md`.
 

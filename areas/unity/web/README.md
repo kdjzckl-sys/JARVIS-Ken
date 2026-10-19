@@ -21,11 +21,12 @@ The CLI sometimes dies with `ECONNRESET` while polling; the build still lands. C
 | `favicon.png` | LinkedIn ink wordmark tile, 300px (from `club-events/assets/`) |
 | `og.png` | LinkedIn cover 2256x382, the share image |
 | `vercel.json` | cleanUrls + basic security headers |
-| `journey/index.html` | The Nov 4 event page, served at `/journey`. Added 2026-10-14. Hand-edit |
+| `journey/index.html` | The Nov 9 event page, served at `/journey`. Added 2026-10-14. Hand-edit |
 
 ## /journey (added 2026-10-14)
 
-The Journey, Unity x Seton Hall, Wed Nov 4 2026, 10 to noon. Every event line is copied from
+The Journey, Unity x Seton Hall, Mon Nov 9 2026, 10 to noon (date moved from Wed Nov 4 on 2026-10-19;
+start time pending Nasdaq, 10 a.m. if they can move it, else 9 or 9:30). Every event line is copied from
 `../sponsor-decks/journey-students.tpl.html` (Unity national's student sheet), which names Jeff Thomas of
 Nasdaq verbatim, so this page names him too. Same tokens, type and nav as `index.html`.
 

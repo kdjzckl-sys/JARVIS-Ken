@@ -1,8 +1,17 @@
-# The Journey, Nov 4: three-week campaign
+# The Journey, Nov 9: three-week campaign
 
-Written 2026-10-14. Countdown from today (Wed Oct 14) to the event, **Wed Nov 4, 2026, 10 a.m. to noon,
+Written 2026-10-14. Countdown from today (Wed Oct 14) to the event, **Mon Nov 9, 2026, 10 a.m. to noon,
 South Orange campus**. Every event fact below comes from Unity national's student sheet
 (`../sponsor-decks/journey-students.tpl.html`). Nothing here has been posted or sent.
+
+**Date moved 2026-10-19 (Kenneth): the event is Monday, November 9, not Wednesday, November 4.** Every
+copy block, the calendar's event-day rows and the rendered post below now say Nov 9. Only the rows keyed to
+the event moved: event day (Wed 11/4 to Mon 11/9), recap (Thu 11/5 to Tue 11/10), the day-before reminder
+(Tue 11/3 to Sun 11/8, so the "tomorrow" copy still holds), and post 3, one week out (Wed 10/28 to Mon 11/2).
+Everything else keeps its date. Copy that relied on "next Wednesday" / "this Wednesday" was rewritten.
+**The start time is pending Nasdaq:** 10 a.m. if they can move it, otherwise 9 or 9:30. All copy keeps
+10 a.m. to noon (the version sent to the Dean on 10-16); re-check every time line before it goes out.
+If anything was already posted or sent with Nov 4, it needs a correction, not just new copy.
 
 Landing page: `../web/journey/index.html`, served at `unity-trendsetters.vercel.app/journey` once it's on
 production. Until Kenneth deploys it to prod, every "link" line below points at a page that 404s.
@@ -16,7 +25,7 @@ Run these first. Each one changes copy below.
 
 | # | Gate | Owner | Due | If it fails |
 |---|---|---|---|---|
-| G1 | **Jeff Thomas confirmed in writing for Nov 4.** The name comes from Unity national's copy; the 10-07 sponsor-targets file still called Nasdaq unconfirmed. | President | Thu 10/15 | Use the **fallback** lines marked below. Say "markets-focused", never "Nasdaq", and pull his name from the landing page and the IG post. |
+| G1 | **Jeff Thomas confirmed for Mon Nov 9** (Kenneth, 2026-10-19). Name: cleared. **Start time: pending Nasdaq** (10 a.m. if they can move it, otherwise 9 or 9:30). Copy keeps 10 a.m. to noon until Nasdaq answers. | President | Time: before Post 2 (Wed 10/21) | Use the **fallback** lines marked below. Say "markets-focused", never "Nasdaq", and pull his name from the landing page and the IG post. |
 | G2 | **Room booked.** Who booked it, and under which office? An unrecognized club can't reserve rooms through Campus Groups. | President | Fri 10/16 | Copy keeps "exact location will be announced". Don't print flyers with a room. |
 | G3 | **RSVP route.** There's no form or Eventbrite on disk. The page uses a mailto to `kenneth.lionel@student.shu.edu` as a placeholder. | Guest Relations & Membership | Fri 10/16 | Stays email. Membership logs every RSVP email into one sheet the same day. |
 | G4 | **Can we use the University's name in advertising?** Seton Hall lists "use of University name in campus events, activities, and advertising" and "permission to recruit, advertise, and fundraise through approved university channels" as privileges of *recognized* organizations ([shu.edu, Manage Your Organization](https://www.shu.edu/student-organizations/manage-your-organization.html)). The chapter isn't recognized yet. The event title is "Unity × Seton Hall University". | President | Fri 10/16 | Ask Mark Schild whether the event runs under a University office (he's on the program). If yes, that office's sponsorship covers the name. If no, flyers and posts say "on the Seton Hall campus" and drop "× Seton Hall University". |
@@ -45,12 +54,12 @@ lands on the desk of the person you're asking for a favour.
 | Fri 10/23 | GroupMe / class chats | Blast 2 | Head of Communications |
 | Mon 10/26 | Instagram | Story set B: who Jeff Thomas is | Marketing & Media |
 | Tue 10/27 | Email | Faculty follow-up, one line | Head of Communications |
-| Wed 10/28 | Instagram | Post 3: one week out | Marketing & Media |
 | Thu 10/29 | Instagram + landing page | Room announced (only after G2) | Marketing & Media, Executive Vice President |
+| Mon 11/2 | Instagram | Post 3: one week out | Marketing & Media |
 | Mon 11/2 | GroupMe / class chats | Blast 3 | Head of Communications |
-| Tue 11/3 | Email + text | Reminder to everyone who RSVP'd | Guest Relations & Membership |
-| Wed 11/4 | Instagram | Story set C: today, 10 a.m.; then live coverage | Marketing & Media |
-| Thu 11/5 | Instagram + LinkedIn | Recap by 9 a.m. (the Marketing & Media seat's own metric) | Marketing & Media |
+| Sun 11/8 | Email + text | Reminder to everyone who RSVP'd | Guest Relations & Membership |
+| Mon 11/9 | Instagram | Story set C: today, 10 a.m.; then live coverage | Marketing & Media |
+| Tue 11/10 | Instagram + LinkedIn | Recap by 9 a.m. (the Marketing & Media seat's own metric) | Marketing & Media |
 
 ## Copy, ready to paste
 
@@ -61,7 +70,7 @@ Run through `py bin/slop/score.py` on 2026-10-14. Scores are in the last section
 ```text
 The Journey comes to Seton Hall.
 
-Wednesday, November 4, from 10 a.m. to noon on the South Orange campus.
+Monday, November 9, from 10 a.m. to noon on the South Orange campus.
 
 Jeff Thomas, Global Head of Revenue and Global Head of Listings at Nasdaq, sits down with a journalist to talk about capital markets and how businesses grow. John Gaiters, founder of Unity, and Associate Dean Mark Schild open the morning.
 
@@ -81,7 +90,7 @@ Executives talk through the decisions and relationships that shaped their career
 ### Thu 10/15 · Instagram story set A · Marketing & Media
 
 ```text
-Frame 1: NOV 4. 10 A.M. ON CAMPUS.
+Frame 1: NOV 9. 10 A.M. ON CAMPUS.
 Frame 2: Featuring Jeff Thomas, Global Head of Revenue and Global Head of Listings, Nasdaq.
 Frame 3: The Journey. RSVP [link sticker: unity-trendsetters.vercel.app/journey]
 ```
@@ -89,7 +98,7 @@ Frame 3: The Journey. RSVP [link sticker: unity-trendsetters.vercel.app/journey]
 ### Fri 10/16 · GroupMe / class chats, blast 1 · Head of Communications
 
 ```text
-Wednesday Nov 4, 10 to noon on campus: The Journey, put on by Unity Trendsetters. The featured conversation is Jeff Thomas, who runs revenue and listings at Nasdaq. Thinking about finance or markets, or just how a career actually gets built? Come. RSVP: unity-trendsetters.vercel.app/journey
+Monday Nov 9, 10 to noon on campus: The Journey, put on by Unity Trendsetters. The featured conversation is Jeff Thomas, who runs revenue and listings at Nasdaq. Thinking about finance or markets, or just how a career actually gets built? Come. RSVP: unity-trendsetters.vercel.app/journey
 ```
 
 ### Mon 10/19 · Faculty and department email · Head of Communications
@@ -99,13 +108,13 @@ member. One email per professor, never a BCC blast. Attach the student program P
 (`Unity-x-Seton-Hall-The-Journey-Student-Program.pdf`).
 
 ```text
-Subject: A Nasdaq executive on campus Nov 4, for your students
+Subject: A Nasdaq executive on campus Nov 9, for your students
 
 Professor [Name],
 
 I'm Kenneth Lionel, a sophomore in Mathematical Finance and president of Unity Trendsetters, the Seton Hall chapter of Unity.
 
-On Wednesday, November 4, from 10 a.m. to noon on the South Orange campus, Unity is hosting The Journey. Jeff Thomas, Global Head of Revenue and Global Head of Listings at Nasdaq, is the featured conversation, and Associate Dean Mark Schild opens the morning.
+On Monday, November 9, from 10 a.m. to noon on the South Orange campus, Unity is hosting The Journey. Jeff Thomas, Global Head of Revenue and Global Head of Listings at Nasdaq, is the featured conversation, and Associate Dean Mark Schild opens the morning.
 
 Would you be willing to mention it to your classes or post it on your course page? Everything is on one page: unity-trendsetters.vercel.app/journey. The one-page program is attached.
 
@@ -136,7 +145,7 @@ Subject: Listing The Journey on Campus Groups
 
 Dean Schild,
 
-Thank you again for opening The Journey on November 4. One logistics question: Unity Trendsetters isn't a recognized organization yet, so we can't list the event on Campus Groups or the events calendar ourselves.
+Thank you again for opening The Journey on November 9. One logistics question: Unity Trendsetters isn't a recognized organization yet, so we can't list the event on Campus Groups or the events calendar ourselves.
 
 Is the event running under your office, and if so, could it be listed there? If not, would you be comfortable with Hall Street Fund co-promoting it?
 
@@ -151,13 +160,13 @@ Kenneth
 Said at the start of the HSF meeting, 30 seconds:
 
 ```text
-One thing. On Wednesday, November 4, from 10 to noon on campus, Unity Trendsetters is hosting The Journey, and the featured conversation is Jeff Thomas, who runs revenue and listings at Nasdaq, talking capital markets with a journalist. If you're in this room, you're who it's for. Link's in the HSF chat.
+One thing. On Monday, November 9, from 10 to noon on campus, Unity Trendsetters is hosting The Journey, and the featured conversation is Jeff Thomas, who runs revenue and listings at Nasdaq, talking capital markets with a journalist. If you're in this room, you're who it's for. Link's in the HSF chat.
 ```
 
 Posted in the HSF group chat right after:
 
 ```text
-As mentioned at the meeting: The Journey is Wed Nov 4, 10 to noon on campus. Jeff Thomas of Nasdaq talks capital markets with a journalist, and students get the floor after. Bring a question. RSVP: unity-trendsetters.vercel.app/journey
+As mentioned at the meeting: The Journey is Mon Nov 9, 10 to noon on campus. Jeff Thomas of Nasdaq talks capital markets with a journalist, and students get the floor after. Bring a question. RSVP: unity-trendsetters.vercel.app/journey
 ```
 
 ### Wed 10/21 · Instagram post 2, the program carousel · Marketing & Media
@@ -175,7 +184,7 @@ Here's the full morning.
 11:45 Closing reflections
 11:50 Connections
 
-Wednesday, November 4, South Orange campus. RSVP at the link in bio.
+Monday, November 9, South Orange campus. RSVP at the link in bio.
 ```
 
 ### Thu 10/22 · Flyers · Marketing & Media
@@ -188,7 +197,7 @@ layout, not a new design.
 THE JOURNEY
 Leadership, Enterprise & Opportunity
 
-Wednesday, November 4 · 10 a.m. to noon
+Monday, November 9 · 10 a.m. to noon
 Seton Hall University, South Orange campus · exact location to be announced
 
 Featuring Jeff Thomas
@@ -202,7 +211,7 @@ RSVP: unity-trendsetters.vercel.app/journey  [QR code to the same URL]
 ### Fri 10/23 · GroupMe / class chats, blast 2 · Head of Communications
 
 ```text
-Reminder: The Journey is Wednesday Nov 4, 10 to noon on campus. Jeff Thomas of Nasdaq does a live conversation on capital markets, then students get the floor for questions. Bring one. Full schedule and RSVP: unity-trendsetters.vercel.app/journey
+Reminder: The Journey is Monday Nov 9, 10 to noon on campus. Jeff Thomas of Nasdaq does a live conversation on capital markets, then students get the floor for questions. Bring one. Full schedule and RSVP: unity-trendsetters.vercel.app/journey
 ```
 
 ### Mon 10/26 · Instagram story set B · Marketing & Media
@@ -210,7 +219,7 @@ Reminder: The Journey is Wednesday Nov 4, 10 to noon on campus. Jeff Thomas of N
 ```text
 Frame 1: Who is Jeff Thomas?
 Frame 2: Global Head of Revenue and Global Head of Listings at Nasdaq.
-Frame 3: On Wednesday, Nov 4, he's on our campus talking capital markets with a journalist.
+Frame 3: On Monday, Nov 9, he's on our campus talking capital markets with a journalist.
 Frame 4: Bring a question. RSVP [link sticker]
 ```
 
@@ -221,17 +230,7 @@ Frame 2 uses only the title on Unity's sheet. Don't add biography lines that are
 Reply on the same thread, only to professors who didn't answer:
 
 ```text
-Professor [Name], a short follow-up on The Journey next Wednesday, Nov 4, 10 to noon, in case a mention in class is still possible. If not, no problem. Thank you.
-```
-
-### Wed 10/28 · Instagram post 3, one week out · Marketing & Media
-
-```text
-One week.
-
-Next Wednesday, 10 a.m., the Journey comes to the South Orange campus. Jeff Thomas of Nasdaq, an executive panel, and twenty minutes of student questions.
-
-RSVP at the link in bio.
+Professor [Name], a short follow-up on The Journey on Monday, Nov 9, 10 to noon, in case a mention in class is still possible. If not, no problem. Thank you.
 ```
 
 ### Thu 10/29 · Room announced · Marketing & Media, Executive Vice President
@@ -239,16 +238,26 @@ RSVP at the link in bio.
 Only after G2. Update the landing page's "Where" line, then story:
 
 ```text
-The Journey has a room: [ROOM, BUILDING]. Wednesday, Nov 4, 10 a.m. See you there.
+The Journey has a room: [ROOM, BUILDING]. Monday, Nov 9, 10 a.m. See you there.
+```
+
+### Mon 11/2 · Instagram post 3, one week out · Marketing & Media
+
+```text
+One week.
+
+A week from today, Monday at 10 a.m., the Journey comes to the South Orange campus. Jeff Thomas of Nasdaq, an executive panel, and twenty minutes of student questions.
+
+RSVP at the link in bio.
 ```
 
 ### Mon 11/2 · GroupMe / class chats, blast 3 · Head of Communications
 
 ```text
-This Wednesday, 10 to noon: The Journey, with Jeff Thomas of Nasdaq. [ROOM]. If you RSVP'd, you're set. If you haven't, it takes ten seconds: unity-trendsetters.vercel.app/journey
+A week from today, Monday Nov 9, 10 to noon: The Journey, with Jeff Thomas of Nasdaq. [ROOM]. If you RSVP'd, you're set. If you haven't, it takes ten seconds: unity-trendsetters.vercel.app/journey
 ```
 
-### Tue 11/3 · Reminder email and text to RSVPs · Guest Relations & Membership
+### Sun 11/8 · Reminder email and text to RSVPs · Guest Relations & Membership
 
 Email:
 
@@ -257,7 +266,7 @@ Subject: Tomorrow, 10 a.m.: The Journey
 
 Hi [First name],
 
-You're on the list for The Journey tomorrow, Wednesday, November 4, from 10 a.m. to noon in [ROOM].
+You're on the list for The Journey tomorrow, Monday, November 9, from 10 a.m. to noon in [ROOM].
 
 Jeff Thomas of Nasdaq is the featured conversation at 11:10, and the student dialogue at 10:50 is your chance to ask the panel a question. Come with one.
 
@@ -267,7 +276,7 @@ See you tomorrow,
 Unity Trendsetters
 ```
 
-Text, Wednesday 8 a.m.:
+Text, Monday 8 a.m.:
 
 ```text
 The Journey is today, 10 a.m., [ROOM]. Bring one question for the panel. See you there. Unity Trendsetters
@@ -275,7 +284,7 @@ The Journey is today, 10 a.m., [ROOM]. Bring one question for the panel. See you
 
 Texts go only to people who gave a number and agreed to texts when they RSVP'd.
 
-### Wed 11/4 · Instagram story set C · Marketing & Media
+### Mon 11/9 · Instagram story set C · Marketing & Media
 
 ```text
 Frame 1 (8 a.m.): Today. 10 a.m. [ROOM].
@@ -288,7 +297,7 @@ Frame 3 (noon): Thank you to Jeff Thomas, John Gaiters and Dean Schild. Recap to
 Brand: BRAND.md tokens. Ink `#101014` ground, Signal `#FFC426` only on ink, Paper `#FAF7F0`. Type is the
 club site's: Instrument Serif for display, a sans for detail (Inter on the rendered post). Logo is
 route 03, reversed cut, at or above 180px wide (BRAND.md floor). No Nasdaq mark or colour. No faces we
-don't have rights to; there is no Nov 4 photography yet.
+don't have rights to; there is no Nov 9 photography yet.
 
 **V1 · IG post 1, announcement · 1080×1350 · rendered.** `ig-post-01-announce.png`, source
 `ig-post-01.tpl.html` (re-render with `py render.py` from this folder). Ink ground with a single soft gold wash top right (the site hero's treatment). Top
@@ -306,7 +315,7 @@ directly above it. For the program story, the seven segments stack as time (Inte
 (Instrument Serif 56px), the Featured row on a `#1A1A20` card.
 
 **V3 · Post 3, one week out · 1080×1350.** Paper ground for contrast against posts 1 and 2 in the grid.
-"One week." in Instrument Serif at 260px, Ink, top left. Below: "Wednesday, November 4 · 10 a.m. · South
+"One week." in Instrument Serif at 260px, Ink, top left. Below: "Monday, November 9 · 10 a.m. · South
 Orange campus" in Inter 500 at 38px. Bottom: route 03 can't sit on paper in its gold-script cut (BRAND.md:
 gold script on paper fails contrast), so use the `03-theset-mono` cut in Ink at 240px wide.
 

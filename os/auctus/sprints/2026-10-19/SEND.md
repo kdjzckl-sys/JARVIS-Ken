@@ -9,7 +9,7 @@ Every address below was checked against a live first-party page on 10-19 and pas
 | Wed 10-21 | `queue-wed.json` | 10 |
 | Thu 10-22 | `queue-thu.json` | 2 |
 
-Every email asks for the free 20-minute call, Fri 10-23 or Sat 10-24, with named times.
+Every email asks for the free 20-minute call, Fri 10-23 or Sat 10-24, with named times. **On 10-19, 30 of the named times weren't open on Calendly** (e.g. "Friday at 2", "Saturday at 9"). Every one was moved to a real open slot. Open slots: Fri 8:00-10:00, 12:00-12:30, 5:30-6:30; Sat 10:30-4:30. If you change Calendly availability, re-run the slot check before sending.
 
 ## One-time setup (about 10 minutes, only you can do it)
 

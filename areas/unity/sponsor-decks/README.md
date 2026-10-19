@@ -7,18 +7,18 @@ the PepsiCo x Unity / Bentonville 4-pager (`Downloads/Unity-Journey-Sponsorship-
 |---|---|---|
 | Nasdaq-themed markets half-day (SHU chapter) | `nasdaq.tpl.html` | `Unity-Trendsetters-Markets-Half-Day-Sponsorship.pdf` |
 | Unity Trendsetters LA (general, all TBA) | `la.tpl.html` | `Unity-Trendsetters-LA-Sponsorship.pdf` |
-| The Journey, Unity x Seton Hall, Wed Nov 4 2026: sponsor deck (5 pp) | `journey-sponsor.tpl.html` | `Unity-x-Seton-Hall-The-Journey-Sponsorship.pdf` |
-| The Journey, Unity x Seton Hall, Wed Nov 4 2026: student program (2 pp, one sheet) | `journey-students.tpl.html` | `Unity-x-Seton-Hall-The-Journey-Student-Program.pdf` |
+| The Journey, Unity x Seton Hall, Mon Nov 9 2026: sponsor deck (5 pp) | `journey-sponsor.tpl.html` | `Unity-x-Seton-Hall-The-Journey-Sponsorship.pdf` |
+| The Journey, Unity x Seton Hall, Mon Nov 9 2026: student program (2 pp, one sheet) | `journey-students.tpl.html` | `Unity-x-Seton-Hall-The-Journey-Student-Program.pdf` |
 
 The **Unity Los Angeles Summit, Nov 19–20** ("The Journey" LA: 2-page sponsor and student decks,
 priced tiers) is a separate build with its own look, fonts and checks: see `la-summit/README.md`.
-Don't confuse it with the Nov 4 Seton Hall "The Journey" above. They share a name, not an event.
+Don't confuse it with the Nov 9 Seton Hall "The Journey" above. They share a name, not an event.
 
-## The Journey, Nov 4 (added 2026-10-11)
+## The Journey, Nov 9 (added 2026-10-11; date moved from Nov 4 on 2026-10-19)
 
 Both pieces are built from the event and sponsorship copy Kenneth pasted on 2026-10-11, which is Unity
 national's own text. Program lines, tiers and benefits are that copy. Only the layout, the weekday
-(Wednesday) and the per-segment durations, which are arithmetic on the given times, are added.
+(Monday) and the per-segment durations, which are arithmetic on the given times, are added.
 
 - **Prices are on the sponsor deck** ($25k / $15k / $10k / $5k) because the source states them. The
   10-09 "no prices" call covered the Markets and LA decks only.
@@ -54,15 +54,18 @@ national's own text. Program lines, tiers and benefits are that copy. Only the l
 Open before either goes out:
 - [ ] **John signs off on the p5 proposals** (representative counts, Presenting comms recognition). They're
       Unity national's commitments to keep, not ours.
-- [x] Date is **Wed Nov 4** (Kenneth, 2026-10-16). It was moved to Mon Nov 9 earlier that day and reverted
+- [x] Date is **Mon Nov 9** (Kenneth, 2026-10-19, final; supersedes the 10-16 revert to Wed Nov 4). Switched
       everywhere: these decks, `../web/journey/`, `../journey-campaign/`, `../charter-deck/`,
-      `../winston-roberts-brief-2026-10-12.md`. Vercel preview `jigkg0d7v` shows Nov 9 and is stale; `qdpy7bmei` shows Nov 4.
+      `../winston-roberts-brief-2026-10-12.md`. Vercel preview `qdpy7bmei` shows the stale Nov 4; `jigkg0d7v`
+      (Nov 9) predates later edits. Neither is current; nothing was redeployed on 10-19.
+- [ ] **Start time pending Nasdaq.** 10 a.m. if they can move it, otherwise 9 or 9:30. Both pieces keep
+      10 a.m.&ndash;noon (the version Kenneth sent the Dean on 10-16) until Nasdaq answers; the program times would shift with it.
 - [ ] **No RSVP or registration route** in the source, so the student sheet doesn't tell anyone how to attend.
 - [ ] "Watch a Unity Gathering" was dropped from both because there's no link target on disk.
 - [ ] The exact room on campus is TBA. Both pieces say it will be announced.
 - [x] Mark Schild carries his official title on both pieces: "Associate Dean for Student Success and Instructor
       of Finance". Checked verbatim on shu.edu/profiles/MarkSchild.html on 2026-10-11, per Kenneth's ask.
-- [ ] Jeff Thomas / Nasdaq: the 10-07 sponsor-targets file still says Nasdaq is unconfirmed. These pieces name him because the source does.
+- [x] Jeff Thomas / Nasdaq: **confirmed** for Nov 9 (Kenneth, 2026-10-19). The 10-07 sponsor-targets file's "unconfirmed" is superseded.
 
 ## Rebuild
 

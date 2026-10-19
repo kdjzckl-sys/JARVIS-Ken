@@ -1,4 +1,4 @@
-"""Render the Nov 4 Instagram post: ig-post-01.tpl.html -> ig-post-01.html -> ig-post-01-announce.png (1080x1350).
+"""Render the Nov 9 Instagram post: ig-post-01.tpl.html -> ig-post-01.html -> ig-post-01-announce.png (1080x1350).
 
     py render.py
 
