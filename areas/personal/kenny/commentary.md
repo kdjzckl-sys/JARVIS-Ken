@@ -1,35 +1,38 @@
-# Markets read — 2026-10-19 midday
+# Markets read — 2026-10-19 close
 
-_As of 13:29 ET._
+_As of 16:17 ET._
+
+---
+
+**Fed-meeting odds** (ENGINE DOWN — fallback snapshot fomc-dashboard-sigma.vercel.app/fed, engine run 2026-10-18 17:15 ET, page rendered 2026-10-19 20:18 UTC):
+- **Oct 28 FOMC:** hike 16% / hold 84% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 16% (SOFR options nearest window P(hike) 93.0% — covers Dec 9, not Oct-specific; futures/options gap >70pp — note ordered-logit model forecasts Oct 28 hike 81.7% vs ZQ 16%, a 65pp model/market divergence; Warsh's stated hold preference is what the market is pricing)
+- **Dec 9 FOMC:** hike 90% / hold 10% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 91.8% (SOFR options Dec-16 window: 93.9% — 2.1pp gap, within threshold)
+- **Jan 27, 2027 FOMC:** hike 36% / hold 64% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 94.7% (SOFR options Mar-17 window: 88.0% — 6.7pp gap)
+- **Mar 17, 2027 FOMC:** hike 66% / hold 34% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 99.2% (SOFR options Jun-16 window: 84.5% — **14.7pp gap**, futures/options diverge beyond 10pp threshold at far tenors)
+
+---
 
 ## Tape
 
-Tech rebound extending into lunch — Nasdaq +1.5%, S&P +0.5–0.7%, Dow roughly flat. The open thesis is holding: Warsh's Oct 16 Bangkok signal collapsed Oct 28 hike odds, and the tape has rotated from macro fear into earnings-season positioning. AMD +3.5% is the session's loudest tell — silicon bouncing ahead of what is effectively an AI-capex proof-of-concept week (TSLA/MSFT/META/IBM all report AC Wed Oct 22). Oil is cooperating: Brent ~$107–108 from $112's pre-open spike, a mild disinflation read-through that the tape is lapping up. The one thing that hasn't moved is the 10Y — still ~5.11–5.13%, pinned. The long end is where this week either confirms or re-breaks.
+Tech bounced hard from its worst week since late June on a single macro catalyst: Trump waived Graham Act tariffs on Russian oil buyers, sending WTI down 3.7% from Friday's $101.41 to ~$97.70. That snapped the acute re-inflation feedback loop that had been grinding semis lower for eight straight sessions (SOX worst streak since 2008). S&P 500 ~7,692 (+0.43%), Nasdaq ~26,430 (+1.11%), Dow slightly lower — a clean tech-leads/value-lags split. But the structural rate regime didn't move: 10Y ~5.09% unchanged, Dec 9 hike still 90% priced. Today's bounce is positioning relief and oil-driven inflation reprieve, not a regime reversal. Wednesday's META capex guide is the real test.
 
 ## Moves that matter
 
-- **S&P 500** ~7,700–7,721 (+0.5–0.8%): Off last week's -1.95% close of 7,659. Breadth still skewed — tech carrying; cyclicals/value lagging.
-- **Nasdaq** ~26,500 (+1.4–1.5%): Tech-led recovery; last week's SOX losing streak (8 sessions, worst since 2008) is the benchmark for whether today's bounce sticks or fades.
-- **AMD** ~$547 (+3.5%): Best single-name in the basket today. Instinct GPU ramp framing + EPYC into earnings. Outperforming NVDA (~$214–215, roughly flat) by a wide margin — that bifurcation matters.
-- **10Y UST** ~5.11–5.13% (flat to +2–4bp from 5.09% Fri close): Long end not rallying with risk. 2Y ~4.74%; 2s10s ~+37–39bps, bear-steepener structurally intact. Warsh hold signal absorbed by the 2Y; 10Y didn't participate.
-- **WTI/Brent** ~$98–100/$107–108 (-1–1.5%): Pulling back from the $112 weekend spike. Hormuz structural bid intact; Brent $110+ is the Nov CPI fuse. AI-energy basket (CEG, VST, TLN) should track here.
-- **Gold** ~$4,168–4,187 (flat, +0.05–0.15%): Fiscal hedge bid not unwinding despite risk-on session. DXY 101.82 holding near 18-month highs caps gold. Silver advancing above $57 (per FXStreet) — risk-on tone confirms this isn't a pure fear bid.
-- **VIX** ~17.5–18.0 (from 20 Friday close): Down ~10% from last week's close but not collapsing. Event vol loaded into Wed earnings is keeping the floor.
-
-_Sources: [247WallSt](https://247wallst.com/cards/tech-is-carrying-the-entire-session-the-nasdaq-is-up-1-52-gspc-market-bell-01m5aeccsrnx9dsv9nbm0tj3d0) · [TheStreet](https://www.thestreet.com/stock-market-today/stock-market-today-oct-19-2026-nasdaq-futures-climb-as-tech-rebound-from-sell-off) · [SundayGuardianLive](https://sundayguardianlive.com/business/sp-500-today-live-index-climbs-075-as-treasury-yields-down-oil-surge-107-tech-sell-off-amid-fed-rate-hike-outlook-check-top-gainers-losers-why-sp-500-is-higher-today-308646/) · FXStreet Oct 19 · Trading Economics Oct 19. Rates: CNBC Oct 16 close 10Y 5.09%/2Y 4.73%; intraday repricing today 5.11–5.13% (multiple sources)._
+- **S&P 500** ~7,692 (+0.43%): rebounding from 7,659 Friday close. Still ~1.6% below 7,818 ATH set in early October. Breadth narrow — Nasdaq and a handful of semis carrying the tape. (CNBC live blog via WebSearch, accessed 16:17 ET)
+- **Nasdaq** ~26,430 (+1.11%): SOX 8-session losing streak likely halted today, AMD anchored from open. Still off ~4.5% week-over-week from prior Friday. Watch whether this holds overnight before calling the reversal.
+- **WTI crude** ~$97.70 (−3.7% from $101.41 Fri): Graham Act Russian-oil waiver is the catalyst (FXStreet, accessed 16:17 ET). Brent pulling back to ~$107-108 from $109.86 Friday. WTI back below $100 materially reduces the October CPI energy-component fuse. If this holds through the Nov CPI print, it takes Dec 9 hike odds off their 90% ceiling.
+- **10Y Treasury** ~5.09% est. (intraday range 5.08–5.11%, unconfirmed EOD settlement — WebSearch, 16:17 ET): no relief on the long end despite oil relief. Tells you the 5%+ regime is priced off cumulative fiscal + rate path, not oil alone. 2Y ~4.74% (Friday close; no material move today). 2s10s: 5.09 − 4.74 = **+35bps**, bear-steepener intact.
+- **Gold** ~$4,175 (WebSearch intraday, accessed 16:17 ET): pulling back from ~$4,216 Friday and $4,320+ recent range. Risk-on unwind of panic-hedge bid; real-yield compression easing as rate path stays hot.
+- **DXY** ~101.8 (WebSearch, accessed 16:17 ET): holding the 18-month-high zone from last week; dollar hasn't softened meaningfully despite the oil drop.
 
 ## AI-infra basket
 
-AMD +3.5% is leading the recovery — strongest basket name today. NVDA flat (~$214–215) after the 8-session SOX rout; the AI-financing crack (CRWV CDS 1000–1200bps, CoreWeave collateral concern from last week) is still the unresolved structural question and no new catalyst has cleared it. GEV no fresh print found — last confirmed close ~$1,029 (Oct 8); last week's AI-financing stress took the broader basket -4–5%. Power/nuclear (CEG/TLN/VST) no fresh session prints, but they were the defensive bid last week. The hyperscaler capex read arrives Wed night: META AC is the single biggest basket catalyst for clearing or extending the financing-crack narrative.
+Silicon recovery day. AMD led from open (+3.5%+ midday, likely closed near that level), NVDA partial bounce from last week's rout — the 8-session SOX selloff was the most acute overextension signal, and WTI relief gave semis the excuse to snapback. Power/grid names (VST, CEG, TLN) face a mixed signal: the nuclear/AI-power thesis is structurally intact but WTI −3.7% trims the near-term energy-price premium that had been elevating forward power pricing. GEV holding above $1,000; no new fundamental catalyst today. Networking/interconnect (ANET, VRT) still slower to recover — CoreWeave bond-collateral credit scare (CDS 1000-1200bps) stays unresolved and caps the multiple on capex-beneficiary names. CRWV AI-financing stress is the sector's background overhang regardless of today's bounce.
 
 ## Deals & IPOs
 
-Nothing material confirmed this session. IBM earnings Oct 21 AC (consensus ~$2.87–2.89 EPS / ~$16.8B rev) is the first significant tech print; a miss would extend the AI-monetization question from the CRWV blow-up. TSLA/MSFT/META all AC Wed is the week's center of gravity.
-
-_Source: [Tickzen earnings calendar](https://tickzen.app/stock-analysis/earnings-calendar/october-2026) · [Schwab Network](https://schwabnetwork.com/video/earnings-alert-msft-meta-tsla-ibm)._
+Nothing material on the M&A tape today. Corporate bandwidth consumed by earnings season — TSLA, META, IBM report Wednesday after close. Any deal activity this week will likely be announced around earnings results. Watch for hyperscaler capex announcements as embedded deal signals.
 
 ## The sensitivity
 
-The Wed Oct 22 earnings triple (TSLA/MSFT/META all AC) is the flip. META capex beat + Azure rev acceleration clears the AI-financing crack narrative → basket +4–6%, 10Y holds, Nasdaq extends toward 27K. MSFT guide-cut (Azure miss) + META FCF pressure compounds last week's CoreWeave concern → Nasdaq back toward 26,000, basket -5–7%, 10Y re-tests 5.20%+. Today's AMD +3.5% open is a buy-the-rumor pre-positioning tell — watch whether it holds into Wed.
-
-_Fed-meeting odds: FOMC engine DOWN (CLI timed out × 2, fallback unreachable this session). No odds quoted this run per protocol. Narrative: Warsh's Oct 16 Bangkok IMF remarks dropped Oct 28 hike pricing sharply (from ~27% to sub-15% per Bloomberg/Axios), with Goldman and multiple Fed officials signaling an October hold; December hike still heavily priced. Current rate range: 3.75%–4.00%._
+META capex guidance Wednesday after close. A raise to $65B+ FY2026 → AI buildout thesis reaffirmed → ANET, VRT, NVDA, CRDO extend recovery, CRWV credit scare partially defused. A hold or cut to $55B− → AI-financing crack gets empirical confirmation from the hyperscaler most committed to infrastructure → ANET/VRT −5-8%, CRWV CDS widens further, the whole basket re-legs down. Today's +1.1% Nasdaq move is borrowed against Wednesday evening.
