@@ -3,7 +3,7 @@ title: Agentic RL Training
 type: concept
 created: 2026-07-01
 last_updated: 2026-09-04
-sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ended, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug, 2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te, 2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a, 2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol]
+sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug, 2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te, 2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a, 2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol]
 tags: [reinforcement-learning, llm-agents, deep-research, training-paradigm]
 status: stub
 last_updated: 2026-10-19
@@ -247,6 +247,25 @@ This axis diverges from all eleven prior axes in what it targets: not the reward
 
 Abstract only — one source. See [[masked-diffusion-language-models]] for the model class and [[text-based-world-modeling]] for the paradigm.
 
+## Fourteenth axis: R²Flow — Flow-Based Recursive Skill Evolution (2026-10-19)
+
+This axis diverges from all thirteen prior axes in training paradigm: it uses flow matching rather than RL (GRPO, PPO, curriculum RL, or reward-free selection). Flow training samples procedures in proportion to reward — a different objective structure that changes the credit-assignment problem.
+
+**Three specific failure modes in flow-based agent training** (not previously cataloged in this cluster):
+1. Strategy collapse over tree-structured histories — when execution branches, flow credit diffuses without pooling. Fix: shared-state orchestration graph that merges histories differing only in independent-step ordering.
+2. Frequency-as-benefit bias — nonnegative flow credit makes frequently-used skills appear valuable regardless of marginal contribution. Fix: flow-share readout invariant to the backward policy.
+3. Task-reward entanglement — library edit decisions rest on the same reward signal the policy optimizes, creating circular feedback. Fix: independent verifier evidence + residual-variance plateau trigger.
+
+**The recursive loop**: committed edits reshape the graph the next policy learns on — the mechanism that makes skill evolution truly recursive rather than one-pass.
+
+**Results**: R²Flow outperforms heuristic orchestration, RL baselines, and skill-evolution baselines across QA, math reasoning, interactive decision-making, and code generation. Transfers across executors. Abstract only — preliminary.
+
+**Positioning against prior axes**:
+- Axes 1–13 are all RL-based (GRPO, curriculum RL, reward-free selection) or address complementary aspects (world model architecture, action space formalization, verifier-guided reward).
+- This axis is the first in this cluster to use flow matching as the training objective — a different inductive bias (proportional sampling vs. expected-reward maximization) that surfaces different failure modes.
+
+Abstract only — one source. See [[flow-based-agent-training]] for the concept hub and [[llm-agent-skill-revision]] for the full skill lifecycle table (updated to include R²Flow).
+
 ## Related
 
 - [[jarvis]] — runs Claude-based research agents; Claude-4.5 Sonnet is a comparison baseline in the LiteResearcher paper
@@ -272,3 +291,4 @@ Abstract only — one source. See [[masked-diffusion-language-models]] for the m
 - [[text-based-world-modeling]] — the paradigm formalized by the 12th axis; steerable transition-dynamics decomposition (initial state / task context / tool schemas / domain rules / steering directives); founding source arXiv:2607.16204
 - [[contractrl]] — concept stub for the 13th axis; contract-constrained patch repair; founding source arXiv:2610.00328
 - [[paired-output-contract-evaluation]] — sibling concept; PECA is the evaluation-time analog of ContractRL's training-time contract check
+- [[flow-based-agent-training]] — concept hub for the 14th axis; R²Flow; flow matching for recursive agent skill evolution; three flow-specific failure modes cataloged
