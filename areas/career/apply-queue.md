@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-10-18 (hunter daily; NEA closed 10-16 and dropped; Evercore SA takes slot 5; items 1-4 carried verbatim from the 10-16 rebuild)
+generated: 2026-10-19 (hunter daily; countdown re-read first-party, Evercore ISI close now stated on the posting; items carried verbatim from the 10-16 rebuild)
 method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) - order and cap from bin/career/queue_query.py; the undated section is produced by bin/career/undated.py. Insight programs pass bin/career/track_gate.py (S&T-only rule, 2026-10-11) and every role passes bin/career/seat_gate.py (NY-only seat + insight pay exemption, 2026-10-16) before score is read.
 cap: 5
 ---
@@ -21,41 +21,39 @@ evercore-summer-analyst-2028
 
 ---
 
-# THE COUNTDOWN - RE-VERIFIED FIRST-PARTY 2026-10-18 (hunter daily)
+# THE COUNTDOWN - RE-VERIFIED FIRST-PARTY 2026-10-19 (hunter daily)
 
-Days are counted from **10-18**. Every row below was re-read today by plain HTTP against the employer's own system. The
-day counts inside each packet were written on the day the packet was built; **this table supersedes them.**
+Days are counted from **10-19**. Every row below was re-read today by plain HTTP against the employer's own system. The
+day counts inside each packet were written on the day the packet was built. **Where they differ, this table wins.**
 
-- **Citi** Workday CXS 261000166: `canApply: true`, body "Applications close on October 23rd at 11:59 PM ET". **5 days.**
-- **TD** Workday CXS R_1515362: `canApply: true`, endDate 2026-10-28, Workday shows "9 days left to apply", body
-  "Application deadline: Wednesday, October 28, 2026 11:59 PM ET", "Sophomores ... (Class of 2029)", pay "$30.00 - $45.00",
-  program January 19 & 20, 2027. **10 days, safe evening 10-27.**
-- **Morgan Stanley** opp 22166 rendered on tal.net: "graduating between December 2028 and June 2029", "November 2nd and
-  November 5th, 5:30pm ET, Virtual". **Still no stated close on the page.** MS's events feed rejected the query today, so
-  10-30 stays the 10-16 feed read, unconfirmed today. **12 days; submit by 10-29, earlier is cheaper** (MS closed its UK
-  edition early on demand).
-- **Evercore ISI** opp 3260 rendered: "graduation date between December 2028 and June 2029". Body states no close; 11-15
-  is from Evercore's students page (10-16 read). **28 days.**
-- **Evercore SA** opp 3220 rendered live today. 11-15 is the same students-page date. **28 days.**
-
-**NEA closed Friday 10-16, 11:59pm PT.** It is off the queue. Nothing on disk shows a submission (no `applied:` date, 0
-drafts marked submitted). If you sent it, tell me and it gets `applied: 2026-10-16`; if you didn't, it is gone for this cycle.
+- **Citi** Workday CXS 261000166: `canApply: true`, body "Applications close on October 23rd at 11:59 PM ET". **4 days.**
+- **TD** Workday CXS R_1515362: `canApply: true`, endDate 2026-10-28, body "Application deadline: Wednesday, October 28,
+  2026 11:59 PM ET". **9 days, safe evening 10-27.**
+- **Morgan Stanley** opp 22166 renders on tal.net with sessions "November 2nd and November 5th, 5:30pm ET, Virtual".
+  **Still no stated close on the page.** 10-30 is the 10-16 MS-feed read. **11 days; submit by 10-29, earlier is cheaper.**
+- **Evercore ISI** opp 3260 renders, and **the posting itself now states** "Applications open September 9, 2026, and close
+  November 15, 2026". The close is first-party on the req now, not only on the students page. **27 days.**
+- **Evercore SA** opp 3220 hit Evercore's "Quick Check Needed" bot wall today. That is a bot check, not a closure: ISI on
+  the same Oleeo system rendered live. 11-15 holds. **27 days.** Load it in your own browser when you sit down.
 
 | # | Role | Stated close, first-party | Last safe evening | Days | Mode | Pay |
 |---|---|---|---|---|---|---|
-| 1 | Citi Early ID - Markets (Sales & Trading), NYC | 10-23 11:59 PM ET (re-read 10-18) | 10-23 | **5** | remote (virtual) | unstated (insight: exempt) |
-| 2 | TD Securities 2027 Invest in Success (Markets) | 10-28 11:59 PM ET (re-read 10-18) | 10-27 | **10** | in-person (NYC) | paid ($30-45/hr stated) |
-| 3 | Morgan Stanley 2026 Early Insights (S&T) | **none stated**; 10-30 per MS feed (10-16); sessions 11-02 + 11-05 | 10-29 | **12** | remote (virtual) | unstated (insight: exempt) |
-| 4 | Evercore ISI 2028 Equities Sales & Trading (New York) | 11-15 (Evercore students page) | 11-14 | **28** | in-person (NYC) | paid ($115k stated) |
-| 5 | Evercore 2028 M&A Summer Analyst, NY Generalist | 11-15 (Evercore students page) | 11-14 | **28** | in-person (NYC) | not recorded on the role file |
+| 1 | Citi Early ID - Markets (Sales & Trading), NYC | 10-23 11:59 PM ET (re-read 10-19) | 10-23 | **4** | remote (virtual) | unstated (insight: exempt) |
+| 2 | TD Securities 2027 Invest in Success (Markets) | 10-28 11:59 PM ET (re-read 10-19) | 10-27 | **9** | in-person (NYC) | paid ($30-45/hr stated) |
+| 3 | Morgan Stanley 2026 Early Insights (S&T) | **none stated**; 10-30 per MS feed (10-16); sessions 11-02 + 11-05 | 10-29 | **11** | remote (virtual) | unstated (insight: exempt) |
+| 4 | Evercore ISI 2028 Equities Sales & Trading (New York) | 11-15 (stated on the posting, 10-19) | 11-14 | **27** | in-person (NYC) | paid ($115k stated) |
+| 5 | Evercore 2028 M&A Summer Analyst, NY Generalist | 11-15 (students page; bot wall 10-19) | 11-14 | **27** | in-person (NYC) | not recorded on the role file |
+
+First above the cap: Standard Chartered Spring Insight US (11-15, 27d, stated unpaid, held on your insight-exemption
+call) and RBC GM SA Origination DE (11-13, 25d, `watch` via the NY-only seat gate).
 
 **Split (10-13 rule, 10-16 insight exemption):** 2 remote (Citi, MS) / 0 hybrid / 3 in-person (TD, Evercore ISI, Evercore SA)
-against a 50/25/25 target. NEA's drop took the only paid-remote seat. Remote is under target and hybrid is still empty;
-neither lane had a live dated qualifier on the board or in today's sweep. That is a sourcing gap, not something to pad.
+against a 50/25/25 target. Remote is under target and hybrid is empty. Today's sweep and searches turned up no live, dated,
+paid remote or hybrid qualifier. That is a sourcing gap, and I am not padding the queue to hide it.
 
-**Order of work this week:** Citi tonight or tomorrow (~20 min, 5 days left). TD by Thursday (~15 min, essay already
-written). MS by 10-25 so the estimated close never matters (~10 min). Both Evercore applications share one Oleeo account,
-so do them in one sitting (~65 min combined) before 11-08.
+**Order of work this week:** Citi **tonight** (~20 min, 4 days left, and this is the one with an interview-prep path into
+the Summer Analyst cycle). TD by Thursday (~15 min, essay already written). MS by 10-25 so the estimated close never
+matters (~10 min). Both Evercore applications share one Oleeo account, so do them in one sitting (~65 min) before 11-08.
 
 **What you've actually sent:** PGIM and Blackstone BXPE (both 09-21, direct Workday) plus 45 LinkedIn applications since
 09-06. The live one is Innovent Capital (intro call offered 09-26). Full table:
@@ -616,7 +614,7 @@ room the answer it wants.
 
 # THE UNDATED QUALIFIERS — 23 roles the deadline sort CANNOT see
 
-*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-10-18.*
+*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-10-19.*
 
 **These are NOT queue items and they do not count against the cap of five.** Every row is
 `status: open`, scores **≥70**, and publishes **no close date**, so `queue_query.py` — which
@@ -634,29 +632,29 @@ dangerous row**, and the sort says so.
 
 | # | Score | Stale | Employer — role | Lane | Closes | Packet | Resume |
 |---|---|---|---|---|---|---|---|
-| 1 | **91** | 2d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 2 | **89** | 2d | Graham Capital Management, L.P. — 2027 Graham Capital Summer Internship – CT … | `s-and-t` | (empty) | ✅ ready | S&T |
-| 3 | **87** | 2d | Loop Capital Markets LLC — Taxable Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
-| 4 | **84** | 2d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 5 | **83** | 2d | Five Rings LLC — LINK 2027: Software Development Intensive Program | `s-and-t` | (empty) | ✅ ready | S&T |
-| 6 | **83** | 2d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
-| 7 | **82** | 2d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 8 | **82** | 2d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 9 | **82** | 2d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
-| 10 | **81** | 2d | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
-| 11 | **81** | 2d | SpaceXAI (xAI) — Summer 2027 Business Operations Internship/Co-op | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 12 | **80** | 2d | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
-| 13 | **78** | 2d | DV Trading, LLC (DV Securities) — Futures & Options Trading Analyst Intern - … | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
-| 14 | **78** | 2d | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
-| 15 | **78** | 1d | Garda Capital Partners — Trading Analyst Intern, Mortgages | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 16 | **75** | 2d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
-| 17 | **74** | 2d | Loop Capital Markets LLC — Municipal Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
-| 18 | **74** | 2d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
-| 19 | **74** | 2d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
-| 20 | **72** | 2d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 21 | **71** | 2d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
-| 22 | **70** | 2d | Brownstone Investment Group, LLC — Internships (rolling; resume and cover let… | `s-and-t` | rolling | ✅ ready | S&T |
-| 23 | **70** | 2d | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 1 | **91** | 3d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 2 | **89** | 3d | Graham Capital Management, L.P. — 2027 Graham Capital Summer Internship – CT … | `s-and-t` | (empty) | ✅ ready | S&T |
+| 3 | **87** | 3d | Loop Capital Markets LLC — Taxable Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
+| 4 | **84** | 3d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 5 | **83** | 3d | Five Rings LLC — LINK 2027: Software Development Intensive Program | `s-and-t` | (empty) | ✅ ready | S&T |
+| 6 | **83** | 3d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
+| 7 | **82** | 3d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 8 | **82** | 3d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 9 | **82** | 3d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
+| 10 | **81** | 3d | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
+| 11 | **81** | 3d | SpaceXAI (xAI) — Summer 2027 Business Operations Internship/Co-op | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 12 | **80** | 3d | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
+| 13 | **78** | 3d | DV Trading, LLC (DV Securities) — Futures & Options Trading Analyst Intern - … | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
+| 14 | **78** | 3d | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
+| 15 | **78** | 2d | Garda Capital Partners — Trading Analyst Intern, Mortgages | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 16 | **75** | 3d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
+| 17 | **74** | 3d | Loop Capital Markets LLC — Municipal Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
+| 18 | **74** | 3d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
+| 19 | **74** | 3d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
+| 20 | **72** | 3d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 21 | **71** | 3d | Anysphere, Inc. (Cursor) — Cursor Ambassadors | `founder-edge` | rolling | ✅ ready | AI FOUNDER |
+| 22 | **70** | 3d | Brownstone Investment Group, LLC — Internships (rolling; resume and cover let… | `s-and-t` | rolling | ✅ ready | S&T |
+| 23 | **70** | 3d | Junior (Junior AI) — Software Engineering Intern — Fall 2026 | `ai` | (empty) | ✅ ready | AI FOUNDER |
 
 **How to use this block.** Work the five dated items first — they expire. When a slot clears,
 pull the top row here whose packet reads `✅ ready`; its full packet is in its role file and

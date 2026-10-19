@@ -223,3 +223,6 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 - 2026-10-18 19:10 | sourced 0 / packets 0 / submitted 0 | slug: hunter-daily
 <!-- packet-count: 0 -->
   [daily] Sweep 0 net-new, 9 drift all benign (Quantbot x2 + Trillium live on Greenhouse API). Re-verified first-party: Citi EI 10-23 (5d), TD 10-28 (10d), MS EI no stated close (10-30 est, 12d), Evercore ISI + SA 11-15 (28d), SC 11-15. NEA closed 10-16, submission unknown; Evercore SA takes slot 5. No open >=70 without a packet. queue_query/undated --check PASS, track_gate 0, cv_route 0 MISSING. Brief: JARVIS/wiki/raw/agents/hunter/2026-10-18-hunter-daily.md
+- 2026-10-19 08:40 | sourced 0 / packets 0 / submitted 0 | slug: hunter-daily
+<!-- packet-count: 0 -->
+  [daily] 06:30 sweep task FAILED (0x80070420); re-run by hand: 0 net-new, 9 drift benign. Re-verified first-party: Citi EI 10-23 (4d), TD 10-28 (9d), MS EI 10-30 est (11d), Evercore ISI 11-15 now stated on posting (27d), Evercore SA bot wall (held), SC + RBC live. Closed 3 past-date rows (Amex, Piper FI, Santander). No open >=70 without a packet. queue_query --check PASS, track_gate 0, cv_route 0 MISSING. Brief: JARVIS/wiki/raw/agents/hunter/2026-10-19-hunter-daily.md

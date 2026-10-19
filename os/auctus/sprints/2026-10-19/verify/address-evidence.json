@@ -1,0 +1,122 @@
+[
+ {
+  "to": "douglas.hendrickson@midcapadvisors.com",
+  "slug": "midcap-advisors-llc",
+  "call_list_email_status": "named",
+  "sidecar": "{}"
+ },
+ {
+  "to": "pfallon@csgpartners.com",
+  "slug": "csg-partners-llc",
+  "call_list_email_status": "named",
+  "sidecar": "{}"
+ },
+ {
+  "to": "tpomponio@aecadvisors.com",
+  "slug": "aec-advisors",
+  "call_list_email_status": null,
+  "sidecar": "{}"
+ },
+ {
+  "to": "ddemuth@cfoconsultingpartners.com",
+  "slug": "cfo-consulting-partners-llc",
+  "call_list_email_status": null,
+  "sidecar": "{}"
+ },
+ {
+  "to": "john@corporatefuel.com",
+  "slug": "corporate-fuel-advisors",
+  "call_list_email_status": null,
+  "sidecar": "{}"
+ },
+ {
+  "to": "dave@stonegoff.com",
+  "slug": "stone-goff-partners",
+  "call_list_email_status": null,
+  "sidecar": "{}"
+ },
+ {
+  "to": "jill.biggs@cbrealty.com",
+  "slug": "coldwell-banker-realty-hoboken",
+  "call_list_email_status": "named",
+  "sidecar": "{}"
+ },
+ {
+  "to": "bob@harpermgt.com",
+  "slug": "harper-management",
+  "call_list_email_status": "named",
+  "sidecar": "{}"
+ },
+ {
+  "to": "natalie@jcityrealty.com",
+  "slug": "jcity-realty-llc",
+  "call_list_email_status": "named",
+  "sidecar": "{}"
+ },
+ {
+  "to": "christine@salmonrealestate.com",
+  "slug": "salmon-real-estate",
+  "call_list_email_status": "named",
+  "sidecar": "{}"
+ },
+ {
+  "to": "brian@boynerealtyjc.com",
+  "slug": "boyne-realty",
+  "call_list_email_status": null,
+  "sidecar": "{}"
+ },
+ {
+  "to": "jan@cocciarealty.com",
+  "slug": "coccia-realty-inc-better-homes-gardens",
+  "call_list_email_status": null,
+  "sidecar": "{}"
+ },
+ {
+  "to": "bmorgenweck@gmail.com",
+  "slug": "power-realty-group",
+  "call_list_email_status": null,
+  "sidecar": "{}"
+ },
+ {
+  "to": "kzama@aol.com",
+  "slug": "kza-realty-group",
+  "call_list_email_status": null,
+  "sidecar": "{}"
+ },
+ {
+  "to": "matt@colemanrealestate.com",
+  "slug": "coleman-real-estate",
+  "call_list_email_status": null,
+  "sidecar": "{\"leads\": {\"donovan-realty-development-inc\": {\"attempts\": 1, \"channels\": {\"phone\": {\"value\": \"(201) 960-9835\", \"confidence\": \"main-line\", \"method\": \"read from firm site \\u2014 tel: link on the firm's own page\", \"sources\": [\"https://donovanrealtygroup.com/contact\"], \"harvested_by\": \"bin/enrich/phones.py\"}}, \"last_run\": \"2026-08-28\"}, \"hallmark-real-estate-services-inc\": {\"attempts\": 1, \"channels\": "
+ },
+ {
+  "to": "steve@librett.com",
+  "slug": "librett-real-estate-group",
+  "call_list_email_status": null,
+  "sidecar": "{}"
+ },
+ {
+  "to": "rick@remny.com",
+  "slug": "rem-residential",
+  "call_list_email_status": null,
+  "sidecar": "{}"
+ },
+ {
+  "to": "dick.zona@zonaproperties.com",
+  "slug": "zona-properties",
+  "call_list_email_status": null,
+  "sidecar": "{}"
+ },
+ {
+  "to": "gpine@gebroehammer.com",
+  "slug": "gebroe-hammer-associates",
+  "call_list_email_status": null,
+  "sidecar": "{}"
+ },
+ {
+  "to": "dk@hvp.com",
+  "slug": "harborview-properties",
+  "call_list_email_status": null,
+  "sidecar": "{}"
+ }
+]

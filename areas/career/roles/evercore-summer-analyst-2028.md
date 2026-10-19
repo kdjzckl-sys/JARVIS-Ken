@@ -440,3 +440,4 @@ room the answer it wants.
 - 2026-10-01 — re-verify attempted: tal.net opp 3220 returned an ALTCHA "Quick Check Needed" bot wall (HTTP 200, 4.7KB, no posting body); evercore.com students page HTTP 403. **Could not render, date unconfirmed this pass.** closes left at 2026-11-15 (last confirmed by a prior pass).
 - 2026-10-05 — Re-verified first-party in OUTCRY insight sweep: closes 2026-11-15 (stated), grad Dec 2028-Jun 2029. Unchanged. Shares the two-application cap with the Equities S&T posting.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (req title: 'New York Generalist').
+- 2026-10-19 hunter-daily: opp 3220 returned Evercore's "Quick Check Needed" bot wall to plain HTTP today (not a closure). ISI opp 3260 on the same Oleeo system rendered live with the 11-15 close. Held `open`, 11-15, 27 days. Re-read it in a real browser before submitting.

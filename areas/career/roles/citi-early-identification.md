@@ -209,3 +209,4 @@ not the ask. `david-silber.md` remains barred here for the reason above.
 - 2026-10-15 - Re-verified first-party via Workday CXS req 261000166: HTTP 200, "Applications close on October 23rd at 11:59 PM ET", posted 6 days ago. **8 days left.**
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Workday CXS 261000166 HTTP 200: canApply true, "Applications close on October 23rd at 11:59 PM ET". 7 days.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual program).
+- 2026-10-19 hunter-daily: Workday CXS 261000166 re-read, `canApply: true`, "Applications close on October 23rd at 11:59 PM ET". 4 days.

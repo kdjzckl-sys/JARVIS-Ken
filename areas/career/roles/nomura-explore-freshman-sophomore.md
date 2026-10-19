@@ -113,3 +113,4 @@ spend a fetch on it.**
 - 2026-10-12 — hunter daily: still unverifiable (tal.net bot check); nomura.com lists Insight Programs as EMEA only. Revisit 10-19.
 - 2026-10-16 - hunter (OUTCRY insight sweep #3): the source URL on file (postings/249) is the 2021 edition ('Event Start 3rd March 2021 ... closed to applications'). The live nomuracampus.tal.net board (34 reqs) has only London editions ('2027 - Discover Nomura Programme', deadline 10 Jan 2027). No US edition posted. Stays unverified; the 2021 URL is not evidence of a current program.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Americas (New York)).
+- 2026-10-19 hunter-daily: not re-fetched. The 10-16 finding stands: postings/249 is the 2021 edition, and the live board carries London editions only. Held `unverified`, score 0. Revisit 10-26 (needs a human browser past the ALTCHA gate).

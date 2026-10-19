@@ -44,7 +44,6 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 These are not a debt. They are tracked, deadline-monitored, and deliberately un-packeted.
 
-- Banco Santander, S.A. (Santander US) - Corporate & Investment Banking Sophomore Summer Analyst Prog (score 66, eligible unclear, closes 2026-10-09) - `areas/career/roles/santander-cib-sophomore-summer-analyst.md`
 - Citi (Citigroup Global Markets Inc.) - Markets - Sales and Trading, Summer Analyst, New York City - (score 46, eligible no, closes none) - `areas/career/roles/citi-markets-sales-trading-summer-analyst-2027.md`
 - BNP Paribas - Open Sophomore Opportunity Summit (score 0, eligible unclear, closes none) - `areas/career/roles/bnp-paribas-open-sophomore-opportunity-summit.md`
 - Citadel Securities - The Trading Invitational (score 0, eligible unclear, closes none) - `areas/career/roles/citadel-securities-trading-invitational.md`

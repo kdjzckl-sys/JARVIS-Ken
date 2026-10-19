@@ -1,14 +1,14 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-10-18
-last_verified: 2026-10-18
-next_pass: 2026-10-19
+last_pass: 2026-10-19
+last_verified: 2026-10-19
+next_pass: 2026-10-20
 board_status: live
 roles_total: 208
 queue_live: 5
-queue_method: "bin/career/queue_query.py --check PASS 2026-10-18 (manifest = top-5 query: Citi EI, TD, MS EI, Evercore ISI, Evercore SA); undated.py --check PASS (23); track_gate 0 violations."
-sweep_status: "2026-10-18 18:51 sweep read first. 0 net-new across 55 boards (6369 postings). Drift 9, all benign: Evercore x3 + Academy redirects; Quantbot x2 + Trillium confirmed live on Greenhouse API; Future Founders 200 (interest form, no dates); Valiant forms.gle 401 held."
+queue_method: "bin/career/queue_query.py --check PASS 2026-10-19 (manifest = top-5 query: Citi EI, TD, MS EI, Evercore ISI, Evercore SA); track_gate 0 violations."
+sweep_status: "2026-10-19: the 06:30 JARVIS-Career-Sweep task FAILED (Last Result -2147020576 / 0x80070420, run 06:51). Re-run by hand 08:26: 0 net-new across 55 boards (6363 postings), drift 9 all benign (Evercore SA bot wall today, not a closure)."
 ---
 
 # Career - opportunity board
@@ -51,7 +51,28 @@ conflict 1). Hybrid is empty. His own fall LinkedIn sends split 3 remote / 11 hy
 
 ---
 
-# 0. HUNTER DAILY, 2026-10-18: NEA CLOSED. CITI HAS 5 DAYS. EVERCORE SA TAKES SLOT 5
+# 0. HUNTER DAILY, 2026-10-19: CITI HAS 4 DAYS. THREE DEAD ROWS CLOSED. THE SCHEDULED SWEEP FAILED
+
+- **The 06:30 sweep did not run.** Task Scheduler shows JARVIS-Career-Sweep last result -2147020576 (0x80070420) at 06:51.
+  Re-run by hand at 08:26: 0 net-new, 9 drift, all benign. **If it fails again tomorrow, that is a forge (ANVIL) fix.**
+- **Re-verified first-party today:** Citi EI 261000166 canApply true, closes 10-23 (**4d**) · TD R_1515362 endDate 10-28
+  (**9d**) · MS EI 22166 renders, no stated close, 10-30 est (**11d**) · Evercore ISI 3260 now **states 11-15 on the
+  posting** (**27d**) · Evercore SA 3220 bot wall (ISI on the same system live; held, 27d) · Std Chartered 63952 renders,
+  unpaid stated (27d) · RBC GM SA Origination DE canApply true, 11-13 (25d).
+- **Closed (date passed, no packet):** Amex Sophomore Finance (09-30), Piper Sandler Fixed Income Services (10-06), Santander
+  CIB Sophomore SA (10-09, never verified).
+- **Due-today rows:** RBC Sophomore Insights: RBC's early-talent Workday searched, no insight program posted, held at `watch`
+  40. Nomura Explore: London-only per 10-16, held `unverified` at 0. Both revisit 10-26.
+- **Sourced 0.** Two web searches (sophomore S&T insight with Nov deadlines; paid remote AI internships) returned aggregator
+  leads only, nothing first-party and new. Jane Street INSIGHT (10-25) is an identity-scoped program and was not sourced.
+  Barclays Discovery US is still unposted.
+- **Packets 0 new.** No open role at 70 or above is missing a packet. cv_route 0 MISSING (11 REVIEW: the new S&T / IB /
+  BUYSIDE-SELLSIDE variants differ from the profile table; a human call, not an error). Claims: 1 stale (Citi Markets SA, score
+  46, already off the review queue). Note: `python` could not load bin/resume for `claims`; `py` ran it.
+- **Split:** 2 remote / 0 hybrid / 3 in-person against 50/25/25. Unchanged.
+- Brief: `JARVIS/wiki/raw/agents/hunter/2026-10-19-hunter-daily.md`
+
+# 0-prev. HUNTER DAILY, 2026-10-18: NEA CLOSED. CITI HAS 5 DAYS. EVERCORE SA TAKES SLOT 5
 
 - **Re-verified first-party today:** Citi Early ID Markets 261000166 canApply true, "close on October 23rd at 11:59 PM ET"
   (**5d**) · TD R_1515362 endDate 10-28, "9 days left to apply" (**10d**) · MS EI 22166 renders, still no stated close,
