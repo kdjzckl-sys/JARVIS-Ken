@@ -343,3 +343,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-19 09:53] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-10-19-founder-ep15-friends-guess-shadow.md (turns=21, cost=$1.927)
 - [2026-10-19 09:43] clipping ingested (auto): **OSCC: Certified Observation-Safe Coupling Optimization for Gradient-Noise Control in Imperfect-Information Learning**
 - [2026-10-19 09:57] clipping ingested (auto): **Porimon: An LLM-Based Pok\'emon Battle Agent Enhanced by Long/Short-Term Knowledge Augmented Generation**
+[2026-10-19 10:08] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.28, turns=24, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-19T09-46-29.log)
