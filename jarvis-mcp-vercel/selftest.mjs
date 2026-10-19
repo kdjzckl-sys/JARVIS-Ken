@@ -30,6 +30,7 @@ import {
   judgeProject,
   judgeDeployment,
   envClash,
+  controlKeyReason,
   untrusted,
   MAX_LOG_LINES,
   MAX_LINE_CHARS,
@@ -362,6 +363,21 @@ t("the same key on a different target, or a new key, is not a clash", () => {
   assert.equal(envClash(envs, "X", ["production"]), null);
   assert.equal(envClash(envs, "Y", ["preview"]), null);
   assert.equal(envClash(null, "Y", ["preview"]), null);
+});
+
+console.log("\nset_env control keys (re-verify N-2)");
+t("keys that run code, redirect installs or flip auth are refused", () => {
+  for (const k of ["NODE_OPTIONS", "node_options", "NODE_ENV", "npm_config_registry", "NPM_RC", "YARN_RC_FILENAME",
+                   "PNPM_HOME", "VERCEL_FORCE_NO_BUILD_CACHE", "TURBO_TOKEN", "NEXT_PRIVATE_DEBUG", "LD_PRELOAD",
+                   "PATH", "BASH_ENV", "PYTHONPATH", "GIT_SSH_COMMAND", "ADMIN_TOKEN", "AUTH_BYPASS", "DEBUG",
+                   "DISABLE_AUTH", "SKIP_AUTH_CHECK"]) {
+    assert.ok(controlKeyReason(k), `expected ${k} to be refused`);
+  }
+});
+t("ordinary app keys are allowed", () => {
+  for (const k of ["NEXT_PUBLIC_API_URL", "DATABASE_URL", "RESEND_API_KEY", "STRIPE_PRICE_ID", "FEATURE_FLAG_X"]) {
+    assert.equal(controlKeyReason(k), null, `expected ${k} to be allowed`);
+  }
 });
 
 console.log("\nuntrusted labelling");

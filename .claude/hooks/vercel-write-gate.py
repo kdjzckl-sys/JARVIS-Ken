@@ -11,8 +11,13 @@ A flag can't tell those runs apart from Kenneth. This hook can:
   any other mode, auto mode included                      -> ASK
       (Kenneth confirms every promote / rollback / redeploy / set_env)
 
-Fails CLOSED: unparseable input denies. The matcher in .claude/settings.json
-sends only the four write tools here; reads never reach this file.
+Fails CLOSED: unparseable input denies, and the settings entry carries
+`onFailure: "block"`, so a crash, a timeout or a missing interpreter blocks
+the call instead of letting it run (Ultron re-verify 2026-10-19 N-1). The
+matcher in .claude/settings.json sends only the four write tools here.
+
+The prompt shows set_env's value. Kenneth can't judge a write he can't see,
+and the value is already in the model's own tool call (re-verify N-2).
 """
 import json
 import sys
@@ -36,7 +41,7 @@ def decide(event):
                         f"'{mode or 'unknown'}'. Leave the change for an interactive session "
                         f"(vercel-write-gate, Ultron 2026-10-19 P1-1).")
     args = event.get("tool_input") or {}
-    shown = {k: ("[withheld]" if k == "value" else v) for k, v in args.items()}
+    shown = {k: (v[:300] + "...[truncated]" if isinstance(v, str) and len(v) > 300 else v) for k, v in args.items()}
     return ("ask", f"Vercel WRITE: {tool.rsplit('__', 1)[-1]} {json.dumps(shown, ensure_ascii=True)}")
 
 

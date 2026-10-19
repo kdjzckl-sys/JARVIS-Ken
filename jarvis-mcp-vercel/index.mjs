@@ -85,6 +85,7 @@ import {
   judgeProject,
   judgeDeployment,
   envClash,
+  controlKeyReason,
   untrusted,
 } from "./lib/shape.mjs";
 
@@ -94,7 +95,7 @@ import {
 // reads as unset. Before this, .mcp.json's "${VERCEL_TEAM_SLUG}" went out as
 // `slug=${VERCEL_TEAM_SLUG}` on every request and 403'd the whole server.
 const ENV_KEYS = ["VERCEL_TOKEN", "VERCEL_TOKEN_FILE", "VERCEL_TEAM_ID", "VERCEL_TEAM_SLUG",
-                  "VERCEL_PROJECT_ID", "VERCEL_ALLOW_WRITE", "VERCEL_WRITE_PROJECTS"];
+                  "VERCEL_PROJECT_ID", "VERCEL_ALLOW_WRITE", "VERCEL_WRITE_PROJECTS", "VERCEL_PROD_ENV_KEYS"];
 
 /** The token file wins when it is configured; an unreadable file means no token, not the env fallback. */
 function loadToken() {
@@ -110,6 +111,8 @@ function loadToken() {
 
 const TOKEN = loadToken();
 const WRITE_PROJECTS = parseAllowlist(process.env.VERCEL_WRITE_PROJECTS);
+// Keys set_env may create in PRODUCTION. Empty (the default) = no production creates.
+const PROD_ENV_KEYS = parseAllowlist(process.env.VERCEL_PROD_ENV_KEYS);
 // Outside the repo on purpose: the auto-commit Stop hook would push it otherwise.
 const AUDIT_LOG = join(process.env.LOCALAPPDATA || process.env.USERPROFILE || ".", "jarvis", "vercel-mcp-writes.jsonl");
 const TEAM_ID = envValue(process.env.VERCEL_TEAM_ID);
@@ -260,7 +263,11 @@ async function usableDeployment(projectId, deployment, opts) {
   const r = await vercel("GET", `/v13/deployments/${d.value}`);
   if (!r.ok) return r;
   const j = judgeDeployment(projectId, r.data, opts);
-  return j.ok ? { ok: true, id: r.data.id ?? r.data.uid, value: d.value } : j;
+  if (!j.ok) return j;
+  // Write paths use the resolved dpl_ id, never the hostname the caller passed.
+  const id = r.data.id ?? r.data.uid;
+  const s = depSeg(id ?? "");
+  return s.ok ? { ok: true, id, value: s.value } : { ok: false, error: "Refused: the deployment id did not resolve." };
 }
 
 /**
@@ -305,6 +312,7 @@ server.tool(
       default_project: DEFAULT_PROJECT || "(none — pass `project` explicitly)",
       write_mode: writesLive() ? "LIVE (VERCEL_ALLOW_WRITE=1)" : "dry-run (writes are simulated)",
       write_projects: WRITE_PROJECTS.size ? [...WRITE_PROJECTS] : "(none — every project is read-only)",
+      prod_env_keys: PROD_ENV_KEYS.size ? [...PROD_ENV_KEYS] : "(none — set_env can't create production vars)",
       token_source: envValue(process.env.VERCEL_TOKEN_FILE) ? "file (VERCEL_TOKEN_FILE)" : "env (VERCEL_TOKEN)",
     });
   },
@@ -556,7 +564,7 @@ server.tool(
 
 server.tool(
   "vercel_set_env",
-  "Create a NEW environment variable on an allowlisted project. CREATE-ONLY: if the key already exists on any requested environment the call is refused, because a sensitive value can't be read back and an overwrite would destroy it. Change or rotate an existing var in the Vercel dashboard. The value is never echoed back. DRY-RUN unless VERCEL_ALLOW_WRITE=1. Every call asks Kenneth first. Env changes reach a deployment only after a redeploy.",
+  "Create a NEW environment variable on an allowlisted project. CREATE-ONLY: if the key already exists on any requested environment the call is refused, because a sensitive value can't be read back and an overwrite would destroy it. Change or rotate an existing var in the Vercel dashboard. Refuses runtime/build control keys (NODE_*, npm/package-manager config, VERCEL_*, auth/admin/debug switches) on every target, and refuses production unless the key is in VERCEL_PROD_ENV_KEYS. The value is never echoed back. DRY-RUN unless VERCEL_ALLOW_WRITE=1. Every call asks Kenneth first. Env changes reach a deployment only after a redeploy.",
   {
     key: z
       .string()
@@ -577,12 +585,21 @@ server.tool(
     comment: z.string().max(500).optional().describe("Context note stored alongside the variable."),
   },
   async ({ key, value, target, type, project, comment }) => {
+    const control = controlKeyReason(key);
+    if (control) return asText({ error: `Refused: ${key} ${control}. Set it by hand in the Vercel dashboard if you really mean it.` });
+    if (target.includes("production") && !PROD_ENV_KEYS.has(key)) {
+      return asText({ error: `Refused: ${key} is not in VERCEL_PROD_ENV_KEYS, so it can't be created in production from here. Use preview/development, or the dashboard.` });
+    }
     const p = await writableProject(project);
     if (!p.ok) return asText({ error: p.error });
     const path = `/v10/projects/${encodeURIComponent(p.id)}/env`;
 
     const cur = await vercel("GET", path, { query: { decrypt: "false" } });
     if (!cur.ok) return asText({ error: cur.error });
+    // A clash check over a partial listing proves nothing, so a paged listing refuses.
+    if (cur.data?.pagination?.next) {
+      return asText({ error: "Refused: the env listing is paginated, so this tool can't prove the key is new. Use the dashboard." });
+    }
     const clash = envClash(cur.data?.envs ?? (Array.isArray(cur.data) ? cur.data : []), key, target);
     if (clash) {
       return asText({
@@ -596,13 +613,14 @@ server.tool(
     // The dry-run plan must not leak the value either.
     const dry = gateWrite(
       "create env var",
-      { method: "POST", path, query: { upsert: "false" }, body: { ...body, value: `[withheld — ${value.length} chars]` } },
+      { method: "POST", path, body: { ...body, value: `[withheld — ${value.length} chars]` } },
       rec,
     );
     if (dry) return dry;
 
-    // upsert=false: if a var appeared between the check and this call, Vercel refuses it too.
-    const r = await vercel("POST", path, { query: { upsert: "false" }, body });
+    // No `upsert` parameter at all: the spec documents only upsert=true, and without
+    // it a key that appeared since the check gets Vercel's 403 "already exists".
+    const r = await vercel("POST", path, { body });
     auditResult("set_env", rec, r);
     if (!r.ok) return asText({ error: r.error.split(value).join("[withheld]") });
     return asText({

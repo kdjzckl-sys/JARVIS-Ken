@@ -244,6 +244,26 @@ export function envClash(envs, key, target) {
 }
 
 /**
+ * Keys set_env refuses on every target, because creating them runs code or
+ * changes how the app authenticates (Ultron re-verify 2026-10-19 N-2):
+ * NODE_OPTIONS=--import=data:... runs attacker code in the build with every
+ * secret in scope; npm/yarn/pnpm config redirects package installs; an absent
+ * ADMIN_TOKEN means "admin disabled" in Alt. Ego, so creating one opens it.
+ * Returns the reason, or null when the key is allowed.
+ */
+const CONTROL_KEYS = [
+  [/^NODE_/i, "configures the Node runtime (NODE_OPTIONS can load code)"],
+  [/^(NPM|npm_config|YARN|PNPM|BUN|COREPACK|ENABLE_EXPERIMENTAL_COREPACK)/i, "configures the package manager used in the build"],
+  [/^(VERCEL|NOW|TURBO|NEXT_PRIVATE|NX)_/i, "is a platform or build-system control variable"],
+  [/^(LD_|DYLD_|PATH$|HOME$|SHELL$|BASH_ENV$|ENV$|PERL5OPT$|RUBYOPT$|JAVA_TOOL_OPTIONS$|_JAVA_OPTIONS$|PYTHON|PIP_|UV_|GIT_)/i, "changes how processes or interpreters start"],
+  [/(ADMIN|BYPASS|DEBUG|SKIP_AUTH|DISABLE_AUTH|AUTH_DISABLED|INSECURE)/i, "looks like an auth, admin or debug switch"],
+];
+export function controlKeyReason(key) {
+  for (const [re, why] of CONTROL_KEYS) if (re.test(String(key ?? ""))) return why;
+  return null;
+}
+
+/**
  * Wrap text that came from the outside world (app logs, commit messages) so the
  * model reads it as data. A label is a speed bump, not a control; the controls
  * are the hook, the allowlist and the preflight.
