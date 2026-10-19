@@ -2585,3 +2585,12 @@ Source: `raw/web/2026-10-19-contractrl-shielded-group-relative-policy-optimizati
 - New concept stub: `pages/concepts/contractrl.md` — contract-constrained patch repair system; 13th axis in [[agentic-rl-training]].
 - Updated: `agentic-rl-training` (13th axis section + source entry + related links); `auctus-systems-and-ops` (source in frontmatter + comment); `jarvis` (source in frontmatter + comment); `index.md` (new entry at Sources top).
 - §4a check: source → [[auctus-systems-and-ops]], [[jarvis]] (entity type); [[contractrl]] stub → [[auctus-systems-and-ops]] via Related ✓; reverse links ✓ (both entity pages updated).
+
+## [2026-10-19] ingest | When Should Agents Check External State? Budgeting Observations for Stored Intentions
+
+Source: `raw/web/2026-10-19-when-should-agents-check-external-state-budgeting-observatio.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2609.37125, cs.AI).
+
+- New source page: `pages/sources/2026-10-19-when-should-agents-check-external-state-budgeting-observatio.md`. Load-bearing: "local gating works when capacity covers demand, while future-aware supervision adds value when observations compete across time." D93 in [[agentic-evaluation]]. Auctus delivery surface #101. Paper #175 in JARVIS multi-agent cluster. status: stub.
+- New concept stubs (2): `pages/concepts/prospective-memory-agents.md` (agent capability to retain intentions tied to future conditions; BudgetPM formalizes the observation budget over these); `pages/concepts/observation-budgeting.md` (first formal resource-allocation problem for agent external observation scheduling under a shared episode budget). Both link to [[jarvis]] and [[auctus-systems-and-ops]].
+- Updated: `conversational-memory` (19th axis section added + source prepended in frontmatter + last_updated → 2026-10-19); `jarvis` (source prepended in frontmatter); `auctus-systems-and-ops` (source prepended in frontmatter + comment appended); `index.md` (new source entry prepended at Sources top; two new concept entries prepended at Concepts top).
+- §4a check: source → [[jarvis]], [[auctus-systems-and-ops]] (entity type) ✓; [[prospective-memory-agents]] stub → [[jarvis]], [[auctus-systems-and-ops]] ✓; [[observation-budgeting]] stub → [[jarvis]], [[auctus-systems-and-ops]] ✓; reverse links ✓ (both entity pages updated).

@@ -54,8 +54,8 @@ for (const id of SCREENS) {
       const br = cs.borderRadius;
       if (br && br !== '0px') out.radii[br] = (out.radii[br] || 0) + 1;
       if (cs.backdropFilter && cs.backdropFilter !== 'none') out.blurs[cs.backdropFilter] = (out.blurs[cs.backdropFilter] || 0) + 1;
-      const bs = cs.boxShadow;
-      if (bs && bs !== 'none') {
+      // box-shadow AND text-shadow (2026-10-19: a text bloom on the reveal name passed the box-only check)
+      for (const bs of [cs.boxShadow, cs.textShadow]) if (bs && bs !== 'none') {
         // a glow = any shadow layer with 0 x and 0 y offset and a blur > 0 (not inset focus rings)
         for (const layer of bs.split(/,(?![^(]*\))/)) {
           const nums = layer.replace(/rgba?\([^)]*\)/, '').trim().split(/\s+/).filter(t => /px$/.test(t)).map(parseFloat);

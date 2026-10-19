@@ -2,7 +2,7 @@
 source_id: 2026-10-19-when-should-agents-check-external-state-budgeting-observatio
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-19-when-should-agents-check-external-state-budgeting-observatio.md
 queued: 2026-10-19 08:01:50
-status: pending
+status: ingested
 ---
 
 # Brief: BudgetPM – Prospective Memory Resource Allocation Under Episode Constraints

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "midcap-advisors-llc",
+    "verdict": "verified",
+    "phone": "(212) 722-6547",
+    "line_type": "direct",
+    "phone_url": "https://midcapadvisors.com/our-team/douglas-t-hendrickson/",
+    "contact_ok": true,
+    "contact_url": "https://midcapadvisors.com/our-team/douglas-t-hendrickson/",
+    "note": "Firm bio page lists 'Douglas T. Hendrickson, Co-Founding Partner, 212-722-6547' with tel:2127226547. Firm main per site schema is 212-722-5683."
+  },
+  {
+    "id": "clarion-capital-partners-llc",
+    "verdict": "verified",
+    "phone": "(212) 821-0111",
+    "line_type": "main",
+    "phone_url": "https://www.clarion-capital.com/contact/",
+    "contact_ok": true,
+    "contact_url": "https://www.clarion-capital.com/team/jonathan-haas/",
+    "note": "On-file number is the firm main on the contact page. Haas's own bio lists a DIRECT office line (212) 821-0174 (bio also publishes Mobile: (917) 971-9246) - prefer 821-0174 for the dial. Title on bio: Managing Director of Portfolio Transformation. Domain is clarion-capital.com (clarioncapital.com does not resolve)."
+  },
+  {
+    "id": "csg-partners-llc",
+    "verdict": "verified",
+    "phone": "(646) 867-2783",
+    "line_type": "direct",
+    "phone_url": "https://www.csgpartners.com/esop-advisory-team/patrick-fallon",
+    "contact_ok": true,
+    "contact_url": "https://www.csgpartners.com/esop-advisory-team",
+    "note": "646.867.2783 published on Fallon's own bio page; team page lists 'Patrick Fallon COO & Managing Director'. Firm main (212) 433-5500."
+  },
+  {
+    "id": "a-neumann-associates-llc",
+    "verdict": "verified",
+    "phone": "(732) 872-6777",
+    "line_type": "main",
+    "phone_url": "https://neumannassociates.com/aboutus/",
+    "contact_ok": true,
+    "contact_url": "https://neumannassociates.com/aboutus/",
+    "note": "732-872-6777 is the firm's published main (homepage + about page). About page: 'As President and Founder of the firm, Achim Neumann has successfully managed the firm since its inception in 2003.' Not undated-proof of current role but on the live firm site."
+  },
+  {
+    "id": "atl-partners",
+    "verdict": "verified",
+    "phone": "(646) 926-5841",
+    "line_type": "main",
+    "phone_url": "https://www.atlpartners.com/",
+    "contact_ok": true,
+    "contact_url": "https://www.atlpartners.com/team/lauren-dibartolomeo/",
+    "note": "+1 (646) 926 5841 is the firm office number in the site footer (31 W 52nd St, 10th Fl). Team page lists 'Lauren DiBartolomeo, Chief Operating Officer'. No individual direct dial published."
+  },
+  {
+    "id": "garnett-station-partners",
+    "verdict": "verified",
+    "phone": "(917) 671-9731",
+    "line_type": "main",
+    "phone_url": "https://garnettstation.com/contact/",
+    "contact_ok": true,
+    "contact_url": "https://garnettstation.com/people/",
+    "note": "Contact page: '450 Park Avenue, 24th Floor New York, NY 10022 (917) 671-9731' - firm line, not Gadsden's personal direct. People page: 'William Gadsden, Partner & Chief Operating Officer'."
+  },
+  {
+    "id": "oceansound-partners",
+    "verdict": "verified",
+    "phone": "(212) 433-3050",
+    "line_type": "main",
+    "phone_url": "https://oceansoundpartners.com/contact/",
+    "contact_ok": true,
+    "contact_url": "https://oceansoundpartners.com/team-members/",
+    "note": "New York office line (450 Park Ave Fl 22) on the firm site; West Palm Beach office is (561) 500-3050. Team page lists 'Firm Operations: Ted Bumber, Chief Financial Officer'."
+  },
+  {
+    "id": "alma-bank",
+    "verdict": "corrected",
+    "phone": "718-267-2562",
+    "line_type": "main",
+    "phone_url": "https://www.almabank.com/Locations",
+    "contact_ok": true,
+    "contact_url": "https://www.newyorkfed.org/newsevents/news/aboutthefed/2026/20261001",
+    "note": "On-file (718) 726-4800 is the Broadway BRANCH (41-02 Broadway, Astoria) per almabank.com/Locations - not HQ. HQ branch at 28-31 31st St is 718-267-1000; bank main/customer line is 718-267-2562 (homepage, contact page). FDIC BankFind confirms Alma Bank CERT 58424, 2831 31st St, Astoria NY, active. Role: NY Fed release dated 2026-10-01 names Michael P. Psyllos President & CEO of Alma Bank (CDIAC appointment); not named on almabank.com pages fetched."
+  },
+  {
+    "id": "blue-wolf-capital-partners-llc",
+    "verdict": "verified",
+    "phone": "(212) 488-1340",
+    "line_type": "main",
+    "phone_url": "https://www.bluewolfcapital.com/contact-us/",
+    "contact_ok": true,
+    "contact_url": "https://www.bluewolfcapital.com/team/",
+    "note": "Contact page: 'Phone Main Line (212) 488-1340', 3 World Trade Center 65th Fl. Team page lists 'Vanessa Generelli, Chief Financial Officer'."
+  },
+  {
+    "id": "botwinick-company-llc",
+    "verdict": "verified",
+    "phone": "(201) 909-0090",
+    "line_type": "main",
+    "phone_url": "https://botwinick.com/contact/",
+    "contact_ok": true,
+    "contact_url": "https://botwinick.com/member/steven-a-botwinick/",
+    "note": "(201) 909-0090 is the firm's primary line (tel:+12019090090) on contact page; (201) 909-8533 also listed beside it (unlabeled in page text, not a tel: link - treat as fax/secondary). Bio: 'Steven Botwinick, Position: Partner, CPA & CFP', steveb@botwinick.com."
+  },
+  {
+    "id": "intandem-capital-partners",
+    "verdict": "verified",
+    "phone": "(646) 930-1530",
+    "line_type": "main",
+    "phone_url": "https://intandemcapital.com/",
+    "contact_ok": true,
+    "contact_url": "https://intandemcapital.com/the-team/",
+    "note": "646.930.1530 on homepage with One Vanderbilt Ave Ste 2400 and info@ address - firm line. Team page lists 'Chris Latino, Chief Financial Officer, Chief Compliance Officer'."
+  },
+  {
+    "id": "rrbb-rosenberg-rich-baker-berman",
+    "verdict": "verified",
+    "phone": "(908) 395-0851",
+    "line_type": "direct",
+    "phone_url": "https://rrbb.com/our-team/david-n-roth/",
+    "contact_ok": true,
+    "contact_url": "https://rrbb.com/our-team/david-n-roth/",
+    "note": "Roth's own bio page carries tel:(908) 395-0851 and 'Dave Roth, CPA, Managing Partner + CEO at RRBB Advisors, LLC; Partner at Rosenberg Rich Baker Berman, P.A.' Somerset office main is (908) 231-1000."
+  }
+]

@@ -12,7 +12,7 @@ stats_used: none
 Two for independent brokerage broker-owners (1-15 agents). Two for lower-mid-market finance ops (one sell-side IB, one PE). Each script is one workflow, explained step by step. None claims a result or a client. Every workflow is framed as "one I'd set up," because Auctus has no client work yet.
 
 **Recording notes (all four)**
-- Pace is about 2.5 words a second, so 60-70 words runs 24-28 s. Don't rush the steps in the workflow section. That section is the proof.
+- Pace is about 2.5 words a second, so 65-80 words runs 26-32 s. Don't rush the steps in the workflow section. That section is the proof.
 - The cover frame is the hook text, burned in large. Every reel gets a text overlay on the cover.
 - Don't stay on your face the whole time. Show yourself for the hook and the CTA, and cut to B-roll for the workflow steps: a phone screen, an inbox, a calendar, a spreadsheet. A plain mock-up is enough. Never show a real client doc or a real name.
 - Say "free 20-minute call" exactly. Don't add "no pressure" or "spots are limited."
@@ -28,7 +28,7 @@ Two for independent brokerage broker-owners (1-15 agents). Two for lower-mid-mar
 |---|---|---|
 | Hook (0-2 s) | Who's watching the dates on that contract? | WHO'S WATCHING THE DATES? |
 | Problem | At a small brokerage, that's you. And the dates live in a PDF. | At a small brokerage, that's you. |
-| Workflow | Here's one I'd set up. The signed contract hits your inbox. It pulls every deadline onto the agent's calendar. Each one gets a reminder two days out. If a date slips, you get a text. | Contract in → dates on the calendar → you get pinged if one slips |
+| Workflow | Here's one I'd set up. The signed contract hits your inbox. It pulls every deadline onto the agent's calendar. Two days before each one, the agent gets a reminder, and if a date slips with nothing logged in the file, you get a text. | Contract in → dates on the calendar → you get pinged if one slips |
 | CTA | Free 20-minute call. Link in bio. | Free 20-min call · link in bio |
 
 **Caption:**
@@ -82,7 +82,7 @@ Auctus sets up deal-ops workflows for boutique banks. Free 20-min call, link in 
 |---|---|---|
 | Hook (0-2 s) | Every portco sends its numbers in a different format. | EVERY PORTCO. DIFFERENT FORMAT. |
 | Problem | So someone spends days retyping them into your template. | Days of retyping. |
-| Workflow | Here's how I'd fix that. The package arrives by email. Each line gets mapped to your template. Anything that moved past your threshold gets flagged. The partner gets a one-page summary, flags on top. Your team checks it instead of building it. | Package in → mapped to your template → big moves flagged → one-page summary |
+| Workflow | Here's how I'd fix that. A workflow pulls the numbers out of the emailed package and maps every line to your template, whatever format it came in. Anything that moved past your threshold gets flagged. The partner gets a one-page summary. Flags on top. Your team checks it instead of building it. | Package in → mapped to your template → big moves flagged → one-page summary |
 | CTA | Free 20-minute call. Link in bio. | Free 20-min call · link in bio |
 
 **Caption:**
@@ -95,10 +95,10 @@ Auctus sets up reporting workflows for lower-mid-market funds. Free 20-min call,
 
 | Reel | Words | Est. runtime at 2.5 w/s |
 |---|---|---|
-| 1. Who's watching the dates? | WC1 | RT1 |
-| 2. The 9 p.m. inquiry | WC2 | RT2 |
-| 3. Who signed the NDA? | WC3 | RT3 |
-| 4. Every portco sends it differently | WC4 | RT4 |
+| 1. Who's watching the dates? | 70 | ~28 s |
+| 2. The 9 p.m. inquiry | 65 | ~26 s |
+| 3. Who signed the NDA? | 65 | ~26 s |
+| 4. Every portco sends it differently | 81 | ~32 s |
 
 ## Constraints that shaped the draft
 
@@ -107,6 +107,6 @@ Auctus sets up reporting workflows for lower-mid-market funds. Free 20-min call,
 - **Mechanism over category.** The spoken lines never say "AI" or "automation." Each one names the thing the workflow does: it pulls the deadlines, compares the NDA to your template, maps each line to your template. "Auctus sets up workflows" carries the positioning in the caption. No hype words, and "website" doesn't appear anywhere.
 - **Lesson conflicts, flagged rather than ignored:**
   - *[MKT] les-00028 says don't use a talking-head format.* The brief asks for founder-on-camera, and that's Kenneth's call. To limit the downside, the face appears only for the hook and the CTA, and B-roll covers the workflow. Our own posted results ([GT]) should settle this once some exist.
-  - *[MKT] les-00029 says keep reels to 16-30 s.* The brief allows 20-35 s. All four were written to come in at 30 s or under, inside both limits.
+  - *[MKT] les-00029 says keep reels to 16-30 s.* The brief allows 20-35 s. Reels 1-3 come in at 30 s or under, inside both limits. Reel 4 runs about 32 s. That's inside the brief but over the lesson's limit. If it needs to be shorter, cut "whatever format it came in" (5 words, about 2 s).
   - *[MKT] les-00030 says a comment-keyword CTA earns more saves.* The brief fixes the CTA as "free 20-minute call, link in bio," so I held to it. If Kenneth wants to test the lesson, the cheapest version is adding "or comment DATES" to Reel 1's caption only.
   - *[MKT] les-00027 says put a cover text overlay on every reel.* Applied: the hook text is the cover on all four.

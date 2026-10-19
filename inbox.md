@@ -335,3 +335,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-19 07:40] mercedes HVAC/plumbing brief landed (JARVIS/wiki/raw/agents/mercedes/2026-10-19-nj-hvac-plumbing.md). Two blockers for the Wed-Thu HVAC dials: bmw's 10-18 HVAC sourcing returned 0 rows (WebSearch/WebFetch denied in don't-ask mode), and response_meter.py can't read a trade call log yet (needs a Class C adapter: missed inbound call -> first callback).
 [2026-10-19 07:27] mercedes FAILED — API max_turns: max_turns
 - [2026-10-19 07:26] clipping ingested (auto): **R$^2$ Flow: Recursive Self-Improvement via Recursive Skill Evolution**- [2026-10-19 08:09] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-10-19 08:01] clipping ingested (auto): **When Should Agents Check External State? Budgeting Observations for Stored Intentions**
