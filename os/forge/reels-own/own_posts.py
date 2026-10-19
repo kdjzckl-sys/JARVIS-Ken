@@ -182,12 +182,23 @@ def load_own(brand, today=None):
     for m in media:
         if m.get("cta_keyword"): mkw_count[m["cta_keyword"]] += 1
     by_kw = {p["cta_keyword"].lower(): p for p in posted if p.get("cta_keyword") and kw_count[p["cta_keyword"].lower()] == 1}
-    rows, used = [], set()
-    for m in media:
-        if (m.get("media_product_type") or "REELS") != "REELS" and m.get("media_type") != "VIDEO": continue
+    media = [m for m in media if (m.get("media_product_type") or "REELS") == "REELS" or m.get("media_type") == "VIDEO"]
+    rows, used, join = [], set(), {}
+    for m in media:                                     # pass 1: strong keys
         p = by_mid.get(m["media_id"]) or by_url.get((m.get("permalink") or "").rstrip("/"))
         if p is None and m.get("cta_keyword") and mkw_count[m["cta_keyword"]] == 1: p = by_kw.get(m["cta_keyword"])
-        if p is not None: used.add(p.get("id"))
+        if p is not None and p.get("id") not in used: join[m["media_id"]] = p; used.add(p.get("id"))
+    # pass 2: same posting day, but ONLY when exactly one unmatched IG reel and one unmatched IG /posted row share it
+    m_by_day, p_by_day = defaultdict(list), defaultdict(list)
+    for m in media:
+        if m["media_id"] not in join: m_by_day[day(m.get("timestamp"))].append(m)
+    for p in posted:
+        if p.get("id") not in used and p.get("platform") == "instagram": p_by_day[day(p.get("posted"))].append(p)
+    for d0, ms in m_by_day.items():
+        if d0 and len(ms) == 1 and len(p_by_day.get(d0, [])) == 1:
+            join[ms[0]["media_id"]] = p_by_day[d0][0]; used.add(p_by_day[d0][0].get("id"))
+    for m in media:
+        p = join.get(m["media_id"])
         d = day(m.get("timestamp"))
         rows.append(_row(brand, m["account"], "instagram", m["media_id"], m.get("permalink"), d, today, m.get("caption"),
                          m.get("views"), m.get("likes"), m.get("comments"), m.get("shares"), m.get("saved"), m.get("reach"),
@@ -245,7 +256,7 @@ def _med(v):
     v = [x for x in v if x is not None]
     return st.median(v) if v else None
 
-def render_section(brand, base_rate=None, lab_save_rate=None, lab_share_rate=None, today=None):
+def render_section(brand, base_rate=None, lab_save_rate=None, lab_share_rate=None, today=None, base_caveat=None):
     """Markdown for the lab's FINDINGS. Empty is fine: it prints zeros, never an invented number."""
     rows = load_own(brand, today)
     scored, fresh, unmeasured, bases = score_own(rows)
@@ -263,7 +274,7 @@ def render_section(brand, base_rate=None, lab_save_rate=None, lab_share_rate=Non
             "keyword -> reel where a lead names one; beta sign-ups attribute by the `?via=` tag (os/altego/attribution), not here.\n"),
          f"Own posts scored: {n} · fresh (unscored): {len(fresh)} · registered but unmeasured: {len(unmeasured)} · "
          f"own breakout share: {'-' if br is None else f'{br:.0%}'} vs lab base rate "
-         f"{'-' if base_rate is None else f'{base_rate:.0%}'}"
+         f"{'-' if base_rate is None else f'{base_rate:.0%}'}{f' ({base_caveat})' if base_caveat else ''}"
          f"{'' if n >= MIN_N else f' · n={n} < {MIN_N}: not evidence'} · "
          f"leads on a reel keyword: {tot_leads} · booked calls: {tot_booked}\n"]
     if lab_save_rate is not None or lab_share_rate is not None:

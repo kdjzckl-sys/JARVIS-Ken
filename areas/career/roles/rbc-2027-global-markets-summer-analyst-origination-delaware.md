@@ -2,14 +2,17 @@
 employer: RBC Capital Markets
 role: "2027 Global Markets Summer Analyst, Origination - Delaware"
 lane: s-and-t
-status: killed
+status: watch
 program: not-insight
 term: "Summer 2027, 10 weeks"
 class_years: "\"Top grades in a four-year US college or university program (Sophomore status or rising Junior)\""
 eligible: yes
 location: Wilmington, DE (2751 Centerville Road); on-site
-seat: out
+seat: away
 seat_note: "Wilmington, DE (2751 Centerville Road)"
+housing: unverified
+housing_note: "posting states none"
+track_class: st
 work_mode: in-person
 pay: "paid, amount unstated (stated: 'Pay Type: Salaried'; 'Job Type: Student/Coop (Fixed Term)')"
 opens: 2026-09-23
@@ -30,7 +33,7 @@ reviewed: "2026-10-16"
 sourced: 2026-10-16
 applied: ""
 revisit: ""
-drop_reason: "location (Kenneth 10-16, NY only): seat is Wilmington, DE (2751 Centerville Road)"
+revived: "2026-10-19 S&T-anywhere ruling. Was location (Kenneth 10-16, NY only): seat is Wilmington, DE (2751 Centerville Road)"
 ---
 
 # RBC Capital Markets — 2027 Global Markets Summer Analyst, Origination (Wilmington, DE)
@@ -99,3 +102,4 @@ click). Req R-0000188791.
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, insight sweep #3 lead): read first-party via the Workday CXS endpoint (HTTP 200, R-0000188791, RBCEARLYTALENT1). "Sophomore status or rising Junior" makes him eligible as written. "Pay Type: Salaried". Application Deadline 2026-11-13, accepted until 11:59 PM the prior day. Packet drafted.
 - 2026-10-16 - ATS gate pass; fresh-context reviewer: no unsupported claim. The letter was rebuilt once because it rested on two weak bridges: the Fed model as daily CP pricing, and M&A sourcing as securitization origination. Both are gone. It now opens on the desk as the posting describes it, says outright that he has no securitization experience, uses the order-book sim as the junior-trader evidence, adds leadership (oversees the pitch process, interviews analysts), and ends with an ask. The how-heard answer is now his to choose.
 - 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Wilmington, DE (2751 Centerville Road) per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.
+- 2026-10-19 - revived to watch (JARVIS): Kenneth amended the NY-only rule, verbatim "S&T can be anywhere if they giving housing stipend or I can afford housing in that area". seat away, housing unverified; housing not stated: Kenneth's affordability call. Re-verify the posting is live before open.

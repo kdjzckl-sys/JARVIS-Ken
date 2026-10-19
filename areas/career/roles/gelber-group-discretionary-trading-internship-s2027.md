@@ -2,14 +2,17 @@
 employer: Gelber Group, LLC
 role: "Discretionary Trading Internship - Summer 2027"
 lane: s-and-t
-status: killed
+status: watch
 program: not-insight
 term: "Summer 2027, 10 weeks (June 2027 to the first week of August 2027)"
 class_years: '"Rising junior or senior in an undergraduate program, or recent graduate" · ALSO "We are considering recent graduates or candidates that are graduating in 2027 or 2028"'
 eligible: unclear
 location: "Chicago, IL (in person, River North); Gelber does not provide housing"
-seat: out
+seat: away
 seat_note: "Chicago, IL (River North)"
+housing: none
+housing_note: "posting: 'Gelber does not provide housing'"
+track_class: st
 work_mode: in-person
 pay: "$35/hr (stated: 'The approximate hourly rate for this position in Chicago, IL is $35/hr')"
 opens: 2026-09-25
@@ -31,7 +34,7 @@ reviewed: "2026-10-15"
 sourced: 2026-10-09
 applied: ""
 revisit: ""
-drop_reason: "location (Kenneth 10-16, NY only): seat is Chicago, IL (River North)"
+revived: "2026-10-19 S&T-anywhere ruling. Was location (Kenneth 10-16, NY only): seat is Chicago, IL (River North)"
 ---
 
 # Gelber Group, LLC — Discretionary Trading Internship - Summer 2027
@@ -142,3 +145,4 @@ ATS: see `ats:` in the frontmatter and the Log.
 - 2026-10-15 — ATS run on the attached variant (hard checks PASS, exit 0). **reviewer: run 2026-10-15, see the line above.** This pass ran in a worker fork that cannot spawn the fresh-context reviewer; the input bundle (posting + profile + packet + ATS) is at `C:/Users/lionelke/AppData/Local/Temp/claude/C--Users-lionelke-Downloads-JARVIS/70c7671d-b7a7-4d65-affe-722c67e34bed/scratchpad/laneA/review_gelber.md`. `reviewed:` stays blank, so this file is NOT queue-eligible until the reviewer runs and one revision lands.
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Greenhouse API 4716779006 HTTP 200: live, "graduating in 2027 or 2028" (so eligible stays unclear/no as written), "$35/hr", Chicago.
 - 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Chicago, IL (River North) per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.
+- 2026-10-19 - revived to watch (JARVIS): Kenneth amended the NY-only rule, verbatim "S&T can be anywhere if they giving housing stipend or I can afford housing in that area". seat away, housing none; no housing: Kenneth's affordability call. Re-verify the posting is live before open.

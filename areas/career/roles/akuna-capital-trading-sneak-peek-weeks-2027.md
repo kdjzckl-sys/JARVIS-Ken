@@ -2,13 +2,15 @@
 employer: Akuna Capital
 role: "Expression of Interest: 2027 Trading Sneak Peek Weeks"
 lane: s-and-t
-status: killed
+status: watch
 term: "One-week sessions during 2027 (Chicago)"
 class_years: '"Graduating between December 2027 – August 2028"'
 eligible: no
 location: "Chicago, IL"
-seat: out
+seat: away
 seat_note: "Chicago, IL"
+housing: unverified
+housing_note: ""
 opens: 2026-07-19
 closes: ""
 date_confidence: stated
@@ -29,7 +31,7 @@ revisit: ""
 program: insight
 track_class: st
 st_track: "Trading"
-drop_reason: "location (Kenneth 10-16, NY only): seat is Chicago, IL"
+revived: "2026-10-19 S&T-anywhere ruling. Was location (Kenneth 10-16, NY only): seat is Chicago, IL"
 ---
 
 # Akuna Capital — Expression of Interest: 2027 Trading Sneak Peek Weeks
@@ -56,3 +58,4 @@ None this pass. The small-firm-2027 run built packets only for the eligible-as-w
 - 2026-10-09 — Sweep URL drift [MOVED]: www.akunacapital.com redirects to akunacapital.com. Greenhouse API 7986086 re-read: 200, unchanged ('Graduating between December 2027 – August 2028'). apply_url updated. Stays watch.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=st (options market maker; trading program). Kept at watch. Apply ONLY through: Trading.
 - 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Chicago, IL per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.
+- 2026-10-19 - revived to watch (JARVIS): Kenneth amended the NY-only rule, verbatim "S&T can be anywhere if they giving housing stipend or I can afford housing in that area". seat away, housing unverified; housing not stated: Kenneth's affordability call. Re-verify the posting is live before open.

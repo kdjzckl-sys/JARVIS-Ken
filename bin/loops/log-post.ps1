@@ -104,6 +104,23 @@ function Get-CtaKeyword([string]$text, [string]$explicit) {
   return ""
 }
 
+# ONE KEYWORD, ONE POST (2026-10-19, ANVIL). Reel -> lead attribution joins a lead to the post whose CTA keyword
+# it names (os/forge/reels-own/own_posts.py attribute). A keyword on two posts in the same store attributes to
+# neither, so a second post may not reuse one: refuse before anything is written. An empty keyword on a reel
+# platform still registers, but says plainly that the post can't be traced to a lead.
+function Assert-UniqueKeyword([string]$kw, [string]$store, [string]$id) {
+  if (-not $kw) { return }
+  $dup = @(Read-Store $store | Where-Object { $_.cta_keyword -and ($_.cta_keyword.ToLowerInvariant() -eq $kw) -and ($_.id -ne $id) })
+  if ($dup.Count -gt 0) {
+    throw ("CTA keyword '{0}' is already on {1} in {2}. A shared keyword attributes to neither post. Coin a new one and pass -Keyword <word>." -f $kw, (($dup | ForEach-Object { $_.id }) -join ', '), $store)
+  }
+}
+function Write-KeywordWarning([string]$kw, [string]$platform, [string]$via) {
+  if (-not $kw -and ($platform -in @('instagram','tiktok','youtube')) -and -not $via) {
+    Write-Output "  UNATTRIBUTABLE: no CTA keyword on this reel. A lead can't be traced to it; pass -Keyword <word> next time."
+  }
+}
+
 function Read-Store([string]$path) {
   if (-not (Test-Path -LiteralPath $path)) { return @() }
   $rows = @()
@@ -132,6 +149,7 @@ switch ($Action) {
     $hook = ($hook -replace '[^\x20-\x7E]','')
     if ($hook.Length -gt 140) { $hook = $hook.Substring(0,140) }
     $kw  = Get-CtaKeyword $raw $Keyword
+    Assert-UniqueKeyword $kw $Store ''
     $date = if ($Posted) { $Posted } else { Get-Date -Format 'yyyy-MM-dd' }
     if (-not $Id) {
       $slug = if ($kw) { $kw } else { ((($hook -replace '[^A-Za-z0-9 ]','') -split '\s+' | Select-Object -First 4) -join '-') }
@@ -151,6 +169,7 @@ switch ($Action) {
     $rows += [pscustomobject]$row
     Write-Store $Store $rows
     Write-Output ("logged: {0}  platform={1}  kw='{2}'  -> {3}" -f $Id, $Platform, $kw, $snap)
+    Write-KeywordWarning $kw $Platform $Via
     Write-Output "  log its outcome later:  log-post.ps1 outcome -Id $Id -Calls <n> [-Replies <n>]"
   }
 
@@ -206,6 +225,7 @@ switch ($Action) {
       snapshot="$ArchiveDir\$Id.md"
     }
     if ($Via) { $row['via'] = $Via }
+    Assert-UniqueKeyword $kw $Store $Id
     $rows += [pscustomobject]$row
     Write-Store $Store $rows
     Write-Output ("backfill: {0}  posted={1}  kw='{2}'  calls={3}  status={4}" -f `

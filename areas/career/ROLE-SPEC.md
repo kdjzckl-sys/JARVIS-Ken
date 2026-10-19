@@ -126,6 +126,23 @@ Kenneth, verbatim (2026-10-16): *"ok I'm only looking at NY, unpaid is fine for 
   non-insight role. `queue_query.py --check` runs it, and `undated.py` and `drafts.py` skip anything
   it blocks. Tests: `py bin/career/test_seat_gate.py`.
 
+### Amendment: S&T can be anywhere if housing is covered (2026-10-19)
+
+Kenneth, verbatim (2026-10-19): *"S&T can be anywhere if they giving housing stipend or I can afford
+housing in that area"*.
+
+- **Scope is S&T only:** `track_class: st | markets-scoped` (prop and market-making count, as in the
+  track gate). An S&T seat outside the metro is `seat: away`, not `out`. Every other track outside
+  the metro stays `out` and `killed`: SWE, quant research, equity research, buy-side, the Fed.
+- **Housing covered first-party** (`housing: provided | stipend`, posting's words in `housing_note:`)
+  means the seat surfaces like a NY seat. The paid-only rule for internships still applies.
+- **Housing not stated or not provided** (`housing: unverified | none`) means "can I afford housing
+  there" is Kenneth's call. Hold at `watch`. Never kill it, and never guess his budget.
+- `seat_gate.py --check` also fails on a live S&T role still tagged `out`, an `away` seat on a
+  non-S&T track, and an unhoused `away` at `open`.
+- 10-19 revival: 10 trading roles killed on 10-16 for location only went back to `watch`. Old Mission
+  (housing provided) clears the gate. Gelber (no housing) and 8 with housing unstated are his call.
+
 ---
 
 ## Frontmatter schema
@@ -140,8 +157,10 @@ term: <Summer 2027 | Fall 2026 | Academic year 2026-27 | rolling>
 class_years: <as stated, or "stated: none">
 eligible: yes | no | unclear      # for KENNETH, THIS cycle
 location: <city / remote / hybrid>
-seat: nyc | remote | ask | out | unverified   # Seat gate, 2026-10-16 (NY only)
+seat: nyc | remote | ask | away | out | unverified   # Seat gate, 2026-10-16; away = S&T outside NYC, 10-19
 seat_note: ""                      # the posting's own words for the city; "select New York" if multi-office
+housing: provided | stipend | none | unverified   # read for seat: away only (2026-10-19)
+housing_note: ""                   # the posting's own words on housing
 work_mode: remote | hybrid | in-person | unverified   # Pay + work-mode split, 2026-10-13
 pay: paid | unpaid | unverified    # unverified = keep the row, exclude it from the 50/25/25 count
 pay_note: ""                       # the posting's own pay words, or "stated: none"

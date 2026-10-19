@@ -2,7 +2,7 @@
 source_id: 2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a.md
 queued: 2026-10-19 07:10:32
-status: pending
+status: ingested
 ---
 
 # Brief: ContractRL—Localized JSON Repair for Tool Calls

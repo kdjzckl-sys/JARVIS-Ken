@@ -2,8 +2,8 @@
 title: LLM Agent Skill Revision
 type: concept
 created: 2026-06-18
-last_updated: 2026-10-01
-sources: [2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co, 2026-07-31-library-drift-diagnosing-and-fixing-a-silent-failure-mode-in, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents]
+last_updated: 2026-10-19
+sources: [2026-06-18-skillrevise-improving-llm-authored-agent-skills-via-trace-co, 2026-07-31-library-drift-diagnosing-and-fixing-a-silent-failure-mode-in, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol]
 tags: [jarvis, agent-skills, llm-agents, skill-revision, skill-lifecycle]
 status: stub
 ---
@@ -51,12 +51,24 @@ The full skill lifecycle (three complementary layers):
 
 | Layer | Mechanism | Timing |
 |---|---|---|
-| Create/Refine/Select | SkillMaster ([[autonomous-skill-mastery]]) | Training-time |
+| Create/Refine/Select (RL-based) | SkillMaster ([[autonomous-skill-mastery]]) | Training-time |
+| Create/Refine/Select (flow-based) | R²Flow ([[flow-based-agent-training]]) | Training-time |
 | Revise artifacts | SkillRevise (this concept) | Post-hoc |
 | Route at inference | Gavel ([[frozen-llm-skill-routing]]) | Inference-time |
 | Fleet governance | Library Drift ([[library-drift-governance]]) | Ongoing |
 
-Source: [[2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents]].
+SkillMaster source: [[2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents]]. R²Flow source: [[2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol]].
+
+## R²Flow: flow-based training-time alternative (2026-10-19)
+
+[[flow-based-agent-training]] (R²Flow, arXiv:2609.33867) is a second training-time framework alongside SkillMaster. The two differ in mechanism:
+
+- **SkillMaster** uses DualAdv-GRPO (RL-based) with counterfactual utility on probe tasks.
+- **R²Flow** uses flow matching — samples procedures in proportion to reward — with three specific fixes for flow training failure modes: graph merge (collapses equivalent execution orderings to pool evidence), signed utility readout (replaces frequency-as-benefit bias), and verifier-gated edits with a residual-variance plateau trigger.
+
+R²Flow's key architectural insight: a shared-state orchestration graph that merges histories differing only in independent-step order enables flow training to pool evidence across equivalent executions, preventing strategy collapse. Committed library edits reshape the graph the next policy learns on — the recursive skill evolution loop.
+
+Results: R²Flow outperforms heuristic orchestration, RL, and skill-evolution baselines across QA, math reasoning, interactive decision-making, and code generation. Transfers across executors. Abstract only — treat as preliminary.
 
 ## Related
 

@@ -2,13 +2,16 @@
 employer: TransMarket Group
 role: "Algorithmic Trader Intern · Quantitative Trader Intern"
 lane: s-and-t
-status: killed
+status: watch
 term: "2027 (graduation window implies Summer 2027)"
 class_years: '"with a graduation date between December 2027 and Spring 2028" (both postings) · "Minimum major GPA of 3.5/4"'
 eligible: no
 location: "Chicago, IL (onsite)"
-seat: out
+seat: away
 seat_note: "Chicago, IL"
+housing: unverified
+housing_note: ""
+track_class: st
 opens: 2026-06-02
 closes: ""
 date_confidence: stated
@@ -27,7 +30,7 @@ reviewed: ""
 sourced: 2026-10-09
 applied: ""
 revisit: ""
-drop_reason: "location (Kenneth 10-16, NY only): seat is Chicago, IL"
+revived: "2026-10-19 S&T-anywhere ruling. Was location (Kenneth 10-16, NY only): seat is Chicago, IL"
 ---
 
 # TransMarket Group — Algorithmic Trader Intern · Quantitative Trader Intern
@@ -52,3 +55,4 @@ None this pass. The small-firm-2027 run built packets only for the eligible-as-w
 
 - 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep (Greenhouse transmarketgroup, first-party, both texts read). Cohort file. Score 33.
 - 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Chicago, IL per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.
+- 2026-10-19 - revived to watch (JARVIS): Kenneth amended the NY-only rule, verbatim "S&T can be anywhere if they giving housing stipend or I can afford housing in that area". seat away, housing unverified; housing not stated: Kenneth's affordability call. Re-verify the posting is live before open.

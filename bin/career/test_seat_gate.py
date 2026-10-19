@@ -54,6 +54,22 @@ check("jersey city counts as nyc", V(seat="nyc", location="Jersey City, NJ"), []
 check("unset live is a violation", len(V(location="New York")), 1)
 check("unpaid internship live", len(V(seat="nyc", location="NYC", pay="unpaid")), 1)
 
+# Away (2026-10-19): S&T anywhere with housing covered; otherwise Kenneth's affordability call.
+AW = dict(seat="away", location="Chicago, IL", pay="$35/hr")
+check("away st housed passes", g.blocked(role(track_class="st", housing="provided", **AW)), None)
+check("away stipend passes", g.blocked(role(track_class="markets-scoped", housing="stipend", **AW)), None)
+check("away no housing blocks", bool(g.blocked(role(track_class="st", housing="none", **AW))), True)
+check("away housing unset blocks", bool(g.blocked(role(track_class="st", **AW))), True)
+check("away non-st blocks", bool(g.blocked(role(housing="provided", **AW))), True)
+check("away housed unpaid internship blocks", bool(g.blocked(role(
+    track_class="st", housing="provided", seat="away", location="Chicago", pay="unpaid"))), True)
+check("away st watch is fine", V(track_class="st", housing="none", status="watch", **AW), [])
+check("away unhoused open is a violation", len(V(track_class="st", housing="none", **AW)), 1)
+check("away housed open is fine", V(track_class="st", housing="provided", **AW), [])
+check("away non-st is a violation", len(V(housing="provided", status="watch", **AW)), 1)
+check("st out live is a violation", len(V(track_class="st", seat="out", location="Chicago, IL", status="watch")), 1)
+check("st out killed is fine", V(track_class="st", seat="out", location="Chicago, IL", status="killed"), [])
+
 # Split: insight programs count regardless of pay; unverified-pay internships stay separate.
 roles = [role(slug="a-insight-day", role="Insight Day", seat="remote", location="virtual", pay=""),
          role(slug="b", seat="nyc", location="NYC", pay="$30/hr", work_mode="in-person"),

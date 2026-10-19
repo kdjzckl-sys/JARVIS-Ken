@@ -2,13 +2,16 @@
 employer: Group One Trading, LP
 role: "Trading Analyst Intern"
 lane: s-and-t
-status: killed
+status: watch
 term: "Summer Internship, June - August 2027"
 class_years: '"Summer Internship, June - August 2027 (Must be an active college student during Fall 2027)"'
 eligible: yes
 location: "Chicago, IL (CBOE floor operations); firm also has a New York office at 28 Liberty Street"
-seat: out
+seat: away
 seat_note: "Chicago, IL (CBOE floor). The firm's NY office is not this seat"
+housing: unverified
+housing_note: ""
+track_class: st
 pay: "$30-35/hr (stated)"
 opens: 2026-08-31
 closes: ""
@@ -30,7 +33,7 @@ reviewed: 2026-10-11
 sourced: 2026-10-09
 applied: ""
 revisit: ""
-drop_reason: "location (Kenneth 10-16, NY only): seat is Chicago, IL (CBOE floor). The firm's NY office is not this seat"
+revived: "2026-10-19 S&T-anywhere ruling. Was location (Kenneth 10-16, NY only): seat is Chicago, IL (CBOE floor). The firm's NY office is not this seat"
 ---
 
 # Group One Trading, LP — Trading Analyst Intern
@@ -110,3 +113,4 @@ At Acquisition Network I screened 300+ lower middle-market companies through CIM
 - 2026-10-11 — reviewer: BLOCKED first draft on "managing what that leaves you holding" (inventory management is not on the page) and an order-book/position-book pun; flagged the Chicago line as unconfirmed and a "rather than a classroom" line that contradicted Group One's own page. Fixed: all cut, Hall Street Fund Co-VP added as the operations evidence, Chicago made an explicit gate.
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): ApplicantPro 4192883 HTTP 200: live, "Summer Internship, June - August 2027 (Must be an active college student during Fall 2027)", Chicago.
 - 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Chicago, IL (CBOE floor). The firm's NY office is not this seat per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.
+- 2026-10-19 - revived to watch (JARVIS): Kenneth amended the NY-only rule, verbatim "S&T can be anywhere if they giving housing stipend or I can afford housing in that area". seat away, housing unverified; housing not stated: Kenneth's affordability call. Re-verify the posting is live before open.
