@@ -342,3 +342,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-19T09:49:41] [P1] ultron escalation — jarvis: jarvis-mcp-vercel: WRITES NO-GO. setx VERCEL_ALLOW_WRITE would arm prod promote/rollback/set_env on all 10 projects (auctus-portal LIVE) for 32 bypass-mode headless agents; team-OWNER token already ambient in HKCU.  Brief: JARVIS/wiki/raw/agents/ultron/2026-10-19-jarvis-mcp-vercel.md
 [2026-10-19 09:53] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-10-19-founder-ep15-friends-guess-shadow.md (turns=21, cost=$1.927)
 - [2026-10-19 09:43] clipping ingested (auto): **OSCC: Certified Observation-Safe Coupling Optimization for Gradient-Noise Control in Imperfect-Information Learning**
+- [2026-10-19 09:57] clipping ingested (auto): **Porimon: An LLM-Based Pok\'emon Battle Agent Enhanced by Long/Short-Term Knowledge Augmented Generation**

@@ -2,7 +2,7 @@
 source_id: 2026-10-19-porimon-an-llm-based-pok-emon-battle-agent-enhanced-by-long
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-19-porimon-an-llm-based-pok-emon-battle-agent-enhanced-by-long.md
 queued: 2026-10-19 09:57:10
-status: pending
+status: ingested
 ---
 
 # Brief: Porimon - LLM Agent Planning with Memory Augmentation
