@@ -384,3 +384,15 @@ Cells with n<5 are marked `*` and are not evidence. Every post on each account w
 | S03 | Comment-keyword CTAs earn a higher save rate | 89 (5) | 1.76% vs 0.66% save rate | 1.0 | 4/4 | high | **holding** |
 | S04 | Faceless text/graphic posts earn a higher save rate | 26 (3) | 1.77% vs 0.89% save rate | 0.989 | 3/3 | high | **holding** |
 
+
+## Our own posts (own: true, brand `auctus`)
+
+Built by `os/forge/reels-own/own_posts.py` (ANVIL); kept out of the competitor ledger above. Ratio = views / our own median over our 35 most recent posts at least 7 days old; breakout = >= 2.0x; posts under 7 days are listed, not scored. Metrics: Instagram insights snapshots (`os/forge/reels-own/metrics/`) or the /posted row; leads: `areas/auctus/attribution/source_reel.jsonl` (keyword -> reel).
+
+Own posts scored: 0 · fresh (unscored): 0 · registered but unmeasured: 12 · own breakout share: - vs lab base rate 19% · n=0 < 5: not evidence · leads on a reel keyword: 0 · booked calls: 0
+
+Median save rate: own - vs lab 1.0% · median share rate: own - vs lab 0.2%
+
+
+No own post has metrics yet. Nothing is shown rather than a guessed number.
+

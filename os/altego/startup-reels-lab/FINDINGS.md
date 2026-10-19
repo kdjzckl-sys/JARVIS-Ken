@@ -246,3 +246,15 @@ Cells with n<5 are marked `*` and are not evidence. Share rate = repost_count / 
 | 48.9x | isobellorna_ | talking_head | other | I know it's too early |
 | 48.3x | chriswillx | podcast_clip | question | Where A Bodybuilder's Aura Shows Up? |
 | 44.6x | gizmo.ai | faceless_broll | secret | "how to memorise SO fast it feels illegal" |
+
+## Our own posts (own: true, brand `altego`)
+
+Built by `os/forge/reels-own/own_posts.py` (ANVIL); kept out of the competitor ledger above. Ratio = views / our own median over our 35 most recent posts at least 7 days old; breakout = >= 2.0x; posts under 7 days are listed, not scored. Metrics: Instagram insights snapshots (`os/forge/reels-own/metrics/`) or the /posted row; leads: keyword -> reel where a lead names one; beta sign-ups attribute by the `?via=` tag (os/altego/attribution), not here.
+
+Own posts scored: 0 · fresh (unscored): 0 · registered but unmeasured: 0 · own breakout share: - vs lab base rate 54% (inflated: the external sample is stratified top-3/bottom-2, not every post) · n=0 < 5: not evidence · leads on a reel keyword: 0 · booked calls: 0
+
+Median save rate: own - vs lab - · median share rate: own - vs lab 0.2%
+
+
+No own post has metrics yet. Nothing is shown rather than a guessed number.
+

@@ -4,6 +4,17 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-19] ingest | R²Flow: Recursive Self-Improvement via Recursive Skill Evolution (arXiv:2609.33867)
+
+Source: `raw/web/2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol.md` (abstract only, arXiv:2609.33867v2, cs.AI).
+
+- New source page: `pages/sources/2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol.md`. Three claims tagged load-bearing: graph merge as strategy-collapse fix, signed utility for flow-share readout, executor-agnostic skill transfer.
+- New concept stub: `pages/concepts/flow-based-agent-training.md` — founding source for flow matching as agent training paradigm; three cataloged failure modes; links to [[jarvis]], [[llm-agent-skill-revision]], [[agentic-rl-training]], [[autonomous-skill-mastery]].
+- Updated `pages/concepts/llm-agent-skill-revision.md` — added R²Flow section (14th axis / flow-based training-time alternative); expanded lifecycle table to include R²Flow row alongside SkillMaster; source appended.
+- Updated `pages/concepts/agentic-rl-training.md` — added "Fourteenth axis" section on R²Flow; added [[flow-based-agent-training]] to Related list; source appended.
+- Updated `pages/entities/jarvis.md` — source appended to sources list; comment entry added with R²Flow description.
+- Connection check passed: source page → [[jarvis]] (type: entity) in one hop. Reverse link: jarvis.md sources list and comment updated. index.md entry added (Paper #174, Auctus delivery surface #100).
+
 ## [2026-10-16] ingest | Measuring Harness-Induced Belief Divergence in Multi-Step LLM Agents (arXiv:2607.04528)
 
 Source: `raw/web/2026-10-16-measuring-harness-induced-belief-divergence-in-multi-step-ll.md` (abstract only, arXiv:2607.04528, cs.AI).

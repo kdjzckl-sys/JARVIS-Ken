@@ -244,9 +244,14 @@ def main():
     out.append("\n## Top 10 breakouts\n\n| ratio | account | format | hook_type | hook |\n|---|---|---|---|---|")
     for r in top:
         out.append(f"| {r['ratio']:.1f}x | {r['account']} | {r.get('format')} | {r.get('hook_type')} | {(r.get('hook_text') or '').replace('|','/')[:90]} |")
-    if own:
-        out.append("\n## Our own posts (account `altego`)\n\n| ratio | id | format | hook_type | views |\n|---|---|---|---|---|")
-        for r in sorted(own, key=lambda r: -r["ratio"]): out.append(f"| {r['ratio']:.2f}x | {r['id']} | {r.get('format')} | {r.get('hook_type')} | {r['views']} |")
+    # own posts: ANVIL os/forge/reels-own (render_section)
+    import importlib.util
+    _op = os.environ.get("REELS_OWN_MODULE") or os.path.join(HERE, "..", "..", "forge", "reels-own", "own_posts.py")
+    if os.path.exists(_op):
+        sys.dont_write_bytecode = True
+        _os = importlib.util.spec_from_file_location("own_posts", _op); _om = importlib.util.module_from_spec(_os); _os.loader.exec_module(_om)
+        out.append(_om.render_section("altego", base_rate=base, lab_share_rate=med([r.get("share_rate") for r in ext]),
+                                      base_caveat="inflated: the external sample is stratified top-3/bottom-2, not every post"))
     open(os.path.join(HERE, "FINDINGS.md"), "w", encoding="utf8").write("\n".join(out) + "\n")
     L = build_ledger(ext, own)
     json.dump(L, open(os.path.join(HERE, "hypotheses.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)

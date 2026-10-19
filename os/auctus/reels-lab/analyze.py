@@ -229,6 +229,14 @@ def main():
     L = ledger(rows)
     out.append("\n## Hypothesis ledger (summary; full table in `hypotheses.md`)\n")
     out.append(render_ledger(L).split("\n", 4)[4])
+    # own posts: ANVIL os/forge/reels-own (render_section)
+    import importlib.util
+    _op = os.environ.get("REELS_OWN_MODULE") or os.path.join(HERE, "..", "..", "forge", "reels-own", "own_posts.py")
+    if os.path.exists(_op):
+        sys.dont_write_bytecode = True
+        _os = importlib.util.spec_from_file_location("own_posts", _op); _om = importlib.util.module_from_spec(_os); _os.loader.exec_module(_om)
+        out.append(_om.render_section("auctus", base_rate=base, lab_save_rate=med([r.get("save_rate") for r in rows]),
+                                      lab_share_rate=med([r.get("share_rate") for r in rows])))
     open(os.path.join(HERE, "FINDINGS.md"), "w", encoding="utf8").write("\n".join(out) + "\n")
     json.dump(L, open(os.path.join(HERE, "hypotheses.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
     open(os.path.join(HERE, "hypotheses.md"), "w", encoding="utf8").write(render_ledger(L))
