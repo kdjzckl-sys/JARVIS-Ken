@@ -3,10 +3,10 @@ title: Agentic RL Training
 type: concept
 created: 2026-07-01
 last_updated: 2026-09-04
-sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug, 2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te]
+sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug, 2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te, 2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a]
 tags: [reinforcement-learning, llm-agents, deep-research, training-paradigm]
 status: stub
-last_updated: 2026-10-09
+last_updated: 2026-10-19
 ---
 
 # Agentic RL Training
@@ -125,6 +125,32 @@ Ninth axis: RLVR where the reward signal is constructed from symbolic domain ver
 
 **P1/P2/P3 evaluation framework** (portable): P1 = answer correctness; P2 = evidence/unit consistency; P3 = reasoning depth + explainability. Abstract only. See [[verifier-guided-rlvr]] for the concept page.
 
+## Thirteenth axis: ContractRL — Contract-Constrained Sequential Patch Repair (2026-10-19)
+
+This axis diverges from all twelve prior axes in what it targets: not the reward function, training distribution, world model architecture, sampling strategy, or selection mechanism — but the **action space formalization** for structured output correction.
+
+**The core problem**: full regeneration of a failed JSON/tool-call enlarges the action surface (any token sequence is legal) and makes repair behavior unauditable. Prior axes produce capable policies but leave the repair surface unstructured.
+
+**ContractRL's mechanism**: a contract-derived action mask (derived from the JSON Schema / execution contract) restricts each step to a bounded set of RFC-6902 operations (add/remove/replace/move/copy/test at a specific JSON Pointer path). A deterministic validator handles the state transition. Three decision types — patch, retry, abstain — are policy-optimized under a contract-constrained group-relative objective. Canonical targets and semantic labels stay outside the online state until trace freeze, preventing shortcut learning.
+
+**Key results** (abstract only; 192 cases/seed × 5 seeds):
+- ContractRL: 0.9362 semantic success, 34.4 tokens
+- Patch-SFT: 0.9076 semantic success, 44.9 tokens (23.6% more tokens, lower accuracy)
+- Full regeneration: 0.9148 semantic success, 137.2 tokens (3.99× more tokens)
+- Policy optimization: supervised ContractRL 0.9186 → optimized 0.9375
+- Paired vs. Patch-SFT: +0.0396 semantic difference (95% CI [+0.0137, +0.0662], p=0.0039)
+
+**Relationship to axis 9 (verifier-guided RLVR)**: axis 9 uses verifier feedback as the reward signal. ContractRL uses verifier feedback to derive an action mask — constraining the legal action set *before* sampling, not scoring after. The two compose: a ContractRL repair loop could use a verifier-guided reward (axis 9) while enforcing a contract-derived action mask (axis 13).
+
+**Implication for JARVIS**: JARVIS's agent fleet makes structured tool calls on every dispatch, research, and enrichment step. The 4× token reduction on single-field schema violations (34.4 vs 137.2 tokens) is directly applicable. The action mask also makes repair traces auditable — only RFC-6902 operations are legal at each step.
+
+**Positioning against prior twelve axes**:
+- All twelve prior axes address training regime, reward design, world model architecture, sampling strategy, or selection mechanism.
+- This axis addresses the *repair action space* — how to formalize and constrain the set of legal edits to a structured output when a schema/contract violation is detected.
+- Orthogonal to all twelve prior axes — not a competing method but a distinct problem layer.
+
+Abstract only — one source. See [[contractrl]] for the concept stub.
+
 ## Sources
 
 - [[2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for]] — founding source; abstract only
@@ -139,6 +165,7 @@ Ninth axis: RLVR where the reward signal is constructed from symbolic domain ver
 - [[2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents]] — SkillMaster; DualAdv-GRPO for autonomous skill mastery; trajectory-informed review + counterfactual utility on probe tasks; +8.8% ALFWorld / +9.3% WebShop vs. SOTA; agents become self-improving skill managers; abstract only
 - [[2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug]] — "Survival is the Only Reward"; environment-mediated selection replaces reward function entirely; NSL (negative-space learning) = improvement through persistence + pruning under consolidation pressure; no proxy → reward hacking evolutionarily unstable; meta-learning strategies emerge without explicit instruction; abstract only
 - [[2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te]] — MDLMs as steerable text-based world models for agentic RL; bidirectional anchor-aware denoising outperforms AR LMs 4× parameter size on coherence, groundedness, rollout diversity; GRPO + deterministic state checks; 47% absolute OOD gains (ScienceWorld/ALFWorld/AppWorld); 239,403 grounded trajectories; abstract only
+- [[2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a]] — ContractRL; contract-constrained sequential JSON/tool-call patch repair; action mask from contract filters RFC-6902 operations before sampling; 0.9362 semantic success at 34.4 tokens vs. full regeneration 0.9148/137.2 tokens (4× token reduction); paired vs. Patch-SFT +0.0396 (p=0.0039); abstract only
 
 ## Eighth axis: CORAL — Autonomous Multi-Agent Evolution (2026-09-04)
 
@@ -243,3 +270,5 @@ Abstract only — one source. See [[masked-diffusion-language-models]] for the m
 - [[environment-mediated-selection]] — concept hub for the 11th axis; world-side selection mechanism; no proxy → reward hacking evolutionarily unstable; founding source arXiv:2601.12310
 - [[masked-diffusion-language-models]] — the model class for the 12th axis; bidirectional anchor-aware denoising as world model architecture; founding source arXiv:2607.16204
 - [[text-based-world-modeling]] — the paradigm formalized by the 12th axis; steerable transition-dynamics decomposition (initial state / task context / tool schemas / domain rules / steering directives); founding source arXiv:2607.16204
+- [[contractrl]] — concept stub for the 13th axis; contract-constrained patch repair; founding source arXiv:2610.00328
+- [[paired-output-contract-evaluation]] — sibling concept; PECA is the evaluation-time analog of ContractRL's training-time contract check

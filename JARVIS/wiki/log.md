@@ -2565,3 +2565,12 @@ Source: `raw/agents/vision/2026-10-18-ui-libraries-knowledge-base.md`. Ingested 
 - Contradiction recorded, not overwritten: batch 4 said Web Awesome handles the dialog; 2026-10-18 says Zag owns it. Contradictions sections added to the batch-4 source page, web-awesome and ark-ui-zag; ui-library-layers updated (five-layer structure).
 - Updated: shadcn-ui, ionic-framework, tanstack-table, open-props, material-3 (one feeds line each); alt-ego, auctus-systems-and-ops, jarvis (frontmatter, paragraph, feeds line); index.md.
 - §4a check: all touched pages link to an entity in one hop; hubs reachable from every new page.
+
+## [2026-10-19] ingest | ContractRL: Shielded Group-Relative Policy Optimization for Auditable Tool-Call Repair
+
+Source: `raw/web/2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2610.00328, cs.AI).
+
+- New source page: `pages/sources/2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a.md`. Load-bearing: ContractRL achieves 0.9362 semantic success at 34.4 tokens vs. full regeneration 0.9148/137.2 (4x token reduction, higher accuracy); paired vs. Patch-SFT +0.0396 (p=0.0039). D92 in [[agentic-evaluation]]. Auctus delivery surface #99. Paper #173 in JARVIS multi-agent cluster. status: stub.
+- New concept stub: `pages/concepts/contractrl.md` — contract-constrained patch repair system; 13th axis in [[agentic-rl-training]].
+- Updated: `agentic-rl-training` (13th axis section + source entry + related links); `auctus-systems-and-ops` (source in frontmatter + comment); `jarvis` (source in frontmatter + comment); `index.md` (new entry at Sources top).
+- §4a check: source → [[auctus-systems-and-ops]], [[jarvis]] (entity type); [[contractrl]] stub → [[auctus-systems-and-ops]] via Related ✓; reverse links ✓ (both entity pages updated).
