@@ -2,121 +2,479 @@
  {
   "to": "douglas.hendrickson@midcapadvisors.com",
   "slug": "midcap-advisors-llc",
-  "call_list_email_status": "named",
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "douglas.hendrickson@midcapadvisors.com",
+   "phone": "212-722-6547",
+   "linkedin": "https://www.linkedin.com/in/douglas-hendrickson-05046722/"
+  },
+  "email_src": {
+   "source": "bmw:2026-08-27-njny-ib-pe"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "pass",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "pfallon@csgpartners.com",
   "slug": "csg-partners-llc",
-  "call_list_email_status": "named",
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "pfallon@csgpartners.com",
+   "phone": "(646) 867-2783",
+   "linkedin": "https://www.linkedin.com/in/patrick-fallon-30799162"
+  },
+  "email_src": {
+   "source": "bmw:2026-08-27-njny-ib-pe"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "pass",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "tpomponio@aecadvisors.com",
   "slug": "aec-advisors",
-  "call_list_email_status": null,
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "tpomponio@aecadvisors.com",
+   "phone": "917-547-3459",
+   "linkedin": "https://www.linkedin.com/in/tpomponio/"
+  },
+  "email_src": {
+   "source": "bmw:2026-10-15-njny-ib-pe"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "pass",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "ddemuth@cfoconsultingpartners.com",
   "slug": "cfo-consulting-partners-llc",
-  "call_list_email_status": null,
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "ddemuth@cfoconsultingpartners.com",
+   "phone": "609.309.9307 x700"
+  },
+  "email_src": {
+   "source": "bmw:2026-08-27-njny-ib-pe"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "fail",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "john@corporatefuel.com",
   "slug": "corporate-fuel-advisors",
-  "call_list_email_status": null,
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "john@corporatefuel.com",
+   "phone": "646-572-0419",
+   "linkedin": "https://www.linkedin.com/in/johnsimons1/"
+  },
+  "email_src": {
+   "source": "bmw:2026-09-03-njny-ib-pe"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "pass",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "dave@stonegoff.com",
   "slug": "stone-goff-partners",
-  "call_list_email_status": null,
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "dave@stonegoff.com",
+   "phone": "215-805-7634",
+   "linkedin": "https://www.linkedin.com/in/daviddefelice/"
+  },
+  "email_src": {
+   "source": "bmw:2026-08-27-njny-ib-pe"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "pass",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "jill.biggs@cbrealty.com",
   "slug": "coldwell-banker-realty-hoboken",
-  "call_list_email_status": "named",
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "jill.biggs@cbrealty.com",
+   "phone": "201-798-3300",
+   "phone_verified": true
+  },
+  "email_src": {
+   "source": "bmw:master"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "fail",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "bob@harpermgt.com",
   "slug": "harper-management",
-  "call_list_email_status": "named",
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "bob@harpermgt.com",
+   "phone": "973-674-5700",
+   "linkedin": "https://www.linkedin.com/in/bob-harper-a5a22b178/",
+   "phone_verified": true
+  },
+  "email_src": {
+   "source": "bmw:2026-06-16-nj-ex-hudson-rentcontrol-pm"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "pass",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "natalie@jcityrealty.com",
   "slug": "jcity-realty-llc",
-  "call_list_email_status": "named",
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "natalie@jcityrealty.com",
+   "phone": "201-714-7777",
+   "linkedin": "https://www.linkedin.com/in/natalieminiard/",
+   "phone_verified": true
+  },
+  "email_src": {
+   "source": "bmw:master"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "pass",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "christine@salmonrealestate.com",
   "slug": "salmon-real-estate",
-  "call_list_email_status": "named",
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "christine@salmonrealestate.com",
+   "phone": "917-417-9450",
+   "linkedin": "linkedin.com/in/thedehartrealestateteam",
+   "phone_verified": true
+  },
+  "email_src": {
+   "source": "bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "pass",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "brian@boynerealtyjc.com",
   "slug": "boyne-realty",
-  "call_list_email_status": null,
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "brian@boynerealtyjc.com",
+   "phone": "201-451-0950",
+   "linkedin": "https://www.linkedin.com/in/brian-henry-6777b0a/",
+   "phone_verified": true
+  },
+  "email_src": {
+   "source": "bmw:master"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "pass",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "jan@cocciarealty.com",
   "slug": "coccia-realty-inc-better-homes-gardens",
-  "call_list_email_status": null,
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "jan@cocciarealty.com",
+   "phone": "201-997-7000",
+   "phone_verified": true
+  },
+  "email_src": {
+   "source": "bmw:master"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "fail",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "bmorgenweck@gmail.com",
   "slug": "power-realty-group",
-  "call_list_email_status": null,
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "bmorgenweck@gmail.com",
+   "phone": "(201) 546-0040",
+   "linkedin": "linkedin.com/in/brianmorgenweck",
+   "phone_verified": true
+  },
+  "email_src": {
+   "source": "bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "pass",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "kzama@aol.com",
   "slug": "kza-realty-group",
-  "call_list_email_status": null,
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "kzama@aol.com",
+   "phone": "347-386-9452",
+   "phone_verified": true
+  },
+  "email_src": {
+   "source": "bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "fail",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "matt@colemanrealestate.com",
   "slug": "coleman-real-estate",
-  "call_list_email_status": null,
-  "sidecar": "{\"leads\": {\"donovan-realty-development-inc\": {\"attempts\": 1, \"channels\": {\"phone\": {\"value\": \"(201) 960-9835\", \"confidence\": \"main-line\", \"method\": \"read from firm site \\u2014 tel: link on the firm's own page\", \"sources\": [\"https://donovanrealtygroup.com/contact\"], \"harvested_by\": \"bin/enrich/phones.py\"}}, \"last_run\": \"2026-08-28\"}, \"hallmark-real-estate-services-inc\": {\"attempts\": 1, \"channels\": "
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "firstname@colemanrealestate.com",
+   "phone": "212-677-4040",
+   "phone_verified": true
+  },
+  "email_src": {
+   "source": "bmw:master"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "fail",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "steve@librett.com",
   "slug": "librett-real-estate-group",
-  "call_list_email_status": null,
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "Steve@Librett.com",
+   "phone": "914-636-6100",
+   "linkedin": "https://www.linkedin.com/in/steve-librett-0b7b8017/"
+  },
+  "email_src": {
+   "source": "bmw:2026-09-07-njny-real-estate"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "pass",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "rick@remny.com",
   "slug": "rem-residential",
-  "call_list_email_status": null,
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "rick@remny.com"
+  },
+  "email_src": {
+   "source": "bmw:master"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "fail",
+   "social": "fail",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "dick.zona@zonaproperties.com",
   "slug": "zona-properties",
-  "call_list_email_status": null,
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "dick.zona@zonaproperties.com",
+   "phone": "585-506-9430"
+  },
+  "email_src": {
+   "source": "bmw:2026-07-14-njny-residential-pm-frontdesk"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "fail",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "gpine@gebroehammer.com",
   "slug": "gebroe-hammer-associates",
-  "call_list_email_status": null,
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "gpine@gebroehammer.com"
+  },
+  "email_src": {
+   "source": "bmw:master"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "fail",
+   "social": "fail",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  },
  {
   "to": "dk@hvp.com",
   "slug": "harborview-properties",
-  "call_list_email_status": null,
-  "sidecar": "{}"
+  "company": null,
+  "contact": null,
+  "website": null,
+  "city": null,
+  "channels": {
+   "email": "dk@hvp.com",
+   "phone": "914-834-8200"
+  },
+  "email_src": {
+   "source": "bmw:2026-09-07-njny-real-estate"
+  },
+  "dyno_checks": {
+   "icp": "pass",
+   "email": "pass",
+   "phone": "pass",
+   "social": "fail",
+   "compliance": "pass"
+  },
+  "dyno_evidence": null
  }
 ]
