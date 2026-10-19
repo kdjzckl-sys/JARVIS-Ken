@@ -4,6 +4,15 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-19] ingest | OSCC: Certified Observation-Safe Coupling Optimization for Gradient-Noise Control in Imperfect-Information Learning
+
+Source: `raw/web/2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2609.33543v2, cs.AI).
+
+- New source page: `pages/sources/2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr.md`. **Load-bearing**: "for marginal-preserving couplings, policy-gradient noise changes are determined by policy-Jacobian-weighted off-diagonal return covariance" — naive return-contrast variance minimization selects the wrong coupling; CP-GRPO achieves 55.87% variance reduction on 100K fixed-root Leduc comparisons preserving branch marginals. D96 in [[agentic-evaluation]]. Auctus delivery surface #104. Paper #178 in JARVIS multi-agent cluster. status: stub.
+- New concept stub: `pages/concepts/counterfactual-coupling.md` — certified observation-safe coupling class; five admissibility criteria; OSCC-Select calibration-only selector; 16th axis in [[agentic-rl-training]]. Links to [[jarvis]] and [[auctus-systems-and-ops]].
+- Updated: `agentic-rl-training` (16th axis section + source entry + related link + frontmatter sources); `auctus-systems-and-ops` (source in frontmatter + body comment); `jarvis` (source in frontmatter + body comment); `markov-decision-processes` (OSCC section + connection link + frontmatter source); `index.md` (new source entry prepended at Sources top; new concept entry prepended before [[hierarchical-planning]]).
+- §4a check: source → [[auctus-systems-and-ops]], [[jarvis]] (entity type) ✓; [[counterfactual-coupling]] stub → [[auctus-systems-and-ops]], [[jarvis]] ✓; reverse links ✓ (both entity pages updated). [[markov-decision-processes]] → [[jarvis]] ✓.
+
 ## [2026-10-19] ingest | Benchmarking Prompt Optimization of Large Language Models With Chess (arXiv:2610.00416)
 
 Source: `raw/web/2026-10-19-benchmarking-prompt-optimization-of-large-language-models-wi.md` (abstract only, arXiv:2610.00416, cs.AI).

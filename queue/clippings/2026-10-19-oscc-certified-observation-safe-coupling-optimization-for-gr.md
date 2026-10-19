@@ -2,7 +2,7 @@
 source_id: 2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr.md
 queued: 2026-10-19 09:43:40
-status: pending
+status: ingested
 ---
 
 # Brief: OSCC—Observation-Safe Coupling Optimization
