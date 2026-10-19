@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-10-18-habit-doom-anti-cheat-deep-map.md|15008|20261018185424 -->
+<!-- reflect-artifact: 2026-10-18-habit-doom-anti-cheat-deep-map.md|14849|20261018214044 -->
 ## Lessons (newest first)
 - [les-00010] helpful=0 harmful=0 seen=2026-10-18 [2026-10-18] When a product's headline selling point is a mechanism (here "free AI verification"), read the vendor's own docs for the mechanism's admitted failure modes. List them in a structured field (`known_bypasses`, `unaddressed`) and base the "does this change our thesis" verdict on those admissions, not on the feature list. Habit Doom's founder article concedes that "standing by" a mismatched photo passes it. The check also goes through unverified when camera permission is denied. The brief turns those two admissions into the CONFIRMING verdict for the peer-attested re-anchor. It also separates what the vendor admits from what the docs never mention (screen photos, re-used scenes, staged scenes).
 - [les-00009] helpful=0 harmful=0 seen=2026-10-17 [2026-10-17] When an archived or cached snapshot repeats a prior point's count and version exactly (PicPet's 2025-10-22 Wayback capture returned the same 1,522 ratings and v1.5.9 as 2025-09-22), treat it as a probable stale capture, leave it out of the rate math, and name the exclusion and its reason under "Where I'm uncertain". Otherwise it enters the series as a real zero-growth month and drags the per-day rate. PicPet's Taiwan series computes 17.5/day for Sep-Nov 2025 only because that point was dropped.
