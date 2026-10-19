@@ -19003,7 +19003,7 @@
       "id": "carollo-management",
       "title": "Carollo Management",
       "subtitle": "Anthony Carollo Â· Founder & Owner",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "CALL: Anthony Carollo 718-366-6636 -- HPD lapse opener; multi-borough PM firm; compliance risk angle. Was overdue 2026-10-08.",
       "next_touch": "2026-10-16",
@@ -19011,8 +19011,8 @@
       "priority": "yellow",
       "qual": {
         "fit": 36,
-        "intent": 0,
-        "score": 36,
+        "intent": 2,
+        "score": 38,
         "band": "cold",
         "checklist": {
           "budget": false,
@@ -19028,7 +19028,7 @@
       },
       "notes": "Ex-NYPD founder, family firm. Two offices (Glendale + Whitestone). Name-only signal. Â· Signal: Residential PM across Queens/Brooklyn/Bronx/Nassau/Suffolk since 2003; multi-borough scatter - high call volume Â· src: carollomanagement.com (2026) Â· BMW fit 4 / signal 2 / reach 4 Â· Glendale, NY | 10-06: Added to HPD PM call priority tier per Aston 10-02 brief. Call tomorrow after EFK+BHS. · 10-08 DISPATCH: 1d overdue. Call Anthony Carollo 718-366-6636 — HPD lapse opener (multi-borough PM).",
       "created": "2026-07-14",
-      "updated": "2026-10-15"
+      "updated": "2026-10-19"
     },
     {
       "id": "rondinelli-real-estate",

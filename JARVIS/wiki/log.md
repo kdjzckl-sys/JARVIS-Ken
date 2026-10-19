@@ -4,6 +4,15 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-19] ingest | Porimon: An LLM-Based Pokémon Battle Agent Enhanced by Long/Short-Term Knowledge Augmented Generation
+
+Source: `raw/web/2026-10-19-porimon-an-llm-based-pok-emon-battle-agent-enhanced-by-long.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2609.32544v2, cs.AI).
+
+- New source page: `pages/sources/2026-10-19-porimon-an-llm-based-pok-emon-battle-agent-enhanced-by-long.md`. Load-bearing: "Porimon-based players with hyperparameter optimization significantly outperform players based on PokéLLMon and the rule-based heuristic player" — LSTKAG two-tier inference-time memory (short-term current-task history + long-term experience retrieval) delivers gains without fine-tuning. Calibration: long-term KAG contribution currently inconclusive. D97 in [[agentic-evaluation]]. Auctus delivery surface #105. Paper #179 in JARVIS multi-agent cluster. status: stub.
+- New concept stub: `pages/concepts/lstkag.md` — Long/Short-Term Knowledge Augmented Generation; two-tier inference-time memory for LLM agents; founding source is this paper; links to [[jarvis]] and [[auctus-systems-and-ops]]; includes calibration note on unconfirmed long-term KAG contribution.
+- Updated: `agentic-evaluation` (D97 comment added; source prepended to frontmatter); `jarvis` (source prepended to frontmatter + comment added); `auctus-systems-and-ops` (source prepended to frontmatter + Auctus delivery surface #105 comment added); `index.md` (new source entry prepended at Sources top; new [[lstkag]] concept entry added after [[llm-causal-reasoning]]).
+- §4a check: source page → [[jarvis]] (type: entity) ✓, [[auctus-systems-and-ops]] (type: entity) ✓; [[lstkag]] stub → [[jarvis]] (entity) ✓, [[auctus-systems-and-ops]] (entity) ✓; reverse links ✓ (both entity pages updated with source + comment). All touched pages reach an entity in one hop. ✓
+
 ## [2026-10-19] ingest | OSCC: Certified Observation-Safe Coupling Optimization for Gradient-Noise Control in Imperfect-Information Learning
 
 Source: `raw/web/2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2609.33543v2, cs.AI).
