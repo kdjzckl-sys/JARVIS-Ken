@@ -10,7 +10,14 @@ Inputs: seat files `cro.md`, `cfo.md`, `cmo.md` and `coo.md`; Advisory `../advis
 
 **Delivery cap:** about 4 kickoff slots are open through 11/7 (cfo.md §Money math). Sell into that grid, not to the charter's 10.
 
-## Decisions only Kenneth can make (Operator recommends; pick and say)
+## Kenneth's rulings (10-19, applied by JARVIS)
+
+1. **B.** Cold `outbox.json` takes Monday's slot. Warm sends Tuesday, and the cold queues slide a day (see SEND.md). Zona's warm email is removed, since it gets the cold one Monday.
+2. **B: 7 days.** It matches the SOW sheet and lambo's one-pager P (map by day 3, model by day 6, readout on day 7). The close kit (01, 02 §1.2-1.3, 03 grid, 04) and the Payment Link text in cfo.md step 3 are updated. A Friday kickoff reads out on day 8, because there are no Thursday calls.
+3. **Yes:** credited against a build started within 30 days. Already in the draft and the Payment Link text. The $1,250-vs-$2,499 credit for founding clients is still open.
+4. **Send gatekeeper-given addresses.** All Island is already gate-verified and goes by runner. ATL, Veno and The Agency Rutherford are not in the gate's verified store, so the runner refuses them. They're in `cro-warm-handsend.md` for Kenneth to send by hand. JARVIS did not mark them "verified" to slip them past the gate.
+
+## Decisions as posed (kept for the record)
 
 1. **Today's 10-send slot:** (A) the warm 10 in `cro-warm-outbox.json`, with cold moved back a day; or (B) the cold `outbox.json` as staged. **Recommend A.** Drop the cold Zona row either way.
 2. **Diagnostic length:** (A) 5 working days, with the readout on the next Fri/Sat; or (B) 7 days. **Recommend A**, since the close kit is built for it. TORQUE then updates the SOW sheet and one-pager P.

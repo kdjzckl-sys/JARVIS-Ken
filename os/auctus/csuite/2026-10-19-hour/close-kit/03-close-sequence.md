@@ -82,12 +82,12 @@ Both pass `bin/outbound/human_voice.py` check_voice (run 2026-10-19, results in 
 
 Default pairs. Check them against the real calendar Thursday night. Capacity is about one Diagnostic of delivery a week (MONDAY-BRIEF), so stagger and don't double-book a Friday.
 
-| Kickoff | Readout (day 5) |
+| Kickoff | Readout (7-day Diagnostic: day 7 for a Sat kickoff, day 8 for a Fri) |
 |---|---|
 | Fri 10/30 10:00 | Fri 11/6 |
-| Sat 10/31 11:00 | Sat 11/7 |
+| Sat 10/31 11:00 | Fri 11/6 |
 | Fri 11/6 2:00pm | Fri 11/13 |
-| Sat 11/7 2:00pm | Sat 11/14 |
+| Sat 11/7 2:00pm | Fri 11/13 |
 
 Offer the earliest open pair. When both slots in a week are taken, offer the next week, not a third slot.
 

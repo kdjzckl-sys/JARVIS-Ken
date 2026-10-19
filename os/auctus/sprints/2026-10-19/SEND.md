@@ -2,12 +2,17 @@
 
 Every address below was checked against a live first-party page on 10-19 and passes the human-voice gate. Nothing has sent. The daily cap is 10 (your warm-up rule), so it runs one file per day.
 
+**Re-slotted 10-19 on Kenneth's ruling: cold takes Monday, warm goes Tuesday, and the rest slide a day.**
+
 | Day | File | Count |
 |---|---|---|
 | Mon 10-19 | `outbox.json` | 10 (today's sprint, RE + high finance) |
-| Tue 10-20 | `queue-tue.json` | 10 (10-17 batch, pricing line fixed) |
-| Wed 10-21 | `queue-wed.json` | 10 |
-| Thu 10-22 | `queue-thu.json` | 2 |
+| Tue 10-20 | `os/auctus/csuite/2026-10-19-hour/cro-warm-outbox.json` | 6 by runner, plus 3 by hand from `cro-warm-handsend.md` (ATL, Veno, The Agency Rutherford: gatekeeper-given, so the gate won't take them) |
+| Wed 10-21 | `queue-tue.json` | 10 (10-17 batch, pricing line fixed). Hudson Heritage is in it, so send in the morning before the 1:30 call. |
+| Thu 10-22 | `queue-wed.json` | 10 |
+| next week | `queue-thu.json` | 2 (no slot left this week) |
+
+Zona gets Monday's cold email only, and the warm duplicate is removed. ATL's warm email goes Tuesday, so move its dial to after the send.
 
 Every email asks for the free 20-minute call, Fri 10-23 or Sat 10-24, with named times. **On 10-19, 30 of the named times weren't open on Calendly** (e.g. "Friday at 2", "Saturday at 9"). Every one was moved to a real open slot. Open slots: Fri 8:00-10:00, 12:00-12:30, 5:30-6:30; Sat 10:30-4:30. If you change Calendly availability, re-run the slot check before sending.
 

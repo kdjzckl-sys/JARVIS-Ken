@@ -34,7 +34,7 @@ payback_months_on_the_fee = fee ÷ monthly_leak
 ```
 
 - If `monthly_leak` is under the fee ($2,499, or $1,250 at the founding rate), **say so and don't sell it** (script: "Honestly, at that volume I wouldn't spend $2,499 on this"). That's a good call, not a lost one.
-- Never say the Diagnostic itself recovers the leak or "pays for itself". The build fixes it, at a price set on day 5. The Diagnostic answers whether a build is worth it against this number.
+- Never say the Diagnostic itself recovers the leak or "pays for itself". The build fixes it, at a price set at the readout (day 7). The Diagnostic answers whether a build is worth it against this number.
 - The revenue leak is an **upper bound**. Not every quiet item was winnable. Say so: "That's the ceiling, not what you'd get back. The week measures how much of it is real."
 
 ## Real estate brokerage

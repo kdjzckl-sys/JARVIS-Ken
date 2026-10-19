@@ -3,7 +3,8 @@
   "seat": "CRO",
   "date": "2026-10-19",
   "status": "DRAFT ONLY. Nothing sends.",
-  "slots_used": "only the real open slots in BRIEF.md; each pair is unique across this batch"
+  "slots_used": "only the real open slots in BRIEF.md; each pair is unique across this batch",
+  "restaged_2026_10_19": "Kenneth ruling 10-19: cold outbox.json takes Monday's slot, so this warm batch sends TUESDAY 10-20. Zona removed (its cold email sends Monday; one touch, not two). ATL, Veno, The Agency Rutherford moved to cro-warm-handsend.md: their gatekeeper-given addresses aren't in the gate's verified store, so the runner would refuse them; Kenneth ruled to send them, by hand."
  },
  "messages": [
   {
@@ -51,28 +52,6 @@
    "campaign": "cro-warm-1019"
   },
   {
-   "rank": 7,
-   "lead_slug": "atl-partners",
-   "to": "ldibartolomeo@atlpartners.com",
-   "subject": "After Labor Day, as promised",
-   "body": "Lauren,\n\nI called ATL on September 1. I was told you were out until after Labor Day and to email you here. I am late, and I apologize.\n\nCongratulations on the COO role. At a 14 person firm that usually means every operating workflow lands on your desk. My company, Auctus, sets up AI for the recurring back office work a sponsor that size carries.\n\nCould we do a free 20 minute call Friday 10/23 at 8:30 or Saturday 10/24 at 12:00?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=warm1019&utm_content=atl-partners\n\nKenneth\nAuctus Systems & Ops",
-   "address_source": "gk-given",
-   "address_evidence": "Given by gatekeeper on the 2026-09-01 call; recorded in deals.json notes (\"9/1: email her ldibartolomeo@atlpartners.com, she on pto\").",
-   "prior_touch_from_log": "GK hand-off 2026-09-01. Never emailed. NOTE: ATL is also on today's 30-dial call-list; send this first so the dial can reference it.",
-   "campaign": "cro-warm-1019"
-  },
-  {
-   "rank": 8,
-   "lead_slug": "veno-properties",
-   "to": "ryan@venoproperties.com",
-   "subject": "Didla passed this along",
-   "body": "Ryan,\n\nWhen I called Veno in July, Didla said she would pass my message to you and gave me this address. I should have written sooner.\n\nYou added a maintenance manager last year, which usually means work orders and leasing calls are growing faster than the team. I am Kenneth, and Auctus, my company, sets up AI that handles the routine tenant calls and hands you only the ones that need a person.\n\nFree 20 minutes, Friday 10/23 at 12:00 or Saturday 10/24 at 2:00?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=warm1019&utm_content=veno-properties\n\nKenneth\nAuctus Systems & Ops",
-   "address_source": "gk-given",
-   "address_evidence": "Given by gatekeeper Didla on a call; log.csv note 2026-07-15 (\"Spoke to Didla gk, email ryan@venoproperties.com\").",
-   "prior_touch_from_log": "GK hand-off 2026-07-15. Drafted 07-16, never sent.",
-   "campaign": "cro-warm-1019"
-  },
-  {
    "rank": 9,
    "lead_slug": "prime-mortgage-company",
    "to": "brianchung@primemtgusa.com",
@@ -84,18 +63,6 @@
    "campaign": "cro-warm-1019"
   },
   {
-   "rank": 10,
-   "lead_slug": "zona-properties",
-   "to": "dick.zona@zonaproperties.com",
-   "subject": "Following up on my July call",
-   "body": "Dick,\n\nWhen I called Zona in July I was told to send you an email, and I never did. Here it is, late.\n\nRunning 1 to 100 unit buildings and single family homes around Rochester since 1984, you get leasing and repair calls at all hours. I run Auctus, and we put in AI that answers those after hours and texts you only when something needs you.\n\nFree 20 minute call on Friday 10/23 at 12:30 or Saturday 10/24 at 11:30?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=warm1019&utm_content=zona-properties\n\nKenneth\nAuctus Systems & Ops",
-   "address_source": "first-party URL",
-   "address_evidence": "dick.zona@zonaproperties.com printed on https://zonaproperties.com/ (fetched 2026-10-19; also verified by JARVIS 10-19).",
-   "prior_touch_from_log": "Call 2026-07-14, note \"Email him\". Drafted 07-14, never sent.",
-   "campaign": "cro-warm-1019",
-   "replaces": "os/auctus/sprints/2026-10-19/outbox.json row zona-properties (cold version). Send ONE, not both."
-  },
-  {
    "rank": 11,
    "lead_slug": "hometown-title-agency-llc",
    "to": "title@hometowntitlenj.com",
@@ -104,17 +71,6 @@
    "address_source": "first-party URL",
    "address_evidence": "title@hometowntitlenj.com printed on https://hometowntitlenj.com/ (fetched 2026-10-19). Role inbox; GK Chris said email is the best way to reach Lenin.",
    "prior_touch_from_log": "GK hand-off 2026-08-19: \"Spoke to Chris gk; Lenin was in a meeting... best way to reach lenin would be email\".",
-   "campaign": "cro-warm-1019"
-  },
-  {
-   "rank": 15,
-   "lead_slug": "the-agency-rutherford",
-   "to": "justinassociates@theagencyre.com",
-   "subject": "For Jennifer, per Maria",
-   "body": "Hi,\n\nMaria asked me to send this here when I called the Rutherford office this summer. It is meant for Jennifer.\n\nOpening The Agency's first independently owned office in New Jersey means building the deal paperwork routine from scratch, with a signed buyer agreement now needed on every deal. Auctus, my company, sets up AI that tracks those documents for each transaction.\n\nCould Jennifer do a free 20 minute call Friday 10/23 at 5:30 or Saturday 10/24 at 3:00?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=warm1019&utm_content=the-agency-rutherford\n\nKenneth\nAuctus Systems & Ops",
-   "address_source": "gk-given",
-   "address_evidence": "Given by gatekeeper Maria on a call (deals.json notes: \"Spoke to Maria gk email them: justinassociates@theagencyre.com\"). Address is not Jennifer's own; it is the one the GK named.",
-   "prior_touch_from_log": "GK hand-off (last_touch 2026-08-28). Drafted 07-14, never sent. Fit is 7/50, so ranked low despite the warm hand-off.",
    "campaign": "cro-warm-1019"
   }
  ]

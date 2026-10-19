@@ -2,9 +2,9 @@
 
 *One page. Send it only with a review slot on the calendar (the script's rule). Screen-share it on the call when they ask "what exactly do I get".*
 
-**Five working days. Fixed fee. Credited to the build.**
+**One week. Fixed fee. Credited to the build.**
 
-You pick one workflow: the one that eats the most hours or loses the most revenue. In five working days I measure it from your own records, show you which fixes are worth paying for, and price the first one. You keep everything I hand over, whether or not we work together after.
+You pick one workflow: the one that eats the most hours or loses the most revenue. In seven days I measure it from your own records, show you which fixes are worth paying for, and price the first one. You keep everything I hand over, whether or not we work together after.
 
 ## What you get
 
@@ -12,17 +12,18 @@ You pick one workflow: the one that eats the most hours or loses the most revenu
 2. **An upside model.** Each fix worth making, with the hours or dollars it recovers per month and what it costs to build. Every figure traces to one of your records or to an assumption written next to it.
 3. **A ranked plan with a fixed price on the first build.** Walked through with you on a 45-minute call.
 
-## The five days
+## The week
 
 | Day | What happens | What I need from you |
 |---|---|---|
 | **1. Kickoff** (Fri or Sat) | 45-minute call. We confirm the workflow and what "fixed" would mean. You hand over the last 30 days of it, exactly as it lives today. | The records, messy is fine. View access to the system, or a screen-share if you prefer. |
 | **2. Watch it run** | 90 minutes with the person who does the work. I time each step as they do it. | That person's 90 minutes. |
 | **3. The map** | The workflow map goes into your portal. You tell me where it's wrong. | About 15 minutes to read it and correct it. |
-| **4. The numbers** | The upside model goes into your portal: each fix, what it recovers, what it costs. | Answers to follow-up questions within one business day. |
-| **5. Readout** (the next Fri or Sat) | 45-minute call. The ranked plan and the fixed price for the first build. | 45 minutes. Bring whoever signs off on spend. |
+| **4-5. The math** | I price each fix against your records. | Answers to follow-up questions within one business day. |
+| **6. The numbers** | The upside model goes into your portal: each fix, what it recovers, what it costs. | Read it before the readout. |
+| **7. Readout** (a Fri or Sat) | 45-minute call. The ranked plan and the fixed price for the first build. | 45 minutes. Bring whoever signs off on spend. |
 
-Calls only happen on Fridays and Saturdays, so a Friday kickoff reads out the following Friday. Readout is always within 7 days of kickoff.
+Calls only happen on Fridays and Saturdays. A Saturday kickoff reads out the next Friday, on day 7. A Friday kickoff reads out the next Friday, on day 8, because day 7 lands on a Thursday.
 
 ## The price
 
