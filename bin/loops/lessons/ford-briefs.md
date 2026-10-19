@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-10-11-simon-bounded-rationality-satisficing.md|23902|20261011210720 -->
+<!-- reflect-artifact: 2026-10-18-gigerenzer-vs-kahneman-heuristics-rational.md|30039|20261018231558 -->
 ## Lessons (newest first)
 - [les-00009] helpful=0 harmful=0 seen=2026-10-12 [2026-10-12] When a brief's genealogy question ("is X the ancestor of Y") turns on how later camps actually used X, state the verdict as a split between the question and the method (here, "Simon is the ancestor of the *question*, Kahneman-Tversky of the *method* finance used"). Back each side with a primary-source quote that shows the later camp's own yardstick. Kahneman's "optimal beliefs and choices assumed in rational-agent models" is the quote that keeps the optimum as the reference point. The brief should also name the one unchecked link that would flip the verdict, which here is whether Thaler credits Simon directly.
 - [les-00008] helpful=0 harmful=0 seen=2026-10-05 [2026-10-05] Litreview briefs that cover rival camps should include a "resolution I'd defend" line that says which camp wins on which axis (here, deflationists win the axiomatic point and lose the behavioral and economic one), and then back each side of that split with a measured result. In the Knight brief, "you can always write down a prior" is conceded to Savage. The Ellsberg urn and the Dimmock et al. figures (52% ambiguity-averse, 2.0pp lower participation) support the other side. A brief that only maps the camps, with no stated adjudication by axis, leaves the reader to do the synthesis.
