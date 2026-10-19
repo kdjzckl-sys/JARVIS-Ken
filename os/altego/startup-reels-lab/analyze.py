@@ -34,8 +34,48 @@ def load_external():
     p = os.path.join(HERE, os.environ.get("LAB_CORPUS", "corpus.jsonl"))
     return [json.loads(l) for l in open(p, encoding="utf8") if l.strip()] if os.path.exists(p) else []
 
+def _own_engine():
+    """ANVIL's own-post engine (os/forge/reels-own/own_posts.py), or None if it is absent."""
+    import importlib.util
+    p = os.environ.get("REELS_OWN_MODULE") or os.path.join(HERE, "..", "..", "forge", "reels-own", "own_posts.py")
+    if not os.path.exists(p): return None
+    sys.dont_write_bytecode = True
+    spec = importlib.util.spec_from_file_location("own_posts", p); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+LABEL_KEYS = ["founder_on_camera", "face_in_first_second", "hook_type", "hook_text", "format",
+              "on_screen_text", "shows_product_ui", "cta", "trend_audio"]
+
+def scored_altego():
+    """Our posts, scored by the SAME rule the FINDINGS own-post section uses (PRISM 2026-10-19): the engine's
+    load_own + score_own (IG insights sidecar or /posted row; baseline = median of our 35 most recent posts >= 7 days
+    old; fresh posts unscored), then hand labels from altego-labels.json keyed by the /posted id. Falls back to the
+    legacy whole-set-median path only if the engine is missing, and says so."""
+    eng = _own_engine()
+    if eng is None:
+        print("WARN: os/forge/reels-own/own_posts.py missing; own posts scored on the legacy whole-set median", file=sys.stderr)
+        return score(load_altego())
+    labels = json.load(open(ALABELS, encoding="utf8")) if os.path.exists(ALABELS) else {}
+    posted = {}
+    if os.path.exists(STORE):
+        for l in open(STORE, encoding="utf-8-sig"):
+            try: p = json.loads(l) if l.strip() else None
+            except Exception: p = None
+            if p and p.get("id"): posted[p["id"]] = p
+    scored, _fresh, _unmeasured, _bases = eng.score_own(eng.load_own("altego"))
+    out = []
+    for r in scored:
+        pid = r.get("posted_id") or r.get("id")
+        L, p = labels.get(pid, {}), posted.get(pid, {})
+        r.update({k: L.get(k) if L.get(k) is not None else r.get(k) for k in LABEL_KEYS})
+        r["account"], r["account_type"], r["id"] = "altego", "founder_led_brand", pid
+        r["duration_s"] = num(p.get("duration_s")) or L.get("duration_s")
+        r["like_rate"] = r["likes"] / r["views"] if num(r.get("likes")) is not None and r["views"] else None
+        out.append(derive(r))
+    return out
+
 def load_altego():
-    """Our posts. Metrics come from the /posted store row (views|impressions, likes, comments, shares, saves,
+    """LEGACY fallback only (scored_altego is the live path). Our posts. Metrics come from the /posted store row (views|impressions, likes, comments, shares, saves,
     duration_s) and labels from altego-labels.json. A row with no views is unmeasured and skipped. Nothing is invented."""
     rows = []
     if not os.path.exists(STORE): return rows
@@ -216,8 +256,8 @@ def render_ledger(L):
     return "\n".join(o) + "\n"
 
 def main():
-    ext_all = load_external(); own_all = load_altego()
-    ext, own = score(ext_all), score(own_all)
+    ext_all = load_external()
+    ext, own = score(ext_all), scored_altego()
     base = sum(r["ratio"] >= BREAK for r in ext) / len(ext) if ext else 0
     out = [f"# Startup reels: what beats an account's own median\n",
            f"Rows {len(ext_all)} · scored {len(ext)} across {len({r['account'] for r in ext})} accounts · breakout = >= {BREAK}x own median (last ~35 posts) · base breakout rate {base:.0%} · "
@@ -252,6 +292,8 @@ def main():
         _os = importlib.util.spec_from_file_location("own_posts", _op); _om = importlib.util.module_from_spec(_os); _os.loader.exec_module(_om)
         out.append(_om.render_section("altego", base_rate=base, lab_share_rate=med([r.get("share_rate") for r in ext]),
                                       base_caveat="inflated: the external sample is stratified top-3/bottom-2, not every post"))
+    else:
+        out.append(f"\n## Our own posts\n\nENGINE MISSING: {_op} not found, so this section is not rendered. Own posts scored (legacy path): {len(own)}.\n")
     open(os.path.join(HERE, "FINDINGS.md"), "w", encoding="utf8").write("\n".join(out) + "\n")
     L = build_ledger(ext, own)
     json.dump(L, open(os.path.join(HERE, "hypotheses.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)

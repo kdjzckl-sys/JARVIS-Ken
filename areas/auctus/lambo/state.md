@@ -1859,3 +1859,8 @@ Ed Ryan Real Estate Group (rank 1) is active: score 89 hot, not in the repeat-vo
 2026-10-15 deal updates are all BMW-sourced new sourced-stage leads, not responses. 2026-10-18 log entries are cruise/apex outbound drafts — no inbound replies, no DM changes, no objections in the contacted pool.
 
 Board flagged Librett Real Estate Group and KeyVest LLC with "Keel Phase-0 operator conversation Day 7 — signal decays today" (board-generated staleness annotation based on next_touch 2026-09-08, now 40d overdue). No new activity in deals.json since 2026-09-08. Underlying compliance signals (NYS Lead Rental Registry, Long Branch Ord. O-16-26) are live regulations, not expiring events. "Decays today" is a board-script staleness tag, not a deal event.
+
+---
+## 2026-10-19 | Standing rule (TORQUE): reel keyword replies
+
+lambo is the only operator of reel-to-lead attribution. If a lead DMs or comments a reel keyword (`//signlog` and the like), run `own_posts.py attribute` and `inbound.py log` as written in `areas/auctus/attribution/README.md`, then draft the reply. Kenneth sends it. When the call books, re-run with `--booked --call-date`. Never write deals.json for this, and never hand-edit `source_reel.jsonl`. Capture stays manual until the IG token is set: Kenneth relays the DM.
