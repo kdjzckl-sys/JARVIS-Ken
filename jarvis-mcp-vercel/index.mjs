@@ -469,25 +469,35 @@ server.tool(
   },
 );
 
-// ---------- writes (dry-run unless VERCEL_ALLOW_WRITE=1) ----------
+// ---------- writes (dry-run unless VERCEL_ALLOW_WRITE=1; VERCEL_WRITE_PROJECTS only) ----------
+//
+// Order inside every write: resolve and allowlist the project, check the
+// deployment, log the attempt, THEN the dry-run/live gate. A dry run therefore
+// tells you whether the live call would have been allowed, not just its shape.
 
 server.tool(
   "vercel_redeploy",
-  "Redeploy an existing deployment, inheriting its settings and env vars. Use this to retry a failed build or to rebuild after changing an env var. DRY-RUN unless VERCEL_ALLOW_WRITE=1.",
+  "Redeploy an existing READY deployment of an allowlisted project, inheriting its settings and env vars. Use this to retry a build or to rebuild after adding an env var. DRY-RUN unless VERCEL_ALLOW_WRITE=1. Every call asks Kenneth first.",
   {
-    deployment: z.string().min(3).describe("The deployment id to redeploy."),
-    name: z.string().min(1).describe("The project name for the new deployment (required by Vercel)."),
+    deployment: z.string().min(3).describe("The deployment id to redeploy. Must belong to `project` and be READY."),
+    project: z.string().optional().describe("Project id or name. Defaults to VERCEL_PROJECT_ID if set."),
     target: z.enum(["production", "staging"]).optional().describe("Deploy target. Omit for a preview deployment."),
   },
-  async ({ deployment, name, target }) => {
-    const d = depSeg(deployment);
+  async ({ deployment, project, target }) => {
+    const p = await writableProject(project);
+    if (!p.ok) return asText({ error: p.error });
+    const d = await usableDeployment(p.id, deployment);
     if (!d.ok) return asText({ error: d.error });
-    const body = { deploymentId: d.value, name, ...(target ? { target } : {}) };
+    // The project name comes from the API, never from the caller, so a redeploy
+    // can't be pointed at a different project than the one that was checked.
+    const body = { deploymentId: d.value, name: p.name, ...(target ? { target } : {}) };
+    const rec = { tool: "redeploy", project: p.name, deployment: d.value, target: target ?? "preview" };
 
-    const dry = gateWrite("redeploy", { method: "POST", path: "/v13/deployments", body });
+    const dry = gateWrite("redeploy", { method: "POST", path: "/v13/deployments", body }, rec);
     if (dry) return dry;
 
     const r = await vercel("POST", "/v13/deployments", { body });
+    auditResult("redeploy", rec, r);
     if (!r.ok) return asText({ error: r.error });
     return asText({ redeployed: true, ...slimDeployment(r.data) });
   },
@@ -495,54 +505,58 @@ server.tool(
 
 server.tool(
   "vercel_promote",
-  "Promote an existing deployment to production. DRY-RUN unless VERCEL_ALLOW_WRITE=1.",
+  "Promote an existing READY deployment of an allowlisted project to production. DRY-RUN unless VERCEL_ALLOW_WRITE=1. Every call asks Kenneth first.",
   {
-    deployment: z.string().min(3).describe("The deployment id to promote."),
+    deployment: z.string().min(3).describe("The deployment id to promote. Must belong to `project` and be READY."),
     project: z.string().optional().describe("Project id or name. Defaults to VERCEL_PROJECT_ID if set."),
   },
   async ({ deployment, project }) => {
-    const p = resolveProject(project);
+    const p = await writableProject(project);
     if (!p.ok) return asText({ error: p.error });
-    const d = depSeg(deployment);
+    const d = await usableDeployment(p.id, deployment);
     if (!d.ok) return asText({ error: d.error });
-    const path = `/v10/projects/${p.value}/promote/${d.value}`;
+    const path = `/v10/projects/${encodeURIComponent(p.id)}/promote/${d.value}`;
+    const rec = { tool: "promote", project: p.name, deployment: d.value };
 
-    const dry = gateWrite("promote to production", { method: "POST", path });
+    const dry = gateWrite("promote to production", { method: "POST", path }, rec);
     if (dry) return dry;
 
     const r = await vercel("POST", path);
+    auditResult("promote", rec, r);
     if (!r.ok) return asText({ error: r.error });
-    return asText({ promoted: true, deployment, project: project || DEFAULT_PROJECT, response: r.data });
+    return asText({ promoted: true, deployment: d.value, project: p.name, response: r.data });
   },
 );
 
 server.tool(
   "vercel_rollback",
-  "Roll production back to a previous deployment. The incident tool — use when a bad deploy is live. DRY-RUN unless VERCEL_ALLOW_WRITE=1.",
+  "Roll production back to a previous production deployment of an allowlisted project. The incident tool, for when a bad deploy is live. Vercel then stops auto-promoting new deploys until one is promoted by hand. DRY-RUN unless VERCEL_ALLOW_WRITE=1. Every call asks Kenneth first.",
   {
-    deployment: z.string().min(3).describe("The known-good deployment id to roll back to."),
+    deployment: z.string().min(3).describe("The known-good deployment id. Must be a READY previous production deployment of `project`."),
     project: z.string().optional().describe("Project id or name. Defaults to VERCEL_PROJECT_ID if set."),
     reason: z.string().max(200).optional().describe("Short description recorded on the rollback."),
   },
   async ({ deployment, project, reason }) => {
-    const p = resolveProject(project);
+    const p = await writableProject(project);
     if (!p.ok) return asText({ error: p.error });
-    const d = depSeg(deployment);
+    const d = await usableDeployment(p.id, deployment, { needProduction: true });
     if (!d.ok) return asText({ error: d.error });
-    const path = `/v1/projects/${p.value}/rollback/${d.value}`;
+    const path = `/v1/projects/${encodeURIComponent(p.id)}/rollback/${d.value}`;
+    const rec = { tool: "rollback", project: p.name, deployment: d.value, reason: reason ?? null };
 
-    const dry = gateWrite("roll production back", { method: "POST", path, query: { description: reason } });
+    const dry = gateWrite("roll production back", { method: "POST", path, query: { description: reason } }, rec);
     if (dry) return dry;
 
     const r = await vercel("POST", path, { query: { description: reason } });
+    auditResult("rollback", rec, r);
     if (!r.ok) return asText({ error: r.error });
-    return asText({ rollback_requested: true, deployment, project: project || DEFAULT_PROJECT, response: r.data });
+    return asText({ rollback_requested: true, deployment: d.value, project: p.name, response: r.data });
   },
 );
 
 server.tool(
   "vercel_set_env",
-  "Create or update a project environment variable. The value is written to Vercel and never echoed back. Existing keys are upserted. DRY-RUN unless VERCEL_ALLOW_WRITE=1. Note: env changes only reach production after a redeploy.",
+  "Create a NEW environment variable on an allowlisted project. CREATE-ONLY: if the key already exists on any requested environment the call is refused, because a sensitive value can't be read back and an overwrite would destroy it. Change or rotate an existing var in the Vercel dashboard. The value is never echoed back. DRY-RUN unless VERCEL_ALLOW_WRITE=1. Every call asks Kenneth first. Env changes reach a deployment only after a redeploy.",
   {
     key: z
       .string()
@@ -554,42 +568,54 @@ server.tool(
     target: z
       .array(z.enum(["production", "preview", "development"]))
       .min(1)
-      .default(["production", "preview", "development"])
-      .describe("Which environments this applies to."),
+      .describe("REQUIRED, no default. Which environments this applies to."),
     type: z
-      .enum(["encrypted", "plain", "sensitive"])
-      .default("encrypted")
-      .describe("Storage type. 'encrypted' is the safe default; 'sensitive' is write-only in the dashboard too."),
+      .enum(["sensitive", "encrypted"])
+      .default("sensitive")
+      .describe("'sensitive' (default) can never be read back by anyone, this token included. 'encrypted' can be decrypted by the token."),
     project: z.string().optional().describe("Project id or name. Defaults to VERCEL_PROJECT_ID if set."),
     comment: z.string().max(500).optional().describe("Context note stored alongside the variable."),
   },
   async ({ key, value, target, type, project, comment }) => {
-    const p = resolveProject(project);
+    const p = await writableProject(project);
     if (!p.ok) return asText({ error: p.error });
-    const path = `/v10/projects/${p.value}/env`;
+    const path = `/v10/projects/${encodeURIComponent(p.id)}/env`;
+
+    const cur = await vercel("GET", path, { query: { decrypt: "false" } });
+    if (!cur.ok) return asText({ error: cur.error });
+    const clash = envClash(cur.data?.envs ?? (Array.isArray(cur.data) ? cur.data : []), key, target);
+    if (clash) {
+      return asText({
+        error: `Refused: ${key} already exists for ${(clash.target ?? []).join(", ")}. This tool never overwrites; change it in the Vercel dashboard.`,
+      });
+    }
+
     const body = { key, value, type, target, ...(comment ? { comment } : {}) };
+    const rec = { tool: "set_env", project: p.name, key, target, type, value_len: value.length };
 
     // The dry-run plan must not leak the value either.
-    const dry = gateWrite("set env var", {
-      method: "POST",
-      path,
-      query: { upsert: "true" },
-      body: { ...body, value: `[withheld — ${value.length} chars]` },
-    });
+    const dry = gateWrite(
+      "create env var",
+      { method: "POST", path, query: { upsert: "false" }, body: { ...body, value: `[withheld — ${value.length} chars]` } },
+      rec,
+    );
     if (dry) return dry;
 
-    const r = await vercel("POST", path, { query: { upsert: "true" }, body });
-    if (!r.ok) return asText({ error: r.error });
+    // upsert=false: if a var appeared between the check and this call, Vercel refuses it too.
+    const r = await vercel("POST", path, { query: { upsert: "false" }, body });
+    auditResult("set_env", rec, r);
+    if (!r.ok) return asText({ error: r.error.split(value).join("[withheld]") });
     return asText({
       written: true,
       key,
       type,
       target,
-      project: project || DEFAULT_PROJECT,
-      note: "Value stored. Redeploy for it to take effect in production.",
+      project: p.name,
+      note: "Value stored. Redeploy for it to take effect.",
     });
   },
 );
+
 
 // ── Boot ─────────────────────────────────────────────────────────────────────
 
