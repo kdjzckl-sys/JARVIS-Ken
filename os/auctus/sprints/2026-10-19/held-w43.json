@@ -1,0 +1,56 @@
+[
+ {
+  "to": "ryan@allwayslending.com",
+  "lead_slug": "all-ways-lending",
+  "reason": "UNVERIFIED: Exact address is the site's published contact email, but the site never names Ryan (no surname/title; staff page lists no individuals), so person not confirmabl",
+  "source_checked": "http://www.allwayslending.com/contact-us"
+ },
+ {
+  "to": "EWetherall@mfmbankers.com",
+  "lead_slug": "meadowbrook-financial-mortgage-bankers-corp",
+  "reason": "UNVERIFIED: Erica Wetherall not found on we-are-meadowbrook or loan-officers pages (summarizer fetch); no individual emails published; ESMBA presidency not found.",
+  "source_checked": "https://mfmbankers.com/loan-officers/"
+ },
+ {
+  "to": "zjafri@lynxmortgageny.com",
+  "lead_slug": "lynx-mortgage-bank-llc",
+  "reason": "UNVERIFIED: Person current (President & Founder). No email address published on home/about/contact pages; format only in third-party data.",
+  "source_checked": "https://www.lynxmortgageny.com/about-page/"
+ },
+ {
+  "to": "sadams@metrotitle.net",
+  "lead_slug": "metro-title-agency-inc",
+  "reason": "UNVERIFIED: metrotitle.net fetches failed (socket closed); searches returned nothing for domain or Samuel Adams.",
+  "source_checked": ""
+ },
+ {
+  "to": "frank@camassaagency.com",
+  "lead_slug": "camassa-agency-inc",
+  "reason": "UNVERIFIED: camassaagency.com fetch failed (expired TLS cert); searches found nothing.",
+  "source_checked": ""
+ },
+ {
+  "to": "jpavlis732@aol.com",
+  "lead_slug": "jamie-pavlis-real-estate-inc",
+  "reason": "UNVERIFIED: No first-party page found; firm appears as listing broker on aggregators (Jun 2026) only; exact aol address not published anywhere found.",
+  "source_checked": ""
+ },
+ {
+  "to": "imeister@matthewadam.com",
+  "lead_slug": "matthew-adam-properties",
+  "reason": "UNVERIFIED: Only a data broker (Prospeo) gives the format. A news item says AKAM acquired the firm; the site still lists him as president.",
+  "source_checked": "https://matthewadam.com/about"
+ },
+ {
+  "to": "lisa.poggi@elliman.com",
+  "lead_slug": "douglas-elliman-of-nj-llc",
+  "reason": "UNVERIFIED: No email shown on her Elliman pages; other Elliman agents use first.last@ but no first-party page for her address.",
+  "source_checked": "https://www.elliman.com/team/the-lisa-poggi-team/226229"
+ },
+ {
+  "to": "jan@netterrealestate.com",
+  "lead_slug": "netter-real-estate-inc",
+  "reason": "UNVERIFIED: Greeting says James but address is jan@; no Jan Netter found on site. Agent emails like ilockel@netterrealestate.com only on third-party listings. Do not send u",
+  "source_checked": "https://www.netterrealestate.com/meet-the-netters"
+ }
+]

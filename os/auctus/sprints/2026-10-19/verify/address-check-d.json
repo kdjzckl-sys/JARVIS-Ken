@@ -1,0 +1,152 @@
+[
+ {
+  "to": "LRose@fleetwoodrealty.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://www.fleetwoodrealty.com/linda-rose",
+  "quote": "Linda Rose, Principal Broker ... LRose@fleetwoodrealty.com (mailto link on page)",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "doublecrealty@aol.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://www.doublecrealty.com",
+  "quote": "Carmela Ceraolo, Broker/Owner, 914-776-1670; Contact Us: doublecrealty@aol.com",
+  "alt_address": null,
+  "alt_source": null,
+  "note": "Firm publishes this aol address as its contact; Carmela's own listing has no email."
+ },
+ {
+  "to": "jordan@kaled.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://www.kaled.com/about-us/",
+  "quote": "Jordan Platt, Vice President of Operations ... jordan@kaled.com",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "dwollman@gumleyhaft.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://gumleyhaft.com/daniel-j-wollman-ceo/",
+  "quote": "Daniel J. Wollman, CEO; signature block: dwollman@gumleyhaft.com",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "imeister@matthewadam.com",
+  "verdict": "UNVERIFIED",
+  "person_current": true,
+  "source_url": "https://matthewadam.com/about",
+  "quote": "Ira Meister is founder and president of Matthew Adam Properties. (no email shown on any site page)",
+  "alt_address": null,
+  "alt_source": null,
+  "note": "Only a data broker (Prospeo) gives the format. A news item says AKAM acquired the firm; the site still lists him as president."
+ },
+ {
+  "to": "dbrus@riserealestatenj.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://www.riserealestatenj.com/our-agents",
+  "quote": "Debra Brus, Broker/Owner; CONTACT DEBRA links to dbrus@riserealestatenj.com",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "joelle.chilazi@compass.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://www.compass.com/agents/joelle-chilazi/",
+  "quote": "joelle.chilazi@compass.com (official Compass agent profile)",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "tom@fischerbrokers.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://www.fischerbrokers.com",
+  "quote": "Broker of Record: Thomas M. Fischer, Richard C. Fischer Inc., Bridgewater NJ; Email: tom@fischerbrokers.com",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "lisa.poggi@elliman.com",
+  "verdict": "UNVERIFIED",
+  "person_current": true,
+  "source_url": "https://www.elliman.com/team/the-lisa-poggi-team/226229",
+  "quote": "Lisa is the Broker/Manager of Douglas Elliman's Hoboken office and oversees the residential sales team.",
+  "alt_address": null,
+  "alt_source": null,
+  "note": "No email shown on her Elliman pages; other Elliman agents use first.last@ but no first-party page for her address."
+ },
+ {
+  "to": "SimonTheBroker@aol.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://simonthebroker.com/contact",
+  "quote": "aria-label=\"Email us at SimonTheBroker@aol.com\"; Simon Harrison Real Estate",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "jpenzone@penzonerealty.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://www.penzonerealty.com/our-agents/",
+  "quote": "Joseph Penzone is the founder, principal, and Broker of Record for Penzone Realty, LLC ... jpenzone@penzonerealty.com",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "drosko@hamptonsrealtyassoc.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://www.hamptonsrealtyassoc.com/agents",
+  "quote": "Denise E. Rosko, drosko@hamptonsrealtyassoc.com, Mobile: 516.220.1230",
+  "alt_address": null,
+  "alt_source": null,
+  "note": "Firm address is 528 County Road 39, Southampton."
+ },
+ {
+  "to": "jan@netterrealestate.com",
+  "verdict": "UNVERIFIED",
+  "person_current": true,
+  "source_url": "https://www.netterrealestate.com/meet-the-netters",
+  "quote": "James Netter listed as Chairman; no email on the firm's pages (contact page shows frontdesk@ and showings@netterrealestate.com)",
+  "alt_address": null,
+  "alt_source": null,
+  "note": "Greeting says James but address is jan@; no Jan Netter found on site. Agent emails like ilockel@netterrealestate.com only on third-party listings. Do not send until confirmed."
+ },
+ {
+  "to": "drodriguez@prealtyny.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://premiumgrouprealty.com/choose-your-agent/",
+  "quote": "Diego Rodriguez, Broker and General Manager, (631)-703-8146, drodriguez@prealtyny.com",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "jhaberl@ourshorerealestate.net",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://www.ourshorerealestate.net/contact-us/",
+  "quote": "Call 732-244-1774 or email jhaberl@ourshorerealestate.net. (Joseph E. Haberl, Broker-Owner)",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ }
+]

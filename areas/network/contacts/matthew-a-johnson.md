@@ -12,7 +12,7 @@ status: spoke
 sourced: 2026-10-04
 first_touch: 2026-10-04
 last_touch: 2026-10-04
-next_touch: 2026-11-01
+next_touch: 2026-11-03
 priority: high
 pirate_overlap: false
 email: ""
@@ -70,6 +70,7 @@ Recorded from Kenneth's words only: name, seat, firm, and that they spoke on 202
 - 2026-10-04 — Kenneth added: went to Williams College.
 - 2026-10-05 — Kenneth supplied the LinkedIn profile URL; recorded in `linkedin`. Not visited or enriched (known-contact rule).
 - 2026-10-05 — Open: what was discussed on 10-04 is still unknown. Kenneth will add it before the 11-01 touch (sticky in `inbox.md`).
+- 2026-10-19 — Connect queue `report_back`: drafted (see Draft section, send Tue 11-03). Thread not in the 09-06 export; call content still not on file, so the draft does not claim to act on advice. next_touch 11-01 -> 11-03. Nothing sent.
 
 ## Draft - 2026-10-19 (extro daily pass)
 

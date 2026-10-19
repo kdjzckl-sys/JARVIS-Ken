@@ -12,9 +12,9 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-10-19
 first_touch: ""
-planned_first_touch: 2026-10-28
+planned_first_touch: 2026-10-26
 last_touch: ""
-next_touch: 2026-10-28
+next_touch: 2026-10-26
 priority: high
 pirate_overlap: false
 email: ""
@@ -56,7 +56,7 @@ He's the analyst-tier entry at a firm where we only had the md (Mark Heron, Head
 ## Draft - 2026-10-19 (extro daily pass)
 
 **Channel:** LinkedIn connection request with note (profile URL not on file; find him by name + Pzena)
-**Send:** Wed 2026-10-28 (call days in the note assume this send date; if it slips, swap in the next Tue/Wed/Thu pair 4+ days out)
+**Send:** Mon 2026-10-26 (call days Wed 10/28 or Thu 10/29 in the note; if it slips, swap in the next Tue/Wed/Thu pair 2+ days out)
 
 > Hey Karn, you moved from Citi banking to Pzena's research team this year. I'm a Math Finance sophomore and co-VP of Seton Hall's student-managed fund. What changed most going from banking to value research? Glad to hear it by phone Wed 10/28 or Thu 10/29.
 
