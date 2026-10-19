@@ -46,3 +46,13 @@ Routed by JARVIS at about 07:40 ET (`inbox/routed/2026-10-19-torque-outbound-spr
 ## Status
 
 All four deliverables are on disk. The call list (30 verified phones, 18 finance, 12 RE) and both scripts were final at 08:19 ET, ahead of the 08:50 deadline. The 20 emails are staged and pass the voice gate as one batch. They can't send until Kenneth sets `physical_address` (and clears DMARC, the profile sign-in and the 10/day cap). The 4 reel scripts are ready to record. Nothing was sent, posted or written to deals.json. After the dials, disposition every call in `/dial` with the `gk=` key, or Friday's read is a guess.
+
+## Address verification (JARVIS, 2026-10-19, after the sprint)
+
+Kenneth: "make sure the addresses are verified". Every recipient was re-checked against a live first-party page (firm site / own profile), plus MX (20/20 pass).
+
+- **outbox.json now holds only the 10 VERIFIED** recipients (10/10 human_voice pass, 10/10 in the gate's verified set). That equals today's daily_cap of 10. The original 20 are in outbox.all-20.json.
+- **Jill Biggs** was swapped to her published jill.biggs@coldwellbankermoves.com (cbrealty.com isn't published). It's recorded in areas/auctus/enrich/channels.json as verified, with the source.
+- **10 held** in held.json with reasons: 1 STALE (natalie@jcityrealty.com, now at Corcoran Sawyer Smith; call-list row 21 flagged), 2 PATTERN-ONLY (pfallon@csgpartners.com, jill's old address), 7 UNVERIFIED, and dk@hvp.com (published, but nothing ties it to 'Dale').
+- Evidence: verify/address-check-a.json, verify/address-check-b.json.
+- Root cause (dyno's email 'pass' carries no evidence) routed to ANVIL: inbox/routed/2026-10-19-anvil-send-gate-email-evidence.md.
