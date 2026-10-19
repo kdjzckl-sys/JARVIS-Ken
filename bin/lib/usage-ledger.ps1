@@ -358,7 +358,7 @@ function Invoke-ClaudeLedgered {
     # Fleet-wide denies, always (fails closed to the Higgsfield floor). --tools none
     # only trims the BUILT-IN set, so the deny is still needed on a no-tools call.
     $denyArg = if (Get-Command Get-FleetDenyArg -ErrorAction SilentlyContinue) { Get-FleetDenyArg } `
-               else { 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*' }
+               else { 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*,mcp__vercel__vercel_promote,mcp__vercel__vercel_rollback,mcp__vercel__vercel_redeploy,mcp__vercel__vercel_set_env' }
     $cliList.Add('--disallowedTools'); $cliList.Add($denyArg)
     foreach ($a in $ExtraArgs) { if ($a) { $cliList.Add($a) } }
     $cliArgs = $cliList.ToArray()

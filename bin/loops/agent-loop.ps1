@@ -92,7 +92,7 @@ $guardSettings = Join-Path $logDir "guard.settings.json"
 # 2026-06-20, enforced 2026-10-09). Deny rules hold under bypassPermissions. The
 # floor applies even if usage-ledger.ps1 (which loads the helper) is missing.
 $loopDenyTools = if (Get-Command Get-FleetDeniedTools -ErrorAction SilentlyContinue) { @(Get-FleetDeniedTools) } `
-                 else { @('mcp__claude_ai_Higgsfield', 'mcp__claude_ai_Higgsfield__*') }
+                 else { @('mcp__claude_ai_Higgsfield', 'mcp__claude_ai_Higgsfield__*', 'mcp__vercel__vercel_promote', 'mcp__vercel__vercel_rollback', 'mcp__vercel__vercel_redeploy', 'mcp__vercel__vercel_set_env') }
 $guardObj = @{
   permissions = @{ deny = $loopDenyTools }
   hooks = @{

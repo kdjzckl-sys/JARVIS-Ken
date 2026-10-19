@@ -264,7 +264,7 @@ Respond with ONLY the lesson as a single line (no bullet, no date, no preamble),
     $prevInEnc  = [Console]::InputEncoding
     [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
     [Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
-    try { $out = $prompt | & claude -p --output-format text --permission-mode bypassPermissions --max-turns 4 --model $Model 2>&1 | Out-String }
+    try { $out = $prompt | & claude -p --output-format text --permission-mode bypassPermissions --disallowedTools 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*,mcp__vercel__vercel_promote,mcp__vercel__vercel_rollback,mcp__vercel__vercel_redeploy,mcp__vercel__vercel_set_env' --max-turns 4 --model $Model 2>&1 | Out-String }
     catch { $out = "" }
     $ErrorActionPreference = $prev
     [Console]::OutputEncoding = $prevOutEnc

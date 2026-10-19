@@ -343,7 +343,7 @@ function Invoke-Ingest {
         [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
         [Console]::InputEncoding  = New-Object System.Text.UTF8Encoding($false)
         try {
-            $out = $prompt | & $ClaudeExe -p --model $IngestModel --dangerously-skip-permissions --max-turns 60 2>&1 | Out-String
+            $out = $prompt | & $ClaudeExe -p --model $IngestModel --dangerously-skip-permissions --disallowedTools 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*,mcp__vercel__vercel_promote,mcp__vercel__vercel_rollback,mcp__vercel__vercel_redeploy,mcp__vercel__vercel_set_env' --max-turns 60 2>&1 | Out-String
         } catch {
             Write-Log "  ingest failed: $($_.Exception.Message)"
             $out = $null

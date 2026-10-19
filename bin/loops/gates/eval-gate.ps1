@@ -229,7 +229,7 @@ if (Test-Path $ledgerLib) {
   } catch {}
   try {
     $judgeOut = $prompt | & claude -p --output-format text `
-                  --permission-mode bypassPermissions --max-turns 3 --model $Model 2>&1 | Out-String
+                  --permission-mode bypassPermissions --disallowedTools 'mcp__claude_ai_Higgsfield,mcp__claude_ai_Higgsfield__*,mcp__vercel__vercel_promote,mcp__vercel__vercel_rollback,mcp__vercel__vercel_redeploy,mcp__vercel__vercel_set_env' --max-turns 3 --model $Model 2>&1 | Out-String
   } catch {
     $ErrorActionPreference = $prev
     try { [Console]::OutputEncoding = $prevOut; [Console]::InputEncoding = $prevIn } catch {}

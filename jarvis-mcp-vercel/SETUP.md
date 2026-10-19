@@ -117,18 +117,28 @@ put writes at NO-GO until these were built. They were built the same day.
 1. **A human confirms every write.** `.claude/hooks/vercel-write-gate.py` is a
    PreToolUse hook on the four write tools. Under `bypassPermissions` or
    `dontAsk` (how the headless fleet runs) it **denies**. In every other mode,
-   auto mode included, it **asks**. If the hook file is missing, the write is
-   refused.
+   auto mode included, it **asks**, showing the full arguments, including
+   set_env's value. The hook entry carries `"onFailure": "block"` (Claude Code
+   2.1.295+): a crash, a timeout, a missing file or a missing Python blocks the
+   write rather than letting it run (Ultron re-verify N-1).
 2. **The headless fleet can't call them at all.** The four tools are in
-   `bin/lib/fleet-deny.json` and in both built-in floors (`fleet-deny.ps1`,
-   `jarvis_voice/subagent_client.py`).
+   `bin/lib/fleet-deny.json`, in both built-in floors (`fleet-deny.ps1`,
+   `jarvis_voice/subagent_client.py`), in the inline fallbacks of
+   `usage-ledger.ps1` and `agent-loop.ps1`, and on the raw `claude -p` fallback
+   paths of reflect*.ps1, eval-gate.ps1 and clipping-watcher.ps1.
 3. **Project allowlist.** `VERCEL_WRITE_PROJECTS` in `.mcp.json`. Empty means
-   nothing is writable. **auctus-portal is deliberately off it**: it is a LIVE
-   client portal on Stripe LIVE, and its incidents go through the dashboard by
-   hand.
+   nothing is writable. Deliberately off it: **auctus-portal** (LIVE client
+   portal on Stripe LIVE; its incidents go through the dashboard by hand) and
+   **wow-cockpit** (an employer's project).
 4. **Preflight on every deploy action.** The deployment must belong to the
-   project and be READY; a rollback target must have been production.
-   `set_env` is create-only: an overwrite of a `sensitive` var is a delete.
+   project and be READY; a rollback target must have been production. Write
+   paths use the resolved `dpl_` id, never a caller-supplied hostname.
+   `set_env` is create-only (an overwrite of a `sensitive` var is a delete), it
+   refuses control keys on every target (`NODE_OPTIONS` runs code at build;
+   npm config redirects installs; an "enabled-when-present" admin flag opens
+   routes), and it creates production vars only for keys named in
+   `VERCEL_PROD_ENV_KEYS`, which is empty by default. A paginated env listing
+   is refused, because a clash check over page 1 proves nothing.
 5. **Write log.** Every attempt, dry-run or live, appends one JSONL line to
    `%LOCALAPPDATA%\jarvis\vercel-mcp-writes.jsonl` (the value's length, never
    the value). A live write is refused if that line can't be written.
