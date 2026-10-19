@@ -70,3 +70,23 @@ Recorded from Kenneth's words only: name, seat, firm, and that they spoke on 202
 - 2026-10-04 — Kenneth added: went to Williams College.
 - 2026-10-05 — Kenneth supplied the LinkedIn profile URL; recorded in `linkedin`. Not visited or enriched (known-contact rule).
 - 2026-10-05 — Open: what was discussed on 10-04 is still unknown. Kenneth will add it before the 11-01 touch (sticky in `inbox.md`).
+
+## Draft - 2026-10-19 (extro daily pass)
+
+**Channel:** report_back, LinkedIn message in the existing thread
+**Send:** Tue 2026-11-03
+
+> Hey Matthew,
+>
+> Thanks for making time on the 4th. You said I could come back with questions, so here is one I couldn't answer from the outside: on a convertibles desk, how much of the day goes to running the delta hedge versus pricing new issues as they print?
+>
+> If a phone call is easier, Tue 11/3 or Thu 11/5 after the close works on my end.
+>
+> Kenneth
+
+**Length:** 350 characters, 68 words
+
+Thread not in the 09-06 export (the 10-04 exchange post-dates it; `linkedin_graph.py thread` returns 0 messages). What was discussed on 10-04 is still NOT on file, so this message does not claim to act on advice. It uses his standing offer ("reach out with any questions") with one question only a convertibles trader can answer. If Kenneth can add one line on what they talked about, swap it in for the first sentence before sending.
+
+**Follow-up trigger:** No reply in 10 business days: one followup-t1 with something new, then stop. Next touch after that no sooner than 4 weeks (S&T cadence).
+After sending: `py -3 bin/network/mark_sent.py matthew-a-johnson`. Nothing sent.

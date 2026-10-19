@@ -1,0 +1,162 @@
+[
+ {
+  "to": "rguzior@bstco.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://www.bstco.com/experts/ronald-guzior",
+  "quote": "rguzior@bstco.com (Ronald Guzior); Managing Partner, CPA; header 'BST Gallagher Flynn'",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "swilkinson@LumsdenCPA.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://lumsdencpa.com/people/stephanie-wilkinson/",
+  "quote": "swilkinson@LumsdenCPA.com; 'Partner, Chief Operating Officer'",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "ryan@allwayslending.com",
+  "verdict": "UNVERIFIED",
+  "person_current": null,
+  "source_url": "http://www.allwayslending.com/contact-us",
+  "quote": "Email: Ryan@allwayslending.com",
+  "alt_address": null,
+  "alt_source": null,
+  "note": "Exact address is the site's published contact email, but the site never names Ryan (no surname/title; staff page lists no individuals), so person not confirmable."
+ },
+ {
+  "to": "cpayne@empireval.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://empireval.com/our-professionals/",
+  "quote": "Chris Payne, COO, cpayne@empireval.com, (585) 794-5295 (bio: empireval.com/chris-payne-bio/)",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "cvasquez@cornellpace.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://cornellpace.com/about-us/",
+  "quote": "Celeste Vasquez, Senior V. P. Operations, cvasquez@cornellpace.com",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "EWetherall@mfmbankers.com",
+  "verdict": "UNVERIFIED",
+  "person_current": null,
+  "source_url": "https://mfmbankers.com/loan-officers/",
+  "quote": "Only info@ and customerservice@mfmbankers.com published",
+  "alt_address": null,
+  "alt_source": null,
+  "note": "Erica Wetherall not found on we-are-meadowbrook or loan-officers pages (summarizer fetch); no individual emails published; ESMBA presidency not found."
+ },
+ {
+  "to": "zjafri@lynxmortgageny.com",
+  "verdict": "UNVERIFIED",
+  "person_current": true,
+  "source_url": "https://www.lynxmortgageny.com/about-page/",
+  "quote": "Zahra Jafri is the leader, founder, and visionary of Lynx Mortgage Bank LLC.",
+  "alt_address": null,
+  "alt_source": null,
+  "note": "Person current (President & Founder). No email address published on home/about/contact pages; format only in third-party data."
+ },
+ {
+  "to": "MDonoghue@PremiumMortgage.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://www.premiummortgage.com/team/mike-donoghue-executive/",
+  "quote": "MDonoghue@PremiumMortgage.com; President, NMLS# 32730",
+  "alt_address": null,
+  "alt_source": null,
+  "note": "Plain text, no mailto."
+ },
+ {
+  "to": "AR@guardhill.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://www.guardhill.com/about",
+  "quote": "Feel free to call or text Alan directly at 917-855-7311 or email Alan at AR@GUARDHILL.COM.",
+  "alt_address": null,
+  "alt_source": null,
+  "note": "Alan Rosenbaum, founder/CEO. General: hello@guardhill.com."
+ },
+ {
+  "to": "sadams@metrotitle.net",
+  "verdict": "UNVERIFIED",
+  "person_current": null,
+  "source_url": "",
+  "quote": "",
+  "alt_address": null,
+  "alt_source": null,
+  "note": "metrotitle.net fetches failed (socket closed); searches returned nothing for domain or Samuel Adams."
+ },
+ {
+  "to": "frank@camassaagency.com",
+  "verdict": "UNVERIFIED",
+  "person_current": null,
+  "source_url": "",
+  "quote": "",
+  "alt_address": null,
+  "alt_source": null,
+  "note": "camassaagency.com fetch failed (expired TLS cert); searches found nothing."
+ },
+ {
+  "to": "jpavlis732@aol.com",
+  "verdict": "UNVERIFIED",
+  "person_current": null,
+  "source_url": "",
+  "quote": "",
+  "alt_address": null,
+  "alt_source": null,
+  "note": "No first-party page found; firm appears as listing broker on aggregators (Jun 2026) only; exact aol address not published anywhere found."
+ },
+ {
+  "to": "esther@silverarealtyco.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://www.silverarealtyco.com",
+  "quote": "esther@silverarealtyco.com in header/footer; 'Esther Silvera - BROKER OF RECORD'",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "danl@njhomepartners.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://njhomepartners.com/our-associates/",
+  "quote": "Dan Lombardi, 'Broker/Owner', danl@njhomepartners.com",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "Carole@HudsonHeritageRealty.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://www.hudsonheritagerealty.com",
+  "quote": "Carole McCann - Carole@HudsonHeritageRealty.com; Licensed Real Estate Broker, founded Hudson Heritage 1991",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ },
+ {
+  "to": "Katora@KatoraRealty.com",
+  "verdict": "VERIFIED",
+  "person_current": true,
+  "source_url": "https://www.katorarealty.com",
+  "quote": "katora@katorarealty.com in footer and mailto; Owner: Katora Yim",
+  "alt_address": null,
+  "alt_source": null,
+  "note": ""
+ }
+]

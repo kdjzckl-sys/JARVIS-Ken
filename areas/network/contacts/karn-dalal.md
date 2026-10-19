@@ -52,3 +52,17 @@ He's the analyst-tier entry at a firm where we only had the md (Mark Heron, Head
 - Tier caveat: title-derived `analyst`, but 8 years of experience. He reads more like an associate-level seat, so write to him as a peer professional, not a recent grad.
 - Desk attempt: Pzena's listing shows no other credit-team or trading staff alongside Heron, so there's no junior candidate on Heron's actual desk. Dalal is the closest junior seat at the firm.
 - Channel: no first-party email or LinkedIn retrieved.
+
+## Draft - 2026-10-19 (extro daily pass)
+
+**Channel:** LinkedIn connection request with note (profile URL not on file; find him by name + Pzena)
+**Send:** Wed 2026-10-28 (call days in the note assume this send date; if it slips, swap in the next Tue/Wed/Thu pair 4+ days out)
+
+> Hey Karn, you moved from Citi banking to Pzena's research team this year. I'm a Math Finance sophomore and co-VP of Seton Hall's student-managed fund. What changed most going from banking to value research? Glad to hear it by phone Wed 10/28 or Thu 10/29.
+
+**Length:** 255 characters, 45 words
+
+Hook rung 3, real recent news: the Pzena bio says he started in investment banking at Citigroup and joined Pzena in 2026 (pzena.com team page, retrieved 2026-10-19). The give is the Hall Street Fund angle, a fact in os/career/connect/profile.json. Send before Lilienfeld, never the same week.
+
+**Follow-up trigger:** If accepted with no reply: one follow-up 7 business days later, then stop.
+After sending: `py -3 bin/network/mark_sent.py karn-dalal`. Nothing sent.

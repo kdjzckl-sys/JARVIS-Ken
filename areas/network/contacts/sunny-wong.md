@@ -52,3 +52,17 @@ A VP is where a vouch converts, and a VP on a small desk at a veteran-owned brok
 - Page carries "© 2026"; no other freshness date. Start year 2019 is from the bio.
 - Desk note: Alex Kim (alex-kim.md) is the md on this desk. Don't name-drop Kim in a cold note. Open with Wong on his own seat.
 - Channel: no first-party email or LinkedIn retrieved. Channel left unspecified.
+
+## Draft - 2026-10-19 (extro daily pass)
+
+**Channel:** LinkedIn connection request with note (profile URL not on file; find him by name + Drexel Hamilton)
+**Send:** Thu 2026-10-29
+
+> Hey Sunny, you're a VP in Drexel Hamilton's structured products group. I'm a Seton Hall sophomore in Math Finance learning securitized markets from the desk side. What does a VP on a smaller dealer's securitized desk own that a bulge-bracket VP doesn't?
+
+**Length:** 253 characters, 42 words
+
+Hook rung 4, his seat: "Vice President within the firm's Structured Products Group" (drexelhamilton.com/people/sunny-wong, retrieved 2026-10-19). Sourced down the Securitized Products desk where Alex Kim (MD) is already on file. Do not touch Kim inside the same 4 weeks.
+
+**Follow-up trigger:** If accepted with no reply: one in-thread message 7 business days later with a phone ask, then stop. If not accepted by 2026-11-19, leave it.
+After sending: `py -3 bin/network/mark_sent.py sunny-wong`. Nothing sent.
