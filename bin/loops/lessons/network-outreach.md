@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-02-daily-networking-pass.md|15380|20260906010100 -->
+<!-- reflect-artifact: 2026-09-04-daily-networking-pass.md|14737|20260906010100 -->
 ## Lessons (newest first)
 - [les-00054] helpful=0 harmful=0 seen=2026-10-18 [2026-10-18] When a brief says a draft or fact was "verified clean" by a prior pass, re-run a mechanical check on it before carrying it forward, and name the command used. The 09-04 pass re-swept `grep -l '^first_touch: *[0-9]'` across all contact files rather than trusting the earlier "Sends ever: 0" figure. It also ran a per-date sweep of `next_touch:` across every file before choosing the send dates 09-11, 09-15, 09-18 and 09-21. Without the sweep, the new touches could have landed on a day that already carried an auctus or alt-ego touch.
 - [les-00053] helpful=0 harmful=0 seen=2026-10-18 [2026-10-18] Before a pass stages a draft's "why them" hook, it should record what that fact was retrieved from and whether it is a first-party page, a snippet, or a third-party source. Facts seen only in snippets or at a degraded level are excluded and the exclusion is logged. Evidence: Burgio's join year and degree were "seen only in snippets", so they were excluded and he was left as `blocked_by` with no draft. Makino's email was used only because it is printed on his own gabelli.com page, and the brief says no address was guessed or pattern-built. Sourcing without that tier rule yields plausible but unverifiable hooks.
