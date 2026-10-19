@@ -7,7 +7,8 @@
   "sender_profile": "kenneth-auctus",
   "_sender_profile_help": "browser-use Chrome profile slug (C:\\Users\\lionelke\\browser-use-agent\\profiles\\<slug>) that send_cdp launches. Kenneth signs it in once with: python run.py --login kenneth-auctus. Deliberately NOT in any access list in profiles.json, so no fleet agent can drive it through run.py (Ultron R-1).",
 
-  "physical_address": null,
+  "physical_address": "Auctus Systems & Ops, 923 Garden St, Apt 2, Hoboken, NJ 07030",
+  "_physical_address_set": "Kenneth, 2026-10-19 (his message: '923 Gardent St Apt. #2, hoboken, nj 07030'; 'Gardent' normalized to Garden St). Residential address by his choice; swap for a PO box / virtual mailbox to stop publishing it.",
   "_physical_address_help": "REQUIRED before anything sends. Valid physical postal address, mandated in every commercial email by CAN-SPAM (15 U.S.C. 7704). The gate denies any message whose body does not contain this exact string. A PO box or registered-agent address is acceptable and is the right call here — do not publish a dorm address to 245 strangers.",
 
   "daily_cap": 10,

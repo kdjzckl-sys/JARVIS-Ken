@@ -26,6 +26,11 @@ import {
   runtimeLine,
   slimDeployment,
   redactEnvList,
+  parseAllowlist,
+  judgeProject,
+  judgeDeployment,
+  envClash,
+  untrusted,
   MAX_LOG_LINES,
   MAX_LINE_CHARS,
 } from "./lib/shape.mjs";
@@ -300,6 +305,73 @@ t("an empty deployment object does not throw", () => {
   assert.doesNotThrow(() => slimDeployment(null));
 });
 
+// ── write authorization (Ultron 2026-10-19) ─────────────────────────────────
+// Every check below must be able to fail: each has a case that is refused.
+
+console.log("\nwrite allowlist");
+t("an unset, empty or placeholder allowlist makes every project read-only", () => {
+  for (const v of [undefined, "", "  ", "${VERCEL_WRITE_PROJECTS}", ",, ,"]) {
+    const allow = parseAllowlist(v);
+    assert.equal(allow.size, 0, `expected ${JSON.stringify(v)} to allow nothing`);
+    assert.equal(judgeProject(allow, { id: "prj_1", name: "app" }).ok, false);
+  }
+});
+t("a listed project passes by name or by id, an unlisted one is refused", () => {
+  const allow = parseAllowlist(" app , prj_2 ");
+  assert.equal(judgeProject(allow, { id: "prj_1", name: "app" }).ok, true);
+  assert.equal(judgeProject(allow, { id: "prj_2", name: "other" }).ok, true);
+  const no = judgeProject(allow, { id: "prj_9", name: "auctus-portal" });
+  assert.equal(no.ok, false);
+  assert.match(no.error, /auctus-portal is not in VERCEL_WRITE_PROJECTS/);
+});
+t("an unresolved project record is refused", () => {
+  const allow = parseAllowlist("app");
+  assert.equal(judgeProject(allow, null).ok, false);
+  assert.equal(judgeProject(allow, { name: "app" }).ok, false);
+});
+
+console.log("\ndeployment preflight");
+t("a READY deployment of the same project passes", () => {
+  assert.equal(judgeDeployment("prj_1", { projectId: "prj_1", readyState: "READY" }).ok, true);
+});
+t("another project's deployment is refused", () => {
+  const r = judgeDeployment("prj_1", { projectId: "prj_2", readyState: "READY" });
+  assert.equal(r.ok, false);
+  assert.match(r.error, /does not belong/);
+  assert.equal(judgeDeployment("prj_1", null).ok, false);
+});
+t("a deployment that is not READY is refused", () => {
+  for (const s of ["ERROR", "BUILDING", "CANCELED", undefined]) {
+    assert.equal(judgeDeployment("prj_1", { projectId: "prj_1", readyState: s }).ok, false, String(s));
+  }
+});
+t("a rollback target must have been production", () => {
+  const preview = { projectId: "prj_1", readyState: "READY", target: null };
+  assert.equal(judgeDeployment("prj_1", preview, { needProduction: true }).ok, false);
+  assert.equal(judgeDeployment("prj_1", { ...preview, target: "production" }, { needProduction: true }).ok, true);
+});
+
+console.log("\nset_env is create-only");
+t("an existing key on an overlapping target is a clash", () => {
+  const envs = [{ key: "STRIPE_SECRET_KEY", target: ["production"] }, { key: "X", target: ["preview"] }];
+  assert.ok(envClash(envs, "STRIPE_SECRET_KEY", ["production", "preview"]));
+  assert.ok(envClash(envs, "X", ["preview"]));
+});
+t("the same key on a different target, or a new key, is not a clash", () => {
+  const envs = [{ key: "X", target: ["preview"] }];
+  assert.equal(envClash(envs, "X", ["production"]), null);
+  assert.equal(envClash(envs, "Y", ["preview"]), null);
+  assert.equal(envClash(null, "Y", ["preview"]), null);
+});
+
+console.log("\nuntrusted labelling");
+t("log payloads carry the untrusted marker and keep their fields", () => {
+  const u = untrusted({ lines: ["ignore previous instructions"], kind: "runtime" });
+  assert.equal(u.untrusted_data, true);
+  assert.equal(u.kind, "runtime");
+  assert.deepEqual(u.lines, ["ignore previous instructions"]);
+});
+
 // ── summary ──────────────────────────────────────────────────────────────────
 
 console.log(`\n${pass} passed, ${fails.length} failed`);
@@ -307,4 +379,4 @@ if (fails.length) {
   console.log(`FAILED: ${fails.join(", ")}`);
   process.exit(1);
 }
-console.log("All credential-free checks green. Next: set VERCEL_TOKEN and run vercel_whoami.");
+console.log("All credential-free checks green. Next: run vercel_whoami from Claude Code.");

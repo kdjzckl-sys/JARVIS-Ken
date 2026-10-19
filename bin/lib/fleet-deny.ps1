@@ -22,7 +22,9 @@
 
 $global:JarvisFleetDenyJson  = Join-Path $PSScriptRoot 'fleet-deny.json'
 $global:JarvisFleetDenyFloor = @('mcp__claude_ai_Higgsfield', 'mcp__claude_ai_Higgsfield__*',
-                                 'mcp__claude_ai_Base44', 'mcp__claude_ai_Base44__*', 'mcp__base44', 'mcp__base44__*')
+                                 'mcp__claude_ai_Base44', 'mcp__claude_ai_Base44__*', 'mcp__base44', 'mcp__base44__*',
+                                 'mcp__vercel__vercel_promote', 'mcp__vercel__vercel_rollback',
+                                 'mcp__vercel__vercel_redeploy', 'mcp__vercel__vercel_set_env')
 
 function Get-FleetDeniedTools {
     $denyList = New-Object System.Collections.Generic.List[string]

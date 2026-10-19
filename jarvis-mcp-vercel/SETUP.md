@@ -26,37 +26,40 @@ This server uses a long-lived **Vercel Access Token** instead. Vercel's
 create-auth-token API treats `expiresAt` as optional, so a token can genuinely
 never expire.
 
-## 1. Mint the token
+## 1. The token lives in a file, not the user environment
 
-vercel.com/account/tokens → **Create Token**.
+`%LOCALAPPDATA%\jarvis\vercel.token` holds the token and nothing else. The file
+sits outside the repo, so a repo restore can't delete it, and the auto-commit
+hook never sees it. `.mcp.json` passes only its path (`VERCEL_TOKEN_FILE`).
 
-- **Scope it to one project** (wow-cockpit), not the whole account. This token
-  can trigger deploys — the blast radius should match.
-- **Leave the expiration unset** for a non-expiring token. That is the point.
+It is **not** a `setx` user env var any more. Anything in the user environment
+is inherited by every process Kenneth's account starts, including the Vercel
+CLI and the 32 headless agents (Ultron 2026-10-19 P1-3). Be honest about the
+limit: a same-user process can still read the file. Moving the token off the
+environment raises the cost of misuse; it is not a boundary.
 
-## 2. Set it as a user env var
+The current token is **team-scoped (alt-ego) and never expires**, which was
+Kenneth's call on 2026-10-19. Vercel can also scope a token to one project
+(`projectId` at mint time), but this server needs to reach several projects.
 
-Not a `.env` file. Two reasons: scheduled/headless runs inherit user env vars,
-and a gitignored `.env` is exactly what the 2026-07-28 repo restore deleted.
+To rotate: mint a new one (`POST /v3/user/tokens?teamId=…`, no `expiresAt`) and
+write its `bearerToken` straight into the file without printing it. Confirm with
+`vercel_whoami`, then revoke the old token (`DELETE /v3/user/tokens/{id}`).
 
-```powershell
-setx VERCEL_TOKEN "vercel_xxx"
-setx VERCEL_PROJECT_ID "wow-cockpit"     # default project, optional
-setx VERCEL_TEAM_SLUG "alt-ego"          # only if the project is under a team
-```
+The Vercel CLI no longer borrows this token. Give it its own login once:
+`vercel login`.
 
-`setx` affects new processes only — **restart Claude Code** afterward.
-
-## 3. Install and verify
+## 2. Install and verify
 
 ```bash
 cd jarvis-mcp-vercel
 npm install
-node selftest.mjs      # 36 credential-free checks, no token needed
+node selftest.mjs      # 50 credential-free checks, no token needed
 ```
 
 Then, from Claude Code, call `vercel_whoami`. It reports the account, the
-configured scope, and whether writes are live.
+configured scope, whether writes are live, which projects are writable, and
+where the token came from.
 
 ## Tools
 
@@ -73,14 +76,14 @@ configured scope, and whether writes are live.
 | `vercel_list_env` | which env vars exist and where they apply |
 | `vercel_list_domains` | domains attached to a project |
 
-**Writes** (dry-run unless `VERCEL_ALLOW_WRITE=1`):
+**Writes** (dry-run unless `VERCEL_ALLOW_WRITE=1`; projects in `VERCEL_WRITE_PROJECTS` only; every call asks Kenneth):
 
 | tool | what it does |
 |---|---|
-| `vercel_redeploy` | retry a failed build / rebuild after an env change |
-| `vercel_promote` | promote a deployment to production |
-| `vercel_rollback` | roll production back — the incident tool |
-| `vercel_set_env` | create/update an env var |
+| `vercel_redeploy` | retry a build / rebuild after an env change. Takes `project`, not a free-text name |
+| `vercel_promote` | promote a READY deployment of that project to production |
+| `vercel_rollback` | roll production back to a previous **production** deployment — the incident tool |
+| `vercel_set_env` | **create** a new env var. Refuses an existing key; `target` is required |
 
 ## Security posture
 
@@ -106,21 +109,34 @@ configured scope, and whether writes are live.
   newest lines (build failures print the reason last) and reporting the drop
   rather than truncating silently.
 
-## Going live with writes
+## Writes: five walls (Ultron 2026-10-19, conditions C1-C5)
 
-```powershell
-setx VERCEL_ALLOW_WRITE 1
-```
+Ultron's audit (`JARVIS/wiki/raw/agents/ultron/2026-10-19-jarvis-mcp-vercel.md`)
+put writes at NO-GO until these were built. They were built the same day.
 
-Restart Claude Code. Until then every write tool is a simulation. Leaving it off
-is a reasonable steady state — reads plus dry-run plans cover most work, and you
-can flip it on for an incident.
+1. **A human confirms every write.** `.claude/hooks/vercel-write-gate.py` is a
+   PreToolUse hook on the four write tools. Under `bypassPermissions` or
+   `dontAsk` (how the headless fleet runs) it **denies**. In every other mode,
+   auto mode included, it **asks**. If the hook file is missing, the write is
+   refused.
+2. **The headless fleet can't call them at all.** The four tools are in
+   `bin/lib/fleet-deny.json` and in both built-in floors (`fleet-deny.ps1`,
+   `jarvis_voice/subagent_client.py`).
+3. **Project allowlist.** `VERCEL_WRITE_PROJECTS` in `.mcp.json`. Empty means
+   nothing is writable. **auctus-portal is deliberately off it**: it is a LIVE
+   client portal on Stripe LIVE, and its incidents go through the dashboard by
+   hand.
+4. **Preflight on every deploy action.** The deployment must belong to the
+   project and be READY; a rollback target must have been production.
+   `set_env` is create-only: an overwrite of a `sensitive` var is a delete.
+5. **Write log.** Every attempt, dry-run or live, appends one JSONL line to
+   `%LOCALAPPDATA%\jarvis\vercel-mcp-writes.jsonl` (the value's length, never
+   the value). A live write is refused if that line can't be written.
 
-## Outstanding gate
-
-Per `CLAUDE.md` §6, a new MCP server gets an **ultron audit before it goes
-live**. Run `/audit jarvis-mcp-vercel`. Until that clears, treat writes as
-off.
+Writes are armed with `"VERCEL_ALLOW_WRITE": "1"` in the `vercel` entry of
+`.mcp.json`, which reaches this server's process only. **Never `setx` it**:
+a user env var arms every process on the account. To take writes down, delete
+that line and restart Claude Code.
 
 ## Endpoint provenance
 

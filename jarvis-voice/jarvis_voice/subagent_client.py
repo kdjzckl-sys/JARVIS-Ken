@@ -233,7 +233,9 @@ def claude_tools_for(codename: str) -> str:
 # an unreadable json still denies this floor.
 _FLEET_DENY_FLOOR = ("mcp__claude_ai_Higgsfield", "mcp__claude_ai_Higgsfield__*",
                      "mcp__claude_ai_Base44", "mcp__claude_ai_Base44__*",
-                     "mcp__base44", "mcp__base44__*")
+                     "mcp__base44", "mcp__base44__*",
+                     "mcp__vercel__vercel_promote", "mcp__vercel__vercel_rollback",
+                     "mcp__vercel__vercel_redeploy", "mcp__vercel__vercel_set_env")
 _FLEET_DENY_RULE = re.compile(r"^[A-Za-z0-9_*().:/ -]+$")
 
 

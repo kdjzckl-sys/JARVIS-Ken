@@ -101,6 +101,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "mcp__vercel__vercel_(promote|rollback|redeploy|set_env)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -c \"import os,runpy,sys;p=os.path.join(os.environ.get('CLAUDE_PROJECT_DIR') or 'C:/Users/lionelke/Downloads/JARVIS','.claude','hooks','vercel-write-gate.py');runpy.run_path(p,run_name='__main__') if os.path.isfile(p) else (sys.stderr.write('vercel-write-gate.py is missing, so the Vercel write was refused.'),sys.exit(2))\"",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "Stop": [

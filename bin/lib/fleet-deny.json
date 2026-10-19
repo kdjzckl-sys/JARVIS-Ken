@@ -8,10 +8,15 @@
     "mcp__claude_ai_Base44",
     "mcp__claude_ai_Base44__*",
     "mcp__base44",
-    "mcp__base44__*"
+    "mcp__base44__*",
+    "mcp__vercel__vercel_promote",
+    "mcp__vercel__vercel_rollback",
+    "mcp__vercel__vercel_redeploy",
+    "mcp__vercel__vercel_set_env"
   ],
   "why": {
     "mcp__claude_ai_Base44": "Ultron gate 2026-10-14 C1. The claude.ai Base44 connector is installed account-wide (seen 2026-10-15) and would load into every headless run. Base44 is interactive-only, from C:\\Users\\lionelke\\base44-lane, and is a Class-A-forbidden processor. mcp__base44 covers the local entry if it is ever registered anywhere a dispatch can reach.",
+    "mcp__vercel__vercel_promote": "Ultron 2026-10-19 jarvis-mcp-vercel P1-1. Production deploy and env writes are interactive-only. Same for rollback, redeploy and set_env. .claude/hooks/vercel-write-gate.py is the second wall: it refuses these under bypassPermissions even for a launcher that never passes this list.",
     "mcp__claude_ai_Higgsfield": "Kenneth banned Higgsfield for the fleet on 2026-06-20 (paid generator, outside the free + commercial-safe stack). Enforced here 2026-10-09: until then the ban lived only in prose, and a headless claude -p keeps the claude.ai connectors."
   }
 }

@@ -13,7 +13,7 @@ Every email asks for the free 20-minute call, Fri 10-23 or Sat 10-24, with named
 
 ## One-time setup (about 10 minutes, only you can do it)
 
-1. **Business address** (CAN-SPAM; the gate refuses every send without it). A PO box or registered-agent address, never your dorm. Put it in `bin/outbound/gate.config.json` as `"physical_address": "..."`, or tell JARVIS the exact string and it'll set it.
+1. ~~**Business address**~~ **DONE 10-19:** "Auctus Systems & Ops, 923 Garden St, Apt 2, Hoboken, NJ 07030" is set in `bin/outbound/gate.config.json`. The runner adds it to every footer. It's residential, so swap in a PO box / virtual mailbox whenever you want it off the emails.
 2. **DMARC.** SPF and Google DKIM are already live. In Cloudflare DNS for auctussystemsops.com, add a TXT record:
    - Name: `_dmarc`
    - Content: `v=DMARC1; p=none; rua=mailto:kenneth@auctussystemsops.com; adkim=r; aspf=r`
