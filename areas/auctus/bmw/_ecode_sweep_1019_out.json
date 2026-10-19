@@ -817,5 +817,2421 @@
 "hits": [],
 "n_rows": 0,
 "status": 200
+},
+"City of Englewood": {
+"code": "EN2705",
+"hits": [],
+"n_rows": 25,
+"status": 200
+},
+"Borough of Englewood Cliffs": {
+"code": "EN4071",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Englishtown": {
+"code": "EN0842",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Essex County": {
+"code": "ES1525",
+"hits": [],
+"n_rows": 6,
+"status": 200
+},
+"Borough of Essex Fells": {
+"code": "ES2826",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Estell Manor": {
+"code": "ES0890",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Evesham": {
+"code": "EV0481",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Ewing": {
+"code": "EW1628",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Borough of Fair Haven": {
+"code": "FA4060",
+"hits": [],
+"n_rows": 13,
+"status": 200
+},
+"Borough of Fair Lawn": {
+"code": "FA1754",
+"hits": [],
+"n_rows": 45,
+"status": 200
+},
+"Township of Fairfield": {
+"code": "FA0184",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Fairview": {
+"code": "FA4029",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Fanwood": {
+"code": "FA0422",
+"hits": [
+{
+"ord": "Ord. No. 26-13-R",
+"adopted": "2026-10-05",
+"subject": "Parks and Recreation Areas: Facility Rentals; Rules and Regulations Amendment Ch 209 Art II",
+"new": true
+}
+],
+"n_rows": 11,
+"status": 200
+},
+"Borough of Farmingdale": {
+"code": "FA4091",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Flemington": {
+"code": "FL4073",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Florence": {
+"code": "FL0864",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Florham Park": {
+"code": "FL0846",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Folsom": {
+"code": "FO2033",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Fort Lee Board of Health": {
+"code": "FO1867",
+"hits": [],
+"n_rows": 15,
+"status": 200
+},
+"Borough of Fort Lee": {
+"code": "FO1867",
+"hits": [],
+"n_rows": 15,
+"status": 200
+},
+"Township of Frankford": {
+"code": "FR4040",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Township of Franklin": {
+"code": "FR1054",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Franklin": {
+"code": "FR1843",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Franklin Lakes": {
+"code": "FR0465",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Township of Fredon": {
+"code": "FR1914",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Township of Freehold": {
+"code": "FR2121",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Township of Frelinghuysen": {
+"code": "FR4078",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Frenchtown": {
+"code": "FR0843",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Galloway": {
+"code": "GA0362",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Garfield": {
+"code": "GA0711",
+"hits": [],
+"n_rows": 28,
+"status": 200
+},
+"Borough of Garwood": {
+"code": "GA1932",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Gibbsboro": {
+"code": "GI0721",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Glassboro": {
+"code": "GL0316",
+"hits": [],
+"n_rows": 8,
+"status": 200
+},
+"Borough of Glen Gardner": {
+"code": "GL1524",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of Glen Rock": {
+"code": "GL0868",
+"hits": [],
+"n_rows": 29,
+"status": 200
+},
+"Township of Gloucester": {
+"code": "GL0340",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Gloucester City": {
+"code": "GL0338",
+"hits": [],
+"n_rows": 9,
+"status": 200
+},
+"Township of Green": {
+"code": "GR0626",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Township of Green Brook": {
+"code": "GR1909",
+"hits": [],
+"n_rows": 12,
+"status": 200
+},
+"Township of Greenwich": {
+"code": "GR1667",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Town of Guttenberg": {
+"code": "GU4099",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Hackensack": {
+"code": "HA0454",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Hackensack Boards and Committees": {
+"code": "HA0454",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Haddon": {
+"code": "HA0576",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Haddon Heights": {
+"code": "HA0470",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Borough of Haddonfield": {
+"code": "HA2005",
+"hits": [],
+"n_rows": 10,
+"status": 200
+},
+"Township of Hainesport": {
+"code": "HA0621",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Borough of Haledon": {
+"code": "HA0911",
+"hits": [],
+"n_rows": 12,
+"status": 200
+},
+"Borough of Hamburg": {
+"code": "HA1889",
+"hits": [
+{
+"ord": "Ord. No. 14-2026",
+"adopted": "2026-10-05",
+"subject": "Sewers: Sump Pump Inspections and Certificates Amendment Ch 164 Art XIII",
+"new": true
+}
+],
+"n_rows": 3,
+"status": 200
+},
+"Township of Hamilton": {
+"code": "HA0682",
+"hits": [],
+"n_rows": 9,
+"status": 200
+},
+"Borough of Hampton": {
+"code": "HA1350",
+"hits": [],
+"n_rows": 10,
+"status": 200
+},
+"Township of Hampton": {
+"code": "HA0425",
+"hits": [],
+"n_rows": 21,
+"status": 200
+},
+"Township of Hanover": {
+"code": "HA1010",
+"hits": [],
+"n_rows": 17,
+"status": 200
+},
+"Township of Harding": {
+"code": "HA0992",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Township of Hardwick": {
+"code": "HA4041",
+"hits": [
+{
+"ord": "Ord. No. 2026-04",
+"adopted": "2026-08-20",
+"subject": "Police Regulations Amendment; General Licensing Amendment; Animal Control Amendment; Alcoholic Beverages Amendment; Building and H",
+"new": false
+}
+],
+"n_rows": 5,
+"status": 200
+},
+"Township of Hardyston": {
+"code": "HA1815",
+"hits": [],
+"n_rows": 16,
+"status": 200
+},
+"Township of Harmony": {
+"code": "HA1060",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Harrington Park": {
+"code": "HA0263",
+"hits": [],
+"n_rows": 10,
+"status": 200
+},
+"Township of Harrison": {
+"code": "HA1928",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Harvey Cedars": {
+"code": "HA6631",
+"hits": [],
+"n_rows": 20,
+"status": 200
+},
+"Borough of Hasbrouck Heights": {
+"code": "HA1233",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Haworth": {
+"code": "HA4079",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Hawthorne": {
+"code": "HA0182",
+"hits": [],
+"n_rows": 8,
+"status": 200
+},
+"Township of Hazlet": {
+"code": "HA0969",
+"hits": [],
+"n_rows": 10,
+"status": 200
+},
+"Borough of High Bridge": {
+"code": "HI1180",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Borough of Highland Park": {
+"code": "HI2786",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Borough of Highlands": {
+"code": "HI4100",
+"hits": [],
+"n_rows": 22,
+"status": 200
+},
+"Borough of Hightstown": {
+"code": "HI1169",
+"hits": [],
+"n_rows": 6,
+"status": 200
+},
+"Township of Hillsborough": {
+"code": "HI0602",
+"hits": [],
+"n_rows": 8,
+"status": 200
+},
+"Borough of Hillsdale": {
+"code": "HI1394",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Township of Hillside": {
+"code": "HI1422",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Ho-Ho-Kus": {
+"code": "HO0180",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"City of Hoboken": {
+"code": "HO0741",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Holland": {
+"code": "HO1127",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Holmdel": {
+"code": "HO0333",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Hopatcong": {
+"code": "HO0258",
+"hits": [
+{
+"ord": "Ord. No. 25-2026",
+"adopted": "2026-09-16",
+"subject": "Short-Term Rentals Amendment Ch 189",
+"new": false
+}
+],
+"n_rows": 13,
+"status": 200
+},
+"Township of Hope": {
+"code": "HO4092",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Hopewell": {
+"code": "HO4061",
+"hits": [],
+"n_rows": 23,
+"status": 200
+},
+"Borough of Hopewell": {
+"code": "HO4030",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Howell": {
+"code": "HO2064",
+"hits": [],
+"n_rows": 7,
+"status": 200
+},
+"Hudson County": {
+"code": "HU2724",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Independence": {
+"code": "IN0858",
+"hits": [],
+"n_rows": 6,
+"status": 200
+},
+"Borough of Interlaken": {
+"code": "IN4101",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Township of Irvington": {
+"code": "IR0792",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Island Heights": {
+"code": "IS0521",
+"hits": [],
+"n_rows": 15,
+"status": 200
+},
+"Township of Jackson": {
+"code": "JA0364",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Jamesburg": {
+"code": "JA4104",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Township of Jefferson": {
+"code": "JE0145",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of Keansburg": {
+"code": "KE4105",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Kearny": {
+"code": "KE0411",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Kenilworth": {
+"code": "KE0695",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Borough of Keyport": {
+"code": "KE3913",
+"hits": [],
+"n_rows": 19,
+"status": 200
+},
+"Township of Kingwood": {
+"code": "KI0708",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Borough of Kinnelon": {
+"code": "KI0423",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Knowlton": {
+"code": "KN1730",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Lacey": {
+"code": "LA0472",
+"hits": [],
+"n_rows": 13,
+"status": 200
+},
+"Township of Lafayette": {
+"code": "LA4083",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Lake Como": {
+"code": "LA4102",
+"hits": [],
+"n_rows": 11,
+"status": 200
+},
+"Borough of Lakehurst": {
+"code": "LA4045",
+"hits": [],
+"n_rows": 44,
+"status": 200
+},
+"Township of Lakewood": {
+"code": "LA4064",
+"hits": [],
+"n_rows": 10,
+"status": 200
+},
+"City of Lambertville": {
+"code": "LA4026",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Laurel Springs": {
+"code": "LA0432",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Lavallette": {
+"code": "LA0248",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Lawnside": {
+"code": "LA0603",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Lawrence": {
+"code": "LA1498",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Lebanon": {
+"code": "LE2241",
+"hits": [],
+"n_rows": 9,
+"status": 200
+},
+"Borough of Leonia": {
+"code": "LE0835",
+"hits": [],
+"n_rows": 26,
+"status": 200
+},
+"Township of Liberty": {
+"code": "LI0991",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Borough of Lincoln Park": {
+"code": "LI0914",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"City of Linden": {
+"code": "LI4062",
+"hits": [
+{
+"ord": "Ord. No. 70-49",
+"adopted": "2026-08-18",
+"subject": "Property Maintenance for Nonresidential Properties: Business Property Maintenance Code Amendment Ch 12 Art I",
+"new": false
+}
+],
+"n_rows": 51,
+"status": 200
+},
+"Borough of Lindenwold": {
+"code": "LI0801",
+"hits": [],
+"n_rows": 18,
+"status": 200
+},
+"City of Linwood": {
+"code": "LI0186",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Township of Little Egg Harbor": {
+"code": "LI2070",
+"hits": [],
+"n_rows": 9,
+"status": 200
+},
+"Township of Little Falls": {
+"code": "LI2066",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Little Ferry": {
+"code": "LI0718",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Borough of Little Silver": {
+"code": "LI4031",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Livingston": {
+"code": "LI1238",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Lodi": {
+"code": "LO0288",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Logan": {
+"code": "LO0702",
+"hits": [],
+"n_rows": 15,
+"status": 200
+},
+"Township of Long Beach": {
+"code": "LO1479",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"City of Long Branch": {
+"code": "LO1625",
+"hits": [],
+"n_rows": 7,
+"status": 200
+},
+"Township of Long Hill": {
+"code": "PA0262",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Longport": {
+"code": "LO0700",
+"hits": [],
+"n_rows": 16,
+"status": 200
+},
+"Township of Lopatcong": {
+"code": "LO0488",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Lower": {
+"code": "LO2036",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Lumberton": {
+"code": "LU1362",
+"hits": [],
+"n_rows": 11,
+"status": 200
+},
+"Township of Lyndhurst": {
+"code": "LY4106",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Borough of Madison": {
+"code": "MA0608",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Mahwah": {
+"code": "MA0529",
+"hits": [],
+"n_rows": 23,
+"status": 200
+},
+"Township of Manalapan": {
+"code": "MA0726",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Manasquan": {
+"code": "MA0368",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Manchester": {
+"code": "MA0531",
+"hits": [],
+"n_rows": 8,
+"status": 200
+},
+"Township of Mannington": {
+"code": "MA1835",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Mansfield": {
+"code": "MA2843",
+"hits": [],
+"n_rows": 9,
+"status": 200
+},
+"Borough of Mantoloking": {
+"code": "MA4063",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Township of Mantua": {
+"code": "MA0594",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Manville": {
+"code": "MA4094",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Maple Shade": {
+"code": "MA0445",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Maplewood": {
+"code": "MA1203",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Margate City": {
+"code": "MA0562",
+"hits": [],
+"n_rows": 13,
+"status": 200
+},
+"Township of Marlboro": {
+"code": "MA0373",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of Matawan": {
+"code": "MA1543",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Maurice River": {
+"code": "MA4032",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of Maywood": {
+"code": "MA0956",
+"hits": [],
+"n_rows": 10,
+"status": 200
+},
+"Township of Medford": {
+"code": "ME0295",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of Medford Lakes": {
+"code": "ME1961",
+"hits": [
+{
+"ord": "Ord. No. 734",
+"adopted": "2026-10-14",
+"subject": "Certificates of Change in Occupancy/Ownership; Fire Prevention Amendment; Sewers: Rates and Charges Amendment Ch 122 , Ch 190 Art ",
+"new": true
+}
+],
+"n_rows": 1,
+"status": 200
+},
+"Borough of Mendham": {
+"code": "ME0530",
+"hits": [],
+"n_rows": 27,
+"status": 200
+},
+"Township of Mendham": {
+"code": "ME2252",
+"hits": [],
+"n_rows": 11,
+"status": 200
+},
+"County of Mercer": {
+"code": "ME2189",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of Merchantville": {
+"code": "ME0068",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Metuchen": {
+"code": "ME1460",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Township of Middle": {
+"code": "MI1250",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Borough of Middlesex": {
+"code": "MI0188",
+"hits": [],
+"n_rows": 16,
+"status": 200
+},
+"Borough of Midland Park": {
+"code": "MI0485",
+"hits": [],
+"n_rows": 14,
+"status": 200
+},
+"Borough of Milford": {
+"code": "MI0903",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Millburn": {
+"code": "MI4080",
+"hits": [],
+"n_rows": 39,
+"status": 200
+},
+"Township of Millstone": {
+"code": "MI0357",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Borough of Millstone": {
+"code": "MI4042",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Milltown": {
+"code": "MI0642",
+"hits": [],
+"n_rows": 11,
+"status": 200
+},
+"City of Millville": {
+"code": "MI1908",
+"hits": [
+{
+"ord": "Ord. No. 64-2026",
+"adopted": "2026-09-01",
+"subject": "Appropriation (NCM) Res. No. 212-2026 pdf 2026-09-01 Authorizing Tax and Utility Adjustments (NCM) Res. No. 213-2026 pdf 2026-09-0",
+"new": false
+}
+],
+"n_rows": 9,
+"status": 200
+},
+"Township of Mine Hill": {
+"code": "MI3185",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"County of Monmouth": {
+"code": "MO4033",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Monmouth Beach": {
+"code": "MO3812",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Monroe": {
+"code": "MO0544",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Montague": {
+"code": "MO0624",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Montclair": {
+"code": "MO0769",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Montgomery": {
+"code": "MO4095",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Borough of Montvale": {
+"code": "MO0150",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Montville": {
+"code": "MO0752",
+"hits": [],
+"n_rows": 22,
+"status": 200
+},
+"Borough of Moonachie": {
+"code": "MO4066",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Township of Moorestown": {
+"code": "MO1116",
+"hits": [],
+"n_rows": 7,
+"status": 200
+},
+"Township of Morris": {
+"code": "MO0306",
+"hits": [],
+"n_rows": 10,
+"status": 200
+},
+"Borough of Morris Plains": {
+"code": "MO0731",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Morristown": {
+"code": "MO0747",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Borough of Mount Arlington": {
+"code": "MO1481",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Mount Ephraim": {
+"code": "MO0405",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Mount Holly": {
+"code": "MO1235",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Township of Mount Laurel": {
+"code": "MO0794",
+"hits": [],
+"n_rows": 6,
+"status": 200
+},
+"Township of Mount Olive": {
+"code": "MO0360",
+"hits": [],
+"n_rows": 12,
+"status": 200
+},
+"Borough of Mountain Lakes": {
+"code": "MO1514",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Township of Mullica": {
+"code": "MU0269",
+"hits": [],
+"n_rows": 7,
+"status": 200
+},
+"Township of Neptune": {
+"code": "NE0517",
+"hits": [],
+"n_rows": 27,
+"status": 200
+},
+"Borough of Neptune City": {
+"code": "NE0577",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Borough of Netcong": {
+"code": "NE0413",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Township of New Hanover": {
+"code": "NE1374",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Municipal Clerks of New Jersey Desk Reference": {
+"code": "MU4129",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"NJLM Ordinance and Shared Services Library": {
+"code": "NE3548",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of New Milford": {
+"code": "NE0287",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of New Providence": {
+"code": "NE1158",
+"hits": [],
+"n_rows": 8,
+"status": 200
+},
+"City of Newark": {
+"code": "NE4043",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Newfield": {
+"code": "NE0351",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Town of Newton": {
+"code": "NE2921",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of North Arlington": {
+"code": "NO0519",
+"hits": [],
+"n_rows": 7,
+"status": 200
+},
+"Township of North Brunswick": {
+"code": "NO0467",
+"hits": [],
+"n_rows": 13,
+"status": 200
+},
+"Borough of North Caldwell": {
+"code": "NO0390",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of North Haledon": {
+"code": "NO1017",
+"hits": [],
+"n_rows": 10,
+"status": 200
+},
+"Borough of North Plainfield": {
+"code": "NO4107",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"City of North Wildwood": {
+"code": "NO0238",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"City of Northfield": {
+"code": "NO0505",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Borough of Northvale": {
+"code": "NO0335",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Norwood": {
+"code": "NO1735",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Nutley": {
+"code": "NU0665",
+"hits": [],
+"n_rows": 16,
+"status": 200
+},
+"Borough of Oakland": {
+"code": "OA0088",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Oaklyn": {
+"code": "OA0494",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Ocean": {
+"code": "OC2941",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Ocean City": {
+"code": "OC4044",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Ocean Gate": {
+"code": "OC1114",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Oceanport": {
+"code": "OC0304",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Borough of Ogdensburg": {
+"code": "OG4109",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Township of Old Bridge": {
+"code": "OL0845",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Old Tappan": {
+"code": "OL1906",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Township of Oldmans": {
+"code": "OL1609",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Oradell": {
+"code": "OR1088",
+"hits": [],
+"n_rows": 19,
+"status": 200
+},
+"Orange Township": {
+"code": "OR0804",
+"hits": [],
+"n_rows": 20,
+"status": 200
+},
+"Township of Oxford": {
+"code": "OX0459",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Borough of Palisades Park": {
+"code": "PA1089",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Borough of Palmyra": {
+"code": "PA0254",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of Paramus": {
+"code": "PA1376",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Park Ridge": {
+"code": "PA0433",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Township of Parsippany-Troy Hills": {
+"code": "PA0882",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Passaic": {
+"code": "PA1001",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"City of Paterson": {
+"code": "PA1437",
+"hits": [],
+"n_rows": 9,
+"status": 200
+},
+"Borough of Paulsboro": {
+"code": "PA0266",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Borough of Peapack & Gladstone": {
+"code": "PE4110",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of Pemberton": {
+"code": "PE0435",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Pemberton": {
+"code": "PE0869",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of Pennington": {
+"code": "PE1744",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Penns Grove": {
+"code": "PE0949",
+"hits": [],
+"n_rows": 86,
+"status": 200
+},
+"Township of Pennsauken": {
+"code": "PE0635",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Pequannock": {
+"code": "PE0939",
+"hits": [],
+"n_rows": 14,
+"status": 200
+},
+"City of Perth Amboy": {
+"code": "PE0514",
+"hits": [],
+"n_rows": 7,
+"status": 200
+},
+"Town of Phillipsburg": {
+"code": "PH0098",
+"hits": [],
+"n_rows": 9,
+"status": 200
+},
+"Township of Pilesgrove": {
+"code": "PI0253",
+"hits": [],
+"n_rows": 19,
+"status": 200
+},
+"Borough of Pine Beach": {
+"code": "PI1165",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Borough of Pine Hill": {
+"code": "PI4111",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Piscataway": {
+"code": "PI0646",
+"hits": [],
+"n_rows": 8,
+"status": 200
+},
+"Borough of Pitman": {
+"code": "PI1553",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Township of Pittsgrove": {
+"code": "PI0863",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"City of Plainfield": {
+"code": "PL4085",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Plainsboro": {
+"code": "PL1612",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Pleasantville": {
+"code": "PL0754",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Plumsted": {
+"code": "PL4047",
+"hits": [],
+"n_rows": 17,
+"status": 200
+},
+"Township of Pohatcong": {
+"code": "PO0416",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Point Pleasant": {
+"code": "PO0252",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Point Pleasant Beach": {
+"code": "PO4112",
+"hits": [],
+"n_rows": 15,
+"status": 200
+},
+"Borough of Pompton Lakes": {
+"code": "PO0300",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Port Republic": {
+"code": "PO0875",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Municipality of Princeton": {
+"code": "PR4086",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Prospect Park": {
+"code": "PR0441",
+"hits": [],
+"n_rows": 71,
+"status": 200
+},
+"Township of Quinton": {
+"code": "QU1271",
+"hits": [],
+"n_rows": 9,
+"status": 200
+},
+"City of Rahway": {
+"code": "RA0816",
+"hits": [],
+"n_rows": 11,
+"status": 200
+},
+"Borough of Ramsey": {
+"code": "RA2820",
+"hits": [],
+"n_rows": 59,
+"status": 200
+},
+"Township of Raritan": {
+"code": "RA0805",
+"hits": [],
+"n_rows": 7,
+"status": 200
+},
+"Borough of Raritan": {
+"code": "RA0205",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Readington": {
+"code": "RE0849",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of Red Bank": {
+"code": "RE2655",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Borough of Ridgefield": {
+"code": "RI0243",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Ridgefield Park": {
+"code": "RI0926",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Village of Ridgewood": {
+"code": "RI1200",
+"hits": [],
+"n_rows": 24,
+"status": 200
+},
+"Borough of Ringwood": {
+"code": "RI4114",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of River Edge": {
+"code": "RI1557",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of River Vale": {
+"code": "RI0164",
+"hits": [
+{
+"ord": "Ord. No. 483-2026",
+"adopted": "2026-10-13",
+"subject": "Property Maintenance Amendment Ch 181",
+"new": true
+}
+],
+"n_rows": 21,
+"status": 200
+},
+"Borough of Riverdale": {
+"code": "RI0995",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Township of Riverside": {
+"code": "RI1446",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Riverside Sewerage Authority": {
+"code": "RI1638",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Riverton": {
+"code": "RI0487",
+"hits": [],
+"n_rows": 32,
+"status": 200
+},
+"Township of Robbinsville": {
+"code": "WA0755",
+"hits": [],
+"n_rows": 6,
+"status": 200
+},
+"Township of Rochelle Park": {
+"code": "RO0961",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Rockaway": {
+"code": "RO1087",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Township of Rockaway": {
+"code": "RO0312",
+"hits": [],
+"n_rows": 21,
+"status": 200
+},
+"Borough of Rockleigh": {
+"code": "RO0434",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Rocky Hill": {
+"code": "RO1951",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Borough of Roosevelt": {
+"code": "RO4034",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Roseland": {
+"code": "RO4067",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Roselle": {
+"code": "RO0497",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Borough of Roselle Park": {
+"code": "RO0437",
+"hits": [
+{
+"ord": "Ord. No. 2871",
+"adopted": "2026-10-01",
+"subject": "Rental Housing Amendment Ch 18",
+"new": true
+}
+],
+"n_rows": 31,
+"status": 200
+},
+"Township of Roxbury": {
+"code": "RO4096",
+"hits": [],
+"n_rows": 7,
+"status": 200
+},
+"Borough of Rumson": {
+"code": "RU4115",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Runnemede": {
+"code": "RU0329",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Rutherford": {
+"code": "RU0183",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Saddle Brook": {
+"code": "SA0582",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Saddle River": {
+"code": "SA0707",
+"hits": [],
+"n_rows": 17,
+"status": 200
+},
+"City of Salem": {
+"code": "SA1410",
+"hits": [],
+"n_rows": 12,
+"status": 200
+},
+"Township of Sandyston": {
+"code": "SA1004",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Scotch Plains": {
+"code": "SC0174",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Sea Bright": {
+"code": "SE1643",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Borough of Sea Girt": {
+"code": "SE0257",
+"hits": [],
+"n_rows": 18,
+"status": 200
+},
+"City of Sea Isle": {
+"code": "SE4116",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Seaside Heights": {
+"code": "SE1678",
+"hits": [],
+"n_rows": 11,
+"status": 200
+},
+"Borough of Seaside Park": {
+"code": "SE0265",
+"hits": [],
+"n_rows": 33,
+"status": 200
+},
+"Town of Secaucus": {
+"code": "SE0474",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Township of Shamong": {
+"code": "SH2016",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Ship Bottom": {
+"code": "SH4188",
+"hits": [],
+"n_rows": 16,
+"status": 200
+},
+"Borough of Shrewsbury": {
+"code": "SH0387",
+"hits": [],
+"n_rows": 14,
+"status": 200
+},
+"Borough of Somerdale": {
+"code": "SO0443",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Somers Point": {
+"code": "SO0221",
+"hits": [
+{
+"ord": "Ord. No. 22-2026",
+"adopted": "2026-09-10",
+"subject": "Littering and Property Maintenance: International Property Maintenance Code Amendment Ch 169 Art II",
+"new": false
+}
+],
+"n_rows": 8,
+"status": 200
+},
+"Borough of Somerville": {
+"code": "SO0564",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"City of South Amboy": {
+"code": "SO0670",
+"hits": [],
+"n_rows": 85,
+"status": 200
+},
+"Borough of South Bound Brook": {
+"code": "SO4087",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of South Hackensack": {
+"code": "SO0510",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of South Harrison": {
+"code": "SO1812",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of South Plainfield": {
+"code": "SO0812",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of South River": {
+"code": "SO0444",
+"hits": [],
+"n_rows": 7,
+"status": 200
+},
+"Borough of South Toms River": {
+"code": "SO4049",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Township of Southampton": {
+"code": "SO3594",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Sparta": {
+"code": "SP2716",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Borough of Spotswood": {
+"code": "SP1936",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of Spring Lake": {
+"code": "SP0178",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Borough of Spring Lake Heights": {
+"code": "SP0147",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Township of Springfield": {
+"code": "SP1128",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Stafford": {
+"code": "ST0825",
+"hits": [],
+"n_rows": 28,
+"status": 200
+},
+"Borough of Stanhope": {
+"code": "ST0538",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Stillwater": {
+"code": "ST0862",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Stone Harbor": {
+"code": "ST2163",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Summit": {
+"code": "SU4097",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Surf City": {
+"code": "SU4035",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Borough of Sussex": {
+"code": "SU4068",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of Swedesboro": {
+"code": "SW0669",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Tabernacle": {
+"code": "TA4117",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Teaneck": {
+"code": "TE0774",
+"hits": [],
+"n_rows": 10,
+"status": 200
+},
+"Borough of Tenafly": {
+"code": "TE0169",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Teterboro": {
+"code": "TE1761",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Tinton Falls": {
+"code": "TI0772",
+"hits": [
+{
+"ord": "Ord. No. 2026-1551",
+"adopted": "2026-09-01",
+"subject": "Short-Term Rentals",
+"new": false
+}
+],
+"n_rows": 4,
+"status": 200
+},
+"Township of Toms River": {
+"code": "DO0275",
+"hits": [],
+"n_rows": 9,
+"status": 200
+},
+"Borough of Totowa": {
+"code": "TO0453",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Trenton": {
+"code": "TR0722",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of Tuckerton": {
+"code": "TU0477",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Union": {
+"code": "UN1023",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Union Beach": {
+"code": "UN4050",
+"hits": [],
+"n_rows": 20,
+"status": 200
+},
+"Union City": {
+"code": "UN2203",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Upper": {
+"code": "UP4118",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Township of Upper Deerfield": {
+"code": "UP0623",
+"hits": [
+{
+"ord": "Ord. No. 892",
+"adopted": "2026-09-17",
+"subject": "Property Maintenance: Inspection and Registration of Property Amendment Ch 303 Art II",
+"new": true
+}
+],
+"n_rows": 22,
+"status": 200
+},
+"Township of Upper Freehold": {
+"code": "UP0585",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Upper Saddle River": {
+"code": "UP0941",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Ventnor City": {
+"code": "VE0654",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Township of Vernon": {
+"code": "VE0479",
+"hits": [
+{
+"ord": "Ord. No. 26-19",
+"adopted": "2026-09-28",
+"subject": "Regulating and Prohibiting the Rental of Private Residential Swimming Pools",
+"new": true
+}
+],
+"n_rows": 13,
+"status": 200
+},
+"Township of Verona": {
+"code": "VE0815",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Victory Gardens": {
+"code": "VI4119",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Vineland": {
+"code": "VI0225",
+"hits": [],
+"n_rows": 12,
+"status": 200
+},
+"Borough of Waldwick": {
+"code": "WA0296",
+"hits": [],
+"n_rows": 9,
+"status": 200
+},
+"Township of Wall": {
+"code": "WA1959",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Wallington": {
+"code": "WA1327",
+"hits": [],
+"n_rows": 16,
+"status": 200
+},
+"Borough of Wanaque": {
+"code": "WA0388",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Township of Wantage": {
+"code": "WA4089",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Warren": {
+"code": "WA4051",
+"hits": [],
+"n_rows": 10,
+"status": 200
+},
+"Township of Washington": {
+"code": "WA0680",
+"hits": [],
+"n_rows": 13,
+"status": 200
+},
+"Borough of Washington": {
+"code": "WA0483",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Watchung": {
+"code": "WA0392",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Waterford": {
+"code": "WA0490",
+"hits": [],
+"n_rows": 13,
+"status": 200
+},
+"Township of Wayne": {
+"code": "WA0473",
+"hits": [
+{
+"ord": "Ord. No. 59-2026",
+"adopted": "2026-09-16",
+"subject": "Acknowledging the Expiration of the Affordable Housing Contols of the Forty-Two Deed Restricted Units Located at 650 NJ-23",
+"new": false
+}
+],
+"n_rows": 21,
+"status": 200
+},
+"Township of Weehawken": {
+"code": "WE4065",
+"hits": [],
+"n_rows": 9,
+"status": 200
+},
+"Borough of Wenonah": {
+"code": "WE0212",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of West Amwell": {
+"code": "WE0827",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of West Caldwell": {
+"code": "WE0897",
+"hits": [],
+"n_rows": 13,
+"status": 200
+},
+"Borough of West Cape May": {
+"code": "WE4103",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Township of West Deptford": {
+"code": "WE0745",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of West Long Branch": {
+"code": "WE4027",
+"hits": [],
+"n_rows": 15,
+"status": 200
+},
+"Township of West Milford": {
+"code": "WE2651",
+"hits": [],
+"n_rows": 24,
+"status": 200
+},
+"Town of West New York": {
+"code": "WE0486",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of West Orange": {
+"code": "WE2734",
+"hits": [],
+"n_rows": 9,
+"status": 200
+},
+"Borough of West Wildwood": {
+"code": "WE4275",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of West Windsor": {
+"code": "WE1666",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Township of Westampton": {
+"code": "WE0355",
+"hits": [
+{
+"ord": "Ord. No. 11-2026",
+"adopted": "2026-09-01",
+"subject": "Parental Responsibility Amendment Ch 171",
+"new": false
+}
+],
+"n_rows": 7,
+"status": 200
+},
+"Town of Westfield": {
+"code": "WE3973",
+"hits": [],
+"n_rows": 6,
+"status": 200
+},
+"Borough of Westville": {
+"code": "WE0471",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Westwood": {
+"code": "WE0157",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Township of Weymouth": {
+"code": "WE1472",
+"hits": [],
+"n_rows": 7,
+"status": 200
+},
+"Borough of Wharton": {
+"code": "WH2739",
+"hits": [],
+"n_rows": 20,
+"status": 200
+},
+"Township of White": {
+"code": "WH0556",
+"hits": [],
+"n_rows": 14,
+"status": 200
+},
+"City of Wildwood": {
+"code": "WI2993",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Borough of Wildwood Crest": {
+"code": "WI0226",
+"hits": [
+{
+"ord": "Ord. No. 1497",
+"adopted": "2026-09-03",
+"subject": "Trailers, Temporary Dwellings and Structures, Boat Storage: Trailers, Tents and Temporary Dwellings Amendment Ch 75 Art I",
+"new": false
+}
+],
+"n_rows": 12,
+"status": 200
+},
+"Township of Willingboro": {
+"code": "WI3070",
+"hits": [],
+"n_rows": 19,
+"status": 200
+},
+"Township of Winslow": {
+"code": "WI0339",
+"hits": [],
+"n_rows": 8,
+"status": 200
+},
+"Borough of Wood-Ridge": {
+"code": "WO1036",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Woodbine": {
+"code": "WO4121",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Woodbridge": {
+"code": "WO0861",
+"hits": [],
+"n_rows": 11,
+"status": 200
+},
+"Borough of Woodbury Heights": {
+"code": "WO0450",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Woodcliff Lake": {
+"code": "WO0158",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Woodland Park": {
+"code": "WO4046",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Borough of Woodlynne": {
+"code": "WO0631",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Woodstown": {
+"code": "WO0363",
+"hits": [],
+"n_rows": 10,
+"status": 200
+},
+"Township of Woolwich": {
+"code": "WO1602",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Wrightstown": {
+"code": "WR1798",
+"hits": [],
+"n_rows": 6,
+"status": 200
+},
+"Township of Wyckoff": {
+"code": "WY0919",
+"hits": [],
+"n_rows": 0,
+"status": 200
 }
 }
