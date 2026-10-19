@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-10-12-ai-search-visibility.md|50172|20261013045831 -->
+<!-- reflect-artifact: 2026-10-19-nj-hvac-plumbing.md|19299|20261019112613 -->
 ## Lessons (newest first)
 - [les-00007] helpful=0 harmful=0 seen=2026-10-13 [2026-10-13] Attach a dated, hand-runnable falsifier to every "gap" claim by reporting the measured null for the headline tactic (e.g. "6 of 6 llms.txt sites unnamed") beside the one path that did produce results (e.g. "4 of 4 namings came via third-party directories"), and tie both to a dated kill check (2026-10-24) and a named test of the recommendation (a free page opening meetings), so the verdict is a measured, refutable local finding instead of a restated vendor claim.
 - [les-00006] helpful=0 harmful=0 seen=2026-10-10 [2026-10-10] Make every internal "do not use" and unratified figure visible in-line with a tag at the point of use: this artifact keeps unratified prices off prospect-facing text ("Run from $900/mo" and "Week One" are "unratified. They stay out of every prospect-facing sentence"), and marks the T4 release-defect stat "single-source vendor, not for use on a call" and the MBA bank-cost figures "Never present them to a broker as *their* cost". So for any number or offer a later reader could lift into outreach, attach a use-restriction (prospect-safe vs internal-only, plus who the data describes) next to the number itself, not just in the VERIFY header.
