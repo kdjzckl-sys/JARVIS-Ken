@@ -6931,7 +6931,7 @@
       "id": "engel-volkers-hoboken-jersey-city",
       "title": "Engel & Volkers Hoboken / Jersey City",
       "subtitle": "Lisa Troyano-Ascolese Â· Owner / Licensed Partner / Broker of Record",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -6939,8 +6939,8 @@
       "priority": null,
       "qual": {
         "fit": 50,
-        "intent": 0,
-        "score": 50,
+        "intent": 7,
+        "score": 57,
         "band": "warm",
         "checklist": {
           "budget": false,
@@ -6955,9 +6955,9 @@
         "email": "lisa.troyano@evrealestate.com",
         "linkedin": "https://www.linkedin.com/in/lisa-troyano-ascolese-531ab89/"
       },
-      "notes": "TOP same-day W2 target. Hoboken + JC + Gold Coast coverage. Sole owner. Â· Signal: Brand relaunched under new leadership 2025; new JC office opening 2026 = back-office rebuild window Â· BMW fit 5 / signal 5 / reach 5 Â· Hoboken, NJ",
+      "notes": "TOP same-day W2 target. Hoboken + JC + Gold Coast coverage. Sole owner. Â· Signal: Brand relaunched under new leadership 2025; new JC office opening 2026 = back-office rebuild window Â· BMW fit 5 / signal 5 / reach 5 Â· Hoboken, NJ \n\n10/19 - Called gk already knew i was a salesperson \n",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-10-19"
     },
     {
       "id": "team-francesco-christies-international-real-estate-group-hob",
@@ -16844,7 +16844,7 @@
       "id": "henry-j-austin-health-center",
       "title": "Henry J. Austin Health Center",
       "subtitle": "Nora Brown Â· Director of Patient Access",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -16852,8 +16852,8 @@
       "priority": null,
       "qual": {
         "fit": 50,
-        "intent": 0,
-        "score": 50,
+        "intent": 10,
+        "score": 60,
         "band": "warm",
         "checklist": {
           "budget": false,
@@ -16867,15 +16867,15 @@
       "channels": {
         "email": "first.last@henryjaustin.org"
       },
-      "notes": "Primary DM for the wedge. Secondary contacts: Jennifer Valentin (Director of Operations); Sehrish Mazhar MHA (Director of Finance & Revenue Cycle) for Appeal Engine expansion; Merkle Cherry (COO) for budget escalation. CEO Charles L. Davis II. Â· Signal: 16 open jobs incl. Call Center Patient Service Rep with explicit appointment-scheduling automation duty (May 2026) Â· src: henryjaustin.org careers / ZipRecruiter / Workable Â· BMW fit 5 / signal 5 / reach 5 Â· Trenton, NJ",
+      "notes": "Primary DM for the wedge. Secondary contacts: Jennifer Valentin (Director of Operations); Sehrish Mazhar MHA (Director of Finance & Revenue Cycle) for Appeal Engine expansion; Merkle Cherry (COO) for budget escalation. CEO Charles L. Davis II. Â· Signal: 16 open jobs incl. Call Center Patient Service Rep with explicit appointment-scheduling automation duty (May 2026) Â· src: henryjaustin.org careers / ZipRecruiter / Workable Â· BMW fit 5 / signal 5 / reach 5 Â· Trenton, NJ \n\n10/19-Email them ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-10-19"
     },
     {
       "id": "zufall-health-center",
       "title": "Zufall Health Center",
       "subtitle": "Annette Gonzalez DHA MPA Â· Chief Operating Officer",
-      "stage": "sourced",
+      "stage": "contacted",
       "acv": null,
       "next_action": "Work / contact",
       "next_touch": "",
@@ -16883,8 +16883,8 @@
       "priority": null,
       "qual": {
         "fit": 48,
-        "intent": 0,
-        "score": 48,
+        "intent": 10,
+        "score": 58,
         "band": "warm",
         "checklist": {
           "budget": false,
@@ -16899,9 +16899,9 @@
         "email": "first.last@zufallhealth.org",
         "linkedin": "https://www.linkedin.com/in/annette-gonzalez-dha-mpa-62372415/"
       },
-      "notes": "Gonzalez has bought volume-driven ops tooling at H+H scale before. Verified primary contact. CEO Fran Palm (also serving as CFO since 2024 Ã¢â‚¬â€ finance attention is split, ops DM owns the call). Â· Signal: 45+ Glassdoor / 61+ ZipRecruiter open positions incl. Patient Rep and Call Center Rep roles. New COO joined May 2023 from NYC Health+Hospitals managing 47 practices (May 2026) Â· src: Glassdoor / ZipRecruiter / zufallhealth.org press release Â· BMW fit 5 / signal 5 / reach 4 Â· Dover, NJ",
+      "notes": "Gonzalez has bought volume-driven ops tooling at H+H scale before. Verified primary contact. CEO Fran Palm (also serving as CFO since 2024 Ã¢â‚¬â€ finance attention is split, ops DM owns the call). Â· Signal: 45+ Glassdoor / 61+ ZipRecruiter open positions incl. Patient Rep and Call Center Rep roles. New COO joined May 2023 from NYC Health+Hospitals managing 47 practices (May 2026) Â· src: Glassdoor / ZipRecruiter / zufallhealth.org press release Â· BMW fit 5 / signal 5 / reach 4 Â· Dover, NJ\n\n10/19- got transferred to the Dover HR, no one is picking up ",
       "created": "2026-06-30",
-      "updated": "2026-06-30"
+      "updated": "2026-10-19"
     },
     {
       "id": "newark-community-health-centers-inc",
