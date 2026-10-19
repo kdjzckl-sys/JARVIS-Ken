@@ -1,38 +1,38 @@
-# Markets read — 2026-10-19 close
+# Markets read — 2026-10-19 post-close
 
-_As of 16:17 ET._
+_As of 17:31 ET._
 
----
+**Fed-meeting odds (FOMC engine DOWN — fallback page snapshot 2026-10-18 17:15 ET, fomc-dashboard-sigma.vercel.app/fed):**
+- Oct 28, 2026: hike 16% / hold 84% / cut 0% this meeting; cumulative vs 3.50–4.00% range: higher 16%
+- Dec 9, 2026: hike 90.2% / hold 9.8% / cut 0% this meeting; cumulative vs 3.50–4.00% range: higher 90.2%
+- Jan 27, 2027: hike 35.8% / hold 64.2% / cut 0% this meeting; cumulative higher 35.8%
+- Mar 17, 2027: hike 66.4% / hold 33.6% / cut 0% this meeting; cumulative higher 66.4%
 
-**Fed-meeting odds** (ENGINE DOWN — fallback snapshot fomc-dashboard-sigma.vercel.app/fed, engine run 2026-10-18 17:15 ET, page rendered 2026-10-19 20:18 UTC):
-- **Oct 28 FOMC:** hike 16% / hold 84% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 16% (SOFR options nearest window P(hike) 93.0% — covers Dec 9, not Oct-specific; futures/options gap >70pp — note ordered-logit model forecasts Oct 28 hike 81.7% vs ZQ 16%, a 65pp model/market divergence; Warsh's stated hold preference is what the market is pricing)
-- **Dec 9 FOMC:** hike 90% / hold 10% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 91.8% (SOFR options Dec-16 window: 93.9% — 2.1pp gap, within threshold)
-- **Jan 27, 2027 FOMC:** hike 36% / hold 64% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 94.7% (SOFR options Mar-17 window: 88.0% — 6.7pp gap)
-- **Mar 17, 2027 FOMC:** hike 66% / hold 34% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 99.2% (SOFR options Jun-16 window: 84.5% — **14.7pp gap**, futures/options diverge beyond 10pp threshold at far tenors)
+_Note: fomc-dashboard model reaction function contradicts ZQ futures on Oct 28 — model 81.7% hike vs futures 16% (65pp gap). Page states model walk-forward record trails the market-implied baseline; ZQ futures path is source of record. No SOFR options cross-check available (engine down)._
 
 ---
 
 ## Tape
 
-Tech bounced hard from its worst week since late June on a single macro catalyst: Trump waived Graham Act tariffs on Russian oil buyers, sending WTI down 3.7% from Friday's $101.41 to ~$97.70. That snapped the acute re-inflation feedback loop that had been grinding semis lower for eight straight sessions (SOX worst streak since 2008). S&P 500 ~7,692 (+0.43%), Nasdaq ~26,430 (+1.11%), Dow slightly lower — a clean tech-leads/value-lags split. But the structural rate regime didn't move: 10Y ~5.09% unchanged, Dec 9 hike still 90% priced. Today's bounce is positioning relief and oil-driven inflation reprieve, not a regime reversal. Wednesday's META capex guide is the real test.
+Monday delivered the calendar-demanded bounce off the worst week since late June (NDX −4.5% last week, largest hedge-fund tech unwind on record per Goldman). The proximate catalyst was Trump signing the Graham Act, which included a Russian oil waiver — WTI −3.7% to ~$97.70, pulling the energy-inflation tail back from the $100+ danger zone for at least one session. Nasdaq +1.11% led; Dow −0.07% and VIX −7.75% to 18.44 read as selective, not euphoric, risk-on. The AI-financing crack (CRWV CDS 1000–1200 bps, VRT/ANET −6–7% last week) is not structurally resolved — this is earnings-season positioning ahead of META/TSLA Wednesday. No major AH prints tonight; the tape hands off to SpaceX and NFLX Tuesday, then the week's real binary: META capex guide Wednesday AH.
 
 ## Moves that matter
 
-- **S&P 500** ~7,692 (+0.43%): rebounding from 7,659 Friday close. Still ~1.6% below 7,818 ATH set in early October. Breadth narrow — Nasdaq and a handful of semis carrying the tape. (CNBC live blog via WebSearch, accessed 16:17 ET)
-- **Nasdaq** ~26,430 (+1.11%): SOX 8-session losing streak likely halted today, AMD anchored from open. Still off ~4.5% week-over-week from prior Friday. Watch whether this holds overnight before calling the reversal.
-- **WTI crude** ~$97.70 (−3.7% from $101.41 Fri): Graham Act Russian-oil waiver is the catalyst (FXStreet, accessed 16:17 ET). Brent pulling back to ~$107-108 from $109.86 Friday. WTI back below $100 materially reduces the October CPI energy-component fuse. If this holds through the Nov CPI print, it takes Dec 9 hike odds off their 90% ceiling.
-- **10Y Treasury** ~5.09% est. (intraday range 5.08–5.11%, unconfirmed EOD settlement — WebSearch, 16:17 ET): no relief on the long end despite oil relief. Tells you the 5%+ regime is priced off cumulative fiscal + rate path, not oil alone. 2Y ~4.74% (Friday close; no material move today). 2s10s: 5.09 − 4.74 = **+35bps**, bear-steepener intact.
-- **Gold** ~$4,175 (WebSearch intraday, accessed 16:17 ET): pulling back from ~$4,216 Friday and $4,320+ recent range. Risk-on unwind of panic-hedge bid; real-yield compression easing as rate path stays hot.
-- **DXY** ~101.8 (WebSearch, accessed 16:17 ET): holding the 18-month-high zone from last week; dollar hasn't softened meaningfully despite the oil drop.
+- **AMZN** $262.45 (+4.98%): Morgan Stanley top-pick upgrade drove the largest single-stock NDX contribution of the session; reloads the hyperscaler capex narrative ahead of Oct 30 AH earnings. (Yahoo Finance, 17:31 ET Oct 19)
+- **NVDA** $217.09 (+1.38%) / **INTC** +2.43%: chips bounced, SOX 8-session losing streak (worst since 2008) likely halted; CRWV flat at ~$61 (−0.44%) after −25% last week — AI-financing stress paused, not cleared. (Yahoo Finance, 17:31 ET Oct 19)
+- **WTI** $98.24 (Yahoo Finance Dec-26 contract, 17:31 ET) / **Brent** ~$108–109 (Reuters reports): Graham Act Russian-oil waiver took WTI −3.7% from the $101–102 intraday range. Iran structural floor + Saudi breakeven ~$80–84 (IMF Apr-26) make this a one-session relief, not a trend reversal.
+- **10Y UST** 5.15% / **2Y** 4.77% / **2s10s** = 5.15 − 4.77 = **+38 bps** bear steepener (Treasury.gov H.15 par yield, Oct 19 close; intraday close-time ticker showed 5.09% per 16:17 state read). Long end flat-to-up with oil falling — market treating the Graham Act waiver as temporary.
+- **VIX** 18.44 (−7.75%): fear unwind into earnings week, still elevated vs summer 14s. Risk is pinned on META capex, not macro.
+- **Storage** WDC +6.09%, SNDK +5.53% (S&P top 2 gainers, MarketScreener Oct 19): HBM/storage demand signal confirmed; not a macro statement.
 
 ## AI-infra basket
 
-Silicon recovery day. AMD led from open (+3.5%+ midday, likely closed near that level), NVDA partial bounce from last week's rout — the 8-session SOX selloff was the most acute overextension signal, and WTI relief gave semis the excuse to snapback. Power/grid names (VST, CEG, TLN) face a mixed signal: the nuclear/AI-power thesis is structurally intact but WTI −3.7% trims the near-term energy-price premium that had been elevating forward power pricing. GEV holding above $1,000; no new fundamental catalyst today. Networking/interconnect (ANET, VRT) still slower to recover — CoreWeave bond-collateral credit scare (CDS 1000-1200bps) stays unresolved and caps the multiple on capex-beneficiary names. CRWV AI-financing stress is the sector's background overhang regardless of today's bounce.
+Chips bounced (NVDA +1.38%, INTC +2.43%) and storage led (WDC +6.09%), but CRWV flat at $61 is the tell — AI-financing stress is in holding pattern, not resolved. AMZN's +4.98% on the Morgan Stanley upgrade reloads the hyperscaler narrative. Power/grid names (GEV, VST, CEG) had no confirmed data today; the oil drop likely compressed the nuclear-power relative premium that built over the last month. The basket's fulcrum is Wednesday AH: META confirms AI capex commitment → break the financing-stress narrative, CRWV/VRT/ANET rip 5–8%; META signals plateau or FCF-first → retest last week's lows.
 
 ## Deals & IPOs
 
-Nothing material on the M&A tape today. Corporate bandwidth consumed by earnings season — TSLA, META, IBM report Wednesday after close. Any deal activity this week will likely be announced around earnings results. Watch for hyperscaler capex announcements as embedded deal signals.
+Nscale preparing ~$30B IPO; investors pushing for ~$15B valuation (MarketScreener Oct 19 — unverified). Truist sold $7.7B in unsecured consumer loans to Carlyle Group. No major M&A confirmed today. Tonight's prints (ZION, STLD, WRB) are not market-movers. Calendar: GM earnings pre-open Tue; SpaceX SPCX + NFLX AH Tue; META + TSLA AH Wed.
 
 ## The sensitivity
 
-META capex guidance Wednesday after close. A raise to $65B+ FY2026 → AI buildout thesis reaffirmed → ANET, VRT, NVDA, CRDO extend recovery, CRWV credit scare partially defused. A hold or cut to $55B− → AI-financing crack gets empirical confirmation from the hyperscaler most committed to infrastructure → ANET/VRT −5-8%, CRWV CDS widens further, the whole basket re-legs down. Today's +1.1% Nasdaq move is borrowed against Wednesday evening.
+META capex guide (Wednesday AH): guide up or hold → CRWV/VRT/ANET +5–8%, AI-financing stress narrative broken; signal plateau or FCF-first → CRWV is the detonation point, retest of last week's lows. Magnitude: hyperscaler capex guidance revisions historically move the AI-infra basket ±4–6% per 10% capex change.
