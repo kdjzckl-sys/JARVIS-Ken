@@ -1,9 +1,16 @@
 # Unity Trendsetters: LinkedIn company page kit
 
-Status 2026-10-19: NOT created. The Chrome extension shows zero connected browsers, and the CDP
-profile route was denied by the permission classifier. Kenneth's call (10-19): **this is the page for
-every chapter, so Seton Hall stays off it.** The Seton Hall chapter gets mentioned in posts, not in
-the page identity.
+**LIVE 2026-10-19: https://www.linkedin.com/company/unity-trendsetters/ (org id 146749620).** It was
+created via Claude-in-Chrome under Kenneth's LinkedIn as the sole admin, with every field below. The
+logo, cover, tagline, About and founded year are verified in the member view. Kenneth ticked the
+authorized-representative attestation (his answer: "Tick it and publish"). Location is left blank on purpose.
+Kenneth's call (10-19): **this is the page for every chapter, so Seton Hall stays off it.** The
+Seton Hall chapter gets mentioned in posts, not in the page identity.
+
+Gotchas: the first Save on a brand-new page fails with "Another admin is trying to make changes".
+That's a stale version from creation, so discard, reload the edit page and re-enter. The cover file input
+(`org-admin-background-image-single-file-input`) only exists after clicking "Add cover image";
+`file_upload` to it works and no native dialog shows.
 
 Create at linkedin.com/company/setup/new, then choose **Company**.
 
