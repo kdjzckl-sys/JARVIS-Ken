@@ -70,7 +70,12 @@ WARM_LIST = REPO / "areas" / "primerica" / "warm-list.json"
 # address is sendable only with POSITIVE verification from one of:
 ROUTING = REPO / "areas" / "auctus" / "bmw" / "outbound.json"       # dyno: lead routed to cruise, email check pass
 SIDECAR = REPO / "areas" / "auctus" / "enrich" / "channels.json"    # bosch: email entry confidence == "verified"
-_TEMPLATE_MARKERS = re.compile(r"[{}\[\]<>]|\b(?:first|last|firstname|lastname|fname|lname|name)\b", re.I)
+# Run-together placeholders ("firstinitiallastname@", "firstname.last@") have no
+# word boundary inside them, so the \b list alone let 6 of them into the verified
+# set (TORQUE, 2026-10-19). Match the concatenated forms as substrings too.
+_TEMPLATE_MARKERS = re.compile(
+    r"[{}\[\]<>]|\b(?:first|last|firstname|lastname|fname|lname|name)\b"
+    r"|first_?(?:initial|name)|last_?(?:initial|name)|first[._-]?last", re.I)
 
 # Provenance is PER LANE, and the lanes read different stores.
 #

@@ -27,6 +27,10 @@ class Provenance(unittest.TestCase):
             {"id": "routed-ok", "channels": {"email": "Dana@RoutedFirm.com"},
              "notes": "also try boss@routedfirm.com"},
             {"id": "routed-template", "channels": {"email": "first.last@templatefirm.com"}},
+            {"id": "routed-runtogether", "channels": {"email": "firstinitiallastname@runfirm.com"}},
+            {"id": "routed-firstname", "channels": {"email": "firstname@namefirm.com"}},
+            {"id": "routed-underscore", "channels": {"email": "first_last@underfirm.com"}},
+            {"id": "routed-real-first", "channels": {"email": "firstclass@realfirm.com"}},
             {"id": "not-routed", "channels": {"email": "owner@unrouted.com"}},
             {"id": "notes-only", "channels": {}, "notes": "guessed jane.doe@notes.com"},
             {"id": "email-failed", "channels": {"email": "sam@failed.com"}},
@@ -34,6 +38,10 @@ class Provenance(unittest.TestCase):
         g.ROUTING.write_text(json.dumps({"per_lead": [
             {"lead_id": "routed-ok", "verified": True, "channels": ["cruise"], "checks": {"email": "pass"}},
             {"lead_id": "routed-template", "verified": True, "channels": ["cruise"], "checks": {"email": "pass"}},
+            {"lead_id": "routed-runtogether", "verified": True, "channels": ["cruise"], "checks": {"email": "pass"}},
+            {"lead_id": "routed-firstname", "verified": True, "channels": ["cruise"], "checks": {"email": "pass"}},
+            {"lead_id": "routed-underscore", "verified": True, "channels": ["cruise"], "checks": {"email": "pass"}},
+            {"lead_id": "routed-real-first", "verified": True, "channels": ["cruise"], "checks": {"email": "pass"}},
             {"lead_id": "email-failed", "verified": True, "channels": ["apex"], "checks": {"email": "fail"}},
         ]}), encoding="utf-8")
         g.SIDECAR.write_text(json.dumps({"leads": {
@@ -49,6 +57,10 @@ class Provenance(unittest.TestCase):
         got = g.load_verified_recipients("auctus")
         self.assertIn("dana@routedfirm.com", got, "dyno-routed lead's own email field passes")
         self.assertIn("pat@verifiedfirm.com", got, "bosch 'verified' passes")
+        self.assertIn("firstclass@realfirm.com", got, "a real local-part that starts with 'first' still passes")
+        self.assertNotIn("firstinitiallastname@runfirm.com", got, "run-together placeholder is never provenance")
+        self.assertNotIn("firstname@namefirm.com", got, "'firstname' placeholder is never provenance")
+        self.assertNotIn("first_last@underfirm.com", got, "underscore placeholder is never provenance")
         for bad, why in [
             ("boss@routedfirm.com", "an address in notes is never provenance"),
             ("first.last@templatefirm.com", "a template local-part is never provenance"),
