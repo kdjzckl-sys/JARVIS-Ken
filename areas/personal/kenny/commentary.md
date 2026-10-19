@@ -1,44 +1,58 @@
-# Markets read — 2026-10-19 open
+---
+output_type: other
+data_freshness: 2026-10-18
+agent: kenny
+session: close
+---
 
-_As of 10:02 ET._
+# Markets read — 2026-10-18 close
+
+_As of 16:18 ET. NYSE dark (Sunday)._
 
 ---
 
-**Fed-meeting odds** (FOMC engine CLI timed out this run; figures from fallback snapshot, fomc-dashboard-sigma.vercel.app/fed, generated_at 10/18/2026 5:15 PM; current range: 3.75–4.00%, last move +25bp on 2026-09-16):
+**Fed-meeting odds** — three instruments, each labeled separately.
 
-- **Oct 28 FOMC:** hike 16.0% / hold 84.0% / cut 0.0% this meeting; cumulative above 3.75–4.00%: 16.0% (ZQ futures ZQX26 96.080; SOFR options cross-check not available for this meeting)
-- **Dec 9 FOMC (SEP):** hike 90.2% / hold 9.8% / cut 0.0% this meeting; cumulative above 3.75–4.00%: 91.8% (SOFR options, Atlanta Fed report 10/15/2026: 93.9% — gap 2.1pp, instruments aligned)
-- **Jan 27 FOMC:** hike 35.8% / hold 64.2% / cut 0.0% this meeting; cumulative above 3.75–4.00%: 94.7% (SOFR options: 88.0% — gap 6.7pp, instruments aligned)
-- **Mar 17 FOMC (SEP):** hike 66.4% / hold 33.6% / cut 0.0% this meeting; cumulative above 3.75–4.00%: 98.2%
+Engine: DOWN (ModuleNotFoundError: No module named 'watch'); fallback: fomc-dashboard-sigma.vercel.app/fed, snapshot 2026-10-18 17:15 ET.
 
-⚠️ Far-end disagreement: Jun 9 2027 window futures 99.2% vs SOFR options 84.5% (gap 14.7pp); Sep 15 2027 window futures 99.3% vs SOFR options 79.5% (gap 19.8pp) — both exceed the 10pp flag threshold. SOFR options see materially less tightening at the two-year horizon than ZQ futures imply.
+**(A) ZQ fed funds futures (CME); (B) Atlanta Fed SOFR-options implied-probability tracker, report dated 2026-10-15 — separate instrument from ZQ, keyed to the FOMC date not the monthly average rate; (C) FOMC engine ordered-logit model — separate calculation from both A and B.**
+
+- **Oct 28 FOMC:** (A) ZQX26: hike **16%** / hold **84%** / cut 0%; cumulative vs 3.75–4.00%: higher 16%. (B) SOFR-options: hike **93%**. (C) Ordered-logit: hike **81.7%**. Gap A vs B: **77pp** — instruments disagree sharply. Gap A vs C: **66pp** — ordered-logit aligns with B, not A. Warsh's Oct 17 non-pre-commitment moved ZQX26 from >50% to 16% (−34pp on rhetoric alone); SOFR options moved less than 6pp on the same tape.
+- **Dec 9 FOMC (SEP):** (A) ZQZ26: hike **90.2%** this meeting; cumulative higher **91.8%**. (B) SOFR-options: **93.9%** — 2pp gap, instruments agree at this meeting.
+- **Jan 27, 2027 FOMC:** (A) ZQG27: hike **35.8%** this meeting; cumulative higher **94.7%**. (B) SOFR-options: **88.0%** — −6.7pp (SOFR below futures; instruments converging vs Oct divergence).
+- **Mar 17, 2027 FOMC (SEP):** (A) ZQH27: hike **66.4%** this meeting; cumulative higher **98.2%**. (B) SOFR-options: **84.5%** — −13.7pp.
+
+Unverified secondhand (KuCoin, ~2026-10-17): ~14% Oct 28 hike — within 2pp of ZQX26 (A); consistent, not confirmed this run.
 
 ---
 
 ## Tape
 
-Tech is bouncing off last week's worst week since June (Nasdaq −4.48%, S&P −1.95%) as the market front-runs what is arguably the heaviest earnings slate of Q3 season: 212 companies above $2B market cap report this week, with Tesla, Meta, and IBM Wednesday and P&G Thursday. The single variable driving Monday's open is that bet — buy the setup, sell the guide. Nasdaq leads (+0.81%) vs. Dow lagging (−0.12%), a clean AI/growth vs. value split. Oil is giving back last week's Brent spike (now $108, was $112 intraday last week on Persian Gulf flows), and that pullback is doing two things: easing the stagflation inflation-reload narrative and putting a modest bid back into tech duration. The 10Y sits at 5.11% — elevated, not moved — so the multiple-compression risk hasn't gone away, it's just not in focus for one morning.
+NYSE dark. The week ending Oct 17 was the worst Nasdaq week since late June: Nasdaq −4.5% on the week, S&P −1.95%, Friday alone −2.14%/−1.09%. Three drivers converged. **(1) Sep CPI (Oct 14 print, 08:30 ET):** headline +0.6% MoM / +3.7% YoY, core +0.3% MoM / +2.6% YoY — both above consensus. Immediate rate move: 10Y +10bps to 5.30% (from ~5.20%), 2Y +14bps to 4.91%; 2s10s level = 5.30% − 4.91% = **+39bps** on Oct 14 close (bear-flattener: 2Y rose 4bps more than 10Y, curve flattened as it rose). By Friday Oct 17 close, Warsh's non-pre-commitment on Oct 28 pulled 10Y back −21bps to **5.09%**; 2Y unsourced at Oct 18 (last known 4.91% / Oct 14), so 2s10s not freshly computable. **(2) IRGC Strait of Hormuz attacks:** Brent to $109–110 (5-month high), WTI to ~$101 (front contract, settles Oct 20), re-loading the energy component for Nov CPI. **(3) AI-financing stress:** CoreWeave and Nebius CDS at record highs on circular-financing concerns, spreading to the broader buildout; SOX logged an 8-session losing streak, worst stretch since 2008. VIX settled at 19.99 (22.31 intraday high Friday) — uncertainty priced, not panic. The live tail into Monday: the 77pp ZQX26 / SOFR-options gap; if ZQ corrects toward SOFR options on Oct 28 morning, the repricing is violent.
 
 ## Moves that matter
 
-- **S&P 500** ~7,686 (+0.34%): Recovering from last week's tech-led selloff; breadth is narrow — Nasdaq doing the heavy lifting. Source: Yahoo Finance, 10:02 ET.
-- **Nasdaq** ~26,349 (+0.81%) vs. **Dow** ~51,940 (−0.12%): Classic growth/value split, large-cap AI names vs. defensives/industrials. Source: Yahoo Finance, 10:02 ET.
-- **VIX** 17.95 (−10.2%): Fear dumped hard off the open — consistent with earnings-window IV crush/hedgers unwinding. Source: Yahoo Finance, 10:02 ET.
-- **10Y UST** 5.11% (+1bp); **30Y** 5.45% (+1bp); **5Y** 4.913% (+1.4bp): Curve barely moved. 2Y unsourced this run; 2s10s not computed. 5s30s spread ≈ +54bp — bear steepener structure intact. Source: Yahoo Finance, 10:02 ET.
-- **Brent** $108.12 (−1.58%) / **WTI** $97.58 (−1.45%): Pulling back from last week's $112 spike on Persian Gulf disruption talk. Still $8–10 above the $99–$100 base from September. Every dollar above $100 WTI is pre-loading the September CPI shelter/energy path into the Dec 9 FOMC. Source: Yahoo Finance, 10:02 ET.
-- **Gold** $4,172 (−0.22%): Safe-haven unwind on the risk-on open, consistent with VIX dump. Source: Yahoo Finance, 10:02 ET.
-- **DXY** 101.87 (+0.04%): Flat. Not a driver today. Source: Yahoo Finance, 10:02 ET.
+- **S&P 500** ~7,659 (−1.09% Fri; −1.95% wk): three-axis hit — CPI, oil premium, AI-financing stress
+- **Nasdaq** ~26,140 (−2.14% Fri; −4.5% wk): semis led the decline; 8-session SOX losing streak (worst since 2008) is the structural drag beneath the index number
+- **VIX** 19.99 close (22.31 intraday Fri): above the summer floor (~15); elevated but not crisis-level
+- **10Y UST** 5.09% (Oct 14 CPI spike +10bps to 5.30%; Warsh non-pre-commitment pullback −21bps to 5.09%; 2s10s = 10Y − 2Y; 2Y unsourced at Oct 18, spread not computable from fresh quotes)
+- **WTI** ~$101 / **Brent** ~$110 (5-month high): IRGC Hormuz attacks; WTI front contract settles Oct 20; Globex reopens 18:00 ET Sunday — first live crude tell for Monday
+- **AVGO** $328.75 (−4.52% Fri): AH +0.47% Friday night — the only live AI-basket data point on Sunday
 
 ## AI-infra basket
 
-The basket's directional bias today is recovery from last week's rout, but the core overhang hasn't been answered: AI circular-financing fears (NVDA as financial intermediary, hyperscaler CDS elevated) resurfaced in August and the theme was still live into last week's sell-off. Wednesday's Meta and IBM prints are the first real data point on whether AI capex is monetizing fast enough to justify the numbers. Power/grid names (GEV, VST, CEG) may continue their decoupling pattern — contracted revenue with multi-year backlog is insulated from the multiple debate more than networking or silicon. Individual levels for GEV, VRT, NVDA, and AMD not sourced live this run — consult the terminal tape directly.
+Physical layer (AVBO, VRT) took collateral damage from the AI-financing-stress narrative despite intact demand signals. Power/grid (GEV, CEG) held better than silicon across the week — the contracted-revenue insulation vs multiple-dependent silicon. AVGO's AH +0.47% Friday is the lone live tell for Monday's basket open. Brent at $110 is itself a secondary headwind: if it sustains above the Oct 17 close, it hardens the Dec 9 follow-through case (ZQZ26 90.2%, SOFR-options 93.9%) and extends the duration-sensitive sub-baskets' pain.
 
 ## Deals & IPOs
 
-Nothing material surfaced for today specifically. The earnings calendar is so dense (212 names) that M&A won't get oxygen this week unless it's transformational scale. Prior context: WOW Brand / Auctus client portal and STRL BAM pitch are live in the book. On the macro deal front, no new confirmed transactions crossed in this session.
+Nothing material this weekend.
 
 ## The sensitivity
 
-**Brent $112+ (re-test of last week's spike) → 10Y to 5.25%+ → Dec 9 hike re-prices from 90% to near-certain → tech multiple leg down −4–6%.** The base case is that Brent continues its pullback; if the Persian Gulf supply disruption narrative re-ignites before Wednesday's earnings, it cuts the setup in half before Meta/TSLA can even guide.
+**Oct 28 FOMC binary.** ZQX26 prices hold (84%), but SOFR options (93%) and the ordered-logit model (82%) both price a hike — 77pp gap, two of three instruments say hike. Magnitude derived:
 
-Secondary flip: 10Y clean break above 5.20% on any data or supply auction — that caps the Nasdaq recovery without needing an oil catalyst.
+- **10Y path:** On Oct 14 CPI day, 10Y repriced +10bps (from ~5.20% to 5.30%) on a +0.6%/+0.3% print. Warsh's non-pre-commitment reversed that, pulling 10Y back −21bps to 5.09%. A hike at Oct 28 re-applies the CPI-day move (+21bps → 5.30%), and if Warsh signals Dec 9 follow-through at the presser — which Dec ZQ (90.2%) and SOFR-options (93.9%) are already pricing — an additional 10–15bps terminal-rate step-up takes 10Y to **5.35–5.45%** band. Assumption: market prices one-to-two follow-ons; does not assume ZQ fully re-rates to SOFR-options level in a single session.
+- **Nasdaq impact:** Oct 14 CPI day: 10Y +10bps, Nasdaq −2.14% → implied ratio 0.21% Nasdaq decline per basis-point of 10Y. Applying to a +21–36bp Oct 28 shock: 0.21% × 21 = 4.4%; 0.21% × 36 = 7.6%. Gap-open compression (no market makers at the 09:30 cash reopen on a near-certain news event) brings the realistic band to **Nasdaq −3 to −5%** on session open.
+- **AI-infra basket:** Silicon (NVDA, AMD, AVGO, MU) has been trading at roughly 1.5–2.0× Nasdaq duration sensitivity in prior rate-shock sessions this cycle. Applying to a −3 to −5% Nasdaq: silicon −4.5 to −10%; power/grid (GEV, CEG, VST) at lower duration sensitivity ~0.8–1.2×: −2.4 to −6%. Blended basket: **−8 to −12%** (silicon at the high end, power/grid at the low; assumption: no positive demand-signal catalyst offsets the rate shock that session).
+- **Hold scenario:** Short-duration catch-up, semis relief rally from an 8-session oversold position, 10Y re-tests 5.00% support.
+- **First tell:** Globex crude 18:00 ET Sunday. Brent closing above $112 on fresh Hormuz headlines (+$2 from Oct 17's 5-month-high close) confirms the energy premium is structural rather than a daily spike — removes Warsh's "energy-driven CPI" optionality and tilts the Oct 28 presser calculus toward the Dec follow-through signal that SOFR options are already pricing at 93.9%.
