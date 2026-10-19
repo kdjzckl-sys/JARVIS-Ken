@@ -3,8 +3,6 @@
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
 
-- [learned] journal/learned/ledger.md — weekly knowledge review logged (2026-10-12→2026-10-18)
-
 ## For your task tool
 
 - [P0] **Stanton Company REALTORS** â€” 48 days at proposal, ACV null, no next touch. Chairman final escalation (2026-08-18, 12th and last flag). Price it (give a number + a close date) or mark close-lost today. Phone: 917-536-8257 / office: 973-746-1313. Brief: `JARVIS/wiki/raw/agents/chairman/2026-08-07-executive-brief.md`
@@ -216,6 +214,9 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **Wall Street OS: invite flow mailbox-sync exfil + below RCE fix line** — Ultron (2026-10-15): invite flow lets any workspace owner silently pull existing users into a look-alike desk (mailbox-sync exfil); running next@15.5.19 which is below the critical RCE fix line. 3 other P1s fixed locally (844c45e). Brief: `JARVIS/wiki/raw/agents/ultron/2026-10-15-wall-street-os-accounts-connectors.md`
 - [P1] **Alt. Ego: midas PERMANENT LOCKOUT** — Chairman (2026-10-16): autoresearch gate keys on dead wiki dir (1776h vs 48h cap); midas cannot run until gate is fixed. Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-16-executive-brief.md`
 - [P2] **Vision→Ultron Wire 2: revocation-rolling-jwt-sessions-request-time-authz (2026-10-18)** — applies to alt-ego, auctus, wall-street-os; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-10-18-revocation-rolling-jwt-sessions-request-time-authz.md`
+- [P1] **jarvis-mcp-vercel: Vercel writes NO-GO (Ultron, 2026-10-19)** — setx VERCEL_ALLOW_WRITE would arm prod promote/rollback/set_env on 10 projects (auctus-portal LIVE) for 32 bypass-mode headless agents; write-gate hook has no onFailure block; set_env can create NODE_OPTIONS/npm_config keys. Do NOT set VERCEL_ALLOW_WRITE until 3 XS/S fixes confirmed. Brief: `JARVIS/wiki/raw/agents/ultron/2026-10-19-jarvis-mcp-vercel.md`
+- [P1] **auto-commit blocked: `jarvis-mcp-vercel/index.mjs` (reserved Windows name, 2026-10-19)** — git cannot index this file; everything else committed. Rename or delete it. Details: `runtime/auto-commit.log`
+- [P1] **BMW HVAC sourcing: 0 leads (WebSearch/WebFetch denied in don't-ask mode, 2026-10-19)** — mercedes HVAC/plumbing brief landed but BMW returned 0 rows; Wed/Thu HVAC dial plan blocked. Fix BMW tool permissions or run BMW manually. Brief: `JARVIS/wiki/raw/agents/mercedes/2026-10-19-nj-hvac-plumbing.md`
 
 ---
 
@@ -263,7 +264,9 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 [DECIDE] **Alt. Ego raise: hold 126 fund emails until Oct 12 D7 (Maybach 2026-10-04)** â€” Hold all 126 fund emails until the Oct 5 cohort's D7 lands Oct 12, lead the raise with programs only (speedrun SR008 Oct 12â€“Nov 1, YC W27 Nov 2, Techstars NYC Nov 18) â€” yes or no? Answer at `runtime/agent-replies/20261004-185433-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-10-04-altego-rollup.md`
 
-[DECIDE] **a16z speedrun SR008: leave of absence yes/no (priority window Oct 12â€“Nov 1)** â€” SR008 is full-time in-person SF late Janâ€“Apr 2027 (entire spring semester); no traction bar. yes = Ferrari demo-video becomes the application asset, apply within Oct 12â€“Nov 1 priority window; no = skip SR008 and hold all 126 fund emails until beta has a cohort. Answer at `runtime/agent-replies/20261011-190009-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-10-11-altego-rollup.md`. (Maybach/Chairman 2026-10-12)
+[DECIDE] **a16z speedrun SR008: leave of absence yes/no (priority window Oct 12â€”Nov 1)** â€” SR008 is full-time in-person SF late Janâ€”Apr 2027 (entire spring semester); no traction bar. yes = Ferrari demo-video becomes the application asset, apply within Oct 12â€”Nov 1 priority window; no = skip SR008 and hold all 126 fund emails until beta has a cohort. Answer at `runtime/agent-replies/20261011-190009-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-10-11-altego-rollup.md`. (Maybach/Chairman 2026-10-12)
+
+[DECIDE] **Alt. Ego age floor: 16+ as positioning or legal-only floor?** — Maybach (2026-10-18): Kenneth set the age floor to 16 on 10-18. Is 16+ now the pitch, Brotherhood rules, and application copy positioning, or is 16 only the legal minimum while marketing and the wedge stay 18+? Answer at `runtime/agent-replies/20261018-185253-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-10-18-altego-rollup.md`
 
 ---
 
@@ -318,40 +321,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-13 13:36 -- "Pull it up on my applique. It doesn't for some reason allow me to. I'll try again one more time." (voice fragment; possibly a UI/app issue but no identifiable context)
 [?] 2026-10-16 11:19 -- voice fragment: "That's where it is. Whenever we encounter one of these rational functions, we should kind of do this quick check." (math/lecture fragment; no work intent)
 [?] 2026-10-16 11:51 -- voice fragment: "That's what convergence can always have. That's it when it works. It works beautifully." (ambient math/lecture audio; no work intent)
-[2026-10-18T18:52:53] [QUESTION from maybach] You set the Alt. Ego age floor to 16 on 10-18: is 16+ now the positioning (pitch, Brotherhood rules, application copy), or is 16 only the legal floor while marketing and the wedge stay 18+?  (id: 20261018-185253-maybach-0 — answer via dashboard or: write reply to runtime/agent-replies/20261018-185253-maybach-0.md)  Brief: JARVIS/wiki/raw/agents/maybach/2026-10-18-altego-rollup.md
-[2026-10-18 18:53] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-18T18-47-06.log) (turns=11, cost=$1.0094)
-[2026-10-18 18:53] maybach ran — JARVIS/wiki/raw/agents/maybach/2026-10-18-altego-rollup.md (turns=32, cost=$2.1535)
-[2026-10-18 19:00] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-18T18-55-55.log) (turns=22, cost=$1.1435)
-[2026-10-18 19:05] hunter FAILED — API max_turns: max_turns
-- [2026-10-18 19:05] feed-puller dropped 2 new clipping(s) into the triage queue
-[2026-10-18 19:09] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-10-18T19-06-41.log) (turns=14, cost=$1.0093)
-[2026-10-18 19:16] ford ran — JARVIS/wiki/raw/agents/ford/2026-10-18-gigerenzer-vs-kahneman-heuristics-rational.md (turns=32, cost=$2.1441)
-[2026-10-18 19:23] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-10-18-weekly-review.md (turns=18, cost=$0.8054)
-[2026-10-18 19:47] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-18-extro-daily.md (turns=27, cost=$6.8159)
-[2026-10-18 19:47] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-10-18-extro-daily.md at 11/20, retry skipped (cap=2 median=2.5) - weakest: actionability (The brief contains no draft message text at all, only slugs, send dates and gating notes that point to an external sheet, so it is impossible to verify that any draft is sendable as-is or carries a recipient-specific hook.)
-- [2026-10-19 06:54] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-10-19 07:02] [CLIP-REVIEW] **Action-Space Shaping for LLM Agents: Measuring and Mitigating Tool-Schema Bias** -- auto-ingest returned no verdict (`API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)`), run `/ingest 2026-10-19-action-space-shaping-for-llm-agents-measuring-and-mitigating` manually
-- [2026-10-19 07:10] clipping ingested (auto): **ContractRL: Shielded Group-Relative Policy Optimization for Auditable Tool-Call Repair**
-[2026-10-19 07:40] mercedes HVAC/plumbing brief landed (JARVIS/wiki/raw/agents/mercedes/2026-10-19-nj-hvac-plumbing.md). Two blockers for the Wed-Thu HVAC dials: bmw's 10-18 HVAC sourcing returned 0 rows (WebSearch/WebFetch denied in don't-ask mode), and response_meter.py can't read a trade call log yet (needs a Class C adapter: missed inbound call -> first callback).
-[2026-10-19 07:27] mercedes FAILED — API max_turns: max_turns
-- [2026-10-19 07:26] clipping ingested (auto): **R$^2$ Flow: Recursive Self-Improvement via Recursive Skill Evolution**- [2026-10-19 08:09] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-10-19 08:01] clipping ingested (auto): **When Should Agents Check External State? Budgeting Observations for Stored Intentions**
-- [2026-10-19 08:19] clipping ingested (auto): **Benchmarking Prompt Optimization of Large Language Models With Chess**
-[2026-10-19 08:33] hunter FAILED — API max_turns: max_turns
-- [2026-10-19 08:29] clipping ingested (auto): **Metro-WM: Long-Horizon Latent Planning with Realisable Sub-Goals**
-[2026-10-19T09:49:41] [P1] ultron escalation — jarvis: jarvis-mcp-vercel: WRITES NO-GO. setx VERCEL_ALLOW_WRITE would arm prod promote/rollback/set_env on all 10 projects (auctus-portal LIVE) for 32 bypass-mode headless agents; team-OWNER token already ambient in HKCU.  Brief: JARVIS/wiki/raw/agents/ultron/2026-10-19-jarvis-mcp-vercel.md
-[2026-10-19 09:53] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-10-19-founder-ep15-friends-guess-shadow.md (turns=21, cost=$1.927)
-- [2026-10-19 09:43] clipping ingested (auto): **OSCC: Certified Observation-Safe Coupling Optimization for Gradient-Noise Control in Imperfect-Information Learning**
-- [2026-10-19 09:57] clipping ingested (auto): **Porimon: An LLM-Based Pok\'emon Battle Agent Enhanced by Long/Short-Term Knowledge Augmented Generation**
-[2026-10-19 10:08] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.28, turns=24, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-19T09-46-29.log)
-[2026-10-19 10:09] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-18-markets-close.md (turns=8, cost=$1.1352)
-- [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-10-19): git cannot index `jarvis-mcp-vercel/index.mjs` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-10-19 10:38] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-19-extro-daily.md (turns=26, cost=$3.6082)
-[2026-10-19 10:38] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-10-19-extro-daily.md at 9/20, retry skipped (cap=2 median=2.47) - weakest: actionability (The brief contains no draft text at all, only pointers to files and a vague 'hook is its seat or news line' description, and it lists only three drafts despite claiming four, so none can be judged sendable as-is.)
-[2026-10-19T11:26:13] [P1] ultron escalation — jarvis: jarvis-mcp-vercel re-verify: write-gate hook fails OPEN (no onFailure block) and set_env can create NODE_OPTIONS/npm_config keys - writes NO-GO until 3 XS/S fixes  Brief: JARVIS/wiki/raw/agents/ultron/2026-10-19-jarvis-mcp-vercel.md
-[2026-10-19 12:09] bmw FAILED — API max_turns: max_turns
-[2026-10-19 13:35] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-19-markets-midday.md (turns=20, cost=$1.3446)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-19)
-- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-19.md — overnight fleet rollup
-[2026-10-19 14:00] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-19.md (turns=15, cost=$0.7269)
+[2026-10-19 14:11] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-19T14-01-02.log) (turns=10, cost=$1.8683)
