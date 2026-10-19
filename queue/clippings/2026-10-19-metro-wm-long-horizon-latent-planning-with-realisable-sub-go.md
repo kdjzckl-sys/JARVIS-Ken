@@ -2,7 +2,7 @@
 source_id: 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go.md
 queued: 2026-10-19 08:29:30
-status: pending
+status: ingested
 ---
 
 # Brief: Metro-WM—Grounding Sub-Goals in Observed Experience

@@ -338,3 +338,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-19 08:01] clipping ingested (auto): **When Should Agents Check External State? Budgeting Observations for Stored Intentions**
 - [2026-10-19 08:19] clipping ingested (auto): **Benchmarking Prompt Optimization of Large Language Models With Chess**
 [2026-10-19 08:33] hunter FAILED — API max_turns: max_turns
+- [2026-10-19 08:29] clipping ingested (auto): **Metro-WM: Long-Horizon Latent Planning with Realisable Sub-Goals**
+[2026-10-19T09:49:41] [P1] ultron escalation — jarvis: jarvis-mcp-vercel: WRITES NO-GO. setx VERCEL_ALLOW_WRITE would arm prod promote/rollback/set_env on all 10 projects (auctus-portal LIVE) for 32 bypass-mode headless agents; team-OWNER token already ambient in HKCU.  Brief: JARVIS/wiki/raw/agents/ultron/2026-10-19-jarvis-mcp-vercel.md

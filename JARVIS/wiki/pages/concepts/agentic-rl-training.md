@@ -3,7 +3,7 @@ title: Agentic RL Training
 type: concept
 created: 2026-07-01
 last_updated: 2026-09-04
-sources: [2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug, 2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te, 2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a, 2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol, 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go]
+sources: [2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr, 2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug, 2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te, 2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a, 2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol, 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go]
 tags: [reinforcement-learning, llm-agents, deep-research, training-paradigm]
 status: stub
 last_updated: 2026-10-19
@@ -151,8 +151,31 @@ This axis diverges from all twelve prior axes in what it targets: not the reward
 
 Abstract only — one source. See [[contractrl]] for the concept stub.
 
+## Sixteenth axis: OSCC — Certified Gradient-Aware Counterfactual Coupling (2026-10-19)
+
+This axis diverges from all fifteen prior axes in what it targets: not the reward signal, training distribution, sampling strategy, world model architecture, repair action space, flow training, or inference-time retrieval — but the **noise in the policy gradient estimator itself** when using counterfactual rollout comparisons in imperfect-information environments.
+
+**The problem**: coupled rollouts reduce the variance of counterfactual action comparisons. But in imperfect-information environments (partial observability, hidden state, multi-agent games), standard CRN constructions fail in two ways: (1) invalid couplings can expose hidden state, synchronize endogenous policy randomness, or misalign chance events after counterfactual histories diverge; (2) for multi-action policy optimization, minimizing return-contrast variance is the wrong objective — the optimizer depends on the return covariance projected through local policy-gradient geometry.
+
+**OSCC's approach**: define an admissible coupling class through five criteria (marginal preservation, information-state safety, branch-local policy randomness, semantic event alignment, trace-before-oracle replay). The central theoretical result: for marginal-preserving couplings, policy-gradient noise changes are determined by **policy-Jacobian-weighted off-diagonal return covariance** — not raw return-contrast variance. OSCC-Select is a calibration-only algorithm choosing among four strategies (independent, root-only, continuation-only, fully coupled) using separate safety and gain certificates.
+
+**Key results** (on Leduc poker, 100,000 fixed-root comparisons):
+- Fully coupled CP-GRPO reduces return-contrast variance from 41.1158 to 18.1441 — **55.87% reduction** — while preserving declared branch marginals.
+- With three actions, OSCC-Select (continuation coupling) attains gradient-noise trace 0.0783 vs. 0.0917 for return-variance selection — the correct gradient-aware objective outperforms naive variance minimization.
+- Calibration certification rises from 0.327 (64 calibration groups) to 0.995 (2,048 groups).
+
+**Positioning against prior fifteen axes**:
+- Axes 1–15 address what to optimize (reward, verifier, flow), how to sample, how to select, or what architecture to use.
+- This axis addresses a lower-level bottleneck: **the statistical quality of the policy gradient estimate** when comparing counterfactual rollouts in partially-observable environments. Invalid coupling is worse than no coupling; certified coupling is meaningfully better than uncoupled baselines.
+- Orthogonal to all prior axes — a coupling correctness gate that applies to any GRPO-style training in multi-action imperfect-information settings.
+
+**Relationship to prior GRPO axes (6/9/10/13)**: axis 6 (AudioChaps GRPO) demonstrated GRPO's cross-modal generality; axis 9 (verifier-guided RLVR) addressed reward signal construction; axis 10 (SkillMaster DualAdv-GRPO) separated skill-editing from task-solving advantage estimation; axis 13 (ContractRL) constrained the repair action space. This axis addresses what happens **before** the GRPO update: whether the rollout pairs being compared are gradient-informationally valid.
+
+Abstract only — one source. See [[counterfactual-coupling]] for the concept hub.
+
 ## Sources
 
+- [[2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr]] — OSCC; certified observation-safe counterfactual coupling; 55.87% return-contrast variance reduction on Leduc; gradient-aware coupling criterion (policy-Jacobian-weighted off-diagonal covariance); OSCC-Select calibration-only selector; abstract only
 - [[2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for]] — founding source; abstract only
 - [[2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution]] — Role-Agent dual-role bootstrapping; abstract only
 - [[2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and]] — ACEvo adversarial co-evolution of training distribution; abstract only
@@ -319,3 +342,4 @@ Abstract only — one source. See [[hierarchical-planning]] for the concept hub 
 - [[flow-based-agent-training]] — concept hub for the 14th axis; R²Flow; flow matching for recursive agent skill evolution; three flow-specific failure modes cataloged
 - [[hierarchical-planning]] — concept hub for the 15th axis; Metro-WM; retrieval-based sub-goal grounding via graph-of-frames JEPA world models; founding source arXiv:2609.31868
 - [[world-models]] — broader landscape of world model architectures used in this cluster; JEPA visual / text-based (axis 12) / code-based variants
+- [[counterfactual-coupling]] — concept hub for the 16th axis; OSCC; certified observation-safe coupling for gradient-noise control in imperfect-information environments; founding source arXiv:2609.33543
