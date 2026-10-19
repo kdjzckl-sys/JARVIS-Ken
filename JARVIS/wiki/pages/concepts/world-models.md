@@ -1,0 +1,39 @@
+---
+title: World Models
+type: concept
+created: 2026-10-19
+last_updated: 2026-10-19
+sources: [2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go]
+tags: [world-models, planning, deep-learning, jepa, agents]
+status: stub
+---
+
+# World Models
+
+Internal representations of environment dynamics that enable an agent to simulate future states, plan ahead, and derive sub-goals without repeatedly interacting with the real environment.
+
+## JEPA (Joint-Embedding Predictive Architectures)
+
+JEPA world models produce strong zero-shot goal-reaching planners for short horizons via model-predictive control. Two limitations become apparent at long horizons:
+
+1. Short planning horizon — direct JEPA MPC degrades rapidly as horizon extends.
+2. Latent sub-goal unrealisability — hierarchical extensions that predict intermediate latent sub-goals routinely emit physically unrealisable states (Metro-WM founding finding, abstract only).
+
+Metro-WM resolves (2) by replacing latent sub-goal *generation* with *retrieval* from a graph of observed frames. See [[hierarchical-planning]] for the full finding.
+
+## Variants in the JARVIS cluster
+
+- [[code-based-world-models]] — code-based multi-agent world simulators (ChronoAgentic axis)
+- [[text-based-world-modeling]] — text-based RL world modeling formalized as steerable transition-dynamics (MDLM axis, arXiv:2607.16204)
+- JEPA-based visual world models — this page (Metro-WM axis, arXiv:2609.31868)
+
+## TODO: source needed
+
+More primary sources on world model architectures (Dreamer, RSSM, JEPA paper itself) needed to mature this page.
+
+## Related
+
+- [[hierarchical-planning]] — Metro-WM combines a JEPA world model with graph-based hierarchical planning
+- [[agentic-rl-training]] — axes 8 (CORAL), 12 (MDLMs), 15 (Metro-WM) all involve world models
+- [[jarvis]] — world models underlie JARVIS planning and simulation capabilities
+- [[auctus-systems-and-ops]] — world model quality affects agentic AI delivery reliability

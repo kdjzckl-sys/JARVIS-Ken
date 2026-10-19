@@ -1,0 +1,31 @@
+---
+title: Hierarchical Planning
+type: concept
+created: 2026-10-19
+last_updated: 2026-10-19
+sources: [2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go]
+tags: [planning, world-models, jepa, agents, model-predictive-control]
+status: stub
+---
+
+# Hierarchical Planning
+
+Decomposing long-horizon goal-reaching into a macro planner (selects intermediate sub-goals) and a micro planner (executes toward each sub-goal). The macro planner operates at a coarser temporal resolution; the micro planner handles moment-to-moment execution.
+
+## Metro-WM: retrieval-based sub-goal grounding (founding source, 2026-10-19)
+
+The core failure mode in JEPA-based hierarchical planners: unconstrained latent sub-goal prediction emits physically unrealisable intermediate states. The macro planner is trained to predict latent vectors as sub-goals, but nothing constrains those vectors to correspond to states that can actually be reached by the micro planner.
+
+Metro-WM's fix: replace generation with retrieval. Build a graph of observed frames from offline demonstrations or random trajectories; plan over the graph to find a route to the goal; issue real observed states as sub-goals. **load-bearing** claim: this structural fix achieves 37.33pp long-horizon success improvement over the next-best hierarchical approach, 10.9× faster, 13–56× less offline compute (abstract only).
+
+## TODO: source needed
+
+Additional sources on hierarchical planning in robotics, language agents, and JEPA architectures needed to mature this page.
+
+## Related
+
+- [[world-models]] — the JEPA world model is the substrate both macro and micro planners operate within
+- [[agentic-rl-training]] — 15th axis; also see axis 12 (MDLM world model architecture) for the architectural complement
+- [[agentic-evaluation]] — D95: evaluation finding that SOTA macro planners emit unrealisable sub-goals
+- [[jarvis]] — multi-step agent dispatches are a form of hierarchical planning
+- [[auctus-systems-and-ops]] — long-horizon agentic task delivery
