@@ -345,3 +345,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-19 09:57] clipping ingested (auto): **Porimon: An LLM-Based Pok\'emon Battle Agent Enhanced by Long/Short-Term Knowledge Augmented Generation**
 [2026-10-19 10:08] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.28, turns=24, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-19T09-46-29.log)
 [2026-10-19 10:09] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-18-markets-close.md (turns=8, cost=$1.1352)
+- [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-10-19): git cannot index `jarvis-mcp-vercel/index.mjs` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
+[2026-10-19 10:38] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-19-extro-daily.md (turns=26, cost=$3.6082)

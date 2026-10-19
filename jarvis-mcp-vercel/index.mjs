@@ -17,24 +17,32 @@
  * Transport: stdio (launched by .mcp.json via `node index.mjs`). No network
  * listener, no inbound surface — outbound HTTPS to api.vercel.com only.
  *
- * Auth: VERCEL_TOKEN env var (a Vercel Access Token). Scope it to a single
- * project when you mint it. The token never appears in args, logs, or results.
+ * Auth: a Vercel Access Token read from the file named by VERCEL_TOKEN_FILE
+ * (falls back to a VERCEL_TOKEN env var). The file keeps the token out of the
+ * user environment, so child processes and the Vercel CLI don't inherit it
+ * (Ultron 2026-10-19 P1-3). The token never appears in args, logs, or results.
  *
- * Posture:
+ * Posture (Ultron 2026-10-19 audit, conditions C1-C5):
  *   - READ-heavy. Reads are always live.
  *   - Writes (redeploy / promote / rollback / set_env) are DRY-RUN unless
- *     VERCEL_ALLOW_WRITE=1. Dry-run returns the exact payload it would send.
+ *     VERCEL_ALLOW_WRITE=1, and even then only on projects named in
+ *     VERCEL_WRITE_PROJECTS (empty = none). Dry-run returns the exact payload.
+ *   - Every write call reaches Kenneth as a prompt: .claude/hooks/
+ *     vercel-write-gate.py asks in interactive sessions and refuses outright
+ *     under bypassPermissions, which is how the headless fleet runs.
+ *   - promote / rollback / redeploy check that the deployment belongs to the
+ *     project and is READY; a rollback target must have been production.
+ *   - set_env is CREATE-ONLY. An existing key is refused: a `sensitive` value
+ *     can never be read back, so an overwrite would be a delete.
+ *   - Every write attempt appends one JSONL line to %LOCALAPPDATA%\jarvis\
+ *     vercel-mcp-writes.jsonl. A live write is refused if that append fails.
  *   - NO delete/cancel tools are exposed by design (no delete deployment, no
  *     delete project, no delete env var). Destructive stays a human action.
  *   - ENV VAR VALUES ARE NEVER RETURNED. `vercel_list_env` reports names and
  *     metadata only, always, with no flag to override. An MCP that can dump
  *     production secrets into a transcript is not worth the convenience.
  *
- * Setup:
- *   1. setx VERCEL_TOKEN "..."   (user env var, so scheduled runs inherit it)
- *   2. npm install
- *   3. wired in repo-root .mcp.json as the `vercel` server
- *   See SETUP.md.
+ * Setup: see SETUP.md. Wired in repo-root .mcp.json as the `vercel` server.
  *
  * Tools (read):
  *   vercel_whoami             - the account this token authenticates as
@@ -46,13 +54,15 @@
  *   vercel_list_env           - env var NAMES + metadata (values never returned)
  *   vercel_list_domains       - domains attached to a project
  *
- * Tools (write — dry-run unless VERCEL_ALLOW_WRITE=1):
+ * Tools (write — dry-run unless VERCEL_ALLOW_WRITE=1, allowlisted projects only):
  *   vercel_redeploy           - redeploy an existing deployment
  *   vercel_promote            - promote a deployment to production
  *   vercel_rollback           - roll production back to a previous deployment
- *   vercel_set_env            - create/update a project env var
+ *   vercel_set_env            - create a NEW project env var (never overwrites)
  */
 
+import { readFileSync, appendFileSync, mkdirSync } from "node:fs";
+import { join, dirname } from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -71,6 +81,11 @@ import {
   redactEnvList,
   envValue,
   isPlaceholder,
+  parseAllowlist,
+  judgeProject,
+  judgeDeployment,
+  envClash,
+  untrusted,
 } from "./lib/shape.mjs";
 
 // ── Config ───────────────────────────────────────────────────────────────────
@@ -78,8 +93,25 @@ import {
 // Every env read goes through envValue(): an unexpanded `${VAR}` placeholder
 // reads as unset. Before this, .mcp.json's "${VERCEL_TEAM_SLUG}" went out as
 // `slug=${VERCEL_TEAM_SLUG}` on every request and 403'd the whole server.
-const ENV_KEYS = ["VERCEL_TOKEN", "VERCEL_TEAM_ID", "VERCEL_TEAM_SLUG", "VERCEL_PROJECT_ID", "VERCEL_ALLOW_WRITE"];
-const TOKEN = envValue(process.env.VERCEL_TOKEN);
+const ENV_KEYS = ["VERCEL_TOKEN", "VERCEL_TOKEN_FILE", "VERCEL_TEAM_ID", "VERCEL_TEAM_SLUG",
+                  "VERCEL_PROJECT_ID", "VERCEL_ALLOW_WRITE", "VERCEL_WRITE_PROJECTS"];
+
+/** The token file wins when it is configured; an unreadable file means no token, not the env fallback. */
+function loadToken() {
+  const file = envValue(process.env.VERCEL_TOKEN_FILE);
+  if (!file) return envValue(process.env.VERCEL_TOKEN);
+  try {
+    return envValue(readFileSync(file, "utf8").replace(/^﻿/, ""));
+  } catch {
+    console.error(`[vercel-mcp] VERCEL_TOKEN_FILE is set but unreadable: ${file}`);
+    return "";
+  }
+}
+
+const TOKEN = loadToken();
+const WRITE_PROJECTS = parseAllowlist(process.env.VERCEL_WRITE_PROJECTS);
+// Outside the repo on purpose: the auto-commit Stop hook would push it otherwise.
+const AUDIT_LOG = join(process.env.LOCALAPPDATA || process.env.USERPROFILE || ".", "jarvis", "vercel-mcp-writes.jsonl");
 const TEAM_ID = envValue(process.env.VERCEL_TEAM_ID);
 const TEAM_SLUG = envValue(process.env.VERCEL_TEAM_SLUG);
 const DEFAULT_PROJECT = envValue(process.env.VERCEL_PROJECT_ID);
@@ -98,10 +130,8 @@ const writesLive = () => writeGate(envValue(process.env.VERCEL_ALLOW_WRITE));
 
 if (!TOKEN) {
   console.error(
-    "[vercel-mcp] VERCEL_TOKEN is not set. The server will start but every " +
-      "tool call will return an auth error. Mint a token at " +
-      "vercel.com/account/tokens (scope it to one project, omit the expiry) " +
-      'and set it with: setx VERCEL_TOKEN "..."',
+    "[vercel-mcp] No token. The server will start but every tool call will " +
+      "return an auth error. See SETUP.md: the token lives in the file named by VERCEL_TOKEN_FILE.",
   );
 }
 
@@ -119,8 +149,7 @@ async function vercel(method, path, { query, body, raw } = {}) {
   if (!TOKEN) {
     return {
       ok: false,
-      error:
-        "VERCEL_TOKEN is not configured on the server. Mint one at vercel.com/account/tokens and set it via setx.",
+      error: "No Vercel token is configured on the server. See jarvis-mcp-vercel/SETUP.md.",
     };
   }
 
@@ -189,25 +218,68 @@ function resolveProject(explicit) {
     return {
       ok: false,
       error:
-        "No project specified and VERCEL_PROJECT_ID is not set. Pass `project`, or set a default with setx VERCEL_PROJECT_ID.",
+        "No project specified and VERCEL_PROJECT_ID is not set. Pass `project`.",
     };
   }
   return seg(p, "project");
 }
 
 /**
- * The write gate. Returns a dry-run MCP result when writes are disabled, or
- * null when the caller should proceed. Fail closed.
+ * Append one line per write attempt. Never pass a secret in `rec`: set_env logs
+ * the value's length, not the value. Returns false if the line could not land.
  */
-function gateWrite(action, plan) {
-  if (writesLive()) return null;
-  return asText({
-    dry_run: true,
-    action,
-    would_send: plan,
-    wrote: "nothing",
-    note: "Writes are disabled. To go live: setx VERCEL_ALLOW_WRITE 1 and restart Claude Code (env is read at server launch).",
-  });
+function audit(rec) {
+  try {
+    mkdirSync(dirname(AUDIT_LOG), { recursive: true });
+    appendFileSync(
+      AUDIT_LOG,
+      JSON.stringify({ ts: new Date().toISOString(), ppid: process.ppid, live: writesLive(), ...rec }) + "\n",
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Resolve the project for a write and check it against VERCEL_WRITE_PROJECTS.
+ * Resolving through the API means a name and its id can't disagree.
+ */
+async function writableProject(explicit) {
+  const p = resolveProject(explicit);
+  if (!p.ok) return p;
+  const r = await vercel("GET", `/v9/projects/${p.value}`);
+  if (!r.ok) return r;
+  return judgeProject(WRITE_PROJECTS, r.data);
+}
+
+/** Fetch a deployment and check it belongs to the project and is READY. */
+async function usableDeployment(projectId, deployment, opts) {
+  const d = depSeg(deployment);
+  if (!d.ok) return d;
+  const r = await vercel("GET", `/v13/deployments/${d.value}`);
+  if (!r.ok) return r;
+  const j = judgeDeployment(projectId, r.data, opts);
+  return j.ok ? { ok: true, id: r.data.id ?? r.data.uid, value: d.value } : j;
+}
+
+/**
+ * The write gate. Logs the attempt, then returns a dry-run MCP result when
+ * writes are disabled, an error when the log can't be written, or null when
+ * the caller should proceed. Fail closed.
+ */
+function gateWrite(action, plan, rec) {
+  const logged = audit({ action, ...rec });
+  if (!writesLive()) {
+    return asText({ dry_run: true, action, would_send: plan, wrote: "nothing", note: "Writes are disabled on this server." });
+  }
+  if (!logged) return asText({ error: "Refused: the write log could not be appended, so the write was not sent." });
+  return null;
+}
+
+/** Record how a live write ended. Best effort: the attempt line already landed. */
+function auditResult(action, rec, r) {
+  audit({ action, ...rec, result: r.ok ? "ok" : "error", ...(r.ok ? {} : { error: r.error }) });
 }
 
 // ── MCP server ───────────────────────────────────────────────────────────────
@@ -232,6 +304,8 @@ server.tool(
       configured_team: TEAM_ID || TEAM_SLUG || "(personal account — no VERCEL_TEAM_ID/SLUG set)",
       default_project: DEFAULT_PROJECT || "(none — pass `project` explicitly)",
       write_mode: writesLive() ? "LIVE (VERCEL_ALLOW_WRITE=1)" : "dry-run (writes are simulated)",
+      write_projects: WRITE_PROJECTS.size ? [...WRITE_PROJECTS] : "(none — every project is read-only)",
+      token_source: envValue(process.env.VERCEL_TOKEN_FILE) ? "file (VERCEL_TOKEN_FILE)" : "env (VERCEL_TOKEN)",
     });
   },
 );
@@ -278,7 +352,7 @@ server.tool(
     const r = await vercel("GET", "/v7/deployments", { query });
     if (!r.ok) return asText({ error: r.error });
     const items = (r.data?.deployments ?? []).map(slimDeployment);
-    return asText({ count: items.length, deployments: items });
+    return asText(untrusted({ count: items.length, deployments: items }));
   },
 );
 
@@ -292,14 +366,14 @@ server.tool(
     const r = await vercel("GET", `/v13/deployments/${d.value}`);
     if (!r.ok) return asText({ error: r.error });
     const x = r.data;
-    return asText({
+    return asText(untrusted({
       ...slimDeployment(x),
       aliases: x?.alias ?? [],
       alias_assigned: x?.aliasAssigned ?? null,
       build_error: x?.errorMessage ?? x?.errorCode ?? null,
       regions: x?.regions ?? null,
       project_id: x?.projectId ?? null,
-    });
+    }));
   },
 );
 
@@ -324,7 +398,7 @@ server.tool(
     if (!r.ok) return asText({ error: r.error });
 
     const lines = parseEvents(r.text).map(eventLine).filter((l) => l && l.length > 1);
-    return asText({ deployment, kind: "build", ...trimLogLines(lines) });
+    return asText(untrusted({ deployment, kind: "build", ...trimLogLines(lines) }));
   },
 );
 
@@ -345,7 +419,7 @@ server.tool(
     if (!r.ok) return asText({ error: r.error });
 
     const lines = parseEvents(r.text).map(runtimeLine).filter((l) => l && l.length > 1);
-    return asText({ deployment, kind: "runtime", ...trimLogLines(lines) });
+    return asText(untrusted({ deployment, kind: "runtime", ...trimLogLines(lines) }));
   },
 );
 

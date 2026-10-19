@@ -1,11 +1,11 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-10-18
-next_pass: 2026-10-19
+last_pass: 2026-10-19
+next_pass: 2026-10-20
 crm_status: live
 frontmatter_note: "TERMINATED 2026-09-18. This file opened with `---` on line 1 and had NO closing delimiter - `grep '^---$'` returned only line 1 and line 4798, and 4798 is a horizontal rule inside a prose section. **This file has never had parseable frontmatter.** Every number below has been read by agents as prose and by no parser at all, which is exactly how a wrong `sends_ever` sat here unchallenged. The closing `---` was added this pass."
-contacts_total: 336     # RE-COUNTED FROM DISK 2026-10-06 (`ls areas/network/contacts | grep -v README | wc -l` -> 336). 332 + 4 this pass: andrew-youngberg, alan-xu, alyssa-collazo (connect queue, in_crm:false) + paul-tscherednikov (sourced from the export markets gap).
+contacts_total: 493     # RE-COUNTED FROM DISK 2026-10-19 (`ls areas/network/contacts | grep -v README | wc -l` -> 493), incl. 4 sourced this pass: sunny-wong, karn-dalal, alex-foreman, david-lilienfeld.
 sends_ever_by_extro: 0   # Messages DRAFTED BY THIS AGENT that Kenneth has sent: ZERO, after 55 passes. Only Kenneth's hand changes this. THIS is what the old `sends_ever: 0` was actually measuring.
 sends_ever_by_kenneth: 5 # Messages KENNETH SENT HIMSELF that are recorded in this CRM: FIVE. Re-derived from disk 2026-09-18 - `first_touch` is non-empty on albert-savastano, anthony-rizzo, chris-bracco, david-bradley, ryan-mcneilly. **The single `sends_ever: 0` field was REPLACED by these two because one number cannot carry both meanings and the collapse produced a FALSE BRIEF.** The 09-17 comment read "0 of 247 files carry a non-empty `first_touch`" while `contacts_total` in the same block read 257 - a copied-forward 09-11 denominator asserted as a fresh re-derivation (les-00012). Timestamps pin it: the five files were written 2026-09-17 11:40; the brief denying they exist was written 2026-09-17 17:56. Six hours apart, same day, same agent. From that false zero the brief derived "no contact can have lapsed", which is why a 255-day-dormant Santander MD who had taken Kenneth's phone call appeared on no overdue list.
 overdue: 75          # RE-DERIVED 2026-10-04 by script (`next_touch` < 2026-10-04).
@@ -21,7 +21,7 @@ entry_split: "sourced 275 | directed 10 | warm 6"  # RE-DERIVED FROM DISK 2026-0
 entry_known: 0       # STILL ZERO after 55 passes (les-00002, first raised 2026-08-24). Unchanged and unadjudicated.
 work_personal_lanes: absent  # `work` and `personal` have never held a single file. Kenneth has professors, a WOW sales team, a manager, teammates and classmates. None is in this CRM. Oldest unaddressed structural gap on the board; three fields and five minutes of his time, not a sourcing problem.
 channel_pass: 2026-09-22  # Channel-retrievability applied as a SOURCING FILTER for the second consecutive pass. Its value showed up this pass as ABANDONMENT SPEED - four whole houses died before a gate field was ever checked.
-drafts_this_pass: 7  # 2026-10-06: queue messages savastano (re-issued, causal clause removed), steck (fixed in place to exchange_feature), stier (cut to 49 w), xu, collazo, salvato (fixed in place, hook re-verified) + 1 part B (tscherednikov). Thayyar t1/t2 re-issued verbatim, not counted. Held: youngberg, posner.
+drafts_this_pass: 4  # 2026-10-19: new = matthew-a-johnson (queue report_back) + sunny-wong, karn-dalal, alex-foreman (part B). Restated unchanged, not counted: shegufta-tasneem, danielle-zanzalari, michael-waldron, michael-carswell, pete-desantis, ryan-rudnick, edward-zychowicz (blocked), aadi-thayyar t1 (12th issue).
 date_moves_this_pass: 5  # 2026-10-04: albert-savastano 10-02->10-05, john-novak 10-19->10-06, aidan-kelly 10-23->10-22, danielle-zanzalari 09-18->10-21, paul-dimauro-jr 10-22->11-03.
 most_saturated_house: "J.P. Morgan, 10 files"  # NEW FIELD 2026-09-18, counted from disk. The 09-17 brief called 437 Madison Avenue "the most saturated house in the CRM at seven files." **It is the most saturated ADDRESS, not house.** J.P. Morgan holds 10 (12 folding in `JPM Priv. Bank`), NY Fed 7, Santander 8 and HSBC 3 as of this pass, NYC Comptroller 6. **J.P. Morgan had ZERO house-level spacing applied until this pass.**
 tier_enum_too_narrow: "FOUR non-enumerated ranks hit in two days."  # NEW FIELD 2026-09-18. `contacts/README.md` enumerates `analyst | associate | vp | md | recruiter`. Titles actually sourced do not fit it: `ed` (09-17, 3 files, repaired to vp) | `director` (09-18, albert-savastano, repaired to vp) | `Portfolio Analyst` at TWELVE years tenure (michael-porcaro - title says analyst-grade, tenure says senior) | `AVP` / Assistant Vice President (mark-janiak - explicitly *assistant to* the VP rank, not a variant of it). **Standing rule applied in every case: derive DOWNWARD from the verified title and record the gap. Deriving upward infers a seniority the source does not state.** Every one of these is currently being patched by hand in an individual file's prose, which does not survive into any rollup. **This belongs in `contacts/README.md` as a documented mapping table.** Kenneth's call, not extro's.
@@ -30,6 +30,18 @@ pirate_handoff_pending: "Jason Lane - CCO, Santander US Capital Markets. JD Seto
 ---
 
 # Network
+
+## DAILY 2026-10-19 (extro): 4 sourced, 4 new drafts, and the unsent backlog is now the bottleneck
+
+**Queue (8 moves + 1 follow-up).** Seven of the eight moves already had a live draft, and they're restated on `connect/drafts/2026-10-19.md` as they stand, not as second drafts. The one new draft is `matthew-a-johnson` (report_back, send Tue 11-03). His 10-04 thread isn't in the 09-06 export, and **what was discussed is still not on file**, so the message uses his standing "ask me anything" offer and doesn't pretend to report on advice. Danielle Zanzalari's queue move (an intro via Schild) is refused again for the 10-04 reasons, and the direct email goes Wed 10-21. Carswell goes **tomorrow, 10-20**.
+
+**Aadi Thayyar's followup-t1 has been issued on 12 sheets and has never been sent.** Re-issuing it does nothing. Kenneth either sends it or marks the thread quiet.
+
+**Sourced (part A): 4, all `s-and-t`, all on first-party firm bios retrieved 10-19.** Sunny Wong (VP, Structured Products, Drexel Hamilton) is sourced down the desk where Alex Kim, an MD, is already on file. Karn Dalal (Research Analyst, Pzena; Citi IB, joined 2026). Alex Foreman (SVP, Senior Trader, Mesirow Currency execution, on the team of Kory Kirshenbaum, MD). David Lilienfeld (Research Analyst, Pzena; send after Dalal, 11-11). **Tier split: 2 analyst / 2 vp / 0 associate / 0 md.** That meets the quota (at least half junior, at most one MD). Two caveats: associate is still zero, and both 'analysts' have 8+ years in the industry, so the title understates the seniority. **No Seton Hall alum was found in a junior markets seat this pass**, so all four are cold. No lane outside s-and-t was sourced. Rejections, all for failing the gate: Roch and Meier at Mesirow (snippet only, bio never fetched), Glynn and Quigley at Drexel Hamilton (no title shown), the Bancroft and Penserra team pages (names without titles), and Izaac Brook (already on file).
+
+**Drafts (part B): 3 connection notes, 253 to 257 characters**, to Wong 10-29, Dalal 10-26 and Foreman 11-03. On the stdin gate every one cleared everything except ANCHOR (the stdin artifact). None of the new contacts has a profile URL on file, so Kenneth finds each one by name + firm.
+
+**Brief:** `JARVIS/wiki/raw/agents/extro/2026-10-19-extro-daily.md`. Nothing sent.
 
 ## DAILY 2026-10-13 retry (extro): GONE-QUIET LEDGER from Kenneth's own export, 5 net-new warm files, 1 corrected, 4 drafts
 Joined messages.csv (85 Kenneth-opened two-way threads; only 9 had a CRM file) to every file's last_touch. Two events explain the finance silences: the 03-17 batch (4 same-day replies, 2 meeting offers, both lost because Kenneth never sent the times he promised) and the 02-28 re-ping (2/2 previously engaged people booked, 0/5 thin threads answered). New: anders-opitz, christopher-topczewski, frank-hreshko (drafted); john-losavio, alexander-cohn (held). marcelo-espana CORRECTED from cold to warm-lapsed; pirate Draft AC collision noted in both files. linkedin_graph.py slug() drops accented letters (España was read as missing). All 4 drafts SEND / SLOP 0.0. Brief: JARVIS/wiki/raw/agents/extro/2026-10-13-extro-daily-gone-quiet.md. Nothing sent.
