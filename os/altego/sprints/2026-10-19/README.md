@@ -50,10 +50,20 @@ Review brief to ANVIL: `os/altego/routed/2026-10-19-taste-integration-review.md`
 | Thread | State 10-19 |
 |---|---|
 | "47 active members" | `e5e2b25` is already on `origin/beta/friends`, but it's still live (2 hits, curl 07:50). **Only a Render Manual Deploy is missing.** |
-| `exp/easy-first-prompt` @ `cff68d6` (prompt 1 leak fix) | Unshipped and stacked on e5e2b25. It doesn't conflict with the taste branch's files in principle, but untested together. |
+| `exp/easy-first-prompt` @ `cff68d6` (prompt 1 leak fix) | Unshipped and stacked on e5e2b25. `git merge-tree` against integ/taste: **clean merge** (not e2e-tested together). |
 | `chore/render-build-filter` @ `ce487f2` | Unshipped. It ends Manual Deploys for root files. |
 | Applications | ZF Thu 10-22, DRF Fri 10-23, speedrun 10-30, YC 10-31. Drafts are in `vc-playbook/`. Entity: pick a CPA this week (a ZF yes fires the C-corp + 83(b) trigger). |
 | Monday list | 15 texts to non-close friends, 5 finisher calls, the Personality Hacker email, founder script 01. All Kenneth's. |
 | 10-21 | Read `node os/altego/csuite/scoreboard.mjs`, then update the deck's traction/next14 slides. |
 
 ## Kenneth's decisions (one line each)
+1. Click Render **Manual Deploy** so `e5e2b25` goes live and "47 active members" disappears. It's already pushed; this is the only step left.
+2. Ship `integ/taste-2026-10-19` after ANVIL's review, or hold it. It includes the global Ink ground.
+3. Keep or drop `055dbc7`, which says "8 questions and 28 quick picks" in place of "a few either/or choices".
+4. T1: "Begin Initiation" becomes "Start" / "Take the test", or keep it.
+5. T4: on phones, drop the reveal portrait or recompose explorer/magician/jester.
+6. Ship `cff68d6` (easy first prompt), which targets the prompt-1 leak (6 of 11 got past p1).
+7. Merge `ce487f2` (render build filter) so root-file pushes deploy by themselves.
+8. Reel 2 grade: dark (a clean repeat of angle-b) or light (PLAYBOOK).
+9. Send the wave-1 founding-creator emails, by hand, only to contact routes marked VERIFIED.
+10. Paste `os/altego/routed/2026-10-19-taste-integration-review.md` into the ANVIL tab.

@@ -2,7 +2,7 @@
 source_id: 2026-10-19-benchmarking-prompt-optimization-of-large-language-models-wi
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-19-benchmarking-prompt-optimization-of-large-language-models-wi.md
 queued: 2026-10-19 08:19:46
-status: pending
+status: ingested
 ---
 
 # Brief: Chess-Based Benchmark for Automatic Prompt Optimization

@@ -4,6 +4,17 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-19] ingest | Benchmarking Prompt Optimization of Large Language Models With Chess (arXiv:2610.00416)
+
+Source: `raw/web/2026-10-19-benchmarking-prompt-optimization-of-large-language-models-wi.md` (abstract only, arXiv:2610.00416, cs.AI).
+
+- New source page: `pages/sources/2026-10-19-benchmarking-prompt-optimization-of-large-language-models-wi.md`. Load-bearing claim: APO produces gains, unchanged performance, AND regressions depending on method–model pairing — optimization is not uniformly beneficial; discriminative result directly relevant to JARVIS promptTemplate QA and Auctus client prompt strategy verification.
+- New concept stub: `pages/concepts/automatic-prompt-optimization.md` — founding source for APO as named benchmark methodology; chess-puzzle design pattern (cheap, renewable, deterministic) documented; links to [[jarvis]], [[auctus-systems-and-ops]], [[agentic-evaluation]].
+- Updated `pages/concepts/agentic-evaluation.md` — D94 comment added; source appended to frontmatter.
+- Updated `pages/entities/auctus-systems-and-ops.md` — Auctus delivery surface #102 comment added; source appended to frontmatter.
+- Updated `pages/entities/jarvis.md` — comment added tying APO to JARVIS loop promptTemplate optimization; source appended to frontmatter.
+- Connection check passed: source page → [[auctus-systems-and-ops]] (type: entity) in one hop. Reverse links: both entity pages updated. index.md entries added (Paper #176, Auctus delivery surface #102, D94, new concept stub).
+
 ## [2026-10-19] ingest | R²Flow: Recursive Self-Improvement via Recursive Skill Evolution (arXiv:2609.33867)
 
 Source: `raw/web/2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol.md` (abstract only, arXiv:2609.33867v2, cs.AI).
