@@ -1580,3 +1580,4 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-10-18,Joe Wiessner Realty LLC,drafted,,apex,,apex,areas/auctus/apex/drafts/joe-wiessner-realty-llc.md
 2026-10-18,"Realty Direct NY, Inc.",drafted,,apex,,apex,areas/auctus/apex/drafts/realty-direct-ny-inc.md
 2026-10-18,Contour Mortgage Corporation,drafted,,apex,,apex,areas/auctus/apex/drafts/contour-mortgage-corporation.md
+2026-10-19,Brown Harris Stevens NJ - Hoboken,stage-change,lost,meeting,,bmw:master,via /pipeline board
