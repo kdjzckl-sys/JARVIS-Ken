@@ -1,0 +1,137 @@
+DRAFT. HAVE IT REVIEWED BEFORE A CLIENT RECEIVES IT.
+On-call version of 02-diagnostic-agreement-DRAFT.txt, made 2026-10-19 (JARVIS, on Kenneth's ruling: "the agreement and the link together"). Not legal advice.
+Delete everything above the line and the review notes at the bottom, then export to PDF as "Auctus Diagnostic Agreement.pdf". This is the file attached to the on-call payment email.
+
+------------------------------------------------------------
+
+DIAGNOSTIC AGREEMENT
+
+This agreement is between:
+
+Auctus Systems & Ops ("Auctus"), [LEGAL ENTITY NAME, or "Kenneth Lionel, doing business as Auctus Systems & Ops"], 923 Garden Street, Hoboken, NJ 07030, kenneth@auctussystemsops.com
+
+and
+
+the business, or the person, that pays the Diagnostic payment link sent together with this agreement ("Client").
+
+Effective date: the date Client pays the payment link or signs this agreement, whichever comes first.
+
+
+1. WHAT AUCTUS WILL DO
+
+1.1 Auctus will run a Diagnostic on one workflow: the one Client and Auctus agreed on the call. Within one hour of payment, Auctus confirms that workflow in writing by email (the "kickoff email"). If Client replies that the description is wrong, Client's correction controls.
+
+1.2 The Diagnostic runs over seven calendar days, starting at the kickoff call booked on the call and confirmed in the kickoff email (day 1). Auctus holds client calls on Fridays and Saturdays, so the readout call takes place on the first Friday or Saturday on or after day 7, and no later than 8 calendar days after kickoff.
+
+1.3 Auctus will deliver, in Client's portal:
+  (a) By day 3. A map of the workflow as it runs today: each step, its owner, the tool it lives in, and the hours it takes.
+  (b) By day 6. An upside model: each fix worth making, the hours or dollars it would recover per month, and its cost to build. Every figure will trace to a Client record or to an assumption stated next to it.
+  (c) At the readout. A ranked plan with scope and a fixed price for the first build, walked through on a 45-minute readout call.
+
+1.4 Out of scope: building, installing or changing any system or software; any workflow other than the one confirmed under 1.1; and any legal, tax, accounting, investment or regulatory advice.
+
+
+2. WHAT CLIENT WILL DO
+
+2.1 By kickoff: provide the last 30 days of the workflow's records in whatever form they exist, and view access to the system it runs in, or a screen-share if Client prefers.
+
+2.2 By day 2: 90 minutes with the person who does the work.
+
+2.3 Answer follow-up questions within one business day.
+
+2.4 If Client is late with any of these, the delivery dates move by the same number of days. Fees are unchanged.
+
+
+3. FEE AND PAYMENT
+
+3.1 Fee: the amount on the payment link Client pays, fixed. That is $2,499, or $1,250 at the founding-client rate (50% off the standard $2,499), which Auctus offers to its first three clients only.
+
+3.2 The fee is due in full when Client pays the payment link or signs this agreement, whichever comes first. Work starts once the fee is received. Payment is made by card or bank transfer through Stripe.
+
+3.3 No other fees, expenses or hourly charges apply to the Diagnostic.
+
+
+4. CREDIT TOWARD A BUILD
+
+4.1 If Client signs a build agreement with Auctus within 30 days after the readout call, the fee Client actually paid under section 3 is credited against that build's price. A Client who paid $1,250 receives $1,250 of credit; a Client who paid $2,499 receives $2,499.
+
+4.2 After 30 days the credit lapses. Client keeps every deliverable either way.
+
+4.3 Client is under no obligation to buy a build.
+
+
+5. CANCELLATION AND REFUNDS
+
+5.1 Client may cancel by email at any time before the kickoff call and receive a full refund.
+
+5.2 After kickoff, the fee is not refundable, except under 5.3.
+
+5.3 If Auctus does not deliver the three items in 1.3 within 14 calendar days of kickoff, for reasons that are not Client's delay under 2.4, Client may cancel by email and Auctus will refund the full fee.
+
+
+6. NO GUARANTEED RESULTS
+
+6.1 The Diagnostic is a measurement and a recommendation. Auctus does not promise any particular saving, revenue figure or outcome, either from the Diagnostic or from any build it recommends.
+
+6.2 The upside model is an estimate built from Client's records and stated assumptions. Its accuracy depends on the records Client provides. Client decides what to act on.
+
+
+7. CONFIDENTIALITY
+
+7.1 Each party will keep the other's non-public information confidential, use it only for this Diagnostic, and share it only with people who need it for that purpose and are bound to keep it confidential.
+
+7.2 This does not cover information that is public through no fault of the receiving party, that the receiving party already had or developed independently, or that must be disclosed by law (with prompt notice to the other party where the law allows).
+
+7.3 Auctus will not name Client, or describe Client's work, publicly or to other prospects without Client's written permission.
+
+7.4 This section survives for 3 years after the readout call.
+
+
+8. CLIENT DATA
+
+8.1 The Diagnostic uses Client's business records, not the personal information of Client's customers. Where a record contains customer personal information, Auctus will review it by screen-share and will not take a copy.
+
+8.2 Auctus will not upload Client records containing customer personal information to any third-party AI service.
+
+8.3 Within 30 days after the readout call, Auctus will delete the copies of Client records it holds, unless Client signs a build agreement that needs them.
+
+
+9. OWNERSHIP
+
+9.1 Client owns its records and the three deliverables in 1.3, and may use them for any internal purpose, including with another vendor.
+
+9.2 Auctus keeps ownership of its general methods, tools, templates and know-how, including anything it already had before this agreement.
+
+
+10. LIABILITY
+
+10.1 Neither party is liable to the other for indirect, incidental or consequential damages, or for lost profits.
+
+10.2 Each party's total liability under this agreement is capped at the fee paid under section 3.
+
+10.3 Sections 10.1 and 10.2 do not limit liability for a breach of section 7 or section 8, or for fraud or wilful misconduct.
+
+
+11. GENERAL
+
+11.1 Auctus is an independent contractor.
+
+11.2 This agreement, together with the kickoff email under 1.1, is the whole agreement about the Diagnostic. Changes must be in writing and accepted by both parties, by email is fine.
+
+11.3 New Jersey law governs this agreement. Any dispute goes to the state or federal courts in Hudson County, New Jersey.
+
+11.4 Client received this agreement together with the payment link. Client's payment of the fee counts as acceptance of this agreement. Auctus will also place a copy in Client's portal for electronic signature by both parties, which confirms the same terms.
+
+
+Auctus Systems & Ops
+Kenneth Lionel, CEO
+
+
+------------------------------------------------------------
+REVIEW NOTES (delete before sending; for the reviewer and Kenneth)
+
+1. Same terms as 02-diagnostic-agreement-DRAFT.txt, rewritten so one pre-made PDF works for every client at either price: no client name, workflow or kickoff date is typed on the call. The specifics are fixed in the kickoff email (1.1, 1.2, 11.2). Review notes 1, 5 and 6 of file 02 apply here too.
+2. 11.4 is the clause most worth the reviewer's time. It now rests on the client having the agreement in hand before paying, which is why it goes out in the same message as the link. Confirm payment-as-acceptance holds in NJ for a services agreement of this size.
+3. Founding credit: decided by Kenneth 2026-10-19. A $1,250 client gets $1,250 of credit (4.1).
+4. Credit window: decided by Kenneth 2026-10-19. 30 days (4.1-4.2).
+5. Diagnostic length: decided by Kenneth 2026-10-19. 7 days (1.2-1.3).

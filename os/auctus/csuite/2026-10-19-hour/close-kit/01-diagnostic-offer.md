@@ -29,7 +29,7 @@ Calls only happen on Fridays and Saturdays. A Saturday kickoff reads out the nex
 
 - **$2,499**, fixed. Due when you sign.
 - **First three clients: $1,250**, half off. Auctus is new, and the price says so.
-- **Credited in full** against a build you start within 30 days of the readout. If you don't build, you keep the map, the model and the plan.
+- **Credited in full** against a build you start within 30 days of the readout: whatever you paid ($1,250 or $2,499) comes off the build. If you don't build, you keep the map, the model and the plan.
 - Cancel before kickoff and you get every dollar back.
 
 ## What it isn't

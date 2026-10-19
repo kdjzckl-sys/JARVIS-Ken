@@ -14,7 +14,8 @@ Inputs: seat files `cro.md`, `cfo.md`, `cmo.md` and `coo.md`; Advisory `../advis
 
 1. **B.** Cold `outbox.json` takes Monday's slot. Warm sends Tuesday, and the cold queues slide a day (see SEND.md). Zona's warm email is removed, since it gets the cold one Monday.
 2. **B: 7 days.** It matches the SOW sheet and lambo's one-pager P (map by day 3, model by day 6, readout on day 7). The close kit (01, 02 §1.2-1.3, 03 grid, 04) and the Payment Link text in cfo.md step 3 are updated. A Friday kickoff reads out on day 8, because there are no Thursday calls.
-3. **Yes:** credited against a build started within 30 days. Already in the draft and the Payment Link text. The $1,250-vs-$2,499 credit for founding clients is still open.
+3. **Yes:** credited against a build started within 30 days. **A $1,250 founding client gets $1,250 of credit**, the fee actually paid (agreement 4.1, offer one-pager).
+5. **Agreement and link together** (the Buyer edit). On the call, one email goes out with `Auctus Diagnostic Agreement.pdf` attached and the Payment Link under it. The PDF comes from the new `close-kit/02a-agreement-on-call-DRAFT.txt`: same terms, no per-client fields, and the workflow and kickoff are fixed in the hour-1 email. That also makes 11.4's "payment after receiving the agreement counts as acceptance" true, where before they would have paid with no agreement in hand. The text is now only a nudge pointing at the email. New Kenneth step 5a in cfo.md: export the PDF and make the two Gmail drafts (10 min, Friday critical path, so Stripe is now ~38 min).
 4. **Send gatekeeper-given addresses.** All Island is already gate-verified and goes by runner. ATL, Veno and The Agency Rutherford are not in the gate's verified store, so the runner refuses them. They're in `cro-warm-handsend.md` for Kenneth to send by hand. JARVIS did not mark them "verified" to slip them past the gate.
 
 ## Decisions as posed (kept for the record)

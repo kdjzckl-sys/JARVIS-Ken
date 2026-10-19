@@ -53,7 +53,7 @@ Effective date: the date Client signs or pays, whichever comes first.
 
 4. CREDIT TOWARD A BUILD
 
-4.1 If Client signs a build agreement with Auctus within 30 days after the readout call, the full fee Client paid under section 3 is credited against that build's price.
+4.1 If Client signs a build agreement with Auctus within 30 days after the readout call, the fee Client actually paid under section 3 is credited against that build's price. A Client who paid $1,250 receives $1,250 of credit; a Client who paid $2,499 receives $2,499.
 
 4.2 After 30 days the credit lapses. Client keeps every deliverable either way.
 
@@ -136,9 +136,9 @@ By: ______________________   [NAME, TITLE]            Date: ____________
 REVIEW NOTES (delete before sending; for the reviewer and Kenneth)
 
 1. Contracting party. MEMORY 2026-10-04 says LLC status is unknown, and the portal's 08-23 gap register lists "unformed entity". If there is no LLC, Kenneth signs personally and section 10's cap is his personal exposure. Fill the entity line truthfully either way.
-2. Credit window. 30 days matches the live site (main branch, index.html FAQ and Diagnostic card). The feat/grey-blue-landing branch drops the "30 days" wording from the visible copy. Kenneth picks one number, and the site and this agreement must say the same thing.
-3. Founding credit. Drafted as "the fee Client paid is credited", so a $1,250 client gets $1,250 of credit, not $2,499. Kenneth's call.
-4. 11.4 says paying after receiving the agreement counts as acceptance. A reviewer should confirm that holds in NJ, because the close sequence takes payment on the call and gets the signature within the hour.
+2. Credit window. DECIDED by Kenneth 2026-10-19: 30 days, which matches the live site (main branch). If the feat/grey-blue-landing branch drops "30 days" from the visible copy, the site must be brought back in line with this.
+3. Founding credit. DECIDED by Kenneth 2026-10-19: a $1,250 client gets $1,250 of credit (4.1).
+4. 11.4 says paying after receiving the agreement counts as acceptance. Since 2026-10-19 the client receives 02a-agreement-on-call-DRAFT.txt (as a PDF) together with the payment link, so they have the terms before paying. This portal copy is the countersigned version of the same terms. A reviewer should still confirm payment-as-acceptance holds in NJ.
 5. Section 5.3, the 14-day backstop refund, is a CFO-seat recommendation, not something Kenneth has ratified. It replaces nothing on the site. Remove it if he doesn't want it.
 6. Clauses most worth paying a reviewer for: 10 (liability), 6 (no guarantee), 8 (data). Portal templates README recommends a flat-fee NJ attorney review of the MSA and SOW. This short agreement is meant to stand on its own for the Diagnostic, so the MSA is not needed at this stage.
 7. Plain text on purpose. The portal renders inline terms as plain text, and the signature hash covers exactly these characters (auctus-portal/templates/README.md).
