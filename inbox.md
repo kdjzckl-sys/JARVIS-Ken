@@ -353,3 +353,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-19 13:35] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-19-markets-midday.md (turns=20, cost=$1.3446)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-19)
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-19.md — overnight fleet rollup
+[2026-10-19 14:00] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-19.md (turns=15, cost=$0.7269)
