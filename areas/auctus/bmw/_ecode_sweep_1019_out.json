@@ -1,0 +1,821 @@
+{
+"Township of Aberdeen": {
+"code": "AB4052",
+"hits": [
+{
+"ord": "Ord. No. 18-2026",
+"adopted": "2026-09-03",
+"subject": "Property Maintenance Amendment Ch 13",
+"new": false
+}
+],
+"n_rows": 20,
+"status": 200
+},
+"City of Absecon": {
+"code": "AB0281",
+"hits": [],
+"n_rows": 212,
+"status": 200
+},
+"Township of Alexandria": {
+"code": "AL1642",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Township of Allamuchy": {
+"code": "AL0810",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Allendale": {
+"code": "AL0255",
+"hits": [],
+"n_rows": 7,
+"status": 200
+},
+"Borough of Allenhurst": {
+"code": "AL4036",
+"hits": [],
+"n_rows": 10,
+"status": 200
+},
+"Borough of Allentown": {
+"code": "AL0466",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Alloway": {
+"code": "AL0617",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Alpha": {
+"code": "AL0476",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Borough of Alpine": {
+"code": "AL1893",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Andover": {
+"code": "AN0940",
+"hits": [],
+"n_rows": 7,
+"status": 200
+},
+"Township of Andover": {
+"code": "AN2011",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Asbury Park": {
+"code": "AS4053",
+"hits": [],
+"n_rows": 6,
+"status": 200
+},
+"Atlantic County": {
+"code": "AT0854",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Atlantic City": {
+"code": "AT0848",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Atlantic Highlands": {
+"code": "AT0153",
+"hits": [],
+"n_rows": 15,
+"status": 200
+},
+"Borough of Avalon": {
+"code": "AV0783",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of Avon-by-the-Sea": {
+"code": "AV0655",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Barnegat": {
+"code": "BA0366",
+"hits": [],
+"n_rows": 10,
+"status": 200
+},
+"Borough of Barnegat Light": {
+"code": "BA1585",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Borough of Barrington": {
+"code": "BA0713",
+"hits": [],
+"n_rows": 24,
+"status": 200
+},
+"Borough of Bay Head": {
+"code": "BA1546",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Bayonne": {
+"code": "BA2788",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Beach Haven": {
+"code": "BE0382",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Beachwood": {
+"code": "BE0372",
+"hits": [
+{
+"ord": "Ord. No. 2026-20",
+"adopted": "2026-09-16",
+"subject": "Building and Housing Amendment Ch 10",
+"new": false
+}
+],
+"n_rows": 24,
+"status": 200
+},
+"Township of Bedminster": {
+"code": "BE4090",
+"hits": [],
+"n_rows": 16,
+"status": 200
+},
+"Township of Belleville": {
+"code": "BE4059",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Bellmawr": {
+"code": "BE0365",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Belmar": {
+"code": "BE4028",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Town of Belvidere": {
+"code": "BE0829",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Borough of Bergenfield": {
+"code": "BE1383",
+"hits": [
+{
+"ord": "Ord. No. 26-2673",
+"adopted": "2026-09-01",
+"subject": "Property Maintenance: Resale Certificates (or new tenant certificate) Ch 232",
+"new": false
+}
+],
+"n_rows": 14,
+"status": 200
+},
+"Township of Berkeley": {
+"code": "BE0455",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Borough of Berlin": {
+"code": "BE0276",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Township of Berlin": {
+"code": "BE0574",
+"hits": [],
+"n_rows": 6,
+"status": 200
+},
+"Township of Bernards": {
+"code": "BE1659",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Bernardsville": {
+"code": "BE0284",
+"hits": [],
+"n_rows": 12,
+"status": 200
+},
+"Township of Bethlehem": {
+"code": "BE1218",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"City of Beverly": {
+"code": "BE3153",
+"hits": [],
+"n_rows": 14,
+"status": 200
+},
+"Township of Blairstown": {
+"code": "BL1895",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Township of Bloomfield": {
+"code": "BL0918",
+"hits": [],
+"n_rows": 31,
+"status": 200
+},
+"Borough of Bloomingdale": {
+"code": "BL0149",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Bloomsbury": {
+"code": "BL2976",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Bogota": {
+"code": "BO4055",
+"hits": [],
+"n_rows": 15,
+"status": 200
+},
+"Town of Boonton": {
+"code": "BO1912",
+"hits": [],
+"n_rows": 6,
+"status": 200
+},
+"Township of Boonton": {
+"code": "BO1072",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Bordentown": {
+"code": "BO1079",
+"hits": [
+{
+"ord": "Ord. No. 2026-010",
+"adopted": "2026-10-13",
+"subject": "Business Registration",
+"new": true
+}
+],
+"n_rows": 8,
+"status": 200
+},
+"Township of Bordentown": {
+"code": "BO3500",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Bound Brook": {
+"code": "BO3867",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Bradley Beach": {
+"code": "BR2100",
+"hits": [],
+"n_rows": 16,
+"status": 200
+},
+"Township of Branchburg": {
+"code": "BR4037",
+"hits": [],
+"n_rows": 9,
+"status": 200
+},
+"Borough of Branchville": {
+"code": "BR0917",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Brick": {
+"code": "BR0201",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Bridgeton": {
+"code": "BR1941",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Township of Bridgewater": {
+"code": "BR0606",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Brielle": {
+"code": "BR0342",
+"hits": [],
+"n_rows": 6,
+"status": 200
+},
+"City of Brigantine": {
+"code": "BR1062",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Brooklawn": {
+"code": "BR0898",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Borough of Buena": {
+"code": "BU0877",
+"hits": [],
+"n_rows": 14,
+"status": 200
+},
+"Township of Buena Vista": {
+"code": "BU0613",
+"hits": [],
+"n_rows": 21,
+"status": 200
+},
+"City of Burlington": {
+"code": "BU2898",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Township of Burlington": {
+"code": "BU2696",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Byram": {
+"code": "BY0627",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Borough of Caldwell": {
+"code": "CA1417",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"City of Camden": {
+"code": "CA1078",
+"hits": [],
+"n_rows": 27,
+"status": 200
+},
+"City of Cape May": {
+"code": "CA1942",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Cape May Point": {
+"code": "CA0524",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Carlstadt": {
+"code": "CA2026",
+"hits": [],
+"n_rows": 12,
+"status": 200
+},
+"Township of Carneys Point": {
+"code": "CA0753",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Carteret": {
+"code": "CA1020",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Cedar Grove": {
+"code": "CE0630",
+"hits": [],
+"n_rows": 12,
+"status": 200
+},
+"Borough of Chatham": {
+"code": "CH0482",
+"hits": [],
+"n_rows": 10,
+"status": 200
+},
+"Township of Chatham": {
+"code": "CH4056",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Cherry Hill": {
+"code": "CH2673",
+"hits": [],
+"n_rows": 8,
+"status": 200
+},
+"Borough of Chesilhurst": {
+"code": "CH2676",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Chester": {
+"code": "CH1917",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Chester": {
+"code": "CH1594",
+"hits": [],
+"n_rows": 7,
+"status": 200
+},
+"Township of Chesterfield": {
+"code": "CH1100",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"Township of Cinnaminson": {
+"code": "CI0302",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Clark": {
+"code": "CL2905",
+"hits": [
+{
+"ord": "Ord. No. 26-22",
+"adopted": "2026-08-17",
+"subject": "Affordable Housing Amendment Ch 66",
+"new": false
+}
+],
+"n_rows": 5,
+"status": 200
+},
+"Borough of Clayton": {
+"code": "CL0489",
+"hits": [],
+"n_rows": 16,
+"status": 200
+},
+"Borough of Clementon": {
+"code": "CL0179",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"Borough of Cliffside Park": {
+"code": "CL4038",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"City of Clifton": {
+"code": "CL0966",
+"hits": [],
+"n_rows": 27,
+"status": 200
+},
+"Town of Clinton": {
+"code": "CL0749",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Clinton": {
+"code": "CL1920",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Borough of Closter": {
+"code": "CL0218",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Collingswood": {
+"code": "CO0317",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Colts Neck": {
+"code": "CO0256",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Commercial": {
+"code": "CO2750",
+"hits": [],
+"n_rows": 5,
+"status": 200
+},
+"City of Corbin": {
+"code": "CO0876",
+"hits": [
+{
+"ord": "Ord. No. 6-2026",
+"adopted": "2026-09-14",
+"subject": "Property Maintenance Standards Amendment Ch 64",
+"new": false
+}
+],
+"n_rows": 6,
+"status": 200
+},
+"Township of Cranbury": {
+"code": "CR0758",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Cranford": {
+"code": "CR1142",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Cresskill": {
+"code": "CR0806",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Deal": {
+"code": "DE4069",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Deerfield": {
+"code": "DE0850",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Delanco Sewerage Authority": {
+"code": "DE2618",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Delanco": {
+"code": "DE0379",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Delaware": {
+"code": "DE2728",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Township of Delran": {
+"code": "DE1570",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Borough of Demarest": {
+"code": "DE0832",
+"hits": [],
+"n_rows": 53,
+"status": 200
+},
+"Township of Dennis": {
+"code": "DE1245",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Denville": {
+"code": "DE3650",
+"hits": [],
+"n_rows": 16,
+"status": 200
+},
+"Township of Deptford": {
+"code": "DE0193",
+"hits": [],
+"n_rows": 372,
+"status": 200
+},
+"Town of Dover": {
+"code": "DO1378",
+"hits": [],
+"n_rows": 82,
+"status": 200
+},
+"Borough of Dumont": {
+"code": "DU0888",
+"hits": [
+{
+"ord": "Ord. No. 1673",
+"adopted": "2026-09-01",
+"subject": "Affordable Housing Amendment Ch 98",
+"new": false
+}
+],
+"n_rows": 4,
+"status": 200
+},
+"Borough of Dunellen": {
+"code": "DU0547",
+"hits": [
+{
+"ord": "Ord. No. 2026-18",
+"adopted": "2026-09-08",
+"subject": "Property Maintenance Amendment Ch 217",
+"new": false
+}
+],
+"n_rows": 4,
+"status": 200
+},
+"Township of Eagleswood": {
+"code": "EA0480",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Township of East Amwell": {
+"code": "EA1837",
+"hits": [],
+"n_rows": 31,
+"status": 200
+},
+"Township of East Brunswick": {
+"code": "EA0493",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Township of East Hanover": {
+"code": "EA0822",
+"hits": [],
+"n_rows": 3,
+"status": 200
+},
+"Borough of East Newark": {
+"code": "EA4039",
+"hits": [],
+"n_rows": 2,
+"status": 200
+},
+"City of East Orange": {
+"code": "EA0647",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of East Rutherford": {
+"code": "EA1769",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of East Windsor": {
+"code": "EA4077",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Eastampton": {
+"code": "EA0462",
+"hits": [],
+"n_rows": 9,
+"status": 200
+},
+"Borough of Eatontown": {
+"code": "EA0040",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Edgewater": {
+"code": "ED0532",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Township of Edgewater Park": {
+"code": "ED3219",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Township of Edison": {
+"code": "ED0440",
+"hits": [
+{
+"ord": "Ord. No. O.2285-2026",
+"adopted": "2026-09-09",
+"subject": "Housing Amendment Ch 17",
+"new": false
+}
+],
+"n_rows": 4,
+"status": 200
+},
+"Egg Harbor City": {
+"code": "EG0268",
+"hits": [],
+"n_rows": 10,
+"status": 200
+},
+"Township of Egg Harbor": {
+"code": "EG0915",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Township of Elk": {
+"code": "EL0633",
+"hits": [],
+"n_rows": 0,
+"status": 200
+},
+"Borough of Elmer": {
+"code": "EL4070",
+"hits": [],
+"n_rows": 4,
+"status": 200
+},
+"Borough of Elmwood Park": {
+"code": "EL0259",
+"hits": [],
+"n_rows": 1,
+"status": 200
+},
+"Township of Elsinboro": {
+"code": "EL6582",
+"hits": [],
+"n_rows": 11,
+"status": 200
+},
+"Borough of Emerson": {
+"code": "EM0160",
+"hits": [],
+"n_rows": 0,
+"status": 200
+}
+}
