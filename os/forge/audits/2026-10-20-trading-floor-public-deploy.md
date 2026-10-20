@@ -340,3 +340,17 @@ repo `kdjzckl-sys/trading-floor` is **PRIVATE**.
 Re-gate the P2 follow-up commit as a diff read (rates canonical-URL gate plus
 all-failed memo, market failure backoff, next 15.5.28). Then run L1-L7 against
 the live alias and fold the results into this brief's ledger lines.
+
+## Live check results (ANVIL, 2026-10-20 ~15:20 ET)
+
+Deployed by Kenneth's approval: `dpl_GqLjkUd2Zs5LZoKLToH73zGFBBbg`, commit 6559621, alias https://trading-floor-black.vercel.app (READY, production).
+
+- **L1 PASS.** /api/market?symbol=AAPL went MISS then HIT (Age 2). /api/rates went MISS then HIT.
+- **L2 PASS.** With request `Cache-Control: no-cache` + `Pragma: no-cache`, the second call is still HIT, so P3-3 stays P3.
+- **L3 PASS.** Root sends Permissions-Policy, Referrer-Policy, X-Content-Type-Options nosniff, X-Frame-Options DENY and Strict-Transport-Security (max-age=63072000; includeSubDomains; preload). `Vercel-CDN-Cache-Control` appears on 0 client responses. No CSP header (none was in scope).
+- **L4 PASS.** `?symbol=AAPL` 200 with real Yahoo bars (Vercel adds nothing to request.url). `aapl`, `AAPL&x=1` and `FOO` each return 400 MISS, never HIT. `/api/mark%65t` returns 404 and never reaches the function, so P3-5 is moot.
+- **L5 PENDING.** Yahoo is answering from Vercel right now, so there's no failure path to observe. Re-check the first time Live degrades.
+- **L6 PASS.** `/_src` returns a 307 redirect, not a listing. The alias root loads logged out ("Trading Floor — paper trading simulator"). The per-deployment URL returns 302 (protected).
+- **L7 DUE 2026-10-21.** Look at Vercel Usage for /api/market invocations against the request rate.
+
+Modes working at deploy time: Simulated (always), Live (Yahoo answering), Replay (rides quote.bars, which are present). A Yahoo block would drop Live and Replay together.

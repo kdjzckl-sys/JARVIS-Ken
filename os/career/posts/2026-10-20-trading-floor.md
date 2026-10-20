@@ -1,6 +1,6 @@
 # LinkedIn post: Trading Floor (feedback ask)
 
-Status: DRAFT. Kenneth posts by hand. Blocked on `<URL>`, which is ANVIL's Vercel deploy (os/career/routed/2026-10-20-trading-floor-vercel.md). Don't post until the link opens on a phone.
+Status: DRAFT, READY. Kenneth posts by hand. ANVIL deployed it 2026-10-20 (os/forge/routed/2026-10-20-trading-floor-live.md); Simulated, Live and Replay all work as of ~15:20 ET. The alias may change later, so re-check the link before posting.
 Facts checked against the repo README on 2026-10-20 (one shared order book, Live/Replay/Simulated price modes, scoring split, t-stat, desks under lib/desks).
 
 ---
@@ -19,7 +19,7 @@ There's also a derivatives floor: rates, credit, equity, exotics, converts and X
 
 If you sit on a desk, I'd value 10 minutes of your honest feedback. What's wrong, what's missing, what would never happen on a real floor.
 
-<URL>
+https://trading-floor-black.vercel.app
 
 ---
 
@@ -31,7 +31,7 @@ Two seats, one order book: make markets on one side, work an institutional order
 
 If you've sat on a desk, 10 minutes of honest feedback would mean a lot.
 
-<URL>
+https://trading-floor-black.vercel.app
 
 ---
 
