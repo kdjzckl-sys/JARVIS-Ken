@@ -1,0 +1,49 @@
+---
+employer: "Point72"
+role: "2028 Point72 Academy Investment Analyst Summer Internship Program - US"
+lane: "s-and-t"
+status: "watch"
+term: "Summer 2028, 8 weeks, June to August 2028"
+class_years: "stated: 'A current student who will graduate from university between December 2028 and July 2029.'"
+eligible: "yes"
+location: "United States (no city stated)"
+seat: "unverified"
+seat_note: "Greenhouse 8876354002 location 'United States'; no office named in the posting"
+opens: "2026-10-19"
+closes: "rolling"
+date_confidence: "stated"
+score: 80
+score_note: "Eligibility 35/35: graduation Dec 2028-Jul 2029, exactly his class. Edge 14/25. Vector 14/20: fundamental equities analyst, buy-side. Timing 10/10: 'no set application deadline ... considered as they apply, until the program is at capacity'. Logistics 7/10. HELD: seat unverified (no city), and the posting bans GenAI on the application."
+apply_url: "https://boards.greenhouse.io/point72/jobs/8876354002"
+source_urls:
+  - https://boards-api.greenhouse.io/v1/boards/point72/jobs/8876354002
+lead_urls: []
+crm_link: ""
+packet: "none"
+cv_variant: ""
+ats: ""
+reviewed: ""
+sourced: "2026-10-20"
+applied: ""
+revisit: "2026-10-27"
+program: "not-insight"
+pay: "$120,000-$140,000 annual base, prorated (stated)"
+work_mode: "in-person"
+---
+
+# Point72 — 2028 Point72 Academy Investment Analyst Summer Internship Program - US
+
+## Why this fits (or doesn't)
+The only exact class-of-2029 summer seat found this pass, posted 10-19, reviewed in order of arrival, so early is better. Two holds: no city is named (seat gate), and the posting says 'any use of GenAI is strictly prohibited when completing this application', so hunter will not draft its essays.
+
+## Eligibility check
+Graduating Dec 2028 to Jul 2029: he is May 2029. Eligible as written. One application globally.
+
+## Referral path
+None in CRM.
+
+## Packet
+None, deliberately. The posting prohibits GenAI on the application, so the essays must be Kenneth's own. Hunter supplies only: the link, the CV variant to attach once routed, and the reminder that it is one application globally. Kenneth: confirm the office is New York on the form, then write it yourself.
+
+## Log
+- 2026-10-20 — Sourced and verified first-party (Greenhouse 8876354002, first published 2026-10-19). Watch 80: seat unverified, GenAI ban means no hunter-drafted packet.
