@@ -1752,3 +1752,10 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-10-20,Quintessential Mortgage Group LLC,drafted,,cruise,,cruise,areas/auctus/cruise/2026-10-20-w43-followup/outbox.json
 2026-10-20,DDK & Company LLP,drafted,,apex,,apex,areas/auctus/apex/drafts/ddk-company-llp.md
 2026-10-20,"Mayer Rispler & Co., PC",drafted,,apex,,apex,areas/auctus/apex/drafts/mayer-rispler-co-pc.md
+2026-10-20,Engel & Volkers Hoboken / Jersey City,email-sent,,contacted,,cruise:autosend,auto-send cdp; to=lisa.troyano@evrealestate.com; template=B-second-office; batch=2026-10-20-w43-followup
+2026-10-20,Hauss & Dwell Real Estate,email-sent,,contacted,,cruise:autosend,auto-send cdp; to=info@haussdwell.com; template=C-pulse; batch=2026-10-20-w43-followup
+2026-10-20,DeFino Realtors,email-sent,,contacted,,cruise:autosend,auto-send cdp; to=adamdefino201@gmail.com; template=C-pulse; batch=2026-10-20-w43-followup
+2026-10-20,Hudson Digs Realty LLC,email-sent,,contacted,,cruise:autosend,auto-send cdp; to=hiring@hudsondigsrealty.com; template=B-crm-double-entry; batch=2026-10-20-w43-followup
+2026-10-20,EXIT Realty Urban Living,email-sent,,contacted,,cruise:autosend,auto-send cdp; to=success@joinexitrealtyurbanliving.com; template=C-pulse; batch=2026-10-20-w43-followup
+2026-10-20,Costanza Realtors Inc,email-sent,,contacted,,cruise:autosend,auto-send cdp; to=info@costanzarealtors.com; template=B-lease-up; batch=2026-10-20-w43-followup
+2026-10-20,Mid-Realty Inc,email-sent,,contacted,,cruise:autosend,auto-send cdp; to=jarlynnhyde@midrealty.com; template=A-nar-46; batch=2026-10-20-w43-followup

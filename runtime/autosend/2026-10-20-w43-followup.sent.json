@@ -1,7 +1,5 @@
 {
-  "sent": [],
-  "unconfirmed": [],
-  "clicking": [
+  "sent": [
     {
       "to": "lisa.troyano@evrealestate.com",
       "subject": "The new Jersey City office",
@@ -19,8 +17,34 @@
       "subject": "Not using AI yet",
       "lead": "defino-realtors",
       "ts": "2026-10-20T18:52:06.486040+00:00"
+    },
+    {
+      "to": "hiring@hudsondigsrealty.com",
+      "subject": "Lofty and the MLS",
+      "lead": "hudson-digs-realty-llc",
+      "ts": "2026-10-20T18:53:28.612743+00:00"
+    },
+    {
+      "to": "success@joinexitrealtyurbanliving.com",
+      "subject": "Recruiting and AI",
+      "lead": "exit-realty-urban-living",
+      "ts": "2026-10-20T18:55:38.646993+00:00"
+    },
+    {
+      "to": "info@costanzarealtors.com",
+      "subject": "B22 and Prospect Crossing",
+      "lead": "costanza-realtors-inc",
+      "ts": "2026-10-20T18:57:27.380569+00:00"
+    },
+    {
+      "to": "jarlynnhyde@midrealty.com",
+      "subject": "AI and your 50 agents",
+      "lead": "mid-realty-inc",
+      "ts": "2026-10-20T18:58:45.348779+00:00"
     }
   ],
+  "unconfirmed": [],
+  "clicking": [],
   "batch_id": "2026-10-20-w43-followup",
   "transport": "cdp"
 }
