@@ -849,3 +849,5 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 <!-- draft-count: 5 -->
 - 2026-10-19 10:40 | sourced 4 / drafted 4 | slug: extro-daily
 <!-- draft-count: 4 -->
+- 2026-10-20 14:18 | sourced 3 / drafted 4 | slug: extro-daily
+<!-- draft-count: 4 -->

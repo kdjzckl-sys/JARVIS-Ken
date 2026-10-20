@@ -12,8 +12,8 @@ status: warm
 sourced: 2026-10-01
 first_touch: 2026-10-14
 planned_first_touch: ""
-last_touch: 2026-10-14
-next_touch: 2026-10-20
+last_touch: 2026-10-20
+next_touch: 2026-10-27
 priority: high
 pirate_overlap: false
 email: elizabeth.mccrea@shu.edu
@@ -56,7 +56,7 @@ She evaluates pitches for a living. Ask what separates the student pitches that 
 
 ## Next step
 
-Send the staged reply today; they still think tonight is on or are waiting on you.
+Sent 2026-10-20. Wait for a reply; one follow-up around 2026-10-27 if quiet.
 
 ## Draft — postponement reply
 
@@ -74,7 +74,7 @@ Send the staged reply today; they still think tonight is on or are waiting on yo
 > Kenneth
 
 **Evidence:**
-- Outlook SHU Drafts folder, subject "RE: From Pirates Pitch judging to Oct 20", saved 2026-10-20 (unsent).
+- Outlook SHU Drafts folder, subject "RE: From Pirates Pitch judging to Oct 20", sent 2026-10-20.
 - Original email "From Pirates Pitch judging to Oct 20" sent 2026-10-14 from kenneth.lionel@student.shu.edu.
 - Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
 
@@ -82,6 +82,6 @@ Send the staged reply today; they still think tonight is on or are waiting on yo
 
 - 2026-10-14 — Kenneth emailed: "From Pirates Pitch judging to Oct 20".
 - 2026-10-14 — Reply: 10-14: asked the time and whether she could join remotely via Teams. Kenneth's 'Teams link tomorrow' reply was never sent.
-- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Draft staged in Outlook, NOT sent.
+- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Sent from Outlook (SHU) 2026-10-20.
 
 <!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->

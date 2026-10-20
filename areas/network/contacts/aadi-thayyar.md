@@ -171,3 +171,5 @@ Email **reply inside Kenneth's own Sent thread `1a0a628299d9d68f`**. **Send Fri 
 - **Before sending:** (1) the address `aadi.thayyar@jpmorgan.com` is CONSTRUCTED, never observed; search Gmail for a bounce on the 09-21 send first, and if it bounced, do not send this to the same address. (2) The Chennai hook in the first touch is still UNSOURCED; this follow-up does not repeat it.
 - Follow-up trigger: this is t1. One t2 ten business days after it, then stop.
 - 2026-10-18 — Drafted by extro (connect queue followup, 14 days overdue). Nothing sent.
+
+- 2026-10-20: Queue followup (16 days overdue). The 10-18 followup-t1 is restated unchanged. Send only after a Gmail bounce check on the constructed address. Nothing sent (extro-daily).

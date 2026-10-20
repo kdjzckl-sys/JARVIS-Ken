@@ -8,12 +8,12 @@ how_kenneth_knows: ""
 role: Founder & CEO, Lumera Network; Agentic Coding Flywheel tools
 firm: Lumera Network
 how_met: cold
-status: cold
+status: contacted
 sourced: 2026-10-01
-first_touch: ""
+first_touch: 2026-10-20
 planned_first_touch: 2026-10-21
-last_touch: ""
-next_touch: 2026-10-21
+last_touch: 2026-10-20
+next_touch: 2026-10-27
 priority: low
 pirate_overlap: false
 email: jeffreyemanuel@gmail.com
@@ -56,7 +56,7 @@ Ask about agent skills doing real ops work, the same problem as Kenneth's fleet.
 
 ## Next step
 
-First touch: send the call-ask draft once an address is verified.
+Sent 2026-10-20. Wait for a reply; one follow-up around 2026-10-27 if quiet.
 
 ## Draft — first touch (call ask)
 
@@ -74,11 +74,11 @@ First touch: send the call-ask draft once an address is verified.
 > Kenneth
 
 **Evidence:**
-- Outlook SHU Drafts folder, subject "Slack to Mattermost in a weekend", saved 2026-10-20 (unsent).
+- Outlook SHU Drafts folder, subject "Slack to Mattermost in a weekend", sent 2026-10-20.
 - Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
 
 ## Touchpoints
 
-- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Draft staged in Outlook, NOT sent.
+- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Sent from Outlook (SHU) 2026-10-20.
 
 <!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->

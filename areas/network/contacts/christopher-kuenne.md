@@ -12,8 +12,8 @@ status: warm
 sourced: 2026-10-01
 first_touch: 2026-10-14
 planned_first_touch: ""
-last_touch: 2026-10-14
-next_touch: 2026-10-20
+last_touch: 2026-10-20
+next_touch: 2026-10-27
 priority: medium
 pirate_overlap: false
 email: ckuenne62@princeton.edu
@@ -56,7 +56,7 @@ Ask him to type Kenneth's founder personality in the Built for Growth framework.
 
 ## Next step
 
-Send the staged reply today; they still think tonight is on or are waiting on you.
+Sent 2026-10-20. Wait for a reply; one follow-up around 2026-10-27 if quiet.
 
 ## Draft — postponement reply
 
@@ -72,7 +72,7 @@ Send the staged reply today; they still think tonight is on or are waiting on yo
 > Kenneth
 
 **Evidence:**
-- Outlook SHU Drafts folder, subject "RE: Founder personality in an AI-built startup, Oct 20, Seton Hall", saved 2026-10-20 (unsent).
+- Outlook SHU Drafts folder, subject "RE: Founder personality in an AI-built startup, Oct 20, Seton Hall", sent 2026-10-20.
 - Original email "Founder personality in an AI-built startup, Oct 20, Seton Hall" sent 2026-10-14 from kenneth.lionel@student.shu.edu.
 - Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
 
@@ -80,6 +80,6 @@ Send the staged reply today; they still think tonight is on or are waiting on yo
 
 - 2026-10-14 — Kenneth emailed: "Founder personality in an AI-built startup, Oct 20, Seton Hall".
 - 2026-10-14 — Reply: 10-14: might speak at some point but the fall is busy; routed scheduling to Rosie (rose.kennedy@rosemark.com).
-- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Draft staged in Outlook, NOT sent.
+- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Sent from Outlook (SHU) 2026-10-20.
 
 <!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->

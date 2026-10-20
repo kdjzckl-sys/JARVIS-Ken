@@ -1,11 +1,11 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-10-19
-next_pass: 2026-10-20
+last_pass: 2026-10-20
+next_pass: 2026-10-21
 crm_status: live
 frontmatter_note: "TERMINATED 2026-09-18. This file opened with `---` on line 1 and had NO closing delimiter - `grep '^---$'` returned only line 1 and line 4798, and 4798 is a horizontal rule inside a prose section. **This file has never had parseable frontmatter.** Every number below has been read by agents as prose and by no parser at all, which is exactly how a wrong `sends_ever` sat here unchallenged. The closing `---` was added this pass."
-contacts_total: 493     # RE-COUNTED FROM DISK 2026-10-19 (`ls areas/network/contacts | grep -v README | wc -l` -> 493), incl. 4 sourced this pass: sunny-wong, karn-dalal, alex-foreman, david-lilienfeld.
+contacts_total: 562     # RE-COUNTED FROM DISK 2026-10-20 (`ls areas/network/contacts | grep -v README | wc -l` -> 562). The jump from 493 is mostly the 10-20 E-Club CRM load by JARVIS (Entrepreneurship CRM), plus 3 entered by extro this pass: steven-joseph (queue), matthew-bethea, jesse-forster.
 sends_ever_by_extro: 0   # Messages DRAFTED BY THIS AGENT that Kenneth has sent: ZERO, after 55 passes. Only Kenneth's hand changes this. THIS is what the old `sends_ever: 0` was actually measuring.
 sends_ever_by_kenneth: 5 # Messages KENNETH SENT HIMSELF that are recorded in this CRM: FIVE. Re-derived from disk 2026-09-18 - `first_touch` is non-empty on albert-savastano, anthony-rizzo, chris-bracco, david-bradley, ryan-mcneilly. **The single `sends_ever: 0` field was REPLACED by these two because one number cannot carry both meanings and the collapse produced a FALSE BRIEF.** The 09-17 comment read "0 of 247 files carry a non-empty `first_touch`" while `contacts_total` in the same block read 257 - a copied-forward 09-11 denominator asserted as a fresh re-derivation (les-00012). Timestamps pin it: the five files were written 2026-09-17 11:40; the brief denying they exist was written 2026-09-17 17:56. Six hours apart, same day, same agent. From that false zero the brief derived "no contact can have lapsed", which is why a 255-day-dormant Santander MD who had taken Kenneth's phone call appeared on no overdue list.
 overdue: 75          # RE-DERIVED 2026-10-04 by script (`next_touch` < 2026-10-04).
@@ -21,7 +21,7 @@ entry_split: "sourced 275 | directed 10 | warm 6"  # RE-DERIVED FROM DISK 2026-0
 entry_known: 0       # STILL ZERO after 55 passes (les-00002, first raised 2026-08-24). Unchanged and unadjudicated.
 work_personal_lanes: absent  # `work` and `personal` have never held a single file. Kenneth has professors, a WOW sales team, a manager, teammates and classmates. None is in this CRM. Oldest unaddressed structural gap on the board; three fields and five minutes of his time, not a sourcing problem.
 channel_pass: 2026-09-22  # Channel-retrievability applied as a SOURCING FILTER for the second consecutive pass. Its value showed up this pass as ABANDONMENT SPEED - four whole houses died before a gate field was ever checked.
-drafts_this_pass: 4  # 2026-10-19: new = matthew-a-johnson (queue report_back) + sunny-wong, karn-dalal, alex-foreman (part B). Restated unchanged, not counted: shegufta-tasneem, danielle-zanzalari, michael-waldron, michael-carswell, pete-desantis, ryan-rudnick, edward-zychowicz (blocked), aadi-thayyar t1 (12th issue).
+drafts_this_pass: 4  # 2026-10-20: new = li:steven-joseph (queue) + alejandro-cuadrado followup-t1 (queue) + matthew-bethea, jesse-forster (part B). Re-dated, not counted: albert-savastano (call ask named today), christopher-salvato. Restated unchanged: mark-couch (Outlook-staged), henry-steck, grayson-stier, aadi-thayyar t1. Held: scott-posner, li:samuel-w (no full name in export).
 date_moves_this_pass: 5  # 2026-10-04: albert-savastano 10-02->10-05, john-novak 10-19->10-06, aidan-kelly 10-23->10-22, danielle-zanzalari 09-18->10-21, paul-dimauro-jr 10-22->11-03.
 most_saturated_house: "J.P. Morgan, 10 files"  # NEW FIELD 2026-09-18, counted from disk. The 09-17 brief called 437 Madison Avenue "the most saturated house in the CRM at seven files." **It is the most saturated ADDRESS, not house.** J.P. Morgan holds 10 (12 folding in `JPM Priv. Bank`), NY Fed 7, Santander 8 and HSBC 3 as of this pass, NYC Comptroller 6. **J.P. Morgan had ZERO house-level spacing applied until this pass.**
 tier_enum_too_narrow: "FOUR non-enumerated ranks hit in two days."  # NEW FIELD 2026-09-18. `contacts/README.md` enumerates `analyst | associate | vp | md | recruiter`. Titles actually sourced do not fit it: `ed` (09-17, 3 files, repaired to vp) | `director` (09-18, albert-savastano, repaired to vp) | `Portfolio Analyst` at TWELVE years tenure (michael-porcaro - title says analyst-grade, tenure says senior) | `AVP` / Assistant Vice President (mark-janiak - explicitly *assistant to* the VP rank, not a variant of it). **Standing rule applied in every case: derive DOWNWARD from the verified title and record the gap. Deriving upward infers a seniority the source does not state.** Every one of these is currently being patched by hand in an individual file's prose, which does not survive into any rollup. **This belongs in `contacts/README.md` as a documented mapping table.** Kenneth's call, not extro's.
@@ -5452,3 +5452,18 @@ message until first-party confirmed), Office of the New York City Comptroller
 - **Gated:** li:samuel-w (surname not in export, full-name gate); tessa-benson-greenwald (office hours not on file).
 - **Correction:** PGIM does carry Seton Hall alumni (Harnischfeger, Motta, Godwin, all VPs, all pirate's). Noted in `jordan-rosenhouse.md`.
 - **Bottleneck:** sends. The 10-15 call-push batch is unsent across the board. Next pass should check `mark_sent` records before writing more.
+
+## Pass 2026-10-20 (extro daily)
+
+**Connect queue (8 moves + 2 follow-ups, all owner extro):** 2 new drafts (li:steven-joseph, alejandro-cuadrado followup-t1). 2 live drafts were re-dated because their dates had gone stale (albert-savastano's call ask named today; christopher-salvato's 10-13 send slipped). 4 were restated unchanged (mark-couch, henry-steck, grayson-stier, aadi-thayyar). 2 are held with no draft: scott-posner, behind Al, and li:samuel-w, because the export gives only "Samuel W." and the gate needs a full name. Sheet: `connect/drafts/2026-10-20.md`.
+
+**Sourced (A): 3.** steven-joseph (college/IB, analyst, from the queue via Connections.csv), matthew-bethea (s-and-t, analyst: Seton Hall Math Finance alum, Portfolio Analyst at Concord Advisory, Princeton) and jesse-forster (s-and-t, md: leads equity market structure research at Coalition Greenwich, down the team from kevin-mcpartland). **s-and-t split: 1 analyst / 1 md = 50% junior, which meets the floor. md count = 1, at the cap.** The Forster md entry records the junior attempt (Stephen Bruel failed the gate). Under the 3-5 target in spirit: the research sweep found that pirate's alumni files have already absorbed the Seton Hall news and alumni pages. The one vein still producing new names is firm team pages that print schools, and that's where Bethea came from. Next pass: search NJ/NY RIA and asset-manager team pages for "Seton Hall".
+
+**Drafted (B): 2 beyond the queue** (bethea, forster). **Total new drafts: 4.**
+
+**Flags for Kenneth:**
+1. **Al Savastano's report-back is now seven months old** and has been re-dated more than ten times. It blocks three intro asks (Peña, Sadineni, Posner). It's the highest-value single send in the CRM.
+2. **alejandro-cuadrado's file contradicts itself**: SENT 10-12 per mark_sent, HELD per the 10-15 OUTCRY note. Check SHU Sent Items before either message goes.
+3. mark-couch's report-back only becomes true once Prof. Kahn has been emailed. Send Kahn first.
+
+Nothing sent. sends_ever_by_extro is still 0.

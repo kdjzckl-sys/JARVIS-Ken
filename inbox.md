@@ -333,3 +333,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-20 13:38] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-10-20-nj-hvac-plumbing-missed-call.md (turns=20, cost=$7.0254)
 [2026-10-20 13:48] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-20T13-45-34.log) (turns=12, cost=$0.8652)
 [2026-10-20 14:01] hunter FAILED — API max_turns: max_turns
+[2026-10-20 14:19] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-20-extro-daily.md (turns=30, cost=$3.8148)

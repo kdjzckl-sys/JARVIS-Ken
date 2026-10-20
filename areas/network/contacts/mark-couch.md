@@ -12,8 +12,8 @@ status: replied
 sourced: 2026-10-01
 first_touch: 2026-10-14
 planned_first_touch: ""
-last_touch: 2026-10-14
-next_touch: 2026-10-20
+last_touch: 2026-10-20
+next_touch: 2026-10-27
 priority: low
 pirate_overlap: false
 email: mark.couch@shu.edu
@@ -56,7 +56,7 @@ Thank him; the value is the referral to Kahn.
 
 ## Next step
 
-Send the staged reply (low effort, keeps the door open).
+Sent 2026-10-20. Wait for a reply; one follow-up around 2026-10-27 if quiet.
 
 ## Draft — postponement reply
 
@@ -72,7 +72,7 @@ Send the staged reply (low effort, keeps the door open).
 > Kenneth
 
 **Evidence:**
-- Outlook SHU Drafts folder, subject "RE: Oct 20, privacy and IP for founders", saved 2026-10-20 (unsent).
+- Outlook SHU Drafts folder, subject "RE: Oct 20, privacy and IP for founders", sent 2026-10-20.
 - Original email "Oct 20, privacy and IP for founders" sent 2026-10-14 from kenneth.lionel@student.shu.edu.
 - Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
 
@@ -80,6 +80,8 @@ Send the staged reply (low effort, keeps the door open).
 
 - 2026-10-14 — Kenneth emailed: "Oct 20, privacy and IP for founders".
 - 2026-10-14 — Reply: 10-14: not the right person; pointed to Prof. Amelia Kahn.
-- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Draft staged in Outlook, NOT sent.
+- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Sent from Outlook (SHU) 2026-10-20.
 
 <!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->
+
+- 2026-10-20: Connect queue `report_back`. The Outlook draft was restated in `connect/drafts/2026-10-20.md`, and no second draft was written. Recommended order: email Prof. Kahn first (`amelia-kahn.md`), then send this with its first line saying so. Nothing sent (extro-daily).

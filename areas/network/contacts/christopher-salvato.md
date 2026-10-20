@@ -212,3 +212,5 @@ Queue move `affinity_open` on student_fund. **Hook re-verified 2026-10-06** agai
 - Gate `--level analyst`, file mode: MASS 5 / SIGNAL 84, SEND (2026-10-10). 69 words.
 - One followup-t1 on 2026-10-23 if silent, with something new in it, then stop. The hook expires 2026-12-05.
 - After sending: `py -3 bin/network/mark_sent.py christopher-salvato`.
+
+- 2026-10-20: The 10-10 live send (dated 10-13) never went out (`first_touch` empty). Reviewed, text unchanged, re-dated to Wed 2026-10-21, restated in `connect/drafts/2026-10-20.md`. followup-t1 moves to 10-28. Nothing sent (extro-daily).

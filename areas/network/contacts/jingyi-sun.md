@@ -12,8 +12,8 @@ status: warm
 sourced: 2026-10-01
 first_touch: 2026-10-15
 planned_first_touch: ""
-last_touch: 2026-10-15
-next_touch: 2026-10-20
+last_touch: 2026-10-20
+next_touch: 2026-10-27
 priority: medium
 pirate_overlap: false
 email: jsun54@stevens.edu
@@ -56,7 +56,7 @@ Ask whether E-Club teams could enter or co-host a hackathon. A joint event is a 
 
 ## Next step
 
-Send the staged reply today; they still think tonight is on or are waiting on you.
+Sent 2026-10-20. Wait for a reply; one follow-up around 2026-10-27 if quiet.
 
 ## Draft — postponement reply
 
@@ -74,7 +74,7 @@ Send the staged reply today; they still think tonight is on or are waiting on yo
 > Kenneth
 
 **Evidence:**
-- Outlook SHU Drafts folder, subject "RE: After your Business + AI Hackathon", saved 2026-10-20 (unsent).
+- Outlook SHU Drafts folder, subject "RE: After your Business + AI Hackathon", sent 2026-10-20.
 - Original email "After your Business + AI Hackathon" sent 2026-10-15 from kenneth.lionel@student.shu.edu.
 - Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
 
@@ -82,6 +82,6 @@ Send the staged reply today; they still think tonight is on or are waiting on yo
 
 - 2026-10-15 — Kenneth emailed: "After your Business + AI Hackathon".
 - 2026-10-15 — Reply: 10-15: explained the hackathon format (17 teams, five-minute pitch/demo, two or three judge questions).
-- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Draft staged in Outlook, NOT sent.
+- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Sent from Outlook (SHU) 2026-10-20.
 
 <!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->

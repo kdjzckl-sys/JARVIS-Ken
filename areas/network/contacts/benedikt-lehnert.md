@@ -12,8 +12,8 @@ status: contacted
 sourced: 2026-10-01
 first_touch: 2026-10-14
 planned_first_touch: ""
-last_touch: 2026-10-14
-next_touch: 2026-10-20
+last_touch: 2026-10-20
+next_touch: 2026-10-27
 priority: medium
 pirate_overlap: false
 email: bl7159@princeton.edu
@@ -56,7 +56,7 @@ Philosophy-meets-innovation is Kenneth's long-term interest. Ask about the podca
 
 ## Next step
 
-Send the postponement follow-up; it doubles as a call ask.
+Sent 2026-10-20. Wait for a reply; one follow-up around 2026-10-27 if quiet.
 
 ## Draft — postponement follow-up
 
@@ -74,13 +74,13 @@ Send the postponement follow-up; it doubles as a call ask.
 > Kenneth
 
 **Evidence:**
-- Outlook SHU Drafts folder, subject "RE: Poets and Thinkers, and an invite", saved 2026-10-20 (unsent).
+- Outlook SHU Drafts folder, subject "RE: Poets and Thinkers, and an invite", sent 2026-10-20.
 - Original email "Poets and Thinkers, and an invite" sent 2026-10-14 from kenneth.lionel@student.shu.edu.
 - Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
 
 ## Touchpoints
 
 - 2026-10-14 — Kenneth emailed: "Poets and Thinkers, and an invite".
-- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Draft staged in Outlook, NOT sent.
+- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Sent from Outlook (SHU) 2026-10-20.
 
 <!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->

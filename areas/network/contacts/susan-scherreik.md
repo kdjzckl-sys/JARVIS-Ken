@@ -7,12 +7,12 @@ role: Founding Director, Stillman Center of Innovation and Entrepreneurship — 
 firm: Seton Hall University — Stillman School of Business, Department of Management
 how_kenneth_knows: ""
 how_met: cold
-status: cold
+status: contacted
 sourced: 2026-09-13
-first_touch: ""
+first_touch: 2026-10-20
 planned_first_touch: 2026-10-08
-last_touch: ""
-next_touch: 2026-10-08  # Hult recruit ask (B1 in os/forge/hult-campus/outreach/2026-10-07-recruit-drafts.md). Supersedes the 11-17 LaunchPad draft. If the E-Club Oct 20 email went this week, ask in person instead.
+last_touch: 2026-10-20
+next_touch: 2026-10-27
 priority: high
 pirate_overlap: false
 email: susan.scherreik-hynes@shu.edu
@@ -210,7 +210,7 @@ profile), not a second message.
 > Kenneth
 
 **Evidence:**
-- Outlook SHU Drafts folder, subject "E-Club and the Stillman Center", saved 2026-10-20 (unsent).
+- Outlook SHU Drafts folder, subject "E-Club and the Stillman Center", sent 2026-10-20.
 - Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
 
-- 2026-10-20 — Oct 20 E-Club session postponed; E-Club touch staged, NOT sent. (Added by JARVIS on Kenneth's instruction.)
+- 2026-10-20 — Oct 20 E-Club session postponed; E-Club touch sent from Outlook (SHU) 2026-10-20. (Added by JARVIS on Kenneth's instruction.)

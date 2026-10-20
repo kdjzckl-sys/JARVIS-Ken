@@ -12,8 +12,8 @@ status: warm
 sourced: 2026-10-01
 first_touch: 2026-10-14
 planned_first_touch: ""
-last_touch: 2026-10-15
-next_touch: 2026-10-20
+last_touch: 2026-10-20
+next_touch: 2026-10-27
 priority: high
 pirate_overlap: false
 email: renee.robinson1@shu.edu
@@ -56,7 +56,7 @@ She said yes to a fireside. Lock a date with her first. Ask about AI-made conten
 
 ## Next step
 
-Send the staged reply today; they still think tonight is on or are waiting on you.
+Sent 2026-10-20. Wait for a reply; one follow-up around 2026-10-27 if quiet.
 
 ## Draft — postponement reply
 
@@ -74,7 +74,7 @@ Send the staged reply today; they still think tonight is on or are waiting on yo
 > Kenneth
 
 **Evidence:**
-- Outlook SHU Drafts folder, subject "RE: Generative AI and getting noticed, Oct 20", saved 2026-10-20 (unsent).
+- Outlook SHU Drafts folder, subject "RE: Generative AI and getting noticed, Oct 20", sent 2026-10-20.
 - Original email "Generative AI and getting noticed, Oct 20" sent 2026-10-14 from kenneth.lionel@student.shu.edu.
 - Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
 
@@ -82,6 +82,6 @@ Send the staged reply today; they still think tonight is on or are waiting on yo
 
 - 2026-10-14 — Kenneth emailed: "Generative AI and getting noticed, Oct 20".
 - 2026-10-15 — Reply: 10-15: would love to do a fireside chat but had another event on 10/20; asked to coordinate another time.
-- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Draft staged in Outlook, NOT sent.
+- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Sent from Outlook (SHU) 2026-10-20.
 
 <!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->

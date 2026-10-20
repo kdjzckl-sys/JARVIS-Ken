@@ -123,3 +123,5 @@ No follow-up that adds an ask. If no reply 10 business days after the actual sen
 ## Notes
 
 Held to 10-27 so it lands after Fritz (10-13) and Paez (10-20) have had their own week. Same FX team.
+
+- 2026-10-20: followup-t1 drafted (`connect/drafts/2026-10-20.md`): two lines, a narrower FX question, no call ask. Gate md: MASS 5 / SIGNAL 49, only the ANCHOR stdin artifact flagged. **CONFLICT ON FILE:** the 10-12 'SENT' touchpoint vs the 10-15 'HELD, send 10-27' entry. Check SHU Sent Items. If sent, send the follow-up Mon 10-26. If not, discard it and send the first touch 10-27. Nothing sent (extro-daily).

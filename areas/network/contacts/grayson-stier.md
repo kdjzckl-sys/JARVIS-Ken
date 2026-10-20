@@ -109,3 +109,5 @@ Kenneth
 Call days are tied to send date 2026-10-22. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
 **Follow-up:** If no reply 7 business days after it actually goes out, the thread is closed. No chase.
 After sending: `py -3 bin/network/mark_sent.py grayson-stier` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).
+
+- 2026-10-20: Queue `linkedin_note`. The 10-15 live draft is restated unchanged, send Thu 10-22 (JPM stagger). Nothing sent (extro-daily).

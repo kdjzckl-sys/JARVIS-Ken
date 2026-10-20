@@ -129,3 +129,5 @@ Call days are tied to send date 2026-10-27. If it goes out later, swap in the ne
 **Before sending:** Morgan Stanley house: goes after the warm MS threads (Adeel Quraish, Michael Carswell). pirate overlap: no Hall Street Fund ask in the same 4-week window. The Stillman Exchange feature pitch moves to the second touch.
 
 **Follow-up:** If no reply 10 business days after it goes out, one in-thread follow-up with something new (the Exchange feature offer, if the editor has said yes); then stop.
+
+- 2026-10-20: Queue `exchange_feature`. Reviewed the 10-15 live draft, unchanged. The Exchange feature stays the second touch until the editor confirms. Send Tue 10-27. Nothing sent (extro-daily).

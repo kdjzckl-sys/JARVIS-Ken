@@ -12,8 +12,8 @@ status: replied
 sourced: 2026-10-01
 first_touch: 2026-10-14
 planned_first_touch: ""
-last_touch: 2026-10-15
-next_touch: 2026-10-20
+last_touch: 2026-10-20
+next_touch: 2026-10-27
 priority: low
 pirate_overlap: false
 email: david.rosenthal@shu.edu
@@ -56,7 +56,7 @@ Ask where the model failed on real cases. Useful for Auctus's back-office automa
 
 ## Next step
 
-Send the staged reply (low effort, keeps the door open).
+Sent 2026-10-20. Wait for a reply; one follow-up around 2026-10-27 if quiet.
 
 ## Draft — postponement reply
 
@@ -72,7 +72,7 @@ Send the staged reply (low effort, keeps the door open).
 > Kenneth
 
 **Evidence:**
-- Outlook SHU Drafts folder, subject "RE: ChatGPT-4 on real accounting cases", saved 2026-10-20 (unsent).
+- Outlook SHU Drafts folder, subject "RE: ChatGPT-4 on real accounting cases", sent 2026-10-20.
 - Original email "ChatGPT-4 on real accounting cases" sent 2026-10-14 from kenneth.lionel@student.shu.edu.
 - Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
 
@@ -80,6 +80,6 @@ Send the staged reply (low effort, keeps the door open).
 
 - 2026-10-14 — Kenneth emailed: "ChatGPT-4 on real accounting cases".
 - 2026-10-15 — Reply: 10-15: unavailable 10/20; 'hope you can find someone else'.
-- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Draft staged in Outlook, NOT sent.
+- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Sent from Outlook (SHU) 2026-10-20.
 
 <!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->

@@ -364,3 +364,5 @@ Kenneth
 Call days are tied to send date 2026-10-16. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
 **Follow-up:** None. 21 days of silence after it actually goes out = stop.
 After sending: `py -3 bin/network/mark_sent.py albert-savastano` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).
+
+- 2026-10-20: The 10-15 call-ask draft named Tue 10/20 or Wed 10/21, and today is 10/20, so it is stale. Re-dated in `connect/drafts/2026-10-20.md`: the ask now reads "Tue 10/27 or Wed 10/28 at 4". The text is otherwise unchanged. Send Wed 10-21 or Thu 10-22. Nothing sent (extro-daily).
