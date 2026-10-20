@@ -2,7 +2,7 @@
 employer: Citi (Citigroup)
 role: "Early ID Program – Markets (Sales & Trading), Fall 2026 – New York City"
 lane: s-and-t
-status: open
+status: applied
 term: "Fall 2026 – three-week virtual programme, 2026-11-30 to 2026-12-18 (Markets track)"
 class_years: "You are currently a sophomore enrolled in a four-year bachelor's degree program from an accredited institution. (verbatim, req 261000166)"
 eligible: yes
@@ -27,7 +27,7 @@ crm_link: "areas/network/contacts/dirk-willer.md"
 packet: drafted
 cv_variant: "S&T"
 sourced: 2026-08-17
-applied: ""
+applied: 2026-10-20
 revisit: ""
 program: insight
 track_class: markets-scoped

@@ -2,7 +2,7 @@
 employer: Barclays
 role: "Barclays Fall Insights Day"
 lane: s-and-t
-status: open
+status: applied
 term: "Fall 2026: one of three virtual Tuesday sessions, 12:15-1:00 PM (October 27, November 3, November 10)"
 class_years: "stated: 'sign-ups are limited to current sophomores interested in Investment Banking, Global Markets, & Research'"
 eligible: "yes"
@@ -25,7 +25,7 @@ cv_variant: "S&T"
 ats: "pass (2026-10-20)"
 reviewed: 2026-10-20
 sourced: 2026-10-20
-applied: ""
+applied: 2026-10-20
 revisit: ""
 program: insight
 track_class: markets-scoped

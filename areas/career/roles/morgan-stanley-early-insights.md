@@ -2,7 +2,7 @@
 employer: Morgan Stanley
 role: "Morgan Stanley 2026 Early Insights Program"
 lane: s-and-t
-status: open
+status: applied
 term: "Virtual, two live sessions: November 2nd and November 5th (2026), 5:30pm ET"
 class_years: "'This program is open to second-year undergraduate students graduating between December 2028 and June 2029' (US req opp 22166, read 2026-10-09)"
 eligible: yes
@@ -30,7 +30,7 @@ crm_link: areas/network/contacts/cheryl-glory.md
 packet: drafted
 cv_variant: "S&T"
 sourced: 2026-08-01
-applied: ""
+applied: 2026-10-20
 revisit: 2026-10-23
 ats: "pass (2026-10-10)"
 reviewed: "2026-10-10"
