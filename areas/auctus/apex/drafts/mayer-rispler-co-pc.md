@@ -16,7 +16,7 @@ segment: accounting
 
 Michael, saw that Mayer Rispler has served small and mid-market companies since 1980, now from Brooklyn and Lakewood. I'm a growth operator in the NJ/NY area and keep up with CPA firms here. Would be glad to connect.
 
-*(196 chars, under LinkedIn's 300-char note limit)*
+*(216 chars, under LinkedIn's 300-char note limit)*
 
 ---
 

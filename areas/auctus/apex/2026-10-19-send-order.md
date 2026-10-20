@@ -237,3 +237,14 @@ If you already sent any of the superseded ones by hand, skip the matching new dr
 | `drafts/willy-chavarria-inc.md` | DROP this week (cap) |
 | `drafts/windrose-health-investors-llc.md` | DROP this week (cap) |
 | `drafts/wojeski-company-cpas-pc.md` | DROP this week (cap) |
+
+## Next week (li-w44) backfill
+
+Added 2026-10-20 from dyno's routing record `JARVIS/wiki/raw/agents/dyno/routing-2026-10-20-1043.md`. This week's 100-invite cap is full, so these go out the week of 10-26, behind anything li-w44 ranks higher. Call days in the DMs are Fri 10/30 and Sat 10/31. Same rules as above: confirm the profile, invite first, DM only after the accept, and stop on any reply (lambo).
+
+| # | Lead | Contact | Segment | Draft | Send condition | Invite | Accepted | DM |
+|---|---|---|---|---|---|---|---|---|
+| 1 | DDK & Company LLP | Jeffrey S. Feinman | accounting | `drafts/ddk-company-llp.md` | Only if he has not replied to this week's cruise email. He is in two cruise outboxes (njny-accounting-1 and w43-fresh), so only one of those should send. | [ ] | [ ] | [ ] |
+| 2 | Mayer Rispler & Co., PC | Michael Friedman | accounting | `drafts/mayer-rispler-co-pc.md` | Use /in/michael-friedman-3369a362 ONLY, not -40128b63. The DM offers a Friday morning slot only (likely Shabbat-observant). | [ ] | [ ] | [ ] |
+
+**Held: WatsonRice, LLP (Marcevir Bernardo, /in/marcevir-bernardo-5a939628).** No draft. dyno's record leaves the footprint flag open: the NY office runs as its own LLP, but firm MP Ralph Bazilio sits in DC and the site names no HQ, so nobody has confirmed that the NY LLP buys its own work. Separately, Bernardo is already in this week's cruise w43-fresh outbox at marcbernardo@watsonrice.com, even though today's dyno record failed that address on provenance. Release it to apex once the footprint question is answered and the email outcome is known.

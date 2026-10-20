@@ -16,7 +16,7 @@ segment: accounting
 
 Jeffrey, read DDK's October 19 piece on the 3.8% net investment income tax for 2026. Good timing ahead of year-end planning. I'm a growth operator in the NJ/NY area and keep up with CPA firms here. Would be glad to connect.
 
-*(212 chars, under LinkedIn's 300-char note limit)*
+*(223 chars, under LinkedIn's 300-char note limit)*
 
 ---
 
