@@ -24,7 +24,7 @@ crm_link: ""
 packet: drafted
 cv_variant: "S&T"
 ats: "pass (2026-10-20)"
-reviewed: ""
+reviewed: 2026-10-20
 sourced: 2026-10-20
 applied: ""
 revisit: ""
@@ -69,30 +69,31 @@ https://wd1.myworkdaysite.com/en-US/recruiting/baird/Careers/job/NY-New-York/Ins
 ### Tailored resume bullets (for any free-text experience box)
 - Co-Vice President, Hall Street Fund (student-managed investment fund): produce healthcare-sector equity research, pitch ideas to the investment committee, and authored the thesis behind a 200-share allocation to Merck & Co.
 - Built a two-sided limit order book simulator in TypeScript, with a market-making seat, an execution seat and a Nasdaq-style closing auction, calibrated against 1.2 million messages of NASDAQ order-book data.
-- Business Development Intern, WOW Brand: grew the verified pool of NY small-business owners from 61 to 1,100+ and built the researched outreach packet (email plus call script) behind each one.
+- Founder, Auctus Systems & Ops: AI implementation consultancy; built a 970+ target outbound pipeline in-house.
 - Investment Banking Intern (Deal Sourcing), Acquisition Network: screened 300+ lower middle-market targets and advanced 100+ to the pre-LOI stage.
 
 ### Cover letter / statement of interest (~170 words)
-I'm a Mathematical Finance sophomore at Seton Hall and Co-Vice President of the Hall Street Fund, and I'm applying for
-the Sales & Trading Shadow Week because I want to see how an institutional equity desk turns research into a
-conversation with a client.
+I want to see how an institutional equity desk turns research into a conversation with a client, and Baird's Shadow
+Week puts me next to the people who do it: sales associates carrying the research to mutual fund, pension and hedge fund
+clients, and the sales trading and principal trading desks executing around it.
 
-Two things I've done point at that desk from opposite ends. At the Hall Street Fund I write healthcare research and
+I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business, and two things I've done point at that
+desk from opposite ends. At the Hall Street Fund I write healthcare research and
 defend it in front of an investment committee; my Merck thesis became a 200-share position. Separately, I built a limit
 order book simulator in TypeScript and calibrated it against 1.2 million NASDAQ order-book messages. The real tape
 broke five of my assumptions, which taught me more about how equities actually trade than the model did.
 
-The other half of the job is sales. At WOW Brand I run outbound to New York small-business owners, and the work is
-researching each one well enough to earn a call.
+The other half of the job is sales. For my AI consultancy, Auctus, I built a 970+ target outbound pipeline myself, and
+the lesson so far is that research only matters once someone takes the call.
 
-I'd like to spend that week watching how your sales associates and traders do both at once.
+I'd like to spend that week learning how Baird's sales associates and traders handle both halves on the same desk.
 
 Kenneth Lionel
 
 ### Short-answer bank
-**Why Baird / why this program?** It is the only program I've found that puts a sophomore on an institutional equities
-sales and trading floor for a full week, next to the research product being sold. That is the job I want, and I'd
-rather see it than read about it.
+**Why Baird / why this program?** Baird's institutional business runs equity and macro research, sales, trading,
+corporate access and conferences under one roof, so a week on the desk shows the whole chain from a research note to
+an executed order, and it is five days on the floor rather than a panel.
 
 **What do you know about the role of sales and trading in equities?** Sales carries the firm's research and ideas to
 institutional clients; sales trading and principal trading execute and commit capital around that flow. My simulator
@@ -114,3 +115,4 @@ exam calendar. Do not say yes on hunter's word.
 - 2026-10-20 — Sourced (lead: Dylan Pinkins, 10-18 sweep). Verified first-party: bairdcareers.com/jobs/r20261061 and the
   Workday CXS JSON (title verbatim, NY-New York, posted 2026-10-06, `canApply: true`, no end date). Unpaid stated:
   insight exemption. Score 76, packet drafted, ATS pass.
+- 2026-10-20 — reviewer: no blocking claim; softened two WOW lines ("I run outbound", "behind each one") by replacing WOW with the Auctus 970+ pipeline that is on the attached S&T page; removed the unsupported "only program" line; letter now names Baird's desks and Stillman. The summer-internship-timing line stays flagged as a fit risk in Why/Eligibility.

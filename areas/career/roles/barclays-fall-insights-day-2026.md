@@ -23,7 +23,7 @@ crm_link: ""
 packet: drafted
 cv_variant: "S&T"
 ats: "pass (2026-10-20)"
-reviewed: ""
+reviewed: 2026-10-20
 sourced: 2026-10-20
 applied: ""
 revisit: ""
@@ -89,3 +89,4 @@ None asked. The form has no free-text questions.
 - 2026-10-20 — Sourced (lead: Dylan Pinkins post, 10-18 sweep). Verified first-party on the eventscloud registration page:
   three virtual Tuesdays (10-27, 11-3, 11-10), 12:15-1:00 PM, "limited to current sophomores", first-come allotment,
   CV upload required (an earlier summary said no CV field; the raw page has "Please Upload your CV *"). Score 83, packet drafted.
+- 2026-10-20 — reviewer: clean.

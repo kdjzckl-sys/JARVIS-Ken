@@ -22,7 +22,7 @@ crm_link: ""
 packet: drafted
 cv_variant: "AI FOUNDER"
 ats: "pass (2026-10-20)"
-reviewed: ""
+reviewed: 2026-10-20
 sourced: 2026-10-20
 applied: ""
 revisit: ""
@@ -60,22 +60,22 @@ See frontmatter `cv_variant` / `ats`.
 ### Tailored resume bullets
 - Founder, Alt. Ego: own product strategy, AI workflow design and go-to-market; architected the Node and Postgres stack and shipped a V1 web app whose LLM mentor runs a tool-calling layer that schedules focus blocks and regenerates a user's weekly plan.
 - Founder, Auctus Systems & Ops: shipped 8 working systems, including an M&A deal-origination platform, a real-estate distress-scoring engine and a client portal with Stripe billing.
-- Architected an outbound system on Next.js, Node and Postgres: a multi-agent sourcing, verification and routing pipeline that has produced 970+ verified targets.
+- Co-Vice President, Hall Street Fund (student-managed investment fund): set the agenda for general meetings, oversee the pitch process and interview incoming analysts alongside the Presidents.
 - Built an ordered-logit model of Federal Reserve decisions and benchmarked it against the fed funds futures strip, publishing the result where the market won.
 
 ### Cover letter (~180 words)
-I'm a Mathematical Finance sophomore at Seton Hall, and I've spent this year doing the job in your posting without the
-title: deciding what to build, writing it down clearly enough that it gets built, and shipping it.
+Your posting asks for someone who will "drive the group toward a shared goal without needing the title." I've spent
+this year deciding what to build and then shipping it, as a founder rather than as a PM.
 
 I founded Alt. Ego, a consumer identity-intelligence platform, and own its product strategy and AI workflow design. I
 architected the stack and shipped a V1 web app whose AI mentor uses tool calls to schedule a user's focus blocks and
-rebuild their week. I also founded Auctus, an AI implementation consultancy, where I've shipped eight working systems,
-from an M&A deal-origination platform to a client portal with Stripe billing.
+regenerate their weekly plan. I also founded Auctus, an AI implementation consultancy, and have shipped eight working
+systems for it, from an M&A deal-origination platform to a client portal with Stripe billing.
 
-AI is how I work by default. Most of what I've built started as a written spec I handed to AI coding tools, then
-reviewed and tested myself, which is close to the PRD-to-production loop your team runs.
+The meeting-running half I do at the Hall Street Fund, Seton Hall's student-managed investment fund, where as
+Co-Vice President I set the agenda for general meetings and run the pitch process.
 
-During the semester I can work hybrid or remote only, so the January-to-April hybrid structure is the one I'm applying for.
+I'm a Mathematical Finance sophomore at Seton Hall. During the semester I can only work hybrid or remote.
 
 Kenneth Lionel
 
@@ -88,16 +88,18 @@ most interesting: making a fast team provably careful.
 tool-calling layer that schedules focus blocks and regenerates the user's weekly plan. I owned the product decisions and
 the architecture (Node and Postgres).
 
-**How do you use AI in your work?** As the default first pass on everything: research, specs, code, review. The skill
-that matters is checking its output; I build gates that test a result before it ships.
+**How do you use AI in your work?** Inside the products, not just beside them. Alt. Ego's mentor is an LLM with a
+tool-calling layer that changes the user's schedule; Auctus's outbound system is a multi-agent pipeline with a
+deterministic evidence gate that filters every lead before it can be contacted.
 
 **Are you available 3 days a week in person, January to April 2027?** Answer from your actual spring timetable.
 
 ### What's missing: Kenneth must supply
 - **Spring 2027 timetable check** (three office days a week).
-- Check the "spec handed to AI coding tools" line in the letter is how you'd describe your own build process; cut it if not.
+- Crypto interest is a preferred qualification and nothing on file shows it. Add a line only if it is true.
 - EEO / work authorization, the submit click.
 
 ## Log
 - 2026-10-20 — Sourced and verified first-party (Greenhouse boards API 8214332: title, New York, first published 2026-09-18,
   $45/hr, hybrid Jan-Apr 2027). Score 75, packet drafted.
+- 2026-10-20 — reviewer: BLOCKED, fixed. Cut three unsupported process claims ("written spec I handed to AI coding tools", "writing it down clearly enough", "I build gates" plural); opening now quotes the posting's own ask; added the Hall Street Fund meeting/agenda evidence for the stakeholder-meeting requirement; crypto interest left unaddressed because nothing on file supports it.

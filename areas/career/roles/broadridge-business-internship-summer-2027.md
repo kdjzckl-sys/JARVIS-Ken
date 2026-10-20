@@ -67,30 +67,31 @@ See frontmatter `cv_variant` / `ats`.
 - Founder, Auctus Systems & Ops: AI implementation consultancy; shipped 8 working systems, from an M&A deal-origination platform to a client portal with Stripe billing, on Node and Postgres backends.
 - Built an ordered-logit model of Federal Reserve decisions in Python, scored walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline.
 - Investment Banking Intern (Deal Sourcing), Acquisition Network: screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements; advanced 100+ to the pre-LOI stage.
-- Co-Vice President, Hall Street Fund: oversee the pitch process, interview incoming analysts, and run speaker events and office visits.
+- Student Intern Worker, Seton Hall Accounts Payable: processed 70-100 vendor invoices per day in Unimarket and Banner Finance and ran document control for the invoice cycle.
 
 ### Cover letter (~190 words)
-I'm a Mathematical Finance sophomore at Seton Hall, graduating May 2029, and I'm applying to the Business Internship
-Program because Broadridge sits underneath most of what I've studied: the communications, proxy and trade processing
-that markets assume will just work.
+Your posting asks for generative-AI fluency and initiative shown outside class. I founded Auctus, an AI implementation
+consultancy, and have shipped eight working systems for it, including an M&A deal-origination platform and a client
+portal with Stripe billing.
 
-Your posting asks for generative-AI fluency and for initiative shown outside class. I founded Auctus, an AI
-implementation consultancy, and have shipped eight working systems for it, including an M&A deal-origination platform
-and a client portal with Stripe billing. Before that I sourced deals as an investment banking intern at Acquisition
-Network, screening 300+ lower middle-market companies from their CIMs and financial statements.
+The rest of my record is the detail and teamwork side. At Seton Hall's Accounts Payable office I processed 70 to 100
+vendor invoices a day through Unimarket and Banner Finance. As an investment banking intern at Acquisition Network I
+screened 300+ lower middle-market companies from their CIMs and financial statements. And in a four-person team I built
+the three-statement model, DCF and comps behind a Buy-rated pitch on Li Auto for Point72's equity research case study.
 
-I'm also Co-Vice President of the Hall Street Fund, our student-managed investment fund, where I run the pitch process.
+Broadridge interests me because it runs the investor communications and trade processing that the rest of the market
+takes for granted, and the internship puts AI work inside that business. I'd most like to be placed in Innovation and
+Strategy or Sales.
 
-The capstone is what draws me most: a real business problem, ten weeks, and a team that uses data and AI to answer it.
-I'd most like to be placed in Innovation and Strategy or Sales.
-
-The summer is full time and in person; during the academic semester I can work hybrid or remote only.
+I'm a Mathematical Finance sophomore at Seton Hall, expected to graduate in May 2029. The summer is full time and in
+person; during the academic semester I can work hybrid or remote only.
 
 Kenneth Lionel
 
 ### Short-answer bank
-**Why Broadridge?** You're the infrastructure behind investor communications and trade processing for most of the
-Street. I want to understand the plumbing of markets from the firm that runs it, and the internship pairs that with AI work.
+**Why Broadridge?** You run the investor communications and trade processing that markets depend on. I want to learn
+that plumbing from the firm that operates it, and the capstone asks interns to use data and AI on a real business
+problem, which is the work I already do at Auctus.
 
 **Describe a time you showed initiative.** I started Auctus in January 2026 to build AI systems for operators. Nobody
 assigned it; I scoped the first products from gap research across 10+ industries and shipped them myself.
