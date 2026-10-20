@@ -1,0 +1,86 @@
+---
+name: Mary Kate Naatus
+network: faculty
+crm: entrepreneurship
+campaign: eclub-ai-speakers-2026-10
+entry: sourced
+how_kenneth_knows: ""
+role: Dean, College of Education and Professional Studies (CEPS)
+firm: Seton Hall University
+how_met: cold
+status: contacted
+sourced: 2026-10-01
+first_touch: 2026-10-14
+planned_first_touch: ""
+last_touch: 2026-10-14
+next_touch: 2026-10-20
+priority: medium
+pirate_overlap: false
+email: mary.naatus@shu.edu
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md
+channel_verified: verified
+channel_checked: 2026-10-20
+source_urls:
+  - areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md
+---
+
+# Mary Kate Naatus
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Mary Kate Naatus |
+| Current firm | Seton Hall University |
+| Current seat | Dean, College of Education and Professional Studies (CEPS) |
+| Why-them | Her launch of the CEPS AI courses; invited her to the Oct 20 session. |
+| Source URL | areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md |
+
+## What Kenneth said
+
+Her launch of the CEPS AI courses; invited her to the Oct 20 session.
+
+## Their reply
+
+No reply yet.
+
+## How to go deeper
+
+A dean can sponsor the club institutionally. Ask what CEPS wants students to do with AI.
+
+## Next step
+
+Send the postponement follow-up; it doubles as a call ask.
+
+## Draft — postponement follow-up
+
+**Channel:** email (mary.naatus@shu.edu)
+
+**Subject:** RE: AI startups and the CEPS courses
+
+> Dear Dean Naatus,
+>
+> Following up on my message below. The October 20 session has been postponed, and we're still working out the new date.
+>
+> I'd still value a short call to learn about your experience and how we might work together. Would sometime in the next couple of weeks work for you?
+>
+> Best regards,
+> Kenneth
+
+**Evidence:**
+- Outlook SHU Drafts folder, subject "RE: AI startups and the CEPS courses", saved 2026-10-20 (unsent).
+- Original email "AI startups and the CEPS courses" sent 2026-10-14 from kenneth.lionel@student.shu.edu.
+- Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
+
+## Touchpoints
+
+- 2026-10-14 — Kenneth emailed: "AI startups and the CEPS courses".
+- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Draft staged in Outlook, NOT sent.
+
+<!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->

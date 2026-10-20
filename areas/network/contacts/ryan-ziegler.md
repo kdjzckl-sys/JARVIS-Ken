@@ -1,0 +1,86 @@
+---
+name: Ryan Ziegler
+network: personal
+crm: entrepreneurship
+campaign: eclub-ai-speakers-2026-10
+entry: sourced
+how_kenneth_knows: ""
+role: Edison Partners
+firm: Edison Partners
+how_met: cold
+status: contacted
+sourced: 2026-10-01
+first_touch: 2026-10-14
+planned_first_touch: ""
+last_touch: 2026-10-14
+next_touch: 2026-10-20
+priority: medium
+pirate_overlap: false
+email: ryan@edisonpartners.com
+email_pattern: ""
+email_pattern_basis: ""
+linkedin: ""
+phone: ""
+inbox: ""
+channel: email
+channel_source: areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md
+channel_verified: verified
+channel_checked: 2026-10-20
+source_urls:
+  - areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md
+---
+
+# Ryan Ziegler
+
+## Gate fields
+
+| Field | Value |
+|---|---|
+| Full name | Ryan Ziegler |
+| Current firm | Edison Partners |
+| Current seat | Edison Partners |
+| Why-them | He led Edison's August growth round in ClearJet, pointing to its AI route-picking stack. |
+| Source URL | areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md |
+
+## What Kenneth said
+
+He led Edison's August growth round in ClearJet, pointing to its AI route-picking stack.
+
+## Their reply
+
+No reply yet.
+
+## How to go deeper
+
+Ask how a growth investor tells real AI advantage from a wrapper. That's the test Alt. Ego will face when it raises.
+
+## Next step
+
+Send the postponement follow-up; it doubles as a call ask.
+
+## Draft — postponement follow-up
+
+**Channel:** email (ryan@edisonpartners.com)
+
+**Subject:** RE: What makes an AI startup fundable
+
+> Hi Ryan,
+>
+> A short update on my email below: we've pushed the October 20 session to a different date and are still settling on it.
+>
+> Either way, I'd love to hop on a call to hear about your experience and what you think our members could learn from it. Is there a time over the next two weeks that suits you?
+>
+> Best,
+> Kenneth
+
+**Evidence:**
+- Outlook SHU Drafts folder, subject "RE: What makes an AI startup fundable", saved 2026-10-20 (unsent).
+- Original email "What makes an AI startup fundable" sent 2026-10-14 from kenneth.lionel@student.shu.edu.
+- Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
+
+## Touchpoints
+
+- 2026-10-14 — Kenneth emailed: "What makes an AI startup fundable".
+- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Draft staged in Outlook, NOT sent.
+
+<!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->

@@ -1,6 +1,7 @@
 ---
 name: Susan Scherreik
 network: faculty
+crm: entrepreneurship
 entry: sourced
 role: Founding Director, Stillman Center of Innovation and Entrepreneurship — Seton Hall University
 firm: Seton Hall University — Stillman School of Business, Department of Management
@@ -182,3 +183,34 @@ profile), not a second message.
   search-engine snippet), it upgrades the follow-up hook; it is not needed for this
   first touch and was not chased further this pass to avoid burning retrieval budget
   on a non-blocking enhancement.
+
+## E-Club AI speaker outreach (Oct 2026)
+
+**Status:** cold
+
+**What Kenneth said:** Draft (unsent): asks the Stillman Center to co-promote future E-Club AI speaker nights and introduce Gabino Roche; notes the first session is postponed.
+
+**How to go deeper:** She's the institutional partner. A 15-minute in-person visit beats email.
+
+## Draft — first touch (call ask)
+
+**Channel:** email (no verified address yet)
+
+**Subject:** E-Club and the Stillman Center
+
+> Hi Professor Scherreik,
+>
+> I'm Kenneth Lionel, Head of Sponsorship & Partnerships for the Entrepreneurship Club. We're starting a run of speaker nights on building startups with AI, and the Stillman Center is the partner I'd most like to work with. Our first one has been postponed while we work out a new date.
+>
+> I'd love your help with two things: co-promoting future sessions, and an introduction to Gabino Roche, who would be a great speaker given the AI work at Saphyre.
+>
+> Could I stop by the Center for 15 minutes, or get on a quick call? I'd like to hear more about your experience running the Center. I'm also a founder myself, working toward sustainable income now and building companies down the road.
+>
+> Best,
+> Kenneth
+
+**Evidence:**
+- Outlook SHU Drafts folder, subject "E-Club and the Stillman Center", saved 2026-10-20 (unsent).
+- Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
+
+- 2026-10-20 — Oct 20 E-Club session postponed; E-Club touch staged, NOT sent. (Added by JARVIS on Kenneth's instruction.)

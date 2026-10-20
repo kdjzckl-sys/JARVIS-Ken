@@ -1,6 +1,7 @@
 ---
 name: Benjamin Lowe
 network: faculty
+crm: entrepreneurship
 entry: sourced
 role: "Lecturer of Finance — Stillman School of Business, Seton Hall University"
 firm: Seton Hall University — Stillman School of Business, Department of Finance
@@ -73,3 +74,13 @@ Dated clear of every other faculty-lane `next_touch` (none fall within the surro
 - 2026-10-07 - Note: he is named as a faculty mentor ("Finance Lecturer Ben Lowe, M.B.A.") at the 2025 Social Impact Hackathon / SHU Hult Prize Foundation Startup Challenge, https://www.shu.edu/business/news/students-tackle-global-challenges-at-social-impact-hackathon.html. That is a second hook if his 11-24 draft is rewritten. Draft not changed. No contact.
 
 - 2026-10-07 — Sourced from `shu.edu/finance/faculty.html` (10 names now listed; cross-checked against this CRM's existing 6 Finance-department files to confirm net-new). Fetched `shu.edu/profiles/loweben.html` directly (`curl`, not the summarizing fetch) for the literal `data-cfemail` hex string — the first AI-summarized fetch returned a hex string that, on raw re-fetch, turned out to be wrong (a different string entirely), so the email was decoded twice from two independently-retrieved raw hex strings (different values, same XOR-random-key mechanism) and both produced the identical `ben1760@gmail.com` — the only verification strong enough to trust here. Searched for any bio, course, or background information beyond the bare profile page (WebSearch ×3) — none found; recorded as absent rather than guessed. Drafted first touch, dated 2026-11-24. Nothing sent.
+
+## E-Club AI speaker outreach (Oct 2026)
+
+**Status:** referral
+
+**What Kenneth said:** Not contacted yet. Referred by Prof. Shokoohyar on 10-15. Local draft in areas/network/outbox/2026-10-19-eclub-followups.md (call ask for Thu 10-22).
+
+**How to go deeper:** Name Shokoohyar in the first line; the referral is the whole reason he'll answer.
+
+- 2026-10-20 — Oct 20 E-Club session postponed; E-Club touch staged, NOT sent. (Added by JARVIS on Kenneth's instruction.)

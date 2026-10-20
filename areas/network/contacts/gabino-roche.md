@@ -1,6 +1,7 @@
 ---
 name: Gabino Roche Jr.
 network: college
+crm: entrepreneurship
 entry: sourced
 role: CEO and Founder, Saphyre (co-founded 2017 with twin brother Stephen Roche); Advisory Board member, Center for Entrepreneurial Studies, Stillman School of Business
 firm: Saphyre
@@ -179,3 +180,38 @@ higher rate than to anything else.
   introduce me to your clients."
 - Same-board spacing: `abe-kasbo.md` is the other contact from this advisory
   board. Roche 09-02 → Kasbo 09-16. Do not add a third contact from that page.
+
+## E-Club AI speaker outreach (Oct 2026)
+
+**Status:** cold
+
+**What Kenneth said:** Draft (unsent): Pirates Pitch judging plus Saphyre's onboarding agent ('not a chatbot or assistant').
+
+**How to go deeper:** Route the intro through Scherreik as planned; no verified address.
+
+## Draft — first touch (call ask)
+
+**Channel:** email (no verified address yet)
+
+**Subject:** Saphyre, from a Seton Hall student
+
+> Hi Mr. Roche,
+>
+> I'm Head of Sponsorship & Partnerships for the Entrepreneurship Club at Seton Hall.
+>
+> You're the rare person who can speak to both sides of it. You judged Pirates Pitch in April, where an AI product built by a sophomore won, so you've seen what students are building. And at Saphyre you shipped an onboarding agent that you described as "not a chatbot or assistant" but a fully integrated AI capability, inside a business where accuracy isn't optional. That gap, between a demo and an agent a custodian bank will trust, is exactly what our members don't understand yet.
+>
+> I'd love to get on the phone with you to hear more about your experiences. I'm also a founder myself, working toward sustainable income now and building companies down the road, so your perspective would mean a lot.
+>
+> Best,
+>
+> Kenneth Lionel
+> Head of Sponsorship & Partnerships, Entrepreneurship Club
+> Seton Hall University
+> 917-703-1115
+
+**Evidence:**
+- Outlook SHU Drafts folder, subject "Saphyre, from a Seton Hall student", saved 2026-10-20 (unsent).
+- Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
+
+- 2026-10-20 — Oct 20 E-Club session postponed; E-Club touch staged, NOT sent. (Added by JARVIS on Kenneth's instruction.)

@@ -1,6 +1,7 @@
 ---
 name: Joti Balani
 network: auctus
+crm_secondary: [entrepreneurship]
 entry: sourced
 role: Founder & CEO — Freshriver.ai (agentic-AI platform / services; NJBIA Tech Forward NJ panel moderator)
 firm: Freshriver.ai
@@ -125,3 +126,38 @@ ask for a 15-minute call in a named week.
 - **Not entered from the same NJBIA page, and why:** MJ Durkin (COO, TechUnited:NJ) — house already open via `aaron-price.md`, one door per house; Brian Chol Soo Standen (Director of Innovation and Partnerships, NJ AI Hub) — house already open; Roopak Gupta (Hureka Technologies & mTap) and Derrick Walton (Spheros) — vendors, not prospects or referrers, no sharp why-them; Raj Tiwari (J&J) — enterprise, outside the Auctus wedge.
 - Freshriver's team page lists nine "Senior Partner" seats across US/UK/Qatar — a services network, not a product company. Do not describe it as a startup.
 - Year caveat stated in the gate table; the note itself names no year, so it cannot be wrong on that axis.
+
+## E-Club AI speaker outreach (Oct 2026)
+
+**Status:** cold
+
+**What Kenneth said:** E-Club draft (unsent): her AI Essentials panel at Tech Forward NJ. She stays Auctus-primary (Freshriver is an Auctus comp); E-Club is secondary.
+
+**How to go deeper:** Don't send the E-Club note and an Auctus touch to her in the same week.
+
+## Draft — first touch (call ask)
+
+**Channel:** email (no verified address yet)
+
+**Subject:** AI essentials for founders
+
+> Hi Joti,
+>
+> I'm Head of Sponsorship & Partnerships for the Entrepreneurship Club at Seton Hall.
+>
+> You moderated the AI Essentials for Strategic Business Decision Making panel at Tech Forward NJ, and that's the half of this topic students skip. They learn to prompt, but not how to decide where AI belongs in a business and where it doesn't. Coming from someone building agentic systems for real companies in New Jersey, that's worth a lot to a room of student founders.
+>
+> I'd really like to get on a call and hear more about what you've learned along the way. I'm also a founder, working on sustainable income today and the companies I want to build down the road.
+>
+> Best,
+>
+> Kenneth Lionel
+> Head of Sponsorship & Partnerships, Entrepreneurship Club
+> Seton Hall University
+> 917-703-1115
+
+**Evidence:**
+- Outlook SHU Drafts folder, subject "AI essentials for founders", saved 2026-10-20 (unsent).
+- Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
+
+- 2026-10-20 — Oct 20 E-Club session postponed; E-Club touch staged, NOT sent. (Added by JARVIS on Kenneth's instruction.)
