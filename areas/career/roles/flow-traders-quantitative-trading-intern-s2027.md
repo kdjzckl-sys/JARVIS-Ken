@@ -21,10 +21,11 @@ source_urls:
 lead_urls:
   - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "Quantitative Trading Intern S27", read 2026-09-01)
 crm_link: ""
-packet: none
+packet: drafted
+resume_as_of: 2026-10-20
 cv_variant: "S&T"
-ats: "pass (2026-09-03) — hard checks pass; 35.0% keyword coverage, misses are 'flow traders / trading floor / trading simulations' — the posting's nouns, not his claims"
-reviewed: "2026-09-03"
+ats: "pass (2026-09-03; claims re-checked against bin/resume/content.py 2026-10-20) — hard checks pass; 35.0% keyword coverage, misses are 'flow traders / trading floor / trading simulations' — the posting's nouns, not his claims"
+reviewed: "2026-10-20"
 sourced: 2026-09-03
 applied: ""
 revisit: ""
@@ -106,11 +107,11 @@ misses are the firm's own nouns.
 - **Technical:** Excel; Python — the two the posting names.
 - **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected May 2029.
 
-### The essay — SPINE ONLY. Rewrite in your own words before pasting. 248 words as written — inside the 250 cap with no room to add; cut before you add.
+### The essay — SPINE ONLY. Rewrite in your own words before pasting. 247 words as written — inside the 250 cap with no room to add; cut before you add.
 
 > Trading is the only job I've found where you find out whether you were right the same day.
 >
-> Everything I do now has a slow feedback loop. On the Hall Street Fund, Seton Hall's student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position; I'll know in years if it was good. At Acquisition Network I screened 300+ lower middle-market companies and moved 100+ to pre-LOI; I never saw the closes. I run an AI implementation consultancy where the pipeline I built has 970+ verified targets and no signed client yet. I like all of that work, but I want the version where the scoreboard updates in seconds.
+> Everything I do now has a slow feedback loop. On the Hall Street Fund, Seton Hall's student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position; I'll know in years if it was good. At Acquisition Network I screened 300+ lower middle-market companies and moved 100+ to pre-LOI; I never saw the closes. I run an AI implementation consultancy whose outbound pipeline I built to 970+ verified targets; that compounds over quarters. I like all of that work, but I want the version where the scoreboard updates in seconds.
 >
 > Flow Traders specifically because you make markets rather than take views, and because the posting describes nine weeks on the New York floor doing it — simulations, projects with traders, a desk to improve — instead of a training class about it. The edge in market making is in pricing, speed and discipline, and that suits how I think: I was a two-time high school chess champion and still play competitively, and what I liked was the compounding of small correct decisions under a clock.
 >
@@ -161,3 +162,4 @@ misses are the firm's own nouns.
   relocated. **This will misreport EVERY dead Greenhouse requisition on the board as MOVED** - see
   the sweep fix logged in `areas/career/state.md`.
 - 2026-10-20 — REOPENED: Greenhouse 8047166 'Quantitative Trading Intern Summer 2027' is live again (location New York, updated 2026-10-13). Status closed -> open, score 75 stands. PACKET OWED next pass (packet field was none).
+- 2026-10-20 (hunter daily re-fire) — Greenhouse 8047166 re-read first-party: live, New York, updated 2026-10-13; 'Class of 2028, preferred' unchanged; prorated base $150,000 still stated; 11 form questions unchanged. Packet promoted none -> drafted against bin/resume/content.py as of 2026-10-20 (S&T PDF). Every number re-checked (Co-VP Hall Street Fund, 200-share Merck, 300+/100+, 8 shipped systems, 970+, 3.9, 2x chess, Staff Writer Stillman Exchange): all match. One claim REMOVED: the essay said the Auctus pipeline had 'no signed client yet' — not on the resume and not verifiable from the record, so it is cut; the sentence now ends on the 970+ figure. Essay 247 words. Rolling close: submit this week — 'once all positions are filled, the recruitment process will close'. CRM re-grep: no path. Not submitted.
