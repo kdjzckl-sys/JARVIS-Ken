@@ -24,4 +24,14 @@ Date: 2026-10-20. From TORQUE (auctus). For extro, the single writer of `areas/n
 
 eclipse-specialty-emergency-pet-care-evms-holdco-llc, blue-wolf-capital-partners-llc, stone-goff-partners, csg-partners-llc, clarion-capital-partners-llc, ascendia-pharmaceutical-solutions-ascendia-pharmaceuticals-i, easy-aerial-inc, poly-craft-industries, sydor-optics-inc, cresilon-inc, smolin-lupin-co-llc, flaherty-salmin-cpas, bogota-savings-bank-bogota-financial-corp, esquire-financial-holdings-inc-esquire-bank-na, aec-advisors, garnett-station-partners, a-neumann-associates-llc, cma-carl-marks-advisors, graycliff-partners-lp, atl-partners, cleanfiber-inc, pax-health, prine-health-prine-health-holdings-llc, heritage-abstract-company, argand-partners-lp
 
+## Status at hand-off (15:35 ET)
+
+All 25 dossiers are on disk.
+- **Do not create:** easy-aerial-inc (STOP: the DM's hiring signal is gone and the Brooklyn framing is stale; skipped in the send order).
+- **flaherty-salmin-cpas:** the dossier opens with STOP for a misquote. TORQUE has since fixed the note and DM in the draft, so create it from the corrected draft text.
+- **Copy:** pax-health, argand-partners-lp and a-neumann-associates-llc had their DM facts corrected today. Use the draft as it stands now.
+- **Copy, all drafts:** "we sell it on the outcome" was removed from all 103 drafts (JARVIS ruled it a false pricing claim on 10-19). Don't reintroduce it.
+- **Channels:** aec-advisors also has an email queued in os/auctus/sprints/2026-10-19. Note it on the contact as one channel only.
+- **Already worked:** garnett-station-partners was called on 09-01 (stage contacted). Note it.
+
 The rest of the week's 75 follow the same path, one day at a time, as Kenneth sends them.

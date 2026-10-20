@@ -26,7 +26,7 @@ Thanks for connecting, Brian.
 
 Fund III platforms that grow by add-on mean more portfolio reporting and more onboarding for the same firm-side team. As COO and CFO, where do those hours go?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -44,3 +44,5 @@ Kenneth
 - Reply on any network goes to lambo; apex goes silent on this lead.
 - DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.
 - Supersedes the older draft areas/auctus/apex/drafts/saw-mill-capital.md (old positioning, never logged as sent). Don't send both.
+
+- 2026-10-20 (TORQUE): "we sell it on the outcome" replaced. It reads as results-based pricing, which JARVIS ruled false on 10-19 (cruise/2026-10-17-csuite-w43-first-touch/DO-NOT-SEND.md). The real offer is a free call, then the $2,499 Diagnostic, then a scoped build.

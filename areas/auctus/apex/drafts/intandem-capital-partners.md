@@ -26,7 +26,7 @@ Thanks for connecting, Chris.
 
 When leadership roles change and the team grows, the reporting that comes with it falls to finance and compliance. As CFO and CCO, how much of your week goes to pulling that together by hand?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -43,3 +43,5 @@ Kenneth
 - Send the DM only after the invite is accepted. If the accept lands after Fri 10-23, swap the dates in the DM for the next Fri/Sat.
 - Reply on any network goes to lambo; apex goes silent on this lead.
 - DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.
+
+- 2026-10-20 (TORQUE): "we sell it on the outcome" replaced. It reads as results-based pricing, which JARVIS ruled false on 10-19 (cruise/2026-10-17-csuite-w43-first-touch/DO-NOT-SEND.md). The real offer is a free call, then the $2,499 Diagnostic, then a scoped build.

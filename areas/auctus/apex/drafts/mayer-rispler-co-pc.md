@@ -26,7 +26,7 @@ Thanks for connecting, Michael.
 
 Your bio says you supervise the firm's ongoing operations across both offices. Going into busy season, where does staff time go that you'd rather it didn't?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like client intake and chasing missing documents, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like client intake and chasing missing documents, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday morning 10/30 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -47,3 +47,5 @@ Kenneth
 - Send the DM only after the invite is accepted.
 - Reply on any network goes to lambo; apex goes silent on this lead.
 - DRAFT ONLY. Kenneth sends by hand. Never automated, never auto-sent.
+
+- 2026-10-20 (TORQUE): "we sell it on the outcome" replaced. It reads as results-based pricing, which JARVIS ruled false on 10-19 (cruise/2026-10-17-csuite-w43-first-touch/DO-NOT-SEND.md). The real offer is a free call, then the $2,499 Diagnostic, then a scoped build.

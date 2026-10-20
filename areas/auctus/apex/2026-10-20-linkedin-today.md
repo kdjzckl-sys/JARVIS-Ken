@@ -23,7 +23,7 @@ Thanks for connecting, Steve.
 
 A 24/7 specialty and emergency hospital never gets a quiet hour: referral calls, records from primary-care vets, client updates at 3am. How much of that still lands on the front desk and the techs?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like referral intake and client callbacks, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like referral intake and client callbacks, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -46,7 +46,7 @@ Thanks for connecting, Vanessa.
 
 Blue Wolf has added a CFO, a Lead Operating Partner and an Operating Partner this year. When the finance and ops bench grows that fast, the reporting between the firm and the portfolio usually grows with it. Is that where your team's hours go right now?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -67,7 +67,7 @@ Thanks for connecting, Dave.
 
 Closing 5Q Partners and One11 Advisors together means two firms' reporting and billing have to line up at once, and that work tends to land on portfolio ops. How much of it is still manual?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -88,7 +88,7 @@ Thanks for connecting, Patrick.
 
 Supporting ESOP companies after the deal is recurring work: valuations, participant statements, annual filings. As that service line grows, does the work scale with headcount, or have you found a way around that?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like recurring client deliverables and document collection, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like recurring client deliverables and document collection, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -111,7 +111,7 @@ Thanks for connecting, Jonathan.
 
 A new value-creation team usually starts by finding the same few manual workflows in every portfolio company. Which ones keep showing up for the Performance Team so far?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -132,7 +132,7 @@ Thanks for connecting, Jim.
 
 Running a cGMP plant for outside clients means every batch carries its own records, QA review and client reporting. How much of your team's week goes to that paperwork instead of the science?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like lot records and QA documentation, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like lot records and QA documentation, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -153,7 +153,7 @@ Thanks for connecting, Shahar.
 
 Your careers page has a Head of Manufacturing Operations role open next to quality and production hires. When the build rate climbs after a round, work orders, inspection records and supplier follow-ups tend to grow faster than the team. Is that where it's tightest?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like quoting and order entry, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like quoting and order entry, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -174,7 +174,7 @@ Thanks for connecting, Ezra.
 
 Folding two Long Island sites into Middletown while adding 54 jobs puts a lot of new volume through quoting and order entry. Is the front office keeping up with the floor?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like quoting and order entry, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like quoting and order entry, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -198,7 +198,7 @@ Thanks for connecting, Matthew.
 
 Going from 92 jobs to 128 is a good moment to decide which office work should scale with headcount and which shouldn't. Where do quoting and order entry stand at Sydor today?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like quoting and order entry, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like quoting and order entry, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -219,7 +219,7 @@ Thanks for connecting, Hassaan.
 
 Taking a hemostatic product into more hospital accounts adds quality records, lot traceability and contracting paperwork all at once. Which of those eats the most of your team's week?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like lot records and QA documentation, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like lot records and QA documentation, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -240,7 +240,7 @@ Thanks for connecting, Paul.
 
 Bringing Vitolo's clients onto Smolin's systems before busy season means intake, engagement letters and document requests for a whole new book at once. How is that integration going?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like client intake and chasing missing documents, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like client intake and chasing missing documents, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -261,7 +261,7 @@ Thanks for connecting, Tim.
 
 In the RBJ piece you named AI and talent as the industry's two pressures. In most firms they turn out to be one problem: the hours that go to intake, document chasing and first-pass prep are the hours nobody can hire for. Where does that show up most at Flaherty Salmin?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like client intake and chasing missing documents, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like client intake and chasing missing documents, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -282,7 +282,7 @@ Thanks for connecting, Kevin.
 
 Bringing two thrift cores together means a conversion, and the reconciliation and file cleanup around it usually lands on the same people running day-to-day operations. How are you planning for that load?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like loan file assembly and post-conversion reconciliation, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like loan file assembly and post-conversion reconciliation, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -303,7 +303,7 @@ Thanks for connecting, Eric.
 
 Adding a Chicago commercial-banking franchise to the litigation and merchant-services verticals puts two operating playbooks side by side. Where is the integration taking the most manual work right now?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like loan file assembly and post-conversion reconciliation, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like loan file assembly and post-conversion reconciliation, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -324,7 +324,7 @@ Thanks for connecting, Tom.
 
 You run the firm's financial operations and reporting. As deal volume picks up, does the back office (engagement tracking, invoicing, deal-level reporting) grow with it, or does it get absorbed by the same few people?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like first-draft CIMs and diligence request tracking, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like first-draft CIMs and diligence request tracking, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -345,7 +345,7 @@ Thanks for connecting, William.
 
 Two promotion cycles in one year on a growing team usually means more people pulling on the same reporting and compliance data. Which of those takes the most of your team's time?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -369,7 +369,7 @@ Thanks for connecting, Achim.
 
 Eight closings in seven months means eight sets of CIMs, buyer lists and diligence work spread across your MDs. How much of that prep still gets built from scratch each time?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like first-draft CIMs and diligence request tracking, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like first-draft CIMs and diligence request tracking, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -390,7 +390,7 @@ Thanks for connecting, Evan.
 
 Putting banking and restructuring on one platform under the CMA name is a natural point to look at which prep work both teams do twice. Is that on your list this year?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like first-draft CIMs and diligence request tracking, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like first-draft CIMs and diligence request tracking, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -411,7 +411,7 @@ Thanks for connecting, Greg.
 
 Three of this year's deals were add-ons under existing platforms, and a lot of the post-close work tends to land on the operations team. Which part of onboarding an add-on takes the longest?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -432,7 +432,7 @@ Thanks for connecting, Lauren.
 
 At a firm ATL's size, most firm-side work runs through the COO seat: reporting, compliance, vendors, fund admin. Which one would you most like off your desk?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -453,7 +453,7 @@ Thanks for connecting, Sami.
 
 A plant that turns recycled corrugate into insulation generates paperwork every shift: inbound fiber, production runs, QC. Where does your team lose the most hours to it?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like quoting and order entry, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like quoting and order entry, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -474,7 +474,7 @@ Thanks for connecting, Anthony.
 
 A provider group covering 17 counties means more exam scheduling, examiner coordination and report turnaround to keep on time. Which of those is hardest to keep up with right now?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like scheduling and prior-auth follow-up, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like scheduling and prior-auth follow-up, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -495,7 +495,7 @@ Thanks for connecting, Simon.
 
 Six practices under one roof, now adding primary care and other specialties, means scheduling and prior auth running across several systems. Where does that hurt most today?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like scheduling and prior-auth follow-up, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like scheduling and prior-auth follow-up, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -516,7 +516,7 @@ Thanks for connecting, Mike.
 
 With a sales team bringing in more orders, the back office has to open and clear more files with the same people. How is that keeping up?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like order opening and chasing payoffs and searches, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like order opening and chasing payoffs and searches, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
@@ -537,7 +537,7 @@ Thanks for connecting, David.
 
 Between Capezio integrating Discount Dance Supply and Camfaud adding Templant Hire, there's a lot of integration work sitting on a small firm-side team. How much of it lands on you as CFO and head of portfolio ops?
 
-I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we sell it on the outcome: time and cost back, or more revenue coming in.
+I run Auctus. We build AI that takes over a specific piece of the work, like portfolio reporting and add-on onboarding, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
 I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
