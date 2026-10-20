@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 88
 closes: 2026-10-28
-days_left: 9
+days_left: 8
 apply_url: https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/New-York-New-York/XMLNAME-2027-Invest-in-Success-Program--New-York-_R_1515362
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/td-securities-first-look-invest-in-success.md
-generated: 2026-10-19
+generated: 2026-10-20
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -52,6 +52,9 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet (verbatim from the role file)
 
 ## Packet
+
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
 ### TD Securities — 2027 Invest in Success Program (New York) · closes 2026-10-28 11:59 PM ET · ~15 min
 
 **Time to submit, honestly:** ~12 min — Workday account (if he has no TD account yet) ~5, upload CV ~1, attach the already-built essay PDF as a second document ~1, the standard questions below ~5.

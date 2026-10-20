@@ -11,7 +11,7 @@ apply_url: https://apply.workable.com/capula-investment-management-ltd/j/A15A62A
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/capula-2027-trading-and-research-summer-internship.md
-generated: 2026-10-19
+generated: 2026-10-20
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -54,6 +54,9 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet (verbatim from the role file)
 
 ## Packet
+
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
 
 **Capula — 2027 Trading and Research Summer Internship (New York) · rolling, "apply as early as possible" · ~25 minutes**,
 mostly the form's eight short fields. Workable form, no account. No cover-letter slot.

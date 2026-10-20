@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/anthelioncap/5e2ea37b-2369-474e-b717-c24c609
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/anthelion-capital-quant-dev-research-intern-2026-2027.md
-generated: 2026-10-19
+generated: 2026-10-20
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -54,6 +54,9 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet (verbatim from the role file)
 
 ## Packet
+
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
 
 **Portal:** Ashby. The application page returned HTTP 200 on 2026-09-03. Ashby's public API does
 not expose the form's custom questions, so the field list below is Ashby's standard shape and

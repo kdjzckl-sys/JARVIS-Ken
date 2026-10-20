@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/rilla/450c6d61-15d8-40b8-8f72-bfbe49935831
 cv_variant: "SALES"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf"
 source_role_file: areas/career/roles/rilla-generalist-intern-2027.md
-generated: 2026-10-19
+generated: 2026-10-20
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -52,6 +52,9 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet (verbatim from the role file)
 
 ## Packet
+
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
 
 **Employer:** Rilla · **Role:** Generalist Intern, 2027 (Summer 2027, NYC, in person) · **Closes: rolling/undated** - posted 2026-03-19, still listed on Rilla's Ashby board 2026-10-01, no deadline stated, so it can close without notice · **Time to submit: ~25 minutes** - the answers below are written, but the form's questions were not read, and three answers need you (see What's missing).
 

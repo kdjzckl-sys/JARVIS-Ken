@@ -20,7 +20,7 @@ source_urls:
 lead_urls: []
 crm_link: ""
 packet: "none"
-cv_variant: ""
+cv_variant: "SALES"
 ats: ""
 reviewed: ""
 sourced: "2026-10-20"

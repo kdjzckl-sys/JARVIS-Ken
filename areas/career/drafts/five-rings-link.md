@@ -11,7 +11,7 @@ apply_url: https://job-boards.greenhouse.io/fiveringsllc/jobs/5394515008
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/five-rings-link.md
-generated: 2026-10-19
+generated: 2026-10-20
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -52,6 +52,9 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet (verbatim from the role file)
 
 ## Packet
+
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
 
 **Five Rings - LINK 2027 · closes: none stated (offers go out before the Jan 4 session) · ~12 minutes, mostly
 downloading the transcript.**

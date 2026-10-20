@@ -11,7 +11,7 @@ apply_url: https://icbpjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/si
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/lazard-am-portfolio-manager-summer-internship-2027.md
-generated: 2026-10-19
+generated: 2026-10-20
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -52,6 +52,9 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet (verbatim from the role file)
 
 ## Packet
+
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
 
 **Employer:** Lazard Asset Management LLC · **Role:** 2027 Portfolio Manager Summer Internship ·
 **Rolling review, no close date stated** (posted 2026-09-23; *"we will review applications on a rolling basis"*) ·

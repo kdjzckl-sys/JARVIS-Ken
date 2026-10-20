@@ -1866,3 +1866,41 @@ Board flagged Librett Real Estate Group and KeyVest LLC with "Keel Phase-0 opera
 lambo is the only operator of reel-to-lead attribution. If a lead DMs or comments a reel keyword (`//signlog` and the like), run `own_posts.py attribute` and `inbound.py log` as written in `areas/auctus/attribution/README.md`, then draft the reply. Kenneth sends it. When the call books, re-run with `--booked --call-date`. Never write deals.json for this, and never hand-edit `source_reel.jsonl`. Capture stays manual until the IG token is set: Kenneth relays the DM.
 - 2026-10-20 11:05 | [Context from JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md]
 --- | slug: context-from-jarviswikirawagentschairman2026-10
+
+---
+## 2026-10-20 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1386 deals — Sourced 1133, Contacted 250, Meeting 2, Lost 1. Active (workable): 252._
+
+**Overdue follow-ups** — Thresholds: Contacted >0d past next_touch = overdue (stage weight 1×). No proposal or active meeting-stage deals (see signal #3). Ranked by stage weight × days overdue; capped at 10. Stale callback tier applied to all 8/28 batch.
+
+1. **Blue Wolf Capital Partners LLC** — contacted, **53d overdue** (next_touch 2026-08-28), fit 48 / intent 0. (212) 488-1340. STALE CALLBACK TIER — voicemail only on 8/28, no response to any channel since. 5+ consecutive sweeps unchanged. Decide: log terminal outcome (cold) or switch to email/apex before next call day.
+2. **Stone-Goff Partners** — contacted, **53d overdue** (next_touch 2026-08-28), fit 48 / intent 0. Dave Stone 215-805-7634 / dave@stonegoff.com. STALE CALLBACK TIER — voicemail 8/28, cruise draft queued 09-10, never sent.
+3. **Atlantic Westchester, Inc.** — contacted, **53d overdue** (next_touch 2026-08-28), fit 48 / intent 0. (914) 666-2268. STALE CALLBACK TIER — "Bud isn't there anymore"; redirect to Thomas J. McCarthy VP Business Operations.
+4. **The Agency Rutherford** — contacted, **51d overdue** (next_touch 2026-08-30), fit 7 / intent 39. (201) 939-7500. STALE CALLBACK TIER — highest non-meeting intent in pipeline (39) despite low fit.
+5. **O'Neill Logistics** — contacted, **50d overdue** (next_touch 2026-08-31), fit 48 / intent 0. sreilly@oneilllogistics.com. STALE CALLBACK TIER — no direct phone; email only.
+6. **MidCap Advisors, LLC** — contacted, **50d overdue** (next_touch 2026-08-31), fit 48 / intent 0. Douglas Hendrickson 212-722-6547 / douglas.hendrickson@midcapadvisors.com. STALE CALLBACK TIER — live pickup confirmed 8/28, no response since.
+7. **CSG Partners, LLC** — contacted, **49d overdue** (next_touch 2026-09-01), fit 48 / intent 0. Paul Fallon (COO), (646) 867-2783 / pfallon@csgpartners.com. STALE CALLBACK TIER — live pickup confirmed 8/28, no response since.
+8. **Levitt-Fuirst Associates, Ltd.** — contacted, **49d overdue** (next_touch 2026-09-01), fit 48 / intent 0. 914-457-4200. STALE CALLBACK TIER — voicemail left to Pat (Ken's assistant) 8/28.
+9. **Thalle Industries, Inc.** — contacted, **49d overdue** (next_touch 2026-09-01), fit 48 / intent 0. (845) 896-5156. STALE CALLBACK TIER.
+10. **Ed Ryan Real Estate Group** — contacted, **28d overdue** (next_touch 2026-09-22), fit 44 / intent 45 (score 89 HOT). 631-647-4100. ACTIVE — not in the repeat-voicemail pattern; this is the only deal in the overdue queue that warrants a call today. Navigate to signing DM (Paige Ryan is entry point only); qualify: Budget + Timeline.
+
+Outside top 10 overdue: Carollo Management — **4d overdue** (next_touch 2026-10-16), fit 36 / intent 2. Anthony Carollo 718-366-6636 — HPD lapse opener; multi-borough PM firm; compliance risk angle. Was overdue 2026-10-08 (prior missed touch — this deal has had two lapsed next_touch dates).
+
+**Stale deals** — Thresholds applied: Contacted HOT/warm (intent >0) >14d without activity = stale; Contacted cold (intent=0) >21d without activity = stale; Meeting >7d since last activity = stale.
+
+- **EFK Group** (meeting stage) — CLOSE-LOST noted 2026-10-11 but stage still "meeting" in deals.json. 48d since 09-02 meeting. Stage field needs update to closed-lost to clear the board.
+- **Brown Harris Stevens NJ - Hoboken** (meeting stage) — CLOSE-LOST noted 2026-10-11 but stage still "meeting" in deals.json. 61d since warm convo 08-20. Stage field needs update.
+- **All Island Property Options** — HOT (fit 44 / intent 32), **62d stale** (last touch 2026-08-19). jason@rentaloptionsmgmt.com / 631-565-7899. GK Mya gave Jason's direct email (note 08-19): "will call back" — no callback logged in 62d.
+- **Blue Island Homes** — warm (fit 50 / intent 16), **62d stale** (last touch 2026-08-19). (646) 678-2875. Confirmed use: "Uses Claude for listing, market news, sourcing properties."
+- **Mission Realty** — warm (fit 40 / intent 20), **62d stale** (last touch 2026-08-19). info@myrealestatemission.com / 201-359-5843.
+- June-30 wave cluster (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG RE, RHO Residential, CORE RE, Hudson Digs) — all warm, **112d stale**, no next_touch set on any.
+- Board flags 216+ more stale active deals (up to 112d). Total: 244/250 contacted deals are stale. Structural gap unchanged — no next_touch discipline in the contacted pool.
+
+**Signal changes (since 2026-10-18 sweep):**
+
+1. **Cruise w43-followup batch** (log 2026-10-20) — fragment: "drafted,,cruise,,cruise,areas/auctus/cruise/2026-10-20-w43-followup/outbox.json" (~50 entries covering contacts including Smart Realty, R. Fiore, Elysian, Scarpato, AFRM Title, Passaic Valley, Empire Valuation Consultants, VSS Capital Partners, and others). Outbound email drafts queued today; pending Kenneth's send authorization per auto-send gate (ratified 09-28). These are not yet sent.
+2. **Apex drafts** (log 2026-10-20) — fragment: "drafted,,apex,,apex,areas/auctus/apex/drafts/ddk-company-llp.md" and "areas/auctus/apex/drafts/mayer-rispler-co-pc.md". Two new LinkedIn outreach drafts for DDK & Company LLP and Mayer Rispler & Co., PC. Pending Kenneth's send authorization.
+3. **EFK Group + Brown Harris Stevens NJ** (pipeline integrity gap) — Both still show stage "meeting" in deals.json despite Kenneth's 10-11 close-lost decision. The 10-18 sweep flagged this; no update since. Stage fields remain unresolved 9d after the decision.
+
+No inbound prospect replies, objections, budget cycles named, decision-maker changes, or explicit "not now" in the contacted pool since the 10-18 sweep.

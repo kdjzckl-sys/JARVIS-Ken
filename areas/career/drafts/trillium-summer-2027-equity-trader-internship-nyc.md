@@ -11,7 +11,7 @@ apply_url: https://www.trlm.com/apply/5076003007?gh_jid=5076003007
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/trillium-summer-2027-equity-trader-internship-nyc.md
-generated: 2026-10-19
+generated: 2026-10-20
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -54,6 +54,9 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet (verbatim from the role file)
 
 ## Packet
+
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
 
 **Trillium — Summer 2027 Equity Trader Internship (NYC) · closes: none stated (rolling) · ~10 minutes.** Greenhouse form, no account. Resume required, cover letter optional. One required essay box.
 **Apply to the NYC req only**, because the posting says top choice only.
