@@ -10,7 +10,7 @@ bugatti (CSO), 2026-10-18. Saved by PRISM. **DRAFT ONLY.** Kenneth reads, edits 
 - **The intake is 36 answers** (8 written prompts, 20 either/or choices, 8 shadow items), not 37 screens. "About 25 minutes" is out of every answer: it was measured on a tiny n [VERIFY: Kenneth's own timing before it goes back in].
 - **New proof of learning:** prompt 1 is the measured leak (11 viewed it, 6 submitted, and everyone past prompt 2 finished all 36). It now carries Z #13, Z #19, Z #25 and DRF traction. The fix opens with the easiest question; it's e2e-verified and unpushed.
 - **"What changes by the deadline" lines added** (the prompt-1 fix, first founder reels this week). Both are only true if Kenneth ships them. See the decisions below.
-- **Product described as it is today** (audit 2026-10-20): Google sign-in, the mentor runs on scripted replies, Brotherhood's screens exist but invites and matching aren't wired, iOS/Android in progress, no account deletion yet. Identity and behavior lead; astrology is never the thesis (raise playbook rule 9). Tomo and Status are named in competitors.
+- **Product described as it is today** (audit 2026-10-20, updated in pass 2): Google sign-in, the mentor runs on scripted replies, Brotherhood's screens exist but invites and matching aren't wired, iOS/Android in progress. Account deletion, the prompt-1 fix, reveal receipts and the mentor sign-in gate are built and tested on the beta branch, not deployed: say "built, shipping this week", never "live". Identity and behavior lead; astrology is never the thesis (raise playbook rule 9). Tomo and Status are named in competitors.
 - **Solo and student, stated plainly, with the defusal:** shipping speed, the tracking that found the leak, the profile of the first hire, and the leave decision (YC or speedrun only).
 - **Entity:** Kenneth takes Z Fellows' $10K if offered, so the Delaware C-corp and the 83(b) are filed before any money moves. No entity exists today.
 - **Scope added 10-20 (OUTCRY/hunter brief `os/career/routed/2026-10-20-altego-pitch-events.md`):** calendar rows for ERA NYC W27, TigerLaunch and Techstars NYC. One shared core, `APPLICATION-CORE.md`, that every answer adapts. A [16VC: confirm program] placeholder, never stated as fact.
@@ -42,13 +42,13 @@ Standing rules:
 | 3 | **a16z speedrun SR008** | **Fri 10-30** | Closes Nov 1, 11:59pm PT (`APPLICATIONS-DRAFT.md`) |
 | 4 | **YC W27** | **Sat 10-31** | Closes Nov 2, 8pm PT. List Z Fellows or DRF under accelerator participation only if one has said yes. |
 | 5 | **ERA NYC W27** | **by Mon 11-02** | Added 10-20 (hunter, first-party). Starts Jan 11, 2027, 4 months, NYC in person. $150K on a post-money SAFE for 6%. Solo OK but "bias is for two to four person teams". **Blocker: the FAQ asks for a full-time commitment, which clashes with school.** [DECIDE: does the leave decision cover ERA?] Form: forms.gle/1BTk5xqDWi1Bm2kp6. Free, so it at least puts Alt. Ego on their radar. Draft not written yet; adapt `APPLICATION-CORE.md`. |
-| 6 | **TigerLaunch** (Princeton x NUS) | **UNVERIFIED: Oct 25 or Nov 9** | Added 10-20. Student pitch competition, NY regional, non-dilutive (lead: $60K prize package). The deadline comes from two third-party listings that disagree; the 2025 cycle closed Nov 1. **Kenneth checks tigerlaunch.com/apply in a browser this week**, because Oct 25 would make it the next deadline after DRF. |
+| 6 | **TigerLaunch** (Princeton x NUS) | **Sun Oct 25** | Student pitch competition, regional rounds incl. NY, finals April 2027 in Princeton, non-dilutive (lead: $60K prize package, unverified). **Deadline found 10-20 (fundraising pass 2):** "Applications close October 25th" on tigerlaunch.com/competitors as indexed by search, and TigerLaunch's Facebook says "apply by Oct. 25 (tigerlaunch.com/apply)". The page is JS-only and did not render for us, so open tigerlaunch.com/apply in a browser to confirm, but plan on Oct 25. **That makes it the next deadline after DRF.** No draft written yet; adapt `APPLICATION-CORE.md` (lead with problem + what's built). |
 | 7 | **Techstars NYC** | **by Wed 11-18** | Added 10-20 (first-party). Hybrid NYC, starts Mar 8, 2027, Demo Day Jun 3, 2027. $220K ($200K uncapped MFN SAFE + $20K) for 5% common plus the SAFE. Exclusivity if accepted. **The most school-compatible top accelerator on the list.** Four weeks to show a non-friends signal first. |
 | 8 | **Contrary** | held (B) | No founder application exists. The note waits for a warm intro (Kenneth, 10-18). |
 
 The speedrun and YC answers (rows 3, 4) live in `APPLICATIONS-DRAFT.md`. YC can also be applied to as **Early Decision** ("a batch after Winter 2027"), which avoids the spring-semester clash; both options are listed there.
 
-[16VC: confirm program] Kenneth says he "got into one for 16VC". It isn't confirmed whether that's the 16VC Founder Fellowship or the student Talent & Venture Fellowship. Don't put it in any answer until he confirms. If it's the Founder Fellowship, it goes in Z #21 (achievements), the DRF traction block and every accelerator-participation answer.
+**16VC (settled 10-20):** a waitlist spot for 16VC Open Pitch (Oct 31), not an acceptance. It is not a credential: it goes in no answer here, not Z #21, not DRF, not any accelerator-participation field.
 
 Shared facts for every answer: `APPLICATION-CORE.md` (what it is, the three worlds, why now, what's built, traction with dates, founder). The answers below adapt it. Change a fact there first.
 
@@ -70,6 +70,27 @@ What these gatekeepers say they want (raise playbook, 10-20): Z Fellows, "There'
 
 ## 1. Z Fellows
 
+### Paste-ready check for Thu 10-22 (fundraising pass 2, 10-20)
+
+**Every limited answer fits** (recounted by script 10-20, [CONFIRM]/[FILL] tags excluded): #11 475/500 · #12 436/500 · #13 458/500 · #14 497/500 (3 to spare: any edit must cut) · #15 378/500 before the Auctus fill (room for ~120) · #16 193/250 · #17 162/250 · #19 444/500 before the 10-21 swap · #25 415/500.
+
+**Kenneth answers these before submitting (only he can):**
+1. #1/#5/#6 email, birthday, phone
+2. #7 technical? (suggested "Other", the line is written) [DECIDE]
+3. #8 applied before?
+4. #9 confirm South Orange, NJ
+5. #10 and #15: confirm Auctus and Acquisition Network are current; #15 one real Auctus result, or delete that bracket
+6. #16, #17: confirm you'd say these
+7. #18 non-traditional things growing up (2-3 concrete items)
+8. #19: the 10-21 non-friends count swapped into the last sentence; and the "ships this week" clause stays only if you push the beta branch before submitting
+9. #20 LinkedIn; Instagram only if a reel is up
+10. #21 achievements (GPA if current; don't pad). Not 16VC.
+11. #23 a real co-founder name, or say solo plainly
+12. #24 how you heard about Z Fellows
+13. "5, me included" vs "4 besides me": one choice, everywhere
+
+**Before you click submit:** Render Manual Deploy (removes "47 active members" from the link Z will open). Optional: attach the deck PDF (`C:/Users/lionelke/Downloads/altego-brand/altego-pitch-deck-2026-10-20.pdf`) only after its own [FILL]s are done. Z asks for a 1-minute video about you, not a demo.
+
 The form says: "Please try to write concise answers with no fluff." Character counts recounted by PRISM on 10-20. Recount after any edit.
 
 1. **Email** [FILL] · 2. **First name:** Kenneth · 3. **Last name:** Lionel · 4. **Project:** Alt. Ego · 5. **Birthday** [FILL] · 6. **Phone** [FILL]
@@ -85,7 +106,7 @@ The form says: "Please try to write concise answers with no fluff." Character co
 16. **Nerdiest thing (250 max, 193):** [CONFIRM you'd say this] I run my life out of a code repo. Daily notes, a set of AI agents that research and draft for me, and a written compass I'm not allowed to edit on impulse. My training splits live in there too.
 17. **What drives you (250 max, 162):** [CONFIRM] Building something with my name on it that changes how people my age see themselves. And using the years when risk is cheapest, instead of waiting until it isn't.
 18. **Non-traditional things growing up:** [FILL: only you have this. Two or three concrete items, no adjectives.]
-19. **A risk or challenge (500 max, 435 before the 10-21 swap):** [UPDATE AFTER 10-21: swap the last sentence for the non-friends count] I put Alt. Ego live on Oct 4 before it was polished. By Oct 18, 14 people had started the intake and 5 had finished, me included, nearly all friends I texted. When I stopped texting, starts stopped: 0 in the 7 days to Oct 20. I wrote that down and set a kill date: no finishers from outside my friends by Nov 1 means my plan failed. Then I found the leak. 5 of the 11 who saw the first question left there. The fix goes live this week.
+19. **A risk or challenge (500 max, 444 before the 10-21 swap):** [UPDATE AFTER 10-21: swap the last sentence for the non-friends count] I put Alt. Ego live on Oct 4 before it was polished. By Oct 18, 14 people had started the intake and 5 had finished, me included, nearly all friends I texted. When I stopped texting, starts stopped: 0 in the 7 days to Oct 20. I wrote that down and set a kill date: no finishers from outside my friends by Nov 1 means my plan failed. Then I found the leak. 5 of the 11 who saw the first question left there. The fix is built and ships this week.
    *(A non-startup story is often stronger here. [FILL] if you have one.)*
 20. **Links:** https://www.alt-ego.org · [FILL: LinkedIn] · [FILL: founder Instagram, only once the first reel is posted]
 21. **Achievements:** [FILL] Candidates: GPA [CONFIRM current], and Alt. Ego shipped solo. Don't pad this.
@@ -106,7 +127,7 @@ The form says: "Please try to write concise answers with no fluff." Character co
 - **School:** Current undergraduate, Seton Hall University, South Orange, NJ. Graduating 2029.
 - **Entity / cap table:** No entity yet, so no stock has been issued. I'd own 100% at formation. I'll form a Delaware C-corp and file the 83(b) before any money moves. [DECIDE: form it now or at the first yes]
 - **Raising?** Not raising a round. Applying to a few student and early programs.
-- **Links:** alt-ego.org (only after the Render deploy removes "47 active members") · deck (fabricated numbers stripped) · [FILL: LinkedIn] · [FILL: 2-min demo]
+- **Links:** alt-ego.org (only after the Render deploy removes "47 active members") · deck: the 10-20 PDF (`altego-pitch-deck-2026-10-20.pdf`, numbers match the core; fill its [FILL]s first; the online deck link is private until shared) · [FILL: LinkedIn] · [FILL: 2-min demo]
 
 **Call prep: the seven prompts on DRF's own page**
 

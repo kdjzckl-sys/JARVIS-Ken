@@ -385,3 +385,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-10-19 16:17 | close read: WTI -3.7% Graham Act waiver breaks $100 floor, Nasdaq +1.11% semis relief, META Q3 Wed is the real test | slug: markets-close
 - 2026-10-20 12:55 | midday read: Dow +1.21%/Nasdaq +0.38% earnings rotation, 3M beat + Iran cable threat + Meta/Tesla AH tonight | slug: markets-midday
 - 2026-10-20 15:18 | preclose read: WTI spiked >$100 on Iran cable threat then pulled to ~$96 on deal-talk — 10Y -6bps to ~5.08%; Dow +1.2%/Nasdaq +0.4% positioning ahead of META/TSLA AH tomorrow; Oct28 hike 14%/Dec9 hike 87.4% (engine live) | slug: markets-preclose
+- 2026-10-20 16:18 | close read: Dow +1.02%/Nasdaq flat on 3M +5% beat; Iran IRGC mines set tankers ablaze + cable/AI-facility threat spiked WTI >$100 → pulled to $98-99 on deal-talk; 10Y ~5.08% -6bps bull-steepener; 2s10s +30bps; GEV -1.7%/NVDA -0.6%; META/TSLA AH tomorrow is the binary | slug: markets-close

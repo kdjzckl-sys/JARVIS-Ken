@@ -6,7 +6,9 @@ Every program's answers are adapted from this one file: `APPLICATIONS-WAVE0.md` 
 
 Rules (from `RAISE-PLAYBOOK-research-2026-10-20.md`): the number goes in the first line. Every number carries its date window. Counts, never percentages without a denominator. Identity and behavior lead; personality types and archetypes are the hook, never the thesis. Solo and student are stated plainly, with the defusal right after. No hype words, no em dashes. Never "47 active members". Never describe the logo (it's being redesigned this week).
 
-[16VC: confirm program] Kenneth says he "got into one for 16VC". Not confirmed whether that's the 16VC Founder Fellowship (9 weeks, remote, up to $500K for a few companies) or the student Talent & Venture Fellowship. **Never state it as fact until he confirms.** If it's the Founder Fellowship, it becomes the first line of the founder block and of every "accelerator participation" answer.
+**16VC (settled 2026-10-20, from OUTCRY reading Kenneth's Gmail):** Kenneth is on the **waitlist** for 16VC Open Pitch (Sat Oct 31, Google Meet, host-approved), not accepted into any 16VC program. It is **not a credential**: never cite it on any form, in the deck, or in "accelerator participation". The waitlist pitch form is drafted in `16VC-OPEN-PITCH-DRAFT.md`. If an approval email arrives, it is an event slot, still not an accelerator.
+
+**Pitch deck (2026-10-20):** 14 slides, built from this file's numbers only. PDF: `C:/Users/lionelke/Downloads/altego-brand/altego-pitch-deck-2026-10-20.pdf` (upload this where a form wants a file). Online deck: https://claude.ai/artifact/Jd3huk8UonUxmXBJKofpLA, **private until Kenneth shares it** from its Share menu, so never paste that link into a form before he does. Open [FILL]s in the deck: email, LinkedIn, raise amount and instrument, price, cohort size, "5 me included" vs "4 besides me".
 
 ## 1. What it is
 
@@ -40,7 +42,16 @@ Built and shipped alone, live at www.alt-ego.org since October 4, 2026, as a fre
 
 Stack: Node/Express, a single-page web app, Postgres on Neon, deployed on Render. Code written with AI coding tools, mostly Claude Code; every change reviewed and shipped by Kenneth.
 
-In progress: Capacitor iOS and Android apps. **Not built:** account deletion (needed before either app store), live AI mentor, Brotherhood invites and matching, any paid tier.
+**Built and tested, not deployed yet** (beta branch `integ/beta-2026-10-20`, security review passed 2026-10-20, waiting on Kenneth's push and Render deploy):
+- self-serve account deletion (needed before either app store)
+- sign-in required on the AI mentor endpoint, with per-user and site-wide daily limits, so a key can go on safely
+- "receipts" on the reveal: it quotes the user's own sentences that led to the result
+- the prompt-1 fix (opens with a fill-in-the-blank)
+- iPhone fixes (no zoom on text fields, tab bar hides behind the keyboard)
+
+How to say it until deployed: "built and tested, shipping this week" (intent), **never "live"**. After the deploy, move each line up to the shipped list.
+
+In progress: Capacitor iOS and Android apps. **Not built:** the live AI mentor (no key on), Brotherhood invites and matching, any paid tier.
 
 ## 5. Traction (all from the live funnel API, read by PRISM 2026-10-20)
 
@@ -49,7 +60,7 @@ In progress: Capacitor iOS and Android apps. **Not built:** account deletion (ne
 | 30 days to 2026-10-18 | 68 | 14 | 5 | **Kenneth's own run is one of the 5.** Nearly all others were friends he texted. |
 | 7 days to 2026-10-20 | 15 | 0 | 0 | 0 reels posted. The friends wave ended about 10-07. |
 
-**Where people drop (30 days to 10-18):** 11 people saw prompt 1 and 6 submitted it. Everyone past prompt 2 finished all 36 answers. The leak is the first question (an open essay), not the length. **The fix** opens with a fill-in-the-blank. It's e2e-verified and unpushed (cff68d6).
+**Where people drop (30 days to 10-18):** 11 people saw prompt 1 and 6 submitted it. Everyone past prompt 2 finished all 36 answers. The leak is the first question (an open essay), not the length. **The fix** opens with a fill-in-the-blank. It's e2e-verified on Chromium and WebKit and merged into the beta branch, not deployed (cff68d6, in `integ/beta-2026-10-20`).
 
 **What changes by the deadline** (only say it if it happened):
 - the prompt-1 fix goes live (needs Kenneth's "push it")
@@ -85,6 +96,6 @@ Caveats to keep out of answers: completes can over-count (audit B6, a new device
 | Dorm Room Fund | Traction line + the flat week | Unknown (gated) | They track "whether conviction sharpens or softens" |
 | YC (W27 or Early Decision) | Traction line, then the prompt-1 finding | Long form | Best-odds door: most hours here |
 | speedrun SR008 | Founder and team ("most of our time") | 800-1000 chars | Long shot; don't let it crowd out YC |
-| ERA NYC W27 | Traction line + NYC | [VERIFY: form at forms.gle/1BTk5xqDWi1Bm2kp6] | Full-time rule vs school |
+| ERA NYC W27 | Traction line + NYC | 500-1,000 chars per field, 31 fields (form read 10-20) | Full-time rule vs school; Team Member 2 is a required field for a solo founder |
 | Techstars NYC | Whatever the mid-November signal is | [VERIFY] | Exclusivity if accepted |
-| TigerLaunch | Problem + what's built | [VERIFY] | Deadline unverified |
+| TigerLaunch | Problem + what's built | [VERIFY: form JS-only] | **Applications close Oct 25, 2026** (tigerlaunch.com/competitors as indexed by search, plus TigerLaunch's Facebook; the page itself is JS-only and didn't render). Finals April 2027, Princeton. |
