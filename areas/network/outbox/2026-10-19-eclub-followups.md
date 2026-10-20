@@ -18,14 +18,14 @@ Status: staged as an Outlook reply-all draft on 10-20.
 Body:
 Hi Sepehr,
 
-Thank you for making the time, and sorry for the late note. We've had to push tonight's fireside chat back to a later date, so there's nothing on for this evening. I'll send you the new date as soon as it's set, and I hope you'll still be up for it.
+Thank you for confirming, and I'm sorry for the late notice. We've had to postpone tonight's fireside chat to a different date, and we're still working out when. Nothing is happening this evening, so please don't make the trip.
 
-In the meantime, I'd love a quick call to learn more about you and your work with NJIT's founders. Would sometime this week or next work?
+I'll send the new date as soon as it's set, and I hope you'll still be up for it. In the meantime, I'd love a quick call to learn more about your experience and your work with NJIT's founders.
 
 Best,
 Kenneth
 
-Why: he's the confirmed fireside guest and never got a reply; he has to hear before 6 PM tonight.
+Why: Kenneth sent him logistics on 10-19 7:19 AM and he re-confirmed at 12:05 PM on 10-20. He's planning to come tonight; this has to go before 6 PM. The Outlook draft is threaded on his 10-20 message.
 
 ---
 

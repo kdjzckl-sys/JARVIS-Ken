@@ -12,7 +12,7 @@ status: warm
 sourced: 2026-10-01
 first_touch: 2026-10-14
 planned_first_touch: ""
-last_touch: 2026-10-15
+last_touch: 2026-10-19
 next_touch: 2026-10-21
 priority: high
 pirate_overlap: false
@@ -62,6 +62,7 @@ CALL BOOKED: Wed 10-21, 3:15 PM. No email needed; mention the postponement on th
 
 - 2026-10-14 — Kenneth emailed: "Seton Hall Oct 20: what the AI Furnace sees in NYC founders".
 - 2026-10-15 — Reply: 10-15: couldn't come to Seton Hall but 'definitely open to touching base'. 10-19: Kenneth booked a call through her scheduling link for Wed 10-21 at 3:15 PM.
-- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Draft staged in Outlook, NOT sent.
+- 2026-10-19 — Kenneth booked a call via her link: Wed 10-21, 3:15 PM.
+- 2026-10-20 — Oct 20 E-Club session postponed (new date not set). No email needed; raise it on the call.
 
 <!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->
