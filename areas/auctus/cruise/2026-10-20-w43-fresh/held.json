@@ -259,6 +259,15 @@
       "template": "C-ai-pulse",
       "angle": "C",
       "held_reason": "already staged in os/auctus/sprints/2026-10-19\\w43-rewrite.json"
+    },
+    {
+      "lead_slug": "watsonrice-llp",
+      "to": "marcbernardo@watsonrice.com",
+      "subject": "AI in audit work",
+      "body": "Marcevir,\n\nI'm studying how New York accounting firms use AI, especially on audit work like your single audits. Has it reached the WatsonRice engagement teams yet? Which part of an engagement burns the most time, and what was tried and dropped?\n\nEveryone who replies gets the summary. I'm also happy to get on the phone at 10 Friday or 2 Saturday, free, 20 minutes, about the 34th Street practice.\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "C-ai-pulse",
+      "angle": "C",
+      "held_reason": "dyno 2026-10-20 failed this address: provenance unstated (routing-2026-10-20-1043.md). Unverified routes nowhere."
     }
   ]
 }
