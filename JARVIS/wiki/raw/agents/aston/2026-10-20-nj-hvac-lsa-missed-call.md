@@ -151,7 +151,7 @@ Subject: Your missed-call count
 > Kenneth Lionel
 > Auctus Systems & Ops
 
-### Email B (after a booked slot or "send me something"; 68 words)
+### Email B (after a booked slot or "send me something"; 70 words)
 
 Subject: What to have open Friday
 
@@ -179,12 +179,13 @@ Subject: What to have open Friday
 - **No second-person invented fact.** Angle 2's first draft opened "You're under a sink in Montclair." That's a scene asserted about a stranger, so it became third person.
 - **Fri/Sat for every slot.** Dials and the free calls both sit on Fri/Sat, per Kenneth's call-day rule. Meeting slots (Fri 10/30 4:30pm, Sat 10/31 8:30am) are new and don't collide with the mortgage cell's Fri 10/30 2pm / Sat 10/31 10:30am.
 - **No pronouns for owners or gatekeepers in scripts.** First name repeats.
-- **Short, plain emails** (86 and 68 words, one ask each), per the 10-18 cold-copy feedback.
+- **Short, plain emails** (86 and 70 words, one ask each), per the 10-18 cold-copy feedback.
 - **Copy-only run.** No visual, so no design skill loaded.
 
 ## Gates (run 2026-10-20)
 
-Results recorded at the foot of this brief.
+- **`bin/outbound/human_voice.py`: 2 of 2 pass** (Email A 86 words, Email B 70). The first pass failed Email B on "colon in subject". The colon was the one in "4:30", and the subject became "What to have open Friday".
+- **`bin/slop/score.py`: Angles 1, 2 and 3 all 0.0, no tells.** Angles 1 and 2 first scored 100.0 and 89.1 on structure alone (sentence-length CV 0.35 and 0.39 against a 0.45 floor). Both were re-cut for rhythm, and no claim changed. In the process, Angle 2 lost the line "Most owners have never pulled it", an unsourced generalization. FK grades: 5.0 / 4.0 / 7.4.
 
 ## VERIFY before send
 
