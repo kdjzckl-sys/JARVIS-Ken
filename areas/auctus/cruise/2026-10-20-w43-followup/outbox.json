@@ -162,32 +162,12 @@
       }
     },
     {
-      "lead_slug": "blue-wolf-capital-partners-llc",
-      "to": "vanessa@bluewolfcapital.com",
-      "recipient_name": "Vanessa Generelli",
-      "subject": "My voicemail from August",
-      "body": "Vanessa,\n\nI left a voicemail in August, so this is short. I'm studying how finance teams at mid-size funds use AI. Is Blue Wolf's team using any today? Which close or LP reporting job takes longest? Has anything been piloted and shelved? Answers are reported in aggregate. Or Vanessa, I'd walk through AI for the finance seat, free, twenty minutes, Friday around 9:30am, or Saturday around 1. Thanks.\n\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-followup&utm_content=C\n\nKenneth Lionel\nAuctus Systems & Ops",
-      "template": "C-pulse",
-      "angle": "C",
-      "touch": "followup"
-    },
-    {
       "lead_slug": "oneill-logistics",
       "to": "sreilly@oneilllogistics.com",
       "recipient_name": "Stephen Reilly",
       "subject": "After the Carter robots",
       "body": "Stephen,\n\nYou said the goal with the Carter robots was more productive associates without adding complexity to the floor. Once Monroe and Savannah go live, who handles the exceptions they kick back to the WMS, like short picks? That glue is where AI fits. Stephen, could O'Neill spare twenty free minutes Friday noon or Saturday 2? Thanks.\n\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-followup&utm_content=B\n\nKenneth Lionel\nAuctus Systems & Ops",
       "template": "B-robot-exceptions",
-      "angle": "B",
-      "touch": "followup"
-    },
-    {
-      "lead_slug": "clarion-capital-partners-llc",
-      "to": "jhaas@clarion-capital.com",
-      "recipient_name": "Jonathan Haas",
-      "subject": "Portfolio transformation work",
-      "body": "Jonathan,\n\nI called in August and was told to try back, so here's an email. Your team was stood up this year to fix operations inside portfolio companies. When you start with a new company, what's the first report someone still builds by hand? That's usually where AI saves the most time. Jonathan, could we compare notes Friday at 9am, or maybe Saturday at noon? Twenty minutes, free. Thanks.\n\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-followup&utm_content=B\n\nKenneth Lionel\nAuctus Systems & Ops",
-      "template": "B-portfolio-reporting",
       "angle": "B",
       "touch": "followup"
     },
@@ -722,16 +702,6 @@
       "touch": "followup"
     },
     {
-      "lead_slug": "vss-capital-partners",
-      "to": "jacobsj@vss.com",
-      "recipient_name": "Jacqueline (Jackie) Jacobs",
-      "subject": "Compliance and AI",
-      "body": "Jackie,\n\nIn September I was told email works. You carry compliance and operations at VSS. I'm studying how New York funds use AI and what keeps compliance teams wary. Is anyone at VSS using it? Which task eats the most hours? Anything dropped? You'll get the results. Or Jackie, a no cost twenty minutes on AI and compliance, Saturday at 2 or Friday at 9am.\n\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-followup&utm_content=C\n\nKenneth Lionel\nAuctus Systems & Ops",
-      "template": "C-pulse",
-      "angle": "C",
-      "touch": "followup"
-    },
-    {
       "lead_slug": "davis-realtors-davis-realty-group",
       "to": "info@davisrealtors.net",
       "recipient_name": "Stuart Davis",
@@ -775,6 +745,36 @@
         "source_url": "https://ffiec.cfpb.gov/data-browser/",
         "read_on": "2026-10-08"
       }
+    },
+    {
+      "lead_slug": "blue-wolf-capital-partners-llc",
+      "to": "vanessa@bluewolfcapital.com",
+      "recipient_name": "Vanessa Generelli",
+      "subject": "My voicemail from August",
+      "body": "Vanessa,\n\nI left a voicemail in August, so this is short. I'm studying how finance teams at mid-size funds use AI. Is Blue Wolf's team using any today? Which close or LP reporting job takes longest? Has anything been piloted and shelved? Answers are reported in aggregate. Or Vanessa, I'd walk through AI for the finance seat, free, twenty minutes, Friday around 9:30am, or Saturday around 1. Thanks.\n\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-followup&utm_content=C\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "C-pulse",
+      "angle": "C",
+      "touch": "followup"
+    },
+    {
+      "lead_slug": "clarion-capital-partners-llc",
+      "to": "jhaas@clarion-capital.com",
+      "recipient_name": "Jonathan Haas",
+      "subject": "Portfolio transformation work",
+      "body": "Jonathan,\n\nI called in August and was told to try back, so here's an email. Your team was stood up this year to fix operations inside portfolio companies. When you start with a new company, what's the first report someone still builds by hand? That's usually where AI saves the most time. Jonathan, could we compare notes Friday at 9am, or maybe Saturday at noon? Twenty minutes, free. Thanks.\n\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-followup&utm_content=B\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "B-portfolio-reporting",
+      "angle": "B",
+      "touch": "followup"
+    },
+    {
+      "lead_slug": "vss-capital-partners",
+      "to": "jacobsj@vss.com",
+      "recipient_name": "Jacqueline (Jackie) Jacobs",
+      "subject": "Compliance and AI",
+      "body": "Jackie,\n\nIn September I was told email works. You carry compliance and operations at VSS. I'm studying how New York funds use AI and what keeps compliance teams wary. Is anyone at VSS using it? Which task eats the most hours? Anything dropped? You'll get the results. Or Jackie, a no cost twenty minutes on AI and compliance, Saturday at 2 or Friday at 9am.\n\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-followup&utm_content=C\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "C-pulse",
+      "angle": "C",
+      "touch": "followup"
     }
   ]
 }
