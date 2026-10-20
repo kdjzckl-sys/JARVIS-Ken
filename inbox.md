@@ -335,3 +335,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-20T10:47:24] [P1] chairman escalation — career: Citi EI closes 10-23 (3 days); extro send calendar opens 10-22 (first-ever sends); Bracebridge/NEA 10-16 status unknown  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md
 [2026-10-20 10:48] aston ran — JARVIS/wiki/raw/agents/aston/2026-10-20-nj-hvac-lsa-missed-call.md (turns=23, cost=$1.9106)
 [2026-10-20 10:50] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-19-markets-close.md (turns=18, cost=$1.3587)
+[2026-10-20 10:51] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md (turns=33, cost=$2.5771)
