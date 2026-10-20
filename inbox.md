@@ -342,3 +342,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-20 13:00] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-20-markets-midday.md (turns=12, cost=$1.3224)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-20)
+[2026-10-20 13:15] chairman SKIPPED — daily budget $2 hit (today: $2.57706435)
+- [2026-10-20 13:19] vision: queue line 'Denial of service in hand-rolled file parsers' was already briefed 10-19 (2026-10-19-parser-dos-zip-bombs-budgets-fanout.md) but never logged/commented and Wire 2 never fired. Backfilled state + queue and dispatched Ultron for it today. Second occurrence (10-16 was the first): the 10-19 run likely died after the save step; check its runner log.
+- [2026-10-20 13:19] Vision→Ultron (Wire 2): multi-tenant-invitation-design applies to auctus (wall-street-os) — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-20-multi-tenant-invitation-design.md
+- [2026-10-20 13:19] Vision→Ultron (Wire 2, backfill): parser-dos-zip-bombs-budgets-fanout applies to auctus, jarvis (wall-street-os import fan-out OOM, 1.4 KB upload) — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-19-parser-dos-zip-bombs-budgets-fanout.md
+[2026-10-20 13:19] vision FAILED — API max_turns: max_turns

@@ -92,9 +92,13 @@ merge to master, never deploy, never send any email.**
       + FKs on all six tables above) run on a throwaway branch of THAT project, then
       `PgOriginationStore.refreshMarketBook` rewritten to actually copy rows instead of failing
       loudly.
-- [ ] **First-run onboarding** - for a workspace with no connectors and no activity, a dismissible
-      checklist on /terminal: connect Gmail or Outlook, import a list, invite a teammate, open a
-      top-ranked company. State per user, no tracking of anything else.
+- [x] **First-run onboarding** - DONE 2026-10-20 (dd85e60). Dismissible checklist on /terminal:
+      connect Gmail/Outlook (real signal via connectedSet), invite a teammate (real signal via
+      listMembers/listInvites), import a list + open a top-ranked company (action links only - no
+      workspace-wide "imported" or "opened" signal exists to read, and inventing one for a single
+      banner isn't worth it). State is one boolean per user in localStorage only - nothing sent to
+      the server, nothing else tracked. tsc clean, smoke gate GO (exit 0; build includes /import,
+      /connectors, /company/[id], /terminal all green).
 - [ ] **Contacts export + contact-only import** - a `contacts` export dataset (company, name, role,
       email, phone, source, verified flags as-is) and import rows that match an existing company by
       WSO id or name add contacts without creating a company.
