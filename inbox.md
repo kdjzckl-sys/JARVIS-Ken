@@ -336,3 +336,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-20 10:48] aston ran — JARVIS/wiki/raw/agents/aston/2026-10-20-nj-hvac-lsa-missed-call.md (turns=23, cost=$1.9106)
 [2026-10-20 10:50] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-19-markets-close.md (turns=18, cost=$1.3587)
 [2026-10-20 10:51] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md (turns=33, cost=$2.5771)
+[2026-10-20T11:41:34] [P1] ultron escalation — propsignal: 029 is a no-op: anon EXECUTE on scoring IP is via PUBLIC; migration revokes only anon/authenticated. HOLD until FROM PUBLIC added.  Brief: JARVIS/os/forge/audits/2026-10-20-propsignal-029-gate.md

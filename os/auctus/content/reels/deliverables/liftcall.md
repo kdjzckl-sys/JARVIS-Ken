@@ -52,4 +52,4 @@ The agent: drafts the billable lines from the ticket, grouped per property manag
 
 You approve: covered vs billable on every flag, and every send. Nothing goes out on its own.
 
-Which dispatch system are your techs on? If you want it set up on yours, I do free 
+Which dispatch system are your techs on? If you want it set up on yours, I do free 20-minute calls Fri and Sat.

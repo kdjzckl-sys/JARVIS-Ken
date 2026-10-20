@@ -30,7 +30,7 @@ Date: 2026-10-20. Answers os/auctus/routed/2026-10-20-propsignal-ready.md. Facts
 
 This is the shortest list. Items marked **K** are Kenneth-only.
 
-1. **Apply 029** (the P1). ultron is gating it now: os/forge/audits/2026-10-20-propsignal-029-gate.md. **K**: the auto-mode classifier has blocked the live write twice, so Kenneth applies it or approves the prompt.
+1. **Apply the corrected 029** (the P1). ultron returned **HOLD on the original**: it revoked only anon and authenticated, but both functions are also executable through a **PUBLIC** grant, so 029 as written was a **no-op on `active_scoring_weights`** and only half-closed the defaults. ANVIL re-verified that with aclexplode and applied ultron's exact 2-line fix (`FROM PUBLIC, anon, authenticated`). The comment is corrected and migrations-parse passes 30/30. The file is uncommitted. With the fix in, the verdict is SHIP. Audit: os/forge/audits/2026-10-20-propsignal-029-gate.md. ultron confirmed no app call site, all 4 DB callers are SECURITY DEFINER (including `draw_exploration_batch`), no policy or view calls it, and login (`domain_allowed_for_any_org`) is untouched. **K**: apply it (the auto-mode classifier blocks the live write). Afterward `has_function_privilege` must be false for anon and authenticated on both functions. P3 follow-up: pin `search_path` on `domain_allowed_for_any_org`.
 2. **Free ~1.5 GB RAM, then boot and smoke.** **K**: which apps or seats to close is his call. After that, ANVIL runs `bin/loops/gates/propsignal-smoke.ps1` (typecheck, lint, vitest, build, healthz, offline security suite).
 3. **Log in once as the demo user** and confirm `/feed` renders. **K** (holds the password).
 4. **Replace the synthetic demo book with real leads.** A buyer who sees random phones scattered over 15 states is a credibility kill. The path is to certify the 45 RTXL parcels against RentCast (exactly the 45 free checks) and ingest them into the demo org so `compute_lead_score` scores them live. This needs SUPABASE_SERVICE_ROLE_KEY as an env var. **K**: paste the key from Supabase dashboard -> Settings -> API.
@@ -54,7 +54,7 @@ This waits on TORQUE's answer about which reading Kenneth meant.
 ## What needs Kenneth (in order)
 
 1. Which "10 leads for 2 people" did he mean, and who are the 2 people?
-2. Apply 029 once ultron returns SHIP.
+2. Apply the corrected 029: run `migrations/029_revoke_anon_scoring_weights.sql` in the Supabase SQL editor, or approve the prompt. Also, ultron was denied writing `areas/learning/security-ledger.md` and `areas/learning/vision/queue.md`. ANVIL won't write them on its behalf. The ledger line is in the audit brief.
 3. Free RAM so the stack can boot.
 4. Paste SUPABASE_SERVICE_ROLE_KEY as an env var (needed for ingest and client provisioning).
 5. "Yes" to committing the 09-08 WIP to a local branch.
