@@ -1864,3 +1864,5 @@ Board flagged Librett Real Estate Group and KeyVest LLC with "Keel Phase-0 opera
 ## 2026-10-19 | Standing rule (TORQUE): reel keyword replies
 
 lambo is the only operator of reel-to-lead attribution. If a lead DMs or comments a reel keyword (`//signlog` and the like), run `own_posts.py attribute` and `inbound.py log` as written in `areas/auctus/attribution/README.md`, then draft the reply. Kenneth sends it. When the call books, re-run with `--booked --call-date`. Never write deals.json for this, and never hand-edit `source_reel.jsonl`. Capture stays manual until the IG token is set: Kenneth relays the DM.
+- 2026-10-20 11:05 | [Context from JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md]
+--- | slug: context-from-jarviswikirawagentschairman2026-10
