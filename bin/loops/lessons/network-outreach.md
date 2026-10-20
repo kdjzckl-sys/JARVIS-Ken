@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-04-daily-networking-pass.md|14737|20260906010100 -->
+<!-- reflect-artifact: 2026-09-05-daily-networking-pass.md.best.bak|21133|20260906010100 -->
 ## Lessons (newest first)
 - [les-00055] helpful=0 harmful=0 seen=2026-10-20 [2026-10-20] When a pass makes a sendability call on an externally-gated draft, record the gating status beside it. The status says whether it is Kenneth's action (the form), a file fix, or a hold. The Lee row is the evidence. The programme page says "application is currently open", with no deadline. Re-retrieving it on day 33 confirmed the hold. The row says "NOT sendable until the Formstack application is submitted", and calls it "Kenneth's action, not a file fix". The send order then sequences it as "first the Formstack application, then the email the following day". Without that split, a held draft gets counted as sendable (13) or silently dropped from the queue.
 - [les-00054] helpful=0 harmful=0 seen=2026-10-18 [2026-10-18] When a brief says a draft or fact was "verified clean" by a prior pass, re-run a mechanical check on it before carrying it forward, and name the command used. The 09-04 pass re-swept `grep -l '^first_touch: *[0-9]'` across all contact files rather than trusting the earlier "Sends ever: 0" figure. It also ran a per-date sweep of `next_touch:` across every file before choosing the send dates 09-11, 09-15, 09-18 and 09-21. Without the sweep, the new touches could have landed on a day that already carried an auctus or alt-ego touch.
