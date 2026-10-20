@@ -1598,3 +1598,5 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-10-20,DDK & Company LLP,routed,,apex,,dyno,JARVIS/wiki/raw/agents/dyno/routing-2026-10-20-1043.md | contact=https://www.linkedin.com/in/jeffery-feinman/ | fresh: bmw 2026-10-16 accounting; /in/ linked from own firm bio (slug spelling override)
 2026-10-20,"WatsonRice, LLP",routed,,apex,,dyno,JARVIS/wiki/raw/agents/dyno/routing-2026-10-20-1043.md | contact=https://www.linkedin.com/in/marcevir-bernardo-5a939628 | fresh: bmw 2026-10-16 accounting; name+firm match; footprint judgment call (NY LLP)
 2026-10-20,"Mayer Rispler & Co., PC",routed,,apex,,dyno,JARVIS/wiki/raw/agents/dyno/routing-2026-10-20-1043.md | contact=https://www.linkedin.com/in/michael-friedman-3369a362 | fresh: bmw 2026-10-16 accounting; name+firm headline match; NOT -40128b63
+2026-10-20,Fasten Halberstam LLP,drafted,,cruise,,cruise,areas/auctus/cruise/2026-10-20-njny-accounting-1/outbox.json
+2026-10-20,DDK & Company LLP,drafted,,cruise,,cruise,areas/auctus/cruise/2026-10-20-njny-accounting-1/outbox.json
