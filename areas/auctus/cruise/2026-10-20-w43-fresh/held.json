@@ -268,6 +268,24 @@
       "template": "C-ai-pulse",
       "angle": "C",
       "held_reason": "dyno 2026-10-20 failed this address: provenance unstated (routing-2026-10-20-1043.md). Unverified routes nowhere."
+    },
+    {
+      "lead_slug": "building-equity-management",
+      "to": "info@buildingequitymgmt.com",
+      "subject": "Rent-stabilized renewals",
+      "body": "Brian and Michael,\n\nWith a heavily rent stabilized portfolio uptown, how are renewal offers and the annual DHCR registrations tracked today? Who catches it when one runs late?\n\nDeadline tracking like that is what I build AI for. Can I get 20 free minutes Friday at 1:30 or Saturday at 10 to walk through it for Building Equity?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "B-rent-stab-renewals",
+      "angle": "B",
+      "held_reason": "TORQUE 2026-10-20 MX check: domain does not exist (NXDOMAIN). Hard-bounce risk on a new sending domain."
+    },
+    {
+      "lead_slug": "nexthome-prime",
+      "to": "info@thenexthomelink.com",
+      "subject": "Two offices, one back office",
+      "body": "Lionel,\n\nWith NextHome Prime running Jersey City and North Bergen, who handles the paperwork checks for both offices? Does it all funnel to one person?\n\nThat back-office work is a good AI fit. Saturday at 11:30 or Friday at 4, 20 minutes, free? I'd focus on how the two offices share the load.\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "B-shared-back-office",
+      "angle": "B",
+      "held_reason": "TORQUE 2026-10-20 MX check: no MX record (A only). Hard-bounce risk on a new sending domain."
     }
   ]
 }

@@ -362,21 +362,6 @@
       "touch": "followup"
     },
     {
-      "lead_slug": "san-philip-real-estate-agency-inc",
-      "to": "info@sanphiliprealtors.com",
-      "recipient_name": "Tony San Philip",
-      "subject": "AI and Bayonne brokers",
-      "body": "Tony,\n\n46% of Realtors told NAR in its 2025 tech survey that AI hadn't noticeably changed their business. For a family firm like San Philip, I'd bet the gap is the paperwork behind each deal, which no chatbot touches. I'm curious how your Avenue C office runs that. Tony, could I have twenty minutes on AI, free, 8am on Friday, or 4 on Saturday? Thanks.\n\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-followup&utm_content=A\n\nKenneth Lionel\nAuctus Systems & Ops",
-      "template": "A-nar-46",
-      "angle": "A",
-      "touch": "followup",
-      "fact": {
-        "text": "46% of Realtors told NAR in its 2025 tech survey that AI hadn't noticeably changed their business.",
-        "source_url": "https://cms.nar.realtor/sites/default/files/2025-09/2025-realtors-technology-survey-report-09-18-2025.pdf",
-        "read_on": "2026-10-20"
-      }
-    },
-    {
       "lead_slug": "riverfront-realty-corp",
       "to": "info@riverfrontrealty.com",
       "recipient_name": "Carolyn Criscitiello",
@@ -432,16 +417,6 @@
       "recipient_name": "Iliya P. Zogovic",
       "subject": "AI at DBD",
       "body": "Iliya,\n\nI called in September and couldn't reach you. DBD has two operations analysts on a 15 person team. For a study of boutique banks, I'd like to know: is DBD using AI on anything? What eats your analysts' hours? Anything piloted and shelved? Findings come back to you anonymized. Or Iliya, twenty minutes on where AI fits at DBD, free, Friday 9:30am or Saturday 11.\n\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-followup&utm_content=C\n\nKenneth Lionel\nAuctus Systems & Ops",
-      "template": "C-pulse",
-      "angle": "C",
-      "touch": "followup"
-    },
-    {
-      "lead_slug": "bertelsen-realty-management-co",
-      "to": "info@bertelsenrealty.com",
-      "recipient_name": "Nils H. Bertelsen",
-      "subject": "AI at Bertelsen",
-      "body": "Nils,\n\nBertelsen has run sales and rentals in Englewood since 1961. I'm studying how Bergen firms use AI and want a view from one that's seen many cycles. Does anyone in your office use it? On the rental side, what takes the most hours? Tried anything that faded? You'll get the summary. Or Nils, twenty minutes on AI for Bertelsen, no fee, Friday at 9am or Saturday at 11:30.\n\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-followup&utm_content=C\n\nKenneth Lionel\nAuctus Systems & Ops",
       "template": "C-pulse",
       "angle": "C",
       "touch": "followup"

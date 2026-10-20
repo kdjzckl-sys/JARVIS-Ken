@@ -98,6 +98,33 @@
       "angle": "B",
       "touch": "followup",
       "held_reason": "already staged in os/auctus/sprints/2026-10-19\\w43-rewrite.json"
+    },
+    {
+      "lead_slug": "san-philip-real-estate-agency-inc",
+      "to": "info@sanphiliprealtors.com",
+      "recipient_name": "Tony San Philip",
+      "subject": "AI and Bayonne brokers",
+      "body": "Tony,\n\n46% of Realtors told NAR in its 2025 tech survey that AI hadn't noticeably changed their business. For a family firm like San Philip, I'd bet the gap is the paperwork behind each deal, which no chatbot touches. I'm curious how your Avenue C office runs that. Tony, could I have twenty minutes on AI, free, 8am on Friday, or 4 on Saturday? Thanks.\n\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-followup&utm_content=A\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "A-nar-46",
+      "angle": "A",
+      "touch": "followup",
+      "fact": {
+        "text": "46% of Realtors told NAR in its 2025 tech survey that AI hadn't noticeably changed their business.",
+        "source_url": "https://cms.nar.realtor/sites/default/files/2025-09/2025-realtors-technology-survey-report-09-18-2025.pdf",
+        "read_on": "2026-10-20"
+      },
+      "held_reason": "TORQUE 2026-10-20 MX check: domain does not exist (NXDOMAIN). Hard-bounce risk on a new sending domain."
+    },
+    {
+      "lead_slug": "bertelsen-realty-management-co",
+      "to": "info@bertelsenrealty.com",
+      "recipient_name": "Nils H. Bertelsen",
+      "subject": "AI at Bertelsen",
+      "body": "Nils,\n\nBertelsen has run sales and rentals in Englewood since 1961. I'm studying how Bergen firms use AI and want a view from one that's seen many cycles. Does anyone in your office use it? On the rental side, what takes the most hours? Tried anything that faded? You'll get the summary. Or Nils, twenty minutes on AI for Bertelsen, no fee, Friday at 9am or Saturday at 11:30.\n\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-followup&utm_content=C\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "C-pulse",
+      "angle": "C",
+      "touch": "followup",
+      "held_reason": "TORQUE 2026-10-20 MX check: no MX record (A only). Hard-bounce risk on a new sending domain."
     }
   ]
 }
