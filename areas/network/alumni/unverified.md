@@ -2486,3 +2486,44 @@ his degrees are Wharton and NYU Stern. **Alan Kirshenbaum**'s Seton Hall tie is 
 **Ruled out / false leads, so nobody re-chases them:** John Melvin (HIMCO): a search summary borrowed Barth's Seton Hall MBA. The Lehigh bio prints NYU Stern MBA 1996
 and Lehigh B.S. 1991. "Seton Securities" (Traders Magazine) is an unrelated broker-dealer. Quentin Pace and Stephen Landry: LinkedIn-only snippets with no seat,
 so they fail the gate and haven't been chased.
+
+
+## 2026-10-20: pirate daily pass. ~20 roster names logged, four Lehigh-PDF false ties ruled out, one namesake trap
+
+| Name | What we have | Missing | Source |
+|---|---|---|---|
+| **Anthony Pescetto** | Captain of the Stillman team that won the **2017 CFA Research Challenge Americas regional** and reached the Global Final in Prague. *"team captain and a senior pursuing a MBA in finance"* (so class about 2017). A LinkedIn search snippet only says Peapack Private Bank & Trust, Managing Director, Associate Group Director | **Current firm and title from a firm or public page.** The snippet doesn't count, and it is a wealth seat. Next step: a targeted search of Peapack's own pages | https://www.thesetonian.com/r/657055c836 (2017-04-27) · https://www.prweb.com/releases/seton_hall_university_captures_cfa_research_challenge_regional_final_at_nyssa/prweb14161599.htm (2017-03-17) |
+| **Mark Christopher Moskwa** | On the same 2017 champion team (PRWeb lists the team; no class year printed). FINRA CRD 6831878: Deutsche Bank Securities 8/2017-9/2019, then RBC Capital Markets 3/2020 to **10/6/2026**, Series 57 (trader) | **A source linking this FINRA record to Seton Hall, a class year, and a current firm** (he left RBC two weeks ago). Re-check FINRA and news in about 30 days | PRWeb above · https://api.brokercheck.finra.org/search/individual/6831878?wt=json |
+| **Vijar Kohli** | 2011 Stillman Research Challenge team (3rd place, NY regional). Setonian, 2011-03-02, prints *"a senior"*. The only FINRA "VIJAR KOHLI" (CRD 5380176) was at J.P. Morgan Securities 2012-13 and Golden Door Asset Mgmt, Hoboken, 2015-17 | **Current firm and title.** Nothing ties the FINRA record to Seton Hall | Setonian 2011-03-02 · BrokerCheck CRD 5380176 |
+| **Sean N. Pezza** | BBR Partners (NYC), **Director of Portfolio & Wealth Advisory**, joined 2017; previously Registered Associate, Morgan Stanley. *"cum laude ... Stillman School of Business ... B.S. in Finance"* plus a certificate in IT | **Class year** (not printed) | https://bbrpartners.com/?p=2825 |
+| **Hugo Barth** (UPDATE) | **Class year now read:** *"Seton Hall University, Stillman School of Business, Master of Business Administration, 1999"* (Lehigh B.S. Accounting 1990). Principal and Senior PM, Prudential/PGIM Fixed Income, Newark, IG corporate and credit derivatives | **A current seat from a 2025-26 source.** The Lehigh PDF text is a stale template, pgim.com renders through JS, and EDGAR full-text 2025-26 has **0 hits** (checked 10-20) | https://business.lehigh.edu/sites/default/files/2020-06/Rick_Van_Benschoten-CFS2020.pdf (and the 2022-05, 2022-09 and 2024-09 copies) |
+| **Timothy Kolesaire** (UPDATE) | BrokerCheck **does** find him: "TIMOTHY DANIEL KOLESAIRE", CRD 5750805, now inactive. LPL → Jackson National → Curian → AssetMark → Fidelity Brokerage 5/2021-3/2022 | **Current firm and title, and a link from the record to Seton Hall** | https://api.brokercheck.finra.org/search/individual/5750805?wt=json |
+| **Vikram Khosla, Walker Parra, Jacob Barnoski** | 2024 NY-area winning-team sub-roster, all printed **'23 MBA** (Khosla: Management; Parra and Barnoski: Business Analytics) | **Current firm and title** (no FINRA records, no web hits) | shu.edu 2024-03-19 team-wins article |
+| **2017 team: John Gallagher, Jonathan Glincman, Kathleen "Katie" McCarthy** | McCarthy is *"a senior finance and management MBA student"* | **Current firm and title. Class year** for Gallagher and Glincman | PRWeb 2017-03-17 · Setonian 2017-04-27 |
+| **2011 / 2013 / 2014 teams** | 2011: David Falk, Mary Cappelletti, Himanshu Chhabra, Shaun Maloney. 2013: Lindsey Puliti, Thomas Mazzeo ("senior"), Jason Marshall, Rachel Rasmussen (grad students). 2014: Amanda Bronson, Bradley Childs, Ping Zhou, Chase Laster ("senior marketing major"), Arush Pandya. FINRA has an Amanda R Bronson at J.P. Morgan Securities NYC since 2016, a **name-and-age match only, refused** | **Current firm and title for all. Class years** for most | Setonian 2011-03-02, 2013-02-28, 2014-02-19 |
+| **2019 CBX University Challenge winners** | Alex Pozesky, Aaron Varghese, Anthony Pulverenti, Kang Song (Caroline Weeks is already excluded) | **Class year, current firm and title** | NJBIZ 2019-03-11 |
+| **James M. Nigro** (UPDATE) | EVP & Chief Credit Officer, Provident, re-confirmed in the DEF 14A of 2026-04-08. Printed **age 58** (2026) and 56 (Lakeland 10-K/A, 2024) | **Class year.** An age gives only about 1989-90 by arithmetic. Decision for Kenneth: does the Rucker printed-YOB precedent extend to printed ages? Until he says so, no | https://www.sec.gov/Archives/edgar/data/1178970/000130817926000226/pfs014746-def14a.htm |
+| **Richard T. Allorto, Jr.** (UPDATE) | CFO, PennantPark. B.S. Accounting, Seton Hall (8-K 2022-06-02). Printed **age 49** (Sierra DEF 14A, 2021-04-28) | **Class year.** Same age-precedent question as Nigro (about 1993-94 by arithmetic) | https://www.sec.gov/Archives/edgar/data/1523526/000121390021023311/def14a0421_sierraincome.htm |
+| **Viral Naik** (UPDATE) | General Atlantic, Stillman MBA, no year | **MBA year.** GA's own pages also **disagree on his title** ("VP, Head of Operations (GA Credit)" vs "SVP, Head of Credit Investment Operations"), so re-check before any promotion | https://www.generalatlantic.com/people/viral-naik/ |
+
+**Ruled out / false leads, so nobody re-chases them:**
+- **The Lehigh CFS PDF artifact.** Those PDFs carry Hugo Barth's bio as an underlying text layer, so every search engine gives his Seton Hall MBA to the person the PDF is about. pdftotext of each person's own education shows the real picture:
+  - **Seth Finkel** (Neuberger Berman): Fordham J.D., NYU LL.M., Lehigh 1980. No Seton Hall tie.
+  - **Leigh Todd** (Voya): Lehigh 1994 only. No Seton Hall tie.
+  - **Jeff Rutledge** (Bessemer): Lehigh 1989, NPS 1995. No Seton Hall tie.
+  - **Rick Van Benschoten** (Lenox): Lehigh 1987, NYU. No Seton Hall tie.
+  - **Rule:** never take a Seton Hall tie from a Lehigh CFS PDF unless it is Barth's own.
+- **Brian M. Jacoby** (Founding Partner, Garden Investment Management; ex-Trian) is **not** our Brian James Jacoby '89 (BlackRock). Never merge the two.
+- **Laura McCracken** (Deloitte audit partner, B.S. Accountancy SHU, no year): an audit seat, out of band.
+- **Correction:** the Pescetto/McCarthy "Prague" article is dated **2017-04-27**, not 2025 as search snippets claimed.
+
+**Doors closed this run:** NJBIZ 40 Under 40 / Leaders in Finance, ROI-NJ influencers, Crain's NY 40 Under 40, The TRADE / II Rising Stars, and domain-restricted searches of Opal, SIFMA, FIA, Bond Buyer, MFA, Markets Media, Traders Magazine, WatersTech and P&I. Also empty:
+- the shupirates.com features
+- the SHU podcasts
+- the "What Great Minds Can Do" profiles
+- the Ramapo and CFNJ board pages
+- Rotman ITC, Fed Challenge and Bulls & Bears coverage
+- Setonian coverage of SMIF officers
+- cfany.org (403)
+- RocketReach (403)
+- vcm.com's Blaney page (404)

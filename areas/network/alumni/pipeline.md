@@ -6642,3 +6642,120 @@ Leiya - one follow-up on 30 minutes over Zoom with two Hall Street Fund analysts
 ### Long-horizon observation (not a draft, not an ask)
 
 None this run. Neither draft names a company of Kenneth's, and neither should.
+
+
+---
+
+## 2026-10-20: ZERO VERIFIED FROM THREE NEW-VEIN WORKERS (~155 CALLS). DRAFTS CO (MORIAK) AND CP (MACK), BOTH DEAD FORUM ASKS CONVERTED TO ZOOM EVENINGS B, BECAUSE THAT IS WHERE THE GAP IS
+
+**Binding constraint, unchanged: zero `sent` statuses, seventeenth week going on eighteen.** Due today: **CH (Weidner, Tue 10-20)**. Tomorrow: **CM + CN (Wed 10-21)**.
+**The calendar sets this run's priority:** Zoom evenings A (Wed 11-18 / Thu 11-19) has 4 seats and ~10 unsent asks plus seven Forum fallbacks, so it is
+oversubscribed on paper. **Zoom evenings B (Tue 12-01 / Thu 12-03) has 4 seats and ONE live ask** (Rucker, CE). Ogrodnick (CL) is conditional and Mak (CK) is held.
+Both of today's drafts go to B.
+
+### NET-NEW VERIFIED: ZERO. Reported, not padded.
+
+Three parallel workers, three veins:
+1. **Promotion sweep on `unverified.md` one-field rows** (~42 calls): Jacoby, Nigro, Allorto, Sibilia, Cassanelli, Toscano, Viral Naik, Salotti/Smith. **0 promoted.**
+   - Jacoby's current BlackRock title is still unpublished. FINRA CRD 2370613 is still active at BlackRock, branch 50 Hudson Yards.
+   - **Namesake trap:** EDGAR's "Brian Jacoby, Founding Partner, Garden Investment Management" is **Brian M. Jacoby** (ex-Trian). He is a different person, so never merge the two.
+   - Nigro and Allorto have **printed ages** (58 in the 2026 Provident proxy; 49 in the 2021 Sierra proxy) but no printed class year. On a strict reading of the gate they stay out. See the decision for Kenneth in the brief.
+2. **Past Stillman competition rosters** (~51 calls): the CFA Research Challenge teams of 2011, 2013, 2014 and 2017, the 2024 sub-roster, and the 2019 CBX winners. **About 20 new names. None reached a current firm and title from a firm or public page.**
+   - **Closest: Anthony Pescetto**, captain of the 2017 Americas-champion team, *"a senior pursuing a MBA in finance"* (Setonian, 2017-04-27). His current seat (Peapack Private, MD) is search-snippet only, and it is a wealth seat, not a markets one.
+   - All of these names are in `unverified.md`.
+3. **Honoree lists and speaker bios** (~61 calls): NJBIZ, ROI-NJ, Crain's, II/The TRADE Rising Stars, Opal, SIFMA, FIA, Bond Buyer, MFA, P&I and podcasts. **0 verified.**
+   - **Hugo Barth** now has a printed class year: Stillman **MBA 1999**, from the Lehigh CFS advisory-board PDFs. His current seat (PGIM Fixed Income PM) rests only on stale template text. EDGAR full-text 2025-26 returns 0 hits for him, so he stays unverified.
+   - **Cleanup:** the Lehigh CFS PDFs carry Barth's bio as a hidden text layer. That puts a false Seton Hall tie on Finkel, Todd, Rutledge and Van Benschoten. All four are ruled out in `unverified.md`.
+
+**Diagnosis, now tested on six more veins than 10-16:** every automatable public door is spent for this CRM. The two doors left are both on Kenneth's side, and neither can be automated under the hard rules:
+- **Seton Hall Magazine class notes 2023-26 on issuu**, which needs a logged-out browser read.
+- **A 10-minute LinkedIn alumni-tool session that Kenneth drives himself** (Seton Hall University > Alumni > Where they work > Citi / BlackRock / PGIM / Lord Abbett).
+
+**One pre-send note on CM (Walier, Wed 10-21):** a public LinkedIn search headline reads *"High Yield Credit Trading at Citi."* It's snippet-grade, so CM still asserts no title. Correct as written.
+
+### Freshness checks run before drafting (2026-10-20, live)
+
+- `firsteagle.com/our-people/andre-moriak`: HTTP 200. Still *"Internal Advisor Consultant | Georgia & South Carolina"*, US Wealth Solutions, Seton Hall printed.
+- `solomonpartners.com/people/cathleen-c-mack/`: HTTP 200. Still *"Chief Compliance Officer"*, Seton Hall printed, with `cathleen.mack@solomonpartners.com` published as a mailto link.
+
+### DRAFTS WRITTEN: CO (Moriak) and CP (Mack). Forum-to-Zoom-B conversions under the 10-15 CL precedent
+
+This is not a re-dating. CB and CA keep their dates. The Forum ask window closed on 10-15, so both are dead **as Forum asks**. CO and CP are different asks for a different event, **valid only if CB / CA never went out.** If either one did go out, use its Forum-free follow-up (CB2-R / CA2-R) below instead. Never send both versions to one person.
+
+**CB2 and CC2 (due Wed 10-21) are void as written.** Both lead with "the Forum next Tuesday", and the fund no longer has a Forum ask open. If CB went out, CB2-R replaces CB2. For CC (Bowen): if it went out, send nothing on the CC2 date. Its Zoom A fallback stands, and he is not re-asked.
+
+### Draft CO: Andre Moriak · First Eagle Investments, Internal Advisor Consultant, US Wealth Solutions (NYC) · ZOOM B ASK (converts CB) · email · send **Thu 2026-10-22**
+
+- **To:** andre.moriak@firsteagle.com. It's published on his First Eagle bio, not guessed.
+- **Event:** Zoom evenings B, **Tue 2026-12-01 or Thu 2026-12-03, 6pm ET, 30 minutes**, with two Hall Street Fund analysts. **No headcount is claimed.**
+- **Why him:** he is the only verified near-peer in the file who has sat on a sell-side desk. He went from a Seton Hall BS in Finance & Marketing, to ThinkEquity's institutional equity sales desk, to First Eagle, in about two years. **No class year is asserted** (his is derived, not printed).
+- **Fallback (cheaper):** 15 minutes. **The out:** "not this semester" is a complete answer.
+- **Follow-up trigger:** no reply by **Thu 2026-11-05** → CO2. Nothing by **Thu 2026-11-19** → `quiet`, next touch spring 2027.
+
+```
+Subject: Hall Street Fund: 30 minutes on Zoom, Tue Dec 1 or Thu Dec 3
+
+Andre,
+
+I'm a portfolio manager and equity research analyst on the Hall Street Fund, Seton Hall's student-managed investment fund in Stillman, writing on the fund's behalf.
+
+Would you give two of our analysts 30 minutes on Zoom, on Tuesday, December 1 or Thursday, December 3 at 6pm ET? You went from a Seton Hall finance degree to an institutional equity sales desk at ThinkEquity and on to First Eagle in about two years. That is the route most of our analysts are trying to work out, and nobody else we could ask is as close to it.
+
+If 30 minutes is too much, 15 does the job. If this fall is full, a one-line "not this semester" is a complete answer, and we'll leave it until spring.
+
+Kenneth Lionel
+Portfolio Manager & Equity Research Analyst, Hall Street Fund
+Stillman School of Business, Seton Hall University
+```
+
+**CO2** (follow-up, Thu 11-05 if no reply):
+```
+Andre, one follow-up on the 30-minute Zoom with two Hall Street Fund analysts, Tue Dec 1 or Thu Dec 3 at 6pm ET, or 15 minutes if easier. If this fall is full, no reply needed; I'll ask once in the spring. Kenneth
+```
+
+**CB2-R** (use ONLY if CB actually went out; replaces CB2 and goes out on CB2's date, Wed 10-21):
+```
+Andre, one follow-up from the Hall Street Fund. If the Forum evening doesn't work, the 30-minute Zoom with two of our analysts is open on Wed Nov 18, Thu Nov 19, Tue Dec 1 or Thu Dec 3, all at 6pm ET. If it's a no for this fall, no reply needed. Kenneth
+```
+
+### Draft CP: Cathleen C. Mack · Solomon Partners, Chief Compliance Officer (NYC) · ZOOM B ASK (converts CA) · email · send **Mon 2026-10-26**
+
+- **To:** cathleen.mack@solomonpartners.com. It's published on her Solomon bio as a mailto link, re-read live 2026-10-20.
+- **Event:** Zoom evenings B, **Tue 2026-12-01 or Thu 2026-12-03, 6pm ET, 30 minutes**, with two Hall Street Fund analysts. No headcount is claimed.
+- **Why her:** no one has ever walked the fund's analysts through the compliance lines for people who write research and trade a book: MNPI, personal trading, restricted lists. She has spent her career in broker-dealer compliance and now runs it at an advisory bank. Nobody else in the file can teach this, which makes it the most differentiated ask on Zoom B.
+- **Guardrails held:** the employer list is limited to what the row supports (Merrill, UBS, Solomon). The draft says she "worked compliance" at the first two and "runs it" only at Solomon. No class year asserted, no AUM figure, no terminal count.
+- **Fallback (cheaper):** 15 minutes. **The out:** a one-line no.
+- **Follow-up trigger:** no reply by **Mon 2026-11-09** → CP2. Nothing by **Mon 2026-11-23** → `quiet`, next touch spring 2027.
+
+```
+Subject: Hall Street Fund: 30 minutes on where the compliance lines sit, Tue Dec 1 or Thu Dec 3
+
+Ms. Mack,
+
+I'm an equity research analyst and portfolio manager at the Hall Street Fund, the student-managed investment fund at Seton Hall's Stillman School of Business. We run a long-only equity book against the S&P 500 and report to the University's Board of Regents twice a year.
+
+One specific ask: a 30-minute Zoom with two of our analysts on Tuesday, December 1 or Thursday, December 3, at 6pm ET. The topic is the one nobody has walked us through: where the compliance lines sit for people who write research and trade a book, meaning MNPI, personal trading, and what a restricted list is and why it exists. You worked compliance at Merrill and UBS and now run it at Solomon Partners. Our analysts will meet these rules in their first week on a desk, and they should hear them from someone who enforces them.
+
+If 30 minutes is a stretch, 15 covers it. If this fall doesn't work, a one-line no is a complete answer, and we won't follow up until spring.
+
+Kenneth Lionel
+Equity Research Analyst & Portfolio Manager, Hall Street Fund
+Stillman School of Business, Seton Hall University
+```
+
+**CP2** (follow-up, Mon 11-09 if no reply):
+```
+Ms. Mack, one follow-up on the 30-minute Zoom on compliance lines with two Hall Street Fund analysts: Tue Dec 1 or Thu Dec 3 at 6pm ET, or 15 minutes if easier. If this fall is full, no reply needed. Kenneth Lionel
+```
+
+**CA2-R** (use ONLY if CA actually went out; send instead of CP on Mon 10-26):
+```
+Ms. Mack, one follow-up from the Hall Street Fund. If the Forum evening doesn't work, the 30-minute Zoom on compliance lines with two of our analysts is open Tue Dec 1 or Thu Dec 3 at 6pm ET, or 15 minutes if easier. If this fall is full, no reply needed. Kenneth Lionel
+```
+
+**Status changes:** none. Moriak and Mack stay `drafted`. CO and CP are now their **open** asks, and CB, CB2, CA and CA2 are superseded unless the sent-check above says otherwise.
+**Weekdays, checked with a script:** Thu 10-22, Mon 10-26, Thu 11-05, Mon 11-09, Thu 11-19, Mon 11-23, Tue 12-01, Thu 12-03.
+
+### Long-horizon observation (not a draft, not an ask)
+
+None. Neither draft names a company of Kenneth's.

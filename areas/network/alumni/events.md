@@ -17,6 +17,32 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-10-20: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: zero `sent` statuses.** Due today: **CH (Weidner, Tue 10-20)**. Then **CM + CN (Wed 10-21)**, **CO (Thu 10-22)**, **CP (Mon 10-26)**.
+**This run's priority comes from the calendar.** Zoom A is oversubscribed on paper (~10 asks for 4 seats). Zoom B had **one live ask for four seats**, so both new drafts go to B.
+
+### What changed on the roster this run
+
+```
+### Zoom evenings B — 2026-12-01 (Tue) / 2026-12-03 (Thu), 6pm ET   [UPDATED 2026-10-20]
+format: 30-min Zoom, two Hall Street Fund analysts per alum · 4 seats
+invited (drafts, unsent): Rucker (CE, Fri 10-16) · Ogrodnick (CL, Wed 10-28, only if BZ never went out)
+                          · Mak (CK, HELD behind the PGIM one-note lock, earliest Thu 10-29)
+NEW: Moriak (CO, Thu 10-22, converts dead Forum ask CB): near-peer, ThinkEquity equity sales -> First Eagle
+NEW: Mack (CP, Mon 10-26, converts dead Forum ask CA): topic = compliance lines for analysts (MNPI,
+     personal trading, restricted lists)
+live asks: 3 (Rucker, Moriak, Mack) + 2 conditional/held, for 4 seats
+at risk: (1) the send verb; (2) 5th+ yes -> open Tue 2026-12-08 6pm before double-booking
+
+### Zoom evenings A — 2026-11-18 (Wed) / 2026-11-19 (Thu), 6pm ET   [UNCHANGED; CB2/CC2 Forum follow-ups VOID, see pipeline 10-20]
+### Finance Networking Forum — 2026-10-27   [WINDOW CLOSED 2026-10-15; show-up event for Kenneth only]
+```
+
+Calendar check, run with a script: Oct 22 Thu, Oct 26 Mon, Nov 5 Thu, Nov 9 Mon, Nov 19 Thu, Nov 23 Mon, Dec 1 Tue, Dec 3 Thu.
+
+---
+
 ## 2026-10-16: THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb: zero `sent` statuses, seventeenth week.** Today's due send is **CE (Rucker, Fri 10-16)**, and CH (Weidner) is next on **Tue 10-20**. **New this run:** Zoom A gets its first asks to *recent* alumni, the two 2024 CFA Research Challenge winners.

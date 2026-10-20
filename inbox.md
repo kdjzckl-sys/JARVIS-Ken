@@ -338,3 +338,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-20 10:51] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md (turns=33, cost=$2.5771)
 [2026-10-20T11:41:34] [P1] ultron escalation — propsignal: 029 is a no-op: anon EXECUTE on scoring IP is via PUBLIC; migration revokes only anon/authenticated. HOLD until FROM PUBLIC added.  Brief: JARVIS/os/forge/audits/2026-10-20-propsignal-029-gate.md
 - [2026-10-20 12:22] They're going to create your own pipelines. Wait, is this the one we were talking about? Yeah, the last two. Um, we got a little bit of a... Yeah, that's a big one.
+[2026-10-20 12:59] pirate FAILED — API max_turns: max_turns
+[2026-10-20 13:00] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-20-markets-midday.md (turns=12, cost=$1.3224)

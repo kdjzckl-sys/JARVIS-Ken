@@ -383,3 +383,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-10-19 18:15 | podcast read: regulatory plumbing + reflexivity risk — token-vs-equity, Binance/MiCA venue share, Strategy/Terra Luna NAV-premium as leading indicator (STALE: Spotify index stuck at 2026-07-06, 31st consecutive stale pull; 6 episodes vs prior 5) | slug: markets-podcast
 
 - 2026-10-19 16:17 | close read: WTI -3.7% Graham Act waiver breaks $100 floor, Nasdaq +1.11% semis relief, META Q3 Wed is the real test | slug: markets-close
+- 2026-10-20 12:55 | midday read: Dow +1.21%/Nasdaq +0.38% earnings rotation, 3M beat + Iran cable threat + Meta/Tesla AH tonight | slug: markets-midday
