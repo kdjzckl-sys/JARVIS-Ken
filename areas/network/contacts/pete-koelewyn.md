@@ -10,9 +10,9 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-10-13
 first_touch: ""
-planned_first_touch: 2026-12-15
+planned_first_touch: 2026-11-16
 last_touch: ""
-next_touch: 2026-12-15   # proposed; batch 2026-10-12-st-new-targets, for-kenneth-review
+next_touch: 2026-11-16   # proposed; batch 2026-10-20-shu, for-kenneth-review
 priority: low
 pirate_overlap: false
 review_status: for-kenneth-review
@@ -22,6 +22,9 @@ email_source: "https://navellier.com/meet-the-team/"
 channel: email
 source_urls:
   - https://navellier.com/meet-the-team/
+crm: st
+campaign: shu-2026-10-20
+mailbox: shu
 ---
 
 # Pete Koelewyn
@@ -47,40 +50,40 @@ Address published on the page above. Not guessed, not constructed. If the page n
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
-Deliberately not under a `## Draft` heading and no `headline:` in frontmatter: `st_line.py queue` would otherwise
-sweep this into st-emails.json (the SHU auto-send path). To approve: rename this heading to `## Draft`, add
-`headline: Thirty years on one trading desk` to the frontmatter, then run the normal queue.
-
-**Subject:** Thirty years on one trading desk
-**Words:** 66 (cap 100)
+Rewritten 2026-10-20 in Kenneth's short, about-them style (SHU batch `areas/network/outbox/2026-10-20-shu/pete-koelewyn.md`). It supersedes the 10-12 proposed draft. Mailbox: **SHU** (kenneth.lionel@student.shu.edu). Subject: `Thirty years at Navellier`. This heading is deliberately not `## Draft` and there is no `headline:`, so `st_line.py queue` cannot pick it up. Nothing sends.
 
 ```
 Hi Pete,
 
-You've been at Navellier since 1996, and you execute every trade for its Large Cap Growth strategy. Thirty years on one desk is rare.
+You've been at Navellier since 1996, and as trading supervisor you're still the one executing every trade for the Large Cap Growth strategy.
 
-I'm a Seton Hall sophomore studying Mathematical Finance and aiming for a trading seat.
+I'm a Seton Hall sophomore in Mathematical Finance, and execution is the part of trading I most want to learn.
 
-When a strategy's buys and sells arrive from the investment team, how much discretion does the trader keep on timing and size?
+After thirty years at the same desk, what has stayed constant about good execution, and what has changed most? Could I call you next Wednesday or Thursday? If a call doesn't fit, a one-line answer is totally fine.
+
+Best regards,
+Kenneth Lionel
+
+Seton Hall University | Stillman School of Business
+B.S. Mathematical Finance, Class of 2029
+```
+
+**Follow-up** (5 business days after the real send, once; then stop):
+
+```
+Hi Pete,
+
+Bumping this once. A line on what's stayed constant in execution would be plenty.
 
 Best regards,
 Kenneth Lionel
 ```
 
-**Follow-up (send 10 days after the first note if no reply, same thread, once):**
-
-```
-Hi Pete,
-
-Following up once. Even a short answer on how much timing discretion the trader keeps would help me.
-
-Kenneth
-```
-
-If the send slips past 2026-12-15, re-date any weekday named in the note to one week after the real send.
+Score: MASS 5.0, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level director, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Touchpoints
 - 2026-10-13 — Sourced by overnight network worker (first-party page, email printed). Draft proposed, status for-kenneth-review. Nothing sent.
+- 2026-10-20 — Draft rewritten in the short, about-them style for SHU batch 2026-10-20-shu. Hook and address re-verified live on the first-party page. Nothing sent.
 
 ## Notes
 'Thirty years' computed from the printed 1996 join date as of 2026; recheck the phrase if unsent in 2027. Email is the mailto behind 'Email Mr. Koelewyn' on his card.

@@ -10,9 +10,9 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-10-13
 first_touch: ""
-planned_first_touch: 2026-11-30
+planned_first_touch: 2026-11-11
 last_touch: ""
-next_touch: 2026-11-30   # proposed; batch 2026-10-12-st-new-targets, for-kenneth-review
+next_touch: 2026-11-11   # proposed; batch 2026-10-20-shu, for-kenneth-review
 priority: medium
 pirate_overlap: false
 review_status: for-kenneth-review
@@ -22,6 +22,9 @@ email_source: "https://www.bfsinvest.com/team/john-b-masterson"
 channel: email
 source_urls:
   - https://www.bfsinvest.com/team/john-b-masterson
+crm: st
+campaign: shu-2026-10-20
+mailbox: shu
 ---
 
 # John B. Masterson
@@ -47,40 +50,40 @@ Address published on the page above. Not guessed, not constructed. If the page n
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
-Deliberately not under a `## Draft` heading and no `headline:` in frontmatter: `st_line.py queue` would otherwise
-sweep this into st-emails.json (the SHU auto-send path). To approve: rename this heading to `## Draft`, add
-`headline: Director of research to securities trader` to the frontmatter, then run the normal queue.
-
-**Subject:** Director of research to securities trader
-**Words:** 62 (cap 100)
+Rewritten 2026-10-20 in Kenneth's short, about-them style (SHU batch `areas/network/outbox/2026-10-20-shu/breck-masterson.md`). It supersedes the 10-12 proposed draft. Mailbox: **SHU** (kenneth.lionel@student.shu.edu). Subject: `Risk fund accounting to the trading desk`. This heading is deliberately not `## Draft` and there is no `headline:`, so `st_line.py queue` cannot pick it up. Nothing sends.
 
 ```
-Mr. Masterson,
+Hi Breck,
 
-Your bio runs from fund accounting at JP Morgan to director of research at Professional Planning Group, then to the trading seat in Hartford. Research into execution is a direction I rarely see.
+You started at JP Morgan as a risk fund accounting manager, ran research at Professional Planning Group, and after more than 30 years in the business you trade securities in Hartford while managing the firm's relationships with underwriters and sell-side research.
 
-I'm a Mathematical Finance sophomore at Seton Hall, aiming at trading.
+I'm a sophomore at Seton Hall studying Mathematical Finance, and JPMorgan Markets is where I'm aiming first.
 
-What does a research background change about how you work an order?
+How much did the research years shape the way you trade? Could we speak by phone next Tuesday or Wednesday afternoon? Totally fine to reply by email instead if the week is full.
+
+Best regards,
+Kenneth Lionel
+
+Seton Hall University | Stillman School of Business
+B.S. Mathematical Finance, Class of 2029
+```
+
+**Follow-up** (5 business days after the real send, once; then stop):
+
+```
+Hi Breck,
+
+One follow-up, then I'll leave it. Even a line on how research shaped your trading would help.
 
 Best regards,
 Kenneth Lionel
 ```
 
-**Follow-up (send 10 days after the first note if no reply, same thread, once):**
-
-```
-Mr. Masterson,
-
-A quick follow-up. Even a sentence on what research changed about your trading would be useful to me.
-
-Kenneth
-```
-
-If the send slips past 2026-11-30, re-date any weekday named in the note to one week after the real send.
+Score: MASS 0.0, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level vp, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Touchpoints
 - 2026-10-13 — Sourced by overnight network worker (first-party page, email printed). Draft proposed, status for-kenneth-review. Nothing sent.
+- 2026-10-20 — Draft rewritten in the short, about-them style for SHU batch 2026-10-20-shu. Hook and address re-verified live on the first-party page. Nothing sent.
 
 ## Notes
 Goes by 'Breck' per his bio; the note uses the surname, so no first-name decision is needed. Rank not printed; tier 'vp' is an inference from tenure. Junior alternate Genevieve L. Wujek failed the hook gate (duties-only bio).

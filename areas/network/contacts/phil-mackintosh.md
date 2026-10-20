@@ -9,9 +9,9 @@ how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-07-31
-first_touch: ""
+first_touch: 2026-10-14
 planned_first_touch: 2026-10-26
-last_touch: ""
+last_touch: 2026-10-14
 next_touch: 2026-10-26
 priority: high
 pirate_overlap: false
@@ -36,6 +36,7 @@ headline: "From KPMG chartered accountant to Nasdaq"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
 crm: st
+first_touch_mailbox: outlook
 ---
 
 # Phil Mackintosh
@@ -83,6 +84,7 @@ to the cheapest possible request.
 `s-and-t` — **4–8 week minimum gap.** One follow-up maximum, then park.
 
 ## Touchpoints
+- 2026-10-14 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-09-30 — Currency check (daily pass): STILL-CURRENT. nasdaq.com author page (via search): 'Chief Economist and a Senior Vice President at Nasdaq'. Draft sends as written.
 - 2026-08-27 — **Author page fetched FIRST as instructed by the 08-26 pass — still unretrievable, confirming the finding rather than adding to it.** `nasdaq.com/authors/phil-mackintosh` timed out at 60s (same as 08-26); a direct retry on `nasdaq.com/economic-institute/the-print` failed twice more — one `ECONNRESET`, one repeat 60s timeout. Three consecutive attempts, three failures, two different error modes — `nasdaq.com` is not intermittently slow, it is structurally unfetchable by this tool. **Side finding, NOT verified, do not use:** a WebSearch snippet (not a page fetch) rendered the sentence *"His weekly newsletter, The Print, is read by more than 66,000 subscribers"* as if quoting `nasdaq.com/economic-institute/the-print` — this is the exact figure already quarantined below. A search-engine snippet is not a first-party retrieval (see the Khan four-years-wrong precedent in this CRM's method notes) and the underlying page still cannot be fetched to confirm it verbatim. **Quarantine stands, unchanged.** No contact made; draft unchanged, still sendable as of 2026-09-08.
 - 2026-08-26 — **`COULD NOT RETRIEVE` in the event-decay sweep — and he is the single best NEW LIVE EVENT candidate in the CRM, which makes the miss worth recording.** He publishes **weekly** ("The Print," stated at 66,000+ subscribers), so a fresh dated article almost certainly exists — **exactly the artefact this sweep was built to find.** ⛔ **It was not retrieved and will not be asserted.** `nasdaq.com/authors/phil-mackintosh` **timed out at 60s**; a search restricted to `nasdaq.com` returned only hub pages (`/economic-institute/the-print`, `/market-structure-policy`) with **no article dates**; and `sdmmag.com/articles/101196-nasdaq-chief-economist-to-keynote-securing-new-ground` — a keynote slot that would have been a dated fall hook — returned **HTTP 403**, so neither the event date nor the venue was obtained. **Add `sdmmag.com` to the walled list.** The staged draft's hook is a paraphrase of his published position and was already declared durable, so nothing is broken — **but the upgrade this pass was hunting is sitting behind a 60-second timeout, and the next pass should fetch the author page first, not last.** No contact made.

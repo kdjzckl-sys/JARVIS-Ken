@@ -16,6 +16,8 @@ contact_file: areas/network/contacts/matthew-casamassima.md
 proposed_send: 2026-10-28
 status: draft-not-sent
 auto_send: never
+style: short-about-them (rewritten 2026-10-20; original kept as .bak)
+signature: in body once; append nothing
 ---
 
 # Matthew Casamassima -- Roth Capital Partners, LLC
@@ -29,9 +31,11 @@ auto_send: never
 ```
 Hey Matthew,
 
-You started as a market maker at Spencer Trask and now run equity trading at Roth, after 20 years building MKM's desk. I'm a Mathematical Finance sophomore at Seton Hall, and I built a market-making sim on a price-time order book, so that first seat is the one I'm trying to understand. Fellow lacrosse player too, though nowhere near BC's Division I level.
+You started as a market maker at Spencer Trask, spent 20 years at MKM ending as co-president and head of trading, and now run equity trading at Roth.
 
-What from the market-making years still shapes how you run the desk? Could I call for 10 minutes Tuesday, Wednesday or Thursday next week?
+I'm a Mathematical Finance sophomore at Seton Hall, and I built a market-making simulator on a price-time order book, so that first seat is the one I want to understand.
+
+What from the market-making years still shapes how you run a desk? Could we do a short call next Wednesday or Thursday?
 
 Best regards,
 Kenneth Lionel
@@ -50,18 +54,22 @@ https://www.roth.com/team/detail/12426/matthew-casamassima -- "Prior to Roth Cap
 
 ## Common ground
 
-Lacrosse. Bio (same URL): "Mr. Casamassima received his B.A. from Boston College, where he was a four-year starting letterman and captain of the school's Division I Lacrosse Program." Kenneth plays lacrosse (compass). Used as the second line only, per the 0/27 hobby-hook finding; the opener is his market-maker-to-head-of-trading path.
+Dropped in the 2026-10-20 rewrite. Hobby hooks are 0/27 in Kenneth's own record, so the note now rests on the career path only.
 
 ## Follow-up (5 business days after send, once)
 
 ```
 Hey Matthew,
 
-Circling back once. The question is narrow: what a market maker's habits look like once you're running a whole equity desk. A two-line answer would be plenty if a call doesn't fit.
+Bumping this once. A line on what market making taught you about running a desk would be plenty.
 
 Best regards,
 Kenneth Lionel
 ```
+
+## Score (2026-10-20 rewrite)
+
+MASS 6.7, SIGNAL 68.8, verdict SEND (outreach/cli.py score --stdin --level md_small_firm, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Pre-send checks
 

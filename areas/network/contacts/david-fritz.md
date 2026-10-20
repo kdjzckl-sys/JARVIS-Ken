@@ -10,9 +10,9 @@ how_met: "cold"
 how_kenneth_knows: ""
 status: "cold"
 sourced: "2026-10-06"
-first_touch: ""
+first_touch: 2026-10-14
 planned_first_touch: "2026-10-19"
-last_touch: ""
+last_touch: 2026-10-14
 next_touch: "2026-10-19"
 crm: st
 priority: "high"
@@ -37,6 +37,7 @@ source_urls:
   - https://www.bbvamarketstrategy.com/author/david-fritz/
 queued_at: "2026-10-07"
 gmail_draft_at: "2026-10-08"
+first_touch_mailbox: outlook
 ---
 # David Fritz
 
@@ -114,6 +115,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 
 ## Touchpoints
 
+- 2026-10-14 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-10-06: Sourced from the team page and author page; email verified first-party. Nothing sent.
 - 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-13. Nothing sent. The 2026-10-08 Gmail draft holds the OLD copy: replace it before sending.
 - 2026-10-15 — Call-push check: draft already asks for a call (Thu 10/22 or Fri 10/23, 9-11am ET; still valid for a Mon 10-19 send); text unchanged. Send 2026-10-13 -> 2026-10-19. Gate: SEND (vp, MASS 25 / SIGNAL 61). The 10-08 Gmail draft still holds the OLD copy; replace it first. Nothing sent.

@@ -60,16 +60,16 @@ Minority-owned NYC dealer with a fixed income S&T franchise and a published inte
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
+Rewritten 2026-10-20 in Kenneth's short, about-them style. The 10-16 original is kept at `areas/network/outbox/2026-10-16-shu/ramirez-co-recruiting.md.bak`.
+
 Mailbox: **SHU** (kenneth.lionel@student.shu.edu), channel: email. Subject: `Summer 2027 internship, Class of 2029`. Batch copy: `areas/network/outbox/2026-10-16-shu/ramirez-co-recruiting.md`. Nothing sends; this heading is deliberately not `## Draft`, so `st_line.py queue` (whose output the SHU auto-send path reads) cannot pick it up.
 
 ```
 Hello,
 
-Your careers page says the Summer 2026 Internship Program is closed, and it lists fixed income sales and trading among the teams Ramirez is building. I'm Class of 2029, Mathematical Finance at Seton Hall, and that desk is the one I'm aiming at for Summer 2027.
+Your careers page lists fixed income sales and trading among the teams Ramirez is building, and notes the Summer 2026 program is closed. I'm Class of 2029 in Mathematical Finance at Seton Hall, and that desk is where I'm aiming for Summer 2027.
 
-When does the Summer 2027 cycle open, and does it place interns with fixed income sales and trading?
-
-I'd also take 10 minutes by phone if that's simpler. Tuesday, Wednesday or Thursday next week all work.
+When does the 2027 cycle open, and does it place interns with fixed income sales and trading? Would a call next Tuesday or Wednesday be possible? If not, a one-line reply is enough.
 
 Best regards,
 Kenneth Lionel
@@ -83,7 +83,7 @@ B.S. Mathematical Finance, Class of 2029
 ```
 Hello,
 
-Circling back on my question about the Summer 2027 internship. Even just the month applications usually open would help me plan. Thanks for reading.
+Following up once on the Summer 2027 cycle. Even the month applications open would help.
 
 Best regards,
 Kenneth Lionel
@@ -93,6 +93,7 @@ Kenneth Lionel
 - Re-open ramirezco.com/Careers the day you send. If a Summer 2027 posting has appeared, rewrite the question to ask about the fixed income placement only.
 
 ## Touchpoints
+- 2026-10-20 — 10-16 SHU draft rewritten in the short, about-them style (original kept as .bak). Still unsent (SHU Sent Items checked 2026-10-20). Nothing sent.
 
 ## Notes
 

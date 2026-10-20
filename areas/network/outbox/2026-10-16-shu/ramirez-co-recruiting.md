@@ -16,6 +16,8 @@ contact_file: areas/network/contacts/ramirez-co-recruiting.md
 proposed_send: 2026-10-22
 status: draft-not-sent
 auto_send: never
+style: short-about-them (rewritten 2026-10-20; original kept as .bak)
+signature: in body once; append nothing
 ---
 
 # Samuel A. Ramirez & Co. internships inbox -- Samuel A. Ramirez & Co., Inc.
@@ -29,11 +31,9 @@ auto_send: never
 ```
 Hello,
 
-Your careers page says the Summer 2026 Internship Program is closed, and it lists fixed income sales and trading among the teams Ramirez is building. I'm Class of 2029, Mathematical Finance at Seton Hall, and that desk is the one I'm aiming at for Summer 2027.
+Your careers page lists fixed income sales and trading among the teams Ramirez is building, and notes the Summer 2026 program is closed. I'm Class of 2029 in Mathematical Finance at Seton Hall, and that desk is where I'm aiming for Summer 2027.
 
-When does the Summer 2027 cycle open, and does it place interns with fixed income sales and trading?
-
-I'd also take 10 minutes by phone if that's simpler. Tuesday, Wednesday or Thursday next week all work.
+When does the 2027 cycle open, and does it place interns with fixed income sales and trading? Would a call next Tuesday or Wednesday be possible? If not, a one-line reply is enough.
 
 Best regards,
 Kenneth Lionel
@@ -55,11 +55,15 @@ https://www.ramirezco.com/Careers -- "Ramirez & Co. is no longer accepting appli
 ```
 Hello,
 
-Circling back on my question about the Summer 2027 internship. Even just the month applications usually open would help me plan. Thanks for reading.
+Following up once on the Summer 2027 cycle. Even the month applications open would help.
 
 Best regards,
 Kenneth Lionel
 ```
+
+## Score (2026-10-20 rewrite)
+
+MASS 6.7, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level recruiter, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Pre-send checks
 

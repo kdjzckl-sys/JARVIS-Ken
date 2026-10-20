@@ -10,9 +10,9 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-10-13
 first_touch: ""
-planned_first_touch: 2026-11-18
+planned_first_touch: 2026-10-30
 last_touch: ""
-next_touch: 2026-11-18   # proposed; batch 2026-10-12-st-new-targets, for-kenneth-review
+next_touch: 2026-10-30   # proposed; batch 2026-10-20-shu, for-kenneth-review
 priority: high
 pirate_overlap: false
 review_status: for-kenneth-review
@@ -22,6 +22,9 @@ email_source: "https://www.crossmarkglobal.com/about/"
 channel: email
 source_urls:
   - https://www.crossmarkglobal.com/about/
+crm: st
+campaign: shu-2026-10-20
+mailbox: shu
 ---
 
 # Nico Hasty
@@ -47,40 +50,40 @@ Address published on the page above. Not guessed, not constructed. If the page n
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
-Deliberately not under a `## Draft` heading and no `headline:` in frontmatter: `st_line.py queue` would otherwise
-sweep this into st-emails.json (the SHU auto-send path). To approve: rename this heading to `## Draft`, add
-`headline: Citi securities lending to Crossmark` to the frontmatter, then run the normal queue.
-
-**Subject:** Citi securities lending to Crossmark
-**Words:** 85 (cap 100)
+Rewritten 2026-10-20 in Kenneth's short, about-them style (SHU batch `areas/network/outbox/2026-10-20-shu/nico-hasty.md`). It supersedes the 10-12 proposed draft. Mailbox: **SHU** (kenneth.lionel@student.shu.edu). Subject: `Citi securities lending to Crossmark`. This heading is deliberately not `## Draft` and there is no `headline:`, so `st_line.py queue` cannot pick it up. Nothing sends.
 
 ```
 Hi Nico,
 
-Your Crossmark bio goes from Citi in New York, first as an execution-to-custody product analyst and then a securities lending trader, to buy-side equity trading in Houston. Securities lending is the desk I know least about.
+You started at Citi in New York as an Execution to Custody product analyst, moved onto the securities lending desk, and then joined Crossmark's equity trading desk in Houston in May 2025.
 
-I'm a Seton Hall sophomore, Mathematical Finance, aiming for a trading seat in summer 2028.
+I'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a trading seat.
 
-What did the sec lending seat teach you that equity execution now relies on? Happy to take 15 minutes Monday 11/30 or Tuesday 12/1 if you have them.
+I'm curious what the securities lending years taught you that carried over to trading equities on the buy side. Would you be up for a call early next week? If not, a one-line reply is plenty.
+
+Best regards,
+Kenneth Lionel
+
+Seton Hall University | Stillman School of Business
+B.S. Mathematical Finance, Class of 2029
+```
+
+**Follow-up** (5 business days after the real send, once; then stop):
+
+```
+Hi Nico,
+
+One follow-up, then I'll leave it. If a call is hard to fit, a line on what carried over from securities lending would be plenty.
 
 Best regards,
 Kenneth Lionel
 ```
 
-**Follow-up (send 10 days after the first note if no reply, same thread, once):**
-
-```
-Hi Nico,
-
-Circling back once. A line on what securities lending taught you about execution would be plenty.
-
-Kenneth
-```
-
-If the send slips past 2026-11-18, re-date any weekday named in the note to one week after the real send.
+Score: MASS 5.0, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level analyst, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Touchpoints
 - 2026-10-13 — Sourced by overnight network worker (first-party page, email printed). Draft proposed, status for-kenneth-review. Nothing sent.
+- 2026-10-20 — Draft rewritten in the short, about-them style for SHU batch 2026-10-20-shu. Hook and address re-verified live on the first-party page. Nothing sent.
 
 ## Notes
 Phone printed on the same card, not recorded as a channel. Hobbies on the page deliberately not used.

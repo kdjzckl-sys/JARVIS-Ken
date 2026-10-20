@@ -62,14 +62,18 @@ Near-peer (2022 graduate) already a VP on a fixed income institutional sales des
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
+Rewritten 2026-10-20 in Kenneth's short, about-them style. The 10-16 original is kept at `areas/network/outbox/2026-10-16-shu/trey-valentine.md.bak`.
+
 Mailbox: **SHU** (kenneth.lionel@student.shu.edu), channel: email. Subject: `2022 grad to institutional sales VP`. Batch copy: `areas/network/outbox/2026-10-16-shu/trey-valentine.md`. Nothing sends; this heading is deliberately not `## Draft`, so `st_line.py queue` (whose output the SHU auto-send path reads) cannot pick it up.
 
 ```
 Hey Trey,
 
-You graduated from Buena Vista in 2022 and you're already a VP in institutional sales at Northland, covering banks, money managers and corporate clients. I'm a sophomore at Seton Hall majoring in Mathematical Finance, and I play basketball too, so the four years on Buena Vista's team stood out.
+You finished at Buena Vista in 2022 and you're already a VP in institutional sales at Northland, running fixed income portfolio sales and strategy for banks, money managers and corporate clients.
 
-How did you land a fixed income sales seat straight out of school? Could we talk for 10 minutes Tuesday, Wednesday or Thursday next week?
+I'm a sophomore at Seton Hall studying Mathematical Finance, and a fixed income sales seat out of school is exactly what I'm working toward.
+
+How did you land it that early? Would you be open to a call next Tuesday or Wednesday afternoon? If not, a line back would still help a lot.
 
 Best regards,
 Kenneth Lionel
@@ -94,6 +98,7 @@ Kenneth Lionel
 - Northland is one door: no other Northland Securities or Northland Capital Markets contact may be opened while this is live.
 
 ## Touchpoints
+- 2026-10-20 — 10-16 SHU draft rewritten in the short, about-them style (original kept as .bak). Still unsent (SHU Sent Items checked 2026-10-20). Nothing sent.
 
 ## Notes
 

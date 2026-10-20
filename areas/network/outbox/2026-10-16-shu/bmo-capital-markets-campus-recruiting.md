@@ -16,6 +16,8 @@ contact_file: areas/network/contacts/bmo-capital-markets-campus-recruiting.md
 proposed_send: 2026-10-21
 status: draft-not-sent
 auto_send: never
+style: short-about-them (rewritten 2026-10-20; original kept as .bak)
+signature: in body once; append nothing
 ---
 
 # BMO Capital Markets Campus Recruiting inbox -- BMO Capital Markets
@@ -29,11 +31,9 @@ auto_send: never
 ```
 Hello,
 
-The Fall 2026 Virtual Spotlight Series invited second-year students to learn about BMO Capital Markets internships for Summer 2028, and its Global Markets session closed on September 9. I'm a second-year Mathematical Finance student at Seton Hall, Class of 2029, and I missed that window.
+BMO's Fall 2026 Virtual Spotlight Series invited second-year students to learn about Summer 2028 internships, and its Global Markets session closed on September 9. I'm a second-year Mathematical Finance student at Seton Hall, Class of 2029, and I missed that window.
 
-Is there a spring session or another way in for second-years aiming at the Summer 2028 Global Markets internship?
-
-Ten minutes by phone works too if you'd rather. I'm open next Tuesday to Thursday.
+Do you run a spring session, or is there another way in for second-years aiming at the Summer 2028 Global Markets internship? Could we talk it through on a short call next Wednesday or Thursday? Totally fine to answer by email instead.
 
 Best regards,
 Kenneth Lionel
@@ -55,11 +55,15 @@ https://jobs.bmo.com/us/en/student-events-us -- "Second-year undergraduate stude
 ```
 Hello,
 
-A short follow-up on my question about second-year entry points for Global Markets. If the answer is simply to watch the student events page in a given month, that's enough.
+One follow-up on a spring entry point for Summer 2028 Global Markets. A line would be plenty.
 
 Best regards,
 Kenneth Lionel
 ```
+
+## Score (2026-10-20 rewrite)
+
+MASS 10.0, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level recruiter, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Pre-send checks
 

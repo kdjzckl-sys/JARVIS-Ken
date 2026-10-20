@@ -60,16 +60,16 @@ Published campus inbox, a sophomore program the page admits exists but doesn't d
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
+Rewritten 2026-10-20 in Kenneth's short, about-them style. The 10-16 original is kept at `areas/network/outbox/2026-10-16-shu/smbc-campus-recruitment.md.bak`.
+
 Mailbox: **SHU** (kenneth.lionel@student.shu.edu), channel: email. Subject: `Sophomore program, Class of 2029`. Batch copy: `areas/network/outbox/2026-10-16-shu/smbc-campus-recruitment.md`. Nothing sends; this heading is deliberately not `## Draft`, so `st_line.py queue` (whose output the SHU auto-send path reads) cannot pick it up.
 
 ```
 Hello,
 
-Your students page mentions early talent development programs for undergraduates in their sophomore year but gives no name or dates, and the summer internship itself is for rising seniors. I'm a sophomore in Seton Hall's Mathematical Finance program (Class of 2029).
+Your students page mentions early talent programs for sophomores and lists Fixed Income Sales and Trading among the opportunities, but gives no program name or dates. I'm a sophomore in Seton Hall's Mathematical Finance program, Class of 2029.
 
-When does that sophomore program open this year, and does it cover Fixed Income Sales and Trading?
-
-Or, if it's quicker, I can call for 10 minutes any day Tuesday through Thursday next week.
+When does the sophomore program open this year, and does it include Fixed Income Sales and Trading? Would a short call early next week work? If email is simpler, that works too.
 
 Best regards,
 Kenneth Lionel
@@ -83,7 +83,7 @@ B.S. Mathematical Finance, Class of 2029
 ```
 Hello,
 
-Following up on my question about SMBC's sophomore program this year. Even the month it usually opens would help.
+Following up once on the sophomore program. Even the month it opens would help.
 
 Best regards,
 Kenneth Lionel
@@ -93,6 +93,7 @@ Kenneth Lionel
 - Search Handshake for 'SMBC Launch' before sending; if a 2026-27 posting is live, apply and narrow the question to the Fixed Income S&T placement.
 
 ## Touchpoints
+- 2026-10-20 — 10-16 SHU draft rewritten in the short, about-them style (original kept as .bak). Still unsent (SHU Sent Items checked 2026-10-20). Nothing sent.
 
 ## Notes
 

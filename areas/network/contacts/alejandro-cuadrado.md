@@ -10,9 +10,9 @@ how_met: "cold"
 how_kenneth_knows: ""
 status: "cold"
 sourced: "2026-10-06"
-first_touch: ""
+first_touch: 2026-10-12
 planned_first_touch: "2026-10-27"
-last_touch: ""
+last_touch: 2026-10-12
 next_touch: "2026-10-27"
 priority: "high"
 pirate_overlap: false
@@ -37,6 +37,7 @@ source_urls:
 queued_at: "2026-10-07"
 gmail_draft_at: "2026-10-08"
 crm: st
+first_touch_mailbox: outlook
 ---
 # Alejandro Cuadrado
 
@@ -114,6 +115,7 @@ No follow-up that adds an ask. If no reply 10 business days after the actual sen
 
 ## Touchpoints
 
+- 2026-10-12 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-10-06: Sourced from the team page and author page; email verified first-party. Nothing sent.
 - 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-27. Nothing sent. The 2026-10-08 Gmail draft holds the OLD copy: replace it before sending.
 - 2026-10-15 — Call-push check (OUTCRY dispatch): draft already asks for a call (15 minutes Wed 11/4 or Thu 11/5, after 4pm ET); text unchanged. Send 2026-10-27 -> 2026-10-27. Gate (score.py --level md, 2026-10-15): MASS 25 / SIGNAL 54 / boilerplate 0% / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. Gmail draft from 10-08 still holds the OLD copy. Nothing sent.

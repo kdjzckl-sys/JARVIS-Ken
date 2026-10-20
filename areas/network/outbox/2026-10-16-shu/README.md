@@ -113,3 +113,7 @@ layer lives (headless fetches get 999).
 
 Queue context: about 100 SHU-paste drafts from 10-12 are still unsent. This batch adds 9, so sequence it behind
 whatever you send first rather than stacking a single day.
+
+## Rewritten 2026-10-20
+
+All 9 sendable drafts were rewritten in place in Kenneth's short, about-them style. The originals are kept as `<file>.md.bak`. Kenneth had not sent any of them: SHU Sent Items was checked 2026-10-20, and none of the 9 addresses appears there. The basketball line (Valentine) and the lacrosse line (Casamassima) are gone, because hobby hooks are 0/27. Every note now ends with a call ask plus a specific easy out. All 9 score SEND (`outreach/cli.py score --stdin`): MASS 3-10 and SIGNAL 63.8-68.8. Proposed send dates and pre-send musts are unchanged. Morgan Stanley still requires registration first. Gordon stays held.

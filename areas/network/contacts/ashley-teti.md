@@ -9,9 +9,9 @@ how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-09-30
-first_touch: ""
+first_touch: 2026-10-14
 planned_first_touch: 2026-10-20
-last_touch: ""
+last_touch: 2026-10-14
 next_touch: 2026-10-20
 crm: st
 priority: high
@@ -35,6 +35,7 @@ source_urls:
 headline: "Liquidnet training program to head of electronic sales"
 queued_at: "2026-10-07"
 gmail_draft_at: "2026-10-08"
+first_touch_mailbox: outlook
 ---
 
 # Ashley Teti
@@ -113,6 +114,7 @@ Nothing by **2026-11-17** -> close. No third message.
 
 ## Touchpoints
 
+- 2026-10-14 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-09-30 - Sourced by extro (daily pass). Page and FINRA currency both checked the same day. Draft staged for 2026-10-20; no contact made.
 - 2026-10-15 - Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-10-20 -> 2026-10-20. Gate: SEND (vp). Nothing sent.
 

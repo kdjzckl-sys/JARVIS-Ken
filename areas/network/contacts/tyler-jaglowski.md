@@ -10,9 +10,9 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-10-13
 first_touch: ""
-planned_first_touch: 2026-12-08
+planned_first_touch: 2026-11-10
 last_touch: ""
-next_touch: 2026-12-08   # proposed; batch 2026-10-12-st-new-targets, for-kenneth-review
+next_touch: 2026-11-10   # proposed; batch 2026-10-20-shu, for-kenneth-review
 priority: medium
 pirate_overlap: false
 review_status: for-kenneth-review
@@ -22,6 +22,9 @@ email_source: "https://www.beckercap.com/about/people/tyler-jaglowski/"
 channel: email
 source_urls:
   - https://www.beckercap.com/about/people/tyler-jaglowski/
+crm: st
+campaign: shu-2026-10-20
+mailbox: shu
 ---
 
 # Tyler Jaglowski
@@ -47,40 +50,40 @@ Address published on the page above. Not guessed, not constructed. If the page n
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
-Deliberately not under a `## Draft` heading and no `headline:` in frontmatter: `st_line.py queue` would otherwise
-sweep this into st-emails.json (the SHU auto-send path). To approve: rename this heading to `## Draft`, add
-`headline: Credit trader to Becker's bond desk` to the frontmatter, then run the normal queue.
-
-**Subject:** Credit trader to Becker's bond desk
-**Words:** 88 (cap 100)
+Rewritten 2026-10-20 in Kenneth's short, about-them style (SHU batch `areas/network/outbox/2026-10-20-shu/tyler-jaglowski.md`). It supersedes the 10-12 proposed draft. Mailbox: **SHU** (kenneth.lionel@student.shu.edu). Subject: `Credit trading to Becker`. This heading is deliberately not `## Draft` and there is no `headline:`, so `st_line.py queue` cannot pick it up. Nothing sends.
 
 ```
 Hi Tyler,
 
-Your Becker bio says you trade and analyze fixed income alongside the investment team, after credit trading at a specialty fixed income firm. Both halves in one seat is the setup I'd like to understand.
+You were a credit trader at a specialty fixed income firm before joining Becker in 2025, where you now trade and analyze fixed income alongside the investment team.
 
-I'm studying Mathematical Finance at Seton Hall, class of 2029, and aiming at fixed income.
+I'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a fixed income trading seat.
 
-What's the biggest difference between trading credit for a specialist shop and running bonds for an investment adviser's clients? A short reply is plenty, or 15 minutes Tuesday 12/15 or Wednesday 12/16.
+I'd like to understand what changed for you moving from a specialist credit shop to a broader investment team. Could I call you next Tuesday or Wednesday? If not, a short reply works just as well.
+
+Best regards,
+Kenneth Lionel
+
+Seton Hall University | Stillman School of Business
+B.S. Mathematical Finance, Class of 2029
+```
+
+**Follow-up** (5 business days after the real send, once; then stop):
+
+```
+Hi Tyler,
+
+Following up once. A line on specialist shop versus broad team would help if a call is hard to fit.
 
 Best regards,
 Kenneth Lionel
 ```
 
-**Follow-up (send 10 days after the first note if no reply, same thread, once):**
-
-```
-Hi Tyler,
-
-Bumping this once. A line on how the specialist credit seat differs from the Becker seat would be plenty.
-
-Kenneth
-```
-
-If the send slips past 2026-12-08, re-date any weekday named in the note to one week after the real send.
+Score: MASS 3.3, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level director, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Touchpoints
 - 2026-10-13 — Sourced by overnight network worker (first-party page, email printed). Draft proposed, status for-kenneth-review. Nothing sent.
+- 2026-10-20 — Draft rewritten in the short, about-them style for SHU batch 2026-10-20-shu. Hook and address re-verified live on the first-party page. Nothing sent.
 
 ## Notes
 Becker alternates with printed emails (Isaac Bamer, Shelby Walker, equity traders; Miles Lewis) stay unsourced: one door per house. Family details on the page deliberately not recorded.

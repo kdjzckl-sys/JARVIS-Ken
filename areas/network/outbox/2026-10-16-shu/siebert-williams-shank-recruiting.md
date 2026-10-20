@@ -16,6 +16,8 @@ contact_file: areas/network/contacts/siebert-williams-shank-recruiting.md
 proposed_send: 2026-10-22
 status: draft-not-sent
 auto_send: never
+style: short-about-them (rewritten 2026-10-20; original kept as .bak)
+signature: in body once; append nothing
 ---
 
 # Siebert Williams Shank recruiting inbox -- Siebert Williams Shank & Co., LLC
@@ -29,11 +31,9 @@ auto_send: never
 ```
 Hello,
 
-Siebert Williams Shank's Internship Program & Recent Graduates page lists Sales, Trading, & Research as a division but doesn't give a class year or dates. I study Mathematical Finance at Seton Hall and graduate in 2029, so Summer 2027 is the one I'm planning around.
+Siebert Williams Shank's internship page lists Sales, Trading, & Research as a division but gives no class year or dates. I study Mathematical Finance at Seton Hall and graduate in 2029, so Summer 2027 is the one I'm planning around.
 
-Does the program take rising juniors into Sales, Trading, & Research, and if so, when do applications open?
-
-Glad to hop on the phone for 10 minutes instead. Next Tuesday through Thursday is open for me.
+Does the program take rising juniors into Sales, Trading, & Research, and when do applications open? Could I call next Wednesday or Thursday to ask? If not, a short email answer works too.
 
 Best regards,
 Kenneth Lionel
@@ -55,11 +55,15 @@ https://www.siebertwilliams.com/careers/internship-program-recent-graduates -- D
 ```
 Hello,
 
-A quick follow-up on my question about rising juniors and the Sales, Trading, & Research internship. If the answer is to watch for a posting in a particular month, that alone is useful.
+One follow-up on rising juniors in Sales, Trading, & Research. A one-line answer would be plenty.
 
 Best regards,
 Kenneth Lionel
 ```
+
+## Score (2026-10-20 rewrite)
+
+MASS 10.0, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level recruiter, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Pre-send checks
 

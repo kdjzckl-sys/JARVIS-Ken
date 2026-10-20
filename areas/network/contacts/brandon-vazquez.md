@@ -9,9 +9,9 @@ how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-09-30
-first_touch: ""
+first_touch: 2026-10-14
 planned_first_touch: 2026-10-27
-last_touch: ""
+last_touch: 2026-10-14
 next_touch: 2026-10-27
 priority: medium
 pirate_overlap: false
@@ -35,6 +35,7 @@ headline: "Investor relations to the sell-side"
 queued_at: "2026-10-07"
 gmail_draft_at: "2026-10-08"
 crm: st
+first_touch_mailbox: outlook
 ---
 
 # Brandon Vazquez
@@ -111,6 +112,7 @@ Nothing 10 business days after that -> close. No third message.
 
 ## Touchpoints
 
+- 2026-10-14 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-09-30 - Sourced by extro (daily pass). Page and FINRA currency both checked the same day. Draft staged for 2026-10-27; no contact made.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-10-27 -> 2026-10-27. Gate: SEND. Nothing sent.
 

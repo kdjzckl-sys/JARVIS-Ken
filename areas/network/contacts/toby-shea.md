@@ -9,9 +9,9 @@ how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-08-26
-first_touch: ""
+first_touch: 2026-10-14
 planned_first_touch: ""
-last_touch: ""
+last_touch: 2026-10-14
 next_touch: ""
 priority: medium
 pirate_overlap: false
@@ -34,6 +34,7 @@ source_urls:
 headline: "Chemical engineering, Fletcher, then utilities credit"
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
+first_touch_mailbox: outlook
 ---
 
 # Toby Shea
@@ -79,6 +80,7 @@ sponsor, and a twenty-year offtake, all at once. Anyone who can explain how that
 has explained most of credit analysis on the way through.
 
 ## Touchpoints
+- 2026-10-14 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-08-26 — Sourced. Seat and panel retrieved first-party by extro via `curl` (WebFetch 403s `fiasi.org` — a **UA block, not a wall**; do not add it to the walled list). **Single-source; a second URL is required before staging.** Deliberately not staged — one-door rule, FIASI Sept 25, door held by `stephen-liberatore.md`. Channel unresolved and not inferred. No draft written. No contact made.
 
 > **Tier corrected 2026-09-15 (extro daily pass).** `tier:` was `md`; re-derived to `vp` from the title ALREADY verified in this file — no new guess, no new source. Reason: "Vice President, Global Project and Infrastructure Finance" is a plain VP-band seat: no Head-of, Chief, Partner or desk-head component. See `areas/network/contacts/README.md` §`s-and-t` seniority for the tier definitions.

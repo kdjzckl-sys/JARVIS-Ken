@@ -16,6 +16,8 @@ contact_file: areas/network/contacts/morgan-stanley-campus-recruiting.md
 proposed_send: 2026-10-21
 status: draft-not-sent
 auto_send: never
+style: short-about-them (rewritten 2026-10-20; original kept as .bak)
+signature: in body once; append nothing
 ---
 
 # Morgan Stanley Campus Recruiting (North America inbox) -- Morgan Stanley
@@ -29,11 +31,9 @@ auto_send: never
 ```
 Hello,
 
-The 2026 Early Insights Program is open to "second-year undergraduate students graduating between December 2028 and June 2029," with Sales & Trading among the areas and sessions on November 2 and 5. That's my class: I graduate from Seton Hall in 2029 with a Mathematical Finance degree.
+The 2026 Early Insights Program is open to second-year students graduating between December 2028 and June 2029, with Sales & Trading among the areas and sessions on November 2 and 5. I'm a Mathematical Finance sophomore at Seton Hall, Class of 2029.
 
-One thing the posting doesn't say: does Early Insights feed the Summer 2028 Sales & Trading summer analyst process directly, or does a separate sophomore markets track open later this year?
-
-Happy to cover it in a 10-minute phone call instead, any afternoon Tuesday through Thursday next week.
+Does Early Insights feed the Summer 2028 Sales & Trading summer analyst process directly, or does a separate sophomore markets track open later? Could we cover it on a call Tuesday or Wednesday afternoon next week? If email is easier, that works too.
 
 Best regards,
 Kenneth Lionel
@@ -55,11 +55,15 @@ https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/p
 ```
 Hello,
 
-Following up on my Early Insights question. All I'm trying to learn is whether there's a second sophomore markets entry point after the November sessions, or whether Early Insights is the one. A one-line answer is plenty.
+Following up on my Early Insights question. A one-line answer on whether there's a second sophomore markets entry point is plenty.
 
 Best regards,
 Kenneth Lionel
 ```
+
+## Score (2026-10-20 rewrite)
+
+MASS 10.0, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level recruiter, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Pre-send checks
 

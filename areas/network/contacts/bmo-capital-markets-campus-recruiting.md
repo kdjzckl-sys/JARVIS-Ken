@@ -61,16 +61,16 @@ BMO is the only bank in the sweep that publishes a Capital Markets-specific camp
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
+Rewritten 2026-10-20 in Kenneth's short, about-them style. The 10-16 original is kept at `areas/network/outbox/2026-10-16-shu/bmo-capital-markets-campus-recruiting.md.bak`.
+
 Mailbox: **SHU** (kenneth.lionel@student.shu.edu), channel: email. Subject: `Global Markets, Summer 2028, Class of 2029`. Batch copy: `areas/network/outbox/2026-10-16-shu/bmo-capital-markets-campus-recruiting.md`. Nothing sends; this heading is deliberately not `## Draft`, so `st_line.py queue` (whose output the SHU auto-send path reads) cannot pick it up.
 
 ```
 Hello,
 
-The Fall 2026 Virtual Spotlight Series invited second-year students to learn about BMO Capital Markets internships for Summer 2028, and its Global Markets session closed on September 9. I'm a second-year Mathematical Finance student at Seton Hall, Class of 2029, and I missed that window.
+BMO's Fall 2026 Virtual Spotlight Series invited second-year students to learn about Summer 2028 internships, and its Global Markets session closed on September 9. I'm a second-year Mathematical Finance student at Seton Hall, Class of 2029, and I missed that window.
 
-Is there a spring session or another way in for second-years aiming at the Summer 2028 Global Markets internship?
-
-Ten minutes by phone works too if you'd rather. I'm open next Tuesday to Thursday.
+Do you run a spring session, or is there another way in for second-years aiming at the Summer 2028 Global Markets internship? Could we talk it through on a short call next Wednesday or Thursday? Totally fine to answer by email instead.
 
 Best regards,
 Kenneth Lionel
@@ -84,7 +84,7 @@ B.S. Mathematical Finance, Class of 2029
 ```
 Hello,
 
-A short follow-up on my question about second-year entry points for Global Markets. If the answer is simply to watch the student events page in a given month, that's enough.
+One follow-up on a spring entry point for Summer 2028 Global Markets. A line would be plenty.
 
 Best regards,
 Kenneth Lionel
@@ -94,6 +94,7 @@ Kenneth Lionel
 - Re-open jobs.bmo.com/us/en/student-events-us the day you send. If a spring Global Markets session is posted, register and cut the question to whatever it leaves open.
 
 ## Touchpoints
+- 2026-10-20 — 10-16 SHU draft rewritten in the short, about-them style (original kept as .bak). Still unsent (SHU Sent Items checked 2026-10-20). Nothing sent.
 
 ## Notes
 

@@ -16,6 +16,8 @@ contact_file: areas/network/contacts/trey-valentine.md
 proposed_send: 2026-10-27
 status: draft-not-sent
 auto_send: never
+style: short-about-them (rewritten 2026-10-20; original kept as .bak)
+signature: in body once; append nothing
 ---
 
 # Trey Valentine -- Northland Securities, Inc. (Northland Fixed Income, Kansas City)
@@ -29,9 +31,11 @@ auto_send: never
 ```
 Hey Trey,
 
-You graduated from Buena Vista in 2022 and you're already a VP in institutional sales at Northland, covering banks, money managers and corporate clients. I'm a sophomore at Seton Hall majoring in Mathematical Finance, and I play basketball too, so the four years on Buena Vista's team stood out.
+You finished at Buena Vista in 2022 and you're already a VP in institutional sales at Northland, running fixed income portfolio sales and strategy for banks, money managers and corporate clients.
 
-How did you land a fixed income sales seat straight out of school? Could we talk for 10 minutes Tuesday, Wednesday or Thursday next week?
+I'm a sophomore at Seton Hall studying Mathematical Finance, and a fixed income sales seat out of school is exactly what I'm working toward.
+
+How did you land it that early? Would you be open to a call next Tuesday or Wednesday afternoon? If not, a line back would still help a lot.
 
 Best regards,
 Kenneth Lionel
@@ -50,7 +54,7 @@ https://www.northlandsecurities.com/fixed-income/meet-the-team/valentine-trey --
 
 ## Common ground
 
-Basketball. Bio: "He was also a member of the Buena Vista University men's basketball team for four years." Kenneth plays basketball (compass). Second line only.
+Dropped in the 2026-10-20 rewrite. Hobby hooks are 0/27 in Kenneth's own record, so the note now rests on the career path only.
 
 ## Follow-up (5 business days after send, once)
 
@@ -62,6 +66,10 @@ One follow-up, then I'll leave it. If a call is hard to fit, even a line on what
 Best regards,
 Kenneth Lionel
 ```
+
+## Score (2026-10-20 rewrite)
+
+MASS 3.3, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level vp, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Pre-send checks
 

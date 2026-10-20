@@ -10,9 +10,9 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-10-13
 first_touch: ""
-planned_first_touch: 2026-11-23
+planned_first_touch: 2026-11-06
 last_touch: ""
-next_touch: 2026-11-23   # proposed; batch 2026-10-12-st-new-targets, for-kenneth-review
+next_touch: 2026-11-06   # proposed; batch 2026-10-20-shu, for-kenneth-review
 priority: high
 pirate_overlap: false
 review_status: for-kenneth-review
@@ -22,6 +22,9 @@ email_source: "https://www.investdavenport.com/capital-markets/fixed-income/prof
 channel: email
 source_urls:
   - https://www.investdavenport.com/capital-markets/fixed-income/professionals/
+crm: st
+campaign: shu-2026-10-20
+mailbox: shu
 ---
 
 # Justin Parker
@@ -47,40 +50,40 @@ Address published on the page above. Not guessed, not constructed. If the page n
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
-Deliberately not under a `## Draft` heading and no `headline:` in frontmatter: `st_line.py queue` would otherwise
-sweep this into st-emails.json (the SHU auto-send path). To approve: rename this heading to `## Draft`, add
-`headline: MicroVentures to the Davenport muni desk` to the frontmatter, then run the normal queue.
-
-**Subject:** MicroVentures to the Davenport muni desk
-**Words:** 80 (cap 100)
+Rewritten 2026-10-20 in Kenneth's short, about-them style (SHU batch `areas/network/outbox/2026-10-20-shu/justin-parker.md`). It supersedes the 10-12 proposed draft. Mailbox: **SHU** (kenneth.lionel@student.shu.edu). Subject: `MicroVentures to municipal bonds`. This heading is deliberately not `## Draft` and there is no `headline:`, so `st_line.py queue` cannot pick it up. Nothing sends.
 
 ```
 Hi Justin,
 
-Your path runs from MicroVentures, a venture startup in Austin, to trading and underwriting municipal bonds at Davenport. I'm curious what pulled you from early-stage deals to a bond desk, because I'm at a similar fork: I've started two small companies and I'm aiming for a sales and trading seat.
+You started your career at MicroVentures, a venture and private equity startup in Austin, and since 2019 you've been trading and underwriting municipal bonds at Davenport. Venture to munis is not a common path.
 
-I study Mathematical Finance at Seton Hall, class of 2029.
+I'm a Mathematical Finance sophomore at Seton Hall, and I've started two companies of my own, so the startup beginning caught my eye.
 
-Would 15 minutes work Monday 11/30 or Tuesday 12/1, any time after 3pm ET?
+What pulled you from venture into fixed income? Would a call next Wednesday or Thursday afternoon work? If not, a sentence by email is plenty.
+
+Best regards,
+Kenneth Lionel
+
+Seton Hall University | Stillman School of Business
+B.S. Mathematical Finance, Class of 2029
+```
+
+**Follow-up** (5 business days after the real send, once; then stop):
+
+```
+Hi Justin,
+
+One more try, then I'll stop. Even a sentence on what pulled you from venture into munis would help.
 
 Best regards,
 Kenneth Lionel
 ```
 
-**Follow-up (send 10 days after the first note if no reply, same thread, once):**
-
-```
-Hi Justin,
-
-Floating this back up once. If a call doesn't fit, a sentence on why you left venture for the muni desk would be just as useful.
-
-Kenneth
-```
-
-If the send slips past 2026-11-23, re-date any weekday named in the note to one week after the real send.
+Score: MASS 3.3, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level associate, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Touchpoints
 - 2026-10-13 — Sourced by overnight network worker (first-party page, email printed). Draft proposed, status for-kenneth-review. Nothing sent.
+- 2026-10-20 — Draft rewritten in the short, about-them style for SHU batch 2026-10-20-shu. Hook and address re-verified live on the first-party page. Nothing sent.
 
 ## Notes
 Email was Cloudflare-protected on Davenport's page and decoded from the page's own email-protection hex; re-verified 2026-10-13 by fetching the raw page. Davenport alternates (Gragnani, Kastenbaum, Paucke) stay unsourced.

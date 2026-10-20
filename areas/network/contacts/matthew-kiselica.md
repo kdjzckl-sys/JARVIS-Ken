@@ -10,9 +10,9 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-10-13
 first_touch: ""
-planned_first_touch: 2026-11-24
+planned_first_touch: 2026-11-06
 last_touch: ""
-next_touch: 2026-11-24   # proposed; batch 2026-10-12-st-new-targets, for-kenneth-review
+next_touch: 2026-11-06   # proposed; batch 2026-10-20-shu, for-kenneth-review
 priority: medium
 pirate_overlap: false
 review_status: for-kenneth-review
@@ -22,6 +22,9 @@ email_source: "https://www.tswinvest.com/ourteam/all"
 channel: email
 source_urls:
   - https://www.tswinvest.com/ourteam/all
+crm: st
+campaign: shu-2026-10-20
+mailbox: shu
 ---
 
 # Matthew Kiselica
@@ -47,40 +50,40 @@ Address published on the page above. Not guessed, not constructed. If the page n
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
-Deliberately not under a `## Draft` heading and no `headline:` in frontmatter: `st_line.py queue` would otherwise
-sweep this into st-emails.json (the SHU auto-send path). To approve: rename this heading to `## Draft`, add
-`headline: Rutgers to TSW's international equity desk` to the frontmatter, then run the normal queue.
-
-**Subject:** Rutgers to TSW's international equity desk
-**Words:** 81 (cap 100)
+Rewritten 2026-10-20 in Kenneth's short, about-them style (SHU batch `areas/network/outbox/2026-10-20-shu/matthew-kiselica.md`). It supersedes the 10-12 proposed draft. Mailbox: **SHU** (kenneth.lionel@student.shu.edu). Subject: `Running the international desk`. This heading is deliberately not `## Draft` and there is no `headline:`, so `st_line.py queue` cannot pick it up. Nothing sends.
 
 ```
 Hi Matthew,
 
-Your TSW bio has you running the international desk at Capital Institutional Services before trading international equities for TSW's own portfolio managers. The Rutgers line caught a New Jersey student's eye too.
+Before TSW you managed the international desk at Capital Institutional Services, and you've traded international equities at TSW since 2020. You're also a Rutgers graduate, so you started not far from where I am.
 
-I'm a Seton Hall sophomore in Mathematical Finance aiming at trading.
+I'm a sophomore at Seton Hall in New Jersey, studying Mathematical Finance.
 
-What changed most when you moved from the broker side to executing for your own PMs? A line back works, or 15 minutes Tuesday 12/1 or Wednesday 12/2 if you'd rather talk.
+I'd like to hear what international execution looks like from a buy-side desk compared with running one at a broker. Would you have time early next week for a short call? Totally fine to just reply in a line if that's easier.
+
+Best regards,
+Kenneth Lionel
+
+Seton Hall University | Stillman School of Business
+B.S. Mathematical Finance, Class of 2029
+```
+
+**Follow-up** (5 business days after the real send, once; then stop):
+
+```
+Hi Matthew,
+
+Bumping this once. A line on buy-side versus broker-side international execution would be plenty if a call doesn't fit.
 
 Best regards,
 Kenneth Lionel
 ```
 
-**Follow-up (send 10 days after the first note if no reply, same thread, once):**
-
-```
-Hi Matthew,
-
-One follow-up on this. A sentence on what changed moving from the broker side to the buy side would be plenty.
-
-Kenneth
-```
-
-If the send slips past 2026-11-24, re-date any weekday named in the note to one week after the real send.
+Score: MASS 4.0, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level associate, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Touchpoints
 - 2026-10-13 — Sourced by overnight network worker (first-party page, email printed). Draft proposed, status for-kenneth-review. Nothing sent.
+- 2026-10-20 — Draft rewritten in the short, about-them style for SHU batch 2026-10-20-shu. Hook and address re-verified live on the first-party page. Nothing sent.
 
 ## Notes
 Rank not printed (tier 'associate' is conservative; he may be more senior). With TSW since 2020-01-01 per the team page. TSW alternates (Chip Coleman, W. Ryan Norwood, Memori Oatman) stay unsourced.

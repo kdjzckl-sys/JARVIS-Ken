@@ -16,6 +16,8 @@ contact_file: areas/network/contacts/smbc-campus-recruitment.md
 proposed_send: 2026-10-23
 status: draft-not-sent
 auto_send: never
+style: short-about-them (rewritten 2026-10-20; original kept as .bak)
+signature: in body once; append nothing
 ---
 
 # SMBC Americas Campus Recruitment inbox -- SMBC Group (Americas)
@@ -29,11 +31,9 @@ auto_send: never
 ```
 Hello,
 
-Your students page mentions early talent development programs for undergraduates in their sophomore year but gives no name or dates, and the summer internship itself is for rising seniors. I'm a sophomore in Seton Hall's Mathematical Finance program (Class of 2029).
+Your students page mentions early talent programs for sophomores and lists Fixed Income Sales and Trading among the opportunities, but gives no program name or dates. I'm a sophomore in Seton Hall's Mathematical Finance program, Class of 2029.
 
-When does that sophomore program open this year, and does it cover Fixed Income Sales and Trading?
-
-Or, if it's quicker, I can call for 10 minutes any day Tuesday through Thursday next week.
+When does the sophomore program open this year, and does it include Fixed Income Sales and Trading? Would a short call early next week work? If email is simpler, that works too.
 
 Best regards,
 Kenneth Lionel
@@ -55,11 +55,15 @@ https://www.smbcgroup.com/americas/Careers/students-recent-graduates -- "Early t
 ```
 Hello,
 
-Following up on my question about SMBC's sophomore program this year. Even the month it usually opens would help.
+Following up once on the sophomore program. Even the month it opens would help.
 
 Best regards,
 Kenneth Lionel
 ```
+
+## Score (2026-10-20 rewrite)
+
+MASS 5.0, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level recruiter, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Pre-send checks
 

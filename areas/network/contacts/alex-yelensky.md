@@ -10,9 +10,9 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-10-13
 first_touch: ""
-planned_first_touch: 2026-12-04
+planned_first_touch: 2026-11-13
 last_touch: ""
-next_touch: 2026-12-04   # proposed; batch 2026-10-12-st-new-targets, for-kenneth-review
+next_touch: 2026-11-13   # proposed; batch 2026-10-20-shu, for-kenneth-review
 priority: medium
 pirate_overlap: false
 review_status: for-kenneth-review
@@ -22,6 +22,9 @@ email_source: "https://allianceg.com/our-firm/team/alex-yelensky"
 channel: email
 source_urls:
   - https://allianceg.com/our-firm/team/alex-yelensky
+crm: st
+campaign: shu-2026-10-20
+mailbox: shu
 ---
 
 # Alex Yelensky
@@ -47,40 +50,40 @@ Address published on the page above. Not guessed, not constructed. If the page n
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
-Deliberately not under a `## Draft` heading and no `headline:` in frontmatter: `st_line.py queue` would otherwise
-sweep this into st-emails.json (the SHU auto-send path). To approve: rename this heading to `## Draft`, add
-`headline: Gruntal advisor to Director of Global Trading` to the frontmatter, then run the normal queue.
-
-**Subject:** Gruntal advisor to Director of Global Trading
-**Words:** 76 (cap 100)
+Rewritten 2026-10-20 in Kenneth's short, about-them style (SHU batch `areas/network/outbox/2026-10-20-shu/alex-yelensky.md`). It supersedes the 10-12 proposed draft. Mailbox: **SHU** (kenneth.lionel@student.shu.edu). Subject: `Gruntal to global trading at A.G.P.`. This heading is deliberately not `## Draft` and there is no `headline:`, so `st_line.py queue` cannot pick it up. Nothing sends.
 
 ```
 Hi Alex,
 
-Your Alliance Global Partners bio starts as a financial advisor at Gruntal in the early '90s and moves into institutional sales and trading in the 2000s. That direction is the one I care about, because I'm aiming at the institutional side from a school banks don't recruit at.
+You started in 1992 as a financial advisor at Gruntal & Co., moved into institutional sales and trading in the 2000s, and now run global trading at A.G.P.
 
-I'm a Seton Hall sophomore studying Mathematical Finance.
+I'm a sophomore at Seton Hall studying Mathematical Finance, working toward a sales and trading seat.
 
-What made that move possible for you, and does the same door exist today?
+I'd like to hear how the move from retail to institutional actually happened. Would you be open to a call next Tuesday or Wednesday? Totally fine to answer by email instead if the week is tight.
+
+Best regards,
+Kenneth Lionel
+
+Seton Hall University | Stillman School of Business
+B.S. Mathematical Finance, Class of 2029
+```
+
+**Follow-up** (5 business days after the real send, once; then stop):
+
+```
+Hi Alex,
+
+One follow-up, then I'll leave it. A line on how the retail-to-institutional move happened would help.
 
 Best regards,
 Kenneth Lionel
 ```
 
-**Follow-up (send 10 days after the first note if no reply, same thread, once):**
-
-```
-Hi Alex,
-
-Bringing this up once more. If you have a minute, I'd value a line on what made the jump from advisor to institutional desk possible.
-
-Kenneth
-```
-
-If the send slips past 2026-12-04, re-date any weekday named in the note to one week after the real send.
+Score: MASS 5.0, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level director, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Touchpoints
 - 2026-10-13 — Sourced by overnight network worker (first-party page, email printed). Draft proposed, status for-kenneth-review. Nothing sent.
+- 2026-10-20 — Draft rewritten in the short, about-them style for SHU batch 2026-10-20-shu. Hook and address re-verified live on the first-party page. Nothing sent.
 
 ## Notes
 A.G.P. also prints emails for junior 'Institutional Trader' seats in New York and Rochelle Park, NJ, but with no bios they fail the hook gate. One door per house. 'A school banks don't recruit at' rests on the 2026-09-10 sweep finding (no bank publishes a target list; SHU is on none).

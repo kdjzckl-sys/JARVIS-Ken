@@ -1,5 +1,10 @@
 # S&T new targets: 2026-10-12 overnight batch (status: for-kenneth-review)
 
+> **Superseded 2026-10-20 for 15 of these 21.** Kenneth's short, about-them style replaced the drafts below for
+> McCloskey, Collazo, Hasty, Dunn, Parker, Kiselica, Masterson, Raymond, Matsuda, Yelensky, Smith, Jaglowski,
+> Koelewyn, Gonzalez and Pilecki. Send from `2026-10-20-shu/`, not from here. The 6 MDs (Harding, Price, McLaverty,
+> Mingione, Billups, Kirshenbaum) are held until a headcount is on file (see `2026-10-20-shu/README.md`).
+
 **Nothing here is queued or sent.** These join the ~100 S&T and E-Club drafts already waiting for your review.
 This batch has no path to a mailbox by design:
 

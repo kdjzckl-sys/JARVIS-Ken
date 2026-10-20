@@ -10,9 +10,9 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-10-13
 first_touch: ""
-planned_first_touch: 2026-12-02
+planned_first_touch: 2026-11-13
 last_touch: ""
-next_touch: 2026-12-02   # proposed; batch 2026-10-12-st-new-targets, for-kenneth-review
+next_touch: 2026-11-13   # proposed; batch 2026-10-20-shu, for-kenneth-review
 priority: medium
 pirate_overlap: false
 review_status: for-kenneth-review
@@ -22,6 +22,9 @@ email_source: "https://www.cumber.com/team/amy-raymond"
 channel: email
 source_urls:
   - https://www.cumber.com/team/amy-raymond
+crm: st
+campaign: shu-2026-10-20
+mailbox: shu
 ---
 
 # Amy Raymond
@@ -47,40 +50,40 @@ Address published on the page above. Not guessed, not constructed. If the page n
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
-Deliberately not under a `## Draft` heading and no `headline:` in frontmatter: `st_line.py queue` would otherwise
-sweep this into st-emails.json (the SHU auto-send path). To approve: rename this heading to `## Draft`, add
-`headline: Custom new-issue maturities` to the frontmatter, then run the normal queue.
-
-**Subject:** Custom new-issue maturities
-**Words:** 82 (cap 100)
+Rewritten 2026-10-20 in Kenneth's short, about-them style (SHU batch `areas/network/outbox/2026-10-20-shu/amy-raymond.md`). It supersedes the 10-12 proposed draft. Mailbox: **SHU** (kenneth.lionel@student.shu.edu). Subject: `Structuring new-issue maturities`. This heading is deliberately not `## Draft` and there is no `headline:`, so `st_line.py queue` cannot pick it up. Nothing sends.
 
 ```
 Hi Amy,
 
-Your Cumberland bio mentions working with broker-dealers to structure customized new-issue maturities. I didn't know a buy-side desk could shape a new issue at all, and I'd like to understand how that conversation starts.
+You've been at Cumberland since 2000, and on top of trading you work with broker-dealers to structure customized new-issue maturities.
 
-I'm a sophomore at Seton Hall studying Mathematical Finance, aiming at fixed income trading.
+I'm a Mathematical Finance sophomore at Seton Hall, and that structuring work is the part of fixed income I understand least from the outside.
 
-When you ask a dealer for a custom maturity, what makes them say yes? A line back would be great, or 15 minutes Wednesday 12/9 or Thursday 12/10.
+How does a custom maturity usually come about: does the request start with you or with the dealer? Could we set up a call early next week? If not, just the answer in a line would help.
+
+Best regards,
+Kenneth Lionel
+
+Seton Hall University | Stillman School of Business
+B.S. Mathematical Finance, Class of 2029
+```
+
+**Follow-up** (5 business days after the real send, once; then stop):
+
+```
+Hi Amy,
+
+Bumping this once. A line on who usually starts a custom maturity would be plenty.
 
 Best regards,
 Kenneth Lionel
 ```
 
-**Follow-up (send 10 days after the first note if no reply, same thread, once):**
-
-```
-Hi Amy,
-
-Following up once. The question stands: what gets a dealer to agree to a custom maturity? A line is plenty.
-
-Kenneth
-```
-
-If the send slips past 2026-12-02, re-date any weekday named in the note to one week after the real send.
+Score: MASS 5.0, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level vp, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Touchpoints
 - 2026-10-13 — Sourced by overnight network worker (first-party page, email printed). Draft proposed, status for-kenneth-review. Nothing sent.
+- 2026-10-20 — Draft rewritten in the short, about-them style for SHU batch 2026-10-20-shu. Hook and address re-verified live on the first-party page. Nothing sent.
 
 ## Notes
 Email Cloudflare-protected on cumber.com/team/amy-raymond, decoded from data-cfemail and re-verified 2026-10-13. Page prints only the Sarasota, FL address; no NJ tie is claimed.

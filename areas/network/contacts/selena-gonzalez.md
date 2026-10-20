@@ -10,9 +10,9 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-10-13
 first_touch: ""
-planned_first_touch: 2026-12-18
+planned_first_touch: 2026-11-12
 last_touch: ""
-next_touch: 2026-12-18   # proposed; batch 2026-10-12-st-new-targets, for-kenneth-review
+next_touch: 2026-11-12   # proposed; batch 2026-10-20-shu, for-kenneth-review
 priority: medium
 pirate_overlap: false
 review_status: for-kenneth-review
@@ -22,6 +22,9 @@ email_source: "https://www.eagleglobal.com/about-us/"
 channel: email
 source_urls:
   - https://www.eagleglobal.com/about-us/
+crm: st
+campaign: shu-2026-10-20
+mailbox: shu
 ---
 
 # Selena Gonzalez
@@ -47,40 +50,40 @@ Address published on the page above. Not guessed, not constructed. If the page n
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
-Deliberately not under a `## Draft` heading and no `headline:` in frontmatter: `st_line.py queue` would otherwise
-sweep this into st-emails.json (the SHU auto-send path). To approve: rename this heading to `## Draft`, add
-`headline: Running trading and settlement together` to the frontmatter, then run the normal queue.
-
-**Subject:** Running trading and settlement together
-**Words:** 60 (cap 100)
+Rewritten 2026-10-20 in Kenneth's short, about-them style (SHU batch `areas/network/outbox/2026-10-20-shu/selena-gonzalez.md`). It supersedes the 10-12 proposed draft. Mailbox: **SHU** (kenneth.lionel@student.shu.edu). Subject: `Equity trader to head trader`. This heading is deliberately not `## Draft` and there is no `headline:`, so `st_line.py queue` cannot pick it up. Nothing sends.
 
 ```
 Hi Selena,
 
-Your Eagle bio has you leading both the trading and the trade settlement teams, after equity trading at Piedra Capital and Enron. From campus, I only ever see the execution half.
+You traded equities at Piedra Capital before Eagle, and as head trader you now lead both the trading and trade settlement teams, after more than 20 years in the business.
 
-I'm a Seton Hall sophomore studying Mathematical Finance, aiming for a trading seat.
+I'm in my second year of Mathematical Finance at Seton Hall and working toward a trading seat.
 
-What does owning settlement change about how your desk executes?
+I'm curious what changed in how you think about a trade once settlement became your team too. Would a call next Wednesday or Thursday afternoon work for you? If not, a short reply is fine.
+
+Best regards,
+Kenneth Lionel
+
+Seton Hall University | Stillman School of Business
+B.S. Mathematical Finance, Class of 2029
+```
+
+**Follow-up** (5 business days after the real send, once; then stop):
+
+```
+Hi Selena,
+
+Following up once. A line on how running settlement changed your view of a trade would help a lot.
 
 Best regards,
 Kenneth Lionel
 ```
 
-**Follow-up (send 10 days after the first note if no reply, same thread, once):**
-
-```
-Hi Selena,
-
-One follow-up. A line on how running settlement changes the trading side would answer it.
-
-Kenneth
-```
-
-If the send slips past 2026-12-18, re-date any weekday named in the note to one week after the real send.
+Score: MASS 5.0, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level director, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Touchpoints
 - 2026-10-13 — Sourced by overnight network worker (first-party page, email printed). Draft proposed, status for-kenneth-review. Nothing sent.
+- 2026-10-20 — Draft rewritten in the short, about-them style for SHU batch 2026-10-20-shu. Hook and address re-verified live on the first-party page. Nothing sent.
 
 ## Notes
 Email printed in plain text on the team card under 'Trading'. One door per house: Alicia Lee (Senior Trader, ex-Davis Hamilton Jackson, University of Houston psychology BS) is the Eagle alternate.

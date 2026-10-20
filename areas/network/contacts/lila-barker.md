@@ -9,9 +9,9 @@ how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-08-19
-first_touch: ""
+first_touch: 2026-10-14
 planned_first_touch: ""
-last_touch: ""
+last_touch: 2026-10-14
 next_touch: ""
 priority: medium
 pirate_overlap: false
@@ -34,6 +34,7 @@ source_urls:
 headline: "Global Equity Analyst at Silvercrest: coverage split"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-10-08"
+first_touch_mailbox: outlook
 ---
 
 # Lila Barker
@@ -92,6 +93,7 @@ None while gated. `s-and-t` 4 to 8 weeks once a channel exists.
 
 ## Touchpoints
 
+- 2026-10-14 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-08-19 — Sourced by extro from the Silvercrest team roster. Name, firm and verbatim title confirmed first-party. **Entered gated on `retrieved-channel`; no draft. No contact made.**
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 'Lila Barker' 0; the only lbarker@ hit is an unrelated SanDisk person. Team page shows title, no email. flast@silvercrestgroup.com re-confirmed current (rhough@, 2026-03-16 8-K).
 - 2026-10-06 — Second email-retrieval pass (OUTCRY brief: papers, own site, speaker pages, bylines, filings, press contacts). CONFIRMED lbarker@silvercrestgroup.com: mailto on /team-members/lila-barker/ (modified 2025-06-25). Released from HOLD.

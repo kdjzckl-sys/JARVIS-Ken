@@ -61,16 +61,16 @@ Minority-owned dealer with a named Sales, Trading & Research division and a publ
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
+Rewritten 2026-10-20 in Kenneth's short, about-them style. The 10-16 original is kept at `areas/network/outbox/2026-10-16-shu/siebert-williams-shank-recruiting.md.bak`.
+
 Mailbox: **SHU** (kenneth.lionel@student.shu.edu), channel: email. Subject: `Internship program, Class of 2029`. Batch copy: `areas/network/outbox/2026-10-16-shu/siebert-williams-shank-recruiting.md`. Nothing sends; this heading is deliberately not `## Draft`, so `st_line.py queue` (whose output the SHU auto-send path reads) cannot pick it up.
 
 ```
 Hello,
 
-Siebert Williams Shank's Internship Program & Recent Graduates page lists Sales, Trading, & Research as a division but doesn't give a class year or dates. I study Mathematical Finance at Seton Hall and graduate in 2029, so Summer 2027 is the one I'm planning around.
+Siebert Williams Shank's internship page lists Sales, Trading, & Research as a division but gives no class year or dates. I study Mathematical Finance at Seton Hall and graduate in 2029, so Summer 2027 is the one I'm planning around.
 
-Does the program take rising juniors into Sales, Trading, & Research, and if so, when do applications open?
-
-Glad to hop on the phone for 10 minutes instead. Next Tuesday through Thursday is open for me.
+Does the program take rising juniors into Sales, Trading, & Research, and when do applications open? Could I call next Wednesday or Thursday to ask? If not, a short email answer works too.
 
 Best regards,
 Kenneth Lionel
@@ -84,7 +84,7 @@ B.S. Mathematical Finance, Class of 2029
 ```
 Hello,
 
-A quick follow-up on my question about rising juniors and the Sales, Trading, & Research internship. If the answer is to watch for a posting in a particular month, that alone is useful.
+One follow-up on rising juniors in Sales, Trading, & Research. A one-line answer would be plenty.
 
 Best regards,
 Kenneth Lionel
@@ -94,6 +94,7 @@ Kenneth Lionel
 - Re-open the internship page the day you send; if dates or a class year now appear, quote them and ask only what's left.
 
 ## Touchpoints
+- 2026-10-20 — 10-16 SHU draft rewritten in the short, about-them style (original kept as .bak). Still unsent (SHU Sent Items checked 2026-10-20). Nothing sent.
 
 ## Notes
 

@@ -16,6 +16,8 @@ contact_file: areas/network/contacts/stifel-institutional-recruiting.md
 proposed_send: 2026-10-20
 status: draft-not-sent
 auto_send: never
+style: short-about-them (rewritten 2026-10-20; original kept as .bak)
+signature: in body once; append nothing
 ---
 
 # Stifel Institutional Group recruiting mailbox -- Stifel, Nicolaus & Company
@@ -29,11 +31,9 @@ auto_send: never
 ```
 Hello,
 
-The newest Sophomore Explorers flyer I can find on stifel.com is the 2024 edition: Fixed Income alongside Investment Banking and Equity Research, applications closing October 31, 2023. I'm a Seton Hall sophomore in Mathematical Finance, graduating 2029, and Fixed Income is the track I'd apply to.
+The newest Sophomore Explorers flyer I can find on stifel.com is the 2024 edition, with Fixed Income alongside Investment Banking and Equity Research and an October 31, 2023 deadline. I'm a Seton Hall sophomore in Mathematical Finance, Class of 2029, and Fixed Income is the track I'd apply to.
 
-Is there an edition this fall for current sophomores, and does it still include Fixed Income?
-
-If talking is easier, give me 10 minutes by phone any time Tuesday to Thursday next week.
+Is there an edition this fall for current sophomores, and does it still include Fixed Income? Would a short call next Tuesday or Wednesday work? If not, a line back is plenty.
 
 Best regards,
 Kenneth Lionel
@@ -55,11 +55,15 @@ https://www.stifel.com/Newsletters/InvestmentBanking/BAL/Marketing/Recruiting/So
 ```
 Hello,
 
-Following up on my Sophomore Explorers question. If the program isn't running this year, knowing that is just as useful, and I'll look at the Summer 2028 internship instead.
+One follow-up on Sophomore Explorers. Even a line on whether a fall edition is running would help.
 
 Best regards,
 Kenneth Lionel
 ```
+
+## Score (2026-10-20 rewrite)
+
+MASS 10.0, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level recruiter, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Pre-send checks
 

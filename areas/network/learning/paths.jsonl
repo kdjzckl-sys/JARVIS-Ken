@@ -1,3 +1,12 @@
 {"id": "michael-formisano", "rung": "substance", "move": "fomc", "hooks": [], "frozen_at": "2026-10-05"}
 {"id": "sarah-hart", "rung": "institution", "move": "exchange_feature", "hooks": ["inside_contact"], "frozen_at": "2026-10-07"}
 {"id": "adeel-quraish", "rung": "cold", "move": "park", "hooks": [], "frozen_at": "2026-10-06"}
+{"id": "clara-may-bradbury", "rung": "substance", "move": "fomc", "hooks": [], "frozen_at": "2026-10-14"}
+{"id": "brandon-vazquez", "rung": "substance", "move": "hsf_pitch", "hooks": [], "frozen_at": "2026-10-14"}
+{"id": "ashley-teti", "rung": "substance", "move": "fomc", "hooks": [], "frozen_at": "2026-10-14"}
+{"id": "david-fritz", "rung": "substance", "move": "fomc", "hooks": [], "frozen_at": "2026-10-14"}
+{"id": "volodymyr-kmetyk", "rung": "cold", "move": "park", "hooks": [], "frozen_at": "2026-10-14"}
+{"id": "lila-barker", "rung": "substance", "move": "fomc", "hooks": [], "frozen_at": "2026-10-14"}
+{"id": "phil-mackintosh", "rung": "substance", "move": "hsf_invite", "hooks": [], "frozen_at": "2026-10-14"}
+{"id": "toby-shea", "rung": "cold", "move": "park", "hooks": [], "frozen_at": "2026-10-14"}
+{"id": "alejandro-cuadrado", "rung": "cold", "move": "hsf_invite", "hooks": [], "frozen_at": "2026-10-12"}

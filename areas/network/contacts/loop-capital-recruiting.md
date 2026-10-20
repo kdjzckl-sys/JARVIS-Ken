@@ -61,16 +61,16 @@ Loop's Taxable S&T 2027 seat is the one live Summer 2027 New York S&T desk seat 
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
+Rewritten 2026-10-20 in Kenneth's short, about-them style. The 10-16 original is kept at `areas/network/outbox/2026-10-16-shu/loop-capital-recruiting.md.bak`.
+
 Mailbox: **SHU** (kenneth.lionel@student.shu.edu), channel: email. Subject: `Taxable S&T 2027 intern, Class of 2029`. Batch copy: `areas/network/outbox/2026-10-16-shu/loop-capital-recruiting.md`. Nothing sends; this heading is deliberately not `## Draft`, so `st_line.py queue` (whose output the SHU auto-send path reads) cannot pick it up.
 
 ```
 Hello,
 
-Loop's Taxable Sales & Trading 2027 Summer Intern posting asks for "a rising college Junior or Senior in Summer of 2027." I'm a Seton Hall sophomore studying Mathematical Finance, Class of 2029, which puts me in that window.
+Loop's Taxable Sales & Trading 2027 Summer Intern posting is for "a rising college Junior or Senior in Summer of 2027," running June 7 to August 13. I'm a Mathematical Finance sophomore at Seton Hall, Class of 2029, so I'm in that window.
 
-The 2027 Summer Internship Program runs June 7 to August 13, and the posting lists one opening with no close date. Is it reviewed on a rolling basis, or is there a date the New York desk starts interviewing?
-
-I can also do 10 minutes by phone Wednesday or Thursday next week if that's simpler.
+The posting gives no close date. Do you review applications on a rolling basis, or is there a date the desk starts interviewing? Could we cover it on a short call next Wednesday or Thursday? If not, one line by email is plenty.
 
 Best regards,
 Kenneth Lionel
@@ -84,7 +84,7 @@ B.S. Mathematical Finance, Class of 2029
 ```
 Hello,
 
-Following up on my note about the Taxable Sales & Trading 2027 Summer Intern. The one thing I'm trying to pin down is whether the New York seat is reviewed as applications arrive or after a set date. A one-line answer is plenty.
+Following up once on the Taxable S&T 2027 posting. A one-line answer on whether it's rolling would be plenty.
 
 Best regards,
 Kenneth Lionel
@@ -95,6 +95,7 @@ Kenneth Lionel
 - Re-open the Paycor posting the day you send; if it is gone or shows a close date, cut the 'no close date' sentence.
 
 ## Touchpoints
+- 2026-10-20 — 10-16 SHU draft rewritten in the short, about-them style (original kept as .bak). Still unsent (SHU Sent Items checked 2026-10-20). Nothing sent.
 
 ## Notes
 

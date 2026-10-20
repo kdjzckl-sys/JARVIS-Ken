@@ -60,16 +60,16 @@ Stifel's Sophomore Explorers is one of the few programs built for sophomores and
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
+Rewritten 2026-10-20 in Kenneth's short, about-them style. The 10-16 original is kept at `areas/network/outbox/2026-10-16-shu/stifel-institutional-recruiting.md.bak`.
+
 Mailbox: **SHU** (kenneth.lionel@student.shu.edu), channel: email. Subject: `Sophomore Explorers, Class of 2029`. Batch copy: `areas/network/outbox/2026-10-16-shu/stifel-institutional-recruiting.md`. Nothing sends; this heading is deliberately not `## Draft`, so `st_line.py queue` (whose output the SHU auto-send path reads) cannot pick it up.
 
 ```
 Hello,
 
-The newest Sophomore Explorers flyer I can find on stifel.com is the 2024 edition: Fixed Income alongside Investment Banking and Equity Research, applications closing October 31, 2023. I'm a Seton Hall sophomore in Mathematical Finance, graduating 2029, and Fixed Income is the track I'd apply to.
+The newest Sophomore Explorers flyer I can find on stifel.com is the 2024 edition, with Fixed Income alongside Investment Banking and Equity Research and an October 31, 2023 deadline. I'm a Seton Hall sophomore in Mathematical Finance, Class of 2029, and Fixed Income is the track I'd apply to.
 
-Is there an edition this fall for current sophomores, and does it still include Fixed Income?
-
-If talking is easier, give me 10 minutes by phone any time Tuesday to Thursday next week.
+Is there an edition this fall for current sophomores, and does it still include Fixed Income? Would a short call next Tuesday or Wednesday work? If not, a line back is plenty.
 
 Best regards,
 Kenneth Lionel
@@ -83,7 +83,7 @@ B.S. Mathematical Finance, Class of 2029
 ```
 Hello,
 
-Following up on my Sophomore Explorers question. If the program isn't running this year, knowing that is just as useful, and I'll look at the Summer 2028 internship instead.
+One follow-up on Sophomore Explorers. Even a line on whether a fall edition is running would help.
 
 Best regards,
 Kenneth Lionel
@@ -94,6 +94,7 @@ Kenneth Lionel
 - If this bounces, do not retry by guessing another Stifel address. Mark the file and move on.
 
 ## Touchpoints
+- 2026-10-20 — 10-16 SHU draft rewritten in the short, about-them style (original kept as .bak). Still unsent (SHU Sent Items checked 2026-10-20). Nothing sent.
 
 ## Notes
 

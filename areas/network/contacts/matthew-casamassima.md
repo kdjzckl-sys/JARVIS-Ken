@@ -66,14 +66,18 @@ Runs equity trading at a ~235-person dealer, where the head of the desk can actu
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
+Rewritten 2026-10-20 in Kenneth's short, about-them style. The 10-16 original is kept at `areas/network/outbox/2026-10-16-shu/matthew-casamassima.md.bak`.
+
 Mailbox: **SHU** (kenneth.lionel@student.shu.edu), channel: email. Subject: `Spencer Trask market maker to Roth`. Batch copy: `areas/network/outbox/2026-10-16-shu/matthew-casamassima.md`. Nothing sends; this heading is deliberately not `## Draft`, so `st_line.py queue` (whose output the SHU auto-send path reads) cannot pick it up.
 
 ```
 Hey Matthew,
 
-You started as a market maker at Spencer Trask and now run equity trading at Roth, after 20 years building MKM's desk. I'm a Mathematical Finance sophomore at Seton Hall, and I built a market-making sim on a price-time order book, so that first seat is the one I'm trying to understand. Fellow lacrosse player too, though nowhere near BC's Division I level.
+You started as a market maker at Spencer Trask, spent 20 years at MKM ending as co-president and head of trading, and now run equity trading at Roth.
 
-What from the market-making years still shapes how you run the desk? Could I call for 10 minutes Tuesday, Wednesday or Thursday next week?
+I'm a Mathematical Finance sophomore at Seton Hall, and I built a market-making simulator on a price-time order book, so that first seat is the one I want to understand.
+
+What from the market-making years still shapes how you run a desk? Could we do a short call next Wednesday or Thursday?
 
 Best regards,
 Kenneth Lionel
@@ -87,7 +91,7 @@ B.S. Mathematical Finance, Class of 2029
 ```
 Hey Matthew,
 
-Circling back once. The question is narrow: what a market maker's habits look like once you're running a whole equity desk. A two-line answer would be plenty if a call doesn't fit.
+Bumping this once. A line on what market making taught you about running a desk would be plenty.
 
 Best regards,
 Kenneth Lionel
@@ -99,6 +103,7 @@ Kenneth Lionel
 - Do not send from Gmail as well; this file's first touch belongs to SHU.
 
 ## Touchpoints
+- 2026-10-20 — 10-16 SHU draft rewritten in the short, about-them style (original kept as .bak). Still unsent (SHU Sent Items checked 2026-10-20). Nothing sent.
 
 ## Notes
 

@@ -16,6 +16,8 @@ contact_file: areas/network/contacts/loop-capital-recruiting.md
 proposed_send: 2026-10-20
 status: draft-not-sent
 auto_send: never
+style: short-about-them (rewritten 2026-10-20; original kept as .bak)
+signature: in body once; append nothing
 ---
 
 # Loop Capital Markets recruiting (HR inbox) -- Loop Capital Markets LLC
@@ -29,11 +31,9 @@ auto_send: never
 ```
 Hello,
 
-Loop's Taxable Sales & Trading 2027 Summer Intern posting asks for "a rising college Junior or Senior in Summer of 2027." I'm a Seton Hall sophomore studying Mathematical Finance, Class of 2029, which puts me in that window.
+Loop's Taxable Sales & Trading 2027 Summer Intern posting is for "a rising college Junior or Senior in Summer of 2027," running June 7 to August 13. I'm a Mathematical Finance sophomore at Seton Hall, Class of 2029, so I'm in that window.
 
-The 2027 Summer Internship Program runs June 7 to August 13, and the posting lists one opening with no close date. Is it reviewed on a rolling basis, or is there a date the New York desk starts interviewing?
-
-I can also do 10 minutes by phone Wednesday or Thursday next week if that's simpler.
+The posting gives no close date. Do you review applications on a rolling basis, or is there a date the desk starts interviewing? Could we cover it on a short call next Wednesday or Thursday? If not, one line by email is plenty.
 
 Best regards,
 Kenneth Lionel
@@ -55,11 +55,15 @@ https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05e
 ```
 Hello,
 
-Following up on my note about the Taxable Sales & Trading 2027 Summer Intern. The one thing I'm trying to pin down is whether the New York seat is reviewed as applications arrive or after a set date. A one-line answer is plenty.
+Following up once on the Taxable S&T 2027 posting. A one-line answer on whether it's rolling would be plenty.
 
 Best regards,
 Kenneth Lionel
 ```
+
+## Score (2026-10-20 rewrite)
+
+MASS 10.0, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level recruiter, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Pre-send checks
 

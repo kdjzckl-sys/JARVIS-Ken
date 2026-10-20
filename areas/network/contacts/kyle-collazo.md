@@ -10,9 +10,9 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-10-13
 first_touch: ""
-planned_first_touch: 2026-11-11
+planned_first_touch: 2026-10-30
 last_touch: ""
-next_touch: 2026-11-11   # proposed; batch 2026-10-12-st-new-targets, for-kenneth-review
+next_touch: 2026-10-30   # proposed; batch 2026-10-20-shu, for-kenneth-review
 priority: high
 pirate_overlap: false
 review_status: for-kenneth-review
@@ -22,6 +22,9 @@ email_source: "https://tocqueville.com/people/"
 channel: email
 source_urls:
   - https://tocqueville.com/people/
+crm: st
+campaign: shu-2026-10-20
+mailbox: shu
 ---
 
 # Kyle Collazo
@@ -47,40 +50,40 @@ Address published on the page above. Not guessed, not constructed. If the page n
 
 ## Proposed draft (for Kenneth's review: NOT queued)
 
-Deliberately not under a `## Draft` heading and no `headline:` in frontmatter: `st_line.py queue` would otherwise
-sweep this into st-emails.json (the SHU auto-send path). To approve: rename this heading to `## Draft`, add
-`headline: Rollins to Tocqueville's trading desk` to the frontmatter, then run the normal queue.
-
-**Subject:** Rollins to Tocqueville's trading desk
-**Words:** 78 (cap 100)
+Rewritten 2026-10-20 in Kenneth's short, about-them style (SHU batch `areas/network/outbox/2026-10-20-shu/kyle-collazo.md`). It supersedes the 10-12 proposed draft. Mailbox: **SHU** (kenneth.lionel@student.shu.edu). Subject: `Rollins to Tocqueville's desk`. This heading is deliberately not `## Draft` and there is no `headline:`, so `st_line.py queue` cannot pick it up. Nothing sends.
 
 ```
 Hi Kyle,
 
-Your Tocqueville bio says you joined the trading desk in 2026, right after Rollins, with a business management degree and a finance concentration. That's the jump I'm working toward.
+You went from a business management degree at Rollins straight onto Tocqueville's trading desk in 2026 as a junior trader. That is the exact move I'm working toward, and you made it this year.
 
-I'm a Math Finance sophomore at Seton Hall.
+I'm a sophomore at Seton Hall studying Mathematical Finance.
 
-What did getting a buy-side trading seat actually involve from your side: who did you talk to, and how early? If you're up for it, 15 minutes Wednesday 11/18 or Thursday 11/19 would be great.
+I'd like to hear how the seat came together for you: who you talked to, and how early you started. Would you be up for a short call next Tuesday or Wednesday afternoon? If not, two lines by email would still help.
 
 Best regards,
 Kenneth Lionel
+
+Seton Hall University | Stillman School of Business
+B.S. Mathematical Finance, Class of 2029
 ```
 
-**Follow-up (send 10 days after the first note if no reply, same thread, once):**
+**Follow-up** (5 business days after the real send, once; then stop):
 
 ```
 Hi Kyle,
 
 Bumping this once. Even two lines on how the Tocqueville seat came together would help a lot.
 
-Kenneth
+Best regards,
+Kenneth Lionel
 ```
 
-If the send slips past 2026-11-11, re-date any weekday named in the note to one week after the real send.
+Score: MASS 5.0, SIGNAL 63.8, verdict SEND (outreach/cli.py score --stdin --level analyst, 2026-10-20; ANCHOR not judgeable on stdin, ignored per OUTCRY)
 
 ## Touchpoints
 - 2026-10-13 — Sourced by overnight network worker (first-party page, email printed). Draft proposed, status for-kenneth-review. Nothing sent.
+- 2026-10-20 — Draft rewritten in the short, about-them style for SHU batch 2026-10-20-shu. Hook and address re-verified live on the first-party page. Nothing sent.
 
 ## Notes
 Email in the person's data-email attribute on tocqueville.com/people/ and rendered as a mailto in the bio modal (first-party). One door per house: Roberto Ollervides (Junior Trader, ex-Goldman equity derivatives) is the Tocqueville alternate. Another Collazo on the same page is the firm's head trader; the draft makes no reference to that.
