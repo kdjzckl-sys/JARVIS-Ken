@@ -26,7 +26,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-07
 applied: ""
-revisit: "2026-10-20"
+revisit: "2026-11-03"
 program: insight
 track_class: unconfirmed
 ---
@@ -93,3 +93,4 @@ future pass reads it as current.
 - 2026-10-05 — Re-verify: still no current-cycle posting. The 2025 iCIMS req (careers-stifel.icims.com/jobs/5081) returns HTTP 410 Gone. The PDF is still the 2024 edition (Last-Modified 2023-10-30, prior deadline Oct 31). stifelinstitutional.com campus page lists only Summer Internship (completed junior year) + FT Analyst. If the cycle runs, the prior pattern implies a late-Oct close (estimated), so check Handshake by 10-20. The prior apply route was an email to Institutional-Recruiting@stifel.com, which is a Kenneth action.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (only the 2024 edition exists; tracks unknown). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).
+- 2026-10-20 — re-checked by search: only the 2025 Sophomore Explorers iCIMS req (5081) and expired 2026 bridge programs surface; no 2026-27 edition posted. Re-dated 11-03.

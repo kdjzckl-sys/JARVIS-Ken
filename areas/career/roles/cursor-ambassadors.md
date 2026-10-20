@@ -2,7 +2,7 @@
 employer: Anysphere, Inc. (Cursor)
 role: Cursor Ambassadors
 lane: founder-edge
-status: open
+status: closed
 term: "\"How long is the commitment? You choose, totally up to you!\" — with a stated one-year renewal point"
 class_years: "\"You must be at least 18 years of age\" — not a student programme at all; no class year, no enrolment requirement, no graduation window"
 eligible: yes
@@ -28,7 +28,7 @@ ats: "pass (2026-09-22) — AI FOUNDER variant against the retrieved posting tex
 reviewed: "2026-09-22"
 sourced: 2026-09-06
 applied: ""
-revisit: "2026-10-20"
+revisit: ""
 ---
 
 # Anysphere (Cursor) — Cursor Ambassadors
@@ -304,3 +304,4 @@ address it is the thirty-day answer below, and it is addressed there.
   > extracted PDF text, not a summary of it** — a summary silently converts every real claim it drops
   > into a fabrication finding, which costs a revision round and erodes trust in the gate.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (anywhere).
+- 2026-10-20 — CLOSED: the Typeform returns "isFormClosed": true, close screen "Applications are closed for now" with a re-open notify form (anysphere.typeform.com/to/LnZX3Kbh). Status open -> closed.

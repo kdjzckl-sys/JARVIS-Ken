@@ -26,7 +26,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-05
 applied: ""
-revisit: "2026-10-20"
+revisit: "2026-11-03"
 program: insight
 track_class: unconfirmed
 ---
@@ -49,3 +49,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 - 2026-10-07 — OUTCRY S&T insight sweep re-verify: hub unchanged — still links the 2025 req 87270904032 for all regions, no dates, 'two years away from graduation', '2027 internship' copy. No new Americas req. Watch 45, revisit 2026-10-20 holds.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (prior-cycle copy only; tracks unknown). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual).
+- 2026-10-20 — Barclays' live sophomore event this fall is the Fall Insights Day (new role file barclays-fall-insights-day-2026.md, open, packet drafted). No 2026 US Discovery Program posting found. Re-dated 11-03.
