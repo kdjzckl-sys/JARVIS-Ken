@@ -516,3 +516,19 @@ login, and don't pass `--token` on the command line.
   positive.
 - **Vision:** no new topics. The fixes follow the mental model the first
   pass's topic already covers.
+
+## Redeploy live checks (ANVIL, 2026-10-20 ~16:15 ET)
+
+f39bef2 went to production with Kenneth's /permissions approval: `dpl_2tEALiRi9fP6je1sfcXdHoRNP53t`, READY. The alias trading-floor-sim.vercel.app points to it. Rollback target: `dpl_GqLjkUd2Zs5LZoKLToH73zGFBBbg` (6559621).
+
+- **R0 PASS.** The alias resolves to dpl_2tEALiRi9fP6je1sfcXdHoRNP53t.
+- **R1 PASS.** Plain /api/rates returns 200 MISS, then 200 HIT. Vercel adds no query string, and /desks is intact.
+- **R2 PASS.** `/api/rates?` returns 200 HIT twice, never a 400.
+- **R3 PASS.** `?x=1`, `?x=2`, `?x=1` each return 400 and are never a HIT. The body is exactly `{"error":"no parameters are accepted"}`, and no Vercel-CDN-Cache-Control is visible.
+- **R4 PASS.** Market AAPL returns MISS, then HIT. `aapl`, `AAPL&x=1` and `FOO` each return 400 and are never a HIT. The root shows the 4 security headers plus HSTS.
+- **R5 PASS (by API).** `/` and `/desks` return 200 logged out. Rates `source: "live"` (SOFR 3.87, EFFR 3.88). Market AAPL returns a quote. The in-browser Live stream was not driven (RAM).
+- **L6 PASS.** `/_src` returns 307.
+- **R6 PENDING.** Needs the first Yahoo degradation.
+- **R7 DUE 2026-10-21.** Check Vercel Usage.
+
+**P2-1, P2-2 and P2-3 are CLOSED in production.** P2-4 (Yahoo terms) is still open and is Kenneth's call.
