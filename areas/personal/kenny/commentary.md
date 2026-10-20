@@ -1,50 +1,34 @@
-# Markets read — 2026-10-20 midday
+# Markets read — 2026-10-20 pre-close
 
-_As of 12:55 ET._
-
-## Fed-meeting odds (engine: ZQ futures, quote_date 2026-10-20)
-
-- **Oct 28 FOMC:** hike 14% / hold 86% / cut 0% this meeting; cumulative vs 375–400: higher 14%. Most likely: 375–400 (hold). (ZQ futures via engine, 2026-10-20)
-- **Dec 9 FOMC:** hike 87% / hold 13% / cut 0% this meeting; cumulative vs 375–400: higher 89%. Most likely: 400–425. SOFR options (Atlanta Fed, report 2026-10-16): 93.5% higher — gap −4.4pp vs futures, instruments agree.
-- **Jan 27, 2027 FOMC:** hike 41% / hold 59% / cut 0% this meeting; cumulative vs 375–400: higher 94%. Most likely: 400–425. SOFR options: 88.0% higher — gap +5.6pp vs futures, within threshold.
-- **Mar 17, 2027 FOMC:** hike 66% / hold 34% / cut 0% this meeting; cumulative vs 375–400: higher 98%. Most likely: 425–450. (No SOFR options window for this meeting.)
-
-Read-through: Oct 28 is effectively a hold (14% hike). Dec 9 is the live event at 87% — the hike is priced in. The curve implies ~2.5 more hikes stacked through Q1 2027. Nothing changes that story until the data forces it.
-
----
+_As of 15:18 ET._
 
 ## Tape
 
-Dow-led risk-on with a split-skirt flavor: Dow +1.21% on 3M's earnings beat, S&P +0.54%, Nasdaq lagging at +0.38%. The single variable driving the session is **industrial earnings versus an elevated rate ceiling** — Dow components are printing beats and being rewarded, tech treads water ahead of Meta and Tesla AH tonight. GE Aerospace and RTX both beat-and-raised yet sold off (GE −4.11%, RTX slipping) — valuation-multiple ceiling is real even on industrial names at these levels. GM is the surprise headline drag: beat + $20B buyback and still heading for its worst day in 15 months on flat profit outlook. The background anxiety is a new Iran escalation vector — Tehran is now threatening undersea data cables through Hormuz, adding a tail risk to hyperscaler infrastructure beyond the oil channel. 10Y ~5.12% is the structural ceiling capping Nasdaq upside. Meta and Tesla AH are the rest of the day.
-
----
+Earnings-rotation session. Dow leads (+1.2%) on 3M's beat while Nasdaq tags along (+0.4%) without conviction. The single variable that's driven the whole session is oil: WTI spiked above $100 intraday on Iran undersea-cable threats, then rapidly reversed toward ~$95–97 as US-Iran negotiation language hit the wire (~14:56 ET per FXStreet), pulling 10Y yields ~6bps off their morning high. That oil pullback is the only reason Nasdaq isn't flat-to-red. The bigger binary isn't priced today — META and TSLA both report Q3 AH **tomorrow** (Oct 21), so the power hour is genuinely about positioning, not information.
 
 ## Moves that matter
 
-- **Dow 52,593 (+1.21%):** 3M adj. EPS $2.50 vs $2.39 est., guidance raised — single-name driven; not macro risk-on. Source: Benzinga, ~13:00 ET.
-- **Nasdaq 26,532 (+0.38%) vs Dow +1.21%:** 83bp spread is the rotation tell — industrials/value clearing the bar, tech coasting ahead of Meta/Tesla.
-- **10Y ~5.12% / 30Y ~5.47%:** 2s10s = 5.12 − 4.77 = +35bps (5.12% 10Y minus 4.77% 2Y, sources Trading Economics / MacroMicro ~13:00 ET). Bear steepener persists; this is the ceiling for Nasdaq multiples.
-- **Brent ~$99–100 (Iran cable threat):** Iran threatening fees and disruption to undersea data cables through Hormuz — novel escalation, naming Google/MSFT/META/AMZN infrastructure alongside oil. Prior close ~$98. WTI range conflicted ($95–$99); Brent near $100 per Hellenic Shipping News, Benzinga premarket ~13:00 ET.
-- **LLY ~$1,302 (+~5%):** Goldman Sachs raised PT to $1,413. Defensive pharma bid continues as elevated rates punish growth multiples. Source: Finviz ~13:00 ET.
-- **GEV ~$942–$997 (est. −6%):** Pre-earnings de-risk ahead of Oct 28 report. Prior close $1,004. Source: Investing.com ~13:00 ET.
-- **DXY ~101.85:** Dollar strengthening on elevated rates; gold pulling back to ~$4,121–$4,140 from recent highs (~$4,183). Source: Amillex / TraderFactor commentary, ~13:00 ET.
-
----
+- **WTI crude** ~$96 (intraday hi >$100, −3–4% from spike): Iran cable threat → brief risk-off → US-Iran negotiation tone → reversal; if that tone is a head-fake, the $100+ print re-loads Nov CPI instantly. Source: FXStreet 14:56 ET, 10/20.
+- **10Y UST** ~5.08–5.11% (−3–6bps on day): Oil retreat doing the work — rates moving with crude, not with earnings. Bear-steepener regime structurally intact; today is a relief move, not a breakout lower. Source: FXStreet/Mitrade 10/20, multiple intraday prints.
+- **S&P 500** ~7,720–7,741 (+0.3–0.5% from 7,690 Mon close): CNN snapshot 7,741.54, no close-time stamp — treat as approximate. Value-tech rotation (Dow > Nasdaq) mirrors the oil/rate move.
+- **Dow** +1.21% (midday): 3M Q3 beat leads industrials; confirms non-tech value holds in a stagflation-lite environment.
+- **DXY** ~101.6 (−0.3% on day, 18-month-low proximity): dollar soft on Iran deal hopes + rate relief; source: Mitrade/FXStreet 10/20 intraday.
+- **Gold** ~$4,130–$4,183 (slipping −0.5–1%): oil-linked rate relief suppresses safe-haven bid; 10Y real-yield compression squeezing gold. Source: FXStreet/Schwab 10/20.
 
 ## AI-infra basket
 
-Quiet and mixed. NVDA +0.25% — holding tone, not leading. The Iran cable-threat headline is a novel tail for hyperscaler physical infra (DLR, EQIX, AMZN, GOOGL, META, MSFT), but no confirmed intraday panic on those names yet. Meta AH tonight is the sorting mechanism for the entire capex cycle narrative — a beat + sustained CapEx guide pulls NVDA/ANET/VRT +2–4% at tomorrow's open; a guide miss or FCF cut would crack the basket −3–5%. GEV pre-earnings de-risk (−6%) is a watchlist-level alert, not a sector call; the Oct 28 earnings print is the real read for AI-power demand.
-
----
+Nuclear/power (CEG, VST, TLN) should be extending their multi-week lead: oil pullback means the macro-rate drag on silicon is lighter today, but NVDA/AMD remain range-bound into tomorrow's earnings. The CRWV AI-financing stress (CDS 1,000–1,200bps) is not resolved — it's just not today's headline. Watch whether the basket trades higher into close on META pre-positioning (buyers front-running the capex guide) or stays flat until Wednesday AH. Hyperscaler capex estimates: META consensus $41B (+117% YoY) with FCF the key line; if FCF compresses like GOOGL's Sept quarter, expect 3–5% basket leg down on open Thursday.
 
 ## Deals & IPOs
 
-- **Elice (Korean AI neocloud) Kosdaq debut −32%:** Negative read-through for AI infrastructure IPO demand — frothy neocloud valuations continue to reprice. Pairs with CRWV/NBIS selloffs from prior sessions.
-- **Proofpoint/Varonis $6.3B, CCC Intelligent Solutions go-private $6.1B:** Cyber/software M&A active but both confirmed Oct 15–16; no new US deal headlines today.
-- Nothing material on the US IPO pipeline today.
-
----
+Nothing material crossing today. The deal-flow week is thin — markets waiting on earnings before committing capital to new structures. CRWV financing overhang still unresolved.
 
 ## The sensitivity
 
-**Meta AH CapEx call (~after market close):** Meta beats + maintains or raises CapEx → NVDA/ANET/VRT +2–4% tomorrow morning, Nasdaq 26,700+. Meta guide miss or FCF disappointment → basket −3–5% at the open, tech selloff despite industrial beats. Secondary: 10Y breaking and holding 5.15%+ into tomorrow open → 30Y tests 5.50%, Nasdaq −1.5% setup into Thursday.
+META Q3 capex guide tomorrow AH is the single flip. Consensus has capex at $41B (+117% YoY). In-line or better + FCF positive → AI-infra basket +5–8% Thursday open. FCF compression or any "pause" language on capex → basket −3–5%, 10Y re-tests 5.15–5.20%, and Dec hike odds tick toward 90%+. The Iran oil variable is a co-variable: if negotiation language collapses overnight and WTI re-bids above $100, it pre-loads the rate environment entering the META print and makes any basket shortfall worse by ~2pp.
+
+---
+**Fed-meeting odds (ZQ futures via engine, 2026-10-20, not stale):**
+- Oct 28 FOMC: hike 14.0% / hold 86.0% / cut 0%; cumulative vs 375–400 range: higher 14% (ZQX26 96.085)
+- Dec 9 FOMC: hike 87.4% / hold 12.6% / cut 0%; cumulative vs 375–400 range: higher 89.1% (ZQZ26 95.93)
+- Options cross-check: engine output truncated before `options_check` block; ZQ futures figures stand as primary.
