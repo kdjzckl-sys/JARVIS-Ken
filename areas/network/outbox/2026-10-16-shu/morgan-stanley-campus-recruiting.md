@@ -31,7 +31,7 @@ signature: in body once; append nothing
 ```
 Hello,
 
-The 2026 Early Insights Program is open to second-year students graduating between December 2028 and June 2029, with Sales & Trading among the areas and sessions on November 2 and 5. I'm a Mathematical Finance sophomore at Seton Hall, Class of 2029.
+The 2026 Early Insights Program is open to second-year students graduating between December 2028 and June 2029, with Sales & Trading among the areas and sessions on November 2 and 5. I'm a Mathematical Finance sophomore at Seton Hall, Class of 2029, and I applied today.
 
 Does Early Insights feed the Summer 2028 Sales & Trading summer analyst process directly, or does a separate sophomore markets track open later? Could we cover it on a call Tuesday or Wednesday afternoon next week? If email is easier, that works too.
 
