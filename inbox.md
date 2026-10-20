@@ -335,3 +335,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-20 14:01] hunter FAILED — API max_turns: max_turns
 [2026-10-20 14:19] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-20-extro-daily.md (turns=30, cost=$3.8148)
 [2026-10-20 14:20] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-10-20-extro-daily.md at 10/20, retry skipped (cap=2 median=2.58) - weakest: actionability (The brief says there are 4 new drafts but includes none of their text; it only points to an external sheet, so there is no evidence that any draft is sendable as-is or has a recipient-specific hook.)
+- [P1] auto-commit FAILED at git add (2026-10-20): fatal: sha1 file 'C:/Users/lionelke/Downloads/JARVIS/.git/index.lock' write error. Out of diskspace. Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it. (memory project_autocommit_stop_hook)
