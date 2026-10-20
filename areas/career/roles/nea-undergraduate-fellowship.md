@@ -161,6 +161,7 @@ AI tooling for lower middle-market operations and deal origination. It is the ma
 
 ## Log
 
+- 2026-10-20 (hunter 10-20 pass): **closed-not-submitted.** Deadline passed 10-16 11:59pm PT. No `applied:` date on file; no Kenneth confirmation received by 10-20 (4 days post-close). Logged as `closed-not-submitted`. No revisit — this cohort is gone; the 2028-cohort application will open ~Oct 2027.
 - 2026-10-18 (hunter daily): CLOSED. neafellowship.com still reads 'open until Friday, October 16 at 11:59pm PT'; that date has passed. No applied: date and 0 drafts marked submitted, so submission is UNKNOWN; Kenneth to confirm. Dropped from the queue.
 - 2026-10-10 — re-verified first-party (neafellowship.com): "Applications are open until Friday, October 16 at 11:59pm PT"; Airtable form link unchanged.
 - 2026-10-05 — neafellowship.com is client-rendered and returned no readable deadline to a plain fetch this pass; the 10-04 first-party read ("Friday, October 16 at 11:59pm PT") stands. Not re-confirmed today, not changed. 11 days.
