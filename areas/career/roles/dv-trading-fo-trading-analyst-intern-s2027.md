@@ -2,7 +2,7 @@
 employer: DV Trading, LLC (DV Securities)
 role: "Futures & Options Trading Analyst Intern - Summer 2027"
 lane: s-and-t
-status: open
+status: killed
 term: "Summer 2027 (4 weeks)"
 class_years: '"Currently pursuing a Bachelor''s, Master''s, or PhD in: Financial Engineering, Quantitative Finance, Mathematics / Applied Mathematics, Statistics, Physics, Computer Science, Economics (quantitative track)" (no graduation window)'
 eligible: yes
@@ -108,3 +108,4 @@ None in CRM (grep of `areas/network/contacts/` and `alumni/` on 2026-10-09).
 - 2026-10-11 — reviewer: BLOCKED first draft on two unsupported claims ("real ITCH data": the page says NASDAQ order-book data; "rates policy is where I've spent my research time": one rates project on the page) and a misread of the desk as repo. Fixed: both claims cut, opening moved to the futures-strip result, options gap stated plainly with the two Forage programs that are on the page.
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Greenhouse API 4722749005 HTTP 200: live, "$18.75/hr", Summer 2027 (4 weeks) NY, no close stated.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (posting: 'Location: New York Office' (Greenhouse 4722749005, read 10-16)).
+- 2026-10-20 — KILLED: pay $18.75/hr is below the $20/hr internship floor (Kenneth 10-20). Not an insight program, so no exemption. Do not re-source unless the rate changes.

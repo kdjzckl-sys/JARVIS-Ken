@@ -2,11 +2,13 @@
 employer: Flow Traders
 role: Quantitative Trading Intern Summer 2027
 lane: s-and-t
-status: closed
+status: open
 term: Summer 2027 (nine weeks, early June – early August, New York)
 class_years: "\"Candidate for a Bachelor's degree studying in the United States with a major in Finance, Science, Technology, Engineering, Mathematics, Statistics, Computer Science, Economics or related\" · \"Class of 2028, preferred\""
 eligible: yes
 location: New York (on-site; "Flow Traders will assist with housing and accommodations")
+seat: nyc
+seat_note: "Greenhouse 8047166 location 'New York' (read 2026-10-20)"
 opens: 2026-07-29
 closes: rolling
 date_confidence: stated
@@ -158,3 +160,4 @@ misses are the firm's own nouns.
   the sweep's "MOVED - returns 200 at a new location" signal.** The posting was withdrawn, not
   relocated. **This will misreport EVERY dead Greenhouse requisition on the board as MOVED** - see
   the sweep fix logged in `areas/career/state.md`.
+- 2026-10-20 — REOPENED: Greenhouse 8047166 'Quantitative Trading Intern Summer 2027' is live again (location New York, updated 2026-10-13). Status closed -> open, score 75 stands. PACKET OWED next pass (packet field was none).
