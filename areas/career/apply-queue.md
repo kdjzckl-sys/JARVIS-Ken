@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-10-19 (hunter daily; countdown re-read first-party, Evercore ISI close now stated on the posting; items carried verbatim from the 10-16 rebuild)
+generated: 2026-10-20 (hunter, OUTCRY apply sweep; countdown re-read first-party; manifest unchanged; Barclays Fall Insights pinned above the table as an undated first-come item; items carried verbatim from the 10-16 rebuild)
 method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) - order and cap from bin/career/queue_query.py; the undated section is produced by bin/career/undated.py. Insight programs pass bin/career/track_gate.py (S&T-only rule, 2026-10-11) and every role passes bin/career/seat_gate.py (NY-only seat + insight pay exemption, 2026-10-16) before score is read.
 cap: 5
 ---
@@ -21,28 +21,37 @@ evercore-summer-analyst-2028
 
 ---
 
-# THE COUNTDOWN - RE-VERIFIED FIRST-PARTY 2026-10-19 (hunter daily)
+# THE COUNTDOWN - RE-VERIFIED FIRST-PARTY 2026-10-20 (hunter, OUTCRY apply sweep)
 
-Days are counted from **10-19**. Every row below was re-read today by plain HTTP against the employer's own system. The
-day counts inside each packet were written on the day the packet was built. **Where they differ, this table wins.**
+Days are counted from **10-20**. The day counts inside each packet were written on the day the packet was built.
+**Where they differ, this table wins.** Board for this pass: `os/career/2026-10-20-apply-board.md`.
 
-- **Citi** Workday CXS 261000166: `canApply: true`, body "Applications close on October 23rd at 11:59 PM ET". **4 days.**
-- **TD** Workday CXS R_1515362: `canApply: true`, endDate 2026-10-28, body "Application deadline: Wednesday, October 28,
-  2026 11:59 PM ET". **9 days, safe evening 10-27.**
-- **Morgan Stanley** opp 22166 renders on tal.net with sessions "November 2nd and November 5th, 5:30pm ET, Virtual".
-  **Still no stated close on the page.** 10-30 is the 10-16 MS-feed read. **11 days; submit by 10-29, earlier is cheaper.**
-- **Evercore ISI** opp 3260 renders, and **the posting itself now states** "Applications open September 9, 2026, and close
-  November 15, 2026". The close is first-party on the req now, not only on the students page. **27 days.**
-- **Evercore SA** opp 3220 hit Evercore's "Quick Check Needed" bot wall today. That is a bot check, not a closure: ISI on
-  the same Oleeo system rendered live. 11-15 holds. **27 days.** Load it in your own browser when you sit down.
+- **Citi** Workday CXS 261000166 re-read 10-20: `canApply: true`, "Applications close on October 23rd at 11:59 PM ET". **3 days.**
+- **TD** Workday CXS R_1515362 re-read 10-20: `canApply: true`, endDate 2026-10-28, "Application deadline: Wednesday,
+  October 28, 2026 11:59 PM ET". **8 days, safe evening 10-27.**
+- **Morgan Stanley** careers feed re-read 10-20: opp 22166 still carries eventEndDate "Friday, October 30, 2026" against
+  sessions starting 11-02. **10 days; submit by 10-29.**
+- **Evercore ISI** opp 3260: Oleeo returned the "Quick Check Needed" bot wall to plain HTTP on 10-20 (it rendered 10-19 with
+  the stated 11-15 close). A bot check is not a closure. **26 days.**
+- **Evercore SA** opp 3220: same bot wall; 11-15 holds from the students page. **26 days.**
 
 | # | Role | Stated close, first-party | Last safe evening | Days | Mode | Pay |
 |---|---|---|---|---|---|---|
-| 1 | Citi Early ID - Markets (Sales & Trading), NYC | 10-23 11:59 PM ET (re-read 10-19) | 10-23 | **4** | remote (virtual) | unstated (insight: exempt) |
-| 2 | TD Securities 2027 Invest in Success (Markets) | 10-28 11:59 PM ET (re-read 10-19) | 10-27 | **9** | in-person (NYC) | paid ($30-45/hr stated) |
-| 3 | Morgan Stanley 2026 Early Insights (S&T) | **none stated**; 10-30 per MS feed (10-16); sessions 11-02 + 11-05 | 10-29 | **11** | remote (virtual) | unstated (insight: exempt) |
-| 4 | Evercore ISI 2028 Equities Sales & Trading (New York) | 11-15 (stated on the posting, 10-19) | 11-14 | **27** | in-person (NYC) | paid ($115k stated) |
-| 5 | Evercore 2028 M&A Summer Analyst, NY Generalist | 11-15 (students page; bot wall 10-19) | 11-14 | **27** | in-person (NYC) | not recorded on the role file |
+| 1 | Citi Early ID - Markets (Sales & Trading), NYC | 10-23 11:59 PM ET (re-read 10-20) | 10-23 | **3** | remote (virtual) | unstated (insight: exempt) |
+| 2 | TD Securities 2027 Invest in Success (Markets) | 10-28 11:59 PM ET (re-read 10-20) | 10-27 | **8** | in-person (NYC) | paid ($30-45/hr stated) |
+| 3 | Morgan Stanley 2026 Early Insights (S&T) | **none on the page**; 10-30 per MS feed (re-read 10-20); sessions 11-02 + 11-05 | 10-29 | **10** | remote (virtual) | unstated (insight: exempt) |
+| 4 | Evercore ISI 2028 Equities Sales & Trading (New York) | 11-15 (stated on the posting, read 10-19) | 11-14 | **26** | in-person (NYC) | paid ($115k stated) |
+| 5 | Evercore 2028 M&A Summer Analyst, NY Generalist | 11-15 (students page; bot wall 10-19 and 10-20) | 11-14 | **26** | in-person (NYC) | not recorded on the role file |
+
+**Do this one first even though it isn't in the manifest:** **Barclays Fall Insights Day** (virtual, sophomores only,
+first-come allotment, first session **Tue 10-27**). It states no close date, so the deadline query can't queue it, but
+first-come means waiting is the only way to lose it. **~5 min, no essays:** every form field is written out in
+`areas/career/roles/barclays-fall-insights-day-2026.md`. Pick Sales & Trading; rank "AI in the Investment Bank: A Global
+Markets Case Study" first. Link: https://eu.eventscloud.com/ereg/newreg.php?eventid=200303038
+
+**Unverified, open it yourself:** JPM IB & Markets Insights, Markets track, NYC Dec 4 (Yello page needs a browser; this
+pass had none). Confirm Markets track, the date, and the May 2029 window, then register. Notes in
+`areas/career/roles/jpmorganchase-ib-markets-insights-markets-nyc-2026-12.md`.
 
 First above the cap: Standard Chartered Spring Insight US (11-15, 27d, stated unpaid, held on your insight-exemption
 call) and RBC GM SA Origination DE (11-13, 25d, `watch` via the NY-only seat gate).
@@ -66,6 +75,11 @@ matters (~10 min). Both Evercore applications share one Oleeo account, so do the
   `roles/standard-chartered-insight-program.md`, ~15 min. Ties both Evercore seats on date, ranks below them on score.
   Nothing stops you submitting it from the role file before a slot opens.
 - **Fox Ad Sales (73), 2027-01-10.** Packet built and reviewed 10-13.
+- **New 10-20, undated, packets reviewed:** Gemini Prediction Markets Ops Intern (81, NYC hybrid Jan-Apr, $40/hr),
+  Kalshi GTM - AI (78, remote full-time), Baird S&T Shadow Week (76, NYC May 17-21, unpaid insight), Gemini PM Intern
+  (75, NYC hybrid, $45/hr). Broadridge (52, closes 11-13, class-year miss) has a packet but sits below the 70 line.
+- **Killed 10-20:** DV Trading ($18.75/hr, under the $20 floor), Junior AI Fall 2026 (on-site in-semester).
+  **Closed 10-20:** Cursor Ambassadors (Typeform "Applications are closed for now").
 - **Killed on location 10-16 (packets kept as history):** RBC Wilmington DE, Kleiner Perkins Fellows (Bay Area), T. Rowe
   Equity Research (Baltimore), Voloridge (Jupiter FL), and Chicago (Group One, Gelber), among others.
 - **SIG Predictions Cup stays killed.** It is a competition, not an insight program, so the 10-16 exemption does not reach it.
