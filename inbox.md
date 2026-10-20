@@ -333,3 +333,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-20T10:47:09] [P1] chairman escalation — alt-ego: 13 reels READY on @altdotego, 84-day posting halt, raise window 11 days left (Nov 1) — post reel #5 today (20 min, no agents). Also: a16z SR008 LOA yes/no needed before raise window closes.  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md
 [2026-10-20T10:47:23] [P1] chairman escalation — jarvis: Self OS: non-negotiables unverifiable for 16+ consecutive days (journal dark) — burnout blind spot on the compass's primary failure mode  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md
 [2026-10-20T10:47:24] [P1] chairman escalation — career: Citi EI closes 10-23 (3 days); extro send calendar opens 10-22 (first-ever sends); Bracebridge/NEA 10-16 status unknown  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md
+[2026-10-20 10:48] aston ran — JARVIS/wiki/raw/agents/aston/2026-10-20-nj-hvac-lsa-missed-call.md (turns=23, cost=$1.9106)
+[2026-10-20 10:50] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-19-markets-close.md (turns=18, cost=$1.3587)
