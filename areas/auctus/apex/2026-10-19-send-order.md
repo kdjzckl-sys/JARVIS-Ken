@@ -27,7 +27,7 @@ Held, not in this list (OUTCRY collision): **MidCap Advisors** (the career lane 
 | 4 | 5 | CSG Partners, LLC | Patrick Fallon | ib-pe | `drafts/csg-partners-llc.md` | [ ] | [ ] | [ ] |
 | 5 | 6 | Clarion Capital Partners, LLC | Jonathan Haas | ib-pe | `drafts/clarion-capital-partners-llc.md` | [ ] | [ ] | [ ] |
 | 6 | 7 | Ascendia Pharmaceutical Solutions (Ascendia Pharmaceuticals, Inc.) | Jim Jingjun Huang, Ph.D. | vc-startups | `drafts/ascendia-pharmaceutical-solutions-ascendia-pharmaceuticals-i.md` | [ ] | [ ] | [ ] |
-| 7 | 8 | Easy Aerial Inc. (read context note) | Shahar Abuhazira | vc-startups | `drafts/easy-aerial-inc.md` | [ ] | [ ] | [ ] |
+| 7 | 8 | ~~Easy Aerial Inc.~~ **SKIP (STOP 10-20: the DM's hiring signal is gone and the Brooklyn framing is stale since the Navy Yard lease ended Feb 2026; see dossiers/easy-aerial-inc.md)** | Shahar Abuhazira | vc-startups | `drafts/easy-aerial-inc.md` | [ ] | [ ] | [ ] |
 | 8 | 9 | Poly Craft Industries | Ezra Lebowitz | vc-startups | `drafts/poly-craft-industries.md` | [ ] | [ ] | [ ] |
 | 9 | 10 | Sydor Optics, Inc. | Matthew Sydor | vc-startups | `drafts/sydor-optics-inc.md` | [ ] | [ ] | [ ] |
 | 10 | 11 | Cresilon, Inc. | Hassaan Ahmad | vc-startups | `drafts/cresilon-inc.md` | [ ] | [ ] | [ ] |
