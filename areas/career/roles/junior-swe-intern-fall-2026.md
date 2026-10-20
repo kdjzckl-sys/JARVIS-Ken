@@ -2,7 +2,7 @@
 employer: Junior (Junior AI)
 role: Software Engineering Intern — Fall 2026
 lane: ai
-status: open
+status: killed
 term: Fall 2026
 class_years: "CORRECTED 2026-08-12 — NOT none. Posting states: \"Currently pursuing a degree in Computer Science, Software Engineering, or a related field\". No class year or graduation window is stated."
 eligible: yes
@@ -226,3 +226,4 @@ both sides of what they sell.
   `23ee686b-d305-4ac9-860d-16c99ddb4891` **`isListed: true`**, *"Software Engineering Intern - Fall 2026"*,
   New York City. 22 days stale before this check.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York City on-site).
+- 2026-10-20 — KILLED: Fall 2026 in-semester seat, on-site 5 days (isRemote false). Kenneth 10-20: during the semester he can only work hybrid or remote. Do not re-source this edition.
