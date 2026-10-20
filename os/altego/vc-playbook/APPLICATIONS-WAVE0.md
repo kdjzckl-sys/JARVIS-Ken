@@ -13,6 +13,7 @@ bugatti (CSO), 2026-10-18. Saved by PRISM. **DRAFT ONLY.** Kenneth reads, edits 
 - **Product described as it is today** (audit 2026-10-20): Google sign-in, the mentor runs on scripted replies, Brotherhood's screens exist but invites and matching aren't wired, iOS/Android in progress, no account deletion yet. Identity and behavior lead; astrology is never the thesis (raise playbook rule 9). Tomo and Status are named in competitors.
 - **Solo and student, stated plainly, with the defusal:** shipping speed, the tracking that found the leak, the profile of the first hire, and the leave decision (YC or speedrun only).
 - **Entity:** Kenneth takes Z Fellows' $10K if offered, so the Delaware C-corp and the 83(b) are filed before any money moves. No entity exists today.
+- **Scope added 10-20 (OUTCRY/hunter brief `os/career/routed/2026-10-20-altego-pitch-events.md`):** calendar rows for ERA NYC W27, TigerLaunch and Techstars NYC. One shared core, `APPLICATION-CORE.md`, that every answer adapts. A [16VC: confirm program] placeholder, never stated as fact.
 
 **The 3 weakest answers (in this file)**
 1. **Z #19 risk / Z #25 / DRF traction:** 0 starts in the 7 days to 10-20 and nothing from strangers yet. Only the 10-21 non-friends count fixes this. If it's still zero, say zero and lead with the prompt-1 finding.
@@ -32,7 +33,7 @@ Standing rules:
 - **[FILL]** = facts only Kenneth has. **[DECIDE]** = his call. **[UPDATE AFTER 10-21]** = swap in this week's numbers. **[VERIFY]** = not confirmed from the files; keep it out of the answer until it is.
 - Every number in an answer carries its window. Counts, never percentages without a denominator.
 
-## Submission calendar (all five)
+## Submission calendar (all programs, updated 10-20)
 
 | # | Program | Submit | Why this order |
 |---|---|---|---|
@@ -40,9 +41,18 @@ Standing rules:
 | 2 | **Dorm Room Fund** | **Fri 10-23** | Rolling, but two partner calls plus a regional pitch take time, so start the clock early. Needs the 10-21 non-friends counts and the deck with fabricated numbers stripped. **Least new writing.** |
 | 3 | **a16z speedrun SR008** | **Fri 10-30** | Closes Nov 1, 11:59pm PT (`APPLICATIONS-DRAFT.md`) |
 | 4 | **YC W27** | **Sat 10-31** | Closes Nov 2, 8pm PT. List Z Fellows or DRF under accelerator participation only if one has said yes. |
-| 5 | **Contrary** | held (B) | No founder application exists. The note waits for a warm intro (Kenneth, 10-18). |
+| 5 | **ERA NYC W27** | **by Mon 11-02** | Added 10-20 (hunter, first-party). Starts Jan 11, 2027, 4 months, NYC in person. $150K on a post-money SAFE for 6%. Solo OK but "bias is for two to four person teams". **Blocker: the FAQ asks for a full-time commitment, which clashes with school.** [DECIDE: does the leave decision cover ERA?] Form: forms.gle/1BTk5xqDWi1Bm2kp6. Free, so it at least puts Alt. Ego on their radar. Draft not written yet; adapt `APPLICATION-CORE.md`. |
+| 6 | **TigerLaunch** (Princeton x NUS) | **UNVERIFIED: Oct 25 or Nov 9** | Added 10-20. Student pitch competition, NY regional, non-dilutive (lead: $60K prize package). The deadline comes from two third-party listings that disagree; the 2025 cycle closed Nov 1. **Kenneth checks tigerlaunch.com/apply in a browser this week**, because Oct 25 would make it the next deadline after DRF. |
+| 7 | **Techstars NYC** | **by Wed 11-18** | Added 10-20 (first-party). Hybrid NYC, starts Mar 8, 2027, Demo Day Jun 3, 2027. $220K ($200K uncapped MFN SAFE + $20K) for 5% common plus the SAFE. Exclusivity if accepted. **The most school-compatible top accelerator on the list.** Four weeks to show a non-friends signal first. |
+| 8 | **Contrary** | held (B) | No founder application exists. The note waits for a warm intro (Kenneth, 10-18). |
 
-Leave of absence: decided 10-18. Kenneth takes it if accepted to YC or speedrun. Z Fellows and DRF don't need one.
+The speedrun and YC answers (rows 3, 4) live in `APPLICATIONS-DRAFT.md`. YC can also be applied to as **Early Decision** ("a batch after Winter 2027"), which avoids the spring-semester clash; both options are listed there.
+
+[16VC: confirm program] Kenneth says he "got into one for 16VC". It isn't confirmed whether that's the 16VC Founder Fellowship or the student Talent & Venture Fellowship. Don't put it in any answer until he confirms. If it's the Founder Fellowship, it goes in Z #21 (achievements), the DRF traction block and every accelerator-participation answer.
+
+Shared facts for every answer: `APPLICATION-CORE.md` (what it is, the three worlds, why now, what's built, traction with dates, founder). The answers below adapt it. Change a fact there first.
+
+Leave of absence: decided 10-18. Kenneth takes it if accepted to YC or speedrun. Z Fellows, DRF and Techstars NYC (hybrid) don't need one. ERA's full-time rule is open.
 
 ## 0. Program facts (first-party pages, read 10-18)
 

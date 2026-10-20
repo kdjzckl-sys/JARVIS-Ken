@@ -1,0 +1,91 @@
+Barclays Fall Insights Day - registration page (eu.eventscloud.com eventid 200303038), read 2026-10-20
+
+Barclays Fall Insights Day - New Registration
+Join Barclays for three virtual sessions that take you inside the Investment Bank. See how our teams collaborate to deliver for clients, go behind " class="notranslate" />
+DEBUG INFO => SERVER NAME: eu-web-php8-4-www1a
+Skip to Main Content
+User Profile Navigator
+Welcome
+Registration Record
+Welcome
+Registration Record
+* = Required Field
+Join Barclays for three virtual sessions that take you inside the Investment Bank. See how our teams collaborate to deliver for clients, go behind the scenes of landmark, advisory deals, and see the real work we do – and where you could fit in.
+Please note that sign-ups are limited to current sophomores interested in Investment Banking, Global Markets, & Research.
+Once your preferences are submitted, a meeting invitation will be sent for one of the following Tuesdays, from 12:15-1:00PM:
+- October 27
+- November 3
+- November 10
+First Name *
+First Name
+Last Name *
+Last Name
+Please enter your email address *
+Please enter your email address
+Please enter your graduation date (month and year) *
+220831511 month
+mm
+10
+11
+12
+220831511 year
+">
+yyyy
+2026
+2027
+2028
+2029
+2030
+2031
+2032
+2033
+2034
+2035
+2036
+Are you currently enrolled in a US college or university? *
+Are you currently enrolled in a US college or university?
+Yes
+No
+Please confirm your college or university *
+Please confirm your college or university
+Please confirm your major *
+Please confirm your major
+Please confirm your GPA *
+Please confirm your GPA
+Please confirm your business area of interest *
+Please confirm your business area of interest
+Equity Research
+Credit Research
+Public Finance
+Sales & Trading
+Sales & Trading, Quant Analyst
+Investment Banking, Coverage and M&A
+Investment Banking, Capital Markets
+Other
+Please specify *
+Please specify
+Please see the following for our session offerings. Please note that space is limited, and allotments will be offered on a first-come, first-served basis:
+1. Power of One: Deepening Ties across Financial Markets
+Hear how Barclays’ Banking and Markets teams work together to build and deepen a long-term client relationship. Discover how collaboration across the Investment Bank brings together different capabilities to deliver for clients.
+2. Advisory in Action: One Deal, Distinct Markets
+Explore Barclays’ role as financial advisor on a high-profile sale and how the transaction created ownership structures tailored to distinct markets. Learn how Barclays approaches complex global transactions through its Consumer Retail and M&A expertise.
+3. AI in the Investment Bank: A Global Markets Case Study
+See AI in action across the Investment Bank. Through a real-world Global Markets case study, discover how Barclays is using cutting-edge technology to reshape how we work and serve our clients.
+Please select your FIRST session preference *
+Please select your FIRST session preference
+Power of One: Deepening Ties across Financial Markets
+Advisory in Action: One Deal, Distinct Markets
+AI in the Investment Bank: A Global Markets Case Study
+Please select your SECOND session preference *
+Please select your SECOND session preference
+Power of One: Deepening Ties across Financial Markets
+Advisory in Action: One Deal, Distinct Markets
+AI in the Investment Bank: A Global Markets Case Study
+Please select your THIRD session preference *
+Please select your THIRD session preference
+Power of One: Deepening Ties across Financial Markets
+Advisory in Action: One Deal, Distinct Markets
+AI in the Investment Bank: A Global Markets Case Study
+Please Upload your CV *
+Please Upload your CV
+Total Cost £ 0.00

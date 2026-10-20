@@ -13,6 +13,11 @@ bugatti (CSO), 2026-10-18. Saved and checked by PRISM. **DRAFT ONLY.** Kenneth r
 - **Raise playbook rules applied** (`RAISE-PLAYBOOK-research-2026-10-20.md`): the number in the first line, no unanchored numbers, identity and behavior over astrology, Tomo and Status named in competitors (the playbook says a reviewer who knows Status will ask), solo and student stated plainly with the defusal (shipping speed, the leave decision, a named first-hire profile). Speedrun "spend[s] most of our time on the team and bio section", so the experience and team answers carry the most new work.
 - **Product described as it is** (audit 2026-10-20): Google sign-in, scripted mentor, Brotherhood screens built but invites and matching not wired, Capacitor iOS/Android in progress, no account deletion yet.
 - **Entity:** none today. The Delaware C-corp and 83(b) get filed before any money from any program.
+- **Scope added 10-20 (OUTCRY/hunter brief `os/career/routed/2026-10-20-altego-pitch-events.md`):** YC Early Decision listed next to W27. YC deal terms filled in. Every answer now adapts one shared core, `APPLICATION-CORE.md`. ERA NYC, TigerLaunch and Techstars NYC are on the calendar in `APPLICATIONS-WAVE0.md`.
+
+[16VC: confirm program] Kenneth says he "got into one for 16VC". It isn't confirmed whether that's the 16VC Founder Fellowship or the student Talent & Venture Fellowship. Don't put it in any answer until he confirms. If it's the Founder Fellowship, it goes in YC "Incubator / accelerator participation", the YC "Anything else" first line, and speedrun "Relevant experience".
+
+Shared facts: `APPLICATION-CORE.md`. The answers below adapt it. Change a fact there first.
 
 **The 3 weakest answers**
 1. **"How do you know people need what you're making?"** 0 discovery interviews, and the 5 finishers are friends. Fix: call the finishers with the Sean Ellis question and report "X of 4" (excluding yourself). No percentages.
@@ -43,7 +48,7 @@ bugatti (CSO), 2026-10-18. Saved and checked by PRISM. **DRAFT ONLY.** Kenneth r
 | | YC W27 | a16z speedrun SR008 |
 |---|---|---|
 | Deadline | Nov 2, 8pm PT | Nov 1, 11:59pm PT |
-| Money | "$500,000 in each company". Split not on the FAQ; read ycombinator.com/deal | Up to $1M: $500K upfront for 10% on a SAFE, plus up to $500K in the next qualifying round ($2M+) within 18 months. No board seat. |
+| Money | $500K: $125K for 7% plus a $375K uncapped MFN SAFE (ycombinator.com/deal, per hunter 10-20) | Up to $1M: $500K upfront for 10% on a SAFE, plus up to $500K in the next qualifying round ($2M+) within 18 months. No board seat. |
 | Where | SF, Jan-Mar 2027 | In person, full-time, SF, Feb 1 to Apr 16/18, 2027. Demo Day Apr 13. |
 | Entity needed to apply | No ("Nope") | No ("we can help you set up your company") |
 | Solo founders | "We regularly accept solo founders" (and "one-person startups are tough") | Accepted. Multi-founder teams "generally preferred". Students OK. In SR007, 8 of 79 listings were one-founder and 7 of 79 consumer (10-10 brief, a ceiling). |
@@ -54,6 +59,17 @@ bugatti (CSO), 2026-10-18. Saved and checked by PRISM. **DRAFT ONLY.** Kenneth r
 ---
 
 ## A1. YC W27
+
+**Two ways in. Both are open, and Kenneth picks one [DECIDE before 10-31]:**
+
+| | W27 | Early Decision |
+|---|---|---|
+| Batch | Winter 2027, Jan-Mar, SF | "A batch after Winter 2027" (pick it on the form) |
+| Deadline | Nov 2, 8pm PT; decisions by Dec 11 | Rolling |
+| School | Needs the leave of absence in spring 2027. Kenneth decided 10-18 he'd take it, so W27 is possible. | Avoids the spring-semester clash. YC launched it for "students who want to graduate first" (TechCrunch, 2025-09-24). |
+| Tradeoff | Money and the batch come sooner, while the problem (distribution) is live | More time to get a non-friends cohort before the batch. Decision timing: [VERIFY: ycombinator.com/early_decision] |
+
+Both use the same answers below. Only "Batch" and the location answer change. For Early Decision, the location answer says when he'd start full-time instead of "for the batch".
 
 Question wording comes from [Round Funded (updated 2026-09-20)](https://www.roundfunded.com/blogs/how-to-apply-to-y-combinator-2026) and [Shizune's archive](https://shizune.co/yc-application-examples). Check it against apply.ycombinator.com.
 
@@ -122,7 +138,7 @@ Yes, but only a few, and only people I know. In the 30 days to October 18, 14 st
 
 **Same idea as a previous batch / pivot:** [FILL: "First time applying." if true]
 
-**Incubator / accelerator participation:** None. I'm also applying to a16z speedrun SR008. [UPDATE if Z Fellows, Dorm Room Fund or Contrary respond before you submit.]
+**Incubator / accelerator participation:** None. I'm also applying to a16z speedrun SR008. [16VC: confirm program, then add it here only if it's the Founder Fellowship] [UPDATE if Z Fellows, Dorm Room Fund or Contrary respond before you submit.]
 
 ### Idea
 
@@ -170,7 +186,7 @@ I assumed people would quit my intake because it's long: 36 answers. They don't.
 
 **What convinced you to apply? How did you hear about YC?** [FILL: the true answer]
 
-**Batch:** Winter 2027.
+**Batch:** [DECIDE] Winter 2027, or "A batch after Winter 2027" (Early Decision). See the table at the top of A1.
 
 ---
 
@@ -181,18 +197,18 @@ The field list comes from a [third-party skill](https://skillsmp.com/creators/th
 **One-liner (100 max), 85 characters:**
 > Alt. Ego shows you who you are, then builds your plan around it. Live at alt-ego.org.
 
-**Startup description (800 max), about 795 characters:**
+**Startup description (800 max), 765 characters:**
 > Alt. Ego turns a personality read into a plan. Live since Oct 4 at www.alt-ego.org: in the 30 days to Oct 18, 5 of the 14 people who started the intake finished it, me included. You sign in with Google and answer 36 questions. You get a reveal and a card built to be shared. Then the app uses your profile to pick courses, routines and goals for you (Higher-Self) and gives you a deeper read on who you are (Astra). The third world, Brotherhood, is small groups that hold each other to the plan; the screens are built, but invites and matching aren't wired yet. The bet: personality tests stop at the label, so people screenshot the result and leave. The reveal brings people in, the plan keeps them. Today the in-app mentor uses scripted replies, not a live model.
 
-**Relevant experience (1000 max), about 880 characters:**
+**Relevant experience (1000 max), 875 characters:**
 > Kenneth Lionel, solo founder. Freshman at Seton Hall, BS in Mathematical Finance, class of 2029. I designed, built and shipped Alt. Ego by myself, live since Oct 4: the intake, the reveal, the shareable card, the course and routine catalogs, Google sign-in, and my own event tracking with per-link attribution. When starts went to zero, that tracking showed me the drop-off wasn't the 36-answer length but the first question, so I built and tested a fix. I build with AI coding tools and review and ship every change myself. I also started Auctus Systems & Ops, an AI consulting business that sets up AI tools inside companies' day-to-day operations, and I'm an investment banking intern at Acquisition Network, working on M&A deal sourcing. I train 4-5 days a week and I care about psychology and philosophy, which is where Alt. Ego came from. I'm the user I'm building for.
 
 [CONFIRM: the Auctus and Acquisition Network lines are current]
 
-**Team description (1000 max), about 700 characters:**
+**Team description (1000 max), 636 characters before the advisor line:**
 > It's just me. I write the code, do the design, write the copy and send every invite. No one else has written code for the product. I use AI coding tools heavily, which is how one person shipped three product areas before the beta. Being solo is a real risk and I know it: there's no one to split distribution and product with, and right now distribution is the bottleneck. I'm not hiring before there's a signal worth scaling. The first person I'd add is someone who has grown a consumer app on short video. Until then my rule is that every hour has to either put the link in front of a new person or fix the step where people drop off. [FILL: an advisor's name and one line, only if real]
 
-**Traction notes (1000 max, optional), about 900 characters:**
+**Traction notes (1000 max, optional), 779 characters before the 10-21 update:**
 > In the 30 days to Oct 18: 68 landings, 14 intake starts, 5 finishes, me included. Live since Oct 4, free, web only, no paid spend. Nearly all of those people were friends I texted before about Oct 7. In the 7 days to Oct 20: 15 landings and 0 starts. Once I stopped texting, nobody started. That's the honest read: the product hasn't pulled strangers in yet. No revenue and no retention numbers yet, because the cohort is too small to read. What I learned: the intake doesn't lose people to length. 11 saw the first question and 6 answered it, and everyone past the second question finished all 36. What changes before you read this: a fix that opens with the easiest question, my first founder reels, and invites to people outside my close friends, each on its own tracked link.
 >
 > [UPDATE AFTER 10-21: non-close-friend wave starts and finishes, the Sean Ellis split as "X of Y", one quote with permission. Stay under 1000.]

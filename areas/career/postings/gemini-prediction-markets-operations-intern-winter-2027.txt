@@ -1,0 +1,147 @@
+Retrieved 2026-10-20 from the employer ATS (first-party). Verbatim posting text follows.
+
+Prediction Markets Operations Intern (Winter 2027)
+Location: New York, New York
+Apply/Source URL: https://boards.greenhouse.io/embed/job_app?for=gemini&token=8240204&gh_jid=8240204
+updated_at: 2026-10-02T18:12:16-04:00 | first_published: 2026-10-02T18:12:16-04:00
+Pay (structured): none in API field
+
+About the Company
+
+Gemini is a global crypto and Web3 platform founded by Cameron and Tyler Winklevoss in 2014, offering a wide range of simple, reliable, and secure crypto products and services to individuals and institutions in over 70 countries. Our mission is to unlock the next era of financial, creative, and personal freedom by providing trusted access to the decentralized future. We envision a world where crypto reshapes the global financial system, internet, and money to create greater choice, independence, and opportunity for all — bridging traditional finance with the emerging cryptoeconomy in a way that is more open, fair, and secure. As a publicly traded company, Gemini is poised to accelerate this vision with greater scale, reach, and impact.
+
+The Department: Marketing
+
+The Prediction Markets Operations team turns real-world events into clearly defined event contracts. We support markets across their full lifecycle—from an initial idea, through configuration and launch, into live operations, and finally to accurate resolution. Our work sits at the intersection of current events, marketplaces, and regulated products, and it demands precision at every step.
+
+The team is responsible for making sure every contract is: clearly and objectively written, based on reliable, authoritative resolution sources, accurately configured, supported with appropriate images and content, thoroughly reviewed before launch, monitored while live, and resolved accurately and consistently.
+
+The Role: Prediction Markets Operations Intern
+
+This is a detail-oriented, hands-on internship for someone interested in marketplaces, operations, current events, financial technology, or regulated products. You will perform time-sensitive operational work and learn firsthand how prediction markets move from an idea to a live and, ultimately, settled contract.
+
+Success in this role depends on accuracy, sound judgment, reliability, and operational discipline. Just as important is the willingness to escalate uncertainty rather than guess. You will support, coordinate, research, prepare, review, and execute work under established procedures, working closely with partners across Prediction Markets, Operations, Customer Support, Product, Engineering, Compliance, Legal, Design, Marketing, and our liquidity partners.
+
+This will be a semester long internship program with 3 days a week in person at our New York City, NY office from January to April 2027.
+
+Responsibilities:
+
+Contract Research and Market Listings
+
+- Research potential prediction-market contract ideas.
+
+- Help turn ideas into precise, objective binary questions.
+
+- Identify reliable and authoritative public resolution sources.
+
+- Flag ambiguity, potentially prohibited subject matter, or questions requiring Compliance or Legal review.
+
+- Prepare contract specifications, including outcomes, dates, descriptions, tickers, resolution criteria, and other listing details.
+
+- Create and configure event contracts in the Contract Management System, or assist with structured CSV uploads, under established procedures.
+
+- Support research and documentation related to product requirements and filings.
+
+Quality Assurance and Launch Operations
+
+- Perform pre-launch and post-upload quality assurance.
+
+- Verify contract names, outcomes, ordering, start times, expiration times, resolution criteria, and designated sources.
+
+- Review dates and times carefully, including UTC-based fields.
+
+- Compare contracts with relevant external prediction markets when appropriate, and identify unintended differences in outcomes, timing, or mechanics.
+
+- Confirm that event and social images are present and appropriate.
+
+- Upload or update approved event images, social images, and display settings.
+
+- Coordinate launch information with internal stakeholders and liquidity partners.
+
+- Identify discrepancies and escalate issues before launch.
+
+Customer and Live-Market Support
+
+- Review, triage, and investigate prediction-market support tickets.
+
+- Gather relevant facts, document findings, and route issues appropriately.
+
+- Monitor live markets for incorrect content, timing discrepancies, operational issues, or unexpected behavior.
+
+- Follow established incident-escalation procedures when urgent technical or operational issues arise.
+
+- Maintain accurate trackers, checklists, SOPs, and internal documentation.
+
+- Identify opportunities to improve repetitive workflows and reduce manual work.
+
+Market Monitoring and Resolution
+
+- Monitor contracts approaching expiration or awaiting resolution.
+
+- Research outcomes using the contract’s designated resolution source.
+
+- Prepare a proposed outcome, source links, and a concise rationale for internal review.
+
+- Double-check resolution information against authoritative sources.
+
+- Escalate unclear, conflicting, delayed, or incomplete source information rather than guessing.
+
+- Execute approved market settlements in the Contract Management System after required training, review, and approval.
+
+- Settlement activity is performed only under established procedures, supervision, access controls, and approval requirements. Accuracy is critical, because completed settlements may not be reversible.
+
+- Document completed resolutions according to team procedures.
+
+Scheduled Monitoring Coverage
+
+- Participate in a scheduled rotation for brief evening or weekend monitoring.
+
+- This is lightweight, scheduled coverage—not continuous or unrestricted on-call work.
+
+- Interns will primarily identify and escalate issues to the appropriate full-time team.
+
+Minimum Qualifications:
+
+- Currently pursuing a Bachelor’s, Associate’s, or Master’s degree.
+
+- Exceptional attention to detail.
+
+- Strong written communication.
+
+- Ability to research information and distinguish authoritative sources from unreliable ones.
+
+- Sound judgment and a willingness to escalate uncertainty.
+
+- Comfort with detailed, repeatable, process-driven tasks.
+
+- Ability to manage time-sensitive work without sacrificing accuracy.
+
+- Dependability and follow-through.
+
+- Basic proficiency with spreadsheets and web-based business tools.
+
+- Ability to work in-office.
+
+- Availability for the scheduled, lightweight evening or weekend monitoring rotation.
+
+Preferred Qualifications:
+
+- Internship, academic, or project experience in operations, customer support, research, quality assurance, content operations, marketplaces, fintech, or another detail-oriented environment.
+
+- Familiarity with prediction markets, financial markets, sports, politics, economics, or major current events.
+
+- Experience with ticketing platforms, content-management systems, administrative tools, dashboards, or structured data entry.
+
+- Interest in regulated products or operational risk.
+
+- Experience creating or maintaining process documentation.
+
+- Comfort learning unfamiliar internal tools quick.
+
+Pay Rate: The hourly pay rate for this role is $40/hour in the State of New York. When determining a candidate’s compensation, we consider a number of factors including skillset, experience, job scope, and current market data.
+
+In the United States, we offer a hybrid work approach at our hub offices, balancing the benefits of in-person collaboration with the flexibility of remote work. Expectations may vary by location and role, so candidates are encouraged to connect with their recruiter to learn more about the specific policy for the role. Employees who do not live near one of our hubs are part of our remote workforce. All employees, however, are required to onboard in-person at one of our office locations.
+
+At Gemini, we strive to build diverse teams that reflect the people we want to empower through our products, and we are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender identity, or Veteran status. Equal Opportunity is the Law, and Gemini is proud to be an equal opportunity workplace. If you have a specific need that requires accommodation, please let a member of the People Team know.
+
+#LI-GR1
