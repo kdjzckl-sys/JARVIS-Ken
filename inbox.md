@@ -327,3 +327,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-19 17:38] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.9, turns=13, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-19T17-30-59.log)
 [2026-10-19 18:26] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.8165)
 - [2026-10-20 10:36] feed-puller dropped 1 new clipping(s) into the triage queue
+[2026-10-20 10:45] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-10-20-1043.md (turns=19, cost=$1.6756)

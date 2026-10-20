@@ -29,29 +29,29 @@ Dominant emotion: irritation that's turning into suspicion ("what am I paying Go
 
 > A voicemail at 9pm costs you the job. A voicemail at 2pm, with the caller holding past 20 seconds, now costs you the job and the lead fee.
 >
-> That's Google's Local Services rule since October 1st. Unanswered calls during business hours get billed as leads.
+> That's Google's Local Services rule since October 1st.
 >
-> Here's a check that takes a few minutes. Pull October's call leads from your Local Services dashboard. Lay them next to the missed calls on your phone for the same days.
+> Here's the check. Pull October's call leads from your Local Services dashboard, put them next to the missed calls on your phone for the same days, and match the numbers that show up on both lists.
 >
-> If every one got a call back, you've lost a few minutes.
+> All called back? Good.
 >
-> If some didn't, you paid Google for a customer who probably called the next listing.
+> If some never got one, you paid Google for a customer who probably called the next listing.
 >
 > One exception: if your line runs through a press-1 menu, Google says a caller who never presses a key isn't charged.
 >
-> Comment MISSED and I'll send the four steps I use to line the two lists up.
+> Comment MISSED and I'll send the four steps.
 
 ## Angle 2: Under the sink (LinkedIn)
 
 > The phone rings twice while the owner is under a sink. By the time their hands are dry, it's stopped.
 >
-> The callback goes out at 6:40 that night, after the last job, and lands in voicemail.
+> The callback goes out at 6:40 that night, after the last job, and gets voicemail.
 >
-> Nobody at a five-truck shop decides to lose that call. It's what happens when the person who answers the phone is also the person holding the wrench.
+> Nobody decides to lose that call.
 >
-> So how many were there last month? Not a guess. The actual count, during business hours, off your own phone log, with how long each callback took.
+> It's what happens at a five-truck shop when the person who answers the phone is also the person holding the wrench, and nothing in the shop ever counts the calls that rang out.
 >
-> Most owners have never pulled it, because nothing in the shop ever asks for it.
+> So how many were there last month? Not a guess. The count during business hours, off your own phone log, with how long each callback took.
 >
 > Comment COUNT and I'll send how to pull it.
 
@@ -153,7 +153,7 @@ Subject: Your missed-call count
 
 ### Email B (after a booked slot or "send me something"; 68 words)
 
-Subject: Friday 4:30, what to have open
+Subject: What to have open Friday
 
 > [First name],
 >
