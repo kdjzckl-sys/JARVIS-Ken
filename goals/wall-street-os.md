@@ -66,6 +66,32 @@ merge to master, never deploy, never send any email.**
 - [ ] **Postgres parity for new workspaces** - on pg backends a new workspace's org starts empty;
       seed it from the primary org's market rows (same rules as cloneMarketBook) inside one
       transaction. Test against a Neon BRANCH only, never main.
+      **BLOCKED on Kenneth's hands 2026-10-20 (stark):** there is no Neon (or Supabase) project
+      for Wall Street OS at all - `mcp__neon__list_projects` shows Auctus-Portal / Alt-Ego /
+      auctus-portal-verify / WOW Brand Cockpit / Rev Engine, nothing named wall-street-os, and
+      `lib/db/store.ts` confirms `DATABASE_URL`/`WSO_ORG_ID` are never set in this environment -
+      the pg backend has never been run live. This is the exact "Hosting decision" already listed
+      below as Kenneth's hands item 4, not a separate gap.
+      Scoping the fix (so the next pass can move fast once a project exists): the checklist's own
+      framing ("wso_companies.id is a GLOBAL primary key") undersells it - companies, signals,
+      deal_scores, buyers, contacts, AND matches are ALL copied into a secondary org's tables
+      verbatim (by id) via `cloneMarketBook`/`refreshMarketBook` in lib/db/localStore.ts, but
+      every one of those tables in supabase/migrations/0001_wso_init.sql has a PK on the bare id
+      (or, for wso_matches, on (company_id, buyer_id) with no org_id) - so ALL SIX, not just
+      wso_companies, need org_id folded into their primary key and every FK that points at them
+      made composite before a second org can hold its own copy of a primary-org row. A
+      single-table fix would just move the same silent-collision bug one table over.
+      Did not write the migration speculatively: a schema/FK change this wide is exactly the
+      kind of thing this project refuses to "pass" without hitting a real wire (see
+      docs/research notes on silent zeros and false-green gates) - writing it without a Neon
+      branch to run it against would be shipping an unverified ALTER TABLE on a 6-table RLS
+      schema, which is worse than not shipping it.
+      **Needs Kenneth:** provision a Neon (or Supabase) project for wall-street-os and set
+      `DATABASE_URL` + `WSO_ORG_ID` (`.env.local`, gitignored) - or say to use one of the
+      existing Neon projects above. Once that exists, the fix is migration 0008 (composite PKs
+      + FKs on all six tables above) run on a throwaway branch of THAT project, then
+      `PgOriginationStore.refreshMarketBook` rewritten to actually copy rows instead of failing
+      loudly.
 - [ ] **First-run onboarding** - for a workspace with no connectors and no activity, a dismissible
       checklist on /terminal: connect Gmail or Outlook, import a list, invite a teammate, open a
       top-ranked company. State per user, no tracking of anything else.
