@@ -87,3 +87,7 @@ First touch: send the call-ask draft once an address is verified.
 - 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Draft staged in Outlook, NOT sent.
 
 <!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->
+
+## Channel research (2026-10-20)
+
+No verified personal email (first-party sources only, no broker guesses). No address anywhere first-party; mattshumer.com redirects to X @mattshumer_. Use X or the HyperWrite Discord.

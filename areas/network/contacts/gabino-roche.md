@@ -215,3 +215,7 @@ higher rate than to anything else.
 - Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
 
 - 2026-10-20 — Oct 20 E-Club session postponed; E-Club touch staged, NOT sent. (Added by JARVIS on Kenneth's instruction.)
+
+## Channel research (2026-10-20)
+
+No verified personal email (first-party sources only, no broker guesses). No address; saphyre.com/connect is a form. WARM PATH: SHU '98, CES advisory board (2020 appointment), 2023 Stillman Entrepreneur Hall of Fame. Ask Susan Scherreik for the intro.

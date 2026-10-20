@@ -21,7 +21,7 @@ email_source: ""
 email_verified: ""
 email_pattern: ""
 email_pattern_basis: ""
-linkedin: ""
+linkedin: https://www.linkedin.com/in/jotibalani
 phone: ""
 inbox: contact@freshriver.ai
 channel: unspecified
@@ -161,3 +161,7 @@ ask for a 15-minute call in a named week.
 - Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
 
 - 2026-10-20 — Oct 20 E-Club session postponed; E-Club touch staged, NOT sent. (Added by JARVIS on Kenneth's instruction.)
+
+## Channel research (2026-10-20)
+
+No verified personal email (first-party sources only, no broker guesses). No direct address published; contact@ is the only first-party inbox.
