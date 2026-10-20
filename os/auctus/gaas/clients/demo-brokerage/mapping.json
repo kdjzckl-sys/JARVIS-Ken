@@ -1,0 +1,116 @@
+{
+  "_generated_by": "intake.py 2026-10-20",
+  "_model": "re-listing",
+  "_review": "PROPOSED, not confirmed. Every entry below was inferred from column names and values. Read it against the export before the diagnostic runs.",
+  "id_column": "Opportunity ID",
+  "stage_columns": {
+    "Created": "lead",
+    "First Communication": "contacted",
+    "Listing Appointment": "appointment_held",
+    "Listing Agreement Date": "agreement_signed",
+    "Date On Market": "live",
+    "Under Contract": "offer_accepted",
+    "Contingencies Cleared": "contingencies_cleared",
+    "Closing Date": "closed",
+    "Qualified On": "qualified",
+    "Appt Scheduled": "appointment_set",
+    "Lost Date": "lost"
+  },
+  "arm_columns": {
+    "Auto Responder": "speed_to_lead",
+    "ISA Assigned": "ai_qualifier",
+    "Self Scheduled": "direct_booking",
+    "Photos Ordered": "launch_kit",
+    "TC Assigned": "tx_coordinator",
+    "Action Plan": "cadence_enforced"
+  },
+  "cohort_columns": {
+    "Lead Source": "source",
+    "Assigned Agent": "agent",
+    "Office": "office"
+  },
+  "_dayfirst": {
+    "Created": false,
+    "First Communication": false,
+    "Listing Appointment": false,
+    "Listing Agreement Date": false,
+    "Date On Market": false,
+    "Under Contract": false,
+    "Contingencies Cleared": false,
+    "Closing Date": false,
+    "Qualified On": false,
+    "Appt Scheduled": false
+  },
+  "_provenance": {
+    "lead": {
+      "column": "Created",
+      "name_score": 1.0,
+      "dated_rows": 420,
+      "coverage": 1.0,
+      "order_settled": true
+    },
+    "contacted": {
+      "column": "First Communication",
+      "name_score": 1.0,
+      "dated_rows": 250,
+      "coverage": 0.595,
+      "order_settled": true
+    },
+    "appointment_held": {
+      "column": "Listing Appointment",
+      "name_score": 1.0,
+      "dated_rows": 132,
+      "coverage": 0.314,
+      "order_settled": true
+    },
+    "agreement_signed": {
+      "column": "Listing Agreement Date",
+      "name_score": 1.0,
+      "dated_rows": 81,
+      "coverage": 0.193,
+      "order_settled": false
+    },
+    "live": {
+      "column": "Date On Market",
+      "name_score": 1.0,
+      "dated_rows": 77,
+      "coverage": 0.183,
+      "order_settled": true
+    },
+    "offer_accepted": {
+      "column": "Under Contract",
+      "name_score": 1.0,
+      "dated_rows": 60,
+      "coverage": 0.143,
+      "order_settled": true
+    },
+    "contingencies_cleared": {
+      "column": "Contingencies Cleared",
+      "name_score": 1.0,
+      "dated_rows": 56,
+      "coverage": 0.133,
+      "order_settled": true
+    },
+    "closed": {
+      "column": "Closing Date",
+      "name_score": 1.0,
+      "dated_rows": 52,
+      "coverage": 0.124,
+      "order_settled": true
+    },
+    "qualified": {
+      "column": "Qualified On",
+      "name_score": 0.85,
+      "dated_rows": 179,
+      "coverage": 0.426,
+      "order_settled": false
+    },
+    "appointment_set": {
+      "column": "Appt Scheduled",
+      "name_score": 0.85,
+      "dated_rows": 146,
+      "coverage": 0.348,
+      "order_settled": true
+    }
+  }
+}

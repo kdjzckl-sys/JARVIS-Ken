@@ -3,7 +3,7 @@
 > ## ⚠ SYNTHETIC — MECHANISM DEMO, NOT A CASE STUDY
 > Every figure below is generated from seed `20260916`. It describes no real firm, no real engagement and no real result. It exists to show what the diagnostic produces, and it may not be cited as evidence of anything.
 
-*Generated 2026-09-17 from 1796 stage events across 420 opportunities. Every figure below is computed from your own data; nothing is benchmarked against an industry average.*
+*Generated 2026-10-20 from 1796 stage events across 420 opportunities. Every figure below is computed from your own data; nothing is benchmarked against an industry average.*
 
 ## 1. What your cycle actually is
 
@@ -67,7 +67,7 @@ A 50% cut is not demonstrable from this data. The entitlement analysis supports 
 
 ## 5. How you will know it worked
 
-The same survival curve, re-run monthly on the same stage definitions, against the baseline frozen on 2026-09-17. Not a dashboard of activity — the one curve. Three conditions void the result and we will say so unprompted:
+The same survival curve, re-run monthly on the same stage definitions, against the baseline frozen on 2026-10-20. Not a dashboard of activity — the one curve. Three conditions void the result and we will say so unprompted:
 
 1. **Cycle falls because volume fell.** Fewer, better leads shorten a cycle without improving anything. Reported alongside every cycle figure.
 2. **Cycle falls because slow deals were culled.** Killing a stalled deal removes it from the average. Our curve censors rather than drops, which is what makes it immune to this — and we will show you the censoring rate.

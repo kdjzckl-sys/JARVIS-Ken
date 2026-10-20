@@ -1,7 +1,9 @@
-# E-Club follow-ups, 2026-10-19 (drafts only, nothing sent, no Outlook drafts created)
+# E-Club follow-ups, 2026-10-19 (drafts only, nothing sent)
+
+**2026-10-20 update: the Oct 20 session is POSTPONED to a later date (not yet set).** Drafts 1-4 below are rewritten to say so and to offer a call to learn more about the person. The Outlook drafts for the same people were rewritten the same way on 10-20 (30 drafts in the SHU Drafts folder; Rahimi's is a new reply-all draft). The original 10-19 text is in git history.
 
 Open items before sending:
-- McCrea draft contains exactly one slot: [TEAMS LINK]. Create the Teams meeting yourself and paste the link.
+- Rahimi, McCrea, Balkun and Annett all still think tonight is on. Their Outlook drafts are the ones to send first.
 - Roy: confirm the club calendar and room for Nov 16 / Nov 18 before sending.
 - Kahn: address verified first-party (shu.edu profile). Her profile lists her in Philosophy, not privacy/IP, so Couch's referral reason is not confirmed. The draft does not claim a topic.
 - Lowe: address supplied by you (ben1760@gmail.com), not verified independently.
@@ -10,38 +12,39 @@ Open items before sending:
 
 ## 1. Sepehr Rahimi (NJIT GEIR)
 To: reply-all on the existing Rahimi thread (Re: NJIT's Startup AI Assistant, Oct 20)
-Subject: Proposed run-of-show for Tuesday
+Subject: (reply-all keeps the thread subject)
+Status: staged as an Outlook reply-all draft on 10-20.
 
 Body:
 Hi Sepehr,
 
-Here is a proposed flow for Tuesday, October 20 in the Sports Poll room. Change anything you like. At 6:00 I welcome everyone, at 6:10 we start the fireside chat, at 6:40 audience Q&A, and at 7:00 networking until 7:30.
+Thank you for making the time, and sorry for the late note. We've had to push tonight's fireside chat back to a later date, so there's nothing on for this evening. I'll send you the new date as soon as it's set, and I hope you'll still be up for it.
 
-For the chat I'd ask: what should a founder do with AI in week one? Where did it test an idea fastest for you? Where did it mislead you? What would you tell a student with no budget?
+In the meantime, I'd love a quick call to learn more about you and your work with NJIT's founders. Would sometime this week or next work?
 
-Do you need slides, a screen, or a mic? A reply by noon tomorrow would help.
-
+Best,
 Kenneth
 
-Why: fulfills the run-of-show promised in the reply; AV ask has a deadline since the event is tomorrow.
+Why: he's the confirmed fireside guest and never got a reply; he has to hear before 6 PM tonight.
 
 ---
 
 ## 2. McCrea (remote on Teams)
 To: reply on the McCrea thread (RE: From Pirates Pitch judging to Oct 20)
-Subject: Teams link for Tuesday, 6:00 PM
+Subject: (reply keeps the thread subject)
+Status: same text is in the Outlook reply draft, which was never sent.
 
 Body:
 Dear Professor McCrea,
 
-Here is the Teams link for Tuesday, October 20: [TEAMS LINK]. The session starts at 6:00 PM Eastern in the Sports Poll room on our South Orange campus, and the room will be set up so you can see and hear us.
+Thank you for getting back to me, and for agreeing to join over Teams. We've had to push tonight's session back to a later date, so there's no need to join this evening. I'll send the new date and a Teams link once it's set.
 
-Could you join by 5:50 PM so we can check audio before we begin? If the link gives you trouble, reply here and I'll fix it.
+In the meantime, would you be open to a quick call? I'd like to learn more about you and your experience judging Pirates Pitch.
 
 Best,
 Kenneth
 
-Why: closes the "I'll send the start time and a Teams link" promise; one ask (join at 5:50 Tuesday).
+Why: she agreed to join remotely tonight; replaces the Teams-link note.
 
 ---
 
@@ -52,9 +55,9 @@ Subject: Referral from Professor Shokoohyar
 Body:
 Dear Professor Lowe,
 
-I'm Kenneth Lionel, Head of Sponsorship and Partnerships for the Seton Hall Entrepreneurship Club. Professor Shokoohyar suggested I write to you. We run evening sessions for student founders, and our next one is on using AI to build a startup.
+I'm Kenneth Lionel, Head of Sponsorship and Partnerships for the Seton Hall Entrepreneurship Club. Professor Shokoohyar suggested I write to you. We run evening sessions for student founders. Our next one, on using AI to build a startup, has been pushed back to a later date.
 
-I'd like to ask you to speak at a future session. Could we talk for 15 minutes this Thursday, October 22, so I can explain the format?
+I'd like to ask you to speak at a future session. Could we talk for 15 minutes this Thursday, October 22? I'd like to learn more about you and explain the format.
 
 Best,
 Kenneth
@@ -70,14 +73,14 @@ Subject: Referral from Professor Couch
 Body:
 Dear Professor Kahn,
 
-I'm Kenneth Lionel, a Seton Hall student and Head of Sponsorship and Partnerships for the Entrepreneurship Club. Professor Couch suggested I contact you. We host evening sessions for student founders, and we recently ran one on how to use AI to build a startup.
+I'm Kenneth Lionel, a Seton Hall student and Head of Sponsorship and Partnerships for the Entrepreneurship Club. Professor Couch suggested I contact you. We host evening sessions for student founders, and our session on how to use AI to build a startup has been pushed back to a later date.
 
-I'd like to invite you to speak at a future session. Would you have 15 minutes to talk this Friday, October 23, so I can describe what we have in mind?
+I'd like to invite you to speak at a future session. Would you have 15 minutes to talk this Friday, October 23? I'd like to learn more about your work and describe what we have in mind.
 
 Best,
 Kenneth
 
-Why: Couch referred her; first-party address found. "Recently ran" assumes the Oct 20 event has happened by send time; if sending today, change to "are running one this week".
+Why: Couch referred her; first-party address found. Rewritten 10-20 for the postponement (the old "recently ran" line would now be false).
 
 ---
 

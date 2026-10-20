@@ -1,0 +1,462 @@
+{
+  "client": "demo-brokerage",
+  "export": "clients\\demo-brokerage\\rehearsal-export.csv",
+  "model": "re-listing",
+  "intake_at": "2026-10-20",
+  "rows": 420,
+  "columns": 25,
+  "verdict": "USABLE WITH WARNINGS",
+  "blockers": [],
+  "warnings": [
+    "1 stage(s) had more than one candidate -- confirm before the report",
+    "dead deals wired: 'Lost Date' -> 'lost' (343 dated). They are excluded from the cycle figure and counted in conversion, which is the column that proves the cycle was not shortened by dropping hard deals."
+  ],
+  "id_column": "Opportunity ID",
+  "id_name_score": 1.0,
+  "crm_guess": {
+    "pack": "follow-up-boss",
+    "fingerprint_hits": 3,
+    "note": "UNVERIFIED pack -- a hint, never a mapping"
+  },
+  "stages_mapped": {
+    "lead": {
+      "column": "Created",
+      "name_score": 1.0,
+      "dated_rows": 420,
+      "coverage": 1.0
+    },
+    "contacted": {
+      "column": "First Communication",
+      "name_score": 1.0,
+      "dated_rows": 250,
+      "coverage": 0.595
+    },
+    "appointment_held": {
+      "column": "Listing Appointment",
+      "name_score": 1.0,
+      "dated_rows": 132,
+      "coverage": 0.314
+    },
+    "agreement_signed": {
+      "column": "Listing Agreement Date",
+      "name_score": 1.0,
+      "dated_rows": 81,
+      "coverage": 0.193
+    },
+    "live": {
+      "column": "Date On Market",
+      "name_score": 1.0,
+      "dated_rows": 77,
+      "coverage": 0.183
+    },
+    "offer_accepted": {
+      "column": "Under Contract",
+      "name_score": 1.0,
+      "dated_rows": 60,
+      "coverage": 0.143
+    },
+    "contingencies_cleared": {
+      "column": "Contingencies Cleared",
+      "name_score": 1.0,
+      "dated_rows": 56,
+      "coverage": 0.133
+    },
+    "closed": {
+      "column": "Closing Date",
+      "name_score": 1.0,
+      "dated_rows": 52,
+      "coverage": 0.124
+    },
+    "qualified": {
+      "column": "Qualified On",
+      "name_score": 0.85,
+      "dated_rows": 179,
+      "coverage": 0.426
+    },
+    "appointment_set": {
+      "column": "Appt Scheduled",
+      "name_score": 0.85,
+      "dated_rows": 146,
+      "coverage": 0.348
+    }
+  },
+  "stages_usable": [
+    "lead",
+    "contacted",
+    "qualified",
+    "appointment_set",
+    "appointment_held",
+    "agreement_signed",
+    "live",
+    "offer_accepted",
+    "contingencies_cleared",
+    "closed"
+  ],
+  "stages_thin": [],
+  "stages_missing": [],
+  "contested": [
+    {
+      "stage": "contacted",
+      "chosen": {
+        "column": "First Communication",
+        "name_score": 1.0,
+        "dated_rows": 250,
+        "coverage": 0.595
+      },
+      "also_matched": [
+        {
+          "column": "Contacted",
+          "name_score": 1.0,
+          "dated_rows": 83,
+          "coverage": 0.198
+        }
+      ]
+    }
+  ],
+  "entry_stage": "lead",
+  "entry_dated_rows": 420,
+  "span_days": 538,
+  "order_violations": {
+    "checked": 1033,
+    "backwards": 0
+  },
+  "ambiguous_locale_columns": [],
+  "dead_deal_columns": [
+    "Lost Date"
+  ],
+  "lost_stage_column": "Lost Date",
+  "dead_markers_without_dates": [],
+  "unmapped_columns": [
+    "Contacted",
+    "Last Communication",
+    "Closing Price",
+    "_SYNTHETIC"
+  ],
+  "column_sniff": {
+    "Opportunity ID": {
+      "rows": 420,
+      "non_empty": 420,
+      "date_rate": 0.0,
+      "dated_rows": 0,
+      "distinct": 420,
+      "bool_rate": 0.0,
+      "unique_rate": 1.0,
+      "dayfirst": false,
+      "order_settled": false,
+      "min_day": null,
+      "max_day": null
+    },
+    "Created": {
+      "rows": 420,
+      "non_empty": 420,
+      "date_rate": 1.0,
+      "dated_rows": 420,
+      "distinct": 420,
+      "bool_rate": 0.0,
+      "unique_rate": 1.0,
+      "dayfirst": false,
+      "order_settled": true,
+      "min_day": "2025-04-29",
+      "max_day": "2026-10-19"
+    },
+    "First Communication": {
+      "rows": 420,
+      "non_empty": 250,
+      "date_rate": 1.0,
+      "dated_rows": 250,
+      "distinct": 203,
+      "bool_rate": 0.0,
+      "unique_rate": 0.812,
+      "dayfirst": false,
+      "order_settled": true,
+      "min_day": "2025-05-02",
+      "max_day": "2026-10-15"
+    },
+    "Qualified On": {
+      "rows": 420,
+      "non_empty": 179,
+      "date_rate": 1.0,
+      "dated_rows": 179,
+      "distinct": 154,
+      "bool_rate": 0.0,
+      "unique_rate": 0.8603,
+      "dayfirst": false,
+      "order_settled": false,
+      "min_day": "2025-05-08",
+      "max_day": "2026-10-17"
+    },
+    "Appt Scheduled": {
+      "rows": 420,
+      "non_empty": 146,
+      "date_rate": 1.0,
+      "dated_rows": 146,
+      "distinct": 126,
+      "bool_rate": 0.0,
+      "unique_rate": 0.863,
+      "dayfirst": false,
+      "order_settled": true,
+      "min_day": "2025-05-12",
+      "max_day": "2026-10-17"
+    },
+    "Listing Appointment": {
+      "rows": 420,
+      "non_empty": 132,
+      "date_rate": 1.0,
+      "dated_rows": 132,
+      "distinct": 113,
+      "bool_rate": 0.0,
+      "unique_rate": 0.8561,
+      "dayfirst": false,
+      "order_settled": true,
+      "min_day": "2025-05-17",
+      "max_day": "2026-10-17"
+    },
+    "Listing Agreement Date": {
+      "rows": 420,
+      "non_empty": 81,
+      "date_rate": 1.0,
+      "dated_rows": 81,
+      "distinct": 75,
+      "bool_rate": 0.0,
+      "unique_rate": 0.9259,
+      "dayfirst": false,
+      "order_settled": false,
+      "min_day": "2025-06-11",
+      "max_day": "2026-10-15"
+    },
+    "Date On Market": {
+      "rows": 420,
+      "non_empty": 77,
+      "date_rate": 1.0,
+      "dated_rows": 77,
+      "distinct": 69,
+      "bool_rate": 0.0,
+      "unique_rate": 0.8961,
+      "dayfirst": false,
+      "order_settled": true,
+      "min_day": "2025-06-14",
+      "max_day": "2026-10-12"
+    },
+    "Under Contract": {
+      "rows": 420,
+      "non_empty": 60,
+      "date_rate": 1.0,
+      "dated_rows": 60,
+      "distinct": 54,
+      "bool_rate": 0.0,
+      "unique_rate": 0.9,
+      "dayfirst": false,
+      "order_settled": true,
+      "min_day": "2025-07-06",
+      "max_day": "2026-10-16"
+    },
+    "Contingencies Cleared": {
+      "rows": 420,
+      "non_empty": 56,
+      "date_rate": 1.0,
+      "dated_rows": 56,
+      "distinct": 52,
+      "bool_rate": 0.0,
+      "unique_rate": 0.9286,
+      "dayfirst": false,
+      "order_settled": true,
+      "min_day": "2025-07-10",
+      "max_day": "2026-10-15"
+    },
+    "Closing Date": {
+      "rows": 420,
+      "non_empty": 52,
+      "date_rate": 1.0,
+      "dated_rows": 52,
+      "distinct": 48,
+      "bool_rate": 0.0,
+      "unique_rate": 0.9231,
+      "dayfirst": false,
+      "order_settled": true,
+      "min_day": "2025-07-24",
+      "max_day": "2026-10-14"
+    },
+    "Contacted": {
+      "rows": 420,
+      "non_empty": 83,
+      "date_rate": 1.0,
+      "dated_rows": 83,
+      "distinct": 80,
+      "bool_rate": 0.0,
+      "unique_rate": 0.9639,
+      "dayfirst": false,
+      "order_settled": true,
+      "min_day": "2025-05-04",
+      "max_day": "2026-10-15"
+    },
+    "Last Communication": {
+      "rows": 420,
+      "non_empty": 420,
+      "date_rate": 1.0,
+      "dated_rows": 420,
+      "distinct": 309,
+      "bool_rate": 0.0,
+      "unique_rate": 0.7357,
+      "dayfirst": false,
+      "order_settled": true,
+      "min_day": "2025-05-03",
+      "max_day": "2026-11-16"
+    },
+    "Lost Date": {
+      "rows": 420,
+      "non_empty": 343,
+      "date_rate": 1.0,
+      "dated_rows": 343,
+      "distinct": 252,
+      "bool_rate": 0.0,
+      "unique_rate": 0.7347,
+      "dayfirst": false,
+      "order_settled": true,
+      "min_day": "2025-05-02",
+      "max_day": "2026-10-20"
+    },
+    "Closing Price": {
+      "rows": 420,
+      "non_empty": 52,
+      "date_rate": 0.0,
+      "dated_rows": 0,
+      "distinct": 52,
+      "bool_rate": 0.0,
+      "unique_rate": 1.0,
+      "dayfirst": false,
+      "order_settled": false,
+      "min_day": null,
+      "max_day": null
+    },
+    "Lead Source": {
+      "rows": 420,
+      "non_empty": 420,
+      "date_rate": 0.0,
+      "dated_rows": 0,
+      "distinct": 5,
+      "bool_rate": 0.0,
+      "unique_rate": 0.0119,
+      "dayfirst": false,
+      "order_settled": false,
+      "min_day": null,
+      "max_day": null
+    },
+    "Assigned Agent": {
+      "rows": 420,
+      "non_empty": 420,
+      "date_rate": 0.0,
+      "dated_rows": 0,
+      "distinct": 6,
+      "bool_rate": 0.0,
+      "unique_rate": 0.0143,
+      "dayfirst": false,
+      "order_settled": false,
+      "min_day": null,
+      "max_day": null
+    },
+    "Office": {
+      "rows": 420,
+      "non_empty": 420,
+      "date_rate": 0.0,
+      "dated_rows": 0,
+      "distinct": 3,
+      "bool_rate": 0.0,
+      "unique_rate": 0.0071,
+      "dayfirst": false,
+      "order_settled": false,
+      "min_day": null,
+      "max_day": null
+    },
+    "Action Plan": {
+      "rows": 420,
+      "non_empty": 420,
+      "date_rate": 0.0,
+      "dated_rows": 0,
+      "distinct": 2,
+      "bool_rate": 1.0,
+      "unique_rate": 0.0048,
+      "dayfirst": false,
+      "order_settled": false,
+      "min_day": null,
+      "max_day": null
+    },
+    "Auto Responder": {
+      "rows": 420,
+      "non_empty": 420,
+      "date_rate": 0.0,
+      "dated_rows": 0,
+      "distinct": 2,
+      "bool_rate": 1.0,
+      "unique_rate": 0.0048,
+      "dayfirst": false,
+      "order_settled": false,
+      "min_day": null,
+      "max_day": null
+    },
+    "ISA Assigned": {
+      "rows": 420,
+      "non_empty": 420,
+      "date_rate": 0.0,
+      "dated_rows": 0,
+      "distinct": 2,
+      "bool_rate": 1.0,
+      "unique_rate": 0.0048,
+      "dayfirst": false,
+      "order_settled": false,
+      "min_day": null,
+      "max_day": null
+    },
+    "Photos Ordered": {
+      "rows": 420,
+      "non_empty": 420,
+      "date_rate": 0.0,
+      "dated_rows": 0,
+      "distinct": 2,
+      "bool_rate": 1.0,
+      "unique_rate": 0.0048,
+      "dayfirst": false,
+      "order_settled": false,
+      "min_day": null,
+      "max_day": null
+    },
+    "Self Scheduled": {
+      "rows": 420,
+      "non_empty": 420,
+      "date_rate": 0.0,
+      "dated_rows": 0,
+      "distinct": 2,
+      "bool_rate": 1.0,
+      "unique_rate": 0.0048,
+      "dayfirst": false,
+      "order_settled": false,
+      "min_day": null,
+      "max_day": null
+    },
+    "TC Assigned": {
+      "rows": 420,
+      "non_empty": 420,
+      "date_rate": 0.0,
+      "dated_rows": 0,
+      "distinct": 2,
+      "bool_rate": 1.0,
+      "unique_rate": 0.0048,
+      "dayfirst": false,
+      "order_settled": false,
+      "min_day": null,
+      "max_day": null
+    },
+    "_SYNTHETIC": {
+      "rows": 420,
+      "non_empty": 420,
+      "date_rate": 0.0,
+      "dated_rows": 0,
+      "distinct": 1,
+      "bool_rate": 0.0,
+      "unique_rate": 0.0024,
+      "dayfirst": false,
+      "order_settled": false,
+      "min_day": null,
+      "max_day": null
+    }
+  }
+}

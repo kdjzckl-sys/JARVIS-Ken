@@ -1,7 +1,7 @@
 {
   "client": "demo-brokerage",
-  "adapter": "synthetic",
-  "ingested_at": "2026-09-17",
+  "adapter": "csv",
+  "ingested_at": "2026-10-20",
   "events_written": 1796,
   "deals_written": 420,
   "deals_with_2plus_stages": 417,
@@ -19,21 +19,13 @@
     "closed": 52
   },
   "arm_balance": {
+    "speed_to_lead": {
+      "on": 163,
+      "off": 257
+    },
     "ai_qualifier": {
       "on": 183,
       "off": 237
-    },
-    "cadence_enforced": {
-      "on": 197,
-      "off": 223
-    },
-    "ctc_chaser": {
-      "on": 159,
-      "off": 261
-    },
-    "db_reactivation": {
-      "on": 175,
-      "off": 245
     },
     "direct_booking": {
       "on": 180,
@@ -43,29 +35,18 @@
       "on": 154,
       "off": 266
     },
-    "no_show_recovery": {
-      "on": 168,
-      "off": 252
-    },
-    "pre_appt_packet": {
-      "on": 174,
-      "off": 246
-    },
-    "price_monitor": {
-      "on": 174,
-      "off": 246
-    },
-    "speed_to_lead": {
-      "on": 163,
-      "off": 257
-    },
     "tx_coordinator": {
       "on": 162,
       "off": 258
+    },
+    "cadence_enforced": {
+      "on": 197,
+      "off": 223
     }
   },
   "adapter_notes": {
-    "synthetic": true,
-    "seed": 20260916
+    "export": "clients\\demo-brokerage\\rehearsal-export.csv",
+    "rows": 420,
+    "unparsed_date_cells": {}
   }
 }

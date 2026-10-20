@@ -1,16 +1,16 @@
 {
   "client": "demo-brokerage",
   "model": "re-listing",
-  "ran_at": "2026-09-17",
+  "ran_at": "2026-10-20",
   "gates": {
     "min_n_per_arm": 40,
     "min_exits_per_arm": 5,
     "alpha": 0.05
   },
   "tier_counts": {
-    "learning": 5,
+    "learning": 2,
     "measured": 2,
-    "starved": 4
+    "starved": 7
   },
   "quotable_to_client": [
     "ai-qualifier",
@@ -52,13 +52,15 @@
       "exits_needed_total_for_2x": 66,
       "exits_have_total": 250,
       "cohort_imbalance": {
+        "agent": 0.057,
+        "office": 0.044,
         "source": 0.099
       },
       "collinear_with": [],
       "disproof": "Median lead->contacted dwell is already under 1 day. Then the queue is not the problem and this line is free money for nobody.",
-      "updated": "2026-09-17",
+      "updated": "2026-10-20",
       "bh_threshold": 0.00398,
-      "bh_tests_in_family": 7,
+      "bh_tests_in_family": 4,
       "survives_fdr": false
     },
     {
@@ -96,13 +98,15 @@
       "exits_needed_total_for_2x": 66,
       "exits_have_total": 250,
       "cohort_imbalance": {
+        "agent": 0.075,
+        "office": 0.017,
         "source": 0.112
       },
       "collinear_with": [],
       "disproof": "Attempt-count distribution already shows a median of 5+ touches before contact-or-dead. Then cadence is not the gap.",
-      "updated": "2026-09-17",
+      "updated": "2026-10-20",
       "bh_threshold": 0.00398,
-      "bh_tests_in_family": 7,
+      "bh_tests_in_family": 4,
       "survives_fdr": false
     },
     {
@@ -140,13 +144,15 @@
       "exits_needed_total_for_2x": 66,
       "exits_have_total": 179,
       "cohort_imbalance": {
+        "agent": 0.063,
+        "office": 0.071,
         "source": 0.147
       },
       "collinear_with": [],
       "disproof": "Qualified records already carry all three fields inside 24h of contact. Then qualification is not where the days are.",
-      "updated": "2026-09-17",
+      "updated": "2026-10-20",
       "bh_threshold": 0.00398,
-      "bh_tests_in_family": 7,
+      "bh_tests_in_family": 4,
       "survives_fdr": true
     },
     {
@@ -184,13 +190,15 @@
       "exits_needed_total_for_2x": 66,
       "exits_have_total": 146,
       "cohort_imbalance": {
+        "agent": 0.064,
+        "office": 0.074,
         "source": 0.133
       },
       "collinear_with": [],
       "disproof": "Qualified->appointment_set median is already under a day.",
-      "updated": "2026-09-17",
+      "updated": "2026-10-20",
       "bh_threshold": 0.00398,
-      "bh_tests_in_family": 7,
+      "bh_tests_in_family": 4,
       "survives_fdr": true
     },
     {
@@ -200,25 +208,25 @@
       "arm_field": "no_show_recovery",
       "observational": false,
       "association_only": true,
-      "tier": "learning",
-      "why": "gate cleared, p=0.6979 is not below 0.05",
-      "n_on": 57,
-      "exits_on": 51,
-      "n_off": 89,
-      "exits_off": 81,
-      "deals_without_arm_recorded": 0,
-      "central_on_days": 5.0,
-      "central_on_basis": "median",
-      "central_off_days": 5.0,
-      "central_off_basis": "median",
-      "days_removed": 0.0,
+      "tier": "starved",
+      "why": "need >=40 obs and >=5 exits per arm; have on 0/0, off 0/0",
+      "n_on": 0,
+      "exits_on": 0,
+      "n_off": 0,
+      "exits_off": 0,
+      "deals_without_arm_recorded": 146,
+      "central_on_days": null,
+      "central_on_basis": "none",
+      "central_off_days": null,
+      "central_off_basis": "none",
+      "days_removed": null,
       "logrank": {
-        "o_minus_e": 1.972,
-        "var": 25.8086,
-        "z": 0.388,
-        "p": 0.6979,
-        "usable": true,
-        "why": ""
+        "o_minus_e": null,
+        "var": null,
+        "z": null,
+        "p": null,
+        "usable": false,
+        "why": "an arm is empty"
       },
       "stage_removable_days": 2.0,
       "measured_share_of_removable": null,
@@ -226,16 +234,11 @@
       "share_in_use": 0.5,
       "share_basis": "structural",
       "exits_needed_total_for_2x": 66,
-      "exits_have_total": 132,
-      "cohort_imbalance": {
-        "source": 0.123
-      },
+      "exits_have_total": 0,
+      "cohort_imbalance": {},
       "collinear_with": [],
       "disproof": "No-show rate is under 10%. Then the reschedule tail is too thin to matter.",
-      "updated": "2026-09-17",
-      "bh_threshold": 0.00398,
-      "bh_tests_in_family": 7,
-      "survives_fdr": false
+      "updated": "2026-10-20"
     },
     {
       "intervention": "pre-appointment-packet",
@@ -244,25 +247,25 @@
       "arm_field": "pre_appt_packet",
       "observational": false,
       "association_only": true,
-      "tier": "learning",
-      "why": "gate cleared, p=0.80499 is not below 0.05",
-      "n_on": 53,
-      "exits_on": 31,
-      "n_off": 79,
-      "exits_off": 50,
-      "deals_without_arm_recorded": 0,
-      "central_on_days": 13.0,
-      "central_on_basis": "median",
-      "central_off_days": 12.0,
-      "central_off_basis": "median",
-      "days_removed": -1.0,
+      "tier": "starved",
+      "why": "need >=40 obs and >=5 exits per arm; have on 0/0, off 0/0",
+      "n_on": 0,
+      "exits_on": 0,
+      "n_off": 0,
+      "exits_off": 0,
+      "deals_without_arm_recorded": 132,
+      "central_on_days": null,
+      "central_on_basis": "none",
+      "central_off_days": null,
+      "central_off_basis": "none",
+      "days_removed": null,
       "logrank": {
-        "o_minus_e": -1.024,
-        "var": 17.1859,
-        "z": -0.247,
-        "p": 0.80499,
-        "usable": true,
-        "why": ""
+        "o_minus_e": null,
+        "var": null,
+        "z": null,
+        "p": null,
+        "usable": false,
+        "why": "an arm is empty"
       },
       "stage_removable_days": 6.0,
       "measured_share_of_removable": null,
@@ -270,16 +273,11 @@
       "share_in_use": 0.45,
       "share_basis": "structural",
       "exits_needed_total_for_2x": 66,
-      "exits_have_total": 81,
-      "cohort_imbalance": {
-        "source": 0.144
-      },
+      "exits_have_total": 0,
+      "cohort_imbalance": {},
       "collinear_with": [],
       "disproof": "Same-visit signature rate is already high. Then there is no deliberation tail to move.",
-      "updated": "2026-09-17",
-      "bh_threshold": 0.00398,
-      "bh_tests_in_family": 7,
-      "survives_fdr": false
+      "updated": "2026-10-20"
     },
     {
       "intervention": "listing-launch-kit",
@@ -316,11 +314,13 @@
       "exits_needed_total_for_2x": 66,
       "exits_have_total": 77,
       "cohort_imbalance": {
+        "agent": 0.074,
+        "office": 0.167,
         "source": 0.167
       },
       "collinear_with": [],
       "disproof": "Signed->live median is already 2 days or less.",
-      "updated": "2026-09-17"
+      "updated": "2026-10-20"
     },
     {
       "intervention": "price-drift-monitor",
@@ -330,24 +330,24 @@
       "observational": false,
       "association_only": true,
       "tier": "starved",
-      "why": "need >=40 obs and >=5 exits per arm; have on 27/22, off 50/38",
-      "n_on": 27,
-      "exits_on": 22,
-      "n_off": 50,
-      "exits_off": 38,
-      "deals_without_arm_recorded": 0,
-      "central_on_days": 41.0,
-      "central_on_basis": "median",
-      "central_off_days": 39.0,
-      "central_off_basis": "median",
-      "days_removed": -2.0,
+      "why": "need >=40 obs and >=5 exits per arm; have on 0/0, off 0/0",
+      "n_on": 0,
+      "exits_on": 0,
+      "n_off": 0,
+      "exits_off": 0,
+      "deals_without_arm_recorded": 77,
+      "central_on_days": null,
+      "central_on_basis": "none",
+      "central_off_days": null,
+      "central_off_basis": "none",
+      "days_removed": null,
       "logrank": {
-        "o_minus_e": 1.445,
-        "var": 12.9189,
-        "z": 0.402,
-        "p": 0.68762,
-        "usable": true,
-        "why": ""
+        "o_minus_e": null,
+        "var": null,
+        "z": null,
+        "p": null,
+        "usable": false,
+        "why": "an arm is empty"
       },
       "stage_removable_days": 18.0,
       "measured_share_of_removable": null,
@@ -355,13 +355,11 @@
       "share_in_use": 0.25,
       "share_basis": "structural",
       "exits_needed_total_for_2x": 66,
-      "exits_have_total": 60,
-      "cohort_imbalance": {
-        "source": 0.145
-      },
+      "exits_have_total": 0,
+      "cohort_imbalance": {},
       "collinear_with": [],
       "disproof": "Median time from first stale-listing signal to a price change is already inside 10 days.",
-      "updated": "2026-09-17"
+      "updated": "2026-10-20"
     },
     {
       "intervention": "transaction-coordinator",
@@ -398,11 +396,13 @@
       "exits_needed_total_for_2x": 66,
       "exits_have_total": 56,
       "cohort_imbalance": {
+        "agent": 0.158,
+        "office": 0.172,
         "source": 0.139
       },
       "collinear_with": [],
       "disproof": "Under-contract dwell is already within 3 days of the 14-day floor.",
-      "updated": "2026-09-17"
+      "updated": "2026-10-20"
     },
     {
       "intervention": "clear-to-close-chaser",
@@ -412,24 +412,24 @@
       "observational": false,
       "association_only": true,
       "tier": "starved",
-      "why": "need >=40 obs and >=5 exits per arm; have on 21/18, off 35/34",
-      "n_on": 21,
-      "exits_on": 18,
-      "n_off": 35,
-      "exits_off": 34,
-      "deals_without_arm_recorded": 0,
-      "central_on_days": 7.0,
-      "central_on_basis": "median",
-      "central_off_days": 5.0,
-      "central_off_basis": "median",
-      "days_removed": -2.0,
+      "why": "need >=40 obs and >=5 exits per arm; have on 0/0, off 0/0",
+      "n_on": 0,
+      "exits_on": 0,
+      "n_off": 0,
+      "exits_off": 0,
+      "deals_without_arm_recorded": 56,
+      "central_on_days": null,
+      "central_on_basis": "none",
+      "central_off_days": null,
+      "central_off_basis": "none",
+      "days_removed": null,
       "logrank": {
-        "o_minus_e": -1.418,
-        "var": 9.534,
-        "z": -0.459,
-        "p": 0.646,
-        "usable": true,
-        "why": ""
+        "o_minus_e": null,
+        "var": null,
+        "z": null,
+        "p": null,
+        "usable": false,
+        "why": "an arm is empty"
       },
       "stage_removable_days": 2.0,
       "measured_share_of_removable": null,
@@ -437,13 +437,11 @@
       "share_in_use": 0.5,
       "share_basis": "structural",
       "exits_needed_total_for_2x": 66,
-      "exits_have_total": 52,
-      "cohort_imbalance": {
-        "source": 0.171
-      },
+      "exits_have_total": 0,
+      "cohort_imbalance": {},
       "collinear_with": [],
       "disproof": "Cleared->closed dwell is already within 2 days of the 3-day floor.",
-      "updated": "2026-09-17"
+      "updated": "2026-10-20"
     },
     {
       "intervention": "db-reactivation",
@@ -452,25 +450,25 @@
       "arm_field": "db_reactivation",
       "observational": false,
       "association_only": true,
-      "tier": "learning",
-      "why": "gate cleared, p=0.16868 is not below 0.05",
-      "n_on": 175,
-      "exits_on": 110,
-      "n_off": 245,
-      "exits_off": 140,
-      "deals_without_arm_recorded": 0,
-      "central_on_days": 3.0,
-      "central_on_basis": "median",
-      "central_off_days": 4.0,
-      "central_off_basis": "median",
-      "days_removed": 1.0,
+      "tier": "starved",
+      "why": "need >=40 obs and >=5 exits per arm; have on 0/0, off 0/0",
+      "n_on": 0,
+      "exits_on": 0,
+      "n_off": 0,
+      "exits_off": 0,
+      "deals_without_arm_recorded": 420,
+      "central_on_days": null,
+      "central_on_basis": "none",
+      "central_off_days": null,
+      "central_off_basis": "none",
+      "days_removed": null,
       "logrank": {
-        "o_minus_e": 9.842,
-        "var": 51.121,
-        "z": 1.376,
-        "p": 0.16868,
-        "usable": true,
-        "why": ""
+        "o_minus_e": null,
+        "var": null,
+        "z": null,
+        "p": null,
+        "usable": false,
+        "why": "an arm is empty"
       },
       "stage_removable_days": 2.0,
       "measured_share_of_removable": null,
@@ -478,16 +476,11 @@
       "share_in_use": 0.1,
       "share_basis": "structural",
       "exits_needed_total_for_2x": 66,
-      "exits_have_total": 250,
-      "cohort_imbalance": {
-        "source": 0.101
-      },
+      "exits_have_total": 0,
+      "cohort_imbalance": {},
       "collinear_with": [],
       "disproof": "Reactivated contacts show the same lead->signed curve as cold leads. Then they are not warmer, they are just older.",
-      "updated": "2026-09-17",
-      "bh_threshold": 0.00398,
-      "bh_tests_in_family": 7,
-      "survives_fdr": false
+      "updated": "2026-10-20"
     }
   ],
   "history": [
@@ -509,6 +502,18 @@
         "learning": 5,
         "measured": 2,
         "starved": 4
+      },
+      "measured": [
+        "ai-qualifier",
+        "direct-booking"
+      ]
+    },
+    {
+      "ran_at": "2026-10-20",
+      "tier_counts": {
+        "learning": 2,
+        "measured": 2,
+        "starved": 7
       },
       "measured": [
         "ai-qualifier",

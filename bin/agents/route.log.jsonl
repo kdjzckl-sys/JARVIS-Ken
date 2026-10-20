@@ -38,3 +38,4 @@
 {"ts": "2026-10-19T07:16:41", "os": "forge", "seat": "ANVIL", "brief": "inbox/routed/2026-10-19-reels-own-post-scoring.md", "note": "", "from": "JARVIS", "result": "opened"}
 {"ts": "2026-10-19T07:56:10", "os": "auctus", "seat": "TORQUE", "brief": "os/forge/routed/2026-10-19-torque-reels-own-posts.md", "note": "", "from": "ANVIL", "result": "opened"}
 {"ts": "2026-10-19T07:56:20", "os": "altego", "seat": "PRISM", "brief": "os/forge/routed/2026-10-19-prism-reels-own-posts.md", "note": "", "from": "ANVIL", "result": "opened"}
+{"ts": "2026-10-20T11:10:37", "os": "forge", "seat": "ANVIL", "brief": "os/auctus/routed/2026-10-20-propsignal-ready.md", "note": "", "from": "TORQUE", "result": "opened"}
