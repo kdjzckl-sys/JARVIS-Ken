@@ -15,7 +15,7 @@ running on the ladder that is already published:
 
 | Rung | Price | What it is |
 |---|---|---|
-| **Diagnostic** | **$2,500 fixed, one week, credited to the build** | The Cycle Diagnostic. Their CRM export in, `report-client.md` out. |
+| **Diagnostic** | **$2,499 fixed, one week, credited to the build** | The Cycle Diagnostic. Their CRM export in, `report-client.md` out. |
 | **Build** | **from $6,000 fixed** | The interventions the diagnostic selected, built and wired. |
 | **Managed** | **from $2,500/mo, 6-month initial term** | Running them, and re-measuring the curve monthly. |
 
@@ -30,7 +30,7 @@ week of conversations, and the number is computed rather than asserted.
 **The Diagnostic is the product, and the build is the follow-on.** That inverts
 the usual AI-consulting motion, and it solves the specific problem this business
 has: 1,172 sourced firms, 244 contacted, 2 meetings. The constraint is the
-conversation, not the list. A $2,500 fixed-fee week that returns *"your
+conversation, not the list. A $2,499 fixed-fee week that returns *"your
 lead-to-signed cycle is 31 days, 13 of them are removable, here is the survival
 curve of your own deals"* is a materially easier first conversation than
 *"we build AI workflows."*
