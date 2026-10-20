@@ -105,4 +105,5 @@ does not choose this for you.
 
 ## Log
 - 2026-10-20 — Sourced (lane 3, remote FT) and verified first-party on Kalshi's Ashby board API (title "GTM - AI",
-  location Remote, workplaceType Remote, FullTime, published 2026-07-21). Score 78, packet draft
+  location Remote, workplaceType Remote, FullTime, published 2026-07-21). Score 78, packet drafted.
+- 2026-10-20 — reviewer: BLOCKED, fixed. "built 1,100+ packets" -> "built the packaging process behind"; restored "at equal false-alarm cost" on the 18.5-point figure; "two AI companies" and "my own companies" cut to Auctus only; Alt. Ego GTM bullet (no result to show) swapped for the order-book simulator, which answers the posting's liquidity ask. Paid social and an existing AI-Twitter following stay unaddressed: nothing on file supports either.
