@@ -16,3 +16,6 @@
 
 ## Live checks
 L1-L4 and L6 PASS. L5 pending (Yahoo hasn't failed yet). L7 due 10-21. Details are in the audit brief's "Live check results" section.
+
+## UPDATE 2026-10-20 (Kenneth: "get a cleaner alias for the URL")
+**Use https://trading-floor-sim.vercel.app.** It's a project domain, so it follows every future production deploy. trading-floor.vercel.app belongs to someone else. The old -black alias still works, but don't publish it.

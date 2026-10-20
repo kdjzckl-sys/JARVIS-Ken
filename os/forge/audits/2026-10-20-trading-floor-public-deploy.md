@@ -354,3 +354,4 @@ Deployed by Kenneth's approval: `dpl_GqLjkUd2Zs5LZoKLToH73zGFBBbg`, commit 65596
 - **L7 DUE 2026-10-21.** Look at Vercel Usage for /api/market invocations against the request rate.
 
 Modes working at deploy time: Simulated (always), Live (Yahoo answering), Replay (rides quote.bars, which are present). A Yahoo block would drop Live and Replay together.
+- **Alias added 2026-10-20:** trading-floor-sim.vercel.app is a project domain (it follows production). On it, root 200 with HSTS, `?symbol=AAPL` 200, `FOO` 400, and `/_src` 307. trading-floor-black.vercel.app stays attached.
