@@ -50,6 +50,6 @@ Match rule: one order (agent + address + shoot date), one invoice, at the packag
 
 The agent: drafts the invoice (not sent) and gives you one list a day, with the drafts that are ready and each flag with its reason.
 
-You approve: every send, anything billed that wasn't ordered, comps, and whether downloads wait on payment.
+You approve every send and anything billed that wasn't ordered. Whether downloads wait on payment stays your policy.
 
 Which delivery platform do you use? If you want it set up on yours, I do free 20-minute calls Fri and Sat.

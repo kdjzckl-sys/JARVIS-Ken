@@ -48,8 +48,8 @@ Trigger: a service ticket closed with the unit back in service.
 
 Match rule: each ticket gets matched to the building's contract, and the agent suggests covered or billable from the contract terms. One billable ticket, one invoice line, keyed on the ticket number. It flags billable tickets with no invoice by your cutoff, covered tickets that got invoiced anyway, and anything the contract terms leave open.
 
-The agent: drafts the lines per property manager (not sent) with time on site, labor and parts, and gives you one list a day.
+The agent: drafts the billable lines from the ticket, grouped per property manager and not sent. You get one list a day.
 
-You approve: covered vs billable on every flag, and every send.
+You approve: covered vs billable on every flag, and every send. Nothing goes out on its own.
 
-Which dispatch system are your techs on? If you want it set up on yours, I do free 20-minute calls Fri and Sat.
+Which dispatch system are your techs on? If you want it set up on yours, I do free 

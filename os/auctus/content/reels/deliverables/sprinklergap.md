@@ -47,7 +47,7 @@ Trigger: a winterization work order closed in your field app, with the tech's no
 
 Match rule: each work order gets matched to the customer's seasonal agreement, so it bills either per visit or as a draw on a prepaid package. One visit, one invoice or draw. It flags a closed visit with nothing billed by your cutoff, a prepaid customer invoiced twice, and repairs found on site, which become a quote and never an invoice.
 
-The agent: drafts the invoices, draws and repair quotes (none sent) and gives you one list a day.
+The agent: drafts the bills and the repair quotes, sends none of them, and gives you one list a day.
 
 You approve: every send, every repair quote before any work, and any price off the agreement.
 
