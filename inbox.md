@@ -217,6 +217,12 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **jarvis-mcp-vercel: Vercel writes NO-GO (Ultron, 2026-10-19)** — setx VERCEL_ALLOW_WRITE would arm prod promote/rollback/set_env on 10 projects (auctus-portal LIVE) for 32 bypass-mode headless agents; write-gate hook has no onFailure block; set_env can create NODE_OPTIONS/npm_config keys. Do NOT set VERCEL_ALLOW_WRITE until 3 XS/S fixes confirmed. Brief: `JARVIS/wiki/raw/agents/ultron/2026-10-19-jarvis-mcp-vercel.md`
 - [P1] **auto-commit blocked: `jarvis-mcp-vercel/index.mjs` (reserved Windows name, 2026-10-19)** — git cannot index this file; everything else committed. Rename or delete it. Details: `runtime/auto-commit.log`
 - [P1] **BMW HVAC sourcing: 0 leads (WebSearch/WebFetch denied in don't-ask mode, 2026-10-19)** — mercedes HVAC/plumbing brief landed but BMW returned 0 rows; Wed/Thu HVAC dial plan blocked. Fix BMW tool permissions or run BMW manually. Brief: `JARVIS/wiki/raw/agents/mercedes/2026-10-19-nj-hvac-plumbing.md`
+- [P0] **Auctus: physical_address null Day 22 — HPD Lapse PM window closes TODAY** — Chairman (2026-10-20): 397 drafts frozen; set `bin/outbound/gate.config.json` before noon or the chain is permanently dead. Supersedes 10-11 P0. Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md`
+- [P1] **JARVIS: stark 100% error rate (5/5 in 7d) — forge fully down** — Chairman (2026-10-20): midas PERMANENT LOCKOUT needs stark fix; 5 OSes erring live simultaneously (fleet P1 threshold met). Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md`
+- [P1] **Alt. Ego: 13 reels READY on @altdotego, 84-day posting halt, raise window 11 days left (Nov 1)** — Chairman (2026-10-20): post reel #5 today (20 min, no agents); a16z SR008 LOA yes/no needed before raise window closes. Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md`
+- [P1] **JARVIS: Self OS non-negotiables unverifiable 16+ consecutive days (journal dark)** — Chairman (2026-10-20): burnout blind spot on the compass's primary failure mode. Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md`
+- [P1] **Career: Citi EI closes 10-23 (3 days); extro send calendar opens 10-22 (first-ever sends); Bracebridge/NEA 10-16 status unknown** — Chairman (2026-10-20). Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md`
+- [P1] **PropSignal: migration 029 is a no-op — HOLD** — Ultron (2026-10-20): anon EXECUTE on scoring IP is via PUBLIC; migration revokes only anon/authenticated; add `FROM PUBLIC` before applying. Brief: `JARVIS/os/forge/audits/2026-10-20-propsignal-029-gate.md`
 
 ---
 
@@ -321,29 +327,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-13 13:36 -- "Pull it up on my applique. It doesn't for some reason allow me to. I'll try again one more time." (voice fragment; possibly a UI/app issue but no identifiable context)
 [?] 2026-10-16 11:19 -- voice fragment: "That's where it is. Whenever we encounter one of these rational functions, we should kind of do this quick check." (math/lecture fragment; no work intent)
 [?] 2026-10-16 11:51 -- voice fragment: "That's what convergence can always have. That's it when it works. It works beautifully." (ambient math/lecture audio; no work intent)
-[2026-10-19 14:11] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-19T14-01-02.log) (turns=10, cost=$1.8683)
-[2026-10-19 14:23] spotter ran — JARVIS/wiki/raw/agents/spotter/2026-10-19-sureflow-attentionos-lobo-brothers-re-decode.md (turns=14, cost=$1.5203)
-[2026-10-19 16:22] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-19-markets-close.md (turns=21, cost=$1.3146)
-[2026-10-19 17:38] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.9, turns=13, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-19T17-30-59.log)
-[2026-10-19 18:26] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.8165)
-- [2026-10-20 10:36] feed-puller dropped 1 new clipping(s) into the triage queue
-[2026-10-20 10:45] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-10-20-1043.md (turns=19, cost=$1.6756)
-[2026-10-20T10:46:41] [P0] chairman escalation — auctus: physical_address null Day 22 — HPD Lapse PM window closes TODAY. Set bin/outbound/gate.config.json before noon or the chain is permanently dead.  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md
-[2026-10-20T10:46:56] [P1] chairman escalation — jarvis: stark 100% error rate (5/5 in 7d) — forge tooling agent fully down; midas PERMANENT LOCKOUT needs stark fix; 5 OSes erring live simultaneously (fleet P1 threshold met)  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md
-[2026-10-20T10:47:09] [P1] chairman escalation — alt-ego: 13 reels READY on @altdotego, 84-day posting halt, raise window 11 days left (Nov 1) — post reel #5 today (20 min, no agents). Also: a16z SR008 LOA yes/no needed before raise window closes.  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md
-[2026-10-20T10:47:23] [P1] chairman escalation — jarvis: Self OS: non-negotiables unverifiable for 16+ consecutive days (journal dark) — burnout blind spot on the compass's primary failure mode  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md
-[2026-10-20T10:47:24] [P1] chairman escalation — career: Citi EI closes 10-23 (3 days); extro send calendar opens 10-22 (first-ever sends); Bracebridge/NEA 10-16 status unknown  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md
-[2026-10-20 10:48] aston ran — JARVIS/wiki/raw/agents/aston/2026-10-20-nj-hvac-lsa-missed-call.md (turns=23, cost=$1.9106)
-[2026-10-20 10:50] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-19-markets-close.md (turns=18, cost=$1.3587)
-[2026-10-20 10:51] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md (turns=33, cost=$2.5771)
-[2026-10-20T11:41:34] [P1] ultron escalation — propsignal: 029 is a no-op: anon EXECUTE on scoring IP is via PUBLIC; migration revokes only anon/authenticated. HOLD until FROM PUBLIC added.  Brief: JARVIS/os/forge/audits/2026-10-20-propsignal-029-gate.md
-- [2026-10-20 12:22] They're going to create your own pipelines. Wait, is this the one we were talking about? Yeah, the last two. Um, we got a little bit of a... Yeah, that's a big one.
-[2026-10-20 12:59] pirate FAILED — API max_turns: max_turns
-[2026-10-20 13:00] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-20-markets-midday.md (turns=12, cost=$1.3224)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-20)
-[2026-10-20 13:15] chairman SKIPPED — daily budget $2 hit (today: $2.57706435)
-- [2026-10-20 13:19] vision: queue line 'Denial of service in hand-rolled file parsers' was already briefed 10-19 (2026-10-19-parser-dos-zip-bombs-budgets-fanout.md) but never logged/commented and Wire 2 never fired. Backfilled state + queue and dispatched Ultron for it today. Second occurrence (10-16 was the first): the 10-19 run likely died after the save step; check its runner log.
-- [2026-10-20 13:19] Vision→Ultron (Wire 2): multi-tenant-invitation-design applies to auctus (wall-street-os) — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-20-multi-tenant-invitation-design.md
-- [2026-10-20 13:19] Vision→Ultron (Wire 2, backfill): parser-dos-zip-bombs-budgets-fanout applies to auctus, jarvis (wall-street-os import fan-out OOM, 1.4 KB upload) — consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-19-parser-dos-zip-bombs-budgets-fanout.md
-[2026-10-20 13:19] vision FAILED — API max_turns: max_turns
+[?] 2026-10-20 12:22 -- "They're going to create your own pipelines. Wait, is this the one we were talking about? Yeah, the last two. Um, we got a little bit of a... Yeah, that's a big one." (voice fragment; no routable context)
+[2026-10-20 13:32] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-20T13-25-34.log) (turns=11, cost=$1.2071)
