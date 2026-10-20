@@ -1,5 +1,5 @@
 Your radon test cleared. The invoice didn't.
 
-→ @auctussystemsandops (//radongap)
+Comment "radongap" or DM it to @auctussystemsandops and I'll send you the one-page doc: the trigger, the match rule, what the agent does, and what you approve.
 
-#radontesting #homeservices #opsautomation #auctussystems
+#radontesting #homeservices #smallbusinessowner #auctussystems

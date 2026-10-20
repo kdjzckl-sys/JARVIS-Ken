@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Cycle Diagnostic Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0D0D0B;
+    --cream: #ECE7DA;
+    --paper: #F4F0E6;
+    --green: #16B36A;
+    --green-ink: #0B6E40;
+    --rule: #C9C1AE;
+    --muted: #5A564C;
+    --tint: #E2DBC9;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Instrument Sans', 'Segoe UI', Arial, sans-serif;
+    --mono: 'JetBrains Mono', Consolas, monospace;
+  }
+  @page { size: 8.5in 11in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #8E887A; }
+  body { color: var(--ink); font-family: var(--sans); font-size: 9.4pt; line-height: 1.42;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 8.5in; height: 11in; background: var(--cream); margin: 0 auto 0.3in;
+          padding: 0.5in 0.62in 0.42in; display: flex; flex-direction: column;
+          overflow: hidden; position: relative; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media print { html, body { background: var(--cream); } .page { margin: 0; } }
+
+  .runhead { display: flex; justify-content: space-between; font-family: var(--mono);
+             font-size: 6.8pt; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+             border-bottom: 1px solid var(--ink); padding-bottom: 5px; margin-bottom: 14px; }
+  .runhead b { color: var(--ink); font-weight: 500; }
+  .body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .foot { flex: 0 0 auto; display: flex; justify-content: space-between; font-family: var(--mono);
+          font-size: 6.8pt; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 5px; margin-top: 10px; }
+
+  h1 { font-family: var(--serif); font-weight: 500; font-size: 30pt; line-height: 1.04; margin: 4px 0 10px;
+       letter-spacing: -0.01em; }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: 15.5pt; line-height: 1.15; margin: 0 0 6px; }
+  h3 { font-family: var(--sans); font-weight: 600; font-size: 9.6pt; margin: 10px 0 3px; }
+  p { margin: 0 0 6px; }
+  .kicker { font-family: var(--mono); font-size: 7pt; letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--green-ink); margin-bottom: 2px; }
+  .sec { margin-bottom: 12px; }
+  .lede { font-family: var(--serif); font-size: 13.2pt; line-height: 1.32; margin: 0 0 10px; }
+  .lede em { font-style: normal; background: linear-gradient(transparent 62%, rgba(22,179,106,0.35) 62%); }
+  code, .m { font-family: var(--mono); font-size: 0.88em; }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.3pt; line-height: 1.38; }
+
+  .warn { border: 1.5px solid var(--ink); background: var(--paper); padding: 7px 10px; font-size: 8.4pt; line-height: 1.38; }
+  .warn b { font-weight: 600; }
+  .callout { border-left: 3px solid var(--green); background: var(--paper); padding: 6px 10px; margin: 6px 0 8px; font-size: 8.8pt; }
+  .callout.ink { border-left-color: var(--ink); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 8.3pt; line-height: 1.3; margin: 3px 0 6px; }
+  th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 6.9pt; letter-spacing: 0.04em;
+       text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--ink); padding: 3px 5px 3px 0; }
+  td { border-bottom: 1px solid var(--rule); padding: 3px 5px 3px 0; vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.hl td { background: rgba(22,179,106,0.13); }
+  tr.out td { color: var(--muted); }
+  tr.tot td { border-top: 1px solid var(--ink); border-bottom: none; font-weight: 600; }
+  .tag { display: inline-block; font-family: var(--mono); font-size: 6.6pt; padding: 0 4px; border: 1px solid var(--ink);
+         border-radius: 2px; line-height: 1.5; text-transform: uppercase; letter-spacing: 0.03em; }
+  .tag.g { background: var(--green); border-color: var(--green); color: var(--ink); }
+  .tag.o { border-color: var(--muted); color: var(--muted); }
+
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 6px 0 10px; }
+  .stat { border-top: 2px solid var(--ink); padding-top: 4px; }
+  .stat .v { font-family: var(--serif); font-size: 21pt; line-height: 1.05; }
+  .stat .l { font-size: 7.8pt; color: var(--muted); line-height: 1.3; }
+  .stat.g { border-top-color: var(--green); }
+
+  ul { margin: 2px 0 6px; padding-left: 15px; }
+  li { margin-bottom: 2.5px; }
+  ol { margin: 2px 0 6px; padding-left: 17px; }
+
+  .ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 6px 0 8px; border: 1.5px solid var(--ink); }
+  .rung { padding: 7px 9px; border-right: 1px solid var(--ink); font-size: 8.2pt; line-height: 1.35; }
+  .rung:last-child { border-right: none; }
+  .rung .p { font-family: var(--serif); font-size: 14pt; line-height: 1.1; margin: 2px 0 3px; }
+  .rung .k { font-family: var(--mono); font-size: 6.8pt; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .rung.g { background: rgba(22,179,106,0.14); }
+
+  .check { list-style: none; padding-left: 0; margin: 2px 0 6px; }
+  .check li { padding-left: 20px; position: relative; margin-bottom: 4px; }
+  .check li::before { content: ''; position: absolute; left: 0; top: 2px; width: 11px; height: 11px; border: 1.5px solid var(--ink); }
+  .check.done li::before { background: var(--green); border-color: var(--green); }
+  .check.done li::after { content: ''; position: absolute; left: 3.5px; top: 4px; width: 3px; height: 6px;
+                          border: solid var(--ink); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  pre { font-family: var(--mono); font-size: 7.3pt; line-height: 1.45; background: var(--ink); color: var(--cream);
+        padding: 7px 10px; margin: 4px 0 8px; white-space: pre-wrap; }
+  pre .c { color: #9A9482; }
+  .formula { font-family: var(--mono); font-size: 8.6pt; background: var(--paper); border: 1px solid var(--rule);
+             padding: 6px 10px; margin: 4px 0 7px; }
+  svg text { font-family: var(--sans); }
+</style>
+</head>
+<body>
+
+<!-- ============================== PAGE 1 ============================== -->
+<section class="page">
+  <div class="runhead"><span><b>Auctus Systems &amp; Ops</b> · Internal · for Kenneth</span><span>2026-10-20 · not a prospect handout</span></div>
+  <div class="body">
+    <div class="kicker">Real estate · the sales-cycle shortener · internal codename "Tempo"</div>
+    <h1>How the Cycle Diagnostic works</h1>
+    <p class="lede">One sentence: measure how long a brokerage's deals <em>actually</em> take, find the days its <em>own best quarter</em> already proves it can remove, build only against those days, and re-measure the same curve every month.</p>
+
+    <div class="warn"><b>Two rules before you read further.</b> (1) "Tempo" is an internal codename. It is unverified for trademark and domain, so it never goes in front of a prospect. Externally it is <b>the Cycle Diagnostic</b>, which describes the thing and isn't a brand. (2) Every number in the worked example on page 4 comes from a <b>synthetic</b> brokerage generated from seed 20260916. It describes nobody, and it is never quoted as a result, a benchmark or a case study.</div>
+
+    <div class="sec" style="margin-top:12px">
+      <h2>The thesis</h2>
+      <p>A real estate sales cycle isn't slow because the work is slow. It's slow because of <b>dwell</b>, the queue time between pieces of work: a portal lead that lands at 9:40pm and sits until Monday, a qualified seller waiting four days for a calendar to line up, a signed listing waiting on a photographer who's being booked by text. None of that is work, but all of it runs on the clock.</p>
+      <p>So the product never asks anyone to work faster. It removes queue time, and it only claims queue time the firm has <b>already shown it can remove</b> on its own deals. That limit is the whole idea. It's what lets us say a number out loud to a sharp broker and still be right three months later.</p>
+    </div>
+
+    <div class="sec">
+      <h2>The pipeline</h2>
+      <p class="small muted">Seven deterministic Python scripts in <code>os/auctus/gaas/</code>, all standard library. No model, no key, no network and no per-run cost. Entry point: <code>gaas.py run</code>.</p>
+      <svg viewBox="0 0 700 214" width="100%" role="img" aria-label="Pipeline: CRM export, intake, ingest and analyze, learn, plan, report, with seam check underneath">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#0D0D0B"/>
+          </marker>
+        </defs>
+        <!-- boxes -->
+        <g font-size="10.5">
+          <rect x="1" y="8" width="98" height="104" fill="#F4F0E6" stroke="#0D0D0B" stroke-width="1.2"/>
+          <text x="50" y="27" text-anchor="middle" font-weight="600" font-size="11">CRM export</text>
+          <text x="50" y="44" text-anchor="middle" fill="#5A564C" font-size="9">the client's CSV</text>
+          <text x="50" y="62" text-anchor="middle" font-size="9">1 row per deal</text>
+          <text x="50" y="75" text-anchor="middle" font-size="9">1 date column</text>
+          <text x="50" y="88" text-anchor="middle" font-size="9">per stage</text>
+          <text x="50" y="101" text-anchor="middle" font-size="9">+ lost date</text>
+
+          <rect x="121" y="8" width="98" height="104" fill="#16B36A" stroke="#0D0D0B" stroke-width="1.2"/>
+          <text x="170" y="27" text-anchor="middle" font-weight="600" font-size="11">intake.py</text>
+          <text x="170" y="44" text-anchor="middle" font-size="9">the handoff gate</text>
+          <text x="170" y="62" text-anchor="middle" font-size="9">maps columns</text>
+          <text x="170" y="75" text-anchor="middle" font-size="9">to stages, flags</text>
+          <text x="170" y="88" text-anchor="middle" font-size="9">CONTESTED,</text>
+          <text x="170" y="101" text-anchor="middle" font-size="9">or REFUSES</text>
+
+          <rect x="241" y="8" width="98" height="104" fill="#F4F0E6" stroke="#0D0D0B" stroke-width="1.2"/>
+          <text x="290" y="27" text-anchor="middle" font-weight="600" font-size="11">analyze.py</text>
+          <text x="290" y="44" text-anchor="middle" fill="#5A564C" font-size="9">after ingest.py</text>
+          <text x="290" y="62" text-anchor="middle" font-size="9">survival curves</text>
+          <text x="290" y="75" text-anchor="middle" font-size="9">cycle time,</text>
+          <text x="290" y="88" text-anchor="middle" font-size="9">entitlement,</text>
+          <text x="290" y="101" text-anchor="middle" font-size="9">removable days</text>
+
+          <rect x="361" y="8" width="98" height="104" fill="#F4F0E6" stroke="#0D0D0B" stroke-width="1.2"/>
+          <text x="410" y="27" text-anchor="middle" font-weight="600" font-size="11">learn.py</text>
+          <text x="410" y="44" text-anchor="middle" fill="#5A564C" font-size="9">the learning layer</text>
+          <text x="410" y="62" text-anchor="middle" font-size="9">log-rank per</text>
+          <text x="410" y="75" text-anchor="middle" font-size="9">intervention,</text>
+          <text x="410" y="88" text-anchor="middle" font-size="9">FDR control,</text>
+          <text x="410" y="101" text-anchor="middle" font-size="9">evidence tier</text>
+
+          <rect x="481" y="8" width="98" height="104" fill="#F4F0E6" stroke="#0D0D0B" stroke-width="1.2"/>
+          <text x="530" y="27" text-anchor="middle" font-weight="600" font-size="11">plan.py</text>
+          <text x="530" y="44" text-anchor="middle" fill="#5A564C" font-size="9">the three rules</text>
+          <text x="530" y="62" text-anchor="middle" font-size="9">what to build,</text>
+          <text x="530" y="75" text-anchor="middle" font-size="9">days committed,</text>
+          <text x="530" y="88" text-anchor="middle" font-size="9">and the verdict</text>
+          <text x="530" y="101" text-anchor="middle" font-size="9">vs the 50% target</text>
+
+          <rect x="601" y="8" width="98" height="104" fill="#0D0D0B" stroke="#0D0D0B" stroke-width="1.2"/>
+          <text x="650" y="27" text-anchor="middle" font-weight="600" font-size="11" fill="#ECE7DA">report.py</text>
+          <text x="650" y="44" text-anchor="middle" fill="#B9B3A3" font-size="9">two documents</text>
+          <text x="650" y="62" text-anchor="middle" font-size="9" fill="#ECE7DA">report-client.md</text>
+          <text x="650" y="75" text-anchor="middle" font-size="9" fill="#ECE7DA">report-internal.md</text>
+          <text x="650" y="88" text-anchor="middle" font-size="9" fill="#ECE7DA">(read internal</text>
+          <text x="650" y="101" text-anchor="middle" font-size="9" fill="#ECE7DA">first, always)</text>
+        </g>
+        <!-- arrows -->
+        <g stroke="#0D0D0B" stroke-width="1.4" fill="none" marker-end="url(#ah)">
+          <line x1="100" y1="60" x2="119" y2="60"/>
+          <line x1="220" y1="60" x2="239" y2="60"/>
+          <line x1="340" y1="60" x2="359" y2="60"/>
+          <line x1="460" y1="60" x2="479" y2="60"/>
+          <line x1="580" y1="60" x2="599" y2="60"/>
+        </g>
+        <!-- refuse branch -->
+        <line x1="170" y1="113" x2="170" y2="137" stroke="#0D0D0B" stroke-width="1.4" marker-end="url(#ah)"/>
+        <text x="170" y="150" text-anchor="middle" font-size="9" font-weight="600">REFUSE → stop on day one</text>
+        <text x="170" y="162" text-anchor="middle" font-size="8.5" fill="#5A564C">non-zero exit, deposit returned</text>
+        <!-- seam bar -->
+        <rect x="241" y="138" width="458" height="30" fill="none" stroke="#0D0D0B" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="470" y="157" text-anchor="middle" font-size="9.5"><tspan font-weight="600">seam_check.py</tspan> runs last: 10 assertions across every joint, exits non-zero on a break</text>
+        <!-- file labels -->
+        <g font-size="8" fill="#5A564C" font-family="JetBrains Mono, monospace">
+          <text x="170" y="190" text-anchor="middle">mapping.json</text>
+          <text x="170" y="201" text-anchor="middle">intake.json</text>
+          <text x="290" y="190" text-anchor="middle">events.jsonl</text>
+          <text x="290" y="201" text-anchor="middle">analysis.json</text>
+          <text x="410" y="190" text-anchor="middle">effects.json</text>
+          <text x="530" y="190" text-anchor="middle">plan.json</text>
+          <text x="650" y="190" text-anchor="middle">2 × .md</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="cols" style="margin-top:2px">
+      <div>
+        <h3>What it is</h3>
+        <ul class="small">
+          <li>A <b>one-week, fixed-fee measurement</b>: their CRM export goes in and a report with a computed number comes out.</li>
+          <li>The Real Estate version of the existing <b>Response time</b> presentation in <code>bin/sop/presentations.json</code>, run in Build lead mode. It isn't a new pricing ladder.</li>
+          <li>The qualifier for every build that follows. A firm that fails it costs us one week, not one quarter.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What it is not</h3>
+        <ul class="small">
+          <li>Not a promise to halve anything. The demo comes out at 41%, and the planner refuses 50% in so many words.</li>
+          <li>Not a data-cleanup project. If the export can't support a diagnostic, that's the finding and the engagement ends.</li>
+          <li>Not a lead-volume fix. A faster cycle over an empty pipeline just gets to zero faster.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>How the Cycle Diagnostic works · internal</span><span>1 / 6</span></div>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<section class="page">
+  <div class="runhead"><span><b>Instrumenting the cycle</b> · stages, export, intake</span><span>source: cycle-models.json · intake.py · crm-aliases.json</span></div>
+  <div class="body">
+    <div class="sec">
+      <h2>1. The stages: <code style="font-size:0.8em">re-listing</code> model, seller lead to settlement</h2>
+      <p>Each stage has a written definition, a <b>floor</b> (the physical minimum no software can beat) and an <b>external</b> flag that marks a clock run by a lender, title or the market. The <b>headline window</b> is <b>lead → listing agreement signed</b>, the stretch the firm controls end to end, and the only place a reduction gets committed. A <code>re-buyer</code> model runs from lead to buyer agreement on the same logic.</p>
+      <table>
+        <thead><tr><th style="width:21%">Stage</th><th class="n" style="width:7%">Floor</th><th style="width:9%">Clock</th><th>Definition (abridged from the model file)</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>Lead captured</td><td class="n">0d</td><td>firm</td><td>Inquiry in the CRM with a contact method. Clock starts here.</td></tr>
+          <tr class="hl"><td>Two-way contact</td><td class="n">0d</td><td>firm</td><td>The human answered. A voicemail doesn't count, and counting it is the most common way this stage lies.</td></tr>
+          <tr class="hl"><td>Qualified</td><td class="n">0d</td><td>firm</td><td>Motivation, timeline and price expectation recorded: three fields, not a checkbox.</td></tr>
+          <tr class="hl"><td>Appointment on calendar</td><td class="n">1d</td><td>firm</td><td>A dated, confirmed listing appointment.</td></tr>
+          <tr class="hl"><td>Appointment held</td><td class="n">0d</td><td>firm</td><td>Presentation delivered. Held, not booked. A no-show isn't held.</td></tr>
+          <tr class="hl"><td>Listing agreement signed</td><td class="n">1d</td><td>firm</td><td>Executed agreement. <b>End of the headline window.</b></td></tr>
+          <tr class="out"><td>Live on MLS</td><td class="n">0d</td><td>external</td><td>Active listing. The clock here is market absorption and price, not ops.</td></tr>
+          <tr class="out"><td>Under contract</td><td class="n">14d</td><td>external</td><td>Inspection window plus appraisal turnaround. Set by the lender.</td></tr>
+          <tr class="out"><td>Contingencies cleared</td><td class="n">3d</td><td>external</td><td>Clear to close. Doc prep and settlement scheduling.</td></tr>
+          <tr class="out"><td>Closed</td><td class="n">n/a</td><td>terminal</td><td>Settled. <code>lost</code> is the other terminal state.</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted">Dwell "in" a stage means the days from entering it to entering the next one. "Listing agreement signed: 7d" therefore means signature-to-MLS, the launch lag.</p>
+    </div>
+
+    <div class="cols">
+      <div class="sec">
+        <h2>2. What the client hands over</h2>
+        <ul>
+          <li><b>One CSV, one row per opportunity</b>, ideally 24 months.</li>
+          <li><b>A stable unique ID</b> per row (≥98% unique).</li>
+          <li><b>One date column per stage</b> they track. Missing stages are allowed and get reported.</li>
+          <li><b>A lost / archived date.</b> This is mandatory. Without it every dead deal looks still open and no conversion rate can be printed.</li>
+          <li>Optional <b>yes/no columns</b> for things they already do on some deals (auto-responder, ISA assigned, photos ordered). These are the "arms" the learner splits on.</li>
+          <li>Optional <b>cohort columns</b>: lead source, agent, office.</li>
+        </ul>
+        <p class="small">Notes quality doesn't matter. Dates do. To screen an export on a call: <code>intake.py --dry-run</code> gives a verdict in seconds and writes nothing.</p>
+      </div>
+      <div class="sec">
+        <h2>3. What intake checks, and refuses</h2>
+        <p><b>Three rules.</b> A column's <i>name</i> can only propose a stage, and its <i>values</i> have to parse as dates (≥80%) to promote it. When two columns claim one stage, coverage decides and the loser is printed as <b>CONTESTED</b>, never settled silently. A thin export gets <b>REFUSE</b> with a non-zero exit.</p>
+        <p style="margin-bottom:3px"><b>REFUSE triggers</b>:</p>
+        <ul class="small">
+          <li>no unique ID column</li>
+          <li>no column for the entry stage, or under <b>40</b> dated leads</li>
+          <li>fewer than <b>2</b> usable stages (≥25 dated rows each)</li>
+          <li>under <b>180 days</b> of history, so no "best quarter" to compare against</li>
+          <li>no dead-deal column, or one with no dates in it</li>
+        </ul>
+        <p class="small" style="margin-bottom:0"><b>Warnings</b>: thin or missing stages, contested stages, ambiguous d/m vs m/d (decided per column <i>from the data</i>), later stages dated before earlier ones, no arm columns.</p>
+      </div>
+    </div>
+
+    <div class="callout ink">
+      <b>What intake did on today's rehearsal export</b> (420 rows × 25 columns, synthetic). It mapped all 10 stages, 6 arms and 3 cohorts, and wired <code>Lost Date</code> to <code>lost</code> (343 dated). It flagged <b>CONTESTED contacted</b>: <code>First Communication</code> (250 dated, 60% coverage) beat <code>Contacted</code> (83 dated, 20%). It left the traps unmapped: <code>Last Communication</code>, a recency date that is not a stage, and <code>Closing Price</code>, a money column named like a stage with 0 of 52 values parsing as dates. It checked 1,033 stage pairs and found 0 running backwards over a 538-day span. It guessed the CRM as Follow Up Boss, labelled UNVERIFIED as a hint only. Verdict: <b>USABLE WITH WARNINGS</b>.
+      <br><span class="small muted">The one call the chain can't check for you is the CONTESTED line. Ask the client which column their agents actually fill in before the report runs.</span>
+    </div>
+  </div>
+  <div class="foot"><span>How the Cycle Diagnostic works · internal</span><span>2 / 6</span></div>
+</section>
+
+<!-- ============================== PAGE 3 ============================== -->
+<section class="page">
+  <div class="runhead"><span><b>The maths in plain English</b> · survival, entitlement, log-rank</span><span>source: _lib.py · analyze.py · learn.py · plan.py</span></div>
+  <div class="body">
+    <div class="sec">
+      <h2>1. Survival curves (Kaplan-Meier): why we never use "average days to close"</h2>
+      <p>The usual way to report cycle time is to average the deals that finished. That silently drops every deal still open, and the open ones are the slow ones, so the number always comes out too fast. Kaplan-Meier fixes this. Picture all the deals that entered a stage. Each day, ask what fraction are <i>still sitting in it</i>. A deal that's still open today counts as "at least this many days" until the day we stop watching it (that's <b>censoring</b>) and then leaves the count without being treated as a finish. The curve starts at 100% and steps down every time a deal moves on.</p>
+      <ul>
+        <li><b>Median</b> (the number we quote): the day the curve crosses 50%. Half the deals have moved on by then.</li>
+        <li><b>Best quartile (p25)</b>: the day the curve crosses 75%. The fastest quarter of deals have moved on by then. This is the firm's own proof of what's possible.</li>
+        <li>If the curve never reaches 50%, the engine reports a restricted mean instead. If more than half the deals are <i>still</i> in the stage at the horizon, the stage is marked <b>not usable for a claim</b>. On Auctus's own pipeline that is exactly what happened: 1,169 of 1,172 firms never left their first stage, so the verdict was NO BASELINE.</li>
+        <li><b>Dead deals.</b> Inside a stage, a deal that died is censored at the day it died (it sat there at least that long). Across the whole window, dead deals are <b>dropped</b>, and the conversion rate is <b>printed beside the cycle time, always</b>. The cheapest way to "shorten" a cycle is to kill the slow deals, and this keeps that visible.</li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <h2>2. Entitlement: "the days your own best quartile proves removable"</h2>
+      <div class="formula">entitlement = max( best-quartile dwell, physical floor )<br>removable &nbsp;&nbsp;= median dwell − entitlement &nbsp;&nbsp;(never below 0)</div>
+      <p>If your fastest quarter of listings reaches two-way contact in 3 days and your median takes 6, three days are removable, and you proved it yourself. If your best quartile is as slow as your median, the stage isn't slack. It's capacity, and software won't fix it. If the best quartile hasn't been observed yet, there's <b>no entitlement and no claim</b>. Thin data shrinks the claim and never inflates it. Nobody gets sold a day their operation has never once hit.</p>
+      <p class="small muted">One trap: adding up the per-stage medians does not give the median of the whole window. The stage table shows <i>where</i> the days are, and the window median is the number to quote.</p>
+    </div>
+
+    <div class="cols">
+      <div class="sec">
+        <h2>3. Log-rank: did the thing actually help?</h2>
+        <p>For each intervention, the learner splits a stage's deals into two arms: deals where the firm already did it (auto-responder on, ISA assigned) and deals where it didn't. It draws a survival curve for each arm. The <b>log-rank test</b> asks whether the two curves are further apart than chance would produce, and its p-value is that probability.</p>
+        <p style="margin-bottom:3px">To be tiered <span class="tag g">measured</span>, the only tier a client ever sees as a result, an intervention needs:</p>
+        <ul class="small">
+          <li>≥40 deals <b>and</b> ≥5 exits in <b>both</b> arms, otherwise <span class="tag o">starved</span></li>
+          <li>p &lt; 0.05 with the ON arm faster, otherwise <span class="tag o">learning</span></li>
+          <li>survival of <b>Benjamini-Hochberg</b> across every test in the run. Testing eleven things at 5% produces about half a false positive per run by chance, and this is the correction for that.</li>
+          <li>an arm that isn't the same variable as a cohort, otherwise <span class="tag">confounded</span></li>
+        </ul>
+        <p class="small">None of it is randomised, because firms chose which deals got the treatment. Every effect is labelled <i>association only</i>, and cohort imbalance between the arms is printed.</p>
+      </div>
+      <div class="sec">
+        <h2>4. The planner's three rules</h2>
+        <ol>
+          <li><b>Cap at removable.</b> No intervention can claim more days than its stage has removable, whatever the learner measured.</li>
+          <li><b>One budget per stage.</b> Interventions on the same stage share it, and their shares are scaled to add up to ≤100%. Ten tools each claiming 20% of the same stage is the most common lie in an ops proposal.</li>
+          <li><b>External days are never committed.</b> Lender, title and market days get reported and worked on, but they stay out of the SLA.</li>
+        </ol>
+        <p>Each intervention claims <i>share × removable</i>. The share is the measured one when it exists and the catalog's prior when it doesn't (<code>interventions.json</code>). The planner ranks them by <b>days bought per build-day</b>, adds them until the 50% target is met or the in-window list runs out, then returns a verdict: <b>REACHABLE</b>, <b>PARTIAL</b> or <b>NO BASELINE</b>.</p>
+        <p class="small muted">Measured days and prior days are reported as separate figures and never added together in a proposal.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>How the Cycle Diagnostic works · internal</span><span>3 / 6</span></div>
+</section>
+
+<!-- ============================== PAGE 4 ============================== -->
+<section class="page">
+  <div class="runhead"><span><b>Worked example</b> · today's rehearsal, synthetic brokerage</span><span>seed 20260916 · run 2026-10-20 · clients/demo-brokerage/</span></div>
+  <div class="body">
+    <div class="warn" style="margin-bottom:8px"><b>SYNTHETIC.</b> 420 generated opportunities across ~18 months. It describes no firm and is no result. It exists to show what the machine produces. Every figure below comes straight from today's <code>analysis.json</code>, <code>effects.json</code> and <code>plan.json</code>, and today's run matches the 2026-09-17 run to the decimal: 31.0d baseline, 12.6d committed, 18.4d projected.</div>
+
+    <div class="stat-row">
+      <div class="stat"><div class="v">31d</div><div class="l">median, lead → signed<br>(best quartile 23d · p75 44d)</div></div>
+      <div class="stat"><div class="v">20%</div><div class="l">conversion of decided deals<br>81 signed / 326 died first</div></div>
+      <div class="stat g"><div class="v">12.6d</div><div class="l">committed reduction<br>5.0d measured · 7.6d priors</div></div>
+      <div class="stat g"><div class="v">41%</div><div class="l">31d → 18.4d (40.8%)<br>verdict <b>PARTIAL</b>: 50% refused</div></div>
+    </div>
+
+    <div class="cols" style="grid-template-columns: 1.02fr 1fr; gap:14px">
+      <div>
+        <h3 style="margin-top:0">Where the days sit (analyze.py)</h3>
+        <table>
+          <thead><tr><th>Stage dwell</th><th class="n">Median</th><th class="n">Best qtr</th><th class="n">Removable</th></tr></thead>
+          <tbody>
+            <tr><td>Lead → contact</td><td class="n">4d</td><td class="n">2d</td><td class="n">2d</td></tr>
+            <tr><td>Contact → qualified</td><td class="n">6d</td><td class="n">3d</td><td class="n">3d</td></tr>
+            <tr><td>Qualified → appt set</td><td class="n">4d</td><td class="n">2d</td><td class="n">2d</td></tr>
+            <tr><td>Appt set → held</td><td class="n">5d</td><td class="n">3d</td><td class="n">2d</td></tr>
+            <tr class="hl"><td>Held → signed</td><td class="n">12d</td><td class="n">6d</td><td class="n"><b>6d</b></td></tr>
+            <tr><td>Signed → live (launch lag)</td><td class="n">7d</td><td class="n">4d</td><td class="n">3d</td></tr>
+            <tr class="tot"><td>In-window total</td><td class="n">38d*</td><td class="n"></td><td class="n">18d</td></tr>
+            <tr class="out"><td>Live → under contract <span class="tag o">ext</span></td><td class="n">39d</td><td class="n">21d</td><td class="n">18d</td></tr>
+            <tr class="out"><td>Contract → cleared <span class="tag o">ext</span></td><td class="n">17d</td><td class="n">14d†</td><td class="n">3d</td></tr>
+            <tr class="out"><td>Cleared → closed <span class="tag o">ext</span></td><td class="n">6d</td><td class="n">4d</td><td class="n">2d</td></tr>
+          </tbody>
+        </table>
+        <p class="small muted">* Sum of stage medians (38d) isn't the window median (31d). Headroom is 18 / 38 = 47%. † Floored at the 14-day lender floor (raw p25 was 5d). The 94 in-window deals are 81 signed plus 13 still in flight (13.8% censored). 326 that died before signing are dropped from the curve and counted in conversion.</p>
+      </div>
+      <div>
+        <h3 style="margin-top:0">What the planner committed (plan.py)</h3>
+        <table>
+          <thead><tr><th>Intervention → stage</th><th class="n">Days</th><th class="n">Build</th><th>Tier</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td>Book in first conversation → qualified</td><td class="n">2.0</td><td class="n">2d</td><td><span class="tag g">measured</span></td></tr>
+            <tr class="hl"><td>Conversational qualifier → contact</td><td class="n">3.0</td><td class="n">5d</td><td><span class="tag g">measured</span></td></tr>
+            <tr><td>No-show recovery → appt set</td><td class="n">1.0</td><td class="n">2d</td><td><span class="tag o">prior</span></td></tr>
+            <tr><td>Pre-appt CMA + net sheet → held</td><td class="n">2.7</td><td class="n">6d</td><td><span class="tag o">prior</span></td></tr>
+            <tr><td>Day-of-signing launch kit → signed</td><td class="n">1.95</td><td class="n">5d</td><td><span class="tag o">prior</span></td></tr>
+            <tr><td>Instant first touch → lead</td><td class="n">1.2</td><td class="n">4d</td><td><span class="tag o">prior</span></td></tr>
+            <tr><td>Multi-touch cadence → lead</td><td class="n">0.6</td><td class="n">3d</td><td><span class="tag o">prior</span></td></tr>
+            <tr><td>Database reactivation → lead</td><td class="n">0.2</td><td class="n">3d</td><td><span class="tag o">prior</span></td></tr>
+            <tr class="tot"><td>Committed (internal only)</td><td class="n">12.6</td><td class="n">30d</td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="small muted">The catalog prices the run cost at $710/mo (summed from <code>interventions.json</code>, unvalidated). Three external-stage items were left out as outside the window: price-drift monitor, clear-to-close chaser and transaction coordinator.</p>
+      </div>
+    </div>
+
+    <h3>Five things this run shows that the headline number doesn't</h3>
+    <ol class="small" style="margin-bottom:4px">
+      <li><b>The cap holds.</b> The conversational qualifier <i>measured</i> 7 days faster (ON arm 3d vs OFF arm 10d, p &lt; 0.001), but its stage has only 3 removable days, so the plan claims 3. Rule 1 in action.</li>
+      <li><b>Significant isn't the same as measured.</b> The launch kit showed a 5-day gap at p = 0.001, but the ON arm had only 27 deals, under the 40-deal gate. It stays <span class="tag o">starved</span> and the plan uses the 65% prior instead: 1.95 of 3 removable days.</li>
+      <li><b>The learner misses rather than invents.</b> The generator planted five real effects. Two surfaced as measured, both genuine. Speed-to-lead was planted at −35% and came back <span class="tag o">learning</span> (p = 0.165). The one planted dud in the export, an enforced cadence, came back p = 0.349. <b>Zero false positives.</b> Benjamini-Hochberg ran over 4 tests with a threshold of 0.00398, and both measured effects survived it.</li>
+      <li><b>The biggest block is outside the window.</b> Live → contract has 18 removable days, the largest in the model, but that's market absorption. It gets reported and never committed.</li>
+      <li><b>Inside the window, the biggest block is held → signed (6d), not the launch lag (3d).</b> The call sheet's Q4 says the launch lag is "the single largest removable block in the acquisition window" on this dataset. Today's run says it isn't. That line needs fixing before anyone uses it on a call.</li>
+    </ol>
+  </div>
+  <div class="foot"><span>How the Cycle Diagnostic works · internal</span><span>4 / 6</span></div>
+</section>
+
+<!-- ============================== PAGE 5 ============================== -->
+<section class="page">
+  <div class="runhead"><span><b>What the client gets · how it's sold</b></span><span>source: report.py · OFFER.md · call-sheet.md · bin/sop/presentations.json</span></div>
+  <div class="body">
+    <div class="sec">
+      <h2>What the client gets: <code style="font-size:0.78em">report-client.md</code>, five sections</h2>
+      <div class="cols3">
+        <div class="small"><b>1. What your cycle actually is.</b> The window median and the conversion rate, always quoted together, plus how many deals were in flight and how they were counted.<br><br><b>2. Where the days sit.</b> Per stage: their median, their own best quartile, removable days, and whose clock it is.</div>
+        <div class="small"><b>3. What we would build.</b> Each intervention with the stage it targets, projected days and an evidence label. Anything not <span class="tag g">measured</span> is printed as <i>"projected — structural estimate, not yet measured"</i>. The report enforces that by tier, not by discipline.<br><br><b>4. The number.</b> Today, committed, projected and the verdict, with measured days and prior days split out.</div>
+        <div class="small"><b>5. How you'll know it worked.</b> The same curve re-run monthly against a baseline and stage definitions <b>frozen on day one</b>, plus three conditions that void the result, stated up front: volume fell, slow deals got culled, or definitions drifted.<br><br>They keep it whether they buy or not. The internal report (arms, learner table, cohort imbalance, items left out) stays with us.</div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>How it's sold: the ladder</h2>
+      <div class="ladder">
+        <div class="rung"><div class="k">Step 0 · qualify</div><div class="p">Free 20-min call</div>The call sheet's four questions in order. Any red answer ends the call politely. No percentage and no product name.</div>
+        <div class="rung g"><div class="k">Step 1 · the product</div><div class="p">$2,499 Diagnostic</div>One week, fixed fee, credited against the Build. 24-month export in, client report out. Price said once on the call and never quoted upward. Off the site since 10-17.</div>
+        <div class="rung"><div class="k">Step 2 · scoped</div><div class="p">Build</div>The interventions the Diagnostic selected, built and wired. <span class="muted">OFFER.md draft: "from $6,000 fixed". Not ratified.</span></div>
+        <div class="rung"><div class="k">Step 3 · recurring</div><div class="p">Managed</div>We run the interventions and re-measure the curve monthly. <span class="muted">OFFER.md draft: "from $2,500/mo, 6-month term". Not ratified.</span></div>
+      </div>
+      <p class="small muted">The Diagnostic price is $2,499 per <code>presentations.json</code> (set 2026-10-13). <b>OFFER.md still says $2,500 and is stale.</b> Internal docs can show prices. The site shows none.</p>
+    </div>
+
+    <div class="cols">
+      <div class="sec">
+        <h3 style="margin-top:0">The free call: four questions (call-sheet.md)</h3>
+        <ol class="small">
+          <li><i>"What's in your CRM the day a lead comes in, and can you export it with dates?"</i> Spreadsheet or "in my head" ends it.</li>
+          <li><i>"Roughly how many opportunities did you open last year?"</i> Under ~40 ends it. 40–100: warn them now that the result may be "not enough data".</li>
+          <li><i>"When a portal lead comes in at 9pm on a Saturday, what happens?"</i> You're listening for "Monday". Then say nothing for a beat.</li>
+          <li><i>"Between a seller signing and the listing going live, how many days?"</i> Nothing in that gap is waiting on a counterparty.</li>
+        </ol>
+        <p class="small">The close: <i>"One week, $2,499 fixed … If the answer is that there isn't much there, I'll tell you that and you'll have paid $2,499 to stop wondering."</i> Offering the null result out loud is the differentiator.</p>
+      </div>
+      <div class="sec">
+        <h3 style="margin-top:0">Who it's for, and the proof stance</h3>
+        <p class="small"><b>For:</b> residential brokerages and teams in NJ/NY with 5–60 agents, a CRM they actually use, roughly 100+ opportunities a year, and an owner-operator who can sign. <b>Not for:</b> solo agents, weekly-updated spreadsheets, or anyone whose real problem is lead volume.</p>
+        <p class="small"><b>Volume is the hidden gate.</b> 433 of 488 RE records in the book carry no size signal (89%), so Q2 is doing real work. 61% of the pipeline is RE brokerage, and a good share will fail it. That's fine: the Diagnostic is the qualifier.</p>
+        <p class="small"><b>Proof:</b> we have no client results, and we say so first. Then we run the engine live on the synthetic brokerage, banner on, as a demonstration of method and never described as a client. Lead with the anti-cherry-picking answer when the prospect is sophisticated: conversion is printed beside the cycle, open deals are counted at least at their current age, and definitions are frozen on day one.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Performance kicker</b> (OFFER.md §4): a quarterly fee on verified cycle-days removed against the frozen baseline, counting <span class="tag g">measured</span> effects only, and void if conversion fell. <b>Don't offer it on engagement one.</b> A fee on a metric we define and measure ourselves is a conflict until a baseline exists that we didn't also design.
+    </div>
+  </div>
+  <div class="foot"><span>How the Cycle Diagnostic works · internal</span><span>5 / 6</span></div>
+</section>
+
+<!-- ============================== PAGE 6 ============================== -->
+<section class="page">
+  <div class="runhead"><span><b>Honest limits · to be up and running</b></span><span>status as of 2026-10-20 · zero clients · no scheduled task</span></div>
+  <div class="body">
+    <div class="sec">
+      <h2>The honest limits</h2>
+      <ul>
+        <li><b>Halving isn't supportable as a promise.</b> The validation dataset comes out at <b>41%</b> and the planner refuses 50%: <i>"Selling the difference means selling days the operation has never once hit."</i> A firm with a bad launch lag and no speed-to-lead might get there, but that is a finding, not a pitch. Never quote any percentage before seeing their timestamps.</li>
+        <li><b>Only <span class="tag g">measured</span> reaches a client as a result.</b> Priors show up as projections with a build attached. In the demo, 7.6 of the 12.6 committed days are priors, and they stay labelled that way.</li>
+        <li><b>It's association, not causation.</b> Nothing is randomised. A firm that turned on an auto-responder for its referral leads isn't a controlled trial, so cohort imbalance gets printed and judged.</li>
+        <li><b>NO BASELINE is a real outcome.</b> It's what Auctus's own pipeline returns. The first version of this engine reported a 62% cut on a 364-day "cycle" that was really the observation horizon, which is why the usability gate exists. Don't trust the next clean green without reading the internal report.</li>
+        <li><b>The CONTESTED stage is a human judgement.</b> Map a first-touch stage to a recency column and every gate still passes while the number measures nothing.</li>
+        <li><b>Client data is Class A, third-party PII</b>, a category this stack hasn't held before. <b>Ultron audits <code>clients/</code> handling before the first real export lands.</b> The engine needs no model, so the data never has to leave the box.</li>
+        <li><b>The name "Tempo" is unverified for trademark and domain.</b> The "Keel" lesson already cost us once. Externally it's "the Cycle Diagnostic".</li>
+      </ul>
+    </div>
+
+    <div class="cols" style="gap:18px">
+      <div class="sec">
+        <h2>Done</h2>
+        <ul class="check done small">
+          <li>Engine built 2026-09-16: intake, ingest, analyze, learn, plan, report, seam check.</li>
+          <li><b>53 of 53 adversarial tests pass</b> (run today).</li>
+          <li><b>Full handoff rehearsed today on demo data</b>: <code>demo.py --as-export</code>, then <code>intake.py</code> (USABLE WITH WARNINGS), then <code>gaas.py run --adapter csv</code>. Exit 0, seam check 10 ok / 1 warn / 0 fail. The warning is expected: 5 catalog arms this CRM doesn't carry.</li>
+          <li>Result reproduces the 09-17 run exactly: 31d → 18.4d, 41%, PARTIAL.</li>
+          <li>Call sheet, positioning draft and objection handling written.</li>
+          <li><code>presentations.json</code> carries the live demo as an available proof block. Diagnostic price set at $2,499.</li>
+        </ul>
+      </div>
+      <div class="sec">
+        <h2>Still Kenneth's</h2>
+        <ul class="check small">
+          <li><b>Ultron audit</b> of <code>clients/</code> handling. This blocks step 2.</li>
+          <li><b>First real CRM export.</b> A 24-month CSV from one brokerage. Screen it with <code>--dry-run</code> on the call, then settle any CONTESTED stage with them.</li>
+          <li><b>A talk track</b> for the 20-minute call and the live demo walkthrough. The call sheet qualifies, and POSITIONING §4 handles objections, but nothing yet scripts the demo itself.</li>
+          <li><b>Ratify</b> the positioning (Response time / Build), and decide whether "41%" appears in any site copy or gets cut.</li>
+          <li><b>Ratify</b> Build and Managed pricing, and decide on the kicker (recommendation: not on engagement one).</li>
+          <li><b>Fix two stale lines:</b> OFFER.md's $2,500 should read $2,499, and call-sheet Q4's "largest removable block" claim (see page 4).</li>
+          <li><b>Name:</b> clear trademark and domain for "Tempo", or keep it internal for good.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:2px">The commands (from <code>os/auctus/gaas/</code>)</h3>
+<pre><span class="c"># on the call, as soon as an export lands: verdict in seconds, writes nothing</span>
+python intake.py --client &lt;id&gt; --file export.csv --dry-run
+<span class="c"># the engagement: map, then run the chain. Read report-internal.md before report-client.md</span>
+python intake.py --client &lt;id&gt; --file export.csv
+python gaas.py run --client &lt;id&gt; --adapter csv --model re-listing --file export.csv
+<span class="c"># the demo, banner-stamped SYNTHETIC: demonstrates the method, never cited as a result</span>
+python gaas.py run --client demo-brokerage --adapter synthetic --model re-listing</pre>
+  </div>
+  <div class="foot"><span>How the Cycle Diagnostic works · internal</span><span>6 / 6</span></div>
+</section>
+
+</body>
+</html>

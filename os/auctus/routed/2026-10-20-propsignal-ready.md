@@ -17,4 +17,8 @@ Date: 2026-10-20. From: TORQUE (auctus), on Kenneth's instruction. PropSignal is
 - Known (TORQUE memory + kernel memory): repo C:\Users\lionelke\Downloads\Prop-Signal-AI; Supabase project ctfyjzubcfxqomfndkhc; service_role key absent locally so /discovery/* returns 503; enrich() has 0 prod call sites; mls_sweep capped at 10/run, 45/30d.
 - Unknown: who the "2 people" are; whether there is a paying or trial user today; deadline (Kenneth said "today" for the whole list).
 
+## ADDENDUM 2026-10-20 (Kenneth answered TORQUE)
+
+"10 leads for 2 people" = **PropSignal leads, 2 users.** Item 3 is confirmed in scope: 10 high-quality distress leads that can close fast, for EACH of two users (20 total), from the live engine, score breakdown per lead. Who the two users are is still unknown; ask Kenneth in your seat.
+
 Nothing external is sent. Report back to TORQUE at os/auctus/routed/ or via message.
