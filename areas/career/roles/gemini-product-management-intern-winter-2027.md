@@ -21,7 +21,7 @@ lead_urls: []
 crm_link: ""
 packet: drafted
 cv_variant: "AI FOUNDER"
-ats: ""
+ats: "pass (2026-10-20)"
 reviewed: ""
 sourced: 2026-10-20
 applied: ""

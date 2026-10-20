@@ -21,7 +21,7 @@ lead_urls:
   - https://jpmc.recsolu.com/app/collect/event/PmuqzKf0GsBN1KG_vpKrBA
 crm_link: "areas/network/contacts/sarah-hart.md"
 packet: none
-cv_variant: "S&T"
+cv_variant: "S&T"                  # set by hand 10-20: cv_route read "Investment Banking" in the title and routed IB; this is the Markets track (S&T-only rule), so S&T
 ats: "pass (2026-10-20, S&T PDF hard checks)"
 reviewed: ""
 sourced: 2026-10-20
