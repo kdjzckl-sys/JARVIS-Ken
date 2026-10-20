@@ -355,3 +355,164 @@ Deployed by Kenneth's approval: `dpl_GqLjkUd2Zs5LZoKLToH73zGFBBbg`, commit 65596
 
 Modes working at deploy time: Simulated (always), Live (Yahoo answering), Replay (rides quote.bars, which are present). A Yahoo block would drop Live and Replay together.
 - **Alias added 2026-10-20:** trading-floor-sim.vercel.app is a project domain (it follows production). On it, root 200 with HSTS, `?symbol=AAPL` 200, `FOO` 400, and `/_src` 307. trading-floor-black.vercel.app stays attached.
+
+## Re-gate 2026-10-20 (diff 6559621..f39bef2)
+
+**Verdict: SHIP f39bef2 for the production redeploy.** There are no new P0, P1
+or P2 findings. P2-1, P2-2 and P2-3 are closed in code. They close in
+production once f39bef2 is live and R1-R5 below pass. P2-4 (Yahoo terms) is
+unchanged and stays Kenneth's call.
+
+**What I checked myself, not taken from stark's report.** The diff is 3
+commits and 7 files: two route handlers, `lib/engine/quote.ts`, two test files,
+`package.json` and `package-lock.json`. Nothing else moves, so `git archive
+f39bef2` ships the same file set as before plus the edits. vitest: 17 files,
+**383/383** (4.6 s), re-run on the installed tree. `tsc --noEmit`: **exit 0**,
+starting with no `tsconfig.tsbuildinfo`; I deleted the one the run wrote, and
+the tree was clean afterwards. The installed next 15.5.28 and postcss 8.5.29
+match the lockfile. `npm audit --omit=dev`: 0 critical, 2 high, 1 moderate,
+which matches stark.
+
+### Q1: does each fix close its finding without opening a new issue?
+
+**P2-1 (`/api/rates`): closed.**
+- Any non-empty query (`?x=1`, `?=`, `?&`) gets a 400 before the in-process
+  cache or any fetch. The 400 carries `Vercel-CDN-Cache-Control: no-store`.
+  Its body is a constant, with no caller echo.
+- The 400 sets no browser `Cache-Control`. That's harmless: 400 is not
+  heuristically cacheable (RFC 9111 §4.2.2), and this route has never set a
+  browser header on any response.
+- The memo can't be poisoned. It's written only when all three legs fail, and
+  no caller input reaches any upstream URL. It's a scalar, not a map. Any live
+  leg clears it, and it's never written into the 10-minute live slot.
+- The error-path body is the same string as before: `<status> from <constant
+  host>`, or a JSON-parse message carrying a few characters of upstream body.
+  There's no stack, no internal path and no caller input.
+- **New P3 (doc accuracy, not security).** The 60 s memo and the 60 s edge TTL
+  stack. After upstream recovers, the all-failed snapshot can still be served
+  for up to about 120 s, but the route comment (line 21) says "within a minute."
+  Fix: change the comment to say about 2 minutes, or serve the memo with
+  `max-age=<seconds left on the memo>`.
+
+**P2-2 (`/api/market` backoff): closed.**
+- The bound holds: after a failure, one upstream call per symbol per 15 s per
+  instance.
+- Both backoff responses (the degraded 200 and the 502) use `edgeNever`: edge
+  `no-store` plus browser `no-store, max-age=0`. Nothing new reaches the edge.
+- **Negative-cache poisoning: ruled out.**
+  - The upstream URL is a constant plus an allowlisted symbol.
+  - The fetch signal is `AbortSignal.timeout` only. A client that disconnects
+    can't make the shared promise fail and arm the backoff.
+  - The reason string comes from the upstream response or the runtime, never
+    from the caller.
+  - The most a caller gets is a 15 s degraded window, which is what a real
+    outage produces anyway.
+- **Maps.** `failed` and `inflight` are written only after `parseMarketRequest`
+  passes the allowlist, so each holds at most 6 keys. `cache` still has its
+  24-entry cap.
+- **Error-path info.** The backoff replays the reason string the existing catch
+  path already served, so no new class of information is exposed.
+- **Coalesced requests.** Requests that joined the failed fetch each re-arm the
+  window, all in the same tick. That's harmless. A success deletes the entry.
+- **Tests.** I read the 6 new tests. They assert the fetch counts and the edge
+  headers. stark's mutation check (backoff guard removed, tests 1-3 go red)
+  matches the code.
+
+**P2-3 (next 15.5.28): closed.**
+- All 12 next advisories are cleared, including both criticals.
+- The 3 left are unreachable at runtime:
+  - **next's nested `postcss@8.4.31`:** it only processes the repo's own CSS at
+    build time. The sourceMappingURL file-read advisories need
+    attacker-controlled CSS.
+  - **`sharp@0.34.5`:** it's used only by the image optimizer, which this app
+    doesn't use. Vercel doesn't run sharp in the function.
+- 15.5.28 still drops a bare `?` from `NextRequest.url` (stark's residual test
+  pins it), so the P2-1 gate behaves identically on the new version.
+
+### Q2: stark's deviations and open items
+
+1. **A bare `?` is served, not refused.** Accepted, and not a finding. It's one
+   fixed extra cache key, edge-cached for 10 minutes, and it can't be varied, so
+   it can't bust the cache. R2 confirms it live.
+2. **sharp 0.34.5.** P3. Bump it lockfile-only to 0.35.5 in its own commit and
+   re-run the tests. Keep it out of this redeploy: it swaps a native binary,
+   it's unrelated to the findings, and nothing about it is reachable.
+3. **next's nested postcss.** Accepted. P3, won't fix until a next 16
+   migration.
+4. **The backoff bound is per instance.** Accepted, P3. I'd add one point:
+   during an upstream outage the edge holds nothing, so function invocations
+   track the request rate. Each one is now cheap (no fetch, a few ms). If L7
+   shows abuse, the edge control is a Vercel Firewall rate-limit rule on
+   `/api/*`. The optional code alternative is to edge-cache the backoff 502 for
+   min(5 s, time left in the window). Not required.
+5. **No rendered build on 15.5.28.** Accepted. Vercel promotes only a
+   successful build, so a failed build leaves 6559621 serving. A build that
+   succeeds but renders wrong is caught by R1-R5. Rollback: promote
+   `dpl_GqLjkUd2Zs5LZoKLToH73zGFBBbg`.
+6. **The backoff is timed from the failure, not the request.** Accepted. It's
+   strictly more conservative: timing from the request would let a 6 s timeout
+   cut the window to about 9 s.
+7. **Dev-only advisories.** Accepted, P3 backlog. Those packages are installed
+   in Vercel's build container, but `next build` runs neither vitest nor a vite
+   dev server.
+
+**New P3 (an existing gap the diff made visible):** `/api/rates` has no
+in-flight coalescing. On a cold instance, while upstream hangs into its 6 s
+timeouts and before the memo is set, every request that arrives in that window
+fans out 3 upstream calls. The window and the edge bound it, so the impact is
+low. Fix (XS): a module-level in-flight promise, the same pattern the market
+route uses. Backlog.
+
+### Q3: lockfile
+
+- **13 entries changed**, all version bumps. They're `next`, `@next/env`, the 8
+  `@next/swc-*` binaries, `postcss`, `nanoid` (3.3.18 to 3.3.20) and
+  `source-map-js` (1.2.1 to 1.2.2).
+- **Registry and integrity:** every `resolved` URL is
+  `https://registry.npmjs.org/...` with a sha512 `integrity` hash.
+- **Nothing added or removed.** I diffed the set of `node_modules/*` keys
+  between the two commits, and it's identical.
+- **Other changed lines are dependency ranges only.** These are the root pins,
+  next's pins on its own subpackages, next's optional `sharp` range widened to
+  `^0.34.3 || ^0.35.5`, and postcss's `nanoid ^3.3.19` and
+  `source-map-js ^1.2.2`.
+
+### Q4: verdict
+
+**SHIP f39bef2.** Use the same method as 6559621: `git archive f39bef2` into
+the scratch dir that's already linked to `trading-floor`. Use the CLI's stored
+login, and don't pass `--token` on the command line.
+
+### Post-redeploy live checks (`<prod>` = https://trading-floor-sim.vercel.app)
+
+- **R0. Right build.** The production deployment shows commit f39bef2 and
+  READY, and the alias points at it.
+- **R1. The canonical rates URL still works.** This is the check that matters
+  most. `curl -sI <prod>/api/rates` twice: 200 both times, second `HIT`. A 400
+  means Vercel put a query string into `request.url`, so `/desks` is broken.
+  Roll back immediately.
+- **R2. Bare `?`.** `curl -sI "<prod>/api/rates?"` twice: 200 with a `HIT` on
+  the second. It must never 400.
+- **R3. Cache-busting is refused.** `?x=1`, then `?x=2`: each returns a 400,
+  never a `HIT`. The body is exactly `{"error":"no parameters are accepted"}`.
+  No `Vercel-CDN-Cache-Control` header is visible on the response.
+- **R4. Market regression on 15.5.28.** Re-run L1, L3 and L4. AAPL goes MISS
+  then HIT. `aapl`, `AAPL&x=1` and `FOO` return 400 and never HIT. The root
+  shows the four security headers plus HSTS. `Vercel-CDN-Cache-Control` appears
+  on no client-visible response.
+- **R5. The app works.** `/` and `/desks` load logged out. Desks shows rates
+  with `source` live. Live mode streams AAPL bars.
+- **R6 (was L5, still pending).** The first time Yahoo degrades, confirm that
+  no 502 or degraded response shows `HIT`. In the function logs, expect at most
+  one Yahoo call per symbol per ~15 s per instance, with
+  `X-Quote-Cache: degraded` responses in between.
+- **R7 (was L7).** Look at Vercel Usage 24 h after the redeploy.
+
+### Ledger and Vision
+
+- **Ledger:** the write to `areas/learning/security-ledger.md` was denied by
+  permissions this run. I've handed two lines to the parent to append: the
+  P2-4 open risk, and the negative-cache poisoning ruled out as a false
+  positive.
+- **Vision:** no new topics. The fixes follow the mental model the first
+  pass's topic already covers.
