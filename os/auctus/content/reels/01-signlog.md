@@ -4,4 +4,4 @@ The notary confirms the signing the moment the last page is stamped. The invoice
 
 Comment "signlog" or DM it to @auctussystemsandops and I'll send you the one-page doc: the trigger, the match rule, what the agent does, and what you approve.
 
-#loansigning #titleops #mobilenotary #auctussystems
+#loansigning #titleops #mobilenotary

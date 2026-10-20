@@ -299,7 +299,7 @@
   <div class="runhead"><span><b>The maths in plain English</b> · survival, entitlement, log-rank</span><span>source: _lib.py · analyze.py · learn.py · plan.py</span></div>
   <div class="body">
     <div class="sec">
-      <h2>1. Survival curves (Kaplan-Meier): why we never use "average days to close"</h2>
+      <h2>1. Survival curves (Kaplan-Meier), not "average days to close"</h2>
       <p>The usual way to report cycle time is to average the deals that finished. That silently drops every deal still open, and the open ones are the slow ones, so the number always comes out too fast. Kaplan-Meier fixes this. Picture all the deals that entered a stage. Each day, ask what fraction are <i>still sitting in it</i>. A deal that's still open today counts as "at least this many days" until the day we stop watching it (that's <b>censoring</b>) and then leaves the count without being treated as a finish. The curve starts at 100% and steps down every time a deal moves on.</p>
       <ul>
         <li><b>Median</b> (the number we quote): the day the curve crosses 50%. Half the deals have moved on by then.</li>
@@ -312,8 +312,7 @@
     <div class="sec">
       <h2>2. Entitlement: "the days your own best quartile proves removable"</h2>
       <div class="formula">entitlement = max( best-quartile dwell, physical floor )<br>removable &nbsp;&nbsp;= median dwell − entitlement &nbsp;&nbsp;(never below 0)</div>
-      <p>If your fastest quarter of listings reaches two-way contact in 3 days and your median takes 6, three days are removable, and you proved it yourself. If your best quartile is as slow as your median, the stage isn't slack. It's capacity, and software won't fix it. If the best quartile hasn't been observed yet, there's <b>no entitlement and no claim</b>. Thin data shrinks the claim and never inflates it. Nobody gets sold a day their operation has never once hit.</p>
-      <p class="small muted">One trap: adding up the per-stage medians does not give the median of the whole window. The stage table shows <i>where</i> the days are, and the window median is the number to quote.</p>
+      <p>If your fastest quarter of listings reaches two-way contact in 3 days and your median takes 6, three days are removable, and you proved it yourself. If your best quartile is as slow as your median, the stage isn't slack. It's capacity, and software won't fix it. If the best quartile hasn't been observed yet, there's <b>no entitlement and no claim</b>. Thin data shrinks the claim and never inflates it. Nobody gets sold a day their operation has never once hit. <span class="muted">(Adding up stage medians doesn't give the window median. Stages show <i>where</i> the days are, and the window median is what we quote.)</span></p>
     </div>
 
     <div class="cols">
@@ -397,11 +396,24 @@
       </div>
     </div>
 
+    <h3>What the learner found, against what was planted (learn.py vs synthetic.json)</h3>
+    <table>
+      <thead><tr><th>Arm the CRM carries → stage</th><th class="n">ON median</th><th class="n">OFF median</th><th class="n">p</th><th>Tier</th><th>Planted (hidden from the learner)</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>Conversational qualifier → contact</td><td class="n">3d</td><td class="n">10d</td><td class="n">&lt;0.001</td><td><span class="tag g">measured</span></td><td>−55% at this stage</td></tr>
+        <tr class="hl"><td>Book in first conversation → qualified</td><td class="n">3d</td><td class="n">5d</td><td class="n">0.004</td><td><span class="tag g">measured</span></td><td>−35%</td></tr>
+        <tr><td>Instant first touch → lead</td><td class="n">4d</td><td class="n">4d</td><td class="n">0.165</td><td><span class="tag o">learning</span></td><td>−35% (missed)</td></tr>
+        <tr><td>Multi-touch cadence → lead</td><td class="n">4d</td><td class="n">4d</td><td class="n">0.349</td><td><span class="tag o">learning</span></td><td>none (a planted dud)</td></tr>
+        <tr><td>Launch kit → signed (27 ON-arm deals)</td><td class="n">5d</td><td class="n">10d</td><td class="n">0.001</td><td><span class="tag o">starved</span></td><td>−40%</td></tr>
+        <tr class="out"><td>Transaction coordinator → contract (21 ON) <span class="tag o">ext</span></td><td class="n">4d</td><td class="n">22d</td><td class="n">&lt;0.001</td><td><span class="tag o">starved</span></td><td>−85%, outside window</td></tr>
+      </tbody>
+    </table>
+
     <h3>Five things this run shows that the headline number doesn't</h3>
     <ol class="small" style="margin-bottom:4px">
       <li><b>The cap holds.</b> The conversational qualifier <i>measured</i> 7 days faster (ON arm 3d vs OFF arm 10d, p &lt; 0.001), but its stage has only 3 removable days, so the plan claims 3. Rule 1 in action.</li>
       <li><b>Significant isn't the same as measured.</b> The launch kit showed a 5-day gap at p = 0.001, but the ON arm had only 27 deals, under the 40-deal gate. It stays <span class="tag o">starved</span> and the plan uses the 65% prior instead: 1.95 of 3 removable days.</li>
-      <li><b>The learner misses rather than invents.</b> The generator planted five real effects. Two surfaced as measured, both genuine. Speed-to-lead was planted at −35% and came back <span class="tag o">learning</span> (p = 0.165). The one planted dud in the export, an enforced cadence, came back p = 0.349. <b>Zero false positives.</b> Benjamini-Hochberg ran over 4 tests with a threshold of 0.00398, and both measured effects survived it.</li>
+      <li><b>The learner misses rather than invents.</b> Of five planted effects, two came back measured, both genuine, and one real effect (speed-to-lead) was missed. The planted dud wasn't promoted. <b>Zero false positives.</b> Benjamini-Hochberg ran over 4 tests with a threshold of 0.00398, and both measured effects survived it.</li>
       <li><b>The biggest block is outside the window.</b> Live → contract has 18 removable days, the largest in the model, but that's market absorption. It gets reported and never committed.</li>
       <li><b>Inside the window, the biggest block is held → signed (6d), not the launch lag (3d).</b> The call sheet's Q4 says the launch lag is "the single largest removable block in the acquisition window" on this dataset. Today's run says it isn't. That line needs fixing before anyone uses it on a call.</li>
     </ol>
@@ -452,6 +464,10 @@
       </div>
     </div>
 
+    <div class="callout ink">
+      <b>"Can you cut it in half?"</b> The answer, verbatim from POSITIONING §4: <i>"Probably not, and I'd rather say that now than in month three. On the dataset I validated against, the honest answer came out at 41% and the tool refused the 50% target. Whether yours is bigger or smaller than that is genuinely a question about your data, not about my software."</i>
+      <br><b>"What kind of results do you get?"</b> <i>"No client results yet — this is new. What I do have is the measurement engine, and I'll walk you through it running on a generated dataset."</i>
+    </div>
     <div class="callout">
       <b>Performance kicker</b> (OFFER.md §4): a quarterly fee on verified cycle-days removed against the frozen baseline, counting <span class="tag g">measured</span> effects only, and void if conversion fell. <b>Don't offer it on engagement one.</b> A fee on a metric we define and measure ourselves is a conflict until a baseline exists that we didn't also design.
     </div>
@@ -500,6 +516,14 @@
           <li><b>Name:</b> clear trademark and domain for "Tempo", or keep it internal for good.</li>
         </ul>
       </div>
+    </div>
+
+    <h3 style="margin-top:2px">The first engagement, in order (README §5)</h3>
+    <div class="cols3" style="grid-template-columns: repeat(4, 1fr); gap:10px; margin-bottom:6px">
+      <div class="callout small" style="margin:0"><b>1. The export.</b> One row per deal, one date column per stage, plus the lost date.</div>
+      <div class="callout small" style="margin:0"><b>2. Intake.</b> Writes <code>mapping.json</code> or refuses. Settle every CONTESTED stage with the client first.</div>
+      <div class="callout small" style="margin:0"><b>3. Run the chain.</b> The baseline and stage definitions freeze on this date.</div>
+      <div class="callout small" style="margin:0"><b>4. Read internal first.</b> <code>report-internal.md</code> before <code>report-client.md</code>, always.</div>
     </div>
 
     <h3 style="margin-top:2px">The commands (from <code>os/auctus/gaas/</code>)</h3>

@@ -4,4 +4,4 @@ The title company wires closing confirmation the moment the replacement property
 
 Comment "exchangegap" or DM it to @auctussystemsandops and I'll send you the one-page doc: the trigger, the match rule, what the agent does, and what you approve.
 
-#1031exchange #titleandescrow #realestatefinance #auctussystems
+#1031exchange #titleandescrow #realestatefinance
