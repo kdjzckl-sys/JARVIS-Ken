@@ -1,12 +1,12 @@
 # exchangegap: the closing-to-fee-release check
 
-For exchange coordinators at qualified intermediaries, and for title and escrow offices that run 1031 files. One page, mechanism only. Auctus hasn't run this one for a client yet, so there are no results on this page.
+For exchange coordinators at qualified intermediaries, and for title and escrow offices that run 1031 files. One page, mechanism only. Auctus hasn't run this one for a client yet, so this page claims no results.
 
-**The gap.** The replacement property funds at the title company, and the closing confirmation arrives that day. The fee on that exchange file gets posted when someone works through open files at the weekly review. In between, the file sits open with nothing left to do but the fee.
+**The gap.** The replacement property funds at the title company, and the closing confirmation arrives that day. The fee on that exchange file gets posted when someone works through open files at the weekly review. Until then the file sits open with nothing left to do but the fee.
 
 ## 1. The trigger
 
-The title or escrow company's closing confirmation for the replacement property. Use whichever lands first: the funding confirmation, the final settlement statement, or the outgoing wire from the exchange account.
+The title or escrow company's closing confirmation for the replacement property. Use whichever arrives first: the funding confirmation, the final settlement statement, or the outgoing wire from the exchange account.
 
 ## 2. The match rule
 
@@ -43,7 +43,7 @@ Want it running on your own tools? Free 20-minute call, Fridays and Saturdays. T
 
 Here's the exchangegap one-pager, short version.
 
-Trigger: the title company's closing confirmation on the replacement property. That's the funding confirmation, the final settlement statement or the outgoing wire, whichever lands first.
+Trigger: the title company's closing confirmation on the replacement property. That's the funding confirmation, the final settlement statement or the outgoing wire, whichever arrives first.
 
 Match rule: one exchange file, one fee, keyed on your file number, at the amount in that file's exchange agreement. It flags a confirmed closing with no fee posted by your cutoff, a fee that doesn't match the agreement, and multi-property files where only some have closed.
 

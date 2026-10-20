@@ -1,6 +1,6 @@
 # moveoutgap: the move-out-inspection-to-damage-invoice check
 
-For property managers and corporate-housing operators. One page, mechanism only. Auctus hasn't run this one for a client yet, so there are no results on this page.
+For property managers and corporate-housing operators. One page, mechanism only. Auctus hasn't run this one for a client yet, so this page claims no results.
 
 **The gap.** The walkthrough app has the damage photos the day the keys come back. The itemized deposit statement and any damage invoice wait for the monthly close, while your state's deposit-return deadline keeps running.
 

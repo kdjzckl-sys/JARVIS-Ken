@@ -1,6 +1,6 @@
 # surveylog: the delivered-survey-to-invoice check
 
-For land surveying firms. One page, mechanism only. Auctus hasn't run this one for a client yet, so there are no results on this page.
+For land surveying firms. One page, mechanism only. Auctus hasn't run this one for a client yet, so this page claims no results.
 
 **The gap.** The crew marks the job done in the field app. Billing finds out at month-end from a stack of completed-job printouts, not when the job closes.
 

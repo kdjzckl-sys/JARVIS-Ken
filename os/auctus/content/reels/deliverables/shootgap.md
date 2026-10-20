@@ -1,6 +1,6 @@
 # shootgap: the gallery-delivery-to-invoice check
 
-For real-estate photography and listing-media studios. One page, mechanism only. Auctus hasn't run this one for a client yet, so there are no results on this page.
+For real-estate photography and listing-media studios. One page, mechanism only. Auctus hasn't run this one for a client yet, so this page claims no results.
 
 **The gap.** The gallery link goes to the agent the day retouching is finished. The invoice waits for the studio's monthly reconciliation.
 
@@ -34,7 +34,7 @@ Your booking tool, your delivery platform, your package and add-on price list, a
 
 ## What it won't do
 
-Send an invoice by itself, add a charge, lock or unlock a gallery, or chase a payment.
+Send an invoice by itself, add a charge, change who can download a gallery, or chase a payment.
 
 Want it running on your own tools? Free 20-minute call, Fridays and Saturdays. The link is in the bio at @auctussystemsandops.
 

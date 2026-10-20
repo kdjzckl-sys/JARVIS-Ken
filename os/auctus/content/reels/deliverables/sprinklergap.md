@@ -1,6 +1,6 @@
 # sprinklergap: the winterization-to-invoice check
 
-For irrigation and landscaping companies that run fall winterizations. One page, mechanism only. Auctus hasn't run this one for a client yet, so there are no results on this page.
+For irrigation and landscaping companies that run fall winterizations. One page, mechanism only. Auctus hasn't run this one for a client yet, so this page claims no results.
 
 **The gap.** The tech closes the work order once the system is blown out and winterized. Billing waits for the office's end-of-week run, and repairs the tech spotted on site sit in the notes.
 

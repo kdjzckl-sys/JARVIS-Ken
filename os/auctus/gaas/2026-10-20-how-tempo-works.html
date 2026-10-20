@@ -347,7 +347,7 @@
 <section class="page">
   <div class="runhead"><span><b>Worked example</b> · today's rehearsal, synthetic brokerage</span><span>seed 20260916 · run 2026-10-20 · clients/demo-brokerage/</span></div>
   <div class="body">
-    <div class="warn" style="margin-bottom:8px"><b>SYNTHETIC.</b> 420 generated opportunities across ~18 months. It describes no firm and is no result. It exists to show what the machine produces. Every figure below comes straight from today's <code>analysis.json</code>, <code>effects.json</code> and <code>plan.json</code>, and today's run matches the 2026-09-17 run to the decimal: 31.0d baseline, 12.6d committed, 18.4d projected.</div>
+    <div class="warn" style="margin-bottom:8px"><b>SYNTHETIC.</b> 420 generated opportunities over about 18 months. It describes no firm and is not a result. Every figure comes from today's <code>analysis</code>, <code>effects</code> and <code>plan.json</code>, and matches the 09-17 run exactly: 31.0d, 12.6d, 18.4d.</div>
 
     <div class="stat-row">
       <div class="stat"><div class="v">31d</div><div class="l">median, lead → signed<br>(best quartile 23d · p75 44d)</div></div>
@@ -412,7 +412,7 @@
     <h3>Five things this run shows that the headline number doesn't</h3>
     <ol class="small" style="margin-bottom:4px">
       <li><b>The cap holds.</b> The conversational qualifier <i>measured</i> 7 days faster (ON arm 3d vs OFF arm 10d, p &lt; 0.001), but its stage has only 3 removable days, so the plan claims 3. Rule 1 in action.</li>
-      <li><b>Significant isn't the same as measured.</b> The launch kit showed a 5-day gap at p = 0.001, but the ON arm had only 27 deals, under the 40-deal gate. It stays <span class="tag o">starved</span> and the plan uses the 65% prior instead: 1.95 of 3 removable days.</li>
+      <li><b>Significant isn't the same as measured.</b> The launch kit's p = 0.001, but 27 ON-arm deals is under the 40-deal gate, so the plan uses the 65% prior: 1.95 of 3 days.</li>
       <li><b>The learner misses rather than invents.</b> Of five planted effects, two came back measured, both genuine, and one real effect (speed-to-lead) was missed. The planted dud wasn't promoted. <b>Zero false positives.</b> Benjamini-Hochberg ran over 4 tests with a threshold of 0.00398, and both measured effects survived it.</li>
       <li><b>The biggest block is outside the window.</b> Live → contract has 18 removable days, the largest in the model, but that's market absorption. It gets reported and never committed.</li>
       <li><b>Inside the window, the biggest block is held → signed (6d), not the launch lag (3d).</b> The call sheet's Q4 says the launch lag is "the single largest removable block in the acquisition window" on this dataset. Today's run says it isn't. That line needs fixing before anyone uses it on a call.</li>

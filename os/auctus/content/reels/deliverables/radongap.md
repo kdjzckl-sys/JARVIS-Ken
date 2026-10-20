@@ -1,6 +1,6 @@
 # radongap: the test-report-to-invoice check
 
-For radon measurement businesses doing real-estate tests. One page, mechanism only. Auctus hasn't run this one for a client yet, so there are no results on this page.
+For radon measurement businesses doing real-estate tests. One page, mechanism only. Auctus hasn't run this one for a client yet, so this page claims no results.
 
 **The gap.** A test is billable once the measurement period ends and the report is final. The invoice often waits for an office pass. Once the report is already with the agent or the buyer, nothing pushes that invoice to get paid faster.
 

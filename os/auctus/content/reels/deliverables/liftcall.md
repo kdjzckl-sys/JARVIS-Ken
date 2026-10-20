@@ -1,6 +1,6 @@
 # liftcall: the closed-service-call-to-invoice check
 
-For elevator service companies that bill property managers. One page, mechanism only. Auctus hasn't run this one for a client yet, so there are no results on this page.
+For elevator service companies that bill property managers. One page, mechanism only. Auctus hasn't run this one for a client yet, so this page claims no results.
 
 **The gap.** The tech closes the ticket when the car is back in service. Whether that call is covered by the maintenance contract or billable gets sorted at month-end, and a billable call that nobody sorts never gets billed.
 
@@ -16,7 +16,7 @@ It flags four things:
 - a billable ticket with no invoice by the cutoff you pick
 - a covered ticket that has an invoice anyway (an overbill)
 - a ticket closed without a unit-back-in-service note
-- any ticket where the contract terms don't clearly settle covered vs billable
+- any ticket the contract terms leave open between covered and billable
 
 ## 3. What the agent does
 
@@ -46,7 +46,7 @@ Here's the liftcall one-pager, short version.
 
 Trigger: a service ticket closed with the unit back in service.
 
-Match rule: each ticket gets matched to the building's contract, and the agent suggests covered or billable from the contract terms. One billable ticket, one invoice line, keyed on the ticket number. It flags billable tickets with no invoice by your cutoff, covered tickets that got invoiced anyway, and anything the contract doesn't clearly settle.
+Match rule: each ticket gets matched to the building's contract, and the agent suggests covered or billable from the contract terms. One billable ticket, one invoice line, keyed on the ticket number. It flags billable tickets with no invoice by your cutoff, covered tickets that got invoiced anyway, and anything the contract terms leave open.
 
 The agent: drafts the lines per property manager (not sent) with time on site, labor and parts, and gives you one list a day.
 

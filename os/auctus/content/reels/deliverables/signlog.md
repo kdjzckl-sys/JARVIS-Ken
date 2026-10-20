@@ -1,6 +1,6 @@
 # signlog: the signing-to-invoice check
 
-For loan-signing notaries and signing services. One page, mechanism only. Auctus hasn't run this one for a client yet, so there are no results on this page.
+For loan-signing notaries and signing services. One page, mechanism only. Auctus hasn't run this one for a client yet, so this page claims no results.
 
 **The gap.** A signing is done when the last page is signed and notarized. The invoice usually waits until someone goes back through the day's completed appointments at the desk. A signing that never makes that list never gets billed.
 
@@ -13,7 +13,7 @@ An appointment marked complete, in a record you already keep. Use whichever of t
 Every completed appointment gets exactly one invoice line. The line is keyed on the signing company's order number. If there isn't one, it's keyed on signer last name + date + signing company. The fee comes from your fee schedule for that signing company and that signing type.
 
 It flags three things:
-- a completed appointment with no invoice by the cutoff you pick (for example, end of the same business day)
+- a completed appointment with no invoice by the cutoff you pick (say, end of the same business day)
 - an invoice amount that doesn't match the fee schedule
 - two invoices on one order
 
