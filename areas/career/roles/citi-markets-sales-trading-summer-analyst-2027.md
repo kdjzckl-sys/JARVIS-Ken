@@ -83,6 +83,9 @@ Real Citi touchpoints already on the resume: *"Markets & Securities Services (Ci
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Portal:** Workday. **An account is required before the form exists — account creation is
 Kenneth's, by rule.** Sign in, then the form takes: resume upload, contact fields, education
 (school / degree / major / GPA / expected graduation May 2029 — enter truthfully), work

@@ -53,6 +53,9 @@ CRM re-read 2026-10-15: two Garda decision-makers are on file, and **no message 
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Garda Capital Partners - Trading Analyst Intern, Mortgages (New York) · rolling, no close stated · ~10 minutes once the letter PDF exists: 10 fields, all answered below.**
 
 **Apply here:** https://job-boards.greenhouse.io/gardacp/jobs/6179468004 (Greenhouse, no account).

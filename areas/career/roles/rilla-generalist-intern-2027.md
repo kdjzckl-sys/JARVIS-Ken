@@ -43,6 +43,9 @@ Rilla sells AI coaching for in-person sales teams. He has done both halves: quot
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Employer:** Rilla · **Role:** Generalist Intern, 2027 (Summer 2027, NYC, in person) · **Closes: rolling/undated** - posted 2026-03-19, still listed on Rilla's Ashby board 2026-10-01, no deadline stated, so it can close without notice · **Time to submit: ~25 minutes** - the answers below are written, but the form's questions were not read, and three answers need you (see What's missing).
 
 **Apply at:** https://jobs.ashbyhq.com/rilla/450c6d61-15d8-40b8-8f72-bfbe49935831 (Application tab: https://jobs.ashbyhq.com/rilla/450c6d61-15d8-40b8-8f72-bfbe49935831/application)

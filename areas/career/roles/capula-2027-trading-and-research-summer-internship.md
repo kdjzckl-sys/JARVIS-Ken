@@ -53,6 +53,9 @@ None in CRM. Searched `areas/network/contacts/` for Capula and found nothing.
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Capula — 2027 Trading and Research Summer Internship (New York) · rolling, "apply as early as possible" · ~25 minutes**,
 mostly the form's eight short fields. Workable form, no account. No cover-letter slot.
 

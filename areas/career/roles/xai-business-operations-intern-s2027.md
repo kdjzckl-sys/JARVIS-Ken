@@ -43,6 +43,9 @@ None in CRM.
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Close:** none stated (Greenhouse req 5255116007, read first-party 2026-10-12). Undated, so it sits outside the five-item queue. **Time to submit: ~15 minutes** once SAT/ACT are in hand.
 
 **Where to apply:** https://job-boards.greenhouse.io/xai/jobs/5255116007

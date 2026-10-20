@@ -63,6 +63,9 @@ Apply first; extro owns the Cameron note (`os/career/small-firm-2027/README.md` 
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Form:** identical to the Rates file (Greenhouse — name, email, phone, **resume required**,
 **cover letter required**, LinkedIn, website, work-auth text, sponsorship text).
 

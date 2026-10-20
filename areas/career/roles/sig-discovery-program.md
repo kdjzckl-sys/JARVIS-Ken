@@ -88,6 +88,9 @@ Susquehanna contact. Apply cold.
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Susquehanna International Group — Discovery Program: Capital Markets (On-site), New York (req 11259).
 Closes: undated.** Re-verified live 2026-10-14 (API HTTP 200, `applyable true`); text first read in full 2026-10-01 first-party (`careers.sig.com/api/jobs`, HTTP 200; public page HTTP 200): the requisition states no application deadline. JSON-LD `validThrough` 2027-08-06 is an ATS expiry, not a close. Siblings 11148, 11150 and 11491 state *"Applications will close November 16, 2026"* — that date is not this requisition's, but it is the working bar. Programme: Spring 2027, New York — panels, meet and greets, and interactive gaming sessions with the Sell Side Research, Derivatives Sales and ETF Sales teams. Duration not stated.
 **Time to submit: ~15 minutes** — iCIMS account creation (his click, not automation), contact and education fields, resume upload. The posting's only stated requirement: *"Please submit your resume in order to be considered for the program."* Add ~10 minutes if the form has a free-text field and he pastes from the bank below.

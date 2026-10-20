@@ -42,6 +42,9 @@ None in CRM.
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Employer:** Fox Corporation · **Role:** Summer 2027 FOX Corporation Internship Program - Ad Sales ·
 **"General Application Deadline: Sunday, January 10, 2027"** (stated, foxcareers.com, re-read 2026-10-13) ·
 **Time to submit: ~15 minutes** plus creating a foxcareers account (yours).

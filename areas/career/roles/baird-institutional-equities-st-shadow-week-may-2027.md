@@ -54,6 +54,9 @@ never messaged, and on the IB side, not the equities desk. No usable referral. E
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 ### Header
 **Baird · Institutional Equities S&T Shadow Week, NYC · May 17-21, 2027 · no close stated (posted 10-06, Workday `canApply: true` 10-20).**
 **Time to submit: ~12 min.** Workday account, upload the S&T PDF, paste the letter if there is a field, answer the screening questions.

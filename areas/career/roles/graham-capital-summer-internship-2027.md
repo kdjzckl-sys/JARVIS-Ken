@@ -72,6 +72,9 @@ reason to wait. Extro owns the note; it is in `os/career/small-firm-2027/README.
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Graham Capital - 2027 Summer Internship (CT / NYC) · closes: none stated (rolling) · ~15 minutes, 5 of them saving the cover letter as a PDF.**
 
 **Apply here:** https://boards.greenhouse.io/grahamcapitalmanagement/jobs/4721074005?gh_jid=4721074005 (Greenhouse, no account needed).

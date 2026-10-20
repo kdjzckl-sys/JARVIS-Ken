@@ -78,6 +78,9 @@ zero matches.
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 ### Header
 **Standard Chartered Bank · Spring Insight Programme 2027 - US (req 63952) · closes 2026-11-15 (Posting End Date 15/11/2026) · in person at the New York headquarters, February 1-3, 2027.**
 Stated unpaid ("an unpaid educational workshop"). Insight programs are exempt from the paid rule (Kenneth, 10-16).

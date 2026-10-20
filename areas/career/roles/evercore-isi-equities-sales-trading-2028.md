@@ -150,6 +150,9 @@ odds better.
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Score 90 - closes 2026-11-15 - time to submit ~35 min** (Oleeo account creation the
 first time, then a short form; every long answer is written below).
 **Reviewed 2026-09-12 - one cold-reviewer pass, revised once. This is the revised text; do not read

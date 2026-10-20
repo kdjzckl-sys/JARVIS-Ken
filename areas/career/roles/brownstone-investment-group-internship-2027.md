@@ -56,6 +56,9 @@ email's first line. extro owns that note.
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Brownstone Investment Group - internship application by email · rolling · ~10 minutes: one email, two PDFs.**
 
 **Send to:** interns@brownstone.com (stated on https://www.brownstone.com/join-us, re-read 2026-10-15). Send it yourself,

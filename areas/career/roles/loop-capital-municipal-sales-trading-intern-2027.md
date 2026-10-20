@@ -51,6 +51,9 @@ None in CRM (grep of `areas/network/contacts/` and `alumni/`, 2026-10-09 and 202
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Loop Capital - Municipal Sales & Trading 2027 Summer Intern (NY or Chicago) · no close stated, 1 opening · ~15 minutes (Paycor contact screens + two files).**
 
 **Apply here:** the Paycor requisition (Job Id 417):

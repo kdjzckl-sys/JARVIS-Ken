@@ -71,6 +71,9 @@ extro owns any message to it.
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Loop Capital - Taxable Sales & Trading 2027 Summer Intern (New York) · closes: none stated, 1 opening · ~15 minutes.**
 
 **Apply here:** the Paycor requisition (Job Id 415):

@@ -151,6 +151,9 @@ that is context, not Evercore's rule. **Verify against Evercore's own posting on
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Score 88 - closes 2026-11-15 - 64 days - time to submit ~30 min** (same Oleeo account as the ISI
 application; every long answer is written below).
 **Reviewed 2026-09-12 - one cold-reviewer pass, revised once. This is the revised text; the first

@@ -53,6 +53,9 @@ None in CRM. `areas/network/contacts/` has no Trillium contact.
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Trillium — Summer 2027 Equity Trader Internship (NYC) · closes: none stated (rolling) · ~10 minutes.** Greenhouse form, no account. Resume required, cover letter optional. One required essay box.
 **Apply to the NYC req only**, because the posting says top choice only.
 

@@ -44,6 +44,9 @@ Verbatim: *"This program is open to rising undergraduate juniors only. You must 
 
 ## Packet
 
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
 **Employer:** Lazard Asset Management LLC · **Role:** 2027 Portfolio Manager Summer Internship ·
 **Rolling review, no close date stated** (posted 2026-09-23; *"we will review applications on a rolling basis"*) ·
 **Time to submit: ~20 minutes** - Oracle candidate account (~5 min), resume upload, profile and
