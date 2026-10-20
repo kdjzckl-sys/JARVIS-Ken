@@ -7,12 +7,12 @@ role: Founder & CEO — Freshriver.ai (agentic-AI platform / services; NJBIA Tec
 firm: Freshriver.ai
 how_kenneth_knows: ""
 how_met: cold
-status: cold
+status: contacted
 sourced: 2026-09-04
-first_touch: ""
+first_touch: 2026-10-20
 planned_first_touch: 2026-09-21
-last_touch: ""
-next_touch: 2026-09-21
+last_touch: 2026-10-20
+next_touch: 2026-10-27
 priority: medium
 pirate_overlap: false
 # Channel block
@@ -157,10 +157,10 @@ ask for a 15-minute call in a named week.
 > 917-703-1115
 
 **Evidence:**
-- Outlook SHU Drafts folder, subject "AI essentials for founders", saved 2026-10-20 (unsent).
+- Outlook SHU Drafts folder, subject "AI essentials for founders", sent 2026-10-20.
 - Hook research: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md` and its research-batch files.
 
-- 2026-10-20 — Oct 20 E-Club session postponed; E-Club touch staged, NOT sent. (Added by JARVIS on Kenneth's instruction.)
+- 2026-10-20 — Oct 20 E-Club session postponed; E-Club touch sent from Outlook (SHU) 2026-10-20. (Added by JARVIS on Kenneth's instruction.)
 
 ## Channel research (2026-10-20)
 
