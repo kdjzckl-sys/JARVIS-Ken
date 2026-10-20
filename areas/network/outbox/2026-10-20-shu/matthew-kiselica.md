@@ -35,7 +35,7 @@ Before TSW you managed the international desk at Capital Institutional Services,
 
 I'm a sophomore at Seton Hall in New Jersey, studying Mathematical Finance.
 
-I'd like to hear what international execution looks like from a buy-side desk compared with running one at a broker. Would you have time early next week for a short call? Totally fine to just reply in a line if that's easier.
+I'd like to hear what international execution looks like from a buy-side desk compared with running one at a broker. Would you have time for a short call next Monday, Wednesday or Friday? Happy to work around your schedule. Totally fine to just reply in a line if that's easier.
 
 Best regards,
 Kenneth Lionel

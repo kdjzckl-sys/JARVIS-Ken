@@ -35,7 +35,7 @@ You started in 1992 as a financial advisor at Gruntal & Co., moved into institut
 
 I'm a sophomore at Seton Hall studying Mathematical Finance, working toward a sales and trading seat.
 
-I'd like to hear how the move from retail to institutional actually happened. Would you be open to a call next Tuesday or Wednesday? Totally fine to answer by email instead if the week is tight.
+I'd like to hear how the move from retail to institutional actually happened. Would you be open to a call next Monday, Wednesday or Friday? I'm happy to work around your schedule. Totally fine to answer by email instead if the week is tight.
 
 Best regards,
 Kenneth Lionel

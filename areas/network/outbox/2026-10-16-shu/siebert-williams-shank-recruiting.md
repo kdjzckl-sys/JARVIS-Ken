@@ -33,7 +33,7 @@ Hello,
 
 Siebert Williams Shank's internship page lists Sales, Trading, & Research as a division but gives no class year or dates. I study Mathematical Finance at Seton Hall and graduate in 2029, so Summer 2027 is the one I'm planning around.
 
-Does the program take rising juniors into Sales, Trading, & Research, and when do applications open? Could I call next Wednesday or Thursday to ask? If not, a short email answer works too.
+Does the program take rising juniors into Sales, Trading, & Research, and when do applications open? Could I call next Monday, Wednesday or Friday to ask? I'm happy to work around your schedule. If not, a short email answer works too.
 
 Best regards,
 Kenneth Lionel

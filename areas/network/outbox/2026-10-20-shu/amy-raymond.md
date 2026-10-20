@@ -35,7 +35,7 @@ You've been at Cumberland since 2000, and on top of trading you work with broker
 
 I'm a Mathematical Finance sophomore at Seton Hall, and that structuring work is the part of fixed income I understand least from the outside.
 
-How does a custom maturity usually come about: does the request start with you or with the dealer? Could we set up a call early next week? If not, just the answer in a line would help.
+How does a custom maturity usually come about: does the request start with you or with the dealer? Could we set up a call next Monday, Wednesday or Friday? I'm glad to work around your schedule. If not, just the answer in a line would help.
 
 Best regards,
 Kenneth Lionel

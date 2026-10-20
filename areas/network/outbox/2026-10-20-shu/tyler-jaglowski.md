@@ -35,7 +35,7 @@ You were a credit trader at a specialty fixed income firm before joining Becker 
 
 I'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a fixed income trading seat.
 
-I'd like to understand what changed for you moving from a specialist credit shop to a broader investment team. Could I call you next Tuesday or Wednesday? If not, a short reply works just as well.
+I'd like to understand what changed for you moving from a specialist credit shop to a broader investment team. Could I call you next Monday, Wednesday or Friday? I'm glad to work around your schedule. If not, a short reply works just as well.
 
 Best regards,
 Kenneth Lionel

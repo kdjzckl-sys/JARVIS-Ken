@@ -35,7 +35,7 @@ You finished at Buena Vista in 2022 and you're already a VP in institutional sal
 
 I'm a sophomore at Seton Hall studying Mathematical Finance, and a fixed income sales seat out of school is exactly what I'm working toward.
 
-How did you land it that early? Would you be open to a call next Tuesday or Wednesday afternoon? If not, a line back would still help a lot.
+How did you land it that early? Would you be open to a call next Monday, Wednesday or Friday? I'll work around your schedule. If not, a line back would still help a lot.
 
 Best regards,
 Kenneth Lionel

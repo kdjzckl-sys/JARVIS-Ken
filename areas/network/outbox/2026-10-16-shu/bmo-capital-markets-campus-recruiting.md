@@ -14,7 +14,7 @@ email_evidence_url: "https://jobs.bmo.com/global/en/students-faq"
 hook_source: "https://jobs.bmo.com/us/en/student-events-us"
 contact_file: areas/network/contacts/bmo-capital-markets-campus-recruiting.md
 proposed_send: 2026-10-21
-status: draft-not-sent
+status: cut-by-kenneth-2026-10-20
 auto_send: never
 style: short-about-them (rewritten 2026-10-20; original kept as .bak)
 signature: in body once; append nothing

@@ -35,7 +35,7 @@ You've traded fixed income at Clifford Swan since 2006, after Bank of America Ca
 
 I'm a sophomore at Seton Hall studying Mathematical Finance, and fixed income is the market I most want to learn properly.
 
-After twenty years on one desk, what do new bond traders most often get wrong? I'd value your view on a call next Tuesday or Wednesday, if you're open to it. If not, a sentence back would still help.
+After twenty years on one desk, what do new bond traders most often get wrong? I'd value your view on a call next Monday, Wednesday or Friday, if you're open to it, and I'm happy to work around your schedule. If not, a sentence back would still help.
 
 Best regards,
 Kenneth Lionel

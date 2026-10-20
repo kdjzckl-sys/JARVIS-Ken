@@ -35,7 +35,7 @@ You've been at Navellier since 1996, and as trading supervisor you're still the 
 
 I'm a Seton Hall sophomore in Mathematical Finance, and execution is the part of trading I most want to learn.
 
-After thirty years at the same desk, what has stayed constant about good execution, and what has changed most? Could I call you next Wednesday or Thursday? If a call doesn't fit, a one-line answer is totally fine.
+After thirty years at the same desk, what has stayed constant about good execution, and what has changed most? Could I call you next Monday, Wednesday or Friday? I'll work around your schedule. If a call doesn't fit, a one-line answer is totally fine.
 
 Best regards,
 Kenneth Lionel

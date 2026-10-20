@@ -33,7 +33,7 @@ Hello,
 
 Loop's Taxable Sales & Trading 2027 Summer Intern posting is for "a rising college Junior or Senior in Summer of 2027," running June 7 to August 13. I'm a Mathematical Finance sophomore at Seton Hall, Class of 2029, so I'm in that window.
 
-The posting gives no close date. Do you review applications on a rolling basis, or is there a date the desk starts interviewing? Could we cover it on a short call next Wednesday or Thursday? If not, one line by email is plenty.
+The posting gives no close date. Do you review applications on a rolling basis, or is there a date the desk starts interviewing? Could we cover it on a short call next Monday, Wednesday or Friday? I'm happy to work around your schedule. If not, one line by email is plenty.
 
 Best regards,
 Kenneth Lionel

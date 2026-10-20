@@ -33,7 +33,7 @@ Hello,
 
 The newest Sophomore Explorers flyer I can find on stifel.com is the 2024 edition, with Fixed Income alongside Investment Banking and Equity Research and an October 31, 2023 deadline. I'm a Seton Hall sophomore in Mathematical Finance, Class of 2029, and Fixed Income is the track I'd apply to.
 
-Is there an edition this fall for current sophomores, and does it still include Fixed Income? Would a short call next Tuesday or Wednesday work? If not, a line back is plenty.
+Is there an edition this fall for current sophomores, and does it still include Fixed Income? Would a short call next Monday, Wednesday or Friday work? I'm glad to work around your schedule. If not, a line back is plenty.
 
 Best regards,
 Kenneth Lionel

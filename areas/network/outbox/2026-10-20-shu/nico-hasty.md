@@ -35,7 +35,7 @@ You started at Citi in New York as an Execution to Custody product analyst, move
 
 I'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a trading seat.
 
-I'm curious what the securities lending years taught you that carried over to trading equities on the buy side. Would you be up for a call early next week? If not, a one-line reply is plenty.
+I'm curious what the securities lending years taught you that carried over to trading equities on the buy side. Would you be up for a call next Monday, Wednesday or Friday? I'm happy to work around your schedule. If not, a one-line reply is plenty.
 
 Best regards,
 Kenneth Lionel

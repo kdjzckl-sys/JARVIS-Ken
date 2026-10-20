@@ -35,7 +35,7 @@ You went from a business management degree at Rollins straight onto Tocqueville'
 
 I'm a sophomore at Seton Hall studying Mathematical Finance.
 
-I'd like to hear how the seat came together for you: who you talked to, and how early you started. Would you be up for a short call next Tuesday or Wednesday afternoon? If not, two lines by email would still help.
+I'd like to hear how the seat came together for you: who you talked to, and how early you started. Would you be up for a short call next Monday, Wednesday or Friday? I'll work around your schedule. If not, two lines by email would still help.
 
 Best regards,
 Kenneth Lionel

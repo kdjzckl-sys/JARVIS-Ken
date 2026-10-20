@@ -1,0 +1,14 @@
+{
+  "sent": [],
+  "unconfirmed": [],
+  "clicking": [
+    {
+      "to": "lisa.troyano@evrealestate.com",
+      "subject": "The new Jersey City office",
+      "lead": "engel-volkers-hoboken-jersey-city",
+      "ts": "2026-10-20T18:42:22.574101+00:00"
+    }
+  ],
+  "batch_id": "2026-10-20-w43-followup",
+  "transport": "cdp"
+}

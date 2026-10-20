@@ -35,7 +35,7 @@ You came up through analysis, as a corporate reorganization analyst at Deutsche 
 
 I'm a Mathematical Finance sophomore at Seton Hall working toward a trading seat.
 
-I'd like to hear when you knew trading was the job, since you came to it from the analysis side. Would you have time for a short call early next week? If not, a line or two by email would help.
+I'd like to hear when you knew trading was the job, since you came to it from the analysis side. Would you have time for a short call next Monday, Wednesday or Friday? I'm happy to work around your schedule. If not, a line or two by email would help.
 
 Best regards,
 Kenneth Lionel

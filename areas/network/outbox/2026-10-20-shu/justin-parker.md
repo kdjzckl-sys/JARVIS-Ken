@@ -35,7 +35,7 @@ You started your career at MicroVentures, a venture and private equity startup i
 
 I'm a Mathematical Finance sophomore at Seton Hall, and I've started two companies of my own, so the startup beginning caught my eye.
 
-What pulled you from venture into fixed income? Would a call next Wednesday or Thursday afternoon work? If not, a sentence by email is plenty.
+What pulled you from venture into fixed income? Would a call next Monday, Wednesday or Friday work? I can work around your schedule. If not, a sentence by email is plenty.
 
 Best regards,
 Kenneth Lionel

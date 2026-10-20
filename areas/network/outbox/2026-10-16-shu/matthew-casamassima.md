@@ -35,7 +35,7 @@ You started as a market maker at Spencer Trask, spent 20 years at MKM ending as 
 
 I'm a Mathematical Finance sophomore at Seton Hall, and I built a market-making simulator on a price-time order book, so that first seat is the one I want to understand.
 
-What from the market-making years still shapes how you run a desk? Could we do a short call next Wednesday or Thursday?
+What from the market-making years still shapes how you run a desk? Could we do a short call next Monday, Wednesday or Friday? I'll work around your schedule.
 
 Best regards,
 Kenneth Lionel

@@ -35,7 +35,7 @@ You traded equities at Piedra Capital before Eagle, and as head trader you now l
 
 I'm in my second year of Mathematical Finance at Seton Hall and working toward a trading seat.
 
-I'm curious what changed in how you think about a trade once settlement became your team too. Would a call next Wednesday or Thursday afternoon work for you? If not, a short reply is fine.
+I'm curious what changed in how you think about a trade once settlement became your team too. Would a call next Monday, Wednesday or Friday work for you? I'm happy to work around your schedule. If not, a short reply is fine.
 
 Best regards,
 Kenneth Lionel

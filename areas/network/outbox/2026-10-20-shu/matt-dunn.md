@@ -35,7 +35,7 @@ Before Ziegler you worked at Raymond James and then on RBC's proprietary municip
 
 I'm a sophomore at Seton Hall studying Mathematical Finance, and municipal bonds are the part of fixed income I most want to understand from the inside.
 
-How different did trading for RBC's own book feel from sales and trading for clients at Ziegler? Could we talk by phone next Tuesday or Wednesday? Totally fine to answer in a line instead.
+How different did trading for RBC's own book feel from sales and trading for clients at Ziegler? Could we talk by phone next Monday, Wednesday or Friday? I'm glad to work around your schedule. Totally fine to answer in a line instead.
 
 Best regards,
 Kenneth Lionel

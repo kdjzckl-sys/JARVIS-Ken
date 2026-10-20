@@ -14,7 +14,7 @@ email_evidence_url: "https://www.smbcgroup.com/americas/Careers/students-recent-
 hook_source: "https://www.smbcgroup.com/americas/Careers/students-recent-graduates"
 contact_file: areas/network/contacts/smbc-campus-recruitment.md
 proposed_send: 2026-10-23
-status: draft-not-sent
+status: cut-by-kenneth-2026-10-20
 auto_send: never
 style: short-about-them (rewritten 2026-10-20; original kept as .bak)
 signature: in body once; append nothing

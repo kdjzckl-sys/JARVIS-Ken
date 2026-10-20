@@ -35,7 +35,7 @@ You came to Chartwell in 2021 from real estate advisory at Duff & Phelps, and no
 
 I'm a Mathematical Finance sophomore at Seton Hall working toward a trading role.
 
-I'd like to understand how doing the research changes the way you trade. Do you have time for a call next Wednesday or Thursday? If not, even a sentence back would be useful.
+I'd like to understand how doing the research changes the way you trade. Do you have time for a call next Monday, Wednesday or Friday? I'm happy to work around your schedule. If not, even a sentence back would be useful.
 
 Best regards,
 Kenneth Lionel

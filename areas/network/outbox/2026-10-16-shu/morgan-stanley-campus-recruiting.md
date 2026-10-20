@@ -14,7 +14,7 @@ email_evidence_url: "https://www.morganstanley.com/people-opportunities/apply-co
 hook_source: "https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/pl/2/opp/22166-Morgan-Stanley-2026-Early-Insights-Program/en-GB"
 contact_file: areas/network/contacts/morgan-stanley-campus-recruiting.md
 proposed_send: 2026-10-21
-status: draft-not-sent
+status: cut-by-kenneth-2026-10-20
 auto_send: never
 style: short-about-them (rewritten 2026-10-20; original kept as .bak)
 signature: in body once; append nothing

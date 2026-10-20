@@ -33,7 +33,7 @@ Hello,
 
 Your careers page lists fixed income sales and trading among the teams Ramirez is building, and notes the Summer 2026 program is closed. I'm Class of 2029 in Mathematical Finance at Seton Hall, and that desk is where I'm aiming for Summer 2027.
 
-When does the 2027 cycle open, and does it place interns with fixed income sales and trading? Would a call next Tuesday or Wednesday be possible? If not, a one-line reply is enough.
+When does the 2027 cycle open, and does it place interns with fixed income sales and trading? Would a call next Monday, Wednesday or Friday be possible? I'm happy to work around your schedule. If not, a one-line reply is enough.
 
 Best regards,
 Kenneth Lionel

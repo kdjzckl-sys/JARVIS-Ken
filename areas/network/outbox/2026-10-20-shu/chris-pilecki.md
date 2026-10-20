@@ -35,7 +35,7 @@ From 2008 to 2014 you traded equity index, fixed income, FX and commodity future
 
 I'm a Mathematical Finance sophomore at Seton Hall, and systematic trading is where my coursework points.
 
-I'd like to hear what that systems research looked like from the inside. Would you be open to a call next Wednesday or Thursday? If not, a line on how it worked would still help.
+I'd like to hear what that systems research looked like from the inside. Would you be open to a call next Monday, Wednesday or Friday? Happy to work around your schedule. If not, a line on how it worked would still help.
 
 Best regards,
 Kenneth Lionel

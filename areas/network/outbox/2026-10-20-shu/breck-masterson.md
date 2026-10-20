@@ -35,7 +35,7 @@ You started at JP Morgan as a risk fund accounting manager, ran research at Prof
 
 I'm a sophomore at Seton Hall studying Mathematical Finance, and JPMorgan Markets is where I'm aiming first.
 
-How much did the research years shape the way you trade? Could we speak by phone next Tuesday or Wednesday afternoon? Totally fine to reply by email instead if the week is full.
+How much did the research years shape the way you trade? Could we speak by phone next Monday, Wednesday or Friday? I'll work around your schedule. Totally fine to reply by email instead if the week is full.
 
 Best regards,
 Kenneth Lionel
