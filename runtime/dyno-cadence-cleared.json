@@ -1,1 +1,190 @@
-[]
+[
+ {
+  "id": "fasten-halberstam-llp",
+  "title": "Fasten Halberstam LLP",
+  "subtitle": "Efroim Fasten \u00b7 Managing Partner (Tax & Consulting)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "qual": {
+   "fit": 40,
+   "intent": 0,
+   "score": 40,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "Two sources for the DM: fhllp.com/people + NYC Comptroller Pre-Qualified Auditors list (Active_CPA_List-9.21.26.pdf), which prints Fasten as contact with ext x101 and his email. Co-MP Moti Halberstam (Tax). OPS BUYER: Karolina Musialska, Director of Operations (fhllp.com/people) - ask for her if Fasten screens. 8 offices: 33 Whitehall St Fl 27 NYC (HQ), Brooklyn, Fresh Meadows, Inwood, South Fallsburg NY; Lakewood + Clifton NJ; Boca Raton FL. Independent: no merger/PE hit, site (c) 2026 under own name. No /in/ found for either MP (no bio pages, no LinkedIn links on site) - left for bosch. Hook: 60 staff accountants against 11 managers is a review-bottleneck ratio; prep automation frees manager hours. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 5 / signal 1 / reach 4 \u00b7 New York, NY",
+  "channels": {
+   "email": "efasten@fhllp.com",
+   "phone": "(212) 751-8337 x101"
+  },
+  "verdicts": {
+   "email": "OK",
+   "linkedin": "absent",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "malformed"
+  },
+  "routed_to": [
+   "cruise"
+  ]
+ },
+ {
+  "id": "watsonrice-llp",
+  "title": "WatsonRice, LLP",
+  "subtitle": "Marcevir Bernardo \u00b7 NY Office Managing Partner",
+  "stage": "sourced",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "FOOTPRINT JUDGMENT CALL: the NY office (31 W 34th St Ste 7006) runs as its own LLP entity; Firm Managing Partner Ralph B. Bazilio sits in DC (BCA Watson Rice; rbazilio@WatsonRiceDC.com verified; /in/ralph-bazilio-6bb4619 matches name+firm+title - a second same-name profile exists, use this one). Site names no HQ - confirm on the call that the NY LLP books its own work. Bernardo direct dial from watsonrice.com/leadership/; firm main (212) 447-7300 (careers page, not re-checked). His /in/ matches name and firm, no title shown. Comptroller list contact is Arcelie Bernardo. Minority-owned; government + nonprofit single-audit shop on the NYC Comptroller audit panel. Careers page: no open posts. No PE/consolidator. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 5 \u00b7 New York, NY",
+  "channels": {
+   "email": "marcbernardo@watsonrice.com",
+   "phone": "(212) 447-6162",
+   "linkedin": "https://www.linkedin.com/in/marcevir-bernardo-5a939628"
+  },
+  "verdicts": {
+   "email": "OK",
+   "linkedin": "OK",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "OK"
+  },
+  "routed_to": [
+   "cruise",
+   "apex"
+  ]
+ },
+ {
+  "id": "mspc-certified-public-accountants-and-advisors-pc",
+  "title": "MSPC Certified Public Accountants and Advisors P.C.",
+  "subtitle": "Jon S. Gagliardi \u00b7 Managing Principal (Executive Committee)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "qual": {
+   "fit": 32,
+   "intent": 0,
+   "score": 32,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "DM corroborated 3 ways: mspc.cpa/meet-the-mspc-team (2026), ROI-NJ 2018-11-01 (named managing principal) + 2023-11-16 (leadership expansion), Moore Global directory. OPS BUYER: Patrick M. Trombetta, COO + Executive Committee, x3595, ptrombetta@mspc.cpa (verified); came up through the employee-benefit-plan audit practice. Email pattern first-initial+last@mspc.cpa confirmed by 9 staff addresses on the team page. Offices: 340 North Ave 3rd Fl Cranford (corporate), 546 Fifth Ave NYC. Moore North America member = network, not ownership; no PE/merger since 2018. CAUTION: sells technology consulting / ERP / managed tech services (no AI offer, no AI team) - qualify for overlap before pitching. Only 2026 news is a Feb 2026 Director of Global Tax hire (outside window); undated Audit Senior posting on iHireAccounting. No /in/ found for either. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 3 \u00b7 Cranford, NJ",
+  "channels": {
+   "email": "jgagliardi@mspc.cpa",
+   "phone": "908-272-7000 x3710"
+  },
+  "verdicts": {
+   "email": "OK",
+   "linkedin": "absent",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "malformed"
+  },
+  "routed_to": [
+   "cruise"
+  ]
+ },
+ {
+  "id": "ddk-company-llp",
+  "title": "DDK & Company LLP",
+  "subtitle": "Jeffrey S. Feinman \u00b7 Managing Partner",
+  "stage": "sourced",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "qual": {
+   "fit": 28,
+   "intent": 0,
+   "score": 28,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "/in/ URL is linked from his own firm bio (ddkcpas.com/staff-member/jeffrey-s-feinman/) - slug spells 'jeffery'. Email verified on the same bio; pattern first-initial+last@ddkcpas.com confirmed by a 2nd real address (dneidle@ddkcpas.com, Comptroller list). Second office 1 Penn Plaza NYC, 212.997.0600. Raj Katyal, Director of IT Operations; Ellen Mege, Finance Operations Manager. Morison + DFK network member = not ownership; no merger/PE. OBJECTION RISK: sister brand DDKinfotech sells managed IT/cyber (not AI) - pitch AI in DDK's own tax production, not infrastructure. Blog live with 2026-10-12 posts. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 4 \u00b7 Jericho, NY",
+  "channels": {
+   "email": "jfeinman@ddkcpas.com",
+   "phone": "516.277.9700",
+   "linkedin": "https://www.linkedin.com/in/jeffery-feinman/"
+  },
+  "verdicts": {
+   "email": "OK",
+   "linkedin": "partial-lastname-only",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "OK"
+  },
+  "routed_to": [
+   "cruise"
+  ]
+ },
+ {
+  "id": "mayer-rispler-co-pc",
+  "title": "Mayer Rispler & Co., PC",
+  "subtitle": "Michael Friedman \u00b7 Managing Partner",
+  "stage": "sourced",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "qual": {
+   "fit": 28,
+   "intent": 0,
+   "score": 28,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "Firm bio says Friedman 'manages all facets of the Firm and supervises its ongoing operations' (risplercpa.com/friedman.php). /in/ headline reads 'PARTNER CPA FIRM - MAYER RISPLER & COMPANY' (name+firm match); a same-name duplicate exists at /in/michael-friedman-40128b63 - do NOT use that one. Main line on site + Comptroller list. Partner Joseph Schwartz, josephs@risplercpa.com (verified, single example - no pattern). 18 Heyward St Brooklyn HQ + Lakewood NJ office. BDO Alliance = referral network, not ownership; independent. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 4 \u00b7 Brooklyn, NY",
+  "channels": {
+   "phone": "(718) 852-9200",
+   "linkedin": "https://www.linkedin.com/in/michael-friedman-3369a362"
+  },
+  "verdicts": {
+   "email": "absent",
+   "linkedin": "OK",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "OK"
+  },
+  "routed_to": [
+   "apex"
+  ]
+ }
+]

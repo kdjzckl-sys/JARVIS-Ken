@@ -1,1 +1,111 @@
-[]
+[
+ {
+  "id": "fasten-halberstam-llp",
+  "title": "Fasten Halberstam LLP",
+  "subtitle": "Efroim Fasten \u00b7 Managing Partner (Tax & Consulting)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "fit": 40,
+  "band": "warm",
+  "channels": {
+   "email": "efasten@fhllp.com",
+   "phone": "(212) 751-8337 x101"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "New York, NY"
+ },
+ {
+  "id": "watsonrice-llp",
+  "title": "WatsonRice, LLP",
+  "subtitle": "Marcevir Bernardo \u00b7 NY Office Managing Partner",
+  "stage": "sourced",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "fit": 36,
+  "band": "cold",
+  "channels": {
+   "email": "marcbernardo@watsonrice.com",
+   "phone": "(212) 447-6162",
+   "linkedin": "https://www.linkedin.com/in/marcevir-bernardo-5a939628"
+  },
+  "routed_to": [
+   "apex"
+  ],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "New York, NY"
+ },
+ {
+  "id": "mspc-certified-public-accountants-and-advisors-pc",
+  "title": "MSPC Certified Public Accountants and Advisors P.C.",
+  "subtitle": "Jon S. Gagliardi \u00b7 Managing Principal (Executive Committee)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "fit": 32,
+  "band": "cold",
+  "channels": {
+   "email": "jgagliardi@mspc.cpa",
+   "phone": "908-272-7000 x3710"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Cranford, NJ"
+ },
+ {
+  "id": "ddk-company-llp",
+  "title": "DDK & Company LLP",
+  "subtitle": "Jeffrey S. Feinman \u00b7 Managing Partner",
+  "stage": "sourced",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "fit": 28,
+  "band": "cold",
+  "channels": {
+   "email": "jfeinman@ddkcpas.com",
+   "phone": "516.277.9700",
+   "linkedin": "https://www.linkedin.com/in/jeffery-feinman/"
+  },
+  "routed_to": [
+   "cruise"
+  ],
+  "drops": [],
+  "email_provenance": "Email verified",
+  "footprint": "OK",
+  "loc": "Jericho, NY"
+ },
+ {
+  "id": "mayer-rispler-co-pc",
+  "title": "Mayer Rispler & Co., PC",
+  "subtitle": "Michael Friedman \u00b7 Managing Partner",
+  "stage": "sourced",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "fit": 28,
+  "band": "cold",
+  "channels": {
+   "phone": "(718) 852-9200",
+   "linkedin": "https://www.linkedin.com/in/michael-friedman-3369a362"
+  },
+  "routed_to": [
+   "apex"
+  ],
+  "drops": [],
+  "footprint": "OK",
+  "loc": "Brooklyn, NY"
+ }
+]

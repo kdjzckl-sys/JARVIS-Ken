@@ -1,134 +1,5 @@
 [
  {
-  "id": "highline-residential",
-  "title": "Highline Residential",
-  "subtitle": "Bilal Khan \u00c2\u00b7 Co-Founder / President",
-  "stage": "contacted",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:master",
-  "priority": null,
-  "qual": {
-   "fit": 38,
-   "intent": 0,
-   "score": 38,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": true
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "firstname@hlres.com",
-   "phone": "(212) 960-8740"
-  },
-  "notes": "Co-founders Bilal Khan (President), Jaspreet Singh (COO, ops buyer), Daniel Chvatik (CTO). Main 212-960-8740. 10 W 37th St. Founded 2012. Headcount (inference) \u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u20ac\u009d 412 figure likely includes Highline Construction Group affiliate; brokerage-only smaller. \u00c2\u00b7 Signal: FARE Act + tech/finance-founder DNA (Harvard/Brown/MIT) \u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u20ac\u009d already platform-minded, rental+sales volume = automation receptive \u00c2\u00b7 src: rebny.com FARE Act + hlres.com \u00c2\u00b7 BMW fit 4 / signal 3 / reach 4 \u00c2\u00b7 New York, NY\n\nNo one picked up ",
-  "created": "2026-06-30",
-  "updated": "2026-07-06"
- },
- {
-  "id": "resources-real-estate-llc",
-  "title": "Resources Real Estate LLC",
-  "subtitle": "Thomas McCormack \u00c2\u00b7 Senior Partner / Broker of Record",
-  "stage": "contacted",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:master",
-  "priority": null,
-  "qual": {
-   "fit": 38,
-   "intent": 0,
-   "score": 38,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": true
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "firstinitiallastname@resourcesrealestate.com",
-   "phone": "(732) 212-0450",
-   "phone_verified": true
-  },
-  "notes": "Gap 2 (Deal Desk) + Gap 4 (Compliance Co-Pilot). Monmouth. 90+ sales associates (agent count, not W-2 ops headcount \u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u20ac\u009d ops/admin team is the buyer, ~10-20). Co-owners Thomas McCormack (BoR, direct 732-212-0450) + Robert Diakon. HEADCOUNT note: agent count over staff ceiling but ops team in-band. NET-NEW. \u00c2\u00b7 Signal: Independent luxury brokerage (4 offices: Rumson/Atlantic Highlands/Manasquan/Colts Neck), launched in-house Resources Title arm = vertically integrating transaction back-office, the exact function a deal-desk automates \u00c2\u00b7 src: https://www.resourcesrealestate.com/about-resources-real-estate/ \u00c2\u00b7 BMW fit 4 / signal 3 / reach 4 \u00c2\u00b7 Rumson, NJ \n\nThe number was invalid",
-  "created": "2026-06-30",
-  "updated": "2026-07-06"
- },
- {
-  "id": "brokers-3-realtors-inc",
-  "title": "Brokers 3 Realtors Inc",
-  "subtitle": "Judy Martinelly \u00c2\u00b7 Principal / Broker of Record",
-  "stage": "contacted",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:master",
-  "priority": null,
-  "qual": {
-   "fit": 38,
-   "intent": 0,
-   "score": 38,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": true
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "firstinitiallastname@brokers3.com",
-   "phone": "(732) 741-8600"
-  },
-  "notes": "Gap 2 (Deal Desk) + Gap 4 (Compliance Co-Pilot). Monmouth (Shrewsbury; serves Red Bank/Little Silver/Eatontown/Middletown). Principal/BoR Judy Martinelly = single DM. ~35 staff (30 agents + 5 support). Company LI page (DM named here). NET-NEW. name-only (no dated company signal) \u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u20ac\u009d ranks lower on signal. \u00c2\u00b7 Signal: Independent owner-operated brokerage (founded 1983 as 3-woman partnership), 30+ agents + 5 support staff competing on local service vs franchises across 8 Monmouth towns \u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u20ac\u009d deal-desk + compliance is the scale lever \u00c2\u00b7 src: https://brokers3.com/real-estate-broker-shrewsbury/ \u00c2\u00b7 BMW fit 5 / signal 1 / reach 3 \u00c2\u00b7 Shrewsbury, NJ \n\nNot interested in it at the moment ",
-  "created": "2026-06-30",
-  "updated": "2026-07-06"
- },
- {
-  "id": "special-properties-brook-hollow-group-inc",
-  "title": "Special Properties (Brook Hollow Group Inc)",
-  "subtitle": "Jerry DeCrosta \u00c2\u00b7 Broker of Record",
-  "stage": "contacted",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:master",
-  "priority": null,
-  "qual": {
-   "fit": 34,
-   "intent": 0,
-   "score": 34,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": true
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "firstinitiallastname@specialproperties.com",
-   "phone": "(201) 934-9300"
-  },
-  "notes": "Gap 2/4. Bergen (Saddle River). Broker of Record Jerry DeCrosta (since 1978); founder/Marketing Dir Vicki Gaily. Single-office boutique. Company LI page (DMs named here). NET-NEW. \u00c2\u00b7 Signal: Single-office boutique luxury brokerage (founded 1992) competing with Sotheby's/Compass on high-touch service \u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u20ac\u009d transaction-compliance + deal-desk automation is the differentiator \u00c2\u00b7 src: https://www.specialproperties.com/company-profile/special-properties/ \u00c2\u00b7 BMW fit 4 / signal 2 / reach 3 \u00c2\u00b7 Saddle River, NJ \n\nNot in service number",
-  "created": "2026-06-30",
-  "updated": "2026-07-13"
- },
- {
   "id": "integrated-real-estate-and-management-llc",
   "title": "Integrated Real Estate and Management LLC",
   "subtitle": "(no DM identified) \u00c2\u00b7 Broker of Record",
@@ -7522,38 +7393,6 @@
   "updated": "2026-06-30"
  },
  {
-  "id": "national-integrity-title-agency",
-  "title": "National Integrity Title Agency",
-  "subtitle": "George E. Duffield Sr. & Fran Turchi \u00c2\u00b7 Owners/Partners",
-  "stage": "contacted",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-06-17-nj-title-mortgage-outside-hudson",
-  "priority": null,
-  "qual": {
-   "fit": 46,
-   "intent": 0,
-   "score": 46,
-   "band": "warm",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": true
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "firstname@nationalintegritytitle.com",
-   "phone": "(856) 427-4343"
-  },
-  "notes": "REUSED. Dual-owner; lead with Duffield (named owner). 40+ team = upper edge of micro-shop scope but still privately-owned independent, no enterprise parent, no in-house AI. Main line may hit reception. \u00c2\u00b7 Signal: 10-yr leadership milestone (Mar 2015 takeover) + multi-state expansion to Philadelphia & Palm Beach Gardens FL + new Northfield satellite + prior Dir-of-Ops/Dir-of-Marketing hires = active scaling/ops buildout; FinCEN RRE whiplash spine \u00c2\u00b7 BMW fit 5 / signal 4 / reach 4 \u00c2\u00b7 Marlton (Burlington), NJ",
-  "created": "2026-06-30",
-  "updated": "2026-06-30"
- },
- {
   "id": "tower-management-service-lp",
   "title": "Tower Management Service L.P.",
   "subtitle": "Jon A. Schiavo \u00c2\u00b7 President / Director",
@@ -8922,7 +8761,7 @@
   "id": "carollo-management",
   "title": "Carollo Management",
   "subtitle": "Anthony Carollo \u00c2\u00b7 Founder & Owner",
-  "stage": "sourced",
+  "stage": "contacted",
   "acv": null,
   "next_action": "CALL: Anthony Carollo 718-366-6636 -- HPD lapse opener; multi-borough PM firm; compliance risk angle. Was overdue 2026-10-08.",
   "next_touch": "2026-10-16",
@@ -8930,8 +8769,8 @@
   "priority": "yellow",
   "qual": {
    "fit": 36,
-   "intent": 0,
-   "score": 36,
+   "intent": 2,
+   "score": 38,
    "band": "cold",
    "checklist": {
     "budget": false,
@@ -8947,7 +8786,7 @@
   },
   "notes": "Ex-NYPD founder, family firm. Two offices (Glendale + Whitestone). Name-only signal. \u00c2\u00b7 Signal: Residential PM across Queens/Brooklyn/Bronx/Nassau/Suffolk since 2003; multi-borough scatter - high call volume \u00c2\u00b7 src: carollomanagement.com (2026) \u00c2\u00b7 BMW fit 4 / signal 2 / reach 4 \u00c2\u00b7 Glendale, NY | 10-06: Added to HPD PM call priority tier per Aston 10-02 brief. Call tomorrow after EFK+BHS. \u00b7 10-08 DISPATCH: 1d overdue. Call Anthony Carollo 718-366-6636 \u2014 HPD lapse opener (multi-borough PM).",
   "created": "2026-07-14",
-  "updated": "2026-10-15"
+  "updated": "2026-10-19"
  },
  {
   "id": "horizon-management",
@@ -14738,7 +14577,7 @@
   "id": "chatham-asset-management-llc",
   "title": "Chatham Asset Management LLC",
   "subtitle": "Anthony Melchiorre \u00c2\u00b7 Founder & Managing Member",
-  "stage": "sourced",
+  "stage": "contacted",
   "acv": null,
   "next_action": "Work / contact",
   "next_touch": "",
@@ -14761,9 +14600,9 @@
   "channels": {
    "phone": "(973) 701-2431"
   },
-  "notes": "STALE SIGNAL, ranked accordingly - but it is the right KIND of signal for this lane. 26 Main Street, Suite 204, Chatham NJ 07928. A credit hedge fund that has already paid $19.3M over trade-execution conduct has a permanent, funded surveillance and books-and-records mandate - that is the opener, not 'AI for your back office'. Reported ~$4.3B AUM as of 2019; current AUM unverified and NOT estimated here. One of very few NJ-headquartered hedge funds that clears even the widened band. Verify the SEC matter is fully closed before dialing - do not open a call on a live enforcement action. \u00c2\u00b7 Signal: SEC charged the firm and Melchiorre over improper fixed-income securities trading; settled for more than $19.3M in combined disgorgement, prejudgment interest and civil penalties. STALE - 2023, not a 2026 event. (2023-04) \u00c2\u00b7 src: sec.gov press release 2023-72 \u00c2\u00b7 BMW fit 4 / signal 2 / reach 4 \u00c2\u00b7 Chatham, NJ",
+  "notes": "STALE SIGNAL, ranked accordingly - but it is the right KIND of signal for this lane. 26 Main Street, Suite 204, Chatham NJ 07928. A credit hedge fund that has already paid $19.3M over trade-execution conduct has a permanent, funded surveillance and books-and-records mandate - that is the opener, not 'AI for your back office'. Reported ~$4.3B AUM as of 2019; current AUM unverified and NOT estimated here. One of very few NJ-headquartered hedge funds that clears even the widened band. Verify the SEC matter is fully closed before dialing - do not open a call on a live enforcement action. \u00c2\u00b7 Signal: SEC charged the firm and Melchiorre over improper fixed-income securities trading; settled for more than $19.3M in combined disgorgement, prejudgment interest and civil penalties. STALE - 2023, not a 2026 event. (2023-04) \u00c2\u00b7 src: sec.gov press release 2023-72 \u00c2\u00b7 BMW fit 4 / signal 2 / reach 4 \u00c2\u00b7 Chatham, NJ \n\n10/19- went to voicemail. left voicemail ",
   "created": "2026-08-28",
-  "updated": "2026-08-28"
+  "updated": "2026-10-19"
  },
  {
   "id": "palladium-equity-partners-llc",
@@ -17326,41 +17165,6 @@
   "updated": "2026-09-08"
  },
  {
-  "id": "candlelight-curated-inc",
-  "title": "Candlelight Curated Inc.",
-  "subtitle": "Peter Demakos \u00c2\u00b7 Chief Executive Officer",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-09-05-njny-vc-startups",
-  "priority": null,
-  "qual": {
-   "fit": 48,
-   "intent": 0,
-   "score": 48,
-   "band": "warm",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "@candlelightcab.com",
-   "phone": "(716) 415-4382",
-   "twitter": "none-found",
-   "instagram": "https://www.instagram.com/candlelight_cabinetry/",
-   "referral": "cold-syndicate: Demakos bought the plant with two named co-investors plus Quebec manufacturer Cuisine Ideale (ESD 2026-05-14); Aaron Santarosa; Jon Ebel (co-investors in Candlelight Curated Inc., named in the ESD release)"
-  },
-  "notes": "NET-NEW. DO NOT DIAL (716) 434-6543 - THE HIGHEST BURN-RISK NUMBER FOUND ON THIS RUN. That number is all over the directories (chamberofcommerce.com, 411.info, superpages, even woodproducts.ny.gov) but it belongs to the FORECLOSED PREDECESSOR, Candlelight Cabinetry. The new entity publishes (716) 415-4382 on its own live contact page, which I fetched and verified myself. TWO ADDRESSES, BOTH REAL: 24 Michigan Street is USPS/mail only; 344 Park Avenue is the UPS/FedEx shipping address. Both Lockport NY 14094. HEADCOUNT WARNING: LinkedIn /company/candlelight-cabinetry shows 201-500 - that is the STALE LEGACY PAGE from before the foreclosure, when the old plant employed ~170. Do not quote it. Buyers: Peter Demakos (CEO) with Aaron Santarosa, Jon Ebel, and Quebec-based Cuisine Ideale. DM corroborated on the ESD release plus BTPM 2026-05-15. OPS PAIN - MAXIMUM PAIN, MINIMUM INCUMBENT SYSTEM: they are restarting a made-to-order custom cabinetry plant from a COLD STOP at ~20 of a targeted 100 heads. The quote -> cut-list -> daily production-schedule chain has to be rebuilt from zero across variable door styles, species and finishes, while honoring pre-foreclosure customer orders and standing up a Quebec partner's precision equipment. And every shipment has to carry the right one of two addresses - mail to 24 Michigan, freight to 344 Park - exactly the kind of thing that goes wrong at 5x volume. Square footage is not published anywhere I could find, including the ESD release. LINKEDIN = not-found, NOT blank: no /in/ profile ties any Peter Demakos to Candlelight Curated. A plausible but UNCONFIRMED candidate exists (/in/peter-demakos-pe-017088101/, a Buffalo mechanical engineer with Niagara Blower / Triton Mechanical / SSBrakes history matching the press description \"Buffalo native with a background in construction and manufacturing\") - NOT shipped, because no source links him to this company. INSTAGRAM CAVEAT: candlelight_cabinetry is the LEGACY brand handle - treat it like the blacklisted legacy phone number and confirm it sits under the new ownership before referencing it. \u00c2\u00b7 Signal: Up to $2,000,000 in Excelsior Jobs Program tax credits announced 2026-05-14 to REOPEN the foreclosed Candlelight Cabinetry plant under new ownership, against $11,000,000 private investment and 100 jobs. As of 2026-06-18 they were 'weeks away from reaching full production' with ~20 of those 100 seats filled (2026-05-14) \u00c2\u00b7 BMW fit 5 / signal 4 / reach 5 \u00c2\u00b7 Lockport, NY",
-  "created": "2026-09-08",
-  "updated": "2026-09-08"
- },
- {
   "id": "ridgeview-title-settlements-llc",
   "title": "Ridgeview Title & Settlements, LLC",
   "subtitle": "Jennifer Issa \u00c2\u00b7 President",
@@ -18883,7 +18687,7 @@
   "id": "tkr-property-services-inc",
   "title": "TKR Property Services, Inc.",
   "subtitle": "Howard L. Mandel \u00b7 President",
-  "stage": "sourced",
+  "stage": "contacted",
   "acv": null,
   "next_action": "CALL: Howard Mandel (718) 788-7900 -- HPD lapse opener; 90 buildings 16 expired over 1yr; MDL s.325 rent-recovery bar. HPD WINDOW CLOSES ~2026-10-20 (5 days)",
   "next_touch": "2026-10-16",
@@ -18906,9 +18710,9 @@
   "channels": {
    "phone": "(718) 788-7900"
   },
-  "notes": "9920 4th Ave, Brooklyn 11209. President per Habitat management roundtable. NY DOS corporate broker licence for TKR Property Services is in his name. Second office line (718) 788-7880. A search snippet names Marc Kurs as President (unconfirmed); HPD contact Jordan Kurs may be family. Stack: Concierge Plus portal + ClickPay. Generic info@tkrmgmt.com. (no DM email found) \u00b7 Signal: NYC HPD: the firm is managing agent of record on 90 buildings; 13 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (16 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 3178 NOSTRAND AVENUE, Brooklyn NY 11229 (reg 365550, ended 2025-09-01); 53 BOERUM PLACE, Brooklyn NY 11201 (reg 378887, ended 2025-09-01). (2025-09-01) \u00b7 BMW fit 5 / signal 5 / reach 3 \u00b7 Brooklyn, NY | 10-06: Top HPD PM call priority. 90 buildings, 16 expired >1yr under MDL. Call tomorrow. Fit 46 warm. \u00b7 10-08 DISPATCH: 1d overdue. Call Howard Mandel (718) 788-7900 \u2014 HPD lapse opener (90 bldgs, 16 expired >1yr).",
+  "notes": "9920 4th Ave, Brooklyn 11209. President per Habitat management roundtable. NY DOS corporate broker licence for TKR Property Services is in his name. Second office line (718) 788-7880. A search snippet names Marc Kurs as President (unconfirmed); HPD contact Jordan Kurs may be family. Stack: Concierge Plus portal + ClickPay. Generic info@tkrmgmt.com. (no DM email found) \u00b7 Signal: NYC HPD: the firm is managing agent of record on 90 buildings; 13 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (16 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 3178 NOSTRAND AVENUE, Brooklyn NY 11229 (reg 365550, ended 2025-09-01); 53 BOERUM PLACE, Brooklyn NY 11201 (reg 378887, ended 2025-09-01). (2025-09-01) \u00b7 BMW fit 5 / signal 5 / reach 3 \u00b7 Brooklyn, NY | 10-06: Top HPD PM call priority. 90 buildings, 16 expired >1yr under MDL. Call tomorrow. Fit 46 warm. \u00b7 10-08 DISPATCH: 1d overdue. Call Howard Mandel (718) 788-7900 \u2014 HPD lapse opener (90 bldgs, 16 expired >1yr). \n\nEmail: howard@tkrmgmt.com 1 touch point 10/19",
   "created": "2026-09-29",
-  "updated": "2026-10-15"
+  "updated": "2026-10-19"
  },
  {
   "id": "harlem-property-management",
@@ -19407,38 +19211,6 @@
   "updated": "2026-10-01"
  },
  {
-  "id": "rand-feuer-klein-rfk-insurance",
-  "title": "Rand, Feuer & Klein (RFK Insurance)",
-  "subtitle": "Denny Klein \u00b7 President, CEO",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "CALL: Ask for Deborah Gangemi SVP Insurance Ops (NOT Denny Klein CEO) 973-582-6200 -- Twenty-one months after Shore, are both books on one expiration calendar yet, or still two?",
-  "next_touch": "2026-10-16",
-  "source": "bmw:2026-10-06-njny-pc-insurance-runway",
-  "priority": null,
-  "qual": {
-   "fit": 36,
-   "intent": 0,
-   "score": 36,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "mixed: firstname@ / first.last@rfkinsurance.com; Denny's address not published",
-   "phone": "973-582-6200"
-  },
-  "notes": "Essex. 4th-gen family firm est. 1922. Artisan contractors, commercial property/auto, WC, liquor. Ops buyer: Deborah Gangemi, SVP Insurance Operations (Deb@). Joey Klein EVP has site-linked LinkedIn (not president). Consolidator search NOT run - run before dialing. DM single-source. \u00b7 Signal: Merged with Shore Agency (Absecon, est. 1929) in 2024 - two offices, two email domains (rfkinsurance.com + shoreagency.com) (2024) \u00b7 src: https://www.rfkinsurance.com/about-us \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 Fairfield, NJ",
-  "created": "2026-10-06",
-  "updated": "2026-10-15"
- },
- {
   "id": "oliver-le-soden-agency-corp",
   "title": "Oliver L.E. Soden Agency Corp",
   "subtitle": "Robert Soden \u00b7 President",
@@ -19501,102 +19273,6 @@
   "updated": "2026-10-06"
  },
  {
-  "id": "merwin-paolazzi-insurance-agency",
-  "title": "Merwin & Paolazzi Insurance Agency",
-  "subtitle": "Michael J. Merwin, CPCU, CIC, CRM, CRIS \u00b7 President / Producer Commercial Lines",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-06-njny-pc-insurance-runway",
-  "priority": null,
-  "qual": {
-   "fit": 40,
-   "intent": 0,
-   "score": 40,
-   "band": "warm",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "first-initial+last@merwinpaolazzi.com (Mmerwin@merwinpaolazzi.com)",
-   "phone": "201-460-8400 x302"
-  },
-  "notes": "Bergen. Commercial-weighted: 7 of 10 staff commercial/surety, 3 commercial producers. Est. 2005, PIA member. 2nd DM: Anthony L. Paolazzi VP/Producer x303. Independence search clean. DM single-source (first-party). No habitational book stated. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 5 / signal 1 / reach 4 \u00b7 Lyndhurst, NJ",
-  "created": "2026-10-06",
-  "updated": "2026-10-06"
- },
- {
-  "id": "john-c-conklin-agency-conklin-kraft",
-  "title": "John C. Conklin Agency (Conklin & Kraft)",
-  "subtitle": "John C. Conklin III \u00b7 President",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-06-njny-pc-insurance-runway",
-  "priority": null,
-  "qual": {
-   "fit": 34,
-   "intent": 0,
-   "score": 34,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "first-initial+last@conklinandkraft.com (Jconklin@conklinandkraft.com)",
-   "phone": "201-487-0800 x180"
-  },
-  "notes": "Bergen. Four agency names under one roof (Conklin & Kraft, Lichenstein, Wertheim, Sher and Nelson-Patterson) = multiple books to track renewals across - strong Runway fit. 3 commercial AMs; condo/renters lines. 4th-gen Conklins are AMs (possible succession). EVP Gerard Quinn x160. Consolidator search NOT run. DM single-source. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 4 \u00b7 New Milford, NJ",
-  "created": "2026-10-06",
-  "updated": "2026-10-06"
- },
- {
-  "id": "generazio-associates-inc",
-  "title": "Generazio Associates Inc.",
-  "subtitle": "Michele Chierico \u00b7 President",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-06-njny-pc-insurance-runway",
-  "priority": null,
-  "qual": {
-   "fit": 38,
-   "intent": 0,
-   "score": 38,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "unknown (only info@generazio.com published)",
-   "phone": "973-429-8100"
-  },
-  "notes": "Essex. Best book fit on the list: habitational, landlord, condo/HOA, contractor. 3 offices (Bloomfield, Hackettstown, Cedar Grove); est. 1971. SVP Phil Chierico. Phone matches FMI locator. Consolidator search NOT run. DM single-source. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 5 / signal 1 / reach 3 \u00b7 Bloomfield, NJ",
-  "created": "2026-10-06",
-  "updated": "2026-10-06"
- },
- {
   "id": "gonzalez-company-insurance-agency",
   "title": "Gonzalez & Company Insurance Agency",
   "subtitle": "Chris Gonzalez \u00b7 Founder (CPCU; CIC per Expertise.com)",
@@ -19655,70 +19331,6 @@
    "phone": "(973) 822-2229"
   },
   "notes": "Morris. SINGLE-SOURCE DM (RocketReach/ZoomInfo); John DeFeo listed VP. Site names nobody, info@ only. Family-owned since 1948; contractors book (heavy COI volume); licensed NJ/NY/PA/NC/FL. @DeFeoAgency on X is company handle, not DM. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 3 \u00b7 Florham Park, NJ",
-  "created": "2026-10-06",
-  "updated": "2026-10-06"
- },
- {
-  "id": "the-coyle-group-of-new-york-inc",
-  "title": "The Coyle Group of New York Inc",
-  "subtitle": "Gordon B. Coyle \u00b7 President (Chief Visionary Officer & President)",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-06-njny-pc-insurance-runway",
-  "priority": null,
-  "qual": {
-   "fit": 32,
-   "intent": 0,
-   "score": 32,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "info@thecoylegroup.com first-party (generic); DM pattern unknown",
-   "phone": "(845) 634-3606"
-  },
-  "notes": "Rockland. Single-source DM (own site; Travelers confirms agency + phone). Commercial-only mid-market (manufacturers, distributors, tech) - not a real-estate book. Site already markets 'proactive renewal management' - pitch Runway as the system behind the claim. Alt contact: Karen Coyle, VP Operations. Family firm since 1929. Different entity from Coyle Insurance Agency Inc (Congers). \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 3 \u00b7 New City, NY",
-  "created": "2026-10-06",
-  "updated": "2026-10-06"
- },
- {
-  "id": "robert-lloyd-coutts-sons",
-  "title": "Robert Lloyd Coutts & Sons",
-  "subtitle": "Glenn K. Coutts Jr. \u00b7 Owner/Operator (3rd generation)",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-06-njny-pc-insurance-runway",
-  "priority": null,
-  "qual": {
-   "fit": 24,
-   "intent": 0,
-   "score": 24,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "unknown (none published)",
-   "phone": "973-539-4900"
-  },
-  "notes": "Morris. Co-owner Linda Coutts Snyder. Contractor's policy, builders risk, dwelling/landlord, BOP, WC. Est. 1930; PIA + IIANJ. Phone matches Travelers locator. One acquisition search clean. DM single-source. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 2 \u00b7 Morristown, NJ",
   "created": "2026-10-06",
   "updated": "2026-10-06"
  },
@@ -20932,38 +20544,6 @@
   "updated": "2026-10-15"
  },
  {
-  "id": "blue-lion-insurance-advisors-llc",
-  "title": "Blue Lion Insurance Advisors LLC",
-  "subtitle": "Elio Vecchiarelli \u00b7 Managing Member",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "CALL: Elio Vecchiarelli 732-649-1600 -- Your AM ad describes renewal remarketing as the job. I am calling about the 90-day clock that job runs on. (ad expires 2026-11-06)",
-  "next_touch": "2026-10-16",
-  "source": "bmw:2026-10-06-njny-pc-insurance-runway",
-  "priority": null,
-  "qual": {
-   "fit": 40,
-   "intent": 0,
-   "score": 40,
-   "band": "warm",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": true
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "Service@BLInsuranceAdvisors.com (generic, first-party)",
-   "phone": "732-649-1600"
-  },
-  "notes": "Monmouth. DM read first-party on https://blinsuranceadvisors.com/about-bl-insurance-advisors/ (2026-10-07) + 2017 office-opening release. 106 Apple St Ste 221. Keystone Agency Partners MEMBER (network; agency still owner-held) - ask whether Keystone pushes its own tooling. NJ Agents Alliance member. King Risk bought Fidens (Red Bank) nearby in 2026. \u00b7 Signal: Hiring Commercial Lines Account Manager $60-80k + commission, 5+ yrs independent-agency, duties include remarketing and negotiating renewals; datePosted 2026-08-11, re-posted 2026-09-20, valid to 2026-11-06 (2026-09-20) \u00b7 BMW fit 4 / signal 4 / reach 4 \u00b7 Tinton Falls, NJ",
-  "created": "2026-10-07",
-  "updated": "2026-10-15"
- },
- {
   "id": "insurox-group-inc",
   "title": "Insurox Group Inc",
   "subtitle": "Igor Sekuloski / Desanka Bumbarovska \u00b7 Co-founders (Bumbarovska: Founder & CFO)",
@@ -21179,5 +20759,849 @@
   "notes": "Phone from the company's own SEC 10-K (https://www.sec.gov/Archives/edgar/data/1809750/000147793226001867/edbl_10k.htm), same number on its Form D. CEO corroborated by the ROI-NJ article (quoted) and SEC Form D. CAVEATS: distressed Nasdaq microcap (three reverse splits since 2024, repeated unregistered share sales through 2026-10-01) - expect a cash-constrained buyer; runs proprietary GreenThumb 2.0 growing technology, so some in-house tech capability; not a VC portfolio company. New CFO 8 weeks into the seat is the more useful hook than the NOL sale. Careers page links out to Indeed only. Dedupe CLEAR. \u00b7 Signal: Preliminary NJEDA approval (reported 2026-10-09) to sell NJ net operating losses for cash under NJEDA's 2026 NOL tax-loss transfer program as non-dilutive capital (amount not disclosed); new CFO Jonathan Gutoski started 2026-08-17. (2026-10-09) \u00b7 BMW fit 3 / signal 3 / reach 3 \u00b7 Belvidere, NJ",
   "created": "2026-10-10",
   "updated": "2026-10-10"
+ },
+ {
+  "id": "berkshire-global-advisors",
+  "title": "Berkshire Global Advisors",
+  "subtitle": "Julie Mitchell \u00b7 Chief Operating Officer",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-15-njny-ib-pe",
+  "priority": null,
+  "qual": {
+   "fit": 48,
+   "intent": 0,
+   "score": 48,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "+1 212-207-1000"
+  },
+  "notes": "DM single-source (firm team page, Operations filter). HQ 527 Madison Ave 3rd Fl = FINRA BrokerCheck main office (Berkshire Global Advisors LP, CRD 124180, 212-207-1000). Signal dates are the firm's own transaction-post dates and can lag announcements. Alternates: Caleb Burchenal (Partner & Chief Accounting Officer), Maria Suarez (VP Business Development). No relation to Berkshire Hathaway. (no email found) \u00b7 Signal: Six exclusive-advisor mandates posted 2026-07-09..2026-10-01 (Spire Investment Partners 10-01, Ironbark Financial 09-28, ORIX USA 09-24, Bennelong Funds 09-16, Spire Partners + Venturi Private Wealth 07-09): asset/wealth-mgmt M&A velocity on a 26-person team (2026-10-01) \u00b7 BMW fit 5 / signal 5 / reach 4 \u00b7 New York, NY",
+  "created": "2026-10-15",
+  "updated": "2026-10-15"
+ },
+ {
+  "id": "republic-capital-group",
+  "title": "Republic Capital Group",
+  "subtitle": "Allie Mazzapica \u00b7 Vice President of Operations",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-15-njny-ib-pe",
+  "priority": null,
+  "qual": {
+   "fit": 46,
+   "intent": 0,
+   "score": 46,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "212-862-5050"
+  },
+  "notes": "DM on 2 sources but titles differ: team page = VP of Operations; 10-14 release media contact = VP, Communications - ask for operations. HQ 50 Rockefeller Plaza Ste 1250 (contact page, NEW YORK dateline, BrokerCheck main office CRD 334963). Phone from firm site; BrokerCheck BD line is 832-980-3500 (Houston). Alternate: John Langston, Founder & CEO. The internship program is a natural student opener. (no email found for DM) \u00b7 Signal: Financial advisor to E.A. Buck Financial Services on a strategic minority investment from LNC Partners (PR Newswire 2026-10-14); same-quarter growth: new Winter Park FL office and a virtual IB internship program launched (2026-10-14) \u00b7 BMW fit 5 / signal 4 / reach 4 \u00b7 New York, NY",
+  "created": "2026-10-15",
+  "updated": "2026-10-15"
+ },
+ {
+  "id": "mts-health-partners",
+  "title": "MTS Health Partners",
+  "subtitle": "Dennis Conroy \u00b7 Partner, CFO, COO",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-15-njny-ib-pe",
+  "priority": null,
+  "qual": {
+   "fit": 42,
+   "intent": 0,
+   "score": 42,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(212) 887-2100"
+  },
+  "notes": "HQ 623 Fifth Ave 14th Fl = BrokerCheck main office of MTS Securities LLC (CRD 104059). Conroy's employment corroborated by MarketScreener (at MTS since 2013); CFO/COO title is firm-site only. Has a built-out 13-person ops bench, so the angle is analyst throughput, not an empty seat. Alternate ops seat: Kim Berlowitz, VP of Operations. (no email found) \u00b7 Signal: Advised Santen on the divestiture of Advanced Vision Science to SpyGlass Pharma (closed 2026-10-01) and JCR on its JR-141 license with Italfarmaco (2026-10-02); 9 mandates on the 2026 transactions page (2026-10-01) \u00b7 BMW fit 4 / signal 5 / reach 4 \u00b7 New York, NY",
+  "created": "2026-10-15",
+  "updated": "2026-10-15"
+ },
+ {
+  "id": "consonance-capital-partners",
+  "title": "Consonance Capital Partners",
+  "subtitle": "Mary Sobon \u00b7 Chief Financial Officer",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-15-njny-ib-pe",
+  "priority": null,
+  "qual": {
+   "fit": 40,
+   "intent": 0,
+   "score": 40,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(212) 660-8060"
+  },
+  "notes": "DM single-source (firm team page, Compliance & Finance); signal corroborated by 3 sources. Firm main line (545 Madison Ave 7th Fl) matches ADV. Sister hedge fund (Consonance Capital Management) shares the site - target the PE side. Alternates: Managing Partners Mitchell Blutt, Nancy-Ann DeParle, Benjamin Edmands, Stephen McKenna. (no email found) \u00b7 Signal: Closed oversubscribed Consonance Private Equity III at its $1.35B hard cap in under 4 months (firm news 2026-10-08; Latham 2026-10-09), US lower/middle-market healthcare; VP hire in Jun 2026. No portfolio-ops seat, only an advisory Operating Council - that absence is the opener (2026-10-08) \u00b7 BMW fit 4 / signal 5 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-15",
+  "updated": "2026-10-15"
+ },
+ {
+  "id": "the-beekman-group",
+  "title": "The Beekman Group",
+  "subtitle": "Vincent Aiello \u00b7 Chief Financial Officer",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-15-njny-ib-pe",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "646-502-3300"
+  },
+  "notes": "DM corroborated: firm team page + theofficialboard + Mergr. Phone on firm contact page (680 Fifth Ave 21st Fl) matches ADV. Signal is ~8.5 months old and a portfolio-company add-on, not a sponsor deal - lead with serial add-on integration load. Alternate: John G. Troiano, Managing Partner & CEO. (no email found) \u00b7 Signal: Beekman-backed AutoManager completed the acquisition of Macrosmith (2026-01-28); AutoManager is a serial add-on platform (4 deals). No operating-partner / portfolio-ops seat on the internal team - external advisor bench only (2026-01-28) \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-15",
+  "updated": "2026-10-15"
+ },
+ {
+  "id": "broad-sky-partners",
+  "title": "Broad Sky Partners",
+  "subtitle": "Sam Pawliger \u00b7 Portfolio Resource Group (portfolio operations)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-15-njny-ib-pe",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(646) 722-5310"
+  },
+  "notes": "DM single-source (firm team page + bio: ex-Innocor/FXI SVP, ex-BCG). His title is a group name, not a formal title; office location not stated. Main line (34 E 51st St 11th Fl) matches ADV. Weakest signal on the list (portfolio add-on + an exit). Alternates: Tyler Zachem (CEO & Partner); Georgette Kiser (Operating Partner, Tech & Ops). (no email found) \u00b7 Signal: Portfolio co Bully Pulpit International acquired 365 Sherpas (2026-05-05); Broad Sky then exited Smith + Howard to TPG (closed 2026-08-06) after 9 add-ons under its ownership - add-on-heavy sponsor recycling capital (2026-05-05) \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-15",
+  "updated": "2026-10-15"
+ },
+ {
+  "id": "sciens-water",
+  "title": "Sciens Water",
+  "subtitle": "Tom Rooney \u00b7 Operating Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-15-njny-ib-pe",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "212-471-6100"
+  },
+  "notes": "DM on 2 sources: current team page (Operating Partner, NY) + Columbia Water Center profile (chairs the fund's operations committee; 2022-dated). Phone is ADV-declared only - the site publishes none. Mandate includes water utilities (infra-like) but 2026 activity is operating-company add-ons. Alternates: Heramb Ramachandran (CFO), Alexander Loucopoulos (Partner, quoted in both IWS releases). (no email found) \u00b7 Signal: Portfolio co Integrated Water Services acquired AESINC (closed 2026-08-07, announced 2026-08-11) and Tetrasolv (Jun 2026) - two add-ons on one platform in two months (2026-08-11) \u00b7 BMW fit 4 / signal 4 / reach 2 \u00b7 New York, NY",
+  "created": "2026-10-15",
+  "updated": "2026-10-15"
+ },
+ {
+  "id": "ascend-capital-partners",
+  "title": "Ascend Capital Partners",
+  "subtitle": "Duwain Robinson \u00b7 Partner, CFO & CCO",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-15-njny-ib-pe",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "646-689-2100"
+  },
+  "notes": "DM single-source (firm team page only). Phone is the ADV-declared line and does NOT appear on the firm site; site lists toll-free 1-800-370-7815 as fallback. Do NOT call 212-355-4449 (Joele Frank, their PR firm). 300 Park Ave Ste 2210. Alternates: In Seon Hwang / Dr. Richard Park, Managing Partners. (no email found) \u00b7 Signal: Fund II closed oversubscribed at $791M above a $700M target (2026-02-24); deploying into physician-group / value-based-care platforms (Seoul Medical Group, Unison Therapy Services). No operating-partner or portfolio-ops seat on the team page (2026-02-24) \u00b7 BMW fit 4 / signal 4 / reach 2 \u00b7 New York, NY",
+  "created": "2026-10-15",
+  "updated": "2026-10-15"
+ },
+ {
+  "id": "presti-naegele-accounting-advisory-services",
+  "title": "Presti & Naegele Accounting & Advisory Services",
+  "subtitle": "Andrew Presti \u00b7 Founder & Senior Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-14-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 40,
+   "intent": 0,
+   "score": 40,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(212) 736-0055"
+  },
+  "notes": "OPS BUYER = Jennifer Seagrave Presti, Chief Operating Officer (joined 2023; single-source, pntax.com/our-leadership) - the new practice-ops hire likely reports to her; ask for her by name. Andrew Presti corroborated by pntax.com/our-leadership + RocketReach (third-party). Offices: 225 W 35th St NYC (HQ), Syosset LI (same main line), Stamford CT (203) 356-1061. Est. 1982. Attest work sits in sister firm PGRW PLLC (same address, owned by the CPA partners) = alternative-practice structure, not a sponsor; acquired/merger/PE search 0 hits. In-house IT Manager (Gaetano Saladino) + Sys Admin, no AI team - the posting is them starting one. Hook: pitch the diagnostic as the new hire's first 90 days, before the hire lands. No email or /in/ found - left for bosch. \u00b7 Signal: Posted 'Manager of Practice Operations' ($90-135k) on 2026-10-08: firm-wide capacity planning, KPI dashboards in Power BI, automation, and 'explore how AI can be used across current workflows' (2026-10-08) \u00b7 BMW fit 4 / signal 5 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-15",
+  "updated": "2026-10-15"
+ },
+ {
+  "id": "eos-accountants-llp",
+  "title": "EOS Accountants LLP",
+  "subtitle": "Masanobu Tsuchiya \u00b7 Co-Lead Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-14-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 30,
+   "intent": 0,
+   "score": 30,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(201) 836-3710"
+  },
+  "notes": "SIGNAL DATE APPROXIMATE (ADP relative date). Signal is a talent-acquisition seat, not ops/IT - graded medium. Co-Lead MP Shinji Koyama (tax) is the second DM (single-source); Tsuchiya (audit) corroborated by eosllp.com/about-eos/staff-list/ + outline page + Crunchbase snippet. HQ 500 Frank W. Burr Blvd, Teaneck (eosllp.com/about-eos/office/); alt line (201) 836-5873. 8 offices (NJ HQ, Atlanta, Novi MI, Rolling Meadows IL, Houston, Santa Clara, Torrance, Honolulu) + Tokyo member company. Independent partnership: 2020-11-30 alliance with ES Next Audit / ESN Tax (Japan) states all three stay independent; no PE/merger hit. Niche = Japanese-owned US subsidiaries, bilingual staff hiring across all offices. No COO/IT seat on 34-person management list; recruiting reports to an unnamed HR Director - ask for HR Director as the operating buyer. Hook: recruiting + client intake automation across 8 offices. No email or /in/ found. \u00b7 Signal: ADP req 1107 'Talent Acquisition Manager - Teaneck' ($80-90k, management) posted ~2026-10-01 (ADP '14 days ago' on 2026-10-15): 'design efficient recruiting processes', 'review vendor contracts and recruitment tools'; one of 7 open reqs across offices (2026-10-01) \u00b7 BMW fit 3 / signal 3 / reach 3 \u00b7 Teaneck, NJ",
+  "created": "2026-10-15",
+  "updated": "2026-10-15"
+ },
+ {
+  "id": "schultheis-panettieri-llp",
+  "title": "Schultheis & Panettieri, LLP",
+  "subtitle": "Vincent F. Panettieri \u00b7 Co-Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-14-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 28,
+   "intent": 0,
+   "score": 28,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(631) 273-4778"
+  },
+  "notes": "WEAK SIGNAL (staff hiring, not an ops seat). DMs single-source: Co-Managing Partners Vincent F. Panettieri and Peter M. Murray (snpcpa.com/people/). Offices Hauppauge NY (HQ), Floral Park NY, Iselin NJ. Niche: payroll-compliance audits for labor unions and their benefit funds - heavy document intake. Runs an in-house IT arm (snpitg.com: Sage ERP, managed IT, software dev; IT director Justin Katulka) - not an AI seller, but pitch AI-assisted audit document intake as an add-on to their IT shop, not infrastructure. No PE/merger hit. Second Floral Park req: linkedin.com/jobs/view/4479595005. No email or /in/ found. \u00b7 Signal: Two staff reqs posted the same day 2026-10-14 (Accountant-Tax/Audit, Hauppauge; Auditor-Accountant, Floral Park) for a 'growing midsize CPA firm' across 3 offices - capacity strain, staff-level only (2026-10-14) \u00b7 BMW fit 3 / signal 2 / reach 3 \u00b7 Hauppauge, NY",
+  "created": "2026-10-15",
+  "updated": "2026-10-15"
+ },
+ {
+  "id": "bkc-cpas-pc",
+  "title": "BKC, CPAs, PC",
+  "subtitle": "Joseph M. Carducci \u00b7 President",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-14-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(908) 782-7900"
+  },
+  "notes": "Carried from the 2026-10-14 first pass; signal upgraded from none to a weak, INFERRED hiring signal (client not named in the posting). SINGLE-SOURCE + DATED TITLE: Carducci listed first on the Executive Team page (no titles printed); 'President' comes from the Dec 2021 Hodakowski merger release (pr.com/press-release/850667) - confirm on the call. Careers page also lists Tax Manager + Senior Accountant (undated); recruiting contact Emily Carducci. Woodstown office (856) 769-0707. Serial small acquirer (Colantano; Hodakowski & Hodakowski 2021); BDO Alliance = referral alliance, not ownership; no PE. In-house IT services line - pitch tax workflow capacity, not infrastructure. No email (obfuscated) or /in/ - left for bosch. \u00b7 Signal: (inference) Paro posted a Senior Tax Accountant role 2026-08-26 (earlier copy 2026-07-23) for an unnamed 'Top 400' firm, Flemington preferred / Woodstown considered, 'currently expanding its tax practice' - the office pair matches only BKC; tax-production hire, not ops (2026-08-26) \u00b7 BMW fit 4 / signal 2 / reach 3 \u00b7 Flemington, NJ",
+  "created": "2026-10-15",
+  "updated": "2026-10-15"
+ },
+ {
+  "id": "ursb-bancorp-inc-united-roosevelt-savings-bank",
+  "title": "URSB Bancorp, Inc. (United Roosevelt Savings Bank)",
+  "subtitle": "Kenneth R. Totten \u00b7 Chairman, President & CEO",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-18-njny-financial-services",
+  "priority": null,
+  "qual": {
+   "fit": 44,
+   "intent": 0,
+   "score": 44,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "732-802-7416"
+  },
+  "notes": "Direct line published on ursb.bank/meet-the-team (a cell is also published there - NOT for SMS, no consent). Main line 908-541-5445. DM corroborated 3 sources: team page, 8-K signed 2026-07-20, COCC release quote. Headcount FDIC BankFind financials Q2 2026. Very small bank - budget may be thin. Newly public = new compliance load. No AI team seen. \u00b7 Signal: Mutual-to-stock conversion/IPO closed 2026-03-26; selected COCC as new core banking provider (core conversion) and added a VP of Retail Operations, announced 2026-06-29/30 (2026-06-29) \u00b7 BMW fit 4 / signal 5 / reach 5 \u00b7 Carteret, NJ",
+  "created": "2026-10-19",
+  "updated": "2026-10-19"
+ },
+ {
+  "id": "rhinebeck-bancorp-inc-rhinebeck-bank",
+  "title": "Rhinebeck Bancorp, Inc. (Rhinebeck Bank)",
+  "subtitle": "Matthew J. Smith \u00b7 President & CEO",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-18-njny-financial-services",
+  "priority": null,
+  "qual": {
+   "fit": 40,
+   "intent": 0,
+   "score": 40,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "845-454-8555"
+  },
+  "notes": "DM corroborated 3 sources: 8-K 2025-09-16 appointment, 8-K 2026-10-06 signature, 2026 S-1. Phone = rhinebeckbank.com/contact-us customer line (option 3); toll-free 800-772-8760. Headcount FDIC Q2 2026. Fresh capital + operator CEO = best timing in the set. No AI team seen. \u00b7 Signal: Second-step conversion closed: $88.8M raised, new shares on Nasdaq 2026-07-22; CEO is ex-COO of Columbia Bank (seated Oct 2025); 8-K 2026-10-06 board ended exec change-in-control agreements as a 'broader change in corporate philosophy' (2026-07-21) \u00b7 BMW fit 4 / signal 5 / reach 3 \u00b7 Poughkeepsie, NY",
+  "created": "2026-10-19",
+  "updated": "2026-10-19"
+ },
+ {
+  "id": "coastline-wealth-management",
+  "title": "Coastline Wealth Management",
+  "subtitle": "Garrett Taylor \u00b7 CEO / Founder & Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-18-njny-financial-services",
+  "priority": null,
+  "qual": {
+   "fit": 38,
+   "intent": 0,
+   "score": 38,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "631-473-1188"
+  },
+  "notes": "DM corroborated by 2 company releases (Pulse 2.0 2026-08-21; May 2026). No own Form ADV - advisory runs through Kestra Advisory Services (Fusion Advisor Network), so headcount is self-reported, not ADV 5A. Jan 2025 Z2-led first-lien debt + preferred equity w/ Hamilton Lane SBIC fund and Everside - control terms undisclosed; treat as non-control but UNCONFIRMED. 18 offices in 13 states, HQ Port Jefferson NY. Phone = firm site main line (844-553-7872 is compliance, not DM). Team page names no COO/CCO. GLBA-covered. \u00b7 Signal: Closed senior secured credit facility of up to $100M from Brightwood Capital Advisors and reported 12 completed full/partial practice acquisitions, AUM/AUA past $6B - an ACQUIRER with fresh deal capital (2026-08-21) \u00b7 BMW fit 4 / signal 4 / reach 3 \u00b7 Port Jefferson, NY",
+  "created": "2026-10-19",
+  "updated": "2026-10-19"
+ },
+ {
+  "id": "garden-savings-federal-credit-union",
+  "title": "Garden Savings Federal Credit Union",
+  "subtitle": "Michael Powers \u00b7 President & CEO",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-18-njny-financial-services",
+  "priority": null,
+  "qual": {
+   "fit": 38,
+   "intent": 0,
+   "score": 38,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "973-576-2000"
+  },
+  "notes": "DM corroborated 2 sources: NCUA record + 2026-06-30 CSO release quoting Powers. 973-576-2000 = NCUA main-office line; website shows 888-554-9328. Headcount is an asset-size estimate - NCUA 5300 call report FTE not pulled. Site runs a 'Garden Information Assistant' tool (likely vendor bot, not an in-house AI team - probe). Closest match to the lane's ideal post-deal signal. \u00b7 Signal: ACQUIRER: GAF Linden Employees FCU merging into Garden Savings (NCUA docket NCUA-2026-1257, member vote 2026-08-10); new Chief Sales Officer Janine Roldan (ex-COO of Pinnacle FCU, absorbed 2025) announced 2026-06-30 (2026-08-10) \u00b7 BMW fit 4 / signal 4 / reach 3 \u00b7 Parsippany, NJ",
+  "created": "2026-10-19",
+  "updated": "2026-10-19"
+ },
+ {
+  "id": "simon-quick-advisors-llc",
+  "title": "Simon Quick Advisors, LLC",
+  "subtitle": "Christopher Moore \u00b7 Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-18-njny-financial-services",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "973-525-1000"
+  },
+  "notes": "DM corroborated 2 sources: Form ADV Schedule A (CRD 132330; MP since 01/2013, control person) + Pulse 2.0 2026-06-09. Size: ADV Item 5A 97 employees; RAUM $9.0B. Independent - Schedule A lists only individuals. Acquirer (Proquility 2025, Red Hook 2022). Alternates: Steven Pisano (CCO), Thomas Morr (MP), Thomas Sorrentino (CFO since 05/2025). Phone = ADV Item 1F main office. No AI team seen (not positively verified). GLBA-covered. \u00b7 Signal: Launched first PE vehicle (Simon Quick Private Equity Fund I LP): ~$60M initial close 2026-03-31 from 86 investors, targeting $100M by year-end - adds capital calls, K-1s and LP reporting to an RIA back office (2026-06-09) \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 Morristown, NJ",
+  "created": "2026-10-19",
+  "updated": "2026-10-19"
+ },
+ {
+  "id": "first-new-york-federal-credit-union",
+  "title": "First New York Federal Credit Union",
+  "subtitle": "Vikas (Vik) Muktavaram \u00b7 President & CEO",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-18-njny-financial-services",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "518-393-1326"
+  },
+  "notes": "DM corroborated 2 sources: NCUA record + firstnewyork.org releases 2026-01-05 / 2026-02-09. Phone matches NCUA and site (toll-free 800-734-7375). Headcount is an asset-size estimate (5300 FTE not pulled). Absorbed Mohawk Progressive FCU 2024. No AI team seen. Signal is 8 months old - first-year-CEO agenda, not a deal. \u00b7 Signal: New CEO seated 2026-02-09; Albany Business Review profile 2026-08-11 - 'wants the credit union to grow for the right reasons' (2026-02-09) \u00b7 src: https://firstnewyork.org/first-new-yorks-vik-muktavaram/ \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 Albany, NY",
+  "created": "2026-10-19",
+  "updated": "2026-10-19"
+ },
+ {
+  "id": "seneca-bancorp-inc-seneca-savings-bank-na",
+  "title": "Seneca Bancorp, Inc. (Seneca Savings Bank, N.A.)",
+  "subtitle": "Joseph G. Vitale \u00b7 President & CEO",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-18-njny-financial-services",
+  "priority": null,
+  "qual": {
+   "fit": 28,
+   "intent": 0,
+   "score": 28,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "315-638-0233"
+  },
+  "notes": "DM corroborated 2 sources: 8-K 2026-09-08 + 10-Q signed 2026-08-12. Phone = registrant number on SEC 10-Q cover (not seen on senecasavings.com). Headcount FDIC Q2 2026. Weak signal (CFO, not COO/M&A). Small 401(k)/brokerage arm. Ranks last. \u00b7 Signal: CFO succession: Vincent Fazio retired 2026-06-30, Angela M. Krezmer named EVP & CFO (8-K 2026-05-29); a director resigned 2026-09-04 (2026-05-29) \u00b7 BMW fit 3 / signal 2 / reach 3 \u00b7 Baldwinsville, NY",
+  "created": "2026-10-19",
+  "updated": "2026-10-19"
+ },
+ {
+  "id": "prelude-growth-partners",
+  "title": "Prelude Growth Partners",
+  "subtitle": "Neda Daneshzadeh \u00b7 Co-Founder & Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-17-njny-vc-startups",
+  "priority": null,
+  "qual": {
+   "fit": 24,
+   "intent": 0,
+   "score": 24,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "917-409-0120"
+  },
+  "notes": "FIRM-SIDE lead: buys little itself, so the pitch is a path into the consumer portfolio, not a build for the firm. The phone is the firm line on Form ADV filed 2026-03-31 (Item 1.F), re-verified 2026-10-17; 515 Madison Ave Ste 1912. DM is corroborated by the first-party people page plus Pulse2 and NOSH Impact 50, both quoting her as Co-Founder & MP. NO operating/platform partner seat exists: the closest is Jess Weber, Head of Talent, who is outside the title family. The 7 operating advisors are sitting CEOs elsewhere and are not buyers. The alternate DM is Co-MP Alicia Sontag. The only email seen is the generic info@preludegrowth.com, so the field is left blank; bosch owns the DM channel gap. No personal LinkedIn was found. Last week's near-miss (2026-10-10) is resolved by shipping the MP seat, because the ops seat does not exist. \u00b7 Signal: Riverside Natural Foods (MadeGood) bought back Prelude's stake and returned to full family ownership. This is a portfolio exit that frees capital and the team's attention for the next deployment. (2026-10-12) \u00b7 BMW fit 2 / signal 3 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-19",
+  "updated": "2026-10-19"
+ },
+ {
+  "id": "fasten-halberstam-llp",
+  "title": "Fasten Halberstam LLP",
+  "subtitle": "Efroim Fasten \u00b7 Managing Partner (Tax & Consulting)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 40,
+   "intent": 0,
+   "score": 40,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "efasten@fhllp.com",
+   "phone": "(212) 751-8337 x101"
+  },
+  "notes": "Two sources for the DM: fhllp.com/people + NYC Comptroller Pre-Qualified Auditors list (Active_CPA_List-9.21.26.pdf), which prints Fasten as contact with ext x101 and his email. Co-MP Moti Halberstam (Tax). OPS BUYER: Karolina Musialska, Director of Operations (fhllp.com/people) - ask for her if Fasten screens. 8 offices: 33 Whitehall St Fl 27 NYC (HQ), Brooklyn, Fresh Meadows, Inwood, South Fallsburg NY; Lakewood + Clifton NJ; Boca Raton FL. Independent: no merger/PE hit, site (c) 2026 under own name. No /in/ found for either MP (no bio pages, no LinkedIn links on site) - left for bosch. Hook: 60 staff accountants against 11 managers is a review-bottleneck ratio; prep automation frees manager hours. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 5 / signal 1 / reach 4 \u00b7 New York, NY",
+  "created": "2026-10-19",
+  "updated": "2026-10-19"
+ },
+ {
+  "id": "watsonrice-llp",
+  "title": "WatsonRice, LLP",
+  "subtitle": "Marcevir Bernardo \u00b7 NY Office Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "marcbernardo@watsonrice.com",
+   "phone": "(212) 447-6162",
+   "linkedin": "https://www.linkedin.com/in/marcevir-bernardo-5a939628"
+  },
+  "notes": "FOOTPRINT JUDGMENT CALL: the NY office (31 W 34th St Ste 7006) runs as its own LLP entity; Firm Managing Partner Ralph B. Bazilio sits in DC (BCA Watson Rice; rbazilio@WatsonRiceDC.com verified; /in/ralph-bazilio-6bb4619 matches name+firm+title - a second same-name profile exists, use this one). Site names no HQ - confirm on the call that the NY LLP books its own work. Bernardo direct dial from watsonrice.com/leadership/; firm main (212) 447-7300 (careers page, not re-checked). His /in/ matches name and firm, no title shown. Comptroller list contact is Arcelie Bernardo. Minority-owned; government + nonprofit single-audit shop on the NYC Comptroller audit panel. Careers page: no open posts. No PE/consolidator. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 5 \u00b7 New York, NY",
+  "created": "2026-10-19",
+  "updated": "2026-10-19"
+ },
+ {
+  "id": "mspc-certified-public-accountants-and-advisors-pc",
+  "title": "MSPC Certified Public Accountants and Advisors P.C.",
+  "subtitle": "Jon S. Gagliardi \u00b7 Managing Principal (Executive Committee)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 32,
+   "intent": 0,
+   "score": 32,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "jgagliardi@mspc.cpa",
+   "phone": "908-272-7000 x3710"
+  },
+  "notes": "DM corroborated 3 ways: mspc.cpa/meet-the-mspc-team (2026), ROI-NJ 2018-11-01 (named managing principal) + 2023-11-16 (leadership expansion), Moore Global directory. OPS BUYER: Patrick M. Trombetta, COO + Executive Committee, x3595, ptrombetta@mspc.cpa (verified); came up through the employee-benefit-plan audit practice. Email pattern first-initial+last@mspc.cpa confirmed by 9 staff addresses on the team page. Offices: 340 North Ave 3rd Fl Cranford (corporate), 546 Fifth Ave NYC. Moore North America member = network, not ownership; no PE/merger since 2018. CAUTION: sells technology consulting / ERP / managed tech services (no AI offer, no AI team) - qualify for overlap before pitching. Only 2026 news is a Feb 2026 Director of Global Tax hire (outside window); undated Audit Senior posting on iHireAccounting. No /in/ found for either. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 3 \u00b7 Cranford, NJ",
+  "created": "2026-10-19",
+  "updated": "2026-10-19"
+ },
+ {
+  "id": "ddk-company-llp",
+  "title": "DDK & Company LLP",
+  "subtitle": "Jeffrey S. Feinman \u00b7 Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 28,
+   "intent": 0,
+   "score": 28,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "jfeinman@ddkcpas.com",
+   "phone": "516.277.9700",
+   "linkedin": "https://www.linkedin.com/in/jeffery-feinman/"
+  },
+  "notes": "/in/ URL is linked from his own firm bio (ddkcpas.com/staff-member/jeffrey-s-feinman/) - slug spells 'jeffery'. Email verified on the same bio; pattern first-initial+last@ddkcpas.com confirmed by a 2nd real address (dneidle@ddkcpas.com, Comptroller list). Second office 1 Penn Plaza NYC, 212.997.0600. Raj Katyal, Director of IT Operations; Ellen Mege, Finance Operations Manager. Morison + DFK network member = not ownership; no merger/PE. OBJECTION RISK: sister brand DDKinfotech sells managed IT/cyber (not AI) - pitch AI in DDK's own tax production, not infrastructure. Blog live with 2026-10-12 posts. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 4 \u00b7 Jericho, NY",
+  "created": "2026-10-19",
+  "updated": "2026-10-19"
+ },
+ {
+  "id": "mayer-rispler-co-pc",
+  "title": "Mayer Rispler & Co., PC",
+  "subtitle": "Michael Friedman \u00b7 Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 28,
+   "intent": 0,
+   "score": 28,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(718) 852-9200",
+   "linkedin": "https://www.linkedin.com/in/michael-friedman-3369a362"
+  },
+  "notes": "Firm bio says Friedman 'manages all facets of the Firm and supervises its ongoing operations' (risplercpa.com/friedman.php). /in/ headline reads 'PARTNER CPA FIRM - MAYER RISPLER & COMPANY' (name+firm match); a same-name duplicate exists at /in/michael-friedman-40128b63 - do NOT use that one. Main line on site + Comptroller list. Partner Joseph Schwartz, josephs@risplercpa.com (verified, single example - no pattern). 18 Heyward St Brooklyn HQ + Lakewood NJ office. BDO Alliance = referral network, not ownership; independent. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 4 \u00b7 Brooklyn, NY",
+  "created": "2026-10-19",
+  "updated": "2026-10-19"
+ },
+ {
+  "id": "rogoff-company-pc",
+  "title": "Rogoff & Company, P.C.",
+  "subtitle": "Abdellatif E. Elmaghrabi \u00b7 Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(212) 557-5666 x144"
+  },
+  "notes": "SINGLE-SOURCE DM (rogoff.com/staff); succeeded Maurice Rosen. Ext 144 printed on his bio. Bio lists bacco@rogoff.com, likely an assistant inbox, not his - not shipped as his email. Partner Ira D. Strassberg. 801 Second Ave 6th Fl. Independent, site (c) 1946-2026; last deal was the 2015 Ira Rubin practice buy. Headcount above 25 is an inference from partner growth 7->10 since 2015 - confirm on the call. Bio links only the generic linkedin.com home, no /in/. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-19",
+  "updated": "2026-10-19"
+ },
+ {
+  "id": "desantis-kiefer-shall-sarcone-llp",
+  "title": "DeSantis, Kiefer, Shall & Sarcone, LLP",
+  "subtitle": "Donald Sarcone \u00b7 Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-16-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 20,
+   "intent": 0,
+   "score": 20,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(718) 351-2233"
+  },
+  "notes": "Two sources: dkscpa.com/the-firm (MP since 2000) + Staten Island Chamber listing (web.sichamber.com) naming him as contact. Partner Nicole Bulcroft, nbulcroft@dkscpa.com (verified, Comptroller list); Administrative Manager Elizabeth Carbonaro is the gatekeeper. 1675 Richmond Rd. On the NYC Comptroller audit panel. No deals/PE. Site links only the company LinkedIn page - no /in/. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 2 / signal 1 / reach 3 \u00b7 Staten Island, NY",
+  "created": "2026-10-19",
+  "updated": "2026-10-19"
  }
 ]
