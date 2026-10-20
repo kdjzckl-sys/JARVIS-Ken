@@ -22,7 +22,7 @@ crm_link: "areas/network/contacts/amy-reichard.md"
 packet: drafted
 cv_variant: "FINANCE"
 ats: "pass (2026-10-20)"
-reviewed: ""
+reviewed: 2026-10-20
 sourced: 2026-10-20
 applied: ""
 revisit: ""
@@ -109,3 +109,4 @@ systems. I have not used Power BI or Tableau; I'd learn whichever the team uses.
 ## Log
 - 2026-10-20 — Sourced and verified first-party (Workday CXS JR1085772: canApply true, posted 2026-09-09, deadline
   "November 13th" in the body, $25-35/hr). Class-year miss: routed open with a packet per the 09-03 rule, score 52.
+- 2026-10-20 — reviewer: no blocking claim; not eligible as written (disclosed). Fixed: letter no longer opens on the disqualifying grad date (still entered honestly, last paragraph and form); chronology fixed (no "before that"); added teamwork (Point72 Li Auto case, team of four) and detail work (AP, 70-100 invoices/day), both on the attached FINANCE page; cut the generic capstone line.

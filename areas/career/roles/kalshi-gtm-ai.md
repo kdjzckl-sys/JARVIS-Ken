@@ -23,7 +23,7 @@ crm_link: ""
 packet: drafted
 cv_variant: "AI FOUNDER"
 ats: "pass (2026-10-20)"
-reviewed: ""
+reviewed: 2026-10-20
 sourced: 2026-10-20
 applied: ""
 revisit: ""
@@ -62,24 +62,26 @@ See frontmatter `cv_variant` / `ats`.
 
 ### Tailored resume bullets
 - Founder, Auctus Systems & Ops: AI implementation consultancy; architected a multi-agent sourcing, verification and routing pipeline on Next.js, Node and Postgres that has produced 970+ verified targets and moved 210+ into active outreach.
-- Business Development Intern, WOW Brand: grew the verified pool of NY small-business owners from 61 to 1,100+ and built 1,100+ individually researched outreach packets.
-- Founder, Alt. Ego: own product strategy, AI workflow design and go-to-market for a consumer platform targeting a 2026 beta.
+- Business Development Intern, WOW Brand: grew the verified pool of NY small-business owners from 61 to 1,100+ and built the packaging process behind 1,100+ individually researched outreach packets.
+- Built a two-sided limit order book simulator in TypeScript with market-making and execution seats, calibrated against 1.2 million messages of real NASDAQ data.
 - Built an ordered-logit model of Fed decisions and benchmarked it against the fed funds futures strip; the market priced moves 18.5 points better at equal false-alarm cost, and I published that.
 
 ### Note / cover letter (~190 words)
-I'm a Mathematical Finance sophomore at Seton Hall and I've founded two AI companies this year. I'm applying for
-GTM - AI because the job is the thing I already do for my own companies: find the people who care, and get in front of them.
+"Founder energy, whatever it takes" is the line that made me apply. I founded Auctus, an AI implementation consultancy,
+this year, and I've had to find every prospect it has myself.
 
-Three pieces of evidence. I built Auctus's outbound engine myself, a multi-agent pipeline on Next.js, Node and Postgres
-that has produced 970+ verified targets. At WOW Brand I grew a verified prospect pool from 61 to 1,100+, each with a
-researched first touch, which is the affiliate-recruiting motion at a smaller scale. And I built a model of Fed
-decisions, benchmarked it against fed funds futures, and watched the market beat it by 18.5 points, which is the best
-argument for prediction markets I've personally run.
+Four pieces of evidence. I built Auctus's outbound engine myself, a multi-agent pipeline on Next.js, Node and Postgres
+that has produced 970+ verified targets and moved 210+ into active outreach. At WOW Brand I grew a verified prospect
+pool from 61 to 1,100+, each with a researched first touch, which is the affiliate-recruiting motion at a smaller scale.
+On liquidity, I built a limit order book simulator with a market-making seat, calibrated to 1.2 million NASDAQ
+order-book messages. And I built a model of Fed decisions and benchmarked it against fed funds futures: the market
+priced moves 18.5 points better at equal false-alarm cost, which is the best argument for prediction markets I've
+personally run.
 
 The AI markets I'd list first: who ships the next frontier model and when, leaderboard positions on a named
 benchmark by a set date, and whether a named lab announces a new flagship model by quarter-end.
 
-I'm a full-time student and I'm upfront about that.
+I'm a Mathematical Finance sophomore at Seton Hall and a full-time student, and I'm upfront about that.
 
 Kenneth Lionel
 
@@ -103,4 +105,4 @@ does not choose this for you.
 
 ## Log
 - 2026-10-20 — Sourced (lane 3, remote FT) and verified first-party on Kalshi's Ashby board API (title "GTM - AI",
-  location Remote, workplaceType Remote, FullTime, published 2026-07-21). Score 78, packet drafted.
+  location Remote, workplaceType Remote, FullTime, published 2026-07-21). Score 78, packet draft
