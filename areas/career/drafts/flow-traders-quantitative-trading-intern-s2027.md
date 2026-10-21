@@ -8,10 +8,10 @@ score: 75
 closes: rolling
 days_left: rolling
 apply_url: https://job-boards.greenhouse.io/flowtraders/jobs/8047166
-cv_variant: "FINANCE"
-cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
+cv_variant: "S&T"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/flow-traders-quantitative-trading-intern-s2027.md
-generated: 2026-09-10
+generated: 2026-10-21
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -28,7 +28,7 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
-- **FINANCE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf`
+- **S&T** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
 ## Form answers (from profile.yml)
@@ -63,11 +63,11 @@ sponsorship now or in the future?
 Seton Hall University · **May 2029** · Event: leave blank · Other offers: truthfully, blank
 unless something is live · Sponsorship: **No**.
 
-**CV to attach:** `Lionel, Kenneth Resume - FINANCE.pdf` from
+**CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-09-03; 35% coverage,
 misses are the firm's own nouns.
 
-### Resume bullets — the FINANCE PDF carries these; read order for a trading screener
+### Resume bullets — the S&T PDF carries these; read order for a trading screener
 
 - **Co-Vice President, Hall Street Fund** (student-managed investment fund) — oversee the pitch
   process; healthcare equity research pitched to the investment committee; authored the thesis
@@ -82,11 +82,11 @@ misses are the firm's own nouns.
 - **Technical:** Excel; Python — the two the posting names.
 - **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected May 2029.
 
-### The essay — SPINE ONLY. Rewrite in your own words before pasting. 248 words as written — inside the 250 cap with no room to add; cut before you add.
+### The essay — SPINE ONLY. Rewrite in your own words before pasting. 247 words as written — inside the 250 cap with no room to add; cut before you add.
 
 > Trading is the only job I've found where you find out whether you were right the same day.
 >
-> Everything I do now has a slow feedback loop. On the Hall Street Fund, Seton Hall's student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position; I'll know in years if it was good. At Acquisition Network I screened 300+ lower middle-market companies and moved 100+ to pre-LOI; I never saw the closes. I run an AI implementation consultancy where the pipeline I built has 970+ verified targets and no signed client yet. I like all of that work, but I want the version where the scoreboard updates in seconds.
+> Everything I do now has a slow feedback loop. On the Hall Street Fund, Seton Hall's student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position; I'll know in years if it was good. At Acquisition Network I screened 300+ lower middle-market companies and moved 100+ to pre-LOI; I never saw the closes. I run an AI implementation consultancy whose outbound pipeline I built to 970+ verified targets; that compounds over quarters. I like all of that work, but I want the version where the scoreboard updates in seconds.
 >
 > Flow Traders specifically because you make markets rather than take views, and because the posting describes nine weeks on the New York floor doing it — simulations, projects with traders, a desk to improve — instead of a training class about it. The edge in market making is in pricing, speed and discipline, and that suits how I think: I was a two-time high school chess champion and still play competitively, and what I liked was the compounding of small correct decisions under a clock.
 >
