@@ -223,6 +223,12 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   in the queue, freeing lane throughput for new ones, or (2) he tells extro to answer the
   `gary-wolf` real-world question (what happened at the 10-15 event). Full detail in
   `areas/network/extro/state.md`, 2026-10-21 entry.
+  **Addendum, same-day re-invocation:** tried the one untried non-Kenneth path on `gary-wolf`
+  before accepting the block — calendar search ("Startup Grind", all accounts: every account is
+  `not_configured`/unauthorized, so no visibility at all) and Gmail search ("Gary Wolf" / "Quantified
+  Self" / "Startup Grind": zero threads). No connector trail exists. The block is confirmed
+  irreducibly Kenneth's own memory of the event, not an unexplored research avenue. Still FAIL,
+  still Kenneth's action.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is
