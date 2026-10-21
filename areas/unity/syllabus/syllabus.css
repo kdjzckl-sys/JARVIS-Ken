@@ -16,7 +16,7 @@
   --sans:'Inter',Arial,sans-serif;
 }
 
-@page{size:8.5in 11in;margin:.6in .55in .62in;
+@page{size:8.5in 11in;margin:.52in .5in .54in;
   @top-left{content:"Unity Institute  ·  Unity: Leadership in Action";font:600 7pt 'Inter',Arial,sans-serif;
     letter-spacing:.14em;text-transform:uppercase;color:#555;vertical-align:bottom;padding-bottom:8pt}
   @top-right{content:"University review draft";font:600 7pt 'Inter',Arial,sans-serif;
@@ -31,7 +31,7 @@
 
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:#fff;font-family:var(--sans);color:var(--text-2);font-size:9.2pt;line-height:1.4;
+body{background:#fff;font-family:var(--sans);color:var(--text-2);font-size:8.8pt;line-height:1.36;
   -webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}
 b,strong{font-weight:600;color:var(--text)}
@@ -44,7 +44,7 @@ h2{font-family:var(--display);font-weight:700;font-size:14.5pt;line-height:1.15;
 h2::before{content:"";flex:none;width:13pt;height:4.5pt;border-radius:3pt;background:var(--yellow)}
 h2 em{font-style:normal;color:var(--gold)}
 h3{font-family:var(--display);font-weight:600;font-size:10.5pt;line-height:1.2;color:var(--text);break-after:avoid}
-.sec{margin-top:13pt}
+.sec{margin-top:10pt}
 .sec>p:first-of-type,.sec>h2+p{margin-top:5pt}
 .lbl{font-size:7pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
 .keep{break-inside:avoid}
@@ -125,14 +125,15 @@ h3{font-family:var(--display);font-weight:600;font-size:10.5pt;line-height:1.2;c
 .chip.part{border:1px solid var(--gold);color:var(--gold);padding:1pt 5pt}
 .chip.open{border:1px solid #CFCFCF;color:var(--text-3);padding:1pt 5pt}
 .wk.anchor .chip.open{border-color:var(--rule-ink);color:var(--on-ink-3)}
-.wk .cells{display:grid;grid-template-columns:1fr 1.08fr 1.08fr 1fr}
-.wk .cell{padding:5pt 8pt 5pt;border-right:1px solid var(--rule)}
-.wk .cell:last-child{border-right:0}
-.wk .cell.s1{background:#FFFCF2} .wk .cell.s2{background:#FFF7DD}
-.wk .k{font-size:6.8pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);line-height:1.3}
-.wk .cell.s1 .k,.wk .cell.s2 .k{color:var(--text-3)}
+/* two columns, run-in labels: left = what to bring and what you leave with, right = the two sessions */
+.wk .cells{display:grid;grid-template-columns:1fr 1fr}
+.wk .cell{padding:4pt 9pt 5pt}
+.wk .cell.ses2{background:#FFFBEF;border-left:1px solid var(--rule)}
+.wk .cell p{font-size:8.4pt;line-height:1.36}
+.wk .cell p+p{margin-top:3pt}
+.wk .k{font-size:6.9pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-right:2pt}
+.wk .ses2 .k{color:var(--text-3)}
 .wk .k b{color:var(--text)}
-.wk .cell p{margin-top:2pt;font-size:8.3pt;line-height:1.36}
 .wk .meta{display:flex;justify-content:space-between;gap:10pt;padding:3pt 9pt;border-top:1px solid var(--rule);font-size:7.6pt;color:var(--text-3)}
 .wk .meta b{color:var(--text-2)}
 

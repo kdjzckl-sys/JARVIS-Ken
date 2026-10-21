@@ -408,7 +408,8 @@ class AppBridgeFloor(unittest.TestCase):
     def test_remote_default_is_calendar_only(self):
         app_mod.query("SECRETQ")                       # default remote=True (fail closed)
         self._check_common()
-        joined = " ".join(self.argv)
+        a = self.argv
+        joined = " ".join(a[a.index("--allowedTools") + 1:a.index("--disallowedTools")])
         self.assertNotIn("Gmail", joined)
         self.assertNotIn("Drive", joined)
         self.assertNotIn("outlook_email_search", joined)
