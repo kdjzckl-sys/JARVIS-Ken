@@ -209,6 +209,20 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   "no logged-in scraping" boundary as the rest of this file; and a net-new sourcing attempt
   at 5 uncovered firms found no citable primary source. `draftsToday=0/2` stands as a true
   reading today too — see `areas/network/extro/state.md`, 2026-10-05 entry.
+  **Re-confirmed fresh 2026-10-21:** gate read `people=691/20 PASS, draftsToday=0/2 FAIL`. Swept
+  all 28 `channel_verified` + unblocked + no-inline-draft candidates on disk; every one resolved
+  to one of: already has a live draft queued in `areas/network/connect/drafts/` (14), excluded by
+  the standing `personal`/`work` no-draft lane rule (9), correctly held per a prior ruling
+  (`mark-kuehn`, `matthew-sosland`), gated on an unknown real-world outcome only Kenneth can
+  report (`gary-wolf` — did he get an address at the 10-15 event that's already passed?), or
+  deliberately not-yet-due (`david-stengle` pinned to the Nov 6 event, `michael-formisano`
+  explicitly resting until new information, no nudge). Zero candidates forced into a draft to
+  move the number. **Per `bin/loops/lessons/network-outreach.md` les-00055, naming the gating
+  status: this is Kenneth's action, not a file fix** — the only two ways the gate goes green on
+  drafts are (1) Kenneth sends from the ~80+ already-verified, already-drafted messages sitting
+  in the queue, freeing lane throughput for new ones, or (2) he tells extro to answer the
+  `gary-wolf` real-world question (what happened at the 10-15 event). Full detail in
+  `areas/network/extro/state.md`, 2026-10-21 entry.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is
