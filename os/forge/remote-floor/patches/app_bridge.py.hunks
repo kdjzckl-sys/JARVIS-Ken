@@ -1,0 +1,7 @@
+app_query task text no longer lands in jarvis.log (any channel; lengths only).
+
+@@@ FIND
+    log.info("app_bridge -> claude -p: %r", task[:100])
+@@@ REPLACE
+    log.info("app_bridge -> claude -p (%d chars)", len(task))
+@@@ END

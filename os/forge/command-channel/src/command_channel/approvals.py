@@ -1,0 +1,586 @@
+"""Hash-bound approval queue. The thing that gates every send lane.
+
+Contract (vision 2026-08-02 HITL trust contract + decisions/2026-10-21-send-authority-override.md):
+  1. Rendered bytes == queued bytes == consumed bytes. One source: the canonical
+     envelope bytes stored at stage time. render, decide and claim all decode
+     those same bytes; nothing is re-derived from a summary.
+  2. The approval covers EVERY parameter the executor acts on: lane, verb
+     (action_type), recipient / target URL, sending identity, subject, text.
+     Unknown fields are refused at stage time. Parameters are strict ASCII
+     value types; untrusted text may be payload (body/text), never parameter.
+  3. No model in this module or in the executor that consumes claim().
+
+Approval hash = sha256 of canonical_bytes({"v":1,"lane","action_type","payload"}):
+JSON, sorted keys, separators (",", ":"), UTF-8, ensure_ascii False, no Unicode
+normalization. Invisible / bidi / format characters are KEPT in the bytes and
+SHOWN escaped (<U+202E>) in every render, so the card cannot hide a byte the
+hash covers.
+
+decide() refuses unless: approver in the lane's allowlist (fail closed when
+empty), tenant is the configured one and not refused, recomputed hash ==
+stored == submitted, not expired, not already decided (O_EXCL marker), lane not
+killed, and (for approve) the card rendered every field in full. Edit never
+approves: it stages a NEW item with a new hash that needs its own tap.
+
+claim() is the executor's entry: re-reads, recomputes, compares to the hash in
+the approval marker, re-runs lanes.check() (approval loosens nothing), takes an
+O_EXCL claim marker and durably marks EXECUTING before returning the payload.
+execute() wraps claim with the send_cdp pattern: a CLICKING ledger line is
+written BEFORE the side effect, so a crash after it can never cause a re-send.
+"""
+from __future__ import annotations
+
+import base64
+import datetime as dt
+import hmac
+import json
+import re
+import secrets
+import urllib.parse
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Callable, Optional
+
+from . import common as c
+from . import lanes
+from . import ledger
+
+ENVELOPE_VERSION = 1
+MAX_TTL = dt.timedelta(days=7)
+MAX_FIELD_CHARS = 20000            # stage refuses beyond this outright
+MAX_RENDER_FIELD_CHARS = 4000      # a field longer than this (escaped) can't be shown in full
+MAX_CARD_BYTES = 26000             # Teams caps a card payload at ~28 KB; leave headroom
+DECISIONS = ("approve", "skip", "edit")
+SURFACES = ("teams", "cockpit", "cli")
+
+# Same GUID as os/forge/teams-front-door/src/teams_channel.py REFUSED_TENANT_IDS
+# (the Seton Hall tenant). Config may add to this set; it can never remove from it.
+BUILTIN_REFUSED_TENANTS = frozenset({"51f07c22-53b7-44df-b97c-a13261d71075"})
+
+ACTION_TYPES = {
+    "email.reply": "autoreply-email",
+    "teams.reply": "autoreply-teams",
+    "linkedin.connect": "linkedin-exec",
+    "linkedin.message": "linkedin-exec",
+    "linkedin.comment": "linkedin-exec",
+}
+
+# Per channel: required fields, optional fields, and the display order.
+SCHEMAS = {
+    "email": (("channel", "to", "as_identity", "subject", "body"), ("in_reply_to",)),
+    "teams": (("channel", "conversation_id", "as_identity", "body"), ("reply_to_id",)),
+    "linkedin": (("channel", "action", "target_url", "as_identity", "text"), ()),
+}
+TEXT_FIELDS = {"email": "body", "teams": "body", "linkedin": "text"}
+RECIPIENT_FIELDS = {"email": "to", "teams": "conversation_id", "linkedin": "target_url"}
+
+EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(\.[A-Za-z0-9-]{1,63})*\.[A-Za-z]{2,24}$")
+TEAMS_ID_RE = re.compile(r"^[A-Za-z0-9:@._;=-]{1,256}$")
+IDENTITY_RE = re.compile(r"^[A-Za-z0-9._@+:-]{1,128}$")
+MSGID_RE = re.compile(r"^[\x21-\x7e]{1,512}$")
+LINKEDIN_HOSTS = ("www.linkedin.com", "linkedin.com")
+LINKEDIN_PATH_RE = re.compile(r"^/(in|company|posts|feed/update)/[A-Za-z0-9%_.:-]+/?$")
+_ID_RE = re.compile(r"^ap-[0-9]{14}-[0-9a-f]{12}$")
+
+
+class Refused(Exception):
+    """A gate said no. The reason is recorded before this is raised."""
+
+
+class InvalidPayload(Exception):
+    pass
+
+
+# ------------------------------------------------------------------ paths/config
+
+
+def _items() -> Path:
+    return c.sub("approvals") / "items"
+
+
+def _item_path(item_id: str) -> Path:
+    if not isinstance(item_id, str) or not _ID_RE.match(item_id):
+        raise Refused(f"malformed approval id {item_id!r}")
+    return _items() / f"{item_id}.json"
+
+
+def _marker(item_id: str, kind: str) -> Path:
+    return _items() / f"{item_id}.{kind}"
+
+
+def load_config() -> dict:
+    p = c.state_dir() / "config.json"
+    if not p.exists():
+        return {}
+    return json.loads(p.read_text(encoding="utf-8-sig"))
+
+
+# ------------------------------------------------------------------ validation
+
+
+def _ascii_param(name: str, v: Any, rx: re.Pattern) -> None:
+    if not isinstance(v, str) or not rx.match(v):
+        raise InvalidPayload(f"{name} must match {rx.pattern}")
+
+
+def validate(lane: str, action_type: str, payload: Any) -> None:
+    """Complete mediation. Runs at stage AND again at claim."""
+    if action_type not in ACTION_TYPES:
+        raise InvalidPayload(f"action_type {action_type!r} not in {sorted(ACTION_TYPES)}")
+    if ACTION_TYPES[action_type] != lane:
+        raise InvalidPayload(f"action_type {action_type} belongs to lane {ACTION_TYPES[action_type]}, not {lane}")
+    if not isinstance(payload, dict):
+        raise InvalidPayload("payload must be an object")
+    channel = c.LANE_CHANNEL[lane]
+    if payload.get("channel") != channel:
+        raise InvalidPayload(f"payload.channel must be {channel!r} for lane {lane}")
+    required, optional = SCHEMAS[channel]
+    missing = [k for k in required if k not in payload]
+    unknown = [k for k in payload if k not in required and k not in optional]
+    if missing:
+        raise InvalidPayload(f"missing fields: {missing}")
+    if unknown:
+        raise InvalidPayload(f"unknown fields (every parameter must be in the schema): {unknown}")
+    for k, v in payload.items():
+        if not isinstance(v, str):
+            raise InvalidPayload(f"{k} must be a string")
+        if len(v) > MAX_FIELD_CHARS:
+            raise InvalidPayload(f"{k} is {len(v)} chars; the hard limit is {MAX_FIELD_CHARS}")
+    if channel == "email":
+        _ascii_param("to", payload["to"], EMAIL_RE)
+        _ascii_param("as_identity", payload["as_identity"], EMAIL_RE)
+        subj = payload["subject"]
+        if any(ch in subj for ch in "\r\n") or not subj.strip():
+            raise InvalidPayload("subject must be one non-empty line")
+        if "in_reply_to" in payload:
+            _ascii_param("in_reply_to", payload["in_reply_to"], MSGID_RE)
+    elif channel == "teams":
+        _ascii_param("conversation_id", payload["conversation_id"], TEAMS_ID_RE)
+        _ascii_param("as_identity", payload["as_identity"], IDENTITY_RE)
+        if "reply_to_id" in payload:
+            _ascii_param("reply_to_id", payload["reply_to_id"], TEAMS_ID_RE)
+    else:
+        kind = action_type.split(".", 1)[1]
+        if payload["action"] != kind:
+            raise InvalidPayload(f"payload.action must be {kind!r} for {action_type}")
+        _ascii_param("as_identity", payload["as_identity"], IDENTITY_RE)
+        _validate_linkedin_url(payload["target_url"])
+    text = payload[TEXT_FIELDS[channel]]
+    if not text.strip():
+        raise InvalidPayload("outbound text is empty")
+
+
+def _validate_linkedin_url(u: str) -> None:
+    if not isinstance(u, str) or not u.isascii() or any(ord(ch) < 0x21 or ord(ch) == 0x7F for ch in u):
+        raise InvalidPayload("target_url must be printable ASCII with no spaces")
+    p = urllib.parse.urlsplit(u)
+    if p.scheme != "https":
+        raise InvalidPayload("target_url must be https")
+    if p.username or p.password or p.port is not None:
+        raise InvalidPayload("target_url must not carry credentials or a port")
+    if (p.hostname or "") not in LINKEDIN_HOSTS or p.netloc not in LINKEDIN_HOSTS:
+        raise InvalidPayload(f"target_url host must be one of {LINKEDIN_HOSTS}")
+    if p.query or p.fragment:
+        raise InvalidPayload("target_url must not carry a query or fragment")
+    if not LINKEDIN_PATH_RE.match(p.path):
+        raise InvalidPayload("target_url path must be /in/, /company/, /posts/ or /feed/update/<id>")
+
+
+def envelope(lane: str, action_type: str, payload: dict) -> dict:
+    return {"v": ENVELOPE_VERSION, "lane": lane, "action_type": action_type, "payload": payload}
+
+
+# ------------------------------------------------------------------ item io
+
+
+def _read_item(item_id: str) -> dict:
+    p = _item_path(item_id)
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise Refused(f"no such approval {item_id}") from None
+    except Exception as exc:
+        raise Refused(f"approval {item_id} unreadable: {exc}") from None
+
+
+def _write_item(item: dict) -> None:
+    c.atomic_write_json(_item_path(item["id"]), item)
+
+
+def _stored_bytes(item: dict) -> bytes:
+    try:
+        return base64.b64decode(item["envelope_b64"], validate=True)
+    except Exception:
+        raise Refused("stored envelope bytes are not valid base64") from None
+
+
+def _decode_envelope(raw: bytes) -> dict:
+    try:
+        env = json.loads(raw.decode("utf-8"))
+    except Exception as exc:
+        raise Refused(f"stored envelope is not JSON: {exc}") from None
+    if c.canonical_bytes(env) != raw:
+        raise Refused("stored envelope is not in canonical form (duplicate keys or edited bytes)")
+    return env
+
+
+def _same(a: Any, b: Any) -> bool:
+    return isinstance(a, str) and isinstance(b, str) and len(a) == 64 and hmac.compare_digest(a, b)
+
+
+# ------------------------------------------------------------------ stage
+
+
+def stage(lane: str, action_type: str, payload: dict, origin_agent: str,
+          expires_at: Any) -> dict:
+    """Queue one outbound action for a human tap. Returns {id, sha256, ...}."""
+    if lane not in c.LANES:
+        raise InvalidPayload(f"unknown lane {lane!r}")
+    if not c.is_slug(origin_agent):
+        raise InvalidPayload("origin_agent must be a slug")
+    validate(lane, action_type, payload)
+    now = c.now_utc()
+    exp = expires_at if isinstance(expires_at, dt.datetime) else c.parse_ts(expires_at)
+    if exp.tzinfo is None:
+        raise InvalidPayload("expires_at needs a zone")
+    if exp <= now:
+        raise InvalidPayload("expires_at is in the past")
+    if exp - now > MAX_TTL:
+        raise InvalidPayload(f"expires_at is more than {MAX_TTL.days} days out")
+    try:
+        raw = c.canonical_bytes(envelope(lane, action_type, payload))
+    except (UnicodeEncodeError, ValueError) as exc:
+        raise InvalidPayload(f"payload cannot be encoded canonically (lone surrogate?): {exc}") from None
+    sha = c.sha256_hex(raw)
+    item_id = f"ap-{now.strftime('%Y%m%d%H%M%S')}-{secrets.token_hex(6)}"
+    problems = render_problems(json.loads(raw.decode("utf-8")))
+    item = {"id": item_id, "lane": lane, "action_type": action_type, "origin_agent": origin_agent,
+            "created_at": c.iso(now), "expires_at": c.iso(exp), "sha256": sha,
+            "envelope_b64": base64.b64encode(raw).decode("ascii"), "status": "pending",
+            "renderable": not problems, "render_problems": problems}
+    _write_item(item)
+    return {"id": item_id, "sha256": sha, "lane": lane, "renderable": not problems,
+            "render_problems": problems}
+
+
+# ------------------------------------------------------------------ render
+
+
+def _field_order(payload: dict) -> list[str]:
+    required, optional = SCHEMAS[payload["channel"]]
+    return [k for k in required if k in payload] + [k for k in optional if k in payload]
+
+
+def render_problems(env: dict) -> list[str]:
+    problems = []
+    for k in _field_order(env["payload"]):
+        shown, _ = c.escape_hidden(env["payload"][k])
+        if len(shown) > MAX_RENDER_FIELD_CHARS:
+            problems.append(f"field '{k}' is {len(shown)} characters as rendered; the card shows at most "
+                            f"{MAX_RENDER_FIELD_CHARS}, so it cannot be shown in full and cannot be approved")
+    return problems
+
+
+def _load(item_id: str) -> tuple[dict, bytes, dict]:
+    item = _read_item(item_id)
+    raw = _stored_bytes(item)
+    env = _decode_envelope(raw)
+    return item, raw, env
+
+
+def render_card(item_id: str) -> dict:
+    """-> {"card": AdaptiveCard 1.5 dict, "text": plain-text render,
+    "approvable": bool, "problems": [...]}. Every outbound field is shown
+    verbatim with hidden characters escaped. Payload text goes in RichTextBlock
+    TextRuns (not markdown-parsed), never in a markdown TextBlock."""
+    item, raw, env = _load(item_id)
+    sha = c.sha256_hex(raw)
+    payload = env["payload"]
+    problems = render_problems(env)
+    if sha != item.get("sha256"):
+        problems.append("stored bytes do not hash to the recorded sha256")
+    approvable = not problems and item.get("status") == "pending"
+    escapes_total = 0
+    rendered: list[tuple[str, str, int, bool]] = []
+    for k in _field_order(payload):
+        shown, n = c.escape_hidden(payload[k])
+        escapes_total += n
+        truncated = len(shown) > MAX_RENDER_FIELD_CHARS
+        if truncated:
+            shown = shown[:MAX_RENDER_FIELD_CHARS]
+        rendered.append((k, shown, n, truncated))
+
+    exp_et = c.to_eastern(c.parse_ts(item["expires_at"])).strftime("%Y-%m-%d %H:%M ET")
+    facts = [("Lane", env["lane"]), ("Action", env["action_type"]), ("Approval id", item["id"]),
+             ("From agent", item["origin_agent"]), ("Expires", exp_et), ("Status", item.get("status", "?")),
+             ("sha256", sha)]
+    body: list[dict] = [
+        {"type": "TextBlock", "text": f"Approve {env['action_type']} as you?", "weight": "Bolder",
+         "size": "Medium", "wrap": True},
+        {"type": "FactSet", "facts": [{"title": t, "value": v} for t, v in facts]},
+    ]
+    if escapes_total:
+        body.append({"type": "TextBlock", "wrap": True, "color": "Warning",
+                     "text": f"{escapes_total} hidden or special character(s) are shown as <U+XXXX>. "
+                             f"They are in the bytes you are approving."})
+    for k, shown, n, truncated in rendered:
+        body.append({"type": "TextBlock", "text": k.upper().replace("_", " "), "weight": "Bolder",
+                     "spacing": "Medium", "wrap": True})
+        runs = [{"type": "TextRun", "text": shown, "fontType": "Monospace"}]
+        if truncated:
+            runs.append({"type": "TextRun", "text": "\n[TRUNCATED: not shown in full]", "color": "Attention"})
+        body.append({"type": "RichTextBlock", "inlines": runs})
+    for p in problems:
+        body.append({"type": "TextBlock", "text": f"Approve is disabled: {p}", "color": "Attention",
+                     "wrap": True})
+
+    data = lambda d: {"id": item["id"], "sha256": sha, "decision": d}  # noqa: E731
+    text_field = TEXT_FIELDS[payload["channel"]]
+    approve: dict[str, Any] = {"type": "Action.Submit", "title": "Approve", "style": "positive"}
+    if approvable:
+        approve["data"] = data("approve")
+    else:
+        approve["isEnabled"] = False
+        approve["title"] = "Approve (disabled)"
+        approve["data"] = {"id": item["id"], "decision": "none"}
+    edit = {"type": "Action.ShowCard", "title": "Edit",
+            "card": {"type": "AdaptiveCard", "version": "1.5", "body": [
+                {"type": "TextBlock", "wrap": True,
+                 "text": "Editing stages a NEW item with its own card. Nothing is sent from here."},
+                {"type": "Input.Text", "id": "edited_text", "isMultiline": True,
+                 "maxLength": MAX_RENDER_FIELD_CHARS, "value": payload[text_field][:MAX_RENDER_FIELD_CHARS]}],
+                "actions": [{"type": "Action.Submit", "title": "Stage edited version", "data": data("edit")}]}}
+    card = {"type": "AdaptiveCard", "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+            "version": "1.5", "body": body,
+            "actions": [approve, {"type": "Action.Submit", "title": "Skip", "data": data("skip")}, edit]}
+    if len(c.canonical_bytes(card)) > MAX_CARD_BYTES:
+        problems.append(f"card is larger than {MAX_CARD_BYTES} bytes; Teams may not render it whole")
+        approve.pop("data", None)
+        approve.update({"isEnabled": False, "title": "Approve (disabled)",
+                        "data": {"id": item["id"], "decision": "none"}})
+        body.append({"type": "TextBlock", "text": f"Approve is disabled: {problems[-1]}",
+                     "color": "Attention", "wrap": True})
+        approvable = False
+
+    lines = [f"APPROVAL {item['id']}  ({'approvable' if approvable else 'NOT approvable'})"]
+    lines += [f"{t}: {v}" for t, v in facts]
+    if escapes_total:
+        lines.append(f"NOTE: {escapes_total} hidden/special character(s) shown as <U+XXXX>; they are in the bytes.")
+    for k, shown, n, truncated in rendered:
+        lines.append(f"[{k}]")
+        # Every value line is prefixed so a value can never imitate a field header.
+        lines += ["| " + ln for ln in shown.split("\n")]
+        if truncated:
+            lines.append("[TRUNCATED: not shown in full]")
+    for p in problems:
+        lines.append(f"APPROVE DISABLED: {p}")
+    return {"card": card, "text": "\n".join(lines), "approvable": approvable, "problems": problems}
+
+
+# ------------------------------------------------------------------ decide
+
+
+def _log_decision(rec: dict) -> None:
+    rec = {"ts_utc": c.iso(c.now_utc()), **rec}
+    c.append_line_fsync(c.sub("approvals") / "decisions.jsonl", json.dumps(rec, ensure_ascii=False, sort_keys=True))
+
+
+def _refuse(reason: str, **ctx: Any) -> None:
+    _log_decision({"result": "REFUSED", "reason": reason, **ctx})
+    raise Refused(reason)
+
+
+def decide(item_id: str, sha256: str, decision: str, approver_id: str, tenant_id: str,
+           surface: str, edited_text: Optional[str] = None) -> dict:
+    ctx = {"id": str(item_id)[:80], "decision": str(decision)[:16], "approver": str(approver_id)[:80],
+           "tenant": str(tenant_id)[:80], "surface": str(surface)[:16], "submitted_sha256": str(sha256)[:64]}
+    try:
+        item, raw, env = _load(item_id)
+    except Refused as exc:
+        _refuse(str(exc), **ctx)
+    lane = item.get("lane")
+    if decision not in DECISIONS:
+        _refuse(f"decision must be one of {DECISIONS}", **ctx)
+    if surface not in SURFACES:
+        _refuse(f"surface must be one of {SURFACES}", **ctx)
+
+    cfg = load_config()
+    tenant = c.norm_guid(tenant_id)
+    refused = BUILTIN_REFUSED_TENANTS | {c.norm_guid(t) for t in cfg.get("refused_tenant_ids", [])}
+    if not tenant or tenant in refused:
+        _refuse("tenant is refused (Seton Hall or configured refused list)", **ctx)
+    want_tenant = c.norm_guid(cfg.get("tenant_id"))
+    if not want_tenant:
+        _refuse("no tenant_id configured; approvals fail closed", **ctx)
+    if tenant != want_tenant:
+        _refuse("tenant does not match the configured tenant", **ctx)
+
+    allow = {c.norm_guid(a) for a in (cfg.get("approvers") or {}).get(lane, []) if c.norm_guid(a)}
+    if not allow:
+        _refuse(f"approver allowlist for {lane} is empty; approvals fail closed", **ctx)
+    if c.norm_guid(approver_id) not in allow:
+        _refuse("approver is not on this lane's allowlist", **ctx)
+
+    actual = c.sha256_hex(raw)
+    if not (_same(actual, item.get("sha256")) and _same(actual, sha256)):
+        _refuse("hash mismatch: the bytes on file are not the bytes on the card that was tapped", **ctx)
+
+    if c.now_utc() >= c.parse_ts(item["expires_at"]):
+        _refuse("approval expired", **ctx)
+    if item.get("status") != "pending":
+        _refuse(f"already decided (status {item.get('status')})", **ctx)
+
+    killed, why = lanes.is_killed(lane)
+    if killed:
+        _refuse(f"lane {lane} is killed: {why}", **ctx)
+
+    if decision == "approve":
+        problems = render_problems(env)
+        if problems:
+            _refuse("card could not show every field in full; approve is disabled: " + problems[0], **ctx)
+    new_item = None
+    if decision == "edit":
+        if not isinstance(edited_text, str) or not edited_text.strip():
+            _refuse("edit needs the edited text", **ctx)
+        payload = dict(env["payload"])
+        payload[TEXT_FIELDS[payload["channel"]]] = edited_text
+        try:
+            validate(lane, env["action_type"], payload)
+        except InvalidPayload as exc:
+            _refuse(f"edited payload invalid: {exc}", **ctx)
+
+    marker = json.dumps({"decision": decision, "sha256": actual, "approver": c.norm_guid(approver_id),
+                         "ts_utc": c.iso(c.now_utc())}).encode("utf-8")
+    if not c.create_exclusive(_marker(item["id"], "decided"), marker):
+        _refuse("already decided (single-use marker exists)", **ctx)
+
+    if decision == "edit":
+        new_item = stage(lane, env["action_type"], payload, "kenneth-edit", item["expires_at"])
+    status = {"approve": "approved", "skip": "skipped", "edit": "edited"}[decision]
+    item["status"] = status
+    item["decision"] = {"decision": decision, "sha256": actual, "approver": f"aad:{c.norm_guid(approver_id)}",
+                        "tenant": tenant, "surface": surface, "ts_utc": c.iso(c.now_utc())}
+    if new_item:
+        item["superseded_by"] = new_item["id"]
+    _write_item(item)
+    _log_decision({"result": status.upper(), **ctx, "superseded_by": item.get("superseded_by")})
+    return {"id": item["id"], "status": status, "sha256": actual,
+            **({"new_item": new_item} if new_item else {})}
+
+
+# ------------------------------------------------------------------ claim / execute
+
+
+@dataclass
+class Claim:
+    id: str
+    lane: str
+    action_type: str
+    payload: dict
+    envelope_bytes: bytes
+    sha256: str
+    approved_by: str
+
+
+def _ledger_ctx(item: dict, env: Optional[dict]) -> dict:
+    p = (env or {}).get("payload") or {}
+    ch = p.get("channel") or c.LANE_CHANNEL.get(item.get("lane", ""), None)
+    return {"lane": item.get("lane") if c.is_slug(item.get("lane")) else "unknown",
+            "channel": ch, "as_identity": p.get("as_identity"),
+            "recipient": p.get(RECIPIENT_FIELDS.get(ch, ""), None),
+            "text": p.get(TEXT_FIELDS.get(ch, ""), None), "kind": (env or {}).get("action_type"),
+            "approval_id": item.get("id")}
+
+
+def _refuse_exec(reason: str, item: dict, env: Optional[dict], actor: str) -> None:
+    """Record an execution-time refusal in the ledger, then raise. If the ledger
+    itself refuses (broken chain), the refusal still stands."""
+    approver = str((item.get("decision") or {}).get("approver", ""))
+    try:
+        ledger.append({**_ledger_ctx(item, env), "actor": actor,
+                       "approved_by": approver if approver.startswith("aad:") else "none",
+                       "outcome": "REFUSED", "trigger": "claim", "note": reason[:500]})
+    except Exception as exc:
+        raise Refused(f"{reason} (and the ledger could not record it: {exc})") from None
+    raise Refused(reason)
+
+
+def claim(item_id: str, actor: str = "executor") -> Claim:
+    item = _read_item(item_id)
+    env = None
+    try:
+        raw = _stored_bytes(item)
+        env = _decode_envelope(raw)
+    except Refused as exc:
+        _refuse_exec(str(exc), item, None, actor)
+    if item.get("status") != "approved":
+        _refuse_exec(f"not approved (status {item.get('status')})", item, env, actor)
+    try:
+        mk = json.loads(_marker(item["id"], "decided").read_text(encoding="utf-8"))
+    except Exception:
+        mk = {}
+    actual = c.sha256_hex(raw)
+    if mk.get("decision") != "approve" or not (_same(actual, mk.get("sha256"))
+                                               and _same(actual, item.get("sha256"))
+                                               and _same(actual, (item.get("decision") or {}).get("sha256"))):
+        _refuse_exec("hash mismatch at claim: bytes on file are not the approved bytes", item, env, actor)
+    if c.now_utc() >= c.parse_ts(item["expires_at"]):
+        _refuse_exec("approval expired before execution", item, env, actor)
+    try:
+        validate(env["lane"], env["action_type"], env["payload"])
+    except InvalidPayload as exc:
+        _refuse_exec(f"payload failed re-validation at claim: {exc}", item, env, actor)
+    if env["lane"] != item.get("lane") or env["action_type"] != item.get("action_type"):
+        _refuse_exec("item metadata disagrees with the approved envelope", item, env, actor)
+    chk = lanes.check(env["lane"])
+    if not chk.allowed:
+        _refuse_exec("lane gate refused at execution: " + "; ".join(chk.reasons), item, env, actor)
+    if not c.create_exclusive(_marker(item["id"], "claimed"),
+                              json.dumps({"actor": actor, "ts_utc": c.iso(c.now_utc())}).encode("utf-8")):
+        _refuse_exec("already claimed (single-use)", item, env, actor)
+    item["status"] = "executing"
+    item["claimed_at"] = c.iso(c.now_utc())
+    _write_item(item)          # durable EXECUTING before any side effect
+    return Claim(item["id"], env["lane"], env["action_type"], env["payload"], raw, actual,
+                 item["decision"]["approver"])
+
+
+FINAL_OUTCOMES = ("SENT", "UNCONFIRMED", "FAILED")
+
+
+def execute(item_id: str, side_effect: Callable[[Claim], str], actor: str = "executor") -> dict:
+    """claim -> CLICKING ledger line -> side_effect(claim) -> outcome line.
+    side_effect returns SENT, UNCONFIRMED or FAILED. If it raises, the outcome is
+    UNCONFIRMED (it may have gone out) and the item is never retried."""
+    cl = claim(item_id, actor)
+    item = _read_item(item_id)
+    env = _decode_envelope(cl.envelope_bytes)
+    base = {**_ledger_ctx(item, env), "actor": actor, "approved_by": cl.approved_by, "trigger": "approval"}
+    ledger.append({**base, "outcome": "CLICKING"})          # BEFORE the side effect
+    note = None
+    try:
+        outcome = side_effect(cl)
+        if outcome not in FINAL_OUTCOMES:
+            note, outcome = f"side effect returned {outcome!r}", "UNCONFIRMED"
+    except Exception as exc:
+        note, outcome = f"side effect raised {type(exc).__name__}: {exc}"[:500], "UNCONFIRMED"
+    ledger.append({**base, "outcome": outcome, "note": note})
+    item["status"] = "done" if outcome == "SENT" else outcome.lower()
+    _write_item(item)
+    return {"id": item_id, "outcome": outcome, "note": note}
+
+
+def list_items(status: Optional[str] = None) -> list[dict]:
+    out = []
+    d = _items()
+    for p in sorted(d.glob("ap-*.json")):
+        try:
+            it = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            out.append({"id": p.stem, "status": "UNREADABLE"})
+            continue
+        if status and it.get("status") != status:
+            continue
+        out.append({k: it.get(k) for k in ("id", "lane", "action_type", "origin_agent", "created_at",
+                                            "expires_at", "status", "sha256", "renderable")})
+    return out

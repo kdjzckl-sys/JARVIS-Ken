@@ -23,7 +23,10 @@ Until 1-3 clear, everything below writes to a local outbox, and the cockpit (tai
 | A | Morning brief assembler, Class C, live lane state with source timestamps (freshness fix) | stark | none (read-only) |
 | A | send_cdp.py audit (owed since 09-28) | ultron | |
 | A | Off-box state-class ruling for the Vercel cockpit | ultron | blocks item B4 |
-| A | Voice-call lane evaluation (Teams/ACS vs the ElevenLabs lane) | vision | recommend one |
+| A | Voice-call lane evaluation | vision | DONE: os/forge/research/2026-10-21-voice-call-lane.md. Pick = Twilio outbound call from the box, closed template, no ElevenLabs (TTS only, can't call) and no ACS (retiring; no new numbers without a resource made before 2026-10-23). Needs Kenneth's /decide (his number + call metadata at Twilio). |
+| A | Off-box ruling | ultron | DONE: os/forge/audits/2026-10-21-cockpit-offbox-state-classes.md. Closed allowlist schemas only; counts/enums/numbers cross, text never; approvals never on Vercel; box pushes; Kenneth-only passkey auth. |
+| A | send_cdp audit | ultron | DONE: os/forge/audits/2026-10-21-send-cdp.md. Email SHIP-WITH-FIXES (3 P1s); LinkedIn executor BLOCKED until a dedicated profile + P1-1. |
+| A' | Remote floor + SHU override (Kenneth 2026-10-21: "run it through shu for now ... fix jarvis' restriction") | ANVIL | ultron gate: os/forge/audits/2026-10-21-remote-floor-and-shu.md; setup delta os/forge/teams-front-door/SETUP-SHU.md |
 | B | Teams card actions (invoke) + proactive send in teams_channel.py | stark | ultron re-gate |
 | B | Cockpit approval queue (jarvis-ui) | stark | ultron |
 | B | Auto-reply lane (classifier fails to DRAFT, excluded classes, 10/day, kill switch) | stark | ultron + adversarial corpus by a non-gated party |

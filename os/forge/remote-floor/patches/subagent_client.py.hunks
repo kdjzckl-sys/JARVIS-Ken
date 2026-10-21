@@ -1,0 +1,78 @@
+Remote-channel capability floor (Teams P1-1), dispatch side: an extra deny list
+that the orchestrator passes for remote channels. A deny beats an allow in every
+permission mode, so these hold even if a settings file allows the tool.
+
+@@@ FIND
+from typing import Optional
+@@@ REPLACE
+from typing import Optional, Sequence
+@@@ END
+
+@@@ FIND
+        model: str = _CLAUDE_AGENT_MODEL,
+        allowed_tools: Optional[str] = None,
+    ) -> AgentResult:
+@@@ REPLACE
+        model: str = _CLAUDE_AGENT_MODEL,
+        allowed_tools: Optional[str] = None,
+        extra_disallowed: Optional[Sequence[str]] = None,
+    ) -> AgentResult:
+@@@ END
+
+@@@ FIND
+        allowed = allowed_tools or claude_tools_for(codename)
+        cmd = [
+            claude_exe, "-p", task,
+            "--agent", codename,
+            "--allowedTools", allowed,
+            "--disallowedTools", ",".join(fleet_denied_tools(self.repo_root)),
+@@@ REPLACE
+        allowed = allowed_tools or claude_tools_for(codename)
+        denied = list(fleet_denied_tools(self.repo_root))
+        if extra_disallowed:
+            # Remote-channel floor. A comma inside a pattern would split it
+            # into two rules, so refuse rather than build a different deny list.
+            for rule in extra_disallowed:
+                if "," in rule:
+                    raise RuntimeError(f"refusing a deny rule containing a comma: {rule!r}")
+            denied.extend(extra_disallowed)
+        cmd = [
+            claude_exe, "-p", task,
+            "--agent", codename,
+            "--allowedTools", allowed,
+            "--disallowedTools", ",".join(denied),
+@@@ END
+
+@@@ FIND
+    engine: Optional[str] = None,
+    allowed_tools: Optional[str] = None,
+) -> threading.Thread:
+@@@ REPLACE
+    engine: Optional[str] = None,
+    allowed_tools: Optional[str] = None,
+    extra_disallowed: Optional[Sequence[str]] = None,
+) -> threading.Thread:
+@@@ END
+
+@@@ FIND
+    resolved_engine = engine or default_engine(codename)
+
+    def run():
+        try:
+            if resolved_engine == "claude":
+                result = client.dispatch_claude(codename, task, allowed_tools=allowed_tools)
+@@@ REPLACE
+    resolved_engine = engine or default_engine(codename)
+    if extra_disallowed and resolved_engine != "claude":
+        # The deny list only exists on the claude engine. A floored dispatch
+        # must never fall through to a lane that would ignore it.
+        raise RuntimeError("extra_disallowed requires engine='claude'")
+
+    def run():
+        try:
+            if resolved_engine == "claude":
+                result = client.dispatch_claude(
+                    codename, task, allowed_tools=allowed_tools,
+                    extra_disallowed=extra_disallowed,
+                )
+@@@ END

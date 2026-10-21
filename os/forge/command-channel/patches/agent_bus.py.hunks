@@ -1,0 +1,32 @@
+# Hunks for jarvis-voice/jarvis_voice/agent_bus.py
+# Format: FIND then REPLACE, whole lines. apply.py requires the FIND text to occur
+# exactly once and the REPLACE text zero times (else: already applied). Line
+# endings are converted to the target's (CRLF today) before matching.
+#
+# What it does: after the existing escalate delivery (inbox.md, WebSocket event,
+# dashboard card -- all untouched), every agent.escalate message is routed
+# through the command channel's urgent-ping evaluator into the local outbox
+# (<state>/outbox/pings or batch.jsonl). cc_ping.py is installed next to this
+# file by apply.py, byte-for-byte from src/command_channel/ping.py. A failure in
+# the evaluator is logged and never blocks the existing delivery.
+
+@@@ FIND
+            bus.update(pending_escalations=[entry] + current[:9])  # keep last 10
+
+    def _handle_question(self, msg: dict[str, Any]) -> None:
+@@@ REPLACE
+            bus.update(pending_escalations=[entry] + current[:9])  # keep last 10
+
+        # Command channel (forge, staged 2026-10-21): urgent-ping policy. PING or
+        # BATCH by deterministic rules (os/forge/command-channel/config/ping_policy.json);
+        # the result lands in the command-channel outbox, nothing is sent from here.
+        try:
+            from . import cc_ping
+            routed = cc_ping.route_escalation(msg)
+            log.info("agent-bus: escalation %s -> %s (%s)", msg.get("id", ""),
+                     routed.get("action"), routed.get("rule"))
+        except Exception as exc:  # noqa: BLE001 - never block inbox/dashboard delivery
+            log.error("agent-bus: urgent-ping routing failed: %s", exc)
+
+    def _handle_question(self, msg: dict[str, Any]) -> None:
+@@@ END

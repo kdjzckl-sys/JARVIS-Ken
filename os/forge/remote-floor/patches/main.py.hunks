@@ -1,0 +1,20 @@
+Teams P2-3 residual: with teams.enabled false the channel never builds, so it
+never pops the bot secret, and every dispatched child process inherits it. Pop
+the secret here whenever Teams is not enabled. Works before or after the Teams
+front door is applied (getattr: no `teams` block on the config = not enabled).
+
+@@@ FIND
+    cfg = load_config(args.config)
+@@@ REPLACE
+    cfg = load_config(args.config)
+    # Teams bot secret: never left in os.environ unless the Teams channel is the
+    # one consuming it (it pops the vars itself when it builds).
+    _teams_cfg = getattr(cfg, "teams", None)
+    if not getattr(_teams_cfg, "enabled", False):
+        for _secret_var in {
+            "JARVIS_TEAMS_APP_ID", "JARVIS_TEAMS_APP_PASSWORD",
+            getattr(_teams_cfg, "app_id_env", None) or "",
+            getattr(_teams_cfg, "app_password_env", None) or "",
+        } - {""}:
+            os.environ.pop(_secret_var, None)
+@@@ END

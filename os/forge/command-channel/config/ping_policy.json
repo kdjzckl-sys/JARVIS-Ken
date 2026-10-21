@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "_comment": "Deterministic urgent-ping rules for the command channel. Evaluated by src/command_channel/ping.py: rules in file order, first match wins, default BATCH (to the morning brief). Kill-switch trips always PING and are not configurable here. Quiet hours are America/New_York.",
+  "timezone": "America/New_York",
+  "max_pings_per_hour": 6,
+  "quiet_hours": {
+    "start": "23:00",
+    "end": "07:00",
+    "breakthrough_rules": ["p0-escalation", "kill-trip"],
+    "status": "ratified (send-authority override brief, 2026-10-21)"
+  },
+  "rules": [
+    {
+      "id": "kill-trip",
+      "when": {"kind": "kill_trip"},
+      "action": "PING",
+      "note": "any kill-switch trip; hard-coded in the evaluator as well"
+    },
+    {
+      "id": "p0-escalation",
+      "when": {"kind": "escalation", "severity_in": ["P0"]},
+      "action": "PING",
+      "note": "P0 from the agent bus escalate verb"
+    },
+    {
+      "id": "tape-spx-move",
+      "when": {"kind": "tape", "metric": "spx_intraday_move_pct", "abs_gte": 2.0},
+      "action": "PING",
+      "status": "default, unratified",
+      "note": "SPX intraday move of 2% or more either way"
+    },
+    {
+      "id": "tape-vix-level",
+      "when": {"kind": "tape", "metric": "vix_level", "gte": 30},
+      "action": "PING",
+      "status": "default, unratified",
+      "note": "VIX at or above 30"
+    },
+    {
+      "id": "tape-10y-move",
+      "when": {"kind": "tape", "metric": "us10y_move_bp", "abs_gte": 15},
+      "action": "PING",
+      "status": "default, unratified",
+      "note": "10y Treasury yield move of 15bp or more either way"
+    },
+    {
+      "id": "calendar-conflict-24h",
+      "when": {"kind": "calendar_conflict", "starts_within_hours_lt": 24},
+      "action": "PING",
+      "note": "a calendar conflict that starts in under 24h"
+    },
+    {
+      "id": "priority-contact-reply",
+      "when": {"kind": "reply", "from_priority_contact": true},
+      "action": "PING",
+      "note": "a reply from a named-priority contact (list lives in the state dir, never the repo)"
+    }
+  ]
+}

@@ -940,7 +940,7 @@ class TestHttpChannel(unittest.TestCase):
         os.environ["TFD_TEST_PW"] = APP_PASSWORD
         try:
             ch = tc.build_from_env("TFD_TEST_ID", "TFD_TEST_PW", TENANT, [USER], self.orch,
-                                   port=0, path="/teams-in")
+                                   port=0, path="/teams-in", require_remote_floor=False)
             self.assertIsInstance(ch, tc.TeamsChannel)
             self.assertEqual(ch.path, "/teams-in")
             self.assertNotIn(APP_PASSWORD, repr(ch))
@@ -1166,6 +1166,64 @@ class TestHttpChannel(unittest.TestCase):
             self.assertFalse(ch.start(), v)
             ch.stop()
 
+    # -- 2026-10-21 Kenneth override: SHU accepted only by exact opt-in ------
+
+    def _shu_channel(self, accept):
+        shu = "51f07c22-53b7-44df-b97c-a13261d71075"
+        return tc.TeamsChannel(app_id=APP_ID, app_password=APP_PASSWORD, tenant_id=shu,
+                               allowed_aad_object_ids=[USER], orchestrator=self.orch, port=0,
+                               fetcher=self.net, scan_fn=self.scan, accept_refused_tenant=accept)
+
+    def test_refused_tenant_override_needs_exact_guid(self):
+        shu = "51f07c22-53b7-44df-b97c-a13261d71075"
+        for accept in (shu, shu.upper(), " " + shu + " "):
+            self.assertIsNone(self._shu_channel(accept)._refusal(), accept)
+        # Strict: only a plain GUID opts in; braces, booleans, other GUIDs refuse.
+        for accept in ("", "yes", "true", "1", TENANT, shu[:-1] + "6", "{" + shu + "}"):
+            self.assertIn("Seton Hall", self._shu_channel(accept)._refusal() or "", accept)
+
+    def test_override_does_not_unlock_other_tenants_or_checks(self):
+        shu = "51f07c22-53b7-44df-b97c-a13261d71075"
+        # Accepting SHU does nothing for a different tenant, and the remaining
+        # gates (empty allowlist) still refuse.
+        ch = tc.TeamsChannel(app_id=APP_ID, app_password=APP_PASSWORD, tenant_id=shu,
+                             allowed_aad_object_ids=[], orchestrator=self.orch, port=0,
+                             fetcher=self.net, scan_fn=self.scan, accept_refused_tenant=shu)
+        self.assertIn("allowed_aad_object_ids", ch._refusal() or "")
+
+    def test_build_from_env_refuses_without_remote_floor(self):
+        os.environ["TFD_TEST_ID"] = APP_ID
+        os.environ["TFD_TEST_PW"] = APP_PASSWORD
+        try:
+            self.assertFalse(tc.remote_floor_present(self.orch))
+            self.assertIsNone(tc.build_from_env("TFD_TEST_ID", "TFD_TEST_PW", TENANT, [USER],
+                                                self.orch, port=0))
+            self.assertNotIn("TFD_TEST_PW", os.environ)   # popped even on refusal
+        finally:
+            os.environ.pop("TFD_TEST_ID", None)
+            os.environ.pop("TFD_TEST_PW", None)
+
+    def test_remote_floor_detection(self):
+        import types as _types
+        mod = _types.ModuleType("fake_floor_orch")
+        sys.modules["fake_floor_orch"] = mod
+        try:
+            Orch = type("Orch", (), {"__module__": "fake_floor_orch"})
+            mod._is_remote = lambda ch: ch not in ("voice", "text")
+            mod._REMOTE_AGENT_TOOLS = "Read Grep Glob WebSearch"
+            mod._REMOTE_DENY = ("Bash", "WebFetch")
+            self.assertTrue(tc.remote_floor_present(Orch()))
+            mod._REMOTE_AGENT_TOOLS = "Read Grep Glob Bash"
+            self.assertFalse(tc.remote_floor_present(Orch()))
+            mod._REMOTE_AGENT_TOOLS = "Read Grep Glob WebSearch"
+            mod._is_remote = lambda ch: False
+            self.assertFalse(tc.remote_floor_present(Orch()))
+            mod._is_remote = lambda ch: ch not in ("voice", "text")
+            mod._REMOTE_DENY = ("WebFetch",)
+            self.assertFalse(tc.remote_floor_present(Orch()))
+        finally:
+            sys.modules.pop("fake_floor_orch", None)
+
     # -- P2-3: the secret leaves the environment -------------------------
 
     @staticmethod
@@ -1183,7 +1241,8 @@ class TestHttpChannel(unittest.TestCase):
         try:
             # Control: before the build a child process does inherit the secret.
             self.assertEqual(self.child_sees("TFD_TEST_PW"), repr(APP_PASSWORD))
-            ch = tc.build_from_env("TFD_TEST_ID", "TFD_TEST_PW", TENANT, [USER], self.orch, port=0)
+            ch = tc.build_from_env("TFD_TEST_ID", "TFD_TEST_PW", TENANT, [USER], self.orch, port=0,
+                                   require_remote_floor=False)
             self.assertIsInstance(ch, tc.TeamsChannel)
             self.assertIsNotNone(ch._tokens)            # the secret still reached the token client
             self.assertNotIn("TFD_TEST_PW", os.environ)

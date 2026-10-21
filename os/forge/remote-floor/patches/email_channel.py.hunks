@@ -1,0 +1,16 @@
+Email was calling the orchestrator as channel="text", the same name as the local
+cockpit, so the remote floor could never see it. Name it for what it is.
+
+@@@ FIND
+                result = self.orchestrator.handle(
+                    body, channel="text", text_responder=responder,
+                )
+            except Exception:
+                log.exception("Orchestrator failed on email message.")
+@@@ REPLACE
+                result = self.orchestrator.handle(
+                    body, channel="email", text_responder=responder,
+                )
+            except Exception:
+                log.exception("Orchestrator failed on email message.")
+@@@ END

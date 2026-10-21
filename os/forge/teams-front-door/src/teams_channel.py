@@ -111,6 +111,11 @@ _LOOPBACK = ("127.0.0.1", "localhost", "::1")
 # openid-configuration, fetched by ANVIL 2026-10-21). Refused because university
 # admins can reset the account that controls JARVIS, and eDiscovery would hold Class A replies.
 REFUSED_TENANT_IDS = frozenset({"51f07c22-53b7-44df-b97c-a13261d71075"})
+# Kenneth overrode the refusal on 2026-10-21 ("run it through shu for now"). The
+# override is opt-in per tenant: this env var must hold the SAME GUID as
+# teams.tenant_id, so a typo or a stray config can never route to a refused
+# tenant by accident. Unset = refused, exactly as before.
+ACCEPT_REFUSED_TENANT_ENV = "JARVIS_TEAMS_ACCEPT_REFUSED_TENANT"
 
 WITHHELD_CREDENTIAL = "Reply withheld: it contained a credential pattern. Check the box."
 WITHHELD_GUARD_DOWN = (
@@ -398,10 +403,12 @@ class TeamsChannel:
         max_connections: int = MAX_CONNECTIONS,
         request_deadline_s: float = REQUEST_DEADLINE_S,
         read_timeout_s: float = SOCKET_TIMEOUT_S,
+        accept_refused_tenant: str = "",
     ) -> None:
         self.app_id = (app_id or "").strip()
         self._tenant_raw_key = _tenant_key(tenant_id)
         self.tenant_id = normalize_guid(tenant_id)
+        self._accept_refused = normalize_guid(accept_refused_tenant or "")
         self.allowed = frozenset(
             g for g in (normalize_guid(str(x)) for x in (allowed_aad_object_ids or [])) if g
         )
@@ -454,8 +461,15 @@ class TeamsChannel:
 
     def _refusal(self) -> Optional[str]:
         if self._tenant_raw_key in REFUSED_TENANT_IDS or self.tenant_id in REFUSED_TENANT_IDS:
-            return ("teams.tenant_id is the Seton Hall tenant; refused (its admins can "
-                    "reset the account, and eDiscovery would hold the replies). Use a tenant you own")
+            overridden = (
+                bool(self._accept_refused)
+                and self.tenant_id
+                and self._accept_refused == self.tenant_id
+            )
+            if not overridden:
+                return ("teams.tenant_id is the Seton Hall tenant; refused (its admins can "
+                        "reset the account, and eDiscovery would hold the replies). Use a "
+                        f"tenant you own, or set {ACCEPT_REFUSED_TENANT_ENV} to this exact GUID")
         if self.host not in _LOOPBACK:
             return f"refusing non-loopback bind {self.host!r}; keep teams.host on 127.0.0.1"
         if not self.app_id or self._auth is None:
@@ -911,6 +925,24 @@ def _format_reply(result) -> Optional[str]:
     return None
 
 
+def remote_floor_present(orchestrator: object) -> bool:
+    """True only if the orchestrator's module classifies 'teams' as remote and
+    'voice' as local, i.e. os/forge/remote-floor is applied. Fails closed."""
+    import sys as _sys
+    mod = _sys.modules.get(type(orchestrator).__module__)
+    fn = getattr(mod, "_is_remote", None)
+    tools = getattr(mod, "_REMOTE_AGENT_TOOLS", "")
+    deny = getattr(mod, "_REMOTE_DENY", ())
+    try:
+        return (
+            callable(fn) and fn("teams") is True and fn("voice") is False
+            and isinstance(tools, str) and "Bash" not in tools.split()
+            and "Bash" in deny and "WebFetch" in deny
+        )
+    except Exception:
+        return False
+
+
 def build_from_env(
     app_id_env: str,
     app_password_env: str,
@@ -922,6 +954,7 @@ def build_from_env(
     host: str = "127.0.0.1",
     port: int = DEFAULT_PORT,
     path: str = DEFAULT_PATH,
+    require_remote_floor: bool = True,
 ) -> Optional[TeamsChannel]:
     """Return a TeamsChannel if the bot credentials are in env; else None.
 
@@ -929,17 +962,35 @@ def build_from_env(
     agent and app_bridge child is spawned with the daemon's environment, and an
     injected agent that can run `env` must not get the bot secret. Nothing else
     reads them; a restart re-reads .env.
+
+    Interlock (P1-1): the channel is not built unless the orchestrator it feeds
+    carries the remote-channel capability floor (os/forge/remote-floor). A Teams
+    message must never reach agent dispatch with Bash. Tests that use a stub
+    orchestrator pass require_remote_floor=False.
     """
     import os
     app_id = (os.environ.pop(app_id_env, None) or "").strip()
     password = (os.environ.pop(app_password_env, None) or "").strip()
+    accept_refused = (os.environ.pop(ACCEPT_REFUSED_TENANT_ENV, None) or "").strip()
     if not app_id or not password:
         log.warning(
             "Teams enabled but %s / %s not both set in env; channel not built.",
             app_id_env, app_password_env,
         )
         return None
+    if require_remote_floor and not remote_floor_present(orchestrator):
+        log.error(
+            "Teams channel NOT built: the orchestrator has no remote-channel capability "
+            "floor (apply os/forge/remote-floor first). A Teams message would reach Bash."
+        )
+        return None
+    if accept_refused:
+        log.warning(
+            "Teams: %s is set; a refused tenant is accepted if it matches teams.tenant_id "
+            "exactly (Kenneth override 2026-10-21).", ACCEPT_REFUSED_TENANT_ENV,
+        )
     return TeamsChannel(
+        accept_refused_tenant=accept_refused,
         app_id=app_id,
         app_password=password,
         tenant_id=tenant_id,
