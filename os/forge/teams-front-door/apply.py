@@ -260,6 +260,12 @@ def show_diff(plan: Plan) -> None:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
+    # The diff carries the targets' non-ASCII (box-drawing comments in
+    # config.example.yaml). A PS 5.1 / cmd console is cp1252, and printing it
+    # there raised UnicodeEncodeError mid dry-run (found by ANVIL 2026-10-21).
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--apply", action="store_true", help="write the changes (default: dry-run)")
