@@ -1904,3 +1904,34 @@ Outside top 10 overdue: Carollo Management — **4d overdue** (next_touch 2026-1
 3. **EFK Group + Brown Harris Stevens NJ** (pipeline integrity gap) — Both still show stage "meeting" in deals.json despite Kenneth's 10-11 close-lost decision. The 10-18 sweep flagged this; no update since. Stage fields remain unresolved 9d after the decision.
 
 No inbound prospect replies, objections, budget cycles named, decision-maker changes, or explicit "not now" in the contacted pool since the 10-18 sweep.
+
+---
+## 2026-10-21 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** (26 total with `next_touch` set; cap at top 10 by stage x days):
+
+All 26 are in "contacted" stage. Ranked by 2 x days overdue.
+
+**Stale callback tier** (>=5 consecutive sweeps unchanged — decide, don't dial again):
+1. **Blue Wolf Capital Partners LLC** — 54d overdue (next_touch 2026-08-28). Phone (212) 488-1340. Notes: "CFO eight weeks into the seat is the best buying window." No outcome ever logged. Recommend: log cold/no-response or switch to email if available.
+2. **Stone-Goff Partners** — 54d overdue. Phone 215-805-7634 / email dave@stonegoff.com. Notes: "HIGHEST REACHABILITY ON THE LIST (TIED). True direct dial AND a real published email." No outcome logged. Recommend: one email attempt or close.
+3. **Atlantic Westchester, Inc.** — 54d overdue. Phone (914) 666-2268. No outcome logged. Recommend: one more dial attempt or close-cold.
+4-10: The Agency Rutherford (52d), O'Neill Logistics (51d), MidCap Advisors LLC (51d, phone 212-722-6547 / email douglas.hendrickson@midcapadvisors.com), CSG Partners (50d), Levitt-Fuirst (50d), Thalle Industries (50d), Clarion Capital Partners (49d). All same pattern — 7 weeks no response, no outcome logged.
+
+**Active callbacks (not yet stale-tier):**
+- **Librett Real Estate Group** — 43d overdue (next_touch 2026-09-08). Steve Librett 914-636-6100. Keel Phase-0 angle. Signal: NYS Lead Rental Registry HQ ZIP.
+- **KeyVest LLC** — 43d overdue. Thomas Santoro 732-597-1840. Long Branch Ord O-16-26 CO angle.
+- **Ed Ryan Real Estate Group** — 29d overdue (next_touch 2026-09-22). Paige Ryan 631-745-7018 / main 631-647-4100. Highest-intent active deal: fit 44 / intent 45. No email; phone-only. Navigate to signing DM. LIBOR officer signal still live.
+- **Carollo Management** — 5d overdue (next_touch 2026-10-16, last updated 2026-10-19). Anthony Carollo 718-366-6636. HPD lapse opener; multi-borough PM.
+
+**Stale deals** — thresholds: Contacted >14d, Sourced >30d.
+
+1,194 total deals past threshold. Contacted pool: 246/250 are stale (no next_touch, ranging 5-113d). The 113d cluster is the June-30 contact wave. Cruise auto-send is actively working this pool (6 emails sent 2026-10-20). Sourced backlog: 1,157 leads older than 30d, awaiting first touch by design. No structural change since prior sweeps.
+
+**Signal changes (since 2026-10-18 sweep):**
+
+1. **Cruise w43-followup auto-sends** (log 2026-10-20) — fragment: "auto-send cdp; to=lisa.troyano@evrealestate.com; template=B-second-office; batch=2026-10-20-w43-followup". Six emails confirmed sent: Engel & Volkers Hoboken/JC, Hauss & Dwell, DeFino Realtors, Hudson Digs Realty, EXIT Realty Urban Living, Costanza Realtors, Mid-Realty Inc. No replies logged yet.
+2. **BMW sourcing drop** (2026-10-21) — fragment: 68 new sourced leads added today, plumbing/HVAC vertical (NJ). Stage: sourced. No contacted pool impact.
+3. **EFK Group + Brown Harris Stevens NJ** (pipeline integrity, third consecutive sweep flagged) — Both stage fields remain "meeting" in deals.json despite Kenneth's 10-11 close-lost decision. Now 10d since the decision. Fragment: "10-11 CLOSE-LOST: 39d since 09-02 meeting with Randy (Head of AI)... past cold threshold per Kenneth 10-11." Deals.json is the source of truth; board.md counts these two in meeting incorrectly until corrected.
+
+No inbound replies, objections, budget cycles, decision-maker changes, or explicit "not now" in the contacted pool since the 10-18 sweep.
