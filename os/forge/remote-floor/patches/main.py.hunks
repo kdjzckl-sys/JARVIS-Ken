@@ -1,20 +1,43 @@
 Teams P2-3 residual: with teams.enabled false the channel never builds, so it
 never pops the bot secret, and every dispatched child process inherits it. Pop
-the secret here whenever Teams is not enabled. Works before or after the Teams
+the secrets whenever Teams is not enabled. Works before or after the Teams
 front door is applied (getattr: no `teams` block on the config = not enabled).
+Factored into _pop_teams_secrets(cfg) so it is testable (ultron F5(5)).
+
+@@@ FIND
+def main() -> int:
+@@@ REPLACE
+_TEAMS_SECRET_VARS = (
+    "JARVIS_TEAMS_APP_ID", "JARVIS_TEAMS_APP_PASSWORD",
+    "JARVIS_TEAMS_ACCEPT_REFUSED_TENANT", "JARVIS_TEAMS_TOTP_SEED",
+)
+
+
+def _pop_teams_secrets(cfg) -> list:
+    """Remove the Teams secrets from os.environ unless the Teams channel is
+    enabled (it pops them itself when it builds). Returns the names removed."""
+    teams_cfg = getattr(cfg, "teams", None)
+    if getattr(teams_cfg, "enabled", False):
+        return []
+    names = set(_TEAMS_SECRET_VARS)
+    for attr in ("app_id_env", "app_password_env"):
+        name = getattr(teams_cfg, attr, None)
+        if isinstance(name, str) and name:
+            names.add(name)
+    removed = []
+    for name in sorted(names):
+        if os.environ.pop(name, None) is not None:
+            removed.append(name)
+    return removed
+
+
+def main() -> int:
+@@@ END
 
 @@@ FIND
     cfg = load_config(args.config)
 @@@ REPLACE
     cfg = load_config(args.config)
-    # Teams bot secret: never left in os.environ unless the Teams channel is the
-    # one consuming it (it pops the vars itself when it builds).
-    _teams_cfg = getattr(cfg, "teams", None)
-    if not getattr(_teams_cfg, "enabled", False):
-        for _secret_var in {
-            "JARVIS_TEAMS_APP_ID", "JARVIS_TEAMS_APP_PASSWORD",
-            getattr(_teams_cfg, "app_id_env", None) or "",
-            getattr(_teams_cfg, "app_password_env", None) or "",
-        } - {""}:
-            os.environ.pop(_secret_var, None)
+    # Teams secrets never stay in os.environ unless the Teams channel consumes them.
+    _pop_teams_secrets(cfg)
 @@@ END

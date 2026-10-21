@@ -123,20 +123,22 @@ WEEKS = [
 ]
 
 
+PAGES = 7  # Kenneth 2026-10-21: "condense to 7 pages". The build fails on any other count.
+
+
 def week_card(w):
     n, title, kind, chip, prep_label, prep, s1, s2, leave, los, focus = w
     chip_cls = "graded" if chip.startswith("Graded") else ("part" if kind == "part" else "open")
     return (f'<article class="wk{" anchor" if kind == "anchor" else ""}">'
-            f'<div class="rail"><div class="lbl">Week</div><div class="n">{n}</div></div>'
-            f'<div class="main"><div class="hd"><h3>{title}</h3><span class="chip {chip_cls}">{chip}</span></div>'
-            f'<dl><dt>{prep_label}</dt><dd>{prep}</dd></dl>'
-            f'<div class="sessions">'
-            f'<div class="ses s1"><div class="sl">Session 1 — <b>Explore &amp; Challenge</b></div><p>{s1}</p></div>'
-            f'<div class="ses s2"><div class="sl">Session 2 — <b>Apply &amp; Build</b></div><p>{s2}</p></div>'
+            f'<div class="hd"><span class="num">Week {n}</span><h3>{title}</h3><span class="chip {chip_cls}">{chip}</span></div>'
+            f'<div class="cells">'
+            f'<div class="cell"><div class="k">{prep_label}</div><p>{prep}</p></div>'
+            f'<div class="cell s1"><div class="k">Session 1 — <b>Explore &amp; Challenge</b></div><p>{s1}</p></div>'
+            f'<div class="cell s2"><div class="k">Session 2 — <b>Apply &amp; Build</b></div><p>{s2}</p></div>'
+            f'<div class="cell"><div class="k">Leave with</div><p>{leave}</p></div>'
             f'</div>'
-            f'<dl><dt>Leave with</dt><dd>{leave}</dd></dl>'
             f'<div class="meta"><span><b>Outcomes:</b> {los}.</span><span><b>Academic focus:</b> {focus}.</span></div>'
-            f'</div></article>')
+            f'</article>')
 
 
 def glance_cell(w):
@@ -145,6 +147,21 @@ def glance_cell(w):
     g = chip.split("· ")[1] if chip.startswith("Graded") else ""
     return (f'<div class="gw {cls}"><div class="row"><div class="n">{n}</div><div class="g">{g}</div></div>'
             f'<div class="t">{title}</div></div>')
+
+
+def font_faces():
+    """Unity national's house pair, as in ../sponsor-decks: Poppins (static woff2) for display, Inter for body.
+    Inter comes from the la-summit static TTFs, because the sponsor decks' inter-var.woff2 is variable and
+    Chrome embeds variable fonts as Type 3."""
+    pop = os.path.join(UNITY, "sponsor-decks", "fonts")
+    inter = os.path.join(UNITY, "sponsor-decks", "la-summit", "fonts")
+    faces = [f"@font-face{{font-family:'Poppins';font-style:normal;font-weight:{w};"
+             f"src:url(data:font/woff2;base64,{charter.b64(os.path.join(pop, f'poppins-{w}.woff2'))}) format('woff2')}}"
+             for w in (400, 500, 600, 700, 800)]
+    faces += [f"@font-face{{font-family:'Inter';font-style:normal;font-weight:{w};"
+              f"src:url(data:font/ttf;base64,{charter.b64(os.path.join(inter, f'inter-{w}.ttf'))}) format('truetype')}}"
+              for w in (400, 500, 600)]
+    return "\n".join(faces)
 
 
 def words(text):
@@ -163,10 +180,11 @@ def main():
         print("  not enough free RAM / disk after 10 minutes; not rendering", flush=True)
         return False
     html = open(os.path.join(HERE, "syllabus.tpl.html"), encoding="utf-8").read()
-    html = (html.replace("{{FONTS}}", charter.font_faces())
+    html = (html.replace("{{FONTS}}", font_faces())
                 .replace("{{CSS}}", open(os.path.join(HERE, "syllabus.css"), encoding="utf-8").read())
-                # Route 03 THE SET, reversed cut, transparent ground (the live site's copy)
-                .replace("{{LOCKUP_REV}}", "data:image/svg+xml;base64," + charter.b64(os.path.join(UNITY, "web", "logo-reversed.svg")))
+                # Unity national's own `unity.` mark (reversed: white letters, gold dots), not the Trendsetters
+                # lockup: Kenneth 2026-10-21, "no unity trendsetters branding on it, just unity themed"
+                .replace("{{LOGO_REV}}", "data:image/png;base64," + charter.b64(os.path.join(UNITY, "sponsor-decks", "assets", "unity-reversed.png")))
                 .replace("{{GLANCE}}", "".join(glance_cell(w) for w in WEEKS)))
     for g in range(5):  # the source groups the schedule in threes
         html = html.replace(f"{{{{WEEKS_{g + 1}}}}}", "".join(week_card(w) for w in WEEKS[3 * g:3 * g + 3]))
@@ -197,6 +215,9 @@ def main():
         embedded = sorted(set(re.findall(r"/FontName\s*/[A-Z]{6}\+([A-Za-z0-9-]+)", raw)))
         print(f"  pdf: {doc.page_count} pages, {len(raw)//1024} KB, Type3 fonts {type3}, embedded {embedded}", flush=True)
         ok &= type3 == 0
+        if doc.page_count != PAGES:
+            print(f"  PAGES: {doc.page_count}, target {PAGES}", flush=True)
+            ok = False
 
         # Split check: a week's title and its academic-focus line (the card's last line) share a page.
         pages_text = [p.get_text().replace("\n", " ") for p in doc]

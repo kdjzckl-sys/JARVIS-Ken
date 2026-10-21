@@ -1,7 +1,63 @@
-app_query task text no longer lands in jarvis.log (any channel; lengths only).
+app_query floor (ultron P1-B / F2, verified live as probe G2).
+- EVERY channel: `--tools ToolSearch --permission-mode dontAsk` plus a deny list,
+  so the sub-Claude has no Read/PowerShell/SendMessage/RemoteTrigger. Before this,
+  an injected email read during "any unread?" could drive SendMessage to a live
+  full-tools seat, and Read/PowerShell ran in %TEMP% (agent scratchpads).
+- Remote channels: calendar + Spotify only (no mail, no files). Gmail is the
+  recovery inbox for GitHub/Vercel/Neon/Stripe; turning mail on over a remote
+  channel is Kenneth's /decide, not a default. `remote` defaults to True (fail closed).
+- Task text is never logged (lengths only).
 
 @@@ FIND
+    "mcp__claude_ai_Spotify__get_currently_playing",
+    "mcp__claude_ai_Spotify__search",
+)
+@@@ REPLACE
+    "mcp__claude_ai_Spotify__get_currently_playing",
+    "mcp__claude_ai_Spotify__search",
+)
+
+# Remote channels (Teams, SMS, email): calendar + Spotify only. No mail, no files.
+_REMOTE_READONLY_TOOLS: tuple[str, ...] = (
+    "mcp__claude_ai_Google_Calendar__list_events",
+    "mcp__claude_ai_Google_Calendar__get_event",
+    "mcp__claude_ai_Google_Calendar__list_calendars",
+    "mcp__claude_ai_Google_Calendar__suggest_time",
+    "mcp__claude_ai_Microsoft_365__outlook_calendar_search",
+    "mcp__claude_ai_Spotify__get_currently_playing",
+)
+
+# Built-ins the sub-Claude may hold at all (availability allowlist). ToolSearch is
+# needed to load connector schemas lazily (`--tools ""` loads ~200 inline).
+_APP_QUERY_BUILTINS = "ToolSearch"
+_APP_QUERY_DENY = (
+    "SendMessage", "ListAgents", "RemoteTrigger", "PowerShell", "Bash", "Read",
+    "Write", "Edit", "WebFetch", "Agent", "Skill", "Workflow", "CronCreate",
+)
+@@@ END
+
+@@@ FIND
+    timeout_s: int = _DEFAULT_TIMEOUT_S,
+    claude_exe: Optional[str] = None,
+) -> AppQueryResult:
+@@@ REPLACE
+    timeout_s: int = _DEFAULT_TIMEOUT_S,
+    claude_exe: Optional[str] = None,
+    remote: bool = True,
+) -> AppQueryResult:
+@@@ END
+
+@@@ FIND
+    argv = [exe, "-p", prompt, "--allowedTools", *_READONLY_TOOLS]
     log.info("app_bridge -> claude -p: %r", task[:100])
 @@@ REPLACE
-    log.info("app_bridge -> claude -p (%d chars)", len(task))
+    tools = _REMOTE_READONLY_TOOLS if remote else _READONLY_TOOLS
+    argv = [
+        exe, "-p", prompt,
+        "--tools", _APP_QUERY_BUILTINS,
+        "--permission-mode", "dontAsk",
+        "--allowedTools", *tools,
+        "--disallowedTools", ",".join(_APP_QUERY_DENY),
+    ]
+    log.info("app_bridge -> claude -p (%d chars, remote=%s)", len(task), remote)
 @@@ END
