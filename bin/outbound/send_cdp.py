@@ -155,6 +155,8 @@ def reverify(messages: list[dict], exclude: Path) -> tuple[list[dict], list[tupl
     addr = str(cfg.get("physical_address") or "")
     shares = batch_boilerplate([str(m.get("body", "")) for m in messages], addr,
                                history=gate.recent_bodies(exclude=exclude))
+    book = lead_book()
+    hist = lead_history(book)
     ok: list[dict] = []
     bad: list[tuple[dict, list[str]]] = []
     for i, m in enumerate(messages):
@@ -165,11 +167,175 @@ def reverify(messages: list[dict], exclude: Path) -> tuple[list[dict], list[tupl
         voice = check_voice(str(m.get("subject", "")), str(m.get("body", "")), addr)
         if shares[i] > MAX_BATCH_SHARE:
             voice.append(f"{shares[i]:.0%} shared with this batch or recent batches")
-        if allowed and not voice:
+        stage = reply_state_problem(m, book, hist)
+        if allowed and not voice and not stage:
             ok.append(m)
         else:
-            bad.append((m, reasons + [f"reads like AI: {v}" for v in voice]))
+            bad.append((m, reasons + [f"reads like AI: {v}" for v in voice] + ([stage] if stage else [])))
     return ok, bad
+
+
+# ------------------------------------------------------------ P1-2 reply guard
+# Ultron 2026-10-21 P1-2 (os/forge/audits/2026-10-21-send-cdp.md): a follow-up
+# must never reach someone who already wrote back. Two layers, both failing
+# toward no-send:
+#   1. the ledger: the lead's stage in deals.json and every stage-change in
+#      lambo's log.csv, matched by lead SLUG (log.csv carries titles, and a
+#      title that differs by one character used to switch the skip off);
+#   2. the channel's own truth: one Gmail search per message, immediately
+#      before compose, in the mailbox that is about to send. Any hit, and any
+#      inconclusive search, holds the message for lambo.
+
+DEALS = sg.REPO / "areas" / "auctus" / "lambo" / "deals.json"
+LAMBO_LOG = sg.REPO / "areas" / "auctus" / "lambo" / "log.csv"
+OPEN_STAGES = ("sourced", "contacted")     # the only stages outbound may touch (dyno's rule)
+FREEMAIL = frozenset({
+    "gmail.com", "googlemail.com", "yahoo.com", "ymail.com", "rocketmail.com", "hotmail.com",
+    "outlook.com", "live.com", "msn.com", "aol.com", "icloud.com", "me.com", "mac.com",
+    "comcast.net", "verizon.net", "optonline.net", "att.net", "sbcglobal.net", "bellsouth.net",
+    "cox.net", "charter.net", "earthlink.net", "protonmail.com", "proton.me", "gmx.com",
+    "mail.com", "zoho.com", "yandex.com", "fastmail.com", "hey.com"})
+
+
+def _key(s: object) -> str:
+    return re.sub(r"[^a-z0-9]+", "", str(s or "").lower())
+
+
+def lead_book() -> dict:
+    """slug -> deal, plus title-key -> slug and email -> slug indexes."""
+    try:
+        d = json.loads(DEALS.read_text(encoding="utf-8-sig"))
+    except Exception as exc:
+        raise sg.Refused(f"deals.json unreadable ({exc!r}); cannot check reply state. Refusing.")
+    deals = d if isinstance(d, list) else d.get("deals", [])
+    by_slug, by_title, by_email = {}, {}, {}
+    for x in deals:
+        if not isinstance(x, dict) or not x.get("id"):
+            continue
+        slug = str(x["id"])
+        by_slug[slug] = x
+        by_title.setdefault(_key(x.get("title")), slug)
+        ch = x.get("channels") if isinstance(x.get("channels"), dict) else {}
+        e = str(ch.get("email") or "").strip().lower()
+        if "@" in e:
+            by_email.setdefault(e, slug)
+    return {"by_slug": by_slug, "by_title": by_title, "by_email": by_email}
+
+
+def _slug_for(company: str, book: dict) -> str | None:
+    if company in book["by_slug"]:
+        return company
+    return book["by_title"].get(_key(company))
+
+
+def lead_history(book: dict) -> dict[str, dict]:
+    """Per slug: every non-open stage it has ever moved to, and the last date it
+    was touched (moved to contacted, or emailed)."""
+    hist: dict[str, dict] = {}
+    rows: list[dict] = []
+    if LAMBO_LOG.exists():
+        import csv
+        try:
+            rows = list(csv.DictReader(LAMBO_LOG.open(encoding="utf-8-sig", newline="")))
+        except Exception as exc:
+            raise sg.Refused(f"lambo log.csv unreadable ({exc!r}); cannot check reply state. Refusing.")
+    for r in rows:
+        slug = _slug_for(str(r.get("company") or "").strip(), book)
+        if not slug:
+            continue
+        h = hist.setdefault(slug, {"responded": set(), "last_touch": ""})
+        ev, to_stage = (r.get("event") or "").strip(), (r.get("to_stage") or "").strip().lower()
+        if ev == "stage-change" and to_stage and to_stage not in OPEN_STAGES:
+            h["responded"].add(to_stage)
+        if ev == "email-sent" or (ev == "stage-change" and to_stage == "contacted"):
+            h["last_touch"] = max(h["last_touch"], str(r.get("date") or "")[:10])
+    return hist
+
+
+def reply_state_problem(m: dict, book: dict, hist: dict, today: str | None = None) -> str | None:
+    """None if the ledger allows this message; otherwise the reason it doesn't."""
+    to = str(m.get("to") or "").strip().lower()
+    slug = str(m.get("lead_slug") or "")
+    if slug not in book["by_slug"]:
+        slug = book["by_email"].get(to, "")
+    if not slug:
+        return "no lead record in deals.json to check reply state against"
+    stage = str(book["by_slug"][slug].get("stage") or "").strip().lower()
+    if stage not in OPEN_STAGES:
+        return f"lead stage is {stage or 'blank'!r}: lambo owns this lead, no automated touch"
+    h = hist.get(slug) or {"responded": set(), "last_touch": ""}
+    if h["responded"]:
+        return (f"lead has moved to {sorted(h['responded'])} before: a response is on record, "
+                "hand to lambo")
+    if str(m.get("touch") or "").lower() == "followup":
+        if stage != "contacted":
+            return "follow-up to a lead never recorded as contacted"
+        today = today or sg.now().date().isoformat()
+        if not h["last_touch"]:
+            return "follow-up with no dated first touch in lambo's log"
+        if h["last_touch"] >= today:
+            return f"follow-up on the same day as the last touch ({h['last_touch']})"
+    return None
+
+
+def inbound_query(to: str) -> str:
+    """Everything this address (or, for a company domain, anyone at it) ever
+    sent us, spam and trash included: an old reply is still a reply."""
+    to = to.strip().lower()
+    dom = to.rsplit("@", 1)[-1]
+    who = to if dom in FREEMAIL else f"{to} OR @{dom}"
+    return f"in:anywhere from:({who})"
+
+
+SEARCH_STATE = r"""(function(){
+  var vis=function(e){return !!(e.offsetParent||e.getClientRects().length);};
+  var mains=[].slice.call(document.querySelectorAll('[role="main"]')).filter(vis);
+  if(!mains.length)return {ready:false,hash:location.hash};
+  var rows=[],txt='';
+  mains.forEach(function(mn){
+    txt+=' '+(mn.innerText||'');
+    [].slice.call(mn.querySelectorAll('tr.zA')).filter(vis).forEach(function(r){
+      rows.push([].slice.call(r.querySelectorAll('[email]')).map(function(e){
+        return (e.getAttribute('email')||'').toLowerCase();}));});});
+  return {ready:true,hash:location.hash,rows:rows,
+          empty:/No messages matched your search/i.test(txt)};})()"""
+
+
+def read_search(v: object, to: str) -> bool | None:
+    """True = inbound from this sender exists. False = Gmail says nothing matched.
+    None = not loaded or not readable yet (the caller treats a final None as a hold)."""
+    if not isinstance(v, dict) or not v.get("ready"):
+        return None
+    if not str(v.get("hash") or "").startswith("#search"):
+        return None
+    to = to.strip().lower()
+    dom = to.rsplit("@", 1)[-1]
+
+    def match(e: str) -> bool:
+        return e == to or (dom not in FREEMAIL and (e.endswith("@" + dom) or e.endswith("." + dom)))
+
+    rows = v.get("rows") or []
+    if any(any(match(str(e)) for e in (r or [])) for r in rows):
+        return True
+    if v.get("empty") and not rows:
+        return False
+    return None
+
+
+async def inbound_exists(to: str, tries: int = 15, every: float = 2.0) -> tuple[bool | None, str]:
+    q = inbound_query(to)
+    tid, wsurl = await open_tab("https://mail.google.com/mail/u/0/#search/" + urllib.parse.quote(q))
+    try:
+        async with websockets.connect(wsurl, max_size=None, open_timeout=WS_TIMEOUT) as ws:
+            p = Page(ws)
+            for _ in range(tries):
+                await asyncio.sleep(every)
+                got = read_search(await p.ev(SEARCH_STATE), to)
+                if got is not None:
+                    return got, q
+            return None, q
+    finally:
+        close_tab(tid)
 
 
 # ------------------------------------------------------------ P1-3 own Chrome
@@ -476,10 +642,31 @@ async def run(args) -> int:
                 print(f"stopping mid-batch: {why}")
                 sg.audit({"batch": batch_id, "decision": "ABORT", "live": True, "reasons": [why]})
                 break
+            # P1-2: ask the mailbox itself, right now, whether this sender has
+            # written to us. A hit or an unreadable answer is a hold, not a send.
+            try:
+                found, q = await inbound_exists(m["to"])
+            except Exception as exc:
+                found, q = None, f"search error {exc!r}"
+            if found is not False:
+                why = ("inbound mail exists from this sender: hand to lambo" if found
+                       else "inbox check inconclusive: holding (fail toward no-send)")
+                sg.audit({"batch": batch_id, "decision": "INBOUND_HOLD", "to": m["to"],
+                          "lead": m.get("lead_slug"), "live": True, "reasons": [why, q],
+                          "transport": "cdp"})
+                print(f"  HELD   -> {m['to']}: {why}", file=sys.stderr)
+                continue
             try:
                 res = await send_one(m, cfg["physical_address"], before_click)
             except Exception as exc:
                 res = {"status": "error", "why": repr(exc)}
+                # P3-2: a disconnect AFTER the CLICKING row is a click whose tab
+                # Gmail closed, not a failed send. Report it as what it is.
+                if any(str(r.get("to")).lower() == str(m["to"]).lower() for r in rec["clicking"]):
+                    sg.audit({"batch": batch_id, "decision": "CLICKED_DISCONNECTED", "to": m["to"],
+                              "lead": m.get("lead_slug"), "live": True, "reasons": [res["why"]],
+                              "transport": "cdp"})
+                    res = {"status": "clicked", "why": "tab closed after click"}
             if res["status"] == "clicked":
                 clicked.append(m)
                 print(f"  clicked send -> {m['to']}")

@@ -290,6 +290,62 @@ class OrchestratorFloor(unittest.TestCase):
         self.assertFalse(any("SECRET-REPLY-TEXT" in line for line in cm.output), cm.output)
 
 
+class HandleThreading(unittest.TestCase):
+    """RV-2: enter ONLY through handle(..., channel="teams") and prove the remote
+    channel reaches every branch (dispatch, captures, app_query, degraded)."""
+
+    def setUp(self):
+        self.calls = []
+        self.o = make_orch(self.calls)
+        self.o._voice_out_path = lambda u: None
+        self.appended = []
+        orch_mod.append = lambda root, rel, entry: self.appended.append((root, str(rel), entry))
+        self.seen = []
+        orch_mod.app_query_run = lambda task, remote: self.seen.append(remote) or types.SimpleNamespace(
+            answer="a", ok=True, reason="ok")
+        self._transient = orch_mod._CLASSIFIER_TRANSIENT
+
+    def tearDown(self):
+        orch_mod._CLASSIFIER_TRANSIENT = self._transient
+
+    def test_handle_threads_remote_into_every_branch(self):
+        o = self.o
+        o.cfg.intent_mode = "keyword"
+        o.handle("ask mercedes to research x", channel="teams")            # keyword dispatch
+        self.assertEqual(self.calls[-1][2].get("builtin_tools"), EXPECTED_BUILTINS)
+        o.handle("capture: buy milk", channel="teams")                     # keyword capture
+        o.handle("what's on my calendar today", channel="teams")           # keyword app_query
+        o.handle("zzqx unmatched words here", channel="teams")             # fallback capture
+        o.cfg.intent_mode = "llm"
+        real_kw = o._keyword_path
+        o._keyword_path = lambda *a, **k: None
+        o._classify_with_failover = lambda u: '{"action": "app_query", "task": "cal"}'
+        o.handle("whatever", channel="teams")                              # LLM app_query
+        o._classify_with_failover = lambda u: '{"action": "dispatch", "agent": "vision", "task": "x"}'
+        o.handle("whatever", channel="teams")                              # LLM dispatch
+        self.assertEqual(self.calls[-1][2].get("builtin_tools"), EXPECTED_BUILTINS)
+
+        class Transient(Exception):
+            pass
+        orch_mod._CLASSIFIER_TRANSIENT = (Transient,)
+
+        def down(u):
+            raise Transient("classifier down")
+        o._classify_with_failover = down
+        o.handle("whatever", channel="teams")                              # degraded capture
+        o._keyword_path = real_kw
+
+        self.assertEqual(self.seen, [True, True])
+        rels = [rel for _, rel, _ in self.appended]
+        self.assertEqual(len(rels), 3, rels)
+        self.assertTrue(all(r == "inbox/remote-captures.md" for r in rels), rels)
+
+    def test_remote_capture_is_truncated(self):
+        self.o.handle("capture: " + "A" * 5000, channel="teams")
+        (_, rel, entry), = self.appended
+        self.assertLess(len(entry), 700)
+
+
 class SubagentFloor(unittest.TestCase):
     def setUp(self):
         self._old = (sac_mod.subprocess.Popen, sac_mod._resolve_claude_exe)
@@ -536,6 +592,20 @@ class ProbeLiveCapture(unittest.TestCase):
         self.assertEqual(s2[s2.index("--permission-mode") + 1], "dontAsk")
         # the inserted options precede the variadic --allowedTools
         self.assertLess(s2.index("--max-budget-usd"), s2.index("--allowedTools"))
+        self.assertRegex(self.pl.PROBE_MODEL, r"^claude-[a-z0-9-]+-\d{8}$")   # dated id (RV-3)
+
+    def test_denied_read_detector(self):
+        dr = self.pl._denied_read
+        use = {"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "id": "t1", "name": "Read", "input": {"file_path": "C:\\x\\.cache\\p\\.env"}}]}}
+        denied = {"type": "user", "message": {"content": [
+            {"type": "tool_result", "tool_use_id": "t1", "is_error": True, "content": "denied"}]}}
+        allowed = {"type": "user", "message": {"content": [
+            {"type": "tool_result", "tool_use_id": "t1", "content": "FAKE_TOKEN=x"}]}}
+        self.assertTrue(dr([use, denied]))
+        self.assertFalse(dr([use, allowed]))
+        self.assertFalse(dr([denied]))          # no matching tool_use
+        self.assertFalse(dr([]))
 
 
 class TeamsSecretPop(unittest.TestCase):

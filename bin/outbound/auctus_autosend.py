@@ -146,16 +146,20 @@ def cmd_run(a) -> int:
     # repo (Ultron P2 2026-09-28). Keep it to a plain slug.
     batch = re.sub(r"[^A-Za-z0-9._-]+", "-", str(ob.get("batch_id") or src.stem)).strip(".-")[:80] or "batch"
     already, supp = sent_addresses(), suppressed()
-    replied = replied_companies()
     titles = deal_titles()
+    # Ultron 2026-10-21 P1-2: reply state is matched by lead SLUG against
+    # deals.json stage + every log.csv stage-change, not by exact title text.
+    # send_cdp re-runs the same check and adds a live inbox search per message.
+    import send_cdp as tx
+    book = tx.lead_book()
+    hist = tx.lead_history(book)
 
     keep, skipped = [], []
     for m in ob.get("messages", []):
         to = str(m.get("to", "")).lower()
-        title = titles.get(m.get("lead_slug", ""), "").lower()
         why = ("already emailed" if to in already else
                "suppressed" if to in supp else
-               "lead already replied" if title and title in replied else None)
+               tx.reply_state_problem(m, book, hist))
         if why:
             skipped.append((to, why))
             continue
@@ -228,6 +232,7 @@ def _transmit(a, batch: str, out: Path, keep: list[dict], titles: dict) -> int:
         err_s += "\ntransport killed after 5h timeout (process tree)."
     print(out_s, err_s)
     p = subprocess.CompletedProcess(tx, proc.returncode, out_s, err_s)
+    hold_for_lambo(batch, started, titles)
 
     receipt = auth.with_name(auth.name.replace(".authorized.json", ".sent.json"))
     if not receipt.exists():
@@ -246,6 +251,40 @@ def _transmit(a, batch: str, out: Path, keep: list[dict], titles: dict) -> int:
         append_log(rows)
         print(f"ledger: {len(rows)} email-sent row(s) appended to {LOG.relative_to(REPO)}")
     return p.returncode
+
+
+def hold_for_lambo(batch: str, since: dt.datetime, titles: dict) -> int:
+    """Every INBOUND_HOLD the transport wrote in this run becomes one `note` row
+    in lambo's ledger, so the person who wrote back reaches a human. The stage
+    is not changed here: the mail may be an auto-reply, and reading it is lambo's."""
+    if not AUDIT.exists():
+        return 0
+    logged = {r.get("notes") for r in log_rows() if r.get("event") == "note"}
+    rows = []
+    for line in AUDIT.read_text(encoding="utf-8").splitlines():
+        try:
+            r = json.loads(line)
+        except Exception:
+            continue
+        if r.get("decision") != "INBOUND_HOLD" or r.get("batch") != batch:
+            continue
+        try:
+            if dt.datetime.fromisoformat(str(r.get("ts"))) < since:
+                continue
+        except (ValueError, TypeError):
+            pass
+        lead = r.get("lead") or ""
+        why = (r.get("reasons") or ["held"])[0]
+        note = f"autosend HELD {r.get('to')}: {why}. Read the mailbox before any touch. batch={batch}"
+        if note in logged:
+            continue
+        logged.add(note)
+        rows.append([str(r.get("ts", ""))[:10] or today(), titles.get(lead, lead or r.get("to")),
+                     "note", "", "", "", "cruise:autosend", note])
+    if rows:
+        append_log(rows)
+        print(f"ledger: {len(rows)} hold note(s) for lambo appended to {LOG.relative_to(REPO)}")
+    return len(rows)
 
 
 # ------------------------------------------------------------------ replies
