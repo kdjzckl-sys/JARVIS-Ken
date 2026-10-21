@@ -1,13 +1,14 @@
 {
   "version": 1,
-  "_comment": "Deterministic urgent-ping rules for the command channel. Evaluated by src/command_channel/ping.py: rules in file order, first match wins, default BATCH (to the morning brief). Kill-switch trips always PING and are not configurable here. Quiet hours are America/New_York.",
+  "_comment": "Deterministic urgent-ping rules for the command channel. Evaluated by src/command_channel/ping.py: rules in file order, first match wins, default BATCH (to the morning brief). Kill-switch trips and step-up lockouts always PING and are not configurable here. Quiet hours are America/New_York. Only kill trips and ultron P0s (p0-security) break quiet hours (ultron P2-6, 2026-10-21): the bus is unauthenticated, so 'from' scopes who may page at night, it does not decide whether a P0 is recorded. route() also dedupes bus ids forever and (from, surface) per dedupe_hours, batches escalations older than 2h, and caps 2 pings/hour/sender under the global cap.",
   "timezone": "America/New_York",
   "max_pings_per_hour": 6,
+  "max_pings_per_hour_per_sender": 2,
   "quiet_hours": {
     "start": "23:00",
     "end": "07:00",
-    "breakthrough_rules": ["p0-escalation", "kill-trip"],
-    "status": "ratified (send-authority override brief, 2026-10-21)"
+    "breakthrough_rules": ["kill-trip", "p0-security"],
+    "status": "ratified (send-authority override brief, 2026-10-21); breakthrough scoped by ultron P2-6 2026-10-21"
   },
   "rules": [
     {
@@ -17,10 +18,18 @@
       "note": "any kill-switch trip; hard-coded in the evaluator as well"
     },
     {
+      "id": "p0-security",
+      "when": {"kind": "escalation", "severity_in": ["P0"], "from_in": ["ultron"]},
+      "action": "PING",
+      "dedupe_hours": 24,
+      "note": "P0 from ultron (security); the only escalation that breaks quiet hours"
+    },
+    {
       "id": "p0-escalation",
       "when": {"kind": "escalation", "severity_in": ["P0"]},
       "action": "PING",
-      "note": "P0 from the agent bus escalate verb"
+      "dedupe_hours": 24,
+      "note": "P0 from any other sender: pages in waking hours, batched overnight, once per (from, surface) per 24h"
     },
     {
       "id": "tape-spx-move",

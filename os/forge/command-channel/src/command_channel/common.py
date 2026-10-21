@@ -21,6 +21,7 @@ from typing import Any, Optional
 HERE = Path(__file__).resolve().parent
 # src/command_channel -> src -> command-channel -> forge -> os -> JARVIS
 REPO = HERE.parents[4]
+CC_ROOT = HERE.parents[1]          # os/forge/command-channel (MANIFEST.sha256, anchors/)
 
 LANES = ("autoreply-email", "autoreply-teams", "linkedin-exec")
 LANE_CHANNEL = {"autoreply-email": "email", "autoreply-teams": "teams", "linkedin-exec": "linkedin"}
@@ -54,6 +55,12 @@ def state_dir(create: bool = True) -> Path:
     if create:
         base.mkdir(parents=True, exist_ok=True)
     return base
+
+
+def state_overridden() -> bool:
+    """True when JARVIS_CC_STATE points somewhere else (tests, scratch runs).
+    Such a state never writes into the pushed repo (see ledger.anchor_dir)."""
+    return bool(os.environ.get("JARVIS_CC_STATE"))
 
 
 def sub(name: str, create: bool = True) -> Path:
@@ -104,6 +111,13 @@ def append_line_fsync(path: Path, line: str) -> None:
         f.write(line.encode("utf-8") + b"\n")
         f.flush()
         os.fsync(f.fileno())
+
+
+def append_line_locked(path: Path, line: str) -> None:
+    """append_line_fsync under <path>.lock. Windows "ab" is not atomic across
+    processes, so two writers can tear a line without it (ultron P3-2)."""
+    with FileLock(path.with_name(path.name + ".lock")):
+        append_line_fsync(path, line)
 
 
 def create_exclusive(path: Path, content: bytes = b"") -> bool:
@@ -228,18 +242,66 @@ def is_hidden(ch: str) -> bool:
     return any(lo <= cp <= hi for lo, hi in _DEFAULT_IGNORABLE)
 
 
+MAX_COMBINING_RUN = 2       # one or two marks = an accented letter; more = a stack (Zalgo)
+
+
+def _mark_runs(s: str) -> set[int]:
+    """Indexes of every Mn character inside a run of more than MAX_COMBINING_RUN
+    consecutive Mn characters (ultron P3-1)."""
+    out: set[int] = set()
+    i = 0
+    while i < len(s):
+        if unicodedata.category(s[i]) == "Mn":
+            j = i
+            while j < len(s) and unicodedata.category(s[j]) == "Mn":
+                j += 1
+            if j - i > MAX_COMBINING_RUN:
+                out.update(range(i, j))
+            i = j
+        else:
+            i += 1
+    return out
+
+
+def _script(ch: str) -> Optional[str]:
+    if not unicodedata.category(ch).startswith("L"):
+        return None
+    try:
+        return unicodedata.name(ch).split(" ", 1)[0]
+    except ValueError:
+        return "UNKNOWN"
+
+
+def mixed_script_tokens(s: str, limit: int = 5) -> list[str]:
+    """Whitespace-separated tokens whose letters come from more than one script
+    (a Cyrillic 'a' inside a Latin word). Each is returned with every non-ASCII
+    character shown as <U+XXXX>, so the warning itself can't be spoofed."""
+    found: list[str] = []
+    for tok in s.split():
+        scripts = {sc for sc in (_script(ch) for ch in tok) if sc}
+        if len(scripts) > 1:
+            found.append("".join(ch if ord(ch) < 0x80 else f"<U+{ord(ch):04X}>" for ch in tok)[:120])
+            if len(found) >= limit:
+                break
+    return found
+
+
 def escape_hidden(s: str) -> tuple[str, int]:
     """Make every byte the hash covers visible. Invisible, bidi, format,
-    private-use, unassigned and non-ASCII-space characters become <U+XXXX>.
+    private-use, unassigned and non-ASCII-space characters become <U+XXXX>, as
+    do enclosing marks (Me: U+20E0 overlays) and every mark in a run of more
+    than two combining marks (Mn: Zalgo stacks). A single accent is left alone:
+    escaping it would mangle every accented name.
     A literal '<U+' in the input is escaped too, so the render is injective:
     no input can display the same as a different input.
     Returns (rendered, number_of_escapes)."""
     out: list[str] = []
     n = 0
+    runs = _mark_runs(s)
     i = 0
     while i < len(s):
         ch = s[i]
-        if is_hidden(ch):
+        if is_hidden(ch) or unicodedata.category(ch) == "Me" or i in runs:
             out.append(f"<U+{ord(ch):04X}>")
             n += 1
         elif ch == "<" and s.startswith("<U+", i):

@@ -12,7 +12,22 @@ the age, and a missing source is labelled MISSING / "no source". Nothing is
 invented to fill a gap.
 
 Budget: readable and actionable in under 5 minutes. Each section is capped;
-overflow points at the source path.
+overflow points at the source path. EXCEPT "SENT AS YOU" (ultron P1-3): it is
+Gate 1's only kill-condition detector, so it is never capped, shows one line
+per action with its final outcome and the FULL text, covers everything since
+the previous brief (and at least the last 24h; 7 days when no brief is on
+record), flags CLICKING-with-no-outcome as UNCONFIRMED?, and lists items stuck
+in `executing` for more than 15 minutes.
+
+Labels (ultron P3-5): STALE past threshold, MISSING with no source, PARTIAL
+when any non-live source is missing, NO RECAP when an OS recap has nothing but
+its static manifest.
+
+Card (ultron P2-7): Teams on a tenant Kenneth doesn't own (Seton Hall today)
+gets the SKELETON only: section titles, line counts, freshness labels, newest
+source time, and the ledger head/lines. No line text. The full card needs the
+configured tenant to be owned (approvals.tenant_class). The markdown stays on
+the box and must be rendered as text, never as markdown.
 """
 from __future__ import annotations
 
@@ -36,6 +51,11 @@ WEEKLY_STALE_H = 8 * 24
 SECTION_MAX_LINES = 12
 LINE_MAX_CHARS = 220
 CARD_MAX_BYTES = 26000
+CARD_TEXT_CHARS = 200
+SENT_MIN_WINDOW = dt.timedelta(hours=24)
+SENT_FALLBACK_WINDOW = dt.timedelta(days=7)
+FINAL = ("SENT", "UNCONFIRMED", "FAILED")
+LEDGER_EVENTS = ("KILL_TRIP", "KILL_CLEAR", "CAP_RAISE")
 OS_IDS = ("auctus", "altego", "career", "forge", "self")
 
 
@@ -59,6 +79,9 @@ class Section:
     sources: list[Source] = field(default_factory=list)
     overflow_hint: Optional[str] = None
     no_source: bool = False
+    uncapped: bool = False                 # never cut by SECTION_MAX_LINES / clip()
+    manifest_only: bool = False            # an OS recap with nothing but os.json
+    card_lines: Optional[list[str]] = None  # shorter lines for the (owned-tenant) card
 
 
 class Ctx:

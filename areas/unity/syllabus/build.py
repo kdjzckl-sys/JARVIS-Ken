@@ -125,6 +125,79 @@ WEEKS = [
 
 PAGES = 9  # Kenneth 2026-10-21: "condense to 7 pages", then "make it 9 pages". The build fails on any other count.
 
+# CLASSIC edition copy: CONDENSED, not verbatim (Kenneth 2026-10-21: "keep it to 9 pages, remove the unnecessary
+# fluff"). Every number, week, deadline and grade weight from WEEKS survives; repetition and asides are cut.
+# The verbatim text stays in WEEKS above and in the designed edition. Treat this as an edit John should approve.
+# (n, title, kind, prep label, prep, session 1, session 2, notes, outcomes, focus)
+CLASSIC_WEEKS = [
+    (1, "The First Decision", "open", "Bring", "Your resume and a question you want the course to answer.",
+     "A quick leadership decision; a short baseline case.",
+     "Observed team exercise; set one personal goal; review the Business Challenge options.",
+     "Baseline and personal goal saved to your notebook. Ungraded.", "LO1–LO3, LO7", "Leadership practice and evidence"),
+    (2, "Your Leadership Operating Manual", "part", "Bring", "One example of helping a group and one habit to improve (fictional is fine).",
+     "Behavioral and situational leadership; a leadership-habits exercise.",
+     "Build a one-page operating guide; practice feedback; revise your resume and goal with coaching.",
+     "Revised resume and development goal (the 5% component).", "LO1–LO3", "Behavioral and situational leadership"),
+    (3, "The Uncomfortable Choice", "open", "Bring", "The short case, with two competing stakeholder interests.",
+     "An ethical dilemma: compare stakeholder priorities and switch perspectives.",
+     "Apply stakeholder theory in a decision note; name the evidence that would change it.",
+     "Ethical decision note. Ungraded.", "LO1, LO2, LO5", "Ethical leadership and stakeholder theory"),
+    (4, "Build the Team Before the Plan", "graded", "Bring", "A preferred role, after reviewing the Business Challenges.",
+     "Team development and psychological safety; choose a Business Challenge.",
+     "Agree roles, draft the brief and charter, assign luncheon workstreams; begin Masterclass prep.",
+     "<b>Due:</b> one-page team brief and charter (problem, roles, success measure, three milestones), 5%.",
+     "LO3, LO6", "Team development and psychological safety"),
+    (5, "Executive Masterclass One", "anchor", "Prepare", "20–30 minutes on the posted speaker profile and reading; two questions and one concept connection.",
+     "Campus-wide conversation with the visiting executive in the main auditorium: purpose and influence.",
+     "Test the insight against a leadership concept and apply it to your project.",
+     "<b>Due:</b> 200–250-word response (insight, concept, application, limitation), 7.5%.",
+     "LO1, LO2, LO4", "Power, influence, and leadership"),
+    (6, "Open Doors Responsibly", "open", "Bring", "A short introduction and three perspectives your project should consider.",
+     "Introductions, active listening, and a negotiation simulation.",
+     "Stakeholder map; draft one approved high school activity; sketch the luncheon agenda.",
+     "Stakeholder map, workshop draft, agenda notes. Ungraded.", "LO3, LO4, LO6", "Social capital and active listening"),
+    (7, "Whose Perspective Is Missing", "graded", "Bring", "Your project evidence and one assumption you haven’t checked.",
+     "Cultural context, access, and source credibility in a short case.",
+     "Swap projects for an evidence review; revise the stakeholder analysis.",
+     "<b>Due:</b> evidence and stakeholder analysis, up to two pages or four slides, with sources and limitations, 5%.",
+     "LO1, LO5, LO6", "Cultural intelligence and contextual judgment"),
+    (8, "The Unity Reset", "graded", "Bring", "A concept you now see differently, a specific example, and an open question.",
+     "The Unity Reset: a 200–250-word reflection or a three-minute instructor conversation.",
+     "Team feedback, workload review, project coaching; begin Masterclass prep.",
+     "<b>Due:</b> midpoint learning check-in, 5%. No midterm exam.", "LO2, LO3", "Feedback and team effectiveness"),
+    (9, "Executive Masterclass Two", "anchor", "Prepare", "20–30 minutes on the posted speaker profile; two questions and your team’s strategic dilemma.",
+     "Campus-wide conversation in the main auditorium: priorities and tradeoffs.",
+     "Apply adaptive leadership to your team’s dilemma; develop the second response.",
+     "<b>Due:</b> second 200–250-word response, same structure as Week 5, 7.5%.",
+     "LO1, LO4, LO6", "Adaptive leadership and strategic tradeoffs"),
+    (10, "Test Before You Tell", "open", "Bring", "One assumption to test with approved data or a simulation.",
+     "Test it in a simulation with classmates acting as an executive committee.",
+     "Revise the recommendation; consolidate the class event plan.",
+     "Event plan to faculty for approval. Ungraded.", "LO1, LO3, LO6", "Hypothesis testing and critical inquiry"),
+    (11, "Pass the Opportunity Forward", "anchor", "Bring", "Your rehearsed school activity; visit arrangements confirmed.",
+     "Rehearse the activity; practice coaching through student scenarios.",
+     "Deliver the supervised Career Readiness Workshop; debrief.",
+     "A student resource and three reflection bullets. Ungraded.", "LO3, LO4, LO7", "Coaching and mentoring"),
+    (12, "Make It Work on Monday", "open", "Bring", "The recommendation, evidence, and realistic resource assumptions.",
+     "Compare two feasible options: resources, risks, and change leadership.",
+     "Build the implementation plan with owners and success measures.",
+     "Working recommendation (up to six slides) and draft plan, reviewed in class. Ungraded.",
+     "LO1, LO3, LO6", "Change leadership and accountability"),
+    (13, "Show the Difference", "open", "Bring", "Your project slides and a proposed success measure.",
+     "Executive communication; meaningful outcomes versus attendance counts.",
+     "Rehearse the six-minute pitch; refine slides, summary, and the luncheon plan.",
+     "Polished presentation and one-page summary. Ungraded.", "LO1, LO6, LO7", "Executive communication and outcome measurement"),
+    (14, "Unity Luncheon and Leadership Showcase", "anchor", "Bring", "Final slides and summary uploaded 24 hours ahead; your event role confirmed.",
+     "Rehearsal and final readiness review.",
+     "Deliver the showcase; present, answer individual questions, capture feedback.",
+     "<b>Graded:</b> presentation and individual questions, 10%.", "LO3, LO4, LO6", "Collective leadership and persuasion"),
+    (15, "Your Next Thirty Days", "graded", "Bring", "Your draft paper, selected notes, and three practical next actions.",
+     "Revisit the baseline case in a comparable team exercise.",
+     "Final paper clinic; final team feedback; three career actions.",
+     "<b>Due:</b> final Business Challenge paper, one per team, 20%, in the university’s final window.",
+     "LO1–LO3, LO5–LO7", "Reflection and transfer of learning"),
+]
+
 
 def week_card(w):
     n, title, kind, chip, prep_label, prep, s1, s2, leave, los, focus = w
@@ -179,19 +252,16 @@ def schedule_rows():
     """Classic edition: the weekly schedule as Week / Topic and sessions / Notes table rows, grouped in threes
     like the source, with the anchor weeks (masterclasses, workshop, luncheon) shaded."""
     rows = []
-    for i, w in enumerate(WEEKS):
-        n, title, kind, chip, prep_label, prep, s1, s2, leave, los, focus = w
-        if i % 3 == 0:
-            rows.append(f'<tr class="grp"><td colspan="3">Weekly Schedule  ·  Weeks {n} Through {n + 2}</td></tr>')
+    for w in CLASSIC_WEEKS:
+        n, title, kind, prep_label, prep, s1, s2, notes, los, focus = w
         rows.append(
-            f'<tr{" class=\"anchor\"" if kind == "anchor" else ""}><td class="wk">Week {n}</td>'
+            f'<tr{" class=\"anchor\"" if kind == "anchor" else ""}><td class="wk">{n}</td>'
             f'<td class="topic"><b class="t">{title}</b>'
-            f'<p><span class="lab">{prep_label}</span> {prep}</p>'
-            f'<p><span class="lab">Session 1 — Explore &amp; Challenge</span> {s1}</p>'
-            f'<p><span class="lab">Session 2 — Apply &amp; Build</span> {s2}</p></td>'
-            f'<td><p><span class="lab">Leave with</span> {leave}</p>'
-            f'<p class="meta">Outcomes: {los}. Academic focus: {focus}.</p></td></tr>')
-    return "".join(rows)
+            f'<p><span class="lab">{prep_label}:</span> {prep}</p>'
+            f'<p><span class="lab">Session 1:</span> {s1}</p>'
+            f'<p><span class="lab">Session 2:</span> {s2}</p></td>'
+            f'<td><p>{notes}</p><p class="meta">{los} · {focus}</p></td></tr>')
+    return "<tbody>" + "".join(rows)
 
 
 def logo(name):
@@ -216,18 +286,31 @@ EDITIONS = {
     "designed": dict(tpl="syllabus.tpl.html", css="syllabus.css", html="syllabus.html", pdf=PDF_NAME,
                      pages=PAGES, fill=fill_designed, preview="_preview-", contact="_contact.png"),
     # Kenneth 2026-10-21: "keep the format like this" (the Kansal BMGT 4545 syllabus layout) "and Unity brand included"
+    # then "keep it to 9 pages, remove the unnecessary fluff": condensed copy, so the check is "facts", not "verbatim"
     "classic": dict(tpl="classic.tpl.html", css="classic.css", html="classic.html",
                     pdf="Unity-Leadership-in-Action-Syllabus-Classic.pdf",
-                    pages=None, fill=fill_classic, preview="_classic-preview-", contact="_classic-contact.png"),
+                    pages=9, fill=fill_classic, preview="_classic-preview-", contact="_classic-contact.png",
+                    check="facts", weeks=CLASSIC_WEEKS),
 }
+
+NUM = re.compile(r"\d[\d,.:–-]*\d%?|\d%?")
+
+
+def numbers(text):
+    """Every numeric token (40%, 1,500–2,000, 5:00, 4545, 20–30 ...), trailing punctuation dropped."""
+    return {m.group(0).rstrip(".,:–-") for m in NUM.finditer(text.replace("‑", "-"))}
 
 
 def main():
-    if not charter.resources_ok():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    # --low-disk: render with as little as 0.1 GB free on C: (a render writes ~50 MB). Only on Kenneth's say-so;
+    # used once on 2026-10-21 when page-file growth left C: at 0.22 GB and he said "render it now".
+    disk = 0.1 if "--low-disk" in sys.argv else 2
+    if not charter.resources_ok(min_disk_gb=disk):
         print("  not enough free RAM / disk after 10 minutes; not rendering", flush=True)
         return False
     ok = True
-    for name in (sys.argv[1:] or EDITIONS):
+    for name in (args or EDITIONS):
         print(f"[{name}]", flush=True)
         ok &= build(EDITIONS[name])
     return ok
@@ -272,7 +355,7 @@ def build(ed):
 
         # Split check: a week's title and its academic-focus line (the card's last line) share a page.
         pages_text = [p.get_text().replace("\n", " ") for p in doc]
-        for w in WEEKS:
+        for w in ed.get("weeks", WEEKS):
             title, last = w[1], w[-1]
             pt = [i for i, t in enumerate(pages_text) if title in t]
             pl = [i for i, t in enumerate(pages_text) if last in t]
@@ -289,16 +372,26 @@ def build(ed):
             body = re.sub(r"<(style|script)[^>]*>.*?</\1>", " ", html, flags=re.S)
             body = re.sub(r"</?small>", "", body)  # inline: <small>LO</small>1 reads as LO1
             ot = htmllib.unescape(re.sub(r"<[^>]+>", " ", body))
-            missing = norm(words(st)) - norm(words(ot))
-            if missing:
-                print(f"  COPY: {sum(missing.values())} source words not found: {dict(missing.most_common(40))}", flush=True)
-                ok = False
+            if ed.get("check") == "facts":
+                # Condensed copy: wording may change, numbers may not. Every numeric token in the source
+                # (weights, weeks, word counts, times, targets, the course number) must still be there.
+                lost = sorted(numbers(st) - numbers(ot))
+                if lost:
+                    print(f"  FACTS: source numbers missing from output: {lost}", flush=True)
+                    ok = False
+                else:
+                    print(f"  facts: all {len(numbers(st))} source numbers present (copy is condensed, not verbatim)", flush=True)
             else:
-                print("  copy: every source word present", flush=True)
-            # Info only: words the output has that the source doesn't. Navigation labels land here; so would
-            # stale copy from an earlier source version, which is what to read this line for.
-            extra = norm(words(ot)) - norm(words(st))
-            print(f"  extra words (labels, or stale copy?): {' '.join(sorted(extra))}", flush=True)
+                missing = norm(words(st)) - norm(words(ot))
+                if missing:
+                    print(f"  COPY: {sum(missing.values())} source words not found: {dict(missing.most_common(40))}", flush=True)
+                    ok = False
+                else:
+                    print("  copy: every source word present", flush=True)
+                # Info only: words the output has that the source doesn't. Navigation labels land here; so would
+                # stale copy from an earlier source version, which is what to read this line for.
+                extra = norm(words(ot)) - norm(words(st))
+                print(f"  extra words (labels, or stale copy?): {' '.join(sorted(extra))}", flush=True)
         else:
             print(f"  copy check skipped: {SOURCE_PDF} not found", flush=True)
 

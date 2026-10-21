@@ -8,7 +8,7 @@ Contract (vision 2026-08-02 HITL trust contract + decisions/2026-10-21-send-auth
      (action_type), recipient / target URL, sending identity, subject, text.
      Unknown fields are refused at stage time. Parameters are strict ASCII
      value types; untrusted text may be payload (body/text), never parameter.
-  3. No model in this module or in the executor that consumes claim().
+  3. No model in this module or in the executor that consumes the claim.
 
 Approval hash = sha256 of canonical_bytes({"v":1,"lane","action_type","payload"}):
 JSON, sorted keys, separators (",", ":"), UTF-8, ensure_ascii False, no Unicode
@@ -16,17 +16,31 @@ normalization. Invisible / bidi / format characters are KEPT in the bytes and
 SHOWN escaped (<U+202E>) in every render, so the card cannot hide a byte the
 hash covers.
 
-decide() refuses unless: approver in the lane's allowlist (fail closed when
+WHO approved (ultron P1-1). The hash binds WHAT; the step-up binds WHO, as far
+as one Windows account allows. decide() takes `step_up`, a 6-digit TOTP code,
+and verifies it in-module on the counter shared with the Teams unlock
+(stepup.py). Required for approve and edit on every surface, and for every
+decision on the Seton Hall tenant. A fresh code is needed even inside an open
+Teams unlock window: the window's code is already spent. The consumed step is
+written into the .decided marker with an HMAC under the seed, and _claim()
+refuses unless that evidence verifies, the step is <= the persisted counter,
+and the step's single-use file names this item. A hand-written item + marker
+now needs the seed. Ceiling: code running as Kenneth that reads the seed can
+still forge; principal separation (a service account owning state, seed and
+executors) is the M fix before day 30.
+
+decide() also refuses unless: approver in the lane's allowlist (fail closed when
 empty), tenant is the configured one and not refused, recomputed hash ==
 stored == submitted, not expired, not already decided (O_EXCL marker), lane not
 killed, and (for approve) the card rendered every field in full. Edit never
 approves: it stages a NEW item with a new hash that needs its own tap.
 
-claim() is the executor's entry: re-reads, recomputes, compares to the hash in
-the approval marker, re-runs lanes.check() (approval loosens nothing), takes an
-O_EXCL claim marker and durably marks EXECUTING before returning the payload.
-execute() wraps claim with the send_cdp pattern: a CLICKING ledger line is
-written BEFORE the side effect, so a crash after it can never cause a re-send.
+execute() is the ONLY door to a side effect (ultron P1-2). Under one lane-group
+lock it runs _claim() (which re-runs lanes.check()) and appends the CLICKING
+ledger line, so the cap check and the row it counts can't interleave with
+another executor. The slow side effect runs after the lock drops; CLICKING
+already counts. Phase B's policy-approved auto-send path goes through
+execute() too, never a second door.
 """
 from __future__ import annotations
 
@@ -44,6 +58,7 @@ from typing import Any, Callable, Optional
 from . import common as c
 from . import lanes
 from . import ledger
+from . import stepup
 
 ENVELOPE_VERSION = 1
 MAX_TTL = dt.timedelta(days=7)
@@ -51,14 +66,17 @@ MAX_FIELD_CHARS = 20000            # stage refuses beyond this outright
 MAX_RENDER_FIELD_CHARS = 4000      # a field longer than this (escaped) can't be shown in full
 MAX_CARD_BYTES = 26000             # Teams caps a card payload at ~28 KB; leave headroom
 DECISIONS = ("approve", "skip", "edit")
+STEPUP_DECISIONS = ("approve", "edit")
+MIN_PREFIX_HEX = 16                # 64 bits: out of reach of grinding a colliding payload (ultron P10)
 # Surfaces that authenticate the approver before calling decide(). There is no
 # CLI surface on purpose: a shell on this box can't prove it is Kenneth, and every
-# agent has a shell. decide() trusts approver_id as the SURFACE asserts it, so a
-# surface may only be listed here once it authenticates (Teams: Bot Framework JWT).
+# agent has a shell.
 SURFACES = ("teams", "cockpit")
 
 # Same GUID as os/forge/teams-front-door/src/teams_channel.py REFUSED_TENANT_IDS
-# (the Seton Hall tenant). Config may add to this set; it can never remove from it.
+# (the Seton Hall tenant). Config may add to this set; it can never remove from
+# it, and it can never remove the step-up requirement that lets a decision
+# through on it.
 BUILTIN_REFUSED_TENANTS = frozenset({"51f07c22-53b7-44df-b97c-a13261d71075"})
 
 ACTION_TYPES = {
@@ -85,6 +103,7 @@ MSGID_RE = re.compile(r"^[\x21-\x7e]{1,512}$")
 LINKEDIN_HOSTS = ("www.linkedin.com", "linkedin.com")
 LINKEDIN_PATH_RE = re.compile(r"^/(in|company|posts|feed/update)/[A-Za-z0-9%_.:-]+/?$")
 _ID_RE = re.compile(r"^ap-[0-9]{14}-[0-9a-f]{12}$")
+STUCK_EXECUTING = dt.timedelta(minutes=15)
 
 
 class Refused(Exception):
@@ -112,11 +131,27 @@ def _marker(item_id: str, kind: str) -> Path:
     return _items() / f"{item_id}.{kind}"
 
 
+def _step_file(step: int) -> Path:
+    return c.sub("approvals") / "steps" / f"{int(step)}.step"
+
+
 def load_config() -> dict:
     p = c.state_dir() / "config.json"
     if not p.exists():
         return {}
     return json.loads(p.read_text(encoding="utf-8-sig"))
+
+
+def tenant_class(tenant_id: Any, cfg: Optional[dict] = None) -> str:
+    """'owned' only for the configured tenant when it is neither built-in nor
+    config refused. Everything else (Seton Hall even with its override, unknown,
+    missing) is 'restricted': pointer cards and skeleton briefs only (ultron P2-7)."""
+    cfg = load_config() if cfg is None else cfg
+    t = c.norm_guid(tenant_id)
+    refused = BUILTIN_REFUSED_TENANTS | {c.norm_guid(x) for x in cfg.get("refused_tenant_ids", [])}
+    if not t or t in refused or t != c.norm_guid(cfg.get("tenant_id")):
+        return "restricted"
+    return "owned"
 
 
 # ------------------------------------------------------------------ validation
@@ -188,6 +223,20 @@ def _validate_linkedin_url(u: str) -> None:
         raise InvalidPayload("target_url must not carry a query or fragment")
     if not LINKEDIN_PATH_RE.match(p.path):
         raise InvalidPayload("target_url path must be /in/, /company/, /posts/ or /feed/update/<id>")
+    for seg in p.path.split("/"):
+        dec = urllib.parse.unquote(seg)
+        if seg and (set(dec) <= {"."} or "/" in dec or "\\" in dec):
+            raise InvalidPayload("target_url path segments must not be dot segments or encode a slash")
+
+
+def _check_identity(lane: str, payload: dict, cfg: dict) -> None:
+    """Stage-time allowlist of sending identities per lane, in <state>/config.json
+    "identities" (ultron P3-6 / Q8). Missing list = refuse."""
+    allow = {str(x) for x in ((cfg.get("identities") or {}).get(lane) or []) if str(x).strip()}
+    if not allow:
+        raise InvalidPayload(f"no sending identities configured for {lane} (config.json identities); refusing")
+    if payload.get("as_identity") not in allow:
+        raise InvalidPayload(f"as_identity is not an allowed sending identity for {lane}")
 
 
 def envelope(lane: str, action_type: str, payload: dict) -> dict:
@@ -243,6 +292,7 @@ def stage(lane: str, action_type: str, payload: dict, origin_agent: str,
     if not c.is_slug(origin_agent):
         raise InvalidPayload("origin_agent must be a slug")
     validate(lane, action_type, payload)
+    _check_identity(lane, payload, load_config())
     now = c.now_utc()
     exp = expires_at if isinstance(expires_at, dt.datetime) else c.parse_ts(expires_at)
     if exp.tzinfo is None:
@@ -293,22 +343,29 @@ def _load(item_id: str) -> tuple[dict, bytes, dict]:
 
 
 def render_card(item_id: str) -> dict:
-    """-> {"card": AdaptiveCard 1.5 dict, "text": plain-text render,
-    "approvable": bool, "problems": [...]}. Every outbound field is shown
-    verbatim with hidden characters escaped. Payload text goes in RichTextBlock
-    TextRuns (not markdown-parsed), never in a markdown TextBlock."""
+    """ON-BOX / owned-tenant render. -> {"card": AdaptiveCard 1.5 dict, "text":
+    plain-text render, "approvable": bool, "problems": [...]}. Every outbound
+    field is shown verbatim with hidden characters escaped. Payload text goes in
+    RichTextBlock TextRuns (not markdown-parsed), never in a markdown TextBlock.
+    Never send this to a restricted tenant: use teams_card()."""
     item, raw, env = _load(item_id)
     sha = c.sha256_hex(raw)
     payload = env["payload"]
     problems = render_problems(env)
     if sha != item.get("sha256"):
         problems.append("stored bytes do not hash to the recorded sha256")
+    if _marker(item["id"], "decided").exists():
+        # ultron P3-6: a crash between the marker and the item write must not
+        # leave a card that still looks approvable.
+        problems.append("a decision is already recorded for this item")
     approvable = not problems and item.get("status") == "pending"
     escapes_total = 0
     rendered: list[tuple[str, str, int, bool]] = []
+    mixed: list[str] = []
     for k in _field_order(payload):
         shown, n = c.escape_hidden(payload[k])
         escapes_total += n
+        mixed += c.mixed_script_tokens(payload[k])
         truncated = len(shown) > MAX_RENDER_FIELD_CHARS
         if truncated:
             shown = shown[:MAX_RENDER_FIELD_CHARS]
@@ -316,8 +373,8 @@ def render_card(item_id: str) -> dict:
 
     exp_et = c.to_eastern(c.parse_ts(item["expires_at"])).strftime("%Y-%m-%d %H:%M ET")
     facts = [("Lane", env["lane"]), ("Action", env["action_type"]), ("Approval id", item["id"]),
-             ("From agent", item["origin_agent"]), ("Expires", exp_et), ("Status", item.get("status", "?")),
-             ("sha256", sha)]
+             ("From agent (self-reported)", item["origin_agent"]), ("Expires", exp_et),
+             ("Status", item.get("status", "?")), ("sha256", sha)]
     body: list[dict] = [
         {"type": "TextBlock", "text": f"Approve {env['action_type']} as you?", "weight": "Bolder",
          "size": "Medium", "wrap": True},
@@ -327,6 +384,12 @@ def render_card(item_id: str) -> dict:
         body.append({"type": "TextBlock", "wrap": True, "color": "Warning",
                      "text": f"{escapes_total} hidden or special character(s) are shown as <U+XXXX>. "
                              f"They are in the bytes you are approving."})
+    mixed_note = ""
+    if mixed:
+        mixed_note = (f"{len(mixed)} word(s) mix alphabets (possible look-alike letters): "
+                      + ", ".join(mixed[:5]))
+        body.append({"type": "RichTextBlock", "inlines": [{"type": "TextRun", "text": mixed_note,
+                                                           "color": "Warning"}]})
     for k, shown, n, truncated in rendered:
         body.append({"type": "TextBlock", "text": k.upper().replace("_", " "), "weight": "Bolder",
                      "spacing": "Medium", "wrap": True})
@@ -373,6 +436,8 @@ def render_card(item_id: str) -> dict:
     lines += [f"{t}: {v}" for t, v in facts]
     if escapes_total:
         lines.append(f"NOTE: {escapes_total} hidden/special character(s) shown as <U+XXXX>; they are in the bytes.")
+    if mixed_note:
+        lines.append(f"WARNING: {mixed_note}")
     for k, shown, n, truncated in rendered:
         lines.append(f"[{k}]")
         # Every value line is prefixed so a value can never imitate a field header.
@@ -384,12 +449,39 @@ def render_card(item_id: str) -> dict:
     return {"card": card, "text": "\n".join(lines), "approvable": approvable, "problems": problems}
 
 
+def teams_card(item_id: str, tenant_id: Any) -> dict:
+    """What may go to Teams for this item. Owned tenant: the full card. Any
+    restricted tenant (Seton Hall today): a POINTER only. Lane, action type,
+    item id, expiry; no text, no recipient, no hash (ultron P2-7). Kenneth reads
+    the exact bytes on the tailnet cockpit and replies `approve <hash16> <code>`,
+    so the approval binds to the render he actually read."""
+    if tenant_class(tenant_id) == "owned":
+        return render_card(item_id)["card"]
+    item = _read_item(item_id)
+    try:
+        exp = c.to_eastern(c.parse_ts(item.get("expires_at"))).strftime("%a %H:%M ET")
+    except Exception:
+        exp = "unknown"
+    lane = item.get("lane") if item.get("lane") in c.LANES else "unknown"
+    action = item.get("action_type") if item.get("action_type") in ACTION_TYPES else "unknown"
+    return {"type": "AdaptiveCard", "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+            "version": "1.5", "body": [
+                {"type": "TextBlock", "weight": "Bolder", "wrap": True, "text": "Approval waiting"},
+                {"type": "FactSet", "facts": [{"title": "Lane", "value": lane},
+                                              {"title": "Action", "value": action},
+                                              {"title": "Item", "value": item["id"]},
+                                              {"title": "Expires", "value": exp}]},
+                {"type": "TextBlock", "wrap": True, "isSubtle": True,
+                 "text": "Read the exact text on the cockpit (tailnet). To approve, reply here with "
+                         "approve <first 16 of the hash> <fresh 6-digit code>."}]}
+
+
 # ------------------------------------------------------------------ decide
 
 
 def _log_decision(rec: dict) -> None:
     rec = {"ts_utc": c.iso(c.now_utc()), **rec}
-    c.append_line_fsync(c.sub("approvals") / "decisions.jsonl", json.dumps(rec, ensure_ascii=False, sort_keys=True))
+    c.append_line_locked(c.sub("approvals") / "decisions.jsonl", json.dumps(rec, ensure_ascii=False, sort_keys=True))
 
 
 def _refuse(reason: str, **ctx: Any) -> None:
@@ -397,8 +489,13 @@ def _refuse(reason: str, **ctx: Any) -> None:
     raise Refused(reason)
 
 
+def _evidence_fields(item_id: str, sha: str, decision: str, approver: str, tenant: str, step: int) -> dict:
+    return {"id": item_id, "sha256": sha, "decision": decision, "approver": approver, "tenant": tenant,
+            "totp_step": step}
+
+
 def decide(item_id: str, sha256: str, decision: str, approver_id: str, tenant_id: str,
-           surface: str, edited_text: Optional[str] = None) -> dict:
+           surface: str, edited_text: Optional[str] = None, step_up: Optional[str] = None) -> dict:
     ctx = {"id": str(item_id)[:80], "decision": str(decision)[:16], "approver": str(approver_id)[:80],
            "tenant": str(tenant_id)[:80], "surface": str(surface)[:16], "submitted_sha256": str(sha256)[:64]}
     try:
@@ -413,9 +510,12 @@ def decide(item_id: str, sha256: str, decision: str, approver_id: str, tenant_id
 
     cfg = load_config()
     tenant = c.norm_guid(tenant_id)
-    refused = BUILTIN_REFUSED_TENANTS | {c.norm_guid(t) for t in cfg.get("refused_tenant_ids", [])}
-    if not tenant or tenant in refused:
-        _refuse("tenant is refused (Seton Hall or configured refused list)", **ctx)
+    if not tenant or tenant in {c.norm_guid(t) for t in cfg.get("refused_tenant_ids", [])}:
+        _refuse("tenant is refused (configured refused list)", **ctx)
+    builtin_refused = tenant in BUILTIN_REFUSED_TENANTS
+    if builtin_refused and c.norm_guid(cfg.get("accept_refused_tenant_id")) != tenant:
+        _refuse("tenant is refused (Seton Hall); accepted only with accept_refused_tenant_id set to it "
+                "AND a verified step-up", **ctx)
     want_tenant = c.norm_guid(cfg.get("tenant_id"))
     if not want_tenant:
         _refuse("no tenant_id configured; approvals fail closed", **ctx)
@@ -425,7 +525,8 @@ def decide(item_id: str, sha256: str, decision: str, approver_id: str, tenant_id
     allow = {c.norm_guid(a) for a in (cfg.get("approvers") or {}).get(lane, []) if c.norm_guid(a)}
     if not allow:
         _refuse(f"approver allowlist for {lane} is empty; approvals fail closed", **ctx)
-    if c.norm_guid(approver_id) not in allow:
+    approver = c.norm_guid(approver_id)
+    if approver not in allow:
         _refuse("approver is not on this lane's allowlist", **ctx)
 
     actual = c.sha256_hex(raw)
@@ -456,8 +557,22 @@ def decide(item_id: str, sha256: str, decision: str, approver_id: str, tenant_id
         except InvalidPayload as exc:
             _refuse(f"edited payload invalid: {exc}", **ctx)
 
-    marker = json.dumps({"decision": decision, "sha256": actual, "approver": c.norm_guid(approver_id),
-                         "ts_utc": c.iso(c.now_utc())}).encode("utf-8")
+    # Step-up LAST among the checks, so a code is never spent on a request that
+    # would be refused anyway. Refusals here count toward the shared Locked tally.
+    step: Optional[int] = None
+    if decision in STEPUP_DECISIONS or builtin_refused:
+        try:
+            step = lanes.spend_stepup(step_up, f"decide {decision}")
+        except stepup.StepUpRefused as exc:
+            _refuse(f"step-up refused ({exc.outcome}): {exc}", **ctx)
+        if not c.create_exclusive(_step_file(step), item["id"].encode("ascii")):
+            _refuse("step-up step already bound to another decision", **ctx)
+    mac = None
+    if step is not None:
+        mac = stepup.evidence(stepup.load_key(), "approval",
+                              _evidence_fields(item["id"], actual, decision, approver, tenant, step))
+    marker = json.dumps({"decision": decision, "sha256": actual, "approver": approver, "tenant": tenant,
+                         "totp_step": step, "evidence": mac, "ts_utc": c.iso(c.now_utc())}).encode("utf-8")
     if not c.create_exclusive(_marker(item["id"], "decided"), marker):
         _refuse("already decided (single-use marker exists)", **ctx)
 
@@ -465,14 +580,42 @@ def decide(item_id: str, sha256: str, decision: str, approver_id: str, tenant_id
         new_item = stage(lane, env["action_type"], payload, "kenneth-edit", item["expires_at"])
     status = {"approve": "approved", "skip": "skipped", "edit": "edited"}[decision]
     item["status"] = status
-    item["decision"] = {"decision": decision, "sha256": actual, "approver": f"aad:{c.norm_guid(approver_id)}",
-                        "tenant": tenant, "surface": surface, "ts_utc": c.iso(c.now_utc())}
+    item["decision"] = {"decision": decision, "sha256": actual, "approver": f"aad:{approver}",
+                        "tenant": tenant, "surface": surface, "totp_step": step, "ts_utc": c.iso(c.now_utc())}
     if new_item:
         item["superseded_by"] = new_item["id"]
     _write_item(item)
-    _log_decision({"result": status.upper(), **ctx, "superseded_by": item.get("superseded_by")})
-    return {"id": item["id"], "status": status, "sha256": actual,
+    _log_decision({"result": status.upper(), **ctx, "totp_step": step, "superseded_by": item.get("superseded_by")})
+    return {"id": item["id"], "status": status, "sha256": actual, "totp_step": step,
             **({"new_item": new_item} if new_item else {})}
+
+
+_PREFIX = re.compile(r"^[0-9a-f]{%d,64}$" % MIN_PREFIX_HEX)
+
+
+def decide_by_prefix(prefix: str, decision: str, approver_id: str, tenant_id: str, surface: str,
+                     step_up: Optional[str] = None, edited_text: Optional[str] = None) -> dict:
+    """The typed-reply path (`approve <hash16> <code>`). The prefix is at least 16
+    hex chars (64 bits) and must match exactly ONE pending, unexpired item;
+    then decide() runs the full-hash compare against the bytes on file."""
+    p = str(prefix or "").strip().lower()
+    ctx = {"id": f"prefix:{p[:64]}", "decision": str(decision)[:16], "approver": str(approver_id)[:80],
+           "tenant": str(tenant_id)[:80], "surface": str(surface)[:16], "submitted_sha256": p[:64]}
+    if not _PREFIX.match(p):
+        _refuse(f"hash prefix must be {MIN_PREFIX_HEX}-64 hex characters", **ctx)
+    now = c.now_utc()
+    hits = []
+    for it in list_items("pending"):
+        try:
+            live = c.parse_ts(it.get("expires_at")) > now
+        except Exception:
+            live = False
+        if live and isinstance(it.get("sha256"), str) and it["sha256"].startswith(p):
+            hits.append(it)
+    if len(hits) != 1:
+        _refuse(f"hash prefix matched {len(hits)} pending items; it must match exactly one", **ctx)
+    return decide(hits[0]["id"], hits[0]["sha256"], decision, approver_id, tenant_id, surface,
+                  edited_text=edited_text, step_up=step_up)
 
 
 # ------------------------------------------------------------------ claim / execute
@@ -487,6 +630,7 @@ class Claim:
     envelope_bytes: bytes
     sha256: str
     approved_by: str
+    totp_step: int
 
 
 def _ledger_ctx(item: dict, env: Optional[dict]) -> dict:
@@ -505,14 +649,44 @@ def _refuse_exec(reason: str, item: dict, env: Optional[dict], actor: str) -> No
     approver = str((item.get("decision") or {}).get("approver", ""))
     try:
         ledger.append({**_ledger_ctx(item, env), "actor": actor,
-                       "approved_by": approver if approver.startswith("aad:") else "none",
+                       "approved_by": approver if re.match(r"^aad:[0-9a-f-]{36}$", approver) else "none",
                        "outcome": "REFUSED", "trigger": "claim", "note": reason[:500]})
     except Exception as exc:
         raise Refused(f"{reason} (and the ledger could not record it: {exc})") from None
     raise Refused(reason)
 
 
-def claim(item_id: str, actor: str = "executor") -> Claim:
+def _verify_evidence(item: dict, mk: dict, actual: str) -> Optional[str]:
+    """-> None when the stored approval carries valid step-up evidence, else why not."""
+    step = mk.get("totp_step")
+    if type(step) is not int or step < 0:
+        return "approval marker carries no step-up step"
+    key = stepup.load_key()
+    if key is None:
+        return "this executor has no step-up key, so it cannot verify who approved; refusing"
+    fields = _evidence_fields(item["id"], actual, "approve", str(mk.get("approver")), str(mk.get("tenant")), step)
+    if not stepup.evidence_ok(key, "approval", fields, mk.get("evidence")):
+        return "approval evidence does not verify against the step-up seed (forged or re-keyed marker)"
+    dec = item.get("decision") or {}
+    if dec.get("approver") != f"aad:{mk.get('approver')}" or dec.get("totp_step") != step:
+        return "item decision disagrees with the approval marker"
+    try:
+        last = stepup.read_state()["last_counter"]
+    except stepup.StepUpRefused as exc:
+        return f"step-up counter unreadable at claim ({exc})"
+    if step > last:
+        return "approval step is ahead of the spent-step counter (never spent)"
+    try:
+        bound = _step_file(step).read_text(encoding="ascii").strip()
+    except OSError:
+        bound = ""
+    if bound != item["id"]:
+        return "approval step is not bound to this item (reused or forged step)"
+    return None
+
+
+def _claim(item_id: str, actor: str = "executor") -> Claim:
+    """PRIVATE. Only execute() calls this, under the lane-group lock."""
     item = _read_item(item_id)
     env = None
     try:
@@ -531,6 +705,9 @@ def claim(item_id: str, actor: str = "executor") -> Claim:
                                                and _same(actual, item.get("sha256"))
                                                and _same(actual, (item.get("decision") or {}).get("sha256"))):
         _refuse_exec("hash mismatch at claim: bytes on file are not the approved bytes", item, env, actor)
+    bad = _verify_evidence(item, mk, actual)
+    if bad:
+        _refuse_exec(bad, item, env, actor)
     if c.now_utc() >= c.parse_ts(item["expires_at"]):
         _refuse_exec("approval expired before execution", item, env, actor)
     try:
@@ -549,29 +726,40 @@ def claim(item_id: str, actor: str = "executor") -> Claim:
     item["claimed_at"] = c.iso(c.now_utc())
     _write_item(item)          # durable EXECUTING before any side effect
     return Claim(item["id"], env["lane"], env["action_type"], env["payload"], raw, actual,
-                 item["decision"]["approver"])
+                 item["decision"]["approver"], mk["totp_step"])
 
 
 FINAL_OUTCOMES = ("SENT", "UNCONFIRMED", "FAILED")
 
 
+def exec_lock_path(lane: str) -> Path:
+    group = "autoreply" if lane in lanes.AUTOREPLY else lane
+    return c.sub("lanes") / f"{group}.exec.lock"
+
+
 def execute(item_id: str, side_effect: Callable[[Claim], str], actor: str = "executor") -> dict:
-    """claim -> CLICKING ledger line -> side_effect(claim) -> outcome line.
+    """lock{ claim (cap check inside) -> CLICKING ledger line } -> side_effect(claim) -> outcome line.
     side_effect returns SENT, UNCONFIRMED or FAILED. If it raises, the outcome is
     UNCONFIRMED (it may have gone out) and the item is never retried."""
-    cl = claim(item_id, actor)
-    item = _read_item(item_id)
-    env = _decode_envelope(cl.envelope_bytes)
-    base = {**_ledger_ctx(item, env), "actor": actor, "approved_by": cl.approved_by, "trigger": "approval"}
-    ledger.append({**base, "outcome": "CLICKING"})          # BEFORE the side effect
+    first = _read_item(item_id)
+    lane = first.get("lane")
+    if lane not in c.LANES:
+        _refuse_exec(f"unknown lane {lane!r}", first, None, actor)
+    with c.FileLock(exec_lock_path(lane), timeout=60.0):
+        cl = _claim(item_id, actor)
+        item = _read_item(item_id)
+        env = _decode_envelope(cl.envelope_bytes)
+        base = {**_ledger_ctx(item, env), "actor": actor, "approved_by": cl.approved_by, "trigger": "approval"}
+        step_note = f"totp-step={cl.totp_step}"
+        ledger.append({**base, "outcome": "CLICKING", "note": step_note})  # INSIDE the lock: counted before it drops
     note = None
     try:
         outcome = side_effect(cl)
         if outcome not in FINAL_OUTCOMES:
             note, outcome = f"side effect returned {outcome!r}", "UNCONFIRMED"
     except Exception as exc:
-        note, outcome = f"side effect raised {type(exc).__name__}: {exc}"[:500], "UNCONFIRMED"
-    ledger.append({**base, "outcome": outcome, "note": note})
+        note, outcome = f"side effect raised {type(exc).__name__}: {exc}"[:450], "UNCONFIRMED"
+    ledger.append({**base, "outcome": outcome, "note": step_note + (f"; {note}" if note else "")})
     item["status"] = "done" if outcome == "SENT" else outcome.lower()
     _write_item(item)
     return {"id": item_id, "outcome": outcome, "note": note}
@@ -589,5 +777,19 @@ def list_items(status: Optional[str] = None) -> list[dict]:
         if status and it.get("status") != status:
             continue
         out.append({k: it.get(k) for k in ("id", "lane", "action_type", "origin_agent", "created_at",
-                                            "expires_at", "status", "sha256", "renderable")})
+                                            "expires_at", "status", "sha256", "renderable", "claimed_at")})
+    return out
+
+
+def stuck_executing(now: Optional[dt.datetime] = None) -> list[dict]:
+    """Items claimed more than 15 minutes ago with no outcome: the claim->CLICKING
+    crash window. They are never re-sent; they need a human look."""
+    now = now or c.now_utc()
+    out = []
+    for it in list_items("executing"):
+        try:
+            if now - c.parse_ts(it.get("claimed_at")) > STUCK_EXECUTING:
+                out.append(it)
+        except Exception:
+            out.append(it)
     return out

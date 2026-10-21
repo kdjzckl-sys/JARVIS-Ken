@@ -1,6 +1,7 @@
 # P1-3: the send profile may hold a Workspace super-admin session (draft for Kenneth, then JARVIS)
 
 **From:** TORQUE, 2026-10-21, answering ANVIL's brief `os/forge/routed/2026-10-21-torque-send-cdp-p1s.md` (audit `os/forge/audits/2026-10-21-send-cdp.md`, P1-3).
+**Update 2026-10-21:** Kenneth checked, and kenneth@ is **User, not super admin**. Step 2 is not needed. What's left of P1-3 is the M fix (ANVIL) plus filing the risk acceptance below.
 **Status:** draft. TORQUE can't close this one. The fix is an account change in Google Workspace and on Windows, and the risk acceptance has to be filed in `decisions/`, which is the kernel's.
 
 ## The problem
@@ -28,7 +29,7 @@ A separate Windows user owns the send profile directory, with an ACL on it and D
 > **2026-10-21: send-profile admin exposure, risk accepted until the fix lands**
 > **Decided by:** Kenneth.
 > **Supplements:** `2026-10-15-auctus-sender-workspace-warmup.md`. That decision was never amended in place, and the 09-28 R-1 acceptance was never written down. This decision is both.
-> The `kenneth-auctus` profile holds a live `kenneth@auctussystemsops.com` session that any process running as `lionelke` can drive. Its Workspace role on 2026-10-21 was **[User / Super Admin]**. [If Super Admin: admin moved to a break-glass account on YYYY-MM-DD, and kenneth@ is now User.] Until a separate Windows user owns the profile, manual `run --live` at cap 10 continues. **The daily scheduled task is not installed** until P1-1 (browser-use profile gate), P1-2 (reply guard, built by TORQUE 10-21) and this item land and Ultron re-gates.
+> The `kenneth-auctus` profile holds a live `kenneth@auctussystemsops.com` session that any process running as `lionelke` can drive. Its Workspace role on 2026-10-21 was **User (no admin role)**, checked by Kenneth in admin.google.com. The exposure is the mailbox itself (sending, reading, filters and forwarding on that one mailbox), not admin over the domain. Until a separate Windows user owns the profile, manual `run --live` at cap 10 continues. **The daily scheduled task is not installed** until P1-1 (browser-use profile gate), P1-2 (reply guard, built by TORQUE 10-21) and this item land and Ultron re-gates.
 > **Kill condition:** any sent item in that mailbox with no CLICKING row, any Workspace security alert, or any new forwarding or routing rule nobody made. Any one of these means drop the KILLSWITCH that day and rotate the session.
 > **Kill check:** 2026-11-04
 
