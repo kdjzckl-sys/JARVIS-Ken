@@ -20,7 +20,7 @@ email: angela@aifurnace.co
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
-phone: ""
+phone: "+1 516-578-7027"
 inbox: ""
 channel: email
 channel_source: Kenneth Outlook thread
