@@ -23,7 +23,7 @@ scorecard and policies; the four experiences in flowing columns so they can star
 | Edition | Files | Output | Pages |
 |---|---|---|---|
 | designed | `syllabus.tpl.html` + `syllabus.css` | `Unity-Leadership-in-Action-Syllabus.pdf` | 9 (enforced) |
-| classic | `classic.tpl.html` + `classic.css` + `CLASSIC_WEEKS` | `Unity-Leadership-in-Action-Syllabus-Classic.pdf` | 9 (enforced) |
+| classic | `classic.tpl.html` + `classic.css` + `CLASSIC_WEEKS` | `Unity-Leadership-in-Action-Syllabus-Classic.pdf` | 6 (ceiling 9, enforced) |
 
 **The classic copy is CONDENSED, not verbatim** (Kenneth 2026-10-21: "keep it to 9 pages, remove the unnecessary
 fluff"). It was 14 pages verbatim. The cuts are repetition ("No graded upload" each week, "no extra paper" asides,

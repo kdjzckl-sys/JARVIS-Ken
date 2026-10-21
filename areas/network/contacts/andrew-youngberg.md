@@ -138,3 +138,6 @@ Kenneth
 **Follow-up:** None. Silent 21 days after it actually goes out = stop. No Hall Street Fund speaker ask inside 4 weeks (pirate_overlap).
 Call days are his stated Friday-afternoon window, not the Tue/Wed/Thu table. If it goes out after 10-20, move to the next two Fridays. Optional swap if Kenneth confirms the April call happened: second sentence becomes the one thing Andrew said.
 After sending: `py -3 bin/network/mark_sent.py andrew-youngberg` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).
+
+## 2026-10-21 (extro daily)
+- Re-dated / rewritten in `connect/drafts/2026-10-21.md` (call days in the 10-15 text had passed or were too close). That section supersedes the 10-15 call-ask here. Nothing sent.

@@ -21,7 +21,7 @@ What it does, in order, and it stops at the first refusal:
      REPLACE text zero times. If every hunk of a file is already present the
      file is reported as already applied and skipped; a partial state refuses.
   4. Patched Python is compiled (syntax check) before anything is written.
-  5. --apply only: originals are copied to <name>.pre-teams-front-door.bak,
+  5. --apply only: originals are copied to <name>.pre-command-channel.bak,
      then each file is written to a temp file in the same folder and swapped in
      with os.replace.
 
@@ -67,6 +67,8 @@ PINNED_ONLY = [
     "src/command_channel/lanes.py",
     "src/command_channel/brief.py",
     "src/command_channel/cli.py",
+    "src/command_channel/stepup.py",
+    "src/command_channel/autoreply_context.py",
     "install_brief_task.py",
 ]
 STAGED = list(NEW_FILES) + list(PATCHES) + PINNED_ONLY

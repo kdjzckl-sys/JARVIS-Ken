@@ -250,3 +250,6 @@ Call days are tied to send date 2026-10-15. If it goes out later, swap in the ne
 **Follow-up:** None. After a no-show, one message is the whole entitlement. Silent 21 days after it actually goes out = mark dormant.
 Dispatch override (2026-10-15): the earlier reasoning in this file held the call ask back until he re-offered. Kenneth's instruction is that the goal is a call, so the ask is in, with an explicit out ("If it's dead, fair enough"). The cancel is described as "on the day", matching the thread (16:12 on the Friday).
 After sending: `py -3 bin/network/mark_sent.py anthony-rizzo` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).
+
+## 2026-10-21 (extro daily)
+- Re-dated / rewritten in `connect/drafts/2026-10-21.md` (call days in the 10-15 text had passed or were too close). That section supersedes the 10-15 call-ask here. Nothing sent.

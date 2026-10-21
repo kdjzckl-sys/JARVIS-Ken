@@ -123,3 +123,6 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 ## Notes
 
 Same team as Cuadrado and Paez (FX strategy). Sequenced first of the three; Cuadrado held to 10-27 so the three FX emails are a week or more apart.
+
+## 2026-10-21 (extro daily)
+- followup-t1 drafted in `connect/drafts/2026-10-21.md`. Relies on the 10/16 STRL pitch or the Nov 9 Nasdaq event as new info: verify before send. Nothing sent.

@@ -121,3 +121,6 @@ Nothing 10 business days after that -> close. No third message.
 - Page also lists recent coverage initiations (Heartflow, Medline, Straumann) with no dates on the page; not used as a hook.
 - Research, not a trading seat: filed `s-and-t` as the lane covers sell-side research per the tier table.
 - One door at William Blair: this is it.
+
+## 2026-10-21 (extro daily)
+- followup-t1 drafted in `connect/drafts/2026-10-21.md`. Relies on the 10/16 STRL pitch or the Nov 9 Nasdaq event as new info: verify before send. Nothing sent.

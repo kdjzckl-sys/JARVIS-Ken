@@ -123,3 +123,6 @@ Nothing by **2026-11-17** -> close. No third message.
 - Office phone printed is a 203 (Connecticut) number; location not stated. Do not assume New York.
 - **House note:** Piper Sandler is also Matthew Shea's (Needham) prior firm; no conflict, different house.
 - One door at Piper Sandler: this is it.
+
+## 2026-10-21 (extro daily)
+- followup-t1 drafted in `connect/drafts/2026-10-21.md`. Relies on the 10/16 STRL pitch or the Nov 9 Nasdaq event as new info: verify before send. Nothing sent.

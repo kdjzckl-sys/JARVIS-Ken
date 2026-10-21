@@ -104,3 +104,6 @@ I am a Math Finance sophomore at Seton Hall and my instinct says the second, whi
 
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
+
+## 2026-10-21 (extro daily)
+- followup-t1 drafted in `connect/drafts/2026-10-21.md`. Relies on the 10/16 STRL pitch or the Nov 9 Nasdaq event as new info: verify before send. Nothing sent.

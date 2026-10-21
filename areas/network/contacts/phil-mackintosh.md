@@ -238,3 +238,6 @@ Two lines is a complete answer.
 
 Kenneth
 ```
+
+## 2026-10-21 (extro daily)
+- followup-t1 drafted in `connect/drafts/2026-10-21.md`. Relies on the 10/16 STRL pitch or the Nov 9 Nasdaq event as new info: verify before send. Nothing sent.

@@ -212,6 +212,7 @@ def sec_os(cx: Ctx) -> list[Section]:
         ns = m.get("north_star")
         if ns:
             s.lines.append("North star: " + clip(ns if isinstance(ns, str) else json.dumps(ns, ensure_ascii=False), 160))
+        static_lines = len(s.lines)
         if os_id in rollups and rollups[os_id][0] is not None:
             rp = rollups[os_id][0]
             s.sources.append(cx.src(rp, WEEKLY_STALE_H))
@@ -232,6 +233,8 @@ def sec_os(cx: Ctx) -> list[Section]:
             s.lines += ["Memory: " + clip(ln[2:], 200) for ln in mem_lines[-2:]]
         if not s.lines:
             s.no_source = True
+        elif len(s.lines) == static_lines:
+            s.manifest_only = True         # a north star is a constant, not a recap
         out.append(s)
     if chairman is None:
         out[0].lines.insert(0, "Chairman executive brief: MISSING")
@@ -470,29 +473,85 @@ def sec_lane_state(cx: Ctx) -> Section:
     return s
 
 
+def last_brief_path() -> Path:
+    return c.sub("brief") / "last.json"
+
+
+def sent_window(now: dt.datetime) -> tuple[dt.datetime, str]:
+    """Since the previous brief's assembled_at, and never less than 24h (an
+    ad-hoc rebuild at 06:14 must not hide the night from the 06:15 brief).
+    No usable record: the last 7 days."""
+    try:
+        last = c.parse_ts((read_json(last_brief_path()) or {}).get("assembled_at"))
+        if last > now:
+            raise ValueError("future")
+    except Exception:
+        start = now - SENT_FALLBACK_WINDOW
+        return start, f"last 7 days, no previous brief on record; since {c.to_eastern(start).strftime('%a %m-%d %H:%M ET')}"
+    start = min(last, now - SENT_MIN_WINDOW)
+    return start, (f"since the previous brief at {c.to_eastern(last).strftime('%a %m-%d %H:%M ET')}"
+                   if start == last else f"last 24h; previous brief {c.to_eastern(last).strftime('%a %m-%d %H:%M ET')}")
+
+
+def _flat(text: Any) -> str:
+    """Full text on one line: newlines shown as a visible mark, nothing cut."""
+    return str(text or "").replace("\r\n", "\n").replace("\n", " ⏎ ")
+
+
 def sec_sent_as_you(cx: Ctx) -> Section:
-    s = Section("SENT AS YOU (last 24h, from the actions ledger)")
+    start, label = sent_window(cx.now)
+    s = Section(f"SENT AS YOU ({label}; from the actions ledger)", uncapped=True, card_lines=[])
     lp = ledger.path()
     s.sources.append(cx.src(lp, live=True))
     v = ledger.verify()
     if not v.ok:
         s.lines.append(f"LEDGER CHAIN BROKEN at line {v.first_break}: {v.reason}. Counts below are not trustworthy.")
-    n = 0
-    for r in ledger.records():
+    groups: dict[tuple, list[dict]] = {}
+    for i, r in enumerate(ledger.records(), 1):
         try:
-            if (cx.now - c.parse_ts(r.get("ts_utc"))) > dt.timedelta(hours=24):
+            ts = c.parse_ts(r.get("ts_utc"))
+            if ts < start:
                 continue
         except Exception:
+            pass                            # an undatable row is shown, never hidden
+        out = r.get("outcome")
+        if out in LEDGER_EVENTS:
+            key: tuple = ("event", i)
+        elif out in ledger.TRANSPORTED or out == "FAILED":
+            key = (("ap", r["approval_id"]) if r.get("approval_id")
+                   else ("row", r.get("lane"), r.get("recipient"), r.get("text_sha256"), r.get("kind")))
+        else:
+            continue                        # REFUSED: nothing left the box
+        groups.setdefault(key, []).append(r)
+    for key, rows in groups.items():
+        first = rows[0]
+        when = str(first.get("ts_et", ""))[5:16].replace("T", " ")
+        if key[0] == "event":
+            line = f"{when} ET {first.get('outcome')} {first.get('lane')}: {_flat(first.get('note'))}"
+            s.lines.append(line)
+            s.card_lines.append(line[:CARD_TEXT_CHARS])
             continue
-        if r.get("outcome") not in ("SENT", "UNCONFIRMED", "CLICKING", "KILL_TRIP", "FAILED"):
-            continue
-        n += 1
-        when = str(r.get("ts_et", ""))[11:16]
-        text = r.get("text") or r.get("note") or ""
-        s.lines.append(clip(f"{when} ET {r.get('outcome')} {r.get('lane')}/{r.get('channel')} -> "
-                            f"{r.get('recipient') or '-'}: {text}"))
-    if n == 0:
-        s.lines.append("nothing sent as you in the last 24h")
+        finals = [r.get("outcome") for r in rows if r.get("outcome") in FINAL]
+        final = finals[-1] if finals else "UNCONFIRMED? (CLICKING, no outcome recorded)"
+        text = _flat(first.get("text") if first.get("text") is not None else first.get("note"))
+        head = f"{when} ET {final} {first.get('lane')}/{first.get('channel')} -> {first.get('recipient') or '-'}"
+        s.lines.append(f"{head}: {text}")
+        s.card_lines.append(f"{head}: {text[:CARD_TEXT_CHARS]}" + ("… (full text in the brief)"
+                                                                   if len(text) > CARD_TEXT_CHARS else ""))
+    try:
+        stuck = approvals.stuck_executing(cx.now)
+    except Exception as exc:
+        stuck = []
+        s.lines.append(f"approvals queue unreadable ({exc}); stuck items cannot be listed")
+    for it in stuck:
+        line = (f"STUCK executing since {it.get('claimed_at')} (over 15 min, no CLICKING/outcome): {it.get('id')} "
+                f"{it.get('lane')}. It is never re-sent; check the ledger and the account by hand.")
+        s.lines.append(line)
+        s.card_lines.append(line[:CARD_TEXT_CHARS])
+    if not groups and not stuck:
+        s.lines.append(f"nothing sent as you ({label})")
+    s.lines.append(f"Ledger: {v.lines} lines, head {v.head[:8]}" + ("" if v.ok else " (does NOT verify)"))
+    s.card_lines.append(s.lines[-1])
     s.overflow_hint = f"{lp} (cc.py ledger verify)"
     return s
 
@@ -518,8 +577,12 @@ def freshness(sec: Section, now: dt.datetime) -> tuple[str, list[str]]:
             worst = (age, s.path)
     if sec.no_source or (missing and not sec.lines):
         return "MISSING", lines
+    if sec.manifest_only:
+        return "NO RECAP", lines
     if worst is not None:
         return f"STALE {fmt_age(worst[0])}: {worst[1].name}", lines
+    if missing:
+        return "PARTIAL", lines
     return "OK", lines
 
 
@@ -539,36 +602,68 @@ def assemble(root: Optional[Path] = None, now: Optional[dt.datetime] = None) -> 
     return secs, now
 
 
+def _inert(s: str) -> str:
+    """Agent-written lines pass through; make sure none renders as an image or a
+    link if something renders the file as markdown anyway (ultron P3-5)."""
+    return s.replace("![", "!\\[").replace("](", "]\\(")
+
+
 def to_markdown(secs: list[Section], now: dt.datetime) -> str:
     et = c.to_eastern(now)
     out = [f"# Morning command brief — {et.strftime('%a %Y-%m-%d')}",
            f"_Assembled {et.strftime('%H:%M ET')} from local artifacts. Class C: no model, no network. "
-           f"Sections older than their threshold are marked STALE._", ""]
+           f"Sections older than their threshold are marked STALE. Render as text, never as markdown._", ""]
     for s in secs:
         label, src_lines = freshness(s, now)
         tag = "" if label == "OK" else f" [{label}]"
         out.append(f"## {s.title}{tag}")
-        body = s.lines[:SECTION_MAX_LINES]
-        out += [f"- {c.escape_hidden(ln)[0]}" for ln in body]
-        if len(s.lines) > SECTION_MAX_LINES:
+        body = s.lines if s.uncapped else s.lines[:SECTION_MAX_LINES]
+        out += [f"- {_inert(c.escape_hidden(ln)[0])}" for ln in body]
+        if not s.uncapped and len(s.lines) > SECTION_MAX_LINES:
             out.append(f"- … {len(s.lines) - SECTION_MAX_LINES} more: {s.overflow_hint or 'see sources'}")
         out.append("<sub>sources: " + "; ".join(src_lines or ["none"]) + "</sub>")
         out.append("")
     return "\n".join(out)
 
 
-def to_card(secs: list[Section], now: dt.datetime, md_path: Path) -> dict:
+def _newest_source(s: Section) -> str:
+    if any(x.live for x in s.sources):
+        return "read live"
+    ts = [x.mtime for x in s.sources if x.mtime is not None]
+    return max(ts).isoformat(timespec="minutes") if ts else "none"
+
+
+def to_card(secs: list[Section], now: dt.datetime, md_path: Path, full: bool = False,
+            ledger_head: str = "") -> dict:
+    """full=False (the default, and the only option for a tenant Kenneth doesn't
+    own): titles, counts, freshness, newest source time, ledger head/lines. No
+    line text at all. full=True only for an owned tenant."""
     et = c.to_eastern(now)
     body: list[dict] = [{"type": "TextBlock", "size": "Medium", "weight": "Bolder", "wrap": True,
                          "text": f"Morning brief {et.strftime('%a %b %d, %H:%M ET')}"}]
+    if not full:
+        facts = []
+        for s in secs:
+            label, _ = freshness(s, now)
+            facts.append({"title": s.title, "value": f"{len(s.lines)} line(s), {label}, source {_newest_source(s)}"})
+        body.append({"type": "FactSet", "facts": facts})
+        body.append({"type": "TextBlock", "wrap": True, "text": f"Ledger: {ledger_head or 'unknown'}"})
+        body.append({"type": "TextBlock", "wrap": True, "isSubtle": True,
+                     "text": "Skeleton only: this tenant is not one Kenneth owns. Read the brief on the cockpit (tailnet)."})
+        return {"type": "AdaptiveCard", "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                "version": "1.5", "body": body}
     for s in secs:
         label, _ = freshness(s, now)
         body.append({"type": "TextBlock", "weight": "Bolder", "wrap": True, "spacing": "Medium",
                      "text": s.title + ("" if label == "OK" else f" [{label}]"),
                      "color": "Default" if label == "OK" else "Warning"})
-        lines = [c.escape_hidden(ln)[0] for ln in s.lines[:SECTION_MAX_LINES]]
-        if len(s.lines) > SECTION_MAX_LINES:
-            lines.append(f"… {len(s.lines) - SECTION_MAX_LINES} more in the full brief")
+        src = s.card_lines if s.card_lines is not None else s.lines
+        if s.uncapped:
+            lines = [c.escape_hidden(ln)[0] for ln in src]
+        else:
+            lines = [c.escape_hidden(ln)[0] for ln in src[:SECTION_MAX_LINES]]
+            if len(src) > SECTION_MAX_LINES:
+                lines.append(f"… {len(src) - SECTION_MAX_LINES} more in the full brief")
         body.append({"type": "RichTextBlock", "inlines": [{"type": "TextRun", "text": "\n".join(lines)}]})
     card = {"type": "AdaptiveCard", "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
             "version": "1.5", "body": body}
@@ -591,9 +686,22 @@ def build(root: Optional[Path] = None, now: Optional[dt.datetime] = None,
     md_path = out_dir / f"{day}.md"
     card_path = out_dir / f"{day}.card.json"
     md = to_markdown(secs, now)
+    v = ledger.verify()
+    head = f"{v.head[:8]} / {v.lines} lines" + ("" if v.ok else " (does NOT verify)")
+    try:
+        full = approvals.tenant_class(approvals.load_config().get("tenant_id")) == "owned"
+    except Exception:
+        full = False
     c.atomic_write_bytes(md_path, md.encode("utf-8"))
-    c.atomic_write_json(card_path, to_card(secs, now, md_path))
-    return {"markdown": str(md_path), "card": str(card_path), "sections": len(secs),
+    c.atomic_write_json(card_path, to_card(secs, now, md_path, full=full, ledger_head=head))
+    # The window of the NEXT brief starts here.
+    c.atomic_write_json(last_brief_path(), {"assembled_at": c.iso(now), "markdown": str(md_path)})
+    try:
+        anchored: Any = ledger.anchor(now)
+    except Exception as exc:
+        anchored = {"error": str(exc)}
+    return {"markdown": str(md_path), "card": str(card_path), "sections": len(secs), "card_kind":
+            "full" if full else "skeleton", "anchor": anchored,
             "stale": [s.title for s in secs if freshness(s, now)[0].startswith("STALE")],
             "missing": [s.title for s in secs if freshness(s, now)[0] == "MISSING"],
             "lines": md.count("\n") + 1}

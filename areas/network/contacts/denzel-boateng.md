@@ -99,3 +99,6 @@ Call days are tied to send date 2026-10-15. If it goes out later, swap in the ne
 **Follow-up:** If no reply 7 days after it actually goes out, one nudge in-thread: "Even a two-line answer helps: was it a campus event, a referral, or the online application?" Then stop.
 BBVA group fact: BBVA CIB closed H1 2026 with record revenues, https://www.bbva.com/en/economy-and-finance/bbva-cib-closes-the-first-half-of-2026-with-record-revenues-of-e4-251-billion/ (cited in david-fritz.md, read 2026-10-10). No school, class year, desk or 'last summer' asserted.
 After sending: `py -3 bin/network/mark_sent.py denzel-boateng` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).
+
+## 2026-10-21 (extro daily)
+- Re-dated / rewritten in `connect/drafts/2026-10-21.md` (call days in the 10-15 text had passed or were too close). That section supersedes the 10-15 call-ask here. Nothing sent.

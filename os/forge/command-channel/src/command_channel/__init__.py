@@ -9,6 +9,10 @@ Modules:
   ping       urgent-ping policy evaluator + outbox (self-contained: also installed
              into jarvis-voice as cc_ping.py by apply.py)
   brief      Class C morning brief assembler (no model, no network)
+  stepup     TOTP step-up on the counter shared with the Teams unlock, plus
+             seed-keyed evidence (self-contained: teams_channel.py can import it)
+  autoreply_context  Gate 1 narrow auto-send context + taint rule + egress
+             checks, as data for the Phase B executor (no model, no send)
 
 Runtime state never lives in the repo: see common.state_dir().
 """

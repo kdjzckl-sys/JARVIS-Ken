@@ -71,6 +71,15 @@ ul.tight>li>b:first-child{display:inline;margin:0}
 .weights div:last-child{border-bottom:0;border-top:1.5px solid var(--ink);margin-top:2pt;padding-top:4pt}
 .callout{margin-top:10pt;background:var(--cream);border-left:3px solid var(--yellow);padding:7pt 11pt;break-inside:avoid}
 
+/* ---------- assessment + rubric tables ---------- */
+table.grid{margin-top:10pt;width:100%;border-collapse:collapse;font-size:9.4pt;line-height:1.38;break-inside:avoid}
+.grid th,.grid td{border:1px solid #9A9A9A;padding:5pt 7pt;vertical-align:top;text-align:left}
+.grid thead th{background:var(--ink);color:#fff;font-family:var(--display);font-weight:600;font-size:9pt;border-color:var(--ink)}
+.grid td:first-child{width:1.75in}
+.grid td.w{width:.6in;font-family:var(--display);font-weight:700;color:var(--text);white-space:nowrap}
+.grid tr.tot td{background:var(--cream)}
+.grid.rub td:first-child{width:1.55in}
+
 /* ---------- schedule table ---------- */
 table.sched{margin-top:10pt;width:100%;border-collapse:collapse;font-size:8.9pt;line-height:1.38}
 .sched th,.sched td{border:1px solid #9A9A9A;padding:5pt 6pt;vertical-align:top;text-align:left}
@@ -79,8 +88,8 @@ table.sched{margin-top:10pt;width:100%;border-collapse:collapse;font-size:8.9pt;
 .sched tr{break-inside:avoid}
 .sched tbody.g{break-inside:avoid}
 h2.newpage{break-before:page;margin-top:0}
-.sched td.wk{width:.62in;font-weight:600;color:var(--text)}
-.sched td.topic{width:3.15in}
+.sched td.wk{width:.5in;font-weight:600;color:var(--text)}
+.sched td.topic{width:4.05in}
 .sched td.topic b.t{display:block;font-size:9.4pt;color:var(--text);margin-bottom:2pt}
 .sched td p+p{margin-top:3pt}
 .sched .lab{font-weight:600;color:var(--text)}

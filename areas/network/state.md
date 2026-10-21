@@ -1,8 +1,8 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-10-20
-next_pass: 2026-10-21
+last_pass: 2026-10-21
+next_pass: 2026-10-22
 crm_status: live
 frontmatter_note: "TERMINATED 2026-09-18. This file opened with `---` on line 1 and had NO closing delimiter - `grep '^---$'` returned only line 1 and line 4798, and 4798 is a horizontal rule inside a prose section. **This file has never had parseable frontmatter.** Every number below has been read by agents as prose and by no parser at all, which is exactly how a wrong `sends_ever` sat here unchallenged. The closing `---` was added this pass."
 contacts_total: 562     # RE-COUNTED FROM DISK 2026-10-20 (`ls areas/network/contacts | grep -v README | wc -l` -> 562). The jump from 493 is mostly the 10-20 E-Club CRM load by JARVIS (Entrepreneurship CRM), plus 3 entered by extro this pass: steven-joseph (queue), matthew-bethea, jesse-forster.
@@ -5467,3 +5467,6 @@ message until first-party confirmed), Office of the New York City Comptroller
 3. mark-couch's report-back only becomes true once Prof. Kahn has been emailed. Send Kahn first.
 
 Nothing sent. sends_ever_by_extro is still 0.
+
+## 2026-10-21 extro daily pass (18:30 ET)
+- contacts on disk: 566 (+3: boris-poposki, kevin-sherman, thomas-dillmann). Queue: 8 moves / 10 followups. Drafts: 13 (11 new, 2 re-dated) + 5 restated, in connect/drafts/2026-10-21.md. Held: li:thomas-dillmann (Savastano debt), maria-scaminaci (no live channel). S&T sourced split 2 analyst / 1 associate / 0 md. Three NYU placement-list names held out (stale first-job titles). Follow-ups rest on the 10/16 STRL pitch: confirm it happened. Nothing sent.

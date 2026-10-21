@@ -7,15 +7,20 @@ surface (Teams card, later the cockpit), and claiming only inside an executor.
   stage   --lane L --action-type T --payload-file F --origin AGENT --expires ISO
   card    ID [--json]                 render the Adaptive Card + plain text
   list    [--status pending|approved|...]
-  ledger  verify | import [--write] | tail [-n N]
+  ledger  verify | import [--write] | tail [-n N] | anchor
   lane    status | check L | trip L --reason R | enable L --audit FILE | disable L --reason R
-          clear L --reason R [--board-decision decisions/...md]   (auto-reply clear asks for typed confirmation)
+          clear L --reason R [--board-decision decisions/...md]
+          raise-cap linkedin-exec --cap N --board-decision decisions/...md
+          (clear and raise-cap need Kenneth at an interactive terminal and a fresh
+          6-digit step-up code, typed at a hidden prompt; auto-reply clear also asks
+          for the lane name. The code is the authentication; the TTY check is extra.)
   ping    eval --event JSON [--enqueue]
   brief   build | show
 """
 from __future__ import annotations
 
 import argparse
+import getpass
 import json
 import sys
 from pathlib import Path
@@ -56,6 +61,9 @@ def cmd_ledger(a) -> int:
         _out({"imported": importers.run(write=a.write),
               "not_imported": [{"source": s, "status": w} for s, w in importers.NOT_IMPORTED]})
         return 0
+    if a.op == "anchor":
+        _out(ledger.anchor())
+        return 0
     rows = list(ledger.records())[-a.n:]
     _out(rows)
     return 0
@@ -81,21 +89,25 @@ def cmd_lane(a) -> int:
     if a.op == "disable":
         _out(lanes.disable(a.lane, a.reason or "manual"))
         return 0
-    if a.op == "clear":
+    if a.op in ("clear", "raise-cap"):
+        # An agent's shell is non-interactive; this asks a human at a terminal.
+        if not sys.stdin.isatty():
+            print(f"REFUSED: lane {a.op} needs Kenneth at an interactive terminal.", file=sys.stderr)
+            return 1
         confirmed = False
-        if a.lane in lanes.AUTOREPLY:
-            # An agent's shell is non-interactive; this asks a human at a terminal.
-            if not sys.stdin.isatty():
-                print("REFUSED: clearing an auto-reply kill needs Kenneth at an interactive terminal.",
-                      file=sys.stderr)
-                return 1
-            try:
+        try:
+            if a.op == "clear" and a.lane in lanes.AUTOREPLY:
                 typed = input(f"Kenneth: type the lane name ({a.lane}) to clear its kill switch: ").strip()
-            except EOFError:
-                print("REFUSED: no confirmation typed.", file=sys.stderr)
-                return 1
-            confirmed = typed == a.lane
-        _out(lanes.clear(a.lane, a.reason or "", board_decision=a.board_decision, confirmed_by_kenneth=confirmed))
+                confirmed = typed == a.lane
+            code = getpass.getpass("Fresh 6-digit step-up code: ").strip()
+        except EOFError:
+            print("REFUSED: nothing typed.", file=sys.stderr)
+            return 1
+        if a.op == "clear":
+            _out(lanes.clear(a.lane, a.reason or "", step_up=code, board_decision=a.board_decision,
+                             confirmed_by_kenneth=confirmed))
+        else:
+            _out(lanes.raise_cap(a.lane, a.cap, a.board_decision or "", step_up=code))
         return 0
     return 2
 
@@ -143,14 +155,15 @@ def main(argv=None) -> int:
     p.set_defaults(fn=cmd_list)
 
     p = sp.add_parser("ledger", allow_abbrev=False)
-    p.add_argument("op", choices=("verify", "import", "tail"))
+    p.add_argument("op", choices=("verify", "import", "tail", "anchor"))
     p.add_argument("--write", action="store_true", help="import: append to the ledger (default dry-run)")
     p.add_argument("-n", type=int, default=20)
     p.set_defaults(fn=cmd_ledger)
 
     p = sp.add_parser("lane", allow_abbrev=False)
-    p.add_argument("op", choices=("status", "check", "trip", "clear", "enable", "disable"))
+    p.add_argument("op", choices=("status", "check", "trip", "clear", "enable", "disable", "raise-cap"))
     p.add_argument("lane", nargs="?")
+    p.add_argument("--cap", type=int)
     p.add_argument("--reason")
     p.add_argument("--board-decision")
     p.add_argument("--audit")
