@@ -144,7 +144,9 @@
       "config": "bin/loops/configs/wall-street-os.loop.json"
     }
   ],
-  "goals": [],
+  "goals": [
+    "wall-street-os"
+  ],
   "commands": [
     "anvil",
     "build",

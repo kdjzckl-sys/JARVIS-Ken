@@ -1,8 +1,8 @@
 # 2026-10-21 — Send-authority gates: auto-reply as Kenneth (email/Teams) and LinkedIn execution
 
-**Status:** active
+**Status:** superseded
+**Superseded by:** `decisions/2026-10-21-send-authority-override.md` — Kenneth overrode both verdicts same-day ("overide the board decision") and ratified PROCEED with the guardrails recorded there. The deliberation below stands as the record of the risks he accepted.
 **Convened:** `/board`, default mode (5 seats + Chair, anonymized cross-read + 1 debate round, fresh eyes), on Kenneth's instruction ("build this and /board"), from `docs/autonomy-framework-v1.md` Tier 3.
-**Ratification:** STAGED — awaiting Kenneth. Nothing below executes until he ratifies.
 **Relates to (does not supersede):** `decisions/2026-09-28-auctus-email-auto-send.md`, `decisions/2026-10-05-st-outlook-backup-auto-send.md`, `decisions/2026-09-01-voice-lane-egress-and-guard-reach.md`.
 
 ---
