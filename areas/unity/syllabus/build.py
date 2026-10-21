@@ -130,14 +130,15 @@ def week_card(w):
     n, title, kind, chip, prep_label, prep, s1, s2, leave, los, focus = w
     chip_cls = "graded" if chip.startswith("Graded") else ("part" if kind == "part" else "open")
     return (f'<article class="wk{" anchor" if kind == "anchor" else ""}">'
-            f'<div class="hd"><span class="num">Week {n}</span><h3>{title}</h3><span class="chip {chip_cls}">{chip}</span></div>'
+            f'<div class="hd"><span class="num">Week {n}</span><h3>{title}</h3>'
+            f'<span class="meta"><b>Outcomes:</b> {los}. <b>Academic focus:</b> {focus}.</span>'
+            f'<span class="chip {chip_cls}">{chip}</span></div>'
             f'<div class="cells">'
             f'<div class="cell"><p><span class="k">{prep_label}</span> {prep}</p>'
             f'<p><span class="k">Leave with</span> {leave}</p></div>'
             f'<div class="cell ses2"><p class="s1"><span class="k">Session 1 — <b>Explore &amp; Challenge</b></span> {s1}</p>'
             f'<p class="s2"><span class="k">Session 2 — <b>Apply &amp; Build</b></span> {s2}</p></div>'
             f'</div>'
-            f'<div class="meta"><span><b>Outcomes:</b> {los}.</span><span><b>Academic focus:</b> {focus}.</span></div>'
             f'</article>')
 
 

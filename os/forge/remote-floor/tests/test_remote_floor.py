@@ -23,7 +23,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FLOOR = HERE.parent
-REPO = FLOOR.parents[2]
+# The mutation runner copies remote-floor into a temp dir; it points REPO back here.
+REPO = Path(os.environ.get("REMOTE_FLOOR_REPO") or FLOOR.parents[2])
 SRC_PKG = REPO / "jarvis-voice" / "jarvis_voice"
 
 _TMP = None
@@ -469,6 +470,12 @@ class TeamsSecretPop(unittest.TestCase):
             for n in self.NAMES[:4]:
                 self.assertNotIn(n, os.environ, n)
         self.assertNotIn("CUSTOM_PW_VAR", os.environ)
+
+    def test_main_calls_pop_after_config_load(self):
+        src = Path(main_mod.__file__).read_text(encoding="utf-8")
+        load = src.index("cfg = load_config(args.config)")
+        call = src.index("_pop_teams_secrets(cfg)", load)
+        self.assertLess(call - load, 200)
 
     def test_kept_when_enabled(self):
         os.environ["JARVIS_TEAMS_APP_PASSWORD"] = "v"
