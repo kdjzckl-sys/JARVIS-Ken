@@ -223,6 +223,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **JARVIS: Self OS non-negotiables unverifiable 16+ consecutive days (journal dark)** — Chairman (2026-10-20): burnout blind spot on the compass's primary failure mode. Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md`
 - [P1] **Career: Citi EI closes 10-23 (3 days); extro send calendar opens 10-22 (first-ever sends); Bracebridge/NEA 10-16 status unknown** — Chairman (2026-10-20). Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-20-executive-brief.md`
 - [P1] **PropSignal: migration 029 is a no-op — HOLD** — Ultron (2026-10-20): anon EXECUTE on scoring IP is via PUBLIC; migration revokes only anon/authenticated; add `FROM PUBLIC` before applying. Brief: `JARVIS/os/forge/audits/2026-10-20-propsignal-029-gate.md`
+- [P1] **auto-commit blocked: BMW .tmp file with reserved Windows name (2026-10-20)** — `JARVIS/wiki/raw/agents/bmw/2026-10-20-nj-hvac-plumbing-missed-call.md.tmp.20208.714e96963c20` cannot be indexed by git (reserved path). Delete or rename it; everything else commits normally. See `runtime/auto-commit.log`.
+- [P1] **auto-commit FAILED: disk full — git index.lock write error (2026-10-20)** — `fatal: sha1 file 'C:/Users/lionelke/Downloads/JARVIS/.git/index.lock' write error. Out of diskspace.` Nothing commits until disk space is freed. Run `powershell -File .claude/hooks/auto-commit.ps1 -Worker` to verify. Memory: `project_autocommit_stop_hook`. Memory: `project_c_drive_space_map`.
 
 ---
 
@@ -328,14 +330,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-16 11:19 -- voice fragment: "That's where it is. Whenever we encounter one of these rational functions, we should kind of do this quick check." (math/lecture fragment; no work intent)
 [?] 2026-10-16 11:51 -- voice fragment: "That's what convergence can always have. That's it when it works. It works beautifully." (ambient math/lecture audio; no work intent)
 [?] 2026-10-20 12:22 -- "They're going to create your own pipelines. Wait, is this the one we were talking about? Yeah, the last two. Um, we got a little bit of a... Yeah, that's a big one." (voice fragment; no routable context)
-[2026-10-20 13:32] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-20T13-25-34.log) (turns=11, cost=$1.2071)
-- [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-10-20): git cannot index `JARVIS/wiki/raw/agents/bmw/2026-10-20-nj-hvac-plumbing-missed-call.md.tmp.20208.714e96963c20` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-10-20 13:38] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-10-20-nj-hvac-plumbing-missed-call.md (turns=20, cost=$7.0254)
-[2026-10-20 13:48] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-20T13-45-34.log) (turns=12, cost=$0.8652)
-[2026-10-20 14:01] hunter FAILED — API max_turns: max_turns
-[2026-10-20 14:19] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-20-extro-daily.md (turns=30, cost=$3.8148)
-[2026-10-20 14:20] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-10-20-extro-daily.md at 10/20, retry skipped (cap=2 median=2.58) - weakest: actionability (The brief says there are 4 new drafts but includes none of their text; it only points to an external sheet, so there is no evidence that any draft is sendable as-is or has a recipient-specific hook.)
-- [P1] auto-commit FAILED at git add (2026-10-20): fatal: sha1 file 'C:/Users/lionelke/Downloads/JARVIS/.git/index.lock' write error. Out of diskspace. Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it. (memory project_autocommit_stop_hook)
-- [2026-10-20 15:17] Wait, what do you mean? It's fine. It's not the desktop is not turning down. What's your meaning? It's why it always works. I don't know. I'm trying to.
-[2026-10-20 15:21] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-20-markets-preclose.md (turns=15, cost=$1.2075)
-[2026-10-20 16:24] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.36, turns=15, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-20T16-16-33.log)
+[?] 2026-10-20 15:17 -- "Wait, what do you mean? It's fine. It's not the desktop is not turning down. What's your meaning? It's why it always works. I don't know. I'm trying to." (ambient voice; no work content)
