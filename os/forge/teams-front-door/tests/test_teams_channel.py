@@ -690,7 +690,8 @@ class TestHttpChannel(unittest.TestCase):
         status, _ = self.post(activity(text="<at>JARVIS</at> status"))
         self.assertEqual(status, 200)
         self.assertTrue(wait_for(lambda: len(self.net.connector("message")) == 1))
-        self.assertEqual(self.orch.calls, [("status", "text")])
+        # P1-1: Teams identifies itself as "teams", never as the generic "text".
+        self.assertEqual(self.orch.calls, [("status", "teams")])
         calls = self.net.connector()
         self.assertEqual(json.loads(calls[0].body)["type"], "typing")
         msg = calls[-1]
@@ -956,6 +957,246 @@ class TestHttpChannel(unittest.TestCase):
         self.assertEqual(st, 200)
         st, _ = self.post(activity(id="p3"), ch=ch, path="/api/teams")
         self.assertEqual(st, 404)
+
+    # -- ultron 2026-10-21 fix pass: listener hardening (P2-1, P3-3) ----
+
+    def get_status(self, ch):
+        conn = http.client.HTTPConnection("127.0.0.1", ch.bound_port, timeout=5)
+        try:
+            conn.request("GET", "/api/teams")
+            r = conn.getresponse()
+            return r.status, r.read(), r.getheader("Server")
+        finally:
+            conn.close()
+
+    @staticmethod
+    def handler_threads():
+        return sum(1 for t in threading.enumerate() if "process_request_thread" in t.name)
+
+    @staticmethod
+    def closed_by_peer(s, timeout):
+        """True if the server closes `s` within `timeout` s (EOF or reset)."""
+        s.settimeout(timeout)
+        try:
+            return s.recv(1) == b""
+        except socket.timeout:
+            return False
+        except OSError:
+            return True
+
+    def test_listener_defaults_match_audit(self):
+        self.assertEqual((tc.MAX_CONNECTIONS, tc.REQUEST_DEADLINE_S, tc.SOCKET_TIMEOUT_S),
+                         (32, 15.0, 5.0))
+        srv = self.ch._server
+        self.assertIsInstance(srv, tc._CappedServer)
+        self.assertFalse(srv.allow_reuse_address)
+        self.assertEqual(srv._max, 32)
+        self.assertEqual(srv._deadline_s, 15.0)
+        self.assertEqual(srv.RequestHandlerClass.timeout, 5.0)
+        self.assertEqual(srv.RequestHandlerClass.protocol_version, "HTTP/1.0")
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.assertNotEqual(
+                srv.socket.getsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE), 0)
+
+    def test_trickling_client_closed_by_whole_request_deadline(self):
+        # Default config. One header byte per second never trips the 5 s
+        # per-read timeout; only the 15 s whole-request deadline can end it.
+        s = socket.create_connection(("127.0.0.1", self.ch.bound_port), timeout=3)
+        t0 = time.time()
+        closed_at = None
+        try:
+            s.sendall(b"POST /api/teams HTTP/1.1\r\nHost: x\r\nX-Slow: ")
+            while time.time() - t0 < 19:
+                try:
+                    s.sendall(b"a")
+                except OSError:
+                    closed_at = time.time() - t0
+                    break
+                if self.closed_by_peer(s, 1.0):
+                    closed_at = time.time() - t0
+                    break
+        finally:
+            s.close()
+        self.assertIsNotNone(closed_at, "trickling client was still connected after 19 s")
+        self.assertGreater(closed_at, 13.0)
+        self.assertLess(closed_at, 17.5)
+
+    def test_idle_read_closed_by_per_read_timeout(self):
+        ch = self.make_channel(read_timeout_s=1.0, request_deadline_s=30)
+        s = socket.create_connection(("127.0.0.1", ch.bound_port), timeout=3)
+        t0 = time.time()
+        try:
+            s.sendall(b"POST /api/teams HTTP/1.1\r\n")      # then silence
+            self.assertTrue(self.closed_by_peer(s, 4.0))
+        finally:
+            s.close()
+        self.assertLess(time.time() - t0, 3.0)
+
+    def test_connection_cap_refuses_without_a_thread(self):
+        ch = self.make_channel(read_timeout_s=30, request_deadline_s=30)
+        base_threads = self.handler_threads()
+        held = []
+        try:
+            for _ in range(32):
+                s = socket.create_connection(("127.0.0.1", ch.bound_port), timeout=3)
+                s.sendall(b"GET /api/teams HTTP/1.1\r\n")    # partial: holds its slot
+                held.append(s)
+            self.assertTrue(wait_for(lambda: ch._server.active == 32), ch._server.active)
+            self.assertEqual(self.handler_threads() - base_threads, 32)
+            for i in range(3):                                # 33rd, 34th, 35th
+                extra = socket.create_connection(("127.0.0.1", ch.bound_port), timeout=3)
+                try:
+                    self.assertTrue(self.closed_by_peer(extra, 3.0), f"over-cap conn {i} held")
+                finally:
+                    extra.close()
+            self.assertEqual(ch.stats["conn_refused_cap"], 3)
+            self.assertEqual(self.handler_threads() - base_threads, 32)
+            self.assertEqual(sum("connection cap" in ln for ln in self.capture.lines), 1)
+        finally:
+            for s in held:
+                s.close()
+        self.assertTrue(wait_for(lambda: ch._server.active == 0, timeout=10), ch._server.active)
+        self.assertEqual(self.get_status(ch)[:2], (200, b"ok"))
+
+    def test_restart_rebinds_same_port_and_port_is_exclusive(self):
+        first = self.make_channel()
+        self.assertEqual(self.get_status(first)[:2], (200, b"ok"))  # leaves TIME_WAIT behind
+        port = first.bound_port
+        first.stop()
+        second = self.make_channel(port=port)                     # asserts start() is True
+        self.assertEqual(second.bound_port, port)
+        self.assertEqual(self.get_status(second)[:2], (200, b"ok"))
+        # P3-3: a co-resident process asking for SO_REUSEADDR cannot share the port.
+        thief = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        try:
+            thief.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            with self.assertRaises(OSError):
+                thief.bind(("127.0.0.1", port))
+        finally:
+            thief.close()
+
+    # -- P3-1 / P3-2 ------------------------------------------------------
+
+    def test_deep_nesting_is_a_400_not_a_traceback(self):
+        st, _ = self.post(None, raw_body=b"[" * 60000, token="x.y.z")
+        self.assertEqual(st, 400)
+        self.assertEqual(self.ch.stats["reject_json"], 1)
+        self.assertEqual(self.ch.stats["handler_error"], 0)
+        self.assertEqual(self.net.calls, [])
+
+    def test_no_server_header_or_stdlib_error_page(self):
+        st, body, server = self.get_status(self.ch)
+        self.assertEqual((st, body), (200, b"ok"))
+        self.assertIsNone(server)
+        for req in (b"PUT /api/teams HTTP/1.0\r\n\r\n",       # 501 via the stdlib error path
+                    b"GET /nope HTTP/1.0\r\n\r\n"):            # 404 via ours
+            s = socket.create_connection(("127.0.0.1", self.ch.bound_port), timeout=3)
+            data = b""
+            try:
+                s.sendall(req)
+                while True:
+                    chunk = s.recv(4096)
+                    if not chunk:
+                        break
+                    data += chunk
+            finally:
+                s.close()
+            self.assertTrue(data.startswith(b"HTTP/1.0 "), data[:40])
+            head = data.split(b"\r\n\r\n", 1)[0].lower()
+            self.assertNotIn(b"\r\nserver:", head, data[:200])
+            for tell in (b"python", b"basehttp", b"error code explanation", b"teams-front-door"):
+                self.assertNotIn(tell, data.lower(), data[:200])
+
+    # -- P2-2: throttled reject logging ---------------------------------
+
+    def lines_with(self, needle):
+        return [ln for ln in self.capture.lines if needle in ln]
+
+    def test_unauthenticated_flood_writes_one_line(self):
+        for i in range(50):
+            st, _ = self.post(activity(id=f"u{i}"), token=False)
+            self.assertEqual(st, 401)
+        for i in range(10):
+            st, _ = self.post(activity(id=f"s{i}"),
+                              token=make_token(KEYS["a"], claims(time.time()), signer=KEYS["other"]))
+            self.assertEqual(st, 401)
+        self.assertEqual(self.ch.stats["auth_authorization_header_count"], 50)
+        self.assertEqual(self.ch.stats["auth_bad_signature"], 10)
+        self.assertEqual(len(self.lines_with("Teams rejected")), 1, self.lines_with("Teams rejected"))
+
+    def test_auth_exception_flood_writes_one_line(self):
+        def boom(*a, **k):
+            raise RuntimeError("unexpected")
+        self.ch._auth.authenticate = boom
+        for i in range(20):
+            st, _ = self.post(activity(id=f"e{i}"), token="x.y.z")
+            self.assertEqual(st, 401)
+        self.assertEqual(self.ch.stats["auth_error"], 20)
+        self.assertEqual(len(self.lines_with("Teams auth raised")), 1)
+
+    def test_reject_window_rolls_over_with_suppressed_count(self):
+        clock = Clock(time.time())
+        ch = self.make_channel(clock=clock)
+        for i in range(3):
+            self.post(activity(id=f"w{i}"), token=False, ch=ch)
+        self.assertEqual(len(self.lines_with("Teams rejected")), 1)
+        clock.t += tc.LOG_WINDOW_S + 1
+        self.post(activity(id="w3"), token=False, ch=ch)
+        got = self.lines_with("Teams rejected")
+        self.assertEqual(len(got), 2)
+        self.assertIn("2 more since the last line", got[-1])
+        self.assertIn("'auth_authorization_header_count': 4", got[-1])
+
+    def test_drop_flood_writes_one_line_per_reason(self):
+        for i in range(10):
+            self.post(activity(id=f"d{i}", **{"from": {"id": "29:x", "aadObjectId": OTHER_USER}}))
+        self.assertEqual(self.ch.stats["drop_sender"], 10)
+        self.assertEqual(len(self.lines_with("Teams drop: sender")), 1)
+
+    # -- P1-2: the Seton Hall tenant is refused --------------------------
+
+    def test_seton_hall_tenant_refused(self):
+        shu = "51f07c22-53b7-44df-b97c-a13261d71075"
+        self.assertIn(shu, tc.REFUSED_TENANT_IDS)
+        for v in (shu, shu.upper(), "{" + shu + "}", " {" + shu.upper() + "} "):
+            ch = tc.TeamsChannel(app_id=APP_ID, app_password=APP_PASSWORD, tenant_id=v,
+                                 allowed_aad_object_ids=[USER], orchestrator=self.orch, port=0,
+                                 fetcher=self.net, scan_fn=self.scan)
+            self.assertIn("Seton Hall", ch._refusal() or "", v)
+            self.assertFalse(ch.start(), v)
+            ch.stop()
+
+    # -- P2-3: the secret leaves the environment -------------------------
+
+    @staticmethod
+    def child_sees(name):
+        import subprocess
+        out = subprocess.run(
+            [sys.executable, "-I", "-c",
+             f"import os, sys; sys.stdout.write(repr(os.environ.get({name!r})))"],
+            capture_output=True, text=True, timeout=60)
+        return out.stdout.strip()
+
+    def test_build_from_env_pops_credentials_from_environment(self):
+        os.environ["TFD_TEST_ID"] = APP_ID
+        os.environ["TFD_TEST_PW"] = APP_PASSWORD
+        try:
+            # Control: before the build a child process does inherit the secret.
+            self.assertEqual(self.child_sees("TFD_TEST_PW"), repr(APP_PASSWORD))
+            ch = tc.build_from_env("TFD_TEST_ID", "TFD_TEST_PW", TENANT, [USER], self.orch, port=0)
+            self.assertIsInstance(ch, tc.TeamsChannel)
+            self.assertIsNotNone(ch._tokens)            # the secret still reached the token client
+            self.assertNotIn("TFD_TEST_PW", os.environ)
+            self.assertNotIn("TFD_TEST_ID", os.environ)
+            self.assertEqual(self.child_sees("TFD_TEST_PW"), "None")
+            # Half-configured env: no channel, and the secret is still removed.
+            os.environ["TFD_TEST_PW"] = APP_PASSWORD
+            self.assertIsNone(tc.build_from_env("TFD_TEST_ID", "TFD_TEST_PW", TENANT, [USER],
+                                                self.orch))
+            self.assertNotIn("TFD_TEST_PW", os.environ)
+        finally:
+            os.environ.pop("TFD_TEST_ID", None)
+            os.environ.pop("TFD_TEST_PW", None)
 
 
 if __name__ == "__main__":

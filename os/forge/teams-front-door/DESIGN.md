@@ -57,12 +57,14 @@ Teams (phone) -> Bot Framework -> https://<node>.ts.net:8443/api/teams
       gate 4: dedupe on activity.id, rate cap               fail -> 200, drop
       -> 200 ack right away (Bot Framework times out at ~15 s)
       -> worker thread: send a typing activity, then
-         Orchestrator.handle(text, channel="text", text_responder=reply)
+         Orchestrator.handle(text, channel="teams", text_responder=reply)
       -> reply: POST {serviceUrl}v3/conversations/{id}/activities/{replyToId}
          with a cached single-tenant client-credentials token (§5)
 ```
 
-**Reuse, not a parallel system.** The channel calls the same `Orchestrator.handle(channel="text", text_responder=...)` that SMS and email already use, and it gets wired into `main.py` the same way (`cfg.teams.enabled` -> `build_from_env` -> `start()`/`stop()`). It adds no write, send or exec capability. Whatever a message triggers goes through the same gates it would hit from voice, SMS or email. That includes app_bridge's allow-list, draft-only for outbound, the send gate, and converse mode, which stays voice-only.
+**Reuse, not a parallel system.** The channel calls the same `Orchestrator.handle(..., text_responder=...)` that SMS and email already use, and it gets wired into `main.py` the same way (`cfg.teams.enabled` -> `build_from_env` -> `start()`/`stop()`). It passes `channel="teams"`, not `"text"`, so the orchestrator can tell a remote channel apart. Every orchestrator check today compares to `"voice"`, so "teams" behaves exactly like "text".
+
+**What that exposes (corrected after ultron P1-1, 2026-10-21).** The channel adds no write, send or exec code of its own, and shell stays voice-only. But an authenticated message reaches everything the text path reaches: agent dispatch (every agent's grant includes Bash, run in `dontAsk` mode), goal create/assign/run/remove, app_query, recall and pull_up. So the box's remote reach rests on Kenneth's one M365 sign-in. Teams would be the first live remote text channel, because SMS and email are disabled in config.yaml. The fix is a remote-channel capability floor in the orchestrator (JARVIS's change, outside forge's walls), or a ratified decision accepting it. Funnel waits on one or the other.
 
 ---
 
@@ -78,7 +80,9 @@ Per learn.microsoft.com/azure/bot-service/rest-api/bot-framework-rest-connector-
 6. The `serviceUrl` claim == `activity.serviceUrl`.
 7. The signing key's `endorsements` include `msteams`, and `activity.channelId == "msteams"`.
 
-There is no switch to turn validation off, which follows Microsoft's guidance ("Implementers shouldn't expose a way to disable validation"). If the App ID, the tenant or the allowlist is missing, the channel refuses to start, the same fail-closed rule as SMS.
+There is no switch to turn validation off, which follows Microsoft's guidance ("Implementers shouldn't expose a way to disable validation"). If the App ID, the tenant or the allowlist is missing, the channel refuses to start, the same fail-closed rule as SMS. It also refuses the Seton Hall tenant GUID (ultron P1-2).
+
+**Before the JWT (ultron P2-1/P2-2/P3-3).** The endpoint is assumed scanned from day one, because the node name is in CT logs. At most 32 concurrent connections: an over-cap connection is closed in the accept loop with no handler thread. Each request gets a 15 s deadline from accept to close, plus a 5 s per-read timeout. The bind is exclusive (no SO_REUSEADDR, SO_EXCLUSIVEADDRUSE on Windows). Reject, drop and handler-error log lines are throttled to one per 60 s per kind. There is no Server header.
 
 **Crypto choice (an audit question):** the jarvis-voice venv has no `cryptography` or `PyJWT` (checked 2026-10-21). Option A, the default: stdlib RS256 *verify-only*. Compute `s^e mod n`, rebuild the whole EMSA-PKCS1-v1_5 encoding of the SHA-256 digest, and compare every byte (RFC 8017 §8.2.2). Nothing is parsed out of the decrypted block, which closes off the Bleichenbacher-2006 parsing class. Require n >= 2048 bits and e = 65537. Only public data is involved, so it has no timing secret. Option B: pinned `PyJWT[crypto]` plus `cryptography`, a new supply chain. Ultron picks. A is built, and B is documented as a swap.
 
@@ -136,4 +140,4 @@ A second option: Kenneth adds `jarvis-voice/` to forge's `code_roots`, the same 
 3. Kenneth decides the tenant (§0), registers the bot, sets env and config, and applies the patch.
 4. **Only after an ultron SHIP:** `tailscale funnel --bg --https=8443 --set-path=/api/teams http://127.0.0.1:8771/api/teams`. Then confirm `tailscale funnel status` lists only that path on 8443, and `:8080` is still tailnet-only.
 5. Smoke test: "status" from a phone on cellular, lid closed. Record the latency.
-6. Kill switch: `tailscale funnel --https=8443 off` plus `teams.enabled: false`.
+6. Kill switch: `tailscale funnel --https=8443 off` plus `teams.enabled: false`. Never `tailscale funnel reset`, which clears the shared serve config, the cockpit's included.

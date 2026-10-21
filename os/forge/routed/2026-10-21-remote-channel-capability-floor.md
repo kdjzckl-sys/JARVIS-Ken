@@ -20,4 +20,8 @@ SMS and email have the same exposure in code, but both are `enabled: false` in c
 
 **(b) Accept the exposure on purpose.** A decision ratifies that Teams means remote dispatch with Bash. The compensating control is P1-2 (an owned tenant, phishing-resistant MFA, a single admin, the app locked on the phone). Its kill condition: any unrecognized sign-in on the tenant, then `tailscale funnel --https=8443 off`.
 
+## Two more fixes in the same change (found in the forge fix pass)
+- **Message text in jarvis.log.** On every channel the logs hold the first 120 chars of every inbound message (`orchestrator.py:375`), 80 chars of every reply (`:1323`), 120 chars of a refused shell command (`:1191`) and 100 chars of an app_query task (`app_bridge.py:128`). The Teams channel itself logs lengths only. On remote channels, cut these to lengths.
+- **The bot secret stays in the environment when Teams is disabled.** The channel pops `JARVIS_TEAMS_APP_ID`/`_PASSWORD` from os.environ when it builds, so dispatched children never inherit them. With `teams.enabled: false` it never builds, so a secret sitting in `.env` reaches every child process. Close this in `main.py` by popping both whenever Teams is disabled. Until then, SETUP step 4 says to add the lines only when enabling and delete them when disabling.
+
 ANVIL leans toward (a). Status, recall, briefs, app_query reads and research dispatch all still work over Teams, so the front door keeps about 90% of its value without putting a shell behind one password.

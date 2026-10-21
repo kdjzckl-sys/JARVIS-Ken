@@ -2,10 +2,16 @@
 
 Why this exists: Kenneth wants to reach JARVIS from Teams on his phone with the
 lid closed. The orchestrator is channel-agnostic
-(`handle(channel="text", text_responder=...)`), so this is one more doorway into
-the same brain SMS, email and the cockpit already use. It adds no write, send
-or exec capability of its own; everything a message triggers goes through the
-same gates it would hit from any other channel.
+(`handle(channel=..., text_responder=...)`), so this is one more doorway into
+the same brain SMS, email and the cockpit already use. It calls handle() with
+channel="teams" so the orchestrator can tell a remote channel apart; today every
+orchestrator check is `== "voice"` / `!= "voice"`, so "teams" gets exactly the
+text-channel behaviour.
+
+The channel adds no write, send or exec code of its own. It does NOT reduce
+what an authenticated message can reach: agent dispatch (agents run Bash) and
+goal run are reachable exactly as from SMS/email. The remote-channel capability
+floor that closes that is an orchestrator change (ultron P1-1, 2026-10-21).
 
 Path (DESIGN.md section 2):
 
@@ -43,6 +49,12 @@ why a guard that cannot run withholds instead of sending unscreened).
 
 stdlib only (http.server + urllib), same no-SDK ethos as the SMS channel.
 
+Pre-auth hardening (ultron P2-1/P2-2/P3-3, 2026-10-21): at most 32 concurrent
+connections (an over-cap connection is closed in the accept loop, no thread),
+a 15 s whole-request deadline plus a 5 s per-read timeout, an exclusive bind
+(no SO_REUSEADDR, SO_EXCLUSIVEADDRUSE on Windows), no Server header, and every
+reject / drop / handler-error log line throttled to one per window.
+
 Limits (v1): reply-only (no proactive messages / broadcast), text only
 (attachments and cards are dropped), converse mode refuses over text as on
 every other text channel.
@@ -54,6 +66,8 @@ import html
 import json
 import logging
 import re
+import socket
+import sys
 import threading
 import time
 import unicodedata
@@ -86,8 +100,17 @@ DEFAULT_PATH = "/api/teams"
 DEFAULT_PORT = 8771
 RATE_PER_MIN = 20
 DEDUPE_SIZE = 1024
-SOCKET_TIMEOUT_S = 10
+MAX_CONNECTIONS = 32        # one user ~ one request per message; 32 is generous
+REQUEST_DEADLINE_S = 15.0   # whole request, accept to close (slowloris bound)
+SOCKET_TIMEOUT_S = 5.0      # per recv
+LOG_WINDOW_S = 60.0         # at most one reject/drop line per bucket per window
+NOT_FOUND_LOG_WINDOW_S = 10.0
 _LOOPBACK = ("127.0.0.1", "localhost", "::1")
+
+# Seton Hall's tenant (issuer of login.microsoftonline.com/shu.edu/v2.0/.well-known/
+# openid-configuration, fetched by ANVIL 2026-10-21). Refused because university
+# admins can reset the account that controls JARVIS, and eDiscovery would hold Class A replies.
+REFUSED_TENANT_IDS = frozenset({"51f07c22-53b7-44df-b97c-a13261d71075"})
 
 WITHHELD_CREDENTIAL = "Reply withheld: it contained a credential pattern. Check the box."
 WITHHELD_GUARD_DOWN = (
@@ -243,6 +266,88 @@ class _Job:
     has_attachments: bool
 
 
+def _tenant_key(value: object) -> str:
+    """Case- and brace-insensitive form of a tenant id, for the refusal list only."""
+    return str(value or "").strip().strip("{}").strip().lower()
+
+
+# ---------------------------------------------------------------------------
+# Listener: bounded, deadline-enforced, exclusive bind
+# ---------------------------------------------------------------------------
+
+
+def _hard_close(request: socket.socket) -> None:
+    # Unblocks a handler stuck in recv(): the read returns EOF and the thread ends.
+    try:
+        request.shutdown(socket.SHUT_RDWR)
+    except OSError:
+        pass
+
+
+class _CappedServer(ThreadingHTTPServer):
+    """ThreadingHTTPServer with a connection cap and a whole-request deadline.
+
+    Everything reaching it comes from 127.0.0.1 (tailscaled), so per-IP limits
+    are impossible here; the cap is global. Over cap, the connection is closed
+    in the accept loop and no handler thread is started.
+    """
+
+    daemon_threads = True
+    allow_reuse_address = False  # P3-3: another local process must not share the port
+    request_queue_size = 16
+
+    def __init__(self, server_address, handler, *, max_connections: int,
+                 deadline_s: float, on_refused: Callable[[], None],
+                 on_error: Callable[[BaseException], None]) -> None:
+        self._slots = threading.BoundedSemaphore(max_connections)
+        self._max = max_connections
+        self._deadline_s = float(deadline_s)
+        self._on_refused = on_refused
+        self._on_error = on_error
+        self._active_lock = threading.Lock()
+        self.active = 0
+        super().__init__(server_address, handler)
+
+    def server_bind(self) -> None:
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):  # Windows
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+    def _release(self) -> None:
+        with self._active_lock:
+            self.active -= 1
+        self._slots.release()
+
+    def process_request(self, request, client_address) -> None:  # noqa: ANN001
+        if not self._slots.acquire(blocking=False):
+            self.shutdown_request(request)  # over cap: closed here, no thread
+            self._on_refused()
+            return
+        with self._active_lock:
+            self.active += 1
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self._release()
+            raise
+
+    def process_request_thread(self, request, client_address) -> None:  # noqa: ANN001
+        timer = threading.Timer(self._deadline_s, _hard_close, args=(request,))
+        timer.daemon = True
+        timer.name = "teams-deadline"
+        timer.start()
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            timer.cancel()
+            self._release()
+
+    def handle_error(self, request, client_address) -> None:  # noqa: ANN001
+        # Stock handle_error prints a traceback to stderr per failing
+        # connection; on an internet listener that is an unthrottled log.
+        self._on_error(sys.exc_info()[1] or RuntimeError("unknown"))
+
+
 # ---------------------------------------------------------------------------
 # Channel
 # ---------------------------------------------------------------------------
@@ -267,7 +372,8 @@ class TeamsChannel:
     host, port, path
         Loopback bind and the single path that answers. Non-loopback hosts are
         refused. The path must match what Tailscale Funnel forwards.
-    fetcher, scan_fn, clock, jwks, rate_per_min
+    fetcher, scan_fn, clock, jwks, rate_per_min, max_connections,
+    request_deadline_s, read_timeout_s
         Injection seams for tests; production uses the defaults.
     """
 
@@ -289,8 +395,12 @@ class TeamsChannel:
         jwks: Optional[JwksCache] = None,
         rate_per_min: int = RATE_PER_MIN,
         dedupe_size: int = DEDUPE_SIZE,
+        max_connections: int = MAX_CONNECTIONS,
+        request_deadline_s: float = REQUEST_DEADLINE_S,
+        read_timeout_s: float = SOCKET_TIMEOUT_S,
     ) -> None:
         self.app_id = (app_id or "").strip()
+        self._tenant_raw_key = _tenant_key(tenant_id)
         self.tenant_id = normalize_guid(tenant_id)
         self.allowed = frozenset(
             g for g in (normalize_guid(str(x)) for x in (allowed_aad_object_ids or [])) if g
@@ -308,6 +418,9 @@ class TeamsChannel:
         self._clock = clock
         self._rate_per_min = max(1, int(rate_per_min))
         self._dedupe_size = max(16, int(dedupe_size))
+        self._max_connections = max(1, int(max_connections))
+        self._deadline_s = max(0.1, float(request_deadline_s))
+        self._read_timeout_s = max(0.1, float(read_timeout_s))
 
         self._auth: Optional[BotFrameworkAuthenticator] = None
         self._tokens: Optional[BotTokenClient] = None
@@ -325,9 +438,10 @@ class TeamsChannel:
         self._state_lock = threading.Lock()
         self._seen: "collections.OrderedDict[str, None]" = collections.OrderedDict()
         self._processed: "collections.deque[float]" = collections.deque()
-        self._last_404_log = 0.0
+        self._last_log: dict = {}
+        self._suppressed: "collections.Counter[str]" = collections.Counter()
         self.stats: "collections.Counter[str]" = collections.Counter()
-        self._server: Optional[ThreadingHTTPServer] = None
+        self._server: Optional[_CappedServer] = None
         self._thread: Optional[threading.Thread] = None
 
     def __repr__(self) -> str:
@@ -339,6 +453,9 @@ class TeamsChannel:
     # ------------------------------------------------------------------
 
     def _refusal(self) -> Optional[str]:
+        if self._tenant_raw_key in REFUSED_TENANT_IDS or self.tenant_id in REFUSED_TENANT_IDS:
+            return ("teams.tenant_id is the Seton Hall tenant; refused (its admins can "
+                    "reset the account, and eDiscovery would hold the replies). Use a tenant you own")
         if self.host not in _LOOPBACK:
             return f"refusing non-loopback bind {self.host!r}; keep teams.host on 127.0.0.1"
         if not self.app_id or self._auth is None:
@@ -364,12 +481,15 @@ class TeamsChannel:
             return False
         handler = self._make_handler()
         try:
-            self._server = ThreadingHTTPServer((self.host, self.port), handler)
+            self._server = _CappedServer(
+                (self.host, self.port), handler,
+                max_connections=self._max_connections, deadline_s=self._deadline_s,
+                on_refused=self._note_cap, on_error=self._note_handler_error,
+            )
         except OSError:
             log.exception("Teams channel could not bind %s:%d.", self.host, self.port)
             self._server = None
             return False
-        self._server.daemon_threads = True
         self._thread = threading.Thread(
             target=self._server.serve_forever, name="teams-webhook", daemon=True,
         )
@@ -405,12 +525,22 @@ class TeamsChannel:
         channel = self
 
         class _Handler(BaseHTTPRequestHandler):
-            server_version = "teams-front-door"
+            # HTTP/1.0 (the default): one request per connection, no keep-alive pinning.
+            server_version = ""
             sys_version = ""
-            timeout = SOCKET_TIMEOUT_S  # slow-body clients cannot pin a thread
+            timeout = channel._read_timeout_s  # per recv; the server adds the whole-request deadline
+            # stdlib's default error page names http.server; keep error bodies generic.
+            error_message_format = "%(code)d\n"
+            error_content_type = "text/plain; charset=utf-8"
 
             def log_message(self, fmt, *args):  # noqa: ANN001
                 return
+
+            def send_response(self, code, message=None):  # noqa: ANN001
+                # P3-2: no Server header at all (stock send_response always adds one).
+                self.log_request(code)
+                self.send_response_only(code, message)
+                self.send_header("Date", self.date_time_string())
 
             def _respond(self, code: int, text: str = "") -> None:
                 payload = text.encode("utf-8")
@@ -479,7 +609,8 @@ class TeamsChannel:
                     return
                 try:
                     activity = json.loads(raw.decode("utf-8"))
-                except (ValueError, UnicodeDecodeError):
+                except (ValueError, UnicodeDecodeError, RecursionError):
+                    # RecursionError: a deeply nested body ("[[[[..."), P3-1.
                     channel._count("reject_json")
                     self._respond(400, "bad request")
                     return
@@ -495,13 +626,11 @@ class TeamsChannel:
                         raise AuthError(401, "authorization_header_count")
                     channel._auth.authenticate(auths[0], activity)  # type: ignore[union-attr]
                 except AuthError as e:
-                    channel._count("auth_" + e.reason)
-                    log.warning("Teams rejected: %s (%d).", e.reason, e.status)
+                    channel._note_reject(e.reason, e.status)
                     self._respond(e.status, "unauthorized" if e.status == 401 else "forbidden")
                     return
                 except Exception:
-                    channel._count("auth_error")
-                    log.exception("Teams auth raised; rejecting.")
+                    channel._note_auth_error()
                     self._respond(401, "unauthorized")
                     return
 
@@ -513,14 +642,62 @@ class TeamsChannel:
 
         return _Handler
 
-    def _note_404(self, route: str) -> None:
-        self._count("not_found")
+    # -- throttled logging (P2-2) ---------------------------------------
+    # Anything an unauthenticated caller can trigger writes at most one line
+    # per bucket per window; the line carries how many were suppressed. A
+    # flood can no longer rotate jarvis.log (2 MB x 4) out from under JARVIS.
+
+    def _throttle(self, bucket: str, window: float = LOG_WINDOW_S) -> Optional[int]:
+        """None = stay quiet. Else the number of events suppressed since the last line."""
         now = self._clock()
         with self._state_lock:
-            if now - self._last_404_log < 10:
-                return
-            self._last_404_log = now
-        log.info("Teams 404 path=%s (listener path is %s).", _log_safe(route), self.path)
+            last = self._last_log.get(bucket)
+            if last is not None and now - last < window:
+                self._suppressed[bucket] += 1
+                return None
+            self._last_log[bucket] = now
+            return self._suppressed.pop(bucket, 0)
+
+    def _note_404(self, route: str) -> None:
+        self._count("not_found")
+        n = self._throttle("404", NOT_FOUND_LOG_WINDOW_S)
+        if n is None:
+            return
+        log.info("Teams 404 path=%s (listener path is %s; %d more since the last line).",
+                 _log_safe(route), self.path, n)
+
+    def _note_reject(self, reason: str, status: int) -> None:
+        self._count("auth_" + reason)
+        n = self._throttle("reject")
+        if n is None:
+            return
+        with self._state_lock:
+            totals = {k: v for k, v in sorted(self.stats.items()) if k.startswith("auth_")}
+        log.warning("Teams rejected (latest %s, %d; %d more since the last line): totals %s",
+                    _log_safe(reason, 60), int(status), n, totals)
+
+    def _note_auth_error(self) -> None:
+        self._count("auth_error")
+        n = self._throttle("auth_error")
+        if n is None:
+            return
+        log.error("Teams auth raised; rejecting (%d more since the last line).", n, exc_info=True)
+
+    def _note_cap(self) -> None:
+        self._count("conn_refused_cap")
+        n = self._throttle("cap")
+        if n is None:
+            return
+        log.warning("Teams connection cap (%d) hit; refused a connection (%d more since the "
+                    "last line).", self._max_connections, n)
+
+    def _note_handler_error(self, exc: BaseException) -> None:
+        self._count("handler_error")
+        n = self._throttle("handler_error")
+        if n is None:
+            return
+        log.warning("Teams handler error: %s (%d more since the last line).",
+                    type(exc).__name__, n)
 
     def _count(self, key: str) -> None:
         with self._state_lock:
@@ -532,15 +709,22 @@ class TeamsChannel:
 
     def _drop(self, reason: str, extra: str = "") -> None:
         self._count("drop_" + reason)
+        n = self._throttle("drop_" + reason)  # reasons are a fixed set, so buckets are bounded
+        if n is None:
+            return None
         # Never the message text.
-        log.info("Teams drop: %s%s", reason, (" " + extra) if extra else "")
+        log.info("Teams drop: %s%s (%d more since the last line)", reason,
+                 (" " + extra) if extra else "", n)
         return None
 
     def _admit(self, activity: dict) -> Optional[_Job]:
         atype = activity.get("type")
         if atype != "message":
             self._count("ignored_type")
-            log.info("Teams ignored activity type=%s.", _log_safe(atype, 40))
+            n = self._throttle("ignored_type")
+            if n is not None:
+                log.info("Teams ignored activity type=%s (%d more since the last line).",
+                         _log_safe(atype, 40), n)
             return None
         conv = activity.get("conversation") if isinstance(activity.get("conversation"), dict) else {}
         if conv.get("conversationType") != "personal":
@@ -559,9 +743,13 @@ class TeamsChannel:
             return self._drop("sender", f"aadObjectId={sender or '?'}")
         service_url = activity.get("serviceUrl")
         if not self._service_url_ok(service_url):
-            host = urllib.parse.urlsplit(service_url).netloc if isinstance(service_url, str) else "?"
-            log.error("Teams serviceUrl host %s is not in teams.service_url_hosts; "
-                      "no reply will be sent to it.", _log_safe(host))
+            if self._throttle("service_url") is not None:
+                try:
+                    host = urllib.parse.urlsplit(service_url).netloc if isinstance(service_url, str) else "?"
+                except ValueError:
+                    host = "?"
+                log.error("Teams serviceUrl host %s is not in teams.service_url_hosts; "
+                          "no reply will be sent to it.", _log_safe(host))
             return self._drop("service_url_host")
         conv_id = _safe_id(conv.get("id"))
         act_id = _safe_id(activity.get("id"))
@@ -630,8 +818,10 @@ class TeamsChannel:
             log.info("teams <- (%d chars)", len(job.text))
             self._post_activity(job, {"type": "typing"})
             try:
+                # "teams", not "text": lets the orchestrator apply a remote-channel
+                # floor (ultron P1-1). Every orchestrator check today is == / != "voice".
                 result = self.orchestrator.handle(
-                    job.text, channel="text", text_responder=responder,
+                    job.text, channel="teams", text_responder=responder,
                 )
             except Exception:
                 log.exception("Orchestrator failed on Teams message.")
@@ -733,10 +923,16 @@ def build_from_env(
     port: int = DEFAULT_PORT,
     path: str = DEFAULT_PATH,
 ) -> Optional[TeamsChannel]:
-    """Return a TeamsChannel if the bot credentials are in env; else None."""
+    """Return a TeamsChannel if the bot credentials are in env; else None.
+
+    Both variables are popped from os.environ once read (ultron P2-3): every
+    agent and app_bridge child is spawned with the daemon's environment, and an
+    injected agent that can run `env` must not get the bot secret. Nothing else
+    reads them; a restart re-reads .env.
+    """
     import os
-    app_id = (os.environ.get(app_id_env) or "").strip()
-    password = (os.environ.get(app_password_env) or "").strip()
+    app_id = (os.environ.pop(app_id_env, None) or "").strip()
+    password = (os.environ.pop(app_password_env, None) or "").strip()
     if not app_id or not password:
         log.warning(
             "Teams enabled but %s / %s not both set in env; channel not built.",
