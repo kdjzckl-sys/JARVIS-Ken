@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "{{TEAMS_APP_ID}}",
+  "developer": {
+    "name": "{{DEVELOPER_NAME}}",
+    "websiteUrl": "{{DEVELOPER_WEBSITE_URL}}",
+    "privacyUrl": "{{DEVELOPER_PRIVACY_URL}}",
+    "termsOfUseUrl": "{{DEVELOPER_TERMS_URL}}"
+  },
+  "name": {
+    "short": "JARVIS",
+    "full": "JARVIS personal front door"
+  },
+  "description": {
+    "short": "Private 1:1 text front door to JARVIS.",
+    "full": "A private, single-user bot. It answers one person, in a 1:1 chat, inside one tenant. Group chats, channels and other users are ignored."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#0B0F14",
+  "bots": [
+    {
+      "botId": "{{BOT_APP_ID}}",
+      "scopes": ["personal"],
+      "supportsFiles": false,
+      "isNotificationOnly": false,
+      "supportsCalling": false,
+      "supportsVideo": false
+    }
+  ],
+  "validDomains": []
+}

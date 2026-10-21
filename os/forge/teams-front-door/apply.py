@@ -215,7 +215,9 @@ def plan_new_file(staged_rel: str, target: Path) -> Optional[Plan]:
     if not target.parent.is_dir():
         raise Refuse(f"target folder missing: {target.parent}")
     if target.exists():
-        if target.read_bytes() == src:
+        # EOL-insensitive: jarvis-voice/ has no .gitattributes and autocrlf=true,
+        # so a checkout turns an installed LF file into CRLF without changing it.
+        if target.read_bytes().replace(b"\r\n", b"\n") == src.replace(b"\r\n", b"\n"):
             print(f"  {target.name}: already installed, identical, skipping")
             return None
         raise Refuse(f"{target} exists and differs from the staged build; "

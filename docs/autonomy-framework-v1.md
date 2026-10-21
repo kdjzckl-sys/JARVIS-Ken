@@ -41,3 +41,7 @@ Every send/connect/comment from any lane writes to one append-only actions ledge
 ## Kill condition
 
 If after 30 days of tier 1+2 Kenneth still rereads >50% of outbound drafts or the brief takes >5 min to act on, the framework failed its one job (attention) and gets redesigned. **Kill check:** 2026-11-21.
+
+## Board verdict on Tier 3 (2026-10-21)
+
+`decisions/2026-10-21-send-authority-gates.md` — STAGED, awaiting Kenneth's ratification. Gate 1 (auto-reply as Kenneth): DO NOT PROCEED now; five re-table conditions (adversarial corpus fail-toward-draft, 30d cruise outcomes, monitoring freshness, prospect-replies permanently excluded, census ≥60 min/wk). Gate 2 (LinkedIn execution): DO NOT PROCEED 4–1; build one-tap STAGING (Kenneth's fingers execute). Design law adopted for ALL one-tap approvals: the card renders the exact outbound bytes and the tap authorizes their hash, never a summary. Decision kill check: 2026-11-21 — census + corpus must exist by then or the board re-convenes.
