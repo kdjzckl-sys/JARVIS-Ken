@@ -11,11 +11,11 @@ bugatti (CSO), 2026-10-18. Saved and checked by PRISM. **DRAFT ONLY.** Kenneth r
 - **The prompt-1 finding is the lead proof of learning** (11 viewed prompt 1, 6 submitted, everyone past prompt 2 finished all 36). It carries "How far along", "Surprising", the founder video and speedrun traction. The fix (cff68d6) is e2e-verified and unpushed.
 - **"What changes by the deadline" lines** in "How far along", "Anything else" and speedrun traction: the prompt-1 fix and the first founder reels. Both depend on Kenneth shipping them this week.
 - **Raise playbook rules applied** (`RAISE-PLAYBOOK-research-2026-10-20.md`): the number in the first line, no unanchored numbers, identity and behavior over astrology, Tomo and Status named in competitors (the playbook says a reviewer who knows Status will ask), solo and student stated plainly with the defusal (shipping speed, the leave decision, a named first-hire profile). Speedrun "spend[s] most of our time on the team and bio section", so the experience and team answers carry the most new work.
-- **Product described as it is** (audit 2026-10-20): Google sign-in, scripted mentor, Brotherhood screens built but invites and matching not wired, Capacitor iOS/Android in progress, no account deletion yet.
+- **Product described as it is** (audit 2026-10-20, updated pass 2): Google sign-in, scripted mentor, Brotherhood screens built but invites and matching not wired, Capacitor iOS/Android in progress. Built and tested on the beta branch, not deployed: account deletion, the mentor sign-in gate and caps, reveal receipts, the prompt-1 fix. Say "built, ships this week", never "live".
 - **Entity:** none today. The Delaware C-corp and 83(b) get filed before any money from any program.
 - **Scope added 10-20 (OUTCRY/hunter brief `os/career/routed/2026-10-20-altego-pitch-events.md`):** YC Early Decision listed next to W27. YC deal terms filled in. Every answer now adapts one shared core, `APPLICATION-CORE.md`. ERA NYC, TigerLaunch and Techstars NYC are on the calendar in `APPLICATIONS-WAVE0.md`.
 
-[16VC: confirm program] Kenneth says he "got into one for 16VC". It isn't confirmed whether that's the 16VC Founder Fellowship or the student Talent & Venture Fellowship. Don't put it in any answer until he confirms. If it's the Founder Fellowship, it goes in YC "Incubator / accelerator participation", the YC "Anything else" first line, and speedrun "Relevant experience".
+**16VC (settled 10-20):** a waitlist spot for 16VC Open Pitch (Oct 31), not an acceptance and not a credential. It goes in no answer here: not YC "Incubator / accelerator participation", not "Anything else", not speedrun "Relevant experience".
 
 Shared facts: `APPLICATION-CORE.md`. The answers below adapt it. Change a fact there first.
 
@@ -126,7 +126,7 @@ In the 30 days to October 18, 68 people landed on www.alt-ego.org, 14 started th
 [FILL] I've worked on it since [month] alongside school, about [N] hours a week. It isn't full-time while I'm in classes.
 
 **Tech stack, including AI models and AI coding tools.**
-A Node/Express server and a single-page web app, Postgres on Neon, Google sign-in, deployed on Render. The iOS and Android apps use Capacitor and are in progress. Account deletion isn't built yet, and it has to be before either app store will take it. I write code with Claude Code. No AI model is live in the product today: the mentor uses scripted replies until sign-in and per-user limits on the model endpoint are finished.
+A Node/Express server and a single-page web app, Postgres on Neon, Google sign-in, deployed on Render. The iOS and Android apps use Capacitor and are in progress. Account deletion, which both app stores require, is built and tested and ships this week. I write code with Claude Code. No AI model is live in the product today: the mentor uses scripted replies. Sign-in and per-user and site-wide limits on the model endpoint are built and pass their tests, so the key goes on after they deploy.
 
 **Are people using your product?**
 Yes, but only a few, and only people I know. In the 30 days to October 18, 14 started the intake and 5 finished it, me included. In the 7 days to October 20, 0 started.
@@ -138,7 +138,7 @@ Yes, but only a few, and only people I know. In the 30 days to October 18, 14 st
 
 **Same idea as a previous batch / pivot:** [FILL: "First time applying." if true]
 
-**Incubator / accelerator participation:** None. I'm also applying to a16z speedrun SR008. [16VC: confirm program, then add it here only if it's the Founder Fellowship] [UPDATE if Z Fellows, Dorm Room Fund or Contrary respond before you submit.]
+**Incubator / accelerator participation:** None. I'm also applying to a16z speedrun SR008. [UPDATE if Z Fellows, Dorm Room Fund or Contrary respond before you submit. Never list 16VC: it's a pitch-event waitlist.]
 
 ### Idea
 
@@ -181,7 +181,7 @@ In the 7 days to October 20, starts were at zero. I'd rather show you a real slo
 [UPDATE AFTER 10-21 and again before submitting: what changed in 14 days, e.g. "two weeks later: X starts, Y finishes, from channels other than my friends."]
 
 **Something surprising or amusing you've discovered.**
-I assumed people would quit my intake because it's long: 36 answers. They don't. In the 30 days to October 18, 11 people saw the first question and 5 of them left right there. Everyone who answered the first two finished all 36. The leak was the hardest question in the set, an open essay about the person you want to become, asked first. The fix opens with a fill-in-the-blank instead, and it goes live this week.
+I assumed people would quit my intake because it's long: 36 answers. They don't. In the 30 days to October 18, 11 people saw the first question and 5 of them left right there. Everyone who answered the first two finished all 36. The leak was the hardest question in the set, an open essay about the person you want to become, asked first. The fix opens with a fill-in-the-blank instead. It's built and tested, and it ships this week.
 [UPDATE AFTER the prompt-order fix: the before/after counts at the first question.]
 
 **What convinced you to apply? How did you hear about YC?** [FILL: the true answer]
@@ -216,7 +216,7 @@ The field list comes from a [third-party skill](https://skillsmp.com/creators/th
 **Anything else (1000 max, optional):**
 > I live in New Jersey and I'm in school. I've decided: if accepted, I take a leave of absence and do the SR008 residency full-time in San Francisco, Feb 1 to April 2027. What I'd do with the money and the residency: find the channel that brings strangers in and prove the plan brings them back. I'm not raising a round right now. There's no company yet; I'd form a Delaware C-corp before signing anything.
 
-**Deck upload:** the Alt. Ego Seed Deck (claude.ai artifact), only after its numbers match this file (68 / 14 / 5 me included, dated). A thin, honest deck beats a padded one.
+**Deck upload:** the 10-20 pitch deck PDF, `C:/Users/lionelke/Downloads/altego-brand/altego-pitch-deck-2026-10-20.pdf` (14 slides, numbers match the core: 68 / 14 / 5 me included, dated). Fill its [FILL]s first (email, LinkedIn, raise, price, cohort size). Upload the PDF; the online deck is private until Kenneth shares it. A thin, honest deck beats a padded one.
 
 **Video:** reviewers may invite you to send a short video pitch or do a 15-minute interview (FAQ). Have the 2-minute demo ready before Nov 1, recorded after the Render deploy so "47 active members" isn't on screen.
 

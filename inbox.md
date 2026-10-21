@@ -338,3 +338,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] auto-commit FAILED at git add (2026-10-20): fatal: sha1 file 'C:/Users/lionelke/Downloads/JARVIS/.git/index.lock' write error. Out of diskspace. Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it. (memory project_autocommit_stop_hook)
 - [2026-10-20 15:17] Wait, what do you mean? It's fine. It's not the desktop is not turning down. What's your meaning? It's why it always works. I don't know. I'm trying to.
 [2026-10-20 15:21] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-20-markets-preclose.md (turns=15, cost=$1.2075)
+[2026-10-20 16:24] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.36, turns=15, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-20T16-16-33.log)
