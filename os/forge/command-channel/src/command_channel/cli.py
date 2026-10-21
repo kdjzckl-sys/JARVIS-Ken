@@ -89,7 +89,11 @@ def cmd_lane(a) -> int:
                 print("REFUSED: clearing an auto-reply kill needs Kenneth at an interactive terminal.",
                       file=sys.stderr)
                 return 1
-            typed = input(f"Kenneth: type the lane name ({a.lane}) to clear its kill switch: ").strip()
+            try:
+                typed = input(f"Kenneth: type the lane name ({a.lane}) to clear its kill switch: ").strip()
+            except EOFError:
+                print("REFUSED: no confirmation typed.", file=sys.stderr)
+                return 1
             confirmed = typed == a.lane
         _out(lanes.clear(a.lane, a.reason or "", board_decision=a.board_decision, confirmed_by_kenneth=confirmed))
         return 0

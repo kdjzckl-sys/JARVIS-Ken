@@ -276,7 +276,7 @@ def sec_needs(cx: Ctx) -> Section:
     s = Section("NEEDS KENNETH")
     try:
         pend = approvals.list_items("pending")
-        s.sources.append(cx.src(c.sub("approvals") / "items", 24 * 365))
+        s.sources.append(cx.src(c.sub("approvals") / "items", live=True))
     except Exception as exc:
         pend = []
         s.lines.append(f"approvals queue unreadable: {exc}")
@@ -436,7 +436,7 @@ def sec_lane_state(cx: Ctx) -> Section:
             reason = "; ".join(st["reasons"]) if st["reasons"] else "ok"
             cnt = f", {st['count_today']}/{st['cap']} today ET" if st.get("cap") is not None else ""
             s.lines.append(clip(f"{st['lane']}: {'LIVE' if st['allowed'] else st['mode'].upper()}{cnt} ({reason})"))
-        s.sources.append(cx.src(c.sub("lanes"), 24 * 365))
+        s.sources.append(cx.src(c.sub("lanes"), live=True))
     except Exception as exc:
         s.lines.append(f"command-channel lanes: state unreadable ({exc}); treat as killed")
     return s
@@ -445,7 +445,7 @@ def sec_lane_state(cx: Ctx) -> Section:
 def sec_sent_as_you(cx: Ctx) -> Section:
     s = Section("SENT AS YOU (last 24h, from the actions ledger)")
     lp = ledger.path()
-    s.sources.append(cx.src(lp if lp.exists() else None, 24 * 365))
+    s.sources.append(cx.src(lp, live=True))
     v = ledger.verify()
     if not v.ok:
         s.lines.append(f"LEDGER CHAIN BROKEN at line {v.first_break}: {v.reason}. Counts below are not trustworthy.")
@@ -479,6 +479,9 @@ def freshness(sec: Section, now: dt.datetime) -> tuple[str, list[str]]:
     missing = False
     for s in sec.sources:
         age = s.age_h(now)
+        if s.live:
+            lines.append(f"{s.path} (read live at assembly)")
+            continue
         lines.append(f"{s.path} (mtime {s.mtime.isoformat(timespec='minutes') if s.mtime else 'missing'}, "
                      f"age {fmt_age(age)})")
         if age is None:
