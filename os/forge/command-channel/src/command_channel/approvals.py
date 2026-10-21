@@ -351,8 +351,11 @@ def render_card(item_id: str) -> dict:
             "card": {"type": "AdaptiveCard", "version": "1.5", "body": [
                 {"type": "TextBlock", "wrap": True,
                  "text": "Editing stages a NEW item with its own card. Nothing is sent from here."},
+                # Prefilled with the ESCAPED text: what the edit box shows is what
+                # gets submitted, so no hidden character rides along unseen.
                 {"type": "Input.Text", "id": "edited_text", "isMultiline": True,
-                 "maxLength": MAX_RENDER_FIELD_CHARS, "value": payload[text_field][:MAX_RENDER_FIELD_CHARS]}],
+                 "maxLength": MAX_RENDER_FIELD_CHARS,
+                 "value": c.escape_hidden(payload[text_field])[0][:MAX_RENDER_FIELD_CHARS]}],
                 "actions": [{"type": "Action.Submit", "title": "Stage edited version", "data": data("edit")}]}}
     card = {"type": "AdaptiveCard", "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
             "version": "1.5", "body": body,

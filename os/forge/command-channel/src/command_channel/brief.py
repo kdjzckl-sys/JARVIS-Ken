@@ -393,7 +393,9 @@ def sec_kpis(cx: Ctx) -> Section:
     if d:
         s.sources.append(cx.src(dash, 72))
         d7 = d.get("d7") or {}
-        s.lines.append("Alt. Ego 7d: " + clip(", ".join(f"{k} {v}" for k, v in d7.items()), 240))
+        nz = [f"{k} {v}" for k, v in d7.items() if v]
+        zeros = len(d7) - len(nz)
+        s.lines.append("Alt. Ego 7d: " + clip(", ".join(nz) + (f" ({zeros} metrics at 0)" if zeros else ""), 300))
         s.lines.append(f"Instagram reach: {d.get('ig_reach') if d.get('ig_reach') is not None else 'no data'}")
     perf = cx.p("areas/content/auctus/performance.jsonl")
     if perf.is_file():
@@ -476,8 +478,8 @@ def sec_sent_as_you(cx: Ctx) -> Section:
 
 
 def freshness(sec: Section, now: dt.datetime) -> tuple[str, list[str]]:
-    """-> (label, source lines). Label is OK, STALE <age> or MISSING."""
-    worst = None
+    """-> (label, source lines). Label is OK, STALE <age>: <source> or MISSING."""
+    worst: Optional[tuple[float, Path]] = None
     lines = []
     missing = False
     for s in sec.sources:
@@ -489,12 +491,12 @@ def freshness(sec: Section, now: dt.datetime) -> tuple[str, list[str]]:
                      f"age {fmt_age(age)})")
         if age is None:
             missing = True
-        elif age > s.threshold_h:
-            worst = max(worst or 0, age)
+        elif age > s.threshold_h and (worst is None or age > worst[0]):
+            worst = (age, s.path)
     if sec.no_source or (missing and not sec.lines):
         return "MISSING", lines
     if worst is not None:
-        return f"STALE {fmt_age(worst)}", lines
+        return f"STALE {fmt_age(worst[0])}: {worst[1].name}", lines
     return "OK", lines
 
 

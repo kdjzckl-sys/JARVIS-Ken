@@ -90,6 +90,14 @@ class TestStage(Base):
                 ap.stage("linkedin-exec", "linkedin.message", linkedin_payload(target_url=bad), "apex",
                          self.now + H)
 
+    def test_teams_reply_schema(self):
+        good = {"channel": "teams", "conversation_id": "a:1fakeConversationId", "as_identity":
+                "aad:22222222-2222-4222-8222-222222222222", "body": "On it."}
+        self.assertTrue(ap.stage("autoreply-teams", "teams.reply", good, "jarvis", self.now + H)["sha256"])
+        for bad in ("a:1 x", "a:1‮", ""):
+            with self.assertRaises(ap.InvalidPayload, msg=bad):
+                ap.stage("autoreply-teams", "teams.reply", dict(good, conversation_id=bad), "jarvis", self.now + H)
+
     def test_expiry_bounds(self):
         with self.assertRaises(ap.InvalidPayload):
             ap.stage("autoreply-email", "email.reply", email_payload(), "x", self.now - H)
@@ -141,6 +149,9 @@ class TestRender(Base):
                 self.assertNotIn(ch, runs, f"U+{ord(ch):04X} reached the card raw")
                 self.assertNotIn(ch, r["text"])
         self.assertTrue(any("hidden or special" in b.get("text", "") for b in r["card"]["body"]))
+        whole = json.dumps(r["card"], ensure_ascii=False)       # incl. the Edit box prefill
+        self.assertFalse([ch for ch in whole if c.is_hidden(ch) and ch not in "\n\t"],
+                         "a hidden character reached the card JSON raw")
 
     def test_escape_is_injective(self):
         a, _ = c.escape_hidden("x‮y")

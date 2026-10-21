@@ -133,8 +133,8 @@ class TestBrief(StateTest):
 
     def test_stale_and_missing_labels_with_age(self):
         md = self.md()
-        self.assertIn("## Markets [STALE 2.1d]", md)                      # 50h > 26h
-        self.assertIn("## OS recap: altego (ALTEGO) [STALE 20.0d]", md)   # weekly rollup > 8d
+        self.assertIn("## Markets [STALE 2.1d: state.md]", md)            # 50h > 26h
+        self.assertIn("## OS recap: altego (ALTEGO) [STALE 20.0d: 2026-10-01-altego-rollup.md]", md)  # > 8d
         self.assertIn("## OS recap: auctus (AUCTUS)\n", md)                # 72h rollup within 8d, chairman 4h
         self.assertIn("## Calendar [MISSING]", md)
         self.assertIn("no source", md)
