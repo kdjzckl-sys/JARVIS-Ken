@@ -153,15 +153,23 @@ def verify(p: Optional[Path] = None) -> VerifyResult:
 
 
 def records(p: Optional[Path] = None) -> Iterator[dict]:
-    """Parsed records. Callers that make security decisions must verify() first."""
+    """Parsed records; an unparseable line is skipped. Callers that make
+    security decisions must verify() first (lanes.check does), which refuses on
+    any such line."""
     p = p or path()
     if not p.exists():
         return
     with open(p, "rb") as f:
         for line in f:
             line = line.strip()
-            if line:
-                yield json.loads(line.decode("utf-8"))
+            if not line:
+                continue
+            try:
+                r = json.loads(line.decode("utf-8"))
+            except Exception:
+                continue
+            if isinstance(r, dict):
+                yield r
 
 
 def source_keys(p: Optional[Path] = None) -> set[tuple[str, str]]:

@@ -51,7 +51,11 @@ MAX_FIELD_CHARS = 20000            # stage refuses beyond this outright
 MAX_RENDER_FIELD_CHARS = 4000      # a field longer than this (escaped) can't be shown in full
 MAX_CARD_BYTES = 26000             # Teams caps a card payload at ~28 KB; leave headroom
 DECISIONS = ("approve", "skip", "edit")
-SURFACES = ("teams", "cockpit", "cli")
+# Surfaces that authenticate the approver before calling decide(). There is no
+# CLI surface on purpose: a shell on this box can't prove it is Kenneth, and every
+# agent has a shell. decide() trusts approver_id as the SURFACE asserts it, so a
+# surface may only be listed here once it authenticates (Teams: Bot Framework JWT).
+SURFACES = ("teams", "cockpit")
 
 # Same GUID as os/forge/teams-front-door/src/teams_channel.py REFUSED_TENANT_IDS
 # (the Seton Hall tenant). Config may add to this set; it can never remove from it.
