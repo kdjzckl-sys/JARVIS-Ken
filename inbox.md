@@ -355,3 +355,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-21 14:13] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-21T14-05-53.log) (turns=19, cost=$1.1908)
 [2026-10-21 14:26] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-10-21-hunter-daily.md (turns=21, cost=$1.7866)
 - [2026-10-21 14:30] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-10-21T15:00:16] [P1] ultron escalation — jarvis: Teams front door: authenticated Teams message reaches Bash via agent dispatch; funnel blocked until remote-channel capability floor or ratified decision + owned-tenant MFA  Brief: os/forge/audits/2026-10-21-teams-front-door.md
