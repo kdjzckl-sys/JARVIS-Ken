@@ -126,3 +126,4 @@ The program also ends in a guaranteed on-site interview for TD's 2028 Summer Ana
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Workday CXS R_1515362 HTTP 200: endDate 2026-10-28, canApply true, "Application deadline: Wednesday, October 28, 2026 11:59 PM ET", "$30.00 - $45.00 USD". 12 days.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (TD Securities, New York).
 - 2026-10-19 hunter-daily: Workday CXS R_1515362 re-read, `canApply: true`, endDate 2026-10-28, "Application deadline: Wednesday, October 28, 2026 11:59 PM ET". 9 days.
+- 2026-10-21 (hunter daily): re-verified first-party via Workday CXS R_1515362 - canApply true, endDate 2026-10-28, 'Application deadline: Wednesday, October 28, 2026 11:59 PM ET.' 7 days; queue #1; applied: still empty.

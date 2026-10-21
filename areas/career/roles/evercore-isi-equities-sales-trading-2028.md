@@ -411,3 +411,4 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:40 ET re-verify): opp 3260 HTTP 200: "graduation date between December 2028 and June 2029"; "Applications open September 9, 2026, and close November 15, 2026". 30 days.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).
 - 2026-10-19 hunter-daily: re-read opp 3260 on tal.net, HTTP 200. The posting itself now states "Applications open September 9, 2026, and close November 15, 2026". The 11-15 close is now first-party on the posting, not only on the students page. 27 days.
+- 2026-10-21 (hunter daily): Oleeo opp page returned the 'Quick Check Needed' bot wall to plain HTTP (third day: 10-19/20/21); students page static HTML no longer carries the date. 11-15 stands from the last clean read (10-19). Kenneth to confirm in a real browser.

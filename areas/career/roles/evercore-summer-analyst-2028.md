@@ -444,3 +444,4 @@ room the answer it wants.
 - 2026-10-05 — Re-verified first-party in OUTCRY insight sweep: closes 2026-11-15 (stated), grad Dec 2028-Jun 2029. Unchanged. Shares the two-application cap with the Equities S&T posting.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (req title: 'New York Generalist').
 - 2026-10-19 hunter-daily: opp 3220 returned Evercore's "Quick Check Needed" bot wall to plain HTTP today (not a closure). ISI opp 3260 on the same Oleeo system rendered live with the 11-15 close. Held `open`, 11-15, 27 days. Re-read it in a real browser before submitting.
+- 2026-10-21 (hunter daily): Oleeo opp page returned the 'Quick Check Needed' bot wall to plain HTTP (third day: 10-19/20/21); students page static HTML no longer carries the date. 11-15 stands from the last clean read (10-19). Kenneth to confirm in a real browser.

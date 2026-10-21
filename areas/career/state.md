@@ -51,6 +51,19 @@ conflict 1). Hybrid is empty. His own fall LinkedIn sends split 3 remote / 11 hy
 
 ---
 
+# 0. HUNTER DAILY, 2026-10-21: THREE SENT. TD HAS 7 DAYS. QUEUE REFILLED WITH SC AND FOX
+
+- **Submitted 10-20 (role files say `applied: 2026-10-20`):** Citi Early ID Markets, MS 2026 Early Insights, Barclays Fall
+  Insights Day. These are the first three submissions through the review folder. Applied count on the board: 1 -> 6 files carry `status: applied`.
+- **Re-verified first-party:** TD (Workday CXS, `canApply: true`, closes 10-28 11:59 PM ET, **7d**), Standard Chartered
+  (Posting End Date 15/11/2026, **25d**). Evercore ISI + SA: Oleeo bot wall for the third day running, so 11-15 is held
+  from the 10-19 read. Kenneth should confirm it in a real browser. JPM Markets Insights: still unverified (Yello needs a browser), revisit 10-24.
+- **Sourced 1, killed 1:** Headlands Tech on-campus event form (no event, date or eligibility).
+- **Queue:** TD / Evercore ISI / Evercore SA / Standard Chartered / Fox Ad Sales. Split is 0 remote / 0 hybrid / 5 in-person.
+  The remote and hybrid qualifiers that exist are undated and sit in the undated block.
+- **Open blocker:** `cv_route.py claims` printed "could not load bin/resume" and checked nothing. Packet-vs-resume claim
+  drift went unverified this pass and needs a forge look (route to ANVIL if it persists).
+
 # 0. HUNTER DAILY, 2026-10-19: CITI HAS 4 DAYS. THREE DEAD ROWS CLOSED. THE SCHEDULED SWEEP FAILED
 
 - **The 06:30 sweep did not run.** Task Scheduler shows JARVIS-Career-Sweep last result -2147020576 (0x80070420) at 06:51.

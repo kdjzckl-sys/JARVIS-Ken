@@ -26,7 +26,7 @@ ats: "pass (2026-10-20, S&T PDF hard checks)"
 reviewed: ""
 sourced: 2026-10-20
 applied: ""
-revisit: 2026-10-21
+revisit: 2026-10-24
 program: insight
 track_class: markets-scoped
 st_track: "Markets (NYC, December 4)"
@@ -65,3 +65,4 @@ Then tell hunter it was live, so the role file can be promoted with a first-part
 - 2026-10-20 — Created as `unverified` from the 10-18 Dylan Pinkins lead (OUTCRY memory) and the JPM Yello URL routed to
   the sticky note. WebFetch and curl both got the empty Yello shell; the bundle exposes only /api/graphql, which returns
   unauthorized. Not queue-eligible until confirmed. Revisit 10-21, or as soon as Kenneth opens it.
+- 2026-10-21 (hunter daily): revisit due. jpmc.recsolu.com still serves an empty 'Yello' JS shell to a plain fetch; no first-party read possible without a browser (hunter runs none against careers sites). Stays unverified; revisit pushed to 2026-10-24. Kenneth: open the link once and confirm Markets track + Dec 4 + the 2029 window.
