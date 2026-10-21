@@ -1,0 +1,40 @@
+# Hunks for jarvis-voice/config.example.yaml (the template, not your config.yaml;
+# apply.py never touches config.yaml. Copy the teams: block into it yourself.)
+
+@@@ FIND
+  allow_insecure_no_token: false
+@@@ REPLACE
+  allow_insecure_no_token: false
+
+# ─────────────────────────────────────────────────────────────────────────
+# Teams: reach JARVIS from Microsoft Teams (phone, lid closed). Bot Framework
+# webhook in, Bot Connector REST out. Full steps, in order:
+#   os/forge/teams-front-door/SETUP.md
+#
+#   1. Register a SINGLE-TENANT bot in a tenant you own; enable its Teams channel.
+#   2. Put JARVIS_TEAMS_APP_ID=<app (client) id> and
+#      JARVIS_TEAMS_APP_PASSWORD=<client secret value> in jarvis-voice/.env
+#   3. Set tenant_id and allowed_aad_object_ids below.
+#   4. Set enabled: true, restart JarvisVoice, test over the tailnet first.
+#   5. Only after an ultron SHIP verdict:
+#        tailscale funnel --bg --https=8443 --set-path=/api/teams http://127.0.0.1:8771/api/teams
+#
+# Security: every request needs a valid Bot Framework JWT (RS256 against
+# Microsoft's published keys; iss, aud, exp/nbf, serviceUrl, msteams
+# endorsement) and must come from your tenant and object id, in a 1:1 chat.
+# The bot token only ever goes to service_url_hosts over https. The channel
+# refuses to start without tenant_id + an allowlist, or on a non-loopback host.
+# Kill switch: tailscale funnel --https=8443 off, then enabled: false.
+# ─────────────────────────────────────────────────────────────────────────
+teams:
+  enabled: false
+  app_id_env: JARVIS_TEAMS_APP_ID
+  app_password_env: JARVIS_TEAMS_APP_PASSWORD
+  tenant_id: ""                  # tenant GUID (Entra admin center > Overview > Tenant ID)
+  allowed_aad_object_ids: []     # your user's Object ID GUID (Entra > Users > you)
+  service_url_hosts:             # exact hosts the bot token may be sent to (https only)
+    - smba.trafficmanager.net
+  host: "127.0.0.1"              # loopback only; the channel refuses other binds
+  port: 8771
+  path: /api/teams               # must equal the path Funnel forwards (see SETUP.md)
+@@@ END
