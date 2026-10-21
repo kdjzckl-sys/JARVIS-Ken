@@ -123,7 +123,7 @@ WEEKS = [
 ]
 
 
-PAGES = 7  # Kenneth 2026-10-21: "condense to 7 pages". The build fails on any other count.
+PAGES = 9  # Kenneth 2026-10-21: "condense to 7 pages", then "make it 9 pages". The build fails on any other count.
 
 
 def week_card(w):

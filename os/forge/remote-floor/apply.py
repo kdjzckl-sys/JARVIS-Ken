@@ -10,24 +10,24 @@ none of its FIND strings touch a line the Teams patches change.
 
 What it does, in order, and it stops at the first refusal:
 
-  1. Verifies MANIFEST.sha256 against every staged file (src/*.py, patches/*).
+  1. Verifies MANIFEST.sha256 against every staged file (patches/*).
      Any drift, any missing entry, or a missing manifest: refuse. Ultron's audit
      pins the manifest's own sha256, so "the hashes match" means "this is the
      build that was audited".
-  2. New files (botframework_auth.py, teams_channel.py) are copied byte-for-byte,
-     so the installed sha256 equals the audited one. If a file is already there:
-     identical -> skipped, different -> refuse.
+  2. (No new files in this build.)
   3. Each patch target is read as BYTES first: BOM and line-ending style are
      detected and kept. Mixed line endings: refuse (no safe way to preserve).
      Every hunk's FIND text must occur exactly once (0 or 2+ -> refuse) and its
      REPLACE text zero times. If every hunk of a file is already present the
      file is reported as already applied and skipped; a partial state refuses.
   4. Patched Python is compiled (syntax check) before anything is written.
-  5. --apply only: originals are copied to <name>.pre-teams-front-door.bak,
+  5. --apply only: originals are copied to <name>.pre-remote-floor.bak,
      then each file is written to a temp file in the same folder and swapped in
      with os.replace.
 
-It never touches config.yaml, .env, or anything outside the five targets.
+It never touches config.yaml, .env, or anything outside the six targets in PATCHES.
+Install order: this floor FIRST, then teams-front-door/apply.py (the Teams channel
+refuses to build without the floor). The test suite applies both, in that order.
 Exit codes: 0 ok, 1 refused, 2 usage error.
 """
 from __future__ import annotations

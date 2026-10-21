@@ -1,0 +1,75 @@
+# Command channel, Phase A: build report
+
+**Build:** stark, 2026-10-21. **Written by:** ANVIL from stark's hand-back (the harness blocks subagent report files). Hashes re-checked by ANVIL.
+**State:** STAGED.
+- jarvis-voice is unmodified; apply.py has only been dry-run.
+- Nothing is scheduled; install_brief_task.py has only been dry-run.
+- Nothing sent, posted, opened Chrome, or touched the network.
+- Real-repo runs used a scratchpad state dir.
+
+**Tests:** `python -I -B -m unittest discover -s tests` gives 128 OK. **Mutation:** `python -I -B tests/mutants.py` gives 41/41 killed. M06 first survived: the empty-allowlist refusal was masked by the membership refusal. It is fixed by asserting the "is empty" message.
+
+## Pins
+| File | sha256 |
+|---|---|
+| MANIFEST.sha256 | bc6b24cf310875e2cb250ae7f51e850e0f7977b646167a111c04e9f8366b3898 |
+| apply.py (not in manifest) | 6cb3fd520f67faf2df8fe207f85226d8dbddfdea4107d950de8c26c1575a5674 |
+| cc.py | 526718608fdd62b4397722a0d1f1fc3b8b076bb4b1e3af888c23d941cad0c76f |
+| install_brief_task.py | 262274744c1ac7514b8a72bcc5bce6587d4b1aa195a75d54305deee73d33d5a5 |
+| config/ping_policy.json | b61bc47491ebf83d78e9a4fe051b4bfa4fc2ef8499d06886b722aa05abd0ba1d |
+| patches/agent_bus.py.hunks | ed879714f8caceec9c541199b51d99fc02dee706e31264a2203dbd943eb7b469 |
+| src/command_channel/approvals.py | 6d5a03a19abe3d748c64212ee6e08c006bf992aa3b5874fb87c726aba90004a5 |
+| src/command_channel/brief.py | 8b0fd7a9b6d8190576d6ea351912424aa667faadc441ee0a115e677b8b020089 |
+| src/command_channel/cli.py | 16d4cd92fb57bbb9b5799dbee9b74dd356bd6b033598d3d36433ec4968c95879 |
+| src/command_channel/common.py | 784ac64e6ddccc752d517ea0f28661f6ed76024b5af4f88f96708952bd875758 |
+| src/command_channel/importers.py | 66c6d4de91961be353b41bfefd802ca57d36663e7ea7e4b285a2a156e04daa2c |
+| src/command_channel/lanes.py | 697a56ec968c8e44082c97215416bc9297af76808fcf1d8b1e8dff3e02f1ebe3 |
+| src/command_channel/ledger.py | 24b82044d1f72b3ad055ddc2b6a8e5b27f46edd79158bb3644f3498e3a3f2ef7 |
+| src/command_channel/ping.py (installed as jarvis_voice/cc_ping.py) | e4d3b142be80cb6efcdaad40ccc394c0a5b0022f99ce8510b3396013677a8ac4 |
+| tests/mutants.py | 90c6ff36739709581cebe61c2f2f9323aa497fcabcfade734f98bb1e6685d0bd |
+
+## What was built
+- **A1 approvals.**
+  - The hash is sha256 of the canonical envelope `{"v":1,lane,action_type,payload}`, so the verb and the lane are covered too.
+  - Schemas are closed per channel. Email/Teams/LinkedIn fields are strict, and LinkedIn URLs are restricted to https www.linkedin.com /in/ /company/ /posts/ /feed/update/.
+  - Adaptive Card 1.5 puts payload text only in TextRun; action data is exactly {id, sha256, decision}. A field over 4,000 rendered characters disables Approve.
+  - Invisible, bidi, tag and default-ignorable characters render as `<U+XXXX>` (kept in the bytes). The render is injective.
+  - decide() refuses, and logs the reason, on: an unknown decision or surface; a refused or mismatched tenant; an empty or non-matching allowlist; a hash mismatch; expiry; already decided (O_EXCL marker); a killed lane; or an unrenderable approve.
+  - Edit stages a NEW item.
+  - claim() re-verifies everything, re-runs lanes.check(), takes an O_EXCL claim marker, and durably writes `executing` before returning.
+  - execute() writes CLICKING before the side effect, and a raise ends as UNCONFIRMED, never retried.
+- **A2 ledger.** `<state>/ledger/actions.jsonl`, hash-chained, fsynced under an OS file lock, fields validated, and `verify` reports the first break.
+  - Importers are read-only and idempotent. FOUND and imported: `bin/outbound/audit.jsonl` (24 transport records: 7 CLICKING, 7 SENT, 10 SEND_FAILED).
+  - Deliberately not imported, as duplicates or non-sends: runtime/autosend/*.sent.json, areas/network/learning/outcomes.jsonl, outbox receipts.
+  - NOT FOUND: the S&T Outlook backup auto-send log (the lane was never built), a LinkedIn send log, a hermes-mail send log.
+- **A3 lanes.** Kill-switch file per lane; unreadable state counts as killed.
+  - Every lane is OFF until `cc.py lane enable <lane> --audit <file under os/forge/audits/ or the ultron wiki raw>`.
+  - Caps are counted from the verified ledger on the ET day. Auto-reply is 10/day combined. LinkedIn is ≤5/day for 30 days and ≤ `manual_baseline_per_day`, which needs a `baseline_source`; a missing baseline refuses.
+  - trip() drops the switch, writes KILL_TRIP, and queues a PING.
+  - Clearing linkedin-exec needs a `decisions/YYYY-MM-DD-*.md` dated after the trip that mentions LinkedIn. Clearing auto-reply needs Kenneth's confirmation plus a reason.
+- **A4 ping.**
+  - Rules: P0, tape (default, unratified), calendar <24h, priority contact, kill trips (always), quiet hours 23-07 ET, an evaluator error PINGs, and a flood cap of 6/h (kill trips exempt).
+  - Outbox lives in the state dir.
+  - The bus hook is a staged hunk at the end of `_handle_escalate`, installed with apply.py.
+- **A5 brief.** Class C (a test asserts no socket). Sections: NEEDS KENNETH, send lanes (read live from gate.config.json / KILLSWITCH / audit.jsonl / runtime/autosend / lanes.status()), SENT AS YOU, five OS recaps, markets, calendar, loops, KPIs.
+  - Every section carries its sources and mtimes. STALE past 26h (weekly rollups past 8 days); MISSING where there's no source.
+  - The real-repo build: 111 lines, 12 sections. KPI is STALE (performance.jsonl 08-17) and Calendar is MISSING.
+  - install_brief_task.py (06:15 ET) refuses without `--install`.
+- **CLI** `cc.py`: stage, card, list, ledger, lane, ping, brief. **There is no decide or claim subcommand, on purpose.**
+
+## Brief sources NOT FOUND (rendered "no source")
+Machine-readable SPX/VIX/10y, a local calendar artifact, the email-in count, LinkedIn KPIs, and IG reach.
+
+## Open questions for ultron (stark)
+1. decide() trusts the surface-asserted approver_id. The real boundary is the Teams JWT. Should decide() demand a surface-signed proof? Relates to ultron's SHU ruling: approvals on SHU need `approve <hash8> <totp>`.
+2. The TTY check in `lane clear` is a speed bump, not authentication.
+3. Same-user writes to the state dir can rewrite the whole chain. Should the chain head be anchored off-box or in the daily brief?
+4. Teams TextRun rendering and `isEnabled:false` on mobile are unverified live.
+5. Homoglyphs and combining marks (Mn) are not escaped in body text.
+6. decisions.jsonl/history.jsonl are appended without a lock.
+7. Any agent can bus a P0 that pages Kenneth; the only limit is the flood cap. Should P0 be restricted by sender?
+8. `as_identity` is not checked against the signed-in account at claim; Phase B executors must check it.
+9. The send_cdp audit is done now (os/forge/audits/2026-10-21-send-cdp.md). linkedin-exec stays OFF.
+
+## Left for Phase B
+Teams invoke/proactive send, the cockpit queue, the executors, tape ratification, `<state>/config.json` (tenant, approvers), `<state>/lanes/config.json` (baseline + source), and pushing the brief to Teams.

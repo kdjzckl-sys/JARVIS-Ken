@@ -29,7 +29,7 @@ Until 1-3 clear, everything below writes to a local outbox, and the cockpit (tai
 | A' | Remote floor + SHU override (Kenneth 2026-10-21: "run it through shu for now ... fix jarvis' restriction") | ANVIL | ultron gate: os/forge/audits/2026-10-21-remote-floor-and-shu.md; setup delta os/forge/teams-front-door/SETUP-SHU.md |
 | B | Teams card actions (invoke) + proactive send in teams_channel.py | stark | ultron re-gate |
 | B | Cockpit approval queue (jarvis-ui) | stark | ultron |
-| B | Auto-reply lane (classifier fails to DRAFT, excluded classes, 10/day, kill switch) | stark | ultron + adversarial corpus by a non-gated party |
+| B | Auto-reply lane (classifier fails to DRAFT, excluded classes, 10/day, kill switch). **Kenneth 2026-10-21: the auto-reply lane may READ context from all five OSes.** ANVIL's proposed shape (ultron ruling pending in the Phase A audit): full OS context feeds DRAFTS Kenneth reviews; auto-SENT replies (scheduling/logistics classes) get only a narrow context (calendar availability), because the reply goes to the inbound sender, which makes it an exfil channel for Class A. | stark | ultron + adversarial corpus by a non-gated party |
 | B | LinkedIn one-tap execution (Chrome, human pacing, <=5/day, checkpoint = permanent kill) | stark | ultron (send path) |
 | B | 24/7 read-only cockpit on Vercel, last-known state | stark | ultron's state-class ruling, then deploy approval |
 

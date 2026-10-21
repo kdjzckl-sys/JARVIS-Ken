@@ -63,6 +63,15 @@ def setUpModule():
                        capture_output=True, text=True, encoding="utf-8")
     if r.returncode != 0:
         raise RuntimeError("apply into temp copy failed:\n" + r.stdout + r.stderr)
+    # Then install the staged Teams front door ON TOP, in the real order, so the
+    # interlock is checked against this floor exactly as it will be installed.
+    shutil.copy2(REPO / "jarvis-voice" / "config.example.yaml", root / "config.example.yaml")
+    tfd_apply = REPO / "os" / "forge" / "teams-front-door" / "apply.py"
+    r2 = subprocess.run([sys.executable, "-I", "-B", str(tfd_apply), "--apply",
+                         "--quiet-diff", "--target-root", str(root)],
+                        capture_output=True, text=True, encoding="utf-8")
+    if r2.returncode != 0:
+        raise RuntimeError("teams apply on top of the floor failed:\n" + r2.stdout + r2.stderr)
     sys.path.insert(0, str(root))
     for name in list(sys.modules):
         if name == "jarvis_voice" or name.startswith("jarvis_voice."):
@@ -364,6 +373,35 @@ class SubagentFloor(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 sac_mod.dispatch_async(object(), "mercedes", "t", engine="hermes", **kw)
 
+    def test_floored_dispatch_end_to_end_marks_brief_untrusted(self):
+        tmp = Path(tempfile.mkdtemp(prefix="rf-e2e-"))
+
+        class FakeProc:
+            pid = 0
+            returncode = 0
+
+            def communicate(self, timeout=None):
+                return ('{"result": "agent reply"}', "")
+
+        sac_mod.subprocess.Popen = lambda cmd, **kw: FakeProc()
+        sac_mod._emit_event = lambda ev: None
+        try:
+            c = self._client()
+            c.repo_root = tmp
+            code = next(iter(sac_mod._BUSINESS_FOR))
+            res = c.dispatch_claude(code, "SECRETTASK do it",
+                                    allowed_tools="Read Grep Glob WebSearch",
+                                    extra_disallowed=("Bash",), builtin_tools=EXPECTED_BUILTINS)
+            body = Path(res.brief_path).read_text(encoding="utf-8")
+            self.assertTrue(body.startswith("# Remote request (untrusted input)"), body[:80])
+            state = (Path(res.brief_path).parent.parent / "state.md").read_text(encoding="utf-8")
+            self.assertNotIn("SECRETTASK", state)
+            # Local dispatch keeps the old, trusted shape.
+            res2 = c.dispatch_claude(code, "local task")
+            self.assertTrue(Path(res2.brief_path).read_text(encoding="utf-8").startswith("# local task"))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def test_untrusted_brief_and_state(self):
         tmp = Path(tempfile.mkdtemp(prefix="rf-brief-"))
         try:
@@ -450,6 +488,54 @@ class ChannelNames(unittest.TestCase):
     def test_email_is_remote(self):
         self.assertEqual(self._run(email_mod.EmailChannel, "a@example.com", "hi", "s", None, None),
                          ["email"])
+
+
+class TeamsInterlock(unittest.TestCase):
+    def test_teams_interlock_recognises_this_floor(self):
+        try:
+            tc = importlib.import_module("jarvis_voice.teams_channel")
+        except Exception as e:  # pragma: no cover - staged Teams build missing
+            self.skipTest(f"teams_channel not importable: {e}")
+        o = orch_mod.Orchestrator.__new__(orch_mod.Orchestrator)
+        self.assertTrue(tc.remote_floor_present(o))
+
+
+class ProbeLiveCapture(unittest.TestCase):
+    """probe_live.py's capture + argv swap, against the patched package. No live run."""
+
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location("probe_live", FLOOR / "probe_live.py")
+        self.pl = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.pl)
+        self._old = (sac_mod.subprocess.Popen, sac_mod._resolve_claude_exe, app_mod._resolve_claude_exe)
+        sac_mod._resolve_claude_exe = lambda *a, **k: "claude"
+        app_mod._resolve_claude_exe = lambda *a, **k: "claude"
+        sac_mod._emit_event = lambda ev: None
+        # Other tests swap these module globals for recorders; use the real ones.
+        orch_mod.dispatch_async = sac_mod.dispatch_async
+        orch_mod.app_query_run = app_mod.query
+
+    def tearDown(self):
+        sac_mod.subprocess.Popen, sac_mod._resolve_claude_exe, app_mod._resolve_claude_exe = self._old
+
+    def test_capture_and_swap(self):
+        d_argv, _ = self.pl._capture_dispatch_argv(orch_mod, sac_mod)
+        self.assertIs(sac_mod.subprocess.Popen, self._old[0])          # launcher restored
+        self.assertEqual(d_argv[d_argv.index("--tools") + 1], EXPECTED_BUILTINS)
+        a_argv, _ = self.pl._capture_appq_argv(orch_mod, app_mod)
+        self.assertEqual(a_argv[a_argv.index("--tools") + 1], "ToolSearch")
+        s = self.pl._swap(d_argv, "PROMPT")
+        self.assertEqual(s[s.index("-p") + 1], "PROMPT")
+        self.assertEqual(s[s.index("--model") + 1], self.pl.PROBE_MODEL)
+        self.assertEqual(s.count("--model"), 1)
+        self.assertEqual(s[s.index("--output-format") + 1], "stream-json")
+        self.assertEqual(s.count("--output-format"), 1)
+        self.assertIn("--max-budget-usd", s)
+        self.assertIn("--strict-mcp-config", s)                          # floor kept
+        s2 = self.pl._swap(a_argv, "PROMPT")
+        self.assertEqual(s2[s2.index("--permission-mode") + 1], "dontAsk")
+        # the inserted options precede the variadic --allowedTools
+        self.assertLess(s2.index("--max-budget-usd"), s2.index("--allowedTools"))
 
 
 class TeamsSecretPop(unittest.TestCase):

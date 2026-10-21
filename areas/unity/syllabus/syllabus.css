@@ -16,7 +16,7 @@
   --sans:'Inter',Arial,sans-serif;
 }
 
-@page{size:8.5in 11in;margin:.52in .5in .54in;
+@page{size:8.5in 11in;margin:.46in .5in .5in;
   @top-left{content:"Unity Institute  ·  Unity: Leadership in Action";font:600 7pt 'Inter',Arial,sans-serif;
     letter-spacing:.14em;text-transform:uppercase;color:#555;vertical-align:bottom;padding-bottom:8pt}
   @top-right{content:"University review draft";font:600 7pt 'Inter',Arial,sans-serif;
@@ -31,7 +31,7 @@
 
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:#fff;font-family:var(--sans);color:var(--text-2);font-size:8.8pt;line-height:1.36;
+body{background:#fff;font-family:var(--sans);color:var(--text-2);font-size:8.5pt;line-height:1.32;
   -webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}
 b,strong{font-weight:600;color:var(--text)}
@@ -39,37 +39,37 @@ p{orphans:2;widows:2}
 p+p{margin-top:4pt}
 
 /* ---------- headings ---------- */
-h2{font-family:var(--display);font-weight:700;font-size:13.5pt;line-height:1.15;color:var(--text);
-  letter-spacing:-.01em;break-after:avoid;break-inside:avoid;display:flex;align-items:center;gap:7pt}
-h2::before{content:"";flex:none;width:13pt;height:4.5pt;border-radius:3pt;background:var(--yellow)}
+h2{font-family:var(--display);font-weight:700;font-size:12.5pt;line-height:1.15;color:var(--text);
+  letter-spacing:-.01em;break-after:avoid;break-inside:avoid}
+h2::before{content:"";display:inline-block;vertical-align:middle;margin:-2pt 7pt 0 0;width:13pt;height:4.5pt;border-radius:3pt;background:var(--yellow)}
 h2 em{font-style:normal;color:var(--gold)}
 h3{font-family:var(--display);font-weight:600;font-size:10.5pt;line-height:1.2;color:var(--text);break-after:avoid}
-.sec{margin-top:10pt}
+.sec{margin-top:8pt}
 .sec>p:first-of-type,.sec>h2+p{margin-top:5pt}
 .lbl{font-size:7pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
 .keep{break-inside:avoid}
 
 /* ---------- cover band (page 1) ---------- */
-.band{background:var(--ink);color:var(--on-ink-2);border-radius:7pt;padding:16pt 20pt 0;overflow:hidden}
+.band{background:var(--ink);color:var(--on-ink-2);border-radius:7pt;padding:12pt 18pt 0;overflow:hidden}
 .band .top{display:flex;justify-content:space-between;align-items:center}
 .band .top img{height:.42in;display:block}
 .band .top span{font-size:7pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--on-ink-3)}
-.band .kicker{margin-top:12pt;font-size:7.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow)}
-.band h1{margin-top:3pt;font-family:var(--display);font-weight:800;font-size:27pt;line-height:1.05;letter-spacing:-.02em;color:#fff}
+.band .kicker{margin-top:8pt;font-size:7.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow)}
+.band h1{margin-top:2pt;font-family:var(--display);font-weight:800;font-size:23pt;line-height:1.05;letter-spacing:-.02em;color:#fff}
 .band h1 em{font-style:normal;color:var(--yellow)}
 .band .sub{margin-top:3pt;font-family:var(--display);font-weight:500;font-size:11pt;color:var(--on-ink-2)}
-.band .purpose{margin-top:10pt;border-left:3px solid var(--yellow);padding:1pt 0 1pt 11pt}
+.band .purpose{margin-top:7pt;border-left:3px solid var(--yellow);padding:1pt 0 1pt 11pt}
 .band .purpose .lbl{color:var(--yellow)}
 .band .purpose p{margin-top:2pt;font-family:var(--display);font-weight:500;font-size:10.5pt;line-height:1.38;color:#fff}
-.facts{margin-top:12pt;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule-ink)}
-.facts>div{padding:7pt 14pt 7pt 0;border-bottom:1px solid var(--rule-ink)}
+.facts{margin-top:8pt;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule-ink)}
+.facts>div{padding:5pt 14pt 5pt 0;border-bottom:1px solid var(--rule-ink)}
 .facts>div:nth-child(even){padding-left:14pt;padding-right:0;border-left:1px solid var(--rule-ink)}
 .facts>div:nth-last-child(-n+2){border-bottom:0}
 .facts .lbl{color:var(--on-ink-3)}
 .facts p{margin-top:2pt;font-size:8.6pt;line-height:1.38;color:var(--on-ink-2)}
 .facts b{color:#fff}
 .facts a{color:var(--yellow);text-decoration:none}
-.dash{height:7px;margin:10pt -20pt 0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='7'><rect width='15' height='7' rx='3.5' fill='%23FFC629'/></svg>");
+.dash{height:7px;margin:8pt -18pt 0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='7'><rect width='15' height='7' rx='3.5' fill='%23FFC629'/></svg>");
   background-repeat:repeat-x;background-size:26px 7px}
 
 /* ---------- small structures ---------- */
@@ -81,26 +81,26 @@ h3{font-family:var(--display);font-weight:600;font-size:10.5pt;line-height:1.2;c
 .pillar p{margin-top:2pt;font-size:8.4pt;line-height:1.35}
 
 .los{margin-top:6pt;display:grid;grid-template-columns:1fr 1fr;gap:0 18pt;border-top:1.5px solid var(--ink)}
-.lo{display:grid;grid-template-columns:24pt 1fr;gap:6pt;padding:5pt 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+.lo{display:grid;grid-template-columns:24pt 1fr;gap:6pt;padding:3.5pt 0;border-bottom:1px solid var(--rule);break-inside:avoid}
 .lo .id{font-family:var(--display);font-weight:700;font-size:9pt;color:var(--gold);line-height:1.4}
-.lo p{font-size:8.8pt}
+.lo p{font-size:8.5pt}
 .lo p b{display:block}
 
 .weights{margin-top:7pt;display:flex;height:17pt;border-radius:4pt;overflow:hidden;break-after:avoid}
 .weights>div{display:flex;align-items:center;padding:0 7pt;font-family:var(--display);font-weight:700;font-size:8.5pt;white-space:nowrap}
 .w-bc{background:var(--ink);color:var(--yellow)} .w-pd{background:var(--yellow);color:var(--ink)}
 .w-mc{background:var(--ink-3);color:#fff} .w-ac{background:#F1E1AE;color:var(--ink)} .w-tf{background:var(--cream);color:var(--ink)}
-.as{display:grid;grid-template-columns:40pt 1fr;gap:8pt;padding:5pt 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+.as{display:grid;grid-template-columns:40pt 1fr;gap:8pt;padding:3.5pt 0;border-bottom:1px solid var(--rule);break-inside:avoid}
 .as .pct{display:flex;align-items:center;gap:5pt;font-family:var(--display);font-weight:700;font-size:12pt;line-height:1.2;color:var(--text)}
 .as .sw{flex:none;width:7pt;height:7pt;border-radius:2pt}
-.as p{font-size:8.6pt}
-.total{margin-top:6pt;background:var(--ink);color:var(--on-ink-2);border-radius:5pt;padding:6pt 10pt;font-size:8.8pt;break-inside:avoid}
+.as p{font-size:8.3pt}
+.total{margin-top:6pt;background:var(--ink);color:var(--on-ink-2);border-radius:5pt;padding:6pt 10pt;font-size:8.5pt;break-inside:avoid}
 .total b{color:var(--yellow)}
 
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 18pt}
 .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14pt}
-.item{padding:5pt 0;border-top:1px solid var(--rule);break-inside:avoid}
-.item p{font-size:8.6pt}
+.item{padding:3.5pt 0;border-top:1px solid var(--rule);break-inside:avoid}
+.item p{font-size:8.3pt}
 .grid-items{margin-top:5pt}
 
 .sessions{margin-top:6pt;display:grid;grid-template-columns:1fr 1fr;gap:6pt}
@@ -111,9 +111,9 @@ h3{font-family:var(--display);font-weight:600;font-size:10.5pt;line-height:1.2;c
 .ses p{margin-top:2pt;font-size:8.9pt}
 
 /* ---------- weekly schedule ---------- */
-.group{margin-top:7pt;padding:2pt 0;border-bottom:1.5px solid var(--ink);font-family:var(--display);font-weight:700;font-size:9.5pt;color:var(--text);break-after:avoid}
+.group{margin-top:5pt;padding:2pt 0;border-bottom:1.5px solid var(--ink);font-family:var(--display);font-weight:700;font-size:9.5pt;color:var(--text);break-after:avoid}
 .group span{color:var(--gold)}
-.wk{margin-top:4pt;border:1px solid var(--rule);border-radius:5pt;overflow:hidden;break-inside:avoid}
+.wk{margin-top:3pt;border:1px solid var(--rule);border-radius:5pt;overflow:hidden;break-inside:avoid}
 .wk .hd{display:flex;align-items:center;gap:8pt;padding:3pt 9pt;background:var(--cream-soft);border-bottom:1px solid var(--rule)}
 .wk.anchor .hd{background:var(--ink);border-color:var(--ink)}
 .wk .num{font-family:var(--display);font-weight:700;font-size:9pt;color:var(--gold);white-space:nowrap}
@@ -127,9 +127,9 @@ h3{font-family:var(--display);font-weight:600;font-size:10.5pt;line-height:1.2;c
 .wk.anchor .chip.open{border-color:var(--rule-ink);color:var(--on-ink-3)}
 /* two columns, run-in labels: left = what to bring and what you leave with, right = the two sessions */
 .wk .cells{display:grid;grid-template-columns:1fr 1fr}
-.wk .cell{padding:3pt 9pt 4pt}
+.wk .cell{padding:3pt 9pt 3pt}
 .wk .cell.ses2{background:#FFFBEF;border-left:1px solid var(--rule)}
-.wk .cell p{font-size:8.1pt;line-height:1.34}
+.wk .cell p{font-size:8pt;line-height:1.3}
 .wk .cell p+p{margin-top:3pt}
 .wk .k{font-size:6.9pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-right:2pt}
 .wk .ses2 .k{color:var(--text-3)}
@@ -142,23 +142,63 @@ h3{font-family:var(--display);font-weight:600;font-size:10.5pt;line-height:1.2;c
 .wk.anchor .meta b{color:var(--on-ink-2)}
 
 /* ---------- experiences / scorecard / policies ---------- */
-.exp{margin-top:6pt;display:grid;grid-template-columns:1fr 1fr;gap:7pt}
-.ex{background:var(--cream-soft);border-radius:5pt;padding:8pt 10pt;break-inside:avoid}
+/* flowing two-column text, not a 2x2 grid: a grid row can't start in a page's leftover space,
+   columns can, and a card that continues carries its ground and padding with it (clone) */
+.exp{margin-top:6pt;column-count:2;column-gap:9pt}
+.ex{background:var(--cream-soft);border-radius:5pt;padding:7pt 10pt;margin-bottom:7pt;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ex .tag,.ex h3{break-after:avoid}
+.ex p{orphans:3;widows:3}
 .ex .tag{font-size:7pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .ex h3{margin-top:1pt}
-.ex p{margin-top:3pt;font-size:8.5pt}
-.caveat{margin-top:5pt;background:var(--cream);border-left:3px solid var(--yellow);padding:5pt 10pt;font-size:8.8pt;break-inside:avoid}
+.ex p{margin-top:3pt;font-size:8.3pt}
+.caveat{margin-top:5pt;background:var(--cream);border-left:3px solid var(--yellow);padding:5pt 10pt;font-size:8.5pt;break-inside:avoid}
 .score{margin-top:5pt;border-top:1.5px solid var(--ink)}
-.sc{display:grid;grid-template-columns:44pt 100pt 1fr;gap:8pt;padding:4pt 0;border-bottom:1px solid var(--rule);align-items:baseline;break-inside:avoid}
+.sc{display:grid;grid-template-columns:44pt 1fr;gap:8pt;padding:3pt 0;border-bottom:1px solid var(--rule);align-items:baseline;break-inside:avoid}
 .sc .tgt{font-family:var(--display);font-weight:700;font-size:11.5pt;color:var(--text)}
 .sc .tgt.sm{font-size:8.5pt;line-height:1.25}
 .sc h4{font-size:8.9pt;font-weight:600;color:var(--text)}
-.sc p{font-size:8.5pt}
-.pol .p{display:grid;grid-template-columns:96pt 1fr;gap:10pt;padding:4pt 0;border-top:1px solid var(--rule);break-inside:avoid}
+.sc p{font-size:8.3pt}
+.pol .p{padding:3pt 0;border-top:1px solid var(--rule);break-inside:avoid}
 .pol .p h4{font-size:8.9pt;font-weight:600;color:var(--text)}
-.pol .p p{font-size:8.6pt}
+.pol .p p{font-size:8.3pt}
 .closing{margin-top:12pt;background:var(--ink);color:var(--on-ink-2);border-radius:6pt;padding:9pt 14pt;
   display:grid;grid-template-columns:1fr .95in;gap:16pt;align-items:center;break-inside:avoid}
 .closing .lbl{color:var(--yellow)}
 .closing p{margin-top:2pt;font-size:8.4pt;line-height:1.4}
 .closing img{width:100%;display:block}
+
+/* ---------- 9-page sizing (Kenneth 2026-10-21: "make it 9 pages") ----------
+   Same layout as the 7-page edition; the two extra pages go to legibility, not to new structure. */
+@page{margin:.52in .56in .55in}
+body{font-size:9.3pt;line-height:1.38}
+.sec{margin-top:10pt}
+h2{font-size:14pt}
+h3{font-size:11pt}
+.lede{font-size:11.5pt}
+.callout,.caveat,.total{font-size:9.4pt}
+.lbl{font-size:7.6pt}
+.band h1{font-size:26pt}
+.band .sub{font-size:12pt}
+.band .purpose p{font-size:11.2pt}
+.facts p{font-size:9.2pt}
+.band .kicker,.band .top span{font-size:8pt}
+.pillar h4{font-size:9.6pt} .pillar p{font-size:9pt}
+.lo{padding:4pt 0} .lo p{font-size:9.2pt} .lo .id{font-size:9.8pt}
+.weights{height:19pt} .weights>div{font-size:9.4pt}
+.as{padding:4pt 0} .as p{font-size:9.2pt} .as .pct{font-size:13pt}
+.item{padding:4pt 0} .item p{font-size:9.2pt}
+.ses .k{font-size:7.6pt} .ses p{font-size:9.6pt}
+.group{font-size:10.5pt;margin-top:6pt}
+.wk{margin-top:4pt}
+.wk .hd{padding:4pt 10pt}
+.wk .num{font-size:9.8pt} .wk h3{font-size:10.6pt}
+.wk .meta{font-size:7.9pt}
+.chip{font-size:7.3pt}
+.wk .cell{padding:4pt 10pt 5pt}
+.wk .cell p{font-size:8.7pt;line-height:1.34}
+.wk .k{font-size:7.4pt}
+.ex{padding:8pt 11pt} .ex .tag{font-size:7.6pt} .ex p{font-size:9pt}
+.sc{padding:4pt 0} .sc p{font-size:9pt} .sc .tgt{font-size:12.5pt} .sc .tgt.sm{font-size:9pt}
+.pol .p{padding:3.5pt 0} .pol .p p{font-size:9.2pt}
+.closing p{font-size:9pt}

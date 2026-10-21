@@ -4,7 +4,17 @@ Built 2026-10-21. Current source: `~/Downloads/Unity_Leadership_Syllabus-2.pdf` 
 Review Draft, 11 pp). This is the two-session version: twice weekly for 75 minutes, Session 1 Explore & Challenge
 plus Session 2 Apply & Build, Week 8 "The Unity Reset" graded at 5%, and the schedule grouped in threes. It
 superseded the first draft (`Unity_Leadership_Syllabus.pdf`, a single 150-minute block) the same day.
-Same words, new design: 21 pages, US Letter, front and back covers. Sized for legibility: body 11pt, no label under 8pt (Kenneth, 2026-10-21: "make it more visible"). Do not shrink type to cut pages.
+Same words, new design: **9 pages**, US Letter (Kenneth, 2026-10-21: "condense to 7 pages", then "make it 9
+pages"). `build.py` fails on any other page count (`PAGES`). The two pages over the 7-page edition went to
+legibility: body 9.3pt, week-card text 8.7pt (the 7-page edition ran 8.5/8pt). The sizes live in the
+"9-page sizing" block at the end of `syllabus.css`; the 7-page values above it are what that block
+overrides. Page 9 is about three-quarters full. Earlier the same day it ran 21 pages at 11pt ("make it
+more visible"); the page-count calls superseded that.
+
+The space came from layout, never copy: a cover band instead of full-page covers; no glance grid, rubric bars,
+stage boxes or minute-split bar (they only restated numbers in the text); outcomes in two columns; week cards
+in two columns with run-in labels and the outcomes/focus line in the header; run-in labels on the
+scorecard and policies; the four experiences in flowing columns so they can start in a page's leftover space.
 
 When a new source version arrives, point `SOURCE_PDF` in `build.py` at it, update the copy, and rebuild.
 The build fails on any source word that's missing from the output. It also prints an "extra words"
