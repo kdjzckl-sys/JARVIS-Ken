@@ -389,3 +389,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-10-21 18:15 | podcast read: regulatory plumbing + reflexivity risk — token-vs-equity, Binance/MiCA venue share, Strategy/Terra Luna NAV-premium as leading indicator (STALE: Spotify index stuck at 2026-07-06, 32nd consecutive stale pull) | slug: markets-podcast
 - 2026-10-21 10:23 | open read: pre-earnings hold, Dow +1% value/Nasdaq flat, META/TSLA AH binary, KOSPI -3.7% AI-jitter tell, 10Y 5.098% unchanged | slug: markets-open
 - 2026-10-21 15:26 | preclose read: SpaceX AI $7.6B + SMCI +12% carry Nasdaq +1%, Brent $110 Aramco strike loads Oct CPI fuse, 10Y 5.15% ceiling holds | slug: markets-preclose
+- 2026-10-21 18:15 | podcast read: regulatory plumbing + reflexivity risk — token-vs-equity, Binance/MiCA venue share, Strategy/Terra Luna NAV-premium as leading indicator (STALE: Spotify index stuck at 2026-07-06, 33rd consecutive stale pull; second run of day) | slug: markets-podcast
