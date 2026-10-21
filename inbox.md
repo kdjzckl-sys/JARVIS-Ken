@@ -338,3 +338,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-21 09:21] The next station is Stewart Broad State. If you are leaving the train, please watch the gap.
 [2026-10-21 10:29] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.47, turns=14, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-21T09-45-52.log)
 [2026-10-21 10:45] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-10-21-njny-accounting.md (turns=17, cost=$21.332)
+[2026-10-21 10:45] ⚠️ bmw shipped JARVIS/wiki/raw/agents/bmw/2026-10-21-njny-accounting.md at 10/20, retry skipped (cap=0 median=9.84) - weakest: specificity (Only 1 target company was delivered against a rubric standard of 25 named accounts, and despite a named decision-maker for that one lead, the list falls far below even the 15-company threshold for a mid score.)
