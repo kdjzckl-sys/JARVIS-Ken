@@ -21,6 +21,7 @@ import importlib
 import json
 import logging
 import os
+import re
 import secrets
 import socket
 import sys
@@ -1170,9 +1171,13 @@ class TestHttpChannel(unittest.TestCase):
 
     def _shu_channel(self, accept):
         shu = "51f07c22-53b7-44df-b97c-a13261d71075"
+        # A TOTP seed is mandatory on the override (SHU fix pass); supplied here so
+        # these tests keep testing the opt-in itself.
         return tc.TeamsChannel(app_id=APP_ID, app_password=APP_PASSWORD, tenant_id=shu,
                                allowed_aad_object_ids=[USER], orchestrator=self.orch, port=0,
-                               fetcher=self.net, scan_fn=self.scan, accept_refused_tenant=accept)
+                               fetcher=self.net, scan_fn=self.scan, accept_refused_tenant=accept,
+                               totp_seed=SEED,
+                               totp_state_path=str(Path(_tmpdir(self)) / "totp-state.json"))
 
     def test_refused_tenant_override_needs_exact_guid(self):
         shu = "51f07c22-53b7-44df-b97c-a13261d71075"
@@ -1188,7 +1193,8 @@ class TestHttpChannel(unittest.TestCase):
         # gates (empty allowlist) still refuse.
         ch = tc.TeamsChannel(app_id=APP_ID, app_password=APP_PASSWORD, tenant_id=shu,
                              allowed_aad_object_ids=[], orchestrator=self.orch, port=0,
-                             fetcher=self.net, scan_fn=self.scan, accept_refused_tenant=shu)
+                             fetcher=self.net, scan_fn=self.scan, accept_refused_tenant=shu,
+                             totp_seed=SEED)
         self.assertIn("allowed_aad_object_ids", ch._refusal() or "")
 
     def test_build_from_env_refuses_without_remote_floor(self):
@@ -1203,26 +1209,6 @@ class TestHttpChannel(unittest.TestCase):
             os.environ.pop("TFD_TEST_ID", None)
             os.environ.pop("TFD_TEST_PW", None)
 
-    def test_remote_floor_detection(self):
-        import types as _types
-        mod = _types.ModuleType("fake_floor_orch")
-        sys.modules["fake_floor_orch"] = mod
-        try:
-            Orch = type("Orch", (), {"__module__": "fake_floor_orch"})
-            mod._is_remote = lambda ch: ch not in ("voice", "text")
-            mod._REMOTE_AGENT_TOOLS = "Read Grep Glob WebSearch"
-            mod._REMOTE_DENY = ("Bash", "WebFetch")
-            self.assertTrue(tc.remote_floor_present(Orch()))
-            mod._REMOTE_AGENT_TOOLS = "Read Grep Glob Bash"
-            self.assertFalse(tc.remote_floor_present(Orch()))
-            mod._REMOTE_AGENT_TOOLS = "Read Grep Glob WebSearch"
-            mod._is_remote = lambda ch: False
-            self.assertFalse(tc.remote_floor_present(Orch()))
-            mod._is_remote = lambda ch: ch not in ("voice", "text")
-            mod._REMOTE_DENY = ("WebFetch",)
-            self.assertFalse(tc.remote_floor_present(Orch()))
-        finally:
-            sys.modules.pop("fake_floor_orch", None)
 
     # -- P2-3: the secret leaves the environment -------------------------
 
@@ -1256,6 +1242,680 @@ class TestHttpChannel(unittest.TestCase):
         finally:
             os.environ.pop("TFD_TEST_ID", None)
             os.environ.pop("TFD_TEST_PW", None)
+
+
+# ---------------------------------------------------------------------------
+# SHU fix pass (ultron 2026-10-21): F6 interlock, F7 reply policy, TOTP step-up
+# ---------------------------------------------------------------------------
+
+SHU = "51f07c22-53b7-44df-b97c-a13261d71075"
+SEED_KEY = b"0123456789abcdefghij"                       # 20 bytes, test-only
+SEED = base64.b32encode(SEED_KEY).decode("ascii")        # GAYTEMZUGU3DOOBZMFRGGZDFMZTWQ2LK
+RFC_KEY = b"12345678901234567890"                         # RFC 6238 appendix B, SHA1
+
+
+def code_at(t, key=SEED_KEY):
+    return tc.totp_code(key, int(t // 30))
+
+
+def _tmpdir(testcase):
+    import shutil
+    import tempfile
+    d = tempfile.mkdtemp(prefix="tfd-totp-")
+    testcase.addCleanup(shutil.rmtree, d, True)
+    return d
+
+
+class TestRemoteFloorF6(unittest.TestCase):
+    """remote_floor_present() against a fake package mirroring jarvis_voice."""
+
+    PKGNAME = "fake_floor_pkg"
+
+    def setUp(self):
+        pkg = types.ModuleType(self.PKGNAME)
+        pkg.__path__ = []
+        orch = types.ModuleType(self.PKGNAME + ".orchestrator")
+        orch.__package__ = self.PKGNAME
+        bridge = types.ModuleType(self.PKGNAME + ".app_bridge")
+        orch._is_remote = lambda ch: ch not in ("voice", "text")
+        orch._REMOTE_AGENT_TOOLS = "Read Grep Glob WebSearch"
+        orch._REMOTE_BUILTIN_TOOLS = "Read,Grep,Glob,WebSearch"
+        orch._REMOTE_DENY = ("Bash", "PowerShell", "WebFetch", "SendMessage", "RemoteTrigger")
+        orch._REMOTE_CAPTURE_PATH = "inbox/remote-captures.md"
+        bridge._REMOTE_READONLY_TOOLS = ("mcp__claude_ai_Google_Calendar__list_events",)
+        self.mods = {self.PKGNAME: pkg, orch.__name__: orch, bridge.__name__: bridge}
+        sys.modules.update(self.mods)
+        self.addCleanup(lambda: [sys.modules.pop(n, None) for n in self.mods])
+        self.orch_mod, self.bridge = orch, bridge
+        self.Orch = type("Orchestrator", (), {"__module__": orch.__name__})
+
+    def present(self):
+        return tc.remote_floor_present(self.Orch())
+
+    def test_full_floor_detected(self):
+        self.assertTrue(self.present())
+
+    def test_old_floor_without_f1_f3_markers_refused(self):
+        # The exact build ultron probed live (P1-A): passes the old check, still leaks.
+        del self.orch_mod._REMOTE_BUILTIN_TOOLS
+        self.orch_mod._REMOTE_DENY = ("Bash", "WebFetch")
+        del self.orch_mod._REMOTE_CAPTURE_PATH
+        self.assertFalse(self.present())
+
+    def test_builtin_tools_must_be_exact(self):
+        for v in (None, "", "Read,Grep,Glob,WebSearch,Bash", "Read Grep Glob WebSearch",
+                  "Read,Grep,Glob,WebSearch,PowerShell", ["Read", "Grep", "Glob", "WebSearch"]):
+            self.orch_mod._REMOTE_BUILTIN_TOOLS = v
+            self.assertFalse(self.present(), v)
+        del self.orch_mod._REMOTE_BUILTIN_TOOLS
+        self.assertFalse(self.present())
+
+    def test_deny_needs_powershell_and_sendmessage(self):
+        for deny in (("Bash", "WebFetch", "SendMessage"), ("Bash", "WebFetch", "PowerShell"),
+                     ("PowerShell", "WebFetch", "SendMessage"),
+                     ("Bash", "PowerShell", "SendMessage")):
+            self.orch_mod._REMOTE_DENY = deny
+            self.assertFalse(self.present(), deny)
+
+    def test_deny_as_string_is_not_a_substring_test(self):
+        self.orch_mod._REMOTE_DENY = "Bash PowerShell WebFetch SendMessage"
+        self.assertFalse(self.present())
+
+    def test_capture_path_required(self):
+        for v in (None, "", "   ", 7):
+            self.orch_mod._REMOTE_CAPTURE_PATH = v
+            self.assertFalse(self.present(), v)
+        del self.orch_mod._REMOTE_CAPTURE_PATH
+        self.assertFalse(self.present())
+
+    def test_app_bridge_remote_allowlist_required(self):
+        for v in (None, (), [], "mcp__x", ("",), (3,)):
+            self.bridge._REMOTE_READONLY_TOOLS = v
+            self.assertFalse(self.present(), v)
+        del self.bridge._REMOTE_READONLY_TOOLS
+        self.assertFalse(self.present())
+
+    def test_app_bridge_missing_fails_closed(self):
+        sys.modules.pop(self.PKGNAME + ".app_bridge")
+        # The import fallback finds nothing (empty __path__): not proven, so False.
+        self.assertFalse(self.present())
+
+    def test_orchestrator_without_package_fails_closed(self):
+        mod = types.ModuleType("fake_floor_flat")
+        for name in ("_is_remote", "_REMOTE_AGENT_TOOLS", "_REMOTE_BUILTIN_TOOLS",
+                     "_REMOTE_DENY", "_REMOTE_CAPTURE_PATH"):
+            setattr(mod, name, getattr(self.orch_mod, name))
+        sys.modules["fake_floor_flat"] = mod
+        self.addCleanup(sys.modules.pop, "fake_floor_flat", None)
+        flat = type("Orchestrator", (), {"__module__": "fake_floor_flat"})
+        self.assertFalse(tc.remote_floor_present(flat()))
+
+    def test_classification_and_tools_still_checked(self):
+        self.orch_mod._REMOTE_AGENT_TOOLS = "Read Grep Glob Bash"
+        self.assertFalse(self.present())
+        self.orch_mod._REMOTE_AGENT_TOOLS = "Read Grep Glob WebSearch"
+        self.orch_mod._is_remote = lambda ch: False
+        self.assertFalse(self.present())
+
+        def boom(ch):
+            raise RuntimeError("x")
+        self.orch_mod._is_remote = boom
+        self.assertFalse(self.present())
+
+    def test_build_from_env_builds_only_with_full_floor(self):
+        os.environ["TFD_TEST_ID"] = APP_ID
+        os.environ["TFD_TEST_PW"] = APP_PASSWORD
+        try:
+            self.assertIsInstance(tc.build_from_env("TFD_TEST_ID", "TFD_TEST_PW", TENANT, [USER],
+                                                    self.Orch(), port=0), tc.TeamsChannel)
+            os.environ["TFD_TEST_ID"] = APP_ID
+            os.environ["TFD_TEST_PW"] = APP_PASSWORD
+            del self.bridge._REMOTE_READONLY_TOOLS
+            self.assertIsNone(tc.build_from_env("TFD_TEST_ID", "TFD_TEST_PW", TENANT, [USER],
+                                                self.Orch(), port=0))
+        finally:
+            os.environ.pop("TFD_TEST_ID", None)
+            os.environ.pop("TFD_TEST_PW", None)
+
+
+class TestRefusedTenantScreen(unittest.TestCase):
+    """F7: mask, cap, re-scan and withhold classes (unit level)."""
+
+    def v(self, **kw):
+        d = dict(ok=True, findings=[], warnings=[], degraded=False, disabled=False)
+        d.update(kw)
+        return SimpleNamespace(**d)
+
+    def test_mask_email_phone_address(self):
+        raw = ("Email bob.smith@example.com or call (973) 555-1234 or +44 20 7946 0958; "
+               "office at 400 South Orange Ave, also 1-800-555-0199.")
+        out = tc.mask_pii(raw)
+        for leaked in ("bob.smith", "example.com", "973", "555-1234", "7946", "0958",
+                       "400 South Orange", "800-555"):
+            self.assertNotIn(leaked, out)
+        self.assertEqual(out.count("[email]"), 1)
+        self.assertEqual(out.count("[phone]"), 3)
+        self.assertEqual(out.count("[address]"), 1)
+        self.assertEqual(tc.pii_rescan(out), [])
+
+    def test_fold_defeats_zero_width_and_fullwidth_evasion(self):
+        scan = FakeScan()
+        raw = "write to bob\u200b@exa\u00admple.com or \uff19\uff17\uff13\u2013555\u20131234"
+        text, outcome = tc.screen_reply_refused_tenant(raw, scan)
+        self.assertEqual(outcome, "clean")
+        self.assertEqual(text, "write to [email] or [phone]")
+        self.assertEqual(scan.texts, [text])          # the guard re-scans the MASKED text
+
+    def test_clean_text_passes_unchanged(self):
+        scan = FakeScan()
+        self.assertEqual(tc.screen_reply_refused_tenant("All green, sir.", scan),
+                         ("All green, sir.", "clean"))
+
+    def test_withhold_classes_from_the_guard(self):
+        for rule, expect in (("secret.github", tc.WITHHELD_CREDENTIAL),
+                             ("secret.entropy", tc.WITHHELD_CREDENTIAL),
+                             ("pii.ssn", tc.WITHHELD_REFUSED_TENANT),
+                             ("pii.card", tc.WITHHELD_REFUSED_TENANT),
+                             ("host.winpath", tc.WITHHELD_REFUSED_TENANT),
+                             ("host.unixhome", tc.WITHHELD_REFUSED_TENANT),
+                             ("host.localappdata", tc.WITHHELD_REFUSED_TENANT)):
+            verdict = self.v(ok=False, findings=[{"rule": "identity.term"}, {"rule": rule}])
+            text, _ = tc.screen_reply_refused_tenant("harmless", lambda t, vv=verdict: vv)
+            self.assertEqual(text, expect, rule)
+
+    def test_ssn_and_card_withheld_locally_before_the_guard(self):
+        for raw in ("ssn 123-45-6789", "card 4111 1111 1111 1111", "card 5555555555554444"):
+            scan = FakeScan()
+            text, outcome = tc.screen_reply_refused_tenant(raw, scan)
+            self.assertEqual((text, outcome), (tc.WITHHELD_REFUSED_TENANT, "withheld_class"), raw)
+            self.assertEqual(scan.texts, [], raw)
+
+    def test_guard_rescan_pii_withholds(self):
+        # The guard's extra views (deconfused / url-decoded / base64) can still find
+        # an address the Python mask can't see: fail closed.
+        verdict = self.v(ok=False, findings=[{"rule": "pii.email", "view": "urldecoded"}])
+        self.assertEqual(tc.screen_reply_refused_tenant("bob%40example.com", lambda t: verdict),
+                         (tc.WITHHELD_PII_SURVIVED, "pii"))
+
+    def test_local_rescan_catches_a_mask_gap(self):
+        # Simulate a mask bug (address masking dropped): the re-scan must withhold.
+        old = tc._MASK_ORDER
+        tc._MASK_ORDER = ("pii.email", "pii.phone.intl", "pii.phone.nanp")
+        try:
+            scan = FakeScan()
+            self.assertEqual(tc.screen_reply_refused_tenant("at 400 South Orange Ave", scan),
+                             (tc.WITHHELD_PII_SURVIVED, "pii"))
+            self.assertEqual(scan.texts, [])
+        finally:
+            tc._MASK_ORDER = old
+
+    def test_identity_findings_do_not_withhold(self):
+        verdict = self.v(ok=False, findings=[{"rule": "identity.term"}, {"rule": "identity.role"}])
+        self.assertEqual(tc.screen_reply_refused_tenant("JARVIS here", lambda t: verdict),
+                         ("JARVIS here", "clean"))
+
+    def test_guard_down_disabled_or_raising_withholds(self):
+        def boom(t):
+            raise RuntimeError("x")
+        for fn in (lambda t: self.v(disabled=True), lambda t: self.v(ok=False, degraded=True),
+                   lambda t: self.v(ok=False, findings=[{"rule": "guard.nonode"}]),
+                   lambda t: self.v(ok=False), boom):
+            self.assertEqual(tc.screen_reply_refused_tenant("x", fn),
+                             (tc.WITHHELD_GUARD_DOWN, "degraded"))
+
+    def test_cap_1200_after_masking(self):
+        text, outcome = tc.screen_reply_refused_tenant("y" * 5000, FakeScan())
+        self.assertEqual(outcome, "clean")
+        self.assertEqual(len(text), 1200)
+        self.assertTrue(text.endswith("[cut at 1200 chars; the full answer is on the box]"))
+        exact = "z" * 1200
+        self.assertEqual(tc.screen_reply_refused_tenant(exact, FakeScan())[0], exact)
+
+    def test_regexes_mirror_guard_mjs(self):
+        # Pin the patterns to the guard source so drift on either side is visible.
+        guard = (HERE.parents[3] / "bin" / "revolver" / "lib" / "guard.mjs")
+        if not guard.is_file():
+            self.skipTest("guard.mjs not present (installed-copy run)")
+        src = guard.read_text(encoding="utf-8")
+        for rule, rx in tc._PII_RES.items():
+            m = re.search(r"id: '" + re.escape(rule) + r"',\s*severity: '\w+',\s*re: /(.+?)/g,",
+                          src)
+            self.assertIsNotNone(m, rule)
+            self.assertEqual(rx.pattern, m.group(1), rule)
+
+
+class TestTotpPrimitives(unittest.TestCase):
+    def test_rfc6238_vectors(self):
+        # RFC 6238 appendix B (SHA1), last 6 of the 8-digit values.
+        for t, expect in ((59, "287082"), (1111111109, "081804"), (1111111111, "050471"),
+                          (1234567890, "005924"), (2000000000, "279037"),
+                          (20000000000, "353130")):
+            self.assertEqual(tc.totp_code(RFC_KEY, t // 30), expect, t)
+
+    def test_seed_decoding(self):
+        self.assertEqual(tc.decode_totp_seed(SEED), SEED_KEY)
+        spaced = " ".join(SEED[i:i + 4] for i in range(0, len(SEED), 4)).lower()
+        self.assertEqual(tc.decode_totp_seed(spaced), SEED_KEY)
+        self.assertEqual(tc.decode_totp_seed(SEED + "===="), SEED_KEY)
+        short = base64.b32encode(b"0123456789").decode()
+        for bad in ("", "   ", short, SEED[:-1] + "1", SEED + "!", "not base32 at all"):
+            self.assertIsNone(tc.decode_totp_seed(bad), bad)
+
+    def test_default_state_path_is_outside_the_repo(self):
+        p = tc.default_totp_state_path()
+        self.assertEqual(p.name, "totp-state.json")
+        self.assertEqual(p.parent.parts[-2:], ("jarvis", "teams"))
+        repo = HERE.parents[3].resolve()
+        self.assertNotIn(repo, p.resolve().parents)
+
+    def test_us_eastern_date(self):
+        def utc(*a):
+            import datetime as d
+            return d.datetime(*a, tzinfo=d.timezone.utc).timestamp()
+        cases = (
+            (utc(2026, 1, 15, 4, 59), "2026-01-14"),    # EST: 23:59 the day before
+            (utc(2026, 1, 15, 5, 0), "2026-01-15"),
+            (utc(2026, 3, 9, 4, 30), "2026-03-09"),     # EDT already (EST would say 03-08)
+            (utc(2026, 3, 8, 6, 59), "2026-03-08"),
+            (utc(2026, 7, 1, 3, 59), "2026-06-30"),
+            (utc(2026, 7, 1, 4, 0), "2026-07-01"),
+            (utc(2026, 11, 1, 5, 30), "2026-11-01"),    # still EDT
+            (utc(2026, 11, 2, 4, 30), "2026-11-01"),    # EST again (EDT would say 11-02)
+        )
+        for ts, expect in cases:
+            self.assertEqual(tc._us_eastern_date(ts), expect, ts)
+
+
+class TestTotpGate(unittest.TestCase):
+    def setUp(self):
+        self.dir = _tmpdir(self)
+        self.state = Path(self.dir) / "nested" / "totp-state.json"
+        self.clock = Clock(T0)
+        self.gate = self.new_gate()
+
+    def new_gate(self):
+        return tc.TotpGate(SEED_KEY, self.state, self.clock)
+
+    def code(self, delta_steps=0):
+        return code_at(self.clock.t + 30 * delta_steps)
+
+    def test_no_code_is_locked(self):
+        self.assertEqual(self.gate.check("status"), (None, "no_code"))
+        self.assertEqual(self.gate.check(""), (None, "no_code"))
+
+    def test_wrong_code_is_locked(self):
+        wrong = str((int(self.code()) + 1) % 1_000_000).zfill(6)
+        self.assertNotIn(wrong, {self.code(-1), self.code(0), self.code(1)})
+        self.assertEqual(self.gate.check(wrong + " status"), (None, "bad_code"))
+
+    def test_code_must_lead_and_be_separated(self):
+        c = self.code()
+        for text in ("status " + c, c + "status", "x" + c + " status", c[:5] + " status"):
+            self.assertIsNone(self.gate.check(text)[0], text)
+
+    def test_valid_code_unlocks_and_is_stripped(self):
+        self.assertEqual(self.gate.check(self.code() + "  status\nand more"),
+                         ("status\nand more", "unlocked"))
+        self.assertEqual(json.loads(self.state.read_text())["last_counter"], int(T0 // 30))
+
+    def test_code_only_unlocks_with_empty_text(self):
+        self.assertEqual(self.gate.check(self.code()), ("", "unlocked"))
+
+    def test_plus_minus_one_step_accepted(self):
+        for delta in (-1, 1):
+            gate = tc.TotpGate(SEED_KEY, Path(self.dir) / f"s{delta}.json", self.clock)
+            self.assertEqual(gate.check(self.code(delta) + " go"), ("go", "unlocked"), delta)
+
+    def test_plus_minus_two_steps_rejected(self):
+        for delta in (-2, 2, 3, -10):
+            gate = tc.TotpGate(SEED_KEY, Path(self.dir) / f"r{delta}.json", self.clock)
+            self.assertEqual(gate.check(self.code(delta) + " go"), (None, "bad_code"), delta)
+
+    def test_replay_refused_after_restart(self):
+        c = self.code()
+        self.assertEqual(self.gate.check(c + " status")[1], "unlocked")
+        # A restart (or an attacker holding an eDiscovery copy of the message)
+        # replays the same code 10 s later: the persisted counter refuses it.
+        self.clock.t += 10
+        self.assertEqual(self.new_gate().check(c + " status"), (None, "replay"))
+
+    def test_older_code_refused_once_a_newer_one_is_spent(self):
+        self.assertEqual(self.gate.check(self.code(1) + " a")[1], "unlocked")
+        fresh = self.new_gate()                    # re-locked by the restart
+        self.assertEqual(fresh.check(self.code(0) + " b"), (None, "replay"))
+        self.assertEqual(fresh.check(self.code(-1) + " c"), (None, "replay"))
+
+    def test_window_open_for_4h_then_relocks(self):
+        self.assertEqual(self.gate.check(self.code() + " a")[1], "unlocked")
+        self.clock.t += 4 * 3600 - 1
+        self.assertEqual(self.gate.check("still open"), ("still open", "open"))
+        self.clock.t += 1
+        self.assertEqual(self.gate.check("expired"), (None, "no_code"))
+        self.assertEqual(self.gate.check(self.code() + " again"), ("again", "unlocked"))
+
+    def test_inside_window_numeric_text_passes_and_fresh_code_is_spent(self):
+        self.assertEqual(self.gate.check(self.code() + " a")[1], "unlocked")
+        self.assertEqual(self.gate.check("123456 dollars"), ("123456 dollars", "open"))
+        self.clock.t += 30
+        nxt = self.code()
+        self.assertEqual(self.gate.check(nxt + " b"), ("b", "unlocked"))
+        self.assertEqual(json.loads(self.state.read_text())["last_counter"],
+                         int(self.clock.t // 30))
+
+    def test_corrupt_state_fails_closed(self):
+        self.state.parent.mkdir(parents=True, exist_ok=True)
+        for blob in (b"{not json", b"[]", b'{"last_counter": "9", "locked_day": "", '
+                     b'"locked_count": 0}', b'{"last_counter": 1}'):
+            self.state.write_bytes(blob)
+            self.assertEqual(self.new_gate().check(self.code() + " status"),
+                             (None, "state_error"), blob)
+            self.assertEqual(self.state.read_bytes(), blob)   # not silently reset
+
+    def test_unwritable_state_does_not_unlock(self):
+        gate = self.new_gate()
+
+        def refuse(st):
+            raise OSError("read-only")
+        gate._save = refuse
+        self.assertEqual(gate.check(self.code() + " status"), (None, "state_error"))
+
+    def test_lockout_threshold_logged_on_the_fourth(self):
+        with self.assertLogs(tc.log, level="WARNING") as cm:
+            for i in range(3):
+                self.gate.check("status")
+        self.assertFalse([r for r in cm.records if "TOTP lockout threshold" in r.getMessage()])
+        with self.assertLogs(tc.log, level="ERROR") as cm:
+            self.gate.check("status")
+        hits = [r for r in cm.records if "TOTP lockout threshold" in r.getMessage()]
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0].levelno, logging.ERROR)
+        st = json.loads(self.state.read_text())
+        self.assertEqual((st["locked_day"], st["locked_count"]),
+                         (tc._us_eastern_date(self.clock.t), 4))
+        # Persisted: a restart keeps counting from 4.
+        with self.assertLogs(tc.log, level="WARNING") as cm:
+            self.new_gate().check("status")
+        self.assertIn("5 today ET", "\n".join(r.getMessage() for r in cm.records))
+
+    def test_lockout_count_resets_next_et_day(self):
+        for _ in range(3):
+            self.gate.check("status")
+        self.clock.t += 86400
+        with self.assertLogs(tc.log, level="WARNING") as cm:
+            self.gate.check("status")
+        self.assertIn("1 today ET", "\n".join(r.getMessage() for r in cm.records))
+
+    def test_hard_lock_after_ten(self):
+        for _ in range(10):
+            self.gate.check("status")
+        self.assertEqual(self.gate.check(self.code() + " status"), (None, "hard_locked"))
+        self.clock.t += 86400                      # next ET day: codes work again
+        self.assertEqual(self.gate.check(self.code() + " status"), ("status", "unlocked"))
+
+    def test_logs_never_carry_code_or_text(self):
+        c = self.code()
+        with self.assertLogs(tc.log, level="INFO") as cm:
+            self.gate.check("secret-plan-zebra")
+            self.gate.check(c + " secret-plan-quokka")
+        blob = "\n".join(r.getMessage() for r in cm.records)
+        for s in (c, "zebra", "quokka"):
+            self.assertNotIn(s, blob)
+
+    def test_repr_never_shows_the_key(self):
+        self.assertNotIn(SEED, repr(self.gate))
+        self.assertNotIn(SEED_KEY.decode(), repr(self.gate))
+
+
+class TestShuAndTotpOverHttp(unittest.TestCase):
+    """End to end through the real listener: TOTP gate, F7 policy, start refusals."""
+
+    setUp = TestHttpChannel.setUp
+    tearDown = TestHttpChannel.tearDown
+    make_channel = TestHttpChannel.make_channel
+    token = TestHttpChannel.token
+    post = TestHttpChannel.post
+    messages = TestHttpChannel.messages
+    lines_with = TestHttpChannel.lines_with
+
+    def state_path(self):
+        return str(Path(_tmpdir(self)) / "totp-state.json")
+
+    def shu_channel(self, **over):
+        kw = dict(tenant_id=SHU, accept_refused_tenant=SHU, totp_seed=SEED,
+                  totp_state_path=self.state_path())
+        kw.update(over)
+        return self.make_channel(**kw)
+
+    @staticmethod
+    def shu_activity(**over):
+        a = activity(conversation={"conversationType": "personal", "tenantId": SHU,
+                                   "id": "a:1convid"},
+                     channelData={"tenant": {"id": SHU}})
+        a.update(over)
+        return a
+
+    def wait_messages(self, n):
+        self.assertTrue(wait_for(lambda: len(self.net.connector("message")) >= n))
+        time.sleep(0.05)
+        return self.messages()
+
+    # -- TOTP ----------------------------------------------------------------
+
+    def test_locked_never_reaches_handle(self):
+        ch = self.shu_channel()
+        self.post(self.shu_activity(text="status"), ch=ch)
+        msgs = self.wait_messages(1)
+        self.assertEqual([m["text"] for m in msgs], ["Locked."])
+        self.assertEqual(self.orch.calls, [])
+        self.assertEqual(self.net.connector("typing"), [])
+        self.assertEqual(ch.stats["totp_no_code"], 1)
+
+    def test_wrong_code_locked(self):
+        ch = self.shu_channel()
+        good = {code_at(time.time() + d) for d in (-30, 0, 30)}
+        wrong = next(c for c in ("000000", "111111", "222222", "333333") if c not in good)
+        self.post(self.shu_activity(text=wrong + " status"), ch=ch)
+        self.assertEqual([m["text"] for m in self.wait_messages(1)], ["Locked."])
+        self.assertEqual(self.orch.calls, [])
+
+    def test_valid_code_stripped_then_window_open(self):
+        ch = self.shu_channel()
+        c = code_at(time.time())
+        self.post(self.shu_activity(id="m1", text=f"{c} status"), ch=ch)
+        self.wait_messages(1)
+        self.post(self.shu_activity(id="m2", text="and the calendar"), ch=ch)
+        self.wait_messages(2)
+        self.assertEqual(self.orch.calls, [("status", "teams"), ("and the calendar", "teams")])
+        self.assertFalse(any(c in t for t, _ in self.orch.calls))
+
+    def test_code_only_message_unlocks_without_handle(self):
+        ch = self.shu_channel()
+        self.post(self.shu_activity(text=code_at(time.time())), ch=ch)
+        self.assertEqual([m["text"] for m in self.wait_messages(1)], [tc.UNLOCKED_REPLY])
+        self.assertEqual(self.orch.calls, [])
+
+    def test_replayed_code_after_restart_locked(self):
+        state = self.state_path()
+        c = code_at(time.time())
+        ch1 = self.shu_channel(totp_state_path=state)
+        self.post(self.shu_activity(id="r1", text=f"{c} status"), ch=ch1)
+        self.wait_messages(1)
+        ch1.stop()
+        ch2 = self.shu_channel(totp_state_path=state)     # restart: window gone, counter kept
+        self.post(self.shu_activity(id="r2", text=f"{c} status"), ch=ch2)
+        self.assertEqual(self.wait_messages(2)[-1]["text"], "Locked.")
+        self.assertEqual(self.orch.calls, [("status", "teams")])
+
+    def test_totp_optional_on_owned_tenant(self):
+        ch = self.make_channel(totp_seed=SEED, totp_state_path=self.state_path())
+        self.post(activity(text="status"), ch=ch)
+        self.assertEqual([m["text"] for m in self.wait_messages(1)], ["Locked."])
+        self.assertEqual(self.orch.calls, [])
+
+    # -- start refusals ----------------------------------------------------
+
+    def test_shu_without_seed_refuses_to_start(self):
+        ch = tc.TeamsChannel(app_id=APP_ID, app_password=APP_PASSWORD, tenant_id=SHU,
+                             allowed_aad_object_ids=[USER], orchestrator=self.orch, port=0,
+                             fetcher=self.net, scan_fn=self.scan, accept_refused_tenant=SHU)
+        self.assertIn(tc.TOTP_SEED_ENV, ch._refusal() or "")
+        self.assertFalse(ch.start())
+        ch.stop()
+
+    def test_invalid_seed_refuses_on_any_tenant(self):
+        for tenant, accept in ((TENANT, ""), (SHU, SHU)):
+            ch = tc.TeamsChannel(app_id=APP_ID, app_password=APP_PASSWORD, tenant_id=tenant,
+                                 allowed_aad_object_ids=[USER], orchestrator=self.orch, port=0,
+                                 fetcher=self.net, scan_fn=self.scan, accept_refused_tenant=accept,
+                                 totp_seed="NOT-BASE32-!!", totp_state_path=self.state_path())
+            self.assertIn("base32", ch._refusal() or "", tenant)
+            self.assertFalse(ch.start())
+            ch.stop()
+
+    def test_shu_with_seed_starts(self):
+        self.assertIsNone(self.shu_channel()._refusal())
+
+    def test_build_from_env_pops_and_uses_totp_seed(self):
+        os.environ["TFD_TEST_ID"] = APP_ID
+        os.environ["TFD_TEST_PW"] = APP_PASSWORD
+        os.environ[tc.TOTP_SEED_ENV] = SEED
+        os.environ[tc.ACCEPT_REFUSED_TENANT_ENV] = SHU
+        try:
+            self.assertEqual(TestHttpChannel.child_sees(tc.TOTP_SEED_ENV), repr(SEED))
+            ch = tc.build_from_env("TFD_TEST_ID", "TFD_TEST_PW", SHU, [USER], self.orch, port=0,
+                                   require_remote_floor=False, totp_state_path=self.state_path())
+            self.assertIsInstance(ch, tc.TeamsChannel)
+            self.assertIsNotNone(ch._totp)
+            self.assertIsNone(ch._refusal())
+            self.assertNotIn(tc.TOTP_SEED_ENV, os.environ)
+            self.assertEqual(TestHttpChannel.child_sees(tc.TOTP_SEED_ENV), "None")
+            # SHU opt-in without a seed: built, but refuses to start.
+            os.environ["TFD_TEST_ID"] = APP_ID
+            os.environ["TFD_TEST_PW"] = APP_PASSWORD
+            os.environ[tc.ACCEPT_REFUSED_TENANT_ENV] = SHU
+            ch2 = tc.build_from_env("TFD_TEST_ID", "TFD_TEST_PW", SHU, [USER], self.orch, port=0,
+                                    require_remote_floor=False)
+            self.assertFalse(ch2.start())
+            # Half-configured env: no channel, the seed is still removed.
+            os.environ[tc.TOTP_SEED_ENV] = SEED
+            self.assertIsNone(tc.build_from_env("TFD_TEST_ID", "TFD_TEST_PW", SHU, [USER],
+                                                self.orch))
+            self.assertNotIn(tc.TOTP_SEED_ENV, os.environ)
+        finally:
+            for k in ("TFD_TEST_ID", "TFD_TEST_PW", tc.TOTP_SEED_ENV,
+                      tc.ACCEPT_REFUSED_TENANT_ENV):
+                os.environ.pop(k, None)
+
+    # -- F7 over the wire ----------------------------------------------------
+
+    def unlocked_shu(self):
+        ch = self.shu_channel()
+        ch._totp._unlocked_until = time.time() + 3600   # TOTP is covered above
+        return ch
+
+    def test_shu_reply_masked_and_capped(self):
+        ch = self.unlocked_shu()
+        self.orch.reply = "Ping bob@example.com at 973-555-1234. " + "x" * 3000
+        self.post(self.shu_activity(text="status"), ch=ch)
+        text = self.wait_messages(1)[0]["text"]
+        self.assertEqual(len(text), 1200)
+        self.assertTrue(text.startswith("Ping [email] at [phone]. xxx"))
+        self.assertNotIn("bob@", "\n".join(self.scan.texts))
+        self.assertEqual(ch.stats["egress_clean"], 1)
+
+    def test_shu_interim_reply_also_screened(self):
+        ch = self.unlocked_shu()
+        self.orch.interim = "Calling 973-555-1234 now."
+        self.post(self.shu_activity(text="status"), ch=ch)
+        texts = [m["text"] for m in self.wait_messages(2)]
+        self.assertEqual(texts[0], "Calling [phone] now.")
+
+    def test_shu_withholds_host_path(self):
+        ch = self.unlocked_shu()
+        self.orch.reply = "saved to C:\\Users\\lionelke\\x"
+        self.scan.by_text = {"Users": SimpleNamespace(ok=False, degraded=False, disabled=False,
+                                                      findings=[{"rule": "host.winpath"}])}
+        self.post(self.shu_activity(text="status"), ch=ch)
+        self.assertEqual(self.wait_messages(1)[0]["text"], tc.WITHHELD_REFUSED_TENANT)
+        self.assertFalse(any(b"lionelke" in (c.body or b"") for c in self.net.connector()))
+
+    def test_shu_guard_disabled_withholds_but_owned_sends(self):
+        off = SimpleNamespace(ok=True, findings=[], warnings=[], degraded=False, disabled=True)
+        self.scan.verdict = off
+        ch = self.unlocked_shu()
+        self.post(self.shu_activity(text="status"), ch=ch)
+        self.assertEqual(self.wait_messages(1)[0]["text"], tc.WITHHELD_GUARD_DOWN)
+        self.post(activity(id="owned-1", text="status"))            # self.ch: owned tenant
+        self.assertEqual(self.wait_messages(2)[-1]["text"], "All green, sir.")
+
+    def test_owned_tenant_path_unchanged(self):
+        # No mask, 4000 cap, PII sent as-is, host path not withheld: the owned path.
+        self.orch.reply = "Ping bob@example.com at 973-555-1234 in C:\\Users\\lionelke. " + "x" * 5000
+        self.scan.by_text = {"bob@": SimpleNamespace(
+            ok=False, degraded=False, disabled=False,
+            findings=[{"rule": "pii.email"}, {"rule": "host.winpath"}, {"rule": "pii.card"}])}
+        self.post(activity(text="status"))
+        text = self.wait_messages(1)[0]["text"]
+        self.assertEqual(len(text), 4000)
+        self.assertTrue(text.startswith("Ping bob@example.com at 973-555-1234 in C:\\Users"))
+        self.assertIsNone(self.ch._totp)
+        self.assertFalse(self.ch._override_active)
+
+
+class TestTotpEnroll(unittest.TestCase):
+    SCRIPT = HERE.parent / "totp_enroll.py"
+
+    def load(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("tfd_totp_enroll", self.SCRIPT)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_same_math_as_the_channel(self):
+        mod = self.load()
+        for t in (59, 1234567890, T0, time.time()):
+            self.assertEqual(mod.totp_now(SEED_KEY, t), tc.totp_code(SEED_KEY, int(t // 30)))
+
+    def test_cli_prints_seed_uri_env_line_and_writes_nothing(self):
+        import subprocess
+        import urllib.parse
+        work = _tmpdir(self)
+        root = HERE.parent
+
+        def snapshot():
+            return {(str(p), p.stat().st_size, p.stat().st_mtime_ns)
+                    for p in root.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
+        before = snapshot()
+        out = subprocess.run([sys.executable, "-I", "-B", str(self.SCRIPT)], cwd=work,
+                             capture_output=True, text=True, timeout=60)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(os.listdir(work), [])
+        self.assertEqual(snapshot(), before)
+        lines = out.stdout.splitlines()
+        env_line = next(ln.strip() for ln in lines if ln.strip().startswith(tc.TOTP_SEED_ENV + "="))
+        seed = env_line.split("=", 1)[1]
+        key = tc.decode_totp_seed(seed)
+        self.assertIsNotNone(key)
+        self.assertEqual(len(key), 20)
+        uri = next(ln.strip() for ln in lines if ln.strip().startswith("otpauth://"))
+        parts = urllib.parse.urlsplit(uri)
+        q = dict(urllib.parse.parse_qsl(parts.query))
+        self.assertEqual((parts.scheme, parts.netloc), ("otpauth", "totp"))
+        self.assertEqual((q["secret"], q["algorithm"], q["digits"], q["period"]),
+                         (seed, "SHA1", "6", "30"))
+        now_line = next(ln for ln in lines if ln.startswith("Current code"))
+        t = time.time()
+        self.assertIn(now_line.rsplit(" ", 1)[1],
+                      {tc.totp_code(key, int(t // 30) + d) for d in (-1, 0)})
+        # The seed went to stdout only: no file anywhere under the build folder holds it.
+        for p in root.rglob("*"):
+            if p.is_file():
+                self.assertNotIn(seed.encode(), p.read_bytes(), p)
+        # Two runs, two different seeds.
+        again = subprocess.run([sys.executable, "-I", "-B", str(self.SCRIPT)], cwd=work,
+                               capture_output=True, text=True, timeout=60)
+        self.assertNotIn(seed, again.stdout)
 
 
 if __name__ == "__main__":

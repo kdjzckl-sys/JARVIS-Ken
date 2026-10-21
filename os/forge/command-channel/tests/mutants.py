@@ -195,11 +195,12 @@ MUTANTS = [
 
 
 def run_suite(src: Path) -> tuple[int, float, str]:
-    env = dict(os.environ, CC_SRC=str(src))
+    env = dict(os.environ, CC_SRC=str(src), PYTHONIOENCODING="utf-8")
     t = time.monotonic()
     try:
         p = subprocess.run([sys.executable, "-I", "-B", "-m", "unittest", "discover", "-s", str(HERE)],
-                           env=env, capture_output=True, text=True, timeout=TIMEOUT_S, cwd=str(CC))
+                           env=env, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           timeout=TIMEOUT_S, cwd=str(CC))
         tail = (p.stderr or "").strip().splitlines()[-1:] or [""]
         return p.returncode, time.monotonic() - t, tail[0]
     except subprocess.TimeoutExpired:

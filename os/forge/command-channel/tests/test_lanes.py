@@ -89,6 +89,12 @@ class TestCheck(Base):
             killed, why = lanes.is_killed("linkedin-exec")
         self.assertTrue(killed)
 
+    def test_corrupt_lane_config_refuses_not_raises(self):
+        (self.state() / "lanes" / "config.json").write_text("{not json", "utf-8")
+        ch = lanes.check("autoreply-email")
+        self.assertFalse(ch.allowed)
+        self.assertIn("lane state error", ch.reasons[0])
+
     def test_kill_file_with_garbage_still_kills(self):
         p = lanes.kill_path("autoreply-teams")
         p.write_bytes(b"\x00\xff garbage")

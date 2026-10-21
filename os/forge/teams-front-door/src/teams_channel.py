@@ -58,21 +58,43 @@ reject / drop / handler-error log line throttled to one per window.
 Limits (v1): reply-only (no proactive messages / broadcast), text only
 (attachments and cards are dropped), converse mode refuses over text as on
 every other text channel.
+
+SHU fix pass (ultron 2026-10-21, os/forge/audits/2026-10-21-remote-floor-and-shu.md):
+
+  F6  remote_floor_present() checks the availability allowlist, the PowerShell /
+      SendMessage denies, the capture quarantine and app_bridge's remote
+      allowlist, not just the old constants. Fails closed on anything missing.
+  F7  Only when the refused-tenant override matched (SHU): replies are folded,
+      email/phone/address masked, capped at 1,200 chars, re-scanned (any pii.*
+      left withholds), and withheld on secret.* / pii.ssn / pii.card / host.*.
+      The owned-tenant path is unchanged.
+  #1  TOTP step-up (RFC 6238, stdlib): with a seed set, the first message of each
+      4 h window must start with a fresh 6-digit code. Used counters are
+      persisted outside the repo, so a code copied out of eDiscovery is dead.
+      Without one the reply is exactly "Locked." and the orchestrator never sees
+      the message. Mandatory on the override; optional on an owned tenant.
 """
 from __future__ import annotations
 
+import base64
 import collections
+import datetime as _dt
+import hashlib
+import hmac
 import html
 import json
 import logging
+import os
 import re
 import socket
+import struct
 import sys
 import threading
 import time
 import unicodedata
 import urllib.parse
 from dataclasses import dataclass
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import TYPE_CHECKING, Callable, Iterable, Optional, Tuple
 
@@ -117,6 +139,29 @@ REFUSED_TENANT_IDS = frozenset({"51f07c22-53b7-44df-b97c-a13261d71075"})
 # tenant by accident. Unset = refused, exactly as before.
 ACCEPT_REFUSED_TENANT_ENV = "JARVIS_TEAMS_ACCEPT_REFUSED_TENANT"
 
+# F7 (ultron P2-4): reply policy on the refused tenant only. Every reply sits in
+# a third party's eDiscovery that Kenneth can't purge.
+REFUSED_TENANT_MAX_REPLY_CHARS = 1200
+REFUSED_TENANT_WITHHOLD = ("secret.", "pii.ssn", "pii.card", "host.")
+REFUSED_TENANT_MASK = {
+    "pii.email": "[email]",
+    "pii.phone.nanp": "[phone]",
+    "pii.phone.intl": "[phone]",
+    "pii.address": "[address]",
+}
+
+# TOTP step-up (ultron SHU compensating control #1): the one factor an SHU admin
+# can't reset.
+TOTP_SEED_ENV = "JARVIS_TEAMS_TOTP_SEED"
+TOTP_STEP_S = 30
+TOTP_DIGITS = 6
+TOTP_SKEW_STEPS = 1
+TOTP_MIN_KEY_BYTES = 16                 # RFC 4226 s4: >= 128 bits
+TOTP_WINDOW_S = 4 * 3600
+TOTP_ALERT_AT = 4                       # kill condition: more than 3 Locked in an ET day
+TOTP_HARD_LOCK_AT = 10                  # then stop verifying until the next ET day
+TOTP_STATE_FILENAME = "totp-state.json"
+
 WITHHELD_CREDENTIAL = "Reply withheld: it contained a credential pattern. Check the box."
 WITHHELD_GUARD_DOWN = (
     "Reply withheld: the egress guard could not run, so the reply was not "
@@ -125,6 +170,14 @@ WITHHELD_GUARD_DOWN = (
 TEXT_ONLY_REPLY = "Text only over Teams for now. Attachments and cards are ignored."
 ERROR_REPLY = "Tripped on that one. Check the log."
 _TRUNCATION_NOTE = "\n[cut at 4000 chars; the full answer is on the box]"
+WITHHELD_REFUSED_TENANT = (
+    "Reply withheld: it carried a credential, SSN, card number or host path, which "
+    "never goes to this tenant. Check the box."
+)
+WITHHELD_PII_SURVIVED = "Reply withheld: personal data survived masking. Check the box."
+_REFUSED_TENANT_TRUNCATION_NOTE = "\n[cut at 1200 chars; the full answer is on the box]"
+LOCKED_REPLY = "Locked."
+UNLOCKED_REPLY = "Unlocked for 4 h."
 
 ScanFn = Callable[[str], object]
 
@@ -230,6 +283,286 @@ def _cap_reply(text: str) -> str:
     if len(text) <= MAX_REPLY_CHARS:
         return text
     return text[: MAX_REPLY_CHARS - len(_TRUNCATION_NOTE)] + _TRUNCATION_NOTE
+
+
+# -- F7: refused-tenant reply policy -------------------------------------------
+# The PII regexes mirror bin/revolver/lib/guard.mjs (rules pii.email,
+# pii.phone.nanp, pii.phone.intl, pii.ssn, pii.address, pii.card). re.ASCII makes
+# \b \d \s ASCII-only, matching JavaScript. The fold mirrors guard.mjs normalize()
+# (NFKC, drop zero-width/bidi/soft-hyphen, fold Unicode dashes to '-'). The
+# guard's other views (deconfused, url-decoded, base64) are not reproduced here
+# on purpose: the guard re-scans the masked text, and any pii.* it still finds
+# withholds the reply.
+_ZERO_WIDTH_RE = re.compile("[​-‏‪-‮⁦-⁩﻿­]")
+_DASHES_RE = re.compile("[‐-―−]")
+_PII_RES = {
+    "pii.email": re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b", re.ASCII),
+    "pii.phone.intl": re.compile(r"\+(?:[2-9]\d{0,2})[\s.-]?\d[\d\s.-]{7,14}\d", re.ASCII),
+    "pii.phone.nanp": re.compile(
+        r"(?:\+?1[\s.-]?)?\(?\b[2-9]\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b", re.ASCII),
+    "pii.ssn": re.compile(r"\b\d{3}-\d{2}-\d{4}\b", re.ASCII),
+    "pii.address": re.compile(
+        r"\b\d{1,6}\s+[A-Z][A-Za-z.'-]+(?:\s+[A-Z][A-Za-z.'-]+)*\s+"
+        r"(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Dr|Drive|Ln|Lane|Way|Ct|Court|Pl|Place|Pkwy|Hwy)"
+        r"\b\.?", re.ASCII),
+    "pii.card": re.compile(r"\b(?:\d[ -]?){13,19}\b", re.ASCII),
+}
+# Masking order: email first (an address can hold digits a phone rule would
+# eat), the international phone before NANP (the longer form wins), then streets.
+_MASK_ORDER = ("pii.email", "pii.phone.intl", "pii.phone.nanp", "pii.address")
+
+
+def _fold(text: str) -> str:
+    try:
+        t = unicodedata.normalize("NFKC", text)
+    except Exception:  # noqa: BLE001 - mirror guard.mjs: fall back to the raw text
+        t = text
+    return _DASHES_RE.sub("-", _ZERO_WIDTH_RE.sub("", t))
+
+
+def mask_pii(text: str) -> str:
+    """Replace email / phone / street address with a placeholder (REFUSED_TENANT_MASK)."""
+    t = text
+    for rule in _MASK_ORDER:
+        t = _PII_RES[rule].sub(REFUSED_TENANT_MASK[rule], t)
+    return t
+
+
+def pii_rescan(text: str) -> list:
+    """Every pii.* rule id that still fires on `text` (empty = clean)."""
+    return [rule for rule, rx in _PII_RES.items() if rx.search(text)]
+
+
+def _cap_refused_tenant(text: str) -> str:
+    if len(text) <= REFUSED_TENANT_MAX_REPLY_CHARS:
+        return text
+    keep = REFUSED_TENANT_MAX_REPLY_CHARS - len(_REFUSED_TENANT_TRUNCATION_NOTE)
+    return text[:keep] + _REFUSED_TENANT_TRUNCATION_NOTE
+
+
+def screen_reply_refused_tenant(text: str, scan_fn: ScanFn) -> Tuple[str, str]:
+    """F7. Return (text_to_send, outcome) for a tenant Kenneth doesn't control.
+
+    fold -> mask email/phone/address -> cap 1,200 -> local re-scan -> egress guard.
+    Withholds (fail closed) when:
+      - any pii.* still fires after masking, locally or in the guard ("pii");
+      - the guard finds secret.* ("credential");
+      - the guard finds pii.ssn / pii.card / host.* ("withheld_class");
+      - the guard can't run, errors, or is switched off ("degraded"). Unlike
+        the owned-tenant path, JARVIS_EGRESS_GUARD=off does NOT send unscreened
+        here: the mask is a control Kenneth relies on for this tenant, and a
+        global kill switch must not silently remove it.
+    identity.* findings are ignored, as on the owned path (they would withhold
+    every reply).
+    """
+    try:
+        t = _cap_refused_tenant(mask_pii(_fold(text)))
+    except Exception:  # noqa: BLE001 - a mask that throws is a mask that did not run
+        log.error("teams refused-tenant mask raised; withholding reply.")
+        return WITHHELD_GUARD_DOWN, "degraded"
+    left = pii_rescan(t)
+    if any(r.startswith(p) for r in left for p in REFUSED_TENANT_WITHHOLD):
+        return WITHHELD_REFUSED_TENANT, "withheld_class"   # SSN / card: never masked
+    if left:
+        return WITHHELD_PII_SURVIVED, "pii"
+    try:
+        v = scan_fn(t)
+    except Exception:  # noqa: BLE001
+        log.error("teams egress screen raised; withholding reply.")
+        return WITHHELD_GUARD_DOWN, "degraded"
+    if getattr(v, "disabled", False) or getattr(v, "degraded", False):
+        return WITHHELD_GUARD_DOWN, "degraded"
+    findings = getattr(v, "findings", None) or []
+    rules = [str(f.get("rule", "")) for f in findings if isinstance(f, dict)]
+    if any(r.startswith("secret.") for r in rules):
+        return WITHHELD_CREDENTIAL, "credential"
+    if any(r.startswith(p) for r in rules for p in REFUSED_TENANT_WITHHOLD):
+        return WITHHELD_REFUSED_TENANT, "withheld_class"
+    if any(r.startswith("guard.") for r in rules):
+        return WITHHELD_GUARD_DOWN, "degraded"
+    if any(r.startswith("pii.") for r in rules):
+        return WITHHELD_PII_SURVIVED, "pii"
+    if not getattr(v, "ok", True) and not rules:
+        return WITHHELD_GUARD_DOWN, "degraded"
+    return t, "clean"
+
+
+# -- TOTP step-up (RFC 6238 over RFC 4226, HMAC-SHA1) --------------------------
+
+_CODE_RE = re.compile(r"([0-9]{6})(?:[ \t\n]+(.*))?\Z", re.DOTALL)
+
+
+def decode_totp_seed(seed: str) -> Optional[bytes]:
+    """Base32 seed (spaces / hyphens / lowercase / missing padding tolerated) -> key.
+
+    None if it isn't base32 or is shorter than TOTP_MIN_KEY_BYTES."""
+    s = re.sub(r"[\s-]", "", seed or "").upper().rstrip("=")
+    if not s or not re.fullmatch(r"[A-Z2-7]+", s):
+        return None
+    try:
+        key = base64.b32decode(s + "=" * (-len(s) % 8))
+    except (ValueError, TypeError):
+        return None
+    return key if len(key) >= TOTP_MIN_KEY_BYTES else None
+
+
+def totp_code(key: bytes, counter: int, digits: int = TOTP_DIGITS) -> str:
+    """HOTP(key, counter) with dynamic truncation (RFC 4226 s5.3)."""
+    mac = hmac.new(key, struct.pack(">Q", counter), hashlib.sha1).digest()
+    off = mac[-1] & 0x0F
+    value = struct.unpack(">I", mac[off:off + 4])[0] & 0x7FFFFFFF
+    return str(value % (10 ** digits)).zfill(digits)
+
+
+def _us_eastern_date(epoch: float) -> str:
+    """ET calendar date for the lockout counter. US rule since 2007: EDT from the
+    second Sunday of March 02:00 EST (07:00 UTC) to the first Sunday of November
+    02:00 EDT (06:00 UTC). No tzdata dependency (the venv may not have it)."""
+    utc = _dt.datetime.fromtimestamp(epoch, tz=_dt.timezone.utc)
+    y = utc.year
+    mar_first_sun = 1 + (6 - _dt.date(y, 3, 1).weekday()) % 7
+    nov_first_sun = 1 + (6 - _dt.date(y, 11, 1).weekday()) % 7
+    dst_start = _dt.datetime(y, 3, mar_first_sun + 7, 7, tzinfo=_dt.timezone.utc)
+    dst_end = _dt.datetime(y, 11, nov_first_sun, 6, tzinfo=_dt.timezone.utc)
+    offset = -4 if dst_start <= utc < dst_end else -5
+    return (utc + _dt.timedelta(hours=offset)).date().isoformat()
+
+
+def default_totp_state_path() -> Path:
+    """%LOCALAPPDATA%\\jarvis\\teams\\totp-state.json: outside every repo."""
+    base = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
+    return Path(base) / "jarvis" / "teams" / TOTP_STATE_FILENAME
+
+
+class _TotpStateError(Exception):
+    pass
+
+
+class TotpGate:
+    """Step-up gate in front of Orchestrator.handle().
+
+    check(text) -> (text_to_forward | None, outcome). None means reply LOCKED_REPLY
+    and forward nothing. Outcomes: open (inside an unlocked window), unlocked
+    (a fresh code opened or renewed the window; the code is stripped),
+    no_code / bad_code / replay / state_error / hard_locked (all Locked).
+
+    Single use: the highest accepted counter is persisted BEFORE the window opens,
+    and only a strictly higher counter is accepted after it. A code read out of
+    SHU eDiscovery is therefore already spent. A state file that exists but can't
+    be read fails closed (Locked) instead of resetting the replay floor.
+    The unlock window lives in memory only, so a restart re-locks.
+    """
+
+    def __init__(self, key: bytes, state_path: Path, clock: Callable[[], float],
+                 window_s: float = TOTP_WINDOW_S) -> None:
+        self.__key = bytes(key)
+        self.state_path = Path(state_path)
+        self._clock = clock
+        self._window_s = float(window_s)
+        self._unlocked_until = 0.0
+        self._lock = threading.Lock()
+
+    def __repr__(self) -> str:
+        return f"TotpGate(state={self.state_path})"
+
+    # -- state ---------------------------------------------------------------
+
+    def _load(self) -> dict:
+        try:
+            raw = self.state_path.read_bytes()
+        except FileNotFoundError:
+            return {"last_counter": -1, "locked_day": "", "locked_count": 0}
+        except OSError as e:
+            raise _TotpStateError(type(e).__name__) from None
+        try:
+            st = json.loads(raw.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            raise _TotpStateError("corrupt") from None
+        if (not isinstance(st, dict)
+                or type(st.get("last_counter")) is not int
+                or not isinstance(st.get("locked_day"), str)
+                or type(st.get("locked_count")) is not int or st["locked_count"] < 0):
+            raise _TotpStateError("malformed")
+        return st
+
+    def _save(self, st: dict) -> None:
+        self.state_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.state_path.with_name(self.state_path.name + ".tmp")
+        tmp.write_text(json.dumps(st, sort_keys=True), encoding="utf-8")
+        os.replace(tmp, self.state_path)
+
+    # -- verification ----------------------------------------------------------
+
+    def _matching_counter(self, code: str, now: float) -> Optional[int]:
+        t = int(now // TOTP_STEP_S)
+        hit = None
+        for c in range(t - TOTP_SKEW_STEPS, t + TOTP_SKEW_STEPS + 1):
+            if c >= 0 and hmac.compare_digest(totp_code(self.__key, c), code):
+                hit = c  # ascending, so the highest match wins
+        return hit
+
+    def _locked(self, st: Optional[dict], outcome: str, now: float) -> Tuple[None, str]:
+        day = _us_eastern_date(now)
+        n = 0
+        if st is not None:
+            if st.get("locked_day") != day:
+                st["locked_day"], st["locked_count"] = day, 0
+            st["locked_count"] += 1
+            n = st["locked_count"]
+            try:
+                self._save(st)
+            except OSError:
+                log.error("Teams TOTP: could not persist the Locked count.")
+        log.warning("Teams TOTP: Locked (%s; %d today ET).", outcome, n)
+        if n == TOTP_ALERT_AT:
+            log.error(
+                "TOTP lockout threshold: %d Locked refusals today (ET). Kill condition: "
+                "someone else may hold the Teams identity. Run `tailscale funnel "
+                "--https=8443 off`, set teams.enabled false, rotate the bot secret and "
+                "the TOTP seed.", n)
+        if n == TOTP_HARD_LOCK_AT:
+            log.error("TOTP hard lock: %d Locked refusals today (ET); no code is accepted "
+                      "until the next ET day.", n)
+        return None, outcome
+
+    def check(self, text: str) -> Tuple[Optional[str], str]:
+        with self._lock:
+            now = self._clock()
+            try:
+                st = self._load()
+            except _TotpStateError as e:
+                log.error("Teams TOTP: state file unreadable (%s); failing closed. Fix or "
+                          "remove %s on the box.", e, self.state_path)
+                return self._locked(None, "state_error", now)
+            m = _CODE_RE.match(text or "")
+            unlocked = now < self._unlocked_until
+            hard = (st["locked_day"] == _us_eastern_date(now)
+                    and st["locked_count"] >= TOTP_HARD_LOCK_AT)
+            if hard and not unlocked:
+                return self._locked(st, "hard_locked", now)
+            counter = self._matching_counter(m.group(1), now) if m else None
+            fresh = counter is not None and counter > st["last_counter"]
+            if unlocked and not fresh:
+                return text, "open"   # a numeric message that isn't a fresh code passes as text
+            if not unlocked:
+                if m is None:
+                    return self._locked(st, "no_code", now)
+                if counter is None:
+                    return self._locked(st, "bad_code", now)
+                if not fresh:
+                    return self._locked(st, "replay", now)
+            st["last_counter"] = counter
+            try:
+                self._save(st)  # spend the code BEFORE opening the window
+            except OSError as e:
+                log.error("Teams TOTP: could not persist the used counter (%s); failing "
+                          "closed.", type(e).__name__)
+                if unlocked:
+                    return text, "open"
+                return self._locked(None, "state_error", now)
+            self._unlocked_until = now + self._window_s
+            log.info("Teams TOTP: unlocked for %d h.", int(self._window_s // 3600))
+            return (m.group(2) or "").strip(), "unlocked"
 
 
 # ---------------------------------------------------------------------------
@@ -404,11 +737,35 @@ class TeamsChannel:
         request_deadline_s: float = REQUEST_DEADLINE_S,
         read_timeout_s: float = SOCKET_TIMEOUT_S,
         accept_refused_tenant: str = "",
+        totp_seed: str = "",
+        totp_state_path: Optional[str] = None,
     ) -> None:
         self.app_id = (app_id or "").strip()
         self._tenant_raw_key = _tenant_key(tenant_id)
         self.tenant_id = normalize_guid(tenant_id)
         self._accept_refused = normalize_guid(accept_refused_tenant or "")
+        self._refused_tenant = (self._tenant_raw_key in REFUSED_TENANT_IDS
+                                or self.tenant_id in REFUSED_TENANT_IDS)
+        # F7 + TOTP-mandatory switch: true only when a refused tenant is accepted by
+        # the exact-GUID opt-in. False on every owned tenant.
+        self._override_active = bool(
+            self._refused_tenant and self._accept_refused and self.tenant_id
+            and self._accept_refused == self.tenant_id
+        )
+        seed = (totp_seed or "").strip()
+        self._totp_seed_invalid = False
+        self._totp: Optional[TotpGate] = None
+        if seed:
+            key = decode_totp_seed(seed)
+            if key is None:
+                self._totp_seed_invalid = True
+            else:
+                self._totp = TotpGate(
+                    key, Path(totp_state_path) if totp_state_path else default_totp_state_path(),
+                    clock,
+                )
+            del key
+        del seed
         self.allowed = frozenset(
             g for g in (normalize_guid(str(x)) for x in (allowed_aad_object_ids or [])) if g
         )
@@ -460,16 +817,18 @@ class TeamsChannel:
     # ------------------------------------------------------------------
 
     def _refusal(self) -> Optional[str]:
-        if self._tenant_raw_key in REFUSED_TENANT_IDS or self.tenant_id in REFUSED_TENANT_IDS:
-            overridden = (
-                bool(self._accept_refused)
-                and self.tenant_id
-                and self._accept_refused == self.tenant_id
-            )
-            if not overridden:
-                return ("teams.tenant_id is the Seton Hall tenant; refused (its admins can "
-                        "reset the account, and eDiscovery would hold the replies). Use a "
-                        f"tenant you own, or set {ACCEPT_REFUSED_TENANT_ENV} to this exact GUID")
+        if self._refused_tenant and not self._override_active:
+            return ("teams.tenant_id is the Seton Hall tenant; refused (its admins can "
+                    "reset the account, and eDiscovery would hold the replies). Use a "
+                    f"tenant you own, or set {ACCEPT_REFUSED_TENANT_ENV} to this exact GUID")
+        if self._totp_seed_invalid:
+            return (f"{TOTP_SEED_ENV} is set but is not base32 of at least "
+                    f"{TOTP_MIN_KEY_BYTES} bytes; refusing rather than running without "
+                    "the step-up")
+        if self._override_active and self._totp is None:
+            return (f"the refused-tenant override is on but {TOTP_SEED_ENV} is not set; "
+                    "this tenant requires the TOTP step-up (run "
+                    "os/forge/teams-front-door/totp_enroll.py)")
         if self.host not in _LOOPBACK:
             return f"refusing non-loopback bind {self.host!r}; keep teams.host on 127.0.0.1"
         if not self.app_id or self._auth is None:
@@ -823,19 +1182,32 @@ class TeamsChannel:
                 log.exception("Teams responder send failed.")
 
         def work() -> None:
-            if not job.text:
+            text = job.text
+            if self._totp is not None:
+                # Step-up first: a Locked message never reaches the orchestrator,
+                # never gets a typing indicator, and is logged without its text.
+                forwarded, outcome = self._totp.check(text)
+                self._count("totp_" + outcome)
+                if forwarded is None:
+                    self._send_text(job, LOCKED_REPLY)
+                    return
+                text = forwarded
+                if not text and outcome == "unlocked":
+                    self._send_text(job, UNLOCKED_REPLY)
+                    return
+            if not text:
                 if job.has_attachments:
                     self._send_text(job, TEXT_ONLY_REPLY)
                 else:
                     self._count("drop_empty_text")
                 return
-            log.info("teams <- (%d chars)", len(job.text))
+            log.info("teams <- (%d chars)", len(text))
             self._post_activity(job, {"type": "typing"})
             try:
                 # "teams", not "text": lets the orchestrator apply a remote-channel
                 # floor (ultron P1-1). Every orchestrator check today is == / != "voice".
                 result = self.orchestrator.handle(
-                    job.text, channel="teams", text_responder=responder,
+                    text, channel="teams", text_responder=responder,
                 )
             except Exception:
                 log.exception("Orchestrator failed on Teams message.")
@@ -852,13 +1224,20 @@ class TeamsChannel:
     # ------------------------------------------------------------------
 
     def _send_text(self, job: _Job, text: str) -> bool:
-        capped = _cap_reply(text)
-        to_send, outcome = screen_reply(capped, self._scan)
+        if self._override_active:
+            to_send, outcome = screen_reply_refused_tenant(text, self._scan)
+        else:
+            capped = _cap_reply(text)
+            to_send, outcome = screen_reply(capped, self._scan)
         self._count("egress_" + outcome)
         if outcome == "credential":
             log.error("Teams reply withheld: egress guard found a credential pattern.")
         elif outcome == "degraded":
             log.error("Teams reply withheld: egress guard degraded or unavailable.")
+        elif outcome == "withheld_class":
+            log.error("Teams reply withheld: SSN, card or host path on the refused tenant.")
+        elif outcome == "pii":
+            log.error("Teams reply withheld: PII survived masking on the refused tenant.")
         ok = self._post_activity(job, {
             "type": "message",
             "text": to_send,
@@ -925,21 +1304,64 @@ def _format_reply(result) -> Optional[str]:
     return None
 
 
+REMOTE_BUILTIN_TOOLS_EXPECTED = "Read,Grep,Glob,WebSearch"
+REMOTE_DENY_REQUIRED = ("Bash", "WebFetch", "PowerShell", "SendMessage")
+
+
 def remote_floor_present(orchestrator: object) -> bool:
-    """True only if the orchestrator's module classifies 'teams' as remote and
-    'voice' as local, i.e. os/forge/remote-floor is applied. Fails closed."""
+    """True only if os/forge/remote-floor (with ultron's F1-F3) is applied to the
+    orchestrator this channel feeds. Fails closed on anything missing or odd.
+
+    On the orchestrator's module:
+      - _is_remote("teams") is True and _is_remote("voice") is False;
+      - _REMOTE_AGENT_TOOLS is a string without Bash;
+      - _REMOTE_BUILTIN_TOOLS == "Read,Grep,Glob,WebSearch" (F1, the --tools
+        availability allowlist that removes tools a CLI upgrade adds);
+      - _REMOTE_DENY is a tuple/list/set holding Bash, WebFetch, PowerShell and
+        SendMessage (a string would turn `in` into a substring test);
+      - _REMOTE_CAPTURE_PATH is a non-empty string (F3, capture quarantine).
+    On the sibling module <package>.app_bridge:
+      - _REMOTE_READONLY_TOOLS is a non-empty collection of strings (F2).
+
+    This checks markers, not behaviour. ANVIL's live probe (os/forge/remote-floor)
+    checks what the CLI actually exposes.
+    """
+    import importlib
     import sys as _sys
-    mod = _sys.modules.get(type(orchestrator).__module__)
-    fn = getattr(mod, "_is_remote", None)
-    tools = getattr(mod, "_REMOTE_AGENT_TOOLS", "")
-    deny = getattr(mod, "_REMOTE_DENY", ())
     try:
-        return (
-            callable(fn) and fn("teams") is True and fn("voice") is False
-            and isinstance(tools, str) and "Bash" not in tools.split()
-            and "Bash" in deny and "WebFetch" in deny
+        modname = type(orchestrator).__module__
+        mod = _sys.modules.get(modname)
+        if mod is None:
+            return False
+        fn = getattr(mod, "_is_remote", None)
+        if not (callable(fn) and fn("teams") is True and fn("voice") is False):
+            return False
+        tools = getattr(mod, "_REMOTE_AGENT_TOOLS", "")
+        if not (isinstance(tools, str) and "Bash" not in tools.split()):
+            return False
+        builtin = getattr(mod, "_REMOTE_BUILTIN_TOOLS", None)
+        if not (isinstance(builtin, str) and builtin == REMOTE_BUILTIN_TOOLS_EXPECTED):
+            return False
+        deny = getattr(mod, "_REMOTE_DENY", None)
+        if not isinstance(deny, (tuple, list, frozenset, set)):
+            return False
+        if not all(name in deny for name in REMOTE_DENY_REQUIRED):
+            return False
+        capture = getattr(mod, "_REMOTE_CAPTURE_PATH", None)
+        if not (isinstance(capture, str) and capture.strip()):
+            return False
+        pkg = getattr(mod, "__package__", None) or modname.rpartition(".")[0]
+        if not pkg:
+            return False
+        bridge_name = pkg + ".app_bridge"
+        bridge = _sys.modules.get(bridge_name) or importlib.import_module(bridge_name)
+        ro = getattr(bridge, "_REMOTE_READONLY_TOOLS", None)
+        return bool(
+            isinstance(ro, (tuple, list, frozenset))
+            and len(ro) > 0
+            and all(isinstance(t, str) and t for t in ro)
         )
-    except Exception:
+    except Exception:  # noqa: BLE001 - any surprise means "not proven present"
         return False
 
 
@@ -955,23 +1377,28 @@ def build_from_env(
     port: int = DEFAULT_PORT,
     path: str = DEFAULT_PATH,
     require_remote_floor: bool = True,
+    totp_state_path: Optional[str] = None,
 ) -> Optional[TeamsChannel]:
     """Return a TeamsChannel if the bot credentials are in env; else None.
 
-    Both variables are popped from os.environ once read (ultron P2-3): every
-    agent and app_bridge child is spawned with the daemon's environment, and an
-    injected agent that can run `env` must not get the bot secret. Nothing else
-    reads them; a restart re-reads .env.
+    The bot id + secret, the refused-tenant opt-in and the TOTP seed are all
+    popped from os.environ once read, on every path (ultron P2-3): every agent
+    and app_bridge child is spawned with the daemon's environment, and an
+    injected agent that can run `env` must not get the bot secret or the seed.
+    Nothing else reads them; a restart re-reads .env.
+
+    TOTP: a seed in JARVIS_TEAMS_TOTP_SEED turns the step-up on. On the refused
+    tenant (override active) the channel refuses to start without one.
 
     Interlock (P1-1): the channel is not built unless the orchestrator it feeds
     carries the remote-channel capability floor (os/forge/remote-floor). A Teams
     message must never reach agent dispatch with Bash. Tests that use a stub
     orchestrator pass require_remote_floor=False.
     """
-    import os
     app_id = (os.environ.pop(app_id_env, None) or "").strip()
     password = (os.environ.pop(app_password_env, None) or "").strip()
     accept_refused = (os.environ.pop(ACCEPT_REFUSED_TENANT_ENV, None) or "").strip()
+    totp_seed = (os.environ.pop(TOTP_SEED_ENV, None) or "").strip()
     if not app_id or not password:
         log.warning(
             "Teams enabled but %s / %s not both set in env; channel not built.",
@@ -989,8 +1416,12 @@ def build_from_env(
             "Teams: %s is set; a refused tenant is accepted if it matches teams.tenant_id "
             "exactly (Kenneth override 2026-10-21).", ACCEPT_REFUSED_TENANT_ENV,
         )
+    if totp_seed:
+        log.info("Teams: TOTP step-up on (%s set).", TOTP_SEED_ENV)
     return TeamsChannel(
         accept_refused_tenant=accept_refused,
+        totp_seed=totp_seed,
+        totp_state_path=totp_state_path,
         app_id=app_id,
         app_password=password,
         tenant_id=tenant_id,

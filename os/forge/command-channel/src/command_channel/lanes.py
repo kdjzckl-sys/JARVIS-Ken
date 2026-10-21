@@ -188,9 +188,17 @@ def cap_for(lane: str, now: Optional[dt.datetime] = None) -> tuple[Optional[int]
 
 def check(lane: str, now: Optional[dt.datetime] = None, enforce: bool = True) -> Check:
     """The executor's pre-action gate. Every refusal carries its reason.
-    enforce=False (status / the brief) reports an over-cap day without tripping."""
+    enforce=False (status / the brief) reports an over-cap day without tripping.
+    Any error while reading state is a refusal, never an exception that an
+    executor might catch too broadly."""
     lane = _lane(lane)
-    now = now or c.now_utc()
+    try:
+        return _check(lane, now or c.now_utc(), enforce)
+    except Exception as exc:
+        return Check(lane, False, "off", [f"lane state error ({type(exc).__name__}: {exc}); refusing"])
+
+
+def _check(lane: str, now: dt.datetime, enforce: bool) -> Check:
     killed, why = is_killed(lane)
     if killed:
         return Check(lane, False, _killed_mode(lane), [why])

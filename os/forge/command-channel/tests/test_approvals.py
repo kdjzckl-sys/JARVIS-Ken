@@ -194,7 +194,9 @@ class TestDecide(Base):
     def test_empty_allowlist_fails_closed(self):
         self.write_config(approvers={})
         it = self.stage_email()
-        self.assertRefusedAndRecorded(lambda: self.decide(it), "allowlist")
+        self.assertRefusedAndRecorded(lambda: self.decide(it), "allowlist for autoreply-email is empty")
+        self.write_config(approvers={"autoreply-email": ["", "  "]})        # blanks don't count
+        self.assertRefusedAndRecorded(lambda: self.decide(it, approver=""), "is empty")
 
     def test_allowlist_is_per_lane(self):
         self.write_config(approvers={"linkedin-exec": [APPROVER]})

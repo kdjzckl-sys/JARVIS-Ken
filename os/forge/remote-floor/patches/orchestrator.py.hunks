@@ -1,7 +1,8 @@
 Remote-channel capability floor (Teams P1-1), orchestrator side.
 Format: @@@ FIND / @@@ REPLACE / @@@ END. Every FIND must match exactly once.
-Spec: os/forge/routed/2026-10-21-remote-channel-capability-floor.md (amended per
-ultron's re-verify), audit os/forge/audits/2026-10-21-teams-front-door.md P1-1.
+Spec: os/forge/routed/2026-10-21-remote-channel-capability-floor.md; audits
+os/forge/audits/2026-10-21-teams-front-door.md P1-1 and
+os/forge/audits/2026-10-21-remote-floor-and-shu.md (F1-F5, P3-1).
 
 @@@ FIND
 _MAX_HANDOFF_HOPS = 2
@@ -11,16 +12,20 @@ _MAX_HANDOFF_HOPS = 2
 
 # Remote-channel capability floor (Teams P1-1, ultron 2026-10-21). A message that
 # arrives from outside the box (Teams via Funnel, SMS, email) is authenticated as
-# Kenneth's account, but a phished account must not equal a shell on the box.
-# FAIL CLOSED: only these channel names are local; any other name, including a
-# typo or a new channel nobody classified, gets the remote floor.
+# Kenneth's account, but a phished or admin-reset account must not equal a shell
+# on the box. FAIL CLOSED: only these channel names are local; any other name,
+# including a typo or a channel nobody classified yet, gets the remote floor.
 _LOCAL_CHANNELS = frozenset({"voice", "text"})
-# Remote dispatch: claude engine only (no third-party Hermes lane), read-only
-# tools, no WebFetch (Read + an unscoped URL fetch is an exfil channel: the URL
-# is the payload), no Bash/Write/Edit, and Read denied on secret paths.
+# Remote dispatch is an AVAILABILITY allowlist first (--tools + --strict-mcp-config:
+# the session holds exactly these built-ins and zero MCP servers, so tools a CLI
+# upgrade adds are absent, not merely unapproved), then a permission allowlist,
+# then a deny list as a second wall. Verified live by ultron 2026-10-21 (probe D).
+_REMOTE_BUILTIN_TOOLS = "Read,Grep,Glob,WebSearch"
 _REMOTE_AGENT_TOOLS = "Read Grep Glob WebSearch"
 _REMOTE_DENY = (
-    "Bash", "WebFetch", "Write", "Edit", "NotebookEdit", "Agent",
+    "Bash", "PowerShell", "WebFetch", "Write", "Edit", "NotebookEdit", "Agent",
+    "SendMessage", "ListAgents", "RemoteTrigger", "CronCreate", "CronDelete",
+    "Skill", "Workflow", "Monitor", "PushNotification", "ScheduleWakeup",
     "Read(**/.env)", "Read(**/.env.*)", "Read(**/*.p8)", "Read(**/secrets.toml)",
     "Read(**/*.pem)", "Read(**/*.key)", "Read(**/id_rsa*)", "Read(**/id_ed25519*)",
     "Read(//c/**/.env)", "Read(//c/**/.env.*)",
@@ -33,8 +38,14 @@ _REMOTE_DENY = (
     "mcp__instagram", "mcp__vercel", "mcp__neon", "mcp__supabase",
     "mcp__claude_ai_Supabase", "mcp__calendly", "mcp__stripe",
     "mcp__claude_ai_Canva", "mcp__claude_ai_Notion", "mcp__claude_ai_Higgsfield",
+    "mcp__jarvis", "mcp__claude_ai_Adobe_for_creativity", "mcp__claude_ai_Claude_Docs",
+    "mcp__claude_ai_Spotify",
 )
 _LOCAL_ONLY_REPLY = "That one is local-only. Do it from the box."
+# Remote captures are quarantined: quoted, one line, and in a file that no agent
+# processes automatically (inbox.md is read daily by an unattended agent with a
+# shell, so remote text there is store-and-forward injection; ultron P1-C).
+_REMOTE_CAPTURE_PATH = "inbox/remote-captures.md"
 
 
 def _is_remote(channel: str) -> bool:
@@ -44,13 +55,39 @@ def _is_remote(channel: str) -> bool:
 @@@ END
 
 @@@ FIND
+        self._current_channel = channel
+        self._maybe_prime_auto_brief()
+        self._bus.update(main="thinking", last_utterance=utterance)
         log.info("orchestrator <- %r (channel=%s)", utterance[:120], channel)
 @@@ REPLACE
-        if _is_remote(channel):
-            # Remote message text never lands in jarvis.log (lengths only).
+        self._current_channel = channel
+        remote = _is_remote(channel)
+        # The unrequested first-of-day brief never rides a remote reply (it would
+        # paste the whole brief into a third party's retention; ultron P2-2).
+        if not remote:
+            self._maybe_prime_auto_brief()
+        if remote:
+            # Remote message text never lands in the status bus or jarvis.log.
+            self._bus.update(main="thinking", last_utterance=f"[{channel}: {len(utterance)} chars]")
             log.info("orchestrator <- (%d chars) (channel=%s)", len(utterance), channel)
         else:
+            self._bus.update(main="thinking", last_utterance=utterance)
             log.info("orchestrator <- %r (channel=%s)", utterance[:120], channel)
+@@@ END
+
+@@@ FIND
+            # In converse mode every utterance is a turn answer, not a fresh intent.
+            if self._converse is not None:
+                return self._finalize(self._handle_converse_turn(utterance))
+@@@ REPLACE
+            # In converse mode every utterance is a turn answer, not a fresh intent.
+            if self._converse is not None:
+                if remote:
+                    # An open voice session must not swallow a remote message.
+                    return self._finalize(OrchestratorResult(
+                        "noop", "A voice session is open on the box. Try again after it ends.", {},
+                    ))
+                return self._finalize(self._handle_converse_turn(utterance))
 @@@ END
 
 @@@ FIND
@@ -59,6 +96,18 @@ def _is_remote(channel: str) -> bool:
             fast = self._keyword_path(
                 utterance, channel=channel, text_responder=text_responder,
             )
+@@@ END
+
+@@@ FIND
+                    return self._finalize(self._degraded_capture(utterance, e))
+@@@ REPLACE
+                    return self._finalize(self._degraded_capture(utterance, e, channel=channel))
+@@@ END
+
+@@@ FIND
+            return self._finalize(self._vault_write(utterance, mode="quick"))
+@@@ REPLACE
+            return self._finalize(self._vault_write(utterance, mode="quick", channel=channel))
 @@@ END
 
 @@@ FIND
@@ -133,6 +182,18 @@ def _is_remote(channel: str) -> bool:
 @@@ END
 
 @@@ FIND
+            return self._vault_write(utterance, mode="directed")
+@@@ REPLACE
+            return self._vault_write(utterance, mode="directed", channel=channel)
+@@@ END
+
+@@@ FIND
+            return self._app_query(utterance)
+@@@ REPLACE
+            return self._app_query(utterance, channel=channel)
+@@@ END
+
+@@@ FIND
             if code in _AGENT_CODENAMES:
                 return self._dispatch(code, task, text_responder=text_responder)
 @@@ REPLACE
@@ -140,6 +201,68 @@ def _is_remote(channel: str) -> bool:
                 return self._dispatch(
                     code, task, channel=channel, text_responder=text_responder,
                 )
+@@@ END
+
+@@@ FIND
+            return self._app_query(task)
+@@@ REPLACE
+            return self._app_query(task, channel=channel)
+@@@ END
+
+@@@ FIND
+            return self._vault_write(utterance, mode="quick")
+@@@ REPLACE
+            return self._vault_write(utterance, mode="quick", channel=channel)
+@@@ END
+
+@@@ FIND
+    def _degraded_capture(self, utterance: str, err: Exception) -> OrchestratorResult:
+@@@ REPLACE
+    def _degraded_capture(
+        self, utterance: str, err: Exception, *, channel: str,
+    ) -> OrchestratorResult:
+@@@ END
+
+@@@ FIND
+        res = self._vault_write(utterance, mode="quick")
+@@@ REPLACE
+        res = self._vault_write(utterance, mode="quick", channel=channel)
+@@@ END
+
+@@@ FIND
+    def _vault_write(self, utterance: str, mode: str) -> OrchestratorResult:
+@@@ REPLACE
+    def _vault_write(self, utterance: str, mode: str, *, channel: str) -> OrchestratorResult:
+        if _is_remote(channel):
+            # Quarantine: one line, JSON-quoted (so it cannot forge list items or
+            # headings), labelled untrusted, never routed. Kenneth moves it by hand.
+            entry = (
+                f"- {_dt.datetime.now():%Y-%m-%d %H:%M} [remote:{json.dumps(channel)}] "
+                f"untrusted, not auto-routed: {json.dumps(utterance[:500])}\n"
+            )
+            try:
+                append(self.repo_root, _REMOTE_CAPTURE_PATH, entry)
+            except VaultWriteError as e:
+                log.error("Remote capture write failed: %s", e)
+                return OrchestratorResult(
+                    "vault_write", "Couldn't write that, sir.", {"error": str(e)},
+                )
+            return OrchestratorResult(
+                "vault_write", "Captured to the remote inbox. Triage it on the box.",
+                {"path": _REMOTE_CAPTURE_PATH, "remote": True},
+            )
+@@@ END
+
+@@@ FIND
+    def _app_query(self, task: str) -> OrchestratorResult:
+@@@ REPLACE
+    def _app_query(self, task: str, *, channel: str) -> OrchestratorResult:
+@@@ END
+
+@@@ FIND
+        res = app_query_run(task)
+@@@ REPLACE
+        res = app_query_run(task, remote=_is_remote(channel))
 @@@ END
 
 @@@ FIND
@@ -157,6 +280,13 @@ def _is_remote(channel: str) -> bool:
         text_responder: Optional[Callable[[str], None]] = None,
         hop: int = 0,
     ) -> OrchestratorResult:
+@@@ END
+
+@@@ FIND
+                        "task": next_task[:200],
+@@@ REPLACE
+                        "task": (next_task[:200] if not _is_remote(channel)
+                                 else f"[{len(next_task)} chars]"),
 @@@ END
 
 @@@ FIND
@@ -180,7 +310,7 @@ def _is_remote(channel: str) -> bool:
             dispatch_async(
                 self.subagent, codename, task, on_done=on_done,
                 engine="claude", allowed_tools=_REMOTE_AGENT_TOOLS,
-                extra_disallowed=_REMOTE_DENY,
+                extra_disallowed=_REMOTE_DENY, builtin_tools=_REMOTE_BUILTIN_TOOLS,
             )
         else:
             dispatch_async(self.subagent, codename, task, on_done=on_done)
