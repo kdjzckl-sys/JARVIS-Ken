@@ -354,3 +354,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-21 11:29] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-21-executive-brief.md (turns=27, cost=$1.7644)
 [2026-10-21 14:13] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-21T14-05-53.log) (turns=19, cost=$1.1908)
 [2026-10-21 14:26] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-10-21-hunter-daily.md (turns=21, cost=$1.7866)
+- [2026-10-21 14:30] feed-puller dropped 5 new clipping(s) into the triage queue
