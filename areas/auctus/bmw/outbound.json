@@ -1,18 +1,18 @@
 {
-  "updated": "2026-10-19T11:30:28.707Z",
+  "updated": "2026-10-21T18:30:02.374Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 1383
+    "leads_in_window": 1407
   },
-  "verified": 507,
-  "blocked": 876,
+  "verified": 518,
+  "blocked": 889,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
-      "count": 361,
+      "count": 372,
       "leads": [
         "bond-new-york",
         "core-real-estate",
@@ -22136,13 +22136,395 @@
       "channels": [],
       "followup": false,
       "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "rln-us-llp",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "lanzo-plumbing-sewer-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "gladiator-services-llc-fka-jd-hodges-plumbing-mechanical",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "maccabi-plumbing-heating",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "alexander-plumbing-heating-air-conditioning-co-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "h-hofmeister-co-inc-plumbing-heating-ac-sewer",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "rupcoe-plumbing-heating-air-conditioning",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "dawson-mechanical-contracting-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "bobby-van-plumbing-heating-cooling",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "allure-plumbing-and-heating-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "jeffrey-burke-plumbing-heating-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "houdini-plumbing-service-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "force-plumbing-heating-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "flood-watch-plumbing",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "william-travisano-plumbing-and-heating-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "curcio-plumbing-heating",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "pipe-fitters-plumbing-heating-cooling-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "continental-plumbers-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "master-group-hvac-master-group-heating-cooling-plumbing",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "tm-adams-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "above-and-beyond-plumbing-and-heating-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "pass",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": true,
+      "channels": [
+        "cruise"
+      ],
+      "followup": false,
+      "blocked_reason": null
+    },
+    {
+      "lead_id": "margo-plumbing-heating-cooling-inc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "rylee-home-services",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "regional-plumbing-and-heating-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
     }
   ],
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
       "icp": 412,
-      "unreachable": 461,
+      "unreachable": 474,
       "compliance": 3
     },
     "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."
