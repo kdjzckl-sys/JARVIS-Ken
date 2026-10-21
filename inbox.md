@@ -2,6 +2,8 @@
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
+- **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`).
+
 
 ## For your task tool
 
