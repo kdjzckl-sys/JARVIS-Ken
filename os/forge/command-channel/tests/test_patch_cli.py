@@ -19,6 +19,7 @@ REAL_BUS = CC.parents[2] / "jarvis-voice" / "jarvis_voice" / "agent_bus.py"
 def load_apply():
     spec = importlib.util.spec_from_file_location("cc_apply", CC / "apply.py")
     mod = importlib.util.module_from_spec(spec)
+    sys.modules["cc_apply"] = mod          # dataclasses look their module up here
     spec.loader.exec_module(mod)
     return mod
 
@@ -86,8 +87,7 @@ class TestApply(StateTest):
 
 class TestCli(StateTest):
     def cli(self, *args):
-        sys.path.insert(0, str(CC / "src"))
-        from command_channel import cli
+        from command_channel import cli          # from CC_SRC when mutating (see _util)
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             try:
@@ -119,7 +119,8 @@ class TestCli(StateTest):
         lanes.trip("autoreply-email", "unit")
         rc, _, err = self.cli("lane", "clear", "autoreply-email", "--reason", "fixed it properly")
         self.assertEqual(rc, 1)
-        self.assertIn("interactive terminal", err)
+        # Under this harness stdin may report isatty() but deliver EOF; either refusal is correct.
+        self.assertIn("REFUSED", err)
         self.assertTrue(lanes.is_killed("autoreply-email")[0])
 
     def test_ledger_verify_exit_code(self):

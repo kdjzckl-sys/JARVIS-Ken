@@ -348,14 +348,14 @@ def sec_loops(cx: Ctx) -> Section:
                            f"submitted {r.get('submitted')}")
     lh = cx.p("runtime/loop-health.json")
     h = read_json(lh)
+    bad_loops: list[str] = []
     if h:
         s.sources.append(cx.src(lh))
         sm = h.get("summary") or {}
         s.lines.append("Loops: " + ", ".join(f"{k} {v}" for k, v in sm.items() if v))
         for lp in (h.get("loops") or []):
             if lp.get("status") in ("failed", "killed") or lp.get("stale"):
-                s.lines.append(clip(f"  {lp.get('name')}: {lp.get('status')}{' (stale)' if lp.get('stale') else ''}"
-                                    f", last run {lp.get('lastRun')}"))
+                bad_loops.append(f"{lp.get('name')} ({lp.get('status')}{', stale' if lp.get('stale') else ''})")
     cq = cx.p("areas/network/connect/queue.json")
     q = read_json(cq)
     if q:
@@ -375,6 +375,9 @@ def sec_loops(cx: Ctx) -> Section:
                 continue
     s.lines.append(f"Email out (Auctus send log, 24h): {out_24}. Email in: no source "
                    f"(hermes-mail triage is not registered).")
+    if bad_loops:
+        more = f" (+{len(bad_loops) - 4} more in runtime/loop-health.json)" if len(bad_loops) > 4 else ""
+        s.lines.append(clip(f"Failing/stale loops: {', '.join(bad_loops[:4])}{more}", 400))
     return s
 
 
