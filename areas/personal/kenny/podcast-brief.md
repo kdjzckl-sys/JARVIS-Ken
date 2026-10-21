@@ -6,7 +6,7 @@
      spotify show search: "The Breakdown Blockworks David Canellis".
      Kenny OVERWRITES this file each run. Do not hand-edit. -->
 
-**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-10-19 · **Latest episode:** 2026-07-06
+**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-10-21 · **Latest episode:** 2026-07-06
 
 ## The through-line
 
@@ -44,7 +44,7 @@ The AI-regulation thread is the clearest cross-asset signal. The Binance episode
 
 The Binance MiCA episode's ~33% spot-share figure for Binance is the template: when a regulator removes a venue from a market that concentrated, the data to watch is share migration, not the license story. The same logic applies to any AI compute or distribution venue facing a licensing regime.
 
-Relevant to the current tape: with WTI $96-99 and AI-financing stress running (CRWV CDS elevated, 10Y at 5.09%), the Strategy/Terra Luna reflexivity question has renewed urgency — a NAV premium under stress is not the same as a BTCprice under stress.
+Relevant to the current tape: with WTI $96-99 and AI-financing stress running (CRWV CDS elevated, 10Y at 5.09%), the Strategy/Terra Luna reflexivity question has renewed urgency — a NAV premium under stress is not the same as a BTC price under stress.
 
 ## What I'd actually do with this
 
@@ -54,8 +54,8 @@ Relevant to the current tape: with WTI $96-99 and AI-financing stress running (C
 
 ## Gaps / honesty
 
-- **This is the thirty-first consecutive pull returning the same stale episode set** (confirmed again with two differently-phrased searches on 2026-10-19). Prior stale pulls: 2026-08-27, 2026-08-28, 2026-08-31, 2026-09-01, 2026-09-02, 2026-09-05, 2026-09-06, 2026-09-08, 2026-09-10, 2026-09-13, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-19, 2026-09-20, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-10-01, 2026-10-04, 2026-10-06, 2026-10-07, 2026-10-10, 2026-10-14, 2026-10-18.
-  The Spotify episode index has not advanced past **2026-07-06** in over 105 days. Today's pull returned 6 episodes vs. yesterday's 5 — the June 22 "Is Strategy Really the Next Terra Luna?" episode is new to the index. The index is still stuck at July 6 as the ceiling; the June 22 addition is a tail not a lead.
+- **This is the thirty-second consecutive pull returning the same stale episode set** (confirmed again with two differently-phrased searches on 2026-10-21). Prior stale pulls: 2026-08-27, 2026-08-28, 2026-08-31, 2026-09-01, 2026-09-02, 2026-09-05, 2026-09-06, 2026-09-08, 2026-09-10, 2026-09-13, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-19, 2026-09-20, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-10-01, 2026-10-04, 2026-10-06, 2026-10-07, 2026-10-10, 2026-10-14, 2026-10-18, 2026-10-19.
+  The Spotify episode index has not advanced past **2026-07-06** in over 105 days. The index is stuck at July 6 as the ceiling; the Spotify MCP is not surfacing The Breakdown episodes published after that date despite three differently-phrased searches.
 - Content in the Venice, Ethereum, and Binance bullets above is sourced from those episodes' own show notes. The Blockworks Research ~33% figure, the "Arena" app name, and the "Kaoshi" platform name are sourced directly from the show notes for the 2026-06-29 episode.
 - **The June 22 ("Is Strategy Really the Next Terra Luna?") and June 26 ("Strategy Insiders") bullets are inferred from episode titles only** — no show notes were returned for these episodes. Do not trade the specific claims in those bullets; treat as structural framing only.
 - **Model name caveat:** The 2026-06-29 episode description references "Anthropic's Mythos 5" and "GPT-V.Sol" as specific model names involved in the US government whitelist regime. Neither matches currently known model IDs in this environment. These are reproduced as stated in the show notes only — attributed to the show, not independently verified. Could be real future models, show notes errors, or updated third-party data that predates this system's knowledge. Do not trade the model-name specifics; trade the regulatory-structure claim.

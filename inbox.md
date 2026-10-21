@@ -331,3 +331,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-16 11:51 -- voice fragment: "That's what convergence can always have. That's it when it works. It works beautifully." (ambient math/lecture audio; no work intent)
 [?] 2026-10-20 12:22 -- "They're going to create your own pipelines. Wait, is this the one we were talking about? Yeah, the last two. Um, we got a little bit of a... Yeah, that's a big one." (voice fragment; no routable context)
 [?] 2026-10-20 15:17 -- "Wait, what do you mean? It's fine. It's not the desktop is not turning down. What's your meaning? It's why it always works. I don't know. I'm trying to." (ambient voice; no work content)
+[2026-10-21 09:09] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-21T09-05-38.log) (turns=6, cost=$0.8332)
+[2026-10-21 09:13] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.784)
