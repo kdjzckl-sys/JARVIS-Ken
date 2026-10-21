@@ -123,6 +123,38 @@ Re-running is safe: a `.sent.json` receipt records what actually went out and a
 second run skips those. 20-second spacing between sends — a burst is what
 consumer Gmail flags.
 
+### Reply guard (`send_cdp.py`, Ultron 2026-10-21 P1-2)
+
+The live Auctus transport is `send_cdp.py` (Gmail over CDP), not SMTP. Before
+any message, it now runs two checks, and both fail toward no-send:
+
+1. **The ledger.** `reply_state_problem()` looks the lead up by slug, or by
+   address if the slug is missing. It denies the message if any of these hold:
+   - the lead's deals.json stage is not `sourced` or `contacted`;
+   - log.csv shows the lead has ever moved to any other stage;
+   - the message is a `followup` and the lead isn't `contacted`, has no dated
+     touch, or was last touched today.
+
+   log.csv titles are matched on letters and digits only. "Engel & Volkers
+   Hoboken Jersey City" and "... / Jersey City" used to count as different
+   leads, and that turned the skip off. `auctus_autosend.py run` uses the same
+   function when it builds the batch.
+2. **The mailbox.** Right before compose, it runs one Gmail search per message:
+   `in:anywhere from:(<addr> OR @<domain>)`, with the address only for
+   free-mail domains. A hit, an unreadable result or a search error is written
+   as `INBOUND_HOLD` and the message is not sent. The runner then adds a `note`
+   row to lambo's log.csv, so a person reads the mail. The stage is left alone
+   because the mail may be an auto-reply.
+
+What this does not cover: replies that went to a different mailbox. First
+touches sent by hand from kenneth.lionel73@ or auctussystemsandops@ get their
+replies there, and this search can't see that. Those leads still need a
+log.csv stage-change.
+
+A click whose tab Gmail closed is logged `CLICKED_DISCONNECTED`, not
+`SEND_FAILED` (P3-2). Tests: `python -m pytest bin/outbound -q` (this collects
+again; the old `sys.exit` in `test_send_gate_fact.py` is gone).
+
 ### LinkedIn (`render_linkedin.py`)
 
 No API exists for connection requests, DMs, or people search, so LinkedIn is

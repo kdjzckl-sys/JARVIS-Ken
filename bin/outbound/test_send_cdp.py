@@ -33,8 +33,11 @@ FOOT = f"\n\nIf you'd rather not hear from me, reply stop and I won't write agai
 def verified_address() -> str:
     v = gate.load_verified_recipients("auctus")
     supp = gate.load_suppression()
+    book = tx.lead_book()
+    hist = tx.lead_history(book)
     for a in sorted(v):
-        if a not in supp and a.split("@")[0] not in gate.ROLE_LOCALPARTS:
+        if (a not in supp and a.split("@")[0] not in gate.ROLE_LOCALPARTS
+                and tx.reply_state_problem({"to": a}, book, hist) is None):
             return a
     raise unittest.SkipTest("no verified address in deals.json")
 

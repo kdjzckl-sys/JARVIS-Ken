@@ -61,4 +61,15 @@ for label, fact, body in [
     check(f"{label}: says why", any("fact" in r for r in reasons), True)
 
 print("\n" + ("all green" if not FAILS else f"{len(FAILS)} FAILED"))
-sys.exit(1 if FAILS else 0)
+
+
+def test_fact_checks():
+    """pytest entry point. The checks above run at import; a sys.exit() here
+    used to kill `python -m pytest bin/outbound` with INTERNALERROR and
+    'no tests ran' (Ultron 2026-10-21 P3-7), so any gate on that command
+    checked nothing."""
+    assert not FAILS, FAILS
+
+
+if __name__ == "__main__":
+    sys.exit(1 if FAILS else 0)

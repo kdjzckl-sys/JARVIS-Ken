@@ -1,0 +1,85 @@
+/* Unity: Leadership in Action syllabus, CLASSIC edition.
+   Kenneth 2026-10-21: "keep the format like this" (Professor Kansal's BMGT 4545 Spring 2026 syllabus) "and Unity
+   brand included". So: that document's structure (logo header over italic purpose line and a rule, centred title,
+   Class Info / Instructor Info label-value blocks, ALL-CAPS ruled section headings, bulleted assessment and policy
+   items with bold run-in labels, and the schedule as a bordered Week / Topic / Notes table at the end), set in Unity's
+   brand: the `unity.` logo where the Stillman logo sat, ink #2B2B2B, yellow #FFC629, cream #FDF3D5, Poppins headings
+   over Inter body. The copy is the Unity syllabus (Syllabus-2), verbatim. No Seton Hall or Stillman marks. */
+:root{
+  --ink:#2B2B2B; --text:#1F1F1F; --text-2:#2E2E2E; --text-3:#555555;
+  --yellow:#FFC629; --gold:#C98F00; --cream:#FDF3D5; --cream-soft:#FEF8E7; --rule:#BDBDBD;
+  --display:'Poppins','Segoe UI',sans-serif; --sans:'Inter',Arial,sans-serif;
+}
+@page{size:8.5in 11in;margin:.85in .95in .8in;
+  @bottom-center{content:counter(page);font:400 9.5pt 'Inter',Arial,sans-serif;color:#1F1F1F;vertical-align:top;padding-top:10pt}
+  @bottom-left{content:"Unity Institute  |  University Review Draft";font:400 7pt 'Inter',Arial,sans-serif;
+    letter-spacing:.12em;text-transform:uppercase;color:#555;vertical-align:top;padding-top:12pt}
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#fff;font-family:var(--sans);color:var(--text-2);font-size:10pt;line-height:1.45;
+  -webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+b,strong{font-weight:600;color:var(--text)}
+p{orphans:3;widows:3}
+p+p{margin-top:7pt}
+a{color:var(--text);text-decoration:none}
+
+/* ---------- masthead (where the Stillman logo and mission lines sit) ---------- */
+.mast{text-align:center}
+.mast img{height:.72in;display:block;margin:0 auto}
+.mast .mission{margin-top:14pt;font-style:italic;font-size:10.5pt;line-height:1.45;color:var(--text-2);padding:0 .3in}
+.mast .rule{margin-top:14pt;height:2px;background:var(--ink);position:relative}
+.mast .rule::after{content:"";position:absolute;left:50%;top:-1.5pt;width:60pt;height:5pt;margin-left:-30pt;border-radius:3pt;background:var(--yellow)}
+.title{margin-top:16pt;text-align:center;font-family:var(--display);font-weight:700;font-size:12.5pt;line-height:1.35;color:var(--text)}
+.title span{display:block;font-weight:500;font-size:10.5pt;color:var(--text-2)}
+
+/* ---------- Class Info / Instructor Info ---------- */
+.info{margin-top:16pt;break-inside:avoid}
+.info h3{font-family:var(--display);font-size:10.5pt;font-weight:700;color:var(--text);text-decoration:underline;
+  text-decoration-color:var(--yellow);text-decoration-thickness:2.5pt;text-underline-offset:3pt}
+.kv{margin-top:5pt;display:grid;grid-template-columns:1.35in 1fr;gap:3pt 10pt}
+.kv dt{color:var(--text-3)}
+.kv dd{margin:0}
+
+/* ---------- section headings: ALL CAPS over a rule ---------- */
+h2{margin-top:20pt;padding-bottom:4pt;border-bottom:1.5px solid var(--ink);position:relative;
+  font-family:var(--display);font-weight:700;font-size:10.5pt;letter-spacing:.04em;text-transform:uppercase;color:var(--text);
+  break-after:avoid;break-inside:avoid}
+h2::after{content:"";position:absolute;left:0;bottom:-3pt;width:34pt;height:4pt;border-radius:2pt;background:var(--yellow)}
+h2+*{margin-top:10pt}
+h3.sub{margin-top:12pt;font-family:var(--display);font-weight:600;font-size:10.5pt;color:var(--text);break-after:avoid}
+h3.sub+p{margin-top:4pt}
+
+/* ---------- lists ---------- */
+ol.num{margin:8pt 0 0 0;padding-left:20pt}
+ol.num li{padding-left:3pt;margin-top:4pt;break-inside:avoid}
+ol.num li::marker{font-weight:600;color:var(--gold)}
+ul.bul{margin:8pt 0 0;padding-left:18pt;list-style:none}
+ul.bul>li{position:relative;margin-top:9pt;break-inside:avoid}
+ul.bul>li::before{content:"";position:absolute;left:-13pt;top:5.5pt;width:6pt;height:6pt;border-radius:50%;background:var(--yellow)}
+ul.bul>li>b:first-child{display:block;margin-bottom:2pt}
+ul.tight>li{margin-top:5pt}
+ul.tight>li>b:first-child{display:inline;margin:0}
+
+/* weighting list, as the source document's "Grades will be weighted as follows" block */
+.weights{margin:8pt 0 0 18pt;width:3.9in;break-inside:avoid}
+.weights div{display:flex;justify-content:space-between;padding:2.5pt 0;border-bottom:1px dotted var(--rule)}
+.weights div b{font-weight:600}
+.weights div:last-child{border-bottom:0;border-top:1.5px solid var(--ink);margin-top:2pt;padding-top:4pt}
+.callout{margin-top:10pt;background:var(--cream);border-left:3px solid var(--yellow);padding:7pt 11pt;break-inside:avoid}
+
+/* ---------- schedule table ---------- */
+table.sched{margin-top:10pt;width:100%;border-collapse:collapse;font-size:8.9pt;line-height:1.38}
+.sched th,.sched td{border:1px solid #9A9A9A;padding:5pt 6pt;vertical-align:top;text-align:left}
+.sched thead th{background:var(--ink);color:#fff;font-family:var(--display);font-weight:600;font-size:9pt;border-color:var(--ink)}
+.sched thead{display:table-header-group}
+.sched tr{break-inside:avoid}
+.sched td.wk{width:.62in;font-weight:600;color:var(--text)}
+.sched td.topic{width:3.15in}
+.sched td.topic b.t{display:block;font-size:9.4pt;color:var(--text);margin-bottom:2pt}
+.sched td p+p{margin-top:3pt}
+.sched .lab{font-weight:600;color:var(--text)}
+.sched tr.grp td{background:var(--cream);font-family:var(--display);font-weight:700;font-size:9pt;color:var(--text);padding:3pt 6pt}
+.sched tr.anchor td{background:var(--cream-soft)}
+.sched .meta{color:var(--text-3)}
