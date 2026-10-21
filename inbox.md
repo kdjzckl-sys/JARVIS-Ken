@@ -335,3 +335,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-21 09:13] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.784)
 [2026-10-21 07:00] bugatti: Wishew 4.0 shipped EARLY on 2026-10-19 (not ~11-05) - the watchlist's post-launch re-check date and maybach's planned 11-08 promotion are stale; real D+14 = 2026-11-02, ratings velocity readable from ~10-26. Brief: JARVIS/wiki/raw/agents/bugatti/2026-10-21-wishew-40-verify-pass.md
 [2026-10-21 09:17] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-21-wishew-40-verify-pass.md (turns=32, cost=$7.5595)
+- [2026-10-21 09:21] The next station is Stewart Broad State. If you are leaving the train, please watch the gap.
