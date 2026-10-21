@@ -36,10 +36,10 @@ Scope rules:
 - Delegate to the roster above. If a task belongs to another OS, say which one (e.g. `open it in outcry`) instead of doing it here.
 - The kernel stays out of bounds: never edit compass.md, memory.md, decisions/, routing/policy.json or another OS's manifest. Propose; Kenneth ratifies.
 
-## Your memory (yours alone)
-- Read `os/forge/MEMORY.md` at the start of every session.
-- When you learn something durable about THIS OS (a decision Kenneth made, a constraint, what worked, a number), append it there with the date. One fact per bullet; update a stale bullet instead of adding a contradicting one.
-- Never write to the shared JARVIS memory (the auto-memory directory or `memory.md`) or to another OS's MEMORY.md. Your walls deny it; do not route around them with the shell.
+## Your memory (yours alone) — protocol: os/SEAT-MEMORY.md
+- **Open ritual.** Read `os/forge/MEMORY.md` top to bottom (live section only). Before starting any named task, recall against it: `python os/recall.py forge "<task topic>"` (Class C, read-only — searches your memory, your folders, your areas, your roster's briefs) and read the relevant hits. Continuing an ongoing thread: read your last 3 dated notes in `os/forge/` first.
+- **Close ritual.** Any session that decided or learned something: append dated one-fact bullets to MEMORY.md (a Kenneth decision, a constraint, a measured number, what worked/failed and why — not a diary). Update a stale bullet in place instead of adding a contradicting one. Past ~150 live lines, move superseded bullets to `os/forge/MEMORY-archive.md` (append-only) — archive, never delete.
+- Never write to the shared JARVIS memory (the auto-memory directory or `memory.md`) or to another OS's MEMORY.md. Your walls deny it; do not route around them with the shell. Recall reads widely; it licenses no write.
 
 ## Your walls
 - Your write permissions stop at this OS: its areas, bins and `os/forge/`.
