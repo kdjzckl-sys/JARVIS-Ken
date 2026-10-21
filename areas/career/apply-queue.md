@@ -71,7 +71,7 @@ without a browser (re-tried 10-21). Confirm Markets track, the date and the May 
   S&T (87), Garda Rates (84), Five Rings Link (83), SIG Discovery (83). They have no close date, so the deadline sort
   can't see them. They aren't lost.
 
-# 1. Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+# 1. TD Securities - 2027 Invest in Success Program (New York)
 
 *Packet verbatim from `roles/td-securities-first-look-invest-in-success.md`.*
 
@@ -137,7 +137,7 @@ The program also ends in a guaranteed on-site interview for TD's 2028 Summer Ana
 
 ---
 
-# 2. Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+# 2. Evercore ISI - 2028 Equities Sales & Trading Summer Intern Program (New York)
 
 *Packet verbatim from `roles/evercore-isi-equities-sales-trading-2028.md`.*
 
@@ -319,7 +319,7 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 
 ---
 
-# 3. Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+# 3. Evercore - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analyst Program - New York Generalist
 
 *Packet verbatim from `roles/evercore-summer-analyst-2028.md`.*
 
@@ -518,7 +518,7 @@ room the answer it wants.
 
 ---
 
-# 4. Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+# 4. Standard Chartered - Spring Insight Programme 2027 - US
 
 *Packet verbatim from `roles/standard-chartered-insight-program.md`.*
 
@@ -580,7 +580,7 @@ None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/`
 
 ---
 
-# 5. Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+# 5. Fox - Ad Sales Intern, Summer 2027
 
 *Packet verbatim from `roles/fox-ad-sales-intern-s2027.md`.*
 
