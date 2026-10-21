@@ -1,0 +1,61 @@
+# Hunks for jarvis-voice/jarvis_voice/main.py
+# Format: each hunk is FIND then REPLACE, both whole lines. apply.py requires the
+# FIND text to occur exactly once, and the REPLACE text zero times (else: already
+# applied). Line endings are converted to the target's (CRLF today) before matching.
+
+@@@ FIND
+from .sms_channel import build_from_env as _build_sms
+@@@ REPLACE
+from .sms_channel import build_from_env as _build_sms
+from .teams_channel import build_from_env as _build_teams
+@@@ END
+
+@@@ FIND
+            allow_insecure_no_token=cfg.http.allow_insecure_no_token,
+        )
+
+    if args.once:
+@@@ REPLACE
+            allow_insecure_no_token=cfg.http.allow_insecure_no_token,
+        )
+
+    # Teams text channel: Bot Framework webhook on a loopback listener. Tailscale
+    # Funnel (:8443, one path) is the only thing that reaches it. Only spawned if
+    # enabled AND the bot app id + password are in env; the channel itself
+    # refuses to start without a tenant, an allowlist, or on a non-loopback host.
+    teams_channel = None
+    if cfg.teams.enabled and orchestrator is not None:
+        teams_channel = _build_teams(
+            cfg.teams.app_id_env,
+            cfg.teams.app_password_env,
+            cfg.teams.tenant_id,
+            list(cfg.teams.allowed_aad_object_ids),
+            orchestrator,
+            service_url_hosts=list(cfg.teams.service_url_hosts),
+            host=cfg.teams.host,
+            port=cfg.teams.port,
+            path=cfg.teams.path,
+        )
+
+    if args.once:
+@@@ END
+
+@@@ FIND
+    if http_channel is not None:
+        http_channel.start()
+@@@ REPLACE
+    if http_channel is not None:
+        http_channel.start()
+    if teams_channel is not None:
+        teams_channel.start()
+@@@ END
+
+@@@ FIND
+        if http_channel is not None:
+            http_channel.stop()
+@@@ REPLACE
+        if http_channel is not None:
+            http_channel.stop()
+        if teams_channel is not None:
+            teams_channel.stop()
+@@@ END

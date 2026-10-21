@@ -187,6 +187,8 @@ KEYS = {}
 
 
 def setUpModule():  # noqa: N802
+    # Keep expected warnings off stderr; TestHttpChannel attaches its own capture.
+    logging.getLogger("jarvis_voice").addHandler(logging.NullHandler())
     t = time.time()
     KEYS["a"] = TestKey("kA")                                   # published, msteams-endorsed
     KEYS["b"] = TestKey("kB", endorsements=("telephony",))      # published, NOT msteams
@@ -531,7 +533,6 @@ class TestTokenClient(unittest.TestCase):
         self.assertNotIn(APP_PASSWORD, msg)
         self.assertNotIn("AADSTS", msg)
         self.assertNotIn(APP_PASSWORD, repr(self.tc))
-        self.tc.get_token  # noqa: B018
 
     def test_thread_safe_single_fetch(self):
         out = []
