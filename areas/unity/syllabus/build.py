@@ -175,29 +175,79 @@ def norm(ws):
     return collections.Counter(w.strip(".,;:–—-") for w in ws if w.strip(".,;:–—-"))
 
 
+def schedule_rows():
+    """Classic edition: the weekly schedule as Week / Topic and sessions / Notes table rows, grouped in threes
+    like the source, with the anchor weeks (masterclasses, workshop, luncheon) shaded."""
+    rows = []
+    for i, w in enumerate(WEEKS):
+        n, title, kind, chip, prep_label, prep, s1, s2, leave, los, focus = w
+        if i % 3 == 0:
+            rows.append(f'<tr class="grp"><td colspan="3">Weekly Schedule  ·  Weeks {n} Through {n + 2}</td></tr>')
+        rows.append(
+            f'<tr{" class=\"anchor\"" if kind == "anchor" else ""}><td class="wk">Week {n}</td>'
+            f'<td class="topic"><b class="t">{title}</b>'
+            f'<p><span class="lab">{prep_label}</span> {prep}</p>'
+            f'<p><span class="lab">Session 1 — Explore &amp; Challenge</span> {s1}</p>'
+            f'<p><span class="lab">Session 2 — Apply &amp; Build</span> {s2}</p></td>'
+            f'<td><p><span class="lab">Leave with</span> {leave}</p>'
+            f'<p class="meta">Outcomes: {los}. Academic focus: {focus}.</p></td></tr>')
+    return "".join(rows)
+
+
+def logo(name):
+    return "data:image/png;base64," + charter.b64(os.path.join(UNITY, "sponsor-decks", "assets", name))
+
+
+def fill_designed(html):
+    # Unity national's own `unity.` mark (reversed: white letters, gold dots), not the Trendsetters
+    # lockup: Kenneth 2026-10-21, "no unity trendsetters branding on it, just unity themed"
+    html = html.replace("{{LOGO_REV}}", logo("unity-reversed.png")).replace("{{GLANCE}}", "".join(glance_cell(w) for w in WEEKS))
+    for g in range(5):  # the source groups the schedule in threes
+        html = html.replace(f"{{{{WEEKS_{g + 1}}}}}", "".join(week_card(w) for w in WEEKS[3 * g:3 * g + 3]))
+    return html
+
+
+def fill_classic(html):
+    return html.replace("{{LOGO_INK}}", logo("unity-ink.png")).replace("{{SCHEDULE}}", schedule_rows())
+
+
+# Two editions from one copy source (WEEKS + each template). pages=None means no page-count target.
+EDITIONS = {
+    "designed": dict(tpl="syllabus.tpl.html", css="syllabus.css", html="syllabus.html", pdf=PDF_NAME,
+                     pages=PAGES, fill=fill_designed, preview="_preview-", contact="_contact.png"),
+    # Kenneth 2026-10-21: "keep the format like this" (the Kansal BMGT 4545 syllabus layout) "and Unity brand included"
+    "classic": dict(tpl="classic.tpl.html", css="classic.css", html="classic.html",
+                    pdf="Unity-Leadership-in-Action-Syllabus-Classic.pdf",
+                    pages=None, fill=fill_classic, preview="_classic-preview-", contact="_classic-contact.png"),
+}
+
+
 def main():
-    import pymupdf
     if not charter.resources_ok():
         print("  not enough free RAM / disk after 10 minutes; not rendering", flush=True)
         return False
-    html = open(os.path.join(HERE, "syllabus.tpl.html"), encoding="utf-8").read()
+    ok = True
+    for name in (sys.argv[1:] or EDITIONS):
+        print(f"[{name}]", flush=True)
+        ok &= build(EDITIONS[name])
+    return ok
+
+
+def build(ed):
+    import pymupdf
+    html = open(os.path.join(HERE, ed["tpl"]), encoding="utf-8").read()
     html = (html.replace("{{FONTS}}", font_faces())
-                .replace("{{CSS}}", open(os.path.join(HERE, "syllabus.css"), encoding="utf-8").read())
-                # Unity national's own `unity.` mark (reversed: white letters, gold dots), not the Trendsetters
-                # lockup: Kenneth 2026-10-21, "no unity trendsetters branding on it, just unity themed"
-                .replace("{{LOGO_REV}}", "data:image/png;base64," + charter.b64(os.path.join(UNITY, "sponsor-decks", "assets", "unity-reversed.png")))
-                .replace("{{GLANCE}}", "".join(glance_cell(w) for w in WEEKS)))
-    for g in range(5):  # the source groups the schedule in threes
-        html = html.replace(f"{{{{WEEKS_{g + 1}}}}}", "".join(week_card(w) for w in WEEKS[3 * g:3 * g + 3]))
+                .replace("{{CSS}}", open(os.path.join(HERE, ed["css"]), encoding="utf-8").read()))
+    html = ed["fill"](html)
     left = re.findall(r"\{\{[A-Z_0-9]+\}\}", html)
     assert not left, f"unfilled placeholders {left}"
-    out_html = os.path.join(HERE, "syllabus.html")
+    out_html = os.path.join(HERE, ed["html"])
     open(out_html, "w", encoding="utf-8", newline="\n").write(html)
 
     tmp = tempfile.mkdtemp(prefix="syllabus-build-")
     try:
-        pdf = os.path.join(HERE, PDF_NAME)
-        tmp_pdf = os.path.join(tmp, PDF_NAME)
+        pdf = os.path.join(HERE, ed["pdf"])
+        tmp_pdf = os.path.join(tmp, ed["pdf"])
         for attempt in (1, 2):
             charter.chrome("--no-pdf-header-footer", "--virtual-time-budget=8000", "--run-all-compositor-stages-before-draw",
                            f"--print-to-pdf={tmp_pdf}", charter.file_url(out_html), timeout=120)
@@ -216,8 +266,8 @@ def main():
         embedded = sorted(set(re.findall(r"/FontName\s*/[A-Z]{6}\+([A-Za-z0-9-]+)", raw)))
         print(f"  pdf: {doc.page_count} pages, {len(raw)//1024} KB, Type3 fonts {type3}, embedded {embedded}", flush=True)
         ok &= type3 == 0
-        if doc.page_count != PAGES:
-            print(f"  PAGES: {doc.page_count}, target {PAGES}", flush=True)
+        if ed["pages"] and doc.page_count != ed["pages"]:
+            print(f"  PAGES: {doc.page_count}, target {ed['pages']}", flush=True)
             ok = False
 
         # Split check: a week's title and its academic-focus line (the card's last line) share a page.
@@ -252,10 +302,10 @@ def main():
         else:
             print(f"  copy check skipped: {SOURCE_PDF} not found", flush=True)
 
-        for old in [f for f in os.listdir(HERE) if f.startswith("_preview-")]:
+        for old in [f for f in os.listdir(HERE) if f.startswith(ed["preview"])]:
             os.remove(os.path.join(HERE, old))
         for i, page in enumerate(doc):
-            page.get_pixmap(dpi=80).save(os.path.join(HERE, f"_preview-{i+1:02d}.png"))
+            page.get_pixmap(dpi=80).save(os.path.join(HERE, f"{ed['preview']}{i+1:02d}.png"))
         # _contact.png: every page at thumbnail size, for judging page fill at a glance
         from PIL import Image
         thumbs = []
@@ -267,7 +317,7 @@ def main():
         sheet = Image.new("RGB", (cols * (tw + 8) - 8, ((len(thumbs) + cols - 1) // cols) * (th + 8) - 8), "#888")
         for i, im in enumerate(thumbs):
             sheet.paste(im, ((i % cols) * (tw + 8), (i // cols) * (th + 8)))
-        sheet.save(os.path.join(HERE, "_contact.png"))
+        sheet.save(os.path.join(HERE, ed["contact"]))
         doc.close()
         print("  " + ("OK" if ok else "FAILED checks"), flush=True)
         return ok

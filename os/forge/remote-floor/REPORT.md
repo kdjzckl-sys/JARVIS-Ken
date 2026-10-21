@@ -28,6 +28,14 @@
 | probe_live.py | 0e94a04b401a77787239098ef8e708e5ac4d76275274da43d734101e0e2d4aea |
 | tests/test_remote_floor.py | f030363cc6a3710710e78e2b2282602a647b46f06b59a866ac076133935184a7 |
 
+## Re-verify follow-up (ultron RV-1..RV-4, 2026-10-21; floor + Teams = SHIP)
+- RV-1: probe_live now uses a neutral prompt plus a control file. PASS requires the control file read AND an observed denied Read of the canary .env. If the deny was never exercised, the result is INCONCLUSIVE (exit 2).
+- RV-2: a new HandleThreading class enters only through handle(channel="teams") and covers keyword dispatch, keyword capture, keyword app_query, fallback capture, LLM app_query, LLM dispatch and degraded capture, plus capture truncation. probe_live also captures via handle() now, so it proves the route as well as the leaf.
+- RV-3: probe model pinned to `claude-haiku-4-5-20251001`.
+- RV-4: the capture is quiet (jarvis_voice logger and thread excepthook silenced), and EVENT_BUS_URL points at a dead port before import.
+- Tests: 38 OK. Mutation pass: **42/42 killed**, which adds the 6 handle()-threading survivors plus directed/LLM capture sites and truncation.
+- **probe_live.py sha256: 534fd87184acce07eb04181103ec319b292f2fc8662798bc0d334eaaadede7f2** (needs ultron's re-pin). tests/test_remote_floor.py: d16003e0388cb8c3be445ff185cf5c201249afbe3d7a110e625643f8abf97606. MANIFEST and apply.py are unchanged (0c3a78a2 / d52a794f).
+
 ## Install order (after ultron's re-verify SHIP)
 1. `python -I -B os/forge/remote-floor/apply.py` (dry-run), then `--apply`.
 2. `python -I -B os/forge/teams-front-door/apply.py` (dry-run), then `--apply`.
