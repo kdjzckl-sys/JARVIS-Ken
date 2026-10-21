@@ -13,7 +13,7 @@ SMS and email have the same exposure in code, but both are `enabled: false` in c
 **(a) Recommended: a capability floor for remote channels.** The Teams channel already sends `channel="teams"` (staged build). In the orchestrator:
 
 - `_REMOTE_CHANNELS = {"teams", "sms", "email"}`.
-- Remote dispatch goes to the claude engine with `allowed_tools="Read Grep Glob WebSearch WebFetch"`: no Bash, Write or Edit, and no Hermes third-party lane.
+- Remote dispatch goes to the claude engine (no Hermes third-party lane) with `allowed_tools="Read Grep Glob WebSearch"`, plus these added to `--disallowedTools`: `Bash`, `WebFetch`, `Read(**/.env)`, `Read(**/.env.*)`, `Read(**/*.p8)`, `Read(**/secrets.toml)`, `Read(//c/Users/lionelke/AppData/Local/hermes/**)`. **AMENDED 2026-10-21 per ultron's re-verify.** The first floor kept WebFetch. Dispatched agents run from the repo root in dontAsk, and nothing denies `Read` on `.env`, so an agent could read `jarvis-voice/.env` and put its contents in a fetch URL. Test that the deny patterns hold, the way ultron's brief describes it, before you trust them.
 - Goal run/assign/remove/put-on and pull_up from a remote channel return "That one is local-only. Do it from the box."
 - `remote` has to be carried through the `on_done` handoff re-dispatch (`orchestrator.py:~1276`), or a 2-hop chain gets Bash back.
 - Effort is about 30 lines plus tests. ultron's fix code is in the audit brief under P1-1.
