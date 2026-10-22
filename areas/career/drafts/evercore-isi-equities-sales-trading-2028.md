@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 90
 closes: 2026-11-15
-days_left: 25
+days_left: 24
 apply_url: https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/evercore-isi-equities-sales-trading-2028.md
-generated: 2026-10-21
+generated: 2026-10-22
 review: pending
 reviewed_on: ""
 submitted: ""

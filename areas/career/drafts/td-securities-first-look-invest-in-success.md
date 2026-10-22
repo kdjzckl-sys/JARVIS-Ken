@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 88
 closes: 2026-10-28
-days_left: 7
+days_left: 6
 apply_url: https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/New-York-New-York/XMLNAME-2027-Invest-in-Success-Program--New-York-_R_1515362
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/td-securities-first-look-invest-in-success.md
-generated: 2026-10-21
+generated: 2026-10-22
 review: pending
 reviewed_on: ""
 submitted: ""

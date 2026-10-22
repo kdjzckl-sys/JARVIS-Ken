@@ -1,25 +1,25 @@
 ---
-generated: 2026-10-21 14:04
+generated: 2026-10-22 09:42
 tool: bin/career/sweep.py
 class: C
 ---
 
-# Career sweep - 2026-10-21
+# Career sweep - 2026-10-22
 
 Deterministic, $0. **Hunter: read this before searching anything.** The web search is for what this sweep cannot see (own-portal employers: Citi, Two Sigma, Bridgewater, SIG, Optiver, Verition-style Greenhouse boards not yet in boards.json).
 
 | boards | postings | student-relevant | not on board | **net-new today** | URL drift | CV missing | drafts pending | submitted |
 |---|---|---|---|---|---|---|---|---|
-| 55 | 6333 | 172 | 134 | **1** | 14 | 0 | 34 | 0 |
+| 55 | 6336 | 172 | 134 | **1** | 13 | 0 | 34 | 0 |
 
 
-## 1. Net-new postings since the previous sweep (2026-10-20-boards.json)
+## 1. Net-new postings since the previous sweep (2026-10-21-boards.json)
 
 **1 new** first-party posting(s). These are LEADS - the five-field gate still applies; read the posting for class year before scoring.
 
 | Employer | Title | Location | URL |
 |---|---|---|---|
-| Headlands Technologies | Headlands Tech - On Campus Event Application  | Chicago | https://job-boards.greenhouse.io/headlandstechnologiesllc/jobs/4457931009 |
+| Affirm | Analyst, Early Career (Full Stack) | New York, New York, United States; San F | https://job-boards.greenhouse.io/affirm/jobs/8039471003 |
 
 **Boards unreachable this run** (reported, not dropped):
 
@@ -27,7 +27,7 @@ Deterministic, $0. **Hunter: read this before searching anything.** The web sear
   Old Mission                  greenhouse/oldmissioncapital  HTTPError
 ```
 
-## 2. Apply-URL drift (14 need attention)
+## 2. Apply-URL drift (13 need attention)
 
 ```
 [MOVED] academy-securities-internship-interest-form. 200
@@ -38,7 +38,6 @@ Deterministic, $0. **Hunter: read this before searching anything.** The web sear
 [MOVED] gemini-prediction-markets-operations-intern- 200
 [MOVED] gemini-product-management-intern-winter-2027 200
 [MOVED] geneva-trading-quant-trading-internship-s202 200
-[FAIL ] group-one-trading-analyst-intern-s2027.md    403
 [MOVED] point72-quantitative-developer-intern-s2027. 200
 [MOVED] quantbot-data-trading-analyst-summer-intern- 200
 [MOVED] quantbot-quant-researcher-intern-2027-ny.md  200
