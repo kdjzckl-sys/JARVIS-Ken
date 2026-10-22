@@ -2,7 +2,7 @@
 source_id: 2026-10-21-code2video-compass-a-comprehensive-benchmark-for-general-pur
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-21-code2video-compass-a-comprehensive-benchmark-for-general-pur.md
 queued: 2026-10-21 20:23:08
-status: pending
+status: ingest-error
 ---
 
 # Brief: Code2Video-Compass—Benchmark for Code-Based Video Generation

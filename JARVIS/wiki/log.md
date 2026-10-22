@@ -4,6 +4,8 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-21] skip | Code2Video-Compass: A Comprehensive Benchmark for General-Purpose Code-Based Video Generation — abstract only; benchmark evaluates MLLMs writing executable programs to render animations, not Kenneth's direct-generation video stack (FLUX + LTX-Video + Canva); entity link to [[alt-ego]] would be forced (pagani is direct-generation, not code-generation); [[language-video-world-control]] already covers the code-based paradigm contrast; no live thread served
+
 ## [2026-10-19] ingest | Porimon: An LLM-Based Pokémon Battle Agent Enhanced by Long/Short-Term Knowledge Augmented Generation
 
 Source: `raw/web/2026-10-19-porimon-an-llm-based-pok-emon-battle-agent-enhanced-by-long.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2609.32544v2, cs.AI).
