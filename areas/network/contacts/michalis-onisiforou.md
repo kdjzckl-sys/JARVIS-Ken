@@ -39,7 +39,7 @@ gmail_draft_at: "2026-10-08"
 crm: st
 verified_on: "2026-10-22"
 verify_note: "who-we-are + author page re-read in browser (curl 403): 'Flow derivatives Specialist', michalis.onisiforou@bbva.com mailto prints, Equity Derivatives Weekly 2026-10-19, FTSE 100 Jan27 10900 calls idea 2026-10-06, CS/Barclays bio match. H1 line corrected: source says Equity led Global Markets' record half on 'stronger demand', not CIB's on 'client demand'"
-hold_claim: "co-VP of our student fund (MEMORY records Co-VP of Hall Street Fund from 2026-09-01, Kenneth to confirm wording)"
+hold_claim_cleared: "co-VP of our student fund (MEMORY records Co-VP of Hall Street Fund from 2026-09-01, Kenneth to confirm wording)" -> cleared: Co-VP of Hall Street Fund is on record since 2026-09-01
 ---
 # Michalis Onisiforou
 

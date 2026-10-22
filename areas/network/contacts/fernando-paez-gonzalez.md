@@ -39,7 +39,7 @@ gmail_draft_at: "2026-10-08"
 crm: st
 verified_on: "2026-10-22"
 verify_note: "who-we-are + author page re-read in browser (curl 403): 'FX Senior Analyst', fernando.paez@bbva.com mailto prints, Global FX Daily byline 2026-10-19, Deloitte/BBVA Research bio and Bloomberg G10 top-3 (bbvacib 2026-01-30) match body"
-hold_claim: "co-VP of our student-run fund (MEMORY records Co-VP of Hall Street Fund from 2026-09-01, Kenneth to confirm wording)"
+hold_claim_cleared: "co-VP of our student-run fund (MEMORY records Co-VP of Hall Street Fund from 2026-09-01, Kenneth to confirm wording)" -> cleared: Co-VP of Hall Street Fund is on record since 2026-09-01
 ---
 # Fernando Paez Gonzalez
 

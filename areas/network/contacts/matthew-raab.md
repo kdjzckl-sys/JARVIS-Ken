@@ -37,7 +37,7 @@ gmail_draft_at: "2026-10-08"
 crm: st
 verified_on: "2026-10-22"
 verify_note: "craig-hallum.com/research re-fetched: 'Associate analyst' under Steve Dyer, matthew.raab@ mailto prints, Dyer CEO since 2020 after 15+ yrs as senior analyst; BrokerCheck Craig-Hallum since 2023-07-18. Call ask moved above the sign-off"
-hold_claim: "I'm two years out from summer applications (also inaccurate: Summer 2028 recruiting opens early-mid 2027)"
+hold_claim_cleared: "I'm two years out from summer applications (also inaccurate: Summer 2028 recruiting opens early-mid 2027)" -> cleared: two-years-out line replaced 2026-10-22
 ---
 
 # Matthew Raab

@@ -118,7 +118,7 @@
    "status": "draft-not-sent",
    "rewrote_from": "areas\\network\\outbox\\2026-10-12-shu-outlook-paste.json",
    "why": "REWRITE: names a non-M/W/F day",
-   "verify_2026_10_22": "subject corrected by verify pass"
+   "verify_2026_10_22": "body and subject corrected by verify pass"
   },
   {
    "id": "hitesh-mittal",
@@ -373,7 +373,7 @@
    "id": "john-panin",
    "to": "jp@roberts-ryan.com",
    "subject": "Floor clerk at Goldman to Director of NYSE S&T",
-   "body": "John -\n\nCold note, no mutual. I'm a Seton Hall sophomore in math finance. Your Roberts & Ryan bio runs retail options trader at Cowen, senior floor clerk at Goldman Sachs, floor broker, and now Director of NYSE Sales & Trading. That's execution learned from the floor up.\n\nOne question: what did the clerk years teach you that a desk seat wouldn't have? I'm two years out from applying for a summer S&T seat, and that answer is hard to get from anyone who didn't start there.\n\nCould we do a short call on a Monday, Wednesday or Friday? I'll work around your schedule. Totally fine to answer by email instead.\n\nKenneth",
+   "body": "John -\n\nCold note, no mutual. I'm a Seton Hall sophomore in math finance. Your Roberts & Ryan bio runs retail options trader at Cowen, senior floor clerk at Goldman Sachs, floor broker, and now Director of NYSE Sales & Trading. That's execution learned from the floor up.\n\nOne question: what did the clerk years teach you that a desk seat wouldn't have? I'm preparing for Summer 2028 S&T recruiting, and that answer is hard to get from anyone who didn't start there.\n\nCould we do a short call on a Monday, Wednesday or Friday? I'll work around your schedule. Totally fine to answer by email instead.\n\nKenneth",
    "tier": "vp",
    "email_status": "verified",
    "lane": "s-and-t",
@@ -381,7 +381,8 @@
    "status": "draft-not-sent",
    "rewrote_from": "areas\\network\\outbox\\st-emails.json",
    "why": "REWRITE: no call ask",
-   "verify_2026_10_22": "body corrected by verify pass"
+   "verify_2026_10_22": "body corrected by verify pass",
+   "fix_2026_10_22": "claim: 'two years out' was wrong (Summer 2028 recruiting opens early-mid 2027)"
   },
   {
    "id": "kevin-mcpartland",
@@ -400,7 +401,7 @@
    "id": "liam-coohill",
    "to": "lcoohill@hovdegroup.com",
    "subject": "Raymond James to a bank-only research team",
-   "body": "Liam -\n\nCold note, no mutual. I'm a Seton Hall sophomore in math finance. You joined Hovde in August after four years at Raymond James, which puts you on a research team that covers only banks.\n\nOne question: what made a bank-focused team the right next seat? I'm two years out from applying for a summer seat and trying to work out whether depth in one sector or breadth should come first.\n\nIf you're open to it, I'd value a short call on a Monday, Wednesday or Friday, at whatever time suits you. Totally fine to answer by email instead.\n\nKenneth",
+   "body": "Liam -\n\nCold note, no mutual. I'm a Seton Hall sophomore in math finance. You joined Hovde in August after four years at Raymond James, which puts you on a research team that covers only banks.\n\nOne question: what made a bank-focused team the right next seat? I'm preparing for Summer 2028 recruiting and trying to work out whether depth in one sector or breadth should come first.\n\nIf you're open to it, I'd value a short call on a Monday, Wednesday or Friday, at whatever time suits you. Totally fine to answer by email instead.\n\nKenneth",
    "tier": "analyst",
    "email_status": "verified",
    "lane": "s-and-t",
@@ -408,13 +409,14 @@
    "status": "draft-not-sent",
    "rewrote_from": "areas\\network\\outbox\\st-emails.json",
    "why": "REWRITE: no call ask",
-   "verify_2026_10_22": "body corrected by verify pass"
+   "verify_2026_10_22": "body corrected by verify pass",
+   "fix_2026_10_22": "claim: 'two years out' was wrong (Summer 2028 recruiting opens early-mid 2027)"
   },
   {
    "id": "matthew-raab",
    "to": "matthew.raab@craig-hallum.com",
    "subject": "Associate on the CEO's own coverage",
-   "body": "Matthew -\n\nCold note, no mutual. I'm a Seton Hall sophomore in math finance. Craig-Hallum's research page lists you as associate analyst on Steve Dyer's coverage, the CEO who spent 15-plus years as a senior analyst and still sits on the research team. That's an unusual seat to learn from three years in.\n\nOne question, answerable in a line: what does an associate own by year three that a first-year doesn't?\n\nI'm two years out from summer applications, so nothing is riding on it.\n\nIs there a Monday, Wednesday or Friday when a brief call would fit? I'll work around you. Totally fine to answer by email instead.\n\nKenneth",
+   "body": "Matthew -\n\nCold note, no mutual. I'm a Seton Hall sophomore in math finance. Craig-Hallum's research page lists you as associate analyst on Steve Dyer's coverage, the CEO who spent 15-plus years as a senior analyst and still sits on the research team. That's an unusual seat to learn from three years in.\n\nOne question, answerable in a line: what does an associate own by year three that a first-year doesn't?\n\nNothing is riding on it; I'm trying to learn how the seat really works.\n\nIs there a Monday, Wednesday or Friday when a brief call would fit? I'll work around you. Totally fine to answer by email instead.\n\nKenneth",
    "tier": "analyst",
    "email_status": "verified",
    "lane": "s-and-t",
@@ -422,7 +424,8 @@
    "status": "draft-not-sent",
    "rewrote_from": "areas\\network\\outbox\\st-emails.json",
    "why": "REWRITE: no call ask",
-   "verify_2026_10_22": "body corrected by verify pass"
+   "verify_2026_10_22": "body corrected by verify pass",
+   "fix_2026_10_22": "claim: 'two years out' was wrong (Summer 2028 recruiting opens early-mid 2027)"
   },
   {
    "id": "michalis-onisiforou",

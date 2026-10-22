@@ -161,7 +161,8 @@ def collect():
                                  "note": it.get("note", ""), "src": str(p.relative_to(ROOT)),
                                  "_mtime": p.stat().st_mtime}
 
-    ready, rewrite = [], []
+    ready, rewrite, held_claims = [], [], []
+    collect.held_claims = held_claims
     for cid, it in cands.items():
         c = contact(cid)
         if c is None:
@@ -176,11 +177,23 @@ def collect():
         if str(c.get("status", "")).startswith("cut"):
             skip(cid, "cut")
             continue
+        if c.get("blocked_by"):
+            skip(cid, "blocked_by (one door per firm)")
+            continue
+        if c.get("hold_claim"):
+            skip(cid, "hold_claim (Kenneth must confirm a claim)")
+            held_claims.append({"id": cid, "claim": c["hold_claim"]})
+            continue
         it["small"] = any(h in (it["campaign"] + it["src"]) for h in SMALL_HINTS) or \
             c.get("size_tier") in ("A", "B") or c.get("campaign", "").startswith("small-firm")
         lvl = (it["level"] or c.get("tier", "")).lower()
         it["level"] = lvl
         it["verdict"] = "MD GATE - your call" if (lvl == "md" and not it["small"]) else "SEND"
+        claim = unconfirmed_claim(it["body"])
+        if claim:
+            skip(cid, "unconfirmed claim about Kenneth")
+            held_claims.append({"id": cid, "claim": claim})
+            continue
         bad = lint(it["body"])
         if bad:
             it["verdict"] = bad
@@ -197,6 +210,23 @@ def collect():
         (fu_ready if cid in fus else fu_missing).append(cid)
     collect.rewrite = rewrite
     return ready, [fus[i] for i in fu_ready], fu_missing, skipped
+
+
+CLAIMS = re.compile(r"\b(two years out|\d+-name|covered \d+ names|sector book|\d+ names on)\b", re.I)
+CLAIMS_OK = ROOT / "os" / "career" / "outreach" / "confirmed-claims.json"
+
+
+def unconfirmed_claim(body):
+    """Claims about Kenneth beyond school/year/major need his confirmation (packet-rounding defect,
+    six sweeps running). Confirmed phrases live in os/career/outreach/confirmed-claims.json."""
+    try:
+        ok = [s.lower() for s in json.loads(CLAIMS_OK.read_text(encoding="utf-8"))]
+    except Exception:
+        ok = []
+    for s in re.split(r"(?<=[.?!])\s+", body):
+        if CLAIMS.search(s) and not any(o in s.lower() for o in ok):
+            return s.strip()
+    return None
 
 
 def lint(body):
@@ -237,6 +267,7 @@ def main():
         "small_firm_ready": sum(1 for r in sendable if r["small"]),
         "followups_due_drafted": len(fus), "followups_due_undrafted": fu_missing,
         "skipped": {k: len(v) for k, v in skipped.items()}, "floor": a.floor,
+        "held_claims": getattr(collect, "held_claims", []),
     }
     short = []
     if len(sendable) < a.floor:

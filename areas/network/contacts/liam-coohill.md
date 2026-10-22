@@ -37,7 +37,7 @@ gmail_draft_at: "2026-10-08"
 crm: st
 verified_on: "2026-10-22"
 verify_note: "hovdegroup.com/firm/our-team re-fetched: 'Equity Research Analyst', lcoohill@ mailto prints; BrokerCheck Raymond James 2022-05-23 to 2026-07-30, Hovde from 2026-08-06; equity-research overview: 'small and mid-cap banks nationwide'. Call ask moved above the sign-off"
-hold_claim: "two years out from applying (also inaccurate: S&T summer-analyst recruiting for Summer 2028 opens early-mid 2027, months away, not two years)"
+hold_claim_cleared: "two years out from applying (also inaccurate: S&T summer-analyst recruiting for Summer 2028 opens early-mid 2027, months away, not two years)" -> cleared: two-years-out line replaced 2026-10-22
 ---
 
 # Liam Coohill
