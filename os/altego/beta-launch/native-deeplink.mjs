@@ -29,6 +29,8 @@ try {
   await page.route('**/api/auth/magic/verify', route => {
     verifyCalls++;
     const t = JSON.parse(route.request().postData() || '{}').token || '';
+    // The real server checks the HMAC; a forged payload with a bad signature gets 401.
+    if (t.endsWith('.badsig')) return route.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ ok: false, error: 'invalid_link' }) });
     let email = 'unknown';
     try { email = JSON.parse(Buffer.from(t.split('.')[1], 'base64url').toString()).email; } catch (_e) {}
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, access_token: 'session-for-' + (lieAbout || email), user: { id: 'u', email: lieAbout || email } }) });
@@ -71,6 +73,16 @@ try {
   await fire('altego://other/callback?token=' + encodeURIComponent(tok('me@x.com')));
   ok('foreign host / path: refused', !(await session()) && verifyCalls === 0);
 
+  await fire('https://www.alt-ego.org.evil/auth/callback?token=' + encodeURIComponent(tok('me@x.com')));
+  await fire('https://www.alt-ego.org/auth/callback/?token=' + encodeURIComponent(tok('me@x.com')));
+  ok('look-alike host (.evil) and trailing-slash path: refused', !(await session()) && verifyCalls === 0);
+
+  // Forged payload for MY address with a bad signature: the server refuses it; nothing stored, marker kept.
+  const forged = tok('me@x.com').replace(/\.fakesig$/, '.badsig');
+  await fire(CB + encodeURIComponent(forged));
+  ok('forged payload (bad signature): server 401, no session, marker kept', !(await session()) && verifyCalls === 1 && !!(await marker()), `verify ${verifyCalls}`);
+  verifyCalls = 0;
+
   // Server answers with a different address than requested: never stored.
   lieAbout = 'someone-else@x.com';
   await fire(CB + encodeURIComponent(tok('me@x.com')));
@@ -81,6 +93,13 @@ try {
   const s = await session();
   ok('my link for my address signs in (https callback)', verifyCalls === 2 && !!s && s.includes('session-for-me@x.com'), `verify ${verifyCalls}`);
   ok('marker consumed on success', !(await marker()));
+
+  // ultron F-1: a non-ASCII address decodes as UTF-8 and completes.
+  await page.evaluate(() => localStorage.removeItem('altego.auth.session'));
+  await setMarker('jürgen@x.com');
+  await fire(CB + encodeURIComponent(tok('jürgen@x.com')));
+  const s2 = await session();
+  ok('non-ASCII address (jürgen@) signs in', verifyCalls === 3 && !!s2 && s2.includes('session-for-j'), `verify ${verifyCalls}`);
   ok('marker never synced (not an altego.* key)', await page.evaluate(() => !Object.keys(localStorage).some(k => k.startsWith('altego.') && k.includes('magic'))));
   ok('no page errors', errors.length === 0, errors.slice(0, 2).join(' | '));
 } finally { await browser.close(); }
