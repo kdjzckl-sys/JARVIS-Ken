@@ -35,7 +35,7 @@ Reel to first answer today: reel, profile, bio link, landing, CTA, intake screen
 
 ## 2. Channels, ranked for a solo founder with $0 and 30 min/day
 
-Ranked on our own measured evidence first. Ferrari's 2026 solo-founder sweep (RESEARCH-solo-founder-gtm.md) re-ranks this when it lands.
+Ranked on our own measured evidence first, cross-checked against ferrari's 2026 solo-founder sweep (RESEARCH-solo-founder-gtm.md), which lands on the same top three.
 
 1. **Founder lane, personal IG.** Identity-question hooks, Kenneth on camera, original audio. 1 per day. The lab's two strongest measured effects (identity hook 7.88x, founder face 3.09x) are both here.
 2. **Direct sends to warm-not-close people.** Texts, group chats, DMs, with the reserved tags `kenneth-ep110` (texts) / `ep120` (group chats). 10 a day. Cheapest real test of whether strangers finish.
@@ -45,7 +45,11 @@ Ranked on our own measured evidence first. Ferrari's 2026 solo-founder sweep (RE
 6. **Founding-creator email ($0).** Already drafted (csuite/ugc-creators/OUTREACH-DRAFTS.md). Send after 10 stranger finishes, so there's something to show.
 7. **Reddit / Discord self-posts.** Gated. Read each sub's rules first. Never fake a user.
 
-Not this month: paid UGC (the Advisory Board voted 5/5 against until warm conversion is measured), paid ads, new features.
+8. **Gated: pay-per-view student creators** (the Jenni AI model, small): $1 per 1K views, hard cap $150-250/month, starts only after prompt-1 submits clear 70%. Paying to pour traffic into a 45% leak wastes it.
+
+Ferrari's sweep (RESEARCH-solo-founder-gtm.md) adds one hard truth: **the consumer apps scaling in 2026 run fleets of small accounts, not one founder account.** Founder video is how you get the first few hundred users, which is exactly where we are. The fleet comes after the funnel holds water.
+
+Not this month: retainer UGC (the Advisory Board voted 5/5 against until warm conversion is measured), paid ads, new features.
 
 ## 3. Kenneth's daily loop (30 minutes, every day through 10-31)
 
@@ -92,5 +96,5 @@ Inputs are what Kenneth controls, so they're the commitments. Outputs are read, 
 
 - Kenneth's grant: "post anything, but through me first". PRISM's reading: **every piece is approved by Kenneth before it goes out, and Kenneth publishes it.** The OS hard rule (nothing auto-posts, every export is published by hand) stands. An agent-publishes-after-approval path needs a ratified decision + an IG token: drafted at proposals/2026-10-21-approved-agent-publish.md, Kenneth's call.
 - **A/B/C runs on the hook, nothing else.** Same body, same CTA, three first-frame hooks. Each script carries A/B/C.
-- **Instrument:** Instagram Trial Reels (shown to non-followers first) where available on the account. Ferrari's sweep confirms its current limits.
+- **Instrument:** Instagram Trial Reels ([first-party](https://creators.instagram.com/blog/instagram-trial-reels)): one reel shown to non-followers first, stats in ~24h, optional auto-share to followers after 72h. **Instagram has no first-party multi-variant hook test** (the 4-variant tool is Facebook Reels). So A/B/C = three separate trial reels, each with a visibly different first frame, so they don't read as near-duplicates. Eligibility floor is unverified: Kenneth checks Settings > Account Status on both accounts once.
 - **Read:** 3-second hold and link taps per 1k views, per variant. At our volume a reach-only 5v5 test is ~60% power with ~27% false positives (reel-lab, 10-08), so treat every read as directional until a variant wins twice.

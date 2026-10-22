@@ -16,6 +16,16 @@ The chair never counts. This does. Rules (COUNCIL.md §6, council.json):
   - round-1 INVEST within one vote of the line = round 2 required (unless --quick)
 
 Exit: 0 verdict, 3 round 2 required, 4 void (no quorum), 2 bad input.
+
+Other councils (e.g. PRISM's Alt. Ego VC Council) pass `--council <path>` to a
+council JSON carrying a `scheme`:
+  {"votes": ["BACK","CHANGE","KILL"], "majority_wins": ["BACK","KILL"],
+   "fallback": "CHANGE", "required": [...]}
+Rule, fixed before any seat votes: a value in `majority_wins` with a strict
+majority of the seated council is the verdict; anything else is `fallback`.
+Round 2 is required when the leading `majority_wins` value is one short of a
+majority (unless --quick). Voids count against every value. `--apply` is refused
+for a non-default scheme (the registry's council field is the Pitch Council's).
 """
 from __future__ import annotations
 
@@ -40,8 +50,14 @@ def read_json(p: Path) -> dict:
     return json.loads(p.read_text(encoding="utf-8-sig"))
 
 
-def parse_vote(path: Path) -> tuple[dict | None, str]:
+DEFAULT_SCHEME = {"votes": ["INVEST", "PASS"], "yes": "INVEST", "required": list(REQUIRED)}
+
+
+def parse_vote(path: Path, scheme: dict | None = None) -> tuple[dict | None, str]:
     """(vote, '') or (None, why-void)."""
+    scheme = scheme or DEFAULT_SCHEME
+    allowed = [str(x).upper() for x in scheme["votes"]]
+    required = scheme.get("required") or list(REQUIRED)
     if not path.exists():
         return None, "no file"
     blocks = VOTE_RE.findall(path.read_text(encoding="utf-8-sig"))
@@ -54,9 +70,9 @@ def parse_vote(path: Path) -> tuple[dict | None, str]:
     if not isinstance(v, dict):
         return None, "vote block is not an object"
     vote = str(v.get("vote", "")).strip().upper()
-    if vote not in ("INVEST", "PASS"):
-        return None, f"vote is {v.get('vote')!r}, not INVEST or PASS"
-    for f in REQUIRED:
+    if vote not in allowed:
+        return None, f"vote is {v.get('vote')!r}, not {' or '.join(allowed)}"
+    for f in required:
         val = v.get(f)
         if not val or (isinstance(val, list) and not any(str(x).strip() for x in val)) \
                 or (isinstance(val, str) and not val.strip()):
@@ -65,7 +81,65 @@ def parse_vote(path: Path) -> tuple[dict | None, str]:
     return v, ""
 
 
+def count_scheme(run: Path, council: dict, quick: bool = False) -> dict:
+    """Majority-or-fallback count for a non-INVEST/PASS council (see module doc)."""
+    scheme = council["scheme"]
+    votes = [str(x).upper() for x in scheme["votes"]]
+    wins = [str(x).upper() for x in scheme.get("majority_wins", [])]
+    fallback = str(scheme["fallback"]).upper()
+    if fallback not in votes or any(w not in votes for w in wins):
+        raise ValueError("scheme: fallback and majority_wins must be listed in votes")
+    seats = [s["id"] for s in council["seats"]]
+    seated = len(seats)
+    need = seated // 2 + 1
+    quorum = int(council.get("quorum", need))
+    rows, r1_counts, any_r2 = [], {v: 0 for v in votes}, False
+    for sid in seats:
+        v1, why1 = parse_vote(run / f"r1-{sid}.md", scheme)
+        final, note, rnd = v1, why1, 1
+        if v1:
+            r1_counts[v1["vote"]] += 1
+        r2_path = run / f"r2-{sid}.md"
+        if r2_path.exists():
+            any_r2 = True
+            v2, why2 = parse_vote(r2_path, scheme)
+            if not v2:
+                note = f"round 2 void ({why2}); round 1 stands" if v1 else why1
+            elif v1 and v2["vote"] != v1["vote"]:
+                if v2.get("changed") and str(v2.get("new_evidence", "")).strip():
+                    final, note, rnd = v2, "flipped on new evidence", 2
+                else:
+                    note = "round-2 flip void (no new_evidence); round 1 stands"
+            else:
+                final, rnd = v2, 2
+                note = "held" if v1 else "round 1 void; round 2 counted"
+        rows.append({"seat": sid, "vote": final["vote"] if final else "VOID",
+                     "confidence": (final or {}).get("confidence", ""),
+                     "round": rnd if final else None, "note": note})
+    counts = {v: sum(r["vote"] == v for r in rows) for v in votes}
+    void = sum(r["vote"] == "VOID" for r in rows)
+    lead_r1 = max((r1_counts[w] for w in wins), default=0)
+    if seated - void < quorum:
+        verdict = "VOID"
+    elif not any_r2 and not quick and lead_r1 == need - 1:
+        verdict = "PENDING_ROUND2"
+    else:
+        winners = [w for w in wins if counts[w] >= need]
+        verdict = winners[0] if winners else fallback
+    return {
+        "run": run.relative_to(REPO).as_posix() if run.is_relative_to(REPO) else str(run),
+        "counted_at": dt.datetime.now().isoformat(timespec="seconds"),
+        "scheme": scheme, "seated": seated, "need": need, "quorum": quorum,
+        "counts": counts, "void": void, "rounds": 2 if any_r2 else 1,
+        "verdict": verdict,
+        "tally": "-".join(f"{counts[v]}{v[0]}" for v in votes),
+        "seats": rows,
+    }
+
+
 def count(run: Path, council: dict, quick: bool = False) -> dict:
+    if "scheme" in council:
+        return count_scheme(run, council, quick=quick)
     seats = [s["id"] for s in council["seats"]]
     seated = len(seats)
     need = seated // 2 + 1
@@ -149,7 +223,13 @@ def main() -> int:
     ap.add_argument("run_dir")
     ap.add_argument("--quick", action="store_true", help="never require round 2")
     ap.add_argument("--apply", action="store_true", help="write the verdict to the registry")
+    ap.add_argument("--council", help="council JSON (default: council.json next to this file)")
     a = ap.parse_args()
+    council_path = Path(a.council) if a.council else COUNCIL
+    council = read_json(council_path)
+    if "scheme" in council and a.apply:
+        print("tally: --apply is only for the Pitch Council's INVEST/PASS scheme")
+        return 2
 
     run = Path(a.run_dir)
     if not run.is_absolute():
@@ -162,14 +242,22 @@ def main() -> int:
         print("tally: run dir must be os/forge/ventures/<venture>/council/<date>/")
         return 2
     venture = run.parent.parent.name
-    t = count(run, read_json(COUNCIL), quick=a.quick)
+    try:
+        t = count(run, council, quick=a.quick)
+    except ValueError as e:
+        print(f"tally: {e}")
+        return 2
     (run / "tally.json").write_text(json.dumps(t, indent=2) + "\n", encoding="utf-8")
 
-    print(f"  PITCH COUNCIL  {venture}  {run.name}   rounds {t['rounds']}")
+    print(f"  {council.get('name', 'PITCH COUNCIL')}  {venture}  {run.name}   rounds {t['rounds']}")
     for r in t["seats"]:
         print(f"    {r['seat']:<11} {r['vote']:<7} {r['confidence']:<7} {r['note']}")
-    print(f"\n  INVEST {t['invest']}  PASS {t['pass']}  VOID {t['void']}   "
-          f"needs {t['need']} of {t['seated']}  (quorum {t['quorum']})")
+    if "scheme" in council:
+        print("\n  " + "  ".join(f"{k} {n}" for k, n in t["counts"].items())
+              + f"  VOID {t['void']}   majority {t['need']} of {t['seated']}  (quorum {t['quorum']})")
+    else:
+        print(f"\n  INVEST {t['invest']}  PASS {t['pass']}  VOID {t['void']}   "
+              f"needs {t['need']} of {t['seated']}  (quorum {t['quorum']})")
     if t["verdict"] == "VOID":
         print("  VERDICT  VOID -- below quorum. Rerun the void seats; this is not a kill.")
         return 4
@@ -177,7 +265,7 @@ def main() -> int:
         print("  ROUND 2 REQUIRED -- round 1 is within one vote of the line. "
               "Write CROSSREAD.md (anonymized) and redispatch every seat.")
         return 3
-    print(f"  VERDICT  {t['verdict']}  {t['tally']}" + ("  (close)" if t["close"] else ""))
+    print(f"  VERDICT  {t['verdict']}  {t['tally']}" + ("  (close)" if t.get("close") else ""))
     if a.apply:
         print("  " + apply(t, venture, run))
     return 0
