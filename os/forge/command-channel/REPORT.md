@@ -113,4 +113,21 @@ Spec: `os/forge/audits/2026-10-21-command-channel-phase-a.md`. The first fix-pas
   - `test_ledger`: backdating refused unless an importer (P3-3); KILL_CLEAR and CAP_RAISE notes must carry evidence; locked appends whole (P3-2).
   - `test_autoreply_context` (new, 15): only the assembler builds a NarrowContext; busy rows are slots only (title, attendees and location refused); the 10-business-day horizon; the fence nonce plus a marker-injection refusal; the classifier sees only the fenced inbound; taint; the gate only moves toward DRAFT; every egress rule fires individually; NFKC/casefold name match; the verdict module imports neither approvals nor ledger.
   - `test_stepup` (new, 16): spend-once, skew, no-seed, corrupt state, unknown keys, 8-thread single winner, evidence binding. **Plus 6 tests against the real `teams-front-door/src/teams_channel.py` TotpGate**, imported read-only under a private package name: the same constants, seed env and default path; the same seed decode, HOTP and ET day across both DST edges; a code that unlocked Teams can't approve; a code spent on an approval can't unlock Teams; the Locked tally is shared (10 stepup refusals hard-lock TotpGate); each side reads the other's state file.
-- **End:** `(cd os/forge/command-channel && JARVIS_CC_STATE="$(mktemp -d)" timeout 240 python -I -B -m unittest discover -s tests)` gives **243 tests, OK** (53 s).
+- **End:** `(cd os/forge/command-channel && JARVIS_CC_STATE="$(mktemp -d)" timeout 240 python -I -B -m unittest discover -s tests)` gives **243 tests, OK** (53 s). Then +3 tests so specific mutants have a deterministic killer: item attribution vs marker (M46), brief build anchors (M76), route waits on the outbox lock (M100). The stepup and `append_line_locked` concurrency tests were made deterministic by widening the race window with a patched slow read/write (M55, M110). That gives 246 OK.
+
+### Staged, not applied
+- `proposals/guard-deny.txt` holds the P1-1 step 3 proposal: a `bin/loops/guard.ps1` hunk plus `.claude/settings.json` deny entries for the command-channel state dir, the Teams step-up dir (the counter), `JARVIS_TEAMS_TOTP_SEED`, in-process `command_channel` imports, and the anchors.
+  - It deliberately does NOT deny the env name `JARVIS_CC_STATE`, because the forge test command sets it to a temp dir.
+  - It includes the seed-location ask: no User-scope env var; DPAPI blob per process; rotate after.
+  - It ends with the ceiling: string rules are speed bumps, and the real fix is principal separation.
+  - Nothing in `.claude/` or `bin/loops/` was edited.
+
+### Mutants (in progress; chunks of 18-20 at 9-10 jobs, each chunk time-boxed to 240 s)
+- `tests/mutants.py` was rewritten:
+  - The 41 originals are kept. Seven had stale FIND text after the P1/P2 edits (M05, M06, M07, M22, M31, M37, M39) and are re-pointed. M06's FIND now matched twice, so it was narrowed.
+  - **94 new mutants** (M42-M140), one per new check.
+  - New flags: `--check`, `--ids/--slice`, `--jobs`, `--no-baseline`/`--baseline-only`. Results are flushed per line.
+  - **TIMEOUT is no longer counted as killed.**
+- `--check`: 135/135 FINDs apply exactly once. Baseline against a copy: PASS (55 s).
+- M01-M59 (58 run): 57 killed, 1 survived. **M20 SURVIVED, and it is an equivalent mutant now.**
+  - P2-1 made `is_killed()` read the ledger, so a broken chain already returns killed before `_check()` reaches its own `if not v.ok`. That refusal is unreachable: it is kept as defense in depth and retired from the score with this reason recorded.

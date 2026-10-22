@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Journey · Jeff Thomas · Posters</title>
+<!--
+  THE JOURNEY (Mon Nov 9) - five poster directions for the CMO review.
+  Edit THIS file. build.py splices fonts, logo, candles, ticker and the RSVP QR
+  into posters.html and renders every poster. Never hand-edit posters.html.
+  Canvas = 1080 x 1350 (Instagram 4:5), the same frame the SHU Real Estate Club
+  posts its speaker cards in.
+-->
+<style>
+{{FONTS}}
+
+:root {
+  --navy: #0E1526;
+  --navy-2: #16203A;
+  --ink: #101014;
+  --gold: #FFC426;
+  --gold-deep: #E0A400;
+  --paper: #EDEAE1;
+  --muted: #9AA3B8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+@page { size: 1080px 1350px; margin: 0; }
+html, body { background: #22262e; }
+body { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0; }
+body.solo { padding: 0; gap: 0; }
+
+.poster {
+  position: relative; width: 1080px; height: 1350px; overflow: hidden;
+  font-family: 'Source Sans 3', sans-serif; color: #fff;
+  break-after: page; page-break-after: always;
+}
+.anton { font-family: 'AntonX', Impact, sans-serif; font-weight: 400; }
+.script { font-family: 'KaushanX', cursive; }
+.serif { font-family: 'Instrument Serif', serif; font-weight: 400; }
+.caps { text-transform: uppercase; letter-spacing: .22em; font-weight: 600; }
+.abs { position: absolute; }
+/* The source headshot is cropped at both shoulders, so its side edges are hard
+   photo borders. Fade both sides and the bottom so the suit dissolves into the ground. */
+.jeff { position: absolute; display: block;
+  --fs: 62%; --fe: 97%; --sl: 16%; --sr: 84%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 var(--sl), #000 var(--sr), transparent 100%),
+                      linear-gradient(to bottom, #000 0%, #000 var(--fs), transparent var(--fe));
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.candles { position: absolute; inset: 0; width: 100%; height: 100%; }
+.qr { background: #fff; padding: 10px; border-radius: 6px; }
+.qr svg, .qr img { display: block; width: 100%; height: 100%; }
+.qr-pending {
+  border: 3px dashed var(--gold); border-radius: 6px; display: flex; align-items: center;
+  justify-content: center; text-align: center; font-weight: 700; font-size: 15px;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--gold); line-height: 1.3;
+}
+.logo svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- 01 THE HEADLINER : the Real Estate Club speaker card, in Unity colours ---------- */
+#p1 { background: var(--navy); }
+#p1 .candles { opacity: .55; }
+#p1 .shade { position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(14,21,38,.92) 0%, rgba(14,21,38,.35) 32%, rgba(14,21,38,0) 55%, rgba(14,21,38,.55) 100%); }
+#p1 .glow { position: absolute; left: 190px; top: 380px; width: 700px; height: 700px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,196,38,.28) 0%, rgba(255,196,38,0) 65%); }
+#p1 .kicker { top: 62px; left: 0; right: 0; text-align: center; color: var(--gold); font-size: 21px; }
+#p1 .name { top: 92px; left: 0; right: 0; text-align: center; font-size: 176px; line-height: 1; letter-spacing: .01em; }
+#p1 .title { top: 292px; left: 0; right: 0; text-align: center; font-size: 21px; color: #DDE2EC; letter-spacing: .16em; }
+#p1 .rule { top: 338px; left: 480px; width: 120px; height: 3px; background: var(--gold); }
+#p1 .when { top: 360px; left: 0; right: 0; text-align: center; font-size: 26px; font-weight: 600; letter-spacing: .06em; }
+#p1 .jeff { left: 220px; top: 430px; width: 640px;
+  filter: drop-shadow(0 0 1.5px rgba(255,196,38,.85)) drop-shadow(0 0 36px rgba(255,196,38,.22)); }
+#p1 .base { position: absolute; left: 0; right: 0; bottom: 0; height: 230px;
+  background: linear-gradient(180deg, rgba(14,21,38,0) 0%, rgba(14,21,38,.92) 55%, var(--navy) 100%); }
+#p1 .logo { left: 54px; bottom: 48px; width: 230px; height: 142px; }
+#p1 .rsvp { right: 54px; bottom: 48px; text-align: center; }
+#p1 .rsvp .qr, #p1 .rsvp .qr-pending { width: 150px; height: 150px; }
+#p1 .rsvp .lbl { margin-top: 10px; font-size: 16px; color: var(--gold); }
+#p1 .where { left: 0; right: 0; bottom: 60px; text-align: center; font-size: 18px; color: #DDE2EC; letter-spacing: .14em; line-height: 1.55; }
+
+/* ---------- 02 SAVE THE DATE : giant numerals, Jeff in front of them ---------- */
+#p2 { background: var(--ink); }
+#p2 .candles { opacity: .35; }
+#p2 .script-top { top: 58px; left: 0; right: 0; text-align: center; color: var(--gold); font-size: 92px; transform: rotate(-3deg); }
+#p2 .sub { top: 196px; left: 0; right: 0; text-align: center; font-size: 22px; color: #DDE2EC; }
+#p2 .digits { top: 250px; left: 0; right: 0; text-align: center; font-size: 440px; line-height: 1; letter-spacing: -.01em;
+  color: transparent; -webkit-text-stroke: 4px var(--gold); }
+#p2 .digits b { color: var(--gold); -webkit-text-stroke: 0; font-weight: 400; }
+#p2 .jeff { left: 300px; top: 380px; width: 520px; filter: drop-shadow(0 20px 40px rgba(0,0,0,.55)); }
+#p2 .band { left: 0; right: 0; bottom: 70px; height: 250px; background: var(--paper); color: var(--ink); }
+#p2 .band .evt { position: absolute; left: 56px; top: 34px; font-size: 22px; color: var(--gold-deep); }
+#p2 .band .nm { position: absolute; left: 56px; top: 66px; font-size: 92px; line-height: 1; }
+#p2 .band .tt { position: absolute; left: 58px; top: 168px; font-size: 19px; letter-spacing: .1em; font-weight: 600; color: #3B3F4A; text-transform: uppercase; }
+#p2 .band .dt { position: absolute; left: 58px; top: 200px; font-size: 19px; letter-spacing: .1em; font-weight: 700; text-transform: uppercase; }
+#p2 .band .qr, #p2 .band .qr-pending { position: absolute; right: 56px; top: 34px; width: 150px; height: 150px; }
+#p2 .band .qr { border: 2px solid var(--ink); }
+#p2 .band .qr-pending { color: var(--gold-deep); border-color: var(--gold-deep); }
+#p2 .band .lbl { position: absolute; right: 56px; top: 196px; width: 150px; text-align: center; font-size: 15px; color: var(--ink); }
+#p2 .tape { left: 0; right: 0; bottom: 0; height: 70px; background: var(--gold); color: var(--ink);
+  display: flex; align-items: center; white-space: nowrap; overflow: hidden; font-size: 30px; letter-spacing: .06em; }
+#p2 .logo { right: 40px; top: 40px; width: 150px; height: 92px; }
+
+/* ---------- 03 THE PROGRAM : the run of show, the way the club posts its program cards ---------- */
+#p3 { background: var(--navy); }
+#p3 .candles { opacity: .40; }
+#p3 .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,21,38,.96) 0%, rgba(14,21,38,.85) 50%, rgba(14,21,38,.1) 78%); }
+#p3 .jeff { left: 610px; top: 330px; width: 680px; filter: drop-shadow(0 0 1.5px rgba(255,196,38,.8)) drop-shadow(-20px 0 50px rgba(0,0,0,.5)); }
+#p3 .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(180deg, rgba(14,21,38,0), var(--navy) 80%); }
+#p3 .kicker { top: 60px; left: 64px; color: var(--gold); font-size: 20px; }
+#p3 .hd { top: 88px; left: 60px; font-size: 150px; line-height: 1; }
+#p3 .hd2 { top: 250px; left: 64px; font-size: 24px; font-weight: 600; letter-spacing: .08em; color: #DDE2EC; text-transform: uppercase; }
+#p3 .list { top: 326px; left: 64px; width: 620px; }
+#p3 .item { position: relative; padding: 0 0 0 26px; margin-bottom: 38px; border-left: 2px solid rgba(154,163,184,.35); }
+#p3 .item .t { font-family: 'AntonX', Impact, sans-serif; color: var(--gold); font-size: 28px; letter-spacing: .04em; line-height: 1.05; }
+#p3 .item .h { font-size: 29px; font-weight: 700; line-height: 1.15; margin-top: 4px; }
+#p3 .item .d { font-size: 20px; color: #C2C9D6; line-height: 1.3; margin-top: 4px; }
+#p3 .item.feat { border-left: 6px solid var(--gold); padding-left: 22px; }
+#p3 .item.feat .h { font-size: 38px; }
+#p3 .item .tag { display: inline-block; margin-left: 10px; padding: 3px 9px 2px; background: var(--gold); color: var(--ink);
+  font-family: 'Source Sans 3', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .14em; vertical-align: 4px; }
+#p3 .logo { left: 56px; bottom: 44px; width: 200px; height: 123px; }
+#p3 .where { left: 290px; bottom: 74px; font-size: 18px; color: #DDE2EC; letter-spacing: .12em; line-height: 1.55; }
+#p3 .rsvp { right: 54px; bottom: 44px; text-align: center; }
+#p3 .rsvp .qr, #p3 .rsvp .qr-pending { width: 140px; height: 140px; }
+#p3 .rsvp .lbl { margin-top: 8px; font-size: 15px; color: var(--gold); }
+
+/* ---------- 04 THE CONVERSATION : editorial, paper ground, Jeff in an arch ---------- */
+#p4 { background: var(--paper); color: var(--ink); }
+#p4 .kicker { top: 64px; left: 0; right: 0; text-align: center; font-size: 20px; color: var(--gold-deep); }
+#p4 .hl { top: 96px; left: 0; right: 0; text-align: center; font-size: 112px; line-height: .98; font-style: italic; letter-spacing: -.01em; }
+#p4 .arch-ring { left: 252px; top: 342px; width: 576px; height: 690px; border: 3px solid var(--gold-deep); border-radius: 288px 288px 0 0; }
+#p4 .arch { left: 270px; top: 360px; width: 540px; height: 672px; border-radius: 270px 270px 0 0; overflow: hidden; background: var(--navy); }
+#p4 .arch .candles { opacity: .7; }
+#p4 .arch .jeff { left: 30px; top: 90px; width: 480px; }
+#p4 .nm { top: 1052px; left: 0; right: 0; text-align: center; font-size: 86px; line-height: 1; }
+#p4 .tt { top: 1148px; left: 0; right: 0; text-align: center; font-size: 19px; letter-spacing: .16em; color: #3B3F4A; }
+#p4 .row { left: 64px; right: 64px; top: 1196px; height: 110px; border-top: 2px solid var(--ink); display: flex; }
+#p4 .row .c { flex: 1; padding: 18px 0 0; }
+#p4 .row .c + .c { border-left: 1px solid rgba(16,16,20,.25); padding-left: 24px; }
+#p4 .row .k { font-size: 14px; letter-spacing: .2em; font-weight: 700; color: var(--gold-deep); text-transform: uppercase; }
+#p4 .row .v { font-size: 24px; font-weight: 700; margin-top: 6px; line-height: 1.15; }
+#p4 .row .c.q { flex: 0 0 116px; padding-top: 10px; }
+#p4 .row .qr, #p4 .row .qr-pending { width: 96px; height: 96px; padding: 6px; }
+#p4 .row .qr { border: 2px solid var(--ink); }
+#p4 .row .qr-pending { font-size: 10px; color: var(--gold-deep); border-color: var(--gold-deep); }
+#p4 .logo { left: 56px; top: 1040px; width: 150px; height: 92px; }
+#p4 .rsvp-l { right: 64px; top: 1078px; font-size: 15px; letter-spacing: .2em; font-weight: 700; color: var(--ink); text-align: right; line-height: 1.5; }
+
+/* ---------- 05 ADMIT ONE : gold ground, ticket, ticker tape ---------- */
+#p5 { background: var(--gold); color: var(--ink); }
+#p5 .tape { left: 0; right: 0; height: 64px; background: var(--ink); color: var(--gold);
+  display: flex; align-items: center; white-space: nowrap; overflow: hidden; font-size: 28px; letter-spacing: .06em; }
+#p5 .tape.top { top: 0; } #p5 .tape.bot { bottom: 0; }
+#p5 .pres { top: 104px; left: 70px; font-size: 21px; }
+#p5 .logo { right: 66px; top: 92px; width: 170px; height: 105px; }
+#p5 .big { top: 136px; left: 64px; font-size: 128px; line-height: 1; }
+#p5 .card { left: 64px; right: 64px; top: 420px; height: 790px; background: var(--ink); border-radius: 22px; overflow: hidden; color: #fff; }
+#p5 .card .candles { opacity: .45; }
+#p5 .notch { position: absolute; width: 60px; height: 60px; border-radius: 50%; background: var(--gold); top: 568px; }
+#p5 .notch.l { left: -30px; } #p5 .notch.r { right: -30px; }
+#p5 .perf { position: absolute; left: 50px; right: 50px; top: 597px; border-top: 4px dashed rgba(255,196,38,.75); }
+#p5 .card .admit { position: absolute; left: 580px; top: 46px; font-size: 19px; color: var(--gold); }
+#p5 .card .nm { position: absolute; left: 576px; top: 78px; font-size: 104px; line-height: .95; color: var(--gold); }
+#p5 .card .tt { position: absolute; left: 580px; top: 290px; width: 330px; font-size: 17px; letter-spacing: .12em; line-height: 1.45; color: #DDE2EC; }
+#p5 .card .sess { position: absolute; left: 578px; top: 384px; width: 330px; font-size: 38px; line-height: 1.05; }
+#p5 .card .sess small { display: block; margin-top: 10px; font-family: 'Source Sans 3', sans-serif; font-size: 17px; line-height: 1.35; color: #C2C9D6; letter-spacing: .02em; }
+#p5 .stub { position: absolute; left: 50px; right: 50px; top: 628px; height: 140px; display: flex; }
+#p5 .stub .c { flex: 1; }
+#p5 .stub .c + .c { border-left: 1px solid rgba(255,255,255,.2); padding-left: 22px; }
+#p5 .stub .k { font-size: 14px; letter-spacing: .2em; font-weight: 700; color: var(--gold); }
+#p5 .stub .v { font-size: 30px; line-height: 1.05; margin-top: 8px; }
+#p5 .stub .v small { display: block; font-family: 'Source Sans 3', sans-serif; font-size: 16px; color: #C2C9D6; margin-top: 4px; letter-spacing: .04em; }
+#p5 .stub .c.q { flex: 0 0 150px; display: flex; flex-direction: column; align-items: center; }
+#p5 .stub .qr, #p5 .stub .qr-pending { width: 112px; height: 112px; padding: 7px; }
+#p5 .stub .qr-pending { font-size: 11px; }
+#p5 .stub .lbl { font-size: 13px; color: var(--gold); margin-top: 6px; }
+/* Jeff breaks out of the top of the ticket and is clipped at the perforation */
+#p5 .jeff-mask { position: absolute; left: 64px; top: 0; width: 952px; height: 1016px; overflow: hidden; z-index: 3; pointer-events: none; }
+#p5 .jeff-mask .jeff { left: 30px; top: 306px; width: 520px; --fs: 80%; --fe: 100%; filter: drop-shadow(0 18px 30px rgba(0,0,0,.35)); }
+#p3 .jeff { --sr: 100%; --fs: 70%; }
+#p4 .arch .jeff { --fs: 72%; --fe: 88%; }
+</style>
+</head>
+<body class="{{BODYCLASS}}">
+
+<!-- 01 THE HEADLINER -->
+<section class="poster" id="p1">
+  {{CANDLES}}
+  <div class="shade"></div>
+  <div class="glow"></div>
+  <div class="abs kicker caps">Unity Trendsetters presents &middot; The Journey</div>
+  <div class="abs name anton">JEFF THOMAS</div>
+  <div class="abs title caps">{{TITLE}} &middot; Nasdaq</div>
+  <div class="abs rule"></div>
+  <div class="abs when">{{DAY_LONG}} &middot; {{TIME_SHORT}}</div>
+  <img class="jeff" src="assets/jeff-web.png" alt="Jeff Thomas">
+  <div class="base"></div>
+  <div class="abs logo">{{LOGO_REV}}</div>
+  <div class="abs where caps">Capital, Growth &amp; Leadership<br>{{PLACE}}</div>
+  <div class="abs rsvp">{{QR}}<div class="lbl caps">Scan to RSVP</div></div>
+</section>
+
+<!-- 02 SAVE THE DATE -->
+<section class="poster" id="p2">
+  {{CANDLES}}
+  <div class="abs logo">{{LOGO_REV}}</div>
+  <div class="abs script-top script">Save the Date</div>
+  <div class="abs sub caps">The Journey &middot; {{DAY_LONG}}</div>
+  <div class="abs digits anton">11<b>.</b>09</div>
+  <img class="jeff" src="assets/jeff-web.png" alt="Jeff Thomas">
+  <div class="abs band">
+    <div class="evt caps">A conversation with</div>
+    <div class="nm anton">JEFF THOMAS</div>
+    <div class="tt">{{TITLE}}, Nasdaq</div>
+    <div class="dt">{{TIME_LONG}} &middot; {{PLACE}}</div>
+    {{QR}}
+    <div class="lbl caps">Scan to RSVP</div>
+  </div>
+  <div class="abs tape anton">{{TICKER}}</div>
+</section>
+
+<!-- 03 THE PROGRAM -->
+<section class="poster" id="p3">
+  {{CANDLES}}
+  <img class="jeff" src="assets/jeff-web.png" alt="Jeff Thomas">
+  <div class="shade"></div>
+  <div class="fade"></div>
+  <div class="abs kicker caps">Unity Trendsetters presents</div>
+  <div class="abs hd anton">THE JOURNEY</div>
+  <div class="abs hd2">Leadership, Enterprise &amp; Opportunity &middot; {{DAY_SHORT}}</div>
+  <div class="abs list">
+    <div class="item"><div class="t">{{T1}}</div><div class="h">Welcome &amp; Opening Remarks</div><div class="d">John Gaiters, Founder of Unity &middot; Mark Schild, Associate Dean</div></div>
+    <div class="item"><div class="t">{{T2}}</div><div class="h">Unity Trendsetters: A Student Perspective</div></div>
+    <div class="item"><div class="t">{{T3}}</div><div class="h">Defining Moments: The Making of a Leader</div><div class="d">Executives on the decisions that shaped their careers</div></div>
+    <div class="item"><div class="t">{{T4}}</div><div class="h">Student Dialogue</div><div class="d">Your questions, to the executive panel</div></div>
+    <div class="item feat"><div class="t">{{T5}} <span class="tag">FEATURED</span></div><div class="h">Capital, Growth &amp; Leadership</div><div class="d">Jeff Thomas, {{TITLE}}, Nasdaq, in conversation with a journalist</div></div>
+    <div class="item"><div class="t">{{T6}}</div><div class="h">Closing Reflections &middot; Connections</div></div>
+  </div>
+  <div class="abs logo">{{LOGO_REV}}</div>
+  <div class="abs where caps">{{DAY_SHORT}} &middot; {{TIME_SHORT}}<br>{{PLACE}}</div>
+  <div class="abs rsvp">{{QR}}<div class="lbl caps">Scan to RSVP</div></div>
+</section>
+
+<!-- 04 THE CONVERSATION -->
+<section class="poster" id="p4">
+  <div class="abs kicker caps">The Journey &middot; A conversation on</div>
+  <div class="abs hl serif">Capital, Growth<br>&amp; Leadership.</div>
+  <div class="abs arch-ring"></div>
+  <div class="abs arch">{{CANDLES}}<img class="jeff" src="assets/jeff-web.png" alt="Jeff Thomas"></div>
+  <div class="abs logo">{{LOGO_INK}}</div>
+  <div class="abs rsvp-l">SCAN<br>TO RSVP &darr;</div>
+  <div class="abs nm anton">JEFF THOMAS</div>
+  <div class="abs tt caps">{{TITLE}} &middot; Nasdaq</div>
+  <div class="abs row">
+    <div class="c"><div class="k">When</div><div class="v">{{DAY_LONG}}</div></div>
+    <div class="c"><div class="k">Time</div><div class="v">{{TIME_LONG}}</div></div>
+    <div class="c"><div class="k">Where</div><div class="v">{{PLACE_SHORT}}</div></div>
+    <div class="c q">{{QR}}</div>
+  </div>
+</section>
+
+<!-- 05 ADMIT ONE -->
+<section class="poster" id="p5">
+  <div class="abs tape top anton">{{TICKER}}</div>
+  <div class="abs pres caps">Unity Trendsetters presents</div>
+  <div class="abs logo">{{LOGO_MONO}}</div>
+  <div class="abs big anton">THE JOURNEY</div>
+  <div class="abs card">
+    {{CANDLES}}
+    <div class="admit caps">Admit one &middot; Featuring</div>
+    <div class="nm anton">JEFF<br>THOMAS</div>
+    <div class="tt caps">{{TITLE}},<br>Nasdaq</div>
+    <div class="sess serif">Capital, Growth &amp; Leadership<small>In conversation with a journalist, plus an executive panel and open student Q&amp;A.</small></div>
+    <div class="notch l"></div><div class="notch r"></div>
+    <div class="perf"></div>
+    <div class="stub">
+      <div class="c"><div class="k">DATE</div><div class="v anton">{{DAY_SHORT}}<small>2026</small></div></div>
+      <div class="c"><div class="k">TIME</div><div class="v anton">{{TIME_SHORT}}<small>{{TIME_NOTE}}</small></div></div>
+      <div class="c"><div class="k">PLACE</div><div class="v anton">SETON HALL<small>South Orange campus &middot; room TBA</small></div></div>
+      <div class="c q">{{QR}}<div class="lbl caps">RSVP</div></div>
+    </div>
+  </div>
+  <div class="jeff-mask"><img class="jeff" src="assets/jeff-web.png" alt="Jeff Thomas"></div>
+  <div class="abs tape bot anton">{{TICKER}}</div>
+</section>
+
+</body>
+</html>
