@@ -10,9 +10,8 @@
     "build": "next build",
     "start": "next start -p 3061",
     "typecheck": "tsc --noEmit",
-    "test:no-writes": "node --experimental-strip-types ../tests/no_write_paths.mts",
-    "test:validate": "node --experimental-strip-types ../tests/validate_corpus.mts",
-    "test:sweep": "node --experimental-strip-types ../tests/anon_sweep.mts"
+    "test": "python -I -B -m unittest discover -s ../tests -p \"test_*.py\"",
+    "test:sweep": "node --experimental-strip-types --no-warnings ../tests/anon_sweep.mts"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.0",

@@ -4,8 +4,14 @@ import "./globals.css";
 
 // Self-hosted at build time by next/font: no third-party request at runtime,
 // which the CSP (font-src 'self') requires.
-const display = Big_Shoulders({ subsets: ["latin"], variable: "--font-display" });
+// next/font has no fallback metrics for Big Shoulders; without this it warns on every build.
+const display = Big_Shoulders({ subsets: ["latin"], variable: "--font-display", adjustFontFallback: false });
 const text = Atkinson_Hyperlegible({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-text" });
+
+// Every page renders per request: the CSP nonce from middleware.ts only reaches
+// Next's inline scripts on a dynamic render (a prerendered /login would be
+// blocked by its own CSP), and no response may be served from a shared cache.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Signal",
