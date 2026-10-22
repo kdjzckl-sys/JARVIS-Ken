@@ -109,6 +109,7 @@ try {
     await page.waitForTimeout(2000);
     const claimed = await page.evaluate(() => {
       localStorage.setItem('altego.identity', '{"k":"guest-answers"}');
+      sessionStorage.setItem('altego_save_intent', String(Date.now()));   // set by gateSignInGoogle in real use
       const r = applyProfileToState({ userId: 'u-new', data: null, onboardingComplete: false, archetype: null });
       return { r, owner: localStorage.getItem('altego.owner'), nonce: sessionStorage.getItem('altego_guest'), kept: localStorage.getItem('altego.identity') };
     });
@@ -123,11 +124,57 @@ try {
     await page.goto(base + '/app', { waitUntil: 'networkidle' });
     await page.waitForTimeout(2000);
     let r = null;
-    try { r = await page.evaluate(p => { localStorage.setItem('altego.identity', '{"k":"guest-answers"}'); return applyProfileToState(p); }, prof); }
+    // Intent IS set, so only the account-not-empty rule can stop the claim.
+    try { r = await page.evaluate(p => { localStorage.setItem('altego.identity', '{"k":"guest-answers"}'); sessionStorage.setItem('altego_save_intent', String(Date.now())); return applyProfileToState(p); }, prof); }
     catch (_e) { r = 'handoff(reloaded)'; }
     await page.waitForLoadState('networkidle'); await page.waitForTimeout(1500);
     const after = await page.evaluate(() => ({ owner: localStorage.getItem('altego.owner'), kept: localStorage.getItem('altego.identity') }));
     ok(`T6 ${label}: not claimed, guest answers wiped`, String(r).startsWith('handoff') && !after.kept, JSON.stringify({ r, ...after }));
+    await ctx.close();
+  }
+  {
+    // ultron P1-1: a session that arrives without this tab choosing to save (planted token,
+    // deep link) can't claim, even in the right tab with an empty account.
+    const { ctx, page } = await fresh();
+    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(2000);
+    let r = null;
+    try { r = await page.evaluate(() => { sessionStorage.removeItem('altego_save_intent'); localStorage.setItem('altego.identity', '{"k":"x"}'); return applyProfileToState({ userId: 'attacker', data: null }); }); }
+    catch (_e) { r = 'handoff(reloaded)'; }
+    ok('T6 no save intent: not claimed', String(r).startsWith('handoff'), String(r));
+    await ctx.close();
+  }
+  {
+    // Stale intent (>15 min) can't claim either.
+    const { ctx, page } = await fresh();
+    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(2000);
+    let r = null;
+    try { r = await page.evaluate(() => { sessionStorage.setItem('altego_save_intent', String(Date.now() - 16 * 60 * 1000)); localStorage.setItem('altego.identity', '{"k":"x"}'); return applyProfileToState({ userId: 'u-late', data: null }); }); }
+    catch (_e) { r = 'handoff(reloaded)'; }
+    ok('T6 stale save intent: not claimed', String(r).startsWith('handoff'), String(r));
+    await ctx.close();
+  }
+  {
+    // ultron P2-1: no Account link for a guest; a reload after the reveal shows the reveal, not the worlds.
+    const { ctx, page, errors } = await fresh();
+    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(2000);
+    const acct = await page.evaluate(() => document.getElementById('sign-out-link').classList.contains('shown'));
+    ok('T7 guest: no Account link', !acct);
+    await page.evaluate(() => {
+      const s = JSON.parse(sessionStorage.getItem('altego_state') || '{}');
+      s.archetype = { primaryKey: 'sage', secondaryKey: 'hero', primary: 'The Sage', primaryShortName: 'Sage', secondary: 'The Hero', shadow: 'The Know-It-All', pathway: 'Test Path', pathwayLine: 'test line', essence: 'test essence' };
+      sessionStorage.setItem('altego_state', JSON.stringify(s));
+    });
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForTimeout(2500);
+    const s = await page.evaluate(() => ({ active: [...document.querySelectorAll('.screen.active')].map(e => e.id), shell: document.getElementById('app-shell').classList.contains('active'), name: (document.getElementById('reveal-archetype-name') || {}).textContent }));
+    ok('T8 guest reload after reveal: reveal, not worlds', s.active.includes('reveal') && !s.shell && s.name === 'Sage', JSON.stringify(s));
+    await page.evaluate(() => enterApp('home'));
+    const gate = await page.evaluate(() => { const g = document.getElementById('auth-gate'); return g.classList.contains('shown') && g.classList.contains('saving'); });
+    ok('T8 enterApp as guest opens the save gate', gate);
+    ok('T8 no page errors', errors.length === 0, errors.slice(0, 2).join(' | '));
     await ctx.close();
   }
   {
