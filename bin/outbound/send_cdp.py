@@ -188,7 +188,13 @@ def reverify(messages: list[dict], exclude: Path) -> tuple[list[dict], list[tupl
 
 DEALS = sg.REPO / "areas" / "auctus" / "lambo" / "deals.json"
 LAMBO_LOG = sg.REPO / "areas" / "auctus" / "lambo" / "log.csv"
+SIDECAR = gate.SIDECAR                     # bosch's channels.json: second contacts live here
 OPEN_STAGES = ("sourced", "contacted")     # the only stages outbound may touch (dyno's rule)
+# RG2-2/RG2-6: every w43 first touch was a call or voicemail. A callback is most
+# likely, and least likely to be logged yet, in the first few business days, so
+# a follow-up waits this long after the last logged touch. gate.config.json
+# `followup_min_business_days` overrides it.
+FOLLOWUP_MIN_BUSINESS_DAYS = 3
 FREEMAIL = frozenset({
     "gmail.com", "googlemail.com", "yahoo.com", "ymail.com", "rocketmail.com", "hotmail.com",
     "outlook.com", "live.com", "msn.com", "aol.com", "icloud.com", "me.com", "mac.com",
@@ -202,13 +208,14 @@ def _key(s: object) -> str:
 
 
 def lead_book() -> dict:
-    """slug -> deal, plus title-key -> slug and email -> slug indexes."""
+    """slug -> deal, title-key -> slug, and email -> every slug that owns it
+    (deals.json channels.email, plus bosch's sidecar, where second contacts live)."""
     try:
         d = json.loads(DEALS.read_text(encoding="utf-8-sig"))
     except Exception as exc:
         raise sg.Refused(f"deals.json unreadable ({exc!r}); cannot check reply state. Refusing.")
     deals = d if isinstance(d, list) else d.get("deals", [])
-    by_slug, by_title, by_email = {}, {}, {}
+    by_slug, by_title, owners = {}, {}, {}
     for x in deals:
         if not isinstance(x, dict) or not x.get("id"):
             continue
@@ -218,8 +225,35 @@ def lead_book() -> dict:
         ch = x.get("channels") if isinstance(x.get("channels"), dict) else {}
         e = str(ch.get("email") or "").strip().lower()
         if "@" in e:
-            by_email.setdefault(e, slug)
-    return {"by_slug": by_slug, "by_title": by_title, "by_email": by_email}
+            owners.setdefault(e, set()).add(slug)
+    try:
+        side = json.loads(SIDECAR.read_text(encoding="utf-8-sig")) if SIDECAR.exists() else {}
+    except Exception as exc:
+        raise sg.Refused(f"enrichment sidecar unreadable ({exc!r}); cannot bind address to lead. Refusing.")
+    for lid, rec in (side.get("leads") or {}).items():
+        em = ((rec or {}).get("channels") or {}).get("email") or {}
+        e = str((em.get("value") if isinstance(em, dict) else "") or "").strip().lower()
+        if "@" in e:
+            owners.setdefault(e, set()).add(str(lid))
+    return {"by_slug": by_slug, "by_title": by_title, "owners": owners}
+
+
+def business_days_since(last: str, today: str) -> int:
+    """Weekdays d with last < d <= today."""
+    a, b = dt.date.fromisoformat(last), dt.date.fromisoformat(today)
+    n, d = 0, a
+    while d < b:
+        d += dt.timedelta(days=1)
+        n += d.weekday() < 5
+    return n
+
+
+def followup_min_days() -> int:
+    try:
+        v = json.loads(sg.CONFIG_PATH.read_text(encoding="utf-8-sig")).get("followup_min_business_days")
+        return max(1, int(v)) if v is not None else FOLLOWUP_MIN_BUSINESS_DAYS
+    except Exception:
+        return FOLLOWUP_MIN_BUSINESS_DAYS
 
 
 def _slug_for(company: str, book: dict) -> str | None:
@@ -252,38 +286,70 @@ def lead_history(book: dict) -> dict[str, dict]:
     return hist
 
 
-def reply_state_problem(m: dict, book: dict, hist: dict, today: str | None = None) -> str | None:
-    """None if the ledger allows this message; otherwise the reason it doesn't."""
-    to = str(m.get("to") or "").strip().lower()
-    slug = str(m.get("lead_slug") or "")
+def _stage(book: dict, slug: str) -> str:
+    return str(book["by_slug"][slug].get("stage") or "").strip().lower()
+
+
+def _response_problem(slug: str, book: dict, hist: dict) -> str | None:
+    """Applies to EVERY lead that owns the address: a reply on any duplicate
+    record is still a reply."""
     if slug not in book["by_slug"]:
-        slug = book["by_email"].get(to, "")
-    if not slug:
-        return "no lead record in deals.json to check reply state against"
-    stage = str(book["by_slug"][slug].get("stage") or "").strip().lower()
+        return f"lead {slug!r} owns this address but has no deals.json record to check reply state against"
+    stage = _stage(book, slug)
     if stage not in OPEN_STAGES:
-        return f"lead stage is {stage or 'blank'!r}: lambo owns this lead, no automated touch"
+        return f"lead {slug} stage is {stage or 'blank'!r}: lambo owns this lead, no automated touch"
     h = hist.get(slug) or {"responded": set(), "last_touch": ""}
     if h["responded"]:
-        return (f"lead has moved to {sorted(h['responded'])} before: a response is on record, "
+        return (f"lead {slug} has moved to {sorted(h['responded'])} before: a response is on record, "
                 "hand to lambo")
-    if str(m.get("touch") or "").lower() == "followup":
-        if stage != "contacted":
-            return "follow-up to a lead never recorded as contacted"
-        today = today or sg.now().date().isoformat()
-        if not h["last_touch"]:
-            return "follow-up with no dated first touch in lambo's log"
-        if h["last_touch"] >= today:
-            return f"follow-up on the same day as the last touch ({h['last_touch']})"
     return None
 
 
-def inbound_query(to: str) -> str:
+def reply_state_problem(m: dict, book: dict, hist: dict, today: str | None = None,
+                        min_days: int | None = None) -> str | None:
+    """None if the ledger allows this message; otherwise the reason it doesn't.
+    RG2-3: the address is bound to its lead. Every lead that owns `to` is
+    checked, and a `lead_slug` that doesn't own `to` is refused."""
+    to = str(m.get("to") or "").strip().lower()
+    slug = str(m.get("lead_slug") or "")
+    owners = book["owners"].get(to, set())
+    if not owners:
+        return "address is not any lead's own email (deals.json or bosch sidecar); cannot check reply state"
+    if slug and slug not in owners:
+        return f"lead_slug {slug!r} does not own {to} (owned by {sorted(owners)}); refusing the mismatch"
+    for s in sorted(owners):
+        p = _response_problem(s, book, hist)
+        if p:
+            return p
+    if str(m.get("touch") or "").lower() != "followup":
+        return None
+    # The follow-up rules bind the lead being followed up (or, with no slug,
+    # any owner). The callback window counts from the newest touch on ANY owner,
+    # so a duplicate deal record can't hide a recent call.
+    named = [slug] if slug else sorted(owners)
+    if not any(_stage(book, s) == "contacted" for s in named):
+        return f"follow-up to {'/'.join(named)}, never recorded as contacted"
+    last = max((hist.get(s) or {}).get("last_touch", "") for s in owners)
+    if not last:
+        return f"follow-up to {'/'.join(named)} with no dated first touch in lambo's log"
+    today = today or sg.now().date().isoformat()
+    min_days = followup_min_days() if min_days is None else min_days
+    n = business_days_since(last, today)
+    if n < min_days:
+        return (f"follow-up only {n} business day(s) after the last touch ({last}); "
+                f"wait {min_days} so a callback can land and be logged")
+    return None
+
+
+def inbound_query(to: str, address_only: bool | None = None) -> str:
     """Everything this address (or, for a company domain, anyone at it) ever
-    sent us, spam and trash included: an old reply is still a reply."""
+    sent us, spam and trash included: an old reply is still a reply. The
+    address is quoted (RG2-4) so a leading '-' can't turn into a negation."""
     to = to.strip().lower()
     dom = to.rsplit("@", 1)[-1]
-    who = to if dom in FREEMAIL else f"{to} OR @{dom}"
+    if address_only is None:
+        address_only = dom in FREEMAIL
+    who = f'"{to}"' if address_only else f'"{to}" OR @{dom}'
     return f"in:anywhere from:({who})"
 
 
@@ -322,20 +388,52 @@ def read_search(v: object, to: str) -> bool | None:
     return None
 
 
-async def inbound_exists(to: str, tries: int = 15, every: float = 2.0) -> tuple[bool | None, str]:
-    q = inbound_query(to)
+async def inbound_exists(to: str, tries: int = 15, every: float = 2.0,
+                         address_only: bool | None = None) -> tuple[bool | None, str]:
+    """A hit returns at once. A clean answer counts only after two consecutive
+    empty reads at least `every` seconds apart (RG2-5), so a "no match" painted
+    before the server answers can't send."""
+    q = inbound_query(to, address_only)
     tid, wsurl = await open_tab("https://mail.google.com/mail/u/0/#search/" + urllib.parse.quote(q))
     try:
         async with websockets.connect(wsurl, max_size=None, open_timeout=WS_TIMEOUT) as ws:
             p = Page(ws)
+            empties = 0
             for _ in range(tries):
                 await asyncio.sleep(every)
                 got = read_search(await p.ev(SEARCH_STATE), to)
-                if got is not None:
-                    return got, q
+                if got is True:
+                    return True, q
+                empties = empties + 1 if got is False else 0
+                if empties >= 2:
+                    return False, q
             return None, q
     finally:
         close_tab(tid)
+
+
+async def positive_control(sender: str) -> None:
+    """RG2-1: prove the search can see a known hit before trusting any clean
+    result. Two probes, each of which must hit:
+      1. a random address on the sender's own domain, which can match only
+         through the `OR @domain` term (Kenneth's own mail is from that domain);
+      2. the sender's own address, alone and quoted, which is the exact form
+         used for free-mail leads.
+    If either comes back anything but a hit, the batch is refused."""
+    sender = sender.strip().lower()
+    dom = sender.rsplit("@", 1)[-1]
+    probes = [(sender, True)]
+    if dom not in FREEMAIL:
+        import secrets
+        probes.insert(0, (f"zz-control-{secrets.token_hex(3)}@{dom}", False))
+    for addr, only in probes:
+        try:
+            hit, q = await inbound_exists(addr, address_only=only)
+        except Exception as exc:
+            hit, q = None, f"error {exc!r}"
+        if hit is not True:
+            raise sg.Refused(f"reply-guard positive control failed ({hit!r} on {q}): the inbox check "
+                             "cannot see a known hit, so a clean result would mean nothing. Holding the batch.")
 
 
 # ------------------------------------------------------------ P1-3 own Chrome
@@ -635,6 +733,8 @@ async def run(args) -> int:
             raise sg.Refused(f"profile is signed in as {who or 'nobody'!r}, not "
                              f"{cfg['sender_identity']!r}. Refusing the batch.")
         print(f"account   : {who} (verified)")
+        await positive_control(cfg["sender_identity"])
+        print("reply chk : positive control hit (domain term + quoted address term)")
 
         for i, m in enumerate(todo):
             if sg.KILLSWITCH.exists() or not in_window():

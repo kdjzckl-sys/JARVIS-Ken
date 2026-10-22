@@ -73,3 +73,30 @@ Machine-readable SPX/VIX/10y, a local calendar artifact, the email-in count, Lin
 
 ## Left for Phase B
 Teams invoke/proactive send, the cockpit queue, the executors, tape ratification, `<state>/config.json` (tenant, approvers), `<state>/lanes/config.json` (baseline + source), and pushing the brief to Teams.
+
+## Fix pass (2026-10-21, stark, finish-only run)
+
+Spec: `os/forge/audits/2026-10-21-command-channel-phase-a.md`. The first fix-pass run died on the 600 s stream watchdog (C: full). Its source edits were already auto-committed. This run diffed `src/` against every finding, finished the tests, the mutants and the staged artifacts, and re-froze. This section is written incrementally. **Status: IN PROGRESS** until the hashes below are filled in.
+
+### Checklist: code vs the audit (state at the start of this run)
+| Item | Code | Tests at start | This run |
+|---|---|---|---|
+| P1-1 step-up on approve/edit/SHU, evidence HMAC, step bound to item, claim re-verifies | DONE (`stepup.py`, `approvals.decide/_verify_evidence`) | DONE (TestStepUp, TestForgery) | mutants added |
+| P1-1 shared single-use counter with teams `TotpGate` (same seed env, same state file + keys) | DONE (`stepup.py`) | none against the real TotpGate | cross-compat tests added |
+| P1-1 guard deny on state dir + seed | NOT DONE (guard / `.claude/` are out of bounds) | n/a | staged proposal file |
+| P1-2 private `_claim`, check + CLICKING under the lane-group lock | DONE | DONE (threads at cap-1) | mutants updated |
+| P1-3 SENT AS YOU since last brief, uncapped, one line per action, UNCONFIRMED?, stuck executing; catch-up schedule | DONE (`brief.py`, installer `StartWhenAvailable`) | MISSING | tests added |
+| P2-1 kill from ledger KILL_TRIP/KILL_CLEAR, clear needs step-up evidence | DONE | DONE | mutants added |
+| P2-2 off-box anchor, verify vs anchors, brief prints head/lines | DONE | DONE (TestAnchor) | mutants added |
+| P2-3 `cc-enable` line + manifest binding | DONE | DONE | mutants added |
+| P2-4 Gate 1 trip/clear both channels | DONE | DONE | mutant added |
+| P2-5 measured baseline, board-run + ratified validation, CAP_RAISE | DONE | DONE | mutants added |
+| P2-6 ping breakthrough only ultron P0 + kill trip, bus-id + (from, surface) dedupe, 2/h per sender | DONE (`ping.py`, policy) | 2 STALE tests failing, no new ones | tests fixed and added |
+| P2-7 SHU: skeleton brief card, pointer approval card, no ping headline | DONE | approvals only | brief + ping tests added |
+| P3-1 escape Me + Mn runs > 2, mixed-script warning | DONE | DONE | mutants added |
+| P3-2 locked appends (decisions, history, batch) | DONE | none | test added |
+| P3-3 reject caller ts_utc > 5 min off unless importer | DONE | MISSING | test added |
+| P3-4 ping state dir refuses inside the repo | DONE | MISSING | test added |
+| P3-5 PARTIAL / NO RECAP labels, markdown images and links inert | DONE | MISSING | tests added |
+| P3-6 decided-marker card, apply docstring, self-reported label, dot segments, identity allowlist | DONE | DONE | - |
+| Five-OS auto-reply context + taint rule as data | DONE (`autoreply_context.py`) | MISSING | tests added |

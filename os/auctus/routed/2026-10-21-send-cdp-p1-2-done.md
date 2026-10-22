@@ -22,3 +22,12 @@
 - **P1-3:** this needs Kenneth: a Workspace role check, then moving admin to a break-glass account. Draft and decision text for JARVIS are at `os/auctus/2026-10-21-send-identity-admin-risk.md`. The separate-Windows-user fix (M) is yours.
 - **P2-1..P2-3** and the other P3s were not started.
 - **The scheduled task:** stays uninstalled until P1-1..P1-3 land and Ultron re-gates.
+
+## Re-gate fixes (RG2-1..6), TORQUE, 2026-10-21, after Ultron's SHIP-WITH-FIXES
+
+- **RG2-1, positive control:** `positive_control()` runs right after `signed_in_as()`, before any lead. Probe 1 is a random `zz-control-<hex>@<sender domain>`, which can hit only via `OR @domain`. Probe 2 is the sender's own address, quoted, address-only (the free-mail form). If either returns anything but True, the run raises Refused and nothing is sent. Tested: a False or None control means zero lead searches and zero sends.
+- **RG2-2, callback window + risk line:** a `followup` needs >= `followup_min_business_days` (default 3; gate.config.json can override, but the key is not set there) business days since the newest logged touch on any lead that owns the address. The risk line is in README § Reply guard and in the P1-3 decision draft, along with "Kenneth/lambo log callbacks same day".
+- **RG2-3, to bound to lead_slug:** the owners of `to` = deals.json channels.email ∪ bosch sidecar. No owner means deny. A `lead_slug` that isn't an owner means deny. The stage/response checks run on EVERY owner; the follow-up checks run on the named lead. All 12 queued follow-ups whose `to` differs from the deal's own email (Ultron counted 7) resolve through the sidecar. One duplicate deal record (Davis Realtors ×2, one sourced) first false-blocked; that's fixed and pinned by a test.
+- **RG2-4:** the address is quoted in the query. **RG2-5:** a clean result needs two consecutive empty reads. **RG2-6:** N business days, not "before today".
+- Suite: `python -m pytest bin/outbound -q` gives **126 passed**. Live-queue impact: w43-followup 61/61 pass and w43-fresh 43/43 pass, both today and tomorrow. Hashes have changed since Ultron's pins: send_cdp.py, test_reply_guard.py and README.md.
+- Still not live-verified: the DOM read and the query semantics. The positive control now makes the first supervised `--headed` run prove both, or refuse.

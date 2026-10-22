@@ -3,10 +3,10 @@ title: Agentic RL Training
 type: concept
 created: 2026-07-01
 last_updated: 2026-09-04
-sources: [2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr, 2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug, 2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te, 2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a, 2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol, 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go]
+sources: [2026-10-21-rewards-for-budget-aware-multi-turn-agents-that-adapt-to-arb, 2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr, 2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug, 2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te, 2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a, 2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol, 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go]
 tags: [reinforcement-learning, llm-agents, deep-research, training-paradigm]
 status: stub
-last_updated: 2026-10-19
+last_updated: 2026-10-21
 ---
 
 # Agentic RL Training
@@ -173,8 +173,34 @@ This axis diverges from all fifteen prior axes in what it targets: not the rewar
 
 Abstract only — one source. See [[counterfactual-coupling]] for the concept hub.
 
+## Seventeenth axis: Budget-Aware Multi-Turn RL — Reward-Shaping for Resource Allocation (2026-10-21)
+
+This axis diverges from all sixteen prior axes in what it trains: not the reward signal construction, sampling strategy, world model architecture, skill repertoire, or gradient estimator — but the agent's ability to **internalize a stated resource budget as a behavioral constraint** across multi-turn interactions.
+
+**The problem**: LLM agents are typically given an inference budget (tokens, API calls, environment steps, turns) and told to maximize task success within it. An external harness can enforce the cutoff, but an externally-enforced agent does not learn to adapt its strategy to the budget — it just runs until cut off. This paper asks whether reward shaping can teach agents to self-regulate.
+
+**The approach**: adapt existing length-penalty reward formulations to multi-resource budget constraints, introduce new penalty formulations, and compare 11 objectives in a shared training pipeline. Qwen3.5 4B and 9B trained on AppWorld (tokens, API calls, environment steps) and BabyAI (turn budgets). A separate policy per environment-resource combination, but each policy trained across a distribution of budget values rather than a single fixed budget.
+
+**Core finding** (load-bearing): penalizing overspending substantially improves both within-budget success and natural compliance over task-success-only training. The agent learns to adapt to stated budget AND task difficulty — not just to a fixed threshold.
+
+**Reward design tradeoffs**:
+- **Sigmoid overspend penalty**: most often achieves the highest within-budget success at a given budget value.
+- **Fixed negative overspend reward**: yields the strongest natural compliance (voluntary budget respect without external enforcement).
+- **Combined frequency + magnitude penalty**: smallest average gap to the best method across budget values — the most robust choice when the deployment budget is not known in advance.
+
+**Generalization**: gains extend to unseen budgets and zero-shot to a shifted task distribution and a new benchmark. This validates training across budget values rather than per-budget policies.
+
+**Positioning against prior sixteen axes**:
+- All sixteen prior axes address: training environment design (axes 1–4, 6–8), reward signal quality (axes 5, 9), skill management (axis 10), survival without reward (axis 11), world model architecture (axis 12), repair action space (axis 13), flow-based training (axis 14), sub-goal grounding (axis 15), gradient estimator correctness (axis 16).
+- This axis addresses *budget-adaptive behavioral learning via reward shaping* — the agent learns to treat stated resource limits as first-class task constraints, not external guardrails. Orthogonal to all prior axes.
+
+**Implication for JARVIS**: JARVIS overnight loops and multi-step dispatch chains have implicit token and API-call budgets. Any RL-trained loop component can incorporate overspend-penalty rewards to produce a budget-adaptive policy. The combined frequency + magnitude penalty is the recommended starting point for a deployment where the budget is set at runtime.
+
+Abstract only — one source. See [[budget-aware-multi-turn-rl]] for the concept hub. Related but distinct: [[observation-budgeting]] governs external state checks given an observation budget; this axis governs total resource spend via a trained policy.
+
 ## Sources
 
+- [[2026-10-21-rewards-for-budget-aware-multi-turn-agents-that-adapt-to-arb]] — 17th axis; budget-aware multi-turn RL; 11 reward objectives compared; sigmoid penalty → highest within-budget success; fixed negative → strongest natural compliance; combined frequency+magnitude → most robust; generalizes to unseen budgets + zero-shot shifted distribution; Qwen3.5 4B/9B on AppWorld + BabyAI; abstract only
 - [[2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr]] — OSCC; certified observation-safe counterfactual coupling; 55.87% return-contrast variance reduction on Leduc; gradient-aware coupling criterion (policy-Jacobian-weighted off-diagonal covariance); OSCC-Select calibration-only selector; abstract only
 - [[2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for]] — founding source; abstract only
 - [[2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution]] — Role-Agent dual-role bootstrapping; abstract only

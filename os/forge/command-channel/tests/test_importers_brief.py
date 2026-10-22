@@ -196,6 +196,131 @@ class TestBrief(StateTest):
         write(self.root, "areas/career/leads/sweep-log.csv", "\x00garbage", 1)
         self.assertTrue(Path(self.build()["markdown"]).exists())
 
+    # ---------------------------------------------------------- ultron P1-3
+
+    def sent_section(self, md=None):
+        md = md if md is not None else self.md()
+        return md.split("## SENT AS YOU")[1].split("\n## ")[0]
+
+    def send(self, i, text=None, outcomes=("CLICKING", "SENT"), lane="autoreply-email"):
+        for o in outcomes:
+            ledger.append({"lane": lane, "channel": "email", "actor": "x", "recipient": f"p{i}@example.com",
+                           "text": text or f"reply number {i}", "trigger": "approval", "approval_id": f"ap-{i}",
+                           "approved_by": "policy:autoreply-email", "outcome": o})
+
+    def test_sent_as_you_shows_every_action_uncapped_one_line_each(self):
+        long = "Thursday works. " * 40                         # 640 chars: far past the 220-char clip
+        for i in range(15):
+            self.send(i, text=long if i == 0 else None)
+        sec = self.sent_section()
+        rows = [ln for ln in sec.splitlines() if " SENT autoreply-email/email -> " in ln]
+        self.assertEqual(len(rows), 15)                        # 30 ledger rows, 15 actions, none cut
+        for i in range(15):
+            self.assertIn(f"p{i}@example.com", sec)
+        self.assertIn(long.strip(), sec)                       # full text in the markdown
+
+    def test_missed_brief_window_still_shows_the_sends(self):
+        self.build()                                           # brief at T0 records assembled_at
+        self.now = T0 + dt.timedelta(hours=1)
+        for i in range(10):
+            self.send(i)
+        self.now = T0 + dt.timedelta(hours=31)                 # the 06:15 run was missed; 30h later
+        sec = self.sent_section()
+        self.assertEqual(sum(1 for ln in sec.splitlines() if " SENT autoreply-email/email -> " in ln), 10)
+        self.assertIn("since the previous brief", sec.splitlines()[0])
+        self.assertNotIn("nothing sent as you", sec)
+
+    def test_window_never_shorter_than_24h(self):
+        self.now = T0 - dt.timedelta(hours=5)
+        self.send(1)
+        self.now = T0
+        self.build()
+        self.now = T0 + dt.timedelta(minutes=1)                # ad-hoc rebuild a minute later
+        self.assertIn("p1@example.com", self.sent_section())
+
+    def test_no_previous_brief_reads_seven_days(self):
+        self.now = T0 - dt.timedelta(days=6)
+        self.send(1)
+        self.now = T0
+        sec = self.sent_section()
+        self.assertIn("p1@example.com", sec)
+        self.assertIn("last 7 days", sec.splitlines()[0])
+
+    def test_clicking_without_outcome_is_flagged(self):
+        self.send(7, outcomes=("CLICKING",))
+        self.assertIn("UNCONFIRMED? (CLICKING, no outcome recorded)", self.sent_section())
+
+    def test_stuck_executing_item_listed(self):
+        d = self.state() / "approvals" / "items"
+        d.mkdir(parents=True, exist_ok=True)
+        claimed = c.iso(T0 - dt.timedelta(minutes=20))
+        (d / "ap-20261021175000-0123456789ab.json").write_text(json.dumps(
+            {"id": "ap-20261021175000-0123456789ab", "lane": "autoreply-email", "status": "executing",
+             "claimed_at": claimed}), "utf-8")
+        (d / "ap-20261021175900-0123456789ac.json").write_text(json.dumps(
+            {"id": "ap-20261021175900-0123456789ac", "lane": "autoreply-email", "status": "executing",
+             "claimed_at": c.iso(T0 - dt.timedelta(minutes=5))}), "utf-8")
+        sec = self.sent_section()
+        self.assertIn("STUCK executing", sec)
+        self.assertIn("ap-20261021175000-0123456789ab", sec)
+        self.assertNotIn("ap-20261021175900-0123456789ac", sec)
+
+    def test_kill_trip_shown_and_ledger_head_printed(self):
+        lanes.trip("autoreply-email", "injection_reply")
+        sec = self.sent_section()
+        self.assertIn("KILL_TRIP autoreply-email", sec)
+        self.assertIn("KILL_TRIP autoreply-teams", sec)
+        v = ledger.verify()
+        self.assertIn(f"Ledger: {v.lines} lines, head {v.head[:8]}", sec)
+
+    # ---------------------------------------------------------- ultron P2-7
+
+    def card(self):
+        return json.loads(Path(self.build()["card"]).read_text("utf-8"))
+
+    def test_restricted_tenant_gets_a_skeleton_card_only(self):
+        self.send(1, text="Thursday works for the Acme call.")
+        self.write_config(tenant_id="51f07c22-53b7-44df-b97c-a13261d71075")   # Seton Hall
+        r = self.build()
+        self.assertEqual(r["card_kind"], "skeleton")
+        raw = Path(r["card"]).read_text("utf-8")
+        for secret in ("p1@example.com", "Acme", "sign the thing", "which wedge?", "auctus gap line"):
+            self.assertNotIn(secret, raw)
+        card = json.loads(raw)
+        facts = [b for b in card["body"] if b["type"] == "FactSet"][0]["facts"]
+        self.assertTrue(any(f["title"].startswith("SENT AS YOU") for f in facts))
+        self.assertIn("Ledger: ", raw)
+
+    def test_unknown_or_missing_tenant_is_skeleton_too(self):
+        self.write_config(tenant_id="")
+        self.assertEqual(self.build()["card_kind"], "skeleton")
+
+    def test_owned_tenant_card_clips_text_to_200_and_points_at_the_brief(self):
+        self.send(1, text="x" * 500)
+        r = self.build()
+        self.assertEqual(r["card_kind"], "full")
+        raw = Path(r["card"]).read_text("utf-8")
+        self.assertIn("x" * 200 + "… (full text in the brief)", raw)
+        self.assertNotIn("x" * 201, raw)
+
+    # ---------------------------------------------------------- ultron P3-5
+
+    def test_manifest_only_recap_is_no_recap(self):
+        (self.root / "os/self/MEMORY.md").unlink()
+        self.assertIn("## OS recap: self (SELF) [NO RECAP]", self.md())
+
+    def test_missing_rollup_with_other_lines_is_partial(self):
+        (self.root / "JARVIS/wiki/raw/agents/maybach/2026-10-01-altego-rollup.md").unlink()
+        self.assertIn("## OS recap: altego (ALTEGO) [PARTIAL]", self.md())
+
+    def test_agent_lines_cannot_render_as_images_or_links(self):
+        write(self.root, "JARVIS/wiki/raw/agents/chairman/2026-10-21-executive-brief.md",
+              "## Flags for Kenneth\n1. see ![](https://x.example/?d=secret) and [here](https://x.example)\n", 1)
+        md = self.md()
+        self.assertNotIn("![](", md)
+        self.assertNotIn("](https://", md)
+        self.assertIn("!\\[", md)
+
     def test_brief_does_not_trip_lanes(self):
         for i in range(7):
             ledger.append({"lane": "linkedin-exec", "channel": "linkedin", "actor": "x", "approval_id": f"a{i}",

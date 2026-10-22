@@ -30,7 +30,8 @@ A separate Windows user owns the send profile directory, with an ACL on it and D
 > **Decided by:** Kenneth.
 > **Supplements:** `2026-10-15-auctus-sender-workspace-warmup.md`. That decision was never amended in place, and the 09-28 R-1 acceptance was never written down. This decision is both.
 > The `kenneth-auctus` profile holds a live `kenneth@auctussystemsops.com` session that any process running as `lionelke` can drive. Its Workspace role on 2026-10-21 was **User (no admin role)**, checked by Kenneth in admin.google.com. The exposure is the mailbox itself (sending, reading, filters and forwarding on that one mailbox), not admin over the domain. Until a separate Windows user owns the profile, manual `run --live` at cap 10 continues. **The daily scheduled task is not installed** until P1-1 (browser-use profile gate), P1-2 (reply guard, built by TORQUE 10-21) and this item land and Ultron re-gates.
-> **Kill condition:** any sent item in that mailbox with no CLICKING row, any Workspace security alert, or any new forwarding or routing rule nobody made. Any one of these means drop the KILLSWITCH that day and rotate the session.
+> **Callback risk (Ultron RG2-2):** follow-ups after a phone-only first touch rely on lambo/Kenneth logging callbacks in log.csv the same day. A missed log means an automated touch after a reply. The transport waits 3 business days after the last logged touch, and it can only see replies that reach kenneth@auctussystemsops.com.
+> **Kill condition:** any complaint from a prospect who had already called back or replied; any sent item in that mailbox with no CLICKING row, any Workspace security alert, or any new forwarding or routing rule nobody made. Any one of these means drop the KILLSWITCH that day and rotate the session.
 > **Kill check:** 2026-11-04
 
 ## Where the other items stand

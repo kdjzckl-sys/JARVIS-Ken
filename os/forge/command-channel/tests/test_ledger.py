@@ -101,6 +101,46 @@ class TestLedger(StateTest):
             ledger.append(rec(approved_by=ok))
         self.assertTrue(ledger.verify().ok)
 
+    def test_caller_cannot_backdate_a_row(self):
+        # ultron P3-3: a CLICKING dated yesterday would drop out of today's cap.
+        import datetime as dt
+        with self.assertRaises(ledger.LedgerError):
+            ledger.append(rec(outcome="CLICKING", ts_utc=c.iso(self.now - dt.timedelta(hours=20))))
+        with self.assertRaises(ledger.LedgerError):
+            ledger.append(rec(ts_utc=c.iso(self.now + dt.timedelta(minutes=6))))
+        with self.assertRaises(ledger.LedgerError):
+            ledger.append(rec(ts_utc="yesterday"))
+        ledger.append(rec(ts_utc=c.iso(self.now - dt.timedelta(minutes=4))))       # within skew: fine
+        old = c.iso(self.now - dt.timedelta(days=30))
+        ledger.append(rec(ts_utc=old, source={"importer": "outbound-audit", "record_id": "r1"}))
+        self.assertEqual(list(ledger.records())[-1]["ts_utc"], old)
+        self.assertTrue(ledger.verify().ok)
+
+    def test_clear_and_raise_rows_need_evidence_shaped_notes(self):
+        with self.assertRaises(ledger.LedgerError):
+            ledger.append(rec(outcome="KILL_CLEAR", approved_by="stepup:kenneth", note="cleared by hand"))
+        with self.assertRaises(ledger.LedgerError):
+            ledger.append(rec(lane="linkedin-exec", outcome="CAP_RAISE",
+                              approved_by="board:decisions/2026-11-20-linkedin-raise.md", note="cap=9"))
+
+    def test_locked_appends_are_whole_lines(self):
+        # ultron P3-2: decisions.jsonl / history.jsonl go through append_line_locked.
+        import threading
+        p = self.state() / "approvals" / "decisions.jsonl"
+        p.parent.mkdir(parents=True, exist_ok=True)
+
+        def worker(k):
+            for i in range(25):
+                c.append_line_locked(p, json.dumps({"k": k, "i": i, "pad": "y" * 300}))
+        ts = [threading.Thread(target=worker, args=(k,)) for k in range(4)]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join()
+        lines = p.read_text("utf-8").splitlines()
+        self.assertEqual(len(lines), 100)
+        self.assertTrue(all(json.loads(ln)["pad"] == "y" * 300 for ln in lines))
+
     def test_exact_text_kept_byte_for_byte(self):
         t = "exact ‮ text\r\nwith CRLF"
         ledger.append(rec(text=t))

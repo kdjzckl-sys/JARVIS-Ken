@@ -6,7 +6,8 @@ Re-run `py data/pull_markets.py 2026 10` after the Oct 30 close, then this scrip
 market number on the slides is computed here from that file, never typed in.
 
 Market data:  data/markets_2026-10.json (pull_markets.py): Yahoo Finance daily closes (indexes, front-month
-              futures, U.S. Dollar Index, Bitcoin, SPDR sector ETFs) and U.S. Treasury daily par yields.
+              futures, U.S. Dollar Index, SPDR sector ETFs) and U.S. Treasury daily par yields. Bitcoin is in
+              the pull but not the deck: its Oct 21 daily bar came back blank and Oct 22 was still in progress.
               Base = Sep 30, 2026 close. Futures are continuous front-month, so WTI rolls from the Nov to
               the Dec contract after Nov expiry (Oct 20).
 Macro prints: hand-entered in MACRO below, each verified on 2026-10-21 against the release or a report of it:
@@ -33,6 +34,8 @@ from pptx.util import Inches, Pt
 from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_MARKER_STYLE, XL_LABEL_POSITION, XL_TICK_LABEL_POSITION
 from pptx.dml.color import RGBColor
+from pptx.oxml.ns import qn
+from lxml import etree
 from pitchbook import Pitchbook, BODY_Y
 from hsftheme import M, CW, NAVY, INK, MUTED, RULE, BLUE, BLUE_L, FONT
 
@@ -134,13 +137,20 @@ def line_chart(s, x, y, w, h, cats, series, fmt="0", legend=True, ymin=None, yma
 def bar_chart(s, x, y, w, h, cats, vals):
     cd = CategoryChartData(); cd.categories = cats; cd.add_series("Month to date", vals)
     ch = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(x), Inches(y), Inches(w), Inches(h), cd).chart
-    ch.font.name = FONT; ch.font.size = Pt(9); ch.has_legend = False
+    ch.font.name = FONT; ch.font.size = Pt(9); ch.has_legend = False; ch.has_title = False
     plot = ch.plots[0]; plot.gap_width = 45; plot.has_data_labels = True
     dl = plot.data_labels; dl.number_format = '+0.0"%";-0.0"%"'; dl.number_format_is_linked = False
     dl.font.size = Pt(9); dl.font.color.rgb = INK; dl.position = XL_LABEL_POSITION.OUTSIDE_END
     ser = plot.series[0]; ser.invert_if_negative = False
     for i, v in enumerate(vals):
-        f = ser.points[i].format.fill; f.solid(); f.fore_color.rgb = NAVY if v >= 0 else GREY
+        pt = ser.points[i]
+        f = pt.format.fill; f.solid(); f.fore_color.rgb = NAVY if v >= 0 else GREY
+        # PowerPoint applies the series-level invert-if-negative to each data point unless the
+        # point says otherwise, which renders negative bars as hollow boxes; set it per point too.
+        dPt = ser._element.get_or_add_dPt_for_point(i)
+        if dPt.find(qn("c:invertIfNegative")) is None:
+            inv = etree.SubElement(dPt, qn("c:invertIfNegative")); inv.set("val", "0")
+            dPt.remove(inv); dPt.insert(1, inv)   # schema order: idx, invertIfNegative, marker, ..., spPr
     va, ca = ch.value_axis, ch.category_axis
     _axis_fonts(va); _axis_fonts(ca, 9.5); ca.tick_labels.font.color.rgb = INK
     va.visible = False; va.has_major_gridlines = False
@@ -249,7 +259,7 @@ pb.notes(f"Walk the chart left to right. Everything moved together into the {md(
 
 # 4 ------------------------------------------------------------------ sectors
 s = pb.page("Sectors: Defensives and Energy Led",
-            f"Ten-point spread between the best sector ({best[0]}) and the worst ({worst[0]})")
+            f"A {best[1] - worst[1]:.1f}-point spread between the best sector ({best[0]}) and the worst ({worst[0]})")
 L = 7.3; R = CW - L - 0.3; xr = M + L + 0.3
 y = pb.exhibit(s, M, BODY_Y, L, 4.85, "S&P 500 Sectors, Month to Date", units="(SPDR sector ETF total price change, %)")
 bar_chart(s, M, y - 0.05, L, 4.45, [n for n, _ in sect], [round(v, 2) for _, v in sect])
@@ -258,7 +268,7 @@ pb.bullets(s, xr, y, R, [
     ("Energy:", f"rode crude higher; XLE {fp(pct('XLE'))} against WTI {fp(wti)}."),
     ("Defensives:", f"Staples {fp(pct('XLP'))}, Utilities {fp(pct('XLU'))} and Health Care {fp(pct('XLV'))}: "
                     "money rotated toward steadier earnings as growth worries rose."),
-    ("Financials:", f"{fp(pct('XLF'))}, helped by a steeper path for short rates and third-quarter bank results."),
+    ("Financials:", f"{fp(pct('XLF'))}, a value sector that held up while growth stocks sold off."),
     ("Technology:", f"{fp(pct('XLK'))}, the chip selloff and AI-financing worries outweighing everything else."),
     ("Communication Services:", f"{fp(pct('XLC'))}, closing the month to date at its October low."),
 ], size=10.5, gap=8)
@@ -269,7 +279,7 @@ pb.notes("The one-line version: the market paid up for anything that does not de
 
 # 5 ------------------------------------------------------------------ rates & fed
 s = pb.page("Rates and the Fed",
-            f"Yields fell from 24-year highs as weak hiring outweighed hot inflation; the curve flattened {curve0 - curve1} bp")
+            f"Yields fell from their early-October peak as weak hiring outweighed hot inflation; the curve flattened {curve0 - curve1} bp")
 L = 6.6; R = CW - L - 0.3; xr = M + L + 0.3
 y = pb.exhibit(s, M, BODY_Y, L, 4.85, "Treasury Yields", units="(%, daily par yields)")
 ud = [d for d in sorted(UST) if BASE <= d <= END]
@@ -328,14 +338,16 @@ pb.notes("Read the last two columns. CPI day: stocks fell and the 10-year barely
 
 # 7 ------------------------------------------------------------------ commodities & fx
 s = pb.page("Commodities and the Dollar",
-            f"Brent finished at its October high of {money(brent_hi)}; gold and the dollar were little changed")
+            (f"Brent finished at its October high of {money(brent_hi)}" if brent_hi_d == END else
+             f"Brent closed at {money(lvl('BZ=F', END))}, near its October high of {money(brent_hi)}")
+            + "; gold and the dollar were little changed")
 L = 6.6; R = CW - L - 0.3; xr = M + L + 0.3
 y = pb.exhibit(s, M, BODY_Y, L, 4.85, "Crude Oil", units="($ per barrel, front-month futures)")
 od = [d for d in sorted(S["CL=F"]) if BASE <= d <= END]
 line_chart(s, M, y, L, 4.3, [md(d) for d in od], [
     ("Brent", [round(S["BZ=F"][d], 2) for d in od], NAVY, False),
     ("WTI", [round(S["CL=F"][d], 2) for d in od], BLUE_L, False),
-], fmt="0")
+], fmt="0", ymin=80, ymax=115)
 y = pb.exhibit(s, xr, BODY_Y, R, 2.4, "Month to Date")
 pb.table(s, xr, y, R, ["", "Sep 30", END_TXT.replace("October", "Oct"), "Change"], [
     ["Brent ($/bbl)", money(lvl("BZ=F", BASE)), money(lvl("BZ=F", END)), fp(brent)],
@@ -346,10 +358,11 @@ pb.table(s, xr, y, R, ["", "Sep 30", END_TXT.replace("October", "Oct"), "Change"
 y = pb.exhibit(s, xr, BODY_Y + 2.65, R, 2.2, "What Drove It")
 pb.bullets(s, xr, y, R, [
     ("Supply risk:", "attacks on shipping in the Strait of Hormuz (Oct 14) kept a risk premium in crude."),
-    ("WTI peak:", f"{money(wti_hi)} on {md(wti_hi_d)}, the first close above $100 this month."),
+    ("WTI:", f"first closed above $100 on {md(min(d for d, v in OCT('CL=F').items() if v > 100))} "
+             f"and peaked at {money(wti_hi)} on {md(wti_hi_d)}."),
     ("Inflation link:", "oil above $100 feeds straight into the next CPI print through gasoline."),
 ], size=10, gap=6)
-pb.source(s, "Source: Yahoo Finance (front-month futures, U.S. Dollar Index, Bitcoin at 00:00 UTC); BOL News (Oct 14, 2026). "
+pb.source(s, "Source: Yahoo Finance (front-month futures, U.S. Dollar Index); BOL News (Oct 14, 2026). "
              "Note: WTI rolled from the November to the December contract after Oct 20 expiry.")
 pb.notes("Oil is the variable to watch for the rest of the year: it is what turned September CPI hot, and Brent "
          "is sitting at its high for the month.")
@@ -367,7 +380,7 @@ pb.bullets(s, M, y, L, [
 y = pb.exhibit(s, xr, BODY_Y, L, 4.85, "Questions for the Fund")
 pb.bullets(s, xr, y, L, [
     ("Positioning:", "the split between value and growth is wide. Is our sector mix leaning the same way as the market's move, or against it?"),
-    ("Rates:", f"the 10-year at {u1['10 Yr']:.2f}% still sits near multi-decade highs. What does that do to the valuations in our holdings?"),
+    ("Rates:", f"the 10-year is still above 5% ({u1['10 Yr']:.2f}%). What does that do to the valuations in our holdings?"),
     ("Energy:", "energy led the month. Do we own any oil exposure, and should we?"),
     ("AI financing:", "which of our names depends on borrowed money to fund AI spending?"),
 ], size=11, gap=10)
@@ -379,8 +392,8 @@ pb.notes("Close by turning it to the room: what does this month mean for our own
 s = pb.page("Sources and Notes", "")
 y = pb.exhibit(s, M, BODY_Y, CW, 4.85, "Data")
 pb.bullets(s, M, y, CW, [
-    ("Prices:", f"Yahoo Finance daily closes (indexes, front-month futures, U.S. Dollar Index, Bitcoin, SPDR sector ETFs), "
-                f"pulled {DATA['pulled'][:10]}. Bitcoin is the 00:00 UTC daily close."),
+    ("Prices:", f"Yahoo Finance daily closes (indexes, front-month futures, U.S. Dollar Index, SPDR sector ETFs), "
+                f"pulled {DATA['pulled'][:10]}."),
     ("Treasury yields:", "U.S. Department of the Treasury, daily par yield curve rates."),
     ("Economic data:", "Institute for Supply Management (Oct 1); Bureau of Labor Statistics Employment Situation (Oct 2), "
                        "Consumer Price Index (Oct 14) and Producer Price Index (Oct 15)."),

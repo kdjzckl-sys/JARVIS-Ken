@@ -128,28 +128,45 @@ consumer Gmail flags.
 The live Auctus transport is `send_cdp.py` (Gmail over CDP), not SMTP. Before
 any message, it now runs two checks, and both fail toward no-send:
 
-1. **The ledger.** `reply_state_problem()` looks the lead up by slug, or by
-   address if the slug is missing. It denies the message if any of these hold:
-   - the lead's deals.json stage is not `sourced` or `contacted`;
-   - log.csv shows the lead has ever moved to any other stage;
-   - the message is a `followup` and the lead isn't `contacted`, has no dated
-     touch, or was last touched today.
+1. **The ledger.** `reply_state_problem()` binds the address to its lead
+   (RG2-3). The owners of `to` come from deals.json `channels.email` plus
+   bosch's sidecar, which is where second contacts live. It denies the
+   message if any of these hold:
+   - no lead owns the address;
+   - `lead_slug` isn't one of the owners;
+   - any owner's stage is not `sourced`/`contacted`, or log.csv shows any owner
+     has ever moved to another stage (a reply on a duplicate deal record is
+     still a reply);
+   - the message is a `followup` and the named lead isn't `contacted`, has no
+     dated touch, or its newest touch on ANY owner is less than
+     `followup_min_business_days` (default 3, set in gate.config.json) business
+     days old. That's the callback window (RG2-2/RG2-6).
 
    log.csv titles are matched on letters and digits only. "Engel & Volkers
    Hoboken Jersey City" and "... / Jersey City" used to count as different
    leads, and that turned the skip off. `auctus_autosend.py run` uses the same
    function when it builds the batch.
-2. **The mailbox.** Right before compose, it runs one Gmail search per message:
-   `in:anywhere from:(<addr> OR @<domain>)`, with the address only for
-   free-mail domains. A hit, an unreadable result or a search error is written
-   as `INBOUND_HOLD` and the message is not sent. The runner then adds a `note`
-   row to lambo's log.csv, so a person reads the mail. The stage is left alone
-   because the mail may be an auto-reply.
+2. **The mailbox.** Before the first message of each batch, a **positive
+   control** must hit (RG2-1). One probe is a random `zz-control-…@<sender
+   domain>`, which can match only through the `OR @domain` term. The other is
+   the sender's own address on its own, quoted. If either probe misses, the
+   batch is refused: a clean result from a search that can't see a known hit
+   means nothing. Then, right before each compose, it runs one Gmail search per
+   message: `in:anywhere from:("<addr>" OR @<domain>)`, with the address quoted
+   (RG2-4) and the address only for free-mail domains. A clean result needs two
+   consecutive empty reads (RG2-5). A hit, an unreadable result or a search
+   error is written as `INBOUND_HOLD` and the message is not sent. The runner
+   then adds a `note` row to lambo's log.csv, so a person reads the mail. The
+   stage is left alone because the mail may be an auto-reply.
 
-What this does not cover: replies that went to a different mailbox. First
-touches sent by hand from kenneth.lionel73@ or auctussystemsandops@ get their
-replies there, and this search can't see that. Those leads still need a
-log.csv stage-change.
+**Risk (RG2-2), stated so nobody assumes otherwise.** Every w43 follow-up comes
+after a phone-only first touch: a call, voicemail or gatekeeper. The likeliest
+reply is a **callback**, or an email to whatever address Kenneth gave on the
+call. Neither shows up in this mailbox search. For those, the only guard is
+a log.csv stage-change. **Kenneth/lambo log every callback the same day.**
+A missed log means an automated touch after a reply. The 3-business-day window
+narrows that, but doesn't close it. Replies to kenneth.lionel73@ or
+auctussystemsandops@ are also invisible here.
 
 A click whose tab Gmail closed is logged `CLICKED_DISCONNECTED`, not
 `SEND_FAILED` (P3-2). Tests: `python -m pytest bin/outbound -q` (this collects
