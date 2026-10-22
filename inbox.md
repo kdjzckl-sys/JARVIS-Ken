@@ -366,3 +366,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-21 20:21] feed-puller dropped 5 new clipping(s) into the triage queue
 [2026-10-21 20:23] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-10-21-pirate-alumni.md (turns=23, cost=$8.9448)
 - [2026-10-21 20:23] [CLIP-REVIEW] **Code2Video-Compass: A Comprehensive Benchmark for General-Purpose Code-Based Video Generation across T2V, I2V, and V2V** -- auto-ingest returned no verdict (`SKIPPED — low signal, not Kenneth's video stack`), run `/ingest 2026-10-21-code2video-compass-a-comprehensive-benchmark-for-general-pur` manually
+- [2026-10-21 20:28] clipping ingested (auto): **Rewards for Budget-Aware Multi-Turn Agents That Adapt to Arbitrary Test-Time Constraints**

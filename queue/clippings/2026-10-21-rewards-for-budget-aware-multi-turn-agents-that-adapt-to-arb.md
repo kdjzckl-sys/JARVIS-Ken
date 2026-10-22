@@ -2,7 +2,7 @@
 source_id: 2026-10-21-rewards-for-budget-aware-multi-turn-agents-that-adapt-to-arb
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-21-rewards-for-budget-aware-multi-turn-agents-that-adapt-to-arb.md
 queued: 2026-10-21 20:28:41
-status: pending
+status: ingested
 ---
 
 # Brief: Budget-Aware Agents Learn Resource Allocation Through Reward Penalties

@@ -44,7 +44,7 @@ Both pass: continue. Either fails: SHU can't host the bot without IT, whatever t
 - After 10 `Locked.` replies in one ET day, no code is accepted until the next ET day (anti-guessing). Recover on the box by deleting the state file, but read the kill conditions first: 10 in a day is not you mistyping.
 
 ## First test after install (from the box, before Funnel)
-1. Run ultron's post-apply live probe (`os/forge/remote-floor/probe_live.py`, sha256 `534fd871...` per the audit) and expect `PASS`. A remote dispatch must read the control file, fail to read a canary `.env`, and have no shell. Exit codes: 0 PASS; 1 FAIL (stop, send the output to ultron); 2 INCONCLUSIVE or CANNOT RUN. **Two INCONCLUSIVEs in a row, or any CANNOT RUN, means stop** (ultron RV-8). Re-run it after every `claude` CLI upgrade.
+1. Run ultron's post-apply live probe (`os/forge/remote-floor/probe_live.py`; use the sha256 in ultron's LATEST re-pin in the audit, never the script's own output) and expect `PASS`. A remote dispatch must read the control file, fail to read a canary `.env`, and have no shell. Exit codes: 0 PASS; 1 FAIL (stop, send the output to ultron); 2 INCONCLUSIVE (rerun once); 3 CANNOT RUN (stop). **Two INCONCLUSIVEs in a row, or any CANNOT RUN, means stop** (ultron RV-8). Re-run it after every `claude` CLI upgrade.
 2. Over the tailnet: a message without a code gets `Locked.`; `<code> status` gets an answer; the same code again after a restart gets `Locked.`.
 3. Only then turn on Funnel.
 
