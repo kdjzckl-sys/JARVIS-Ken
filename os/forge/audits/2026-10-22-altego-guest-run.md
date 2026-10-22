@@ -188,3 +188,29 @@ Scope: `git show e34f287` (alt-ego-app.html +59/-4, server/routes/events.js +14/
 **Pins**
 1. **N-1 (P1, native only):** native guard at the top of `startGuest` plus `#auth-guest-btn` hidden on native. This is required before any `cap sync`/native build from beta. It does not block today's web push.
 2. N-2 (P3): read-side archetype allowlist on `/via`. Backlog.
+
+## Fix verify (15f17b1)
+
+**Ruling: SHIP.** N-1 and N-2 are both closed as claimed. 15f17b1 can ride the next web push. **The native build is still BLOCKED**, but not by this commit. The appUrlOpen raw `#access_token` branch is byte-for-byte unchanged (alt-ego-app.html:21558-21569 at 15f17b1: `else store({ access_token: token, user: null })`), and it is still the native-build blocker. It is ledgered open on 2026-10-02 and 2026-10-03. 15f17b1 removes the guest-answer capture that P1-1 added on top of it. It does not remove the underlying token fixation: an attacker-fired `altego://auth/callback#access_token=ATTACKER` still signs a native user into the attacker's account, and everything they enter afterwards lands in the attacker's row. The fix is still the ledgered one. Drop the `#access_token` branch on native, or validate the token through `/api/auth/session` against a pending marker before `store()`. Do it before any `cap sync`.
+
+Scope: `git show 15f17b1` (alt-ego-app.html +4/-1, server/routes/events.js +3/-2) on fix/native-guest-guard-2026-10-22, plus the call sites it touches, read from `git show 15f17b1:<file>`. The worktree HEAD is e34f287 on feat/landing-hooks; 15f17b1 is only on the fix branch. Read-only. No browser run.
+
+**N-1 (P1, native): CLOSED.**
+- **Every path into `startGuest` on native is guarded.** It has exactly two callers in the file: the `#auth-guest-btn` onclick (:4867) and `guestGateDecision` (:16120). The new guard is the first statement of `startGuest` (:16089), so it covers both callers and any console or `window` invocation. `guestGateDecision` keeps its own guard as well (:16118), so the auto path is guarded twice.
+- **The guard uses the Capacitor bridge.** Both new checks call `window.Capacitor.isNativePlatform()`. `startGuest` calls it inline; `_setSaveMode` goes through `originIsNative()` (:12164), which wraps the same call. Neither check uses the UA. `_inAppBrowser()` still sniffs the UA, but only to toggle the in-app note, so it is not a control.
+- **`_setSaveMode` cannot re-show the button.** `_setSaveMode` is the only writer of `#auth-guest-btn.hidden` (one reference at :16172), and its expression is now `!!on || originIsNative()`, so every call keeps the button hidden on native, whether it passes true or false. The gate becomes visible only through `showAuthGate`, `openSaveGate` and `hideAuthGate`/`closeSaveGate`, and each calls `_setSaveMode` in the same synchronous tick that removes `checking`. During the initial `shown checking` splash, `.auth-actions` (which holds the button) is `display:none` (:4777). The `[hidden]` rule is `display:none !important` (:4791), so no class can override it.
+- **The button is cosmetic anyway.** Even if it were visible, a tap calls `startGuest`, which shows the gate and returns before it writes a nonce or wipes any state.
+- **Residual (P3, not a fix item).** Both guards fail open if `isNativePlatform()` throws: the `try/catch` swallows the error and the guest run continues. Capacitor core's `isNativePlatform` is a plain getter on an object injected at document start, so this is theoretical. It is the same residual I noted on e34f287.
+
+**N-2 (P3, /via): CLOSED.**
+- **`$4` is a bound parameter.** The query adds `props->>'c' = any($4::text[])` with `Array.from(ARCH_IDS)` as the fourth element of the values array, and `_db.js` `q()` passes it to `pg`'s `pool.query(text, values)`. `pg` serialises the JS array to a Postgres `text[]`. No string is interpolated.
+- **The id list is the canonical 12, from the write side's own constant.** The read uses the same `ARCH_IDS` Set (events.js:71) that the write-side enum check introduced in 5ce805d uses (`landing_view: { ref: LANDING_REFS, c: ARCH_IDS }`, :104). The read side and the write side cannot drift apart. The 12 ids also match `server/data/archetype-defs.json` (caregiver, creator, explorer, hero, innocent, jester, lover, magician, rebel, sage, sovereign, warrior).
+- **Effect.** A pre-10-08 junk `ref=card` row is now excluded from the card branch. Its `via` is used only when it matches `$2`, so no free-text `card:<junk>` label is left.
+
+**Test run.** Not re-run. PRISM's 25/25 on guest-flow.mjs is plausible because the web path is unchanged: every new branch is false off Capacitor. No web test can exercise the native guard. Proving it needs a simulator run of the gate with the button hidden and a console call of `startGuest(true)` that leaves the gate up.
+
+**Not checked:** N-1 on a device or simulator (code reading only); the `/via` query against real rows (PRISM reports it ran read-only on the smoke Neon branch, which I did not verify); whether any native build carrying da79cf2..e34f287 was ever installed on a device (if one was, a guest run could have started there).
+
+**Pins**
+1. **Native-build blocker (P1, unchanged):** the appUrlOpen raw `#access_token` branch (ledger 2026-10-02 / 2026-10-03; custom-scheme interception, ledger 2026-09-30). No `cap sync` until it is closed.
+2. N-1 and N-2: closed in 15f17b1. Ledger them as fixed when 15f17b1 actually ships.
