@@ -1,4 +1,7 @@
-"""Install the staged Teams front door into jarvis-voice. Dry-run by default.
+"""Install FRIDAY's structured recap seam (recap.json for TORQUE) into jarvis-friday. Dry-run by default.
+
+Adapted from os/forge/teams-front-door/apply.py (same refusals). One new file
+(friday/recap_json.py) and two hunks (brain.py recap sections, session.py writer).
 
     python apply.py              # dry-run: verify hashes, match every hunk, print the diff
     python apply.py --apply      # do it (backups + atomic replace per file)
@@ -10,7 +13,7 @@ What it does, in order, and it stops at the first refusal:
      Any drift, any missing entry, or a missing manifest: refuse. Ultron's audit
      pins the manifest's own sha256, so "the hashes match" means "this is the
      build that was audited".
-  2. New files (botframework_auth.py, teams_channel.py) are copied byte-for-byte,
+  2. New files (friday/recap_json.py) are copied byte-for-byte,
      so the installed sha256 equals the audited one. If a file is already there:
      identical -> skipped, different -> refuse.
   3. Each patch target is read as BYTES first: BOM and line-ending style are
@@ -19,11 +22,11 @@ What it does, in order, and it stops at the first refusal:
      REPLACE text zero times. If every hunk of a file is already present the
      file is reported as already applied and skipped; a partial state refuses.
   4. Patched Python is compiled (syntax check) before anything is written.
-  5. --apply only: originals are copied to <name>.pre-teams-front-door.bak,
+  5. --apply only: originals are copied to <name>.pre-friday-recap.bak,
      then each file is written to a temp file in the same folder and swapped in
      with os.replace.
 
-It never touches config.yaml, .env, or anything outside the five targets.
+It never touches config.yaml, .env, sessions/, or anything outside the three targets.
 Exit codes: 0 ok, 1 refused, 2 usage error.
 """
 from __future__ import annotations
@@ -39,19 +42,17 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]                      # teams-front-door -> forge -> os -> JARVIS
-DEFAULT_TARGET = REPO / "jarvis-voice"
+REPO = HERE.parents[2]                      # friday-recap -> forge -> os -> JARVIS
+DEFAULT_TARGET = REPO / "jarvis-friday"
 MANIFEST = HERE / "MANIFEST.sha256"
-BACKUP_SUFFIX = ".pre-teams-front-door.bak"
+BACKUP_SUFFIX = ".pre-friday-recap.bak"
 
 NEW_FILES: Dict[str, str] = {
-    "src/botframework_auth.py": "jarvis_voice/botframework_auth.py",
-    "src/teams_channel.py": "jarvis_voice/teams_channel.py",
+    "src/recap_json.py": "friday/recap_json.py",
 }
 PATCHES: Dict[str, str] = {
-    "patches/main.py.hunks": "jarvis_voice/main.py",
-    "patches/config.py.hunks": "jarvis_voice/config.py",
-    "patches/config.example.yaml.hunks": "config.example.yaml",
+    "patches/brain.py.hunks": "friday/brain.py",
+    "patches/session.py.hunks": "friday/session.py",
 }
 STAGED = list(NEW_FILES) + list(PATCHES)
 
@@ -307,8 +308,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             show_diff(p)
 
     if not args.apply:
-        print("dry-run only. Re-run with --apply to write. config.yaml is never touched: "
-              "copy the teams: block from config.example.yaml into it yourself.")
+        print("dry-run only. Re-run with --apply to write.")
         return 0
 
     for p in plans:
@@ -331,7 +331,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         print("already written: " + ", ".join(str(d) for d in done) if done else "nothing written.")
         return 1
     print(f"applied: {len(done)} files. Backups: *{BACKUP_SUFFIX}. "
-          f"Next: config.yaml teams: block, .env, restart JarvisVoice (SETUP.md).")
+          f"Next: restart FRIDAY (run-friday.ps1) and run selftest.py.")
     return 0
 
 
