@@ -35,7 +35,8 @@ try {
   {
     const { ctx, page, errors } = await fresh();
     await page.goto(base + '/app?start=1', { waitUntil: 'networkidle' });
-    await page.waitForTimeout(2500);
+    // goToIntake plays the ~4 s "Aligning" interstitial (#phase2) before prompt 1.
+    await page.waitForSelector('#q-textarea', { state: 'visible', timeout: 12000 }).catch(() => {});
     const s = await snap(page);
     ok('T1 new visitor: no sign-in gate', !s.gate, JSON.stringify({ gate: s.gate }));
     ok('T1 tagged as this tab\'s guest', !!s.nonce && s.owner === 'guest:' + s.nonce);
