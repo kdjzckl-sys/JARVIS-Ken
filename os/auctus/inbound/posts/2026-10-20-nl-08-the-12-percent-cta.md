@@ -1,5 +1,7 @@
 # The Bottleneck, Issue 08 "The 12%": email CTA swap for Tue 2026-10-20
 
+> **SUPERSEDED 2026-10-22. Don't send from this file.** NAR's September 2026 RCI (published 10-13) moved the figures to 16% delayed, 5% of delayed = appraisal, and one in six. The send-ready version is `os/auctus/inbound/posts/2026-10-22-nl-08-september-rci-email.md`.
+
 DRAFT ONLY. The email to the 176-address list stays a manual send by Kenneth (areas/auctus/newsletter/README.md). Nothing here touches a mailbox.
 
 - **Asset id:** `nl-08-the-12-percent-email`

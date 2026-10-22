@@ -25,13 +25,18 @@ const funnel1 = async () => { const j = await getJ('/api/events/funnel?days=1');
 
 const before = { via: await viaRow(), funnel: await funnel1() };
 const b = await pw[engine].launch();
-const ctx = await b.newContext({ userAgent: IG_UA, viewport: { width: 390, height: 844 }, isMobile: engine === 'chromium' ? true : undefined, hasTouch: true });
+// CTX=desktop: plain desktop browser, for isolating IG/mobile-only failures.
+const ctx = await b.newContext(process.env.CTX === 'desktop' ? { viewport: { width: 390, height: 844 } }
+  : { userAgent: IG_UA, viewport: { width: 390, height: 844 }, isMobile: engine === 'chromium' ? true : undefined, hasTouch: true });
 const sent = [], resp = [], errs = [];
 // DRY=1: events are answered locally (204) and never reach prod; for debugging the driver.
 const DRY = process.env.DRY === '1';
 if (DRY) await ctx.route('**/api/events', r => { sent.push(r.request().postData() || ''); return r.fulfill({ status: 204, body: '' }); });
 const p = await ctx.newPage();
 p.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push('console.' + m.type() + ': ' + m.text().slice(0, 160)); });
+p.on('requestfailed', rq => { if (!/\/api\/events$/.test(rq.url())) errs.push('reqfail ' + rq.url().slice(0, 90) + ' ' + ((rq.failure() || {}).errorText || '')); });
+p.on('response', r => { if (r.status() >= 400) errs.push('http ' + r.status() + ' ' + r.url().slice(0, 90)); });
 p.on('request', rq => { if (!DRY &&/\/api\/events$/.test(rq.url()) && rq.method() === 'POST') sent.push(rq.postData() || ''); });
 p.on('response', r => { if (/\/api\/events$/.test(r.url())) resp.push(r.status()); });
 const out = { tag, hook, engine };
@@ -70,18 +75,29 @@ try {
       const isChoice = e => /option|choice|card|pill|answer|chip|tile|dilemma|scale|likert/i.test(e.className + ' ' + (e.getAttribute('data-value') !== null ? 'option' : ''));
       const isSel = e => /selected|active|chosen|is-on/i.test(e.className) || e.getAttribute('aria-pressed') === 'true';
       const choice = opts.find(e => !FWD.test((e.innerText || '').trim()) && isChoice(e) && !isSel(e));
-      if (choice && !opts.some(e => isChoice(e) && isSel(e))) { choice.click(); return { id, acted: [...acted, 'choice'] }; }
+      // Mark the target and let Playwright click it: a synthetic el.click() stalls the live app at choice 14.
+      document.querySelectorAll('[data-drv]').forEach(e => e.removeAttribute('data-drv'));
+      if (choice && !opts.some(e => isChoice(e) && isSel(e))) { choice.setAttribute('data-drv', '1'); return { id, acted: [...acted, 'choice'], real: true, q: (root.innerText || '').replace(/\s+/g, ' ').slice(0, 60) }; }
       const fwd = opts.filter(e => !e.disabled && FWD.test((e.innerText || e.getAttribute('aria-label') || '').trim()));
       const btn = fwd[fwd.length - 1];
-      if (btn) { btn.scrollIntoView(); btn.click(); return { id, acted, clicked: (btn.innerText || '').trim().slice(0, 30) }; }
+      if (btn) { btn.setAttribute('data-drv', '1'); return { id, acted, clicked: (btn.innerText || '').trim().slice(0, 30), real: true, q: (root.innerText || '').replace(/\s+/g, ' ').slice(0, 60) }; }
       return { id, acted, stuck: true, text: (root.innerText || '').slice(0, 200) };
     }, FWD.source);
     if (st.done) { out.reached = st.id; break; }
+    if (st.real) await p.locator('[data-drv="1"]').first().click({ timeout: 8000 }).catch(() => {});
     const sig = JSON.stringify(st); same = sig === last ? same + 1 : 0; last = sig;
     if (same > 12) { out.stuck = sig.slice(0, 300);
       out.stuckDom = await p.evaluate(() => { const scr = document.querySelector('.screen.active'); const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
         return { text: (scr.innerText || '').replace(/\s+/g, ' ').slice(0, 400), buttons: [...scr.querySelectorAll('button,[role=button],[data-value]')].filter(vis).map(e => (e.className + '|' + (e.innerText || '').trim()).slice(0, 70)).slice(0, 25) }; });
       await p.screenshot({ path: 'C:/Users/lionelke/Downloads/JARVIS/os/altego/beta-launch/live-ig-stuck.png' });
+      out.stuckProbe = await p.evaluate(() => { const o = document.querySelector('.screen.active .q-option'); const r = o.getBoundingClientRect();
+        const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        const chain = []; let e = o; while (e && e !== document.body) { const cs = getComputedStyle(e); if (cs.opacity !== '1' || cs.pointerEvents === 'none') chain.push((e.id || e.className).toString().slice(0, 40) + ' op=' + cs.opacity + ' pe=' + cs.pointerEvents); e = e.parentElement; }
+        let st = null; try { st = { idx: state.currentQuestion ?? state.qIndex ?? null, keys: Object.keys(state).slice(0, 40) }; } catch (x) {}
+        return { topEl: top ? (top.id || top.className).toString().slice(0, 60) : null, sameAsOption: top === o || o.contains(top), dimChain: chain, onclick: (o.getAttribute('onclick') || '').slice(0, 120), st }; });
+      await p.locator('.screen.active .q-option').first().click({ timeout: 5000 }).catch(e => { out.realClickErr = String(e).slice(0, 200); });
+      await p.waitForTimeout(2500);
+      out.afterRealClick = await p.evaluate(() => (document.querySelector('.screen.active').innerText || '').replace(/\s+/g, ' ').slice(0, 120));
       break; }
     await p.waitForTimeout(Number(process.env.PACE_MS || 250));   // PACE_MS=1200 ~ a human tap cadence
     if (st.acted && st.acted.length && !st.clicked) await p.waitForTimeout(700);

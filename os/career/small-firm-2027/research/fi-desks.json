@@ -73,7 +73,16 @@
   "crm": [],
   "shu_link": "Timothy Barbera (Head of FI S&T): Seton Hall BS + MBA, current SHU Adjunct Professor of Finance",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Timothy Barbera",
+   "title": "Managing Director, Head of Fixed Income Sales and Trading",
+   "based": "unstated",
+   "source_url": "https://ricefinancialproducts.com/leadership/",
+   "quote": "Mr. Barbera manages all of Rice Financial's fixed income sales, trading and underwriting activity... received an MBA and a bachelor's degree from Seton Hall University, where he currently serves as an Adjunct Professor of Finance."
+  },
+  "trading_dm": true,
+  "rank": 1
  },
  {
   "firm": "Advent Capital Management",
@@ -144,7 +153,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Tracy V. Maitland",
+   "title": "President, Chief Investment Officer",
+   "based": "NY",
+   "source_url": "https://www.adventcap.com/about-us/our-team/",
+   "quote": "Mr. Maitland serves as President and Chief Investment Officer of Advent Capital Management, LLC. Prior to founding Advent..."
+  },
+  "trading_dm": true,
+  "rank": 2
  },
  {
   "firm": "Axonic Capital",
@@ -214,7 +232,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Clayton DeGiacinto",
+   "title": "Managing Partner, Co-Chief Investment Officer",
+   "based": "NY",
+   "source_url": "https://www.axoniccap.com/our-team/",
+   "quote": "Clayton DeGiacinto Managing Partner, Co-Chief Investment Officer"
+  },
+  "trading_dm": true,
+  "rank": 3
  },
  {
   "firm": "Cabrera Capital Markets",
@@ -305,148 +332,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
- },
- {
-  "firm": "Cohen & Company (Cohen & Company Securities)",
-  "legal_name": "Cohen & Company Securities, LLC (CRD 149758); parent Cohen & Company Inc. (NYSE American: COHN, SEC CIK 1270436)",
-  "bucket": "d",
-  "hq": "3 Columbus Circle, New York NY (BrokerCheck main office); parent lists main offices in Philadelphia, New York, Boca Raton, Menlo Park, Paris",
-  "ny_presence": "Largest lease: 'New York, NY 3 Columbus Circle- 24th Floor 31,614 [sq ft] 7/31/2035' (10-K Item 2). The Capital Markets segment (fixed income sales and trading) runs through Cohen Securities.",
-  "ny_address": "3 Columbus Circle, 24th Floor, New York, NY",
-  "headcount": 126,
-  "headcount_scope": "Cohen & Company Inc. consolidated, of which 94 employees are at Cohen Securities (the broker-dealer)",
-  "headcount_source_url": "https://www.sec.gov/Archives/edgar/data/1270436/000143774926007157/cohn20251231_10k.htm",
-  "headcount_quote": "10-K FY2025 (filed 2026-03-06): 'As of December 31, 2025, we employed a total of 126 full-time professionals and support staff. This number includes 94 employees of our Cohen Securities subsidiary'",
-  "headcount_confidence": "stated",
-  "tier": "A",
-  "desks": "'The Capital Markets segment consists of fixed income sales, trading, gestation repo financing, new issue placements in corporate and securitized products, underwriting, and advisory services... operating primarily through Cohen & Company Securities, LLC'. 10-K: matched principal transactions in bonds; a mortgage group. Also Cohen & Company Capital Markets (M&A/SPAC advisory).",
-  "desk_tags": [
-   "credit",
-   "mbs",
-   "structured",
-   "abs"
-  ],
-  "ml_heavy": false,
-  "ml_evidence": "",
-  "careers_url": "none found on cohenandcompany.com",
-  "ats": "none",
-  "s2027_status": "UNKNOWN",
-  "postings": [],
-  "sophomore_programs": "None found.",
-  "hiring_model": "Not stated on site.",
-  "decision_makers": [
-   {
-    "name": "Lester Brafman",
-    "title": "Chief Executive Officer",
-    "based": "unstated",
-    "source_url": "https://cohenandcompany.com/management-team/",
-    "quote": "Lester Brafman, Chief Executive Officer (prior roles listed: Head of High Yield and Distressed Trading at Goldman Sachs; Head of High Yield Trading at Credit Suisse First Boston)"
-   },
-   {
-    "name": "Daniel G. Cohen",
-    "title": "Chairman",
-    "based": "unstated",
-    "source_url": "https://cohenandcompany.com/management-team/",
-    "quote": "Daniel G. Cohen, Chairman"
-   }
-  ],
-  "seat_location": "nyc",
-  "housing": "n/a",
-  "flags": [
-   "ADDED by this agent (not in the seed list)",
-   "Public parent, but small (126 total)",
-   "Meaningful SPAC/digital-asset exposure in the 10-K beside the FI desk"
-  ],
-  "source_urls": [
-   "https://cohenandcompany.com/company-overview",
-   "https://cohenandcompany.com/management-team/",
-   "https://www.sec.gov/Archives/edgar/data/1270436/000143774926007157/cohn20251231_10k.htm",
-   "https://brokercheck.finra.org/firm/summary/149758"
-  ],
-  "lead_urls": [],
-  "notes": "Successor to J.V.B. Financial Group (CRD 104412, now inactive on BrokerCheck). The CEO is a career HY/distressed trader. The site names no FI desk head and has no careers page. The headcount comes from the 10-K, the firm's own SEC filing; it is labeled 'stated' because it is not an ADV.",
-  "r": "none_program",
-  "d": [
-   "credit",
-   "rates"
-  ],
-  "p": "nyc",
-  "s27": "NO POSTING found; program unknown (door)",
-  "elig": "n/a: no program; nothing on record excludes a sophomore",
-  "loc": "3 Columbus Circle, 24th Floor, New York, NY",
-  "score": 47,
-  "crm": [],
-  "shu_link": "",
-  "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
- },
- {
-  "firm": "Hartfield, Titus & Donnelly",
-  "legal_name": "Hartfield, Titus & Donnelly, LLC (CRD 7117)",
-  "bucket": "g",
-  "hq": "111 Town Square Place, Jersey City, NJ 07310 (BrokerCheck main office)",
-  "ny_presence": "HQ in Jersey City. Inter-dealer broker. Affiliate R.W. Smith & Associates, LLC (CRD 16605) is under common control at 111 Town Square Place Ste 1500, Jersey City.",
-  "ny_address": "111 Town Square Place, Jersey City, NJ 07310 (from FINRA filing; no first-party website found)",
-  "headcount": "Small (BrokerCheck registered-persons proxy)",
-  "headcount_scope": "Hartfield, Titus & Donnelly, LLC, CRD 7117",
-  "headcount_source_url": "https://brokercheck.finra.org/firm/summary/7117",
-  "headcount_quote": "firmSize=Small",
-  "headcount_confidence": "proxy",
-  "tier": "A",
-  "desks": "BrokerCheck types of business (FINRA filing): 'Broker or dealer selling corporate debt securities; U S. government securities broker; Municipal securities broker'. Clears fixed income through Hilltop Securities on a fully disclosed basis.",
-  "desk_tags": [
-   "muni",
-   "credit",
-   "rates"
-  ],
-  "ml_heavy": false,
-  "ml_evidence": "",
-  "careers_url": "none found",
-  "ats": "none",
-  "s2027_status": "UNKNOWN",
-  "postings": [],
-  "sophomore_programs": "None found.",
-  "hiring_model": "UNSOURCED: no first-party site found.",
-  "decision_makers": [
-   {
-    "name": "Ronald Anthony Purpora",
-    "title": "Indirect owner (via R A Purpora Consulting, Inc., a DIRECT OWNER at 25% but less than 50%); 'Does this owner direct the management or policies of the firm?' Yes",
-    "based": "unstated",
-    "source_url": "https://files.brokercheck.finra.org/firm/firm_7117.pdf",
-    "quote": "Legal Name: PURPORA, RONALD ANTHONY ... Company through which indirect ownership is established: R A PURPORA CONSULTING,INC."
-   }
-  ],
-  "seat_location": "nj",
-  "housing": "n/a",
-  "flags": [
-   "NO FIRST-PARTY WEBSITE FOUND (tried htdonline.com, hartfieldtitus.com, htdllc.com, htdbonds.com: none resolve)",
-   "Decision-maker from FINRA ownership filing, not a team page",
-   "Jersey City = in-metro, short trip from Hoboken"
-  ],
-  "source_urls": [
-   "https://brokercheck.finra.org/firm/summary/7117",
-   "https://files.brokercheck.finra.org/firm/firm_7117.pdf"
-  ],
-  "lead_urls": [
-   "https://www.bondbuyer.com/news/the-trading-floor-muni-veteran-to-lead-hartfields-sf-office",
-   "https://www.roi-nj.com/2021/06/17/real_estate_development/brokerage-firm-renews-lease-in-jersey-city-cresa-says/"
-  ],
-  "notes": "This is a real Jersey City inter-dealer broker (munis/corporates/govts) and the closest firm to Kenneth in this cluster. Bond Buyer (lead only) quotes a chairman and CEO, Frank O'Brien, but he does not appear among the BrokerCheck direct owners or officers, so he is UNVERIFIED and not recorded. The FINRA report shows 1 regulatory event. Desk heads and any intern path are unknown.",
-  "r": "none_program",
-  "d": [
-   "credit",
-   "rates"
-  ],
-  "p": "nj",
-  "s27": "NO POSTING found; program unknown (door)",
-  "elig": "n/a: no program; nothing on record excludes a sophomore",
-  "loc": "111 Town Square Place, Jersey City, NJ 07310 (from FINRA filing; no first-party website found)",
-  "score": 47,
-  "crm": [],
-  "shu_link": "",
-  "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Frank Sinatra Jr.",
+   "title": "Managing Director and Head of Taxable Fixed Income",
+   "based": "NY",
+   "source_url": "https://www.cabreracapital.com/our-services/taxable-fixed-income",
+   "quote": "Frank Sinatra Jr. Managing Director and Head of Taxable Fixed Income New York City"
+  },
+  "trading_dm": true,
+  "rank": 4
  },
  {
   "firm": "InspereX",
@@ -523,7 +418,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "John Tolar",
+   "title": "Head of Fixed Income & Institutional Sales",
+   "based": "unstated",
+   "source_url": "https://www.insperex.com/Our_Team/Fixed_Income.aspx",
+   "quote": "John Tolar oversees InspereX's Institutional Sales and Secondary Trading teams"
+  },
+  "trading_dm": true,
+  "rank": 5
  },
  {
   "firm": "LibreMax Capital",
@@ -595,103 +499,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
- },
- {
-  "firm": "Multi-Bank Securities",
-  "legal_name": "Multi-Bank Securities, Inc. (CRD 22098)",
-  "bucket": "d",
-  "hq": "1000 Town Center, Suite 2300, Southfield, MI 48075",
-  "ny_presence": "No NYC office. One NJ branch in Parsippany ('Our first New Jersey office was opened in 2013'). The desk serves community banks/credit unions nationally.",
-  "ny_address": "Halsey Corporate Center, 90 East Halsey Road, Suite 106, Parsippany, NJ 07054",
-  "headcount": "Small (BrokerCheck registered-persons proxy)",
-  "headcount_scope": "Multi-Bank Securities, Inc., CRD 22098 (parent Multi-Bank Services, Ltd.)",
-  "headcount_source_url": "https://brokercheck.finra.org/firm/summary/22098",
-  "headcount_quote": "firmSize=Small",
-  "headcount_confidence": "proxy",
-  "tier": "A",
-  "desks": "Investing: U.S. Treasury Securities, U.S. Agency Bonds, CDs, Mortgage-Backed Securities, CMOs, Corporate Notes and Bonds, Commercial Paper, Municipal Bonds, CRA-Eligible Investments, Community Impact MBS Program. Plus Funding, Capital Markets (government agencies, corporates, stock repurchase) and Investment Banking.",
-  "desk_tags": [
-   "rates",
-   "mbs",
-   "credit",
-   "muni"
-  ],
-  "ml_heavy": false,
-  "ml_evidence": "",
-  "careers_url": "https://mbssecurities.com/careers",
-  "ats": "none (own WordPress listing)",
-  "s2027_status": "NO PROGRAM",
-  "postings": [],
-  "sophomore_programs": "None. Careers listing reads 'Sorry, no posts matched your criteria.' on 2026-10-22.",
-  "hiring_model": "'MBS is searching for successful industry experts'; mentions 'A diverse training and mentoring program'; resumes to the Director of Human Resources.",
-  "decision_makers": [
-   {
-    "name": "Jeff T. Maccagnone",
-    "title": "President and CEO",
-    "based": "unstated",
-    "source_url": "https://mbssecurities.com/management",
-    "quote": "Jeff T. Maccagnone President and CEO"
-   },
-   {
-    "name": "Bradley J. Eadeh",
-    "title": "Senior Vice President, Fixed Income",
-    "based": "unstated",
-    "source_url": "https://mbssecurities.com/management",
-    "quote": "Bradley J. Eadeh Senior Vice President, Fixed Income"
-   },
-   {
-    "name": "Jeffery T. Maccagnone",
-    "title": "PRESIDENT AND CEO",
-    "based": "unstated",
-    "source_url": "https://brokercheck.finra.org/firm/summary/22098",
-    "quote": "MACCAGNONE, JEFFERY THOMAS | PRESIDENT AND CEO (BrokerCheck direct owners/executive officers)"
-   },
-   {
-    "name": "David T. Maccagnone",
-    "title": "co-founder and Chairman",
-    "based": "unstated",
-    "source_url": "https://mbssecurities.com/careers/",
-    "quote": "our co-founder and Chairman David T. Maccagnone"
-   }
-  ],
-  "seat_location": "nj",
-  "housing": "n/a",
-  "flags": [
-   "ASK: Parsippany NJ branch only, outside the named Jersey City/Hoboken/Newark core; no NYC desk",
-   "Bank/credit-union sales franchise, not an institutional trading floor",
-   "Careers listing empty",
-   "NJ office function unstated (could be sales only)",
-   "Parsippany is about 40 min from Hoboken"
-  ],
-  "source_urls": [
-   "https://mbssecurities.com/",
-   "https://mbssecurities.com/about-us/locations/",
-   "https://mbssecurities.com/careers",
-   "https://mbssecurities.com/management",
-   "https://brokercheck.finra.org/firm/summary/22098",
-   "https://mbssecurities.com/about-us/overview/",
-   "https://mbssecurities.com/careers/"
-  ],
-  "lead_urls": [],
-  "notes": "Checked for a NY desk as asked: there isn't one. The closest office is Parsippany NJ, and no named person is tied to it on the site. The site also links a CEO succession press release (not read), so leadership may be in transition; the management page currently prints Jeff T. Maccagnone as President and CEO. Weak fit.",
-  "also_in": [
-   "bd-out.json"
-  ],
-  "r": "none_program",
-  "d": [
-   "credit",
-   "rates"
-  ],
-  "p": "nj",
-  "s27": "NO PROGRAM found (door)",
-  "elig": "n/a: no program; nothing on record excludes a sophomore",
-  "loc": "Halsey Corporate Center, 90 East Halsey Road, Suite 106, Parsippany, NJ 07054",
-  "score": 47,
-  "crm": [],
-  "shu_link": "",
-  "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Greg Lippmann",
+   "title": "CIO (site); CHIEF INVESTMENT OFFICER & PORTFOLIO MANAGER (ADV Schedule A)",
+   "based": "NY",
+   "source_url": "https://www.libremax.com/",
+   "quote": "Our CIO, Greg Lippmann, has more than 30 years experience investing in securitized credit."
+  },
+  "trading_dm": true,
+  "rank": 6
  },
  {
   "firm": "One William Street Capital Management (OWS)",
@@ -762,7 +579,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "David Sherr",
+   "title": "Chief Executive Officer, Chief Investment Officer, Managing Partner",
+   "based": "NY",
+   "source_url": "https://www.onewilliamstreet.com/leadership.html",
+   "quote": "David Sherr founded One William Street Capital Management in 2008... Global Head of Securitized Products at Lehman Brothers"
+  },
+  "trading_dm": true,
+  "rank": 7
  },
  {
   "firm": "OpenYield",
@@ -850,7 +676,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Eric Levine",
+   "title": "Head of Trading",
+   "based": "unstated",
+   "source_url": "https://openyld.com/about-us/",
+   "quote": "Eric Levine Head of Trading"
+  },
+  "trading_dm": true,
+  "rank": 8
  },
  {
   "firm": "Saba Capital Management",
@@ -921,7 +756,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Boaz Weinstein",
+   "title": "Founder & Chief Investment Officer",
+   "based": "NY",
+   "source_url": "https://www.sabacapital.com/our-team",
+   "quote": "Boaz Weinstein Founder & Chief Investment Officer"
+  },
+  "trading_dm": true,
+  "rank": 9
  },
  {
   "firm": "Seer Capital Management",
@@ -993,7 +837,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Philip Weingord",
+   "title": "Founder, Managing Principal and Chief Executive Officer",
+   "based": "NY",
+   "source_url": "https://seercap.com/people/",
+   "quote": "Philip Weingord Founder, Managing Principal and Chief Executive Officer"
+  },
+  "trading_dm": true,
+  "rank": 10
  },
  {
   "firm": "Tilden Park Capital Management",
@@ -1064,7 +917,175 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Kevin Ng",
+   "title": "Head of US Structured Credit",
+   "based": "NY",
+   "source_url": "https://www.tildenparkcapital.com/",
+   "quote": "Kevin is the Head of US Structured Credit... ran US Securitized Credit Trading [at Morgan Stanley]"
+  },
+  "trading_dm": true,
+  "rank": 11
+ },
+ {
+  "firm": "Cohen & Company (Cohen & Company Securities)",
+  "legal_name": "Cohen & Company Securities, LLC (CRD 149758); parent Cohen & Company Inc. (NYSE American: COHN, SEC CIK 1270436)",
+  "bucket": "d",
+  "hq": "3 Columbus Circle, New York NY (BrokerCheck main office); parent lists main offices in Philadelphia, New York, Boca Raton, Menlo Park, Paris",
+  "ny_presence": "Largest lease: 'New York, NY 3 Columbus Circle- 24th Floor 31,614 [sq ft] 7/31/2035' (10-K Item 2). The Capital Markets segment (fixed income sales and trading) runs through Cohen Securities.",
+  "ny_address": "3 Columbus Circle, 24th Floor, New York, NY",
+  "headcount": 126,
+  "headcount_scope": "Cohen & Company Inc. consolidated, of which 94 employees are at Cohen Securities (the broker-dealer)",
+  "headcount_source_url": "https://www.sec.gov/Archives/edgar/data/1270436/000143774926007157/cohn20251231_10k.htm",
+  "headcount_quote": "10-K FY2025 (filed 2026-03-06): 'As of December 31, 2025, we employed a total of 126 full-time professionals and support staff. This number includes 94 employees of our Cohen Securities subsidiary'",
+  "headcount_confidence": "stated",
+  "tier": "A",
+  "desks": "'The Capital Markets segment consists of fixed income sales, trading, gestation repo financing, new issue placements in corporate and securitized products, underwriting, and advisory services... operating primarily through Cohen & Company Securities, LLC'. 10-K: matched principal transactions in bonds; a mortgage group. Also Cohen & Company Capital Markets (M&A/SPAC advisory).",
+  "desk_tags": [
+   "credit",
+   "mbs",
+   "structured",
+   "abs"
+  ],
+  "ml_heavy": false,
+  "ml_evidence": "",
+  "careers_url": "none found on cohenandcompany.com",
+  "ats": "none",
+  "s2027_status": "UNKNOWN",
+  "postings": [],
+  "sophomore_programs": "None found.",
+  "hiring_model": "Not stated on site.",
+  "decision_makers": [
+   {
+    "name": "Lester Brafman",
+    "title": "Chief Executive Officer",
+    "based": "unstated",
+    "source_url": "https://cohenandcompany.com/management-team/",
+    "quote": "Lester Brafman, Chief Executive Officer (prior roles listed: Head of High Yield and Distressed Trading at Goldman Sachs; Head of High Yield Trading at Credit Suisse First Boston)"
+   },
+   {
+    "name": "Daniel G. Cohen",
+    "title": "Chairman",
+    "based": "unstated",
+    "source_url": "https://cohenandcompany.com/management-team/",
+    "quote": "Daniel G. Cohen, Chairman"
+   }
+  ],
+  "seat_location": "nyc",
+  "housing": "n/a",
+  "flags": [
+   "ADDED by this agent (not in the seed list)",
+   "Public parent, but small (126 total)",
+   "Meaningful SPAC/digital-asset exposure in the 10-K beside the FI desk"
+  ],
+  "source_urls": [
+   "https://cohenandcompany.com/company-overview",
+   "https://cohenandcompany.com/management-team/",
+   "https://www.sec.gov/Archives/edgar/data/1270436/000143774926007157/cohn20251231_10k.htm",
+   "https://brokercheck.finra.org/firm/summary/149758"
+  ],
+  "lead_urls": [],
+  "notes": "Successor to J.V.B. Financial Group (CRD 104412, now inactive on BrokerCheck). The CEO is a career HY/distressed trader. The site names no FI desk head and has no careers page. The headcount comes from the 10-K, the firm's own SEC filing; it is labeled 'stated' because it is not an ADV.",
+  "r": "none_program",
+  "d": [
+   "credit",
+   "rates"
+  ],
+  "p": "nyc",
+  "s27": "NO POSTING found; program unknown (door)",
+  "elig": "n/a: no program; nothing on record excludes a sophomore",
+  "loc": "3 Columbus Circle, 24th Floor, New York, NY",
+  "score": 47,
+  "crm": [],
+  "shu_link": "",
+  "sourced": "2026-10-22",
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Lester Brafman",
+   "title": "Chief Executive Officer",
+   "based": "unstated",
+   "source_url": "https://cohenandcompany.com/management-team/",
+   "quote": "Lester Brafman, Chief Executive Officer (prior roles listed: Head of High Yield and Distressed Trading at Goldman Sachs; Head of High Yield Trading at Credit Suisse First Boston)"
+  },
+  "trading_dm": false,
+  "rank": 12
+ },
+ {
+  "firm": "Hartfield, Titus & Donnelly",
+  "legal_name": "Hartfield, Titus & Donnelly, LLC (CRD 7117)",
+  "bucket": "g",
+  "hq": "111 Town Square Place, Jersey City, NJ 07310 (BrokerCheck main office)",
+  "ny_presence": "HQ in Jersey City. Inter-dealer broker. Affiliate R.W. Smith & Associates, LLC (CRD 16605) is under common control at 111 Town Square Place Ste 1500, Jersey City.",
+  "ny_address": "111 Town Square Place, Jersey City, NJ 07310 (from FINRA filing; no first-party website found)",
+  "headcount": "Small (BrokerCheck registered-persons proxy)",
+  "headcount_scope": "Hartfield, Titus & Donnelly, LLC, CRD 7117",
+  "headcount_source_url": "https://brokercheck.finra.org/firm/summary/7117",
+  "headcount_quote": "firmSize=Small",
+  "headcount_confidence": "proxy",
+  "tier": "A",
+  "desks": "BrokerCheck types of business (FINRA filing): 'Broker or dealer selling corporate debt securities; U S. government securities broker; Municipal securities broker'. Clears fixed income through Hilltop Securities on a fully disclosed basis.",
+  "desk_tags": [
+   "muni",
+   "credit",
+   "rates"
+  ],
+  "ml_heavy": false,
+  "ml_evidence": "",
+  "careers_url": "none found",
+  "ats": "none",
+  "s2027_status": "UNKNOWN",
+  "postings": [],
+  "sophomore_programs": "None found.",
+  "hiring_model": "UNSOURCED: no first-party site found.",
+  "decision_makers": [
+   {
+    "name": "Ronald Anthony Purpora",
+    "title": "Indirect owner (via R A Purpora Consulting, Inc., a DIRECT OWNER at 25% but less than 50%); 'Does this owner direct the management or policies of the firm?' Yes",
+    "based": "unstated",
+    "source_url": "https://files.brokercheck.finra.org/firm/firm_7117.pdf",
+    "quote": "Legal Name: PURPORA, RONALD ANTHONY ... Company through which indirect ownership is established: R A PURPORA CONSULTING,INC."
+   }
+  ],
+  "seat_location": "nj",
+  "housing": "n/a",
+  "flags": [
+   "NO FIRST-PARTY WEBSITE FOUND (tried htdonline.com, hartfieldtitus.com, htdllc.com, htdbonds.com: none resolve)",
+   "Decision-maker from FINRA ownership filing, not a team page",
+   "Jersey City = in-metro, short trip from Hoboken"
+  ],
+  "source_urls": [
+   "https://brokercheck.finra.org/firm/summary/7117",
+   "https://files.brokercheck.finra.org/firm/firm_7117.pdf"
+  ],
+  "lead_urls": [
+   "https://www.bondbuyer.com/news/the-trading-floor-muni-veteran-to-lead-hartfields-sf-office",
+   "https://www.roi-nj.com/2021/06/17/real_estate_development/brokerage-firm-renews-lease-in-jersey-city-cresa-says/"
+  ],
+  "notes": "This is a real Jersey City inter-dealer broker (munis/corporates/govts) and the closest firm to Kenneth in this cluster. Bond Buyer (lead only) quotes a chairman and CEO, Frank O'Brien, but he does not appear among the BrokerCheck direct owners or officers, so he is UNVERIFIED and not recorded. The FINRA report shows 1 regulatory event. Desk heads and any intern path are unknown.",
+  "r": "none_program",
+  "d": [
+   "credit",
+   "rates"
+  ],
+  "p": "nj",
+  "s27": "NO POSTING found; program unknown (door)",
+  "elig": "n/a: no program; nothing on record excludes a sophomore",
+  "loc": "111 Town Square Place, Jersey City, NJ 07310 (from FINRA filing; no first-party website found)",
+  "score": 47,
+  "crm": [],
+  "shu_link": "",
+  "sourced": "2026-10-22",
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Ronald Anthony Purpora",
+   "title": "Indirect owner (via R A Purpora Consulting, Inc., a DIRECT OWNER at 25% but less than 50%); 'Does this owner direct the management or policies of the firm?' Yes",
+   "based": "unstated",
+   "source_url": "https://files.brokercheck.finra.org/firm/firm_7117.pdf",
+   "quote": "Legal Name: PURPORA, RONALD ANTHONY ... Company through which indirect ownership is established: R A PURPORA CONSULTING,INC."
+  },
+  "trading_dm": false,
+  "rank": 13
  },
  {
   "firm": "Belle Haven Investments",
@@ -1141,7 +1162,354 @@
   ],
   "shu_link": "Kevin Beneventine (Asst PM): Seton Hall BA Economics, started in trading ops",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Matt Thomas",
+   "title": "Co-CIO, Portfolio Manager, Partner",
+   "based": "NY",
+   "source_url": "https://www.bellehaven.com/team/",
+   "quote": "Matt Thomas joined Belle Haven Investments in 2012 and became a Partner in 2022. In 2026, he was named Co-Chief Investment Officer... Matt resides in New York, New York."
+  },
+  "trading_dm": true,
+  "rank": 14
+ },
+ {
+  "firm": "Great Pacific Securities",
+  "legal_name": "Great Pacific Securities (CRD 29251), formerly Great Pacific Fixed Income Securities, Inc.",
+  "bucket": "d",
+  "hq": "151 Kalmus Drive, Suite H-8, Costa Mesa, CA 92626",
+  "ny_presence": "NEW YORK office in Roslyn Heights (Long Island); function not stated.",
+  "ny_address": "100 Percheron Lane, Roslyn Heights, New York 11577",
+  "headcount": "Small (BrokerCheck firmSize)",
+  "headcount_scope": "Great Pacific Securities broker-dealer, registered-persons proxy",
+  "headcount_source_url": "https://brokercheck.finra.org/firm/summary/29251",
+  "headcount_quote": "firmSize=Small",
+  "headcount_confidence": "proxy",
+  "tier": "A",
+  "desks": "'GPS' fixed income traders ... maintain daily contact with many primary and regional broker-dealers'; secondary trading, cross-customer swaps; 'direct underwriter for the Federal Home Loan Bank System, Farmer Mac, Freddie Mac, and Fannie Mae'; corporate/muni new issue co-manager; brokered CDs; also equities/options execution.",
+  "desk_tags": [
+   "rates",
+   "credit",
+   "muni"
+  ],
+  "ml_heavy": false,
+  "ml_evidence": "",
+  "careers_url": "https://greatpac.com/contact/employment/",
+  "ats": "none (resume to HR email per site)",
+  "s2027_status": "NO PROGRAM",
+  "postings": [],
+  "sophomore_programs": "None found.",
+  "hiring_model": "Employment page: 'looking for high quality individuals with experience in the brokerage and investment banking fields'. Resume to HR. No student program.",
+  "decision_makers": [
+   {
+    "name": "Christopher Vincent Vinck",
+    "title": "CEO (also listed TRADING, PRINCIPAL OPERATING OFFICER, CCO)",
+    "based": "unstated",
+    "source_url": "https://brokercheck.finra.org/firm/summary/29251",
+    "quote": "VINCK, CHRISTOPHER VINCENT | CEO ... | TRADING"
+   }
+  ],
+  "seat_location": "li",
+  "housing": "n/a",
+  "flags": [
+   "ASK: Long Island (Roslyn Heights)",
+   "Experienced-hire language only"
+  ],
+  "source_urls": [
+   "https://greatpac.com/",
+   "https://greatpac.com/about-us/",
+   "https://greatpac.com/services/fixed-income/",
+   "https://greatpac.com/contact/locate-us/",
+   "https://greatpac.com/contact/employment/",
+   "https://brokercheck.finra.org/firm/summary/29251"
+  ],
+  "lead_urls": [],
+  "notes": "Hispanic-owned MBE agency and corporate co-manager. Its domain is greatpac.com (greatpacificsecurities.com does not resolve). Weak junior-seat fit: no program and the hiring language asks for experience.",
+  "r": "none_program",
+  "d": [
+   "credit",
+   "rates"
+  ],
+  "p": "ct",
+  "s27": "NO PROGRAM found (door)",
+  "elig": "n/a: no program; nothing on record excludes a sophomore",
+  "loc": "ASK: Long Island; 100 Percheron Lane, Roslyn Heights, New York 11577",
+  "score": 42,
+  "crm": [],
+  "shu_link": "",
+  "sourced": "2026-10-22",
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Christopher Vincent Vinck",
+   "title": "CEO (also listed TRADING, PRINCIPAL OPERATING OFFICER, CCO)",
+   "based": "unstated",
+   "source_url": "https://brokercheck.finra.org/firm/summary/29251",
+   "quote": "VINCK, CHRISTOPHER VINCENT | CEO ... | TRADING"
+  },
+  "trading_dm": true,
+  "rank": 15
+ },
+ {
+  "firm": "Haidar Capital Management",
+  "legal_name": "Haidar Capital Management LLC (CRD 159798)",
+  "bucket": "b",
+  "hq": "One Blue Hill Plaza, Floor 16, Suite 2L153, Pearl River, NY 10965 (homepage)",
+  "ny_presence": "Single office in Pearl River, NY (Rockland County), not Manhattan",
+  "ny_address": "One Blue Hill Plaza, Floor 16, Suite 2L153, Pearl River, NY 10965",
+  "headcount": 9,
+  "headcount_scope": "Haidar Capital Management LLC, Form ADV Item 5.A (5 advisory)",
+  "headcount_source_url": "https://reports.adviserinfo.sec.gov/reports/ADV/159798/PDF/159798.pdf",
+  "headcount_quote": "Item 5.A: 9 (Annual Amendment, filed 3/24/2026)",
+  "headcount_confidence": "high",
+  "tier": "A",
+  "desks": "\"a New York-based discretionary global macro institutional investment specialist, with systematic exposure to liquid markets\"; team has \"specialized backgrounds and expertise in trading, quantitative analysis, trade execution\"",
+  "desk_tags": [
+   "rates",
+   "fx",
+   "derivatives"
+  ],
+  "ml_heavy": false,
+  "ml_evidence": "",
+  "careers_url": "none found",
+  "ats": "none",
+  "s2027_status": "UNKNOWN",
+  "postings": [],
+  "sophomore_programs": "none found",
+  "hiring_model": "No careers page; 'Who' page says the firm \"continuously strives to attract and retain new talent\".",
+  "decision_makers": [
+   {
+    "name": "Said Haidar",
+    "title": "Founder (as printed: \"Founded in 1997 by Said Haidar\")",
+    "based": "NY",
+    "source_url": "https://www.haidarcapital.com/",
+    "quote": "Founded in 1997 by Said Haidar, the firm has over 25 years of quantitative research and investment experience"
+   }
+  ],
+  "seat_location": "us_other",
+  "housing": "n/a",
+  "flags": [
+   "ASK: Pearl River NY (Rockland County, ~45 min from Hoboken by car)",
+   "macro tags inferred from 'global macro' - site does not name rates specifically",
+   "tiny (9)"
+  ],
+  "source_urls": [
+   "https://www.haidarcapital.com/",
+   "https://www.haidarcapital.com/who/",
+   "https://reports.adviserinfo.sec.gov/reports/ADV/159798/PDF/159798.pdf"
+  ],
+  "lead_urls": [],
+  "notes": "ADV Schedule A lists only the CFO/CCO (Jae Yong Sung) and owner entity Cantabrigian Partnership LP; Said Haidar is named only on the homepage, with no title. Desk tags (rates/fx) are an inference from 'global macro'; treat as unverified.",
+  "r": "none_program",
+  "d": [
+   "macro"
+  ],
+  "p": "ct",
+  "s27": "NO POSTING found; program unknown (door)",
+  "elig": "n/a: no program; nothing on record excludes a sophomore",
+  "loc": "ASK: Pearl River NY (Rockland); One Blue Hill Plaza, Floor 16, Suite 2L153, Pearl River, NY 10965",
+  "score": 42,
+  "crm": [],
+  "shu_link": "",
+  "sourced": "2026-10-22",
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Said Haidar",
+   "title": "Founder (as printed: \"Founded in 1997 by Said Haidar\")",
+   "based": "NY",
+   "source_url": "https://www.haidarcapital.com/",
+   "quote": "Founded in 1997 by Said Haidar, the firm has over 25 years of quantitative research and investment experience"
+  },
+  "trading_dm": true,
+  "rank": 16
+ },
+ {
+  "firm": "Hildene Capital Management",
+  "legal_name": "Hildene Capital Management, LLC (CRD 160415)",
+  "bucket": "b",
+  "hq": "333 Ludlow Street, South Tower, 5th Floor, Stamford, CT 06902 (contact page)",
+  "ny_presence": "none: offices are Stamford CT and Durham NC per contact page",
+  "ny_address": "none",
+  "headcount": 33,
+  "headcount_scope": "Hildene Capital Management, LLC, Form ADV Item 5.A (18 advisory); team page says \"46 Employees\"",
+  "headcount_source_url": "https://reports.adviserinfo.sec.gov/reports/ADV/160415/PDF/160415.pdf",
+  "headcount_quote": "Item 5.A: 33 (Other-Than-Annual Amendment, filed 10/20/2026)",
+  "headcount_confidence": "high",
+  "tier": "A",
+  "desks": "\"Disciplined Multi-Strategy Credit Investors\" across structured credit, asset-based credit and insurance; \"Hildene is always thinking creatively and looking to uncover value in structured products\"",
+  "desk_tags": [
+   "structured",
+   "abs",
+   "mbs",
+   "credit"
+  ],
+  "ml_heavy": false,
+  "ml_evidence": "Team page lists a 'Vice President of Quantitative Research & AI' - one role, not ML-heavy",
+  "careers_url": "https://www.hildenecap.com/who-we-are/careers-culture/",
+  "ats": "none (careers email on contact page)",
+  "s2027_status": "UNKNOWN",
+  "postings": [],
+  "sophomore_programs": "none found",
+  "hiring_model": "Careers & Culture page describes a \"One P&L\" model in which \"all employees work across all of our managed funds\"; careers inbox on the contact page; no listings.",
+  "decision_makers": [
+   {
+    "name": "Brett Jefferson",
+    "title": "Founder, President and Co-Chief Investment Officer",
+    "based": "CT",
+    "source_url": "https://www.hildenecap.com/who-we-are/our-team/",
+    "quote": "Brett Jefferson Founder, President and Co-Chief Investment Officer"
+   },
+   {
+    "name": "Jack Carlisle",
+    "title": "Director of Trading",
+    "based": "unstated",
+    "source_url": "https://www.hildenecap.com/who-we-are/our-team/",
+    "quote": "Jack Carlisle Director of Trading"
+   }
+  ],
+  "seat_location": "ct",
+  "housing": "n/a",
+  "flags": [
+   "ASK: CT (Stamford)",
+   "Jefferies acquiring 50% of Hildene Holding Company (firm news page) - not majority; watch"
+  ],
+  "source_urls": [
+   "https://www.hildenecap.com/",
+   "https://www.hildenecap.com/who-we-are/our-team/",
+   "https://www.hildenecap.com/who-we-are/careers-culture/",
+   "https://www.hildenecap.com/contact-us/",
+   "https://www.hildenecap.com/news/jefferies-to-acquire-50-interest-in-hildene-holding-company-expanding-strategic-relationship-that-began-in-2022/",
+   "https://reports.adviserinfo.sec.gov/reports/ADV/160415/PDF/160415.pdf"
+  ],
+  "lead_urls": [],
+  "notes": "Stamford is reachable from NYC by Metro-North but not from Hoboken in a short commute. Junior bench is real: 6+ Investment Analysts and a Quantitative Analyst on the team page. Jefferies 50% stake: only the news headline was read, not the full release.",
+  "r": "none_program",
+  "d": [
+   "credit",
+   "rates"
+  ],
+  "p": "ct",
+  "s27": "NO POSTING found; program unknown (door)",
+  "elig": "n/a: no program; nothing on record excludes a sophomore",
+  "loc": "ASK: CT; none",
+  "score": 42,
+  "crm": [],
+  "shu_link": "",
+  "sourced": "2026-10-22",
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Jack Carlisle",
+   "title": "Director of Trading",
+   "based": "unstated",
+   "source_url": "https://www.hildenecap.com/who-we-are/our-team/",
+   "quote": "Jack Carlisle Director of Trading"
+  },
+  "trading_dm": true,
+  "rank": 17
+ },
+ {
+  "firm": "Multi-Bank Securities",
+  "legal_name": "Multi-Bank Securities, Inc. (CRD 22098)",
+  "bucket": "d",
+  "hq": "1000 Town Center, Suite 2300, Southfield, MI 48075",
+  "ny_presence": "No NYC office. One NJ branch in Parsippany ('Our first New Jersey office was opened in 2013'). The desk serves community banks/credit unions nationally.",
+  "ny_address": "Halsey Corporate Center, 90 East Halsey Road, Suite 106, Parsippany, NJ 07054",
+  "headcount": "Small (BrokerCheck registered-persons proxy)",
+  "headcount_scope": "Multi-Bank Securities, Inc., CRD 22098 (parent Multi-Bank Services, Ltd.)",
+  "headcount_source_url": "https://brokercheck.finra.org/firm/summary/22098",
+  "headcount_quote": "firmSize=Small",
+  "headcount_confidence": "proxy",
+  "tier": "A",
+  "desks": "Investing: U.S. Treasury Securities, U.S. Agency Bonds, CDs, Mortgage-Backed Securities, CMOs, Corporate Notes and Bonds, Commercial Paper, Municipal Bonds, CRA-Eligible Investments, Community Impact MBS Program. Plus Funding, Capital Markets (government agencies, corporates, stock repurchase) and Investment Banking.",
+  "desk_tags": [
+   "rates",
+   "mbs",
+   "credit",
+   "muni"
+  ],
+  "ml_heavy": false,
+  "ml_evidence": "",
+  "careers_url": "https://mbssecurities.com/careers",
+  "ats": "none (own WordPress listing)",
+  "s2027_status": "NO PROGRAM",
+  "postings": [],
+  "sophomore_programs": "None. Careers listing reads 'Sorry, no posts matched your criteria.' on 2026-10-22.",
+  "hiring_model": "'MBS is searching for successful industry experts'; mentions 'A diverse training and mentoring program'; resumes to the Director of Human Resources.",
+  "decision_makers": [
+   {
+    "name": "Jeff T. Maccagnone",
+    "title": "President and CEO",
+    "based": "unstated",
+    "source_url": "https://mbssecurities.com/management",
+    "quote": "Jeff T. Maccagnone President and CEO"
+   },
+   {
+    "name": "Bradley J. Eadeh",
+    "title": "Senior Vice President, Fixed Income",
+    "based": "unstated",
+    "source_url": "https://mbssecurities.com/management",
+    "quote": "Bradley J. Eadeh Senior Vice President, Fixed Income"
+   },
+   {
+    "name": "Jeffery T. Maccagnone",
+    "title": "PRESIDENT AND CEO",
+    "based": "unstated",
+    "source_url": "https://brokercheck.finra.org/firm/summary/22098",
+    "quote": "MACCAGNONE, JEFFERY THOMAS | PRESIDENT AND CEO (BrokerCheck direct owners/executive officers)"
+   },
+   {
+    "name": "David T. Maccagnone",
+    "title": "co-founder and Chairman",
+    "based": "unstated",
+    "source_url": "https://mbssecurities.com/careers/",
+    "quote": "our co-founder and Chairman David T. Maccagnone"
+   }
+  ],
+  "seat_location": "nj",
+  "housing": "n/a",
+  "flags": [
+   "ASK: Parsippany NJ branch only, outside the named Jersey City/Hoboken/Newark core; no NYC desk",
+   "Bank/credit-union sales franchise, not an institutional trading floor",
+   "Careers listing empty",
+   "NJ office function unstated (could be sales only)",
+   "Parsippany is about 40 min from Hoboken"
+  ],
+  "source_urls": [
+   "https://mbssecurities.com/",
+   "https://mbssecurities.com/about-us/locations/",
+   "https://mbssecurities.com/careers",
+   "https://mbssecurities.com/management",
+   "https://brokercheck.finra.org/firm/summary/22098",
+   "https://mbssecurities.com/about-us/overview/",
+   "https://mbssecurities.com/careers/"
+  ],
+  "lead_urls": [],
+  "notes": "Checked for a NY desk as asked: there isn't one. The closest office is Parsippany NJ, and no named person is tied to it on the site. The site also links a CEO succession press release (not read), so leadership may be in transition; the management page currently prints Jeff T. Maccagnone as President and CEO. Weak fit.",
+  "also_in": [
+   "bd-out.json"
+  ],
+  "r": "none_program",
+  "d": [
+   "credit",
+   "rates"
+  ],
+  "p": "ct",
+  "s27": "NO PROGRAM found (door)",
+  "elig": "n/a: no program; nothing on record excludes a sophomore",
+  "loc": "ASK: Parsippany NJ; Halsey Corporate Center, 90 East Halsey Road, Suite 106, Parsippany, NJ 07054",
+  "score": 42,
+  "crm": [],
+  "shu_link": "",
+  "sourced": "2026-10-22",
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Bradley J. Eadeh",
+   "title": "Senior Vice President, Fixed Income",
+   "based": "unstated",
+   "source_url": "https://mbssecurities.com/management",
+   "quote": "Bradley J. Eadeh Senior Vice President, Fixed Income"
+  },
+  "trading_dm": true,
+  "rank": 18
  },
  {
   "firm": "Bancroft Capital",
@@ -1224,149 +1592,16 @@
   ],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
- },
- {
-  "firm": "Great Pacific Securities",
-  "legal_name": "Great Pacific Securities (CRD 29251), formerly Great Pacific Fixed Income Securities, Inc.",
-  "bucket": "d",
-  "hq": "151 Kalmus Drive, Suite H-8, Costa Mesa, CA 92626",
-  "ny_presence": "NEW YORK office in Roslyn Heights (Long Island); function not stated.",
-  "ny_address": "100 Percheron Lane, Roslyn Heights, New York 11577",
-  "headcount": "Small (BrokerCheck firmSize)",
-  "headcount_scope": "Great Pacific Securities broker-dealer, registered-persons proxy",
-  "headcount_source_url": "https://brokercheck.finra.org/firm/summary/29251",
-  "headcount_quote": "firmSize=Small",
-  "headcount_confidence": "proxy",
-  "tier": "A",
-  "desks": "'GPS' fixed income traders ... maintain daily contact with many primary and regional broker-dealers'; secondary trading, cross-customer swaps; 'direct underwriter for the Federal Home Loan Bank System, Farmer Mac, Freddie Mac, and Fannie Mae'; corporate/muni new issue co-manager; brokered CDs; also equities/options execution.",
-  "desk_tags": [
-   "rates",
-   "credit",
-   "muni"
-  ],
-  "ml_heavy": false,
-  "ml_evidence": "",
-  "careers_url": "https://greatpac.com/contact/employment/",
-  "ats": "none (resume to HR email per site)",
-  "s2027_status": "NO PROGRAM",
-  "postings": [],
-  "sophomore_programs": "None found.",
-  "hiring_model": "Employment page: 'looking for high quality individuals with experience in the brokerage and investment banking fields'. Resume to HR. No student program.",
-  "decision_makers": [
-   {
-    "name": "Christopher Vincent Vinck",
-    "title": "CEO (also listed TRADING, PRINCIPAL OPERATING OFFICER, CCO)",
-    "based": "unstated",
-    "source_url": "https://brokercheck.finra.org/firm/summary/29251",
-    "quote": "VINCK, CHRISTOPHER VINCENT | CEO ... | TRADING"
-   }
-  ],
-  "seat_location": "li",
-  "housing": "n/a",
-  "flags": [
-   "ASK: Long Island (Roslyn Heights)",
-   "Experienced-hire language only"
-  ],
-  "source_urls": [
-   "https://greatpac.com/",
-   "https://greatpac.com/about-us/",
-   "https://greatpac.com/services/fixed-income/",
-   "https://greatpac.com/contact/locate-us/",
-   "https://greatpac.com/contact/employment/",
-   "https://brokercheck.finra.org/firm/summary/29251"
-  ],
-  "lead_urls": [],
-  "notes": "Hispanic-owned MBE agency and corporate co-manager. Its domain is greatpac.com (greatpacificsecurities.com does not resolve). Weak junior-seat fit: no program and the hiring language asks for experience.",
-  "r": "none_program",
-  "d": [
-   "credit",
-   "rates"
-  ],
-  "p": "ct",
-  "s27": "NO PROGRAM found (door)",
-  "elig": "n/a: no program; nothing on record excludes a sophomore",
-  "loc": "ASK: Long Island; 100 Percheron Lane, Roslyn Heights, New York 11577",
-  "score": 42,
-  "crm": [],
-  "shu_link": "",
-  "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
- },
- {
-  "firm": "Hildene Capital Management",
-  "legal_name": "Hildene Capital Management, LLC (CRD 160415)",
-  "bucket": "b",
-  "hq": "333 Ludlow Street, South Tower, 5th Floor, Stamford, CT 06902 (contact page)",
-  "ny_presence": "none: offices are Stamford CT and Durham NC per contact page",
-  "ny_address": "none",
-  "headcount": 33,
-  "headcount_scope": "Hildene Capital Management, LLC, Form ADV Item 5.A (18 advisory); team page says \"46 Employees\"",
-  "headcount_source_url": "https://reports.adviserinfo.sec.gov/reports/ADV/160415/PDF/160415.pdf",
-  "headcount_quote": "Item 5.A: 33 (Other-Than-Annual Amendment, filed 10/20/2026)",
-  "headcount_confidence": "high",
-  "tier": "A",
-  "desks": "\"Disciplined Multi-Strategy Credit Investors\" across structured credit, asset-based credit and insurance; \"Hildene is always thinking creatively and looking to uncover value in structured products\"",
-  "desk_tags": [
-   "structured",
-   "abs",
-   "mbs",
-   "credit"
-  ],
-  "ml_heavy": false,
-  "ml_evidence": "Team page lists a 'Vice President of Quantitative Research & AI' - one role, not ML-heavy",
-  "careers_url": "https://www.hildenecap.com/who-we-are/careers-culture/",
-  "ats": "none (careers email on contact page)",
-  "s2027_status": "UNKNOWN",
-  "postings": [],
-  "sophomore_programs": "none found",
-  "hiring_model": "Careers & Culture page describes a \"One P&L\" model in which \"all employees work across all of our managed funds\"; careers inbox on the contact page; no listings.",
-  "decision_makers": [
-   {
-    "name": "Brett Jefferson",
-    "title": "Founder, President and Co-Chief Investment Officer",
-    "based": "CT",
-    "source_url": "https://www.hildenecap.com/who-we-are/our-team/",
-    "quote": "Brett Jefferson Founder, President and Co-Chief Investment Officer"
-   },
-   {
-    "name": "Jack Carlisle",
-    "title": "Director of Trading",
-    "based": "unstated",
-    "source_url": "https://www.hildenecap.com/who-we-are/our-team/",
-    "quote": "Jack Carlisle Director of Trading"
-   }
-  ],
-  "seat_location": "ct",
-  "housing": "n/a",
-  "flags": [
-   "ASK: CT (Stamford)",
-   "Jefferies acquiring 50% of Hildene Holding Company (firm news page) - not majority; watch"
-  ],
-  "source_urls": [
-   "https://www.hildenecap.com/",
-   "https://www.hildenecap.com/who-we-are/our-team/",
-   "https://www.hildenecap.com/who-we-are/careers-culture/",
-   "https://www.hildenecap.com/contact-us/",
-   "https://www.hildenecap.com/news/jefferies-to-acquire-50-interest-in-hildene-holding-company-expanding-strategic-relationship-that-began-in-2022/",
-   "https://reports.adviserinfo.sec.gov/reports/ADV/160415/PDF/160415.pdf"
-  ],
-  "lead_urls": [],
-  "notes": "Stamford is reachable from NYC by Metro-North but not from Hoboken in a short commute. Junior bench is real: 6+ Investment Analysts and a Quantitative Analyst on the team page. Jefferies 50% stake: only the news headline was read, not the full release.",
-  "r": "none_program",
-  "d": [
-   "credit",
-   "rates"
-  ],
-  "p": "ct",
-  "s27": "NO POSTING found; program unknown (door)",
-  "elig": "n/a: no program; nothing on record excludes a sophomore",
-  "loc": "ASK: CT; none",
-  "score": 42,
-  "crm": [],
-  "shu_link": "",
-  "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Cauldon D. Quinn",
+   "title": "CEO (per FINRA filing; listed on team page without title)",
+   "based": "unstated",
+   "source_url": "https://brokercheck.finra.org/firm/summary/290665",
+   "quote": "QUINN, CAULDON DEAN | CEO"
+  },
+  "trading_dm": false,
+  "rank": 19
  },
  {
   "firm": "Blaylock Van",
@@ -1442,7 +1677,16 @@
   ],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Eric Van Standifer",
+   "title": "Founder & Chief Executive Officer",
+   "based": "unstated",
+   "source_url": "https://blaylockvan.com/",
+   "quote": "Eric Van Standifer Founder & Chief Executive Officer"
+  },
+  "trading_dm": true,
+  "rank": 20
  },
  {
   "firm": "GoldenTree Asset Management",
@@ -1516,7 +1760,16 @@
   ],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Steven Tananbaum",
+   "title": "Founder, Managing Partner & Chief Investment Officer",
+   "based": "NY",
+   "source_url": "https://www.goldentree.com/our-team",
+   "quote": "Steven Tananbaum is Founder, Managing Partner and Chief Investment Officer of GoldenTree Asset Management, overseeing the firm's investments across all fund offerings."
+  },
+  "trading_dm": true,
+  "rank": 21
  },
  {
   "firm": "Anchorage Capital",
@@ -1583,68 +1836,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
- },
- {
-  "firm": "CCaventus (formerly Arena Investors)",
-  "legal_name": "Arena Investors, LP, doing business as CCAventus Asset Management LP (CRD 269854)",
-  "bucket": "b",
-  "hq": "405 Lexington Avenue, 59th Floor, New York, NY 10174 (ADV Item 1.F); site footer: \"New York, NY\"",
-  "ny_presence": "HQ",
-  "ny_address": "405 Lexington Avenue, 59th Floor, New York, NY 10174 (per ADV Item 1.F)",
-  "headcount": 180,
-  "headcount_scope": "Arena Investors, LP / CCAventus Asset Management LP, Form ADV Item 5.A",
-  "headcount_source_url": "https://reports.adviserinfo.sec.gov/reports/ADV/269854/PDF/269854.pdf",
-  "headcount_quote": "Item 5.A: 180 (Other-Than-Annual Amendment, filed 9/15/2026)",
-  "headcount_confidence": "high",
-  "tier": "A",
-  "desks": "\"a global asset manager focused on credit and asset-oriented investments, encompassing a full range of corporate, real estate, and structured finance opportunities\"; \"multi-strategy engine led by a team of handpicked portfolio managers\"",
-  "desk_tags": [
-   "credit",
-   "structured"
-  ],
-  "ml_heavy": false,
-  "ml_evidence": "",
-  "careers_url": "none found (site has no careers or team page)",
-  "ats": "none",
-  "s2027_status": "UNKNOWN",
-  "postings": [],
-  "sophomore_programs": "none found",
-  "hiring_model": "Not stated anywhere on the site.",
-  "decision_makers": [
-   {
-    "name": "Andrew Rabinowitz",
-    "title": "CEO, PRESIDENT AND GENERAL COUNSEL",
-    "based": "unstated",
-    "source_url": "https://reports.adviserinfo.sec.gov/reports/ADV/269854/PDF/269854.pdf",
-    "quote": "RABINOWITZ, ANDREW, HOWARD ... CEO, PRESIDENT AND GENERAL COUNSEL 12/2025 (ADV Schedule A)"
-   }
-  ],
-  "seat_location": "nyc",
-  "housing": "n/a",
-  "flags": [
-   "weak trading fit: private/asset-based credit heavy",
-   "rebrand in progress (Arena -> CCaventus); arenainvestors.com is a blank page"
-  ],
-  "source_urls": [
-   "https://www.ccaventus.com/",
-   "https://reports.adviserinfo.sec.gov/reports/ADV/269854/PDF/269854.pdf"
-  ],
-  "lead_urls": [],
-  "notes": "Legal name is still Arena Investors, LP; primary business name is now CCAventus Asset Management LP, and the site lists the new brand. Schedule A also lists Vincent DeVito, 'MANAGING DIRECTOR, HEAD OF ASSET MANAGEMENT'. No investment-side person is named on the site. Lowest priority in the cluster.",
-  "r": "none_program",
-  "d": [
-   "credit"
-  ],
-  "p": "nyc",
-  "s27": "NO POSTING found; program unknown (door)",
-  "elig": "n/a: no program; nothing on record excludes a sophomore",
-  "loc": "405 Lexington Avenue, 59th Floor, New York, NY 10174 (per ADV Item 1.F)",
-  "score": 41,
-  "crm": [],
-  "shu_link": "",
-  "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Yale Baron",
+   "title": "Managing Principal, Co-Chief Investment Officer",
+   "based": "NY",
+   "source_url": "https://anchoragecapital.com/team/yale-baron/",
+   "quote": "In his role as Co-Chief Investment Officer, Yale is responsible for overseeing the firm's portfolio management, risk management, asset allocation, and investment decisio[ns]"
+  },
+  "trading_dm": true,
+  "rank": 22
  },
  {
   "firm": "CVC Marathon (Marathon Asset Management)",
@@ -1715,76 +1916,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
- },
- {
-  "firm": "Christofferson, Robb & Company (CRC)",
-  "legal_name": "Christofferson, Robb & Company, LLC (CRD 121299)",
-  "bucket": "b",
-  "hq": "680 Fifth Avenue, New York, NY 10019 (site contact block); offices also in London, Milan (site) and Tokyo (press release)",
-  "ny_presence": "HQ (New York office)",
-  "ny_address": "680 Fifth Avenue, New York, NY 10019",
-  "headcount": 42,
-  "headcount_scope": "Christofferson, Robb & Company, LLC, Form ADV Item 5.A",
-  "headcount_source_url": "https://reports.adviserinfo.sec.gov/reports/ADV/121299/PDF/121299.pdf",
-  "headcount_quote": "Item 5.A: 42 (Other-Than-Annual Amendment, filed 6/22/2026)",
-  "headcount_confidence": "high",
-  "tier": "A",
-  "desks": "Significant Risk Transfer (SRT) with European banks (\"an estimated 30% market share in funded Significant Risk Transfers\"); \"Since 2016, CRC has also managed a liquid fund that invests and trades in bank capital securities\"",
-  "desk_tags": [
-   "structured",
-   "credit",
-   "cds"
-  ],
-  "ml_heavy": false,
-  "ml_evidence": "",
-  "careers_url": "none found",
-  "ats": "none",
-  "s2027_status": "UNKNOWN",
-  "postings": [],
-  "sophomore_programs": "none found",
-  "hiring_model": "No careers section on the single-page site.",
-  "decision_makers": [
-   {
-    "name": "Richard Robb",
-    "title": "CEO of CRC",
-    "based": "NY",
-    "source_url": "https://www.christoffersonrobb.com/",
-    "quote": "\"We are proud to partner with ADIA...\" said Richard Robb, CEO of CRC."
-   },
-   {
-    "name": "Johan Christofferson",
-    "title": "Co-founder (as printed: \"founded by Johan Christofferson and Richard Robb, who continue to manage the firm\")",
-    "based": "unstated",
-    "source_url": "https://www.christoffersonrobb.com/",
-    "quote": "In 2002, Christofferson, Robb & Co. (CRC) was founded by Johan Christofferson and Richard Robb, who continue to manage the firm to this day."
-   }
-  ],
-  "seat_location": "nyc",
-  "housing": "n/a",
-  "flags": [
-   "added by agent (not in seed list)",
-   "ADIA acquiring a participation interest (Mar 2026 release) - minority"
-  ],
-  "source_urls": [
-   "https://www.christoffersonrobb.com/",
-   "https://reports.adviserinfo.sec.gov/reports/ADV/121299/PDF/121299.pdf"
-  ],
-  "lead_urls": [],
-  "notes": "Structured credit with a synthetic/credit-protection angle. Mostly private bilateral SRT; the liquid bank-capital fund is the trading-adjacent part. ADV Schedule A lists Richard Robb as CEO, sole member and managing member (75%+).",
-  "r": "none_program",
-  "d": [
-   "credit"
-  ],
-  "p": "nyc",
-  "s27": "NO POSTING found; program unknown (door)",
-  "elig": "n/a: no program; nothing on record excludes a sophomore",
-  "loc": "680 Fifth Avenue, New York, NY 10019",
-  "score": 41,
-  "crm": [],
-  "shu_link": "",
-  "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Bruce Richards",
+   "title": "FOUNDER, MANAGING PARTNER, CHIEF EXECUTIVE OFFICER",
+   "based": "NY",
+   "source_url": "https://reports.adviserinfo.sec.gov/reports/ADV/124613/PDF/124613.pdf",
+   "quote": "RICHARDS, BRUCE, JEFFREY ... FOUNDER, MANAGING PARTNER, CHIEF EXECUTIVE OFFICER (ADV Schedule A)"
+  },
+  "trading_dm": true,
+  "rank": 23
  },
  {
   "firm": "Medalist Partners",
@@ -1853,7 +1994,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Greg Richter",
+   "title": "Chief Executive Officer, Co-Head of Structured Credit & Asset Finance and Partner",
+   "based": "NY",
+   "source_url": "https://www.medalistpartners.com/ourteam",
+   "quote": "Greg Richter is CEO of Medalist, Co-Head of Structured Credit and Asset Finance, Partner and Co-Portfolio Manager"
+  },
+  "trading_dm": true,
+  "rank": 24
  },
  {
   "firm": "Roosevelt & Cross",
@@ -1924,7 +2074,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "John M. Farawell",
+   "title": "Executive Vice President (Trading)",
+   "based": "NY",
+   "source_url": "https://www.roosevelt-cross.com/about/departments/",
+   "quote": "Trading ... All Trading Representatives --> New York, New York (212) 344-2500 John M. Farawell, Executive Vice President"
+  },
+  "trading_dm": true,
+  "rank": 25
  },
  {
   "firm": "Shenkman Capital Management",
@@ -1996,7 +2155,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Justin Slatky",
+   "title": "President & Chief Investment Officer",
+   "based": "NY",
+   "source_url": "https://www.shenkmancapital.com/bio/justin-slatky",
+   "quote": "New York Justin Slatky President & Chief Investment Officer ... joined Shenkman Capital in 2011"
+  },
+  "trading_dm": true,
+  "rank": 26
  },
  {
   "firm": "Muzinich & Co.",
@@ -2070,7 +2238,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Michael McEachern",
+   "title": "Co-Head Public Markets/Portfolio Manager",
+   "based": "NY",
+   "source_url": "https://www.muzinich.com/people",
+   "quote": "Michael McEachern Co-Head Public Markets/Portfolio Manager New York"
+  },
+  "trading_dm": true,
+  "rank": 27
  },
  {
   "firm": "Sound Point Capital Management",
@@ -2143,7 +2320,164 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Philip Day",
+   "title": "Head Trader",
+   "based": "unstated",
+   "source_url": "https://www.soundpointcap.com/biography/philip-day",
+   "quote": "Mr. Day joined Sound Point in 2015 and is currently Head Trader on the Performing Credit and CLO platform."
+  },
+  "trading_dm": true,
+  "rank": 28
+ },
+ {
+  "firm": "CCaventus (formerly Arena Investors)",
+  "legal_name": "Arena Investors, LP, doing business as CCAventus Asset Management LP (CRD 269854)",
+  "bucket": "b",
+  "hq": "405 Lexington Avenue, 59th Floor, New York, NY 10174 (ADV Item 1.F); site footer: \"New York, NY\"",
+  "ny_presence": "HQ",
+  "ny_address": "405 Lexington Avenue, 59th Floor, New York, NY 10174 (per ADV Item 1.F)",
+  "headcount": 180,
+  "headcount_scope": "Arena Investors, LP / CCAventus Asset Management LP, Form ADV Item 5.A",
+  "headcount_source_url": "https://reports.adviserinfo.sec.gov/reports/ADV/269854/PDF/269854.pdf",
+  "headcount_quote": "Item 5.A: 180 (Other-Than-Annual Amendment, filed 9/15/2026)",
+  "headcount_confidence": "high",
+  "tier": "A",
+  "desks": "\"a global asset manager focused on credit and asset-oriented investments, encompassing a full range of corporate, real estate, and structured finance opportunities\"; \"multi-strategy engine led by a team of handpicked portfolio managers\"",
+  "desk_tags": [
+   "credit",
+   "structured"
+  ],
+  "ml_heavy": false,
+  "ml_evidence": "",
+  "careers_url": "none found (site has no careers or team page)",
+  "ats": "none",
+  "s2027_status": "UNKNOWN",
+  "postings": [],
+  "sophomore_programs": "none found",
+  "hiring_model": "Not stated anywhere on the site.",
+  "decision_makers": [
+   {
+    "name": "Andrew Rabinowitz",
+    "title": "CEO, PRESIDENT AND GENERAL COUNSEL",
+    "based": "unstated",
+    "source_url": "https://reports.adviserinfo.sec.gov/reports/ADV/269854/PDF/269854.pdf",
+    "quote": "RABINOWITZ, ANDREW, HOWARD ... CEO, PRESIDENT AND GENERAL COUNSEL 12/2025 (ADV Schedule A)"
+   }
+  ],
+  "seat_location": "nyc",
+  "housing": "n/a",
+  "flags": [
+   "weak trading fit: private/asset-based credit heavy",
+   "rebrand in progress (Arena -> CCaventus); arenainvestors.com is a blank page"
+  ],
+  "source_urls": [
+   "https://www.ccaventus.com/",
+   "https://reports.adviserinfo.sec.gov/reports/ADV/269854/PDF/269854.pdf"
+  ],
+  "lead_urls": [],
+  "notes": "Legal name is still Arena Investors, LP; primary business name is now CCAventus Asset Management LP, and the site lists the new brand. Schedule A also lists Vincent DeVito, 'MANAGING DIRECTOR, HEAD OF ASSET MANAGEMENT'. No investment-side person is named on the site. Lowest priority in the cluster.",
+  "r": "none_program",
+  "d": [
+   "credit"
+  ],
+  "p": "nyc",
+  "s27": "NO POSTING found; program unknown (door)",
+  "elig": "n/a: no program; nothing on record excludes a sophomore",
+  "loc": "405 Lexington Avenue, 59th Floor, New York, NY 10174 (per ADV Item 1.F)",
+  "score": 41,
+  "crm": [],
+  "shu_link": "",
+  "sourced": "2026-10-22",
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Andrew Rabinowitz",
+   "title": "CEO, PRESIDENT AND GENERAL COUNSEL",
+   "based": "unstated",
+   "source_url": "https://reports.adviserinfo.sec.gov/reports/ADV/269854/PDF/269854.pdf",
+   "quote": "RABINOWITZ, ANDREW, HOWARD ... CEO, PRESIDENT AND GENERAL COUNSEL 12/2025 (ADV Schedule A)"
+  },
+  "trading_dm": false,
+  "rank": 29
+ },
+ {
+  "firm": "Christofferson, Robb & Company (CRC)",
+  "legal_name": "Christofferson, Robb & Company, LLC (CRD 121299)",
+  "bucket": "b",
+  "hq": "680 Fifth Avenue, New York, NY 10019 (site contact block); offices also in London, Milan (site) and Tokyo (press release)",
+  "ny_presence": "HQ (New York office)",
+  "ny_address": "680 Fifth Avenue, New York, NY 10019",
+  "headcount": 42,
+  "headcount_scope": "Christofferson, Robb & Company, LLC, Form ADV Item 5.A",
+  "headcount_source_url": "https://reports.adviserinfo.sec.gov/reports/ADV/121299/PDF/121299.pdf",
+  "headcount_quote": "Item 5.A: 42 (Other-Than-Annual Amendment, filed 6/22/2026)",
+  "headcount_confidence": "high",
+  "tier": "A",
+  "desks": "Significant Risk Transfer (SRT) with European banks (\"an estimated 30% market share in funded Significant Risk Transfers\"); \"Since 2016, CRC has also managed a liquid fund that invests and trades in bank capital securities\"",
+  "desk_tags": [
+   "structured",
+   "credit",
+   "cds"
+  ],
+  "ml_heavy": false,
+  "ml_evidence": "",
+  "careers_url": "none found",
+  "ats": "none",
+  "s2027_status": "UNKNOWN",
+  "postings": [],
+  "sophomore_programs": "none found",
+  "hiring_model": "No careers section on the single-page site.",
+  "decision_makers": [
+   {
+    "name": "Richard Robb",
+    "title": "CEO of CRC",
+    "based": "NY",
+    "source_url": "https://www.christoffersonrobb.com/",
+    "quote": "\"We are proud to partner with ADIA...\" said Richard Robb, CEO of CRC."
+   },
+   {
+    "name": "Johan Christofferson",
+    "title": "Co-founder (as printed: \"founded by Johan Christofferson and Richard Robb, who continue to manage the firm\")",
+    "based": "unstated",
+    "source_url": "https://www.christoffersonrobb.com/",
+    "quote": "In 2002, Christofferson, Robb & Co. (CRC) was founded by Johan Christofferson and Richard Robb, who continue to manage the firm to this day."
+   }
+  ],
+  "seat_location": "nyc",
+  "housing": "n/a",
+  "flags": [
+   "added by agent (not in seed list)",
+   "ADIA acquiring a participation interest (Mar 2026 release) - minority"
+  ],
+  "source_urls": [
+   "https://www.christoffersonrobb.com/",
+   "https://reports.adviserinfo.sec.gov/reports/ADV/121299/PDF/121299.pdf"
+  ],
+  "lead_urls": [],
+  "notes": "Structured credit with a synthetic/credit-protection angle. Mostly private bilateral SRT; the liquid bank-capital fund is the trading-adjacent part. ADV Schedule A lists Richard Robb as CEO, sole member and managing member (75%+).",
+  "r": "none_program",
+  "d": [
+   "credit"
+  ],
+  "p": "nyc",
+  "s27": "NO POSTING found; program unknown (door)",
+  "elig": "n/a: no program; nothing on record excludes a sophomore",
+  "loc": "680 Fifth Avenue, New York, NY 10019",
+  "score": 41,
+  "crm": [],
+  "shu_link": "",
+  "sourced": "2026-10-22",
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Richard Robb",
+   "title": "CEO of CRC",
+   "based": "NY",
+   "source_url": "https://www.christoffersonrobb.com/",
+   "quote": "\"We are proud to partner with ADIA...\" said Richard Robb, CEO of CRC."
+  },
+  "trading_dm": false,
+  "rank": 30
  },
  {
   "firm": "Derivative Path",
@@ -2229,7 +2563,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Zack Nagelberg",
+   "title": "President Co-founder",
+   "based": "unstated",
+   "source_url": "https://derivativepath.com/company/about-us/",
+   "quote": "Zack leads the firm's commercial strategy, execution and solutions delivery"
+  },
+  "trading_dm": true,
+  "rank": 31
  },
  {
   "firm": "HJ Sims",
@@ -2301,7 +2644,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Labon McCoy",
+   "title": "listed under 'Trading' (no title printed)",
+   "based": "unstated",
+   "source_url": "https://hjsims.com/what-we-do/institutional-sales-services/meet-our-team/",
+   "quote": "Trading Labon McCoy"
+  },
+  "trading_dm": true,
+  "rank": 32
  },
  {
   "firm": "Performance Trust",
@@ -2393,7 +2745,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Craig Johnson",
+   "title": "Partner & Head of Trading",
+   "based": "unstated",
+   "source_url": "https://www.performancetrust.com/leadership-team",
+   "quote": "Craig Johnson Partner & Head of Trading"
+  },
+  "trading_dm": true,
+  "rank": 33
  },
  {
   "firm": "Waterfall Asset Management",
@@ -2479,7 +2840,16 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Tom Capasse",
+   "title": "Co-Managing Partner",
+   "based": "NY",
+   "source_url": "https://www.waterfallam.com/our-team/",
+   "quote": "Tom Capasse is a Managing Partner and co-founder of Waterfall Asset Management, which he launched with Jack Ross in 2005."
+  },
+  "trading_dm": false,
+  "rank": 34
  },
  {
   "firm": "Trumid",
@@ -2566,7 +2936,16 @@
   ],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Justine Robertson",
+   "title": "Managing Director, Head of U.S. Sales & Client Strategy",
+   "based": "unstated",
+   "source_url": "https://www.trumid.com/about-us/",
+   "quote": "Justine Robertson Managing Director, Head of U.S. Sales & Client Strategy"
+  },
+  "trading_dm": false,
+  "rank": 35
  },
  {
   "firm": "LMR Partners (New York office)",
@@ -2626,71 +3005,15 @@
   "crm": [],
   "shu_link": "",
   "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
- },
- {
-  "firm": "Haidar Capital Management",
-  "legal_name": "Haidar Capital Management LLC (CRD 159798)",
-  "bucket": "b",
-  "hq": "One Blue Hill Plaza, Floor 16, Suite 2L153, Pearl River, NY 10965 (homepage)",
-  "ny_presence": "Single office in Pearl River, NY (Rockland County), not Manhattan",
-  "ny_address": "One Blue Hill Plaza, Floor 16, Suite 2L153, Pearl River, NY 10965",
-  "headcount": 9,
-  "headcount_scope": "Haidar Capital Management LLC, Form ADV Item 5.A (5 advisory)",
-  "headcount_source_url": "https://reports.adviserinfo.sec.gov/reports/ADV/159798/PDF/159798.pdf",
-  "headcount_quote": "Item 5.A: 9 (Annual Amendment, filed 3/24/2026)",
-  "headcount_confidence": "high",
-  "tier": "A",
-  "desks": "\"a New York-based discretionary global macro institutional investment specialist, with systematic exposure to liquid markets\"; team has \"specialized backgrounds and expertise in trading, quantitative analysis, trade execution\"",
-  "desk_tags": [
-   "rates",
-   "fx",
-   "derivatives"
-  ],
-  "ml_heavy": false,
-  "ml_evidence": "",
-  "careers_url": "none found",
-  "ats": "none",
-  "s2027_status": "UNKNOWN",
-  "postings": [],
-  "sophomore_programs": "none found",
-  "hiring_model": "No careers page; 'Who' page says the firm \"continuously strives to attract and retain new talent\".",
-  "decision_makers": [
-   {
-    "name": "Said Haidar",
-    "title": "Founder (as printed: \"Founded in 1997 by Said Haidar\")",
-    "based": "NY",
-    "source_url": "https://www.haidarcapital.com/",
-    "quote": "Founded in 1997 by Said Haidar, the firm has over 25 years of quantitative research and investment experience"
-   }
-  ],
-  "seat_location": "us_other",
-  "housing": "n/a",
-  "flags": [
-   "ASK: Pearl River NY (Rockland County, ~45 min from Hoboken by car)",
-   "macro tags inferred from 'global macro' - site does not name rates specifically",
-   "tiny (9)"
-  ],
-  "source_urls": [
-   "https://www.haidarcapital.com/",
-   "https://www.haidarcapital.com/who/",
-   "https://reports.adviserinfo.sec.gov/reports/ADV/159798/PDF/159798.pdf"
-  ],
-  "lead_urls": [],
-  "notes": "ADV Schedule A lists only the CFO/CCO (Jae Yong Sung) and owner entity Cantabrigian Partnership LP; Said Haidar is named only on the homepage, with no title. Desk tags (rates/fx) are an inference from 'global macro'; treat as unverified.",
-  "r": "none_program",
-  "d": [
-   "fx",
-   "rates"
-  ],
-  "p": "us_other",
-  "s27": "NO POSTING found; program unknown (door)",
-  "elig": "n/a: no program; nothing on record excludes a sophomore",
-  "loc": "One Blue Hill Plaza, Floor 16, Suite 2L153, Pearl River, NY 10965",
-  "score": 19,
-  "crm": [],
-  "shu_link": "",
-  "sourced": "2026-10-22",
-  "run": "small-firm-2027 / fi-desks"
+  "run": "small-firm-2027 / fi-desks",
+  "lead_dm": {
+   "name": "Martin Byman",
+   "title": "HEAD OF US OFFICE",
+   "based": "NY",
+   "source_url": "https://reports.adviserinfo.sec.gov/reports/ADV/292183/PDF/292183.pdf",
+   "quote": "BYMAN, MARTIN, RICHARD ... HEAD OF US OFFICE 11/2020 (ADV Schedule A)"
+  },
+  "trading_dm": false,
+  "rank": 36
  }
 ]

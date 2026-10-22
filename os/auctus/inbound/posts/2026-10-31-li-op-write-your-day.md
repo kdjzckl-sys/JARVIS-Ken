@@ -1,14 +1,14 @@
 # LinkedIn (personal profile): "Write your Tuesday down"
 
-DRAFT ONLY. Kenneth posts by hand from his personal profile. Nothing schedules or publishes.
+DRAFT ONLY. Kenneth posts by hand from his personal profile, or JARVIS posts it through Chrome on Kenneth's session **only after Kenneth says go that morning**. Nothing schedules or publishes.
 
 - **Asset id:** `li-op-write-your-day`
-- **Post day:** Tue 2026-10-20, 07:30-08:30 ET (moved up from Sat 10-31 by the CMO seat on 10-17 for the Fri/Sat booking push; the filename keeps its old date so existing references still resolve). Slot 11 on 10-31 now needs a new fallback; see os/auctus/csuite/2026-10-17-cmo.md.
-- **CTA:** comment keyword TUESDAY. Kenneth DMs each commenter the one-page "Tuesday Test" (the lead magnet, from lessons 01 and 04 of The Operator's Stack) plus the call link. The call link also sits in the first comment for anyone who skips the worksheet.
+- **Post day:** **Fri 2026-10-23, 07:30 ET.** Re-dated 10-22 by TORQUE (was Tue 10-20; originally Sat 10-31, and the filename keeps that old date so existing references still resolve). It goes out the morning after the free-calls post (`li-op-free-calls-fri-sat`, live 10-22). That makes it the second call-CTA post in two days, so the copy sells the exercise and the call is only the last line.
+- **CTA: call only.** The "Comment TUESDAY" keyword close is RETIRED for this run. `/tuesday-test` still 404s on production (rechecked 2026-10-22 16:36 ET; the page exists only on the unpushed site branch `feat/grey-blue-landing`). The draft's own rule says that on a 404 it falls back to the call-only close. The call link sits **in the post body**, because the browser path can't pin a first comment.
 - **Audience:** owners and ops leads at small firms, any industry
 - **Source:** os/auctus/course/APPLY-TO-AUCTUS.md §3 and course lessons 01/04. No client claims, no numbers that need a source.
-- **Precondition:** the Tuesday Test lives on the site at https://auctussystemsops.com/tuesday-test (ungated, printable; built 10-17 on the site branch `feat/grey-blue-landing`). Before posting, check it is live: `curl -s -o /dev/null -w "%{http_code}" https://auctussystemsops.com/tuesday-test` must print 200. A 404 means the branch isn't published yet: no keyword CTA, fall back to the call-only close in the comment. No Google Doc needed.
-- **Attribution:** the DM link carries `utm_campaign=course-tuesday-test`, and the page copies those UTMs onto its own call button, so worksheet bookings stay separate from bookings straight off the post.
+- **Slots behind the link (Calendly, read 10-22):** Fri 10-23 shows 8:00-10:00, 12:00, 12:30 and 5:30-6:30, but anything inside the minimum-notice window won't be bookable by the time the post is read. Sat 10-24 shows 10:30-4:30. The copy says "today and tomorrow", so it doesn't promise a time Calendly might hide.
+- **Attribution:** `utm_campaign=li-op-write-your-day`, unchanged.
 
 ### POST (paste this)
 
@@ -22,21 +22,13 @@ Put a mark next to every step where you moved information from one place to anot
 
 Then count the marks and multiply by how often they happen in a week. That number is what you are actually shopping for. Not "AI". Hours back, on steps you can name.
 
-I wrote the whole exercise up as one page, with the four questions to ask about each step. Comment TUESDAY and I'll send it to you.
+If you'd rather do it out loud, bring last Tuesday to a free 20-minute call. I have slots today and tomorrow: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-op-write-your-day
 
-### FIRST COMMENT (post immediately, then pin)
+### NO FIRST COMMENT, NO KEYWORD DMs
 
-Want to go through your list together? I'm doing free 20-minute calls this Friday and Saturday: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-op-write-your-day
+The link is in the body. If `/tuesday-test` goes live later, the keyword version (comment TUESDAY → DM the one-pager with `utm_campaign=course-tuesday-test`) can run as a separate post. Don't edit this one after it's live.
 
-### DM TO EACH "TUESDAY" COMMENTER (Kenneth sends by hand, same day)
-
-Edit the first line for each person. A copy-pasted DM to forty people reads like a bot.
-
-> Thanks for the comment, {first name}. Here's the one-pager: https://auctussystemsops.com/tuesday-test?utm_source=linkedin-personal&utm_medium=dm&utm_campaign=course-tuesday-test
->
-> If you run it and the count surprises you, bring it to a 20-minute call. I have slots this Friday and Saturday: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-op-write-your-day
-
-Anyone who replies to the DM is a lead: log it (`inbound.py log --channel linkedin-personal --firm "<firm>" --asset li-op-write-your-day --how "TUESDAY comment"`) and lambo owns the thread from there.
+Anyone who comments or DMs about it is a lead. Log it (`inbound.py log --channel linkedin-personal --firm "<firm>" --asset li-op-write-your-day --how "<what they said>"`) and lambo owns the thread from there.
 
 ### LOG RIGHT AFTER POSTING (one command; the post is pre-queued in os/auctus/inbound/queue.jsonl)
 
