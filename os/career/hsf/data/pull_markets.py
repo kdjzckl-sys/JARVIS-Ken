@@ -42,9 +42,19 @@ def main(year, month):
         url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}"
                f"?period1={p1}&period2={p2}&interval=1d")
         j = json.loads(get(url))["chart"]["result"][0]
-        off = j["meta"].get("gmtoffset", 0)
-        return [[datetime.fromtimestamp(t + off, tz=timezone.utc).strftime("%Y-%m-%d"), round(c, 4)]
-                for t, c in zip(j["timestamp"], j["indicators"]["quote"][0]["close"]) if c is not None]
+        m = j["meta"]
+        off = m.get("gmtoffset", 0)
+        day = lambda t: datetime.fromtimestamp(t + off, tz=timezone.utc).strftime("%Y-%m-%d")
+        closes = list(j["indicators"]["quote"][0]["close"])
+        # The latest bar can arrive with a null close after the session ends (sector ETFs, 2026-10-21).
+        # Fill it from the quote's regularMarketPrice only when that quote is stamped at or after that
+        # session's regular close, so an intraday price can never stand in for a close.
+        reg_end = (m.get("currentTradingPeriod") or {}).get("regular", {}).get("end")
+        if closes and closes[-1] is None and m.get("regularMarketTime") and reg_end \
+                and day(m["regularMarketTime"]) == day(j["timestamp"][-1]) and m["regularMarketTime"] >= reg_end:
+            closes[-1] = m["regularMarketPrice"]
+            out.setdefault("filled_from_quote", []).append(f"{sym} {day(j['timestamp'][-1])}")
+        return [[day(t), round(c, 4)] for t, c in zip(j["timestamp"], closes) if c is not None]
 
     for sym in SYMS:
         rows = fetch(sym)
