@@ -139,3 +139,52 @@ Server stopped after the runs (port 3077 listener killed). Nothing in the alt-eg
 
 1. After PRISM lands P1-1 + P2-1: re-gate the diff (XS), and fix e2e-intake.mjs:188's selector so the repo's own regression is green without a scratchpad copy.
 2. Before the first native build that carries the guest path: close the ledgered appUrlOpen `#access_token` branch (2026-10-02 / 2026-10-03 entries) and run a device test that fires `altego://auth/callback#access_token=<other account>` mid-guest-run. Expected: no claim.
+
+## Fix verify (e34f287)
+
+**Ruling: SHIP for this push (web, fast-forwarding origin/beta).** The native build stays **BLOCKED** because one P1-1 claim is only half true (pin N-1). Nothing in this push builds native, so N-1 does not block the push. It does block the next `cap sync`.
+
+Scope: `git show e34f287` (alt-ego-app.html +59/-4, server/routes/events.js +14/-3), plus one guest-flow run. Worktree confirmed clean at e34f287.
+
+**P1-1, web: CLOSED.**
+- **Who writes the intent.** `altego_save_intent` has exactly one writer, `_markSaveIntent()`. It is called only from `gateSignInGoogle` and `gateSendMagicLink`, and it no-ops unless `isGuestRun()`. No URL, hash or deep-link path writes it. The `appUrlOpen` handler stores a token and nothing else. A deep link cannot set the intent or carry it.
+- **Same tab.** The intent is sessionStorage, so it is per tab and per origin. It survives the same-tab Google round trip and is absent in a fresh tab opened from an email link. That tab has no `altego_guest` nonce either.
+- **Expiry and consumption.** The check is `Date.now() - t <= 15 min`. The intent is removed on read, and a non-numeric value turns into NaN, which is refused. `_takeSaveIntent()` is the last term of the `&&`, so a failed nonce check or a non-empty account never consumes it.
+- **Test evidence.** The tests "T6 no save intent" and "T6 stale save intent" both fall to handoff.
+
+**P1-1, native: NOT closed. "Guest run is off on Capacitor" is false.**
+- **The check itself is sound.** The native check calls `Capacitor.isNativePlatform()` on the bridge object. It does not sniff the UA, and web content cannot forge it without XSS.
+- **[N-1] It guards only the auto path (`guestGateDecision`).** On native that function returns false, so the sign-in gate shows. `_setSaveMode(false)` leaves `#auth-guest-btn` ("New here? Take the test first", alt-ego-app.html:4867) visible. One tap runs `startGuest(true)`, which has no native check, so a native guest run still exists.
+- **Why the intent is not a native control.** On native the legitimate magic-link return is itself an `altego://` deep link. The 15-minute "victim just started sign-in" window is exactly when the victim is expecting a link, so an attacker-fired `altego://auth/callback#access_token=ATTACKER` still claims. The intent narrows the window; it does not close it.
+- **Fix (XS):** move the guard into `startGuest`. That covers both entry points.
+  ```js
+  function startGuest(fromButton) {
+    try { if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) { showAuthGate(); return; } } catch (_e) {}
+    ...
+  ```
+  Also hide `#auth-guest-btn` on native in `_setSaveMode` (`guest.hidden = !!on || originIsNative()`). The root fix is still the ledgered one: drop the raw `#access_token` branch in `appUrlOpen`.
+- Residual fail-open: if `window.Capacitor` were not yet injected when the guard runs, the guard reads false and allows the guest run. Capacitor injects its bridge at document start, so this is theoretical.
+
+**P2-1: CLOSED as claimed.**
+- `enterApp` returns to `openSaveGate()` after its `intake_complete` emit.
+- `showWorldSelect` emits `intake_complete` once for guests and clears `_aeRevealedThisSession`, so the event is not double-counted.
+- `hideAuthGate` hides the Account link for a guest. `startGuest` sets the nonce before it calls `hideAuthGate`, so the guest check sees the guest run. The claim branch re-shows the link.
+- A guest reload goes to `_repaintRevealFromState` instead of `enterApp`. Tapping "Not now" closes the gate over the reveal.
+- Tests T7 and T8 pass.
+
+**P3-2: CLOSED.** `guest_start: { from: Set['gate','auto'] }`. `save_gate_view` is left out deliberately, which is correct: `enumProps` would drop its boolean `inapp`.
+
+**NEW /api/events/via: clean, one P3.**
+- **Auth.** The route keeps `adminOnly`: fail-closed 503 when `ADMIN_TOKEN` is unset, and a sha256 + `timingSafeEqual` compare.
+- **SQL.** Fully parameterized (`$1` days clamped to 1-365, `$2` VIA pattern, `$3` limit). The `'card:' || (props->>'c')` concatenation happens inside Postgres on a column value. There is no JS string interpolation.
+- **Label values.** `props.c` is enum-filtered to `ARCH_IDS` on write, and `c` is deleted when `ref != 'card'` (events.js:303-304). That filtering exists only since 5ce805d (2026-10-08). With `?days=365`, a junk `ref=card` row posted before 10-08 could surface as a free-text `card:<junk>` label.
+- **Per-user leak.** The output is JSON only, with no in-repo renderer and no anon_id or user_id columns. Counts per archetype expose nothing per user that the admin cannot already read in `public.events`.
+- **[N-2] P3, optional (XS):** add `and props->>'c' = any($4::text[])`, passing `[...ARCH_IDS]`, so the label is closed at read time too.
+
+**Test run.** Started `PORT=3077 SERVE_STATIC=1 DATABASE_URL= node server/server.js` from the worktree at e34f287, then ran `node os/altego/beta-launch/guest-flow.mjs http://localhost:3077`: **25/25 PASS, exit 0**. The server on :3077 was stopped afterwards. I did not re-run e2e. The PRISM claim of chromium + webkit green is unverified by me.
+
+**Not checked:** N-1 end to end on a device or simulator (code reading only); the e2e line-188 fix; Render prod env flags.
+
+**Pins**
+1. **N-1 (P1, native only):** native guard at the top of `startGuest` plus `#auth-guest-btn` hidden on native. This is required before any `cap sync`/native build from beta. It does not block today's web push.
+2. N-2 (P3): read-side archetype allowlist on `/via`. Backlog.
