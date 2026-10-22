@@ -1,38 +1,41 @@
-# Markets read — 2026-10-22 midday
+# Markets read — 2026-10-22 pre-close
 
-_As of 12:38 ET._
-
-## Tape
-
-Tech distribution session. META beat big ($3.83 EPS / +26% revenue / annual capex raised to $135–145B) but couldn't carry the tape — TSLA's 2026 capex cut to ~$20B and new SpaceX merger committee are being read as AI-infrastructure demand signals, hitting the power/grid basket harder than silicon. Nasdaq ~−1.5%, S&P ~−0.8%, Dow near flat (value-tech rotation extending). 10Y holding above 5% (~5.08–5.12%), DXY at a 3-week low (~101.5), WTI ~$98–100 / Brent ~$110 on Aramco/Iran structural floor. Oct 28 FOMC: ZQ futures price 84% hold / 16% hike — Warsh expected to hold — but Dec 9 hike 87.4% is the live rate path. Model (ordered logit, fallback page) says Oct 28 hike 84.3% — 68pp divergence from futures is the standing tension. (ENGINE DOWN this run; all odds from fallback snapshot fomc-dashboard-sigma.vercel.app/fed, generated_at 10/21/2026 12:49 AM, ZQ futures + Atlanta Fed SOFR options report 2026-10-19.)
-
-**Fed-meeting odds (fallback snapshot 10/21/2026 12:49 AM; label: unverified for today):**
-- Oct 28: hike 16.0% / hold 84.0% / cut 0.0%; cumulative vs 3.75–4.00%: higher 16.0%
-- Dec 9: hike 87.4% / hold 12.6% / cut 0.0%; cumulative higher 89.4% (SOFR options 94.8%, gap 5.4pp)
-- Jan 27 2027: hike 44.6% / hold 55.4% / cut 0.0%; cumulative higher 94.1% (SOFR options 88.6%, gap 5.5pp)
-- Mar 17 2027: hike 66.4% / hold 33.6% / cut 0.0%; cumulative higher 98.0%
-
-## Moves that matter
-
-- **GEV ~$825 (−10.9%)**: Power/grid basket epicenter of the TSLA capex-cut read-through; prior close $925.92; Q3 earnings still Oct 28 — this is pre-print AI-demand repricing, not an earnings miss. (stockanalysis.com, 12:34 ET)
-- **TSLA ~$367 (−5%)**: Beat EPS $0.48 vs ~$0.43–0.45 est, revenue $28.05B; but 2026 capex cut to ~$20B and board special committee formed to explore SpaceX merger. Capex cut = reduced AI power demand signal across the whole basket. (Yahoo Finance/multiple, 10/22)
-- **META (−slight, AH +, now fading)**: Beat $3.83 EPS vs $3.57 est, revenue +26% to $64.6B, Q4 guide $73–76B, annual capex raised to $135–145B — bullish AI demand signal — but a $9.89B legal charge (52-state AG settlement) clouds the EPS beat. Market treating the capex raise as supply-side risk, not demand confirmation. (tipranks.com / Yahoo Finance, 10/22)
-- **NVDA ~$214 (−3.6%) / AMD (−6.7%)**: TSLA capex cut + broad AI-spending uncertainty compresses silicon. AMD underperforms on no stock-specific catalyst — pure beta. AVGO −3.6%. (Google Finance / Yahoo Finance, 10/22)
-- **10Y ~5.08–5.12%**: Rates catching a mild bid in tech selloff (bull-steepener session); 2Y ~4.73%; 2s10s ~+35–39bps. That the 10Y isn't spiking on a −1.5% Nasdaq day confirms the structural bear-steepener regime — the long end is rate-constrained, not fear-driven. Dec 9 hike 87.4% (ZQ futures, snapshot 10/21). (roic.ai / fxstreet.com, 10/22)
-- **WTI ~$98–100 / Brent ~$110 (+)**: Aramco/IRGC/Iran structural floor; Middle East premium persistent. Keeps Nov CPI fuse loaded regardless of AI-spending narrative. (fxstreet.com / multiple, 10/22)
-
-## AI-infra basket
-
-Power/grid hardest day since AI-financing stress week: GEV −10.9%, VST −9.3% on TSLA capex cut read-through (AI energy demand repriced). Silicon follows (NVDA −3.6%, AMD −6.7%, AVGO −3.6%). META's $135–145B capex raise is the counterweight — hyperscaler buildout intact — but the market is selling the near-term uncertainty ahead of AMZN/GOOGL/MSFT guides next week. The split between power (structural, contracted) and silicon (multiple-sensitive) that characterized September is now converging: both down.
-
-## Deals & IPOs
-
-**TSLA / SpaceX merger exploration** — Tesla board formed a special committee to evaluate a possible merger with SpaceX; no deal agreed. Capital structure overhang: SpaceX is private, this is a Musk consolidation play with no clear EPS math. Deal of the session. Nothing else material on M&A or IPO today.
-
-## The sensitivity
-
-**AMZN / GOOGL / MSFT capex guides (next week's earnings):** Inline or up with META's $135–145B annual run-rate → TSLA capex-cut narrative collapses, power/grid basket recovers +8–10%, GEV reclaims $900+. Disappoint → AI-financing stress resumes, CRWV CDS widens past 1,000bps again, 10Y breaks 5.30%+ → whole basket −8–10%.
+_As of 15:50 ET._
 
 ---
 
-_Sources: stockanalysis.com (GEV 12:34 ET); Yahoo Finance / tipranks.com / coinpaper.com (META/TSLA earnings, 10/22); Google Finance (NVDA 11:21 ET); Yahoo Finance (AMD −6.72%); investing.com (VST 141.63 −9.29%); fxstreet.com / roic.ai (yields, 10/22); fomc-dashboard-sigma.vercel.app/fed (FOMC odds snapshot 10/21/2026 12:49 AM). Engine DOWN this run; all Fed odds are fallback/unverified for 10/22._
+**Fed-meeting odds (engine: ZQ futures via fomc-engine, quote date 2026-10-22; SOFR options: Atlanta Fed tracker, report date 2026-10-21)**
+
+- **Oct 28 FOMC:** hike 12% / hold 88% / cut 0% this meeting; cumulative vs 375-400: higher 12% (most likely: hold at 375-400)
+- **Dec 9 FOMC:** hike 82% / hold 18% / cut 0% this meeting; cumulative vs 375-400: higher 84% (SOFR options: 95.5% — **11.6pp gap, options more hawkish than futures; gap > 10pp threshold flagged**; most likely: 400-425)
+- **Jan 27, 2027 FOMC:** hike 42% / hold 58% / cut 0% this meeting; cumulative vs 375-400: higher 91% (SOFR options: 90.2% — 0.5pp gap, instruments agree; most likely: 400-425)
+- **Mar 17, 2027 FOMC:** hike 66% / hold 34% / cut 0% this meeting; cumulative vs 375-400: higher 97% (no options check for this window in current report; most likely: 425-450)
+
+---
+
+## Tape
+
+Risk decidedly offered into the close. Tesla's capex cut to $20B (from $25B, reported Oct 21 AH) and the SpaceX/Tesla merger committee proceedings demolished the power/grid basket — GEV −11%, VST −10.6% — with the AI infrastructure complex broadly red (NVDA −4%, ANET −7%, AMD −4%). META's Q3 beat and capex raise to $135–145B failed to hold a bid: the market read the beat as priced and penalized FCF compression and the capex escalation optics. Net narrative: capex skepticism from the Tesla side outweighs the META demand confirmation. Pharma (MRK +0.5%, LLY +0.7%) is the only green on the watchlist. Treasuries bid into risk-off — 10Y −10bps to ~5.02–5.04% — but the 5% handle holds, not a clean duration relief. The Dow (−0.53%) and Russell (−0.18%) are materially outperforming Nasdaq (−2.07%), confirming the damage is sector-specific.
+
+## Moves that matter
+
+- **S&P 500** ~7,658 (−1.27%) / Nasdaq ~26,150 (−2.07%): tech-led selloff; Dow −0.53% / Russell −0.18% relative strength is the tell — this is sector rotation, not macro panic. Source: Yahoo Finance / Sunday Guardian live, accessed 15:50 ET.
+- **GEV** ~$828 (−11%) / **VST** ~$139.60 (−10.6%): TSLA capex cut removes a contracted power-demand data point the basket was pricing. SpaceX merger committee adds uncertainty on the buildout thesis. Power/grid trade being liquidated, not trimmed. Source: Motley Fool intraday 12:17 ET / Sunday Guardian composite.
+- **ANET** ~$170 (−7.1%): interconnect selling with silicon despite META's capex raise being net-positive for networking spend. Position liquidation, not fundamental reassessment. Source: MarketBeat intraday, accessed ~15:50 ET.
+- **10Y UST** ~5.02–5.04% (−10bps vs yesterday's ~5.13%): bond bid into risk-off. Midday state.md entry at 12:38 ET had 10Y at 5.08–5.12%; afternoon rally is real. 2s10s: 5.02 − 4.73 = **+29bps** (2Y ~4.73%, −8bps). Source: CNBC bonds intraday, accessed ~15:50 ET.
+- **WTI** ~$97–99 / **Brent** ~$108–111: oil holding the range despite equity weakness — Iran/Aramco strike premium not unwound. Graham Act waiver (Monday −3.7%) vs Aramco strike (Tuesday Brent $110). No fresh catalyst today; holding. Source: oilprice.com / Fortune Oct 21 snapshot.
+- **MRK** ~$150.60 (+0.48%) / **LLY** ~$1,280 (+0.69%): pharma the lone defensives bid. Classic risk-off sector rotation; not a safe-haven panic signal. Source: Sunday Guardian live composite, accessed ~15:50 ET.
+
+## AI-infra basket
+
+Two vectors down today. Power/grid side: GEV/VST/ETN (−10%+) hit directly on Tesla capex cut and SpaceX uncertainty — the contracted buildout thesis is being re-priced. Silicon/networking side: NVDA −4%, AMD −4.25%, ANET −7.1% on basket liquidation despite META's capex raise ($135–145B) being a genuine demand signal. The disconnect — META confirming the capex cycle while names that benefit from it sell off — is pure positioning, not a fundamental shift. The re-anchoring catalyst is next week: AMZN AWS guide, MSFT Azure guide, GOOGL Cloud guide. If the hyperscaler trio confirms capex acceleration, GEV/VST/ANET can recover; if any of the three guides down on cloud growth, the basket has another leg lower.
+
+## Deals & IPOs
+
+Nothing material today. The SpaceX/Tesla merger committee process is the live corporate event repricing the AI-power basket as a secondary effect, but it is a restructuring, not an M&A deal. No new M&A or IPO headlines found. Source: multiple search sweeps, accessed ~15:50 ET.
+
+## The sensitivity
+
+AMZN/GOOGL/MSFT earnings guides next week. AWS Q3 revenue growth rate is the cleanest signal — a beat + raised capex (>$85B FY guide) would re-anchor the AI infrastructure buildout thesis and GEV/VST could recover 5–8% from today's print. Conversely, any deceleration in cloud/AI spending guidance from any of the three hyperscalers adds another 8–12% leg down to the basket from here. Secondary: Oct 28 FOMC in six days — engine prices hike at 12%; a surprise hike would add 15–20bps to the 10Y and cap any basket recovery.
+
+Correction: the Oct-hike odds quoted 09-23 – 10-01 (37–73%, sourced secondhand as "CME FedWatch") could not be reproduced. ZQ futures and Atlanta Fed SOFR options both put the hike at the Dec 9 meeting; the Oct 28 figure is 12% (engine, 2026-10-22). Older reads in wiki/raw are left unchanged as the record.

@@ -164,11 +164,26 @@ const adaptive = thetas.map(th => {
   return { theta: th, top1: wilson(ok, good.length), sameAsFull: wilson(same, good.length), avgDilemmas: +(answered / good.length).toFixed(2) };
 });
 
+// The early-stop panel promises the RESULT won't change, so check that promise for the users
+// the headline excludes too: no-signal users (0 on-type answers, random dilemmas) and everyone.
+const noSig = users.map((u, i) => ({ u, r: out[i] })).filter(x => x.u.on === 0 && x.u.c === 0 && !x.r.some(v => !v || v.err));
+const everyone = users.map((u, i) => ({ u, r: out[i] })).filter(x => !x.r.some(v => !v || v.err));
+const adaptiveFor = (group, th) => {
+  let same = 0, answered = 0, offered = 0;
+  for (const x of group) {
+    let stopAt = 20;
+    for (const k of CHECK) { if (x.r[idxK(k)].m >= th) { stopAt = k; break; } }
+    same += x.r[idxK(stopAt)].p === x.r[FULL].p; answered += stopAt; offered += stopAt < 20;
+  }
+  return { theta: th, n: group.length, offeredPct: +(100 * offered / group.length).toFixed(1), sameAsFull: wilson(same, group.length), avgDilemmas: +(answered / group.length).toFixed(2) };
+};
+const promiseCheck = [0.4, 0.6, 1.0].map(th => ({ noSignal: adaptiveFor(noSig, th), everyone: adaptiveFor(everyone, th) }));
+
 let appCommit = 'unknown';
 try { appCommit = execSync('git -C "' + ROOT + '" rev-parse --short HEAD').toString().trim(); } catch (_e) {}
 const report = {
   meta: { ran: new Date().toISOString(), bank: HELD ? 2 : 1, perCell, users: users.length, signalUsers: good.length, errors: errs, appRoot: ROOT, appCommit, order: 'items.json', checkpoints: CHECK },
-  byK, dropPrompt: dropP, adaptive
+  byK, dropPrompt: dropP, adaptive, promiseCheck
 };
 fs.mkdirSync(RUNS, { recursive: true });
 const file = RUNS + report.meta.ran.replace(/[:.]/g, '-') + '-' + appCommit + (HELD ? '-bank2' : '') + '.json';
@@ -180,4 +195,6 @@ console.log('\ndrop one prompt (all 20 dilemmas): top-1 | same pick as full');
 Object.entries(dropP).forEach(([k, v]) => console.log(`  ${String(v.top1.pct).padStart(6)}%  same-as-full ${String(v.sameAsFull.pct).padStart(6)}%   ${k}`));
 console.log('\nadaptive stop (checkpoints 8/12/16): theta | top-1 | same-as-full | avg dilemmas');
 adaptive.forEach(a => console.log(`  ${String(a.theta).padEnd(5)} ${String(a.top1.pct).padStart(6)}%  ${String(a.sameAsFull.pct).padStart(6)}%  ${a.avgDilemmas}`));
+console.log('\npromise check ("finishing rarely changes the result"): theta | group | offered | same-as-full | avg dilemmas');
+promiseCheck.forEach(pc => ['noSignal', 'everyone'].forEach(g => { const a = pc[g]; console.log(`  ${String(a.theta).padEnd(4)} ${g.padEnd(9)} n=${a.n}  offered ${a.offeredPct}%  same ${a.sameAsFull.pct}% [${a.sameAsFull.lo}-${a.sameAsFull.hi}]  ${a.avgDilemmas}`); }));
 console.log(`\nerrors: ${errs} of ${sig.length} signal users`);
