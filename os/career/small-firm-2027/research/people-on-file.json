@@ -349,11 +349,31 @@
   "mentions": []
  },
  "Element Capital Management": {
-  "at_firm": [],
+  "at_firm": [
+   {
+    "file": "jason-stipanov.md",
+    "name": "Jason Stipanov",
+    "role": "Principal, Deputy Chief Investment Officer & Chief Risk Officer @ Element Capital Management",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   }
+  ],
   "mentions": []
  },
  "Kepos Capital": {
-  "at_firm": [],
+  "at_firm": [
+   {
+    "file": "mark-carhart.md",
+    "name": "Mark Carhart",
+    "role": "Chief Investment Officer @ Kepos Capital",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   }
+  ],
   "mentions": []
  },
  "Pharo Management": {
@@ -377,11 +397,31 @@
   "mentions": []
  },
  "Brigade Capital Management": {
-  "at_firm": [],
+  "at_firm": [
+   {
+    "file": "russ-diminni.md",
+    "name": "Russ DiMinni",
+    "role": "Partner / Co-Head of Trading @ Brigade Capital Management",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   }
+  ],
   "mentions": []
  },
  "Ellington Management Group": {
-  "at_firm": [],
+  "at_firm": [
+   {
+    "file": "nikolay-stoytchev.md",
+    "name": "Nikolay Stoytchev",
+    "role": "Managing Director, Head of MBS Derivatives and Rates @ Ellington Management Group",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   }
+  ],
   "mentions": [
    "jonathan-berg.md",
    "mark-heron.md"
@@ -554,6 +594,15 @@
  "CastleOak Securities": {
   "at_firm": [
    {
+    "file": "dan-davis.md",
+    "name": "Dan Davis",
+    "role": "Managing Director, Head of Fixed Income @ CastleOak Securities",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   },
+   {
     "file": "robert-bacon.md",
     "name": "Robert Bacon",
     "role": "Executive Vice President, Head of Capital Markets & Syndicate — CastleOak Securities, L.P.",
@@ -563,7 +612,9 @@
     "hook_strength": ""
    }
   ],
-  "mentions": []
+  "mentions": [
+   "kevin-di-russa.md"
+  ]
  },
  "Drexel Hamilton": {
   "at_firm": [
@@ -575,9 +626,19 @@
     "status": "cold",
     "run": "",
     "hook_strength": "S"
+   },
+   {
+    "file": "sunny-wong.md",
+    "name": "Sunny Wong",
+    "role": "Vice President, Structured Products Group (Securitized Products) @ Drexel Hamilton",
+    "tier": "vp",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
    }
   ],
   "mentions": [
+   "bill-mingione.md",
    "jason-wong.md"
   ]
  },
@@ -630,7 +691,17 @@
   ]
  },
  "Penserra Securities": {
-  "at_firm": [],
+  "at_firm": [
+   {
+    "file": "kevin-mclaverty.md",
+    "name": "Kevin McLaverty",
+    "role": "Managing Director, Global Equity Trading @ Penserra Securities (Penserra Financial Ventures LLC)",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   }
+  ],
   "mentions": [
    "raisa-ojeda.md"
   ]
@@ -638,10 +709,28 @@
  "Rosenblatt Securities": {
   "at_firm": [
    {
+    "file": "alex-kemmsies.md",
+    "name": "Alex Kemmsies",
+    "role": "Analyst, Market Structure — Rosenblatt Securities",
+    "tier": "analyst",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   },
+   {
     "file": "justin-schack.md",
     "name": "Justin Schack",
     "role": "Head of Global Market Structure",
     "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   },
+   {
+    "file": "valerie-bogard.md",
+    "name": "Valerie Bogard",
+    "role": "Analyst, Market Structure — Rosenblatt Securities",
+    "tier": "analyst",
     "status": "cold",
     "run": "",
     "hook_strength": ""
@@ -653,11 +742,40 @@
   ]
  },
  "Siebert Williams Shank": {
-  "at_firm": [],
+  "at_firm": [
+   {
+    "file": "siebert-williams-shank-recruiting.md",
+    "name": "Siebert Williams Shank recruiting inbox",
+    "role": "Recruiting inbox named on Siebert Williams Shank's careers page",
+    "tier": "recruiter",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   }
+  ],
   "mentions": []
  },
  "Loop Capital Markets": {
-  "at_firm": [],
+  "at_firm": [
+   {
+    "file": "kevin-di-russa.md",
+    "name": "Kevin Di Russa",
+    "role": "Head of taxable fixed income sales, trading and syndicate @ Loop Capital Markets",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   },
+   {
+    "file": "loop-capital-recruiting.md",
+    "name": "Loop Capital Markets recruiting (HR inbox)",
+    "role": "Recruiting / HR inbox named on Loop Capital's internships page",
+    "tier": "recruiter",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   }
+  ],
   "mentions": []
  },
  "Mischler Financial Group": {
@@ -675,7 +793,26 @@
   "mentions": []
  },
  "Samuel A. Ramirez & Co.": {
-  "at_firm": [],
+  "at_firm": [
+   {
+    "file": "alan-greco.md",
+    "name": "Alan Greco",
+    "role": "Head of Municipal Institutional Sales and Trading @ Samuel A. Ramirez & Co.",
+    "tier": "md",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   },
+   {
+    "file": "ramirez-co-recruiting.md",
+    "name": "Samuel A. Ramirez & Co. internships inbox",
+    "role": "Internship program inbox named on Ramirez's careers page",
+    "tier": "recruiter",
+    "status": "cold",
+    "run": "",
+    "hook_strength": ""
+   }
+  ],
   "mentions": []
  },
  "Maxim Group": {
