@@ -12,14 +12,21 @@ from command_channel import approvals as ap
 from command_channel import lanes, ledger
 
 H = dt.timedelta(hours=1)
+NO_CODE = object()
 
 
 class Base(StateTest):
     def stage_email(self, **kw):
         return ap.stage("autoreply-email", "email.reply", email_payload(**kw), "hermes-mail", self.now + 2 * H)
 
-    def decide(self, it, decision="approve", sha=None, approver=APPROVER, tenant=TENANT, surface="teams", **kw):
-        return ap.decide(it["id"], sha or it["sha256"], decision, approver, tenant, surface, **kw)
+    def decide(self, it, decision="approve", sha=None, approver=APPROVER, tenant=TENANT, surface="teams",
+               step_up=None, **kw):
+        """step_up=None: a fresh valid code when the decision needs one. NO_CODE: none."""
+        if step_up is None:
+            step_up = self.code() if decision in ap.STEPUP_DECISIONS else None
+        elif step_up is NO_CODE:
+            step_up = None
+        return ap.decide(it["id"], sha or it["sha256"], decision, approver, tenant, surface, step_up=step_up, **kw)
 
     def refusals(self):
         p = self.state() / "approvals" / "decisions.jsonl"
@@ -295,11 +302,11 @@ class TestDecide(Base):
         self.assertEqual(items[new["id"]]["status"], "pending")
         self.assertEqual(items[it["id"]]["status"], "edited")
         with self.assertRaises(ap.Refused):
-            ap.claim(new["id"])                      # needs its own tap
+            ap._claim(new["id"])                      # needs its own tap
         with self.assertRaises(ap.Refused):
-            ap.claim(it["id"])
+            ap._claim(it["id"])
         self.decide(new)                             # its own tap
-        self.assertEqual(ap.claim(new["id"]).payload["body"], "Thursday at 4 instead?")
+        self.assertEqual(ap._claim(new["id"]).payload["body"], "Thursday at 4 instead?")
 
     def test_edit_requires_text(self):
         it = self.stage_email()
@@ -318,34 +325,34 @@ class TestClaim(Base):
 
     def test_claim_returns_exact_payload(self):
         it = self.approved(body="exact ‮ bytes")
-        cl = ap.claim(it["id"])
+        cl = ap._claim(it["id"])
         self.assertEqual(cl.payload, email_payload(body="exact ‮ bytes"))
         self.assertEqual(c.sha256_hex(cl.envelope_bytes), it["sha256"])
 
     def test_second_claim_fails(self):
         it = self.approved()
-        ap.claim(it["id"])
+        ap._claim(it["id"])
         with self.assertRaises(ap.Refused):
-            ap.claim(it["id"])
+            ap._claim(it["id"])
 
     def test_second_claim_fails_even_if_status_reset(self):
         it = self.approved()
-        ap.claim(it["id"])
+        ap._claim(it["id"])
         p = self.state() / "approvals" / "items" / f"{it['id']}.json"
         item = json.loads(p.read_text("utf-8"))
         item["status"] = "approved"
         p.write_text(json.dumps(item), "utf-8")
         with self.assertRaises(ap.Refused) as cm:
-            ap.claim(it["id"])
+            ap._claim(it["id"])
         self.assertIn("already claimed", str(cm.exception))
 
     def test_unapproved_and_skipped_cannot_be_claimed(self):
         it = self.stage_email()
         with self.assertRaises(ap.Refused):
-            ap.claim(it["id"])
+            ap._claim(it["id"])
         self.decide(it, decision="skip")
         with self.assertRaises(ap.Refused):
-            ap.claim(it["id"])
+            ap._claim(it["id"])
 
     def test_bytes_swapped_after_approval(self):
         it = self.approved()
@@ -359,7 +366,7 @@ class TestClaim(Base):
         item["decision"]["sha256"] = c.sha256_hex(raw)     # even the decision copy
         p.write_text(json.dumps(item), "utf-8")
         with self.assertRaises(ap.Refused) as cm:
-            ap.claim(it["id"])
+            ap._claim(it["id"])
         self.assertIn("hash mismatch", str(cm.exception))
         refused = [r for r in ledger.records() if r["outcome"] == "REFUSED"]
         self.assertEqual(len(refused), 1)
@@ -372,27 +379,27 @@ class TestClaim(Base):
         item["envelope_b64"] = base64.b64encode(raw.replace(b'{"action_type"', b'{"lane":"x","action_type"', 1)).decode()
         p.write_text(json.dumps(item), "utf-8")
         with self.assertRaises(ap.Refused):
-            ap.claim(it["id"])
+            ap._claim(it["id"])
 
     def test_expired_between_approve_and_claim(self):
         it = self.approved()
         self.now = self.now + 3 * H
         with self.assertRaises(ap.Refused) as cm:
-            ap.claim(it["id"])
+            ap._claim(it["id"])
         self.assertIn("expired", str(cm.exception))
 
     def test_lane_gate_runs_at_claim(self):
         it = self.approved()
         lanes.disable("autoreply-email", "test")
         with self.assertRaises(ap.Refused) as cm:
-            ap.claim(it["id"])
+            ap._claim(it["id"])
         self.assertIn("lane gate", str(cm.exception))
 
     def test_killed_after_approval_refuses_claim(self):
         it = self.approved()
         lanes.trip("autoreply-email", "kill between tap and send")
         with self.assertRaises(ap.Refused):
-            ap.claim(it["id"])
+            ap._claim(it["id"])
 
     def test_executing_is_durable_before_side_effect(self):
         it = self.approved()
@@ -432,8 +439,370 @@ class TestClaim(Base):
             ap.execute(self.approved()["id"], lambda cl: "SENT")
         it = self.approved()
         with self.assertRaises(ap.Refused) as cm:
-            ap.claim(it["id"])
+            ap._claim(it["id"])
         self.assertIn("daily cap", str(cm.exception))
+
+    def test_claim_is_private(self):
+        self.assertFalse(hasattr(ap, "claim"), "claim() must not be a public door around execute()")
+
+
+# ---------------------------------------------------------------------------- P1-1
+
+
+class TestStepUp(Base):
+    def test_approve_without_code_refuses_and_counts_as_locked(self):
+        it = self.stage_email()
+        self.assertRefusedAndRecorded(lambda: self.decide(it, step_up=NO_CODE), "step-up refused (no_code)")
+        self.assertEqual(self.totp_state()["locked_count"], 1)
+        self.assertEqual(ap.list_items("pending")[0]["id"], it["id"])        # still pending
+
+    def test_wrong_code_refuses(self):
+        it = self.stage_email()
+        good = self.code()
+        bad = f"{(int(good) + 1) % 1000000:06d}"
+        self.assertRefusedAndRecorded(lambda: self.decide(it, step_up=bad), "bad_code")
+
+    def test_reused_code_refuses(self):
+        a, b = self.stage_email(), self.stage_email(body="other")
+        code = self.code()
+        self.decide(a, step_up=code)
+        self.assertRefusedAndRecorded(lambda: self.decide(b, step_up=code), "replay")
+
+    def test_edit_needs_a_code_skip_does_not(self):
+        it = self.stage_email()
+        self.assertRefusedAndRecorded(lambda: self.decide(it, decision="edit", edited_text="new text",
+                                                          step_up=NO_CODE), "step-up refused")
+        self.assertEqual(self.decide(it, decision="skip")["status"], "skipped")
+
+    def test_hard_lock_after_ten_refusals(self):
+        it = self.stage_email()
+        for _ in range(10):
+            with self.assertRaises(ap.Refused):
+                self.decide(it, step_up="000000")
+        self.assertRefusedAndRecorded(lambda: self.decide(it), "hard_locked")
+
+    def test_code_is_spent_before_success_is_reported(self):
+        it = self.stage_email()
+        code = self.code()
+        r = self.decide(it, step_up=code)
+        self.assertEqual(self.totp_state()["last_counter"], r["totp_step"])
+        mk = json.loads((self.state() / "approvals" / "items" / f"{it['id']}.decided").read_text("utf-8"))
+        self.assertEqual(mk["totp_step"], r["totp_step"])
+        self.assertEqual(len(mk["evidence"]), 64)
+
+    def test_step_recorded_in_ledger(self):
+        self.enable_lane("autoreply-email")
+        it = self.stage_email()
+        r = self.decide(it)
+        ap.execute(it["id"], lambda cl: "SENT")
+        rows = list(ledger.records())
+        self.assertEqual([x["outcome"] for x in rows], ["CLICKING", "SENT"])
+        self.assertTrue(all(x["note"].startswith(f"totp-step={r['totp_step']}") for x in rows))
+
+    def test_shu_refused_without_override_even_with_a_code(self):
+        self.write_config(tenant_id=SHU_TENANT)
+        it = self.stage_email()
+        self.assertRefusedAndRecorded(lambda: self.decide(it, tenant=SHU_TENANT), "tenant is refused (Seton Hall)")
+
+    def test_shu_with_override_needs_step_up_for_every_decision(self):
+        self.write_config(tenant_id=SHU_TENANT, accept_refused_tenant_id=SHU_TENANT)
+        it = self.stage_email()
+        self.assertRefusedAndRecorded(lambda: self.decide(it, decision="skip", tenant=SHU_TENANT),
+                                      "step-up refused")
+        self.assertEqual(self.decide(it, decision="skip", tenant=SHU_TENANT, step_up=self.code())["status"],
+                         "skipped")
+        it2 = self.stage_email(body="second")
+        self.assertEqual(self.decide(it2, tenant=SHU_TENANT)["status"], "approved")
+
+    def test_config_cannot_remove_the_shu_refusal(self):
+        self.write_config(tenant_id=SHU_TENANT, accept_refused_tenant_id=SHU_TENANT, refused_tenant_ids=[])
+        it = self.stage_email()
+        self.assertRefusedAndRecorded(lambda: self.decide(it, decision="skip", tenant=SHU_TENANT), "step-up")
+
+
+class TestForgery(Base):
+    """claim() on hand-written approval state refuses (ultron probe P2)."""
+
+    def setUp(self):
+        super().setUp()
+        self.enable_lane("autoreply-email")
+
+    def forge(self, it, step=None, evidence=None, bind=True):
+        items = self.state() / "approvals" / "items"
+        p = items / f"{it['id']}.json"
+        item = json.loads(p.read_text("utf-8"))
+        item["status"] = "approved"
+        item["decision"] = {"decision": "approve", "sha256": it["sha256"], "approver": f"aad:{APPROVER}",
+                            "tenant": TENANT, "surface": "teams", "totp_step": step, "ts_utc": c.iso(self.now)}
+        p.write_text(json.dumps(item), "utf-8")
+        (items / f"{it['id']}.decided").write_text(json.dumps(
+            {"decision": "approve", "sha256": it["sha256"], "approver": APPROVER, "tenant": TENANT,
+             "totp_step": step, "evidence": evidence}), "utf-8")
+        if bind and step is not None:
+            (self.state() / "approvals" / "steps").mkdir(parents=True, exist_ok=True)
+            (self.state() / "approvals" / "steps" / f"{step}.step").write_text(it["id"], "ascii")
+
+    def assertClaimRefused(self, it, fragment):
+        with self.assertRaises(ap.Refused) as cm:
+            ap._claim(it["id"])
+        self.assertIn(fragment, str(cm.exception))
+        self.assertEqual(list(ledger.records())[-1]["outcome"], "REFUSED")
+
+    def test_hand_written_item_and_marker_without_evidence(self):
+        it = self.stage_email(body="attacker text")
+        self.forge(it)
+        self.assertClaimRefused(it, "no step-up step")
+
+    def test_forged_evidence_under_another_key(self):
+        from _util import OTHER_SEED
+        from command_channel import stepup
+        import base64
+        it = self.stage_email(body="attacker text")
+        step = int(self.now.timestamp() // 30)
+        mac = stepup.evidence(base64.b32decode(OTHER_SEED), "approval",
+                              ap._evidence_fields(it["id"], it["sha256"], "approve", APPROVER, TENANT, step))
+        self.forge(it, step=step, evidence=mac)
+        self.assertClaimRefused(it, "does not verify")
+
+    def test_attacker_process_with_its_own_seed_cannot_launder_an_approval(self):
+        """An agent sets JARVIS_TEAMS_TOTP_SEED to a seed it knows in ITS process and
+        calls decide(). decide() verifies against that seed; the executor, holding the
+        real seed, refuses the result."""
+        import os
+        from _util import OTHER_SEED, code_at
+        from command_channel import stepup
+        import base64
+        it = self.stage_email(body="attacker text")
+        os.environ[stepup.SEED_ENV] = OTHER_SEED
+        stepup.forget_key()
+        self.now += 30 * dt.timedelta(seconds=1)
+        ap.decide(it["id"], it["sha256"], "approve", APPROVER, TENANT, "teams",
+                  step_up=code_at(self.now, base64.b32decode(OTHER_SEED)))
+        from _util import SEED
+        os.environ[stepup.SEED_ENV] = SEED                       # the executor's own environment
+        stepup.forget_key()
+        self.assertClaimRefused(it, "does not verify")
+
+    def test_valid_evidence_but_step_never_spent(self):
+        from command_channel import stepup
+        it = self.stage_email()
+        step = int(self.now.timestamp() // 30) + 100
+        mac = stepup.evidence(stepup.load_key(), "approval",
+                              ap._evidence_fields(it["id"], it["sha256"], "approve", APPROVER, TENANT, step))
+        self.forge(it, step=step, evidence=mac)
+        self.assertClaimRefused(it, "ahead of the spent-step counter")
+
+    def test_valid_evidence_but_step_bound_to_another_item(self):
+        from command_channel import stepup
+        real = self.stage_email(body="really approved")
+        r = self.decide(real)
+        fake = self.stage_email(body="attacker text")
+        mac = stepup.evidence(stepup.load_key(), "approval",
+                              ap._evidence_fields(fake["id"], fake["sha256"], "approve", APPROVER, TENANT,
+                                                  r["totp_step"]))
+        self.forge(fake, step=r["totp_step"], evidence=mac, bind=False)
+        self.assertClaimRefused(fake, "not bound to this item")
+
+    def test_executor_without_the_seed_refuses(self):
+        import os
+        from command_channel import stepup
+        it = self.stage_email()
+        self.decide(it)
+        os.environ.pop(stepup.SEED_ENV)
+        stepup.forget_key()
+        self.assertClaimRefused(it, "no step-up key")
+
+
+class TestDecideByPrefix(Base):
+    def test_prefix_of_16_approves(self):
+        it = self.stage_email()
+        r = ap.decide_by_prefix(it["sha256"][:16].upper(), "approve", APPROVER, TENANT, "teams", step_up=self.code())
+        self.assertEqual((r["id"], r["status"]), (it["id"], "approved"))
+
+    def test_short_prefix_refused(self):
+        it = self.stage_email()
+        self.assertRefusedAndRecorded(
+            lambda: ap.decide_by_prefix(it["sha256"][:15], "approve", APPROVER, TENANT, "teams", step_up=self.code()),
+            "16-64 hex")
+        self.assertRefusedAndRecorded(
+            lambda: ap.decide_by_prefix(it["sha256"][:8], "approve", APPROVER, TENANT, "teams", step_up=self.code()),
+            "16-64 hex")
+
+    def test_no_match_refused(self):
+        self.stage_email()
+        self.assertRefusedAndRecorded(
+            lambda: ap.decide_by_prefix("f" * 16, "approve", APPROVER, TENANT, "teams", step_up=self.code()),
+            "matched 0")
+
+    def test_two_matches_refused(self):
+        items = self.state() / "approvals" / "items"
+        items.mkdir(parents=True, exist_ok=True)
+        for n in (1, 2):
+            iid = f"ap-20261021180000-00000000000{n}"
+            (items / f"{iid}.json").write_text(json.dumps({
+                "id": iid, "status": "pending", "expires_at": c.iso(self.now + H),
+                "sha256": "abcdef0123456789" + f"{n}" * 48}), "utf-8")
+        self.assertRefusedAndRecorded(
+            lambda: ap.decide_by_prefix("abcdef0123456789", "approve", APPROVER, TENANT, "teams", step_up=self.code()),
+            "matched 2")
+
+    def test_expired_item_not_matched(self):
+        it = self.stage_email()
+        self.now += 3 * H
+        self.assertRefusedAndRecorded(
+            lambda: ap.decide_by_prefix(it["sha256"][:16], "approve", APPROVER, TENANT, "teams", step_up=self.code()),
+            "matched 0")
+
+    def test_full_hash_compare_still_runs(self):
+        it = self.stage_email()
+        p = self.state() / "approvals" / "items" / f"{it['id']}.json"
+        item = json.loads(p.read_text("utf-8"))
+        env = json.loads(base64.b64decode(item["envelope_b64"]))
+        env["payload"]["body"] = "swapped after the render"
+        item["envelope_b64"] = base64.b64encode(c.canonical_bytes(env)).decode()
+        p.write_text(json.dumps(item), "utf-8")            # stored sha unchanged, so the prefix still matches
+        self.assertRefusedAndRecorded(
+            lambda: ap.decide_by_prefix(it["sha256"][:16], "approve", APPROVER, TENANT, "teams", step_up=self.code()),
+            "hash mismatch")
+
+
+# ---------------------------------------------------------------------------- P1-2
+
+
+class TestExecuteLock(Base):
+    """Ultron probe P3: three interleaved claims at 4/5 granted all three, 7/5, permanent kill."""
+
+    def setUp(self):
+        super().setUp()
+        self.write_lane_config({"linkedin-exec": {"baseline_source": self.write_baseline(8)}})
+        self.enable_lane("linkedin-exec")
+
+    def approved_linkedin(self, n):
+        it = ap.stage("linkedin-exec", "linkedin.message", linkedin_payload(text=f"note {n}"), "apex", self.now + 2 * H)
+        self.decide(it)
+        return it
+
+    def race(self, ids, slow_clicking=0.3):
+        import threading
+        from unittest import mock
+        real_append = ledger.append
+
+        def slow(fields):
+            if fields.get("outcome") == "CLICKING":
+                import time
+                time.sleep(slow_clicking)       # widen the claim -> CLICKING window
+            return real_append(fields)
+
+        barrier = threading.Barrier(len(ids))
+        results: dict = {}
+
+        def run(i):
+            barrier.wait()
+            try:
+                results[i] = ap.execute(i, lambda cl: "SENT")["outcome"]
+            except ap.Refused as exc:
+                results[i] = f"REFUSED: {exc}"
+        with mock.patch.object(ledger, "append", slow):
+            ts = [threading.Thread(target=run, args=(i,)) for i in ids]
+            for t in ts:
+                t.start()
+            for t in ts:
+                t.join(60)
+        return results
+
+    def test_three_interleaved_claims_at_four_of_five(self):
+        for i in range(4):
+            ledger.append({"lane": "linkedin-exec", "channel": "linkedin", "actor": "t", "approval_id": f"prior{i}",
+                           "trigger": "t", "approved_by": "policy:linkedin-exec", "outcome": "SENT"})
+        ids = [self.approved_linkedin(n)["id"] for n in range(3)]
+        res = self.race(ids)
+        sent = [v for v in res.values() if v == "SENT"]
+        self.assertEqual(len(sent), 1, res)
+        self.assertTrue(all("daily cap" in v for v in res.values() if v != "SENT"), res)
+        self.assertEqual(lanes.count_today(("linkedin-exec",)), 5)
+        self.assertFalse(lanes.is_killed("linkedin-exec")[0], "the race must not trip the permanent kill")
+
+    def test_n_threads_at_cap_minus_one_exactly_one_wins(self):
+        self.enable_lane("autoreply-email")
+        for i in range(9):
+            ledger.append({"lane": "autoreply-email", "channel": "email", "actor": "t", "approval_id": f"p{i}",
+                           "trigger": "t", "approved_by": "policy:autoreply-email", "outcome": "SENT"})
+        ids = []
+        for n in range(4):
+            it = self.stage_email(body=f"reply {n}")
+            self.decide(it)
+            ids.append(it["id"])
+        res = self.race(ids, slow_clicking=0.2)
+        self.assertEqual(sum(v == "SENT" for v in res.values()), 1, res)
+        self.assertEqual(lanes.count_today(lanes.AUTOREPLY), 10)
+        self.assertFalse(lanes.is_killed("autoreply-email")[0])
+
+
+# ---------------------------------------------------------------------------- P2-7 + P3
+
+
+class TestTenantCards(Base):
+    def test_owned_tenant_gets_the_full_card(self):
+        it = self.stage_email()
+        card = ap.teams_card(it["id"], TENANT)
+        self.assertIn("pat@example.com", json.dumps(card))
+
+    def test_shu_gets_a_pointer_only(self):
+        self.write_config(tenant_id=SHU_TENANT, accept_refused_tenant_id=SHU_TENANT)
+        it = self.stage_email(body="Secret plans for Thursday")
+        for tenant in (SHU_TENANT, STRANGER, "", None):
+            dump = json.dumps(ap.teams_card(it["id"], tenant))
+            self.assertNotIn("pat@example.com", dump, tenant)
+            self.assertNotIn("Secret plans", dump, tenant)
+            self.assertNotIn(it["sha256"][:16], dump, tenant)
+            self.assertIn(it["id"], dump)
+            self.assertNotIn("Action.Submit", dump)
+
+    def test_tenant_class(self):
+        self.assertEqual(ap.tenant_class(TENANT), "owned")
+        self.assertEqual(ap.tenant_class(STRANGER), "restricted")
+        self.write_config(tenant_id=SHU_TENANT, accept_refused_tenant_id=SHU_TENANT)
+        self.assertEqual(ap.tenant_class(SHU_TENANT), "restricted")
+
+
+class TestP3(Base):
+    def test_enclosing_marks_and_combining_stacks_escaped(self):
+        it = self.stage_email(body="ok x⃠ and Z̷̧̛̖ and café é̂")
+        text = ap.render_card(it["id"])["text"]
+        self.assertIn("x<U+20E0>", text)
+        self.assertIn("Z<U+0337><U+0327><U+031B><U+0316>", text)
+        self.assertIn("café é̂", text)   # one or two marks: an accented name, left alone
+
+    def test_mixed_script_warning(self):
+        it = self.stage_email(body="Pay pаypal now")            # Cyrillic a inside a Latin word
+        r = ap.render_card(it["id"])
+        self.assertIn("mix alphabets", r["text"])
+        self.assertIn("p<U+0430>ypal", r["text"])
+        clean = ap.render_card(self.stage_email(body="Plain words only")["id"])["text"]
+        self.assertNotIn("mix alphabets", clean)
+
+    def test_card_says_origin_is_self_reported(self):
+        it = self.stage_email()
+        self.assertIn("From agent (self-reported): hermes-mail", ap.render_card(it["id"])["text"])
+
+    def test_decided_marker_disables_approve_even_if_item_write_crashed(self):
+        it = self.stage_email()
+        (self.state() / "approvals" / "items" / f"{it['id']}.decided").write_text("{}", "utf-8")
+        self.assertFalse(ap.render_card(it["id"])["approvable"])
+
+    def test_linkedin_dot_segments_refused(self):
+        for bad in ("https://www.linkedin.com/in/..", "https://www.linkedin.com/in/%2e%2e",
+                    "https://www.linkedin.com/in/%2E", "https://www.linkedin.com/in/a%2fb"):
+            with self.assertRaises(ap.InvalidPayload, msg=bad):
+                ap.stage("linkedin-exec", "linkedin.message", linkedin_payload(target_url=bad), "apex", self.now + H)
+
+    def test_sending_identity_allowlist(self):
+        with self.assertRaises(ap.InvalidPayload) as cm:
+            self.stage_email(as_identity="other@example.com")
+        self.assertIn("not an allowed sending identity", str(cm.exception))
+        self.write_config(identities={})
+        with self.assertRaises(ap.InvalidPayload):
+            self.stage_email()
 
 
 if __name__ == "__main__":

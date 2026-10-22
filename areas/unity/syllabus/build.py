@@ -132,13 +132,13 @@ PAGES = 9  # Kenneth 2026-10-21: "condense to 7 pages", then "make it 9 pages". 
 CLASSIC_WEEKS = [
     (1, "The First Decision", "open", "Bring", "Your resume and a question for the course.",
      "A quick leadership decision; baseline case.", "Team exercise; set one personal goal.",
-     "Ungraded.", "LO1–LO3, LO7", "Leadership practice and evidence"),
+     "", "LO1–LO3, LO7", "Leadership practice and evidence"),
     (2, "Your Leadership Operating Manual", "part", "Bring", "One team example and one habit to improve.",
      "Behavioral and situational leadership.", "One-page operating guide; revise resume and goal.",
      "Resume and goal (5%).", "LO1–LO3", "Behavioral and situational leadership"),
     (3, "The Uncomfortable Choice", "open", "Bring", "The case and two competing stakeholder interests.",
      "An ethical dilemma, argued from both sides.", "A stakeholder decision note.",
-     "Ungraded.", "LO1, LO2, LO5", "Ethical leadership and stakeholder theory"),
+     "", "LO1, LO2, LO5", "Ethical leadership and stakeholder theory"),
     (4, "Build the Team Before the Plan", "graded", "Bring", "A preferred role.",
      "Team development; choose the Business Challenge.", "Roles, charter, luncheon workstreams.",
      "<b>Due:</b> brief and charter (5%).", "LO3, LO6", "Team development and psychological safety"),
@@ -147,7 +147,7 @@ CLASSIC_WEEKS = [
      "<b>Due:</b> response (7.5%).", "LO1, LO2, LO4", "Power, influence, and leadership"),
     (6, "Open Doors Responsibly", "open", "Bring", "An introduction and three perspectives.",
      "Introductions and a negotiation simulation.", "Stakeholder map; workshop draft; luncheon agenda.",
-     "Ungraded.", "LO3, LO4, LO6", "Social capital and active listening"),
+     "", "LO3, LO4, LO6", "Social capital and active listening"),
     (7, "Whose Perspective Is Missing", "graded", "Bring", "Your project evidence.",
      "Cultural context and source credibility.", "Peer evidence review.",
      "<b>Due:</b> evidence checkpoint (5%).", "LO1, LO5, LO6", "Cultural intelligence and contextual judgment"),
@@ -162,7 +162,7 @@ CLASSIC_WEEKS = [
      "Event plan to faculty.", "LO1, LO3, LO6", "Hypothesis testing and critical inquiry"),
     (11, "Pass the Opportunity Forward", "anchor", "Bring", "Your approved school activity.",
      "Rehearse the workshop.", "Deliver the Career Readiness Workshop.",
-     "Ungraded.", "LO3, LO4, LO7", "Coaching and mentoring"),
+     "", "LO3, LO4, LO7", "Coaching and mentoring"),
     (12, "Make It Work on Monday", "open", "Bring", "Your recommendation and evidence.",
      "Compare two feasible options.", "Build the implementation plan.",
      "Working recommendation.", "LO1, LO3, LO6", "Change leadership and accountability"),
@@ -239,7 +239,7 @@ def schedule_rows():
             f'<p><span class="lab">{prep_label}:</span> {prep}</p>'
             f'<p><span class="lab">Session 1:</span> {s1}</p>'
             f'<p><span class="lab">Session 2:</span> {s2}</p></td>'
-            f'<td><p>{notes}</p><p class="meta">{los} · {focus}</p></td></tr>')
+            f'<td>{f"<p>{notes}</p>" if notes else ""}<p class="meta">{los} · {focus}</p></td></tr>')
     return "<tbody>" + "".join(rows)
 
 
@@ -269,7 +269,10 @@ EDITIONS = {
     "classic": dict(tpl="classic.tpl.html", css="classic.css", html="classic.html",
                     pdf="Unity-Leadership-in-Action-Syllabus-Classic.pdf",
                     pages=None, max_pages=9, fill=fill_classic, preview="_classic-preview-", contact="_classic-contact.png",
-                    check="facts", weeks=CLASSIC_WEEKS),
+                    check="facts", weeks=CLASSIC_WEEKS,
+                    # Kenneth 2026-10-21: removed "Adapted from BMGT 4545 Leadership Seminar (Spring 2026,
+                    # Professor Ruchin Kansal)", the only place these two numbers appeared.
+                    dropped={"4545", "2026"}),
 }
 
 NUM = re.compile(r"\d[\d,.:–-]*\d%?|\d%?")
@@ -357,7 +360,7 @@ def build(ed):
             if ed.get("check") == "facts":
                 # Condensed copy: wording may change, numbers may not. Every numeric token in the source
                 # (weights, weeks, word counts, times, targets, the course number) must still be there.
-                lost = sorted(numbers(st) - numbers(ot))
+                lost = sorted(numbers(st) - numbers(ot) - ed.get("dropped", set()))
                 if lost:
                     print(f"  FACTS: source numbers missing from output: {lost}", flush=True)
                     ok = False

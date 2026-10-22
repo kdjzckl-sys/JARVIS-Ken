@@ -6759,3 +6759,86 @@ Ms. Mack, one follow-up from the Hall Street Fund. If the Forum evening doesn't 
 ### Long-horizon observation (not a draft, not an ask)
 
 None. Neither draft names a company of Kenneth's.
+
+---
+
+## 2026-10-21: TWO VERIFIED, BOTH PROMOTIONS FROM `unverified.md` (ZERO NET-NEW DISCOVERIES). DRAFTS CQ (GILL) AND CR (FINK), BOTH ZOOM B
+
+**Mode: source + draft.** Sourcing under-delivered again: **0 net-new names discovered** against a target of 5 to 10. **Two rows enter the pipeline**, and both are promotions: a 2026 SEC filing supplied the one field each `unverified.md` row was missing. Seat tier for both is 5 (treasury/liquidity advisory; compliance). **Sent count is still 0.**
+
+### NET-NEW TO THE PIPELINE: TWO (both promoted; pirate re-read both filings on 2026-10-21, HTTP 200)
+
+| Name | Firm | Title / seat | Seton Hall tie | Status | Reply | Next touch | Source |
+|---|---|---|---|---|---|---|---|
+| **Richard J. Gill '92**: **PROMOTED from `unverified.md`** 2026-10-21 | **Federal Home Loan Bank of Chicago** (Chicago; the filing's fiduciary-duties table also names FHLB Chicago as his employer) | **Vice President, Member Financial Strategies, since 2023.** Quote: *"responsible for advising financial institutions on liquidity management, balance sheet strategy, and the use of Federal Home Loan Bank funding solutions."* Prior: Allstate Investments 2020-23, leading FP&A for its *"$65 billion portfolio"*; earlier Accenture, Ally Financial, PwC, **Banc One Capital Markets**. NJ-licensed CPA. Also an independent director nominee of Eaglesky Acquisition Corp (a SPAC; not a markets seat, not relevant to the ask). He joined the Seton Hall Alumni Board for 2023-24, so he has already volunteered once. **Seat honesty: tier 5 (bank liquidity / balance-sheet advisory). Outside NJ/NY, so this is a remote ask** | **B.S. Accounting, Seton Hall**, printed in the S-1/A. **Class of 1992, PRINTED by Seton Hall:** *"Richard graduated from the Stillman School of Business in 1992."* The S-1/A's printed age, 56, is consistent with that year. MBA, Indiana University | drafted (CQ) | none | **CQ Wed 2026-10-28** → CQ2 Wed 2026-11-11 → `quiet` Wed 2026-11-25 | https://www.sec.gov/Archives/edgar/data/2143067/000118518526003965/eagleacqs1a1090926.htm (S-1/A, signed 2026-09-11) · https://www.shu.edu/alumni/news/university-alumni-board-of-directors-welcomes-five-new-members.html |
+| **William "Bill" Fink**: **PROMOTED from `unverified.md`** 2026-10-21 | **Macquarie Asset Management** (Americas; city not printed) | **Head of Private Credit Compliance, Americas**, and **Chief Compliance Officer of Macquarie Infrastructure Income Opportunities Fund.** He is also CCO of Macquarie Real Estate Management (US) and of the fund's sub-adviser, and Americas Regional Compliance Lead for MAM's Wealth Solutions division. Prior: CCO at EACM Advisors (hedge funds, '40 Act funds, separate accounts); earlier at Lebenthal Asset Management, Oppenheimer and IMS Financial. *"Bill started his career in law and later switched to compliance."* **Seat honesty: tier 5 (compliance at a private-credit platform)** | **Bachelor's Degree in Political Science, Seton Hall University**, printed in the 10-12G (31 Jul 2026). J.D., George Mason. **Class of about 1990, DERIVED, NOT PRINTED.** The 10-12G/A (17 Sep 2026) officers table prints *"William Fink 1968 Chief Compliance Officer"* (year of birth 1968), and a bachelor's at about 22 lands near 1990. This is the Rucker year-of-birth precedent. He doesn't appear in the 43 magazine issues. **NO DRAFT ASSERTS A YEAR** | drafted (CR) | none | **CR Fri 2026-10-30** → CR2 Fri 2026-11-13 → `quiet` Fri 2026-11-27 | https://www.sec.gov/Archives/edgar/data/2050809/000110465926108351/tm2625321d1_1012ga.htm (year of birth) · https://www.sec.gov/Archives/edgar/data/2050809/000110465926089138/tm2621272d1_1012g.htm (degree) |
+
+### Sourcing: what was tried and what it returned
+
+Two workers ran about 92 tool calls between them. **No net-new name cleared the gate.**
+
+- **EDGAR phrasing variants, 2025-01-01 to 2026-10-21.** Thirteen phrases that skip the word "University" (for example "degree from Seton Hall", "MBA from Seton Hall", "BS in Finance from Seton Hall", "Stillman School of Business"), across nine form types. They returned 105 unique documents, plus the DEF 14A window for "Seton Hall University" (2025-01 to 2026-02, 58 hits) that earlier runs had missed. About 190 filer documents were parsed.
+  - Result: the Gill and Fink promotions, and 3 weak unverified names (Pollack, Hughes, Curry).
+  - Two coverage caveats: N-CSR and N-CSRS hits are all muni holdings (Seton Hall as an NJ EFA bond issuer), so they're dead; and only the latest filing per filer was opened.
+  - **Ruling: this vein is mined out for 2025-26.**
+- **Firm-bio sweep of 20 firms no earlier run had touched**, about 880 bios: MidCap 167, BC Partners/Portman Ridge 143, Gabelli (partial, hit 429), Apogem 100, AlTi Tiedemann 86, Blaylock Van 67, Bancroft 63, Crestview 44, Stern Brothers 41, Saratoga 38, Ridgewood 24, Saw Mill 23, Fairview 21, Atalanta Sosnoff 19, Penserra 17, Hudson Bay 13, Cohen & Co 9, plus single team pages at SLR, Odeon, Brightwood and Selective.
+  - Result: **0 hits.** Positive control: most of these firms print education (MidCap 157 of 167, Apogem 96 of 100, BC Partners 118 of 143). Blaylock Van and Cohen & Co print none, so their negatives are weak.
+  - **Not reached:** Fidus, Gerstein Fisher, AmeriVet, Seaport Global, R. Seelaus, Mischler, SMBC Nikko, Mizuho Americas, Kennedy Lewis, Star Mountain, Great Elm (403) and others.
+- **The one fresh lead**, Jeffrey Gravenhorst (UBS, Paramus NJ), came from a phrase search, not from either sweep. He's one field short and is filed in `unverified.md`.
+
+**SEC access note for the next run.** `efts.sec.gov` accepts a plain User-Agent. `www.sec.gov/Archives` returns 403 to anything except the User-scope env var `SEC_USER_AGENT` (set for the gordon lane). Reuse that variable and never print it.
+
+### DRAFTS WRITTEN: CQ (Gill) and CR (Fink). Both go to Zoom evenings B, because that's where the calendar has room
+
+**Zoom B (Tue 12-01 / Thu 12-03, 6pm ET) had 3 live asks for 4 seats** (Rucker CE, Moriak CO, Mack CP), plus two held or conditional asks (CK, CL). Zoom A (Nov 18/19) is oversubscribed on paper. With CQ and CR, B carries **5 live asks for 4 seats**. That's deliberate: at cold first-touch reply rates the expected yes count is still about 1. A fifth yes opens the overflow already defined in `events.md`, **Tue 2026-12-08, 6pm ET**.
+
+Both topics are ones no one else on the roster covers. Gill brings the funding side of a bank balance sheet. Fink's topic, private credit sold to individual investors, doesn't overlap Mack's sell-side MNPI and personal-trading topic.
+
+Neither man has a published email, so both drafts are LinkedIn connection notes. Kenneth finds the profile by hand, and nothing is automated.
+
+### DRAFT CQ: Richard J. Gill '92 · FHLB Chicago, VP Member Financial Strategies · COLD FIRST TOUCH (opted-in alumni volunteer) · LinkedIn · send **Wed 2026-10-28**
+
+- **Event:** Zoom evenings B, **Tue 2026-12-01 or Thu 2026-12-03, 6pm ET, 30 minutes, two Hall Street Fund analysts.** If it's a yes, the second message offers the overflow, Tue 12-08.
+- **Why him:** an equity analyst sees a bank's earnings and its dividend. Gill advises banks on the liquidity and funding decisions underneath those numbers, and nobody on the roster can teach that side. He already chose to volunteer for Seton Hall once (Alumni Board, 2023-24), so this is warmer than a pure cold ask, and the note still doesn't lean on it.
+- **Guardrails:** no class year in the note (even though '92 is printed, the note doesn't need it); no mention of the SPAC; no claim about 2023 bank-run timing (his FHLB start month isn't printed).
+- **Fallback:** 15 minutes. **The out:** "A no is fine."
+- **Follow-up trigger:** accepted but no reply by **Wed 2026-11-11** → CQ2. Nothing by **Wed 2026-11-25** → `quiet`, next touch spring 2027. Not accepted → no follow-up.
+
+**CQ, LinkedIn connection note, 280/300:**
+```
+Mr. Gill, I'm an analyst at the Hall Street Fund, Seton Hall's student-managed fund. Would you join two of our analysts for a 30-min Zoom on Tue Dec 1 or Thu Dec 3, 6pm ET, on how banks manage liquidity, from your FHLB Chicago seat? 15 min also works. A no is fine. Kenneth Lionel
+```
+
+**CQ2, LinkedIn message after acceptance, 219 chars:**
+```
+Mr. Gill, thanks for connecting. One follow-up on the 30-min Zoom on bank liquidity with two Hall Street Fund analysts: Tue Dec 1 or Thu Dec 3, 6pm ET, or 15 min if easier. If this fall is full, no reply needed. Kenneth
+```
+
+### DRAFT CR: William "Bill" Fink · Macquarie Asset Management, Head of Private Credit Compliance, Americas · COLD FIRST TOUCH · LinkedIn · send **Fri 2026-10-30**
+
+- **Event:** same Zoom B slots, 30 minutes, two analysts. The overflow is Tue 12-08.
+- **Why him:** he is the CCO of a private-credit fund that registered under the Exchange Act to sell to individual investors. The fund's own filing says its board oversees the adviser's monthly valuation of the fund's assets. "How a private credit fund sold to individuals gets policed" (valuation, conflicts, liquidity) is the market's live debate, and he enforces the answer for a living. His law-to-compliance switch is a second, unspoken draw for analysts who aren't headed for a trading seat.
+- **Guardrails:** no class year (his is derived); no AUM or fund-size figure; no claim about Macquarie's views; no location (none is printed).
+- **Fallback:** 15 minutes. **The out:** "A no is fine."
+- **Follow-up trigger:** accepted but no reply by **Fri 2026-11-13** → CR2. Nothing by **Fri 2026-11-27** → `quiet`, spring 2027. Not accepted → no follow-up.
+
+**CR, LinkedIn connection note, 283/300:**
+```
+Mr. Fink, I'm an analyst at the Hall Street Fund, Seton Hall's student-managed fund. Would you join two of our analysts for a 30-min Zoom on Tue Dec 1 or Thu Dec 3, 6pm ET, on how a private credit fund sold to individuals gets policed? 15 min also works. A no is fine. Kenneth Lionel
+```
+
+**CR2, LinkedIn message after acceptance, 230 chars:**
+```
+Mr. Fink, thanks for connecting. One follow-up on the 30-min Zoom on private credit compliance with two Hall Street Fund analysts: Tue Dec 1 or Thu Dec 3, 6pm ET, or 15 min if easier. If this fall is full, no reply needed. Kenneth
+```
+
+**Weekdays, checked with a script:** Wed 10-28, Fri 10-30, Wed 11-11, Fri 11-13, Wed 11-25, Tue 12-01, Thu 12-03, Tue 12-08. Character counts were computed with `len()`.
+
+### Two gate questions for Kenneth (the gate stays strict until he answers)
+
+1. **Printed age.** Nigro, Allorto and now Hughes each have a printed age but no printed year. Should the Rucker year-of-birth precedent extend to printed ages? (Carried from 10-20.)
+2. **First-ever FINRA registration.** Gravenhorst's first and only registration is UBS, 9/11/2008, with Series 7 passed 9/10/2008 and no earlier firm. Does a first-ever registration count as the class-year anchor (about 2008)? If yes, he promotes as a tier-3 wealth seat in Paramus, NJ, about 20 minutes from campus.
+
+### Long-horizon observation (not a draft, not an ask)
+
+None. Neither draft names a company of Kenneth's.

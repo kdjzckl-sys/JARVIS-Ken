@@ -17,6 +17,31 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-10-21: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: zero `sent` statuses.** Due today: **CM + CN (Wed 10-21)**. Then **CO (Thu 10-22)**, **CP (Mon 10-26)**, **CQ (Wed 10-28)** and **CR (Fri 10-30)**.
+**The calendar set this run's priority again.** Zoom B had 3 live asks for 4 seats, so both new drafts go to B. Zoom A is untouched.
+
+### What changed on the roster this run
+
+```
+### Zoom evenings B — 2026-12-01 (Tue) / 2026-12-03 (Thu), 6pm ET   [UPDATED 2026-10-21]
+format: 30-min Zoom, two Hall Street Fund analysts per alum · 4 seats
+invited (drafts, unsent): Rucker (CE) · Moriak (CO, Thu 10-22) · Mack (CP, Mon 10-26)
+                          · Ogrodnick (CL, conditional) · Mak (CK, HELD)
+NEW: Gill '92 (CQ, Wed 10-28): FHLB Chicago VP; topic = bank liquidity / balance-sheet funding. Remote
+NEW: Fink (CR, Fri 10-30): Macquarie private-credit CCO; topic = how retail private credit is policed
+live asks: 5 for 4 seats (+2 conditional/held). A 5th yes -> open the overflow Tue 2026-12-08 6pm ET
+at risk: (1) the send verb; (2) a 6th yes needs a second overflow date before anyone is confirmed
+
+### Zoom evenings A — 2026-11-18 (Wed) / 2026-11-19 (Thu), 6pm ET   [UNCHANGED]
+### Finance Networking Forum — 2026-10-27   [WINDOW CLOSED 2026-10-15; show-up event for Kenneth only]
+```
+
+Weekdays checked with a script: Oct 28 Wed, Oct 30 Fri, Nov 11 Wed, Nov 13 Fri, Dec 1 Tue, Dec 3 Thu, Dec 8 Tue.
+
+---
+
 ## 2026-10-20: THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb: zero `sent` statuses.** Due today: **CH (Weidner, Tue 10-20)**. Then **CM + CN (Wed 10-21)**, **CO (Thu 10-22)**, **CP (Mon 10-26)**.
