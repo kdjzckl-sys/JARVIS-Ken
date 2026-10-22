@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "jarvis-cockpit/snapshot/v1",
+  "title": "Cockpit snapshot v1 (closed allowlist, ultron ruling 2026-10-21)",
+  "description": "Every string is an enum or a timestamp/date pattern. Every number is bounded. additionalProperties is false at every level. Interpreted by exporter/validate.py and web/lib/validate.ts, which implement the same keyword subset: type, enum, const, properties, required, additionalProperties(false), items, minItems, maxItems, minimum, maximum, pattern, oneOf, $ref (#/$defs only).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "seq", "generated_at", "exporter_version", "sections"],
+  "properties": {
+    "v": { "const": 1 },
+    "seq": { "$ref": "#/$defs/seq" },
+    "generated_at": { "$ref": "#/$defs/ts" },
+    "exporter_version": { "enum": ["1.0.0"] },
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fleet", "loops", "north_star", "kpis", "brief", "approvals", "calendar", "markets", "lanes"],
+      "properties": {
+        "fleet": { "oneOf": [ { "$ref": "#/$defs/absent" }, { "type": "object", "additionalProperties": false, "required": ["source_ts", "data"], "properties": { "source_ts": { "$ref": "#/$defs/ts" }, "data": { "$ref": "#/$defs/fleet" } } } ] },
+        "loops": { "oneOf": [ { "$ref": "#/$defs/absent" }, { "type": "object", "additionalProperties": false, "required": ["source_ts", "data"], "properties": { "source_ts": { "$ref": "#/$defs/ts" }, "data": { "$ref": "#/$defs/loops" } } } ] },
+        "north_star": { "oneOf": [ { "$ref": "#/$defs/absent" }, { "type": "object", "additionalProperties": false, "required": ["source_ts", "data"], "properties": { "source_ts": { "$ref": "#/$defs/ts" }, "data": { "$ref": "#/$defs/north_star" } } } ] },
+        "kpis": { "oneOf": [ { "$ref": "#/$defs/absent" }, { "type": "object", "additionalProperties": false, "required": ["source_ts", "data"], "properties": { "source_ts": { "$ref": "#/$defs/ts" }, "data": { "$ref": "#/$defs/kpis" } } } ] },
+        "brief": { "oneOf": [ { "$ref": "#/$defs/absent" }, { "type": "object", "additionalProperties": false, "required": ["source_ts", "data"], "properties": { "source_ts": { "$ref": "#/$defs/ts" }, "data": { "$ref": "#/$defs/brief" } } } ] },
+        "approvals": { "oneOf": [ { "$ref": "#/$defs/absent" }, { "type": "object", "additionalProperties": false, "required": ["source_ts", "data"], "properties": { "source_ts": { "$ref": "#/$defs/ts" }, "data": { "$ref": "#/$defs/approvals" } } } ] },
+        "calendar": { "oneOf": [ { "$ref": "#/$defs/absent" }, { "type": "object", "additionalProperties": false, "required": ["source_ts", "data"], "properties": { "source_ts": { "$ref": "#/$defs/ts" }, "data": { "$ref": "#/$defs/calendar" } } } ] },
+        "markets": { "oneOf": [ { "$ref": "#/$defs/absent" }, { "type": "object", "additionalProperties": false, "required": ["source_ts", "data"], "properties": { "source_ts": { "$ref": "#/$defs/ts" }, "data": { "$ref": "#/$defs/markets" } } } ] },
+        "lanes": { "oneOf": [ { "$ref": "#/$defs/absent" }, { "type": "object", "additionalProperties": false, "required": ["source_ts", "data"], "properties": { "source_ts": { "$ref": "#/$defs/ts" }, "data": { "$ref": "#/$defs/lanes" } } } ] }
+      }
+    }
+  },
+  "$defs": {
+    "ts": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+    "ts_or_null": { "oneOf": [ { "type": "null" }, { "$ref": "#/$defs/ts" } ] },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "seq": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "count": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+    "count_or_null": { "oneOf": [ { "type": "null" }, { "$ref": "#/$defs/count" } ] },
+    "prob": { "type": "number", "minimum": 0, "maximum": 1 },
+    "absent": {
+      "type": "object", "additionalProperties": false, "required": ["source_ts", "data"],
+      "properties": { "source_ts": { "type": "null" }, "data": { "type": "null" } }
+    },
+    "os": { "enum": ["torque", "prism", "outcry", "anvil", "ballast", "kernel"] },
+    "agent": { "enum": [
+      "torque", "rolls", "mercedes", "bmw", "bosch", "dyno", "cruise", "apex", "paddock", "spark", "lambo", "aston", "spotter", "maverick",
+      "prism", "maybach", "bugatti", "ferrari", "midas", "pagani",
+      "outcry", "hunter", "extro", "pirate", "belfort", "kenny", "gordon",
+      "anvil", "stark", "ultron", "vision", "pitch-seat",
+      "ballast", "bolt", "structuro", "ford", "berkshire",
+      "chairman", "nissan", "clipper", "inbox-processor", "hermes-mail", "claude", "general-purpose",
+      "other"
+    ] },
+    "run_status": { "enum": ["ok", "fail", "timeout", "skipped", "budget"] },
+    "loop_id": { "enum": [
+      "agent-bmw", "agent-bmw-nightly", "agent-dyno", "agent-lambo", "agent-mercedes", "agent-aston", "agent-rolls", "agent-spotter", "boutique-filter",
+      "agent-maybach", "agent-bugatti", "agent-ferrari",
+      "agent-hunter", "agent-extro", "agent-pirate", "agent-kenny", "agent-kenny-open", "agent-kenny-midday", "agent-kenny-preclose", "agent-kenny-close", "agent-kenny-postclose", "agent-kenny-podcast", "connect-queue", "connect-sheet",
+      "agent-reaper", "agent-vision",
+      "agent-structuro", "agent-ford", "agent-berkshire",
+      "agent-chairman", "agent-chairman-digest", "daily-brief", "agent-inbox", "watchdog"
+    ] },
+    "loop_status": { "enum": ["ok", "failed", "killed", "running", "stale", "never", "deferred", "pending", "idle"] },
+    "metric_id": { "enum": ["torque_qualified_calls_7d", "prism_ig_reach", "outcry_live_conversations_7d", "anvil_verified_increments_7d", "ballast_nonneg_held"] },
+    "stage": { "enum": ["sourced", "contacted", "replied", "meeting", "proposal", "won", "lost", "other"] },
+    "category": { "enum": ["class", "work", "call", "personal", "other"] },
+    "lane": { "enum": ["cold-email", "autoreply-email", "autoreply-teams", "linkedin-exec"] },
+    "lane_mode": { "enum": ["live", "drafts-only", "manual-only", "off"] },
+    "kill_switch": { "enum": ["up", "down", "permanent"] },
+    "severity": { "enum": ["P0", "P1", "P2", "P3"] },
+
+    "fleet": {
+      "type": "object", "additionalProperties": false, "required": ["window_start", "by_os"],
+      "properties": {
+        "window_start": { "$ref": "#/$defs/ts" },
+        "by_os": { "type": "array", "maxItems": 6, "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["os", "runs", "fails", "cost_usd", "hours", "agents"],
+          "properties": {
+            "os": { "$ref": "#/$defs/os" },
+            "runs": { "$ref": "#/$defs/count" },
+            "fails": { "$ref": "#/$defs/count" },
+            "cost_usd": { "type": "number", "minimum": 0, "maximum": 100000 },
+            "hours": { "type": "array", "minItems": 24, "maxItems": 24, "items": {
+              "type": "object", "additionalProperties": false, "required": ["ok", "fail"],
+              "properties": { "ok": { "$ref": "#/$defs/count" }, "fail": { "$ref": "#/$defs/count" } }
+            } },
+            "agents": { "type": "array", "maxItems": 64, "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["agent", "runs", "fails", "last_ts", "last_status"],
+              "properties": {
+                "agent": { "$ref": "#/$defs/agent" },
+                "runs": { "$ref": "#/$defs/count" },
+                "fails": { "$ref": "#/$defs/count" },
+                "last_ts": { "$ref": "#/$defs/ts" },
+                "last_status": { "$ref": "#/$defs/run_status" }
+              }
+            } }
+          }
+        } }
+      }
+    },
+
+    "loops": {
+      "type": "object", "additionalProperties": false, "required": ["summary", "unlisted", "items"],
+      "properties": {
+        "summary": {
+          "type": "object", "additionalProperties": false,
+          "required": ["total", "ok", "failed", "killed", "stale", "running", "never", "deferred", "pending", "idle"],
+          "properties": {
+            "total": { "$ref": "#/$defs/count" }, "ok": { "$ref": "#/$defs/count" }, "failed": { "$ref": "#/$defs/count" },
+            "killed": { "$ref": "#/$defs/count" }, "stale": { "$ref": "#/$defs/count" }, "running": { "$ref": "#/$defs/count" },
+            "never": { "$ref": "#/$defs/count" }, "deferred": { "$ref": "#/$defs/count" }, "pending": { "$ref": "#/$defs/count" },
+            "idle": { "$ref": "#/$defs/count" }
+          }
+        },
+        "unlisted": {
+          "type": "object", "additionalProperties": false, "required": ["total", "failing"],
+          "properties": { "total": { "$ref": "#/$defs/count" }, "failing": { "$ref": "#/$defs/count" } }
+        },
+        "items": { "type": "array", "maxItems": 64, "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["loop_id", "os", "last_status", "last_run", "next_run", "stale"],
+          "properties": {
+            "loop_id": { "$ref": "#/$defs/loop_id" },
+            "os": { "$ref": "#/$defs/os" },
+            "last_status": { "$ref": "#/$defs/loop_status" },
+            "last_run": { "$ref": "#/$defs/ts_or_null" },
+            "next_run": { "$ref": "#/$defs/ts_or_null" },
+            "stale": { "type": "boolean" }
+          }
+        } }
+      }
+    },
+
+    "north_star": {
+      "type": "object", "additionalProperties": false, "required": ["items"],
+      "properties": {
+        "items": { "type": "array", "maxItems": 5, "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["os", "metric_id", "value", "target", "source_ts"],
+          "properties": {
+            "os": { "$ref": "#/$defs/os" },
+            "metric_id": { "$ref": "#/$defs/metric_id" },
+            "value": { "oneOf": [ { "type": "null" }, { "type": "number", "minimum": 0, "maximum": 1000000000 } ] },
+            "target": { "oneOf": [ { "type": "null" }, { "type": "number", "minimum": 0, "maximum": 1000000000 } ] },
+            "source_ts": { "$ref": "#/$defs/ts_or_null" }
+          }
+        } }
+      }
+    },
+
+    "kpis": {
+      "type": "object", "additionalProperties": false, "required": ["instagram", "pipeline"],
+      "properties": {
+        "instagram": { "oneOf": [ { "type": "null" }, {
+          "type": "object", "additionalProperties": false, "required": ["source_ts", "reach", "reels_posted"],
+          "properties": {
+            "source_ts": { "$ref": "#/$defs/ts" },
+            "reach": { "$ref": "#/$defs/count_or_null" },
+            "reels_posted": { "$ref": "#/$defs/count_or_null" }
+          }
+        } ] },
+        "pipeline": { "oneOf": [ { "type": "null" }, {
+          "type": "object", "additionalProperties": false, "required": ["source_ts", "stages"],
+          "properties": {
+            "source_ts": { "$ref": "#/$defs/ts" },
+            "stages": { "type": "array", "maxItems": 8, "items": {
+              "type": "object", "additionalProperties": false, "required": ["stage", "count"],
+              "properties": { "stage": { "$ref": "#/$defs/stage" }, "count": { "$ref": "#/$defs/count" } }
+            } }
+          }
+        } ] }
+      }
+    },
+
+    "brief": {
+      "type": "object", "additionalProperties": false,
+      "required": ["generated_at", "sections", "stale_sections", "missing_sections", "needs_kenneth", "sent_as_you"],
+      "properties": {
+        "generated_at": { "$ref": "#/$defs/ts" },
+        "sections": { "$ref": "#/$defs/count" },
+        "stale_sections": { "$ref": "#/$defs/count" },
+        "missing_sections": { "$ref": "#/$defs/count" },
+        "needs_kenneth": { "$ref": "#/$defs/count" },
+        "sent_as_you": { "$ref": "#/$defs/count" }
+      }
+    },
+
+    "approvals": {
+      "type": "object", "additionalProperties": false, "required": ["queue", "escalations", "questions"],
+      "properties": {
+        "queue": { "oneOf": [ { "type": "null" }, { "type": "array", "maxItems": 8, "items": {
+          "type": "object", "additionalProperties": false, "required": ["lane", "pending", "oldest_pending_age_min"],
+          "properties": {
+            "lane": { "$ref": "#/$defs/lane" },
+            "pending": { "$ref": "#/$defs/count" },
+            "oldest_pending_age_min": { "$ref": "#/$defs/count_or_null" }
+          }
+        } } ] },
+        "escalations": { "type": "array", "maxItems": 4, "items": {
+          "type": "object", "additionalProperties": false, "required": ["severity", "count"],
+          "properties": { "severity": { "$ref": "#/$defs/severity" }, "count": { "$ref": "#/$defs/count" } }
+        } },
+        "questions": { "$ref": "#/$defs/count" }
+      }
+    },
+
+    "calendar": {
+      "type": "object", "additionalProperties": false, "required": ["window_start", "window_end", "conflicts_24h", "blocks"],
+      "properties": {
+        "window_start": { "$ref": "#/$defs/ts" },
+        "window_end": { "$ref": "#/$defs/ts" },
+        "conflicts_24h": { "$ref": "#/$defs/count" },
+        "blocks": { "type": "array", "maxItems": 80, "items": {
+          "type": "object", "additionalProperties": false, "required": ["start", "end", "category", "conflict"],
+          "properties": {
+            "start": { "$ref": "#/$defs/ts" },
+            "end": { "$ref": "#/$defs/ts" },
+            "category": { "$ref": "#/$defs/category" },
+            "conflict": { "type": "boolean" }
+          }
+        } }
+      }
+    },
+
+    "markets": {
+      "type": "object", "additionalProperties": false, "required": ["fomc"],
+      "properties": {
+        "fomc": {
+          "type": "object", "additionalProperties": false,
+          "required": ["meeting", "days_away", "p_cut", "p_hold", "p_hike", "expected_bp", "market", "engine_generated_at"],
+          "properties": {
+            "meeting": { "$ref": "#/$defs/date" },
+            "days_away": { "type": "integer", "minimum": -7, "maximum": 400 },
+            "p_cut": { "$ref": "#/$defs/prob" },
+            "p_hold": { "$ref": "#/$defs/prob" },
+            "p_hike": { "$ref": "#/$defs/prob" },
+            "expected_bp": { "type": "number", "minimum": -500, "maximum": 500 },
+            "market": { "oneOf": [ { "type": "null" }, {
+              "type": "object", "additionalProperties": false, "required": ["p_cut", "p_hold", "p_hike", "expected_bp"],
+              "properties": {
+                "p_cut": { "$ref": "#/$defs/prob" },
+                "p_hold": { "$ref": "#/$defs/prob" },
+                "p_hike": { "$ref": "#/$defs/prob" },
+                "expected_bp": { "type": "number", "minimum": -500, "maximum": 500 }
+              }
+            } ] },
+            "engine_generated_at": { "$ref": "#/$defs/ts" }
+          }
+        }
+      }
+    },
+
+    "lanes": {
+      "type": "object", "additionalProperties": false, "required": ["items"],
+      "properties": {
+        "items": { "type": "array", "maxItems": 8, "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["lane", "mode", "kill_switch", "executed_today", "cap", "denied_today", "last_action_ts", "kill_condition_tripped"],
+          "properties": {
+            "lane": { "$ref": "#/$defs/lane" },
+            "mode": { "$ref": "#/$defs/lane_mode" },
+            "kill_switch": { "$ref": "#/$defs/kill_switch" },
+            "executed_today": { "$ref": "#/$defs/count_or_null" },
+            "cap": { "$ref": "#/$defs/count_or_null" },
+            "denied_today": { "$ref": "#/$defs/count_or_null" },
+            "last_action_ts": { "$ref": "#/$defs/ts_or_null" },
+            "kill_condition_tripped": { "oneOf": [ { "type": "null" }, { "type": "boolean" } ] }
+          }
+        } }
+      }
+    }
+  }
+}
