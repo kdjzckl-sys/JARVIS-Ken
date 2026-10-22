@@ -1,0 +1,19 @@
+{
+  "name": "ALT. EGO VC COUNCIL",
+  "note": "PRISM's council (os/altego/vc-council/CHARTER.md), run on forge's machinery per os/altego/routed/2026-10-21-vc-council-gtm-v2.md. Rule fixed by the chair BEFORE any seat voted (2026-10-21): a strict majority (4 of 6) of BACK or of KILL is the verdict; anything else is CHANGE. Round 2 when the leading BACK/KILL count is one short of a majority. Voids count against every value. Kenneth ratifies; nothing executes on a verdict.",
+  "quorum": 4,
+  "seats": [
+    {"id": "thiel",      "lens": "os/altego/vc-council/lenses/thiel.md",      "function": "distribution as a first-class problem; monopoly from a small market"},
+    {"id": "andreessen", "lens": "os/altego/vc-council/lenses/andreessen.md", "function": "product/market fit is the only thing that matters"},
+    {"id": "graham",     "lens": "os/altego/vc-council/lenses/graham.md",     "function": "do things that don't scale; growth rate as the compass"},
+    {"id": "hoffman",    "lens": "os/altego/vc-council/lenses/hoffman.md",    "function": "launch early, network effects, speed over polish"},
+    {"id": "chen",       "lens": "os/altego/vc-council/lenses/chen.md",       "function": "cold start, atomic networks, channel decay"},
+    {"id": "gurley",     "lens": "os/altego/vc-council/lenses/gurley.md",     "function": "quality of growth; skeptic of manufactured traction"}
+  ],
+  "scheme": {
+    "votes": ["BACK", "CHANGE", "KILL"],
+    "majority_wins": ["BACK", "KILL"],
+    "fallback": "CHANGE",
+    "required": ["restatement", "evidence", "falsifier", "one_change", "kill_condition"]
+  }
+}
