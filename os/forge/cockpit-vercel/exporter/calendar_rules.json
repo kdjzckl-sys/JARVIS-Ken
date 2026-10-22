@@ -1,0 +1,10 @@
+{
+  "_comment": "Box-side category assignment for calendar busy blocks (ultron ruling: category enum assigned box-side; the title never leaves). Rules are tried in order against the event title, case-insensitive; the first match wins. account_default applies when no rule matches and the event's account id is listed. Everything else is 'other'. Categories must be one of: class, work, call, personal, other. Edit freely; exporter/test_calendar_rules runs on every change.",
+  "rules": [
+    { "category": "class", "pattern": "\\b[A-Z]{2,5}\\s?[0-9]{4}[A-Z]?\\b|\\blecture\\b|\\bclass\\b|\\brecitation\\b|\\bseminar\\b|\\bmidterm\\b|\\bfinal exam\\b|\\bexam\\b|\\bquiz\\b|\\blab\\b|office hours" },
+    { "category": "call", "pattern": "\\bcall\\b|\\bzoom\\b|\\bteams\\b|google meet|\\binterview\\b|\\bcoffee chat\\b|\\b1:1\\b|\\bsync\\b|\\bdemo\\b|\\bdiscovery\\b" },
+    { "category": "work", "pattern": "\\bintern\\w*\\b|\\bshift\\b|\\bclient\\b|\\bdeadline\\b|\\bstand-?up\\b|\\bwork\\b|\\bpitch\\b" },
+    { "category": "personal", "pattern": "\\bgym\\b|\\blift\\b|\\bworkout\\b|\\bpractice\\b|\\bgame\\b|\\bdinner\\b|\\blunch\\b|\\bbirthday\\b|\\bdoctor\\b|\\bdentist\\b|\\bhaircut\\b|\\bchurch\\b|\\bfamily\\b" }
+  ],
+  "account_default": {}
+}

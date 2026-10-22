@@ -214,3 +214,71 @@ Scope: `git show 15f17b1` (alt-ego-app.html +4/-1, server/routes/events.js +3/-2
 **Pins**
 1. **Native-build blocker (P1, unchanged):** the appUrlOpen raw `#access_token` branch (ledger 2026-10-02 / 2026-10-03; custom-scheme interception, ledger 2026-09-30). No `cap sync` until it is closed.
 2. N-1 and N-2: closed in 15f17b1. Ledger them as fixed when 15f17b1 actually ships.
+
+## Fix verify (4ae3915, native deep link)
+
+**Ruling: SHIP-WITH-FIXES.** 4ae3915 closes the native blocker held open since 2026-10-02/10-03, and it ships. **The native build may now proceed** (`cap sync` from 4ae3915 is allowed) while email sign-in stays OFF in prod. The commit leaves one residual, V-1 (P2): the request marker is a bare timestamp that is not bound to any address, so it accepts any valid magic token while it exists. That residual is dormant while email is off, for two reasons. `signIn()` returns at the `cfg.email === false` check before it writes the marker, and nobody, attacker included, can obtain a magic token. **V-1 gates turning email sign-in on.** PRISM's web finding (W-1) is real in part but mis-stated: auth-callback.html does not auto-exchange. It ranks P2 and on its own does not gate the email flip (reasoning below).
+
+Scope: `git show 4ae3915` (alt-ego-app.html +23/-7) on fix/native-deeplink-2026-10-22. The worktree HEAD is 4ae3915, and app and server match the commit. Call sites read from `git show 4ae3915:<file>`: the seam (alt-ego-app.html:21320-21590), `gateSendMagicLink` (:16210), `_restoreEngineState` (:16305), server/routes/auth.js (magic request/verify, `safeReturnTo`, Google callback), _tokens.js `mintMagicToken`, server/public/auth-callback.html, server.js `/auth/callback`, AndroidManifest.xml, iOS Info.plist. Read-only. No device.
+
+**Claim (1): CONFIRMED.**
+- The raw branch is gone. The listener now reads only `searchParams.get('token')`. A hash carrying `access_token=` only triggers `console.warn` and a return (:21571-21574).
+- No server path sends a token to the app. The only `#access_token=` emitter is the Google callback (auth.js:383-385), and its destination is `safeReturnTo()`, a relative same-origin path on the server origin. The magic request mints `${APP_BASE_URL}/auth/callback?token=` (auth.js:138), an https link. Nothing in the repo mints `altego://`. The web `captureFragment` is unchanged.
+- There is exactly one `appUrlOpen` listener (:21562). The only other App-plugin listener is `backButton` (:20644). Nothing reads `getLaunchUrl`. A cold-start link arrives through the same listener (Capacitor retains `appUrlOpen` until a listener attaches), so it hits the same guard. That last point comes from plugin behaviour and was not verified on a device.
+
+**Claim (2): PARTIAL.** Every mechanical claim is true. The security property PRISM inferred from them is not.
+- **Can an attacker set or refresh `ae_magic_pending`? NO.** It has one writer: `signIn()` (:21488), native-only, after the email-off early return. `signIn` has one caller: `gateSendMagicLink` (:16222), the user-submitted email form. No deep link or URL parameter reaches it. `_restoreEngineState` writes only `altego.*` keys (:16315), so the server blob cannot plant it. The test confirms it never syncs.
+- **Is it consumed before or after the exchange? BEFORE** (:21579). It is removed when read, whether or not the exchange then succeeds. That fails closed, at a cost: a network blip on the real link burns the marker, and an attacker's garbage `?token=` link burns it too, so the victim's genuine link is then refused (a one-shot sign-in DoS, P3).
+- **Race: does ANY token pass while the marker exists? YES.** `exchangeMagicToken` POSTs `{token}` alone (:21371-21375) and calls `store()` on any 200. There is no comparison against the address this device requested, and the server's verify binds to nothing on the client. **So the login-CSRF window stays open after every native sign-in request.** For most users that window is the full 20 minutes. iOS registers only the `altego` scheme, has no associated domains, and the server mints https links, so on iOS the legitimate email link opens in Safari and never reaches `appUrlOpen`. Android is the same until assetlinks.json is live for `app.altego.com`. Legitimate use therefore never consumes the marker on those devices.
+
+### [V-1] P2, native: request marker not bound to the requested address (gates the email flip)
+- **Where:** alt-ego-app.html:21488 (writer), :21577-21584 (check), :21369-21382 (`exchangeMagicToken`).
+- **What:** While the marker is fresh, any validly signed, unused magic token is exchanged and stored. Unlike web, native shows no "Sign in as X?" step, so the account switch is silent.
+- **Why it matters:** The victim asks for a sign-in link in the app. Within 20 minutes they tap an `altego://auth/callback?token=<attacker's own token>` link: a look-alike sign-in email the attacker pre-sent, a web page that triggers the scheme (Safari shows "Open in Alt. Ego?"), or, on Android, a hostile installed app firing the intent. The device is now signed into the attacker's account, and every Astra or identity answer the victim enters lands in the attacker's row, readable by the attacker. This ranks P2 rather than P1 because it needs email on, the attacker cannot see when the window opens, and the victim must tap. The planted `#access_token` it replaces needed none of those.
+- **Fix (S):** Bind the marker to the address, reject a mismatch before spending the token, and consume the marker only on a matching exchange that succeeds. The token payload is `{t:'ml', email, jti, exp}` (_tokens.js:82-83) and is client-decodable, the same way auth-callback.html already reads it.
+
+  ```js
+  // signIn(), native:
+  localStorage.setItem('ae_magic_pending', JSON.stringify({ t: Date.now(), e: String(email).trim().toLowerCase() }));
+
+  // appUrlOpen, after `token`:
+  let pend = null;
+  try { pend = JSON.parse(localStorage.getItem('ae_magic_pending') || 'null'); } catch (_e) {}
+  if (!pend || !pend.e || Date.now() - Number(pend.t) > 20 * 60 * 1000) return;   // not consumed
+  let tokEmail = null;
+  try { let s = (token.split('.')[1] || '').replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+        tokEmail = String(JSON.parse(atob(s)).email || '').toLowerCase(); } catch (_e) {}
+  if (tokEmail !== pend.e) { console.warn('[altego-auth] magic link is for a different address.'); return; } // not consumed, token not spent
+  if (await exchangeMagicToken(token, pend.e)) localStorage.removeItem('ae_magic_pending');
+
+  // exchangeMagicToken(token, expectEmail): before store()
+  if (expectEmail && String(data.user?.email || '').toLowerCase() !== expectEmail) return false;
+  ```
+
+  The payload pre-check decides only whether to spend the token. The post-check against the server's `user.email` is the authoritative one. Add a test case to native-deeplink.mjs: marker open for a@x, link for b@x, expect 0 verify calls, the marker still present, and no session. **This case is missing today. Under 4ae3915 it would sign in.**
+
+### [V-2] P3: listener accepts `?token=` on any scheme, host or path
+- **Where:** :21565-21570. `new URL(data.url).searchParams.get('token')` with no check of the scheme, host or path.
+- **Fix (XS):** Accept only `altego:` + host `auth` + path `/callback`, or `https:` + `app.altego.com` + `/auth/callback`. This is hygiene: any other URL still needs a valid token and the marker.
+
+### [W-1] P2, web (PRISM's finding): confirmed in part, mis-stated, does not gate the email flip on its own
+- **Mis-stated:** auth-callback.html does **not** auto-exchange. The page renders inert. It decodes the token's email and shows "Sign in as <full address>? Only continue if that is your email. If it is not, someone sent you their own link: close this page." (:98-99). The verify POST happens only on the button click (:109).
+- **Correct:** After that click, the page sets `altego.auth.pending` itself (:128), so the app's `captureFragment` marker check (:21359) is satisfied by the page and protects nothing on this path. The interstitial is the only control. A victim who confirms an address that is not theirs is signed into the attacker's account (login CSRF). The realistic way past the interstitial is a look-alike address.
+- **This is not new.** It is the residual that was accepted when that interstitial shipped as the fix for forwarded-magic-link fixation (ledger 2026-10-04, P1-B, "fixed"). It is dormant while email is off (no RESEND key).
+- **Rank: P2. I am not ruling it a gate on the email flip.** The interstitial is a real control, and it is the ceiling for the legitimate cross-device case: a link opened in a different browser from the one that requested it cannot carry a local marker, so binding it would break legitimate cross-device sign-in. Recommended alongside V-1, not blocking (S):
+  - (a) Web `signIn` writes the same `{t, e}` localStorage marker. auth-callback hard-refuses, with no button, when this browser holds a marker for a *different* address.
+  - (b) For the first session after a fragment sign-in, show "Signed in as X · Not you? Sign out".
+
+**Test run.** Started `PORT=3077 SERVE_STATIC=1 DATABASE_URL= node server/server.js` from the worktree at 4ae3915 and ran `node os/altego/beta-launch/native-deeplink.mjs http://localhost:3077`: **9/9 PASS, exit 0.** I stopped the server afterwards. The suite proves what it names: a planted `#access_token` is ignored, an unrequested or expired link makes 0 verify calls, a requested link signs in, the marker is consumed, and it never syncs. It does not test the mismatched-address case (V-1). guest-flow was not re-run: the 25/25 is PRISM's, and the web path is unchanged except for the native-only marker write.
+
+**Not checked:**
+- Device or simulator behaviour, including cold-start `appUrlOpen` retention on Capacitor 8.4.1.
+- Whether prod `APP_BASE_URL` is `https://app.altego.com`. If it is not, the Android App Link filter never matches.
+- Whether assetlinks.json is deployed.
+- The ledgered custom-scheme interception (2026-07-14 / 2026-09-30), which is unchanged. It matters less now that no server path puts a token on `altego://`, but the iOS scheme and the Android fallback filter are still registered.
+
+**Pins**
+1. **Native build: UNBLOCKED** from 4ae3915, with email sign-in off.
+2. **Email sign-in flip: GATED by V-1** (S) plus the mismatch test. W-1 (a)+(b) are recommended in the same change, not required.
+3. Ledger the 2026-10-02 / 2026-10-03 raw `#access_token` entries as fixed **when 4ae3915 actually ships**, not before.
+4. Non-security, for PRISM: as wired, a native iOS user cannot finish email sign-in inside the app (the link opens Safari). Making that work needs associated domains (Universal Links) for `/auth/callback`. This is moot while email is off.
