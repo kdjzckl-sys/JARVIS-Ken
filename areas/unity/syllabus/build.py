@@ -269,7 +269,7 @@ EDITIONS = {
     "classic": dict(tpl="classic.tpl.html", css="classic.css", html="classic.html",
                     pdf="Unity-Leadership-in-Action-Syllabus-Classic.pdf",
                     pages=None, max_pages=9, fill=fill_classic, preview="_classic-preview-", contact="_classic-contact.png",
-                    check="facts", weeks=CLASSIC_WEEKS,
+                    check="facts", weeks=CLASSIC_WEEKS, john="john-feedback-2026-10-22.md",
                     # Kenneth 2026-10-21: removed "Adapted from BMGT 4545 Leadership Seminar (Spring 2026,
                     # Professor Ruchin Kansal)", the only place these two numbers appeared.
                     dropped={"4545", "2026"}),
