@@ -5,10 +5,10 @@
   "description": "Read-only 24/7 cockpit. Renders the latest valid snapshot the box pushed. No write paths.",
   "scripts": {
     "preview:state": "python -I -B ../tests/make_preview_state.py",
-    "preview": "python -I -B ../tests/make_preview_state.py && next dev -p 3061",
-    "dev": "next dev -p 3061",
+    "preview": "python -I -B ../tests/make_preview_state.py && next dev -H 127.0.0.1 -p 3061",
+    "dev": "next dev -H 127.0.0.1 -p 3061",
     "build": "next build",
-    "start": "next start -p 3061",
+    "start": "next start -H 127.0.0.1 -p 3061",
     "typecheck": "tsc --noEmit",
     "test": "python -I -B -m unittest discover -s ../tests -p \"test_*.py\"",
     "test:sweep": "node --experimental-strip-types --no-warnings ../tests/anon_sweep.mts"

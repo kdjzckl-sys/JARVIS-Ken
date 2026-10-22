@@ -17,7 +17,7 @@
 .v-grid .dark .foot{margin-bottom:12px}
 .v-grid .dark .label{color:var(--on-ink-3)}
 .v-grid .cover h1{font-weight:600;font-size:72px;letter-spacing:-.04em}
-.v-grid .ask{border-left-width:6px}
+.v-grid .ask{border-left-width:6px;max-width:50em}
 .v-grid .ask p,.v-grid .close .q1{font-weight:500;font-size:22px;line-height:1.38;letter-spacing:-.01em}
 .v-grid .close h2{font-size:58px;letter-spacing:-.04em}
 

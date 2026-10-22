@@ -58,11 +58,11 @@ function Numeral({ item, fleet }: { item: NsItem | null; fleet: FleetOs | null }
     return fleet ? (
       <span className="display text-[3.25rem] font-bold leading-none">{fleet.runs}</span>
     ) : (
-      <span className="display text-[1.5rem] font-medium leading-none text-[var(--faint)]">no data</span>
+      <span className="display whitespace-nowrap text-[1.5rem] font-medium leading-none text-[var(--faint)]">no data</span>
     );
   }
   if (item.value === null) {
-    return <span className="display text-[1.5rem] font-medium leading-none text-[var(--faint)]">no measure</span>;
+    return <span className="display whitespace-nowrap text-[1.5rem] font-medium leading-none text-[var(--faint)]">no measure</span>;
   }
   return (
     <span className="display leading-none">

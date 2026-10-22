@@ -29,7 +29,8 @@ const locked = await ctx.newPage();
 await locked.goto(base + "/login", { waitUntil: "networkidle" });
 await locked.screenshot({ path: join(outDir, "cockpit-390-locked.png") });
 
-await ctx.addCookies([{ name: "__Host-cockpit", value: cookie, url: base, httpOnly: true, secure: true, sameSite: "Lax" }]);
+// CDP refuses to plant a __Host- cookie on plain-http localhost, so send it as a header.
+await ctx.setExtraHTTPHeaders({ cookie: `__Host-cockpit=${cookie}` });
 const page = await ctx.newPage();
 const errors = [];
 page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });

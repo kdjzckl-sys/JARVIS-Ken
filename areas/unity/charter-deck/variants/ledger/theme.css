@@ -46,7 +46,12 @@
 
 /* slide 5 */
 .v-ledger .cal .d{font-weight:600;font-size:29px}
-.v-ledger .cal .row.feat{background:none;box-shadow:inset 4px 0 0 var(--gold);padding-left:18px}
+.v-ledger .cal .row{padding:13px 0}
+.v-ledger .cal .row.feat{position:relative;background:none;box-shadow:none}
+.v-ledger .cal .row.feat::before{content:"";position:absolute;left:-18px;top:0;bottom:0;width:4px;background:var(--gold)}
+.v-ledger .map .q,.v-ledger .map .a{padding:13px 0}
+.v-ledger .map .q{padding-right:32px}
+.v-ledger .map .a{padding-left:32px}
 
 /* slide 6 */
 .v-ledger .gov h3{font-weight:600;font-size:30px}

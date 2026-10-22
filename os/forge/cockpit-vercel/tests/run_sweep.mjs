@@ -17,7 +17,7 @@ env.COCKPIT_ORIGIN = `http://localhost:${port}`;
 const base = `http://localhost:${port}`;
 
 const nextBin = join(web, "node_modules", "next", "dist", "bin", "next");
-const server = spawn(process.execPath, [nextBin, "start", "-p", String(port)], {
+const server = spawn(process.execPath, [nextBin, "start", "-H", "127.0.0.1", "-p", String(port)], {
   cwd: web,
   env: { ...process.env, ...env, NODE_ENV: "production", NEXT_TELEMETRY_DISABLED: "1" },
   stdio: ["ignore", "pipe", "pipe"],

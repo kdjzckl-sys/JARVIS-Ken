@@ -37,3 +37,33 @@ Kenneth asked for "true", not "accurate". That's the right bar, and we haven't m
 - **Anchor:** add an optional 15-item Big Five short form (BFI-2-XS, about a minute) after the reveal for consenting users. Check that each archetype lands where it should on Big Five profiles. This needs a privacy.html update + ultron before it ships. Staged, not built.
 
 **Decision rule:** a shortened test ships only if E-1 says ≤1pt loss in simulation **and** the first 20 real fit-check labels on the short version are no worse than on the long one.
+
+## E-1 result (2026-10-22): early stop passes; the bigger problem is real-language accuracy
+
+Run: `node os/altego/benchmark/earlystop.mjs 20 2` (bank 1) and `BANK=2 ...` (held-out bank, written blind to the engine's keyword lists). Live code (295e907), live no-birth path, 10,560 signal users per bank, 0 errors. Runs: os/altego/benchmark/runs-earlystop/.
+
+**Stopping after K quick picks (all 8 written prompts kept):**
+
+| K | Bank 1 top-1 | Held-out top-1 | Held-out: same result as full test |
+|---|---|---|---|
+| 0 | 44.9% | 20.8% | 68.9% |
+| 8 | 52.5% | 33.1% | 86.7% |
+| 12 | 53.2% | 34.2% | 91.0% |
+| 16 | 53.7% | 35.3% | 94.1% |
+| 20 (today) | 53.8% | 35.8% | 100% |
+
+**Adaptive stop** (check at 8 / 12 / 16, stop when the leader's margin ≥ θ; θ chosen on bank 1, reported on the held-out bank):
+
+| θ | Bank 1 top-1 / same-as-full / picks | Held-out top-1 / same-as-full / picks |
+|---|---|---|
+| 0.3 | 53.5% / 98.0% / 10.4 | 35.6% / 98.8% / 12.3 |
+| **0.4 (recommended)** | **53.5% / 98.8% / 11.2** | **35.7% / 99.4% / 13.2** |
+| 0.5 | 53.6% / 99.3% / 12.0 | 35.8% / 99.7% / 14.1 |
+
+**Verdict on shorter:** θ = 0.4 passes the ≤1pt rule on both banks (loss 0.3pt / 0.1pt) and gives the same result as the full test for ~99% of people, while skipping 7-9 of the 20 quick picks. Ship it as W6 ("Your read is locked in. See it now"). Caveat: quick picks are the fast part. The 8 written prompts are where the time goes, and this doesn't touch them, so the time saved is real but modest. Shadow items (8) are separate and unaffected.
+
+**Dropping a written prompt:** on bank 1 every prompt carries weight (dropping any one costs 0.9-1.6pt, over the 1pt line, so none is cut). On the held-out bank, dropping any one prompt changes nothing measurable (35.7-36.2% vs 35.8%).
+
+**The finding that matters more than length:** on language the engine wasn't built around, accuracy falls from 54% to 36% (chance 8.3%), and the written prompts barely move the result. The keyword extractor mostly recognizes its own word lists. Real people write like the held-out bank, so expect real-user accuracy nearer 36% than 54% until proven otherwise. That makes "true" a language problem, not a length problem. Two levers:
+1. **The model read** (built 10-04, `/api/archetype/read`, claude-haiku, ~$0.005 per intake, gated by ultron, OFF while keyless). It reads free text as language, not keywords. Needs Kenneth: `ARCHETYPE_READ_KEY` + a spend cap + one authorized smoke call. Measure it on the held-out bank before it renders anything.
+2. **Fit-check labels** from real finishers (zero so far): the only real truth signal, and the GTM is what produces them.

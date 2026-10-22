@@ -175,7 +175,7 @@ td:last-child,th:last-child{padding-right:0;text-align:right}
 .v-ledger .cover,.v-ledger .close{grid-template-columns:1fr;gap:18px;justify-items:center;text-align:center;align-content:center}
 .v-ledger .cover .lock,.v-ledger .close .lock{order:-1;width:190px;justify-self:center}
 .v-ledger .cover h1{font-weight:600;font-size:84px;margin-top:12px}
-.v-ledger .cover .sub{margin:12px auto 0;font-size:16.5px;max-width:44em}
+.v-ledger .cover .sub{margin:12px auto 0;font-size:16.5px;max-width:54em}
 .v-ledger .ask{margin:22px auto 0;border-left:0;border-top:1px solid var(--gold);padding:14px 0 0;max-width:46em}
 .v-ledger .ask p{font-size:23px}
 .v-ledger .close h2{font-size:56px;margin-top:8px}
@@ -206,7 +206,12 @@ td:last-child,th:last-child{padding-right:0;text-align:right}
 
 /* slide 5 */
 .v-ledger .cal .d{font-weight:600;font-size:29px}
-.v-ledger .cal .row.feat{background:none;box-shadow:inset 4px 0 0 var(--gold);padding-left:18px}
+.v-ledger .cal .row{padding:13px 0}
+.v-ledger .cal .row.feat{position:relative;background:none;box-shadow:none}
+.v-ledger .cal .row.feat::before{content:"";position:absolute;left:-18px;top:0;bottom:0;width:4px;background:var(--gold)}
+.v-ledger .map .q,.v-ledger .map .a{padding:13px 0}
+.v-ledger .map .q{padding-right:32px}
+.v-ledger .map .a{padding-left:32px}
 
 /* slide 6 */
 .v-ledger .gov h3{font-weight:600;font-size:30px}

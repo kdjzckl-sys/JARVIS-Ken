@@ -1,0 +1,396 @@
+{
+ "meta": {
+  "ran": "2026-10-22T19:48:24.900Z",
+  "bank": 2,
+  "perCell": 20,
+  "users": 10800,
+  "signalUsers": 10560,
+  "errors": 0,
+  "appRoot": "C:/Users/lionelke/Downloads/altego-wt/funnel",
+  "appCommit": "295e907",
+  "order": "items.json",
+  "checkpoints": [
+   8,
+   12,
+   16
+  ]
+ },
+ "byK": {
+  "0": {
+   "top1": {
+    "pct": 20.8,
+    "lo": 20.03,
+    "hi": 21.58,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 68.85,
+    "lo": 67.96,
+    "hi": 69.73,
+    "n": 10560
+   }
+  },
+  "4": {
+   "top1": {
+    "pct": 30.13,
+    "lo": 29.26,
+    "hi": 31.01,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 78.59,
+    "lo": 77.8,
+    "hi": 79.36,
+    "n": 10560
+   }
+  },
+  "8": {
+   "top1": {
+    "pct": 33.07,
+    "lo": 32.18,
+    "hi": 33.97,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 86.74,
+    "lo": 86.08,
+    "hi": 87.38,
+    "n": 10560
+   }
+  },
+  "12": {
+   "top1": {
+    "pct": 34.22,
+    "lo": 33.32,
+    "hi": 35.13,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 90.98,
+    "lo": 90.42,
+    "hi": 91.52,
+    "n": 10560
+   }
+  },
+  "16": {
+   "top1": {
+    "pct": 35.31,
+    "lo": 34.41,
+    "hi": 36.23,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 94.11,
+    "lo": 93.64,
+    "hi": 94.54,
+    "n": 10560
+   }
+  },
+  "20": {
+   "top1": {
+    "pct": 35.75,
+    "lo": 34.84,
+    "hi": 36.67,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 100,
+    "lo": 99.96,
+    "hi": 100,
+    "n": 10560
+   }
+  }
+ },
+ "dropPrompt": {
+  "p8: Finish honestly: “I feel most like myself when I’m ___.”": {
+   "top1": {
+    "pct": 36.16,
+    "lo": 35.24,
+    "hi": 37.08,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 92.29,
+    "lo": 91.77,
+    "hi": 92.79,
+    "n": 10560
+   }
+  },
+  "p2: Think of the last time pressure got the better of you, even a little. ": {
+   "top1": {
+    "pct": 35.79,
+    "lo": 34.88,
+    "hi": 36.71,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 92.58,
+    "lo": 92.06,
+    "hi": 93.06,
+    "n": 10560
+   }
+  },
+  "p3: What do people keep coming to you for, even when part of you wishes th": {
+   "top1": {
+    "pct": 36,
+    "lo": 35.09,
+    "hi": 36.92,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 92.56,
+    "lo": 92.04,
+    "hi": 93.04,
+    "n": 10560
+   }
+  },
+  "p4: What does it cost to be you? Think of the part nobody else seems to se": {
+   "top1": {
+    "pct": 35.72,
+    "lo": 34.81,
+    "hi": 36.64,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 92.31,
+    "lo": 91.79,
+    "hi": 92.8,
+    "n": 10560
+   }
+  },
+  "p5: Who do you privately know you are, beyond what your behavior shows?": {
+   "top1": {
+    "pct": 35.94,
+    "lo": 35.03,
+    "hi": 36.86,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 92.18,
+    "lo": 91.65,
+    "hi": 92.67,
+    "n": 10560
+   }
+  },
+  "p6: When you fail, what’s the first thing you say to yourself? The one nob": {
+   "top1": {
+    "pct": 35.81,
+    "lo": 34.91,
+    "hi": 36.73,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 92.51,
+    "lo": 91.99,
+    "hi": 93,
+    "n": 10560
+   }
+  },
+  "p7: What do you keep promising yourself you’ll start, and keep not startin": {
+   "top1": {
+    "pct": 35.94,
+    "lo": 35.03,
+    "hi": 36.86,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 92.3,
+    "lo": 91.78,
+    "hi": 92.79,
+    "n": 10560
+   }
+  },
+  "p1: Picture the version of you that the people you respect would be quietl": {
+   "top1": {
+    "pct": 35.76,
+    "lo": 34.85,
+    "hi": 36.68,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 92.26,
+    "lo": 91.74,
+    "hi": 92.76,
+    "n": 10560
+   }
+  }
+ },
+ "adaptive": [
+  {
+   "theta": 0.05,
+   "top1": {
+    "pct": 35.15,
+    "lo": 34.25,
+    "hi": 36.07,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 94.91,
+    "lo": 94.48,
+    "hi": 95.32,
+    "n": 10560
+   },
+   "avgDilemmas": 10.66
+  },
+  {
+   "theta": 0.1,
+   "top1": {
+    "pct": 35.18,
+    "lo": 34.27,
+    "hi": 36.1,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 96.01,
+    "lo": 95.62,
+    "hi": 96.37,
+    "n": 10560
+   },
+   "avgDilemmas": 10.9
+  },
+  {
+   "theta": 0.15,
+   "top1": {
+    "pct": 35.41,
+    "lo": 34.5,
+    "hi": 36.32,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 96.91,
+    "lo": 96.57,
+    "hi": 97.23,
+    "n": 10560
+   },
+   "avgDilemmas": 11.14
+  },
+  {
+   "theta": 0.2,
+   "top1": {
+    "pct": 35.61,
+    "lo": 34.7,
+    "hi": 36.52,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 97.76,
+    "lo": 97.46,
+    "hi": 98.02,
+    "n": 10560
+   },
+   "avgDilemmas": 11.45
+  },
+  {
+   "theta": 0.3,
+   "top1": {
+    "pct": 35.64,
+    "lo": 34.74,
+    "hi": 36.56,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 98.75,
+    "lo": 98.52,
+    "hi": 98.94,
+    "n": 10560
+   },
+   "avgDilemmas": 12.34
+  },
+  {
+   "theta": 0.4,
+   "top1": {
+    "pct": 35.69,
+    "lo": 34.78,
+    "hi": 36.61,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 99.36,
+    "lo": 99.18,
+    "hi": 99.49,
+    "n": 10560
+   },
+   "avgDilemmas": 13.21
+  },
+  {
+   "theta": 0.5,
+   "top1": {
+    "pct": 35.78,
+    "lo": 34.87,
+    "hi": 36.7,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 99.66,
+    "lo": 99.53,
+    "hi": 99.75,
+    "n": 10560
+   },
+   "avgDilemmas": 14.06
+  },
+  {
+   "theta": 0.6,
+   "top1": {
+    "pct": 35.79,
+    "lo": 34.88,
+    "hi": 36.71,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 99.72,
+    "lo": 99.59,
+    "hi": 99.8,
+    "n": 10560
+   },
+   "avgDilemmas": 14.77
+  },
+  {
+   "theta": 0.8,
+   "top1": {
+    "pct": 35.81,
+    "lo": 34.91,
+    "hi": 36.73,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 99.87,
+    "lo": 99.78,
+    "hi": 99.92,
+    "n": 10560
+   },
+   "avgDilemmas": 16.17
+  },
+  {
+   "theta": 1,
+   "top1": {
+    "pct": 35.8,
+    "lo": 34.89,
+    "hi": 36.71,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 99.93,
+    "lo": 99.86,
+    "hi": 99.97,
+    "n": 10560
+   },
+   "avgDilemmas": 17.13
+  },
+  {
+   "theta": 1.5,
+   "top1": {
+    "pct": 35.76,
+    "lo": 34.85,
+    "hi": 36.68,
+    "n": 10560
+   },
+   "sameAsFull": {
+    "pct": 99.98,
+    "lo": 99.93,
+    "hi": 99.99,
+    "n": 10560
+   },
+   "avgDilemmas": 18.59
+  }
+ ]
+}
