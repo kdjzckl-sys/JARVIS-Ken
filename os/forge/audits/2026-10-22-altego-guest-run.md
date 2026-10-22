@@ -108,6 +108,10 @@ Commit da79cf2 only: alt-ego-app.html (+143), index.html (3 CTA hrefs), server/r
 
 Instagram in-app guests can START now, but they still cannot SAVE in-app: Google refuses the UA and email sign-in is off in prod. "Open in browser" moves them to Safari/Chrome, which is a different storage jar, so the guest result does not follow them and they land on a fresh guest run. Expect IG-sourced `save_gate_view` with `inapp: true` to convert to `signin_complete` at about 0 until email sign-in is on (RESEND key) or a result-transfer exists. Copy nit: the note says "Instagram's built-in browser" but the regex also matches FB/TikTok/Snapchat/LinkedIn/Line.
 
+## Extra scope: ed6f6d5 rides the same push
+
+The worktree HEAD is now **ed6f6d5** ("landing: reel hook headlines via allowlisted ?h="), stacked on da79cf2, index.html +45. Kenneth's push will carry it, so it was reviewed too. **Clean.** `?h=` is length-capped (<=16), lowercased, and accepted only on an own-key match against a fixed 5-key map (`hasOwnProperty`, so `__proto__`/`constructor` fail). The raw value never reaches the DOM or an event; the lines are built with `createElement` + `textContent`; a card link (`?c=`) wins. No XSS or injection path. Its commit message says it is not browser-tested yet; that is a functional check, not a security one.
+
 ## Test runs
 
-(appended below as each run finishes)
+Local server: `PORT=3077 SERVE_STATIC=1 DATABASE_URL= node server.js` (flat-file data, no LLM key) serving the worktree at ed6f6d5.
