@@ -17,7 +17,7 @@ SHU admins can reset `lionelke@shu.edu`, and that account is the only identity t
 - **How long:** "Only on a kill condition". SHU stays the tenant until a kill condition below fires. Approvals on SHU still need the TOTP step-up (two codes: unlock, then approve), per ultron.
 
 ## Two switches only SHU IT controls (find out first, 5 minutes)
-1. **App registration.** Go to https://entra.microsoft.com > App registrations > New registration while signed in as lionelke@shu.edu. If it says you lack permission, a student can't create the bot's identity, and an Azure Bot "Single Tenant" can't be made in SHU. Stop and use an owned tenant (SETUP.md step 1).
+1. **App registration.** Go to https://entra.microsoft.com > App registrations > New registration while signed in as lionelke@shu.edu. If it says you lack permission, a student can't create the bot's identity, and an Azure Bot "Single Tenant" can't be made in SHU. Stop and ask SHU IT to enable it (Kenneth's call, 2026-10-21: no owned-tenant fallback).
 2. **Custom app upload.** In Teams, go to Apps > Manage your apps and look for "Upload an app" > "Upload a custom app". If it's missing, SHU's policy blocks sideloading, and the bot can't reach your chat. Stop. Only SHU IT can enable it.
 
 Both pass: continue. Either fails: SHU can't host the bot without IT, whatever the code says.
