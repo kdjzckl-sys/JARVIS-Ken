@@ -3,7 +3,7 @@
 // One-time passkey enrollment. Works only while COCKPIT_ENROLL_TOKEN is set and
 // COCKPIT_PASSKEY is not. Outputs the PUBLIC credential as JSON for Kenneth to
 // paste into the COCKPIT_PASSKEY env var. Nothing is stored server-side.
-// No <form>: the token is read from a bare input and sent as a request header.
+// No form element: the token is read from a bare input and sent as a request header.
 
 import { startRegistration } from "@simplewebauthn/browser";
 import { useState } from "react";

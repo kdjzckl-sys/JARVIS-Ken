@@ -122,7 +122,7 @@ def build_snapshot(cx: S.Ctx, seq: int) -> dict:
             "sections": build_sections(cx)}
 
 
-def evaluate(cx: S.Ctx, snap: dict, prev_bytes: int | None, guard=backstop.run_guard) -> tuple[str, bytes, dict]:
+def evaluate(cx: S.Ctx, snap: dict, prev_bytes: int | None, guard=None) -> tuple[str, bytes, dict]:
     """-> (error_code, payload bytes, details). error_code 'none' means pushable."""
     errs = validate.snapshot_errors(snap)
     if errs:
@@ -132,7 +132,7 @@ def evaluate(cx: S.Ctx, snap: dict, prev_bytes: int | None, guard=backstop.run_g
         return "size_exceeded", payload, {"bytes": len(payload)}
     if prev_bytes and len(payload) > JUMP_FACTOR * prev_bytes:
         return "size_jump", payload, {"bytes": len(payload), "prev_bytes": prev_bytes}
-    v = backstop.scan(payload, cx, guard=guard)
+    v = backstop.scan(payload, cx, guard=guard or backstop.run_guard)
     return v.code, payload, {"bytes": len(payload), "backstop": v.summary(), "_verdict": v}
 
 

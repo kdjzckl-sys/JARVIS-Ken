@@ -1,0 +1,47 @@
+# Send kit: card challenges into SHU networks (council v2.1)
+
+Draft-only. You send every message yourself. Plain and short on purpose: the hook-heavy versions read as AI to real people (10-17 lesson).
+
+## Your link
+1. Take your own card's archetype key from your result (one word, lowercase: sovereign, sage, warrior, creator, magician, lover, explorer, rebel, caregiver, hero, innocent, jester).
+2. Build the link for the arm you're sending:
+
+| Arm | What the message promises | Group chats | 1:1 texts |
+|---|---|---|---|
+| A: the full read | "it reads who you are and builds a plan from it" | `alt-ego.org/?c=<key>&via=kenneth-ep121` | `...&via=kenneth-ep111` |
+| B: easy start + compare | "it starts with one sentence, and at the end you compare cards with friends" | `alt-ego.org/?c=<key>&via=kenneth-ep122` | `...&via=kenneth-ep112` |
+
+Arm B does NOT promise an "early read": that screen (W5) isn't built, so the claim would be false. Both arms only say what the live app does today (first question is a one-sentence fill-in since 10-22; the card + friend link are live).
+
+The `?c=` makes the landing say "Your friend is The <Archetype>. Which one are you?". The `via` tag tells us which arm and channel each finisher came from. These count as **Asked** on the scoreboard, which is right: you asked them.
+
+**Split:** 2-3 group chats total. Alternate arms by chat (chat 1 = A, chat 2 = B, chat 3 = A). For 1:1 texts, alternate by person. Aim for 40 per arm by 10-31.
+
+## Group chat (arm A)
+> I built a test that reads who you are and turns it into a plan. I got The <Archetype>. Take it and tell me what you got, I'm curious if it's right about you. <link>
+
+## Group chat (arm B)
+> Made a thing: it starts with one sentence and ends with a card that says who you are. I got The <Archetype>. Guess my shadow side, then see yours and compare. <link>
+
+## 1:1 text (arm A)
+> Hey, I built something and want your honest take. It reads who you are from a few answers and builds a plan around it. Takes a bit, but I want to know if it gets you right. <link>
+
+## 1:1 text (arm B)
+> Hey, quick one. It starts with one sentence and ends with a card that says who you are. I got The <Archetype>, curious what you get. <link>
+
+## When someone finishes
+> What did you get? Send me your card. And if it got you wrong, tell me where.
+
+(Their card link has no `via`, so anyone THEY send it to counts as **Unasked**. That's the card loop the council's kill line reads.)
+
+## Sit-along (1 a day until 10 are logged)
+Hand them your phone on alt-ego.org. Say nothing after "take this, I want to watch where it's confusing". Watch through prompt 2. Log one line each:
+
+| Date | Who (first name) | Where they hesitated | Where they quit (or "finished") | Their exact words |
+|---|---|---|---|---|
+| | | | | |
+
+Save rows to `os/altego/csuite/interviews/sit-alongs.md` (PRISM reads them; nothing leaves the box).
+
+## Read
+`node os/altego/csuite/scoreboard.mjs` shows Asked vs Unasked and the card loop. Per-arm finishers: the CHANNELS rows for ep111/121 (A) vs ep112/122 (B). With 40 sends per arm, treat any difference under 3 finishers as noise.

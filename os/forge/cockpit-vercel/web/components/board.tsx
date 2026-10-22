@@ -1,6 +1,6 @@
 // Server components for the board. Every string shown here comes from
 // lib/labels.ts (keyed by a validated enum) or from number/time formatting.
-// React text children only: no dangerouslySetInnerHTML, no markdown.
+// React text children only: no raw-HTML injection, no markdown.
 
 import {
   AGENT_LABEL, CATEGORY_LABEL, KILL_LABEL, LANE_LABEL, LOOP_LABEL, LOOP_STATUS_LABEL, METRIC_LABEL, MODE_LABEL,
