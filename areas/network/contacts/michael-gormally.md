@@ -9,9 +9,9 @@ how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-07-28
-first_touch: ""
+first_touch: 2026-10-22
 planned_first_touch: 2026-10-26
-last_touch: ""
+last_touch: 2026-10-22
 next_touch: 2026-10-26
 priority: high
 pirate_overlap: false
@@ -33,6 +33,7 @@ headline: "From PGIM's portfolio-analyst team to the HY book"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-10-08"
 crm: st
+first_touch_mailbox: outlook
 ---
 
 # Michael Gormally
@@ -74,6 +75,7 @@ then park for two months. Burning a sitting PM is unrecoverable and he is worth
 more in 2027 than he is today.
 
 ## Touchpoints
+- 2026-10-22 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-09-30 — Currency check (daily pass): STILL-CURRENT. pgim.com bio retrieved: 'Credit Executive Director and Portfolio Manager and Trader'. Draft sends as written.
 
 - 2026-08-29 — ✅ **Seat re-verified first-party, UNCHANGED, fifth check in a row.** `pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally`, retrieved 2026-08-29: title renders **"Credit Executive Director and Portfolio Manager and Trader"** and the bio still opens **"Michael Gormally is an Executive Director and portfolio manager and trader for PGIM Credit's U.S. High Yield Bond Team."** Both verbatim, both unchanged since the 08-06/08-17/08-22/08-24 checks. Draft unaltered, still 283 ch, `Prerequisites to send: NONE`. **Still unsent — the block is Kenneth clicking send, not verification.** `next_touch` rolled 08-24 → 09-05; no other field changed. No contact.

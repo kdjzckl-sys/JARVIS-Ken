@@ -62,6 +62,10 @@ Run: `node os/altego/benchmark/earlystop.mjs 20 2` (bank 1) and `BANK=2 ...` (he
 
 **Verdict on shorter:** θ = 0.4 passes the ≤1pt rule on both banks (loss 0.3pt / 0.1pt) and gives the same result as the full test for ~99% of people, while skipping 7-9 of the 20 quick picks. Ship it as W6 ("Your read is locked in. See it now"). Caveat: quick picks are the fast part. The 8 written prompts are where the time goes, and this doesn't touch them, so the time saved is real but modest. Shadow items (8) are separate and unaffected.
 
+**Promise check** (the panel says "finishing the rest rarely changes the result", so it was checked for everyone, not just signal users). At θ = 0.4: same result as the full test for 98.8% / 99.4% of all users, and 99.2% / 100% of no-signal users (their result is the engine's default either way). Offered to 76% / 59% of all users.
+
+**Built:** W6 on Alt.-Ego- `feat/early-stop-2026-10-22` @ d028c8c (checkpoints 8/12/16, θ = 0.4, "Your read is locked in", See it now / Keep going; declining once never asks again; the probe restores every ENGINE key). Tests: early-stop.mjs 10/10, guest-flow 25/25, e2e chromium + webkit pass. Not deployed: Kenneth's call.
+
 **Dropping a written prompt:** on bank 1 every prompt carries weight (dropping any one costs 0.9-1.6pt, over the 1pt line, so none is cut). On the held-out bank, dropping any one prompt changes nothing measurable (35.7-36.2% vs 35.8%).
 
 **The finding that matters more than length:** on language the engine wasn't built around, accuracy falls from 54% to 36% (chance 8.3%), and the written prompts barely move the result. The keyword extractor mostly recognizes its own word lists. Real people write like the held-out bank, so expect real-user accuracy nearer 36% than 54% until proven otherwise. That makes "true" a language problem, not a length problem. Two levers:

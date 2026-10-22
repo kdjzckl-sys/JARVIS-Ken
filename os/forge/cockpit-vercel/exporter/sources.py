@@ -440,6 +440,10 @@ def ns_self(cx: Ctx) -> dict:
     held, total = _int(w.get("nonneg_held")), _int(w.get("n_nonneg"))
     if held is None or total is None:
         return item
+    # A week with no check-in rows is UNKNOWN in nonneg.py, not 0/6 missed
+    # (ultron 10-22 P3-2b). No evidence crosses as null.
+    if not _int(w.get("known_slots")):
+        return item
     item.update(value=held, target=total, source_ts=iso(src))
     return item
 
@@ -577,7 +581,9 @@ def _approval_queue(cx: Ctx) -> Optional[list[dict]]:
                 created = None
             pending[lane].append(created)
     out = []
-    for lane in LANE_ENUM:
+    # Only lanes whose approvals pass through cc. cold-email's do not, so it is
+    # omitted rather than reported as "0 pending" (ultron 10-22 P3-2a).
+    for lane in (ln for ln in LANE_ENUM if ln in CC_LANES):
         ages = [c for c in pending[lane] if c is not None]
         oldest = None
         if ages:
@@ -751,13 +757,27 @@ def _auctus_lane(cx: Ctx, today_utc: str) -> Optional[dict]:
             "last_action_ts": iso(last) if last else None, "kill_condition_tripped": None}
 
 
+def cc_child_state_env(cc_state: Path) -> dict[str, str]:
+    """JARVIS_CC_STATE for the cc child, ONLY when it is not the default dir.
+
+    cc treats any set override as a scratch run and verifies the ledger against
+    <state>/anchors instead of the pushed repo anchors (ultron 10-22 P2-1). The
+    real cockpit must see exactly what real enforcement sees, so on the default
+    path the variable is left unset."""
+    lad = os.environ.get("LOCALAPPDATA", "")
+    default = (Path(lad) / "jarvis" / "command-channel") if lad else None
+    if default is not None and Path(cc_state).resolve() == default.resolve():
+        return {}
+    return {"JARVIS_CC_STATE": str(cc_state)}
+
+
 def cc_lane_status(cc_state: Path) -> list[dict]:
     """`cc.py lane status` in a child process: the authoritative kill/enable/cap
     logic, without that code (or its step-up key) running inside the exporter."""
     cc = CODE_REPO / "os" / "forge" / "command-channel" / "cc.py"
     env = {k: v for k, v in os.environ.items() if k in ("SYSTEMROOT", "PATH", "LOCALAPPDATA", "USERPROFILE",
                                                          "APPDATA", "TEMP", "TMP", "HOME")}
-    env["JARVIS_CC_STATE"] = str(cc_state)
+    env.update(cc_child_state_env(cc_state))
     r = subprocess.run([sys.executable, "-I", "-B", str(cc), "lane", "status"], capture_output=True,
                        timeout=60, env=env, cwd=str(cc.parent))
     if r.returncode != 0:

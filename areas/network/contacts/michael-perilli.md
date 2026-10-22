@@ -9,9 +9,9 @@ how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-09-04
-first_touch: ""
+first_touch: 2026-10-22
 planned_first_touch: 2026-10-21
-last_touch: ""
+last_touch: 2026-10-22
 next_touch: 2026-10-21
 priority: high
 pirate_overlap: false
@@ -34,6 +34,7 @@ headline: "TCNJ accounting to a MacKay Shields muni book"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
 crm: st
+first_touch_mailbox: outlook
 ---
 
 # Michael Perilli, CFA
@@ -141,6 +142,7 @@ thing he said. The conversion is a 15-minute call in a named week, asked in the
 
 ## Touchpoints
 
+- 2026-10-22 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-09-04 — Sourced by extro from his first-party NYLIM profile page. All five gate fields pass; title is "Managing Director" on the page (a search snippet said "Director" — discarded). LinkedIn note written, 273 characters by `len()`, staged 2026-09-18, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 0. First.Last@mackayshields.com confirmed (Young.Lee@, Dohyun.cha@; 2020, 2023 filings).
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-18 -> 2026-10-21. Gate: REWRITE (HELD: md call ask). Nothing sent.

@@ -2,7 +2,9 @@
 // The browser sends the ceremony response in a request HEADER, not the URL, so
 // it never lands in request logs; a custom header also forces a CORS preflight
 // on any cross-origin attempt. Every verify also requires Sec-Fetch-Site:
-// same-origin and the single-use, 5-minute, HMAC-signed challenge cookie.
+// same-origin and the 5-minute, HMAC-signed challenge cookie. It is single-use by the client only:
+// nothing server-side records it as spent, so a captured cookie+assertion pair replays for up to
+// 5 minutes. Accepted (ultron 10-22 P3-1): whoever can capture both can take the session cookie anyway.
 //
 // One passkey, Kenneth only. No credential database: the enrolled credential
 // lives in the COCKPIT_PASSKEY env var, so the store stays read-only. The

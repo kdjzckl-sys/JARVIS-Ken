@@ -17,6 +17,7 @@ priority: medium
 pirate_overlap: false
 email: ""
 email_pattern: "ltabb@bloomberg.net"
+email_bounced: "2026-10-22 SHU send, 550 5.0.350 / 5.1.0 Address rejected by mgnj4.bloomberg.net"
 email_pattern_basis: "bloomberg intelligence published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/larrytabb/"
 phone: ""

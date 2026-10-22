@@ -9,9 +9,9 @@ how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-09-16
-first_touch: ""
+first_touch: 2026-10-22
 planned_first_touch: 2027-05-12
-last_touch: ""
+last_touch: 2026-10-22
 next_touch: 2027-05-12
 priority: high
 pirate_overlap: false
@@ -32,6 +32,7 @@ source_urls:
 headline: "Siena, First Albany, C.L. King - the whole career in one region"
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
+first_touch_mailbox: outlook
 ---
 
 # Laurie McMullen
@@ -120,6 +121,7 @@ did **not** move it unilaterally. See `ishan-deshpande.md` for the full
 statement of the problem; it is one decision covering both files.
 
 ## Touchpoints
+- 2026-10-22 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-09-16 — Sourced from C.L. King's own team page. Nothing sent.
 
 ## Notes

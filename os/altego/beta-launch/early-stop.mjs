@@ -70,7 +70,9 @@ try {
     const r = await page.evaluate(() => [7, 9, 10, 20].map(k => _earlyStopReady(k)));
     ok('never offered off-checkpoint (7, 9, 10, 20)', r.every(x => x === false), JSON.stringify(r));
   }
-  // An arbitrary-answer user with neutral text: usually NOT offered (margin below 0.4).
+  // A no-signal user (neutral text, arbitrary picks) CAN be offered: the engine's default pick
+  // gives a big margin. The panel's promise is that the RESULT won't change, so check exactly
+  // that: the pick at 8 equals the pick after all 20 (sim: 99.2% / 100% for no-signal users).
   {
     const page = await (await browser.newContext()).newPage();
     await page.goto(base + '/app', { waitUntil: 'networkidle' });
@@ -79,11 +81,14 @@ try {
       const P = await ENGINE.loadPhilosophy();
       goToIntake();
       ENGINE.PHASE2_PROMPTS.forEach((pr, i) => ENGINE.captureAnswer(pr.id, neutral[i % neutral.length]));
-      const answers = {}; P.items.slice(0, 8).forEach((it, i) => { answers[it.id] = it.options[i % it.options.length].id; });
-      state.phil = { active: true, index: 8, answers };
-      return { margin: _probeMargin(answers), ready: _earlyStopReady(8) };
+      const all = {}; P.items.forEach((it, i) => { all[it.id] = it.options[i % it.options.length].id; });
+      const first8 = {}; P.items.slice(0, 8).forEach(it => { first8[it.id] = all[it.id]; });
+      const pick = a => { ENGINE.commitPhilosophy(a); return ENGINE.runScoringPipeline().scoreCard.selectedPrimary; };
+      state.phil = { active: true, index: 8, answers: first8 };
+      const ready = _earlyStopReady(8);
+      return { ready, early: pick(first8), full: pick(all) };
     }, BANK.NEUTRAL);
-    ok('no-signal user: not offered', r.ready === false, `margin ${r.margin.toFixed(3)}`);
+    ok('no-signal user: if offered, the early result equals the full-test result', !r.ready || r.early === r.full, JSON.stringify(r));
   }
 } finally { await browser.close(); }
 const failed = results.filter(x => !x).length;

@@ -9,9 +9,9 @@ how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-08-11
-first_touch: ""
+first_touch: 2026-10-22
 planned_first_touch: ""
-last_touch: ""
+last_touch: 2026-10-22
 next_touch: ""
 priority: medium
 pirate_overlap: false
@@ -33,6 +33,7 @@ source_urls:
 headline: "The CFA that went to Brookings instead"
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
+first_touch_mailbox: outlook
 ---
 
 # Mitchell Barnes
@@ -95,6 +96,7 @@ students do not.
 
 ## Touchpoints
 
+- 2026-10-22 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-08-11 — Sourced by extro from his first-party Conference Board bio page. All five gate fields pass. **Entered GATED on one-door collision with `yelena-shulyatyeva.md`; no draft written.** No contact made.
 ## Draft - first touch (personalized batch, 2026-09-22)
 

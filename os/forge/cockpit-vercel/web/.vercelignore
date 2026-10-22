@@ -1,0 +1,15 @@
+# Allowlist (ultron 10-22 P1-1). The upload is ONLY what the build needs.
+# Never .env*.local, .preview-state*, .next, node_modules or tsbuildinfo.
+/*
+!/app
+!/components
+!/lib
+!/public
+!/middleware.ts
+!/next.config.ts
+!/next-env.d.ts
+!/package.json
+!/package-lock.json
+!/postcss.config.js
+!/tailwind.config.ts
+!/tsconfig.json

@@ -9,9 +9,9 @@ how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-09-08
-first_touch: ""
+first_touch: 2026-10-22
 planned_first_touch: 2026-10-23
-last_touch: ""
+last_touch: 2026-10-22
 next_touch: 2026-10-23
 priority: high
 pirate_overlap: false
@@ -34,6 +34,7 @@ headline: "Mester on Fed frameworks, and the front end"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
 crm: st
+first_touch_mailbox: outlook
 ---
 
 # Matthew Raskin
@@ -168,6 +169,7 @@ like a pretext.
 
 ## Touchpoints
 
+- 2026-10-22 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-09-08 — Sourced by extro from Deutsche Bank Research's Expert Voices page; the page was fetched directly and the title and episode name read verbatim rather than taken from a relay. The relay had carried a shortened episode title ("A conversation with Loretta Mester") — the actual printed title adds "on the Fed's inflation frameworks", which is the half the draft's question is built on. All five gate fields pass. Channel resolved to LinkedIn; no personal email published, none constructed. Draft staged 2026-10-23. No contact made.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-10-23 -> 2026-10-23. Gate: REWRITE (HELD: md call ask). Nothing sent.
 

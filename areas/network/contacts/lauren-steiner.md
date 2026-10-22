@@ -17,6 +17,7 @@ priority: high
 pirate_overlap: false
 email: ""
 email_pattern: "lauren.steiner@us.hsbc.com"
+email_bounced: "2026-10-22 SHU send, 550 5.1.1 User Unknown (pphosted.com)"
 email_pattern_basis: "hsbc published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: ""
 phone: ""

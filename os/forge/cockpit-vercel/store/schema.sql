@@ -15,7 +15,8 @@ create schema if not exists cockpit;
 set local search_path = cockpit;
 
 create table cockpit.snapshots (
-  seq          bigint      primary key check (seq > 0),
+  -- upper bound = the JSON schema's; a huge seq cannot wedge the store (ultron 10-22 P3-3)
+  seq          bigint      primary key check (seq > 0 and seq <= 9007199254740991),
   generated_at timestamptz not null,
   body         jsonb       not null,
   written_at   timestamptz not null default now(),
@@ -28,7 +29,7 @@ create table cockpit.snapshots (
 );
 
 create table cockpit.heartbeats (
-  seq          bigint      primary key check (seq > 0),
+  seq          bigint      primary key check (seq > 0 and seq <= 9007199254740991),
   generated_at timestamptz not null,
   export_ok    boolean     not null,
   error_code   text        not null check (error_code in (

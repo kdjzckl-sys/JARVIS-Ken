@@ -20,9 +20,21 @@ session cookie from `web/.env.development.local` (the screenshot script does thi
 
 1. Neon console: create a NEW project (for example `cockpit`), Postgres 16+, the region nearest Vercel.
 2. SQL editor, as `neondb_owner`: run `store/schema.sql`.
-3. Branch, then Roles, then New role: create `cockpit_writer` and `cockpit_reader`. Copy each generated
-   connection string once. Do not paste either one into chat, `setx`, or any file in the repo.
-4. SQL editor: run `store/roles.sql`, then the verify block at its end. Every line must match its comment.
+3. **Do NOT create roles in the console** (Neon puts console-created roles in `neon_superuser`; ultron
+   10-22 P1-2). Generate two passwords locally:
+   `python -c "import secrets; print(secrets.token_urlsafe(32))"` (twice).
+4. SQL editor: paste `store/roles.sql`, replace `<generated-writer>` / `<generated-reader>` with the two
+   passwords **in the editor only**, run it, then clear the editor.
+5. Run the three VERIFY blocks at the end of `roles.sql`:
+   - membership query: **zero rows**;
+   - every grant line matches its comment;
+   - the live negative tests, connected as each role, all end in `permission denied` /
+     `read-only transaction`.
+   **If any check fails: stop.** Drop both roles, recreate them from `roles.sql`, re-verify. Do not store
+   the writer URL, run the exporter or set `COCKPIT_READER_URL` until every check refuses as written.
+6. Build each connection string by hand from the project's **pooled** host:
+   `postgresql://cockpit_writer:<pw>@<pooler-host>/neondb?sslmode=require` (same for `cockpit_reader`).
+   Do not paste either one into chat, `setx`, or any file in the repo.
 
 ## 2. Box: writer credential and tasks
 
@@ -39,8 +51,17 @@ The tasks run as you, only while you are logged on, with no elevation. Run log:
 
 ## 3. Vercel project
 
-1. New project from this repo. Root Directory: `os/forge/cockpit-vercel/web`. Framework: Next.js. Its own
-   project, preferably not in the `alt-ego` team that holds `auctus-portal`.
+**Never connect a Git repository** (ultron 10-22 P1-1). Git integration clones the WHOLE private JARVIS
+repo (deals.json, the suppression list, contact files, compass.md, memory.md) into Vercel's build
+infrastructure on every push, and the auto-commit hook would make every agent edit an ungated production
+deploy. Root Directory scopes the build, not the clone. Deploy only by CLI upload from `web/`, which
+`web/.vercelignore` restricts to the build's own files.
+
+1. One time, from `os/forge/cockpit-vercel/web`, logged in as yourself (`vercel login`, NOT a `VERCEL_TOKEN`):
+   `vercel link --project cockpit`. When it asks, **do not** connect a Git repository. Its own project,
+   preferably not in the `alt-ego` team that holds `auctus-portal`.
+   Then in the project's Settings, then Git: confirm **no repository is connected**. If one was connected
+   by accident, disconnect it AND uninstall or rescope the Vercel GitHub App in GitHub settings.
 2. Settings, then Deployment Protection: Vercel Authentication ON for previews.
 3. Environment variables. Mark every one **Sensitive** and **Production only**:
 
@@ -53,7 +74,12 @@ The tasks run as you, only while you are logged on, with no elevation. Run log:
 | `COCKPIT_ORIGIN` | `https://` plus that hostname, no trailing slash |
 | `COCKPIT_ENROLL_TOKEN` | `python -c "import secrets; print(secrets.token_urlsafe(32))"` (temporary) |
 
-4. Deploy. Every route serves 503 until the auth variables are valid (fail closed).
+4. Deploy. **Step 0 of every deploy:** the Python suite from §0 is green (that suite includes the
+   no-write-paths grep; ultron 10-22 P3-5). Then, from `web/`:
+   `vercel deploy --prod --debug` the FIRST time, and read the upload list: it must contain only
+   `app/ components/ lib/ public/` and the config files in `.vercelignore`, never `.env*`,
+   `.preview-state*`, `.next` or `node_modules`. If anything else is listed, stop. Later deploys:
+   `vercel deploy --prod`. Every route serves 503 until the auth variables are valid (fail closed).
 
 ## 4. Passkey enrollment (once)
 
