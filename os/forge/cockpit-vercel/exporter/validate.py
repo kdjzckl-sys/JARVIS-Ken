@@ -46,7 +46,10 @@ def _type_ok(t: str, v: Any) -> bool:
     if t == "null":
         return v is None
     if t == "integer":
-        return isinstance(v, int) and not isinstance(v, bool)
+        # JSON Schema (and JS) treat 1.0 as an integer; match the web validator.
+        if isinstance(v, bool):
+            return False
+        return isinstance(v, int) or (isinstance(v, float) and math.isfinite(v) and v.is_integer())
     if t == "number":
         if isinstance(v, bool):
             return False
@@ -113,7 +116,12 @@ class Validator:
         if isinstance(v, str) and "pattern" in s:
             rx = self._rx.get(s["pattern"])
             if rx is None:
-                rx = self._rx[s["pattern"]] = re.compile(s["pattern"])
+                src = s["pattern"]
+                # JS `$` (no m flag) matches only at the very end; Python's also
+                # matches before a trailing newline. Use \Z so both agree.
+                if src.endswith("$") and not src.endswith("\\$"):
+                    src = src[:-1] + "\\Z"
+                rx = self._rx[s["pattern"]] = re.compile(src)
             if not rx.search(v):
                 out.append(f"{path}: does not match pattern")
         if _type_ok("number", v) and not isinstance(v, bool):
