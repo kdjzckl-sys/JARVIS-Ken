@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Signal board. Railway signal aspects on a night-ink ground: the state field is
+   the aspect (clear / caution / danger), everything below it is quiet type. */
+:root {
+  --ground: #131726;
+  --ground-2: #191e30;
+  --ink: #ece8de;
+  --mute: #8f95ab;
+  --faint: #5d6380;
+  --rule: #262c42;
+
+  --clear: #1c4a42;
+  --clear-ink: #e2f2ea;
+  --caution: #d6921f;
+  --caution-ink: #1d1404;
+  --danger: #a8261d;
+  --danger-ink: #fdeeea;
+
+  --tick-ok: #6fb59d;
+  --tick-fail: #f0654f;
+  --tick-none: #262c42;
+
+  --cat-class: #8a94c9;
+  --cat-work: #b9a27a;
+  --cat-call: #7fb2c9;
+  --cat-personal: #8fbf9f;
+  --cat-other: #6b7189;
+
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--ground);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-text), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: tabular-nums;
+}
+
+.display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.aspect-calm { background: var(--clear); color: var(--clear-ink); }
+.aspect-amber { background: var(--caution); color: var(--caution-ink); }
+.aspect-red { background: var(--danger); color: var(--danger-ink); }
+
+.conflict {
+  background-image: repeating-linear-gradient(135deg, var(--tick-fail) 0 3px, transparent 3px 6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
