@@ -1,5 +1,13 @@
 # Queued: ultron short re-gates (held for RAM, 2026-10-21)
 
+## QUEUE ORDER, 2026-10-22 ~12:20 ET (after the reboot; nothing in flight; free RAM 160-550 MB)
+Dispatch ONE seat at a time, only at ≥1.8 GB free (`python bin/agents/fleet.py`). Each run is narrow, and it writes its ruling before any extras.
+1. **P0: ultron gate on the Alt. Ego guest run** (os/altego/routed/2026-10-22-guest-run-gate.md; commit da79cf2 on feat/funnel-friction-2026-10-21, worktree C:/Users/lionelke/Downloads/altego-wt/funnel). It is P0 because the live Google-only gate blocks all Instagram in-app traffic, and Kenneth's first founder reel posts 10-22. Run browser tests ONE AT A TIME. The verdict goes to PRISM. Kenneth deploys.
+2. **ultron: Teams TotpGate lock only** (717b5071). It has never written a ruling, and the Teams install waits on it.
+3. **VC council seats, one at a time:** andreessen, graham, hoffman, chen, gurley (r1-thiel exists). Then tally with `--council <run>/council.json`, then the verdict.
+4. **ultron:** command-channel Phase A fix pass (538f3dc8); TORQUE RG2-1..6; probe_live RV-7 (89e7aaec). Each a separate small run.
+5. **FRIDAY:** stark scopes the recap.json seam first (os/auctus/routed/2026-10-21-friday-web-vercel.md).
+
 Free RAM was 648 MB when these came due. A seat stalls under ~1.5 GB (MEMORY 10-12), so ANVIL holds dispatch until free RAM is ≥ 1.5 GB. One ultron run covers all three; each is a short diff read.
 
 1. **remote-floor/probe_live.py re-pin** (ultron RV-1..RV-4 landed). New sha256 534fd87184acce07eb04181103ec319b292f2fc8662798bc0d334eaaadede7f2. Tests 38 OK, mutants 42/42. MANIFEST/apply unchanged. See os/forge/remote-floor/REPORT.md "Re-verify follow-up". This is Kenneth's gate before Funnel, so the go-live checklist waits on this re-pin.
