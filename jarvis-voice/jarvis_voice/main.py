@@ -34,6 +34,7 @@ from .speaker import Speaker
 from .status_bus import get_bus
 from .subagent_client import AgentConfig as _AgentCfg, SubagentClient
 from .sms_channel import build_from_env as _build_sms
+from .teams_channel import build_from_env as _build_teams
 from .email_channel import build_from_env as _build_email
 from .http_channel import build_from_config as _build_http
 from .agent_bus import AgentBusWatcher
@@ -442,6 +443,30 @@ def _write_pid_file() -> Path:
     return pid_path
 
 
+_TEAMS_SECRET_VARS = (
+    "JARVIS_TEAMS_APP_ID", "JARVIS_TEAMS_APP_PASSWORD",
+    "JARVIS_TEAMS_ACCEPT_REFUSED_TENANT", "JARVIS_TEAMS_TOTP_SEED",
+)
+
+
+def _pop_teams_secrets(cfg) -> list:
+    """Remove the Teams secrets from os.environ unless the Teams channel is
+    enabled (it pops them itself when it builds). Returns the names removed."""
+    teams_cfg = getattr(cfg, "teams", None)
+    if getattr(teams_cfg, "enabled", False):
+        return []
+    names = set(_TEAMS_SECRET_VARS)
+    for attr in ("app_id_env", "app_password_env"):
+        name = getattr(teams_cfg, attr, None)
+        if isinstance(name, str) and name:
+            names.add(name)
+    removed = []
+    for name in sorted(names):
+        if os.environ.pop(name, None) is not None:
+            removed.append(name)
+    return removed
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(
         description="jarvis-voice: wake-word → orchestrator → voice-out"
@@ -488,6 +513,8 @@ def main() -> int:
         log.info("python-dotenv not installed; relying on system env vars.")
 
     cfg = load_config(args.config)
+    # Teams secrets never stay in os.environ unless the Teams channel consumes them.
+    _pop_teams_secrets(cfg)
     if not cfg.vault_path.is_dir():
         log.warning(
             "vault_path does not exist yet: %s. Writes and reads will be sparse.",
@@ -635,6 +662,24 @@ def main() -> int:
             allow_insecure_no_token=cfg.http.allow_insecure_no_token,
         )
 
+    # Teams text channel: Bot Framework webhook on a loopback listener. Tailscale
+    # Funnel (:8443, one path) is the only thing that reaches it. Only spawned if
+    # enabled AND the bot app id + password are in env; the channel itself
+    # refuses to start without a tenant, an allowlist, or on a non-loopback host.
+    teams_channel = None
+    if cfg.teams.enabled and orchestrator is not None:
+        teams_channel = _build_teams(
+            cfg.teams.app_id_env,
+            cfg.teams.app_password_env,
+            cfg.teams.tenant_id,
+            list(cfg.teams.allowed_aad_object_ids),
+            orchestrator,
+            service_url_hosts=list(cfg.teams.service_url_hosts),
+            host=cfg.teams.host,
+            port=cfg.teams.port,
+            path=cfg.teams.path,
+        )
+
     if args.once:
         log.info("--once mode: speaking a single briefing then exiting.")
         text = build_briefing(cfg.vault_path, cfg.briefing)
@@ -699,6 +744,8 @@ def main() -> int:
         email_channel.start()
     if http_channel is not None:
         http_channel.start()
+    if teams_channel is not None:
+        teams_channel.start()
     log.info(
         "All daemons running. Say '%s' to wake. Voice commands: morning brief, "
         "resume <area>, decide <topic>, coach me, stop.",
@@ -729,6 +776,8 @@ def main() -> int:
             email_channel.stop()
         if http_channel is not None:
             http_channel.stop()
+        if teams_channel is not None:
+            teams_channel.stop()
         speaker.shutdown()
         if aec is not None:
             aec.close()

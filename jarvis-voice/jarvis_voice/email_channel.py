@@ -265,7 +265,7 @@ class EmailChannel:
         def work() -> None:
             try:
                 result = self.orchestrator.handle(
-                    body, channel="text", text_responder=responder,
+                    body, channel="email", text_responder=responder,
                 )
             except Exception:
                 log.exception("Orchestrator failed on email message.")

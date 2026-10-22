@@ -293,7 +293,7 @@ class SmsChannel:
         def work() -> None:
             try:
                 result = self.orchestrator.handle(
-                    body, channel="text", text_responder=responder,
+                    body, channel="sms", text_responder=responder,
                 )
             except Exception:
                 log.exception("Orchestrator failed on SMS message.")

@@ -199,6 +199,42 @@ class HttpSettings:
 
 
 @dataclass(frozen=True)
+class TeamsSettings:
+    """Microsoft Teams text channel (Bot Framework): reach JARVIS from Teams.
+
+    Disabled by default. The listener binds 127.0.0.1 only; Tailscale Funnel on
+    :8443 forwards one path to it. The bot's app id and password live in env
+    (jarvis-voice/.env), never in config.yaml. The channel refuses to start
+    without tenant_id, at least one allowed AAD object id, and a loopback host.
+    Setup: os/forge/teams-front-door/SETUP.md.
+    """
+    enabled: bool
+    app_id_env: str                          # env var holding the bot's Entra app (client) id
+    app_password_env: str                    # env var holding the bot's client secret
+    tenant_id: str                           # tenant GUID (single-tenant bot)
+    allowed_aad_object_ids: tuple[str, ...]  # Entra object ids allowed to talk to JARVIS
+    service_url_hosts: tuple[str, ...]       # exact hosts the bot token may be sent to
+    host: str                                # bind host: loopback only
+    port: int                                # bind port (Funnel :8443 forwards here)
+    path: str                                # the one path that answers
+
+
+_TEAMS_DEFAULT_HOSTS: tuple[str, ...] = ("smba.trafficmanager.net",)
+
+_TEAMS_DISABLED = TeamsSettings(
+    enabled=False,
+    app_id_env="JARVIS_TEAMS_APP_ID",
+    app_password_env="JARVIS_TEAMS_APP_PASSWORD",
+    tenant_id="",
+    allowed_aad_object_ids=(),
+    service_url_hosts=_TEAMS_DEFAULT_HOSTS,
+    host="127.0.0.1",
+    port=8771,
+    path="/api/teams",
+)
+
+
+@dataclass(frozen=True)
 class Config:
     vault_path: Path
     wake_word: WakeWordConfig
@@ -216,6 +252,7 @@ class Config:
     email: EmailSettings
     http: HttpSettings
     aec: AecSettings
+    teams: TeamsSettings = _TEAMS_DISABLED
 
 
 def load_config(path: Path | str) -> Config:
@@ -322,6 +359,7 @@ def load_config(path: Path | str) -> Config:
         email=_parse_email(raw.get("email", {})),
         http=_parse_http(raw.get("http", {})),
         aec=_parse_aec(raw.get("aec", {})),
+        teams=_parse_teams(raw.get("teams", {})),
     )
 
 
@@ -492,4 +530,29 @@ def _parse_http(raw: dict) -> HttpSettings:
         host=str(raw.get("host", "127.0.0.1")),
         port=int(raw.get("port", 8765)),
         allow_insecure_no_token=bool(raw.get("allow_insecure_no_token", False)),
+    )
+
+
+def _teams_str_tuple(v: object) -> tuple[str, ...]:
+    if not isinstance(v, (list, tuple)):
+        return ()
+    return tuple(str(x).strip() for x in v if x is not None and str(x).strip())
+
+
+def _parse_teams(raw: dict) -> TeamsSettings:
+    raw = raw or {}
+    hosts_raw = raw.get("service_url_hosts")
+    return TeamsSettings(
+        enabled=bool(raw.get("enabled", False)),
+        app_id_env=str(raw.get("app_id_env", "JARVIS_TEAMS_APP_ID")),
+        app_password_env=str(raw.get("app_password_env", "JARVIS_TEAMS_APP_PASSWORD")),
+        tenant_id=str(raw.get("tenant_id", "") or "").strip(),
+        allowed_aad_object_ids=_teams_str_tuple(raw.get("allowed_aad_object_ids")),
+        # Absent -> the one default host. Present (even empty) -> exactly what
+        # was written; an empty list makes the channel refuse to start.
+        service_url_hosts=(_TEAMS_DEFAULT_HOSTS if hosts_raw is None
+                           else _teams_str_tuple(hosts_raw)),
+        host=str(raw.get("host", "127.0.0.1")),
+        port=int(raw.get("port", 8771)),
+        path=str(raw.get("path", "/api/teams") or "/api/teams"),
     )

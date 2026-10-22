@@ -103,6 +103,48 @@ _AGENT_VOICE = {
 # runaway @handoff loop at 3 total dispatches.
 _MAX_HANDOFF_HOPS = 2
 
+# Remote-channel capability floor (Teams P1-1, ultron 2026-10-21). A message that
+# arrives from outside the box (Teams via Funnel, SMS, email) is authenticated as
+# Kenneth's account, but a phished or admin-reset account must not equal a shell
+# on the box. FAIL CLOSED: only these channel names are local; any other name,
+# including a typo or a channel nobody classified yet, gets the remote floor.
+_LOCAL_CHANNELS = frozenset({"voice", "text"})
+# Remote dispatch is an AVAILABILITY allowlist first (--tools + --strict-mcp-config:
+# the session holds exactly these built-ins and zero MCP servers, so tools a CLI
+# upgrade adds are absent, not merely unapproved), then a permission allowlist,
+# then a deny list as a second wall. Verified live by ultron 2026-10-21 (probe D).
+_REMOTE_BUILTIN_TOOLS = "Read,Grep,Glob,WebSearch"
+_REMOTE_AGENT_TOOLS = "Read Grep Glob WebSearch"
+_REMOTE_DENY = (
+    "Bash", "PowerShell", "WebFetch", "Write", "Edit", "NotebookEdit", "Agent",
+    "SendMessage", "ListAgents", "RemoteTrigger", "CronCreate", "CronDelete",
+    "Skill", "Workflow", "Monitor", "PushNotification", "ScheduleWakeup",
+    "Read(**/.env)", "Read(**/.env.*)", "Read(**/*.p8)", "Read(**/secrets.toml)",
+    "Read(**/*.pem)", "Read(**/*.key)", "Read(**/id_rsa*)", "Read(**/id_ed25519*)",
+    "Read(//c/**/.env)", "Read(//c/**/.env.*)",
+    "Read(//c/Users/lionelke/AppData/Local/hermes/**)",
+    "Read(//c/Users/lionelke/.claude/.credentials.json)",
+    "Read(~/.claude/.credentials.json)", "Read(~/.ssh/**)",
+    "mcp__playwright", "mcp__claude-in-chrome", "mcp__claude_ai_Gmail",
+    "mcp__claude_ai_Microsoft_365", "mcp__claude_ai_Google_Drive",
+    "mcp__claude_ai_Google_Calendar", "mcp__calendar", "mcp__linkedin",
+    "mcp__instagram", "mcp__vercel", "mcp__neon", "mcp__supabase",
+    "mcp__claude_ai_Supabase", "mcp__calendly", "mcp__stripe",
+    "mcp__claude_ai_Canva", "mcp__claude_ai_Notion", "mcp__claude_ai_Higgsfield",
+    "mcp__jarvis", "mcp__claude_ai_Adobe_for_creativity", "mcp__claude_ai_Claude_Docs",
+    "mcp__claude_ai_Spotify",
+)
+_LOCAL_ONLY_REPLY = "That one is local-only. Do it from the box."
+# Remote captures are quarantined: quoted, one line, and in a file that no agent
+# processes automatically (inbox.md is read daily by an unattended agent with a
+# shell, so remote text there is store-and-forward injection; ultron P1-C).
+_REMOTE_CAPTURE_PATH = "inbox/remote-captures.md"
+
+
+def _is_remote(channel: str) -> bool:
+    """True for every channel that is not explicitly local (fail closed)."""
+    return channel not in _LOCAL_CHANNELS
+
 # Natural-language wrappers around an agent codename, e.g.
 #   "ask mercedes to research X"     -> dispatch(mercedes, "research X")
 #   "have aston draft a LinkedIn ..." -> dispatch(aston, "draft a LinkedIn ...")
@@ -370,13 +412,27 @@ class Orchestrator:
         """
         utterance = utterance.strip()
         self._current_channel = channel
-        self._maybe_prime_auto_brief()
-        self._bus.update(main="thinking", last_utterance=utterance)
-        log.info("orchestrator <- %r (channel=%s)", utterance[:120], channel)
+        remote = _is_remote(channel)
+        # The unrequested first-of-day brief never rides a remote reply (it would
+        # paste the whole brief into a third party's retention; ultron P2-2).
+        if not remote:
+            self._maybe_prime_auto_brief()
+        if remote:
+            # Remote message text never lands in the status bus or jarvis.log.
+            self._bus.update(main="thinking", last_utterance=f"[{channel}: {len(utterance)} chars]")
+            log.info("orchestrator <- (%d chars) (channel=%s)", len(utterance), channel)
+        else:
+            self._bus.update(main="thinking", last_utterance=utterance)
+            log.info("orchestrator <- %r (channel=%s)", utterance[:120], channel)
 
         try:
             # In converse mode every utterance is a turn answer, not a fresh intent.
             if self._converse is not None:
+                if remote:
+                    # An open voice session must not swallow a remote message.
+                    return self._finalize(OrchestratorResult(
+                        "noop", "A voice session is open on the box. Try again after it ends.", {},
+                    ))
                 return self._finalize(self._handle_converse_turn(utterance))
 
             # Voice-out intents (morning brief / resume / decide / coach / stop)
@@ -386,7 +442,9 @@ class Orchestrator:
                 return self._finalize(vo)
 
             # Stage 1 — keyword fast-path
-            fast = self._keyword_path(utterance, text_responder=text_responder)
+            fast = self._keyword_path(
+                utterance, channel=channel, text_responder=text_responder,
+            )
             if fast is not None:
                 return self._finalize(fast)
 
@@ -413,12 +471,12 @@ class Orchestrator:
                         "Intent classifier unavailable (%s); capturing without routing.",
                         type(e).__name__,
                     )
-                    return self._finalize(self._degraded_capture(utterance, e))
+                    return self._finalize(self._degraded_capture(utterance, e, channel=channel))
                 except Exception:
                     log.exception("LLM intent classification failed; falling back to vault write.")
 
             # Fallback — write to inbox.
-            return self._finalize(self._vault_write(utterance, mode="quick"))
+            return self._finalize(self._vault_write(utterance, mode="quick", channel=channel))
         finally:
             self._current_channel = "voice"
 
@@ -599,7 +657,7 @@ class Orchestrator:
     # Goal / loop management
     # ────────────────────────────────────────────────────────────────────
 
-    def _goal_command(self, utterance: str) -> Optional[OrchestratorResult]:
+    def _goal_command(self, utterance: str, *, channel: str) -> Optional[OrchestratorResult]:
         """Create / assign / run / remove / list goals by voice. Writes goal files
         directly (goals_write) — the same shape the cockpit and goal-runner use.
         Returns None if the utterance isn't a goal command (fall through)."""
@@ -620,6 +678,17 @@ class Orchestrator:
             more = "" if len(goals) <= 6 else f", and {len(goals) - 6} more"
             spoken = f"{len(goals)} active " + ("goal" if len(goals) == 1 else "goals") + ": " + "; ".join(parts) + more + "."
             return OrchestratorResult("goal_list", spoken, {"goals": goals})
+
+        # Remote floor: listing is fine, but create/assign/run/remove change what
+        # the fleet does (run starts a loop now), so they are local-only.
+        if _is_remote(channel) and (
+            _GOAL_CREATE_RE.match(utterance) or _GOAL_ASSIGN_RE.match(utterance)
+            or _GOAL_PUTON_RE.match(utterance) or _GOAL_RUN_RE.match(utterance)
+            or _GOAL_REMOVE_RE.match(utterance)
+        ):
+            return OrchestratorResult(
+                "noop", _LOCAL_ONLY_REPLY, {"remote_refused": "goal_write"},
+            )
 
         # CREATE — "create a goal for <agent> to <outcome>"
         m = _GOAL_CREATE_RE.match(utterance)
@@ -714,6 +783,7 @@ class Orchestrator:
         self,
         utterance: str,
         *,
+        channel: str,
         text_responder: Optional[Callable[[str], None]] = None,
     ) -> Optional[OrchestratorResult]:
         lower = utterance.lower()
@@ -722,7 +792,7 @@ class Orchestrator:
         # Goal / loop management — create, assign, run, remove, list. Runs FIRST
         # so "create a goal for stark…" is never misread as a note or a dispatch.
         if _GOAL_KW_HINT.search(lower):
-            goal = self._goal_command(utterance)
+            goal = self._goal_command(utterance, channel=channel)
             if goal is not None:
                 return goal
 
@@ -736,6 +806,11 @@ class Orchestrator:
             # "pull up what I decided…" is recall, not a search — only bail when
             # no explicit site was named (with a site, it's clearly a web open).
             if thing and not (not site and first_word in _INTERROGATIVES):
+                if _is_remote(channel):
+                    # Opens a URL in Chrome on the box: local-only.
+                    return OrchestratorResult(
+                        "noop", _LOCAL_ONLY_REPLY, {"remote_refused": "pull_up"},
+                    )
                 return self._pull_up(thing, site)
 
         # Natural-language agent dispatch — handles "ask mercedes to ...",
@@ -749,17 +824,19 @@ class Orchestrator:
             # captures as task='.', then '' after this strip, and falls through.
             task = m.group("task").strip().strip(" .,!?:;")
             if task and task.lower() != code:
-                return self._dispatch(code, task, text_responder=text_responder)
+                return self._dispatch(
+                    code, task, channel=channel, text_responder=text_responder,
+                )
 
         # Explicit vault verbs route to inbox/area state.
         if first in ("park", "decide", "decision", "capture") or ":" in utterance.split(" ", 1)[0]:
-            return self._vault_write(utterance, mode="directed")
+            return self._vault_write(utterance, mode="directed", channel=channel)
 
         # High-confidence account queries → read live Gmail/Calendar/Drive.
         # Deterministic, skips the LLM classifier. Runs after vault verbs so an
         # explicit "decide: …" or "park …" still wins.
         if _APP_QUERY_RE.search(utterance):
-            return self._app_query(utterance)
+            return self._app_query(utterance, channel=channel)
 
         # Strong action verbs — don't write to vault, route to LLM classifier.
         if first in _ACTION_VERBS:
@@ -968,7 +1045,9 @@ Return JSON only."""
             code = data.get("agent")
             task = (data.get("task") or utterance).strip()
             if code in _AGENT_CODENAMES:
-                return self._dispatch(code, task, text_responder=text_responder)
+                return self._dispatch(
+                    code, task, channel=channel, text_responder=text_responder,
+                )
 
         if action == "shell":
             cmd = (data.get("command") or "").strip()
@@ -981,7 +1060,7 @@ Return JSON only."""
 
         if action == "app_query":
             task = (data.get("task") or utterance).strip()
-            return self._app_query(task)
+            return self._app_query(task, channel=channel)
 
         if action == "self_answer":
             answer = (data.get("answer") or "").strip()
@@ -989,7 +1068,7 @@ Return JSON only."""
                 return OrchestratorResult("self_answer", answer, {"reply": answer})
 
         if action == "vault_write":
-            return self._vault_write(utterance, mode="quick")
+            return self._vault_write(utterance, mode="quick", channel=channel)
 
         return None
 
@@ -1010,7 +1089,9 @@ Return JSON only."""
         "APIStatusError": "the intent model refused the request",
     }
 
-    def _degraded_capture(self, utterance: str, err: Exception) -> OrchestratorResult:
+    def _degraded_capture(
+        self, utterance: str, err: Exception, *, channel: str,
+    ) -> OrchestratorResult:
         """Classifier outage — capture the utterance, never pretend we understood it.
 
         Returns action="degraded" (not "vault_write") so the cockpit and the voice
@@ -1019,7 +1100,7 @@ Return JSON only."""
         reason = self._DEGRADED_REASON.get(
             type(err).__name__, "the intent model is unavailable",
         )
-        res = self._vault_write(utterance, mode="quick")
+        res = self._vault_write(utterance, mode="quick", channel=channel)
         if res.detail.get("error"):
             # Classifier down AND the vault write failed — say both, lose nothing.
             return OrchestratorResult(
@@ -1033,7 +1114,25 @@ Return JSON only."""
             {**res.detail, "reason": type(err).__name__},
         )
 
-    def _vault_write(self, utterance: str, mode: str) -> OrchestratorResult:
+    def _vault_write(self, utterance: str, mode: str, *, channel: str) -> OrchestratorResult:
+        if _is_remote(channel):
+            # Quarantine: one line, JSON-quoted (so it cannot forge list items or
+            # headings), labelled untrusted, never routed. Kenneth moves it by hand.
+            entry = (
+                f"- {_dt.datetime.now():%Y-%m-%d %H:%M} [remote:{json.dumps(channel)}] "
+                f"untrusted, not auto-routed: {json.dumps(utterance[:500])}\n"
+            )
+            try:
+                append(self.repo_root, _REMOTE_CAPTURE_PATH, entry)
+            except VaultWriteError as e:
+                log.error("Remote capture write failed: %s", e)
+                return OrchestratorResult(
+                    "vault_write", "Couldn't write that, sir.", {"error": str(e)},
+                )
+            return OrchestratorResult(
+                "vault_write", "Captured to the remote inbox. Triage it on the box.",
+                {"path": _REMOTE_CAPTURE_PATH, "remote": True},
+            )
         slugs = list_area_slugs(self.repo_root)
         rr: RoutingResult = vault_route(utterance, mode=mode, area_slugs=slugs)
         try:
@@ -1106,7 +1205,7 @@ Rules:
         """
         return _compose_from_snippets(snippets)
 
-    def _app_query(self, task: str) -> OrchestratorResult:
+    def _app_query(self, task: str, *, channel: str) -> OrchestratorResult:
         """Read Kenneth's live accounts (Gmail/Calendar/Drive/M365/Spotify).
 
         Delegates to the app_bridge, which shells out to the local `claude` CLI
@@ -1114,7 +1213,7 @@ Rules:
         never raises — so any channel can ship the result uniformly.
         """
         self._bus.update(main="thinking")
-        res = app_query_run(task)
+        res = app_query_run(task, remote=_is_remote(channel))
         return OrchestratorResult(
             "app_query", res.answer,
             {"task": task, "ok": res.ok, "reason": res.reason},
@@ -1188,7 +1287,7 @@ Rules:
         # that initiated the command. Fail-closed: anything not exactly "voice"
         # (unknown/empty/text/sms/email) is denied. [Ultron P0, 2026-06-30]
         if channel != "voice":
-            log.warning("Refusing shell on channel=%s: %r", channel, cmd[:120])
+            log.warning("Refusing shell on channel=%s (%d chars)", channel, len(cmd))
             return OrchestratorResult(
                 "noop",
                 "Shell commands are voice-only — I won't run that from a text channel.",
@@ -1216,6 +1315,7 @@ Rules:
         codename: str,
         task: str,
         *,
+        channel: str,
         text_responder: Optional[Callable[[str], None]] = None,
         hop: int = 0,
     ) -> OrchestratorResult:
@@ -1269,16 +1369,26 @@ Rules:
                         "type": "agent.handoff",
                         "from": codename,
                         "agent": next_code,
-                        "task": next_task[:200],
+                        "task": (next_task[:200] if not _is_remote(channel)
+                                 else f"[{len(next_task)} chars]"),
                         "ts": int(_dt.datetime.now().timestamp() * 1000),
                     })
                     speak_back(f"Handing off to {next_code.title()}.")
+                    # The handoff inherits the ORIGINAL channel, so a 2-hop
+                    # chain started remotely keeps the remote floor.
                     self._dispatch(
-                        next_code, next_task,
+                        next_code, next_task, channel=channel,
                         text_responder=text_responder, hop=hop + 1,
                     )
 
-        dispatch_async(self.subagent, codename, task, on_done=on_done)
+        if _is_remote(channel):
+            dispatch_async(
+                self.subagent, codename, task, on_done=on_done,
+                engine="claude", allowed_tools=_REMOTE_AGENT_TOOLS,
+                extra_disallowed=_REMOTE_DENY, builtin_tools=_REMOTE_BUILTIN_TOOLS,
+            )
+        else:
+            dispatch_async(self.subagent, codename, task, on_done=on_done)
         return OrchestratorResult(
             "dispatch",
             f"On it, sir. {codename.title()} is on the case.",
@@ -1320,7 +1430,9 @@ Rules:
             self.on_speak(result.spoken)
         log.info(
             "orchestrator -> %s | channel=%s | spoken=%r",
-            result.action, self._current_channel, result.spoken[:80],
+            result.action, self._current_channel,
+            (result.spoken[:80] if not _is_remote(self._current_channel)
+             else f"({len(result.spoken)} chars)"),
         )
         return result
 

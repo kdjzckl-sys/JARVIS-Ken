@@ -63,6 +63,24 @@ _READONLY_TOOLS: tuple[str, ...] = (
     "mcp__claude_ai_Spotify__search",
 )
 
+# Remote channels (Teams, SMS, email): calendar + Spotify only. No mail, no files.
+_REMOTE_READONLY_TOOLS: tuple[str, ...] = (
+    "mcp__claude_ai_Google_Calendar__list_events",
+    "mcp__claude_ai_Google_Calendar__get_event",
+    "mcp__claude_ai_Google_Calendar__list_calendars",
+    "mcp__claude_ai_Google_Calendar__suggest_time",
+    "mcp__claude_ai_Microsoft_365__outlook_calendar_search",
+    "mcp__claude_ai_Spotify__get_currently_playing",
+)
+
+# Built-ins the sub-Claude may hold at all (availability allowlist). ToolSearch is
+# needed to load connector schemas lazily (`--tools ""` loads ~200 inline).
+_APP_QUERY_BUILTINS = "ToolSearch"
+_APP_QUERY_DENY = (
+    "SendMessage", "ListAgents", "RemoteTrigger", "PowerShell", "Bash", "Read",
+    "Write", "Edit", "WebFetch", "Agent", "Skill", "Workflow", "CronCreate",
+)
+
 # Prepended to every task so the sub-Claude answers like JARVIS on a phone:
 # real data only, terse, no markdown. The 4-line cap keeps text/voice replies sane.
 _BRIEF_PREFIX = (
@@ -102,6 +120,7 @@ def query(
     *,
     timeout_s: int = _DEFAULT_TIMEOUT_S,
     claude_exe: Optional[str] = None,
+    remote: bool = True,
 ) -> AppQueryResult:
     """Answer `task` by reading Kenneth's accounts through the local `claude` CLI.
 
@@ -124,8 +143,15 @@ def query(
     prompt = _BRIEF_PREFIX + task
     # Neutral cwd so no stray CLAUDE.md is auto-injected into the sub-Claude.
     cwd = os.environ.get("TEMP") or str(Path.home())
-    argv = [exe, "-p", prompt, "--allowedTools", *_READONLY_TOOLS]
-    log.info("app_bridge -> claude -p: %r", task[:100])
+    tools = _REMOTE_READONLY_TOOLS if remote else _READONLY_TOOLS
+    argv = [
+        exe, "-p", prompt,
+        "--tools", _APP_QUERY_BUILTINS,
+        "--permission-mode", "dontAsk",
+        "--allowedTools", *tools,
+        "--disallowedTools", ",".join(_APP_QUERY_DENY),
+    ]
+    log.info("app_bridge -> claude -p (%d chars, remote=%s)", len(task), remote)
     try:
         proc = subprocess.run(
             argv,
