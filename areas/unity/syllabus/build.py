@@ -357,6 +357,17 @@ def build(ed):
             body = re.sub(r"<(style|script)[^>]*>.*?</\1>", " ", html, flags=re.S)
             body = re.sub(r"</?small>", "", body)  # inline: <small>LO</small>1 reads as LO1
             ot = htmllib.unescape(re.sub(r"<[^>]+>", " ", body))
+            if ed.get("john"):
+                # John Gaiters' policy copy (2026-10-22) is NOT condensed: every word between the ADOPTED markers
+                # of the feedback record must be in the output.
+                jt = open(os.path.join(HERE, ed["john"]), encoding="utf-8").read()
+                jt = jt.split("<!-- ADOPTED -->")[1].split("<!-- /ADOPTED -->")[0]
+                jmiss = norm(words(jt)) - norm(words(ot))
+                if jmiss:
+                    print(f"  JOHN: {sum(jmiss.values())} words of John's copy not found: {dict(jmiss.most_common(40))}", flush=True)
+                    ok = False
+                else:
+                    print("  john: every word of John's 10-22 copy present", flush=True)
             if ed.get("check") == "facts":
                 # Condensed copy: wording may change, numbers may not. Every numeric token in the source
                 # (weights, weeks, word counts, times, targets, the course number) must still be there.

@@ -79,6 +79,14 @@ table.grid{margin-top:10pt;width:100%;border-collapse:collapse;font-size:9.4pt;l
 .grid td.w{width:.6in;font-family:var(--display);font-weight:700;color:var(--text);white-space:nowrap}
 .grid tr.tot td{background:var(--cream)}
 .grid.rub td:first-child{width:1.55in}
+/* SHU grading scale (John, 2026-10-22): five letter columns, no first-column width */
+.grid.scale td,.grid.scale td:first-child{width:20%;white-space:nowrap}
+
+/* John's policy copy (2026-10-22): multi-paragraph policy items, the DSS contact block */
+ul.bul>li>p{margin-top:2pt}
+ul.bul>li>p+p{margin-top:5pt}
+.kv.dss{margin-top:8pt;grid-template-columns:.8in 1fr;break-inside:avoid}
+p.after{margin-top:9pt}
 
 /* ---------- schedule table ---------- */
 table.sched{margin-top:10pt;width:100%;border-collapse:collapse;font-size:8.9pt;line-height:1.38}
