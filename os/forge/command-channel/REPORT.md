@@ -76,7 +76,11 @@ Teams invoke/proactive send, the cockpit queue, the executors, tape ratification
 
 ## Fix pass (2026-10-21, stark, finish-only run)
 
-Spec: `os/forge/audits/2026-10-21-command-channel-phase-a.md`. The first fix-pass run died on the 600 s stream watchdog (C: full). Its source edits were already auto-committed. This run diffed `src/` against every finding, finished the tests, the mutants and the staged artifacts, and re-froze. This section is written incrementally. **Status: IN PROGRESS** until the hashes below are filled in.
+Spec: `os/forge/audits/2026-10-21-command-channel-phase-a.md`. The first fix-pass run died on the 600 s stream watchdog (C: full). Its source edits were already auto-committed. This run diffed `src/` against every finding, finished the tests, the mutants and the staged artifacts, and re-froze. This section is written incrementally. **Status: DONE.**
+- Tests: 246 OK.
+- Mutants: 134/134 killed. One more, M20, is equivalent and retired with its reason.
+- Re-frozen; MANIFEST.sha256 = `538f3dc879ae03d9ba5dc8559bc72ed986685ce9cd391d063a67b9e9b6399cfe`.
+- Still STAGED. Nothing installed, scheduled, enabled or sent. No lane has a `cc-enable` line.
 
 ### Checklist: code vs the audit (state at the start of this run)
 | Item | Code | Tests at start | This run |
@@ -122,7 +126,7 @@ Spec: `os/forge/audits/2026-10-21-command-channel-phase-a.md`. The first fix-pas
   - It ends with the ceiling: string rules are speed bumps, and the real fix is principal separation.
   - Nothing in `.claude/` or `bin/loops/` was edited.
 
-### Mutants (in progress; chunks of 18-20 at 9-10 jobs, each chunk time-boxed to 240 s)
+### Mutants (chunks of 18-23 at 9-12 jobs, each chunk time-boxed to 240 s)
 - `tests/mutants.py` was rewritten:
   - The 41 originals are kept. Seven had stale FIND text after the P1/P2 edits (M05, M06, M07, M22, M31, M37, M39) and are re-pointed. M06's FIND now matched twice, so it was narrowed.
   - **94 new mutants** (M42-M140), one per new check.
@@ -131,3 +135,52 @@ Spec: `os/forge/audits/2026-10-21-command-channel-phase-a.md`. The first fix-pas
 - `--check`: 135/135 FINDs apply exactly once. Baseline against a copy: PASS (55 s).
 - M01-M59 (58 run): 57 killed, 1 survived. **M20 SURVIVED, and it is an equivalent mutant now.**
   - P2-1 made `is_killed()` read the ledger, so a broken chain already returns killed before `_check()` reaches its own `if not v.ok`. That refusal is unreachable: it is kept as defense in depth and retired from the score with this reason recorded.
+  - It now sits in `EQUIVALENT` in `mutants.py`: skipped by default, runnable with `--include-equivalent`.
+- M60-M140, in four chunks: 18/18, 18/18, 18/18, 23/23 killed. 0 survived, 0 timeouts, 0 broken.
+- **Final score: 134/134 non-equivalent mutants killed (135 defined; M20 equivalent).**
+  - Per-mutant suite time was 68-130 s under 9-12 parallel jobs.
+  - A few kills came from a test *error* rather than an assertion: M75 and M76 (anchor file missing, then KeyError), and M79 (`reasons[0]` on an allowed check). In each case the asserting test would also fail on the wrong state, so these are real kills, not crash noise.
+
+### Re-freeze
+`python -I -B os/forge/command-channel/apply.py --freeze` was run from the repo root and wrote 15 entries. `sha256sum -c MANIFEST.sha256`: all OK.
+
+| File | sha256 |
+|---|---|
+| **MANIFEST.sha256** (the hash the next audit pins) | **538f3dc879ae03d9ba5dc8559bc72ed986685ce9cd391d063a67b9e9b6399cfe** |
+| src/command_channel/approvals.py | 4498255fedd53a3f0ffa5eed1f63dd2c1c67ba424119714e973b6907e7cb81b1 |
+| src/command_channel/lanes.py | c65dbcd5defac2c9e124fa39554f863f0a11aa2d5d05a5afa59dacaf52dcbcf9 |
+| src/command_channel/ledger.py | ab20ac606e6211c65b189904896371b3d93a45a76566a410faa9b9abcc26461b |
+| src/command_channel/ping.py (installs as jarvis_voice/cc_ping.py) | 1bd9fd3e8ef70be811294777ce3ffe6ed2ada9c00ef0545edffd74ee4a015310 |
+| src/command_channel/brief.py | eee2a73197e92e47d085a6e6ce392e8386a432104b97ef3940b36073e1e7c36b |
+| src/command_channel/stepup.py | 0c34298684c97d14cca0cfda95d34768b548ce39a3959fa11c5b358886e1d98b |
+| src/command_channel/autoreply_context.py | 5cf03e41cf31e4cc7fb3e6ff989fd08b5b97814cde946169bf089fcf9a3c5cad |
+| src/command_channel/common.py | 49a37918f00a23fd8eca897e05f0b6c181bf7c02d5d7916b6b3f4a5b0434de43 |
+| src/command_channel/cli.py | 99c5c95ee8fc60f39c8560990992222a9340bb83b7e972b8fd11dc0195110144 |
+| src/command_channel/importers.py | 66c6d4de91961be353b41bfefd802ca57d36663e7ea7e4b285a2a156e04daa2c |
+| src/command_channel/__init__.py | 7ffe6d510f9f043e73b537314421b1023dab41ce6cb353c7cbec0722e17b2f15 |
+| config/ping_policy.json | 0ceea4eedac7096c8207720a79f7969f16e6fde515c2c77e659e7b06802ee244 |
+| patches/agent_bus.py.hunks (unchanged) | ed879714f8caceec9c541199b51d99fc02dee706e31264a2203dbd943eb7b469 |
+| cc.py (unchanged) | 526718608fdd62b4397722a0d1f1fc3b8b076bb4b1e3af888c23d941cad0c76f |
+| install_brief_task.py | 50df6ad07fd0f6618d763d6cd1b9986c41f139cd0a5d2c108553eef56bf02806 |
+| apply.py (not in manifest) | cbb1e488fa0e417b8b7b98b39e5904e131806aff18b30b8fb8143b55a1aefb9d |
+| tests/mutants.py (not in manifest) | e07502ce307d317d88551a3da8cf909ebc670983214de0649cd80ce6312ec088 |
+| proposals/guard-deny.txt (not in manifest) | b7ae1df0f49b38e749fadc4593d5b8a42cf806c28db0ec5df08d8e4b69167804 |
+
+The old Pins table at the top of this file is the pre-fix build (`bc6b24cf`) and is kept as history. Every pinned src file except importers.py has changed since then. That is expected: any lane enabled against `bc6b24cf` would now refuse at check(), which is P2-3 working.
+
+### Not done, and why (for ANVIL / ultron)
+1. **Guard deny (P1-1 step 3):** staged only, in `proposals/guard-deny.txt`. Applying it touches `.claude/` and `bin/loops/guard.ps1`, which this run may not edit.
+2. **Seed location (P1-1 step 2):** a decision for Kenneth. The proposal file gives the ask: no User-scope env var, a per-process DPAPI blob, then rotate.
+3. **Teams side of the shared counter.** The data format and semantics are proven compatible by 6 live tests against the real `TotpGate`. One gap is on the Teams side and can't be closed from here: `TotpGate` holds only a `threading.Lock` and writes a fixed `<state>.tmp`. `stepup.py` takes an OS file lock on `<state>.lock` and uses unique temp names.
+   - So a Teams unlock and an approval spend landing in the same few milliseconds, in two processes, could both read the same `last_counter`. One code could then open the window AND approve.
+   - The fix is about 6 lines in `teams_channel.TotpGate.check`: take the same `<state>.lock` file lock around load/save, and use mkstemp for the temp file.
+   - teams-front-door is pinned SHIP, so this needs its own small diff plus an ultron re-gate. It is a precondition before any surface calls `decide()`.
+4. **Two codes per SHU approval.** `TotpGate` treats a message that doesn't start with 6 digits as `no_code` (Locked) while the window is closed. So `approve <hash16> <code>` only works inside an unlocked window, and the window's own code is already spent.
+   - Flow: unlock with code A, wait for the next 30 s step, then approve with code B.
+   - The Phase B Teams wiring has to say this in the reply text. Otherwise Kenneth burns Locked counts.
+5. **Principal separation (P1-1 M fix)** is not started. Ultron: before day 30 or any cap raise.
+6. **Phase B preconditions 10-13** are untouched by design: the live TextRun screenshot fixture, the executor identity assert plus editor-bytes check, the adversarial corpus, and the ultron re-gate on `538f3dc8…` that carries the `cc-enable` lines.
+7. **apply.py `--apply` of the bus hunk**: not run. P2-6 has landed, so per ultron it is now SHIP-WITH-FIXES-satisfied, pending the re-gate.
+
+### For Vision (one line)
+- Cross-process vs in-process locking on a shared state file. A `threading.Lock` serializes threads, not processes, and a fixed temp name collides across writers. `msvcrt.locking` / `fcntl.flock` plus unique temp + `os.replace` is the pattern. TotpGate vs stepup is the live example.

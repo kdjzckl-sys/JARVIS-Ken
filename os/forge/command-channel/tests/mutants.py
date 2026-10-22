@@ -602,6 +602,14 @@ MUTANTS = [
 ]
 
 
+# Equivalent mutants: the code they delete is unreachable, so no test can kill
+# them. Listed with the reason, skipped by default, runnable with --include-equivalent.
+EQUIVALENT = {
+    "M20": "since P2-1, is_killed() reads the verified ledger first and returns killed on a broken chain, "
+           "so _check() never reaches its own `if not v.ok` refusal (kept as defense in depth)",
+}
+
+
 def run_suite(src: Path) -> tuple[str, float, str]:
     env = dict(os.environ, CC_SRC=str(src), PYTHONIOENCODING="utf-8")
     t = time.monotonic()
@@ -650,10 +658,15 @@ def main(argv=None) -> int:
     ap.add_argument("--check", action="store_true", help="validate every FIND; run nothing")
     ap.add_argument("--no-baseline", action="store_true")
     ap.add_argument("--baseline-only", action="store_true")
+    ap.add_argument("--include-equivalent", action="store_true")
     a = ap.parse_args(argv)
 
     ids = {x.strip() for x in (a.ids or "").split(",") if x.strip()} | ({a.only} if a.only else set())
     selected = [m for m in MUTANTS if not ids or m[0] in ids]
+    if not a.include_equivalent and not a.check:
+        for mid in sorted({m[0] for m in selected} & set(EQUIVALENT)):
+            print(f"{mid}  EQUIVALENT (skipped): {EQUIVALENT[mid]}")
+        selected = [m for m in selected if m[0] not in EQUIVALENT]
     if a.slice:
         s, e = (int(x) if x else None for x in a.slice.split(":"))
         selected = selected[s:e]

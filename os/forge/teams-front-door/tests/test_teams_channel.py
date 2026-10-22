@@ -1566,6 +1566,31 @@ class TestTotpGate(unittest.TestCase):
             gate = tc.TotpGate(SEED_KEY, Path(self.dir) / f"s{delta}.json", self.clock)
             self.assertEqual(gate.check(self.code(delta) + " go"), ("go", "unlocked"), delta)
 
+    # -- cross-process safety (stark Phase A fix pass: shared counter with stepup.py) --
+
+    def test_state_lock_held_elsewhere_fails_closed(self):
+        old = tc._StateFileLock.TIMEOUT_S
+        tc._StateFileLock.TIMEOUT_S = 0.2
+        try:
+            lockp = self.state.with_name(self.state.name + ".lock")
+            with tc._StateFileLock(lockp):          # another holder (a second handle)
+                self.assertEqual(self.gate.check(self.code() + " go"), (None, "state_error"))
+            # Lock released: the same, still-unspent code now unlocks.
+            self.assertEqual(self.gate.check(self.code() + " go"), ("go", "unlocked"))
+        finally:
+            tc._StateFileLock.TIMEOUT_S = old
+
+    def test_save_uses_unique_temp_and_leaves_none(self):
+        self.assertEqual(self.gate.check(self.code() + " go")[1], "unlocked")
+        leftovers = [p.name for p in self.state.parent.iterdir() if p.name.endswith(".tmp")]
+        self.assertEqual(leftovers, [])
+        # A stale fixed-name temp from an old build must not block or be reused.
+        (self.state.parent / (self.state.name + ".tmp")).write_text("junk", encoding="utf-8")
+        self.clock.t += 60
+        self.assertEqual(self.new_gate().check(self.code() + " go")[1], "unlocked")
+        self.assertEqual(json.loads(self.state.read_text(encoding="utf-8"))["last_counter"],
+                         int(self.clock.t // 30))
+
     def test_plus_minus_two_steps_rejected(self):
         for delta in (-2, 2, 3, -10):
             gate = tc.TotpGate(SEED_KEY, Path(self.dir) / f"r{delta}.json", self.clock)

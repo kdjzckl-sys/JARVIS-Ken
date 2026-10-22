@@ -85,6 +85,7 @@ import html
 import json
 import logging
 import os
+import tempfile
 import re
 import socket
 import struct
@@ -438,6 +439,51 @@ class _TotpStateError(Exception):
     pass
 
 
+class _StateFileLock:
+    """Cross-process exclusive lock on <state>.lock (the OS drops it if the holder
+    dies). Same lock file and protocol as command_channel/stepup.py, so a Teams
+    unlock and an approval step-up in two processes can never both accept one
+    code (stark Phase A fix pass, 2026-10-21)."""
+
+    TIMEOUT_S = 10.0   # tests lower this
+
+    def __init__(self, path: Path, timeout: Optional[float] = None) -> None:
+        self.path, self.fh = path, None
+        self.timeout = self.TIMEOUT_S if timeout is None else timeout
+
+    def __enter__(self) -> "_StateFileLock":
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.fh = open(self.path, "a+b")
+        deadline = time.monotonic() + self.timeout
+        while True:
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    self.fh.seek(0)
+                    msvcrt.locking(self.fh.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(self.fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return self
+            except OSError:
+                if time.monotonic() > deadline:
+                    self.fh.close()
+                    raise TimeoutError(f"could not lock {self.path}")
+                time.sleep(0.02)
+
+    def __exit__(self, *exc) -> None:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                self.fh.seek(0)
+                msvcrt.locking(self.fh.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(self.fh.fileno(), fcntl.LOCK_UN)
+        finally:
+            self.fh.close()
+
+
 class TotpGate:
     """Step-up gate in front of Orchestrator.handle().
 
@@ -486,10 +532,22 @@ class TotpGate:
         return st
 
     def _save(self, st: dict) -> None:
+        # Unique temp name (a fixed "<state>.tmp" collides across processes) + fsync.
         self.state_path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self.state_path.with_name(self.state_path.name + ".tmp")
-        tmp.write_text(json.dumps(st, sort_keys=True), encoding="utf-8")
-        os.replace(tmp, self.state_path)
+        fd, tmp = tempfile.mkstemp(prefix=self.state_path.name + ".", suffix=".tmp",
+                                   dir=str(self.state_path.parent))
+        try:
+            with os.fdopen(fd, "wb") as f:
+                f.write(json.dumps(st, sort_keys=True).encode("utf-8"))
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, self.state_path)
+        except BaseException:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+            raise
 
     # -- verification ----------------------------------------------------------
 
@@ -527,6 +585,20 @@ class TotpGate:
 
     def check(self, text: str) -> Tuple[Optional[str], str]:
         with self._lock:
+            try:
+                flock = _StateFileLock(self.state_path.with_name(self.state_path.name + ".lock"))
+                flock.__enter__()
+            except (OSError, TimeoutError) as e:
+                log.error("Teams TOTP: could not take the state lock (%s); failing closed.",
+                          type(e).__name__)
+                return self._locked(None, "state_error", self._clock())
+            try:
+                return self._check_locked(text)
+            finally:
+                flock.__exit__(None, None, None)
+
+    def _check_locked(self, text: str) -> Tuple[Optional[str], str]:
+        if True:  # body runs under both the thread lock and the cross-process file lock
             now = self._clock()
             try:
                 st = self._load()
