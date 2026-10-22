@@ -186,6 +186,15 @@ try {
   // ---- Worlds: Enter your worlds -> picker -> tap Enter -> each tab -------
   const enter = await p.$('text=/enter your worlds/i');
   if (enter) { await enter.scrollIntoViewIfNeeded(); await enter.click(); await p.waitForTimeout(3000); }
+  // Guest run (GTM 2026-10-21): a signed-out run gets the save gate here instead of the
+  // worlds. Record it, then continue as a saved account so the worlds checks still run.
+  // A signed-in run (E2E_PROD) never sees it.
+  const saveGate = await p.evaluate(() => { const g = document.getElementById('auth-gate'); return !!(g && g.classList.contains('shown') && g.classList.contains('saving')); });
+  console.log('SAVE_GATE', JSON.stringify({ shown: saveGate }));
+  if (saveGate) {
+    await p.evaluate(() => { closeSaveGate(); localStorage.setItem('altego.owner', 'e2e-user'); sessionStorage.removeItem('altego_guest'); showWorldSelect(); });
+    await p.waitForTimeout(3000);
+  }
   await p.screenshot({ path: OUT + 'e2e-' + tag + '-world-picker.png' });
   const pick = await p.$('#worlds >> text=/^\\s*enter\\s*→?\\s*$/i');
   if (pick) { await pick.scrollIntoViewIfNeeded(); await pick.click(); await p.waitForTimeout(3000); }

@@ -6,7 +6,7 @@
 The live app shows a Google-only sign-in gate before the first question. Google refuses OAuth inside Instagram's in-app browser (`disallowed_useragent`, widely reported) and email sign-in is off in prod (no RESEND key). So reel traffic cannot start the test at all. Live funnel, 30d to 10-21: 24 gate views -> 15 intake starts. 7d: 2 -> 0.
 
 ## What changed
-Alt.-Ego- `feat/funnel-friction-2026-10-21` (worktree `C:/Users/lionelke/Downloads/altego-wt/funnel`), stacked on `integ/beta-2026-10-20` @130c0eb. Uncommitted at time of writing; see the commit PRISM reports when it lands. Diff: alt-ego-app.html +143, index.html 3 CTA hrefs -> `/app?start=1`, server/routes/events.js +2 allowlisted names (`guest_start`, `save_gate_view`).
+Alt.-Ego- `feat/funnel-friction-2026-10-21` (worktree `C:/Users/lionelke/Downloads/altego-wt/funnel`), stacked on `integ/beta-2026-10-20` @130c0eb. Commit **da79cf2** (local, unpushed). Diff: alt-ego-app.html +143, index.html 3 CTA hrefs -> `/app?start=1`, server/routes/events.js +2 allowlisted names (`guest_start`, `save_gate_view`).
 
 1. **Guest run.** Signed-out + no REAL account owner in localStorage -> no gate; the test runs locally. Tag: `altego.owner = "guest:<128-bit nonce>"` + `sessionStorage.altego_guest = <nonce>`. Any pre-existing user-scoped state (an earlier guest in another tab, a lapsed account) is wiped and the page reloads before the first question.
 2. **Returning accounts keep the gate.** A real owner id -> sign-in gate as today, with a "New here? Take the test first" button that wipes that account's LOCAL leftovers (server copy untouched) and starts a guest run.
