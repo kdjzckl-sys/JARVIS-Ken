@@ -23,7 +23,7 @@ phone: ""
 inbox: info@amerivetsecurities.com
 channel: linkedin
 channel_source: ""
-channel_verified: routed
+channel_verified: unconfirmed
 channel_checked: 2026-09-15
 email_source: ""
 email_verified: ""
@@ -31,9 +31,10 @@ blocked_by: one-door-per-house
 blocked_review: 2027-04-07
 source_urls:
   - https://amerivetsecurities.com/team-members/jason-wong/
-headline: "Building a muni desk from zero at Tribal"
+headline_retired: "Building a muni desk from zero at Tribal"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-10-08"
+crm: st
 ---
 
 # Jason Wong
@@ -80,6 +81,7 @@ door adds inventory rather than progress (`les-00003`, `les-00007`). The draft
 gets written when the door opens.
 
 ## Touchpoints
+- 2026-10-22 - Re-verify (OUTCRY small-firm-2027-fi batch 2): FAILED. amerivetsecurities.com/team-members/jason-wong/ 301s to the homepage (Mischler asset purchase of AmeriVet, BusinessWire 2026-09-24). Not on Mischler's executive team page or in a mischlerfinancial.com WP search. Seat unconfirmed; stays blocked, no draft. headline retired so st_line cannot sweep the 09-28 text (pattern address jwong@, never verified). Release: a current seat on his LinkedIn or a Mischler page. Nothing sent.
 - 2026-09-15 — Sourced from AmeriVet's own team page. Nothing sent.
 
 ## Notes

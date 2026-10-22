@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-02
 first_touch: ""
-planned_first_touch: 2026-10-26
+planned_first_touch: ""
 last_touch: ""
-next_touch: 2026-10-26
+next_touch: ""   # blocked 2026-10-22 by kevin-beneventine.md (one door per house)
 priority: high
 pirate_overlap: false
 email: ""
@@ -30,10 +30,11 @@ email_verified: ""
 source_urls:
   - https://bellehaven.com/team
   - https://www.bellehaven.com/contact
-headline: "Intern to ops to credit research at Belle Haven"
+headline_retired: "Intern to ops to credit research at Belle Haven"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
 crm: st
+blocked_by: kevin-beneventine.md
 ---
 
 # Andres Falcon Gimenez
@@ -144,6 +145,7 @@ thing he said; then a six-week update on what Kenneth did with it. Coffee in Rye
 Brook is the conversion, not another question.
 
 ## Touchpoints
+- 2026-10-22 - BLOCKED (OUTCRY small-firm-2027-fi batch 2): Belle Haven door moved to kevin-beneventine.md (Seton Hall alum, alumni opener). blocked_by kevin-beneventine.md, next_touch cleared, headline retired. The 10-15 call-ask note names Thu 10/29 / Wed 11/4, which break the MWF rule; rewrite it before any later use. Stale personal-Gmail draft (gmail_draft_at 2026-09-28, gimeneza@ pattern) should be deleted. Nothing sent. Reverse by swapping blocked_by lines.
 - 2026-09-30 — Currency check (daily pass): STILL-CURRENT. bellehaven.com/team: 'Associate Analyst, Credit Research'; FINRA BrokerCheck public API CRD 7805247 Active at Belle Haven. Draft sends as written.
 
 - 2026-09-02 — Sourced by extro from Belle Haven's own team page (bio inline; seat verbatim) and contact page (address). All five gate fields pass. LinkedIn note written, 255 characters by `len()`, staged 2026-09-04, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.

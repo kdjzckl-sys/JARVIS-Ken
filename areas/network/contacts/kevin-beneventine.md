@@ -10,10 +10,10 @@ how_met: cold
 status: cold
 sourced: 2026-09-02
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: 2026-10-26
 last_touch: ""
-next_touch: ""
-priority: medium
+next_touch: 2026-10-26   # proposed; batch 2026-10-22-shu-fi-2, for-kenneth-review
+priority: high
 pirate_overlap: false
 email: ""
 email_pattern: "beneventinek@bellehaven.com"
@@ -27,18 +27,23 @@ channel_verified: verified
 channel_checked: 2026-09-10
 email_source: ""
 email_verified: ""
-blocked_by: andres-falcon-gimenez.md
+blocked_by: ""
 source_urls:
   - https://bellehaven.com/team
   - https://www.bellehaven.com/contact
-headline: "Year one as APM on Belle Haven's taxable book"
+headline_retired: "Year one as APM on Belle Haven's taxable book"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-10-08"
+crm: st
+campaign: small-firm-2027-fi
+review_status: for-kenneth-review
+size_tier: A
+firm_size: "45 (Form ADV Item 5.A, per firms-ranked.json)"
 ---
 
 # Kevin Beneventine
 
-> **STAGED — NO DRAFT.** `blocked_by: andres-falcon-gimenez.md`. **One door per
+> **SUPERSEDED 2026-10-22: this file is now the Belle Haven door (see the 2026-10-22 draft at the bottom).** Old banner kept for audit: `blocked_by: andres-falcon-gimenez.md`. **One door per
 > house.** Belle Haven's door this cycle is Falcon Gimenez; this file exists so the
 > second seat is on record with its gate fields verified and is not re-sourced from
 > scratch. Unblock condition: the Falcon Gimenez thread resolves (reply, decline,
@@ -72,6 +77,7 @@ LinkedIn connection note when unblocked. No email published; **do not construct
 one.** Firm switchboard (914) 816-4633.
 
 ## Touchpoints
+- 2026-10-22 - Door swap (OUTCRY small-firm-2027-fi batch 2): now the Belle Haven door. blocked_by cleared, crm: st, next_touch 2026-10-26, alumni-style LinkedIn note staged. headline retired. Nothing sent.
 
 - 2026-09-02 — Sourced by extro from Belle Haven's own team page and contact page. All five gate fields pass. **Not drafted, not staged — `blocked_by: andres-falcon-gimenez.md` (one door per house).** No contact made.
 
@@ -101,3 +107,25 @@ What does a PM hand an APM in the first year that an analyst never touches? Two 
 
 Kenneth
 ```
+
+## Proposed draft (for Kenneth's review: NOT queued) - 2026-10-22, alumni opener + MWF call ask
+
+Batch `areas/network/outbox/2026-10-22-shu-fi-2/kevin-beneventine.md`. LinkedIn connection note, 259 characters by len(), to the profile in frontmatter. This supersedes the 2026-09-28 volume-batch draft above (pattern address, no call ask). Nothing sends.
+
+```
+Hi Kevin, I'm Ken, a Math Finance sophomore at Seton Hall. I see you're a Seton Hall econ grad who went from trading ops at Belle Haven to Assistant PM on the taxable side. Could I call you a Mon, Wed or Fri to hear how that happened? If not, no reply needed.
+```
+
+Hook re-read first-party 2026-10-22 (bellehaven.com/team/): "Kevin originally joined the firm in 2021 in a trading operations role before transitioning to the Investment Team as a Portfolio Analyst. Kevin graduated from Seton Hall University with a Bachelor's degree in Economics." Seat unchanged: Assistant Portfolio Manager (2026), taxable strategies.
+
+Score: MASS 6.0 single (--stdin, level alumni), 9.6 in the 15-draft batch; SIGNAL 53.8; no FATAL. REWRITE comes only from ANCHOR (stdin artifact).
+
+**Follow-up** (if accepted and no reply 7 days after acceptance, once; then stop):
+
+```
+Thanks for connecting, Kevin. If a call doesn't fit, one line on what made the move from ops to the investment team happen would be plenty.
+```
+
+**Door decision (2026-10-22):** Belle Haven had three people on file or in play: Andres Falcon Gimenez (the open door since 09-02, never sent, ask days rotted), Kevin Beneventine (Seton Hall alum, blocked) and Matt Thomas (Co-CIO, sourced today). Beneventine wins: the SHU alumni opener is Kenneth's best-performing hook (29/94), Beneventine works on Thomas's taxable book and can refer up, and he sits between the two on seniority. Andres and Matt Thomas now carry `blocked_by: kevin-beneventine.md`. Reverse by swapping the blocked_by lines.
+
+**Before sending:** delete the stale personal-Gmail draft recorded as `gmail_draft_at: 2026-10-08` (to the beneventinek@ pattern). `headline:` was renamed `headline_retired:` today so st_line cannot sweep the 09-28 text.

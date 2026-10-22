@@ -1,15 +1,5 @@
 [
  {
-  "id": "anselmo-reyes",
-  "to": "areyes@amerivetsecurities.com",
-  "level": "analyst",
-  "small": false,
-  "why": "REWRITE: names a non-M/W/F day",
-  "subject": "Free diving next to a Treasury algo desk",
-  "body": "Hi Anselmo,\n\nYour AmeriVet bio puts free diving beside algorithmic Treasury trading, which is a stranger pairing than most bios manage.\n\nI'm a Math Finance sophomore at Seton Hall and ran a 10-name sector book this year, so the Treasury half is what I keep circling: how much of the algorithm's job is deciding not to trade.\n\nI would love 15 minutes to hear your take and how you got to that desk. Tuesday or Wednesday next week?\n\nBest regards,\nKenneth Lionel",
-  "src": "areas\\network\\outbox\\2026-10-12-shu-outlook-paste.json"
- },
- {
   "id": "buddy-harding",
   "to": "BHarding@cartyco.com",
   "level": "md",

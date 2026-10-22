@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-09-15
 first_touch: ""
-planned_first_touch: 2026-10-23
+planned_first_touch: ""
 last_touch: ""
-next_touch: 2026-10-23
+next_touch: ""   # HELD 2026-10-22: AmeriVet team pages gone (Mischler asset purchase); re-verify seat first
 priority: high
 pirate_overlap: false
 email: areyes@amerivetsecurities.com
@@ -23,7 +23,7 @@ phone: ""
 inbox: ""
 channel: linkedin
 channel_source: ""
-channel_verified: verified
+channel_verified: unconfirmed
 channel_checked: 2026-09-15
 email_source: "https://amerivetsecurities.com/team-members/anselmo-reyes/"
 email_verified: 2026-09-17
@@ -33,6 +33,7 @@ headline_retired: "Free diving next to a Treasury algo desk"  # 2026-10-13 extro
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
 crm: st
+email_dead: "2026-10-22 HOLD, not a bounce: the bio page that printed areyes@amerivetsecurities.com now 301-redirects to the AmeriVet homepage (Mischler Financial is buying specified AmeriVet assets, BusinessWire 2026-09-24). Seat and address unconfirmed."
 ---
 
 # Anselmo Reyes
@@ -92,6 +93,7 @@ Math Finance sophomore at Seton Hall. I ran a 10-name sector book this year. Two
 **Gate:** cleared `os/career/outreach` on 2026-09-22 as part of a 35-message batch (mean boilerplate share 5.1%).
 
 ## Touchpoints
+- 2026-10-22 - Re-verify (OUTCRY small-firm-2027-fi batch 2): FAILED. amerivetsecurities.com/team-members/anselmo-reyes/ and /about/our-team/ both 301 to the homepage, which now carries Mischler Financial's "Signs Agreement to Purchase Specified Assets of AmeriVet Securities, Inc. and Welcomes Experienced Professionals" (BusinessWire 2026-09-24; "expected to close in the coming weeks"; only the exiting co-CEOs are named as joining). Neither Reyes nor any AmeriVet trader appears on Mischler's executive team page or in a mischlerfinancial.com WP search. Seat unconfirmed, so NO draft: next_touch cleared, email_dead set as a hold so send_day drops the 10-12 / 10-22 queue copies (the live 10-13 note also names Tue/Thu dates and an expired FOMC call). Release: his LinkedIn or a Mischler page shows his current seat. Nothing sent.
 - 2026-09-15 — Sourced from AmeriVet's own team page. Nothing sent.
 - 2026-10-15 — Call-push check (OUTCRY dispatch): the 10-13 fomc draft already asked for a call; the vague "next week, Tuesday through Thursday" was replaced in place with Tue 10/27 or Thu 10/29. The 09-22 free-diving draft heading is now marked retired so no tool picks it up. Send stays 2026-10-23 (perishable: FOMC 10-28). Nothing sent.
 
