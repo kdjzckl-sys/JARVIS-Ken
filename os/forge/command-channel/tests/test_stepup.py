@@ -103,6 +103,19 @@ class TestStepUpCore(StateTest):
         self.assertEqual(self.totp_state()["teams_extra"], 7)
 
     def test_concurrent_spends_of_one_code_exactly_one_wins(self):
+        # Widen the read-modify-write window: without the file lock every thread
+        # reads last_counter -1 and all of them "win".
+        import time
+        from unittest import mock
+        real_load = stepup._load
+
+        def slow_load(p):
+            st = real_load(p)
+            time.sleep(0.05)
+            return st
+        patcher = mock.patch.object(stepup, "_load", slow_load)
+        patcher.start()
+        self.addCleanup(patcher.stop)
         code, t = code_at(T0), T0.timestamp()
         wins, refusals = [], []
 

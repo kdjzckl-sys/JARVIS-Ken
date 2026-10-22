@@ -126,8 +126,21 @@ class TestLedger(StateTest):
     def test_locked_appends_are_whole_lines(self):
         # ultron P3-2: decisions.jsonl / history.jsonl go through append_line_locked.
         import threading
+        import time
+        from unittest import mock
         p = self.state() / "approvals" / "decisions.jsonl"
         p.parent.mkdir(parents=True, exist_ok=True)
+
+        def torn_append(path, line):                 # a writer that would tear without the lock
+            data = line.encode("utf-8") + b"\n"
+            with open(path, "ab") as f:
+                f.write(data[:40])
+                f.flush()
+                time.sleep(0.002)
+                f.write(data[40:])
+        patcher = mock.patch.object(c, "append_line_fsync", torn_append)
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
         def worker(k):
             for i in range(25):

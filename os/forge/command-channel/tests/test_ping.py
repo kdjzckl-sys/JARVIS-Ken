@@ -197,6 +197,21 @@ class TestOutbox(StateTest):
         self.assertEqual(errs, [])
         self.assertEqual(len(self.batch()), 40)               # every line parses: nothing torn
 
+    def test_route_waits_for_the_outbox_lock(self):
+        import threading
+        import time
+        base = self.state() / "outbox"
+        done = threading.Event()
+        with ping._Lock(base / "outbox.lock"):
+            th = threading.Thread(target=lambda: (ping.route(self.p0("ultron"), NOON_ET), done.set()))
+            th.start()
+            time.sleep(0.4)
+            self.assertFalse(done.is_set(), "route() wrote while another writer held the outbox lock")
+            self.assertEqual(self.pings(), [])
+        th.join(10)
+        self.assertTrue(done.is_set())
+        self.assertEqual(len(self.pings()), 1)
+
     def test_ping_state_dir_refuses_inside_the_repo(self):
         os.environ["JARVIS_CC_STATE"] = str(Path(ping.__file__).resolve().parent / "state-here")
         with self.assertRaises(ping.PolicyError):

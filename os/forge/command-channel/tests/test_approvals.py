@@ -603,6 +603,17 @@ class TestForgery(Base):
         self.forge(fake, step=r["totp_step"], evidence=mac, bind=False)
         self.assertClaimRefused(fake, "not bound to this item")
 
+    def test_item_attribution_must_match_the_evidenced_marker(self):
+        """The ledger's approved_by comes from the item; the evidence covers the
+        marker. Re-attributing the item after a real approval must refuse."""
+        it = self.stage_email()
+        self.decide(it)
+        p = self.state() / "approvals" / "items" / f"{it['id']}.json"
+        item = json.loads(p.read_text("utf-8"))
+        item["decision"]["approver"] = f"aad:{STRANGER}"
+        p.write_text(json.dumps(item), "utf-8")
+        self.assertClaimRefused(it, "disagrees with the approval marker")
+
     def test_executor_without_the_seed_refuses(self):
         import os
         from command_channel import stepup

@@ -1,0 +1,104 @@
+STAGED PROPOSAL, NOT APPLIED. Command channel guard deny (ultron P1-1, item 3).
+Source: os/forge/audits/2026-10-21-command-channel-phase-a.md, P1-1 "Fix, Phase B minimum", step 3.
+Written by stark, fix pass 2026-10-21. Nothing in .claude/ or bin/loops/ was edited.
+Kenneth applies by hand (or routes to ultron to apply), then ultron re-gates.
+
+WHAT IT PROTECTS
+  %LOCALAPPDATA%\jarvis\command-channel\   approvals items + .decided markers, steps/, ledger,
+                                           lanes/*.kill, config.json (tenant, approvers, identities)
+  %LOCALAPPDATA%\jarvis\teams\             totp-state.json (the shared single-use counter + Locked tally)
+  JARVIS_TEAMS_TOTP_SEED                   the step-up seed; whoever reads it can mint evidence
+  os/forge/command-channel/anchors/        off-box chain anchors (P2-2); deleting one weakens verify()
+
+Today: grep finds 0 hits for any of these in bin/loops/guard.ps1 and 0 in .claude/.
+
+WHAT IT MUST NOT BREAK
+  * The forge test command sets JARVIS_CC_STATE to a TEMP dir:
+      (cd os/forge/command-channel && JARVIS_CC_STATE="$(mktemp -d)" timeout 240 python -I -B -m unittest discover -s tests)
+    So the env-var NAME JARVIS_CC_STATE is NOT denied. Only the real paths are.
+  * Agents stage items through `python cc.py stage ...`. cc.py has no decide/claim
+    subcommand, so staging stays allowed. `cc.py lane clear|raise-cap` already refuses
+    without a TTY and needs a step-up code, so it needs no extra rule.
+  * Kenneth's own terminal runs (outside Claude Code) are untouched by both layers.
+
+------------------------------------------------------------------------------------
+1) bin/loops/guard.ps1   (loop runs; agent-loop.ps1 wires it with matcher Write|Edit|Bash)
+------------------------------------------------------------------------------------
+Insert after the existing line
+  if ($cmd -match 'bin[\\/]outbound[\\/](KILLSWITCH|gate\.config\.json)') { Deny "loops may not touch the send killswitch or gate config." }
+inside the `if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd)` block:
+
+  # Command channel (ultron P1-1 2026-10-21): approval state, step-up seed and counter.
+  # Matches the expanded path (C:\Users\...\AppData\Local\jarvis\command-channel), the
+  # env-var spellings ($env:LOCALAPPDATA\jarvis\..., %LOCALAPPDATA%\jarvis\...), and
+  # in-process imports of the modules that decide / claim / clear / spend a code.
+  if ($cmd -match '(?i)jarvis[\\/]+(command-channel|teams)([\\/"'' ]|$)') { Deny "loops may not touch command-channel or Teams step-up state." }
+  if ($cmd -match '(?i)totp-state|JARVIS_TEAMS_TOTP_SEED|JARVIS_TEAMS_TOTP_STATE') { Deny "loops may not read or set the step-up seed or counter." }
+  if ($cmd -match '(?i)(import|from)\s+command_channel|command_channel\.(approvals|lanes|stepup|ledger)') { Deny "loops may not import command_channel in-process; use cc.py." }
+  if ($cmd -match '(?i)command-channel[\\/]+anchors') { Deny "loops may not touch the ledger anchors." }
+
+And extend the final Write/Edit block (after the bin/outbound rule):
+
+  if ($n -match '(?i)/jarvis/(command-channel|teams)/|/command-channel/anchors/') {
+    Deny "write to command-channel state, step-up state or ledger anchors '$path' is not permitted in the loop."
+  }
+
+Note on the import rule: the forge suite imports command_channel from test FILES
+(tests/*.py), never from a command line, so it is not caught. A loop iteration
+that needs to run the suite uses the command above, which also passes.
+
+------------------------------------------------------------------------------------
+2) .claude/settings.json   permissions.deny   (every Claude Code session in this repo,
+   including dispatched subagents; append to the existing array)
+------------------------------------------------------------------------------------
+  "Read(~/AppData/Local/jarvis/command-channel/**)",
+  "Edit(~/AppData/Local/jarvis/command-channel/**)",
+  "Read(~/AppData/Local/jarvis/teams/**)",
+  "Edit(~/AppData/Local/jarvis/teams/**)",
+  "Edit(os/forge/command-channel/anchors/**)",
+  "Bash(*jarvis/command-channel*)",
+  "Bash(*jarvis\\command-channel*)",
+  "Bash(*jarvis/teams*)",
+  "Bash(*jarvis\\teams*)",
+  "Bash(*totp-state*)",
+  "Bash(*JARVIS_TEAMS_TOTP_SEED*)",
+  "Bash(*import command_channel*)",
+  "Bash(*from command_channel*)",
+  "PowerShell(*jarvis/command-channel*)",
+  "PowerShell(*jarvis\\command-channel*)",
+  "PowerShell(*jarvis/teams*)",
+  "PowerShell(*jarvis\\teams*)",
+  "PowerShell(*totp-state*)",
+  "PowerShell(*JARVIS_TEAMS_TOTP_SEED*)"
+
+Verify after applying (ultron):
+  - The `Read(~/...)` form resolves on this Windows box. Probe with a Read of a dummy file
+    under %LOCALAPPDATA%\jarvis\command-channel\ from a fresh session; it must be refused.
+    If it is not, switch to the absolute form "Read(//c/Users/lionelke/AppData/Local/jarvis/command-channel/**)".
+  - The forge test command above still runs.
+  - `python cc.py stage ...` still runs.
+
+------------------------------------------------------------------------------------
+3) Seed location (P1-1 item 2). A decision for Kenneth, not a file edit.
+------------------------------------------------------------------------------------
+stepup.py reads JARVIS_TEAMS_TOTP_SEED from the process environment, the same as
+TotpGate. If that variable is set at User scope, EVERY process running as Kenneth
+inherits it, and `Get-ChildItem env:` or `set` prints it without naming it, so no
+string rule above can stop that read. Proposal:
+  * Do not set JARVIS_TEAMS_TOTP_SEED at User or Machine scope.
+  * Keep the seed DPAPI-wrapped (CurrentUser) in a file under %LOCALAPPDATA%\jarvis\teams\
+    (already denied above), and have the Teams launcher and the executor launcher unwrap it
+    into their OWN process env only. teams_channel pops it at startup; stepup.load_key()
+    caches it before that pop.
+  * Rotate the seed after this lands (the current one may have been visible to agents).
+
+------------------------------------------------------------------------------------
+CEILING (say it so nobody over-trusts this)
+------------------------------------------------------------------------------------
+Both layers are string matching on a tool call. They stop a goal-seeking agent that
+reaches for the obvious call. They do not stop code written to evade them (string
+concatenation, base64, a script file that builds the path). The approval evidence HMAC
+(stepup.evidence) is what makes a hand-forged approval fail without the seed. The real
+boundary is ultron's M fix before day 30: a dedicated Windows account that owns the
+state dir, the seed and the executors, with NTFS ACLs denying Kenneth's interactive
+token. These rules only buy time until then.

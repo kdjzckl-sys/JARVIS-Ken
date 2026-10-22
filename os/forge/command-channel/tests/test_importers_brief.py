@@ -215,6 +215,8 @@ class TestBrief(StateTest):
         sec = self.sent_section()
         rows = [ln for ln in sec.splitlines() if " SENT autoreply-email/email -> " in ln]
         self.assertEqual(len(rows), 15)                        # 30 ledger rows, 15 actions, none cut
+        self.assertEqual(sum(1 for ln in sec.splitlines() if " autoreply-email/email -> " in ln), 15)
+        self.assertNotIn("UNCONFIRMED?", sec)                  # CLICKING folded into its SENT, not its own line
         for i in range(15):
             self.assertIn(f"p{i}@example.com", sec)
         self.assertIn(long.strip(), sec)                       # full text in the markdown
@@ -272,6 +274,13 @@ class TestBrief(StateTest):
         self.assertIn("KILL_TRIP autoreply-teams", sec)
         v = ledger.verify()
         self.assertIn(f"Ledger: {v.lines} lines, head {v.head[:8]}", sec)
+
+    def test_brief_build_anchors_the_chain(self):
+        self.send(1)
+        r = self.build()
+        v = ledger.verify()
+        self.assertEqual((r["anchor"]["lines"], r["anchor"]["head_sha256"]), (v.lines, v.head))
+        self.assertTrue(Path(r["anchor"]["path"]).is_file())
 
     # ---------------------------------------------------------- ultron P2-7
 
