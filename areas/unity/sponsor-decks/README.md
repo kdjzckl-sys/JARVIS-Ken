@@ -58,8 +58,19 @@ Open before either goes out:
       everywhere: these decks, `../web/journey/`, `../journey-campaign/`, `../charter-deck/`,
       `../winston-roberts-brief-2026-10-12.md`. Vercel preview `qdpy7bmei` shows the stale Nov 4; `jigkg0d7v`
       (Nov 9) predates later edits. Neither is current; nothing was redeployed on 10-19.
-- [ ] **Start time pending Nasdaq.** 10 a.m. if they can move it, otherwise 9 or 9:30. Both pieces keep
-      10 a.m.&ndash;noon (the version Kenneth sent the Dean on 10-16) until Nasdaq answers; the program times would shift with it.
+- [x] **Program is Jeff only, 10:00&ndash;10:45 a.m.** (Kenneth, 2026-10-22; Jeff confirmed for 10&ndash;10:45 with a 10:45
+      departure). 9:30 arrival and seating (students come from 9:30 class), 10:00&ndash;10:30 moderated fireside chat,
+      10:30&ndash;10:45 student Q&A, 10:45 close. **The executive panel is gone**, and so are the Gaiters/Schild welcome,
+      Ken's intro, closing reflections and Connections &amp; Departure. The student cover's "Welcome &amp; Opening" column
+      is now "The Format". The student p2 got a Jeff feature band and sponsor p3 a "Forty-Five Minutes, One Leader" block
+      to fill the space the cut segments left.
+- [ ] **The 9:00&ndash;9:30 meeting with Kenneth and university leadership** is a request to Nasdaq ("Could Jeff arrive at
+      9:00?"), not confirmed. It's private, so it's on neither piece.
+- [ ] **Sponsor tier benefits now promise segments that don't exist.** p4/p5 still offer "recognition during opening and
+      closing remarks" (Presenting), "opening remarks" (Premier) and a "brief sponsor welcome", which is Unity's copy, and
+      the 45-minute program has no opening or closing segment. John has to decide: fold them into the fireside chat's
+      intro, or rewrite the tiers. p3's "Where Sponsors Appear" box and p5's representatives row were reworded to drop
+      Connections &amp; Departure. The fireside moderator isn't named anywhere (the old copy said "a journalist").
 - [ ] **No RSVP or registration route** in the source, so the student sheet doesn't tell anyone how to attend.
 - [ ] "Watch a Unity Gathering" was dropped from both because there's no link target on disk.
 - [ ] The exact room on campus is TBA. Both pieces say it will be announced.

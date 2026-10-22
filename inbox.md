@@ -371,3 +371,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-22 09:49] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-21-wishew-40-verify-pass.md (turns=6, cost=$1.0042)
 [2026-10-22 12:44] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-22-markets-midday.md (turns=19, cost=$1.4418)
 [2026-10-22 12:48] bmw FAILED — API max_turns: max_turns
+[2026-10-22T12:55:49] [P1] ultron escalation — alt-ego: Guest run da79cf2: web SHIP today; NATIVE blocked - appUrlOpen raw token + guest claim lets an attacker link capture a guest's answers (XS fix)  Brief: os/forge/audits/2026-10-22-altego-guest-run.md

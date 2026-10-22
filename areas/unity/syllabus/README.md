@@ -41,6 +41,16 @@ one three-week group per page (`tbody.g`, kept whole). It's dressed in Unity's b
 Poppins/Inter, ink and yellow. Kansal's syllabus itself was NOT rebranded: it carries his name and Seton Hall
 contacts, and no Seton Hall or Stillman mark appears here. Both editions share `WEEKS` and the copy check.
 
+**John Gaiters' feedback, 2026-10-22 (classic only).** It's now 9 pages, at the ceiling. Added word for word:
+the Assessment of Learning intro, the standard Seton Hall grading scale (a table), Student Competencies (a new
+section after Learning Outcomes), the attendance/lateness/recording policies, late work at 10% per day, extra
+credit, grading questions, DSS, academic integrity, citations and generative AI, plus his title, website and
+location in Instructor Info. The record is `john-feedback-2026-10-22.md`; `build.py` fails on any word between
+its ADOPTED markers that's missing from the output. John's copy replaced the condensed "Attendance" and
+"Integrity and AI" norms. **Not adopted:** his two exam policies (make-up exams, early exams), because the course
+has no exams. They're quoted at the bottom of the record for John to decide. The designed edition doesn't have
+any of this yet. Any further addition has to cut something, or `max_pages` goes to 10.
+
 `--low-disk` lowers the free-space floor from 2 GB to 0.1 GB for one run. Kenneth OK'd it on 2026-10-21 when
 page-file growth left C: at 0.22 GB. It is not a default.
 

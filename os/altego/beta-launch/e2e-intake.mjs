@@ -184,7 +184,8 @@ try {
   } else console.log('UNLOCK', 'no unlock button (birth-first build or chart already present)');
 
   // ---- Worlds: Enter your worlds -> picker -> tap Enter -> each tab -------
-  const enter = await p.$('text=/enter your worlds/i');
+  // Button only: the hidden #auth-save-note ("...enter your worlds...") also matches a text= selector.
+  const enter = await p.$('button:has-text("Enter Your Worlds")');
   if (enter) { await enter.scrollIntoViewIfNeeded(); await enter.click(); await p.waitForTimeout(3000); }
   // Guest run (GTM 2026-10-21): a signed-out run gets the save gate here instead of the
   // worlds. Record it, then continue as a saved account so the worlds checks still run.

@@ -35,8 +35,8 @@ original Nasdaq headshot are kept in `Downloads/Unity-Journey-Posters/_source/`,
 ## Open before anything posts
 
 - [ ] **RSVP link.** It's the Microsoft Form Samantha and Elijah are building. Re-run with `--rsvp`.
-- [ ] **Start time.** It's pending Nasdaq: 10 a.m. if they can move it, otherwise 9 or 9:30. It's in
-      `FACTS`, along with the program times T1–T6, which shift with it.
+- [x] **Start time.** Set 2026-10-22: 10–10:45 a.m., Jeff only, no executive panel. Poster 03 runs four rows
+      (9:30 arrival, 10:00 fireside chat, 10:30 Q&A, 10:45 close) from `FACTS` T1–T4; poster 05's ticket copy dropped the panel.
 - [ ] **Title.** The posters use Nasdaq's own bio: "Chief Revenue Officer & Global Head of
       Listings". Unity national's copy says "Global Head of Revenue and Global Head of Listings".
       Pick one and keep every surface on it.

@@ -14,7 +14,7 @@ top_finding: Native only - unvalidated appUrlOpen #access_token + the new guest 
 
 # Alt. Ego guest run: security gate, 2026-10-22
 
-Status: verdict FINAL from code review. Browser test results appended under "Test runs" as they finish.
+Status: FINAL. Code review plus 4 browser runs (guest-flow 19/19; e2e chromium + webkit green once a test-selector collision is scoped; see Test runs).
 
 ## Verdict: SHIP-WITH-FIXES (web: SHIP today; native build: BLOCKED until P1-1 lands)
 
@@ -61,7 +61,7 @@ Commit da79cf2 only: alt-ego-app.html (+143), index.html (3 CTA hrefs), server/r
 
 #### [P2-1] Reloading after the reveal skips the save gate; the guest lands in the worlds shown as "Signed in."
 - **Where:** load-time restore alt-ego-app.html:21097-21100 (`if (state.archetype) { ...; enterApp(); }`); `hideAuthGate()` shows the Account link whenever the seam exists (16051-16052); `openAccountModal()` prints "Signed in." when there is no user (19710).
-- **What:** the save gate is only wired into `showWorldSelect()`. A guest who reloads after the reveal (or whose Instagram in-app browser restores the page) goes straight to `enterApp()` with no account. `startGuest()` -> `hideAuthGate()` then shows the "Account" link, whose modal says "Signed in." No data leaves the device: every world endpoint that touches the server is `requireAuth` (llm `...user`, module-progress, credentials mint/list), and `authFetch` throws `auth_required`, which callers treat as offline. So this is not a confidentiality issue. It is an auth-state integrity issue (the UI tells a signed-out person they are signed in) and a silent data-loss path: nothing a guest does in the worlds is ever saved, and there is no sign-in affordance from there.
+- **What:** the save gate is only wired into `showWorldSelect()`. A guest who reloads after the reveal (or whose Instagram in-app browser restores the page) goes straight to `enterApp()` with no account. `startGuest()` -> `hideAuthGate()` then shows the "Account" link, whose modal says "Signed in." (Probe-confirmed: this is true for EVERY guest from the first screen, not only after a reload.) No data leaves the device: every world endpoint that touches the server is `requireAuth` (llm `...user`, module-progress, credentials mint/list), and `authFetch` throws `auth_required`, which callers treat as offline. So this is not a confidentiality issue. It is an auth-state integrity issue (the UI tells a signed-out person they are signed in) and a silent data-loss path: nothing a guest does in the worlds is ever saved, and there is no sign-in affordance from there.
 - **Fix (XS):**
   ```js
   // top of enterApp(startWorld)
@@ -118,3 +118,24 @@ Local server: `PORT=3077 SERVE_STATIC=1 DATABASE_URL= node server.js` (flat-file
 
 1. **guest-flow.mjs: 19/19 PASS, exit 0.** Covers new visitor, ?start=1, returning account keeps gate + state, guest button wipe, stale guest wipe, in-app save gate, and all four claim rules.
 2. **e2e-intake.mjs chromium: FAIL at e2e-intake.mjs:188, a TEST-SELECTOR COLLISION, not an app regression.** The intake reached the reveal (48 steps, archetype computed; birth-optional unlock left the archetype unchanged), then `p.$('text=/enter your worlds/i')` timed out on "element is not visible". A probe confirmed the first match is now the commit's own hidden `<p id="auth-save-note" hidden>Save your result to enter your worlds...` (alt-ego-app.html, auth gate markup), which sits earlier in the DOM than the reveal button. Leaf matches: `auth-save-note[hidden]`, `BUTTON`, `SCRIPT`. **Fix for PRISM (test, not app):** e2e-intake.mjs:188 should use `p.$('button:has-text("Enter Your Worlds")')`. I did not edit the test (read-only gate). The same probe confirmed `isGuestRun() === true` right after a fresh /app load (guest auto-start works in the real seam).
+3. **e2e-intake chromium, re-run from a scratchpad copy with ONLY that selector changed (1 replacement): PASS, exit 0, `ERRORS console [] page []`.** Full intake -> reveal -> save gate -> worlds -> tabs -> Higher-Self plans/sessions rendered. So the app regression surface is green; the only red was the test's selector.
+4. **e2e-intake webkit (iPhone 13 profile, same scratchpad copy): PASS, exit 0.** Reveal after 51 steps, `SAVE_GATE {"shown":true}`, `ERRORS console [] page []`.
+5. **P2-1 probe (scratchpad p21.mjs):** on a FRESH guest load (entry screen, no archetype) `#sign-out-link.shown` is already true, and opening it renders **"Signed in."** So the misleading account state applies to every guest from the first screen, not only after a reload. The reload-into-worlds half is confirmed from code rather than a probe (the in-page golden seed did not build an archetype on this build): `state` boots from this tab's sessionStorage (alt-ego-app.html:10330), the load-time restore calls `enterApp()` whenever `state.archetype` exists (21097-21100), and `startGuest()` short-circuits on the matching nonce with no wipe.
+
+Server stopped after the runs (port 3077 listener killed). Nothing in the alt-ego worktree was modified; the e2e copy and probes live only in the session scratchpad.
+
+## Not checked
+
+- A real Google OAuth round trip into the claim (the local server has no Google client). The claim was exercised by guest-flow T6 against the in-page `applyProfileToState` with synthetic profiles, plus code review of the redirect path (sessionStorage survives the same-tab cross-origin round trip).
+- Native: no device or simulator build. P1-1 is from code reading of the shipped `appUrlOpen` handler. I did not attempt it end to end.
+- Prod env flags (PROFILE_REQUIRE_OWNER, Google/email enablement) on Render: not readable from here.
+- Real Instagram in-app browser behaviour (UA string, "Open in browser" storage behaviour). That is a funnel question, noted above.
+
+## For Vision (knowledge-gap topics)
+
+- How login CSRF / session fixation turns into data theft once an app carries anonymous pre-auth state into whichever account signs in next (the "claim on sign-in" pattern), and which binding controls defeat it: sign-in intent markers bound to the initiating tab, showing the destination account before merging, and why custom-scheme deep links are not an authenticated channel.  [ultron alt-ego 2026-10-22 P1]
+
+## Next pass
+
+1. After PRISM lands P1-1 + P2-1: re-gate the diff (XS), and fix e2e-intake.mjs:188's selector so the repo's own regression is green without a scratchpad copy.
+2. Before the first native build that carries the guest path: close the ledgered appUrlOpen `#access_token` branch (2026-10-02 / 2026-10-03 entries) and run a device test that fires `altego://auth/callback#access_token=<other account>` mid-guest-run. Expected: no claim.
