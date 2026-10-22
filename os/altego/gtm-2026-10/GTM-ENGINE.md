@@ -95,6 +95,15 @@ Inputs are what Kenneth controls, so they're the commitments. Outputs are read, 
 **Kill condition (v2 engine):** if 10 reels and 80 sends go out by 10-31 and tagged starts are still under 10, the loop isn't the problem. The hook is, and v3 changes the offer (what the test promises), not the volume.
 **Kill check:** 2026-11-01. That's also when YC (11-02) and speedrun (11-01) want a traction line, so the same numbers go in the applications.
 
+## 5b. VC Council verdict: CHANGE 6-0 -> proposed v2.1 (pending Kenneth)
+
+Full record: vc-council/runs/2026-10-21-gtm-v2.md. Nobody voted volume or hook. Three said the promise, three said market / watching users / measurement. Proposed v2.1:
+1. **Deploy first.** Guest run (wall fix) + prompt-1 fix go live before any reel counts toward conversion. Reels keep posting daily for reach (the north star); the conversion clock starts at deploy.
+2. **Sends become card challenges into networks.** Seed 2-3 SHU group chats / club rosters with Kenneth's own Origin Card + `?c=<his archetype>&via=kenneth-ep120` ("guess my shadow, then see yours"). Split them into two promise arms on two tags (A: the full read, B: "one sentence, early read, send your card").
+3. **One sit-along a day** (hand over the phone, watch through prompt 2, log where they hesitate) until 10 are logged.
+4. **Asked vs Unasked** on the scoreboard (built 10-22, scoreboard.mjs). YC/speedrun report both separately.
+5. **Kill line replaced:** by 11-01, with both fixes live, Unasked starts < 10 AND card-loop finishers < 3 -> v3 changes the offer.
+
 ## 6. Posting and A/B/C
 
 - Kenneth's grant: "post anything, but through me first". PRISM's reading: **every piece is approved by Kenneth before it goes out, and Kenneth publishes it.** The OS hard rule (nothing auto-posts, every export is published by hand) stands. An agent-publishes-after-approval path needs a ratified decision + an IG token: drafted at proposals/2026-10-21-approved-agent-publish.md, Kenneth's call.

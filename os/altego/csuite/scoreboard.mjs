@@ -78,6 +78,28 @@ try {
   for (const [g, a] of Object.entries(agg)) console.log(`     ${pad(g, 24)} landed ${pad(a.landed, 4)} started ${pad(a.start, 4)} finished ${pad(a.complete, 4)} ${a.tags.slice(0, 6).join(' ')}`);
   const nonFriend = Object.entries(agg).filter(([g]) => g !== 'untagged').reduce((s, [, a]) => s + a.complete, 0);
   console.log(flag(false, `finishers on tagged channels (7d): ${nonFriend}   Nov 1 target: 25 from non-friend tags`));
+
+  // ASKED vs UNASKED (VC Council 2026-10-22, gurley). Asked = people Kenneth reached
+  // himself (ep1xx sends/QRs, ep2NN creator outreach). Unasked = reels, bio, brand
+  // account, and card:<archetype> = an Origin Card link someone else shared.
+  // Only Unasked is evidence of pull; report the two separately everywhere (YC too).
+  const side = (via) => {
+    if (/^card:/.test(via || '')) return 'unasked';
+    const m = /^kenneth-ep(\d+)$/.exec(via || '');
+    if (m) return +m[1] >= 100 ? 'asked' : 'unasked';
+    if (/^altdotego-ep/.test(via || '')) return 'unasked';
+    return 'other';
+  };
+  const sum = { asked: { start: 0, complete: 0 }, unasked: { start: 0, complete: 0 }, card: { start: 0, complete: 0 } };
+  for (const r of rows) {
+    const s = side(r.via); if (s === 'other') continue;
+    sum[s].start += r.intake_start || 0; sum[s].complete += r.intake_complete || 0;
+    if (/^card:/.test(r.via || '')) { sum.card.start += r.intake_start || 0; sum.card.complete += r.intake_complete || 0; }
+  }
+  console.log(`     ASKED    started ${pad(sum.asked.start, 4)} finished ${pad(sum.asked.complete, 4)}   (your sends, QRs, creators)`);
+  console.log(`     UNASKED  started ${pad(sum.unasked.start, 4)} finished ${pad(sum.unasked.complete, 4)}   (reels, bio, brand, cards others shared)`);
+  console.log(`     card loop (untagged ?c=): started ${sum.card.start}, finished ${sum.card.complete}`);
+  console.log(flag(false, `council kill line (needs both fixes live; read 11-01 over the window since deploy, not this 7d view): unasked starts ${sum.unasked.start}/10, card finishers ${sum.card.complete}/3`));
 } catch (e) { console.log(flag(true, `via read failed: ${e.message}`)); }
 
 // 4. Reels registered via /posted
