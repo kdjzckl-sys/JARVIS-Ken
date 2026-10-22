@@ -91,6 +91,8 @@ If you'd rather go through them out loud, I'm keeping Saturday open for 20-minut
 Kenneth Lionel
 Auctus Systems & Ops · (917) 703-1115
 auctussystemsops.com
+Auctus Systems & Ops, 923 Garden St, Apt 2, Hoboken, NJ 07030
+Don't want these? Reply "unsubscribe" and you won't get another.
 
 P.S. The issue on the site was written on the July reading (12%, with NAR's table). Same argument, older number: https://auctussystemsops.com/newsletter/the-12-percent?utm_source=newsletter&utm_medium=email&utm_campaign=nl-08-the-12-percent-email
 
