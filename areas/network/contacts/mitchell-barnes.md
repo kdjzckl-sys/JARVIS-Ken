@@ -16,6 +16,7 @@ next_touch: ""
 priority: medium
 pirate_overlap: false
 email: mbarnes@tcb.org
+email_dead: "2026-10-22 auto-reply: no longer with The Conference Board (forwarding desk jshu@tcb.org). Do NOT follow up; find his new seat before any re-touch."
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: "https://www.linkedin.com/in/mitbarnes/"

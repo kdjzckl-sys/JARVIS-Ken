@@ -11,7 +11,7 @@ people = json.load(open(os.path.join(HERE, "people-on-file.json"), encoding="utf
 DESK = {"cash_eq": "cash eq", "eq_deriv": "options", "delta_one": "ETF/delta one", "rates": "rates", "commod": "commodities",
         "credit": "credit", "fx": "FX", "macro": "macro", "systematic": "systematic", "crypto": "crypto",
         "pred": "prediction mkts", "other": "other", "unknown": "not itemized"}
-BSHORT = {"a": "prop", "b": "HF", "c": "commod", "d": "BD", "e": "AI"}
+BSHORT = {"a": "prop", "b": "HF", "c": "commod", "d": "BD", "e": "AI", "f": "FI AM", "g": "FI adv/IDB"}
 HC = {  # display overrides for headcounts the source states as a range or phrase
     "Wolverine Trading": "342-390", "Group One Trading": "over 100", "Headlands Technologies": "over 150",
     "Radix Trading": "under 150", "Gelber Group": "over 200", "R. Seelaus & Co.": "60+", "Odeon Capital Group": "100+ (S&T/research only)",

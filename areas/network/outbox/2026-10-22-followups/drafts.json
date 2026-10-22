@@ -1,64 +1,80 @@
 [
   {
     "id": "alejandro-cuadrado",
+    "batch": "follow-up 1 of 2",
     "to": "alejandro.cuadrado@bbva.com",
     "level": "md",
+    "verdict": "MD GATE - your call",
     "subject": "RE: What sovereign ratings taught a currency strategist",
     "note": "His 10-12 auto-reply said business travel and pointed to David Fritz. Reply ON the original thread in Sent Items if you can.",
     "body": "Hi Alejandro,\n\nI saw you were traveling when my note landed on the 12th, so I wanted to bring it back to the top. How the sovereign ratings years shaped the way you read currencies is still the thing I'd most like to hear about.\n\nCould we do a quick call on a Monday, Wednesday or Friday? I'll work around your schedule. No worries if travel makes that hard; a line or two by email would mean just as much.\n\nBest,\nKenneth"
   },
   {
     "id": "clara-may-bradbury",
+    "batch": "follow-up 1 of 2",
     "to": "claramay.bradbury@bbva.com",
     "level": "analyst",
+    "verdict": "SEND",
     "subject": "RE: Corporate Banking to Credit Desk Strategy in two years",
     "note": "London-based. The ask offers his morning = her afternoon.",
     "body": "Hi Clara,\n\nFollowing up on last week's note. The internal move from Corporate Banking onto the Credit Desk Strategy team is the part I keep wanting to understand.\n\nWould a quick call on a Monday, Wednesday or Friday work? I'm on New York time and can do a morning here, which is your afternoon. If that's not possible right now, even a short reply on what made the move possible would help.\n\nBest,\nKenneth"
   },
   {
     "id": "brandon-vazquez",
+    "batch": "follow-up 1 of 2",
     "to": "bvazquez@williamblair.com",
     "level": "analyst",
+    "verdict": "SEND",
     "subject": "RE: Investor relations to the sell-side",
     "note": "",
     "body": "Hi Brandon,\n\nCircling back on my note from the 14th. Going from medtech investor relations at the Ruth Group to running your own coverage is a jump I'd love to hear you walk through.\n\nIs there a Monday, Wednesday or Friday in the next two weeks when a short call would fit? I'll go around your calendar. If that's not easy, one sentence by email on what carried over from IR would already be useful.\n\nThanks,\nKenneth"
   },
   {
     "id": "ashley-teti",
+    "batch": "follow-up 1 of 2",
     "to": "ashley.teti@psc.com",
     "level": "vp",
+    "verdict": "SEND",
     "subject": "RE: Liquidnet training program to head of electronic sales",
     "note": "",
     "body": "Hi Ashley,\n\nA short follow-up to my note last week. Liquidnet's training program to heading electronic sales at Piper Sandler is the path I most want to learn from as I look at markets seats.\n\nWould you be open to a quick call on a Monday, Wednesday or Friday? Any time that works for you works for me. No worries if the desk is too busy; a quick reply is plenty.\n\nBest,\nKenneth"
   },
   {
     "id": "david-fritz",
+    "batch": "follow-up 1 of 2",
     "to": "david.fritz@bbva.com",
     "level": "vp",
+    "verdict": "SEND",
     "subject": "RE: IMF, World Bank, Exante, then a BBVA FX seat",
     "note": "Cuadrado's out-of-office named Fritz as his cover, so Fritz has seen the BBVA name twice. Do not mention the OOO.",
     "body": "Hi David,\n\nBumping my note from last week. I'm still curious how the IMF and World Bank work carried over once you were writing FX calls for a desk at BBVA.\n\nCould we find time for a quick call on a Monday, Wednesday or Friday? I'm flexible and can work around your day. If that's not easy to fit in, I'd be glad to take your answer by email instead.\n\nBest,\nKenneth"
   },
   {
     "id": "volodymyr-kmetyk",
+    "batch": "follow-up 1 of 2",
     "to": "volodymyr.kmetyk@bbva.com",
     "level": "analyst",
+    "verdict": "SEND",
     "subject": "RE: From the equity derivatives internship to Equity & ESG Strategy",
     "note": "",
     "body": "Hi Volodymyr,\n\nFollowing up once on my email from the 14th. How the equity derivatives internship led into a full-time seat on Equity & ESG Strategy is the part I'd most like to understand.\n\nWould a short call on a Monday, Wednesday or Friday be possible? Happy to go with whatever time is easiest for you. If that's not convenient, a two-line answer by email works too.\n\nBest,\nKenneth"
   },
   {
     "id": "lila-barker",
+    "batch": "follow-up 1 of 2",
     "to": "lbarker@silvercrestgroup.com",
     "level": "analyst",
+    "verdict": "SEND",
     "subject": "RE: Global Equity Analyst at Silvercrest: coverage split",
     "note": "",
     "body": "Hi Lila,\n\nI wanted to follow up on my note from last week about how you split coverage as a global equity analyst at Silvercrest.\n\nWould you have time for a quick call on a Monday, Wednesday or Friday? I'll work around your schedule. If that's not possible, I'd still value a quick reply on how the split is decided.\n\nBest,\nKenneth"
   },
   {
     "id": "phil-mackintosh",
+    "batch": "follow-up 1 of 2",
     "to": "phil.mackintosh@nasdaq.com",
     "level": "md",
+    "verdict": "MD GATE - your call",
     "subject": "RE: From KPMG chartered accountant to Nasdaq",
     "note": "HELD by the md gate (bank/large-firm MD call ask; levels.json unratified). Send only with --no-gate on your call, or swap the last paragraph for alt_no_call_close.",
     "body": "Hi Phil,\n\nA quick follow-up on my email from last week. The move from chartered accountant at KPMG into market structure at Nasdaq is a path I'd really like to understand.\n\nWould a brief call on a Monday, Wednesday or Friday be possible? I'll work around your schedule. If that isn't realistic, one line on what the accounting years gave you would help a lot.\n\nBest,\nKenneth",
@@ -66,8 +82,12 @@
   },
   {
     "id": "toby-shea",
+    "batch": "follow-up 1 of 2",
     "to": "toby.shea@moodys.com",
     "level": "vp",
+    "verdict": "SEND",
     "subject": "RE: Chemical engineering, Fletcher, then utilities credit",
     "note": "",
     "body": "Hi Toby,\n\nCircling back on my note from the 14th. Chemical engineering, then Fletcher, then utilities credit at Moody's is an unusual path, and I'd like to hear how the engineering side shows up in the credit work.\n\nDo you have room for a short call on a Monday, Wednesday or Friday? I can make any time you name work. If that's not easy, a reply by email is just as welcome.\n\nThanks,\nKenneth"
+  }
+]

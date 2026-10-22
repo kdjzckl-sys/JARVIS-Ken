@@ -24,9 +24,12 @@
 import json, os, re, sys
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
-FILES = ["prop-ny.json", "prop-chi.json", "hedge.json", "commodity.json", "bd.json", "ai.json"]
+# fi-desks.json (2026-10-22, hunter FI sweep): its records carry their own r/d/p/s27/elig/loc, so they need no CLASS row.
+FILES = ["prop-ny.json", "prop-chi.json", "hedge.json", "commodity.json", "bd.json", "ai.json", "fi-desks.json"]
+SELF_CLASSED = {"fi-desks.json"}
 BUCKET_NAME = {"a": "prop / market maker", "b": "hedge fund", "c": "commodity merchant",
-               "d": "boutique broker-dealer", "e": "AI / ML trading"}
+               "d": "boutique broker-dealer", "e": "AI / ML trading",
+               "f": "FI asset manager", "g": "rates/derivatives advisory, IDB or FI platform"}
 
 ALIAS = {
     "DV Trading (DV Group)": "DV Trading", "DV Trading (successor to seed #7 Allston)": "DV Trading",
@@ -332,7 +335,7 @@ def main():
                             "source_url": f.get("headcount_source_url"), "note": f.get("notes")}); continue
         if key in REMOVED:
             removed.append({"firm": key, "bucket": f.get("bucket"), "reason": REMOVED[key], "source_url": f.get("headcount_source_url") or f.get("careers_url")}); continue
-        c = CLASS[key]
+        c = CLASS.get(key) or (f if set(f.get("source_files", [])) & SELF_CLASSED else CLASS[key])
         f.update(r=c["r"], d=c["d"], p=c["p"], s27=c["s27"], elig=c["elig"], loc=c["loc"])
         f["tier_norm"] = {"A": "A", "B": "B"}.get(str(f.get("tier")), "?")
         f["conf_norm"] = conf_label(f)
