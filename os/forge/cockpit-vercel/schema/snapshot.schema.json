@@ -40,7 +40,7 @@
       "type": "object", "additionalProperties": false, "required": ["source_ts", "data"],
       "properties": { "source_ts": { "type": "null" }, "data": { "type": "null" } }
     },
-    "os": { "enum": ["auctus", "altego", "career", "forge", "self", "kernel"] },
+    "os": { "enum": ["torque", "prism", "outcry", "anvil", "ballast", "kernel"] },
     "agent": { "enum": [
       "torque", "rolls", "mercedes", "bmw", "bosch", "dyno", "cruise", "apex", "paddock", "spark", "lambo", "aston", "spotter", "maverick",
       "prism", "maybach", "bugatti", "ferrari", "midas", "pagani",
@@ -52,18 +52,18 @@
     ] },
     "run_status": { "enum": ["ok", "fail", "timeout", "skipped", "budget"] },
     "loop_id": { "enum": [
-      "JARVIS-Agent-Bmw", "JARVIS-Agent-Bmw-Nightly", "JARVIS-Agent-Dyno", "JARVIS-Agent-Lambo", "JARVIS-Agent-Mercedes", "JARVIS-Agent-Aston", "JARVIS-Agent-Rolls", "JARVIS-Agent-Spotter", "JARVIS-Auctus-Boutique-Filter",
-      "JARVIS-Agent-Maybach", "JARVIS-Agent-Bugatti", "JARVIS-Agent-Ferrari",
-      "JARVIS-Agent-Hunter", "JARVIS-Agent-Extro", "JARVIS-Agent-Pirate", "JARVIS-Agent-Kenny", "JARVIS-Agent-Kenny-Open", "JARVIS-Agent-Kenny-Midday", "JARVIS-Agent-Kenny-Preclose", "JARVIS-Agent-Kenny-Close", "JARVIS-Agent-Kenny-Postclose", "JARVIS-Agent-Kenny-Podcast", "JARVIS-Connect-Queue", "JARVIS-Connect-Sheet",
-      "JARVIS-Agent-Reaper", "JARVIS-Agent-Vision",
-      "JARVIS-Agent-Structuro", "JARVIS-Agent-Ford", "JARVIS-Agent-Berkshire",
-      "JARVIS-Agent-Chairman", "JARVIS-Agent-Chairman-Digest", "JARVIS-Daily-Brief", "JARVIS-Agent-Inbox", "JarvisWatchdog"
+      "agent-bmw", "agent-bmw-nightly", "agent-dyno", "agent-lambo", "agent-mercedes", "agent-aston", "agent-rolls", "agent-spotter", "boutique-filter",
+      "agent-maybach", "agent-bugatti", "agent-ferrari",
+      "agent-hunter", "agent-extro", "agent-pirate", "agent-kenny", "agent-kenny-open", "agent-kenny-midday", "agent-kenny-preclose", "agent-kenny-close", "agent-kenny-postclose", "agent-kenny-podcast", "connect-queue", "connect-sheet",
+      "agent-reaper", "agent-vision",
+      "agent-structuro", "agent-ford", "agent-berkshire",
+      "agent-chairman", "agent-chairman-digest", "daily-brief", "agent-inbox", "watchdog"
     ] },
     "loop_status": { "enum": ["ok", "failed", "killed", "running", "stale", "never", "deferred", "pending", "idle"] },
-    "metric_id": { "enum": ["auctus_qualified_calls_7d", "altego_ig_reach", "career_live_conversations_7d", "forge_verified_increments_7d", "self_nonneg_held"] },
+    "metric_id": { "enum": ["torque_qualified_calls_7d", "prism_ig_reach", "outcry_live_conversations_7d", "anvil_verified_increments_7d", "ballast_nonneg_held"] },
     "stage": { "enum": ["sourced", "contacted", "replied", "meeting", "proposal", "won", "lost", "other"] },
     "category": { "enum": ["class", "work", "call", "personal", "other"] },
-    "lane": { "enum": ["auctus-email", "autoreply-email", "autoreply-teams", "linkedin-exec"] },
+    "lane": { "enum": ["cold-email", "autoreply-email", "autoreply-teams", "linkedin-exec"] },
     "lane_mode": { "enum": ["live", "drafts-only", "manual-only", "off"] },
     "kill_switch": { "enum": ["up", "down", "permanent"] },
     "severity": { "enum": ["P0", "P1", "P2", "P3"] },

@@ -52,6 +52,38 @@ LANE_ENUM = tuple(DEFS["lane"]["enum"])
 LANE_MODE_ENUM = frozenset(DEFS["lane_mode"]["enum"])
 SEVERITY_ENUM = tuple(DEFS["severity"]["enum"])
 
+# The wire never names Kenneth's own entities. The revolver guard treats
+# "auctus", "altego" and "jarvis" as identity terms (guard.mjs
+# IDENTITY_TERMS_DEFAULT), and a leaked snapshot should not say whose fleet it
+# describes. So OSes travel as their codenames and scheduled tasks as neutral ids;
+# the app maps them back to labels on the server.
+CODENAME = {"auctus": "torque", "altego": "prism", "career": "outcry", "forge": "anvil", "self": "ballast",
+            "kernel": "kernel"}
+
+# Scheduled task name (box) -> loop id (wire). Closed: a task not listed here is
+# counted in `unlisted` and never named, because task names can carry text
+# (sticky-note reminders embed firm names in theirs).
+TASK_TO_LOOP = {
+    "JARVIS-Agent-Bmw": "agent-bmw", "JARVIS-Agent-Bmw-Nightly": "agent-bmw-nightly",
+    "JARVIS-Agent-Dyno": "agent-dyno", "JARVIS-Agent-Lambo": "agent-lambo",
+    "JARVIS-Agent-Mercedes": "agent-mercedes", "JARVIS-Agent-Aston": "agent-aston",
+    "JARVIS-Agent-Rolls": "agent-rolls", "JARVIS-Agent-Spotter": "agent-spotter",
+    "JARVIS-Auctus-Boutique-Filter": "boutique-filter",
+    "JARVIS-Agent-Maybach": "agent-maybach", "JARVIS-Agent-Bugatti": "agent-bugatti",
+    "JARVIS-Agent-Ferrari": "agent-ferrari",
+    "JARVIS-Agent-Hunter": "agent-hunter", "JARVIS-Agent-Extro": "agent-extro",
+    "JARVIS-Agent-Pirate": "agent-pirate", "JARVIS-Agent-Kenny": "agent-kenny",
+    "JARVIS-Agent-Kenny-Open": "agent-kenny-open", "JARVIS-Agent-Kenny-Midday": "agent-kenny-midday",
+    "JARVIS-Agent-Kenny-Preclose": "agent-kenny-preclose", "JARVIS-Agent-Kenny-Close": "agent-kenny-close",
+    "JARVIS-Agent-Kenny-Postclose": "agent-kenny-postclose", "JARVIS-Agent-Kenny-Podcast": "agent-kenny-podcast",
+    "JARVIS-Connect-Queue": "connect-queue", "JARVIS-Connect-Sheet": "connect-sheet",
+    "JARVIS-Agent-Reaper": "agent-reaper", "JARVIS-Agent-Vision": "agent-vision",
+    "JARVIS-Agent-Structuro": "agent-structuro", "JARVIS-Agent-Ford": "agent-ford",
+    "JARVIS-Agent-Berkshire": "agent-berkshire",
+    "JARVIS-Agent-Chairman": "agent-chairman", "JARVIS-Agent-Chairman-Digest": "agent-chairman-digest",
+    "JARVIS-Daily-Brief": "daily-brief", "JARVIS-Agent-Inbox": "agent-inbox", "JarvisWatchdog": "watchdog",
+}
+
 # Scheduled tasks the kernel runs. kernel.json declares no scheduled_tasks, so the
 # owner is written down here rather than inferred from a name.
 KERNEL_LOOPS = ("JARVIS-Agent-Chairman", "JARVIS-Agent-Chairman-Digest", "JARVIS-Daily-Brief",
@@ -196,31 +228,33 @@ def _ids(entries: Any, key: str = "id") -> list[str]:
 
 def name_to_os(ms: dict[str, dict]) -> dict[str, str]:
     """agent -> loop id -> loop alias -> goal -> dispatch lane, as os/health.py
-    resolves `base=`. First declaration wins; agents win over everything."""
+    resolves `base=`. First declaration wins; agents win over everything.
+    Values are wire codenames."""
     out: dict[str, str] = {}
     for oid, m in ms.items():
         for a in _ids(m.get("agents")):
-            out[a] = oid
+            out[a] = CODENAME[oid]
     for oid, m in ms.items():
         for lp in _ids(m.get("loops")):
-            out.setdefault(lp, oid)
+            out.setdefault(lp, CODENAME[oid])
         for e in m.get("loops") or []:
             if isinstance(e, dict):
                 for alias in e.get("lanes") or []:
                     if isinstance(alias, str):
-                        out.setdefault(alias, oid)
+                        out.setdefault(alias, CODENAME[oid])
         for g in _ids(m.get("goals")):
-            out.setdefault(g, oid)
+            out.setdefault(g, CODENAME[oid])
         for lane in _ids(m.get("dispatch_lanes")):
-            out.setdefault(lane, oid)
+            out.setdefault(lane, CODENAME[oid])
     return out
 
 
 def loop_to_os(ms: dict[str, dict]) -> dict[str, str]:
+    """scheduled task name -> wire codename of its owning OS."""
     out = {name: "kernel" for name in KERNEL_LOOPS}
     for oid in OS_IDS:
         for t in _ids(ms.get(oid, {}).get("scheduled_tasks"), "name"):
-            out[t] = oid
+            out[t] = CODENAME[oid]
     return out
 
 
@@ -323,7 +357,8 @@ def sec_loops(cx: Ctx) -> dict:
         name = lp.get("name")
         status = _enum(lp.get("status"), LOOP_STATUS_ENUM, "failed")
         stale = lp.get("stale") is True
-        if name not in LOOP_ENUM:
+        loop_id = TASK_TO_LOOP.get(name) if isinstance(name, str) else None
+        if loop_id not in LOOP_ENUM:
             unl_total += 1
             unl_fail += status in ("failed", "killed") or stale
             continue
@@ -334,7 +369,7 @@ def sec_loops(cx: Ctx) -> dict:
             except Exception:
                 return None
 
-        items.append({"loop_id": name, "os": owner.get(name, "kernel"), "last_status": status,
+        items.append({"loop_id": loop_id, "os": owner.get(name, "kernel"), "last_status": status,
                       "last_run": ts("lastRun"), "next_run": ts("nextRun"), "stale": stale})
     items.sort(key=lambda i: (OS_ENUM.index(i["os"]), LOOP_ENUM.index(i["loop_id"])))
     return present(iso(gen), {"summary": summary, "unlisted": {"total": unl_total, "failing": unl_fail},
