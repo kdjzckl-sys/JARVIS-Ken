@@ -241,6 +241,20 @@ def cmd_rebase_size(a) -> int:
     return 0
 
 
+def cmd_store_writer_url(a) -> int:
+    """Prompt for the cockpit_writer connection string (no echo) and DPAPI-seal it."""
+    import getpass
+
+    from exporter import secret
+    url = getpass.getpass("cockpit_writer connection string (input hidden): ").strip()
+    sinks.neon_endpoint(url)                     # refuse a malformed or non-Neon string before storing it
+    p = secret.store_writer_url(url)
+    if secret.load_writer_url() != url:
+        raise SystemExit("stored blob did not round-trip; nothing usable was written")
+    print(json.dumps({"stored": str(p), "scope": "DPAPI CurrentUser"}))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], allow_abbrev=False)
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -262,8 +276,10 @@ def main(argv=None) -> int:
     common(c)
     b = sp.add_parser("rebase-size", allow_abbrev=False)
     b.add_argument("--state-dir")
+    sp.add_parser("store-writer-url", allow_abbrev=False)
     a = ap.parse_args(argv)
-    return {"run": cmd_run, "check": cmd_check, "rebase-size": cmd_rebase_size}[a.cmd](a)
+    return {"run": cmd_run, "check": cmd_check, "rebase-size": cmd_rebase_size,
+            "store-writer-url": cmd_store_writer_url}[a.cmd](a)
 
 
 if __name__ == "__main__":

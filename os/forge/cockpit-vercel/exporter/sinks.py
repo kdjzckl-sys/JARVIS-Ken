@@ -129,10 +129,15 @@ class NeonSink:
 
     @classmethod
     def from_env(cls) -> "NeonSink":
+        """COCKPIT_WRITER_URL from the process environment, else the DPAPI blob
+        written by `store-writer-url`. Never from setx, never from the repo."""
         conn = os.environ.get("COCKPIT_WRITER_URL", "")
         if not conn:
-            raise SystemExit("--sink neon needs COCKPIT_WRITER_URL (the cockpit_writer role's connection string); "
-                             "refusing")
+            from . import secret
+            conn = secret.load_writer_url() or ""
+        if not conn:
+            raise SystemExit("--sink neon needs COCKPIT_WRITER_URL (the cockpit_writer role's connection string) "
+                             "or a DPAPI blob from `store-writer-url`; refusing")
         return cls(conn)
 
     def _run(self, query: str, params: list[Optional[str]]) -> None:
