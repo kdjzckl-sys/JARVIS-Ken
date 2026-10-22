@@ -395,3 +395,232 @@ Under `## Ruled-out false positives`:
 ```
 - 2026-10-21 | jarvis (command-channel approvals) | render/bytes divergence, duplicate-key or non-canonical envelope, disabled-Approve tappable on mobile | false-positive | one stored byte source for render/decide/claim; decode re-canonicalizes and refuses; disabled Approve carries decision "none" with no hash and decide() refuses it regardless of isEnabled.
 ```
+
+## Re-gate (fix pass)
+
+**Ultron, 2026-10-22, audit mode, dispatched by ANVIL. Verdict: SHIP-WITH-FIXES.**
+- Phase A, re-frozen at `538f3dc8…`, stays **STAGED** and is cleared to be built on.
+- All three P1s are closed in code. P1-2 is also closed as run.
+- No new P0 or P1, so no escalation.
+- Two new P2s and one P3 are below. Each blocks a named Phase B step. None blocks keeping Phase A staged.
+- **This section carries no lane-enable lines, on purpose. No lane goes live on this audit.** The audit that gates the first live action carries them, against the MANIFEST that exists then.
+
+**Method:** narrow, as dispatched. Read-only on code.
+- **Read whole:** `stepup.py`.
+- **Read in part:**
+  - `approvals.py`: decide, decide_by_prefix, teams_card, _verify_evidence, _claim, execute.
+  - `lanes.py`: spend_stepup, kill state, check, trip, enable.
+  - `brief.py`: the SENT AS YOU window and caps.
+  - `proposals/guard-deny.txt`.
+- **Probes:** 1 of the 3 allowed (below), on temp state with a fake seed. The real state dir was not touched.
+
+### Pins (recomputed by Ultron; `sha256sum -c MANIFEST.sha256` 15/15 OK; each entry matches stark's table)
+
+| File | sha256 |
+|---|---|
+| **MANIFEST.sha256** | **538f3dc879ae03d9ba5dc8559bc72ed986685ce9cd391d063a67b9e9b6399cfe** (supersedes `bc6b24cf…`) |
+| src/command_channel/approvals.py | 4498255fedd53a3f… |
+| src/command_channel/stepup.py | 0c34298684c97d14… |
+| src/command_channel/lanes.py | c65dbcd5defac2c9… |
+| src/command_channel/brief.py | eee2a73197e92e47… |
+| apply.py (not in manifest) | cbb1e488fa0e417b… |
+| tests/mutants.py (not in manifest) | e07502ce307d317d… |
+| proposals/guard-deny.txt (not in manifest) | b7ae1df0f49b38e7… |
+| Teams side: teams-front-door MANIFEST / teams_channel.py | 717b5071… / 1a7eb8e1… (my SHIP today, remote-floor brief) |
+
+### The fix list, checked against src
+
+| Item | Ruling | Where |
+|---|---|---|
+| **P1-1** step-up in decide() | **CLOSED, to the same-user ceiling.** See below the table. | `approvals.py:515-518, 560-577, 659-685`; `stepup.py:247-274`; `lanes.py:126-139` |
+| **P1-2** private claim, cap + claim + CLICKING under one lock | **CLOSED, as run.** See below the table and Probe 1. | `approvals.py:688, 735-754` |
+| **P1-3** SENT AS YOU since the last brief | **CLOSED, as read.** See below the table. | `brief.py:55-56, 82, 477-542, 620, 698` |
+| **P2-1** kill state from the ledger | **CLOSED.** See below the table. | `lanes.py:153-201` |
+| **P2-3** the lane-enable gate | **CLOSED for the original finding.** The BLOCKED send-cdp audit now enables nothing. A new gap is NEW-2. | `lanes.py:68, 397-402, 604-630` |
+| **P2-4** a Gate 1 kill drops both | **CLOSED.** trip() iterates `group_of(lane)`: a kill file and a KILL_TRIP line per lane, then one ping. Probe 1-B shows the group cap holds across processes. | `lanes.py:96-97, 435-446` |
+| **decide_by_prefix ≥16 hex** | **CLOSED.** See below the table. | `approvals.py:70, 593-618` |
+| **SHU cards pointer-only** | **CLOSED.** See below the table. | `approvals.py:145-154, 452-476` |
+
+**P1-1 detail.**
+- **Where the step-up applies.** decide() spends a step for `approve` and `edit` on every surface. It also spends one for **every** decision on the SHU tenant.
+- **Ordering.** The step-up runs last, so a code is never burnt on a request that would be refused anyway.
+- **Binding.** The step is bound to the item by an O_EXCL `steps/<n>.step` file. The `.decided` marker carries an HMAC over {id, sha, decision, approver, tenant, step}.
+- **What _claim re-verifies:**
+  - the HMAC;
+  - that the item's decision agrees with the marker;
+  - that the step is ≤ the persisted `last_counter`;
+  - that the step file names this item.
+- **Shared counter.** It is the same file, the same keys and the same `<state>.lock` byte-0 lock as TotpGate `717b5071`.
+- **SHU.** SHU stays in `BUILTIN_REFUSED_TENANTS`, and config cannot remove its step-up.
+- **Residual.** Whoever reads the seed can forge an approval: see NEW-1 and ruling (b).
+
+**P1-2 detail.** `claim` is now `_claim`. execute() takes the lane-group lock. Inside it, `_claim` runs `lanes.check()`, then the CLICKING line is appended, and only then does the lock drop.
+
+**P1-3 detail.**
+- **Window.** The window starts at the previous brief's `assembled_at`, read from `last.json`. It is never shorter than 24h, and it falls back to 7 days when there is no previous brief.
+- **Lines.** There is one line per `approval_id`, showing its final outcome. CLICKING with no outcome is marked `UNCONFIRMED?`. Items stuck in `executing` are listed.
+- **Caps.** The section is `uncapped`.
+- **Catch-up schedule.** The installer's catch-up schedule is per the report. I did not re-read it.
+
+**P2-1 detail.**
+- A lane is killed if the kill file exists **or** if its last KILL_TRIP in the ledger is uncleared.
+- A KILL_CLEAR counts only if it names that exact trip line's sha256 and carries step-up evidence.
+- A broken chain counts as killed, and so does a clear that this process has no key to verify.
+
+**decide_by_prefix detail.**
+- The prefix must match `^[0-9a-f]{16,64}$` after lowercasing.
+- It matches only pending, unexpired items, and it refuses on 0 matches or on 2 or more.
+- Then the full decide() runs, including the full-hash compare against the bytes on file.
+
+**SHU card detail.**
+- Only an `owned` tenant gets `render_card`. Every other tenant gets lane, action, item id and expiry, and nothing else: no text, no recipient, no hash. That includes SHU even with its override, an unknown tenant and a missing one.
+- The lane and action values are allowlisted.
+- **Phase B wiring must call `teams_card()`, never `render_card()`, on the Teams path. Put a test on that call site.**
+
+### Probe 1: the 3-interleaved-claims probe, rerun as real processes (`scratchpad/probe_cc_race.py`, 240 s box)
+
+Real OS processes, released together, with CLICKING slowed by 0.4 s to widen the window. Temp state, fake seed, every item approved through decide() with a valid step-up.
+
+| Scenario | 10-21 (bc6b24cf) | 10-22 (538f3dc8) |
+|---|---|---|
+| A: linkedin-exec at 4/5, 3 executors | 3/3 granted, then 7/5, then a **permanent kill** | **1 SENT, 2 REFUSED** "daily cap reached (5/5, ET day)". count = 5. **No kill.** |
+| B: Gate 1 at 4/5, 2 email + 2 Teams executors | not run | **1 SENT, 3 REFUSED.** count = 5 across both channels. No kill. |
+
+### New findings
+
+#### [NEW-1] P2: executors verify approvals with the raw TOTP seed
+- **Where:**
+  - `approvals.py:664`: `_verify_evidence` calls `stepup.load_key()`.
+  - `lanes.py:160`: `_ledger_kill` does the same.
+- **What:** every executor, and every process that runs `check()`, needs `JARVIS_TEAMS_TOTP_SEED` in its environment. The seed **mints codes**. A process that holds it can spend a fresh step and pass decide() for any item, or unlock the Teams window. Phase B executors drive Chrome over CDP. This spreads the approval key to every executor and to every child that inherits its env.
+- **Fix (S):** split the key.
+  - Verify-only processes get `evidence_key = HMAC(seed, label)` as their own secret (`JARVIS_CC_EVIDENCE_KEY`, DPAPI-wrapped like the seed).
+  - `_verify_evidence` and `_ledger_kill` load that key.
+  - The raw seed lives in exactly two processes: the Teams front door and the cockpit approve handler.
+  - Executors spawn children with a scrubbed env.
+  - Tests: an executor with no seed but with the evidence key claims fine, and the same process refuses `verify_and_spend`.
+- **Ceiling, stated:** the evidence key is symmetric, so whoever holds it can still forge an approval. A step spent by a Teams unlock has no step file, so a forger writes one, then the marker and the item. What the split buys is that an executor can't mint codes. It can't unlock Teams or pass decide(), and it holds no model. Principal separation is the real close.
+- **Before:** any executor is wired (precondition 11).
+
+#### [NEW-2] P2: enable() takes no step-up, and `.enabled` is unauthenticated
+- **Where:** `lanes.py:604-630` (enable), and `lanes.py:397-399` (check() trusts `manifest_sha256` in `.enabled`).
+- **What:** a same-user agent has two routes to enabling a lane:
+  1. Write any file under `os/forge/audits/` that carries the enable line for the live manifest, then call `lanes.enable`. The regex is `^…$` under `re.M`, so a line anywhere counts, including inside a code fence.
+  2. Skip enable() entirely and hand-write `<state>/lanes/<lane>.enabled`.
+
+  On an approval-gated lane this sends nothing by itself, because every action still needs a stepped-up approval, so it is P3 there. On Phase B's **policy-approved auto-reply** path, the enable **is** the authorization for every send.
+- **Fix (S):** the same shape clear() and raise_cap() already use.
+  - enable() takes `step_up`.
+  - It writes an evidence MAC over {lane, manifest, audit_sha256, step} into `.enabled`.
+  - It appends an `ENABLE` ledger line.
+  - check() verifies the MAC, using the evidence key per NEW-1.
+  - Mutants: enable with no code; `.enabled` with no MAC; a MAC for another lane or another manifest.
+- **Before:** the policy-approve diff lands, and before any lane is enabled.
+
+#### [NEW-3] P3: execute() chooses its lock from a first read of the item
+- **Where:** `approvals.py:744-749`.
+- **What:** `_claim` re-reads the item afterwards. A same-user rewrite of `lane` between the two reads runs the claim under the wrong group's lock. It is contrived, because the item must first disagree with its own envelope.
+- **Fix (XS):** inside the lock, refuse if `exec_lock_path(cl.lane) != exec_lock_path(lane)`.
+
+### Ruling (a): two codes per SHU approval: CONFIRMED as the design, not a defect
+
+This is condition 4(a) of my remote-floor ruling: approval needs a fresh code whether or not the window is open.
+
+**Flow:**
+1. Code A unlocks the window.
+2. `approve <hash16> <code B>` needs a code from a **later** 30 s step. The wait is at most 30 s.
+
+**Do not:**
+- add a pre-unlock parser that accepts `approve …` while the window is locked. That puts a new parser in front of the gate, on the Funnel-exposed endpoint, to save 30 seconds;
+- let one message carry both codes.
+
+**Phase B wiring must:**
+- Change the pointer-card line to "a **new** code, not the one you unlocked with".
+- Make the refusal text generic: "approvals need a fresh code from the next 30-second window". It must stay inside F7 and give no code-validity oracle beyond that.
+- Accept that each slip costs one of the 10 daily Locked attempts. The stepup_lockout ping at 4 is the right signal either way.
+
+### Ruling (b): `proposals/guard-deny.txt` (b7ae1df0…): APPROVE WITH THREE ADDITIONS. Kenneth applies by hand.
+
+The proposal is right on all of the following:
+- the paths;
+- the env names;
+- the import rule;
+- the anchors;
+- the `JARVIS_CC_STATE` carve-out (verified: the forge test command never types a denied string);
+- the ceiling statement.
+
+`.claude/settings.json` and `guard.ps1` are Kenneth's to edit, not an agent's. The three additions:
+
+1. **The seed's current home is uncovered.**
+   - **The gap.** My SHU install step 8 (remote-floor brief) puts `JARVIS_TEAMS_TOTP_SEED` in `jarvis-voice/.env`. `.claude/settings.json` has **no `.env` deny today** (grep: 0 rules). A plain Read of that file gets the seed without ever typing its name.
+   - **Severity.** For the Teams window alone that's tolerable, because the seed without Kenneth's AAD session opens nothing. Once anything calls decide(), the seed is an approval key.
+   - **So:**
+     - Proposal §3 (DPAPI blob, no User-scope var, rotate) becomes **mandatory before precondition 1**.
+     - SHU step 8 moves the seed out of `.env` at that point.
+     - Add now: `"Read(jarvis-voice/.env*)"`, `"Bash(*jarvis-voice/.env*)"`, the same rule with a Windows backslash separator, and the two matching `PowerShell(...)` rules. `.venv` does not match `/.env`.
+2. **Deny `cc.py lane enable` to loops until NEW-2 lands.** Add `"Bash(*cc.py*lane*enable*)"` plus the guard.ps1 equivalent. Writes into `<state>/lanes/` are already covered by the state-dir rule.
+3. **The post-apply verify is mine, and it runs before precondition 1 counts as met.** It has three checks:
+   - A fresh session's Read of a dummy file under `%LOCALAPPDATA%\jarvis\command-channel\` is refused. If the `~/` form doesn't resolve, switch to `//c/Users/lionelke/...`.
+   - The forge test command still passes.
+   - `cc.py stage` still runs.
+
+   The proposal file is not in the MANIFEST, so there's no re-freeze.
+
+The ceiling is unchanged. These are string rules on tool calls. What actually moves the bar is the DPAPI seed, NEW-1 and principal separation.
+
+### What Phase B still needs (replaces the 10-21 table's status)
+
+| # | Precondition | Status | Before |
+|---|---|---|---|
+| 1 | P1-1 step-up | **Code DONE.** Open: (b) applied and verified; seed out of `.env` into DPAPI, then rotated; NEW-1 key split | any surface calls decide() |
+| 2 | P1-2 lock | **DONE, probed** | — |
+| 3 | P1-3 brief | **Code DONE.** Open: Kenneth's `install_brief_task.py --install` (StartWhenAvailable) | auto-reply live |
+| 4 | P2-1 + P2-4 | **DONE** | — |
+| 5 | P2-2 off-box anchor | per report; **not re-verified this pass**. An anchor is off-box only once pushed: confirm one pushed anchor | any lane enabled |
+| 6 | P2-3 enable binding | **DONE.** Open: **NEW-2** | any lane enabled |
+| 7 | P2-5 baseline + board validation | per report; not re-verified this pass | linkedin-exec enabled |
+| 8 | P2-6 ping policy | per report; **not re-verified this pass**. The bus hunk stays unapplied until I read ping.py's dedupe (XS, next pass) | apply.py --apply of the hunk |
+| 9 | P2-7 SHU | approvals verified; brief and ping per report. Wiring calls `teams_card()` only | Teams proactive send |
+| 10 | TextRun screenshot fixture | open. Moot while SHU is pointer-only | owned-tenant full cards |
+| 11 | Executor identity assert + editor bytes == approved bytes | open, **plus NEW-1** | each executor |
+| 12 | Five-OS context in code + adversarial corpus | `autoreply_context.py` exists, **not reviewed this pass**; the corpus is open | auto-reply live |
+| 13 | The Teams relay diff (`approve <hash16> <code>` → decide_by_prefix, with ruling (a)'s text) + one real round trip on a fake item | open; its own diff, its own re-gate | Teams approvals |
+| 14 | The policy-approve function | open; its own audited diff, after NEW-2 | auto-reply live |
+| 15 | Principal separation (P1-1 M fix) | not started | day 30 or any cap raise |
+
+### Not checked (this pass)
+- P2-2, P2-5, P2-6, P3-1..6 and `autoreply_context.py`. I relied on stark's report and his tests for these.
+- Mutants were not rerun. 134/134 is stark's number.
+- The full suite: see the addendum.
+- Real Teams traffic and the live state dir.
+
+### For Vision
+- MAC vs signature for approval evidence. Why a symmetric evidence key makes every verifier a potential signer. When verification has to sit in a different trust zone from signing, that needs an asymmetric signature or a separate principal. The live example is NEW-1.  [ultron jarvis 2026-10-22 P2]
+
+### Ledger lines (Kenneth pastes into `areas/learning/security-ledger.md`)
+Under `## Confirmed vuln classes`:
+```
+- 2026-10-22 | jarvis (command-channel 538f3dc8) | cap check-then-act (P1-2) | fixed-staged | private _claim; check+claim+CLICKING under lane-group FileLock; multi-process probe 1/3 SENT at 4/5 LinkedIn and 1/4 across Gate 1, no kill (was 3/3 -> 7/5 -> permanent kill).
+- 2026-10-22 | jarvis (command-channel 538f3dc8) | approval not authenticated (P1-1) | fixed-staged | TOTP step-up on the TotpGate counter (shared <state>.lock), evidence HMAC, claim re-verifies step<=counter + step file; residual = seed holder.
+- 2026-10-22 | jarvis (command-channel 538f3dc8) | SENT AS YOU blind at cap / missed run (P1-3) | fixed-staged | since-last-brief window (>=24h, 7d fallback), one line per approval, uncapped, UNCONFIRMED?, stuck executing.
+```
+Under `## Open risks`:
+```
+- 2026-10-22 | jarvis (command-channel 538f3dc8) | executors verify with the raw TOTP seed (NEW-1) | open | P2; split an evidence-only key before any executor is wired; symmetric MAC still lets a key holder forge -> principal separation.
+- 2026-10-22 | jarvis (command-channel 538f3dc8) | lane enable has no step-up; .enabled unauthenticated (NEW-2) | open | P2; step-up + MAC'd .enabled + ENABLE ledger line before the policy-approve diff or any enable.
+- 2026-10-22 | jarvis (teams seed) | JARVIS_TEAMS_TOTP_SEED in jarvis-voice/.env, no .env read deny | open | P2 before decide() is wired: DPAPI blob, no User-scope var, rotate; add the .env deny now.
+```
+
+### Addendum: optional checks, run after the ruling was written
+- **Suite:** `(cd os/forge/command-channel && JARVIS_CC_STATE="$(mktemp -d)" timeout 240 python -I -B -m unittest discover -s tests)` → **Ran 246 tests in 56.6 s, OK.** That matches stark's count.
+- **Brief carries 0 lane-enable lines:** `grep -c '^cc-enable:'` = 0.
+- **Probe 2, seedless forgery** (`scratchpad/probe_cc_forge.py`, temp state, fake seed; an attacker key from a different seed):
+
+| Case | Result | Reads as |
+|---|---|---|
+| F1: hand-written `<state>/lanes/autoreply-email.enabled` with the live manifest hash. No audit, no enable() call. | **`check()` → allowed: true, mode live, 0/10** | **NEW-2 confirmed as run.** Severity unchanged (P2): on this lane every send still needs a stepped-up approval until the policy-approve path exists. |
+| F2: item + `.decided` + step file, all hand-written, with the evidence MAC under the wrong key | REFUSED: "approval evidence does not verify against the step-up seed" | P1-1 holds without the seed |
+| F3: trip, then unlink both auto-reply kill files | both lanes **still killed** from KILL_TRIP lines 2 and 3 | P2-1 + P2-4 hold |
+| F4: hand-appended KILL_CLEAR naming the trip, with junk evidence | still killed | P2-1 clear needs real evidence |
+
+Probe count: 2 of the 3 allowed. The verdict is unchanged: **SHIP-WITH-FIXES**.
