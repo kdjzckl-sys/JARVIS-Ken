@@ -14,6 +14,6 @@ Status flow: DRAFT -> APPROVED (Kenneth) -> POSTED (Kenneth, then `/posted --via
 | 34 | Kant vs your feed | personal | A | kenneth-ep34 | Thu 10-29 | DRAFT |
 | 33 | Not Aristotle (B/C) | personal | winner | kenneth-ep33 | Fri 10-30 | DRAFT |
 | 39 | AI services, not software | personal | A | kenneth-ep39 | Sat 10-31 | DRAFT |
-| - | Identity-quiz test ep1-ep10 | @altdotego | per REPORT.md | altdotego-epN | daily 12:00 ET | READY (marketing/2026-10-16-reel-stress-test) |
+| - | Identity-quiz test ep1-ep10 | @altdotego | per REPORT.md | altdotego-epN | D1 = Kenneth's first post, then daily 12:00 ET (re-dated 10-22, nothing posted yet) | READY (marketing/2026-10-16-reel-stress-test) |
 
 Scripts: SCRIPTS-wk43.md. A reused tag (ep30, ep33) means the hook variant must be logged in the /posted note, e.g. `hook=B`.

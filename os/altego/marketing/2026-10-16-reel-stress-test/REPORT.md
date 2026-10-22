@@ -61,18 +61,20 @@ a = preflight on discriminating levers (H05, H12, S02, format=screen_demo hit ev
 
 One post a day, days 1-10; 72h read of day 10 closes the test on day 13. Formats rotate A C B / C B A / B A C / B; grade split roughly evenly inside each format. Day 1 assumed 2026-10-17; if it slips, order and tags stay, dates move.
 
+**Re-dated 2026-10-22 (PRISM): nothing has posted yet** (areas/content/altego/performance.jsonl is empty, the IG connector has no token). The original 10-17..10-26 dates are void, not missed. **D1 = the day Kenneth posts ep1 and registers it**; every later slot is D1+N at 12:00 ET, the 72h read of day 10 lands on D1+12. Order, cuts, captions and tags are unchanged. If a day is skipped mid-test, the rest slide one day; the test is ten consecutive posts, not ten calendar dates.
+
 | Day | Date | Format | Cut (under os/altego/reels/) | Bio link | /posted line |
 |---|---|---|---|---|---|
-| 1 | 10-17 Sat | A | `2026-10-08b-which-one/which-one_1080x1920.mp4` | `?via=altdotego-ep1` | `/posted altego --draft os/altego/marketing/2026-10-16-reel-stress-test/captions/d01-which-one.md --platform instagram --via altdotego-ep1` |
-| 2 | 10-18 Sun | C | `2026-10-14-angle-b-magician/angle-b-magician_1080x1920.mp4` | `?via=altdotego-ep2` | `... captions/d02-angle-b-magician.md --platform instagram --via altdotego-ep2` |
-| 3 | 10-19 Mon | B | `2026-10-14-angle-c-caregiver/angle-c-caregiver_1080x1920.mp4` | `?via=altdotego-ep3` | `... captions/d03-angle-c-caregiver.md --platform instagram --via altdotego-ep3` |
-| 4 | 10-20 Tue | C | `2026-10-14-angle-a-sage/angle-a-sage_1080x1920.mp4` | `?via=altdotego-ep4` | `... captions/d04-angle-a-sage.md --platform instagram --via altdotego-ep4` |
-| 5 | 10-21 Wed | B | `2026-10-08-jester-quiet-car/jester-quiet-car_1080x1920.mp4` | `?via=altdotego-ep5` | `... captions/d05-jester-quiet-car.md --platform instagram --via altdotego-ep5` |
-| 6 | 10-22 Thu | A | `2026-10-07-gym-split/out/altego-gym-split_1080x1920.mp4` | `?via=altdotego-ep6` | `... captions/d06-gym-split.md --platform instagram --via altdotego-ep6` |
-| 7 | 10-23 Fri | B | `2026-10-08b-sage-research/sage-research_1080x1920.mp4` | `?via=altdotego-ep7` | `... captions/d07-sage-research.md --platform instagram --via altdotego-ep7` |
-| 8 | 10-24 Sat | A | `2026-10-08-shadow-pairs/shadow-pairs_1080x1920.mp4` | `?via=altdotego-ep8` | `... captions/d08-shadow-pairs.md --platform instagram --via altdotego-ep8` |
-| 9 | 10-25 Sun | C | `2026-10-08-creator-unfinished/creator-unfinished_1080x1920.mp4` | `?via=altdotego-ep9` | `... captions/d09-creator-unfinished.md --platform instagram --via altdotego-ep9` |
-| 10 | 10-26 Mon | B | `2026-10-08-sovereign-plan-changes/sovereign-plan-changes_1080x1920.mp4` | `?via=altdotego-ep10` | `... captions/d10-sovereign-plan-changes.md --platform instagram --via altdotego-ep10` |
+| 1 | D1 | A | `2026-10-08b-which-one/which-one_1080x1920.mp4` | `?via=altdotego-ep1` | `/posted altego --draft os/altego/marketing/2026-10-16-reel-stress-test/captions/d01-which-one.md --platform instagram --via altdotego-ep1` |
+| 2 | D1+1 | C | `2026-10-14-angle-b-magician/angle-b-magician_1080x1920.mp4` | `?via=altdotego-ep2` | `... captions/d02-angle-b-magician.md --platform instagram --via altdotego-ep2` |
+| 3 | D1+2 | B | `2026-10-14-angle-c-caregiver/angle-c-caregiver_1080x1920.mp4` | `?via=altdotego-ep3` | `... captions/d03-angle-c-caregiver.md --platform instagram --via altdotego-ep3` |
+| 4 | D1+3 | C | `2026-10-14-angle-a-sage/angle-a-sage_1080x1920.mp4` | `?via=altdotego-ep4` | `... captions/d04-angle-a-sage.md --platform instagram --via altdotego-ep4` |
+| 5 | D1+4 | B | `2026-10-08-jester-quiet-car/jester-quiet-car_1080x1920.mp4` | `?via=altdotego-ep5` | `... captions/d05-jester-quiet-car.md --platform instagram --via altdotego-ep5` |
+| 6 | D1+5 | A | `2026-10-07-gym-split/out/altego-gym-split_1080x1920.mp4` | `?via=altdotego-ep6` | `... captions/d06-gym-split.md --platform instagram --via altdotego-ep6` |
+| 7 | D1+6 | B | `2026-10-08b-sage-research/sage-research_1080x1920.mp4` | `?via=altdotego-ep7` | `... captions/d07-sage-research.md --platform instagram --via altdotego-ep7` |
+| 8 | D1+7 | A | `2026-10-08-shadow-pairs/shadow-pairs_1080x1920.mp4` | `?via=altdotego-ep8` | `... captions/d08-shadow-pairs.md --platform instagram --via altdotego-ep8` |
+| 9 | D1+8 | C | `2026-10-08-creator-unfinished/creator-unfinished_1080x1920.mp4` | `?via=altdotego-ep9` | `... captions/d09-creator-unfinished.md --platform instagram --via altdotego-ep9` |
+| 10 | D1+9 | B | `2026-10-08-sovereign-plan-changes/sovereign-plan-changes_1080x1920.mp4` | `?via=altdotego-ep10` | `... captions/d10-sovereign-plan-changes.md --platform instagram --via altdotego-ep10` |
 
 Full bio link: `https://www.alt-ego.org/?via=altdotego-epN`. Reserves, in order: rebel-texts, sage-and-innocent (B), launch-interactive-v4 (E, after 4.1). A and C have no spare cut.
 
@@ -83,7 +85,7 @@ Raw equivalent of the /posted line (slot 1): `powershell -NoProfile -ExecutionPo
 2. Swap the bio link to that day's tag the moment the reel is live.
 3. Run that slot's /posted line. Register through ONE path only: don't also run `daily.py post` (double-counts).
 4. For the 10 days: no Story link stickers, no boosting, no pinning a test reel, no other @altdotego posts (or give them their own tag and exclude them). Founder posts on the personal IG keep `kenneth-epN` tags.
-5. Before day 1: eyeball frame 1 of shadow-pairs and sovereign at phone size, and run `ALTEGO_ADMIN_TOKEN=... node os/altego/attribution/via-e2e.mjs https://www.alt-ego.org test-ep999`.
+5. Before day 1: eyeball frame 1 of shadow-pairs and sovereign at phone size, and run `node os/altego/beta-launch/live-ig-funnel.mjs test-ep<N> quit chromium` (via-e2e.mjs predates the guest run and clicks a gate that no longer exists; live-ig-funnel passed 2026-10-22 on test-ep995: IG in-app UA, land -> start -> finish credited 1/1/1/1).
 
 ## 6. What to read
 
