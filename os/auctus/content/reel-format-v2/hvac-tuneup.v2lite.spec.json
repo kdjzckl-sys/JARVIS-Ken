@@ -1,0 +1,17 @@
+{
+  "brand": "auctus",
+  "template": "points",
+  "hook": "Heating season. Who's unbooked?",
+  "cards": [
+    { "text": "Sold an agreement with a fall visit?", "hardCut": true, "scrim": 0 },
+    { "text": "Somebody has to book it.", "hardCut": true, "scrim": 0 },
+    { "text": "The check: agreement says visit. Calendar says nothing.", "hardCut": true, "scrim": 0 },
+    { "text": "Then text them before they call you.", "hardCut": true, "scrim": 0 },
+    { "text": "DM me “tuneup”. Free 20-minute call, link in bio.", "hardCut": true, "scrim": 0 }
+  ],
+  "outro": "Fridays and Saturdays.",
+  "secondsPerCard": 4.8,
+  "music": "none",
+  "caption": "Heating season. Who's unbooked?\n\nIf your service agreements include a fall visit, someone has to book every one of them. The check is simple: the agreement says a visit is due, and the calendar has nothing on it.\n\nComment \"tuneup\" or DM it to @auctussystemsandops and I'll send the one-page setup. Free 20-minute call, Fridays and Saturdays, link in bio.\n\n#hvacbusiness #plumbingbusiness #hvaclife",
+  "hashtags": ["#hvacbusiness", "#plumbingbusiness", "#hvaclife"]
+}
