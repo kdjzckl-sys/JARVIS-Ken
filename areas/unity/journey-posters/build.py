@@ -26,18 +26,18 @@ SHIP = "C:/Users/lionelke/Downloads/Unity-Journey-Posters"
 
 # Source: areas/unity/sponsor-decks/journey-students.tpl.html (Unity national's program)
 # and nasdaq.com/about/our-people/jeff-thomas for the title.
-# TIME is pending Nasdaq (10 a.m. if they can move it, otherwise 9 or 9:30).
+# TIME set 2026-10-22 (Kenneth): Jeff only, 10:00-10:45, no executive panel. Arrival 9:30, fireside chat 10:00,
+# student Q&A 10:30, close 10:45.
 FACTS = {
     "TITLE": "Chief Revenue Officer &amp; Global Head of Listings",
     "DAY_LONG": "Monday, November 9",
     "DAY_SHORT": "MON NOV 9",
     "TIME_SHORT": "10 AM",
-    "TIME_LONG": "10 a.m. &ndash; noon",
-    "TIME_NOTE": "to noon",
+    "TIME_LONG": "10 &ndash; 10:45 a.m.",
+    "TIME_NOTE": "to 10:45",
     "PLACE": "Seton Hall &middot; South Orange campus",
     "PLACE_SHORT": "Seton Hall, South Orange",
-    "T1": "10:00", "T2": "10:10", "T3": "10:20",
-    "T4": "10:50", "T5": "11:10", "T6": "11:45",
+    "T1": "9:30", "T2": "10:00", "T3": "10:30", "T4": "10:45",
 }
 TICKER_WORDS = ["THE JOURNEY", "CAPITAL", "GROWTH", "LEADERSHIP", "MON 11.09",
                 "10 AM", "SETON HALL", "JEFF THOMAS", "UNITY TRENDSETTERS"]
