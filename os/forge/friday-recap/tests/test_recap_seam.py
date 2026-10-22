@@ -61,6 +61,9 @@ def setUpModule():
     # (jarvis-friday's parent); give the temp tree the same file, read-only use.
     (Path(_TMP) / "bin" / "revolver").mkdir(parents=True)
     shutil.copy2(REPO / "bin" / "revolver" / "chambers.json", Path(_TMP) / "bin" / "revolver" / "chambers.json")
+    # selftest also resolves the repo's .mcp.json (it checks FRIDAY trims it).
+    if (REPO / ".mcp.json").is_file():
+        shutil.copy2(REPO / ".mcp.json", Path(_TMP) / ".mcp.json")
     r = subprocess.run([sys.executable, "-I", "-B", str(STAGE / "apply.py"), "--apply",
                         "--quiet-diff", "--target-root", str(ROOT)],
                        capture_output=True, text=True, encoding="utf-8")
