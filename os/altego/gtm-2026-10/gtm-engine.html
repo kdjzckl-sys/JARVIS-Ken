@@ -86,16 +86,25 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 code{font-family:var(--mono);font-size:13px;background:var(--wf);padding:1px 5px;border-radius:4px}
 a{color:var(--violet)}
 a:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
-@media print{
-  .wrap{max-width:none;padding-block:0}
-  h2{break-after:avoid;margin-top:36px}
-  .wfcard,.kpi,.seat,.flow,tr,.callout{break-inside:avoid}
-  .strip{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .tbl{overflow:visible}
-  a{color:inherit;text-decoration:none}
-}
 @media (max-width:860px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.seats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.friction{grid-template-columns:1fr}.seats{grid-template-columns:1fr}.strip{gap:14px}}
+/* Print / PDF: last so it beats the phone-width rules (a Letter page is ~720px wide). */
+@media print{
+  :root{--bg:#FFFFFF}
+  .wrap{max-width:none;padding-block:0}
+  h2{break-after:avoid;margin-top:32px}
+  .wfcard,.kpi,.seat,.flow,tr,.callout{break-inside:avoid}
+  .strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .phone{border-radius:16px;padding:10px 9px;gap:6px;aspect-ratio:9/13.5}
+  .wtxt{font-size:9.5px}.wtxt.big{font-size:11px}.wbtn{font-size:9.5px;padding:6px 8px}
+  .anno p{font-size:11.5px}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .seats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .friction{grid-template-columns:1fr 1fr}
+  .tbl{overflow:visible}
+  table{min-width:0}
+  a{color:inherit;text-decoration:none}
+}
 </style>
 
 <div class="wrap">
@@ -280,11 +289,11 @@ a:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
       <tr><td>Event QR placements</td><td class="n">2</td><td>Prompt-1 submits / views</td><td class="n">6 / 11</td></tr>
       <tr><td></td><td></td><td>Finishers · card shares</td><td class="n">1 · 0</td></tr>
     </tbody></table></div>
-  <div class="col"><p><b>Kill condition:</b> 10 reels and 80 sends out, and tagged starts still under 10. If that happens, volume isn't the problem. The hook or the test's promise is, and v3 changes the offer. <b>Kill check: 1 November</b>, the same week YC and speedrun want a traction line.</p></div>
+  <div class="col"><p><b>Kill condition: replaced by the council's</b> (see the verdict at the end). The original line, 10 tagged starts, could be met by your own warm sends alone and would read as traction it isn't. <b>Kill check: 1 November</b>, the same week YC and speedrun want a traction line, so report Asked and Unasked separately there.</p></div>
 
   <h2>Test length: status</h2>
   <div class="col">
-    <p><b>Not shorter yet.</b> The live test is still 36 answers (8 written, 20 quick picks, 8 shadow), last timed at about 25 minutes. The data says people quit at question 1, not from length: everyone past question 2 finished. So the cold open got fixed first. That fix is built but not deployed.</p>
+    <p><b>Not shorter yet.</b> The live test is still 36 answers (8 written, 20 quick picks, 8 shadow), last timed at about 25 minutes. The data says people quit at question 1, not from length: everyone past question 2 finished. So the cold open got fixed first: the easiest question now comes first, live since 22 October.</p>
     <p><b>Not "true" yet either.</b> The 51% top-1 in the benchmark only shows we recover archetypes we built into synthetic users. It isn't evidence about real people. Real-person truth needs fit-check labels (zero so far), a 14-day retest, and an anchor to a validated short Big Five.</p>
     <p><b>Next:</b> simulate an early stop that ends the test once the read is locked. It ships only if it loses at most 1 point, and only after the first 20 real labels hold up. Full plan: TEST-LENGTH-STATUS.md.</p>
   </div>
@@ -300,7 +309,7 @@ a:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
   <p class="note col">The agent support for this OS ran $32 over 7 days (about $140 a month), imputed at list price on the existing subscription. Original audio beats trending audio 2.99x to 1.02x in our lab, so music licensing isn't needed.</p>
 
   <h2>VC Council</h2>
-  <div class="col"><p>Six seats, each reasoning only from that investor's own published work, refreshed weekly. They're on your side, which is why they'll vote against a plan they think loses. Run 1, on this plan, is routed to ANVIL. You ratify.</p></div>
+  <div class="col"><p>Six seats, each reasoning only from that investor's own published work, refreshed weekly. They're on your side, which is why they'll vote against a plan they think loses. Run 1 on this plan is done (verdict below), voted in isolation and counted by code. You ratify.</p></div>
   <div class="seats">
     <div class="seat"><h3>Peter Thiel</h3><p>Distribution is part of the product. Own a small market completely first.</p></div>
     <div class="seat"><h3>Marc Andreessen</h3><p>Product/market fit is the only thing that matters. Is anyone pulling?</p></div>
@@ -323,7 +332,7 @@ a:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
     </tbody></table></div>
   <div class="col">
     <p><b>New kill line, replacing the old one:</b> by 1 November, with both fixes live, fewer than 10 unasked starts <i>and</i> fewer than 3 card-link finishers means v3 changes the offer, not the volume. The clock started 22 October.</p>
-    <p><b>Where PRISM disagrees:</b> Thiel and Graham would drop reels. Instagram reach is this OS's north star and reels are its only input, so keep one a day for reach; just don't count reels toward conversion until the fix was live.</p>
+    <p><b>Where PRISM disagrees:</b> Thiel and Graham would drop reels. Instagram reach is this OS's north star and reels are its only input, so keep one a day for reach, and count conversion only from 22 October, when the fix went live.</p>
   </div>
 
   <p class="note col">Files: os/altego/gtm-2026-10/ (engine, scripts, queue, research, costs, test status) and os/altego/vc-council/ (lenses, run 1 verdict).</p>
