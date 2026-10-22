@@ -7,3 +7,10 @@ Free RAM was 648 MB when these came due. A seat stalls under ~1.5 GB (MEMORY 10-
 3. **send_cdp P1-2 reply guard**, built by TORQUE. Brief: os/auctus/routed/2026-10-21-send-cdp-p1-2-done.md (effect-point Gmail search per message, hold on hit or inconclusive; P3-7 pytest crash fixed, 109 passed). The SEARCH_STATE DOM read is not live-verified, but it fails toward holding.
 
 After the re-gates: stark's Phase A fix pass (command-channel PLAN.md row A2), then ultron's re-gate of that.
+
+## Round 1 result (2026-10-21): items 1-3 ruled, all no P0/P1. See the audit briefs.
+
+## Round 2 (queued, fires when stark's Phase A finish run ends)
+- **Command-channel Phase A fix pass re-gate.** See os/forge/command-channel/REPORT.md "Fix pass" and the brief os/forge/audits/2026-10-21-command-channel-phase-a.md.
+- **TORQUE RG2-1..6.** See the "Re-gate fixes" section of os/auctus/routed/2026-10-21-send-cdp-p1-2-done.md: per-batch positive control, a 3-business-day window plus a callback risk line, `to`→slug ownership via deals ∪ bosch sidecar, quoted query, two empty reads, N business days. 126 passed. send_cdp.py, test_reply_guard.py and README.md hashes have changed since ultron's pins.
+- **remote-floor RV-7 (P3)**, ANVIL to land with this round: _denied_read must require a permission-denial message, not "File does not exist".
