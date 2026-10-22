@@ -1761,3 +1761,5 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-10-20,Mid-Realty Inc,email-sent,,contacted,,cruise:autosend,auto-send cdp; to=jarlynnhyde@midrealty.com; template=A-nar-46; batch=2026-10-20-w43-followup
 2026-10-22,EFK Group,stage-change,meeting,lost,,bmw:2026-08-27-njny-ai-investment-signal,CLOSED-LOST: Kenneth decision 2026-10-11 - past cold threshold. 39d since 09-02 meeting. Logged 2026-10-22 (pipeline integrity fix - flagged 3 consecutive sweeps since 10-20). correction
 2026-10-22,Brown Harris Stevens NJ - Hoboken,stage-change,meeting,lost,,bmw:master,CLOSED-LOST: Kenneth decision 2026-10-11 - past cold threshold. 52d since 08-20 warm convo with Richard Woodhold. Logged 2026-10-22 (pipeline integrity fix - flagged 3 consecutive sweeps since 10-20). correction
+2026-10-22,EFK Group,note,,,,kenneth,"priority=red (deprioritized per Kenneth 10-22; off the call block, stage stays lost)"
+2026-10-22,Brown Harris Stevens NJ - Hoboken,note,,,,kenneth,"priority=red (deprioritized per Kenneth 10-22; off the call block, stage stays lost)"
