@@ -115,3 +115,6 @@ The worktree HEAD is now **ed6f6d5** ("landing: reel hook headlines via allowlis
 ## Test runs
 
 Local server: `PORT=3077 SERVE_STATIC=1 DATABASE_URL= node server.js` (flat-file data, no LLM key) serving the worktree at ed6f6d5.
+
+1. **guest-flow.mjs: 19/19 PASS, exit 0.** Covers new visitor, ?start=1, returning account keeps gate + state, guest button wipe, stale guest wipe, in-app save gate, and all four claim rules.
+2. **e2e-intake.mjs chromium: FAIL at e2e-intake.mjs:188, a TEST-SELECTOR COLLISION, not an app regression.** The intake reached the reveal (48 steps, archetype computed; birth-optional unlock left the archetype unchanged), then `p.$('text=/enter your worlds/i')` timed out on "element is not visible". A probe confirmed the first match is now the commit's own hidden `<p id="auth-save-note" hidden>Save your result to enter your worlds...` (alt-ego-app.html, auth gate markup), which sits earlier in the DOM than the reveal button. Leaf matches: `auth-save-note[hidden]`, `BUTTON`, `SCRIPT`. **Fix for PRISM (test, not app):** e2e-intake.mjs:188 should use `p.$('button:has-text("Enter Your Worlds")')`. I did not edit the test (read-only gate). The same probe confirmed `isGuestRun() === true` right after a fresh /app load (guest auto-start works in the real seam).
