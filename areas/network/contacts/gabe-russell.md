@@ -35,6 +35,9 @@ headline: "Sociology into equity research"
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
 crm: st
+verified_on: "2026-10-22"
+verify_note: "roberts-ryan.com/gabe-russell re-fetched: 'Analyst', Expertise: Research, grussell@ prints; BrokerCheck current = Roberts & Ryan (reg. 2026-01-27). Body said 'equity research seat', page says only Research: fixed to 'research seat' (body + subject)"
+hold_claim: "I covered 10 names on Seton Hall's student fund this year"
 ---
 
 # Gabe Russell
@@ -145,6 +148,7 @@ question.
 
 - 2026-09-04 — Sourced by extro from the firm's team page and his own bio page (both first-party, retrieved today). All five gate fields pass; channel solved by a published email, nothing guessed. Email drafted, 128 words, staged 2026-09-11, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/29 or Wed 11/4). Old draft retired, not deleted. Send 2026-09-11 -> 2026-10-26. Gate: SEND. Nothing sent.
+- 2026-10-22 — Verify pass (OUTCRY): roberts-ryan.com/gabe-russell re-fetched: 'Analyst', Expertise: Research, grussell@ prints; BrokerCheck current = Roberts & Ryan (reg. 2026-01-27). Body said 'equity research seat', page says only Research: fixed to 'research seat' (body + subject) HOLD: I covered 10 names on Seton Hall's student fund this year. Nothing sent.
 
 ## Notes
 

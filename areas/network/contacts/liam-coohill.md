@@ -34,6 +34,10 @@ source_urls:
 headline: "Raymond James to a bank-only research team"
 queued_at: "2026-10-07"
 gmail_draft_at: "2026-10-08"
+crm: st
+verified_on: "2026-10-22"
+verify_note: "hovdegroup.com/firm/our-team re-fetched: 'Equity Research Analyst', lcoohill@ mailto prints; BrokerCheck Raymond James 2022-05-23 to 2026-07-30, Hovde from 2026-08-06; equity-research overview: 'small and mid-cap banks nationwide'. Call ask moved above the sign-off"
+hold_claim: "two years out from applying (also inaccurate: S&T summer-analyst recruiting for Summer 2028 opens early-mid 2027, months away, not two years)"
 ---
 
 # Liam Coohill
@@ -101,6 +105,7 @@ Kenneth
 
 ## Touchpoints
 - 2026-09-29 — Sourced from hovdegroup.com team page (seat + email in raw HTML); prior firm and move date from FINRA BrokerCheck. Cold email drafted, staged 2026-10-30. Nothing sent.
+- 2026-10-22 — Verify pass (OUTCRY): hovdegroup.com/firm/our-team re-fetched: 'Equity Research Analyst', lcoohill@ mailto prints; BrokerCheck Raymond James 2022-05-23 to 2026-07-30, Hovde from 2026-08-06; equity-research overview: 'small and mid-cap banks nationwide'. Call ask moved above the sign-off HOLD: two years out from applying (also inaccurate: S&T summer-analyst recruiting for Summer 2028 opens early-mid 2027, months away, not two years). Nothing sent.
 
 ## Notes
 - Hovde research team: Ed Najarian (Director of Research), David Bishop, Brendan Nosal, Feddie Strickland (Directors). Context, not hooks.

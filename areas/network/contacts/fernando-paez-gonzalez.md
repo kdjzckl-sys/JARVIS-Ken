@@ -37,6 +37,9 @@ source_urls:
 queued_at: "2026-10-07"
 gmail_draft_at: "2026-10-08"
 crm: st
+verified_on: "2026-10-22"
+verify_note: "who-we-are + author page re-read in browser (curl 403): 'FX Senior Analyst', fernando.paez@bbva.com mailto prints, Global FX Daily byline 2026-10-19, Deloitte/BBVA Research bio and Bloomberg G10 top-3 (bbvacib 2026-01-30) match body"
+hold_claim: "co-VP of our student-run fund (MEMORY records Co-VP of Hall Street Fund from 2026-09-01, Kenneth to confirm wording)"
 ---
 # Fernando Paez Gonzalez
 
@@ -115,6 +118,7 @@ If no reply 7 business days after the actual send, one in-thread follow-up (two 
 - 2026-10-06: Sourced from the team page and author page; email verified first-party. Nothing sent.
 - 2026-10-10: Rewritten in Kenneth's new order (them, BBVA group fact, intro, call). Send moved to 2026-10-20. Nothing sent. The 2026-10-08 Gmail draft holds the OLD copy: replace it before sending.
 - 2026-10-15 — Call-push check (OUTCRY dispatch): the 10-10 draft already asks for a call (15 minutes, Thu 10/29 or Fri 10/30); text unchanged, days still clear of the new send date. Send 2026-10-20 -> 2026-10-23. The 2026-10-08 Gmail draft still holds the OLD copy: replace it before sending. Nothing sent.
+- 2026-10-22 — Verify pass (OUTCRY): who-we-are + author page re-read in browser (curl 403): 'FX Senior Analyst', fernando.paez@bbva.com mailto prints, Global FX Daily byline 2026-10-19, Deloitte/BBVA Research bio and Bloomberg G10 top-3 (bbvacib 2026-01-30) match body HOLD: co-VP of our student-run fund (MEMORY records Co-VP of Hall Street Fund from 2026-09-01, Kenneth to confirm wording). Nothing sent.
 
 ## Notes
 

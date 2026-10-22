@@ -33,6 +33,8 @@ headline: "Morgan Stanley, Cantor, Titan: a trader's view"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
 crm: st
+verified_on: "2026-10-22"
+verify_note: "titanpartnersgrp.com/team re-fetched: 'Director, Trading' under Sales & Trading, dsantangelo@ prints in his block, bio (Morgan Stanley, 11+ yrs Cantor) matches body"
 ---
 
 # Dennis Santangelo
@@ -127,6 +129,7 @@ Then stop. No third touch on a cold first contact.
 ## Touchpoints
 - 2026-09-22 — Sourced from Titan Partners' first-party team page; title, bio and email all re-pulled from raw bytes by extro. Nothing sent.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-10-27 -> 2026-10-27. Gate: SEND. Nothing sent.
+- 2026-10-22 — Verify pass (OUTCRY): titanpartnersgrp.com/team re-fetched: 'Director, Trading' under Sales & Trading, dsantangelo@ prints in his block, bio (Morgan Stanley, 11+ yrs Cantor) matches body Nothing sent.
 
 ## Notes
 

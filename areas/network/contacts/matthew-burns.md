@@ -34,6 +34,9 @@ headline: "Municipal credit and the thing that does not show up"
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
 crm: st
+verified_on: "2026-10-22"
+verify_note: "hamlincm.com/about/team re-fetched: 'Matthew Burns, CFA Fixed Income Analyst', joined June 2024, mburns@hamlincm.com mailto prints (the older Channel section saying Hamlin prints no emails is stale), 5 yrs Deutsche Bank Private Bank confirmed"
+hold_claim: "I sized a 5-name allocation on Seton Hall's student fund and none of it was tax-exempt"
 ---
 
 # Matthew Burns, CFA
@@ -136,6 +139,7 @@ it. Coffee near 57th and Fifth is the conversion.
 
 - 2026-09-02 — Sourced by extro from Hamlin's own team page (seat verbatim, bio inline) and contact page (address). All five gate fields pass. LinkedIn note written, 277 characters by `len()`, staged 2026-09-10, `Prerequisites: NONE`, `Hook expiry: NONE`. No contact made.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 11/5 or Tue 11/10). Old draft retired, not deleted. Send 2026-09-10 -> 2026-11-02. Gate: SEND. Nothing sent.
+- 2026-10-22 — Verify pass (OUTCRY): hamlincm.com/about/team re-fetched: 'Matthew Burns, CFA Fixed Income Analyst', joined June 2024, mburns@hamlincm.com mailto prints (the older Channel section saying Hamlin prints no emails is stale), 5 yrs Deutsche Bank Private Bank confirmed HOLD: I sized a 5-name allocation on Seton Hall's student fund and none of it was tax-exempt. Nothing sent.
 
 ## Notes
 

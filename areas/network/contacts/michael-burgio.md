@@ -34,6 +34,9 @@ source_urls:
 headline: "Aerospace and defense, from the outside"
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
+crm: st
+email_dead: "stale seat 2026-10-22: only first-party seat source is an undated podcast page tied to a 2024 whitepaper; address prints only in that Aug-2024 PDF; gabelli.com/funds/analysts/48 404s; no 2026 confirmation. Also blocked_by ryuta-makino, who is queued 2026-10-26"
+hold_claim: "moderate the A&D symposium sessions (no retrievable first-party source) | I wrote the healthcare allocation on Seton Hall's student fund"
 ---
 
 # Michael Burgio
@@ -81,6 +84,7 @@ is not to be used until it is read off a gabelli.com page.** LinkedIn otherwise.
 ## Touchpoints
 
 - 2026-09-02 — Sourced by extro from gabelli.com's own podcast page (seat verbatim; whitepaper linked) and the firm contact page. Five gate fields pass on retrieved facts only; join year and degree seen in snippets were excluded. **Not drafted, not staged — `blocked_by: ryuta-makino.md` (one door per house).** No contact made.
+- 2026-10-22 — Verify pass (OUTCRY): seat and address unconfirmable in 2026 (podcast page + Aug-2024 PDF only; analysts/48 404s); also behind ryuta-makino (queued 10-26). email_dead set, which pulls it from send_day. HOLD: moderate the A&D symposium sessions (no retrievable first-party source) | I wrote the healthcare allocation on Seton Hall's student fund. Nothing sent.
 
 ## Notes
 

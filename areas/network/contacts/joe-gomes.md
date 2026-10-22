@@ -32,6 +32,10 @@ source_urls:
 headline: "Agricultural economics to a 16-name generalist book"
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
+crm: st
+verified_on: "2026-10-22"
+verify_note: "noblecapitalmarkets.com/research re-fetched: 'Senior Generalist Equity Analyst', jgomes@ mailto prints, Cornell BS Ag Econ + 25 yrs generalist small-mid cap confirmed. Subject '16-name' book: no count printed anywhere now (coverage moved to Channelchek), dropped from subject"
+hold_claim: "I cover a sector on our student fund and keep defaulting to the momentum version"
 ---
 
 # Joe Gomes, CFA
@@ -110,6 +114,7 @@ Am I wrong? I cover a sector on our student fund at Seton Hall and I keep defaul
 
 ## Touchpoints
 - 2026-09-19 - Sourced from Noble Capital Markets' first-party Equity Research page; email retrieved from the page itself. Nothing sent.
+- 2026-10-22 — Verify pass (OUTCRY): noblecapitalmarkets.com/research re-fetched: 'Senior Generalist Equity Analyst', jgomes@ mailto prints, Cornell BS Ag Econ + 25 yrs generalist small-mid cap confirmed. Subject '16-name' book: no count printed anywhere now (coverage moved to Channelchek), dropped from subject HOLD: I cover a sector on our student fund and keep defaulting to the momentum version. Nothing sent.
 
 ## Notes
 

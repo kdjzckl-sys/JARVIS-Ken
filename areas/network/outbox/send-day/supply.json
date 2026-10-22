@@ -1,6 +1,6 @@
 {
  "date": "2026-10-22",
- "ready_first_touches": 45,
+ "ready_first_touches": 44,
  "md_gate_held": 21,
  "small_firm_ready": 19,
  "followups_due_drafted": 9,
@@ -8,7 +8,7 @@
  "skipped": {
   "not verified": 18,
   "already sent": 11,
-  "dead address": 1,
+  "dead address": 2,
   "REWRITE: no call ask": 1
  },
  "floor": 40,

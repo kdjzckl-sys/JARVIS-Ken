@@ -35,6 +35,10 @@ source_urls:
 headline: "Floor clerk at Goldman to Director of NYSE S&T"
 queued_at: "2026-10-07"
 gmail_draft_at: "2026-10-08"
+crm: st
+verified_on: "2026-10-22"
+verify_note: "roberts-ryan.com/john-panin re-fetched: 'Director, NYSE Sales & Trading', jp@ mailto prints, bio unchanged; BrokerCheck current = Roberts & Ryan (reg. 2024-03-01). Body 'floor clerk at Goldman' corrected to the printed 'senior floor clerk'; call ask moved above the sign-off. HOUSE-BLOCKED: gabe-russell is queued the same day"
+hold_claim: "two years out from applying (also inaccurate: S&T summer-analyst recruiting for Summer 2028 opens early-mid 2027, months away, not two years)"
 ---
 
 # John Panin
@@ -98,6 +102,7 @@ Kenneth
 
 ## Touchpoints
 - 2026-09-29 — Sourced from his roberts-ryan.com bio (seat, career history and email in raw HTML); currency on FINRA BrokerCheck. Cold email drafted, staged 2026-11-19 behind Gabe Russell. Nothing sent.
+- 2026-10-22 — Verify pass (OUTCRY): roberts-ryan.com/john-panin re-fetched: 'Director, NYSE Sales & Trading', jp@ mailto prints, bio unchanged; BrokerCheck current = Roberts & Ryan (reg. 2024-03-01). Body 'floor clerk at Goldman' corrected to the printed 'senior floor clerk'; call ask moved above the sign-off. HOUSE-BLOCKED: gabe-russell is queued the same day HOLD: two years out from applying (also inaccurate: S&T summer-analyst recruiting for Summer 2028 opens early-mid 2027, months away, not two years). Nothing sent.
 
 ## Notes
 - Series 7, 63, SIE (bio). Context only.

@@ -34,6 +34,10 @@ source_urls:
 headline: "Associate on the CEO's own coverage"
 queued_at: "2026-10-07"
 gmail_draft_at: "2026-10-08"
+crm: st
+verified_on: "2026-10-22"
+verify_note: "craig-hallum.com/research re-fetched: 'Associate analyst' under Steve Dyer, matthew.raab@ mailto prints, Dyer CEO since 2020 after 15+ yrs as senior analyst; BrokerCheck Craig-Hallum since 2023-07-18. Call ask moved above the sign-off"
+hold_claim: "I'm two years out from summer applications (also inaccurate: Summer 2028 recruiting opens early-mid 2027)"
 ---
 
 # Matthew Raab
@@ -106,6 +110,7 @@ Second silence = close the thread. Do not re-open before 2027-01-11 (the 4-8 wee
 
 ## Touchpoints
 - 2026-09-29 — Sourced from craig-hallum.com/research (seat + email in raw HTML); currency confirmed on FINRA BrokerCheck. Cold email drafted, staged 2026-11-02. Nothing sent.
+- 2026-10-22 — Verify pass (OUTCRY): craig-hallum.com/research re-fetched: 'Associate analyst' under Steve Dyer, matthew.raab@ mailto prints, Dyer CEO since 2020 after 15+ yrs as senior analyst; BrokerCheck Craig-Hallum since 2023-07-18. Call ask moved above the sign-off HOLD: I'm two years out from summer applications (also inaccurate: Summer 2028 recruiting opens early-mid 2027). Nothing sent.
 
 ## Notes
 - Series 7, SIE, 86/87 per BrokerCheck. Context only, not a hook.

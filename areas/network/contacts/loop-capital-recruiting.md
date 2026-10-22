@@ -33,6 +33,8 @@ first_touch_mailbox: ""
 source_urls:
   - https://www.loopcapital.com/careers/internships/
   - https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05ebffe4f015ec51feda94112&id=8a7887a19fd3ba9001a01ae5c98413e5&source=&lang=en
+verified_on: "2026-10-22"
+verify_note: "loopcapital.com/careers/internships re-fetched: mailto hr@loopcapital.com still prints under 'Get in touch'. Paycor posting not re-checked this pass (pre-send check in file still applies)"
 ---
 
 # Loop Capital Markets recruiting (HR inbox)
@@ -96,6 +98,7 @@ Kenneth Lionel
 
 ## Touchpoints
 - 2026-10-20 — 10-16 SHU draft rewritten in the short, about-them style (original kept as .bak). Still unsent (SHU Sent Items checked 2026-10-20). Nothing sent.
+- 2026-10-22 — Verify pass (OUTCRY): loopcapital.com/careers/internships re-fetched: mailto hr@loopcapital.com still prints under 'Get in touch'. Paycor posting not re-checked this pass (pre-send check in file still applies) Nothing sent.
 
 ## Notes
 

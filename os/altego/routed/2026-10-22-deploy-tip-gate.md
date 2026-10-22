@@ -17,5 +17,12 @@
 - `node os/altego/beta-launch/early-stop.mjs` 10/10 (probe leaves ENGINE keys byte-identical), `guest-flow.mjs` 25/25, `native-deeplink.mjs` 17/17, e2e-intake chromium + webkit pass (PRISM's runs, earlier today).
 - New, live (against 295e907): `node os/altego/beta-launch/live-ig-funnel.mjs test-ep995 quit chromium` = Instagram in-app UA, `?h=quit&via=test-ep995` -> hero CTA -> no gate -> 37 steps -> reveal -> save gate + in-app note; server credited landed/cta/start/complete 1/1/1/1 to the tag, 0 page errors. `DRY=1` answers events locally.
 
+## PRISM pre-read of d028c8c (input only, NOT the gate)
+Read from `git show d028c8c:alt-ego-app.html`. Verify or overturn each one.
+- `ENGINE.store` is plain JSON over localStorage (:6857-6861): no cache, no shared object refs, so save → restore is exact. Nothing in the file overrides `setItem`/`Storage.prototype` or listens to `storage`, so the probe can't trigger a sync push mid-probe. `saveState`/sync run later and read the restored keys.
+- `runScoringPipeline` (:8177) and the ENGINE scoring region (:6835-~8200) write only through `store` into ENGINE.KEYS. No `AE.*`, no `saveState`, no fetch on the scoring path. So the probe emits no events and touches no `state.*`.
+- The only new persisted state is `state.phil.earlyOffered` / `earlyDeclined` (numbers/bools, synced with the rest of `state.phil`).
+- Residual (P3?): the probe is synchronous, but if the tab dies between `commitPhilosophy` and the `finally`, `altego.session` stays COMPLETED with a partial score card. Is a reload then treated as a finished intake with partial answers? Also: full scoring runs on the tap at 8/12/16. Check main-thread cost on a low-end phone.
+
 ## Not in scope
 Native build / cap sync (R4 still applies), email sign-in flip, Render deploy itself. Nothing deploys without Kenneth's go. Write the ruling into the same audit file.

@@ -33,6 +33,10 @@ source_urls:
 headline: "An international affairs degree under critical minerals"
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
+crm: st
+verified_on: "2026-10-22"
+verify_note: "noblecapitalmarkets.com/research re-fetched: 'Senior Research Analyst, Natural Resources and Industrials', mreichman@ mailto prints, WashU MA International Affairs confirmed. Body 'natural resources and mining' corrected to the printed 'natural resources and industrials'; garbled ask sentence repaired. HOUSE-BLOCKED: blocked_by joe-gomes, both queued the same day"
+hold_claim: "I modelled a 3-name miner screen | also unsourced: the rare-earths line implies he covers rare earths, no first-party page says so"
 ---
 
 # Mark Reichman
@@ -84,6 +88,7 @@ He is the second-best door into this house and he keeps.
 
 ## Touchpoints
 - 2026-09-19 - Sourced from Noble Capital Markets' first-party Equity Research page; email retrieved from the page itself. Entered blocked behind `joe-gomes`. Nothing sent, no draft written.
+- 2026-10-22 — Verify pass (OUTCRY): noblecapitalmarkets.com/research re-fetched: 'Senior Research Analyst, Natural Resources and Industrials', mreichman@ mailto prints, WashU MA International Affairs confirmed. Body 'natural resources and mining' corrected to the printed 'natural resources and industrials'; garbled ask sentence repaired. HOUSE-BLOCKED: blocked_by joe-gomes, both queued the same day HOLD: I modelled a 3-name miner screen | also unsourced: the rare-earths line implies he covers rare earths, no first-party page says so. Nothing sent.
 
 ## Notes
 
