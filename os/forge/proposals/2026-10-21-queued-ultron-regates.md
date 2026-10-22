@@ -8,6 +8,12 @@ Dispatch ONE seat at a time, only at ≥1.8 GB free (`python bin/agents/fleet.py
 4. **ultron:** command-channel Phase A fix pass (538f3dc8); TORQUE RG2-1..6; probe_live RV-7 (89e7aaec). Each a separate small run.
 5. **FRIDAY:** stark scopes the recap.json seam first (os/auctus/routed/2026-10-21-friday-web-vercel.md).
 
+## Status 2026-10-22 ~14:00 ET
+- DONE: (1) guest-run gate (SHIP-WITH-FIXES), then the e34f287 fix-verify (SHIP for web). (2) Teams lock (SHIP; installed by JARVIS, probe_live PASS). (3) VC council (CHANGE 6-0). (4a) Phase A re-gate (SHIP-WITH-FIXES; NEW-1/NEW-2 before Phase B).
+- RUNNING: (4b) TORQUE RG2-1..6 re-gate.
+- NEXT: **(6) diff-only ultron look at PRISM 15f17b1** (fix/native-guest-guard-2026-10-22, on top of e34f287). N-1: startGuest refuses on Capacitor and #auth-guest-btn is hidden when originIsNative(). N-2: /via takes `c` only from the 12 ids via $4. It ships with the next push. The appUrlOpen #access_token removal stays the native blocker.
+- THEN: (5) FRIDAY recap.json scope (stark); Phase A NEW-1..3 (stark).
+
 Free RAM was 648 MB when these came due. A seat stalls under ~1.5 GB (MEMORY 10-12), so ANVIL holds dispatch until free RAM is ≥ 1.5 GB. One ultron run covers all three; each is a short diff read.
 
 1. **remote-floor/probe_live.py re-pin** (ultron RV-1..RV-4 landed). New sha256 534fd87184acce07eb04181103ec319b292f2fc8662798bc0d334eaaadede7f2. Tests 38 OK, mutants 42/42. MANIFEST/apply unchanged. See os/forge/remote-floor/REPORT.md "Re-verify follow-up". This is Kenneth's gate before Funnel, so the go-live checklist waits on this re-pin.
