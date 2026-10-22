@@ -213,10 +213,25 @@ a:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
     </div>
   </div>
 
+  <h2>Found after v1: the sign-in wall</h2>
+  <div class="col">
+    <p>The live app asks for a Google sign-in <b>before the first question</b>. Google blocks that sign-in inside Instagram's built-in browser, which is where every bio-link tap opens. So for reel traffic, the funnel ended at this screen.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>30 days to 21 Oct</th><th>People</th><th>Lost here</th></tr></thead>
+    <tbody>
+      <tr><td>Landed</td><td class="n">72</td><td></td></tr>
+      <tr><td>Tapped Start free</td><td class="n">27</td><td class="n">62%</td></tr>
+      <tr><td>Hit the sign-in wall</td><td class="n">24</td><td></td></tr>
+      <tr><td>Started the test</td><td class="n">15</td><td class="n">38%</td></tr>
+      <tr><td>Finished</td><td class="n">6</td><td class="n">60%</td></tr>
+    </tbody></table></div>
+  <div class="col"><p><b>Fixed on a branch, not live:</b> new visitors take the test first and sign in only to save, at "Enter your worlds". Instagram's browser gets a clear "Open in browser" step there. Returning accounts keep their sign-in. Ultron reviews it before you deploy.</p></div>
+
   <h2>Friction budget</h2>
   <div class="friction">
-    <div class="flow"><span class="eyebrow">Reel to first answer, today</span><div class="count">6 surfaces</div>
-      <ol><li>Reel</li><li>Profile</li><li>Bio link</li><li>Full landing</li><li>Intake splash</li><li>Prompt 1: an 80-word essay</li></ol></div>
+    <div class="flow"><span class="eyebrow">Reel to first answer, today</span><div class="count">7 surfaces</div>
+      <ol><li>Reel</li><li>Profile</li><li>Bio link</li><li>Full landing</li><li><b>Google sign-in</b>, a dead end inside Instagram's browser</li><li>Entry splash</li><li>Prompt 1: an 80-word essay</li></ol></div>
     <div class="flow after"><span class="eyebrow">Target</span><div class="count">3 surfaces</div>
       <ol><li>Bio link</li><li>Landing with one button</li><li>Prompt 1: one sentence</li></ol></div>
   </div>

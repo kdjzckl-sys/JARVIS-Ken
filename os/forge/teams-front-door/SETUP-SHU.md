@@ -11,6 +11,11 @@ Kenneth: "ok i want to run it through shu for now make it work". This file is th
 ## The risk accepted, in one paragraph
 SHU admins can reset `lionelke@shu.edu`, and that account is the only identity the bot accepts. The TOTP code is the one factor they can't reset: an admin who takes the account gets `Locked.`. With the floor applied, a session that does get through gets read-only research, status, recall and calendar lookups. It gets no shell, no file writes, no goal runs, no browser and no mail. Every Teams message and reply sits in SHU's retention and eDiscovery. Don't send anything over this channel you wouldn't put in a university email.
 
+## Kenneth's answers, 2026-10-21 ~10:30 PM ET (to the questions in inbox/routed/2026-10-21-teams-relay-on-shu-override.md)
+- **AUP:** "I accept it, skip the read". He accepts the SHU acceptable-use-policy risk himself, so the AUP read is waived. The casualty if SHU flags the bot is lionelke@shu.edu (his recruiting channel), and he knows it.
+- **If a switch below fails:** "Ask SHU IT to enable it". No owned-tenant fallback for now.
+- **How long:** "Only on a kill condition". SHU stays the tenant until a kill condition below fires. Approvals on SHU still need the TOTP step-up (two codes: unlock, then approve), per ultron.
+
 ## Two switches only SHU IT controls (find out first, 5 minutes)
 1. **App registration.** Go to https://entra.microsoft.com > App registrations > New registration while signed in as lionelke@shu.edu. If it says you lack permission, a student can't create the bot's identity, and an Azure Bot "Single Tenant" can't be made in SHU. Stop and use an owned tenant (SETUP.md step 1).
 2. **Custom app upload.** In Teams, go to Apps > Manage your apps and look for "Upload an app" > "Upload a custom app". If it's missing, SHU's policy blocks sideloading, and the bot can't reach your chat. Stop. Only SHU IT can enable it.

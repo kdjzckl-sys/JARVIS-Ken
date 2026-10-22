@@ -25,13 +25,16 @@ Friction is counted in **taps and screens before the first answer**, and in **se
 | W1 | Reel, frame 1 | 0 posted | Identity question on screen, 15+ words (showcase lab: 6.17x), Kenneth's face (founder lane 3.09x), original audio, "link in bio" | Scripts in SCRIPTS-wk43.md |
 | W2 | IG profile | 1 bio link | Bio = one line + one link with `?via=`; 3 pinned reels = "start here"; one Highlight "Take the test" | Kenneth, 10 min, once |
 | W3 | Reel landing | Full landing v2 | Headline echoes the hook. One button. Honest route line ("8 short answers, then 28 quick taps"). No user counts | Uses live landing; the CTA deep-links to prompt 1 (stark) |
+| W3.5 | **Sign-in wall** (found 10-21 evening) | Google sign-in BEFORE the first question. 30d: 24 hit it, 15 started. Google refuses OAuth inside Instagram's in-app browser, so reel traffic can't get past it at all | **Removed for new visitors**: test first, sign in to save at "Enter your worlds"; in-app browsers get "Open in browser" on the save step | **BUILT** on feat/funnel-friction-2026-10-21, guest-flow.mjs 19/19, needs ultron gate |
 | W4 | Prompt 1 | The heaviest essay, **5 of 11 quit here** | Easiest prompt first ("I feel most like myself when I'm ___"), placeholder "One honest sentence is enough", mic | **BUILT** (cff68d6 inside integ/beta-2026-10-20), not deployed |
 | W5 | Mid-intake teaser | None | After prompt 4: "Early read: you lean X or Y. Four more answers decide it." Payoff before the work | Spec only; needs engine top-2 (stark) |
 | W6 | Dilemma taps | 20 fixed | One tap, auto-advance. Adaptive stop when the read is locked (E-1, see TEST-LENGTH-STATUS.md) | Simulate first |
 | W7 | Reveal + Origin Card | Card shipped, **0 shares ever** | Share button is the primary action (1 tap, Web Share). Second button: "Send it to a friend: guess my shadow" | Card live; friend-challenge = spec |
 | W8 | Friend landing (`?c=`) | Card link exists | "Kenneth got The Sovereign. What would you get?" then Start. This is the k-factor loop | Spec on top of the live `?c=` |
 
-Reel to first answer today: reel, profile, bio link, landing, CTA, intake screen, prompt 1 = **6 surfaces**. v2 target: bio link, one CTA, typing = **3**.
+Reel to first answer today: reel, profile, bio link, landing, **Google sign-in (a dead end inside Instagram's browser)**, entry splash, prompt 1 = **7 surfaces**. v2 target: bio link, one CTA, typing = **3**.
+
+Live funnel, 30 days to 10-21 (`node os/altego/gtm-2026-10/gate-funnel.mjs`): 72 landings, 27 CTA taps (62% leave the landing), 24 sign-in walls, 15 starts (38% lost at the wall), 6 finishers. The two biggest leaks are the landing and the wall, both ahead of prompt 1.
 
 ## 2. Channels, ranked for a solo founder with $0 and 30 min/day
 
@@ -67,7 +70,7 @@ Agents do everything else: script drafts, hook variants, captions, cuts, readout
 
 Kenneth's rule: the product doesn't become the objective. So the only product work this month is **friction on the funnel above**:
 - Deploy integ/beta-2026-10-20 (easiest-first prompt, account deletion, LLM auth fix). One push + Render Manual Deploy. Kenneth's click.
-- W3 CTA deep link + W7 share-first ordering (small, stark).
+- **Test first, sign in to save** + W3 CTA deep link (`/app?start=1`): BUILT by PRISM on Alt.-Ego- feat/funnel-friction-2026-10-21 (stacked on integ/beta-2026-10-20). Auth surface, so ultron gates it before Kenneth deploys. W7 already has share as the primary button.
 - E-1 adaptive-stop simulation (PRISM, on the benchmark, no app change until it passes).
 - No new features until a week hits 20 finishers (standing C-Suite rule).
 
