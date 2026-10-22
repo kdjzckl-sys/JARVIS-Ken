@@ -1,0 +1,35 @@
+{
+  "name": "jarvis-cockpit-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read-only 24/7 cockpit. Renders the latest valid snapshot the box pushed. No write paths.",
+  "scripts": {
+    "preview:state": "python -I -B ../tests/make_preview_state.py",
+    "preview": "python -I -B ../tests/make_preview_state.py && next dev -p 3061",
+    "dev": "next dev -p 3061",
+    "build": "next build",
+    "start": "next start -p 3061",
+    "typecheck": "tsc --noEmit",
+    "test:no-writes": "node --experimental-strip-types ../tests/no_write_paths.mts",
+    "test:validate": "node --experimental-strip-types ../tests/validate_corpus.mts",
+    "test:sweep": "node --experimental-strip-types ../tests/anon_sweep.mts"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.0",
+    "@simplewebauthn/browser": "14.0.0",
+    "@simplewebauthn/server": "14.0.3",
+    "framer-motion": "12.43.0",
+    "next": "15.5.22",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "autoprefixer": "10.5.4",
+    "postcss": "8.5.24",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3"
+  }
+}
