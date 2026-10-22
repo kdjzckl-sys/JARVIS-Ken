@@ -1,0 +1,79 @@
+{
+  "run": "os/forge/ventures/alt-ego/council/2026-10-21",
+  "counted_at": "2026-10-22T13:02:36",
+  "scheme": {
+    "votes": [
+      "BACK",
+      "CHANGE",
+      "KILL"
+    ],
+    "majority_wins": [
+      "BACK",
+      "KILL"
+    ],
+    "fallback": "CHANGE",
+    "required": [
+      "restatement",
+      "evidence",
+      "falsifier",
+      "one_change",
+      "kill_condition"
+    ]
+  },
+  "seated": 6,
+  "need": 4,
+  "quorum": 4,
+  "counts": {
+    "BACK": 0,
+    "CHANGE": 6,
+    "KILL": 0
+  },
+  "void": 0,
+  "rounds": 1,
+  "verdict": "CHANGE",
+  "tally": "0B-6C-0K",
+  "seats": [
+    {
+      "seat": "thiel",
+      "vote": "CHANGE",
+      "confidence": "MEDIUM",
+      "round": 1,
+      "note": ""
+    },
+    {
+      "seat": "andreessen",
+      "vote": "CHANGE",
+      "confidence": "MEDIUM",
+      "round": 1,
+      "note": ""
+    },
+    {
+      "seat": "graham",
+      "vote": "CHANGE",
+      "confidence": "MEDIUM",
+      "round": 1,
+      "note": ""
+    },
+    {
+      "seat": "hoffman",
+      "vote": "CHANGE",
+      "confidence": "MEDIUM",
+      "round": 1,
+      "note": ""
+    },
+    {
+      "seat": "chen",
+      "vote": "CHANGE",
+      "confidence": "MEDIUM",
+      "round": 1,
+      "note": ""
+    },
+    {
+      "seat": "gurley",
+      "vote": "CHANGE",
+      "confidence": "MEDIUM",
+      "round": 1,
+      "note": ""
+    }
+  ]
+}

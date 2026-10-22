@@ -11,7 +11,8 @@ the event moved: event day (Wed 11/4 to Mon 11/9), recap (Thu 11/5 to Tue 11/10)
 Everything else keeps its date. Copy that relied on "next Wednesday" / "this Wednesday" was rewritten.
 **New program 2026-10-22 (Kenneth): Jeff only, 10 to 10:45 a.m., no executive panel.** Students arrive from
 9:30 class, a 30-minute moderated fireside chat with Jeff Thomas runs 10:00 to 10:30, student Q&A 10:30 to 10:45,
-and Jeff departs at 10:45. The Gaiters/Schild welcome, Ken's intro, closing reflections and Connections are gone.
+and Jeff departs at 10:45. Ken's intro, closing reflections and Connections are gone. Associate Dean Mark Schild opens the 10:00 segment and John
+Gaiters moderates the chat (Kenneth 10-22, "I believe": confirm with John).
 Every copy block below was rewritten to that. If anything was already posted or sent with Nov 4, "10 to 10:45"
 or the panel, it needs a correction, not just new copy.
 
@@ -74,7 +75,7 @@ The Journey comes to Seton Hall.
 
 Monday, November 9, from 10 to 10:45 a.m. on the South Orange campus.
 
-Jeff Thomas, Global Head of Revenue and Global Head of Listings at Nasdaq, sits down for a fireside chat on capital markets and how businesses grow. Then the floor is yours for questions.
+Jeff Thomas, Global Head of Revenue and Global Head of Listings at Nasdaq, sits down for a fireside chat on capital markets and how businesses grow, moderated by John Gaiters, founder of Unity, after Associate Dean Mark Schild opens the morning. Then the floor is yours for questions.
 
 You leave with one concrete next step toward the work you want to do.
 
@@ -116,7 +117,7 @@ Professor [Name],
 
 I'm Kenneth Lionel, a sophomore in Mathematical Finance and president of Unity Trendsetters, the Seton Hall chapter of Unity.
 
-On Monday, November 9, from 10 to 10:45 a.m. on the South Orange campus, Unity is hosting The Journey. Jeff Thomas, Global Head of Revenue and Global Head of Listings at Nasdaq, sits down for a fireside chat on capital markets, followed by student questions.
+On Monday, November 9, from 10 to 10:45 a.m. on the South Orange campus, Unity is hosting The Journey. Jeff Thomas, Global Head of Revenue and Global Head of Listings at Nasdaq, sits down for a fireside chat on capital markets, followed by student questions. Associate Dean Mark Schild opens the morning.
 
 Would you be willing to mention it to your classes or post it on your course page? Everything is on one page: unity-trendsetters.vercel.app/journey. The one-page program is attached.
 
@@ -136,7 +137,7 @@ recognized until SOAC decides, Dec 16 at the earliest. Don't create a Campus Gro
 under the club's name.
 
 The way through is a recognized host. In order of preference:
-1. The University office the event runs under, if G4 says there is one. Mark Schild is helping with the room.
+1. The University office the event runs under, if G4 says there is one. Mark Schild is on the program.
 2. Hall Street Fund, a recognized organization Kenneth co-leads, listing it as a co-promoted event.
    Only if HSF's officers agree, and only with the event credited to Unity, not to HSF.
 
@@ -147,7 +148,7 @@ Subject: Listing The Journey on Campus Groups
 
 Dean Schild,
 
-Thank you again for your help with The Journey on November 9. One logistics question: Unity Trendsetters isn't a recognized organization yet, so we can't list the event on Campus Groups or the events calendar ourselves.
+Thank you again for opening The Journey on November 9. One logistics question: Unity Trendsetters isn't a recognized organization yet, so we can't list the event on Campus Groups or the events calendar ourselves.
 
 Is the event running under your office, and if so, could it be listed there? If not, would you be comfortable with Hall Street Fund co-promoting it?
 
@@ -179,7 +180,7 @@ Slides: cover, then one slide per segment from the student sheet (4), then a clo
 Here's the full morning.
 
 9:30 Arrival and seating, straight from class
-10:00 Featured: a fireside chat with Jeff Thomas of Nasdaq
+10:00 Welcome from Dean Mark Schild, then the featured fireside chat with Jeff Thomas of Nasdaq, moderated by John Gaiters
 10:30 Student Q&A: your questions, to Jeff directly
 10:45 Close
 
@@ -202,7 +203,8 @@ Seton Hall University, South Orange campus · exact location to be announced
 Featuring Jeff Thomas
 Global Head of Revenue and Global Head of Listings, Nasdaq
 
-A fireside chat, then your questions
+Welcome from Mark Schild, Associate Dean for Student Success
+Moderated by John Gaiters, Founder of Unity
 
 RSVP: unity-trendsetters.vercel.app/journey  [QR code to the same URL]
 ```
@@ -288,7 +290,7 @@ Texts go only to people who gave a number and agreed to texts when they RSVP'd.
 ```text
 Frame 1 (8 a.m.): Today. 10 a.m. [ROOM].
 Frame 2 (10:00 onward): live frames from the room, no captions longer than one line.
-Frame 3 (10:45): Thank you to Jeff Thomas. Recap tomorrow.
+Frame 3 (10:45): Thank you to Jeff Thomas, John Gaiters and Dean Schild. Recap tomorrow.
 ```
 
 ## Visual specs
@@ -302,7 +304,7 @@ don't have rights to; there is no Nov 9 photography yet.
 `ig-post-01.tpl.html` (re-render with `py render.py` from this folder). Ink ground with a single soft gold wash top right (the site hero's treatment). Top
 left: eyebrow "Unity × Seton Hall University" in Signal, tracked caps. Middle: "The Journey" in Instrument
 Serif at ~190px, "Leadership, Enterprise & Opportunity" in italic beneath. A hairline rule, then
-"Featuring" over Jeff Thomas's name and title, then "The format" over "A fireside chat with Jeff / Then your questions" (was "Welcome & opening" over Gaiters and Schild until the 2026-10-22 program change). Bottom band: date, time, place in three columns, and the
+"Featuring" over Jeff Thomas's name and title, then "Welcome & moderator" over Mark Schild and John Gaiters. Bottom band: date, time, place in three columns, and the
 route-03 lockup bottom right at 260px wide. "RSVP at the link in bio" bottom left. **If G4 fails,** the
 eyebrow becomes "Unity Trendsetters · On the Seton Hall campus". **If G1 fails,** the Featuring block
 becomes "A morning on capital markets, growth and leadership".

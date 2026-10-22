@@ -106,6 +106,14 @@
         "tally": "1-6",
         "rounds": 1,
         "run": "os/forge/ventures/alt-ego/council/2026-10-08"
+      },
+      "vc_council": {
+        "date": "2026-10-22",
+        "subject": "GTM engine v2 (10-22..10-31)",
+        "verdict": "CHANGE",
+        "tally": "0B-6C-0K",
+        "run": "os/forge/ventures/alt-ego/council/2026-10-21",
+        "source": "PRISM VC Council (os/altego/vc-council/CHARTER.md), advisory; Kenneth ratifies"
       }
     },
     {
