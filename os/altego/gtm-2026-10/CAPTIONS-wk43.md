@@ -2,6 +2,8 @@
 
 Plain, short, his voice. No hashtag walls (3 max, only where they name a real community). Every caption ends on the bio link because IG captions can't carry a clickable link. Swap the bio link to the post's tag before posting.
 
+**Hook headlines (after the funnel deploy only):** add `&h=<key>` to the bio link so the landing headline echoes the reel. 41 -> `h=quit`, 33 -> `h=habit`, 36 -> `h=standard`, 35 -> `h=become`. Posts without a key (30, 31, 34, 39, 42) keep the default headline. Until branch feat/landing-hooks-2026-10-22 is live, `h` is ignored, which is harmless.
+
 ## 41 · Thu 10-22 · bio: alt-ego.org/?via=kenneth-ep41
 Last week 13 people visited my site. Zero started the test.
 
