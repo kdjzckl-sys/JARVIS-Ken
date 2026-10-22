@@ -20,7 +20,9 @@ const passkey = JSON.parse(env.COCKPIT_PASSKEY);
 const cookie = await mintSession({ sessionSecret: env.COCKPIT_SESSION_SECRET, rpId: "localhost", origin: base, passkey, enrollToken: null }, passkey.id);
 
 mkdirSync(outDir, { recursive: true });
-const browser = await chromium.launch();
+// The mcp-servers playwright may expect a browser build that is not downloaded;
+// SHOT_CHROMIUM points at any installed Chromium instead of fetching one.
+const browser = await chromium.launch(process.env.SHOT_CHROMIUM ? { executablePath: process.env.SHOT_CHROMIUM } : {});
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: "dark", hasTouch: true, isMobile: true });
 
 const locked = await ctx.newPage();

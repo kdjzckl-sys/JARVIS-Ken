@@ -1,0 +1,220 @@
+/* Unity Trendsetters charter deck. 16:9, 1280x720 CSS px = 13.333in x 7.5in.
+   Colour: BRAND.md Ink #101014, Paper #FAF7F0, Signal #FFC426 (on ink only, shapes and large type),
+   Signal Deep #E0A400 (rules and marks on paper, never body text).
+   Type: Instrument Serif (headings, as on the club site and flyers) + Inter static (body).
+   Lockup: route 03 THE SET, reversed cut, on the two ink slides only. Paper slides carry a
+   type-only runhead. Route 04 is deliberately absent (see README). */
+:root{
+  --ink:#101014; --ink-2:#1C1C22;
+  --paper:#FAF7F0; --paper-2:#F1ECDF;
+  --text:#101014; --text-2:#45413A; --text-3:#6E6960;
+  --on-ink:#F4F1EA; --on-ink-2:#BDB9B0; --on-ink-3:#8C8981;
+  --gold:#FFC426; --gold-deep:#E0A400;
+  --rule:rgba(16,16,20,.16); --rule-ink:rgba(244,241,234,.18);
+  --confirm:#B3261E;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Inter',Arial,sans-serif;
+}
+@page{size:13.333in 7.5in;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#8a8a8a;font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiased;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+
+.slide{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--paper);
+  display:flex;flex-direction:column;padding:40px 72px 30px;break-after:page;page-break-after:always}
+.slide:last-child{break-after:auto;page-break-after:auto}
+@media screen{.slide{margin:0 auto 24px}}
+/* Content between runhead and foot is centred as one block, so any slack is split evenly
+   above and below rather than pooling at the foot. */
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4px 0 8px}
+
+.runhead{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;
+  border-bottom:1px solid var(--rule);font-size:11px;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--text-3)}
+.runhead b{color:var(--text);font-weight:600}
+.foot{margin-top:auto;display:flex;justify-content:space-between;padding-top:12px;
+  border-top:1px solid var(--rule);font-size:11px;color:var(--text-3);letter-spacing:.02em}
+
+.label{font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3)}
+h2{font-family:var(--serif);font-weight:400;font-size:50px;line-height:1.04;letter-spacing:-.005em}
+.lede{margin-top:14px;font-size:18px;line-height:1.5;color:var(--text-2);max-width:62em}
+p{font-size:15px;line-height:1.5}
+
+/* [CONFIRM] marker: deliberately loud so it cannot survive a proofread */
+.cf{display:inline-block;font-family:var(--sans);font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.06em;
+  color:var(--confirm);border:1px dashed var(--confirm);border-radius:3px;padding:0 5px;line-height:16px;
+  vertical-align:1px;white-space:nowrap;background:#fff}
+.dark .cf{background:transparent;color:#FF8A80;border-color:#FF8A80}
+
+/* status chips */
+.st{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  padding:3px 8px;border-radius:3px;white-space:nowrap}
+.st.ready{background:var(--ink);color:var(--gold)}
+.st.pending{border:1px solid var(--text-3);color:var(--text-2);padding:2px 7px}
+.st.held{background:var(--paper-2);color:var(--text-2)}
+
+/* ---------- dark slides (cover + close) ---------- */
+.dark{background:var(--ink);color:var(--on-ink)}
+.dark .runhead{border-color:var(--rule-ink);color:var(--on-ink-3)}
+.dark .runhead b{color:var(--on-ink)}
+.dark .foot{border-color:var(--rule-ink);color:var(--on-ink-3)}
+.dark .label{color:var(--on-ink-3)}
+.cover{flex:1;display:grid;grid-template-columns:1fr 330px;gap:56px;align-items:center}
+.cover h1{font-family:var(--serif);font-weight:400;font-size:64px;line-height:1;letter-spacing:-.01em;margin-top:16px}
+.cover .sub{margin-top:14px;font-size:17px;line-height:1.5;color:var(--on-ink-2);max-width:36em}
+.cover .lock{width:330px;justify-self:end}
+.cover .lock img{width:100%;display:block}
+.ask{margin-top:30px;border-left:3px solid var(--gold);padding:4px 0 4px 22px;max-width:44em}
+.ask .label{color:var(--gold)}
+.ask p{margin-top:8px;font-family:var(--serif);font-size:25px;line-height:1.28;color:var(--on-ink)}
+.ask p+p{margin-top:8px}
+
+/* ---------- slide 2: format ---------- */
+.steps{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:24px 24px 28px}
+.step .n{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold-deep)}
+.step h3{margin-top:10px;font-family:var(--serif);font-weight:400;font-size:29px;line-height:1.1}
+.step p{margin-top:10px;font-size:16px;color:var(--text-2)}
+.contrast{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.contrast>div{padding:22px 26px}
+.contrast .x{background:var(--paper-2)}
+.contrast .y{background:var(--ink);color:var(--on-ink)}
+.contrast .y .label{color:var(--gold)}
+.contrast p{margin-top:8px;font-size:16.5px}
+.contrast .x p{color:var(--text-2)}
+
+/* ---------- slide 3: why SHU ---------- */
+.three{margin-top:34px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px}
+.three .col{border-top:2px solid var(--ink);padding-top:18px}
+.three h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1}
+.three p{margin-top:14px;font-size:17.5px;color:var(--text-2)}
+.board{margin-top:12px}
+.board li{padding:11px 0;border-top:1px solid var(--rule);font-size:15.5px;line-height:1.35}
+.board li:first-child{border-top:0;padding-top:0}
+.board b{display:block;font-weight:600;color:var(--text)}
+.board span{color:var(--text-3)}
+
+/* ---------- slide 4: goals map ---------- */
+.map{margin-top:26px;display:grid;grid-template-columns:1.08fr .92fr;border-top:1px solid var(--rule)}
+.map .hd{padding:10px 0 8px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3);border-bottom:1px solid var(--rule)}
+.map .hd+.hd{padding-left:32px}
+.map .q,.map .a{padding:16px 0;border-bottom:1px solid var(--rule)}
+.map .q{padding-right:32px}
+.map .a{padding-left:32px;border-left:1px solid var(--rule)}
+.map .q blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:21.5px;line-height:1.25;color:var(--text)}
+.map .q cite{display:block;margin-top:6px;font-style:normal;font-size:12.5px;color:var(--text-3)}
+.map .a p{font-size:16px;line-height:1.45;color:var(--text-2)}
+.map .a b{color:var(--text);font-weight:600}
+
+/* ---------- slide 5: calendar ---------- */
+.cal{margin-top:26px}
+.cal .row{display:grid;grid-template-columns:210px 1fr 120px;gap:28px;padding:17px 0;border-top:1px solid var(--rule);align-items:start}
+.cal .row:last-child{border-bottom:1px solid var(--rule)}
+.cal .row.feat{background:#F4EAD0;box-shadow:-16px 0 0 #F4EAD0,16px 0 0 #F4EAD0}
+.cal .d{font-family:var(--serif);font-size:27px;line-height:1.1}
+.cal .d span{display:block;margin-top:5px;font-family:var(--sans);font-size:13.5px;color:var(--text-3)}
+.cal h3{font-family:var(--sans);font-size:17.5px;font-weight:600;line-height:1.3}
+.cal p{margin-top:5px;font-size:15.5px;line-height:1.45;color:var(--text-2)}
+.cal .s{justify-self:end;padding-top:3px}
+.note{margin-top:14px;font-size:13.5px;line-height:1.45;color:var(--text-3)}
+
+/* ---------- slide 6: governance ---------- */
+.gov{margin-top:28px;display:grid;grid-template-columns:1.25fr 1fr;gap:44px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);padding:0 12px 8px 0;border-bottom:1px solid var(--ink)}
+td{font-size:16px;line-height:1.35;padding:18px 12px 18px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.t{font-weight:600}
+td .sm{display:block;font-size:13px;color:var(--text-3);margin-top:3px;font-weight:400}
+td:last-child,th:last-child{padding-right:0;text-align:right}
+.gov h3{font-family:var(--serif);font-weight:400;font-size:28px;margin-bottom:14px}
+.gov .soac td:first-child{width:128px;white-space:nowrap}
+
+/* ---------- slide 7: three-year plan ---------- */
+.years{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.yr{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:22px 24px 20px}
+.yr .label{color:var(--text-3)}
+.yr h3{margin-top:8px;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05}
+.yr ul{margin-top:10px}
+.yr li{position:relative;padding:6px 0 6px 18px;font-size:15px;line-height:1.4;color:var(--text-2)}
+.yr li::before{content:"";position:absolute;left:0;top:16px;width:9px;height:2px;background:var(--gold-deep)}
+.yr .test{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font-size:15px;color:var(--text)}
+.rules{margin-top:16px;display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:24px;align-items:start;
+  background:var(--ink);color:var(--on-ink);border-radius:10px;padding:20px 24px}
+.rules .label{color:var(--gold)}
+.rules p{font-size:15px;line-height:1.42;color:var(--on-ink-2)}
+.rules p b{display:block;color:var(--on-ink);font-weight:600;margin-bottom:2px}
+
+/* ---------- slide 8: close ---------- */
+.close{flex:1;display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:center}
+.close h2{margin-top:14px;font-size:52px}
+.close .q1{margin-top:22px;font-family:var(--serif);font-size:27px;line-height:1.28;color:var(--on-ink);max-width:30em}
+.close .q2{margin-top:16px;font-size:17px;line-height:1.5;color:var(--on-ink-2);max-width:40em}
+.contact{margin-top:30px;padding-top:18px;border-top:1px solid var(--rule-ink);display:grid;grid-template-columns:auto auto;gap:6px 40px;font-size:14.5px;color:var(--on-ink-2);justify-content:start}
+.contact b{color:var(--on-ink);font-weight:600}
+.close .lock img{width:100%;display:block}
+
+
+/* ===== D-Grid theme (variants/grid/theme.css) ===== */
+/* D · GRID. Swiss: Inter only, tight negative tracking on headings, square corners, flat colour
+   fields (one gold field per slide), runhead as a full-bleed ink bar, big numerals. Cover and close
+   on ink with a gold base band; lockup stays on ink. */
+.v-grid{--serif:'Inter',Arial,sans-serif;--paper:#FFFFFF;--paper-2:#F2F0EA}
+.v-grid .slide{padding-top:0}
+.v-grid .runhead{margin:0 -72px;padding:16px 72px 14px;background:var(--ink);color:var(--on-ink-3);border-bottom:0}
+.v-grid .runhead b{color:var(--gold)}
+.v-grid .dark .runhead{background:transparent;border-bottom:1px solid var(--rule-ink)}
+.v-grid h2{font-weight:600;font-size:46px;line-height:1.05;letter-spacing:-.035em}
+.v-grid h3{font-weight:600 !important;letter-spacing:-.02em}
+.v-grid .label{color:var(--ink)}
+.v-grid .st{border-radius:0}
+.v-grid .st.ready{background:var(--gold);color:var(--ink)}
+
+/* cover + close: ink, gold band at the base */
+.v-grid .dark{box-shadow:inset 0 -14px 0 var(--gold)}
+.v-grid .dark .foot{margin-bottom:12px}
+.v-grid .dark .label{color:var(--on-ink-3)}
+.v-grid .cover h1{font-weight:600;font-size:72px;letter-spacing:-.04em}
+.v-grid .ask{border-left-width:6px}
+.v-grid .ask p,.v-grid .close .q1{font-weight:500;font-size:22px;line-height:1.38;letter-spacing:-.01em}
+.v-grid .close h2{font-size:58px;letter-spacing:-.04em}
+
+/* slide 2: big numerals, flat tiles, gold field for the Unity format */
+.v-grid .steps{gap:0;border-top:4px solid var(--ink)}
+.v-grid .step{background:none;border:0;border-right:1px solid var(--rule);border-radius:0;padding:16px 20px 18px 0;margin-right:20px}
+.v-grid .step:last-child{border-right:0;margin-right:0}
+.v-grid .step .n{font-family:'Inter',sans-serif;font-style:normal;font-weight:600;font-size:56px;line-height:1;letter-spacing:-.05em;color:var(--gold-deep)}
+.v-grid .step h3{font-size:24px;margin-top:8px}
+.v-grid .contrast{border:0;border-radius:0}
+.v-grid .contrast .x{background:var(--paper-2)}
+.v-grid .contrast .y{background:var(--gold);color:var(--ink)}
+.v-grid .contrast .y .label{color:var(--ink)}
+
+/* slide 3 */
+.v-grid .three .col{border-top:4px solid var(--ink)}
+.v-grid .three h3{font-size:26px}
+.v-grid .three .col.box[data-n="c3"]{background:var(--paper-2);border-top-color:var(--gold);padding:18px 20px 16px}
+
+/* slide 4 */
+.v-grid .map{border-top:4px solid var(--ink)}
+.v-grid .map .q blockquote{font-family:'Inter',sans-serif;font-style:normal;font-weight:500;font-size:17.5px;line-height:1.35;letter-spacing:-.01em}
+
+/* slide 5 */
+.v-grid .cal{border-top:4px solid var(--ink)}
+.v-grid .cal .row:first-child{border-top:0}
+.v-grid .cal .d{font-weight:600;font-size:23px;letter-spacing:-.03em}
+.v-grid .cal .row.feat{background:var(--gold);box-shadow:-16px 0 0 var(--gold),16px 0 0 var(--gold)}
+.v-grid .cal .row.feat p,.v-grid .cal .row.feat .d span{color:var(--ink)}
+.v-grid .cal .row.feat .st.pending{border-color:var(--ink);color:var(--ink)}
+
+/* slide 6 */
+.v-grid th{border-bottom:4px solid var(--ink);color:var(--ink)}
+.v-grid .gov h3{font-size:22px}
+
+/* slide 7 */
+.v-grid .yr{background:var(--paper-2);border:0;border-top:8px solid var(--ink);border-radius:0}
+.v-grid .yr:last-child{border-top-color:var(--gold)}
+.v-grid .yr h3{font-size:26px}
+.v-grid .rules{border-radius:0}

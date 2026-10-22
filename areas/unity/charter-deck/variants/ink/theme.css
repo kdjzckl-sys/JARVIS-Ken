@@ -1,0 +1,54 @@
+/* B · INK. Every slide on ink, cinematic: Instrument Serif large, gold for numerals, labels and the
+   one filled field per slide. Lockup still only on cover and close (reversed cut on ink), lockup
+   on the left of the cover. Paper tokens are remapped to dark values so shared rules follow. */
+.v-ink{--paper:#0E0E12;--paper-2:#1A1A20;--text:#F4F1EA;--text-2:#C4C0B7;--text-3:#8F8C84;
+  --rule:rgba(244,241,234,.16);--card:#17171C}
+.v-ink .slide{background:var(--paper) radial-gradient(1200px 520px at 100% 0%,rgba(255,196,38,.07),transparent 60%);color:var(--text)}
+.v-ink .runhead b{color:var(--text)}
+.v-ink .label{color:var(--gold)}
+.v-ink h2{font-size:54px}
+.v-ink .cf{background:transparent;color:#FF8A80;border-color:#FF8A80}
+
+/* chips */
+.v-ink .st.ready{background:var(--gold);color:var(--ink)}
+.v-ink .st.pending{border-color:var(--text-3);color:var(--text-2)}
+.v-ink .st.held{background:var(--paper-2);color:var(--text-2)}
+
+/* cover + close: lockup left, large */
+.v-ink .cover{grid-template-columns:360px 1fr;gap:64px}
+.v-ink .cover .lock{order:-1;width:360px;justify-self:start}
+.v-ink .cover h1{font-size:76px}
+.v-ink .close{grid-template-columns:300px 1fr;gap:64px}
+.v-ink .close .lock{order:-1}
+
+/* slide 2 */
+.v-ink .step{background:var(--card);border:0;border-top:2px solid var(--gold);border-radius:0 0 8px 8px}
+.v-ink .step .n{color:var(--gold);font-size:24px}
+.v-ink .step p{color:var(--text-2)}
+.v-ink .contrast{border-color:var(--rule)}
+.v-ink .contrast .x{background:var(--card)}
+.v-ink .contrast .y{background:var(--gold);color:var(--ink)}
+.v-ink .contrast .y .label{color:var(--ink)}
+.v-ink .contrast .y p{color:var(--ink)}
+
+/* slide 3 */
+.v-ink .three .col{border-top-color:var(--gold)}
+.v-ink .board b{color:var(--text)}
+
+/* slide 4 */
+.v-ink .map .q blockquote{color:var(--text)}
+.v-ink .map .a b{color:var(--gold)}
+
+/* slide 5 */
+.v-ink .cal .row.feat{background:rgba(255,196,38,.09);box-shadow:-16px 0 0 rgba(255,196,38,.09),16px 0 0 rgba(255,196,38,.09),-16px 0 0 0 var(--gold)}
+.v-ink .cal .row.feat .d{color:var(--gold)}
+
+/* slide 6 */
+.v-ink th{border-bottom-color:var(--gold)}
+.v-ink td{border-bottom-color:var(--rule)}
+
+/* slide 7 */
+.v-ink .yr{background:var(--card);border:0;border-top:2px solid var(--gold);border-radius:0 0 8px 8px}
+.v-ink .yr .label{color:var(--gold)}
+.v-ink .yr .test{border-top-color:var(--rule)}
+.v-ink .rules{background:transparent;border:1px solid rgba(255,196,38,.45)}

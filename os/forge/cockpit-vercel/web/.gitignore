@@ -1,6 +1,7 @@
 node_modules/
 .next/
 .preview-state/
+.preview-state-sweep/
 .env*.local
 .env
 *.tsbuildinfo

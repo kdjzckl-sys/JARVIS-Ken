@@ -1,0 +1,60 @@
+/* D · GRID. Swiss: Inter only, tight negative tracking on headings, square corners, flat colour
+   fields (one gold field per slide), runhead as a full-bleed ink bar, big numerals. Cover and close
+   on ink with a gold base band; lockup stays on ink. */
+.v-grid{--serif:'Inter',Arial,sans-serif;--paper:#FFFFFF;--paper-2:#F2F0EA}
+.v-grid .slide{padding-top:0}
+.v-grid .runhead{margin:0 -72px;padding:16px 72px 14px;background:var(--ink);color:var(--on-ink-3);border-bottom:0}
+.v-grid .runhead b{color:var(--gold)}
+.v-grid .dark .runhead{background:transparent;border-bottom:1px solid var(--rule-ink)}
+.v-grid h2{font-weight:600;font-size:46px;line-height:1.05;letter-spacing:-.035em}
+.v-grid h3{font-weight:600 !important;letter-spacing:-.02em}
+.v-grid .label{color:var(--ink)}
+.v-grid .st{border-radius:0}
+.v-grid .st.ready{background:var(--gold);color:var(--ink)}
+
+/* cover + close: ink, gold band at the base */
+.v-grid .dark{box-shadow:inset 0 -14px 0 var(--gold)}
+.v-grid .dark .foot{margin-bottom:12px}
+.v-grid .dark .label{color:var(--on-ink-3)}
+.v-grid .cover h1{font-weight:600;font-size:72px;letter-spacing:-.04em}
+.v-grid .ask{border-left-width:6px}
+.v-grid .ask p,.v-grid .close .q1{font-weight:500;font-size:22px;line-height:1.38;letter-spacing:-.01em}
+.v-grid .close h2{font-size:58px;letter-spacing:-.04em}
+
+/* slide 2: big numerals, flat tiles, gold field for the Unity format */
+.v-grid .steps{gap:0;border-top:4px solid var(--ink)}
+.v-grid .step{background:none;border:0;border-right:1px solid var(--rule);border-radius:0;padding:16px 20px 18px 0;margin-right:20px}
+.v-grid .step:last-child{border-right:0;margin-right:0}
+.v-grid .step .n{font-family:'Inter',sans-serif;font-style:normal;font-weight:600;font-size:56px;line-height:1;letter-spacing:-.05em;color:var(--gold-deep)}
+.v-grid .step h3{font-size:24px;margin-top:8px}
+.v-grid .contrast{border:0;border-radius:0}
+.v-grid .contrast .x{background:var(--paper-2)}
+.v-grid .contrast .y{background:var(--gold);color:var(--ink)}
+.v-grid .contrast .y .label{color:var(--ink)}
+
+/* slide 3 */
+.v-grid .three .col{border-top:4px solid var(--ink)}
+.v-grid .three h3{font-size:26px}
+.v-grid .three .col.box[data-n="c3"]{background:var(--paper-2);border-top-color:var(--gold);padding:18px 20px 16px}
+
+/* slide 4 */
+.v-grid .map{border-top:4px solid var(--ink)}
+.v-grid .map .q blockquote{font-family:'Inter',sans-serif;font-style:normal;font-weight:500;font-size:17.5px;line-height:1.35;letter-spacing:-.01em}
+
+/* slide 5 */
+.v-grid .cal{border-top:4px solid var(--ink)}
+.v-grid .cal .row:first-child{border-top:0}
+.v-grid .cal .d{font-weight:600;font-size:23px;letter-spacing:-.03em}
+.v-grid .cal .row.feat{background:var(--gold);box-shadow:-16px 0 0 var(--gold),16px 0 0 var(--gold)}
+.v-grid .cal .row.feat p,.v-grid .cal .row.feat .d span{color:var(--ink)}
+.v-grid .cal .row.feat .st.pending{border-color:var(--ink);color:var(--ink)}
+
+/* slide 6 */
+.v-grid th{border-bottom:4px solid var(--ink);color:var(--ink)}
+.v-grid .gov h3{font-size:22px}
+
+/* slide 7 */
+.v-grid .yr{background:var(--paper-2);border:0;border-top:8px solid var(--ink);border-radius:0}
+.v-grid .yr:last-child{border-top-color:var(--gold)}
+.v-grid .yr h3{font-size:26px}
+.v-grid .rules{border-radius:0}
