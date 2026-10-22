@@ -4,26 +4,110 @@ mode: audit
 surface: alt-ego
 date: 2026-10-22
 scope: commit da79cf2 (feat/funnel-friction-2026-10-21, on integ/beta-2026-10-20 @130c0eb) - guest run, save gate, guest claim in applyProfileToState, ?start=1 deep link, 2 new event names
-p0_count: TBD
-p1_count: TBD
-p2_count: TBD
-p3_count: TBD
-vision_topics: TBD
-top_finding: TBD
+p0_count: 0
+p1_count: 1
+p2_count: 1
+p3_count: 4
+vision_topics: 1
+top_finding: Native only - unvalidated appUrlOpen #access_token + the new guest claim lets an attacker link capture a guest's answers into the attacker's account; web is unaffected (per-tab pending marker), so web ships today and native waits on an XS fix
 ---
 
 # Alt. Ego guest run: security gate, 2026-10-22
 
-Status: IN PROGRESS (written incrementally; verdict lands above the findings as soon as it is known)
+Status: verdict FINAL from code review. Browser test results appended under "Test runs" as they finish.
 
-## Verdict
+## Verdict: SHIP-WITH-FIXES (web: SHIP today; native build: BLOCKED until P1-1 lands)
 
-(pending)
+No P0. The web deploy (push + Render Manual Deploy) is safe to ship as-is for the founder reel. The guest claim is correctly scoped on the web: it needs this tab's sessionStorage nonce to match the `guest:` owner tag AND an empty server account, every other combination falls into the existing handoff wipe, and the server's ownerId 409 lines up with the claimed owner (claim sets `_profileOwner = p.userId`, which is the GET's `req.auth.sub`). The web sign-in path cannot be driven by an attacker into a guest tab, because `captureFragment()` only accepts a `#access_token` this tab asked for (`altego.auth.pending`, 15 min, single use, alt-ego-app.html:21304-21306), and the server OAuth state is nonce-cookie-bound.
+
+The one real hole is native-only (P1-1). The same `alt-ego-app.html` goes into `www/` at the next `cap sync`, so the fix is required before any native build, not before today's web deploy. It is a one-line fix, so landing it in this commit before pushing would be better.
+
+Same-tab walk-away residual: **no "Save this result to <email>?" re-confirm required on web.** Reasoning below (P3-1). The re-confirm becomes required only if the guest path ships on native without P1-1.
 
 ## Scope
 
-Commit da79cf2 only: alt-ego-app.html (+143), index.html (3 CTA hrefs), server/routes/events.js (+2 allowlisted names). Read against the surrounding code it calls into (applyProfileToState, onAltEgoSignedIn, the gate controller in markDemoMode, profile sync, server profile route owner checks). Read-only; nothing pushed or deployed.
+Commit da79cf2 only: alt-ego-app.html (+143), index.html (3 CTA hrefs), server/routes/events.js (+2 allowlisted names). Read against the code it calls into: applyProfileToState / pullProfile / onAltEgoSignedIn / pushProfile / _disarmProfileSync (alt-ego-app.html:16285-16493), the auth-seam gate controller and the native appUrlOpen handler (21287-21541), the load-time restore (21096-21100), server/routes/profile.js GET/PUT (228-275), server/routes/events.js ENUM_PROPS/cleanProps, and capacitor.config.ts. Read-only; nothing pushed or deployed.
+
+## Threat model
+
+1. **Shared device, sequential humans** (dorm lounge, a friend's phone handed over after the reel): the history here is four 10-08 passes on identity bleed. The new state this commit adds is "unsaved guest answers in localStorage + this tab," which did not exist before (pre-commit, nothing was written before sign-in).
+2. **Login-CSRF / session fixation attacker**: someone who wants another person's intake answers (birth data, eight private reflective prompts) and can get a link in front of them. Before this commit, forcing a victim into the attacker's account captured nothing, because the victim's local state was owner-tagged to the victim and the handoff wiped it. The guest claim is designed to carry local answers INTO whatever account signs in, so it is exactly the primitive this attacker needs.
+3. **Opportunistic abuse of public endpoints** at reel-scale volume: unchanged by this commit (the client gate was never a server control; see Checked and clean).
 
 ## Findings
 
-(confirmed findings are appended below as they are verified)
+### P1: fix before any native build (XS; recommended in this commit)
+
+#### [P1-1] Native: the guest claim turns the open appUrlOpen token-fixation bug into guest-answer capture
+- **Where:** claim at alt-ego-app.html:16370-16384; native handler at alt-ego-app.html:21504-21514 (`else store({ access_token: token, user: null })`); guest path has no native exclusion (guestGateDecision, ~16132).
+- **What:** On native, `appUrlOpen` stores a raw `#access_token` from any `altego://auth/callback#access_token=...` URL with no pending-marker check (this is ledger entries 2026-10-02 / 2026-10-03, still open). The WebView page persists, so the guest's sessionStorage nonce is still present when the attacker token arrives. Sequence: `store()` -> `_applyGate` signed in -> `onAltEgoSignedIn` -> GET /api/profile with the ATTACKER token returns the attacker's fresh, empty row (GET auto-creates it, profile.js:228-238) -> the claim conditions all hold (guest owner, nonce match, empty account) -> `scheduleProfileSync()` pushes the victim's full `state` + every `altego.*` engine key into the attacker's row, with `ownerId` = the attacker's id, so the server 409 passes. The victim is then dropped into `enterApp('home')` signed into the attacker's account and keeps writing to it.
+- **Why it matters:** the attacker gets the victim's birth date/time/place and their written answers to the private reflective prompts, and keeps getting everything the victim does next. Before this commit the same token fixation captured nothing (owner mismatch -> handoff wipe). Delivery is a link that redirects to the custom scheme; on Android any installed app can fire it (ledger 2026-07-14: `autoVerify=false`).
+- **Why P1, not P0:** native is not what deploys today, and exploitation needs a native build in a victim's hands and a link opened mid-guest-run.
+- **Fix (XS):** require a save intent that only this tab's own save-gate tap can create, and gate the claim on it. This closes native AND narrows P3-1 on web.
+  ```js
+  // when a sign-in is started from the gate (gateSignInGoogle + the magic-link submit), before redirecting:
+  if (isGuestRun()) { try { sessionStorage.setItem('altego_save_intent', String(Date.now())); } catch (_e) {} }
+
+  // in applyProfileToState, inside the guest branch:
+  let intent = 0;
+  try { intent = Number(sessionStorage.getItem('altego_save_intent') || 0); sessionStorage.removeItem('altego_save_intent'); } catch (_e) {}
+  const fresh = intent && (Date.now() - intent) < 15 * 60 * 1000;
+  if (tabNonce && owner === 'guest:' + tabNonce && serverEmpty && fresh) { /* claim */ }
+  ```
+  Minimum alternative if time is short: `if (window.Capacitor?.isNativePlatform?.()) return false;` at the top of `guestGateDecision` (native keeps today's gate). The root fix is still the ledgered one: drop the `#access_token` branch in appUrlOpen, or apply the same `altego.auth.pending` check there.
+- **Effort:** XS
+
+### P2: fix this week
+
+#### [P2-1] Reloading after the reveal skips the save gate; the guest lands in the worlds shown as "Signed in."
+- **Where:** load-time restore alt-ego-app.html:21097-21100 (`if (state.archetype) { ...; enterApp(); }`); `hideAuthGate()` shows the Account link whenever the seam exists (16051-16052); `openAccountModal()` prints "Signed in." when there is no user (19710).
+- **What:** the save gate is only wired into `showWorldSelect()`. A guest who reloads after the reveal (or whose Instagram in-app browser restores the page) goes straight to `enterApp()` with no account. `startGuest()` -> `hideAuthGate()` then shows the "Account" link, whose modal says "Signed in." No data leaves the device: every world endpoint that touches the server is `requireAuth` (llm `...user`, module-progress, credentials mint/list), and `authFetch` throws `auth_required`, which callers treat as offline. So this is not a confidentiality issue. It is an auth-state integrity issue (the UI tells a signed-out person they are signed in) and a silent data-loss path: nothing a guest does in the worlds is ever saved, and there is no sign-in affordance from there.
+- **Fix (XS):**
+  ```js
+  // top of enterApp(startWorld)
+  if (typeof isGuestRun === 'function' && isGuestRun()) { openSaveGate(); return; }
+  // hideAuthGate(): don't offer the Account link to a guest
+  if (so && window.__altEgoAuth && !(typeof isGuestRun === 'function' && isGuestRun())) so.classList.add('shown');
+  ```
+  Check that "Not now" from a reload lands somewhere sensible (the reveal screen, not a blank screen).
+- **Effort:** XS
+
+### P3: backlog
+
+#### [P3-1] Same-tab walk-away residual (ruling requested by PRISM): no re-confirm needed on web
+- **Case:** guest A finishes in a tab and leaves; B, in that same tab, taps Enter Your Worlds and signs in; the claim saves A's result into B's account.
+- **Ruling:** acceptable without a "Save this result to <email>?" modal on web. (1) B is physically in A's tab and can already read everything on screen; the claim copies data B has, it does not reveal new data. (2) A had nothing saved, so A loses nothing server-side. (3) B sees the reveal before tapping Enter Your Worlds, so B is not silently given someone else's identity. (4) It is strictly smaller than today's baseline: signed-in A walks away and B has A's whole account. A modal would cost conversion at exactly the step this commit exists to unblock. The only adversarial version of this case is login CSRF, which is P1-1.
+- **Cheap hardening (optional, XS):** the P1-1 save-intent marker already means the claim fires only after a sign-in started from this tab's save gate. If you also want to cap the stale-tab case (a library or kiosk tab left open for days), store the guest start time with the nonce and skip the claim when it is older than ~6 h (handoff instead). **If the guest path ever ships on native without P1-1, the email re-confirm becomes required** (it is the standard login-CSRF defense and the attacker's email would show).
+
+#### [P3-2] `guest_start.from` is a free string; not in ENUM_PROPS
+- **Where:** server/routes/events.js ENUM_PROPS (~101-105).
+- **What:** both new names fall through to `cleanProps`: flat primitives, key- and length-capped, nested values dropped. `from` ('gate'|'auto') is therefore stored as any short string a client sends; `inapp` is a boolean, which cleanProps keeps. This is no worse than the other non-enum events on this public endpoint, but the house pattern for user-controllable label props is the enum.
+- **Fix:** `guest_start: { from: new Set(['gate', 'auto']) }`. Do NOT add `save_gate_view` to ENUM_PROPS as-is: `enumProps()` only keeps string values and would drop the boolean `inapp`.
+- **Effort:** XS
+
+#### [P3-3] Two guest tabs in one browser share the localStorage engine keys
+- **What:** tab 2's auto guest start wipes tab 1's engine keys and retags the owner. Tab 1 keeps its sessionStorage state and keeps writing `altego.*` keys to localStorage, which tab 2's claim then collects (`_collectEngineState` reads all of localStorage). Tab 1 can no longer claim (nonce mismatch -> handoff, correctly). In practice this is one human with two tabs, so the realistic harm is a commingled engine blob, not a disclosure. Backlog; a nonce-scoped key prefix would fix it if it ever matters.
+
+#### [P3-4] "New here? Take the test first" on a lapsed account wipes that account's unsynced local changes with no confirm
+- **What:** by design the server copy is untouched, which is the right security call (it removes the lapsed account's leftovers from a shared browser). The only cost is that anything dirty and never pushed is gone after one tap. Acceptable; noted so it is a known trade, not a surprise.
+
+## Checked and clean
+
+- **Claim conditions** (16370-16384): owner `guest:<n>`, this tab's sessionStorage nonce equals n, and the server row is empty (`!serverHasState && !p.onboardingComplete && !p.archetype`). An archetype-only row, saved data, another tab, or a new tab (magic-link tab, reopened browser) all fall to the mismatch branch, because `'guest:..' !== userId`, which gives the existing handoff wipe and a single reload. The claim clears `altego_guest` and `altego_handoff`, so `isGuestRun()` is false afterwards and the save gate cannot re-trigger.
+- **Server owner checks:** PUT /api/profile 409s when `ownerId !== sub`; the claim's `ownerId` is `p.userId` from a GET made with the same token, and `pullProfile` already discards a response if the generation or the token changed mid-flight. PROFILE_REQUIRE_OWNER=1 is satisfied (ownerId is always sent). The claim cannot write another user's row; the worst a malicious client can do is write junk into its own row, which was always possible.
+- **startGuest wipe ordering:** `_disarmProfileSync()` runs before the wipe, and a reload follows whenever prior state existed, so no in-memory leftovers survive. If storage is blocked it falls back to the sign-in gate (fail closed). No reload loop: after the reload the tab nonce matches and `isGuestRun()` short-circuits.
+- **Returning accounts:** a real owner id keeps the gate; `_wipeUserLocalState()` keeps `altego.owner` on sign-out (it is in `_PROFILE_LOCAL_SKIP`), so a signed-out account stays a "returning account" and is never auto-guested.
+- **Magic-link new tab:** no nonce, so handoff wipe: lossy and safe, as the brief says. Email sign-in is off in prod anyway.
+- **`?start=1`:** `_guestDeepLink` reads one param, and `replaceState`s to `u.pathname + u.search + u.hash` of the current same-origin URL. There is no navigation sink and no HTML sink, so no open redirect and no XSS. It only runs inside `startGuest` (never for returning accounts, where the param is inert).
+- **New DOM:** the save note, in-app note and buttons are static markup; nothing user-controlled is interpolated.
+- **In-app UA list vs Capacitor:** capacitor.config.ts sets no `appendUserAgent`/`overrideUserAgent`, so the WebView UA does not match `/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Snapchat|LinkedInApp|Line\//`. Native never shows the "Open in browser" note, which is correct. A false positive would only show a harmless note.
+- **Scoring and reveal path:** the model read (`/api/archetype/read`, requireAuth) is wrapped in try/catch and returns null on `auth_required`, so the guest gets the local read. Geocode (intake birth step) is public, as before; its missing limiter is already ledgered (2026-07-14, P3).
+- **Server exposure:** unchanged. The sign-in gate was always client-side and never protected an endpoint. Guests reach exactly the endpoints that were already public.
+
+## Non-security observation for PRISM (funnel, not a gate item)
+
+Instagram in-app guests can START now, but they still cannot SAVE in-app: Google refuses the UA and email sign-in is off in prod. "Open in browser" moves them to Safari/Chrome, which is a different storage jar, so the guest result does not follow them and they land on a fresh guest run. Expect IG-sourced `save_gate_view` with `inapp: true` to convert to `signin_complete` at about 0 until email sign-in is on (RESEND key) or a result-transfer exists. Copy nit: the note says "Instagram's built-in browser" but the regex also matches FB/TikTok/Snapchat/LinkedIn/Line.
+
+## Test runs
+
+(appended below as each run finishes)
