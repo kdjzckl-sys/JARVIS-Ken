@@ -4,6 +4,15 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-21] ingest | Rewards for Budget-Aware Multi-Turn Agents That Adapt to Arbitrary Test-Time Constraints (arXiv:2610.28409)
+
+Source: `raw/web/2026-10-21-rewards-for-budget-aware-multi-turn-agents-that-adapt-to-arb.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2610.28409v1, cs.AI).
+
+- New source page: `pages/sources/2026-10-21-rewards-for-budget-aware-multi-turn-agents-that-adapt-to-arb.md`. **Load-bearing**: "Training with rewards that penalise overspending substantially improves within-budget success and natural compliance over untrained models and over training on task success alone" — gains generalize to unseen budgets + zero-shot to shifted distributions; combined frequency+magnitude penalty most robust across unknown budget values. D98 in [[agentic-evaluation]]. 17th axis in [[agentic-rl-training]]. Auctus delivery surface #106. Paper #180 in JARVIS multi-agent cluster. status: stub.
+- New concept stub: `pages/concepts/budget-aware-multi-turn-rl.md` — budget-adaptive RL via overspend-penalty rewards; three-way reward tradeoff (sigmoid / fixed negative / combined); distinction from [[observation-budgeting]] documented; links to [[jarvis]] and [[auctus-systems-and-ops]].
+- Updated: `agentic-rl-training` (17th axis section + source entry prepended to frontmatter + last_updated); `agentic-evaluation` (D98 comment prepended; source prepended to frontmatter; last_updated); `auctus-systems-and-ops` (source prepended to frontmatter + delivery surface #106 comment + last_updated); `jarvis` (source prepended to frontmatter + comment + last_updated); `observation-budgeting` (related link to [[budget-aware-multi-turn-rl]] added); `index.md` (new source entry prepended at Sources top; new [[budget-aware-multi-turn-rl]] concept entry added before [[observation-budgeting]]).
+- §4a check: source page → [[jarvis]] (type: entity) ✓, [[auctus-systems-and-ops]] (type: entity) ✓; [[budget-aware-multi-turn-rl]] stub → [[jarvis]] (entity) ✓, [[auctus-systems-and-ops]] (entity) ✓; reverse links ✓ (both entity pages updated with source + comment). All touched pages reach an entity in one hop. ✓
+
 ## [2026-10-21] skip | Code2Video-Compass: A Comprehensive Benchmark for General-Purpose Code-Based Video Generation — abstract only; benchmark evaluates MLLMs writing executable programs to render animations, not Kenneth's direct-generation video stack (FLUX + LTX-Video + Canva); entity link to [[alt-ego]] would be forced (pagani is direct-generation, not code-generation); [[language-video-world-control]] already covers the code-based paradigm contrast; no live thread served
 
 ## [2026-10-19] ingest | Porimon: An LLM-Based Pokémon Battle Agent Enhanced by Long/Short-Term Knowledge Augmented Generation

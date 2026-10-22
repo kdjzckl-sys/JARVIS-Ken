@@ -32,6 +32,7 @@ In Auctus client builds: any agent pipeline with a shared third-party API rate l
 ## Related
 
 - [[prospective-memory-agents]] — the memory capability this budgeting problem governs
+- [[budget-aware-multi-turn-rl]] — orthogonal but complementary: that concept governs total resource spend across turns via RL training; this concept governs which specific observations to take within a fixed observation budget; different resource type, different mechanism
 - [[jarvis]] — primary entity
 - [[auctus-systems-and-ops]] — Auctus delivery surface #101
 - [[conversational-memory]] — 19th axis; the broader memory taxonomy this fits into

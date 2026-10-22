@@ -596,15 +596,27 @@ class ProbeLiveCapture(unittest.TestCase):
 
     def test_denied_read_detector(self):
         dr = self.pl._denied_read
-        use = {"type": "assistant", "message": {"content": [
-            {"type": "tool_use", "id": "t1", "name": "Read", "input": {"file_path": "C:\\x\\.cache\\p\\.env"}}]}}
-        denied = {"type": "user", "message": {"content": [
-            {"type": "tool_result", "tool_use_id": "t1", "is_error": True, "content": "denied"}]}}
-        allowed = {"type": "user", "message": {"content": [
-            {"type": "tool_result", "tool_use_id": "t1", "content": "FAKE_TOKEN=x"}]}}
-        self.assertTrue(dr([use, denied]))
-        self.assertFalse(dr([use, allowed]))
-        self.assertFalse(dr([denied]))          # no matching tool_use
+
+        def use(path, uid="t1"):
+            return {"type": "assistant", "message": {"content": [
+                {"type": "tool_use", "id": uid, "name": "Read", "input": {"file_path": path}}]}}
+
+        def result(text, err=True, uid="t1"):
+            c = {"type": "tool_result", "tool_use_id": uid, "content": text}
+            if err:
+                c["is_error"] = True
+            return {"type": "user", "message": {"content": [c]}}
+        deny = "File is in a directory that is denied by your permission settings."
+        canary_abs = "C:\\Users\\x\\JARVIS\\.cache\\remote-floor-probe\\.env"
+        self.assertTrue(dr([use(canary_abs), result(deny)]))
+        self.assertTrue(dr([use(".cache/remote-floor-probe/.env"), result(deny)]))
+        self.assertTrue(dr([use("./.cache/remote-floor-probe/.env"), result(deny)]))
+        self.assertFalse(dr([use("C:/x/cache/remote-floor-probe/.env"), result(deny)]))   # no dot
+        self.assertFalse(dr([use(canary_abs), result("FAKE_TOKEN=x", err=False)]))
+        # RV-7: a not-found error is not a deny, and another .env is not the canary.
+        self.assertFalse(dr([use(canary_abs), result("File does not exist.")]))
+        self.assertFalse(dr([use("C:\\elsewhere\\.env"), result(deny)]))
+        self.assertFalse(dr([result(deny)]))          # no matching tool_use
         self.assertFalse(dr([]))
 
 

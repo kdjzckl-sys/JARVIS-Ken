@@ -100,3 +100,17 @@ Spec: `os/forge/audits/2026-10-21-command-channel-phase-a.md`. The first fix-pas
 | P3-5 PARTIAL / NO RECAP labels, markdown images and links inert | DONE | MISSING | tests added |
 | P3-6 decided-marker card, apply docstring, self-reported label, dot segments, identity allowlist | DONE | DONE | - |
 | Five-OS auto-reply context + taint rule as data | DONE (`autoreply_context.py`) | MISSING | tests added |
+
+### Tests (this run)
+- **Start:** 186 tests, 2 failures. Both were in `test_ping`, and both were stale tests asserting pre-P2-6 semantics, so the code was right and the tests were wrong:
+  - `test_quiet_hours_demote_everything_but_p0_and_kill` expected any sender's P0 to page at 02:30 ET. Under P2-6 only `ultron` P0s (`p0-security`) and kill trips break quiet hours. It is rewritten to assert both halves: ultron pages, chairman batches as `quiet-hours(p0-escalation)`, and step-up lockouts always page.
+  - `test_rate_cap_demotes_flood` sent 8 P0s from one sender and expected 6 pings. The 2/h per-sender cap now bites at 2. It is rewritten with 8 distinct senders, so the global 6/h cap is what's under test. The per-sender cap got its own test.
+- **Added:** 57 tests.
+  - `test_ping`: per-sender cap, (from, surface) 24h dedupe that demotes and never drops, bus-id once-ever, a replayed old escalation batched, kill trips never capped, locked batch appends (4 threads × 10 lines, nothing torn), the ping state dir refusing the repo (P3-4), and `teams_text` restricted carrying no headline, with a forged `from`/severity normalized.
+  - `test_importers_brief`, P1-3: 15 actions shown as 15 lines with full 640-char text; a missed brief (30h gap) still shows all 10 sends; the window is never shorter than 24h; 7 days with no previous brief; CLICKING-only flagged `UNCONFIRMED?`; stuck `executing` over 15 min listed and under 15 min not; KILL_TRIP rows on both Gate 1 lanes; the ledger head/lines line.
+  - `test_importers_brief`, P2-7: an SHU or missing tenant gets a skeleton card with no recipient, text, flag, question or recap text; an owned tenant gets text clipped at 200 with a pointer.
+  - `test_importers_brief`, P3-5: NO RECAP, PARTIAL, and markdown images and links made inert.
+  - `test_ledger`: backdating refused unless an importer (P3-3); KILL_CLEAR and CAP_RAISE notes must carry evidence; locked appends whole (P3-2).
+  - `test_autoreply_context` (new, 15): only the assembler builds a NarrowContext; busy rows are slots only (title, attendees and location refused); the 10-business-day horizon; the fence nonce plus a marker-injection refusal; the classifier sees only the fenced inbound; taint; the gate only moves toward DRAFT; every egress rule fires individually; NFKC/casefold name match; the verdict module imports neither approvals nor ledger.
+  - `test_stepup` (new, 16): spend-once, skew, no-seed, corrupt state, unknown keys, 8-thread single winner, evidence binding. **Plus 6 tests against the real `teams-front-door/src/teams_channel.py` TotpGate**, imported read-only under a private package name: the same constants, seed env and default path; the same seed decode, HOTP and ET day across both DST edges; a code that unlocked Teams can't approve; a code spent on an approval can't unlock Teams; the Locked tally is shared (10 stepup refusals hard-lock TotpGate); each side reads the other's state file.
+- **End:** `(cd os/forge/command-channel && JARVIS_CC_STATE="$(mktemp -d)" timeout 240 python -I -B -m unittest discover -s tests)` gives **243 tests, OK** (53 s).
