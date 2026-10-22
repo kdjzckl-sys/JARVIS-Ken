@@ -402,7 +402,7 @@ def ns_auctus(cx: Ctx) -> dict:
     except Exception:
         pass
     if src is None:
-        return {"os": "auctus", "metric_id": "auctus_qualified_calls_7d", "value": None, "target": target,
+        return {"os": "torque", "metric_id": "torque_qualified_calls_7d", "value": None, "target": target,
                 "source_ts": None}
     first = et_date(cx.now) - dt.timedelta(days=6)
     n = 0
@@ -414,12 +414,12 @@ def ns_auctus(cx: Ctx) -> dict:
                 continue
             if d >= first and (r.get("to_stage") == "meeting" or r.get("event") == "call"):
                 n += 1
-    return {"os": "auctus", "metric_id": "auctus_qualified_calls_7d", "value": n, "target": target,
+    return {"os": "torque", "metric_id": "torque_qualified_calls_7d", "value": n, "target": target,
             "source_ts": iso(src)}
 
 
 def ns_altego(cx: Ctx) -> dict:
-    item = {"os": "altego", "metric_id": "altego_ig_reach", "value": None, "target": None, "source_ts": None}
+    item = {"os": "prism", "metric_id": "prism_ig_reach", "value": None, "target": None, "source_ts": None}
     try:
         d = read_json(cx.p("os/altego/dashboard/latest.json"))
         item["source_ts"] = iso(parse_any(d["taken_at"]))
@@ -431,7 +431,7 @@ def ns_altego(cx: Ctx) -> dict:
 
 def ns_self(cx: Ctx) -> dict:
     """BALLAST crosses ONLY non_negotiables_held / total (ruling: no health data)."""
-    item = {"os": "self", "metric_id": "self_nonneg_held", "value": None, "target": None, "source_ts": None}
+    item = {"os": "ballast", "metric_id": "ballast_nonneg_held", "value": None, "target": None, "source_ts": None}
     store = cx.p("os/self/data/checkins.jsonl")
     src = mtime(store)
     if src is None or not cx.p("os/self/spec.json").is_file():
@@ -453,9 +453,9 @@ def sec_north_star(cx: Ctx) -> dict:
             cx.problems.append(f"north_star.{fn.__name__}: {type(exc).__name__}")
     # career and forge declare north stars that no structured source measures yet
     # (ruling, "Not checked"). They cross as an explicit null, never as a zero.
-    items.append({"os": "career", "metric_id": "career_live_conversations_7d", "value": None, "target": None,
+    items.append({"os": "outcry", "metric_id": "outcry_live_conversations_7d", "value": None, "target": None,
                   "source_ts": None})
-    items.append({"os": "forge", "metric_id": "forge_verified_increments_7d", "value": None, "target": None,
+    items.append({"os": "anvil", "metric_id": "anvil_verified_increments_7d", "value": None, "target": None,
                   "source_ts": None})
     try:
         items.append(ns_self(cx))
@@ -746,7 +746,7 @@ def _auctus_lane(cx: Ctx, today_utc: str) -> Optional[dict]:
             if dec == "SENT" and (last is None or t > last):
                 last = t
     mode = "off" if killed or not g.get("physical_address") else "live"
-    return {"lane": "auctus-email", "mode": mode, "kill_switch": "down" if killed else "up",
+    return {"lane": "cold-email", "mode": mode, "kill_switch": "down" if killed else "up",
             "executed_today": sent, "cap": _int(g.get("daily_cap")), "denied_today": denied,
             "last_action_ts": iso(last) if last else None, "kill_condition_tripped": None}
 
