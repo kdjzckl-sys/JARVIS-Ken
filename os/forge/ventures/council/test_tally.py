@@ -99,3 +99,65 @@ def test_apply_parks_idea_kill_but_never_touches_a_live_venture(tmp_path, monkey
     out = {v["id"]: v for v in json.loads(reg.read_text(encoding="utf-8"))["ventures"]}
     assert out["idea-x"]["stage"] == "parked" and out["idea-x"]["council"]["verdict"] == "KILL"
     assert out["live-y"]["stage"] == "live" and out["live-y"]["council"]["verdict"] == "KILL"
+
+
+# -- scheme councils (PRISM's Alt. Ego VC Council: BACK / CHANGE / KILL) --------
+
+VC = {"name": "ALT. EGO VC COUNCIL", "quorum": 4,
+      "seats": [{"id": s} for s in ("thiel", "andreessen", "graham", "hoffman", "chen", "gurley")],
+      "scheme": {"votes": ["BACK", "CHANGE", "KILL"], "majority_wins": ["BACK", "KILL"],
+                 "fallback": "CHANGE",
+                 "required": ["restatement", "evidence", "falsifier", "one_change", "kill_condition"]}}
+VC_SEATS = [s["id"] for s in VC["seats"]]
+
+
+def vc_vote(seat, v, **kw):
+    return vote(seat, v, one_change="post 3 reels/day", **kw)
+
+
+def vc_run(tmp_path, pattern, r2=None):
+    return run_dir(tmp_path, {s: vc_vote(s, v) for s, v in zip(VC_SEATS, pattern)}, r2)
+
+
+def test_scheme_majority_back_and_kill(tmp_path):
+    t = tally.count(vc_run(tmp_path, ["BACK"] * 4 + ["KILL", "CHANGE"]), VC)
+    assert (t["verdict"], t["counts"]["BACK"]) == ("BACK", 4)
+    t = tally.count(vc_run(tmp_path / "k", ["KILL"] * 5 + ["BACK"]), VC)
+    assert t["verdict"] == "KILL"
+
+
+def test_scheme_no_majority_falls_back_to_change(tmp_path):
+    t = tally.count(vc_run(tmp_path, ["BACK", "BACK", "CHANGE", "CHANGE", "KILL", "KILL"]), VC)
+    assert t["verdict"] == "CHANGE"
+    t = tally.count(vc_run(tmp_path / "c", ["CHANGE"] * 6), VC)
+    assert t["verdict"] == "CHANGE"
+
+
+def test_scheme_one_short_requires_round2_unless_quick(tmp_path):
+    d = vc_run(tmp_path, ["BACK"] * 3 + ["CHANGE"] * 3)
+    assert tally.count(d, VC)["verdict"] == "PENDING_ROUND2"
+    assert tally.count(d, VC, quick=True)["verdict"] == "CHANGE"
+
+
+def test_scheme_requires_its_own_fields_and_values(tmp_path):
+    r1 = {s: vc_vote(s, "BACK") for s in VC_SEATS}
+    r1["thiel"] = vote("thiel", "BACK")                       # no one_change
+    r1["graham"] = vc_vote("graham", "INVEST")                 # wrong value
+    t = tally.count(run_dir(tmp_path, r1), VC)
+    voids = {r["seat"]: r["note"] for r in t["seats"] if r["vote"] == "VOID"}
+    assert set(voids) == {"thiel", "graham"}
+    assert "one_change" in voids["thiel"] and "BACK or CHANGE or KILL" in voids["graham"]
+    assert t["verdict"] == "BACK"                               # 4 valid BACK of 6 = majority
+
+
+def test_scheme_voids_below_quorum(tmp_path):
+    r1 = {s: vc_vote(s, "BACK") for s in VC_SEATS[:3]}
+    assert tally.count(run_dir(tmp_path, r1), VC)["verdict"] == "VOID"
+
+
+def test_scheme_flip_needs_new_evidence(tmp_path):
+    d = vc_run(tmp_path, ["BACK"] * 3 + ["CHANGE"] * 3,
+               r2={"chen": vc_vote("chen", "BACK", changed=True, new_evidence=""),
+                   "gurley": vc_vote("gurley", "BACK", changed=True, new_evidence="scoreboard row 4")})
+    t = tally.count(d, VC)
+    assert t["counts"]["BACK"] == 4 and t["verdict"] == "BACK"

@@ -20,7 +20,7 @@ Pillars: Markets (30-32) · Philosophy (33-35) · Athletics (36-38) · Venture/A
 **Sources:** [Scotsman Guide on Sept minutes](https://www.scotsmanguide.com/news/fed-policymakers-saw-multiple-2026-rate-hikes-as-likely-september-fomc-minutes-show/) · Kenny markets read 10-21 (ZQ futures) · FOMC calendar (federalreserve.gov, confirm Oct 27-28).
 
 ## 31 · Oil just cleared $100. Here's why your groceries care (Markets, 40s)
-- **A** (text: "Drones hit Saudi oil. Your groceries are next.") "A drone strike 7,000 miles away just raised your grocery bill."
+- **A** (text: "Drones hit Saudi oil. Your groceries are next.") "A drone strike on the other side of the world just raised your grocery bill."
 - **B** (text: "$100 oil in one chart") "Oil is back over a hundred dollars. Three steps from a refinery to your receipt."
 - **C** (text: "The one thing the Fed can't control") "The Fed can't print oil."
 
