@@ -1,0 +1,25 @@
+NIGHTLY VERTICAL: Investment Banking + Private Equity
+slug           : ib-pe
+weekday        : Thursday
+sub-segments   : boutique / middle-market M&A advisory, ESOP and valuation shops, lower-mid-market PE sponsors
+size band      : 10-500 headcount (floor dropped from 25 - GP and boutique-IB teams run 15-40)   (Kenneth's 2026-08-27 override - see header)
+geo            : NEW JERSEY / NEW YORK ONLY - hard gate, non-negotiable
+DM title family: CEO, President, Managing Partner, Managing Director, Head of Operations, CFO/COO, Director of Business Development
+
+PRIMARY SOURCES (sweep in this order):
+  1. SEC Form ADV via adviserinfo.sec.gov - START HERE for any PE sponsor or registered adviser. Item 1-F(1) gives the principal-office state (settles the NJ/NY gate) and Item 1-F(3) gives a firm-declared telephone. One filing clears footprint + phone. See the lane note for the PDF-reading caveat
+  2. Axial NJ/NY investment-bank and M&A-advisory directories (axial.net)
+  3. ROI-NJ finance section - DAK Group and peers announce closed deals there
+  4. PitchBook / Crunchbase advisor profiles for team size
+  5. Firm 'Our Team' and 'Transactions' pages (primary)
+  6. FINRA BrokerCheck for broker-dealer-registered advisory shops
+
+LANE NOTE:
+  The signal is deal velocity, not headcount: a closed-deal announcement plus a same-quarter analyst or associate hire means execution capacity is behind origination. That is the CIM-drafting / diligence-tracker / buyer-list pitch. Kenneth's Acquisition Network M&A-sourcing internship is the credibility opener on this lane; use it. THE BUYER INSIDE A FUND IS NEVER THE FUND (learned 2026-08-27): a PE GP is 15-40 people with almost no addressable ops load of its own. What is sellable sits in ONE seat - the head of portfolio operations - because an add-on-heavy sponsor carries repeated post-close integration plus LP and portfolio reporting. Search the TITLE FAMILY, not the company name; searching by company finds the deal team and stops. Same shape on the boutique-IB side: the ops owner is often a Director of Finance or firm administrator, and where NO ops-titled seat exists at all (DAK Group is the worked example) that absence IS the opener - the workflow pain has no owner. PHONE REALITY: operating companies publish a main line ~10/10 of the time; funds about half, and aggregators hold only MASKED PARTIALS which are not phone numbers and are never completed by inference. Go to Form ADV instead. ADV PDF CAVEAT: this box has no pypdf/pdfminer and WebFetch cannot read a PDF - fetch the ADV, then decode the saved bytes with zlib + a text-operator scrape (working script: python bin/loops/adv-extract.py <saved.pdf> <out.txt>). Read Item 1-F(3) specifically; the Schedule D branch-office numbers repeat and will mislead you.
+
+DEDUPE CORPUS (every company below is already taken - check before you ship):
+  65 BMW CSVs, 1342 unique companies
+  1410 deals already in areas/auctus/lambo/deals.json
+  corpus dir: JARVIS/wiki/raw/agents/bmw/
+
+OUTPUT SLUG: 2026-10-22-njny-ib-pe

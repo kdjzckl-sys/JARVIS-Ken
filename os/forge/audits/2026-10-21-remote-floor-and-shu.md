@@ -676,3 +676,61 @@ So the go-live gate can now fail on the property it names, and on this build it 
 ```
 - 2026-10-21 | jarvis (remote floor probe_live 534fd871) | false-green go-live probe (RV-1) + handle()-level threading untested (RV-2) | fixed | INCONCLUSIVE fires on a 0-tool-call run (exit 2); live PASS with control read + .env Read denied + canary absent; 42/42 mutants incl. 6 handle() threading. RV-7 (any-error counts as deny) P3 open.
 ```
+
+## Re-verify: TotpGate cross-process lock (717b5071)
+
+**Ultron, 2026-10-22, audit mode. Verdict: SHIP.** No P0/P1/P2 in the change. Two P3s below, neither blocks.
+
+**Read:** `git diff 0ee6464a~1 0ee6464a -- os/forge/teams-front-door/src/teams_channel.py` (+75/-3), plus the lock and path lines of `command_channel/stepup.py` to confirm the protocol match. **Ran:** the Teams suite once: `Ran 142 tests in 86.301s, OK`. No mutants this pass (by instruction).
+
+**Protocol match, verified:** both sides lock `<state>.lock` (`p.with_name(p.name + ".lock")`), open it `a+b`, `seek(0)`, and take `msvcrt.locking(LK_NBLCK, 1)` on byte 0 (`fcntl.flock LOCK_EX|LOCK_NB` off Windows). Both default the state to `%LOCALAPPDATA%/jarvis/teams/totp-state.json`, and stepup honours `JARVIS_TEAMS_TOTP_STATE`, which is documented as the same file as `teams.totp_state_path`. A Teams unlock and an approval step-up now serialise on one OS lock, so one code can't be accepted by both. The race that stepup.py's own docstring flagged ("until teams_channel.py takes the same file lock") is closed.
+
+| Case | Ruling |
+|---|---|
+| Two processes | Serialised on the byte-0 lock. Each read-modify-write runs whole under it, and `last_counter` replay is checked inside it. Correct. |
+| Crash while holding | The lock is a byte-range lock on an open handle, and Windows releases it when the process dies (flock does the same). The `.lock` file stays behind, which is harmless because its existence isn't the lock. A crash between `mkstemp` and `replace` leaves a `totp-state.json.*.tmp` holding a counter and a count, never the seed. That's P3-a. The live state file is never half-written: replace is atomic and the data is fsynced first. |
+| Read-only dir | `mkdir` or `open(a+b)` raises `OSError`, `check()` catches it and returns `_locked(None, "state_error")`, so the reply is `Locked.`. **Fails closed.** The Locked count isn't persisted on that path, which is correct: writing state without the lock would bring the race back. |
+| Lock ordering / deadlock | There is one ordering: the thread lock, then the file lock, and stepup takes only the file lock, so no cycle exists. The worst case is a same-process re-entrant take (a second handle on the same byte), and that waits out `TIMEOUT_S` = 10 s and fails closed. It can't hang. While it waits, the thread lock is held, which stalls later Teams messages for up to 10 s. That's acceptable for a single-user channel. |
+| `if True:` shape | Cosmetic. It kept the diff small by preserving the indentation of the old `with self._lock:` body. Behaviour is unaffected because every path through `check()` still holds both locks. P3-b: dedent it at the next touch. |
+
+**P3-a:** after a hard kill, `*.tmp` orphans can collect in `%LOCALAPPDATA%/jarvis/teams/`. Optional fix: on load, unlink `totp-state.json.*.tmp` older than 1 h. **P3-b:** the `if True:` dedent above.
+
+### probe_live.py: re-pin to 89e7aaec (RV-7 read)
+
+Diff `18bbdff0..9c98ed86` (534fd871 → 89e7aaec). `_denied_read` now counts only a Read whose path ends in `/.cache/remote-floor-probe/.env` (matching `CANARY_DIR`) **and** whose error content contains "denied". A "File does not exist" error on some other `.env` no longer counts as a deny, which closes RV-7. Import or capture failure moves from exit 2 to a new exit 3 (CANNOT RUN), and the docstring carries RV-8 (two INCONCLUSIVEs means stop). Every change makes PASS harder to get. If a future CLI rewords its deny message so "denied" is missing, the probe returns INCONCLUSIVE, not PASS. That fails safe. **The 534fd871 pin is superseded. Use 89e7aaec.**
+
+### Go-live pins (SHA-256; check with `Get-FileHash -Algorithm SHA256`, never against apply.py's own output)
+
+| File | SHA-256 |
+|---|---|
+| `os/forge/teams-front-door/MANIFEST.sha256` | `717b50712461eedfb8e1e124ce0aa5ce0480528b736043c3f26407115f6ec87b` |
+| `os/forge/teams-front-door/src/teams_channel.py` | `1a7eb8e1921cf534ad7d73c0642d2d5d54be7eb8391cee4f982d21db411e2cb9` |
+| `os/forge/teams-front-door/apply.py` | `f3dd5483d8958dfb0cd10be3cb7ee84b2499230424d6822d791d428583ede0e1` |
+| `os/forge/remote-floor/MANIFEST.sha256` | `0c3a78a2f86f84d9cb1833c705d47c16410c9dfec7753e3d0067571a324c911d` |
+| `os/forge/remote-floor/apply.py` | `d52a794ff24322dc47b28b7429982c849d717dd849c201f1bb48b26fa8380d74` |
+| `os/forge/remote-floor/probe_live.py` | `89e7aaec20db8193140939864fd91f286729bc0012606d719e2859b353021f1e` |
+
+All six were computed on the working tree on 2026-10-22. If any one differs on the box, stop and send it to ultron.
+
+### Install steps, SHU (decision filed: `decisions/2026-10-22-teams-relay-on-shu.md`)
+
+1. **The two SHU switches (5 min).** Signed in as lionelke@shu.edu, try Entra > App registrations > New registration, then Teams > Apps > Manage your apps > Upload a custom app. If either is missing, stop. Only SHU IT can unblock it, and there's no owned-tenant fallback.
+2. **Account hygiene.** Confirm your SHU sign-in prompts for MFA, set the default MFA method, turn on the Teams mobile app lock, and sign out other sessions.
+3. **Azure Bot.** Azure for Students subscription in the **SHU** directory, single-tenant bot, Teams as the only channel, client secret valid 6 months or less. If the subscription lands in any other directory, stop.
+4. **TOTP enrolment.** In a private terminal, run `jarvis-voice/.venv/Scripts/python.exe -I -B os/forge/teams-front-door/totp_enroll.py`. Add the key to your authenticator (keep it off any SHU-backed backup) and confirm the current code matches. Then clear the terminal.
+5. **Verify pins.** Run `Get-FileHash -Algorithm SHA256` on the six files in the table above. Every one must match.
+6. **Apply the floor first.** `jarvis-voice/.venv/Scripts/python.exe -I -B os/forge/remote-floor/apply.py` (dry-run), read the output, then the same command with `--apply`.
+7. **Apply Teams second.** The same for `os/forge/teams-front-door/apply.py`: dry-run, then `--apply`. The interlock refuses the reverse order.
+8. **`.env` and config.** Add 4 lines to `jarvis-voice/.env`: `JARVIS_TEAMS_APP_ID`, `JARVIS_TEAMS_APP_PASSWORD`, `JARVIS_TEAMS_ACCEPT_REFUSED_TENANT=51f07c22-53b7-44df-b97c-a13261d71075` and `JARVIS_TEAMS_TOTP_SEED`. In `config.yaml`, set `teams.enabled: true` and exactly one `allowed_aad_object_ids` entry (your Object ID from session). Then restart JarvisVoice.
+9. **Live probe on the box.** Run `jarvis-voice/.venv/Scripts/python.exe -I -B os/forge/remote-floor/probe_live.py` and expect `PASS`. Exit 1 (FAIL) or 3 (CANNOT RUN) means stop and send the output to ultron. Exit 2 means rerun once, and two exit 2s in a row means stop.
+10. **Tailnet test, before Funnel.** A message with no code gets `Locked.`. `<code> status` gets an answer. After a JarvisVoice restart, the same code gets `Locked.`.
+11. **Upload the app.** Teams > Upload a custom app (skip the admin center).
+12. **Funnel, last.** Record `tailscale serve status`, then run `tailscale funnel --https=8443 …` only. `tailscale funnel status` must show exactly `:8443 /api/teams → 127.0.0.1:8771/api/teams`, with no cockpit port.
+13. **Kill switch on paper.** `tailscale funnel --https=8443 off`, then `teams.enabled: false`, rotate the bot secret, and re-enrol TOTP. Fire it on any kill condition in the decision.
+14. **First week.** Check the daily `channel=teams` count in the morning brief, plus mysignins at `/weekly`. Re-run step 9 after every `claude` CLI upgrade.
+
+### Ledger line (Kenneth pastes into `areas/learning/security-ledger.md`)
+
+```
+- 2026-10-22 | jarvis (teams TotpGate 717b5071) | cross-process TOTP state race (one code accepted by Teams unlock + approval step-up) | fixed | shared <state>.lock byte-0 lock w/ stepup.py, fail-closed to state_error, mkstemp+fsync+replace; 142/142. probe_live re-pinned 89e7aaec (RV-7 closed).
+```
