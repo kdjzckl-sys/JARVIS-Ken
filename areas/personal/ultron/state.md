@@ -57,3 +57,4 @@
 - 2026-10-14 17:16 | [audit mode] Mini-audit (Wire 2): the attack class 'aead-envelope-encryption-sec | slug: audit-mode-mini-audit-wire-2-the-attack-class-ae
 - 2026-10-18 17:37 | [audit mode] Mini-audit (Wire 2): the attack class 'revocation-rolling-jwt-sessi | slug: audit-mode-mini-audit-wire-2-the-attack-class-re
 - 2026-10-21 11:53 | [audit mode] Mini-audit (Wire 2): the attack class 'ambient authority vs capabil | slug: audit-mode-mini-audit-wire-2-the-attack-class-am
+- 2026-10-22 13:28 | [audit mode] Mini-audit (Wire 2): the attack class 'overwrite-as-delete-secret-s | slug: audit-mode-mini-audit-wire-2-the-attack-class-ov
