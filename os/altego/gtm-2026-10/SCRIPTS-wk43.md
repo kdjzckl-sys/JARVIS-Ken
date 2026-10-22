@@ -64,10 +64,10 @@ Pillars: Markets (30-32) · Philosophy (33-35) · Athletics (36-38) · Venture/A
 
 ## 36 · LeBron at 41, starting over (Athletics, 40s)
 - **A** (text: "LeBron's first game for his new team was at the Garden. Against the champs.") "LeBron is 41, on a new team, and his first game was against the defending champions."
-- **B** (text: "What a 23-year career teaches a 19-year-old founder") "I'm 19. He's been in the league longer than I've been alive."
+- **B** (text: "What a 24-season career teaches a 19-year-old founder") "I'm 19. He's been in the league longer than I've been alive."
 - **C** (text: "Your identity shouldn't depend on your team") "LeBron changed teams again. He didn't change who he is."
 
-**Body.** NBA opening night, October 20: LeBron's 76ers debut, at Madison Square Garden, against the Knicks, the defending champs. (Add the result only after checking the box score.) Fourth franchise, 23rd season. The jersey changes; the standard doesn't. That's the difference between identity and circumstance, and it's the one thing I want people to get from Alt. Ego.
+**Body.** NBA opening night, October 20: LeBron's 76ers debut, at Madison Square Garden, against the Knicks, the defending champs. (Add the result only after checking the box score.) Fourth franchise, 24th season. The jersey changes; the standard doesn't. That's the difference between identity and circumstance, and it's the one thing I want people to get from Alt. Ego.
 **Close.** "What's your standard? Link in bio."
 **Sources:** [AP via Click2Houston](https://www.click2houston.com/sports/2026/08/11/lebron-james-will-play-his-first-game-with-the-76ers-against-champion-knicks-on-nba-opening-night/) · **VERIFY** franchise count and season number before filming.
 
