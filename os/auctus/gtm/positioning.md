@@ -23,7 +23,7 @@ Not legal advice. Any superlative that ever does ship should go past a NJ attorn
 The three ICPs from the CSO (10-17) share one job: **things that need a second touch stop getting one.** That covers a brokerage inquiry nobody answered inside the hour, a P&C quote nobody chased, and an HVAC estimate that went quiet.
 
 - **Indie brokerage owner, 1-15 agents.** This is the only segment where owners pick up: 6 of 27 dials, and 3 of the 4 meetings Auctus has ever had (internal, CSO 10-17). All 4 brokerage owners who talked about AI said "ChatGPT by hand, no automations" (MEMORY 10-03).
-- **Indie P&C agency, 2-10 staff.** The 2026 Big I Agency Universe Study reports AI use rising from 15% to 46%, an average staff of 9.9, and an 86% phone preference (Insurance Journal, 2026-09-24, via CSO 10-17).
+- **Indie P&C agency, 2-10 staff.** The 2026 Big I Agency Universe Study reports AI use rising from 15% to 46%, an average staff of 9.9, and an "86% phone preference" whose subject the CSO summary doesn't state (Insurance Journal, 2026-09-24, via CSO 10-17; read the source before quoting it).
 - **Owner-run HVAC/plumbing, 2-15 techs.** 11,871 Tri-State firms (Census CBP 2022, via CSO). We have no sourced workflow figure for this segment, so none is used.
 
 These buyers are playing an avoidance game. They aren't trying to look modern. They want fewer dropped balls and fewer days spent on admin. "AI" is the category word every vendor in their inbox now uses, and a filter tuned to it goes off before a mechanism gets a hearing. So the brand names the mechanism (the follow-up, the document chase, the status update) and keeps "AI service-as-software" as an internal frame.
