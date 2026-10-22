@@ -1,0 +1,15 @@
+{
+ "date": "2026-10-23",
+ "ready_first_touches": 41,
+ "md_gate_held": 21,
+ "small_firm_ready": 15,
+ "followups_due_drafted": 9,
+ "followups_due_undrafted": [],
+ "skipped": {
+  "already sent": 11,
+  "REWRITE: names a non-M/W/F day": 1,
+  "REWRITE: no call ask": 1
+ },
+ "floor": 40,
+ "short": []
+}
