@@ -33,7 +33,7 @@ au3a      hook  7w 3.00s ok        | c1 16w 4.51s short 1.33  | c2 19w 5.23s sho
           c3   14w 4.03s short 1.14| c4 11w 3.50s short 0.67  | outro 9w 2.83s short 0.67
 ```
 
-**Don't post au3a's render.** `os/auctus/content/reels/renders/au3a-who-cant-you-close-without/reel.mp4` has a header that claims 693 frames, but a full decode (`ffmpeg -v error -i reel.mp4 -f null -`) throws **1,383 "Invalid NAL unit size" errors**. The file is corrupt, so it needs a re-render before it goes anywhere. The au3 render decodes clean, with 0 errors.
+**Don't post au3a's render.** `os/auctus/content/reels/renders/au3a-who-cant-you-close-without/reel.mp4` has a header that claims 693 frames, but a full decode (`ffmpeg -v error -i reel.mp4 -f null -`) throws **1,383 "Invalid NAL unit size" errors**. The file is corrupt, so it needs a re-render before it goes anywhere. The 10-20 post pack log already flagged it as corrupt, and it still is. The au3 render decodes clean, with 0 errors.
 
 ## The AI tells, item by item
 

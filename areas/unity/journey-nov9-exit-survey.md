@@ -1,7 +1,7 @@
 # The Journey, Nov 9: post-event survey (questions for the e-board)
 
-Rewritten 2026-10-21 on Kenneth's brief. The headline of this event is **access to internship
-opportunities**, not access in general. The survey's job is to find out what each person needs so Unity
+Rewritten 2026-10-21 on Kenneth's brief. The headline of this event is **getting in front of people who hire:
+a real impression on a Nasdaq executive and a foot in the door for an internship if one opens up**, not access in general. The survey's job is to find out what each person needs so Unity
 Trendsetters can build for them. So it asks what they thought, what landed (from Jeff or the panel),
 who they talked to, what value they got, what they want Unity to build for their growth (Stillman and
 non-Stillman both), and what they'll do next. Format: Microsoft Forms. The team can add to it.
@@ -18,12 +18,12 @@ non-Stillman both), and what they'll do next. Format: Microsoft Forms. The team 
 5. What is one thing you got out of today that you didn't have this morning?  (open, required)
 
 6. Did you leave with a lead toward an internship?  (required)
-   - Yes, a specific opportunity
+   - Yes, a specific opening
    - Yes, a contact who could help me get one
    - Not yet, but I know who to follow up with
    - No
 
-7. If internship or recruiting opportunities come out of this event, do you want us to send them to you?
+7. If internship or recruiting openings come out of this event, do you want us to send them to you?
    Yes · No  (required)
 
 8. What should Unity Trendsetters build to help your growth? Check all that apply.  (required)
@@ -44,7 +44,7 @@ non-Stillman both), and what they'll do next. Format: Microsoft Forms. The team 
     Help text: "A specific day beats 'soon'."
 
 12. Your email, class year and major.  (required. Email validation on the email field)
-    Help text: "So we can send you opportunities first."
+    Help text: "So we can send you openings first."
 
 Settings: no sign-in required (the email comes from Q12), progress bar on. The confirmation message
 reads: "Got it, thank you. Every answer goes to the Unity Trendsetters team. If you named a next
