@@ -282,3 +282,60 @@ Scope: `git show 4ae3915` (alt-ego-app.html +23/-7) on fix/native-deeplink-2026-
 2. **Email sign-in flip: GATED by V-1** (S) plus the mismatch test. W-1 (a)+(b) are recommended in the same change, not required.
 3. Ledger the 2026-10-02 / 2026-10-03 raw `#access_token` entries as fixed **when 4ae3915 actually ships**, not before.
 4. Non-security, for PRISM: as wired, a native iOS user cannot finish email sign-in inside the app (the link opens Safari). Making that work needs associated domains (Universal Links) for `/auth/callback`. This is moot while email is off.
+
+## Fix verify (fb8c0d7)
+
+**Ruling: SHIP. V-1 is CLOSED, and email sign-in may be turned on from the native side.** V-2 is closed too. One condition is procedural, not a code change: the binary must be built by `cap sync` from fb8c0d7 or a descendant of it, and the handler must be grepped in `www/` after the build (R4). Three P3s follow. None of them gates anything. The web `{t, email}` marker (W-1 a) is still recommended, not required, and this commit does not contain it.
+
+**Correction to the 4ae3915 section above.** `app.altego.com` is not Alt. Ego's domain. It is parked on Afternic. Prod `APP_BASE_URL` is `https://www.alt-ego.org`. Wherever the section above says `app.altego.com` (claim 2, the V-2 fix, and Not checked), read `www.alt-ego.org`. The V-2 fix as shipped uses the correct host. AndroidManifest.xml still uses the wrong one (F-3 below).
+
+Scope: `git show fb8c0d7` (alt-ego-app.html +36/-9). The worktree HEAD is fb8c0d7 and the tree is clean. Call sites: `exchangeMagicToken` (:21369), `signIn` marker write (:21493), the `appUrlOpen` listener (:21567-21612), every `store()` caller (:21381, :21391, :21444), server/routes/auth.js `/magic/request` + `/magic/verify` + `upsertUserByEmail`, _tokens.js `mint`/`mintMagicToken`, AndroidManifest.xml. Read-only. No device.
+
+**Payload decode cannot be tricked into a false match. VERIFIED** by a Node probe using the commit's exact decode expression against server-format tokens (`Buffer.toString('base64url')`, unpadded):
+- **Padding:** email lengths that leave the body at len%4 = 0, 2 and 3 all decode correctly. len%4 = 1 is impossible for valid base64. If it occurs, `atob` throws, `linkEmail` stays `''`, and the link is refused.
+- **Missing or odd email:** `{t:'ml'}`, `email:null`, and `t:'s'` (a session token) all yield `''`. The empty string is refused, because `!linkEmail` is checked and `marker.email` must be truthy. An empty marker can never equal an empty link.
+- **Case and whitespace:** the server trims and lowercases before it mints (auth.js:113). The marker does the same at :21493, and the decode does the same again. `" B@X.IO "` decodes to `b@x.io`.
+- **Unicode:** `atob` returns Latin-1, so a non-ASCII address decodes as mojibake (`ü@x.io` becomes `Ã¼@x.io`). It never matches, so the link is refused. This fails closed and is not a hole (F-1).
+- **Forging the payload buys nothing.** The decode is unauthenticated on purpose. It only decides whether to spend the token. An attacker who copies the victim's address into a payload with a bad signature gets one verify call, which fails. Nothing is stored and the marker survives. The authoritative binding is the server: `/magic/verify` trusts the ledger's email, not the token's (auth.js:180-183), and the client post-check compares against the server's `user.email`.
+
+**The mismatch check runs before any network call. VERIFIED.** Order in the listener: allowlist (:21578), token present, marker read without removal (:21589), freshness, decode, compare (:21604). `exchangeMagicToken` is the first and only `fetch`, and it is reached only after all of those (:21609). The 14/14 suite asserts `verifyCalls === 0` on mismatch, garbage token, no marker, expired marker, and foreign host.
+
+**The user.email post-check sits before store(). VERIFIED.** :21380 returns `false` before `store()` at :21381. Both sides are lowercased. The server returns the row's stored email (`upsertUserByEmail`, `on conflict (lower(email))`), so the client's lowercasing absorbs legacy mixed case.
+
+**Host/path allowlist uses exact parsing. VERIFIED** with WHATWG `URL` in Node, using the commit's predicate:
+
+| URL | Result |
+|---|---|
+| `altego://auth/callback` | accept |
+| `altego://auth/callback.evil` | refuse (path `/callback.evil`) |
+| `altego://auth.evil/callback`, `altego:///auth/callback`, `altego://auth//callback`, `altego:auth/callback`, `altego://auth:1/callback`, `altego://AUTH/callback` | refuse |
+| `https://www.alt-ego.org/auth/callback`, `https://WWW.ALT-EGO.ORG/...`, `:443` | accept (https hosts normalize) |
+| `https://www.alt-ego.org.evil.com/...`, `https://xalt-ego.org/...`, `http://...`, `//auth/callback`, trailing `/`, `%63allback` | refuse |
+| `https://www.alt-ego.org@evil.com/...` | refuse (host is evil.com) |
+| `altego://evil@auth/callback`, `https://evil.com@www.alt-ego.org/...` | accept, harmless: the host is ours, userinfo is ignored, and the token+marker checks still apply. An attacker who can deliver this can deliver the clean URL. |
+
+The regex is anchored and escaped, and it tests `u.host`, so `:8443` is refused. Every comparison is exact equality. If WKWebView's parser on the iOS 15 floor ever diverged from Node for the non-special `altego:` scheme, the comparison would refuse the link, which breaks sign-in but cannot open a hole. Not verified on a device.
+
+**No residual path stores a magic-link session without both checks. VERIFIED.** `exchangeMagicToken` has exactly one caller (:21609), and that caller always passes a truthy `marker.email`. The other `store()` callers are `captureFragment` (the web `#access_token`, gated by the sessionStorage pending marker, and never fed by `appUrlOpen`) and `refresh()`, which re-mints an existing session. Neither reaches a magic token. `getLaunchUrl` is still unread, as it was at 4ae3915.
+
+**The marker is consumed only on success. VERIFIED** (:21609-21610). A mismatched, garbage or failed link leaves the marker in place. This also closes the 4ae3915 one-shot DoS (P3). A marker that lingers, for example because the real link opened in Safari, now accepts only a link for the device owner's own address. That is no longer login CSRF: the worst case signs the victim into their own account.
+
+**Test run.** `node os/altego/beta-launch/native-deeplink.mjs` was **not reproduced**. It needs the server on :3077 (`ERR_CONNECTION_REFUSED`), and the brief allowed only a cheap run. The 14/14 is PRISM's. I read the cases: they cover the V-1 mismatch (0 verify calls, marker kept), a garbage token, a foreign host and path, a server-email mismatch, and an https-callback success. My Node probe above covers the decode and allowlist edges the suite lacks.
+
+### [F-1] P3: non-ASCII addresses can never complete native sign-in
+- **Where:** :21600 `atob(...)`. The server's `EMAIL_RE` (auth.js:37) accepts non-ASCII.
+- **Fix (XS):** `const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b + pad), c => c.charCodeAt(0))));`. This fails closed today, so it is usability, not security.
+
+### [F-2] P3: make the post-check unconditional
+- **Where:** :21380 `if (expectedEmail && ...)`. The only caller always passes a value, but a future caller that omits it silently skips the binding.
+- **Fix (XS):** `if (!expectedEmail || String(data.user?.email || '').toLowerCase() !== expectedEmail) return false;`. Add the two allowlist cases (`altego://auth/callback.evil`, `https://www.alt-ego.org.evil.com`) and a forged-payload case (victim address, bad signature: 1 verify call, no session, marker kept) to native-deeplink.mjs.
+
+### [F-3] P3: the Android App Link filter verifies a domain Alt. Ego does not own
+- **Where:** android/app/src/main/AndroidManifest.xml:29-37, `autoVerify="true"`, host `app.altego.com` (parked, buyable). The comment above it still says "Supabase redirect URL".
+- **What:** Whoever buys altego.com controls verification for that host. They gain nothing today, because the fb8c0d7 allowlist refuses `app.altego.com` before anything is read. The cost is functional. No https callback that the app accepts is routed to it on Android, so the https branch of the allowlist is unreachable on both platforms, and native email sign-in completes in the browser (behind the web interstitial), not in the app.
+- **Fix (S):** Change the host to `www.alt-ego.org` (add the apex `alt-ego.org` if it serves). Serve `/.well-known/assetlinks.json` there with the release cert fingerprint, and drop the Supabase comment. Do the iOS associated-domains counterpart when Universal Links are wanted.
+
+**Pins**
+1. **Email sign-in flip from native: UNGATED** by fb8c0d7, provided the shipped bundle contains it (grep `www/` for `ae_magic_pending` + `JSON.stringify({ t:` after `cap sync`).
+2. **Ledger:** the 2026-10-02 / 2026-10-03 raw `#access_token` entries and V-1 move to fixed **when a build from fb8c0d7 or later actually ships**, not on merge.
+3. F-1 to F-3 are backlog. F-3 is the one PRISM will hit first, the day in-app email sign-in is expected to work.
