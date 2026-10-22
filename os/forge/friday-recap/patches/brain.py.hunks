@@ -1,0 +1,12 @@
+Recap prompt: add the two sections TORQUE's follow-up gate needs (objections,
+callback time). Same "leave it out if unsupported" rule as the other sections.
+
+@@@ FIND
+                "## Open questions",
+                "## Next action",
+@@@ REPLACE
+                "## Objections raised — theirs, in their words where possible",
+                "## Open questions",
+                "## Next action",
+                "## Callback time — only if a specific time was actually agreed, else '- none'",
+@@@ END

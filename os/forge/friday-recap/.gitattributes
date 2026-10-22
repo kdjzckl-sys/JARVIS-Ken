@@ -1,0 +1,4 @@
+# Byte-pinned build: MANIFEST.sha256 and the ultron audit pin exact bytes.
+# core.autocrlf=true on this box would rewrite LF to CRLF on every checkout and
+# break every pin, so git must store and restore these files verbatim.
+* -text

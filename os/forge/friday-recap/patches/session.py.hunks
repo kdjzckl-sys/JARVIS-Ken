@@ -1,0 +1,20 @@
+Write <base>.recap.json next to <base>.recap.md (atomic: temp file + replace).
+A failure here never loses the markdown recap, which is already written.
+
+@@@ FIND
+        if self.cfg.session.recap_to_inbox:
+            _append_inbox(meta.title, recap_path, stats)
+@@@ REPLACE
+        try:
+            from .recap_json import build_recap_json
+            rec = build_recap_json(ans.text, title=meta.title, started_at=meta.started_at,
+                                   heard_them=bool(snap["heard_them"]), stats=stats, base=base)
+            tmp = out_dir / f"{base}.recap.json.tmp"
+            tmp.write_text(json.dumps(rec, indent=2, ensure_ascii=False), encoding="utf-8")
+            tmp.replace(out_dir / f"{base}.recap.json")
+        except Exception as e:
+            self.hud.set_answer(
+                f"Recap saved; recap.json failed ({type(e).__name__}: {e}).", "bad")
+        if self.cfg.session.recap_to_inbox:
+            _append_inbox(meta.title, recap_path, stats)
+@@@ END
