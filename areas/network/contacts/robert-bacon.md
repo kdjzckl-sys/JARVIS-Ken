@@ -13,6 +13,7 @@ first_touch: ""
 planned_first_touch: 2026-10-16
 last_touch: ""
 next_touch: 2026-10-16
+blocked_by: dan-davis.md   # 2026-10-22 door swap for the FI ask; Kenneth may reverse
 crm: st
 priority: medium
 pirate_overlap: false
@@ -166,6 +167,7 @@ If no reply 7 business days after it actually goes out, one in-thread follow-up 
 ## Touchpoints
 - 2026-09-22 — Sourced from CastleOak's first-party bio page. Title and bio read verbatim; email read out of the page's own JSON-LD. Nothing sent.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/20 or Wed 10/21). Old draft retired, not deleted. Send 2026-10-16 -> 2026-10-16. Gate: REWRITE, md call ask HELD (levels.json unratified). Nothing sent.
+- 2026-10-22 - CastleOak door moved to dan-davis.md (Managing Director, Head of Fixed Income; ddavis@castleoaklp.com in his bio JSON-LD) for Kenneth's 10-22 "bond, rates, derivatives, fixed income desks" ask. This file is now blocked_by dan-davis.md. Its own draft is stale anyway: the call days it names (10/20-10/21) have passed. To reverse, swap the blocked_by lines. Nothing sent.
 
 ## Notes
 

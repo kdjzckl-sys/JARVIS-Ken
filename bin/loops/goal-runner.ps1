@@ -32,7 +32,8 @@ param(
   # this many HALT/BLOCKED markers written by past runs. See the guard below.
   [int]$HaltThreshold = 6,
   [int]$HaltWindowDays = 14,                       # only recent halts count
-  [switch]$IgnoreHalt                              # drive anyway, for one run
+  [switch]$IgnoreHalt,                             # drive anyway, for one run
+  [string]$AgentLoopPath                           # test seam (bin/tests/test-goal-watch.ps1); default agent-loop.ps1
 )
 $ErrorActionPreference = "Stop"
 # Resolve paths in the body — $PSScriptRoot is not reliably populated in PS 5.1
@@ -42,7 +43,7 @@ if (-not $scriptDir) { $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.P
 if (-not $RepoRoot)  { $RepoRoot  = Join-Path $scriptDir '..\..' }
 $RepoRoot  = (Resolve-Path $RepoRoot).Path
 if (-not $GoalsDir)  { $GoalsDir  = Join-Path $RepoRoot 'goals' }
-$AgentLoop = Join-Path $scriptDir "agent-loop.ps1"
+$AgentLoop = if ($AgentLoopPath) { $AgentLoopPath } else { Join-Path $scriptDir "agent-loop.ps1" }
 
 # Get-Field + Test-Gate live in the shared lib so goal-reap.ps1 evaluates "done"
 # byte-identically. Test-Gate reads $RepoRoot from this scope (defined above).
@@ -73,17 +74,10 @@ foreach ($f in $files) {
   # (backward compatible). 'weekly:Mon,Thu' => fires only on listed weekdays. This
   # is the WARM tier — move steady-but-not-daily goals off nightly without pausing
   # them (COLD = status != active). See docs/jarvis-usage-control.md.
-  $cadence = Get-Field $text 'cadence'
-  if ($cadence -and $cadence -notmatch '^(nightly|daily)$') {
-    $wm = [regex]::Match($cadence, '^\s*weekly:\s*(.+)$')
-    if ($wm.Success) {
-      $today = (Get-Date).DayOfWeek.ToString().Substring(0,3).ToLower()   # mon,tue,...
-      $days  = @($wm.Groups[1].Value -split '[,\s]+' | Where-Object { $_ } |
-                 ForEach-Object { $_.Substring(0, [Math]::Min(3, $_.Length)).ToLower() })
-      if ($today -notin $days) {
-        Write-Output ("[skip] {0,-18} cadence={1} (today={2})" -f $slug, $cadence, $today); continue
-      }
-    }
+  # Logic lives in goals-lib Test-Cadence (2026-10-22) so goal-watch.ps1 agrees.
+  $cad = Test-Cadence $text
+  if (-not $cad.due) {
+    Write-Output ("[skip] {0,-18} cadence={1} (today={2})" -f $slug, $cad.cadence, $cad.today); continue
   }
 
   $gate = Test-Gate $text $f.FullName
@@ -223,8 +217,49 @@ foreach ($f in $files) {
   }
   $cfgPath = Join-Path $PSScriptRoot "configs\$slug.loop.json"
   [System.IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json -Depth 8), (New-Object System.Text.UTF8Encoding($false)))
-  Write-Output ("[LIVE] {0,-18} owner={1} -> agent-loop ({2}, {3} iters / `${4}, {5})" -f $slug, $owner, $goalModel, $goalIters, $goalUsd, $routeNote)
-  & powershell -NoProfile -ExecutionPolicy Bypass -File $AgentLoop -ConfigPath $cfgPath -ProjectDir $RepoRoot
+  # --- Per-owner drive lock (2026-10-22) ------------------------------------
+  # Until goal-watch.ps1 existed this runner was the only thing that drove goals,
+  # once a night, sequentially, so two loops of the same agent never overlapped.
+  # The hourly watcher calls this runner with -Only, so the 02:00 pass and a
+  # watcher fire can now race. Lock on the OWNER, not the goal: aston owns two
+  # goals and both loops write aston's lessons ledger and briefs. Skip, never
+  # queue (same contract as _runner.ps1's per-agent mutex): the next tick picks
+  # the work up. The handle stays open for the whole drive with FileShare.Read,
+  # so a live lock can be read but never deleted; a lock left by a dead process
+  # (or older than 6h) is reclaimed once. Lives under .loops/ (gitignored).
+  $lockDir = Join-Path $RepoRoot '.loops\_locks'
+  if (-not (Test-Path $lockDir)) { New-Item -ItemType Directory -Force -Path $lockDir | Out-Null }
+  $lockPath = Join-Path $lockDir "$owner.lock"
+  $lockFs = $null; $holder = ''
+  for ($try = 0; ($try -lt 2) -and (-not $lockFs); $try++) {
+    try { $lockFs = [System.IO.File]::Open($lockPath, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::Read) }
+    catch {
+      $holder = ''
+      try { $holder = ([System.IO.File]::ReadAllText($lockPath)).Trim() } catch { $holder = '' }
+      $stale = $true
+      if ($holder -match '^\d+$') {
+        $alive = [bool](Get-Process -Id ([int]$holder) -ErrorAction SilentlyContinue)
+        $young = $false
+        try { $young = ((Get-Item -LiteralPath $lockPath -ErrorAction Stop).LastWriteTime -gt (Get-Date).AddHours(-6)) } catch { $young = $false }
+        $stale = -not ($alive -and $young)
+      }
+      if ($stale) { try { Remove-Item -LiteralPath $lockPath -Force -ErrorAction Stop } catch { break } }
+      else { break }
+    }
+  }
+  if (-not $lockFs) {
+    Write-Output ("[busy] {0,-18} owner={1,-9} another drive holds {1}.lock (pid {2}) -> skipping, next pass picks it up" -f $slug, $owner, $holder)
+    continue
+  }
+  $pidBytes = [System.Text.Encoding]::ASCII.GetBytes([string]$PID)
+  $lockFs.Write($pidBytes, 0, $pidBytes.Length); $lockFs.Flush()
+  try {
+    Write-Output ("[LIVE] {0,-18} owner={1} -> agent-loop ({2}, {3} iters / `${4}, {5})" -f $slug, $owner, $goalModel, $goalIters, $goalUsd, $routeNote)
+    & powershell -NoProfile -ExecutionPolicy Bypass -File $AgentLoop -ConfigPath $cfgPath -ProjectDir $RepoRoot
+  } finally {
+    $lockFs.Dispose()
+    Remove-Item -LiteralPath $lockPath -Force -ErrorAction SilentlyContinue
+  }
 }
 
 # Auto-retire finished goals in the same pass. Only under -Live -Reap (a dry-run

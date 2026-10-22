@@ -3,6 +3,7 @@
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
 - **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`).
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-22.md — overnight fleet rollup
 
 
 ## For your task tool
@@ -387,3 +388,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-22 15:55] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-22-markets-midday.md (turns=11, cost=$1.2568)
 [2026-10-22 15:56] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-22-markets-midday.md (turns=22, cost=$1.5056)
 - [2026-10-22 16:03] for infra as well. So, we're just about to be pregnant for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you.
+[2026-10-22 16:42] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-22.md (turns=14, cost=$0.5611)

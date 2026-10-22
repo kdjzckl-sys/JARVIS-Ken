@@ -1,0 +1,12 @@
+{
+  "_doc": "Config for bin/loops/goal-watch.ps1 (hourly gate watcher, OUTCRY proposal 2026-10-22 option C, built by ANVIL). -Live and the installer refuse until ratified_by_kenneth is true AND dailyGoalLoopCapUsd is a number. The cap is total lane=loop spend per day across ALL goals, nightly 02:00 pass included; goal loops are NOT on the $30/day shared pool. Baseline = mean daily lane=loop spend 2026-10-01..10-21 ($122.58 / 18 active days, peak $14.44 on 10-20).",
+  "ratified_by_kenneth": false,
+  "dailyGoalLoopCapUsd": null,
+  "proposedDailyGoalLoopCapUsd": 20,
+  "baselineDailyLoopUsd": 6.81,
+  "cooldownHours": 3,
+  "maxFiresPerGoalPerDay": 4,
+  "maxUsdPerDrive": 8,
+  "minDriveUsd": 1,
+  "errorStreak": 3
+}

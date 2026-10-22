@@ -49,3 +49,19 @@ function Test-Gate([string]$text, [string]$file, [string]$RepoRoot = $RepoRoot) 
   }
   return @{ mode='cmd'; green=($code -eq 0); detail=$detail }
 }
+
+function Test-Cadence([string]$text, [datetime]$When = (Get-Date)) {
+  # Returns @{ due; cadence; today }. Shared by goal-runner.ps1 (nightly pass) and
+  # goal-watch.ps1 (hourly gate watcher) so the two can never disagree about whether
+  # a goal is due today. Absent or 'nightly'/'daily' => due every day. 'weekly:Mon,Thu'
+  # => due only on the listed weekdays. Anything else is treated as due (the old
+  # inline behavior in goal-runner, kept byte-for-byte in meaning).
+  $cadence = Get-Field $text 'cadence'
+  $today   = $When.DayOfWeek.ToString().Substring(0,3).ToLower()   # mon,tue,...
+  if (-not $cadence -or $cadence -match '^(nightly|daily)$') { return @{ due=$true; cadence=$cadence; today=$today } }
+  $wm = [regex]::Match($cadence, '^\s*weekly:\s*(.+)$')
+  if (-not $wm.Success) { return @{ due=$true; cadence=$cadence; today=$today } }
+  $days = @($wm.Groups[1].Value -split '[,\s]+' | Where-Object { $_ } |
+            ForEach-Object { $_.Substring(0, [Math]::Min(3, $_.Length)).ToLower() })
+  return @{ due=($today -in $days); cadence=$cadence; today=$today }
+}

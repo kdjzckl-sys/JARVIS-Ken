@@ -117,6 +117,20 @@
   "batch": "follow-up | analyst"
  },
  {
+  "id": "alan-greco",
+  "to": "alan.greco@ramirezco.com",
+  "subject": "Taxable munis at Ramirez",
+  "body": "Hi Alan,\n\nYou run municipal institutional sales and trading at Ramirez, and you told The Bond Buyer in 2022 that the firm has \"a big following with accounts in taxable munis.\" I'd like to understand who those buyers are and why they come to a desk like yours.\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, working toward a fixed income trading seat.\n\nWould a call on a Monday, Wednesday or Friday work for you? I'll fit it around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+  "level": "md_small_firm",
+  "campaign": "small-firm-2027-fi",
+  "kind": "first",
+  "src": "areas\\network\\outbox\\2026-10-22-shu-fi\\alan-greco.md",
+  "small": true,
+  "verdict": "SEND",
+  "batch": "small-firm | md_small_firm",
+  "note": "src: areas\\network\\outbox\\2026-10-22-shu-fi\\alan-greco.md"
+ },
+ {
   "id": "alex-yelensky",
   "to": "ayelensky@allianceg.com",
   "subject": "Gruntal to global trading at A.G.P.",
@@ -171,6 +185,20 @@
   "verdict": "SEND",
   "batch": "small-firm | vp",
   "note": "src: areas\\network\\outbox\\2026-10-20-shu\\chris-pilecki.md"
+ },
+ {
+  "id": "dan-davis",
+  "to": "ddavis@castleoaklp.com",
+  "subject": "Agencies and money markets at CastleOak",
+  "body": "Hi Dan,\n\nYour bio says that while you oversee fixed income at CastleOak, you still take a direct role in originating and trading agency and supra securities and money market instruments. I'd like to hear how running the division changes the way you trade the front end.\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I built a model of the Fed's reaction function.\n\nDo you have time for a call on a Monday, Wednesday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+  "level": "md_small_firm",
+  "campaign": "small-firm-2027-fi",
+  "kind": "first",
+  "src": "areas\\network\\outbox\\2026-10-22-shu-fi\\dan-davis.md",
+  "small": true,
+  "verdict": "SEND",
+  "batch": "small-firm | md_small_firm",
+  "note": "src: areas\\network\\outbox\\2026-10-22-shu-fi\\dan-davis.md"
  },
  {
   "id": "gracie-c-matsuda",
@@ -241,33 +269,5 @@
   "verdict": "SEND",
   "batch": "small-firm | analyst",
   "note": "src: areas\\network\\outbox\\2026-10-20-shu\\kyle-collazo.md"
- },
- {
-  "id": "matt-dunn",
-  "to": "mdunn@ziegler.com",
-  "subject": "RBC's muni desk to Ziegler",
-  "body": "Hi Matt,\n\nBefore Ziegler you worked at Raymond James and then on RBC's proprietary municipal trading desk, and you've been on Ziegler's capital markets team since 2018.\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and municipal bonds are the part of fixed income I most want to understand from the inside.\n\nHow different did trading for RBC's own book feel from sales and trading for clients at Ziegler? Could we talk by phone next Monday, Wednesday or Friday? I'm glad to work around your schedule. Totally fine to answer in a line instead.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
-  "level": "associate",
-  "campaign": "shu-2026-10-20",
-  "kind": "first",
-  "src": "areas\\network\\outbox\\2026-10-20-shu\\matt-dunn.md",
-  "small": true,
-  "verdict": "SEND",
-  "batch": "small-firm | associate",
-  "note": "src: areas\\network\\outbox\\2026-10-20-shu\\matt-dunn.md"
- },
- {
-  "id": "matthew-kiselica",
-  "to": "mkiselica@tswinvest.com",
-  "subject": "Running the international desk",
-  "body": "Hi Matthew,\n\nBefore TSW you managed the international desk at Capital Institutional Services, and you've traded international equities at TSW since 2020. You're also a Rutgers graduate, so you started not far from where I am.\n\nI'm a sophomore at Seton Hall in New Jersey, studying Mathematical Finance.\n\nI'd like to hear what international execution looks like from a buy-side desk compared with running one at a broker. Would you have time for a short call next Monday, Wednesday or Friday? Happy to work around your schedule. Totally fine to just reply in a line if that's easier.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
-  "level": "associate",
-  "campaign": "shu-2026-10-20",
-  "kind": "first",
-  "src": "areas\\network\\outbox\\2026-10-20-shu\\matthew-kiselica.md",
-  "small": true,
-  "verdict": "SEND",
-  "batch": "small-firm | associate",
-  "note": "src: areas\\network\\outbox\\2026-10-20-shu\\matthew-kiselica.md"
  }
 ]

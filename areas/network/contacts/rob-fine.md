@@ -139,6 +139,7 @@ Send-relative (`les-00020`). If there's no reply **21 days after the message act
 
 - 2026-10-09 — Sourced by extro for the OUTCRY small-firm-2027 dispatch (cluster rates-credit-commod-bd). Every seat, hook and email fact re-read first-party on 2026-10-09. Drafts written. Nothing sent.
 - 2026-10-15 — Call-push check (OUTCRY dispatch): draft already asked for a call; days refreshed in place to Wed 11/4 or Thu 11/5 ("a Tuesday or Thursday" named no date). Send 2026-10-27 -> 2026-10-27. Gate: REWRITE (md call ask; HELD until ratified or --no-gate). Nothing sent.
+- 2026-10-22 - SHU short-about-them rewrite for OUTCRY small-firm-2027-fi: areas/network/outbox/2026-10-22-shu-fi/rob-fine.md supersedes the Wed 11/4 / Thu 11/5 draft (call ask now names Mon/Wed/Fri and works around his calendar, per Kenneth 10-20). Email and Descap hook re-verified first-party today. Send stays 2026-10-27. The headline: field above can still feed st_line the OLD body: send the SHU file by hand. Nothing sent.
 
 ## Notes
 

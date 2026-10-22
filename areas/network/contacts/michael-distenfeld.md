@@ -10,9 +10,9 @@ how_met: cold
 status: cold
 sourced: 2026-08-24
 first_touch: ""
-planned_first_touch: 2026-10-15
+planned_first_touch: 2026-10-28
 last_touch: ""
-next_touch: 2026-10-15
+next_touch: 2026-10-28   # proposed; batch 2026-10-22-shu-fi
 crm: st
 priority: high
 pirate_overlap: false
@@ -164,6 +164,7 @@ securitized research under his name, or an event where he is present.
 
 - 2026-08-24 — Sourced by extro from Odeon Capital Group's own team page, **re-retrieved directly by extro the same day** to confirm the seat verbatim and to establish that no individual channel is published. All five gate fields pass; channel resolves via a single named LinkedIn search step. Staged 2026-09-23. No contact.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/20 or Wed 10/21). Old draft retired, not deleted. Send 2026-09-23 -> 2026-10-15. Gate: SEND (vp). Nothing sent.
+- 2026-10-22 - Re-drafted for OUTCRY small-firm-2027-fi as a LinkedIn note (253 chars): areas/network/outbox/2026-10-22-shu-fi/michael-distenfeld.md. The 10-15 draft named Tue 10/20 or Wed 10/21, which have passed. Hook re-read on odeoncap.com/team.html today ("came to Odeon in 2009 to lead the firm's RMBS trading"). Odeon door stays here; Schwartzberg stays blocked_by this file. Nothing sent.
 
 ## Notes
 
