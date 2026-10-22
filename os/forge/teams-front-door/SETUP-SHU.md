@@ -16,6 +16,14 @@ SHU admins can reset `lionelke@shu.edu`, and that account is the only identity t
 - **If a switch below fails:** "Ask SHU IT to enable it". No owned-tenant fallback for now.
 - **How long:** "Only on a kill condition". SHU stays the tenant until a kill condition below fires. Approvals on SHU still need the TOTP step-up (two codes: unlock, then approve), per ultron.
 
+## STATUS 2026-10-22 ~1:45 PM ET: BLOCKED ON SHU IT
+- **Switch 1 FAILED.** In Chrome as lionelke@shu.edu, the Entra admin center returns "You don't have access" (401) on both Register an application and the App registrations list (JARVIS session 00308d0b3326479ab6da85024441fa0d).
+- Switch 2 (custom app upload) was not checked; the IT request covers it too.
+- Kenneth emailed servicedesk@shu.edu at ~1:45 PM ET asking for either app registration rights, or an IT-registered app plus its client ID, and also for custom app upload.
+- Per decisions/2026-10-22-teams-relay-on-shu.md there is no owned-tenant fallback, so the relay waits on IT.
+- The installed code stays OFF (`teams.enabled: false`). The remote floor IS live on every channel, and probe_live passed.
+- If IT registers the app for him: the client ID goes in `.env` as before. The client secret must still be ≤6 months; if IT holds the secret, ask how rotation works. The single-tenant bot must sit in the SHU directory.
+
 ## Two switches only SHU IT controls (find out first, 5 minutes)
 1. **App registration.** Go to https://entra.microsoft.com > App registrations > New registration while signed in as lionelke@shu.edu. If it says you lack permission, a student can't create the bot's identity, and an Azure Bot "Single Tenant" can't be made in SHU. Stop and ask SHU IT to enable it (Kenneth's call, 2026-10-21: no owned-tenant fallback).
 2. **Custom app upload.** In Teams, go to Apps > Manage your apps and look for "Upload an app" > "Upload a custom app". If it's missing, SHU's policy blocks sideloading, and the bot can't reach your chat. Stop. Only SHU IT can enable it.
