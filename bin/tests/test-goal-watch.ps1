@@ -166,15 +166,30 @@ try {
   Check 'L1 live lock survives' (Test-Path $lockPath)
   $fs.Dispose(); Remove-Item $lockPath -Force
 
+  # L1b live pid, fresh, handle CLOSED -> the liveness/age check alone must hold it.
+  # (L1 keeps the handle open, so Remove-Item fails and the check is never reached;
+  # 10-22 mutants "ignore alive" and "invert the 6h window" survived L1.)
+  W $lockPath ([string]$PID)
+  $o = GR
+  Check 'L1b live pid + fresh, closed handle -> [busy]' ($o -match '\[busy\]') ($o.Substring(0, [Math]::Min(300, $o.Length)))
+  Check 'L1b agent-loop not called' ((LoopCount) -eq 0)
+  Check 'L1b lock survives' (Test-Path $lockPath)
+
+  # L1c live pid but lock older than 6h -> treated as stale: reclaimed, driven, released
+  (Get-Item -LiteralPath $lockPath).LastWriteTime = (Get-Date).AddHours(-7)
+  $o = GR
+  Check 'L1c live pid + 7h old -> reclaimed, driven' ((LoopCount) -eq 1) ($o.Substring(0, [Math]::Min(300, $o.Length)))
+  Check 'L1c lock released after the drive' (-not (Test-Path $lockPath))
+
   # L2 stale lock (dead pid) -> reclaimed, driven, released
   W $lockPath '999999'
   $o = GR
-  Check 'L2 stale lock reclaimed -> driven' ((LoopCount) -eq 1) ($o.Substring(0, [Math]::Min(300, $o.Length)))
+  Check 'L2 stale lock reclaimed -> driven' ((LoopCount) -eq 2) ($o.Substring(0, [Math]::Min(300, $o.Length)))
   Check 'L2 lock released after the drive' (-not (Test-Path $lockPath))
 
   # L3 no lock -> driven, released
   $o = GR
-  Check 'L3 free -> driven' ((LoopCount) -eq 2)
+  Check 'L3 free -> driven' ((LoopCount) -eq 3)
   Check 'L3 lock released' (-not (Test-Path $lockPath))
 }
 finally {
