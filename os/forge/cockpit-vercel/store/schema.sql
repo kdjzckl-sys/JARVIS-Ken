@@ -15,7 +15,11 @@ create schema if not exists cockpit;
 set local search_path = cockpit;
 
 create table cockpit.snapshots (
-  -- upper bound = the JSON schema's; a huge seq cannot wedge the store (ultron 10-22 P3-3)
+  -- upper bound keeps seq inside the JSON schema / JS safe-integer range. A writer can
+  -- still wedge the store AT this bound (fails red, inside the writer's accepted blast
+  -- radius; ultron 10-22 R-4). Recovery, as owner:
+  --   delete from cockpit.snapshots where seq > <real seq>;
+  --   delete from cockpit.heartbeats where seq > <real seq>;
   seq          bigint      primary key check (seq > 0 and seq <= 9007199254740991),
   generated_at timestamptz not null,
   body         jsonb       not null,

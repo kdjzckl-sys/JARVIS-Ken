@@ -165,13 +165,14 @@ def run_guard(payload: bytes, repo: Path) -> tuple[str, list[str]]:
     except Exception:
         return "unavailable", []
     rules = [str(f.get("rule")) for f in v.get("findings") or [] if isinstance(f, dict)]
+    if r.returncode == 2:
+        # a real block wins over everything, so it still escalates as backstop_hit (ultron 10-22 R-3)
+        return "blocked", rules
     if v.get("denylistProblems"):
         # a denylist that failed to build is a thinner guard; never call it clean (ultron 10-22 P3-4)
         return "unavailable", rules
     if r.returncode == 0 and v.get("ok") is True:
         return "clean", rules
-    if r.returncode == 2:
-        return "blocked", rules
     return "unavailable", rules
 
 

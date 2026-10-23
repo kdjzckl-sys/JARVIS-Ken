@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import _util  # noqa: F401  (puts the package on sys.path; ultron 10-22 R-5)
 from exporter import backstop as B
 from exporter import sources as S
 
@@ -56,6 +57,11 @@ class GuardThinning(unittest.TestCase):
     def test_problems_make_it_unavailable(self):
         state, _ = self._run({"ok": True, "findings": [], "denylistProblems": ["boom"]}, 0)
         self.assertEqual(state, "unavailable")
+
+    def test_real_block_beats_denylist_problems(self):
+        state, rules = self._run({"ok": False, "findings": [{"rule": "x"}], "denylistProblems": ["boom"]}, 2)
+        self.assertEqual(state, "blocked")
+        self.assertEqual(rules, ["x"])
 
     def test_clean_without_problems(self):
         state, _ = self._run({"ok": True, "findings": [], "denylistProblems": []}, 0)
