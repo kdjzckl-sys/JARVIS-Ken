@@ -6842,3 +6842,90 @@ Mr. Fink, thanks for connecting. One follow-up on the 30-min Zoom on private cre
 ### Long-horizon observation (not a draft, not an ask)
 
 None. Neither draft names a company of Kenneth's.
+
+
+## 2026-10-22: ZERO NET-NEW VERIFIED (TWO WORKERS + ONE DIRECT SWEEP, ~120 CALLS). DRAFTS CS (GLORY) AND CT (REDDY): THE TWO WARMEST UNSENT NAMES, ON A NEW ZOOM C
+
+**Mode: source + draft.** **Sourcing under-delivered: 0 net-new verified against a target of 5 to 10.** Two drafts written. **Sent count is still 0** (no `status: sent` rows).
+
+### Sourcing: what was tried and what it returned
+
+- **Worker 1, firm bios (~46 calls).**
+  - Star Mountain: 44 names, 0 hits. Weak, because only 1 of 44 bios prints education.
+  - Search only, 0 ties: Seaport Global, R. Seelaus, SMBC Nikko, Mizuho, Siebert Williams Shank, Loop, CastleOak, Tigress, Brean, Oppenheimer, B. Riley, Ladenburg, Northland, Roth, Benchmark, EF Hutton, Maxim, Chardan, Craig-Hallum, D.A. Davidson, KBW/Stifel, Hovde. Weak, because the bios were mostly not opened.
+  - **Blocked, not zero:** Fidus (ECONNREFUSED), Gerstein Fisher (SSL error), Kennedy Lewis (socket closed), Academy Securities and Mischler (team URLs 404).
+- **pirate direct, Drexel Hamilton.** All 36 bios under `drexelhamilton.com/about-us/our-people/` fetched. **25 of 36 print education; 0 mention Seton Hall or Stillman.** A real zero. Closed.
+- **Worker 2, Seton Hall-published rosters (~44 calls).**
+  - Read: Stillman "Meet Our Alumni Leaders" (16), Alumni Board (32), CES advisory board (14), Board of Regents Dec 2025 (5), the 18th O'Brien Colloquium bios PDF, the 2024 Colloquium article, the business-mentorship page (43).
+  - **Every markets name it verified was already in this file:** Glory, O'Brien, Agudelo, Reddy, Taboada and Patel (verified); McLain, Rosta, Riggi, LoSapio and McKenna (unverified). The Seton Hall-published rosters are mined out.
+  - Blocked: Stillman Exchange wp-json (403), firsteagle.com bio (403), online.shu.edu 2025 colloquium program PDF (410 Gone).
+- **Two thin leads** went to `unverified.md` (Eberling, Castaner).
+
+**Correction to an existing row (not edited in place):** Jim O'Brien's title on napierparkglobal.com is now **"Managing Principal, Senior Advisor"**. The Seton Hall pages and row 1169 still say "Senior Managing Partner"; the firm's site wins. A senior-advisor seat makes him a cheaper ask (more time), but the "current desk" angle is weaker.
+
+### Why these two drafts
+
+No dated event is short of speakers. Zoom A is oversubscribed on paper, and Zoom B carries 5 live asks for 4 seats. So the standing rule decides: **warm before cold.** These are the two warmest markets names in the file that have never had a live, dated ask:
+
+- **Cheryl Glory** (Morgan Stanley MD, Structured Products Group; leads Residential Mortgage Banking & Advisory; ran a workshop at the Feb 2026 O'Brien Colloquium). Her drafts died with the Nov 4 panel lane.
+- **Vina Reddy '17** (BlackRock, COO team; Alumni Board; Buccino advisory council; O'Brien Colloquium speaker). BT lapsed unsent on 09-22 and, per the file's rule, was **not** re-dated. CT is a **new ask to a new date**, not a re-dating of BT. **CT supersedes BT and Draft B**, so she can never receive two invitations.
+
+Both have already volunteered for Seton Hall in public, which is the closest thing to "warm" this file has while the sent count is 0. Both go to a new **Zoom evenings C, Wed 2026-12-09 / Thu 2026-12-10, 6pm ET**, so they don't compete with anyone on A or B. Tue 12-08 stays B's overflow.
+
+### DRAFT CS: Cheryl Glory · Morgan Stanley, MD, Structured Products Group · LinkedIn · send **Thu 2026-10-29**
+
+- **Event:** Zoom evenings C, **Wed 12-09 or Thu 12-10, 6pm ET, 30 minutes, two Hall Street Fund analysts.**
+- **Why her:** she runs residential mortgage banking and advisory on a structured-products desk. The fund's analysts read bank and homebuilder earnings but can't see how the mortgage risk underneath gets packaged and sold. Nobody on A, B or C covers securitized products.
+- **Guardrails:**
+  - **No class year.** Seton Hall has printed both '87 and '91 for her; see the 2026-07-29 block.
+  - No deal names.
+  - Check first that no other Morgan Stanley ask goes out the same week.
+- **Fallback:** 15 minutes. **The out:** "A no is fine."
+- **Follow-up trigger:**
+  - Accepted but no reply by **Thu 2026-11-12** → CS2.
+  - Nothing by **Fri 2026-11-27** → `quiet`, next touch spring 2027.
+  - Not accepted → no follow-up.
+
+**CS, LinkedIn connection note, 281/300:**
+```
+Ms. Glory, I'm an analyst at the Hall Street Fund, Seton Hall's student-managed fund. Would you join two of our analysts for a 30-min Zoom on Wed Dec 9 or Thu Dec 10, 6pm ET, on how residential mortgage risk gets structured and sold? 15 min also works. A no is fine. Kenneth Lionel
+```
+
+**CS2, LinkedIn message after acceptance, 220 chars:**
+```
+Ms. Glory, thanks for connecting. One follow-up on the 30-min Zoom on mortgage risk with two Hall Street Fund analysts: Wed Dec 9 or Thu Dec 10, 6pm ET, or 15 min if easier. If this fall is full, no reply needed. Kenneth
+```
+
+### DRAFT CT: Vina Reddy '17 · BlackRock, COO team · LinkedIn · send **Mon 2026-11-02** (supersedes BT and B)
+
+- **Event:** the same Zoom C slots, 30 minutes, two analysts.
+- **Why her:** analysts see BlackRock as a ticker. She works on the team that runs its process, policy and risk controls, the half of an asset manager a student fund never sees. She is also the youngest alum on the roster, so she's the most useful read on the first three years for freshman and sophomore analysts.
+- **Guardrails:**
+  - No exact title in the note. SHU-sourced and BlackRock-sourced descriptions differ ("Associate, COO team, U.S. Wealth Advisory" vs "Americas Client Business Core COO team").
+  - Her class year is printed ('17), but the note doesn't need it.
+- **Fallback:** 15 minutes. **The out:** "A no is fine."
+- **Follow-up trigger:**
+  - Accepted but no reply by **Mon 2026-11-16** → CT2.
+  - Nothing by **Mon 2026-11-30** → `quiet`, next touch spring 2027.
+  - Not accepted → no follow-up.
+
+**CT, LinkedIn connection note, 268/300:**
+```
+Ms. Reddy, I'm an analyst at the Hall Street Fund, Seton Hall's student-managed fund. Would you join two of our analysts for a 30-min Zoom on Wed Dec 9 or Thu Dec 10, 6pm ET, on what a BlackRock COO team runs day to day? 15 min also works. A no is fine. Kenneth Lionel
+```
+
+**CT2, LinkedIn message after acceptance, 203 chars:**
+```
+Ms. Reddy, thanks for connecting. One follow-up on the 30-min Zoom with two Hall Street Fund analysts: Wed Dec 9 or Thu Dec 10, 6pm ET, or 15 min if easier. If this fall is full, no reply needed. Kenneth
+```
+
+Weekdays checked with a script: Thu 10-29, Mon 11-02, Thu 11-12, Mon 11-16, Fri 11-27, Mon 11-30, Wed 12-09, Thu 12-10. Character counts computed with `len()`. Nothing is automated: Kenneth finds each profile by hand and sends.
+
+### Gate questions for Kenneth (carried; the gate stays strict until he answers)
+
+1. Does a **printed age** count the same as a printed year of birth? (Nigro, Allorto, Hughes.)
+2. Does a **first-ever FINRA registration** count as the class-year anchor? (Gravenhorst, UBS Paramus, about 2008.)
+
+### Long-horizon observation
+
+None. Neither draft names a company of Kenneth's.

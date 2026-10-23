@@ -349,3 +349,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-22 21:05] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-10-22-hunter-daily.md (turns=27, cost=$1.8286)
 [2026-10-22 21:20] extro FAILED — API max_turns: max_turns
 [2026-10-22 21:23] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7138)
+[2026-10-22 21:29] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-10-22-pirate-alumni.md (turns=21, cost=$5.3701)

@@ -2544,3 +2544,19 @@ so they fail the gate and haven't been chased.
 **Veins closed this run, so nobody redoes them:**
 - EDGAR phrasing variants, 2025-01-01 to 2026-10-21: 13 phrases × 9 forms, 105 documents. Also the "Seton Hall University" DEF 14A window for 2025-01 to 2026-02 (58 hits). N-CSR and N-CSRS hits are muni holdings only.
 - Firm bios at MidCap, Apogem, BC Partners/Portman Ridge, AlTi Tiedemann, Bancroft, Blaylock Van, Crestview, Stern Brothers, Saratoga, Ridgewood, Saw Mill, Fairview, Atalanta Sosnoff, Penserra, Hudson Bay, Cohen & Co, SLR, Odeon, Brightwood and Selective: 0 hits. Gabelli is partial (rate-limited).
+
+
+## 2026-10-22: pirate daily pass. Two thin leads; Seton Hall-published rosters and Drexel Hamilton closed
+
+| Name | What we have | Missing | Source | Next step |
+|---|---|---|---|---|
+| **Dean P. Eberling** | TWST bio: *"MBA in Finance from Seton Hall University."* Senior Vice President at KBW covering securities and asset-manager stocks, around 1998-2001 | **Current firm and title** (nothing after ~2001 found) and **class year** | https://www.twst.com/bio/dean-p-eberling/ · https://www.twst.com/?p=9789 | Search BrokerCheck by name before doing anything else; probably retired or moved |
+| **Roberto Castaner** | Listed as a Stillman business-mentorship mentor: VP, Large RIA Acquisitions, LPL Financial | **Any printed Seton Hall tie** (the page doesn't say its mentors are alumni), plus degree and year | https://advancement.shu.edu/get-involved/business-mentorship-program.html | Low priority; tier 4-5 seat |
+
+**Row update, not a new lead:** Jim O'Brien's title on the firm's site is now "Managing Principal, Senior Advisor" (napierparkglobal.com/team, read 2026-10-22). Joe Riggi still has no class year printed anywhere.
+
+**Closed this run, so nobody redoes them:**
+- **Drexel Hamilton**, all 36 bios (25 print education): 0 hits. A real zero.
+- **Star Mountain** team page (44): 0 hits. Weak, because education is rarely printed.
+- **Seton Hall-published rosters:** SHU Alumni Leaders (16), Alumni Board (32), CES advisory board (14), Regents Dec 2025 (5), the business-mentorship page (43) and the 18th Colloquium bios PDF. Every markets name on them is already in the CRM. **Mined out.**
+- **Blocked; retry later or with a browser:** Fidus, Gerstein Fisher, Kennedy Lewis, Academy Securities, Mischler, Stillman Exchange wp-json (403), firsteagle.com bios (403), the 2025 Colloquium program PDF (410 Gone).

@@ -2839,3 +2839,29 @@ and because competing with them for the same alum in the same month is a wasted 
 - The 18th Colloquium agenda PDF is authored by **Elven Riley, Seton Hall
   University** — the Center is the internal routing point for anything that
   should go through the institution rather than a cold note (see Draft D).
+
+
+## 2026-10-22: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: zero `sent` statuses.** Due today: **CO (Moriak, Thu 10-22)**. Then **CP (Mon 10-26)**, **CQ (Wed 10-28)**, **CS (Thu 10-29)**, **CR (Fri 10-30)**, **CT (Mon 11-02)**.
+**No dated event is short, so warm-before-cold set the priority:** the two warmest markets names that have never been asked (Glory, Reddy) get a new evening that competes with no one.
+
+### What changed on the roster this run
+
+```
+### Zoom evenings C — 2026-12-09 (Wed) / 2026-12-10 (Thu), 6pm ET   [NEW 2026-10-22]
+format: 30-min Zoom · 2 seats
+duration: 30 min (15-min fallback offered)
+audience: two Hall Street Fund analysts per alum
+need: 2
+invited (drafts, unsent): Glory (CS, Thu 10-29; topic = how residential mortgage risk is structured and sold)
+                          · Reddy (CT, Mon 11-02; topic = what an asset manager's COO team runs; supersedes BT and B)
+confirmed: none
+at risk: (1) the send verb; (2) SHU finals season in mid-December: confirm the dates with the fund before CS goes out
+
+### Zoom evenings B — 2026-12-01 (Tue) / 2026-12-03 (Thu), 6pm ET   [UNCHANGED; overflow Tue 12-08 unchanged]
+### Zoom evenings A — 2026-11-18 (Wed) / 2026-11-19 (Thu), 6pm ET   [UNCHANGED]
+### Finance Networking Forum — 2026-10-27   [WINDOW CLOSED 2026-10-15; show-up event for Kenneth only]
+```
+
+Weekdays checked with a script: Oct 29 Thu, Nov 2 Mon, Dec 8 Tue, Dec 9 Wed, Dec 10 Thu.
