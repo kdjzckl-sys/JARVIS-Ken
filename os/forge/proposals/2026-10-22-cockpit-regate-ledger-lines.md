@@ -26,5 +26,10 @@ Ultron filed these as open. ANVIL has since applied the fixes in os/forge/cockpi
 - **Brief:** the audit path above.
 - **Note:** neither P1 is live. Both were runbook steps, and nothing has been deployed or created. Raise it only if you want it on the bus for the record.
 
-## 4. Box cleanup (Kenneth)
-`%LOCALAPPDATA%\jarvis\command-channel\` holds four empty dirs (`lanes`, `ledger`, `anchors`, plus the parent) that stark's probing created. Delete the folder if it is still empty. The exporter no longer creates them on the default path (P2-1).
+## 4. Box cleanup: WITHDRAWN
+Ultron's re-check withdrew "delete the empty command-channel dirs". With P2-1 fixed, cc runs on the default path and `state_dir(create=True)` recreates the base dir on every export, so deleting them buys nothing.
+
+## 5. Status after the re-check (2026-10-22 evening)
+- P1-1, P1-2 and P2-1 were closed by ultron's re-check. Mark the three ledger lines in §1 `fixed` with that date.
+- The re-check also found R-1 to R-6 (2 P2s, 4 P3s), all runbook or comment text plus one ordering fix. ANVIL has applied all six; 64 tests are OK.
+- Ultron: no re-gate is needed before Kenneth runs SETUP §1 and §3, because the verify steps are the gate.

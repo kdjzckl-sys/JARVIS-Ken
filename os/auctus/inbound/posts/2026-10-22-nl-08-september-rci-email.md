@@ -80,11 +80,11 @@ Pull last year's closings. Mark the ones that settled late. Next to each, write 
 
 Then group them.
 
-Nearly everyone who runs this finds the same shape: two or three causes account for most of the list, and they repeat. The same handoff fails over and over, and each time it gets treated as bad luck on that particular file.
+What you're looking for is a shape: two or three causes that account for most of the list, and repeat. The same handoff fails over and over, and each time it gets treated as bad luck on that particular file.
 
 **A cause that repeats is not luck. It's a defect**, and unlike luck, a defect has an owner, a trigger, and a fix.
 
-**Reply with your two.** Just the two most common causes, one line each. I read every reply, and I'll tell you honestly which of the two is worth building a process around and which to leave alone. Usually one of them isn't worth touching.
+**Reply with your two.** Just the two most common causes, one line each. I read every reply, and I'll tell you honestly which of the two is worth building a process around and which to leave alone. One of them may not be worth touching at all.
 
 If you'd rather go through them out loud, I'm keeping Saturday open for 20-minute calls. Bring the two and we'll sort them on the call: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=newsletter&utm_medium=email&utm_campaign=nl-08-the-12-percent-email
 

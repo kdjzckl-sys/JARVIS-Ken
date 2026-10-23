@@ -77,16 +77,23 @@ class StoreAndRunbook(unittest.TestCase):
 
     def test_roles_created_in_sql_not_console(self):
         sql = (ROOT / "store" / "roles.sql").read_text(encoding="utf-8")
-        self.assertIn("create role cockpit_writer login password", sql)
-        self.assertIn("create role cockpit_reader login password", sql)
+        self.assertIn("create role cockpit_writer login", sql)
+        self.assertIn("create role cockpit_reader login", sql)
         self.assertNotIn("revoke neon_superuser", sql)
         self.assertIn("pg_auth_members", sql)
+        self.assertIn("drop owned by cockpit_writer, cockpit_reader", sql)     # R-2: recovery that works
+        self.assertIn("\\password cockpit_writer", sql)                        # R-6: no plaintext in the editor
+        body = sql.split("-- ---------------------------------------------------------------- VERIFY")[0]
+        self.assertNotIn("password '", "\n".join(ln for ln in body.splitlines() if not ln.lstrip().startswith("--")))
 
     def test_runbook_never_connects_git(self):
         md = (ROOT / "SETUP.md").read_text(encoding="utf-8")
         self.assertNotIn("New project from this repo", md)
         self.assertIn("Never connect a Git repository", md)
-        self.assertIn("vercel deploy --prod --debug", md)
+        self.assertIn("vercel deploy --debug", md)                          # R-1: first deploy is a preview
+        self.assertNotIn("vercel deploy --prod --debug", md)
+        self.assertIn("Only select repositories", md)                       # R-1: preventive, not detective
+        self.assertIn("Never pass `--yes`", md)
         self.assertNotIn("Roles, then New role", md)
 
     def test_vercelignore_is_an_allowlist(self):

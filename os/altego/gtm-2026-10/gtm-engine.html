@@ -199,8 +199,8 @@ a:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
         <div class="spacer"></div>
         <div class="card" style="border-style:dashed"><div class="wtxt">Your read is locked in.</div><div class="wbtn pri">See it now</div></div>
       </div>
-      <div class="anno"><span class="id">W6 · Quick picks + early stop</span><span class="chip spec">SIM FIRST</span>
-        <p><b>One tap, auto-advance.</b> Early stop only ships if simulation shows it loses no more than 1 point of accuracy (E-1).</p></div>
+      <div class="anno"><span class="id">W6 · Quick picks + early stop</span><span class="chip live">LIVE</span>
+        <p><b>Stops when the read is clear.</b> Checks after 8, 12 and 16 picks. In simulation it costs under half a point of accuracy, matches the full test for ~99% of people, and skips 7–9 of 20 picks.</p></div>
     </div>
     <!-- W7 -->
     <div class="wfcard">
@@ -293,10 +293,18 @@ a:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 
   <h2>Test length: status</h2>
   <div class="col">
-    <p><b>Not shorter yet.</b> The live test is still 36 answers (8 written, 20 quick picks, 8 shadow), last timed at about 25 minutes. The data says people quit at question 1, not from length: everyone past question 2 finished. So the cold open got fixed first: the easiest question now comes first, live since 22 October.</p>
-    <p><b>Not "true" yet either.</b> The 51% top-1 in the benchmark only shows we recover archetypes we built into synthetic users. It isn't evidence about real people. Real-person truth needs fit-check labels (zero so far), a 14-day retest, and an anchor to a validated short Big Five.</p>
-    <p><b>Next:</b> simulate an early stop that ends the test once the read is locked. It ships only if it loses at most 1 point, and only after the first 20 real labels hold up. Full plan: TEST-LENGTH-STATUS.md.</p>
+    <p><b>Shorter: done, live since 22 October.</b> The quick picks now stop once the read is clear (checked after 8, 12 and 16). Tested on 21,120 simulated users across two answer sets: accuracy cost under half a point, the same result as the full test for about 99% of people, and 7–9 of 20 picks skipped. The 8 written prompts stay; each one still carries weight. The easiest question also comes first now, and 3 of 3 people since the deploy answered it.</p>
+    <p><b>Not "true" yet, and the reason changed.</b> On answers written in words the engine wasn't built around, accuracy falls from 54% to 36% (chance is 8%), and the written prompts barely move it. The keyword matching mostly recognizes its own word lists, so expect real-world accuracy nearer 36%. The fix is language, not length: the AI read of written answers (built, off until a key and a spending cap are set) and real "Did we get you right?" answers. Full detail: TEST-LENGTH-STATUS.md.</p>
   </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Quick picks answered</th><th>Accuracy, engine's own words</th><th>Accuracy, new words</th><th>Same result as full test (new words)</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td class="n">44.9%</td><td class="n">20.8%</td><td class="n">68.9%</td></tr>
+      <tr><td>8</td><td class="n">52.5%</td><td class="n">33.1%</td><td class="n">86.7%</td></tr>
+      <tr><td>12</td><td class="n">53.2%</td><td class="n">34.2%</td><td class="n">91.0%</td></tr>
+      <tr><td>20 (full)</td><td class="n">53.8%</td><td class="n">35.8%</td><td class="n">100%</td></tr>
+      <tr><td><b>Early stop (live)</b></td><td class="n">53.5%</td><td class="n">35.7%</td><td class="n">99.4%</td></tr>
+    </tbody></table></div>
 
   <h2>Video cost and runway</h2>
   <div class="tbl"><table>
