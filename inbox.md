@@ -343,3 +343,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] [2026-10-22 14:41] "I don't know what to say." (ambient voice; no context)
 [?] [2026-10-22 16:03] "for infra as well. So, we're just about to be present for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you." (ambient voice from apparent meeting wrap-up; no routable context)
 [2026-10-22 16:58] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-22T16-34-08.log) (turns=22, cost=$1.6371)
+[2026-10-22 17:41] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-22-markets-postclose.md (turns=25, cost=$1.3118)
