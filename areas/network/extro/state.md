@@ -863,3 +863,5 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 <!-- draft-count: 1 -->
 - 2026-10-21 18:45 | sourced 3 / drafted 13 | slug: extro-daily (queue 8 moves + 10 followups: 8 new followup-t1 for the 10-14 batch, youngberg report_back rewritten, rizzo + denzel re-dated, alison/gonzalez/gilbert/aadi/alejandro restated not counted, dillmann + scaminaci held; Part B first touches to boris-poposki (Barclays analyst) + kevin-sherman (Credit Agricole associate) from the Montclair Red Hawk SMIF page; thomas-dillmann filed from export; 3 NYU names held out on seat currency; gate: ANCHOR-only flags (stdin artifact), 2 shared openers rewritten; brief JARVIS/wiki/raw/agents/extro/2026-10-21-extro-daily.md)
 <!-- draft-count: 13 -->
+- 2026-10-23 15:02 | sourced 1 / drafted 2 | slug: extro-daily
+<!-- draft-count: 2 -->

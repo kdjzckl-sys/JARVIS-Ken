@@ -70,7 +70,26 @@ reply.
 
 **Trade:** one line of his time on his own path. Nothing asked.
 
-## Draft — first touch (email). Staged 2026-11-19 — HOUSE-ORDER PREREQUISITE.
+## Draft: exchange_feature (rewritten 2026-10-23, supersedes the cold floor-clerk question)
+
+The connect queue (2026-10-22) set this move to `exchange_feature`. The old draft was a cold question with no ask he benefits from. This version leads with the Seton Hall BA (rung 1, verbatim from his R&R bio) and offers him a Stillman Exchange profile.
+
+⚠ **House order unchanged:** `gabe-russell.md` (same 40-person firm) is planned for 2026-10-26. This goes no earlier than **Thu 2026-11-19**, and only if Gabe has gone out. If Kenneth drops Gabe, this becomes the R&R door and can go any week.
+
+**Channel:** email to `jp@roberts-ryan.com` (printed first-party). **Subject:** Seton Hall finance to the NYSE floor
+**Length:** 79 words.
+**Follow-up trigger:** if there's no reply 10 business days after the send, one line ("one bump on the Stillman Exchange profile; if the timing's wrong, no reply needed"), then stop.
+
+> Hey John,
+>
+> Your Roberts & Ryan bio covers a Seton Hall BA in Finance and the years as a floor clerk at Goldman Sachs before Director of NYSE Sales & Trading. I'm a Math Finance sophomore at Seton Hall now and I write for the Stillman Exchange. I'd like to pitch our editors a profile of that path, told in your words over the phone. Would Tuesday 12/1 or Thursday 12/3 in the afternoon work?
+>
+> Best regards,
+> Kenneth Lionel
+
+## Superseded draft (kept for the record)
+
+### Draft — first touch (email). Staged 2026-11-19 — HOUSE-ORDER PREREQUISITE.
 
 ⚠ **Do not send until the Roberts & Ryan door is clear.** `gabe-russell.md` is drafted, 18 days overdue and unsent.
 Two cold notes into the same 40-person firm inside four weeks read as a campaign. If Gabe goes out by 10-22, this goes
@@ -107,3 +126,4 @@ Kenneth
 ## Notes
 - Series 7, 63, SIE (bio). Context only.
 - **Pirate handoff, not an extro contact:** the same roster lists **Mark A. DeVito, Managing Director** (IB & Capital Markets, ex-BofA / Merrill / Lehman), whose bio reads *"a graduate of Seton Hall University, where he received a BA in Finance."* `mdevito@roberts-ryan.com` printed. Not in `alumni/pipeline.md` as of 2026-09-29. `md` cap and one-door rule keep him out of this CRM; the Hall Street Fund speaker ask is legitimate. Must not land within 4 weeks of any extro note into Roberts & Ryan.
+- 2026-10-23 | extro: draft rewritten to the queue's `exchange_feature` move (Stillman Exchange profile ask). Send gated behind gabe-russell, no earlier than 11-19.

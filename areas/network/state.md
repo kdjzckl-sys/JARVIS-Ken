@@ -5470,3 +5470,6 @@ Nothing sent. sends_ever_by_extro is still 0.
 
 ## 2026-10-21 extro daily pass (18:30 ET)
 - contacts on disk: 566 (+3: boris-poposki, kevin-sherman, thomas-dillmann). Queue: 8 moves / 10 followups. Drafts: 13 (11 new, 2 re-dated) + 5 restated, in connect/drafts/2026-10-21.md. Held: li:thomas-dillmann (Savastano debt), maria-scaminaci (no live channel). S&T sourced split 2 analyst / 1 associate / 0 md. Three NYU placement-list names held out (stale first-job titles). Follow-ups rest on the 10/16 STRL pitch: confirm it happened. Nothing sent.
+
+## 2026-10-23 extro daily pass
+- Contacts +1: matthew-murray (s-and-t, associate, HSBC NY FX; source: HSBC trading-careers page). The queue was stale (dated 10-22): 3 drafts restated, 1 rewritten (john-panin to exchange_feature, send no earlier than 11-19 behind gabe-russell), 4 held (dillmann, fanli-jia, biunno, wilkinson). New drafts: 2, in connect/drafts/2026-10-23.md. Sourcing came in under the 3-5 target: public veins are saturated. Next pass: NY careers/programme pages at foreign banks. Nothing sent.
