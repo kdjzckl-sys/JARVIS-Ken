@@ -1935,3 +1935,31 @@ All 26 are in "contacted" stage. Ranked by 2 x days overdue.
 3. **EFK Group + Brown Harris Stevens NJ** (pipeline integrity, third consecutive sweep flagged) — Both stage fields remain "meeting" in deals.json despite Kenneth's 10-11 close-lost decision. Now 10d since the decision. Fragment: "10-11 CLOSE-LOST: 39d since 09-02 meeting with Randy (Head of AI)... past cold threshold per Kenneth 10-11." Deals.json is the source of truth; board.md counts these two in meeting incorrectly until corrected.
 
 No inbound replies, objections, budget cycles, decision-maker changes, or explicit "not now" in the contacted pool since the 10-18 sweep.
+
+---
+## 2026-10-22 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** (26 with `next_touch` set; top 10 by days overdue, all contacted stage):
+
+**Stale callback tier** (≥6 consecutive sweeps unchanged — decide, not dial):
+1. **Blue Wolf Capital Partners LLC** — 55d overdue (next_touch 2026-08-28). Phone (212) 488-1340. Note fragment: "CFO eight weeks into the seat is the best buying window." No outcome ever logged. Recommend: log cold/no-response or try one email (phone 212-488-1340; no verified email on file).
+2. **Stone-Goff Partners** — 55d overdue. Phone 215-805-7634 / email dave@stonegoff.com. Note: "HIGHEST REACHABILITY ON THE LIST (TIED). True direct dial AND a real published email." Recommend: one email to dave@stonegoff.com or close cold.
+3. **Atlantic Westchester, Inc.** — 55d overdue. Phone (914) 666-2268. No outcome logged. Recommend: last dial or close cold.
+4–10: The Agency Rutherford (53d), O'Neill Logistics (52d), MidCap Advisors LLC (52d, phone 212-722-6547 / email douglas.hendrickson@midcapadvisors.com), CSG Partners LLC (51d), Levitt-Fuirst Associates (51d), Thalle Industries (51d), Clarion Capital Partners (50d). All 7+ weeks no response, no outcome logged.
+
+**Active callbacks (not stale-tier):**
+- **Carollo Management** — 6d overdue (next_touch 2026-10-16). Anthony Carollo 718-366-6636. HPD lapse opener; multi-borough PM firm (Queens/Brooklyn/Bronx/Nassau/Suffolk).
+- **Ed Ryan Real Estate Group** — 30d overdue (next_touch 2026-09-22). Main 631-647-4100 / Paige Ryan entry 631-745-7018. Highest-intent active: fit 44 / intent 45, score 89. No website = pure no-tech account. Navigate to signing DM.
+- **Librett Real Estate Group** — 44d overdue (next_touch 2026-09-08). Steve Librett 914-636-6100. NYS Lead Rental Registry angle (New Rochelle 10801 HQ ZIP; 3,000-unit book under reg). Keel Phase-0 Day 7.
+- **KeyVest LLC** — 44d overdue (next_touch 2026-09-08). Thomas Santoro 732-597-1840 (direct agent line). Long Branch Ord O-16-26 CO angle. Keel Phase-0 Day 7.
+
+**Stale deals** — threshold applied: Contacted >14d = stale; Sourced backlog not tracked (awaiting first touch by design).
+
+246/250 contacted deals are stale. The 14d threshold captures the entire active pool — no change in structural gap since prior sweeps. Cruise auto-sends (6 sent 2026-10-20) are the active working mechanism on this pool. Sourced backlog: 1,157 leads.
+
+**Signal changes (since 2026-10-21 sweep):**
+
+1. **EFK Group** — stage-change logged today (pipeline integrity fix): "CLOSED-LOST: Kenneth decision 2026-10-11 - past cold threshold. 39d since 09-02 meeting. Logged 2026-10-22 (pipeline integrity fix - flagged 3 consecutive sweeps since 10-20)." Now correctly reflected as lost. Kenneth also noted "priority=red (deprioritized per Kenneth 10-22; off the call block, stage stays lost)."
+2. **Brown Harris Stevens NJ - Hoboken** — same fix: "CLOSED-LOST: Kenneth decision 2026-10-11 - past cold threshold. 52d since 08-20 warm convo with Richard Woodhold. Logged 2026-10-22." Kenneth noted "priority=red (deprioritized per Kenneth 10-22; off the call block, stage stays lost)."
+
+Pipeline integrity issue that generated 3 consecutive sweep flags is now resolved. Lost count moves from 1 to 3.
