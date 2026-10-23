@@ -1772,3 +1772,12 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-10-22,Houdini Plumbing Service LLC,routed,,cruise,,dyno,"JARVIS/wiki/raw/agents/dyno/routing-2026-10-22-2051.md | contact=houdinihomeimprovements@gmail.com | fresh: bmw 2026-10-20 NJ plumbing; email site/BBB-published, bmw verified (hand override of provenance gate)"
 2026-10-22,Pipe Fitters Plumbing Heating & Cooling LLC,routed,,cruise,,dyno,"JARVIS/wiki/raw/agents/dyno/routing-2026-10-22-2051.md | contact=info@pipefittersplumbing.com | fresh: bmw 2026-10-20 NJ plumbing; email site/BBB-published, bmw verified (hand override of provenance gate)"
 2026-10-22,"Continental Plumbers, LLC",routed,,cruise,,dyno,"JARVIS/wiki/raw/agents/dyno/routing-2026-10-22-2051.md | contact=continentalplumbers@gmail.com | fresh: bmw 2026-10-20 NJ plumbing; email site/BBB-published, bmw verified (hand override of provenance gate)"
+2026-10-22,"Lanzo Plumbing & Sewer, LLC",drafted,,cruise,,cruise,areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json
+2026-10-22,Dawson Mechanical Contracting LLC,drafted,,cruise,,cruise,areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json
+2026-10-22,"TM Adams, Inc.",drafted,,cruise,,cruise,areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json
+2026-10-22,Above and Beyond Plumbing and Heating LLC,drafted,,cruise,,cruise,areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json
+2026-10-22,Maccabi Plumbing & Heating,drafted,,cruise,,cruise,areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json
+2026-10-22,Flood Watch Plumbing,drafted,,cruise,,cruise,areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json
+2026-10-22,Houdini Plumbing Service LLC,drafted,,cruise,,cruise,areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json
+2026-10-22,Pipe Fitters Plumbing Heating & Cooling LLC,drafted,,cruise,,cruise,areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json
+2026-10-22,"Continental Plumbers, LLC",drafted,,cruise,,cruise,areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json
