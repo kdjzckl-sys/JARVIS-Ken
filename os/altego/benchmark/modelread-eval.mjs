@@ -86,9 +86,10 @@ const cache = new Map();
 if (fs.existsSync(CACHE)) for (const line of fs.readFileSync(CACHE, 'utf8').split('\n')) { if (!line.trim()) continue; try { const o = JSON.parse(line); cache.set(o.h, o.read); } catch (_e) {} }
 const hashOf = ans => crypto.createHash('sha256').update(MODEL + '\u0000' + ans.map(a => a.promptId + '\u0001' + a.text).join('\u0002')).digest('hex');
 let paid = 0, cached = 0, failed = 0, tokensIn = 0, tokensOut = 0;
-async function read(answers) {
+async function read(answers, T) {
   const ans = answers.map((t, i) => ({ promptId: promptIds[i], text: t }));
   const h = hashOf(ans);
+  if (ORACLE) return { archetypes: Object.fromEntries(R.ARCH_IDS.map(id => [id, id === T ? 1 : 0])), shadows: Object.fromEntries(R.SHADOW_IDS.map(id => [id, 0])), evidence: [] };
   if (MOCK) { const r = rng(parseInt(h.slice(0, 8), 16)); const s = ids => Object.fromEntries(ids.map(id => [id, +r().toFixed(3)])); return { archetypes: s(R.ARCH_IDS), shadows: s(R.SHADOW_IDS), evidence: [] }; }
   if (cache.has(h)) { cached++; return cache.get(h); }
   const user = 'Score these answers.\n\n' + ans.map((a, i) => `<answer n="${i + 1}" prompt="${a.promptId}">\n${R.fence(a.text)}\n</answer>`).join('\n\n');
@@ -108,7 +109,7 @@ async function read(answers) {
 }
 const reads = new Array(users.length);
 let next = 0;
-await Promise.all([0, 1, 2].map(async () => { while (next < users.length) { const i = next++; reads[i] = await read(users[i].answers); if ((i + 1) % 50 === 0) process.stdout.write(`\rreads ${i + 1}/${users.length}  paid ${paid} cached ${cached} failed ${failed}   `); } }));
+await Promise.all([0, 1, 2].map(async () => { while (next < users.length) { const i = next++; reads[i] = await read(users[i].answers, users[i].T); if ((i + 1) % 50 === 0) process.stdout.write(`\rreads ${i + 1}/${users.length}  paid ${paid} cached ${cached} failed ${failed}   `); } }));
 console.log(`\nreads done: paid ${paid}, cached ${cached}, failed ${failed}${paid ? `, tokens in/out ${tokensIn}/${tokensOut}` : ''}`);
 
 // Score each user with and without the read, in the real engine.
