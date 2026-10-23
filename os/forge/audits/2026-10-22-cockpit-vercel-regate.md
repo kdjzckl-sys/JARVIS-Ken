@@ -161,3 +161,102 @@ The only `dangerouslySetInnerHTML` in the rendered HTML is Next's built-in not-f
 ## Next pass
 
 After P1-1 and P1-2 land in SETUP.md and P2-1 in `sources.py`: a 15-minute re-check of those three diffs only. Then, after Kenneth's deploy, run the SETUP §5 curl checks against production, plus the two Neon negative tests, and read the `vercel deploy --debug` upload list.
+
+## Re-check 2026-10-22 (fix diffs)
+
+**Verdict for the deploy runbook as written now: SHIP-WITH-FIXES.** Every finding was fixed as specified. Two runbook steps still need a text fix before Kenneth runs them, and both are my remediation's gaps, not ANVIL's. First, the `roles.sql` negative tests tell him to stop on a success the first statement always produces, and its documented recovery (`drop role`) fails. Second, `vercel link` may offer to connect Git with Yes as the default. Neither exposes anything today, because no Neon role and no Vercel project exist. Both are XS. Kenneth's deploy go is still his; this re-check does not give it.
+
+**Scope.** The auto-commit hook folded ANVIL's fixes into `54be1323` together with this audit file, so `git diff` on the path is empty. I diffed `54be1323^..54be1323 -- os/forge/cockpit-vercel` instead: SETUP.md, `store/{roles,schema}.sql`, `exporter/{sources,backstop}.py`, `web/lib/passkey.ts`, and the new `web/.vercelignore` and `tests/test_regate_fixes.py`. No build, no servers, no Vercel, no Neon.
+
+**Re-run by me:**
+
+| Check | Result |
+|---|---|
+| `python -I -B -m unittest discover -s tests -p "test_*.py"` | **63 tests OK** (53 before + 10 new). |
+| Same, with only `-p "test_regate_fixes.py"` | **ERROR**: `ModuleNotFoundError: exporter`. See R-5. |
+| `python -I -B exporter/export_snapshot.py check` | `code: none`, 11,887 bytes, 4,774 markers, 0 hits. Guard clean, so `denylistProblems` is empty on this box. `brief` and `calendar` absent. `git status -- os/forge` is clean afterwards, and no repo `anchors/` dir was created. |
+| P2-1 probe (scratch script, read-only) | `cc_child_state_env()` sets **no** override for the default path spelled as-is, with forward slashes, upper case, a trailing separator, or `x\..`; it keeps the override for a scratch path. 8.3: `GetShortPathNameW(%LOCALAPPDATA%)` returns the long form on this box, so that case is trivially equal. `cc_lane_status(default)` output is **identical** to a direct `cc.py lane status` with no `JARVIS_CC_STATE`: three lanes, `off`, "no ultron audit recorded". |
+
+### Original findings
+
+| ID | Status | Evidence |
+|---|---|---|
+| **P1-1** Git integration ships the repo | **Closed as specified** (residual R-1) | §3 now says never connect Git, deploy only by CLI upload, and confirm under Settings → Git. `.vercelignore` is the allowlist I specified plus `next-env.d.ts`. **Does it miss a build file?** No. Fonts are `next/font/google` (`app/layout.tsx:2`), fetched at build time, with no local font files. `public/` is empty. No import leaves `web/`. The schema JSONs are in `lib/schema/`. Tailwind content globs cover only `app/` and `components/`. `postcss.config.js`, `tailwind.config.ts`, `tsconfig.json` and the lockfile are all listed. **Does it let anything sensitive through?** No. The included dirs hold only source and the two schema files. `.env.development.local`, `.preview-state*`, `.next`, `node_modules`, `tsconfig.tsbuildinfo` and `.vercel/` are all outside it, and `.vercel/` is also in `web/.gitignore`. |
+| **P1-2** console roles in `neon_superuser` | **Closed as specified** (residual R-2) | The roles are created in SQL with `nosuperuser … noinherit`, and the console step and the `revoke neon_superuser` lines are gone. The membership query filters on `m.member`. That is the right direction: PG16 auto-grants `neondb_owner` membership *in* the new roles, and those rows have the cockpit roles as `roleid`, so they correctly don't show. The heartbeats insert has 5 values for 5 columns, so it fails on the grant check, not at parse. |
+| **P2-1** `JARVIS_CC_STATE` override skips anchors | **Closed** | See the probe row above. `resolve()` on both sides plus Windows' case-insensitive `Path` equality handles every spelling I tried. With the override gone, cc on the default path verifies against `os/forge/command-channel/anchors/`, the same as real enforcement, and nothing in the repo is created. A test pins the child env. The stray dirs are still there. My "delete them" is **withdrawn**: `common.state_dir(create=True)` recreates the base dir on every export now that cc runs on the default path, so deleting them buys nothing. |
+| **P3-1** challenge replay comment | **Closed** | The comment now says what the code does. |
+| **P3-2a** cold-email `0 pending` | **Closed** | The queue iterates `LANE_ENUM ∩ CC_LANES`. The `check` passes schema, so omission is legal. The three cc lanes still read 0 from a state dir with no approvals in it. They are `off` and have never queued anything, so 0 is true there. Accepted. |
+| **P3-2b** BALLAST `0/6` with no evidence | **Closed in the exporter**; UI part open, accepted | `known_slots` is a real key in the same dict as `nonneg_held` and `n_nonneg` (`os/self/nonneg.py:203-204`). If the key is missing, `_int(None)` gives null, which is fail-to-null. The `<Stale>` mark on the OS row was not done. That leaves one gap: a week with *partial* coverage shows a low number with no stale mark. P3, backlog. |
+| **P3-3** seq wedge | **Closed as specified; my remediation overclaimed** | The bound landed on both tables. It does **not** stop the wedge, and the new comment "a huge seq cannot wedge the store" is false. The writer can still insert `seq = 9007199254740991`. That value is valid under both the SQL check and the JSON schema. `retain_snapshots` then deletes the real row, and every later real write fails `seq_regression`. The outcome is unchanged and fails red: board stale, box shows down. That stays inside the accepted writer blast radius ("can write a fake snapshot"). What the bound actually buys is a seq the reader holds exactly as a JS number. Fix: correct the comment and add the recovery line in R-4. |
+| **P3-4** guard thinning | **Closed, with a regression** (R-3) | A non-empty `denylistProblems` is no longer "clean", but the check runs *before* `returncode == 2`. See R-3. |
+| **P3-5** suite as deploy step 0 | **Closed** | §3.4 makes it step 0. It is still a runbook step, not an enforced gate, which I accepted as such. |
+| **P3-6** GET logout | **Accepted**, unchanged. | |
+
+### New findings from the fix diffs
+
+#### [R-1] P2: `vercel link` may connect Git by default; the only check is after the fact
+- **Where:** `SETUP.md` §3 step 1 ("When it asks, **do not** connect a Git repository").
+- **What:** `web/` sits inside a git repo with a GitHub remote. Recent Vercel CLI versions offer to connect a detected repository during `link`/project creation, **with Yes as the default**, and `--yes` accepts it silently. I could not verify this against the installed CLI version without touching Vercel. The runbook's Settings → Git check catches it, but only after it has happened. The auto-commit hook pushes all day, and the first push after an accidental connect triggers a Git deployment, which clones the whole Class A repo. That is P1-1 again, one Enter key away.
+- **Fix:** make the control preventive, not detective. Add a step 0 to §3: *GitHub → Settings → Applications → Vercel → Configure → Repository access: "Only select repositories", and `JARVIS-Ken` is NOT selected. Confirm this before `vercel link`.* An accidental Yes then fails to connect. Change step 1 to: *"If it offers to connect a repository, answer **N** (the default is Y). Never pass `--yes` to `link` or `deploy`."* While there, make the first deploy a preview (`vercel deploy --debug`, no `--prod`). Previews have no env vars, so they serve 503 behind Vercel Authentication, and you read the upload list before anything reaches production. Reading the list after `--prod` means it has already gone up.
+- **Effort:** XS.
+
+#### [R-2] P2: the `roles.sql` verify procedure stops on a guaranteed success, and its recovery step fails
+- **Where:** `store/roles.sql` VERIFY 1 and 3; `SETUP.md` §1 step 5.
+- **What:** (a) The first reader statement, `set default_transaction_read_only = off;`, **always succeeds** (`SET`): a session GUC needs no privilege. The text says "every statement must end in permission denied … any success = stop". Read literally, that sends Kenneth into drop-and-recreate forever. In practice it trains him to wave a success through, which is the "close enough, deploy" habit P1-2 exists to kill. The wording traces to my own remediation, which put the SET in the same sentence as the tests. (b) The recovery `drop role cockpit_writer; drop role cockpit_reader;` **fails** once `roles.sql` has committed, with "cannot be dropped because some objects depend on it" (the grants on the database, the schema, both tables and the view). It fails closed: nothing is destroyed. But the runbook gives him no working way out of a failed verify. (c) No exit if a recreate fails again. (d) If console roles exist from the old runbook, `create role` aborts the whole transaction. That fails loudly and correctly, but it is undocumented.
+- **Fix:** In VERIFY 3, as `cockpit_reader`:
+  ```sql
+  set default_transaction_read_only = off;   -- SETUP, expected output: SET
+  insert into cockpit.heartbeats values (1, now(), true, 'none', now());  -- TEST: permission denied for table heartbeats
+  set role neon_superuser;                    -- TEST: permission denied to set role
+  ```
+  Replace the recovery line in VERIFY 1 (and in SETUP §1.5) with:
+  ```sql
+  -- as neondb_owner, connected to neondb:
+  drop owned by cockpit_writer, cockpit_reader;  -- revokes their grants; they own no objects
+  drop role cockpit_writer;
+  drop role cockpit_reader;
+  ```
+  `drop owned by` is safe here. These roles cannot create anything (no CREATE on `public` or `cockpit`), so it only revokes their grants and never touches `neondb_owner`'s objects. Type the two names exactly. Add: *"If verify fails a second time after a recreate, stop and route to ANVIL. Do not deploy."* Add: *"If `cockpit_writer` or `cockpit_reader` already exists from the old console step, delete it in the Neon console first."*
+- **Effort:** XS.
+
+#### [R-3] P3: P3-4's ordering downgrades a real guard block to `guard_unavailable` and drops the escalation
+- **Where:** `exporter/backstop.py:168-173`, `export_snapshot.py` `cmd_run` (escalates only on `backstop_hit`).
+- **What:** If the guard *blocks* (rc 2, a real PII finding) while the denylist also reported a problem, `run_guard` now returns `unavailable`. `scan()` then maps that to `guard_unavailable`, not `backstop_hit`. The push is still refused, so it fails closed. But the bus `escalate` record, the "Class A tried to leave" signal, is never written. Marker hits still escalate, so only the node guard's own findings lose escalation. Latent today: the denylist builds clean on this box.
+- **Fix:** check `blocked` first:
+  ```python
+  if r.returncode == 2:
+      return "blocked", rules
+  if v.get("denylistProblems"):
+      return "unavailable", rules
+  if r.returncode == 0 and v.get("ok") is True:
+      return "clean", rules
+  return "unavailable", rules
+  ```
+  Then add a case to `GuardThinning`: `{"ok": False, "findings": [{"rule": "x"}], "denylistProblems": ["boom"]}` with rc 2 returns `"blocked"`.
+- **Effort:** XS.
+
+#### [R-4] P3: the P3-3 comment claims a guarantee the bound doesn't give
+- **Where:** `store/schema.sql:18`.
+- **Fix:** change the comment to *"keeps seq inside the JSON schema / JS safe-integer range. A writer can still wedge the store at this bound (fails red). Recovery, as owner: `delete from cockpit.snapshots where seq > <real seq>; delete from cockpit.heartbeats where seq > <real seq>;`"*. Put the same recovery line in SETUP's troubleshooting section. Accept the residual; it is inside the writer's ratified blast radius.
+- **Effort:** XS.
+
+#### [R-5] P3: `test_regate_fixes.py` only passes because of import order
+- **Where:** `tests/test_regate_fixes.py:9-10`.
+- **What:** It imports `exporter` without importing `_util`, which is what puts the package on `sys.path`. It passes in the full discover only because modules earlier in alphabetical order import `_util` first. Run alone, it errors. That is loud, not a false green, but the security regression tests should stand on their own.
+- **Fix:** add `import _util  # noqa: F401  (puts the package on sys.path)` before the `exporter` imports.
+- **Effort:** XS.
+
+#### [R-6] P3: the reader and writer passwords are typed in plaintext into the Neon SQL editor
+- **Where:** `store/roles.sql` `create role … password '<generated-…>'`.
+- **What:** The plaintext password goes to Neon inside the statement. Neon's SQL editor keeps a query history, and the statement may be logged. I could not check either against this project without touching Neon. Anyone with Neon console access is already owner, so there is no privilege gain. Low.
+- **Fix (optional):** create both roles with no password in `roles.sql`, then set each one from `psql`, connected as `neondb_owner`, with `\password cockpit_writer`. That sends only a SCRAM verifier, so the plaintext never leaves the box. If Neon refuses a pre-hashed password, keep the current path and delete the history entry.
+- **Effort:** XS.
+
+### Not checked
+- What the installed Vercel CLI actually does on `link` (R-1), and whether it honours `.vercelignore` as an allowlist. Both need the `--debug` run, which is a Vercel action.
+- Whether the Vercel GitHub App currently has access to `JARVIS-Ken`. The `gh` token is an OAuth token, which can't list app installations. Kenneth checks this in GitHub settings, and it is R-1's step 0.
+- Neon SQL editor history and statement logging (R-6), the live negative tests, and `drop owned` behaviour on Neon specifically. All need Neon.
+- How the UI renders a `lanes` approval queue without `cold-email`. No servers this pass. The schema accepts it.
+
+### Next pass
+After R-1 and R-2 land in SETUP.md and `roles.sql`, there is no need to re-gate before Kenneth runs §1 and §3. They are text fixes, and the verify steps they repair are the gate. After Kenneth's deploy: SETUP §5 curl checks, the live negative tests, and the preview `--debug` upload list.
