@@ -1,52 +1,36 @@
----
-output_type: other
-data_freshness: 2026-10-22
----
+# Markets read — 2026-10-23 pre-close
 
-# Markets read — 2026-10-22 post-close
+_As of 15:03 ET._
 
-_As of 17:36 ET._
-
----
-
-**FOMC engine odds** (ZQ futures, run 2026-10-22 17:36 ET; source: cli.py watch --json):
-- **Oct 28 FOMC:** hike 12% / hold 88% / cut 0%; cumulative vs 375-400: higher 12%
-- **Dec 9 FOMC:** hike 82% / hold 18% / cut 0%; cumulative vs 375-400: higher 84% (ZQ futures), SOFR options 95.5% (report_date 2026-10-21) — **11.6pp gap exceeds 10pp flag: instruments disagree at Dec 9**
-- **Jan 27 FOMC:** hike 42% / hold 58% / cut 0%; cumulative vs 375-400: higher 91%
-- **Mar 17 FOMC:** hike 66% / hold 34% / cut 0%; cumulative vs 375-400: higher 97%
+**Fed-meeting odds (fallback snapshot, fomc-dashboard-sigma.vercel.app/fed, generated 2026-10-23 00:52 UTC; engine CLI timed out this run):**
+- Oct 28 FOMC: hike 8.0% / hold 92.0% / cut 0.0% this meeting; cumulative vs 375–400: higher 8.0% (ZQ fed funds futures). Engine reaction-function: hike **84.4%** / hold 15.6% — **76pp ZQ/engine divergence** (widened from 68pp yesterday). No options_check row for Oct window.
+- Dec 9 FOMC (SEP): hike 76.1% / hold 23.9% / cut 0.0%; cumulative higher 78.0% (SOFR-options Dec-16 window: 95.5% — **17.5pp gap, flagged** per spec). Engine: 95.4%.
+- Jan 27 FOMC: hike 31.9% / hold 68.1% / cut 0.0%; cumulative higher 85.0% (SOFR-options Mar-17 window: 90.2% — 5.2pp gap).
+- Mar 17 FOMC (SEP): hike 53.1% / hold 46.9% / cut 0.0%; cumulative higher 93.0% (SOFR-options Jun-16 window: 86.3% — 6.7pp gap).
 
 ---
 
 ## Tape
 
-Two capex signals from opposite ends of the AI buildout chain broke the basket today. META's Q3 free cash flow went negative for the first time since 2012 (−$2.12B; capex $34.9B in the quarter alone, full-year guide raised to $135–145B) — the market bid +3.79% AH on Tuesday's revenue beat, then sold the regular session ~7% when the FCF math landed. Simultaneously, TSLA's $20B capex cut detonated the AI power/grid names: the market repriced a financing ceiling, not a demand ceiling. Nasdaq −2.60% to ~26,009 — its worst single-session drawdown since the Sep 11 CPI shock; S&P −1.21% to ~7,663; Dow −~0.40%. Rates rallied into the risk-off: 2Y −4bps to ~4.72%, 10Y −10bps to ~5.02%; arithmetic: 5.02 − 4.72 = +30bps 2s10s, tightening ~6bps from Tuesday's ~+36bps. That is a bull-flattener — duration bid as the growth read deteriorated, front end pinned because the Oct hold is 88% priced (ZQ futures lock the 2Y). No major after-hours earnings tonight. AMZN/GOOGL/MSFT report Oct 28–29 and are the single capex-confirmation test.
+Oil is driving the pre-close window. WTI +4.0% to $103.42 — catalyst unconfirmed (Reuters blocked this run; Middle East escalation consistent with Brent $109–111 floor from yesterday's close) — together with AT&T -7.2% on earnings are pinning DJIA -1.10% against a Nasdaq that's nearly flat (-0.10%). Risk is offered but not breaking: VIX 20 (+5.1%), not dislocating. Market participants are positioning into a five-day gauntlet — FOMC Oct 28 (ZQ futures 92% hold), GOOGL earnings Oct 28, AMZN earnings Oct 29 — and anyone who wants to be clean heading in is getting there in this power hour. Gold -1.2% to $4,011 is the tell: not a risk-off flight, but real-rate pressure as the 10Y re-probes 5% (4.984%, +3.1bps). UMich final October sentiment 48 (prior 46.3) — improved but sub-50 still signals deeply weak consumer. The MOC imbalance direction is unclear this run, but the selling pressure is concentrated in Dow cyclicals and financials, not broad-based.
 
 ## Moves that matter
 
-- **GEV** $818 (−11.64%): TSLA's $20B capex cut hits GE Vernova directly — named turbine supplier for the AI energy buildout. The direct revenue exposure is modest: TSLA's AI campuses implied ~1.5–2.0 GW of power demand from grid-scale gas turbines; at GEV's ~$200M/GW ASP, that's $300–400M of top-line at risk — a rounding error on a $38B+ annualized revenue base. The market-cap damage came from EBITDA-multiple compression, not lost orders. Pre-selloff GEV was trading at ~21× consensus NTM EBITDA (~$3.0B, 2027E); today's close at $818 ($55.7B market cap) reprices that to ~18.5× (arithmetic: $55.7B / $3.0B = 18.6×). That 2.5-turn compression on $3.0B EBITDA = ~$7.5B fair-value reduction — matching the actual ~$7.4B market-cap loss (68.5M shares × −$108/share). The market didn't price TSLA's turbine orders; it de-rated the AI-cycle premium. Source: GEV Q2 2026 earnings, tradingkey market movers, CNBC, 2026-10-22.
-- **VST** (−9.96%): Vistra follows GEV in the power-generation basket on the same capex-ceiling read-through; no VST-specific news. Source: tradingkey, 2026-10-22.
-- **SPCX** $144.75 (−9.14%): SpaceX-Tesla merger committee formally established; independent director committees on both boards; target announcement H1 2027. Fear is a Musk-forced deal at terms unfavorable to SpaceX minority holders. Source: CNBC, Yahoo Finance, 2026-10-22.
-- **META** ~$648–655 (−~7% regular session): Q3 rev $64.6B (+26%, beat); FCF −$2.12B (first negative since 2012); capex $34.9B in quarter; FY guide $135–145B. New non-voting Class C share announced. Source: CNBC/Investing.com earnings call, 2026-10-22.
-- **NVDA** (−3.60%): Silicon follows the basket on capex-ceiling read-through — hyperscaler FCF compression implies less compute spend, tightening NVDA's near-term demand pipeline. Source: state.md midday read, 2026-10-22 12:30 ET.
-- **UST curve** 2Y ~4.72% (−4bps) / 10Y ~5.02% (−10bps) / 2s10s +30bps (arithmetic: 5.02 − 4.72 = +30bps; tightened ~6bps from Tuesday's ~+36bps): Long end fell 2.5× faster than the front end — duration bid, 2Y held by Oct-hold pricing. Bull-flattener. Source: state.md preclose read, 2026-10-22 15:50 ET.
+- **WTI $103.42 (+3.97%, Yahoo Finance, ~14:54 ET):** Unconfirmed catalyst (blocked Reuters); Middle East escalation most likely, consistent with prior session Brent $109–111. Re-crossing $103 from ~$99–100 at yesterday's close loads the Nov CPI energy component. BLS energy weight ~7% (gasoline ~3.6%); $3–4/bbl persistent elevation ≈ +0.03–0.04pp MoM CPI contribution.
+- **AT&T (T) ~-7.2% (Yahoo Finance, ~15:00 ET):** Earnings-driven (exact catalyst unconfirmed this run — unverified). Primary Dow drag alongside BLK.
+- **LLY $1,265.79 (-3.13%, Yahoo Finance, 15:04 ET):** Watchlist laggard; catalyst unconfirmed — GLP-1 competitor dynamics or portfolio rotation (unverified). -$41 on a $1,307 close is a meaningful draw for the highest-beta pharma name in the book.
+- **BLK $1,117.06 (-1.78%, Yahoo Finance, 15:02 ET):** Rate-repricing pressure as 10Y probes 5% again. No fresh catalyst; consistent with asset-manager/financial selling into higher real rates.
+- **10Y 4.984% / 30Y 5.31% (+3.1bps / +2.0bps, Yahoo Finance, ~15:00 ET):** Mild bear-steepener. 2s10s ≈ +33.4bps (computed: 4.984% − 4.650% = 0.334%; 10Y: Yahoo Finance intraday; 2Y: Treasury.gov par curve Oct 22 close). Day's direction partially reverses yesterday's -10–15bps bull-flattener; curve slowly re-steepening as oil re-loads inflation expectations.
+- **Gold $4,010.80 (-1.22%, Yahoo Finance, ~14:53 ET):** Crossing back through $4,010 in the red. When oil spikes AND gold falls simultaneously, the regime is cost-push inflation input — not geopolitical safe-haven. The market is reading WTI as a CPI fuse, not a flight.
 
 ## AI-infra basket
 
-The basket's worst single session since the Sep 11 CPI shock: GEV −11.64%, VST −9.96%, NVDA −3.60%. The capex-ceiling narrative — flagged Jul 28 when NVDA's $250B OpenAI backstop raised circular-financing questions — now has two concrete datapoints with unit economics attached: META FCF went negative ($−2.12B) on $34.9B quarterly capex, and TSLA cut $20B of AI energy capex that had been modeled into GEV and VST's forward demand curves. The rebuttal is MSFT/AMZN/GOOGL: Azure grew 43% in Q4 FY26 with a confirmed $100B infrastructure commitment (Jul 30 print). If AMZN/GOOGL/MSFT capex guides hold or rise on Oct 28–29, META and TSLA are idiosyncratic (one FCF squeeze, one EV company pivoting) and the demand basin is intact. If even one cuts or guides cautious, the market will price the financing ceiling as a system-level problem — not a company-level one.
+NVDA $211.70 (-0.24%) and GEV $819.23 (-0.99%) are essentially flat — stabilization after GEV's two-session -$107 collapse from TSLA's $20B capex cut (GEV was $925.92 on Oct 21 close, now $819). VST $139.40 (-1.02%). No basket recovery, but no extension of yesterday's carnage either. META announced a non-voting share structure to fund AI expansion today (stock -0.65%, market skeptical; Wells Fargo cut PT post-Q3, citing $250B capex in 2027). GOOGL (Oct 28) and AMZN (Oct 29) capex guides are the next sorting mechanism for the basket — the market needs to know whether hyperscaler spend is accelerating or being deferred à la TSLA.
 
 ## Deals & IPOs
 
-- **SpaceX-Tesla merger committee** formally established; independent director committees on both boards; target announcement H1 2027; SPCX −9.14% on deal-terms risk for minority SpaceX holders. (Yahoo Finance, 2026-10-22)
-- Nothing else material.
+META's non-voting share class is today's structural equity story — a read-through on how hyperscalers plan to finance the $130–250B/year AI capex cycle without diluting control. No major M&A closings confirmed this run. Crown Castle (CCI) +10.3% (catalyst unconfirmed — earnings beat or deal restructuring likely, unverified). Nothing else material in the deal tape this session.
 
 ## The sensitivity
 
-**AMZN capex guide (Oct 29 AH) + GOOGL/MSFT capex guides (Oct 28 AH):**
-
-_Bull case — maintained or raised:_ basket recovery of 5–8%. Today's GEV/VST selloff had two components: (1) the TSLA direct-demand removal (~$300–400M top-line, priced into ~3–4% of the move) and (2) the uncertainty premium on whether hyperscalers follow (~8–9% of the move — the multiple-compression leg from ~21× to ~18.5× NTM EBITDA). Confirmed capex holds remove the uncertainty premium but not the TSLA impact → roughly half of today's −11.64%/−9.96% reverses → ~5–6% in power/grid. Add short-covering in silicon (NVDA −3.6% today on read-through, not fundamental news) and the basket gets to 5–8%.
-
-_Bear case — cut or cautious:_ GEV toward $750, Nasdaq tests 25,500. GEV closed at $818, already having compressed from ~21× to ~18.5× NTM EBITDA. A second leg requires TSLA cut + at least one hyperscaler guide miss, repricing GEV's multiple toward the cycle-uncertain floor (~15–16×). From 18.5× to 15×: another 3.5× × $3.0B EBITDA = ~$10.5B EV compression → ~$153/share → GEV ~$665 on a full reprice. $750 is the realistic partial (one-third of the remaining unwind), a plausible one-session move on AMZN AWS disappointment. Nasdaq: 26,009 × (1 − 0.02) = ~25,489; the 2.0% additional pressure comes from NVDA −2%, MSFT −2%, META extending its regular-session loss another 1–2%. $25,500 is the Jul 28 range where the original circular-financing debate was first digested and stabilized.
-
-Oct 28 is also the FOMC decision (hold 88% priced per ZQ, Oct 28 line above) and GOOGL/MSFT earnings — three simultaneous catalysts in a single trading session. The FOMC risk is asymmetric to the upside: a hold is priced, so a surprise hike (12% odds) would be the tail, not the base.
-
-**Dec 9 hike note:** ZQ futures at 84% vs SOFR options at 95.5% (11.6pp gap, above flag threshold). Each 10pp convergence in ZQ Dec odds toward the options level loads roughly 5–7bps of additional 10Y pressure. Watch for Dec odds catching up through October — that tightening is the silent rate input into the basket heading into earnings week.
+WTI sustained above $100 into the FOMC window → Nov CPI +0.3–0.4% MoM → 10Y to 5.15–5.20% → AI basket -5–8% additional leg. The secondary flip is the Oct 28 FOMC: ZQ futures price 92% hold, but the fallback engine model sees 84.4% hike — 76pp divergence, wider than the 68pp gap from yesterday's midday-2 read. SOFR options for the Dec 9 window (95.5% cumulative higher vs ZQ 78.0%) are the instrument-level confirmation that the futures market is underpricing the tightening cycle at the front. If Warsh surprises on Oct 28, the front end reprices in a single session. If he holds, oil is the only remaining fuse — and it's already lit.
