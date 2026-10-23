@@ -1,0 +1,68 @@
+{
+  "batch_id": "2026-10-22-nj-plumbing-hvac",
+  "messages": [
+    {
+      "lead_slug": "lanzo-plumbing-sewer-llc",
+      "to": "doug@lanzoplumbingandsewer.com",
+      "subject": "When the office closes at five",
+      "body": "Doug,\n\nA water heater fails at 6pm in Hackensack. Your office closes at five. That call goes to the next plumber on the search page, not back to you.\n\nWe've built the after-hours call layer for service shops like yours: it picks up, qualifies the job, and holds the customer until your crew is free.\n\nAre you free Friday at 10 or Saturday at 9?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-plumbing\n\nKenneth\nAuctus Systems & Ops",
+      "template": "after-hours-office-gap"
+    },
+    {
+      "lead_slug": "dawson-mechanical-contracting-llc",
+      "to": "info@dawsonmechanical.com",
+      "subject": "4.85 on 123 HomeAdvisor reviews",
+      "body": "David,\n\n4.85 across 123 HomeAdvisor reviews is a real reputation. Getting it took answering every call, showing up, and following through from the first contact.\n\nAt seven staff in Berkeley Heights, intake still runs through one or two people. When they're occupied, a new call waits or goes to voicemail, and the rating starts working against you.\n\nWe built the back-end that routes and confirms inbound calls automatically so nothing falls through.\n\nCould we talk Friday at 11 or Saturday at 10?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-plumbing\n\nKenneth\nAuctus Systems & Ops",
+      "template": "review-volume-intake"
+    },
+    {
+      "lead_slug": "tm-adams-inc",
+      "to": "office@tmadams.com",
+      "subject": "135 business accounts in Elmwood Park",
+      "body": "Tom,\n\n135 business accounts means there's always a callback in the queue: a seasonal PM call waiting on a window confirmation, a new commercial tenant who expects a fast turnaround, a follow-up that slipped.\n\nOne person can't manage all that intake. We built the scheduling and follow-up layer that routes those calls and sends confirmations automatically.\n\nAny shot at Friday at 2 or Saturday at 11?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-plumbing\n\nKenneth\nAuctus Systems & Ops",
+      "template": "commercial-account-volume"
+    },
+    {
+      "lead_slug": "above-and-beyond-plumbing-and-heating-llc",
+      "to": "aboveandbeyondtowaco@gmail.com",
+      "subject": "24-hour emergency line at Pine Brook",
+      "body": "Matthew,\n\nAbove and Beyond advertises 24-hour emergency service. When someone calls at 10pm about a burst pipe in Pine Brook and nobody picks up, that call goes to the next number on the screen.\n\nWe built the emergency intake layer that captures those calls, screens the job, and confirms a tech without adding overnight coverage.\n\nFriday at 1 or Saturday at 11:30 - could you do either?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-plumbing\n\nKenneth\nAuctus Systems & Ops",
+      "template": "advertised-emergency-gap"
+    },
+    {
+      "lead_slug": "maccabi-plumbing-heating",
+      "to": "Office@MaccabiPlumbing.com",
+      "subject": "One van to four trucks",
+      "body": "Morey,\n\nGoing from one van to four trucks since 2019 changes the intake problem. One crew, one call at a time. Four crews means four job queues, dispatch decisions, and callbacks running at once through whatever system you're using now.\n\nWe built the call routing and dispatch tool that manages that volume without adding an office person.\n\nWhat does Friday at 10:30 look like, or Saturday at 9?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-plumbing\n\nKenneth\nAuctus Systems & Ops",
+      "template": "fleet-growth-dispatch"
+    },
+    {
+      "lead_slug": "flood-watch-plumbing",
+      "to": "floodwatchnj@yahoo.com",
+      "subject": "The 90-second window for emergency calls",
+      "body": "Angel,\n\nWhen someone calls about a flooded basement in Ridgewood, they're already dialing two or three other shops. The first one that answers and says it can have someone there by 4 wins the job.\n\nWe built the call triage system that picks up emergency calls and qualifies the job even when your crew is already out.\n\nAre you free Friday at 9:30 or Saturday at 1?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-plumbing\n\nKenneth\nAuctus Systems & Ops",
+      "template": "emergency-response-window"
+    },
+    {
+      "lead_slug": "houdini-plumbing-service-llc",
+      "to": "houdinihomeimprovements@gmail.com",
+      "subject": "The job calls that go to voicemail",
+      "body": "Vincent,\n\nA 4-person plumbing crew in Middletown stays busy. When a new job call comes in while the crew is working and Ashley's off the clock, it hits voicemail. Most customers don't leave one.\n\nWe built the scheduling tool that handles incoming calls and queues the job without anyone on the line to take it.\n\nCould we do Friday at 3 or Saturday at 10:30?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-plumbing\n\nKenneth\nAuctus Systems & Ops",
+      "template": "scheduler-afterhours-gap"
+    },
+    {
+      "lead_slug": "pipe-fitters-plumbing-heating-cooling-llc",
+      "to": "info@pipefittersplumbing.com",
+      "subject": "Pipe Fitters closes at 4 on weekdays",
+      "body": "Alex,\n\nPipe Fitters closes at four on weekdays and stays closed Sundays. That's about 100 hours a week when someone calling in Kenilworth for a boiler issue or plumbing job goes to voicemail and calls the next shop.\n\nWe built the intake system that takes those after-hours calls, classifies the job, and routes it to your queue for dispatch in the morning.\n\nAre you free Friday at 11:30 or Saturday at 9:30?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-plumbing\n\nKenneth\nAuctus Systems & Ops",
+      "template": "closure-hours-gap"
+    },
+    {
+      "lead_slug": "continental-plumbers-llc",
+      "to": "continentalplumbers@gmail.com",
+      "subject": "Continental's 24/7 emergency line in Union",
+      "body": "Elpidio,\n\nContinental advertises a 24/7 emergency line in Union. At 2am when that call comes in for a burst pipe or a failed sump pump, who takes it - you, your partner, or whoever's phone is on?\n\nWe built the triage system that handles the first call, qualifies the emergency, and confirms who's dispatched without waking up both owners every time.\n\nFriday at 2:30 or Saturday at 11 - does either work?\nhttps://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-plumbing\n\nKenneth\nAuctus Systems & Ops",
+      "template": "emergency-line-ownership"
+    }
+  ]
+}

@@ -134,9 +134,10 @@ const textRows = rows.filter(x => x.on >= 1);
 const acc = (rs, k) => wilson(rs.filter(x => x[k] === x.T).length, rs.length);
 const byOn = {}; for (let on = 0; on <= 8; on++) { const rs = rows.filter(x => x.on === on); byOn[on] = { base: acc(rs, 'base'), model: acc(rs, 'model') }; }
 const report = { meta: { ran: new Date().toISOString(), mock: MOCK, bank: BANKN, model: MODEL, n: users.length, scored: rows.length, paid, cached, failed }, anySignal: { base: acc(sigRows, 'base'), model: acc(sigRows, 'model') }, textSignal: { base: acc(textRows, 'base'), model: acc(textRows, 'model') }, byOn };
-const file = OUT + report.meta.ran.replace(/[:.]/g, '-') + (MOCK ? '-MOCK' : '') + '-bank' + BANKN + '.json';
+report.meta.oracle = ORACLE;
+const file = OUT + report.meta.ran.replace(/[:.]/g, '-') + (ORACLE ? '-ORACLE' : MOCK ? '-MOCK' : '') + '-bank' + BANKN + '.json';
 fs.writeFileSync(file, JSON.stringify(report, null, 1));
-console.log(`${MOCK ? 'MOCK (random scores, plumbing only, numbers mean nothing)' : 'REAL'} bank ${BANKN}, ${rows.length} users scored -> ${file}`);
+console.log(`${ORACLE ? 'ORACLE (a perfect read: the ceiling)' : MOCK ? 'MOCK (random scores, plumbing only, numbers mean nothing)' : 'REAL'} bank ${BANKN}, ${rows.length} users scored -> ${file}`);
 console.log(`  any signal : keyword ${report.anySignal.base.pct}%  ->  keyword + model read ${report.anySignal.model.pct}%  [${report.anySignal.model.lo}-${report.anySignal.model.hi}]`);
 console.log(`  text signal: keyword ${report.textSignal.base.pct}%  ->  keyword + model read ${report.textSignal.model.pct}%`);
 console.log('  by on-type answers (0..8): ' + Object.entries(byOn).map(([k, v]) => `${k}:${v.base.pct}->${v.model.pct}`).join('  '));

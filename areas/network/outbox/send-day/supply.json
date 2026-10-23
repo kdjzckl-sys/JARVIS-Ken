@@ -1,12 +1,12 @@
 {
  "date": "2026-10-22",
- "ready_first_touches": 37,
+ "ready_first_touches": 39,
  "md_gate_held": 15,
- "small_firm_ready": 19,
+ "small_firm_ready": 21,
  "followups_due_drafted": 9,
  "followups_due_undrafted": [],
  "skipped": {
-  "not verified": 18,
+  "not verified": 19,
   "already sent": 11,
   "dead address": 2,
   "blocked_by (one door per firm)": 10,
@@ -29,6 +29,6 @@
   }
  ],
  "short": [
-  "ready first touches 37 < floor 40"
+  "ready first touches 39 < floor 40"
  ]
 }

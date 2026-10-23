@@ -71,3 +71,18 @@ Run: `node os/altego/benchmark/earlystop.mjs 20 2` (bank 1) and `BANK=2 ...` (he
 **The finding that matters more than length:** on language the engine wasn't built around, accuracy falls from 54% to 36% (chance 8.3%), and the written prompts barely move the result. The keyword extractor mostly recognizes its own word lists. Real people write like the held-out bank, so expect real-user accuracy nearer 36% than 54% until proven otherwise. That makes "true" a language problem, not a length problem. Two levers:
 1. **The model read** (built 10-04, `/api/archetype/read`, claude-haiku, ~$0.005 per intake, gated by ultron, OFF while keyless). It reads free text as language, not keywords. Needs Kenneth: `ARCHETYPE_READ_KEY` + a spend cap + one authorized smoke call. Measure it on the held-out bank before it renders anything.
 2. **Fit-check labels** from real finishers (zero so far): the only real truth signal, and the GTM is what produces them.
+
+## Model read: eval built, ceiling measured, real run waiting on a key (2026-10-22)
+
+`os/altego/benchmark/modelread-eval.mjs` runs the production model call (the route's own SYSTEM, TOOL, fence and validate, imported from `server/routes/archetype-read.js`) on held-out bank-2 users, stores each read exactly as the app does (answersSig), and scores every user in the real engine with and without it. Cached per answer set, so nothing is paid twice. Refuses to spend without `ARCHETYPE_READ_KEY` AND `--spend`.
+
+| Mode (bank 2, 540 users) | Keyword only | Keyword + read |
+|---|---|---|
+| `--oracle` (a perfect read: the ceiling) | 37.7% | **89.6%** |
+| `--mock` (random scores: plumbing check) | 37.7% | 29.9% |
+
+So the shipped weight (MODEL_READ_WEIGHT 1.0) is strong enough for a good read to fix real-language accuracy, and strong enough for a bad one to make it worse. Only the real run can say which. **To run it (~$2.70 for 540 reads on Haiku):** create a key in a separate Anthropic workspace with a spend cap (ultron's condition), then:
+
+`$env:ARCHETYPE_READ_KEY="<key>"; node os/altego/benchmark/modelread-eval.mjs --spend`
+
+Decision rule: turn the read on in production only if it beats keyword-only on bank 2 by more than its 95% interval AND doesn't lower the 0-on-type row (people whose text has no signal must not get a confident guess from noise).
