@@ -99,9 +99,15 @@ merge to master, never deploy, never send any email.**
       banner isn't worth it). State is one boolean per user in localStorage only - nothing sent to
       the server, nothing else tracked. tsc clean, smoke gate GO (exit 0; build includes /import,
       /connectors, /company/[id], /terminal all green).
-- [ ] **Contacts export + contact-only import** - a `contacts` export dataset (company, name, role,
-      email, phone, source, verified flags as-is) and import rows that match an existing company by
-      WSO id or name add contacts without creating a company.
+- [x] **Contacts export + contact-only import** - DONE 2026-10-23 (458e68c). `contacts` export
+      dataset (company, name, role, email, phone, source, verified flags, WSO id) on both store
+      backends (local + pg); ExportMenu + /terminal wired. ImportRow carries an optional `wsoId`
+      (aliases: "WSO id", "WSO company id") that resolves directly against the workspace's
+      companies and skips the row if it doesn't match - a WSO id is a claim about an existing
+      company, not raw material for a new one. Name/domain dedupe (already in place) still
+      covers the no-wsoId match-by-name case, so a round-tripped export or a plain name match
+      both add contacts without creating a duplicate company. tsc clean, `npm run check:accounts`
+      all PASS (new WSO-id mapping assertion), smoke gate GO (exit 0).
 - [ ] **Scheduled reply sync (opt-in per connection)** - a toggle on the Gmail/Outlook card that,
       while the server runs, syncs every 6h with jitter; capped, logged, off by default.
 
