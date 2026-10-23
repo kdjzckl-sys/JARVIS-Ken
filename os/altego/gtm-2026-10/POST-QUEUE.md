@@ -4,7 +4,8 @@ Status flow: DRAFT -> APPROVED (Kenneth) -> POSTED (Kenneth, then `/posted --via
 
 | # | Piece | Account | Hook | Via tag | Planned | Status |
 |---|---|---|---|---|---|---|
-| 41 | Zero people started my test | personal | A | kenneth-ep41 | Thu 10-22 | DRAFT |
+| 24 | Intro: who I am + what this account is (POST FIRST, pin) | personal | A | kenneth-ep24 | first, before 41 | DRAFT (areas/content/altego/drafts/2026-10-22-ep24-intro.md) |
+| 41 | Zero people started my test | personal | A | kenneth-ep41 | the day after 24 | DRAFT |
 | 33 | Not Aristotle | personal | A | kenneth-ep33 | Fri 10-23 | DRAFT |
 | 30 | Fed hikes into a slowdown | personal | A | kenneth-ep30 | Sat 10-24 | DRAFT |
 | 36 | LeBron at 41 | personal | A | kenneth-ep36 | Sun 10-25 | DRAFT |
