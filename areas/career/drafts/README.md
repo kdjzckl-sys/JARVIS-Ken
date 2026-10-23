@@ -53,6 +53,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - Coinbase - Sales Intern (score 43, eligible no, closes none) - `areas/career/roles/coinbase-sales-intern-summer-2027.md`
 - BNP Paribas - Open Sophomore Opportunity Summit (score 0, eligible unclear, closes none) - `areas/career/roles/bnp-paribas-open-sophomore-opportunity-summit.md`
 - Citadel Securities - The Trading Invitational (score 0, eligible unclear, closes none) - `areas/career/roles/citadel-securities-trading-invitational.md`
+- Mizuho Americas - 2027 Sophomore Global Markets Summer Analyst Program – New Y (score 0, eligible unclear, closes none) - `areas/career/roles/mizuho-sophomore-global-markets-summer-analyst-2027-ny.md`
 - MUFG - Discover MUFG Global Markets: Summer Intern Program (score 0, eligible unclear, closes none) - `areas/career/roles/mufg-discover-global-markets-sophomore.md`
 - Nomura Holdings, Inc. (Nomura Americas) - Explore Nomura Freshman & Sophomore Program (score 0, eligible unclear, closes none) - `areas/career/roles/nomura-explore-freshman-sophomore.md`
 

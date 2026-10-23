@@ -29,7 +29,7 @@ packet: none
 cv_variant: "FINANCE"
 sourced: 2026-10-15
 applied: ""
-revisit: 2026-10-22
+revisit: 2026-10-24
 ---
 
 # Jefferies - Global Markets Insight Day (sophomore)
@@ -58,3 +58,4 @@ None. Promote only after the five fields are read first-party (open jefferies.co
 - 2026-10-15 - Sourced as a lead from a web search on the empty-gap list (Jefferies had 0 rows on the board). Aggregator only; `unverified`.
 - 2026-10-16 - hunter (OUTCRY insight sweep #3): first-party jefferies.tal.net (62 reqs) has exactly one insight day, 'Class of 2029: Investment Banking Insight Day' (ib-only, not filed). There is no Markets insight day, and the events board shows no active events. Stays unconfirmed/unverified. Kill candidate if nothing posts by 11-15.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=unverified (no location on file).
+- 2026-10-22: Revisit was due today; not re-read this pass. Still unverified with no first-party page. Pushed to 10-24.

@@ -1,9 +1,9 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-10-19
-last_verified: 2026-10-19
-next_pass: 2026-10-20
+last_pass: 2026-10-22
+last_verified: 2026-10-22
+next_pass: 2026-10-23
 board_status: live
 roles_total: 208
 queue_live: 5
@@ -50,6 +50,20 @@ sit outside the split. Whether insight programs are exempt from the paid rule is
 conflict 1). Hybrid is empty. His own fall LinkedIn sends split 3 remote / 11 hybrid / 12 in-person / 19 unstated.
 
 ---
+
+# 0. HUNTER DAILY, 2026-10-22: EVERCORE 11-15 CONFIRMED. TD HAS 6 DAYS. ONE KILL, ONE UNVERIFIED LEAD
+
+- **Re-verified first-party:** TD (Workday CXS, closes 10-28 11:59 PM ET, **6d**). Evercore ISI + SA (Oleeo rendered clean,
+  with no bot wall for the first time since 10-18: "close November 15, 2026", **24d**). Standard Chartered (15/11/2026, **24d**).
+- **Sweep:** 1 net-new: Affirm "Analyst, Early Career (Full Stack)". Read via the Greenhouse API and **KILLED**: full-time, degree
+  completion by Aug 2027. 13 drift lines: 11 MOVED-200 redirects (benign, all live); 2 FAILs (Future Founders 403, Valiant 401)
+  are `watch` bot walls and were not demoted. The Old Mission board was unreachable.
+- **Sourced:** Mizuho "2027 Sophomore Global Markets Summer Analyst Program – New York", from a uConnect demo-domain lead.
+  Mizuho's Americas Workday board has no matching posting, so it's **unverified** with no packet. Re-check 10-23. If it verifies,
+  it's a paid, real-cycle sophomore S&T seat that names his graduation window.
+- **No open role scoring >=70 lacks a packet.** The queue is unchanged: TD / Evercore ISI / Evercore SA / SC / Fox.
+- **Owed and not done:** 4 revisits due today (Thrive 84 watch, Jefferies, Maxim, Citi Career Insights) weren't re-read.
+  Each was pushed with a log line. `cv_route claims` still can't load bin/resume (2nd day), so packet claims are unchecked.
 
 # 0. HUNTER DAILY, 2026-10-21: THREE SENT. TD HAS 7 DAYS. QUEUE REFILLED WITH SC AND FOX
 

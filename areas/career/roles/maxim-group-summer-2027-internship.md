@@ -29,7 +29,7 @@ ats: "pass (2026-10-15) - S&T page, hard checks pass; 13.3% coverage vs a progra
 reviewed: ""
 sourced: 2026-10-15
 applied: ""
-revisit: 2026-10-22
+revisit: 2026-10-29
 ---
 
 # Maxim Group — Summer 2027 Internship (Not Open)
@@ -75,3 +75,4 @@ are available to attend." Cohort dates are TBD, so the cohort line is his to fil
 - 2026-10-15 — ATS run on the attached variant (hard checks PASS, exit 0). **reviewer: OWED.** This pass ran in a worker fork that cannot spawn the fresh-context reviewer; the input bundle (posting + profile + packet + ATS) is at `C:/Users/lionelke/AppData/Local/Temp/claude/C--Users-lionelke-Downloads-JARVIS/70c7671d-b7a7-4d65-affe-722c67e34bed/scratchpad/laneA/review_maxim.md`. `reviewed:` stays blank, so this file is NOT queue-eligible until the reviewer runs and one revision lands.
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Maxim careers API HTTP 200: still "Summer 2027 Internship (Not Open)", "Applications are being accepted through December". Stays watch.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Midtown corporate office).
+- 2026-10-22: Revisit was due today; not re-read this pass (apply URL slug still reads 'not-open'). Pushed to 10-29.

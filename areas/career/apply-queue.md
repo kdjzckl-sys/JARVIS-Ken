@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-10-21 (hunter daily; Citi EI, MS EI and Barclays Fall Insights left the queue as APPLIED 10-20; TD re-read first-party via Workday CXS; Standard Chartered re-read first-party; Evercore x2 bot wall for the third straight day)
+generated: 2026-10-22 (hunter daily; all four dated items re-read first-party; Evercore Oleeo rendered clean for the first time since 10-18, so 11-15 is CONFIRMED, no longer held)
 method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) - order and cap from bin/career/queue_query.py; the undated section is produced by bin/career/undated.py. Insight programs pass bin/career/track_gate.py (S&T-only rule, 2026-10-11) and every role passes bin/career/seat_gate.py (NY-only seat + insight pay exemption, 2026-10-16) before score is read.
 cap: 5
 ---
@@ -28,27 +28,25 @@ Citi Early ID (Markets), Morgan Stanley 2026 Early Insights (S&T) and Barclays F
 They are off the queue; watch the inbox for Citi's interview-prep invite and MS's session confirmation (11-02 / 11-05).
 Barclays' first session is Tue 10-27.
 
-# THE COUNTDOWN - RE-VERIFIED 2026-10-21 (hunter daily)
+# THE COUNTDOWN - RE-VERIFIED 2026-10-22 (hunter daily)
 
-Days are counted from **10-21**. Where a packet's own day count differs, this table wins.
+Days are counted from **10-22**. Where a packet's own day count differs, this table wins.
 
-- **TD** Workday CXS R_1515362 re-read 10-21: `canApply: true`, endDate 2026-10-28, "Application deadline: Wednesday,
-  October 28, 2026 11:59 PM ET." **7 days. Safe evening 10-27. This is the only item inside 14 days.**
-- **Evercore ISI** opp 3260 and **Evercore SA** opp 3220: Oleeo served the "Quick Check Needed" bot wall again on 10-21
-  (third day running; last clean read 10-19 with the stated 11-15 close). The US students page's static HTML no longer
-  carries the date either. A bot check is not a closure, so 11-15 stands, but it has now gone unread for 2 days. **Open
-  opp 3260 in your own browser the next time you're at the desk and confirm the date is still on it.** **25 days.**
-- **Standard Chartered** req 63952 re-read 10-21: "Posting End Date: 15/11/2026", "Sophomore students", fast-track to the
-  2028 NY Summer Internship. **25 days.**
-- **Fox Ad Sales** 2027-01-10 per the role file (not re-read this pass; 81 days out). **81 days.**
+- **TD** Workday CXS R_1515362 re-read 10-22: `canApply: true`, endDate 2026-10-28, "Application deadline: Wednesday,
+  October 28, 2026 11:59 PM ET." **6 days. Safe evening 10-27. This is the only item inside 14 days.**
+- **Evercore ISI** opp 3260 and **Evercore SA** opp 3220: Oleeo rendered clean on 10-22 with no bot wall, and both pages read
+  "Applications open September 9, 2026, and close November 15, 2026" with a Dec 2028-Jun 2029 graduation window. **11-15 is
+  confirmed first-party. 24 days.** The browser check asked for 10-21 is no longer needed.
+- **Standard Chartered** req 63952 re-read 10-22: "Posting End Date: 15/11/2026", "Sophomore students". **24 days.**
+- **Fox Ad Sales** 2027-01-10 per the role file (not re-read this pass). **80 days.**
 
 | # | Role | Stated close, first-party | Last safe evening | Days | Mode | Pay |
 |---|---|---|---|---|---|---|
-| 1 | TD Securities 2027 Invest in Success (Markets) | 10-28 11:59 PM ET (re-read 10-21) | 10-27 | **7** | in-person (NYC) | paid ($30-45/hr stated) |
-| 2 | Evercore ISI 2028 Equities Sales & Trading (New York) | 11-15 (last clean read 10-19; bot wall 10-19/20/21) | 11-14 | **25** | in-person (NYC) | paid ($115k stated) |
-| 3 | Evercore 2028 M&A Summer Analyst, NY Generalist | 11-15 (same bot wall) | 11-14 | **25** | in-person (NYC) | not recorded on the role file |
-| 4 | Standard Chartered Spring Insight Programme 2027 - US | 15/11/2026 (re-read 10-21) | 11-14 | **25** | in-person (NYC, 3 days) | unpaid (insight: exempt) |
-| 5 | Fox Ad Sales Intern, Summer 2027 | 2027-01-10 | 2027-01-09 | **81** | in-person (NYC) | see packet |
+| 1 | TD Securities 2027 Invest in Success (Markets) | 10-28 11:59 PM ET (re-read 10-22) | 10-27 | **6** | in-person (NYC) | paid ($30-45/hr stated) |
+| 2 | Evercore ISI 2028 Equities Sales & Trading (New York) | 11-15 (re-read 10-22) | 11-14 | **24** | in-person (NYC) | paid ($115k stated) |
+| 3 | Evercore 2028 M&A Summer Analyst, NY Generalist | 11-15 (re-read 10-22) | 11-14 | **24** | in-person (NYC) | not recorded on the role file |
+| 4 | Standard Chartered Spring Insight Programme 2027 - US | 15/11/2026 (re-read 10-22) | 11-14 | **24** | in-person (NYC, 3 days) | unpaid (insight: exempt) |
+| 5 | Fox Ad Sales Intern, Summer 2027 | 2027-01-10 | 2027-01-09 | **80** | in-person (NYC) | see packet |
 
 **Order of work this week:** TD by 10-27 (~15 min, essay already built at `Downloads/applications-2026-10/`). Then both
 Evercore applications in one Oleeo sitting (~65 min) before 11-08, and Standard Chartered (~15 min) in the same week.

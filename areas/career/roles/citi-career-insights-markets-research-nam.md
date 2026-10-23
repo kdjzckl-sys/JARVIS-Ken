@@ -26,7 +26,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-15
 applied: ""
-revisit: "2026-10-22"
+revisit: 2026-10-24
 program: insight
 track_class: st
 st_track: "Markets & Research"
@@ -67,3 +67,4 @@ account exists.
   add-on to Early ID, not a queue item. Paid-only rule: unpaid event, Kenneth's call (ROLE-SPEC
   open conflict 1).
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual information session).
+- 2026-10-22: Revisit due today; not re-read. Watch at 58, a virtual info session, so no packet is owed, but its stated close is 10-24 (2 days). Kenneth can register directly from apply_url if he wants it. Revisit set to the close date.

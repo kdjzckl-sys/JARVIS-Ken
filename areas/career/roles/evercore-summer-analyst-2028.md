@@ -27,6 +27,7 @@ cv_variant: "IB"
 ats: "pass (2026-09-12)"
 reviewed: 2026-09-12
 sourced: 2026-09-06
+last_verified: 2026-10-22
 applied: ""
 revisit: ""
 ---
@@ -445,3 +446,4 @@ room the answer it wants.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (req title: 'New York Generalist').
 - 2026-10-19 hunter-daily: opp 3220 returned Evercore's "Quick Check Needed" bot wall to plain HTTP today (not a closure). ISI opp 3260 on the same Oleeo system rendered live with the 11-15 close. Held `open`, 11-15, 27 days. Re-read it in a real browser before submitting.
 - 2026-10-21 (hunter daily): Oleeo opp page returned the 'Quick Check Needed' bot wall to plain HTTP (third day: 10-19/20/21); students page static HTML no longer carries the date. 11-15 stands from the last clean read (10-19). Kenneth to confirm in a real browser.
+- 2026-10-22: Re-verified first-party: Oleeo opp 3220 rendered clean, with no bot wall: 'Applications open September 9, 2026, and close November 15, 2026'; grad window Dec 2028-Jun 2029. 24 days.

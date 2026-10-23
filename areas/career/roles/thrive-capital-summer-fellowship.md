@@ -23,7 +23,7 @@ packet: none
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-09
 applied: ""
-revisit: 2026-10-22
+revisit: 2026-10-24
 ---
 
 # Thrive Capital — Thrive Capital Summer Fellowship
@@ -108,3 +108,4 @@ No ask generated; extro is 23 drafts deep unsent.
 - 2026-10-01 — revisit: **still between cohorts — held at `watch` 84.** `fellows.thrivecap.com` still shows the PRIOR cycle: *"Summer Fellowship 2026"*, *"Application is closed"*, *"Application Deadline, December 1, 2025"*, no apply link. Eligibility unchanged verbatim: *"Current college freshman, sophomore, or junior with US work authorization."* No 2027-cycle date published, so `closes: 2026-12-01` stays `date_confidence: estimated`. `revisit: 2026-10-08`, then weekly — prior close was Dec 1, so the 2027 posting should appear Oct/Nov.
 - 2026-10-08 - fellows.thrivecap.com re-read: still shows the prior cycle ("Application Deadline December 1, 2025"). Summer 2027 cycle not posted. Stays watch, close date stays ESTIMATED.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (In-person, New York office).
+- 2026-10-22: Revisit was due today; not re-read this pass (turn budget spent on the queue re-verification and the Mizuho lead). Close 12-01 is 40 days out. Pushed to 10-24.

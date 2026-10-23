@@ -127,6 +127,8 @@ await new Promise(r => setTimeout(r, 3000));
 const after = { via: await viaRow(), funnel: await funnel1() };
 out.viaBefore = before.via; out.viaAfter = after.via;
 out.funnelDelta = Object.fromEntries(pick.map(k => [k, (after.funnel[k] || 0) - (before.funnel[k] || 0)]));
-out.ok = out.landingCarriedVia && after.via.landed === before.via.landed + 1 && after.via.intake_start === before.via.intake_start + 1 && after.via.intake_complete === before.via.intake_complete + 1;
+// DRY can't move server counts, so it passes on the client side alone: reveal + save gate + every event emitted.
+out.ok = DRY ? (out.reached === 'reveal' && out.saveGate.shown && ['landing_view', 'intake_start', 'intake_complete', 'save_gate_view'].every(n => out.emitted.includes(n)) && !errs.length)
+  : out.landingCarriedVia && after.via.landed === before.via.landed + 1 && after.via.intake_start === before.via.intake_start + 1 && after.via.intake_complete === before.via.intake_complete + 1;
 console.log(JSON.stringify(out, null, 1));
 process.exit(out.ok ? 0 : 3);
