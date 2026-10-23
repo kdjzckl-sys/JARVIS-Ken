@@ -22,7 +22,11 @@ PDFs: `<folder>/Unity-Trendsetters-Charter-Proposal-<A-Ledger|B-Ink|C-Split|D-Gr
     py build_variants.py ink grid   # some
 
 This runs the master `../build.py` pipeline once per variant, with the same gates: zero bottom and right
-overflow, no `.box` overlaps, no over-wide text, exactly 8 pages, and no Type 3 fonts. Fonts are the
+overflow, no `.box` overlaps, no over-wide text, the right page count, and no Type 3 fonts.
+
+C · Split is 7 pages: it drops master slide 6 (governance and application packet), per Kenneth on
+2026-10-23. `DROP` in `build_variants.py` sets that, and the build renumbers C's footers and its
+"slide N" cross-references to match. The master and A, B and D keep all 8. Fonts are the
 master's Instrument Serif and Inter, plus Cormorant (static TTF) and Poppins (static woff2) from
 `../../sponsor-decks/`.
 
