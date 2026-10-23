@@ -31,6 +31,15 @@ Guards on every short goal, in order: hold, then max drives per day, then cooldo
 
 **Kill condition:** 7-day goal-loop spend more than 50% over the $6.81 baseline AND gate-green time flat against the first LIVE week -> uninstall `JARVIS-Goal-Watch` and keep the 02:00 pass. **Kill check: 2026-11-05.** The readout is Class C: `powershell -File bin\loops\goal-watch.ps1 -Report`.
 
+## Addendum: OUTCRY's pull gate for network-outreach (staged, kernel edit)
+OUTCRY (`os/career/proposals/2026-10-22-pull-gates.md`) proposes swapping the network-outreach gate line, so that extro refills only when Kenneth's sending drains the ready buffer:
+```
+gate: cmd `py -3 bin/career/send_day.py --gate --floor 40` exits 0
+```
+- **No goal-watch change is needed.** `goals-lib` `Test-Gate` already runs any `cmd` gate from the repo root. ANVIL timed the gate at 2.3 s, and it read `SHORT: ready first touches 39 < floor 40` (exit 1) at about 18:00 on 10-22. So the first tick after install would drive extro once.
+- **Before the swap, OUTCRY needs one fix:** `--gate` writes `supply.json` and `rewrite-queue.json` on every call, and both are git-tracked. An hourly gate would make the auto-commit hook commit them every hour. Make `--gate` write-free, or move those outputs under `runtime/`.
+- **The swap itself edits `goals/network-outreach.md`, which is kernel-owned.** Kenneth or JARVIS applies it; ANVIL doesn't.
+
 ## What nonstop won't fix (stated before the money, not after)
 
 - **network-outreach:** the bottleneck is Kenneth's sends, not drafts (OUTCRY memory 10-16). LinkedIn stays interactive-only. More drafts are not more conversations.
