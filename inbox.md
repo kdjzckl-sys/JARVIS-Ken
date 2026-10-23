@@ -350,3 +350,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-22 21:20] extro FAILED — API max_turns: max_turns
 [2026-10-22 21:23] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7138)
 [2026-10-22 21:29] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-10-22-pirate-alumni.md (turns=21, cost=$5.3701)
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-23)
+[2026-10-23 11:57] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-21-wishew-40-verify-pass.md (turns=4, cost=$1.0037)
