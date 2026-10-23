@@ -276,17 +276,17 @@ def main():
         short.append(f"{len(fu_missing)} due follow-ups have no draft: {', '.join(fu_missing)}")
     supply["short"] = short
 
+    if a.gate:  # write-free: an hourly gate must not churn git-tracked files (ANVIL, 2026-10-22)
+        print(("SHORT: " + "; ".join(short)) if short else
+              f"GREEN: {len(sendable)} ready first touches (floor {a.floor}), {len(fus)} follow-ups drafted")
+        sys.exit(1 if short else 0)
+
     outdir = OUTBOX / "send-day"
     outdir.mkdir(exist_ok=True)
     (outdir / "supply.json").write_text(json.dumps(supply, indent=1), encoding="utf-8")
     rw = [{"id": r["id"], "to": r["to"], "level": r["level"], "small": r["small"], "why": r["verdict"],
            "subject": r["subject"], "body": r["body"], "src": r["src"]} for r in getattr(collect, "rewrite", [])]
     (outdir / "rewrite-queue.json").write_text(json.dumps(rw, indent=1, ensure_ascii=False), encoding="utf-8")
-
-    if a.gate:
-        print(("SHORT: " + "; ".join(short)) if short else
-              f"GREEN: {len(sendable)} ready first touches (floor {a.floor}), {len(fus)} follow-ups drafted")
-        sys.exit(1 if short else 0)
 
     today = sorted(fus + ready, key=rank)[: a.cap]
     for it in today:
