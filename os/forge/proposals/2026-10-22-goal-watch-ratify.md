@@ -37,7 +37,7 @@ OUTCRY (`os/career/proposals/2026-10-22-pull-gates.md`) proposes swapping the ne
 gate: cmd `py -3 bin/career/send_day.py --gate --floor 40` exits 0
 ```
 - **No goal-watch change is needed.** `goals-lib` `Test-Gate` already runs any `cmd` gate from the repo root. ANVIL timed the gate at 2.3 s, and it read `SHORT: ready first touches 39 < floor 40` (exit 1) at about 18:00 on 10-22. So the first tick after install would drive extro once.
-- **Before the swap, OUTCRY needs one fix:** `--gate` writes `supply.json` and `rewrite-queue.json` on every call, and both are git-tracked. An hourly gate would make the auto-commit hook commit them every hour. Make `--gate` write-free, or move those outputs under `runtime/`.
+- **Fixed by OUTCRY and verified by ANVIL on 10-22:** `--gate` used to write two git-tracked files on every call, which would have caused hourly commit churn. It now computes and exits without writing; both mtimes were unchanged across a run. Current read: GREEN, 40 ready (floor 40), exit 0.
 - **The swap itself edits `goals/network-outreach.md`, which is kernel-owned.** Kenneth or JARVIS applies it; ANVIL doesn't.
 
 ## What nonstop won't fix (stated before the money, not after)
