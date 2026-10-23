@@ -1,62 +1,15 @@
 [
  {
-  "id": "fasten-halberstam-llp",
-  "title": "Fasten Halberstam LLP",
-  "subtitle": "Efroim Fasten \u00b7 Managing Partner (Tax & Consulting)",
+  "id": "lanzo-plumbing-sewer-llc",
+  "title": "Lanzo Plumbing & Sewer, LLC",
+  "subtitle": "Douglas F. Lanzo \u00b7 Owner (NJ Master Plumber 36BI00806900, DCA active)",
   "stage": "sourced",
-  "source": "bmw:2026-10-16-njny-accounting",
-  "fit": 40,
-  "band": "warm",
-  "channels": {
-   "email": "efasten@fhllp.com",
-   "phone": "(212) 751-8337 x101"
-  },
-  "routed_to": [],
-  "drops": [
-   [
-    "cruise",
-    "email-provenance-unstated (no first-party observation claimed)"
-   ]
-  ],
-  "footprint": "OK",
-  "loc": "New York, NY"
- },
- {
-  "id": "watsonrice-llp",
-  "title": "WatsonRice, LLP",
-  "subtitle": "Marcevir Bernardo \u00b7 NY Office Managing Partner",
-  "stage": "sourced",
-  "source": "bmw:2026-10-16-njny-accounting",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
   "fit": 36,
   "band": "cold",
   "channels": {
-   "email": "marcbernardo@watsonrice.com",
-   "phone": "(212) 447-6162",
-   "linkedin": "https://www.linkedin.com/in/marcevir-bernardo-5a939628"
-  },
-  "routed_to": [
-   "apex"
-  ],
-  "drops": [
-   [
-    "cruise",
-    "email-provenance-unstated (no first-party observation claimed)"
-   ]
-  ],
-  "footprint": "OK",
-  "loc": "New York, NY"
- },
- {
-  "id": "mspc-certified-public-accountants-and-advisors-pc",
-  "title": "MSPC Certified Public Accountants and Advisors P.C.",
-  "subtitle": "Jon S. Gagliardi \u00b7 Managing Principal (Executive Committee)",
-  "stage": "sourced",
-  "source": "bmw:2026-10-16-njny-accounting",
-  "fit": 32,
-  "band": "cold",
-  "channels": {
-   "email": "jgagliardi@mspc.cpa",
-   "phone": "908-272-7000 x3710"
+   "email": "doug@lanzoplumbingandsewer.com",
+   "phone": "(201) 488-4383"
   },
   "routed_to": [],
   "drops": [
@@ -66,46 +19,226 @@
    ]
   ],
   "footprint": "OK",
-  "loc": "Cranford, NJ"
+  "loc": "Hackensack, NJ"
  },
  {
-  "id": "ddk-company-llp",
-  "title": "DDK & Company LLP",
-  "subtitle": "Jeffrey S. Feinman \u00b7 Managing Partner",
+  "id": "maccabi-plumbing-heating",
+  "title": "Maccabi Plumbing & Heating",
+  "subtitle": "Morey Katzourin \u00b7 Owner & NJ Master Plumber (36BI01334500 per site; DCA not checked)",
   "stage": "sourced",
-  "source": "bmw:2026-10-16-njny-accounting",
-  "fit": 28,
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "fit": 34,
   "band": "cold",
   "channels": {
-   "email": "jfeinman@ddkcpas.com",
-   "phone": "516.277.9700",
-   "linkedin": "https://www.linkedin.com/in/jeffery-feinman/"
+   "email": "Office@MaccabiPlumbing.com",
+   "phone": "(908) 376-9159"
   },
-  "routed_to": [
-   "cruise"
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
   ],
-  "drops": [],
-  "email_provenance": "Email verified",
   "footprint": "OK",
-  "loc": "Jericho, NY"
+  "loc": "West Orange, NJ"
  },
  {
-  "id": "mayer-rispler-co-pc",
-  "title": "Mayer Rispler & Co., PC",
-  "subtitle": "Michael Friedman \u00b7 Managing Partner",
+  "id": "dawson-mechanical-contracting-llc",
+  "title": "Dawson Mechanical Contracting LLC",
+  "subtitle": "David (Dave) Weinfeldt \u00b7 President (BBB licenses 36BI01177200 / 19HC00018200)",
   "stage": "sourced",
-  "source": "bmw:2026-10-16-njny-accounting",
-  "fit": 28,
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "fit": 38,
   "band": "cold",
   "channels": {
-   "phone": "(718) 852-9200",
-   "linkedin": "https://www.linkedin.com/in/michael-friedman-3369a362"
+   "email": "info@dawsonmechanical.com",
+   "phone": "908-464-4181"
   },
-  "routed_to": [
-   "apex"
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
   ],
-  "drops": [],
   "footprint": "OK",
-  "loc": "Brooklyn, NY"
+  "loc": "Berkeley Heights, NJ"
+ },
+ {
+  "id": "houdini-plumbing-service-llc",
+  "title": "Houdini Plumbing Service LLC",
+  "subtitle": "Vincent Parise \u00b7 Owner (Master Plumber 36BI00939000 per BBB)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "fit": 26,
+  "band": "cold",
+  "channels": {
+   "email": "houdinihomeimprovements@gmail.com",
+   "phone": "732-542-0969"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Middletown, NJ"
+ },
+ {
+  "id": "flood-watch-plumbing",
+  "title": "Flood Watch Plumbing",
+  "subtitle": "Angel L. Cartagena \u00b7 President (Master Plumber 36BI01123800, DCA active)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "fit": 26,
+  "band": "cold",
+  "channels": {
+   "email": "floodwatchnj@yahoo.com",
+   "phone": "(201) 433-1500"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Ridgewood, NJ"
+ },
+ {
+  "id": "william-travisano-plumbing-and-heating-llc",
+  "title": "William Travisano Plumbing and Heating LLC",
+  "subtitle": "William E. Travisano \u00b7 Owner (Master Plumber 36BI01098100, DCA active)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "fit": 26,
+  "band": "cold",
+  "channels": {
+   "email": "services@wtplumbingheating.com",
+   "phone": "(973) 227-9242"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Caldwell, NJ"
+ },
+ {
+  "id": "curcio-plumbing-heating",
+  "title": "Curcio Plumbing & Heating",
+  "subtitle": "Vince (Vincent) Curcio \u00b7 Owner / founder (NJ Plumbing Lic 8900, HVAC 1676 per site)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "fit": 26,
+  "band": "cold",
+  "channels": {
+   "email": "curcioplumbing@gmail.com",
+   "phone": "908.647.9172"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Basking Ridge, NJ"
+ },
+ {
+  "id": "pipe-fitters-plumbing-heating-cooling-llc",
+  "title": "Pipe Fitters Plumbing Heating & Cooling LLC",
+  "subtitle": "Wilbert 'Alex' Blandon \u00b7 President (VP Lina Suarez; BBB licenses 36BI01111100 / 19HC00407400)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "fit": 26,
+  "band": "cold",
+  "channels": {
+   "email": "info@pipefittersplumbing.com",
+   "phone": "908-241-2362"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Kenilworth, NJ"
+ },
+ {
+  "id": "continental-plumbers-llc",
+  "title": "Continental Plumbers, LLC",
+  "subtitle": "Elpidio Figueroa \u00b7 Owner (co-owner Jorge Tavares; Master Plumber 36BI00914200 per BBB)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "fit": 26,
+  "band": "cold",
+  "channels": {
+   "email": "continentalplumbers@gmail.com",
+   "phone": "973-900-0430"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Union, NJ"
+ },
+ {
+  "id": "tm-adams-inc",
+  "title": "TM Adams, Inc.",
+  "subtitle": "Thomas M. Adams \u00b7 Owner (Master Plumber 36BI01323500 + Master HVACR 19HC00306100, DCA active)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "fit": 30,
+  "band": "cold",
+  "channels": {
+   "email": "office@tmadams.com",
+   "phone": "(201) 254-9759"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Elmwood Park, NJ"
+ },
+ {
+  "id": "above-and-beyond-plumbing-and-heating-llc",
+  "title": "Above and Beyond Plumbing and Heating LLC",
+  "subtitle": "Matthew S. Dealaman \u00b7 President (Master Plumber 36BI01324900, DCA active)",
+  "stage": "sourced",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "fit": 30,
+  "band": "cold",
+  "channels": {
+   "email": "aboveandbeyondtowaco@gmail.com",
+   "phone": "(973) 944-8504"
+  },
+  "routed_to": [],
+  "drops": [
+   [
+    "cruise",
+    "email-provenance-unstated (no first-party observation claimed)"
+   ]
+  ],
+  "footprint": "OK",
+  "loc": "Pine Brook, NJ"
  }
 ]

@@ -339,3 +339,35 @@ The regex is anchored and escaped, and it tests `u.host`, so `:8443` is refused.
 1. **Email sign-in flip from native: UNGATED** by fb8c0d7, provided the shipped bundle contains it (grep `www/` for `ae_magic_pending` + `JSON.stringify({ t:` after `cap sync`).
 2. **Ledger:** the 2026-10-02 / 2026-10-03 raw `#access_token` entries and V-1 move to fixed **when a build from fb8c0d7 or later actually ships**, not on merge.
 3. F-1 to F-3 are backlog. F-3 is the one PRISM will hit first, the day in-app email sign-in is expected to work.
+
+---
+
+## 2026-10-22 deploy-tip gate: d028c8c + 4ec7daf
+
+**Routed by:** PRISM (os/altego/routed/2026-10-22-deploy-tip-gate.md), ~17:00 ET. **Gated by:** ANVIL static read of `git show d028c8c:alt-ego-app.html`. The ultron pass dispatched for this stalled at 600s and wrote nothing, so **this is ANVIL's ruling, not a fresh ultron pass**. That is acceptable here because d028c8c touches no auth, payment, secrets or sync code; see the caveat at the end.
+
+**Verified:** `git ls-remote` shows origin/beta/friends-2026-10-05 = d028c8c. 295e907 = ANDROID_APP_LINKS_SETUP.md only (+10/-15).
+
+### Verdict
+**d028c8c (the tip, as a whole, for the next Render deploy, WEB): SHIP.** Two P3s go to backlog; neither blocks. 4ec7daf look-back: F-1, F-2 and F-3 are all CLOSED, with no regression. Native stays out of scope (R4).
+
+### 1. d028c8c W6 early stop: threat model, answered from code
+- **(a) No writes outside ENGINE.KEYS.** VERIFIED. `ENGINE.store` (6857) is raw localStorage JSON get/put/del. Everything the probe path writes goes through `store.put` to a KEYS entry: `commitPhilosophy` -> philProfile (7838); `runScoringPipeline` (8177) -> scoreCard, edtProfile, naming, iconSeed (8143), snapshot (8173) and session via `setState`. The SCORING_FAILED catch branch also goes through `setState`. Every one of those keys is in `KEYS` (6842-6856), so `_probeMargin`'s snapshot of `Object.values(ENGINE.KEYS)` covers all of it. The pipeline makes no fetch, AE event, `state.*` write or module-cache write.
+- **(b) Nothing can be pushed or claimed mid-probe.** VERIFIED. The probe is fully synchronous (no await, no timer), and JS can't interleave with it. The only path to the server is `saveState()` -> `scheduleProfileSync()` (16588), which is a 1500 ms debounced `setTimeout` gated on `_profileReady` + `_authGen`. The probe never calls `saveState`, and the next `saveState` (in `renderPhilLocked`, 11345) runs AFTER the `finally` restore, so any push reads restored state. `requestModelRead` (7975, not awaited) resolves on a later task and can't land between snapshot and restore. The app registers no `storage` event listener, so other tabs don't act on the probe's intermediate writes. A guest claim (`applyProfileToState`) or a sync push can only ever see pre-probe or restored values.
+- **(c) Restore is correct except when it throws.** VERIFIED for the normal path. Keys that were absent are deleted. Values round-trip through JSON.parse/stringify of strings that `store.put` wrote with JSON.stringify, so they come back byte-identical, which matches PRISM's early-stop.mjs 10/10. A throw in `commitPhilosophy` or the pipeline is handled by `finally`. **The gap is P3-1** below.
+- **(d) An early reveal skips no gate.** VERIFIED. "See it now" -> `finishPhilosophy()` (11366) -> `goToShadow()` -> shadow round -> `computeAndReveal()` (11563). That is the exact path a 20-pick run takes: the real pipeline, the incomplete-scoreCard guard and `_aeRevealedThisSession` for intake_complete. `scorePhilosophy` scores answered items over opportunity, so a partial set is a supported input. The server has no philosophy logic at all (`git grep -i phil d028c8c -- server/` only finds the course catalog CSV), so nothing server-side assumes 20 answers.
+- **(e) Resume and shared devices are fine.** VERIFIED. `earlyOffered`/`earlyDeclined` live on `state.phil`, which is in sessionStorage (`saveState`, 10532), and a new run resets it (`state.phil = null`, 10987/11218). If the tab reloads on the locked screen, the resume re-renders the current item and the offer for that checkpoint isn't shown again (`earlyOffered === index`). That costs the user nothing and corrupts nothing. Nothing crosses to a second account.
+
+### Findings
+- **P3-1 restore loop is not failure-isolated** (`_probeMargin`, ~11338, the `saved.forEach` in `finally`). If one `store.put` throws (QuotaExceededError near the ~5 MB localStorage cap), every key after it in KEYS order stays at its probe value: session COMPLETED, snapshot `active:true` built from a partial run, scoreCard. `_earlyStopReady` swallows the error and the test carries on. INFERRED impact: it needs a near-full localStorage, and the real reveal later overwrites all those keys. A user who abandons right after it happens resumes with a COMPLETED session from a partial read. **Fix:** restore each key in its own try/catch, and if a put fails, `store.del` that key; for these keys, absent is safer than a probe value.
+- **P3-2 analytics labels the early stop as a skip** (renderPhilLocked "See it now": `AE.submitStep({ skipped: true, early: n })`). INFERRED, not traced into the AE readout. A funnel that counts `skipped` as drop-off would read every early finisher as a skip. **Fix:** confirm the readout splits on `early`, or give it its own step label.
+- Product note, not a defect: per the commit's own held-out benchmark, 0.6% of users (1.2% on the training bank) get a different result than the full 20 would have given. That's accepted by design.
+
+### 2. 4ec7daf fix-verify (already live on web)
+- **F-1 CLOSED.** VERIFIED. The deep-link payload goes atob -> `Uint8Array.from(bin, c => c.charCodeAt(0))` -> `TextDecoder().decode` -> JSON.parse.
+- **F-2 CLOSED.** VERIFIED. `if (!expectedEmail || <user.email> !== expectedEmail) return false`. The only caller (21666) passes `marker.email`, so a missing address means no session.
+- **F-3 CLOSED in code.** VERIFIED. AndroidManifest `android:host` app.altego.com -> www.alt-ego.org. Still open, and Kenneth's: serve `/.well-known/assetlinks.json` with the release-key SHA-256. Until then the link falls back to the web "Sign in as <email>?" page, which is safe.
+- No regression seen in the +5/-2 app diff.
+
+### Caveat (stated, not buried)
+d028c8c changes intake flow and local scoring state. It touches no auth, token, payment, secret or server code, and the sync/claim surfaces it could have leaked into are unchanged and were gated earlier today (15f17b1/4ae3915/fb8c0d7). If Kenneth wants an independent ultron read anyway, the scope is just (a) and (b) above. Nothing deploys without Kenneth's go.

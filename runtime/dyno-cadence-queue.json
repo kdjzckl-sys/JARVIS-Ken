@@ -13957,37 +13957,6 @@
   "updated": "2026-09-08"
  },
  {
-  "id": "dbd-investment-bank",
-  "title": "DBD Investment Bank",
-  "subtitle": "Iliya P. Zogovic \u00c2\u00b7 Founder and Chief Executive Officer",
-  "stage": "contacted",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-08-27-njny-ib-pe",
-  "priority": "yellow",
-  "qual": {
-   "fit": 44,
-   "intent": 0,
-   "score": 44,
-   "band": "warm",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": true
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "phone": "(914) 912-7594"
-  },
-  "notes": "CARRIED FORWARD UNCHANGED. BEST STRUCTURAL FIT, WEAKEST SIGNAL - ranked accordingly. A 15-person bank already employing TWO Operations Analysts (Emily Richins, Greta Acreman) plus a Director of Growth and Partnerships and a Business Development Analyst has an explicit, staffed, junior-loaded back office - the workflow pain is already visible to management and already being solved with headcount. That is a buying posture. Expanding to four offices on a 15-person base multiplies coordination load without adding senior capacity. HQ: the firm's own site lists 333 Hudson Street, Suite 902, New York NY 10013 as primary, re-confirmed this run; ZoomInfo and PitchBook list White Plains NY, and the firm also publishes 50 Main St, Suite 1000, White Plains NY 10606. Both NY, so the footprint gate holds either way, but confirm which office he sits in before dialing - the published number's 914 area code is Westchester, consistent with White Plains rather than Hudson Street, so expect a routed line. LINKEDIN LEFT BLANK ON PURPOSE: a name collision exists (/in/iliya-zogovic/ and /in/iliya-zogovic-4387b152 both surface as DBD Investment Bank) and neither resolved as canonical. WARM-INTRO NOTE, STRENGTHENED THIS RUN: MD J. Michael Fischer is VP Membership of ACG New Jersey AND Co-Chair of the NJ Corporate Growth Conference and Awards and sits on both the NJ CEO Forum and NJ CFO Forum committees; Kate Santacruz of DBD sits on the ACG New York Forward Committee. ACG NJ is a genuine institutional door into this firm. Zogovic is also a founding member of YPO's NY Liberty chapter. NOTE: dbdinvestmentbank.com/news is a 404; the live path is /insights. \u00c2\u00b7 Signal: DBD announced a strategic expansion with new West Coast and Salt Lake City offices, taking the firm to four locations (New York HQ, White Plains NY, Salt Lake City UT, Los Angeles CA). Follow-on 2026 items on the firm news index: a Jan 13 podcast launch by MD J. Michael Fischer and a Jul 15 press feature. (2026-02-23) \u00c2\u00b7 BMW fit 5 / signal 3 / reach 4 \u00c2\u00b7 New York, NY\n\n9/8/2026- Didnt get a hold of them",
-  "created": "2026-08-28",
-  "updated": "2026-09-08"
- },
- {
   "id": "lmc-lmc-advisors",
   "title": "LMC (LMC Advisors)",
   "subtitle": "Richard Di Palma, CPA \u00c2\u00b7 Partner (Springfield office)",
@@ -15556,34 +15525,6 @@
   "updated": "2026-08-28"
  },
  {
-  "id": "ent-houlihan-lokey",
-  "title": "Houlihan Lokey",
-  "subtitle": "Wall Street OS -- Corporate Finance / sponsor coverage",
-  "stage": "sourced",
-  "acv": 60000,
-  "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
-  "next_touch": "",
-  "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
-  "priority": "yellow",
-  "qual": {
-   "fit": 62,
-   "intent": 0,
-   "score": 62,
-   "band": "warm",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "notes": "PRODUCT: Wall Street OS. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Corporate Finance / sponsor coverage -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: #1 US mid-market M&A by deal count; $2.39B advisory fees | RISK: Mature internal CRM - displacement not gap-fill | MY SIDE: first contract $60-140k/yr, priced against DealCloud multi-team deployment. | THEIR SIDE: #1 in US mid-market M&A by deal count, $2.39B advisory fees. Fee per mandate is large enough that a single incremental mandate pays for a firmwide license many times over. Offsetting risk: a mature internal CRM means this is displacement, and displacement sales are long. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
-  "created": "2026-08-27",
-  "updated": "2026-08-28"
- },
- {
   "id": "ent-jefferies",
   "title": "Jefferies",
   "subtitle": "Wall Street OS -- Sector coverage teams",
@@ -15664,34 +15605,6 @@
    "reason": ""
   },
   "notes": "PRODUCT: Wall Street OS. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Investment banking (KBW / Miller Buckfire) -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Mid-market coverage; acquisitive itself | RISK: none recorded | MY SIDE: first contract $40-120k/yr, priced against DealCloud team deployment ($50-150k) at one coverage group. | THEIR SIDE: Coverage bankers are paid on mandates won. Surfacing private targets ahead of a competing pitch converts directly into mandate share. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
-  "created": "2026-08-27",
-  "updated": "2026-08-28"
- },
- {
-  "id": "ent-piper-sandler",
-  "title": "Piper Sandler",
-  "subtitle": "Wall Street OS -- Healthcare / FIG coverage",
-  "stage": "sourced",
-  "acv": 40000,
-  "next_action": "Identify decision-maker (BMW verify gate: name + direct phone)",
-  "next_touch": "",
-  "source": "enterprise:2026-08-27-fortune-propsignal-wsos",
-  "priority": "yellow",
-  "qual": {
-   "fit": 56,
-   "intent": 0,
-   "score": 56,
-   "band": "warm",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "notes": "PRODUCT: Wall Street OS. | Fortune 1000 tier (rank UNVERIFIED -- verify before outreach). | ENTRY POINT: Healthcare / FIG coverage -- sell to the business unit, not the company. A departmental buy stays under the threshold that triggers corporate procurement and the SOC 2 security review. | FIT: Deal-count heavy mid-market native | RISK: Small IT budget per team | MY SIDE: first contract $40-120k/yr, priced against DealCloud team deployment ($50-150k) at one coverage group. | THEIR SIDE: Coverage bankers are paid on mandates won. Surfacing private targets ahead of a competing pitch converts directly into mandate share. | READINESS GATE: not sellable until PropSignal P0-1/P0-2 (auth + RLS) close and the Wall Street OS cross-layer join fires; SOC 2 Type 2 is a contract prerequisite at most F500/F1000 procurement. | src: 2026 Fortune 500 (pub 2026-07-28) + areas/auctus/enterprise-targets/fortune-target-list.md",
   "created": "2026-08-27",
   "updated": "2026-08-28"
  },
@@ -17847,37 +17760,6 @@
   "updated": "2026-09-20"
  },
  {
-  "id": "one-rock-capital-partners",
-  "title": "One Rock Capital Partners",
-  "subtitle": "Tony Lee \u00b7 Co-Founder & Managing Partner",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-09-17-njny-ib-pe",
-  "priority": null,
-  "qual": {
-   "fit": 48,
-   "intent": 0,
-   "score": 48,
-   "band": "warm",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "phone": "212-605-6000"
-  },
-  "notes": "Strongest ops-hire cadence of any lead in this batch \u2014 near-monthly operating-partner additions through 2026. No personal LinkedIn found for Tony Lee on firm bio page (checked two URL patterns); left blank rather than guessed. \u00b7 Signal: Expanded its dedicated Operating Partner team with the addition of Ross Bushnell \u2014 the firm has added at least 5 named operating partners across 2026 (Bushnell, Iggy Javellana, Christine McClure, Andrew Shackett, Phil Gaudreau), a direct match to the ops-hire signal this pitch targets (2026-08-06) \u00b7 src: https://www.onerock.com/news/ \u00b7 BMW fit 5 / signal 5 / reach 4 \u00b7 New York, NY",
-  "created": "2026-09-20",
-  "updated": "2026-09-20"
- },
- {
   "id": "sentinel-capital-partners",
   "title": "Sentinel Capital Partners",
   "subtitle": "David S. Lobel \u00b7 Founder & Managing Partner",
@@ -18689,8 +18571,8 @@
   "subtitle": "Howard L. Mandel \u00b7 President",
   "stage": "contacted",
   "acv": null,
-  "next_action": "CALL: Howard Mandel (718) 788-7900 -- HPD lapse opener; 90 buildings 16 expired over 1yr; MDL s.325 rent-recovery bar. HPD WINDOW CLOSES ~2026-10-20 (5 days)",
-  "next_touch": "2026-10-16",
+  "next_action": "CALL: Howard Mandel (718) 788-7900 -- MDL s.325 compliance angle. Email sent 10-19 (howard@tkrmgmt.com). HPD urgency window expired 10-20; rent-recovery bar still live.",
+  "next_touch": "2026-10-23",
   "source": "bmw:2026-09-29-nyc-residential-pm",
   "priority": "yellow",
   "qual": {
@@ -18710,9 +18592,9 @@
   "channels": {
    "phone": "(718) 788-7900"
   },
-  "notes": "9920 4th Ave, Brooklyn 11209. President per Habitat management roundtable. NY DOS corporate broker licence for TKR Property Services is in his name. Second office line (718) 788-7880. A search snippet names Marc Kurs as President (unconfirmed); HPD contact Jordan Kurs may be family. Stack: Concierge Plus portal + ClickPay. Generic info@tkrmgmt.com. (no DM email found) \u00b7 Signal: NYC HPD: the firm is managing agent of record on 90 buildings; 13 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (16 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 3178 NOSTRAND AVENUE, Brooklyn NY 11229 (reg 365550, ended 2025-09-01); 53 BOERUM PLACE, Brooklyn NY 11201 (reg 378887, ended 2025-09-01). (2025-09-01) \u00b7 BMW fit 5 / signal 5 / reach 3 \u00b7 Brooklyn, NY | 10-06: Top HPD PM call priority. 90 buildings, 16 expired >1yr under MDL. Call tomorrow. Fit 46 warm. \u00b7 10-08 DISPATCH: 1d overdue. Call Howard Mandel (718) 788-7900 \u2014 HPD lapse opener (90 bldgs, 16 expired >1yr). \n\nEmail: howard@tkrmgmt.com 1 touch point 10/19",
+  "notes": "9920 4th Ave, Brooklyn 11209. President per Habitat management roundtable. NY DOS corporate broker licence for TKR Property Services is in his name. Second office line (718) 788-7880. A search snippet names Marc Kurs as President (unconfirmed); HPD contact Jordan Kurs may be family. Stack: Concierge Plus portal + ClickPay. Generic info@tkrmgmt.com. (no DM email found) \u00b7 Signal: NYC HPD: the firm is managing agent of record on 90 buildings; 13 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to 2025-09-01) and was not renewed (16 expired >1yr in total). Under MDL s.325 an unregistered building cannot recover rent in a nonpayment case until it re-registers. Examples: 3178 NOSTRAND AVENUE, Brooklyn NY 11229 (reg 365550, ended 2025-09-01); 53 BOERUM PLACE, Brooklyn NY 11201 (reg 378887, ended 2025-09-01). (2025-09-01) \u00b7 BMW fit 5 / signal 5 / reach 3 \u00b7 Brooklyn, NY | 10-06: Top HPD PM call priority. 90 buildings, 16 expired >1yr under MDL. Call tomorrow. Fit 46 warm. \u00b7 10-08 DISPATCH: 1d overdue. Call Howard Mandel (718) 788-7900 \u2014 HPD lapse opener (90 bldgs, 16 expired >1yr). \n\nEmail: howard@tkrmgmt.com 1 touch point 10/19 \u00b7 10-20 HPD urgency window expired. MDL angle permanent.",
   "created": "2026-09-29",
-  "updated": "2026-10-19"
+  "updated": "2026-10-20"
  },
  {
   "id": "harlem-property-management",
@@ -19734,37 +19616,6 @@
    "phone": "212-235-0203"
   },
   "notes": "DM corroborated: stellapoint.com/team + PEI profile + PrivateFundsCFO. Phone is ADV Item 1-F; firm site lists 212-235-0200. 444 Madison Ave 25th Fl. No ops seat. (no email found) \u00b7 Signal: Equity partnership with TRX Services 2026-03-31; portfolio co TotalMed named Tammy Browning CEO (posted 2026-09-28) (2026-03-31) \u00b7 BMW fit 4 / signal 3 / reach 4 \u00b7 New York, NY",
-  "created": "2026-10-08",
-  "updated": "2026-10-08"
- },
- {
-  "id": "staple-street-capital",
-  "title": "Staple Street Capital",
-  "subtitle": "Steve Burgermeister \u00b7 Chief Financial Officer",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-08-njny-ib-pe",
-  "priority": null,
-  "qual": {
-   "fit": 38,
-   "intent": 0,
-   "score": 38,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "phone": "212-613-3100"
-  },
-  "notes": "DM corroborated: staplestreetcapital.com/team + Mergr. Ops bench exists (Mike Boswell, Operations - Principal; single-source) - he is the more precise buyer if confirmed. 1290 Ave of the Americas 10th Fl. Signal date from a Middle Market sidebar (page 403'd). (no email found) \u00b7 Signal: Portfolio co Ivy Technology acquired ISP Tek Services from Close the Loop 2026-05-26 (Ivy's second add-on after PureWrx, Oct 2025) (2026-05-26) \u00b7 BMW fit 4 / signal 3 / reach 4 \u00b7 New York, NY",
   "created": "2026-10-08",
   "updated": "2026-10-08"
  },
@@ -21350,199 +21201,6 @@
   "updated": "2026-10-19"
  },
  {
-  "id": "prelude-growth-partners",
-  "title": "Prelude Growth Partners",
-  "subtitle": "Neda Daneshzadeh \u00b7 Co-Founder & Managing Partner",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-17-njny-vc-startups",
-  "priority": null,
-  "qual": {
-   "fit": 24,
-   "intent": 0,
-   "score": 24,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "phone": "917-409-0120"
-  },
-  "notes": "FIRM-SIDE lead: buys little itself, so the pitch is a path into the consumer portfolio, not a build for the firm. The phone is the firm line on Form ADV filed 2026-03-31 (Item 1.F), re-verified 2026-10-17; 515 Madison Ave Ste 1912. DM is corroborated by the first-party people page plus Pulse2 and NOSH Impact 50, both quoting her as Co-Founder & MP. NO operating/platform partner seat exists: the closest is Jess Weber, Head of Talent, who is outside the title family. The 7 operating advisors are sitting CEOs elsewhere and are not buyers. The alternate DM is Co-MP Alicia Sontag. The only email seen is the generic info@preludegrowth.com, so the field is left blank; bosch owns the DM channel gap. No personal LinkedIn was found. Last week's near-miss (2026-10-10) is resolved by shipping the MP seat, because the ops seat does not exist. \u00b7 Signal: Riverside Natural Foods (MadeGood) bought back Prelude's stake and returned to full family ownership. This is a portfolio exit that frees capital and the team's attention for the next deployment. (2026-10-12) \u00b7 BMW fit 2 / signal 3 / reach 3 \u00b7 New York, NY",
-  "created": "2026-10-19",
-  "updated": "2026-10-19"
- },
- {
-  "id": "fasten-halberstam-llp",
-  "title": "Fasten Halberstam LLP",
-  "subtitle": "Efroim Fasten \u00b7 Managing Partner (Tax & Consulting)",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-16-njny-accounting",
-  "priority": null,
-  "qual": {
-   "fit": 40,
-   "intent": 0,
-   "score": 40,
-   "band": "warm",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": true
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "efasten@fhllp.com",
-   "phone": "(212) 751-8337 x101"
-  },
-  "notes": "Two sources for the DM: fhllp.com/people + NYC Comptroller Pre-Qualified Auditors list (Active_CPA_List-9.21.26.pdf), which prints Fasten as contact with ext x101 and his email. Co-MP Moti Halberstam (Tax). OPS BUYER: Karolina Musialska, Director of Operations (fhllp.com/people) - ask for her if Fasten screens. 8 offices: 33 Whitehall St Fl 27 NYC (HQ), Brooklyn, Fresh Meadows, Inwood, South Fallsburg NY; Lakewood + Clifton NJ; Boca Raton FL. Independent: no merger/PE hit, site (c) 2026 under own name. No /in/ found for either MP (no bio pages, no LinkedIn links on site) - left for bosch. Hook: 60 staff accountants against 11 managers is a review-bottleneck ratio; prep automation frees manager hours. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 5 / signal 1 / reach 4 \u00b7 New York, NY",
-  "created": "2026-10-19",
-  "updated": "2026-10-19"
- },
- {
-  "id": "watsonrice-llp",
-  "title": "WatsonRice, LLP",
-  "subtitle": "Marcevir Bernardo \u00b7 NY Office Managing Partner",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-16-njny-accounting",
-  "priority": null,
-  "qual": {
-   "fit": 36,
-   "intent": 0,
-   "score": 36,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "marcbernardo@watsonrice.com",
-   "phone": "(212) 447-6162",
-   "linkedin": "https://www.linkedin.com/in/marcevir-bernardo-5a939628"
-  },
-  "notes": "FOOTPRINT JUDGMENT CALL: the NY office (31 W 34th St Ste 7006) runs as its own LLP entity; Firm Managing Partner Ralph B. Bazilio sits in DC (BCA Watson Rice; rbazilio@WatsonRiceDC.com verified; /in/ralph-bazilio-6bb4619 matches name+firm+title - a second same-name profile exists, use this one). Site names no HQ - confirm on the call that the NY LLP books its own work. Bernardo direct dial from watsonrice.com/leadership/; firm main (212) 447-7300 (careers page, not re-checked). His /in/ matches name and firm, no title shown. Comptroller list contact is Arcelie Bernardo. Minority-owned; government + nonprofit single-audit shop on the NYC Comptroller audit panel. Careers page: no open posts. No PE/consolidator. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 5 \u00b7 New York, NY",
-  "created": "2026-10-19",
-  "updated": "2026-10-19"
- },
- {
-  "id": "mspc-certified-public-accountants-and-advisors-pc",
-  "title": "MSPC Certified Public Accountants and Advisors P.C.",
-  "subtitle": "Jon S. Gagliardi \u00b7 Managing Principal (Executive Committee)",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-16-njny-accounting",
-  "priority": null,
-  "qual": {
-   "fit": 32,
-   "intent": 0,
-   "score": 32,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": true
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "jgagliardi@mspc.cpa",
-   "phone": "908-272-7000 x3710"
-  },
-  "notes": "DM corroborated 3 ways: mspc.cpa/meet-the-mspc-team (2026), ROI-NJ 2018-11-01 (named managing principal) + 2023-11-16 (leadership expansion), Moore Global directory. OPS BUYER: Patrick M. Trombetta, COO + Executive Committee, x3595, ptrombetta@mspc.cpa (verified); came up through the employee-benefit-plan audit practice. Email pattern first-initial+last@mspc.cpa confirmed by 9 staff addresses on the team page. Offices: 340 North Ave 3rd Fl Cranford (corporate), 546 Fifth Ave NYC. Moore North America member = network, not ownership; no PE/merger since 2018. CAUTION: sells technology consulting / ERP / managed tech services (no AI offer, no AI team) - qualify for overlap before pitching. Only 2026 news is a Feb 2026 Director of Global Tax hire (outside window); undated Audit Senior posting on iHireAccounting. No /in/ found for either. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 3 \u00b7 Cranford, NJ",
-  "created": "2026-10-19",
-  "updated": "2026-10-19"
- },
- {
-  "id": "ddk-company-llp",
-  "title": "DDK & Company LLP",
-  "subtitle": "Jeffrey S. Feinman \u00b7 Managing Partner",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-16-njny-accounting",
-  "priority": null,
-  "qual": {
-   "fit": 28,
-   "intent": 0,
-   "score": 28,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": true
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "jfeinman@ddkcpas.com",
-   "phone": "516.277.9700",
-   "linkedin": "https://www.linkedin.com/in/jeffery-feinman/"
-  },
-  "notes": "/in/ URL is linked from his own firm bio (ddkcpas.com/staff-member/jeffrey-s-feinman/) - slug spells 'jeffery'. Email verified on the same bio; pattern first-initial+last@ddkcpas.com confirmed by a 2nd real address (dneidle@ddkcpas.com, Comptroller list). Second office 1 Penn Plaza NYC, 212.997.0600. Raj Katyal, Director of IT Operations; Ellen Mege, Finance Operations Manager. Morison + DFK network member = not ownership; no merger/PE. OBJECTION RISK: sister brand DDKinfotech sells managed IT/cyber (not AI) - pitch AI in DDK's own tax production, not infrastructure. Blog live with 2026-10-12 posts. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 4 \u00b7 Jericho, NY",
-  "created": "2026-10-19",
-  "updated": "2026-10-19"
- },
- {
-  "id": "mayer-rispler-co-pc",
-  "title": "Mayer Rispler & Co., PC",
-  "subtitle": "Michael Friedman \u00b7 Managing Partner",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-16-njny-accounting",
-  "priority": null,
-  "qual": {
-   "fit": 28,
-   "intent": 0,
-   "score": 28,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "phone": "(718) 852-9200",
-   "linkedin": "https://www.linkedin.com/in/michael-friedman-3369a362"
-  },
-  "notes": "Firm bio says Friedman 'manages all facets of the Firm and supervises its ongoing operations' (risplercpa.com/friedman.php). /in/ headline reads 'PARTNER CPA FIRM - MAYER RISPLER & COMPANY' (name+firm match); a same-name duplicate exists at /in/michael-friedman-40128b63 - do NOT use that one. Main line on site + Comptroller list. Partner Joseph Schwartz, josephs@risplercpa.com (verified, single example - no pattern). 18 Heyward St Brooklyn HQ + Lakewood NJ office. BDO Alliance = referral network, not ownership; independent. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 4 \u00b7 Brooklyn, NY",
-  "created": "2026-10-19",
-  "updated": "2026-10-19"
- },
- {
   "id": "rogoff-company-pc",
   "title": "Rogoff & Company, P.C.",
   "subtitle": "Abdellatif E. Elmaghrabi \u00b7 Managing Partner",
@@ -21603,5 +21261,760 @@
   "notes": "Two sources: dkscpa.com/the-firm (MP since 2000) + Staten Island Chamber listing (web.sichamber.com) naming him as contact. Partner Nicole Bulcroft, nbulcroft@dkscpa.com (verified, Comptroller list); Administrative Manager Elizabeth Carbonaro is the gatekeeper. 1675 Richmond Rd. On the NYC Comptroller audit panel. No deals/PE. Site links only the company LinkedIn page - no /in/. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 2 / signal 1 / reach 3 \u00b7 Staten Island, NY",
   "created": "2026-10-19",
   "updated": "2026-10-19"
+ },
+ {
+  "id": "rln-us-llp",
+  "title": "RLN US, LLP",
+  "subtitle": "Aferdita Nezaj \u00b7 Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-21-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 38,
+   "intent": 0,
+   "score": 38,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(212) 548-6210"
+  },
+  "notes": "DM corroborated 2 sources (rlnus.com/team + Accounting Today quote). No DM email or personal LinkedIn found \u2014 shipped blank, bosch to enrich. Firm lists 'AI strategy and implementation' as a client service line (service-menu claim, not an internal transformation function \u2014 fit docked to 4). Revenue band estimated from headcount at NYC billing rates, no published figure. \u00b7 Signal: Acquired Sternbach & Rose CPAs (Valhalla NY) effective Sept 1 2026; cofounder Ellen Rose retiring after transition, tax partner Felecia Sternbach + team joined \u2014 live two-staff two-system integration plus retiring-partner client-book migration (2026-09-01) \u00b7 src: https://www.accountingtoday.com/news/rln-us-acquires-sternbach-rose \u00b7 BMW fit 4 / signal 5 / reach 2 \u00b7 New York, NY",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "lanzo-plumbing-sewer-llc",
+  "title": "Lanzo Plumbing & Sewer, LLC",
+  "subtitle": "Douglas F. Lanzo \u00b7 Owner (NJ Master Plumber 36BI00806900, DCA active)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "doug@lanzoplumbingandsewer.com",
+   "phone": "(201) 488-4383"
+  },
+  "notes": "Bergen. Owner 3 sources: BBB + DCA roster + own site. Plumbing/sewer only, no HVAC. GATEKEEPER: an office woman answers (BBB complaint). The owner email is the warm path. Complaints are mostly about service quality; don't quote them. \u00b7 Signal: 3 BBB complaints Aug-Oct 2025 on phone staff and responsiveness ('no response from him'); office hours Mon-Fri 9-5 only (2025-08-26) \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 Hackensack, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "gladiator-services-llc-fka-jd-hodges-plumbing-mechanical",
+  "title": "Gladiator Services LLC (fka JD Hodges Plumbing & Mechanical)",
+  "subtitle": "James D. Hodges II \u00b7 Owner (Master Plumber 36BI01318100 + Master HVACR 19HC00716400, DCA active)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 40,
+   "intent": 0,
+   "score": 40,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(201) 497-3312"
+  },
+  "notes": "Bergen. Owner 3 sources: BBB + DCA + site. Plumbing+HVAC. BBB lists a second number, (201) 248-0952. Reviews name techs Nick, Steve and Luke. No office layer seen. The LinkedIn slug in the site footer was not verified, so it ships blank. (no email found) \u00b7 Signal: Careers page hiring Installer, Senior HVAC Tech, Senior Plumbing Tech and Shop Hand (undated, page (c)2026); rebranded from JD Hodges; 250+ Google reviews at 4.9 \u00b7 src: https://www.gladiatorservicestoday.com/about/careers/ \u00b7 BMW fit 5 / signal 2 / reach 3 \u00b7 Hillsdale, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "maccabi-plumbing-heating",
+  "title": "Maccabi Plumbing & Heating",
+  "subtitle": "Morey Katzourin \u00b7 Owner & NJ Master Plumber (36BI01334500 per site; DCA not checked)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "Office@MaccabiPlumbing.com",
+   "phone": "(908) 376-9159"
+  },
+  "notes": "Essex. Owner 2 sources: site + Jewish Link 2025-07-10 (founded 2019 with 1 van, now 4 trucks). Plumbing only. Site says open 24h Mon-Sat and closed Sunday, so Sunday calls go unanswered (inference). Address conflict: 300 Executive Dr vs 79 Stanford Ave. Office@ inbox suggests some office staff. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 2 / reach 3 \u00b7 West Orange, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "alexander-plumbing-heating-air-conditioning-co-inc",
+  "title": "Alexander Plumbing, Heating & Air Conditioning Co., Inc.",
+  "subtitle": "Ken Alexander \u00b7 Owner (master license unconfirmed)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "609-987-2424"
+  },
+  "notes": "Middlesex. single-source owner (Bradford White contractor finder, about 8 employees). Phone from BestProsInTown, not the shop's own site (none found), and a 609 code for North Brunswick is odd, so confirm it rings the shop. Reviews say the owner gives estimates himself. Listed open 24h. (no email found) \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 2 / reach 3 \u00b7 North Brunswick, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "h-hofmeister-co-inc-plumbing-heating-ac-sewer",
+  "title": "H. Hofmeister & Co. Inc. Plumbing Heating AC Sewer",
+  "subtitle": "Harold Hofmeister III \u00b7 Owner / President (Master Plumber 36BI01062500 + Master HVACR 19HC00257400, DCA active)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(201) 666-1118"
+  },
+  "notes": "Bergen. Owner 3 sources: BBB + DCA + site. Rebrand press release on Barchart, date unread. BBB also lists (201) 666-5600. 360 Google reviews at 4.8. The size estimate may be high. (no email found) \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 2 / reach 3 \u00b7 Westwood, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "rupcoe-plumbing-heating-air-conditioning",
+  "title": "RupCoe Plumbing, Heating & Air Conditioning",
+  "subtitle": "James (Jim) Coyle \u00b7 President (co-founder; VP Thomas Ruperto)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 32,
+   "intent": 0,
+   "score": 32,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "908-226-1616"
+  },
+  "notes": "Middlesex. Owner 2 sources: BBB + Bradford White (15 employees). BBB licenses 36BI00724400 / 19HC00302900; which founder holds them is unconfirmed. HIGH GATEKEEPER: BBB office manager Lisa Boehm, and the site advertises 'Phones Answered 24/7' on 888-888-5555 (not dialable under Tri-State rule). Ruperto email tom@rupcoe.com appears on an apprenticeship listing only, so unverified and not shipped. Careers copy is near-identical to Jeffrey Burke's (template vendor). \u00b7 Signal: Careers page: 'now hiring experienced plumbers and HVAC technicians' (no office role, undated; footer 2026) \u00b7 src: https://www.rupcoeplumbing.com/careers \u00b7 BMW fit 4 / signal 2 / reach 2 \u00b7 South Plainfield, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "dawson-mechanical-contracting-llc",
+  "title": "Dawson Mechanical Contracting LLC",
+  "subtitle": "David (Dave) Weinfeldt \u00b7 President (BBB licenses 36BI01177200 / 19HC00018200)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 38,
+   "intent": 0,
+   "score": 38,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "info@dawsonmechanical.com",
+   "phone": "908-464-4181"
+  },
+  "notes": "Union. Owner 3 sources: BBB + site + Noritz contractor finder (7 employees). Plumbing/HVAC/boiler. Weinfeldt teaches continuing ed for the NJ State League of Master Plumbers, a possible association intro path (not a referral, ships blank). 4.85 on 123 HomeAdvisor reviews. Small enough that the owner probably handles intake (inference). \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 5 / signal 1 / reach 3 \u00b7 Berkeley Heights, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "bobby-van-plumbing-heating-cooling",
+  "title": "Bobby Van Plumbing, Heating & Cooling",
+  "subtitle": "Robert J. Van Vlaanderen Jr. ('Bobby Van') \u00b7 President (Master Plumber 36BI00617400, DCA active)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 28,
+   "intent": 0,
+   "score": 28,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(973) 423-4395"
+  },
+  "notes": "Passaic. Owner 2 sources: BBB + DCA. Best owner-answers evidence on the list: a Birdeye review (undated) says Bobby answered the phone himself. Co-owner Mark is not on the DCA master list. No website, Facebook only. Founded 1980. Phone is BBB-sourced. 2025-26 activity unverified. (no email found) \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 4 \u00b7 Hawthorne, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "allure-plumbing-and-heating-llc",
+  "title": "Allure Plumbing and Heating LLC",
+  "subtitle": "Anthony DiSanti \u00b7 Owner (Master Plumber 36BI01342300, DCA active)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 32,
+   "intent": 0,
+   "score": 32,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(201) 704-8074"
+  },
+  "notes": "Bergen. Owner role single-source (BBB); DCA confirms the license only. The second BBB license (36BI01253700, James P Murphy) shows Deceased on DCA. Site claims 24/7 and same-day, so an answering service is possible. (no email found) \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 3 \u00b7 River Edge, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "jeffrey-burke-plumbing-heating-llc",
+  "title": "Jeffrey Burke Plumbing & Heating, LLC",
+  "subtitle": "Jeffrey Burke \u00b7 Co-Owner (co-owner Justin Burke; BBB licenses 36BI00860800 / 19HC00588700)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "732-469-5186"
+  },
+  "notes": "Somerset. single-source owner (BBB). SIZE UNVERIFIED. GATEKEEPER: BBB business manager Debra Dilollo, and a review praises the 'dispatch representative'. Careers copy matches RupCoe's (template), so confirm the two shops are independent. (no email found) \u00b7 Signal: Careers page live, no specific roles (footer 2026); BBB accredited 12/2023 \u00b7 src: https://jeffburkeplumbing.com/careers/ \u00b7 BMW fit 3 / signal 2 / reach 2 \u00b7 Bound Brook, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "houdini-plumbing-service-llc",
+  "title": "Houdini Plumbing Service LLC",
+  "subtitle": "Vincent Parise \u00b7 Owner (Master Plumber 36BI00939000 per BBB)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "houdinihomeimprovements@gmail.com",
+   "phone": "732-542-0969"
+  },
+  "notes": "Monmouth. single-source owner (BBB). Plumbing only. GATEKEEPER: Ashley handles phone scheduling (BBB contact + review). Three different Gmail addresses across BBB and site, a thin back office (inference). Tech count inferred from reviews (Andrew, George). \u00b7 Signal: Newly BBB accredited 2026-02-24 (reputation spend; no call-handling signal) (2026-02-24) \u00b7 BMW fit 3 / signal 2 / reach 2 \u00b7 Middletown, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "force-plumbing-heating-llc",
+  "title": "Force Plumbing & Heating LLC",
+  "subtitle": "Joseph Zanghi \u00b7 Co-owner (with Ali Zanghi)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "732-850-5720"
+  },
+  "notes": "Monmouth. single-source owner (Patch 2020-10-30; the site names no owners). Site licenses: Master Plumber 12626, HVACR 19HC00331500 (holder unconfirmed). GATEKEEPER: site says every call is answered personally by a team member. (no email found) \u00b7 Signal: Careers page 'now hiring' (no titles, undated) \u00b7 src: https://www.forceplumbingandheating.com/careers \u00b7 BMW fit 3 / signal 2 / reach 2 \u00b7 Hazlet, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "flood-watch-plumbing",
+  "title": "Flood Watch Plumbing",
+  "subtitle": "Angel L. Cartagena \u00b7 President (Master Plumber 36BI01123800, DCA active)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "floodwatchnj@yahoo.com",
+   "phone": "(201) 433-1500"
+  },
+  "notes": "Bergen. Owner 2 sources: BBB + DCA name match (the site names no owner). Plumbing/drain only, no HVAC. Also runs 866-NJ-CLOGS (toll-free, don't dial). \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Ridgewood, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "william-travisano-plumbing-and-heating-llc",
+  "title": "William Travisano Plumbing and Heating LLC",
+  "subtitle": "William E. Travisano \u00b7 Owner (Master Plumber 36BI01098100, DCA active)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "services@wtplumbingheating.com",
+   "phone": "(973) 227-9242"
+  },
+  "notes": "Essex. Owner 2 sources: BBB + DCA (the site names no owner). Thin site, Saturday service. SOLO RISK: no size evidence, so confirm crew size on the call. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Caldwell, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "curcio-plumbing-heating",
+  "title": "Curcio Plumbing & Heating",
+  "subtitle": "Vince (Vincent) Curcio \u00b7 Owner / founder (NJ Plumbing Lic 8900, HVAC 1676 per site)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "curcioplumbing@gmail.com",
+   "phone": "908.647.9172"
+  },
+  "notes": "Somerset. Owner 2 sources: site + Bradford White (16 employees, top of band). Hours Mon-Fri 7:30-4:00 plus weekend emergency only. Site footer 2019; liveness only indirect (aggregator reviews), so confirm before dialing. Alt number (908) 647-9101 on neifund.org. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Basking Ridge, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "pipe-fitters-plumbing-heating-cooling-llc",
+  "title": "Pipe Fitters Plumbing Heating & Cooling LLC",
+  "subtitle": "Wilbert 'Alex' Blandon \u00b7 President (VP Lina Suarez; BBB licenses 36BI01111100 / 19HC00407400)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "info@pipefittersplumbing.com",
+   "phone": "908-241-2362"
+  },
+  "notes": "Union. Owner from BBB plus a review naming Alex as the owner who came out. SIZE UNVERIFIED (President + VP = at least 2). Hours M-F 7-4, Sat 7-2, closed Sunday, an after-hours gap. One undated, ambiguous BBB review about service. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Kenilworth, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "continental-plumbers-llc",
+  "title": "Continental Plumbers, LLC",
+  "subtitle": "Elpidio Figueroa \u00b7 Owner (co-owner Jorge Tavares; Master Plumber 36BI00914200 per BBB)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "continentalplumbers@gmail.com",
+   "phone": "973-900-0430"
+  },
+  "notes": "Union. single-source owner (BBB). SIZE UNVERIFIED (two owners + 'team of licensed plumbers'). Site advertises a 24/7 emergency line; who staffs it is unknown. BBB accredited since 2020-09. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Union, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "master-group-hvac-master-group-heating-cooling-plumbing",
+  "title": "Master Group HVAC (Master Group Heating, Cooling & Plumbing)",
+  "subtitle": "Mohamad Chacha \u00b7 Owner (co-owner Mustafa Chacha; BBB licenses 36BI01363400 / 19HC00089100)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "732-334-3050"
+  },
+  "notes": "Passaic. single-source owner (BBB). SIZE UNVERIFIED. Phone is the site's number; BBB also lists 862-444-9944. Site claims 15+ years, but BBB shows incorporation 2022-03-11. 2 BBB complaints in 3 years. Site mastergroupnj.com. (no email found) \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Clifton, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "tm-adams-inc",
+  "title": "TM Adams, Inc.",
+  "subtitle": "Thomas M. Adams \u00b7 Owner (Master Plumber 36BI01323500 + Master HVACR 19HC00306100, DCA active)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 30,
+   "intent": 0,
+   "score": 30,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "office@tmadams.com",
+   "phone": "(201) 254-9759"
+  },
+  "notes": "Bergen. Owner 3 sources: BBB + DCA + site. GATEKEEPER: BBB office manager Tiffany Galluzzo; BBB alt number (201) 843-6192. Reviews name Tom, Carlos and Brian. 135 business accounts per the site. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 2 \u00b7 Elmwood Park, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "above-and-beyond-plumbing-and-heating-llc",
+  "title": "Above and Beyond Plumbing and Heating LLC",
+  "subtitle": "Matthew S. Dealaman \u00b7 President (Master Plumber 36BI01324900, DCA active)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 30,
+   "intent": 0,
+   "score": 30,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "aboveandbeyondtowaco@gmail.com",
+   "phone": "(973) 944-8504"
+  },
+  "notes": "Morris. Owner 3 sources: BBB + DCA + site. GATEKEEPER: BBB office manager Tiffany Delaman (likely family). Hours 8-5 M-F with 24h emergency scheduling. Started 2017. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 2 \u00b7 Pine Brook, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "margo-plumbing-heating-cooling-inc",
+  "title": "MarGo Plumbing Heating Cooling Inc.",
+  "subtitle": "Goran Vragolic \u00b7 Licensee of record (Master Plumber 36BI01046800 + Master HVACR 19HC00293500, DCA active); BBB names Joseph Vragolic as President",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 24,
+   "intent": 0,
+   "score": 24,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(973) 890-9878"
+  },
+  "notes": "Essex. NAME CONFLICT: DCA licensee Goran Vragolic vs BBB President Joseph Vragolic, likely the same family. Ask for either. GATEKEEPER: BBB office manager Mary Vragolic, and reviews name 'Sue' in the office. Reviews name about 6 techs. (no email found) \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 2 \u00b7 Cedar Grove, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "rylee-home-services",
+  "title": "Rylee Home Services",
+  "subtitle": "William Sowell \u00b7 CEO (BBB licenses 36BI00996500 / 19HC00935900)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 24,
+   "intent": 0,
+   "score": 24,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "848-202-9883"
+  },
+  "notes": "Middlesex. single-source owner (BBB). LLC started 2023-11-21 while Thumbtack says 25 yrs, so this may be a purchase or rebrand. Site says 'family-owned, not private equity'. 820 HomeAdvisor leads suggests paid lead-gen spend (inference: a likely LSA/HomeAdvisor buyer). Confirm the owner before outreach. (no email found) \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 2 \u00b7 Milltown, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "regional-plumbing-and-heating-llc",
+  "title": "Regional Plumbing and Heating, LLC",
+  "subtitle": "Rui Perfeito \u00b7 President (co-owner Jonathan Uzarski; BBB licenses 36BI01278700 / 19HC00919600)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
+  "priority": null,
+  "qual": {
+   "fit": 24,
+   "intent": 0,
+   "score": 24,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "908-768-2400"
+  },
+  "notes": "Union. single-source owner (BBB). SIZE UNVERIFIED ('master plumbers on staff', plural). BBB start 2018-09-24; zero BBB reviews. (no email found) \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 2 \u00b7 Westfield, NJ",
+  "created": "2026-10-21",
+  "updated": "2026-10-21"
  }
 ]
