@@ -1963,3 +1963,6 @@ No inbound replies, objections, budget cycles, decision-maker changes, or explic
 2. **Brown Harris Stevens NJ - Hoboken** — same fix: "CLOSED-LOST: Kenneth decision 2026-10-11 - past cold threshold. 52d since 08-20 warm convo with Richard Woodhold. Logged 2026-10-22." Kenneth noted "priority=red (deprioritized per Kenneth 10-22; off the call block, stage stays lost)."
 
 Pipeline integrity issue that generated 3 consecutive sweep flags is now resolved. Lost count moves from 1 to 3.
+- 2026-10-23 16:10 | [Context from JARVIS/wiki/raw/agents/rolls/2026-10-18-auctus-rollup.md]
+---
+agen | slug: context-from-jarviswikirawagentsrolls2026-10-18
