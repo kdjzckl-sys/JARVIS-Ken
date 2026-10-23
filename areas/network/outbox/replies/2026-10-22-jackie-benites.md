@@ -10,6 +10,8 @@ note: "Confirm her current title on her profile before sending. No contact file 
 
 # Jackie Benites: LinkedIn message after she accepted
 
+## Body
+
 ```
 Hi Jackie, thanks for connecting. I saw you're one of the Seton Hall student mentors, which is how I found you. I'm a sophomore in Mathematical Finance, and I'm trying to understand how the finance side at Prudential connects to PGIM's fixed income desks. Would you be open to a short call on a Monday, Wednesday or Friday? Happy to work around your schedule.
 ```
