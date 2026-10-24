@@ -3,9 +3,10 @@ title: Harness-Induced Belief Divergence
 type: concept
 created: 2026-10-16
 last_updated: 2026-10-16
-sources: [2026-10-16-measuring-harness-induced-belief-divergence-in-multi-step-ll]
+sources: [2026-10-23-interface-induced-trajectory-censoring, 2026-10-16-measuring-harness-induced-belief-divergence-in-multi-step-ll]
 tags: [agent-harnesses, belief-state, agentic-evaluation, multi-step-agents]
 status: stub
+last_updated: 2026-10-23
 ---
 
 # Harness-Induced Belief Divergence
