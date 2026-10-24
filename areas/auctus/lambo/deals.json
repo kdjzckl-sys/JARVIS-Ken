@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-10-22",
+  "updated": "2026-10-24",
   "deals": [
     {
       "id": "bond-new-york",
@@ -43928,6 +43928,440 @@
       "notes": "Union. single-source owner (BBB). SIZE UNVERIFIED ('master plumbers on staff', plural). BBB start 2018-09-24; zero BBB reviews. (no email found) · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 2 · Westfield, NJ",
       "created": "2026-10-21",
       "updated": "2026-10-21"
+    },
+    {
+      "id": "avatar-securities-llc",
+      "title": "Avatar Securities, LLC",
+      "subtitle": "Omar Kathwari · Managing Member / Co-founder",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-23-njny-hedgefund-st",
+      "priority": null,
+      "qual": {
+        "fit": 42,
+        "intent": 0,
+        "score": 42,
+        "band": "warm",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "646-290-7763"
+      },
+      "notes": "Prop BD, 148 Madison Ave 5th Fl NY. Phone = Kathwari's own contact line on FY2025 X-17A-5 (filed 2026-03-02, sec.gov/Archives/edgar/data/1438956/000143895626000002); firm main 212-217-2800. DM 2nd source: Scenic Hudson board bio. Pitch = trade-surveillance / supervisory-review automation under FINRA books-and-records. Settlement date not confirmed (article date used). Kathwari also runs Think Alpha. No email found. · Signal: Nasdaq Phlx $100k fine + censure: failure to supervise a trader; supervisory systems not reasonably designed to detect spoofing/layering (2026-09-07) · BMW fit 4 / signal 5 / reach 4 · New York, NY",
+      "created": "2026-10-24",
+      "updated": "2026-10-24"
+    },
+    {
+      "id": "t3-trading-group-llc",
+      "title": "T3 Trading Group, LLC",
+      "subtitle": "Garret Marquis · Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-23-njny-hedgefund-st",
+      "priority": null,
+      "qual": {
+        "fit": 38,
+        "intent": 0,
+        "score": 38,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "646-346-1700"
+      },
+      "notes": "HQ 88 Pine St 23rd Fl NY; 5 branches incl Millburn + Matawan NJ. DM: CEO signatory on FY2025 X-17A-5 (sec.gov/Archives/edgar/data/1495485/000149548526000002) + ZoomInfo. Crunchbase still shows Sean Hendelman as CEO - SEC filing outranks it. Main line on BrokerCheck + firm site. Regulatory-reporting automation is the pitch. Prop-trading tech may be partly in-house - probe. No email found. · Signal: FINRA AWC $175k fine + censure: failed to publish Rule 606 order-routing reports Apr 2020-Apr 2025 + deficient supervision; also Nasdaq Phlx AWC 2025-02-18 on supervision of potentially manipulative trading (2025-08) · BMW fit 4 / signal 4 / reach 3 · New York, NY",
+      "created": "2026-10-24",
+      "updated": "2026-10-24"
+    },
+    {
+      "id": "samuel-a-ramirez-company-inc",
+      "title": "Samuel A. Ramirez & Company, Inc.",
+      "subtitle": "Samuel A. Ramirez Sr. · Founder, President & CEO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-23-njny-hedgefund-st",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-248-0500"
+      },
+      "notes": "Muni underwriter; MSRB/FINRA books-and-records constrains tooling. NAME COLLISION RESOLVED: Sr. = President & CEO (Business Wire 2024-07-30 + Equilar profile 2026-02-03); Sam Ramirez Jr. = Senior Managing Director here and CEO of affiliate Ramirez Asset Management - ask for Sr. Signal from search summary (PDF 404'd on fetch). CFO Michael J. Kick is X-17A-5 contact at 212-248-3847. ramirezco.com 403s. No email found. · Signal: Book-running lead on NYC Transitional Finance Authority $2.11B future tax secured subordinate bond sale (BofA + Jefferies co-senior); also co-senior on NYC GO priced 2026-08-05 (2026-05-28) · src: https://www.nyc.gov/assets/transitionalfinance/pdf/pr/tfa-pr-05-28-26.pdf · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "created": "2026-10-24",
+      "updated": "2026-10-24"
+    },
+    {
+      "id": "rosenblatt-securities-inc",
+      "title": "Rosenblatt Securities Inc.",
+      "subtitle": "Jourdan Frain · Chief Operating Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-23-njny-hedgefund-st",
+      "priority": null,
+      "qual": {
+        "fit": 36,
+        "intent": 0,
+        "score": 36,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-607-3100"
+      },
+      "notes": "Agency-only execution + research, 40 Wall St 59th Fl NY. DM on rblt.com/about + dated news page (both firm-owned - treat as single-source). Alternates: CEO Joe Gawronski, CCO Charles Roney. COO publicly framing the automation question = opening line. No email found. · Signal: COO interview in Traders Magazine on the agency desk balancing human traders with algorithmic automation (2026-03-17) · BMW fit 4 / signal 3 / reach 3 · New York, NY",
+      "created": "2026-10-24",
+      "updated": "2026-10-24"
+    },
+    {
+      "id": "seaport-global-securities-llc",
+      "title": "Seaport Global Securities LLC",
+      "subtitle": "Michael Meagher · Co-Founder & CEO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-23-njny-hedgefund-st",
+      "priority": null,
+      "qual": {
+        "fit": 30,
+        "intent": 0,
+        "score": 30,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": true
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-616-7700"
+      },
+      "notes": "Multi-product fixed income/distressed/equities BD, 360 Madison Ave NY. DM: seaportglobal.com/our-team + 2020 Business Wire title. Near top of size band; in-house dev not ruled out. Ops buyer likely COO Victor Kurylak or CCO Markus Witthaut (team page). Signal 14 months old. Strategic partner of Blaylock Van (also on this list) - don't pitch both the same week. No email found. · Signal: Seaport Research Partners hired Jonathan Golub (chief equity strategist) + Patrick Palfrey (head of portfolio strategy) (2025-08-05) · BMW fit 3 / signal 3 / reach 3 · New York, NY",
+      "created": "2026-10-24",
+      "updated": "2026-10-24"
+    },
+    {
+      "id": "roosevelt-cross-incorporated",
+      "title": "Roosevelt & Cross, Incorporated",
+      "subtitle": "Charles Stavitski · Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-23-njny-hedgefund-st",
+      "priority": null,
+      "qual": {
+        "fit": 28,
+        "intent": 0,
+        "score": 28,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-344-2500"
+      },
+      "notes": "Old-line NYC muni dealer, 140 Broadway 22nd Fl. single-source DM (firm site). Signal ~11 months old; no 2026 deal news found. New CEO ~1 year in seat. No email found. · Signal: Leadership reset: Stavitski promoted from interim to CEO; Elaine Brennan named President (2024-11-26) · src: https://www.roosevelt-cross.com/roosevelt-cross-gets-new-leadership-team/ · BMW fit 3 / signal 2 / reach 3 · New York, NY",
+      "created": "2026-10-24",
+      "updated": "2026-10-24"
+    },
+    {
+      "id": "blaylock-van-llc",
+      "title": "Blaylock Van, LLC",
+      "subtitle": "Eric Standifer · Founder & CEO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-23-njny-hedgefund-st",
+      "priority": null,
+      "qual": {
+        "fit": 28,
+        "intent": 0,
+        "score": 28,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-715-6600"
+      },
+      "notes": "MBE fixed-income/muni BD, 600 Lexington Ave 3rd Fl NY. DM: CEO signatory on X-17A-5 (sec.gov/Archives/edgar/data/1413391/000141339126000003) + blaylockvan.com/about-us (snippet). Main line from BrokerCheck; X-17A-5 contact Alexander Ciulla at 212-715-6642. Also listed: President Nyagaka Ongeri, COO/CCO Jervis Hough (best ops buyer). Signal month unknown. Confirm it's not a Seaport subsidiary before sequencing. No email found. · Signal: Impact report: first MBE-led joint bookrunner (issued via strategic partner Seaport Global) (2025) · BMW fit 3 / signal 2 / reach 3 · New York, NY",
+      "created": "2026-10-24",
+      "updated": "2026-10-24"
+    },
+    {
+      "id": "seven-points-capital-llc",
+      "title": "Seven Points Capital, LLC",
+      "subtitle": "Michael Mangieri · Managing Partner / Co-founder",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-23-njny-hedgefund-st",
+      "priority": null,
+      "qual": {
+        "fit": 28,
+        "intent": 0,
+        "score": 28,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "646-837-5029"
+      },
+      "notes": "Principal-only prop BD, 150 E 52nd St Ste 3002 NY; clears through outside broker. Phone = Mangieri's own contact line on FY2025 X-17A-5 (sec.gov/Archives/edgar/data/1399880/000139988026000002); firm main 212-760-0760. DM 2nd source: Chat With Traders ep. 184. One podcast listing names a Michael Katz as co-founder - X-17A-5 signatory is Mangieri. No email found. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 4 · New York, NY",
+      "created": "2026-10-24",
+      "updated": "2026-10-24"
+    },
+    {
+      "id": "telsey-advisory-group-llc",
+      "title": "Telsey Advisory Group LLC",
+      "subtitle": "Dana Telsey · Chief Executive Officer",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-23-njny-hedgefund-st",
+      "priority": null,
+      "qual": {
+        "fit": 32,
+        "intent": 0,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-973-9700"
+      },
+      "notes": "Consumer/retail research + execution + IB, 555 Fifth Ave 7th Fl NY. DM: telseygroup.com/contact + Barron's event listing 2026-06-22 (media appearance - not a buying signal). Ops buyer likely Jeff Rairan, Director, Head of Operations (firm site). No email found. · Signal: name-only (no signal) · BMW fit 4 / signal 1 / reach 3 · New York, NY",
+      "created": "2026-10-24",
+      "updated": "2026-10-24"
+    },
+    {
+      "id": "sidoti-company-llc",
+      "title": "Sidoti & Company, LLC",
+      "subtitle": "Peter Sidoti · Founder, Chairman & CEO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-23-njny-hedgefund-st",
+      "priority": null,
+      "qual": {
+        "fit": 26,
+        "intent": 0,
+        "score": 26,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "(212) 297-0001"
+      },
+      "notes": "Independent small/microcap research, 1177 Ave of the Americas 5th Fl NY. single-source DM (sidoti.com/about). Affiliate Sidoti Events ran its Sept 23-24 2026 virtual conference - recurring event, not a buying signal (conference ops = possible angle). No email found. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 3 · New York, NY",
+      "created": "2026-10-24",
+      "updated": "2026-10-24"
+    },
+    {
+      "id": "cjs-securities-inc",
+      "title": "CJS Securities, Inc.",
+      "subtitle": "Bob Labick · President",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-23-njny-hedgefund-st",
+      "priority": null,
+      "qual": {
+        "fit": 26,
+        "intent": 0,
+        "score": 26,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "914-287-7600"
+      },
+      "notes": "Independent research, 50 Main St Ste 325 White Plains NY. single-source DM (cjssecurities.com). Recurring New Ideas conferences (Jan 14 + Jul 9 2026 per issuer releases) - not a buying signal. Smallest firm on list. No email found. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 3 · White Plains, NY",
+      "created": "2026-10-24",
+      "updated": "2026-10-24"
+    },
+    {
+      "id": "gordon-haskett-capital-corporation",
+      "title": "Gordon, Haskett Capital Corporation",
+      "subtitle": "John Argenti · President & Director of Research",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-23-njny-hedgefund-st",
+      "priority": null,
+      "qual": {
+        "fit": 26,
+        "intent": 0,
+        "score": 26,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-883-0600"
+      },
+      "notes": "Independent research, 441 Lexington Ave 10th Fl NY. single-source DM (gordonhaskett.com/team). Site line used; BrokerCheck lists 914-329-0370 as business phone - try that if 212 misses. No email found. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 3 · New York, NY",
+      "created": "2026-10-24",
+      "updated": "2026-10-24"
+    },
+    {
+      "id": "tigress-financial-partners-llc",
+      "title": "Tigress Financial Partners, LLC",
+      "subtitle": "Cynthia DiBartolo · Founder & CEO",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-23-njny-hedgefund-st",
+      "priority": null,
+      "qual": {
+        "fit": 20,
+        "intent": 0,
+        "score": 20,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "212-430-8750"
+      },
+      "notes": "Women-owned BD + RIA, 410 Park Ave 12th Fl NY. DM: CEO signatory on X-17A-5 dated 12-31-2025 (sec.gov/Archives/edgar/data/1497950/000149795026000001) + firm team page/Crunchbase (snippets). One ZoomInfo profile shows tenure ending 2025 - SEC filing still has her signing; confirm on the call. StoneX minority stake (2021). X-17A-5 contact Michael T Marrone 646-930-1906. No email found. · Signal: name-only (no signal) · BMW fit 2 / signal 1 / reach 3 · New York, NY",
+      "created": "2026-10-24",
+      "updated": "2026-10-24"
+    },
+    {
+      "id": "chimera-securities-llc",
+      "title": "Chimera Securities, LLC",
+      "subtitle": "Christopher Grimaldi · Chief Compliance Officer / Managing Partner",
+      "stage": "sourced",
+      "acv": null,
+      "next_action": "Work / contact",
+      "next_touch": "",
+      "source": "bmw:2026-10-23-njny-hedgefund-st",
+      "priority": null,
+      "qual": {
+        "fit": 24,
+        "intent": 0,
+        "score": 24,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": true,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "phone": "646-597-6100"
+      },
+      "notes": "Prop trading BD, 27 Union Sq W 4th Fl NY. single-source DM: CCO/Managing Partner signatory on FY2025 X-17A-5 (sec.gov/Archives/edgar/data/1437487/000143748726000003); no web corroboration found. Main line from BrokerCheck; X-17A-5 contact Robert Peters at 212-668-8700. BrokerCheck disclosure flag Y - check for regulatory events before calling. No email found. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 2 · New York, NY",
+      "created": "2026-10-24",
+      "updated": "2026-10-24"
     }
   ]
 }
