@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-10-21-wishew-40-verify-pass.md|17679|20261023155723 -->
+<!-- reflect-artifact: 2026-10-21-wishew-40-verify-pass.md|19720|20261024001019 -->
 ## Lessons (newest first)
 - [les-00014] helpful=0 harmful=0 seen=2026-10-23 [2026-10-23] Separate the ambiguous second-hand claim from the first-hand finding, and don't let a single secondary source flip a prior brief's limiter: when a load-bearing prior limiter ("headline investor is out") is challenged by a one-source claim (Mincuzzi: Red International is "controlled by LMDV Capital"), state the conditional reversal and the exact observable that would restore the old limiter. Here that observable is an RCS extract showing a third-party controller, or CS01/accounts showing a cash consideration. Also name a way the new claim could still be wrong even if it is true: an intra-group transfer can still carry an economic exit through the price, which no filing read discloses.
 - [les-00013] helpful=0 harmful=0 seen=2026-10-22 [2026-10-22] When a config or code default (e.g., a bundle's `DEFAULT_APP_CONFIG`, award values, thresholds) is read from a shipped client artifact, derive a second-order consequence by running the numbers against the Terms/policy text (here $1 = 1 RP vs. a 300-RP funds gate means the gate is purchasable for $300, contradicting Terms 6.2 "cannot be purchased"). Then report the contradiction as a finding, labeled as default-config and server-overridable, instead of just listing the values.
