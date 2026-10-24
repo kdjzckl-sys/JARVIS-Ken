@@ -2,8 +2,8 @@
 title: AI governance legitimacy
 type: concept
 created: 2026-07-28
-last_updated: 2026-09-15
-sources: [2026-07-28-regulating-for-ai-legitimacy, 2026-09-15-utilitarianism-chapter-and-ai-ethics-cases]
+last_updated: 2026-10-23
+sources: [2026-07-28-regulating-for-ai-legitimacy, 2026-09-15-utilitarianism-chapter-and-ai-ethics-cases, 2026-10-23-making-ai-assisted-claims-independently-challengeable-public]
 tags: [ai-governance, legitimacy, regulation, policy]
 status: stub
 ---
@@ -61,3 +61,11 @@ Also sharpens the critique of aggregate-welfare governance: see [[utilitarianism
 - [[unesco]] — the governance actor; source of the exclusion failure site above
 - [[utilitarianism]] — the aggregate-welfare frame UNESCO explicitly declines
 - [[objective-specification-problem]] — the technical counterpart: legitimacy asks who authorized the objective, specification asks whether the objective is even writable
+
+## Operationalizing contestation: Publication Authority (added 2026-10-23)
+
+[[publication-authority-protocol]] (PAC-2026, arXiv:2609.17631) is the first formal mechanism in the wiki that operationalizes the **contestation** principle at the individual claim level. Where [[2026-07-28-regulating-for-ai-legitimacy]] defines contestation as a governance objective (a credible second look with real remedies), PAC-2026 specifies the mechanism: a single-use, non-transferable Publication Authority permit derived from a fresh all-pass record across six non-compensating obligations (evidence, runs/artifacts, measurement disclosure, authorization, surface correspondence, lifecycle continuity).
+
+The "authorization" obligation and the explicit rejection of "authentic but causally invalid authorization" close a gap the founding source left open: a manager approving AI output they cannot independently verify is not a valid authorizing agent under PAC-2026 — the authorizing party must have causally produced the output. This is a harder test than a signature on a document.
+
+Source: [[2026-10-23-making-ai-assisted-claims-independently-challengeable-public]]

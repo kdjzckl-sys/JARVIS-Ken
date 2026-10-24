@@ -48,11 +48,11 @@ body.solo { padding: 0; gap: 0; }
 
 /* ================= 11 LETTERPRESS : cotton card, inked impression, gold foil, reply card behind ================= */
 #p11 { background: var(--navy); }
-#p11 .reply { position: absolute; left: 610px; top: 980px; width: 380px; height: 270px; background: #1A2440; transform: rotate(7deg);
+#p11 .reply { position: absolute; left: 700px; top: 880px; width: 360px; height: 260px; background: #1A2440; transform: rotate(8deg);
   border: 1px solid rgba(255,255,255,.06); }
-#p11 .reply .r { position: absolute; left: 34px; top: 30px; font-size: 64px; font-style: italic; line-height: 1; }
-#p11 .reply .l { position: absolute; left: 36px; top: 112px; width: 170px; font-size: 13px; letter-spacing: .22em; font-weight: 700; color: #B9C1D3; line-height: 1.6; }
-#p11 .reply .qr, #p11 .reply .qr-pending { position: absolute; right: 30px; top: 34px; width: 116px; height: 116px; }
+#p11 .reply .r { position: absolute; right: 24px; top: 160px; width: 120px; text-align: center; font-size: 34px; font-style: italic; line-height: 1; }
+#p11 .reply .l { position: absolute; right: 24px; top: 202px; width: 120px; text-align: center; font-size: 10px !important; font-size: 13px; letter-spacing: .22em; font-weight: 700; color: #B9C1D3; line-height: 1.6; }
+#p11 .reply .qr, #p11 .reply .qr-pending { position: absolute; right: 26px; top: 30px; width: 116px; height: 116px; }
 #p11 .reply .qr-pending { color: var(--gold); font-size: 10px; }
 #p11 .card { position: absolute; left: 150px; top: 112px; width: 780px; height: 1060px; background: var(--cream); transform: rotate(-1.2deg);
   outline: 2px solid #D9A514; outline-offset: -1px; color: var(--navy); text-align: center; }
@@ -61,7 +61,7 @@ body.solo { padding: 0; gap: 0; }
 #p11 .blind { position: absolute; left: 290px; top: 70px; width: 200px; height: 123px;
   filter: drop-shadow(-1px -1px 0 rgba(0,0,0,.16)) drop-shadow(1.5px 1.5px 0 rgba(255,255,255,.95)); }
 #p11 .req { position: absolute; left: 80px; right: 80px; top: 232px; font-size: 15px; letter-spacing: .3em; font-weight: 600; line-height: 1.9; }
-#p11 .ttl { position: absolute; left: 0; right: 0; top: 300px; font-size: 150px; line-height: 1.1; filter: drop-shadow(0 1px 0 rgba(120,80,0,.35)); }
+#p11 .ttl { position: absolute; left: 0; right: 0; top: 318px; font-size: 112px; line-height: 1.1; filter: drop-shadow(0 1px 0 rgba(120,80,0,.35)); }
 #p11 .conv { position: absolute; left: 0; right: 0; top: 500px; font-size: 38px; font-style: italic; }
 #p11 .nm { position: absolute; left: 0; right: 0; top: 556px; font-size: 76px; letter-spacing: .12em; padding-left: .12em; line-height: 1; }
 #p11 .tt { position: absolute; left: 60px; right: 60px; top: 654px; font-size: 14px; letter-spacing: .26em; font-weight: 700; }
@@ -73,9 +73,9 @@ body.solo { padding: 0; gap: 0; }
 
 /* ================= 12 SCREENPRINT : gold stock, giant navy screen, cream ink on top ================= */
 #p12 { background: #FFC426; color: var(--navy); }
-#p12 .screen { position: absolute; left: -250px; top: 40px; width: 1580px; mix-blend-mode: multiply; transform: translate(4px, 3px); }
+#p12 .screen { position: absolute; left: -170px; top: -10px; width: 1420px; mix-blend-mode: multiply; transform: translate(4px, 3px); }
 #p12 .cream { color: #F3EEE2; }
-#p12 .hd { position: absolute; left: 34px; bottom: 132px; font-size: 300px; line-height: .8; letter-spacing: -.01em; z-index: 3; }
+#p12 .hd { position: absolute; left: 34px; bottom: 140px; font-size: 220px; line-height: .82; letter-spacing: -.01em; z-index: 3; }
 #p12 .top { position: absolute; left: 44px; right: 44px; top: 40px; display: flex; justify-content: space-between; z-index: 3; }
 #p12 .top .b { background: var(--navy); color: #F3EEE2; padding: 12px 16px 10px; font-size: 17px; letter-spacing: .22em; font-weight: 700; line-height: 1.45; }
 #p12 .top .d { background: var(--navy); color: var(--gold); padding: 8px 18px 4px; font-size: 64px; line-height: 1; text-align: right; }
@@ -181,6 +181,150 @@ body.solo { padding: 0; gap: 0; }
 #p15 .foot .r { display: flex; align-items: center; gap: 14px; font-size: 13px; letter-spacing: .2em; font-weight: 700; color: var(--gold); text-align: right; line-height: 1.5; }
 #p15 .foot .qr, #p15 .foot .qr-pending { width: 96px; height: 96px; }
 #p15 .foot .qr-pending { font-size: 9px; color: var(--gold); }
+
+/* ================= 16 FILM STRIP : a 35mm contact strip, one frame marked in grease pencil ================= */
+#p16 { background: var(--navy); color: var(--paper); }
+#p16 .strip { position: absolute; left: 520px; top: -60px; width: 500px; height: 1480px; background: #0B0B0C; transform: rotate(3deg);
+  box-shadow: 0 20px 60px rgba(0,0,0,.55); }
+#p16 .sprk { position: absolute; top: 0; bottom: 0; width: 22px; }
+#p16 .sprk.l { left: 13px; } #p16 .sprk.r { right: 13px; }
+#p16 .sprk i { display: block; width: 22px; height: 30px; margin-bottom: 22px; border-radius: 4px; background: #1B2235; }
+#p16 .edge { position: absolute; font-size: 13px; letter-spacing: .14em; font-weight: 700; color: #D99A1E; opacity: .9; white-space: nowrap; }
+#p16 .fr { position: absolute; left: 50px; width: 400px; height: 296px; overflow: hidden; background: #222; }
+#p16 .fr img { position: absolute; filter: grayscale(1) contrast(1.15) brightness(1.02); }
+#p16 .fr.pick img { filter: none; }
+#p16 .grease { position: absolute; left: 30px; width: 440px; height: 340px; pointer-events: none; }
+#p16 .kick { position: absolute; left: 60px; top: 60px; font-size: 18px; letter-spacing: .28em; color: var(--gold); }
+#p16 .hd { position: absolute; left: 54px; top: 92px; font-size: 128px; line-height: .9; }
+#p16 .conv { position: absolute; left: 60px; top: 460px; font-size: 38px; font-style: italic; color: #DCD8CC; }
+#p16 .nm { position: absolute; left: 56px; top: 506px; font-size: 92px; line-height: .92; color: var(--gold); }
+#p16 .tt { position: absolute; left: 60px; top: 698px; width: 400px; font-size: 15px; letter-spacing: .16em; line-height: 1.6; font-weight: 700; color: #C6CCD8; }
+#p16 .facts { position: absolute; left: 60px; top: 800px; width: 400px; border-top: 2px solid var(--gold); padding-top: 16px; }
+#p16 .facts .row { display: flex; gap: 16px; font-size: 22px; line-height: 1.75; }
+#p16 .facts .row b { font-family: 'AntonX', Impact, sans-serif; font-weight: 400; color: var(--gold); width: 64px; }
+#p16 .where { position: absolute; left: 60px; top: 1036px; width: 420px; font-size: 16px; letter-spacing: .16em; line-height: 1.6; font-weight: 700; color: #DCD8CC; }
+#p16 .rsvp { position: absolute; left: 60px; top: 1146px; display: flex; align-items: center; gap: 16px; font-size: 14px; letter-spacing: .2em; font-weight: 700; color: var(--gold); line-height: 1.5; }
+#p16 .rsvp .qr, #p16 .rsvp .qr-pending { width: 110px; height: 110px; }
+#p16 .rsvp .qr-pending { font-size: 10px; }
+#p16 .logo { position: absolute; left: 318px; top: 1156px; width: 170px; height: 105px; }
+
+/* ================= 17 MAGAZINE COVER : the head breaks the masthead ================= */
+#p17 { background: radial-gradient(ellipse 70% 60% at 50% 42%, #FFD34F 0%, #FFC426 45%, #E3A500 100%); color: var(--navy); }
+#p17 .pub { position: absolute; left: 50px; right: 50px; top: 36px; display: flex; justify-content: space-between; font-size: 15px; letter-spacing: .26em; font-weight: 700; }
+#p17 .mast { position: absolute; left: 0; right: 0; top: 58px; text-align: center; font-size: 236px; line-height: 1; letter-spacing: -.01em; }
+#p17 .jeff { position: absolute; left: -60px; top: 96px; width: 1200px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
+  filter: drop-shadow(0 14px 30px rgba(80,50,0,.35)); }
+#p17 .cl { position: absolute; z-index: 3; }
+#p17 .cl.a { left: 50px; top: 560px; width: 250px; }
+#p17 .cl.a .k { font-size: 15px; letter-spacing: .24em; font-weight: 700; }
+#p17 .cl.a .v { font-size: 56px; line-height: .95; margin-top: 8px; }
+#p17 .cl.b { right: 50px; top: 560px; width: 230px; text-align: right; }
+#p17 .cl.b .v { font-size: 92px; line-height: .9; }
+#p17 .cl.b .s { font-size: 17px; letter-spacing: .14em; font-weight: 700; margin-top: 8px; }
+#p17 .cl.c { left: 50px; bottom: 60px; width: 640px; color: #F3EEE2; }
+#p17 .cl.c .s { font-size: 36px; font-style: italic; line-height: 1; }
+#p17 .cl.c .n { font-size: 112px; line-height: .92; color: var(--gold); margin-top: 6px; }
+#p17 .cl.c .t { font-size: 15px; letter-spacing: .18em; font-weight: 700; margin-top: 10px; }
+#p17 .bc { position: absolute; right: 50px; bottom: 56px; width: 200px; background: #fff; padding: 12px 12px 10px; z-index: 3; color: var(--ink); text-align: center; }
+#p17 .bc .qr, #p17 .bc .qr-pending { width: 176px; height: 120px; padding: 0; }
+#p17 .bc .qr-pending { font-size: 11px; border-width: 1.5px; }
+#p17 .bc .l { font-size: 11px; letter-spacing: .2em; font-weight: 700; margin-top: 8px; line-height: 1.4; }
+#p17 .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 520px; z-index: 2;
+  background: linear-gradient(180deg, rgba(14,21,38,0) 0%, rgba(14,21,38,.55) 45%, rgba(14,21,38,.9) 100%); }
+#p17 .gloss { position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background: linear-gradient(118deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.16) 38%, rgba(255,255,255,0) 46%); }
+
+/* ================= 18 MEMO : typewritten, paper-clipped print, rubber stamp ================= */
+#p18 { background: var(--navy); }
+#p18 .sheet { position: absolute; left: 120px; top: 120px; width: 840px; height: 1100px; background: #FAF8F2; transform: rotate(-1.8deg); color: #1E1E22; }
+#p18 .sheet::after { content: ""; position: absolute; inset: 0; background: url(../journey-posters-v2/assets/grain-mult.png) 0 0 / 840px 1100px; mix-blend-mode: multiply; opacity: .5; pointer-events: none; }
+#p18 .lh { position: absolute; left: 70px; right: 70px; top: 58px; display: flex; align-items: center; gap: 22px; border-bottom: 2px solid var(--gold); padding-bottom: 18px; }
+#p18 .lh .logo { width: 120px; height: 74px; }
+#p18 .lh .t { font-size: 13px; letter-spacing: .3em; font-weight: 700; color: var(--navy); line-height: 1.7; }
+#p18 .type { font-family: 'Courier New', Courier, monospace; font-weight: 700; color: #232329; text-shadow: 0 0 .6px rgba(35,35,41,.7); }
+#p18 .memo { position: absolute; left: 70px; top: 196px; font-size: 40px; letter-spacing: .24em; }
+#p18 .hdr { position: absolute; left: 70px; top: 268px; font-size: 24px; line-height: 1.9; }
+#p18 .hdr span { display: inline-block; width: 120px; }
+#p18 .re { position: absolute; left: 70px; right: 70px; top: 450px; border-top: 1.5px solid #232329; padding-top: 22px; font-size: 22px; line-height: 1.55; white-space: pre; }
+#p18 .re b { font-size: 34px; line-height: 1.2; display: block; margin-bottom: 14px; white-space: normal; }
+#p18 .sig { position: absolute; left: 70px; bottom: 74px; font-size: 40px; color: var(--pen); transform: rotate(-3deg); }
+#p18 .stamp { position: absolute; left: 470px; top: 820px; transform: rotate(-11deg); color: rgba(14,21,38,.78); border: 5px solid rgba(14,21,38,.72); border-radius: 8px; padding: 8px 20px 4px; text-align: center; mix-blend-mode: multiply; }
+#p18 .stamp .a { font-size: 58px; letter-spacing: .08em; line-height: 1; }
+#p18 .stamp .b { font-size: 15px; letter-spacing: .24em; font-weight: 700; border-top: 2px solid rgba(14,21,38,.72); margin-top: 6px; padding-top: 4px; }
+#p18 .print { position: absolute; left: 650px; top: 150px; width: 230px; height: 288px; background: #fff; padding: 9px; transform: rotate(5deg); z-index: 3; }
+#p18 .print img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
+#p18 .clip { position: absolute; left: 746px; top: 108px; width: 60px; height: 150px; z-index: 4; transform: rotate(5deg); }
+#p18 .rsvp { position: absolute; right: 70px; bottom: 60px; display: flex; align-items: center; gap: 14px; font-size: 13px; letter-spacing: .2em; font-weight: 700; color: var(--navy); text-align: right; line-height: 1.5; z-index: 5; }
+#p18 .rsvp .qr, #p18 .rsvp .qr-pending { width: 100px; height: 100px; }
+#p18 .rsvp .qr-pending { font-size: 9px; }
+
+/* ================= 19 INK STAMPS : a page of rubber stamps ================= */
+#p19 { background: #EFE9DA; color: var(--navy); }
+#p19 .lines { position: absolute; inset: 0; opacity: .5;
+  background: repeating-linear-gradient(160deg, rgba(14,21,38,.05) 0 1px, transparent 1px 9px), repeating-linear-gradient(20deg, rgba(224,164,0,.07) 0 1px, transparent 1px 11px); }
+#p19 .st { position: absolute; mix-blend-mode: multiply; text-align: center; }
+#p19 .navy { color: rgba(14,21,38,.86); border-color: rgba(14,21,38,.82) !important; }
+#p19 .gold { color: rgba(214,152,0,.95); border-color: rgba(214,152,0,.92) !important; }
+#p19 .a { left: 70px; top: 90px; width: 820px; padding: 22px 0 18px; border: 7px double; transform: rotate(-4deg); }
+#p19 .a .k { font-size: 18px; letter-spacing: .4em; font-weight: 700; }
+#p19 .a .v { font-size: 178px; line-height: .95; margin-top: 6px; }
+#p19 .a .s { font-size: 18px; letter-spacing: .36em; font-weight: 700; margin-top: 6px; }
+#p19 .b { left: 720px; top: 380px; width: 280px; height: 280px; border-radius: 50%; border: 6px solid; transform: rotate(14deg); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#p19 .b::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; border: 2px solid; border-color: inherit; }
+#p19 .b .k { font-size: 18px; letter-spacing: .3em; font-weight: 700; }
+#p19 .b .v { font-size: 96px; line-height: .95; }
+#p19 .b .s { font-size: 22px; letter-spacing: .2em; font-weight: 700; }
+#p19 .c { left: 90px; top: 1000px; padding: 12px 22px 8px; border: 5px solid; border-radius: 14px; transform: rotate(-8deg); }
+#p19 .c .v { font-size: 64px; line-height: 1; }
+#p19 .c .k { font-size: 14px; letter-spacing: .3em; font-weight: 700; }
+#p19 .d { left: 440px; top: 760px; width: 380px; height: 200px; border-radius: 50%; border: 5px solid; transform: rotate(6deg); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#p19 .d .k { font-size: 15px; letter-spacing: .3em; font-weight: 700; }
+#p19 .d .v { font-size: 62px; line-height: 1; }
+#p19 .e { left: 560px; top: 1010px; padding: 14px 26px 10px; border: 5px solid; transform: rotate(-3deg); }
+#p19 .e .v { font-size: 60px; line-height: 1; }
+#p19 .e .k { font-size: 14px; letter-spacing: .3em; font-weight: 700; }
+#p19 .f { left: 70px; top: 1210px; transform: rotate(1.5deg); font-size: 22px; letter-spacing: .28em; font-weight: 700; border-top: 3px solid; border-bottom: 3px solid; padding: 8px 14px; }
+#p19 .post { position: absolute; left: 110px; top: 420px; width: 320px; height: 400px; background: #FBF8F0; transform: rotate(-5deg); padding: 20px; z-index: 2;
+  -webkit-mask: radial-gradient(circle at 10px 10px, transparent 7px, #000 7.5px) -10px -10px / 20px 20px; mask: radial-gradient(circle at 10px 10px, transparent 7px, #000 7.5px) -10px -10px / 20px 20px;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
+#p19 .post .in { position: relative; width: 100%; height: 100%; background: #E9E4D6; overflow: hidden; border: 2px solid var(--navy); }
+#p19 .post img { position: absolute; left: -12px; top: 0; width: 304px; mix-blend-mode: multiply; }
+#p19 .post .cap { position: absolute; left: 0; right: 0; bottom: 0; background: var(--navy); color: var(--gold); padding: 8px 10px 6px; font-size: 26px; line-height: 1; text-align: center; }
+#p19 .post .cap small { display: block; font-family: 'Source Sans 3', sans-serif; font-size: 10px; letter-spacing: .2em; color: #F3EEE2; margin-top: 3px; font-weight: 700; }
+#p19 .cancel { position: absolute; left: 300px; top: 520px; width: 260px; height: 160px; z-index: 3; mix-blend-mode: multiply; opacity: .8; transform: rotate(-10deg); }
+#p19 .logo { position: absolute; right: 70px; top: 1190px; width: 150px; height: 92px; }
+#p19 .rsvp { position: absolute; left: 470px; top: 1176px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .2em; font-weight: 700; line-height: 1.5; }
+#p19 .rsvp .qr, #p19 .rsvp .qr-pending { width: 100px; height: 100px; }
+#p19 .rsvp .qr-pending { font-size: 9px; }
+
+/* ================= 20 BLUEPRINT : the plan of the morning, with a title block ================= */
+#p20 { background: #13244A; color: #DCE6F5; }
+#p20 .grid { position: absolute; inset: 0;
+  background: linear-gradient(rgba(220,230,245,.16) 1px, transparent 1px) 0 0 / 150px 150px, linear-gradient(90deg, rgba(220,230,245,.16) 1px, transparent 1px) 0 0 / 150px 150px,
+              linear-gradient(rgba(220,230,245,.06) 1px, transparent 1px) 0 0 / 30px 30px, linear-gradient(90deg, rgba(220,230,245,.06) 1px, transparent 1px) 0 0 / 30px 30px; }
+#p20 .border { position: absolute; left: 34px; top: 34px; right: 34px; bottom: 34px; border: 2px solid #DCE6F5; }
+#p20 .border2 { position: absolute; left: 44px; top: 44px; right: 44px; bottom: 44px; border: 1px solid rgba(220,230,245,.6); }
+#p20 .hd { position: absolute; left: 80px; top: 80px; font-size: 150px; line-height: 1; color: transparent; -webkit-text-stroke: 2.5px #DCE6F5; letter-spacing: .02em; }
+#p20 .sub { position: absolute; left: 84px; top: 246px; font-size: 18px; letter-spacing: .32em; font-weight: 700; }
+#p20 .sub b { color: var(--gold); }
+#p20 svg.plan { position: absolute; left: 60px; top: 300px; width: 960px; height: 520px; }
+#p20 .det { position: absolute; left: 640px; top: 300px; width: 340px; height: 340px; border-radius: 50%; border: 2px solid #DCE6F5; overflow: hidden; }
+#p20 .det img { position: absolute; left: -52px; top: -4px; width: 440px; filter: brightness(0) invert(.9) sepia(.15) hue-rotate(180deg); opacity: .95; }
+#p20 .detl { position: absolute; left: 650px; top: 652px; font-size: 14px; letter-spacing: .28em; font-weight: 700; }
+#p20 .tb { position: absolute; right: 60px; bottom: 60px; width: 600px; border: 2px solid #DCE6F5; display: grid; grid-template-columns: 1fr 1fr; }
+#p20 .tb > div { border-right: 1px solid rgba(220,230,245,.6); border-bottom: 1px solid rgba(220,230,245,.6); padding: 8px 12px 9px; }
+#p20 .tb > div:nth-child(2n) { border-right: 0; }
+#p20 .tb .k { font-size: 10px; letter-spacing: .28em; font-weight: 700; opacity: .75; }
+#p20 .tb .v { font-size: 22px; font-weight: 700; margin-top: 2px; line-height: 1.15; }
+#p20 .tb .v.a { font-family: 'AntonX', Impact, sans-serif; font-weight: 400; font-size: 34px; color: var(--gold); }
+#p20 .tb .wide { grid-column: span 2; }
+#p20 .note { position: absolute; left: 80px; top: 880px; width: 330px; font-size: 16px; line-height: 1.6; letter-spacing: .04em; }
+#p20 .note b { letter-spacing: .26em; font-size: 13px; display: block; margin-bottom: 6px; }
+#p20 .logo { position: absolute; left: 76px; bottom: 70px; width: 160px; height: 99px; }
+#p20 .rsvp { position: absolute; left: 270px; bottom: 70px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .2em; font-weight: 700; line-height: 1.5; }
+#p20 .rsvp .qr, #p20 .rsvp .qr-pending { width: 96px; height: 96px; }
+#p20 .rsvp .qr-pending { font-size: 9px; color: var(--gold); }
 </style>
 </head>
 <body class="{{BODYCLASS}}">
@@ -189,7 +333,7 @@ body.solo { padding: 0; gap: 0; }
 <section class="poster" id="p11">
   <div class="reply shadow-obj">
     <div class="r serif foil">R.s.v.p.</div>
-    <div class="l">KINDLY REPLY<br>ROOM TO BE<br>ANNOUNCED</div>
+    <div class="l">KINDLY REPLY</div>
     {{QR}}
   </div>
   <div class="card shadow-obj">
@@ -320,6 +464,162 @@ body.solo { padding: 0; gap: 0; }
   <div class="grain-soft"></div>
 </section>
 
+<!-- 16 FILM STRIP -->
+<section class="poster" id="p16">
+  <div class="strip">
+    <div class="sprk l" data-holes="29"></div><div class="sprk r" data-holes="29"></div>
+    <div class="fr" style="top:60px"><img src="../journey-posters-v2/assets/jeff-print.jpg" style="left:0;top:-70px;width:400px" alt=""></div>
+    <div class="fr pick" style="top:412px"><img src="../journey-posters-v2/assets/jeff-print.jpg" style="left:-80px;top:-110px;width:560px" alt="Jeff Thomas"></div>
+    <div class="fr" style="top:764px"><img src="../journey-posters-v2/assets/jeff-print.jpg" style="left:-250px;top:-300px;width:900px" alt=""></div>
+    <div class="fr" style="top:1116px"><img src="../journey-posters-v2/assets/jeff-print.jpg" style="left:-170px;top:-380px;width:740px" alt=""></div>
+    <div class="edge" style="left:56px;top:370px">UT 400 &nbsp;&nbsp;&#9656; 11</div>
+    <div class="edge" style="left:330px;top:370px">11A</div>
+    <div class="edge" style="left:56px;top:722px">UT 400 &nbsp;&nbsp;&#9656; 12</div>
+    <div class="edge" style="left:330px;top:722px">12A</div>
+    <div class="edge" style="left:56px;top:1074px">UT 400 &nbsp;&nbsp;&#9656; 13</div>
+    <div class="edge" style="left:330px;top:1074px">13A</div>
+    <svg class="grease" style="top:390px" viewBox="0 0 440 340"><path d="M14 22 C120 8 300 12 428 18 C434 120 432 230 424 322 C300 330 140 332 18 326 C10 230 8 110 16 26 C40 20 70 16 90 18" fill="none" stroke="#FFC426" stroke-width="7" stroke-linecap="round" opacity=".92"/></svg>
+  </div>
+  <div class="kick caps">Unity Trendsetters presents</div>
+  <div class="hd anton">THE<br>JOURNEY</div>
+  <div class="conv serif">a conversation with</div>
+  <div class="nm anton">JEFF<br>THOMAS</div>
+  <div class="tt">{{TITLE}}, NASDAQ</div>
+  <div class="facts">
+    <div class="row"><b>MON</b>November 9</div>
+    <div class="row"><b>{{T1}}</b>Doors open</div>
+    <div class="row"><b>{{T2}}</b>Fireside chat</div>
+    <div class="row"><b>{{T3}}</b>Student Q&amp;A, to 10:45</div>
+  </div>
+  <div class="where">{{PLACE}}</div>
+  <div class="rsvp">{{QR}}<span>SCAN<br>TO RSVP</span></div>
+  <div class="logo">{{LOGO_PAPER}}</div>
+  <div class="grain-soft"></div>
+</section>
+
+<!-- 17 MAGAZINE COVER -->
+<section class="poster" id="p17">
+  <div class="pub"><span>UNITY TRENDSETTERS</span><span>MONDAY, NOVEMBER 9, 2026</span></div>
+  <div class="mast anton">THE JOURNEY</div>
+  <img class="jeff" src="../journey-posters/assets/jeff-web.png" alt="Jeff Thomas">
+  <div class="shade"></div>
+  <div class="cl a"><div class="k">THE ISSUE</div><div class="v anton">CAPITAL, GROWTH &amp; LEADER&shy;SHIP</div></div>
+  <div class="cl b"><div class="v anton">10 AM</div><div class="s">DOORS 9:30<br>Q&amp;A AT 10:30</div></div>
+  <div class="cl c"><div class="s serif">in conversation</div><div class="n anton">JEFF THOMAS</div><div class="t">{{TITLE}}, NASDAQ<br><span style="color:var(--gold)">{{PLACE}}</span></div></div>
+  <div class="bc">{{QR}}<div class="l">SCAN TO RSVP<br>NOV &middot; 2026</div></div>
+  <div class="gloss"></div>
+  <div class="grain-soft"></div>
+</section>
+
+<!-- 18 MEMO -->
+<section class="poster" id="p18">
+  <div class="sheet shadow-obj">
+    <div class="lh"><div class="logo">{{LOGO_NAVY_GOLD}}</div><div class="t">UNITY TRENDSETTERS<br><span style="font-weight:600;letter-spacing:.2em;color:#6A6F7C">OFFICE OF THE PRESIDENT</span></div></div>
+    <div class="memo type">MEMORANDUM</div>
+    <div class="hdr type"><span>TO:</span>Seton Hall students<br><span>FROM:</span>Unity Trendsetters<br><span>DATE:</span>Monday, November 9<br><span>RE:</span>The Journey</div>
+    <div class="re type"><b>Jeff Thomas, Chief Revenue Officer &amp; Global Head of Listings at Nasdaq, is coming to South Orange.</b>09:30  Doors open. Come straight from class.
+10:00  Fireside chat with Jeff Thomas.
+10:30  Student Q&amp;A. Your questions, to him.
+10:45  Close.
+
+Where: Seton Hall, South Orange campus.
+       Room to be announced.
+
+Bring one good question.</div>
+    <div class="stamp"><div class="a anton">CONFIRMED</div><div class="b">GUEST &middot; JEFF THOMAS</div></div>
+    <div class="sig hand">&mdash; Unity Trendsetters</div>
+    <div class="rsvp"><span>SCAN<br>TO RSVP</span>{{QR}}</div>
+  </div>
+  <div class="print shadow-obj"><img src="../journey-posters-v2/assets/jeff-print.jpg" alt="Jeff Thomas"></div>
+  <svg class="clip" viewBox="0 0 60 150"><defs><linearGradient id="clipg" x1="0" x2="1"><stop offset="0" stop-color="#9A7208"/><stop offset=".45" stop-color="#FFE38A"/><stop offset="1" stop-color="#B8860B"/></linearGradient></defs>
+    <path d="M16 42 V122 a19 19 0 0 0 38 0 V24 a14 14 0 0 0 -28 0 V112" fill="none" stroke="url(#clipg)" stroke-width="5.5" stroke-linecap="round" style="filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.45))"/></svg>
+  <div class="grain-soft"></div>
+</section>
+
+<!-- 19 INK STAMPS -->
+<section class="poster" id="p19">
+  <div class="lines"></div>
+  <div class="st a navy"><div class="k">UNITY TRENDSETTERS &middot; ADMITTED</div><div class="v anton">THE JOURNEY</div><div class="s">CAPITAL &middot; GROWTH &middot; LEADERSHIP</div></div>
+  <div class="post"><div class="in"><img src="../journey-posters-v2/assets/jeff-riso-navy.png" alt="Jeff Thomas"><div class="cap anton">JEFF THOMAS<small>{{TITLE}} &middot; NASDAQ</small></div></div></div>
+  <svg class="cancel" viewBox="0 0 260 160"><g fill="none" stroke="#0E1526" stroke-width="4"><path d="M0 40 Q 32 20 65 40 T 130 40 T 195 40 T 260 40"/><path d="M0 70 Q 32 50 65 70 T 130 70 T 195 70 T 260 70"/><path d="M0 100 Q 32 80 65 100 T 130 100 T 195 100 T 260 100"/><path d="M0 130 Q 32 110 65 130 T 130 130 T 195 130 T 260 130"/></g></svg>
+  <div class="st b gold"><div class="k">MONDAY</div><div class="v anton">11.09</div><div class="s">2026</div></div>
+  <div class="st d navy"><div class="k">FIRESIDE CHAT</div><div class="v anton">10:00 AM</div><div class="k">TO 10:45</div></div>
+  <div class="st c gold"><div class="v anton">DOORS 9:30</div><div class="k">COME STRAIGHT FROM CLASS</div></div>
+  <div class="st e navy"><div class="v anton">Q&amp;A 10:30</div><div class="k">YOUR QUESTIONS</div></div>
+  <div class="st f navy">SETON HALL &middot; SOUTH ORANGE CAMPUS</div>
+  <div class="rsvp">{{QR}}<span>SCAN<br>TO RSVP</span></div>
+  <div class="logo">{{LOGO_NAVY_GOLD}}</div>
+  <div class="grain-mult"></div>
+</section>
+
+<!-- 20 BLUEPRINT -->
+<section class="poster" id="p20">
+  <div class="grid"></div>
+  <div class="border"></div><div class="border2"></div>
+  <div class="hd anton">THE JOURNEY</div>
+  <div class="sub">PLAN OF THE MORNING &middot; <b>MON 11.09</b> &middot; SCHEMATIC, NOT TO SCALE</div>
+  <svg class="plan" viewBox="0 0 960 520" fill="none" stroke="#DCE6F5" stroke-width="2" font-family="Source Sans 3" font-weight="700">
+    <defs>
+      <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#DCE6F5" stroke-width="1.5"/></pattern>
+      <pattern id="hatchg" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#FFC426" stroke-width="1.5"/></pattern>
+      <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#DCE6F5" stroke-width="1.5"/></marker>
+    </defs>
+    <!-- room schematic -->
+    <rect x="20" y="20" width="520" height="300"/>
+    <line x1="20" y1="92" x2="540" y2="92" stroke-dasharray="8 6"/>
+    <g><circle cx="236" cy="56" r="17"/><path d="M219 50 a17 17 0 0 1 34 0" stroke-width="5"/><circle cx="316" cy="56" r="17" stroke="#FFC426"/><path d="M299 50 a17 17 0 0 1 34 0" stroke="#FFC426" stroke-width="5"/></g>
+    <g fill="#DCE6F5" stroke="none" font-size="12" letter-spacing="3"><text x="34" y="44">STAGE</text><text x="34" y="62" opacity=".7">FIRESIDE, 2 CHAIRS</text></g>
+    <g id="seats" stroke-width="1.5"></g>
+    <rect x="268" y="232" width="26" height="20" fill="#FFC426" stroke="#FFC426"/>
+    <line x1="294" y1="242" x2="380" y2="290" stroke="#FFC426"/><text x="386" y="298" fill="#FFC426" stroke="none" font-size="15" letter-spacing="3">YOU &middot; ANY SEAT</text>
+    <!-- leader to detail A -->
+    <line x1="333" y1="56" x2="580" y2="150" stroke-dasharray="4 4"/><circle cx="333" cy="56" r="4" fill="#DCE6F5"/>
+    <!-- timeline -->
+    <line x1="40" y1="440" x2="900" y2="440"/>
+    <path d="M40 440 V362 A78 78 0 0 1 118 440" stroke-width="1.5"/>
+    <rect x="384" y="404" width="344" height="36" fill="url(#hatch)"/>
+    <rect x="728" y="404" width="172" height="36" fill="url(#hatchg)" stroke="#FFC426"/>
+    <g stroke-width="1.2"><line x1="40" y1="452" x2="40" y2="330"/><line x1="384" y1="452" x2="384" y2="330"/><line x1="728" y1="452" x2="728" y2="330"/><line x1="900" y1="452" x2="900" y2="330"/></g>
+    <g stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"><line x1="44" y1="345" x2="380" y2="345"/><line x1="388" y1="345" x2="724" y2="345"/><line x1="732" y1="345" x2="896" y2="345"/></g>
+    <g fill="#DCE6F5" stroke="none" font-size="15" letter-spacing="3" text-anchor="middle">
+      <text x="212" y="335">ARRIVAL &middot; 30 MIN</text><text x="556" y="335">FIRESIDE CHAT &middot; 30 MIN</text><text x="814" y="335" fill="#FFC426">Q&amp;A &middot; 15 MIN</text>
+      <text x="40" y="478" font-size="20">09:30</text><text x="384" y="478" font-size="20">10:00</text><text x="728" y="478" font-size="20">10:30</text><text x="900" y="478" font-size="20">10:45</text>
+      <text x="40" y="502" font-size="11" opacity=".8">DOORS</text><text x="900" y="502" font-size="11" opacity=".8">CLOSE</text>
+    </g>
+  </svg>
+  <div class="det"><img src="../journey-posters-v2/assets/jeff-engraved.png" alt="Jeff Thomas"></div>
+  <div class="detl">DETAIL A &middot; THE GUEST</div>
+  <div class="note"><b>GENERAL NOTES</b>1. One guest. No panel.<br>2. Fireside chat, moderated, 30 min.<br>3. Student Q&amp;A, 15 min.<br>4. Room to be announced.<br>5. Bring one good question.</div>
+  <div class="tb">
+    <div class="wide"><div class="k">PROJECT</div><div class="v a">THE JOURNEY</div></div>
+    <div class="wide"><div class="k">GUEST</div><div class="v">Jeff Thomas &middot; {{TITLE}}, Nasdaq</div></div>
+    <div><div class="k">DATE</div><div class="v">Mon 11.09.2026</div></div>
+    <div><div class="k">TIME</div><div class="v">10:00 &ndash; 10:45</div></div>
+    <div><div class="k">SITE</div><div class="v">Seton Hall, South Orange</div></div>
+    <div><div class="k">ROOM</div><div class="v">TBA</div></div>
+    <div style="border-bottom:0"><div class="k">DRAWN BY</div><div class="v">Unity Trendsetters</div></div>
+    <div style="border-bottom:0"><div class="k">SHEET</div><div class="v">1 of 1</div></div>
+  </div>
+  <div class="logo">{{LOGO_WHITE}}</div>
+  <div class="rsvp">{{QR}}<span>SCAN<br>TO RSVP</span></div>
+</section>
+
+<script>
+// Film sprocket holes and blueprint seats are just repeated shapes.
+document.querySelectorAll('[data-holes]').forEach(function (s) {
+  for (var i = 0; i < +s.getAttribute('data-holes'); i++) s.appendChild(document.createElement('i'));
+});
+(function () {
+  var g = document.getElementById('seats'); if (!g) return;
+  for (var r = 0; r < 5; r++) for (var c = 0; c < 11; c++) {
+    var x = 60 + c * 42, y = 124 + r * 36;
+    if (x === 270 && y === 232) continue;
+    var e = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    e.setAttribute('x', x); e.setAttribute('y', y); e.setAttribute('width', 26); e.setAttribute('height', 20);
+    g.appendChild(e);
+  }
+})();
+</script>
 <script>
 // Flap tiles: one tile per character. Barcodes: seeded decorative bars that encode nothing.
 document.querySelectorAll('[data-flap]').forEach(function (r) {

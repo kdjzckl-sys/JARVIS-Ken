@@ -59,7 +59,7 @@ def sheet(pngs, path, cols):
     for i, p in enumerate(pngs):
         t = Image.open(p).convert("RGB").resize((w, h), Image.LANCZOS)
         s.paste(t, (g + (i % cols) * (w + g), g + (i // cols) * (h + g)))
-    s.save(path)
+    s.save(path, quality=90)
 
 
 def main():
@@ -98,32 +98,43 @@ def main():
         hide = "<style>.poster{display:none}#p%d{display:block}</style></head>" % n
         open(solo, "w", encoding="utf-8").write(html.replace("{{BODYCLASS}}", "solo").replace("</head>", hide, 1))
         png = os.path.join(out, "poster-%02d.png" % n)
-        if os.path.exists(png):
-            os.remove(png)
-        v1.run_chrome(["--force-device-scale-factor=2", "--window-size=1080,1350",
-                       "--virtual-time-budget=5000", "--screenshot=" + png, v1.file_url(solo)])
-        if not os.path.exists(png):
-            raise SystemExit("render failed: poster %d" % n)
-        pngs.append(png)
-        print("  poster %d -> out/poster-%02d.png" % (n, n), flush=True)
+        for old in (png, png[:-4] + ".jpg"):
+            if os.path.exists(old):
+                os.remove(old)
+        # Under memory pressure Chrome sometimes exits leaving a 0-byte PNG; retry those.
+        for attempt in range(4):
+            v1.run_chrome(["--force-device-scale-factor=2", "--window-size=1080,1350",
+                           "--virtual-time-budget=5000", "--screenshot=" + png, v1.file_url(solo)])
+            if os.path.exists(png) and os.path.getsize(png) > 0:
+                break
+            print("  poster %d: empty render, retry %d" % (n, attempt + 1), flush=True)
+        else:
+            raise SystemExit("render failed: poster %d (check free disk space on C:)" % n)
+        # C: runs near full on this box, so keep a q93 JPG (~1.3 MB) instead of the 6 MB PNG.
+        from PIL import Image
+        jpg = png[:-4] + ".jpg"
+        Image.open(png).convert("RGB").save(jpg, quality=93, subsampling=0, optimize=True)
+        os.remove(png)
+        pngs.append(jpg)
+        print("  poster %d -> out/poster-%02d.jpg" % (n, n), flush=True)
     os.remove(os.path.join(HERE, "_solo.html"))
     if a.only:
-        sheet(pngs, os.path.join(out, "batch.png"), 5)
-        print("  batch  -> out/batch.png")
+        sheet(pngs, os.path.join(out, "batch.jpg"), 5)
+        print("  batch  -> out/batch.jpg")
         return
 
     for i in range(0, 20, 5):
-        sheet(pngs[i:i + 5], os.path.join(out, "sheet-%02d-%02d.png" % (nums[i], nums[i + 4])), 5)
-    sheet(pngs, os.path.join(out, "contact-sheet.png"), 5)
-    print("  sheets -> out/contact-sheet.png + 4 batch sheets")
+        sheet(pngs[i:i + 5], os.path.join(out, "sheet-%02d-%02d.jpg" % (nums[i], nums[i + 4])), 5)
+    sheet(pngs, os.path.join(out, "contact-sheet.jpg"), 5)
+    print("  sheets -> out/contact-sheet.jpg + 4 batch sheets")
 
     if not a.rsvp:
         print("WARNING: no --rsvp URL; every poster shows 'RSVP link pending'. Do not post these.")
     if not a.no_ship:
         os.makedirs(SHIP, exist_ok=True)
         for p, n in zip(pngs, nums):
-            shutil.copy(p, os.path.join(SHIP, "journey-%02d-%s.png" % (n, NAMES[n])))
-        shutil.copy(os.path.join(out, "contact-sheet.png"), os.path.join(SHIP, "journey-v3-contact-sheet.png"))
+            shutil.copy(p, os.path.join(SHIP, "journey-%02d-%s.jpg" % (n, NAMES[n])))
+        shutil.copy(os.path.join(out, "contact-sheet.jpg"), os.path.join(SHIP, "journey-v3-contact-sheet.jpg"))
         print("  shipped -> " + SHIP)
 
 

@@ -373,3 +373,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-23 20:06] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-23-markets-postclose.md (turns=13, cost=$2.028)
 [2026-10-23 20:10] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-21-wishew-40-verify-pass.md (turns=11, cost=$1.4513)
 - [2026-10-23 20:08] clipping ingested (auto): **Interface-Induced Trajectory Censoring**
+- [2026-10-23 20:20] clipping ingested (auto): **Making AI-Assisted Claims Independently Challengeable: Publication Authority and a Protocol for Falsifiable Publication Records**

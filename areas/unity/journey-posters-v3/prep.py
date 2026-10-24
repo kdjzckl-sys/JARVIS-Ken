@@ -18,9 +18,9 @@ def main():
     out = os.path.join(HERE, "assets")
     os.makedirs(out, exist_ok=True)
     photo, cut = p2.load()
-    L, a = p2.subject(cut, 1600)
-    L = p2.tone(L, .55, .05, .86)
-    p2.halftone(L, a, 30, 45, p2.NAVY, 1.0).save(os.path.join(out, "jeff-screen.png"), optimize=True)
+    L, a = p2.subject(cut, 1400)
+    L = p2.tone(L, .62, .04, .84)
+    p2.halftone(L, a, 21, 45, p2.NAVY, 1.08).save(os.path.join(out, "jeff-screen.png"), optimize=True)
     print("  assets/jeff-screen.png")
 
 
