@@ -396,3 +396,5 @@ One line per autonomous run. Newest at bottom.
 - 2026-10-22 17:36 | postclose read: META FCF negative first time since 2012 + TSLA $20B capex cut demolishes AI-power basket (GEV −11.64%, VST −9.96%, SPCX −9.14%); Nasdaq −2.60%/S&P −1.21%; 10Y ~5.02% bull-flattener; Oct 28 FOMC+GOOGL/MSFT earnings co-detonator next week | slug: markets-postclose
 - 2026-10-22 18:15 | podcast read: structural plumbing (EF cash/governance split + Binance MiCA + Strategy reflexivity) repricing faster than the assets — six episodes, one new (EF cash hunt Jun 24, title-only), index still capped at Jul 06 (34th stale pull) | slug: markets-podcast
 - 2026-10-23 15:03 | preclose read: WTI $103.42 +4% oil shock loads Nov CPI fuse, DJIA -1.1%/Nasdaq flat, 10Y 4.984% re-probing 5% bear-steepener, AI basket stabilizing post-TSLA carnage (GEV $819/-1%/NVDA flat), Oct28 FOMC+GOOGL+AMZN five-day gauntlet | slug: markets-preclose
+
+- 2026-10-23 19:58 | postclose read: WTI $103 Iran shock closes 10Y at 5.00%; silicon bid (AMD +1.74%/MU +2.46%) pre-hyperscaler earnings; Dow -1.23% vs Nasdaq -0.21%; CRDO -9.51% basket flag; MSFT Azure Oct28 is the flip | slug: markets-postclose

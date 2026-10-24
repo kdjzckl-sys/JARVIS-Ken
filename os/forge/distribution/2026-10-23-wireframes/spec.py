@@ -81,12 +81,12 @@ V.append(dict(
     fine='Not investment advice. Public data runs about 90 days behind.',
     variants=[
         dict(title='The daily tape', form='desk', line='Every obligation, resolved to a ticker, with the source of every match.',
-             notes=['Awardee legal name, as filed.', 'Resolved to the ticker it moves.', 'How the match was made, so you can check it.'],
+             notes=['Every obligation, with the ticker it moves.', 'How each match was made, so you can check it.', 'Every row links to the award itself.'],
              ui=desk('MUSTER', ['Tape', 'Tickers', 'Resolver', 'Alerts'], 0, col(
                  row(H('Tape · as of Jul 10, 2026', 'DoD obligations, usaspending.gov'), S, w=[4, 1]),
                  table(['Date', 'Ticker', 'Awardee (as filed)', 'Agency', 'Obligated', 'Match'],
-                       [(d, f'<b class="acc">{t}</b>', a, g, o, tag(m)) for d, t, a, g, o, m in GD], n=2, hl=0),
-                 row(box('<span class="fl">Amounts masked in wireframe</span>', n=1, cls='bare'), box('<span class="fl">every row links to the award</span>', n=3, cls='bare'))))),
+                       [(d, f'<b class="acc">{t}</b>', a, g, o, tag(m)) for d, t, a, g, o, m in GD], n=1, hl=0),
+                 row(box('<span class="fl">match = legal name or parent map</span>', n=2, cls='bare'), box('<span class="fl">every row links to the award</span>', n=3, cls='bare'))))),
         dict(title='The ticker page', form='desk', line='One company, two honest numbers: with and without the subsidiaries.',
              notes=['Same company, same 90 days, two totals.', 'Every entity that rolled up, listed.', 'Trend across 7 / 30 / 90 days.'],
              ui=desk('MUSTER', ['Tape', 'Tickers', 'Resolver', 'Alerts'], 1, col(
