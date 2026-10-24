@@ -2,7 +2,7 @@
 source_id: 2026-10-23-interface-induced-trajectory-censoring
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-23-interface-induced-trajectory-censoring.md
 queued: 2026-10-23 20:08:59
-status: pending
+status: ingested
 ---
 
 # Brief: Interface-Induced Trajectory Censoring
