@@ -5,6 +5,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`). [No state.md destination found — held for Kenneth.]
 
 
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-23.md — overnight fleet rollup
+
 ## For your task tool
 
 - [P0] **Stanton Company REALTORS** â€” 48 days at proposal, ACV null, no next touch. Chairman final escalation (2026-08-18, 12th and last flag). Price it (give a number + a close date) or mark close-lost today. Phone: 917-536-8257 / office: 973-746-1313. Brief: `JARVIS/wiki/raw/agents/chairman/2026-08-07-executive-brief.md`
@@ -375,3 +377,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-23 20:08] clipping ingested (auto): **Interface-Induced Trajectory Censoring**
 - [2026-10-23 20:20] clipping ingested (auto): **Making AI-Assisted Claims Independently Challengeable: Publication Authority and a Protocol for Falsifiable Publication Records**
 - [2026-10-23 20:29] clipping ingested (auto): **RocketAgent: A Long-Horizon Engineering Agent for Multidisciplinary Design of Liquid-Rocket Thrust Chambers**
+[2026-10-23 20:40] vision FAILED — API max_turns: max_turns
+[2026-10-23 20:47] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-23.md (turns=17, cost=$0.7086)
