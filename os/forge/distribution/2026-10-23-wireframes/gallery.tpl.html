@@ -73,6 +73,7 @@ dialog img{display:block;width:100%;max-height:86vh;object-fit:contain;border-ra
 .ec:hover img{border-color:var(--a)}
 .et{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .et b{font:800 16px var(--display);letter-spacing:.01em;color:var(--fg)}.et .stage{font-size:11px;padding:4px 8px}
+.rc video{width:100%;aspect-ratio:9/16;border-radius:10px;border:1px solid var(--line);background:#000}
 .ec p{margin:0;font-size:14px;line-height:1.5}.ec .ew{color:var(--mute);font-size:13px}
 @media (max-width:760px){.reels{grid-template-columns:1fr}.slist{position:static}}
 @media (prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
@@ -87,6 +88,7 @@ dialog img{display:block;width:100%;max-height:86vh;object-fit:contain;border-ra
 
   <nav class="modes" role="tablist">
     <button class="mb" role="tab" data-m="all" aria-selected="true">Every venture · 28</button>
+    <button class="mb" role="tab" data-m="rl" aria-selected="false">Reels · 28</button>
     <button class="mb" role="tab" data-m="wf" aria-selected="false">5-version carousels · 7</button>
     <button class="mb" role="tab" data-m="reels" aria-selected="false">Reel scripts · 4</button>
   </nav>
@@ -94,6 +96,11 @@ dialog img{display:block;width:100%;max-height:86vh;object-fit:contain;border-ra
   <main id="m-all">
     <p class="lede">One wireframe for every idea in the venture registry, each with a one-sentence explanation a five-year-old could follow. Click a slide to see it full size.</p>
     <div class="egrid">{{EGRID}}</div>
+  </main>
+
+  <main id="m-rl" hidden>
+    <p class="lede">One reel per venture, each in its own look: 9:16, under 15 seconds, silent so you can add sound in Instagram. Every cut was designed to the startup-reels lab's holding findings and then measured by the reel lab. The checks are predictions until a reel is posted and logged with /posted. Every reel is faceless, and the lab has killed the faceless-cover claim, so open each one with a second of you on camera when you can.</p>
+    <div class="egrid">{{RGRID}}</div>
   </main>
 
   <main id="m-wf" hidden>
@@ -128,14 +135,14 @@ dialog img{display:block;width:100%;max-height:86vh;object-fit:contain;border-ra
   }
   function mode(m){
     $$('.mb').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
-    $('#m-all').hidden=m!=='all'; $('#m-wf').hidden=m!=='wf'; $('#m-reels').hidden=m!=='reels';
+    $('#m-rl').hidden=m!=='rl'; $('#m-all').hidden=m!=='all'; $('#m-wf').hidden=m!=='wf'; $('#m-reels').hidden=m!=='reels';
   }
   $$('.vb').forEach(b=>b.onclick=()=>venture(b.dataset.v));
   $$('.sb').forEach(b=>b.onclick=()=>{script(b.dataset.s);window.scrollTo({top:0})});
   $$('.mb').forEach(b=>b.onclick=()=>mode(b.dataset.m));
   const h=location.hash.slice(1), sids=$$('.sb').map(b=>b.dataset.s);
   venture(ids.includes(h)?h:ids[0]); script(sids.includes(h)?sids[0+sids.indexOf(h)]:sids[0]);
-  mode(h==='reels'||sids.includes(h)?'reels':ids.includes(h)?'wf':'all');
+  mode(h==='reels'||sids.includes(h)?'reels':ids.includes(h)?'wf':h==='rl'?'rl':'all');
   // lightbox
   const lb=$('#lb'), img=$('#lbi'); let set=[], at=0;
   function show(i){at=(i+set.length)%set.length; img.src=set[at].dataset.src; img.alt=set[at].querySelector('img').alt;}

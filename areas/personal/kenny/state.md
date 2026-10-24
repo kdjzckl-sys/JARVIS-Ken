@@ -398,3 +398,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-10-23 15:03 | preclose read: WTI $103.42 +4% oil shock loads Nov CPI fuse, DJIA -1.1%/Nasdaq flat, 10Y 4.984% re-probing 5% bear-steepener, AI basket stabilizing post-TSLA carnage (GEV $819/-1%/NVDA flat), Oct28 FOMC+GOOGL+AMZN five-day gauntlet | slug: markets-preclose
 
 - 2026-10-23 19:58 | postclose read: WTI $103 Iran shock closes 10Y at 5.00%; silicon bid (AMD +1.74%/MU +2.46%) pre-hyperscaler earnings; Dow -1.23% vs Nasdaq -0.21%; CRDO -9.51% basket flag; MSFT Azure Oct28 is the flip | slug: markets-postclose
+- 2026-10-23 18:15 | podcast read: token-vs-equity (Venice −50%), Binance ~33% spot share / MiCA venue migration, EF governance split (ossification vs capture-resistance) — market-structure not price; index still capped at 2026-07-06, 35th stale pull | slug: markets-podcast

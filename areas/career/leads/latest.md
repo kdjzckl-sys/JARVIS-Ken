@@ -1,27 +1,25 @@
 ---
-generated: 2026-10-23 11:53
+generated: 2026-10-24 16:35
 tool: bin/career/sweep.py
 class: C
 ---
 
-# Career sweep - 2026-10-23
+# Career sweep - 2026-10-24
 
 Deterministic, $0. **Hunter: read this before searching anything.** The web search is for what this sweep cannot see (own-portal employers: Citi, Two Sigma, Bridgewater, SIG, Optiver, Verition-style Greenhouse boards not yet in boards.json).
 
 | boards | postings | student-relevant | not on board | **net-new today** | URL drift | CV missing | drafts pending | submitted |
 |---|---|---|---|---|---|---|---|---|
-| 55 | 6307 | 173 | 135 | **3** | 14 | 0 | 34 | 0 |
+| 55 | 6292 | 173 | 132 | **1** | 14 | 0 | 34 | 0 |
 
 
-## 1. Net-new postings since the previous sweep (2026-10-22-boards.json)
+## 1. Net-new postings since the previous sweep (2026-10-23-boards.json)
 
-**3 new** first-party posting(s). These are LEADS - the five-field gate still applies; read the posting for class year before scoring.
+**1 new** first-party posting(s). These are LEADS - the five-field gate still applies; read the posting for class year before scoring.
 
 | Employer | Title | Location | URL |
 |---|---|---|---|
-| Databricks | Data Science Intern (2027 Start) | Mountain View, California; San Francisco | https://databricks.com/company/careers/open-positions/job?gh_jid=6866538002 |
-| OpenAI | Academy Partnerships, Global Affairs | San Francisco | https://jobs.ashbyhq.com/openai/04bdc05a-de4b-4fc3-9520-714018f25c76 |
-| Stripe | Software Engineer, New Grad | Taiwan | https://stripe.com/jobs/search?gh_jid=8202299 |
+| Affirm | Software Engineer I (New Grad 2027) - Instruments team | Remote UK | https://job-boards.greenhouse.io/affirm/jobs/8011718003 |
 
 **Boards unreachable this run** (reported, not dropped):
 

@@ -1,7 +1,7 @@
 """Build gallery.html: the wireframe carousels + the current reel scripts on one page. Class C, no model.
 Run after build.py: py -I gallery.py  ->  gallery.html (publish with out/<id>/NN.png as files)
 """
-import re, html, sys
+import re, html, sys, json
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
@@ -90,8 +90,20 @@ def main():
                    f'<img src="out-simple/{i:02d}-{x["id"]}.png" alt="{html.escape(x["name"])} explained simply" loading="lazy"></button>'
                    f'<div class="et"><b>{html.escape(x["name"])}</b><span class="stage">{html.escape(x["stage"])}</span></div>'
                    f'<p>{html.escape(x["kid"])}</p><p class="ew">For: {html.escape(x["who"])}</p></div>' for i, x in enumerate(E, 1))
+    rgrid, rmeta = '', {}
+    ms = sorted((HERE / 'reels/measure').glob('*.json')) if (HERE / 'reels/measure').exists() else []
+    if ms: rmeta = {r['id']: r for r in json.loads(ms[-1].read_text(encoding='utf-8'))}
+    for i, x in enumerate(E, 1):
+        r = rmeta.get(x['id'])
+        if not r: continue
+        stem = f'{i:02d}-{x["id"]}'
+        chk = ' · '.join(f'{k} {"✓" if v else "✗"}' for k, v in r['checks'].items())
+        rgrid += (f'<div class="ec rc" style="--a:{x["acc"]}"><video src="reels/{stem}.mp4" poster="reels/covers/{stem}.png" controls muted playsinline preload="none"></video>'
+                  f'<div class="et"><b>{html.escape(x["name"])}</b><span class="stage">{r["passed"]}/{len(r["checks"])} checks</span></div>'
+                  f'<p>“{html.escape(r["hook"])}”</p><p class="ew">{r["hook_type"]} hook · {r["grade"]} · {html.escape(r["font"])} · {r["transition"]} · {r["duration"]}s</p>'
+                  f'<p class="ew">{chk}</p></div>')
     page = (HERE / 'gallery.tpl.html').read_text(encoding='utf-8')
-    page = page.replace('{{EGRID}}', grid).replace('{{VTABS}}', vt).replace('{{PANES}}', panes).replace('{{STABS}}', st).replace('{{SDOCS}}', sp)
+    page = page.replace('{{RGRID}}', rgrid).replace('{{EGRID}}', grid).replace('{{VTABS}}', vt).replace('{{PANES}}', panes).replace('{{STABS}}', st).replace('{{SDOCS}}', sp)
     (HERE / 'gallery.html').write_text(page, encoding='utf-8')
     print('gallery.html', len(page) // 1024, 'KB')
 

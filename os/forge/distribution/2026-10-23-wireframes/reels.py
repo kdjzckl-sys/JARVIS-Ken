@@ -113,18 +113,20 @@ RCSS = """
 .hook .disp{font-size:var(--hs)}.short .disp{font-size:var(--ss)}
 .mark{position:absolute;left:90px;top:200px;font:700 28px 'JetBrains Mono',monospace;letter-spacing:.18em;display:flex;align-items:center;gap:14px}
 .mark i{width:22px;height:22px;border-radius:5px;background:var(--acc)}
-.steps{position:absolute;left:90px;right:90px;top:300px;display:flex;flex-direction:column;gap:14px}
-.st{display:flex;align-items:center;gap:22px;font-family:var(--disp);font-weight:var(--dw);font-size:48px;line-height:1.1;opacity:.28}
-.st b{flex:none;width:66px;height:66px;border-radius:50%;border:4px solid var(--acc);color:var(--acc);display:grid;place-items:center;font:800 32px Inter}
-.st.on{opacity:1}.st.on b{background:var(--acc);color:var(--bg)}.st.past{opacity:.6}
-.stage{position:absolute;left:90px;right:90px;top:640px;bottom:300px;display:flex;justify-content:center;align-items:flex-start}
-.stage .dev{margin:0;width:940px;max-height:980px}.stage .dev .body,.stage .dev .nav{zoom:1.22}
-.stage .phone{width:540px;height:1000px}.stage .phone .scr{zoom:1.3}
+.rsteps{position:absolute;left:90px;right:90px;top:300px;display:flex;flex-direction:column;gap:14px}
+.rst{display:flex;align-items:center;gap:22px;font-family:var(--disp);font-weight:var(--dw);font-size:48px;line-height:1.1;opacity:.28}
+.rst b{flex:none;width:66px;height:66px;border-radius:50%;border:4px solid var(--acc);color:var(--acc);display:grid;place-items:center;font:800 32px Inter}
+.rst.on{opacity:1}.rst.on b{background:var(--acc);color:var(--bg)}.rst.past{opacity:.6}
+.rstage{position:absolute;left:90px;right:90px;top:640px;bottom:300px;display:flex;justify-content:center;align-items:center}
+.rstage .dev{margin:0;width:940px;max-height:980px}.rstage .dev .body,.rstage .dev .nav{zoom:1.22}
+.rstage .phone{width:540px;height:1000px}.rstage .phone .scr{zoom:1.3}
 .end .disp{font-size:112px}.end .cta{margin-top:34px;font-size:46px;font-weight:700}
 .end .cta span{background:var(--acc);color:var(--bg);padding:4px 16px;border-radius:10px}
 .end .nm{margin-top:60px;font:700 30px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--acc)}
 .end .fp{margin-top:14px;font-size:24px;opacity:.7}
 .txt{color:var(--ink)!important}
+.card .cta span{background:var(--bg);color:var(--acc)}.card .nm{color:var(--bg)}
+.rstage .desk .body,.rstage .desk .nav{zoom:1.4}
 """
 
 def theme(light):
@@ -138,7 +140,7 @@ def font_link(fam, w):
 
 def frame(x, inner, cls=''):
     fam, w, bg, ink, acc, pat, lay, tr, light = STYLE[x['id']]
-    v = (f'--bg:{bg};--ink:{ink};--acc:{acc};--bgimg:{PAT[pat]};--disp:"{fam}",Inter,sans-serif;--dw:{w or 400};'
+    v = (f"--bg:{bg};--ink:{ink};--acc:{acc};--bgimg:{PAT[pat]};--disp:'{fam}',Inter,sans-serif;--dw:{w or 400};"
          + theme(light))
     return f'<div class="rl {pat if pat == "paper" else ""} {cls}" style="{v}">{inner}</div>'
 
@@ -162,8 +164,8 @@ def scenes(x):
     else:
         dev = f'<div class="dev desk"><div class="chrome"><i></i><i></i><i></i><span>{e(x["id"])}.app</span></div>{ui}</div>'
     for k in range(3):
-        st = ''.join(f'<div class="st {"on" if i == k else "past" if i < k else ""}"><b>{i+1}</b>{e(s)}</div>' for i, s in enumerate(steps))
-        out.append(frame(x, f'{mark}<div class="steps">{st}</div><div class="stage">{dev}</div>'))
+        st = ''.join(f'<div class="rst {"on" if i == k else "past" if i < k else ""}"><b>{i+1}</b>{e(s)}</div>' for i, s in enumerate(steps))
+        out.append(frame(x, f'{mark}<div class="rsteps">{st}</div><div class="rstage">{dev}</div>'))
     end = (f'<div class="disp">Would you use this?</div><div class="cta">Comment <span>YES</span> or <span>NO</span></div>'
            f'<div class="nm">{e(x["name"])} · {e(x["stage"])}</div><div class="fp">Concept wireframe · {e(fine)}</div>')
     if lay == 3: end = f'<div class="card">{end}</div>'

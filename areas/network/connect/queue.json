@@ -1,53 +1,19 @@
 {
- "date": "2026-10-22",
- "generated": "2026-10-22T09:45:25",
+ "date": "2026-10-24",
+ "generated": "2026-10-24T16:36:17",
  "moves": [
   {
-   "id": "christopher-topczewski",
-   "name": "Christopher Topczewski",
-   "firm": "Mystic Capital Advisors Group",
-   "role": "Vice President, M&A - Mystic Capital Advisors Group",
-   "tier": "vp",
-   "lane": "college",
-   "rung": "known",
-   "move": "report_back",
-   "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 2026-03-17. Replied in 4h with a real question ('Quant finance vs. investment banking are pretty far apart... What exactly are you looking to do?'). Kenneth answered in six words ('To get on a trading desk so s&t'). He did not write again.",
-   "hooks": [],
-   "gives": [],
-   "in_crm": true,
-   "open_draft": false
-  },
-  {
-   "id": "li:gideon-zvulon",
-   "name": "Gideon Zvulon, MBA",
-   "firm": "Citi",
-   "role": "VP, Credit Portfolio Officer",
-   "tier": "vp",
-   "lane": "finance",
-   "rung": "known",
-   "move": "report_back",
-   "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 13 May 2026; REPLIED (42 msgs)",
-   "hooks": [],
-   "gives": [],
-   "in_crm": false,
-   "open_draft": false
-  },
-  {
-   "id": "thomas-dillmann",
-   "name": "Thomas Dillmann",
-   "firm": "Lazard Asset Management",
-   "role": "Portfolio Analyst - Investment Solutions, Lazard Asset Management",
-   "tier": "analyst",
+   "id": "marcelo-espana",
+   "name": "Marcelo España",
+   "firm": "GoldenTree Asset Management",
+   "role": "Senior Business Development Associate — GoldenTree Asset Management",
+   "tier": "associate",
    "lane": "s-and-t",
-   "rung": "intro",
-   "move": "ask_for_intro",
-   "do": "Ask the person you know there for a named, double-opt-in intro. Nothing cold.",
+   "rung": "known",
+   "move": "report_back",
+   "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
    "owner": "extro",
-   "evidence": "knows: albert-savastano",
+   "evidence": "LinkedIn 1st-degree since 2026-03-17. Answered Kenneth's cold note in 4h and OFFERED a coffee at his office (49th and Park). Kenneth said he would send availability the next Tuesday and never did.",
    "hooks": [],
    "gives": [
     "hsf_pitch",
@@ -57,100 +23,129 @@
    "open_draft": false
   },
   {
-   "id": "fanli-jia",
-   "name": "Fanli Jia",
+   "id": "gideon-zvulon",
+   "name": "Gideon Zvulon",
+   "firm": "Citi",
+   "role": "VP, Credit Portfolio Officer",
+   "tier": "vp",
+   "lane": "finance",
+   "rung": "known",
+   "move": "report_back",
+   "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree since 13 May 2026. 42-message thread: an earlier conversation about AI's risks and benefits, a Gregory's coffee set for 06-18, moved by Gideon (Knicks parade) to 06-24, moved by Kenneth to a call, Kenneth missed the 06-25 call, Gideon changed roles in July, a 08-06 coffee lost to a date mix-up. Gideon then gave his cell and moved the thread to text.",
+   "hooks": [],
+   "gives": [],
+   "in_crm": true,
+   "open_draft": false
+  },
+  {
+   "id": "li:alexander-duerr",
+   "name": "Alexander Duerr",
+   "firm": "Guggenheim Securities",
+   "role": "Investment Banking Business Control Analyst",
+   "tier": "analyst",
+   "lane": "finance",
+   "rung": "intro",
+   "move": "ask_for_intro",
+   "do": "Ask the person you know there for a named, double-opt-in intro. Nothing cold.",
+   "owner": "extro",
+   "evidence": "knows: andrew-youngberg",
+   "hooks": [],
+   "gives": [],
+   "in_crm": false,
+   "open_draft": false
+  },
+  {
+   "id": "amy-hunter",
+   "name": "Amy Silvestri Hunter",
    "firm": "Seton Hall University, Department of Psychology",
-   "role": "Associate Professor; Director of Undergraduate Programs in Psychology, Seton Hall University",
+   "role": "Professor of Psychology; primary advisor, Psi Chi chapter (as of 2022), Seton Hall University",
    "tier": "",
    "lane": "faculty",
    "rung": "institution",
    "move": "office_hours",
    "do": "Walk in. Office hours or after class, one question about their path. No cold email.",
    "owner": "extro",
-   "evidence": "Director of Undergraduate Programs in Psychology, Seton Hall University Seton Hall University, Department of P",
-   "hooks": [
-    "Professor; Director of Undergraduate Programs in Psychology (verbatim, shu.edu/psychology/faculty.html and his profi"
+   "evidence": "Full name Amy Silvestri Hunter Current firm Seton Hall University, Department of Psychology Current se",
+   "hooks": [],
+   "gives": [
+    "auctus_build"
    ],
-   "gives": [],
    "in_crm": true,
    "open_draft": true
   },
   {
-   "id": "john-panin",
-   "name": "John Panin",
-   "firm": "Roberts & Ryan, Inc. (39 Broadway, Suite 610, New York, NY 10006) — service-disabled-veteran-owned broker-dealer",
-   "role": "Director, NYSE Sales & Trading — Roberts & Ryan, Inc.",
+   "id": "trey-valentine",
+   "name": "Trey Valentine",
+   "firm": "Northland Securities, Inc. (Northland Fixed Income, Kansas City)",
+   "role": "VP, Institutional Sales, Northland Fixed Income",
    "tier": "vp",
    "lane": "s-and-t",
    "rung": "institution",
    "move": "exchange_feature",
    "do": "Ask to feature their path in the Stillman Exchange. It is a real publication, they get the profile, and the interview is the conversation.",
    "owner": "extro",
-   "evidence": "Merrill / Lehman), whose bio reads \"a graduate of Seton Hall University, where he received a BA in Finance.\" m",
+   "evidence": "sourced and drafted by extro (OUTCRY delegation, SHU-mailbox batch).",
    "hooks": [],
    "gives": [
-    "fomc",
-    "hsf_pitch"
+    "fomc"
    ],
    "in_crm": true,
+   "open_draft": false
+  },
+  {
+   "id": "li:aurelien-kamata",
+   "name": "Aurelien KAMATA",
+   "firm": "Societe Generale Corporate and Investment Banking - SGCIB",
+   "role": "Sales support officer Payment Cash Management",
+   "tier": "analyst",
+   "lane": "finance",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree since 14 May 2026; NEVER-MESSAGED",
+   "hooks": [],
+   "gives": [],
+   "in_crm": false,
+   "open_draft": false
+  },
+  {
+   "id": "li:talynn-diaz",
+   "name": "Talynn Diaz",
+   "firm": "PGIM",
+   "role": "Global Services Analyst, Investment Operations - Management Reporting & Analysis",
+   "tier": "analyst",
+   "lane": "finance",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat. Lead with the Auctus AI-ops build (a working automation, not a deck).",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree since 17 Oct 2025; NEVER-MESSAGED",
+   "hooks": [],
+   "gives": [
+    "auctus_build"
+   ],
+   "in_crm": false,
+   "open_draft": false
+  },
+  {
+   "id": "steven-joseph",
+   "name": "Steven Joseph",
+   "firm": "Baird",
+   "role": "Incoming Investment Banking Summer Analyst, Baird",
+   "tier": "analyst",
+   "lane": "college",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "status: connected-no-reply",
+   "hooks": [],
+   "gives": [],
+   "in_crm": true,
    "open_draft": true
-  },
-  {
-   "id": "li:nicholas-biunno",
-   "name": "Nicholas Biunno",
-   "firm": "JPMorgan Chase & Co.",
-   "role": "Senior Associate",
-   "tier": "associate",
-   "lane": "finance",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 08 Jan 2026; NEVER-MESSAGED",
-   "hooks": [
-    "knows someone at JPMorgan Chase & Co. (anthony-rizzo, daniel-rossi, nicholas-nelson) - a question to them, not an intro"
-   ],
-   "gives": [],
-   "in_crm": false,
-   "open_draft": false
-  },
-  {
-   "id": "li:ray-wilkinson",
-   "name": "Ray Wilkinson IV",
-   "firm": "JPMorganChase",
-   "role": "Senior Product Associate",
-   "tier": "associate",
-   "lane": "finance",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 30 May 2026; NEVER-MESSAGED",
-   "hooks": [
-    "knows someone at JPMorganChase (anthony-rizzo, daniel-rossi, nicholas-nelson) - a question to them, not an intro"
-   ],
-   "gives": [],
-   "in_crm": false,
-   "open_draft": false
-  },
-  {
-   "id": "li:sandeep-jain",
-   "name": "Sandeep Jain",
-   "firm": "J.P. Morgan",
-   "role": "Investment Banking Associate",
-   "tier": "associate",
-   "lane": "finance",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 08 Mar 2026; NEVER-MESSAGED",
-   "hooks": [
-    "knows someone at J.P. Morgan (anthony-rizzo, daniel-rossi, nicholas-nelson) - a question to them, not an intro"
-   ],
-   "gives": [],
-   "in_crm": false,
-   "open_draft": false
   }
  ],
  "followups": [
@@ -164,7 +159,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-09-28",
-   "days_overdue": 18
+   "days_overdue": 19
   },
   {
    "id": "clara-may-bradbury",
@@ -176,7 +171,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 1
+   "days_overdue": 2
   },
   {
    "id": "brandon-vazquez",
@@ -188,7 +183,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 1
+   "days_overdue": 2
   },
   {
    "id": "ashley-teti",
@@ -200,7 +195,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 1
+   "days_overdue": 2
   },
   {
    "id": "david-fritz",
@@ -212,7 +207,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 1
+   "days_overdue": 2
   },
   {
    "id": "volodymyr-kmetyk",
@@ -224,7 +219,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 1
+   "days_overdue": 2
   },
   {
    "id": "lila-barker",
@@ -236,7 +231,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 1
+   "days_overdue": 2
   },
   {
    "id": "phil-mackintosh",
@@ -248,7 +243,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 1
+   "days_overdue": 2
   },
   {
    "id": "toby-shea",
@@ -260,7 +255,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 1
+   "days_overdue": 2
   },
   {
    "id": "alejandro-cuadrado",
@@ -272,8 +267,8 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-19",
-   "days_overdue": 3
+   "days_overdue": 4
   }
  ],
- "note": "extro drafts every `owner: extro` move into drafts/2026-10-22.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
+ "note": "extro drafts every `owner: extro` move into drafts/2026-10-24.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
 }

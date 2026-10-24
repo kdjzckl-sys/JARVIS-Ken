@@ -349,3 +349,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] [2026-10-22 16:03] "for infra as well. So, we're just about to be present for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you." (ambient voice from apparent meeting wrap-up; no routable context)
 - [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-10-23): git cannot index `areas/unity/journey-posters-v3/out/poster-24.jpg` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
 [2026-10-23 21:03] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-23T20-50-48.log) (turns=10, cost=$1.1761)
+- [2026-10-24 16:35] feed-puller dropped 4 new clipping(s) into the triage queue
+[2026-10-24 16:49] kenny ran — areas\personal\kenny\podcast-brief.md (turns=11, cost=$0.7788)
