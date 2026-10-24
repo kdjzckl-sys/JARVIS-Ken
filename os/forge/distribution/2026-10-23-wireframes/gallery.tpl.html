@@ -147,4 +147,7 @@ dialog img{display:block;width:100%;max-height:86vh;object-fit:contain;border-ra
   $$('.cp').forEach(b=>b.onclick=()=>{
     const pre=document.getElementById(b.dataset.for);
     navigator.clipboard.writeText(pre.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)})
-      .catch(()=>{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}
+      .catch(()=>{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';});
+  });
+})();
+</script>

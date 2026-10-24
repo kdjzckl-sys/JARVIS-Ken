@@ -16,7 +16,7 @@ Keep it for anyone who already has the link, but fix two tiles:
 - Optional: delete the "Real Estate Deal Pipeline Tool" form tile (RE is no longer the priority) and hide the shop/affiliate tiles. Discount codes next to a B2B offer read as noise.
 
 ## 3. Calendly: event types
-Open "Free 20-minute call" → Booking questions. Confirm these 3 exist and are **required** (verbatim from os/auctus/inbound/market/2026-10-07-free-call-rollout.md):
+**ANVIL measured 10-23: the event has NO qualifying questions** (only Calendly's default optional free-text box). Open "Free 20-minute call" → Booking questions and ADD these 3 as **required** (verbatim from os/auctus/inbound/market/2026-10-07-free-call-rollout.md):
 1. What made you book? *(one answer)*: LinkedIn post · Instagram · The Bottleneck newsletter · Someone referred me · Google search · Other
 2. What kind of firm, and roughly how many people? *(one line)*
 3. What's the one workflow that eats the most hours on your team? *(paragraph)*

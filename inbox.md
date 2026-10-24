@@ -5,7 +5,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`). [No state.md destination found — held for Kenneth.]
 
 
-- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-23.md — overnight fleet rollup
 
 ## For your task tool
 
@@ -236,6 +235,10 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **Alt. Ego: guest run XS fix — web SHIP TODAY, native BLOCKED (2026-10-22)** — appUrlOpen raw token + guest claim lets attacker link capture guest answers; web deploy cleared by Ultron, native blocked until XS fix. Set 5 .env vars + push + Render Manual Deploy (60-75 min). Raise window closes Nov 1 (9 days). Brief: `os/forge/audits/2026-10-22-altego-guest-run.md`
 - **Bugatti: update Wishew 4.0 watchlist D+14 to 2026-11-02; maybach 11-08 promo date is stale** — Wishew shipped early 2026-10-19 (not ~11-05); real D+14 = 2026-11-02, ratings velocity readable from ~10-26. Brief: `JARVIS/wiki/raw/agents/bugatti/2026-10-21-wishew-40-verify-pass.md`
 - **Manual ingest needed: Code2Video-Compass** — Auto-ingest SKIPPED (low signal, not Kenneth's video stack); run `/ingest 2026-10-21-code2video-compass-a-comprehensive-benchmark-for-general-pur` manually. File: `queue/clippings/2026-10-21-code2video-compass-a-comprehensive-benchmark-for-general-pur.md`
+- [P0] **DRF (Dorm Room Fund) closes TODAY 10-23; Z Fellows 10-22 — check if still submittable; speedrun 10-30, YC 10-31 — Alt. Ego has 14 users started / 5 finished, lead with peer-attestation mechanic; a16z SR008 LOA 12d unanswered, answer before Nov 1** — Brief: `JARVIS/wiki/raw/agents/maybach/2026-10-18-altego-rollup.md`
+- [P1] **Extro send calendar open (10-22): 8 S&T networking moves queued in `areas/network/connect/today.md`; first-ever S&T sends after 12+ weeks at zero; warmest first: Topczewski, Zvulon, Dillmann (intro ask), Jia (office hours); TD closes 10-28 (6 days), review + approve manually (extro 7/39 errors in 7d)** — Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-23-executive-brief.md`
+- [P1] **W43 Auctus dial window OPEN (Mon 10-23): dial RE brokerage owner-direct lines Mon-Thu per `dial-sheet-2026-10-19.csv` (35 warm re-contacts first); gatekeeper dials 0/29 on tape — only owner pickups have ever produced meetings; log every dial in /dial to test W43 forecast** — Brief: `JARVIS/wiki/raw/agents/rolls/2026-10-18-auctus-rollup.md`
+- [P1] **auto-commit blocked: `areas/unity/journey-posters-v2/out/poster-10.png` has a reserved Windows path component and cannot be indexed by git; everything else commits normally. Rename or delete it. (2026-10-23)** — Details: `runtime/auto-commit.log`
 
 ---
 
