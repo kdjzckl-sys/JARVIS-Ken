@@ -66,6 +66,14 @@ dialog::backdrop{background:rgba(5,6,8,.86)}
 dialog img{display:block;width:100%;max-height:86vh;object-fit:contain;border-radius:10px}
 .lbn{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
 .lbn button{font:600 13px var(--mono);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
+.lede{color:var(--mute);max-width:64ch;margin:22px 0 20px}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 20px}
+.ec{min-width:0;display:flex;flex-direction:column;gap:8px}
+.ec .sl{width:100%}
+.ec:hover img{border-color:var(--a)}
+.et{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.et b{font:800 16px var(--display);letter-spacing:.01em;color:var(--fg)}.et .stage{font-size:11px;padding:4px 8px}
+.ec p{margin:0;font-size:14px;line-height:1.5}.ec .ew{color:var(--mute);font-size:13px}
 @media (max-width:760px){.reels{grid-template-columns:1fr}.slist{position:static}}
 @media (prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
 </style>
@@ -74,15 +82,21 @@ dialog img{display:block;width:100%;max-height:86vh;object-fit:contain;border-ra
   <header>
     <div class="eb">Founder account · demand test · 2026-10-23</div>
     <h1>Venture Wireframes</h1>
-    <p>Seven ventures, five wireframe versions each, cut as 7-slide carousels for the founder account: cover, five versions, a vote. Every slide is marked concept and sample data. The reel scripts in the queue are under the second tab.</p>
+    <p>Every venture in the registry gets one wireframe and a plain explanation. The seven you're testing first also get a 7-slide carousel with five versions. Every slide is marked concept and sample data. The reel scripts in the queue are under the last tab.</p>
   </header>
 
   <nav class="modes" role="tablist">
-    <button class="mb" role="tab" data-m="wf" aria-selected="true">Wireframes · 7</button>
+    <button class="mb" role="tab" data-m="all" aria-selected="true">Every venture · 28</button>
+    <button class="mb" role="tab" data-m="wf" aria-selected="false">5-version carousels · 7</button>
     <button class="mb" role="tab" data-m="reels" aria-selected="false">Reel scripts · 4</button>
   </nav>
 
-  <main id="m-wf">
+  <main id="m-all">
+    <p class="lede">One wireframe for every idea in the venture registry, each with a one-sentence explanation a five-year-old could follow. Click a slide to see it full size.</p>
+    <div class="egrid">{{EGRID}}</div>
+  </main>
+
+  <main id="m-wf" hidden>
     <div class="rail" role="tablist">{{VTABS}}</div>
     {{PANES}}
   </main>
@@ -114,14 +128,14 @@ dialog img{display:block;width:100%;max-height:86vh;object-fit:contain;border-ra
   }
   function mode(m){
     $$('.mb').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
-    $('#m-wf').hidden=m!=='wf'; $('#m-reels').hidden=m!=='reels';
+    $('#m-all').hidden=m!=='all'; $('#m-wf').hidden=m!=='wf'; $('#m-reels').hidden=m!=='reels';
   }
   $$('.vb').forEach(b=>b.onclick=()=>venture(b.dataset.v));
   $$('.sb').forEach(b=>b.onclick=()=>{script(b.dataset.s);window.scrollTo({top:0})});
   $$('.mb').forEach(b=>b.onclick=()=>mode(b.dataset.m));
   const h=location.hash.slice(1), sids=$$('.sb').map(b=>b.dataset.s);
   venture(ids.includes(h)?h:ids[0]); script(sids.includes(h)?sids[0+sids.indexOf(h)]:sids[0]);
-  mode(h==='reels'||sids.includes(h)?'reels':'wf');
+  mode(h==='reels'||sids.includes(h)?'reels':ids.includes(h)?'wf':'all');
   // lightbox
   const lb=$('#lb'), img=$('#lbi'); let set=[], at=0;
   function show(i){at=(i+set.length)%set.length; img.src=set[at].dataset.src; img.alt=set[at].querySelector('img').alt;}
@@ -133,7 +147,4 @@ dialog img{display:block;width:100%;max-height:86vh;object-fit:contain;border-ra
   $$('.cp').forEach(b=>b.onclick=()=>{
     const pre=document.getElementById(b.dataset.for);
     navigator.clipboard.writeText(pre.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)})
-      .catch(()=>{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';});
-  });
-})();
-</script>
+      .catch(()=>{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}

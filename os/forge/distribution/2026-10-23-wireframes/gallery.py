@@ -85,8 +85,13 @@ def main():
                   f'<p class="files">Files: <code>os/forge/distribution/2026-10-23-wireframes/out/{v["id"]}/</code> · 7 PNGs (1080×1350) for Instagram, <code>{v["id"]}-carousel.pdf</code> for a LinkedIn document post.</p></div></section>')
     st = ''.join(f'<button class="sb" data-s="{k}"><b>{html.escape(t)}</b><span>{html.escape(s)}</span></button>' for k, t, s, _ in SCRIPTS)
     sp = ''.join(f'<article class="doc" id="s-{k}" hidden><div class="src">Source: <code>{p}</code></div>{md((REPO / p).read_text(encoding="utf-8"))}</article>' for k, _, _, p in SCRIPTS)
+    from eli5 import E
+    grid = ''.join(f'<div class="ec" style="--a:{x["acc"]}"><button class="sl" data-src="out-simple/{i:02d}-{x["id"]}.png" aria-label="Open {html.escape(x["name"])}">'
+                   f'<img src="out-simple/{i:02d}-{x["id"]}.png" alt="{html.escape(x["name"])} explained simply" loading="lazy"></button>'
+                   f'<div class="et"><b>{html.escape(x["name"])}</b><span class="stage">{html.escape(x["stage"])}</span></div>'
+                   f'<p>{html.escape(x["kid"])}</p><p class="ew">For: {html.escape(x["who"])}</p></div>' for i, x in enumerate(E, 1))
     page = (HERE / 'gallery.tpl.html').read_text(encoding='utf-8')
-    page = page.replace('{{VTABS}}', vt).replace('{{PANES}}', panes).replace('{{STABS}}', st).replace('{{SDOCS}}', sp)
+    page = page.replace('{{EGRID}}', grid).replace('{{VTABS}}', vt).replace('{{PANES}}', panes).replace('{{STABS}}', st).replace('{{SDOCS}}', sp)
     (HERE / 'gallery.html').write_text(page, encoding='utf-8')
     print('gallery.html', len(page) // 1024, 'KB')
 
