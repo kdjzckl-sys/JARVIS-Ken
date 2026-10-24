@@ -2662,3 +2662,12 @@ Source: `raw/web/2026-10-23-making-ai-assisted-claims-independently-challengeabl
 - New concept stub: `pages/concepts/publication-authority-protocol.md` — PAC-2026 Publication Authority; six non-compensating obligations; exact-state non-transferable single-use permit; links to [[auctus-systems-and-ops]] and [[ai-governance-legitimacy]].
 - Updated: `ai-governance-legitimacy` (added "Operationalizing contestation: Publication Authority" section + source to frontmatter + last_updated); `auctus-systems-and-ops` (source prepended to frontmatter + delivery surface #108 comment); `index.md` (new source entry prepended at Sources top; new [[publication-authority-protocol]] concept entry added near [[ai-governance-legitimacy]]).
 - §4a check: source page → [[auctus-systems-and-ops]] (type: entity) ✓; [[ai-governance-legitimacy]] (concept → links to [[alt-ego]] + [[auctus-systems-and-ops]] entities ✓); [[publication-authority-protocol]] concept stub → [[auctus-systems-and-ops]] (entity) ✓; reverse links ✓ (auctus-systems-and-ops updated with source + comment; ai-governance-legitimacy updated with source). All touched pages reach an entity in one hop. ✓
+
+## [2026-10-23] ingest | RocketAgent (arXiv:2610.06044)
+
+Source: `raw/web/2026-10-23-rocketagent-a-long-horizon-engineering-agent-for-multidiscip.md`. Auto-clipper autonomous ingest; abstract only.
+
+- New source page: `pages/sources/2026-10-23-rocketagent-a-long-horizon-engineering-agent-for-multidiscip.md`. **Load-bearing**: single plan-owning Coding Agent can sustain coordination across infeasible→revision→feasible transition in a multidisciplinary engineering workflow using a provenance-aware KG + typed DIR. Revision-aware checks block superseded inputs before solver execution. Abstract only; no quantitative results cited.
+- New entity stub: `pages/entities/rocketagent.md` — [[rocketagent]] entity for the AI agent system described in arXiv:2610.06044.
+- Updated concepts: [[hierarchical-planning]] (plan-owning coordinator pattern case study), [[long-horizon-terminal-evaluation]] (in-the-wild LH engineering execution), [[graph-engineering]] (provenance-aware KG in engineering domain).
+- jarvis.md update skipped (ENOSPC on write — disk full at time of ingest; source-id will be absent from jarvis.md sources frontmatter until disk space is freed and a manual patch run).

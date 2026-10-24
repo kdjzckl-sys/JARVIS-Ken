@@ -374,3 +374,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-23 20:10] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-21-wishew-40-verify-pass.md (turns=11, cost=$1.4513)
 - [2026-10-23 20:08] clipping ingested (auto): **Interface-Induced Trajectory Censoring**
 - [2026-10-23 20:20] clipping ingested (auto): **Making AI-Assisted Claims Independently Challengeable: Publication Authority and a Protocol for Falsifiable Publication Records**
+- [2026-10-23 20:29] clipping ingested (auto): **RocketAgent: A Long-Horizon Engineering Agent for Multidisciplinary Design of Liquid-Rocket Thrust Chambers**

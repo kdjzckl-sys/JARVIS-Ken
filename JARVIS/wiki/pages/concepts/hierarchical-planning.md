@@ -3,9 +3,10 @@ title: Hierarchical Planning
 type: concept
 created: 2026-10-19
 last_updated: 2026-10-19
-sources: [2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go]
+sources: [2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go, 2026-10-23-rocketagent-a-long-horizon-engineering-agent-for-multidiscip]
 tags: [planning, world-models, jepa, agents, model-predictive-control]
 status: stub
+last_updated: 2026-10-23
 ---
 
 # Hierarchical Planning
@@ -17,6 +18,12 @@ Decomposing long-horizon goal-reaching into a macro planner (selects intermediat
 The core failure mode in JEPA-based hierarchical planners: unconstrained latent sub-goal prediction emits physically unrealisable intermediate states. The macro planner is trained to predict latent vectors as sub-goals, but nothing constrains those vectors to correspond to states that can actually be reached by the micro planner.
 
 Metro-WM's fix: replace generation with retrieval. Build a graph of observed frames from offline demonstrations or random trajectories; plan over the graph to find a route to the goal; issue real observed states as sub-goals. **load-bearing** claim: this structural fix achieves 37.33pp long-horizon success improvement over the next-best hierarchical approach, 10.9× faster, 13–56× less offline compute (abstract only).
+
+## RocketAgent: plan-owning coordinator pattern (2026-10-23)
+
+Engineering-domain case study. A single plan-owning Coding Agent coordinates specialist tools (performance sizing, subsystem optimization, geometry generation, multiphysics assessment) for liquid-rocket thrust chamber design. The coordinator owns the plan; specialists own execution. A typed Design Intermediate Representation (DIR) maintains shared state; revision-aware checks propagate invalidations downward through the dependency graph. Key difference from Metro-WM's macro/micro split: the coordinator here does not predict sub-goals — it sequences tool calls against a typed shared-state graph. (arXiv:2610.06044, abstract only)
+
+See [[rocketagent]], [[graph-engineering]].
 
 ## TODO: source needed
 

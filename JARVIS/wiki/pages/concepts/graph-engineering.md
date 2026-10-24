@@ -3,9 +3,10 @@ title: Graph Engineering
 type: concept
 created: 2026-08-24
 last_updated: 2026-08-24
-sources: [2026-08-24-graph-engineering-in-the-era-of-llm-agents-from-individual-i]
+sources: [2026-08-24-graph-engineering-in-the-era-of-llm-agents-from-individual-i, 2026-10-23-rocketagent-a-long-horizon-engineering-agent-for-multidiscip]
 tags: [multi-agent, graph, system-design, orchestration]
 status: stub
+last_updated: 2026-10-23
 ---
 
 # Graph Engineering
@@ -29,6 +30,12 @@ Individual agents, no matter how capable, face a fundamental limit when tasks re
 ## Why graphs
 
 Graph topology captures the relational structure that flat orchestration lists miss: task dependencies, agent specialization roles, data flow constraints, verification chains, and system state transitions are all naturally graph-structured. An explicit graph representation makes these relations inspectable, dynamically updatable, and formally manipulable.
+
+## RocketAgent: provenance-aware KG in engineering domain (2026-10-23)
+
+Concrete instantiation of a graph substrate in a non-LLM-agent domain. RocketAgent's provenance-aware knowledge graph tracks which analysis outputs depended on which design parameters, enabling the system to invalidate stale results when an upstream parameter is revised. This is a narrower use than the Graph Engineering paradigm's full proposal (the KG here handles method selection + dependency tracking, not full task/agent/state unification), but it validates the core claim: explicit relational structure enables inspectable, formally manipulable coordination at the system level. (arXiv:2610.06044, abstract only)
+
+See [[rocketagent]], [[hierarchical-planning]].
 
 ## Connections
 

@@ -3,9 +3,10 @@ title: Long-Horizon Terminal Evaluation
 type: concept
 created: 2026-10-15
 last_updated: 2026-10-15
-sources: [2026-10-15-long-horizon-terminal-bench-testing-the-limits-of-agents-on]
+sources: [2026-10-15-long-horizon-terminal-bench-testing-the-limits-of-agents-on, 2026-10-23-rocketagent-a-long-horizon-engineering-agent-for-multidiscip]
 tags: [ai-evaluation, benchmarking, long-horizon, dense-rewards, terminal-agents]
 status: stub
+last_updated: 2026-10-23
 ---
 
 # Long-Horizon Terminal Evaluation
@@ -21,6 +22,12 @@ Long-horizon terminal evaluation uses dense intermediate rewards: tasks are deco
 ## Founding source: Long-Horizon-Terminal-Bench (arXiv:2607.08964)
 
 46 tasks, 9 categories, 15 frontier models. Key result: best model 15.2% pass@1 at 0.95 threshold / 10.9% at perfect reward; mean across models 4.3% / 1.7%. Average per-task resource consumption: 9.9M tokens, 231 episodes, 85.3 minutes.
+
+## RocketAgent: in-the-wild long-horizon engineering case study (2026-10-23)
+
+Engineering-domain execution (not a benchmark). RocketAgent demonstrates sustained long-horizon coordination: infeasible cooling-search → engineer-authorized operating-point revision → feasible subsystem designs → geometry + multiphysics → final configuration selection. Revision-aware checks invalidate stale results and block superseded inputs before solver execution — a concrete mechanism for maintaining consistency across a long dependency chain. (arXiv:2610.06044, abstract only)
+
+See [[rocketagent]], [[hierarchical-planning]].
 
 ## Connections
 
