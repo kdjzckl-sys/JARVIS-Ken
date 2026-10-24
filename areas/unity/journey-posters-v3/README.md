@@ -1,0 +1,50 @@
+# The Journey (Mon Nov 9): posters v3, twenty more directions (11-30)
+
+Built 2026-10-23, after v2 (`../journey-posters-v2/`, 06-10). Same rule as v2: each poster is a real
+object or a real print process, never a cut-out floating on a gradient. Same 1080x1350 (Instagram 4:5)
+frame, the same facts and the same brand tokens.
+
+| # | Direction | # | Direction |
+|---|---|---|---|
+| 11 | Letterpress invitation, gold foil, reply card | 21 | Bauhaus geometry |
+| 12 | Screenprint gig poster | 22 | Type only: "One guest. No panel. Your questions." |
+| 13 | Split-flap arrivals board | 23 | Tear-off desk calendar, the 9 circled |
+| 14 | Boarding pass, NYC to SHU | 24 | "Greetings from" postcard, front and back |
+| 15 | Trading-floor order ticket (canary copy) | 25 | Record sleeve, Side A / Side B |
+| 16 | 35mm film strip, grease-pencil pick | 26 | Gallery wall with a wall label |
+| 17 | Magazine cover, the head breaks the masthead | 27 | Envelope with a wax seal |
+| 18 | Typewritten memo, paper-clipped print, CONFIRMED stamp | 28 | Receipt: 45 min total, 0 x panel |
+| 19 | Rubber-stamp page | 29 | Trading card |
+| 20 | Blueprint: plan of the morning plus a title block | 30 | Swiss giant numerals 11 / 09 |
+
+## Build
+
+    py prep.py                 # once: assets/jeff-screen.png (coarse halftone for 12)
+    py build.py                # all twenty -> out/*.jpg, contact sheets, ships to Downloads/Unity-Journey-Posters/v3/
+    py build.py --only 11-15   # one batch -> out/batch.jpg, no ship
+    py build.py --rsvp https://forms.office.com/r/XXXX   # needs segno
+
+`build.py` loads FACTS, fonts, the QR block and Chrome from `../journey-posters/build.py`, and the logo,
+registration-mark and guilloche generators from `../journey-posters-v2/build.py`. **Change FACTS in v1.**
+Image assets come from `../journey-posters-v2/assets/` and `../journey-posters/assets/`, so keep both.
+
+## Box gotchas, found while building this
+
+- **Output is JPG (q93), not PNG.** C: hit 0 MB free mid-build on 2026-10-23. Chrome then writes a
+  **0-byte screenshot** and exits clean, which looks like a flaky render. The build retries empty renders
+  three times, then fails with "check free disk space on C:". A 6 MB PNG became a ~1.3 MB JPG.
+- **RAM.** The session was killed by the RAM reaper at 381 MB free while a render ran. The build renders
+  one poster per Chrome process. Check free RAM before a full run.
+- **Don't use Ink Free / Courier New for anything that ships elsewhere.** 15, 18, 23, 24 and 28 use those
+  Windows system fonts for handwriting and typewriter text. They render on this box only.
+
+## Open before anything posts (same as v1/v2)
+
+- [ ] **RSVP link.** Every poster says "RSVP link pending". Re-run with `--rsvp`.
+- [ ] **Title.** Uses Nasdaq's bio: "Chief Revenue Officer & Global Head of Listings".
+- [ ] **University name (G4).** Seton Hall appears only as a place (the postcard address was changed from
+      "Seton Hall University" to "Seton Hall" for this reason).
+- [ ] **Room.** TBA wherever it appears.
+- [ ] **No Nasdaq logo or brand colour.** "Nasdaq" is text only. 14 says "Nasdaq, Times Square" as
+      Jeff's point of departure.
+- [ ] **Moderator.** It isn't named anywhere.
