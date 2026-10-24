@@ -51,7 +51,10 @@ for p in pages:
             broken.append((u, src))
     if reachable and price_re.search(t):
         prices.append((u, price_re.findall(t)[:3]))
-    reach.append((u, reachable, "noindex" in t))
+    # robots meta only: the word "noindex" also appears in HTML comments (false positive 2026-10-23)
+    robots_noindex = re.search(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', t, re.I) or \
+        re.search(r'<meta[^>]+content=["\'][^"\']*noindex[^>]*name=["\']robots["\']', t, re.I)
+    reach.append((u, reachable, bool(robots_noindex)))
 
 sm = (root / "sitemap.xml").read_text(encoding="utf-8")
 sm_urls = {re.sub(r"https://[^/]+", "", m).rstrip("/") or "/" for m in re.findall(r"<loc>([^<]+)</loc>", sm)}
