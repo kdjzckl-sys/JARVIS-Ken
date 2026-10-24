@@ -32,7 +32,7 @@ If you want to know what your setup does today, I do free 20-minute calls. Link 
 
 Google's policy (see "Prohibited & restricted content"): https://support.google.com/contributionpolicy/answer/7400114
 
-Free 20-minute call: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-op-five-star-filter
+Free 20-minute call: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-op-five-star-filter
 
 ### LOG RIGHT AFTER POSTING (one command; the post is pre-queued in os/auctus/inbound/queue.jsonl)
 

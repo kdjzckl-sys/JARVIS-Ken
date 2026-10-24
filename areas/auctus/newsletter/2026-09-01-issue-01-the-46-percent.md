@@ -7,7 +7,7 @@ audience: NJ/NY-metro real-estate operators — brokers of record, property mana
 variants: COLD (never engaged) · HOT (contacted, replied, or met)
 send list: areas/auctus/newsletter/send-list-2026-08-26.csv (176 deliverable · 102 person-addressed)
 proof posture: third-party published data only — no client results claimed, no figures invented
-cta: $2,500 diagnostic, one week, fixed fee, credited to the build · calendly.com/kenneth-lionel73/strategy-call
+cta: $2,500 diagnostic, one week, fixed fee, credited to the build · calendly.com/kenneth-lionel73/free-20-minute-call
 status: draft — Kenneth sends manually
 ---
 
@@ -150,7 +150,7 @@ If you want a second read on it, I run a one-week diagnostic — fixed fee, $2,5
 credited against the build if you go forward. You get a ranked map of where the
 time and money actually leak. No retainer, no six-month timeline.
 
-**Find your bottleneck →** calendly.com/kenneth-lionel73/strategy-call
+**Find your bottleneck →** calendly.com/kenneth-lionel73/free-20-minute-call
 
 — Kenneth Lionel
 Auctus Systems & Ops · (917) 703-1115
@@ -212,7 +212,7 @@ build if you go forward. I map where the time and money actually leak at
 {{company}} and hand you a ranked list. If the top item is not worth more than the
 fee, I will tell you that and we stop there.
 
-Thirty minutes to scope it: calendly.com/kenneth-lionel73/strategy-call
+Thirty minutes to scope it: calendly.com/kenneth-lionel73/free-20-minute-call
 
 Or reply with the single recurring task that most often costs you a day, and I
 will tell you straight whether it is worth automating.

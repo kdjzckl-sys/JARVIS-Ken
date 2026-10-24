@@ -28,7 +28,7 @@ Running a mortgage company means the back office never really stops — loan pip
 
 I run Auctus. We build AI for the operational layer of financial services businesses: not replacing your LOS, but taking specific repetitive workflows off the plate, sold on the outcome.
 
-Worth 20 minutes? I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
+Worth 20 minutes? I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
 Kenneth
 

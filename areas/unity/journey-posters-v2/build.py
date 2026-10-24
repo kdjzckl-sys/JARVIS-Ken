@@ -116,9 +116,11 @@ def main():
                 LOGO_NAVY=logo(NAVY, NAVY), LOGO_NAVY_GOLD=logo(NAVY, "#E0A400"),
                 LOGO_PAPER=logo("#EDEAE1", GOLD), LOGO_INK=logo("#16161A", "#16161A"),
                 REG=reg_mark(), REG_INK=reg_mark(col="#16161A"),
-                ROSETTE=rosette(150), ROSETTE_SM=rosette(62, sw=.55, rings=4),
+                MEDAL=oval_guilloche(40, 40, waves=28, lines=6, amp=7, sw=.45),
                 BAND_H=guilloche_band(920, 26), BAND_V=guilloche_band(1190, 26),
-                OVAL=oval_guilloche(232, 290),
+                OVAL=oval_guilloche(212, 264),
+                # mask-image is fetched in CORS mode, so a file:// mask silently hides the element; inline it
+                DROPOUT="data:image/png;base64," + v1.b64(os.path.join(HERE, "assets", "dropout.png")),
                 SEAL=seal_text(98, "UNITY TRENDSETTERS &#183; THE JOURNEY &#183; MMXXVI &#183; "))
     html = open(os.path.join(HERE, "posters.tpl.html"), encoding="utf-8").read()
     for k, v in subs.items():

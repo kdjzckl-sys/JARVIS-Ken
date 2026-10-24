@@ -74,8 +74,8 @@ def engrave(L, alpha, pitch, ink, wave=7.0, period=180.0):
     blur = np.asarray(Image.fromarray((L * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(pitch * .5)), dtype=np.float32) / 255
     dark = np.clip(1 - blur, 0, 1) * alpha
     # Lines bend with the form: follow a slow sine plus a little of the tone itself
-    ph = (yy + wave * np.sin(xx / period * 2 * np.pi) + blur * pitch * .55) % pitch
-    half = dark * pitch * .52
+    ph = (yy + wave * np.sin(xx / period * 2 * np.pi) + blur * pitch * .22) % pitch
+    half = dark * pitch * .5
     cov1 = np.clip(half - np.abs(ph - pitch / 2) + .5, 0, 1)
     ph2 = ((xx * .5 + yy * .87) + wave * np.cos(yy / period * 2 * np.pi)) % (pitch * 1.1)
     deep = np.clip((dark - .55) / .45, 0, 1)
@@ -101,7 +101,7 @@ def grain(w, h, seed, amount=18, fibers=900):
     fine = rnd.normal(0, amount, (h, w))
     mott = np.asarray(Image.fromarray(rnd.normal(128, 40, (h // 24, w // 24)).clip(0, 255).astype(np.uint8))
                       .resize((w, h), Image.BICUBIC), dtype=np.float32) - 128
-    g = 128 + fine + mott * .35
+    g = 128 + fine + mott * .12
     img = Image.fromarray(g.clip(0, 255).astype(np.uint8), "L")
     from PIL import ImageDraw
     dr = ImageDraw.Draw(img)
@@ -119,7 +119,7 @@ def ink_dropout(w, h, seed):
     n = rnd.random((h, w))
     coarse = np.asarray(Image.fromarray((rnd.random((h // 6, w // 6)) * 255).astype(np.uint8))
                         .resize((w, h), Image.BICUBIC), dtype=np.float32) / 255
-    keep = (n > .06 + (coarse > .82) * .35).astype(np.float32)
+    keep = (n > .025 + (coarse > .9) * .18).astype(np.float32)
     m = Image.fromarray((keep * 255).astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(.5))
     out = Image.new("RGBA", m.size, (0, 0, 0, 0))
     out.putalpha(m)
@@ -132,14 +132,14 @@ def main():
 
     # 06 riso: navy halftone of the cut-out, 1500 px wide (shown ~750 px at 2x export)
     L, a = subject(cut, 1500)
-    L = tone(L, .72, .05, .9)
+    L = tone(L, .5, .05, .86)
     halftone(L, a, 13, 22, NAVY, 1.05).save(os.path.join(OUT, "jeff-riso-navy.png"), optimize=True)
 
     # 07 broadsheet: black halftone of the full rectangular photo (newspaper repro), 4:5 crop
     W, H = photo.size
     crop = photo.crop((0, int(H * .02), W, int(H * .02) + int(W * 1.18)))
     crop = crop.resize((1400, round(1400 * crop.height / crop.width)), Image.LANCZOS)
-    Lp = tone(lum(crop), .82, .06, .87)
+    Lp = tone(lum(crop), .8, .06, .98)
     halftone(Lp, np.ones_like(Lp), 9, 45, INK, 1.0).save(os.path.join(OUT, "jeff-news.png"), optimize=True)
 
     # 08 the photo print: the real photograph, 4:5, a touch warm with film grain
@@ -150,15 +150,20 @@ def main():
     Image.fromarray(arr.clip(0, 255).astype(np.uint8)).save(os.path.join(OUT, "jeff-print.jpg"), quality=90)
 
     # 09 certificate: line-engraved portrait in navy, oval vignette applied in CSS
-    Le, ae = subject(cut, 1300)
-    Le = tone(Le, 1.0, .04, .93)
-    engrave(Le, ae, 9, NAVY).save(os.path.join(OUT, "jeff-engraved.png"), optimize=True)
+    Le, ae = subject(cut, 1500)
+    Le = tone(Le, .62, .04, .9)
+    engrave(Le, ae, 8, NAVY).save(os.path.join(OUT, "jeff-engraved.png"), optimize=True)
 
     # 10 the crop: full-bleed duotone (navy shadows -> paper highlights)
     duotone(photo.resize((1600, 2400), Image.LANCZOS), NAVY, (237, 234, 225), 1.05, 1.2) \
         .save(os.path.join(OUT, "jeff-duo.jpg"), quality=90)
 
-    grain(1080, 1350, 7).save(os.path.join(OUT, "grain.png"), optimize=True)
+    g = grain(1080, 1350, 7)
+    g.save(os.path.join(OUT, "grain.png"), optimize=True)
+    # Multiply-safe version: paper white with only the darker half of the grain left in
+    gl = np.asarray(g, np.float32)
+    gm = (255 - np.clip(128 - gl, 0, 255) * 1.6).clip(0, 255).astype(np.uint8)
+    Image.fromarray(gm, "L").save(os.path.join(OUT, "grain-mult.png"), optimize=True)
     ink_dropout(1080, 1350, 9).save(os.path.join(OUT, "dropout.png"), optimize=True)
     for f in sorted(os.listdir(OUT)):
         print("  %-22s %6.0f KB" % (f, os.path.getsize(os.path.join(OUT, f)) / 1024))

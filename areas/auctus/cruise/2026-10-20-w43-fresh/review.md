@@ -177,7 +177,7 @@ Francesco,
 Inman's April survey found 71% of agents use their own AI tools more than the ones their brokerage gives them. On a team your size, nobody can say which of those tools help a file close.
 
 Fixing that is mostly a setup job. Could you do Friday at 11 or Saturday at 10 for a free 20 minutes on where AI belongs on Team Francesco?
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -194,7 +194,7 @@ Davis,
 When a deal like 70 Central Lofts comes in, who turns the seller's rent roll and T12 into the version you underwrite from? And how long does it take?
 
 That cleanup is a job AI handles well. I'd like 20 minutes with you, at no cost, Friday at 2 or Saturday at 11:30, to see if it fits Kislak's Hudson book.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -211,7 +211,7 @@ Dave,
 North Star went from opening in February 2025 to more than 25 people. When a new order comes in today, how does it reach a working file, and who handles that step?
 
 That process is still being set. Good time to build AI in. Could we talk Friday at 10 or Saturday at 9:30? Twenty minutes, free, on intake at North Star.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -228,7 +228,7 @@ Frank,
 Eatontown replaced its whole certificate of occupancy chapter in August. Long Branch changed its CO rules in July. Both are on your farm list.
 
 When a rental of yours turns over, who tracks the owner's filing window? I build AI tools for that tracking. I could show you in 20 free minutes, 10:30 on Saturday or 1 on Friday, using Camassa's own rentals.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -246,7 +246,7 @@ Nicole,
 ALTA's September study found 59% of title firms saw a seller impersonation attempt in 2025, up from 28% two years earlier. Twice as many catch it at curative as at intake.
 
 Moving that check to intake is a good AI job. Is Friday at 3 or Saturday at 11 open? I'd keep it to 20 minutes, no charge, focused on Fortune's order desk.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -264,7 +264,7 @@ Allen,
 FinCEN's residential real estate reporting rule took effect March 1, and on March 19 a federal court vacated it nationwide. If it comes back, it covers cash sales to LLCs and trusts.
 
 AI can carry most of that collection work. Twenty free minutes, Friday at 9:30 or Saturday at 1? I'd show you how it would sit inside First Bergen's intake.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -282,7 +282,7 @@ John,
 Federal HMDA data shows 26.5% of New Jersey first-mortgage applications last year were withdrawn or closed incomplete. Nobody said no.
 
 You're building TLC's intake from scratch, the cheapest point to have AI chase missing documents before a file stalls. I'm free Saturday at 9 or Friday at 4 for 20 minutes, no cost, to sketch it for TLC Loans.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -299,7 +299,7 @@ Joelle,
 When a relocation buyer comes to your group, how much of the first week goes to answering the same building and commute questions by hand?
 
 Small teams lose real hours there. AI can take most of it. If you're open to it, could we grab 20 minutes Friday at noon or Saturday at 10:30? Free, and specific to relocation work at the Chilazi Group.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -317,7 +317,7 @@ Matt,
 NAR's 2025 technology survey had 46% of Realtors reporting no noticeable impact from AI on their business. Most of that use is listing copy and social posts. That isn't where a two-person team loses its hours.
 
 I'd like to show you where it does help. Friday at 3:30 or Saturday at noon, 20 minutes, free, about your Hoboken team.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -334,7 +334,7 @@ Robert,
 I'm studying how Hudson County real estate teams use AI. Has it made its way onto Team Francesco, and for which jobs? Where do most of your hours go? A tool that flopped is a useful answer too.
 
 Everyone who answers gets the results. Or we could talk 10:30 on Friday or 2 on Saturday, free for 20 minutes, about AI on your side of the team.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -351,7 +351,7 @@ Howard,
 On a deal like Orange Township's March note sale, where NW was financial advisor, how much of the closing paperwork still gets assembled by hand? And by whom?
 
 Repeat document work like that is where AI pays for itself. I'd walk you through it by phone, 20 minutes and free, 11:30 Friday or 9 Saturday morning.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -368,7 +368,7 @@ Nelson,
 With Fort Lee and the Port Imperial studio both running, how do rental and buyer inquiries get split between the two offices? Who follows up when nobody picks up?
 
 That handoff is a good fit for AI. Would Saturday at 11 or Friday at 2:30 work? I'll keep it to 20 minutes at no cost, just the Weehawken studio.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -385,7 +385,7 @@ Brian and Michael,
 With a heavily rent stabilized portfolio uptown, how are renewal offers and the annual DHCR registrations tracked today? Who catches it when one runs late?
 
 Deadline tracking like that is what I build AI for. Can I get 20 free minutes Friday at 1:30 or Saturday at 10 to walk through it for Building Equity?
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -402,7 +402,7 @@ Joseph,
 I'm studying AI use at small Tri-State firms. Does anyone at Themis use AI tools during the trading day? What job swallows the most time, and what did you try and abandon?
 
 I'll send every respondent the results. If a conversation is easier, 9 on Friday or 11:30 on Saturday works, 20 minutes, free, on where AI could fit in an agency-only shop.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -419,7 +419,7 @@ Demetrius,
 For the Hoboken landlords you rent for, who keeps track of the June 30 rent control registration? You, or the owner?
 
 A deadline like that is something I build AI reminders and paperwork for. Do you have 20 minutes Saturday at 12:30 or Friday at 10? It's free, and I'd focus on Renaissance's rental side.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -436,7 +436,7 @@ Carl,
 Licensed since 1978, you've watched plenty of tools come and go. I'm researching how Hudson County offices use AI now. Is anyone at Hallmark using it? What part of the work takes the most hours, and has anything you tried flopped?
 
 I'll mail the findings to everyone who replies. Or call me Friday at 4 or Saturday at 9:30 for 20 free minutes on AI at Hallmark.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -453,7 +453,7 @@ Jonathan,
 I'm a Seton Hall student looking at how NJ multifamily brokers use AI. Are you or your team using it, and on what? On a deal like your 21-unit Jersey City sale, which task took the most hours? Misses count too.
 
 I'll share what I find. Happy to do 20 minutes instead, free, Friday at 12:30 or Saturday at 11, on your Marcus & Millichap deals.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -470,7 +470,7 @@ Dr. Friedman,
 I'm studying how New Jersey organizations use AI day to day, and a health center's answer matters. Is anyone at CHEMED using it now? Which administrative task eats the most staff hours, and did anything you tried fail to stick?
 
 I'll send the summary in November. A free 20 minutes is also an option, Friday morning at 9 or 10:30, about the front desk at CHEMED.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -487,7 +487,7 @@ Greg,
 When a Bergen or Hudson owner asks for a broker opinion of value, how long does your team take to turn their rent roll and expenses into the package? Who builds it?
 
 AI is good at that prep. Friday at 2:30 or Saturday at 9 would work for me, 20 minutes, no charge, on BOV turnaround at Gebroe-Hammer.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -504,7 +504,7 @@ David,
 When your team runs a client's month-end close and reporting pack, how much of the work repeats every month, the same pulls and reformatting? Who on the team owns it?
 
 Repetition like that is where AI earns its keep. Could we take 20 minutes, free, Saturday at 10 or Friday at 3, on the reporting side of CFO Consulting Partners?
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -522,7 +522,7 @@ Erica,
 MBA's Q2 2026 report had independent mortgage banks spending $10,936 to produce each loan and keeping $973 of it. As ESMBA president you likely hear about that gap from every member.
 
 I'd like to show you where AI takes hours out of a file. Would Friday at 9:30 or Saturday at 11:30 suit you? Twenty minutes, free, on Meadowbrook's pipeline.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -539,7 +539,7 @@ Peter,
 Long Island mortgage operations teams are the focus of a study I'm running on AI. Is anyone at East Coast Capital using it? Which part of the loan process eats your ops team's week? Failed experiments are useful too.
 
 Every answer gets the results back. A free 20-minute talk is open as well, 12:30 Friday or 9 Saturday, on loan operations at East Coast.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -556,7 +556,7 @@ Dion,
 With Blue Owl listed as managing agent on 46 buildings at HPD, who tracks the annual registrations? How do you find out when one lapses?
 
 An unregistered building can't recover rent in a nonpayment case until it re-registers. I build AI tracking for exactly this. Free Friday at 2 or Saturday at 10:30 for 20 minutes on the Blue Owl portfolio?
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -573,7 +573,7 @@ Peter,
 With 90-plus people at Acres, how long does an examiner spend on a typical search before it's ready for the commitment? How much of that is reading and retyping?
 
 AI is good at shortening exactly that. I'd be glad to talk Saturday at 11:30 or Friday at 1:30, free, 20 minutes, about the exam desk at Acres Land Title.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -591,7 +591,7 @@ Frank,
 NAR's July Confidence Index had 12% of contracts with a delayed settlement over the past three months, and only 6% of the late ones had appraisal issues. It has barely moved in a year.
 
 Chasing the follow-ups behind those delays is work AI can take off an office. Could I show you Friday at 10:30 or Saturday at noon? Free, 20 minutes, about Semiao's Secaucus desk.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -608,7 +608,7 @@ Sean,
 I'm doing research on how Hoboken offices use AI. Are agents at RE/MAX On The Hudson using it? Which part of running the office takes the most hours, and what got tried and dropped?
 
 I'll send the results to everyone who answers. We could also talk Friday at 4:30 or Saturday at 11, no cost, 20 minutes, about Washington Street.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -625,7 +625,7 @@ Steve,
 I'm a math finance student at Seton Hall studying how NJ brokerages use AI. Has anyone at Bussel started using AI tools? Which part of an industrial deal takes the longest? If something you tried didn't stick, I want that too.
 
 You'll get the results when they're published. Or I'm free 3 on Friday or 1 on Saturday for 20 minutes, no cost, on AI for an industrial shop.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -642,7 +642,7 @@ Tom,
 Selling across seven counties means a different CO and inspection process in nearly every town. When a listing goes under contract, who at Fischer works out what that town requires? How?
 
 Keeping those rules straight is a good job for AI. Saturday at 9:30 or Friday at 11? I'd spend 20 free minutes mapping it across Fischer's seven counties.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -659,7 +659,7 @@ Trudy,
 I'm gathering answers from title agency owners on how they use AI, for a study I'll publish next month. Is anyone at Forescene using it now? Which job in the file takes the most hours? Anything you tried and dropped would help.
 
 Everyone who replies gets the study. Or spend 20 free minutes with me Friday at 1 or Saturday at 11:30 on where AI fits in Oradell.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -676,7 +676,7 @@ Mark,
 Bradley Beach's May ordinance puts the agent on the hook, along with the owner, for a lead paint inspection on each rental every three years. For your year-round rentals, who tracks which units are due?
 
 That tracking is a natural AI job. Friday at 4 or Saturday at 10? Twenty minutes, free, on the rental book at Pasch.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -693,7 +693,7 @@ Harrin,
 I'm studying how Westchester owner-operators use AI. Has it shown up anywhere in Platzner's daily operations? Where does your staff lose the most hours? If you tried a tool and dropped it, tell me why.
 
 You'd get the findings like every other respondent. Or I can talk at noon Saturday or 4:30 Friday, 20 minutes and free, about the Davenport Avenue buildings.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -711,7 +711,7 @@ Zahra,
 HMDA data for 2025 shows 19.7% of New York first-mortgage applications were withdrawn or closed incomplete. None were denials. They're files a lender paid to start and never closed.
 
 Keeping a file moving is the part AI does well. Twenty minutes on the phone, free, 11:30 Friday or 9:30 Saturday, and I'd keep it to Lynx's pipeline.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -728,7 +728,7 @@ Richard,
 When a rep at IBN makes a recommendation, how does the supervisory review get done today? How long does it take someone to pull the records together for it?
 
 AI can prepare reviews like that so your principals only check them. I'd offer 20 minutes, free, Friday at noon or Saturday at 1:30, on supervision at IBN Financial.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -745,7 +745,7 @@ Debra,
 South Amboy now requires a lead paint inspection at every tenant turnover, and the agent can be liable along with the owner. When a rental you handle there turns over, who books the inspection?
 
 I put AI to work on follow-through like that. Saturday at 1 or Friday at 2? Free, 20 minutes, on the Keyport office's rentals.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -762,7 +762,7 @@ Efroim,
 With about 60 staff accountants and 11 managers across eight offices, how does a return get from prep to manager review today? Where does it usually wait?
 
 Getting files review-ready is something AI handles well. Could I have 20 minutes Friday morning at 9:30 or 11, free, on the review queue at Fasten Halberstam?
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -779,7 +779,7 @@ Karen,
 You cover five Hudson towns from your Secaucus office, Guttenberg down to Harrison. When a deal goes under contract, how do you keep each town's resale CO rules straight?
 
 I build AI that keeps that town-by-town detail in one place. Would 20 minutes Friday at 1:30 or Saturday at 11 work? No charge, just your Secaucus listings.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -796,7 +796,7 @@ Tina,
 Small Hudson County brokerages are who I'm surveying on AI use this month. Are you using it for anything yet? What part of a sale eats your week? If a tool didn't stick, I'd like to know why.
 
 I'll send you the results when they're done. If you'd rather talk, I'm around 3:30 Friday and 9 Saturday, 20 minutes, no charge, for Devine Real Estate.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -813,7 +813,7 @@ Ryan,
 When a borrower comes in, how do you compare pricing and conditions across your lending partners today? How long does that take per file?
 
 That side-by-side work suits AI. Saturday at 10 or Friday at 4:30, 20 minutes, free? I'd look only at the comparison step at All Ways Lending.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -831,7 +831,7 @@ Lisa,
 Inman surveyed 435 real estate professionals this spring, and 71% said they reach for their own AI tools over the ones their brokerage provides. I'm curious which ones you use, if any.
 
 I help agents work out where AI actually saves time. Could we talk Friday at 11 or Saturday at 2? It's free, 20 minutes, around your Port Imperial listings.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -848,7 +848,7 @@ Gary,
 A low-fee model like Realmart's only works if each listing takes little office time. Where does a typical listing still need a person, from intake to the MLS entry?
 
 That's the step I'd automate with AI. Would Friday at 9 or Saturday at noon work for 20 minutes, free, on the Millburn back office?
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -865,7 +865,7 @@ Jason,
 With retail assignments across New Jersey, how does your team keep tenant requirements matched to available space? Who updates it when a tenant's criteria change?
 
 Matching like that is something AI does well. Saturday at 11 or Friday at 3:30 could work for a free 20 minutes on tenant rep at Pierson Commercial.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -883,7 +883,7 @@ Monis,
 Inman's spring survey found agents on outside AI tools reported major gains at 33%, against 17% for agents on brokerage tools. With 30 agents across three counties, it's hard to know which tools each one leans on.
 
 I'd like to help you find where AI pays off. Free for 20 minutes Friday at 2:30 or Saturday at 9:30, about the agents at Exclusive Properties?
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -901,7 +901,7 @@ Karen,
 In NAR's 2025 technology survey, 46% of Realtors said AI had made no noticeable impact on their business. Seventeen percent saw a big positive one.
 
 The difference is usually what the tool is pointed at. I can walk you through where it fits at Lois Schneider in 20 free minutes, 3 on Friday or 10:30 on Saturday, using your Summit agents.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -919,7 +919,7 @@ Mike,
 MBA's latest performance report put the cost of producing a mortgage at $10,936 in the second quarter, against $973 of profit per loan. After 25 years you know where that money goes better than I do.
 
 AI can win some of that back. Want to see where? I'm free at 1 Friday or 11 Saturday for 20 minutes, no cost, on Premium's processing desk.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -936,7 +936,7 @@ Jordan,
 I'm running a research project on how New York property managers use AI. Has AI made it into Kaled's daily operations yet? Which task takes your team the most hours across 52 buildings? If something you tried didn't stick, tell me that too.
 
 Results go out to everyone who answers. A phone call works too, 9 on Saturday or 10:30 on Friday, 20 minutes, free.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -953,7 +953,7 @@ Vincent,
 Running sales and management for 80-plus properties under one roof, how do leasing and maintenance calls get handled when you're out on a showing?
 
 Catching those calls is a job I set AI up to do. How's 12:30 Friday, or 1:30 Saturday? Twenty minutes, free, about Rondinelli's rentals.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -971,7 +971,7 @@ Samuel,
 The State Commission of Investigation's September report counts about 135 FBI-reported deed fraud cases in New Jersey since 2020. Only Florida has more. Settlement agents here still need no license.
 
 Catching the red flags at intake is where AI earns its place. I could show you on a free 20-minute call, 9:30 Friday or noon Saturday, using Metro Title's intake as the example.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -988,7 +988,7 @@ Jennifer,
 As NJLTA's agency section chair, you'd see more AI in title than most. I'm researching how New Jersey agencies use it. Has FinePrint put it to work yet? Which part of a file takes the longest, and what got tried and shelved?
 
 I'll send results to every agency that answers. Talking is fine too, 2 on Friday or 10 on Saturday, free for 20 minutes.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1005,7 +1005,7 @@ Alan,
 Working with more than 30 wholesale lenders, how does GuardHill keep track of each one's conditions and turn times on a live file? Who updates it?
 
 I build AI tools for tracking like that. Would Saturday at 10:30 or Friday at 3:30 work for 20 minutes? No charge, and I'd stick to the lender side of GuardHill.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1022,7 +1022,7 @@ Trevor,
 Westchester's August notice tells Mount Vernon landlords to register every pre-1980 rental with two or more units and pass a lead inspection every three years. For the investor buyers you work with, who keeps track of that after closing?
 
 I build AI that handles that follow-up. Friday at 11:30 or Saturday at 1, free for 20 minutes, on how it would work at Dalling & Dalling?
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1039,7 +1039,7 @@ Marcevir,
 I'm studying how New York accounting firms use AI, especially on audit work like your single audits. Has it reached the WatsonRice engagement teams yet? Which part of an engagement burns the most time, and what was tried and dropped?
 
 Everyone who replies gets the summary. I'm also happy to get on the phone at 10 Friday or 2 Saturday, free, 20 minutes, about the 34th Street practice.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1056,7 +1056,7 @@ Lionel,
 With NextHome Prime running Jersey City and North Bergen, who handles the paperwork checks for both offices? Does it all funnel to one person?
 
 That back-office work is a good AI fit. Saturday at 11:30 or Friday at 4, 20 minutes, free? I'd focus on how the two offices share the load.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1073,7 +1073,7 @@ Bill,
 Hudson Valley brokerages are part of a study I'm doing on AI. Have your agents at McCaffrey started using it? Where does most of your own week go? Tools that didn't last count as answers too.
 
 Results go to everyone who answers. Or we can talk 1:30 on Friday or 9 on Saturday, 20 minutes, free, about Cold Spring.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1090,7 +1090,7 @@ Malik,
 I study math finance at Seton Hall and I'm researching AI use at New Jersey brokerages. Do your agents at GoodBuy use any AI tools? Where does a deal soak up the most time? If one didn't work out, tell me why.
 
 Results get shared with every respondent. Or talk to me Saturday at 12:30 or Friday at 4 for 20 free minutes about GoodBuy's agents.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1108,7 +1108,7 @@ Simon,
 NAR's July survey had one contract in eight settling late over the prior three months. Only 6% of those late files were held up by appraisals.
 
 So the rest comes from somewhere else in the file, and that's where I'd look with AI. Friday at 9:30 or Saturday at 11 for a free 20 minutes on your Sag Harbor deals?
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1125,7 +1125,7 @@ David,
 Your July processor posting for the Core Shore Division asked for Qualia experience. As that division grows, how much of a processor's day is still keying data from emails and PDFs into Qualia by hand?
 
 AI can take most of that keying off the desk. Would Friday at noon or Saturday at 9:30 work, free, 20 minutes, on Northfield's processors?
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1142,7 +1142,7 @@ Joseph,
 With Penzone running sales and property management from the same office, how do maintenance requests and tenant calls get routed so they don't land on you?
 
 Routing like that is something I build with AI. Saturday at 9 or Friday at 1, free, 20 minutes? I'd look at the management side first.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1159,7 +1159,7 @@ Gregg,
 With complex workers comp and cyber accounts, how do renewals get tracked at ICG today? How much of the documentation behind each recommendation do you write yourself?
 
 Those are both jobs AI can take on. Friday at 3 or Saturday at noon works for a free 20 minutes, on the renewal side of Integrated Coverage.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1176,7 +1176,7 @@ Dale,
 New Rochelle is one of the ZIPs under New York's lead rental registry, which took effect last November. At a building like Echo Bay, who tracks each unit's certification and the re-inspection dates?
 
 I set AI up to keep dates like those from slipping. Free on Friday at 10 or Saturday at 1:30? Twenty minutes on HarborView's Westchester buildings.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1193,7 +1193,7 @@ Jon,
 I'm collecting answers from New Jersey CPA firms on how they use AI internally. Is MSPC's team using it on client work yet? Which season eats the most hours? Anything you abandoned is worth telling me.
 
 Respondents all get the results. Or phone me 11:30 Saturday or 12:30 Friday for a no-cost 20 minutes about the Cranford practice.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1210,7 +1210,7 @@ Lisa,
 On a new development launch in Hoboken, how does the first wave of buyer inquiries get answered and sorted? How much of that does your team do by hand?
 
 Answering and sorting those is a strong use of AI. Would Friday at 11:30 or Saturday at 10 be worth it, free for 20 minutes, on River Street launches?
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1227,7 +1227,7 @@ Matthew,
 Across 125 retail properties, how long does Levin's year-end CAM reconciliation take? How much of that time goes to pulling numbers from one system into another?
 
 AI can take over that pulling and checking. Can you spare 20 free minutes, 10 Saturday or 9:30 Friday, to look at reconciliation at Levin?
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1244,7 +1244,7 @@ Jeffrey,
 I'm putting together research on how retail leasing firms in the Tri-State use AI. Is anyone at Welco using it yet? Which task eats the most of your week? Anything that fell flat is worth knowing too.
 
 I'll send you the results when they're ready. Or we could talk Friday at 2 or Saturday at 9:30 at no cost for 20 minutes, about Welco's New Jersey leasing.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1261,7 +1261,7 @@ Brian,
 As Shore View's portfolio grows, how do tenant maintenance requests come in and get assigned? Does it still mostly run through you and Phil?
 
 A small team gets a lot of time back when AI handles that intake. I'd offer 20 minutes Friday at 9 or Saturday at 1, free, on maintenance at Shore View.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1278,7 +1278,7 @@ Denise,
 East End brokerages are the subject of a short study I'm doing on AI. Do you or your agents use it yet? Which chore swallows your week? Failed tries count.
 
 I'll pass the findings to every broker who replies. Or give me 20 minutes, no charge, 10:30 Saturday or 11:30 Friday, on Southampton listings.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1295,7 +1295,7 @@ James,
 Every Fire Island village runs its own building department. When a Netter listing out there goes under contract, who works out what that village needs before closing? How long does it take?
 
 Keeping each village's rules in one place is work I build with AI. Could we take 20 minutes Friday at 1:30 or Saturday at 12:30, free, on your Fire Island deals?
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=B
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1313,7 +1313,7 @@ Diego,
 Inman's spring survey found 28% of real estate pros said AI made them much more productive, up from 11% in December 2024. That still leaves most agents without a real gain.
 
 As general manager you'd see that first. Give me 20 free minutes, 3:30 Friday or 1 Saturday, and I'll show you where AI fits at P Realty.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1331,7 +1331,7 @@ Jeffrey,
 MIT's GenAI Divide study found only 40% of companies had bought an official AI subscription, while workers at more than 90% used personal AI tools for work anyway. I'd bet a few people at DDK are already in that second group.
 
 I'd like to show you where AI fits in DDK's own tax production, separate from the IT side. Twenty minutes, free, 4:30 Friday or 9:30 Saturday?
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1349,7 +1349,7 @@ Michelle,
 The FBI's 2025 internet crime report put real estate fraud losses at $275.1 million across 12,368 complaints. A spoofed email with new wire instructions is a common way in.
 
 Checking emails like that before anyone wires money is work AI can help with. Do you have 20 free minutes, 9:30 Saturday or 10:30 Friday, to look at how wires get checked at Michelle David Realty?
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=A
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1366,7 +1366,7 @@ Joseph,
 How are Jersey Shore brokerages using AI? That's the question behind a small study I'm running. At Our Shore, does anyone use it, and on what? Where do the hours go? Anything that flopped counts.
 
 Results go to everyone who answers, in November. If talking suits you better, Friday at 10:30 or Saturday at 1 works, free for 20 minutes, about Toms River.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops
@@ -1383,7 +1383,7 @@ Rosemarie,
 I'm studying how New Jersey's smaller title agencies use AI. Has e-Title tried any of it yet? Which step in a file eats your day? A tool that didn't last is a good answer too.
 
 Every answer gets the results back. Or we talk 12:30 Saturday or 3 Friday, 20 minutes, free, on where AI fits in Hamilton.
-https://calendly.com/kenneth-lionel73/strategy-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
+https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-fresh&utm_content=C
 
 Kenneth Lionel
 Auctus Systems & Ops

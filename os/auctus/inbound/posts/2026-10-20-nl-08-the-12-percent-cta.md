@@ -15,7 +15,7 @@ DRAFT ONLY. The email to the 176-address list stays a manual send by Kenneth (ar
 
 **Reply with your two.** Just the two most common causes, one line each. I read every reply, and I'll tell you honestly which of the two is worth building a process around and which to leave alone. Usually one of them isn't worth touching.
 
-If you'd rather go through them out loud, I'm keeping this Friday and Saturday open for 20-minute calls. Bring the two and we'll sort them on the call: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=newsletter&utm_medium=email&utm_campaign=nl-08-the-12-percent-email
+If you'd rather go through them out loud, I'm keeping this Friday and Saturday open for 20-minute calls. Bring the two and we'll sort them on the call: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=newsletter&utm_medium=email&utm_campaign=nl-08-the-12-percent-email
 
 Kenneth Lionel
 Auctus Systems & Ops · (917) 703-1115
@@ -27,7 +27,7 @@ P.S. The full issue, with NAR's table: https://auctussystemsops.com/newsletter/t
 
 > You know your two already. Send them back, a line apiece, and you'll get my straight read on which deserves a process and which you can ignore.
 >
-> Or take 20 minutes with me this Friday or Saturday and we'll go through them together: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=newsletter&utm_medium=email&utm_campaign=nl-08-the-12-percent-email
+> Or take 20 minutes with me this Friday or Saturday and we'll go through them together: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=newsletter&utm_medium=email&utm_campaign=nl-08-the-12-percent-email
 >
 > Kenneth
 

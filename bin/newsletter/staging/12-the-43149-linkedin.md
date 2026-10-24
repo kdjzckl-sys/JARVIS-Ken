@@ -18,7 +18,7 @@ If this is your desk, I do free 20-minute calls on where AI actually fits. Link 
 
 FIRST COMMENT:
 
-Free 20-minute call: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-12-the-43149
+Free 20-minute call: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-12-the-43149
 
 The full issue, with the federal data and the definitions linked: https://auctussystemsops.com/newsletter/the-43149?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-12-the-43149
 

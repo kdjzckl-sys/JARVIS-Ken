@@ -28,7 +28,7 @@ Your bio says you supervise the firm's ongoing operations across both offices. G
 
 I run Auctus. We build AI that takes over a specific piece of the work, like client intake and chasing missing documents, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
-I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday morning 10/30 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
+I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday morning 10/30 open: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
 Kenneth
 

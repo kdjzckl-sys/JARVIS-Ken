@@ -155,7 +155,7 @@ so and we stop there. That has to be true for the offer to mean anything.
 
 No retainer. No six-month timeline. No blank whiteboard.
 
-**Find your bottleneck →** calendly.com/kenneth-lionel73/strategy-call
+**Find your bottleneck →** calendly.com/kenneth-lionel73/free-20-minute-call
 
 And if you ran the tests and the numbers came back small — genuinely, ignore me.
 That's a good outcome and it's the reason I gave the tests away first.
@@ -201,7 +201,7 @@ lines — they've read them.*
 >
 > If the top item isn't worth more than the fee, I'll say so and we stop.
 >
-> Thirty minutes to scope it: calendly.com/kenneth-lionel73/strategy-call
+> Thirty minutes to scope it: calendly.com/kenneth-lionel73/free-20-minute-call
 >
 > If the timing's wrong, tell me and I'll leave it. The list continues either way.
 >

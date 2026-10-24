@@ -28,7 +28,7 @@ When a firm adds senior bankers faster than support staff, materials, data rooms
 
 I run Auctus. We build AI that takes over a specific piece of the work, like first-draft CIMs and diligence request tracking, and we start by measuring it on your own numbers: hours back, cost out, or revenue added.
 
-I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
+I'd rather not guess at your numbers from the outside. If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
 Kenneth
 

@@ -138,7 +138,7 @@ stop there.
 
 No retainer. No six-month timeline. No blank whiteboard.
 
-**Find your bottleneck →** calendly.com/kenneth-lionel73/strategy-call
+**Find your bottleneck →** calendly.com/kenneth-lionel73/free-20-minute-call
 
 — Kenneth Lionel
 Auctus Systems & Ops · (917) 703-1115
@@ -176,7 +176,7 @@ RPR AI Adoption Survey, February 2026 (n=225 NAR members).*
 > leave alone — and you get a ranked list at the end of it. If the top item is not
 > worth more than the fee I will say so and we stop.
 >
-> Thirty minutes to scope it: calendly.com/kenneth-lionel73/strategy-call
+> Thirty minutes to scope it: calendly.com/kenneth-lionel73/free-20-minute-call
 >
 > If the timing is wrong, say so and I'll leave it — the list keeps coming either
 > way.

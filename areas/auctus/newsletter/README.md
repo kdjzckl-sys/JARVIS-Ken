@@ -149,7 +149,7 @@ Do not open with the ask. Three rungs, in order:
 2. **Issues 03–04 — the reply.** "Reply with the one recurring task that costs you
    a day." Low friction, and every reply is an intent signal worth more than a click.
 3. **Issue 05 — the diagnostic.** $2,500, one week, fixed fee, credited against the
-   build. calendly.com/kenneth-lionel73/strategy-call
+   build. calendly.com/kenneth-lionel73/free-20-minute-call
 
 **Arc 2 resets the ladder to the bottom and climbs it again** — 06–07 self-test,
 08–09 reply, 10 the diagnostic. It does not open where arc 1 closed. A list that

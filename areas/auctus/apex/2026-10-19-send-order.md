@@ -1,6 +1,6 @@
 # apex send order, week of 2026-10-19 (li-w43)
 
-Kenneth sends every invite by hand from LinkedIn. Nothing here is automated or scheduled. Booking link in each DM: `calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43` (from `bin/auctus/booking.py`).
+Kenneth sends every invite by hand from LinkedIn. Nothing here is automated or scheduled. Booking link in each DM: `calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43` (from `bin/auctus/booking.py`).
 
 ## Rules for the week
 

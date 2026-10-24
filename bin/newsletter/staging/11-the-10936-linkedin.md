@@ -20,4 +20,4 @@ FIRST COMMENT:
 
 The full issue, with every source linked: https://auctussystemsops.com/newsletter/the-10936?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-11-the-10936
 
-Free 20-minute call: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-11-the-10936
+Free 20-minute call: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-11-the-10936

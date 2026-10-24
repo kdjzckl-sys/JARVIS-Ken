@@ -28,7 +28,7 @@ You're a year into the CEO role at a firm that's been running on relationships f
 
 I run Auctus. We build AI specifically for that layer — the back-office work that follows every deal and every client relationship. We start by measuring it on your own numbers: hours back per week, or revenue the team wasn't capturing.
 
-Worth 20 minutes to see if there's a real fit? I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
+Worth 20 minutes to see if there's a real fit? I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
 Kenneth
 

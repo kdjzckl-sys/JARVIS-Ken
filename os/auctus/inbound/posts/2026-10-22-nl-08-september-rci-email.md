@@ -86,7 +86,7 @@ What you're looking for is a shape: two or three causes that account for most of
 
 **Reply with your two.** Just the two most common causes, one line each. I read every reply, and I'll tell you honestly which of the two is worth building a process around and which to leave alone. One of them may not be worth touching at all.
 
-If you'd rather go through them out loud, I'm keeping Saturday open for 20-minute calls. Bring the two and we'll sort them on the call: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=newsletter&utm_medium=email&utm_campaign=nl-08-the-12-percent-email
+If you'd rather go through them out loud, I'm keeping Saturday open for 20-minute calls. Bring the two and we'll sort them on the call: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=newsletter&utm_medium=email&utm_campaign=nl-08-the-12-percent-email
 
 Kenneth Lionel
 Auctus Systems & Ops · (917) 703-1115
@@ -116,7 +116,7 @@ P.S. The issue on the site was written on the July reading (12%, with NAR's tabl
 
 > You know your two already. Send them back, a line apiece, and you'll get my straight read on which deserves a process and which you can ignore.
 >
-> Or take 20 minutes with me on Saturday and we'll go through them together: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=newsletter&utm_medium=email&utm_campaign=nl-08-the-12-percent-email
+> Or take 20 minutes with me on Saturday and we'll go through them together: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=newsletter&utm_medium=email&utm_campaign=nl-08-the-12-percent-email
 >
 > Kenneth
 

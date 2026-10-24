@@ -31,7 +31,7 @@ A good vendor answers all four without a pause. If you've had a pitch and want a
 
 ### FIRST COMMENT (post immediately, then pin)
 
-Free 20-minute call, Friday or Saturday: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-op-hiring-an-ai-vendor
+Free 20-minute call, Friday or Saturday: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-op-hiring-an-ai-vendor
 
 ### LOG RIGHT AFTER POSTING (one command; the post is pre-queued in os/auctus/inbound/queue.jsonl)
 

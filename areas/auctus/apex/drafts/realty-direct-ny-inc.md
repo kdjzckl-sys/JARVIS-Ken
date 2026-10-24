@@ -28,7 +28,7 @@ Running your own brokerage means doing the deals and managing everything around 
 
 I run Auctus. We build AI for broker/owner-operated shops: we identify the workflows eating the most time and automate them, sold on the outcome — hours back or revenue in.
 
-Worth a 20-minute call to see if there's a fit? I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
+Worth a 20-minute call to see if there's a fit? I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
 Kenneth
 

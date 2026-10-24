@@ -35,7 +35,7 @@ What are your two? If you'd rather work through them out loud, I'm keeping 20-mi
 
 The full issue, with NAR's table and sources: https://auctussystemsops.com/newsletter/the-12-percent?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-08-the-12-percent
 
-Free 20-minute call, Friday or Saturday: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-08-the-12-percent
+Free 20-minute call, Friday or Saturday: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-bottleneck-08-the-12-percent
 
 ### LOG RIGHT AFTER POSTING
 

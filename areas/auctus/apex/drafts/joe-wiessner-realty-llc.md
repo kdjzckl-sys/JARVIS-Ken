@@ -28,7 +28,7 @@ Running an independent brokerage for 20+ years means you've figured out the deal
 
 I run Auctus. We build AI that takes specific pieces of that work off the plate. Not a CRM replacement — we identify the exact workflows eating the most time and automate just those, sold on the outcome.
 
-If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
+If it's worth 20 minutes to see whether there's a real one here, I have Friday 10/23 and Saturday 10/24 open: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin&utm_medium=dm&utm_campaign=li-w43
 
 Kenneth
 

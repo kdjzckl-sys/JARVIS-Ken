@@ -22,7 +22,7 @@ Put a mark next to every step where you moved information from one place to anot
 
 Then count the marks and multiply by how often they happen in a week. That number is what you are actually shopping for. Not "AI". Hours back, on steps you can name.
 
-If you'd rather do it out loud, bring last Tuesday to a free 20-minute call. I have slots today and tomorrow: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-op-write-your-day
+If you'd rather do it out loud, bring last Tuesday to a free 20-minute call. I have slots today and tomorrow: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-op-write-your-day
 
 ### NO FIRST COMMENT, NO KEYWORD DMs
 

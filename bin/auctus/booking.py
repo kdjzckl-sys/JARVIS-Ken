@@ -12,8 +12,9 @@ the page it came from (os/auctus/inbound/ reads utm_campaign as the asset id).
 """
 from urllib.parse import urlencode
 
-# Swap to the "Where AI fits: 20 min" event slug once it exists in Calendly.
-BOOK_BASE = "https://calendly.com/kenneth-lionel73/strategy-call"
+# 2026-10-23: strategy-call was DELETED in Calendly (public API: event_type_deleted).
+# The live event is "Free 20-minute call" (uuid d7ee681c-bb0b-4829-a3ef-667642cf9a4d).
+BOOK_BASE = "https://calendly.com/kenneth-lionel73/free-20-minute-call"
 
 CTA_NAV = "Free 20-min call &rarr;"
 CTA_BODY = "Book a free 20-minute call &rarr;"

@@ -26,7 +26,7 @@ Know someone who does, like a parent, an old boss or a client of yours? Send the
 
 ### FIRST COMMENT (post immediately, then pin)
 
-Free 20-minute call, Friday or Saturday: https://calendly.com/kenneth-lionel73/strategy-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-op-free-calls-fri-sat
+Free 20-minute call, Friday or Saturday: https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-op-free-calls-fri-sat
 
 ### REPLYING (Kenneth, by hand)
 

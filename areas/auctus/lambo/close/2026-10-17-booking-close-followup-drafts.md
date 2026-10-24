@@ -5,7 +5,7 @@ Fill the [brackets] from the call. Never fill one with a number the prospect did
 
 Booking link for every outbound booking this week (BOOK_BASE from `bin/auctus/booking.py`, outbound UTM so the booking traces back to the dial sheet):
 
-`https://calendly.com/kenneth-lionel73/strategy-call?utm_source=outbound&utm_medium=phone&utm_campaign=dial-2026-w43`
+`https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=outbound&utm_medium=phone&utm_campaign=dial-2026-w43`
 
 For an email reply, swap `utm_medium=phone` for `utm_medium=email`. For a LinkedIn reply, use `utm_medium=linkedin`.
 
