@@ -3,9 +3,10 @@ title: MCP Agent Evaluation
 type: concept
 created: 2026-09-01
 last_updated: 2026-09-15
-sources: [2026-09-01-dynamicmcpbench-a-trace-grounded-effect-scored-benchmark-for, 2026-09-15-mcpagentbench-a-real-world-task-benchmark-for-evaluating-llm]
-tags: [mcp, agentic-evaluation, benchmarking, tool-use]
+sources: [2026-10-23-interface-induced-trajectory-censoring, 2026-09-01-dynamicmcpbench-a-trace-grounded-effect-scored-benchmark-for, 2026-09-15-mcpagentbench-a-real-world-task-benchmark-for-evaluating-llm]
+tags: [mcp, agentic-evaluation, benchmarking, tool-use, serving-stack]
 status: stub
+last_updated: 2026-10-23
 ---
 
 # MCP Agent Evaluation
@@ -41,9 +42,23 @@ Experiments on SoTA LLMs show "significant performance differences in handling c
 
 **Relationship to DynamicMCPBench (D50)**: DynamicMCPBench tests effect reproduction on live servers — did the correct state change occur? MCPAgentBench tests tool discrimination in a simulated sandbox — did the agent pick the right tool from a distractor-inclusive list? These are orthogonal axes. A model can pass effect-checkpoint scoring while still failing distractor discrimination, and vice versa. Execution efficiency is a cost variable surfaced by MCPAgentBench that D50 does not measure.
 
+## Interface-induced trajectory censoring (arXiv:2609.03966)
+
+A third structural axis, orthogonal to both axes above. DynamicMCPBench asks "did the agent reproduce the correct world state?"; MCPAgentBench asks "did the agent pick the right tool from a distractor list?"; this axis asks "did the evaluation stack register the tool calls the model actually emitted?"
+
+arXiv:2609.03966 ([[2026-10-23-interface-induced-trajectory-censoring]]) studies serving-adapter/parser mismatches that cause a stack to report zero tool calls even when the model is producing valid call-shaped payloads. On BFCL v4 subsets, changing only the serving adapter (model weights and all other settings fixed) moves scores from 0.00 to 0.96 (simple_python) and 0.00 to 0.19 (multi_turn_base). A template-parser factorial shows strong complementarity: neither component replacement alone restores parsing; joint replacement recovers 196/200 first-request parses. See [[interface-induced-trajectory-censoring]] for the full concept and calibration note (interface repair restores experience but did not detectably improve held-out success in the preregistered experiment).
+
+The three axes form a diagnostic stack for MCP agent evaluation:
+1. **D50 (DynamicMCPBench)** — did the right state change occur? (effect-checkpoint scoring)
+2. **D62 (MCPAgentBench)** — did the agent pick the right tool under distractor pressure? (discrimination + efficiency)
+3. **D99** — did the stack even register what the model emitted? (serving conformance)
+
+A model can fail D99 while passing D50 and D62 (if a different serving stack was used for each), yielding incomparable scores.
+
 ## Related
 
-- [[agentic-evaluation]] — D50 (DynamicMCPBench) and D62 (MCPAgentBench) in the evaluation hierarchy
-- [[eval-safety-gap]] — two proxy-target divergence instances: D50 (fixed-tool-list scoring = proxy; effect reproduction = target; fourteenth instance) and D62 (difficulty-unaware evaluation = proxy; distractor-tested discrimination = target; twenty-second instance)
-- [[jarvis]] — JARVIS MCP stack is directly subject to the tool-chain-length collapse finding (D50) and the tool-selection-under-distractor + execution-efficiency findings (D62)
-- [[auctus-systems-and-ops]] — Auctus delivery checklist surface #41 (DynamicMCPBench) and #61 (MCPAgentBench)
+- [[agentic-evaluation]] — D50 (DynamicMCPBench), D62 (MCPAgentBench), and D99 (interface-induced censoring) in the evaluation hierarchy
+- [[eval-safety-gap]] — two proxy-target divergence instances: D50 (fixed-tool-list scoring = proxy; effect reproduction = target; fourteenth instance) and D62 (difficulty-unaware evaluation = proxy; distractor-tested discrimination = target; twenty-second instance); D99 adds a third (call-count score = proxy; model emission = target)
+- [[interface-induced-trajectory-censoring]] — third structural axis; founding source arXiv:2609.03966; BFCL v4 subsets
+- [[jarvis]] — JARVIS MCP stack is directly subject to the tool-chain-length collapse finding (D50), the tool-selection-under-distractor + execution-efficiency findings (D62), and the serving-conformance gap (D99)
+- [[auctus-systems-and-ops]] — Auctus delivery checklist surface #41 (DynamicMCPBench), #61 (MCPAgentBench), and #107 (interface-induced censoring; add serving-conformance check at QA)

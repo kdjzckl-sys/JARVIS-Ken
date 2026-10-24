@@ -1,0 +1,131 @@
+"""Build the twenty v3 Journey (Mon Nov 9) posters, numbered 11-30.
+
+    py prep.py                    # once: the coarse screenprint halftone (other assets come from v2)
+    py build.py                   # all twenty -> out/, contact sheets, ships to Downloads/Unity-Journey-Posters/v3/
+    py build.py --only 11-15      # a batch, for iteration (no sheet, no ship)
+    py build.py --rsvp https://forms.office.com/r/XXXX   # needs segno
+
+Facts, fonts, QR and the Chrome runner come from ../journey-posters/build.py; the logo, registration
+mark and guilloche generators come from ../journey-posters-v2/build.py. Change FACTS in v1, never here.
+Image assets are read from ../journey-posters-v2/assets/ and ../journey-posters/assets/.
+"""
+import argparse
+import importlib.util
+import os
+import shutil
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UNITY = os.path.dirname(HERE)
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+v1 = load("journey_v1", os.path.join(UNITY, "journey-posters", "build.py"))
+v2 = load("journey_v2", os.path.join(UNITY, "journey-posters-v2", "build.py"))
+
+SHIP = os.path.join(v1.SHIP, "v3")
+NAMES = {
+    11: "letterpress", 12: "screenprint", 13: "split-flap", 14: "boarding-pass", 15: "order-ticket",
+    16: "film-strip", 17: "magazine", 18: "memo", 19: "ink-stamps", 20: "blueprint",
+    21: "bauhaus", 22: "type-only", 23: "calendar", 24: "postcard", 25: "record-sleeve",
+    26: "gallery-wall", 27: "envelope", 28: "receipt", 29: "trading-card", 30: "swiss-numerals",
+}
+NAVY, GOLD = "#0E1526", "#FFC426"
+
+
+def parse_only(s):
+    if not s:
+        return sorted(NAMES)
+    out = []
+    for part in s.split(","):
+        if "-" in part:
+            a, b = part.split("-")
+            out += list(range(int(a), int(b) + 1))
+        else:
+            out.append(int(part))
+    return out
+
+
+def sheet(pngs, path, cols):
+    from PIL import Image
+    w, h, g = 432, 540, 20
+    rows = (len(pngs) + cols - 1) // cols
+    s = Image.new("RGB", (cols * w + (cols + 1) * g, rows * h + (rows + 1) * g), (34, 38, 46))
+    for i, p in enumerate(pngs):
+        t = Image.open(p).convert("RGB").resize((w, h), Image.LANCZOS)
+        s.paste(t, (g + (i % cols) * (w + g), g + (i // cols) * (h + g)))
+    s.save(path)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rsvp", default="")
+    ap.add_argument("--no-ship", action="store_true")
+    ap.add_argument("--only", default="", help="e.g. 11-15 or 12,17")
+    a = ap.parse_args()
+    if a.rsvp and not a.rsvp.startswith("https://"):
+        raise SystemExit("refusing: --rsvp must be an https URL")
+
+    subs = dict(v1.FACTS, FONTS=v1.fonts_css(), QR=v1.qr_block(a.rsvp),
+                LOGO_NAVY=v2.logo(NAVY, NAVY), LOGO_NAVY_GOLD=v2.logo(NAVY, "#E0A400"),
+                LOGO_PAPER=v2.logo("#EDEAE1", GOLD), LOGO_INK=v2.logo("#16161A", "#16161A"),
+                LOGO_WHITE=v2.logo("#FFFFFF", "#FFFFFF"), LOGO_GOLD=v2.logo(GOLD, GOLD),
+                LOGO_CREAM=v2.logo("#F4EFE3", "#F4EFE3"), LOGO_PAPER_NAVY=v2.logo("#F3EEE2", NAVY),
+                REG=v2.reg_mark(), REG_WHITE=v2.reg_mark(col="#DCE6F5"),
+                BAND_H=v2.guilloche_band(700, 22, sw=.6),
+                MEDAL=v2.oval_guilloche(40, 40, waves=28, lines=6, amp=7, sw=.45),
+                OVAL_GOLD=v2.oval_guilloche(150, 150, col="#8A6300", waves=60, lines=8, amp=8, sw=.5))
+    html = open(os.path.join(HERE, "posters.tpl.html"), encoding="utf-8").read()
+    for k, v in subs.items():
+        html = html.replace("{{%s}}" % k, v)
+    rest = html.replace("{{BODYCLASS}}", "")
+    if "{{" in rest:
+        raise SystemExit("unfilled placeholder: " + rest[rest.index("{{"):][:40])
+
+    out = os.path.join(HERE, "out")
+    os.makedirs(out, exist_ok=True)
+    open(os.path.join(HERE, "posters.html"), "w", encoding="utf-8").write(rest)
+
+    nums = parse_only(a.only)
+    pngs = []
+    for n in nums:
+        solo = os.path.join(HERE, "_solo.html")
+        hide = "<style>.poster{display:none}#p%d{display:block}</style></head>" % n
+        open(solo, "w", encoding="utf-8").write(html.replace("{{BODYCLASS}}", "solo").replace("</head>", hide, 1))
+        png = os.path.join(out, "poster-%02d.png" % n)
+        if os.path.exists(png):
+            os.remove(png)
+        v1.run_chrome(["--force-device-scale-factor=2", "--window-size=1080,1350",
+                       "--virtual-time-budget=5000", "--screenshot=" + png, v1.file_url(solo)])
+        if not os.path.exists(png):
+            raise SystemExit("render failed: poster %d" % n)
+        pngs.append(png)
+        print("  poster %d -> out/poster-%02d.png" % (n, n), flush=True)
+    os.remove(os.path.join(HERE, "_solo.html"))
+    if a.only:
+        sheet(pngs, os.path.join(out, "batch.png"), 5)
+        print("  batch  -> out/batch.png")
+        return
+
+    for i in range(0, 20, 5):
+        sheet(pngs[i:i + 5], os.path.join(out, "sheet-%02d-%02d.png" % (nums[i], nums[i + 4])), 5)
+    sheet(pngs, os.path.join(out, "contact-sheet.png"), 5)
+    print("  sheets -> out/contact-sheet.png + 4 batch sheets")
+
+    if not a.rsvp:
+        print("WARNING: no --rsvp URL; every poster shows 'RSVP link pending'. Do not post these.")
+    if not a.no_ship:
+        os.makedirs(SHIP, exist_ok=True)
+        for p, n in zip(pngs, nums):
+            shutil.copy(p, os.path.join(SHIP, "journey-%02d-%s.png" % (n, NAMES[n])))
+        shutil.copy(os.path.join(out, "contact-sheet.png"), os.path.join(SHIP, "journey-v3-contact-sheet.png"))
+        print("  shipped -> " + SHIP)
+
+
+if __name__ == "__main__":
+    main()

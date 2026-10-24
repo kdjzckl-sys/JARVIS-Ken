@@ -35,7 +35,8 @@ Belief-Invariant World-Modeling exposes evidence hidden or compressed by harness
 - [[jarvis]] — JARVIS is a multi-agent harness. Overnight loops and multi-agent chains create conditions where harness-induced belief divergence can accumulate across steps.
 - [[agentic-evaluation]] — belief-rollout diagnostic extends the harness evaluation cluster (alongside Life-Harness D88 and Harness-Bench D89).
 - [[eval-safety-gap]] — terminal-success invisibility is one mechanism of proxy-target divergence.
-- [[execution-alignment-failure]] — sibling harness-layer failure mode.
+- [[execution-alignment-failure]] — sibling harness-layer failure mode (what the agent *does* vs. tool feedback).
+- [[interface-induced-trajectory-censoring]] — sibling harness-layer failure mode (what the *evaluation stack registers* vs. model emissions). The three form a diagnostic trio: execution-alignment (reasoning layer), belief-divergence (anticipation layer), censoring (registration layer).
 
 # TODO: source needed
 Full-text of arXiv:2607.04528 for experimental results detail (HIBench-Code, SWE-bench Verified, Terminal-Bench performance numbers under BIWM).
