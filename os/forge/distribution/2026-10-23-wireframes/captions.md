@@ -40,9 +40,7 @@ Source: EU Cyber Resilience Act, Art. 14. Not legal advice.
 
 ## THE LAB (AI-native trading research)
 ```
-Most backtests get tuned until they look good. I'm building the opposite for my own research.
-
-Write the rule down before seeing the data. Lock it. Count every failed trial. Keep a forward record that can't be edited after the fact.
+Most backtests get tuned until they look good. I'm building the opposite for my own research. Write the rule down before seeing the data. Lock it. Count every failed trial. Keep a forward record that can't be edited after the fact.
 
 Five screens. Which one would you actually use? Comment the number.
 
@@ -51,27 +49,27 @@ Paper trading only. No outside money. Not investment advice, not an offer.
 
 ## PROPSIGNAL (distressed-property signals)
 ```
-Pre-foreclosures, tax liens and code violations hit public records months before a house hits the market.
+Pre-foreclosures, tax liens and code violations hit public records months before a house hits the market. PropSignal scores them and drops anything already listed, so the list is homes nobody is marketing yet.
 
-PropSignal scores them and drops anything already listed. Five ways it could look. Which one would you use? Comment the number.
+Five ways it could look. Which one would you use? Comment the number.
 
-Investors and agents: DM me "signal" for a look at the prototype.
+Investors and agents: DM me "signal".
 ```
 
 ## WALL STREET OS (M&A deal origination)
 ```
-Boutique banks and search funds spend most of the week looking for an owner who's ready to sell.
+Boutique banks and search funds spend most of the week looking for an owner who's ready to sell. Wall Street OS reads the signals (founder age, no successor, a long PE hold, debt coming due) and hands you the short list with the reason attached.
 
-Wall Street OS reads the signals (founder age, no successor, a long PE hold, debt coming due) and hands you the short list with the reason attached.
+Five versions. Which one would you use? Comment the number.
 
-Five versions. Which one would you use? Comment the number. Bankers and searchers: DM me "origination".
+Bankers and searchers: DM me "origination".
 ```
 
 ## REV ENGINE (verified lead generation)
 ```
-Lead lists sell you names. Half the phones go to the front desk and the "owner" left two years ago.
+Lead lists sell you names. Half the phones go to the front desk and the "owner" left two years ago. Rev Engine only ships a lead after it clears the gate: the right person, a direct line, a working email. You see the rejects too.
 
-Rev Engine only ships a lead after it clears the gate: the right person, a direct line, a working email. You see the rejects too.
+Five versions. Which one would you use? Comment the number.
 
-Five versions. Which one would you use? Comment the number. If you buy leads today, DM me "verified".
+Buy leads today? DM me "verified".
 ```
