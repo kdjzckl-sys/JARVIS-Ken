@@ -565,5 +565,26 @@
   "grade": "dark",
   "on_screen_text": true,
   "faceless": true
+ },
+ "defense-intel": {
+  "file": "reels/28-defense-intel.mp4",
+  "name": "MUSTER",
+  "hook_type": "secret",
+  "hook": "Defense headlines hide who really got paid.",
+  "short": "A scoreboard of who the military paid.",
+  "steps": [
+   "Payments get posted",
+   "Match each to a company",
+   "See the winners"
+  ],
+  "duration": 13.8,
+  "ui_enters_s": 5.8,
+  "font": "Bowlby One",
+  "pattern": "bands",
+  "layout": 3,
+  "transition": "vertclose",
+  "grade": "light",
+  "on_screen_text": true,
+  "faceless": true
  }
 }

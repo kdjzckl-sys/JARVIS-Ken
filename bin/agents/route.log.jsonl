@@ -49,3 +49,4 @@
 {"ts": "2026-10-22T16:32:17", "os": "altego", "seat": "PRISM", "brief": "inbox/routed/2026-10-22-prism-continue-post-deploy.md", "note": "", "from": "JARVIS", "result": "opened"}
 {"ts": "2026-10-23T20:02:14", "os": "forge", "seat": "ANVIL", "brief": "os/auctus/routed/2026-10-23-booking-link-dead.md", "note": "", "from": "TORQUE", "result": "opened"}
 {"ts": "2026-10-23T20:55:37", "os": "career", "seat": "OUTCRY", "brief": "os/forge/routed/2026-10-23-outcry-td-securities-fill.md", "note": "", "from": "ANVIL", "result": "opened"}
+{"ts": "2026-10-24T17:24:40", "os": "forge", "seat": "ANVIL", "brief": "os/altego/routed/2026-10-24-jarvis-vercel-link.md", "note": "", "from": "PRISM", "result": "opened"}
