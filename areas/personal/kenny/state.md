@@ -399,3 +399,4 @@ One line per autonomous run. Newest at bottom.
 
 - 2026-10-23 19:58 | postclose read: WTI $103 Iran shock closes 10Y at 5.00%; silicon bid (AMD +1.74%/MU +2.46%) pre-hyperscaler earnings; Dow -1.23% vs Nasdaq -0.21%; CRDO -9.51% basket flag; MSFT Azure Oct28 is the flip | slug: markets-postclose
 - 2026-10-23 18:15 | podcast read: token-vs-equity (Venice −50%), Binance ~33% spot share / MiCA venue migration, EF governance split (ossification vs capture-resistance) — market-structure not price; index still capped at 2026-07-06, 35th stale pull | slug: markets-podcast
+- 2026-10-23 18:15 | podcast read (retry): same stale window — Venice claim-check, Binance ~33% MiCA venue migration, EF governance split (ossification/capture timestamps from notes), AI-regulation licensed-incumbent parallel; index capped 2026-07-06, 36th stale pull | slug: markets-podcast
