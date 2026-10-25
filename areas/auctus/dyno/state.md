@@ -16,3 +16,4 @@ agen | slug: context-from-jarviswikirawagentsrolls2026-07-05
 
 - 2026-10-18 (TORQUE): RULE for every cohort cut: bucket fresh vs touched with `areas/auctus/dyno/prior_touch.py` (PriorIndex keyed on LinkedIn URL / email / name+firm), NOT on lead id. The 10-17 cut called 25 apex leads "fresh" that were already drafted under another slug. Tests: test_prior_touch.py. CLI check on a cohort: `python areas/auctus/dyno/prior_touch.py <cohort.json>` (exit 1 = duplicates).
 - 2026-10-18 18:30 | Verify each lead in the attached BMW batch (ICP fit, email deliverable, social i | slug: verify-each-lead-in-the-attached-bmw-batch-icp-f
+- 2026-10-25 19:03 | Verify each lead in the attached BMW batch (ICP fit, email deliverable, social i | slug: verify-each-lead-in-the-attached-bmw-batch-icp-f
