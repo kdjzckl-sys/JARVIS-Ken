@@ -6,11 +6,11 @@
      spotify show search: "The Breakdown Blockworks David Canellis".
      Kenny OVERWRITES this file each run. Do not hand-edit. -->
 
-**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-10-23 · **Latest episode:** 2026-07-06
+**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-10-25 · **Latest episode:** 2026-07-06
 
 ## The through-line
 
-Same stale six-episode window as the previous 35 pulls. The through-line hasn't changed because the episodes haven't changed, but it maps cleanly onto what's in the live tape today: every episode David ran through this batch was a governance-or-claim question dressed up as a price story. Venice dumped 50% because the market couldn't answer "what does this token actually give you a right to." Binance lost its MiCA path in Greece and ~33% of spot share became suddenly movable. Ethereum's EF and ETH Labs are now running separate roadmaps. Strategy's insider structure determined who ate the drawdown before public holders did. That single question — *what does your instrument give you a claim on, and who controls the entity on the other side* — is alive in the Oct 23 tape right now: MSFT Azure, AI-power basket multiples, and a BTC/Strategy NAV premium all have the same structure. The show hasn't aired a new episode since July. The question is not stale.
+Same stale six-episode window as the previous 36 pulls. The through-line hasn't changed because the episodes haven't changed, but it maps cleanly onto what's in the live tape today: every episode David ran through this batch was a governance-or-claim question dressed up as a price story. Venice dumped 50% because the market couldn't answer "what does this token actually give you a right to." Binance lost its MiCA path in Greece and ~33% of spot share became suddenly movable. Ethereum's EF and ETH Labs are now running separate roadmaps. Strategy's insider structure determined who ate the drawdown before public holders did. That single question — *what does your instrument give you a claim on, and who controls the entity on the other side* — is alive in the Oct 25 tape right now: MSFT Azure, AI-power basket multiples, and a BTC/Strategy NAV premium all have the same structure. The show hasn't aired a new episode since July. The question is not stale.
 
 ## What moved
 
@@ -40,9 +40,9 @@ One cross-asset claim is in sourced show notes: from the 2026-06-29 episode, Dav
 
 ## Gaps / honesty
 
-- **This is the thirty-sixth consecutive pull returning the same stale episode set.** Confirmed with two differently-phrased searches on 2026-10-23; the second search returned no Breakdown episodes from Blockworks past 2026-07-06. Prior stale pulls: 2026-08-27 through 2026-10-23 (35 consecutive; full list in the 2026-10-22 brief). The Spotify episode index has not advanced past 2026-07-06.
-- **Source attribution is explicit in every bullet.** `[show notes]` = claim appears in the episode's description field from Spotify. `[show notes, with timestamps]` = timestamps in the description, quoted as given. `[title only]` = no description returned; analysis is structural inference from title. `[show notes: boilerplate only]` = description returned but contained no episode-specific content.
-- **Model name caveat (2026-06-29 episode):** Show notes reference "Anthropic's Mythos 5" and "GPT-V.Sol" in the US government whitelist discussion. Neither matches known model IDs; reproduced here as stated in the show notes. Do not trade the specifics; the regulatory-structure claim is what matters.
+- **This is the thirty-seventh consecutive pull returning the same stale episode set.** Confirmed with two differently-phrased searches on 2026-10-25; the second search returned no Breakdown episodes from Blockworks past 2026-07-06. Prior stale pulls: 2026-08-27 through 2026-10-25 (37 consecutive). The Spotify episode index has not advanced past 2026-07-06.
+- **Source attribution is explicit in every bullet.** `[show notes]` = claim appears in the episode's description field from Spotify (from prior runs when descriptions were returned). `[show notes, with timestamps]` = timestamps in the description, quoted as given. `[title only]` = no description returned; analysis is structural inference from title. `[show notes: boilerplate only]` = description returned but contained no episode-specific content.
+- **Model name caveat (2026-06-29 episode):** Show notes reference "Anthropic's Mythos 5" and "GPT-V.Sol" in the US government whitelist discussion. Neither matches known current model IDs; reproduced here as stated in the show notes. Do not trade the specifics; the regulatory-structure claim is what matters.
 - **"Kaoshi" vs. "Kalshi":** The 2026-06-29 show notes spell the prediction-market platform "Kaoshi." Reproduced as written. Intended reference is almost certainly Kalshi.
 - All reads are from episode titles and description fields returned by the Spotify MCP — not from audio. Numbers and claims are only stated here where the show notes stated them first. Cross-asset read-throughs are labeled as mine.
 - The Breakdown is crypto-first. It is a market-structure input to this terminal, not a broad-macro one. Do not use it to drive an equity view alone.
