@@ -2,6 +2,20 @@
 
 > One block per weekly steer. Newest on top. What the fleet should produce against next week, and why — grounded in that week's results. Workers read this for intent; the watchlist/queue carry the literal picks.
 
+## 2026-10-25: The product is fixed and live. Nothing has been posted. The fleet's job is to make the first post count, not to add inventory.
+
+**Focus.** Everything that blocked the funnel last week shipped on 10-22: fabrication stripped, guest run, easiest-first prompt, early stop. Real traffic since then is zero, and 0 of 42 cadence reels have been posted, which trips the 10-08/10-09 kill condition (a) today. Speedrun 10-30, YC 10-31 and ERA 11-02 all ask for traction. The binding constraint is Kenneth's first post (ep24, then ep41). It isn't research, it isn't concepts, and it isn't midas's lockout. The wedge line for the applications gets sharper this week: **human attestation, the kind you can't buy.** Wishew's shipped $1=1RP lets $300 clear its Funds gate with zero Helpful marks. The product floor is now **16+** (Kenneth, 10-18), so "not companion" is a safety boundary as well as positioning.
+
+**Bugatti.** Wed 10-28: VC Council lens refresh #1 (the Sat 10-24 run was terminated before output). Sat 10-31: lens refresh #2 + funding pulse. Wed 11-04: Wishew 4.0 post-launch re-check, which leads on the share-card tripwire (`react-native-view-shot` landed in 4.0.1 licenses with no caller yet). Anything cited in an application is first-party or flagged. Autoresearch should stop re-polishing a verify-closed brief.
+
+**Ferrari.** Mon 10-26: the PRISM wk44 script pack, but read the ep24/ep41 drafts first. Ten more scripts don't help unless one of them is the next thing Kenneth films. Thu 10-29: the Wishew launch-week social decode, with the farm test and share-artifact tripwire. If ep24 has posted by then, Thu also does a 72h read of it, same gate. Write your `state.md` line and comment the queue entry **before** any long tail step: the 10-22 run lost both to a termination.
+
+**What midas produces against.** Nothing new. If PRISM or a human dispatches it, the only job is the posting packet for ep24 and ep41: cover frame, caption, first comment, `log-post.ps1` register line. Both drafts already carry most of it, so reconcile, don't re-concept. Output goes in `os/altego/reels/` or `areas/content/altego/drafts/`, never Reel Studio. The metric is via-tagged starts per 1k views.
+
+**What pagani produces against.** Finishing on ep24 once Kenneth films it: captions, end card, 9:16 export, QA at full size, no generated human figures. Nothing else until something has posted.
+
+**Gate above all of it.** No fleet output cites a member, user or traction number except the scoreboard's raw counts, minus PRISM's three test browsers. Zero is a valid number to print.
+
 ## 2026-10-18: Real users exist (14 started / 5 finished). Applications are 4–13 days out. The next research target is Wishew 4.0.
 
 **Focus.** The bottleneck moved from getting anyone in to distribution plus applications: Z Fellows 10-22, DRF 10-23, speedrun 10-30, YC 10-31. Kenneth answered the spring-leave go/no-go in-session (take it, apply). The research half's job this week is to settle facts the applications will lean on. It isn't to open new positioning work. The wedge line both bugatti reads now support: **machine verification is free commodity infrastructure; the defensible layer is human attestation** (Habit Doom 10-18 confirms it, Wishew's helper-axis RP doesn't contest it).
