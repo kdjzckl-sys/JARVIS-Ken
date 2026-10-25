@@ -366,3 +366,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-24T21:35:05] [P1] chairman escalation — jarvis: Self: 5/6 non-negotiables unverifiable — no tracking data for 7+ days. Only confirmed: gym 10-22 (1 day). Cannot confirm or deny any specific 3-day miss; the tracking mechanism is structurally offline. No daily notes contain non-negotiable fields.  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-24-executive-brief.md
 [2026-10-24T21:35:05] [P2] chairman escalation — jarvis: UNMAPPED agents running with no manifest owner: reel-studio-judge (4 runs), anvil-probe (2 runs), app-bridge (1 run). Spending budget from an untracked lane. Declare them in a manifest or find what fires them.  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-24-executive-brief.md
 [2026-10-24 21:37] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-24-executive-brief.md (turns=25, cost=$1.6338)
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-25)
