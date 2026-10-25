@@ -1,5 +1,15 @@
 # Rolls -- Auctus directives log
 
+## W43 directive -- 2026-10-25
+
+**This week's Auctus focus: log before you source.** W43 was a dialing plan, and the week ended with zero logged dials. /dial last moved 09-18 and calls.jsonl is still 99 rows. Three kill checks came due 10-24 (HVAC owner pickups, mortgage AI-answer, mortgage licensed-fact) and none can be scored. On 10-31, a kill check with no dial data closes as KILLED, not extended. Four chains are ship-ready (PM, P&C, title+mortgage, HVAC). The fleet does not need a fifth.
+
+**Mercedes:** one short pass on the [rolls 2026-10-25] HVAC owner-reach + LSA-presence entry. One page: where a 3-7-tech owner's number actually lives, how to tell LSA advertisers from public data, and the ask for whoever answers. No inventory, no copy, no new vertical. It sits above the syllabus line "Real estate appraisal firms", which has no W43 ICP.
+**BMW:** (1) Dispatched 10-25: add `lsa` (yes/no/unknown + evidence) and `reach` (owner / office / unknown + source) columns to the 23 HVAC rows from 10-20. No new sourcing. (2) The nightly rotation stays on plan ICPs. 2 of 3 runs this week went off-plan (accounting 1 lead, HF/S&T 14). Accounting has an open HOLD, and HF/S&T broker-dealers are OUTCRY's if anyone's. Don't re-run either until Kenneth decides.
+**Aston:** No new reels, IG funnel or angle work until a dial or a reply exists. The HVAC LSA copy (10-20) is the live asset, so keep it date-current for Fri 10-30 / Sat 10-31. Aston drafts. Kenneth posts. A dispatch asking aston to "post" is mis-scoped, so say so and return the draft.
+**Lambo:** Build the Tue-Thu sheet from the 23 HVAC rows (14 reach>=3 first) plus the RE owner-direct warm re-contacts. Your sweep must report the logged-dial count first, above overdue follow-ups. On 10-31, score each 10-24 kill check from /dial data, or mark it killed-by-default.
+**Everyone:** a scheduled run that ends refused (0x800710E0), terminated (0xC000013A) or non-zero must write a failure line to its own state.md. This week, BMW-Nightly, Lambo, Aston and Mercedes all hit one of these and none wrote a line.
+
 ## W39 directive -- 2026-09-28
 
 **This week's Auctus focus: turn what is already on disk into sendable rows, and don't source anything new.** Stanton is LOST (Kenneth, 09-28), so there are zero wins and zero references. Email auto-send is ratified (decisions/2026-09-28-auctus-email-auto-send.md) but gated on a null physical_address. The PM chain has failed on the lead link four weeks running, and bmw's 09-22 attempt left ~72 named firms in `wiki/raw/agents/bmw/_pm/batch0-8.md` with no phones.
