@@ -4,6 +4,10 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-24] skip | America Has Lost 200k of Jobs in Media, Film and the Arts — no article content captured
+
+Web clipper retrieved title and metadata only; body contains only a "Comments" placeholder. No claims to ingest.
+
 ## [2026-10-23] ingest | Interface-Induced Trajectory Censoring (arXiv:2609.03966)
 
 Source: `raw/web/2026-10-23-interface-induced-trajectory-censoring.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2609.03966v3, cs.AI).

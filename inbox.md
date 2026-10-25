@@ -1,4 +1,4 @@
-﻿# Inbox
+# Inbox
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
@@ -354,3 +354,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-24)
 [2026-10-24 18:38] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.969)
+- [2026-10-24 20:07] feed-puller dropped 1 new clipping(s) into the triage queue
+- [2026-10-24 20:08] [CLIP-REVIEW] **America Has Lost 200k of Jobs in Media, Film and the Arts. How Much Is AI?** -- auto-ingest returned no verdict (`SKIPPED — America Has Lost 200k of Jobs in Media, Film and the Arts — no article content captured (web clipper returned title + "Comments" only; nothing to ingest)`), run `/ingest 2026-10-24-america-has-lost-200k-of-jobs-in-media-film-and-the-arts-how` manually
