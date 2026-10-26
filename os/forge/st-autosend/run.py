@@ -87,17 +87,39 @@ def queue_path(arg: str | None, now: dt.datetime) -> Path:
     return p
 
 
+ECLUB_PACK = re.compile(r"[\\/]\d{4}-\d{2}-\d{2}-gmail-eclub-format[\\/]drafts\.json$")
+LIVE_DAYS = 21
+
+
 def load_queue(path: Path) -> list[dict]:
+    """A send-day queue, st-emails.json, or an OUTCRY E-Club-format pack. The pack
+    (drafts.json: id/to/subject/body only) is first touches by construction, so
+    `kind` defaults to 'first'; that is the STRICTER kind (any recorded touch on
+    the contact then denies it as a double first touch)."""
     d = json.loads(path.read_text(encoding="utf-8-sig"))
     items = d if isinstance(d, list) else d.get("emails", [])
-    return [x for x in items if isinstance(x, dict)]
+    items = [x for x in items if isinstance(x, dict)]
+    if ECLUB_PACK.search(str(path)):
+        for x in items:
+            x.setdefault("kind", "first")
+    return items
 
 
 def other_live() -> list[dict]:
-    try:
-        return load_queue(ST_QUEUE)
-    except Exception:  # noqa: BLE001
-        return []
+    """Every live draft in every outbox source OUTCRY's send_day merges (OUTCRY
+    spec: the reuse check spans all of them): st-emails.json, send-day queues and
+    every */drafts.json touched in the last 21 days."""
+    out: list[dict] = []
+    cutoff = dt.datetime.now().timestamp() - LIVE_DAYS * 86400
+    srcs = [ST_QUEUE, *P.OUTBOX.glob("send-day/*.json"), *P.OUTBOX.glob("*/drafts.json")]
+    for f in srcs:
+        try:
+            if f.name in ("supply.json", "rewrite-queue.json") or f.stat().st_mtime < cutoff:
+                continue
+            out += [x for x in load_queue(f) if x.get("body")]
+        except Exception:  # noqa: BLE001
+            continue
+    return out
 
 
 PERMANENT_HOLD = "this address has written to Kenneth"
@@ -125,7 +147,8 @@ def evaluate(queue: list[dict], L: Ledger, today: dt.date) -> list[tuple[dict, l
     """Run the full policy over the queue. Gate-load failures deny everything."""
     live = queue + [x for x in other_live() if x.get("id") not in {q.get("id") for q in queue}]
     tx = L.tx_rows()
-    sent_hooks = {f"auto-sent {r.get('contact')} {r.get('day')}": P.hook_of(r.get("body", "")) for r in tx}
+    sent_hooks = {f"auto-sent {r.get('contact')} {r.get('day')} para {i + 1}": h
+                  for r in tx for i, h in enumerate(P.hooks_of_all(r.get("body", "")))}
     sent_bodies = [r.get("body", "") for r in tx]
     try:
         held = P.held_claim_ids(today.isoformat())
@@ -542,5 +565,4 @@ def main(argv: list[str]) -> int:
             "killcheck": cmd_killcheck, "manifest": cmd_manifest, "send-next": cmd_send_next}[a.cmd](a)
 
 
-if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+if __na
