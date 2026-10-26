@@ -448,9 +448,11 @@ def gate_scores(live: list[dict]) -> dict[str, dict]:
 
 # ---------------------------------------------------------------- caps, pacing, kill
 
-def cap_left(sends_today: int, first_live_day: dt.date | None, today: dt.date) -> int:
-    """10 a day. Day 15+ is still 10: the decision only licenses 10, and a raise
-    needs Kenneth's next call, not a calendar."""
+def cap_left(sends_today: int) -> int:
+    """10 a day, counted from ledger rows that may have gone out (CLICKING
+    included). Day 15+ is still 10: the decision only licenses 10 for the first
+    14 days and says nothing after, so a raise is Kenneth's next call, not a
+    calendar's."""
     return max(0, DAILY_CAP - sends_today)
 
 

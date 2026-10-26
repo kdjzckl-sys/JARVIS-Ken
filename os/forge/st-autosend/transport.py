@@ -1,0 +1,307 @@
+#!/usr/bin/env python3
+"""Gmail-over-CDP transport for the S&T lane: sends ONE email from
+kenneth.lionel73@gmail.com, or refuses.
+
+The mechanics follow bin/outbound/send_cdp.py (TORQUE's Auctus transport,
+ultron-gated 09-28 and 10-21) and keep every one of its post-audit rules. It is
+a copy, not an import, on purpose: send_cdp loads TORQUE's Auctus config at
+import time (a different sender, a CAN-SPAM footer check), and a TORQUE edit
+there must never silently change this audited path. MANIFEST.json pins this
+file AND every gate it imports, so an edit anywhere blocks live sends until
+re-audit.
+
+Carried over, per message:
+  * OWN Chrome per run: --remote-debugging-port=0 read back from this
+    process's DevToolsActivePort, --disable-extensions, headless, killed at
+    the end. Never attaches to a Chrome someone left on 9222. If the profile
+    is already open elsewhere Chrome exits and the run refuses.
+  * The signed-in account must read kenneth.lionel73@gmail.com.
+  * Limit probe: a "reached a limit for sending mail" notice in the last 24h
+    KILLS the lane (decision: any Google restriction). A mailer-daemon notice
+    in the last 24h holds the run (no send) for Kenneth to look at.
+  * Reply guard (send_cdp P1-2): before the click, Gmail is searched for ANY
+    mail ever received from this address. A hit or an unreadable result is a
+    HOLD. A positive control (Kenneth's own address must hit) runs first, so a
+    blind search cannot pass as clean.
+  * Compose: To must hold EXACTLY the one address (no Cc/Bcc chips), subject
+    must match, the full body must land in the editor.
+  * CLICKING is written to the ledger BEFORE the click; the Sent folder is
+    the fact afterwards. A click not found in Sent is UNCONFIRMED and never
+    retried.
+Dropped (Auctus-only): the postal-address/opt-out footer check.
+
+Run under the browser-use venv (it has `websockets`).
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import random
+import re
+import subprocess
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+try:
+    import websockets
+except ModuleNotFoundError:  # dry runs and tests do not need it
+    websockets = None
+
+SENDER = "kenneth.lionel73@gmail.com"
+PROFILE_SLUG = "kenneth-lionel73"
+PROFILES = Path(r"C:\Users\lionelke\browser-use-agent\profiles")
+CHROME = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+WS_TIMEOUT = 30
+
+
+class Refused(Exception):
+    pass
+
+
+class Session:
+    """One headless Chrome on the S&T profile, for one run."""
+
+    def __init__(self, headed: bool = False):
+        self.headed = headed
+        self.cdp = ""
+        self.proc: subprocess.Popen | None = None
+
+    # ------------------------------------------------------------ chrome
+    def http(self, method: str, path: str, timeout: int = 25) -> str:
+        req = urllib.request.Request(self.cdp + path, method=method)
+        return OPENER.open(req, timeout=timeout).read().decode("utf-8", "replace")
+
+    def start(self) -> None:
+        prof = PROFILES / PROFILE_SLUG
+        port_file = prof / "DevToolsActivePort"
+        try:
+            port_file.unlink()
+        except FileNotFoundError:
+            pass
+        args = [str(CHROME), f"--user-data-dir={prof}", "--remote-debugging-port=0",
+                "--disable-extensions", "--no-first-run", "--no-default-browser-check", "about:blank"]
+        if not self.headed:
+            args.insert(1, "--headless=new")
+        self.proc = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            for _ in range(40):
+                time.sleep(0.5)
+                if self.proc.poll() is not None:
+                    raise Refused("Chrome exited at launch: the kenneth-lionel73 profile is open in another "
+                                  "Chrome (the drafter on 9222?). Close it and re-run.")
+                if port_file.exists():
+                    first = port_file.read_text(encoding="utf-8").splitlines()[:1]
+                    if first and first[0].strip().isdigit():
+                        self.cdp = f"http://127.0.0.1:{int(first[0])}"
+                        json.loads(self.http("GET", "/json/version", timeout=6))
+                        return
+            raise Refused("Chrome did not publish a DevTools port within 20s")
+        except BaseException:
+            self.stop()
+            raise
+
+    def stop(self) -> None:
+        if self.proc is None:
+            return
+        try:
+            subprocess.run(["taskkill", "/PID", str(self.proc.pid), "/T", "/F"], capture_output=True, timeout=20)
+        except Exception:  # noqa: BLE001
+            self.proc.kill()
+        self.proc = None
+
+    async def open_tab(self, url: str):
+        r = json.loads(self.http("PUT", "/json/new?" + urllib.parse.quote(url, safe="")))
+        try:
+            self.http("GET", "/json/activate/" + r["id"])
+        except Exception:  # noqa: BLE001
+            pass
+        return r["id"], r["webSocketDebuggerUrl"]
+
+    def close_tab(self, tid: str) -> None:
+        try:
+            self.http("GET", "/json/close/" + tid)
+        except Exception:  # noqa: BLE001
+            pass
+
+    # ------------------------------------------------------------ reads
+    async def signed_in_as(self) -> str:
+        tid, ws = await self.open_tab("https://mail.google.com/mail/u/0/#inbox")
+        try:
+            async with websockets.connect(ws, max_size=None, open_timeout=WS_TIMEOUT) as w:
+                p = Page(w)
+                for _ in range(20):
+                    await asyncio.sleep(1.5)
+                    m = re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", await p.ev("document.title") or "")
+                    if m:
+                        return m.group(0).lower()
+                return ""
+        finally:
+            self.close_tab(tid)
+
+    async def count(self, query: str, tries: int = 15) -> int | None:
+        """Rows matching a Gmail search. None = could not read (callers hold).
+        A zero counts only after two consecutive empty reads (send_cdp RG2-5)."""
+        tid, ws = await self.open_tab("https://mail.google.com/mail/u/0/#search/" + urllib.parse.quote(query))
+        try:
+            async with websockets.connect(ws, max_size=None, open_timeout=WS_TIMEOUT) as w:
+                p = Page(w)
+                empties = 0
+                for _ in range(tries):
+                    await asyncio.sleep(2.0)
+                    v = await p.ev(SEARCH_STATE)
+                    if not isinstance(v, dict) or not v.get("ready") or not str(v.get("hash", "")).startswith("#search"):
+                        empties = 0
+                        continue
+                    if v.get("rows"):
+                        return int(v["rows"])
+                    empties = empties + 1 if v.get("empty") else 0
+                    if empties >= 2:
+                        return 0
+                return None
+        finally:
+            self.close_tab(tid)
+
+    async def ever_heard_from(self, addr: str) -> bool | None:
+        return _hit(await self.count(f'in:anywhere from:("{addr.strip().lower()}")'))
+
+    async def positive_control(self) -> None:
+        if await self.ever_heard_from(SENDER) is not True:
+            raise Refused("reply-guard positive control failed: the search cannot see Kenneth's own mail, "
+                          "so a clean result would mean nothing")
+
+    async def limit_state(self) -> tuple[int | None, int | None]:
+        """(limit notices in 24h, mailer-daemon notices in 24h)."""
+        lim = await self.count('"reached a limit for sending mail" newer_than:1d')
+        ndr = await self.count("from:mailer-daemon newer_than:1d")
+        return lim, ndr
+
+    async def sent_subjects(self) -> list[str]:
+        tid, ws = await self.open_tab("https://mail.google.com/mail/u/0/#sent")
+        try:
+            async with websockets.connect(ws, max_size=None, open_timeout=WS_TIMEOUT) as w:
+                p = Page(w)
+                for _ in range(10):
+                    await asyncio.sleep(3)
+                    subs = await p.ev(SENT_SUBJECTS)
+                    if subs:
+                        return list(subs)
+                return []
+        finally:
+            self.close_tab(tid)
+
+    # ------------------------------------------------------------ the one send
+    async def send(self, to: str, subject: str, body: str, before_click) -> dict:
+        url = "https://mail.google.com/mail/u/0/?" + urllib.parse.urlencode(
+            {"view": "cm", "tf": "1", "to": to, "su": subject})
+        tid, ws = await self.open_tab(url)
+        try:
+            async with websockets.connect(ws, max_size=None, open_timeout=WS_TIMEOUT) as w:
+                p = Page(w)
+                await p.cmd("Runtime.enable")
+                for _ in range(30):
+                    if await p.ev("!!document.querySelector('input[name=\"subjectbox\"]')") is True:
+                        break
+                    await asyncio.sleep(1)
+                await asyncio.sleep(2)
+                v = await p.ev(FIELDS) or {}
+                if (v.get("subject") or "").strip() != subject.strip():
+                    return {"status": "not-sent", "why": "subject box mismatch"}
+                chips = sorted(set(c for c in (v.get("chips") or []) if c))
+                if chips != [to.lower()]:
+                    return {"status": "not-sent", "why": f"recipients are not exactly the one address: {chips}"}
+                target = None
+                for c in p.ctx:
+                    try:
+                        if await p.ev(PROBE, c["id"]) is True:
+                            target = c["id"]
+                            break
+                    except Exception:  # noqa: BLE001
+                        pass
+                inj = ("(function(){var ce=document.querySelector("
+                       "'[contenteditable=\"true\"],[contenteditable=\"plaintext-only\"]')"
+                       "||document.body;ce.focus();"
+                       "document.execCommand('insertText',false,%s);"
+                       "return (ce.innerText||'');})()" % json.dumps(body))
+                filled = squash(await p.ev(inj, target) or "")
+                if squash(body) not in filled:
+                    return {"status": "not-sent", "why": "body did not land in the editor whole"}
+                await asyncio.sleep(random.uniform(2, 5))
+                before_click()                  # durable CLICKING row, or raise = no click
+                clicked = await p.ev(CLICK_SEND)
+                if clicked != "clicked":
+                    return {"status": "click-failed", "why": str(clicked)}
+                for _ in range(20):
+                    await asyncio.sleep(1)
+                    if await p.ev("!!document.querySelector('input[name=\"subjectbox\"]')") is False:
+                        return {"status": "clicked"}
+                return {"status": "clicked", "why": "compose still open after 20s"}
+        finally:
+            await asyncio.sleep(2)
+            self.close_tab(tid)
+
+
+def _hit(n: int | None) -> bool | None:
+    return None if n is None else n > 0
+
+
+def squash(s: str) -> str:
+    return " ".join(s.split()).lower()
+
+
+def norm(s: str) -> str:
+    return re.sub(r"\W+", " ", s).strip().lower()
+
+
+class Page:
+    def __init__(self, ws):
+        self.ws, self.i, self.ctx = ws, 0, []
+
+    async def cmd(self, method, params=None):
+        self.i += 1
+        mid = self.i
+        await self.ws.send(json.dumps({"id": mid, "method": method, "params": params or {}}))
+        while True:
+            m = json.loads(await asyncio.wait_for(self.ws.recv(), WS_TIMEOUT))
+            if m.get("method") == "Runtime.executionContextCreated":
+                self.ctx.append(m["params"]["context"])
+            if m.get("id") == mid:
+                return m
+
+    async def ev(self, expr, ctxid=None):
+        p = {"expression": expr, "returnByValue": True, "awaitPromise": True}
+        if ctxid is not None:
+            p["contextId"] = ctxid
+        r = await self.cmd("Runtime.evaluate", p)
+        return r.get("result", {}).get("result", {}).get("value")
+
+
+SEARCH_STATE = r"""(function(){
+  var vis=function(e){return !!(e.offsetParent||e.getClientRects().length);};
+  var mains=[].slice.call(document.querySelectorAll('[role="main"]')).filter(vis);
+  if(!mains.length)return {ready:false,hash:location.hash};
+  var n=0,txt='';
+  mains.forEach(function(mn){txt+=' '+(mn.innerText||'');
+    n+=[].slice.call(mn.querySelectorAll('tr.zA')).filter(vis).length;});
+  return {ready:true,hash:location.hash,rows:n,empty:/No messages matched your search/i.test(txt)};})()"""
+
+SENT_SUBJECTS = ("(function(){return [].slice.call(document.querySelectorAll('tr.zA'))"
+                 ".map(function(x){var s=x.querySelector('.bog');return s?s.innerText:'';});})()")
+
+PROBE = ("(function(){try{var ce=document.querySelector("
+         "'[contenteditable=\"true\"],[contenteditable=\"plaintext-only\"]');"
+         "return (!!ce||document.designMode==='on');}catch(e){return false}})()")
+
+FIELDS = ("(function(){var d=document.querySelector('[role=\"dialog\"]')||document;"
+          "var s=d.querySelector('input[name=\"subjectbox\"]');"
+          "var chips=[].slice.call(d.querySelectorAll('[data-hovercard-id]'))"
+          ".map(function(x){return (x.getAttribute('data-hovercard-id')||'').toLowerCase();})"
+          ".filter(function(x){return x.indexOf('@')>0;});"
+          "return {subject:s?s.value:null, chips:chips};})()")
+
+CLICK_SEND = r"""(function(){
+  var b=document.querySelector('[role="button"][aria-label^="Send"]');
+  if(!b)return'no-send-button';
+  b.click();return'clicked';})()"""
