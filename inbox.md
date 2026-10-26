@@ -368,3 +368,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-26 15:08] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-10-26T15-05-43.log) (turns=19, cost=$0.9123)
 [2026-10-26T15:35:19] [P1] ultron escalation — jarvis: st-autosend: audit pin forgeable by any loop (no guard/deny rules); pin WITHHELD pending 5 P1s  Brief: os/forge/audits/2026-10-26-st-autosend.md
 [2026-10-26T15:37:14] [P1] ultron escalation — jarvis: act-gateway design: Funnel exposes the whole :443 listener, not just /act; enrollment must be off-Funnel; 5 binding reqs before /board build  Brief: os/forge/audits/2026-10-26-act-gateway-design.md
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-26)

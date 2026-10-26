@@ -1,17 +1,21 @@
-The 15th business day of the following month is not your 401(k) deposit deadline. Read the sentence it sits in. It is a ceiling on a deadline the rule already set somewhere else.
+An employee who never says the word FMLA can still start a five-business-day clock on you. Miss it and the rule does not call that a paperwork lapse. It calls it "an interference with, restraint, or denial of the exercise of an employee's FMLA rights."
 
-29 CFR 2510.3-102(a)(1) sets the real test. Withheld deferrals become plan assets "as of the earliest date on which such contributions or repayments can reasonably be segregated from the employer's general assets." Not the date you funded. The earliest date you could have.
+29 CFR 825.300(b)(1) hangs that clock on two triggers, and only one of them is a request:
 
-Then (b)(1) caps that answer: "in no event shall the date determined pursuant to paragraph (a)(1) of this section occur later than the 15th business day of the month following the month in which such amounts would otherwise have been payable to the participant in cash." In no event later than. It bounds the deadline. It does not set it.
+"When an employee requests FMLA leave, or when the employer acquires knowledge that an employee's leave may be for an FMLA-qualifying reason, the employer must notify the employee of the employee's eligibility to take FMLA leave within five business days, absent extenuating circumstances."
 
-The other famous date is not a cliff either. The 7-business-day safe harbor in (a)(2) exists only for a plan "with fewer than 100 participants at the beginning of the plan year," and the rule calls it "an optional alternative method of compliance," not "the exclusive means." Cross 100 participants and you have no safe harbor at all.
+Acquires knowledge. Not receives a form. And the employee is under no duty to use the acronym, because 825.303(b) says so outright:
 
-Nobody in your payroll office thinks deferrals can sit in the operating account, and that rule never got any less clear. The gap is which field the system watches. Remittance runs off a funding date: the day the file went out, or the day the recordkeeper pulled it. Nothing on that screen measures the earliest day the money could have moved. The rule does not ask when you funded. It asks when you reasonably could have. The date your system records and the test the rule applies are two different objects.
+"When an employee seeks leave for the first time for a FMLA-qualifying reason, the employee need not expressly assert rights under the FMLA or even mention the FMLA."
 
-It reads like a calendar problem. It is a baseline problem.
+So a shift supervisor who hears "my father had a stroke, I need next week" is already holding a running clock, and nothing in your HRIS knows it started. Nobody in your HR office thinks an employee has to file paperwork to have rights, and that rule never got any less clear. The clock just starts in a hallway, and your case file opens three days later.
 
-This is the kind of check we build agents to run: stamp the withholding date on every payroll, measure each deposit against your own fastest historical turnaround instead of the 15th, and flag the gap on the payroll it happened rather than at next year's plan audit.
+It looks like an intake problem. It is a knowledge-capture problem.
 
-Illustrative: say the check reviews a quarter of payrolls and flags two deposits. It stays silent on a large match contribution funded at quarter end. That money was never withheld from anyone's wages, so it is not a participant contribution and 2510.3-102 does not reach it. The silence is the rule read correctly, not a deposit missed.
+This is the kind of check we build agents to run: read the absence notes, call-out logs and manager messages where a reason actually surfaces, open a candidate clock the moment someone describes a qualifying reason, and count business days from that date instead of from the day a case got opened.
 
-If your deposit timing gets measured against the 15th business day, reply with the word segregate and I will send the three dates this rule actually runs on: the withholding date, your own fastest turnaround, and the one safe-harbor date that stops applying at 100 participants.
+Illustrative: say the check reads a week of absence notes and opens two candidate clocks. It stays silent on an employee who called in sick and said nothing else. Under 825.303(b) calling in sick without providing more information is not sufficient notice to trigger an employer's obligations, so that silence is the rule read correctly, not a clock missed.
+
+Worth knowing before you go looking: 825.300(d)(1) says the employer "is responsible in all circumstances" for designating leave as FMLA-qualifying. There is no reading of this where the duty shifts to the employee who stayed quiet.
+
+Ask me for the knowledge-date walkthrough and I will show you the three places a started clock usually hides: a manager's text thread, an absence note, and a call-out log.
