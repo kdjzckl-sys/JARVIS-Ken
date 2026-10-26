@@ -13,10 +13,10 @@ sourced: 2026-10-01
 first_touch: 2026-10-14
 planned_first_touch: ""
 last_touch: 2026-10-20
-next_touch: 2026-10-27
+next_touch: 2026-10-26   # reply drafted: areas/network/outbox/replies/2026-10-26-renee-robinson.md
 priority: high
 pirate_overlap: false
-email: renee.robinson1@shu.edu
+email: renee.robinson@shu.edu   # corrected 2026-10-26: she writes from renee.robinson@shu.edu and her signature prints Renee.Robinson@shu.edu (was renee.robinson1@)
 email_pattern: ""
 email_pattern_basis: ""
 linkedin: ""
@@ -83,5 +83,6 @@ Sent 2026-10-20. Wait for a reply; one follow-up around 2026-10-27 if quiet.
 - 2026-10-14 — Kenneth emailed: "Generative AI and getting noticed, Oct 20".
 - 2026-10-15 — Reply: 10-15: would love to do a fireside chat but had another event on 10/20; asked to coordinate another time.
 - 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Sent from Outlook (SHU) 2026-10-20.
+- 2026-10-26 — Reply (SHU inbox 17:57 UTC): national convention takes much of November; flexible Tuesdays and Thursdays; asked whether he needs evening or day options. OUTCRY drafted the answer (evening; late Nov or first week of Dec): outbox/replies/2026-10-26-renee-robinson.md. Not sent.
 
 <!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->

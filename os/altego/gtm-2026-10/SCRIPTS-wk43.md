@@ -107,14 +107,14 @@ Pillars: Markets (30-32) · Philosophy (33-35) · Athletics (36-38) · Venture/A
 **Close.** "Take it, then tell me if it's wrong."
 **Sources:** [YourStory summary](https://yourstory.com/ai-story/openai-ai-open-maths-problems-solved) · **VERIFY** against the GitHub repo or Nature before filming.
 
-## 41 · Zero people started my test last week (Building in public, 35s)
-- **A** (text: "13 people visited. 0 started.") "Thirteen people visited my site last week. Zero started the test."
+## 41 · Zero people started my test (Building in public, 35s)
+- **A** (text: "13 people visited. 0 started.") "Thirteen people visited my site in one week. Zero started the test."
 - **B** (text: "My real numbers, no filter") "Here are my startup's real numbers. They're bad."
 - **C** (text: "Where would you quit?") "I need you to take my test and tell me exactly where you'd quit."
 
-**Body.** Last week: 13 visits, zero starts, one person finished. The data says people quit on the very first question. So I'm moving the easiest question first. I'm not posting this for sympathy. I'm posting it because you're going to see the number go up, and you'll know it's real.
+**Body.** The week before I fixed it: 13 visits, zero starts, one person finished. You had to sign in before the first question, and the first question was the heaviest one. Both are fixed now: no sign-in, easiest question first. I'm not posting this for sympathy. I'm posting it because you're going to see the number go up, and you'll know it's real.
 **Close.** "Take it, tell me where you'd quit. Link in bio."
-**Rule:** re-read `scoreboard.mjs` the morning you film and use those numbers, not these.
+**Rule:** the 13/0/1 is anchored to the 7 days to 10-21 (pre-fix) and stays true. Any post-fix number you add: re-read `scoreboard.mjs` the morning you film, and subtract PRISM's 3 test browsers from 10-22 (test-ep995/997/998). (Re-worded 10-26: "last week" and "I'm moving" went false once the 10-22 fix shipped.)
 
 ## 42 · I'm 19. Here's my entire marketing budget (Building in public, 30s)
 - **A** (text: "My marketing budget: $0") "My marketing budget is zero dollars. Here's the whole plan."
